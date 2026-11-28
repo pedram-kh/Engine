@@ -119,47 +119,52 @@ onMounted(loadWaves)
       data-test="wave-copy-mode"
     >
       <div class="copy__card" :class="{ 'copy__card--on': mode === 'copy' }">
-        <button
-          type="button"
-          class="copy__radio"
-          role="radio"
-          :aria-checked="mode === 'copy'"
-          data-test="wave-copy-choice-copy"
-          @click="mode = 'copy'"
-        >
-          <v-icon
-            :icon="mode === 'copy' ? 'mdi-radiobox-marked' : 'mdi-radiobox-blank'"
-            :color="mode === 'copy' ? 'primary' : undefined"
-            aria-hidden="true"
-          />
-          <span class="copy__titles">
-            <span class="copy__title">{{ t('app.waves.copy.copy.title') }}</span>
-            <span class="copy__hint">{{ t('app.waves.copy.copy.hint') }}</span>
-          </span>
-        </button>
-        <div v-if="mode === 'copy'" class="copy__body">
-          <p
-            v-if="!loadingWaves && items.length === 0"
-            class="copy__hint"
-            data-test="wave-copy-none"
+        <div class="copy__head">
+          <button
+            type="button"
+            class="copy__radio"
+            role="radio"
+            :aria-checked="mode === 'copy'"
+            data-test="wave-copy-choice-copy"
+            @click="mode = 'copy'"
           >
-            {{ t('app.waves.copy.noWaves') }}
-          </p>
-          <v-select
-            v-else
-            :model-value="choice.wave"
-            :items="items"
-            item-title="title"
-            item-value="value"
-            :label="t('app.waves.copy.wave')"
-            :loading="loadingWaves"
-            variant="outlined"
-            density="compact"
-            hide-details
-            :menu-props="menuProps"
-            data-test="wave-copy-wave"
-            @update:model-value="pick"
-          />
+            <v-icon
+              :icon="mode === 'copy' ? 'mdi-radiobox-marked' : 'mdi-radiobox-blank'"
+              :color="mode === 'copy' ? 'primary' : undefined"
+              aria-hidden="true"
+            />
+            <span class="copy__titles">
+              <span class="copy__title">{{ t('app.waves.copy.copy.title') }}</span>
+              <span class="copy__hint">{{ t('app.waves.copy.copy.hint') }}</span>
+            </span>
+          </button>
+          <template v-if="mode === 'copy'">
+            <p
+              v-if="!loadingWaves && items.length === 0"
+              class="copy__hint"
+              data-test="wave-copy-none"
+            >
+              {{ t('app.waves.copy.noWaves') }}
+            </p>
+            <v-select
+              v-else
+              class="copy__select"
+              :model-value="choice.wave"
+              :items="items"
+              item-title="title"
+              item-value="value"
+              :label="t('app.waves.copy.wave')"
+              :loading="loadingWaves"
+              variant="outlined"
+              density="compact"
+              hide-details
+              :menu-props="menuProps"
+              data-test="wave-copy-wave"
+              @update:model-value="pick"
+            />
+          </template>
+        </div>
+        <div v-if="mode === 'copy'" class="copy__body">
           <v-skeleton-loader
             v-if="loadingPreview"
             type="list-item@3"
@@ -280,8 +285,22 @@ onMounted(loadWaves)
   color: inherit;
   font: inherit;
 }
+.copy__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.copy__head .copy__radio {
+  flex: 1 1 220px;
+  width: auto;
+}
+.copy__select {
+  flex: 0 1 240px;
+  min-width: 160px;
+}
 .copy__card {
-  padding: 12px 16px;
+  padding: 16px;
   border: 1px solid rgb(var(--v-theme-border-color));
   border-radius: 10px;
 }
@@ -305,9 +324,9 @@ onMounted(loadWaves)
 .copy__body {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
   padding-inline-start: 30px;
-  padding-block-start: 8px;
+  padding-block-start: 14px;
 }
 .copy__lines {
   display: flex;

@@ -38,7 +38,7 @@ const hint = computed(() => {
     <ol class="sbar__chain" :aria-label="t('app.strategy.scripts.review.barLabel')">
       <template v-for="(s, i) in steps" :key="s">
         <li v-if="i > 0" class="sbar__chev" aria-hidden="true">
-          <v-icon icon="mdi-chevron-right" size="14" />
+          <v-icon icon="mdi-chevron-right" size="12" />
         </li>
         <li
           class="sbar__pill"
@@ -47,7 +47,7 @@ const hint = computed(() => {
           :data-test="i === at ? 'script-status-pill' : `script-step-${s}`"
           :data-status="i === at ? s : undefined"
         >
-          <v-icon v-if="i < at" icon="mdi-check" size="12" aria-hidden="true" />
+          <v-icon v-if="i < at" icon="mdi-check" size="13" aria-hidden="true" />
           <span v-else class="sbar__dot" aria-hidden="true" />
           {{ t(`app.strategy.scripts.review.status.${s}`) }}
         </li>
@@ -129,39 +129,42 @@ const hint = computed(() => {
 .sbar__pill {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 5px 8px;
+  gap: 6px;
+  padding: 5px 6px;
   border-radius: 9999px;
-  background: rgb(var(--v-theme-surface-bright));
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 400;
   line-height: normal;
   color: rgb(var(--v-theme-on-surface-variant));
 }
 .sbar__dot {
-  width: 6px;
-  height: 6px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
   background: currentcolor;
   opacity: 0.55;
 }
 .sbar__pill--on.sbar__pill--info {
-  background: rgba(var(--v-theme-info), 0.16);
+  background: rgba(var(--v-theme-info), 0.15);
   color: rgb(var(--v-theme-info));
 }
 .sbar__pill--on.sbar__pill--warning {
-  background: rgba(var(--v-theme-warning), 0.16);
+  background: rgba(var(--v-theme-warning), 0.15);
   color: rgb(var(--v-theme-warning));
 }
 .sbar__pill--on.sbar__pill--error {
-  background: rgba(var(--v-theme-error), 0.16);
+  background: rgba(var(--v-theme-error), 0.15);
   color: rgb(var(--v-theme-error));
 }
 .sbar__pill--on.sbar__pill--success {
-  background: rgba(var(--v-theme-success), 0.16);
+  background: rgba(var(--v-theme-success), 0.15);
   color: rgb(var(--v-theme-success));
 }
 .sbar__pill--on {
+  font-weight: 600;
+}
+.sbar__pill--on.sbar__pill--neutral {
+  background: rgb(var(--v-theme-surface-bright));
   color: rgb(var(--v-theme-on-surface));
 }
 .sbar__acts {
