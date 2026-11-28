@@ -54,6 +54,7 @@ final class NotePresenter
             'attributes' => [
                 'step' => $n->step,
                 'market' => $n->market?->ulid,
+                'script' => $n->script?->ulid,
                 'body' => $n->body,
                 'author' => $activeAuthor === null ? null : ['id' => $activeAuthor->ulid, 'name' => (string) $activeAuthor->name],
                 'author_is_former' => $activeAuthor === null,

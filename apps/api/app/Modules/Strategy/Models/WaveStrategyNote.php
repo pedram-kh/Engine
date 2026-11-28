@@ -31,6 +31,7 @@ use Illuminate\Support\Carbon;
  * @property Carbon|null $edited_at
  * @property Carbon $created_at
  * @property-read WaveMarket|null $market
+ * @property-read WaveScript|null $script
  * @property-read User|null $author
  */
 final class WaveStrategyNote extends Model
@@ -51,6 +52,12 @@ final class WaveStrategyNote extends Model
     public function market(): BelongsTo
     {
         return $this->belongsTo(WaveMarket::class, 'market_id');
+    }
+
+    /** @return BelongsTo<WaveScript, $this> */
+    public function script(): BelongsTo
+    {
+        return $this->belongsTo(WaveScript::class, 'script_id');
     }
 
     /** @return BelongsTo<User, $this> */

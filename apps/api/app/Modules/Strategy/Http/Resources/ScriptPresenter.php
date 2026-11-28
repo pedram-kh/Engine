@@ -81,6 +81,7 @@ final class ScriptPresenter
         $liveIds = $scripts->whereNotNull('wave_creator_id')->pluck('id')->all();
         $latestOf = ScriptVersionRules::latestOf($liveIds);
         $approvedOf = ScriptVersionRules::approvedVersions($liveIds);
+        $noteOf = NoteService::countsByScript($wave, $liveIds);
 
         $out = [];
         foreach ($slots as $slot) {
@@ -98,6 +99,7 @@ final class ScriptPresenter
                     'number' => $s->number,
                     'status' => $s->status->value,
                     'review' => ScriptVersionRules::summary($s, $latestOf, $approvedOf[$s->id] ?? null),
+                    'notes' => $noteOf[$s->id] ?? 0,
                     'hooks' => (int) $s->getAttribute('hooks_count'),
                     'duration_seconds' => $s->duration_seconds,
                     'revision' => $s->revision,

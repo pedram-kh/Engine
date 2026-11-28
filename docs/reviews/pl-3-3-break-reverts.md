@@ -24,3 +24,7 @@ Each gate is broken on purpose, the test is seen to fail, and the break is rever
 
 - `ScriptDecisionService` moves the status on any version (not only the latest) → `ScriptDecisionTest` fails. Reverted.
 - `decideScripts` returns true for every agency role → the staff-refused test fails. Reverted.
+
+## S5 — notes per script
+
+- The thread query ignores `script_id` (script and market threads merge) → `ScriptNotesTest` fails. Reverted.

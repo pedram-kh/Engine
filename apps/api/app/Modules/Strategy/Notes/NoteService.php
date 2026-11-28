@@ -10,6 +10,7 @@ use App\Modules\Audit\Facades\Audit;
 use App\Modules\Brands\Models\Brand;
 use App\Modules\Identity\Models\User;
 use App\Modules\Strategy\Features\CreatorsScriptsEnabled;
+use App\Modules\Strategy\Models\WaveScript;
 use App\Modules\Strategy\Models\WaveStrategyNote;
 use App\Modules\Strategy\Services\PersonaService;
 use App\Modules\Strategy\Services\StrategyGuard;
@@ -43,23 +44,25 @@ final class NoteService
     /**
      * @return Collection<int, WaveStrategyNote>
      */
-    public function thread(Wave $wave, string $step, ?string $marketUlid): Collection
+    public function thread(Wave $wave, string $step, ?string $marketUlid, ?string $scriptUlid = null): Collection
     {
         $market = $this->scope($wave, $step, $marketUlid);
+        $script = $this->scriptScope($wave, $step, $market, $scriptUlid, false);
 
-        return $this->query($wave, $step, $market?->id)->with('author')->orderBy('created_at')->orderBy('id')->get();
+        return $this->query($wave, $step, $market?->id, $script?->id)->with(['author', 'market', 'script'])->orderBy('created_at')->orderBy('id')->get();
     }
 
-    public function create(Brand $brand, Wave $wave, User $actor, string $step, ?string $marketUlid, string $body): WaveStrategyNote
+    public function create(Brand $brand, Wave $wave, User $actor, string $step, ?string $marketUlid, string $body, ?string $scriptUlid = null): WaveStrategyNote
     {
         StrategyGuard::assertBrandWritable($brand);
 
-        return DB::transaction(function () use ($wave, $actor, $step, $marketUlid, $body): WaveStrategyNote {
+        return DB::transaction(function () use ($wave, $actor, $step, $marketUlid, $body, $scriptUlid): WaveStrategyNote {
             $locked = StrategyGuard::lockWave($wave);
             $market = $this->scope($locked, $step, $marketUlid);
+            $script = $this->scriptScope($locked, $step, $market, $scriptUlid, true);
             $text = $this->body($body);
 
-            if ($this->query($locked, $step, $market?->id)->count() >= self::THREAD_MAX) {
+            if ($this->query($locked, $step, $market?->id, $script?->id)->count() >= self::THREAD_MAX) {
                 throw StrategyRuleViolation::noteThreadFull();
             }
 
@@ -68,6 +71,7 @@ final class NoteService
                 'wave_id' => $locked->id,
                 'step' => $step,
                 'market_id' => $market?->id,
+                'script_id' => $script?->id,
                 'author_user_id' => $actor->id,
                 'body' => $text,
             ]);
@@ -77,7 +81,9 @@ final class NoteService
                 actor: $actor,
                 subject: $note,
                 // Literal keys on purpose (AuditPayloadKeysGuardTest reads them statically). The length, never the text.
-                metadata: ['wave' => $locked->ulid, 'step' => $step, 'market' => $market?->ulid, 'length' => mb_strlen($text)],
+                metadata: $script === null
+                    ? ['wave' => $locked->ulid, 'step' => $step, 'market' => $market?->ulid, 'length' => mb_strlen($text)]
+                    : ['wave' => $locked->ulid, 'step' => $step, 'market' => $market?->ulid, 'script' => $script->ulid, 'length' => mb_strlen($text)],
                 agencyId: $locked->agency_id,
             );
 
@@ -108,7 +114,9 @@ final class NoteService
                 action: AuditAction::WaveStrategyNoteUpdated,
                 actor: $actor,
                 subject: $note,
-                metadata: ['wave' => $locked->ulid, 'step' => $note->step, 'market' => $note->market?->ulid, 'length' => mb_strlen($text)],
+                metadata: $note->script_id === null
+                    ? ['wave' => $locked->ulid, 'step' => $note->step, 'market' => $note->market?->ulid, 'length' => mb_strlen($text)]
+                    : ['wave' => $locked->ulid, 'step' => $note->step, 'market' => $note->market?->ulid, 'script' => $note->script?->ulid, 'length' => mb_strlen($text)],
                 agencyId: $locked->agency_id,
             );
 
@@ -131,13 +139,16 @@ final class NoteService
             $length = mb_strlen($note->body);
             $marketUlid = $note->market?->ulid;
             $step = $note->step;
+            $scriptUlid = $note->script?->ulid;
             $note->delete();
 
             Audit::log(
                 action: AuditAction::WaveStrategyNoteDeleted,
                 actor: $actor,
                 subject: $locked,
-                metadata: ['wave' => $locked->ulid, 'step' => $step, 'market' => $marketUlid, 'length' => $length],
+                metadata: $scriptUlid === null
+                    ? ['wave' => $locked->ulid, 'step' => $step, 'market' => $marketUlid, 'length' => $length]
+                    : ['wave' => $locked->ulid, 'step' => $step, 'market' => $marketUlid, 'script' => $scriptUlid, 'length' => $length],
                 agencyId: $locked->agency_id,
             );
         });
@@ -195,7 +206,7 @@ final class NoteService
      */
     public static function countForMarketStep(Wave $wave, string $step, int $marketId): int
     {
-        return WaveStrategyNote::query()->where('wave_id', $wave->id)->where('step', $step)->where('market_id', $marketId)->count();
+        return WaveStrategyNote::query()->where('wave_id', $wave->id)->where('step', $step)->where('market_id', $marketId)->whereNull('script_id')->count();
     }
 
     /**
@@ -235,11 +246,52 @@ final class NoteService
     }
 
     /**
+     * PL-3.3: the notes of each script in a market, one grouped read (the rail's per-script "Notes (n)").
+     *
+     * @param  list<int>  $scriptIds
+     * @return array<int, int> script id => notes
+     */
+    public static function countsByScript(Wave $wave, array $scriptIds): array
+    {
+        if ($scriptIds === []) {
+            return [];
+        }
+
+        /** @var array<int, int> $counts */
+        $counts = WaveStrategyNote::query()->where('wave_id', $wave->id)->whereIn('script_id', $scriptIds)
+            ->selectRaw('script_id, count(*) as n')->groupBy('script_id')->orderBy('script_id')->pluck('n', 'script_id')
+            ->map(static fn (mixed $n): int => (int) $n)->all();
+
+        return $counts;
+    }
+
+    /**
+     * A script's own thread: only the `scripts` step, only with a market, and the script must be of that market. A script with no
+     * `script` given means the market-level thread. Reads see archived scripts; writes need a live one (404 otherwise).
+     */
+    private function scriptScope(Wave $wave, string $step, ?WaveMarket $market, ?string $scriptUlid, bool $write): ?WaveScript
+    {
+        if ($scriptUlid === null) {
+            return null;
+        }
+        if ($step !== WaveScriptStepState::STEP || $market === null) {
+            throw StrategyRuleViolation::conflict404();
+        }
+        $script = WaveScript::query()->where('wave_id', $wave->id)->where('market_id', $market->id)->where('ulid', $scriptUlid)->first();
+        if ($script === null || $script->wave_creator_id === null && $write || $write && $script->archived_at !== null) {
+            throw StrategyRuleViolation::conflict404();
+        }
+
+        return $script;
+    }
+
+    /**
      * @return Builder<WaveStrategyNote>
      */
-    private function query(Wave $wave, string $step, ?int $marketId)
+    private function query(Wave $wave, string $step, ?int $marketId, ?int $scriptId = null)
     {
         $q = WaveStrategyNote::query()->where('wave_id', $wave->id)->where('step', $step);
+        $q = $scriptId === null ? $q->whereNull('script_id') : $q->where('script_id', $scriptId);
 
         return $marketId === null ? $q->whereNull('market_id') : $q->where('market_id', $marketId);
     }

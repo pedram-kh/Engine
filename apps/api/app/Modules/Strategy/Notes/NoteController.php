@@ -39,12 +39,13 @@ final class NoteController
         $data = Validator::make($request->query(), [
             'step' => ['required', 'string', 'max:16'],
             'market' => ['sometimes', 'nullable', 'string', 'size:26'],
+            'script' => ['sometimes', 'nullable', 'string', 'size:26'],
         ])->validate();
         /** @var User $viewer */
         $viewer = $request->user();
 
         try {
-            $thread = $this->notes->thread($model, (string) $data['step'], $data['market'] ?? null);
+            $thread = $this->notes->thread($model, (string) $data['step'], $data['market'] ?? null, $data['script'] ?? null);
         } catch (StrategyRuleViolation $e) {
             return $this->refuse($request, $e);
         }
@@ -65,17 +66,18 @@ final class NoteController
         $data = Validator::make($request->all(), [
             'step' => ['required', 'string', 'max:16'],
             'market' => ['sometimes', 'nullable', 'string', 'size:26'],
+            'script' => ['sometimes', 'nullable', 'string', 'size:26'],
             'body' => ['required', 'string'],
         ])->validate();
         /** @var User $actor */
         $actor = $request->user();
 
         try {
-            $note = $this->notes->create($brand, $model, $actor, (string) $data['step'], $data['market'] ?? null, (string) $data['body']);
+            $note = $this->notes->create($brand, $model, $actor, (string) $data['step'], $data['market'] ?? null, (string) $data['body'], $data['script'] ?? null);
         } catch (StrategyRuleViolation $e) {
             return $this->refuse($request, $e);
         }
-        $note->load('market');
+        $note->load(['market', 'script']);
 
         return response()->json(['data' => NotePresenter::one($note, $actor, true, true)], Response::HTTP_CREATED);
     }
@@ -99,7 +101,7 @@ final class NoteController
         } catch (StrategyRuleViolation $e) {
             return $this->refuse($request, $e);
         }
-        $updated->load('market');
+        $updated->load(['market', 'script']);
 
         return response()->json(['data' => NotePresenter::one($updated, $actor, true, true)]);
     }
