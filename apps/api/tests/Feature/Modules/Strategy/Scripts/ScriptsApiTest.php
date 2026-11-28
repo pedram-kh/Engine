@@ -49,6 +49,8 @@ it('G1: every scripts route answers 404 not_found with the sprint flag off, and 
         ['GET', "{$u}/images/{$u}/file"], ['GET', "{$u}/images/{$u}/thumbnail"], ['DELETE', "{$u}/images/{$u}"],
         // PL-3.3: the review status.
         ['POST', "{$u}/status"],
+        ['GET', "{$u}/versions"], ['POST', "{$u}/versions"], ['GET', "{$u}/versions/1"],
+        ['GET', "{$u}/versions/1/images/{$u}/file"], ['GET', "{$u}/versions/1/images/{$u}/thumbnail"],
     ];
     // The table is checked against the router: a new scripts route fails here until it is added.
     $registered = collect(app('router')->getRoutes()->getRoutes())->filter(static fn ($r): bool => str_contains($r->uri(), '/strategy/scripts'))
@@ -512,7 +514,7 @@ it('G15: audit rows: literal payloads with ids, number, counts and field names; 
     // archive, restore, archive and delete: literal keys (wave, market, script, number, creator_id; hooks on the delete), no text
     expect(data_get($meta, '6'))->toBe(['wave' => $w['wave']->ulid, 'market' => $w['mk']['SK'], 'script' => $id, 'number' => 1, 'creator_id' => $slot->creator_id])
         ->and(data_get($meta, '7'))->toBe(['wave' => $w['wave']->ulid, 'market' => $w['mk']['SK'], 'script' => $id, 'number' => 1, 'creator_id' => $slot->creator_id])
-        ->and(data_get($meta, '9.hooks'))->toBe(4)->and(array_keys($meta[9]))->toBe(['wave', 'market', 'script', 'number', 'creator_id', 'hooks', 'lines', 'images'])
+        ->and(data_get($meta, '9.hooks'))->toBe(4)->and(array_keys($meta[9]))->toBe(['wave', 'market', 'script', 'number', 'creator_id', 'hooks', 'lines', 'images', 'versions', 'decisions'])
         ->and(WaveScriptHook::query()->count())->toBe(0)->and(WaveScriptHookText::query()->count())->toBe(0);
 });
 

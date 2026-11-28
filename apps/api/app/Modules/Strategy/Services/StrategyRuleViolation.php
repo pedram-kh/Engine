@@ -479,4 +479,12 @@ final class StrategyRuleViolation extends RuntimeException
     {
         return new self('script.status_move_refused', 'That move is not allowed from the current status.', 422, ['from' => $from, 'to' => $to]);
     }
+
+    /** A send while one or more uploads of the script are still in flight: a half-uploaded picture must not be frozen as missing. */
+    public static function scriptImagesPending(int $count): self
+    {
+        $words = $count === 1 ? '1 image is' : "{$count} images are";
+
+        return new self('script.images_pending', "{$words} still uploading. Wait a moment and send again.", 422, ['pending' => $count]);
+    }
 }

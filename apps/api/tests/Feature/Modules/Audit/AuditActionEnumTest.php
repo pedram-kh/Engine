@@ -285,6 +285,7 @@ it('AuditAction catalogue lists every Sprint 1-6 auth + user + mfa + brand + inv
         'wave_script_image.removed',
         'wave_script_image.reordered',
         'wave_script.status_changed',
+        'wave_script_version.sent',
         // AH-092, chunk B — campaign attachments (linking a Files-library
         // file to a campaign). Audit-only; no NotificationType tie.
         'campaign_attachment.added',

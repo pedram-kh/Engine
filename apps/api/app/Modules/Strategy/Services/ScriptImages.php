@@ -5,9 +5,12 @@ declare(strict_types=1);
 namespace App\Modules\Strategy\Services;
 
 use App\Modules\Strategy\Models\WaveScript;
+use App\Modules\Strategy\Models\WaveScriptDecision;
 use App\Modules\Strategy\Models\WaveScriptImage;
+use App\Modules\Strategy\Models\WaveScriptVersionImage;
 use App\Modules\Strategy\StrategyLimits;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
 /**
@@ -56,8 +59,38 @@ final class ScriptImages
     }
 
     /**
-     * Delete the OBJECTS of these images first; only when every delete is confirmed (a missing object is a success) are the rows
-     * deleted. A failure throws before any row is touched, so nothing in the database changes and the person retries.
+     * The shared-object rule (PL-3.3, ruling 6): a stored object is deleted ONLY when no live image row and no version image row
+     * points at its key. Of the keys the given rows own, those still held by something else: a version row (the frozen copy of
+     * a sent script shares the live image's objects), or a live row that is not one of the rows going away. Checked under the wave
+     * lock the callers already hold.
+     *
+     * @param  Collection<int, WaveScriptImage>  $going
+     * @param  list<string>  $keys
+     * @return list<string>
+     */
+    public static function stillReferenced(Collection $going, array $keys, bool $versionsGoToo = false): array
+    {
+        if ($keys === []) {
+            return [];
+        }
+        $held = [];
+        if (! $versionsGoToo) {
+            $held = WaveScriptVersionImage::query()->where(static function ($q) use ($keys): void {
+                $q->whereIn('storage_key', $keys)->orWhereIn('thumb_key', $keys);
+            })->get(['storage_key', 'thumb_key'])->flatMap(static fn ($r): array => [$r->storage_key, $r->thumb_key])->filter()->all();
+        }
+        $goingIds = $going->pluck('id')->all();
+        $live = WaveScriptImage::query()->whereNotIn('id', $goingIds)->where(static function ($q) use ($keys): void {
+            $q->whereIn('storage_key', $keys)->orWhereIn('thumb_key', $keys);
+        })->get(['storage_key', 'thumb_key'])->flatMap(static fn ($r): array => [$r->storage_key, $r->thumb_key])->filter()->all();
+
+        return array_values(array_unique(array_intersect($keys, [...$held, ...$live])));
+    }
+
+    /**
+     * Delete the OBJECTS of these images first, except those a version (or another live row) still points at (see
+     * {@see self::stillReferenced()}); only when every delete is confirmed (a missing object is a success) are the rows deleted.
+     * A failure throws before any row is touched, so nothing in the database changes and the person retries.
      *
      * @param  Collection<int, WaveScriptImage>  $images
      */
@@ -67,6 +100,7 @@ final class ScriptImages
         foreach ($images as $image) {
             array_push($keys, ...ScriptImageStorage::keysOf($image));
         }
+        $keys = array_values(array_diff($keys, self::stillReferenced($images, $keys)));
         if (! ConceptImageStorage::deleteAll($keys)) {
             throw StrategyRuleViolation::scriptImageDeleteFailed();
         }
@@ -83,10 +117,45 @@ final class ScriptImages
         return self::purge(self::ofBlock($scriptId, $hookId, $lineId));
     }
 
-    /** Delete every image of a script (permanent delete), objects first. Returns how many. */
+    /**
+     * Delete every image of a script (permanent delete), objects first. The script goes for good, and its versions with it, so
+     * the objects of the LIVE rows and of the VERSION rows are all released together (each key once); then the version image rows
+     * and the live image rows. Returns how many live images. The decisions and the versions themselves are removed by
+     * {@see self::purgeVersions()}, called by the deleter between the two.
+     */
     public static function purgeScript(int $scriptId): int
     {
-        return self::purge(WaveScriptImage::query()->where('script_id', $scriptId)->orderBy('id')->get());
+        $live = WaveScriptImage::query()->where('script_id', $scriptId)->orderBy('id')->get();
+        $keys = [];
+        foreach ($live as $image) {
+            array_push($keys, ...ScriptImageStorage::keysOf($image));
+        }
+        foreach (WaveScriptVersionImage::query()->where('script_id', $scriptId)->get(['storage_key', 'thumb_key']) as $row) {
+            array_push($keys, ...array_values(array_filter([$row->storage_key, $row->thumb_key])));
+        }
+        if (! ConceptImageStorage::deleteAll(array_values(array_unique($keys)))) {
+            throw StrategyRuleViolation::scriptImageDeleteFailed();
+        }
+        WaveScriptVersionImage::query()->where('script_id', $scriptId)->delete();
+        foreach ($live as $image) {
+            $image->delete();
+        }
+
+        return $live->count();
+    }
+
+    /**
+     * The decisions and the versions of a script that is being deleted for good (after {@see self::purgeScript()} took the
+     * version images). Returns the counts for the audit row.
+     *
+     * @return array{versions: int, decisions: int}
+     */
+    public static function purgeVersions(int $scriptId): array
+    {
+        $decisions = WaveScriptDecision::query()->where('script_id', $scriptId)->delete();
+        $versions = DB::table('wave_script_versions')->where('script_id', $scriptId)->delete();
+
+        return ['versions' => (int) $versions, 'decisions' => (int) $decisions];
     }
 
     /**

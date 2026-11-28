@@ -12,8 +12,12 @@ use App\Modules\Strategy\Enums\ScriptStatus;
 use App\Modules\Strategy\Features\CreatorsScriptsEnabled;
 use App\Modules\Strategy\Http\Controllers\Concerns\ResolvesStrategyRoute;
 use App\Modules\Strategy\Http\Resources\ScriptPresenter;
+use App\Modules\Strategy\Http\Resources\ScriptVersionPresenter;
 use App\Modules\Strategy\Models\WaveScript;
+use App\Modules\Strategy\Models\WaveScriptVersionImage;
+use App\Modules\Strategy\Services\ScriptImageStorage;
 use App\Modules\Strategy\Services\ScriptStatusService;
+use App\Modules\Strategy\Services\ScriptVersionService;
 use App\Modules\Strategy\Services\StrategyRuleViolation;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -21,6 +25,7 @@ use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 /**
  * PL-3.3 — review of a script: its status, its versions and the client's decisions. Order in every action: ALL THREE flags
@@ -31,7 +36,7 @@ final class ScriptReviewController
 {
     use ResolvesStrategyRoute;
 
-    public function __construct(private readonly ScriptStatusService $status) {}
+    public function __construct(private readonly ScriptStatusService $status, private readonly ScriptVersionService $versions) {}
 
     /** A manual move: Draft to Internal review, Changes requested to Internal review, back to Draft. Every agency role. */
     public function status(Request $request, Agency $agency, Brand $brand, string $wave, string $script): JsonResponse
@@ -58,6 +63,112 @@ final class ScriptReviewController
         }
 
         return response()->json(['data' => ScriptPresenter::script($row->refresh())]);
+    }
+
+    /** The versions of a script, newest first. A script that was archived keeps its versions readable. */
+    public function versions(Request $request, Agency $agency, Brand $brand, string $wave, string $script): JsonResponse
+    {
+        if ($off = $this->flagOff($request)) {
+            return $off;
+        }
+        $this->assertBrand($brand, $agency);
+        $model = $this->findWave($wave, $agency, $brand);
+        Gate::authorize('view', WaveScript::class);
+
+        $row = WaveScript::query()->where('wave_id', $model->id)->where('ulid', $script)->first();
+        if ($row === null) {
+            return ErrorResponse::single($request, Response::HTTP_NOT_FOUND, 'not_found', 'Not found.');
+        }
+
+        return response()->json(['data' => ScriptVersionPresenter::list($row)]);
+    }
+
+    /** SEND: freeze the script as the next version and move it to Client review. Every agency role. */
+    public function send(Request $request, Agency $agency, Brand $brand, string $wave, string $script): JsonResponse
+    {
+        if ($off = $this->flagOff($request)) {
+            return $off;
+        }
+        $this->assertBrand($brand, $agency);
+        $model = $this->findWave($wave, $agency, $brand);
+        Gate::authorize('manageScripts', WaveScript::class);
+        /** @var User $actor */
+        $actor = $request->user();
+
+        try {
+            $version = $this->versions->send($brand, $model, $actor, $script);
+        } catch (StrategyRuleViolation $e) {
+            return $this->refuse($request, $e);
+        }
+        $row = WaveScript::query()->whereKey($version->script_id)->firstOrFail();
+
+        return response()->json(['data' => ScriptVersionPresenter::one($version, $row), 'meta' => ['script' => ScriptPresenter::script($row)]], Response::HTTP_CREATED);
+    }
+
+    /** One version: the snapshot in the live shape and its decisions. */
+    public function version(Request $request, Agency $agency, Brand $brand, string $wave, string $script, int $number): JsonResponse
+    {
+        if ($off = $this->flagOff($request)) {
+            return $off;
+        }
+        $this->assertBrand($brand, $agency);
+        $model = $this->findWave($wave, $agency, $brand);
+        Gate::authorize('view', WaveScript::class);
+
+        try {
+            $version = ScriptVersionService::find($model, $script, $number);
+        } catch (StrategyRuleViolation $e) {
+            return $this->refuse($request, $e);
+        }
+
+        return response()->json(['data' => ScriptVersionPresenter::one($version, WaveScript::query()->whereKey($version->script_id)->firstOrFail())]);
+    }
+
+    public function versionImageFile(Request $request, Agency $agency, Brand $brand, string $wave, string $script, int $number, string $image): StreamedResponse|JsonResponse
+    {
+        return $this->streamVersionImage($request, $agency, $brand, $wave, $script, $number, $image, thumbnail: false);
+    }
+
+    public function versionImageThumbnail(Request $request, Agency $agency, Brand $brand, string $wave, string $script, int $number, string $image): StreamedResponse|JsonResponse
+    {
+        return $this->streamVersionImage($request, $agency, $brand, $wave, $script, $number, $image, thumbnail: true);
+    }
+
+    private function streamVersionImage(Request $request, Agency $agency, Brand $brand, string $wave, string $script, int $number, string $image, bool $thumbnail): StreamedResponse|JsonResponse
+    {
+        if ($off = $this->flagOff($request)) {
+            return $off;
+        }
+        $this->assertBrand($brand, $agency);
+        $model = $this->findWave($wave, $agency, $brand);
+        Gate::authorize('view', WaveScript::class);
+
+        try {
+            $version = ScriptVersionService::find($model, $script, $number);
+        } catch (StrategyRuleViolation $e) {
+            return $this->refuse($request, $e);
+        }
+        $img = WaveScriptVersionImage::query()->where('version_id', $version->id)->where('ulid', $image)->first();
+        $key = $thumbnail ? $img?->thumb_key : $img?->storage_key;
+        $disk = ScriptImageStorage::disk();
+        $stream = ($img === null || $key === null || ! $disk->exists($key)) ? null : $disk->readStream($key);
+        if (! is_resource($stream)) {
+            return ErrorResponse::single($request, Response::HTTP_NOT_FOUND, 'not_found', 'Not found.');
+        }
+
+        $mime = $thumbnail ? 'image/jpeg' : (string) $img->mime_type;
+        $attachment = ! $thumbnail && $request->boolean('download');
+        $name = $thumbnail ? 'thumbnail.jpg' : preg_replace('/[^A-Za-z0-9._ -]/', '_', $img->original_filename);
+
+        return response()->stream(static function () use ($stream): void {
+            fpassthru($stream);
+            fclose($stream);
+        }, 200, [
+            'Content-Type' => $mime,
+            'X-Content-Type-Options' => 'nosniff',
+            'Cache-Control' => 'private, max-age=300',
+            'Content-Disposition' => ($attachment ? 'attachment' : 'inline').'; filename="'.$name.'"',
+        ]);
     }
 
     /** All three flags, read the sprint flag FIRST (it short-circuits). */

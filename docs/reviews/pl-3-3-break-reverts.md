@@ -15,3 +15,7 @@ Each gate is broken on purpose, the test is seen to fail, and the break is rever
 | `ScriptStatusService::apply` bumps `revision` on a status move | FAILED (the "status move does not move revision" test). Reverted; green. |
 | allow Draft to Draft in the manual table                       | FAILED (refused moves test). Reverted; green.                            |
 | ignore `expected_from` (`if (false)`)                          | FAILED (409 test). Reverted; green.                                      |
+
+## S3 — versions
+
+- `ScriptImages::purge` ignores `stillReferenced` (deletes shared objects with the live image) → `ScriptVersionsTest` G4 fails (version image no longer streams). Reverted.

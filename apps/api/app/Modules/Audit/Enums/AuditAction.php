@@ -635,6 +635,7 @@ enum AuditAction: string
     // move, counts, flags. NEVER a client name, note, comment or any script text (`has_note`, `has_comment` only). Erasure: ids,
     // numbers and counts only; the three new tables are decided in the ErasureRegistry.
     case WaveScriptStatusChanged = 'wave_script.status_changed';
+    case WaveScriptVersionSent = 'wave_script_version.sent';
 
     // Campaign attachments from the Files library, chunk B (AH-092). A
     // linkage action on the campaign, not a library action on the file — the

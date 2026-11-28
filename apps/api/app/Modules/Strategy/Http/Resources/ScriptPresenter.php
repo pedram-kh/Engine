@@ -19,6 +19,7 @@ use App\Modules\Strategy\Services\ScriptBriefReader;
 use App\Modules\Strategy\Services\ScriptCodes;
 use App\Modules\Strategy\Services\ScriptEstimate;
 use App\Modules\Strategy\Services\ScriptLanguages;
+use App\Modules\Strategy\Services\ScriptVersionRules;
 use App\Modules\Strategy\Services\WaveScriptStepState;
 use App\Modules\Strategy\StrategyLimits;
 use App\Modules\Waves\Models\Wave;
@@ -77,6 +78,9 @@ final class ScriptPresenter
             ->where('wave_id', $wave->id)->whereIn('creator_id', $creatorIds)
             ->withCount('hooks')->orderBy('number')->get();
         $notes = NoteService::countForMarketStep($wave, WaveScriptStepState::STEP, $market->id);
+        $liveIds = $scripts->whereNotNull('wave_creator_id')->pluck('id')->all();
+        $latestOf = ScriptVersionRules::latestOf($liveIds);
+        $approvedOf = ScriptVersionRules::approvedVersions($liveIds);
 
         $out = [];
         foreach ($slots as $slot) {
@@ -93,6 +97,7 @@ final class ScriptPresenter
                     'id' => $s->ulid,
                     'number' => $s->number,
                     'status' => $s->status->value,
+                    'review' => ScriptVersionRules::summary($s, $latestOf, $approvedOf[$s->id] ?? null),
                     'hooks' => (int) $s->getAttribute('hooks_count'),
                     'duration_seconds' => $s->duration_seconds,
                     'revision' => $s->revision,
@@ -176,6 +181,7 @@ final class ScriptPresenter
             'id' => $script->ulid,
             'number' => $script->number,
             'status' => $script->status->value,
+            'review' => ScriptVersionRules::summary($script, ScriptVersionRules::latestOf([$script->id]), ScriptVersionRules::approvedVersions([$script->id])[$script->id] ?? null),
             'revision' => $script->revision,
             'archived' => $script->isArchived(),
             'market' => (string) WaveMarket::query()->whereKey($script->market_id)->value('ulid'),
@@ -378,7 +384,7 @@ final class ScriptPresenter
     }
 
     /** The API path of the script (image URLs hang on it). One query. */
-    private static function scriptBase(WaveScript $script): string
+    public static function scriptBase(WaveScript $script): string
     {
         $ids = DB::table('waves')->join('brands', 'brands.id', '=', 'waves.brand_id')->join('agencies', 'agencies.id', '=', 'waves.agency_id')
             ->where('waves.id', $script->wave_id)->first(['agencies.ulid as agency', 'brands.ulid as brand', 'waves.ulid as wave']);

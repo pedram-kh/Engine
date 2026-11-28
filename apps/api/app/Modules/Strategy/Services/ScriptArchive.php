@@ -156,6 +156,7 @@ final class ScriptArchive
         $hooks = WaveScriptHook::query()->where('script_id', $script->id)->count();
         $lines = WaveScriptLine::query()->where('script_id', $script->id)->count();
         $images = ScriptImages::purgeScript($script->id);
+        $gone = ScriptImages::purgeVersions($script->id);
         WaveScriptBroll::query()->where('script_id', $script->id)->delete();
         WaveScriptLineText::query()->where('script_id', $script->id)->delete();
         WaveScriptLine::query()->where('script_id', $script->id)->delete();
@@ -167,7 +168,7 @@ final class ScriptArchive
             action: AuditAction::WaveScriptDeleted,
             actor: $actor,
             subject: $script,
-            metadata: ['wave' => $locked->ulid, 'market' => $marketUlid, 'script' => $script->ulid, 'number' => $script->number, 'creator_id' => $script->creator_id, 'hooks' => $hooks, 'lines' => $lines, 'images' => $images],
+            metadata: ['wave' => $locked->ulid, 'market' => $marketUlid, 'script' => $script->ulid, 'number' => $script->number, 'creator_id' => $script->creator_id, 'hooks' => $hooks, 'lines' => $lines, 'images' => $images, 'versions' => $gone['versions'], 'decisions' => $gone['decisions']],
             agencyId: $locked->agency_id,
         );
     }

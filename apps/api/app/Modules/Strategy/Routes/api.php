@@ -64,6 +64,11 @@ Route::middleware(['auth:web', 'tenancy.agency', 'tenancy'])
         Route::post('scripts', [ScriptController::class, 'store'])->withTrashed()->name('waves.strategy.scripts.store');
         Route::get('scripts/{script}', [ScriptController::class, 'show'])->withTrashed()->name('waves.strategy.scripts.show');
         Route::post('scripts/{script}/status', [ScriptReviewController::class, 'status'])->withTrashed()->name('waves.strategy.scripts.status');
+        Route::get('scripts/{script}/versions', [ScriptReviewController::class, 'versions'])->withTrashed()->name('waves.strategy.scripts.versions.index');
+        Route::post('scripts/{script}/versions', [ScriptReviewController::class, 'send'])->withTrashed()->name('waves.strategy.scripts.versions.send');
+        Route::get('scripts/{script}/versions/{number}', [ScriptReviewController::class, 'version'])->whereNumber('number')->withTrashed()->name('waves.strategy.scripts.versions.show');
+        Route::get('scripts/{script}/versions/{number}/images/{image}/file', [ScriptReviewController::class, 'versionImageFile'])->whereNumber('number')->withTrashed()->name('waves.strategy.scripts.versions.images.file');
+        Route::get('scripts/{script}/versions/{number}/images/{image}/thumbnail', [ScriptReviewController::class, 'versionImageThumbnail'])->whereNumber('number')->withTrashed()->name('waves.strategy.scripts.versions.images.thumbnail');
         Route::put('scripts/{script}/brief', [ScriptController::class, 'brief'])->withTrashed()->name('waves.strategy.scripts.brief');
         Route::post('scripts/{script}/archive', [ScriptController::class, 'archive'])->withTrashed()->name('waves.strategy.scripts.archive');
         Route::post('scripts/{script}/hooks', [ScriptController::class, 'hookStore'])->withTrashed()->name('waves.strategy.scripts.hooks.store');

@@ -54,7 +54,7 @@ it('R7: no GET under the waves routes writes, on an unprovisioned wave and on an
     $params = static fn (Wave $wave): array => [
         'agency' => $w['agency']->ulid, 'brand' => $w['brand']->ulid, 'wave' => $wave->ulid,
         'concept' => $concept, 'script' => $script->ulid, 'slot' => $slot->ulid, 'market' => $w['mk']['SK'],
-        'image' => '01HZZZZZZZZZZZZZZZZZZZZZZZ',
+        'image' => '01HZZZZZZZZZZZZZZZZZZZZZZZ', 'number' => 1,
     ];
 
     $gets = collect(Route::getRoutes()->getRoutes())
