@@ -2656,6 +2656,10 @@
             "archive": "Az ügyfélnek már elküldött verziók és az ügyfél döntései megmaradnak.",
             "delete": "A törlés az ügyfélnek elküldött verziókat és az ügyfél döntéseit is törli.",
             "carry": "A már elküldött verziók a forgatókönyvnél maradnak, és jelzik, kinek küldték őket."
+          },
+          "notes": {
+            "title": "Jegyzetek ehhez a forgatókönyvhöz",
+            "open": "A forgatókönyv jegyzetei ({count})"
           }
         }
       }

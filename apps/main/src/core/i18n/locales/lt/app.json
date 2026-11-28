@@ -2656,6 +2656,10 @@
             "archive": "Klientui jau išsiųstos versijos ir kliento sprendimai išsaugomi.",
             "delete": "Ištrynus ištrinamos ir visos klientui išsiųstos versijos bei kliento sprendimai.",
             "carry": "Jau išsiųstos versijos lieka su scenarijumi ir nurodo, kam jos buvo siųstos."
+          },
+          "notes": {
+            "title": "Pastabos apie šį scenarijų",
+            "open": "Scenarijaus pastabos ({count})"
           }
         }
       }

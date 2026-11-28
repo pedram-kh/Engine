@@ -2656,6 +2656,10 @@
             "archive": "Wersje już wysłane klientowi i decyzje klienta są zachowywane.",
             "delete": "Usunięcie usuwa też wszystkie wersje wysłane klientowi i decyzje klienta.",
             "carry": "Wysłane już wersje zostają przy skrypcie i pokazują, dla kogo je wysłano."
+          },
+          "notes": {
+            "title": "Notatki do tego skryptu",
+            "open": "Notatki skryptu ({count})"
           }
         }
       }

@@ -2656,6 +2656,10 @@
             "archive": "Versiunile deja trimise clientului și deciziile clientului sunt păstrate.",
             "delete": "Ștergerea șterge și toate versiunile trimise clientului și deciziile clientului.",
             "carry": "Versiunile deja trimise rămân la script și arată pentru cine au fost trimise."
+          },
+          "notes": {
+            "title": "Note despre acest script",
+            "open": "Notele scriptului ({count})"
           }
         }
       }

@@ -2656,6 +2656,10 @@
             "archive": "Versioner, der allerede er sendt til kunden, og kundens beslutninger bevares.",
             "delete": "Sletning sletter også alle versioner, der er sendt til kunden, og kundens beslutninger.",
             "carry": "Allerede sendte versioner bliver ved scriptet og viser, hvem de blev sendt for."
+          },
+          "notes": {
+            "title": "Noter til dette script",
+            "open": "Script-noter ({count})"
           }
         }
       }

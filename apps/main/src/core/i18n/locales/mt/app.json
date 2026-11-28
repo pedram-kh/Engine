@@ -2656,6 +2656,10 @@
             "archive": "Il-verżjonijiet diġà mibgħuta lill-klijent u d-deċiżjonijiet tal-klijent jinżammu.",
             "delete": "It-tħassir iħassar ukoll kull verżjoni mibgħuta lill-klijent u d-deċiżjonijiet tal-klijent.",
             "carry": "Il-verżjonijiet diġà mibgħuta jibqgħu mal-iskript u jgħidu għal min inbagħtu."
+          },
+          "notes": {
+            "title": "Noti dwar dan l-iskript",
+            "open": "Noti tal-iskript ({count})"
           }
         }
       }

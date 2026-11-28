@@ -2656,6 +2656,10 @@
             "archive": "Versions already sent to the client and the client's decisions are kept.",
             "delete": "Deleting also deletes any versions sent to the client and the client's decisions.",
             "carry": "Versions already sent stay with the script and say who they were sent for."
+          },
+          "notes": {
+            "title": "Notes on this script",
+            "open": "Script notes ({count})"
           }
         }
       }

@@ -88,3 +88,12 @@ Each break was made in the source, the spec run, and the file restored. All eigh
 | Status move sends the target as `expected_from`                         | 1                                                              |
 
 Not covered by a test (said plainly): the send flushes the editor's unsaved blocks first; this is read on the walk, not pinned.
+
+## Stage 2, Part 2 — notes per script (`ScriptNotes.spec.ts`)
+
+| Break                                                      | Failed                                                                                                                      |
+| ---------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `NotesThread` does not send the script when it adds a note | 1 (adding writes to the script, not the market)                                                                             |
+| `NotesThread` does not send the script when it reads       | 2 (each panel reads its own thread)                                                                                         |
+| Draft not cleared when another script opens                | 1                                                                                                                           |
+| Panel `:key` per script removed                            | 0: a KNOWN REDUNDANCY (the thread watches `script`, the draft is cleared by the watcher); the key is kept as a second guard |

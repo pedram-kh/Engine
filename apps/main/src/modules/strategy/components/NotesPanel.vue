@@ -10,7 +10,17 @@ import type { NoteStep } from '../api/strategy.api'
 
 import NotesThread from './NotesThread.vue'
 
-defineProps<{ step: NoteStep; market: string | null; expanded?: boolean }>()
+const props = defineProps<{
+  step: NoteStep
+  market: string | null
+  expanded?: boolean
+  /** A script's own thread (PL-3.3): the same panel, for the open script. */
+  script?: string | null
+  /** A shorter heading than "Notes", when there are two panels on one page. */
+  title?: string
+  /** Sits under another panel: not sticky, and a height of its own with its own scroll. */
+  stacked?: boolean
+}>()
 const emit = defineEmits<{ changed: []; expand: [] }>()
 const draft = defineModel<string>('draft', { default: '' })
 const { t } = useI18n()
@@ -24,7 +34,7 @@ const maxHeight = ref<string | null>(null)
 let timer: ReturnType<typeof setTimeout> | undefined
 function measure(): void {
   const cell = root.value?.parentElement
-  if (!cell || window.innerWidth < 1100) {
+  if (props.stacked === true || !cell || window.innerWidth < 1100) {
     maxHeight.value = null
     return
   }
@@ -54,14 +64,15 @@ defineExpose({ focusExpand })
   <aside
     ref="root"
     class="notes-panel"
+    :class="{ 'notes-panel--stacked': stacked === true }"
     :style="maxHeight !== null ? { maxHeight } : undefined"
-    :aria-label="t('app.strategy.notes.title')"
-    data-test="notes-panel"
+    :aria-label="title ?? t('app.strategy.notes.title')"
+    :data-test="script ? 'script-notes-panel' : 'notes-panel'"
   >
     <header class="notes-panel__head">
       <h3 class="notes-panel__title">
         <v-icon icon="mdi-note-text-outline" size="16" aria-hidden="true" />
-        {{ t('app.strategy.notes.title') }}
+        {{ title ?? t('app.strategy.notes.title') }}
       </h3>
       <span class="notes-panel__pill" data-test="notes-internal">
         <v-icon icon="mdi-lock-outline" size="12" aria-hidden="true" />
@@ -75,7 +86,7 @@ defineExpose({ focusExpand })
         class="notes-panel__expand"
         :aria-label="t('app.strategy.notes.expand')"
         :aria-expanded="expanded === true"
-        data-test="notes-expand"
+        :data-test="script ? 'script-notes-expand' : 'notes-expand'"
         @click="emit('expand')"
       />
     </header>
@@ -85,6 +96,7 @@ defineExpose({ focusExpand })
       v-model:draft="draft"
       :step="step"
       :market="market"
+      :script="script ?? null"
       @changed="emit('changed')"
     />
   </aside>
@@ -118,6 +130,11 @@ defineExpose({ focusExpand })
 }
 .notes-panel__title {
   flex: 1;
+}
+/* Under another panel (PL-3.3): in the flow, with a height of its own; the list scrolls inside it. */
+.notes-panel--stacked {
+  position: static;
+  max-height: 380px;
 }
 /* Narrow: the panel sits below the step (no room beside it), so it is not sticky (it would cover the cards); its
    height is capped instead, and the list scrolls inside it. */

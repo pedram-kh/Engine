@@ -2656,6 +2656,10 @@
             "archive": "Verzie už odoslané klientovi a rozhodnutia klienta zostávajú zachované.",
             "delete": "Odstránením sa odstránia aj všetky verzie odoslané klientovi a rozhodnutia klienta.",
             "carry": "Už odoslané verzie zostávajú pri skripte a uvádzajú, pre koho boli odoslané."
+          },
+          "notes": {
+            "title": "Poznámky k tomuto skriptu",
+            "open": "Poznámky ku skriptu ({count})"
           }
         }
       }

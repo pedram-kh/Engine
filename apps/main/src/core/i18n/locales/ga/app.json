@@ -2656,6 +2656,10 @@
             "archive": "Coinnítear na leaganacha a seoladh chuig an gcliant cheana agus cinntí an chliaint.",
             "delete": "Scriosann scriosadh freisin aon leaganacha a seoladh chuig an gcliant agus cinntí an chliaint.",
             "carry": "Fanann na leaganacha a seoladh cheana leis an script agus deir siad cé dó a seoladh iad."
+          },
+          "notes": {
+            "title": "Nótaí ar an script seo",
+            "open": "Nótaí an script ({count})"
           }
         }
       }

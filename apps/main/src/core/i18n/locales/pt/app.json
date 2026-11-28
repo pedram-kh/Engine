@@ -2656,6 +2656,10 @@
             "archive": "As versões já enviadas ao cliente e as decisões do cliente são mantidas.",
             "delete": "Eliminar também elimina as versões enviadas ao cliente e as decisões do cliente.",
             "carry": "As versões já enviadas ficam com o guião e indicam para quem foram enviadas."
+          },
+          "notes": {
+            "title": "Notas deste guião",
+            "open": "Notas do guião ({count})"
           }
         }
       }

@@ -2656,6 +2656,10 @@
             "archive": "Verzije već poslane klijentu i odluke klijenta se čuvaju.",
             "delete": "Brisanjem se brišu i sve verzije poslane klijentu i odluke klijenta.",
             "carry": "Već poslane verzije ostaju uz skriptu i pokazuju za koga su poslane."
+          },
+          "notes": {
+            "title": "Bilješke o ovoj skripti",
+            "open": "Bilješke skripte ({count})"
           }
         }
       }

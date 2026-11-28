@@ -2656,6 +2656,10 @@
             "archive": "Klientam jau nosūtītās versijas un klienta lēmumi tiek saglabāti.",
             "delete": "Dzēšana izdzēš arī visas klientam nosūtītās versijas un klienta lēmumus.",
             "carry": "Jau nosūtītās versijas paliek pie scenārija un norāda, kam tās tika sūtītas."
+          },
+          "notes": {
+            "title": "Piezīmes par šo scenāriju",
+            "open": "Scenārija piezīmes ({count})"
           }
         }
       }

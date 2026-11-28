@@ -2656,6 +2656,10 @@
             "archive": "Les versions déjà envoyées au client et les décisions du client sont conservées.",
             "delete": "La suppression supprime aussi les versions envoyées au client et les décisions du client.",
             "carry": "Les versions déjà envoyées restent avec le script et indiquent pour qui elles ont été envoyées."
+          },
+          "notes": {
+            "title": "Notes sur ce script",
+            "open": "Notes du script ({count})"
           }
         }
       }

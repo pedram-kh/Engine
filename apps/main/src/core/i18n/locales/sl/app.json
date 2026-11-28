@@ -2656,6 +2656,10 @@
             "archive": "Različice, ki so že bile poslane stranki, in odločitve stranke se ohranijo.",
             "delete": "Z brisanjem se izbrišejo tudi vse različice, poslane stranki, in odločitve stranke.",
             "carry": "Že poslane različice ostanejo pri scenariju in kažejo, za koga so bile poslane."
+          },
+          "notes": {
+            "title": "Opombe k temu scenariju",
+            "open": "Opombe scenarija ({count})"
           }
         }
       }

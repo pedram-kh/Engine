@@ -69,6 +69,10 @@ const archivedCount = computed(
   () => overview.value?.markets.find((m) => m.id === market.value)?.archived_scripts ?? 0,
 )
 const noteCount = computed(() => rail.value?.notes ?? 0)
+const selectedScript = computed(
+  () => allScripts.value.find((s) => s.id === selectedId.value) ?? null,
+)
+const scriptNoteCount = computed(() => selectedScript.value?.notes ?? 0)
 
 function tabCount(id: string): number {
   return overview.value?.markets.find((m) => m.id === id)?.scripts ?? 0
@@ -134,6 +138,8 @@ watch(market, () => {
   noteDraft.value = ''
   expanded.value = false
   notesSheet.value = false
+  scriptExpanded.value = false
+  scriptSheet.value = false
   loading.value = true
   void load()
 })
@@ -232,6 +238,24 @@ onBeforeUnmount(() => {
 const noteDraft = ref('')
 const expanded = ref(false)
 const notesSheet = ref(false)
+// The open script's own notes (PL-3.3): a second thread, apart from the step's. Its draft belongs to the script that is open.
+const scriptDraft = ref('')
+const scriptExpanded = ref(false)
+const scriptSheet = ref(false)
+const scriptSheetOpen = computed({
+  get: () => (wide.value ? scriptExpanded.value : scriptSheet.value),
+  set: (v: boolean) => {
+    if (wide.value) scriptExpanded.value = v
+    else scriptSheet.value = v
+  },
+})
+const scriptPanelRef = ref<{ focusExpand: () => void } | null>(null)
+const scriptNotesBtn = ref<{ $el: HTMLElement } | null>(null)
+watch(selectedId, () => {
+  scriptDraft.value = ''
+  scriptExpanded.value = false
+  scriptSheet.value = false
+})
 const panelRef = ref<{ focusExpand: () => void } | null>(null)
 const notesBtn = ref<{ $el: HTMLElement } | null>(null)
 // jsdom has no matchMedia: the wide layout is the default there.
@@ -240,6 +264,7 @@ const wide = ref(mq?.matches ?? true)
 const onMq = (e: MediaQueryListEvent): void => {
   wide.value = e.matches
   if (e.matches) notesSheet.value = false
+  if (e.matches) scriptSheet.value = false
 }
 mq?.addEventListener('change', onMq)
 onBeforeUnmount(() => mq?.removeEventListener('change', onMq))
@@ -247,6 +272,18 @@ watch(expanded, async (open, was) => {
   if (was && !open) {
     await nextTick()
     panelRef.value?.focusExpand()
+  }
+})
+watch(scriptExpanded, async (open, was) => {
+  if (was && !open) {
+    await nextTick()
+    scriptPanelRef.value?.focusExpand()
+  }
+})
+watch(scriptSheet, async (open, was) => {
+  if (was && !open) {
+    await nextTick()
+    scriptNotesBtn.value?.$el.focus()
   }
 })
 watch(notesSheet, async (open, was) => {
@@ -348,6 +385,16 @@ watch(notesSheet, async (open, was) => {
               @click="notesSheet = true"
               >{{ t('app.strategy.notes.open', { count: noteCount }) }}</v-btn
             >
+            <v-btn
+              v-if="selectedId !== null"
+              ref="scriptNotesBtn"
+              variant="outlined"
+              size="small"
+              prepend-icon="mdi-note-text-outline"
+              data-test="script-notes-open"
+              @click="scriptSheet = true"
+              >{{ t('app.strategy.scripts.review.notes.open', { count: scriptNoteCount }) }}</v-btn
+            >
           </div>
           <ScriptEditor
             v-if="selectedId !== null && scope !== null"
@@ -378,9 +425,24 @@ watch(notesSheet, async (open, was) => {
 
         <div v-if="wide" class="sstep__notes">
           <NotesPanel
+            v-if="selectedId !== null"
+            ref="scriptPanelRef"
+            :key="`script:${selectedId}`"
+            v-model:draft="scriptDraft"
+            stacked
+            step="scripts"
+            :market="market"
+            :script="selectedId"
+            :title="t('app.strategy.scripts.review.notes.title')"
+            :expanded="scriptExpanded"
+            @expand="scriptExpanded = true"
+            @changed="reload"
+          />
+          <NotesPanel
             ref="panelRef"
             :key="`scripts:${market}`"
             v-model:draft="noteDraft"
+            :stacked="selectedId !== null"
             step="scripts"
             :market="market"
             :expanded="expanded"
@@ -399,6 +461,18 @@ watch(notesSheet, async (open, was) => {
       step="scripts"
       :market="market"
       :market-name="marketName"
+      @changed="reload"
+    />
+    <NotesSheet
+      v-if="selectedId !== null && (wide ? scriptExpanded : true)"
+      v-model="scriptSheetOpen"
+      v-model:draft="scriptDraft"
+      :from-panel="wide"
+      step="scripts"
+      :market="market"
+      :market-name="marketName"
+      :script="selectedId"
+      :title="t('app.strategy.scripts.review.notes.title')"
       @changed="reload"
     />
     <NotesSheet
@@ -487,9 +561,14 @@ watch(notesSheet, async (open, was) => {
 }
 .sstep__notes {
   align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }
 .sstep__notes-btn {
   display: flex;
+  flex-wrap: wrap;
   justify-content: flex-end;
+  gap: 8px;
 }
 </style>

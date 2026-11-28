@@ -19,7 +19,7 @@ import StrategyConfirmDialog from './StrategyConfirmDialog.vue'
 
 const NOTE_MAX = 2000
 
-const props = defineProps<{ step: NoteStep; market: string | null }>()
+const props = defineProps<{ step: NoteStep; market: string | null; script?: string | null }>()
 const emit = defineEmits<{ changed: [] }>()
 
 const { t, locale } = useI18n()
@@ -64,7 +64,7 @@ async function load(): Promise<void> {
   editingId.value = null
   addError.value = null
   try {
-    const r = await strategyApi.listNotes(s, props.step, props.market)
+    const r = await strategyApi.listNotes(s, props.step, props.market, props.script ?? null)
     if (!alive || mine !== seq) return
     notes.value = r.data
   } catch {
@@ -80,7 +80,7 @@ async function load(): Promise<void> {
 }
 
 watch(
-  () => [props.step, props.market],
+  () => [props.step, props.market, props.script ?? null],
   () => void load(),
   { immediate: true },
 )
@@ -96,7 +96,13 @@ async function add(): Promise<void> {
   adding.value = true
   addError.value = null
   try {
-    const r = await strategyApi.addNote(s, props.step, props.market, draft.value)
+    const r = await strategyApi.addNote(
+      s,
+      props.step,
+      props.market,
+      draft.value,
+      props.script ?? null,
+    )
     if (!alive || mine !== seq) return
     notes.value = [...notes.value, r.data]
     draft.value = ''

@@ -152,9 +152,11 @@ export interface StrategyNoteResource {
   id: string
   type: 'wave_strategy_notes'
   attributes: {
-    step: 'usps' | 'personas' | 'matrix' | 'concepts'
+    step: 'usps' | 'personas' | 'matrix' | 'concepts' | 'creators' | 'scripts'
     /** The market's ulid; null for USPs. */
     market: string | null
+    /** The script's ulid when the note belongs to one script (PL-3.3); null for the step's own thread. */
+    script?: string | null
     body: string
     /** Null when the author has left: `author_is_former` is then true and no name is sent. */
     author: { id: string; name: string } | null

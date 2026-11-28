@@ -2656,6 +2656,10 @@
             "archive": "Bereits an den Kunden gesendete Versionen und die Entscheidungen des Kunden bleiben erhalten.",
             "delete": "Beim Löschen werden auch alle an den Kunden gesendeten Versionen und die Entscheidungen des Kunden gelöscht.",
             "carry": "Bereits gesendete Versionen bleiben beim Skript und zeigen, für wen sie gesendet wurden."
+          },
+          "notes": {
+            "title": "Notizen zu diesem Skript",
+            "open": "Skriptnotizen ({count})"
           }
         }
       }

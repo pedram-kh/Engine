@@ -100,9 +100,10 @@ export const strategyApi = {
     s: WaveScope,
     step: NoteStep,
     market: string | null,
+    script: string | null = null,
   ): Promise<StrategyNoteListResponse> {
     return http.get<StrategyNoteListResponse>(
-      `${base(s)}/notes?step=${step}${market === null ? '' : `&market=${encodeURIComponent(market)}`}`,
+      `${base(s)}/notes?step=${step}${market === null ? '' : `&market=${encodeURIComponent(market)}`}${script === null ? '' : `&script=${encodeURIComponent(script)}`}`,
     )
   },
 
@@ -111,8 +112,12 @@ export const strategyApi = {
     step: NoteStep,
     market: string | null,
     body: string,
+    script: string | null = null,
   ): Promise<StrategyNoteEnvelope> {
-    return http.post<StrategyNoteEnvelope>(`${base(s)}/notes`, { step, market, body })
+    return http.post<StrategyNoteEnvelope>(
+      `${base(s)}/notes`,
+      script === null ? { step, market, body } : { step, market, body, script },
+    )
   },
 
   editNote(s: WaveScope, noteId: string, body: string): Promise<StrategyNoteEnvelope> {

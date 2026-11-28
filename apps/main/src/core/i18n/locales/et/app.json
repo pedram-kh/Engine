@@ -2656,6 +2656,10 @@
             "archive": "Kliendile juba saadetud versioonid ja kliendi otsused säilivad.",
             "delete": "Kustutamine kustutab ka kõik kliendile saadetud versioonid ja kliendi otsused.",
             "carry": "Juba saadetud versioonid jäävad skriptiga kaasa ja näitavad, kellele need saadeti."
+          },
+          "notes": {
+            "title": "Märkmed selle skripti kohta",
+            "open": "Skripti märkmed ({count})"
           }
         }
       }

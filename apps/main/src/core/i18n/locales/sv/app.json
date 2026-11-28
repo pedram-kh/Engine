@@ -2656,6 +2656,10 @@
             "archive": "Versioner som redan skickats till kunden och kundens beslut sparas.",
             "delete": "Borttagning raderar även alla versioner som skickats till kunden och kundens beslut.",
             "carry": "Redan skickade versioner stannar kvar vid manuset och visar vem de skickades för."
+          },
+          "notes": {
+            "title": "Anteckningar om detta manus",
+            "open": "Manusanteckningar ({count})"
           }
         }
       }

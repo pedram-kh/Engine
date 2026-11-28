@@ -2656,6 +2656,10 @@
             "archive": "Asiakkaalle jo lähetetyt versiot ja asiakkaan päätökset säilyvät.",
             "delete": "Poistaminen poistaa myös kaikki asiakkaalle lähetetyt versiot ja asiakkaan päätökset.",
             "carry": "Jo lähetetyt versiot pysyvät käsikirjoituksen mukana ja kertovat, kenelle ne lähetettiin."
+          },
+          "notes": {
+            "title": "Muistiinpanot tästä käsikirjoituksesta",
+            "open": "Käsikirjoituksen muistiinpanot ({count})"
           }
         }
       }

@@ -2656,6 +2656,10 @@
             "archive": "Reeds naar de klant gestuurde versies en de beslissingen van de klant blijven bewaard.",
             "delete": "Verwijderen verwijdert ook alle naar de klant gestuurde versies en de beslissingen van de klant.",
             "carry": "Reeds verstuurde versies blijven bij het script en geven aan voor wie ze zijn verstuurd."
+          },
+          "notes": {
+            "title": "Notities bij dit script",
+            "open": "Scriptnotities ({count})"
           }
         }
       }

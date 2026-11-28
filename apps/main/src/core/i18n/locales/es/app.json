@@ -2656,6 +2656,10 @@
             "archive": "Las versiones ya enviadas al cliente y las decisiones del cliente se conservan.",
             "delete": "Al eliminar también se eliminan las versiones enviadas al cliente y las decisiones del cliente.",
             "carry": "Las versiones ya enviadas se quedan con el guion e indican para quién se enviaron."
+          },
+          "notes": {
+            "title": "Notas de este guion",
+            "open": "Notas del guion ({count})"
           }
         }
       }

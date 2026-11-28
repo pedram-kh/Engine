@@ -63,6 +63,8 @@ const KEYS = [
   'app.strategy.scripts.review.keep.archive',
   'app.strategy.scripts.review.keep.delete',
   'app.strategy.scripts.review.keep.carry',
+  'app.strategy.scripts.review.notes.title',
+  'app.strategy.scripts.review.notes.open',
 ]
 
 /** `locale:key` pairs that are the same word as English on purpose (checked by hand). */

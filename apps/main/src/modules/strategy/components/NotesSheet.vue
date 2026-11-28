@@ -18,6 +18,9 @@ const props = defineProps<{
   marketName: string
   /** Opened from the notes panel's expand control: starts large, and its button brings it back (closes it). */
   fromPanel?: boolean
+  /** A script's own thread (PL-3.3) and the heading that says so. */
+  script?: string | null
+  title?: string
 }>()
 const draft = defineModel<string>('draft', { default: '' })
 const emit = defineEmits<{ 'update:modelValue': [value: boolean]; changed: [] }>()
@@ -62,7 +65,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKey))
     temporary
     :width="width"
     class="notes-sheet"
-    data-test="notes-sheet"
+    :data-test="script ? 'script-notes-sheet' : 'notes-sheet'"
     @update:model-value="(v: boolean) => emit('update:modelValue', v)"
   >
     <div class="notes-sheet__body">
@@ -70,9 +73,11 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKey))
         <h3 class="notes-sheet__title" data-test="notes-sheet-title">
           <v-icon icon="mdi-note-text-outline" size="16" aria-hidden="true" />
           {{
-            marketName === ''
-              ? t('app.strategy.notes.title')
-              : t('app.strategy.notes.sheetTitle', { market: marketName })
+            title !== undefined
+              ? title
+              : marketName === ''
+                ? t('app.strategy.notes.title')
+                : t('app.strategy.notes.sheetTitle', { market: marketName })
           }}
         </h3>
         <span class="notes-sheet__pill">
@@ -104,6 +109,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKey))
         class="notes-sheet__thread"
         :step="step"
         :market="market"
+        :script="script ?? null"
         @changed="emit('changed')"
       />
     </div>
