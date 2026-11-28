@@ -474,6 +474,12 @@ final class StrategyRuleViolation extends RuntimeException
         return new self('script.status_changed', 'This script was moved by someone else. Reload.', 409, ['current' => $current]);
     }
 
+    /** A newer version was sent than the one the dialog showed as the latest. */
+    public static function scriptVersionChanged(int $latest): self
+    {
+        return new self('script.version_changed', 'A newer version was sent. Reload.', 409, ['latest' => $latest]);
+    }
+
     /** A move the status table does not allow (for example Draft straight to Approved). */
     public static function scriptStatusMoveRefused(string $from, string $to): self
     {

@@ -49,7 +49,7 @@ it('G1: every scripts route answers 404 not_found with the sprint flag off, and 
         ['GET', "{$u}/images/{$u}/file"], ['GET', "{$u}/images/{$u}/thumbnail"], ['DELETE', "{$u}/images/{$u}"],
         // PL-3.3: the review status.
         ['POST', "{$u}/status"],
-        ['GET', "{$u}/versions"], ['POST', "{$u}/versions"], ['GET', "{$u}/versions/1"],
+        ['GET', "{$u}/versions"], ['POST', "{$u}/versions"], ['GET', "{$u}/versions/1"], ['POST', "{$u}/versions/1/decision"],
         ['GET', "{$u}/versions/1/images/{$u}/file"], ['GET', "{$u}/versions/1/images/{$u}/thumbnail"],
     ];
     // The table is checked against the router: a new scripts route fails here until it is added.

@@ -67,6 +67,7 @@ Route::middleware(['auth:web', 'tenancy.agency', 'tenancy'])
         Route::get('scripts/{script}/versions', [ScriptReviewController::class, 'versions'])->withTrashed()->name('waves.strategy.scripts.versions.index');
         Route::post('scripts/{script}/versions', [ScriptReviewController::class, 'send'])->withTrashed()->name('waves.strategy.scripts.versions.send');
         Route::get('scripts/{script}/versions/{number}', [ScriptReviewController::class, 'version'])->whereNumber('number')->withTrashed()->name('waves.strategy.scripts.versions.show');
+        Route::post('scripts/{script}/versions/{number}/decision', [ScriptReviewController::class, 'decide'])->whereNumber('number')->withTrashed()->name('waves.strategy.scripts.versions.decision');
         Route::get('scripts/{script}/versions/{number}/images/{image}/file', [ScriptReviewController::class, 'versionImageFile'])->whereNumber('number')->withTrashed()->name('waves.strategy.scripts.versions.images.file');
         Route::get('scripts/{script}/versions/{number}/images/{image}/thumbnail', [ScriptReviewController::class, 'versionImageThumbnail'])->whereNumber('number')->withTrashed()->name('waves.strategy.scripts.versions.images.thumbnail');
         Route::put('scripts/{script}/brief', [ScriptController::class, 'brief'])->withTrashed()->name('waves.strategy.scripts.brief');

@@ -1,0 +1,89 @@
+<?php
+
+declare(strict_types=1);
+
+use App\Modules\Audit\Models\AuditLog;
+use App\Modules\Strategy\Models\WaveScriptDecision;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
+use Tests\Support\ScriptFixtures as SF;
+use Tests\Support\StrategyFixtures as S;
+use Tests\TestCase;
+
+uses(TestCase::class, RefreshDatabase::class);
+
+/*
+ * PL-3.3 G6 — the client's decision on a version: admin and manager only, a name always, a comment with changes requested, the
+ * status moves only on the latest version, the audit row holds no free text, and the 409 when a newer version exists.
+ */
+
+beforeEach(fn () => Storage::fake('media'));
+
+function dcDecide(array $w, string $id, int $number, array $body, string $as = 'admin')
+{
+    return S::call($w[$as], 'POST', SF::url($w, "{$id}/versions/{$number}/decision"), $body);
+}
+
+function dcStatus(string $id): string
+{
+    return (string) DB::table('wave_scripts')->where('ulid', $id)->value('status');
+}
+
+it('G6: an approval on the latest version moves the script to Approved; changes requested moves it to Changes requested; every decision is kept', function (): void {
+    $w = SF::world();
+    $id = SF::api($w);
+    S::call($w['staff'], 'POST', SF::url($w, "{$id}/versions"))->assertCreated();
+
+    dcDecide($w, $id, 1, ['status' => 'approved', 'client_name' => 'Jana', 'note' => 'Great', 'expected_latest_number' => 1])->assertCreated()->assertJsonPath('meta.script.status', 'approved')
+        ->assertJsonPath('meta.script.review.approved_version', 1);
+    dcDecide($w, $id, 1, ['status' => 'changes_requested', 'client_name' => 'Jana', 'comment' => 'Shorter', 'note' => 'ignored', 'expected_latest_number' => 1], 'manager')->assertCreated();
+    expect(dcStatus($id))->toBe('changes_requested')->and(WaveScriptDecision::query()->count())->toBe(2)
+        ->and(WaveScriptDecision::query()->orderByDesc('id')->first()->note)->toBeNull();
+    expect(S::call($w['staff'], 'GET', SF::url($w, "{$id}/versions/1"))->json('data.decisions'))->toHaveCount(2);
+});
+
+it('G6: a decision on an OLDER version is recorded but never moves the status; a newer version is a 409', function (): void {
+    $w = SF::world();
+    $id = SF::api($w);
+    foreach ([1, 2] as $_) {
+        S::call($w['staff'], 'POST', SF::url($w, "{$id}/versions"))->assertCreated();
+    }
+    dcDecide($w, $id, 2, ['status' => 'approved', 'client_name' => 'J', 'expected_latest_number' => 1])->assertStatus(409)->assertJsonPath('errors.0.code', 'script.version_changed');
+    expect(WaveScriptDecision::query()->count())->toBe(0);
+
+    dcDecide($w, $id, 1, ['status' => 'approved', 'client_name' => 'J', 'expected_latest_number' => 2])->assertCreated();
+    expect(dcStatus($id))->toBe('client_review')->and(WaveScriptDecision::query()->count())->toBe(1);
+    dcDecide($w, $id, 9, ['status' => 'approved', 'client_name' => 'J', 'expected_latest_number' => 2])->assertNotFound();
+});
+
+it('G6: validation: a name always, a comment with changes requested, no comment with an approval; nothing is written', function (): void {
+    $w = SF::world();
+    $id = SF::api($w);
+    S::call($w['staff'], 'POST', SF::url($w, "{$id}/versions"))->assertCreated();
+
+    foreach ([
+        ['status' => 'approved', 'client_name' => '', 'expected_latest_number' => 1],
+        ['status' => 'changes_requested', 'client_name' => 'J', 'expected_latest_number' => 1],
+        ['status' => 'changes_requested', 'client_name' => 'J', 'comment' => '  ', 'expected_latest_number' => 1],
+        ['status' => 'approved', 'client_name' => 'J', 'comment' => 'x', 'expected_latest_number' => 1],
+        ['status' => 'draft', 'client_name' => 'J', 'expected_latest_number' => 1],
+    ] as $body) {
+        expect(dcDecide($w, $id, 1, $body)->status())->toBeIn([422]);
+    }
+    expect(WaveScriptDecision::query()->count())->toBe(0)->and(dcStatus($id))->toBe('client_review');
+});
+
+it('G6: staff are refused; the audit row holds no client name, note or comment', function (): void {
+    $w = SF::world();
+    $id = SF::api($w);
+    S::call($w['staff'], 'POST', SF::url($w, "{$id}/versions"))->assertCreated();
+    dcDecide($w, $id, 1, ['status' => 'approved', 'client_name' => 'Jana', 'expected_latest_number' => 1], 'staff')->assertForbidden();
+    expect(WaveScriptDecision::query()->count())->toBe(0);
+
+    dcDecide($w, $id, 1, ['status' => 'changes_requested', 'client_name' => 'Zuzana-Secret', 'comment' => 'Hostile-comment', 'expected_latest_number' => 1])->assertCreated();
+    $rows = AuditLog::query()->get();
+    $decided = $rows->firstWhere('action', 'wave_script.decided');
+    expect(array_keys($decided->metadata))->toBe(['wave', 'market', 'script', 'version', 'status', 'has_note', 'has_comment', 'on_latest'])
+        ->and(json_encode($rows->pluck('metadata')))->not->toContain('Zuzana-Secret')->not->toContain('Hostile-comment');
+});

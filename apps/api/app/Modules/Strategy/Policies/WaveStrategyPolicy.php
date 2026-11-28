@@ -69,4 +69,10 @@ final class WaveStrategyPolicy
     {
         return CurrentAgencyRole::canManage($user);
     }
+
+    /** PL-3.3: record the client's decision on a script version (until PL-5 gives the client a way to): admin and manager only. */
+    public function decideScripts(User $user): bool
+    {
+        return CurrentAgencyRole::canManage($user);
+    }
 }

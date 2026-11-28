@@ -131,10 +131,10 @@ function pl32bRoutes(array $w): array
     return $out;
 }
 
-it('T1: the route table is complete: 35 routes carry the scripts and script-language names', function (): void {
+it('T1: the route table is complete: 36 routes carry the scripts and script-language names', function (): void {
     $w = SF::world();
-    // 12 from PL-3.2a + 15 under scripts (PL-3.2b) + 2 language routes + 1 status + 5 versions (PL-3.3; the decision follows). A new route fails here until the gates below know it.
-    expect(pl32bRoutes($w))->toHaveCount(35);
+    // 12 from PL-3.2a + 15 under scripts (PL-3.2b) + 2 language routes + 1 status + 5 versions + 1 decision (PL-3.3). A new route fails here until the gates below know it.
+    expect(pl32bRoutes($w))->toHaveCount(36);
 });
 
 it('T1: every route is 404 not_found with the sprint flag off, with either prerequisite off, and for another agency; nothing is written', function (): void {

@@ -637,6 +637,9 @@ enum AuditAction: string
     case WaveScriptStatusChanged = 'wave_script.status_changed';
     case WaveScriptVersionSent = 'wave_script_version.sent';
 
+    /** PL-3.3: an agency user recorded the client's decision on a script version. Literal keys, never the name, note or comment. */
+    case WaveScriptDecided = 'wave_script.decided';
+
     // Campaign attachments from the Files library, chunk B (AH-092). A
     // linkage action on the campaign, not a library action on the file — the
     // file's own audit trail (above) is unaffected by any of these. No

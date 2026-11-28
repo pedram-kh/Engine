@@ -15,10 +15,13 @@ use App\Modules\Strategy\Http\Resources\ScriptPresenter;
 use App\Modules\Strategy\Http\Resources\ScriptVersionPresenter;
 use App\Modules\Strategy\Models\WaveScript;
 use App\Modules\Strategy\Models\WaveScriptVersionImage;
+use App\Modules\Strategy\Services\ScriptDecisionService;
 use App\Modules\Strategy\Services\ScriptImageStorage;
 use App\Modules\Strategy\Services\ScriptStatusService;
 use App\Modules\Strategy\Services\ScriptVersionService;
 use App\Modules\Strategy\Services\StrategyRuleViolation;
+use App\Modules\Strategy\Services\StrategyText;
+use App\Modules\Strategy\StrategyLimits;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
@@ -36,7 +39,7 @@ final class ScriptReviewController
 {
     use ResolvesStrategyRoute;
 
-    public function __construct(private readonly ScriptStatusService $status, private readonly ScriptVersionService $versions) {}
+    public function __construct(private readonly ScriptStatusService $status, private readonly ScriptVersionService $versions, private readonly ScriptDecisionService $decisions) {}
 
     /** A manual move: Draft to Internal review, Changes requested to Internal review, back to Draft. Every agency role. */
     public function status(Request $request, Agency $agency, Brand $brand, string $wave, string $script): JsonResponse
@@ -122,6 +125,40 @@ final class ScriptReviewController
         }
 
         return response()->json(['data' => ScriptVersionPresenter::one($version, WaveScript::query()->whereKey($version->script_id)->firstOrFail())]);
+    }
+
+    /** Record the client's decision on a version. Admin and manager only. */
+    public function decide(Request $request, Agency $agency, Brand $brand, string $wave, string $script, int $number): JsonResponse
+    {
+        if ($off = $this->flagOff($request)) {
+            return $off;
+        }
+        $this->assertBrand($brand, $agency);
+        $model = $this->findWave($wave, $agency, $brand);
+        Gate::authorize('decideScripts', WaveScript::class);
+
+        $input = StrategyText::cleanInput($request->all(), ['client_name', 'note', 'comment']);
+
+        /** @var array{status: string, client_name: string, note?: string|null, comment?: string|null, expected_latest_number: int} $data */
+        $data = Validator::make($input, [
+            'status' => ['required', 'string', Rule::in(['approved', 'changes_requested'])],
+            'client_name' => ['required', 'string', 'max:80'],
+            'note' => ['sometimes', 'nullable', 'string', 'max:'.StrategyLimits::DECISION_NOTE],
+            'comment' => ['sometimes', 'nullable', 'string', 'max:'.StrategyLimits::DECISION_COMMENT],
+            'expected_latest_number' => ['required', 'integer', 'min:1'],
+        ])->validate();
+        /** @var User $actor */
+        $actor = $request->user();
+
+        try {
+            $this->decisions->record($brand, $model, $actor, $script, $number, $data);
+            $version = ScriptVersionService::find($model, $script, $number);
+        } catch (StrategyRuleViolation $e) {
+            return $this->refuse($request, $e);
+        }
+        $row = WaveScript::query()->whereKey($version->script_id)->firstOrFail();
+
+        return response()->json(['data' => ScriptVersionPresenter::one($version, $row), 'meta' => ['script' => ScriptPresenter::script($row)]], Response::HTTP_CREATED);
     }
 
     public function versionImageFile(Request $request, Agency $agency, Brand $brand, string $wave, string $script, int $number, string $image): StreamedResponse|JsonResponse

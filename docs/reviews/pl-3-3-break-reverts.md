@@ -19,3 +19,8 @@ Each gate is broken on purpose, the test is seen to fail, and the break is rever
 ## S3 — versions
 
 - `ScriptImages::purge` ignores `stillReferenced` (deletes shared objects with the live image) → `ScriptVersionsTest` G4 fails (version image no longer streams). Reverted.
+
+## S4 — decisions
+
+- `ScriptDecisionService` moves the status on any version (not only the latest) → `ScriptDecisionTest` fails. Reverted.
+- `decideScripts` returns true for every agency role → the staff-refused test fails. Reverted.
