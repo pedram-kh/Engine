@@ -466,3 +466,11 @@ _Options:_ (a) no, leave `waves.status` as it is (recommended; nothing in PL-2 o
 ## 16. Not read (in this plan)
 
 The Campaign-module code behind `AssignmentTransitioned` and application status writes; `StepsPresenter`, `StrategyPresenter` (checked for hidden writes in Stage 1); how the wave dialog's market edit calls `WaveStrategyState::around` with strategy ON; whether a blank market code is allowed on create; `WavePolicy::create`; the production queue worker and scheduler; the full web `ScriptsStep.vue`; frame colours and fonts of `13:3108`, `13:1953`, `172:2`, `13:5062`; the architecture tests named `StrategyChokePointTest` and `StrategyNoteIsolationTest` (not found by name). Times and sizes marked "not measured" are measured in Stage 1 and Stage 3, not guessed here.
+
+## Changes made by the rulings (2026-11-28, recorded after Stage 1)
+
+- **C7 (copy)**: no creators and no scripts are copied (ruling 2), so `copied_from_wave_creator_id` is dropped; the copy record is `wave_copies` with `wave_copy_images` work rows and the new wave stores `created_from_wave_id`. Markets are matched by code.
+- **Sending**: any agency role may send to client review (ruling 3); recording the client's decision is admin and manager.
+- **Step 6 rule**: every creator in the market has at least one live script and every live script is Approved (ruling 4); the wave is done when every market is. The tracker follows through `StrategyTrackerSync`, with `ugc.creators` and `ugc.scripts` among `StrategyStepState::live()` only while the sprint flag is on; `markets_done` and `markets_total` come with each step.
+- **No hard lock** (ruling 5), **versions** only on Send (ruling 6), **no read writes** (ruling 7), **no change to the wave's own Client review pill** (ruling 8), **notes per script** reuse the notes model (ruling 9).
+- **Board**: `scripts_progress` {approved, total} on the card of a for-a-wave board with all flags on, from one grouped read (ruling 11).

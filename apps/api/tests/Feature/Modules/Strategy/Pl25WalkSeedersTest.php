@@ -89,6 +89,10 @@ it('N5: the cleanup removes the walk rows, notes and completions, and nothing el
 it('N6: every earlier walk cleanup seeder deletes the notes and the completions BEFORE the markets (L2)', function (): void {
     foreach (glob(database_path('seeders/Pl*WalkCleanupSeeder.php')) ?: [] as $file) {
         $code = (string) file_get_contents($file);
+        // PL-3.3: a clean-up that removes only its own additions and then CALLS an earlier clean-up seeder is checked through that one.
+        if (preg_match('/\$this->call\(Pl\d+WalkCleanupSeeder::class\)/', $code) === 1) {
+            continue;
+        }
         $notes = strpos($code, "DB::table('wave_strategy_notes')");
         $done = strpos($code, "DB::table('wave_strategy_completions')");
         $markets = strpos($code, "DB::table('wave_markets')");

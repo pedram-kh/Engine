@@ -85,8 +85,15 @@ it('P1: the strategy migrations run down and up again, PL-3.2b ones included (an
         '2026_11_26_100002_create_wave_script_line_texts_table',
         '2026_11_26_100003_create_wave_script_broll_table',
         '2026_11_26_100004_create_wave_script_images_table',
+        // PL-3.3: status on scripts, versions (and their images) and decisions, `script_id` on notes, `created_from_wave_id` on waves, the copy tables.
+        '2026_11_28_100000_add_status_to_wave_scripts',
+        '2026_11_28_100001_create_wave_script_versions_tables',
+        '2026_11_28_100002_create_wave_script_decisions_table',
+        '2026_11_28_100003_add_script_id_to_wave_strategy_notes',
+        '2026_11_28_100004_add_created_from_to_waves',
+        '2026_11_28_100005_create_wave_copy_tables',
     ];
-    $new = ['wave_market_script_languages', 'wave_script_lines', 'wave_script_line_texts', 'wave_script_broll', 'wave_script_images'];
+    $new = ['wave_market_script_languages', 'wave_script_lines', 'wave_script_line_texts', 'wave_script_broll', 'wave_script_images', 'wave_script_versions', 'wave_script_version_images', 'wave_script_decisions', 'wave_copies', 'wave_copy_images'];
     foreach ($new as $table) {
         expect(Schema::hasTable($table))->toBeTrue("{$table} exists before the rollback");
     }

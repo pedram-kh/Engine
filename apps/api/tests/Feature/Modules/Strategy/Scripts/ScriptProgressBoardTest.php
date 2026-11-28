@@ -34,7 +34,7 @@ it('G10: a creator in the wave carries scripts_progress (approved of total, arch
     SF::script($slot, [], 1);
     $archived = SF::script($slot, [], 1);
     DB::table('wave_scripts')->where('id', $a->id)->update(['status' => 'approved']);
-    DB::table('wave_scripts')->where('id', $archived->id)->update(['status' => 'approved', 'archived_at' => now()]);
+    DB::table('wave_scripts')->where('id', $archived->id)->update(['status' => 'approved', 'archived_at' => now(), 'wave_creator_id' => null]);
 
     $body = (string) $this->actingAs($w['admin'])->getJson(pb33Url($w))->assertOk()->getContent();
     expect(substr_count($body, '"scripts_progress"'))->toBe(1)->and($body)->toContain('"scripts_progress":{"approved":1,"total":2}');

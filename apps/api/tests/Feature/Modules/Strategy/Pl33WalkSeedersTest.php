@@ -43,7 +43,7 @@ it('S1: every script status is there, v1 approved and edited since, v1 changes r
         ->where('wave_scripts.wave_id', $wave->id)->where('wave_scripts.status', 'approved')->whereColumn('wave_scripts.revision', '>', 'wave_script_versions.script_revision')->count();
     expect($edited)->toBe(1);
 
-    $martin = DB::table('wave_script_versions')->where('wave_id', $wave->id)->selectRaw('script_id, count(*) as n')->groupBy('script_id')->having('n', 2)->pluck('script_id');
+    $martin = DB::table('wave_script_versions')->where('wave_id', $wave->id)->selectRaw('script_id, count(*) as n')->groupBy('script_id')->havingRaw('count(*) = 2')->pluck('script_id');
     expect($martin)->toHaveCount(1)
         ->and(DB::table('wave_script_decisions')->whereIn('script_id', $martin)->where('status', 'changes_requested')->count())->toBe(1);
 

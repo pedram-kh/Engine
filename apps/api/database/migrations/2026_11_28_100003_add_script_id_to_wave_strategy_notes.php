@@ -53,12 +53,12 @@ return new class extends Migration
         if (DB::getDriverName() === 'pgsql') {
             DB::statement('ALTER TABLE wave_strategy_notes DROP CONSTRAINT IF EXISTS chk_wave_strategy_notes_script');
             DB::statement('ALTER TABLE wave_strategy_notes DROP CONSTRAINT IF EXISTS fk_wave_strategy_notes_script');
-        } else {
-            Schema::table('wave_strategy_notes', function (Blueprint $table): void {
-                $table->dropForeign('fk_wave_strategy_notes_script');
-            });
         }
         Schema::table('wave_strategy_notes', function (Blueprint $table): void {
+            // sqlite rebuilds the table once: the foreign key and the column go in the same call.
+            if (DB::getDriverName() !== 'pgsql') {
+                $table->dropForeign(['wave_id', 'market_id', 'script_id']);
+            }
             $table->dropColumn('script_id');
         });
     }
