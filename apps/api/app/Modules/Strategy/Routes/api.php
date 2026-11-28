@@ -16,6 +16,7 @@ use App\Modules\Strategy\Http\Controllers\ScriptLineController;
 use App\Modules\Strategy\Http\Controllers\ScriptReviewController;
 use App\Modules\Strategy\Http\Controllers\StrategyController;
 use App\Modules\Strategy\Http\Controllers\UspController;
+use App\Modules\Strategy\Http\Controllers\WaveCopyController;
 use App\Modules\Strategy\Http\Controllers\WaveCreatorController;
 use App\Modules\Strategy\Notes\NoteController;
 use Illuminate\Support\Facades\Route;
@@ -45,6 +46,11 @@ Route::middleware(['auth:web', 'tenancy.agency', 'tenancy'])
         Route::post('notes', [NoteController::class, 'store'])->withTrashed()->name('waves.strategy.notes.store');
         Route::patch('notes/{note}', [NoteController::class, 'update'])->withTrashed()->name('waves.strategy.notes.update');
         Route::delete('notes/{note}', [NoteController::class, 'destroy'])->withTrashed()->name('waves.strategy.notes.destroy');
+
+        // PL-3.3 — copy from a previous wave: what a copy of this wave would bring, and the image copy of this (new) wave.
+        Route::get('copy-preview', [WaveCopyController::class, 'preview'])->withTrashed()->name('waves.strategy.copy.preview');
+        Route::get('copy', [WaveCopyController::class, 'show'])->withTrashed()->name('waves.strategy.copy.show');
+        Route::post('copy/retry', [WaveCopyController::class, 'retry'])->withTrashed()->name('waves.strategy.copy.retry');
 
         // PL-3.1 — the creators of the wave (step 5). Literal `candidates` BEFORE `{slot}`. ALL THREE flags (404).
         Route::get('creators', [WaveCreatorController::class, 'index'])->withTrashed()->name('waves.strategy.creators.index');

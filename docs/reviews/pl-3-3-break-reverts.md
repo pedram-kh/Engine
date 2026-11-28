@@ -52,3 +52,7 @@ Each gate is broken on purpose, the test is seen to fail, and the break is rever
 | `WaveCopyService`: target image key = source key                       | 2 failed (key sets must not intersect; independence) |
 | `WaveCopyService`: matrix cell keeps the OLD usp id                    | 5 failed (parents must be in the new wave)           |
 | `CopyWaveImages`: `source_missing` reported as `copy_failed`           | 1 failed (clean partial result names the cause)      |
+
+## S10 — copy payloads and routes (`WaveCopyTest`)
+
+The three copy routes are in `StrategyFixtures::routeTable()`, so `StrategyFlagGatesTest` (flag off = 404, writes nothing, audits nothing) and the route-count pin cover them. Break-revert: removing a route from the table fails K1/K2 on the count (42 vs 39 was the failure seen before the table was updated).

@@ -100,6 +100,17 @@ final class Wave extends Model
     }
 
     /**
+     * PL-3.3: the wave this one was started from ("copy from a previous wave"). Reference only: nothing in this wave points at a row of it.
+     * A soft-deleted source reads as null.
+     *
+     * @return BelongsTo<Wave, $this>
+     */
+    public function createdFrom(): BelongsTo
+    {
+        return $this->belongsTo(self::class, 'created_from_wave_id');
+    }
+
+    /**
      * PL-2.4: the markets of the wave, in tab order. Load `markets.countries` where the countries are needed.
      *
      * @return HasMany<WaveMarket, $this>

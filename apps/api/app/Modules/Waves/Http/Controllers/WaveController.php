@@ -59,7 +59,7 @@ final class WaveController
         $paginator = Wave::query()
             ->where('agency_id', $agency->id)
             ->where('brand_id', $brand->id)
-            ->with(['brand', 'campaign', 'createdBy', 'markets.countries'])
+            ->with(['brand', 'campaign', 'createdBy', 'createdFrom', 'markets.countries'])
             ->orderByDesc('updated_at')
             ->orderByDesc('id')
             ->paginate($perPage)
@@ -111,7 +111,7 @@ final class WaveController
             return ErrorResponse::single($request, $e->status, $e->errorCode, $e->getMessage(), meta: $e->meta);
         }
 
-        return (new WaveResource($wave->load(['brand', 'campaign', 'createdBy', 'markets.countries'])))
+        return (new WaveResource($wave->load(['brand', 'campaign', 'createdBy', 'createdFrom', 'markets.countries'])))
             ->response()
             ->setStatusCode(Response::HTTP_CREATED);
     }
@@ -284,7 +284,7 @@ final class WaveController
             ->where('ulid', $ulid)
             ->where('agency_id', $agency->id)
             ->where('brand_id', $brand->id)
-            ->with(['brand', 'campaign', 'createdBy', 'markets.countries'])
+            ->with(['brand', 'campaign', 'createdBy', 'createdFrom', 'markets.countries'])
             ->firstOrFail();
     }
 }

@@ -144,6 +144,7 @@ final class StrategyFixtures
             ['GET', "concepts/{$u}/images/{$u}/file"], ['GET', "concepts/{$u}/images/{$u}/thumbnail"], ['DELETE', "concepts/{$u}/images/{$u}"],
             ['PUT', 'completions/usps'], ['DELETE', 'completions/usps'], ['GET', 'notes'], ['POST', 'notes'], ['PATCH', "notes/{$u}"], ['DELETE', "notes/{$u}"],
             ['POST', "concepts/{$u}/links"], ['PATCH', "concepts/{$u}/links/{$u}"], ['DELETE', "concepts/{$u}/links/{$u}"],
+            ['GET', 'copy-preview'], ['GET', 'copy'], ['POST', 'copy/retry'],
         ];
     }
 }

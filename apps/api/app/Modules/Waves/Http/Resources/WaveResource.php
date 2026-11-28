@@ -57,6 +57,8 @@ final class WaveResource extends JsonResource
                 // PL-1.2 (P5, Q3) — true while a card of the linked campaign sits in a working column, so the page can
                 // explain a disabled control. The server is the authority; this is only the explanation.
                 'progress' => $progress,
+                // PL-3.3 — the wave this one was copied from (reference only), or null. A deleted source reads as null.
+                'created_from' => $wave->created_from_wave_id === null || $wave->createdFrom === null ? null : ['id' => $wave->createdFrom->ulid, 'name' => $wave->createdFrom->name],
                 'link_locked' => $campaign !== null && app(WaveCampaignLink::class)->isLocked($campaign->id),
                 'created_at' => $wave->created_at->toIso8601String(),
                 'updated_at' => $wave->updated_at->toIso8601String(),

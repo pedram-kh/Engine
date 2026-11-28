@@ -181,3 +181,54 @@ it('G11: with strategy OFF the copy_from key is not looked at', function (): voi
     $new = Wave::query()->where('ulid', $res->json('data.id'))->firstOrFail();
     expect($new->created_from_wave_id)->toBeNull();
 });
+
+it('S10: preview counts by part and market CODE (no names, no text); the new wave shows created_from and the copy progress', function (): void {
+    [$w] = wcSource();
+    $p = S::call($w['staff'], 'GET', S::u($w, 'copy-preview'))->assertOk()->json('data');
+    expect($p['usps'])->toBe(2)->and($p['not_copied'])->toContain('scripts', 'decisions', 'creators');
+    $sk = collect($p['markets'])->firstWhere('code', 'SK');
+    expect($sk)->toBe(['code' => 'SK', 'personas' => 1, 'cells' => 1, 'concepts' => 2, 'images' => 2])
+        ->and(json_encode($p))->not->toContain('Affordability');
+
+    $res = wcCreate($w, ['wave' => $w['wave']->ulid, 'concepts' => true])->assertCreated();
+    wcRearm();
+    expect($res->json('data.attributes.created_from'))->toBe(['id' => $w['wave']->ulid, 'name' => $w['wave']->name]);
+    $new = $res->json('data.id');
+    $url = "/api/v1/agencies/{$w['agency']->ulid}/brands/{$w['brand']->ulid}/waves/{$new}/strategy/copy";
+    S::call($w['staff'], 'GET', $url)->assertOk()->assertJsonPath('data', ['state' => 'done', 'images_total' => 2, 'images_done' => 2, 'images_failed' => 0]);
+    // A wave that was not copied has no copy record.
+    S::call($w['staff'], 'GET', S::u($w, 'copy'))->assertOk()->assertJsonPath('data', null);
+});
+
+it('S10: Retry re-queues only the failed images and ends done when the source is back; a finished copy is not run twice', function (): void {
+    [$w] = wcSource();
+    $first = WaveConceptImage::query()->where('wave_id', $w['wave']->id)->orderBy('id')->firstOrFail();
+    $bytes = Storage::disk('media')->get($first->storage_key);
+    Storage::disk('media')->delete($first->storage_key);
+    $new = wcCreate($w, ['wave' => $w['wave']->ulid, 'concepts' => true])->assertCreated()->json('data.id');
+    wcRearm();
+    $url = "/api/v1/agencies/{$w['agency']->ulid}/brands/{$w['brand']->ulid}/waves/{$new}/strategy/copy/retry";
+
+    S::call($w['staff'], 'POST', $url)->assertOk()->assertJsonPath('data.state', 'partial')->assertJsonPath('data.images_failed', 1);
+    wcRearm();
+    Storage::disk('media')->put($first->storage_key, $bytes);
+    S::call($w['staff'], 'POST', $url)->assertOk();
+    wcRearm();
+    $copy = WaveCopy::query()->where('wave_id', Wave::query()->where('ulid', $new)->value('id'))->firstOrFail();
+    expect([$copy->state, $copy->images_done, $copy->images_failed])->toBe(['done', 2, 0])
+        ->and(WaveConceptImage::query()->where('wave_id', $copy->wave_id)->count())->toBe(2);
+    S::call($w['staff'], 'POST', $url)->assertOk()->assertJsonPath('data.state', 'done');
+    expect(WaveConceptImage::query()->where('wave_id', $copy->wave_id)->count())->toBe(2);
+});
+
+it('S10: any flag off is 404 and another agency is 404, on all three copy routes', function (): void {
+    [$w] = wcSource();
+    $routes = [['GET', 'copy-preview'], ['GET', 'copy'], ['POST', 'copy/retry']];
+    foreach ($routes as [$m, $s]) {
+        S::call($w['otherAdmin'], $m, S::u($w, $s))->assertNotFound();
+    }
+    Feature::deactivate(StrategyEnabled::NAME);
+    foreach ($routes as [$m, $s]) {
+        S::call($w['staff'], $m, S::u($w, $s))->assertNotFound();
+    }
+});
