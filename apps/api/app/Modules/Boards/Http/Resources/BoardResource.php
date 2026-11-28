@@ -10,6 +10,7 @@ use App\Modules\Boards\Models\BoardColumn;
 use App\Modules\Boards\Services\WaveInviteOrigin;
 use App\Modules\Boards\Support\BoardDefaults;
 use App\Modules\Strategy\Services\WaveCreatorMarker;
+use App\Modules\Strategy\Services\WaveScriptProgress;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Support\Collection;
@@ -87,6 +88,8 @@ final class BoardResource extends JsonResource
             WaveInviteOrigin::remember($request, $board);
             // PL-3.1: the "In wave" marker's one query, only on a wave board and only with the sprint flag on.
             WaveCreatorMarker::remember($request, $board);
+            // PL-3.3: "n of m scripts approved" for the same cards, ONE grouped read, same conditions.
+            WaveScriptProgress::remember($request, $board);
         }
 
         return BoardCardResource::collection($board->cards)->resolve($request);
