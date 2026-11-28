@@ -64,3 +64,10 @@ The three copy routes are in `StrategyFixtures::routeTable()`, so `StrategyFlagG
 | G9 erasure scrubs decision note and comment, keeps scripts and versions | `Erasure/WaveScriptDecisionErasureTest`                          | registry selection `note,comment` cut to `note`                                                                          | 1 failed           |
 | Ruling 6 carry-over and archive keep versions and shared objects        | `ScriptsSlotTest` (PL-3.3 ruling 6)                              | covered by the S3 break (`ScriptImages::stillReferenced` returning nothing fails G4 and this test shares its purge path) | see S3             |
 | G10/G14/G16                                                             | `ScriptsGatesTest`, `StrategyFlagGatesTest`, `ScriptsSourceTest` | skip a route gate / write a status outside the sync                                                                      | recorded in S3, S7 |
+
+## Part 0 — the reconcile is a queued job (`CreatorsBoardAndListenerTest` L10)
+
+| Break                                                  | Result                                                                                                                                                                                                                   |
+| ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Listener runs the job inline instead of dispatching it | 1 failed (L10: the request must only queue)                                                                                                                                                                              |
+| Job drops its own flag check                           | 0 failed: a KNOWN REDUNDANCY, `StrategyTrackerSync::reconcile` filters the creators step itself when the sprint flag is off (same as the earlier listener note). The check stays so the board-card move is also skipped. |

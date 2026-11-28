@@ -4,17 +4,10 @@ declare(strict_types=1);
 
 namespace App\Modules\Strategy\Listeners;
 
-use App\Core\Tenancy\BelongsToAgencyScope;
-use App\Core\Tenancy\TenancyContext;
 use App\Modules\Campaigns\Events\AssignmentEventContract;
 use App\Modules\Campaigns\Events\AssignmentTransitioned;
 use App\Modules\Strategy\Features\CreatorsScriptsEnabled;
-use App\Modules\Strategy\Models\WaveCreator;
-use App\Modules\Strategy\Services\StrategyStepState;
-use App\Modules\Strategy\Services\StrategyTrackerSync;
-use App\Modules\Strategy\Services\WaveCreatorBoardRules;
-use App\Modules\Strategy\Services\WaveCreatorGuard;
-use App\Modules\Waves\Models\Wave;
+use App\Modules\Strategy\Jobs\ReconcileWaveTrackerJob;
 use Illuminate\Support\Facades\DB;
 use RuntimeException;
 use Throwable;
@@ -34,8 +27,8 @@ use Throwable;
  *   2. All flags on: the real work is deferred, and it starts with ONE indexed read (the wave linked to the campaign). A
  *      campaign no wave uses returns there.
  *   3. It acts on every assignment event; only the accept moves a board card.
- *   4. The work runs AFTER the campaign action's transaction has committed (`DB::afterCommit`); it takes the wave lock and reads
- *      the committed state under it.
+ *   4. The work runs AFTER the campaign action's transaction has committed (`DB::afterCommit`), and the wave lock is taken by a QUEUED
+ *      job ({@see ReconcileWaveTrackerJob}, ids only), never in the creator's own request: the lock has no timeout.
  *   5. It catches every Throwable, reports it to Sentry with IDS ONLY, and never changes the outcome of the campaign action.
  *   6. It runs with no agency tenancy context (the creator's own request) and needs none.
  *
@@ -84,40 +77,11 @@ final class ReconcileWaveTrackerOnAssignmentChange
     }
 
     /**
-     * @param  array{assignment_id: int, campaign_id: int, creator_id: int, agency_id: int}  $ids
-     */
-    private function reconcile(array $ids, bool $isAccept): void
-    {
-        // The ONE cheap read: the live wave linked to this campaign. A normal campaign has none and stops here.
-        $waveId = DB::table('waves')->where('campaign_id', $ids['campaign_id'])->whereNull('deleted_at')->value('id');
-        if ($waveId === null) {
-            return;
-        }
-
-        WaveCreatorGuard::transaction(
-            Wave::query()->withoutGlobalScope(BelongsToAgencyScope::class)->whereKey((int) $waveId)->firstOrFail(),
-            static function (Wave $locked) use ($ids, $isAccept): void {
-                $slot = WaveCreator::query()->withoutGlobalScope(BelongsToAgencyScope::class)
-                    ->where('wave_id', $locked->id)->where('creator_id', $ids['creator_id'])->first();
-                if ($slot === null) {
-                    return;
-                }
-                if ($isAccept) {
-                    WaveCreatorBoardRules::reconcile($locked, $slot, WaveCreatorBoardRules::TRIGGER_ACCEPT);
-                }
-                // The creator's status is an input of step 5: recompute it and let rule F1 write the row (same transaction, same lock).
-                // The creator's own request has no agency context (condition 6): the tracker rows are the agency's, so read and write them as it.
-                app(TenancyContext::class)->runAs((int) $locked->agency_id, static fn () => StrategyTrackerSync::reconcile($locked, null, [StrategyStepState::CREATORS]));
-            },
-        );
-    }
-
-    /**
      * Ids and the exception's class and place only: a database error's message can carry bound values, so it is not sent.
      *
      * @param  array<string, int>  $ids
      */
-    private static function report(Throwable $e, array $ids): void
+    public static function report(Throwable $e, array $ids): void
     {
         try {
             $note = 'wave tracker reconcile on assignment change failed: '.$e::class.' at '.basename($e->getFile()).':'.$e->getLine();
@@ -128,5 +92,21 @@ final class ReconcileWaveTrackerOnAssignmentChange
         } catch (Throwable) {
             // Reporting must never change the accept either.
         }
+    }
+
+    /**
+     * @param  array{assignment_id: int, campaign_id: int, creator_id: int, agency_id: int}  $ids
+     */
+    private function reconcile(array $ids, bool $isAccept): void
+    {
+        // The ONE cheap read: the live wave linked to this campaign. A normal campaign has none and stops here.
+        $waveId = DB::table('waves')->where('campaign_id', $ids['campaign_id'])->whereNull('deleted_at')->value('id');
+        if ($waveId === null) {
+            return;
+        }
+
+        // The wave lock has NO timeout (Postgres default), so it is never taken in the creator's own request: a queued job does the work,
+        // with ids only. The request ends here, after one indexed read and one insert into the queue.
+        ReconcileWaveTrackerJob::dispatch((int) $waveId, $ids['creator_id'], $isAccept, $ids['assignment_id']);
     }
 }

@@ -13,11 +13,13 @@ use App\Modules\Campaigns\Events\AssignmentTransitioned;
 use App\Modules\Campaigns\Models\CampaignAssignment;
 use App\Modules\Campaigns\Services\CampaignAssignmentStateMachine;
 use App\Modules\Strategy\Features\CreatorsScriptsEnabled;
+use App\Modules\Strategy\Jobs\ReconcileWaveTrackerJob;
 use App\Modules\Strategy\Listeners\ReconcileWaveTrackerOnAssignmentChange;
 use App\Modules\Strategy\Models\WaveCreator;
 use App\Modules\Strategy\Services\WaveCreatorStatus;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Queue;
 use Illuminate\Testing\TestResponse;
 use Laravel\Pennant\Feature;
 use Symfony\Component\HttpFoundation\Response;
@@ -57,6 +59,11 @@ function pl31PutInStage(CampaignAssignment $a, string $stage): void
 function pl31Accept(CampaignAssignment $a): void
 {
     app(CampaignAssignmentStateMachine::class)->accept($a->refresh());
+    // The reconcile is a queued job (PL-3.3, Part 0); on the sync queue Pennant flushes its in-memory state after a job, and the test
+    // flags live only there. A real queue runs the job in another process, so arm them again.
+    Feature::activate('waves_enabled');
+    Feature::activate('strategy_enabled');
+    Feature::activate(CreatorsScriptsEnabled::NAME);
 }
 
 /** @return array{0: array<string, mixed>, 1: CampaignAssignment, 2: WaveCreator} */
@@ -320,4 +327,25 @@ it('L8 (PL-3.3): a failure in the tracker part leaves the accept committed and i
 it('L9 (PL-3.3): every assignment and application status has a row in the listener coverage table (a new case forces a decision)', function (): void {
     expect(array_keys(ReconcileWaveTrackerOnAssignmentChange::COVERAGE['assignment']))->toEqualCanonicalizing(array_map(static fn ($c) => $c->value, AssignmentStatus::cases()))
         ->and(array_keys(ReconcileWaveTrackerOnAssignmentChange::COVERAGE['application']))->toEqualCanonicalizing(array_map(static fn ($c) => $c->value, CampaignApplicationStatus::cases()));
+});
+
+it('L10 (PL-3.3, Part 0): the accept request only QUEUES the reconcile (ids only); the wave lock is taken by the job, never in the request', function (): void {
+    [$w, $a, $slot] = pl31InvitedSlot();
+    Queue::fake();
+
+    app(CampaignAssignmentStateMachine::class)->accept($a->refresh());
+
+    Queue::assertPushed(ReconcileWaveTrackerJob::class, fn ($j) => $j->waveId === $w['wave']->id && $j->creatorId === $slot->creator_id && $j->isAccept === true && $j->assignmentId === $a->id);
+    // Nothing of the tracker work ran in the request: the row is as the fixture left it.
+    expect(pl33Row($w, 'ugc.creators'))->toBe(['not_started', 'system']);
+
+    (new ReconcileWaveTrackerJob($w['wave']->id, $slot->creator_id, true, $a->id))->handle();
+    expect(pl33Row($w, 'ugc.creators')[1])->toBe('system')->and(pl33Row($w, 'ugc.creators')[0])->not->toBe('not_started');
+});
+
+it('L10b: the queued job is a no-op when the sprint flag was turned off before it ran', function (): void {
+    [$w, $a, $slot] = pl31InvitedSlot();
+    Feature::deactivate(CreatorsScriptsEnabled::NAME);
+    (new ReconcileWaveTrackerJob($w['wave']->id, $slot->creator_id, true, $a->id))->handle();
+    expect(pl33Row($w, 'ugc.creators'))->toBe(['not_started', 'system']);
 });
