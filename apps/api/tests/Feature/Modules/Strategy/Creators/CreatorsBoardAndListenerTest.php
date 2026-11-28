@@ -277,9 +277,10 @@ it('B37: every write to wave_creators and wave_creator_decisions in the Strategy
 
 function pl33Row(array $w, string $key): array
 {
-    $r = DB::table('wave_steps')->where('wave_id', $w['wave']->id)->where('step_key', $key)->first();
+    $r = DB::table('wave_steps')->where('wave_id', $w['wave']->id)->where('step_key', $key)->sole();
+    $r = (array) $r;
 
-    return [$r->status, $r->status_source];
+    return [$r['status'], $r['status_source']];
 }
 
 it('L6 (PL-3.3): ANY assignment event, not only the accept, recomputes step 5 and rule F1 writes ugc.creators', function (): void {

@@ -160,7 +160,7 @@ final class Pl33WalkSeeder extends Seeder
 
     private function image(Agency $agency, Brand $brand, Wave $wave, WaveConcept $concept, string $name, int $width, int $height): void
     {
-        $im = imagecreatetruecolor($width, $height);
+        $im = imagecreatetruecolor(max(1, $width), max(1, $height));
         imagefill($im, 0, 0, (int) imagecolorallocate($im, random_int(40, 220), random_int(40, 220), random_int(40, 220)));
         ob_start();
         imagepng($im);

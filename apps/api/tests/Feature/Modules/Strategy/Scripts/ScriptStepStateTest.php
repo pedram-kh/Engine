@@ -25,16 +25,22 @@ beforeEach(fn () => Storage::fake('media'));
 
 function ssRow(array $w, string $key): array
 {
-    $r = DB::table('wave_steps')->where('wave_id', $w['wave']->id)->where('step_key', $key)->first();
+    $r = DB::table('wave_steps')->where('wave_id', $w['wave']->id)->where('step_key', $key)->sole();
+    $r = (array) $r;
 
-    return [$r->status, $r->status_source];
+    return [$r['status'], $r['status_source']];
 }
 
 /** The state of SK on the scripts overview (the world has three markets; the wave is done only when every one is). */
 function ssSk(array $w): array
 {
     $res = S::call($w['staff'], 'GET', SF::url($w))->assertOk();
-    $m = collect($res->json('data.markets'))->firstWhere('id', $w['mk']['SK']);
+    $m = null;
+    foreach ($res->json('data.markets') as $candidate) {
+        if ($candidate['id'] === $w['mk']['SK']) {
+            $m = $candidate;
+        }
+    }
 
     return [$m['state'], $res->json('data.step.state')];
 }
@@ -79,7 +85,7 @@ it('G8: the wave is done, and the tracker row with it, only when EVERY market is
     $w = SF::world();
     DB::table('wave_steps')->where('wave_id', $w['wave']->id)->where('step_key', 'ugc.scripts')->update(['status' => 'in_progress', 'status_source' => 'manual']);
     $ids = [];
-    foreach (array_keys($w['mk']) as $code) {
+    foreach (['SK', 'RO', 'CZ'] as $code) {
         $ids[] = SF::api($w, $code);
     }
     foreach ($ids as $n => $id) {

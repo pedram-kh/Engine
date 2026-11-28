@@ -91,7 +91,7 @@ final class ScriptPresenter
             ->where('wave_id', $wave->id)->whereIn('creator_id', $creatorIds)
             ->withCount('hooks')->orderBy('number')->get();
         $notes = NoteService::countForMarketStep($wave, WaveScriptStepState::STEP, $market->id);
-        $liveIds = $scripts->whereNotNull('wave_creator_id')->pluck('id')->all();
+        $liveIds = array_values($scripts->whereNotNull('wave_creator_id')->pluck('id')->all());
         $latestOf = ScriptVersionRules::latestOf($liveIds);
         $approvedOf = ScriptVersionRules::approvedVersions($liveIds);
         $noteOf = NoteService::countsByScript($wave, $liveIds);

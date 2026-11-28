@@ -32,7 +32,7 @@ final class ScriptVersionPresenter
         $users = User::query()->whereIn('id', $versions->pluck('sent_by_user_id')->filter()->unique()->all())->pluck('name', 'id');
         $creators = Creator::query()->whereIn('id', $versions->pluck('creator_id')->unique()->all())->get()->keyBy('id');
 
-        return $versions->map(static fn (WaveScriptVersion $v): array => self::summary($v, $script, $users->all(), $creators->get($v->creator_id), $decisions->get($v->id, collect())))->values()->all();
+        return array_values($versions->map(static fn (WaveScriptVersion $v): array => self::summary($v, $script, $users->all(), $creators->get($v->creator_id), $decisions->get($v->id, collect())))->all());
     }
 
     /**
@@ -83,7 +83,7 @@ final class ScriptVersionPresenter
     {
         $users = User::query()->whereIn('id', $decisions->pluck('recorded_by_user_id')->filter()->unique()->all())->pluck('name', 'id');
 
-        return $decisions->map(static fn (WaveScriptDecision $d): array => [
+        return array_values($decisions->map(static fn (WaveScriptDecision $d): array => [
             'id' => $d->ulid,
             'status' => $d->status,
             'client_name' => $d->client_name,
@@ -94,7 +94,7 @@ final class ScriptVersionPresenter
             'source' => $d->source,
             'recorded_by' => ['name' => $d->recorded_by_user_id === null ? null : ($users[$d->recorded_by_user_id] ?? null)],
             'recorded_at' => $d->recorded_at->toIso8601String(),
-        ])->values()->all();
+        ])->all());
     }
 
     /**

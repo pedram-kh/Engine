@@ -131,5 +131,11 @@ it('G5: the rail and the script read carry the status', function (): void {
     stSet($id, ScriptStatus::Approved);
 
     $rail = S::call($w['admin'], 'GET', SF::url($w).'?market='.$w['mk']['SK'])->assertOk()->json('data.rail.creators');
-    expect(collect($rail)->flatMap(fn ($c) => $c['scripts'])->firstWhere('id', $id)['status'])->toBe('approved');
+    $found = [];
+    foreach ($rail as $creator) {
+        foreach ($creator['scripts'] as $s) {
+            $found[$s['id']] = $s['status'];
+        }
+    }
+    expect($found[$id])->toBe('approved');
 });

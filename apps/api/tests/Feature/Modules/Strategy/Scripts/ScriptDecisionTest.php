@@ -7,6 +7,7 @@ use App\Modules\Strategy\Models\WaveScriptDecision;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
+use Tests\Support\ConceptFixtures;
 use Tests\Support\ScriptFixtures as SF;
 use Tests\Support\StrategyFixtures as S;
 use Tests\TestCase;
@@ -39,7 +40,7 @@ it('G6: an approval on the latest version moves the script to Approved; changes 
         ->assertJsonPath('meta.script.review.approved_version', 1);
     dcDecide($w, $id, 1, ['status' => 'changes_requested', 'client_name' => 'Jana', 'comment' => 'Shorter', 'note' => 'ignored', 'expected_latest_number' => 1], 'manager')->assertCreated();
     expect(dcStatus($id))->toBe('changes_requested')->and(WaveScriptDecision::query()->count())->toBe(2)
-        ->and(WaveScriptDecision::query()->orderByDesc('id')->first()->note)->toBeNull();
+        ->and(WaveScriptDecision::query()->orderByDesc('id')->firstOrFail()->note)->toBeNull();
     expect(S::call($w['staff'], 'GET', SF::url($w, "{$id}/versions/1"))->json('data.decisions'))->toHaveCount(2);
 });
 
@@ -83,7 +84,7 @@ it('G6: staff are refused; the audit row holds no client name, note or comment',
 
     dcDecide($w, $id, 1, ['status' => 'changes_requested', 'client_name' => 'Zuzana-Secret', 'comment' => 'Hostile-comment', 'expected_latest_number' => 1])->assertCreated();
     $rows = AuditLog::query()->get();
-    $decided = $rows->firstWhere('action', 'wave_script.decided');
-    expect(array_keys($decided->metadata))->toBe(['wave', 'market', 'script', 'version', 'status', 'has_note', 'has_comment', 'on_latest'])
-        ->and(json_encode($rows->pluck('metadata')))->not->toContain('Zuzana-Secret')->not->toContain('Hostile-comment');
+    expect(array_keys(ConceptFixtures::lastAudit('wave_script.decided')))->toBe(['wave', 'market', 'script', 'version', 'status', 'has_note', 'has_comment', 'on_latest']);
+    $encoded = (string) json_encode($rows->pluck('metadata'));
+    expect(str_contains($encoded, 'Zuzana-Secret') || str_contains($encoded, 'Hostile-comment'))->toBeFalse();
 });

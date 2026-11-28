@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-use App\Modules\Audit\Models\AuditLog;
 use App\Modules\Strategy\Models\WaveStrategyNote;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Storage;
+use Tests\Support\ConceptFixtures;
 use Tests\Support\ScriptFixtures as SF;
 use Tests\Support\StrategyFixtures as S;
 use Tests\TestCase;
@@ -61,8 +61,8 @@ it('G7: the audit row names the script and holds no text; the notes go with a pe
     $w = SF::world();
     $a = SF::api($w);
     snPost($w, 'Hostile <b>note</b> text', $a)->assertCreated();
-    $row = AuditLog::query()->where('action', 'wave_strategy_note.created')->firstOrFail();
-    expect(array_keys($row->metadata))->toBe(['wave', 'step', 'market', 'script', 'length'])->and(json_encode($row->metadata))->not->toContain('Hostile');
+    $meta = ConceptFixtures::lastAudit('wave_strategy_note.created');
+    expect(array_keys($meta))->toBe(['wave', 'step', 'market', 'script', 'length'])->and(json_encode($meta))->not->toContain('Hostile');
 
     S::call($w['admin'], 'POST', SF::url($w, "{$a}/archive"))->assertSuccessful();
     S::call($w['admin'], 'DELETE', SF::url($w, "archived/{$a}"))->assertSuccessful();

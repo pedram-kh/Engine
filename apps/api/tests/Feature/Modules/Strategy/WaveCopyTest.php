@@ -15,6 +15,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Testing\TestResponse;
 use Laravel\Pennant\Feature;
+use Symfony\Component\HttpFoundation\Response;
 use Tests\Support\ConceptFixtures as C;
 use Tests\Support\StrategyFixtures as S;
 use Tests\Support\WaveFixtures;
@@ -48,7 +49,8 @@ function wcSource(): array
     return [$w, $a, $b];
 }
 
-function wcCreate(array $w, array $copy = [], ?string $code = null): TestResponse
+/** @return TestResponse<Response> */
+function wcCreate(array $w, array $copy = []): TestResponse
 {
     $body = [
         'name' => 'Autumn',
@@ -186,7 +188,7 @@ it('S10: preview counts by part and market CODE (no names, no text); the new wav
     [$w] = wcSource();
     $p = S::call($w['staff'], 'GET', S::u($w, 'copy-preview'))->assertOk()->json('data');
     expect($p['usps'])->toBe(2)->and($p['not_copied'])->toContain('scripts', 'decisions', 'creators');
-    $sk = collect($p['markets'])->firstWhere('code', 'SK');
+    $sk = array_values(array_filter($p['markets'], fn ($m) => $m['code'] === 'SK'))[0];
     expect($sk)->toBe(['code' => 'SK', 'personas' => 1, 'cells' => 1, 'concepts' => 2, 'images' => 2])
         ->and(json_encode($p))->not->toContain('Affordability');
 
@@ -203,7 +205,7 @@ it('S10: preview counts by part and market CODE (no names, no text); the new wav
 it('S10: Retry re-queues only the failed images and ends done when the source is back; a finished copy is not run twice', function (): void {
     [$w] = wcSource();
     $first = WaveConceptImage::query()->where('wave_id', $w['wave']->id)->orderBy('id')->firstOrFail();
-    $bytes = Storage::disk('media')->get($first->storage_key);
+    $bytes = Storage::disk('media')->get($first->storage_key) ?? throw new RuntimeException('The seeded object is missing.');
     Storage::disk('media')->delete($first->storage_key);
     $new = wcCreate($w, ['wave' => $w['wave']->ulid, 'concepts' => true])->assertCreated()->json('data.id');
     wcRearm();

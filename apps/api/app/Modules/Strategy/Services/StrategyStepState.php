@@ -62,6 +62,7 @@ final class StrategyStepState
     public const ORDER = [self::NOT_STARTED, self::IN_PROGRESS, self::DONE];
 
     /** The steps the tracker follows now: six while the creators-and-scripts flag is on, otherwise the four of PL-2.5. */
+    /** @return list<string> */
     public static function live(): array
     {
         return CreatorsScriptsEnabled::active() ? [...self::STEPS, ...self::LIVE_ONLY] : self::STEPS;

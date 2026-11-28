@@ -71,7 +71,7 @@ it('S2: the Nordics are one script short of done; approving it completes the mar
 
     $after = WaveScriptStepState::readMarkets($wave)[$nor];
     expect($after['state'])->toBe('done')
-        ->and(WaveScriptStepState::wave(array_map(fn ($x) => $x['state'], WaveScriptStepState::readMarkets($wave)))['state'])->not->toBe('done');
+        ->and(WaveScriptStepState::wave(array_values(array_map(fn ($x) => $x['state'], WaveScriptStepState::readMarkets($wave))))['state'])->not->toBe('done');
 });
 
 it('S3: the source wave is ready to be copied (same market codes, USPs, personas, cells, concepts with images); hostile text is stored as typed', function (): void {

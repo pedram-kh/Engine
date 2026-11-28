@@ -2,7 +2,6 @@
 
 declare(strict_types=1);
 
-use App\Modules\Audit\Models\AuditLog;
 use App\Modules\Strategy\Models\WaveScript;
 use App\Modules\Strategy\Models\WaveScriptHookText;
 use App\Modules\Strategy\Models\WaveScriptImage;
@@ -11,6 +10,7 @@ use App\Modules\Strategy\Models\WaveScriptVersionImage;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
+use Tests\Support\ConceptFixtures;
 use Tests\Support\ScriptFixtures as SF;
 use Tests\Support\StrategyFixtures as S;
 use Tests\TestCase;
@@ -41,9 +41,9 @@ it('G2: Send makes version 1 and moves the script to Client review; the next Sen
     expect(array_column($list->json('data'), 'number'))->toBe([2, 1])
         ->and(S::call($w['staff'], 'GET', SF::url($w, $id))->json('data.review.latest_version'))->toBe(2);
 
-    $log = AuditLog::query()->where('action', 'wave_script_version.sent')->orderBy('id')->get();
+    $log = ConceptFixtures::auditMeta('wave_script_version.sent');
     expect($log)->toHaveCount(2)
-        ->and(array_keys($log[0]->metadata))->toBe(['wave', 'market', 'script', 'version', 'hooks', 'lines', 'images', 'languages']);
+        ->and(array_keys($log[0]))->toBe(['wave', 'market', 'script', 'version', 'hooks', 'lines', 'images', 'languages']);
 });
 
 it('G2: there is no way to make a version but Send (no PUT, PATCH or DELETE on versions)', function (): void {
@@ -96,7 +96,7 @@ it('G4: images are shared: removing the live image after Send leaves the version
     $vi = WaveScriptVersionImage::query()->firstOrFail();
     expect([$vi->storage_key, $vi->thumb_key])->toBe($keys);
 
-    S::call($w['staff'], 'DELETE', SF::url($w, "{$id}/images/{$done->json('data.id')}"), ['revision' => $script->fresh()->revision])->assertSuccessful();
+    S::call($w['staff'], 'DELETE', SF::url($w, "{$id}/images/{$done->json('data.id')}"), ['revision' => $script->refresh()->revision])->assertSuccessful();
     expect(WaveScriptImage::query()->count())->toBe(0);
     Storage::disk('media')->assertExists($keys);
     $url = SF::url($w, "{$id}/versions/1/images/{$vi->ulid}/file");
@@ -108,6 +108,6 @@ it('G4: images are shared: removing the live image after Send leaves the version
     S::call($w['admin'], 'DELETE', SF::url($w, "archived/{$id}"))->assertSuccessful();
     Storage::disk('media')->assertMissing($keys);
     expect(WaveScriptVersion::query()->count())->toBe(0)->and(WaveScriptVersionImage::query()->count())->toBe(0);
-    $del = AuditLog::query()->where('action', 'wave_script.deleted')->firstOrFail();
-    expect($del->metadata['versions'])->toBe(1)->and($del->metadata['decisions'])->toBe(0);
+    $del = ConceptFixtures::lastAudit('wave_script.deleted');
+    expect($del['versions'])->toBe(1)->and($del['decisions'])->toBe(0);
 });
