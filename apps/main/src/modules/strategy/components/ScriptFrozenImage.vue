@@ -8,8 +8,9 @@ import type { ScriptImage } from '@catalyst/api-client'
 import { useAuthenticatedImage } from '../composables/useAuthenticatedImage'
 
 const props = defineProps<{ image: ScriptImage }>()
+// A picture sent before its thumbnail was made has none in the version for good, so the file itself is shown then.
 const { url, failed } = useAuthenticatedImage(() =>
-  props.image.has_thumbnail ? props.image.thumbnail_url : null,
+  props.image.has_thumbnail ? props.image.thumbnail_url : props.image.file_url,
 )
 </script>
 

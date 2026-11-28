@@ -225,6 +225,16 @@ const hasText = (texts: Record<string, string>): boolean => Object.keys(texts).l
   margin: 0;
   font-size: 13px;
 }
+/* Phone: the label sits above its value, so a long value (the USPs, the setting) gets the whole line. */
+@media (max-width: 559px) {
+  .vview__dl {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+  .vview__dl dd {
+    margin-bottom: 8px;
+  }
+}
 .vview__dl dt {
   color: rgb(var(--v-theme-on-surface-variant));
 }

@@ -485,6 +485,14 @@ function routeFor(key: StepKey): { name: string; params: { ulid: string; waveUli
     .strategy-step__status {
     white-space: normal;
   }
+  /* PL-3.3: steps 5 and 6 now carry a count line, a warning and a hint as well, so with step 5 live all six share the width. */
+  .strategy-stepper__list:has(.strategy-stepper__item:nth-child(5) .strategy-step--live)
+    .strategy-stepper__item {
+    flex: 1 1 0;
+  }
+  .strategy-step__hint {
+    max-width: none;
+  }
 }
 .strategy-step--off {
   cursor: default;
