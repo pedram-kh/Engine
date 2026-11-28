@@ -271,6 +271,7 @@ it('G16b: the notes of a removed market include its scripts thread', function ()
 });
 
 it('PL-3.3 ruling 6: carry-over (Replace) and archive keep a sent script, its versions and the shared image objects', function (): void {
+    Storage::fake('media');
     $w = SF::world();
     [$slot, , $scripts] = pl32Slot($w, 1);
     $id = $scripts[0]->ulid;
