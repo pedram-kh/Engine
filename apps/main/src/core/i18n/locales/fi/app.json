@@ -1490,7 +1490,8 @@
         "marketUnknown": "Yksi markkinoista ei enää kuulu tähän aaltoon. Lataa markkinat uudelleen.",
         "marketConflict": "Markkinat muuttuivat tallennuksen aikana. Lataa markkinat uudelleen ja yritä uudestaan.",
         "countryInTwoMarkets": "{country} on sekä markkinassa {first} että markkinassa {second}. Maa voi kuulua vain yhteen markkinaan.",
-        "marketHasCreators": "Poista ensin näiden markkinoiden tekijät: {markets}."
+        "marketHasCreators": "Poista ensin näiden markkinoiden tekijät: {markets}.",
+        "copySourceUnavailable": "Tätä aaltoa ei voi enää kopioida. Valitse toinen tai aloita alusta."
       },
       "dialog": {
         "createTitle": "Uusi aalto",
@@ -1698,6 +1699,37 @@
         "countriesOf": "Maat markkinassa {market}",
         "countriesOfWave": "Tämän aallon jokaisen markkinan maat",
         "reload": "Lataa markkinat uudelleen"
+      },
+      "copy": {
+        "startFrom": "Aloita pohjalta",
+        "copy": {
+          "title": "Kopioi aiemmasta aallosta",
+          "hint": "Tuo mukaan se, mikä on yhä voimassa, ja muokkaa sitten."
+        },
+        "fresh": {
+          "title": "Aloita alusta",
+          "hint": "Tyhjät myyntivalttit ja personat — esimerkiksi uudelle asiakasbriefille."
+        },
+        "wave": "Kopioitava aalto",
+        "noWaves": "Tällä brändillä ei ole muuta kopioitavaa aaltoa.",
+        "previewFailed": "Esikatselua ei voitu ladata. Yritä valita aalto uudelleen.",
+        "line": {
+          "markets": "Markkinat",
+          "usps": "Myyntivaltit",
+          "personas": "Personat",
+          "cells": "Viestimatriisin solut",
+          "concepts": "Kopioi myös konseptit"
+        },
+        "matched": "{matched} / {total} vastaa lyhytkoodilla",
+        "conceptsCount": "Konseptit: {concepts} · Kuvat: {images}",
+        "never": "Näitä ei koskaan kopioida: sisällöntuottajat, käsikirjoitukset, asiakkaan päätökset, muistiinpanot ja valmiusmerkinnät.",
+        "copiedFrom": "Kopioitu: {name}",
+        "fieldLabel": "Pohja",
+        "status": {
+          "copying": "Kuvia kopioidaan: {done} / {total}",
+          "failed": "Kuvat, joita ei voitu kopioida: {count}",
+          "retry": "Yritä uudelleen"
+        }
       }
     },
     "brandFiles": {

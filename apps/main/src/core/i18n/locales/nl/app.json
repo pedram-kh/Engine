@@ -1490,7 +1490,8 @@
         "marketUnknown": "Een van de markten hoort niet meer bij deze wave. Laad de markten opnieuw.",
         "marketConflict": "De markten zijn veranderd terwijl je opsloeg. Laad de markten opnieuw en probeer het nog eens.",
         "countryInTwoMarkets": "{country} staat in {first} en in {second}. Een land kan maar bij één markt horen.",
-        "marketHasCreators": "Verwijder eerst de creators van deze markten: {markets}."
+        "marketHasCreators": "Verwijder eerst de creators van deze markten: {markets}.",
+        "copySourceUnavailable": "Die golf kan niet meer worden gekopieerd. Kies een andere of begin opnieuw."
       },
       "dialog": {
         "createTitle": "Nieuwe golf",
@@ -1698,6 +1699,37 @@
         "countriesOf": "Landen in {market}",
         "countriesOfWave": "Landen in elke markt van deze wave",
         "reload": "Markten opnieuw laden"
+      },
+      "copy": {
+        "startFrom": "Beginnen met",
+        "copy": {
+          "title": "Kopiëren van een eerdere golf",
+          "hint": "Neem over wat nog geldt en bewerk daarna."
+        },
+        "fresh": {
+          "title": "Opnieuw beginnen",
+          "hint": "Lege verkoopargumenten en persona's — bijvoorbeeld voor een nieuwe klantbrief."
+        },
+        "wave": "Te kopiëren golf",
+        "noWaves": "Dit merk heeft geen andere golf om te kopiëren.",
+        "previewFailed": "De voorvertoning kon niet worden geladen. Kies de golf opnieuw.",
+        "line": {
+          "markets": "Markten",
+          "usps": "Verkoopargumenten",
+          "personas": "Persona's",
+          "cells": "Cellen van de berichtenmatrix",
+          "concepts": "Kopieer ook de concepten"
+        },
+        "matched": "{matched} van {total} gekoppeld op korte code",
+        "conceptsCount": "Concepten: {concepts} · Afbeeldingen: {images}",
+        "never": "Nooit gekopieerd: creators, scripts, beslissingen van de klant, notities en voltooid-markeringen.",
+        "copiedFrom": "Gekopieerd van {name}",
+        "fieldLabel": "Gestart vanuit",
+        "status": {
+          "copying": "Afbeeldingen kopiëren: {done} van {total}",
+          "failed": "Afbeeldingen die niet gekopieerd konden worden: {count}",
+          "retry": "Opnieuw proberen"
+        }
       }
     },
     "brandFiles": {

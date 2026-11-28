@@ -40,6 +40,7 @@ import {
   type MarketDraft,
 } from '../marketDrafts'
 import MarketBuilder from './MarketBuilder.vue'
+import WaveCopyFrom, { type CopyChoice } from './WaveCopyFrom.vue'
 
 const props = defineProps<{
   modelValue: boolean
@@ -49,6 +50,8 @@ const props = defineProps<{
   wave?: WaveResource | null
   /** A1: offer "also update the codes of this market's personas" when a short code is changed (strategy is on). */
   offerPersonaCodes?: boolean
+  /** PL-3.3: draw "Start from" (fresh or a copy of an earlier wave) in the create dialog. True only while strategy is on. */
+  offerCopy?: boolean
 }>()
 
 const emit = defineEmits<{
@@ -94,6 +97,10 @@ const baseline = ref<WaveResource | null>(null)
 const staleMarkets = ref(false)
 const reloading = ref(false)
 const campaignId = ref<string | null>(null)
+const copyChoice = ref<CopyChoice>({ wave: null, concepts: false })
+// Zero or one item, not a `v-if`: with strategy off the create dialog must have no node of this block, not even a comment.
+const copyItems = computed<number[]>(() => (props.offerCopy === true && !isEdit.value ? [1] : []))
+const draftCodes = computed(() => drafts.value.map((d) => d.code).filter((c) => c !== ''))
 type CampaignChoice = 'none' | 'existing' | 'new'
 const campaignChoice = ref<CampaignChoice>('none')
 const newCampaignName = ref('')
@@ -207,6 +214,7 @@ watch(
     campaignId.value = props.wave?.relationships.campaign?.data.id ?? null
     campaignChoice.value = 'none'
     newCampaignName.value = ''
+    copyChoice.value = { wave: null, concepts: false }
     void loadOptions()
   },
   { immediate: true },
@@ -229,6 +237,7 @@ const CODE_KEYS: Record<string, string> = {
   'wave.market_name_taken': 'app.waves.errors.marketNameTaken',
   'wave.market_code_taken': 'app.waves.errors.marketCodeTaken',
   'wave.market_unknown': 'app.waves.errors.marketUnknown',
+  'wave.copy_source_unavailable': 'app.waves.errors.copySourceUnavailable',
   'wave.market_conflict': 'app.waves.errors.marketConflict',
 }
 
@@ -350,6 +359,9 @@ async function submit(): Promise<void> {
         ...(campaignChoice.value === 'new'
           ? { new_campaign: { name: newCampaignName.value.trim() } }
           : { campaign_id: campaignChoice.value === 'existing' ? campaignId.value : null }),
+        ...(copyItems.value.length > 0 && copyChoice.value.wave !== null
+          ? { copy_from: { wave: copyChoice.value.wave, concepts: copyChoice.value.concepts } }
+          : {}),
       })
     }
     const personaCodes = res.meta?.persona_codes
@@ -523,6 +535,16 @@ async function submit(): Promise<void> {
             data-test="wave-new-campaign-name"
           />
         </template>
+
+        <WaveCopyFrom
+          v-for="n in copyItems"
+          :key="`copy-${n}-${session}`"
+          v-model="copyChoice"
+          :agency-id="agencyId"
+          :brand-id="brandId"
+          :codes="draftCodes"
+          :menu-props="menuAboveDialog"
+        />
 
         <v-alert v-if="notesAsk" type="warning" variant="tonal" data-test="wave-notes-warning">
           {{ notesWarning }}

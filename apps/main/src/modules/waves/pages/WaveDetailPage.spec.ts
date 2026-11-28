@@ -56,6 +56,26 @@ describe('WaveDetailPage (PL-1.1 W6)', () => {
     unlinked.unmount()
   })
 
+  it('PL-3.3: "Copied from <wave>" shows only with strategy on and a source; otherwise no field', async () => {
+    const copied = makeWave({ created_from: { id: 'src', name: 'Wave 7' } })
+    vi.mocked(wavesApi.show).mockResolvedValue({ data: copied })
+    const on = await mountWithApp(WaveDetailPage, {}, { strategy: true })
+    await flushPromises()
+    expect(on.get('[data-test="wave-field-copied-from"]').text()).toContain('Copied from Wave 7')
+    on.unmount()
+
+    const off = await mountWithApp(WaveDetailPage, {})
+    await flushPromises()
+    expect(off.find('[data-test="wave-field-copied-from"]').exists()).toBe(false)
+    off.unmount()
+
+    vi.mocked(wavesApi.show).mockResolvedValue({ data: makeWave({ created_from: null }) })
+    const plain = await mountWithApp(WaveDetailPage, {}, { strategy: true })
+    await flushPromises()
+    expect(plain.find('[data-test="wave-field-copied-from"]').exists()).toBe(false)
+    plain.unmount()
+  })
+
   it('PL-1.2 W3: a locked link says why, an open one does not', async () => {
     vi.mocked(wavesApi.show).mockResolvedValue({ data: makeWave({ link_locked: true }, true) })
     const locked = await mountWithApp(WaveDetailPage, {})

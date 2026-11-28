@@ -12,6 +12,7 @@ import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 
 import AgencyStatusPill from '@/modules/agency/components/AgencyStatusPill.vue'
+import { useAuthStore } from '@/modules/auth/stores/useAuthStore'
 import { wavesApi } from '@/modules/waves/api/waves.api'
 import NewWaveDialog from '@/modules/waves/components/NewWaveDialog.vue'
 import WaveMarketsInfo from '@/modules/waves/components/WaveMarketsInfo.vue'
@@ -27,6 +28,9 @@ const props = defineProps<{
 
 const { t, locale } = useI18n()
 const router = useRouter()
+// PL-3.3: "Start from" is offered only while strategy is on.
+const authStore = useAuthStore()
+const strategyOn = computed(() => authStore.user?.attributes.features?.strategy === true)
 
 const waves = ref<WaveResource[]>([])
 const total = ref(0)
@@ -156,6 +160,7 @@ defineExpose({ load })
       :agency-id="agencyId"
       :brand-id="brandId"
       :brand-name="brandName"
+      :offer-copy="strategyOn"
       @saved="onSaved"
     />
   </section>

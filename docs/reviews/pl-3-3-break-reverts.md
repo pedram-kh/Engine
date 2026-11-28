@@ -105,3 +105,15 @@ Not covered by a test (said plainly): the send flushes the editor's unsaved bloc
 | Board card draws the progress line without `scripts_progress`       | 1 (absent adds no node)                                                                                              |
 | "Set by hand" marker drawn for every manual row (not only strategy) | 1 (system rows and the beyond case show none)                                                                        |
 | Stepper hint computed with the flag off                             | 0: a KNOWN REDUNDANCY (the hint list sits in the flag-on branch of the template; the computed guard is a second one) |
+
+## Stage 2, Part 4 — copy from a previous wave (`WaveCopy.spec.ts`, `WaveDetailPage.spec.ts`)
+
+| Break                                                        | Failed                        |
+| ------------------------------------------------------------ | ----------------------------- |
+| Copy block drawn without the `offerCopy` prop (strategy off) | 1 (no node with the flag off) |
+| Concepts tick not sent (`concepts` always false)             | 1                             |
+| Preview counts every source market, not only matched codes   | 1                             |
+| Retry does not call the server                               | 1                             |
+| No re-read while pictures copy                               | 1                             |
+| "Copied from" shown with strategy off                        | 1                             |
+| Never-copied sentence removed                                | 1                             |

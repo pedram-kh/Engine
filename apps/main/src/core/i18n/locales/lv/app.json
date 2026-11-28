@@ -1490,7 +1490,8 @@
         "marketUnknown": "Viens no tirgiem vairs nav šī viļņa daļa. Pārlādējiet tirgus.",
         "marketConflict": "Tirgi mainījās saglabāšanas laikā. Pārlādējiet tirgus un mēģiniet vēlreiz.",
         "countryInTwoMarkets": "{country} ir gan tirgū {first}, gan tirgū {second}. Valsts var piederēt tikai vienam tirgum.",
-        "marketHasCreators": "Vispirms noņem šo tirgu veidotājus: {markets}."
+        "marketHasCreators": "Vispirms noņem šo tirgu veidotājus: {markets}.",
+        "copySourceUnavailable": "Šo vilni vairs nevar kopēt. Izvēlieties citu vai sāciet no nulles."
       },
       "dialog": {
         "createTitle": "Jauns vilnis",
@@ -1698,6 +1699,37 @@
         "countriesOf": "Valstis tirgū {market}",
         "countriesOfWave": "Valstis katrā šī viļņa tirgū",
         "reload": "Pārlādēt tirgus"
+      },
+      "copy": {
+        "startFrom": "Sākt no",
+        "copy": {
+          "title": "Kopēt no iepriekšējā viļņa",
+          "hint": "Pārnesiet to, kas vēl der, pēc tam rediģējiet."
+        },
+        "fresh": {
+          "title": "Sākt no nulles",
+          "hint": "Tukši pārdošanas argumenti un personas — piemēram, jaunam klienta brīfam."
+        },
+        "wave": "Kopējamais vilnis",
+        "noWaves": "Šim zīmolam nav cita viļņa, ko kopēt.",
+        "previewFailed": "Priekšskatījumu neizdevās ielādēt. Mēģiniet vēlreiz izvēlēties vilni.",
+        "line": {
+          "markets": "Tirgi",
+          "usps": "Pārdošanas argumenti",
+          "personas": "Personas",
+          "cells": "Ziņojumu matricas šūnas",
+          "concepts": "Kopēt arī konceptus"
+        },
+        "matched": "{matched} no {total} atbilst pēc īsā koda",
+        "conceptsCount": "Koncepti: {concepts} · Attēli: {images}",
+        "never": "Nekad netiek kopēti: autori, scenāriji, klienta lēmumi, piezīmes un pabeigtības atzīmes.",
+        "copiedFrom": "Nokopēts no {name}",
+        "fieldLabel": "Sākts no",
+        "status": {
+          "copying": "Attēlu kopēšana: {done} no {total}",
+          "failed": "Attēli, kurus neizdevās nokopēt: {count}",
+          "retry": "Mēģināt vēlreiz"
+        }
       }
     },
     "brandFiles": {

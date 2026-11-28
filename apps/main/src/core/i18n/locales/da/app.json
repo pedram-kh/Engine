@@ -1490,7 +1490,8 @@
         "marketUnknown": "Et af markederne er ikke længere en del af denne bølge. Genindlæs markederne.",
         "marketConflict": "Markederne ændrede sig, mens du gemte. Genindlæs markederne og prøv igen.",
         "countryInTwoMarkets": "{country} er i både {first} og {second}. Et land kan kun høre til ét marked.",
-        "marketHasCreators": "Fjern først creators fra disse markeder: {markets}."
+        "marketHasCreators": "Fjern først creators fra disse markeder: {markets}.",
+        "copySourceUnavailable": "Den bølge kan ikke kopieres mere. Vælg en anden, eller start forfra."
       },
       "dialog": {
         "createTitle": "Ny bølge",
@@ -1698,6 +1699,37 @@
         "countriesOf": "Lande i {market}",
         "countriesOfWave": "Lande i hvert marked i denne bølge",
         "reload": "Genindlæs markederne"
+      },
+      "copy": {
+        "startFrom": "Start fra",
+        "copy": {
+          "title": "Kopiér fra en tidligere bølge",
+          "hint": "Tag med det, der stadig gælder, og redigér bagefter."
+        },
+        "fresh": {
+          "title": "Start forfra",
+          "hint": "Tomme salgsargumenter og personaer — fx til et nyt kundebrief."
+        },
+        "wave": "Bølge der skal kopieres",
+        "noWaves": "Dette brand har ingen anden bølge at kopiere.",
+        "previewFailed": "Forhåndsvisningen kunne ikke indlæses. Prøv at vælge bølgen igen.",
+        "line": {
+          "markets": "Markeder",
+          "usps": "Salgsargumenter",
+          "personas": "Personaer",
+          "cells": "Celler i budskabsmatrixen",
+          "concepts": "Kopiér også koncepterne"
+        },
+        "matched": "{matched} af {total} matchet på kort kode",
+        "conceptsCount": "Koncepter: {concepts} · Billeder: {images}",
+        "never": "Kopieres aldrig: creators, manuskripter, kundens beslutninger, noter og færdigmarkeringer.",
+        "copiedFrom": "Kopieret fra {name}",
+        "fieldLabel": "Startet fra",
+        "status": {
+          "copying": "Kopierer billeder: {done} af {total}",
+          "failed": "Billeder, der ikke kunne kopieres: {count}",
+          "retry": "Prøv igen"
+        }
       }
     },
     "brandFiles": {

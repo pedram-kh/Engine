@@ -38,6 +38,10 @@ const wavesOn = computed(() => authStore.user?.attributes.features?.waves === tr
 // must be byte-identical to PL-1 (W-OFF).
 const strategyOn = computed(() => authStore.user?.attributes.features?.strategy === true)
 const strategyEntry = computed(() => (strategyOn.value ? ['strategy'] : []))
+// PL-3.3: "Copied from <wave>", zero-or-one list (not a `v-if`) so a wave that was not copied, or strategy off, adds no node.
+const copiedFromItems = computed(() =>
+  strategyOn.value && wave.value?.attributes.created_from ? [1] : [],
+)
 const canManage = computed(
   () => agencyStore.currentRole === 'agency_admin' || agencyStore.currentRole === 'agency_manager',
 )
@@ -230,6 +234,19 @@ onMounted(async () => {
             >
               {{ t('app.waves.detail.linkLocked') }}
             </div>
+          </dd>
+        </div>
+        <div
+          v-for="n in copiedFromItems"
+          :key="`from-${n}`"
+          class="agency-field"
+          data-test="wave-field-copied-from"
+        >
+          <dt class="agency-field__label">{{ t('app.waves.copy.fieldLabel') }}</dt>
+          <dd class="agency-field__value">
+            {{
+              t('app.waves.copy.copiedFrom', { name: wave?.attributes.created_from?.name ?? '' })
+            }}
           </dd>
         </div>
         <div class="agency-field" data-test="wave-field-created-by">

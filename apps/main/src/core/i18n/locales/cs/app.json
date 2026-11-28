@@ -1490,7 +1490,8 @@
         "marketUnknown": "Jeden z trhů už k této vlně nepatří. Znovu načtěte trhy.",
         "marketConflict": "Trhy se během ukládání změnily. Znovu načtěte trhy a zkuste to znovu.",
         "countryInTwoMarkets": "{country} je v trzích {first} i {second}. Země může patřit jen k jednomu trhu.",
-        "marketHasCreators": "Nejprve odeberte tvůrce z těchto trhů: {markets}."
+        "marketHasCreators": "Nejprve odeberte tvůrce z těchto trhů: {markets}.",
+        "copySourceUnavailable": "Tuto vlnu už nelze zkopírovat. Vyberte jinou nebo začněte od nuly."
       },
       "dialog": {
         "createTitle": "Nová vlna",
@@ -1698,6 +1699,37 @@
         "countriesOf": "Země v trhu {market}",
         "countriesOfWave": "Země v každém trhu této vlny",
         "reload": "Znovu načíst trhy"
+      },
+      "copy": {
+        "startFrom": "Začít od",
+        "copy": {
+          "title": "Zkopírovat z předchozí vlny",
+          "hint": "Převezměte, co ještě platí, a pak upravte."
+        },
+        "fresh": {
+          "title": "Začít od nuly",
+          "hint": "Prázdná sdělení a persony — například pro nové zadání klienta."
+        },
+        "wave": "Vlna ke zkopírování",
+        "noWaves": "Tato značka nemá jinou vlnu ke zkopírování.",
+        "previewFailed": "Náhled se nepodařilo načíst. Zkuste vlnu vybrat znovu.",
+        "line": {
+          "markets": "Trhy",
+          "usps": "Prodejní argumenty",
+          "personas": "Persony",
+          "cells": "Buňky matice sdělení",
+          "concepts": "Zkopírovat i koncepty"
+        },
+        "matched": "{matched} z {total} shoda podle krátkého kódu",
+        "conceptsCount": "Koncepty: {concepts} · Obrázky: {images}",
+        "never": "Nikdy se nekopírují: tvůrci, scénáře, rozhodnutí klienta, poznámky a značky dokončení.",
+        "copiedFrom": "Zkopírováno z {name}",
+        "fieldLabel": "Vychází z",
+        "status": {
+          "copying": "Kopírování obrázků: {done} z {total}",
+          "failed": "Obrázky, které se nepodařilo zkopírovat: {count}",
+          "retry": "Zkusit znovu"
+        }
       }
     },
     "brandFiles": {

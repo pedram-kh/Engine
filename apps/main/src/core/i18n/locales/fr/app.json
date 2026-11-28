@@ -1490,7 +1490,8 @@
         "marketUnknown": "L'un des marchés ne fait plus partie de cette vague. Rechargez les marchés.",
         "marketConflict": "Les marchés ont changé pendant l'enregistrement. Rechargez les marchés et réessayez.",
         "countryInTwoMarkets": "{country} figure dans {first} et dans {second}. Un pays ne peut appartenir qu'à un seul marché.",
-        "marketHasCreators": "Retire d'abord les créateurs de ces marchés : {markets}."
+        "marketHasCreators": "Retire d'abord les créateurs de ces marchés : {markets}.",
+        "copySourceUnavailable": "Cette vague ne peut plus être copiée. Choisissez-en une autre ou repartez de zéro."
       },
       "dialog": {
         "createTitle": "Nouvelle vague",
@@ -1698,6 +1699,37 @@
         "countriesOf": "Pays de {market}",
         "countriesOfWave": "Pays de chaque marché de cette vague",
         "reload": "Recharger les marchés"
+      },
+      "copy": {
+        "startFrom": "Partir de",
+        "copy": {
+          "title": "Copier depuis une vague précédente",
+          "hint": "Reprenez ce qui est encore valable, puis modifiez."
+        },
+        "fresh": {
+          "title": "Repartir de zéro",
+          "hint": "Arguments et personas vierges — par exemple pour un nouveau brief client."
+        },
+        "wave": "Vague à copier",
+        "noWaves": "Cette marque n'a aucune autre vague à copier.",
+        "previewFailed": "L'aperçu n'a pas pu être chargé. Choisissez à nouveau la vague.",
+        "line": {
+          "markets": "Marchés",
+          "usps": "Arguments de vente",
+          "personas": "Personas",
+          "cells": "Cellules de la matrice de messages",
+          "concepts": "Copier aussi les concepts"
+        },
+        "matched": "{matched} sur {total} appariés par code court",
+        "conceptsCount": "Concepts : {concepts} · Images : {images}",
+        "never": "Jamais copiés : créateurs, scripts, décisions du client, notes et marques d'achèvement.",
+        "copiedFrom": "Copiée depuis {name}",
+        "fieldLabel": "Créée à partir de",
+        "status": {
+          "copying": "Copie des images : {done} sur {total}",
+          "failed": "Images qui n'ont pas pu être copiées : {count}",
+          "retry": "Réessayer"
+        }
       }
     },
     "brandFiles": {

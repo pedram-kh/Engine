@@ -1490,7 +1490,8 @@
         "marketUnknown": "Einer der Märkte gehört nicht mehr zu dieser Welle. Lade die Märkte neu.",
         "marketConflict": "Die Märkte haben sich beim Speichern geändert. Lade die Märkte neu und versuche es erneut.",
         "countryInTwoMarkets": "{country} steht in {first} und in {second}. Ein Land kann nur zu einem Markt gehören.",
-        "marketHasCreators": "Entferne zuerst die Creator dieser Märkte: {markets}."
+        "marketHasCreators": "Entferne zuerst die Creator dieser Märkte: {markets}.",
+        "copySourceUnavailable": "Diese Welle kann nicht mehr kopiert werden. Wähle eine andere oder beginne neu."
       },
       "dialog": {
         "createTitle": "Neue Welle",
@@ -1698,6 +1699,37 @@
         "countriesOf": "Länder in {market}",
         "countriesOfWave": "Länder in jedem Markt dieser Welle",
         "reload": "Märkte neu laden"
+      },
+      "copy": {
+        "startFrom": "Beginnen mit",
+        "copy": {
+          "title": "Aus einer früheren Welle kopieren",
+          "hint": "Übernimm, was noch gilt, und bearbeite es danach."
+        },
+        "fresh": {
+          "title": "Neu beginnen",
+          "hint": "Leere Verkaufsargumente und Personas — z. B. bei einem neuen Kundenbriefing."
+        },
+        "wave": "Zu kopierende Welle",
+        "noWaves": "Diese Marke hat keine andere Welle zum Kopieren.",
+        "previewFailed": "Die Vorschau konnte nicht geladen werden. Wähle die Welle erneut aus.",
+        "line": {
+          "markets": "Märkte",
+          "usps": "Verkaufsargumente",
+          "personas": "Personas",
+          "cells": "Zellen der Messaging-Matrix",
+          "concepts": "Konzepte ebenfalls kopieren"
+        },
+        "matched": "{matched} von {total} per Kurzcode zugeordnet",
+        "conceptsCount": "Konzepte: {concepts} · Bilder: {images}",
+        "never": "Nie kopiert werden: Creator, Skripte, Kundenentscheidungen, Notizen und Abschlussmarkierungen.",
+        "copiedFrom": "Kopiert aus {name}",
+        "fieldLabel": "Gestartet aus",
+        "status": {
+          "copying": "Bilder werden kopiert: {done} von {total}",
+          "failed": "Bilder, die nicht kopiert werden konnten: {count}",
+          "retry": "Erneut versuchen"
+        }
       }
     },
     "brandFiles": {

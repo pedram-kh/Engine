@@ -1490,7 +1490,8 @@
         "marketUnknown": "Jeden z rynków nie należy już do tej fali. Wczytaj rynki ponownie.",
         "marketConflict": "Rynki zmieniły się podczas zapisywania. Wczytaj rynki ponownie i spróbuj jeszcze raz.",
         "countryInTwoMarkets": "{country} jest w rynkach {first} i {second}. Kraj może należeć tylko do jednego rynku.",
-        "marketHasCreators": "Najpierw usuń twórców z tych rynków: {markets}."
+        "marketHasCreators": "Najpierw usuń twórców z tych rynków: {markets}.",
+        "copySourceUnavailable": "Tej fali nie można już skopiować. Wybierz inną lub zacznij od zera."
       },
       "dialog": {
         "createTitle": "Nowa fala",
@@ -1698,6 +1699,37 @@
         "countriesOf": "Kraje w rynku {market}",
         "countriesOfWave": "Kraje w każdym rynku tej fali",
         "reload": "Wczytaj rynki ponownie"
+      },
+      "copy": {
+        "startFrom": "Zacznij od",
+        "copy": {
+          "title": "Skopiuj z poprzedniej fali",
+          "hint": "Przenieś to, co nadal aktualne, a potem edytuj."
+        },
+        "fresh": {
+          "title": "Zacznij od zera",
+          "hint": "Puste argumenty sprzedażowe i persony — np. dla nowego briefu klienta."
+        },
+        "wave": "Fala do skopiowania",
+        "noWaves": "Ta marka nie ma innej fali do skopiowania.",
+        "previewFailed": "Nie udało się wczytać podglądu. Spróbuj wybrać falę ponownie.",
+        "line": {
+          "markets": "Rynki",
+          "usps": "Argumenty sprzedażowe",
+          "personas": "Persony",
+          "cells": "Komórki macierzy komunikatów",
+          "concepts": "Skopiuj także koncepcje"
+        },
+        "matched": "{matched} z {total} dopasowano po krótkim kodzie",
+        "conceptsCount": "Koncepcje: {concepts} · Obrazy: {images}",
+        "never": "Nigdy nie są kopiowane: twórcy, scenariusze, decyzje klienta, notatki i oznaczenia ukończenia.",
+        "copiedFrom": "Skopiowano z {name}",
+        "fieldLabel": "Utworzona na bazie",
+        "status": {
+          "copying": "Kopiowanie obrazów: {done} z {total}",
+          "failed": "Obrazy, których nie udało się skopiować: {count}",
+          "retry": "Ponów"
+        }
       }
     },
     "brandFiles": {

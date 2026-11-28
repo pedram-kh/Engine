@@ -23,6 +23,7 @@ import AgencyPageHeader from '@/modules/agency/components/AgencyPageHeader.vue'
 import { useAuthStore } from '@/modules/auth/stores/useAuthStore'
 import { wavesApi } from '@/modules/waves/api/waves.api'
 import { strategyApi, type NoteStep } from '../api/strategy.api'
+import WaveCopyStatus from '@/modules/waves/components/WaveCopyStatus.vue'
 import ConceptsStep from '../components/ConceptsStep.vue'
 import CreatorsStep from '../components/CreatorsStep.vue'
 import MatrixStep from '../components/MatrixStep.vue'
@@ -46,6 +47,10 @@ const { brandId, waveId, scope } = useStrategyContext()
 const features = computed(() => authStore.user?.attributes.features)
 const allowed = ref(false)
 const wave = ref<WaveResource | null>(null)
+// PL-3.3: "Copied from <wave>" above the stepper, a zero-or-one list so a wave that was not copied has no node. Bumping the key
+// re-reads the concepts while the copied pictures arrive.
+const copiedFromItems = computed(() => (wave.value?.attributes.created_from ? [1] : []))
+const conceptsKey = ref(0)
 const summary = ref<StrategySummaryResource | null>(null)
 const loading = ref(true)
 const failed = ref(false)
@@ -248,6 +253,15 @@ onMounted(async () => {
       {{ t('app.strategy.errors.workspaceGone') }}
     </v-alert>
     <template v-else>
+      <WaveCopyStatus
+        v-for="n in copiedFromItems"
+        :key="`copied-${n}`"
+        :agency-id="scope?.agencyId ?? ''"
+        :brand-id="brandId"
+        :wave-id="waveId"
+        :from="wave.attributes.created_from?.name ?? ''"
+        @progressed="conceptsKey++"
+      />
       <StrategyStepper
         :summary="summary"
         :brand-id="brandId"
@@ -312,7 +326,7 @@ onMounted(async () => {
           />
           <ConceptsStep
             v-else-if="step === 'concepts'"
-            :key="'concepts'"
+            :key="`concepts-${conceptsKey}`"
             :summary="summary"
             :brand-name="wave.relationships.brand.data.attributes.name"
             @changed="refreshSummary"

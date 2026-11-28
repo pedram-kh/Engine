@@ -6,6 +6,8 @@
  */
 
 import type {
+  WaveCopyPreview,
+  WaveCopyProgress,
   ConceptDecisionPayload,
   ConceptEnvelope,
   ConceptImageEnvelope,
@@ -75,6 +77,21 @@ function marketQuery(market: string | null): string {
 }
 
 export const strategyApi = {
+  /** PL-3.3: what a copy of this wave would bring (counts by market code). */
+  copyPreview(s: WaveScope): Promise<{ data: WaveCopyPreview }> {
+    return http.get<{ data: WaveCopyPreview }>(`${base(s)}/copy-preview`)
+  },
+
+  /** PL-3.3: the picture copy of this (new) wave, or `data: null`. */
+  copyProgress(s: WaveScope): Promise<{ data: WaveCopyProgress | null }> {
+    return http.get<{ data: WaveCopyProgress | null }>(`${base(s)}/copy`)
+  },
+
+  /** PL-3.3: re-queue the pictures that failed (and any still to do). */
+  copyRetry(s: WaveScope): Promise<{ data: WaveCopyProgress }> {
+    return http.post<{ data: WaveCopyProgress }>(`${base(s)}/copy/retry`)
+  },
+
   /** PL-2.5: "Mark as complete". `market` is the market's ulid (none for USPs). Idempotent. */
   markComplete(
     s: WaveScope,

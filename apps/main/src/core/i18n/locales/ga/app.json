@@ -1490,7 +1490,8 @@
         "marketUnknown": "Níl ceann de na margaí mar chuid den tonn seo a thuilleadh. Athlódáil na margaí.",
         "marketConflict": "Athraíodh na margaí agus tú ag sábháil. Athlódáil na margaí agus triail arís.",
         "countryInTwoMarkets": "Tá {country} i {first} agus i {second} araon. Ní féidir le tír a bheith i níos mó ná margadh amháin.",
-        "marketHasCreators": "Bain cruthaitheoirí na margaí seo ar dtús: {markets}."
+        "marketHasCreators": "Bain cruthaitheoirí na margaí seo ar dtús: {markets}.",
+        "copySourceUnavailable": "Ní féidir an tonn sin a chóipeáil a thuilleadh. Roghnaigh ceann eile nó tosaigh as an nua."
       },
       "dialog": {
         "createTitle": "Tonn nua",
@@ -1698,6 +1699,37 @@
         "countriesOf": "Tíortha i {market}",
         "countriesOfWave": "Tíortha i ngach margadh den tonn seo",
         "reload": "Athlódáil na margaí"
+      },
+      "copy": {
+        "startFrom": "Tosú ó",
+        "copy": {
+          "title": "Cóipeáil ó thonn roimhe seo",
+          "hint": "Tabhair leat an méid atá fós i bhfeidhm, ansin cuir in eagar."
+        },
+        "fresh": {
+          "title": "Tosú as an nua",
+          "hint": "Pointí díola agus pearsana folamh — mar shampla do bhriff nua cliaint."
+        },
+        "wave": "Tonn le cóipeáil",
+        "noWaves": "Níl tonn eile ag an mbranda seo le cóipeáil.",
+        "previewFailed": "Níorbh fhéidir réamhamharc a luchtú. Bain triail as an tonn a roghnú arís.",
+        "line": {
+          "markets": "Margaí",
+          "usps": "Pointí díola",
+          "personas": "Pearsana",
+          "cells": "Cealla den mhaitrís teachtaireachtaí",
+          "concepts": "Cóipeáil na coincheapa freisin"
+        },
+        "matched": "{matched} as {total} comhoiriúnaithe de réir cód gearr",
+        "conceptsCount": "Coincheapa: {concepts} · Pictiúir: {images}",
+        "never": "Ní chóipeáiltear choíche: cruthaitheoirí, scripteanna, cinntí cliaint, nótaí agus marcanna críochnaithe.",
+        "copiedFrom": "Cóipeáilte ó {name}",
+        "fieldLabel": "Tosaithe ó",
+        "status": {
+          "copying": "Pictiúir á gcóipeáil: {done} as {total}",
+          "failed": "Pictiúir nár féidir a chóipeáil: {count}",
+          "retry": "Bain triail eile as"
+        }
       }
     },
     "brandFiles": {

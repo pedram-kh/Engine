@@ -1490,7 +1490,8 @@
         "marketUnknown": "Viena iš rinkų nebėra šios bangos dalis. Iš naujo įkelkite rinkas.",
         "marketConflict": "Rinkos pasikeitė jums išsaugant. Iš naujo įkelkite rinkas ir bandykite dar kartą.",
         "countryInTwoMarkets": "{country} yra ir rinkoje {first}, ir rinkoje {second}. Šalis gali priklausyti tik vienai rinkai.",
-        "marketHasCreators": "Pirmiausia pašalinkite šių rinkų kūrėjus: {markets}."
+        "marketHasCreators": "Pirmiausia pašalinkite šių rinkų kūrėjus: {markets}.",
+        "copySourceUnavailable": "Šios bangos nebegalima kopijuoti. Pasirinkite kitą arba pradėkite iš naujo."
       },
       "dialog": {
         "createTitle": "Nauja banga",
@@ -1698,6 +1699,37 @@
         "countriesOf": "Šalys rinkoje {market}",
         "countriesOfWave": "Šalys kiekvienoje šios bangos rinkoje",
         "reload": "Iš naujo įkelti rinkas"
+      },
+      "copy": {
+        "startFrom": "Pradėti nuo",
+        "copy": {
+          "title": "Kopijuoti iš ankstesnės bangos",
+          "hint": "Perkelkite, kas dar galioja, tada redaguokite."
+        },
+        "fresh": {
+          "title": "Pradėti iš naujo",
+          "hint": "Tušti pardavimo argumentai ir personos — pvz., naujam kliento brifui."
+        },
+        "wave": "Kopijuojama banga",
+        "noWaves": "Šis prekės ženklas neturi kitos bangos kopijavimui.",
+        "previewFailed": "Peržiūros nepavyko įkelti. Pabandykite pasirinkti bangą iš naujo.",
+        "line": {
+          "markets": "Rinkos",
+          "usps": "Pardavimo argumentai",
+          "personas": "Personos",
+          "cells": "Pranešimų matricos langeliai",
+          "concepts": "Kopijuoti ir koncepcijas"
+        },
+        "matched": "{matched} iš {total} sutapo pagal trumpą kodą",
+        "conceptsCount": "Koncepcijos: {concepts} · Paveikslai: {images}",
+        "never": "Niekada nekopijuojama: kūrėjai, scenarijai, kliento sprendimai, pastabos ir užbaigimo žymos.",
+        "copiedFrom": "Nukopijuota iš {name}",
+        "fieldLabel": "Pradėta nuo",
+        "status": {
+          "copying": "Kopijuojami paveikslai: {done} iš {total}",
+          "failed": "Paveikslai, kurių nepavyko nukopijuoti: {count}",
+          "retry": "Bandyti dar kartą"
+        }
       }
     },
     "brandFiles": {

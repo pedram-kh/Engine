@@ -1490,7 +1490,8 @@
         "marketUnknown": "Una dintre piețe nu mai face parte din acest val. Reîncărcați piețele.",
         "marketConflict": "Piețele s-au schimbat în timp ce salvați. Reîncărcați piețele și încercați din nou.",
         "countryInTwoMarkets": "{country} este și în {first}, și în {second}. O țară poate aparține unei singure piețe.",
-        "marketHasCreators": "Elimină mai întâi creatorii din aceste piețe: {markets}."
+        "marketHasCreators": "Elimină mai întâi creatorii din aceste piețe: {markets}.",
+        "copySourceUnavailable": "Acest val nu mai poate fi copiat. Alegeți altul sau începeți de la zero."
       },
       "dialog": {
         "createTitle": "Val nou",
@@ -1698,6 +1699,37 @@
         "countriesOf": "Țări în {market}",
         "countriesOfWave": "Țări în fiecare piață a acestui val",
         "reload": "Reîncarcă piețele"
+      },
+      "copy": {
+        "startFrom": "Începeți de la",
+        "copy": {
+          "title": "Copiați dintr-un val anterior",
+          "hint": "Preluați ce mai este valabil, apoi editați."
+        },
+        "fresh": {
+          "title": "Începeți de la zero",
+          "hint": "Argumente de vânzare și persona goale — de exemplu pentru un brief nou al clientului."
+        },
+        "wave": "Valul de copiat",
+        "noWaves": "Acest brand nu are alt val de copiat.",
+        "previewFailed": "Previzualizarea nu a putut fi încărcată. Încercați să alegeți din nou valul.",
+        "line": {
+          "markets": "Piețe",
+          "usps": "Argumente de vânzare",
+          "personas": "Persona",
+          "cells": "Celule ale matricei de mesaje",
+          "concepts": "Copiați și conceptele"
+        },
+        "matched": "{matched} din {total} potrivite după codul scurt",
+        "conceptsCount": "Concepte: {concepts} · Imagini: {images}",
+        "never": "Nu se copiază niciodată: creatori, scripturi, deciziile clientului, notele și marcajele de finalizare.",
+        "copiedFrom": "Copiat din {name}",
+        "fieldLabel": "Pornit de la",
+        "status": {
+          "copying": "Se copiază imaginile: {done} din {total}",
+          "failed": "Imagini care nu au putut fi copiate: {count}",
+          "retry": "Reîncearcă"
+        }
       }
     },
     "brandFiles": {

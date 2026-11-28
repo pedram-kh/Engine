@@ -1490,7 +1490,8 @@
         "marketUnknown": "Um dos mercados já não faz parte desta vaga. Recarregue os mercados.",
         "marketConflict": "Os mercados mudaram enquanto guardava. Recarregue os mercados e tente novamente.",
         "countryInTwoMarkets": "{country} está em {first} e em {second}. Um país só pode pertencer a um mercado.",
-        "marketHasCreators": "Remove primeiro os criadores destes mercados: {markets}."
+        "marketHasCreators": "Remove primeiro os criadores destes mercados: {markets}.",
+        "copySourceUnavailable": "Essa vaga já não pode ser copiada. Escolha outra ou comece do zero."
       },
       "dialog": {
         "createTitle": "Nova onda",
@@ -1698,6 +1699,37 @@
         "countriesOf": "Países de {market}",
         "countriesOfWave": "Países de cada mercado desta vaga",
         "reload": "Recarregar os mercados"
+      },
+      "copy": {
+        "startFrom": "Começar a partir de",
+        "copy": {
+          "title": "Copiar de uma vaga anterior",
+          "hint": "Traga o que ainda se aplica e depois edite."
+        },
+        "fresh": {
+          "title": "Começar do zero",
+          "hint": "Argumentos e personas em branco — por exemplo, para um novo briefing do cliente."
+        },
+        "wave": "Vaga a copiar",
+        "noWaves": "Esta marca não tem outra vaga para copiar.",
+        "previewFailed": "Não foi possível carregar a pré-visualização. Tente escolher a vaga de novo.",
+        "line": {
+          "markets": "Mercados",
+          "usps": "Argumentos de venda",
+          "personas": "Personas",
+          "cells": "Células da matriz de mensagens",
+          "concepts": "Copiar também os conceitos"
+        },
+        "matched": "{matched} de {total} correspondem pelo código curto",
+        "conceptsCount": "Conceitos: {concepts} · Imagens: {images}",
+        "never": "Nunca são copiados: criadores, guiões, decisões do cliente, notas e marcas de conclusão.",
+        "copiedFrom": "Copiada de {name}",
+        "fieldLabel": "Iniciada a partir de",
+        "status": {
+          "copying": "A copiar imagens: {done} de {total}",
+          "failed": "Imagens que não foi possível copiar: {count}",
+          "retry": "Tentar de novo"
+        }
       }
     },
     "brandFiles": {

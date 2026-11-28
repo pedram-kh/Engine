@@ -66,6 +66,28 @@ const KEYS = [
   'app.strategy.scripts.review.notes.title',
   'app.strategy.scripts.review.notes.open',
   'app.waves.tracker.handSet.marker',
+  'app.waves.copy.startFrom',
+  'app.waves.copy.copy.title',
+  'app.waves.copy.copy.hint',
+  'app.waves.copy.fresh.title',
+  'app.waves.copy.fresh.hint',
+  'app.waves.copy.wave',
+  'app.waves.copy.noWaves',
+  'app.waves.copy.previewFailed',
+  'app.waves.copy.line.markets',
+  'app.waves.copy.line.usps',
+  'app.waves.copy.line.personas',
+  'app.waves.copy.line.cells',
+  'app.waves.copy.line.concepts',
+  'app.waves.copy.matched',
+  'app.waves.copy.conceptsCount',
+  'app.waves.copy.never',
+  'app.waves.copy.copiedFrom',
+  'app.waves.copy.fieldLabel',
+  'app.waves.copy.status.copying',
+  'app.waves.copy.status.failed',
+  'app.waves.copy.status.retry',
+  'app.waves.errors.copySourceUnavailable',
   'app.strategy.scripts.stepper.approved',
   'app.strategy.stepper.hint.creatorsNone',
   'app.strategy.stepper.hint.creatorsNeeds',
@@ -75,7 +97,10 @@ const KEYS = [
 ]
 
 /** `locale:key` pairs that are the same word as English on purpose (checked by hand). */
-const SAME_AS_ENGLISH_BY_DESIGN = new Set<string>([])
+// "Personas" is the same loanword in these locales (the app already uses it as the step name there).
+const SAME_AS_ENGLISH_BY_DESIGN = new Set<string>(
+  ['fr', 'de', 'it', 'lv', 'mt', 'pt', 'es'].map((l) => `${l}:app.waves.copy.line.personas`),
+)
 
 type Bundle = Record<string, unknown>
 

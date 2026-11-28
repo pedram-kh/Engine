@@ -1490,7 +1490,8 @@
         "marketUnknown": "One of the markets is no longer part of this wave. Reload the markets.",
         "marketConflict": "The markets changed while you were saving. Reload the markets and try again.",
         "countryInTwoMarkets": "{country} is in both {first} and {second}. A country can belong to one market only.",
-        "marketHasCreators": "Remove the creators of these markets first: {markets}."
+        "marketHasCreators": "Remove the creators of these markets first: {markets}.",
+        "copySourceUnavailable": "That wave cannot be copied any more. Choose another or start fresh."
       },
       "dialog": {
         "createTitle": "New wave",
@@ -1698,6 +1699,37 @@
         "countriesOf": "Countries in {market}",
         "countriesOfWave": "Countries in each market of this wave",
         "reload": "Reload the markets"
+      },
+      "copy": {
+        "startFrom": "Start from",
+        "copy": {
+          "title": "Copy from a previous wave",
+          "hint": "Bring across what still applies, then edit."
+        },
+        "fresh": {
+          "title": "Start fresh",
+          "hint": "Blank selling points and personas — for example a new client brief."
+        },
+        "wave": "Wave to copy",
+        "noWaves": "This brand has no other wave to copy.",
+        "previewFailed": "The preview could not be loaded. Try choosing the wave again.",
+        "line": {
+          "markets": "Markets",
+          "usps": "Selling points",
+          "personas": "Personas",
+          "cells": "Messaging matrix cells",
+          "concepts": "Also copy the concepts"
+        },
+        "matched": "{matched} of {total} matched by short code",
+        "conceptsCount": "Concepts: {concepts} · Pictures: {images}",
+        "never": "Never copied: creators, scripts, client decisions, notes and completion marks.",
+        "copiedFrom": "Copied from {name}",
+        "fieldLabel": "Started from",
+        "status": {
+          "copying": "Copying pictures: {done} of {total}",
+          "failed": "Pictures that could not be copied: {count}",
+          "retry": "Retry"
+        }
       }
     },
     "brandFiles": {

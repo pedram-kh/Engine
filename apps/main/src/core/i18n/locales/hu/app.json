@@ -1490,7 +1490,8 @@
         "marketUnknown": "Az egyik piac már nem tartozik ehhez a hullámhoz. Töltsd újra a piacokat.",
         "marketConflict": "A piacok megváltoztak mentés közben. Töltsd újra a piacokat, és próbáld újra.",
         "countryInTwoMarkets": "{country} a(z) {first} és a(z) {second} piacon is szerepel. Egy ország csak egy piachoz tartozhat.",
-        "marketHasCreators": "Előbb távolítsd el az alkotókat ezekről a piacokról: {markets}."
+        "marketHasCreators": "Előbb távolítsd el az alkotókat ezekről a piacokról: {markets}.",
+        "copySourceUnavailable": "Ez a hullám már nem másolható. Válasszon másikat, vagy kezdjen tiszta lappal."
       },
       "dialog": {
         "createTitle": "Új hullám",
@@ -1698,6 +1699,37 @@
         "countriesOf": "Országok itt: {market}",
         "countriesOfWave": "A hullám minden piacának országai",
         "reload": "Piacok újratöltése"
+      },
+      "copy": {
+        "startFrom": "Kiindulás",
+        "copy": {
+          "title": "Másolás egy korábbi hullámból",
+          "hint": "Vigye át, ami még érvényes, majd szerkessze."
+        },
+        "fresh": {
+          "title": "Kezdés tiszta lappal",
+          "hint": "Üres érvek és perszónák — például új ügyfélbrief esetén."
+        },
+        "wave": "Másolandó hullám",
+        "noWaves": "Ennek a márkának nincs másik másolható hulláma.",
+        "previewFailed": "Az előnézet nem tölthető be. Próbálja újra kiválasztani a hullámot.",
+        "line": {
+          "markets": "Piacok",
+          "usps": "Értékesítési érvek",
+          "personas": "Perszónák",
+          "cells": "Üzenetmátrix cellái",
+          "concepts": "A koncepciók másolása is"
+        },
+        "matched": "{matched} / {total} egyezik rövid kód alapján",
+        "conceptsCount": "Koncepciók: {concepts} · Képek: {images}",
+        "never": "Soha nem másolódik: alkotók, forgatókönyvek, ügyféldöntések, jegyzetek és késznek jelölések.",
+        "copiedFrom": "Másolva innen: {name}",
+        "fieldLabel": "Kiindulás",
+        "status": {
+          "copying": "Képek másolása: {done} / {total}",
+          "failed": "Nem másolható képek: {count}",
+          "retry": "Újra"
+        }
       }
     },
     "brandFiles": {

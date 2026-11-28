@@ -1490,7 +1490,8 @@
         "marketUnknown": "Eden od trgov ni več del tega vala. Znova naložite trge.",
         "marketConflict": "Trgi so se med shranjevanjem spremenili. Znova naložite trge in poskusite znova.",
         "countryInTwoMarkets": "{country} je na trgih {first} in {second}. Država lahko spada samo na en trg.",
-        "marketHasCreators": "Najprej odstranite ustvarjalce teh trgov: {markets}."
+        "marketHasCreators": "Najprej odstranite ustvarjalce teh trgov: {markets}.",
+        "copySourceUnavailable": "Tega vala ni več mogoče kopirati. Izberite drugega ali začnite znova."
       },
       "dialog": {
         "createTitle": "Nov val",
@@ -1698,6 +1699,37 @@
         "countriesOf": "Države na trgu {market}",
         "countriesOfWave": "Države na vsakem trgu tega vala",
         "reload": "Znova naloži trge"
+      },
+      "copy": {
+        "startFrom": "Začni iz",
+        "copy": {
+          "title": "Kopiraj iz prejšnjega vala",
+          "hint": "Prenesite, kar še velja, nato uredite."
+        },
+        "fresh": {
+          "title": "Začni znova",
+          "hint": "Prazni prodajni argumenti in persone — npr. za nov brief naročnika."
+        },
+        "wave": "Val za kopiranje",
+        "noWaves": "Ta blagovna znamka nima drugega vala za kopiranje.",
+        "previewFailed": "Predogleda ni bilo mogoče naložiti. Poskusite znova izbrati val.",
+        "line": {
+          "markets": "Trgi",
+          "usps": "Prodajni argumenti",
+          "personas": "Persone",
+          "cells": "Celice matrike sporočil",
+          "concepts": "Kopiraj tudi koncepte"
+        },
+        "matched": "{matched} od {total} se ujema po kratki kodi",
+        "conceptsCount": "Koncepti: {concepts} · Slike: {images}",
+        "never": "Nikoli se ne kopirajo: ustvarjalci, scenariji, odločitve naročnika, opombe in oznake dokončanosti.",
+        "copiedFrom": "Kopirano iz {name}",
+        "fieldLabel": "Začeto iz",
+        "status": {
+          "copying": "Kopiranje slik: {done} od {total}",
+          "failed": "Slike, ki jih ni bilo mogoče kopirati: {count}",
+          "retry": "Poskusi znova"
+        }
       }
     },
     "brandFiles": {

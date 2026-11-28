@@ -1490,7 +1490,8 @@
         "marketUnknown": "En av marknaderna ingår inte längre i den här vågen. Ladda om marknaderna.",
         "marketConflict": "Marknaderna ändrades medan du sparade. Ladda om marknaderna och försök igen.",
         "countryInTwoMarkets": "{country} finns i både {first} och {second}. Ett land kan bara tillhöra en marknad.",
-        "marketHasCreators": "Ta först bort creatorna på de här marknaderna: {markets}."
+        "marketHasCreators": "Ta först bort creatorna på de här marknaderna: {markets}.",
+        "copySourceUnavailable": "Den vågen kan inte kopieras längre. Välj en annan eller börja om."
       },
       "dialog": {
         "createTitle": "Ny våg",
@@ -1698,6 +1699,37 @@
         "countriesOf": "Länder i {market}",
         "countriesOfWave": "Länder i varje marknad i den här vågen",
         "reload": "Ladda om marknaderna"
+      },
+      "copy": {
+        "startFrom": "Börja från",
+        "copy": {
+          "title": "Kopiera från en tidigare våg",
+          "hint": "Ta med det som fortfarande gäller och redigera sedan."
+        },
+        "fresh": {
+          "title": "Börja om från början",
+          "hint": "Tomma säljargument och personor — till exempel för en ny kundbrief."
+        },
+        "wave": "Våg att kopiera",
+        "noWaves": "Det här varumärket har ingen annan våg att kopiera.",
+        "previewFailed": "Förhandsvisningen kunde inte läsas in. Försök välja vågen igen.",
+        "line": {
+          "markets": "Marknader",
+          "usps": "Säljargument",
+          "personas": "Personor",
+          "cells": "Celler i budskapsmatrisen",
+          "concepts": "Kopiera även koncepten"
+        },
+        "matched": "{matched} av {total} matchade på kortkod",
+        "conceptsCount": "Koncept: {concepts} · Bilder: {images}",
+        "never": "Kopieras aldrig: creators, manus, kundens beslut, anteckningar och klarmarkeringar.",
+        "copiedFrom": "Kopierad från {name}",
+        "fieldLabel": "Startad från",
+        "status": {
+          "copying": "Kopierar bilder: {done} av {total}",
+          "failed": "Bilder som inte kunde kopieras: {count}",
+          "retry": "Försök igen"
+        }
       }
     },
     "brandFiles": {

@@ -1490,7 +1490,8 @@
         "marketUnknown": "Uno dei mercati non fa più parte di questa ondata. Ricarica i mercati.",
         "marketConflict": "I mercati sono cambiati durante il salvataggio. Ricarica i mercati e riprova.",
         "countryInTwoMarkets": "{country} è in {first} e in {second}. Un paese può appartenere a un solo mercato.",
-        "marketHasCreators": "Rimuovi prima i creator di questi mercati: {markets}."
+        "marketHasCreators": "Rimuovi prima i creator di questi mercati: {markets}.",
+        "copySourceUnavailable": "Quell'ondata non può più essere copiata. Scegline un'altra o ricomincia da zero."
       },
       "dialog": {
         "createTitle": "Nuova ondata",
@@ -1698,6 +1699,37 @@
         "countriesOf": "Paesi di {market}",
         "countriesOfWave": "Paesi di ogni mercato di questa ondata",
         "reload": "Ricarica i mercati"
+      },
+      "copy": {
+        "startFrom": "Parti da",
+        "copy": {
+          "title": "Copia da un'ondata precedente",
+          "hint": "Porta con te ciò che vale ancora, poi modifica."
+        },
+        "fresh": {
+          "title": "Ricomincia da zero",
+          "hint": "Punti di forza e personas vuoti — ad esempio per un nuovo brief del cliente."
+        },
+        "wave": "Ondata da copiare",
+        "noWaves": "Questo brand non ha altre ondate da copiare.",
+        "previewFailed": "Impossibile caricare l'anteprima. Prova a scegliere di nuovo l'ondata.",
+        "line": {
+          "markets": "Mercati",
+          "usps": "Punti di forza",
+          "personas": "Personas",
+          "cells": "Celle della matrice dei messaggi",
+          "concepts": "Copia anche i concept"
+        },
+        "matched": "{matched} di {total} abbinati per codice breve",
+        "conceptsCount": "Concept: {concepts} · Immagini: {images}",
+        "never": "Non vengono mai copiati: creator, copioni, decisioni del cliente, note e segni di completamento.",
+        "copiedFrom": "Copiata da {name}",
+        "fieldLabel": "Creata da",
+        "status": {
+          "copying": "Copia delle immagini: {done} di {total}",
+          "failed": "Immagini che non è stato possibile copiare: {count}",
+          "retry": "Riprova"
+        }
       }
     },
     "brandFiles": {

@@ -1490,7 +1490,8 @@
         "marketUnknown": "Wieħed mis-swieq m'għadux parti minn din il-mewġa. Erġa' tgħabbi s-swieq.",
         "marketConflict": "Is-swieq inbidlu waqt li kont qed issejvja. Erġa' tgħabbi s-swieq u erġa' pprova.",
         "countryInTwoMarkets": "{country} qiegħed kemm f'{first} kif ukoll f'{second}. Pajjiż jista' jappartjeni għal suq wieħed biss.",
-        "marketHasCreators": "Neħħi l-ewwel il-kreaturi ta' dawn is-swieq: {markets}."
+        "marketHasCreators": "Neħħi l-ewwel il-kreaturi ta' dawn is-swieq: {markets}.",
+        "copySourceUnavailable": "Din il-mewġa ma tistax tiġi kkupjata aktar. Agħżel oħra jew ibda mill-ġdid."
       },
       "dialog": {
         "createTitle": "Mewġa ġdida",
@@ -1698,6 +1699,37 @@
         "countriesOf": "Pajjiżi f'{market}",
         "countriesOfWave": "Pajjiżi f'kull suq ta' din il-mewġa",
         "reload": "Erġa' tgħabbi s-swieq"
+      },
+      "copy": {
+        "startFrom": "Ibda minn",
+        "copy": {
+          "title": "Ikkopja minn mewġa preċedenti",
+          "hint": "Ġib dak li għadu japplika, imbagħad editja."
+        },
+        "fresh": {
+          "title": "Ibda mill-ġdid",
+          "hint": "Argumenti u personas vojta — pereżempju għal brief ġdid tal-klijent."
+        },
+        "wave": "Mewġa li tiġi kkupjata",
+        "noWaves": "Dan il-brand m'għandux mewġa oħra biex tikkopja.",
+        "previewFailed": "L-previżjoni ma setgħetx titgħabba. Ipprova agħżel il-mewġa mill-ġdid.",
+        "line": {
+          "markets": "Swieq",
+          "usps": "Punti ta' bejgħ",
+          "personas": "Personas",
+          "cells": "Ċelloli tal-matriċi tal-messaġġi",
+          "concepts": "Ikkopja wkoll il-kunċetti"
+        },
+        "matched": "{matched} minn {total} imqabbla bil-kodiċi qasir",
+        "conceptsCount": "Kunċetti: {concepts} · Stampi: {images}",
+        "never": "Qatt ma jiġu kkupjati: creators, skripts, deċiżjonijiet tal-klijent, noti u marki ta' tlestija.",
+        "copiedFrom": "Ikkupjata minn {name}",
+        "fieldLabel": "Mibdija minn",
+        "status": {
+          "copying": "Qed jiġu kkupjati l-istampi: {done} minn {total}",
+          "failed": "Stampi li ma setgħux jiġu kkupjati: {count}",
+          "retry": "Erġa' pprova"
+        }
       }
     },
     "brandFiles": {

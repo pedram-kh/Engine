@@ -1490,7 +1490,8 @@
         "marketUnknown": "Jeden z trhov už k tejto vlne nepatrí. Znova načítajte trhy.",
         "marketConflict": "Trhy sa počas ukladania zmenili. Znova načítajte trhy a skúste to znova.",
         "countryInTwoMarkets": "{country} je v trhoch {first} aj {second}. Krajina môže patriť len k jednému trhu.",
-        "marketHasCreators": "Najprv odstráňte tvorcov z týchto trhov: {markets}."
+        "marketHasCreators": "Najprv odstráňte tvorcov z týchto trhov: {markets}.",
+        "copySourceUnavailable": "Túto vlnu už nemožno skopírovať. Vyberte inú alebo začnite odznova."
       },
       "dialog": {
         "createTitle": "Nová vlna",
@@ -1698,6 +1699,37 @@
         "countriesOf": "Krajiny v trhu {market}",
         "countriesOfWave": "Krajiny v každom trhu tejto vlny",
         "reload": "Znova načítať trhy"
+      },
+      "copy": {
+        "startFrom": "Začať od",
+        "copy": {
+          "title": "Skopírovať z predchádzajúcej vlny",
+          "hint": "Prevezmite, čo ešte platí, a potom upravte."
+        },
+        "fresh": {
+          "title": "Začať odznova",
+          "hint": "Prázdne predajné argumenty a persony — napríklad pre nové zadanie klienta."
+        },
+        "wave": "Vlna na skopírovanie",
+        "noWaves": "Táto značka nemá inú vlnu na skopírovanie.",
+        "previewFailed": "Náhľad sa nepodarilo načítať. Skúste vlnu vybrať znova.",
+        "line": {
+          "markets": "Trhy",
+          "usps": "Predajné argumenty",
+          "personas": "Persony",
+          "cells": "Bunky matice posolstiev",
+          "concepts": "Skopírovať aj koncepty"
+        },
+        "matched": "{matched} z {total} sa zhoduje podľa krátkeho kódu",
+        "conceptsCount": "Koncepty: {concepts} · Obrázky: {images}",
+        "never": "Nikdy sa nekopírujú: tvorcovia, scenáre, rozhodnutia klienta, poznámky a značky dokončenia.",
+        "copiedFrom": "Skopírované z {name}",
+        "fieldLabel": "Vychádza z",
+        "status": {
+          "copying": "Kopírovanie obrázkov: {done} z {total}",
+          "failed": "Obrázky, ktoré sa nepodarilo skopírovať: {count}",
+          "retry": "Skúsiť znova"
+        }
       }
     },
     "brandFiles": {

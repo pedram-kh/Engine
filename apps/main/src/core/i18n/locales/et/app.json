@@ -1490,7 +1490,8 @@
         "marketUnknown": "Üks turgudest ei kuulu enam sellesse lainesse. Laadi turud uuesti.",
         "marketConflict": "Turud muutusid salvestamise ajal. Laadi turud uuesti ja proovi uuesti.",
         "countryInTwoMarkets": "{country} on nii turul {first} kui ka turul {second}. Riik võib kuuluda ainult ühele turule.",
-        "marketHasCreators": "Eemalda kõigepealt nende turgude loojad: {markets}."
+        "marketHasCreators": "Eemalda kõigepealt nende turgude loojad: {markets}.",
+        "copySourceUnavailable": "Seda lainet ei saa enam kopeerida. Vali teine või alusta nullist."
       },
       "dialog": {
         "createTitle": "Uus laine",
@@ -1698,6 +1699,37 @@
         "countriesOf": "Riigid turul {market}",
         "countriesOfWave": "Selle laine iga turu riigid",
         "reload": "Laadi turud uuesti"
+      },
+      "copy": {
+        "startFrom": "Alguspunkt",
+        "copy": {
+          "title": "Kopeeri varasemast lainest",
+          "hint": "Too üle, mis kehtib, ja muuda seejärel."
+        },
+        "fresh": {
+          "title": "Alusta nullist",
+          "hint": "Tühjad müügiargumendid ja persoonad — nt uue kliendibriifi korral."
+        },
+        "wave": "Kopeeritav laine",
+        "noWaves": "Sellel brändil pole teist kopeeritavat lainet.",
+        "previewFailed": "Eelvaadet ei saanud laadida. Proovi laine uuesti valida.",
+        "line": {
+          "markets": "Turud",
+          "usps": "Müügiargumendid",
+          "personas": "Persoonad",
+          "cells": "Sõnumimaatriksi lahtrid",
+          "concepts": "Kopeeri ka kontseptsioonid"
+        },
+        "matched": "{matched} / {total} sobitus lühikoodi järgi",
+        "conceptsCount": "Kontseptsioonid: {concepts} · Pildid: {images}",
+        "never": "Neid ei kopeerita kunagi: loojad, stsenaariumid, kliendi otsused, märkmed ja valmismärked.",
+        "copiedFrom": "Kopeeritud: {name}",
+        "fieldLabel": "Algus",
+        "status": {
+          "copying": "Piltide kopeerimine: {done} / {total}",
+          "failed": "Pildid, mida ei õnnestunud kopeerida: {count}",
+          "retry": "Proovi uuesti"
+        }
       }
     },
     "brandFiles": {

@@ -61,6 +61,8 @@ export interface WaveResource {
     link_locked?: boolean
     /** PL-1.3: the six strategy steps as a bar. Optional so older fixtures still type. */
     progress?: WaveProgress
+    /** PL-3.3: the wave this one was copied from (reference only), or null; a deleted source reads as null. */
+    created_from?: { id: string; name: string } | null
     created_at: string
     updated_at: string
   }
@@ -105,6 +107,27 @@ export interface CreateWavePayload {
   campaign_id?: string | null
   /** PL-1.2 (P3): create a for-a-wave campaign with the wave, in one step. Create only. */
   new_campaign?: { name: string }
+  /** PL-3.3 (strategy on only): start from an earlier wave of this brand. `concepts` also copies the concepts and their pictures. */
+  copy_from?: { wave: string; concepts: boolean }
+}
+
+/** `GET …/waves/{wave}/strategy/copy-preview`: what a copy of this wave would bring, counted by market code. */
+export interface WaveCopyPreview {
+  wave: { id: string; name: string }
+  usps: number
+  markets: { code: string; personas: number; cells: number; concepts: number; images: number }[]
+  /** Never copied: creators, scripts, versions, decisions, notes, completion marks. */
+  not_copied: string[]
+}
+
+export type WaveCopyState = 'queued' | 'running' | 'done' | 'partial'
+
+/** `GET …/waves/{wave}/strategy/copy` (null when the wave was copied without concepts, or not copied). */
+export interface WaveCopyProgress {
+  state: WaveCopyState
+  images_total: number
+  images_done: number
+  images_failed: number
 }
 
 /** A partial body. `campaign_id` sets, changes or (null) removes the link while it is not locked. */
