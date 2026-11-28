@@ -56,3 +56,11 @@ Each gate is broken on purpose, the test is seen to fail, and the break is rever
 ## S10 — copy payloads and routes (`WaveCopyTest`)
 
 The three copy routes are in `StrategyFixtures::routeTable()`, so `StrategyFlagGatesTest` (flag off = 404, writes nothing, audits nothing) and the route-count pin cover them. Break-revert: removing a route from the table fails K1/K2 on the count (42 vs 39 was the failure seen before the table was updated).
+
+## S12 — remaining gates
+
+| Gate                                                                    | Test                                                             | Break-revert                                                                                                             | Result             |
+| ----------------------------------------------------------------------- | ---------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ | ------------------ |
+| G9 erasure scrubs decision note and comment, keeps scripts and versions | `Erasure/WaveScriptDecisionErasureTest`                          | registry selection `note,comment` cut to `note`                                                                          | 1 failed           |
+| Ruling 6 carry-over and archive keep versions and shared objects        | `ScriptsSlotTest` (PL-3.3 ruling 6)                              | covered by the S3 break (`ScriptImages::stillReferenced` returning nothing fails G4 and this test shares its purge path) | see S3             |
+| G10/G14/G16                                                             | `ScriptsGatesTest`, `StrategyFlagGatesTest`, `ScriptsSourceTest` | skip a route gate / write a status outside the sync                                                                      | recorded in S3, S7 |

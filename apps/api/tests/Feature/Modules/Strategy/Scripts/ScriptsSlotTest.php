@@ -8,9 +8,13 @@ use App\Modules\Strategy\Models\WaveCreator;
 use App\Modules\Strategy\Models\WaveScript;
 use App\Modules\Strategy\Models\WaveScriptHook;
 use App\Modules\Strategy\Models\WaveScriptHookText;
+use App\Modules\Strategy\Models\WaveScriptImage;
+use App\Modules\Strategy\Models\WaveScriptVersion;
+use App\Modules\Strategy\Models\WaveScriptVersionImage;
 use App\Modules\Strategy\Models\WaveStrategyNote;
 use App\Modules\Waves\Models\WaveMarket;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Storage;
 use Tests\Support\CreatorFixtures as F;
 use Tests\Support\ScriptFixtures as SF;
 use Tests\Support\StrategyFixtures as S;
@@ -264,4 +268,29 @@ it('G16b: the notes of a removed market include its scripts thread', function ()
     S::call($w['admin'], 'PATCH', $url, $body)->assertStatus(422)->assertJsonPath('errors.0.code', 'wave.market_has_notes');
     S::call($w['admin'], 'PATCH', $url, $body + ['confirm_notes_deleted' => 1])->assertOk();
     expect(WaveStrategyNote::query()->count())->toBe(0);
+});
+
+it('PL-3.3 ruling 6: carry-over (Replace) and archive keep a sent script, its versions and the shared image objects', function (): void {
+    $w = SF::world();
+    [$slot, , $scripts] = pl32Slot($w, 1);
+    $id = $scripts[0]->ulid;
+    SF::upload($w, $id, 'hook', SF::hooksOf($scripts[0])[0]->ulid, SF::png())->assertCreated();
+    $live = WaveScriptImage::query()->firstOrFail();
+    $keys = array_values(array_filter([$live->storage_key, $live->thumb_key]));
+    S::call($w['staff'], 'POST', SF::url($w, "{$id}/versions"))->assertCreated();
+    $vi = WaveScriptVersionImage::query()->firstOrFail();
+
+    $new = F::applicant($w['campaign']);
+    S::call($w['admin'], 'POST', F::url($w, "{$slot->ulid}/replace"), ['creator' => $new->ulid])->assertOk();
+    expect(WaveScript::query()->where('ulid', $id)->firstOrFail()->creator_id)->toBe($new->id)
+        ->and(WaveScriptVersion::query()->count())->toBe(1);
+    Storage::disk('media')->assertExists($keys);
+    S::call($w['staff'], 'GET', SF::url($w, "{$id}/versions/1/images/{$vi->ulid}/file"))->assertOk();
+
+    // Archive the new creator's slot: the script is kept archived with its version and its shared objects.
+    $newSlot = WaveCreator::query()->where('creator_id', $new->id)->firstOrFail();
+    S::call($w['admin'], 'DELETE', F::url($w, $newSlot->ulid), ['scripts' => 'archive'])->assertOk();
+    Storage::disk('media')->assertExists($keys);
+    expect(WaveScriptVersion::query()->count())->toBe(1)
+        ->and(WaveScriptVersionImage::query()->count())->toBe(1);
 });
