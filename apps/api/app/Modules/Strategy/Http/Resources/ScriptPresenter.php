@@ -92,6 +92,7 @@ final class ScriptPresenter
                 'scripts' => $live->map(static fn (WaveScript $s): array => [
                     'id' => $s->ulid,
                     'number' => $s->number,
+                    'status' => $s->status->value,
                     'hooks' => (int) $s->getAttribute('hooks_count'),
                     'duration_seconds' => $s->duration_seconds,
                     'revision' => $s->revision,
@@ -174,6 +175,7 @@ final class ScriptPresenter
         return [
             'id' => $script->ulid,
             'number' => $script->number,
+            'status' => $script->status->value,
             'revision' => $script->revision,
             'archived' => $script->isArchived(),
             'market' => (string) WaveMarket::query()->whereKey($script->market_id)->value('ulid'),

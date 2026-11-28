@@ -467,4 +467,16 @@ final class StrategyRuleViolation extends RuntimeException
     {
         return new self('forbidden', 'Only an admin or manager can delete scripts.', 403);
     }
+
+    /** The script is not in the status the caller thought (`expected_from`). */
+    public static function scriptStatusChanged(string $current): self
+    {
+        return new self('script.status_changed', 'This script was moved by someone else. Reload.', 409, ['current' => $current]);
+    }
+
+    /** A move the status table does not allow (for example Draft straight to Approved). */
+    public static function scriptStatusMoveRefused(string $from, string $to): self
+    {
+        return new self('script.status_move_refused', 'That move is not allowed from the current status.', 422, ['from' => $from, 'to' => $to]);
+    }
 }

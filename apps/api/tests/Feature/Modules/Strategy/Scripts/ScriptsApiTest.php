@@ -47,6 +47,8 @@ it('G1: every scripts route answers 404 not_found with the sprint flag off, and 
         ['DELETE', "{$u}/lines/{$u}"], ['POST', "{$u}/lines/{$u}/broll"], ['PUT', "{$u}/lines/{$u}/broll/order"], ['DELETE', "{$u}/lines/{$u}/broll/{$u}"],
         ['POST', "{$u}/images/uploads/init"], ['POST', "{$u}/images/uploads/complete"], ['PUT', "{$u}/images/order"],
         ['GET', "{$u}/images/{$u}/file"], ['GET', "{$u}/images/{$u}/thumbnail"], ['DELETE', "{$u}/images/{$u}"],
+        // PL-3.3: the review status.
+        ['POST', "{$u}/status"],
     ];
     // The table is checked against the router: a new scripts route fails here until it is added.
     $registered = collect(app('router')->getRoutes()->getRoutes())->filter(static fn ($r): bool => str_contains($r->uri(), '/strategy/scripts'))

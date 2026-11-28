@@ -54,7 +54,8 @@ it('G15 and Z2: erasing a creator leaves their scripts, hooks, lines, B-roll, te
         DB::table('wave_script_images')->orderBy('id')->get()->map(fn ($r) => (array) $r)->all(),
     ];
     $before = $snapshot();
-    expect($before[0])->toHaveCount(2)->and($before[3])->toHaveCount(2)->and($before[4])->toHaveCount(4)->and($before[5])->toHaveCount(4)->and($before[6])->toHaveCount(2);
+    // 4 scripts: the two built here plus one per subject that ErasureGraph seeds for the PL-3.3 decision and note rows.
+    expect($before[0])->toHaveCount(4)->and($before[3])->toHaveCount(2)->and($before[4])->toHaveCount(4)->and($before[5])->toHaveCount(4)->and($before[6])->toHaveCount(2);
     $objects = Storage::disk('media')->allFiles();
     expect($objects)->toHaveCount(2);
 

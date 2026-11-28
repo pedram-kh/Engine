@@ -13,6 +13,7 @@ use App\Modules\Strategy\Http\Controllers\ScriptController;
 use App\Modules\Strategy\Http\Controllers\ScriptImageController;
 use App\Modules\Strategy\Http\Controllers\ScriptLanguageController;
 use App\Modules\Strategy\Http\Controllers\ScriptLineController;
+use App\Modules\Strategy\Http\Controllers\ScriptReviewController;
 use App\Modules\Strategy\Http\Controllers\StrategyController;
 use App\Modules\Strategy\Http\Controllers\UspController;
 use App\Modules\Strategy\Http\Controllers\WaveCreatorController;
@@ -62,6 +63,7 @@ Route::middleware(['auth:web', 'tenancy.agency', 'tenancy'])
         Route::delete('scripts/archived/{script}', [ScriptController::class, 'destroyArchived'])->withTrashed()->name('waves.strategy.scripts.archived.destroy');
         Route::post('scripts', [ScriptController::class, 'store'])->withTrashed()->name('waves.strategy.scripts.store');
         Route::get('scripts/{script}', [ScriptController::class, 'show'])->withTrashed()->name('waves.strategy.scripts.show');
+        Route::post('scripts/{script}/status', [ScriptReviewController::class, 'status'])->withTrashed()->name('waves.strategy.scripts.status');
         Route::put('scripts/{script}/brief', [ScriptController::class, 'brief'])->withTrashed()->name('waves.strategy.scripts.brief');
         Route::post('scripts/{script}/archive', [ScriptController::class, 'archive'])->withTrashed()->name('waves.strategy.scripts.archive');
         Route::post('scripts/{script}/hooks', [ScriptController::class, 'hookStore'])->withTrashed()->name('waves.strategy.scripts.hooks.store');

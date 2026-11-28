@@ -7,3 +7,11 @@ Each gate is broken on purpose, the test is seen to fail, and the break is rever
 | Gate                                                                                                 | Break                                                             | Result                                                                                                                       |
 | ---------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
 | `GetsNeverWriteTest` (no GET under the waves routes writes; unprovisioned wave and out-of-line wave) | `WaveTrackerController::show` calls `provisioner->ensure()` again | FAILED: GET `.../tracker` wrote `insert into "wave_steps"` and `update "waves" set "steps_provisioned_at"`. Reverted; green. |
+
+## S2 — script status (G5), `ScriptStatusTest`
+
+| Break                                                          | Result                                                                   |
+| -------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| `ScriptStatusService::apply` bumps `revision` on a status move | FAILED (the "status move does not move revision" test). Reverted; green. |
+| allow Draft to Draft in the manual table                       | FAILED (refused moves test). Reverted; green.                            |
+| ignore `expected_from` (`if (false)`)                          | FAILED (409 test). Reverted; green.                                      |

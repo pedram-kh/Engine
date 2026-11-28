@@ -25,6 +25,7 @@ use Illuminate\Support\Carbon;
  * @property int $wave_id
  * @property string $step
  * @property int|null $market_id
+ * @property int|null $script_id
  * @property int|null $author_user_id
  * @property string $body
  * @property Carbon|null $edited_at
@@ -44,7 +45,7 @@ final class WaveStrategyNote extends Model
     /**
      * @var list<string>
      */
-    protected $fillable = ['agency_id', 'wave_id', 'step', 'market_id', 'author_user_id', 'body', 'edited_at'];
+    protected $fillable = ['agency_id', 'wave_id', 'step', 'market_id', 'script_id', 'author_user_id', 'body', 'edited_at'];
 
     /** @return BelongsTo<WaveMarket, $this> */
     public function market(): BelongsTo

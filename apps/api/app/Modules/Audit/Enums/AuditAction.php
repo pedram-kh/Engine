@@ -631,6 +631,11 @@ enum AuditAction: string
     case WaveScriptImageRemoved = 'wave_script_image.removed';
     case WaveScriptImageReordered = 'wave_script_image.reordered';
 
+    // PL-3.3 — script review. LITERAL payload keys: ids (wave, market, script), the version number, the two STATUS values of a
+    // move, counts, flags. NEVER a client name, note, comment or any script text (`has_note`, `has_comment` only). Erasure: ids,
+    // numbers and counts only; the three new tables are decided in the ErasureRegistry.
+    case WaveScriptStatusChanged = 'wave_script.status_changed';
+
     // Campaign attachments from the Files library, chunk B (AH-092). A
     // linkage action on the campaign, not a library action on the file — the
     // file's own audit trail (above) is unaffected by any of these. No

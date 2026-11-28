@@ -36,6 +36,10 @@ use App\Modules\Notifications\Models\UserPushToken;
 use App\Modules\Strategy\Enums\CreatorDecisionStatus;
 use App\Modules\Strategy\Models\WaveCreator;
 use App\Modules\Strategy\Models\WaveCreatorDecision;
+use App\Modules\Strategy\Models\WaveScript;
+use App\Modules\Strategy\Models\WaveScriptDecision;
+use App\Modules\Strategy\Models\WaveScriptVersion;
+use App\Modules\Strategy\Models\WaveStrategyNote;
 use App\Modules\TalentPools\Models\TalentPoolMembership;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
@@ -108,6 +112,9 @@ final class ErasureGraph
             'campaign_applications.note' => 1,
             // PL-3.1 (Q6): the subject's decision rows that hold a note or comment; the already-scrubbed twin is not counted.
             'wave_creator_decisions.free_text' => 1,
+            // PL-3.3: the subject's script decision holding a note and a comment, and a script note; their already-scrubbed twins are not counted.
+            'wave_script_decisions.free_text' => 1,
+            'wave_strategy_notes.script_body' => 1,
             // The graph's open assignment; its terminal twin (seeded below) is deliberately not counted.
             'campaign_assignments.cancel' => 1,
             'messages.attachments' => 1,
@@ -199,6 +206,13 @@ final class ErasureGraph
         $slot = WaveCreator::factory()->createOne(['creator_id' => $creator->id]);
         WaveCreatorDecision::factory()->createOne(['wave_creator_id' => $slot->id, 'status' => CreatorDecisionStatus::SuggestAnother, 'comment' => "swap {$tag}"]);
         WaveCreatorDecision::factory()->createOne(['wave_creator_id' => $slot->id, 'status' => CreatorDecisionStatus::Approved]);
+        // PL-3.3: a script of that slot, one version, a decision with a comment, one already scrubbed, and notes on it (one erased).
+        $script = WaveScript::factory()->createOne(['wave_creator_id' => $slot->id]);
+        $version = WaveScriptVersion::factory()->createOne(['script_id' => $script->id]);
+        WaveScriptDecision::factory()->createOne(['version_id' => $version->id, 'status' => 'changes_requested', 'comment' => "redo {$tag}"]);
+        WaveScriptDecision::factory()->createOne(['version_id' => $version->id, 'status' => 'approved']);
+        WaveStrategyNote::factory()->createOne(['wave_id' => $script->wave_id, 'step' => 'scripts', 'market_id' => $script->market_id, 'script_id' => $script->id, 'body' => "about the script {$tag}"]);
+        WaveStrategyNote::factory()->createOne(['wave_id' => $script->wave_id, 'step' => 'scripts', 'market_id' => $script->market_id, 'script_id' => $script->id, 'body' => '[erased]']);
         $ownAttachment = [['s3_path' => "messages/{$thread->ulid}/{$tag}-own.pdf", 'name' => 'file.pdf']];
         $agencyAttachment = [['s3_path' => "messages/{$thread->ulid}/{$tag}-agency.pdf", 'name' => 'brief.pdf']];
         $ownRelationshipAttachment = [['s3_path' => "relationship-messages/{$relationshipThread->ulid}/{$tag}-own.pdf", 'name' => 'file.pdf']];

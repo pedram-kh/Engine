@@ -162,6 +162,16 @@ final class Selections
                     ->where(function (Builder $q): void {
                         $q->whereNotNull('note')->orWhereNotNull('comment');
                     })),
+            new Selection('wave_script_decisions.free_text', 'wave_script_decisions', Disposition::Anon, '4c', 'client decisions on a script of the creator that still hold a note or a comment',
+                fn (SubjectSet $s, ConnectionInterface $db): Builder => $db->table('wave_script_decisions')
+                    ->whereIn('script_id', fn (Builder $q) => $q->select('id')->from('wave_scripts')->where('creator_id', $s->creatorId))
+                    ->where(function (Builder $q): void {
+                        $q->whereNotNull('note')->orWhereNotNull('comment');
+                    })),
+            new Selection('wave_strategy_notes.script_body', 'wave_strategy_notes', Disposition::Anon, '4c', 'internal notes on a script of the creator whose body is not yet erased',
+                fn (SubjectSet $s, ConnectionInterface $db): Builder => $db->table('wave_strategy_notes')
+                    ->whereIn('script_id', fn (Builder $q) => $q->select('id')->from('wave_scripts')->where('creator_id', $s->creatorId))
+                    ->where('body', '<>', '[erased]')),
             new Selection('messages.attachments', 'messages', Disposition::ScrubJson, '4c', 'campaign messages sent by the subject user that still carry attachments',
                 fn (SubjectSet $s, ConnectionInterface $db): Builder => $db->table('messages')->where('sender_user_id', $s->userId)->whereNotNull('attachments'),
                 static fn (stdClass $row, SubjectSet $s): bool => self::jsonHasContent($row->attachments ?? null)),

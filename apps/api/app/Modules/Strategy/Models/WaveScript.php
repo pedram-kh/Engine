@@ -8,6 +8,7 @@ use App\Core\Concerns\HasUlid;
 use App\Core\Tenancy\BelongsToAgency;
 use App\Modules\Creators\Models\Creator;
 use App\Modules\Strategy\Database\Factories\WaveScriptFactory;
+use App\Modules\Strategy\Enums\ScriptStatus;
 use App\Modules\Waves\Models\Wave;
 use App\Modules\Waves\Models\WaveMarket;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -34,6 +35,7 @@ use Illuminate\Support\Carbon;
  * @property string|null $angle
  * @property string|null $setting
  * @property int $duration_seconds
+ * @property ScriptStatus $status
  * @property int $revision
  * @property int $brief_revision
  * @property int|null $created_by_user_id
@@ -53,11 +55,14 @@ final class WaveScript extends Model
 
     use HasUlid;
 
+    /** @var array<string, mixed> */
+    protected $attributes = ['status' => 'draft'];
+
     /**
      * @var list<string>
      */
     protected $fillable = [
-        'agency_id', 'wave_id', 'market_id', 'creator_id', 'wave_creator_id', 'archived_at', 'number', 'angle', 'setting', 'duration_seconds',
+        'agency_id', 'wave_id', 'market_id', 'creator_id', 'wave_creator_id', 'archived_at', 'number', 'angle', 'setting', 'duration_seconds', 'status',
         'revision', 'brief_revision', 'created_by_user_id', 'updated_by_user_id',
     ];
 
@@ -105,7 +110,7 @@ final class WaveScript extends Model
     /** @return array<string, string> */
     protected function casts(): array
     {
-        return ['archived_at' => 'datetime'];
+        return ['archived_at' => 'datetime', 'status' => ScriptStatus::class];
     }
 
     protected static function newFactory(): WaveScriptFactory

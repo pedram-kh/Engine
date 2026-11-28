@@ -130,10 +130,10 @@ function pl32bRoutes(array $w): array
     return $out;
 }
 
-it('T1: the route table is complete: 29 routes carry the scripts and script-language names', function (): void {
+it('T1: the route table is complete: 30 routes carry the scripts and script-language names', function (): void {
     $w = SF::world();
-    // 12 from PL-3.2a + 15 under scripts (PL-3.2b) + 2 language routes. A new route fails here until the gates below know it.
-    expect(pl32bRoutes($w))->toHaveCount(29);
+    // 12 from PL-3.2a + 15 under scripts (PL-3.2b) + 2 language routes + 1 status (PL-3.3; versions and decisions follow). A new route fails here until the gates below know it.
+    expect(pl32bRoutes($w))->toHaveCount(30);
 });
 
 it('T1: every route is 404 not_found with the sprint flag off, with either prerequisite off, and for another agency; nothing is written', function (): void {
@@ -143,7 +143,7 @@ it('T1: every route is 404 not_found with the sprint flag off, with either prere
     $tables = ['wave_scripts', 'wave_script_hooks', 'wave_script_lines', 'wave_script_broll', 'wave_script_images', 'wave_script_line_texts', 'wave_market_script_languages'];
     $snapshot = static fn (): array => array_map(static fn (string $t): int => DB::table($t)->count(), $tables);
     $before = $snapshot();
-    $body = ['revision' => 1, 'ids' => [], 'languages' => ['hu'], 'slot' => $id, 'block' => 'line', 'id' => $id, 'mime_type' => 'image/png', 'declared_bytes' => 10, 'original_filename' => 'a.png', 'upload_id' => 'x'];
+    $body = ['revision' => 1, 'ids' => [], 'languages' => ['hu'], 'slot' => $id, 'block' => 'line', 'id' => $id, 'mime_type' => 'image/png', 'declared_bytes' => 10, 'original_filename' => 'a.png', 'upload_id' => 'x', 'to' => 'draft', 'expected_from' => 'draft'];
 
     foreach (pl32bRoutes($w) as [$method, $url]) {
         S::call($w['otherAdmin'], $method, $url, $body)->assertNotFound();
