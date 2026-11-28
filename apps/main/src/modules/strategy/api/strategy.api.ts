@@ -51,6 +51,7 @@ import type {
   WaveUspPayload,
 } from '@catalyst/api-client'
 import { http } from '@/core/api'
+import { syncNeeded } from '@/core/api/syncNeeded'
 
 export interface WaveScope {
   agencyId: string
@@ -118,7 +119,13 @@ export const strategyApi = {
     return http.delete<void>(`${base(s)}/notes/${noteId}`)
   },
 
-  summary(s: WaveScope): Promise<StrategySummaryEnvelope> {
+  /**
+   * PL-3.3 (ruling 7): the read writes nothing. When it says `sync.needed`, ask for the explicit tracker sync and read again.
+   */
+  async summary(s: WaveScope): Promise<StrategySummaryEnvelope> {
+    const read = await http.get<StrategySummaryEnvelope>(base(s))
+    if (!syncNeeded(read)) return read
+    await http.post(`/agencies/${s.agencyId}/brands/${s.brandId}/waves/${s.waveId}/tracker/sync`)
     return http.get<StrategySummaryEnvelope>(base(s))
   },
 

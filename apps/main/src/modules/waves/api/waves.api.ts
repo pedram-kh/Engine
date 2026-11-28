@@ -19,6 +19,7 @@ import type {
   WaveTrackerEnvelope,
 } from '@catalyst/api-client'
 import { http } from '@/core/api'
+import { syncNeeded } from '@/core/api/syncNeeded'
 
 function base(agencyId: string, brandId: string): string {
   return `/agencies/${agencyId}/brands/${brandId}/waves`
@@ -65,9 +66,19 @@ export const wavesApi = {
     return http.patch<WaveEnvelope>(`${base(agencyId, brandId)}/${waveId}`, payload)
   },
 
-  /** PL-1.3 — the tracker. The first call on a wave provisions its default steps. */
-  tracker(agencyId: string, brandId: string, waveId: string): Promise<WaveTrackerEnvelope> {
-    return http.get<WaveTrackerEnvelope>(`${base(agencyId, brandId)}/${waveId}/tracker`)
+  /**
+   * PL-1.3 / PL-3.3 (ruling 7) — the tracker. The read writes nothing: when it says `sync.needed` (steps not yet provisioned,
+   * or a strategy row out of line), this asks for the explicit `POST .../tracker/sync` and returns its answer.
+   */
+  async tracker(agencyId: string, brandId: string, waveId: string): Promise<WaveTrackerEnvelope> {
+    const url = `${base(agencyId, brandId)}/${waveId}/tracker`
+    const read = await http.get<WaveTrackerEnvelope>(url)
+    return syncNeeded(read) ? http.post<WaveTrackerEnvelope>(`${url}/sync`) : read
+  },
+
+  /** PL-3.3 — the explicit correction behind `sync.needed`. Returns the whole tracker. */
+  syncTracker(agencyId: string, brandId: string, waveId: string): Promise<WaveTrackerEnvelope> {
+    return http.post<WaveTrackerEnvelope>(`${base(agencyId, brandId)}/${waveId}/tracker/sync`)
   },
 
   addStep(
