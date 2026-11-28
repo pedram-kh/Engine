@@ -42,7 +42,7 @@ it('M1: creates wave_steps with the planned columns and the nullable marker on w
         ->and(Schema::hasColumn('waves', 'steps_provisioned_at'))->toBeTrue();
 
     // Existing rows keep a null marker: the column has no default.
-    $wave = Wave::factory()->create();
+    $wave = Wave::factory()->unprovisioned()->create();
     expect(Wave::query()->findOrFail($wave->id)->steps_provisioned_at)->toBeNull();
 });
 
@@ -63,7 +63,7 @@ it('M1: both migrations run down and up again', function (): void {
 });
 
 it('M1: unique (wave_id, step_key) refuses a duplicate key, and nulls never collide', function (): void {
-    $wave = Wave::factory()->create();
+    $wave = Wave::factory()->unprovisioned()->create();
     WaveStep::factory()->create(['wave_id' => $wave->id, 'step_key' => 'ugc.usps']);
     WaveStep::factory()->count(3)->create(['wave_id' => $wave->id, 'step_key' => null]);
 
@@ -73,7 +73,7 @@ it('M1: unique (wave_id, step_key) refuses a duplicate key, and nulls never coll
 });
 
 it('M1: unique (wave_id, stream, position) refuses a duplicate position, another stream is free', function (): void {
-    $wave = Wave::factory()->create();
+    $wave = Wave::factory()->unprovisioned()->create();
     WaveStep::factory()->create(['wave_id' => $wave->id, 'stream' => WaveStream::Statics, 'position' => 10]);
     WaveStep::factory()->create(['wave_id' => $wave->id, 'stream' => WaveStream::Stills, 'position' => 10]);
 

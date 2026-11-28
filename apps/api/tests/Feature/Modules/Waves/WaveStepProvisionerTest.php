@@ -23,7 +23,7 @@ uses(TestCase::class, RefreshDatabase::class);
  */
 
 it('P1: an existing wave (no marker) gets exactly the 24 default steps once, then nothing more', function (): void {
-    $wave = Wave::factory()->create();
+    $wave = Wave::factory()->unprovisioned()->create();
     expect($wave->steps_provisioned_at)->toBeNull();
 
     $first = app(WaveStepProvisioner::class)->ensure($wave);
@@ -45,7 +45,7 @@ it('P1: an existing wave (no marker) gets exactly the 24 default steps once, the
 });
 
 it('P1: a wave whose steps were all deleted stays empty (the marker is what makes it once)', function (): void {
-    $wave = Wave::factory()->create();
+    $wave = Wave::factory()->unprovisioned()->create();
     app(WaveStepProvisioner::class)->ensure($wave);
     WaveStep::query()->where('wave_id', $wave->id)->delete();
 
@@ -90,7 +90,7 @@ it('P3: provisioning locks the wave row (the for update SQL) [PostgreSQL]', func
     if (DB::getDriverName() !== 'pgsql') {
         $this->markTestSkipped('SQLite ignores row locks; the lock SQL is asserted on PostgreSQL.');
     }
-    $wave = Wave::factory()->create();
+    $wave = Wave::factory()->unprovisioned()->create();
 
     $sql = [];
     DB::listen(function ($q) use (&$sql): void {
@@ -102,7 +102,7 @@ it('P3: provisioning locks the wave row (the for update SQL) [PostgreSQL]', func
 });
 
 it('P3: the loser of a first-open race writes nothing and returns without error (the unique index is the belt)', function (): void {
-    $wave = Wave::factory()->create();
+    $wave = Wave::factory()->unprovisioned()->create();
     // The winner's rows have landed but this request still sees a null marker.
     $defaults = WaveStepDefaults::steps();
     WaveStep::factory()->create([

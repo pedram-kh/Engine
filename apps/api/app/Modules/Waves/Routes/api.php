@@ -35,6 +35,7 @@ Route::middleware(['auth:web', 'tenancy.agency', 'tenancy'])
         // PL-1.3 — the wave project tracker: provisioning GET, step writes, whole-stream remove and add. Same flag
         // gate (first line of every action) and the same wave lookup.
         Route::get('brands/{brand}/waves/{wave}/tracker', [WaveTrackerController::class, 'show'])->withTrashed()->name('waves.tracker');
+        Route::post('brands/{brand}/waves/{wave}/tracker/sync', [WaveTrackerController::class, 'sync'])->withTrashed()->name('waves.tracker.sync');
         Route::post('brands/{brand}/waves/{wave}/steps', [WaveStepController::class, 'store'])->withTrashed()->name('waves.steps.store');
         Route::patch('brands/{brand}/waves/{wave}/steps/{step}', [WaveStepController::class, 'update'])->withTrashed()->name('waves.steps.update');
         Route::delete('brands/{brand}/waves/{wave}/steps/{step}', [WaveStepController::class, 'destroy'])->withTrashed()->name('waves.steps.destroy');

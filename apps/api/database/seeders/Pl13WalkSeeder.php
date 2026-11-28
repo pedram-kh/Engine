@@ -104,7 +104,7 @@ final class Pl13WalkSeeder extends Seeder
 
         $bolt = Brand::factory()->forAgency($agency->id)->create(['name' => 'Bolt Food', 'slug' => 'pl13-bolt-food', 'color' => 'green']);
 
-        $make = fn (string $name, string $goLive, array $markets): Wave => Wave::factory()->forBrand($agency->id, $bolt->id)->withMarkets(WaveFactory::singleCountryMarkets($markets))->create([
+        $make = fn (string $name, string $goLive, array $markets, bool $provisioned = true): Wave => ($provisioned ? Wave::factory() : Wave::factory()->unprovisioned())->forBrand($agency->id, $bolt->id)->withMarkets(WaveFactory::singleCountryMarkets($markets))->create([
             'name' => $name, 'go_live_on' => $goLive, 'created_by_user_id' => $admin->id,
         ]);
 
@@ -121,7 +121,7 @@ final class Pl13WalkSeeder extends Seeder
         $this->done($wave5, ['ugc.usps', 'ugc.personas', 'ugc.matrix', 'ugc.concepts', 'ugc.creators', 'ugc.scripts']);
 
         // Wave 6: an existing wave, no steps and no marker. Nothing is provisioned here, on purpose.
-        $make('Wave 6', '2026-12-15', ['SK', 'RO']);
+        $make('Wave 6', '2026-12-15', ['SK', 'RO'], provisioned: false);
 
         // Wave 8: the busy one.
         $wave8 = $make('Wave 8', '2027-01-09', ['SK', 'RO']);

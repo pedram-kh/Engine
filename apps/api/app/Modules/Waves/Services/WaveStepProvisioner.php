@@ -17,13 +17,14 @@ use Illuminate\Support\Str;
 
 /**
  * Gives a wave its ready-made step list, once (PL-1.3 plan section 3.1, ruling T1). Used at wave creation (inside the
- * creation transaction) and on the first open of the tracker of a wave created before this build.
+ * creation transaction), by the factories, and by the explicit `POST .../tracker/sync` for a wave that has none. PL-3.3
+ * (ruling 7, tech-debt row 67): NO read calls it any more.
  *
  * `waves.steps_provisioned_at` is what makes it ONCE: if a strategist later deletes every step, or a whole stream,
  * no later open writes anything back. The marker never records which streams exist. The unique
  * `(wave_id, step_key)` index is the belt: if two first opens both pass the marker check (SQLite ignores row locks),
  * the loser's insert is refused, rolled back, and it returns having written nothing. It is the
- * `BoardService::ensureBoard` precedent: a write on a GET, idempotent.
+ * `BoardService::ensureBoard` precedent (idempotent).
  */
 final class WaveStepProvisioner
 {
@@ -61,7 +62,10 @@ final class WaveStepProvisioner
                 }
                 WaveStep::query()->insert($rows);
 
+                // PL-3.3 (ruling 7): provisioning never moves the wave's `updated_at` (the Brand-page list is ordered by it).
+                $locked->timestamps = false;
                 $locked->forceFill(['steps_provisioned_at' => $now])->saveQuietly();
+                $locked->timestamps = true;
                 $wave->steps_provisioned_at = $locked->steps_provisioned_at;
 
                 Audit::log(

@@ -36,20 +36,32 @@ function trkPatch(array $w, string $key, array $body, string $as = 'admin'): Tes
     return T::call($w[$as], 'PATCH', T::url($w['agency'], $w['brand'], $w['wave'], 'steps/'.$step->ulid), $body);
 }
 
-it('P1: the first open of a wave created before this build provisions the 24 steps, once, with no duplicate on reload', function (): void {
+it('P1: a wave created before this build: the read writes nothing; POST sync provisions the 24 steps once, with no duplicate', function (): void {
     $w = T::world(provisioned: false);
     $url = T::url($w['agency'], $w['brand'], $w['wave'], 'tracker');
     expect(WaveStep::query()->count())->toBe(0);
+    $updated = Wave::query()->findOrFail($w['wave']->id)->updated_at;
 
-    $first = T::call($w['admin'], 'GET', $url)->assertOk();
+    // PL-3.3 (ruling 7): three reads, by two roles: no row, no marker, no audit row, `updated_at` unmoved; and they say so.
+    $read = T::call($w['admin'], 'GET', $url)->assertOk()->assertJsonPath('data.attributes.sync.needed', true);
     T::call($w['admin'], 'GET', $url)->assertOk();
     T::call($w['staff'], 'GET', $url)->assertOk();
+    expect(WaveStep::query()->count())->toBe(0)
+        ->and($read->json('data.attributes.steps'))->toBe([])
+        ->and(AuditLog::query()->where('action', AuditAction::WaveStepsProvisioned->value)->count())->toBe(0)
+        ->and(Wave::query()->findOrFail($w['wave']->id)->steps_provisioned_at)->toBeNull();
+
+    $first = T::call($w['admin'], 'POST', $url.'/sync')->assertOk()->assertJsonPath('data.attributes.sync.needed', false);
+    T::call($w['admin'], 'POST', $url.'/sync')->assertOk();
+    T::call($w['staff'], 'POST', $url.'/sync')->assertOk();
 
     expect(WaveStep::query()->where('wave_id', $w['wave']->id)->count())->toBe(24)
         ->and($first->json('data.attributes.progress.label_kind'))->toBe('not_started')
         ->and(collect(T::rows($first, 'data.attributes.steps'))->where('attributes.owner_client', true)->pluck('attributes.key')->all())
         ->toBe(['ugc.client_approval', 'statics.client_feedback', 'stills.client_approval'])
-        ->and(AuditLog::query()->where('action', AuditAction::WaveStepsProvisioned->value)->count())->toBe(1);
+        ->and(AuditLog::query()->where('action', AuditAction::WaveStepsProvisioned->value)->count())->toBe(1)
+        // Provisioning never moves the wave's updated_at (the list order).
+        ->and(Wave::query()->findOrFail($w['wave']->id)->updated_at->equalTo($updated))->toBeTrue();
 });
 
 it('O1: an owner must be an active member of the same agency; anything else is 422 and nothing changes; null clears', function (): void {

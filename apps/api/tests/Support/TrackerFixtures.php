@@ -11,7 +11,6 @@ use App\Modules\Brands\Models\Brand;
 use App\Modules\Identity\Models\User;
 use App\Modules\Waves\Models\Wave;
 use App\Modules\Waves\Models\WaveStep;
-use App\Modules\Waves\Services\WaveStepProvisioner;
 use Illuminate\Testing\TestResponse;
 
 use function Pest\Laravel\actingAs;
@@ -31,10 +30,9 @@ final class TrackerFixtures
     {
         $w = WaveFixtures::world();
         WaveFixtures::armed();
-        $wave = Wave::factory()->forBrand($w['agency']->id, $w['brand']->id)->create();
-        if ($provisioned) {
-            app(WaveStepProvisioner::class)->ensure($wave);
-        }
+        // PL-3.3 (ruling 7): the factory provisions like the app does; `unprovisioned` is a wave of before PL-1.3.
+        $factory = Wave::factory()->forBrand($w['agency']->id, $w['brand']->id);
+        $wave = ($provisioned ? $factory : $factory->unprovisioned())->create();
 
         return $w + ['wave' => $wave, 'member' => User::factory()->agencyStaff($w['agency'])->createOne()];
     }

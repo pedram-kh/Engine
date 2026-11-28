@@ -16,9 +16,9 @@ use App\Modules\Strategy\Services\ConceptService;
 use App\Modules\Strategy\Services\MatrixService;
 use App\Modules\Strategy\Services\StrategyRuleViolation;
 use App\Modules\Strategy\Services\StrategyText;
-use App\Modules\Strategy\Services\StrategyTrackerSync;
 use App\Modules\Strategy\Services\UspService;
 use App\Modules\Strategy\StrategyLimits;
+use App\Modules\Waves\Steps\WaveTrackerPresenter;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
@@ -47,14 +47,11 @@ final class StrategyController
         $counts = WavePersona::query()->where('wave_id', $model->id)
             ->selectRaw('market_id, count(*) as n')->groupBy('market_id')->pluck('n', 'market_id')->map(static fn (mixed $n): int => (int) $n)->all();
 
-        // PL-2.5: bring the four tracker rows in line with the real steps on open (idempotent; a write on a GET, as the
-        // tracker's first open is), then answer with the real states, the marks, the landing and the note counts.
-        /** @var User $viewer */
-        $viewer = $request->user();
-        StrategyTrackerSync::catchUp($model, $viewer);
-
+        // PL-3.3 (ruling 7): this read writes nothing. The tracker rows are brought in line by `POST .../tracker/sync`; the
+        // summary only says whether that is needed.
         $data = StrategyPresenter::summary($model, $uspCount = WaveUsp::query()->where('wave_id', $model->id)->count(), $counts, $this->matrix->progress($model, $uspCount), ConceptService::summary($model));
         $data['attributes'] += StepsPresenter::build($model);
+        $data['attributes']['sync'] = ['needed' => WaveTrackerPresenter::syncNeeded($model)];
 
         return response()->json(['data' => $data]);
     }
@@ -89,6 +86,7 @@ final class StrategyController
         // The answer is the same summary the GET gives, steps block included: the screen replaces its summary with it.
         $data = StrategyPresenter::summary($model->refresh(), $uspCount = WaveUsp::query()->where('wave_id', $model->id)->count(), $counts, $this->matrix->progress($model, $uspCount), ConceptService::summary($model));
         $data['attributes'] += StepsPresenter::build($model);
+        $data['attributes']['sync'] = ['needed' => WaveTrackerPresenter::syncNeeded($model)];
 
         return response()->json(['data' => $data]);
     }

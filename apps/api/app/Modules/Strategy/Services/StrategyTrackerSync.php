@@ -10,7 +10,9 @@ use App\Modules\Identity\Models\User;
 use App\Modules\Strategy\Features\StrategyEnabled;
 use App\Modules\Strategy\Models\WaveStrategyCompletion;
 use App\Modules\Waves\Models\Wave;
+use App\Modules\Waves\Models\WaveStep;
 use App\Modules\Waves\Services\WaveStrategyRowService;
+use App\Modules\Waves\Steps\WaveStrategyRowRules;
 use Closure;
 use Illuminate\Support\Facades\DB;
 
@@ -26,7 +28,7 @@ use Illuminate\Support\Facades\DB;
  *
  * A failure anywhere rolls the data and the rows back together. With strategy OFF nothing here runs except the write
  * itself, so no system write touches a tracker row. {@see self::catchUp()} is the same F1 table without a "before", run
- * when a tracker or a strategy summary is opened (it covers what no hook sees: the flag turned ON again, markets edited
+ * by `POST .../tracker/sync` (PL-3.3: no GET runs it) (it covers what no hook sees: the flag turned ON again, markets edited
  * while it was OFF).
  *
  * An architecture test (`StrategyChokePointTest`) fails when a service method that writes a step-changing model does not
@@ -66,7 +68,32 @@ final class StrategyTrackerSync
         });
     }
 
-    /** The catch-up on open: all four rows, no "before". A no-op while strategy is OFF. */
+    /**
+     * PL-3.3 (ruling 7): would {@see self::catchUp()} change anything? Reads only: a row missing, or `decide` (catch-up case)
+     * returning a change for any F1 row. False while strategy is OFF.
+     */
+    public static function needed(Wave $wave): bool
+    {
+        if (! StrategyEnabled::active()) {
+            return false;
+        }
+
+        $rows = WaveStep::query()->where('wave_id', $wave->id)->whereIn('step_key', array_map(StrategyStepState::rowKey(...), StrategyStepState::STEPS))->get()->keyBy('step_key');
+        $read = StrategyStepState::read($wave, StrategyStepState::STEPS);
+        foreach (StrategyStepState::STEPS as $step) {
+            $row = $rows->get(StrategyStepState::rowKey($step));
+            if ($row === null) {
+                return true;
+            }
+            if (WaveStrategyRowRules::decide($row->status, $row->status_source, null, $read[$step]['state'], true) !== null) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /** The catch-up, run by `POST .../tracker/sync` only: all rows, no "before". A no-op while strategy is OFF. */
     public static function catchUp(Wave $wave, ?User $actor): void
     {
         if (! StrategyEnabled::active()) {

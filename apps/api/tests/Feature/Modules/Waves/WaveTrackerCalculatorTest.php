@@ -199,7 +199,7 @@ it('BAR1: the wave list and show carry the progress object; an unprovisioned wav
     $ready = Wave::factory()->forBrand($w['agency']->id, $w['brand']->id)->create();
     provisionedWave($ready);
     setStatus($ready, WaveStepKey::UGC_USPS, 'done');
-    $bare = Wave::factory()->forBrand($w['agency']->id, $w['brand']->id)->create();
+    $bare = Wave::factory()->unprovisioned()->forBrand($w['agency']->id, $w['brand']->id)->create();
 
     $list = $this->actingAs($w['admin'], 'web')->getJson(WaveFixtures::wavesUrl($w['agency'], $w['brand']))->assertOk();
     /** @var list<array<string, mixed>> $rows */

@@ -35,6 +35,11 @@ final class StrategyWaveState implements WaveStrategyState
         return $out;
     }
 
+    public function syncNeeded(Wave $wave): bool
+    {
+        return StrategyEnabled::active() && StrategyTrackerSync::needed($wave);
+    }
+
     public function catchUp(Wave $wave, ?User $actor): void
     {
         StrategyTrackerSync::catchUp($wave, $actor);

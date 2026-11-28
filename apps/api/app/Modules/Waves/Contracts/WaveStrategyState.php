@@ -28,10 +28,16 @@ interface WaveStrategyState
     public function real(Wave $wave): array;
 
     /**
-     * Bring the four tracker rows in line with the real steps (the F1 table, catch-up case). Idempotent; writes only what
-     * differs. A no-op while strategy is OFF. Takes the wave lock.
+     * Bring the tracker rows in line with the real steps (the F1 table, catch-up case). Idempotent; writes only what
+     * differs. Called by `POST .../tracker/sync` only (never by a GET). A no-op while strategy is OFF. Takes the wave lock.
      */
     public function catchUp(Wave $wave, ?User $actor): void;
+
+    /**
+     * PL-3.3 (ruling 7): true when {@see self::catchUp()} would change a tracker row (a row missing, or an F1 row out of line
+     * with its real step). Reads only. False while strategy is OFF.
+     */
+    public function syncNeeded(Wave $wave): bool;
 
     /**
      * Run a write that can change a step's state inside the one choke point: the wave lock, the real state before and

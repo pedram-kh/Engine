@@ -126,7 +126,7 @@ it('F1 row 7: a manual row beyond the real step stays when the real step falls',
     expect(P::st($w, 'ugc.usps'))->toBe(['done', 'manual']);
 });
 
-it('F1 row 8: catch-up on open: system rows follow, manual rows at or below the real step are taken back, manual rows beyond stay; a second open writes nothing', function (): void {
+it('F1 row 8: catch-up by POST sync (PL-3.3: a GET no longer writes): system rows follow, manual rows at or below the real step are taken back, manual rows beyond stay; a second sync writes nothing', function (): void {
     $w = S::world();
     $url = WaveFixtures::wavesUrl($w['agency'], $w['brand'], $w['wave']->ulid.'/tracker');
 
@@ -139,14 +139,17 @@ it('F1 row 8: catch-up on open: system rows follow, manual rows at or below the 
     expect(P::st($w, 'ugc.usps'))->toBe(['in_progress', 'manual'])->and($persona->id)->toBeInt();
 
     Feature::activate(StrategyEnabled::NAME);
-    S::call($w['admin'], 'GET', $url)->assertOk();
+    // Ruling 7: the read says it is needed and changes nothing; the explicit sync does the correction.
+    S::call($w['admin'], 'GET', $url)->assertOk()->assertJsonPath('data.attributes.sync.needed', true);
+    expect(P::st($w, 'ugc.usps'))->toBe(['in_progress', 'manual'])->and(P::st($w, 'ugc.personas'))->toBe(['not_started', 'system']);
+    S::call($w['admin'], 'POST', $url.'/sync')->assertOk()->assertJsonPath('data.attributes.sync.needed', false);
 
     expect(P::st($w, 'ugc.usps'))->toBe(['in_progress', 'system'])
         ->and(P::st($w, 'ugc.personas'))->toBe(['in_progress', 'system'])
         ->and(P::st($w, 'ugc.matrix'))->toBe(['done', 'manual']);
 
     $audits = AuditLog::query()->where('action', 'wave_step.updated')->count();
-    S::call($w['admin'], 'GET', $url)->assertOk();
+    S::call($w['admin'], 'POST', $url.'/sync')->assertOk();
     expect(AuditLog::query()->where('action', 'wave_step.updated')->count())->toBe($audits);
 });
 
@@ -164,12 +167,14 @@ it('F1 row 10: with strategy OFF a hand-set beyond is saved with no confirm, man
     $spy = Mockery::mock(WaveStrategyState::class);
     $spy->shouldReceive('active')->andReturn(false);
     $spy->shouldReceive('real')->andReturn([]);
+    $spy->shouldReceive('syncNeeded')->andReturn(false);
     $spy->shouldNotReceive('catchUp');
     $spy->shouldNotReceive('around');
     app()->instance(WaveStrategyState::class, $spy);
 
     P::hand($w, 'ugc.usps', 'done')->assertOk();
-    S::call($w['admin'], 'GET', WaveFixtures::wavesUrl($w['agency'], $w['brand'], $w['wave']->ulid.'/tracker'))->assertOk();
+    S::call($w['admin'], 'GET', WaveFixtures::wavesUrl($w['agency'], $w['brand'], $w['wave']->ulid.'/tracker'))->assertOk()->assertJsonPath('data.attributes.sync.needed', false);
+    S::call($w['admin'], 'POST', WaveFixtures::wavesUrl($w['agency'], $w['brand'], $w['wave']->ulid.'/tracker/sync'))->assertOk();
 
     expect(P::st($w, 'ugc.usps'))->toBe(['done', 'manual']);
 });

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Modules\Waves\Database\Factories;
 
+use App\Core\Tenancy\TenancyContext;
 use App\Modules\Agencies\Database\Factories\AgencyFactory;
 use App\Modules\Brands\Database\Factories\BrandFactory;
 use App\Modules\Identity\Database\Factories\UserFactory;
@@ -11,6 +12,7 @@ use App\Modules\Waves\Enums\WaveStatus;
 use App\Modules\Waves\Models\Wave;
 use App\Modules\Waves\Models\WaveMarket;
 use App\Modules\Waves\Models\WaveMarketCountry;
+use App\Modules\Waves\Services\WaveStepProvisioner;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Database\Eloquent\Model;
@@ -33,6 +35,9 @@ final class WaveFactory extends Factory
      */
     private ?array $marketSpecs = null;
 
+    /** PL-3.3 (ruling 7): a created wave is provisioned like the app does it, unless a test asks for the old, unprovisioned wave. */
+    private bool $unprovisioned = false;
+
     /**
      * @return array<string, mixed>
      */
@@ -48,6 +53,15 @@ final class WaveFactory extends Factory
             'status' => WaveStatus::Draft,
             'created_by_user_id' => UserFactory::new(),
         ];
+    }
+
+    /** A wave with NO ready-made steps and no marker (a wave of before PL-1.3): for the tests of the provisioner and of the sync. */
+    public function unprovisioned(): static
+    {
+        $clone = clone $this;
+        $clone->unprovisioned = true;
+
+        return $clone;
     }
 
     /**
@@ -73,6 +87,9 @@ final class WaveFactory extends Factory
             // `create($attributes)` re-enters create() on a state copy, so the same wave can come back here twice.
             if ($wave instanceof Wave && ! WaveMarket::withoutGlobalScopes()->where('wave_id', $wave->id)->exists()) {
                 self::attachMarkets($wave, $this->marketSpecs ?? [['name' => 'Slovakia', 'code' => 'SK', 'countries' => ['SK']]]);
+            }
+            if ($wave instanceof Wave && ! $this->unprovisioned && $wave->steps_provisioned_at === null) {
+                app(TenancyContext::class)->runAs((int) $wave->agency_id, static fn (): bool => app(WaveStepProvisioner::class)->ensure($wave));
             }
         }
 
@@ -151,6 +168,7 @@ final class WaveFactory extends Factory
     {
         $instance = parent::newInstance($arguments);
         $instance->marketSpecs = $this->marketSpecs;
+        $instance->unprovisioned = $this->unprovisioned;
 
         return $instance;
     }

@@ -26,6 +26,7 @@ it('F1: every tracker route answers 404 with the flag off, and nothing is writte
 
     $routes = [
         ['GET', 'tracker', []],
+        ['POST', 'tracker/sync', []],
         ['POST', 'steps', ['stream' => 'statics', 'name' => 'X']],
         ['PATCH', 'steps/'.$step->ulid, ['status' => 'done']],
         ['DELETE', 'steps/'.$step->ulid, []],
@@ -43,7 +44,7 @@ it('F1: every tracker route answers 404 with the flag off, and nothing is writte
     T::call($w['admin'], 'GET', T::url($w['agency'], $w['brand'], $w['wave']))->assertNotFound();
 });
 
-it('F1: the tracker routes in the route table are exactly the six this file exercises', function (): void {
+it('F1: the tracker routes in the route table are exactly the seven this file exercises', function (): void {
     $routes = collect(app('router')->getRoutes()->getRoutes())
         ->filter(static fn ($r): bool => preg_match('#/waves/\{wave\}/(tracker|steps|streams)#', $r->uri()) === 1)
         ->map(static fn ($r): string => implode('|', array_diff($r->methods(), ['HEAD'])).' '.preg_replace('#^api/v1/agencies/\{agency\}/brands/\{brand\}/waves/\{wave\}/#', '', $r->uri()))
@@ -56,6 +57,7 @@ it('F1: the tracker routes in the route table are exactly the six this file exer
         'PATCH steps/{step}',
         'POST steps',
         'POST streams/{stream}',
+        'POST tracker/sync',
     ]);
 });
 

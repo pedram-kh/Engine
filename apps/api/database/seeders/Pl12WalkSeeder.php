@@ -121,10 +121,10 @@ final class Pl12WalkSeeder extends Seeder
         ]);
         Campaign::factory()->create($base + ['name' => 'Bolt Normal Promo']);
 
-        Wave::factory()->forBrand($agency->id, $bolt->id)->withMarkets(WaveFactory::singleCountryMarkets(['SK', 'CZ']))->create([
+        Wave::factory()->unprovisioned()->forBrand($agency->id, $bolt->id)->withMarkets(WaveFactory::singleCountryMarkets(['SK', 'CZ']))->create([
             'name' => 'Wave 7', 'go_live_on' => '2026-12-05', 'created_by_user_id' => $admin->id,
         ]);
-        Wave::factory()->forBrand($agency->id, $bolt->id)->withMarkets(WaveFactory::singleCountryMarkets(['SK', 'RO']))->create([
+        Wave::factory()->unprovisioned()->forBrand($agency->id, $bolt->id)->withMarkets(WaveFactory::singleCountryMarkets(['SK', 'RO']))->create([
             'name' => 'Wave 8', 'go_live_on' => '2027-01-09', 'created_by_user_id' => $admin->id,
         ]);
 
@@ -189,7 +189,7 @@ final class Pl12WalkSeeder extends Seeder
         Campaign::factory()->forWave()->create([
             'agency_id' => $agency->id, 'created_by_user_id' => $admin->id, 'brand_id' => $zeta->id, 'name' => 'Zeta Wave Campaign',
         ]);
-        Wave::factory()->forBrand($agency->id, $zeta->id)->withMarkets(WaveFactory::singleCountryMarkets(['SK']))->create([
+        Wave::factory()->unprovisioned()->forBrand($agency->id, $zeta->id)->withMarkets(WaveFactory::singleCountryMarkets(['SK']))->create([
             'name' => 'Zeta Wave 1', 'go_live_on' => '2026-12-01', 'created_by_user_id' => $admin->id,
         ]);
     }

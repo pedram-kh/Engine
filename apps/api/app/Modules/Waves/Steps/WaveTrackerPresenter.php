@@ -62,8 +62,16 @@ final class WaveTrackerPresenter
                 'steps' => $sorted->map(static fn (WaveStep $s): array => self::step($s, $today, $owners, $real))->all(),
                 'health' => WaveTrackerCalculator::health($streams),
                 'progress' => WaveTrackerCalculator::progress($steps),
+                // PL-3.3 (ruling 7): the read writes nothing; this says whether `POST .../tracker/sync` has anything to do.
+                'sync' => ['needed' => self::syncNeeded($wave)],
             ],
         ];
+    }
+
+    /** True when the wave has no ready-made rows, or an F1 row is out of line with its real step. Reads only. */
+    public static function syncNeeded(Wave $wave): bool
+    {
+        return $wave->steps_provisioned_at === null || app(WaveStrategyState::class)->syncNeeded($wave);
     }
 
     /**

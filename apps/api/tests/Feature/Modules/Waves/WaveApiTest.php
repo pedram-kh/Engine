@@ -46,7 +46,8 @@ it('B1: route table: every route in the waves route file is covered by the flag 
     // is added to one of the two. The PL-2.1 strategy routes (`/waves/{wave}/strategy/...`) have their own table and gate
     // test (Strategy/StrategyFlagGatesTest).
     // PL-3.1 A1 adds the twelfth: `POST .../waves/{wave}/campaign` (flag gate and roles in Strategy/Creators/CreatorsLinkTest).
-    expect($routes)->toHaveCount(12);
+    // PL-3.3 (ruling 7) adds the thirteenth: `POST .../waves/{wave}/tracker/sync` (flag gate in WaveTrackerAccessTest F1).
+    expect($routes)->toHaveCount(13);
 });
 
 it('creates a wave, lists it, shows it', function (): void {

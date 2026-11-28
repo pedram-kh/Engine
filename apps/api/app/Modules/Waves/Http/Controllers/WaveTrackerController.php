@@ -17,9 +17,11 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 
 /**
- * GET brands/{brand}/waves/{wave}/tracker (PL-1.3). Provisions the default steps of a wave that has none yet
- * (the `BoardService::ensureBoard` precedent: an idempotent write on a GET, marker-guarded), then returns the
- * streams, the steps, the health and the six-step progress.
+ * GET brands/{brand}/waves/{wave}/tracker (PL-1.3) and POST .../tracker/sync (PL-3.3).
+ *
+ * PL-3.3 (ruling 7, tech-debt row 67): the GET WRITES NOTHING. It returns the stored rows and `sync.needed`. The explicit
+ * POST gives a wave without ready-made rows its steps and brings the strategy rows in line with the real steps (rule F1);
+ * it writes only when something actually changes and never moves the wave's `updated_at`.
  */
 final class WaveTrackerController
 {
@@ -38,10 +40,26 @@ final class WaveTrackerController
 
         /** @var User $viewer */
         $viewer = $request->user();
-        $this->provisioner->ensure($model);
-        // PL-2.5: with strategy ON the four rows are brought in line with the real steps on open (idempotent; a no-op OFF).
-        if ($this->strategy->active()) {
-            $this->strategy->catchUp($model, $viewer);
+
+        return response()->json(['data' => WaveTrackerPresenter::tracker($model, $viewer)]);
+    }
+
+    public function sync(Request $request, Agency $agency, Brand $brand, string $wave): JsonResponse
+    {
+        if ($off = $this->flagOff($request)) {
+            return $off;
+        }
+        $this->assertBrand($brand, $agency);
+        $model = $this->findWave($wave, $agency, $brand);
+        Gate::authorize('view', WaveStep::class);
+
+        /** @var User $viewer */
+        $viewer = $request->user();
+        if (WaveTrackerPresenter::syncNeeded($model)) {
+            $this->provisioner->ensure($model);
+            if ($this->strategy->active()) {
+                $this->strategy->catchUp($model, $viewer);
+            }
         }
 
         return response()->json(['data' => WaveTrackerPresenter::tracker($model->refresh(), $viewer)]);
