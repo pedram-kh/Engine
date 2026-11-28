@@ -20,6 +20,7 @@ use App\Modules\Strategy\Services\ScriptCodes;
 use App\Modules\Strategy\Services\ScriptEstimate;
 use App\Modules\Strategy\Services\ScriptLanguages;
 use App\Modules\Strategy\Services\ScriptVersionRules;
+use App\Modules\Strategy\Services\StrategyStepState;
 use App\Modules\Strategy\Services\WaveScriptStepState;
 use App\Modules\Strategy\StrategyLimits;
 use App\Modules\Waves\Models\Wave;
@@ -45,17 +46,29 @@ final class ScriptPresenter
         $live = WaveScript::query()->where('wave_id', $wave->id)->whereNull('archived_at')->selectRaw('market_id, count(*) as n')->groupBy('market_id')->pluck('n', 'market_id')->all();
         $archived = WaveScript::query()->where('wave_id', $wave->id)->whereNotNull('archived_at')->selectRaw('market_id, count(*) as n')->groupBy('market_id')->pluck('n', 'market_id')->all();
 
+        $read = WaveScriptStepState::readMarkets($wave);
         $states = [];
         $rows = [];
+        $sum = ['scripts' => 0, 'approved' => 0, 'in_client_review' => 0, 'approved_edited_since' => 0, 'creators_without_script' => 0];
         foreach ($markets as $m) {
             $count = (int) ($live[$m->id] ?? 0);
-            $state = WaveScriptStepState::market($count);
+            $r = $read[$m->id] ?? null;
+            $state = $r['state'] ?? StrategyStepState::NOT_STARTED;
             $states[] = $state;
-            $rows[] = ['id' => $m->ulid, 'state' => $state, 'scripts' => $count, 'archived_scripts' => (int) ($archived[$m->id] ?? 0)];
+            $rows[] = [
+                'id' => $m->ulid, 'state' => $state, 'scripts' => $count, 'archived_scripts' => (int) ($archived[$m->id] ?? 0),
+                'approved' => $r['approved'] ?? 0, 'in_client_review' => $r['client_review'] ?? 0, 'creators_without_script' => $r['creators_without_script'] ?? 0,
+                'approved_edited_since' => $r['edited_since_approval'] ?? 0,
+            ];
+            $sum['scripts'] += $count;
+            $sum['approved'] += $r['approved'] ?? 0;
+            $sum['in_client_review'] += $r['client_review'] ?? 0;
+            $sum['approved_edited_since'] += $r['edited_since_approval'] ?? 0;
+            $sum['creators_without_script'] += $r['creators_without_script'] ?? 0;
         }
 
         return [
-            'step' => WaveScriptStepState::wave($states),
+            'step' => WaveScriptStepState::wave($states) + $sum,
             'markets' => $rows,
             'rail' => $market === null ? null : self::rail($wave, $market),
             'limits' => self::limits(),
@@ -112,7 +125,7 @@ final class ScriptPresenter
 
         return [
             'market' => $market->ulid,
-            'state' => WaveScriptStepState::market($scripts->whereNotNull('wave_creator_id')->count()),
+            'state' => (WaveScriptStepState::readMarkets($wave)[$market->id] ?? ['state' => StrategyStepState::NOT_STARTED])['state'],
             'creators' => $out,
             'notes' => $notes,
         ];

@@ -28,3 +28,8 @@ Each gate is broken on purpose, the test is seen to fail, and the break is rever
 ## S5 — notes per script
 
 - The thread query ignores `script_id` (script and market threads merge) → `ScriptNotesTest` fails. Reverted.
+
+## S6 — step state and tracker rows
+
+- `WaveScriptStepState::market` ignores creators without a script (ruling 4) → `ScriptStepStateTest` fails. Reverted.
+- `ScriptGuard::transaction` passes no steps to the tracker choke point → 3 tests fail (rows never follow). Reverted.

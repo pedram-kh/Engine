@@ -153,7 +153,7 @@ it('F1 row 8: catch-up by POST sync (PL-3.3: a GET no longer writes): system row
     expect(AuditLog::query()->where('action', 'wave_step.updated')->count())->toBe($audits);
 });
 
-it('F1 row 9: creators and scripts have no real step: any hand-set is saved with no confirm, manual', function (): void {
+it('F1 row 9: with the sprint flag OFF creators and scripts have no real step: any hand-set is saved with no confirm, manual', function (): void {
     $w = S::world();
     foreach (['ugc.creators', 'ugc.scripts'] as $key) {
         P::hand($w, $key, 'done')->assertOk();

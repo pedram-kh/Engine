@@ -7,6 +7,7 @@ namespace App\Modules\Strategy\Services;
 use App\Modules\Audit\Enums\AuditAction;
 use App\Modules\Audit\Facades\Audit;
 use App\Modules\Identity\Models\User;
+use App\Modules\Strategy\Features\CreatorsScriptsEnabled;
 use App\Modules\Strategy\Features\StrategyEnabled;
 use App\Modules\Strategy\Models\WaveStrategyCompletion;
 use App\Modules\Waves\Models\Wave;
@@ -50,7 +51,9 @@ final class StrategyTrackerSync
         return DB::transaction(function () use ($wave, $actor, $steps, $change): mixed {
             $locked = StrategyGuard::lockWave($wave);
 
-            if (! StrategyEnabled::active()) {
+            // The creators and scripts rows are written only while the sprint flag is on; with it off they stay hand-set as before.
+            $steps = CreatorsScriptsEnabled::active() ? $steps : array_values(array_diff($steps, StrategyStepState::LIVE_ONLY));
+            if (! StrategyEnabled::active() || $steps === []) {
                 return $change();
             }
 
@@ -78,9 +81,9 @@ final class StrategyTrackerSync
             return false;
         }
 
-        $rows = WaveStep::query()->where('wave_id', $wave->id)->whereIn('step_key', array_map(StrategyStepState::rowKey(...), StrategyStepState::STEPS))->get()->keyBy('step_key');
-        $read = StrategyStepState::read($wave, StrategyStepState::STEPS);
-        foreach (StrategyStepState::STEPS as $step) {
+        $rows = WaveStep::query()->where('wave_id', $wave->id)->whereIn('step_key', array_map(StrategyStepState::rowKey(...), StrategyStepState::live()))->get()->keyBy('step_key');
+        $read = StrategyStepState::read($wave, StrategyStepState::live());
+        foreach (StrategyStepState::live() as $step) {
             $row = $rows->get(StrategyStepState::rowKey($step));
             if ($row === null) {
                 return true;
@@ -102,10 +105,10 @@ final class StrategyTrackerSync
 
         DB::transaction(function () use ($wave, $actor): void {
             $locked = StrategyGuard::lockWave($wave);
-            $read = StrategyStepState::read($locked, StrategyStepState::STEPS);
+            $read = StrategyStepState::read($locked, StrategyStepState::live());
 
             $transitions = [];
-            foreach (StrategyStepState::STEPS as $step) {
+            foreach (StrategyStepState::live() as $step) {
                 $transitions[StrategyStepState::rowKey($step)] = ['before' => null, 'after' => $read[$step]['state']];
             }
             app(WaveStrategyRowService::class)->apply($locked, $transitions, $actor, true);

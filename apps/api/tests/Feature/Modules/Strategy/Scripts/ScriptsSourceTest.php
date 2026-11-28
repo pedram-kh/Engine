@@ -44,7 +44,7 @@ it('G14: every writer of a script table is inside ScriptGuard::transaction (sour
         $src = (string) file_get_contents(app_path("Modules/Strategy/Services/{$name}.php"));
         expect(str_contains($src, 'DB::transaction('))->toBeFalse("{$name} must not open a bare DB::transaction");
     }
-    expect(substr_count((string) file_get_contents(app_path('Modules/Strategy/Services/ScriptGuard.php')), 'return DB::transaction('))->toBe(1);
+    expect(substr_count((string) file_get_contents(app_path('Modules/Strategy/Services/ScriptGuard.php')), 'return StrategyTrackerSync::transaction('))->toBe(1);
 
     // Each public writer of the two services opens ScriptGuard::transaction.
     foreach ([ScriptService::class => 'ScriptService', ScriptHookService::class => 'ScriptHookService', ScriptLineService::class => 'ScriptLineService', ScriptLanguageService::class => 'ScriptLanguageService', ScriptImageService::class => 'ScriptImageService'] as $class => $name) {

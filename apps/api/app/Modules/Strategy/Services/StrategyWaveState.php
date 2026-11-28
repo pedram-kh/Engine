@@ -28,7 +28,7 @@ final class StrategyWaveState implements WaveStrategyState
         }
 
         $out = [];
-        foreach (StrategyStepState::read($wave) as $step => $r) {
+        foreach (StrategyStepState::read($wave, StrategyStepState::live()) as $step => $r) {
             $out[StrategyStepState::rowKey($step)] = ['state' => $r['state'], 'markets_done' => $r['markets_done'], 'markets_total' => $r['markets_total']];
         }
 
@@ -47,6 +47,6 @@ final class StrategyWaveState implements WaveStrategyState
 
     public function around(Wave $wave, ?User $actor, Closure $change): mixed
     {
-        return StrategyTrackerSync::transaction($wave, $actor, StrategyStepState::STEPS, $change);
+        return StrategyTrackerSync::transaction($wave, $actor, StrategyStepState::live(), $change);
     }
 }

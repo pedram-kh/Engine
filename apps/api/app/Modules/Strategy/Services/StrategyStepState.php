@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Modules\Strategy\Services;
 
 use App\Modules\Strategy\Enums\ConceptStatus;
+use App\Modules\Strategy\Features\CreatorsScriptsEnabled;
 use App\Modules\Strategy\Models\WaveConcept;
 use App\Modules\Strategy\Models\WaveMatrixCell;
 use App\Modules\Strategy\Models\WavePersona;
@@ -38,8 +39,15 @@ final class StrategyStepState
 
     public const CONCEPTS = 'concepts';
 
-    /** @var list<string> */
+    public const CREATORS = 'creators';
+
+    public const SCRIPTS = 'scripts';
+
+    /** @var list<string> the four steps of PL-2.5 (the stepper, the summary and the landing still read these) */
     public const STEPS = [self::USPS, self::PERSONAS, self::MATRIX, self::CONCEPTS];
+
+    /** @var list<string> the two steps PL-3.3 connects to the tracker, while the sprint flag is on */
+    public const LIVE_ONLY = [self::CREATORS, self::SCRIPTS];
 
     /** @var list<string> the steps that carry a stored "Mark as complete" */
     public const MARKABLE = [self::USPS, self::PERSONAS, self::MATRIX];
@@ -53,6 +61,12 @@ final class StrategyStepState
     /** @var list<string> */
     public const ORDER = [self::NOT_STARTED, self::IN_PROGRESS, self::DONE];
 
+    /** The steps the tracker follows now: six while the creators-and-scripts flag is on, otherwise the four of PL-2.5. */
+    public static function live(): array
+    {
+        return CreatorsScriptsEnabled::active() ? [...self::STEPS, ...self::LIVE_ONLY] : self::STEPS;
+    }
+
     /** The tracker row key of a step. */
     public static function rowKey(string $step): string
     {
@@ -61,6 +75,8 @@ final class StrategyStepState
             self::PERSONAS => WaveStepKey::UGC_PERSONAS,
             self::MATRIX => WaveStepKey::UGC_MATRIX,
             self::CONCEPTS => WaveStepKey::UGC_CONCEPTS,
+            self::CREATORS => WaveStepKey::UGC_CREATORS,
+            self::SCRIPTS => WaveStepKey::UGC_SCRIPTS,
             default => throw new \InvalidArgumentException('Unknown strategy step.'),
         };
     }
@@ -73,6 +89,8 @@ final class StrategyStepState
             WaveStepKey::UGC_PERSONAS => self::PERSONAS,
             WaveStepKey::UGC_MATRIX => self::MATRIX,
             WaveStepKey::UGC_CONCEPTS => self::CONCEPTS,
+            WaveStepKey::UGC_CREATORS => self::CREATORS,
+            WaveStepKey::UGC_SCRIPTS => self::SCRIPTS,
             default => null,
         };
     }
@@ -121,6 +139,11 @@ final class StrategyStepState
             }
 
             $counts = self::countsByMarket($wave, $step);
+            $perMarket = match ($step) {
+                self::CREATORS => WaveCreatorStepState::readMarkets($wave),
+                self::SCRIPTS => WaveScriptStepState::readMarkets($wave),
+                default => [],
+            };
             $rows = [];
             $done = 0;
             $total = 0;
@@ -128,7 +151,12 @@ final class StrategyStepState
             foreach ($markets as $market) {
                 $c = $counts[$market->id] ?? ['count' => 0, 'approved' => 0];
                 $count = $c['count'];
-                if ($step === self::CONCEPTS) {
+                if ($step === self::CREATORS || $step === self::SCRIPTS) {
+                    $p = $perMarket[$market->id] ?? null;
+                    $state = $p['state'] ?? self::NOT_STARTED;
+                    $count = $step === self::SCRIPTS ? ($p['live'] ?? 0) : ($p['count'] ?? 0);
+                    $marked = $state === self::DONE;
+                } elseif ($step === self::CONCEPTS) {
                     $marked = $count > 0 && $c['approved'] === $count;
                     $state = $count === 0 ? self::NOT_STARTED : ($marked ? self::DONE : self::IN_PROGRESS);
                 } else {

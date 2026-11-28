@@ -30,16 +30,19 @@ return new class extends Migration
             return;
         }
 
+        // sqlite (the test database): a plain column. Adding a foreign key there rebuilds the table and loses the partial unique
+        // index `unique_waves_campaign_id`, which the wave tests rely on; the real constraint is the Postgres one above.
         Schema::table('waves', function (Blueprint $table): void {
             $table->unsignedBigInteger('created_from_wave_id')->nullable();
-            $table->foreign('created_from_wave_id', 'fk_waves_created_from')->references('id')->on('waves')->nullOnDelete();
         });
     }
 
     public function down(): void
     {
+        if (DB::getDriverName() === 'pgsql') {
+            DB::statement('ALTER TABLE waves DROP CONSTRAINT IF EXISTS fk_waves_created_from');
+        }
         Schema::table('waves', function (Blueprint $table): void {
-            $table->dropForeign('fk_waves_created_from');
             $table->dropColumn('created_from_wave_id');
         });
     }

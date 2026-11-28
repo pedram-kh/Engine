@@ -9,7 +9,6 @@ use App\Modules\Strategy\Models\WaveScript;
 use App\Modules\Waves\Models\Wave;
 use App\Modules\Waves\Models\WaveMarket;
 use Closure;
-use Illuminate\Support\Facades\DB;
 
 /**
  * THE choke point of every script write (PL-3.2a, as {@see WaveCreatorGuard} is for slots). The order is fixed and is the
@@ -29,7 +28,9 @@ final class ScriptGuard
      */
     public static function transaction(Wave $wave, Closure $change): mixed
     {
-        return DB::transaction(static function () use ($wave, $change): mixed {
+        // PL-3.3: a script write can move step 6 (and, through a slot, step 5), so it runs through the tracker choke point: the wave
+        // lock first, the real state read, the write, the real state read again, the tracker rows by rule F1, all in this transaction.
+        return StrategyTrackerSync::transaction($wave, null, [StrategyStepState::SCRIPTS], static function () use ($wave, $change): mixed {
             return $change(StrategyGuard::lockWave($wave));
         });
     }
