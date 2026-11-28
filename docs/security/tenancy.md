@@ -348,7 +348,7 @@ nested or concurrent contexts cannot leak.
 
 ### 5.2 Intentionally cross-tenant
 
-PL-3.1: `ReconcileWaveCreatorOnAccept` runs on the creator's own request (no agency context). It drops `BelongsToAgencyScope` by name, after the accept has committed, and names `agency_id` and `campaign_id` in every lookup. It returns before any query unless all three flags are on.
+PL-3.1: `ReconcileWaveTrackerOnAssignmentChange` runs on the creator's own request (no agency context). It drops `BelongsToAgencyScope` by name, after the accept has committed, and names `agency_id` and `campaign_id` in every lookup. It returns before any query unless all three flags are on.
 
 Audit aggregation, GDPR right-to-be-forgotten sweeps, finance
 reconciliation, and platform-admin tooling sometimes need to address

@@ -13,7 +13,7 @@ use App\Modules\Campaigns\Events\AssignmentTransitioned;
 use App\Modules\Campaigns\Models\CampaignAssignment;
 use App\Modules\Campaigns\Services\CampaignAssignmentStateMachine;
 use App\Modules\Strategy\Features\CreatorsScriptsEnabled;
-use App\Modules\Strategy\Listeners\ReconcileWaveCreatorOnAccept;
+use App\Modules\Strategy\Listeners\ReconcileWaveTrackerOnAssignmentChange;
 use App\Modules\Strategy\Models\WaveCreator;
 use App\Modules\Strategy\Services\WaveCreatorStatus;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -169,7 +169,7 @@ it('L1: flags off: the listener runs ZERO queries, for the accept event and for 
         $event = new AssignmentTransitioned($a->refresh(), AssignmentStatus::Invited, AssignmentStatus::Accepted, AuditAction::AssignmentAccepted);
         DB::flushQueryLog();
         DB::enableQueryLog();
-        (new ReconcileWaveCreatorOnAccept)->handle($event);
+        (new ReconcileWaveTrackerOnAssignmentChange)->handle($event);
         $queries[] = count(DB::getQueryLog());
         DB::disableQueryLog();
     }
@@ -220,7 +220,7 @@ it('L3: an exception inside the listener leaves the accept committed and is repo
         expect(CampaignAssignment::query()->withoutGlobalScopes()->whereKey($a->id)->value('status'))->toBe(AssignmentStatus::Accepted)
             ->and($sentry->bodies)->not->toBeEmpty();
         $body = implode("\n", $sentry->bodies);
-        expect($body)->toContain('wave creator reconcile on accept failed')->and($body)->toContain("assignment_id={$a->id}")
+        expect($body)->toContain('wave tracker reconcile on assignment change failed')->and($body)->toContain("assignment_id={$a->id}")
             ->and($body)->not->toContain('Anna');
     } finally {
         SentryRecording::reset();
@@ -273,4 +273,50 @@ it('B37: every write to wave_creators and wave_creator_decisions in the Strategy
         }
     }
     expect(array_diff($writers, $allowed))->toBe([]);
+});
+
+function pl33Row(array $w, string $key): array
+{
+    $r = DB::table('wave_steps')->where('wave_id', $w['wave']->id)->where('step_key', $key)->first();
+
+    return [$r->status, $r->status_source];
+}
+
+it('L6 (PL-3.3): ANY assignment event, not only the accept, recomputes step 5 and rule F1 writes ugc.creators', function (): void {
+    [$w, $a] = pl31InvitedSlot();
+    // The slot was written by a fixture, not through the service: the tracker has not heard of it.
+    expect(pl33Row($w, 'ugc.creators'))->toBe(['not_started', 'system']);
+
+    app(CampaignAssignmentStateMachine::class)->decline($a->refresh());
+    expect(pl33Row($w, 'ugc.creators'))->toBe(['in_progress', 'system']);
+});
+
+it('L7 (PL-3.3): with the sprint flag off the same event writes no tracker row and the listener runs no query', function (): void {
+    [$w, $a] = pl31InvitedSlot();
+    Feature::deactivate(CreatorsScriptsEnabled::NAME);
+    app(CampaignAssignmentStateMachine::class)->decline($a->refresh());
+    expect(pl33Row($w, 'ugc.creators'))->toBe(['not_started', 'system']);
+});
+
+it('L8 (PL-3.3): a failure in the tracker part leaves the accept committed and is reported to Sentry (ids only)', function (): void {
+    [$w, $a, $slot] = pl31InvitedSlot();
+    $sentry = SentryRecording::install();
+
+    try {
+        DB::statement('ALTER TABLE wave_steps RENAME TO wave_steps_gone');
+        pl31Accept($a);
+        DB::statement('ALTER TABLE wave_steps_gone RENAME TO wave_steps');
+        $sentry->flush();
+
+        expect(CampaignAssignment::query()->withoutGlobalScopes()->whereKey($a->id)->value('status'))->toBe(AssignmentStatus::Accepted)
+            ->and($sentry->bodies)->not->toBeEmpty()
+            ->and(implode("\n", $sentry->bodies))->toContain("assignment_id={$a->id}");
+    } finally {
+        SentryRecording::reset();
+    }
+});
+
+it('L9 (PL-3.3): every assignment and application status has a row in the listener coverage table (a new case forces a decision)', function (): void {
+    expect(array_keys(ReconcileWaveTrackerOnAssignmentChange::COVERAGE['assignment']))->toEqualCanonicalizing(array_map(static fn ($c) => $c->value, AssignmentStatus::cases()))
+        ->and(array_keys(ReconcileWaveTrackerOnAssignmentChange::COVERAGE['application']))->toEqualCanonicalizing(array_map(static fn ($c) => $c->value, CampaignApplicationStatus::cases()));
 });

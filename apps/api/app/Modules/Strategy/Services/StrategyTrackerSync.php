@@ -116,6 +116,28 @@ final class StrategyTrackerSync
     }
 
     /**
+     * PL-3.3 (ruling 10): recompute the given steps from the real state with NO "before" and let rule F1 write their rows. For a
+     * change that already happened elsewhere (a campaign action committed, so a before/after pair would be equal). Call it with the
+     * wave lock held, inside the caller's transaction. A no-op while strategy or the sprint flag is off, and for rows already right.
+     *
+     * @param  list<string>  $steps
+     */
+    public static function reconcile(Wave $locked, ?User $actor, array $steps): void
+    {
+        $steps = CreatorsScriptsEnabled::active() ? $steps : array_values(array_diff($steps, StrategyStepState::LIVE_ONLY));
+        if (! StrategyEnabled::active() || $steps === []) {
+            return;
+        }
+
+        $read = StrategyStepState::read($locked, $steps);
+        $transitions = [];
+        foreach ($steps as $step) {
+            $transitions[StrategyStepState::rowKey($step)] = ['before' => null, 'after' => $read[$step]['state']];
+        }
+        app(WaveStrategyRowService::class)->apply($locked, $transitions, $actor, true);
+    }
+
+    /**
      * Rule E: a mark is dropped, in the same transaction, when its step has no record left (the last USP; the last persona
      * or the last set cell of a market). Returns the real state read AFTER the drop.
      *

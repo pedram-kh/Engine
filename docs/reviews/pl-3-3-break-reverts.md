@@ -33,3 +33,9 @@ Each gate is broken on purpose, the test is seen to fail, and the break is rever
 
 - `WaveScriptStepState::market` ignores creators without a script (ruling 4) → `ScriptStepStateTest` fails. Reverted.
 - `ScriptGuard::transaction` passes no steps to the tracker choke point → 3 tests fail (rows never follow). Reverted.
+
+## S7 — the listener
+
+- Sprint-flag guard removed (`if (false)`) → L1 and L7 fail (queries run, row written with the flag off). Reverted.
+- Board move on accept removed → BR1 and L-tests fail. Reverted.
+- Note: the tracker reconcile call inside the listener is also covered by the guard's own before/after sync for system rows, so removing only that call does not fail a test; it is kept for hand-set rows (catch-up semantics). Recorded as a known redundancy.

@@ -9,7 +9,7 @@ use App\Modules\Strategy\Console\SweepPendingConceptImages;
 use App\Modules\Strategy\Console\SweepPendingScriptImages;
 use App\Modules\Strategy\Features\CreatorsScriptsEnabled;
 use App\Modules\Strategy\Features\StrategyEnabled;
-use App\Modules\Strategy\Listeners\ReconcileWaveCreatorOnAccept;
+use App\Modules\Strategy\Listeners\ReconcileWaveTrackerOnAssignmentChange;
 use App\Modules\Strategy\Models\WaveConcept;
 use App\Modules\Strategy\Models\WaveConceptDecision;
 use App\Modules\Strategy\Models\WaveConceptImage;
@@ -58,7 +58,7 @@ final class StrategyServiceProvider extends ServiceProvider
         Gate::policy(WaveConceptLink::class, WaveConceptPolicy::class);
         Gate::policy(WaveConceptDecision::class, WaveConceptPolicy::class);
         // PL-3.1: the one listener on a path every campaign runs; six binding conditions, see the class.
-        Event::listen(AssignmentTransitioned::class, [ReconcileWaveCreatorOnAccept::class, 'handle']);
+        Event::listen(AssignmentTransitioned::class, [ReconcileWaveTrackerOnAssignmentChange::class, 'handle']);
         if ($this->app->runningInConsole()) {
             $this->commands([SweepPendingConceptImages::class, SweepPendingScriptImages::class]);
         }
