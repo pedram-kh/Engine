@@ -1670,7 +1670,8 @@
         },
         "handSet": {
           "plain": "Establecido a mano · el paso indica «{state}»",
-          "markets": "Establecido a mano · el paso indica «{state}» ({progress})"
+          "markets": "Establecido a mano · el paso indica «{state}» ({progress})",
+          "marker": "Establecido a mano"
         }
       },
       "markets": {
@@ -1765,7 +1766,14 @@
           "in_progress": "En curso",
           "done": "Hecho"
         },
-        "personasCount": "{count} persona | {count} personas"
+        "personasCount": "{count} persona | {count} personas",
+        "hint": {
+          "creatorsNone": "Añade un creador para empezar.",
+          "creatorsNeeds": "Falta un creador que haya confirmado y esté aprobado por el cliente; los demás han rechazado o están aprobados.",
+          "scriptsNoCreators": "Primero añade creadores en el paso 5.",
+          "scriptsNoScript": "Creadores sin guion: {count}.",
+          "scriptsUnapproved": "Guiones aún sin aprobar: {count}."
+        }
       },
       "audience": {
         "label": "Título de la audiencia",
@@ -2338,7 +2346,8 @@
       "scripts": {
         "stepper": {
           "none": "Aún no hay guiones",
-          "count": "Guiones: {count}"
+          "count": "Guiones: {count}",
+          "approved": "{approved} de {count} aprobados"
         },
         "rail": {
           "title": "Guiones · {market}",

@@ -1670,7 +1670,8 @@
         },
         "handSet": {
           "plain": "Postavljeno ručno · korak ima stanje „{state}”",
-          "markets": "Postavljeno ručno · korak ima stanje „{state}” ({progress})"
+          "markets": "Postavljeno ručno · korak ima stanje „{state}” ({progress})",
+          "marker": "Postavljeno ručno"
         }
       },
       "markets": {
@@ -1765,7 +1766,14 @@
           "in_progress": "U tijeku",
           "done": "Gotovo"
         },
-        "personasCount": "{count} persona | {count} persona"
+        "personasCount": "{count} persona | {count} persona",
+        "hint": {
+          "creatorsNone": "Dodajte kreatora za početak.",
+          "creatorsNeeds": "Potreban je kreator koji je potvrdio i kojeg je klijent odobrio; ostali su odbili ili su odobreni.",
+          "scriptsNoCreators": "Prvo dodajte kreatore u koraku 5.",
+          "scriptsNoScript": "Kreatori bez scenarija: {count}.",
+          "scriptsUnapproved": "Scenariji koji još nisu odobreni: {count}."
+        }
       },
       "audience": {
         "label": "Naslov ciljne skupine",
@@ -2338,7 +2346,8 @@
       "scripts": {
         "stepper": {
           "none": "Još nema skripti",
-          "count": "Skripte: {count}"
+          "count": "Skripte: {count}",
+          "approved": "{approved} od {count} odobreno"
         },
         "rail": {
           "title": "Skripte · {market}",

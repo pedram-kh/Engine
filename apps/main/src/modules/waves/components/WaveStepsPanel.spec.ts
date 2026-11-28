@@ -243,4 +243,52 @@ describe('WaveStepsPanel (PL-1.3)', () => {
     expect(w.findAll('[data-test="step-handline"]')).toHaveLength(1)
     w.unmount()
   })
+
+  it('PL-3.3 (F1): the Creators and Scripts rows follow the same rule: beyond the step shows the warning line, hand-set but not beyond shows only "Set by hand", a system row shows neither', async () => {
+    const row = (
+      id: string,
+      key: string,
+      source: 'system' | 'manual',
+      beyond: boolean,
+      status: 'done' | 'in_progress' = 'in_progress',
+    ) =>
+      makeStep(
+        {
+          name: key,
+          key,
+          is_strategy: true,
+          status,
+          status_source: source,
+          display_status: status,
+          strategy: {
+            state: 'in_progress',
+            markets_done: 1,
+            markets_total: 2,
+            hand_set_beyond: beyond,
+          },
+        },
+        id,
+      )
+    const w = await mountWithApp(WaveStepsPanel, {
+      tracker: makeTracker([
+        row('cb', 'ugc.creators', 'manual', true, 'done'),
+        row('cm', 'ugc.creators', 'manual', false),
+        row('sm', 'ugc.scripts', 'manual', false),
+        row('ss', 'ugc.scripts', 'system', false),
+      ]),
+      canManage: true,
+      meUlid: ME,
+      busy: new Set<string>(),
+      rowErrors: {},
+    })
+    await flushPromises()
+    expect(w.get('[data-test="step-hand-cb"]').text()).toContain('the step says In progress')
+    expect(w.find('[data-test="step-manual-cb"]').exists()).toBe(false)
+    expect(w.get('[data-test="step-manual-cm"]').text()).toBe('Set by hand')
+    expect(w.get('[data-test="step-manual-sm"]').text()).toBe('Set by hand')
+    expect(w.find('[data-test="step-hand-cm"]').exists()).toBe(false)
+    expect(w.find('[data-test="step-manual-ss"]').exists()).toBe(false)
+    expect(w.find('[data-test="step-hand-ss"]').exists()).toBe(false)
+    w.unmount()
+  })
 })

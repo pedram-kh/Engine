@@ -1670,7 +1670,8 @@
         },
         "handSet": {
           "plain": "Von Hand gesetzt · der Schritt steht auf „{state}“",
-          "markets": "Von Hand gesetzt · der Schritt steht auf „{state}“ ({progress})"
+          "markets": "Von Hand gesetzt · der Schritt steht auf „{state}“ ({progress})",
+          "marker": "Von Hand gesetzt"
         }
       },
       "markets": {
@@ -1765,7 +1766,14 @@
           "in_progress": "In Arbeit",
           "done": "Erledigt"
         },
-        "personasCount": "{count} Persona | {count} Personas"
+        "personasCount": "{count} Persona | {count} Personas",
+        "hint": {
+          "creatorsNone": "Füge einen Creator hinzu, um zu starten.",
+          "creatorsNeeds": "Braucht einen Creator, der zugesagt hat und vom Kunden freigegeben wurde; die übrigen sind abgelehnt oder freigegeben.",
+          "scriptsNoCreators": "Füge zuerst in Schritt 5 Creator hinzu.",
+          "scriptsNoScript": "Creator ohne Skript: {count}.",
+          "scriptsUnapproved": "Noch nicht freigegebene Skripte: {count}."
+        }
       },
       "audience": {
         "label": "Zielgruppentitel",
@@ -2338,7 +2346,8 @@
       "scripts": {
         "stepper": {
           "none": "Noch keine Skripte",
-          "count": "Skripte: {count}"
+          "count": "Skripte: {count}",
+          "approved": "{approved} von {count} freigegeben"
         },
         "rail": {
           "title": "Skripte · {market}",

@@ -109,6 +109,23 @@ const slimItems = computed<number[]>(() => (props.slim === true ? [1] : []))
 // comment node.
 const inWaveItems = computed<number[]>(() => (props.card.attributes.in_wave === true ? [1] : []))
 
+// PL-3.3 — "2 of 3 approved" under the card of a creator in a wave. The server sends `scripts_progress` only on a wave board with all
+// three flags on, so a normal board (and any flag-off board) gets no node: a zero-or-one list, never a `v-if`.
+const progressItems = computed<number[]>(() =>
+  props.card.attributes.scripts_progress === undefined ? [] : [1],
+)
+const progressLabel = computed(() => {
+  const p = props.card.attributes.scripts_progress
+  if (p === undefined) return ''
+  return p.total === 0
+    ? t('app.strategy.scripts.stepper.none')
+    : t('app.strategy.scripts.stepper.approved', { approved: p.approved, count: p.total })
+})
+const progressDone = computed(() => {
+  const p = props.card.attributes.scripts_progress
+  return p !== undefined && p.total > 0 && p.approved === p.total
+})
+
 interface DueInfo {
   label: string
   overdue: boolean
@@ -212,6 +229,21 @@ const dueInfo = computed<DueInfo | null>(() => {
           </span>
         </div>
 
+        <div
+          v-for="n in progressItems"
+          :key="n"
+          class="board-card__scripts text-caption mt-2"
+          :class="progressDone ? 'text-success' : 'text-medium-emphasis'"
+          :data-test="`board-card-scripts-${card.id}`"
+        >
+          <v-icon
+            :icon="progressDone ? 'mdi-check-circle-outline' : 'mdi-script-text-outline'"
+            size="14"
+            aria-hidden="true"
+          />
+          {{ progressLabel }}
+        </div>
+
         <slot v-for="n in slimItems" :key="n" name="scripts" :card="card" />
       </template>
       <div
@@ -248,6 +280,11 @@ const dueInfo = computed<DueInfo | null>(() => {
 }
 .board-card__avatar {
   background: rgba(var(--v-theme-on-surface), 0.08);
+}
+.board-card__scripts {
+  display: flex;
+  align-items: center;
+  gap: 4px;
 }
 .board-card__body {
   min-width: 0;

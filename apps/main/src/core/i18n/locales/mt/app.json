@@ -1670,7 +1670,8 @@
         },
         "handSet": {
           "plain": "Issettjat bl-idejn · il-pass jgħid “{state}”",
-          "markets": "Issettjat bl-idejn · il-pass jgħid “{state}” ({progress})"
+          "markets": "Issettjat bl-idejn · il-pass jgħid “{state}” ({progress})",
+          "marker": "Issettjat bl-idejn"
         }
       },
       "markets": {
@@ -1765,7 +1766,14 @@
           "in_progress": "Għaddej",
           "done": "Magħmul"
         },
-        "personasCount": "{count} persunaġġ | {count} persunaġġi"
+        "personasCount": "{count} persunaġġ | {count} persunaġġi",
+        "hint": {
+          "creatorsNone": "Żid creator biex tibda.",
+          "creatorsNeeds": "Hemm bżonn creator li kkonferma u ġie approvat mill-klijent; l-oħrajn irrifjutaw jew huma approvati.",
+          "scriptsNoCreators": "L-ewwel żid creators fil-pass 5.",
+          "scriptsNoScript": "Creators mingħajr skript: {count}.",
+          "scriptsUnapproved": "Skripts li għadhom mhux approvati: {count}."
+        }
       },
       "audience": {
         "label": "Titlu tal-udjenza",
@@ -2338,7 +2346,8 @@
       "scripts": {
         "stepper": {
           "none": "Għad m'hemm l-ebda skript",
-          "count": "Skripts: {count}"
+          "count": "Skripts: {count}",
+          "approved": "{approved} minn {count} approvati"
         },
         "rail": {
           "title": "Skripts · {market}",

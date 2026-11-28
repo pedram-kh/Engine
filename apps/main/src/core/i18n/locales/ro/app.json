@@ -1670,7 +1670,8 @@
         },
         "handSet": {
           "plain": "Setat manual · pasul indică „{state}”",
-          "markets": "Setat manual · pasul indică „{state}” ({progress})"
+          "markets": "Setat manual · pasul indică „{state}” ({progress})",
+          "marker": "Setat manual"
         }
       },
       "markets": {
@@ -1765,7 +1766,14 @@
           "in_progress": "În desfășurare",
           "done": "Gata"
         },
-        "personasCount": "{count} persona | {count} persona"
+        "personasCount": "{count} persona | {count} persona",
+        "hint": {
+          "creatorsNone": "Adăugați un creator pentru a începe.",
+          "creatorsNeeds": "Este nevoie de un creator care a confirmat și a fost aprobat de client; ceilalți au refuzat sau sunt aprobați.",
+          "scriptsNoCreators": "Mai întâi adăugați creatori la pasul 5.",
+          "scriptsNoScript": "Creatori fără script: {count}.",
+          "scriptsUnapproved": "Scripturi încă neaprobate: {count}."
+        }
       },
       "audience": {
         "label": "Titlul audienței",
@@ -2338,7 +2346,8 @@
       "scripts": {
         "stepper": {
           "none": "Încă nu există scripturi",
-          "count": "Scripturi: {count}"
+          "count": "Scripturi: {count}",
+          "approved": "{approved} din {count} aprobate"
         },
         "rail": {
           "title": "Scripturi · {market}",

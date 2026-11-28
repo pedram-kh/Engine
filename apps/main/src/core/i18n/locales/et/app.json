@@ -1670,7 +1670,8 @@
         },
         "handSet": {
           "plain": "Seatud käsitsi · samm on olekus „{state}“",
-          "markets": "Seatud käsitsi · samm on olekus „{state}“ ({progress})"
+          "markets": "Seatud käsitsi · samm on olekus „{state}“ ({progress})",
+          "marker": "Määratud käsitsi"
         }
       },
       "markets": {
@@ -1765,7 +1766,14 @@
           "in_progress": "Pooleli",
           "done": "Valmis"
         },
-        "personasCount": "{count} persona | {count} persooni"
+        "personasCount": "{count} persona | {count} persooni",
+        "hint": {
+          "creatorsNone": "Alustamiseks lisa looja.",
+          "creatorsNeeds": "Vaja on loojat, kes kinnitas ja kelle klient kiitis heaks; teised keeldusid või on heaks kiidetud.",
+          "scriptsNoCreators": "Lisa esmalt looja sammus 5.",
+          "scriptsNoScript": "Loojad ilma stsenaariumita: {count}.",
+          "scriptsUnapproved": "Veel kinnitamata stsenaariume: {count}."
+        }
       },
       "audience": {
         "label": "Sihtrühma pealkiri",
@@ -2338,7 +2346,8 @@
       "scripts": {
         "stepper": {
           "none": "Skripte veel pole",
-          "count": "Skriptid: {count}"
+          "count": "Skriptid: {count}",
+          "approved": "{approved} / {count} kinnitatud"
         },
         "rail": {
           "title": "Skriptid · {market}",

@@ -1670,7 +1670,8 @@
         },
         "handSet": {
           "plain": "Handmatig ingesteld · de stap staat op “{state}”",
-          "markets": "Handmatig ingesteld · de stap staat op “{state}” ({progress})"
+          "markets": "Handmatig ingesteld · de stap staat op “{state}” ({progress})",
+          "marker": "Handmatig ingesteld"
         }
       },
       "markets": {
@@ -1765,7 +1766,14 @@
           "in_progress": "Bezig",
           "done": "Klaar"
         },
-        "personasCount": "{count} persona | {count} persona's"
+        "personasCount": "{count} persona | {count} persona's",
+        "hint": {
+          "creatorsNone": "Voeg een creator toe om te beginnen.",
+          "creatorsNeeds": "Heeft een creator nodig die bevestigd heeft en door de klant is goedgekeurd; de rest heeft afgewezen of is goedgekeurd.",
+          "scriptsNoCreators": "Voeg eerst creators toe in stap 5.",
+          "scriptsNoScript": "Creators zonder script: {count}.",
+          "scriptsUnapproved": "Scripts nog niet goedgekeurd: {count}."
+        }
       },
       "audience": {
         "label": "Doelgroeptitel",
@@ -2338,7 +2346,8 @@
       "scripts": {
         "stepper": {
           "none": "Nog geen scripts",
-          "count": "Scripts: {count}"
+          "count": "Scripts: {count}",
+          "approved": "{approved} van {count} goedgekeurd"
         },
         "rail": {
           "title": "Scripts · {market}",

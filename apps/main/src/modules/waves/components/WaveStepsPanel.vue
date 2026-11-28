@@ -120,6 +120,11 @@ function handLine(step: WaveStepResource): string {
     : t('app.waves.tracker.handSet.plain', named)
 }
 
+function handMarker(step: WaveStepResource): boolean {
+  const a = step.attributes
+  return a.strategy !== undefined && !a.strategy.hand_set_beyond && a.status_source === 'manual'
+}
+
 function ownerLabel(step: WaveStepResource): { text: string; muted: boolean } {
   const a = step.attributes
   if (a.owner !== null) return { text: firstName(a.owner.name), muted: false }
@@ -312,6 +317,18 @@ function canRemove(step: WaveStepResource): boolean {
             <span class="steps__hand" :data-test="`step-hand-${step.id}`">
               <v-icon icon="mdi-hand-back-right-outline" size="12" aria-hidden="true" />
               {{ handLine(step) }}
+            </span>
+          </div>
+          <!-- PL-3.3: a strategy row somebody set by hand, not beyond the real step, still says so (the system takes it back when the step catches up). -->
+          <div
+            v-for="once in handMarker(step) ? 1 : 0"
+            :key="once"
+            class="steps__hand-row"
+            data-test="step-manual-line"
+          >
+            <span class="steps__manual" :data-test="`step-manual-${step.id}`">
+              <v-icon icon="mdi-hand-back-right-outline" size="12" aria-hidden="true" />
+              {{ t('app.waves.tracker.handSet.marker') }}
             </span>
           </div>
 
@@ -526,6 +543,14 @@ function canRemove(step: WaveStepResource): boolean {
   font-size: 11px;
   line-height: 14px;
   color: rgb(var(--v-theme-warning));
+}
+.steps__manual {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  line-height: 14px;
+  color: rgb(var(--v-theme-on-surface-variant));
 }
 .steps__cell--status {
   display: flex;

@@ -1670,7 +1670,8 @@
         },
         "handSet": {
           "plain": "Asetettu käsin · vaiheen tila on ”{state}”",
-          "markets": "Asetettu käsin · vaiheen tila on ”{state}” ({progress})"
+          "markets": "Asetettu käsin · vaiheen tila on ”{state}” ({progress})",
+          "marker": "Asetettu käsin"
         }
       },
       "markets": {
@@ -1765,7 +1766,14 @@
           "in_progress": "Kesken",
           "done": "Valmis"
         },
-        "personasCount": "{count} persona | {count} personaa"
+        "personasCount": "{count} persona | {count} personaa",
+        "hint": {
+          "creatorsNone": "Aloita lisäämällä sisällöntuottaja.",
+          "creatorsNeeds": "Tarvitaan sisällöntuottaja, joka vahvisti ja jonka asiakas hyväksyi; muut kieltäytyivät tai on hyväksytty.",
+          "scriptsNoCreators": "Lisää ensin sisällöntuottajat vaiheessa 5.",
+          "scriptsNoScript": "Sisällöntuottajat ilman käsikirjoitusta: {count}.",
+          "scriptsUnapproved": "Vielä hyväksymättömät käsikirjoitukset: {count}."
+        }
       },
       "audience": {
         "label": "Kohderyhmän otsikko",
@@ -2338,7 +2346,8 @@
       "scripts": {
         "stepper": {
           "none": "Ei vielä käsikirjoituksia",
-          "count": "Käsikirjoitukset: {count}"
+          "count": "Käsikirjoitukset: {count}",
+          "approved": "{approved} / {count} hyväksytty"
         },
         "rail": {
           "title": "Käsikirjoitukset · {market}",

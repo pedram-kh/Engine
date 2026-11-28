@@ -116,6 +116,8 @@ export interface BoardCardResource {
     updated_at: string
     /** PL-3.1: present only on a wave board with the creators flag on; true when the creator is in the wave's Creators step. */
     in_wave?: boolean
+    /** PL-3.3: present only on a wave board with all flags on, for a creator in the wave: live scripts and how many are Approved. */
+    scripts_progress?: { approved: number; total: number }
   }
   relationships: {
     column: {

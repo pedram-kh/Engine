@@ -1670,7 +1670,8 @@
         },
         "handSet": {
           "plain": "Set by hand · the step says {state}",
-          "markets": "Set by hand · the step says {state} ({progress})"
+          "markets": "Set by hand · the step says {state} ({progress})",
+          "marker": "Set by hand"
         }
       },
       "markets": {
@@ -1765,7 +1766,14 @@
           "in_progress": "In progress",
           "done": "Done"
         },
-        "personasCount": "{count} persona | {count} personas"
+        "personasCount": "{count} persona | {count} personas",
+        "hint": {
+          "creatorsNone": "Add a creator to start.",
+          "creatorsNeeds": "Needs a creator who confirmed and was approved by the client; the others declined or approved.",
+          "scriptsNoCreators": "Add creators in step 5 first.",
+          "scriptsNoScript": "Creators without a script: {count}.",
+          "scriptsUnapproved": "Scripts not approved yet: {count}."
+        }
       },
       "audience": {
         "label": "Audience title",
@@ -2338,7 +2346,8 @@
       "scripts": {
         "stepper": {
           "none": "No scripts yet",
-          "count": "Scripts: {count}"
+          "count": "Scripts: {count}",
+          "approved": "{approved} of {count} approved"
         },
         "rail": {
           "title": "Scripts · {market}",

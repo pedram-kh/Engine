@@ -1670,7 +1670,8 @@
         },
         "handSet": {
           "plain": "Socraithe de láimh · deir an chéim “{state}”",
-          "markets": "Socraithe de láimh · deir an chéim “{state}” ({progress})"
+          "markets": "Socraithe de láimh · deir an chéim “{state}” ({progress})",
+          "marker": "Socraithe de láimh"
         }
       },
       "markets": {
@@ -1765,7 +1766,14 @@
           "in_progress": "Ar siúl",
           "done": "Déanta"
         },
-        "personasCount": "{count} phearsa | {count} pearsa"
+        "personasCount": "{count} phearsa | {count} pearsa",
+        "hint": {
+          "creatorsNone": "Cuir cruthaitheoir leis chun tosú.",
+          "creatorsNeeds": "Teastaíonn cruthaitheoir a dhearbhaigh agus a cheadaigh an cliant; dhiúltaigh na cinn eile nó tá siad ceadaithe.",
+          "scriptsNoCreators": "Cuir cruthaitheoirí leis i gcéim 5 ar dtús.",
+          "scriptsNoScript": "Cruthaitheoirí gan script: {count}.",
+          "scriptsUnapproved": "Scripteanna nár ceadaíodh go fóill: {count}."
+        }
       },
       "audience": {
         "label": "Teideal an lucht féachana",
@@ -2338,7 +2346,8 @@
       "scripts": {
         "stepper": {
           "none": "Níl aon script ann go fóill",
-          "count": "Scripteanna: {count}"
+          "count": "Scripteanna: {count}",
+          "approved": "{approved} as {count} formheasta"
         },
         "rail": {
           "title": "Scripteanna · {market}",

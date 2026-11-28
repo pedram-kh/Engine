@@ -1670,7 +1670,8 @@
         },
         "handSet": {
           "plain": "Kézzel beállítva · a lépés állapota: „{state}”",
-          "markets": "Kézzel beállítva · a lépés állapota: „{state}” ({progress})"
+          "markets": "Kézzel beállítva · a lépés állapota: „{state}” ({progress})",
+          "marker": "Kézzel beállítva"
         }
       },
       "markets": {
@@ -1765,7 +1766,14 @@
           "in_progress": "Folyamatban",
           "done": "Kész"
         },
-        "personasCount": "{count} perszóna | {count} perszóna"
+        "personasCount": "{count} perszóna | {count} perszóna",
+        "hint": {
+          "creatorsNone": "Kezdéshez adjon hozzá egy alkotót.",
+          "creatorsNeeds": "Kell egy alkotó, aki visszaigazolt és az ügyfél jóváhagyta; a többiek elutasítottak vagy jóváhagyottak.",
+          "scriptsNoCreators": "Először adjon hozzá alkotókat az 5. lépésben.",
+          "scriptsNoScript": "Forgatókönyv nélküli alkotók: {count}.",
+          "scriptsUnapproved": "Még nem jóváhagyott forgatókönyvek: {count}."
+        }
       },
       "audience": {
         "label": "Célközönség címe",
@@ -2338,7 +2346,8 @@
       "scripts": {
         "stepper": {
           "none": "Még nincs forgatókönyv",
-          "count": "Forgatókönyvek: {count}"
+          "count": "Forgatókönyvek: {count}",
+          "approved": "{approved} / {count} jóváhagyva"
         },
         "rail": {
           "title": "Forgatókönyvek · {market}",

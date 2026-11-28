@@ -65,6 +65,13 @@ const KEYS = [
   'app.strategy.scripts.review.keep.carry',
   'app.strategy.scripts.review.notes.title',
   'app.strategy.scripts.review.notes.open',
+  'app.waves.tracker.handSet.marker',
+  'app.strategy.scripts.stepper.approved',
+  'app.strategy.stepper.hint.creatorsNone',
+  'app.strategy.stepper.hint.creatorsNeeds',
+  'app.strategy.stepper.hint.scriptsNoCreators',
+  'app.strategy.stepper.hint.scriptsNoScript',
+  'app.strategy.stepper.hint.scriptsUnapproved',
 ]
 
 /** `locale:key` pairs that are the same word as English on purpose (checked by hand). */

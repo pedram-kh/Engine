@@ -142,11 +142,21 @@ export function makeOverview(
   over: { archived?: number } = {},
 ): ScriptsOverview {
   const scripts = creators.reduce((n, c) => n + c.scripts.length, 0)
+  const approved = creators.reduce(
+    (n, c) => n + c.scripts.filter((s) => s.status === 'approved').length,
+    0,
+  )
   return {
     step: {
       state: scripts > 0 ? 'in_progress' : 'not_started',
       markets_total: 2,
       markets_started: scripts > 0 ? 1 : 0,
+      markets_done: 0,
+      scripts,
+      approved,
+      in_client_review: 0,
+      approved_edited_since: 0,
+      creators_without_script: creators.filter((c) => c.scripts.length === 0).length,
     },
     markets: [
       {
@@ -154,6 +164,10 @@ export function makeOverview(
         state: scripts > 0 ? 'in_progress' : 'not_started',
         scripts,
         archived_scripts: over.archived ?? 0,
+        approved,
+        in_client_review: 0,
+        creators_without_script: creators.filter((c) => c.scripts.length === 0).length,
+        approved_edited_since: 0,
       },
     ],
     rail: {

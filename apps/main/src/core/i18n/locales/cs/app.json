@@ -1670,7 +1670,8 @@
         },
         "handSet": {
           "plain": "Nastaveno ručně · krok je ve stavu „{state}“",
-          "markets": "Nastaveno ručně · krok je ve stavu „{state}“ ({progress})"
+          "markets": "Nastaveno ručně · krok je ve stavu „{state}“ ({progress})",
+          "marker": "Nastaveno ručně"
         }
       },
       "markets": {
@@ -1765,7 +1766,14 @@
           "in_progress": "Rozpracováno",
           "done": "Hotovo"
         },
-        "personasCount": "{count} persona | {count} person"
+        "personasCount": "{count} persona | {count} person",
+        "hint": {
+          "creatorsNone": "Začněte přidáním tvůrce.",
+          "creatorsNeeds": "Potřebuje tvůrce, který potvrdil a byl schválen klientem; ostatní odmítli nebo jsou schváleni.",
+          "scriptsNoCreators": "Nejdřív přidejte tvůrce v kroku 5.",
+          "scriptsNoScript": "Tvůrci bez scénáře: {count}.",
+          "scriptsUnapproved": "Dosud neschválené scénáře: {count}."
+        }
       },
       "audience": {
         "label": "Název cílové skupiny",
@@ -2338,7 +2346,8 @@
       "scripts": {
         "stepper": {
           "none": "Zatím žádné skripty",
-          "count": "Skripty: {count}"
+          "count": "Skripty: {count}",
+          "approved": "{approved} z {count} schváleno"
         },
         "rail": {
           "title": "Skripty · {market}",

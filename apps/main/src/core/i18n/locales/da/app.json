@@ -1670,7 +1670,8 @@
         },
         "handSet": {
           "plain": "Sat manuelt · trinnet står som ”{state}”",
-          "markets": "Sat manuelt · trinnet står som ”{state}” ({progress})"
+          "markets": "Sat manuelt · trinnet står som ”{state}” ({progress})",
+          "marker": "Sat manuelt"
         }
       },
       "markets": {
@@ -1765,7 +1766,14 @@
           "in_progress": "I gang",
           "done": "Færdig"
         },
-        "personasCount": "{count} persona | {count} personaer"
+        "personasCount": "{count} persona | {count} personaer",
+        "hint": {
+          "creatorsNone": "Tilføj en creator for at komme i gang.",
+          "creatorsNeeds": "Kræver en creator, der har bekræftet og er godkendt af kunden; de øvrige har afslået eller er godkendt.",
+          "scriptsNoCreators": "Tilføj først creators i trin 5.",
+          "scriptsNoScript": "Creators uden manuskript: {count}.",
+          "scriptsUnapproved": "Manuskripter, der ikke er godkendt endnu: {count}."
+        }
       },
       "audience": {
         "label": "Målgruppetitel",
@@ -2338,7 +2346,8 @@
       "scripts": {
         "stepper": {
           "none": "Ingen scripts endnu",
-          "count": "Scripts: {count}"
+          "count": "Scripts: {count}",
+          "approved": "{approved} af {count} godkendt"
         },
         "rail": {
           "title": "Scripts · {market}",

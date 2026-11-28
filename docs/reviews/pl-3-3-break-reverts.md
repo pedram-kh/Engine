@@ -97,3 +97,11 @@ Not covered by a test (said plainly): the send flushes the editor's unsaved bloc
 | `NotesThread` does not send the script when it reads       | 2 (each panel reads its own thread)                                                                                         |
 | Draft not cleared when another script opens                | 1                                                                                                                           |
 | Panel `:key` per script removed                            | 0: a KNOWN REDUNDANCY (the thread watches `script`, the draft is cleared by the watcher); the key is kept as a second guard |
+
+## Stage 2, Part 3 — connecting up
+
+| Break                                                               | Failed                                                                                                               |
+| ------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| Board card draws the progress line without `scripts_progress`       | 1 (absent adds no node)                                                                                              |
+| "Set by hand" marker drawn for every manual row (not only strategy) | 1 (system rows and the beyond case show none)                                                                        |
+| Stepper hint computed with the flag off                             | 0: a KNOWN REDUNDANCY (the hint list sits in the flag-on branch of the template; the computed guard is a second one) |

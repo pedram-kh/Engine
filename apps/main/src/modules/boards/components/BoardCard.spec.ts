@@ -185,4 +185,20 @@ describe('BoardCard', () => {
     // The PL-2 card (4b0f0bad) renders exactly 19 comment nodes here; the marker adds none when off.
     expect((absent.html().match(/<!--/g) ?? []).length).toBe(19)
   })
+
+  it('PL-3.3: "n of m approved" shows only when the server sends scripts_progress; absent it adds no node and no comment', () => {
+    const some = card(assignmentData())
+    some.attributes.scripts_progress = { approved: 2, total: 3 }
+    expect(mountCard(some).get('[data-test="board-card-scripts-k1"]').text()).toBe(
+      '2 of 3 approved',
+    )
+
+    const none = card(assignmentData())
+    none.attributes.scripts_progress = { approved: 0, total: 0 }
+    expect(mountCard(none).get('[data-test="board-card-scripts-k1"]').text()).toBe('No scripts yet')
+
+    const absent = mountCard(card(assignmentData()))
+    expect(absent.find('[data-test="board-card-scripts-k1"]').exists()).toBe(false)
+    expect((absent.html().match(/<!--/g) ?? []).length).toBe(19)
+  })
 })

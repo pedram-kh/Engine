@@ -1670,7 +1670,8 @@
         },
         "handSet": {
           "plain": "Зададено ръчно · стъпката е „{state}“",
-          "markets": "Зададено ръчно · стъпката е „{state}“ ({progress})"
+          "markets": "Зададено ръчно · стъпката е „{state}“ ({progress})",
+          "marker": "Зададено ръчно"
         }
       },
       "markets": {
@@ -1765,7 +1766,14 @@
           "in_progress": "В процес",
           "done": "Готово"
         },
-        "personasCount": "{count} персона | {count} персони"
+        "personasCount": "{count} персона | {count} персони",
+        "hint": {
+          "creatorsNone": "Добавете създател, за да започнете.",
+          "creatorsNeeds": "Нужен е създател, който е потвърдил и е одобрен от клиента; останалите са отказали или одобрени.",
+          "scriptsNoCreators": "Първо добавете създатели в стъпка 5.",
+          "scriptsNoScript": "Създатели без сценарий: {count}.",
+          "scriptsUnapproved": "Сценарии, които още не са одобрени: {count}."
+        }
       },
       "audience": {
         "label": "Заглавие на аудиторията",
@@ -2338,7 +2346,8 @@
       "scripts": {
         "stepper": {
           "none": "Все още няма сценарии",
-          "count": "Сценарии: {count}"
+          "count": "Сценарии: {count}",
+          "approved": "{approved} от {count} одобрени"
         },
         "rail": {
           "title": "Сценарии · {market}",

@@ -41,6 +41,33 @@ async function mountWith(c: ReturnType<typeof concepts>) {
   })
 }
 
+/** PL-3.3 fixtures: the step counts the scripts overview now carries (half of the scripts approved). */
+function stepCounts(
+  state: 'not_started' | 'in_progress' | 'done',
+  scripts: number,
+  started: number,
+) {
+  return {
+    state,
+    markets_total: 2,
+    markets_started: started,
+    markets_done: state === 'done' ? 2 : 0,
+    scripts,
+    approved: Math.floor(scripts / 2),
+    in_client_review: 0,
+    approved_edited_since: 0,
+    creators_without_script: 0,
+  }
+}
+function marketCounts(scripts: number) {
+  return {
+    approved: Math.floor(scripts / 2),
+    in_client_review: 0,
+    creators_without_script: 0,
+    approved_edited_since: 0,
+  }
+}
+
 describe('StrategyStepper (PL-2.3)', () => {
   afterEach(() => {
     document.body.innerHTML = ''
@@ -355,10 +382,16 @@ describe('StrategyStepper (PL-2.3)', () => {
       scripts: number,
       started: number,
     ) => ({
-      step: { state, markets_total: 2, markets_started: started },
+      step: stepCounts(state, scripts, started),
       markets: [
-        { id: 'SK', state, scripts, archived_scripts: 0 },
-        { id: 'RO', state: 'not_started' as const, scripts: 0, archived_scripts: 0 },
+        { id: 'SK', state, scripts, archived_scripts: 0, ...marketCounts(scripts) },
+        {
+          id: 'RO',
+          state: 'not_started' as const,
+          scripts: 0,
+          archived_scripts: 0,
+          ...marketCounts(0),
+        },
       ],
       rail: null,
       limits: { scripts_per_creator: 3, hooks_per_script: 6 },
@@ -377,8 +410,8 @@ describe('StrategyStepper (PL-2.3)', () => {
       'in_progress',
     )
     const line = prog.get('[data-test="strategy-step-scripts-status"]').text()
-    expect(line).toContain('4')
-    expect(line).toContain('1 of 2')
+    expect(line).toContain('2 of 4 approved')
+    expect(line).toContain('0 of 2')
     expect(prog.get('[data-test="strategy-step-scripts-warning"]').text()).toBe(
       'Concepts: 1 of 2 approved',
     )
@@ -402,8 +435,8 @@ describe('StrategyStepper (PL-2.3)', () => {
       active: 'concepts',
       creatorsOn: false,
       scripts: {
-        step: { state: 'done', markets_total: 1, markets_started: 1 },
-        markets: [{ id: 'SK', state: 'done', scripts: 5, archived_scripts: 0 }],
+        step: stepCounts('done', 5, 1),
+        markets: [{ id: 'SK', state: 'done', scripts: 5, archived_scripts: 0, ...marketCounts(5) }],
         rail: null,
         limits: { scripts_per_creator: 3, hooks_per_script: 6 },
       },
@@ -412,6 +445,77 @@ describe('StrategyStepper (PL-2.3)', () => {
     expect(six.attributes('aria-disabled')).toBe('true')
     expect(w.get('[data-test="strategy-step-scripts-status"]').text()).toBe('Not available yet')
     w.unmount()
+  })
+
+  it('PL-3.3: a step 5 or 6 that is not done says what is missing; done steps and a flag-off stepper carry no hint node', async () => {
+    const scripts = (over: Partial<ReturnType<typeof stepCounts>>) => ({
+      step: { ...stepCounts('in_progress', 3, 1), ...over },
+      markets: [],
+      rail: null,
+      limits: { scripts_per_creator: 3, hooks_per_script: 6 },
+    })
+    const mount = (creatorsOn: boolean, creators: object | null, sc: object | null) =>
+      mountStrategy(StrategyStepper, {
+        summary: makeSummary(),
+        brandId: BRAND_ULID,
+        waveId: WAVE_ULID,
+        active: 'scripts',
+        creatorsOn,
+        creators,
+        scripts: sc,
+      })
+    const hint = (
+      w: { find: (q: string) => { exists: () => boolean; text: () => string } },
+      k: string,
+    ) => w.find(`[data-test="strategy-step-${k}-hint"]`)
+
+    const none = await mount(
+      true,
+      { state: 'not_started', markets_done: 0, markets_total: 2, count: 0 },
+      null,
+    )
+    expect(hint(none, 'creators').text()).toBe('Add a creator to start.')
+    expect(hint(none, 'scripts').exists()).toBe(false)
+    none.unmount()
+
+    const noCreators = await mount(
+      true,
+      { state: 'not_started', markets_done: 0, markets_total: 2, count: 0 },
+      scripts({ scripts: 0, approved: 0 }),
+    )
+    expect(hint(noCreators, 'scripts').text()).toBe('Add creators in step 5 first.')
+    noCreators.unmount()
+
+    const open = await mount(
+      true,
+      { state: 'in_progress', markets_done: 1, markets_total: 2, count: 3 },
+      scripts({ scripts: 3, approved: 1, creators_without_script: 2 }),
+    )
+    expect(hint(open, 'creators').text()).toContain('confirmed')
+    expect(hint(open, 'scripts').text()).toBe(
+      'Creators without a script: 2. Scripts not approved yet: 2.',
+    )
+    open.unmount()
+
+    const done = await mount(
+      true,
+      { state: 'done', markets_done: 2, markets_total: 2, count: 3 },
+      scripts({ state: 'done', scripts: 3, approved: 3 }),
+    )
+    expect(hint(done, 'creators').exists()).toBe(false)
+    expect(hint(done, 'scripts').exists()).toBe(false)
+    expect(done.get('[data-test="strategy-step-scripts-status"]').text()).toBe(
+      'Complete · 3 of 3 approved',
+    )
+    done.unmount()
+
+    const off = await mount(
+      false,
+      { state: 'not_started', markets_done: 0, markets_total: 2, count: 0 },
+      scripts({}),
+    )
+    expect(off.find('.strategy-step__hint').exists()).toBe(false)
+    off.unmount()
   })
 
   it('PL-3.1: step 5 shows the concepts warning (never a lock) and no creators and no flag is unchanged from PL-2', async () => {

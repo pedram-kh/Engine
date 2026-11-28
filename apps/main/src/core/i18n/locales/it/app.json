@@ -1670,7 +1670,8 @@
         },
         "handSet": {
           "plain": "Impostato a mano · il passaggio indica «{state}»",
-          "markets": "Impostato a mano · il passaggio indica «{state}» ({progress})"
+          "markets": "Impostato a mano · il passaggio indica «{state}» ({progress})",
+          "marker": "Impostato a mano"
         }
       },
       "markets": {
@@ -1765,7 +1766,14 @@
           "in_progress": "In corso",
           "done": "Fatto"
         },
-        "personasCount": "{count} persona | {count} persone"
+        "personasCount": "{count} persona | {count} persone",
+        "hint": {
+          "creatorsNone": "Aggiungi un creator per iniziare.",
+          "creatorsNeeds": "Serve un creator che ha confermato ed è approvato dal cliente; gli altri hanno rifiutato o sono approvati.",
+          "scriptsNoCreators": "Prima aggiungi i creator nel passaggio 5.",
+          "scriptsNoScript": "Creator senza copione: {count}.",
+          "scriptsUnapproved": "Copioni non ancora approvati: {count}."
+        }
       },
       "audience": {
         "label": "Titolo del pubblico",
@@ -2338,7 +2346,8 @@
       "scripts": {
         "stepper": {
           "none": "Ancora nessuno script",
-          "count": "Script: {count}"
+          "count": "Script: {count}",
+          "approved": "{approved} di {count} approvati"
         },
         "rail": {
           "title": "Script · {market}",

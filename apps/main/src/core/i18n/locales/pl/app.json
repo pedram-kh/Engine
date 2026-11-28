@@ -1670,7 +1670,8 @@
         },
         "handSet": {
           "plain": "Ustawione ręcznie · krok ma stan „{state}”",
-          "markets": "Ustawione ręcznie · krok ma stan „{state}” ({progress})"
+          "markets": "Ustawione ręcznie · krok ma stan „{state}” ({progress})",
+          "marker": "Ustawiono ręcznie"
         }
       },
       "markets": {
@@ -1765,7 +1766,14 @@
           "in_progress": "W toku",
           "done": "Gotowe"
         },
-        "personasCount": "{count} persona | {count} person"
+        "personasCount": "{count} persona | {count} person",
+        "hint": {
+          "creatorsNone": "Dodaj twórcę, aby zacząć.",
+          "creatorsNeeds": "Potrzebny twórca, który potwierdził i został zatwierdzony przez klienta; pozostali odmówili lub są zatwierdzeni.",
+          "scriptsNoCreators": "Najpierw dodaj twórców w kroku 5.",
+          "scriptsNoScript": "Twórcy bez scenariusza: {count}.",
+          "scriptsUnapproved": "Niezatwierdzone jeszcze scenariusze: {count}."
+        }
       },
       "audience": {
         "label": "Tytuł grupy docelowej",
@@ -2338,7 +2346,8 @@
       "scripts": {
         "stepper": {
           "none": "Nie ma jeszcze skryptów",
-          "count": "Skrypty: {count}"
+          "count": "Skrypty: {count}",
+          "approved": "{approved} z {count} zatwierdzonych"
         },
         "rail": {
           "title": "Skrypty · {market}",

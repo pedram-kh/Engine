@@ -1670,7 +1670,8 @@
         },
         "handSet": {
           "plain": "Nustatyta rankiniu būdu · žingsnio būsena: „{state}“",
-          "markets": "Nustatyta rankiniu būdu · žingsnio būsena: „{state}“ ({progress})"
+          "markets": "Nustatyta rankiniu būdu · žingsnio būsena: „{state}“ ({progress})",
+          "marker": "Nustatyta rankiniu būdu"
         }
       },
       "markets": {
@@ -1765,7 +1766,14 @@
           "in_progress": "Vykdoma",
           "done": "Atlikta"
         },
-        "personasCount": "{count} persona | {count} personos"
+        "personasCount": "{count} persona | {count} personos",
+        "hint": {
+          "creatorsNone": "Pridėkite kūrėją, kad pradėtumėte.",
+          "creatorsNeeds": "Reikia kūrėjo, kuris patvirtino ir kurį klientas patvirtino; kiti atsisakė arba patvirtinti.",
+          "scriptsNoCreators": "Pirmiausia pridėkite kūrėjų 5 žingsnyje.",
+          "scriptsNoScript": "Kūrėjai be scenarijaus: {count}.",
+          "scriptsUnapproved": "Dar nepatvirtinti scenarijai: {count}."
+        }
       },
       "audience": {
         "label": "Auditorijos pavadinimas",
@@ -2338,7 +2346,8 @@
       "scripts": {
         "stepper": {
           "none": "Scenarijų dar nėra",
-          "count": "Scenarijai: {count}"
+          "count": "Scenarijai: {count}",
+          "approved": "{approved} iš {count} patvirtinta"
         },
         "rail": {
           "title": "Scenarijai · {market}",

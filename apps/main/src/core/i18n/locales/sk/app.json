@@ -1670,7 +1670,8 @@
         },
         "handSet": {
           "plain": "Nastavené ručne · krok je v stave „{state}“",
-          "markets": "Nastavené ručne · krok je v stave „{state}“ ({progress})"
+          "markets": "Nastavené ručne · krok je v stave „{state}“ ({progress})",
+          "marker": "Nastavené ručne"
         }
       },
       "markets": {
@@ -1765,7 +1766,14 @@
           "in_progress": "Rozpracované",
           "done": "Hotovo"
         },
-        "personasCount": "{count} persóna | {count} persón"
+        "personasCount": "{count} persóna | {count} persón",
+        "hint": {
+          "creatorsNone": "Začnite pridaním tvorcu.",
+          "creatorsNeeds": "Treba tvorcu, ktorý potvrdil a bol schválený klientom; ostatní odmietli alebo sú schválení.",
+          "scriptsNoCreators": "Najprv pridajte tvorcov v kroku 5.",
+          "scriptsNoScript": "Tvorcovia bez scenára: {count}.",
+          "scriptsUnapproved": "Zatiaľ neschválené scenáre: {count}."
+        }
       },
       "audience": {
         "label": "Názov cieľovej skupiny",
@@ -2338,7 +2346,8 @@
       "scripts": {
         "stepper": {
           "none": "Zatiaľ žiadne skripty",
-          "count": "Skripty: {count}"
+          "count": "Skripty: {count}",
+          "approved": "{approved} zo {count} schválených"
         },
         "rail": {
           "title": "Skripty · {market}",

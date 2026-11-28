@@ -155,14 +155,51 @@ const creatorsLine = computed(() => {
 /** PL-3.2a: the line under "6. Scripts" ("No scripts yet", "4 scripts", "Complete · 4 scripts", plus "1 of 2 markets" while in progress). */
 const scriptsLine = computed(() => {
   const o = props.scripts
-  const count = o === null || o === undefined ? 0 : o.markets.reduce((n, m) => n + m.scripts, 0)
+  const count = o === null || o === undefined ? 0 : o.step.scripts
   if (o === null || o === undefined || count === 0) return t('app.strategy.scripts.stepper.none')
-  const counted = t('app.strategy.scripts.stepper.count', { count }, count)
+  const counted = t('app.strategy.scripts.stepper.approved', { approved: o.step.approved, count })
   if (o.step.state === 'done') return `${t('app.strategy.completion.complete')} · ${counted}`
   if (o.step.state === 'in_progress' && o.step.markets_total >= 2)
-    return `${counted} · ${t('app.strategy.stepper.marketsOf', { done: o.step.markets_started, total: o.step.markets_total }, o.step.markets_total)}`
+    return `${counted} · ${t('app.strategy.stepper.marketsOf', { done: o.step.markets_done, total: o.step.markets_total }, o.step.markets_total)}`
   return counted
 })
+/**
+ * PL-3.3: under a step 5 or 6 that is not done, what is missing, in plain words. Creators: none yet, or a creator who has confirmed
+ * and been approved by the client is still needed. Scripts: no creators to write for, creators with no script, scripts not approved.
+ */
+const hints = computed<{ creators: string; scripts: string }>(() => {
+  if (props.creatorsOn !== true) return { creators: '', scripts: '' }
+  const c = props.creators
+  const o = props.scripts
+  let creators = ''
+  if (c !== null && c !== undefined && c.state !== 'done')
+    creators = t(
+      c.count === 0
+        ? 'app.strategy.stepper.hint.creatorsNone'
+        : 'app.strategy.stepper.hint.creatorsNeeds',
+    )
+  let scripts = ''
+  if (o !== null && o !== undefined && c !== null && c !== undefined && o.step.state !== 'done') {
+    const parts: string[] = []
+    if (c.count === 0) parts.push(t('app.strategy.stepper.hint.scriptsNoCreators'))
+    else {
+      if (o.step.creators_without_script > 0)
+        parts.push(
+          t('app.strategy.stepper.hint.scriptsNoScript', { count: o.step.creators_without_script }),
+        )
+      const open = o.step.scripts - o.step.approved
+      if (open > 0) parts.push(t('app.strategy.stepper.hint.scriptsUnapproved', { count: open }))
+    }
+    scripts = parts.join(' ')
+  }
+  return { creators, scripts }
+})
+/** The hint under a live step 5 or 6: a zero-or-one list so the other steps (and a page with the flag off) gain no comment node. */
+function hintItems(key: StepKey): number[] {
+  if (key === 'creators') return hints.value.creators !== '' ? [1] : []
+  if (key === 'scripts') return hints.value.scripts !== '' ? [1] : []
+  return []
+}
 function lineFor(key: StepKey): string {
   return key === 'creators'
     ? creatorsLine.value
@@ -247,6 +284,14 @@ function routeFor(key: StepKey): { name: string; params: { ulid: string; waveUli
             >
               <v-icon icon="mdi-alert-outline" size="13" aria-hidden="true" />
               {{ warningText }}
+            </span>
+            <span
+              v-for="n in hintItems(step.key)"
+              :key="n"
+              class="strategy-step__hint"
+              :data-test="`strategy-step-${step.key}-hint`"
+            >
+              {{ step.key === 'creators' ? hints.creators : hints.scripts }}
             </span>
             <span class="sr-only">{{ t(`app.strategy.stepper.state.${stateOf(step.key)}`) }}</span>
           </span>
@@ -387,6 +432,14 @@ function routeFor(key: StepKey): { name: string; params: { ulid: string; waveUli
   font-size: 12px;
   line-height: normal;
   color: rgb(var(--v-theme-warning));
+}
+.strategy-step__hint {
+  display: block;
+  max-width: 200px;
+  font-size: 11px;
+  line-height: 14px;
+  white-space: normal;
+  color: rgb(var(--v-theme-on-surface-variant));
 }
 .strategy-step--live:hover {
   background: rgb(var(--v-theme-surface-bright));

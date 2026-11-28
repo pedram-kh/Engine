@@ -1670,7 +1670,8 @@
         },
         "handSet": {
           "plain": "Iestatīts manuāli · soļa stāvoklis: “{state}”",
-          "markets": "Iestatīts manuāli · soļa stāvoklis: “{state}” ({progress})"
+          "markets": "Iestatīts manuāli · soļa stāvoklis: “{state}” ({progress})",
+          "marker": "Iestatīts manuāli"
         }
       },
       "markets": {
@@ -1765,7 +1766,14 @@
           "in_progress": "Procesā",
           "done": "Gatavs"
         },
-        "personasCount": "{count} persona | {count} personas"
+        "personasCount": "{count} persona | {count} personas",
+        "hint": {
+          "creatorsNone": "Pievienojiet autoru, lai sāktu.",
+          "creatorsNeeds": "Nepieciešams autors, kurš apstiprināja un kuru klients apstiprināja; pārējie atteicās vai ir apstiprināti.",
+          "scriptsNoCreators": "Vispirms pievienojiet autorus 5. solī.",
+          "scriptsNoScript": "Autori bez scenārija: {count}.",
+          "scriptsUnapproved": "Vēl neapstiprināti scenāriji: {count}."
+        }
       },
       "audience": {
         "label": "Mērķauditorijas nosaukums",
@@ -2338,7 +2346,8 @@
       "scripts": {
         "stepper": {
           "none": "Vēl nav scenāriju",
-          "count": "Scenāriji: {count}"
+          "count": "Scenāriji: {count}",
+          "approved": "{approved} no {count} apstiprināti"
         },
         "rail": {
           "title": "Scenāriji · {market}",

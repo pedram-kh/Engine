@@ -1670,7 +1670,8 @@
         },
         "handSet": {
           "plain": "Défini à la main · l’étape indique « {state} »",
-          "markets": "Défini à la main · l’étape indique « {state} » ({progress})"
+          "markets": "Défini à la main · l’étape indique « {state} » ({progress})",
+          "marker": "Défini à la main"
         }
       },
       "markets": {
@@ -1765,7 +1766,14 @@
           "in_progress": "En cours",
           "done": "Terminé"
         },
-        "personasCount": "{count} persona | {count} personas"
+        "personasCount": "{count} persona | {count} personas",
+        "hint": {
+          "creatorsNone": "Ajoutez un créateur pour commencer.",
+          "creatorsNeeds": "Il faut un créateur ayant confirmé et approuvé par le client ; les autres ont décliné ou sont approuvés.",
+          "scriptsNoCreators": "Ajoutez d'abord des créateurs à l'étape 5.",
+          "scriptsNoScript": "Créateurs sans script : {count}.",
+          "scriptsUnapproved": "Scripts pas encore approuvés : {count}."
+        }
       },
       "audience": {
         "label": "Titre de l'audience",
@@ -2338,7 +2346,8 @@
       "scripts": {
         "stepper": {
           "none": "Aucun script pour l'instant",
-          "count": "Scripts : {count}"
+          "count": "Scripts : {count}",
+          "approved": "{approved} sur {count} approuvés"
         },
         "rail": {
           "title": "Scripts · {market}",

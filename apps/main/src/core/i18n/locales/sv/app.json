@@ -1670,7 +1670,8 @@
         },
         "handSet": {
           "plain": "Inställd för hand · steget står som ”{state}”",
-          "markets": "Inställd för hand · steget står som ”{state}” ({progress})"
+          "markets": "Inställd för hand · steget står som ”{state}” ({progress})",
+          "marker": "Inställd för hand"
         }
       },
       "markets": {
@@ -1765,7 +1766,14 @@
           "in_progress": "Pågår",
           "done": "Klar"
         },
-        "personasCount": "{count} persona | {count} personor"
+        "personasCount": "{count} persona | {count} personor",
+        "hint": {
+          "creatorsNone": "Lägg till en creator för att börja.",
+          "creatorsNeeds": "Behöver en creator som bekräftat och godkänts av kunden; övriga har avböjt eller godkänts.",
+          "scriptsNoCreators": "Lägg först till creators i steg 5.",
+          "scriptsNoScript": "Creators utan manus: {count}.",
+          "scriptsUnapproved": "Manus som ännu inte godkänts: {count}."
+        }
       },
       "audience": {
         "label": "Målgruppstitel",
@@ -2338,7 +2346,8 @@
       "scripts": {
         "stepper": {
           "none": "Inga manus ännu",
-          "count": "Manus: {count}"
+          "count": "Manus: {count}",
+          "approved": "{approved} av {count} godkända"
         },
         "rail": {
           "title": "Manus · {market}",

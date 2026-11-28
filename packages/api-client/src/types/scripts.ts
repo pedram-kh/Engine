@@ -116,8 +116,29 @@ export interface ScriptRail {
 }
 
 export interface ScriptsOverview {
-  step: { state: ScriptStepState; markets_total: number; markets_started: number }
-  markets: { id: string; state: ScriptStepState; scripts: number; archived_scripts: number }[]
+  step: {
+    state: ScriptStepState
+    markets_total: number
+    markets_started: number
+    markets_done: number
+    /** Live scripts in the wave, how many are Approved, how many are with the client, how many were edited since their approval. */
+    scripts: number
+    approved: number
+    in_client_review: number
+    approved_edited_since: number
+    /** Creators with no live script yet (the first thing that keeps Scripts from being done). */
+    creators_without_script: number
+  }
+  markets: {
+    id: string
+    state: ScriptStepState
+    scripts: number
+    archived_scripts: number
+    approved: number
+    in_client_review: number
+    creators_without_script: number
+    approved_edited_since: number
+  }[]
   /** Present only when the request carried `?market=`. */
   rail: ScriptRail | null
   limits: ScriptLimits

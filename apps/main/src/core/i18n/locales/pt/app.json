@@ -1670,7 +1670,8 @@
         },
         "handSet": {
           "plain": "Definido à mão · o passo indica «{state}»",
-          "markets": "Definido à mão · o passo indica «{state}» ({progress})"
+          "markets": "Definido à mão · o passo indica «{state}» ({progress})",
+          "marker": "Definido à mão"
         }
       },
       "markets": {
@@ -1765,7 +1766,14 @@
           "in_progress": "Em curso",
           "done": "Concluído"
         },
-        "personasCount": "{count} persona | {count} personas"
+        "personasCount": "{count} persona | {count} personas",
+        "hint": {
+          "creatorsNone": "Adicione um criador para começar.",
+          "creatorsNeeds": "Falta um criador que confirmou e foi aprovado pelo cliente; os restantes recusaram ou estão aprovados.",
+          "scriptsNoCreators": "Primeiro adicione criadores no passo 5.",
+          "scriptsNoScript": "Criadores sem guião: {count}.",
+          "scriptsUnapproved": "Guiões ainda não aprovados: {count}."
+        }
       },
       "audience": {
         "label": "Título do público",
@@ -2338,7 +2346,8 @@
       "scripts": {
         "stepper": {
           "none": "Ainda não há guiões",
-          "count": "Guiões: {count}"
+          "count": "Guiões: {count}",
+          "approved": "{approved} de {count} aprovados"
         },
         "rail": {
           "title": "Guiões · {market}",
