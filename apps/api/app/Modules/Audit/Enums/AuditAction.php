@@ -640,6 +640,9 @@ enum AuditAction: string
     /** PL-3.3: an agency user recorded the client's decision on a script version. Literal keys, never the name, note or comment. */
     case WaveScriptDecided = 'wave_script.decided';
 
+    /** PL-3.3: a new wave started from an earlier one (option A: strategy rows now, concept images by a queued job). Counts only. */
+    case WaveCopied = 'wave.copied';
+
     // Campaign attachments from the Files library, chunk B (AH-092). A
     // linkage action on the campaign, not a library action on the file — the
     // file's own audit trail (above) is unaffected by any of these. No

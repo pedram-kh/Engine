@@ -43,3 +43,12 @@ Each gate is broken on purpose, the test is seen to fail, and the break is rever
 ## S8 — board script progress
 
 - `WaveScriptProgress::remember` removed from `BoardResource` → 2 of 3 tests in `ScriptProgressBoardTest` fail (no `scripts_progress`, one-query count). Reverted.
+
+## S9 — copy from a previous wave (`WaveCopyTest`)
+
+| Break                                                                  | Result                                               |
+| ---------------------------------------------------------------------- | ---------------------------------------------------- |
+| `WaveCopyService`: concept keeps the source status instead of Awaiting | 1 failed (decisions never travel)                    |
+| `WaveCopyService`: target image key = source key                       | 2 failed (key sets must not intersect; independence) |
+| `WaveCopyService`: matrix cell keeps the OLD usp id                    | 5 failed (parents must be in the new wave)           |
+| `CopyWaveImages`: `source_missing` reported as `copy_failed`           | 1 failed (clean partial result names the cause)      |

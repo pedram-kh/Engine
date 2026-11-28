@@ -92,6 +92,7 @@ final class AuditPayloadKeys
             'PL-3.3 script review attributes (the two STATUS values of a move, `from_status` and `to_status`): enum words of an agency\'s planning data. Never a client name, note or comment and never script text.' => 'from_status,to_status',
             'PL-3.3 version attributes (the version number, counts of hooks, lines, images and languages frozen by a send): numbers of an agency\'s planning data. Never script text.' => 'version,languages,decisions,versions',
             'PL-3.3 decision attributes (whether the decision was on the latest version): a boolean flag. Never the client name, note or comment.' => 'on_latest',
+            'PL-3.3 copy attributes (the earlier wave\'s ulid and counts of rows and images a new wave started with): ulids and numbers of an agency\'s planning data. Never a name or text.' => 'source_wave,usps,personas,cells,concepts,images_planned',
             'PL-3.2a script attributes (the script and hook ulids, the script number 1 to 3, a count of hooks, of scripts archived, restored, carried over to a new creator or deleted with a removed slot): ids and counts of an agency\'s planning data. Never the angle, a hook text or a description: no script text in any audit row. A creator is an id here.' => 'hook,hooks,number,script,scripts,scripts_archived,scripts_carried,scripts_deleted,scripts_restored',
             'The erasure run\'s own bookkeeping: its ledger ulid, digest and per-table counts. No person.' => 'audit_rows_scrubbed,counts,digest,files_deleted,ledger_ulid',
         ];

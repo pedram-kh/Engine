@@ -26,6 +26,9 @@ it('G14: every writer of a script table is inside ScriptGuard::transaction (sour
         'ScriptThumbnailer.php', 'SweepPendingScriptImages.php',
         // PL-3.3: the one writer of `status` (moves it inside ScriptGuard::transaction; never touches revision).
         'ScriptStatusService.php', 'ScriptVersionService.php', 'ScriptDecisionService.php',
+        // PL-3.3 copy: writes the SCRIPT LANGUAGES of matched markets inside StrategyTrackerSync::transaction (the create transaction of a wave
+        // with no scripts yet); it never writes a script (the test of the copy proves none arrive).
+        'WaveCopyService.php',
         // The choke point itself: `touch()` moves the script revision, and is only ever called inside its own transaction.
         'ScriptGuard.php',
     ];

@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Modules\Strategy\Services;
 
+use App\Modules\Agencies\Models\Agency;
+use App\Modules\Brands\Models\Brand;
 use App\Modules\Identity\Models\User;
 use App\Modules\Strategy\Features\StrategyEnabled;
 use App\Modules\Waves\Contracts\WaveStrategyState;
@@ -48,5 +50,14 @@ final class StrategyWaveState implements WaveStrategyState
     public function around(Wave $wave, ?User $actor, Closure $change): mixed
     {
         return StrategyTrackerSync::transaction($wave, $actor, StrategyStepState::live(), $change);
+    }
+
+    public function copyFrom(Wave $new, Agency $agency, Brand $brand, Wave $source, bool $concepts, ?User $actor): void
+    {
+        if (! StrategyEnabled::active()) {
+            return;
+        }
+
+        app(WaveCopyService::class)->copy($new, $agency, $brand, $source, $concepts, $actor);
     }
 }

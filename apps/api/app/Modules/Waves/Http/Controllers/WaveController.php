@@ -11,6 +11,7 @@ use App\Modules\Campaigns\Enums\CampaignStatus;
 use App\Modules\Campaigns\Enums\CampaignType;
 use App\Modules\Campaigns\Models\Campaign;
 use App\Modules\Identity\Models\User;
+use App\Modules\Waves\Contracts\WaveStrategyState;
 use App\Modules\Waves\Features\WavesEnabled;
 use App\Modules\Waves\Http\Resources\WaveResource;
 use App\Modules\Waves\Models\Wave;
@@ -247,6 +248,12 @@ final class WaveController
             }],
             'markets.*.countries.*' => ['string', 'size:2', 'regex:/^[A-Z]{2}$/'],
             ...($creating ? [] : ['markets_version' => ['required_with:markets', 'string', 'max:64'], 'confirm_notes_deleted' => ['sometimes', 'integer', 'min:0', 'max:100000'], 'confirm_scripts_deleted' => ['sometimes', 'integer', 'min:0', 'max:100000']]),
+            // PL-3.3 — only read while strategy is on: the "Start from" block of the New wave dialog.
+            ...($creating && app(WaveStrategyState::class)->active() ? [
+                'copy_from' => ['sometimes', 'array:wave,concepts'],
+                'copy_from.wave' => ['required_with:copy_from', 'string', 'size:26'],
+                'copy_from.concepts' => ['sometimes', 'boolean'],
+            ] : []),
             'campaign_id' => ['sometimes', 'nullable', 'string', 'size:26', Rule::prohibitedIf(static fn (): bool => $request !== null && is_array($request->input('new_campaign')))],
         ];
     }

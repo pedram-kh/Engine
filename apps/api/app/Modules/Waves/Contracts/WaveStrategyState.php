@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Modules\Waves\Contracts;
 
+use App\Modules\Agencies\Models\Agency;
+use App\Modules\Brands\Models\Brand;
 use App\Modules\Identity\Models\User;
 use App\Modules\Waves\Models\Wave;
 use Closure;
@@ -49,4 +51,12 @@ interface WaveStrategyState
      * @return T
      */
     public function around(Wave $wave, ?User $actor, Closure $change): mixed;
+
+    /**
+     * PL-3.3 (ruling 2, option A): copy the strategy of an earlier wave of the SAME brand into this new wave, in the caller's
+     * transaction (a failure leaves no wave). USPs, personas with their angles, matrix cells, the script languages of markets matched
+     * by code and, when asked, concepts; never creators, scripts, versions, decisions, notes or completion marks. Concept images are
+     * copied afterwards by a queued job. A no-op while strategy is OFF.
+     */
+    public function copyFrom(Wave $new, Agency $agency, Brand $brand, Wave $source, bool $concepts, ?User $actor): void;
 }

@@ -119,6 +119,12 @@ final class WaveRuleViolation extends RuntimeException
         return new self('wave.market_conflict', 'The markets of this wave changed while you were saving. Reload and try again.');
     }
 
+    /** PL-3.3 — the wave to copy from is not a wave of this brand (a deleted, foreign or unknown one: one answer). */
+    public static function copySourceUnavailable(): self
+    {
+        return new self('wave.copy_source_unavailable', 'That wave cannot be copied from.');
+    }
+
     public static function campaignNotAvailable(): self
     {
         return new self('wave.campaign_not_available', 'That campaign cannot be linked to a wave of this brand.');

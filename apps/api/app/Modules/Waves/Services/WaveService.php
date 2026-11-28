@@ -381,6 +381,17 @@ final class WaveService
         // rolls back both. Callers run this inside DB::transaction.
         $this->provisioner->ensure($wave);
 
+        // PL-3.3 (ruling 2) — "copy from a previous wave": the database rows in this same transaction, so a failure leaves no wave.
+        // The key is read only while strategy is on (`copy_from` is not looked at otherwise).
+        if (is_array($data['copy_from'] ?? null) && $this->strategy->active()) {
+            $source = Wave::query()->where('brand_id', $brand->id)->where('ulid', (string) $data['copy_from']['wave'])->first();
+            if ($source === null) {
+                throw WaveRuleViolation::copySourceUnavailable();
+            }
+            $wave->forceFill(['created_from_wave_id' => $source->id])->save();
+            $this->strategy->copyFrom($wave, $agency, $brand, $source, (bool) ($data['copy_from']['concepts'] ?? false), $actor);
+        }
+
         return $wave;
     }
 
