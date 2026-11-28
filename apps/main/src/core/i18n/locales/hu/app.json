@@ -2589,6 +2589,74 @@
           "gripHint": "A blokk mozgatásához nyomd meg a fel vagy le nyilat",
           "moved": "{name} áthelyezve. Mostantól {now}.",
           "up": "Feljebb"
+        },
+        "review": {
+          "status": {
+            "draft": "Vázlat",
+            "internal_review": "Belső ellenőrzés",
+            "client_review": "Ügyfél általi ellenőrzés",
+            "changes_requested": "Módosítást kértek",
+            "approved": "Jóváhagyva"
+          },
+          "barLabel": "A forgatókönyv állapota",
+          "move": {
+            "draft": "Vissza vázlatba",
+            "internal_review": "Áthelyezés belső ellenőrzésre"
+          },
+          "hint": {
+            "waiting": "Az ügyfél válaszára várunk",
+            "changes": "Az ügyfél módosítást kért"
+          },
+          "send": "Küldés az ügyfélnek",
+          "sendNew": "Új verzió küldése",
+          "sendTitle": "Elküldi az ügyfélnek: {name}, {n}. forgatókönyv?",
+          "sendBody": "Ez a forgatókönyv {v}. verzióját pontosan a jelenlegi állapotában rögzíti. Szerkeszthet tovább: semmi sem záródik le, a korábbi verziók pedig változatlanok maradnak.",
+          "sendConfirm": "{v}. verzió küldése",
+          "approvedEdited": "Jóváhagyva v{v} · azóta szerkesztve",
+          "editedSince": "Szerkesztve v{v} óta",
+          "decide": {
+            "action": "Ügyfél döntésének rögzítése",
+            "title": "Az ügyfél döntése a(z) {v}. verzióról",
+            "replaces": "Egy későbbi döntés ezt váltja le aktuálisként. A korábbi döntések a saját verziójuknál továbbra is láthatók."
+          },
+          "versions": {
+            "open": "Elküldött verziók ({n})",
+            "title": "{label} verziói",
+            "versionTitle": "{v}. verzió (csak olvasható)",
+            "empty": "Az ügyfélnek még nem küldtek semmit.",
+            "sentBy": "Küldte: {name}, {when}",
+            "sentFor": "{name} számára küldve",
+            "someone": "valaki",
+            "noDecision": "Még nincs döntés",
+            "openOne": "Megnyitás",
+            "frozen": "A(z) {v}. verzió rögzített. Pontosan ez lett elküldve, és nem szerkeszthető.",
+            "back": "Vissza a verziókhoz",
+            "close": "Bezárás",
+            "commentRemoved": "A megjegyzés el lett távolítva"
+          },
+          "view": {
+            "noChanges": "A forgatókönyv megegyezik ezzel a verzióval.",
+            "changes": "Ezen verzió óta módosult blokkok: {n}",
+            "added": "Azóta hozzáadva: {n}",
+            "changedSince": "Azóta módosítva",
+            "removedSince": "Azóta eltávolítva"
+          },
+          "rail": {
+            "edited": "szerkesztve",
+            "notes": "Jegyzetek ehhez a forgatókönyvhöz: {n}"
+          },
+          "errors": {
+            "statusChanged": "Valaki más áthelyezte ezt a forgatókönyvet. Újratöltöttük; próbálja újra.",
+            "versionChanged": "Újabb verziót küldtek el. Töltse újra, és nézze meg a legfrissebbet.",
+            "moveRefused": "Ez az áthelyezés a jelenlegi állapotból nem engedélyezett.",
+            "imagesPending": "Néhány kép még feltöltés alatt áll. Várjon egy pillanatot, majd küldje újra.",
+            "unsaved": "Néhány módosítást még nem sikerült menteni. Először javítsa ezt, utána küldje el."
+          },
+          "keep": {
+            "archive": "Az ügyfélnek már elküldött verziók és az ügyfél döntései megmaradnak.",
+            "delete": "A törlés az ügyfélnek elküldött verziókat és az ügyfél döntéseit is törli.",
+            "carry": "A már elküldött verziók a forgatókönyvnél maradnak, és jelzik, kinek küldték őket."
+          }
         }
       }
     }

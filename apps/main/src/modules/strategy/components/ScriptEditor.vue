@@ -1,12 +1,12 @@
 <script setup lang="ts">
 /**
- * PL-3.2a, PL-3.2b — the editor of one script (frame 13:3108, the middle column): the title row, the workflow bar (the read-only
- * "Draft" pill until PL-3.3, and the language control), the brief, the hooks and the lines. The editor holds the script and takes
+ * PL-3.2a, PL-3.2b, PL-3.3 — the editor of one script (frame 13:3108, the middle column): the title row with the version, the
+ * workflow bar (status, send, the client's decision, versions), the language control, the brief, the hooks and the lines. The editor holds the script and takes
  * every answer into it: a block save merges only what it changed (a late answer never puts older text back), a structural answer
  * (add, delete, order) replaces the script. It loads the script it is given and is re-created (keyed) for another script, after the page flushed the old one.
  * Every block autosaves on its own; the chip in the title row is the worst state of all of them.
  */
-import type { ScriptHook, ScriptsOverview, WaveScript } from '@catalyst/api-client'
+import type { ScriptHook, ScriptStatus, ScriptsOverview, WaveScript } from '@catalyst/api-client'
 import { ApiError, SCRIPT_TEXT_LIMITS } from '@catalyst/api-client'
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
@@ -26,11 +26,16 @@ import {
   normalizeView,
   type LanguageView,
 } from '../scriptsLogic'
+import { approvedEdited, nextVersion } from '../scriptReviewLogic'
 import { isGone, strategyErrorMessage } from '../strategyErrors'
+import { useStrategyContext } from '../composables/useStrategyContext'
 import ScriptBrief from './ScriptBrief.vue'
+import ScriptDecisionDialog from './ScriptDecisionDialog.vue'
 import ScriptHookCard from './ScriptHookCard.vue'
 import ScriptLanguageToggle from './ScriptLanguageToggle.vue'
 import ScriptLinesSection from './ScriptLinesSection.vue'
+import ScriptStatusBar from './ScriptStatusBar.vue'
+import ScriptVersionsDialog from './ScriptVersionsDialog.vue'
 import StrategyConfirmDialog from './StrategyConfirmDialog.vue'
 
 type Route = { name: string; params: Record<string, string>; query: Record<string, string> }
@@ -48,8 +53,11 @@ const emit = defineEmits<{
   archived: [overview: ScriptsOverview]
   /** Somebody else removed it (404). */
   gone: []
+  /** The status or the versions changed (a move, a send, a decision): the rail reads again. */
+  reviewed: []
 }>()
 const { t, locale } = useI18n()
+const { canDecide } = useStrategyContext()
 
 const registry = provideSaveRegistry()
 const script = ref<WaveScript | null>(null)
@@ -107,6 +115,7 @@ function onBriefSaved(s: WaveScript): void {
     estimate: s.estimate,
     updated_at: s.updated_at,
     revision: s.revision,
+    review: s.review,
   }
 }
 function onHookSaved(s: WaveScript): void {
@@ -123,6 +132,7 @@ function onHookSaved(s: WaveScript): void {
     usage: s.usage,
     updated_at: s.updated_at,
     revision: s.revision,
+    review: s.review,
   }
 }
 function onLineSaved(s: WaveScript): void {
@@ -139,6 +149,7 @@ function onLineSaved(s: WaveScript): void {
     usage: s.usage,
     updated_at: s.updated_at,
     revision: s.revision,
+    review: s.review,
   }
 }
 function replaceScript(s: WaveScript): void {
@@ -254,6 +265,77 @@ async function removeHook(hookId: string): Promise<string | null> {
   return err
 }
 
+// Status, send, the client's decision and the versions (PL-3.3). Editing never changes the status and no field is ever locked.
+const reviewBusy = ref(false)
+const sendOpen = ref(false)
+const sendError = ref<string | null>(null)
+const decideOpen = ref(false)
+const versionsOpen = ref(false)
+const versionsKey = ref(0)
+
+async function reviewDone(fresh?: WaveScript): Promise<void> {
+  if (fresh !== undefined && script.value !== null) {
+    script.value = { ...script.value, status: fresh.status, review: fresh.review }
+  } else {
+    await refresh()
+  }
+  versionsKey.value++
+  emit('reviewed')
+}
+async function move(to: ScriptStatus): Promise<void> {
+  const cur = script.value
+  if (cur === null || reviewBusy.value) return
+  reviewBusy.value = true
+  actionError.value = null
+  try {
+    await reviewDone(
+      (await strategyApi.moveScriptStatus(props.scope, props.scriptId, to, cur.status)).data,
+    )
+  } catch (err) {
+    if (isGone(err)) emit('gone')
+    else {
+      actionError.value = strategyErrorMessage(err, t)
+      await refresh()
+      emit('reviewed')
+    }
+  } finally {
+    reviewBusy.value = false
+  }
+}
+function askSend(): void {
+  sendError.value = null
+  sendOpen.value = true
+}
+async function doSend(): Promise<void> {
+  if (reviewBusy.value) return
+  reviewBusy.value = true
+  sendError.value = null
+  try {
+    // The version is frozen from what the server has: whatever is still being typed is saved first.
+    if (!(await registry.flushAll())) {
+      sendError.value = t('app.strategy.scripts.review.errors.unsaved')
+      return
+    }
+    const res = await strategyApi.sendScript(props.scope, props.scriptId)
+    sendOpen.value = false
+    await reviewDone(res.meta.script)
+  } catch (err) {
+    if (isGone(err)) {
+      sendOpen.value = false
+      emit('gone')
+    } else sendError.value = strategyErrorMessage(err, t)
+  } finally {
+    reviewBusy.value = false
+  }
+}
+const versionBadge = computed(() => script.value?.review.latest_version ?? null)
+const approvedNote = computed(() =>
+  script.value !== null && approvedEdited(script.value.status, script.value.review)
+    ? (script.value.review.approved_version ?? null)
+    : null,
+)
+const nextV = computed(() => (script.value === null ? 1 : nextVersion(script.value.review)))
+
 // Archive the script (every agency role): it moves to the archived list with its hooks and texts, and can be restored there.
 const archiveOpen = ref(false)
 const archiving = ref(false)
@@ -338,6 +420,25 @@ defineExpose({ unsaved: registry.unsaved, flushAll: registry.flushAll, refresh }
             </h2>
             <p class="sed__edited" data-test="script-last-edited">
               {{ t('app.strategy.scripts.editor.lastEdited', { when: lastEdited }) }}
+              <template v-if="versionBadge !== null">
+                ·
+                <span data-test="script-version">v{{ versionBadge }}</span></template
+              >
+            </p>
+            <p
+              v-if="approvedNote !== null"
+              class="sed__since"
+              role="status"
+              data-test="script-approved-edited"
+            >
+              {{ t('app.strategy.scripts.review.approvedEdited', { v: approvedNote }) }}
+            </p>
+            <p
+              v-else-if="script.review.edited_since_version && versionBadge !== null"
+              class="sed__since"
+              data-test="script-edited-since"
+            >
+              {{ t('app.strategy.scripts.review.editedSince', { v: versionBadge }) }}
             </p>
           </div>
         </div>
@@ -377,11 +478,16 @@ defineExpose({ unsaved: registry.unsaved, flushAll: registry.flushAll, refresh }
         </div>
       </header>
 
-      <div class="sed__flow" data-test="script-workflow">
-        <span class="sed__pill" data-test="script-status-pill">{{
-          t('app.strategy.scripts.rail.draft')
-        }}</span>
-      </div>
+      <ScriptStatusBar
+        :status="script.status"
+        :review="script.review"
+        :can-decide="canDecide"
+        :busy="reviewBusy"
+        @move="move"
+        @send="askSend"
+        @decide="decideOpen = true"
+        @versions="versionsOpen = true"
+      />
 
       <v-alert
         v-if="actionError !== null"
@@ -488,6 +594,35 @@ defineExpose({ unsaved: registry.unsaved, flushAll: registry.flushAll, refresh }
       />
 
       <StrategyConfirmDialog
+        v-model="sendOpen"
+        :title="t('app.strategy.scripts.review.sendTitle', { name: creatorName, n: script.number })"
+        :body="t('app.strategy.scripts.review.sendBody', { v: nextV })"
+        :confirm-label="t('app.strategy.scripts.review.sendConfirm', { v: nextV })"
+        :busy="reviewBusy"
+        :error="sendError"
+        confirm-color="primary"
+        test-id="script-send-dialog"
+        @confirm="doSend"
+      />
+      <ScriptDecisionDialog
+        v-if="script.review.latest_version !== null"
+        v-model="decideOpen"
+        :scope="scope"
+        :script-id="scriptId"
+        :version="script.review.latest_version"
+        :label="t('app.strategy.scripts.editor.title', { name: creatorName, n: script.number })"
+        @saved="reviewDone()"
+      />
+      <ScriptVersionsDialog
+        v-model="versionsOpen"
+        :scope="scope"
+        :script-id="scriptId"
+        :live="script"
+        :label="t('app.strategy.scripts.editor.title', { name: creatorName, n: script.number })"
+        :reload-key="versionsKey"
+      />
+
+      <StrategyConfirmDialog
         v-model="archiveOpen"
         :title="
           t('app.strategy.scripts.editor.archiveTitle', { name: creatorName, n: script.number })
@@ -497,7 +632,8 @@ defineExpose({ unsaved: registry.unsaved, flushAll: registry.flushAll, refresh }
             hooks: script.hooks.length,
             lines: script.lines.length,
             images: allImages(script).length,
-          })
+          }) +
+          (script.review.versions > 0 ? ' ' + t('app.strategy.scripts.review.keep.archive') : '')
         "
         :confirm-label="t('app.strategy.scripts.editor.archiveConfirm')"
         :busy="archiving"
@@ -588,24 +724,12 @@ defineExpose({ unsaved: registry.unsaved, flushAll: registry.flushAll, refresh }
   color: rgb(var(--v-theme-error));
   font-weight: 600;
 }
-.sed__flow {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  padding: 10px;
-  border: 1px solid rgb(var(--v-theme-border-color));
-  border-radius: 10px;
-  background: rgb(var(--v-theme-surface));
-}
-.sed__pill {
-  padding: 5px 6px;
-  border-radius: 9999px;
-  background: rgb(var(--v-theme-surface-bright));
+.sed__since {
+  margin: 4px 0 0;
   font-size: 12px;
   font-weight: 600;
   line-height: normal;
-  color: rgb(var(--v-theme-on-surface-variant));
+  color: rgb(var(--v-theme-warning));
 }
 .sed__hooks {
   display: flex;

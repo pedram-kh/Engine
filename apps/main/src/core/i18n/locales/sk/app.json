@@ -2589,6 +2589,74 @@
           "gripHint": "Blok presuniete šípkou nahor alebo nadol",
           "moved": "{name} presunuté. Teraz je to {now}.",
           "up": "Posunúť nahor"
+        },
+        "review": {
+          "status": {
+            "draft": "Koncept",
+            "internal_review": "Interná kontrola",
+            "client_review": "Kontrola klientom",
+            "changes_requested": "Požadované zmeny",
+            "approved": "Schválené"
+          },
+          "barLabel": "Stav skriptu",
+          "move": {
+            "draft": "Späť na koncept",
+            "internal_review": "Presunúť na internú kontrolu"
+          },
+          "hint": {
+            "waiting": "Čaká sa na odpoveď klienta",
+            "changes": "Klient požiadal o zmeny"
+          },
+          "send": "Odoslať klientovi",
+          "sendNew": "Odoslať novú verziu",
+          "sendTitle": "Odoslať klientovi: {name}, skript {n}?",
+          "sendBody": "Tým sa verzia {v} skriptu zmrazí presne v súčasnom stave. Môžete ďalej upravovať: nič sa nezamyká a skoršie verzie zostanú, aké boli.",
+          "sendConfirm": "Odoslať verziu {v}",
+          "approvedEdited": "Schválené v{v} · odvtedy upravené",
+          "editedSince": "Upravené od v{v}",
+          "decide": {
+            "action": "Zaznamenať rozhodnutie klienta",
+            "title": "Rozhodnutie klienta o verzii {v}",
+            "replaces": "Neskoršie rozhodnutie nahradí toto ako aktuálne. Skoršie rozhodnutia zostanú uvedené pri svojej verzii."
+          },
+          "versions": {
+            "open": "Odoslané verzie ({n})",
+            "title": "Verzie: {label}",
+            "versionTitle": "Verzia {v} (len na čítanie)",
+            "empty": "Klientovi zatiaľ nebolo nič odoslané.",
+            "sentBy": "Odoslal(a) {name}, {when}",
+            "sentFor": "Odoslané pre {name}",
+            "someone": "niekto",
+            "noDecision": "Zatiaľ bez rozhodnutia",
+            "openOne": "Otvoriť",
+            "frozen": "Verzia {v} je zmrazená. Je to presne to, čo bolo odoslané, a nedá sa upravovať.",
+            "back": "Späť na verzie",
+            "close": "Zavrieť",
+            "commentRemoved": "Komentár odstránený"
+          },
+          "view": {
+            "noChanges": "Skript je rovnaký ako táto verzia.",
+            "changes": "Bloky zmenené od tejto verzie: {n}",
+            "added": "Pridané odvtedy: {n}",
+            "changedSince": "Zmenené odvtedy",
+            "removedSince": "Odstránené odvtedy"
+          },
+          "rail": {
+            "edited": "upravené",
+            "notes": "Poznámky k tomuto skriptu: {n}"
+          },
+          "errors": {
+            "statusChanged": "Niekto iný presunul tento skript. Bol znovu načítaný, skúste to znova.",
+            "versionChanged": "Bola odoslaná novšia verzia. Načítajte znova a pozrite si najnovšiu.",
+            "moveRefused": "Tento presun nie je z aktuálneho stavu povolený.",
+            "imagesPending": "Niektoré obrázky sa ešte nahrávajú. Chvíľu počkajte a odošlite znova.",
+            "unsaved": "Niektoré zmeny sa zatiaľ nepodarilo uložiť. Najprv to vyriešte, potom odošlite."
+          },
+          "keep": {
+            "archive": "Verzie už odoslané klientovi a rozhodnutia klienta zostávajú zachované.",
+            "delete": "Odstránením sa odstránia aj všetky verzie odoslané klientovi a rozhodnutia klienta.",
+            "carry": "Už odoslané verzie zostávajú pri skripte a uvádzajú, pre koho boli odoslané."
+          }
         }
       }
     }

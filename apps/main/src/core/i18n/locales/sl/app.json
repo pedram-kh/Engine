@@ -2589,6 +2589,74 @@
           "gripHint": "Z puščico navzgor ali navzdol premaknite ta blok",
           "moved": "{name} premaknjen. Zdaj je {now}.",
           "up": "Premakni navzgor"
+        },
+        "review": {
+          "status": {
+            "draft": "Osnutek",
+            "internal_review": "Notranji pregled",
+            "client_review": "Pregled stranke",
+            "changes_requested": "Zahtevane spremembe",
+            "approved": "Odobreno"
+          },
+          "barLabel": "Stanje scenarija",
+          "move": {
+            "draft": "Nazaj na osnutek",
+            "internal_review": "Premakni v notranji pregled"
+          },
+          "hint": {
+            "waiting": "Čakamo na odgovor stranke",
+            "changes": "Stranka je zahtevala spremembe"
+          },
+          "send": "Pošlji stranki",
+          "sendNew": "Pošlji novo različico",
+          "sendTitle": "Poslati stranki: {name}, scenarij {n}?",
+          "sendBody": "S tem se različica {v} scenarija zamrzne natanko takšna, kot je zdaj. Urejate lahko naprej: nič se ne zaklene, prejšnje različice pa ostanejo, kot so bile.",
+          "sendConfirm": "Pošlji različico {v}",
+          "approvedEdited": "Odobreno v{v} · od takrat urejeno",
+          "editedSince": "Urejeno po v{v}",
+          "decide": {
+            "action": "Zabeleži odločitev stranke",
+            "title": "Odločitev stranke o različici {v}",
+            "replaces": "Poznejša odločitev to nadomesti kot trenutno. Prejšnje odločitve ostanejo navedene pri svoji različici."
+          },
+          "versions": {
+            "open": "Poslane različice ({n})",
+            "title": "Različice: {label}",
+            "versionTitle": "Različica {v} (samo za branje)",
+            "empty": "Stranki še ni bilo nič poslano.",
+            "sentBy": "Poslal(a) {name}, {when}",
+            "sentFor": "Poslano za {name}",
+            "someone": "nekdo",
+            "noDecision": "Odločitve še ni",
+            "openOne": "Odpri",
+            "frozen": "Različica {v} je zamrznjena. To je natanko tisto, kar je bilo poslano, in je ni mogoče urejati.",
+            "back": "Nazaj na različice",
+            "close": "Zapri",
+            "commentRemoved": "Komentar odstranjen"
+          },
+          "view": {
+            "noChanges": "Scenarij je enak tej različici.",
+            "changes": "Bloki, spremenjeni od te različice: {n}",
+            "added": "Dodano od takrat: {n}",
+            "changedSince": "Spremenjeno od takrat",
+            "removedSince": "Odstranjeno od takrat"
+          },
+          "rail": {
+            "edited": "urejeno",
+            "notes": "Opombe k temu scenariju: {n}"
+          },
+          "errors": {
+            "statusChanged": "Nekdo drug je premaknil ta scenarij. Ponovno je naložen; poskusite znova.",
+            "versionChanged": "Poslana je bila novejša različica. Ponovno naložite in poglejte najnovejšo.",
+            "moveRefused": "Ta premik iz trenutnega stanja ni dovoljen.",
+            "imagesPending": "Nekatere slike se še nalagajo. Počakajte trenutek in pošljite znova.",
+            "unsaved": "Nekaterih sprememb še ni bilo mogoče shraniti. Najprej to odpravite, nato pošljite."
+          },
+          "keep": {
+            "archive": "Različice, ki so že bile poslane stranki, in odločitve stranke se ohranijo.",
+            "delete": "Z brisanjem se izbrišejo tudi vse različice, poslane stranki, in odločitve stranke.",
+            "carry": "Že poslane različice ostanejo pri scenariju in kažejo, za koga so bile poslane."
+          }
         }
       }
     }

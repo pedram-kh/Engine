@@ -2589,6 +2589,74 @@
           "gripHint": "Apasă săgeata sus sau jos pentru a muta acest bloc",
           "moved": "{name} a fost mutat. Acum este {now}.",
           "up": "Mută în sus"
+        },
+        "review": {
+          "status": {
+            "draft": "Ciornă",
+            "internal_review": "Revizuire internă",
+            "client_review": "Revizuire client",
+            "changes_requested": "Modificări solicitate",
+            "approved": "Aprobat"
+          },
+          "barLabel": "Starea scriptului",
+          "move": {
+            "draft": "Înapoi la ciornă",
+            "internal_review": "Mută la revizuire internă"
+          },
+          "hint": {
+            "waiting": "Se așteaptă răspunsul clientului",
+            "changes": "Clientul a cerut modificări"
+          },
+          "send": "Trimite clientului",
+          "sendNew": "Trimite o versiune nouă",
+          "sendTitle": "Trimiți clientului {name}, scriptul {n}?",
+          "sendBody": "Aceasta îngheață versiunea {v} a scriptului exact așa cum este acum. Poți continua să editezi: nimic nu se blochează, iar versiunile anterioare rămân neschimbate.",
+          "sendConfirm": "Trimite versiunea {v}",
+          "approvedEdited": "Aprobat v{v} · editat de atunci",
+          "editedSince": "Editat după v{v}",
+          "decide": {
+            "action": "Înregistrează decizia clientului",
+            "title": "Decizia clientului privind versiunea {v}",
+            "replaces": "O decizie ulterioară o înlocuiește pe aceasta ca decizie curentă. Deciziile anterioare rămân listate la versiunea lor."
+          },
+          "versions": {
+            "open": "Versiuni trimise ({n})",
+            "title": "Versiunile pentru {label}",
+            "versionTitle": "Versiunea {v} (doar citire)",
+            "empty": "Încă nu s-a trimis nimic clientului.",
+            "sentBy": "Trimis de {name} la {when}",
+            "sentFor": "Trimis pentru {name}",
+            "someone": "cineva",
+            "noDecision": "Încă nicio decizie",
+            "openOne": "Deschide",
+            "frozen": "Versiunea {v} este înghețată. Este exact ceea ce a fost trimis și nu poate fi editată.",
+            "back": "Înapoi la versiuni",
+            "close": "Închide",
+            "commentRemoved": "Comentariu eliminat"
+          },
+          "view": {
+            "noChanges": "Scriptul este identic cu această versiune.",
+            "changes": "Blocuri modificate de la această versiune: {n}",
+            "added": "Adăugate de atunci: {n}",
+            "changedSince": "Modificat de atunci",
+            "removedSince": "Eliminat de atunci"
+          },
+          "rail": {
+            "edited": "editat",
+            "notes": "Note despre acest script: {n}"
+          },
+          "errors": {
+            "statusChanged": "Altcineva a mutat acest script. A fost reîncărcat; încearcă din nou.",
+            "versionChanged": "A fost trimisă o versiune mai nouă. Reîncarcă și vezi-o pe cea mai nouă.",
+            "moveRefused": "Această mutare nu este permisă din starea curentă.",
+            "imagesPending": "Unele imagini se încarcă încă. Așteaptă puțin și trimite din nou.",
+            "unsaved": "Unele modificări nu au putut fi salvate încă. Rezolvă mai întâi asta, apoi trimite."
+          },
+          "keep": {
+            "archive": "Versiunile deja trimise clientului și deciziile clientului sunt păstrate.",
+            "delete": "Ștergerea șterge și toate versiunile trimise clientului și deciziile clientului.",
+            "carry": "Versiunile deja trimise rămân la script și arată pentru cine au fost trimise."
+          }
         }
       }
     }

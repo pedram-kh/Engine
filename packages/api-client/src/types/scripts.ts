@@ -65,9 +65,30 @@ export interface ScriptPersonaRef {
   color_key: string
 }
 
+export type ScriptStatus =
+  | 'draft'
+  | 'internal_review'
+  | 'client_review'
+  | 'changes_requested'
+  | 'approved'
+
+/** PL-3.3 — what the screen needs to say about a script's versions. */
+export interface ScriptReview {
+  latest_version: number | null
+  /** The live script differs from the newest sent version. */
+  edited_since_version: boolean
+  versions: number
+  /** The version that carries the newest approval; only while the status is `approved`. */
+  approved_version: number | null
+}
+
 export interface ScriptRailScript {
   id: string
   number: number
+  status: ScriptStatus
+  review: ScriptReview
+  /** Internal notes written on this script. */
+  notes: number
   hooks: number
   duration_seconds: number
   revision: number
@@ -189,6 +210,8 @@ export interface ScriptLine {
 export interface WaveScript {
   id: string
   number: number
+  status: ScriptStatus
+  review: ScriptReview
   /** Moves on every change of the script or any block of it. */
   revision: number
   archived: boolean
@@ -269,4 +292,63 @@ export type ScriptsOnRemove = 'archive' | 'delete'
 export interface ScriptConflictMeta {
   block: 'brief' | 'hook' | 'line'
   current: ScriptBrief | ScriptHook | ScriptLine
+}
+
+export type ScriptDecisionStatus = 'approved' | 'changes_requested'
+
+export interface ScriptVersionDecision {
+  status: ScriptDecisionStatus
+  client_name: string
+  recorded_at: string
+}
+
+export interface ScriptVersionSummary {
+  /** The version's ulid. */
+  id: string
+  number: number
+  sent_at: string
+  sent_by: { name: string | null }
+  creator: ScriptCreatorRef | null
+  /** False when the script has another creator now ("sent for Lucia"). */
+  for_current_creator: boolean
+  script_revision: number
+  /** The newest decision on this version, if any. */
+  decision: ScriptVersionDecision | null
+  decisions_count: number
+}
+
+export interface ScriptRecordedDecision {
+  id: string
+  status: ScriptDecisionStatus
+  client_name: string
+  note: string | null
+  comment: string | null
+  /** A "changes requested" whose comment was scrubbed. */
+  comment_removed: boolean
+  source: string
+  recorded_by: { name: string | null }
+  recorded_at: string
+}
+
+/** The frozen content in the same shape the live script is read in. */
+export interface ScriptVersionSnapshot {
+  number: number
+  languages: string[]
+  brief: Omit<ScriptBrief, 'revision'>
+  /** `id` is the live hook's id at the time it was sent: a frozen hook can be matched to the live one. */
+  hooks: Omit<ScriptHook, 'revision'>[]
+  lines: (Omit<ScriptLine, 'revision' | 'broll'> & { broll: Omit<ScriptBroll, 'id'>[] })[]
+}
+
+export interface ScriptVersion extends ScriptVersionSummary {
+  snapshot: ScriptVersionSnapshot
+  decisions: ScriptRecordedDecision[]
+}
+
+export interface ScriptDecisionPayload {
+  status: ScriptDecisionStatus
+  client_name: string
+  note?: string | null
+  comment?: string | null
+  expected_latest_number: number
 }

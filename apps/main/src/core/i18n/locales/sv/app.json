@@ -2589,6 +2589,74 @@
           "gripHint": "Tryck pil upp eller ned för att flytta blocket",
           "moved": "{name} flyttades. Den är nu {now}.",
           "up": "Flytta upp"
+        },
+        "review": {
+          "status": {
+            "draft": "Utkast",
+            "internal_review": "Intern granskning",
+            "client_review": "Kundgranskning",
+            "changes_requested": "Ändringar begärda",
+            "approved": "Godkänd"
+          },
+          "barLabel": "Manusets status",
+          "move": {
+            "draft": "Tillbaka till utkast",
+            "internal_review": "Flytta till intern granskning"
+          },
+          "hint": {
+            "waiting": "Väntar på kundens svar",
+            "changes": "Kunden har bett om ändringar"
+          },
+          "send": "Skicka till kunden",
+          "sendNew": "Skicka ny version",
+          "sendTitle": "Skicka {name}, manus {n}, till kunden?",
+          "sendBody": "Detta fryser version {v} av manuset precis som det är nu. Du kan fortsätta redigera: inget låses och tidigare versioner förblir som de var.",
+          "sendConfirm": "Skicka version {v}",
+          "approvedEdited": "Godkänd v{v} · redigerad sedan dess",
+          "editedSince": "Redigerad sedan v{v}",
+          "decide": {
+            "action": "Registrera kundens beslut",
+            "title": "Kundens beslut om version {v}",
+            "replaces": "Ett senare beslut ersätter detta som det gällande. Tidigare beslut finns kvar i listan på sin version."
+          },
+          "versions": {
+            "open": "Skickade versioner ({n})",
+            "title": "Versioner av {label}",
+            "versionTitle": "Version {v} (skrivskyddad)",
+            "empty": "Inget har skickats till kunden ännu.",
+            "sentBy": "Skickad av {name} den {when}",
+            "sentFor": "Skickad för {name}",
+            "someone": "någon",
+            "noDecision": "Inget beslut ännu",
+            "openOne": "Öppna",
+            "frozen": "Version {v} är fryst. Det är precis det som skickades, och den kan inte redigeras.",
+            "back": "Tillbaka till versionerna",
+            "close": "Stäng",
+            "commentRemoved": "Kommentaren är borttagen"
+          },
+          "view": {
+            "noChanges": "Manuset är detsamma som denna version.",
+            "changes": "Block som ändrats sedan denna version: {n}",
+            "added": "Tillagda sedan dess: {n}",
+            "changedSince": "Ändrad sedan dess",
+            "removedSince": "Borttagen sedan dess"
+          },
+          "rail": {
+            "edited": "redigerad",
+            "notes": "Anteckningar om detta manus: {n}"
+          },
+          "errors": {
+            "statusChanged": "Någon annan har flyttat det här manuset. Det har laddats om; försök igen.",
+            "versionChanged": "En nyare version har skickats. Ladda om och titta på den senaste.",
+            "moveRefused": "Det flyttet är inte tillåtet från den nuvarande statusen.",
+            "imagesPending": "Några bilder laddas fortfarande upp. Vänta en stund och skicka igen.",
+            "unsaved": "Vissa ändringar kunde inte sparas än. Åtgärda det först och skicka sedan."
+          },
+          "keep": {
+            "archive": "Versioner som redan skickats till kunden och kundens beslut sparas.",
+            "delete": "Borttagning raderar även alla versioner som skickats till kunden och kundens beslut.",
+            "carry": "Redan skickade versioner stannar kvar vid manuset och visar vem de skickades för."
+          }
         }
       }
     }

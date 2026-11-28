@@ -504,6 +504,13 @@ const title = computed(() =>
               data-test="creator-picker-scripts-archive"
             />
           </v-radio-group>
+          <p v-if="askScripts" class="text-caption mt-2 mb-0" data-test="creator-picker-versions">
+            {{
+              scriptsChoice === 'carry_over'
+                ? t('app.strategy.scripts.review.keep.carry')
+                : t('app.strategy.scripts.review.keep.archive')
+            }}
+          </p>
           <v-select
             v-if="!single"
             v-model="personaId"

@@ -360,6 +360,7 @@ watch(notesSheet, async (open, was) => {
             :creators-to="creatorsTo"
             @archived="afterRemoved"
             @gone="afterRemoved"
+            @reviewed="reload"
           />
           <CEmptyState
             v-else

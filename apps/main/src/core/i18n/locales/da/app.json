@@ -2589,6 +2589,74 @@
           "gripHint": "Tryk pil op eller ned for at flytte blokken",
           "moved": "{name} er flyttet. Det er nu {now}.",
           "up": "Flyt op"
+        },
+        "review": {
+          "status": {
+            "draft": "Kladde",
+            "internal_review": "Intern gennemgang",
+            "client_review": "Kundegennemgang",
+            "changes_requested": "Ændringer ønsket",
+            "approved": "Godkendt"
+          },
+          "barLabel": "Scriptets status",
+          "move": {
+            "draft": "Tilbage til kladde",
+            "internal_review": "Flyt til intern gennemgang"
+          },
+          "hint": {
+            "waiting": "Venter på kundens svar",
+            "changes": "Kunden har bedt om ændringer"
+          },
+          "send": "Send til kunden",
+          "sendNew": "Send ny version",
+          "sendTitle": "Send {name}, script {n}, til kunden?",
+          "sendBody": "Det fryser version {v} af scriptet præcis som det er nu. Du kan blive ved med at redigere: intet bliver låst, og tidligere versioner forbliver uændrede.",
+          "sendConfirm": "Send version {v} til kunden",
+          "approvedEdited": "Godkendt v{v} · redigeret siden",
+          "editedSince": "Redigeret siden v{v}",
+          "decide": {
+            "action": "Registrér kundens beslutning",
+            "title": "Kundens beslutning om version {v}",
+            "replaces": "En senere beslutning erstatter denne som den gældende. Tidligere beslutninger står stadig på deres version."
+          },
+          "versions": {
+            "open": "Sendte versioner ({n})",
+            "title": "Versioner af {label}",
+            "versionTitle": "Version {v} (skrivebeskyttet)",
+            "empty": "Der er endnu ikke sendt noget til kunden.",
+            "sentBy": "Sendt af {name} den {when}",
+            "sentFor": "Sendt for {name}",
+            "someone": "en anden",
+            "noDecision": "Ingen beslutning endnu",
+            "openOne": "Åbn",
+            "frozen": "Version {v} er frosset. Det er præcis det, der blev sendt, og det kan ikke redigeres.",
+            "back": "Tilbage til versioner",
+            "close": "Luk",
+            "commentRemoved": "Kommentar fjernet"
+          },
+          "view": {
+            "noChanges": "Scriptet er det samme som denne version.",
+            "changes": "Blokke ændret siden denne version: {n}",
+            "added": "Tilføjet siden: {n}",
+            "changedSince": "Ændret siden",
+            "removedSince": "Fjernet siden"
+          },
+          "rail": {
+            "edited": "redigeret",
+            "notes": "Noter til dette script: {n}"
+          },
+          "errors": {
+            "statusChanged": "En anden har flyttet dette script. Det er genindlæst; prøv igen.",
+            "versionChanged": "Der er sendt en nyere version. Genindlæs og se den nyeste.",
+            "moveRefused": "Det skift er ikke tilladt fra den nuværende status.",
+            "imagesPending": "Nogle billeder er stadig ved at blive uploadet. Vent lidt og send igen.",
+            "unsaved": "Nogle ændringer kunne ikke gemmes endnu. Ret det først, og send derefter."
+          },
+          "keep": {
+            "archive": "Versioner, der allerede er sendt til kunden, og kundens beslutninger bevares.",
+            "delete": "Sletning sletter også alle versioner, der er sendt til kunden, og kundens beslutninger.",
+            "carry": "Allerede sendte versioner bliver ved scriptet og viser, hvem de blev sendt for."
+          }
         }
       }
     }

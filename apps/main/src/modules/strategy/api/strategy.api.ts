@@ -23,6 +23,10 @@ import type {
   StrategyCompletionResponse,
   ArchivedScript,
   ScriptBriefPayload,
+  ScriptDecisionPayload,
+  ScriptStatus,
+  ScriptVersion,
+  ScriptVersionSummary,
   ScriptHookPayload,
   ScriptImage,
   ScriptImageInit,
@@ -412,6 +416,48 @@ export const strategyApi = {
 
   script(s: WaveScope, scriptId: string): Promise<{ data: WaveScript }> {
     return http.get<{ data: WaveScript }>(`${base(s)}/scripts/${scriptId}`)
+  },
+
+  // PL-3.3 — status, versions and the client's decision.
+  /** A manual move (draft and internal review). `expectedFrom` guards against somebody else's move (409). */
+  moveScriptStatus(
+    s: WaveScope,
+    scriptId: string,
+    to: ScriptStatus,
+    expectedFrom: ScriptStatus,
+  ): Promise<{ data: WaveScript }> {
+    return http.post<{ data: WaveScript }>(`${base(s)}/scripts/${scriptId}/status`, {
+      to,
+      expected_from: expectedFrom,
+    })
+  },
+
+  scriptVersions(s: WaveScope, scriptId: string): Promise<{ data: ScriptVersionSummary[] }> {
+    return http.get<{ data: ScriptVersionSummary[] }>(`${base(s)}/scripts/${scriptId}/versions`)
+  },
+
+  /** Send: freezes the next version and moves the script to client review. */
+  sendScript(
+    s: WaveScope,
+    scriptId: string,
+  ): Promise<{ data: ScriptVersion; meta: { script: WaveScript } }> {
+    return http.post<{ data: ScriptVersion; meta: { script: WaveScript } }>(
+      `${base(s)}/scripts/${scriptId}/versions`,
+    )
+  },
+
+  scriptVersion(s: WaveScope, scriptId: string, number: number): Promise<{ data: ScriptVersion }> {
+    return http.get<{ data: ScriptVersion }>(`${base(s)}/scripts/${scriptId}/versions/${number}`)
+  },
+
+  /** Admin and manager only. */
+  decideScript(
+    s: WaveScope,
+    scriptId: string,
+    number: number,
+    payload: ScriptDecisionPayload,
+  ): Promise<unknown> {
+    return http.post<unknown>(`${base(s)}/scripts/${scriptId}/versions/${number}/decision`, payload)
   },
 
   createScript(s: WaveScope, slot: string): Promise<{ data: WaveScript }> {

@@ -2589,6 +2589,74 @@
           "gripHint": "Press the up or down arrow to move this block",
           "moved": "{name} moved. It is now {now}.",
           "up": "Move up"
+        },
+        "review": {
+          "status": {
+            "draft": "Draft",
+            "internal_review": "Internal review",
+            "client_review": "Client review",
+            "changes_requested": "Changes requested",
+            "approved": "Approved"
+          },
+          "barLabel": "Script status",
+          "move": {
+            "draft": "Back to draft",
+            "internal_review": "Move to internal review"
+          },
+          "hint": {
+            "waiting": "Waiting for the client's answer",
+            "changes": "The client asked for changes"
+          },
+          "send": "Send to client",
+          "sendNew": "Send new version",
+          "sendTitle": "Send {name}, script {n}, to the client?",
+          "sendBody": "This freezes version {v} of the script exactly as it is now. You can keep editing: nothing gets locked, and earlier versions stay as they were.",
+          "sendConfirm": "Send version {v}",
+          "approvedEdited": "Approved v{v} · edited since",
+          "editedSince": "Edited since v{v}",
+          "decide": {
+            "action": "Record client decision",
+            "title": "Client decision on version {v}",
+            "replaces": "A later decision replaces this one as the current one. Earlier decisions stay listed on their version."
+          },
+          "versions": {
+            "open": "Sent versions ({n})",
+            "title": "Versions of {label}",
+            "versionTitle": "Version {v} (read-only)",
+            "empty": "Nothing has been sent to the client yet.",
+            "sentBy": "Sent by {name} on {when}",
+            "sentFor": "Sent for {name}",
+            "someone": "someone",
+            "noDecision": "No decision yet",
+            "openOne": "Open",
+            "frozen": "Version {v} is frozen. This is exactly what was sent, and it cannot be edited.",
+            "back": "Back to versions",
+            "close": "Close",
+            "commentRemoved": "Comment removed"
+          },
+          "view": {
+            "noChanges": "The script is the same as this version.",
+            "changes": "Blocks changed since this version: {n}",
+            "added": "Added since: {n}",
+            "changedSince": "Changed since",
+            "removedSince": "Removed since"
+          },
+          "rail": {
+            "edited": "edited",
+            "notes": "Notes on this script: {n}"
+          },
+          "errors": {
+            "statusChanged": "Someone else moved this script. It has been reloaded; try again.",
+            "versionChanged": "A newer version was sent. Reload and look at the newest one.",
+            "moveRefused": "That move is not allowed from the current status.",
+            "imagesPending": "Some images are still uploading. Wait a moment and send again.",
+            "unsaved": "Some changes could not be saved yet. Fix that first, then send."
+          },
+          "keep": {
+            "archive": "Versions already sent to the client and the client's decisions are kept.",
+            "delete": "Deleting also deletes any versions sent to the client and the client's decisions.",
+            "carry": "Versions already sent stay with the script and say who they were sent for."
+          }
         }
       }
     }

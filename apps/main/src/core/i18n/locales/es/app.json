@@ -2589,6 +2589,74 @@
           "gripHint": "Pulsa la flecha arriba o abajo para mover este bloque",
           "moved": "{name} movido. Ahora es {now}.",
           "up": "Subir"
+        },
+        "review": {
+          "status": {
+            "draft": "Borrador",
+            "internal_review": "Revisión interna",
+            "client_review": "Revisión del cliente",
+            "changes_requested": "Cambios solicitados",
+            "approved": "Aprobado"
+          },
+          "barLabel": "Estado del guion",
+          "move": {
+            "draft": "Volver a borrador",
+            "internal_review": "Pasar a revisión interna"
+          },
+          "hint": {
+            "waiting": "Esperando la respuesta del cliente",
+            "changes": "El cliente pidió cambios"
+          },
+          "send": "Enviar al cliente",
+          "sendNew": "Enviar nueva versión",
+          "sendTitle": "¿Enviar al cliente {name}, guion {n}?",
+          "sendBody": "Esto congela la versión {v} del guion tal como está ahora. Puedes seguir editando: no se bloquea nada y las versiones anteriores quedan como estaban.",
+          "sendConfirm": "Enviar versión {v}",
+          "approvedEdited": "Aprobado v{v} · editado desde entonces",
+          "editedSince": "Editado desde v{v}",
+          "decide": {
+            "action": "Registrar decisión del cliente",
+            "title": "Decisión del cliente sobre la versión {v}",
+            "replaces": "Una decisión posterior sustituye a esta como la actual. Las decisiones anteriores siguen listadas en su versión."
+          },
+          "versions": {
+            "open": "Versiones enviadas ({n})",
+            "title": "Versiones de {label}",
+            "versionTitle": "Versión {v} (solo lectura)",
+            "empty": "Todavía no se ha enviado nada al cliente.",
+            "sentBy": "Enviado por {name} el {when}",
+            "sentFor": "Enviado para {name}",
+            "someone": "alguien",
+            "noDecision": "Aún sin decisión",
+            "openOne": "Abrir",
+            "frozen": "La versión {v} está congelada. Es exactamente lo que se envió y no se puede editar.",
+            "back": "Volver a las versiones",
+            "close": "Cerrar",
+            "commentRemoved": "Comentario eliminado"
+          },
+          "view": {
+            "noChanges": "El guion es igual que esta versión.",
+            "changes": "Bloques cambiados desde esta versión: {n}",
+            "added": "Añadidos desde entonces: {n}",
+            "changedSince": "Cambiado desde entonces",
+            "removedSince": "Eliminado desde entonces"
+          },
+          "rail": {
+            "edited": "editado",
+            "notes": "Notas de este guion: {n}"
+          },
+          "errors": {
+            "statusChanged": "Otra persona movió este guion. Se ha recargado; inténtalo de nuevo.",
+            "versionChanged": "Se envió una versión más reciente. Recarga y mira la más nueva.",
+            "moveRefused": "Ese cambio no está permitido desde el estado actual.",
+            "imagesPending": "Algunas imágenes aún se están subiendo. Espera un momento y vuelve a enviar.",
+            "unsaved": "Algunos cambios aún no se han podido guardar. Resuélvelo primero y luego envía."
+          },
+          "keep": {
+            "archive": "Las versiones ya enviadas al cliente y las decisiones del cliente se conservan.",
+            "delete": "Al eliminar también se eliminan las versiones enviadas al cliente y las decisiones del cliente.",
+            "carry": "Las versiones ya enviadas se quedan con el guion e indican para quién se enviaron."
+          }
         }
       }
     }

@@ -2589,6 +2589,74 @@
           "gripHint": "Siirrä lohkoa ylä- tai alanuolella",
           "moved": "{name} siirrettiin. Se on nyt {now}.",
           "up": "Siirrä ylös"
+        },
+        "review": {
+          "status": {
+            "draft": "Luonnos",
+            "internal_review": "Sisäinen tarkistus",
+            "client_review": "Asiakkaan tarkistus",
+            "changes_requested": "Muutoksia pyydetty",
+            "approved": "Hyväksytty"
+          },
+          "barLabel": "Käsikirjoituksen tila",
+          "move": {
+            "draft": "Takaisin luonnokseen",
+            "internal_review": "Siirrä sisäiseen tarkistukseen"
+          },
+          "hint": {
+            "waiting": "Odotetaan asiakkaan vastausta",
+            "changes": "Asiakas pyysi muutoksia"
+          },
+          "send": "Lähetä asiakkaalle",
+          "sendNew": "Lähetä uusi versio",
+          "sendTitle": "Lähetetäänkö {name}, käsikirjoitus {n}, asiakkaalle?",
+          "sendBody": "Tämä jäädyttää käsikirjoituksen version {v} täsmälleen nykyiseen tilaansa. Voit jatkaa muokkaamista: mitään ei lukita, ja aiemmat versiot säilyvät ennallaan.",
+          "sendConfirm": "Lähetä versio {v}",
+          "approvedEdited": "Hyväksytty v{v} · muokattu sen jälkeen",
+          "editedSince": "Muokattu v{v} jälkeen",
+          "decide": {
+            "action": "Kirjaa asiakkaan päätös",
+            "title": "Asiakkaan päätös versiosta {v}",
+            "replaces": "Myöhempi päätös korvaa tämän voimassa olevana. Aiemmat päätökset pysyvät versionsa kohdalla luettelossa."
+          },
+          "versions": {
+            "open": "Lähetetyt versiot ({n})",
+            "title": "Versiot: {label}",
+            "versionTitle": "Versio {v} (vain luku)",
+            "empty": "Asiakkaalle ei ole vielä lähetetty mitään.",
+            "sentBy": "Lähettänyt {name}, {when}",
+            "sentFor": "Lähetetty: {name}",
+            "someone": "joku",
+            "noDecision": "Ei vielä päätöstä",
+            "openOne": "Avaa",
+            "frozen": "Versio {v} on jäädytetty. Se on täsmälleen se, mikä lähetettiin, eikä sitä voi muokata.",
+            "back": "Takaisin versioihin",
+            "close": "Sulje",
+            "commentRemoved": "Kommentti poistettu"
+          },
+          "view": {
+            "noChanges": "Käsikirjoitus on sama kuin tämä versio.",
+            "changes": "Tämän version jälkeen muuttuneita lohkoja: {n}",
+            "added": "Lisätty sen jälkeen: {n}",
+            "changedSince": "Muuttunut sen jälkeen",
+            "removedSince": "Poistettu sen jälkeen"
+          },
+          "rail": {
+            "edited": "muokattu",
+            "notes": "Muistiinpanoja tästä käsikirjoituksesta: {n}"
+          },
+          "errors": {
+            "statusChanged": "Joku toinen siirsi tämän käsikirjoituksen. Se on ladattu uudelleen; yritä uudelleen.",
+            "versionChanged": "Uudempi versio on lähetetty. Lataa uudelleen ja katso uusinta.",
+            "moveRefused": "Tämä siirto ei ole sallittu nykyisestä tilasta.",
+            "imagesPending": "Joitakin kuvia ladataan vielä. Odota hetki ja lähetä uudelleen.",
+            "unsaved": "Joitakin muutoksia ei voitu vielä tallentaa. Korjaa se ensin ja lähetä sitten."
+          },
+          "keep": {
+            "archive": "Asiakkaalle jo lähetetyt versiot ja asiakkaan päätökset säilyvät.",
+            "delete": "Poistaminen poistaa myös kaikki asiakkaalle lähetetyt versiot ja asiakkaan päätökset.",
+            "carry": "Jo lähetetyt versiot pysyvät käsikirjoituksen mukana ja kertovat, kenelle ne lähetettiin."
+          }
         }
       }
     }

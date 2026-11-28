@@ -2589,6 +2589,74 @@
           "gripHint": "Premi la freccia su o giù per spostare questo blocco",
           "moved": "{name} spostato. Ora è {now}.",
           "up": "Sposta su"
+        },
+        "review": {
+          "status": {
+            "draft": "Bozza",
+            "internal_review": "Revisione interna",
+            "client_review": "Revisione del cliente",
+            "changes_requested": "Modifiche richieste",
+            "approved": "Approvato"
+          },
+          "barLabel": "Stato dello script",
+          "move": {
+            "draft": "Torna a bozza",
+            "internal_review": "Sposta in revisione interna"
+          },
+          "hint": {
+            "waiting": "In attesa della risposta del cliente",
+            "changes": "Il cliente ha chiesto modifiche"
+          },
+          "send": "Invia al cliente",
+          "sendNew": "Invia nuova versione",
+          "sendTitle": "Inviare al cliente {name}, script {n}?",
+          "sendBody": "Questo blocca la versione {v} dello script esattamente com'è ora. Puoi continuare a modificare: nulla viene bloccato e le versioni precedenti restano come erano.",
+          "sendConfirm": "Invia versione {v}",
+          "approvedEdited": "Approvato v{v} · modificato da allora",
+          "editedSince": "Modificato da v{v}",
+          "decide": {
+            "action": "Registra la decisione del cliente",
+            "title": "Decisione del cliente sulla versione {v}",
+            "replaces": "Una decisione successiva sostituisce questa come quella corrente. Le decisioni precedenti restano elencate sulla loro versione."
+          },
+          "versions": {
+            "open": "Versioni inviate ({n})",
+            "title": "Versioni di {label}",
+            "versionTitle": "Versione {v} (sola lettura)",
+            "empty": "Al cliente non è stato ancora inviato nulla.",
+            "sentBy": "Inviato da {name} il {when}",
+            "sentFor": "Inviato per {name}",
+            "someone": "qualcuno",
+            "noDecision": "Nessuna decisione ancora",
+            "openOne": "Apri",
+            "frozen": "La versione {v} è bloccata. È esattamente ciò che è stato inviato e non può essere modificata.",
+            "back": "Torna alle versioni",
+            "close": "Chiudi",
+            "commentRemoved": "Commento rimosso"
+          },
+          "view": {
+            "noChanges": "Lo script è uguale a questa versione.",
+            "changes": "Blocchi modificati da questa versione: {n}",
+            "added": "Aggiunti da allora: {n}",
+            "changedSince": "Modificato da allora",
+            "removedSince": "Rimosso da allora"
+          },
+          "rail": {
+            "edited": "modificato",
+            "notes": "Note su questo script: {n}"
+          },
+          "errors": {
+            "statusChanged": "Qualcun altro ha spostato questo script. È stato ricaricato; riprova.",
+            "versionChanged": "È stata inviata una versione più recente. Ricarica e guarda l'ultima.",
+            "moveRefused": "Questo passaggio non è consentito dallo stato attuale.",
+            "imagesPending": "Alcune immagini sono ancora in caricamento. Attendi un momento e invia di nuovo.",
+            "unsaved": "Alcune modifiche non sono ancora state salvate. Risolvi prima questo, poi invia."
+          },
+          "keep": {
+            "archive": "Le versioni già inviate al cliente e le decisioni del cliente vengono conservate.",
+            "delete": "L'eliminazione cancella anche le versioni inviate al cliente e le decisioni del cliente.",
+            "carry": "Le versioni già inviate restano con lo script e indicano per chi sono state inviate."
+          }
         }
       }
     }

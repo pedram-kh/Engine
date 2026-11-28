@@ -71,3 +71,20 @@ The three copy routes are in `StrategyFixtures::routeTable()`, so `StrategyFlagG
 | ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Listener runs the job inline instead of dispatching it | 1 failed (L10: the request must only queue)                                                                                                                                                                              |
 | Job drops its own flag check                           | 0 failed: a KNOWN REDUNDANCY, `StrategyTrackerSync::reconcile` filters the creators step itself when the sprint flag is off (same as the earlier listener note). The check stays so the board-card move is also skipped. |
+
+## Stage 2, Part 1 — script status, versions and the decision (`ScriptReview.spec.ts`)
+
+Each break was made in the source, the spec run, and the file restored. All eight failed the spec.
+
+| Break                                                                   | Failed                                                         |
+| ----------------------------------------------------------------------- | -------------------------------------------------------------- |
+| `ScriptStatusBar`: staff may record a decision (`canDecide &&` dropped) | 1 (decision offered to admin and manager, never to staff)      |
+| Editor: Send goes straight to the send call, no confirmation            | 4 (asks first; "Send new version"; refusal; quick reopen)      |
+| `sendKind` always "send"                                                | 1 (after a version exists the action reads "Send new version") |
+| Decision payload without `expected_latest_number`                       | 2                                                              |
+| Archive text names versions for every script                            | 1                                                              |
+| Rail "edited" marker removed                                            | 1                                                              |
+| "Changed since" ignores the audio text                                  | 1 (read-only version with marks)                               |
+| Status move sends the target as `expected_from`                         | 1                                                              |
+
+Not covered by a test (said plainly): the send flushes the editor's unsaved blocks first; this is read on the walk, not pinned.

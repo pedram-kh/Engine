@@ -2589,6 +2589,74 @@
           "gripHint": "Spauskite rodyklę aukštyn arba žemyn, kad perkeltumėte bloką",
           "moved": "{name} perkelta. Dabar tai {now}.",
           "up": "Perkelti aukštyn"
+        },
+        "review": {
+          "status": {
+            "draft": "Juodraštis",
+            "internal_review": "Vidinė peržiūra",
+            "client_review": "Kliento peržiūra",
+            "changes_requested": "Prašoma pakeitimų",
+            "approved": "Patvirtinta"
+          },
+          "barLabel": "Scenarijaus būsena",
+          "move": {
+            "draft": "Grįžti į juodraštį",
+            "internal_review": "Perkelti į vidinę peržiūrą"
+          },
+          "hint": {
+            "waiting": "Laukiama kliento atsakymo",
+            "changes": "Klientas paprašė pakeitimų"
+          },
+          "send": "Siųsti klientui",
+          "sendNew": "Siųsti naują versiją",
+          "sendTitle": "Siųsti klientui: {name}, scenarijus {n}?",
+          "sendBody": "Taip užšaldoma scenarijaus versija {v} tiksliai tokia, kokia yra dabar. Galite toliau redaguoti: niekas neužrakinama, o ankstesnės versijos lieka nepakitusios.",
+          "sendConfirm": "Siųsti versiją {v}",
+          "approvedEdited": "Patvirtinta v{v} · nuo to laiko redaguota",
+          "editedSince": "Redaguota po v{v}",
+          "decide": {
+            "action": "Užregistruoti kliento sprendimą",
+            "title": "Kliento sprendimas dėl versijos {v}",
+            "replaces": "Vėlesnis sprendimas pakeičia šį kaip galiojantį. Ankstesni sprendimai lieka išvardyti prie savo versijos."
+          },
+          "versions": {
+            "open": "Išsiųstos versijos ({n})",
+            "title": "{label} versijos",
+            "versionTitle": "Versija {v} (tik skaitymui)",
+            "empty": "Klientui dar niekas neišsiųsta.",
+            "sentBy": "Išsiuntė {name}, {when}",
+            "sentFor": "Išsiųsta: {name}",
+            "someone": "kažkas",
+            "noDecision": "Sprendimo dar nėra",
+            "openOne": "Atidaryti",
+            "frozen": "Versija {v} užšaldyta. Tai tiksliai tai, kas buvo išsiųsta, ir jos redaguoti negalima.",
+            "back": "Grįžti prie versijų",
+            "close": "Uždaryti",
+            "commentRemoved": "Komentaras pašalintas"
+          },
+          "view": {
+            "noChanges": "Scenarijus toks pat kaip ši versija.",
+            "changes": "Blokų, pakeistų nuo šios versijos: {n}",
+            "added": "Pridėta nuo to laiko: {n}",
+            "changedSince": "Pakeista nuo to laiko",
+            "removedSince": "Pašalinta nuo to laiko"
+          },
+          "rail": {
+            "edited": "redaguota",
+            "notes": "Pastabos apie šį scenarijų: {n}"
+          },
+          "errors": {
+            "statusChanged": "Kažkas kitas perkėlė šį scenarijų. Jis įkeltas iš naujo; bandykite dar kartą.",
+            "versionChanged": "Išsiųsta naujesnė versija. Įkelkite iš naujo ir peržiūrėkite naujausią.",
+            "moveRefused": "Šis perkėlimas iš dabartinės būsenos neleidžiamas.",
+            "imagesPending": "Kai kurie paveikslėliai dar keliami. Palaukite akimirką ir siųskite dar kartą.",
+            "unsaved": "Kai kurių pakeitimų dar nepavyko išsaugoti. Pirmiausia tai išspręskite, tada siųskite."
+          },
+          "keep": {
+            "archive": "Klientui jau išsiųstos versijos ir kliento sprendimai išsaugomi.",
+            "delete": "Ištrynus ištrinamos ir visos klientui išsiųstos versijos bei kliento sprendimai.",
+            "carry": "Jau išsiųstos versijos lieka su scenarijumi ir nurodo, kam jos buvo siųstos."
+          }
         }
       }
     }

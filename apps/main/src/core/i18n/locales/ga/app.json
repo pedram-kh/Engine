@@ -2589,6 +2589,74 @@
           "gripHint": "Brúigh an tsaighead suas nó síos chun an bloc seo a bhogadh",
           "moved": "Bogadh {name}. Is é {now} anois é.",
           "up": "Bog suas"
+        },
+        "review": {
+          "status": {
+            "draft": "Dréacht",
+            "internal_review": "Athbhreithniú inmheánach",
+            "client_review": "Athbhreithniú cliaint",
+            "changes_requested": "Athruithe iarrtha",
+            "approved": "Ceadaithe"
+          },
+          "barLabel": "Stádas an script",
+          "move": {
+            "draft": "Ar ais go dréacht",
+            "internal_review": "Bog go dtí athbhreithniú inmheánach"
+          },
+          "hint": {
+            "waiting": "Ag fanacht le freagra an chliaint",
+            "changes": "D'iarr an cliant athruithe"
+          },
+          "send": "Seol chuig an gcliant",
+          "sendNew": "Seol leagan nua",
+          "sendTitle": "An ndéanfaidh tú {name}, script {n}, a sheoladh chuig an gcliant?",
+          "sendBody": "Reonn sé seo leagan {v} den script díreach mar atá sé anois. Is féidir leat leanúint ort ag eagarthóireacht: ní dhéantar aon rud a ghlasáil agus fanann na leaganacha roimhe seo mar a bhí.",
+          "sendConfirm": "Seol leagan {v}",
+          "approvedEdited": "Ceadaithe v{v} · curtha in eagar ó shin",
+          "editedSince": "Curtha in eagar ó v{v}",
+          "decide": {
+            "action": "Taifead cinneadh an chliaint",
+            "title": "Cinneadh an chliaint ar leagan {v}",
+            "replaces": "Cuireann cinneadh níos déanaí an ceann seo in ionad mar an cinneadh reatha. Fanann cinntí níos luaithe liostaithe ar a leagan."
+          },
+          "versions": {
+            "open": "Leaganacha seolta ({n})",
+            "title": "Leaganacha de {label}",
+            "versionTitle": "Leagan {v} (léamh amháin)",
+            "empty": "Níor seoladh aon rud chuig an gcliant go fóill.",
+            "sentBy": "Seolta ag {name} ar {when}",
+            "sentFor": "Seolta do {name}",
+            "someone": "duine éigin",
+            "noDecision": "Gan chinneadh fós",
+            "openOne": "Oscail",
+            "frozen": "Tá leagan {v} reoite. Is é seo go díreach an rud a seoladh agus ní féidir é a chur in eagar.",
+            "back": "Ar ais chuig na leaganacha",
+            "close": "Dún",
+            "commentRemoved": "Baineadh an nóta tráchta"
+          },
+          "view": {
+            "noChanges": "Tá an script mar a chéile leis an leagan seo.",
+            "changes": "Bloic athraithe ón leagan seo: {n}",
+            "added": "Curtha leis ó shin: {n}",
+            "changedSince": "Athraithe ó shin",
+            "removedSince": "Bainte ó shin"
+          },
+          "rail": {
+            "edited": "curtha in eagar",
+            "notes": "Nótaí ar an script seo: {n}"
+          },
+          "errors": {
+            "statusChanged": "Bhog duine éigin eile an script seo. Athluchtaíodh é; bain triail eile as.",
+            "versionChanged": "Seoladh leagan níos nuaí. Athlódáil agus féach ar an gceann is déanaí.",
+            "moveRefused": "Ní cheadaítear an bogadh sin ón stádas reatha.",
+            "imagesPending": "Tá roinnt íomhánna á n-uaslódáil fós. Fan nóiméad agus seol arís.",
+            "unsaved": "Níorbh fhéidir roinnt athruithe a shábháil go fóill. Réitigh é sin ar dtús, ansin seol."
+          },
+          "keep": {
+            "archive": "Coinnítear na leaganacha a seoladh chuig an gcliant cheana agus cinntí an chliaint.",
+            "delete": "Scriosann scriosadh freisin aon leaganacha a seoladh chuig an gcliant agus cinntí an chliaint.",
+            "carry": "Fanann na leaganacha a seoladh cheana leis an script agus deir siad cé dó a seoladh iad."
+          }
         }
       }
     }

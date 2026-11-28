@@ -240,7 +240,9 @@ async function doPurge(): Promise<void> {
               hooks: purging.hooks,
               lines: purging.lines,
               images: purging.images,
-            })
+            }) +
+            ' ' +
+            t('app.strategy.scripts.review.keep.delete')
       "
       :confirm-label="t('app.strategy.scripts.archived.deleteConfirm')"
       :busy="purgeBusy"

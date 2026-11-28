@@ -2589,6 +2589,74 @@
           "gripHint": "Appuyez sur la flèche haut ou bas pour déplacer ce bloc",
           "moved": "{name} déplacé. C'est maintenant {now}.",
           "up": "Monter"
+        },
+        "review": {
+          "status": {
+            "draft": "Brouillon",
+            "internal_review": "Relecture interne",
+            "client_review": "Relecture client",
+            "changes_requested": "Modifications demandées",
+            "approved": "Approuvé"
+          },
+          "barLabel": "Statut du script",
+          "move": {
+            "draft": "Retour au brouillon",
+            "internal_review": "Passer en relecture interne"
+          },
+          "hint": {
+            "waiting": "En attente de la réponse du client",
+            "changes": "Le client a demandé des modifications"
+          },
+          "send": "Envoyer au client",
+          "sendNew": "Envoyer une nouvelle version",
+          "sendTitle": "Envoyer {name}, script {n}, au client ?",
+          "sendBody": "Cela fige la version {v} du script exactement comme il est maintenant. Vous pouvez continuer à modifier : rien n'est verrouillé et les versions précédentes restent telles quelles.",
+          "sendConfirm": "Envoyer la version {v}",
+          "approvedEdited": "Approuvé v{v} · modifié depuis",
+          "editedSince": "Modifié depuis v{v}",
+          "decide": {
+            "action": "Enregistrer la décision du client",
+            "title": "Décision du client sur la version {v}",
+            "replaces": "Une décision ultérieure remplace celle-ci comme décision actuelle. Les décisions précédentes restent listées sur leur version."
+          },
+          "versions": {
+            "open": "Versions envoyées ({n})",
+            "title": "Versions de {label}",
+            "versionTitle": "Version {v} (lecture seule)",
+            "empty": "Rien n'a encore été envoyé au client.",
+            "sentBy": "Envoyé par {name} le {when}",
+            "sentFor": "Envoyé pour {name}",
+            "someone": "quelqu'un",
+            "noDecision": "Pas encore de décision",
+            "openOne": "Ouvrir",
+            "frozen": "La version {v} est figée. C'est exactement ce qui a été envoyé, et elle ne peut pas être modifiée.",
+            "back": "Retour aux versions",
+            "close": "Fermer",
+            "commentRemoved": "Commentaire supprimé"
+          },
+          "view": {
+            "noChanges": "Le script est identique à cette version.",
+            "changes": "Blocs modifiés depuis cette version : {n}",
+            "added": "Ajoutés depuis : {n}",
+            "changedSince": "Modifié depuis",
+            "removedSince": "Supprimé depuis"
+          },
+          "rail": {
+            "edited": "modifié",
+            "notes": "Notes sur ce script : {n}"
+          },
+          "errors": {
+            "statusChanged": "Quelqu'un d'autre a déplacé ce script. Il a été rechargé ; réessayez.",
+            "versionChanged": "Une version plus récente a été envoyée. Rechargez et consultez la plus récente.",
+            "moveRefused": "Ce changement n'est pas autorisé depuis le statut actuel.",
+            "imagesPending": "Certaines images sont encore en cours d'envoi. Patientez un instant et renvoyez.",
+            "unsaved": "Certaines modifications n'ont pas encore pu être enregistrées. Réglez cela d'abord, puis envoyez."
+          },
+          "keep": {
+            "archive": "Les versions déjà envoyées au client et les décisions du client sont conservées.",
+            "delete": "La suppression supprime aussi les versions envoyées au client et les décisions du client.",
+            "carry": "Les versions déjà envoyées restent avec le script et indiquent pour qui elles ont été envoyées."
+          }
         }
       }
     }

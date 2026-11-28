@@ -585,6 +585,17 @@ function onLinked(w: WaveResource): void {
             data-test="creator-remove-scripts-delete"
           />
         </v-radio-group>
+        <p
+          v-if="removeScriptCount > 0"
+          class="text-caption mt-2 mb-0"
+          data-test="creator-remove-versions"
+        >
+          {{
+            removeScripts === 'delete'
+              ? t('app.strategy.scripts.review.keep.delete')
+              : t('app.strategy.scripts.review.keep.archive')
+          }}
+        </p>
       </StrategyConfirmDialog>
       <CreatorProfileDialog
         v-if="profileCreator !== ''"

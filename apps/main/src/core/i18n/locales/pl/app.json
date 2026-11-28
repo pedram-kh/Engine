@@ -2589,6 +2589,74 @@
           "gripHint": "Naciśnij strzałkę w górę lub w dół, aby przenieść ten blok",
           "moved": "Przeniesiono: {name}. Teraz to {now}.",
           "up": "Przenieś w górę"
+        },
+        "review": {
+          "status": {
+            "draft": "Wersja robocza",
+            "internal_review": "Przegląd wewnętrzny",
+            "client_review": "Przegląd klienta",
+            "changes_requested": "Poproszono o zmiany",
+            "approved": "Zatwierdzono"
+          },
+          "barLabel": "Status skryptu",
+          "move": {
+            "draft": "Wróć do wersji roboczej",
+            "internal_review": "Przenieś do przeglądu wewnętrznego"
+          },
+          "hint": {
+            "waiting": "Oczekiwanie na odpowiedź klienta",
+            "changes": "Klient poprosił o zmiany"
+          },
+          "send": "Wyślij klientowi",
+          "sendNew": "Wyślij nową wersję",
+          "sendTitle": "Wysłać klientowi: {name}, skrypt {n}?",
+          "sendBody": "To zamraża wersję {v} skryptu dokładnie w obecnym stanie. Możesz dalej edytować: nic nie jest blokowane, a wcześniejsze wersje pozostają bez zmian.",
+          "sendConfirm": "Wyślij wersję {v}",
+          "approvedEdited": "Zatwierdzono v{v} · od tego czasu edytowano",
+          "editedSince": "Edytowano od v{v}",
+          "decide": {
+            "action": "Zapisz decyzję klienta",
+            "title": "Decyzja klienta w sprawie wersji {v}",
+            "replaces": "Późniejsza decyzja zastępuje tę jako obowiązującą. Wcześniejsze decyzje pozostają na liście przy swojej wersji."
+          },
+          "versions": {
+            "open": "Wysłane wersje ({n})",
+            "title": "Wersje: {label}",
+            "versionTitle": "Wersja {v} (tylko do odczytu)",
+            "empty": "Klientowi nic jeszcze nie wysłano.",
+            "sentBy": "Wysłał(a) {name}, {when}",
+            "sentFor": "Wysłano dla {name}",
+            "someone": "ktoś",
+            "noDecision": "Brak decyzji",
+            "openOne": "Otwórz",
+            "frozen": "Wersja {v} jest zamrożona. To dokładnie to, co wysłano, i nie można jej edytować.",
+            "back": "Wróć do wersji",
+            "close": "Zamknij",
+            "commentRemoved": "Komentarz usunięty"
+          },
+          "view": {
+            "noChanges": "Skrypt jest taki sam jak ta wersja.",
+            "changes": "Bloki zmienione od tej wersji: {n}",
+            "added": "Dodano od tego czasu: {n}",
+            "changedSince": "Zmieniono od tego czasu",
+            "removedSince": "Usunięto od tego czasu"
+          },
+          "rail": {
+            "edited": "edytowano",
+            "notes": "Notatki do tego skryptu: {n}"
+          },
+          "errors": {
+            "statusChanged": "Ktoś inny przeniósł ten skrypt. Wczytano go ponownie; spróbuj jeszcze raz.",
+            "versionChanged": "Wysłano nowszą wersję. Wczytaj ponownie i zobacz najnowszą.",
+            "moveRefused": "Ta zmiana nie jest dozwolona z obecnego statusu.",
+            "imagesPending": "Niektóre obrazy są jeszcze przesyłane. Poczekaj chwilę i wyślij ponownie.",
+            "unsaved": "Niektórych zmian nie udało się jeszcze zapisać. Najpierw to napraw, potem wyślij."
+          },
+          "keep": {
+            "archive": "Wersje już wysłane klientowi i decyzje klienta są zachowywane.",
+            "delete": "Usunięcie usuwa też wszystkie wersje wysłane klientowi i decyzje klienta.",
+            "carry": "Wysłane już wersje zostają przy skrypcie i pokazują, dla kogo je wysłano."
+          }
         }
       }
     }

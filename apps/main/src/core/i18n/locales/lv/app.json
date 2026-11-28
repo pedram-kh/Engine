@@ -2589,6 +2589,74 @@
           "gripHint": "Nospiediet bultiņu uz augšu vai leju, lai pārvietotu bloku",
           "moved": "{name} pārvietots. Tagad tas ir {now}.",
           "up": "Pārvietot uz augšu"
+        },
+        "review": {
+          "status": {
+            "draft": "Melnraksts",
+            "internal_review": "Iekšējā pārskatīšana",
+            "client_review": "Klienta pārskatīšana",
+            "changes_requested": "Pieprasīti labojumi",
+            "approved": "Apstiprināts"
+          },
+          "barLabel": "Scenārija statuss",
+          "move": {
+            "draft": "Atpakaļ uz melnrakstu",
+            "internal_review": "Pārvietot uz iekšējo pārskatīšanu"
+          },
+          "hint": {
+            "waiting": "Gaida klienta atbildi",
+            "changes": "Klients lūdza labojumus"
+          },
+          "send": "Nosūtīt klientam",
+          "sendNew": "Nosūtīt jaunu versiju",
+          "sendTitle": "Nosūtīt klientam: {name}, scenārijs {n}?",
+          "sendBody": "Tas iesaldē scenārija versiju {v} tieši tādu, kāds tas ir tagad. Varat turpināt rediģēt: nekas netiek bloķēts, un iepriekšējās versijas paliek nemainītas.",
+          "sendConfirm": "Nosūtīt versiju {v}",
+          "approvedEdited": "Apstiprināts v{v} · pēc tam rediģēts",
+          "editedSince": "Rediģēts pēc v{v}",
+          "decide": {
+            "action": "Reģistrēt klienta lēmumu",
+            "title": "Klienta lēmums par versiju {v}",
+            "replaces": "Vēlāks lēmums aizstāj šo kā spēkā esošo. Iepriekšējie lēmumi paliek uzskaitīti pie savas versijas."
+          },
+          "versions": {
+            "open": "Nosūtītās versijas ({n})",
+            "title": "{label} versijas",
+            "versionTitle": "Versija {v} (tikai lasāma)",
+            "empty": "Klientam vēl nekas nav nosūtīts.",
+            "sentBy": "Nosūtīja {name}, {when}",
+            "sentFor": "Nosūtīts: {name}",
+            "someone": "kāds",
+            "noDecision": "Lēmuma vēl nav",
+            "openOne": "Atvērt",
+            "frozen": "Versija {v} ir iesaldēta. Tas ir tieši tas, kas tika nosūtīts, un to nevar rediģēt.",
+            "back": "Atpakaļ uz versijām",
+            "close": "Aizvērt",
+            "commentRemoved": "Komentārs noņemts"
+          },
+          "view": {
+            "noChanges": "Scenārijs ir tāds pats kā šī versija.",
+            "changes": "Kopš šīs versijas mainītie bloki: {n}",
+            "added": "Pievienots pēc tam: {n}",
+            "changedSince": "Mainīts pēc tam",
+            "removedSince": "Noņemts pēc tam"
+          },
+          "rail": {
+            "edited": "rediģēts",
+            "notes": "Piezīmes par šo scenāriju: {n}"
+          },
+          "errors": {
+            "statusChanged": "Kāds cits pārvietoja šo scenāriju. Tas ielādēts no jauna; mēģiniet vēlreiz.",
+            "versionChanged": "Ir nosūtīta jaunāka versija. Ielādējiet no jauna un apskatiet jaunāko.",
+            "moveRefused": "Šāda pāreja no pašreizējā statusa nav atļauta.",
+            "imagesPending": "Daži attēli vēl tiek augšupielādēti. Uzgaidiet brīdi un nosūtiet vēlreiz.",
+            "unsaved": "Dažas izmaiņas vēl nevarēja saglabāt. Vispirms to novērsiet, tad sūtiet."
+          },
+          "keep": {
+            "archive": "Klientam jau nosūtītās versijas un klienta lēmumi tiek saglabāti.",
+            "delete": "Dzēšana izdzēš arī visas klientam nosūtītās versijas un klienta lēmumus.",
+            "carry": "Jau nosūtītās versijas paliek pie scenārija un norāda, kam tās tika sūtītas."
+          }
         }
       }
     }

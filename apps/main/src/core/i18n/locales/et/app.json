@@ -2589,6 +2589,74 @@
           "gripHint": "Ploki liigutamiseks vajutage nooleklahvi üles või alla",
           "moved": "{name} liigutati. Nüüd on see {now}.",
           "up": "Liiguta üles"
+        },
+        "review": {
+          "status": {
+            "draft": "Mustand",
+            "internal_review": "Sisemine ülevaatus",
+            "client_review": "Kliendi ülevaatus",
+            "changes_requested": "Muudatusi küsitud",
+            "approved": "Kinnitatud"
+          },
+          "barLabel": "Skripti olek",
+          "move": {
+            "draft": "Tagasi mustandisse",
+            "internal_review": "Liiguta sisemisele ülevaatusele"
+          },
+          "hint": {
+            "waiting": "Ootame kliendi vastust",
+            "changes": "Klient soovis muudatusi"
+          },
+          "send": "Saada kliendile",
+          "sendNew": "Saada uus versioon",
+          "sendTitle": "Kas saata kliendile: {name}, skript {n}?",
+          "sendBody": "See külmutab skripti versiooni {v} täpselt sellisena, nagu see praegu on. Võid edasi muuta: midagi ei lukustata ja varasemad versioonid jäävad samaks.",
+          "sendConfirm": "Saada versioon {v}",
+          "approvedEdited": "Kinnitatud v{v} · pärast seda muudetud",
+          "editedSince": "Muudetud pärast v{v}",
+          "decide": {
+            "action": "Salvesta kliendi otsus",
+            "title": "Kliendi otsus versiooni {v} kohta",
+            "replaces": "Hilisem otsus asendab selle kehtiva otsusena. Varasemad otsused jäävad nende versiooni juures nähtavale."
+          },
+          "versions": {
+            "open": "Saadetud versioonid ({n})",
+            "title": "{label} versioonid",
+            "versionTitle": "Versioon {v} (ainult lugemiseks)",
+            "empty": "Kliendile pole veel midagi saadetud.",
+            "sentBy": "Saatis {name}, {when}",
+            "sentFor": "Saadetud: {name}",
+            "someone": "keegi",
+            "noDecision": "Otsust veel pole",
+            "openOne": "Ava",
+            "frozen": "Versioon {v} on külmutatud. See on täpselt see, mis saadeti, ja seda ei saa muuta.",
+            "back": "Tagasi versioonide juurde",
+            "close": "Sulge",
+            "commentRemoved": "Kommentaar eemaldatud"
+          },
+          "view": {
+            "noChanges": "Skript on sama mis see versioon.",
+            "changes": "Pärast seda versiooni muudetud plokke: {n}",
+            "added": "Pärast lisatud: {n}",
+            "changedSince": "Pärast muudetud",
+            "removedSince": "Pärast eemaldatud"
+          },
+          "rail": {
+            "edited": "muudetud",
+            "notes": "Selle skripti märkmeid: {n}"
+          },
+          "errors": {
+            "statusChanged": "Keegi teine liigutas seda skripti. See laaditi uuesti; proovi uuesti.",
+            "versionChanged": "Saadeti uuem versioon. Laadi uuesti ja vaata uusimat.",
+            "moveRefused": "See liigutus pole praegusest olekust lubatud.",
+            "imagesPending": "Mõned pildid laaditakse veel üles. Oota hetk ja saada uuesti.",
+            "unsaved": "Mõnda muudatust ei õnnestunud veel salvestada. Paranda see esmalt ja saada siis."
+          },
+          "keep": {
+            "archive": "Kliendile juba saadetud versioonid ja kliendi otsused säilivad.",
+            "delete": "Kustutamine kustutab ka kõik kliendile saadetud versioonid ja kliendi otsused.",
+            "carry": "Juba saadetud versioonid jäävad skriptiga kaasa ja näitavad, kellele need saadeti."
+          }
         }
       }
     }

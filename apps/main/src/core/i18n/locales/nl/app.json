@@ -2589,6 +2589,74 @@
           "gripHint": "Druk op pijl omhoog of omlaag om dit blok te verplaatsen",
           "moved": "{name} verplaatst. Het is nu {now}.",
           "up": "Omhoog"
+        },
+        "review": {
+          "status": {
+            "draft": "Concept",
+            "internal_review": "Interne beoordeling",
+            "client_review": "Beoordeling door klant",
+            "changes_requested": "Wijzigingen gevraagd",
+            "approved": "Goedgekeurd"
+          },
+          "barLabel": "Status van het script",
+          "move": {
+            "draft": "Terug naar concept",
+            "internal_review": "Verplaatsen naar interne beoordeling"
+          },
+          "hint": {
+            "waiting": "Wachten op het antwoord van de klant",
+            "changes": "De klant heeft wijzigingen gevraagd"
+          },
+          "send": "Naar klant sturen",
+          "sendNew": "Nieuwe versie sturen",
+          "sendTitle": "{name}, script {n}, naar de klant sturen?",
+          "sendBody": "Hiermee wordt versie {v} van het script precies zoals het nu is vastgezet. Je kunt blijven bewerken: er wordt niets vergrendeld en eerdere versies blijven zoals ze waren.",
+          "sendConfirm": "Versie {v} sturen",
+          "approvedEdited": "Goedgekeurd v{v} · sindsdien bewerkt",
+          "editedSince": "Bewerkt sinds v{v}",
+          "decide": {
+            "action": "Beslissing van klant vastleggen",
+            "title": "Beslissing van de klant over versie {v}",
+            "replaces": "Een latere beslissing vervangt deze als de huidige. Eerdere beslissingen blijven bij hun versie vermeld."
+          },
+          "versions": {
+            "open": "Verstuurde versies ({n})",
+            "title": "Versies van {label}",
+            "versionTitle": "Versie {v} (alleen lezen)",
+            "empty": "Er is nog niets naar de klant gestuurd.",
+            "sentBy": "Verstuurd door {name} op {when}",
+            "sentFor": "Verstuurd voor {name}",
+            "someone": "iemand",
+            "noDecision": "Nog geen beslissing",
+            "openOne": "Openen",
+            "frozen": "Versie {v} is vastgezet. Dit is precies wat is verstuurd en kan niet worden bewerkt.",
+            "back": "Terug naar de versies",
+            "close": "Sluiten",
+            "commentRemoved": "Opmerking verwijderd"
+          },
+          "view": {
+            "noChanges": "Het script is hetzelfde als deze versie.",
+            "changes": "Blokken gewijzigd sinds deze versie: {n}",
+            "added": "Sindsdien toegevoegd: {n}",
+            "changedSince": "Sindsdien gewijzigd",
+            "removedSince": "Sindsdien verwijderd"
+          },
+          "rail": {
+            "edited": "bewerkt",
+            "notes": "Notities bij dit script: {n}"
+          },
+          "errors": {
+            "statusChanged": "Iemand anders heeft dit script verplaatst. Het is opnieuw geladen; probeer het opnieuw.",
+            "versionChanged": "Er is een nieuwere versie verstuurd. Laad opnieuw en bekijk de nieuwste.",
+            "moveRefused": "Die overgang is vanuit de huidige status niet toegestaan.",
+            "imagesPending": "Sommige afbeeldingen worden nog geüpload. Wacht even en verstuur opnieuw.",
+            "unsaved": "Sommige wijzigingen konden nog niet worden opgeslagen. Los dat eerst op en verstuur dan."
+          },
+          "keep": {
+            "archive": "Reeds naar de klant gestuurde versies en de beslissingen van de klant blijven bewaard.",
+            "delete": "Verwijderen verwijdert ook alle naar de klant gestuurde versies en de beslissingen van de klant.",
+            "carry": "Reeds verstuurde versies blijven bij het script en geven aan voor wie ze zijn verstuurd."
+          }
         }
       }
     }

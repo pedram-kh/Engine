@@ -10,6 +10,7 @@ import { useI18n } from 'vue-i18n'
 
 import { creatorLabel } from '@/core/creators/creatorLabel'
 import { brandColorVar } from '@/modules/agency/composables/brandColor'
+import { statusTone } from '../scriptReviewLogic'
 
 defineProps<{
   rail: ScriptRail
@@ -72,10 +73,29 @@ const { t } = useI18n()
           <span class="srail__script-name">{{
             t('app.strategy.scripts.rail.script', { n: s.number })
           }}</span>
-          <span class="srail__status"
-            ><span class="srail__dot" aria-hidden="true" />{{
-              t('app.strategy.scripts.rail.draft')
-            }}</span
+          <span class="srail__status" :data-status="s.status" :data-test="`rail-status-${s.id}`"
+            ><span
+              class="srail__dot"
+              :class="`srail__dot--${statusTone(s.status)}`"
+              aria-hidden="true"
+            />{{ t(`app.strategy.scripts.review.status.${s.status}`) }}
+            <template v-if="s.review.latest_version !== null"
+              >· v{{ s.review.latest_version
+              }}<template v-if="s.review.edited_since_version">
+                <span class="srail__edited" :data-test="`rail-edited-${s.id}`">{{
+                  t('app.strategy.scripts.review.rail.edited')
+                }}</span></template
+              ></template
+            >
+            <span
+              v-if="s.notes > 0"
+              class="srail__notes"
+              :data-test="`rail-notes-${s.id}`"
+              :title="t('app.strategy.scripts.review.rail.notes', { n: s.notes })"
+              ><v-icon icon="mdi-note-text-outline" size="11" aria-hidden="true" />{{
+                s.notes
+              }}</span
+            ></span
           >
         </button>
         <button
@@ -175,9 +195,10 @@ const { t } = useI18n()
 }
 .srail__script {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 2px 8px;
   width: 100%;
   padding: 7px 8px;
   border: 1px solid transparent;
@@ -201,8 +222,9 @@ const { t } = useI18n()
 }
 .srail__status {
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 5px;
+  gap: 2px 5px;
   font-size: 11px;
   font-weight: 400;
   color: rgb(var(--v-theme-text-tertiary, var(--v-theme-on-surface-variant)));
@@ -212,6 +234,27 @@ const { t } = useI18n()
   height: 7px;
   border-radius: 9999px;
   background: rgb(var(--v-theme-text-tertiary, var(--v-theme-on-surface-variant)));
+}
+.srail__dot--info {
+  background: rgb(var(--v-theme-info));
+}
+.srail__dot--warning {
+  background: rgb(var(--v-theme-warning));
+}
+.srail__dot--error {
+  background: rgb(var(--v-theme-error));
+}
+.srail__dot--success {
+  background: rgb(var(--v-theme-success));
+}
+.srail__edited {
+  font-weight: 600;
+  color: rgb(var(--v-theme-warning));
+}
+.srail__notes {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
 }
 .srail__add {
   display: flex;

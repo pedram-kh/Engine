@@ -2589,6 +2589,74 @@
           "gripHint": "Strelicom gore ili dolje pomaknite ovaj blok",
           "moved": "{name} premješteno. Sada je {now}.",
           "up": "Pomakni gore"
+        },
+        "review": {
+          "status": {
+            "draft": "Skica",
+            "internal_review": "Interna provjera",
+            "client_review": "Provjera klijenta",
+            "changes_requested": "Zatražene izmjene",
+            "approved": "Odobreno"
+          },
+          "barLabel": "Status skripte",
+          "move": {
+            "draft": "Natrag u skicu",
+            "internal_review": "Premjesti na internu provjeru"
+          },
+          "hint": {
+            "waiting": "Čeka se odgovor klijenta",
+            "changes": "Klijent je zatražio izmjene"
+          },
+          "send": "Pošalji klijentu",
+          "sendNew": "Pošalji novu verziju",
+          "sendTitle": "Poslati klijentu: {name}, skripta {n}?",
+          "sendBody": "Time se verzija {v} skripte zamrzava točno onako kako je sada. Možete nastaviti uređivati: ništa se ne zaključava, a ranije verzije ostaju kakve jesu.",
+          "sendConfirm": "Pošalji verziju {v}",
+          "approvedEdited": "Odobreno v{v} · uređeno nakon toga",
+          "editedSince": "Uređeno nakon v{v}",
+          "decide": {
+            "action": "Zabilježi odluku klijenta",
+            "title": "Odluka klijenta o verziji {v}",
+            "replaces": "Kasnija odluka zamjenjuje ovu kao trenutnu. Ranije odluke ostaju navedene uz svoju verziju."
+          },
+          "versions": {
+            "open": "Poslane verzije ({n})",
+            "title": "Verzije: {label}",
+            "versionTitle": "Verzija {v} (samo za čitanje)",
+            "empty": "Klijentu još ništa nije poslano.",
+            "sentBy": "Poslao {name}, {when}",
+            "sentFor": "Poslano za {name}",
+            "someone": "netko",
+            "noDecision": "Još nema odluke",
+            "openOne": "Otvori",
+            "frozen": "Verzija {v} je zamrznuta. To je točno ono što je poslano i ne može se uređivati.",
+            "back": "Natrag na verzije",
+            "close": "Zatvori",
+            "commentRemoved": "Komentar uklonjen"
+          },
+          "view": {
+            "noChanges": "Skripta je ista kao ova verzija.",
+            "changes": "Blokovi promijenjeni od ove verzije: {n}",
+            "added": "Dodano nakon toga: {n}",
+            "changedSince": "Promijenjeno nakon toga",
+            "removedSince": "Uklonjeno nakon toga"
+          },
+          "rail": {
+            "edited": "uređeno",
+            "notes": "Bilješke o ovoj skripti: {n}"
+          },
+          "errors": {
+            "statusChanged": "Netko je drugi premjestio ovu skriptu. Ponovno je učitana; pokušajte ponovno.",
+            "versionChanged": "Poslana je novija verzija. Ponovno učitajte i pogledajte najnoviju.",
+            "moveRefused": "Taj prijelaz nije dopušten iz trenutnog statusa.",
+            "imagesPending": "Neke se slike još učitavaju. Pričekajte trenutak i pošaljite ponovno.",
+            "unsaved": "Neke izmjene još nisu mogle biti spremljene. Prvo to riješite, zatim pošaljite."
+          },
+          "keep": {
+            "archive": "Verzije već poslane klijentu i odluke klijenta se čuvaju.",
+            "delete": "Brisanjem se brišu i sve verzije poslane klijentu i odluke klijenta.",
+            "carry": "Već poslane verzije ostaju uz skriptu i pokazuju za koga su poslane."
+          }
         }
       }
     }

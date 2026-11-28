@@ -2589,6 +2589,74 @@
           "gripHint": "Agħfas vleġġa 'l fuq jew 'l isfel biex tmexxi dan il-blokk",
           "moved": "{name} tmexxa. Issa huwa {now}.",
           "up": "Mexxi 'l fuq"
+        },
+        "review": {
+          "status": {
+            "draft": "Abbozz",
+            "internal_review": "Reviżjoni interna",
+            "client_review": "Reviżjoni tal-klijent",
+            "changes_requested": "Mitluba bidliet",
+            "approved": "Approvat"
+          },
+          "barLabel": "Status tal-iskript",
+          "move": {
+            "draft": "Erġa' lura għall-abbozz",
+            "internal_review": "Mexxi għal reviżjoni interna"
+          },
+          "hint": {
+            "waiting": "Nistennew it-tweġiba tal-klijent",
+            "changes": "Il-klijent talab bidliet"
+          },
+          "send": "Ibgħat lill-klijent",
+          "sendNew": "Ibgħat verżjoni ġdida",
+          "sendTitle": "Tibgħat {name}, skript {n}, lill-klijent?",
+          "sendBody": "Dan jiffriża l-verżjoni {v} tal-iskript eżattament kif inhi issa. Tista' tkompli teditja: xejn ma jingħalaq u l-verżjonijiet preċedenti jibqgħu kif kienu.",
+          "sendConfirm": "Ibgħat il-verżjoni {v}",
+          "approvedEdited": "Approvat v{v} · editjat minn dak iż-żmien",
+          "editedSince": "Editjat wara v{v}",
+          "decide": {
+            "action": "Irreġistra d-deċiżjoni tal-klijent",
+            "title": "Deċiżjoni tal-klijent dwar il-verżjoni {v}",
+            "replaces": "Deċiżjoni aktar tard tieħu post din bħala dik kurrenti. Id-deċiżjonijiet preċedenti jibqgħu elenkati fuq il-verżjoni tagħhom."
+          },
+          "versions": {
+            "open": "Verżjonijiet mibgħuta ({n})",
+            "title": "Verżjonijiet ta' {label}",
+            "versionTitle": "Verżjoni {v} (għall-qari biss)",
+            "empty": "Għadu ma nbagħat xejn lill-klijent.",
+            "sentBy": "Mibgħuta minn {name} fi {when}",
+            "sentFor": "Mibgħuta għal {name}",
+            "someone": "xi ħadd",
+            "noDecision": "Għad m'hemmx deċiżjoni",
+            "openOne": "Iftaħ",
+            "frozen": "Il-verżjoni {v} hija iffriżata. Din hija eżattament dak li nbagħat, u ma tistax tiġi editjata.",
+            "back": "Erġa' lura għall-verżjonijiet",
+            "close": "Agħlaq",
+            "commentRemoved": "Il-kumment tneħħa"
+          },
+          "view": {
+            "noChanges": "L-iskript huwa l-istess bħal din il-verżjoni.",
+            "changes": "Blokok ibdlu minn din il-verżjoni: {n}",
+            "added": "Miżjud minn dak iż-żmien: {n}",
+            "changedSince": "Ibdel minn dak iż-żmien",
+            "removedSince": "Tneħħa minn dak iż-żmien"
+          },
+          "rail": {
+            "edited": "editjat",
+            "notes": "Noti dwar dan l-iskript: {n}"
+          },
+          "errors": {
+            "statusChanged": "Xi ħadd ieħor biddel l-istatus ta' dan l-iskript. Tgħabba mill-ġdid; erġa' pprova.",
+            "versionChanged": "Intbagħtet verżjoni aktar riċenti. Erġa' ttrasferixxi u ara l-aktar waħda ġdida.",
+            "moveRefused": "Dan it-trasferiment mhuwiex permess mill-istatus attwali.",
+            "imagesPending": "Xi stampi għadhom qed jittellgħu. Stenna mument u erġa' ibgħat.",
+            "unsaved": "Xi bidliet għadhom ma setgħux jinħażnu. Ikkoreġi dan l-ewwel, imbagħad ibgħat."
+          },
+          "keep": {
+            "archive": "Il-verżjonijiet diġà mibgħuta lill-klijent u d-deċiżjonijiet tal-klijent jinżammu.",
+            "delete": "It-tħassir iħassar ukoll kull verżjoni mibgħuta lill-klijent u d-deċiżjonijiet tal-klijent.",
+            "carry": "Il-verżjonijiet diġà mibgħuta jibqgħu mal-iskript u jgħidu għal min inbagħtu."
+          }
         }
       }
     }

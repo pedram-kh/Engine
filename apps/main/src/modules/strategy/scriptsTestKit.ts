@@ -10,6 +10,8 @@ import type {
   ScriptPersonaRef,
   ScriptRailCreator,
   ScriptsOverview,
+  ScriptVersion,
+  ScriptVersionSnapshot,
   WaveScript,
 } from '@catalyst/api-client'
 import { ApiError } from '@catalyst/api-client'
@@ -35,6 +37,14 @@ export const LIMITS = {
   local_languages_per_market: 3,
 }
 
+/** A script that was never sent. */
+export const NO_REVIEW = {
+  latest_version: null,
+  edited_since_version: false,
+  versions: 0,
+  approved_version: null,
+} as const
+
 export function makeHook(n: number, over: Partial<ScriptHook> = {}): ScriptHook {
   return {
     id: HOOK_ID(n),
@@ -53,6 +63,8 @@ export function makeScript(n = 1, over: Partial<WaveScript> = {}): WaveScript {
   return {
     id: SCRIPT_ID(n),
     number: n,
+    status: 'draft',
+    review: NO_REVIEW,
     revision: 1,
     archived: false,
     market: '01MARKETSK0000000000000001',
@@ -111,6 +123,9 @@ export function makeRailCreator(
     scripts: scripts.map((s, i) => ({
       id: SCRIPT_ID(s),
       number: i + 1,
+      status: 'draft' as const,
+      review: NO_REVIEW,
+      notes: 0,
       hooks: 3,
       duration_seconds: 30,
       revision: 1,
@@ -249,4 +264,33 @@ export function orderMismatch(): ApiError {
   return ApiError.fromEnvelope(422, {
     errors: [{ code: 'wave_script.order_mismatch', title: 'order changed' }],
   })
+}
+
+/** A frozen version of `script` (its hooks and lines as they are now), as `GET .../versions/{n}` answers it. */
+export function makeVersion(
+  script: WaveScript,
+  number: number,
+  over: Partial<ScriptVersion> = {},
+): ScriptVersion {
+  return {
+    id: `01VER${String(number).padStart(21, '0')}`,
+    number,
+    sent_at: '2026-11-25T10:00:00.000000Z',
+    sent_by: { name: 'Jess Manager' },
+    creator: script.creator,
+    for_current_creator: true,
+    script_revision: script.revision,
+    decision: null,
+    decisions_count: 0,
+    // The block revisions the live shape carries are not part of a snapshot; they are harmless extras here.
+    snapshot: structuredClone({
+      number: script.number,
+      languages: script.languages,
+      brief: script.brief,
+      hooks: script.hooks,
+      lines: script.lines,
+    }) as ScriptVersionSnapshot,
+    decisions: [],
+    ...over,
+  }
 }

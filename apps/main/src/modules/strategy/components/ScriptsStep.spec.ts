@@ -242,14 +242,23 @@ describe('ScriptsStep (PL-3.2a)', () => {
   })
 
   describe('editor', () => {
-    it('title row: slot, creator and script number, last edited; one read-only Draft pill; no regenerate, no language toggle, no lines section', async () => {
+    it('title row: slot, creator and script number, last edited; one Draft pill in the workflow bar; no regenerate, no language toggle, no lines section', async () => {
       const w = await mountStep()
       expect(w.get('[data-test="script-slot"]').text()).toBe('SK-C1')
       expect(w.get('[data-test="script-title"]').text()).toContain('Lucia Horváthová')
       expect(w.get('[data-test="script-title"]').text()).toContain('1')
       expect(w.get('[data-test="script-last-edited"]').text()).not.toBe('')
       expect(w.get('[data-test="script-status-pill"]').text()).toBe('Draft')
-      expect(w.find('[data-test="script-workflow"] button').exists()).toBe(false)
+      // PL-3.3: the bar carries the review actions (move, versions, send) and, for an admin, the decision; nothing else.
+      const actions = w
+        .findAll('[data-test="script-workflow"] button')
+        .map((b) => b.attributes('data-test'))
+      // Never sent: there is nothing to record a decision on yet.
+      expect(actions).toEqual([
+        'script-move-internal_review',
+        'script-versions-open',
+        'script-send',
+      ])
       const text = w.get('[data-test="script-editor"]').text().toLowerCase()
       expect(text).not.toContain('regenerate')
       expect(text).not.toContain('b-roll')

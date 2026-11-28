@@ -2589,6 +2589,74 @@
           "gripHint": "Prima a seta para cima ou para baixo para mover este bloco",
           "moved": "{name} movido. Agora é {now}.",
           "up": "Mover para cima"
+        },
+        "review": {
+          "status": {
+            "draft": "Rascunho",
+            "internal_review": "Revisão interna",
+            "client_review": "Revisão do cliente",
+            "changes_requested": "Alterações pedidas",
+            "approved": "Aprovado"
+          },
+          "barLabel": "Estado do guião",
+          "move": {
+            "draft": "Voltar a rascunho",
+            "internal_review": "Mover para revisão interna"
+          },
+          "hint": {
+            "waiting": "À espera da resposta do cliente",
+            "changes": "O cliente pediu alterações"
+          },
+          "send": "Enviar ao cliente",
+          "sendNew": "Enviar nova versão",
+          "sendTitle": "Enviar ao cliente {name}, guião {n}?",
+          "sendBody": "Isto congela a versão {v} do guião exatamente como está agora. Pode continuar a editar: nada fica bloqueado e as versões anteriores ficam como estavam.",
+          "sendConfirm": "Enviar versão {v}",
+          "approvedEdited": "Aprovado v{v} · editado desde então",
+          "editedSince": "Editado desde v{v}",
+          "decide": {
+            "action": "Registar decisão do cliente",
+            "title": "Decisão do cliente sobre a versão {v}",
+            "replaces": "Uma decisão posterior substitui esta como a atual. As decisões anteriores continuam listadas na respetiva versão."
+          },
+          "versions": {
+            "open": "Versões enviadas ({n})",
+            "title": "Versões de {label}",
+            "versionTitle": "Versão {v} (só de leitura)",
+            "empty": "Ainda não foi enviado nada ao cliente.",
+            "sentBy": "Enviado por {name} em {when}",
+            "sentFor": "Enviado para {name}",
+            "someone": "alguém",
+            "noDecision": "Ainda sem decisão",
+            "openOne": "Abrir",
+            "frozen": "A versão {v} está congelada. É exatamente o que foi enviado e não pode ser editada.",
+            "back": "Voltar às versões",
+            "close": "Fechar",
+            "commentRemoved": "Comentário removido"
+          },
+          "view": {
+            "noChanges": "O guião é igual a esta versão.",
+            "changes": "Blocos alterados desde esta versão: {n}",
+            "added": "Adicionados desde então: {n}",
+            "changedSince": "Alterado desde então",
+            "removedSince": "Removido desde então"
+          },
+          "rail": {
+            "edited": "editado",
+            "notes": "Notas deste guião: {n}"
+          },
+          "errors": {
+            "statusChanged": "Outra pessoa moveu este guião. Foi recarregado; tente novamente.",
+            "versionChanged": "Foi enviada uma versão mais recente. Recarregue e veja a mais nova.",
+            "moveRefused": "Essa mudança não é permitida a partir do estado atual.",
+            "imagesPending": "Algumas imagens ainda estão a ser carregadas. Aguarde um momento e envie novamente.",
+            "unsaved": "Algumas alterações ainda não puderam ser guardadas. Resolva isso primeiro e depois envie."
+          },
+          "keep": {
+            "archive": "As versões já enviadas ao cliente e as decisões do cliente são mantidas.",
+            "delete": "Eliminar também elimina as versões enviadas ao cliente e as decisões do cliente.",
+            "carry": "As versões já enviadas ficam com o guião e indicam para quem foram enviadas."
+          }
         }
       }
     }

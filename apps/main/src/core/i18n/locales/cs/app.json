@@ -2589,6 +2589,74 @@
           "gripHint": "Blok přesunete šipkou nahoru nebo dolů",
           "moved": "{name} přesunuto. Nyní je to {now}.",
           "up": "Posunout nahoru"
+        },
+        "review": {
+          "status": {
+            "draft": "Koncept",
+            "internal_review": "Interní kontrola",
+            "client_review": "Kontrola klientem",
+            "changes_requested": "Požadované úpravy",
+            "approved": "Schváleno"
+          },
+          "barLabel": "Stav skriptu",
+          "move": {
+            "draft": "Zpět do konceptu",
+            "internal_review": "Přesunout do interní kontroly"
+          },
+          "hint": {
+            "waiting": "Čeká se na odpověď klienta",
+            "changes": "Klient požádal o úpravy"
+          },
+          "send": "Odeslat klientovi",
+          "sendNew": "Odeslat novou verzi",
+          "sendTitle": "Odeslat klientovi: {name}, skript {n}?",
+          "sendBody": "Tímto se verze {v} skriptu zmrazí přesně v současném stavu. Můžete dál upravovat: nic se nezamyká a dřívější verze zůstanou, jak byly.",
+          "sendConfirm": "Odeslat verzi {v}",
+          "approvedEdited": "Schváleno v{v} · od té doby upraveno",
+          "editedSince": "Upraveno od v{v}",
+          "decide": {
+            "action": "Zaznamenat rozhodnutí klienta",
+            "title": "Rozhodnutí klienta k verzi {v}",
+            "replaces": "Pozdější rozhodnutí nahradí toto jako aktuální. Dřívější rozhodnutí zůstanou uvedena u své verze."
+          },
+          "versions": {
+            "open": "Odeslané verze ({n})",
+            "title": "Verze: {label}",
+            "versionTitle": "Verze {v} (jen pro čtení)",
+            "empty": "Klientovi zatím nebylo nic odesláno.",
+            "sentBy": "Odeslal(a) {name}, {when}",
+            "sentFor": "Odesláno pro {name}",
+            "someone": "někdo",
+            "noDecision": "Zatím bez rozhodnutí",
+            "openOne": "Otevřít",
+            "frozen": "Verze {v} je zmrazená. Je to přesně to, co bylo odesláno, a nelze ji upravit.",
+            "back": "Zpět na verze",
+            "close": "Zavřít",
+            "commentRemoved": "Komentář odstraněn"
+          },
+          "view": {
+            "noChanges": "Skript je stejný jako tato verze.",
+            "changes": "Bloky změněné od této verze: {n}",
+            "added": "Přidáno od té doby: {n}",
+            "changedSince": "Změněno od té doby",
+            "removedSince": "Odstraněno od té doby"
+          },
+          "rail": {
+            "edited": "upraveno",
+            "notes": "Poznámky k tomuto skriptu: {n}"
+          },
+          "errors": {
+            "statusChanged": "Tento skript přesunul někdo jiný. Byl znovu načten, zkuste to znovu.",
+            "versionChanged": "Byla odeslána novější verze. Načtěte znovu a podívejte se na nejnovější.",
+            "moveRefused": "Tento přesun není z aktuálního stavu povolen.",
+            "imagesPending": "Některé obrázky se ještě nahrávají. Chvíli počkejte a odešlete znovu.",
+            "unsaved": "Některé změny se zatím nepodařilo uložit. Nejdřív to vyřešte, pak odešlete."
+          },
+          "keep": {
+            "archive": "Verze již odeslané klientovi a rozhodnutí klienta zůstávají zachovány.",
+            "delete": "Smazáním se smažou i všechny verze odeslané klientovi a rozhodnutí klienta.",
+            "carry": "Již odeslané verze zůstávají u skriptu a uvádějí, pro koho byly odeslány."
+          }
         }
       }
     }
