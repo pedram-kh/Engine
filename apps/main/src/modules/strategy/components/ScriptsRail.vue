@@ -73,7 +73,11 @@ const { t } = useI18n()
           <span class="srail__script-name">{{
             t('app.strategy.scripts.rail.script', { n: s.number })
           }}</span>
-          <span class="srail__status" :data-status="s.status" :data-test="`rail-status-${s.id}`"
+          <span
+            class="srail__status"
+            :class="`srail__status--${statusTone(s.status)}`"
+            :data-status="s.status"
+            :data-test="`rail-status-${s.id}`"
             ><span
               class="srail__dot"
               :class="`srail__dot--${statusTone(s.status)}`"
@@ -228,6 +232,21 @@ const { t } = useI18n()
   font-size: 11px;
   font-weight: 400;
   color: rgb(var(--v-theme-text-tertiary, var(--v-theme-on-surface-variant)));
+}
+.srail__status--info {
+  color: rgb(var(--v-theme-info));
+}
+.srail__status--warning {
+  color: rgb(var(--v-theme-warning));
+}
+.srail__status--error {
+  color: rgb(var(--v-theme-error));
+}
+.srail__status--success {
+  color: rgb(var(--v-theme-success));
+}
+.srail__status--neutral {
+  color: rgb(var(--v-theme-on-surface-variant));
 }
 .srail__dot {
   width: 7px;

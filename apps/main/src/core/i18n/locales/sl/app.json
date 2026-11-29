@@ -2431,7 +2431,8 @@
           "estimate": "Ocenjena dolžina: približno {n} s",
           "noEstimate": "Dodajte zvočno besedilo, da vidite oceno",
           "setting": "Splošno okolje videa",
-          "settingPlaceholder": "Doma v kuhinji, dnevna svetloba, sproščena oblačila, telefon in dostavna torba na pultu"
+          "settingPlaceholder": "Doma v kuhinji, dnevna svetloba, sproščena oblačila, telefon in dostavna torba na pultu",
+          "estimateOver": "Ocenjena dolžina: približno {n} s · daljše od izbranih {d} sekund"
         },
         "hooks": {
           "title": "Kavlji",
@@ -2701,6 +2702,15 @@
           "notes": {
             "title": "Opombe k temu scenariju",
             "open": "Opombe scenarija ({count})"
+          },
+          "banner": {
+            "approved": "Stranka je odobrila v{v}",
+            "changes": "Stranka je zahtevala spremembe v v{v}",
+            "who": "Odgovoril: {client} · vnesel {name}, {when}",
+            "editedSince": "Scenarij je bil po tem urejen: stranka je odobrila v{v}."
+          },
+          "badge": {
+            "waiting": "Čaka"
           }
         }
       }

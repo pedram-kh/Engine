@@ -2431,7 +2431,8 @@
           "estimate": "Numatoma trukmė: apie {n} s",
           "noEstimate": "Pridėkite garso tekstą, kad pamatytumėte įvertį",
           "setting": "Bendra vaizdo įrašo aplinka",
-          "settingPlaceholder": "Namuose virtuvėje, dienos šviesa, kasdienė apranga, telefonas ir pristatymo krepšys ant stalviršio"
+          "settingPlaceholder": "Namuose virtuvėje, dienos šviesa, kasdienė apranga, telefonas ir pristatymo krepšys ant stalviršio",
+          "estimateOver": "Numatoma trukmė: apie {n} s · ilgesnė nei pasirinktos {d} sek."
         },
         "hooks": {
           "title": "Kabliukai",
@@ -2701,6 +2702,15 @@
           "notes": {
             "title": "Pastabos apie šį scenarijų",
             "open": "Scenarijaus pastabos ({count})"
+          },
+          "banner": {
+            "approved": "Klientas patvirtino v{v}",
+            "changes": "Klientas paprašė pakeitimų versijoje v{v}",
+            "who": "Atsakė {client} · įrašė {name}, {when}",
+            "editedSince": "Scenarijus po to buvo redaguotas: klientas patvirtino versiją v{v}."
+          },
+          "badge": {
+            "waiting": "Laukiama"
           }
         }
       }

@@ -34,6 +34,7 @@ import ScriptDecisionDialog from './ScriptDecisionDialog.vue'
 import ScriptHookCard from './ScriptHookCard.vue'
 import ScriptLanguageToggle from './ScriptLanguageToggle.vue'
 import ScriptLinesSection from './ScriptLinesSection.vue'
+import ScriptDecisionBanner from './ScriptDecisionBanner.vue'
 import ScriptStatusBar from './ScriptStatusBar.vue'
 import ScriptVersionsDialog from './ScriptVersionsDialog.vue'
 import StrategyConfirmDialog from './StrategyConfirmDialog.vue'
@@ -487,6 +488,13 @@ defineExpose({ unsaved: registry.unsaved, flushAll: registry.flushAll, refresh }
         @send="askSend"
         @decide="decideOpen = true"
         @versions="versionsOpen = true"
+      />
+      <ScriptDecisionBanner
+        :scope="scope"
+        :script-id="scriptId"
+        :status="script.status"
+        :review="script.review"
+        :reload-key="versionsKey"
       />
 
       <v-alert

@@ -2431,7 +2431,8 @@
           "estimate": "Durata stimata: circa {n} s",
           "noEstimate": "Aggiungi il testo audio per vedere una stima",
           "setting": "L’ambientazione generale del video",
-          "settingPlaceholder": "A casa, in cucina, luce naturale, abiti casual, telefono e borsa delle consegne sul piano"
+          "settingPlaceholder": "A casa, in cucina, luce naturale, abiti casual, telefono e borsa delle consegne sul piano",
+          "estimateOver": "Durata stimata: circa {n} s · più lunga dei {d} secondi scelti"
         },
         "hooks": {
           "title": "Hook",
@@ -2701,6 +2702,15 @@
           "notes": {
             "title": "Note su questo script",
             "open": "Note dello script ({count})"
+          },
+          "banner": {
+            "approved": "Il cliente ha approvato la v{v}",
+            "changes": "Il cliente ha chiesto modifiche alla v{v}",
+            "who": "Risposta di {client} · registrata da {name}, {when}",
+            "editedSince": "Lo script è stato modificato dopo: la v{v} è ciò che il cliente ha approvato."
+          },
+          "badge": {
+            "waiting": "In attesa"
           }
         }
       }

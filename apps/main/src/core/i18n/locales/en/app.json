@@ -2431,7 +2431,8 @@
           "estimate": "Estimated length: about {n} s",
           "noEstimate": "Add audio text to see an estimate",
           "setting": "The overall setting of the video",
-          "settingPlaceholder": "At home in the kitchen, daylight, casual clothes, phone and delivery bag on the counter"
+          "settingPlaceholder": "At home in the kitchen, daylight, casual clothes, phone and delivery bag on the counter",
+          "estimateOver": "Estimated length: about {n} s · longer than the {d} seconds chosen"
         },
         "hooks": {
           "title": "Hooks",
@@ -2701,6 +2702,15 @@
           "notes": {
             "title": "Notes on this script",
             "open": "Script notes ({count})"
+          },
+          "banner": {
+            "approved": "Client approved v{v}",
+            "changes": "Client requested changes on v{v}",
+            "who": "Answered by {client} · recorded by {name}, {when}",
+            "editedSince": "The script was edited after this: v{v} is what the client approved."
+          },
+          "badge": {
+            "waiting": "Waiting"
           }
         }
       }

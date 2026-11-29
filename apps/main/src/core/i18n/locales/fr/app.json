@@ -2431,7 +2431,8 @@
           "estimate": "Durée estimée : environ {n} s",
           "noEstimate": "Ajoutez du texte audio pour voir une estimation",
           "setting": "Le cadre général de la vidéo",
-          "settingPlaceholder": "À la maison, dans la cuisine, lumière du jour, tenue décontractée, téléphone et sac de livraison sur le plan de travail"
+          "settingPlaceholder": "À la maison, dans la cuisine, lumière du jour, tenue décontractée, téléphone et sac de livraison sur le plan de travail",
+          "estimateOver": "Durée estimée : environ {n} s · plus long que les {d} secondes choisies"
         },
         "hooks": {
           "title": "Accroches",
@@ -2701,6 +2702,15 @@
           "notes": {
             "title": "Notes sur ce script",
             "open": "Notes du script ({count})"
+          },
+          "banner": {
+            "approved": "Le client a approuvé la v{v}",
+            "changes": "Le client a demandé des modifications sur la v{v}",
+            "who": "Réponse de {client} · saisie par {name}, {when}",
+            "editedSince": "Le script a été modifié après : la v{v} est ce que le client a approuvé."
+          },
+          "badge": {
+            "waiting": "En attente"
           }
         }
       }

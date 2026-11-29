@@ -3,6 +3,7 @@
  * status, and how a frozen version is compared with the live script ("changed since"). No DOM, no store.
  */
 import type {
+  ScriptRecordedDecision,
   ScriptReview,
   ScriptStatus,
   ScriptVersionSnapshot,
@@ -79,6 +80,21 @@ export function nextVersion(review: ScriptReview): number {
 /** The amber note of the head: an approval the script has moved on from. */
 export function approvedEdited(status: ScriptStatus, review: ScriptReview): boolean {
   return status === 'approved' && review.approved_version !== null && review.edited_since_version
+}
+
+/** PL-3.3 fix 1: the newest recorded answer of a version (a later one replaces an earlier one), or null when nobody answered. */
+export function newestDecision(
+  decisions: readonly ScriptRecordedDecision[],
+): ScriptRecordedDecision | null {
+  let best: ScriptRecordedDecision | null = null
+  for (const d of decisions)
+    if (best === null || Date.parse(d.recorded_at) >= Date.parse(best.recorded_at)) best = d
+  return best
+}
+
+/** PL-3.3 fix 2: the estimate is "too long" when it is more than 10% over the chosen duration (exactly 10% over is still fine). */
+export function estimateTooLong(estimateSeconds: number, durationSeconds: number): boolean {
+  return estimateSeconds > durationSeconds * 1.1
 }
 
 // "Changed since" ----------------------------------------------------------------------------------------------------

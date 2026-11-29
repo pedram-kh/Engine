@@ -2431,7 +2431,8 @@
           "estimate": "Geschatte lengte: ongeveer {n} s",
           "noEstimate": "Voeg audiotekst toe voor een schatting",
           "setting": "De algemene setting van de video",
-          "settingPlaceholder": "Thuis in de keuken, daglicht, casual kleding, telefoon en bezorgtas op het aanrecht"
+          "settingPlaceholder": "Thuis in de keuken, daglicht, casual kleding, telefoon en bezorgtas op het aanrecht",
+          "estimateOver": "Geschatte lengte: ongeveer {n} s · langer dan de gekozen {d} seconden"
         },
         "hooks": {
           "title": "Hooks",
@@ -2701,6 +2702,15 @@
           "notes": {
             "title": "Notities bij dit script",
             "open": "Scriptnotities ({count})"
+          },
+          "banner": {
+            "approved": "Klant keurde v{v} goed",
+            "changes": "Klant vroeg om wijzigingen in v{v}",
+            "who": "Beantwoord door {client} · vastgelegd door {name}, {when}",
+            "editedSince": "Het script is hierna bewerkt: v{v} is wat de klant heeft goedgekeurd."
+          },
+          "badge": {
+            "waiting": "Wacht"
           }
         }
       }

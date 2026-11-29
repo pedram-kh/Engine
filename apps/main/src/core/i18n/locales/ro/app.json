@@ -2431,7 +2431,8 @@
           "estimate": "Durată estimată: aproximativ {n} s",
           "noEstimate": "Adaugă text audio ca să vezi o estimare",
           "setting": "Decorul general al videoclipului",
-          "settingPlaceholder": "Acasă, în bucătărie, lumină naturală, haine casual, telefon și geantă de livrare pe blat"
+          "settingPlaceholder": "Acasă, în bucătărie, lumină naturală, haine casual, telefon și geantă de livrare pe blat",
+          "estimateOver": "Durată estimată: aproximativ {n} s · mai lungă decât cele {d} secunde alese"
         },
         "hooks": {
           "title": "Hook-uri",
@@ -2701,6 +2702,15 @@
           "notes": {
             "title": "Note despre acest script",
             "open": "Notele scriptului ({count})"
+          },
+          "banner": {
+            "approved": "Clientul a aprobat v{v}",
+            "changes": "Clientul a cerut modificări la v{v}",
+            "who": "Răspuns de {client} · înregistrat de {name}, {when}",
+            "editedSince": "Scenariul a fost editat după aceasta: v{v} este ce a aprobat clientul."
+          },
+          "badge": {
+            "waiting": "În așteptare"
           }
         }
       }

@@ -2431,7 +2431,8 @@
           "estimate": "Fad measta: thart ar {n} s",
           "noEstimate": "Cuir téacs fuaime leis chun meastachán a fheiceáil",
           "setting": "Suíomh ginearálta an fhíseáin",
-          "settingPlaceholder": "Sa bhaile sa chistin, solas an lae, éadaí ócáideacha, fón agus mála seachadta ar an gcuntar"
+          "settingPlaceholder": "Sa bhaile sa chistin, solas an lae, éadaí ócáideacha, fón agus mála seachadta ar an gcuntar",
+          "estimateOver": "Fad measta: thart ar {n} soic · níos faide ná na {d} soicind roghnaithe"
         },
         "hooks": {
           "title": "Amhráin ghreamaitheacha",
@@ -2701,6 +2702,15 @@
           "notes": {
             "title": "Nótaí ar an script seo",
             "open": "Nótaí an script ({count})"
+          },
+          "banner": {
+            "approved": "Cheadaigh an cliant v{v}",
+            "changes": "D'iarr an cliant athruithe ar v{v}",
+            "who": "Freagra ó {client} · taifeadta ag {name}, {when}",
+            "editedSince": "Cuireadh an script in eagar ina dhiaidh seo: is é v{v} an leagan a cheadaigh an cliant."
+          },
+          "badge": {
+            "waiting": "Ag fanacht"
           }
         }
       }

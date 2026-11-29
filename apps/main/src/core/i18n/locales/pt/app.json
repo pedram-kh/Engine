@@ -2431,7 +2431,8 @@
           "estimate": "Duração estimada: cerca de {n} s",
           "noEstimate": "Adicione texto de áudio para ver uma estimativa",
           "setting": "O cenário geral do vídeo",
-          "settingPlaceholder": "Em casa, na cozinha, luz do dia, roupa casual, telemóvel e mala de entregas na bancada"
+          "settingPlaceholder": "Em casa, na cozinha, luz do dia, roupa casual, telemóvel e mala de entregas na bancada",
+          "estimateOver": "Duração estimada: cerca de {n} s · mais longa do que os {d} segundos escolhidos"
         },
         "hooks": {
           "title": "Ganchos",
@@ -2701,6 +2702,15 @@
           "notes": {
             "title": "Notas deste guião",
             "open": "Notas do guião ({count})"
+          },
+          "banner": {
+            "approved": "O cliente aprovou a v{v}",
+            "changes": "O cliente pediu alterações na v{v}",
+            "who": "Resposta de {client} · registada por {name}, {when}",
+            "editedSince": "O guião foi editado depois: a v{v} é o que o cliente aprovou."
+          },
+          "badge": {
+            "waiting": "À espera"
           }
         }
       }

@@ -2431,7 +2431,8 @@
           "estimate": "Aptuvenais garums: ap {n} s",
           "noEstimate": "Pievienojiet audio tekstu, lai redzētu aprēķinu",
           "setting": "Video vispārējā vide",
-          "settingPlaceholder": "Mājās virtuvē, dienasgaisma, ikdienas apģērbs, telefons un piegādes soma uz virsmas"
+          "settingPlaceholder": "Mājās virtuvē, dienasgaisma, ikdienas apģērbs, telefons un piegādes soma uz virsmas",
+          "estimateOver": "Paredzamais garums: apmēram {n} s · garāks par izvēlētajām {d} sekundēm"
         },
         "hooks": {
           "title": "Āķi",
@@ -2701,6 +2702,15 @@
           "notes": {
             "title": "Piezīmes par šo scenāriju",
             "open": "Scenārija piezīmes ({count})"
+          },
+          "banner": {
+            "approved": "Klients apstiprināja v{v}",
+            "changes": "Klients lūdza izmaiņas v{v}",
+            "who": "Atbildēja {client} · ierakstīja {name}, {when}",
+            "editedSince": "Scenārijs pēc tam tika rediģēts: klients apstiprināja versiju v{v}."
+          },
+          "badge": {
+            "waiting": "Gaida"
           }
         }
       }

@@ -2431,7 +2431,8 @@
           "estimate": "Hinnanguline pikkus: umbes {n} s",
           "noEstimate": "Hinnangu nägemiseks lisa helitekst",
           "setting": "Video üldine keskkond",
-          "settingPlaceholder": "Kodus köögis, päevavalgus, vabalt riietatud, telefon ja kulleri kott tööpinnal"
+          "settingPlaceholder": "Kodus köögis, päevavalgus, vabalt riietatud, telefon ja kulleri kott tööpinnal",
+          "estimateOver": "Hinnanguline pikkus: umbes {n} s · pikem kui valitud {d} sekundit"
         },
         "hooks": {
           "title": "Konksud",
@@ -2701,6 +2702,15 @@
           "notes": {
             "title": "Märkmed selle skripti kohta",
             "open": "Skripti märkmed ({count})"
+          },
+          "banner": {
+            "approved": "Klient kinnitas v{v}",
+            "changes": "Klient palus muudatusi versioonis v{v}",
+            "who": "Vastas {client} · salvestas {name}, {when}",
+            "editedSince": "Stsenaariumi muudeti pärast seda: klient kinnitas versiooni v{v}."
+          },
+          "badge": {
+            "waiting": "Ootel"
           }
         }
       }

@@ -2431,7 +2431,8 @@
           "estimate": "Odhadovaná dĺžka: približne {n} s",
           "noEstimate": "Pridajte zvukový text a uvidíte odhad",
           "setting": "Celkové prostredie videa",
-          "settingPlaceholder": "Doma v kuchyni, denné svetlo, bežné oblečenie, telefón a taška na rozvoz na linke"
+          "settingPlaceholder": "Doma v kuchyni, denné svetlo, bežné oblečenie, telefón a taška na rozvoz na linke",
+          "estimateOver": "Odhadovaná dĺžka: približne {n} s · dlhšia ako zvolených {d} sekúnd"
         },
         "hooks": {
           "title": "Hooky",
@@ -2701,6 +2702,15 @@
           "notes": {
             "title": "Poznámky k tomuto skriptu",
             "open": "Poznámky ku skriptu ({count})"
+          },
+          "banner": {
+            "approved": "Klient schválil v{v}",
+            "changes": "Klient požiadal o zmeny vo v{v}",
+            "who": "Odpovedal: {client} · zaznamenal {name}, {when}",
+            "editedSince": "Scenár bol po tomto upravený: v{v} je to, čo klient schválil."
+          },
+          "badge": {
+            "waiting": "Čaká sa"
           }
         }
       }

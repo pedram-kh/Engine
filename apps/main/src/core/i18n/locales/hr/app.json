@@ -2431,7 +2431,8 @@
           "estimate": "Procijenjena duljina: oko {n} s",
           "noEstimate": "Dodajte audio tekst da vidite procjenu",
           "setting": "Opći ambijent videa",
-          "settingPlaceholder": "Kod kuće u kuhinji, dnevno svjetlo, opuštena odjeća, mobitel i torba za dostavu na pultu"
+          "settingPlaceholder": "Kod kuće u kuhinji, dnevno svjetlo, opuštena odjeća, mobitel i torba za dostavu na pultu",
+          "estimateOver": "Procijenjena duljina: oko {n} s · dulje od odabranih {d} sekundi"
         },
         "hooks": {
           "title": "Hookovi",
@@ -2701,6 +2702,15 @@
           "notes": {
             "title": "Bilješke o ovoj skripti",
             "open": "Bilješke skripte ({count})"
+          },
+          "banner": {
+            "approved": "Klijent je odobrio v{v}",
+            "changes": "Klijent je zatražio izmjene u v{v}",
+            "who": "Odgovorio: {client} · zabilježio {name}, {when}",
+            "editedSince": "Skripta je nakon toga uređena: v{v} je ono što je klijent odobrio."
+          },
+          "badge": {
+            "waiting": "Čeka se"
           }
         }
       }

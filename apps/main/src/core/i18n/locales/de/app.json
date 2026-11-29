@@ -2431,7 +2431,8 @@
           "estimate": "Geschätzte Länge: etwa {n} s",
           "noEstimate": "Füge Audiotext hinzu, um eine Schätzung zu sehen",
           "setting": "Das allgemeine Setting des Videos",
-          "settingPlaceholder": "Zu Hause in der Küche, Tageslicht, lockere Kleidung, Handy und Liefertasche auf der Arbeitsplatte"
+          "settingPlaceholder": "Zu Hause in der Küche, Tageslicht, lockere Kleidung, Handy und Liefertasche auf der Arbeitsplatte",
+          "estimateOver": "Geschätzte Länge: etwa {n} s · länger als die gewählten {d} Sekunden"
         },
         "hooks": {
           "title": "Hooks",
@@ -2701,6 +2702,15 @@
           "notes": {
             "title": "Notizen zu diesem Skript",
             "open": "Skriptnotizen ({count})"
+          },
+          "banner": {
+            "approved": "Kunde hat v{v} freigegeben",
+            "changes": "Kunde hat Änderungen an v{v} verlangt",
+            "who": "Beantwortet von {client} · erfasst von {name}, {when}",
+            "editedSince": "Das Skript wurde danach bearbeitet: v{v} ist, was der Kunde freigegeben hat."
+          },
+          "badge": {
+            "waiting": "Wartet"
           }
         }
       }

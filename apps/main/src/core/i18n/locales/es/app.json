@@ -2431,7 +2431,8 @@
           "estimate": "Duración estimada: unos {n} s",
           "noEstimate": "Añade texto de audio para ver una estimación",
           "setting": "El escenario general del vídeo",
-          "settingPlaceholder": "En casa, en la cocina, luz natural, ropa informal, móvil y bolsa de reparto sobre la encimera"
+          "settingPlaceholder": "En casa, en la cocina, luz natural, ropa informal, móvil y bolsa de reparto sobre la encimera",
+          "estimateOver": "Duración estimada: unos {n} s · más larga que los {d} segundos elegidos"
         },
         "hooks": {
           "title": "Ganchos",
@@ -2701,6 +2702,15 @@
           "notes": {
             "title": "Notas de este guion",
             "open": "Notas del guion ({count})"
+          },
+          "banner": {
+            "approved": "El cliente aprobó la v{v}",
+            "changes": "El cliente pidió cambios en la v{v}",
+            "who": "Respondió {client} · registrado por {name}, {when}",
+            "editedSince": "El guion se editó después: la v{v} es lo que aprobó el cliente."
+          },
+          "badge": {
+            "waiting": "En espera"
           }
         }
       }

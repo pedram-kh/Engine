@@ -9,6 +9,7 @@ import {
   barIndex,
   barSteps,
   diffSinceVersion,
+  estimateTooLong,
   manualTargets,
   nextVersion,
   sendKind,
@@ -102,5 +103,17 @@ describe('changed since a version', () => {
       ],
     })
     expect(diffSinceVersion(frozen, now).hooks[live.hooks[0]!.id]).toBe('changed')
+  })
+})
+
+describe('estimateTooLong (PL-3.3 fix 2)', () => {
+  it('is true only when the estimate is more than 10% over the duration', () => {
+    expect(estimateTooLong(16, 30)).toBe(false)
+    expect(estimateTooLong(30, 30)).toBe(false)
+    expect(estimateTooLong(33, 30)).toBe(false)
+    expect(estimateTooLong(34, 30)).toBe(true)
+    expect(estimateTooLong(75, 30)).toBe(true)
+    expect(estimateTooLong(66, 60)).toBe(false)
+    expect(estimateTooLong(67, 60)).toBe(true)
   })
 })

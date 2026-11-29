@@ -2431,7 +2431,8 @@
           "estimate": "Szacowana długość: około {n} s",
           "noEstimate": "Dodaj tekst audio, aby zobaczyć szacunek",
           "setting": "Ogólne otoczenie wideo",
-          "settingPlaceholder": "W domu w kuchni, światło dzienne, luźne ubranie, telefon i torba dostawcy na blacie"
+          "settingPlaceholder": "W domu w kuchni, światło dzienne, luźne ubranie, telefon i torba dostawcy na blacie",
+          "estimateOver": "Szacowana długość: około {n} s · dłuższa niż wybrane {d} sekund"
         },
         "hooks": {
           "title": "Hooki",
@@ -2701,6 +2702,15 @@
           "notes": {
             "title": "Notatki do tego skryptu",
             "open": "Notatki skryptu ({count})"
+          },
+          "banner": {
+            "approved": "Klient zatwierdził v{v}",
+            "changes": "Klient poprosił o zmiany w v{v}",
+            "who": "Odpowiedział: {client} · zapisał: {name}, {when}",
+            "editedSince": "Scenariusz edytowano po tym: klient zatwierdził wersję v{v}."
+          },
+          "badge": {
+            "waiting": "Oczekuje"
           }
         }
       }

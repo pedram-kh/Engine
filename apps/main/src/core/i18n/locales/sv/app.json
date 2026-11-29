@@ -2431,7 +2431,8 @@
           "estimate": "Beräknad längd: cirka {n} s",
           "noEstimate": "Lägg till ljudtext för att se en uppskattning",
           "setting": "Videons övergripande miljö",
-          "settingPlaceholder": "Hemma i köket, dagsljus, vardagskläder, mobil och leveransväska på bänken"
+          "settingPlaceholder": "Hemma i köket, dagsljus, vardagskläder, mobil och leveransväska på bänken",
+          "estimateOver": "Beräknad längd: cirka {n} s · längre än de valda {d} sekunderna"
         },
         "hooks": {
           "title": "Hooks",
@@ -2701,6 +2702,15 @@
           "notes": {
             "title": "Anteckningar om detta manus",
             "open": "Manusanteckningar ({count})"
+          },
+          "banner": {
+            "approved": "Kunden godkände v{v}",
+            "changes": "Kunden bad om ändringar i v{v}",
+            "who": "Besvarat av {client} · registrerat av {name}, {when}",
+            "editedSince": "Manuset redigerades efter detta: v{v} är det kunden godkände."
+          },
+          "badge": {
+            "waiting": "Väntar"
           }
         }
       }

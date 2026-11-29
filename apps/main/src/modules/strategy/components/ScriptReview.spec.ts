@@ -111,13 +111,13 @@ beforeEach(() => {
 describe('the bar and the rail', () => {
   it('draws the five statuses: the pill in the bar and the label with its dot in the rail', async () => {
     const cases = [
-      ['draft', 'Draft'],
-      ['internal_review', 'Internal review'],
-      ['client_review', 'Client review'],
-      ['changes_requested', 'Changes requested'],
-      ['approved', 'Approved'],
+      ['draft', 'Draft', 'neutral'],
+      ['internal_review', 'Internal review', 'info'],
+      ['client_review', 'Client review', 'warning'],
+      ['changes_requested', 'Changes requested', 'error'],
+      ['approved', 'Approved', 'success'],
     ] as const
-    for (const [status, label] of cases) {
+    for (const [status, label, tone] of cases) {
       const w = await mountStep(makeScript(1, { status }), {
         rail: [
           makeRailCreator(1, [1], {
@@ -140,6 +140,12 @@ describe('the bar and the rail', () => {
       expect(text('[data-test="script-status-pill"]')).toBe(label)
       expect(q('[data-test="script-status-pill"]')?.getAttribute('data-status')).toBe(status)
       expect(text(`[data-test="rail-status-${SCRIPT_ID(1)}"]`)).toContain(label)
+      // PL-3.3 fix 1c: the status text carries the colour too, not only the dot.
+      expect(
+        q(`[data-test="rail-status-${SCRIPT_ID(1)}"]`)?.classList.contains(
+          `srail__status--${tone}`,
+        ),
+      ).toBe(true)
       w.unmount()
     }
   })
@@ -416,8 +422,9 @@ describe('versions', () => {
     await click('[data-test="script-versions-open"]')
     expect(text('[data-test="script-version-row-2"]')).toContain('v2')
     expect(text('[data-test="script-version-row-2"]')).toContain('Jess Manager')
-    expect(text('[data-test="script-version-decision-2"]')).toBe('Approved · Anna K.')
-    expect(text('[data-test="script-version-decision-1"]')).toBe('Changes requested · Anna K.')
+    expect(text('[data-test="script-version-decision-2"]')).toBe('Approved')
+    expect(text('[data-test="script-version-row-2"]')).toContain('Anna K.')
+    expect(text('[data-test="script-version-decision-1"]')).toBe('Changes requested')
 
     vi.mocked(strategyApi.scriptVersions).mockResolvedValue({ data: [] })
     await click('[data-test="script-versions-close"]')
@@ -567,5 +574,134 @@ describe('archive says what happens to versions', () => {
     await click('[data-test="script-archive"]')
     expect(text('[data-test="script-archive-dialog"]')).toContain('sent to the client')
     expect(strategyApi.archiveScript).not.toHaveBeenCalled()
+  })
+})
+
+describe('the decision is obvious (PL-3.3 fix 1)', () => {
+  const HOSTILE = '<img src=x onerror=alert(1)> {{ 7*7 }}\nsecond line'
+  const answer = (over: Partial<ReturnType<typeof makeVersion>['decisions'][number]> = {}) => ({
+    id: 'D1',
+    status: 'changes_requested' as const,
+    client_name: 'Anna K.',
+    note: null,
+    comment: HOSTILE,
+    comment_removed: false,
+    source: 'agency',
+    recorded_by: { name: 'Ada Admin' },
+    recorded_at: '2026-11-26T10:00:00Z',
+    ...over,
+  })
+  const scriptWith = (status: 'approved' | 'changes_requested' | 'client_review', edited = false) =>
+    makeScript(1, {
+      status,
+      review: review({
+        latest_version: 2,
+        versions: 2,
+        approved_version: status === 'approved' ? 2 : null,
+        edited_since_version: edited,
+      }),
+    })
+  function serve(s: ReturnType<typeof makeScript>, decisions: ReturnType<typeof answer>[]): void {
+    vi.mocked(strategyApi.scriptVersion).mockResolvedValue({
+      data: makeVersion(s, 2, {
+        decision: decisions[0]
+          ? {
+              status: decisions[0].status,
+              client_name: decisions[0].client_name,
+              recorded_at: decisions[0].recorded_at,
+            }
+          : null,
+        decisions,
+      }),
+    })
+  }
+
+  it('changes requested: amber banner with who, when and the whole comment as plain text; staff sees it too', async () => {
+    const s = scriptWith('changes_requested')
+    serve(s, [answer()])
+    await mountStep(s, { role: 'agency_staff' })
+    const banner = q('[data-test="script-decision-banner"]')
+    expect(banner?.getAttribute('data-status')).toBe('changes_requested')
+    expect(text('[data-test="script-decision-title"]')).toBe('Client requested changes on v2')
+    expect(text('[data-test="script-decision-who"]')).toContain('Anna K.')
+    expect(text('[data-test="script-decision-who"]')).toContain('Ada Admin')
+    expect(q('[data-test="script-decision-comment"]')?.textContent?.trim()).toBe(HOSTILE)
+    expect(q('[data-test="script-decision-banner"] img')).toBeNull()
+    expect(text('[data-test="script-decision-comment"]')).not.toContain('49')
+  })
+
+  it('approved: green banner; edited since says what was approved and does not contradict the head', async () => {
+    const s = scriptWith('approved', true)
+    serve(s, [answer({ status: 'approved', comment: null })])
+    await mountStep(s)
+    expect(q('[data-test="script-decision-banner"]')?.getAttribute('data-status')).toBe('approved')
+    expect(text('[data-test="script-decision-title"]')).toBe('Client approved v2')
+    expect(q('[data-test="script-decision-comment"]')).toBeNull()
+    expect(text('[data-test="script-decision-edited"]')).toContain('v2 is what the client approved')
+    expect(text('[data-test="script-approved-edited"]')).toContain('Approved v2')
+  })
+
+  it('no banner while a version waits for an answer, and no version is read for it', async () => {
+    const s = scriptWith('client_review')
+    serve(s, [])
+    await mountStep(s)
+    expect(q('[data-test="script-decision-banner"]')).toBeNull()
+    expect(strategyApi.scriptVersion).not.toHaveBeenCalled()
+    expect(text('[data-test="script-status-hint"], [data-test="script-editor"]')).not.toContain(
+      'Client approved',
+    )
+  })
+
+  it('a scrubbed comment shows the decision and nothing about the comment', async () => {
+    const s = scriptWith('changes_requested')
+    serve(s, [answer({ comment: null, comment_removed: true })])
+    await mountStep(s)
+    expect(text('[data-test="script-decision-title"]')).toBe('Client requested changes on v2')
+    expect(q('[data-test="script-decision-comment"]')).toBeNull()
+    expect(text('[data-test="script-decision-banner"]')).not.toContain('removed')
+  })
+
+  it('the newest answer wins when a version was answered twice', async () => {
+    const s = scriptWith('approved')
+    serve(s, [
+      answer({ id: 'D0', status: 'changes_requested', recorded_at: '2026-11-25T10:00:00Z' }),
+      answer({ id: 'D2', status: 'approved', comment: null }),
+    ])
+    await mountStep(s)
+    expect(text('[data-test="script-decision-title"]')).toBe('Client approved v2')
+  })
+
+  it('versions: a coloured badge and the comment under it, Waiting when nobody answered; the frozen head has the badge', async () => {
+    const s = scriptWith('changes_requested')
+    serve(s, [answer()])
+    const sum = (n: number, over = {}) => {
+      const { snapshot: _s, decisions: _d, ...rest } = makeVersion(s, n)
+      void _s
+      void _d
+      return { ...rest, ...over }
+    }
+    vi.mocked(strategyApi.scriptVersions).mockResolvedValue({
+      data: [
+        sum(2, {
+          decision: { status: 'changes_requested', client_name: 'Anna K.', recorded_at: 'x' },
+        }),
+        sum(1),
+      ],
+    })
+    await mountStep(s)
+    await click('[data-test="script-versions-open"]')
+    expect(q('[data-test="script-version-decision-2"]')?.getAttribute('data-kind')).toBe(
+      'changes_requested',
+    )
+    expect(q('[data-test="script-version-decision-1"]')?.getAttribute('data-kind')).toBe('waiting')
+    expect(text('[data-test="script-version-decision-1"]')).toBe('Waiting')
+    expect(q('[data-test="script-version-comment-2"]')?.textContent?.trim()).toBe(HOSTILE)
+    expect(q('[data-test="script-version-comment-1"]')).toBeNull()
+    expect(q('[data-test="script-version-row-2"] img')).toBeNull()
+
+    await click('[data-test="script-version-open-2"]')
+    expect(
+      q('[data-test="script-version-decisions"] [data-kind="changes_requested"]'),
+    ).not.toBeNull()
   })
 })

@@ -2431,7 +2431,8 @@
           "estimate": "Tul stmat: madwar {n} s",
           "noEstimate": "Żid test tal-awdjo biex tara stima",
           "setting": "L-ambjent ġenerali tal-video",
-          "settingPlaceholder": "Id-dar fil-kċina, dawl tal-jum, ħwejjeġ informali, telefon u borża tal-kunsinna fuq il-bank"
+          "settingPlaceholder": "Id-dar fil-kċina, dawl tal-jum, ħwejjeġ informali, telefon u borża tal-kunsinna fuq il-bank",
+          "estimateOver": "Tul stmat: madwar {n} s · itwal mid-{d} sekondi magħżula"
         },
         "hooks": {
           "title": "Hooks",
@@ -2701,6 +2702,15 @@
           "notes": {
             "title": "Noti dwar dan l-iskript",
             "open": "Noti tal-iskript ({count})"
+          },
+          "banner": {
+            "approved": "Il-klijent approva l-v{v}",
+            "changes": "Il-klijent talab bidliet fil-v{v}",
+            "who": "Wieġeb {client} · irreġistrat minn {name}, {when}",
+            "editedSince": "L-iskrittura ġiet editjata wara dan: il-v{v} hija dik li approva l-klijent."
+          },
+          "badge": {
+            "waiting": "Qed tistenna"
           }
         }
       }

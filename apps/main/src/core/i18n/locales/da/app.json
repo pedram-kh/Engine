@@ -2431,7 +2431,8 @@
           "estimate": "Anslået længde: ca. {n} s",
           "noEstimate": "Tilføj lydtekst for at se et estimat",
           "setting": "Videoens overordnede setting",
-          "settingPlaceholder": "Hjemme i køkkenet, dagslys, afslappet tøj, telefon og leveringstaske på bordet"
+          "settingPlaceholder": "Hjemme i køkkenet, dagslys, afslappet tøj, telefon og leveringstaske på bordet",
+          "estimateOver": "Anslået længde: ca. {n} s · længere end de valgte {d} sekunder"
         },
         "hooks": {
           "title": "Hooks",
@@ -2701,6 +2702,15 @@
           "notes": {
             "title": "Noter til dette script",
             "open": "Script-noter ({count})"
+          },
+          "banner": {
+            "approved": "Kunden godkendte v{v}",
+            "changes": "Kunden bad om ændringer i v{v}",
+            "who": "Besvaret af {client} · registreret af {name}, {when}",
+            "editedSince": "Manuskriptet er redigeret efter dette: v{v} er det, kunden godkendte."
+          },
+          "badge": {
+            "waiting": "Afventer"
           }
         }
       }

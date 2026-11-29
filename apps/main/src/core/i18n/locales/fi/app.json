@@ -2431,7 +2431,8 @@
           "estimate": "Arvioitu pituus: noin {n} s",
           "noEstimate": "Lisää äänitekstiä nähdäksesi arvion",
           "setting": "Videon yleinen ympäristö",
-          "settingPlaceholder": "Kotona keittiössä, päivänvalo, rennot vaatteet, puhelin ja kuljetuslaukku tasolla"
+          "settingPlaceholder": "Kotona keittiössä, päivänvalo, rennot vaatteet, puhelin ja kuljetuslaukku tasolla",
+          "estimateOver": "Arvioitu pituus: noin {n} s · pidempi kuin valitut {d} sekuntia"
         },
         "hooks": {
           "title": "Koukut",
@@ -2701,6 +2702,15 @@
           "notes": {
             "title": "Muistiinpanot tästä käsikirjoituksesta",
             "open": "Käsikirjoituksen muistiinpanot ({count})"
+          },
+          "banner": {
+            "approved": "Asiakas hyväksyi version v{v}",
+            "changes": "Asiakas pyysi muutoksia versioon v{v}",
+            "who": "Vastasi {client} · kirjannut {name}, {when}",
+            "editedSince": "Käsikirjoitusta muokattiin tämän jälkeen: asiakas hyväksyi version v{v}."
+          },
+          "badge": {
+            "waiting": "Odottaa"
           }
         }
       }

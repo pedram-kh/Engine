@@ -4,14 +4,20 @@
  * and what they wrote. "Open" shows that version READ-ONLY (a banner says it is frozen; there is no field to edit) beside what
  * changed in the live script since. Opening it does not touch the live script or its status. Names, comments and notes are text.
  */
-import type { ScriptVersion, ScriptVersionSummary, WaveScript } from '@catalyst/api-client'
+import type {
+  ScriptRecordedDecision,
+  ScriptVersion,
+  ScriptVersionSummary,
+  WaveScript,
+} from '@catalyst/api-client'
 import { ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import { creatorLabel } from '@/core/creators/creatorLabel'
 import { strategyApi, type WaveScope } from '../api/strategy.api'
-import { statusTone } from '../scriptReviewLogic'
+import { newestDecision } from '../scriptReviewLogic'
 import { strategyErrorMessage } from '../strategyErrors'
+import ScriptDecisionBadge from './ScriptDecisionBadge.vue'
 import ScriptVersionView from './ScriptVersionView.vue'
 
 const props = defineProps<{
@@ -33,6 +39,8 @@ const loading = ref(false)
 const error = ref<string | null>(null)
 const open = ref<ScriptVersion | null>(null)
 const opening = ref<number | null>(null)
+/** The newest recorded answer of each version that has one, with its comment (the list itself carries only the status). */
+const answers = ref<Record<number, ScriptRecordedDecision | undefined>>({})
 let ticket = 0
 
 const when = (iso: string): string =>
@@ -46,12 +54,32 @@ async function loadList(): Promise<void> {
   error.value = null
   try {
     const res = await strategyApi.scriptVersions(props.scope, props.scriptId)
-    if (mine === ticket) list.value = res.data
+    if (mine === ticket) {
+      list.value = res.data
+      void loadAnswers(mine, res.data)
+    }
   } catch (err) {
     if (mine === ticket) error.value = strategyErrorMessage(err, t)
   } finally {
     if (mine === ticket) loading.value = false
   }
+}
+
+async function loadAnswers(mine: number, versions: ScriptVersionSummary[]): Promise<void> {
+  const found: Record<number, ScriptRecordedDecision | undefined> = {}
+  await Promise.all(
+    versions
+      .filter((v) => v.decision !== null)
+      .map(async (v) => {
+        try {
+          const one = (await strategyApi.scriptVersion(props.scope, props.scriptId, v.number)).data
+          found[v.number] = newestDecision(one.decisions) ?? undefined
+        } catch {
+          // The row still shows the badge and the name; only the comment is missing.
+        }
+      }),
+  )
+  if (mine === ticket) answers.value = found
 }
 
 async function openVersion(n: number): Promise<void> {
@@ -149,17 +177,20 @@ function forName(v: ScriptVersionSummary): string | null {
                 <span class="vlist__num">v{{ v.number }}</span>
                 <span class="vlist__who">{{ who(v) }}</span>
                 <span v-if="forName(v) !== null" class="vlist__for">{{ forName(v) }}</span>
-                <span
-                  v-if="v.decision !== null"
-                  class="vlist__dec"
-                  :class="`vlist__dec--${statusTone(v.decision.status)}`"
+                <ScriptDecisionBadge
+                  :kind="v.decision === null ? 'waiting' : v.decision.status"
                   :data-test="`script-version-decision-${v.number}`"
-                  >{{ t(`app.strategy.scripts.review.status.${v.decision.status}`) }} ·
-                  {{ v.decision.client_name }}</span
-                >
-                <span v-else class="vlist__none">{{
-                  t('app.strategy.scripts.review.versions.noDecision')
+                />
+                <span v-if="v.decision !== null" class="vlist__who">{{
+                  v.decision.client_name
                 }}</span>
+                <p
+                  v-if="answers[v.number]?.comment"
+                  class="vlist__comment"
+                  :data-test="`script-version-comment-${v.number}`"
+                >
+                  {{ answers[v.number]?.comment }}
+                </p>
               </div>
               <v-btn
                 variant="outlined"
@@ -179,10 +210,13 @@ function forName(v: ScriptVersionSummary): string | null {
             <span>{{ t('app.strategy.scripts.review.versions.frozen', { v: open.number }) }}</span>
           </div>
           <p class="vlist__who mb-3" data-test="script-version-sent">{{ who(open) }}</p>
+          <p v-if="open.decisions.length === 0" class="mb-3" data-test="script-version-waiting">
+            <ScriptDecisionBadge kind="waiting" />
+          </p>
           <ul v-if="open.decisions.length > 0" class="dlist" data-test="script-version-decisions">
             <li v-for="d in open.decisions" :key="d.id" class="dlist__row">
-              <strong>{{ t(`app.strategy.scripts.review.status.${d.status}`) }}</strong>
-              · {{ d.client_name }} · {{ when(d.recorded_at) }}
+              <ScriptDecisionBadge :kind="d.status" />
+              {{ d.client_name }} · {{ when(d.recorded_at) }}
               <p v-if="d.comment" class="dlist__text" data-test="script-version-comment">
                 {{ d.comment }}
               </p>
@@ -233,6 +267,7 @@ function forName(v: ScriptVersionSummary): string | null {
   border-radius: 10px;
 }
 .vlist__main {
+  flex: 1 1 auto;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -249,20 +284,12 @@ function forName(v: ScriptVersionSummary): string | null {
   color: rgb(var(--v-theme-on-surface-variant));
   overflow-wrap: anywhere;
 }
-.vlist__dec {
-  padding: 1px 8px;
-  border-radius: 9999px;
-  font-size: 12px;
-  font-weight: 600;
+.vlist__comment {
+  flex: 1 0 100%;
+  margin: 2px 0 0;
+  font-size: 13px;
+  white-space: pre-wrap;
   overflow-wrap: anywhere;
-}
-.vlist__dec--success {
-  background: rgba(var(--v-theme-success), 0.16);
-  color: rgb(var(--v-theme-success));
-}
-.vlist__dec--error {
-  background: rgba(var(--v-theme-error), 0.16);
-  color: rgb(var(--v-theme-error));
 }
 .frozen {
   display: flex;

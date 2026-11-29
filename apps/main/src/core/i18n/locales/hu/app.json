@@ -2431,7 +2431,8 @@
           "estimate": "Becsült hossz: kb. {n} mp",
           "noEstimate": "Adj hozzá hangszöveget a becsléshez",
           "setting": "A videó általános helyszíne",
-          "settingPlaceholder": "Otthon a konyhában, nappali fény, hétköznapi ruha, telefon és kiszállítótáska a pulton"
+          "settingPlaceholder": "Otthon a konyhában, nappali fény, hétköznapi ruha, telefon és kiszállítótáska a pulton",
+          "estimateOver": "Becsült hossz: kb. {n} mp · hosszabb a választott {d} másodpercnél"
         },
         "hooks": {
           "title": "Hookok",
@@ -2701,6 +2702,15 @@
           "notes": {
             "title": "Jegyzetek ehhez a forgatókönyvhöz",
             "open": "A forgatókönyv jegyzetei ({count})"
+          },
+          "banner": {
+            "approved": "Az ügyfél jóváhagyta a v{v} verziót",
+            "changes": "Az ügyfél módosításokat kért a v{v} verzión",
+            "who": "Válaszolt: {client} · rögzítette: {name}, {when}",
+            "editedSince": "A forgatókönyvet ezután szerkesztették: az ügyfél a v{v} verziót hagyta jóvá."
+          },
+          "badge": {
+            "waiting": "Várakozik"
           }
         }
       }
