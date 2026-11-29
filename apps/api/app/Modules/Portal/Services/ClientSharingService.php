@@ -9,6 +9,8 @@ use App\Modules\Audit\Facades\Audit;
 use App\Modules\Brands\Models\Brand;
 use App\Modules\Identity\Models\User;
 use App\Modules\Portal\Enums\ShareSection;
+use App\Modules\Portal\Models\ClientPerson;
+use App\Modules\Portal\Models\ClientSectionView;
 use App\Modules\Portal\Models\WaveClientConcept;
 use App\Modules\Portal\Models\WaveClientCreator;
 use App\Modules\Portal\Models\WaveClientShare;
@@ -142,6 +144,12 @@ final class ClientSharingService
         $slots = WaveCreator::query()->where('wave_id', $wave->id)->orderBy('slot')->get()->groupBy('market_id');
         $conceptRows = WaveConcept::query()->where('wave_id', $wave->id)->orderBy('position')->orderBy('id')->get()->groupBy('market_id');
 
+        // The seen record: per section (and market), who of the brand's people read it and when. Names are the agency's own client list.
+        $seen = ClientSectionView::query()->where('wave_id', $wave->id)->orderBy('first_seen_at')->get();
+        $people = ClientPerson::query()->whereIn('id', $seen->pluck('client_person_id')->unique())->get()->keyBy('id');
+        $seenOf = static fn (string $section, ?int $marketId): array => $seen->filter(static fn (ClientSectionView $v): bool => $v->section === $section && $v->market_id === $marketId && $people->has($v->client_person_id))
+            ->map(static fn (ClientSectionView $v): array => ['person' => $people->get($v->client_person_id)->ulid, 'name' => $people->get($v->client_person_id)->name, 'first_seen_at' => $v->first_seen_at->toIso8601String(), 'last_seen_at' => $v->last_seen_at->toIso8601String(), 'views' => $v->views])->values()->all();
+
         $markets = [];
         foreach (WaveMarket::query()->where('wave_id', $wave->id)->orderBy('position')->orderBy('id')->get() as $market) {
             $sections = [];
@@ -155,6 +163,7 @@ final class ClientSharingService
                 'code' => $market->code,
                 'name' => $market->name,
                 'sections' => $sections,
+                'seen' => collect(ShareSection::cases())->filter(static fn (ShareSection $s): bool => $s->perMarket())->mapWithKeys(static fn (ShareSection $s): array => [$s->value => $seenOf($s->value, $market->id)])->all(),
                 'creators' => $slots->get($market->id, collect())->map(static fn (WaveCreator $c): array => ['id' => $c->ulid, 'slot_code' => $c->slot_code, 'put_forward' => $creators->has($c->id)])->values()->all(),
                 'concepts' => $conceptRows->get($market->id, collect())->map(static fn (WaveConcept $c): array => ['id' => $c->ulid, 'number' => $c->position, 'put_forward' => $concepts->has($c->id)])->values()->all(),
             ];
@@ -163,6 +172,7 @@ final class ClientSharingService
         return [
             'wave' => ['id' => $wave->ulid],
             'usps' => $shares->contains(static fn (WaveClientShare $r): bool => $r->section === ShareSection::Usps->value),
+            'usps_seen' => $seenOf(ShareSection::Usps->value, null),
             'markets' => $markets,
         ];
     }

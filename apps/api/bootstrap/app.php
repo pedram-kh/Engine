@@ -15,6 +15,7 @@ use App\Modules\Audit\Http\Middleware\RequireActionReason;
 use App\Modules\Identity\Http\Middleware\EnforceImpersonation;
 use App\Modules\Identity\Http\Middleware\SetLocale;
 use App\Modules\Identity\Http\Middleware\UseAdminSessionCookie;
+use App\Modules\Portal\Console\PruneSeenRecords;
 use App\Modules\Portal\Http\Middleware\UsePortalSession;
 use App\Modules\Strategy\Console\SweepPendingConceptImages;
 use App\Modules\Strategy\Console\SweepPendingScriptImages;
@@ -74,6 +75,9 @@ return Application::configure(basePath: dirname(__DIR__))
         // PL-3.2b: the same for script reference images (abandoned reservations: object first, then the row). A SECOND scheduler
         // entry for the merge list ("must confirm before `pl` is merged"): without the scheduler they pile up as invisible rows.
         $schedule->command(SweepPendingScriptImages::class)->everyFifteenMinutes()->withoutOverlapping();
+
+        // PL-4.2: the seen record of the brand's people is kept 12 months. A THIRD scheduler entry for the merge list; without it rows only pile up (nothing breaks).
+        $schedule->command(PruneSeenRecords::class)->daily();
     })
     ->withMiddleware(function (Middleware $middleware): void {
         // Sanctum SPA cookie auth. EnsureFrontendRequestsAreStateful is

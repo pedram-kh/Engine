@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 namespace App\Modules\Portal\Http\Controllers;
 
+use App\Modules\Portal\Enums\ShareSection;
 use App\Modules\Portal\Http\PortalResponse;
 use App\Modules\Portal\Models\ClientPerson;
+use App\Modules\Portal\Services\SeenRecorder;
 use App\Modules\Portal\Services\SharedWaveView;
 use App\Modules\Waves\Models\Wave;
 use Illuminate\Http\JsonResponse;
@@ -18,7 +20,7 @@ use Illuminate\Http\Request;
  */
 final class PortalWaveController
 {
-    public function __construct(private readonly SharedWaveView $view) {}
+    public function __construct(private readonly SharedWaveView $view, private readonly SeenRecorder $seen) {}
 
     public function waves(Request $request): JsonResponse
     {
@@ -38,42 +40,57 @@ final class PortalWaveController
     {
         $w = $this->find($request, $wave);
 
-        return PortalResponse::data($w === null ? null : $this->view->usps($w));
+        return PortalResponse::data($this->seen($request, $w, ShareSection::Usps, null, $w === null ? null : $this->view->usps($w)));
     }
 
     public function personas(Request $request, string $wave, string $market): JsonResponse
     {
         $w = $this->find($request, $wave);
 
-        return PortalResponse::data($w === null ? null : $this->view->personas($w, $market));
+        return PortalResponse::data($this->seen($request, $w, ShareSection::Personas, $market, $w === null ? null : $this->view->personas($w, $market)));
     }
 
     public function matrix(Request $request, string $wave, string $market): JsonResponse
     {
         $w = $this->find($request, $wave);
 
-        return PortalResponse::data($w === null ? null : $this->view->matrix($w, $market));
+        return PortalResponse::data($this->seen($request, $w, ShareSection::Matrix, $market, $w === null ? null : $this->view->matrix($w, $market)));
     }
 
     public function concepts(Request $request, string $wave, string $market): JsonResponse
     {
         $w = $this->find($request, $wave);
 
-        return PortalResponse::data($w === null ? null : $this->view->concepts($w, $market));
+        return PortalResponse::data($this->seen($request, $w, ShareSection::Concepts, $market, $w === null ? null : $this->view->concepts($w, $market)));
     }
 
     public function creators(Request $request, string $wave, string $market): JsonResponse
     {
         $w = $this->find($request, $wave);
 
-        return PortalResponse::data($w === null ? null : $this->view->creators($w, $market));
+        return PortalResponse::data($this->seen($request, $w, ShareSection::Creators, $market, $w === null ? null : $this->view->creators($w, $market)));
     }
 
     public function script(Request $request, string $wave, string $market, string $creator, string $script): JsonResponse
     {
         $w = $this->find($request, $wave);
 
-        return PortalResponse::data($w === null ? null : $this->view->script($w, $market, $creator, $script));
+        return PortalResponse::data($this->seen($request, $w, ShareSection::Scripts, $market, $w === null ? null : $this->view->script($w, $market, $creator, $script)));
+    }
+
+    /**
+     * Records that the signed-in person read a section, only when it answered with content (a miss is never "seen"), and passes the answer on.
+     *
+     * @param  array<string, mixed>|null  $answer
+     * @return array<string, mixed>|null
+     */
+    private function seen(Request $request, ?Wave $wave, ShareSection $section, ?string $market, ?array $answer): ?array
+    {
+        if ($wave !== null && $answer !== null) {
+            $this->seen->record($this->person($request), $wave, $section, $market);
+        }
+
+        return $answer;
     }
 
     private function person(Request $request): ClientPerson

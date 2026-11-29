@@ -47,3 +47,12 @@ Both directions run over every route found in the route table, so the 13 new por
 | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
 | A. the preview's matrix built by the personas builder                                                                                                                                          | the parity test fails                                                        |
 | B. the brand ownership check removed from the preview (first run: NOT caught, because the wave lookup also filters by brand; a brand of another agency under this agency's URL was not tested) | a test was added (another agency's brand on the home preview); then it fails |
+
+## S8 — the seen record (`SeenRecordTest`, sqlite memory; each break reverted)
+
+| Break                                                                                                                                                                   | Result                                      |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------- |
+| A. the five-minute throttle removed                                                                                                                                     | the write-and-throttle test fails           |
+| B. a miss (unshared section) recorded as seen (first run: NOT caught, because the test made the misses before it cleared the table; the order was fixed)                | after the fix the "never writes" test fails |
+| C. the preview writes a row                                                                                                                                             | the "never writes" test fails               |
+| D. deleted with the person: not break-reverted; it is a database foreign key (`ON DELETE CASCADE`), tested by deleting the person on sqlite and on Postgres `pl42_test` |

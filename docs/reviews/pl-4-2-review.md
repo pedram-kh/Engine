@@ -10,3 +10,4 @@ One line per S-step.
 - S5 done (local): 5 image routes (concept file/thumbnail, script file/thumbnail, creator photo), streamed, no-store; PortalImageTest 4 tests, 4 break-reverts (one gap found and closed).
 - S6 done (local): wall pin lists the 13 new portal routes; old no-id rule replaced by the same-404 rule; both directions run over every route; 3 break-reverts logged.
 - S7 done (local): 13 preview routes on the agency stack, the same builder; ClientPreviewTest 3 tests, parity over 15+ routes x 3 roles; 2 break-reverts (one gap closed).
+- S8 done (local): SeenRecorder on the five section routes (not Home, header, images, preview, misses); throttle 5 min; agency read in the sharing state (usps_seen and per market seen); daily portal:prune-seen (12 months; a scheduler entry for the merge list); SeenRecordTest 5 tests.

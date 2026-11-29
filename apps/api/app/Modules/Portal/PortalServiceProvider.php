@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Modules\Portal;
 
+use App\Modules\Portal\Console\PruneSeenRecords;
 use App\Modules\Portal\Events\ClientCodeIssued;
 use App\Modules\Portal\Events\ClientPersonInvited;
 use App\Modules\Portal\Features\PortalEnabled;
@@ -34,6 +35,9 @@ final class PortalServiceProvider extends ServiceProvider
         Gate::policy(ClientPerson::class, ClientAccessPolicy::class);
         Gate::policy(WaveClientShare::class, ClientSharingPolicy::class);
         Feature::define(PortalEnabled::NAME, PortalEnabled::default());
+        if ($this->app->runningInConsole()) {
+            $this->commands([PruneSeenRecords::class]);
+        }
 
         // PL-4.1 ruling 10: registered first, always, in every environment (it is a no-op in production).
         Event::listen(MessageSending::class, BlockPortalMailOutsideProduction::class);
