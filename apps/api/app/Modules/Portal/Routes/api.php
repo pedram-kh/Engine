@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Modules\Portal\Http\Controllers\ClientAccessController;
+use App\Modules\Portal\Http\Controllers\ClientPreviewController;
 use App\Modules\Portal\Http\Controllers\ClientSharingController;
 use App\Modules\Portal\Http\Controllers\PortalAuthController;
 use App\Modules\Portal\Http\Controllers\PortalImageController;
@@ -70,4 +71,21 @@ Route::middleware(['auth:web', 'tenancy.agency', 'tenancy'])
         Route::put('brands/{brand}/waves/{wave}/client-sharing/sections', [ClientSharingController::class, 'section'])->withTrashed()->name('client-sharing.section');
         Route::put('brands/{brand}/waves/{wave}/client-sharing/creators/{slot}', [ClientSharingController::class, 'creator'])->withTrashed()->name('client-sharing.creator');
         Route::put('brands/{brand}/waves/{wave}/client-sharing/concepts/{concept}', [ClientSharingController::class, 'concept'])->withTrashed()->name('client-sharing.concept');
+
+        // PL-4.2 (S7): PREVIEW AS CLIENT. The same builder as the portal, on the agency stack: any agency role, no client session, never a "seen" row.
+        Route::get('brands/{brand}/client-preview', [ClientPreviewController::class, 'home'])->withTrashed()->name('client-preview.home');
+        Route::prefix('brands/{brand}/waves/{wave}/client-preview')->group(function (): void {
+            Route::get('/', [ClientPreviewController::class, 'wave'])->withTrashed()->name('client-preview.wave');
+            Route::get('usps', [ClientPreviewController::class, 'usps'])->withTrashed()->name('client-preview.usps');
+            Route::get('markets/{market}/personas', [ClientPreviewController::class, 'personas'])->withTrashed()->name('client-preview.personas');
+            Route::get('markets/{market}/matrix', [ClientPreviewController::class, 'matrix'])->withTrashed()->name('client-preview.matrix');
+            Route::get('markets/{market}/concepts', [ClientPreviewController::class, 'concepts'])->withTrashed()->name('client-preview.concepts');
+            Route::get('markets/{market}/creators', [ClientPreviewController::class, 'creators'])->withTrashed()->name('client-preview.creators');
+            Route::get('markets/{market}/creators/{creator}/scripts/{script}', [ClientPreviewController::class, 'script'])->withTrashed()->name('client-preview.script');
+            Route::get('markets/{market}/concepts/{concept}/images/{image}/file', [ClientPreviewController::class, 'conceptFile'])->withTrashed()->name('client-preview.concept-image');
+            Route::get('markets/{market}/concepts/{concept}/images/{image}/thumbnail', [ClientPreviewController::class, 'conceptThumbnail'])->withTrashed()->name('client-preview.concept-image-thumbnail');
+            Route::get('markets/{market}/creators/{creator}/scripts/{script}/images/{image}/file', [ClientPreviewController::class, 'scriptFile'])->withTrashed()->name('client-preview.script-image');
+            Route::get('markets/{market}/creators/{creator}/scripts/{script}/images/{image}/thumbnail', [ClientPreviewController::class, 'scriptThumbnail'])->withTrashed()->name('client-preview.script-image-thumbnail');
+            Route::get('markets/{market}/creators/{creator}/photo', [ClientPreviewController::class, 'photo'])->withTrashed()->name('client-preview.creator-photo');
+        });
     });
