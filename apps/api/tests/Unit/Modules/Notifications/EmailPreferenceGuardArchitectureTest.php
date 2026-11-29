@@ -47,6 +47,7 @@ function emailGuardAllowlist(): array
         'app/Modules/Creators/Services/IncompleteCreatorNudgeService.php' => 'Onboarding nudge with its own kill-switch flag and its own once-only ledger; no NotificationType. A preference surface for it is a separate decision.',
         'app/Modules/Agencies/Http/Controllers/CreatorBlacklistController.php' => 'Account-level blacklist notice. No type.',
         'app/Modules/Agencies/Http/Controllers/AgencyConnectionRequestController.php' => 'Connection-request mail. No type; relation lifecycle, always on.',
+        'app/Modules/Portal/Mail/PortalMailer.php' => 'PL-4.1 client portal: the invitation and the one-time sign-in code to a client person. A client person has no user, no notification types and no preferences; the code mail is the only way in and must always arrive. Outside production it can only reach the local catcher (see PortalMailGuardTest).',
         // ── Always-on by ruling (preference: null in the FE registry) ──
         'app/Modules/Creators/Http/Controllers/Admin/AdminCreatorController.php' => 'creator.approved / creator.rejected — account-lifecycle transactional, always on (AH-101 Q2).',
         'app/Modules/Creators/Http/Controllers/Admin/AdminCreatorConnectionController.php' => 'agency_creator_relation.* — admin-initiated relation events, always on (`preference: null`).',
