@@ -14,22 +14,22 @@ use Tests\TestCase;
 
 uses(TestCase::class, RefreshDatabase::class);
 
-it('seeds three people in the three states, the same address on two brands, made-up addresses only, flag off, nothing sent; idempotent', function (): void {
+it('seeds three people in the three states, the same address on two brands, a second brand of the same agency, made-up addresses only, flag off, nothing sent; idempotent', function (): void {
     Mail::fake();
     $this->seed(Pl41WalkSeeder::class);
 
     $people = ClientPerson::query()->withoutGlobalScopes()->get();
-    expect($people)->toHaveCount(4)
+    expect($people)->toHaveCount(5)
         ->and($people->pluck('email_normalized')->every(fn ($e) => str_ends_with($e, '@client.example.test')))->toBeTrue()
         ->and($people->where('email_normalized', Pl41WalkSeeder::INES)->pluck('brand_id')->unique())->toHaveCount(2)
         ->and($people->where('brand_id', $people->firstOrFail()->brand_id)->pluck('status')->sort()->values()->all())->toContain('invited', 'active', 'removed')
-        ->and(DB::table('brand_portals')->count())->toBe(2)
+        ->and(DB::table('brand_portals')->count())->toBe(3)
         ->and(Feature::active(PortalEnabled::NAME))->toBeFalse();
     Mail::assertNothingQueued();
     Mail::assertNothingSent();
 
     $this->seed(Pl41WalkSeeder::class);
-    expect(ClientPerson::query()->withoutGlobalScopes()->count())->toBe(4);
+    expect(ClientPerson::query()->withoutGlobalScopes()->count())->toBe(5);
 });
 
 it('cleans up fully, twice, and when it never ran', function (): void {

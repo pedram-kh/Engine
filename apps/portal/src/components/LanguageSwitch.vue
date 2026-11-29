@@ -30,6 +30,8 @@ function onChange(next: string): void {
 
 <style scoped>
 .portal-language {
+  /* Vuetify gives an input `flex: 1 1 auto`; in the frame's column that stretched the select to the whole page height. */
+  flex: none;
   min-width: 150px;
   max-width: 190px;
 }

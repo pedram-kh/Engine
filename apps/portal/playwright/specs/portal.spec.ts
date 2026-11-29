@@ -186,6 +186,9 @@ test('the language follows the browser and has a switch', async ({ browser }) =>
   const page = await context.newPage()
   await page.goto('/b/not-a-real-link')
   await expect(page.locator('[data-test="portal-language"]')).toBeVisible()
+  // Found in the real browser pass: the select once stretched to the whole page height inside the column frame.
+  const box = await page.locator('[data-test="portal-language"]').boundingBox()
+  expect(box?.height ?? 999).toBeLessThan(80)
   await expect(page.locator('html')).toHaveAttribute('lang', /^de/)
   await context.close()
   void tag

@@ -20,7 +20,8 @@ use RuntimeException;
  *
  *   - a portal address,
  *   - Ines (Invited), Marta (Active: signed in once, written straight to the table), Oskar (Access removed),
- *   - and the SAME address as Ines on the brand of Agency B (a second, unrelated person).
+ *   - and the SAME address as Ines on the brand of Agency B (a second, unrelated person),
+ *   - and (stage 2) a SECOND brand of Agency A, "Bolt Snacks", with Dora (Invited): the "another brand's link" check.
  *
  * Every address is made up, on the reserved `client.example.test` domain; nothing is ever sent (the mail guard would only allow the
  * local catcher outside production, and the portal flag is left OFF, so the invitation listener sends nothing). Touches no feature flag.
@@ -39,6 +40,8 @@ final class Pl41WalkSeeder extends Seeder
     public const string MARTA = 'marta'.self::DOMAIN;
 
     public const string OSKAR = 'oskar'.self::DOMAIN;
+
+    public const string DORA = 'dora'.self::DOMAIN;
 
     public function run(): void
     {
@@ -68,6 +71,9 @@ final class Pl41WalkSeeder extends Seeder
         $address = app(BrandPortalAddress::class);
         $address->ensure($brandA);
         $address->ensure($brandB);
+        $snacks = Brand::query()->where('agency_id', $agencyA->id)->where('name', 'Bolt Snacks')->first()
+            ?? Brand::factory()->forAgency($agencyA->id)->create(['name' => 'Bolt Snacks', 'slug' => 'pl41-bolt-snacks', 'color' => 'orange']);
+        $address->ensure($snacks);
 
         $ines = $service->add($agencyA, $brandA, $adminA, 'Ines Client', self::INES);
         $marta = $service->add($agencyA, $brandA, $adminA, 'Marta Client', self::MARTA);
@@ -76,8 +82,9 @@ final class Pl41WalkSeeder extends Seeder
         // Marta has signed in once (no code was ever sent): active, as the list shows her.
         DB::table('client_people')->where('id', $marta->id)->update(['status' => ClientPerson::STATUS_ACTIVE, 'activated_at' => now()]);
         $service->add($agencyB, $brandB, $adminB, 'Ines (other agency)', self::INES);
+        $service->add($agencyA, $snacks, $adminA, 'Dora Client', self::DORA);
 
-        $this->say('PL-4.1 walk data: portal address '.$address->url($address->ensure($brandA)->public_key).' (Bolt Food), 3 people on it, the same address as Ines on Agency B.');
+        $this->say('PL-4.1 walk data: portal address '.$address->url($address->ensure($brandA)->public_key).' (Bolt Food), 3 people on it, the same address as Ines on Agency B, and a second brand (Bolt Snacks) with Dora: '.$address->url($address->ensure($snacks)->public_key).'.');
         $this->say('Sign-in codes are not sent anywhere: watch the local mail catcher, or read them from the test client. Flags are OFF.');
     }
 
