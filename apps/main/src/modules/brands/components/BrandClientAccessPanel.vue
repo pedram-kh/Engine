@@ -248,36 +248,39 @@ defineExpose({ load })
             {{ p.attributes.email }}
           </div>
         </div>
-        <div class="client-access__meta">
-          <v-chip
-            size="small"
-            variant="tonal"
-            :color="
-              p.attributes.status === 'active'
-                ? 'success'
-                : p.attributes.status === 'invited'
-                  ? 'info'
-                  : undefined
-            "
-            data-test="client-access-status"
-          >
-            {{ t(`app.clientAccess.status.${p.attributes.status}`) }}
-          </v-chip>
-          <span class="text-caption text-medium-emphasis" data-test="client-access-last">
-            {{
-              p.attributes.last_sign_in_at === null
-                ? t('app.clientAccess.neverSignedIn')
-                : t('app.clientAccess.lastSignIn', {
-                    date: formatDateTime(p.attributes.last_sign_in_at, locale, {
-                      dateStyle: 'medium',
-                    }),
-                  })
-            }}
-          </span>
-        </div>
+        <v-chip
+          class="client-access__pill"
+          size="small"
+          variant="tonal"
+          :color="
+            p.attributes.status === 'active'
+              ? 'success'
+              : p.attributes.status === 'invited'
+                ? 'info'
+                : undefined
+          "
+          data-test="client-access-status"
+        >
+          {{ t(`app.clientAccess.status.${p.attributes.status}`) }}
+        </v-chip>
+        <span
+          class="text-caption text-medium-emphasis client-access__last"
+          data-test="client-access-last"
+        >
+          {{
+            p.attributes.last_sign_in_at === null
+              ? t('app.clientAccess.neverSignedIn')
+              : t('app.clientAccess.lastSignIn', {
+                  date: formatDateTime(p.attributes.last_sign_in_at, locale, {
+                    dateStyle: 'medium',
+                  }),
+                })
+          }}
+        </span>
         <div v-if="canManage" class="client-access__actions">
           <v-btn
             v-if="p.attributes.status !== 'removed'"
+            class="client-access__slot-1"
             variant="text"
             size="small"
             :disabled="busyId === p.id"
@@ -288,6 +291,7 @@ defineExpose({ load })
           </v-btn>
           <v-btn
             v-if="p.attributes.status !== 'removed'"
+            class="client-access__slot-2"
             variant="text"
             size="small"
             color="warning"
@@ -299,6 +303,7 @@ defineExpose({ load })
           </v-btn>
           <v-btn
             v-if="p.attributes.status === 'removed'"
+            class="client-access__slot-1"
             variant="text"
             size="small"
             :disabled="busyId === p.id"
@@ -309,6 +314,7 @@ defineExpose({ load })
           </v-btn>
           <v-btn
             v-if="canDelete && p.attributes.status === 'removed'"
+            class="client-access__slot-2"
             variant="text"
             size="small"
             color="error"
@@ -445,30 +451,67 @@ defineExpose({ load })
   margin: 0;
   padding: 0;
 }
+.client-access__list {
+  container-type: inline-size;
+}
+/* One grid for every row, so the same column sits at the same place in every row (PL-4.1 walk fix 1).
+ * Wide: name and email | status | last sign-in | actions. Medium (the Brand page's side column at 1600): the first three on one line,
+ * the actions under them in two fixed slots. Narrow: everything stacked, left-aligned. */
 .client-access__row {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 120px 176px;
+  grid-template-areas:
+    'who pill last'
+    'actions actions actions';
   align-items: center;
-  gap: 8px 16px;
+  column-gap: 16px;
+  row-gap: 4px;
   padding: 12px 0;
   border-top: 1px solid rgba(var(--v-border-color), var(--v-border-opacity));
 }
 .client-access__who {
-  flex: 1 1 200px;
+  grid-area: who;
   min-width: 0;
 }
 .client-access__email {
   overflow-wrap: anywhere;
 }
-.client-access__meta {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 4px;
+.client-access__pill {
+  grid-area: pill;
+  justify-self: start;
+}
+.client-access__last {
+  grid-area: last;
 }
 .client-access__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
+  grid-area: actions;
+  display: grid;
+  grid-template-columns: 120px 104px;
+  justify-content: end;
+  justify-items: end;
+  column-gap: 4px;
+}
+.client-access__slot-1 {
+  grid-column: 1;
+}
+.client-access__slot-2 {
+  grid-column: 2;
+}
+@container (min-width: 760px) {
+  .client-access__row {
+    grid-template-columns: minmax(0, 1fr) 120px 176px 228px;
+    grid-template-areas: 'who pill last actions';
+  }
+}
+@container (max-width: 420px) {
+  .client-access__row {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'who' 'pill' 'last' 'actions';
+    row-gap: 6px;
+  }
+  .client-access__actions {
+    justify-content: start;
+    justify-items: start;
+  }
 }
 </style>

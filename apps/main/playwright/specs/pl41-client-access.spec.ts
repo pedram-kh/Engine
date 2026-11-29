@@ -257,3 +257,40 @@ test('on a phone nothing inside the card sticks out of the card', async ({ page,
   })
   expect(outside).toEqual([])
 })
+
+for (const [label, size] of [
+  ['1600 wide', DESKTOP],
+  ['390 wide', PHONE],
+] as const) {
+  test(`the status pills line up at one left edge in every row (${label})`, async ({
+    page,
+    request,
+  }) => {
+    await setup(page, request, 'admin', size)
+    await addPerson(page, 'Ann Short', address('ann'))
+    await addPerson(
+      page,
+      'Bertram A Rather Long Name Client',
+      address('bertram.with.a.long.address'),
+    )
+    await addPerson(page, 'Cy', address('cy'))
+    const rows = page.locator('[data-test^="client-access-row-"]')
+    await expect(rows).toHaveCount(3)
+    // Two different pill texts, so two different pill widths: "Invited" and "Access removed".
+    await rows.nth(1).locator(dt('client-access-remove')).click()
+    await page.locator(dt('client-access-remove-confirm')).click()
+    await expect(rows.nth(1).locator(dt('client-access-status'))).toHaveText('Access removed')
+    const edges = await rows.evaluateAll((list) =>
+      list.map((row) => {
+        const left = (selector: string) =>
+          Math.round(row.querySelector(selector)!.getBoundingClientRect().left * 10) / 10
+        return {
+          pill: left('[data-test="client-access-status"]'),
+          last: left('[data-test="client-access-last"]'),
+        }
+      }),
+    )
+    expect(new Set(edges.map((e) => e.pill)).size).toBe(1)
+    expect(new Set(edges.map((e) => e.last)).size).toBe(1)
+  })
+}
