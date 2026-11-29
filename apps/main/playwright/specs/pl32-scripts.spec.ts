@@ -230,13 +230,18 @@ test.describe('Scripts step', () => {
     await s.open(other)
     const first = s.hookIds[0]
 
+    // Row 77 (PL-4.1): wait on the responses, not on translated status text with long timeouts, and read the stored text from
+    // the API instead of reloading the whole application. No timeout is raised.
+    const isSave = (r: { url: () => string; request: () => { method: () => string } }): boolean =>
+      r.url().includes('/strategy/scripts/') && r.request().method() !== 'GET'
+    const firstSave = page.waitForResponse((r) => isSave(r) && r.ok())
     await audio(page, first).fill('tab one wrote this')
-    await expect(page.locator(`[data-test="script-hook-status-${first}"]`)).toContainText('Saved', {
-      timeout: 8000,
-    })
+    await firstSave
+    const staleSave = other.waitForResponse((r) => isSave(r) && r.status() === 409)
     await audio(other, first).fill('tab two wrote this')
+    await staleSave
     const conflict = other.locator(`[data-test="script-hook-conflict-${first}"]`)
-    await expect(conflict).toBeVisible({ timeout: 8000 })
+    await expect(conflict).toBeVisible()
     await expect(conflict).toContainText('tab one wrote this')
     await expect(audio(other, first)).toHaveValue('tab two wrote this')
     await expect(other.locator('[data-test="script-save-chip"]')).toHaveAttribute(
@@ -244,11 +249,14 @@ test.describe('Scripts step', () => {
       'stuck',
     )
 
+    const keptSave = other.waitForResponse((r) => isSave(r) && r.ok())
     await other.locator(`[data-test="script-hook-conflict-${first}-keep"]`).click()
+    await keptSave
     await expect(conflict).toBeHidden()
     await expect(other.locator(`[data-test="script-hook-status-${first}"]`)).toContainText('Saved')
-    await page.reload()
-    await expect(audio(page, first)).toHaveValue('tab two wrote this')
+    const stored = await api(page, 'GET', `${s.base}/strategy/scripts/${s.scriptId}`)
+    expect(JSON.stringify(stored)).toContain('tab two wrote this')
+    expect(JSON.stringify(stored)).not.toContain('tab one wrote this')
   })
 
   test('two tabs on different hooks: both are kept', async ({ page, request, context }) => {
