@@ -71,12 +71,15 @@ describe('isolation', () => {
     expect(offenders).toEqual([])
   })
 
-  it('the headers file sets a CSP with only self, no framing, no referrer, no sniffing', () => {
+  it('the headers file sets a CSP with only self, no framing, referrer only to its own site, no sniffing', () => {
     const h = read(path.join(PORTAL, 'public/_headers'))
     expect(h).toMatch(/Content-Security-Policy: default-src 'self'; script-src 'self';/)
     expect(h).toContain("connect-src 'self'")
     expect(h).toContain("frame-ancestors 'none'")
-    expect(h).toContain('Referrer-Policy: no-referrer')
+    // Not `no-referrer`: the API's session check (Sanctum) tells the portal's own requests apart by Referer / Origin, and a GET
+    // with neither is treated as a non-browser call and gets no session cookie (found in the real browser pass). `same-origin` still
+    // sends nothing to any other site.
+    expect(h).toContain('Referrer-Policy: same-origin')
     expect(h).toContain('X-Content-Type-Options: nosniff')
     expect(h).not.toMatch(/script-src[^;]*(unsafe-inline|unsafe-eval|https?:)/)
   })

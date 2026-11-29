@@ -175,6 +175,8 @@ export default defineConfig({
         // unaffected. NEVER put cost 4 in `.env.example`,
         // `config/hashing.php` or any deployment manifest.
         BCRYPT_ROUNDS: '4',
+        // PL-4.1: the brand's portal address (the "Copy link" button) only exists when the portal's web address is configured.
+        FRONTEND_PORTAL_URL: 'http://portal.localhost:5175',
       },
       ignoreHTTPSErrors: true,
     },

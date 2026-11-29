@@ -51,7 +51,7 @@ it('features.portal on /me: true only with all four flags, for an agency user, i
     }
 });
 
-it('is in the admin flag list (off) and docs/feature-flags.md, and NOT in the E2E helper allowlist', function (): void {
+it('is in the admin flag list (off) and docs/feature-flags.md, and, since Stage 2, in the E2E helper allowlist (a reviewed entry)', function (): void {
     $admin = User::factory()->create(['type' => UserType::PlatformAdmin, 'two_factor_confirmed_at' => now()]);
 
     /** @var list<array{attributes: array{name: string, label: string, enabled: bool}}> $rows */
@@ -61,6 +61,6 @@ it('is in the admin flag list (off) and docs/feature-flags.md, and NOT in the E2
     $docs = file_get_contents(base_path('../../docs/feature-flags.md'));
 
     expect($match)->toHaveCount(1)->and($match[0]['attributes']['enabled'])->toBeFalse()
-        ->and($helper)->not->toContain('PortalEnabled')
+        ->and($helper)->toContain('PortalEnabled::NAME')
         ->and($docs)->toContain('| `portal_enabled` |');
 });

@@ -505,3 +505,172 @@ jobs:
             apps/admin/test-results
           if-no-files-found: ignore
           retention-days: 14
+
+  # ---------------------------------------------------------------------------
+  # Client portal (PL-4.1) — its own two jobs, so the existing jobs above are unchanged
+  # ---------------------------------------------------------------------------
+  #
+  # `apps/portal` is a separate app with its own build. The root `lint:frontend`, `typecheck:frontend` and `test:frontend` filters
+  # name only main, admin and the packages, so none of them runs it; these jobs do. Both are independent of the existing jobs
+  # (no `needs:` on them) and run in parallel with them, so the wall-clock of a run grows only if the portal E2E job is the slowest.
+  portal:
+    name: Portal (lint + typecheck + unit + build)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'pnpm'
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Lint
+        run: pnpm lint:portal
+
+      - name: Typecheck
+        run: pnpm typecheck:portal
+
+      - name: Unit tests
+        run: pnpm test:portal
+
+      - name: Build
+        run: pnpm --filter @catalyst/portal build
+
+  # E2E — portal. Same shape as e2e-admin (own API port 8002, own Vite port 5175, own database), plus a mail catcher service
+  # container: the specs read the sign-in code out of the e-mail the way a person would, through the catcher's HTTP API.
+  e2e-portal:
+    name: E2E — portal (Playwright)
+    runs-on: ubuntu-24.04
+    needs: [portal, backend]
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: catalyst
+          POSTGRES_PASSWORD: catalyst
+          POSTGRES_DB: catalyst
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+      mailcatcher:
+        image: mailhog/mailhog:v1.0.1
+        ports:
+          - 1025:1025
+          - 8025:8025
+    env:
+      APP_ENV: local
+      APP_DEBUG: 'true'
+      APP_URL: 'http://127.0.0.1:8002'
+      DB_CONNECTION: pgsql
+      DB_HOST: 127.0.0.1
+      DB_PORT: '5432'
+      DB_DATABASE: catalyst
+      DB_USERNAME: catalyst
+      DB_PASSWORD: catalyst
+      CACHE_STORE: database
+      SESSION_DRIVER: database
+      QUEUE_CONNECTION: sync
+      MAIL_MAILER: smtp
+      MAIL_HOST: 127.0.0.1
+      MAIL_PORT: '1025'
+      AWS_ACCESS_KEY_ID: minioadmin
+      AWS_SECRET_ACCESS_KEY: minioadmin
+      AWS_DEFAULT_REGION: eu-central-1
+      AWS_BUCKET: catalyst-engine-media
+      AWS_BUCKET_MEDIA: catalyst-engine-media
+      AWS_BUCKET_CONTRACTS: catalyst-engine-contracts
+      AWS_BUCKET_EXPORTS: catalyst-engine-exports
+      AWS_BUCKET_PUBLIC: catalyst-engine-public
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ env.PHP_VERSION }}
+          extensions: pdo, pdo_pgsql, redis, intl, mbstring, gd, bcmath
+          coverage: none
+          tools: composer:v2
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'pnpm'
+
+      - name: Get composer cache dir
+        id: composer-cache
+        working-directory: apps/api
+        run: echo "dir=$(composer config cache-files-dir)" >> "$GITHUB_OUTPUT"
+
+      - name: Cache composer
+        uses: actions/cache@v4
+        with:
+          path: ${{ steps.composer-cache.outputs.dir }}
+          key: ${{ runner.os }}-composer-${{ hashFiles('apps/api/composer.lock') }}
+          restore-keys: ${{ runner.os }}-composer-
+
+      - name: Install composer deps (apps/api)
+        working-directory: apps/api
+        run: composer install --no-interaction --no-progress --prefer-dist
+
+      - name: Install pnpm deps
+        run: pnpm install --frozen-lockfile
+
+      - name: Generate fresh TEST_HELPERS_TOKEN per run
+        run: echo "TEST_HELPERS_TOKEN=$(openssl rand -hex 32)" >> "$GITHUB_ENV"
+
+      - name: Generate Laravel APP_KEY
+        working-directory: apps/api
+        run: |
+          echo "APP_KEY=$(APP_KEY= php artisan key:generate --show)" >> "$GITHUB_ENV"
+
+      - name: Run database migrations
+        working-directory: apps/api
+        run: php artisan migrate:fresh --force
+
+      - name: Cache Playwright browsers
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-playwright-${{ hashFiles('pnpm-lock.yaml') }}
+          restore-keys: ${{ runner.os }}-playwright-
+
+      - name: Install Playwright browsers (Chromium)
+        run: pnpm --filter @catalyst/portal test:e2e:install
+
+      - name: Run Playwright tests
+        run: pnpm test:e2e:portal
+
+      - name: Upload Playwright report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report-portal
+          path: |
+            apps/portal/playwright-report
+            apps/portal/test-results
+          if-no-files-found: ignore
+          retention-days: 14

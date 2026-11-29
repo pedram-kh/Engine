@@ -11,6 +11,7 @@ use App\Modules\Identity\Features\AccountDeletionEnabled;
 use App\Modules\Messaging\Features\MessagesV2CreatorInboxEnabled;
 use App\Modules\Messaging\Features\MessagesV2EditSearchEnabled;
 use App\Modules\Messaging\Features\MessagesV2InboxEnabled;
+use App\Modules\Portal\Features\PortalEnabled;
 use App\Modules\Strategy\Features\CreatorsScriptsEnabled;
 use App\Modules\Strategy\Features\StrategyEnabled;
 use App\Modules\Waves\Features\WavesEnabled;
@@ -68,6 +69,8 @@ final class SetFeatureFlagController
         StrategyEnabled::NAME,
         // PL-3 — OFF at deploy.
         CreatorsScriptsEnabled::NAME,
+        // PL-4.1 — OFF at deploy; the portal and agency Client access E2E legs drive it on, then off.
+        PortalEnabled::NAME,
     ];
 
     public function store(Request $request, string $name): JsonResponse

@@ -13,7 +13,8 @@
     "test:e2e": "playwright test",
     "lint": "eslint . --ext .ts,.vue",
     "lint:fix": "eslint . --ext .ts,.vue --fix",
-    "typecheck": "vue-tsc --noEmit"
+    "typecheck": "vue-tsc --noEmit",
+    "test:e2e:install": "playwright install --with-deps chromium"
   },
   "dependencies": {
     "@catalyst/api-client": "workspace:*",
