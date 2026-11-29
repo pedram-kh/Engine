@@ -20,3 +20,12 @@ Each row: the gate was broken on purpose, the test run by file, then restored. V
 | restored                                               | green                |
 
 Not done: the plan's second break ("the writer touches every row"); the first two cover the selections, which decide what the writer touches.
+
+## S1 (mail guard), `PortalMailGuardTest.php` (sqlite)
+
+| Break                                                          | Result  |
+| -------------------------------------------------------------- | ------- |
+| the listener never cancels                                     | 2 red   |
+| the listener accepts any mailer header                         | 3 red   |
+| `mailerName()` returns the default mailer in every environment | 2 red   |
+| restored                                                       | 8 green |

@@ -51,6 +51,17 @@ return [
             'local_domain' => env('MAIL_EHLO_DOMAIN', parse_url(env('APP_URL', 'http://localhost'), PHP_URL_HOST)),
         ],
 
+        // PL-4.1 ruling 10: the only mailer client-portal mail may use outside production (the local mail catcher: Mailhog on
+        // this machine by default). See App\Modules\Portal\Mail\PortalMailer. No credentials, no TLS: it is a catcher.
+        'portal_catcher' => [
+            'transport' => 'smtp',
+            'host' => env('PORTAL_MAIL_CATCHER_HOST', '127.0.0.1'),
+            'port' => (int) env('PORTAL_MAIL_CATCHER_PORT', 1025),
+            'username' => null,
+            'password' => null,
+            'timeout' => 5,
+        ],
+
         'ses' => [
             'transport' => 'ses',
         ],
