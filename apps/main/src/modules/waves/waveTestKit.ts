@@ -107,6 +107,8 @@ export interface MountKitOptions {
   strategy?: boolean
   /** PL-3.2a: `features.creators_scripts`. Left out the key is absent. */
   creatorsScripts?: boolean
+  /** PL-4.1: `features.portal`. Left out the key is absent. */
+  portal?: boolean
   route?: string
 }
 
@@ -135,6 +137,7 @@ export async function mountWithApp(
               ...(options.creatorsScripts === undefined
                 ? {}
                 : { creators_scripts: options.creatorsScripts }),
+              ...(options.portal === undefined ? {} : { portal: options.portal }),
             },
     },
   } as never

@@ -2714,6 +2714,63 @@
           }
         }
       }
+    },
+    "clientAccess": {
+      "title": "Kliendi ligipääs",
+      "subtitle": "Selle brändi inimesed, kes saavad avada tema portaali.",
+      "add": "Lisa isik",
+      "copyLink": "Kopeeri link",
+      "linkExplain": "Seda linki on turvaline jagada. Inimesed logivad sisse e-posti aadressi ja koodiga.",
+      "neverSignedIn": "Pole kunagi sisse loginud",
+      "lastSignIn": "Viimane sisselogimine {date}",
+      "empty": {
+        "heading": "Kellelgi pole veel ligipääsu",
+        "body": "Lisa isik ja ta saab e-kirja portaali lingiga."
+      },
+      "status": {
+        "invited": "Kutsutud",
+        "active": "Aktiivne",
+        "removed": "Ligipääs eemaldatud"
+      },
+      "actions": {
+        "sendEmail": "Saada e-kiri",
+        "removeAccess": "Eemalda ligipääs",
+        "giveBack": "Anna ligipääs tagasi",
+        "delete": "Kustuta isik"
+      },
+      "form": {
+        "title": "Lisa isik",
+        "name": "Nimi",
+        "email": "E-posti aadress",
+        "cancel": "Tühista",
+        "save": "Lisa ja saada e-kiri"
+      },
+      "remove": {
+        "title": "Kas eemaldada ligipääs?",
+        "body": "{name} logitakse kohe välja ega saa enam sisse logida. Ligipääsu saab hiljem tagasi anda.",
+        "confirm": "Eemalda ligipääs"
+      },
+      "delete": {
+        "title": "Kas kustutada isik?",
+        "body": "{name} kustutatakse. Seda ei saa tagasi võtta.",
+        "confirm": "Kustuta isik"
+      },
+      "notice": {
+        "added": "Isik lisatud. E-kiri on teel.",
+        "sent": "E-kiri saadetud.",
+        "restored": "Ligipääs tagastatud. E-kiri on teel.",
+        "removed": "Ligipääs eemaldatud.",
+        "deleted": "Isik kustutatud.",
+        "copied": "Link kopeeritud."
+      },
+      "errors": {
+        "nameRequired": "Sisesta nimi.",
+        "emailInvalid": "Sisesta kehtiv e-posti aadress.",
+        "alreadyListed": "See e-posti aadress on selle brändi loendis juba olemas.",
+        "tooMany": "Praegu on liiga palju e-kirju. Proovi hiljem uuesti.",
+        "actionFailed": "See ei õnnestunud. Proovi uuesti.",
+        "loadFailed": "Loendit ei õnnestunud laadida."
+      }
     }
   },
   "validation": {

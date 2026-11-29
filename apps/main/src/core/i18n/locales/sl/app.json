@@ -2714,6 +2714,63 @@
           }
         }
       }
+    },
+    "clientAccess": {
+      "title": "Dostop za stranke",
+      "subtitle": "Osebe pri tej znamki, ki lahko odprejo njen portal.",
+      "add": "Dodaj osebo",
+      "copyLink": "Kopiraj povezavo",
+      "linkExplain": "To povezavo je varno deliti. Osebe se prijavijo z e-poštnim naslovom in kodo.",
+      "neverSignedIn": "Se še ni prijavil(a)",
+      "lastSignIn": "Zadnja prijava {date}",
+      "empty": {
+        "heading": "Nihče še nima dostopa",
+        "body": "Dodajte osebo in prejela bo e-pošto s povezavo do portala."
+      },
+      "status": {
+        "invited": "Povabljen(a)",
+        "active": "Aktiven",
+        "removed": "Dostop odvzet"
+      },
+      "actions": {
+        "sendEmail": "Pošlji e-pošto",
+        "removeAccess": "Odvzemi dostop",
+        "giveBack": "Vrni dostop",
+        "delete": "Izbriši osebo"
+      },
+      "form": {
+        "title": "Dodaj osebo",
+        "name": "Ime",
+        "email": "E-poštni naslov",
+        "cancel": "Prekliči",
+        "save": "Dodaj in pošlji e-pošto"
+      },
+      "remove": {
+        "title": "Odvzamem dostop?",
+        "body": "{name} bo takoj odjavljen(a) in se ne bo mogel(-la) več prijaviti. Dostop lahko pozneje vrnete.",
+        "confirm": "Odvzemi dostop"
+      },
+      "delete": {
+        "title": "Izbrišem osebo?",
+        "body": "{name} bo izbrisan(a). Tega ni mogoče razveljaviti.",
+        "confirm": "Izbriši osebo"
+      },
+      "notice": {
+        "added": "Oseba dodana. E-pošta je na poti.",
+        "sent": "E-pošta poslana.",
+        "restored": "Dostop vrnjen. E-pošta je na poti.",
+        "removed": "Dostop odvzet.",
+        "deleted": "Oseba izbrisana.",
+        "copied": "Povezava kopirana."
+      },
+      "errors": {
+        "nameRequired": "Vnesite ime.",
+        "emailInvalid": "Vnesite veljaven e-poštni naslov.",
+        "alreadyListed": "Ta e-poštni naslov je že na seznamu te znamke.",
+        "tooMany": "Trenutno je preveč e-pošte. Poskusite pozneje.",
+        "actionFailed": "To ni uspelo. Poskusite znova.",
+        "loadFailed": "Seznama ni bilo mogoče naložiti."
+      }
     }
   },
   "validation": {

@@ -2714,6 +2714,63 @@
           }
         }
       }
+    },
+    "clientAccess": {
+      "title": "Kundeadgang",
+      "subtitle": "Personer hos dette brand, som kan åbne dets portal.",
+      "add": "Tilføj person",
+      "copyLink": "Kopiér link",
+      "linkExplain": "Linket er sikkert at dele. Personer logger ind med deres e-mailadresse og en kode.",
+      "neverSignedIn": "Har aldrig logget ind",
+      "lastSignIn": "Seneste login {date}",
+      "empty": {
+        "heading": "Ingen har adgang endnu",
+        "body": "Tilføj en person, så får vedkommende en e-mail med linket til portalen."
+      },
+      "status": {
+        "invited": "Inviteret",
+        "active": "Aktiv",
+        "removed": "Adgang fjernet"
+      },
+      "actions": {
+        "sendEmail": "Send e-mail",
+        "removeAccess": "Fjern adgang",
+        "giveBack": "Giv adgang igen",
+        "delete": "Slet person"
+      },
+      "form": {
+        "title": "Tilføj person",
+        "name": "Navn",
+        "email": "E-mailadresse",
+        "cancel": "Annullér",
+        "save": "Tilføj og send e-mail"
+      },
+      "remove": {
+        "title": "Fjern adgang?",
+        "body": "{name} bliver logget ud med det samme og kan ikke logge ind igen. Du kan give adgang igen senere.",
+        "confirm": "Fjern adgang"
+      },
+      "delete": {
+        "title": "Slet personen?",
+        "body": "{name} slettes. Det kan ikke fortrydes.",
+        "confirm": "Slet person"
+      },
+      "notice": {
+        "added": "Personen er tilføjet. E-mailen er på vej.",
+        "sent": "E-mail sendt.",
+        "restored": "Adgang givet igen. E-mailen er på vej.",
+        "removed": "Adgang fjernet.",
+        "deleted": "Personen er slettet.",
+        "copied": "Link kopieret."
+      },
+      "errors": {
+        "nameRequired": "Indtast et navn.",
+        "emailInvalid": "Indtast en gyldig e-mailadresse.",
+        "alreadyListed": "Denne e-mailadresse står allerede på brandets liste.",
+        "tooMany": "For mange e-mails lige nu. Prøv igen senere.",
+        "actionFailed": "Det virkede ikke. Prøv igen.",
+        "loadFailed": "Listen kunne ikke indlæses."
+      }
     }
   },
   "validation": {

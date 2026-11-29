@@ -2714,6 +2714,63 @@
           }
         }
       }
+    },
+    "clientAccess": {
+      "title": "Přístup klientů",
+      "subtitle": "Lidé u této značky, kteří mohou otevřít její portál.",
+      "add": "Přidat osobu",
+      "copyLink": "Kopírovat odkaz",
+      "linkExplain": "Tento odkaz je bezpečné sdílet. Lidé se přihlašují e-mailovou adresou a kódem.",
+      "neverSignedIn": "Nikdy se nepřihlásil(a)",
+      "lastSignIn": "Poslední přihlášení {date}",
+      "empty": {
+        "heading": "Zatím nemá přístup nikdo",
+        "body": "Přidejte osobu a dostane e-mail s odkazem na portál."
+      },
+      "status": {
+        "invited": "Pozvaná",
+        "active": "Aktivní",
+        "removed": "Přístup odebrán"
+      },
+      "actions": {
+        "sendEmail": "Odeslat e-mail",
+        "removeAccess": "Odebrat přístup",
+        "giveBack": "Vrátit přístup",
+        "delete": "Smazat osobu"
+      },
+      "form": {
+        "title": "Přidat osobu",
+        "name": "Jméno",
+        "email": "E-mailová adresa",
+        "cancel": "Zrušit",
+        "save": "Přidat a odeslat e-mail"
+      },
+      "remove": {
+        "title": "Odebrat přístup?",
+        "body": "{name} bude ihned odhlášen(a) a už se nebude moci přihlásit. Přístup můžete později vrátit.",
+        "confirm": "Odebrat přístup"
+      },
+      "delete": {
+        "title": "Smazat osobu?",
+        "body": "{name} bude smazán(a). Nelze to vrátit zpět.",
+        "confirm": "Smazat osobu"
+      },
+      "notice": {
+        "added": "Osoba přidána. E-mail je na cestě.",
+        "sent": "E-mail odeslán.",
+        "restored": "Přístup vrácen. E-mail je na cestě.",
+        "removed": "Přístup odebrán.",
+        "deleted": "Osoba smazána.",
+        "copied": "Odkaz zkopírován."
+      },
+      "errors": {
+        "nameRequired": "Zadejte jméno.",
+        "emailInvalid": "Zadejte platnou e-mailovou adresu.",
+        "alreadyListed": "Tato e-mailová adresa už je v seznamu této značky.",
+        "tooMany": "Právě je příliš mnoho e-mailů. Zkuste to později.",
+        "actionFailed": "Nepodařilo se. Zkuste to znovu.",
+        "loadFailed": "Seznam se nepodařilo načíst."
+      }
     }
   },
   "validation": {

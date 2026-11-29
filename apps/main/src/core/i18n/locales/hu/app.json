@@ -2714,6 +2714,63 @@
           }
         }
       }
+    },
+    "clientAccess": {
+      "title": "Ügyfélhozzáférés",
+      "subtitle": "A márka azon személyei, akik megnyithatják a portálját.",
+      "add": "Személy hozzáadása",
+      "copyLink": "Hivatkozás másolása",
+      "linkExplain": "Ez a hivatkozás biztonságosan megosztható. A személyek e-mail-címmel és kóddal jelentkeznek be.",
+      "neverSignedIn": "Még nem jelentkezett be",
+      "lastSignIn": "Utolsó bejelentkezés: {date}",
+      "empty": {
+        "heading": "Még senkinek nincs hozzáférése",
+        "body": "Adj hozzá egy személyt, és e-mailt kap a portál hivatkozásával."
+      },
+      "status": {
+        "invited": "Meghívva",
+        "active": "Aktív",
+        "removed": "Hozzáférés megvonva"
+      },
+      "actions": {
+        "sendEmail": "E-mail küldése",
+        "removeAccess": "Hozzáférés megvonása",
+        "giveBack": "Hozzáférés visszaadása",
+        "delete": "Személy törlése"
+      },
+      "form": {
+        "title": "Személy hozzáadása",
+        "name": "Név",
+        "email": "E-mail-cím",
+        "cancel": "Mégse",
+        "save": "Hozzáadás és e-mail küldése"
+      },
+      "remove": {
+        "title": "Megvonod a hozzáférést?",
+        "body": "{name} azonnal kijelentkezik, és többé nem tud bejelentkezni. A hozzáférést később visszaadhatod.",
+        "confirm": "Hozzáférés megvonása"
+      },
+      "delete": {
+        "title": "Törlöd a személyt?",
+        "body": "{name} törölve lesz. Ez nem vonható vissza.",
+        "confirm": "Személy törlése"
+      },
+      "notice": {
+        "added": "A személy hozzáadva. Az e-mail úton van.",
+        "sent": "E-mail elküldve.",
+        "restored": "Hozzáférés visszaadva. Az e-mail úton van.",
+        "removed": "Hozzáférés megvonva.",
+        "deleted": "A személy törölve.",
+        "copied": "Hivatkozás átmásolva."
+      },
+      "errors": {
+        "nameRequired": "Adj meg egy nevet.",
+        "emailInvalid": "Adj meg érvényes e-mail-címet.",
+        "alreadyListed": "Ez az e-mail-cím már szerepel a márka listáján.",
+        "tooMany": "Most túl sok az e-mail. Próbáld később.",
+        "actionFailed": "Nem sikerült. Próbáld újra.",
+        "loadFailed": "A listát nem sikerült betölteni."
+      }
     }
   },
   "validation": {

@@ -2714,6 +2714,63 @@
           }
         }
       }
+    },
+    "clientAccess": {
+      "title": "Accesso clienti",
+      "subtitle": "Persone di questo brand che possono aprire il suo portale.",
+      "add": "Aggiungi persona",
+      "copyLink": "Copia link",
+      "linkExplain": "Questo link si può condividere senza rischi. Le persone accedono con il loro indirizzo e-mail e un codice.",
+      "neverSignedIn": "Mai acceduto",
+      "lastSignIn": "Ultimo accesso {date}",
+      "empty": {
+        "heading": "Nessuno ha ancora accesso",
+        "body": "Aggiungi una persona e riceverà un'e-mail con il link al portale."
+      },
+      "status": {
+        "invited": "Invitato",
+        "active": "Attivo",
+        "removed": "Accesso rimosso"
+      },
+      "actions": {
+        "sendEmail": "Invia e-mail",
+        "removeAccess": "Rimuovi accesso",
+        "giveBack": "Ripristina accesso",
+        "delete": "Elimina persona"
+      },
+      "form": {
+        "title": "Aggiungi persona",
+        "name": "Nome",
+        "email": "Indirizzo e-mail",
+        "cancel": "Annulla",
+        "save": "Aggiungi e invia e-mail"
+      },
+      "remove": {
+        "title": "Rimuovere l'accesso?",
+        "body": "{name} viene disconnesso subito e non potrà più accedere. Potrai ripristinare l'accesso in seguito.",
+        "confirm": "Rimuovi accesso"
+      },
+      "delete": {
+        "title": "Eliminare la persona?",
+        "body": "{name} verrà eliminato. L'azione non si può annullare.",
+        "confirm": "Elimina persona"
+      },
+      "notice": {
+        "added": "Persona aggiunta. L'e-mail è in arrivo.",
+        "sent": "E-mail inviata.",
+        "restored": "Accesso ripristinato. L'e-mail è in arrivo.",
+        "removed": "Accesso rimosso.",
+        "deleted": "Persona eliminata.",
+        "copied": "Link copiato."
+      },
+      "errors": {
+        "nameRequired": "Inserisci un nome.",
+        "emailInvalid": "Inserisci un indirizzo e-mail valido.",
+        "alreadyListed": "Questo indirizzo e-mail è già nell'elenco di questo brand.",
+        "tooMany": "Troppe e-mail in questo momento. Riprova più tardi.",
+        "actionFailed": "Non ha funzionato. Riprova.",
+        "loadFailed": "Non è stato possibile caricare l'elenco."
+      }
     }
   },
   "validation": {

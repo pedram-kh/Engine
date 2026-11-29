@@ -2714,6 +2714,63 @@
           }
         }
       }
+    },
+    "clientAccess": {
+      "title": "Klanttoegang",
+      "subtitle": "Mensen van dit merk die het portaal kunnen openen.",
+      "add": "Persoon toevoegen",
+      "copyLink": "Link kopiëren",
+      "linkExplain": "Deze link kun je veilig delen. Mensen melden zich aan met hun e-mailadres en een code.",
+      "neverSignedIn": "Nooit aangemeld",
+      "lastSignIn": "Laatst aangemeld {date}",
+      "empty": {
+        "heading": "Nog niemand heeft toegang",
+        "body": "Voeg een persoon toe en die krijgt een e-mail met de link naar het portaal."
+      },
+      "status": {
+        "invited": "Uitgenodigd",
+        "active": "Actief",
+        "removed": "Toegang ingetrokken"
+      },
+      "actions": {
+        "sendEmail": "E-mail versturen",
+        "removeAccess": "Toegang intrekken",
+        "giveBack": "Toegang herstellen",
+        "delete": "Persoon verwijderen"
+      },
+      "form": {
+        "title": "Persoon toevoegen",
+        "name": "Naam",
+        "email": "E-mailadres",
+        "cancel": "Annuleren",
+        "save": "Toevoegen en e-mail versturen"
+      },
+      "remove": {
+        "title": "Toegang intrekken?",
+        "body": "{name} wordt meteen afgemeld en kan niet meer inloggen. Je kunt de toegang later herstellen.",
+        "confirm": "Toegang intrekken"
+      },
+      "delete": {
+        "title": "Persoon verwijderen?",
+        "body": "{name} wordt verwijderd. Dit kan niet ongedaan worden gemaakt.",
+        "confirm": "Persoon verwijderen"
+      },
+      "notice": {
+        "added": "Persoon toegevoegd. De e-mail is onderweg.",
+        "sent": "E-mail verstuurd.",
+        "restored": "Toegang hersteld. De e-mail is onderweg.",
+        "removed": "Toegang ingetrokken.",
+        "deleted": "Persoon verwijderd.",
+        "copied": "Link gekopieerd."
+      },
+      "errors": {
+        "nameRequired": "Vul een naam in.",
+        "emailInvalid": "Vul een geldig e-mailadres in.",
+        "alreadyListed": "Dit e-mailadres staat al op de lijst van dit merk.",
+        "tooMany": "Op dit moment te veel e-mails. Probeer het later opnieuw.",
+        "actionFailed": "Dat is niet gelukt. Probeer het opnieuw.",
+        "loadFailed": "De lijst kon niet worden geladen."
+      }
     }
   },
   "validation": {

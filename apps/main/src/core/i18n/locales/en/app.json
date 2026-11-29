@@ -2714,6 +2714,63 @@
           }
         }
       }
+    },
+    "clientAccess": {
+      "title": "Client access",
+      "subtitle": "People at this brand who can open its portal.",
+      "add": "Add person",
+      "copyLink": "Copy link",
+      "linkExplain": "This link is safe to share. People sign in with their email address and a code.",
+      "neverSignedIn": "Never signed in",
+      "lastSignIn": "Last sign-in {date}",
+      "empty": {
+        "heading": "No one has access yet",
+        "body": "Add a person and they get an email with the link to the portal."
+      },
+      "status": {
+        "invited": "Invited",
+        "active": "Active",
+        "removed": "Access removed"
+      },
+      "actions": {
+        "sendEmail": "Send email",
+        "removeAccess": "Remove access",
+        "giveBack": "Give access back",
+        "delete": "Delete person"
+      },
+      "form": {
+        "title": "Add person",
+        "name": "Name",
+        "email": "Email address",
+        "cancel": "Cancel",
+        "save": "Add and send email"
+      },
+      "remove": {
+        "title": "Remove access?",
+        "body": "{name} is signed out at once and can no longer sign in. You can give access back later.",
+        "confirm": "Remove access"
+      },
+      "delete": {
+        "title": "Delete person?",
+        "body": "{name} will be deleted. This cannot be undone.",
+        "confirm": "Delete person"
+      },
+      "notice": {
+        "added": "Person added. The email is on its way.",
+        "sent": "Email sent.",
+        "restored": "Access given back. The email is on its way.",
+        "removed": "Access removed.",
+        "deleted": "Person deleted.",
+        "copied": "Link copied."
+      },
+      "errors": {
+        "nameRequired": "Enter a name.",
+        "emailInvalid": "Enter a valid email address.",
+        "alreadyListed": "This email address is already on this brand's list.",
+        "tooMany": "Too many emails just now. Try again later.",
+        "actionFailed": "That did not work. Try again.",
+        "loadFailed": "The list could not be loaded."
+      }
     }
   },
   "validation": {

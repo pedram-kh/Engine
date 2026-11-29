@@ -2714,6 +2714,63 @@
           }
         }
       }
+    },
+    "clientAccess": {
+      "title": "Klientu piekļuve",
+      "subtitle": "Šīs zīmola personas, kas var atvērt tā portālu.",
+      "add": "Pievienot personu",
+      "copyLink": "Kopēt saiti",
+      "linkExplain": "Šo saiti ir droši kopīgot. Personas pierakstās ar e-pasta adresi un kodu.",
+      "neverSignedIn": "Nekad nav pierakstījies",
+      "lastSignIn": "Pēdējā pierakstīšanās {date}",
+      "empty": {
+        "heading": "Vēl nevienam nav piekļuves",
+        "body": "Pievienojiet personu, un viņa saņems e-pastu ar saiti uz portālu."
+      },
+      "status": {
+        "invited": "Uzaicināts",
+        "active": "Aktīvs",
+        "removed": "Piekļuve noņemta"
+      },
+      "actions": {
+        "sendEmail": "Sūtīt e-pastu",
+        "removeAccess": "Noņemt piekļuvi",
+        "giveBack": "Atjaunot piekļuvi",
+        "delete": "Dzēst personu"
+      },
+      "form": {
+        "title": "Pievienot personu",
+        "name": "Vārds",
+        "email": "E-pasta adrese",
+        "cancel": "Atcelt",
+        "save": "Pievienot un nosūtīt e-pastu"
+      },
+      "remove": {
+        "title": "Noņemt piekļuvi?",
+        "body": "{name} tiek nekavējoties izrakstīts, un vairs nevarēs pierakstīties. Piekļuvi varēs atjaunot vēlāk.",
+        "confirm": "Noņemt piekļuvi"
+      },
+      "delete": {
+        "title": "Dzēst personu?",
+        "body": "{name} tiks dzēsts. To nevar atsaukt.",
+        "confirm": "Dzēst personu"
+      },
+      "notice": {
+        "added": "Persona pievienota. E-pasts ir ceļā.",
+        "sent": "E-pasts nosūtīts.",
+        "restored": "Piekļuve atjaunota. E-pasts ir ceļā.",
+        "removed": "Piekļuve noņemta.",
+        "deleted": "Persona dzēsta.",
+        "copied": "Saite nokopēta."
+      },
+      "errors": {
+        "nameRequired": "Ievadiet vārdu.",
+        "emailInvalid": "Ievadiet derīgu e-pasta adresi.",
+        "alreadyListed": "Šī e-pasta adrese jau ir šī zīmola sarakstā.",
+        "tooMany": "Pašlaik pārāk daudz e-pastu. Mēģiniet vēlāk.",
+        "actionFailed": "Neizdevās. Mēģiniet vēlreiz.",
+        "loadFailed": "Sarakstu neizdevās ielādēt."
+      }
     }
   },
   "validation": {

@@ -2714,6 +2714,63 @@
           }
         }
       }
+    },
+    "clientAccess": {
+      "title": "Acceso de clientes",
+      "subtitle": "Personas de esta marca que pueden abrir su portal.",
+      "add": "Añadir persona",
+      "copyLink": "Copiar enlace",
+      "linkExplain": "Este enlace se puede compartir sin riesgo. Las personas inician sesión con su correo electrónico y un código.",
+      "neverSignedIn": "Nunca ha iniciado sesión",
+      "lastSignIn": "Último inicio de sesión {date}",
+      "empty": {
+        "heading": "Nadie tiene acceso todavía",
+        "body": "Añade a una persona y recibirá un correo con el enlace al portal."
+      },
+      "status": {
+        "invited": "Invitado",
+        "active": "Activo",
+        "removed": "Acceso retirado"
+      },
+      "actions": {
+        "sendEmail": "Enviar correo",
+        "removeAccess": "Retirar acceso",
+        "giveBack": "Devolver acceso",
+        "delete": "Eliminar persona"
+      },
+      "form": {
+        "title": "Añadir persona",
+        "name": "Nombre",
+        "email": "Correo electrónico",
+        "cancel": "Cancelar",
+        "save": "Añadir y enviar correo"
+      },
+      "remove": {
+        "title": "¿Retirar el acceso?",
+        "body": "{name} se desconecta de inmediato y ya no podrá iniciar sesión. Puedes devolver el acceso más tarde.",
+        "confirm": "Retirar acceso"
+      },
+      "delete": {
+        "title": "¿Eliminar a la persona?",
+        "body": "{name} se eliminará. Esta acción no se puede deshacer.",
+        "confirm": "Eliminar persona"
+      },
+      "notice": {
+        "added": "Persona añadida. El correo está en camino.",
+        "sent": "Correo enviado.",
+        "restored": "Acceso devuelto. El correo está en camino.",
+        "removed": "Acceso retirado.",
+        "deleted": "Persona eliminada.",
+        "copied": "Enlace copiado."
+      },
+      "errors": {
+        "nameRequired": "Introduce un nombre.",
+        "emailInvalid": "Introduce un correo electrónico válido.",
+        "alreadyListed": "Este correo ya está en la lista de esta marca.",
+        "tooMany": "Demasiados correos en este momento. Inténtalo más tarde.",
+        "actionFailed": "No ha funcionado. Inténtalo de nuevo.",
+        "loadFailed": "No se pudo cargar la lista."
+      }
     }
   },
   "validation": {

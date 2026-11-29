@@ -2714,6 +2714,63 @@
           }
         }
       }
+    },
+    "clientAccess": {
+      "title": "Dostęp klientów",
+      "subtitle": "Osoby z tej marki, które mogą otworzyć jej portal.",
+      "add": "Dodaj osobę",
+      "copyLink": "Kopiuj link",
+      "linkExplain": "Ten link można bezpiecznie udostępniać. Osoby logują się adresem e-mail i kodem.",
+      "neverSignedIn": "Nigdy się nie logowano",
+      "lastSignIn": "Ostatnie logowanie {date}",
+      "empty": {
+        "heading": "Nikt nie ma jeszcze dostępu",
+        "body": "Dodaj osobę, a dostanie e-mail z linkiem do portalu."
+      },
+      "status": {
+        "invited": "Zaproszona",
+        "active": "Aktywna",
+        "removed": "Dostęp usunięty"
+      },
+      "actions": {
+        "sendEmail": "Wyślij e-mail",
+        "removeAccess": "Usuń dostęp",
+        "giveBack": "Przywróć dostęp",
+        "delete": "Usuń osobę"
+      },
+      "form": {
+        "title": "Dodaj osobę",
+        "name": "Imię i nazwisko",
+        "email": "Adres e-mail",
+        "cancel": "Anuluj",
+        "save": "Dodaj i wyślij e-mail"
+      },
+      "remove": {
+        "title": "Usunąć dostęp?",
+        "body": "{name} zostanie natychmiast wylogowana i nie będzie mogła się zalogować. Dostęp można przywrócić później.",
+        "confirm": "Usuń dostęp"
+      },
+      "delete": {
+        "title": "Usunąć osobę?",
+        "body": "{name} zostanie usunięta. Tego nie można cofnąć.",
+        "confirm": "Usuń osobę"
+      },
+      "notice": {
+        "added": "Osoba dodana. E-mail jest w drodze.",
+        "sent": "E-mail wysłany.",
+        "restored": "Dostęp przywrócony. E-mail jest w drodze.",
+        "removed": "Dostęp usunięty.",
+        "deleted": "Osoba usunięta.",
+        "copied": "Link skopiowany."
+      },
+      "errors": {
+        "nameRequired": "Wpisz imię i nazwisko.",
+        "emailInvalid": "Wpisz prawidłowy adres e-mail.",
+        "alreadyListed": "Ten adres e-mail jest już na liście tej marki.",
+        "tooMany": "Zbyt wiele e-maili w tej chwili. Spróbuj później.",
+        "actionFailed": "To się nie udało. Spróbuj ponownie.",
+        "loadFailed": "Nie udało się wczytać listy."
+      }
     }
   },
   "validation": {

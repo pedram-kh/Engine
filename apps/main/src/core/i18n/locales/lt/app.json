@@ -2714,6 +2714,63 @@
           }
         }
       }
+    },
+    "clientAccess": {
+      "title": "Klientų prieiga",
+      "subtitle": "Šio prekės ženklo žmonės, galintys atidaryti jo portalą.",
+      "add": "Pridėti asmenį",
+      "copyLink": "Kopijuoti nuorodą",
+      "linkExplain": "Šią nuorodą saugu bendrinti. Žmonės prisijungia el. pašto adresu ir kodu.",
+      "neverSignedIn": "Niekada neprisijungė",
+      "lastSignIn": "Paskutinis prisijungimas {date}",
+      "empty": {
+        "heading": "Dar niekas neturi prieigos",
+        "body": "Pridėkite asmenį ir jis gaus el. laišką su nuoroda į portalą."
+      },
+      "status": {
+        "invited": "Pakviestas",
+        "active": "Aktyvus",
+        "removed": "Prieiga panaikinta"
+      },
+      "actions": {
+        "sendEmail": "Siųsti el. laišką",
+        "removeAccess": "Panaikinti prieigą",
+        "giveBack": "Grąžinti prieigą",
+        "delete": "Ištrinti asmenį"
+      },
+      "form": {
+        "title": "Pridėti asmenį",
+        "name": "Vardas",
+        "email": "El. pašto adresas",
+        "cancel": "Atšaukti",
+        "save": "Pridėti ir siųsti el. laišką"
+      },
+      "remove": {
+        "title": "Panaikinti prieigą?",
+        "body": "{name} atjungiamas iš karto ir nebegalės prisijungti. Prieigą galėsite grąžinti vėliau.",
+        "confirm": "Panaikinti prieigą"
+      },
+      "delete": {
+        "title": "Ištrinti asmenį?",
+        "body": "{name} bus ištrintas. To atšaukti negalima.",
+        "confirm": "Ištrinti asmenį"
+      },
+      "notice": {
+        "added": "Asmuo pridėtas. El. laiškas pakeliui.",
+        "sent": "El. laiškas išsiųstas.",
+        "restored": "Prieiga grąžinta. El. laiškas pakeliui.",
+        "removed": "Prieiga panaikinta.",
+        "deleted": "Asmuo ištrintas.",
+        "copied": "Nuoroda nukopijuota."
+      },
+      "errors": {
+        "nameRequired": "Įveskite vardą.",
+        "emailInvalid": "Įveskite galiojantį el. pašto adresą.",
+        "alreadyListed": "Šis el. pašto adresas jau yra šio ženklo sąraše.",
+        "tooMany": "Šiuo metu per daug el. laiškų. Bandykite vėliau.",
+        "actionFailed": "Nepavyko. Bandykite dar kartą.",
+        "loadFailed": "Nepavyko įkelti sąrašo."
+      }
     }
   },
   "validation": {

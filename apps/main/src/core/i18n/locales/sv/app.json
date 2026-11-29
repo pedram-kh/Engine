@@ -2714,6 +2714,63 @@
           }
         }
       }
+    },
+    "clientAccess": {
+      "title": "Kundåtkomst",
+      "subtitle": "Personer hos det här varumärket som kan öppna dess portal.",
+      "add": "Lägg till person",
+      "copyLink": "Kopiera länk",
+      "linkExplain": "Länken är säker att dela. Personer loggar in med sin e-postadress och en kod.",
+      "neverSignedIn": "Har aldrig loggat in",
+      "lastSignIn": "Senaste inloggning {date}",
+      "empty": {
+        "heading": "Ingen har åtkomst ännu",
+        "body": "Lägg till en person så får hen ett e-postmeddelande med länken till portalen."
+      },
+      "status": {
+        "invited": "Inbjuden",
+        "active": "Aktiv",
+        "removed": "Åtkomst borttagen"
+      },
+      "actions": {
+        "sendEmail": "Skicka e-post",
+        "removeAccess": "Ta bort åtkomst",
+        "giveBack": "Ge åtkomst igen",
+        "delete": "Radera person"
+      },
+      "form": {
+        "title": "Lägg till person",
+        "name": "Namn",
+        "email": "E-postadress",
+        "cancel": "Avbryt",
+        "save": "Lägg till och skicka e-post"
+      },
+      "remove": {
+        "title": "Ta bort åtkomst?",
+        "body": "{name} loggas ut direkt och kan inte logga in igen. Du kan ge åtkomst igen senare.",
+        "confirm": "Ta bort åtkomst"
+      },
+      "delete": {
+        "title": "Radera personen?",
+        "body": "{name} raderas. Det går inte att ångra.",
+        "confirm": "Radera person"
+      },
+      "notice": {
+        "added": "Personen har lagts till. E-postmeddelandet är på väg.",
+        "sent": "E-post skickad.",
+        "restored": "Åtkomst given igen. E-postmeddelandet är på väg.",
+        "removed": "Åtkomst borttagen.",
+        "deleted": "Personen har raderats.",
+        "copied": "Länken har kopierats."
+      },
+      "errors": {
+        "nameRequired": "Ange ett namn.",
+        "emailInvalid": "Ange en giltig e-postadress.",
+        "alreadyListed": "Den här e-postadressen finns redan i varumärkets lista.",
+        "tooMany": "För många e-postmeddelanden just nu. Försök igen senare.",
+        "actionFailed": "Det fungerade inte. Försök igen.",
+        "loadFailed": "Listan kunde inte laddas."
+      }
     }
   },
   "validation": {

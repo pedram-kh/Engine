@@ -2714,6 +2714,63 @@
           }
         }
       }
+    },
+    "clientAccess": {
+      "title": "Asiakkaan pääsy",
+      "subtitle": "Brändin henkilöt, jotka voivat avata sen portaalin.",
+      "add": "Lisää henkilö",
+      "copyLink": "Kopioi linkki",
+      "linkExplain": "Linkin voi jakaa turvallisesti. Henkilöt kirjautuvat sähköpostiosoitteella ja koodilla.",
+      "neverSignedIn": "Ei ole koskaan kirjautunut",
+      "lastSignIn": "Viimeisin kirjautuminen {date}",
+      "empty": {
+        "heading": "Kenelläkään ei ole vielä pääsyä",
+        "body": "Lisää henkilö, niin hän saa sähköpostin, jossa on portaalin linkki."
+      },
+      "status": {
+        "invited": "Kutsuttu",
+        "active": "Aktiivinen",
+        "removed": "Pääsy poistettu"
+      },
+      "actions": {
+        "sendEmail": "Lähetä sähköposti",
+        "removeAccess": "Poista pääsy",
+        "giveBack": "Palauta pääsy",
+        "delete": "Poista henkilö"
+      },
+      "form": {
+        "title": "Lisää henkilö",
+        "name": "Nimi",
+        "email": "Sähköpostiosoite",
+        "cancel": "Peruuta",
+        "save": "Lisää ja lähetä sähköposti"
+      },
+      "remove": {
+        "title": "Poistetaanko pääsy?",
+        "body": "{name} kirjataan ulos heti, eikä hän voi enää kirjautua. Pääsyn voi palauttaa myöhemmin.",
+        "confirm": "Poista pääsy"
+      },
+      "delete": {
+        "title": "Poistetaanko henkilö?",
+        "body": "{name} poistetaan. Tätä ei voi perua.",
+        "confirm": "Poista henkilö"
+      },
+      "notice": {
+        "added": "Henkilö lisätty. Sähköposti on matkalla.",
+        "sent": "Sähköposti lähetetty.",
+        "restored": "Pääsy palautettu. Sähköposti on matkalla.",
+        "removed": "Pääsy poistettu.",
+        "deleted": "Henkilö poistettu.",
+        "copied": "Linkki kopioitu."
+      },
+      "errors": {
+        "nameRequired": "Anna nimi.",
+        "emailInvalid": "Anna kelvollinen sähköpostiosoite.",
+        "alreadyListed": "Tämä sähköpostiosoite on jo brändin luettelossa.",
+        "tooMany": "Liikaa sähköposteja juuri nyt. Yritä myöhemmin uudelleen.",
+        "actionFailed": "Se ei onnistunut. Yritä uudelleen.",
+        "loadFailed": "Luetteloa ei voitu ladata."
+      }
     }
   },
   "validation": {

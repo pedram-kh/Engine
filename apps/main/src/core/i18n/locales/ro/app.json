@@ -2714,6 +2714,63 @@
           }
         }
       }
+    },
+    "clientAccess": {
+      "title": "Acces clienți",
+      "subtitle": "Persoane ale acestui brand care pot deschide portalul.",
+      "add": "Adaugă persoană",
+      "copyLink": "Copiază linkul",
+      "linkExplain": "Acest link poate fi partajat în siguranță. Persoanele se autentifică cu adresa de e-mail și un cod.",
+      "neverSignedIn": "Nu s-a autentificat niciodată",
+      "lastSignIn": "Ultima autentificare {date}",
+      "empty": {
+        "heading": "Nimeni nu are acces încă",
+        "body": "Adaugă o persoană și va primi un e-mail cu linkul către portal."
+      },
+      "status": {
+        "invited": "Invitat(ă)",
+        "active": "Activ(ă)",
+        "removed": "Acces eliminat"
+      },
+      "actions": {
+        "sendEmail": "Trimite e-mail",
+        "removeAccess": "Elimină accesul",
+        "giveBack": "Redă accesul",
+        "delete": "Șterge persoana"
+      },
+      "form": {
+        "title": "Adaugă persoană",
+        "name": "Nume",
+        "email": "Adresă de e-mail",
+        "cancel": "Anulează",
+        "save": "Adaugă și trimite e-mail"
+      },
+      "remove": {
+        "title": "Elimini accesul?",
+        "body": "{name} este deconectat(ă) imediat și nu se mai poate autentifica. Poți reda accesul mai târziu.",
+        "confirm": "Elimină accesul"
+      },
+      "delete": {
+        "title": "Ștergi persoana?",
+        "body": "{name} va fi ștearsă. Acțiunea nu poate fi anulată.",
+        "confirm": "Șterge persoana"
+      },
+      "notice": {
+        "added": "Persoană adăugată. E-mailul este pe drum.",
+        "sent": "E-mail trimis.",
+        "restored": "Acces redat. E-mailul este pe drum.",
+        "removed": "Acces eliminat.",
+        "deleted": "Persoană ștearsă.",
+        "copied": "Link copiat."
+      },
+      "errors": {
+        "nameRequired": "Introdu un nume.",
+        "emailInvalid": "Introdu o adresă de e-mail validă.",
+        "alreadyListed": "Această adresă de e-mail este deja pe lista brandului.",
+        "tooMany": "Prea multe e-mailuri chiar acum. Încearcă mai târziu.",
+        "actionFailed": "Nu a mers. Încearcă din nou.",
+        "loadFailed": "Lista nu a putut fi încărcată."
+      }
     }
   },
   "validation": {

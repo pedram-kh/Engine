@@ -2714,6 +2714,63 @@
           }
         }
       }
+    },
+    "clientAccess": {
+      "title": "Rochtain cliaint",
+      "subtitle": "Daoine ag an mbrandáil seo atá in ann a thairseach a oscailt.",
+      "add": "Cuir duine leis",
+      "copyLink": "Cóipeáil an nasc",
+      "linkExplain": "Tá sé sábháilte an nasc seo a roinnt. Síníonn daoine isteach lena seoladh ríomhphoist agus cód.",
+      "neverSignedIn": "Níor shínigh isteach riamh",
+      "lastSignIn": "An síniú isteach is déanaí {date}",
+      "empty": {
+        "heading": "Níl rochtain ag aon duine fós",
+        "body": "Cuir duine leis agus gheobhaidh sé ríomhphost leis an nasc chuig an tairseach."
+      },
+      "status": {
+        "invited": "Tugtha cuireadh",
+        "active": "Gníomhach",
+        "removed": "Rochtain bainte"
+      },
+      "actions": {
+        "sendEmail": "Seol ríomhphost",
+        "removeAccess": "Bain rochtain",
+        "giveBack": "Tabhair rochtain ar ais",
+        "delete": "Scrios duine"
+      },
+      "form": {
+        "title": "Cuir duine leis",
+        "name": "Ainm",
+        "email": "Seoladh ríomhphoist",
+        "cancel": "Cealaigh",
+        "save": "Cuir leis agus seol ríomhphost"
+      },
+      "remove": {
+        "title": "Bain rochtain?",
+        "body": "Sínítear {name} amach láithreach agus ní féidir síniú isteach arís. Is féidir rochtain a thabhairt ar ais ar ball.",
+        "confirm": "Bain rochtain"
+      },
+      "delete": {
+        "title": "Scrios an duine?",
+        "body": "Scriosfar {name}. Ní féidir é seo a chealú.",
+        "confirm": "Scrios duine"
+      },
+      "notice": {
+        "added": "Cuireadh an duine leis. Tá an ríomhphost ar a bhealach.",
+        "sent": "Seoladh an ríomhphost.",
+        "restored": "Tugadh rochtain ar ais. Tá an ríomhphost ar a bhealach.",
+        "removed": "Baineadh an rochtain.",
+        "deleted": "Scriosadh an duine.",
+        "copied": "Cóipeáladh an nasc."
+      },
+      "errors": {
+        "nameRequired": "Cuir isteach ainm.",
+        "emailInvalid": "Cuir isteach seoladh ríomhphoist bailí.",
+        "alreadyListed": "Tá an seoladh ríomhphoist seo ar liosta an bhrandála cheana.",
+        "tooMany": "An iomarca ríomhphost faoi láthair. Bain triail eile as ar ball.",
+        "actionFailed": "Níor oibrigh sé sin. Bain triail eile as.",
+        "loadFailed": "Níorbh fhéidir an liosta a luchtú."
+      }
     }
   },
   "validation": {

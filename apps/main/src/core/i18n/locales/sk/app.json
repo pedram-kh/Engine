@@ -2714,6 +2714,63 @@
           }
         }
       }
+    },
+    "clientAccess": {
+      "title": "Prístup klientov",
+      "subtitle": "Ľudia pri tejto značke, ktorí môžu otvoriť jej portál.",
+      "add": "Pridať osobu",
+      "copyLink": "Kopírovať odkaz",
+      "linkExplain": "Tento odkaz je bezpečné zdieľať. Ľudia sa prihlasujú e-mailovou adresou a kódom.",
+      "neverSignedIn": "Nikdy sa neprihlásil(a)",
+      "lastSignIn": "Posledné prihlásenie {date}",
+      "empty": {
+        "heading": "Zatiaľ nemá prístup nikto",
+        "body": "Pridajte osobu a dostane e-mail s odkazom na portál."
+      },
+      "status": {
+        "invited": "Pozvaná",
+        "active": "Aktívna",
+        "removed": "Prístup odobratý"
+      },
+      "actions": {
+        "sendEmail": "Odoslať e-mail",
+        "removeAccess": "Odobrať prístup",
+        "giveBack": "Vrátiť prístup",
+        "delete": "Odstrániť osobu"
+      },
+      "form": {
+        "title": "Pridať osobu",
+        "name": "Meno",
+        "email": "E-mailová adresa",
+        "cancel": "Zrušiť",
+        "save": "Pridať a odoslať e-mail"
+      },
+      "remove": {
+        "title": "Odobrať prístup?",
+        "body": "{name} bude ihneď odhlásený(á) a už sa nebude môcť prihlásiť. Prístup môžete neskôr vrátiť.",
+        "confirm": "Odobrať prístup"
+      },
+      "delete": {
+        "title": "Odstrániť osobu?",
+        "body": "{name} bude odstránený(á). Nedá sa to vrátiť späť.",
+        "confirm": "Odstrániť osobu"
+      },
+      "notice": {
+        "added": "Osoba pridaná. E-mail je na ceste.",
+        "sent": "E-mail odoslaný.",
+        "restored": "Prístup vrátený. E-mail je na ceste.",
+        "removed": "Prístup odobratý.",
+        "deleted": "Osoba odstránená.",
+        "copied": "Odkaz skopírovaný."
+      },
+      "errors": {
+        "nameRequired": "Zadajte meno.",
+        "emailInvalid": "Zadajte platnú e-mailovú adresu.",
+        "alreadyListed": "Táto e-mailová adresa už je v zozname tejto značky.",
+        "tooMany": "Práve je príliš veľa e-mailov. Skúste to neskôr.",
+        "actionFailed": "Nepodarilo sa. Skúste to znova.",
+        "loadFailed": "Zoznam sa nepodarilo načítať."
+      }
     }
   },
   "validation": {

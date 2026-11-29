@@ -10,6 +10,7 @@ import AgencyPageHeader from '@/modules/agency/components/AgencyPageHeader.vue'
 import AgencyStatusPill from '@/modules/agency/components/AgencyStatusPill.vue'
 import { useAuthStore } from '@/modules/auth/stores/useAuthStore'
 import { brandsApi } from '../api/brands.api'
+import BrandClientAccessPanel from '../components/BrandClientAccessPanel.vue'
 import BrandClientFilesPanel from '../components/BrandClientFilesPanel.vue'
 import BrandWavesPanel from '../components/BrandWavesPanel.vue'
 
@@ -31,6 +32,13 @@ const canWriteWaves = computed(
     (agencyStore.currentRole === 'agency_admin' || agencyStore.currentRole === 'agency_manager') &&
     brand.value?.attributes.status === 'active',
 )
+
+// PL-4.1: the Client access panel, only while `features.portal` is on. A one-item `v-for` again (see above): with the flag off
+// nothing is added to the page, not even a comment node.
+const portalPanels = computed(() =>
+  authStore.user?.attributes.features?.portal === true ? ['portal'] : [],
+)
+const canDeletePeople = computed(() => agencyStore.currentRole === 'agency_admin')
 
 const brand = ref<BrandResource | null>(null)
 const loading = ref(true)
@@ -223,6 +231,14 @@ onMounted(loadBrand)
           :brand-id="ulid"
           :brand-name="brand.attributes.name"
           :can-write="canWriteWaves"
+        />
+        <BrandClientAccessPanel
+          v-for="p in portalPanels"
+          :key="p"
+          :agency-id="agencyStore.currentAgencyId ?? ''"
+          :brand-id="ulid"
+          :can-manage="canWriteWaves"
+          :can-delete="canDeletePeople"
         />
       </div>
     </div>

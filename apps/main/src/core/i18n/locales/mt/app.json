@@ -2714,6 +2714,63 @@
           }
         }
       }
+    },
+    "clientAccess": {
+      "title": "Aċċess tal-klijenti",
+      "subtitle": "Persuni ta' dan il-brand li jistgħu jiftħu l-portal tiegħu.",
+      "add": "Żid persuna",
+      "copyLink": "Ikkopja r-rabta",
+      "linkExplain": "Din ir-rabta tista' tinqasam b'mod sikur. Il-persuni jidħlu bl-indirizz tal-email u b'kodiċi.",
+      "neverSignedIn": "Qatt ma daħal",
+      "lastSignIn": "L-aħħar dħul {date}",
+      "empty": {
+        "heading": "Għadu ħadd m'għandu aċċess",
+        "body": "Żid persuna u se tirċievi email bir-rabta tal-portal."
+      },
+      "status": {
+        "invited": "Mistieden",
+        "active": "Attiv",
+        "removed": "Aċċess imneħħi"
+      },
+      "actions": {
+        "sendEmail": "Ibgħat email",
+        "removeAccess": "Neħħi l-aċċess",
+        "giveBack": "Irrestawra l-aċċess",
+        "delete": "Ħassar il-persuna"
+      },
+      "form": {
+        "title": "Żid persuna",
+        "name": "Isem",
+        "email": "Indirizz tal-email",
+        "cancel": "Ikkanċella",
+        "save": "Żid u ibgħat email"
+      },
+      "remove": {
+        "title": "Tneħħi l-aċċess?",
+        "body": "{name} jinħareġ minnufih u ma jkunx jista' jerġa' jidħol. Tista' tirrestawra l-aċċess aktar tard.",
+        "confirm": "Neħħi l-aċċess"
+      },
+      "delete": {
+        "title": "Tħassar il-persuna?",
+        "body": "{name} se jitħassar. Dan ma jistax jitreġġa' lura.",
+        "confirm": "Ħassar il-persuna"
+      },
+      "notice": {
+        "added": "Persuna miżjuda. L-email hija fi triqtha.",
+        "sent": "Email mibgħuta.",
+        "restored": "Aċċess irrestawrat. L-email hija fi triqtha.",
+        "removed": "Aċċess imneħħi.",
+        "deleted": "Persuna mħassra.",
+        "copied": "Rabta kkupjata."
+      },
+      "errors": {
+        "nameRequired": "Daħħal isem.",
+        "emailInvalid": "Daħħal indirizz tal-email validu.",
+        "alreadyListed": "Dan l-indirizz tal-email diġà qiegħed fil-lista ta' dan il-brand.",
+        "tooMany": "Wisq emails bħalissa. Erġa' pprova aktar tard.",
+        "actionFailed": "Ma ħadmitx. Erġa' pprova.",
+        "loadFailed": "Il-lista ma setgħetx titgħabba."
+      }
     }
   },
   "validation": {

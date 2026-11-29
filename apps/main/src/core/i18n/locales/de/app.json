@@ -2714,6 +2714,63 @@
           }
         }
       }
+    },
+    "clientAccess": {
+      "title": "Kundenzugang",
+      "subtitle": "Personen dieser Marke, die ihr Portal öffnen können.",
+      "add": "Person hinzufügen",
+      "copyLink": "Link kopieren",
+      "linkExplain": "Dieser Link kann bedenkenlos geteilt werden. Die Personen melden sich mit ihrer E-Mail-Adresse und einem Code an.",
+      "neverSignedIn": "Noch nie angemeldet",
+      "lastSignIn": "Letzte Anmeldung {date}",
+      "empty": {
+        "heading": "Noch niemand hat Zugang",
+        "body": "Füge eine Person hinzu – sie erhält eine E-Mail mit dem Link zum Portal."
+      },
+      "status": {
+        "invited": "Eingeladen",
+        "active": "Aktiv",
+        "removed": "Zugang entfernt"
+      },
+      "actions": {
+        "sendEmail": "E-Mail senden",
+        "removeAccess": "Zugang entfernen",
+        "giveBack": "Zugang wiederherstellen",
+        "delete": "Person löschen"
+      },
+      "form": {
+        "title": "Person hinzufügen",
+        "name": "Name",
+        "email": "E-Mail-Adresse",
+        "cancel": "Abbrechen",
+        "save": "Hinzufügen und E-Mail senden"
+      },
+      "remove": {
+        "title": "Zugang entfernen?",
+        "body": "{name} wird sofort abgemeldet und kann sich nicht mehr anmelden. Du kannst den Zugang später wiederherstellen.",
+        "confirm": "Zugang entfernen"
+      },
+      "delete": {
+        "title": "Person löschen?",
+        "body": "{name} wird gelöscht. Das lässt sich nicht rückgängig machen.",
+        "confirm": "Person löschen"
+      },
+      "notice": {
+        "added": "Person hinzugefügt. Die E-Mail ist unterwegs.",
+        "sent": "E-Mail gesendet.",
+        "restored": "Zugang wiederhergestellt. Die E-Mail ist unterwegs.",
+        "removed": "Zugang entfernt.",
+        "deleted": "Person gelöscht.",
+        "copied": "Link kopiert."
+      },
+      "errors": {
+        "nameRequired": "Gib einen Namen ein.",
+        "emailInvalid": "Gib eine gültige E-Mail-Adresse ein.",
+        "alreadyListed": "Diese E-Mail-Adresse steht schon auf der Liste dieser Marke.",
+        "tooMany": "Gerade zu viele E-Mails. Versuche es später erneut.",
+        "actionFailed": "Das hat nicht geklappt. Versuche es erneut.",
+        "loadFailed": "Die Liste konnte nicht geladen werden."
+      }
     }
   },
   "validation": {

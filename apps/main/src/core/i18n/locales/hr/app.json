@@ -2714,6 +2714,63 @@
           }
         }
       }
+    },
+    "clientAccess": {
+      "title": "Pristup klijenata",
+      "subtitle": "Osobe uz ovaj brend koje mogu otvoriti njegov portal.",
+      "add": "Dodaj osobu",
+      "copyLink": "Kopiraj poveznicu",
+      "linkExplain": "Ovu poveznicu je sigurno dijeliti. Osobe se prijavljuju e-adresom i kodom.",
+      "neverSignedIn": "Nikad se nije prijavio/la",
+      "lastSignIn": "Posljednja prijava {date}",
+      "empty": {
+        "heading": "Još nitko nema pristup",
+        "body": "Dodajte osobu i dobit će e-poštu s poveznicom na portal."
+      },
+      "status": {
+        "invited": "Pozvan/a",
+        "active": "Aktivan",
+        "removed": "Pristup uklonjen"
+      },
+      "actions": {
+        "sendEmail": "Pošalji e-poštu",
+        "removeAccess": "Ukloni pristup",
+        "giveBack": "Vrati pristup",
+        "delete": "Izbriši osobu"
+      },
+      "form": {
+        "title": "Dodaj osobu",
+        "name": "Ime",
+        "email": "E-adresa",
+        "cancel": "Odustani",
+        "save": "Dodaj i pošalji e-poštu"
+      },
+      "remove": {
+        "title": "Ukloniti pristup?",
+        "body": "{name} se odmah odjavljuje i više se ne može prijaviti. Pristup možete kasnije vratiti.",
+        "confirm": "Ukloni pristup"
+      },
+      "delete": {
+        "title": "Izbrisati osobu?",
+        "body": "{name} će biti izbrisan/a. To se ne može poništiti.",
+        "confirm": "Izbriši osobu"
+      },
+      "notice": {
+        "added": "Osoba je dodana. E-pošta je na putu.",
+        "sent": "E-pošta je poslana.",
+        "restored": "Pristup je vraćen. E-pošta je na putu.",
+        "removed": "Pristup je uklonjen.",
+        "deleted": "Osoba je izbrisana.",
+        "copied": "Poveznica je kopirana."
+      },
+      "errors": {
+        "nameRequired": "Unesite ime.",
+        "emailInvalid": "Unesite valjanu e-adresu.",
+        "alreadyListed": "Ova e-adresa već je na popisu ovog brenda.",
+        "tooMany": "Trenutno je previše e-pošte. Pokušajte kasnije.",
+        "actionFailed": "To nije uspjelo. Pokušajte ponovno.",
+        "loadFailed": "Popis se nije mogao učitati."
+      }
     }
   },
   "validation": {

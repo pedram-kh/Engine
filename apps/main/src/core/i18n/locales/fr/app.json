@@ -2714,6 +2714,63 @@
           }
         }
       }
+    },
+    "clientAccess": {
+      "title": "Accès client",
+      "subtitle": "Les personnes de cette marque qui peuvent ouvrir son portail.",
+      "add": "Ajouter une personne",
+      "copyLink": "Copier le lien",
+      "linkExplain": "Ce lien peut être partagé sans risque. Les personnes se connectent avec leur adresse e-mail et un code.",
+      "neverSignedIn": "Jamais connecté",
+      "lastSignIn": "Dernière connexion {date}",
+      "empty": {
+        "heading": "Personne n'a encore accès",
+        "body": "Ajoutez une personne : elle reçoit un e-mail avec le lien du portail."
+      },
+      "status": {
+        "invited": "Invité",
+        "active": "Actif",
+        "removed": "Accès retiré"
+      },
+      "actions": {
+        "sendEmail": "Envoyer l'e-mail",
+        "removeAccess": "Retirer l'accès",
+        "giveBack": "Rétablir l'accès",
+        "delete": "Supprimer la personne"
+      },
+      "form": {
+        "title": "Ajouter une personne",
+        "name": "Nom",
+        "email": "Adresse e-mail",
+        "cancel": "Annuler",
+        "save": "Ajouter et envoyer l'e-mail"
+      },
+      "remove": {
+        "title": "Retirer l'accès ?",
+        "body": "{name} est déconnecté(e) immédiatement et ne peut plus se connecter. Vous pourrez rétablir l'accès plus tard.",
+        "confirm": "Retirer l'accès"
+      },
+      "delete": {
+        "title": "Supprimer la personne ?",
+        "body": "{name} sera supprimé(e). Cette action est irréversible.",
+        "confirm": "Supprimer la personne"
+      },
+      "notice": {
+        "added": "Personne ajoutée. L'e-mail est en route.",
+        "sent": "E-mail envoyé.",
+        "restored": "Accès rétabli. L'e-mail est en route.",
+        "removed": "Accès retiré.",
+        "deleted": "Personne supprimée.",
+        "copied": "Lien copié."
+      },
+      "errors": {
+        "nameRequired": "Saisissez un nom.",
+        "emailInvalid": "Saisissez une adresse e-mail valide.",
+        "alreadyListed": "Cette adresse e-mail figure déjà sur la liste de cette marque.",
+        "tooMany": "Trop d'e-mails à l'instant. Réessayez plus tard.",
+        "actionFailed": "Cela n'a pas fonctionné. Réessayez.",
+        "loadFailed": "La liste n'a pas pu être chargée."
+      }
     }
   },
   "validation": {

@@ -2714,6 +2714,63 @@
           }
         }
       }
+    },
+    "clientAccess": {
+      "title": "Acesso de clientes",
+      "subtitle": "Pessoas desta marca que podem abrir o respetivo portal.",
+      "add": "Adicionar pessoa",
+      "copyLink": "Copiar ligação",
+      "linkExplain": "Esta ligação pode ser partilhada em segurança. As pessoas iniciam sessão com o endereço de e-mail e um código.",
+      "neverSignedIn": "Nunca iniciou sessão",
+      "lastSignIn": "Último início de sessão {date}",
+      "empty": {
+        "heading": "Ainda ninguém tem acesso",
+        "body": "Adicione uma pessoa e ela receberá um e-mail com a ligação para o portal."
+      },
+      "status": {
+        "invited": "Convidado",
+        "active": "Ativo",
+        "removed": "Acesso removido"
+      },
+      "actions": {
+        "sendEmail": "Enviar e-mail",
+        "removeAccess": "Remover acesso",
+        "giveBack": "Devolver acesso",
+        "delete": "Eliminar pessoa"
+      },
+      "form": {
+        "title": "Adicionar pessoa",
+        "name": "Nome",
+        "email": "Endereço de e-mail",
+        "cancel": "Cancelar",
+        "save": "Adicionar e enviar e-mail"
+      },
+      "remove": {
+        "title": "Remover o acesso?",
+        "body": "{name} termina a sessão de imediato e deixa de poder iniciar sessão. Pode devolver o acesso mais tarde.",
+        "confirm": "Remover acesso"
+      },
+      "delete": {
+        "title": "Eliminar a pessoa?",
+        "body": "{name} será eliminado(a). Esta ação não pode ser anulada.",
+        "confirm": "Eliminar pessoa"
+      },
+      "notice": {
+        "added": "Pessoa adicionada. O e-mail está a caminho.",
+        "sent": "E-mail enviado.",
+        "restored": "Acesso devolvido. O e-mail está a caminho.",
+        "removed": "Acesso removido.",
+        "deleted": "Pessoa eliminada.",
+        "copied": "Ligação copiada."
+      },
+      "errors": {
+        "nameRequired": "Introduza um nome.",
+        "emailInvalid": "Introduza um endereço de e-mail válido.",
+        "alreadyListed": "Este endereço de e-mail já está na lista desta marca.",
+        "tooMany": "E-mails a mais neste momento. Tente mais tarde.",
+        "actionFailed": "Não funcionou. Tente novamente.",
+        "loadFailed": "Não foi possível carregar a lista."
+      }
     }
   },
   "validation": {
