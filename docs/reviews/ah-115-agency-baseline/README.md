@@ -57,3 +57,13 @@ A full run takes about one minute.
 - Mock-API data, not production data. It covers the real pages in the real shell with deterministic fixtures, not live content.
 - Apple silicon only. CI does not run this walk; the local compare is the gate.
 - Screenshots are not committed (thumbnails only).
+
+## Capture waits for the page to stop changing (PL-4.1, 2026-11-29)
+
+Twice during PL-4.1 the walk reported differences against these baselines on a tree whose runtime had not changed (agency 12 targets, creator 68, `styleHash` only, the same on the previously pushed tip). A run kept from that day (`agency-base`, beside other heavy local work) differed on 30 targets, two of them in **DOM length** (`roster-detail` 41 995 against 41 713 characters), which a font or colour cannot do: the capture had landed on a half-rendered page. The cause is the fixed `settle` wait (400 ms, 1 200 ms on real pages), a bet that lazy chunks and mock-API answers are done by then.
+
+- **Fix (walk tool only):** after the fixed wait, `open()` now calls `untilStable()`: the page's DOM text length, element count and skeleton/progress count must be the same on five polls 120 ms apart (capped at 20 s). The runtime is untouched.
+- **What could not be reproduced:** the old harness passed 126 / 146 on this machine at every attempt made for this chunk (quiet machine, two walks at once, beside the running walk stack), on `main` (`09169b5a`, a clean worktree) and on the `pl` tip. So the earlier failures are explained by the one measured mechanism above, not shown to be caused by it.
+- **MEASURED with the new harness:** `main` and the `pl` tip each compare 126 / 126 (agency) and 146 / 146 (creator) identical to the committed baselines, and field for field identical to each other (0 differing targets of 126 and of 146). Four walks at once (two agency, two creator, concurrency 8) all compare identical to the committed baselines. No baseline was re-recorded; none needed it.
+- **Break-revert:** `--brand-font-primary` changed in `tokens.css`: `--only dashboard` fails on the dashboard targets; reverted, `git diff` clean.
+- The 32 creator "page errors" in the log are the mock API's 503 answers on the onboarding targets, as recorded in the creator baseline; the agency set has 0.

@@ -251,6 +251,39 @@ async function open(handle, route, { real = '', settle = 400 } = {}) {
     await document.fonts.ready
   })
   await page.waitForTimeout(settle)
+  await untilStable(page)
+}
+
+/**
+ * PL-4.1 (C1): a fixed `settle` is a bet that lazy chunks, mock-API answers and re-renders have finished by then; on a busy machine
+ * the bet loses and the capture lands on a half-rendered page (a different DOM length on two targets, a different style hash on
+ * 28 more, MEASURED in a run made beside other heavy work). After the fixed wait, capture only when the page has stopped changing:
+ * the same DOM text length, element count and skeleton/progress count on five polls 120 ms apart (and the page's own fixed clock
+ * means nothing else moves). Capped at 20 s so a page that never settles still fails loudly rather than hangs.
+ */
+async function untilStable(page) {
+  await page.evaluate(
+    () =>
+      new Promise((resolve) => {
+        const sig = () => {
+          const app = document.querySelector('#app')
+          return app
+            ? `${app.outerHTML.length}|${app.querySelectorAll('*').length}|${app.querySelectorAll('.v-skeleton-loader, .v-progress-circular').length}`
+            : 'none'
+        }
+        let last = sig()
+        let same = 0
+        const started = Date.now()
+        const tick = () => {
+          const now = sig()
+          same = now === last ? same + 1 : 0
+          last = now
+          if (same >= 5 || Date.now() - started > 20000) resolve(undefined)
+          else setTimeout(tick, 120)
+        }
+        setTimeout(tick, 120)
+      }),
+  )
 }
 
 async function measure(handle, id, meta, opts = {}) {
