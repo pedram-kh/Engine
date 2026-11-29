@@ -179,3 +179,13 @@ Where each row of the plan's threat table is pinned (the earlier steps hold thei
 | Portal E2E language select height (`pl41_e2e`)                               | `flex: none` removed from `LanguageSwitch.vue`                                                                       | red (456 px high, limit 80); restored: green                                                        |
 | Portal E2E sign-in (found by the real browser)                               | `Referrer-Policy: no-referrer` (the first version)                                                                   | red (the code request answered 419); now `same-origin`, and the isolation pin test names the reason |
 | `pl32-scripts.spec.ts:221` (S0c, `pl41_e2e`)                                 | `keepMine()` no longer adopts the other revision                                                                     | red; restored: 3 of 3 green                                                                         |
+
+## Design fixes and close-out
+
+| Gate                                                           | Break                                                        | Result                                                       |
+| -------------------------------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------ |
+| `pl41-client-access` pill alignment (1600 and 390, `pl41_e2e`) | `justify-self: center` on the status pill                    | red (left edges 1 against 2); reverted: green                |
+| `look.spec.ts` and portal E2E "platform look"                  | letter-spacing set on the portal buttons                     | 2 unit tests and the E2E red; reverted: green                |
+| `pages.spec.ts` "Client portal" label                          | label removed from `PortalFrame.vue`                         | 3 unit tests red; reverted: green                            |
+| `BrandDetailPage.portal.spec.ts` four-flag matrix              | the page reads `features.portal` alone (the state before C2) | 3 of 16 states red (found by writing the test); fixed: green |
+| Walk harness (`--only dashboard`)                              | `--brand-font-primary` changed in `tokens.css`               | walk reports the difference; reverted: identical             |

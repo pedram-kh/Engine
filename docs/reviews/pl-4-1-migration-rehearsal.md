@@ -29,3 +29,5 @@ ShareRowExclusive blocks concurrent writes to `agencies`, `brands` and `users` f
 - Five new tables, not six.
 
 **Update 2026-11-29 (ruling R2):** the `client_people.locked_until` column was removed by editing `2026_11_30_100002_create_client_people_table.php` in place (it has never been deployed). The migration is still one `create table` with the same `lock_timeout` header; one column fewer changes no lock mode. The lock list above stays valid; the rehearsal was not repeated (not run again).
+
+**Confirmation 2026-11-29 (PL-4.1 close-out):** no migration file changed after the rehearsal except the R2 edit above; the Postgres pest run on `pl41_test` (1252 passed) ran all five files again. The lock list stands; the rehearsal was not repeated.

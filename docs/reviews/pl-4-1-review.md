@@ -31,3 +31,70 @@ One line per S-step.
 - S0c (`pl32-scripts.spec.ts:221`, tech-debt row 77): passed 3 of 3 on `pl41_e2e`; break-revert (the "Keep mine" adoption of the other revision removed in `useBlockAutosave.ts`) red, restored green. Row 77 stays open (no CI run cited).
 - Flag-off baselines, run alone from the main checkout (mock API, flags off): agency 126 targets, 0 page errors, 12 differences from `ah-115-agency-baseline` (the same 12 auth-desktop `styleHash` targets as PL-3.2b, tech-debt row 62); creator 146 targets, 32 page errors (the mock API's 503), 68 differences from `ah-115-creator-baseline` (row 59). With `apps/main/src` and `packages` put back to the pushed tip `91a47067` the same walks gave the same 12 and the same 68, and every target hash is identical between the pushed tip and this tip (agency 126 of 126, creator 146 of 146). So Stage 2 moves nothing in the flag-off app; the baselines no longer match this machine today for a reason outside this chunk. The partial flag states pinned in S0a are in `BrandDetailPage.portal.spec.ts` (five states, no extra node).
 - Stage 2 Part 5 done: walk stack on `pl41_walk` (see the report); `Pl41WalkSeeder` gained a second brand of the same agency ("Bolt Snacks", Dora), test updated.
+
+## Design fixes, close-out and push (2026-11-29)
+
+### FIX 1 — Client access card columns
+
+`BrandClientAccessPanel.vue` is a grid (`minmax(0,1fr) 120px 176px`) with container queries at 760 px and 420 px, so the status pill and the "last sign-in" cell start at the same left edge in every row. Measured in a real browser: pill left edge 987 in every row at 1600, 49 at 390. The date column went from 140 to 176 px because the date wrapped. Pinned by two Playwright tests (1600, 390) that use pills of different widths ("Invited", "Access removed"). Not run in E2E: the Active state (it was measured in the walk data only).
+
+### FIX 2 — the portal looks like the platform
+
+Shared pieces in `packages/ui` (`AuthShell.vue`, `assets/brand/catalyst-logo.svg`, byte copy of main's logo, pinned equal) and the portal's own scoped control rules (`apps/portal/src/styles/portal-look.css`; `apps/main`'s agency CSS and theme are content-pinned, so nothing was moved out of them). Pinned by `tests/unit/look.spec.ts` and a computed-style E2E test.
+
+**Difference table, portal sign-in against main's centred auth page (`/forgot-password`), measured at 1600:**
+
+| Part                    | Main                                                             | Portal                                                          | Kind                                  |
+| ----------------------- | ---------------------------------------------------------------- | --------------------------------------------------------------- | ------------------------------------- |
+| Page background, aurora | same                                                             | same                                                            | identical                             |
+| Card fill, radius, pad  | `rgb(24,24,27)`, 4, 24                                           | same                                                            | identical                             |
+| Card shadow, text       | same                                                             | same                                                            | identical                             |
+| Logo box                | 123 x 28                                                         | 123 x 28                                                        | identical                             |
+| Title                   | 24 / 400                                                         | 24 / 400                                                        | identical                             |
+| Button                  | 36 high, weight 500, letter-spacing 1.25 px, radius 0, `#2ecdae` | 40 high, weight 600, letter-spacing normal, radius 8, `#3ecf9e` | on purpose: the agency app's controls |
+| Field                   | radius 4, 16 px text                                             | radius 8, 14 px, canvas fill                                    | on purpose: the agency app's controls |
+| Language select         | radius 4, 16 px                                                  | 120 x 40, radius 8, 14 px                                       | on purpose (same width)               |
+
+**Difference table, signed-in header against Figma frames 13:4096 and 13:5062** (file `lYy90qzKk029vjoVCPExs2`):
+
+| Part                 | Frame                         | Built                                   | Kind                   |
+| -------------------- | ----------------------------- | --------------------------------------- | ---------------------- |
+| Height, fill, border | 72, `#151516`, 1 px `#2e2e33` | same                                    | matches                |
+| Padding, gap         | 32, 16                        | same                                    | matches                |
+| Logo                 | 100 wide                      | 100 wide                                | matches                |
+| Brand tile           | 32, radius 8, success green   | same                                    | matches                |
+| "{Brand} portal"     | 13 / 500                      | same                                    | matches                |
+| Tab "Home"           | 14 px, 2 px accent underline  | same                                    | matches                |
+| Avatar, name         | 32, info colour, 13 px        | same                                    | matches                |
+| "x" between logos    | `#6e6e76`                     | `#8a8a92` (agency's AA-lifted tertiary) | visual                 |
+| Tile content         | Bolt logo mark                | two-letter initials, 11 px / 800        | visual (and see below) |
+
+**Functional differences (for Pedram):**
+
+1. No notification bell.
+2. No tabs besides Home (Strategy & scripts, Ads, Files, Team belong to later sprints).
+3. No user dropdown: a visible "Sign out" text button instead.
+4. A language switch in the header (not in the frame; the 24 locales need it).
+5. No brand logo image: initials in the tile.
+6. The signed-out pages use main's centred auth layout, not the sign-in hero with the marketing side.
+7. The frames show no phone layout; the built header stacks into two rows at 390.
+
+### FIX 3 — screenshots
+
+Taken at 1600 and 390 and read one by one (`/tmp/pl41/shots`): portal sign-in, invalid, code, wrong code, ended, unavailable, home, German sign-in; agency card (people, removed, empty), add dialog (with and without errors), remove dialog. Found and fixed: error line tight against the button, the disabled resend countdown nearly invisible, the phone header rows cramped.
+
+### C1 — walk baselines
+
+Chromium 147.0.7727.15, same as the recorded baseline. With the old harness every run matched the committed baselines here (on `main` at `09169b5a`, on the `pl` tip, two walks at once, next to the running walk stack), so the earlier 12 and 68 differences were **not reproduced and the cause is not shown**. One kept run showed 30 differences, two of them DOM-length differences (roster-detail 41995 against 41713), which points at the fixed settle wait. `apps/main/tools/walk/walk.mjs` now captures only after DOM length, element count and skeleton count have been equal for 5 polls 120 ms apart (20 s cap). With it: agency 126 of 126 and creator 146 of 146 identical to the committed baselines on `main` and on the `pl` tip; `main` against `pl` field for field 0 of 126 and 0 of 146 different; four walks at once at `--concurrency 8` all identical. Break-revert: changing `--brand-font-primary` fails `--only dashboard`. No baseline was re-recorded. The 32 creator "page errors" are the mock API's 503 answers.
+
+### C2 — four-flag matrix
+
+A 16-state test in `BrandDetailPage.portal.spec.ts`. Three states failed (waves on, portal on, strategy or creators_scripts off): the page trusted `features.portal` alone. `portalPanels` now needs `portal`, `waves`, `strategy` and `creators_scripts` all true.
+
+### C3 — wall
+
+`PortalWallTest`: 8 tests, 1783 assertions on sqlite, covering every route in both directions.
+
+### Local checks
+
+Pest sqlite (Portal, TestHelpers, Brands, Identity, Audit, Erasure, Tenancy, Database): 1249 passed, 3 skipped. Pest Postgres `pl41_test`: 1252 passed (dropped). Pint, Larastan (whole project) clean. Vitest: apps/main 102 files 1359 tests; portal 67; packages/ui 47. vue-tsc (portal, ui, main), ESLint, Prettier clean. Playwright on `pl41_e2e`: portal 11 passed, main `pl41-client-access` 10 passed.
