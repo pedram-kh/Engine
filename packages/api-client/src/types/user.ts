@@ -147,6 +147,8 @@ export interface UserAttributes {
     strategy?: boolean
     /** PL-3: agency-side only; true while creators_scripts_enabled AND strategy_enabled AND waves_enabled are on. */
     creators_scripts?: boolean
+    /** PL-4.1: agency-side only; true while portal_enabled AND the three flags above are on. */
+    portal?: boolean
   }
 }
 
