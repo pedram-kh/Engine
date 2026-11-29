@@ -136,6 +136,7 @@ onBeforeUnmount(() => {
         type="submit"
         color="primary"
         block
+        class="portal-submit"
         :loading="busy"
         :disabled="code.length !== 6"
         data-test="code-verify"

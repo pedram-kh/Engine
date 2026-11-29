@@ -176,3 +176,17 @@
   letter-spacing: normal;
   color: rgb(var(--v-theme-auth-card-text));
 }
+
+/* A disabled text button that carries information (the resend countdown) stays readable. */
+.v-theme--dark .v-btn--disabled.v-btn--variant-text {
+  opacity: 1;
+  color: rgb(var(--v-theme-text-tertiary)) !important;
+}
+
+/* The line under a field and the button below it breathe. */
+.v-theme--dark .v-input__details {
+  padding-bottom: 4px;
+}
+.v-theme--dark .portal-submit {
+  margin-top: 8px;
+}

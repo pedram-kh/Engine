@@ -193,3 +193,92 @@ test('the language follows the browser and has a switch', async ({ browser }) =>
   await context.close()
   void tag
 })
+
+test('the portal wears the platform look, in a real browser, on every page and at both widths', async ({
+  page,
+  request,
+}) => {
+  const { agency, brand, email } = await world(request)
+  const measure = () =>
+    page.evaluate(() => {
+      const css = (s: string, props: string[]) => {
+        const el = document.querySelector(s)
+        if (!el) return null
+        const c = getComputedStyle(el)
+        const r = el.getBoundingClientRect()
+        return {
+          ...Object.fromEntries(props.map((p) => [p, c.getPropertyValue(p)])),
+          top: r.top,
+          right: r.right,
+          width: r.width,
+          height: r.height,
+        }
+      }
+      return {
+        card: css('[data-test="auth-card"]', ['background-color', 'border-radius', 'padding-top']),
+        logo: css('[data-test="auth-shell-logo"]', []),
+        label: document.querySelector('[data-test="portal-label"]')?.textContent?.trim() ?? null,
+        button: css('button.v-btn--variant-flat', [
+          'border-radius',
+          'font-weight',
+          'letter-spacing',
+          'text-transform',
+        ]),
+        language: css('[data-test="portal-language"]', []),
+        field: css('.v-field', ['border-radius']),
+        text: document.body.innerText,
+      }
+    })
+  for (const size of [
+    { width: 1600, height: 1000 },
+    { width: 390, height: 844 },
+  ]) {
+    await page.setViewportSize(size)
+    await page.goto(`/b/${brand.key}?ended=1`)
+    await expect(page.locator('[data-test="signin-ended"]')).toBeVisible()
+    const signIn = await measure()
+    // The platform sign-in card: the global dark surface, 4px corners, 24px padding, the Catalyst logo above it.
+    expect(signIn.card).toMatchObject({
+      'background-color': 'rgb(24, 24, 27)',
+      'border-radius': '4px',
+      'padding-top': '24px',
+    })
+    expect(signIn.logo?.height).toBe(28)
+    expect(signIn.label).toBe('Client portal')
+    // The app's primary button: radius 8, weight 600, no tracking, nothing upper-cased.
+    expect(signIn.button).toMatchObject({
+      'border-radius': '8px',
+      'font-weight': '600',
+      'letter-spacing': 'normal',
+      'text-transform': 'none',
+    })
+    expect(signIn.field).toMatchObject({ 'border-radius': '8px' })
+    // The language switch is a small control in the top corner of the card column, 120 wide.
+    expect(signIn.language?.width).toBe(120)
+    expect(signIn.language?.height).toBeLessThanOrEqual(40)
+    // Signed out, the page says nothing about the brand.
+    expect(signIn.text).not.toContain(brand.name)
+    await page.goto('/b/not-a-link')
+    await expect(page.locator('[data-test="unavailable-heading"]')).toBeVisible()
+    const neutral = await measure()
+    expect(neutral.label).toBe('Client portal')
+    expect(neutral.language?.width).toBe(120)
+    expect(neutral.language?.right).toBe(signIn.language?.right)
+  }
+  await page.setViewportSize({ width: 1552, height: 900 })
+  await signInThroughPage(page, request, brand.key, email)
+  // Frame 13:4096 / 13:5062 top bar: 72 high, the Catalyst logo 100 wide, a 32px brand tile, the brand name, one active tab.
+  const bar = await page.evaluate(() => {
+    const r = (s: string) => document.querySelector(s)!.getBoundingClientRect()
+    const header = r('[data-test="portal-header"]')
+    return {
+      height: header.height,
+      logo: r('[data-test="portal-logo"]').width,
+      tile: r('.portal-header__tile').width,
+      color: getComputedStyle(document.querySelector('[data-test="portal-header"]')!)
+        .backgroundColor,
+    }
+  })
+  expect(bar).toEqual({ height: 72, logo: 100, tile: 32, color: 'rgb(21, 21, 22)' })
+  await agency.dispose()
+})

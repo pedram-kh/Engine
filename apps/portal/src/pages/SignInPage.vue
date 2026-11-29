@@ -76,7 +76,14 @@ async function submit(): Promise<void> {
       >
         {{ error }}
       </v-alert>
-      <v-btn type="submit" color="primary" block :loading="busy" data-test="signin-send">
+      <v-btn
+        type="submit"
+        color="primary"
+        block
+        class="portal-submit"
+        :loading="busy"
+        data-test="signin-send"
+      >
         {{ t('signIn.send') }}
       </v-btn>
     </form>

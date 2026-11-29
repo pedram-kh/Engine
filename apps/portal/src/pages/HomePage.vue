@@ -190,13 +190,20 @@ async function signOut(): Promise<void> {
 @media (max-width: 760px) {
   .portal-header {
     flex-wrap: wrap;
-    gap: 8px 16px;
-    padding: 8px 16px;
+    gap: 4px 16px;
+    padding: 12px 16px 0;
+  }
+  .portal-header__brand {
+    flex: 1 1 100%;
   }
   .portal-header__nav {
+    order: 2;
+    flex: 1 1 auto;
+    min-height: 48px;
+  }
+  .portal-header__user {
     order: 3;
-    width: 100%;
-    min-height: 40px;
+    padding-bottom: 4px;
   }
   .portal-header__name {
     display: none;
