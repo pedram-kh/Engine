@@ -4,6 +4,8 @@
 **Inventory:** `pl-4-1-inventory.md` (every fact below that has a file and line is cited there).
 **PROD-DATA RISK (this document): NONE** (documents only). The build's line is in B13.
 
+> **UPDATE 2026-11-30 (Pedram's rulings 1 to 11, built in Stage 1): where this plan says otherwise, the rulings win.** There is **no invitation token and no sign-in link** (ruling 2): the invitation carries the brand's plain portal link, and the one way in is email plus a one-time code. There is **no `portal/entry/{key}` call** (a signed-out page learns nothing about a brand). The portal is its own app `apps/portal` on its own subdomain (ruling 1). Client people are their own table, guard, cookie and session table (ruling 5). Five tables, not four: `portal_sessions`, `brand_portals`, `client_people`, `client_login_codes`, `client_devices`. Rate limits are as built (see `production-line-sprints.md`, "PL-4 opened"). The code mail is sent in the request after commit and never queued. Sections B3 (rows on tokens and link previews), B4 (the entry call) and B5 (the invitation button) are superseded. Differences list: `pl-4-1-review.md`.
+
 ---
 
 ## In plain words
