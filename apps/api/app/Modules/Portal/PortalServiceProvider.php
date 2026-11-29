@@ -5,8 +5,10 @@ declare(strict_types=1);
 namespace App\Modules\Portal;
 
 use App\Modules\Portal\Listeners\BlockPortalMailOutsideProduction;
+use Illuminate\Contracts\Foundation\CachesRoutes;
 use Illuminate\Mail\Events\MessageSending;
 use Illuminate\Support\Facades\Event;
+use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider;
 
 /** PL-4: the client portal (the brand's own people looking at what the agency shares). */
@@ -16,5 +18,17 @@ final class PortalServiceProvider extends ServiceProvider
     {
         // PL-4.1 ruling 10: registered first, always, in every environment (it is a no-op in production).
         Event::listen(MessageSending::class, BlockPortalMailOutsideProduction::class);
+        $this->registerRoutes();
+    }
+
+    private function registerRoutes(): void
+    {
+        if ($this->app instanceof CachesRoutes && $this->app->routesAreCached()) {
+            return;
+        }
+
+        Route::middleware('api')
+            ->prefix('api/v1')
+            ->group(__DIR__.'/Routes/api.php');
     }
 }

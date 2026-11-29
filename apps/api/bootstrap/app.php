@@ -15,6 +15,7 @@ use App\Modules\Audit\Http\Middleware\RequireActionReason;
 use App\Modules\Identity\Http\Middleware\EnforceImpersonation;
 use App\Modules\Identity\Http\Middleware\SetLocale;
 use App\Modules\Identity\Http\Middleware\UseAdminSessionCookie;
+use App\Modules\Portal\Http\Middleware\UsePortalSession;
 use App\Modules\Strategy\Console\SweepPendingConceptImages;
 use App\Modules\Strategy\Console\SweepPendingScriptImages;
 use Illuminate\Console\Scheduling\Schedule;
@@ -87,6 +88,10 @@ return Application::configure(basePath: dirname(__DIR__))
         // path-aware and only rewrites the cookie name on `api/v1/admin/*`
         // requests — see UseAdminSessionCookie + docs/runbooks/local-dev.md.
         $middleware->prepend(UseAdminSessionCookie::class);
+
+        // PL-4.1: the client portal's own cookie, table and 30-day lifetime, by path (`api/v1/portal/*` only). Does nothing on
+        // any other path. See UsePortalSession.
+        $middleware->prepend(UsePortalSession::class);
 
         // Impersonation enforcement (Sprint 13, D-10). Appended to the api
         // group so it runs on EVERY main-origin request AFTER the session is

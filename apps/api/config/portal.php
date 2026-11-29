@@ -17,6 +17,10 @@ declare(strict_types=1);
 return [
     'url' => env('FRONTEND_PORTAL_URL'),
 
+    'session' => [
+        'cookie' => env('PORTAL_SESSION_COOKIE', 'catalyst_portal_session'),
+    ],
+
     'mail' => [
         'from_address' => env('PORTAL_MAIL_FROM_ADDRESS'),
         'from_name' => env('PORTAL_MAIL_FROM_NAME'),

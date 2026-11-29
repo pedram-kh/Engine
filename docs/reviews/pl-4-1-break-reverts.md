@@ -29,3 +29,16 @@ Not done: the plan's second break ("the writer touches every row"); the first tw
 | the listener accepts any mailer header                         | 3 red   |
 | `mailerName()` returns the default mailer in every environment | 2 red   |
 | restored                                                       | 8 green |
+
+## S2 (session spike), `PortalSessionSpikeTest.php` (sqlite)
+
+| Break in `UsePortalSession`             | Result  |
+| --------------------------------------- | ------- |
+| applies to every path                   | 5 red   |
+| never puts the config back              | 3 red   |
+| keeps the main cookie domain            | 1 red   |
+| keeps the 120-minute lifetime           | 1 red   |
+| keeps the shared `sessions` table       | 5 red   |
+| keeps the main cookie name              | 4 red   |
+| no stateful entry for the portal origin | 5 red   |
+| restored                                | 9 green |

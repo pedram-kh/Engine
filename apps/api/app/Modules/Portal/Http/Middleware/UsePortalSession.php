@@ -1,0 +1,98 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Modules\Portal\Http\Middleware;
+
+use App\Modules\Identity\Http\Middleware\UseAdminSessionCookie;
+use Closure;
+use Illuminate\Contracts\Config\Repository;
+use Illuminate\Http\Request;
+use Illuminate\Session\SessionManager;
+use Symfony\Component\HttpFoundation\Response;
+
+/**
+ * The portal's own session, chosen by path, for that request only (PL-4.1 S2, ruling 1 and 5).
+ *
+ * On `api/v1/portal/*` (the portal API, including its own CSRF preflight) the request gets:
+ *   - its own cookie name (`catalyst_portal_session`), never the agency, creator or admin one;
+ *   - its own table (`portal_sessions`) on the database driver, in every environment;
+ *   - a 30-day lifetime (the absolute 30 days is enforced by the device row, see `portal.access`);
+ *   - a HOST-ONLY cookie (`session.domain` null): the portal's own address, whatever SESSION_DOMAIN says for the main app.
+ *
+ * On every other path it does nothing at all (no config read other than the path), so the agency, creator and admin sessions
+ * behave exactly as before. It is prepended globally, like {@see UseAdminSessionCookie},
+ * because Sanctum's stateful pipe starts the session and reads `session.*` once: the swap has to come first.
+ *
+ * The portal origin (from `portal.url`) is added to Sanctum's stateful list for this request only, so Sanctum's own pipe starts
+ * the session exactly once; there is no second, explicit session stack to start it twice. A request with no Origin or Referer
+ * from the portal address is not stateful: no session, so every protected portal route answers 401.
+ *
+ * The values are put back when the request is done and the session drivers are forgotten, so a long-lived process (tests, a
+ * worker) does not keep a portal-shaped session store for the next request.
+ */
+final class UsePortalSession
+{
+    public const PATH_PREFIX = 'api/v1/portal';
+
+    public const LIFETIME_MINUTES = 43200; // 30 days
+
+    public function __construct(private readonly Repository $config, private readonly SessionManager $sessions) {}
+
+    public static function shouldApply(Request $request): bool
+    {
+        $path = trim($request->path(), '/');
+
+        return $path === self::PATH_PREFIX || str_starts_with($path, self::PATH_PREFIX.'/');
+    }
+
+    public function handle(Request $request, Closure $next): Response
+    {
+        if (! self::shouldApply($request)) {
+            return $next($request);
+        }
+
+        $keys = ['session.cookie', 'session.table', 'session.lifetime', 'session.driver', 'session.domain', 'session.connection', 'session.expire_on_close', 'sanctum.stateful'];
+        $saved = [];
+        foreach ($keys as $key) {
+            $saved[$key] = $this->config->get($key);
+        }
+
+        $this->config->set('session.cookie', (string) $this->config->get('portal.session.cookie', 'catalyst_portal_session'));
+        $this->config->set('session.table', 'portal_sessions');
+        $this->config->set('session.lifetime', self::LIFETIME_MINUTES);
+        $this->config->set('session.driver', 'database');
+        $this->config->set('session.connection', null);
+        $this->config->set('session.domain', null);
+        $this->config->set('session.expire_on_close', false);
+        $this->config->set('sanctum.stateful', array_values(array_unique(array_merge(
+            (array) ($saved['sanctum.stateful'] ?? []),
+            $this->portalStatefulEntries(),
+        ))));
+        $this->sessions->forgetDrivers();
+        $this->sessions->setDefaultDriver('database');
+
+        try {
+            return $next($request);
+        } finally {
+            foreach ($saved as $key => $value) {
+                $this->config->set($key, $value);
+            }
+            $this->sessions->forgetDrivers();
+            $this->sessions->setDefaultDriver((string) $saved['session.driver']);
+        }
+    }
+
+    /** @return list<string> host and host:port of the portal address, as Sanctum's list writes them */
+    private function portalStatefulEntries(): array
+    {
+        $url = (string) $this->config->get('portal.url', '');
+        $host = parse_url($url, PHP_URL_HOST);
+        if (! is_string($host) || $host === '') {
+            return [];
+        }
+        $port = parse_url($url, PHP_URL_PORT);
+
+        return $port === null || $port === false ? [$host] : [$host.':'.$port];
+    }
+}
