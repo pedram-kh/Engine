@@ -1,0 +1,42 @@
+{
+  "signIn": {
+    "heading": "Prijava",
+    "body": "Vnesite svoj e-poštni naslov in poslali vam bomo enkratno kodo.",
+    "email": "E-poštni naslov",
+    "send": "Pošlji mi kodo",
+    "ended": "Bili ste odjavljeni. Za nadaljevanje se znova prijavite.",
+    "invalidEmail": "Vnesite veljaven e-poštni naslov."
+  },
+  "code": {
+    "heading": "Vnesite svojo kodo",
+    "body": "Če ima ta naslov dostop, smo poslali 6-mestno kodo. Velja 10 minut.",
+    "label": "6-mestna koda",
+    "verify": "Prijava",
+    "resend": "Pošlji novo kodo",
+    "resendIn": "Pošlji novo kodo čez {seconds} s",
+    "resent": "Če ima ta naslov dostop, je nova koda na poti.",
+    "invalid": "Ta koda ni delovala. Preverite jo ali zahtevajte novo.",
+    "change": "Uporabi drug e-poštni naslov"
+  },
+  "common": {
+    "tooMany": "Trenutno preveč poskusov. Malo počakajte in poskusite znova.",
+    "generic": "Nekaj je šlo narobe. Poskusite znova."
+  },
+  "shell": {
+    "brandPortal": "Portal {name}",
+    "home": "Domov",
+    "signOut": "Odjava"
+  },
+  "home": {
+    "heading": "Dobrodošli, {name}",
+    "empty": "Še nič ni bilo deljeno.",
+    "emptyBody": "Ko bo vaša agencija z vami kaj delila, se bo prikazalo tukaj."
+  },
+  "unavailable": {
+    "heading": "Ta stran ni na voljo",
+    "body": "Preverite povezavo, ki ste jo dobili, ali vprašajte svojo kontaktno osebo v agenciji."
+  },
+  "language": {
+    "label": "Jezik"
+  }
+}

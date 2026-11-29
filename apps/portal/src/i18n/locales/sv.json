@@ -1,0 +1,42 @@
+{
+  "signIn": {
+    "heading": "Logga in",
+    "body": "Ange din e-postadress så skickar vi en engångskod.",
+    "email": "E-postadress",
+    "send": "Skicka en kod till mig",
+    "ended": "Du har loggats ut. Logga in igen för att fortsätta.",
+    "invalidEmail": "Ange en giltig e-postadress."
+  },
+  "code": {
+    "heading": "Ange din kod",
+    "body": "Om den här adressen har åtkomst har vi skickat en sexsiffrig kod. Den gäller i 10 minuter.",
+    "label": "Sexsiffrig kod",
+    "verify": "Logga in",
+    "resend": "Skicka en ny kod",
+    "resendIn": "Skicka en ny kod om {seconds} s",
+    "resent": "Om den här adressen har åtkomst är en ny kod på väg.",
+    "invalid": "Koden fungerade inte. Kontrollera den eller be om en ny.",
+    "change": "Använd en annan e-postadress"
+  },
+  "common": {
+    "tooMany": "För många försök just nu. Vänta en stund och försök igen.",
+    "generic": "Något gick fel. Försök igen."
+  },
+  "shell": {
+    "brandPortal": "{name}s portal",
+    "home": "Hem",
+    "signOut": "Logga ut"
+  },
+  "home": {
+    "heading": "Välkommen, {name}",
+    "empty": "Inget har delats ännu.",
+    "emptyBody": "När din byrå delar något med dig visas det här."
+  },
+  "unavailable": {
+    "heading": "Den här sidan är inte tillgänglig",
+    "body": "Kontrollera länken du fick eller fråga din kontakt på byrån."
+  },
+  "language": {
+    "label": "Språk"
+  }
+}

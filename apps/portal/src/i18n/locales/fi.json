@@ -1,0 +1,42 @@
+{
+  "signIn": {
+    "heading": "Kirjaudu sisään",
+    "body": "Anna sähköpostiosoitteesi, niin lähetämme sinulle kertakäyttöisen koodin.",
+    "email": "Sähköpostiosoite",
+    "send": "Lähetä minulle koodi",
+    "ended": "Sinut kirjattiin ulos. Kirjaudu uudelleen jatkaaksesi.",
+    "invalidEmail": "Anna kelvollinen sähköpostiosoite."
+  },
+  "code": {
+    "heading": "Anna koodisi",
+    "body": "Jos tällä osoitteella on pääsy, lähetimme 6-numeroisen koodin. Se on voimassa 10 minuuttia.",
+    "label": "6-numeroinen koodi",
+    "verify": "Kirjaudu sisään",
+    "resend": "Lähetä uusi koodi",
+    "resendIn": "Lähetä uusi koodi {seconds} s kuluttua",
+    "resent": "Jos tällä osoitteella on pääsy, uusi koodi on matkalla.",
+    "invalid": "Koodi ei toiminut. Tarkista se tai pyydä uusi.",
+    "change": "Käytä toista sähköpostiosoitetta"
+  },
+  "common": {
+    "tooMany": "Liikaa yrityksiä juuri nyt. Odota hetki ja yritä uudelleen.",
+    "generic": "Jokin meni pieleen. Yritä uudelleen."
+  },
+  "shell": {
+    "brandPortal": "{name} -portaali",
+    "home": "Etusivu",
+    "signOut": "Kirjaudu ulos"
+  },
+  "home": {
+    "heading": "Tervetuloa, {name}",
+    "empty": "Mitään ei ole vielä jaettu.",
+    "emptyBody": "Kun toimistosi jakaa jotain kanssasi, se näkyy tässä."
+  },
+  "unavailable": {
+    "heading": "Tämä sivu ei ole saatavilla",
+    "body": "Tarkista saamasi linkki tai kysy yhteyshenkilöltäsi toimistossa."
+  },
+  "language": {
+    "label": "Kieli"
+  }
+}

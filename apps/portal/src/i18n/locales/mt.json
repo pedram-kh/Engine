@@ -1,0 +1,42 @@
+{
+  "signIn": {
+    "heading": "Idħol",
+    "body": "Daħħal l-indirizz tal-email tiegħek u nibagħtulek kodiċi ta' darba waħda.",
+    "email": "Indirizz tal-email",
+    "send": "Ibgħatli kodiċi",
+    "ended": "Inħarġt. Idħol mill-ġdid biex tkompli.",
+    "invalidEmail": "Daħħal indirizz tal-email validu."
+  },
+  "code": {
+    "heading": "Daħħal il-kodiċi tiegħek",
+    "body": "Jekk dan l-indirizz għandu aċċess, bgħatna kodiċi ta' 6 ċifri. Jgħodd għal 10 minuti.",
+    "label": "Kodiċi ta' 6 ċifri",
+    "verify": "Idħol",
+    "resend": "Ibgħat kodiċi ġdid",
+    "resendIn": "Ibgħat kodiċi ġdid f'{seconds} s",
+    "resent": "Jekk dan l-indirizz għandu aċċess, kodiċi ġdid huwa fi triqtu.",
+    "invalid": "Dak il-kodiċi ma ħadimx. Iċċekkjah jew itlob wieħed ġdid.",
+    "change": "Uża indirizz tal-email ieħor"
+  },
+  "common": {
+    "tooMany": "Wisq tentattivi bħalissa. Stenna ftit u erġa' pprova.",
+    "generic": "Xi ħaġa marret ħażin. Erġa' pprova."
+  },
+  "shell": {
+    "brandPortal": "Portal ta' {name}",
+    "home": "Id-dar",
+    "signOut": "Oħroġ"
+  },
+  "home": {
+    "heading": "Merħba, {name}",
+    "empty": "Għadu ma ġie kondiviż xejn.",
+    "emptyBody": "Meta l-aġenzija tiegħek taqsam xi ħaġa miegħek, tidher hawn."
+  },
+  "unavailable": {
+    "heading": "Din il-paġna mhix disponibbli",
+    "body": "Iċċekkja r-rabta li ngħatajt jew staqsi lill-kuntatt tiegħek fl-aġenzija."
+  },
+  "language": {
+    "label": "Lingwa"
+  }
+}

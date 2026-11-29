@@ -1,0 +1,42 @@
+{
+  "signIn": {
+    "heading": "Log ind",
+    "body": "Indtast din e-mailadresse, så sender vi dig en engangskode.",
+    "email": "E-mailadresse",
+    "send": "Send mig en kode",
+    "ended": "Du er blevet logget ud. Log ind igen for at fortsætte.",
+    "invalidEmail": "Indtast en gyldig e-mailadresse."
+  },
+  "code": {
+    "heading": "Indtast din kode",
+    "body": "Hvis denne adresse har adgang, har vi sendt en kode på 6 cifre. Den gælder i 10 minutter.",
+    "label": "Kode på 6 cifre",
+    "verify": "Log ind",
+    "resend": "Send en ny kode",
+    "resendIn": "Send en ny kode om {seconds} s",
+    "resent": "Hvis denne adresse har adgang, er en ny kode på vej.",
+    "invalid": "Den kode virkede ikke. Tjek den, eller bed om en ny.",
+    "change": "Brug en anden e-mailadresse"
+  },
+  "common": {
+    "tooMany": "For mange forsøg lige nu. Vent lidt og prøv igen.",
+    "generic": "Noget gik galt. Prøv igen."
+  },
+  "shell": {
+    "brandPortal": "{name}s portal",
+    "home": "Hjem",
+    "signOut": "Log ud"
+  },
+  "home": {
+    "heading": "Velkommen, {name}",
+    "empty": "Der er ikke delt noget endnu.",
+    "emptyBody": "Når dit bureau deler noget med dig, vises det her."
+  },
+  "unavailable": {
+    "heading": "Denne side er ikke tilgængelig",
+    "body": "Tjek det link, du fik, eller spørg din kontakt hos bureauet."
+  },
+  "language": {
+    "label": "Sprog"
+  }
+}

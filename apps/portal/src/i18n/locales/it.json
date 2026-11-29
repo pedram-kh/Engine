@@ -1,0 +1,42 @@
+{
+  "signIn": {
+    "heading": "Accedi",
+    "body": "Inserisci il tuo indirizzo e-mail e ti invieremo un codice monouso.",
+    "email": "Indirizzo e-mail",
+    "send": "Inviami un codice",
+    "ended": "Sei stato disconnesso. Accedi di nuovo per continuare.",
+    "invalidEmail": "Inserisci un indirizzo e-mail valido."
+  },
+  "code": {
+    "heading": "Inserisci il codice",
+    "body": "Se questo indirizzo ha accesso, abbiamo inviato un codice di 6 cifre. Vale 10 minuti.",
+    "label": "Codice di 6 cifre",
+    "verify": "Accedi",
+    "resend": "Invia un nuovo codice",
+    "resendIn": "Invia un nuovo codice tra {seconds} s",
+    "resent": "Se questo indirizzo ha accesso, un nuovo codice è in arrivo.",
+    "invalid": "Questo codice non ha funzionato. Controllalo o chiedine uno nuovo.",
+    "change": "Usa un altro indirizzo e-mail"
+  },
+  "common": {
+    "tooMany": "Troppi tentativi in questo momento. Attendi un po' e riprova.",
+    "generic": "Qualcosa è andato storto. Riprova."
+  },
+  "shell": {
+    "brandPortal": "Portale di {name}",
+    "home": "Home",
+    "signOut": "Esci"
+  },
+  "home": {
+    "heading": "Benvenuto, {name}",
+    "empty": "Non è stato ancora condiviso nulla.",
+    "emptyBody": "Quando la tua agenzia condividerà qualcosa con te, apparirà qui."
+  },
+  "unavailable": {
+    "heading": "Questa pagina non è disponibile",
+    "body": "Controlla il link che hai ricevuto o chiedi al tuo contatto in agenzia."
+  },
+  "language": {
+    "label": "Lingua"
+  }
+}

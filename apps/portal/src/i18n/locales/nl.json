@@ -1,0 +1,42 @@
+{
+  "signIn": {
+    "heading": "Inloggen",
+    "body": "Vul je e-mailadres in en we sturen je een eenmalige code.",
+    "email": "E-mailadres",
+    "send": "Stuur me een code",
+    "ended": "Je bent afgemeld. Log opnieuw in om verder te gaan.",
+    "invalidEmail": "Vul een geldig e-mailadres in."
+  },
+  "code": {
+    "heading": "Vul je code in",
+    "body": "Als dit adres toegang heeft, hebben we een code van 6 cijfers gestuurd. Hij is 10 minuten geldig.",
+    "label": "Code van 6 cijfers",
+    "verify": "Inloggen",
+    "resend": "Nieuwe code sturen",
+    "resendIn": "Nieuwe code sturen over {seconds} s",
+    "resent": "Als dit adres toegang heeft, is er een nieuwe code onderweg.",
+    "invalid": "Die code werkte niet. Controleer hem of vraag een nieuwe aan.",
+    "change": "Ander e-mailadres gebruiken"
+  },
+  "common": {
+    "tooMany": "Op dit moment te veel pogingen. Wacht even en probeer het opnieuw.",
+    "generic": "Er ging iets mis. Probeer het opnieuw."
+  },
+  "shell": {
+    "brandPortal": "Portaal van {name}",
+    "home": "Home",
+    "signOut": "Uitloggen"
+  },
+  "home": {
+    "heading": "Welkom, {name}",
+    "empty": "Er is nog niets met je gedeeld.",
+    "emptyBody": "Zodra je bureau iets met je deelt, verschijnt het hier."
+  },
+  "unavailable": {
+    "heading": "Deze pagina is niet beschikbaar",
+    "body": "Controleer de link die je hebt gekregen of vraag je contactpersoon bij het bureau."
+  },
+  "language": {
+    "label": "Taal"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "signIn": {
+    "heading": "Prisijungti",
+    "body": "Įveskite savo el. pašto adresą ir atsiųsime vienkartinį kodą.",
+    "email": "El. pašto adresas",
+    "send": "Atsiųskite man kodą",
+    "ended": "Buvote atjungti. Norėdami tęsti, prisijunkite iš naujo.",
+    "invalidEmail": "Įveskite galiojantį el. pašto adresą."
+  },
+  "code": {
+    "heading": "Įveskite savo kodą",
+    "body": "Jei šis adresas turi prieigą, išsiuntėme 6 skaitmenų kodą. Jis galioja 10 minučių.",
+    "label": "6 skaitmenų kodas",
+    "verify": "Prisijungti",
+    "resend": "Siųsti naują kodą",
+    "resendIn": "Siųsti naują kodą po {seconds} s",
+    "resent": "Jei šis adresas turi prieigą, naujas kodas jau pakeliui.",
+    "invalid": "Šis kodas neveikė. Patikrinkite jį arba paprašykite naujo.",
+    "change": "Naudoti kitą el. pašto adresą"
+  },
+  "common": {
+    "tooMany": "Šiuo metu per daug bandymų. Šiek tiek palaukite ir bandykite dar kartą.",
+    "generic": "Kažkas nepavyko. Bandykite dar kartą."
+  },
+  "shell": {
+    "brandPortal": "{name} portalas",
+    "home": "Pradžia",
+    "signOut": "Atsijungti"
+  },
+  "home": {
+    "heading": "Sveiki, {name}",
+    "empty": "Kol kas niekas nebendrinta.",
+    "emptyBody": "Kai jūsų agentūra kuo nors su jumis pasidalins, tai atsiras čia."
+  },
+  "unavailable": {
+    "heading": "Šis puslapis nepasiekiamas",
+    "body": "Patikrinkite gautą nuorodą arba paklauskite savo kontakto agentūroje."
+  },
+  "language": {
+    "label": "Kalba"
+  }
+}

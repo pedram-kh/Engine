@@ -1,0 +1,59 @@
+import { beforeEach, describe, expect, it, vi } from 'vitest'
+
+vi.mock('@/api/portalApi', () => ({
+  portalApi: { me: vi.fn(), requestCode: vi.fn(), verifyCode: vi.fn(), signOut: vi.fn() },
+}))
+
+import { portalApi } from '@/api/portalApi'
+import { router } from '@/router'
+import { session } from '@/stores/session'
+
+const KEY = 'abcdefghjkmnpqrs'
+const OTHER = 'zzzzzzzzzzzzzzzz'
+const person = (portalKey: string) => ({
+  id: 'p',
+  name: 'Ana',
+  email: 'a@client.example.test',
+  brandName: 'Acme',
+  portalKey,
+})
+
+describe('router guards', () => {
+  beforeEach(async () => {
+    vi.clearAllMocks()
+    session.person = null
+    session.pendingEmail = ''
+    await router.push('/')
+  })
+
+  it('a key of the wrong shape is the neutral page', async () => {
+    await router.push('/b/not-a-key')
+    expect(router.currentRoute.value.name).toBe('unavailable')
+    expect(portalApi.me).not.toHaveBeenCalled()
+  })
+
+  it('home without a session goes to sign-in with the "ended" line', async () => {
+    vi.mocked(portalApi.me).mockResolvedValue(null)
+    await router.push(`/b/${KEY}/home`)
+    expect(router.currentRoute.value.name).toBe('sign-in')
+    expect(router.currentRoute.value.query['ended']).toBe('1')
+  })
+
+  it('a remembered browser opening the sign-in address goes straight to home (reload keeps the session)', async () => {
+    vi.mocked(portalApi.me).mockResolvedValue(person(KEY))
+    await router.push(`/b/${KEY}`)
+    expect(router.currentRoute.value.name).toBe('home')
+  })
+
+  it("another brand's link never shows that brand's name or page: a signed-in person is sent to their own address", async () => {
+    vi.mocked(portalApi.me).mockResolvedValue(person(KEY))
+    await router.push(`/b/${OTHER}/home`)
+    expect(router.currentRoute.value.params['key']).toBe(KEY)
+  })
+
+  it('the code page without an address typed goes back to sign-in', async () => {
+    vi.mocked(portalApi.me).mockResolvedValue(null)
+    await router.push(`/b/${KEY}/code`)
+    expect(router.currentRoute.value.name).toBe('sign-in')
+  })
+})

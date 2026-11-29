@@ -1,0 +1,42 @@
+{
+  "signIn": {
+    "heading": "Iniciar sessão",
+    "body": "Introduza o seu endereço de e-mail e enviaremos um código de utilização única.",
+    "email": "Endereço de e-mail",
+    "send": "Enviar-me um código",
+    "ended": "A sua sessão foi terminada. Inicie sessão novamente para continuar.",
+    "invalidEmail": "Introduza um endereço de e-mail válido."
+  },
+  "code": {
+    "heading": "Introduza o seu código",
+    "body": "Se este endereço tiver acesso, enviámos um código de 6 dígitos. É válido durante 10 minutos.",
+    "label": "Código de 6 dígitos",
+    "verify": "Iniciar sessão",
+    "resend": "Enviar um novo código",
+    "resendIn": "Enviar um novo código dentro de {seconds} s",
+    "resent": "Se este endereço tiver acesso, um novo código está a caminho.",
+    "invalid": "Esse código não funcionou. Verifique-o ou peça um novo.",
+    "change": "Usar outro endereço de e-mail"
+  },
+  "common": {
+    "tooMany": "Demasiadas tentativas neste momento. Aguarde um pouco e tente novamente.",
+    "generic": "Algo correu mal. Tente novamente."
+  },
+  "shell": {
+    "brandPortal": "Portal de {name}",
+    "home": "Início",
+    "signOut": "Terminar sessão"
+  },
+  "home": {
+    "heading": "Bem-vindo, {name}",
+    "empty": "Ainda nada foi partilhado.",
+    "emptyBody": "Quando a sua agência partilhar algo consigo, aparecerá aqui."
+  },
+  "unavailable": {
+    "heading": "Esta página não está disponível",
+    "body": "Verifique a ligação que lhe deram ou pergunte ao seu contacto na agência."
+  },
+  "language": {
+    "label": "Idioma"
+  }
+}

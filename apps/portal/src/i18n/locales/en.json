@@ -1,0 +1,42 @@
+{
+  "signIn": {
+    "heading": "Sign in",
+    "body": "Enter your email address and we will send you a one-time code.",
+    "email": "Email address",
+    "send": "Send me a code",
+    "ended": "You were signed out. Sign in again to continue.",
+    "invalidEmail": "Enter a valid email address."
+  },
+  "code": {
+    "heading": "Enter your code",
+    "body": "If this address has access, we sent a 6-digit code. It works for 10 minutes.",
+    "label": "6-digit code",
+    "verify": "Sign in",
+    "resend": "Send a new code",
+    "resendIn": "Send a new code in {seconds} s",
+    "resent": "If this address has access, a new code is on its way.",
+    "invalid": "That code did not work. Check it, or ask for a new one.",
+    "change": "Use a different email address"
+  },
+  "common": {
+    "tooMany": "Too many tries just now. Wait a little and try again.",
+    "generic": "Something went wrong. Try again."
+  },
+  "shell": {
+    "brandPortal": "{name} portal",
+    "home": "Home",
+    "signOut": "Sign out"
+  },
+  "home": {
+    "heading": "Welcome, {name}",
+    "empty": "Nothing has been shared yet.",
+    "emptyBody": "When your agency shares something with you, it will appear here."
+  },
+  "unavailable": {
+    "heading": "This page is not available",
+    "body": "Check the link you were given, or ask your contact at the agency."
+  },
+  "language": {
+    "label": "Language"
+  }
+}

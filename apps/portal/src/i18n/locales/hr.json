@@ -1,0 +1,42 @@
+{
+  "signIn": {
+    "heading": "Prijava",
+    "body": "Unesite svoju e-adresu i poslat ćemo vam jednokratni kod.",
+    "email": "E-adresa",
+    "send": "Pošalji mi kod",
+    "ended": "Odjavljeni ste. Za nastavak se ponovno prijavite.",
+    "invalidEmail": "Unesite valjanu e-adresu."
+  },
+  "code": {
+    "heading": "Unesite svoj kod",
+    "body": "Ako ova adresa ima pristup, poslali smo 6-znamenkasti kod. Vrijedi 10 minuta.",
+    "label": "6-znamenkasti kod",
+    "verify": "Prijava",
+    "resend": "Pošalji novi kod",
+    "resendIn": "Pošalji novi kod za {seconds} s",
+    "resent": "Ako ova adresa ima pristup, novi kod je na putu.",
+    "invalid": "Taj kod nije radio. Provjerite ga ili zatražite novi.",
+    "change": "Koristi drugu e-adresu"
+  },
+  "common": {
+    "tooMany": "Trenutno previše pokušaja. Pričekajte malo i pokušajte ponovno.",
+    "generic": "Nešto je pošlo po zlu. Pokušajte ponovno."
+  },
+  "shell": {
+    "brandPortal": "Portal {name}",
+    "home": "Početna",
+    "signOut": "Odjava"
+  },
+  "home": {
+    "heading": "Dobrodošli, {name}",
+    "empty": "Još ništa nije podijeljeno.",
+    "emptyBody": "Kad vaša agencija nešto podijeli s vama, pojavit će se ovdje."
+  },
+  "unavailable": {
+    "heading": "Ova stranica nije dostupna",
+    "body": "Provjerite poveznicu koju ste dobili ili pitajte svoju kontakt osobu u agenciji."
+  },
+  "language": {
+    "label": "Jezik"
+  }
+}

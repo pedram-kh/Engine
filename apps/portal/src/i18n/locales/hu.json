@@ -1,0 +1,42 @@
+{
+  "signIn": {
+    "heading": "Bejelentkezés",
+    "body": "Add meg az e-mail-címedet, és küldünk egy egyszer használatos kódot.",
+    "email": "E-mail-cím",
+    "send": "Kódot kérek",
+    "ended": "Kijelentkeztettünk. A folytatáshoz jelentkezz be újra.",
+    "invalidEmail": "Adj meg érvényes e-mail-címet."
+  },
+  "code": {
+    "heading": "Add meg a kódot",
+    "body": "Ha ennek a címnek van hozzáférése, 6 jegyű kódot küldtünk. 10 percig érvényes.",
+    "label": "6 jegyű kód",
+    "verify": "Bejelentkezés",
+    "resend": "Új kód küldése",
+    "resendIn": "Új kód küldése {seconds} mp múlva",
+    "resent": "Ha ennek a címnek van hozzáférése, új kód van úton.",
+    "invalid": "Ez a kód nem működött. Ellenőrizd, vagy kérj újat.",
+    "change": "Másik e-mail-cím használata"
+  },
+  "common": {
+    "tooMany": "Most túl sok a próbálkozás. Várj egy kicsit, és próbáld újra.",
+    "generic": "Valami hiba történt. Próbáld újra."
+  },
+  "shell": {
+    "brandPortal": "{name} portál",
+    "home": "Kezdőlap",
+    "signOut": "Kijelentkezés"
+  },
+  "home": {
+    "heading": "Üdv, {name}",
+    "empty": "Még semmi sincs megosztva veled.",
+    "emptyBody": "Amint az ügynökséged megoszt veled valamit, itt jelenik meg."
+  },
+  "unavailable": {
+    "heading": "Ez az oldal nem érhető el",
+    "body": "Ellenőrizd a kapott hivatkozást, vagy kérdezd az ügynökségnél lévő kapcsolattartódat."
+  },
+  "language": {
+    "label": "Nyelv"
+  }
+}

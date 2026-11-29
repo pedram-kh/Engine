@@ -1,0 +1,42 @@
+{
+  "signIn": {
+    "heading": "Autentificare",
+    "body": "Introdu adresa ta de e-mail și îți trimitem un cod de unică folosință.",
+    "email": "Adresă de e-mail",
+    "send": "Trimite-mi un cod",
+    "ended": "Ai fost deconectat(ă). Autentifică-te din nou pentru a continua.",
+    "invalidEmail": "Introdu o adresă de e-mail validă."
+  },
+  "code": {
+    "heading": "Introdu codul",
+    "body": "Dacă această adresă are acces, am trimis un cod din 6 cifre. Este valabil 10 minute.",
+    "label": "Cod din 6 cifre",
+    "verify": "Autentifică-te",
+    "resend": "Trimite un cod nou",
+    "resendIn": "Trimite un cod nou în {seconds} s",
+    "resent": "Dacă această adresă are acces, un cod nou este pe drum.",
+    "invalid": "Codul nu a funcționat. Verifică-l sau cere unul nou.",
+    "change": "Folosește altă adresă de e-mail"
+  },
+  "common": {
+    "tooMany": "Prea multe încercări chiar acum. Așteaptă puțin și încearcă din nou.",
+    "generic": "Ceva nu a mers bine. Încearcă din nou."
+  },
+  "shell": {
+    "brandPortal": "Portalul {name}",
+    "home": "Acasă",
+    "signOut": "Deconectare"
+  },
+  "home": {
+    "heading": "Bun venit, {name}",
+    "empty": "Nu s-a partajat încă nimic.",
+    "emptyBody": "Când agenția ta partajează ceva cu tine, va apărea aici."
+  },
+  "unavailable": {
+    "heading": "Această pagină nu este disponibilă",
+    "body": "Verifică linkul primit sau întreabă persoana ta de contact de la agenție."
+  },
+  "language": {
+    "label": "Limbă"
+  }
+}

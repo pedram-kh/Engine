@@ -1,0 +1,42 @@
+{
+  "signIn": {
+    "heading": "Prihlásiť sa",
+    "body": "Zadajte svoju e-mailovú adresu a pošleme vám jednorazový kód.",
+    "email": "E-mailová adresa",
+    "send": "Poslať mi kód",
+    "ended": "Boli ste odhlásení. Na pokračovanie sa prihláste znova.",
+    "invalidEmail": "Zadajte platnú e-mailovú adresu."
+  },
+  "code": {
+    "heading": "Zadajte svoj kód",
+    "body": "Ak má táto adresa prístup, poslali sme 6-miestny kód. Platí 10 minút.",
+    "label": "6-miestny kód",
+    "verify": "Prihlásiť sa",
+    "resend": "Poslať nový kód",
+    "resendIn": "Poslať nový kód o {seconds} s",
+    "resent": "Ak má táto adresa prístup, nový kód je na ceste.",
+    "invalid": "Tento kód nefungoval. Skontrolujte ho alebo požiadajte o nový.",
+    "change": "Použiť inú e-mailovú adresu"
+  },
+  "common": {
+    "tooMany": "Práve príliš veľa pokusov. Chvíľu počkajte a skúste to znova.",
+    "generic": "Niečo sa pokazilo. Skúste to znova."
+  },
+  "shell": {
+    "brandPortal": "Portál {name}",
+    "home": "Domov",
+    "signOut": "Odhlásiť sa"
+  },
+  "home": {
+    "heading": "Vitajte, {name}",
+    "empty": "Zatiaľ sa nič nezdieľalo.",
+    "emptyBody": "Keď s vami vaša agentúra niečo zdieľa, zobrazí sa to tu."
+  },
+  "unavailable": {
+    "heading": "Táto stránka nie je dostupná",
+    "body": "Skontrolujte odkaz, ktorý ste dostali, alebo sa opýtajte svojho kontaktu v agentúre."
+  },
+  "language": {
+    "label": "Jazyk"
+  }
+}

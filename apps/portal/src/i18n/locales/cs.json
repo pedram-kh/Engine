@@ -1,0 +1,42 @@
+{
+  "signIn": {
+    "heading": "Přihlásit se",
+    "body": "Zadejte svou e-mailovou adresu a pošleme vám jednorázový kód.",
+    "email": "E-mailová adresa",
+    "send": "Poslat mi kód",
+    "ended": "Byli jste odhlášeni. Pro pokračování se přihlaste znovu.",
+    "invalidEmail": "Zadejte platnou e-mailovou adresu."
+  },
+  "code": {
+    "heading": "Zadejte svůj kód",
+    "body": "Pokud má tato adresa přístup, poslali jsme 6místný kód. Platí 10 minut.",
+    "label": "6místný kód",
+    "verify": "Přihlásit se",
+    "resend": "Poslat nový kód",
+    "resendIn": "Poslat nový kód za {seconds} s",
+    "resent": "Pokud má tato adresa přístup, nový kód je na cestě.",
+    "invalid": "Tento kód nefungoval. Zkontrolujte ho nebo požádejte o nový.",
+    "change": "Použít jinou e-mailovou adresu"
+  },
+  "common": {
+    "tooMany": "Právě příliš mnoho pokusů. Chvíli počkejte a zkuste to znovu.",
+    "generic": "Něco se pokazilo. Zkuste to znovu."
+  },
+  "shell": {
+    "brandPortal": "Portál {name}",
+    "home": "Domů",
+    "signOut": "Odhlásit se"
+  },
+  "home": {
+    "heading": "Vítejte, {name}",
+    "empty": "Zatím nebylo nic sdíleno.",
+    "emptyBody": "Jakmile s vámi vaše agentura něco sdílí, objeví se to tady."
+  },
+  "unavailable": {
+    "heading": "Tato stránka není dostupná",
+    "body": "Zkontrolujte odkaz, který jste dostali, nebo se zeptejte svého kontaktu v agentuře."
+  },
+  "language": {
+    "label": "Jazyk"
+  }
+}

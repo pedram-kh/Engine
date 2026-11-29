@@ -6,6 +6,7 @@ namespace App\Modules\Portal\Http\Controllers;
 
 use App\Core\Errors\ErrorResponse;
 use App\Modules\Brands\Models\Brand;
+use App\Modules\Portal\Models\BrandPortal;
 use App\Modules\Portal\Models\ClientPerson;
 use App\Modules\Portal\Services\PortalCodes;
 use Illuminate\Http\JsonResponse;
@@ -75,6 +76,8 @@ final class PortalAuthController
                 'email' => $person->getAttributeValue('email'),
                 'status' => $person->status,
                 'brand_name' => Brand::withTrashed()->whereKey($person->brand_id)->value('name'),
+                // The person's own brand address (they are signed in on it): the portal app keeps a person on their own brand's link.
+                'portal_key' => BrandPortal::query()->withoutGlobalScopes()->where('brand_id', $person->brand_id)->value('public_key'),
             ],
         ]]);
     }

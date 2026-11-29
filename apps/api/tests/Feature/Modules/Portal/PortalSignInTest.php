@@ -49,7 +49,7 @@ it('signs in with an email and a code, remembers the browser for 30 days, answer
     $c->requestCode($key, 'Ana@Client.Example.test ')->assertStatus(202)->assertExactJson(['data' => ['status' => 'ok']]);
     expect($c->codes)->toHaveCount(1)->and($c->lastCode())->toMatch('/^[0-9]{6}$/');
     $res = $c->verify($key, 'ana@client.example.test', $c->lastCode())->assertOk();
-    $res->assertJsonPath('data.id', $person->ulid)->assertJsonPath('data.attributes.status', 'active')->assertJsonPath('data.attributes.brand_name', $w['brand']->name);
+    $res->assertJsonPath('data.id', $person->ulid)->assertJsonPath('data.attributes.status', 'active')->assertJsonPath('data.attributes.brand_name', $w['brand']->name)->assertJsonPath('data.attributes.portal_key', $key);
 
     expect($c->cookie)->not->toBe($before);
     $idsAfter = DB::table('portal_sessions')->pluck('id')->all();

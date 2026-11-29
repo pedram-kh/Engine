@@ -1,0 +1,42 @@
+{
+  "signIn": {
+    "heading": "Sínigh isteach",
+    "body": "Cuir isteach do sheoladh ríomhphoist agus seolfaimid cód aon úsáide chugat.",
+    "email": "Seoladh ríomhphoist",
+    "send": "Seol cód chugam",
+    "ended": "Síníodh amach thú. Sínigh isteach arís chun leanúint ar aghaidh.",
+    "invalidEmail": "Cuir isteach seoladh ríomhphoist bailí."
+  },
+  "code": {
+    "heading": "Cuir isteach do chód",
+    "body": "Má tá rochtain ag an seoladh seo, sheolamar cód 6 dhigit. Tá sé bailí ar feadh 10 nóiméad.",
+    "label": "Cód 6 dhigit",
+    "verify": "Sínigh isteach",
+    "resend": "Seol cód nua",
+    "resendIn": "Seol cód nua i gceann {seconds} s",
+    "resent": "Má tá rochtain ag an seoladh seo, tá cód nua ar a bhealach.",
+    "invalid": "Níor oibrigh an cód sin. Seiceáil é nó iarr cód nua.",
+    "change": "Úsáid seoladh ríomhphoist eile"
+  },
+  "common": {
+    "tooMany": "An iomarca iarrachtaí faoi láthair. Fan beagán agus bain triail eile as.",
+    "generic": "Chuaigh rud éigin cearr. Bain triail eile as."
+  },
+  "shell": {
+    "brandPortal": "Tairseach {name}",
+    "home": "Baile",
+    "signOut": "Sínigh amach"
+  },
+  "home": {
+    "heading": "Fáilte, {name}",
+    "empty": "Níl aon rud roinnte fós.",
+    "emptyBody": "Nuair a roinneann d'ghníomhaireacht rud éigin leat, taispeánfar anseo é."
+  },
+  "unavailable": {
+    "heading": "Níl an leathanach seo ar fáil",
+    "body": "Seiceáil an nasc a tugadh duit nó fiafraigh de do theagmhálaí ag an ngníomhaireacht."
+  },
+  "language": {
+    "label": "Teanga"
+  }
+}

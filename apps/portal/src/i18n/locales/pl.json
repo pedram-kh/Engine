@@ -1,0 +1,42 @@
+{
+  "signIn": {
+    "heading": "Zaloguj się",
+    "body": "Wpisz swój adres e-mail, a wyślemy Ci jednorazowy kod.",
+    "email": "Adres e-mail",
+    "send": "Wyślij mi kod",
+    "ended": "Zostałeś(-aś) wylogowany(-a). Zaloguj się ponownie, aby kontynuować.",
+    "invalidEmail": "Wpisz prawidłowy adres e-mail."
+  },
+  "code": {
+    "heading": "Wpisz swój kod",
+    "body": "Jeśli ten adres ma dostęp, wysłaliśmy 6-cyfrowy kod. Jest ważny 10 minut.",
+    "label": "Kod 6-cyfrowy",
+    "verify": "Zaloguj się",
+    "resend": "Wyślij nowy kod",
+    "resendIn": "Wyślij nowy kod za {seconds} s",
+    "resent": "Jeśli ten adres ma dostęp, nowy kod jest w drodze.",
+    "invalid": "Ten kod nie zadziałał. Sprawdź go lub poproś o nowy.",
+    "change": "Użyj innego adresu e-mail"
+  },
+  "common": {
+    "tooMany": "Zbyt wiele prób w tej chwili. Poczekaj chwilę i spróbuj ponownie.",
+    "generic": "Coś poszło nie tak. Spróbuj ponownie."
+  },
+  "shell": {
+    "brandPortal": "Portal {name}",
+    "home": "Start",
+    "signOut": "Wyloguj się"
+  },
+  "home": {
+    "heading": "Witaj, {name}",
+    "empty": "Nic jeszcze nie zostało udostępnione.",
+    "emptyBody": "Gdy Twoja agencja coś Ci udostępni, pojawi się to tutaj."
+  },
+  "unavailable": {
+    "heading": "Ta strona jest niedostępna",
+    "body": "Sprawdź otrzymany link lub zapytaj swoją osobę kontaktową w agencji."
+  },
+  "language": {
+    "label": "Język"
+  }
+}

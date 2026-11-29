@@ -1,0 +1,42 @@
+{
+  "signIn": {
+    "heading": "Se connecter",
+    "body": "Saisissez votre adresse e-mail et nous vous enverrons un code à usage unique.",
+    "email": "Adresse e-mail",
+    "send": "Envoyez-moi un code",
+    "ended": "Vous avez été déconnecté. Connectez-vous à nouveau pour continuer.",
+    "invalidEmail": "Saisissez une adresse e-mail valide."
+  },
+  "code": {
+    "heading": "Saisissez votre code",
+    "body": "Si cette adresse a un accès, nous avons envoyé un code à 6 chiffres. Il est valable 10 minutes.",
+    "label": "Code à 6 chiffres",
+    "verify": "Se connecter",
+    "resend": "Envoyer un nouveau code",
+    "resendIn": "Envoyer un nouveau code dans {seconds} s",
+    "resent": "Si cette adresse a un accès, un nouveau code est en route.",
+    "invalid": "Ce code n'a pas fonctionné. Vérifiez-le ou demandez-en un nouveau.",
+    "change": "Utiliser une autre adresse e-mail"
+  },
+  "common": {
+    "tooMany": "Trop d'essais à l'instant. Patientez un peu et réessayez.",
+    "generic": "Une erreur s'est produite. Réessayez."
+  },
+  "shell": {
+    "brandPortal": "Portail {name}",
+    "home": "Accueil",
+    "signOut": "Se déconnecter"
+  },
+  "home": {
+    "heading": "Bienvenue, {name}",
+    "empty": "Rien n'a encore été partagé.",
+    "emptyBody": "Quand votre agence partagera quelque chose avec vous, cela apparaîtra ici."
+  },
+  "unavailable": {
+    "heading": "Cette page n'est pas disponible",
+    "body": "Vérifiez le lien qui vous a été donné ou demandez à votre contact à l'agence."
+  },
+  "language": {
+    "label": "Langue"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "signIn": {
+    "heading": "Logi sisse",
+    "body": "Sisesta oma e-posti aadress ja saadame sulle ühekordse koodi.",
+    "email": "E-posti aadress",
+    "send": "Saada mulle kood",
+    "ended": "Sind logiti välja. Jätkamiseks logi uuesti sisse.",
+    "invalidEmail": "Sisesta kehtiv e-posti aadress."
+  },
+  "code": {
+    "heading": "Sisesta oma kood",
+    "body": "Kui sellel aadressil on ligipääs, saatsime 6-kohalise koodi. See kehtib 10 minutit.",
+    "label": "6-kohaline kood",
+    "verify": "Logi sisse",
+    "resend": "Saada uus kood",
+    "resendIn": "Saada uus kood {seconds} s pärast",
+    "resent": "Kui sellel aadressil on ligipääs, on uus kood teel.",
+    "invalid": "See kood ei töötanud. Kontrolli seda või palu uus.",
+    "change": "Kasuta teist e-posti aadressi"
+  },
+  "common": {
+    "tooMany": "Praegu liiga palju katseid. Oota veidi ja proovi uuesti.",
+    "generic": "Midagi läks valesti. Proovi uuesti."
+  },
+  "shell": {
+    "brandPortal": "{name} portaal",
+    "home": "Avaleht",
+    "signOut": "Logi välja"
+  },
+  "home": {
+    "heading": "Tere tulemast, {name}",
+    "empty": "Midagi pole veel jagatud.",
+    "emptyBody": "Kui sinu agentuur sinuga midagi jagab, ilmub see siia."
+  },
+  "unavailable": {
+    "heading": "See leht pole saadaval",
+    "body": "Kontrolli saadud linki või küsi oma kontaktisikult agentuuris."
+  },
+  "language": {
+    "label": "Keel"
+  }
+}

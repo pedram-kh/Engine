@@ -1,0 +1,42 @@
+{
+  "signIn": {
+    "heading": "Pierakstīties",
+    "body": "Ievadiet savu e-pasta adresi, un mēs atsūtīsim vienreizēju kodu.",
+    "email": "E-pasta adrese",
+    "send": "Atsūtiet man kodu",
+    "ended": "Jūs izrakstīja. Lai turpinātu, pierakstieties vēlreiz.",
+    "invalidEmail": "Ievadiet derīgu e-pasta adresi."
+  },
+  "code": {
+    "heading": "Ievadiet savu kodu",
+    "body": "Ja šai adresei ir piekļuve, mēs nosūtījām 6 ciparu kodu. Tas derīgs 10 minūtes.",
+    "label": "6 ciparu kods",
+    "verify": "Pierakstīties",
+    "resend": "Sūtīt jaunu kodu",
+    "resendIn": "Sūtīt jaunu kodu pēc {seconds} s",
+    "resent": "Ja šai adresei ir piekļuve, jauns kods ir ceļā.",
+    "invalid": "Šis kods nederēja. Pārbaudiet to vai pieprasiet jaunu.",
+    "change": "Izmantot citu e-pasta adresi"
+  },
+  "common": {
+    "tooMany": "Pašlaik pārāk daudz mēģinājumu. Uzgaidiet un mēģiniet vēlreiz.",
+    "generic": "Kaut kas nogāja greizi. Mēģiniet vēlreiz."
+  },
+  "shell": {
+    "brandPortal": "{name} portāls",
+    "home": "Sākums",
+    "signOut": "Izrakstīties"
+  },
+  "home": {
+    "heading": "Laipni lūdzam, {name}",
+    "empty": "Pagaidām nekas nav kopīgots.",
+    "emptyBody": "Kad jūsu aģentūra ar jums kaut ko kopīgos, tas parādīsies šeit."
+  },
+  "unavailable": {
+    "heading": "Šī lapa nav pieejama",
+    "body": "Pārbaudiet saņemto saiti vai jautājiet savam kontaktam aģentūrā."
+  },
+  "language": {
+    "label": "Valoda"
+  }
+}

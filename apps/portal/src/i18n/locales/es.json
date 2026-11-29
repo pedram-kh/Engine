@@ -1,0 +1,42 @@
+{
+  "signIn": {
+    "heading": "Iniciar sesión",
+    "body": "Introduce tu correo electrónico y te enviaremos un código de un solo uso.",
+    "email": "Correo electrónico",
+    "send": "Enviarme un código",
+    "ended": "Se cerró tu sesión. Inicia sesión de nuevo para continuar.",
+    "invalidEmail": "Introduce un correo electrónico válido."
+  },
+  "code": {
+    "heading": "Introduce tu código",
+    "body": "Si esta dirección tiene acceso, hemos enviado un código de 6 dígitos. Es válido durante 10 minutos.",
+    "label": "Código de 6 dígitos",
+    "verify": "Iniciar sesión",
+    "resend": "Enviar un código nuevo",
+    "resendIn": "Enviar un código nuevo en {seconds} s",
+    "resent": "Si esta dirección tiene acceso, un código nuevo está en camino.",
+    "invalid": "Ese código no funcionó. Compruébalo o pide uno nuevo.",
+    "change": "Usar otro correo electrónico"
+  },
+  "common": {
+    "tooMany": "Demasiados intentos en este momento. Espera un poco e inténtalo de nuevo.",
+    "generic": "Algo salió mal. Inténtalo de nuevo."
+  },
+  "shell": {
+    "brandPortal": "Portal de {name}",
+    "home": "Inicio",
+    "signOut": "Cerrar sesión"
+  },
+  "home": {
+    "heading": "Te damos la bienvenida, {name}",
+    "empty": "Todavía no se ha compartido nada.",
+    "emptyBody": "Cuando tu agencia comparta algo contigo, aparecerá aquí."
+  },
+  "unavailable": {
+    "heading": "Esta página no está disponible",
+    "body": "Comprueba el enlace que te dieron o pregunta a tu contacto en la agencia."
+  },
+  "language": {
+    "label": "Idioma"
+  }
+}

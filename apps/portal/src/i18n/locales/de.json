@@ -1,0 +1,42 @@
+{
+  "signIn": {
+    "heading": "Anmelden",
+    "body": "Gib deine E-Mail-Adresse ein, dann senden wir dir einen Einmalcode.",
+    "email": "E-Mail-Adresse",
+    "send": "Code senden",
+    "ended": "Du wurdest abgemeldet. Melde dich erneut an, um fortzufahren.",
+    "invalidEmail": "Gib eine gültige E-Mail-Adresse ein."
+  },
+  "code": {
+    "heading": "Code eingeben",
+    "body": "Wenn diese Adresse Zugang hat, haben wir einen 6-stelligen Code gesendet. Er gilt 10 Minuten.",
+    "label": "6-stelliger Code",
+    "verify": "Anmelden",
+    "resend": "Neuen Code senden",
+    "resendIn": "Neuen Code senden in {seconds} s",
+    "resent": "Wenn diese Adresse Zugang hat, ist ein neuer Code unterwegs.",
+    "invalid": "Dieser Code hat nicht funktioniert. Prüfe ihn oder fordere einen neuen an.",
+    "change": "Andere E-Mail-Adresse verwenden"
+  },
+  "common": {
+    "tooMany": "Gerade zu viele Versuche. Warte kurz und versuche es erneut.",
+    "generic": "Etwas ist schiefgelaufen. Versuche es erneut."
+  },
+  "shell": {
+    "brandPortal": "Portal von {name}",
+    "home": "Start",
+    "signOut": "Abmelden"
+  },
+  "home": {
+    "heading": "Willkommen, {name}",
+    "empty": "Bisher wurde nichts mit dir geteilt.",
+    "emptyBody": "Sobald deine Agentur etwas mit dir teilt, erscheint es hier."
+  },
+  "unavailable": {
+    "heading": "Diese Seite ist nicht verfügbar",
+    "body": "Prüfe den Link, den du erhalten hast, oder frage deine Ansprechperson in der Agentur."
+  },
+  "language": {
+    "label": "Sprache"
+  }
+}
