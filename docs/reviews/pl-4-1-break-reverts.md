@@ -130,3 +130,11 @@ Four breaks were green on the first pass; each is a defence in depth that anothe
 | Invitation sent to a removed person (first run stayed green: the test had no portal address row, so the listener stopped early; test fixed to create the address) | after the fix: 1 failed |
 | Flag check dropped in the invitation listener                                                                                                                     | 1 failed                |
 | Locale not validated against the 24                                                                                                                               | 1 failed                |
+
+## S9 — Sentry (`SentryScrubberTest`, `PortalSentryTest`)
+
+| Break                                                      | Result                                                                                                                                                                              |
+| ---------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Portal class prefix removed from the exception-class check | 1 failed (`ClientAccessViolation` message with a name and code leaks)                                                                                                               |
+| Portal address replacement made a no-op (`$0`)             | 1 failed                                                                                                                                                                            |
+| `web_portal` added to `SentryUserContext::GUARDS`          | NOT run: it would stay green, because `authenticatedUser()` also requires a `User` model and a `ClientPerson` is not one; the test pins the outcome (no user, no tag), not the list |

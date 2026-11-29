@@ -30,12 +30,17 @@ use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
  *  7. stack frame variables and source context dropped
  *  8. erasure namespace: exception class only, no message
  *  9. QueryException / PDOException: class and SQLSTATE only
+ * 10. client portal (PL-4.1): the brand's portal address `/b/<key>` is redacted in any text, and an exception raised in or
+ *     through `App\Modules\Portal\` keeps its class only (a client person's name, email or one-time code could ride in a
+ *     message). A client person is never a Sentry user (`SentryUserContext` only reads the three agency/creator guards).
  */
 final class SentryScrubber
 {
     private const REDACTED = '[redacted]';
 
     private const ERASURE_NAMESPACE = 'App\\Modules\\Erasure\\';
+
+    private const PORTAL_NAMESPACE = 'App\\Modules\\Portal\\';
 
     /** Header names (lower case) that never leave. */
     private const SENSITIVE_HEADERS = [
@@ -159,6 +164,9 @@ final class SentryScrubber
             '$1='.self::REDACTED,
             $text,
         );
+
+        // 10. The brand's portal address (16 characters of the portal alphabet).
+        $text = self::replace('~/b/[a-hjkmnp-z2-9]{16}(?![A-Za-z0-9])~', '/b/[portal]', $text);
 
         // 1. Emails.
         $text = self::replace('~[A-Za-z0-9._%+\-]+@[A-Za-z0-9\-]+(?:\.[A-Za-z0-9\-]+)*\.[A-Za-z]{2,}~', '[email]', $text);
@@ -370,7 +378,7 @@ final class SentryScrubber
 
     private static function touchesErasure(ExceptionDataBag $bag): bool
     {
-        if (str_starts_with($bag->getType(), self::ERASURE_NAMESPACE)) {
+        if (str_starts_with($bag->getType(), self::ERASURE_NAMESPACE) || str_starts_with($bag->getType(), self::PORTAL_NAMESPACE)) {
             return true;
         }
 
@@ -384,7 +392,9 @@ final class SentryScrubber
             $path = str_replace('\\', '/', (string) $frame->getAbsoluteFilePath());
 
             if (str_starts_with($function, self::ERASURE_NAMESPACE)
-                || str_contains($path, '/app/Modules/Erasure/')) {
+                || str_starts_with($function, self::PORTAL_NAMESPACE)
+                || str_contains($path, '/app/Modules/Erasure/')
+                || str_contains($path, '/app/Modules/Portal/')) {
                 return true;
             }
         }

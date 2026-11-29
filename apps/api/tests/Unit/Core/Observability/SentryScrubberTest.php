@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Core\Observability\SentryScrubber;
+use App\Modules\Portal\Services\ClientAccessViolation;
 use Illuminate\Database\QueryException;
 use Sentry\Breadcrumb;
 use Sentry\Context\OsContext;
@@ -236,6 +237,37 @@ it('keeps class and frames but drops the message for the erasure namespace', fun
     expect($json)->not->toContain('could not anonymise');
     expect($json)->toContain('RuntimeException');
     expect($json)->toContain('RunErasureJob.php');
+});
+
+it('keeps class and frames but drops the message for an exception raised through the client portal module', function (): void {
+    $frame = new Frame('App\\Modules\\Portal\\Services\\PortalCodes::verify', '/app/app/Modules/Portal/Services/PortalCodes.php', 99, 'App\\Modules\\Portal\\Services\\PortalCodes::verify');
+
+    $event = scrubEventWith(function (Event $e) use ($frame): void {
+        $e->setExceptions([scrubExceptionBag(
+            new RuntimeException('failed for client Zed Q. Client <zed@client.example.test> code 123456'),
+            new Stacktrace([$frame]),
+        )]);
+    });
+
+    $json = scrubPayload($event);
+
+    expect($json)->not->toContain('Zed Q. Client')->not->toContain('zed@client.example.test')->not->toContain('123456');
+    expect($json)->toContain('RuntimeException')->toContain('PortalCodes.php');
+});
+
+it('keeps only the class for a portal-module exception even with no portal frame', function (): void {
+    $event = scrubEventWith(function (Event $e): void {
+        $e->setExceptions([scrubExceptionBag(new ClientAccessViolation(422, 'x', 'Zed Q. Client has a code 654321'))]);
+    });
+
+    $json = scrubPayload($event);
+    expect($json)->not->toContain('Zed Q. Client')->not->toContain('654321')->toContain('ClientAccessViolation');
+});
+
+it('redacts a brand portal address in any text and in a request url', function (): void {
+    $key = 'abcdefghjkmnpqrs';
+    expect(SentryScrubber::scrubString("GET https://portal.example.test/b/{$key} failed"))->not->toContain($key)->toContain('/b/[portal]');
+    expect(SentryScrubber::scrubString('/b/short'))->toBe('/b/short');
 });
 
 it('sends only the class and SQLSTATE for a QueryException holding a name and a phone number', function (): void {
