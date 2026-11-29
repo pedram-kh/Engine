@@ -98,3 +98,7 @@ A 16-state test in `BrandDetailPage.portal.spec.ts`. Three states failed (waves 
 ### Local checks
 
 Pest sqlite (Portal, TestHelpers, Brands, Identity, Audit, Erasure, Tenancy, Database): 1249 passed, 3 skipped. Pest Postgres `pl41_test`: 1252 passed (dropped). Pint, Larastan (whole project) clean. Vitest: apps/main 102 files 1359 tests; portal 67; packages/ui 47. vue-tsc (portal, ui, main), ESLint, Prettier clean. Playwright on `pl41_e2e`: portal 11 passed, main `pl41-client-access` 10 passed.
+
+### CI
+
+Tip `66b2b62f`, run `46312297143`: all six jobs green on the first attempt (Portal 42 s, Frontend 6 min 51 s, Backend 22 min 13 s, E2E main 23 min 43 s, E2E admin 1 min 23 s, E2E portal 2 min 11 s). The run before it, `46309897352` (tip `5d46e15e`), failed in Frontend: `agencyNoStatusChips.spec.ts` found a tonal `v-chip` in `BrandClientAccessPanel.vue`. I had not run that spec locally (my local subset missed it); the card now uses `AgencyStatusPill`. After this change the pill-alignment Playwright test and the screenshots were **not re-run locally**; the pill-alignment test ran in CI (E2E main green), the screenshots of the card were **not re-read** with the new pill. A local run of `tests/unit/native/appIconAssets.spec.ts` fails 2 tests on this machine (it passed in CI; not investigated, files untouched by this work).

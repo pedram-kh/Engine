@@ -786,7 +786,7 @@ No invitation tokens and no entry endpoint; five new tables (`portal_sessions`, 
 
 ### PL-4.1 close-out (2026-11-29)
 
-**Status: code and records pushed to `pl`; CLOSED when the CI run named in `pl-4-1-review.md` is green** (the tip hash and the run id are written there, and in a records-only commit after the run).
+**Status: CLOSED 2026-11-29.** Tip `66b2b62f`, CI run `46312297143` green on the first attempt (an earlier run, `46309897352` on `5d46e15e`, was red: the agency chip gate caught a tonal `v-chip` in the Client access card; fixed in `66b2b62f` by using the agency status pill). Jobs: Portal 42 s, Frontend 6 min 51 s, Backend 22 min 13 s, E2E main 23 min 43 s, E2E admin 1 min 23 s, E2E portal 2 min 11 s.
 
 Merge checklist for PL-4.1 (rows 19 to 25 above are the Stage 1 list; rows 26 to 33 update or add to it after Stage 2; names only, no values):
 
