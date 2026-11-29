@@ -652,6 +652,20 @@ enum AuditAction: string
     case CampaignAttachmentVisibilityChanged = 'campaign_attachment.visibility_changed';
     case CampaignAttachmentRemoved = 'campaign_attachment.removed';
 
+    // PL-4.1 — client people of a brand and their sign-in. Literal payload keys, ids and enum words only: never a name, an
+    // email, a code or a token. Client actors are written with `actor_type = 'client_person'` and the person id as `actor_id`;
+    // staff actions have the staff user as actor and the person as the subject. Failures are written only for a person who
+    // is on the brand's list. No reason required (ordinary list management).
+    case ClientPersonAdded = 'client_person.added';
+    case ClientPersonInvitationSent = 'client_person.invitation_sent';
+    case ClientPersonReinvited = 'client_person.reinvited';
+    case ClientPersonAccessRemoved = 'client_person.access_removed';
+    case ClientPersonErased = 'client_person.erased';
+    case ClientPersonSignedIn = 'client_person.signed_in';
+    case ClientPersonSignedOut = 'client_person.signed_out';
+    case ClientPersonSignInFailed = 'client_person.sign_in_failed';
+    case ClientPersonSignInBlocked = 'client_person.sign_in_blocked';
+
     /**
      * True when the action requires a non-empty reason at the service layer.
      *

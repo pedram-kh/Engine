@@ -28,6 +28,7 @@ use App\Modules\Identity\Features\AccountDeletionEnabled;
 use App\Modules\Messaging\Features\MessagesV2CreatorInboxEnabled;
 use App\Modules\Messaging\Features\MessagesV2EditSearchEnabled;
 use App\Modules\Messaging\Features\MessagesV2InboxEnabled;
+use App\Modules\Portal\Features\PortalEnabled;
 use App\Modules\Strategy\Features\CreatorsScriptsEnabled;
 use App\Modules\Strategy\Features\StrategyEnabled;
 use App\Modules\Waves\Features\WavesEnabled;
@@ -155,6 +156,10 @@ final class AdminFeatureFlagController
         CreatorsScriptsEnabled::NAME => [
             'label' => 'Creators and scripts',
             'description' => 'PL-3: the Creators step of the Strategy workspace (picking, matching and recording the client\'s decision on a wave\'s creators) and the endpoints behind it. Needs the Waves flag and the Strategy flag. Off: the endpoints answer 404, the board shows no "In wave" marker and the wave and campaign pages are exactly as PL-2 left them. Arm after the web deploy.',
+        ],
+        PortalEnabled::NAME => [
+            'label' => 'Client portal',
+            'description' => 'PL-4: the brand\'s own people sign in with their email and a one-time code and look at what the agency shares; the Client access section on the Brand page. Needs the Waves, Strategy and Creators and scripts flags. Off: the agency endpoints answer 404, the portal answers as an unknown address, and the Brand page is exactly as PL-3 left it. Arm only after the portal subdomain, certificate and mail sender are confirmed.',
         ],
         AccountErasureExecuteEnabled::NAME => [
             'label' => 'Account erasure (admin Erase button)',

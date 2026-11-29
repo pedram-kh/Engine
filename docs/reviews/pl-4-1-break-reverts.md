@@ -42,3 +42,26 @@ Not done: the plan's second break ("the writer touches every row"); the first tw
 | keeps the main cookie name              | 4 red   |
 | no stateful entry for the portal origin | 5 red   |
 | restored                                | 9 green |
+
+## S4 (client people), `ClientAccessApiTest.php` and `PortalFlagTest.php` (sqlite)
+
+| Break                                                 | Result   |
+| ----------------------------------------------------- | -------- |
+| add: the "already listed" check removed               | 1 red    |
+| delete allowed to managers                            | 1 red    |
+| manage allowed to every role                          | 2 red    |
+| person looked up without the brand                    | 1 red    |
+| list without the brand filter                         | 1 red    |
+| `PortalEnabled` ignores the prerequisites             | 2 red    |
+| remove access leaves sessions                         | 1 red    |
+| remove access leaves codes live                       | 1 red    |
+| audit scrub clears every client row, not the person's | 1 red    |
+| delete without "remove access first"                  | 1 red    |
+| email accepts several `@`                             | 2 red    |
+| restored (ClientAccessApiTest)                        | 26 green |
+| `features.portal` ignores the agency-side check       | 1 red    |
+| `features.portal` ignores the prerequisites           | 1 red    |
+| flag default true                                     | 3 red    |
+| restored (PortalFlagTest)                             | 3 green  |
+
+Not testable here: the brand-row lock (sqlite has no row locks); the throw-away Postgres run passed the same tests but does not prove the lock either.

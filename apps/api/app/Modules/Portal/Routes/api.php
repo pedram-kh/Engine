@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Modules\Portal\Http\Controllers\ClientAccessController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -14,3 +15,19 @@ use Illuminate\Support\Facades\Route;
 Route::prefix('portal')->group(function (): void {
     Route::get('csrf-cookie', static fn () => response()->noContent())->name('portal.csrf-cookie');
 });
+
+/*
+ * AGENCY side (PL-4.1 S4): client access on a brand. The standard tenant stack, nested under the brand, NOT under the
+ * `portal` prefix (these are agency sessions). Every action checks `portal_enabled` first (404), then brand ownership
+ * (404), then the role (403). See docs/security/tenancy.md §3.
+ */
+Route::middleware(['auth:web', 'tenancy.agency', 'tenancy'])
+    ->prefix('agencies/{agency}')
+    ->group(function (): void {
+        Route::get('brands/{brand}/client-access', [ClientAccessController::class, 'index'])->withTrashed()->name('client-access.index');
+        Route::post('brands/{brand}/client-access/people', [ClientAccessController::class, 'store'])->withTrashed()->name('client-access.people.store');
+        Route::post('brands/{brand}/client-access/people/{person}/resend', [ClientAccessController::class, 'resend'])->withTrashed()->name('client-access.people.resend');
+        Route::post('brands/{brand}/client-access/people/{person}/restore', [ClientAccessController::class, 'restore'])->withTrashed()->name('client-access.people.restore');
+        Route::delete('brands/{brand}/client-access/people/{person}/access', [ClientAccessController::class, 'removeAccess'])->withTrashed()->name('client-access.people.remove-access');
+        Route::delete('brands/{brand}/client-access/people/{person}', [ClientAccessController::class, 'destroy'])->withTrashed()->name('client-access.people.destroy');
+    });

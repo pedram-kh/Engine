@@ -420,6 +420,20 @@ final class ErasureRegistry
                 ...self::anon('note,comment', AnonValue::Null, 'Free text about the erased creator\'s script: scrubbed for every decision on it.'),
                 ...self::keep('id,ulid,agency_id,wave_id,script_id,version_id,status,client_name,source,recorded_by_user_id,recorded_at,created_at,updated_at', 'Status, dates and the client contact\'s name are the agency\'s record of what its client decided (tech-debt 48 for the name).'),
             ]),
+            // PL-4.1: the brand's own people. NOT a creator subject: the creator erasure engine never reaches them. Their data goes when an
+            // admin deletes the person (`ClientPersonService::delete`, ruling 6), which removes the row and everything that hangs off it.
+            'client_people' => new TableRule(Disposition::NotApplicable, 'A client person of a brand (PL-4.1), not a creator or a user. Name and email are personal data of that person; they are removed with the row when an admin deletes the person (ruling 6), which also deletes the codes, devices and portal sessions and scrubs the audit rows the person acted in. The two user ids are agency staff.', ['added_by_user_id', 'removed_by_user_id'], [], null, [
+                'name' => 'The name staff typed for a client person; removed with the row on "Delete person".',
+                'email' => 'The address as typed; removed with the row on "Delete person".',
+                'email_normalized' => 'The lookup key; removed with the row on "Delete person".',
+            ]),
+            'client_login_codes' => new TableRule(Disposition::NotApplicable, 'One-time sign-in codes of a client person (PL-4.1): a keyed hash, never the code, and counters. Deleted with the person (ON DELETE CASCADE). No creator data.'),
+            'client_devices' => new TableRule(Disposition::NotApplicable, 'A remembered browser of a client person, which is also their sign-in history (PL-4.1): ids, dates and a method word. No IP, no user agent. Deleted with the person (ON DELETE CASCADE). No creator data.'),
+            'brand_portals' => new TableRule(Disposition::NotApplicable, 'The random public key of a brand\'s portal address (PL-4.1). No person data.'),
+            'portal_sessions' => new TableRule(Disposition::NotApplicable, 'Laravel session rows of client people (PL-4.1), in their own table. They hold an encrypted payload, an IP and a user agent; ended and deleted on Remove access and on Delete person, and cleaned by session lifetime. Not a creator or user session.', [], [], null, [
+                'ip_address' => 'The client person\'s IP while the session lives; the row is deleted on Remove access and Delete person.',
+                'user_agent' => 'The client person\'s browser while the session lives; the row is deleted on Remove access and Delete person.',
+            ]),
             'wave_copies' => new TableRule(Disposition::NotApplicable, 'Bookkeeping of a copy from a previous wave (PL-3.3): a state and image counts. No free text, no creator or client data.'),
             'wave_copy_images' => new TableRule(Disposition::NotApplicable, 'Work rows of the queued job that copies concept images into a new wave (PL-3.3): storage keys and a state. The file name is the source image\'s (text typed on the uploader\'s machine; it may name a person; tech-debt 48). No creator data.', [], [], null, [
                 'original_filename' => 'A file name as the uploader\'s machine named it; may name a person. Tech-debt 48.',

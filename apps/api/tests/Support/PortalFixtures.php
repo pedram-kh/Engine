@@ -1,0 +1,53 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Tests\Support;
+
+use App\Modules\Agencies\Models\Agency;
+use App\Modules\Brands\Models\Brand;
+use App\Modules\Identity\Models\User;
+use App\Modules\Portal\Features\PortalEnabled;
+use App\Modules\Portal\Models\ClientPerson;
+use App\Modules\Strategy\Features\CreatorsScriptsEnabled;
+use App\Modules\Strategy\Features\StrategyEnabled;
+use App\Modules\Waves\Features\WavesEnabled;
+use Laravel\Pennant\Feature;
+
+/** PL-4.1 — shared fixtures: the PL-1 world (agency, three roles, a brand, a second agency) and the four flags. */
+final class PortalFixtures
+{
+    /** @return array{agency: Agency, brand: Brand, admin: User, manager: User, staff: User, otherAgency: Agency, otherBrand: Brand, otherAdmin: User} */
+    public static function world(): array
+    {
+        return WaveFixtures::world();
+    }
+
+    public static function armed(): void
+    {
+        Feature::activate(WavesEnabled::NAME);
+        Feature::activate(StrategyEnabled::NAME);
+        Feature::activate(CreatorsScriptsEnabled::NAME);
+        Feature::activate(PortalEnabled::NAME);
+    }
+
+    public static function url(Agency $agency, Brand $brand, string $suffix = ''): string
+    {
+        return "/api/v1/agencies/{$agency->ulid}/brands/{$brand->ulid}/client-access".($suffix !== '' ? '/'.$suffix : '');
+    }
+
+    /** A person written straight to the table (made-up address on the reserved example.test domain). */
+    public static function person(Brand $brand, string $name = 'Test Person', string $email = 'person@client.example.test', string $status = 'invited'): ClientPerson
+    {
+        return ClientPerson::query()->withoutGlobalScopes()->create([
+            'agency_id' => $brand->agency_id,
+            'brand_id' => $brand->id,
+            'name' => $name,
+            'email' => $email,
+            'email_normalized' => strtolower($email),
+            'status' => $status,
+            'invited_at' => now(),
+            'removed_at' => $status === 'removed' ? now() : null,
+        ]);
+    }
+}

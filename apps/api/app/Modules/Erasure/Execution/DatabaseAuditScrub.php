@@ -76,6 +76,32 @@ final class DatabaseAuditScrub implements AuditScrub
     }
 
     /**
+     * PL-4.1 "Delete person" (plan B9, predicate S6): on every audit row a CLIENT PERSON acted in, the IP and the user agent
+     * are set to null. Nothing else in such a row names the person (payloads are ids). Same single write path and the same
+     * column check as the creator scrub; returns the number of rows changed. Idempotent.
+     */
+    public function scrubClientPerson(int $clientPersonId): int
+    {
+        $db = DB::connection();
+        $changed = 0;
+        $db->table('audit_logs')
+            ->where('actor_type', 'client_person')
+            ->where('actor_id', $clientPersonId)
+            ->where(function ($q): void {
+                $q->whereNotNull('ip')->orWhereNotNull('user_agent');
+            })
+            ->select('id')
+            ->chunkById(self::CHUNK, function ($rows) use ($db, &$changed): void {
+                foreach ($rows as $row) {
+                    $this->write($db, (int) $row->id, ['ip' => null, 'user_agent' => null]);
+                    $changed++;
+                }
+            });
+
+        return $changed;
+    }
+
+    /**
      * The single place `audit_logs` is written.
      *
      * @param  array<string, string|null>  $changes
