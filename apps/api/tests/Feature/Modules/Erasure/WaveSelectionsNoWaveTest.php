@@ -37,7 +37,7 @@ function removeCreatorFromEveryWave(int $creatorId): void
     DB::table('wave_creators')->whereIn('id', $slots)->delete();
 }
 
-/** @return array<string, list<array<string, mixed>>> */
+/** @return array<string, array<int, array<string, mixed>>> */
 function plTableRows(): array
 {
     $out = [];

@@ -50,15 +50,18 @@ it('client_people has no password, token, 2FA or user id, and has the plain colu
 it('the codes table stores no code, only a keyed hash', function (): void {
     $columns = Schema::getColumnListing('client_login_codes');
 
-    expect($columns)->toContain('code_hmac')->not->toContain('code')->not->toContain('token')
-        ->and($columns)->toContain('attempts')->toContain('expires_at')->toContain('consumed_at')->toContain('voided_at');
+    expect($columns)->toContain('code_hmac');
+    expect($columns)->not->toContain('code');
+    expect($columns)->not->toContain('token');
+    expect($columns)->toContain('attempts')->toContain('expires_at')->toContain('consumed_at')->toContain('voided_at');
 });
 
 it('the devices table keeps no IP address and no user agent', function (): void {
     $columns = Schema::getColumnListing('client_devices');
 
-    expect($columns)->not->toContain('ip_address')->not->toContain('user_agent')
-        ->and($columns)->toContain('expires_at')->toContain('revoked_at')->toContain('revoke_reason');
+    expect($columns)->not->toContain('ip_address');
+    expect($columns)->not->toContain('user_agent');
+    expect($columns)->toContain('expires_at')->toContain('revoked_at')->toContain('revoke_reason');
 });
 
 it('the same address is allowed on two brands and refused twice on one', function (): void {

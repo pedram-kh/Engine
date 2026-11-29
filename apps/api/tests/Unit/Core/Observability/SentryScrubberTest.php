@@ -251,7 +251,9 @@ it('keeps class and frames but drops the message for an exception raised through
 
     $json = scrubPayload($event);
 
-    expect($json)->not->toContain('Zed Q. Client')->not->toContain('zed@client.example.test')->not->toContain('123456');
+    expect($json)->not->toContain('Zed Q. Client');
+    expect($json)->not->toContain('zed@client.example.test');
+    expect($json)->not->toContain('123456');
     expect($json)->toContain('RuntimeException')->toContain('PortalCodes.php');
 });
 
@@ -261,7 +263,8 @@ it('keeps only the class for a portal-module exception even with no portal frame
     });
 
     $json = scrubPayload($event);
-    expect($json)->not->toContain('Zed Q. Client')->not->toContain('654321')->toContain('ClientAccessViolation');
+    expect($json)->not->toContain('Zed Q. Client');
+    expect($json)->not->toContain('654321')->toContain('ClientAccessViolation');
 });
 
 it('redacts a brand portal address in any text and in a request url', function (): void {

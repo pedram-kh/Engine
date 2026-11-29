@@ -7,8 +7,10 @@ use App\Modules\Portal\Mail\PortalMailer;
 use Illuminate\Mail\Mailable;
 use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
+use Illuminate\Mail\Transport\ArrayTransport;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
+use Symfony\Component\Mailer\Transport\TransportInterface;
 use Tests\TestCase;
 
 uses(TestCase::class);
@@ -49,7 +51,12 @@ beforeEach(function (): void {
 /** @return list<object> */
 function sentOn(string $mailer): array
 {
-    return Mail::mailer($mailer)->getSymfonyTransport()->messages()->all();
+    $transport = Mail::mailer($mailer)->getSymfonyTransport();
+    if (! $transport instanceof TransportInterface || ! $transport instanceof ArrayTransport) {
+        throw new RuntimeException('The mailer is not the array transport.');
+    }
+
+    return array_values($transport->messages()->all());
 }
 
 it('uses the catcher in every environment that is not production, and the configured default in production', function (): void {

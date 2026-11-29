@@ -83,6 +83,6 @@ final class Pl41WalkSeeder extends Seeder
 
     private function say(string $message): void
     {
-        $this->command?->info($message);
+        $this->command->info($message);
     }
 }

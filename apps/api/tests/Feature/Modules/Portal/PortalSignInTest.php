@@ -28,9 +28,9 @@ function psWorld(string $email = 'ana@client.example.test'): array
     $w = PortalFixtures::world();
     PortalFixtures::armed();
     Cache::flush();
-    test()->actingAs($w['admin'], 'web')->postJson(PortalFixtures::url($w['agency'], $w['brand'], 'people'), ['name' => 'Ana Client', 'email' => $email])->assertCreated();
+    PortalFixtures::current()->actingAs($w['admin'], 'web')->postJson(PortalFixtures::url($w['agency'], $w['brand'], 'people'), ['name' => 'Ana Client', 'email' => $email])->assertCreated();
     $person = ClientPerson::query()->withoutGlobalScopes()->where('email_normalized', $email)->firstOrFail();
-    $client = new PortalClient(test());
+    $client = new PortalClient(PortalFixtures::current());
 
     return [$w, $client, PortalClient::keyOf($w['brand']), $person];
 }
@@ -56,11 +56,12 @@ it('signs in with an email and a code, remembers the browser for 30 days, answer
     expect($idsAfter)->toHaveCount(1)->and($idsAfter[0])->not->toBe($idsBefore[0]); // a new session id at sign-in, the old row is gone
     $c->get('me')->assertOk()->assertJsonPath('data.id', $person->ulid);
 
-    $device = DB::table('client_devices')->where('client_person_id', $person->id)->first();
-    expect($device->revoked_at)->toBeNull()
-        ->and(abs(strtotime($device->expires_at) - (time() + 30 * 86400)))->toBeLessThan(120)
-        ->and(array_keys((array) $device))->not->toContain('ip')->not->toContain('user_agent')
-        ->and(ClientPerson::query()->withoutGlobalScopes()->find($person->id)->activated_at)->not->toBeNull();
+    $device = (array) DB::table('client_devices')->where('client_person_id', $person->id)->sole();
+    expect($device['revoked_at'])->toBeNull();
+    expect(abs(strtotime((string) $device['expires_at']) - (time() + 30 * 86400)))->toBeLessThan(120);
+    expect(array_keys($device))->not->toContain('ip');
+    expect(array_keys($device))->not->toContain('user_agent');
+    expect(ClientPerson::query()->withoutGlobalScopes()->findOrFail($person->id)->activated_at)->not->toBeNull();
 
     $c->post('sign-out')->assertNoContent();
     $c->get('me')->assertStatus(401);
@@ -77,10 +78,13 @@ it('writes the sign-in history as ids only: no email, no name, no code in any au
     $rows = AuditLog::query()->whereIn('action', ['client_person.signed_in', 'client_person.signed_out', 'client_person.sign_in_failed'])->get();
     expect($rows->pluck('action')->map->value->sort()->values()->all())->toBe(['client_person.sign_in_failed', 'client_person.signed_in', 'client_person.signed_out']);
     $dump = json_encode(DB::table('audit_logs')->get()->all());
-    expect($dump)->not->toContain('zed.unique')->not->toContain('Ana Client')->not->toContain('"'.$code.'"');
-    $in = $rows->first(fn ($r): bool => $r->action->value === 'client_person.signed_in');
-    expect($in->actor_type)->toBe('client_person')->and($in->actor_id)->toBe($person->id)
-        ->and(array_keys($in->after))->toBe(['client_person', 'brand', 'method', 'device']);
+    expect($dump)->not->toContain('zed.unique');
+    expect($dump)->not->toContain('Ana Client');
+    expect($dump)->not->toContain('"'.$code.'"');
+    $in = $rows->firstOrFail(fn ($r): bool => $r->action->value === 'client_person.signed_in');
+    expect($in->actor_type)->toBe('client_person');
+    expect($in->actor_id)->toBe($person->id);
+    expect(array_keys($in->after ?? []))->toBe(['client_person', 'brand', 'method', 'device']);
 });
 
 // ───────────────────────────── codes ─────────────────────────────
@@ -89,9 +93,10 @@ it('stores only a keyed hash of the code, and the hash depends on the server key
     [$w, $c, $key, $person] = psWorld();
     $c->requestCode($key, 'ana@client.example.test')->assertStatus(202);
     $code = $c->lastCode();
-    $row = DB::table('client_login_codes')->first();
-    expect($row->code_hmac)->toMatch('/^[0-9a-f]{64}$/')->and(json_encode($row))->not->toContain('"'.$code.'"')
-        ->and(abs(strtotime($row->expires_at) - (time() + 600)))->toBeLessThan(30);
+    $row = (array) DB::table('client_login_codes')->sole();
+    expect($row['code_hmac'])->toMatch('/^[0-9a-f]{64}$/');
+    expect(json_encode($row))->not->toContain('"'.$code.'"');
+    expect(abs(strtotime((string) $row['expires_at']) - (time() + 600)))->toBeLessThan(30);
 
     config(['portal.code.hmac_key' => 'a-different-server-key']);
     $c->verify($key, 'ana@client.example.test', $code)->assertStatus(422);
@@ -102,7 +107,7 @@ it('is single use: the same code twice, the second is refused and does not start
     $c->requestCode($key, 'ana@client.example.test');
     $code = $c->lastCode();
     $c->verify($key, 'ana@client.example.test', $code)->assertOk();
-    $other = new PortalClient(test());
+    $other = new PortalClient(PortalFixtures::current());
     $other->verify($key, 'ana@client.example.test', $code)->assertStatus(422);
     $other->get('me')->assertStatus(401);
     expect(DB::table('client_devices')->count())->toBe(1);
@@ -132,7 +137,7 @@ it('dies after 5 wrong tries, even for the right code afterwards', function (): 
     $c->verify($key, 'ana@client.example.test', $right)->assertStatus(422);
     expect(DB::table('client_login_codes')->whereNull('consumed_at')->whereNull('voided_at')->count())->toBe(0)
         ->and(DB::table('client_devices')->count())->toBe(0);
-    $failures = AuditLog::query()->where('action', 'client_person.sign_in_failed')->get()->map(fn ($r) => $r->after['failure'])->all();
+    $failures = AuditLog::query()->where('action', 'client_person.sign_in_failed')->get()->map(fn ($r) => ($r->after ?? [])['failure'] ?? null)->all();
     expect($failures)->toBe(['wrong_code', 'wrong_code', 'wrong_code', 'wrong_code', 'too_many_attempts', 'expired_code']);
 });
 
@@ -254,7 +259,7 @@ it('locks a person after 10 wrong guesses in an hour: no new code, no sign-in, o
         $c->requestCode($key, 'ana@client.example.test');
         $c->verify($key, 'ana@client.example.test', $c->lastCode() === '000000' ? '000001' : '000000');
     }
-    expect(ClientPerson::query()->withoutGlobalScopes()->find($person->id)->locked_until)->not->toBeNull()
+    expect(ClientPerson::query()->withoutGlobalScopes()->findOrFail($person->id)->locked_until)->not->toBeNull()
         ->and(AuditLog::query()->where('action', 'client_person.sign_in_blocked')->count())->toBe(1);
     $codes = count($c->codes);
     $c->requestCode($key, 'ana@client.example.test')->assertStatus(202);
@@ -299,7 +304,7 @@ it('checks the device on every request: a revoked device, an archived brand, a s
     $c->get('me')->assertStatus(401);
     DB::table('client_devices')->where('client_person_id', $person->id)->update(['revoked_at' => null]);
 
-    $c2 = new PortalClient($this);
+    $c2 = new PortalClient(PortalFixtures::current());
     Cache::flush();
     $c2->signIn($key, 'ana@client.example.test')->assertOk();
     $c2->get('me')->assertOk();
@@ -307,14 +312,14 @@ it('checks the device on every request: a revoked device, an archived brand, a s
     $c2->get('me')->assertStatus(401);
     Feature::activate(PortalEnabled::NAME);
 
-    $c3 = new PortalClient($this);
+    $c3 = new PortalClient(PortalFixtures::current());
     Cache::flush();
     $c3->signIn($key, 'ana@client.example.test')->assertOk();
     $w['brand']->delete();
     $c3->get('me')->assertStatus(401);
     $w['brand']->restore();
 
-    $c4 = new PortalClient($this);
+    $c4 = new PortalClient(PortalFixtures::current());
     Cache::flush();
     $c4->signIn($key, 'ana@client.example.test')->assertOk();
     DB::table('agencies')->where('id', $w['agency']->id)->update(['suspended_at' => now()]);
@@ -323,7 +328,7 @@ it('checks the device on every request: a revoked device, an archived brand, a s
 
 it('signing in from a second browser makes a second device and signing out of one leaves the other', function (): void {
     [$w, $a, $key, $person] = psWorld();
-    $b = new PortalClient($this);
+    $b = new PortalClient(PortalFixtures::current());
     $a->signIn($key, 'ana@client.example.test')->assertOk();
     $b->signIn($key, 'ana@client.example.test')->assertOk();
     expect(DB::table('client_devices')->where('client_person_id', $person->id)->count())->toBe(2);
@@ -352,10 +357,10 @@ it('an address that is also an agency user is unrelated: signing in as the perso
     $w = PortalFixtures::world();
     PortalFixtures::armed();
     $this->actingAs($w['admin'], 'web')->postJson(PortalFixtures::url($w['agency'], $w['brand'], 'people'), ['name' => 'Same', 'email' => $w['staff']->email])->assertCreated();
-    $c = new PortalClient($this);
+    $c = new PortalClient(PortalFixtures::current());
     $c->signIn(PortalClient::keyOf($w['brand']), $w['staff']->email)->assertOk();
     $c->get('me')->assertOk()->assertJsonPath('data.type', 'client_people');
-    expect($w['staff']->fresh()->last_login_at)->toBeNull();
+    expect($w['staff']->refresh()->last_login_at)->toBeNull();
 });
 
 // ───────────────────────────── gaps found by the break-reverts ─────────────────────────────
@@ -389,7 +394,7 @@ it('answers 401 for a person whose row says removed or erased even if their devi
 
     DB::table('client_people')->where('id', $person->id)->update(['status' => 'active']);
     Cache::flush();
-    $c2 = new PortalClient($this);
+    $c2 = new PortalClient(PortalFixtures::current());
     $c2->signIn($key, 'ana@client.example.test')->assertOk();
     DB::table('client_people')->where('id', $person->id)->update(['erased_at' => now()]);
     $c2->get('me')->assertStatus(401);

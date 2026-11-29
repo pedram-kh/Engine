@@ -12,8 +12,10 @@ use App\Modules\Portal\Listeners\SendClientCode;
 use App\Modules\Portal\Listeners\SendClientInvitation;
 use App\Modules\Portal\Models\ClientPerson;
 use App\Modules\Portal\Policies\ClientAccessPolicy;
+use Illuminate\Auth\EloquentUserProvider;
 use Illuminate\Contracts\Foundation\CachesRoutes;
 use Illuminate\Mail\Events\MessageSending;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Route;
@@ -25,6 +27,8 @@ final class PortalServiceProvider extends ServiceProvider
 {
     public function boot(): void
     {
+        Auth::provider('portal_people', static fn ($app, array $config) => new EloquentUserProvider($app['hash'], $config['person_model']));
+
         Gate::policy(ClientPerson::class, ClientAccessPolicy::class);
         Feature::define(PortalEnabled::NAME, PortalEnabled::default());
 

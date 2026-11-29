@@ -92,8 +92,8 @@ final class DatabaseAuditScrub implements AuditScrub
             })
             ->select('id')
             ->chunkById(self::CHUNK, function ($rows) use ($db, &$changed): void {
-                foreach ($rows as $row) {
-                    $this->write($db, (int) $row->id, ['ip' => null, 'user_agent' => null]);
+                foreach ($rows->pluck('id') as $id) {
+                    $this->write($db, (int) $id, ['ip' => null, 'user_agent' => null]);
                     $changed++;
                 }
             });

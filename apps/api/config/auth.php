@@ -103,9 +103,12 @@ return [
             'model' => env('AUTH_MODEL', User::class),
         ],
 
+        // Registered by PortalServiceProvider as an Eloquent provider over `person_model`. It is deliberately NOT a `model` key:
+        // static analysis (Larastan) takes every provider's `model` as a possible `$request->user()`, which would turn every
+        // agency controller's user into "User or ClientPerson". A client person is only ever read through the `web_portal` guard.
         'client_people' => [
-            'driver' => 'eloquent',
-            'model' => ClientPerson::class,
+            'driver' => 'portal_people',
+            'person_model' => ClientPerson::class,
         ],
 
         // 'users' => [

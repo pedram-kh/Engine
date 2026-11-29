@@ -6,6 +6,7 @@ namespace App\Modules\Portal\Models;
 
 use App\Core\Concerns\HasUlid;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Carbon;
 
 /**
  * A remembered browser of a client person (PL-4.1), which is also their sign-in history. Ids and dates only: no IP, no
@@ -15,6 +16,7 @@ use Illuminate\Database\Eloquent\Model;
  * @property string $ulid
  * @property int $client_person_id
  * @property string|null $session_id
+ * @property Carbon|null $last_seen_at
  */
 final class ClientDevice extends Model
 {

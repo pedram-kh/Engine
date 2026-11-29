@@ -79,8 +79,7 @@ function wallPublicRoutes(): array
 function wallRoutes(bool $portal): array
 {
     $out = [];
-    foreach (Route::getRoutes() as $route) {
-        /** @var RouterRoute $route */
+    foreach (Route::getRoutes()->getRoutes() as $route) {
         $uri = $route->uri();
         $isPortal = $uri === 'api/v1/portal' || str_starts_with($uri, 'api/v1/portal/');
         if ($isPortal !== $portal) {
@@ -111,7 +110,7 @@ function wallUrl(string $uri, ?RouterRoute $route = null): string
         $candidates = [WALL_ULID, '1', 'x.txt', 'x'];
         if (is_string($where)) {
             foreach (explode('|', trim($where, '()^$')) as $alt) {
-                array_unshift($candidates, preg_replace('/[^A-Za-z0-9_-]/', '', $alt));
+                array_unshift($candidates, (string) preg_replace('/[^A-Za-z0-9_-]/', '', $alt));
             }
             foreach ($candidates as $c) {
                 if ($c !== '' && preg_match('/^(?:'.$where.')$/', $c) === 1) {
@@ -155,8 +154,8 @@ function wallClientSession(): array
     $w = PortalFixtures::world();
     PortalFixtures::armed();
     Cache::flush();
-    test()->actingAs($w['admin'], 'web')->postJson(PortalFixtures::url($w['agency'], $w['brand'], 'people'), ['name' => 'Wall Client', 'email' => 'wall@client.example.test'])->assertCreated();
-    $c = new PortalClient(test());
+    PortalFixtures::current()->actingAs($w['admin'], 'web')->postJson(PortalFixtures::url($w['agency'], $w['brand'], 'people'), ['name' => 'Wall Client', 'email' => 'wall@client.example.test'])->assertCreated();
+    $c = new PortalClient(PortalFixtures::current());
     $c->signIn(PortalClient::keyOf($w['brand']), 'wall@client.example.test')->assertOk();
     $c->get('me')->assertOk();
     $id = CookieValuePrefix::remove(Crypt::decryptString((string) $c->cookie));
@@ -211,12 +210,14 @@ it('pins the portal route table: every route under api/v1/portal is known, and e
 });
 
 it('no route outside the portal names the portal guard or the portal gate, and no route uses Sanctum token auth', function (): void {
-    foreach (Route::getRoutes() as $route) {
+    foreach (Route::getRoutes()->getRoutes() as $route) {
         $uri = $route->uri();
         $mw = implode('|', array_map(static fn ($m): string => is_string($m) ? $m : 'closure', $route->gatherMiddleware()));
         $isPortal = $uri === 'api/v1/portal' || str_starts_with($uri, 'api/v1/portal/');
         if (! $isPortal) {
-            expect($mw)->not->toContain('web_portal', $uri)->not->toContain('EnsurePortalAccess', $uri)->not->toContain('portal.access', $uri);
+            expect($mw)->not->toContain('web_portal', $uri);
+            expect($mw)->not->toContain('EnsurePortalAccess', $uri);
+            expect($mw)->not->toContain('portal.access', $uri);
         }
         expect($mw)->not->toContain('auth:sanctum', $uri);
     }
@@ -250,14 +251,14 @@ it('A: a valid client session, shown four ways, gets 401 on every route outside 
         if ($gate) {
             // Horizon's own gate answers 403 to everyone it does not allow, anonymous included (not a 401). The client session
             // must get exactly that, and it must be a refusal.
-            $anonymous = test()->withHeaders(['Origin' => WALL_MAIN_ORIGIN])->call($r['method'], wallUrl($r['uri'], $r['route']), [], [], [], ['HTTP_ACCEPT' => 'application/json'])->getStatusCode();
+            $anonymous = PortalFixtures::current()->withHeaders(['Origin' => WALL_MAIN_ORIGIN])->call($r['method'], wallUrl($r['uri'], $r['route']), [], [], [], ['HTTP_ACCEPT' => 'application/json'])->getStatusCode();
             expect($anonymous)->toBeIn([401, 403, 404], $r['key']);
         } elseif (! $r['auth']) {
             expect($public)->toHaveKey($r['key']);
-            $anonymous = test()->withHeaders(['Origin' => WALL_MAIN_ORIGIN])->call($r['method'], wallUrl($r['uri'], $r['route']), [], [], [], ['HTTP_ACCEPT' => 'application/json'])->getStatusCode();
+            $anonymous = PortalFixtures::current()->withHeaders(['Origin' => WALL_MAIN_ORIGIN])->call($r['method'], wallUrl($r['uri'], $r['route']), [], [], [], ['HTTP_ACCEPT' => 'application/json'])->getStatusCode();
         }
         foreach ($ways as $label => $present) {
-            $status = $present(test())->call($r['method'], wallUrl($r['uri'], $r['route']), [], [], [], ['HTTP_ACCEPT' => 'application/json'])->getStatusCode();
+            $status = $present(PortalFixtures::current())->call($r['method'], wallUrl($r['uri'], $r['route']), [], [], [], ['HTTP_ACCEPT' => 'application/json'])->getStatusCode();
             $sent++;
             $want = $gate ? $anonymous : ($r['auth'] ? 401 : $anonymous);
             if ($status !== $want) {
@@ -279,7 +280,7 @@ it('A (control): the walk is sensitive: if a route outside the portal DID accept
     Route::middleware(['api', 'auth:web_portal'])->get('/api/v1/_wall_control', static fn () => response()->json(['ok' => true]));
 
     $mainCookie = (string) config('session.cookie');
-    test()->withHeaders(['Origin' => WALL_MAIN_ORIGIN])->withUnencryptedCookie($mainCookie, wallEncrypted($mainCookie, $id))
+    PortalFixtures::current()->withHeaders(['Origin' => WALL_MAIN_ORIGIN])->withUnencryptedCookie($mainCookie, wallEncrypted($mainCookie, $id))
         ->get('/api/v1/_wall_control', ['Accept' => 'application/json'])->assertOk();
 });
 
@@ -304,9 +305,9 @@ it('B: agency, platform-admin and creator sessions get 401 on every portal route
     $mainCookie = (string) config('session.cookie');
 
     // Controls: the three crafted sessions ARE valid on their own side.
-    test()->withHeaders(['Origin' => WALL_MAIN_ORIGIN])->withUnencryptedCookie($mainCookie, wallEncrypted($mainCookie, $agencyId))->get('/api/v1/me', ['Accept' => 'application/json'])->assertOk();
+    PortalFixtures::current()->withHeaders(['Origin' => WALL_MAIN_ORIGIN])->withUnencryptedCookie($mainCookie, wallEncrypted($mainCookie, $agencyId))->get('/api/v1/me', ['Accept' => 'application/json'])->assertOk();
     app('auth')->forgetGuards();
-    test()->withHeaders(['Origin' => WALL_MAIN_ORIGIN])->withUnencryptedCookie($mainCookie, wallEncrypted($mainCookie, $creatorId))->get('/api/v1/me', ['Accept' => 'application/json'])->assertOk();
+    PortalFixtures::current()->withHeaders(['Origin' => WALL_MAIN_ORIGIN])->withUnencryptedCookie($mainCookie, wallEncrypted($mainCookie, $creatorId))->get('/api/v1/me', ['Accept' => 'application/json'])->assertOk();
     app('auth')->forgetGuards();
 
     $ways = [
@@ -327,12 +328,12 @@ it('B: agency, platform-admin and creator sessions get 401 on every portal route
         $anonymous = null;
         if (! $r['auth']) {
             app('auth')->forgetGuards();
-            $anonymous = test()->withHeaders(['Origin' => PortalClient::ORIGIN])->call($r['method'], wallUrl($r['uri'], $r['route']), $body, [], [], ['HTTP_ACCEPT' => 'application/json'])->getStatusCode();
+            $anonymous = PortalFixtures::current()->withHeaders(['Origin' => PortalClient::ORIGIN])->call($r['method'], wallUrl($r['uri'], $r['route']), $body, [], [], ['HTTP_ACCEPT' => 'application/json'])->getStatusCode();
         }
         foreach ($ways as $label => $present) {
             Cache::flush();
             app('auth')->forgetGuards();
-            $status = $present(test())->call($r['method'], wallUrl($r['uri'], $r['route']), $body, [], [], ['HTTP_ACCEPT' => 'application/json'])->getStatusCode();
+            $status = $present(PortalFixtures::current())->call($r['method'], wallUrl($r['uri'], $r['route']), $body, [], [], ['HTTP_ACCEPT' => 'application/json'])->getStatusCode();
             $sent++;
             $want = $r['auth'] ? 401 : $anonymous;
             if ($status !== $want) {

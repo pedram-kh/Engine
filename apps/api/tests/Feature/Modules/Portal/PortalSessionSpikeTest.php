@@ -38,7 +38,18 @@ beforeEach(function (): void {
 
 function cookieOf($response, string $name): ?Cookie
 {
-    return $response->headers->getCookies() === [] ? null : collect($response->headers->getCookies())->first(fn (Cookie $c): bool => $c->getName() === $name);
+    foreach ($response->headers->getCookies() as $cookie) {
+        if ($cookie->getName() === $name) {
+            return $cookie;
+        }
+    }
+
+    return null;
+}
+
+function cookieOrFail($response, string $name): Cookie
+{
+    return cookieOf($response, $name) ?? throw new RuntimeException("No cookie {$name}.");
 }
 
 /** What the browser sends back: the cookie value exactly as the server set it (still encrypted). */
@@ -46,14 +57,14 @@ function rawCookie($response, string $name): string
 {
     $cookie = cookieOf($response, $name);
 
-    return $cookie === null ? '' : $cookie->getValue();
+    return $cookie === null ? '' : (string) $cookie->getValue();
 }
 
 it('a portal request gets its own cookie, table, 30 days and a host-only cookie', function (): void {
     $r = $this->withHeaders(['Origin' => PORTAL_ORIGIN])->get('/api/v1/portal/csrf-cookie');
 
     $r->assertNoContent();
-    $session = cookieOf($r->baseResponse, 'catalyst_portal_session');
+    $session = cookieOrFail($r->baseResponse, 'catalyst_portal_session');
     expect($session)->not->toBeNull()
         ->and(cookieOf($r->baseResponse, 'catalyst_main_session'))->toBeNull()
         ->and($session->getDomain())->toBeNull()
@@ -72,7 +83,7 @@ it('the next request to any other path is unchanged: config restored, main cooki
     expect(config('session'))->toBe($before);
 
     $r = $this->withHeaders(['Origin' => MAIN_ORIGIN])->get('/sanctum/csrf-cookie');
-    $main = cookieOf($r->baseResponse, 'catalyst_main_session');
+    $main = cookieOrFail($r->baseResponse, 'catalyst_main_session');
 
     expect($main)->not->toBeNull()
         ->and($main->getDomain())->toBe('.example.test')

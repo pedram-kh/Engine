@@ -22,7 +22,7 @@ it('seeds three people in the three states, the same address on two brands, made
     expect($people)->toHaveCount(4)
         ->and($people->pluck('email_normalized')->every(fn ($e) => str_ends_with($e, '@client.example.test')))->toBeTrue()
         ->and($people->where('email_normalized', Pl41WalkSeeder::INES)->pluck('brand_id')->unique())->toHaveCount(2)
-        ->and($people->where('brand_id', $people->first()->brand_id)->pluck('status')->sort()->values()->all())->toContain('invited', 'active', 'removed')
+        ->and($people->where('brand_id', $people->firstOrFail()->brand_id)->pluck('status')->sort()->values()->all())->toContain('invited', 'active', 'removed')
         ->and(DB::table('brand_portals')->count())->toBe(2)
         ->and(Feature::active(PortalEnabled::NAME))->toBeFalse();
     Mail::assertNothingQueued();

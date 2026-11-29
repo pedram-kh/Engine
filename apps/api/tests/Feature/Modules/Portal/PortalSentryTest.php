@@ -19,7 +19,7 @@ it('gives a signed-in client person no Sentry user and no user_type tag', functi
     PortalFixtures::armed();
     $this->actingAs($w['admin'], 'web')->postJson(PortalFixtures::url($w['agency'], $w['brand'], 'people'), ['name' => 'Ana Client', 'email' => 'ana@client.example.test'])->assertCreated();
     Auth::guard('web')->logout();
-    $c = new PortalClient($this);
+    $c = new PortalClient(PortalFixtures::current());
     $c->signIn(PortalClient::keyOf($w['brand']), 'ana@client.example.test')->assertOk();
     Auth::guard('web_portal')->loginUsingId(ClientPerson::query()->withoutGlobalScopes()->value('id'));
     expect(Auth::guard('web_portal')->hasUser())->toBeTrue();

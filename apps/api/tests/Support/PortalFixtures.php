@@ -13,6 +13,9 @@ use App\Modules\Strategy\Features\CreatorsScriptsEnabled;
 use App\Modules\Strategy\Features\StrategyEnabled;
 use App\Modules\Waves\Features\WavesEnabled;
 use Laravel\Pennant\Feature;
+use Pest\TestSuite;
+use RuntimeException;
+use Tests\TestCase;
 
 /** PL-4.1 — shared fixtures: the PL-1 world (agency, three roles, a brand, a second agency) and the four flags. */
 final class PortalFixtures
@@ -21,6 +24,17 @@ final class PortalFixtures
     public static function world(): array
     {
         return WaveFixtures::world();
+    }
+
+    /** The test case that is running now (a typed `test()`, which static analysis cannot see through). */
+    public static function current(): TestCase
+    {
+        $case = TestSuite::getInstance()->test;
+        if (! $case instanceof TestCase) {
+            throw new RuntimeException('No Laravel test case is running.');
+        }
+
+        return $case;
     }
 
     public static function armed(): void

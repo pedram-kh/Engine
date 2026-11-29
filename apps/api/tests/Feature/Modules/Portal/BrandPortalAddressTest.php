@@ -57,7 +57,8 @@ it('gives every brand its own address, never changes one on a later add, and bui
         $this->actingAs($w['admin'], 'web')->postJson(PortalFixtures::url($w['agency'], $brand, 'people'), ['name' => 'A', 'email' => 'a@client.example.test'])->assertCreated();
     }
     $keys = BrandPortal::query()->orderBy('id')->pluck('public_key')->all();
-    expect($keys)->toHaveCount(2)->and($keys[0])->not->toBe($keys[1]);
+    expect($keys)->toHaveCount(2);
+    expect($keys[0])->not->toBe($keys[1]);
 
     config(['portal.url' => 'https://portal.one.example.test/']);
     expect(BrandPortalAddress::url($keys[0]))->toBe("https://portal.one.example.test/b/{$keys[0]}");
@@ -74,5 +75,6 @@ it('never shows the portal address of one brand under another brand or agency', 
     $sibling = Brand::factory()->forAgency($w['agency']->id)->createOne();
 
     $res = $this->actingAs($w['staff'], 'web')->getJson(PortalFixtures::url($w['agency'], $sibling))->assertOk();
-    expect($res->json('meta.portal_url'))->toBeNull()->and($res->getContent())->not->toContain($key);
+    expect($res->json('meta.portal_url'))->toBeNull();
+    expect($res->getContent())->not->toContain($key);
 });

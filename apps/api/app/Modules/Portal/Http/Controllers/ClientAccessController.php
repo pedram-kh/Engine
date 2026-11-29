@@ -7,6 +7,7 @@ namespace App\Modules\Portal\Http\Controllers;
 use App\Core\Errors\ErrorResponse;
 use App\Modules\Agencies\Models\Agency;
 use App\Modules\Brands\Models\Brand;
+use App\Modules\Identity\Models\User;
 use App\Modules\Portal\Features\PortalEnabled;
 use App\Modules\Portal\Http\Resources\ClientPersonResource;
 use App\Modules\Portal\Models\ClientPerson;
@@ -67,23 +68,23 @@ final class ClientAccessController
         ])->validate();
 
         return $this->run($request, fn () => (new ClientPersonResource(
-            $this->people->add($agency, $brand, $request->user(), $data['name'], $data['email']),
+            $this->people->add($agency, $brand, $this->actor($request), $data['name'], $data['email']),
         ))->response()->setStatusCode(Response::HTTP_CREATED));
     }
 
     public function resend(Request $request, Agency $agency, Brand $brand, string $person): JsonResponse
     {
-        return $this->act($request, $agency, $brand, $person, 'manage', fn (ClientPerson $p) => $this->people->resend($agency, $brand, $request->user(), $p));
+        return $this->act($request, $agency, $brand, $person, 'manage', fn (ClientPerson $p) => $this->people->resend($agency, $brand, $this->actor($request), $p));
     }
 
     public function restore(Request $request, Agency $agency, Brand $brand, string $person): JsonResponse
     {
-        return $this->act($request, $agency, $brand, $person, 'manage', fn (ClientPerson $p) => $this->people->restoreAccess($agency, $brand, $request->user(), $p));
+        return $this->act($request, $agency, $brand, $person, 'manage', fn (ClientPerson $p) => $this->people->restoreAccess($agency, $brand, $this->actor($request), $p));
     }
 
     public function removeAccess(Request $request, Agency $agency, Brand $brand, string $person): JsonResponse
     {
-        return $this->act($request, $agency, $brand, $person, 'manage', fn (ClientPerson $p) => $this->people->removeAccess($agency, $brand, $request->user(), $p));
+        return $this->act($request, $agency, $brand, $person, 'manage', fn (ClientPerson $p) => $this->people->removeAccess($agency, $brand, $this->actor($request), $p));
     }
 
     public function destroy(Request $request, Agency $agency, Brand $brand, string $person): JsonResponse
@@ -96,7 +97,7 @@ final class ClientAccessController
         Gate::authorize('delete', $model);
 
         return $this->run($request, function () use ($agency, $brand, $request, $model): JsonResponse {
-            $this->people->delete($agency, $brand, $request->user(), $model);
+            $this->people->delete($agency, $brand, $this->actor($request), $model);
 
             return response()->json(null, Response::HTTP_NO_CONTENT);
         });
@@ -147,5 +148,16 @@ final class ClientAccessController
         if ($brand->agency_id !== $agency->id) {
             abort(Response::HTTP_NOT_FOUND);
         }
+    }
+
+    /** The signed-in agency user (the route's `auth:web` has already refused anyone else). */
+    private function actor(Request $request): User
+    {
+        $user = $request->user();
+        if (! $user instanceof User) {
+            abort(Response::HTTP_UNAUTHORIZED);
+        }
+
+        return $user;
     }
 }

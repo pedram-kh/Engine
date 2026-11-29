@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Modules\Portal\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Carbon;
 
 /**
  * One live one-time code of a client person (PL-4.1): a keyed hash, never the code. A new code replaces (voids) the
@@ -14,6 +15,7 @@ use Illuminate\Database\Eloquent\Model;
  * @property int $client_person_id
  * @property string $code_hmac
  * @property int $attempts
+ * @property Carbon $expires_at
  */
 final class ClientLoginCode extends Model
 {

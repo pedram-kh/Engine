@@ -11,6 +11,7 @@ use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Carbon;
 
 /**
  * A client person of ONE brand (PL-4.1). Not a user, not a creator: its own table, its own guard (`web_portal`), its own
@@ -27,6 +28,11 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property string $email
  * @property string $email_normalized
  * @property string $status
+ * @property Carbon|null $invited_at
+ * @property Carbon|null $activated_at
+ * @property Carbon|null $removed_at
+ * @property Carbon|null $last_sign_in_at
+ * @property Carbon|null $locked_until
  */
 final class ClientPerson extends Model implements Authenticatable
 {
@@ -50,11 +56,13 @@ final class ClientPerson extends Model implements Authenticatable
     /** @var list<string> Never serialised, even by accident. */
     protected $hidden = ['email', 'email_normalized', 'name'];
 
+    /** @return BelongsTo<Brand, $this> */
     public function brand(): BelongsTo
     {
         return $this->belongsTo(Brand::class);
     }
 
+    /** @return HasMany<ClientDevice, $this> */
     public function devices(): HasMany
     {
         return $this->hasMany(ClientDevice::class, 'client_person_id');

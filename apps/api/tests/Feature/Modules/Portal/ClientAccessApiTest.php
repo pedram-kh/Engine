@@ -19,6 +19,7 @@ use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
 use Illuminate\Testing\TestResponse;
 use Laravel\Pennant\Feature;
+use Symfony\Component\HttpFoundation\Response;
 use Tests\Support\PortalFixtures;
 use Tests\TestCase;
 
@@ -29,9 +30,13 @@ uses(TestCase::class, RefreshDatabase::class);
  * tenancy, the flag (404), states (ruling 8), audit rows with ids only.
  */
 
+/**
+ * @param  array<string, mixed>  $w
+ * @return TestResponse<Response>
+ */
 function caAdd(array $w, string $who = 'admin', string $name = 'Ana Client', string $email = 'ana@client.example.test'): TestResponse
 {
-    return test()->actingAs($w[$who], 'web')->postJson(PortalFixtures::url($w['agency'], $w['brand'], 'people'), ['name' => $name, 'email' => $email]);
+    return PortalFixtures::current()->actingAs($w[$who], 'web')->postJson(PortalFixtures::url($w['agency'], $w['brand'], 'people'), ['name' => $name, 'email' => $email]);
 }
 
 // ───────────────────────────── flag ─────────────────────────────
@@ -119,7 +124,7 @@ it('tenancy: another brand of the same agency sees only its own people', functio
 
     // Same agency, this brand: only its own person.
     $res = $this->actingAs($w['admin'], 'web')->getJson($base)->assertOk();
-    expect(collect($res->json('data'))->pluck('id')->all())->toBe([$mine->ulid]);
+    expect(array_column($res->json('data'), 'id'))->toBe([$mine->ulid]);
 
     // A person of the sibling brand is a 404 under this brand, for every action.
     foreach (['postJson' => 'resend', 'deleteJson' => 'access'] as $m => $suffix) {
@@ -127,7 +132,7 @@ it('tenancy: another brand of the same agency sees only its own people', functio
     }
     $this->actingAs($w['admin'], 'web')->postJson("$base/people/{$theirs->ulid}/restore")->assertNotFound();
     $this->actingAs($w['admin'], 'web')->deleteJson("$base/people/{$theirs->ulid}")->assertNotFound();
-    expect($theirs->fresh()->status)->toBe('invited');
+    expect($theirs->refresh()->status)->toBe('invited');
 });
 
 // ───────────────────────────── add, list, address ─────────────────────────────
@@ -164,7 +169,7 @@ it('lists removed people last and a brand with nobody has no address', function 
     PortalFixtures::person($w['brand'], 'Gone', 'gone@client.example.test', 'removed');
     PortalFixtures::person($w['brand'], 'Here', 'here@client.example.test', 'active');
     $res = $this->actingAs($w['admin'], 'web')->getJson(PortalFixtures::url($w['agency'], $w['brand']))->assertOk();
-    expect(collect($res->json('data'))->pluck('attributes.status')->all())->toBe(['active', 'removed']);
+    expect(array_map(fn (array $row): string => $row['attributes']['status'], $res->json('data')))->toBe(['active', 'removed']);
 });
 
 it('refuses a second add of the same address on the brand (any spelling), allows it on another brand', function (): void {
@@ -218,8 +223,8 @@ it('remove access ends sessions and devices and voids codes at once, keeps the p
     expect(DB::table('portal_sessions')->count())->toBe(0)
         ->and(DB::table('client_devices')->whereNull('revoked_at')->count())->toBe(0)
         ->and(DB::table('client_login_codes')->whereNull('voided_at')->count())->toBe(0)
-        ->and($p->fresh()->status)->toBe('removed')
-        ->and($p->fresh()->removed_by_user_id)->toBe($w['manager']->id);
+        ->and($p->refresh()->status)->toBe('removed')
+        ->and($p->refresh()->removed_by_user_id)->toBe($w['manager']->id);
 
     $audit = AuditLog::query()->where('action', 'client_person.access_removed')->firstOrFail();
     expect($audit->after)->toBe(['client_person' => $p->ulid, 'brand' => $w['brand']->ulid, 'sessions_ended' => 2, 'codes_voided' => 1]);
@@ -240,7 +245,7 @@ it('restore gives access again as Invited and sends the invitation again; resend
     Event::assertNotDispatched(ClientPersonInvited::class);
 
     $this->actingAs($w['admin'], 'web')->postJson("$base/restore")->assertOk()->assertJsonPath('data.attributes.status', 'invited');
-    expect($p->fresh()->removed_at)->toBeNull()->and($p->fresh()->removed_by_user_id)->toBeNull();
+    expect($p->refresh()->removed_at)->toBeNull()->and($p->refresh()->removed_by_user_id)->toBeNull();
     Event::assertDispatched(ClientPersonInvited::class, fn ($e): bool => $e->clientPersonId === $p->id && $e->reinvite === true);
     expect(AuditLog::query()->where('action', 'client_person.reinvited')->firstOrFail()->after)->toBe(['client_person' => $p->ulid, 'was_status' => 'removed']);
 
@@ -285,7 +290,9 @@ it('writes audit payloads with ids and words only: no name and no email anywhere
     $this->actingAs($w['admin'], 'web')->deleteJson($base)->assertNoContent();
 
     $dump = json_encode(DB::table('audit_logs')->where('action', 'like', 'client_person.%')->get()->all());
-    expect($dump)->not->toContain('Zora')->not->toContain('zora.unique')->not->toContain('client.example.test')
+    expect($dump)->not->toContain('Zora')
+        ->and($dump)->not->toContain('zora.unique')
+        ->and($dump)->not->toContain('client.example.test')
         ->and(DB::table('audit_logs')->where('action', 'like', 'client_person.%')->count())->toBe(7);
 });
 

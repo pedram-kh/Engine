@@ -27,7 +27,7 @@ function tgWorld(): array
     Cache::flush();
     PortalFixtures::person($w['brand'], 'Ana Client', 'Ana@Client.example.test'); // stored as typed by staff
 
-    return [$w, new PortalClient(test()), PortalClient::keyOf($w['brand']) ?: app(BrandPortalAddress::class)->ensure($w['brand'])->public_key];
+    return [$w, new PortalClient(PortalFixtures::current()), PortalClient::keyOf($w['brand']) ?: app(BrandPortalAddress::class)->ensure($w['brand'])->public_key];
 }
 
 it('CSRF: a state-changing portal request without the token is 419 (the test environment normally skips the check, so it is switched on here)', function (): void {
@@ -65,14 +65,16 @@ it('canary: a hostile name and a code appear in no queue table, no failed job, a
     $canary = 'CANARY<script>alert(1)</script>Zq';
     $this->actingAs($w['admin'], 'web')->postJson(PortalFixtures::url($w['agency'], $w['brand'], 'people'), ['name' => $canary, 'email' => 'ana@client.example.test'])->assertCreated()
         ->assertJsonPath('data.attributes.name', $canary); // stored and returned as plain text; the screen renders text
-    $c = new PortalClient($this);
+    $c = new PortalClient(PortalFixtures::current());
     Auth::guard('web')->logout();
     $c->signIn(PortalClient::keyOf($w['brand']), 'ana@client.example.test')->assertOk();
     $code = (string) $c->lastCode();
 
     foreach (['jobs', 'failed_jobs', 'audit_logs'] as $table) {
         $dump = json_encode(DB::table($table)->get());
-        expect($dump)->not->toContain('CANARY')->not->toContain('ana@client.example.test')->not->toContain($code);
+        expect($dump)->not->toContain('CANARY');
+        expect($dump)->not->toContain('ana@client.example.test');
+        expect($dump)->not->toContain($code);
     }
 });
 
