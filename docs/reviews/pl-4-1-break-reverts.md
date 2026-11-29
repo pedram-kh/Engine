@@ -148,3 +148,15 @@ Four breaks were green on the first pass; each is a defence in depth that anothe
 | Seeder switches `portal_enabled` on             | 1 failed                                                                                                                                                                        |
 | Clean-up skips `client_people`                  | 1 failed                                                                                                                                                                        |
 | Environment guard of `Pl41WalkSeeder` removed   | stays green: `Pl32WalkSeeder`, which it runs first, has the same guard and the same wording; the guard is doubled, not untested (the clean-up guard is pinned by the same test) |
+
+## S11 — threat gates (`PortalThreatGatesTest`)
+
+| Break                                                              | Result                                                                                                                                    |
+| ------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| Unicode NFKC step removed from the address normaliser              | 1 failed                                                                                                                                  |
+| `+tag` stripped from the local part                                | 1 failed                                                                                                                                  |
+| Code mail sent to the normalised address instead of the stored one | 1 failed (the first version of the test used a lower-case stored address and stayed green; fixed to a mixed-case stored address)          |
+| Sanctum's CSRF check replaced by a pass-through                    | 1 failed                                                                                                                                  |
+| Canary test (name/code in jobs, failed_jobs, audit)                | NOT break-reverted: no single honest break exists without adding a leak by hand; it pins the S4/S6 behaviour already break-reverted there |
+
+Where each row of the plan's threat table is pinned (the earlier steps hold their own break-reverts): guessing codes, flooding, same answer for everyone, timing floor, limits = S6; invitation spam, roles, tenancy, cross-agency = S4; session theft, removal, devices, 30 days = S6; same email on two brands, email of a staff user = S6 and S11; the wall = S7; hostile text, no name in mail = S4, S8 and S11. Rows about invitation tokens and link previews do not exist any more (ruling 2: no token). "Rate limits seeing the wrong IP": not tested, still on the must-confirm list.
