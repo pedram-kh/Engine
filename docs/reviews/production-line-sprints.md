@@ -528,3 +528,20 @@ Rulings 1 to 11 as given for the PL-3.3 build; the plan is `pl-3-3-plan.md`, the
 | **Six migrations** (`2026_11_28_100000` to `100005`): script status, versions and version images, decisions, `script_id` on notes, `created_from_wave_id` on waves, the copy tables. | Every change to an existing table is a nullable column or a column with a constant default, with `SET LOCAL lock_timeout = '5s'`; the rest are new tables. Rehearsed on `pl33_test` (see the Stage 1 report).                                                                                                       |
 
 **Correction to the PL-3.3 listener item (Part 0 of Stage 2):** the listener no longer takes the wave lock in the creator's request (the lock has no timeout). It queues `ReconcileWaveTrackerJob` (default queue, ids only) after commit; the production worker must serve the default queue for the Creators step to follow an accept, decline or invite. Without a worker the tracker row catches up on the next agency write or `POST …/tracker/sync`.
+
+### PL-3.3 closed (2026-11-29)
+
+**Closed.** Pushed tip `9c74c7db2128e9727eeab90be8f94bb25b527256` on `pl`; CI run `46228489184`: Backend (Pint + Larastan + Pest) success, Frontend (lint + typecheck + unit) success, E2E admin SPA success, E2E main SPA success. Walked by Pedram on `pl33_walk` (25 steps) and the fixes re-checked. The walk, fixes and difference table are in `pl-3-3-review.md`; every gate's break-revert is in `pl-3-3-break-reverts.md`. Nothing from `pl` is merged or deployed; `main` is still `09169b5a`. Pushed is not deployed.
+
+**Rulings made across PL-3.3 (all in force):**
+
+- Statuses and who may move them: Draft, Internal review, Client review, Approved, Changes requested, with the moves each role may make as built (`pl-3-3-review.md`).
+- A version is frozen when it is sent; saving never makes a version.
+- The decision banner and the version badges; one amber for "Changes requested" everywhere (bar, rail, banner, badges).
+- The Scripts step is done when every script of the wave is approved, and nothing else.
+- No read writes: opening a page never creates or changes a row.
+- Copy from a previous wave is option A: all-or-nothing, with a tick for concepts, and never the creators.
+- The estimate warning shows above 10% over the chosen length.
+- Picture copy progress is shown as counts.
+
+**Merge list for PL-3.3 (in addition to the must-confirm table above):** the six migrations `2026_11_28_100000` to `100005`; the copy job `CopyWaveImages` on the default queue; the reconcile job `ReconcileWaveTrackerJob` on the default queue (3 tries, backoff 5 s and 30 s, 60 s timeout, ids only, a failure goes to Sentry with ids only); the assignment listener (a no-op with any flag off or on a normal campaign); storage growth from copies. Open items go to `tech-debt.md` rows 68 to 72, with notes on rows 43 and 57.
