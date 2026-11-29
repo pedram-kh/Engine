@@ -15,6 +15,7 @@ import { strategyApi, type WaveScope } from '../api/strategy.api'
 import { useBlockAutosave } from '../composables/useBlockAutosave'
 import { useRegisterBlock } from '../composables/useSaveRegistry'
 import { MENU_PROPS } from '../constants'
+import { estimateTooLong } from '../scriptReviewLogic'
 import {
   briefPayload,
   briefValue,
@@ -97,6 +98,10 @@ function useLive(): void {
 }
 
 const estimate = computed(() => props.script.estimate)
+const tooLong = computed(
+  () =>
+    estimate.value.words > 0 && estimateTooLong(estimate.value.seconds, block.draft.value.duration),
+)
 const fallbackLanguage = computed(() => estimateFallbackLanguage(props.script))
 const sourceLabel = computed(() => {
   const a = brief.value.angle
@@ -251,11 +256,22 @@ const theirsLines = computed(() => {
           </v-list-item>
         </v-list>
       </v-menu>
-      <span class="sbrief__estimate" data-test="script-estimate">{{
-        estimate.words > 0
-          ? t('app.strategy.scripts.brief.estimate', { n: estimate.seconds })
-          : t('app.strategy.scripts.brief.noEstimate')
-      }}</span>
+      <span
+        class="sbrief__estimate"
+        :class="{ 'sbrief__estimate--long': tooLong }"
+        :data-long="tooLong ? 'true' : undefined"
+        data-test="script-estimate"
+        >{{
+          estimate.words === 0
+            ? t('app.strategy.scripts.brief.noEstimate')
+            : tooLong
+              ? t('app.strategy.scripts.brief.estimateOver', {
+                  n: estimate.seconds,
+                  d: block.draft.value.duration,
+                })
+              : t('app.strategy.scripts.brief.estimate', { n: estimate.seconds })
+        }}</span
+      >
       <span
         v-if="estimate.words > 0 && fallbackLanguage !== null"
         class="sbrief__estimate-hint"
@@ -498,6 +514,9 @@ const theirsLines = computed(() => {
   font-size: 12px;
   line-height: normal;
   color: rgb(var(--v-theme-text-tertiary, var(--v-theme-on-surface-variant)));
+}
+.sbrief__estimate--long {
+  color: rgb(var(--v-theme-warning));
 }
 .sbrief__foot {
   display: flex;

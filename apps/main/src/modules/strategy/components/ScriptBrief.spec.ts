@@ -133,6 +133,21 @@ describe('ScriptBrief (PL-3.2a)', () => {
     expect(w.get('[data-test="script-estimate"]').text()).not.toContain('16')
   })
 
+  it('FIX 2: the estimate turns amber with plain text only when more than 10% over the chosen 30 s', async () => {
+    const w = await mountBrief()
+    for (const seconds of [16, 30, 33]) {
+      await w.setProps({ script: makeScript(1, { estimate: { words: 80, seconds } }) })
+      const el = w.get('[data-test="script-estimate"]')
+      expect(el.attributes('data-long')).toBeUndefined()
+      expect(el.text()).toContain(`about ${seconds} s`)
+      expect(el.text()).not.toContain('longer than')
+    }
+    await w.setProps({ script: makeScript(1, { estimate: { words: 190, seconds: 75 } }) })
+    const long = w.get('[data-test="script-estimate"]')
+    expect(long.attributes('data-long')).toBe('true')
+    expect(long.text()).toBe('Estimated length: about 75 s · longer than the 30 seconds chosen')
+  })
+
   it('the setting row sits under Duration, saves with the brief revision and sends only the setting', async () => {
     const w = await mountBrief()
     vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
