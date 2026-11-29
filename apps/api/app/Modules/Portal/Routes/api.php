@@ -5,6 +5,7 @@ declare(strict_types=1);
 use App\Modules\Portal\Http\Controllers\ClientAccessController;
 use App\Modules\Portal\Http\Controllers\ClientSharingController;
 use App\Modules\Portal\Http\Controllers\PortalAuthController;
+use App\Modules\Portal\Http\Controllers\PortalWaveController;
 use App\Modules\Portal\Http\Middleware\EnsurePortalAccess;
 use App\Modules\Portal\Http\Middleware\SetPortalTenancy;
 use Illuminate\Support\Facades\Route;
@@ -27,6 +28,16 @@ Route::prefix('portal')->group(function (): void {
     Route::middleware([EnsurePortalAccess::class, SetPortalTenancy::class])->group(function (): void {
         Route::get('me', [PortalAuthController::class, 'me'])->name('portal.me');
         Route::post('sign-out', [PortalAuthController::class, 'signOut'])->name('portal.sign-out');
+
+        // PL-4.2: what the agency shared. Every key is resolved through the person's own brand; a miss is one fixed 404.
+        Route::get('waves', [PortalWaveController::class, 'waves'])->name('portal.waves');
+        Route::get('waves/{wave}', [PortalWaveController::class, 'wave'])->name('portal.wave');
+        Route::get('waves/{wave}/usps', [PortalWaveController::class, 'usps'])->name('portal.usps');
+        Route::get('waves/{wave}/markets/{market}/personas', [PortalWaveController::class, 'personas'])->name('portal.personas');
+        Route::get('waves/{wave}/markets/{market}/matrix', [PortalWaveController::class, 'matrix'])->name('portal.matrix');
+        Route::get('waves/{wave}/markets/{market}/concepts', [PortalWaveController::class, 'concepts'])->name('portal.concepts');
+        Route::get('waves/{wave}/markets/{market}/creators', [PortalWaveController::class, 'creators'])->name('portal.creators');
+        Route::get('waves/{wave}/markets/{market}/creators/{creator}/scripts/{script}', [PortalWaveController::class, 'script'])->name('portal.script');
     });
 });
 

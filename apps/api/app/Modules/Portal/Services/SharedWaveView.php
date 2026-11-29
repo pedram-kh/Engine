@@ -1,0 +1,592 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Modules\Portal\Services;
+
+use App\Modules\Creators\Enums\VerificationLevel;
+use App\Modules\Creators\Models\Creator;
+use App\Modules\Creators\Models\CreatorPortfolioItem;
+use App\Modules\Portal\Enums\ShareSection;
+use App\Modules\Portal\Models\WaveClientConcept;
+use App\Modules\Portal\Models\WaveClientCreator;
+use App\Modules\Portal\Models\WaveClientShare;
+use App\Modules\Strategy\Models\WaveConcept;
+use App\Modules\Strategy\Models\WaveConceptDecision;
+use App\Modules\Strategy\Models\WaveConceptImage;
+use App\Modules\Strategy\Models\WaveCreator;
+use App\Modules\Strategy\Models\WaveCreatorDecision;
+use App\Modules\Strategy\Models\WaveMatrixCell;
+use App\Modules\Strategy\Models\WavePersona;
+use App\Modules\Strategy\Models\WavePersonaAngle;
+use App\Modules\Strategy\Models\WaveScript;
+use App\Modules\Strategy\Models\WaveScriptDecision;
+use App\Modules\Strategy\Models\WaveScriptVersion;
+use App\Modules\Strategy\Models\WaveScriptVersionImage;
+use App\Modules\Strategy\Models\WaveUsp;
+use App\Modules\Strategy\Services\ConceptLinkRules;
+use App\Modules\Waves\Models\Wave;
+use App\Modules\Waves\Models\WaveMarket;
+use Illuminate\Support\Collection;
+
+/**
+ * What a brand's people see (PL-4.2, S4): ONE builder for the portal routes and for "Preview as client" (ruling 14), so the two
+ * cannot drift. Every payload is an ALLOW-LIST: each key is named here, from model attributes. Nothing here calls an agency
+ * presenter or maps a model with `toArray()` (ruling 15; an architecture test pins it), because those mix in internal fields
+ * (notes, drafts, hypotheses, decision names and comments, agency users, creator contact data).
+ *
+ * Every method answers `null` for "not there" and "not shared" alike, and the controllers turn both into the SAME 404: a client
+ * cannot tell an unshared item from one that does not exist. Nothing is visible until the agency switched it on; a creator and a
+ * concept only when also ticked; a script only as its latest SENT frozen version, for the creator now in its slot.
+ *
+ * The wave is always found by agency AND brand ({@see self::findWave()}): the explicit second layer beside `SetPortalTenancy`.
+ */
+final class SharedWaveView
+{
+    /** Up to three example links of a creator (the frame draws three). */
+    private const EXAMPLE_LINKS = 3;
+
+    public function findWave(string $ulid, int $agencyId, int $brandId): ?Wave
+    {
+        return Wave::query()->where('ulid', $ulid)->where('agency_id', $agencyId)->where('brand_id', $brandId)->first();
+    }
+
+    /**
+     * E1: the brand's waves that have at least one shared section.
+     *
+     * @return array<string, mixed>
+     */
+    public function waves(int $agencyId, int $brandId): array
+    {
+        $waves = Wave::query()->where('agency_id', $agencyId)->where('brand_id', $brandId)
+            ->whereIn('id', WaveClientShare::query()->where('agency_id', $agencyId)->where('brand_id', $brandId)->select('wave_id'))
+            ->orderByDesc('id')->get();
+        $shares = WaveClientShare::query()->where('agency_id', $agencyId)->where('brand_id', $brandId)->whereIn('wave_id', $waves->pluck('id'))->get()->groupBy('wave_id');
+        $markets = WaveMarket::query()->whereIn('wave_id', $waves->pluck('id'))->orderBy('position')->orderBy('id')->get()->groupBy('wave_id');
+
+        $data = [];
+        foreach ($waves as $wave) {
+            $rows = $shares->get($wave->id, collect());
+            $marketIds = $rows->pluck('market_id')->filter()->unique()->all();
+            $data[] = [
+                'id' => $wave->ulid,
+                'name' => $wave->name,
+                'shared_at' => $rows->max('shared_at')?->toIso8601String(),
+                'markets' => $markets->get($wave->id, collect())->filter(static fn (WaveMarket $m): bool => in_array($m->id, $marketIds, true))
+                    ->map(static fn (WaveMarket $m): array => ['id' => $m->ulid, 'code' => $m->code, 'name' => $m->name])->values()->all(),
+            ];
+        }
+
+        return ['data' => $data];
+    }
+
+    /**
+     * E2: the wave header: the markets that have something shared and the section states of each.
+     *
+     * @return array<string, mixed>|null
+     */
+    public function header(Wave $wave): ?array
+    {
+        $shares = $this->shares($wave);
+        if ($shares->isEmpty()) {
+            return null;
+        }
+        $marketIds = $shares->pluck('market_id')->filter()->unique()->all();
+        $markets = WaveMarket::query()->where('wave_id', $wave->id)->whereIn('id', $marketIds)->orderBy('position')->orderBy('id')->get();
+
+        $out = [];
+        foreach ($markets as $market) {
+            $sections = [];
+            foreach (ShareSection::cases() as $section) {
+                if (! $section->perMarket()) {
+                    continue;
+                }
+                $shared = $this->isShared($shares, $section, $market->id);
+                $sections[] = ['section' => $section->value] + ($shared ? $this->counts($wave, $market, $section) : ['shared' => false, 'count' => null, 'approved' => null]);
+            }
+            $out[] = ['id' => $market->ulid, 'code' => $market->code, 'name' => $market->name, 'sections' => $sections];
+        }
+        $usps = $this->isShared($shares, ShareSection::Usps, null);
+
+        return ['data' => [
+            'id' => $wave->ulid,
+            'name' => $wave->name,
+            'usps' => $usps ? ['shared' => true, 'count' => WaveUsp::query()->where('wave_id', $wave->id)->count(), 'approved' => null] : ['shared' => false, 'count' => null, 'approved' => null],
+            'markets' => $out,
+        ]];
+    }
+
+    /**
+     * E3.
+     *
+     * @return array<string, mixed>|null
+     */
+    public function usps(Wave $wave): ?array
+    {
+        if (! $this->isShared($this->shares($wave), ShareSection::Usps, null)) {
+            return null;
+        }
+
+        return ['data' => [
+            'audience_title' => $wave->usp_audience_title,
+            'usps' => WaveUsp::query()->where('wave_id', $wave->id)->orderBy('position')->orderBy('id')->get()
+                ->map(static fn (WaveUsp $u): array => ['id' => $u->ulid, 'color_key' => $u->color_key->value, 'position' => $u->position, 'title' => $u->title, 'explainer' => $u->explainer])
+                ->values()->all(),
+        ]];
+    }
+
+    /**
+     * E4.
+     *
+     * @return array<string, mixed>|null
+     */
+    public function personas(Wave $wave, string $marketUlid): ?array
+    {
+        $market = $this->sharedMarket($wave, $marketUlid, ShareSection::Personas);
+        if ($market === null) {
+            return null;
+        }
+        $personas = WavePersona::query()->where('wave_id', $wave->id)->where('market_id', $market->id)->orderBy('slot')->orderBy('id')->with(['angles.usp'])->get();
+
+        return ['data' => $personas->map(static fn (WavePersona $p): array => [
+            'id' => $p->ulid,
+            'slot' => $p->slot,
+            'color_key' => $p->colorKey()->value,
+            'code' => $p->code,
+            'title' => $p->title,
+            'name' => $p->name,
+            'pronoun' => $p->pronoun->value,
+            'summary' => $p->summary,
+            'core_job' => $p->core_job,
+            'need' => $p->need,
+            'drivers' => array_values($p->drivers ?? []),
+            'goals' => array_values($p->goals ?? []),
+            'self_talk' => array_values($p->self_talk ?? []),
+            'barriers' => array_values($p->barriers ?? []),
+            'angles' => $p->angles->map(static fn (WavePersonaAngle $a): array => ['usp_title' => $a->usp->title, 'color_key' => $a->usp->color_key->value, 'explanation' => $a->explanation])->values()->all(),
+        ])->values()->all()];
+    }
+
+    /**
+     * E5. No rationale, no source, no manual-angle fields.
+     *
+     * @return array<string, mixed>|null
+     */
+    public function matrix(Wave $wave, string $marketUlid): ?array
+    {
+        $market = $this->sharedMarket($wave, $marketUlid, ShareSection::Matrix);
+        if ($market === null) {
+            return null;
+        }
+        $usps = WaveUsp::query()->where('wave_id', $wave->id)->orderBy('position')->orderBy('id')->get();
+        $personas = WavePersona::query()->where('wave_id', $wave->id)->where('market_id', $market->id)->orderBy('slot')->orderBy('id')->get();
+        $cells = WaveMatrixCell::query()->where('wave_id', $wave->id)->where('market_id', $market->id)->get();
+        $personaUlid = $personas->pluck('ulid', 'id');
+        $uspUlid = $usps->pluck('ulid', 'id');
+
+        return ['data' => [
+            'usps' => $usps->map(static fn (WaveUsp $u): array => ['id' => $u->ulid, 'title' => $u->title, 'color_key' => $u->color_key->value, 'position' => $u->position])->values()->all(),
+            'personas' => $personas->map(static fn (WavePersona $p): array => ['id' => $p->ulid, 'slot' => $p->slot, 'color_key' => $p->colorKey()->value, 'code' => $p->code, 'title' => $p->title, 'name' => $p->name, 'summary' => $p->summary])->values()->all(),
+            'cells' => $cells->filter(static fn (WaveMatrixCell $c): bool => $personaUlid->has($c->persona_id) && $uspUlid->has($c->usp_id))
+                ->map(static fn (WaveMatrixCell $c): array => ['persona' => $personaUlid[$c->persona_id], 'usp' => $uspUlid[$c->usp_id], 'level' => $c->level->value, 'message_line' => $c->message_line])
+                ->values()->all(),
+        ]];
+    }
+
+    /**
+     * E6: only the concepts the agency put forward, with the fields of the designed concept card (frame 13:5062) and no others.
+     *
+     * @return array<string, mixed>|null
+     */
+    public function concepts(Wave $wave, string $marketUlid): ?array
+    {
+        $market = $this->sharedMarket($wave, $marketUlid, ShareSection::Concepts);
+        if ($market === null) {
+            return null;
+        }
+        $ticked = WaveClientConcept::query()->where('wave_id', $wave->id)->where('market_id', $market->id)->pluck('concept_id');
+        $concepts = WaveConcept::query()->where('wave_id', $wave->id)->where('market_id', $market->id)->whereIn('id', $ticked)
+            ->orderBy('position')->orderBy('id')->with(['persona', 'chips.usp', 'images', 'links', 'decisions'])->get();
+
+        $rows = $concepts->map(static function (WaveConcept $c): array {
+            $latest = $c->decisions->last();
+
+            return [
+                'id' => $c->ulid,
+                'number' => $c->position,
+                'title' => $c->title,
+                'status' => $c->status->value,
+                'decided_at' => $latest instanceof WaveConceptDecision && $c->status->value !== 'awaiting' ? $latest->recorded_at->toIso8601String() : null,
+                'persona' => ['code' => $c->persona->code, 'title' => $c->persona->title, 'color_key' => $c->persona->colorKey()->value],
+                'funnel_stage' => $c->funnel_stage?->value,
+                'funnel_note' => $c->funnel_note,
+                'angle' => $c->angle,
+                'primary_message' => $c->primary_message,
+                'hook' => $c->hook,
+                'format_visual' => $c->format_visual,
+                'key_points' => array_values($c->key_points ?? []),
+                'cta' => $c->cta,
+                'usps' => $c->chips->map(static fn ($chip): array => ['title' => $chip->usp->title, 'color_key' => $chip->usp->color_key->value])->values()->all(),
+                'images' => $c->images->filter(static fn (WaveConceptImage $i): bool => $i->status === WaveConceptImage::READY)
+                    ->map(static fn (WaveConceptImage $i): array => ['id' => $i->ulid, 'filename' => $i->original_filename, 'has_thumbnail' => $i->thumb_key !== null])->values()->all(),
+                'links' => $c->links->filter(static fn ($l): bool => ConceptLinkRules::isSafeHref($l->url))
+                    ->map(static fn ($l): array => ['url' => $l->url, 'title' => $l->title, 'domain' => ConceptLinkRules::domain($l->url)])->values()->all(),
+            ];
+        });
+
+        return [
+            'data' => $rows->values()->all(),
+            'meta' => ['total' => $rows->count(), 'approved' => $rows->where('status', 'approved')->count()],
+        ];
+    }
+
+    /**
+     * E7: only the creators put forward (and not erased), each with the scripts that are visible when Scripts is shared.
+     *
+     * @return array<string, mixed>|null
+     */
+    public function creators(Wave $wave, string $marketUlid): ?array
+    {
+        $market = $this->sharedMarket($wave, $marketUlid, ShareSection::Creators);
+        if ($market === null) {
+            return null;
+        }
+        $scriptsShared = $this->isShared($this->shares($wave), ShareSection::Scripts, $market->id);
+        $rows = [];
+        foreach ($this->visibleCreators($wave, $market) as [$tick, $slot, $creator]) {
+            $rows[] = $this->creatorRow($wave, $tick, $slot, $creator, $scriptsShared);
+        }
+
+        return ['data' => $rows];
+    }
+
+    /**
+     * E8: one script, as its latest SENT frozen version for the creator now in its slot.
+     *
+     * @return array<string, mixed>|null
+     */
+    public function script(Wave $wave, string $marketUlid, string $creatorKey, string $scriptUlid): ?array
+    {
+        $market = $this->sharedMarket($wave, $marketUlid, ShareSection::Scripts);
+        if ($market === null || ! $this->isShared($this->shares($wave), ShareSection::Creators, $market->id)) {
+            return null;
+        }
+        $tick = WaveClientCreator::query()->where('wave_id', $wave->id)->where('market_id', $market->id)->where('ulid', $creatorKey)->first();
+        $slot = $tick === null ? null : WaveCreator::query()->where('wave_id', $wave->id)->whereKey($tick->wave_creator_id)->first();
+        $creator = $slot === null ? null : Creator::query()->find($slot->creator_id);
+        if ($tick === null || $slot === null || $creator === null || $creator->isErased() || $tick->creator_id !== $slot->creator_id) {
+            return null;
+        }
+        $script = WaveScript::query()->where('wave_id', $wave->id)->where('market_id', $market->id)->where('wave_creator_id', $slot->id)->whereNull('archived_at')->where('ulid', $scriptUlid)->first();
+        $version = $script === null ? null : $this->latestSent($script, $slot);
+        if ($script === null || $version === null) {
+            return null;
+        }
+
+        return ['data' => $this->scriptBody($script, $version, $creator)];
+    }
+
+    /**
+     * The image a client may fetch: resolved through the same chain as the payloads. Returns the stored row, or null.
+     *
+     * @return array{key: string, thumb: string|null, mime: string, name: string}|null
+     */
+    public function conceptImage(Wave $wave, string $marketUlid, string $conceptUlid, string $imageUlid): ?array
+    {
+        $market = $this->sharedMarket($wave, $marketUlid, ShareSection::Concepts);
+        if ($market === null) {
+            return null;
+        }
+        $concept = WaveConcept::query()->where('wave_id', $wave->id)->where('market_id', $market->id)->where('ulid', $conceptUlid)
+            ->whereIn('id', WaveClientConcept::query()->where('wave_id', $wave->id)->select('concept_id'))->first();
+        $image = $concept === null ? null : WaveConceptImage::query()->where('concept_id', $concept->id)->where('ulid', $imageUlid)->where('status', WaveConceptImage::READY)->first();
+
+        return $image === null ? null : ['key' => $image->storage_key, 'thumb' => $image->thumb_key, 'mime' => (string) $image->mime_type, 'name' => $image->original_filename];
+    }
+
+    /**
+     * @return array{key: string, thumb: string|null, mime: string, name: string}|null
+     */
+    public function scriptImage(Wave $wave, string $marketUlid, string $creatorKey, string $scriptUlid, string $imageUlid): ?array
+    {
+        $body = $this->script($wave, $marketUlid, $creatorKey, $scriptUlid);
+        if ($body === null) {
+            return null;
+        }
+        // The image must belong to the version the client is looking at (the latest sent for this creator), not to any version.
+        $script = WaveScript::query()->where('wave_id', $wave->id)->where('ulid', $scriptUlid)->firstOrFail();
+        $version = WaveScriptVersion::query()->where('script_id', $script->id)->where('number', $body['data']['version'])->first();
+        $image = $version === null ? null : WaveScriptVersionImage::query()->where('version_id', $version->id)->where('ulid', $imageUlid)->first();
+
+        return $image === null ? null : ['key' => $image->storage_key, 'thumb' => $image->thumb_key, 'mime' => (string) $image->mime_type, 'name' => $image->original_filename];
+    }
+
+    /** The creator's photo: only a creator put forward, shown, and not erased. Returns the storage path or null. */
+    public function creatorPhoto(Wave $wave, string $marketUlid, string $creatorKey): ?string
+    {
+        $market = $this->sharedMarket($wave, $marketUlid, ShareSection::Creators);
+        if ($market === null) {
+            return null;
+        }
+        foreach ($this->visibleCreators($wave, $market) as [$tick, , $creator]) {
+            if ($tick->ulid === $creatorKey) {
+                return $creator->avatar_path;
+            }
+        }
+
+        return null;
+    }
+
+    // ───────────────────────────── internals ─────────────────────────────
+
+    /** @return Collection<int, WaveClientShare> */
+    private function shares(Wave $wave): Collection
+    {
+        return WaveClientShare::query()->where('wave_id', $wave->id)->where('agency_id', $wave->agency_id)->where('brand_id', $wave->brand_id)->get();
+    }
+
+    /** @param Collection<int, WaveClientShare> $shares */
+    private function isShared(Collection $shares, ShareSection $section, ?int $marketId): bool
+    {
+        return $shares->contains(static fn (WaveClientShare $s): bool => $s->section === $section->value && $s->market_id === $marketId);
+    }
+
+    private function sharedMarket(Wave $wave, string $marketUlid, ShareSection $section): ?WaveMarket
+    {
+        $market = WaveMarket::query()->where('wave_id', $wave->id)->where('ulid', $marketUlid)->first();
+        if ($market === null || ! $this->isShared($this->shares($wave), $section, $market->id)) {
+            return null;
+        }
+
+        return $market;
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private function counts(Wave $wave, WaveMarket $market, ShareSection $section): array
+    {
+        $count = 0;
+        $approved = null;
+        switch ($section) {
+            case ShareSection::Personas:
+            case ShareSection::Matrix:
+                $count = WavePersona::query()->where('wave_id', $wave->id)->where('market_id', $market->id)->count();
+                break;
+            case ShareSection::Concepts:
+                $ids = WaveClientConcept::query()->where('wave_id', $wave->id)->where('market_id', $market->id)->pluck('concept_id');
+                $concepts = WaveConcept::query()->whereIn('id', $ids)->get();
+                $count = $concepts->count();
+                $approved = $concepts->filter(static fn (WaveConcept $c): bool => $c->status->value === 'approved')->count();
+                break;
+            case ShareSection::Creators:
+                $visible = $this->visibleCreators($wave, $market);
+                $count = count($visible);
+                $approved = 0;
+                foreach ($visible as [, $slot]) {
+                    $approved += $this->latestCreatorDecision($slot)?->status->value === 'approved' ? 1 : 0;
+                }
+                break;
+            case ShareSection::Scripts:
+                $count = 0;
+                $approved = 0;
+                foreach ($this->visibleCreators($wave, $market) as [, $slot]) {
+                    foreach ($this->visibleScripts($slot) as [, $version]) {
+                        $count++;
+                        $approved += $this->latestScriptDecision($version)?->status === 'approved' ? 1 : 0;
+                    }
+                }
+                break;
+            case ShareSection::Usps:
+                break;
+        }
+
+        return ['shared' => true, 'count' => $count, 'approved' => $approved];
+    }
+
+    /**
+     * The creators put forward, in slot order, not erased: [tick, slot, creator].
+     *
+     * @return list<array{0: WaveClientCreator, 1: WaveCreator, 2: Creator}>
+     */
+    private function visibleCreators(Wave $wave, WaveMarket $market): array
+    {
+        $ticks = WaveClientCreator::query()->where('wave_id', $wave->id)->where('market_id', $market->id)->get()->keyBy('wave_creator_id');
+        if ($ticks->isEmpty()) {
+            return [];
+        }
+        $slots = WaveCreator::query()->where('wave_id', $wave->id)->where('market_id', $market->id)->whereIn('id', $ticks->keys())->orderBy('slot')->orderBy('id')->with('persona')->get();
+        $creators = Creator::query()->whereIn('id', $slots->pluck('creator_id'))->get()->keyBy('id');
+
+        $out = [];
+        foreach ($slots as $slot) {
+            $tick = $ticks->get($slot->id);
+            $creator = $creators->get($slot->creator_id);
+            // A tick that names another creator than the slot now holds is never shown (the database also forbids it).
+            if ($tick === null || $creator === null || $creator->isErased() || $tick->creator_id !== $slot->creator_id) {
+                continue;
+            }
+            $out[] = [$tick, $slot, $creator];
+        }
+
+        return $out;
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private function creatorRow(Wave $wave, WaveClientCreator $tick, WaveCreator $slot, Creator $creator, bool $scriptsShared): array
+    {
+        $decision = $this->latestCreatorDecision($slot);
+        $scripts = [];
+        if ($scriptsShared) {
+            foreach ($this->visibleScripts($slot) as [$script, $version]) {
+                $d = $this->latestScriptDecision($version);
+                $scripts[] = [
+                    'id' => $script->ulid,
+                    'number' => $script->number,
+                    'version' => $version->number,
+                    'sent_at' => $version->sent_at->toIso8601String(),
+                    'decision' => $d === null ? null : ['status' => $d->status, 'decided_at' => $d->recorded_at->toIso8601String()],
+                ];
+            }
+        }
+
+        return [
+            'id' => $tick->ulid,
+            'slot_code' => $slot->slot_code,
+            'name' => $creator->display_name,
+            'verified' => in_array($creator->verification_level, [VerificationLevel::KycVerified, VerificationLevel::TierVerified], true),
+            'country_code' => $creator->country_code,
+            'region' => $creator->region,
+            'age' => $creator->age(),
+            'primary_language' => $creator->primary_language,
+            'categories' => array_values($creator->categories ?? []),
+            'persona' => $slot->persona === null ? null : ['code' => $slot->persona->code, 'title' => $slot->persona->title],
+            'example_links' => $this->exampleLinks($creator),
+            'has_photo' => $creator->avatar_path !== null,
+            'decision' => $decision === null ? null : ['status' => $decision->status->value, 'decided_at' => $decision->recorded_at->toIso8601String()],
+            'scripts' => $scripts,
+        ];
+    }
+
+    /** @return list<array{url: string, domain: string}> */
+    private function exampleLinks(Creator $creator): array
+    {
+        $out = [];
+        $items = CreatorPortfolioItem::query()->where('creator_id', $creator->id)->whereNotNull('external_url')->orderBy('position')->orderBy('id')->get();
+        foreach ($items as $item) {
+            $url = (string) $item->external_url;
+            if (ConceptLinkRules::isSafeHref($url) && count($out) < self::EXAMPLE_LINKS) {
+                $out[] = ['url' => $url, 'domain' => ConceptLinkRules::domain($url)];
+            }
+        }
+
+        return $out;
+    }
+
+    private function latestCreatorDecision(WaveCreator $slot): ?WaveCreatorDecision
+    {
+        return WaveCreatorDecision::query()->where('wave_creator_id', $slot->id)->orderByDesc('id')->first();
+    }
+
+    /**
+     * The live scripts of a slot that have a version sent for the creator the slot holds now: [script, latest such version].
+     *
+     * @return list<array{0: WaveScript, 1: WaveScriptVersion}>
+     */
+    private function visibleScripts(WaveCreator $slot): array
+    {
+        $out = [];
+        $scripts = WaveScript::query()->where('wave_creator_id', $slot->id)->whereNull('archived_at')->orderBy('number')->orderBy('id')->get();
+        foreach ($scripts as $script) {
+            $version = $this->latestSent($script, $slot);
+            if ($version !== null) {
+                $out[] = [$script, $version];
+            }
+        }
+
+        return $out;
+    }
+
+    private function latestSent(WaveScript $script, WaveCreator $slot): ?WaveScriptVersion
+    {
+        return WaveScriptVersion::query()->where('script_id', $script->id)->where('creator_id', $slot->creator_id)->orderByDesc('number')->first();
+    }
+
+    private function latestScriptDecision(WaveScriptVersion $version): ?WaveScriptDecision
+    {
+        return WaveScriptDecision::query()->where('version_id', $version->id)->orderByDesc('id')->first();
+    }
+
+    /**
+     * The frozen content of a version, field by field. Never the live script.
+     *
+     * @return array<string, mixed>
+     */
+    private function scriptBody(WaveScript $script, WaveScriptVersion $version, Creator $creator): array
+    {
+        $c = $version->content;
+        $brief = (array) ($c['brief'] ?? []);
+        $images = WaveScriptVersionImage::query()->where('version_id', $version->id)->orderBy('position')->orderBy('id')->get()->keyBy('ulid');
+        $imageOut = static function (array $ids) use ($images): array {
+            $out = [];
+            foreach ($ids as $id) {
+                $row = $images->get($id);
+                if ($row !== null) {
+                    $out[] = ['id' => $row->ulid, 'filename' => $row->original_filename, 'has_thumbnail' => $row->thumb_key !== null];
+                }
+            }
+
+            return $out;
+        };
+
+        $hooks = [];
+        foreach ((array) ($c['hooks'] ?? []) as $h) {
+            $hooks[] = [
+                'letter' => $h['letter'],
+                'shot_type' => $h['shot_type'] ?? null,
+                'visual_description' => $h['visual_description'] ?? null,
+                'audio' => (object) ($h['texts']['audio'] ?? []),
+                'overlay' => (object) ($h['texts']['overlay'] ?? []),
+                'images' => $imageOut((array) ($h['images'] ?? [])),
+            ];
+        }
+        $lines = [];
+        foreach ((array) ($c['lines'] ?? []) as $l) {
+            $lines[] = [
+                'number' => $l['number'],
+                'cta' => (bool) ($l['cta'] ?? false),
+                'shot_type' => $l['shot_type'] ?? null,
+                'visual_description' => $l['visual_description'] ?? null,
+                'texts' => (object) ($l['texts'] ?? []),
+                'broll' => array_values(array_map(static fn (array $b): array => ['code' => $b['code'], 'shot_type' => $b['shot_type'] ?? null, 'description' => $b['description'] ?? ''], (array) ($l['broll'] ?? []))),
+                'images' => $imageOut((array) ($l['images'] ?? [])),
+            ];
+        }
+        $d = $this->latestScriptDecision($version);
+        $persona = isset($brief['persona']) && is_array($brief['persona']) ? $brief['persona'] : null;
+        $angle = (array) ($brief['angle'] ?? []);
+
+        return [
+            'id' => $script->ulid,
+            'number' => (int) ($c['script']['number'] ?? $script->number),
+            'version' => $version->number,
+            'sent_at' => $version->sent_at->toIso8601String(),
+            'creator_name' => $creator->display_name,
+            'languages' => array_values((array) ($c['languages'] ?? ['en'])),
+            'brief' => [
+                'persona' => $persona === null ? null : ['code' => $persona['code'], 'title' => $persona['title'], 'color_key' => $persona['color_key']],
+                'usps' => array_values(array_map(static fn (array $u): array => ['title' => $u['title'], 'color_key' => $u['color_key'], 'level' => $u['level']], (array) ($brief['usps'] ?? []))),
+                // The angle only when the agency wrote it (on the script or as a persona angle). A line that came from the matrix
+                // rationale is internal (source `matrix`) and is not sent.
+                'angle' => in_array($angle['source'] ?? null, ['script', 'persona'], true) ? ($angle['value'] ?? null) : null,
+                'duration_seconds' => isset($brief['duration_seconds']) ? (int) $brief['duration_seconds'] : null,
+                'setting' => $brief['setting'] ?? null,
+            ],
+            'hooks' => $hooks,
+            'lines' => $lines,
+            'decision' => $d === null ? null : ['status' => $d->status, 'decided_at' => $d->recorded_at->toIso8601String()],
+        ];
+    }
+}

@@ -12,3 +12,12 @@ Each gate was broken on purpose, run red, then restored and run green. One line 
 - **B. Staff may share (`share` ability = any role)** → 3 red (role matrix, creator tick, concept tick). Restored.
 - **C. "Scripts needs Creators" check removed** → 1 red. Restored.
 - **D. Creators off no longer switches Scripts off** → 1 red. Restored.
+
+## S4 — portal builders (`WavePortalTest`, sqlite memory; each break reverted, file restored byte-for-byte)
+
+| Break                                                                     | Result                                                                                                                |
+| ------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| A. `findWave` without the brand filter (layer 2)                          | 2 tests fail: the same-404 matrix (the other brand's wave of the same agency is readable), and the other-brand person |
+| B. Both creator tick checks removed (the query filter and the loop guard) | 5 tests fail: exact fields, canary (hidden creator), ticked-only, same-404, switch-off                                |
+| B'. Only the query filter removed                                         | passes: the loop guard still holds, so the two checks are independent layers                                          |
+| C. Concept tick filter removed                                            | 2 tests fail: canary (unticked concept) and ticked-only                                                               |
