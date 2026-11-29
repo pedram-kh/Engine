@@ -35,9 +35,17 @@ const canWriteWaves = computed(
 
 // PL-4.1: the Client access panel, only while `features.portal` is on. A one-item `v-for` again (see above): with the flag off
 // nothing is added to the page, not even a comment node.
-const portalPanels = computed(() =>
-  authStore.user?.attributes.features?.portal === true ? ['portal'] : [],
-)
+// The API only sends `portal: true` when all four flags are on; the page asks for all four anyway, so a payload that ever said
+// otherwise cannot draw the card (pinned by the four-flag matrix in BrandDetailPage.portal.spec.ts).
+const portalPanels = computed(() => {
+  const features = authStore.user?.attributes.features
+  return features?.portal === true &&
+    features.waves === true &&
+    features.strategy === true &&
+    features.creators_scripts === true
+    ? ['portal']
+    : []
+})
 const canDeletePeople = computed(() => agencyStore.currentRole === 'agency_admin')
 
 const brand = ref<BrandResource | null>(null)

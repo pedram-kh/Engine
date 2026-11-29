@@ -158,4 +158,29 @@ describe('BrandDetailPage behind features.portal (PL-4.1 Part 1)', () => {
     expect(w.find('[data-test="client-access-add-btn"]').exists()).toBe(false)
     w.unmount()
   })
+
+  // The four-flag matrix (C2): all 16 states of waves / strategy / creators_scripts / portal. The card is on the page in exactly one.
+  const MATRIX: Array<[string, boolean, boolean, boolean, boolean]> = []
+  for (let n = 0; n < 16; n++) {
+    const [waves, strategy, creators, portal] = [!!(n & 8), !!(n & 4), !!(n & 2), !!(n & 1)]
+    MATRIX.push([
+      `waves ${waves ? 'on' : 'off'}, strategy ${strategy ? 'on' : 'off'}, creators_scripts ${creators ? 'on' : 'off'}, portal ${portal ? 'on' : 'off'}`,
+      waves,
+      strategy,
+      creators,
+      portal,
+    ])
+  }
+
+  it.each(MATRIX)(
+    'four-flag matrix: %s',
+    async (_name, waves, strategy, creatorsScripts, portal) => {
+      const w = await mountPage({ flag: waves, strategy, creatorsScripts, portal })
+      const expected = waves && strategy && creatorsScripts && portal
+      expect(w.find('[data-test="client-access-panel"]').exists()).toBe(expected)
+      expect(vi.mocked(clientAccessApi.list).mock.calls.length > 0).toBe(expected)
+      if (!expected) expect(w.html()).not.toContain('client-access')
+      w.unmount()
+    },
+  )
 })
