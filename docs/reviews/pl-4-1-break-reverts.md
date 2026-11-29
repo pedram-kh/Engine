@@ -106,3 +106,17 @@ Not testable here: the brand-row lock (sqlite has no row locks); the throw-away 
 | restored                                                    | 25 green                        |
 
 Four breaks were green on the first pass; each is a defence in depth that another line already covered, so a test now pins it alone. Removing only my own `regenerate()` stays green because `SessionGuard::login()` already migrates (and deletes) the old session; the test pins the behaviour, not the call.
+
+## S7 (the wall), `PortalWallTest.php` (sqlite)
+
+| Break                                                             | Result                                                                                                                                  |
+| ----------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| a new open route outside the portal                               | 2 red                                                                                                                                   |
+| the portal gate named on a non-portal route                       | 3 red                                                                                                                                   |
+| a new portal route without the person gate                        | 1 red                                                                                                                                   |
+| the person gate accepts any agency login                          | 3 red                                                                                                                                   |
+| the portal door reads the main cookie and table (no session swap) | 3 red                                                                                                                                   |
+| the portal guard uses the agency `users` provider                 | 3 red                                                                                                                                   |
+| `sanctum.guard` widened with the portal guard                     | 1 red                                                                                                                                   |
+| an agency route also accepts `web_portal` (`auth:web,web_portal`) | green: `tenancy.agency` refuses a person with 401 (second layer); the control test shows the session itself would get through the first |
+| restored                                                          | 8 green                                                                                                                                 |
