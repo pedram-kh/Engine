@@ -147,7 +147,8 @@ final class Pl42WalkSeeder extends Seeder
         // Half-written: a title and nothing else. It is put forward as it is.
         WaveConcept::factory()->create(['persona_id' => $persona->id, 'title' => 'Half-written idea']);
         // Never put forward.
-        WaveConcept::factory()->create(['persona_id' => $persona->id, 'title' => 'CANARY_UNTICKED_CONCEPT', 'hypothesis' => 'CANARY_HYPOTHESIS']);
+        $hidden = WaveConcept::factory()->create(['persona_id' => $persona->id, 'title' => 'CANARY_UNTICKED_CONCEPT', 'hypothesis' => 'CANARY_HYPOTHESIS']);
+        $this->image($agency, $brand, $wave, $hidden, 'hidden-board.png');
     }
 
     private static function luciaSlot(Wave $wave): WaveCreator

@@ -5,6 +5,7 @@ declare(strict_types=1);
 use App\Modules\Portal\Http\Controllers\ClientAccessController;
 use App\Modules\Portal\Http\Controllers\ClientSharingController;
 use App\Modules\Portal\Http\Controllers\PortalAuthController;
+use App\Modules\Portal\Http\Controllers\PortalImageController;
 use App\Modules\Portal\Http\Controllers\PortalWaveController;
 use App\Modules\Portal\Http\Middleware\EnsurePortalAccess;
 use App\Modules\Portal\Http\Middleware\SetPortalTenancy;
@@ -38,6 +39,14 @@ Route::prefix('portal')->group(function (): void {
         Route::get('waves/{wave}/markets/{market}/concepts', [PortalWaveController::class, 'concepts'])->name('portal.concepts');
         Route::get('waves/{wave}/markets/{market}/creators', [PortalWaveController::class, 'creators'])->name('portal.creators');
         Route::get('waves/{wave}/markets/{market}/creators/{creator}/scripts/{script}', [PortalWaveController::class, 'script'])->name('portal.script');
+
+        // Images: streamed on every request, the whole chain re-checked each time (ruling 13).
+        $img = 'waves/{wave}/markets/{market}';
+        Route::get($img.'/concepts/{concept}/images/{image}/file', [PortalImageController::class, 'conceptFile'])->name('portal.concept-image');
+        Route::get($img.'/concepts/{concept}/images/{image}/thumbnail', [PortalImageController::class, 'conceptThumbnail'])->name('portal.concept-image-thumbnail');
+        Route::get($img.'/creators/{creator}/scripts/{script}/images/{image}/file', [PortalImageController::class, 'scriptFile'])->name('portal.script-image');
+        Route::get($img.'/creators/{creator}/scripts/{script}/images/{image}/thumbnail', [PortalImageController::class, 'scriptThumbnail'])->name('portal.script-image-thumbnail');
+        Route::get($img.'/creators/{creator}/photo', [PortalImageController::class, 'photo'])->name('portal.creator-photo');
     });
 });
 
