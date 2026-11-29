@@ -120,3 +120,13 @@ Four breaks were green on the first pass; each is a defence in depth that anothe
 | `sanctum.guard` widened with the portal guard                     | 1 red                                                                                                                                   |
 | an agency route also accepts `web_portal` (`auth:web,web_portal`) | green: `tenancy.agency` refuses a person with 401 (second layer); the control test shows the session itself would get through the first |
 | restored                                                          | 8 green                                                                                                                                 |
+
+## S8 — emails (`PortalMailTest`)
+
+| Break                                                                                                                                                             | Result                  |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------- |
+| Code mail subject built from the code                                                                                                                             | 2 failed                |
+| Invitation link gets `?token=abc`                                                                                                                                 | 1 failed                |
+| Invitation sent to a removed person (first run stayed green: the test had no portal address row, so the listener stopped early; test fixed to create the address) | after the fix: 1 failed |
+| Flag check dropped in the invitation listener                                                                                                                     | 1 failed                |
+| Locale not validated against the 24                                                                                                                               | 1 failed                |

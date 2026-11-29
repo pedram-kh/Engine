@@ -25,6 +25,10 @@ final class PortalFixtures
 
     public static function armed(): void
     {
+        // Real listeners now send mail; keep the catcher in memory so no test dials a socket.
+        // The sync queue runs the queued invitation inside the test, and Pennant (array driver) flushes its flags after any
+        // processed job, which would switch the flags off mid-test. The queue is "null" here; PortalMailTest fakes Mail.
+        config(['mail.mailers.portal_catcher' => ['transport' => 'array'], 'queue.default' => 'null']);
         Feature::activate(WavesEnabled::NAME);
         Feature::activate(StrategyEnabled::NAME);
         Feature::activate(CreatorsScriptsEnabled::NAME);

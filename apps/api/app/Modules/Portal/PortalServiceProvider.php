@@ -4,8 +4,12 @@ declare(strict_types=1);
 
 namespace App\Modules\Portal;
 
+use App\Modules\Portal\Events\ClientCodeIssued;
+use App\Modules\Portal\Events\ClientPersonInvited;
 use App\Modules\Portal\Features\PortalEnabled;
 use App\Modules\Portal\Listeners\BlockPortalMailOutsideProduction;
+use App\Modules\Portal\Listeners\SendClientCode;
+use App\Modules\Portal\Listeners\SendClientInvitation;
 use App\Modules\Portal\Models\ClientPerson;
 use App\Modules\Portal\Policies\ClientAccessPolicy;
 use Illuminate\Contracts\Foundation\CachesRoutes;
@@ -26,6 +30,8 @@ final class PortalServiceProvider extends ServiceProvider
 
         // PL-4.1 ruling 10: registered first, always, in every environment (it is a no-op in production).
         Event::listen(MessageSending::class, BlockPortalMailOutsideProduction::class);
+        Event::listen(ClientPersonInvited::class, SendClientInvitation::class);
+        Event::listen(ClientCodeIssued::class, SendClientCode::class);
         $this->registerRoutes();
     }
 
