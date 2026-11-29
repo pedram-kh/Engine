@@ -20,7 +20,8 @@
   },
   "common": {
     "tooMany": "Zbyt wiele prób w tej chwili. Poczekaj chwilę i spróbuj ponownie.",
-    "generic": "Coś poszło nie tak. Spróbuj ponownie."
+    "generic": "Coś poszło nie tak. Spróbuj ponownie.",
+    "clientPortal": "Portal klienta"
   },
   "shell": {
     "brandPortal": "Portal {name}",

@@ -20,7 +20,8 @@
   },
   "common": {
     "tooMany": "Wisq tentattivi bħalissa. Stenna ftit u erġa' pprova.",
-    "generic": "Xi ħaġa marret ħażin. Erġa' pprova."
+    "generic": "Xi ħaġa marret ħażin. Erġa' pprova.",
+    "clientPortal": "Portal tal-klijenti"
   },
   "shell": {
     "brandPortal": "Portal ta' {name}",

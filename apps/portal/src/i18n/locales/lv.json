@@ -20,7 +20,8 @@
   },
   "common": {
     "tooMany": "Pašlaik pārāk daudz mēģinājumu. Uzgaidiet un mēģiniet vēlreiz.",
-    "generic": "Kaut kas nogāja greizi. Mēģiniet vēlreiz."
+    "generic": "Kaut kas nogāja greizi. Mēģiniet vēlreiz.",
+    "clientPortal": "Klientu portāls"
   },
   "shell": {
     "brandPortal": "{name} portāls",

@@ -20,7 +20,8 @@
   },
   "common": {
     "tooMany": "Šiuo metu per daug bandymų. Šiek tiek palaukite ir bandykite dar kartą.",
-    "generic": "Kažkas nepavyko. Bandykite dar kartą."
+    "generic": "Kažkas nepavyko. Bandykite dar kartą.",
+    "clientPortal": "Klientų portalas"
   },
   "shell": {
     "brandPortal": "{name} portalas",

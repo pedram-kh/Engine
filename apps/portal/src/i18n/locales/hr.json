@@ -20,7 +20,8 @@
   },
   "common": {
     "tooMany": "Trenutno previše pokušaja. Pričekajte malo i pokušajte ponovno.",
-    "generic": "Nešto je pošlo po zlu. Pokušajte ponovno."
+    "generic": "Nešto je pošlo po zlu. Pokušajte ponovno.",
+    "clientPortal": "Portal za klijente"
   },
   "shell": {
     "brandPortal": "Portal {name}",

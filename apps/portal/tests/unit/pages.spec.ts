@@ -166,7 +166,7 @@ describe('HomePage and UnavailablePage', () => {
   it('the shell: Catalyst and brand header, the person, Sign out, "Nothing has been shared yet.", and only Home', async () => {
     const { w } = await mountAt(HomePage, `/b/${KEY}/home`)
     expect(w.get('[data-test="portal-brand"]').text()).toBe('Acme portal')
-    expect(w.get('[data-test="portal-header"]').text()).toContain('Catalyst')
+    expect(w.get('[data-test="portal-logo"]').attributes('alt')).toBe('Catalyst')
     expect(w.get('[data-test="portal-person"]').text()).toBe('Ana Client')
     expect(w.get('[data-test="home-empty"]').text()).toContain('Nothing has been shared yet.')
     expect(w.findAll('nav a')).toHaveLength(1)
@@ -201,4 +201,23 @@ describe('HomePage and UnavailablePage', () => {
     expect(w.get('[data-test="unavailable-heading"]').text()).toBe('This page is not available')
     w.unmount()
   })
+})
+
+describe('the signed-out pages wear the platform look', () => {
+  it.each([
+    ['sign-in', SignInPage, `/b/${KEY}`],
+    ['code', CodePage, `/b/${KEY}/code`],
+    ['not available', UnavailablePage, '/b/nope'],
+  ])(
+    '%s: the Catalyst logo, a "Client portal" label, the language switch, and no brand',
+    async (_name, component, path) => {
+      session.pendingEmail = 'ana@client.example.test'
+      const { w } = await mountAt(component, path)
+      expect(w.find('[data-test="auth-shell-logo"]').exists()).toBe(true)
+      expect(w.get('[data-test="portal-label"]').text()).toBe('Client portal')
+      expect(w.find('[data-test="portal-language"]').exists()).toBe(true)
+      expect(w.text()).not.toContain('Acme')
+      w.unmount()
+    },
+  )
 })

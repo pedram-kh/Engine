@@ -20,7 +20,8 @@
   },
   "common": {
     "tooMany": "Gerade zu viele Versuche. Warte kurz und versuche es erneut.",
-    "generic": "Etwas ist schiefgelaufen. Versuche es erneut."
+    "generic": "Etwas ist schiefgelaufen. Versuche es erneut.",
+    "clientPortal": "Kundenportal"
   },
   "shell": {
     "brandPortal": "Portal von {name}",

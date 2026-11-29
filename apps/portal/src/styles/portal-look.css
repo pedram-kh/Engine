@@ -1,0 +1,178 @@
+/*
+ * PL-4.1 — the portal wears the platform's look. These are the agency app's control rules
+ * (the main app's agency stylesheet, `agency.css`: buttons, fields, banners, type), restated for the
+ * portal's one dark theme. The main app's file is content-pinned and scoped to its own theme classes,
+ * so it cannot be imported; `tests/unit/look.spec.ts` pins the values that make the two agree, and the
+ * Playwright look test measures them in a real browser.
+ */
+.v-theme--dark {
+  --radius-xl: 10px;
+  font-family: var(--brand-font-primary);
+}
+
+.v-theme--dark
+  :is(
+    .text-h5,
+    .text-h6,
+    .text-subtitle-1,
+    .text-subtitle-2,
+    .text-body-1,
+    .text-body-2,
+    .text-caption,
+    .text-overline,
+    .text-button
+  ) {
+  font-family: var(--brand-font-primary);
+}
+.v-theme--dark .text-h5 {
+  font-size: 28px !important;
+  font-weight: 500;
+  line-height: 36px;
+  letter-spacing: normal !important;
+}
+.v-theme--dark .text-h6 {
+  font-size: 18px !important;
+  font-weight: 600;
+  line-height: 24px;
+  letter-spacing: normal !important;
+}
+.v-theme--dark .text-subtitle-1 {
+  font-size: 15px !important;
+  font-weight: 600;
+  line-height: 20px;
+  letter-spacing: normal !important;
+}
+.v-theme--dark .text-body-2 {
+  font-size: 14px !important;
+  line-height: 20px;
+  letter-spacing: normal !important;
+}
+.v-theme--dark .text-caption {
+  font-size: 12px !important;
+  line-height: 16px;
+  letter-spacing: normal !important;
+}
+.v-theme--dark .text-overline {
+  font-size: 11px !important;
+  font-weight: 600;
+  line-height: 14px;
+  letter-spacing: 0.6px !important;
+}
+
+/* Buttons: 40 high, radius 8, no tracking, 500 (primary 600). */
+.v-theme--dark .v-btn.v-btn--size-default:not(.v-btn--icon) {
+  --v-btn-height: 40px;
+}
+.v-theme--dark .v-btn.v-btn--size-small:not(.v-btn--icon) {
+  --v-btn-height: 32px;
+  --v-btn-size: 13px;
+}
+.v-theme--dark .v-btn:not(.v-btn--icon) {
+  border-radius: var(--radius-lg) !important;
+}
+.v-theme--dark .v-btn {
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.v-theme--dark .v-btn.v-btn--variant-flat.bg-primary {
+  font-weight: 600;
+}
+.v-theme--dark .v-btn--disabled.v-btn--variant-flat.bg-primary {
+  background-color: rgb(var(--v-theme-surface-bright)) !important;
+  color: rgb(var(--v-theme-text-tertiary)) !important;
+}
+.v-theme--dark .v-btn--variant-text:not(.text-error) {
+  color: rgb(var(--v-theme-primary-text));
+}
+
+/* Fields: canvas fill, 1px strong border, radius 8, accent on focus, error border on error. */
+.v-theme--dark .v-field {
+  --v-field-border-radius: var(--radius-lg);
+  font-size: 14px;
+  letter-spacing: normal;
+  border-radius: var(--radius-lg);
+}
+.v-theme--dark .v-field--variant-outlined {
+  background-color: rgb(var(--v-theme-background));
+}
+.v-theme--dark
+  .v-field--variant-outlined:not(.v-field--focused):not(.v-field--error)
+  .v-field__outline {
+  --v-field-border-opacity: 1;
+  color: rgb(var(--v-theme-outline));
+}
+.v-theme--dark .v-field--variant-outlined.v-field--focused:not(.v-field--error) .v-field__outline {
+  color: rgb(var(--v-theme-primary));
+}
+.v-theme--dark .v-field--variant-outlined.v-field--error:not(.v-field--disabled) .v-field__outline {
+  color: rgb(var(--v-theme-error));
+}
+.v-theme--dark .v-field .v-field__input {
+  color: rgb(var(--v-theme-on-surface));
+}
+.v-theme--dark .v-field .v-label.v-field-label {
+  font-size: 14px;
+  letter-spacing: normal;
+  opacity: 1;
+  color: rgb(var(--v-theme-on-surface-variant));
+}
+.v-theme--dark .v-field .v-label.v-field-label--floating {
+  font-size: 12px;
+}
+.v-theme--dark .v-field--focused:not(.v-field--error) .v-label.v-field-label {
+  color: rgb(var(--v-theme-primary-text));
+}
+.v-theme--dark .v-field--error:not(.v-field--disabled) .v-label.v-field-label {
+  color: rgb(var(--v-theme-error-text));
+}
+.v-theme--dark .v-messages {
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: normal;
+  opacity: 1;
+  color: rgb(var(--v-theme-text-tertiary));
+}
+.v-theme--dark .v-messages__message {
+  line-height: 16px;
+}
+.v-theme--dark .v-field--error .v-messages {
+  color: rgb(var(--v-theme-error-text));
+}
+
+/* Banners: status tint at 16%, 1px status border, radius 10, status text colour. */
+.v-theme--dark .v-alert--variant-tonal {
+  border-radius: var(--radius-xl);
+}
+.v-theme--dark .v-alert--variant-tonal .v-alert__underlay {
+  background: transparent;
+}
+.v-theme--dark .v-alert--variant-tonal.text-info {
+  background-color: rgba(var(--v-theme-info), 0.16);
+  border: 1px solid rgb(var(--v-theme-info));
+  color: rgb(var(--v-theme-info-text)) !important;
+}
+.v-theme--dark .v-alert--variant-tonal.text-success {
+  background-color: rgba(var(--v-theme-success), 0.16);
+  border: 1px solid rgb(var(--v-theme-success));
+  color: rgb(var(--v-theme-success-text)) !important;
+}
+.v-theme--dark .v-alert--variant-tonal.text-error {
+  background-color: rgba(var(--v-theme-error), 0.16);
+  border: 1px solid rgb(var(--v-theme-error));
+  color: rgb(var(--v-theme-error-text)) !important;
+}
+
+/* Menus (the language list): raised surface, radius 10. */
+.v-theme--dark.v-overlay .v-list {
+  border-radius: var(--radius-xl);
+}
+
+/* A signed-out page title: the platform sign-in's title size and weight. */
+.v-theme--dark .portal-title {
+  margin: 0 0 4px;
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 32px;
+  letter-spacing: normal;
+  color: rgb(var(--v-theme-auth-card-text));
+}

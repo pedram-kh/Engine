@@ -20,7 +20,8 @@
   },
   "common": {
     "tooMany": "An iomarca iarrachtaí faoi láthair. Fan beagán agus bain triail eile as.",
-    "generic": "Chuaigh rud éigin cearr. Bain triail eile as."
+    "generic": "Chuaigh rud éigin cearr. Bain triail eile as.",
+    "clientPortal": "Tairseach chliaint"
   },
   "shell": {
     "brandPortal": "Tairseach {name}",

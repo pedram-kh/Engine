@@ -42,7 +42,7 @@ async function submit(): Promise<void> {
 
 <template>
   <PortalFrame>
-    <h1 class="text-h6 mb-1" data-test="signin-heading">{{ t('signIn.heading') }}</h1>
+    <h1 class="portal-title" data-test="signin-heading">{{ t('signIn.heading') }}</h1>
     <p class="text-body-2 text-medium-emphasis mb-4">{{ t('signIn.body') }}</p>
     <v-alert
       v-if="ended"
@@ -76,14 +76,7 @@ async function submit(): Promise<void> {
       >
         {{ error }}
       </v-alert>
-      <v-btn
-        type="submit"
-        color="primary"
-        block
-        size="large"
-        :loading="busy"
-        data-test="signin-send"
-      >
+      <v-btn type="submit" color="primary" block :loading="busy" data-test="signin-send">
         {{ t('signIn.send') }}
       </v-btn>
     </form>

@@ -20,7 +20,8 @@
   },
   "common": {
     "tooMany": "Praegu liiga palju katseid. Oota veidi ja proovi uuesti.",
-    "generic": "Midagi läks valesti. Proovi uuesti."
+    "generic": "Midagi läks valesti. Proovi uuesti.",
+    "clientPortal": "Kliendiportaal"
   },
   "shell": {
     "brandPortal": "{name} portaal",

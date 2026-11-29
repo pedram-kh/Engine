@@ -95,7 +95,7 @@ onBeforeUnmount(() => {
 
 <template>
   <PortalFrame>
-    <h1 class="text-h6 mb-1" data-test="code-heading">{{ t('code.heading') }}</h1>
+    <h1 class="portal-title" data-test="code-heading">{{ t('code.heading') }}</h1>
     <p class="text-body-2 text-medium-emphasis mb-4">{{ t('code.body') }}</p>
     <form novalidate @submit.prevent="verify">
       <v-text-field
@@ -136,7 +136,6 @@ onBeforeUnmount(() => {
         type="submit"
         color="primary"
         block
-        size="large"
         :loading="busy"
         :disabled="code.length !== 6"
         data-test="code-verify"

@@ -20,6 +20,7 @@ function onChange(next: string): void {
     :model-value="locale"
     :items="items"
     :label="t('language.label')"
+    variant="outlined"
     density="compact"
     hide-details
     class="portal-language"
@@ -30,9 +31,8 @@ function onChange(next: string): void {
 
 <style scoped>
 .portal-language {
-  /* Vuetify gives an input `flex: 1 1 auto`; in the frame's column that stretched the select to the whole page height. */
+  /* A small quiet control. Vuetify gives an input `flex: 1 1 auto`; in a column that once stretched it to the page height. */
   flex: none;
-  min-width: 150px;
-  max-width: 190px;
+  width: 120px;
 }
 </style>

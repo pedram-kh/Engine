@@ -20,7 +20,8 @@
   },
   "common": {
     "tooMany": "Troppi tentativi in questo momento. Attendi un po' e riprova.",
-    "generic": "Qualcosa è andato storto. Riprova."
+    "generic": "Qualcosa è andato storto. Riprova.",
+    "clientPortal": "Portale clienti"
   },
   "shell": {
     "brandPortal": "Portale di {name}",

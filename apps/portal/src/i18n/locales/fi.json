@@ -20,7 +20,8 @@
   },
   "common": {
     "tooMany": "Liikaa yrityksiä juuri nyt. Odota hetki ja yritä uudelleen.",
-    "generic": "Jokin meni pieleen. Yritä uudelleen."
+    "generic": "Jokin meni pieleen. Yritä uudelleen.",
+    "clientPortal": "Asiakasportaali"
   },
   "shell": {
     "brandPortal": "{name} -portaali",

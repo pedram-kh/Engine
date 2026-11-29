@@ -20,7 +20,8 @@
   },
   "common": {
     "tooMany": "Prea multe încercări chiar acum. Așteaptă puțin și încearcă din nou.",
-    "generic": "Ceva nu a mers bine. Încearcă din nou."
+    "generic": "Ceva nu a mers bine. Încearcă din nou.",
+    "clientPortal": "Portal pentru clienți"
   },
   "shell": {
     "brandPortal": "Portalul {name}",

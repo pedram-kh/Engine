@@ -20,7 +20,8 @@
   },
   "common": {
     "tooMany": "For mange forsøg lige nu. Vent lidt og prøv igen.",
-    "generic": "Noget gik galt. Prøv igen."
+    "generic": "Noget gik galt. Prøv igen.",
+    "clientPortal": "Kundeportal"
   },
   "shell": {
     "brandPortal": "{name}s portal",

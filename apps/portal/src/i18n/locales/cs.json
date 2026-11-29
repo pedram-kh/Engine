@@ -20,7 +20,8 @@
   },
   "common": {
     "tooMany": "Právě příliš mnoho pokusů. Chvíli počkejte a zkuste to znovu.",
-    "generic": "Něco se pokazilo. Zkuste to znovu."
+    "generic": "Něco se pokazilo. Zkuste to znovu.",
+    "clientPortal": "Klientský portál"
   },
   "shell": {
     "brandPortal": "Portál {name}",

@@ -20,7 +20,8 @@
   },
   "common": {
     "tooMany": "Most túl sok a próbálkozás. Várj egy kicsit, és próbáld újra.",
-    "generic": "Valami hiba történt. Próbáld újra."
+    "generic": "Valami hiba történt. Próbáld újra.",
+    "clientPortal": "Ügyfélportál"
   },
   "shell": {
     "brandPortal": "{name} portál",

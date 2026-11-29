@@ -20,7 +20,8 @@
   },
   "common": {
     "tooMany": "Op dit moment te veel pogingen. Wacht even en probeer het opnieuw.",
-    "generic": "Er ging iets mis. Probeer het opnieuw."
+    "generic": "Er ging iets mis. Probeer het opnieuw.",
+    "clientPortal": "Klantenportaal"
   },
   "shell": {
     "brandPortal": "Portaal van {name}",

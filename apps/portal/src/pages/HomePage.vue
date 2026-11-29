@@ -4,6 +4,7 @@ import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
 
 import { portalApi } from '@/api/portalApi'
+import catalystLogo from '@catalyst/ui/assets/brand/catalyst-logo.svg'
 import LanguageSwitch from '@/components/LanguageSwitch.vue'
 import { session } from '@/stores/session'
 
@@ -45,9 +46,12 @@ async function signOut(): Promise<void> {
   <div v-if="person" class="portal-shell">
     <header class="portal-header" data-test="portal-header">
       <div class="portal-header__brand">
-        <span class="portal-header__catalyst"
-          ><span class="portal-header__logo" aria-hidden="true">C</span>Catalyst</span
-        >
+        <img
+          :src="catalystLogo"
+          alt="Catalyst"
+          class="portal-header__logo"
+          data-test="portal-logo"
+        />
         <span class="portal-header__x" aria-hidden="true">×</span>
         <span class="portal-header__tile" aria-hidden="true">{{ brandInitials }}</span>
         <span class="portal-header__brandname" data-test="portal-brand">{{
@@ -86,70 +90,70 @@ async function signOut(): Promise<void> {
 </template>
 
 <style scoped>
+/* Frame 13:4096 / 13:5062 top bar: 72 high on the sidebar fill, 1px default border, 32px side padding, 16px gap. */
 .portal-header {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 12px 24px;
-  padding: 10px 24px;
-  border-bottom: 1px solid rgba(var(--v-border-color), var(--v-border-opacity));
-  background: rgb(var(--v-theme-surface));
+  gap: 16px;
+  min-height: 72px;
+  padding: 0 32px;
+  border-bottom: 1px solid rgb(var(--v-theme-border-color));
+  background: rgb(var(--v-theme-surface-variant));
 }
 .portal-header__brand {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 16px;
   min-width: 0;
 }
-.portal-header__catalyst {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-weight: 600;
-  font-size: 18px;
-}
 .portal-header__logo {
-  display: grid;
-  place-items: center;
-  width: 24px;
-  height: 24px;
-  border: 2px solid currentColor;
-  border-radius: 7px;
-  font-size: 13px;
+  display: block;
+  width: 100px;
+  height: auto;
 }
 .portal-header__x {
-  opacity: 0.5;
+  font-size: 14px;
+  line-height: 20px;
+  color: rgb(var(--v-theme-text-tertiary));
 }
 .portal-header__tile {
   display: grid;
   place-items: center;
+  flex: none;
   width: 32px;
   height: 32px;
   border-radius: 8px;
-  background: rgb(var(--v-theme-primary));
-  color: rgb(var(--v-theme-on-primary));
-  font-size: 12px;
-  font-weight: 700;
+  background: rgb(var(--v-theme-success));
+  color: rgb(var(--v-theme-text-inverse, 255 255 255));
+  font-size: 11px;
+  font-weight: 800;
 }
 .portal-header__brandname {
-  font-weight: 600;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 19px;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 .portal-header__nav {
-  flex: 1 1 auto;
   display: flex;
-  gap: 8px;
+  align-self: stretch;
 }
 .portal-header__tab {
-  padding: 8px 12px;
-  color: inherit;
-  text-decoration: none;
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
   border-bottom: 2px solid transparent;
+  color: rgb(var(--v-theme-on-surface-variant));
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
 }
 .portal-header__tab--active {
   border-bottom-color: rgb(var(--v-theme-primary));
+  color: rgb(var(--v-theme-on-surface));
+  font-weight: 400; /* the frame sets the active tab Regular and the others Medium */
 }
 .portal-header__user {
   display: flex;
@@ -160,31 +164,45 @@ async function signOut(): Promise<void> {
 .portal-header__avatar {
   display: grid;
   place-items: center;
-  width: 28px;
-  height: 28px;
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
-  background: rgb(var(--v-theme-secondary, var(--v-theme-primary)));
-  color: #fff;
-  font-size: 11px;
-  font-weight: 700;
+  background: rgb(var(--v-theme-info));
+  color: rgb(var(--v-theme-text-inverse, 255 255 255));
+  font-size: 13px;
+  font-weight: 600;
+}
+.portal-header__name {
+  font-size: 13px;
+  line-height: 19px;
 }
 .portal-main {
   max-width: 960px;
   margin: 0 auto;
-  padding: 32px 24px;
+  padding: 32px 48px;
 }
 .portal-empty {
   margin-top: 16px;
   padding: 32px 24px;
-  border: 1px dashed rgba(var(--v-border-color), 0.4);
-  border-radius: var(--radius-lg, 12px);
+  border: 1px dashed rgb(var(--v-theme-outline));
+  border-radius: var(--radius-xl, 10px);
 }
-@media (max-width: 600px) {
+@media (max-width: 760px) {
   .portal-header {
-    padding: 10px 16px;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    padding: 8px 16px;
+  }
+  .portal-header__nav {
+    order: 3;
+    width: 100%;
+    min-height: 40px;
   }
   .portal-header__name {
     display: none;
+  }
+  .portal-header__logo {
+    width: 84px;
   }
   .portal-main {
     padding: 24px 16px;

@@ -20,7 +20,8 @@
   },
   "common": {
     "tooMany": "Trop d'essais à l'instant. Patientez un peu et réessayez.",
-    "generic": "Une erreur s'est produite. Réessayez."
+    "generic": "Une erreur s'est produite. Réessayez.",
+    "clientPortal": "Portail client"
   },
   "shell": {
     "brandPortal": "Portail {name}",
