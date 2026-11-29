@@ -46,6 +46,13 @@ import { fileURLToPath } from 'node:url'
  * pins both suites' overrides.
  */
 const E2E_DB_DATABASE = process.env.DB_DATABASE ?? 'catalyst_e2e'
+// PL-4.1 0.3: a database named exactly `catalyst` is only ever the CI service's throwaway database (CI=true). On a developer machine it
+// is the real dev database, and this suite runs migrate:fresh, so refuse it.
+if (E2E_DB_DATABASE === 'catalyst' && process.env.CI !== 'true') {
+  throw new Error(
+    'Refusing to run migrate:fresh against a database named "catalyst" outside CI. Use a throwaway database such as catalyst_e2e.',
+  )
+}
 export default async function globalSetup(): Promise<void> {
   if (process.env.TEST_HELPERS_TOKEN === undefined || process.env.TEST_HELPERS_TOKEN === '') {
     throw new Error(

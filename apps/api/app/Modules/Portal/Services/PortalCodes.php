@@ -113,16 +113,27 @@ final class PortalCodes
 
                 return null;
             }
-            if ($live->attempts >= (int) config('portal.code.max_wrong_attempts', 5)) {
+            // Every guess is COUNTED FIRST, by the database, in one statement: `attempts = attempts + 1 ... WHERE attempts < max`.
+            // At most `max` guesses can ever win that statement for one code, however many arrive at once; a guess that does
+            // not is refused without being compared. (The old read-then-write let simultaneous guesses share one count.)
+            $max = (int) config('portal.code.max_wrong_attempts', 5);
+            $counted = ClientLoginCode::query()
+                ->whereKey($live->id)
+                ->whereNull('consumed_at')
+                ->whereNull('voided_at')
+                ->where('attempts', '<', $max)
+                ->increment('attempts');
+            if ($counted !== 1) {
+                ClientLoginCode::query()->whereKey($live->id)->where('attempts', '>=', $max)->whereNull('voided_at')->update(['voided_at' => now()]);
                 $this->fail($person, self::FAILURE_TOO_MANY);
 
                 return null;
             }
 
             if (! preg_match('/^[0-9]{6}$/', $code) || ! hash_equals($live->code_hmac, $this->hash($person->id, $code))) {
-                $attempts = $live->attempts + 1;
-                $dead = $attempts >= (int) config('portal.code.max_wrong_attempts', 5);
-                ClientLoginCode::query()->whereKey($live->id)->update(['attempts' => $attempts] + ($dead ? ['voided_at' => now()] : []));
+                // Dead at `max`: an idempotent statement, true whichever of the simultaneous guesses ran it.
+                $dead = ClientLoginCode::query()->whereKey($live->id)->where('attempts', '>=', $max)->whereNull('voided_at')->update(['voided_at' => now()]) === 1
+                    || ClientLoginCode::query()->whereKey($live->id)->where('attempts', '>=', $max)->exists();
                 $this->fail($person, $dead ? self::FAILURE_TOO_MANY : self::FAILURE_WRONG);
 
                 return null;

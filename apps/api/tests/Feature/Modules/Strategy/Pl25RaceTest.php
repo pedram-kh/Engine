@@ -98,7 +98,7 @@ it('B19 / A2: a concept decision and a hand-set of the same row, on two connecti
         }
         Config::set('database.connections.pgsql.database', $original);
         DB::purge('pgsql');
-        DB::connection('pgsql')->statement('DROP DATABASE IF EXISTS "'.$race.'" WITH (FORCE)');
+        dropRaceDatabase($race, $original);
     }
 });
 
@@ -166,6 +166,18 @@ it('B19 / A2: a hand-set waits for an uncommitted decision on the same wave, the
         }
         Config::set('database.connections.pgsql.database', $original);
         DB::purge('pgsql');
-        DB::connection('pgsql')->statement('DROP DATABASE IF EXISTS "'.$race.'" WITH (FORCE)');
+        dropRaceDatabase($race, $original);
     }
 });
+
+/*
+ * PL-4.1 0.3: the only DROP DATABASE in the repository. It can only ever drop this test's own per-process race database: the name must
+ * carry the pl25_race_ prefix and the _test suffix and must not be the database the suite is connected to.
+ */
+function dropRaceDatabase(string $race, string $original): void
+{
+    if ($race === $original || preg_match('/^pl25_race_[0-9]+_test$/', $race) !== 1) {
+        throw new RuntimeException('Refusing to drop "'.$race.'": it is not this test\'s own race database.');
+    }
+    DB::connection('pgsql')->statement('DROP DATABASE IF EXISTS "'.$race.'" WITH (FORCE)');
+}

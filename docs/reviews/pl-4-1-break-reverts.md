@@ -160,3 +160,12 @@ Four breaks were green on the first pass; each is a defence in depth that anothe
 | Canary test (name/code in jobs, failed_jobs, audit)                | NOT break-reverted: no single honest break exists without adding a leak by hand; it pins the S4/S6 behaviour already break-reverted there |
 
 Where each row of the plan's threat table is pinned (the earlier steps hold their own break-reverts): guessing codes, flooding, same answer for everyone, timing floor, limits = S6; invitation spam, roles, tenancy, cross-agency = S4; session theft, removal, devices, 30 days = S6; same email on two brands, email of a staff user = S6 and S11; the wall = S7; hostile text, no name in mail = S4, S8 and S11. Rows about invitation tokens and link previews do not exist any more (ruling 2: no token). "Rate limits seeing the wrong IP": not tested, still on the must-confirm list.
+
+## Stage 2, Part 0
+
+| Gate                                                                                          | Break                                                                     | Result                                                      |
+| --------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- | ----------------------------------------------------------- |
+| 0.1 `PortalGuessRaceTest` (Postgres `pl41_test`, 10 processes)                                | `PortalCodes.php` put back to the Stage 1 read-then-write                 | red (attempts not 5); restored: green                       |
+| 0.5 second S0b (`WaveSelectionsNoWaveTest`, sqlite): the writer touches every row             | `Steps.php` unfiltered selection updates the whole table                  | 1 failed; restored: 2 green                                 |
+| 0.5 S11 canary (`PortalThreatGatesTest`, sqlite): name in the audit payload of "person added" | `ClientPeopleService` adds `'name' => $person->name` to the audit `after` | 1 failed (CANARY found in `audit_logs`); restored: 4 green  |
+| 0.5 S0c spec (Playwright)                                                                     | cannot be break-reverted before it has run once                           | NOT run yet: runs with the Part 4 serial pass on `pl41_e2e` |
