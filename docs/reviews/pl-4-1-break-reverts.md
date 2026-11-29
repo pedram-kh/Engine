@@ -138,3 +138,13 @@ Four breaks were green on the first pass; each is a defence in depth that anothe
 | Portal class prefix removed from the exception-class check | 1 failed (`ClientAccessViolation` message with a name and code leaks)                                                                                                               |
 | Portal address replacement made a no-op (`$0`)             | 1 failed                                                                                                                                                                            |
 | `web_portal` added to `SentryUserContext::GUARDS`          | NOT run: it would stay green, because `authenticatedUser()` also requires a `User` model and a `ClientPerson` is not one; the test pins the outcome (no user, no tag), not the list |
+
+## S10 — walk seeder (`Pl41WalkSeederTest`)
+
+| Break                                           | Result                                                                                                                                                                          |
+| ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `catalyst` database guard changed               | 1 failed                                                                                                                                                                        |
+| Real-looking domain instead of the reserved one | 1 failed                                                                                                                                                                        |
+| Seeder switches `portal_enabled` on             | 1 failed                                                                                                                                                                        |
+| Clean-up skips `client_people`                  | 1 failed                                                                                                                                                                        |
+| Environment guard of `Pl41WalkSeeder` removed   | stays green: `Pl32WalkSeeder`, which it runs first, has the same guard and the same wording; the guard is doubled, not untested (the clean-up guard is pinned by the same test) |
