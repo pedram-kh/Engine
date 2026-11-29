@@ -4,7 +4,8 @@ declare(strict_types=1);
 
 use App\Modules\Identity\Http\Middleware\UseAdminSessionCookie;
 use App\Modules\Identity\Models\User;
-use App\Modules\Portal\Models\ClientPerson;
+use App\Modules\Waves\Models\Wave;
+use Database\Seeders\Pl42WalkSeeder;
 use Illuminate\Cookie\CookieValuePrefix;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Routing\Route as RouterRoute;
@@ -14,6 +15,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
 use Tests\Support\PortalClient;
 use Tests\Support\PortalFixtures;
+use Tests\Support\PortalWorld;
 use Tests\TestCase;
 
 uses(TestCase::class, RefreshDatabase::class);
@@ -199,6 +201,20 @@ it('pins the portal route table: every route under api/v1/portal is known, and e
         'POST api/v1/portal/code/verify' => false,
         'GET api/v1/portal/me' => true,
         'POST api/v1/portal/sign-out' => true,
+        // PL-4.2: what the agency shared. Every one needs a person.
+        'GET api/v1/portal/waves' => true,
+        'GET api/v1/portal/waves/{wave}' => true,
+        'GET api/v1/portal/waves/{wave}/usps' => true,
+        'GET api/v1/portal/waves/{wave}/markets/{market}/personas' => true,
+        'GET api/v1/portal/waves/{wave}/markets/{market}/matrix' => true,
+        'GET api/v1/portal/waves/{wave}/markets/{market}/concepts' => true,
+        'GET api/v1/portal/waves/{wave}/markets/{market}/creators' => true,
+        'GET api/v1/portal/waves/{wave}/markets/{market}/creators/{creator}/scripts/{script}' => true,
+        'GET api/v1/portal/waves/{wave}/markets/{market}/concepts/{concept}/images/{image}/file' => true,
+        'GET api/v1/portal/waves/{wave}/markets/{market}/concepts/{concept}/images/{image}/thumbnail' => true,
+        'GET api/v1/portal/waves/{wave}/markets/{market}/creators/{creator}/scripts/{script}/images/{image}/file' => true,
+        'GET api/v1/portal/waves/{wave}/markets/{market}/creators/{creator}/scripts/{script}/images/{image}/thumbnail' => true,
+        'GET api/v1/portal/waves/{wave}/markets/{market}/creators/{creator}/photo' => true,
     ];
     $actual = [];
     foreach (wallRoutes(true) as $r) {
@@ -345,13 +361,37 @@ it('B: agency, platform-admin and creator sessions get 401 on every portal route
     expect($failures)->toBe([], implode("\n", array_slice($failures, 0, 15)))->and($sent)->toBe(count(wallRoutes(true)) * count($ways));
 });
 
-it('B: a client session of one brand cannot reach another brand or another agency, because no portal route takes an id', function (): void {
+it('B: a client session of one brand cannot reach another brand or another agency: no route names an agency, brand or person, and every id resolves through the signed-in person\'s brand with ONE 404 for unshared, foreign and missing', function (): void {
+    // The only parameters a portal route may take are things the agency shared. Never a way to name an agency, a brand or a person.
+    $allowed = ['wave', 'market', 'creator', 'script', 'concept', 'image'];
     foreach (wallRoutes(true) as $r) {
-        expect($r['uri'])->not->toMatch('/\{(agency|brand|person|client|ulid|id)[^}]*\}/', $r['key']);
+        preg_match_all('/\{([^}?]+)\??\}/', $r['uri'], $names);
+        expect(array_diff($names[1], $allowed))->toBe([], $r['key']);
     }
-    // And the person it reads is the one in the session, whatever is in the request.
-    [$client] = wallClientSession();
-    $other = ClientPerson::query()->withoutGlobalScopes()->count();
-    $res = $client->get('me?brand=99&agency=99&person=99&client_person=99')->assertOk();
-    expect($res->json('data.attributes.email'))->toBe('wall@client.example.test')->and($other)->toBe(1);
+
+    // The person it reads is the one in the session, whatever is in the request.
+    $w = PortalWorld::build();
+    $res = $w['anna']->get('me?brand=99&agency=99&person=99&client_person=99')->assertOk();
+    expect($res->json('data.attributes.email'))->toBe(Pl42WalkSeeder::ANNA);
+    $ours = $w['anna']->get('waves')->json('data');
+    expect(array_column($ours, 'name'))->toBe(['Scripts Wave 1']);
+
+    // Every route that takes an id: another brand's wave, another agency's wave and a missing one all answer the same bytes.
+    $snacks = Wave::query()->withoutGlobalScopes()->where('name', 'Snacks Wave')->firstOrFail()->ulid;
+    $other = Wave::query()->withoutGlobalScopes()->where('name', 'Other Agency Wave')->firstOrFail()->ulid;
+    $answers = [];
+    foreach (wallRoutes(true) as $r) {
+        if (! str_contains($r['uri'], '{wave}')) {
+            continue;
+        }
+        foreach ([$snacks, $other, WALL_ULID, 'junk'] as $wave) {
+            $url = str_replace(['{wave}', '{market}', '{creator}', '{script}', '{concept}', '{image}'], [$wave, WALL_ULID, WALL_ULID, WALL_ULID, WALL_ULID, WALL_ULID], substr($r['uri'], strlen('api/v1/portal/')));
+            $resp = $w['anna']->get($url);
+            $answers[] = [$r['key'].' '.$wave, $resp->getStatusCode(), $resp->getContent()];
+        }
+    }
+    expect(count($answers))->toBeGreaterThan(40);
+    foreach ($answers as [$label, $status, $body]) {
+        expect([$status, $body])->toBe([404, '{"errors":[{"status":"404","code":"not_found","title":"Not found."}]}'], $label);
+    }
 });
