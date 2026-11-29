@@ -9,6 +9,7 @@
  *
  * No design frame exists for this panel; it is built from the Brand page's own card, panel and dialog styles.
  */
+import AgencyStatusPill from '@/modules/agency/components/AgencyStatusPill.vue'
 import { ApiError, formatDateTime } from '@catalyst/api-client'
 import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
@@ -248,21 +249,18 @@ defineExpose({ load })
             {{ p.attributes.email }}
           </div>
         </div>
-        <v-chip
+        <AgencyStatusPill
           class="client-access__pill"
-          size="small"
-          variant="tonal"
-          :color="
+          :tone="
             p.attributes.status === 'active'
               ? 'success'
               : p.attributes.status === 'invited'
                 ? 'info'
-                : undefined
+                : 'neutral'
           "
+          :label="t(`app.clientAccess.status.${p.attributes.status}`)"
           data-test="client-access-status"
-        >
-          {{ t(`app.clientAccess.status.${p.attributes.status}`) }}
-        </v-chip>
+        />
         <span
           class="text-caption text-medium-emphasis client-access__last"
           data-test="client-access-last"
