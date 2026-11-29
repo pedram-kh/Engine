@@ -215,7 +215,7 @@ onMounted(async () => {
       <dl class="agency-fields">
         <div class="agency-field" data-test="wave-field-campaign">
           <dt class="agency-field__label">{{ t('app.waves.detail.campaign') }}</dt>
-          <dd class="agency-field__value">
+          <dd class="agency-field__value wave-campaign">
             <router-link
               v-if="wave.relationships.campaign"
               :to="{
@@ -229,7 +229,7 @@ onMounted(async () => {
             <span v-else class="text-medium-emphasis">{{ t('app.waves.detail.noCampaign') }}</span>
             <div
               v-if="wave.attributes.link_locked === true"
-              class="text-caption text-medium-emphasis mt-1"
+              class="wave-campaign__locked text-caption text-medium-emphasis"
               data-test="wave-link-locked"
             >
               {{ t('app.waves.detail.linkLocked') }}
@@ -294,6 +294,18 @@ onMounted(async () => {
 </template>
 
 <style scoped>
+/* The link and the "Locked: ..." line stack (the value cell is a flex row, which ran them together). */
+.agency-field__value.wave-campaign {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-height: 0;
+  overflow-wrap: anywhere;
+}
+.wave-campaign__locked {
+  line-height: 16px;
+}
+
 /*
  * No design exists below 1280 px (plan 4.3), and the frozen agency theme has no narrow rule for these two blocks. On
  * a phone the title, its two pills and Edit cannot share one line, and three field columns leave the Progress column

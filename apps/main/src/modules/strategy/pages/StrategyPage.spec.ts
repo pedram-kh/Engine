@@ -20,6 +20,7 @@ vi.mock('../api/strategy.api', () => ({
     scripts: vi.fn(),
     script: vi.fn(),
     creators: vi.fn(),
+    copyProgress: vi.fn(),
   },
 }))
 
@@ -98,6 +99,23 @@ describe('StrategyPage (PL-2.1 W1-W3)', () => {
     const back = w.get('[data-test="strategy-back"]')
     expect(back.attributes('href')).toBe(`/brands/${BRAND_ULID}/waves/${WAVE_ULID}`)
     expect(back.attributes('aria-label')).toBe('Back to wave')
+    w.unmount()
+  })
+
+  it('PL-3.3 fix 3: a copied wave reads "Brand · its own name" and "Copied from <source>" appears once', async () => {
+    prime()
+    vi.mocked(wavesApi.show).mockResolvedValue({
+      data: makeWave({ created_from: { id: 'src', name: 'Autumn Source Wave' } }),
+    })
+    vi.mocked(strategyApi.copyProgress).mockResolvedValue({ data: null } as never)
+    const w = await mountStrategy(StrategyPage, {})
+    await flushPromises()
+    expect(w.get('[data-test="strategy-subtitle"]').text()).toBe('Acme Corp · Spring push')
+    const page = w.get('[data-test="strategy-page"]').text()
+    expect(page.split('Copied from Autumn Source Wave')).toHaveLength(2)
+    expect(w.get('[data-test="wave-copied-from"]').text()).toContain(
+      'Copied from Autumn Source Wave',
+    )
     w.unmount()
   })
 
