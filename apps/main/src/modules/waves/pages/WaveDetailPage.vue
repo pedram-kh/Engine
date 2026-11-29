@@ -37,6 +37,11 @@ const wavesOn = computed(() => authStore.user?.attributes.features?.waves === tr
 // of zero or one item, not a `v-if`: with the flag off a `v-if` leaves a comment node in the DOM, and the wave page
 // must be byte-identical to PL-1 (W-OFF).
 const strategyOn = computed(() => authStore.user?.attributes.features?.strategy === true)
+// PL-4.1 (row 75): the stacked campaign link layout belongs to the creators-and-scripts state; in the two partial states
+// (waves only; waves and strategy) the cell keeps the exact class strings of the PL-2 close.
+const creatorsOn = computed(
+  () => strategyOn.value && authStore.user?.attributes.features?.creators_scripts === true,
+)
 const strategyEntry = computed(() => (strategyOn.value ? ['strategy'] : []))
 // PL-3.3: "Copied from <wave>", zero-or-one list (not a `v-if`) so a wave that was not copied, or strategy off, adds no node.
 const copiedFromItems = computed(() =>
@@ -215,7 +220,7 @@ onMounted(async () => {
       <dl class="agency-fields">
         <div class="agency-field" data-test="wave-field-campaign">
           <dt class="agency-field__label">{{ t('app.waves.detail.campaign') }}</dt>
-          <dd class="agency-field__value wave-campaign">
+          <dd :class="['agency-field__value', { 'wave-campaign': creatorsOn }]">
             <router-link
               v-if="wave.relationships.campaign"
               :to="{
@@ -229,7 +234,11 @@ onMounted(async () => {
             <span v-else class="text-medium-emphasis">{{ t('app.waves.detail.noCampaign') }}</span>
             <div
               v-if="wave.attributes.link_locked === true"
-              class="wave-campaign__locked text-caption text-medium-emphasis"
+              :class="
+                creatorsOn
+                  ? 'wave-campaign__locked text-caption text-medium-emphasis'
+                  : 'text-caption text-medium-emphasis mt-1'
+              "
               data-test="wave-link-locked"
             >
               {{ t('app.waves.detail.linkLocked') }}

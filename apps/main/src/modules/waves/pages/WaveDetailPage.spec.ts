@@ -78,7 +78,7 @@ describe('WaveDetailPage (PL-1.1 W6)', () => {
 
   it('PL-1.2 W3: a locked link says why, an open one does not', async () => {
     vi.mocked(wavesApi.show).mockResolvedValue({ data: makeWave({ link_locked: true }, true) })
-    const locked = await mountWithApp(WaveDetailPage, {})
+    const locked = await mountWithApp(WaveDetailPage, {}, { strategy: true, creatorsScripts: true })
     await flushPromises()
     expect(locked.get('[data-test="wave-link-locked"]').text()).toContain('Selected or further')
     // PL-3.3 fix 4: the link and the "Locked: ..." line sit in one stacking cell, not run together on a row.

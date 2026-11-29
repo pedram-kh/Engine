@@ -8,8 +8,8 @@ use App\Modules\Erasure\Selection\Selections;
 use App\Modules\Erasure\Subject\SubjectSet;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Schema;
 use Tests\Support\ErasureGraph;
+use Tests\Support\TableFingerprints;
 use Tests\TestCase;
 
 uses(TestCase::class, RefreshDatabase::class);
@@ -17,15 +17,7 @@ uses(TestCase::class, RefreshDatabase::class);
 /** @return array<string, string> table => md5 of every row, in a stable order */
 function tableFingerprints(): array
 {
-    $out = [];
-    foreach (Schema::getTables() as $table) {
-        $name = $table['name'];
-        $rows = DB::table($name)->get()->map(fn ($r): string => json_encode($r, JSON_THROW_ON_ERROR))->sort()->values()->all();
-        $out[$name] = md5(json_encode($rows, JSON_THROW_ON_ERROR));
-    }
-    ksort($out);
-
-    return $out;
+    return TableFingerprints::all();
 }
 
 it('counts each selection exactly, for two symmetric creators (a leak doubles a count, a miss halves it)', function (): void {

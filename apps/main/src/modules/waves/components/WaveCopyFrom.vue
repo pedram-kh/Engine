@@ -105,13 +105,14 @@ const personaDetail = computed(() =>
 )
 
 onMounted(loadWaves)
+
+// Own radio buttons in the template, not v-radio-group: a Vuetify checkbox inside a selection group joins the group's
+// model, and the concepts tick inside the Copy card would have switched the choice back to Start fresh.
 </script>
 
 <template>
   <div class="copy" data-test="wave-copy">
     <div class="copy__label">{{ t('app.waves.copy.startFrom') }}</div>
-    <!-- Own radio buttons, not v-radio-group: a Vuetify checkbox inside a selection group joins the group's model, and the concepts tick
-         inside the Copy card would have switched the choice back to Start fresh. -->
     <div
       class="copy__group"
       role="radiogroup"

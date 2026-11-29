@@ -120,6 +120,8 @@ function handLine(step: WaveStepResource): string {
     : t('app.waves.tracker.handSet.plain', named)
 }
 
+// PL-3.3: a strategy row somebody set by hand, not beyond the real step, still says so (the system takes it back when
+// the step catches up). The line is drawn from a list of zero or one item (no template comment, no `v-if` comment node).
 function handMarker(step: WaveStepResource): boolean {
   const a = step.attributes
   return a.strategy !== undefined && !a.strategy.hand_set_beyond && a.status_source === 'manual'
@@ -319,7 +321,6 @@ function canRemove(step: WaveStepResource): boolean {
               {{ handLine(step) }}
             </span>
           </div>
-          <!-- PL-3.3: a strategy row somebody set by hand, not beyond the real step, still says so (the system takes it back when the step catches up). -->
           <div
             v-for="once in handMarker(step) ? 1 : 0"
             :key="once"
