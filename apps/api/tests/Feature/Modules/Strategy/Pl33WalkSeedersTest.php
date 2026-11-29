@@ -52,7 +52,7 @@ it('S1: every script status is there, v1 approved and edited since, v1 changes r
     expect([DB::table('wave_script_versions')->count(), DB::table('waves')->count(), DB::table('wave_script_decisions')->count()])->toBe($before);
 });
 
-it('S2: the Nordics are one script short of done; approving it completes the market but not the wave', function (): void {
+it('S2: the Nordics are one script short of done; sending the sent-back script again and approving it completes the market but not the wave', function (): void {
     $this->seed(Pl33WalkSeeder::class);
     Feature::activate(WavesEnabled::NAME);
     Feature::activate(StrategyEnabled::NAME);
@@ -63,11 +63,11 @@ it('S2: the Nordics are one script short of done; approving it completes the mar
     $m = WaveScriptStepState::readMarkets($wave)[$nor];
     expect($m['state'])->not->toBe('done')->and($m['live'] - $m['approved'])->toBe(1);
 
-    $draft = DB::table('wave_scripts')->where('wave_id', $wave->id)->where('market_id', $nor)->where('status', 'draft')->value('ulid');
+    $draft = DB::table('wave_scripts')->where('wave_id', $wave->id)->where('market_id', $nor)->where('status', 'changes_requested')->value('ulid');
     $admin = User::query()->where('email', Pl32WalkSeeder::ADMIN_EMAIL)->firstOrFail();
     $brand = $wave->brand;
     app(ScriptVersionService::class)->send($brand, $wave, $admin, $draft);
-    app(ScriptDecisionService::class)->record($brand, $wave, $admin, $draft, 1, ['status' => 'approved', 'client_name' => 'Anna K.', 'expected_latest_number' => 1]);
+    app(ScriptDecisionService::class)->record($brand, $wave, $admin, $draft, 2, ['status' => 'approved', 'client_name' => 'Anna K.', 'expected_latest_number' => 2]);
 
     $after = WaveScriptStepState::readMarkets($wave)[$nor];
     expect($after['state'])->toBe('done')
@@ -109,4 +109,20 @@ it('S5: the seeder refuses to run outside local and testing', function (): void 
     app()->detectEnvironment(fn () => 'production');
     expect(fn () => (new Pl33WalkSeeder)->run())->toThrow(RuntimeException::class);
     expect(fn () => (new Pl33WalkCleanupSeeder)->run())->toThrow(RuntimeException::class);
+});
+
+it('S6 (fix prompt): the source SK market writes in Slovak, one script is sent back with a long comment, and one draft is too long for 30 s', function (): void {
+    $this->seed(Pl33WalkSeeder::class);
+    $src = pl33Wave(Pl33WalkSeeder::SOURCE_WAVE);
+    $sk = (int) DB::table('wave_markets')->where('wave_id', $src->id)->where('code', 'SK')->value('id');
+    expect(DB::table('wave_market_script_languages')->where('market_id', $sk)->pluck('language')->all())->toBe(['sk']);
+
+    $long = DB::table('wave_script_decisions')->where('status', 'changes_requested')->whereRaw('length(comment) > 500')->count();
+    expect($long)->toBe(1);
+
+    $wave = pl33Wave();
+    $tooLong = DB::table('wave_script_lines as l')->join('wave_scripts as s', 's.id', '=', 'l.script_id')->join('wave_script_line_texts as t', 't.line_id', '=', 'l.id')
+        ->where('s.wave_id', $wave->id)->where('s.status', 'draft')->where('t.language', 'en')->get(['t.body'])
+        ->contains(fn ($row) => str_word_count((string) $row->body) > 82);
+    expect($tooLong)->toBeTrue();
 });

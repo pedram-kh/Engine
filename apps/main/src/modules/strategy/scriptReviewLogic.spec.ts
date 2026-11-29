@@ -45,7 +45,7 @@ describe('the bar', () => {
 
   it('every status has a tone', () => {
     expect(statusTone('approved')).toBe('success')
-    expect(statusTone('changes_requested')).toBe('error')
+    expect(statusTone('changes_requested')).toBe('warning')
     expect(statusTone('client_review')).toBe('warning')
   })
 })

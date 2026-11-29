@@ -346,6 +346,91 @@ it('L10 (PL-3.3, Part 0): the accept request only QUEUES the reconcile (ids only
 it('L10b: the queued job is a no-op when the sprint flag was turned off before it ran', function (): void {
     [$w, $a, $slot] = pl31InvitedSlot();
     Feature::deactivate(CreatorsScriptsEnabled::NAME);
+    DB::flushQueryLog();
+    DB::enableQueryLog();
     (new ReconcileWaveTrackerJob($w['wave']->id, $slot->creator_id, true, $a->id))->handle();
-    expect(pl33Row($w, 'ugc.creators'))->toBe(['not_started', 'system']);
+    $ran = count(DB::getQueryLog());
+    DB::disableQueryLog();
+    // Not just "the row did not change": the job reads and writes nothing at all once the flag is off.
+    expect($ran)->toBe(0)->and(pl33Row($w, 'ugc.creators'))->toBe(['not_started', 'system']);
+});
+
+it('L15 (close-out): the queued job needs no agency tenancy context (a worker has none) and still does the work', function (): void {
+    [$w, $a, $slot] = pl31InvitedSlot();
+    app(TenancyContext::class)->forget();
+
+    (new ReconcileWaveTrackerJob($w['wave']->id, $slot->creator_id, true, $a->id))->handle();
+
+    expect(pl33Row($w, 'ugc.creators')[0])->not->toBe('not_started');
+});
+
+it('L11 (close-out): with ANY of the three flags off, nothing is dispatched, even for a campaign a wave uses', function (): void {
+    [$w, $a] = pl31InvitedSlot();
+    Queue::fake();
+    foreach ([[CreatorsScriptsEnabled::NAME], ['strategy_enabled'], ['waves_enabled']] as $off) {
+        Feature::activate('strategy_enabled');
+        Feature::activate('waves_enabled');
+        Feature::activate(CreatorsScriptsEnabled::NAME);
+        foreach ($off as $f) {
+            Feature::deactivate($f);
+        }
+        (new ReconcileWaveTrackerOnAssignmentChange)->handle(new AssignmentTransitioned($a->refresh(), AssignmentStatus::Invited, AssignmentStatus::Accepted, AuditAction::AssignmentAccepted));
+    }
+    Queue::assertNothingPushed();
+});
+
+it('L12 (close-out): the job is dispatched only AFTER the campaign transaction commits, with ids only', function (): void {
+    [$w, $a, $slot] = pl31InvitedSlot();
+    Queue::fake();
+
+    DB::beginTransaction();
+    try {
+        app(CampaignAssignmentStateMachine::class)->accept($a->refresh());
+        Queue::assertNothingPushed();
+    } finally {
+        DB::commit();
+    }
+
+    Queue::assertPushed(ReconcileWaveTrackerJob::class, 1);
+    Queue::assertPushed(ReconcileWaveTrackerJob::class, function (ReconcileWaveTrackerJob $job): bool {
+        // Four integers and a boolean: no model, no name, no text.
+        $properties = array_filter(get_object_vars($job), static fn ($v, $k) => in_array($k, ['waveId', 'creatorId', 'isAccept', 'assignmentId'], true), ARRAY_FILTER_USE_BOTH);
+
+        return count($properties) === 4 && collect($properties)->every(static fn ($v) => is_int($v) || is_bool($v));
+    });
+});
+
+it('L13 (close-out): a normal campaign (no wave uses it) dispatches no job and the listener stops after its one read', function (): void {
+    $w = F::world(linked: false);
+    $c = F::invitee($w['campaign']);
+    $a = CampaignAssignment::query()->withoutGlobalScopes()->where('creator_id', $c->id)->firstOrFail();
+    Queue::fake();
+    $reads = 0;
+    DB::listen(static function ($q) use (&$reads): void {
+        if (str_starts_with($q->sql, 'select "id" from "waves" where "campaign_id"')) {
+            $reads++;
+        }
+    });
+
+    app(CampaignAssignmentStateMachine::class)->accept($a);
+
+    Queue::assertNothingPushed();
+    expect($reads)->toBe(1);
+});
+
+it('L14 (close-out): the job is bounded (3 tries, backoff 5 s then 30 s, 60 s timeout, default queue) and a final failure reports ids only', function (): void {
+    $job = new ReconcileWaveTrackerJob(7, 8, true, 9);
+    expect($job->tries)->toBe(3)->and($job->backoff)->toBe([5, 30])->and($job->timeout)->toBe(60)->and($job->queue)->toBeNull();
+
+    $sentry = SentryRecording::install();
+    try {
+        $job->failed(new RuntimeException('could not lock for Anna Horvathova <b>x</b>'));
+        $sentry->flush();
+        $body = implode("\n", $sentry->bodies);
+        expect($sentry->bodies)->not->toBeEmpty()
+            ->and($body)->toContain('assignment_id=9')->and($body)->toContain('creator_id=8')->and($body)->toContain('wave_id=7')
+            ->and($body)->not->toContain('Anna')->and($body)->not->toContain('could not lock');
+    } finally {
+        SentryRecording::reset();
+    }
 });

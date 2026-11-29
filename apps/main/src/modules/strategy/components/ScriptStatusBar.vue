@@ -152,10 +152,6 @@ const hint = computed(() => {
   background: rgba(var(--v-theme-warning), 0.15);
   color: rgb(var(--v-theme-warning));
 }
-.sbar__pill--on.sbar__pill--error {
-  background: rgba(var(--v-theme-error), 0.15);
-  color: rgb(var(--v-theme-error));
-}
 .sbar__pill--on.sbar__pill--success {
   background: rgba(var(--v-theme-success), 0.15);
   color: rgb(var(--v-theme-success));

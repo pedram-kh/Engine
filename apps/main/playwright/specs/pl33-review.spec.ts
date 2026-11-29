@@ -358,7 +358,7 @@ test.describe('PL-3.3 review: scripts, notes, stepper, tracker, board, copy', ()
     const scrolls = await comment.evaluate((el) => el.scrollHeight > el.clientHeight)
     expect(scrolls).toBe(true)
     await expect(page.locator(`[data-test="rail-status-${s.scriptId}"]`)).toHaveClass(
-      /srail__status--error/,
+      /srail__status--warning/,
     )
 
     // Versions list: coloured badge and the comment under it.

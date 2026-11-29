@@ -101,6 +101,10 @@ final class Pl33WalkSeeder extends Seeder
         $decide->record($brand, $wave, $admin, $m1->ulid, 1, ['status' => 'changes_requested', 'client_name' => 'Anna K.', 'comment' => Pl32WalkSeeder::HOSTILE, 'expected_latest_number' => 1]);
         $send->send($brand, $wave, $admin, $m1->ulid);
         $m2 = $this->script($wave, 'Martin Kováč', 1);
+        // Martin 3 (draft) is written too long for its 30 seconds: about 100 spoken words, so the Brief shows the amber estimate.
+        $m3 = $this->script($wave, 'Martin Kováč', 2);
+        $long = WaveScriptLine::query()->withoutGlobalScopes()->where('script_id', $m3->id)->orderBy('position')->firstOrFail();
+        app(ScriptLineService::class)->update($brand, $wave, $admin, $m3->ulid, $long->ulid, ['texts' => ['en' => rtrim(str_repeat('Fresh lunch, fast to your desk, no queue, no fuss. ', 10))]], $long->revision);
         $status->move($brand, $wave, $admin, $m2->ulid, ScriptStatus::InternalReview, ScriptStatus::Draft);
 
         // Notes of a script, written straight to the table: the notes service needs the sprint flag, and the seeder never touches a flag.

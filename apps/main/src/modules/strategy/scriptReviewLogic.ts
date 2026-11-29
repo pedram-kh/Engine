@@ -34,9 +34,7 @@ export function barIndex(status: ScriptStatus): number {
 }
 
 /** The colour token of a status (the dot in the rail, the pill in the bar). */
-export function statusTone(
-  status: ScriptStatus,
-): 'neutral' | 'info' | 'warning' | 'error' | 'success' {
+export function statusTone(status: ScriptStatus): 'neutral' | 'info' | 'warning' | 'success' {
   switch (status) {
     case 'draft':
       return 'neutral'
@@ -45,7 +43,8 @@ export function statusTone(
     case 'client_review':
       return 'warning'
     case 'changes_requested':
-      return 'error'
+      // One colour for "Changes requested" everywhere (bar, rail, banner, badges): the amber of the banner.
+      return 'warning'
     case 'approved':
       return 'success'
   }

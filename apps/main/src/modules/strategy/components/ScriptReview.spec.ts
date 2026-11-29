@@ -114,7 +114,7 @@ describe('the bar and the rail', () => {
       ['draft', 'Draft', 'neutral'],
       ['internal_review', 'Internal review', 'info'],
       ['client_review', 'Client review', 'warning'],
-      ['changes_requested', 'Changes requested', 'error'],
+      ['changes_requested', 'Changes requested', 'warning'],
       ['approved', 'Approved', 'success'],
     ] as const
     for (const [status, label, tone] of cases) {

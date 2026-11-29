@@ -27,3 +27,7 @@ The tables were empty here. On production none of the touched tables has PL data
 
 - The plan's M6 (`wave_creators.copied_from_wave_creator_id`) is **dropped** (ruling 2: creators are never copied). The plan's M7 (copy tables) is M6 here.
 - `wave_script_decisions` has a CHECK that a note exists only with an approval, and a comment only with changes requested; "comment required" is a service rule (erasure scrubs the column to NULL).
+
+## Close-out re-check (2026-11-29)
+
+No migration changed after the pushed tip `ec29915f`: `git diff ec29915f..HEAD -- apps/api/database/migrations` is empty. The six files are `2026_11_28_100000` to `100005`. Their lock behaviour is as rehearsed above (nullable or constant-default columns on existing tables with `SET LOCAL lock_timeout = '5s'`; new tables otherwise). The Pest folders touching them ran again on a fresh Postgres `pl33_test` (2,312 passed; dropped after) and on sqlite (2,264 passed). Nothing from `pl` is merged or deployed.

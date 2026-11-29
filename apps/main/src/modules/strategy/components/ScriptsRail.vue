@@ -239,9 +239,6 @@ const { t } = useI18n()
 .srail__status--warning {
   color: rgb(var(--v-theme-warning));
 }
-.srail__status--error {
-  color: rgb(var(--v-theme-error));
-}
 .srail__status--success {
   color: rgb(var(--v-theme-success));
 }
@@ -259,9 +256,6 @@ const { t } = useI18n()
 }
 .srail__dot--warning {
   background: rgb(var(--v-theme-warning));
-}
-.srail__dot--error {
-  background: rgb(var(--v-theme-error));
 }
 .srail__dot--success {
   background: rgb(var(--v-theme-success));

@@ -117,3 +117,37 @@ Not covered by a test (said plainly): the send flushes the editor's unsaved bloc
 | No re-read while pictures copy                               | 1                             |
 | "Copied from" shown with strategy off                        | 1                             |
 | Never-copied sentence removed                                | 1                             |
+
+## Close-out: the listener and the queued job (`CreatorsBoardAndListenerTest`, sqlite)
+
+Every row: the line was broken, the file was run, the tests named failed, the line was restored.
+
+| Condition                                                        | Break                                           | Failed                       |
+| ---------------------------------------------------------------- | ----------------------------------------------- | ---------------------------- |
+| 1. Flag read first, nothing runs with any flag off               | flag check replaced by `false`                  | L1, L2, L11                  |
+| 2. One indexed read, a normal campaign stops there               | early return for "no wave" removed              | L13                          |
+| 3. Acts on every event, not only the accept                      | listener returns unless the event is the accept | L6                           |
+| 4. Deferred until the campaign transaction commits               | `DB::afterCommit` replaced by an immediate call | L4, L12                      |
+| 5. Catches every Throwable; the campaign action is never changed | inner catch rethrows                            | L3, L8                       |
+| 6. Needs no agency tenancy context                               | the job aborts without a context                | L5, L6, L10, L10b, L15       |
+| Job re-reads the flag when it runs, and then touches nothing     | flag check removed from the job                 | L10b (now counts queries: 0) |
+| Job bounded                                                      | `tries` 3 to 0 (forever)                        | L14                          |
+| Job bounded                                                      | `backoff` emptied                               | L14                          |
+| A final failure reports, ids only                                | `failed()` reports nothing                      | L14                          |
+
+New tests: L11 (no dispatch with any flag off, for a campaign a wave uses), L12 (nothing queued inside the open transaction, queued once after commit, four integers and a boolean only), L13 (normal campaign: no job, exactly one read), L14 (3 tries, backoff `[5, 30]`, timeout 60, default queue, ids-only report with a hostile message that must not appear), L15 (the job works with no tenancy context). L10b was strengthened from "the row did not change" to "zero queries".
+
+## Close-out: fix prompt and colour
+
+| Break                                                                       | Failed                                         |
+| --------------------------------------------------------------------------- | ---------------------------------------------- |
+| `statusTone('changes_requested')` set to info (colour of Changes requested) | `every status has a tone`, rail and pill test  |
+| Walk seed: the long line cut to 2 repeats (`Pl33WalkSeedersTest` S6)        | S6                                             |
+| Banner shown while a version waits                                          | ScriptReview "no banner while a version waits" |
+| Newest answer picked wrongly                                                | ScriptReview "newest answer wins"              |
+| Rail text class removed                                                     | ScriptReview rail test                         |
+| Banner comment line removed                                                 | ScriptReview banner test                       |
+| Estimate threshold 1.1 to 1.5                                               | `estimateTooLong` unit test                    |
+| Copied-wave subtitle taken from the source name                             | StrategyPage copied-wave test                  |
+| `wave-campaign` class removed from the campaign cell                        | WaveDetailPage structure test                  |
+| Language copy disabled (source wave id swapped)                             | WaveCopyTest FIX 5                             |
