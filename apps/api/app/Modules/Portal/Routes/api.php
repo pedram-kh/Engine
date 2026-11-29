@@ -3,6 +3,8 @@
 declare(strict_types=1);
 
 use App\Modules\Portal\Http\Controllers\ClientAccessController;
+use App\Modules\Portal\Http\Controllers\PortalAuthController;
+use App\Modules\Portal\Http\Middleware\EnsurePortalAccess;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -14,6 +16,16 @@ use Illuminate\Support\Facades\Route;
 // `sanctum/csrf-cookie` for the other SPAs, on a path the portal session swap can see without sniffing Origin).
 Route::prefix('portal')->group(function (): void {
     Route::get('csrf-cookie', static fn () => response()->noContent())->name('portal.csrf-cookie');
+
+    // Signed out: the one way in (an email and a one-time code). Same answers for listed and unlisted addresses.
+    Route::post('code/request', [PortalAuthController::class, 'requestCode'])->name('portal.code.request');
+    Route::post('code/verify', [PortalAuthController::class, 'verifyCode'])->name('portal.code.verify');
+
+    // Signed in: a person, a live device, a reachable brand and agency, the flag on (EnsurePortalAccess, every request).
+    Route::middleware(EnsurePortalAccess::class)->group(function (): void {
+        Route::get('me', [PortalAuthController::class, 'me'])->name('portal.me');
+        Route::post('sign-out', [PortalAuthController::class, 'signOut'])->name('portal.sign-out');
+    });
 });
 
 /*

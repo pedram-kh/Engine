@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Modules\Identity\Models\User;
+use App\Modules\Portal\Models\ClientPerson;
 
 return [
 
@@ -58,6 +59,14 @@ return [
             'provider' => 'users',
         ],
 
+        // Client portal guard (PL-4.1). Its own provider (the `client_people` table, never `users`) and its own cookie and
+        // session table, swapped in by UsePortalSession on `api/v1/portal/*` only. No password: the way in is an email and a
+        // one-time code. An agency or creator session is never read by this guard, and the reverse.
+        'web_portal' => [
+            'driver' => 'session',
+            'provider' => 'client_people',
+        ],
+
         // Creator-app bearer guard (AH-099). Bearer-token ONLY — it never
         // reads a session, so no session guard (`web_admin` in particular)
         // can authenticate through it. Mounted AFTER `web` as
@@ -92,6 +101,11 @@ return [
         'users' => [
             'driver' => 'eloquent',
             'model' => env('AUTH_MODEL', User::class),
+        ],
+
+        'client_people' => [
+            'driver' => 'eloquent',
+            'model' => ClientPerson::class,
         ],
 
         // 'users' => [

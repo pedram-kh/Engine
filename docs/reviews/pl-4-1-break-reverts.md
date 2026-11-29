@@ -65,3 +65,44 @@ Not done: the plan's second break ("the writer touches every row"); the first tw
 | restored (PortalFlagTest)                             | 3 green  |
 
 Not testable here: the brand-row lock (sqlite has no row locks); the throw-away Postgres run passed the same tests but does not prove the lock either.
+
+## S5 (address), `BrandPortalAddressTest.php` (sqlite)
+
+| Break                                 | Result  |
+| ------------------------------------- | ------- |
+| key always the same character         | 2 red   |
+| `ensure()` makes a new key every time | 1 red   |
+| restored                              | 4 green |
+
+## S6 (sign-in), `PortalSignInTest.php` (sqlite)
+
+| Break                                                       | Result                          |
+| ----------------------------------------------------------- | ------------------------------- |
+| any code accepted                                           | 7 red                           |
+| code stored in plain                                        | 11 red                          |
+| code never consumed                                         | 1 red                           |
+| a new code does not void the old one                        | 1 red                           |
+| attempt cap not read on a live code                         | green, then a test added: 2 red |
+| code never dies after 5 wrong                               | 1 red                           |
+| expiry ignored                                              | 1 red                           |
+| locked person still gets codes                              | 1 red                           |
+| locked person can sign in                                   | 1 red                           |
+| removed people can sign in                                  | 2 red                           |
+| flag ignored at sign-in                                     | 2 red                           |
+| person looked up on any brand                               | 1 red                           |
+| person never locked                                         | 1 red                           |
+| no per-address request limit                                | 1 red                           |
+| no per-IP request limit                                     | 1 red                           |
+| no per-address check limit                                  | green, then a test added: 1 red |
+| no minimum answer time                                      | 1 red                           |
+| an unlisted address answers 429 instead of 202              | 6 red                           |
+| device row not checked on a request                         | 2 red                           |
+| brand and agency not checked on a request                   | 1 red                           |
+| person row not checked on a request                         | green, then a test added: 2 red |
+| flag not checked on a request                               | 1 red                           |
+| code event serialisable                                     | 1 red                           |
+| code shown in dumps                                         | 1 red                           |
+| session not migrated at sign-in (login replaced by a `put`) | 3 red                           |
+| restored                                                    | 25 green                        |
+
+Four breaks were green on the first pass; each is a defence in depth that another line already covered, so a test now pins it alone. Removing only my own `regenerate()` stays green because `SessionGuard::login()` already migrates (and deletes) the old session; the test pins the behaviour, not the call.

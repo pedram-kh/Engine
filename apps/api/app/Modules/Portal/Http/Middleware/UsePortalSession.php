@@ -9,6 +9,7 @@ use Closure;
 use Illuminate\Contracts\Config\Repository;
 use Illuminate\Http\Request;
 use Illuminate\Session\SessionManager;
+use Illuminate\Support\Facades\Auth;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
@@ -69,8 +70,7 @@ final class UsePortalSession
             (array) ($saved['sanctum.stateful'] ?? []),
             $this->portalStatefulEntries(),
         ))));
-        $this->sessions->forgetDrivers();
-        $this->sessions->setDefaultDriver('database');
+        $this->swapSessionStore('database');
 
         try {
             return $next($request);
@@ -78,12 +78,23 @@ final class UsePortalSession
             foreach ($saved as $key => $value) {
                 $this->config->set($key, $value);
             }
-            $this->sessions->forgetDrivers();
-            $this->sessions->setDefaultDriver((string) $saved['session.driver']);
+            $this->swapSessionStore((string) $saved['session.driver']);
         }
     }
 
     /** @return list<string> host and host:port of the portal address, as Sanctum's list writes them */
+    /**
+     * Forget the cached drivers AND the things that captured one (the `session.store` singleton and every resolved guard),
+     * so a guard built after the swap reads the portal session and one built before never leaks into it.
+     */
+    private function swapSessionStore(string $driver): void
+    {
+        $this->sessions->forgetDrivers();
+        $this->sessions->setDefaultDriver($driver);
+        app()->forgetInstance('session.store');
+        Auth::forgetGuards();
+    }
+
     private function portalStatefulEntries(): array
     {
         $url = (string) $this->config->get('portal.url', '');
