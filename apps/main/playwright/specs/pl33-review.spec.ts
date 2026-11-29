@@ -328,4 +328,96 @@ test.describe('PL-3.3 review: scripts, notes, stepper, tracker, board, copy', ()
     await expect(page.locator('[data-test="wave-detail-card"]')).toBeVisible()
     await expect(page.locator('[data-test="wave-field-copied-from"]')).toContainText('Review wave')
   })
+
+  test("the client's decision is obvious: banner, badges, rail colour, estimate warning (fix prompt)", async ({
+    page,
+    request,
+  }) => {
+    const s = await setup(page, request)
+    await s.send()
+    await page.goto(s.url)
+    await expect(page.locator('[data-test="script-editor"]')).toBeVisible()
+    // Waiting for the answer: no banner.
+    await expect(page.locator('[data-test="script-decision-banner"]')).toHaveCount(0)
+
+    const long = Array.from(
+      { length: 12 },
+      (_, n) => `Line ${n + 1} of the client's comment.`,
+    ).join('\n')
+    await s.decide(1, { status: 'changes_requested', comment: `${long}\n<b>not bold</b>` })
+    await page.reload()
+    const banner = page.locator('[data-test="script-decision-banner"]')
+    await expect(banner).toBeVisible()
+    await expect(page.locator('[data-test="script-decision-title"]')).toHaveText(
+      'Client requested changes on v1',
+    )
+    await expect(page.locator('[data-test="script-decision-who"]')).toContainText('Anna K.')
+    const comment = page.locator('[data-test="script-decision-comment"]')
+    await expect(comment).toContainText('<b>not bold</b>')
+    await expect(comment.locator('b')).toHaveCount(0)
+    const scrolls = await comment.evaluate((el) => el.scrollHeight > el.clientHeight)
+    expect(scrolls).toBe(true)
+    await expect(page.locator(`[data-test="rail-status-${s.scriptId}"]`)).toHaveClass(
+      /srail__status--error/,
+    )
+
+    // Versions list: coloured badge and the comment under it.
+    await page.locator('[data-test="script-versions-open"]').click()
+    await expect(page.locator('[data-test="script-version-decision-1"]')).toHaveAttribute(
+      'data-kind',
+      'changes_requested',
+    )
+    await expect(page.locator('[data-test="script-version-comment-1"]')).toContainText('Line 1 of')
+    await page.locator('[data-test="script-versions-close"]').click()
+
+    // A second version approved: green banner, and "edited since" does not contradict the head.
+    await s.send()
+    await s.decide(2, { status: 'approved' })
+    await page.reload()
+    await expect(page.locator('[data-test="script-decision-title"]')).toHaveText(
+      'Client approved v2',
+    )
+    await expect(banner).toHaveAttribute('data-status', 'approved')
+    await s.edit()
+    await page.reload()
+    await expect(page.locator('[data-test="script-approved-edited"]')).toBeVisible()
+    await expect(page.locator('[data-test="script-decision-edited"]')).toContainText(
+      'v2 is what the client approved',
+    )
+    await expect(page.locator(`[data-test="rail-status-${s.scriptId}"]`)).toHaveClass(
+      /srail__status--success/,
+    )
+
+    // The estimate: amber and worded when the text is more than 10% over the 30 seconds chosen.
+    const lines = (await s.script()).lines as Json[]
+    const target = lines[0]!
+    const words = Array.from({ length: 150 }, () => 'go').join(' ')
+    const patched = await api(page, 'PUT', `${s.scriptPath}/lines/${target.id}`, {
+      texts: { en: words },
+      revision: target.revision,
+    })
+    expect(patched.__status, JSON.stringify(patched)).toBeUndefined()
+    await page.reload()
+    const estimate = page.locator('[data-test="script-estimate"]')
+    await expect(estimate).toContainText('longer than the 30 seconds chosen')
+    await expect(estimate).toHaveAttribute('data-long', 'true')
+  })
+
+  test('a copied wave\'s Strategy & Scripts page reads "Brand · its own name" and "Copied from" once', async ({
+    page,
+    request,
+  }) => {
+    const s = await setup(page, request)
+    const made = await api(page, 'POST', `/agencies/${s.agencyUlid}/brands/${s.brandId}/waves`, {
+      name: 'Spring copy',
+      go_live_on: '2027-04-01',
+      markets: wireMarkets(['SK']),
+      campaign_id: null,
+      copy_from: { wave: s.waveId, concepts: false },
+    })
+    await page.goto(`/brands/${s.brandId}/waves/${made.data.id}/strategy`)
+    await expect(page.locator('[data-test="strategy-subtitle"]')).toHaveText(/ · Spring copy$/)
+    await expect(page.locator('[data-test="strategy-subtitle"]')).not.toContainText('Copied from')
+    await expect(page.getByText('Copied from Review wave')).toHaveCount(1)
+  })
 })
