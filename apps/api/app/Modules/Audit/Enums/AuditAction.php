@@ -665,6 +665,17 @@ enum AuditAction: string
     case ClientPersonSignedOut = 'client_person.signed_out';
     case ClientPersonSignInFailed = 'client_person.sign_in_failed';
 
+    // PL-4.2 — what an agency shares with a brand's people, and the "Notify client" press. Literal payload keys, ids and enum
+    // words and counts only: never a name, an email, a text or a count of people by name. A client's VIEW of a section is not an
+    // audit row (volume); it lives in `client_section_views`. No reason required (ordinary content management).
+    case WaveClientShareOn = 'wave_client_share.on';
+    case WaveClientShareOff = 'wave_client_share.off';
+    case WaveClientCreatorPutForward = 'wave_client_creator.put_forward';
+    case WaveClientCreatorWithdrawn = 'wave_client_creator.withdrawn';
+    case WaveClientConceptPutForward = 'wave_client_concept.put_forward';
+    case WaveClientConceptWithdrawn = 'wave_client_concept.withdrawn';
+    case ClientNotified = 'client.notified';
+
     /**
      * True when the action requires a non-empty reason at the service layer.
      *

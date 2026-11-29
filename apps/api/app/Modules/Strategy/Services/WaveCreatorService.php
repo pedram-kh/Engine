@@ -10,6 +10,7 @@ use App\Modules\Audit\Facades\Audit;
 use App\Modules\Brands\Models\Brand;
 use App\Modules\Campaigns\Models\Campaign;
 use App\Modules\Identity\Models\User;
+use App\Modules\Portal\Models\WaveClientCreator;
 use App\Modules\Strategy\Models\WaveCreator;
 use App\Modules\Strategy\Models\WaveCreatorDecision;
 use App\Modules\Strategy\Models\WavePersona;
@@ -189,6 +190,9 @@ final class WaveCreatorService
             $previous = $slot->creator_id;
             $archived = $live->isNotEmpty() && $scripts !== self::CARRY_OVER ? ScriptArchive::archive($locked, $slot, $market, $actor) : 0;
             $removed = WaveCreatorDecision::query()->where('wave_creator_id', $slot->id)->delete();
+            // PL-4.2 (ruling 18): the new creator is not put forward to the client until the agency ticks them. The tick's composite key
+            // names the old creator, so it goes first (the database refuses the update otherwise).
+            WaveClientCreator::query()->where('wave_creator_id', $slot->id)->delete();
             $slot->creator_id = $new->id;
             $slot->save();
             $restored = ScriptArchive::restore($locked, $slot, $market, $actor);

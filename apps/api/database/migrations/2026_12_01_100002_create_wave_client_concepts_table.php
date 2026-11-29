@@ -29,7 +29,6 @@ return new class extends Migration
 
         Schema::create('wave_client_concepts', function (Blueprint $table): void {
             $table->id();
-            $table->ulid('ulid')->unique();
             $table->unsignedBigInteger('agency_id');
             $table->foreign('agency_id')->references('id')->on('agencies')->restrictOnDelete();
             $table->unsignedBigInteger('brand_id');

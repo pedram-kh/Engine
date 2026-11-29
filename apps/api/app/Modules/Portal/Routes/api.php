@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Modules\Portal\Http\Controllers\ClientAccessController;
+use App\Modules\Portal\Http\Controllers\ClientSharingController;
 use App\Modules\Portal\Http\Controllers\PortalAuthController;
 use App\Modules\Portal\Http\Middleware\EnsurePortalAccess;
 use App\Modules\Portal\Http\Middleware\SetPortalTenancy;
@@ -43,4 +44,10 @@ Route::middleware(['auth:web', 'tenancy.agency', 'tenancy'])
         Route::post('brands/{brand}/client-access/people/{person}/restore', [ClientAccessController::class, 'restore'])->withTrashed()->name('client-access.people.restore');
         Route::delete('brands/{brand}/client-access/people/{person}/access', [ClientAccessController::class, 'removeAccess'])->withTrashed()->name('client-access.people.remove-access');
         Route::delete('brands/{brand}/client-access/people/{person}', [ClientAccessController::class, 'destroy'])->withTrashed()->name('client-access.people.destroy');
+
+        // PL-4.2: what the agency shares with the brand's people, per wave (S3). Four flags (404), brand, wave, then the role.
+        Route::get('brands/{brand}/waves/{wave}/client-sharing', [ClientSharingController::class, 'show'])->withTrashed()->name('client-sharing.show');
+        Route::put('brands/{brand}/waves/{wave}/client-sharing/sections', [ClientSharingController::class, 'section'])->withTrashed()->name('client-sharing.section');
+        Route::put('brands/{brand}/waves/{wave}/client-sharing/creators/{slot}', [ClientSharingController::class, 'creator'])->withTrashed()->name('client-sharing.creator');
+        Route::put('brands/{brand}/waves/{wave}/client-sharing/concepts/{concept}', [ClientSharingController::class, 'concept'])->withTrashed()->name('client-sharing.concept');
     });

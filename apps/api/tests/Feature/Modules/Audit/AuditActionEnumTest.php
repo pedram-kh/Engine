@@ -302,6 +302,14 @@ it('AuditAction catalogue lists every Sprint 1-6 auth + user + mfa + brand + inv
         'client_person.signed_in',
         'client_person.signed_out',
         'client_person.sign_in_failed',
+        // PL-4.2 — sharing with a brand's people, and Notify client.
+        'wave_client_share.on',
+        'wave_client_share.off',
+        'wave_client_creator.put_forward',
+        'wave_client_creator.withdrawn',
+        'wave_client_concept.put_forward',
+        'wave_client_concept.withdrawn',
+        'client.notified',
         // AH-104a — one row per completed account erasure run.
         'account.erased',
         // AH-104b-del — the creator's own request and its cancellation.

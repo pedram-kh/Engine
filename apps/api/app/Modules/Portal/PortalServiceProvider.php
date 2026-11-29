@@ -11,7 +11,9 @@ use App\Modules\Portal\Listeners\BlockPortalMailOutsideProduction;
 use App\Modules\Portal\Listeners\SendClientCode;
 use App\Modules\Portal\Listeners\SendClientInvitation;
 use App\Modules\Portal\Models\ClientPerson;
+use App\Modules\Portal\Models\WaveClientShare;
 use App\Modules\Portal\Policies\ClientAccessPolicy;
+use App\Modules\Portal\Policies\ClientSharingPolicy;
 use Illuminate\Auth\EloquentUserProvider;
 use Illuminate\Contracts\Foundation\CachesRoutes;
 use Illuminate\Mail\Events\MessageSending;
@@ -30,6 +32,7 @@ final class PortalServiceProvider extends ServiceProvider
         Auth::provider('portal_people', static fn ($app, array $config) => new EloquentUserProvider($app['hash'], $config['person_model']));
 
         Gate::policy(ClientPerson::class, ClientAccessPolicy::class);
+        Gate::policy(WaveClientShare::class, ClientSharingPolicy::class);
         Feature::define(PortalEnabled::NAME, PortalEnabled::default());
 
         // PL-4.1 ruling 10: registered first, always, in every environment (it is a no-op in production).
