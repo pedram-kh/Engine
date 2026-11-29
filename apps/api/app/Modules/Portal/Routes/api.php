@@ -5,6 +5,7 @@ declare(strict_types=1);
 use App\Modules\Portal\Http\Controllers\ClientAccessController;
 use App\Modules\Portal\Http\Controllers\PortalAuthController;
 use App\Modules\Portal\Http\Middleware\EnsurePortalAccess;
+use App\Modules\Portal\Http\Middleware\SetPortalTenancy;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -22,7 +23,7 @@ Route::prefix('portal')->group(function (): void {
     Route::post('code/verify', [PortalAuthController::class, 'verifyCode'])->name('portal.code.verify');
 
     // Signed in: a person, a live device, a reachable brand and agency, the flag on (EnsurePortalAccess, every request).
-    Route::middleware(EnsurePortalAccess::class)->group(function (): void {
+    Route::middleware([EnsurePortalAccess::class, SetPortalTenancy::class])->group(function (): void {
         Route::get('me', [PortalAuthController::class, 'me'])->name('portal.me');
         Route::post('sign-out', [PortalAuthController::class, 'signOut'])->name('portal.sign-out');
     });
