@@ -252,20 +252,48 @@ it('limits code checks per address (10 in 10 minutes), right code included', fun
     expect(DB::table('client_devices')->count())->toBe(0);
 });
 
-it('locks a person after 10 wrong guesses in an hour: no new code, no sign-in, one audit row for the block', function (): void {
+it('R2: ten wrong guesses in an hour do not lock the person: a fresh correct code signs in', function (): void {
     [$w, $c, $key, $person] = psWorld();
     config(['portal.code.limits.verify_per_email' => ['max' => 1000, 'minutes' => 10], 'portal.code.limits.request_per_email' => ['max' => 1000, 'minutes' => 10], 'portal.code.limits.request_per_email_day' => ['max' => 1000, 'minutes' => 10]]);
     for ($i = 0; $i < 12; $i++) {
         $c->requestCode($key, 'ana@client.example.test');
         $c->verify($key, 'ana@client.example.test', $c->lastCode() === '000000' ? '000001' : '000000');
     }
-    expect(ClientPerson::query()->withoutGlobalScopes()->findOrFail($person->id)->locked_until)->not->toBeNull()
-        ->and(AuditLog::query()->where('action', 'client_person.sign_in_blocked')->count())->toBe(1);
+    expect(AuditLog::query()->where('action', 'client_person.sign_in_failed')->count())->toBe(12);
     $codes = count($c->codes);
     $c->requestCode($key, 'ana@client.example.test')->assertStatus(202);
-    expect($c->codes)->toHaveCount($codes);
-    $c->verify($key, 'ana@client.example.test', (string) end($c->codes))->assertStatus(422);
-    expect(DB::table('client_devices')->count())->toBe(0);
+    expect($c->codes)->toHaveCount($codes + 1);
+    $c->verify($key, 'ana@client.example.test', (string) end($c->codes))->assertOk();
+    expect(DB::table('client_devices')->count())->toBe(1);
+});
+
+it('R1: 300 requests for invented addresses do not stop a listed person getting a code', function (): void {
+    [$w, $c, $key] = psWorld();
+    config(['portal.code.limits.request_per_ip' => ['max' => 100000, 'minutes' => 60]]);
+    for ($i = 0; $i < 305; $i++) {
+        $c->requestCode($key, 'nobody'.$i.'@client.example.test')->assertStatus(202);
+    }
+    $before = count($c->codes);
+    $c->requestCode($key, 'ana@client.example.test')->assertStatus(202);
+    expect($c->codes)->toHaveCount($before + 1);
+});
+
+it('R1: reaching the per-portal limit with listed addresses answers like any other request and sends no mail', function (): void {
+    [$w, $c, $key] = psWorld();
+    config(['portal.code.limits.request_per_portal' => ['max' => 2, 'minutes' => 60]]);
+    foreach (['ana2', 'ana3'] as $n) {
+        PortalFixtures::current()->actingAs($w['admin'], 'web')->postJson(PortalFixtures::url($w['agency'], $w['brand'], 'people'), ['name' => 'Person '.$n, 'email' => $n.'@client.example.test'])->assertCreated();
+    }
+    $c = new PortalClient(PortalFixtures::current());
+    Auth::guard('web')->logout();
+    $first = $c->requestCode($key, 'ana@client.example.test');
+    $second = $c->requestCode($key, 'ana2@client.example.test');
+    expect(count($c->codes))->toBe(2);
+    $over = $c->requestCode($key, 'ana3@client.example.test');
+    $unknown = $c->requestCode($key, 'nobody@client.example.test');
+    expect($over->status())->toBe($first->status())->and($over->status())->toBe($unknown->status())
+        ->and($over->getContent())->toBe($unknown->getContent())->and($over->getContent())->toBe($second->getContent())
+        ->and(count($c->codes))->toBe(2);
 });
 
 // ───────────────────────────── remembered browser, remove access ─────────────────────────────

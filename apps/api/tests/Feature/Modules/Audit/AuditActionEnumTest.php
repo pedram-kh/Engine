@@ -302,7 +302,6 @@ it('AuditAction catalogue lists every Sprint 1-6 auth + user + mfa + brand + inv
         'client_person.signed_in',
         'client_person.signed_out',
         'client_person.sign_in_failed',
-        'client_person.sign_in_blocked',
         // AH-104a — one row per completed account erasure run.
         'account.erased',
         // AH-104b-del — the creator's own request and its cancellation.

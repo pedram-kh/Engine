@@ -27,3 +27,5 @@ ShareRowExclusive blocks concurrent writes to `agencies`, `brands` and `users` f
 - **`client_invitations` is gone** (ruling 2: one way in, email and code; no invitation token). The `invitation_link` device method is gone with it.
 - **No separate sign-in history table** (the plan's B1 position, kept): a sign-in is a `client_devices` row (who, when, how; no IP, no user agent) plus the audit row.
 - Five new tables, not six.
+
+**Update 2026-11-29 (ruling R2):** the `client_people.locked_until` column was removed by editing `2026_11_30_100002_create_client_people_table.php` in place (it has never been deployed). The migration is still one `create table` with the same `lock_timeout` header; one column fewer changes no lock mode. The lock list above stays valid; the rehearsal was not repeated (not run again).

@@ -42,7 +42,7 @@ it('client_people has no password, token, 2FA or user id, and has the plain colu
     foreach (['password', 'remember_token', 'two_factor_secret', 'user_id', 'type'] as $forbidden) {
         expect($columns)->not->toContain($forbidden);
     }
-    foreach (['ulid', 'agency_id', 'brand_id', 'name', 'email', 'email_normalized', 'status', 'preferred_language', 'invited_at', 'activated_at', 'removed_at', 'last_sign_in_at', 'erased_at', 'locked_until', 'added_by_user_id', 'removed_by_user_id'] as $needed) {
+    foreach (['ulid', 'agency_id', 'brand_id', 'name', 'email', 'email_normalized', 'status', 'preferred_language', 'invited_at', 'activated_at', 'removed_at', 'last_sign_in_at', 'erased_at', 'added_by_user_id', 'removed_by_user_id'] as $needed) {
         expect($columns)->toContain($needed);
     }
 });

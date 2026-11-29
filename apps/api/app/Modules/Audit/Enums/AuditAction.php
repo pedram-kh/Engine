@@ -664,7 +664,6 @@ enum AuditAction: string
     case ClientPersonSignedIn = 'client_person.signed_in';
     case ClientPersonSignedOut = 'client_person.signed_out';
     case ClientPersonSignInFailed = 'client_person.sign_in_failed';
-    case ClientPersonSignInBlocked = 'client_person.sign_in_blocked';
 
     /**
      * True when the action requires a non-empty reason at the service layer.

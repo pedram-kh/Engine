@@ -32,8 +32,6 @@ final class PortalCodes
 
     public const FAILURE_TOO_MANY = 'too_many_attempts';
 
-    public const FAILURE_BLOCKED = 'blocked';
-
     /** @return bool false when a request limit was hit (the caller answers 429); true otherwise, listed or not. */
     public function request(Request $request, string $key, string $email): bool
     {
@@ -42,14 +40,19 @@ final class PortalCodes
             $normalised = ClientEmail::normalise($email) ?? '';
             $id = sha1($key.'|'.$normalised);
             if (! $this->allow('portal:req:ip:'.$request->ip(), 'request_per_ip')
-                | ! $this->allow('portal:req:portal:'.sha1($key), 'request_per_portal')
                 | ! $this->allow('portal:req:email:'.$id, 'request_per_email')
                 | ! $this->allow('portal:req:day:'.$id, 'request_per_email_day')) {
                 return false;
             }
 
             $target = $this->resolve($key, $normalised);
-            if ($target === null || $target->locked_until?->isFuture()) {
+            if ($target === null) {
+                return true;
+            }
+            // The per-portal limit counts ONLY requests for a listed, not-removed person (ruling R1): invented addresses never use it up.
+            // When it is reached the answer is the normal one (same status, same body, same minimum time) and no mail goes out, so it
+            // cannot be used to learn who is listed.
+            if (! $this->allow('portal:req:portal:'.sha1($key), 'request_per_portal')) {
                 return true;
             }
 
@@ -96,12 +99,6 @@ final class PortalCodes
             if ($person === null) {
                 return null;
             }
-            if ($person->locked_until?->isFuture()) {
-                $this->fail($person, self::FAILURE_BLOCKED);
-
-                return null;
-            }
-
             $live = ClientLoginCode::query()
                 ->where('client_person_id', $person->id)
                 ->whereNull('consumed_at')
@@ -186,7 +183,6 @@ final class PortalCodes
             'status' => ClientPerson::STATUS_ACTIVE,
             'activated_at' => $person->activated_at ?? now(),
             'last_sign_in_at' => now(),
-            'locked_until' => null,
         ])->save();
 
         $device = ClientDevice::query()->create([
@@ -199,7 +195,6 @@ final class PortalCodes
             'expires_at' => now()->addDays((int) config('portal.device_days', 30)),
         ]);
 
-        RateLimiter::clear('portal:fail:person:'.$person->id);
         Audit::log(
             action: AuditAction::ClientPersonSignedIn,
             actor: $person,
@@ -210,7 +205,7 @@ final class PortalCodes
         );
     }
 
-    /** A failure on a person who IS on the list: audit it, count it, lock the person after too many. */
+    /** A failure on a person who IS on the list: audit it. There is no person lock (ruling R2): a code dies at 5 wrong guesses. */
     private function fail(ClientPerson $person, string $failure): void
     {
         Audit::log(
@@ -219,19 +214,6 @@ final class PortalCodes
             agencyId: $person->agency_id,
             after: ['client_person' => $person->ulid, 'failure' => $failure],
         );
-
-        $limits = (array) config('portal.code.limits.person_failures');
-        $key = 'portal:fail:person:'.$person->id;
-        RateLimiter::hit($key, ((int) $limits['minutes']) * 60);
-        if (RateLimiter::attempts($key) >= (int) $limits['max'] && ! $person->locked_until?->isFuture()) {
-            $person->forceFill(['locked_until' => now()->addMinutes((int) config('portal.code.limits.lock_minutes', 60))])->save();
-            Audit::log(
-                action: AuditAction::ClientPersonSignInBlocked,
-                subject: $person,
-                agencyId: $person->agency_id,
-                after: ['client_person' => $person->ulid, 'window' => 'hour'],
-            );
-        }
     }
 
     /** The listed, current, reachable person behind a portal key and an address; null for everything else. */

@@ -129,7 +129,6 @@ final class ClientPeopleService
                 'status' => ClientPerson::STATUS_REMOVED,
                 'removed_at' => now(),
                 'removed_by_user_id' => $actor->id,
-                'locked_until' => null,
             ])->save();
 
             Audit::log(

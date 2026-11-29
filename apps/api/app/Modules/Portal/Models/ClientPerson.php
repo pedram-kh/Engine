@@ -32,7 +32,6 @@ use Illuminate\Support\Carbon;
  * @property Carbon|null $activated_at
  * @property Carbon|null $removed_at
  * @property Carbon|null $last_sign_in_at
- * @property Carbon|null $locked_until
  */
 final class ClientPerson extends Model implements Authenticatable
 {
@@ -49,7 +48,7 @@ final class ClientPerson extends Model implements Authenticatable
 
     protected $fillable = [
         'agency_id', 'brand_id', 'name', 'email', 'email_normalized', 'status', 'preferred_language',
-        'invited_at', 'activated_at', 'removed_at', 'last_sign_in_at', 'locked_until',
+        'invited_at', 'activated_at', 'removed_at', 'last_sign_in_at',
         'added_by_user_id', 'removed_by_user_id',
     ];
 
@@ -114,7 +113,6 @@ final class ClientPerson extends Model implements Authenticatable
             'removed_at' => 'datetime',
             'last_sign_in_at' => 'datetime',
             'erased_at' => 'datetime',
-            'locked_until' => 'datetime',
         ];
     }
 }

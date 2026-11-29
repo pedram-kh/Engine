@@ -48,7 +48,6 @@ return new class extends Migration
             $table->timestamp('removed_at')->nullable();
             $table->timestamp('last_sign_in_at')->nullable();
             $table->timestamp('erased_at')->nullable();
-            $table->timestamp('locked_until')->nullable();
 
             $table->unsignedBigInteger('added_by_user_id')->nullable();
             $table->foreign('added_by_user_id')->references('id')->on('users')->nullOnDelete();

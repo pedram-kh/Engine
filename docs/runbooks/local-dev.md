@@ -246,6 +246,10 @@ class under `apps/api/app/Modules/*/Jobs/`, restart the worker (Ctrl-C
 
 ### 7.5 Stale jobs after `db:reset`
 
+`pnpm db:reset <database>` is guarded (PL-4.1): you must pass the database name, it must equal the one the API is connected to
+(`DB_DATABASE`, from the environment or `apps/api/.env`), and it never runs when `APP_ENV` is `production`. `pnpm db:reset` with no
+name, or with a different name, refuses and changes nothing.
+
 Mail jobs and any job that uses `SerializesModels` (the Laravel
 default) pass Eloquent models by ID through the queue. Redis survives
 `db:reset` / `migrate:fresh --seed`, so jobs queued before a reset

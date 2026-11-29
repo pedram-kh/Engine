@@ -27,7 +27,7 @@
     "typecheck:frontend": "pnpm -r --parallel --filter './apps/main' --filter './apps/admin' --filter './packages/*' typecheck",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "db:reset": "cd apps/api && php artisan migrate:fresh --seed",
+    "db:reset": "node scripts/db-reset.mjs",
     "db:seed": "cd apps/api && php artisan db:seed",
     "prepare": "husky"
   },

@@ -41,12 +41,10 @@ return [
             'request_per_email' => ['max' => 3, 'minutes' => 10],
             'request_per_email_day' => ['max' => 10, 'minutes' => 1440],
             'request_per_ip' => ['max' => 30, 'minutes' => 60],
+            // Counted only for requests that match a listed person; when reached the answer is the normal one and no mail is sent.
             'request_per_portal' => ['max' => 300, 'minutes' => 60],
             'verify_per_email' => ['max' => 10, 'minutes' => 10],
             'verify_per_ip' => ['max' => 60, 'minutes' => 60],
-            // Wrong guesses on ONE person, over an hour, before the person is locked.
-            'person_failures' => ['max' => 10, 'minutes' => 60],
-            'lock_minutes' => 60,
         ],
     ],
 
