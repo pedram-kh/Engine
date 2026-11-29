@@ -16,4 +16,8 @@ return [
         'intro' => 'Twój kod to:',
         'expiry' => 'Działa przez :minutes minut i tylko raz. Jeśli o niego nie prosisz, zignoruj tę wiadomość: bez kodu nikt się nie zaloguje.',
     ],
+    'work_ready' => [
+        'subject' => 'Na Catalyst czeka na Ciebie nowa praca dla :brand',
+        'body' => ':agency udostępnił(a) nową pracę dla :brand na Catalyst. Otwórz portal, aby ją zobaczyć.',
+    ],
 ];

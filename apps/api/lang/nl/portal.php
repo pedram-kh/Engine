@@ -16,4 +16,8 @@ return [
         'intro' => 'Je code is:',
         'expiry' => 'Hij werkt :minutes minuten en slechts één keer. Heb je er niet om gevraagd, negeer deze e-mail dan: zonder de code kan niemand inloggen.',
     ],
+    'work_ready' => [
+        'subject' => 'Er is nieuw werk voor :brand op Catalyst',
+        'body' => ':agency heeft nieuw werk voor :brand gedeeld op Catalyst. Open het portaal om het te bekijken.',
+    ],
 ];

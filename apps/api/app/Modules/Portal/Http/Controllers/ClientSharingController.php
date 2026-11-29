@@ -11,6 +11,7 @@ use App\Modules\Identity\Models\User;
 use App\Modules\Portal\Enums\ShareSection;
 use App\Modules\Portal\Http\Controllers\Concerns\ResolvesPortalAgencyRoute;
 use App\Modules\Portal\Models\WaveClientShare;
+use App\Modules\Portal\Services\ClientNotifyService;
 use App\Modules\Portal\Services\ClientSharingService;
 use App\Modules\Portal\Services\ClientSharingViolation;
 use App\Modules\Strategy\Services\StrategyRuleViolation;
@@ -29,7 +30,7 @@ final class ClientSharingController
 {
     use ResolvesPortalAgencyRoute;
 
-    public function __construct(private readonly ClientSharingService $sharing) {}
+    public function __construct(private readonly ClientSharingService $sharing, private readonly ClientNotifyService $notify) {}
 
     public function show(Request $request, Agency $agency, Brand $brand, string $wave): JsonResponse
     {
@@ -77,6 +78,19 @@ final class ClientSharingController
         return $this->tick($request, $agency, $brand, $wave, function ($model, bool $on) use ($request, $brand, $concept): void {
             $this->sharing->setConcept($brand, $model, $this->actor($request), $concept, $on);
         });
+    }
+
+    /** Notify client: admin and manager only; one fixed email to the brand's people with access (see {@see ClientNotifyService}). */
+    public function notify(Request $request, Agency $agency, Brand $brand, string $wave): JsonResponse
+    {
+        if ($off = $this->flagOff($request)) {
+            return $off;
+        }
+        $this->assertBrand($brand, $agency);
+        $model = $this->findWave($wave, $agency, $brand);
+        Gate::authorize('notify', WaveClientShare::class);
+
+        return $this->run($request, fn (): JsonResponse => response()->json(['data' => $this->notify->notify($agency, $brand, $model, $this->actor($request))]));
     }
 
     /** @param callable(Wave, bool): void $do */

@@ -16,4 +16,8 @@ return [
         'intro' => 'Vaš kod je:',
         'expiry' => 'Vrijedi :minutes minuta i samo jednom. Ako ga niste zatražili, zanemarite ovu poruku: nitko se ne može prijaviti bez koda.',
     ],
+    'work_ready' => [
+        'subject' => 'Na Catalystu vas čeka novi rad za :brand',
+        'body' => ':agency je podijelio novi rad za :brand na Catalystu. Otvorite portal da ga pogledate.',
+    ],
 ];

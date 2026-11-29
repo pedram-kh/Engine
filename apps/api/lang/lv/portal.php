@@ -16,4 +16,8 @@ return [
         'intro' => 'Tavs kods ir:',
         'expiry' => 'Tas derīgs :minutes minūtes un tikai vienu reizi. Ja tu to nepieprasīji, ignorē šo e-pastu: bez koda neviens nevar pieteikties.',
     ],
+    'work_ready' => [
+        'subject' => 'Catalyst jūs gaida jauns darbs zīmolam :brand',
+        'body' => ':agency Catalyst ir kopīgojis jaunu darbu zīmolam :brand. Atveriet portālu, lai to redzētu.',
+    ],
 ];

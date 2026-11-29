@@ -16,4 +16,8 @@ return [
         'intro' => 'Codul tău este:',
         'expiry' => 'Este valabil :minutes minute și doar o dată. Dacă nu l-ai cerut, ignoră acest e-mail: fără cod nimeni nu se poate autentifica.',
     ],
+    'work_ready' => [
+        'subject' => 'Te așteaptă lucru nou pentru :brand pe Catalyst',
+        'body' => ':agency a partajat lucru nou pentru :brand pe Catalyst. Deschide portalul ca să îl vezi.',
+    ],
 ];

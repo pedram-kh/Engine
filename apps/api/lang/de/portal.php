@@ -16,4 +16,8 @@ return [
         'intro' => 'Dein Code lautet:',
         'expiry' => 'Er gilt :minutes Minuten und nur einmal. Wenn du ihn nicht angefordert hast, ignoriere diese E-Mail: Ohne den Code kann sich niemand anmelden.',
     ],
+    'work_ready' => [
+        'subject' => 'Neue Arbeit für :brand wartet auf Catalyst auf dich',
+        'body' => ':agency hat neue Arbeit für :brand auf Catalyst geteilt. Öffne das Portal, um sie anzusehen.',
+    ],
 ];

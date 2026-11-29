@@ -16,4 +16,8 @@ return [
         'intro' => 'Váš kód je:',
         'expiry' => 'Platí :minutes minút a iba raz. Ak ste oň nežiadali, ignorujte tento e-mail: bez kódu sa nikto neprihlási.',
     ],
+    'work_ready' => [
+        'subject' => 'Na Catalyste na vás čaká nová práca pre :brand',
+        'body' => ':agency zdieľa novú prácu pre :brand na Catalyste. Otvorte portál a pozrite si ju.',
+    ],
 ];

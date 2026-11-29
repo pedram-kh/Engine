@@ -11,3 +11,4 @@ One line per S-step.
 - S6 done (local): wall pin lists the 13 new portal routes; old no-id rule replaced by the same-404 rule; both directions run over every route; 3 break-reverts logged.
 - S7 done (local): 13 preview routes on the agency stack, the same builder; ClientPreviewTest 3 tests, parity over 15+ routes x 3 roles; 2 break-reverts (one gap closed).
 - S8 done (local): SeenRecorder on the five section routes (not Home, header, images, preview, misses); throttle 5 min; agency read in the sharing state (usps_seen and per market seen); daily portal:prune-seen (12 months; a scheduler entry for the merge list); SeenRecordTest 5 tests.
+- S9 done (local): POST client-notify (admin, manager), one fixed ClientWorkReadyMail in 24 locales (machine-written, to be read by a native speaker), not queued, rate-limited 1 per wave per 10 minutes and 12 per brand per day; ClientNotifyTest 6 tests; jobs check done, PL-4.1 invitation finding.

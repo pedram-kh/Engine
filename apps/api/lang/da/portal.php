@@ -16,4 +16,8 @@ return [
         'intro' => 'Din kode er:',
         'expiry' => 'Den virker i :minutes minutter og kun én gang. Hvis du ikke har bedt om den, kan du ignorere e-mailen: ingen kan logge ind uden koden.',
     ],
+    'work_ready' => [
+        'subject' => 'Der er nyt arbejde til dig for :brand på Catalyst',
+        'body' => ':agency har delt nyt arbejde for :brand på Catalyst. Åbn portalen for at se det.',
+    ],
 ];

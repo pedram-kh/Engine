@@ -16,4 +16,8 @@ return [
         'intro' => 'Your code is:',
         'expiry' => 'It works for :minutes minutes and only once. If you did not ask for it, ignore this email: nobody can sign in without the code.',
     ],
+    'work_ready' => [
+        'subject' => 'There is new work for :brand to look at on Catalyst',
+        'body' => ':agency has shared new work for :brand on Catalyst. Open the portal to see it.',
+    ],
 ];

@@ -16,4 +16,8 @@ return [
         'intro' => 'Tavo kodas:',
         'expiry' => 'Jis galioja :minutes min. ir tik vieną kartą. Jei jo neprašei, ignoruok šį laišką: be kodo niekas negali prisijungti.',
     ],
+    'work_ready' => [
+        'subject' => 'Catalyst jūsų laukia nauji darbai :brand',
+        'body' => ':agency Catalyst pasidalijo naujais darbais :brand. Atidarykite portalą, kad juos pamatytumėte.',
+    ],
 ];

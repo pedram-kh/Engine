@@ -16,4 +16,8 @@ return [
         'intro' => 'Is é do chód:',
         'expiry' => 'Oibríonn sé ar feadh :minutes nóiméad agus uair amháin amháin. Mura n-iarr tú é, déan neamhaird den ríomhphost seo: ní féidir le duine ar bith síniú isteach gan an cód.',
     ],
+    'work_ready' => [
+        'subject' => 'Tá obair nua do :brand ag fanacht leat ar Catalyst',
+        'body' => ':agency roinnte obair nua do :brand ar Catalyst. Oscail an tairseach chun é a fheiceáil.',
+    ],
 ];

@@ -28,4 +28,19 @@ final class ClientSharingViolation extends RuntimeException
     {
         return new self(422, 'portal.market_rule', 'USPs are shared per wave; every other section is shared per market.');
     }
+
+    public static function nothingShared(): self
+    {
+        return new self(422, 'portal.nothing_shared', 'Nothing is shared with the brand for this wave yet.');
+    }
+
+    public static function noRecipients(): self
+    {
+        return new self(422, 'portal.no_recipients', 'The brand has no one to tell: nobody with access.');
+    }
+
+    public static function tooOften(): self
+    {
+        return new self(429, 'portal.notify_too_often', 'The brand was told a moment ago. Try again later.');
+    }
 }

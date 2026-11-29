@@ -16,4 +16,8 @@ return [
         'intro' => 'Il tuo codice è:',
         'expiry' => 'Vale per :minutes minuti e una sola volta. Se non lo hai richiesto, ignora questa e-mail: senza il codice nessuno può accedere.',
     ],
+    'work_ready' => [
+        'subject' => 'C\'è del nuovo lavoro per :brand su Catalyst',
+        'body' => ':agency ha condiviso nuovo lavoro per :brand su Catalyst. Apri il portale per vederlo.',
+    ],
 ];

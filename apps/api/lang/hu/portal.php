@@ -16,4 +16,8 @@ return [
         'intro' => 'A kódod:',
         'expiry' => ':minutes percig érvényes, és csak egyszer használható. Ha nem kérted, hagyd figyelmen kívül ezt az e-mailt: kód nélkül senki sem tud belépni.',
     ],
+    'work_ready' => [
+        'subject' => 'Új munka vár rád a Catalysten a(z) :brand számára',
+        'body' => ':agency új munkát osztott meg a(z) :brand számára a Catalysten. Nyisd meg a portált, és nézd meg.',
+    ],
 ];

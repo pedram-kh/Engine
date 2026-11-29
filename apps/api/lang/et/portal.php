@@ -16,4 +16,8 @@ return [
         'intro' => 'Sinu kood on:',
         'expiry' => 'See kehtib :minutes minutit ja ainult üks kord. Kui sa seda ei küsinud, ignoreeri seda e-kirja: ilma koodita ei saa keegi sisse logida.',
     ],
+    'work_ready' => [
+        'subject' => 'Catalystis ootab sind uus töö brändile :brand',
+        'body' => ':agency jagas Catalystis uut tööd brändile :brand. Ava portaal, et seda vaadata.',
+    ],
 ];

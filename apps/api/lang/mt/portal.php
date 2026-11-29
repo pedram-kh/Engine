@@ -16,4 +16,8 @@ return [
         'intro' => 'Il-kodiċi tiegħek huwa:',
         'expiry' => 'Jaħdem għal :minutes minuti u darba biss. Jekk ma talabtux, injora din l-email: ħadd ma jista’ jidħol mingħajr il-kodiċi.',
     ],
+    'work_ready' => [
+        'subject' => 'Hemm xogħol ġdid għal :brand fuq Catalyst',
+        'body' => ':agency qasam xogħol ġdid għal :brand fuq Catalyst. Iftaħ il-portal biex tarah.',
+    ],
 ];

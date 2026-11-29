@@ -71,6 +71,7 @@ Route::middleware(['auth:web', 'tenancy.agency', 'tenancy'])
         Route::put('brands/{brand}/waves/{wave}/client-sharing/sections', [ClientSharingController::class, 'section'])->withTrashed()->name('client-sharing.section');
         Route::put('brands/{brand}/waves/{wave}/client-sharing/creators/{slot}', [ClientSharingController::class, 'creator'])->withTrashed()->name('client-sharing.creator');
         Route::put('brands/{brand}/waves/{wave}/client-sharing/concepts/{concept}', [ClientSharingController::class, 'concept'])->withTrashed()->name('client-sharing.concept');
+        Route::post('brands/{brand}/waves/{wave}/client-notify', [ClientSharingController::class, 'notify'])->withTrashed()->name('client-sharing.notify');
 
         // PL-4.2 (S7): PREVIEW AS CLIENT. The same builder as the portal, on the agency stack: any agency role, no client session, never a "seen" row.
         Route::get('brands/{brand}/client-preview', [ClientPreviewController::class, 'home'])->withTrashed()->name('client-preview.home');
