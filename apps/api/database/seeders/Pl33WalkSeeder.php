@@ -21,6 +21,7 @@ use App\Modules\Strategy\Models\WaveStrategyNote;
 use App\Modules\Strategy\Models\WaveUsp;
 use App\Modules\Strategy\Services\ConceptImageStorage;
 use App\Modules\Strategy\Services\ScriptDecisionService;
+use App\Modules\Strategy\Services\ScriptLanguageService;
 use App\Modules\Strategy\Services\ScriptLineService;
 use App\Modules\Strategy\Services\ScriptService;
 use App\Modules\Strategy\Services\ScriptStatusService;
@@ -117,7 +118,12 @@ final class Pl33WalkSeeder extends Seeder
         $send->send($brand, $wave, $admin, $a1->ulid);
         $decide->record($brand, $wave, $admin, $a1->ulid, 1, ['status' => 'approved', 'client_name' => 'Anna K.', 'expected_latest_number' => 1]);
         $slot = WaveCreator::query()->where('wave_id', $wave->id)->whereIn('creator_id', Creator::query()->where('display_name', 'Astrid Lindqvist')->select('id'))->firstOrFail();
-        app(ScriptService::class)->create($brand, $wave, $admin, $slot->ulid);
+        $a2 = app(ScriptService::class)->create($brand, $wave, $admin, $slot->ulid);
+
+        // Astrid 2: sent and sent back with a long, multi-line comment (the banner scrolls after about eight lines).
+        $send->send($brand, $wave, $admin, $a2->ulid);
+        $comment = implode("\n", array_map(static fn (int $n): string => "Point {$n}: name the product in the first two seconds.", range(1, 11)));
+        $decide->record($brand, $wave, $admin, $a2->ulid, 1, ['status' => 'changes_requested', 'client_name' => 'Erik N.', 'comment' => $comment, 'expected_latest_number' => 1]);
     }
 
     private function script(Wave $wave, string $creator, int $nth): WaveScript
@@ -137,6 +143,10 @@ final class Pl33WalkSeeder extends Seeder
             ['name' => 'Slovakia', 'code' => 'SK', 'countries' => ['SK']],
             ['name' => 'Nordics', 'code' => 'NOR', 'countries' => ['SE', 'NO', 'DK', 'FI']],
         ])->create(['name' => self::SOURCE_WAVE, 'go_live_on' => '2026-09-01', 'created_by_user_id' => $admin->id]);
+
+        // The Slovak market writes its scripts in Slovak as well as English (English is implicit), so a copy visibly carries it over.
+        $skUlid = (string) WaveMarket::withoutGlobalScopes()->where('wave_id', $wave->id)->where('code', 'SK')->value('ulid');
+        app(ScriptLanguageService::class)->set($brand, $wave, $admin, $skUlid, ['sk']);
 
         $usps = [];
         foreach (['Category entry points', 'Affordability', 'Selection'] as $title) {

@@ -234,3 +234,26 @@ it('S10: any flag off is 404 and another agency is 404, on all three copy routes
         S::call($w['staff'], $m, S::u($w, $s))->assertNotFound();
     }
 });
+
+it('FIX 5: the local script languages of a market are copied to the market with the same code, in order; the source keeps its own', function (): void {
+    [$w] = wcSource();
+    $sourceSk = (int) DB::table('wave_markets')->where('wave_id', $w['wave']->id)->where('code', 'SK')->value('id');
+    foreach (['sk' => 0, 'hu' => 1] as $language => $position) {
+        DB::table('wave_market_script_languages')->insert([
+            'agency_id' => $w['agency']->id, 'wave_id' => $w['wave']->id, 'market_id' => $sourceSk,
+            'language' => $language, 'position' => $position, 'created_at' => now(), 'updated_at' => now(),
+        ]);
+    }
+
+    $res = wcCreate($w, ['wave' => $w['wave']->ulid])->assertCreated();
+    wcRearm();
+    $new = Wave::query()->where('ulid', $res->json('data.id'))->firstOrFail();
+    $languagesOf = static fn (int $waveId, string $code): array => DB::table('wave_market_script_languages as l')
+        ->join('wave_markets as m', 'm.id', '=', 'l.market_id')
+        ->where('l.wave_id', $waveId)->where('m.code', $code)->orderBy('l.position')->pluck('l.language')->all();
+
+    expect($languagesOf($new->id, 'SK'))->toBe(['sk', 'hu'])
+        ->and($languagesOf($new->id, 'RO'))->toBe([])
+        ->and($languagesOf($new->id, 'DE'))->toBe([])
+        ->and($languagesOf($w['wave']->id, 'SK'))->toBe(['sk', 'hu']);
+});
