@@ -1,5 +1,14 @@
 # PL-3.4 Plan: release a creator from a wave
 
+> **NOT BUILT — input for PL-6.** Pedram's rulings of 2026-11-29 moved this chunk out of PL-3. Nothing below was built. The rulings overturn these recommendations of this plan:
+>
+> - **Ruling 2 overturns "Remove and Replace refuse live creators"** (B1 rows 4 to 9 for Remove, B2, reading R1 and R2, Open question Q1). Remove and Replace in a wave stay silent **as built** (PL-3.1): they never notify the creator and never end the creator's place in the campaign as a side effect, for invited and accepted creators too.
+> - **Ruling 4 overturns the wording "released"** everywhere (the action name, the notice, the banner, the chip, the audit verb `assignment.released`, the notification type). The wording is "not selected for this campaign".
+> - **Ruling 3 overturns "the notification is part of Release"** (B3 step 14, B4). Telling a creator they are out is a separate, deliberate act, at a moment the agency chooses (typically once the brand has approved the final creators), and it can go to all remaining candidates together. No wave action sends it.
+> - **Rulings 1 and 5 add what this plan did not have:** until the brand says yes, an invited or accepted creator is only a candidate, and the invite and the accept must read "you are a candidate, subject to the brand's approval", not "you are booked".
+>
+> What stays useful for PL-6: B2 (a new end transition is better than reusing erasure's `cancel()`, which cannot be reused), the re-invite edge after "not selected", B3's "notify after commit" rule, the fixed reason codes versus no free text in audit, B7 (one additive table), the residual race (now tech-debt row 74), and the list of what hangs on an assignment in the inventory (A2). The full list of open items carried to PL-6 is in `production-line-sprints.md`.
+
 **Date:** 2026-11-29. **Branch:** `pl` at `b59da79f`. Companion to `docs/reviews/pl-3-4-inventory.md` (cited as **Inv. A1** to **A8**). **Documents only: no code written, nothing pushed, no database touched.**
 
 **PROD-DATA RISK for this prompt: none** (two markdown files). **For the chunk when built: low**, see B12. Nothing from `pl` is merged or deployed; `main` is at `09169b5a`.
