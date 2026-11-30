@@ -112,36 +112,36 @@ final class Pl42WalkSeeder extends Seeder
     }
 
     /**
-     * PL-4.2 fix 5, visible both ways at the walk: Lucia's script 4 was SENT with an empty hook B and not a word of Hungarian (so the client
-     * sees hooks A and C, two language columns, and no empty rows); script 5 was sent with text in all three languages and every field filled.
+     * PL-4.2 fix 5, visible both ways at the walk. Martin's script 2 was SENT with an empty hook B and not a word of Hungarian (the client
+     * sees hooks A and C, two language columns, no empty rows); Lucia's script 2 got a newer SENT version (v2) with text in all three languages
+     * and every field filled. (A creator holds at most three scripts, Martin's script 3 stays never sent, and the Nordics do not share Scripts.)
      */
     private function emptyAndFullScripts(Agency $agency, Wave $wave): void
     {
-        $lucia = self::luciaSlot($wave);
-        $base = ['wave_id' => $wave->id, 'agency_id' => $agency->id, 'market_id' => $lucia->market_id, 'creator_id' => $lucia->creator_id, 'wave_creator_id' => $lucia->id];
         $content = static fn (int $number, array $languages, array $hooks, array $lines): array => [
-            'v' => 1, 'script' => ['number' => $number], 'brief' => ['setting' => 'A kitchen at lunchtime.'], 'languages' => $languages, 'hooks' => $hooks, 'lines' => $lines,
+            'v' => 1, 'script' => ['number' => $number, 'walk' => 'pl42-fix5'], 'brief' => ['setting' => 'A kitchen at lunchtime.'], 'languages' => $languages, 'hooks' => $hooks, 'lines' => $lines,
         ];
-        $sets = [
-            4 => $content(4, ['en', 'sk', 'hu'], [
-                ['letter' => 'A', 'texts' => ['audio' => ['en' => 'Lunch for the whole floor?', 'sk' => 'Obed pre celé poschodie?', 'hu' => ''], 'overlay' => ['en' => 'One order']], 'visual_description' => 'Close-up of the bag.', 'images' => []],
-                ['letter' => 'B', 'texts' => ['audio' => ['en' => '', 'sk' => ''], 'overlay' => []], 'visual_description' => '', 'images' => []],
-                ['letter' => 'C', 'texts' => ['audio' => ['en' => 'Everyone eats.', 'sk' => 'Každý sa naje.'], 'overlay' => []], 'visual_description' => null, 'images' => []],
-            ], [
-                ['number' => 1, 'cta' => false, 'texts' => ['en' => 'Order once.', 'sk' => 'Objednaj raz.', 'hu' => ''], 'visual_description' => 'Wide shot.', 'broll' => [['code' => '1_1', 'description' => '']], 'images' => []],
-            ]),
-            5 => $content(5, ['en', 'sk', 'hu'], [
-                ['letter' => 'A', 'texts' => ['audio' => ['en' => 'Lunch for the whole floor?', 'sk' => 'Obed pre celé poschodie?', 'hu' => 'Ebéd az egész emeletnek?'], 'overlay' => ['en' => 'One order', 'sk' => 'Jedna objednávka', 'hu' => 'Egy rendelés']], 'visual_description' => 'Close-up of the bag.', 'images' => []],
-            ], [
-                ['number' => 1, 'cta' => true, 'texts' => ['en' => 'Order once.', 'sk' => 'Objednaj raz.', 'hu' => 'Rendelj egyszer.'], 'visual_description' => 'Wide shot.', 'broll' => [['code' => '1_1', 'description' => 'Hands unpacking the bags.']], 'images' => []],
-            ]),
-        ];
-        foreach ($sets as $number => $body) {
-            if (WaveScript::query()->where('wave_id', $wave->id)->where('wave_creator_id', $lucia->id)->where('number', $number)->exists()) {
-                continue;
+        $empty = $content(2, ['en', 'sk', 'hu'], [
+            ['letter' => 'A', 'texts' => ['audio' => ['en' => 'Lunch for the whole floor?', 'sk' => 'Obed pre celé poschodie?', 'hu' => ''], 'overlay' => ['en' => 'One order']], 'visual_description' => 'Close-up of the bag.', 'images' => []],
+            ['letter' => 'B', 'texts' => ['audio' => ['en' => '', 'sk' => ''], 'overlay' => []], 'visual_description' => '', 'images' => []],
+            ['letter' => 'C', 'texts' => ['audio' => ['en' => 'Everyone eats.', 'sk' => 'Každý sa naje.'], 'overlay' => []], 'visual_description' => null, 'images' => []],
+        ], [
+            ['number' => 1, 'cta' => false, 'texts' => ['en' => 'Order once.', 'sk' => 'Objednaj raz.', 'hu' => ''], 'visual_description' => 'Wide shot.', 'broll' => [['code' => '1_1', 'description' => '']], 'images' => []],
+        ]);
+        $full = $content(2, ['en', 'sk', 'hu'], [
+            ['letter' => 'A', 'texts' => ['audio' => ['en' => 'Lunch for the whole floor?', 'sk' => 'Obed pre celé poschodie?', 'hu' => 'Ebéd az egész emeletnek?'], 'overlay' => ['en' => 'One order', 'sk' => 'Jedna objednávka', 'hu' => 'Egy rendelés']], 'visual_description' => 'Close-up of the bag.', 'images' => []],
+        ], [
+            ['number' => 1, 'cta' => true, 'texts' => ['en' => 'Order once.', 'sk' => 'Objednaj raz.', 'hu' => 'Rendelj egyszer.'], 'visual_description' => 'Wide shot.', 'broll' => [['code' => '1_1', 'description' => 'Hands unpacking the bags.']], 'images' => []],
+        ]);
+        foreach ([['Martin Kováč', 2, $empty], ['Lucia Horváthová', 2, $full]] as [$name, $number, $body]) {
+            $slot = WaveCreator::withoutGlobalScopes()->where('wave_id', $wave->id)->whereIn('creator_id', Creator::query()->where('display_name', $name)->select('id'))->firstOrFail();
+            $script = WaveScript::query()->withoutGlobalScopes()->where('wave_creator_id', $slot->id)->where('number', $number)->first()
+                ?? WaveScript::factory()->create(['wave_id' => $wave->id, 'agency_id' => $agency->id, 'market_id' => $slot->market_id, 'creator_id' => $slot->creator_id, 'wave_creator_id' => $slot->id, 'number' => $number]);
+            // Idempotent: the version this seeder adds carries a marker.
+            $latest = WaveScriptVersion::query()->withoutGlobalScopes()->where('script_id', $script->id)->orderByDesc('number')->first();
+            if (($latest->content['script']['walk'] ?? null) !== 'pl42-fix5') {
+                WaveScriptVersion::factory()->create(['script_id' => $script->id, 'creator_id' => $slot->creator_id, 'content' => $body]);
             }
-            $script = WaveScript::factory()->create([...$base, 'number' => $number]);
-            WaveScriptVersion::factory()->create(['script_id' => $script->id, 'creator_id' => $lucia->creator_id, 'content' => $body]);
         }
     }
 

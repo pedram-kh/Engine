@@ -113,9 +113,9 @@ it('shows only what is ticked and put forward: creators, concepts, the latest se
 
     // Lucia's script 1 shows the SENT copy, not the draft edited since; Martin's script 1 shows version 2 (the one sent for him).
     $lucia = $creators[0]['scripts'];
-    expect(array_column($lucia, 'number'))->toBe([1, 2, 4, 5]); // the archived third one is gone; 4 and 5 are the fix-5 walk scripts
+    expect(array_column($lucia, 'number'))->toBe([1, 2]); // the archived third one is gone
     $martin = $creators[1]['scripts'];
-    expect($martin)->toHaveCount(1)->and($martin[0]['version'])->toBe(2)->and($martin[0]['decision'])->toBeNull(); // never-sent scripts are not shown
+    expect($martin)->toHaveCount(2)->and($martin[0]['version'])->toBe(2)->and($martin[0]['decision'])->toBeNull(); // script 3 was never sent and is not shown; script 2 is the fix-5 walk script
 });
 
 it('answers the same 404 for unshared, unticked, foreign, other-brand, other-agency and missing ids', function (): void {
@@ -180,7 +180,7 @@ it('stops showing a section the moment it is switched off, and a creator or conc
     $second = $lucia['scripts'][1]['id'];
     WaveScript::query()->withoutGlobalScopes()->where('ulid', $second)->update(['wave_creator_id' => null, 'archived_at' => now()]);
     $a->get("waves/{$wv}/markets/{$sk}/creators/{$lucia['id']}/scripts/{$second}")->assertNotFound();
-    expect($a->get("waves/{$wv}/markets/{$sk}/creators")->json('data.0.scripts'))->toHaveCount(3);
+    expect($a->get("waves/{$wv}/markets/{$sk}/creators")->json('data.0.scripts'))->toHaveCount(1);
 });
 
 it('shows a person of the same brand the same, and a person of another brand only their own wave', function (): void {
@@ -217,24 +217,27 @@ function portalPathsFor(array $w): array
 it('shows nothing empty to the client: an empty hook is dropped (letters kept), a language with no text anywhere is dropped, a blank row is not sent', function (): void {
     $w = PortalWorld::build();
     $a = $w['anna'];
-    $base = "waves/{$w['wave']->ulid}/markets/{$w['sk']}/creators";
-    $lucia = collect($a->get($base)->json('data'))->firstWhere('name', 'Lucia Horváthová');
-    $scripts = collect($lucia['scripts']);
-    $body = fn (int $n): array => $a->get("{$base}/{$lucia['id']}/scripts/{$scripts->firstWhere('number', $n)['id']}")->assertOk()->json('data');
+    $body = function (string $market, string $name, int $number) use ($a, $w): array {
+        $base = "waves/{$w['wave']->ulid}/markets/{$market}/creators";
+        $creator = collect($a->get($base)->json('data'))->firstWhere('name', $name);
+        $script = collect($creator['scripts'])->firstWhere('number', $number);
 
-    // Script 4 was sent with an empty hook B and not a word of Hungarian.
-    $four = $body(4);
-    expect($four['languages'])->toBe(['en', 'sk'])
-        ->and(array_column($four['hooks'], 'letter'))->toBe(['A', 'C'])
-        ->and(array_keys($four['hooks'][0]['audio']))->toBe(['en', 'sk'])
-        ->and(array_keys($four['lines'][0]['texts']))->toBe(['en', 'sk'])
-        ->and($four['lines'][0]['broll'])->toBe([])      // a B-roll with no description is not sent
-        ->and($four['hooks'][1]['visual_description'])->toBeNull();
+        return $a->get("{$base}/{$creator['id']}/scripts/{$script['id']}")->assertOk()->json('data');
+    };
 
-    // Script 5 has text in all three languages and every field filled: nothing is taken away.
-    $five = $body(5);
-    expect($five['languages'])->toBe(['en', 'sk', 'hu'])
-        ->and($five['hooks'])->toHaveCount(1)
-        ->and(array_keys($five['hooks'][0]['overlay']))->toBe(['en', 'sk', 'hu'])
-        ->and($five['lines'][0]['broll'])->toHaveCount(1);
+    // Martin's script 2 was sent with an empty hook B and not a word of Hungarian.
+    $two = $body($w['sk'], 'Martin Kováč', 2);
+    expect($two['languages'])->toBe(['en', 'sk'])
+        ->and(array_column($two['hooks'], 'letter'))->toBe(['A', 'C'])
+        ->and(array_keys($two['hooks'][0]['audio']))->toBe(['en', 'sk'])
+        ->and(array_keys($two['lines'][0]['texts']))->toBe(['en', 'sk'])
+        ->and($two['lines'][0]['broll'])->toBe([])      // a B-roll with no description is not sent
+        ->and($two['hooks'][1]['visual_description'])->toBeNull();
+
+    // Lucia's script 2 (a newer sent version) has text in all three languages and every field filled: nothing is taken away.
+    $three = $body($w['sk'], 'Lucia Horváthová', 2);
+    expect($three['languages'])->toBe(['en', 'sk', 'hu'])
+        ->and($three['hooks'])->toHaveCount(1)
+        ->and(array_keys($three['hooks'][0]['overlay']))->toBe(['en', 'sk', 'hu'])
+        ->and($three['lines'][0]['broll'])->toHaveCount(1);
 });
