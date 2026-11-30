@@ -219,8 +219,8 @@ it('shows nothing empty to the client: an empty hook is dropped (letters kept), 
     $a = $w['anna'];
     $body = function (string $market, string $name, int $number) use ($a, $w): array {
         $base = "waves/{$w['wave']->ulid}/markets/{$market}/creators";
-        $creator = collect($a->get($base)->json('data'))->firstWhere('name', $name);
-        $script = collect($creator['scripts'])->firstWhere('number', $number);
+        $creator = current(array_filter((array) $a->get($base)->json('data'), static fn (array $c): bool => $c['name'] === $name));
+        $script = current(array_filter($creator['scripts'], static fn (array $s): bool => $s['number'] === $number));
 
         return $a->get("{$base}/{$creator['id']}/scripts/{$script['id']}")->assertOk()->json('data');
     };

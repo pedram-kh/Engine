@@ -562,7 +562,17 @@ final class SharedWaveView
             return false;
         }));
         $languages = $withText === [] ? array_slice($declared, 0, 1) : $withText;
-        $only = static fn (mixed $texts): array => array_intersect_key((array) $texts, array_flip($languages));
+        // In the order of `languages` (PostgreSQL's jsonb hands object keys back sorted, not as stored).
+        $only = static function (mixed $texts) use ($languages): array {
+            $out = [];
+            foreach ($languages as $lang) {
+                if (array_key_exists($lang, (array) $texts)) {
+                    $out[$lang] = ((array) $texts)[$lang];
+                }
+            }
+
+            return $out;
+        };
 
         $hooks = [];
         foreach ((array) ($c['hooks'] ?? []) as $h) {
