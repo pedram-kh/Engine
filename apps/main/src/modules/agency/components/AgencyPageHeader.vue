@@ -113,18 +113,19 @@ defineProps<{
   gap: var(--space-3, 12px);
 }
 
-/* A phone: the buttons go under the title instead of squeezing it into a column of one word per line. */
+/* A phone: the buttons go under the title instead of squeezing it into a column of one word per line.
+   Only on the header that carries the client-share buttons, so every other page (and the flag-off app) is untouched. */
 @media (max-width: 599px) {
-  .agency-page-header {
+  .agency-page-header:has([data-test='strategy-preview-btn']) {
     flex-wrap: wrap;
     align-items: flex-start;
   }
 
-  .agency-page-header__lead {
+  .agency-page-header:has([data-test='strategy-preview-btn']) .agency-page-header__lead {
     flex: 1 1 100%;
   }
 
-  .agency-page-header__actions {
+  .agency-page-header:has([data-test='strategy-preview-btn']) .agency-page-header__actions {
     flex-wrap: wrap;
   }
 }
