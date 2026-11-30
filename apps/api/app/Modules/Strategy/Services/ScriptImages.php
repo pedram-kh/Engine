@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Modules\Strategy\Services;
 
 use App\Modules\Strategy\Models\WaveScript;
-use App\Modules\Strategy\Models\WaveScriptDecision;
 use App\Modules\Strategy\Models\WaveScriptImage;
 use App\Modules\Strategy\Models\WaveScriptVersionImage;
 use App\Modules\Strategy\StrategyLimits;
@@ -152,7 +151,7 @@ final class ScriptImages
      */
     public static function purgeVersions(int $scriptId): array
     {
-        $decisions = WaveScriptDecision::query()->where('script_id', $scriptId)->delete();
+        $decisions = ClientAnswers::scriptPurge($scriptId);
         $versions = DB::table('wave_script_versions')->where('script_id', $scriptId)->delete();
 
         return ['versions' => (int) $versions, 'decisions' => (int) $decisions];

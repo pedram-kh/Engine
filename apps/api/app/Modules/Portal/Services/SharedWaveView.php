@@ -24,6 +24,7 @@ use App\Modules\Strategy\Models\WaveScriptDecision;
 use App\Modules\Strategy\Models\WaveScriptVersion;
 use App\Modules\Strategy\Models\WaveScriptVersionImage;
 use App\Modules\Strategy\Models\WaveUsp;
+use App\Modules\Strategy\Services\ClientAnswers;
 use App\Modules\Strategy\Services\ConceptLinkRules;
 use App\Modules\Waves\Models\Wave;
 use App\Modules\Waves\Models\WaveMarket;
@@ -206,10 +207,11 @@ final class SharedWaveView
         }
         $ticked = WaveClientConcept::query()->where('wave_id', $wave->id)->where('market_id', $market->id)->pluck('concept_id');
         $concepts = WaveConcept::query()->where('wave_id', $wave->id)->where('market_id', $market->id)->whereIn('id', $ticked)
-            ->orderBy('position')->orderBy('id')->with(['persona', 'chips.usp', 'images', 'links', 'decisions'])->get();
+            ->orderBy('position')->orderBy('id')->with(['persona', 'chips.usp', 'images', 'links'])->get();
+        $newest = ClientAnswers::conceptLatest(array_map('intval', $concepts->modelKeys()));
 
-        $rows = $concepts->map(static function (WaveConcept $c): array {
-            $latest = $c->decisions->last();
+        $rows = $concepts->map(static function (WaveConcept $c) use ($newest): array {
+            $latest = $newest[$c->id] ?? null;
 
             return [
                 'id' => $c->ulid,
@@ -487,7 +489,7 @@ final class SharedWaveView
 
     private function latestCreatorDecision(WaveCreator $slot): ?WaveCreatorDecision
     {
-        return WaveCreatorDecision::query()->where('wave_creator_id', $slot->id)->orderByDesc('id')->first();
+        return ClientAnswers::creatorNewest($slot->id);
     }
 
     /**
@@ -516,7 +518,7 @@ final class SharedWaveView
 
     private function latestScriptDecision(WaveScriptVersion $version): ?WaveScriptDecision
     {
-        return WaveScriptDecision::query()->where('version_id', $version->id)->orderByDesc('id')->first();
+        return ClientAnswers::scriptNewestOfVersion($version->id);
     }
 
     /**

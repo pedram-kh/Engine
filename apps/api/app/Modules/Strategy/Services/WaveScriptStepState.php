@@ -7,7 +7,6 @@ namespace App\Modules\Strategy\Services;
 use App\Modules\Strategy\Enums\ScriptStatus;
 use App\Modules\Strategy\Models\WaveCreator;
 use App\Modules\Strategy\Models\WaveScript;
-use App\Modules\Strategy\Models\WaveScriptDecision;
 use App\Modules\Strategy\Models\WaveScriptVersion;
 use App\Modules\Waves\Models\Wave;
 
@@ -82,10 +81,7 @@ final class WaveScriptStepState
         $approvedIds = $scripts->filter(static fn (WaveScript $s): bool => $s->status === ScriptStatus::Approved)->pluck('id')->all();
         $revisionAtApproval = [];
         if ($approvedIds !== []) {
-            $versionOf = [];
-            foreach (WaveScriptDecision::query()->whereIn('script_id', $approvedIds)->where('status', 'approved')->orderBy('id')->get(['script_id', 'version_id']) as $d) {
-                $versionOf[$d->script_id] = $d->version_id;
-            }
+            $versionOf = ClientAnswers::scriptApprovedVersionIds(array_map('intval', $approvedIds));
             $revisions = WaveScriptVersion::query()->whereIn('id', array_values($versionOf))->pluck('script_revision', 'id');
             foreach ($versionOf as $scriptId => $versionId) {
                 $revisionAtApproval[$scriptId] = $revisions[$versionId] ?? null;

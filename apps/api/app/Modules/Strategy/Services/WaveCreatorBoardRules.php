@@ -14,7 +14,6 @@ use App\Modules\Campaigns\Models\CampaignAssignment;
 use App\Modules\Identity\Models\User;
 use App\Modules\Strategy\Enums\CreatorDecisionStatus;
 use App\Modules\Strategy\Models\WaveCreator;
-use App\Modules\Strategy\Models\WaveCreatorDecision;
 use App\Modules\Waves\Models\Wave;
 use Illuminate\Support\Facades\DB;
 
@@ -52,7 +51,7 @@ final class WaveCreatorBoardRules
         [$assignment, $card] = $found;
         $stage = $card->column?->stage_key;
 
-        $latest = WaveCreatorDecision::query()->where('wave_creator_id', $slot->id)->orderByDesc('id')->first(['id', 'status']);
+        $latest = ClientAnswers::creatorNewest($slot->id);
         if ($latest === null) {
             return $none;
         }

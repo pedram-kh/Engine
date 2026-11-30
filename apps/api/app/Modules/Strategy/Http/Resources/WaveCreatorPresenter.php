@@ -12,6 +12,7 @@ use App\Modules\Strategy\Models\WaveCreator;
 use App\Modules\Strategy\Models\WaveCreatorDecision;
 use App\Modules\Strategy\Models\WavePersona;
 use App\Modules\Strategy\Notes\NoteService;
+use App\Modules\Strategy\Services\ClientAnswers;
 use App\Modules\Strategy\Services\WaveCreatorSource;
 use App\Modules\Strategy\Services\WaveCreatorStatus;
 use App\Modules\Strategy\Services\WaveCreatorStepState;
@@ -47,7 +48,7 @@ final class WaveCreatorPresenter
             ->with('column:id,name,stage_key')->whereIn('assignment_id', $assignments->pluck('id')->all())->get()->keyBy('assignment_id');
 
         /** @var Collection<int, Collection<int, WaveCreatorDecision>> $decisions */
-        $decisions = WaveCreatorDecision::query()->where('wave_id', $wave->id)->with('recordedBy:id,name')->orderByDesc('id')->get()->groupBy('wave_creator_id');
+        $decisions = ClientAnswers::creatorHistoryByWave($wave->id);
 
         $noteCounts = NoteService::creatorCounts($wave);
         $marketRows = [];

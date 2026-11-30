@@ -93,11 +93,11 @@ final class ConceptDecisionService
     {
         $concept = $this->concepts->find($wave, $conceptUlid);
 
-        return WaveConceptDecision::query()->where('concept_id', $concept->id)->with('recordedBy:id,ulid,name')->orderByDesc('id')->get();
+        return ClientAnswers::conceptHistory($concept->id);
     }
 
     public static function latest(WaveConcept $concept): ?WaveConceptDecision
     {
-        return WaveConceptDecision::query()->where('concept_id', $concept->id)->with('recordedBy:id,ulid,name')->orderByDesc('id')->first();
+        return ClientAnswers::conceptNewest($concept->id);
     }
 }

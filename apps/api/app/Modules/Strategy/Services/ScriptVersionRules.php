@@ -6,7 +6,6 @@ namespace App\Modules\Strategy\Services;
 
 use App\Modules\Strategy\Enums\ScriptStatus;
 use App\Modules\Strategy\Models\WaveScript;
-use App\Modules\Strategy\Models\WaveScriptDecision;
 use App\Modules\Strategy\Models\WaveScriptVersion;
 
 /**
@@ -65,8 +64,8 @@ final class ScriptVersionRules
         }
         $numbers = WaveScriptVersion::query()->whereIn('script_id', $scriptIds)->pluck('number', 'id')->all();
         $out = [];
-        foreach (WaveScriptDecision::query()->whereIn('script_id', $scriptIds)->where('status', 'approved')->orderBy('id')->get(['script_id', 'version_id']) as $d) {
-            $out[$d->script_id] = (int) ($numbers[$d->version_id] ?? 0);
+        foreach (ClientAnswers::scriptApprovedVersionIds($scriptIds) as $scriptId => $versionId) {
+            $out[$scriptId] = (int) ($numbers[$versionId] ?? 0);
         }
 
         return $out;
@@ -78,8 +77,8 @@ final class ScriptVersionRules
         if ($script->status !== ScriptStatus::Approved) {
             return null;
         }
-        $decision = WaveScriptDecision::query()->where('script_id', $script->id)->where('status', 'approved')->orderByDesc('id')->first();
+        $versionId = ClientAnswers::scriptApprovedVersionIds([$script->id])[$script->id] ?? null;
 
-        return $decision === null ? null : WaveScriptVersion::query()->whereKey($decision->version_id)->first();
+        return $versionId === null ? null : WaveScriptVersion::query()->whereKey($versionId)->first();
     }
 }

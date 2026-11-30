@@ -10,6 +10,7 @@ use App\Modules\Strategy\Models\WaveScript;
 use App\Modules\Strategy\Models\WaveScriptDecision;
 use App\Modules\Strategy\Models\WaveScriptVersion;
 use App\Modules\Strategy\Models\WaveScriptVersionImage;
+use App\Modules\Strategy\Services\ClientAnswers;
 use Illuminate\Support\Collection;
 
 /**
@@ -28,7 +29,7 @@ final class ScriptVersionPresenter
     public static function list(WaveScript $script): array
     {
         $versions = WaveScriptVersion::query()->where('script_id', $script->id)->orderByDesc('number')->get();
-        $decisions = WaveScriptDecision::query()->where('script_id', $script->id)->orderBy('id')->get()->groupBy('version_id');
+        $decisions = ClientAnswers::scriptDecisionsOfScript($script->id)->groupBy('version_id');
         $users = User::query()->whereIn('id', $versions->pluck('sent_by_user_id')->filter()->unique()->all())->pluck('name', 'id');
         $creators = Creator::query()->whereIn('id', $versions->pluck('creator_id')->unique()->all())->get()->keyBy('id');
 
@@ -43,7 +44,7 @@ final class ScriptVersionPresenter
     public static function one(WaveScriptVersion $version, WaveScript $script): array
     {
         $users = User::query()->whereIn('id', array_filter([$version->sent_by_user_id]))->pluck('name', 'id')->all();
-        $decisions = WaveScriptDecision::query()->where('version_id', $version->id)->orderBy('id')->get();
+        $decisions = ClientAnswers::scriptDecisionsOfVersion($version->id);
         $creator = Creator::query()->find($version->creator_id);
 
         return self::summary($version, $script, $users, $creator, $decisions) + [

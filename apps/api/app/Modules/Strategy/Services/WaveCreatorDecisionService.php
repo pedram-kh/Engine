@@ -94,6 +94,6 @@ final class WaveCreatorDecisionService
     {
         $slot = $this->creators->find($wave, $slotUlid);
 
-        return WaveCreatorDecision::query()->where('wave_creator_id', $slot->id)->with('recordedBy:id,name')->orderByDesc('id')->get();
+        return ClientAnswers::creatorHistory($slot->id);
     }
 }

@@ -13,7 +13,6 @@ use App\Modules\Strategy\Enums\ConceptStatus;
 use App\Modules\Strategy\Enums\FunnelStage;
 use App\Modules\Strategy\Enums\MatrixLevel;
 use App\Modules\Strategy\Models\WaveConcept;
-use App\Modules\Strategy\Models\WaveConceptDecision;
 use App\Modules\Strategy\Models\WaveConceptImage;
 use App\Modules\Strategy\Models\WaveConceptLink;
 use App\Modules\Strategy\Models\WaveConceptUsp;
@@ -77,14 +76,10 @@ final class ConceptService
         ]);
 
         $ids = $concepts->modelKeys();
-        $latest = WaveConceptDecision::query()
-            ->whereIn('id', static fn ($q) => $q->from('wave_concept_decisions')->selectRaw('max(id)')->whereIn('concept_id', $ids)->groupBy('concept_id'))
-            ->with('recordedBy:id,ulid,name')
-            ->get()
-            ->keyBy('concept_id');
+        $latest = ClientAnswers::conceptLatest(array_map('intval', $ids));
 
         foreach ($concepts as $concept) {
-            $concept->setRelation('latestDecision', $latest->get($concept->id));
+            $concept->setRelation('latestDecision', $latest[$concept->id] ?? null);
         }
 
         return $concepts;
@@ -549,7 +544,7 @@ final class ConceptService
         $chips = WaveConceptUsp::query()->where('concept_id', $concept->id)->delete();
         $images = WaveConceptImage::query()->where('concept_id', $concept->id)->delete();
         $links = WaveConceptLink::query()->where('concept_id', $concept->id)->delete();
-        $decisions = WaveConceptDecision::query()->where('concept_id', $concept->id)->delete();
+        $decisions = ClientAnswers::conceptPurge($concept->id);
         $concept->delete();
 
         return ['chips_removed' => $chips, 'images_removed' => $images, 'links_removed' => $links, 'decisions_removed' => $decisions];

@@ -54,7 +54,7 @@ return new class extends Migration
         }
         Schema::table('wave_strategy_notes', function (Blueprint $table): void {
             if (DB::getDriverName() !== 'pgsql') {
-                $table->dropForeign('fk_wave_strategy_notes_parent');
+                $table->dropForeign(['parent_note_id']);
             }
             $table->dropColumn('parent_note_id');
         });

@@ -4,9 +4,7 @@ declare(strict_types=1);
 
 namespace App\Modules\Strategy\Services;
 
-use App\Modules\Strategy\Enums\CreatorDecisionStatus;
 use App\Modules\Strategy\Models\WaveCreator;
-use App\Modules\Strategy\Models\WaveCreatorDecision;
 use App\Modules\Waves\Models\Wave;
 
 /**
@@ -88,10 +86,7 @@ final class WaveCreatorStepState
         ['applications' => $applications, 'assignments' => $assignments] = WaveCreatorSource::maps($wave, WaveCreatorSource::campaign($wave));
 
         /** @var array<int, bool> $approved wave creator id => the newest decision is Approved */
-        $approved = [];
-        foreach (WaveCreatorDecision::query()->where('wave_id', $wave->id)->orderBy('id')->get(['wave_creator_id', 'status']) as $d) {
-            $approved[$d->wave_creator_id] = $d->status === CreatorDecisionStatus::Approved;
-        }
+        $approved = ClientAnswers::creatorApprovedByWave($wave->id);
 
         $by = [];
         foreach ($slots as $slot) {
