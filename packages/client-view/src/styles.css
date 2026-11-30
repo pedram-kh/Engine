@@ -28,7 +28,7 @@
   line-height: 20px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 20px; /* the frames' content column: 20 px between the rows */
   min-width: 0;
 }
 .cv-root *,
@@ -161,7 +161,7 @@
   color: var(--cv-text-2);
   font-size: 14px;
   font-weight: 500;
-  overflow-wrap: anywhere; /* wraps, never cut with an ellipsis */
+  overflow-wrap: break-word; /* wraps at the spaces, never cut with an ellipsis */
 }
 .cv-tab--active .cv-tab__name {
   color: var(--cv-text);
@@ -170,7 +170,7 @@
 .cv-tab__status {
   font-size: 11px;
   line-height: 14px;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
   color: var(--cv-text-3);
 }
 .cv-tab--done .cv-tab__status {
@@ -261,7 +261,7 @@
   font-weight: 600;
 }
 .cv-panel {
-  padding: 16px;
+  padding: 18px; /* the frames' side panels */
   background: var(--cv-surface);
   border: 1px solid var(--cv-border);
   border-radius: 10px;

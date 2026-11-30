@@ -20,6 +20,7 @@ const router = useRouter()
 const key = String(route.params['key'])
 const person = computed(() => session.person)
 const onWave = computed(() => route.name === 'wave')
+const onHome = computed(() => route.name === 'home')
 const initials = computed(() =>
   (person.value?.name ?? '')
     .split(/\s+/)
@@ -112,7 +113,7 @@ async function signOut(): Promise<void> {
         }}</v-btn>
       </div>
     </header>
-    <main class="portal-main" :class="{ 'portal-main--wide': onWave }">
+    <main class="portal-main" :class="{ 'portal-main--wide': onWave, 'portal-main--home': onHome }">
       <slot />
     </main>
   </div>
@@ -210,7 +211,13 @@ async function signOut(): Promise<void> {
   margin: 0 auto;
   padding: 32px 48px;
 }
+.portal-main--home {
+  /* The wave card's six-section strip needs the room the wave page has: no label is cut or broken in the middle of a word. */
+  max-width: 1280px;
+}
 .portal-main--wide {
+  padding-top: 28px; /* the frames: 28 px above, 48 px below, 48 px at the sides */
+  padding-bottom: 48px;
   /* The frames (13:5062, 13:4096) run the strip and the page to 48 px from each edge at 1600 px: 1504 px of content. */
   max-width: 1600px;
 }

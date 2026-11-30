@@ -133,8 +133,8 @@ test('the panel: open, switch a section, tick a creator and a concept, close, qu
   await expect(sheet).toBeVisible()
   await expect(page.locator('[data-test="client-share-wave"]')).toHaveCount(1)
   await page.locator('[data-test="client-share-close"]').click()
-  // Closed: the drawer is slid away (inert) and its body is gone from the page.
-  await expect(sheet).toHaveAttribute('inert', '')
+  // Closed: the overlay is gone from the page (it is a dialog now, not a drawer in the layout).
+  await expect(page.locator('.client-share-dialog')).toHaveCount(0)
   await expect(page.locator('[data-test="client-share-wave"]')).toHaveCount(0)
   await agent.dispose()
   await context.close()
