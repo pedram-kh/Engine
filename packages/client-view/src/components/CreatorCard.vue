@@ -15,6 +15,11 @@ const props = defineProps<{ api: ClientViewApi; market: string; creator: CvCreat
 const emit = defineEmits<{ unauthorized: [] }>()
 const { t, locale } = useI18n()
 
+/** The frame writes a category with a capital first letter ("Lifestyle", "Office life"); the data is a plain lower-case word. */
+function initialCap(word: string): string {
+  return word.charAt(0).toLocaleUpperCase(locale.value) + word.slice(1)
+}
+
 const place = computed(() =>
   [
     props.creator.region,
@@ -77,7 +82,9 @@ const links = computed(() => props.creator.example_links.slice(0, 3))
         >
       </div>
       <ul v-if="creator.categories.length > 0" class="cv-chips" data-test="cv-creator-categories">
-        <li v-for="c in creator.categories" :key="c" class="cv-chip cv-chip--plain">{{ c }}</li>
+        <li v-for="c in creator.categories" :key="c" class="cv-chip cv-chip--plain">
+          {{ initialCap(c) }}
+        </li>
       </ul>
       <div v-if="creator.persona" class="cv-field" data-test="cv-creator-persona">
         <span class="cv-field__label">{{ t('cv.creators.matchedPersona') }}</span>

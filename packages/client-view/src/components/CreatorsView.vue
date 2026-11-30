@@ -84,6 +84,9 @@ function pick(c: CvCreator): void {
           :title="t('cv.creators.none')"
         />
         <template v-else>
+          <span class="cv-script__label cv-script__label--tight" data-test="cv-creator-label">{{
+            t('cv.creators.creator')
+          }}</span>
           <CreatorCard
             :key="current.id"
             :api="api"

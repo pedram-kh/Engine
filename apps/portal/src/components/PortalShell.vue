@@ -211,7 +211,8 @@ async function signOut(): Promise<void> {
   padding: 32px 48px;
 }
 .portal-main--wide {
-  max-width: 1280px;
+  /* The frames (13:5062, 13:4096) run the strip and the page to 48 px from each edge at 1600 px: 1504 px of content. */
+  max-width: 1600px;
 }
 @media (max-width: 760px) {
   .portal-header {
