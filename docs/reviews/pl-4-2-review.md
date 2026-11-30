@@ -14,3 +14,28 @@ One line per S-step.
 - S9 done (local): POST client-notify (admin, manager), one fixed ClientWorkReadyMail in 24 locales (machine-written, to be read by a native speaker), not queued, rate-limited 1 per wave per 10 minutes and 12 per brand per day; ClientNotifyTest 6 tests; jobs check done, PL-4.1 invitation finding.
 - S10 done (local): erasure registry rules for the 5 tables, audit keys decided (recipients, section, wave_creator), tenancy.md section 3.1; Sentry scrubbing files untouched (no diff against 51402d02); the logs written by this stage carry a class name only.
 - S12 done (local): PortalGatesTest 8 tests (G3, G6, G8 x2, G10 with 24 locales, G11, G14, G17); 5 break-reverts, 1 stated gap.
+- S11 done (local): `Pl42WalkSeeder` (and its cleanup) on top of the PL-3.3 walk: ticked and unticked concepts, a draft edited after sending, an archived sent script, a hidden creator, a photo, example links, people Anna, Ben, Dora and Ines, and marker words for the canary tests; `Pl42WalkSeederTest` 4 tests.
+- Pre-push gates (local): Pest by folder on sqlite and on `pl42_test`; Pint and Larastan clean; web unit suites, vue-tsc and ESLint run (see the close-out in `production-line-sprints.md`). Late fixes: the strategy GET-no-write walk and the strategy schema test, the waves route-count pin, and Larastan findings in the new portal code and tests.
+
+## Final client field list per page (as built)
+
+Every key not named here is not sent. Ids are ulids. `?` may be null.
+
+- **Home** (`GET waves`): `data[]`: `id`, `name`, `shared_at`, `markets[]`: `id`, `code`, `name`.
+- **Wave header** (`GET waves/{wave}`): `id`, `name`, `usps`: `shared`, `count`, `approved`; `markets[]`: `id`, `code`, `name`, `sections[]`: `section`, `shared`, `count`, `approved`. Count and approved are null when not shared.
+- **USPs**: `audience_title`; `usps[]`: `id`, `color_key`, `position`, `title`, `explainer`. (No `creative_angle`.)
+- **Personas**: `id`, `slot`, `color_key`, `code`, `title`, `name`, `pronoun`, `summary`, `core_job`, `need`, `drivers[]`, `goals[]`, `self_talk[]`, `barriers[]`, `angles[]`: `usp_title`, `color_key`, `explanation`.
+- **Matrix**: `usps[]`: `id`, `title`, `color_key`, `position`; `personas[]`: `id`, `slot`, `color_key`, `code`, `title`, `name`, `summary`; `cells[]`: `persona`, `usp`, `level`, `message_line`. (No rationale, no source.)
+- **Concepts** (only ticked): `id`, `number`, `title`, `status`, `decided_at`, `persona`: `code`, `title`, `color_key`; `funnel_stage`, `funnel_note`, `angle`, `primary_message`, `hook`, `format_visual`, `key_points[]`, `cta`, `usps[]`: `title`, `color_key`; `images[]`: `id`, `filename`, `has_thumbnail`; `links[]`: `url`, `title`, `domain`. (No hypothesis, product, payoff, origin, notes.)
+- **Creators** (only ticked): `id`, `slot_code`, `name`, `verified`, `country_code`, `region`, `age`, `primary_language`, `categories[]`, `persona`: `code`, `title`; `example_links[]`: `url`, `domain`; `has_photo`; `decision`; `scripts[]`: `id`, `number`, `version`, `sent_at`, `decision`. (No contact details, date of birth, bio, handles, audience numbers, agency fields, campaign status or money.)
+- **Script** (latest sent frozen version): `id`, `number`, `version`, `sent_at`, `creator_name`, `languages[]`, `brief`: `persona`, `usps`, `angle`, `duration_seconds`, `setting`; `hooks[]`: `letter`, `shot_type`, `visual_description`, `audio`, `overlay`, `images[]`; `lines[]`: `number`, `cta`, `shot_type`, `visual_description`, `texts`, `broll[]`: `code`, `shot_type`, `description`; `images[]`; `decision`.
+- **Images**: the file or thumbnail only (concept, script, creator photo), `no-store`.
+
+## Differences from the plan
+
+- A sixth table, `wave_client_concepts` (ruling 5).
+- The home list carries no `sections[]`; the header carries them per market.
+- Creators send `country_code` (not `country`) and no `id` on links; concept `persona` and `usps` carry no ids; links carry no `id`.
+- The script brief shows the frozen `angle` (ruling 9: the brief as frozen); the plan said no `brief.angle`.
+- Notify is not queued (sent after commit), so no address reaches `jobs` or `failed_jobs`.
+- The preview has 13 routes; the portal has 13 new routes (8 JSON, 5 images).

@@ -558,6 +558,27 @@ Same shape as the PL-3 close-out (`production-line-sprints.md` "PL-3 close-out",
 
 ---
 
+## Rulings of Pedram on this plan (build prompt) and what changed
+
+The seven open questions below are answered by rulings 1 to 19 (listed in `production-line-sprints.md`, section "PL-4.2 rulings"). Where a ruling changed this plan, the plan reads as follows (the built field lists are in `pl-4-2-review.md`):
+
+- **One chunk, one walk, one backend push** (ruling 1): B16's stage split stays as a work order, but there is one walk.
+- **All six sections can be shared** (ruling 2): USPs per wave; personas, matrix, concepts, creators and scripts per market. Scripts can be on only while Creators is on for that market. (Question 3.)
+- **Roles** (ruling 3): switching sharing, ticking and Notify are admin and manager; any agency role may read what is shared, the seen record and use Preview.
+- **Creators** (ruling 4): the client sees only ticked creators; the field list is the one in `pl-4-2-review.md` (age is full years from the server; no contact details, date of birth, bio, handles, audience numbers, agency fields, campaign status or money).
+- **Concepts** (ruling 5): a tick per concept, so B1 has a sixth table `wave_client_concepts`; a ticked concept is shown as it is now. Concept fields are those of frame 13:5062 (ruling 6); the hypothesis, product and payoff are not shown. `creative_angle` of a USP is not shown (ruling 7).
+- **Example content** is links that open in a new tab, no thumbnails (ruling 8).
+- **Scripts** (ruling 9): the latest SENT frozen version only, from the frozen copy; never a newer draft, never a never-sent script, never a version sent for a replaced creator under the new creator. The brief is shown as frozen (so the E8 line "No `brief.angle`" is replaced: the frozen angle is shown), with the overall setting, reference images and the recorded decision as plain status.
+- **Notify** (ruling 11): to every person whose access is not removed (Invited and Active); one fixed email, no item names, sent after commit and not queued, so no address sits in `jobs` or `failed_jobs`. (Question 1: option A.)
+- **Seen record** (ruling 12): one row per person, section, wave and market; first and last seen; 12 months; deleted with the person; never written by preview.
+- **Images** (ruling 13): streamed by the API, person, share and tick re-checked on each request, `no-store`, no signed links.
+- **Preview** (ruling 14): agency-side routes call the same builder; no client session; a parity test.
+- **Allow-list** (ruling 15): dedicated presenters, no agency presenter imported, three guards.
+- **Header tabs** (ruling 16): Home and Strategy & scripts only; the six section tabs have the frame's states plus "Not shared yet" (Stage 2, not built here).
+- **The wall** (ruling 17): the old "no portal route takes an id" rule is replaced by "every parameter resolves through the signed-in person's brand; unshared, foreign and missing ids all answer the same 404 with the same body".
+- **Sharing is never copied with a wave; a removed or replaced creator loses the tick; archiving a script removes it at once; deleting a concept removes it** (ruling 18).
+- **Flag** (ruling 19): `portal_enabled` with the other three. No new flag.
+
 ## Open questions for Pedram
 
 Seven. Each has the question in plain words, the options, my recommendation and the cost of changing it later.
