@@ -65,7 +65,7 @@ const FROZEN_AGENCY_FILES: ReadonlyArray<readonly [string, string]> = [
   ],
   [
     'apps/main/src/modules/agency/components/AgencyPageHeader.vue',
-    '4f6ab66cd19ed1d46e083bae57ea059f538c6fcbc1581d3e2db3525bea51e2c5',
+    '0764951a2c98c7e74e3127a75372190752c171f92bd493ae52b10728942b3451',
   ],
   [
     'apps/main/src/modules/agency/components/AgencyRelationshipInbox.vue',

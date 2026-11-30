@@ -627,7 +627,7 @@ async function sendNotify(): Promise<void> {
   margin: 0;
   align-self: stretch;
   border-radius: 0;
-  box-shadow: -8px 0 32px rgba(0, 0, 0, 0.35);
+  box-shadow: -8px 0 32px rgb(var(--v-theme-shadow, var(--v-theme-on-background)) / 0.35);
 }
 @media (max-width: 599px) {
   .v-dialog > .v-overlay__content.client-share-dialog {
