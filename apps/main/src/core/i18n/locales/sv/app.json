@@ -2771,6 +2771,71 @@
         "actionFailed": "Det fungerade inte. Försök igen.",
         "loadFailed": "Listan kunde inte laddas."
       }
+    },
+    "clientShare": {
+      "title": "Dela med kunden",
+      "button": "Dela med kunden",
+      "close": "Stäng",
+      "cancel": "Avbryt",
+      "readOnly": "Bara en administratör eller en chef kan ändra vad som delas. Du ser vad som delas och vem som har öppnat det.",
+      "waveName": "Kunden ser den här vågen som \"{name}\".",
+      "creatorLine": "Om en creator ser kunden foto, namn, region och land, ålder, huvudspråk, kategorier, matchad persona och upp till tre exempellänkar. Inget annat.",
+      "scriptsReminder": "Kunden ser bara den senast skickade versionen av ett manus. Ändringar efter att det skickats syns när du skickar igen.",
+      "offNote": "En avstängd reglage gäller vid kundens nästa klick. En sida som redan är öppen visar samma sak tills den laddas om.",
+      "forWave": "Hela vågen",
+      "scriptsNeedCreators": "Manus kan bara delas så länge Creators delas.",
+      "creatorsCount": "{shown} av {total} creators visas för kunden",
+      "conceptsCount": "{shown} av {total} koncept visas för kunden",
+      "sections": {
+        "usps": "USP:er",
+        "personas": "Personor",
+        "matrix": "Budskapsmatris",
+        "concepts": "Koncept",
+        "creators": "Creators",
+        "scripts": "Manus"
+      },
+      "hint": {
+        "notSent": "Manus {number}: inte skickat än, kunden ser ingenting av det",
+        "sent": "Manus {number}: kunden ser version {version}",
+        "edited": "Manus {number}: ändrat sedan det skickades, kunden ser fortfarande version {version}"
+      },
+      "seen": {
+        "none": "Inte öppnat än",
+        "summary": "Öppnat av {opened} av {people} personer, senast {last}",
+        "who": "Vem som har öppnat det",
+        "person": "{name}: första gången {first}, senast {last}"
+      },
+      "creatorsOff": {
+        "title": "Stänga av Creators?",
+        "body": "Manus hör till sin creator, så Manus för {market} stängs också av.",
+        "confirm": "Stäng av"
+      },
+      "notify": {
+        "title": "Berätta för kunden",
+        "people": "Personer med åtkomst: {count}",
+        "limit": "Du kan avisera en gång var tionde minut för den här vågen och tolv gånger om dagen för varumärket.",
+        "button": "Avisera kunden",
+        "confirmTitle": "Avisera kunden?",
+        "confirmBody": "Ett e-postmeddelande går till alla med åtkomst (personer: {count}). Det säger att nytt arbete är klart och nämner ingenting.",
+        "send": "Skicka",
+        "sent": "Skickat",
+        "sentTo": "E-postmeddelandet skickades. Aviserade personer: {count}.",
+        "tooOften": "Kunden aviserades nyss. Försök igen om ungefär tio minuter.",
+        "nobody": "Ingen har åtkomst än. Lägg till personer på varumärkessidan.",
+        "nothingShared": "Dela något först.",
+        "failed": "Det gick inte att skicka. Försök igen."
+      },
+      "errors": {
+        "loadFailed": "Det delade kunde inte laddas.",
+        "saveFailed": "Ändringen sparades inte. Försök igen.",
+        "scriptsNeedCreators": "Manus kan bara delas så länge Creators delas."
+      },
+      "preview": {
+        "title": "Förhandsgranska som kund",
+        "button": "Förhandsgranska som kund",
+        "back": "Tillbaka till strategin",
+        "banner": "Det här är en förhandsvisning av vad varumärkets personer ser. Inget du gör här registreras."
+      }
     }
   },
   "validation": {

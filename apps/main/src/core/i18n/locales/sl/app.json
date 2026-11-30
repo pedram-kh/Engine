@@ -2771,6 +2771,71 @@
         "actionFailed": "To ni uspelo. Poskusite znova.",
         "loadFailed": "Seznama ni bilo mogoče naložiti."
       }
+    },
+    "clientShare": {
+      "title": "Deli s stranko",
+      "button": "Deli s stranko",
+      "close": "Zapri",
+      "cancel": "Prekliči",
+      "readOnly": "Samo skrbnik ali upravitelj lahko spremeni, kaj je deljeno. Ti vidiš, kaj je deljeno in kdo je to odprl.",
+      "waveName": "Stranka vidi ta val kot »{name}«.",
+      "creatorLine": "Pri ustvarjalcu stranka vidi fotografijo, ime, regijo in državo, starost, glavni jezik, kategorije, dodeljeno personu in do tri primere povezav. Nič drugega.",
+      "scriptsReminder": "Stranka vidi samo zadnjo poslano različico scenarija. Spremembe po pošiljanju se pokažejo, ko znova pošlješ.",
+      "offNote": "Izklopljeno stikalo začne veljati ob naslednjem kliku stranke. Stran, ki jo ima že odprto, kaže isto, dokler se znova ne naloži.",
+      "forWave": "Cel val",
+      "scriptsNeedCreators": "Scenarije je mogoče deliti samo, dokler so deljeni Ustvarjalci.",
+      "creatorsCount": "{shown} od {total} ustvarjalcev je prikazanih stranki",
+      "conceptsCount": "{shown} od {total} konceptov je prikazanih stranki",
+      "sections": {
+        "usps": "USP",
+        "personas": "Persone",
+        "matrix": "Matrika sporočil",
+        "concepts": "Koncepti",
+        "creators": "Ustvarjalci",
+        "scripts": "Scenariji"
+      },
+      "hint": {
+        "notSent": "Scenarij {number}: še ni poslan, stranka od njega ne vidi nič",
+        "sent": "Scenarij {number}: stranka vidi različico {version}",
+        "edited": "Scenarij {number}: urejen po pošiljanju, stranka še vedno vidi različico {version}"
+      },
+      "seen": {
+        "none": "Še ni odprto",
+        "summary": "Odprlo {opened} od {people} oseb, nazadnje {last}",
+        "who": "Kdo je odprl",
+        "person": "{name}: prvič {first}, nazadnje {last}"
+      },
+      "creatorsOff": {
+        "title": "Izklopim Ustvarjalce?",
+        "body": "Scenariji spadajo pod svojega ustvarjalca, zato se izklopijo tudi Scenariji za {market}.",
+        "confirm": "Izklopi"
+      },
+      "notify": {
+        "title": "Obvestite stranko",
+        "people": "Osebe z dostopom: {count}",
+        "limit": "Obvestiš lahko enkrat na deset minut za ta val in dvanajstkrat na dan za blagovno znamko.",
+        "button": "Obvesti stranko",
+        "confirmTitle": "Obvestim stranko?",
+        "confirmBody": "Eno e-sporočilo gre vsem z dostopom (oseb: {count}). Pove, da je novo delo pripravljeno, in ničesar ne našteva.",
+        "send": "Pošlji",
+        "sent": "Poslano",
+        "sentTo": "E-sporočilo je poslano. Obveščene osebe: {count}.",
+        "tooOften": "Stranka je bila obveščena pred trenutkom. Poskusi znova čez približno deset minut.",
+        "nobody": "Nihče še nima dostopa. Dodaj osebe na strani blagovne znamke.",
+        "nothingShared": "Najprej nekaj deli.",
+        "failed": "Pošiljanje ni uspelo. Poskusi znova."
+      },
+      "errors": {
+        "loadFailed": "Deljenega ni bilo mogoče naložiti.",
+        "saveFailed": "Sprememba ni bila shranjena. Poskusi znova.",
+        "scriptsNeedCreators": "Scenarije je mogoče deliti samo, dokler so deljeni Ustvarjalci."
+      },
+      "preview": {
+        "title": "Predogled kot stranka",
+        "button": "Predogled kot stranka",
+        "back": "Nazaj na strategijo",
+        "banner": "To je predogled tega, kar vidijo osebe blagovne znamke. Nič, kar tu narediš, se ne beleži."
+      }
     }
   },
   "validation": {

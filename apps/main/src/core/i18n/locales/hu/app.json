@@ -2771,6 +2771,71 @@
         "actionFailed": "Nem sikerült. Próbáld újra.",
         "loadFailed": "A listát nem sikerült betölteni."
       }
+    },
+    "clientShare": {
+      "title": "Megosztás az ügyféllel",
+      "button": "Megosztás az ügyféllel",
+      "close": "Bezárás",
+      "cancel": "Mégse",
+      "readOnly": "A megosztott tartalmat csak adminisztrátor vagy menedzser módosíthatja. Te látod, mi van megosztva, és ki nyitotta meg.",
+      "waveName": "Az ügyfél ezt a hullámot „{name}” néven látja.",
+      "creatorLine": "Az alkotóról az ügyfél a fotót, a nevet, a régiót és az országot, a kort, a fő nyelvet, a kategóriákat, a hozzárendelt perszónát és legfeljebb három példalinket látja. Mást nem.",
+      "scriptsReminder": "Az ügyfél a forgatókönyvnek csak a legutóbb elküldött verzióját látja. A küldés utáni módosítások akkor jelennek meg, ha újra elküldöd.",
+      "offNote": "A kikapcsolt kapcsoló az ügyfél következő kattintásakor lép életbe. Az már megnyitott oldal ugyanazt mutatja, amíg újra nem töltődik.",
+      "forWave": "Az egész hullám",
+      "scriptsNeedCreators": "A forgatókönyvek csak akkor oszthatók meg, amíg az Alkotók meg vannak osztva.",
+      "creatorsCount": "{total} alkotóból {shown} látható az ügyfélnek",
+      "conceptsCount": "{total} koncepcióból {shown} látható az ügyfélnek",
+      "sections": {
+        "usps": "USP-k",
+        "personas": "Perszónák",
+        "matrix": "Üzenetmátrix",
+        "concepts": "Koncepciók",
+        "creators": "Alkotós",
+        "scripts": "Forgatókönyvek"
+      },
+      "hint": {
+        "notSent": "{number}. forgatókönyv: még nincs elküldve, az ügyfél semmit sem lát belőle",
+        "sent": "{number}. forgatókönyv: az ügyfél a(z) {version}. verziót látja",
+        "edited": "{number}. forgatókönyv: a küldés óta módosítva, az ügyfél még a(z) {version}. verziót látja"
+      },
+      "seen": {
+        "none": "Még nincs megnyitva",
+        "summary": "{people} emberből {opened} nyitotta meg, legutóbb: {last}",
+        "who": "Ki nyitotta meg",
+        "person": "{name}: először {first}, utoljára {last}"
+      },
+      "creatorsOff": {
+        "title": "Kikapcsolod az Alkotókat?",
+        "body": "A forgatókönyvek az alkotójuk alá tartoznak, ezért a(z) {market} Forgatókönyvei is kikapcsolnak.",
+        "confirm": "Kikapcsolás"
+      },
+      "notify": {
+        "title": "Értesítsd az ügyfelet",
+        "people": "Hozzáféréssel rendelkezők: {count}",
+        "limit": "Ehhez a hullámhoz tízpercenként egyszer, a márkához naponta tizenkétszer értesíthetsz.",
+        "button": "Ügyfél értesítése",
+        "confirmTitle": "Értesíted az ügyfelet?",
+        "confirmBody": "Egy e-mail megy mindenkinek, akinek van hozzáférése (személyek: {count}). Azt írja, hogy új munka készült, és semmit sem nevez meg.",
+        "send": "Küldés",
+        "sent": "Elküldve",
+        "sentTo": "Az e-mail elküldve. Értesített személyek: {count}.",
+        "tooOften": "Az ügyfelet épp most értesítették. Próbáld újra körülbelül tíz perc múlva.",
+        "nobody": "Még senkinek sincs hozzáférése. Adj hozzá embereket a márka oldalán.",
+        "nothingShared": "Előbb oszts meg valamit.",
+        "failed": "A küldés nem sikerült. Próbáld újra."
+      },
+      "errors": {
+        "loadFailed": "A megosztottakat nem sikerült betölteni.",
+        "saveFailed": "A módosítás nem lett elmentve. Próbáld újra.",
+        "scriptsNeedCreators": "A forgatókönyvek csak akkor oszthatók meg, amíg az Alkotók meg vannak osztva."
+      },
+      "preview": {
+        "title": "Előnézet ügyfélként",
+        "button": "Előnézet ügyfélként",
+        "back": "Vissza a stratégiához",
+        "banner": "Ez annak az előnézete, amit a márka emberei látnak. Semmit sem rögzítünk abból, amit itt csinálsz."
+      }
     }
   },
   "validation": {

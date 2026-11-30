@@ -2771,6 +2771,71 @@
         "actionFailed": "Non ha funzionato. Riprova.",
         "loadFailed": "Non è stato possibile caricare l'elenco."
       }
+    },
+    "clientShare": {
+      "title": "Condividi con il cliente",
+      "button": "Condividi con il cliente",
+      "close": "Chiudi",
+      "cancel": "Annulla",
+      "readOnly": "Solo un amministratore o un manager può cambiare ciò che viene condiviso. Tu puoi vedere cosa è condiviso e chi lo ha aperto.",
+      "waveName": "Il cliente vede questa ondata come \"{name}\".",
+      "creatorLine": "Di un creator il cliente vede la foto, il nome, la regione e il paese, l'età, la lingua principale, le categorie, la persona abbinata e fino a tre link di esempio. Nient'altro.",
+      "scriptsReminder": "Il cliente vede solo l'ultima versione inviata di uno script. Le modifiche fatte dopo l'invio compaiono quando invii di nuovo.",
+      "offNote": "Un interruttore spento ha effetto al prossimo clic del cliente. Una pagina che ha già aperta mostra lo stesso finché non si ricarica.",
+      "forWave": "Tutta l'ondata",
+      "scriptsNeedCreators": "Gli script si possono condividere solo mentre i Creator sono condivisi.",
+      "creatorsCount": "{shown} creator su {total} mostrati al cliente",
+      "conceptsCount": "{shown} concept su {total} mostrati al cliente",
+      "sections": {
+        "usps": "USP",
+        "personas": "Personas",
+        "matrix": "Matrice dei messaggi",
+        "concepts": "Concept",
+        "creators": "Creator",
+        "scripts": "Script"
+      },
+      "hint": {
+        "notSent": "Script {number}: non ancora inviato, il cliente non ne vede nulla",
+        "sent": "Script {number}: il cliente vede la versione {version}",
+        "edited": "Script {number}: modificato dopo l'invio, il cliente vede ancora la versione {version}"
+      },
+      "seen": {
+        "none": "Non ancora aperto",
+        "summary": "Aperto da {opened} persone su {people}, l'ultima volta il {last}",
+        "who": "Chi lo ha aperto",
+        "person": "{name}: la prima volta {first}, l'ultima {last}"
+      },
+      "creatorsOff": {
+        "title": "Disattivare i Creator?",
+        "body": "Gli script dipendono dal loro creator, quindi si disattivano anche gli Script per {market}.",
+        "confirm": "Disattiva"
+      },
+      "notify": {
+        "title": "Avvisa il cliente",
+        "people": "Persone con accesso: {count}",
+        "limit": "Puoi avvisare una volta ogni dieci minuti per questa ondata e dodici volte al giorno per il brand.",
+        "button": "Avvisa il cliente",
+        "confirmTitle": "Avvisare il cliente?",
+        "confirmBody": "Una email va a tutte le persone con accesso (persone: {count}). Dice che c'è del nuovo lavoro pronto e non nomina nulla.",
+        "send": "Invia",
+        "sent": "Inviato",
+        "sentTo": "L'email è stata inviata. Persone avvisate: {count}.",
+        "tooOften": "Il cliente è stato avvisato poco fa. Riprova tra circa dieci minuti.",
+        "nobody": "Nessuno ha ancora accesso. Aggiungi persone nella pagina del brand.",
+        "nothingShared": "Prima condividi qualcosa.",
+        "failed": "Invio non riuscito. Riprova."
+      },
+      "errors": {
+        "loadFailed": "Impossibile caricare ciò che è condiviso.",
+        "saveFailed": "La modifica non è stata salvata. Riprova.",
+        "scriptsNeedCreators": "Gli script si possono condividere solo mentre i Creator sono condivisi."
+      },
+      "preview": {
+        "title": "Anteprima come cliente",
+        "button": "Anteprima come cliente",
+        "back": "Torna alla strategia",
+        "banner": "Questa è un'anteprima di ciò che vedono le persone del brand. Nulla di ciò che fai qui viene registrato."
+      }
     }
   },
   "validation": {

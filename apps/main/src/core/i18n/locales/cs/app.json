@@ -2771,6 +2771,71 @@
         "actionFailed": "Nepodařilo se. Zkuste to znovu.",
         "loadFailed": "Seznam se nepodařilo načíst."
       }
+    },
+    "clientShare": {
+      "title": "Sdílet s klientem",
+      "button": "Sdílet s klientem",
+      "close": "Zavřít",
+      "cancel": "Zrušit",
+      "readOnly": "Sdílené věci může měnit jen správce nebo manažer. Vy vidíte, co je sdíleno a kdo to otevřel.",
+      "waveName": "Klient vidí tuto vlnu jako „{name}“.",
+      "creatorLine": "U tvůrce klient vidí fotku, jméno, region a zemi, věk, hlavní jazyk, kategorie, přiřazenou personu a nejvýše tři ukázkové odkazy. Nic dalšího.",
+      "scriptsReminder": "Klient vidí jen poslední odeslanou verzi skriptu. Úpravy po odeslání se ukážou, až skript odešlete znovu.",
+      "offNote": "Vypnutý přepínač se projeví při dalším kliknutí klienta. Stránka, kterou už má otevřenou, ukazuje totéž, dokud se nenačte znovu.",
+      "forWave": "Celá vlna",
+      "scriptsNeedCreators": "Skripty lze sdílet jen tehdy, když jsou sdíleni Tvůrci.",
+      "creatorsCount": "{shown} z {total} tvůrců je klientovi ukázáno",
+      "conceptsCount": "{shown} z {total} konceptů je klientovi ukázáno",
+      "sections": {
+        "usps": "USP",
+        "personas": "Persony",
+        "matrix": "Matice sdělení",
+        "concepts": "Koncepty",
+        "creators": "Tvůrci",
+        "scripts": "Skripty"
+      },
+      "hint": {
+        "notSent": "Skript {number}: ještě neodeslán, klient z něj nevidí nic",
+        "sent": "Skript {number}: klient vidí verzi {version}",
+        "edited": "Skript {number}: upraven po odeslání, klient stále vidí verzi {version}"
+      },
+      "seen": {
+        "none": "Ještě neotevřeno",
+        "summary": "Otevřelo {opened} z {people} lidí, naposledy {last}",
+        "who": "Kdo to otevřel",
+        "person": "{name}: poprvé {first}, naposledy {last}"
+      },
+      "creatorsOff": {
+        "title": "Vypnout Tvůrce?",
+        "body": "Skripty patří pod svého tvůrce, proto se vypnou i Skripty pro {market}.",
+        "confirm": "Vypnout"
+      },
+      "notify": {
+        "title": "Dejte klientovi vědět",
+        "people": "Lidé s přístupem: {count}",
+        "limit": "Upozornit můžete jednou za deset minut pro tuto vlnu a dvanáctkrát denně pro značku.",
+        "button": "Upozornit klienta",
+        "confirmTitle": "Upozornit klienta?",
+        "confirmBody": "Jeden e-mail dostanou všichni s přístupem (lidí: {count}). Píše se v něm, že je připravena nová práce, a nic nejmenuje.",
+        "send": "Odeslat",
+        "sent": "Odesláno",
+        "sentTo": "E-mail byl odeslán. Upozorněno lidí: {count}.",
+        "tooOften": "Klient byl upozorněn před chvílí. Zkuste to znovu za asi deset minut.",
+        "nobody": "Nikdo ještě nemá přístup. Přidejte lidi na stránce značky.",
+        "nothingShared": "Nejdřív něco nasdílejte.",
+        "failed": "Odeslání se nepovedlo. Zkuste to znovu."
+      },
+      "errors": {
+        "loadFailed": "Sdílené položky se nepodařilo načíst.",
+        "saveFailed": "Změna nebyla uložena. Zkuste to znovu.",
+        "scriptsNeedCreators": "Skripty lze sdílet jen tehdy, když jsou sdíleni Tvůrci."
+      },
+      "preview": {
+        "title": "Náhled jako klient",
+        "button": "Náhled jako klient",
+        "back": "Zpět na strategii",
+        "banner": "Toto je náhled toho, co vidí lidé značky. Nic z toho, co zde uděláte, se nezaznamenává."
+      }
     }
   },
   "validation": {

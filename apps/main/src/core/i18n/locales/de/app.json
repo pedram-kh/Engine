@@ -2771,6 +2771,71 @@
         "actionFailed": "Das hat nicht geklappt. Versuche es erneut.",
         "loadFailed": "Die Liste konnte nicht geladen werden."
       }
+    },
+    "clientShare": {
+      "title": "Mit dem Kunden teilen",
+      "button": "Mit dem Kunden teilen",
+      "close": "Schließen",
+      "cancel": "Abbrechen",
+      "readOnly": "Nur ein Admin oder ein Manager kann ändern, was geteilt wird. Du siehst, was geteilt ist und wer es geöffnet hat.",
+      "waveName": "Der Kunde sieht diese Welle als „{name}“.",
+      "creatorLine": "Zu einem Creator sieht der Kunde Foto, Name, Region und Land, Alter, Hauptsprache, Kategorien, die zugeordnete Persona und bis zu drei Beispiellinks. Sonst nichts.",
+      "scriptsReminder": "Der Kunde sieht nur die zuletzt gesendete Version eines Skripts. Änderungen nach dem Senden erscheinen, sobald du erneut sendest.",
+      "offNote": "Ein ausgeschalteter Schalter wirkt beim nächsten Klick des Kunden. Eine Seite, die schon offen ist, zeigt das Gleiche, bis sie neu lädt.",
+      "forWave": "Ganze Welle",
+      "scriptsNeedCreators": "Skripte können nur geteilt werden, solange Creators geteilt sind.",
+      "creatorsCount": "{shown} von {total} Creators sind dem Kunden gezeigt",
+      "conceptsCount": "{shown} von {total} Konzepten sind dem Kunden gezeigt",
+      "sections": {
+        "usps": "USPs",
+        "personas": "Personas",
+        "matrix": "Messaging-Matrix",
+        "concepts": "Konzepte",
+        "creators": "Creator",
+        "scripts": "Skripte"
+      },
+      "hint": {
+        "notSent": "Skript {number}: noch nicht gesendet, der Kunde sieht nichts davon",
+        "sent": "Skript {number}: der Kunde sieht Version {version}",
+        "edited": "Skript {number}: seit dem Senden bearbeitet, der Kunde sieht weiter Version {version}"
+      },
+      "seen": {
+        "none": "Noch nicht geöffnet",
+        "summary": "Geöffnet von {opened} von {people} Personen, zuletzt am {last}",
+        "who": "Wer es geöffnet hat",
+        "person": "{name}: zuerst {first}, zuletzt {last}"
+      },
+      "creatorsOff": {
+        "title": "Creators ausschalten?",
+        "body": "Skripte hängen an ihrem Creator, deshalb werden auch die Skripte für {market} ausgeschaltet.",
+        "confirm": "Ausschalten"
+      },
+      "notify": {
+        "title": "Den Kunden informieren",
+        "people": "Personen mit Zugang: {count}",
+        "limit": "Du kannst für diese Welle alle zehn Minuten und für die Marke zwölfmal am Tag benachrichtigen.",
+        "button": "Kunden benachrichtigen",
+        "confirmTitle": "Den Kunden benachrichtigen?",
+        "confirmBody": "Eine E-Mail geht an alle mit Zugang (Personen: {count}). Sie sagt, dass neue Arbeit bereit ist, und nennt nichts.",
+        "send": "Senden",
+        "sent": "Gesendet",
+        "sentTo": "Die E-Mail wurde gesendet. Benachrichtigte Personen: {count}.",
+        "tooOften": "Der Kunde wurde gerade erst benachrichtigt. Versuche es in etwa zehn Minuten erneut.",
+        "nobody": "Noch hat niemand Zugang. Füge Personen auf der Markenseite hinzu.",
+        "nothingShared": "Teile zuerst etwas.",
+        "failed": "Senden fehlgeschlagen. Versuche es erneut."
+      },
+      "errors": {
+        "loadFailed": "Das Geteilte konnte nicht geladen werden.",
+        "saveFailed": "Die Änderung wurde nicht gespeichert. Versuche es erneut.",
+        "scriptsNeedCreators": "Skripte können nur geteilt werden, solange Creators geteilt sind."
+      },
+      "preview": {
+        "title": "Als Kunde ansehen",
+        "button": "Als Kunde ansehen",
+        "back": "Zurück zur Strategie",
+        "banner": "Das ist eine Vorschau darauf, was die Personen der Marke sehen. Nichts, was du hier tust, wird aufgezeichnet."
+      }
     }
   },
   "validation": {

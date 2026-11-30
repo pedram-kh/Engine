@@ -2771,6 +2771,71 @@
         "actionFailed": "To się nie udało. Spróbuj ponownie.",
         "loadFailed": "Nie udało się wczytać listy."
       }
+    },
+    "clientShare": {
+      "title": "Udostępnij klientowi",
+      "button": "Udostępnij klientowi",
+      "close": "Zamknij",
+      "cancel": "Anuluj",
+      "readOnly": "Tylko administrator lub menedżer może zmieniać to, co jest udostępniane. Ty widzisz, co jest udostępnione i kto to otworzył.",
+      "waveName": "Klient widzi tę falę jako „{name}”.",
+      "creatorLine": "O twórcy klient widzi zdjęcie, imię i nazwisko, region i kraj, wiek, główny język, kategorie, dopasowaną personę i do trzech przykładowych linków. Nic więcej.",
+      "scriptsReminder": "Klient widzi tylko ostatnią wysłaną wersję scenariusza. Zmiany po wysłaniu pojawią się, gdy wyślesz ponownie.",
+      "offNote": "Wyłączony przełącznik zadziała przy następnym kliknięciu klienta. Strona, którą już ma otwartą, pokazuje to samo, dopóki się nie załaduje ponownie.",
+      "forWave": "Cała fala",
+      "scriptsNeedCreators": "Scenariusze można udostępniać tylko wtedy, gdy udostępnieni są Twórcy.",
+      "creatorsCount": "{shown} z {total} twórców pokazanych klientowi",
+      "conceptsCount": "{shown} z {total} konceptów pokazanych klientowi",
+      "sections": {
+        "usps": "USP",
+        "personas": "Persony",
+        "matrix": "Macierz komunikatów",
+        "concepts": "Koncepcje",
+        "creators": "Twórcy",
+        "scripts": "Skrypty"
+      },
+      "hint": {
+        "notSent": "Scenariusz {number}: jeszcze niewysłany, klient nic z niego nie widzi",
+        "sent": "Scenariusz {number}: klient widzi wersję {version}",
+        "edited": "Scenariusz {number}: edytowany po wysłaniu, klient nadal widzi wersję {version}"
+      },
+      "seen": {
+        "none": "Jeszcze nie otwarto",
+        "summary": "Otworzyło {opened} z {people} osób, ostatnio {last}",
+        "who": "Kto otworzył",
+        "person": "{name}: po raz pierwszy {first}, ostatnio {last}"
+      },
+      "creatorsOff": {
+        "title": "Wyłączyć Twórców?",
+        "body": "Scenariusze należą do swojego twórcy, więc Scenariusze dla {market} też się wyłączą.",
+        "confirm": "Wyłącz"
+      },
+      "notify": {
+        "title": "Powiadom klienta",
+        "people": "Osoby z dostępem: {count}",
+        "limit": "Możesz powiadomić raz na dziesięć minut o tej fali i dwanaście razy dziennie o marce.",
+        "button": "Powiadom klienta",
+        "confirmTitle": "Powiadomić klienta?",
+        "confirmBody": "Jeden e-mail trafi do wszystkich z dostępem (osób: {count}). Mówi, że gotowa jest nowa praca, i niczego nie wymienia.",
+        "send": "Wyślij",
+        "sent": "Wysłano",
+        "sentTo": "E-mail został wysłany. Powiadomione osoby: {count}.",
+        "tooOften": "Klient został powiadomiony przed chwilą. Spróbuj ponownie za około dziesięć minut.",
+        "nobody": "Nikt nie ma jeszcze dostępu. Dodaj osoby na stronie marki.",
+        "nothingShared": "Najpierw coś udostępnij.",
+        "failed": "Nie udało się wysłać. Spróbuj ponownie."
+      },
+      "errors": {
+        "loadFailed": "Nie udało się wczytać udostępnionych treści.",
+        "saveFailed": "Zmiana nie została zapisana. Spróbuj ponownie.",
+        "scriptsNeedCreators": "Scenariusze można udostępniać tylko wtedy, gdy udostępnieni są Twórcy."
+      },
+      "preview": {
+        "title": "Podgląd jako klient",
+        "button": "Podgląd jako klient",
+        "back": "Wróć do strategii",
+        "banner": "To podgląd tego, co widzą osoby marki. Nic, co tu zrobisz, nie jest zapisywane."
+      }
     }
   },
   "validation": {

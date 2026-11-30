@@ -2771,6 +2771,71 @@
         "actionFailed": "Nepavyko. Bandykite dar kartą.",
         "loadFailed": "Nepavyko įkelti sąrašo."
       }
+    },
+    "clientShare": {
+      "title": "Dalytis su klientu",
+      "button": "Dalytis su klientu",
+      "close": "Uždaryti",
+      "cancel": "Atšaukti",
+      "readOnly": "Tik administratorius ar vadovas gali keisti, kas bendrinama. Jūs matote, kas bendrinama ir kas tai atidarė.",
+      "waveName": "Klientas šią bangą mato kaip „{name}“.",
+      "creatorLine": "Apie kūrėją klientas mato nuotrauką, vardą, regioną ir šalį, amžių, pagrindinę kalbą, kategorijas, priskirtą personą ir iki trijų pavyzdinių nuorodų. Daugiau nieko.",
+      "scriptsReminder": "Klientas mato tik paskutinę išsiųstą scenarijaus versiją. Po siuntimo padaryti pakeitimai atsiranda, kai išsiunčiate dar kartą.",
+      "offNote": "Išjungtas jungiklis pradeda veikti kitą kliento paspaudimą. Jau atidarytas puslapis rodo tą patį, kol įsikels iš naujo.",
+      "forWave": "Visa banga",
+      "scriptsNeedCreators": "Scenarijus galima bendrinti tik tada, kai bendrinami Kūrėjai.",
+      "creatorsCount": "{shown} iš {total} kūrėjų rodoma klientui",
+      "conceptsCount": "{shown} iš {total} koncepcijų rodoma klientui",
+      "sections": {
+        "usps": "USP",
+        "personas": "Personos",
+        "matrix": "Žinučių matrica",
+        "concepts": "Koncepcijos",
+        "creators": "Kūrėjass",
+        "scripts": "Scenarijai"
+      },
+      "hint": {
+        "notSent": "Scenarijus {number}: dar neišsiųstas, klientas iš jo nemato nieko",
+        "sent": "Scenarijus {number}: klientas mato {version} versiją",
+        "edited": "Scenarijus {number}: pakeistas po siuntimo, klientas vis dar mato {version} versiją"
+      },
+      "seen": {
+        "none": "Dar neatidaryta",
+        "summary": "Atidarė {opened} iš {people} žmonių, paskutinį kartą {last}",
+        "who": "Kas atidarė",
+        "person": "{name}: pirmą kartą {first}, paskutinį {last}"
+      },
+      "creatorsOff": {
+        "title": "Išjungti Kūrėjus?",
+        "body": "Scenarijai priklauso savo kūrėjui, todėl išsijungia ir {market} Scenarijai.",
+        "confirm": "Išjungti"
+      },
+      "notify": {
+        "title": "Pranešti klientui",
+        "people": "Žmonės, turintys prieigą: {count}",
+        "limit": "Apie šią bangą galite pranešti kartą per dešimt minučių, o apie prekės ženklą – dvylika kartų per dieną.",
+        "button": "Pranešti klientui",
+        "confirmTitle": "Pranešti klientui?",
+        "confirmBody": "Vienas el. laiškas išsiunčiamas visiems, turintiems prieigą (žmonių: {count}). Jame sakoma, kad paruoštas naujas darbas, nieko nenurodant.",
+        "send": "Siųsti",
+        "sent": "Išsiųsta",
+        "sentTo": "El. laiškas išsiųstas. Informuota žmonių: {count}.",
+        "tooOften": "Klientui buvo pranešta prieš akimirką. Bandykite dar kartą maždaug po dešimties minučių.",
+        "nobody": "Prieigos dar niekas neturi. Pridėkite žmonių prekės ženklo puslapyje.",
+        "nothingShared": "Pirmiausia ką nors pasidalykite.",
+        "failed": "Išsiųsti nepavyko. Bandykite dar kartą."
+      },
+      "errors": {
+        "loadFailed": "Nepavyko įkelti bendrinamo turinio.",
+        "saveFailed": "Pakeitimas neišsaugotas. Bandykite dar kartą.",
+        "scriptsNeedCreators": "Scenarijus galima bendrinti tik tada, kai bendrinami Kūrėjai."
+      },
+      "preview": {
+        "title": "Peržiūra kaip klientas",
+        "button": "Peržiūra kaip klientas",
+        "back": "Atgal į strategiją",
+        "banner": "Tai peržiūra, ką mato prekės ženklo žmonės. Nieko, ką čia darote, neįrašoma."
+      }
     }
   },
   "validation": {

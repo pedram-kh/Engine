@@ -2771,6 +2771,71 @@
         "actionFailed": "Níor oibrigh sé sin. Bain triail eile as.",
         "loadFailed": "Níorbh fhéidir an liosta a luchtú."
       }
+    },
+    "clientShare": {
+      "title": "Comhroinn leis an gcliant",
+      "button": "Comhroinn leis an gcliant",
+      "close": "Dún",
+      "cancel": "Cealaigh",
+      "readOnly": "Ní féidir ach le riarthóir nó bainisteoir an méid a chomhroinntear a athrú. Is féidir leat a fheiceáil cad atá comhroinnte agus cé a d'oscail é.",
+      "waveName": "Feiceann an cliant an tonn seo mar \"{name}\".",
+      "creatorLine": "I gcás cruthaitheora, feiceann an cliant an grianghraf, an t-ainm, an réigiún agus an tír, an aois, an príomhtheanga, na catagóirí, an persona meaitseáilte agus suas le trí nasc samplach. Aon rud eile ní fheiceann.",
+      "scriptsReminder": "Ní fheiceann an cliant ach an leagan is déanaí a seoladh de script. Taispeántar athruithe a rinneadh tar éis seolta nuair a sheolann tú arís.",
+      "offNote": "Tagann lasc a múchadh i bhfeidhm ar chliceáil seo chugainn an chliaint. Taispeánann leathanach atá oscailte acu cheana an rud céanna go dtí go luchtaítear arís é.",
+      "forWave": "An tonn iomlán",
+      "scriptsNeedCreators": "Ní féidir scripteanna a chomhroinnt ach amháin nuair atá Cruthaitheoirí comhroinnte.",
+      "creatorsCount": "{shown} as {total} cruthaitheoir léirithe don chliant",
+      "conceptsCount": "{shown} as {total} coincheap léirithe don chliant",
+      "sections": {
+        "usps": "USPanna",
+        "personas": "Pearsana",
+        "matrix": "Maitrís teachtaireachtaí",
+        "concepts": "Coincheapa",
+        "creators": "Cruthaitheoirs",
+        "scripts": "Scripteanna"
+      },
+      "hint": {
+        "notSent": "Script {number}: gan seoladh fós, ní fheiceann an cliant aon rud de",
+        "sent": "Script {number}: feiceann an cliant leagan {version}",
+        "edited": "Script {number}: curtha in eagar ó seoladh, feiceann an cliant leagan {version} fós"
+      },
+      "seen": {
+        "none": "Gan oscailt fós",
+        "summary": "D'oscail {opened} as {people} duine é, an uair dheireanach ar {last}",
+        "who": "Cé a d'oscail é",
+        "person": "{name}: an chéad uair {first}, an uair dheireanach {last}"
+      },
+      "creatorsOff": {
+        "title": "An múch tú Cruthaitheoirí?",
+        "body": "Bíonn scripteanna faoina gcruthaitheoir, mar sin múchtar Scripteanna do {market} freisin.",
+        "confirm": "Múch"
+      },
+      "notify": {
+        "title": "Cuir an cliant ar an eolas",
+        "people": "Daoine a bhfuil rochtain acu: {count}",
+        "limit": "Is féidir leat fógra a sheoladh uair amháin gach deich nóiméad don tonn seo agus dhá uair déag sa lá don bhranda.",
+        "button": "Cuir fógra chuig an gcliant",
+        "confirmTitle": "An gcuirfidh tú fógra chuig an gcliant?",
+        "confirmBody": "Seoltar ríomhphost amháin chuig gach duine a bhfuil rochtain acu (daoine: {count}). Deir sé go bhfuil obair nua réidh agus ní ainmníonn sé aon rud.",
+        "send": "Seol",
+        "sent": "Seolta",
+        "sentTo": "Seoladh an ríomhphost. Daoine a cuireadh ar an eolas: {count}.",
+        "tooOften": "Cuireadh an cliant ar an eolas tamall beag ó shin. Bain triail eile as i gceann thart ar deich nóiméad.",
+        "nobody": "Níl rochtain ag aon duine fós. Cuir daoine leis ar leathanach an bhranda.",
+        "nothingShared": "Comhroinn rud éigin ar dtús.",
+        "failed": "Níorbh fhéidir a sheoladh. Bain triail eile as."
+      },
+      "errors": {
+        "loadFailed": "Níorbh fhéidir an méid atá comhroinnte a luchtú.",
+        "saveFailed": "Níor sábháladh an t-athrú. Bain triail eile as.",
+        "scriptsNeedCreators": "Ní féidir scripteanna a chomhroinnt ach amháin nuair atá Cruthaitheoirí comhroinnte."
+      },
+      "preview": {
+        "title": "Réamhamharc mar chliant",
+        "button": "Réamhamharc mar chliant",
+        "back": "Ar ais chuig an straitéis",
+        "banner": "Réamhamharc é seo ar a bhfeiceann daoine an bhranda. Ní thaifeadtar aon rud a dhéanann tú anseo."
+      }
     }
   },
   "validation": {

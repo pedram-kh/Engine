@@ -2771,6 +2771,71 @@
         "actionFailed": "Cela n'a pas fonctionné. Réessayez.",
         "loadFailed": "La liste n'a pas pu être chargée."
       }
+    },
+    "clientShare": {
+      "title": "Partager avec le client",
+      "button": "Partager avec le client",
+      "close": "Fermer",
+      "cancel": "Annuler",
+      "readOnly": "Seul un administrateur ou un responsable peut modifier ce qui est partagé. Vous voyez ce qui est partagé et qui l'a ouvert.",
+      "waveName": "Le client voit cette vague sous le nom « {name} ».",
+      "creatorLine": "Pour un créateur, le client voit la photo, le nom, la région et le pays, l'âge, la langue principale, les catégories, la persona associée et jusqu'à trois liens d'exemple. Rien d'autre.",
+      "scriptsReminder": "Le client ne voit que la dernière version envoyée d'un script. Les modifications faites après l'envoi apparaissent quand vous renvoyez.",
+      "offNote": "Un interrupteur éteint prend effet au prochain clic du client. Une page qu'il a déjà ouverte montre la même chose jusqu'à son rechargement.",
+      "forWave": "Toute la vague",
+      "scriptsNeedCreators": "Les scripts ne peuvent être partagés que tant que les Créateurs le sont.",
+      "creatorsCount": "{shown} créateurs sur {total} montrés au client",
+      "conceptsCount": "{shown} concepts sur {total} montrés au client",
+      "sections": {
+        "usps": "USP",
+        "personas": "Personas",
+        "matrix": "Matrice de messages",
+        "concepts": "Concepts",
+        "creators": "Créateurs",
+        "scripts": "Scripts"
+      },
+      "hint": {
+        "notSent": "Script {number} : pas encore envoyé, le client n'en voit rien",
+        "sent": "Script {number} : le client voit la version {version}",
+        "edited": "Script {number} : modifié depuis l'envoi, le client voit toujours la version {version}"
+      },
+      "seen": {
+        "none": "Pas encore ouvert",
+        "summary": "Ouvert par {opened} personnes sur {people}, dernière fois le {last}",
+        "who": "Qui l'a ouvert",
+        "person": "{name} : la première fois {first}, la dernière {last}"
+      },
+      "creatorsOff": {
+        "title": "Désactiver les Créateurs ?",
+        "body": "Les scripts dépendent de leur créateur, donc les Scripts de {market} sont aussi désactivés.",
+        "confirm": "Désactiver"
+      },
+      "notify": {
+        "title": "Prévenir le client",
+        "people": "Personnes ayant accès : {count}",
+        "limit": "Vous pouvez prévenir une fois toutes les dix minutes pour cette vague et douze fois par jour pour la marque.",
+        "button": "Prévenir le client",
+        "confirmTitle": "Prévenir le client ?",
+        "confirmBody": "Un e-mail part à toutes les personnes ayant accès (personnes : {count}). Il dit que du nouveau travail est prêt et ne nomme rien.",
+        "send": "Envoyer",
+        "sent": "Envoyé",
+        "sentTo": "L'e-mail a été envoyé. Personnes prévenues : {count}.",
+        "tooOften": "Le client a été prévenu il y a un instant. Réessayez dans une dizaine de minutes.",
+        "nobody": "Personne n'a encore accès. Ajoutez des personnes sur la page de la marque.",
+        "nothingShared": "Partagez d'abord quelque chose.",
+        "failed": "Envoi impossible. Réessayez."
+      },
+      "errors": {
+        "loadFailed": "Impossible de charger ce qui est partagé.",
+        "saveFailed": "La modification n'a pas été enregistrée. Réessayez.",
+        "scriptsNeedCreators": "Les scripts ne peuvent être partagés que tant que les Créateurs le sont."
+      },
+      "preview": {
+        "title": "Aperçu comme client",
+        "button": "Aperçu comme client",
+        "back": "Retour à la stratégie",
+        "banner": "Ceci est un aperçu de ce que voient les personnes de la marque. Rien de ce que vous faites ici n'est enregistré."
+      }
     }
   },
   "validation": {

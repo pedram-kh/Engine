@@ -2771,6 +2771,71 @@
         "actionFailed": "Ma ħadmitx. Erġa' pprova.",
         "loadFailed": "Il-lista ma setgħetx titgħabba."
       }
+    },
+    "clientShare": {
+      "title": "Aqsam mal-klijent",
+      "button": "Aqsam mal-klijent",
+      "close": "Agħlaq",
+      "cancel": "Ikkanċella",
+      "readOnly": "Amministratur jew maniġer biss jista' jbiddel dak li jinqasam. Int tista' tara x'inqasam u min fetaħh.",
+      "waveName": "Il-klijent jara din il-mewġa bħala \"{name}\".",
+      "creatorLine": "Dwar kreatur, il-klijent jara r-ritratt, l-isem, ir-reġjun u l-pajjiż, l-età, il-lingwa ewlenija, il-kategoriji, il-persona mqabbla u sa tliet links ta' eżempju. Xejn aktar.",
+      "scriptsReminder": "Il-klijent jara biss l-aħħar verżjoni mibgħuta ta' skript. Il-bidliet magħmula wara l-bgħit jidhru meta tibgħat mill-ġdid.",
+      "offNote": "Swiċċ imwaqqaf jidħol fis-seħħ fil-klikk li jmiss tal-klijent. Paġna li diġà għandhom miftuħa turi l-istess sakemm terġa' tillodja.",
+      "forWave": "Il-mewġa kollha",
+      "scriptsNeedCreators": "L-iskripts jistgħu jinqasmu biss sakemm il-Kreaturi jinqasmu.",
+      "creatorsCount": "{shown} minn {total} kreaturi murija lill-klijent",
+      "conceptsCount": "{shown} minn {total} kunċetti murija lill-klijent",
+      "sections": {
+        "usps": "USP",
+        "personas": "Personas",
+        "matrix": "Matriċi tal-messaġġi",
+        "concepts": "Kunċetti",
+        "creators": "Kreaturs",
+        "scripts": "Skripts"
+      },
+      "hint": {
+        "notSent": "Skript {number}: għadu ma nbagħatx, il-klijent ma jara xejn minnu",
+        "sent": "Skript {number}: il-klijent jara l-verżjoni {version}",
+        "edited": "Skript {number}: editjat mill-bgħit, il-klijent għadu jara l-verżjoni {version}"
+      },
+      "seen": {
+        "none": "Għadu ma nfetaħx",
+        "summary": "Fetħuh {opened} minn {people} persuni, l-aħħar darba fi {last}",
+        "who": "Min fetaħh",
+        "person": "{name}: l-ewwel darba {first}, l-aħħar darba {last}"
+      },
+      "creatorsOff": {
+        "title": "Tikkanċella l-Kreaturi?",
+        "body": "L-iskripts jappartjenu lill-kreatur tagħhom, għalhekk jitwaqqfu wkoll l-Iskripts għal {market}.",
+        "confirm": "Waqqaf"
+      },
+      "notify": {
+        "title": "Għarraf lill-klijent",
+        "people": "Persuni b'aċċess: {count}",
+        "limit": "Tista' tinnotifika darba kull għaxar minuti għal din il-mewġa u tnax-il darba kuljum għall-brand.",
+        "button": "Innotifika lill-klijent",
+        "confirmTitle": "Tinnotifika lill-klijent?",
+        "confirmBody": "Email waħda tintbagħat lil dawk kollha b'aċċess (persuni: {count}). Tgħid li x-xogħol ġdid hu lest u ma ssemmi xejn.",
+        "send": "Ibgħat",
+        "sent": "Mibgħut",
+        "sentTo": "L-email intbagħtet. Persuni nnotifikati: {count}.",
+        "tooOften": "Il-klijent ġie nnotifikat ftit ilu. Erġa' pprova wara madwar għaxar minuti.",
+        "nobody": "Għadu ħadd m'għandu aċċess. Żid persuni fil-paġna tal-brand.",
+        "nothingShared": "Aqsam xi ħaġa l-ewwel.",
+        "failed": "Ma setax jintbagħat. Erġa' pprova."
+      },
+      "errors": {
+        "loadFailed": "Ma setax jitgħabba dak li nqasam.",
+        "saveFailed": "Il-bidla ma ġietx salvata. Erġa' pprova.",
+        "scriptsNeedCreators": "L-iskripts jistgħu jinqasmu biss sakemm il-Kreaturi jinqasmu."
+      },
+      "preview": {
+        "title": "Previżjoni bħala klijent",
+        "button": "Previżjoni bħala klijent",
+        "back": "Lura għall-istrateġija",
+        "banner": "Din hi previżjoni ta' dak li jaraw in-nies tal-brand. Xejn minn dak li tagħmel hawn ma jiġi rreġistrat."
+      }
     }
   },
   "validation": {

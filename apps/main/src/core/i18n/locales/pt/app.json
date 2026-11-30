@@ -2771,6 +2771,71 @@
         "actionFailed": "Não funcionou. Tente novamente.",
         "loadFailed": "Não foi possível carregar a lista."
       }
+    },
+    "clientShare": {
+      "title": "Partilhar com o cliente",
+      "button": "Partilhar com o cliente",
+      "close": "Fechar",
+      "cancel": "Cancelar",
+      "readOnly": "Só um administrador ou um gestor pode alterar o que é partilhado. Pode ver o que está partilhado e quem o abriu.",
+      "waveName": "O cliente vê esta vaga como «{name}».",
+      "creatorLine": "De um criador, o cliente vê a foto, o nome, a região e o país, a idade, o idioma principal, as categorias, a persona associada e até três ligações de exemplo. Nada mais.",
+      "scriptsReminder": "O cliente vê apenas a última versão enviada de um guião. As alterações feitas após o envio aparecem quando voltar a enviar.",
+      "offNote": "Um interruptor desligado tem efeito no próximo clique do cliente. Uma página que já tenha aberta mostra o mesmo até voltar a carregar.",
+      "forWave": "Toda a vaga",
+      "scriptsNeedCreators": "Os guiões só podem ser partilhados enquanto os Criadores forem partilhados.",
+      "creatorsCount": "{shown} de {total} criadores mostrados ao cliente",
+      "conceptsCount": "{shown} de {total} conceitos mostrados ao cliente",
+      "sections": {
+        "usps": "USP",
+        "personas": "Personas",
+        "matrix": "Matriz de mensagens",
+        "concepts": "Conceitos",
+        "creators": "Criadores",
+        "scripts": "Guiões"
+      },
+      "hint": {
+        "notSent": "Guião {number}: ainda não enviado, o cliente não vê nada dele",
+        "sent": "Guião {number}: o cliente vê a versão {version}",
+        "edited": "Guião {number}: editado desde o envio, o cliente continua a ver a versão {version}"
+      },
+      "seen": {
+        "none": "Ainda não aberto",
+        "summary": "Aberto por {opened} de {people} pessoas, pela última vez em {last}",
+        "who": "Quem o abriu",
+        "person": "{name}: primeira vez {first}, última {last}"
+      },
+      "creatorsOff": {
+        "title": "Desligar os Criadores?",
+        "body": "Os guiões dependem do seu criador, por isso os Guiões de {market} também se desligam.",
+        "confirm": "Desligar"
+      },
+      "notify": {
+        "title": "Avise o cliente",
+        "people": "Pessoas com acesso: {count}",
+        "limit": "Pode avisar uma vez a cada dez minutos para esta vaga e doze vezes por dia para a marca.",
+        "button": "Avisar o cliente",
+        "confirmTitle": "Avisar o cliente?",
+        "confirmBody": "Um e-mail vai para todas as pessoas com acesso (pessoas: {count}). Diz que há trabalho novo pronto e não nomeia nada.",
+        "send": "Enviar",
+        "sent": "Enviado",
+        "sentTo": "O e-mail foi enviado. Pessoas avisadas: {count}.",
+        "tooOften": "O cliente foi avisado há pouco. Tente novamente dentro de cerca de dez minutos.",
+        "nobody": "Ainda ninguém tem acesso. Adicione pessoas na página da marca.",
+        "nothingShared": "Partilhe primeiro algo.",
+        "failed": "Não foi possível enviar. Tente novamente."
+      },
+      "errors": {
+        "loadFailed": "Não foi possível carregar o que está partilhado.",
+        "saveFailed": "A alteração não foi guardada. Tente novamente.",
+        "scriptsNeedCreators": "Os guiões só podem ser partilhados enquanto os Criadores forem partilhados."
+      },
+      "preview": {
+        "title": "Pré-visualizar como cliente",
+        "button": "Pré-visualizar como cliente",
+        "back": "Voltar à estratégia",
+        "banner": "Esta é uma pré-visualização do que as pessoas da marca veem. Nada do que fizer aqui é registado."
+      }
     }
   },
   "validation": {

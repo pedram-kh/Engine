@@ -2771,6 +2771,71 @@
         "actionFailed": "Se ei onnistunut. Yritä uudelleen.",
         "loadFailed": "Luetteloa ei voitu ladata."
       }
+    },
+    "clientShare": {
+      "title": "Jaa asiakkaalle",
+      "button": "Jaa asiakkaalle",
+      "close": "Sulje",
+      "cancel": "Peruuta",
+      "readOnly": "Vain ylläpitäjä tai päällikkö voi muuttaa jaettua. Näet, mitä on jaettu ja kuka sen on avannut.",
+      "waveName": "Asiakas näkee tämän aallon nimellä \"{name}\".",
+      "creatorLine": "Tekijästä asiakas näkee kuvan, nimen, alueen ja maan, iän, pääkielen, luokat, sovitetun personan ja enintään kolme esimerkkilinkkiä. Ei mitään muuta.",
+      "scriptsReminder": "Asiakas näkee käsikirjoituksesta vain viimeksi lähetetyn version. Lähettämisen jälkeiset muutokset näkyvät, kun lähetät uudelleen.",
+      "offNote": "Pois kytketty kytkin tulee voimaan asiakkaan seuraavalla napsautuksella. Jo auki oleva sivu näyttää saman, kunnes se latautuu uudelleen.",
+      "forWave": "Koko aalto",
+      "scriptsNeedCreators": "Käsikirjoituksia voi jakaa vain, kun Tekijät on jaettu.",
+      "creatorsCount": "{shown} / {total} tekijästä näytetään asiakkaalle",
+      "conceptsCount": "{shown} / {total} konseptista näytetään asiakkaalle",
+      "sections": {
+        "usps": "USP:t",
+        "personas": "Personat",
+        "matrix": "Viestimatriisi",
+        "concepts": "Konseptit",
+        "creators": "Luojas",
+        "scripts": "Käsikirjoitukset"
+      },
+      "hint": {
+        "notSent": "Käsikirjoitus {number}: ei vielä lähetetty, asiakas ei näe siitä mitään",
+        "sent": "Käsikirjoitus {number}: asiakas näkee version {version}",
+        "edited": "Käsikirjoitus {number}: muokattu lähetyksen jälkeen, asiakas näkee yhä version {version}"
+      },
+      "seen": {
+        "none": "Ei vielä avattu",
+        "summary": "Avannut {opened} / {people} henkilöä, viimeksi {last}",
+        "who": "Kuka avasi",
+        "person": "{name}: ensimmäisen kerran {first}, viimeksi {last}"
+      },
+      "creatorsOff": {
+        "title": "Kytketäänkö Tekijät pois?",
+        "body": "Käsikirjoitukset kuuluvat tekijälleen, joten myös markkinan {market} Käsikirjoitukset kytkeytyvät pois.",
+        "confirm": "Kytke pois"
+      },
+      "notify": {
+        "title": "Kerro asiakkaalle",
+        "people": "Henkilöitä, joilla on pääsy: {count}",
+        "limit": "Voit ilmoittaa kerran kymmenessä minuutissa tästä aallosta ja kaksitoista kertaa päivässä brändistä.",
+        "button": "Ilmoita asiakkaalle",
+        "confirmTitle": "Ilmoitetaanko asiakkaalle?",
+        "confirmBody": "Yksi sähköposti lähtee kaikille, joilla on pääsy (henkilöitä: {count}). Siinä sanotaan, että uutta työtä on valmiina, eikä siinä nimetä mitään.",
+        "send": "Lähetä",
+        "sent": "Lähetetty",
+        "sentTo": "Sähköposti lähetettiin. Ilmoitettuja henkilöitä: {count}.",
+        "tooOften": "Asiakkaalle ilmoitettiin hetki sitten. Yritä uudelleen noin kymmenen minuutin kuluttua.",
+        "nobody": "Kenelläkään ei ole vielä pääsyä. Lisää henkilöitä brändin sivulla.",
+        "nothingShared": "Jaa ensin jotain.",
+        "failed": "Lähetys epäonnistui. Yritä uudelleen."
+      },
+      "errors": {
+        "loadFailed": "Jaettua ei voitu ladata.",
+        "saveFailed": "Muutosta ei tallennettu. Yritä uudelleen.",
+        "scriptsNeedCreators": "Käsikirjoituksia voi jakaa vain, kun Tekijät on jaettu."
+      },
+      "preview": {
+        "title": "Esikatsele asiakkaana",
+        "button": "Esikatsele asiakkaana",
+        "back": "Takaisin strategiaan",
+        "banner": "Tämä on esikatselu siitä, mitä brändin ihmiset näkevät. Mitään, mitä teet täällä, ei tallenneta."
+      }
     }
   },
   "validation": {

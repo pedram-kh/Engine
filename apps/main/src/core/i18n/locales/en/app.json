@@ -2771,6 +2771,71 @@
         "actionFailed": "That did not work. Try again.",
         "loadFailed": "The list could not be loaded."
       }
+    },
+    "clientShare": {
+      "title": "Share with client",
+      "button": "Share with client",
+      "close": "Close",
+      "cancel": "Cancel",
+      "readOnly": "Only an admin or a manager can change what is shared. You can see what is shared and who has opened it.",
+      "waveName": "The client sees this wave as \"{name}\".",
+      "creatorLine": "For a creator the client sees the photo, name, region and country, age, main language, categories, matched persona and up to three example links. Nothing else.",
+      "scriptsReminder": "The client sees the latest sent version of a script only. Edits made after sending show once you send again.",
+      "offNote": "A switch turned off takes effect on the client's next click. A page they already have open keeps what it shows until it loads again.",
+      "forWave": "Whole wave",
+      "scriptsNeedCreators": "Scripts can be shared only while Creators is shared.",
+      "creatorsCount": "{shown} of {total} creators shown to the client",
+      "conceptsCount": "{shown} of {total} concepts shown to the client",
+      "sections": {
+        "usps": "USPs",
+        "personas": "Personas",
+        "matrix": "Messaging matrix",
+        "concepts": "Concepts",
+        "creators": "Creators",
+        "scripts": "Scripts"
+      },
+      "hint": {
+        "notSent": "Script {number}: not sent yet, the client sees nothing of it",
+        "sent": "Script {number}: the client sees version {version}",
+        "edited": "Script {number}: edited since sending, the client still sees version {version}"
+      },
+      "seen": {
+        "none": "Not opened yet",
+        "summary": "Opened by {opened} of {people} people, last on {last}",
+        "who": "Who opened it",
+        "person": "{name}: first {first}, last {last}"
+      },
+      "creatorsOff": {
+        "title": "Switch Creators off?",
+        "body": "Scripts hang under their creator, so Scripts for {market} switch off too.",
+        "confirm": "Switch off"
+      },
+      "notify": {
+        "title": "Tell the client",
+        "people": "People with access: {count}",
+        "limit": "You can notify once every ten minutes for this wave, and twelve times a day for the brand.",
+        "button": "Notify client",
+        "confirmTitle": "Notify the client?",
+        "confirmBody": "One email goes to everyone with access (people: {count}). It says that new work is ready and names nothing.",
+        "send": "Send",
+        "sent": "Sent",
+        "sentTo": "The email was sent. People told: {count}.",
+        "tooOften": "The client was told a moment ago. Try again in about ten minutes.",
+        "nobody": "Nobody has access yet. Add people on the brand page.",
+        "nothingShared": "Share something first.",
+        "failed": "Could not send. Try again."
+      },
+      "errors": {
+        "loadFailed": "Could not load what is shared.",
+        "saveFailed": "That change was not saved. Try again.",
+        "scriptsNeedCreators": "Scripts can be shared only while Creators is shared."
+      },
+      "preview": {
+        "title": "Preview as client",
+        "button": "Preview as client",
+        "back": "Back to strategy",
+        "banner": "This is a preview of what the brand's people see. Nothing you do here is recorded."
+      }
     }
   },
   "validation": {

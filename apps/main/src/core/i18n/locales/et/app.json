@@ -2771,6 +2771,71 @@
         "actionFailed": "See ei õnnestunud. Proovi uuesti.",
         "loadFailed": "Loendit ei õnnestunud laadida."
       }
+    },
+    "clientShare": {
+      "title": "Jaga kliendiga",
+      "button": "Jaga kliendiga",
+      "close": "Sulge",
+      "cancel": "Tühista",
+      "readOnly": "Jagatut saab muuta ainult administraator või haldur. Sa näed, mis on jagatud ja kes seda avanud on.",
+      "waveName": "Klient näeb seda lainet nimega „{name}“.",
+      "creatorLine": "Loojast näeb klient fotot, nime, piirkonda ja riiki, vanust, põhikeelt, kategooriaid, vastavat persooni ja kuni kolme näitelinki. Muud mitte midagi.",
+      "scriptsReminder": "Klient näeb stsenaariumist ainult viimati saadetud versiooni. Pärast saatmist tehtud muudatused ilmuvad, kui saadad uuesti.",
+      "offNote": "Väljalülitatud lüliti jõustub kliendi järgmisel klõpsul. Leht, mis tal juba lahti on, näitab sama, kuni see uuesti laadib.",
+      "forWave": "Kogu laine",
+      "scriptsNeedCreators": "Stsenaariume saab jagada ainult siis, kui Loojad on jagatud.",
+      "creatorsCount": "{shown} / {total} loojast on kliendile näidatud",
+      "conceptsCount": "{shown} / {total} kontseptsioonist on kliendile näidatud",
+      "sections": {
+        "usps": "USP-d",
+        "personas": "Persoonad",
+        "matrix": "Sõnumimaatriks",
+        "concepts": "Kontseptsioonid",
+        "creators": "Loojas",
+        "scripts": "Skriptid"
+      },
+      "hint": {
+        "notSent": "Stsenaarium {number}: pole veel saadetud, klient ei näe sellest midagi",
+        "sent": "Stsenaarium {number}: klient näeb versiooni {version}",
+        "edited": "Stsenaarium {number}: muudetud pärast saatmist, klient näeb endiselt versiooni {version}"
+      },
+      "seen": {
+        "none": "Pole veel avatud",
+        "summary": "Avanud {opened} / {people} inimest, viimati {last}",
+        "who": "Kes avas",
+        "person": "{name}: esimest korda {first}, viimati {last}"
+      },
+      "creatorsOff": {
+        "title": "Lülita Loojad välja?",
+        "body": "Stsenaariumid kuuluvad oma looja alla, seetõttu lülituvad välja ka turu {market} Stsenaariumid.",
+        "confirm": "Lülita välja"
+      },
+      "notify": {
+        "title": "Teavita klienti",
+        "people": "Ligipääsuga inimesi: {count}",
+        "limit": "Saad teavitada kord kümne minuti jooksul selle laine kohta ja kaksteist korda päevas kaubamärgi kohta.",
+        "button": "Teavita klienti",
+        "confirmTitle": "Kas teavitada klienti?",
+        "confirmBody": "Üks e-kiri läheb kõigile, kellel on ligipääs (inimesi: {count}). See ütleb, et uus töö on valmis, ega nimeta midagi.",
+        "send": "Saada",
+        "sent": "Saadetud",
+        "sentTo": "E-kiri saadeti. Teavitatud inimesi: {count}.",
+        "tooOften": "Klienti teavitati hetk tagasi. Proovi uuesti umbes kümne minuti pärast.",
+        "nobody": "Kellelgi pole veel ligipääsu. Lisa inimesi kaubamärgi lehel.",
+        "nothingShared": "Jaga esmalt midagi.",
+        "failed": "Saatmine ebaõnnestus. Proovi uuesti."
+      },
+      "errors": {
+        "loadFailed": "Jagatut ei õnnestunud laadida.",
+        "saveFailed": "Muudatust ei salvestatud. Proovi uuesti.",
+        "scriptsNeedCreators": "Stsenaariume saab jagada ainult siis, kui Loojad on jagatud."
+      },
+      "preview": {
+        "title": "Eelvaade kliendina",
+        "button": "Eelvaade kliendina",
+        "back": "Tagasi strateegiasse",
+        "banner": "See on eelvaade sellest, mida kaubamärgi inimesed näevad. Midagi, mida siin teed, ei salvestata."
+      }
     }
   },
   "validation": {

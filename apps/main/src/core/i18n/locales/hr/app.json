@@ -2771,6 +2771,71 @@
         "actionFailed": "To nije uspjelo. Pokušajte ponovno.",
         "loadFailed": "Popis se nije mogao učitati."
       }
+    },
+    "clientShare": {
+      "title": "Podijeli s klijentom",
+      "button": "Podijeli s klijentom",
+      "close": "Zatvori",
+      "cancel": "Odustani",
+      "readOnly": "Samo administrator ili voditelj može mijenjati što se dijeli. Vi vidite što se dijeli i tko je to otvorio.",
+      "waveName": "Klijent vidi ovaj val kao „{name}“.",
+      "creatorLine": "Kod kreatora klijent vidi fotografiju, ime, regiju i državu, dob, glavni jezik, kategorije, pridruženu personu i do tri primjera poveznica. Ništa drugo.",
+      "scriptsReminder": "Klijent vidi samo posljednju poslanu verziju skripte. Izmjene nakon slanja vide se kad ponovno pošaljete.",
+      "offNote": "Isključeni prekidač djeluje pri sljedećem kliku klijenta. Stranica koju već ima otvorenu prikazuje isto dok se ponovno ne učita.",
+      "forWave": "Cijeli val",
+      "scriptsNeedCreators": "Skripte se mogu dijeliti samo dok se dijele Kreatori.",
+      "creatorsCount": "{shown} od {total} kreatora prikazano je klijentu",
+      "conceptsCount": "{shown} od {total} koncepata prikazano je klijentu",
+      "sections": {
+        "usps": "USP-ovi",
+        "personas": "Persone",
+        "matrix": "Matrica poruka",
+        "concepts": "Koncepti",
+        "creators": "Kreatori",
+        "scripts": "Skripte"
+      },
+      "hint": {
+        "notSent": "Skripta {number}: još nije poslana, klijent ne vidi ništa od nje",
+        "sent": "Skripta {number}: klijent vidi verziju {version}",
+        "edited": "Skripta {number}: izmijenjena nakon slanja, klijent i dalje vidi verziju {version}"
+      },
+      "seen": {
+        "none": "Još nije otvoreno",
+        "summary": "Otvorilo {opened} od {people} osoba, zadnji put {last}",
+        "who": "Tko je otvorio",
+        "person": "{name}: prvi put {first}, zadnji put {last}"
+      },
+      "creatorsOff": {
+        "title": "Isključiti Kreatore?",
+        "body": "Skripte pripadaju svom kreatoru pa se isključuju i Skripte za {market}.",
+        "confirm": "Isključi"
+      },
+      "notify": {
+        "title": "Obavijestite klijenta",
+        "people": "Osobe s pristupom: {count}",
+        "limit": "Možete obavijestiti jednom svakih deset minuta za ovaj val i dvanaest puta dnevno za brend.",
+        "button": "Obavijesti klijenta",
+        "confirmTitle": "Obavijestiti klijenta?",
+        "confirmBody": "Jedna e-poruka ide svima s pristupom (osoba: {count}). U njoj piše da je novi rad spreman i ne imenuje ništa.",
+        "send": "Pošalji",
+        "sent": "Poslano",
+        "sentTo": "E-poruka je poslana. Obaviještene osobe: {count}.",
+        "tooOften": "Klijent je obaviješten prije trenutak. Pokušajte ponovno za desetak minuta.",
+        "nobody": "Još nitko nema pristup. Dodajte osobe na stranici brenda.",
+        "nothingShared": "Prvo nešto podijelite.",
+        "failed": "Slanje nije uspjelo. Pokušajte ponovno."
+      },
+      "errors": {
+        "loadFailed": "Podijeljeno se nije moglo učitati.",
+        "saveFailed": "Promjena nije spremljena. Pokušajte ponovno.",
+        "scriptsNeedCreators": "Skripte se mogu dijeliti samo dok se dijele Kreatori."
+      },
+      "preview": {
+        "title": "Pregled kao klijent",
+        "button": "Pregled kao klijent",
+        "back": "Natrag na strategiju",
+        "banner": "Ovo je pregled onoga što vide osobe brenda. Ništa što ovdje učinite ne bilježi se."
+      }
     }
   },
   "validation": {

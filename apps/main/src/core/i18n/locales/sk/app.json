@@ -2771,6 +2771,71 @@
         "actionFailed": "Nepodarilo sa. Skúste to znova.",
         "loadFailed": "Zoznam sa nepodarilo načítať."
       }
+    },
+    "clientShare": {
+      "title": "Zdieľať s klientom",
+      "button": "Zdieľať s klientom",
+      "close": "Zavrieť",
+      "cancel": "Zrušiť",
+      "readOnly": "Zdieľané môže meniť len správca alebo manažér. Vy vidíte, čo je zdieľané a kto to otvoril.",
+      "waveName": "Klient vidí túto vlnu ako „{name}“.",
+      "creatorLine": "U tvorcu klient vidí fotku, meno, región a krajinu, vek, hlavný jazyk, kategórie, priradenú personu a najviac tri ukážkové odkazy. Nič iné.",
+      "scriptsReminder": "Klient vidí len poslednú odoslanú verziu scenára. Úpravy po odoslaní sa zobrazia, keď odošlete znova.",
+      "offNote": "Vypnutý prepínač sa prejaví pri ďalšom kliknutí klienta. Stránka, ktorú už má otvorenú, ukazuje to isté, kým sa nenačíta znova.",
+      "forWave": "Celá vlna",
+      "scriptsNeedCreators": "Scenáre sa dajú zdieľať, len kým sú zdieľaní Tvorcovia.",
+      "creatorsCount": "{shown} z {total} tvorcov je ukázaných klientovi",
+      "conceptsCount": "{shown} z {total} konceptov je ukázaných klientovi",
+      "sections": {
+        "usps": "USP",
+        "personas": "Persony",
+        "matrix": "Matica odkazov",
+        "concepts": "Koncepty",
+        "creators": "Tvorcovia",
+        "scripts": "Skripty"
+      },
+      "hint": {
+        "notSent": "Scenár {number}: ešte neodoslaný, klient z neho nevidí nič",
+        "sent": "Scenár {number}: klient vidí verziu {version}",
+        "edited": "Scenár {number}: upravený po odoslaní, klient stále vidí verziu {version}"
+      },
+      "seen": {
+        "none": "Ešte neotvorené",
+        "summary": "Otvorilo {opened} z {people} ľudí, naposledy {last}",
+        "who": "Kto to otvoril",
+        "person": "{name}: prvýkrát {first}, naposledy {last}"
+      },
+      "creatorsOff": {
+        "title": "Vypnúť Tvorcov?",
+        "body": "Scenáre patria pod svojho tvorcu, preto sa vypnú aj Scenáre pre {market}.",
+        "confirm": "Vypnúť"
+      },
+      "notify": {
+        "title": "Dajte klientovi vedieť",
+        "people": "Ľudia s prístupom: {count}",
+        "limit": "Upozorniť môžete raz za desať minút pre túto vlnu a dvanásťkrát denne pre značku.",
+        "button": "Upozorniť klienta",
+        "confirmTitle": "Upozorniť klienta?",
+        "confirmBody": "Jeden e-mail dostanú všetci s prístupom (ľudí: {count}). Píše sa v ňom, že je pripravená nová práca, a nič nemenuje.",
+        "send": "Odoslať",
+        "sent": "Odoslané",
+        "sentTo": "E-mail bol odoslaný. Upozornených ľudí: {count}.",
+        "tooOften": "Klient bol upozornený pred chvíľou. Skúste to znova asi o desať minút.",
+        "nobody": "Nikto zatiaľ nemá prístup. Pridajte ľudí na stránke značky.",
+        "nothingShared": "Najprv niečo zdieľajte.",
+        "failed": "Odoslanie sa nepodarilo. Skúste to znova."
+      },
+      "errors": {
+        "loadFailed": "Zdieľané sa nepodarilo načítať.",
+        "saveFailed": "Zmena nebola uložená. Skúste to znova.",
+        "scriptsNeedCreators": "Scenáre sa dajú zdieľať, len kým sú zdieľaní Tvorcovia."
+      },
+      "preview": {
+        "title": "Náhľad ako klient",
+        "button": "Náhľad ako klient",
+        "back": "Späť na stratégiu",
+        "banner": "Toto je náhľad toho, čo vidia ľudia značky. Nič z toho, čo tu urobíte, sa nezaznamenáva."
+      }
     }
   },
   "validation": {

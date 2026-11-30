@@ -2771,6 +2771,71 @@
         "actionFailed": "Det virkede ikke. Prøv igen.",
         "loadFailed": "Listen kunne ikke indlæses."
       }
+    },
+    "clientShare": {
+      "title": "Del med klienten",
+      "button": "Del med klienten",
+      "close": "Luk",
+      "cancel": "Annuller",
+      "readOnly": "Kun en administrator eller en manager kan ændre, hvad der deles. Du kan se, hvad der deles, og hvem der har åbnet det.",
+      "waveName": "Klienten ser denne bølge som \"{name}\".",
+      "creatorLine": "For en creator ser klienten foto, navn, region og land, alder, hovedsprog, kategorier, tilknyttet persona og op til tre eksempellinks. Intet andet.",
+      "scriptsReminder": "Klienten ser kun den seneste sendte version af et manuskript. Ændringer efter afsendelsen vises, når du sender igen.",
+      "offNote": "En slået-fra kontakt gælder ved klientens næste klik. En side, de allerede har åben, viser det samme, indtil den indlæses igen.",
+      "forWave": "Hele bølgen",
+      "scriptsNeedCreators": "Manuskripter kan kun deles, mens Creators deles.",
+      "creatorsCount": "{shown} af {total} creators vises for klienten",
+      "conceptsCount": "{shown} af {total} koncepter vises for klienten",
+      "sections": {
+        "usps": "USP'er",
+        "personas": "Personaer",
+        "matrix": "Budskabsmatrix",
+        "concepts": "Koncepter",
+        "creators": "Creatorer",
+        "scripts": "Scripts"
+      },
+      "hint": {
+        "notSent": "Manuskript {number}: endnu ikke sendt, klienten ser intet af det",
+        "sent": "Manuskript {number}: klienten ser version {version}",
+        "edited": "Manuskript {number}: ændret efter afsendelsen, klienten ser stadig version {version}"
+      },
+      "seen": {
+        "none": "Endnu ikke åbnet",
+        "summary": "Åbnet af {opened} af {people} personer, senest {last}",
+        "who": "Hvem har åbnet det",
+        "person": "{name}: første gang {first}, senest {last}"
+      },
+      "creatorsOff": {
+        "title": "Slå Creators fra?",
+        "body": "Manuskripter hører under deres creator, så Manuskripter for {market} slås også fra.",
+        "confirm": "Slå fra"
+      },
+      "notify": {
+        "title": "Giv klienten besked",
+        "people": "Personer med adgang: {count}",
+        "limit": "Du kan give besked én gang hvert tiende minut for denne bølge og tolv gange i døgnet for brandet.",
+        "button": "Giv klienten besked",
+        "confirmTitle": "Give klienten besked?",
+        "confirmBody": "Én e-mail går til alle med adgang (personer: {count}). Den siger, at nyt arbejde er klart, og nævner intet.",
+        "send": "Send",
+        "sent": "Sendt",
+        "sentTo": "E-mailen er sendt. Personer, der har fået besked: {count}.",
+        "tooOften": "Klienten fik besked for et øjeblik siden. Prøv igen om ca. ti minutter.",
+        "nobody": "Ingen har adgang endnu. Tilføj personer på brandsiden.",
+        "nothingShared": "Del noget først.",
+        "failed": "Kunne ikke sende. Prøv igen."
+      },
+      "errors": {
+        "loadFailed": "Kunne ikke indlæse det delte.",
+        "saveFailed": "Ændringen blev ikke gemt. Prøv igen.",
+        "scriptsNeedCreators": "Manuskripter kan kun deles, mens Creators deles."
+      },
+      "preview": {
+        "title": "Vis som klient",
+        "button": "Vis som klient",
+        "back": "Tilbage til strategien",
+        "banner": "Dette er en forhåndsvisning af, hvad brandets personer ser. Intet, du gør her, registreres."
+      }
     }
   },
   "validation": {

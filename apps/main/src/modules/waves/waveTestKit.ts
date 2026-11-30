@@ -182,6 +182,11 @@ export async function mountWithApp(
         name: 'strategy.scripts',
         component: page,
       },
+      {
+        path: '/brands/:ulid/waves/:waveUlid/strategy/preview',
+        name: 'strategy.preview',
+        component: page,
+      },
     ],
   })
   await router.push(options.route ?? `/brands/${BRAND_ULID}/waves/${WAVE_ULID}`)

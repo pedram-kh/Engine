@@ -377,6 +377,14 @@ export const appRoutes: RouteRecordRaw[] = [
     component: () => import('@/modules/strategy/pages/StrategyPage.vue'),
     meta: { layout: 'agency', guards: ['requireAuth', 'requireAgencyUser'] },
   },
+  // PL-4.2 — "Preview as client": the portal's own read-only views, fed from the preview routes. Any agency role. It leaves for the
+  // wave unless all four flags are on.
+  {
+    path: '/brands/:ulid/waves/:waveUlid/strategy/preview',
+    name: 'strategy.preview',
+    component: () => import('@/modules/strategy/pages/ClientPreviewPage.vue'),
+    meta: { layout: 'agency', guards: ['requireAuth', 'requireAgencyUser'] },
+  },
 
   // ── Campaigns ──────────────────────────────────────────────────────────────
   // Sprint 8 Chunk 1. Any agency member may view (list/detail); create + the

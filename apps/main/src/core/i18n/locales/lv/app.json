@@ -2771,6 +2771,71 @@
         "actionFailed": "Neizdevās. Mēģiniet vēlreiz.",
         "loadFailed": "Sarakstu neizdevās ielādēt."
       }
+    },
+    "clientShare": {
+      "title": "Kopīgot ar klientu",
+      "button": "Kopīgot ar klientu",
+      "close": "Aizvērt",
+      "cancel": "Atcelt",
+      "readOnly": "Kopīgoto var mainīt tikai administrators vai vadītājs. Jūs redzat, kas ir kopīgots un kas to ir atvēris.",
+      "waveName": "Klients redz šo vilni kā „{name}“.",
+      "creatorLine": "Par radītāju klients redz foto, vārdu, reģionu un valsti, vecumu, galveno valodu, kategorijas, piesaistīto personu un līdz trim paraugsaitēm. Neko citu.",
+      "scriptsReminder": "Klients redz tikai pēdējo nosūtīto scenārija versiju. Pēc nosūtīšanas veiktās izmaiņas parādās, kad nosūtāt vēlreiz.",
+      "offNote": "Izslēgts slēdzis stājas spēkā klienta nākamajā klikšķī. Lapa, kas jau ir atvērta, rāda to pašu, līdz tā ielādējas no jauna.",
+      "forWave": "Viss vilnis",
+      "scriptsNeedCreators": "Scenārijus var kopīgot tikai tad, kad ir kopīgoti Radītāji.",
+      "creatorsCount": "{shown} no {total} radītājiem rādīti klientam",
+      "conceptsCount": "{shown} no {total} koncepcijām rādītas klientam",
+      "sections": {
+        "usps": "USP",
+        "personas": "Personas",
+        "matrix": "Ziņojumu matrica",
+        "concepts": "Koncepcijas",
+        "creators": "Radītājss",
+        "scripts": "Scenāriji"
+      },
+      "hint": {
+        "notSent": "Scenārijs {number}: vēl nav nosūtīts, klients no tā neredz neko",
+        "sent": "Scenārijs {number}: klients redz versiju {version}",
+        "edited": "Scenārijs {number}: mainīts pēc nosūtīšanas, klients joprojām redz versiju {version}"
+      },
+      "seen": {
+        "none": "Vēl nav atvērts",
+        "summary": "Atvēruši {opened} no {people} cilvēkiem, pēdējo reizi {last}",
+        "who": "Kas atvēra",
+        "person": "{name}: pirmo reizi {first}, pēdējo {last}"
+      },
+      "creatorsOff": {
+        "title": "Izslēgt Radītājus?",
+        "body": "Scenāriji pieder savam radītājam, tāpēc tiek izslēgti arī {market} Scenāriji.",
+        "confirm": "Izslēgt"
+      },
+      "notify": {
+        "title": "Paziņojiet klientam",
+        "people": "Cilvēki ar piekļuvi: {count}",
+        "limit": "Par šo vilni varat paziņot reizi desmit minūtēs, bet par zīmolu – divpadsmit reizes dienā.",
+        "button": "Paziņot klientam",
+        "confirmTitle": "Paziņot klientam?",
+        "confirmBody": "Viena e-pasta vēstule tiek nosūtīta ikvienam ar piekļuvi (cilvēki: {count}). Tajā teikts, ka ir gatavs jauns darbs, neko nenosaucot.",
+        "send": "Nēsūtīt",
+        "sent": "Nosūtīts",
+        "sentTo": "E-pasts nosūtīts. Informēti cilvēki: {count}.",
+        "tooOften": "Klientam paziņots pirms brīža. Mēģiniet vēlreiz pēc apmēram desmit minūtēm.",
+        "nobody": "Vēl nevienam nav piekļuves. Pievienojiet cilvēkus zīmola lapā.",
+        "nothingShared": "Vispirms kaut ko kopīgojiet.",
+        "failed": "Nosūtīt neizdevās. Mēģiniet vēlreiz."
+      },
+      "errors": {
+        "loadFailed": "Kopīgoto neizdevās ielādēt.",
+        "saveFailed": "Izmaiņas netika saglabātas. Mēģiniet vēlreiz.",
+        "scriptsNeedCreators": "Scenārijus var kopīgot tikai tad, kad ir kopīgoti Radītāji."
+      },
+      "preview": {
+        "title": "Priekšskatījums kā klients",
+        "button": "Priekšskatījums kā klients",
+        "back": "Atpakaļ uz stratēģiju",
+        "banner": "Šis ir priekšskatījums tam, ko redz zīmola cilvēki. Nekas, ko šeit darāt, netiek ierakstīts."
+      }
     }
   },
   "validation": {

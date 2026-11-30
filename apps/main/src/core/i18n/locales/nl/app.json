@@ -2771,6 +2771,71 @@
         "actionFailed": "Dat is niet gelukt. Probeer het opnieuw.",
         "loadFailed": "De lijst kon niet worden geladen."
       }
+    },
+    "clientShare": {
+      "title": "Delen met de klant",
+      "button": "Delen met de klant",
+      "close": "Sluiten",
+      "cancel": "Annuleren",
+      "readOnly": "Alleen een beheerder of manager kan wijzigen wat gedeeld wordt. Jij ziet wat gedeeld is en wie het geopend heeft.",
+      "waveName": "De klant ziet deze golf als \"{name}\".",
+      "creatorLine": "Van een creator ziet de klant de foto, naam, regio en land, leeftijd, hoofdtaal, categorieën, gekoppelde persona en maximaal drie voorbeeldlinks. Verder niets.",
+      "scriptsReminder": "De klant ziet alleen de laatst verzonden versie van een script. Wijzigingen na het verzenden verschijnen zodra je opnieuw verzendt.",
+      "offNote": "Een uitgezette schakelaar werkt bij de volgende klik van de klant. Een pagina die al openstaat toont hetzelfde tot hij opnieuw laadt.",
+      "forWave": "Hele golf",
+      "scriptsNeedCreators": "Scripts kunnen alleen gedeeld worden zolang Creators gedeeld worden.",
+      "creatorsCount": "{shown} van {total} creators getoond aan de klant",
+      "conceptsCount": "{shown} van {total} concepten getoond aan de klant",
+      "sections": {
+        "usps": "USP's",
+        "personas": "Persona's",
+        "matrix": "Berichtenmatrix",
+        "concepts": "Concepten",
+        "creators": "Creators",
+        "scripts": "Scripts"
+      },
+      "hint": {
+        "notSent": "Script {number}: nog niet verzonden, de klant ziet er niets van",
+        "sent": "Script {number}: de klant ziet versie {version}",
+        "edited": "Script {number}: gewijzigd na het verzenden, de klant ziet nog steeds versie {version}"
+      },
+      "seen": {
+        "none": "Nog niet geopend",
+        "summary": "Geopend door {opened} van {people} personen, laatst op {last}",
+        "who": "Wie het geopend heeft",
+        "person": "{name}: eerst {first}, laatst {last}"
+      },
+      "creatorsOff": {
+        "title": "Creators uitzetten?",
+        "body": "Scripts horen bij hun creator, dus ook de Scripts voor {market} gaan uit.",
+        "confirm": "Uitzetten"
+      },
+      "notify": {
+        "title": "Laat het de klant weten",
+        "people": "Personen met toegang: {count}",
+        "limit": "Je kunt voor deze golf eenmaal per tien minuten en voor het merk twaalf keer per dag een melding sturen.",
+        "button": "Klant op de hoogte stellen",
+        "confirmTitle": "De klant op de hoogte stellen?",
+        "confirmBody": "Eén e-mail gaat naar iedereen met toegang (personen: {count}). Erin staat dat er nieuw werk klaarstaat, zonder iets te noemen.",
+        "send": "Versturen",
+        "sent": "Verzonden",
+        "sentTo": "De e-mail is verzonden. Ingelichte personen: {count}.",
+        "tooOften": "De klant is net nog op de hoogte gesteld. Probeer het over ongeveer tien minuten opnieuw.",
+        "nobody": "Nog niemand heeft toegang. Voeg personen toe op de merkpagina.",
+        "nothingShared": "Deel eerst iets.",
+        "failed": "Verzenden mislukt. Probeer het opnieuw."
+      },
+      "errors": {
+        "loadFailed": "Het gedeelde kon niet geladen worden.",
+        "saveFailed": "De wijziging is niet opgeslagen. Probeer het opnieuw.",
+        "scriptsNeedCreators": "Scripts kunnen alleen gedeeld worden zolang Creators gedeeld worden."
+      },
+      "preview": {
+        "title": "Voorbeeld als klant",
+        "button": "Voorbeeld als klant",
+        "back": "Terug naar de strategie",
+        "banner": "Dit is een voorbeeld van wat de mensen van het merk zien. Niets van wat je hier doet wordt vastgelegd."
+      }
     }
   },
   "validation": {

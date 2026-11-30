@@ -21,8 +21,9 @@ import { useRoute, useRouter } from 'vue-router'
 
 import AgencyPageHeader from '@/modules/agency/components/AgencyPageHeader.vue'
 import { useAuthStore } from '@/modules/auth/stores/useAuthStore'
+import { useAgencyStore } from '@/core/stores/useAgencyStore'
 import { wavesApi } from '@/modules/waves/api/waves.api'
-import { strategyApi, type NoteStep } from '../api/strategy.api'
+import { strategyApi, type NoteStep, type WaveScope } from '../api/strategy.api'
 import WaveCopyStatus from '@/modules/waves/components/WaveCopyStatus.vue'
 import ConceptsStep from '../components/ConceptsStep.vue'
 import CreatorsStep from '../components/CreatorsStep.vue'
@@ -34,6 +35,8 @@ import ScriptsStep from '../components/ScriptsStep.vue'
 import StepCompletionBar from '../components/StepCompletionBar.vue'
 import StrategyStepper from '../components/StrategyStepper.vue'
 import UspsStep from '../components/UspsStep.vue'
+import ClientSharePanel from '../components/ClientSharePanel.vue'
+import { shareEntries } from '../clientShareLogic'
 import { useStrategyContext } from '../composables/useStrategyContext'
 import type { StepName } from '../completionLogic'
 import { marketsOf } from '../useMarkets'
@@ -42,10 +45,23 @@ const { t } = useI18n()
 const route = useRoute()
 const router = useRouter()
 const authStore = useAuthStore()
+const agencyStore = useAgencyStore()
 const { brandId, waveId, scope } = useStrategyContext()
 
 const features = computed(() => authStore.user?.attributes.features)
 const allowed = ref(false)
+// PL-4.2: "Share with client" and "Preview as client", only while ALL FOUR flags are on. A one-item `v-for` (the header slot has no
+// `v-if` of its own), so in every other flag state the header gains no node at all, not even a comment.
+const shareItems = computed(() => shareEntries(features.value))
+const shareOpen = ref(false)
+const sharePanels = computed(() =>
+  scope.value === null
+    ? []
+    : shareItems.value.map((key) => ({ key, scope: scope.value as WaveScope })),
+)
+const canShare = computed(
+  () => agencyStore.currentRole === 'agency_admin' || agencyStore.currentRole === 'agency_manager',
+)
 const wave = ref<WaveResource | null>(null)
 // PL-3.3: "Copied from <wave>" above the stepper, a zero-or-one list so a wave that was not copied has no node. Bumping the key
 // re-reads the concepts while the copied pictures arrive.
@@ -241,6 +257,27 @@ onMounted(async () => {
       <template v-if="wave" #subtitle>
         {{ wave.relationships.brand.data.attributes.name }} · {{ wave.attributes.name }}
       </template>
+      <template v-if="shareItems.length" #actions>
+        <template v-for="e in shareItems" :key="e">
+          <v-btn
+            variant="outlined"
+            prepend-icon="mdi-eye-outline"
+            :to="{ name: 'strategy.preview', params: { ulid: brandId, waveUlid: waveId } }"
+            data-test="strategy-preview-btn"
+          >
+            {{ t('app.clientShare.preview.button') }}
+          </v-btn>
+          <v-btn
+            variant="flat"
+            color="primary"
+            prepend-icon="mdi-share-variant-outline"
+            data-test="strategy-share-btn"
+            @click="shareOpen = true"
+          >
+            {{ t('app.clientShare.button') }}
+          </v-btn>
+        </template>
+      </template>
     </AgencyPageHeader>
 
     <v-skeleton-loader v-if="loading" type="article" data-test="strategy-skeleton" />
@@ -253,6 +290,14 @@ onMounted(async () => {
       {{ t('app.strategy.errors.workspaceGone') }}
     </v-alert>
     <template v-else>
+      <ClientSharePanel
+        v-for="p in sharePanels"
+        :key="`share-${p.key}`"
+        v-model="shareOpen"
+        :scope="p.scope"
+        :wave-name="wave.attributes.name"
+        :can-manage="canShare"
+      />
       <WaveCopyStatus
         v-for="n in copiedFromItems"
         :key="`copied-${n}`"

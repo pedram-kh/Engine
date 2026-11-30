@@ -2771,6 +2771,71 @@
         "actionFailed": "Nu a mers. Încearcă din nou.",
         "loadFailed": "Lista nu a putut fi încărcată."
       }
+    },
+    "clientShare": {
+      "title": "Distribuie clientului",
+      "button": "Distribuie clientului",
+      "close": "Închide",
+      "cancel": "Anulează",
+      "readOnly": "Doar un administrator sau un manager poate schimba ce se partajează. Tu poți vedea ce este partajat și cine a deschis.",
+      "waveName": "Clientul vede acest val ca „{name}”.",
+      "creatorLine": "Despre un creator, clientul vede fotografia, numele, regiunea și țara, vârsta, limba principală, categoriile, persona asociată și până la trei linkuri-exemplu. Nimic altceva.",
+      "scriptsReminder": "Clientul vede doar ultima versiune trimisă a unui script. Modificările făcute după trimitere apar când trimiți din nou.",
+      "offNote": "Un comutator oprit are efect la următorul clic al clientului. O pagină deja deschisă arată același lucru până se reîncarcă.",
+      "forWave": "Tot valul",
+      "scriptsNeedCreators": "Scripturile pot fi partajate doar cât timp sunt partajați Creatorii.",
+      "creatorsCount": "{shown} din {total} creatori arătați clientului",
+      "conceptsCount": "{shown} din {total} concepte arătate clientului",
+      "sections": {
+        "usps": "USP-uri",
+        "personas": "Persona",
+        "matrix": "Matricea mesajelor",
+        "concepts": "Concepte",
+        "creators": "Creators",
+        "scripts": "Scripturi"
+      },
+      "hint": {
+        "notSent": "Script {number}: netrimis încă, clientul nu vede nimic din el",
+        "sent": "Script {number}: clientul vede versiunea {version}",
+        "edited": "Script {number}: modificat după trimitere, clientul vede în continuare versiunea {version}"
+      },
+      "seen": {
+        "none": "Încă neîndeschis",
+        "summary": "Deschis de {opened} din {people} persoane, ultima dată pe {last}",
+        "who": "Cine a deschis",
+        "person": "{name}: prima dată {first}, ultima dată {last}"
+      },
+      "creatorsOff": {
+        "title": "Oprești Creatorii?",
+        "body": "Scripturile aparțin creatorului lor, așa că se opresc și Scripturile pentru {market}.",
+        "confirm": "Oprește"
+      },
+      "notify": {
+        "title": "Anunță clientul",
+        "people": "Persoane cu acces: {count}",
+        "limit": "Poți anunța o dată la zece minute pentru acest val și de douăsprezece ori pe zi pentru brand.",
+        "button": "Anunță clientul",
+        "confirmTitle": "Anunți clientul?",
+        "confirmBody": "Un e-mail ajunge la toți cei cu acces (persoane: {count}). Spune că a fost pregătită muncă nouă și nu numește nimic.",
+        "send": "Trimiteți",
+        "sent": "Trimis",
+        "sentTo": "E-mailul a fost trimis. Persoane anunțate: {count}.",
+        "tooOften": "Clientul a fost anunțat adineauri. Încearcă din nou peste aproximativ zece minute.",
+        "nobody": "Nimeni nu are încă acces. Adaugă persoane pe pagina brandului.",
+        "nothingShared": "Partajează mai întâi ceva.",
+        "failed": "Trimiterea nu a reușit. Încearcă din nou."
+      },
+      "errors": {
+        "loadFailed": "Nu s-a putut încărca ce este partajat.",
+        "saveFailed": "Modificarea nu a fost salvată. Încearcă din nou.",
+        "scriptsNeedCreators": "Scripturile pot fi partajate doar cât timp sunt partajați Creatorii."
+      },
+      "preview": {
+        "title": "Previzualizare ca client",
+        "button": "Previzualizare ca client",
+        "back": "Înapoi la strategie",
+        "banner": "Aceasta este o previzualizare a ceea ce văd oamenii brandului. Nimic din ce faci aici nu este înregistrat."
+      }
     }
   },
   "validation": {
