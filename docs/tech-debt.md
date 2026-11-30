@@ -3788,3 +3788,17 @@ The rows from `sentry-plan.md` B5 that belonged to this commit, appended here as
 80. **The walk harness had a capture wait that could race a slow page (PL-4.1 C1, 2026-11-29; CLOSED).** A fixed settle wait could capture a page mid-draw (one kept run showed two DOM-length differences, e.g. roster-detail 41995 against 41713). `walk.mjs` now waits until DOM length, element count and skeleton count are equal on 5 polls (cap 20 s). Agency 126 and creator 146 are identical to the committed baselines on `main` and on `pl`, also with four walks at once. The earlier 12 and 68 differences were never reproduced, so rows 59 and 62 stay closed as "not reproduced"; the harness change is a measured mechanism, not a proven cause. See `docs/reviews/ah-115-agency-baseline/README.md`.
 
 81. **Two copies of the Catalyst logo (PL-4.1, 2026-11-29).** `packages/ui/assets/brand/catalyst-logo.svg` is a byte copy of `apps/main`'s logo (pinned equal by `apps/portal/tests/unit/look.spec.ts`). `apps/main` still reads its own file, because its auth layout is shape-pinned. **Fix:** let `apps/main` import the shared file. **Owner:** web. **Status:** OPEN, no visible effect.
+
+82. **Prettier flags `apps/admin/index.html` and `apps/main/index.html` (PL-4.2 Part 0, 2026-11-30; first written as 77, renumbered).** Prettier wants the first line `<!DOCTYPE html>` written as `<!doctype html>` in each. Old files, not touched by PL. Does not block merge.
+
+83. **The Backend CI job ran the whole suite three times in one job, and the E2E jobs waited for it (PL-4.2 Part 0, first written as 78, renumbered; CLOSED by the PL-4.2 close-out CI split if the run is green).** Now `backend-quick` (Pint, Larastan), `backend` (no-`.env` run and SQLite run) and `backend-pg` run in parallel; the E2E jobs wait for `backend-quick` only.
+
+84. **A concept approval will need a frozen copy of a concept as it was sent (PL-4.2 ruling 5, 2026-11-30).** Today a ticked concept is shown as it currently is. PL-5 input. Does not block merge.
+
+85. **The portal Home has no Figma frame (PL-4.2 close-out, 2026-11-30).** Built from the portal look and the same strip component as the wave page. Does not block merge.
+
+86. **Portal images are `no-store`, so every view reads the bucket again (PL-4.2 S5).** Small pictures; revisit if slow. Does not block merge.
+
+87. **PostgreSQL returns JSON object keys sorted, SQLite does not (found by the PL-4.2 close-out `pl42_test` run, 2026-11-30).** The client script builder was fixed to follow the page's language order and is pinned by `WavePortalTest` on both databases. Other code that reads text keyed by language and relies on stored order has not been checked. Does not block merge.
+
+88. **The Figma frames' functional differences F1 to F14 (PL-4.2 close-out; `docs/reviews/pl-4-2-design-differences.md`, section C).** Approvals, comments, the header tabs and the bell belong to PL-5. Does not block merge.
