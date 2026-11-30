@@ -18,6 +18,7 @@ use App\Modules\Waves\Models\WaveMarket;
 use Database\Seeders\Pl32WalkSeeder;
 use Database\Seeders\Pl42WalkSeeder;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Storage;
 
 /**
  * PL-4.2: the walk world (Pl42WalkSeeder) as a test fixture. Anna (of the brand) signs in through the portal; the keys the portal uses
@@ -30,6 +31,8 @@ final class PortalWorld
      */
     public static function build(bool $signIn = true): array
     {
+        // The walk seeder writes concept, script and creator images: onto an in-memory disk, never a real bucket (CI has none).
+        Storage::fake('media');
         PortalFixtures::current()->seed(Pl42WalkSeeder::class);
         PortalFixtures::armed();
         Cache::flush();

@@ -12,10 +12,13 @@ use Database\Seeders\Pl42WalkSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Storage;
 use Laravel\Pennant\Feature;
 use Tests\TestCase;
 
 uses(TestCase::class, RefreshDatabase::class);
+
+beforeEach(fn () => Storage::fake('media'));
 
 /** PL-4.2 S11: the walk world. Made-up addresses only, flags untouched, nothing sent, idempotent, removable, guarded. */
 it('seeds the shared wave, the ticks, four people, two other waves and the markers; idempotent; nothing sent; flag off', function (): void {
