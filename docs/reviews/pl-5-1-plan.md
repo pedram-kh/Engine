@@ -269,8 +269,9 @@ All additive, schema only, nothing touches an existing row. Every file starts wi
 | add `parent_note_id` to `wave_strategy_notes` | **AccessExclusive** on that table (ADD COLUMN, FK, index)           | table is PL-only and empty in production at merge; 5 s timeout makes it fail fast |
 
 **Erasure registry** (`RegistryVerifier` fails the build otherwise): `wave_client_answers`: `behalf_reason` and `behalf_client_name`
-are free text about a third party: scrubbed when the **client person** is deleted only if the person is `client_person_id` (client answers
-have neither field); `client_person_id` set null. `wave_client_comments`: when a client person is deleted, **body is scrubbed to "removed"
+are agency-typed text about a third party, not linked to a person: kept like today's `client_name` (tech-debt row 48 and the privacy
+sentence cover them), scrubbed by the creator rule only where the answer is about an erased creator. `client_person_id` is set null
+when the person is deleted and the answer reads "a client colleague (removed)". `wave_client_comments`: when a client person is deleted, **body is scrubbed to "removed"
 and the person link nulled** (recommended; open question 1); an agency author deleted keeps the body, the link is nulled. Concept
 versions: no personal data. Audit: no text, ids only; `ClientPersonAuditScrub` still clears IP and agent. Creator erased: the comment on
 that creator's card is scrubbed like `wave_creator_decisions.comment`. New actions and their payload keys are added to `AuditAction` and
