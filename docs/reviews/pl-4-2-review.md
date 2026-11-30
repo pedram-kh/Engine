@@ -39,3 +39,7 @@ Every key not named here is not sent. Ids are ulids. `?` may be null.
 - The script brief shows the frozen `angle` (ruling 9: the brief as frozen); the plan said no `brief.angle`.
 - Notify is not queued (sent after commit), so no address reaches `jobs` or `failed_jobs`.
 - The preview has 13 routes; the portal has 13 new routes (8 JSON, 5 images).
+
+## Stage 2 (web), local, not pushed
+
+- **Part 0 done:** CI times reported; `timeout-minutes` on all six CI jobs (backend 70, frontend 20, e2e-main 50, e2e-admin 10, portal 10, e2e-portal 10); the PL-4.1 invitation mail is no longer queued (sent after commit through `PortalMailer::send`), with a canary test on `jobs` and `failed_jobs` and a break-revert; Prettier rows 77 and 78 in the tech-debt table. Portal folder: sqlite 164 passed (2 skipped), `pl42_test` 166 passed.

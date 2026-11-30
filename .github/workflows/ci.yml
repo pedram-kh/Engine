@@ -18,6 +18,8 @@ jobs:
   backend:
     name: Backend (Pint + Larastan + Pest)
     runs-on: ubuntu-24.04
+    # A hang fails in a known time: about twice the normal length of this job.
+    timeout-minutes: 70
     defaults:
       run:
         working-directory: apps/api
@@ -118,6 +120,8 @@ jobs:
   frontend:
     name: Frontend (lint + typecheck + unit)
     runs-on: ubuntu-24.04
+    # A hang fails in a known time: about twice the normal length of this job.
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
 
@@ -175,6 +179,8 @@ jobs:
   e2e-main:
     name: E2E — main SPA (Playwright)
     runs-on: ubuntu-24.04
+    # A hang fails in a known time: about twice the normal length of this job.
+    timeout-minutes: 50
     needs: [frontend, backend]
     services:
       postgres:
@@ -365,6 +371,8 @@ jobs:
   e2e-admin:
     name: E2E — admin SPA (Playwright)
     runs-on: ubuntu-24.04
+    # A hang fails in a known time: about twice the normal length of this job.
+    timeout-minutes: 10
     needs: [frontend, backend]
     services:
       postgres:
@@ -516,6 +524,8 @@ jobs:
   portal:
     name: Portal (lint + typecheck + unit + build)
     runs-on: ubuntu-24.04
+    # A hang fails in a known time: about twice the normal length of this job.
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
 
@@ -547,6 +557,8 @@ jobs:
   e2e-portal:
     name: E2E — portal (Playwright)
     runs-on: ubuntu-24.04
+    # A hang fails in a known time: about twice the normal length of this job.
+    timeout-minutes: 10
     needs: [portal, backend]
     services:
       postgres:

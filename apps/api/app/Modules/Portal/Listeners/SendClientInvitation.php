@@ -39,7 +39,7 @@ final class SendClientInvitation
                 return;
             }
 
-            PortalMailer::queue($person->getAttributeValue('email'), new ClientInvitationMail(
+            PortalMailer::send($person->getAttributeValue('email'), new ClientInvitationMail(
                 agencyName: $agency->name,
                 brandName: $brand->name,
                 portalUrl: $url,

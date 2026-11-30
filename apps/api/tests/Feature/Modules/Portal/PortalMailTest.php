@@ -14,6 +14,7 @@ use App\Modules\Portal\Services\BrandPortalAddress;
 use App\Modules\Portal\Services\PortalLocale;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Mail\MailManager;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
 use Laravel\Pennant\Feature;
@@ -98,7 +99,7 @@ it('sends the invitation after the add commits: the plain /b/<key> link, no toke
         'name' => 'Zed Secretname', 'email' => 'zed@client.example.test',
     ])->assertCreated();
 
-    Mail::assertQueued(ClientInvitationMail::class, function (ClientInvitationMail $m) use ($w): bool {
+    Mail::assertSent(ClientInvitationMail::class, function (ClientInvitationMail $m) use ($w): bool {
         $key = BrandPortal::query()->withoutGlobalScopes()->where('brand_id', $w['brand']->id)->value('public_key');
         $html = $m->render();
 
@@ -110,6 +111,21 @@ it('sends the invitation after the add commits: the plain /b/<key> link, no toke
     });
 });
 
+it('leaves no client address or name in the jobs or failed_jobs tables, with the database queue, when the invitation sends and when it fails', function (): void {
+    $w = mailWorld();
+    config(['queue.default' => 'database']);
+    $seen = static fn (string $table): int => DB::table($table)->where('payload', 'like', '%canary-invitee%')->orWhere('payload', 'like', '%Canary Invitee%')->count();
+    $before = DB::table('jobs')->count();
+    $add = fn (string $email) => $this->actingAs($w['admin'], 'web')->postJson(PortalFixtures::url($w['agency'], $w['brand'], 'people'), ['name' => 'Canary Invitee', 'email' => $email])->assertCreated();
+
+    $add('canary-invitee@client.example.test');
+    expect(DB::table('jobs')->count())->toBe($before)->and($seen('jobs'))->toBe(0)->and(DB::table('failed_jobs')->count())->toBe(0);
+
+    Mail::swap(Mockery::mock(MailManager::class, fn ($m) => $m->shouldReceive('mailer')->andThrow(new RuntimeException('boom'))));
+    $add('canary-invitee2@client.example.test');
+    expect(DB::table('jobs')->count())->toBe($before)->and($seen('jobs'))->toBe(0)->and(DB::table('failed_jobs')->count())->toBe(0)->and($seen('failed_jobs'))->toBe(0);
+});
+
 it('uses the brand default language for the invitation', function (): void {
     $w = mailWorld();
     Mail::fake();
@@ -119,7 +135,7 @@ it('uses the brand default language for the invitation', function (): void {
         'name' => 'A', 'email' => 'a@client.example.test',
     ])->assertCreated();
 
-    Mail::assertQueued(ClientInvitationMail::class, fn (ClientInvitationMail $m) => $m->locale === 'de');
+    Mail::assertSent(ClientInvitationMail::class, fn (ClientInvitationMail $m) => $m->locale === 'de');
 });
 
 it('sends nothing when the add fails (the event goes out only after a commit)', function (): void {
@@ -128,7 +144,7 @@ it('sends nothing when the add fails (the event goes out only after a commit)', 
     $this->actingAs($w['admin'], 'web')->postJson(PortalFixtures::url($w['agency'], $w['brand'], 'people'), [
         'name' => 'B', 'email' => 'not-an-email',
     ])->assertStatus(422);
-    Mail::assertNothingQueued();
+    Mail::assertNothingSent();
 
     // And an event raised inside a transaction that rolls back is not delivered when dispatched via afterCommit.
     try {
@@ -140,7 +156,7 @@ it('sends nothing when the add fails (the event goes out only after a commit)', 
         });
     } catch (RuntimeException) {
     }
-    Mail::assertNothingQueued();
+    Mail::assertNothingSent();
 });
 
 it('sends nothing for a removed person or when the flag is off', function (): void {
@@ -149,16 +165,16 @@ it('sends nothing for a removed person or when the flag is off', function (): vo
     portalKeyFor($w['brand']); // the address exists, so only the person's state can stop the mail
     $removed = PortalFixtures::person($w['brand'], 'R', 'r@client.example.test', 'removed');
     event(new ClientPersonInvited($removed->id, true));
-    Mail::assertNothingQueued();
+    Mail::assertNothingSent();
 
     $live = PortalFixtures::person($w['brand'], 'L', 'l@client.example.test');
     Feature::deactivate(PortalEnabled::NAME);
     event(new ClientPersonInvited($live->id, false));
-    Mail::assertNothingQueued();
+    Mail::assertNothingSent();
 
     Feature::activate(PortalEnabled::NAME);
     event(new ClientPersonInvited($live->id, false));
-    Mail::assertQueuedCount(1); // control: the same person is mailed once the flag is back
+    Mail::assertSent(ClientInvitationMail::class, 1); // control: the same person is mailed once the flag is back
 });
 
 it('sends the code mail only for a listed address, with the code in the body and not in the subject', function (): void {
