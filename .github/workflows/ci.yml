@@ -673,7 +673,8 @@ jobs:
     name: E2E — portal (Playwright)
     runs-on: ubuntu-24.04
     # A hang fails in a known time: about twice the normal length of this job.
-    timeout-minutes: 10
+    # PL-5.1 S0: the sign-in tests plus the PL-4.2 suites (about 19 tests) in the same job; limit raised from 10 to 30 minutes.
+    timeout-minutes: 30
     needs: [portal, backend-quick]
     services:
       postgres:
@@ -790,6 +791,22 @@ jobs:
 
       - name: Run Playwright tests
         run: pnpm test:e2e:portal
+
+      # PL-5.1 S0 (carried from the PL-4 close): the PL-4.2 suites (portal, agency share, design, measure) on a throwaway database
+      # `pl42_e2e` inside the job's own Postgres service. The config starts its own API (8000), main (5173) and portal (5175);
+      # `global-setup.ts` refuses the database named `catalyst`, runs migrate:fresh and seeds Pl42WalkSeeder there.
+      - name: Create the throwaway database for the PL-4.2 suites
+        env:
+          PGPASSWORD: catalyst
+        run: psql -h 127.0.0.1 -U catalyst -d catalyst -c "CREATE DATABASE pl42_e2e"
+
+      - name: Run Playwright tests (PL-4.2 portal, share, design, client access)
+        working-directory: apps/portal
+        env:
+          DB_DATABASE: pl42_e2e
+          CATALYST_PORTAL_API_PORT: '8000'
+          MEDIA_DISK_DRIVER: local
+        run: pnpm exec playwright test --config playwright.pl42.config.ts
 
       - name: Upload Playwright report
         if: always()
