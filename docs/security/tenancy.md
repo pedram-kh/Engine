@@ -86,6 +86,24 @@ the agency from a `?agency=` query param or path segment when an admin
 user is impersonating, and the same `tenancy` guard at the end of the
 chain.
 
+### 3.1 Portal requests (PL-4.2)
+
+A request from a brand's person (`api/v1/portal/*`, guard `web_portal`) has no agency user and no `TenancyContext` of its own, so
+`BelongsToAgencyScope` would be a no-op. Two independent layers make the tenant rule hold anyway, and each is tested and break-reverted
+on its own (`docs/reviews/pl-4-2-break-reverts.md`):
+
+1. `SetPortalTenancy` (after `EnsurePortalAccess`) puts the signed-in person's agency in the context for the request and restores it
+   afterwards. A portal request that reaches it without a person is a 401.
+2. Every wave lookup names the person's agency AND brand explicitly (`SharedWaveView::findWave`). No portal route takes an agency, a brand
+   or a person; the only ids are things the agency shared (wave, market, creator, script, concept, image), and each is resolved through
+   that wave. An unshared, foreign (other brand, other agency) or missing id is ONE answer: the same 404 with the same body
+   (`PortalResponse::notFound()`; it holds no random id, so the bytes are identical).
+
+Client payloads are an allow-list: `SharedWaveView` names every field it sends and imports no agency presenter. Images are streamed by the
+API on every request with the person, the share, the tick and the frozen version re-checked each time (`no-store`, no signed links).
+Preview as client uses the same builder on the agency stack (`client-preview` routes: an agency session, any agency role, no client
+session, never a "seen" row).
+
 ## 4. Cross-tenant routes — the explicit allowlist
 
 A small number of routes legitimately span all tenants:
