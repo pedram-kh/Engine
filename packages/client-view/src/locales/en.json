@@ -60,7 +60,8 @@
   },
   "images": {
     "hint": "Click an image to view full size",
-    "open": "View {name} full size",
+    "open": "View picture {number} full size",
+    "alt": "Reference picture {number}",
     "viewer": "Picture viewer",
     "close": "Close",
     "previous": "Previous picture",
@@ -82,7 +83,8 @@
     "chooser": "Creators",
     "noScript": "No script has been sent yet.",
     "script": "Script {number}",
-    "otherScripts": "Other scripts"
+    "photoOpen": "View the photo of {name} full size",
+    "noScriptYet": "No script sent yet"
   },
   "script": {
     "label": "Script",

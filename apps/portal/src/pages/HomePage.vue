@@ -132,13 +132,15 @@ watch(locale, (l) => void registerClientViewMessages(target, l))
               t('home.open')
             }}</v-btn>
           </header>
-          <SectionStrip
-            v-if="sections"
-            :active="null"
-            :sections="sections"
-            data-test="home-wave-strip"
-            @select="(s) => open(w.id, { section: s })"
-          />
+          <!-- the strip is drawn by the shared views, whose colours live under .cv-root: the same strip, the same state colours -->
+          <div v-if="sections" class="cv-root portal-wave__strip">
+            <SectionStrip
+              :active="null"
+              :sections="sections"
+              data-test="home-wave-strip"
+              @select="(s) => open(w.id, { section: s })"
+            />
+          </div>
           <p v-if="w.markets.length" class="portal-wave__meta" data-test="home-wave-markets">
             {{ t('home.markets', { names: w.markets.map((m) => m.name).join(', ') }) }}
           </p>

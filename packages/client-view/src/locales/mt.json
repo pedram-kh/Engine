@@ -60,7 +60,8 @@
   },
   "images": {
     "hint": "Ikklikkja fuq stampa biex tarha fid-daqs sħiħ",
-    "open": "Ara {name} fid-daqs sħiħ",
+    "open": "Ara l-istampa {number} bid-daqs sħiħ",
+    "alt": "Stampa ta' referenza {number}",
     "viewer": "Wiri tal-istampi",
     "close": "Agħlaq",
     "previous": "Ir-ritratt ta' qabel",
@@ -82,7 +83,8 @@
     "chooser": "Kreaturs",
     "noScript": "Għadu ma intbagħat l-ebda skript.",
     "script": "Skript {number}",
-    "otherScripts": "Skripts oħra"
+    "photoOpen": "Ara r-ritratt ta' {name} bid-daqs sħiħ",
+    "noScriptYet": "Għadu ma ntbagħat l-ebda skript"
   },
   "script": {
     "label": "Skript",

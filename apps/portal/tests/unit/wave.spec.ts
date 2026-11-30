@@ -113,6 +113,10 @@ describe('Home with shared waves', () => {
     expect(w.get('[data-test="cv-tab-matrix"]').text()).toContain('Not shared yet')
     expect(portalViewApi).toHaveBeenCalledWith('W1')
     expect(w.find('[data-test="home-empty"]').exists()).toBe(false)
+    // Fix 1: the strip's colours are defined under `.cv-root`; outside it the number circles were black on black.
+    expect(w.get('[data-test="home-wave-strip"]').element.closest('.cv-root')).not.toBeNull()
+    expect(w.get('[data-test="cv-tab-usps"] .cv-tab__badge').text()).toBe('1')
+    expect(w.find('[data-test="cv-tab-concepts"] .cv-tab__badge .mdi-check').exists()).toBe(true)
     w.unmount()
   })
 

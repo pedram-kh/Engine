@@ -60,7 +60,8 @@
   },
   "images": {
     "hint": "Kliknite sliku za prikaz u punoj veličini",
-    "open": "Prikaži {name} u punoj veličini",
+    "open": "Prikaži sliku {number} u punoj veličini",
+    "alt": "Referentna slika {number}",
     "viewer": "Preglednik slika",
     "close": "Zatvori",
     "previous": "Prethodna slika",
@@ -82,7 +83,8 @@
     "chooser": "Kreatori",
     "noScript": "Scenarij još nije poslan.",
     "script": "Scenarij {number}",
-    "otherScripts": "Ostali scenariji"
+    "photoOpen": "Prikaži fotografiju osobe {name} u punoj veličini",
+    "noScriptYet": "Scenarij još nije poslan"
   },
   "script": {
     "label": "Scenarij",

@@ -60,7 +60,8 @@
   },
   "images": {
     "hint": "Kliknij obraz, aby zobaczyć go w pełnym rozmiarze",
-    "open": "Zobacz {name} w pełnym rozmiarze",
+    "open": "Pokaż obraz {number} w pełnym rozmiarze",
+    "alt": "Obraz referencyjny {number}",
     "viewer": "Przeglądarka obrazów",
     "close": "Zamknij",
     "previous": "Poprzedni obraz",
@@ -82,7 +83,8 @@
     "chooser": "Twórcy",
     "noScript": "Nie wysłano jeszcze scenariusza.",
     "script": "Scenariusz {number}",
-    "otherScripts": "Inne scenariusze"
+    "photoOpen": "Pokaż zdjęcie: {name} w pełnym rozmiarze",
+    "noScriptYet": "Nie wysłano jeszcze scenariusza"
   },
   "script": {
     "label": "Scenariusz",

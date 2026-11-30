@@ -14,7 +14,7 @@ use Symfony\Component\HttpFoundation\Response;
 final class PortalImageStream
 {
     /**
-     * @param  array{key: string, thumb: string|null, mime: string, name: string}|null  $image
+     * @param  array{key: string, thumb: string|null, mime: string}|null  $image
      */
     public static function image(?array $image, Filesystem $disk, bool $thumbnail): Response
     {
@@ -23,7 +23,7 @@ final class PortalImageStream
             return PortalResponse::notFound();
         }
 
-        return self::send($disk, $key, $thumbnail ? 'image/jpeg' : $image['mime'], $thumbnail ? 'thumbnail.jpg' : (string) preg_replace('/[^A-Za-z0-9._ -]/', '_', $image['name']));
+        return self::send($disk, $key, $thumbnail ? 'image/jpeg' : $image['mime'], $thumbnail ? 'picture.jpg' : 'picture.'.self::extension($image['mime']));
     }
 
     public static function photo(?string $path, Filesystem $disk): Response
@@ -39,6 +39,17 @@ final class PortalImageStream
         };
 
         return self::send($disk, $path, $mime, 'photo');
+    }
+
+    /** A neutral download name: the agency's file name is never sent to the brand's people (ruling of PL-4.2, fix 6). */
+    private static function extension(string $mime): string
+    {
+        return match ($mime) {
+            'image/jpeg' => 'jpg',
+            'image/webp' => 'webp',
+            'image/gif' => 'gif',
+            default => 'png',
+        };
     }
 
     private static function send(Filesystem $disk, string $key, string $mime, string $name): Response

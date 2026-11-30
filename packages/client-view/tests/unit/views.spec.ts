@@ -2,7 +2,9 @@ import { flushPromises } from '@vue/test-utils'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import { ClientViewError } from '../../src'
-import { HEADER, HOSTILE, concept, creator, fakeApi, mountWave, notFound } from './kit'
+import { HEADER, HOSTILE, SCRIPT, concept, creator, fakeApi, mountWave, notFound } from './kit'
+
+const SCRIPT_LINE = SCRIPT.lines[0]!
 
 afterEach(() => (document.body.innerHTML = ''))
 
@@ -177,7 +179,10 @@ describe('concepts', () => {
     ;(tile.element as HTMLElement).focus()
     await tile.trigger('click')
     expect(w.find('[data-test="cv-viewer"]').exists()).toBe(true)
-    expect(w.get('[data-test="cv-viewer-caption"]').text()).toBe('office.jpg')
+    expect(w.get('[data-test="cv-viewer-caption"]').text()).toBe('Reference picture 1')
+    // The agency's file name is never in the page (fix 6): not as a caption, a label or alt text.
+    expect(w.html()).not.toMatch(/\.jpg|filename/i)
+    expect(w.get('[data-test="cv-tile"]').attributes('aria-label')).toBe('View picture 1 full size')
     await w.get('[data-test="cv-viewer"]').trigger('keydown', { key: 'Escape' })
     expect(w.find('[data-test="cv-viewer"]').exists()).toBe(false)
     expect(document.activeElement).toBe(tile.element)
@@ -312,5 +317,91 @@ describe('strategy pages', () => {
     expect(p.w.find('[data-list="drivers"]').exists()).toBe(true)
     expect(p.w.find('[data-list="goals"]').exists()).toBe(false)
     expect(p.w.get('[data-test="cv-persona-angles"]').text()).toContain('Many places')
+  })
+})
+
+describe('PL-4.2 design fixes', () => {
+  const sc = (id: string, number: number) => ({
+    id,
+    number,
+    version: 1,
+    sent_at: '2026-11-28T10:00:00Z',
+    decision: null,
+  })
+
+  it('fix 1: every strip state draws a visible number (or its mark) and the status text is not cut', async () => {
+    const { w } = await mountWave(fakeApi(), { section: 'usps' })
+    const badge = (k: string) => w.get(`[data-test="cv-tab-${k}"] .cv-tab__badge`)
+    expect(badge('usps').text()).toBe('1') // plain
+    expect(badge('concepts').text()).toBe('4') // in progress
+    expect(badge('creators').find('.mdi-check').exists()).toBe(true) // done
+    expect(badge('matrix').find('.mdi-lock-outline').exists()).toBe(true) // locked
+    for (const k of ['usps', 'concepts'])
+      expect(w.get(`[data-test="cv-tab-${k}"] .cv-tab__badge`).text()).toMatch(/^\d$/)
+  })
+
+  it('fix 3: each creator shows their own scripts beneath their name, the open one marked; none sent says so; no "Other scripts"', async () => {
+    const api = fakeApi({
+      creators: vi.fn(async () => [
+        creator({ id: 'k1', name: 'Lucia', scripts: [sc('s1', 1), sc('s2', 2)] }),
+        creator({ id: 'k2', name: 'Martin', slot_code: 'SK2', scripts: [] }),
+      ]),
+    })
+    const { w, updates } = await mountWave(api, { section: 'scripts', creator: 'k1', script: 's2' })
+    const lucia = w.get('[data-test="cv-chooser"] [data-creator="k1"]')
+    const picks = lucia.findAll('[data-test="cv-script-pick"]')
+    expect(picks.map((p) => p.text())).toEqual(['Script 1', 'Script 2'])
+    expect(picks.map((p) => p.attributes('aria-current'))).toEqual([undefined, 'true'])
+    expect(
+      w
+        .get('[data-test="cv-chooser"] [data-creator="k2"]')
+        .get('[data-test="cv-no-script-yet"]')
+        .text(),
+    ).toBe('No script sent yet')
+    expect(w.text()).not.toContain('Other scripts')
+    expect(w.find('[data-test="cv-other-scripts"]').exists()).toBe(false)
+    // They are real buttons: Enter and Space press them, so the keyboard works.
+    expect(picks[0]?.element.tagName).toBe('BUTTON')
+    await picks[0]?.trigger('click')
+    expect(updates.at(-1)).toMatchObject({ creator: 'k1', script: 's1' })
+  })
+
+  it('fix 4: the creator photo enlarges in the same viewer; Escape closes it and focus returns to the photo', async () => {
+    const { w } = await mountWave(fakeApi(), { section: 'creators' })
+    const photo = w.get('[data-test="cv-creator-photo-open"]')
+    ;(photo.element as HTMLElement).focus()
+    await photo.trigger('click')
+    expect(w.find('[data-test="cv-viewer"]').exists()).toBe(true)
+    expect(w.get('[data-test="cv-viewer-caption"]').text()).toBe('Lucia Horváthová')
+    await w.get('[data-test="cv-viewer"]').trigger('keydown', { key: 'Escape' })
+    expect(w.find('[data-test="cv-viewer"]').exists()).toBe(false)
+    expect(document.activeElement).toBe(photo.element)
+  })
+
+  it('fix 5c: the "Click an image" hint is said once per page, and not at all with no picture', async () => {
+    const lines = [
+      { ...SCRIPT_LINE, number: 1, images: [{ id: 'l1', has_thumbnail: false }] },
+      { ...SCRIPT_LINE, number: 2, images: [{ id: 'l2', has_thumbnail: false }] },
+    ]
+    const { w } = await mountWave(fakeApi({ script: vi.fn(async () => ({ ...SCRIPT, lines })) }), {
+      section: 'scripts',
+    })
+    expect(w.findAll('[data-test="cv-images-hint"]')).toHaveLength(1)
+    const none = await mountWave(
+      fakeApi({
+        script: vi.fn(async () => ({
+          ...SCRIPT,
+          hooks: SCRIPT.hooks.map((h) => ({ ...h, images: [] })),
+          lines: [],
+        })),
+      }),
+      { section: 'scripts' },
+    )
+    expect(none.w.find('[data-test="cv-images-hint"]').exists()).toBe(false)
+  })
+
+  it('fix 7: the creator language is named in the language of the page ("Slovak", not "slovenčina")', async () => {
+    const { w } = await mountWave(fakeApi(), { section: 'creators' })
+    expect(w.get('[data-test="cv-creator-language"]').text()).toBe('Slovak')
   })
 })

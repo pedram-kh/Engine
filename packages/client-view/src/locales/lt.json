@@ -60,7 +60,8 @@
   },
   "images": {
     "hint": "Spustelėkite paveikslėlį, kad pamatytumėte jį pilno dydžio",
-    "open": "Žiūrėti {name} pilno dydžio",
+    "open": "Peržiūrėti {number} paveikslėlį visu dydžiu",
+    "alt": "Nuorodinis paveikslėlis {number}",
     "viewer": "Paveikslėlių peržiūra",
     "close": "Uždaryti",
     "previous": "Ankstesnis paveikslėlis",
@@ -82,7 +83,8 @@
     "chooser": "Kūrėjass",
     "noScript": "Scenarijus dar neišsiųstas.",
     "script": "Scenarijus {number}",
-    "otherScripts": "Kiti scenarijai"
+    "photoOpen": "Peržiūrėti {name} nuotrauką visu dydžiu",
+    "noScriptYet": "Scenarijus dar nepateiktas"
   },
   "script": {
     "label": "Scenarijus",

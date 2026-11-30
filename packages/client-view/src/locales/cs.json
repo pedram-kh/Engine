@@ -60,7 +60,8 @@
   },
   "images": {
     "hint": "Kliknutím na obrázek ho zobrazíte v plné velikosti",
-    "open": "Zobrazit {name} v plné velikosti",
+    "open": "Zobrazit obrázek {number} v plné velikosti",
+    "alt": "Referenční obrázek {number}",
     "viewer": "Prohlížeč obrázků",
     "close": "Zavřít",
     "previous": "Předchozí obrázek",
@@ -82,7 +83,8 @@
     "chooser": "Tvůrci",
     "noScript": "Zatím nebyl odeslán žádný scénář.",
     "script": "Scénář {number}",
-    "otherScripts": "Další scénáře"
+    "photoOpen": "Zobrazit fotografii: {name} v plné velikosti",
+    "noScriptYet": "Zatím nebyl odeslán žádný scénář"
   },
   "script": {
     "label": "Scénář",

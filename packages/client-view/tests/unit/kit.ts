@@ -60,7 +60,7 @@ export function concept(over: Partial<CvConcept> = {}): CvConcept {
     key_points: ['0 € delivery', 'No hidden fee'],
     cta: 'Order now',
     usps: [{ title: 'Selection', color_key: 'blue' }],
-    images: [{ id: 'i1', filename: 'office.jpg', has_thumbnail: true }],
+    images: [{ id: 'i1', has_thumbnail: true }],
     links: [
       { url: 'https://tiktok.com/x', title: 'TikTok example', domain: 'tiktok.com' },
       { url: 'javascript:alert(1)', title: 'Bad', domain: 'x' },
@@ -110,7 +110,7 @@ export const SCRIPT: CvScript = {
       visual_description: 'A calendar close-up',
       audio: { en: 'Meeting at twelve', sk: 'Stretnutie o dvanástej' },
       overlay: {},
-      images: [{ id: 'h1', filename: 'calendar.jpg', has_thumbnail: false }],
+      images: [{ id: 'h1', has_thumbnail: false }],
     },
   ],
   lines: [

@@ -60,7 +60,8 @@
   },
   "images": {
     "hint": "Fă clic pe o imagine pentru a o vedea la dimensiune completă",
-    "open": "Vezi {name} la dimensiune completă",
+    "open": "Vezi imaginea {number} la dimensiune completă",
+    "alt": "Imagine de referință {number}",
     "viewer": "Vizualizator de imagini",
     "close": "Închide",
     "previous": "Imaginea anterioară",
@@ -82,7 +83,8 @@
     "chooser": "Creators",
     "noScript": "Nu a fost trimis încă niciun scenariu.",
     "script": "Scenariul {number}",
-    "otherScripts": "Alte scenarii"
+    "photoOpen": "Vezi fotografia lui {name} la dimensiune completă",
+    "noScriptYet": "Niciun scenariu trimis încă"
   },
   "script": {
     "label": "Scenariu",

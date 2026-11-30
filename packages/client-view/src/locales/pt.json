@@ -60,7 +60,8 @@
   },
   "images": {
     "hint": "Clique numa imagem para a ver em tamanho real",
-    "open": "Ver {name} em tamanho real",
+    "open": "Ver a imagem {number} em tamanho real",
+    "alt": "Imagem de referência {number}",
     "viewer": "Visualizador de imagens",
     "close": "Fechar",
     "previous": "Imagem anterior",
@@ -82,7 +83,8 @@
     "chooser": "Criadores",
     "noScript": "Ainda não foi enviado nenhum guião.",
     "script": "Guião {number}",
-    "otherScripts": "Outros guiões"
+    "photoOpen": "Ver a foto de {name} em tamanho real",
+    "noScriptYet": "Ainda não foi enviado nenhum guião"
   },
   "script": {
     "label": "Guião",

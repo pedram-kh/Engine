@@ -41,10 +41,17 @@ it('streams concept, script and creator images with no-store, nosniff, inline, a
             ->and($r->headers->get('Cache-Control'))->toContain('no-store')
             ->and($r->headers->get('X-Content-Type-Options'))->toBe('nosniff')
             ->and($r->headers->get('Content-Disposition'))->toStartWith('inline')
+            // Ruling (PL-4.2 fix 6): the agency's file name never reaches a client: a neutral name, nothing from the upload.
+            ->and($r->headers->get('Content-Disposition'))->toMatch('/^inline; filename="(picture\.(png|jpg)|photo)"$/')
             ->and(strlen($r->streamedContent()))->toBeGreaterThan(50);
     }
     // The JSON never carries an address of a stored object, signed or not.
     $body = $a->get("{$base}/concepts")->getContent().$a->get("{$base}/creators")->getContent();
+    $names = DB::table('wave_concept_images')->pluck('original_filename')->merge(DB::table('wave_script_version_images')->pluck('original_filename'))->filter()->unique()->all();
+    expect($names)->not->toBeEmpty();
+    foreach ($names as $name) {
+        expect($body)->not->toContain((string) $name)->and($body)->not->toContain('filename');
+    }
     foreach (['signature', 'expires', 'X-Amz', 'storage', 'http://', 'media/', 'creators/'.'01'] as $needle) {
         expect($body)->not->toContain($needle);
     }

@@ -228,7 +228,7 @@ final class SharedWaveView
                 'cta' => $c->cta,
                 'usps' => $c->chips->map(static fn ($chip): array => ['title' => $chip->usp->title, 'color_key' => $chip->usp->color_key->value])->values()->all(),
                 'images' => $c->images->filter(static fn (WaveConceptImage $i): bool => $i->status === WaveConceptImage::READY)
-                    ->map(static fn (WaveConceptImage $i): array => ['id' => $i->ulid, 'filename' => $i->original_filename, 'has_thumbnail' => $i->thumb_key !== null])->values()->all(),
+                    ->map(static fn (WaveConceptImage $i): array => ['id' => $i->ulid, 'has_thumbnail' => $i->thumb_key !== null])->values()->all(),
                 'links' => $c->links->filter(static fn ($l): bool => ConceptLinkRules::isSafeHref($l->url))
                     ->map(static fn ($l): array => ['url' => $l->url, 'title' => $l->title, 'domain' => ConceptLinkRules::domain($l->url)])->values()->all(),
             ];
@@ -289,7 +289,7 @@ final class SharedWaveView
     /**
      * The image a client may fetch: resolved through the same chain as the payloads. Returns the stored row, or null.
      *
-     * @return array{key: string, thumb: string|null, mime: string, name: string}|null
+     * @return array{key: string, thumb: string|null, mime: string}|null
      */
     public function conceptImage(Wave $wave, string $marketUlid, string $conceptUlid, string $imageUlid): ?array
     {
@@ -301,11 +301,11 @@ final class SharedWaveView
             ->whereIn('id', WaveClientConcept::query()->where('wave_id', $wave->id)->select('concept_id'))->first();
         $image = $concept === null ? null : WaveConceptImage::query()->where('concept_id', $concept->id)->where('ulid', $imageUlid)->where('status', WaveConceptImage::READY)->first();
 
-        return $image === null ? null : ['key' => $image->storage_key, 'thumb' => $image->thumb_key, 'mime' => (string) $image->mime_type, 'name' => $image->original_filename];
+        return $image === null ? null : ['key' => $image->storage_key, 'thumb' => $image->thumb_key, 'mime' => (string) $image->mime_type];
     }
 
     /**
-     * @return array{key: string, thumb: string|null, mime: string, name: string}|null
+     * @return array{key: string, thumb: string|null, mime: string}|null
      */
     public function scriptImage(Wave $wave, string $marketUlid, string $creatorKey, string $scriptUlid, string $imageUlid): ?array
     {
@@ -318,7 +318,7 @@ final class SharedWaveView
         $version = WaveScriptVersion::query()->where('script_id', $script->id)->where('number', $body['data']['version'])->first();
         $image = $version === null ? null : WaveScriptVersionImage::query()->where('version_id', $version->id)->where('ulid', $imageUlid)->first();
 
-        return $image === null ? null : ['key' => $image->storage_key, 'thumb' => $image->thumb_key, 'mime' => (string) $image->mime_type, 'name' => $image->original_filename];
+        return $image === null ? null : ['key' => $image->storage_key, 'thumb' => $image->thumb_key, 'mime' => (string) $image->mime_type];
     }
 
     /** The creator's photo: only a creator put forward, shown, and not erased. Returns the storage path or null. */
@@ -534,33 +534,66 @@ final class SharedWaveView
             foreach ($ids as $id) {
                 $row = $images->get($id);
                 if ($row !== null) {
-                    $out[] = ['id' => $row->ulid, 'filename' => $row->original_filename, 'has_thumbnail' => $row->thumb_key !== null];
+                    $out[] = ['id' => $row->ulid, 'has_thumbnail' => $row->thumb_key !== null];
                 }
             }
 
             return $out;
         };
 
+        // Nothing empty is shown to the client (PL-4.2 fix 5): decided here, so the portal and "Preview as client" cannot differ.
+        $filled = static fn (mixed $v): bool => is_string($v) && trim($v) !== '';
+        $anyText = static fn (mixed $texts): bool => count(array_filter((array) $texts, $filled)) > 0;
+        $declared = array_values((array) ($c['languages'] ?? ['en']));
+        $withText = array_values(array_filter($declared, static function (string $lang) use ($c, $filled): bool {
+            foreach ((array) ($c['hooks'] ?? []) as $h) {
+                foreach (['audio', 'overlay'] as $kind) {
+                    if ($filled($h['texts'][$kind][$lang] ?? null)) {
+                        return true;
+                    }
+                }
+            }
+            foreach ((array) ($c['lines'] ?? []) as $l) {
+                if ($filled($l['texts'][$lang] ?? null)) {
+                    return true;
+                }
+            }
+
+            return false;
+        }));
+        $languages = $withText === [] ? array_slice($declared, 0, 1) : $withText;
+        $only = static fn (mixed $texts): array => array_intersect_key((array) $texts, array_flip($languages));
+
         $hooks = [];
         foreach ((array) ($c['hooks'] ?? []) as $h) {
+            $audio = $only($h['texts']['audio'] ?? []);
+            $overlay = $only($h['texts']['overlay'] ?? []);
+            $images = $imageOut((array) ($h['images'] ?? []));
+            if (! $anyText($audio) && ! $anyText($overlay) && ! $filled($h['visual_description'] ?? null) && $images === []) {
+                continue;   // a hook with nothing in it; the others keep their letters
+            }
             $hooks[] = [
                 'letter' => $h['letter'],
                 'shot_type' => $h['shot_type'] ?? null,
-                'visual_description' => $h['visual_description'] ?? null,
-                'audio' => (object) ($h['texts']['audio'] ?? []),
-                'overlay' => (object) ($h['texts']['overlay'] ?? []),
-                'images' => $imageOut((array) ($h['images'] ?? [])),
+                'visual_description' => $filled($h['visual_description'] ?? null) ? $h['visual_description'] : null,
+                'audio' => (object) $audio,
+                'overlay' => (object) $overlay,
+                'images' => $images,
             ];
         }
         $lines = [];
         foreach ((array) ($c['lines'] ?? []) as $l) {
+            $broll = array_values(array_map(
+                static fn (array $b): array => ['code' => $b['code'], 'shot_type' => $b['shot_type'] ?? null, 'description' => $b['description']],
+                array_filter((array) ($l['broll'] ?? []), static fn (array $b): bool => $filled($b['description'] ?? null)),
+            ));
             $lines[] = [
                 'number' => $l['number'],
                 'cta' => (bool) ($l['cta'] ?? false),
                 'shot_type' => $l['shot_type'] ?? null,
-                'visual_description' => $l['visual_description'] ?? null,
-                'texts' => (object) ($l['texts'] ?? []),
-                'broll' => array_values(array_map(static fn (array $b): array => ['code' => $b['code'], 'shot_type' => $b['shot_type'] ?? null, 'description' => $b['description'] ?? ''], (array) ($l['broll'] ?? []))),
+                'visual_description' => $filled($l['visual_description'] ?? null) ? $l['visual_description'] : null,
+                'texts' => (object) $only($l['texts'] ?? []),
+                'broll' => $broll,
                 'images' => $imageOut((array) ($l['images'] ?? [])),
             ];
         }
@@ -574,7 +607,7 @@ final class SharedWaveView
             'version' => $version->number,
             'sent_at' => $version->sent_at->toIso8601String(),
             'creator_name' => $creator->display_name,
-            'languages' => array_values((array) ($c['languages'] ?? ['en'])),
+            'languages' => $languages,
             'brief' => [
                 'persona' => $persona === null ? null : ['code' => $persona['code'], 'title' => $persona['title'], 'color_key' => $persona['color_key']],
                 'usps' => array_values(array_map(static fn (array $u): array => ['title' => $u['title'], 'color_key' => $u['color_key'], 'level' => $u['level']], (array) ($brief['usps'] ?? []))),

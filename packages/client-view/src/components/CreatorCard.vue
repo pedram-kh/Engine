@@ -3,13 +3,14 @@
  * One put-forward creator, with only the fields the agency rules allow: photo, name, slot code, verified mark, region and country, age,
  * primary language, categories, matched persona and up to three example links. The recorded decision is plain status. No buttons: PL-5.
  */
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import type { ClientViewApi } from '../api'
 import { countryName, initials, languageName, safeHref } from '../format'
 import type { CvCreator } from '../types'
 import CvImage from './CvImage.vue'
+import ImageViewer from './ImageViewer.vue'
 
 const props = defineProps<{ api: ClientViewApi; market: string; creator: CvCreator }>()
 const emit = defineEmits<{ unauthorized: [] }>()
@@ -29,9 +30,7 @@ const place = computed(() =>
     .join(', '),
 )
 const language = computed(() =>
-  props.creator.primary_language
-    ? languageName(props.creator.primary_language, props.creator.primary_language)
-    : '',
+  props.creator.primary_language ? languageName(props.creator.primary_language, locale.value) : '',
 )
 const decision = computed(() => {
   const s = props.creator.decision?.status
@@ -41,21 +40,39 @@ const decision = computed(() => {
       ? { key: 'suggestAnother', css: 'cv-status--changes' }
       : { key: 'undecided', css: 'cv-status--awaiting' }
 })
+/** The photo opens in the same viewer as the reference pictures (keyboard, Escape, the focus goes back to the photo). */
+const zoom = ref(false)
 const links = computed(() => props.creator.example_links.slice(0, 3))
 </script>
 
 <template>
   <article class="cv-creator" data-test="cv-creator" :data-creator="creator.id">
     <div class="cv-creator__photo" data-test="cv-creator-photo">
-      <CvImage
+      <button
         v-if="creator.has_photo"
-        :api="api"
-        :spec="{ kind: 'photo', market, creator: creator.id }"
-        :alt="creator.name"
-        @unauthorized="emit('unauthorized')"
-      />
+        type="button"
+        class="cv-creator__photo-btn"
+        :aria-label="t('cv.creators.photoOpen', { name: creator.name })"
+        data-test="cv-creator-photo-open"
+        @click="zoom = true"
+      >
+        <CvImage
+          :api="api"
+          :spec="{ kind: 'photo', market, creator: creator.id }"
+          :alt="creator.name"
+          @unauthorized="emit('unauthorized')"
+        />
+      </button>
       <span v-else aria-hidden="true">{{ initials(creator.name) }}</span>
     </div>
+    <ImageViewer
+      v-if="zoom"
+      :api="api"
+      :items="[{ spec: { kind: 'photo', market, creator: creator.id }, name: creator.name }]"
+      :start="0"
+      @close="zoom = false"
+      @unauthorized="emit('unauthorized')"
+    />
     <div class="cv-creator__main">
       <div class="cv-creator__name">
         <span class="cv-code" data-test="cv-creator-code">{{ creator.slot_code }}</span>

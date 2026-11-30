@@ -60,7 +60,8 @@
   },
   "images": {
     "hint": "Klik op een afbeelding om haar op volledige grootte te bekijken",
-    "open": "{name} op volledige grootte bekijken",
+    "open": "Afbeelding {number} op volledige grootte bekijken",
+    "alt": "Referentiebeeld {number}",
     "viewer": "Afbeeldingsviewer",
     "close": "Sluiten",
     "previous": "Vorige afbeelding",
@@ -82,7 +83,8 @@
     "chooser": "Creators",
     "noScript": "Er is nog geen script verstuurd.",
     "script": "Script {number}",
-    "otherScripts": "Andere scripts"
+    "photoOpen": "Foto van {name} op volledige grootte bekijken",
+    "noScriptYet": "Nog geen script verzonden"
   },
   "script": {
     "label": "Script",

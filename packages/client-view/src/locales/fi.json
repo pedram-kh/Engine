@@ -60,7 +60,8 @@
   },
   "images": {
     "hint": "Napsauta kuvaa nähdäksesi sen koko koossa",
-    "open": "Näytä {name} koko koossa",
+    "open": "Näytä kuva {number} täysikokoisena",
+    "alt": "Viitekuva {number}",
     "viewer": "Kuvakatselin",
     "close": "Sulje",
     "previous": "Edellinen kuva",
@@ -82,7 +83,8 @@
     "chooser": "Luojas",
     "noScript": "Käsikirjoitusta ei ole vielä lähetetty.",
     "script": "Käsikirjoitus {number}",
-    "otherScripts": "Muut käsikirjoitukset"
+    "photoOpen": "Näytä henkilön {name} kuva täysikokoisena",
+    "noScriptYet": "Käsikirjoitusta ei ole vielä lähetetty"
   },
   "script": {
     "label": "Käsikirjoitus",

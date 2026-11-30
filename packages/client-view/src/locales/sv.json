@@ -60,7 +60,8 @@
   },
   "images": {
     "hint": "Klicka på en bild för att se den i full storlek",
-    "open": "Visa {name} i full storlek",
+    "open": "Visa bild {number} i full storlek",
+    "alt": "Referensbild {number}",
     "viewer": "Bildvisare",
     "close": "Stäng",
     "previous": "Föregående bild",
@@ -82,7 +83,8 @@
     "chooser": "Creators",
     "noScript": "Inget manus har skickats ännu.",
     "script": "Manus {number}",
-    "otherScripts": "Andra manus"
+    "photoOpen": "Visa fotot av {name} i full storlek",
+    "noScriptYet": "Inget manus har skickats ännu"
   },
   "script": {
     "label": "Manus",

@@ -71,6 +71,12 @@ const briefLine = computed(() => {
     .filter((p): p is string => p !== null)
     .join(' · ')
 })
+/** The hint "Click an image to view full size" is said once per page, and only when there is a picture to click. */
+const hasPictures = computed(
+  () =>
+    (data.value?.hooks ?? []).some((h) => h.images.length > 0) ||
+    (data.value?.lines ?? []).some((l) => l.images.length > 0),
+)
 function hasText(m: Record<string, string>): boolean {
   return languages.value.some((l) => (m[l] ?? '').trim() !== '')
 }
@@ -96,6 +102,9 @@ function hasText(m: Record<string, string>): boolean {
           }}</span>
         </div>
       </header>
+      <p v-if="hasPictures" class="cv-faint" data-test="cv-images-hint">
+        {{ t('cv.images.hint') }}
+      </p>
       <section v-if="data.brief.angle" class="cv-block" data-test="cv-script-angle">
         <span class="cv-label">{{ t('cv.script.angle') }}</span>
         <p class="cv-setting">{{ data.brief.angle }}</p>
@@ -163,7 +172,6 @@ function hasText(m: Record<string, string>): boolean {
             wide
             @unauthorized="emit('unauthorized')"
           />
-          <p class="cv-faint">{{ t('cv.images.hint') }}</p>
         </div>
       </article>
 

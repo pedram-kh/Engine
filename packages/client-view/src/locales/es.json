@@ -60,7 +60,8 @@
   },
   "images": {
     "hint": "Haz clic en una imagen para verla a tamaño completo",
-    "open": "Ver {name} a tamaño completo",
+    "open": "Ver la imagen {number} a tamaño completo",
+    "alt": "Imagen de referencia {number}",
     "viewer": "Visor de imágenes",
     "close": "Cerrar",
     "previous": "Imagen anterior",
@@ -82,7 +83,8 @@
     "chooser": "Creadores",
     "noScript": "Todavía no se ha enviado ningún guion.",
     "script": "Guion {number}",
-    "otherScripts": "Otros guiones"
+    "photoOpen": "Ver la foto de {name} a tamaño completo",
+    "noScriptYet": "Aún no se ha enviado ningún guion"
   },
   "script": {
     "label": "Guion",

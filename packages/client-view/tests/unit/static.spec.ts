@@ -65,4 +65,17 @@ describe('safeHref', () => {
     ])
       expect(safeHref(bad)).toBeNull()
   })
+
+  it('fix 2: concept cards are fixed-width grid tracks, so every card is as wide as the others and the last row does not stretch', () => {
+    const css = readFileSync(path.join(SRC, 'styles.css'), 'utf8')
+    const grid = /\.cv-concepts\s*\{([^}]*)\}/.exec(css)?.[1] ?? ''
+    expect(grid).toMatch(/display:\s*grid/)
+    expect(grid).toMatch(/repeat\(auto-fill,\s*minmax\(min\(420px,\s*100%\),\s*558px\)\)/)
+    const card = /\.cv-concept\s*\{([^}]*)\}/.exec(css)?.[1] ?? ''
+    expect(card).not.toMatch(/flex:|flex-grow|max-width/)
+  })
+
+  it('fix 6: no component reads a file name (the server never sends one)', () => {
+    for (const f of files) expect(readFileSync(f, 'utf8'), f).not.toMatch(/filename|original_name/)
+  })
 })

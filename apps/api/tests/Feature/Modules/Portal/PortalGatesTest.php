@@ -68,7 +68,7 @@ it('G8: replacing a creator removes the tick, shows the new creator only after a
     $wv = $w['wave']->ulid;
     $base = "waves/{$wv}/markets/{$w['sk']}";
     $lucia = $w['anna']->get("{$base}/creators")->json('data.0');
-    expect($lucia['name'])->toBe('Lucia Horváthová')->and($lucia['scripts'])->toHaveCount(2);
+    expect($lucia['name'])->toBe('Lucia Horváthová')->and($lucia['scripts'])->toHaveCount(4);
 
     $slot = PortalWorld::slot($w['wave'], 'Lucia Horváthová');
     $new = CreatorFixtures::applicant($w['wave']->campaign()->firstOrFail(), CampaignApplicationStatus::Accepted, ['display_name' => 'Nova Replacement']);

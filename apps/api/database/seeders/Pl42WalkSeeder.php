@@ -94,6 +94,7 @@ final class Pl42WalkSeeder extends Seeder
         $admin = User::query()->where('email', Pl32WalkSeeder::ADMIN_EMAIL)->firstOrFail();
 
         if (ClientPerson::query()->withoutGlobalScopes()->where('brand_id', $brand->id)->where('email_normalized', self::ANNA)->exists()) {
+            $this->emptyAndFullScripts($agencyA, $wave);   // added after the first walk: safe to run on a database that already has the rest
             $this->say('PL-4.2 walk data is already there.');
 
             return;
@@ -104,9 +105,44 @@ final class Pl42WalkSeeder extends Seeder
             $this->creators($agencyA, $brand, $wave, $admin);
             $this->sharing($brand, $wave, $admin);
             $this->people($agencyA, $agencyB, $brand, $admin);
+            $this->emptyAndFullScripts($agencyA, $wave);
         });
 
         $this->say('PL-4.2 walk data: Slovakia shares all six sections, the Nordics three; Anna and Ben sign in at '.app(BrandPortalAddress::class)->url(app(BrandPortalAddress::class)->ensure($brand)->public_key).'. Flags are OFF (turn the four on for the walk).');
+    }
+
+    /**
+     * PL-4.2 fix 5, visible both ways at the walk: Lucia's script 4 was SENT with an empty hook B and not a word of Hungarian (so the client
+     * sees hooks A and C, two language columns, and no empty rows); script 5 was sent with text in all three languages and every field filled.
+     */
+    private function emptyAndFullScripts(Agency $agency, Wave $wave): void
+    {
+        $lucia = self::luciaSlot($wave);
+        $base = ['wave_id' => $wave->id, 'agency_id' => $agency->id, 'market_id' => $lucia->market_id, 'creator_id' => $lucia->creator_id, 'wave_creator_id' => $lucia->id];
+        $content = static fn (int $number, array $languages, array $hooks, array $lines): array => [
+            'v' => 1, 'script' => ['number' => $number], 'brief' => ['setting' => 'A kitchen at lunchtime.'], 'languages' => $languages, 'hooks' => $hooks, 'lines' => $lines,
+        ];
+        $sets = [
+            4 => $content(4, ['en', 'sk', 'hu'], [
+                ['letter' => 'A', 'texts' => ['audio' => ['en' => 'Lunch for the whole floor?', 'sk' => 'Obed pre celé poschodie?', 'hu' => ''], 'overlay' => ['en' => 'One order']], 'visual_description' => 'Close-up of the bag.', 'images' => []],
+                ['letter' => 'B', 'texts' => ['audio' => ['en' => '', 'sk' => ''], 'overlay' => []], 'visual_description' => '', 'images' => []],
+                ['letter' => 'C', 'texts' => ['audio' => ['en' => 'Everyone eats.', 'sk' => 'Každý sa naje.'], 'overlay' => []], 'visual_description' => null, 'images' => []],
+            ], [
+                ['number' => 1, 'cta' => false, 'texts' => ['en' => 'Order once.', 'sk' => 'Objednaj raz.', 'hu' => ''], 'visual_description' => 'Wide shot.', 'broll' => [['code' => '1_1', 'description' => '']], 'images' => []],
+            ]),
+            5 => $content(5, ['en', 'sk', 'hu'], [
+                ['letter' => 'A', 'texts' => ['audio' => ['en' => 'Lunch for the whole floor?', 'sk' => 'Obed pre celé poschodie?', 'hu' => 'Ebéd az egész emeletnek?'], 'overlay' => ['en' => 'One order', 'sk' => 'Jedna objednávka', 'hu' => 'Egy rendelés']], 'visual_description' => 'Close-up of the bag.', 'images' => []],
+            ], [
+                ['number' => 1, 'cta' => true, 'texts' => ['en' => 'Order once.', 'sk' => 'Objednaj raz.', 'hu' => 'Rendelj egyszer.'], 'visual_description' => 'Wide shot.', 'broll' => [['code' => '1_1', 'description' => 'Hands unpacking the bags.']], 'images' => []],
+            ]),
+        ];
+        foreach ($sets as $number => $body) {
+            if (WaveScript::query()->where('wave_id', $wave->id)->where('wave_creator_id', $lucia->id)->where('number', $number)->exists()) {
+                continue;
+            }
+            $script = WaveScript::factory()->create([...$base, 'number' => $number]);
+            WaveScriptVersion::factory()->create(['script_id' => $script->id, 'creator_id' => $lucia->creator_id, 'content' => $body]);
+        }
     }
 
     private function strategy(Agency $agency, Brand $brand, Wave $wave, User $admin): void

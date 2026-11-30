@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /**
- * "Creators & scripts" (13:4096): the creator's card, under it the script as last sent, and on the right a chooser and the other scripts.
+ * "Creators & scripts" (13:4096): the creator's card, under it the script as last sent, and on the right the creators, each with their own scripts beneath (the open one marked).
  * The Creators tab opens it at the card, the Scripts tab at the script. One creator at a time.
  */
 import { computed, nextTick, onMounted, ref, watch } from 'vue'
@@ -46,16 +46,6 @@ const currentScript = computed(() => {
   if (c === null || !props.scriptsShared) return null
   return c.scripts.find((s) => s.id === props.script) ?? c.scripts[0] ?? null
 })
-const others = computed(() =>
-  creators.value.flatMap((c) =>
-    props.scriptsShared
-      ? c.scripts
-          .filter((s) => !(c.id === current.value?.id && s.id === currentScript.value?.id))
-          .map((s) => ({ creator: c, script: s }))
-      : [],
-  ),
-)
-
 const scriptEl = ref<HTMLElement | null>(null)
 watch(
   [state, () => props.focus],
@@ -67,6 +57,11 @@ watch(
   { immediate: true },
 )
 watch(current, () => emit('languages', []))
+
+/** The script open on the page: the creator being shown and the script shown for them. */
+function isOpen(c: CvCreator, scriptId: string): boolean {
+  return c.id === current.value?.id && currentScript.value?.id === scriptId
+}
 
 function pick(c: CvCreator): void {
   emit('select', { creator: c.id, script: c.scripts[0]?.id ?? null })
@@ -116,42 +111,43 @@ function pick(c: CvCreator): void {
         </template>
       </div>
       <aside v-if="creators.length > 0" class="cv-aside">
-        <section class="cv-panel" data-test="cv-chooser">
+        <nav class="cv-panel" :aria-label="t('cv.creators.chooser')" data-test="cv-chooser">
           <h3 class="cv-panel__title">{{ t('cv.creators.chooser') }}</h3>
-          <ul class="cv-list">
-            <li v-for="c in creators" :key="c.id">
+          <ul class="cv-list cv-creatorlist">
+            <li v-for="c in creators" :key="c.id" :data-creator="c.id">
               <button
                 type="button"
                 class="cv-pick"
                 :class="{ 'cv-pick--on': c.id === current?.id }"
-                :aria-current="c.id === current?.id ? 'true' : undefined"
+                :aria-current="c.id === current?.id && !scriptsShared ? 'true' : undefined"
                 data-test="cv-pick"
                 @click="pick(c)"
               >
                 <span class="cv-code">{{ c.slot_code }}</span>
                 <span class="cv-list__name">{{ c.name }}</span>
               </button>
+              <template v-if="scriptsShared">
+                <ul v-if="c.scripts.length > 0" class="cv-creatorlist__scripts">
+                  <li v-for="sc in c.scripts" :key="sc.id">
+                    <button
+                      type="button"
+                      class="cv-script-pick"
+                      :class="{ 'cv-script-pick--on': isOpen(c, sc.id) }"
+                      :aria-current="isOpen(c, sc.id) ? 'true' : undefined"
+                      data-test="cv-script-pick"
+                      @click="emit('select', { creator: c.id, script: sc.id })"
+                    >
+                      {{ t('cv.creators.script', { number: sc.number }) }}
+                    </button>
+                  </li>
+                </ul>
+                <p v-else class="cv-creatorlist__none" data-test="cv-no-script-yet">
+                  {{ t('cv.creators.noScriptYet') }}
+                </p>
+              </template>
             </li>
           </ul>
-        </section>
-        <section v-if="others.length > 0" class="cv-panel" data-test="cv-other-scripts">
-          <h3 class="cv-panel__title">{{ t('cv.creators.otherScripts') }}</h3>
-          <ul class="cv-list">
-            <li v-for="o in others" :key="`${o.creator.id}-${o.script.id}`">
-              <button
-                type="button"
-                class="cv-pick"
-                data-test="cv-other-script"
-                @click="emit('select', { creator: o.creator.id, script: o.script.id })"
-              >
-                <span class="cv-list__name"
-                  >{{ o.creator.name }} —
-                  {{ t('cv.creators.script', { number: o.script.number }) }}</span
-                >
-              </button>
-            </li>
-          </ul>
-        </section>
+        </nav>
       </aside>
     </div>
   </SectionFrame>

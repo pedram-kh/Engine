@@ -60,7 +60,8 @@
   },
   "images": {
     "hint": "Auf ein Bild klicken, um es in voller Größe zu sehen",
-    "open": "{name} in voller Größe ansehen",
+    "open": "Bild {number} in voller Größe ansehen",
+    "alt": "Referenzbild {number}",
     "viewer": "Bildbetrachter",
     "close": "Schließen",
     "previous": "Vorheriges Bild",
@@ -82,7 +83,8 @@
     "chooser": "Creator",
     "noScript": "Es wurde noch kein Skript gesendet.",
     "script": "Skript {number}",
-    "otherScripts": "Weitere Skripte"
+    "photoOpen": "Foto von {name} in voller Größe ansehen",
+    "noScriptYet": "Noch kein Skript gesendet"
   },
   "script": {
     "label": "Skript",

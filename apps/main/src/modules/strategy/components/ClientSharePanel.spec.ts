@@ -3,7 +3,7 @@
  * creator and concept with its count, the script hints, the seen record, staff read-only, and "Notify client".
  */
 import { ApiError } from '@catalyst/api-client'
-import { flushPromises } from '@vue/test-utils'
+import { DOMWrapper, flushPromises } from '@vue/test-utils'
 import { defineComponent, h } from 'vue'
 import { VLayout } from 'vuetify/components'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
@@ -172,7 +172,18 @@ function prime(s: ShareState = state()): void {
 async function mountPanel(canManage = true, open = true) {
   const w = await mountStrategy(Host, { modelValue: open, canManage })
   await flushPromises()
-  return w
+  // The sheet is a dialog (an overlay), so its content is teleported to the body: read it there.
+  const body = new DOMWrapper(document.body)
+  return new Proxy(w, {
+    get(target, prop, receiver) {
+      if (prop === 'get') return (s: string) => body.get(s)
+      if (prop === 'find') return (s: string) => body.find(s)
+      if (prop === 'findAll') return (s: string) => body.findAll(s)
+      if (prop === 'text') return () => document.body.textContent ?? ''
+      if (prop === 'html') return () => document.body.innerHTML
+      return Reflect.get(target, prop, receiver)
+    },
+  })
 }
 
 const sw = (w: Awaited<ReturnType<typeof mountPanel>>, id: string) =>
@@ -371,6 +382,36 @@ describe('ClientSharePanel (PL-4.2)', () => {
     const w = await mountPanel()
     expect(w.get('[data-test="share-notify-btn"]').attributes('disabled')).toBeDefined()
     expect(w.get('[data-test="client-share-notify"]').text()).toContain('Share something first')
+    w.unmount()
+  })
+
+  it('fix 8: the sheet is an overlay with a dimmed background, never a layout drawer; title and close stay in the head; it opens and closes three times', async () => {
+    prime()
+    const w = await mountPanel(true, false)
+    for (let n = 0; n < 3; n++) {
+      await w.setProps({ modelValue: true })
+      await flushPromises()
+      expect(document.body.querySelector('.v-navigation-drawer')).toBeNull()
+      expect(document.body.querySelector('.v-overlay__scrim')).not.toBeNull()
+      expect(document.body.querySelector('.client-share-dialog')).not.toBeNull()
+      const head = document.body.querySelector('.client-share__head')
+      expect(head?.querySelector('[data-test="client-share-title"]')).not.toBeNull()
+      expect(head?.querySelector('[data-test="client-share-close"]')).not.toBeNull()
+      await w.setProps({ modelValue: false })
+      await flushPromises()
+    }
+    w.unmount()
+  })
+
+  it('fix 8: Escape closes the sheet', async () => {
+    prime()
+    const w = await mountPanel()
+    const host = w as unknown as { emitted: (e: string) => unknown[][] | undefined }
+    document.body
+      .querySelector('.client-share-dialog')
+      ?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
+    await flushPromises()
+    expect(host.emitted('update:modelValue')?.at(-1)).toEqual([false])
     w.unmount()
   })
 })

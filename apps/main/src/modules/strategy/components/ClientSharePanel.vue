@@ -237,12 +237,13 @@ async function sendNotify(): Promise<void> {
 </script>
 
 <template>
-  <v-navigation-drawer
+  <!-- An overlay with a dimmed background (never a layout drawer): the page behind keeps its layout. Escape and the scrim close it,
+       the focus goes back to the button that opened it, and the head stays in view while the body scrolls. -->
+  <v-dialog
     :model-value="modelValue"
-    location="right"
-    temporary
-    :width="520"
-    class="client-share"
+    scrim
+    transition="dialog-right-transition"
+    content-class="client-share-dialog"
     data-test="client-share-sheet"
     @update:model-value="(v: boolean) => emit('update:modelValue', v)"
   >
@@ -536,18 +537,25 @@ async function sendNotify(): Promise<void> {
         </v-card-actions>
       </v-card>
     </v-dialog>
-  </v-navigation-drawer>
+  </v-dialog>
 </template>
 
 <style scoped>
 .client-share__body {
-  padding: 20px 24px 32px;
+  height: 100%;
+  overflow-y: auto;
+  padding: 0 24px 32px;
+  background: rgb(var(--v-theme-surface));
 }
 .client-share__head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 12px;
+  padding: 20px 0 12px;
+  background: rgb(var(--v-theme-surface));
 }
 .client-share__title {
   font-size: 18px;
@@ -602,5 +610,28 @@ async function sendNotify(): Promise<void> {
   padding: 0;
   font-size: 12px;
   color: rgb(var(--v-theme-on-surface-variant));
+}
+</style>
+
+<style>
+/* The sheet: a full-height panel on the right (a full-width sheet on a phone). Not scoped: Vuetify teleports the dialog. */
+.v-dialog > .v-overlay__content.client-share-dialog {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: auto;
+  width: 520px;
+  max-width: 100vw;
+  max-height: 100vh;
+  margin: 0;
+  align-self: stretch;
+  border-radius: 0;
+  box-shadow: -8px 0 32px rgba(0, 0, 0, 0.35);
+}
+@media (max-width: 599px) {
+  .v-dialog > .v-overlay__content.client-share-dialog {
+    width: 100vw;
+  }
 }
 </style>

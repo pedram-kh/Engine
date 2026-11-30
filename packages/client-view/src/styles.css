@@ -161,9 +161,7 @@
   color: var(--cv-text-2);
   font-size: 14px;
   font-weight: 500;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  overflow-wrap: anywhere; /* wraps, never cut with an ellipsis */
 }
 .cv-tab--active .cv-tab__name {
   color: var(--cv-text);
@@ -172,9 +170,7 @@
 .cv-tab__status {
   font-size: 11px;
   line-height: 14px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  overflow-wrap: anywhere;
   color: var(--cv-text-3);
 }
 .cv-tab--done .cv-tab__status {
@@ -338,15 +334,16 @@
 }
 
 /* concept card (13:5143) */
+/* Fixed-width tracks: every card is the same width at any count and the last row never stretches (fix 2). */
 .cv-concepts {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start; /* the frame keeps each card its own height */
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(420px, 100%), 558px));
+  justify-content: start;
+  align-items: start; /* the frame keeps each card its own height */
   gap: 16px;
 }
 .cv-concept {
-  flex: 1 1 420px;
-  max-width: 558px;
+  min-width: 0;
   background: var(--cv-surface);
   border: 1px solid var(--cv-border);
   border-radius: 12px;
@@ -618,6 +615,16 @@
   color: var(--cv-text-2);
   font-size: 28px;
   font-weight: 600;
+}
+.cv-creator__photo-btn {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
 }
 .cv-creator__photo img {
   width: 100%;
@@ -1003,9 +1010,6 @@
     margin-left: 0;
     flex-basis: 100%;
   }
-  .cv-concept {
-    flex-basis: 100%;
-  }
   .cv-concept__head,
   .cv-concept__body,
   .cv-refs,
@@ -1017,5 +1021,58 @@
   .cv-creator,
   .cv-persona {
     padding: 14px;
+  }
+}
+
+/* creators and scripts: the side list, a creator with their own scripts beneath (fix 3) */
+.cv-creatorlist {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.cv-creatorlist__scripts {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 6px 0 0 14px;
+  padding-left: 10px;
+  border-left: 1px solid var(--cv-border);
+}
+.cv-script-pick {
+  display: block;
+  width: 100%;
+  padding: 6px 10px;
+  text-align: left;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: none;
+  color: var(--cv-text-2);
+  font-size: 13px;
+}
+.cv-script-pick--on {
+  background: var(--cv-raised);
+  border-color: rgba(62, 207, 158, 0.6);
+  color: var(--cv-text);
+  font-weight: 600;
+}
+.cv-creatorlist__none {
+  margin: 6px 0 0 24px;
+  font-size: 13px;
+  color: var(--cv-text-3);
+}
+@media (max-width: 760px) {
+  /* a compact picker above the content: the creators side by side, each with its scripts under the name */
+  .cv-page--aside .cv-aside {
+    order: -1;
+  }
+  .cv-creatorlist {
+    flex-direction: row;
+    overflow-x: auto;
+    align-items: flex-start;
+    padding-bottom: 4px;
+  }
+  .cv-creatorlist > li {
+    flex: none;
+    min-width: 168px;
   }
 }

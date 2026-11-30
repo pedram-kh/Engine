@@ -60,7 +60,8 @@
   },
   "images": {
     "hint": "Kliknutím na obrázok ho zobrazíte vo plnej veľkosti",
-    "open": "Zobraziť {name} vo plnej veľkosti",
+    "open": "Zobraziť obrázok {number} v plnej veľkosti",
+    "alt": "Referenčný obrázok {number}",
     "viewer": "Prehliadač obrázkov",
     "close": "Zavrieť",
     "previous": "Predchádzajúci obrázok",
@@ -82,7 +83,8 @@
     "chooser": "Tvorcovia",
     "noScript": "Zatiaľ nebol odoslaný žiadny scenár.",
     "script": "Scenár {number}",
-    "otherScripts": "Ďalšie scenáre"
+    "photoOpen": "Zobraziť fotografiu: {name} v plnej veľkosti",
+    "noScriptYet": "Zatiaľ nebol odoslaný žiadny scenár"
   },
   "script": {
     "label": "Scenár",

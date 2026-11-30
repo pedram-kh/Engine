@@ -68,7 +68,7 @@ it('answers every route with exactly the decided fields', function (): void {
 
     $concept = $a->get("waves/{$wv}/markets/{$sk}/concepts")->assertOk()->json('data.0');
     expect(keysOf($concept))->toBe(['angle', 'cta', 'decided_at', 'format_visual', 'funnel_note', 'funnel_stage', 'hook', 'id', 'images', 'key_points', 'links', 'number', 'persona', 'primary_message', 'status', 'title', 'usps'])
-        ->and(keysOf($concept['images'][0]))->toBe(['filename', 'has_thumbnail', 'id'])
+        ->and(keysOf($concept['images'][0]))->toBe(['has_thumbnail', 'id'])
         ->and(keysOf($concept['links'][0]))->toBe(['domain', 'title', 'url']);
 
     $creator = $a->get("waves/{$wv}/markets/{$sk}/creators")->assertOk()->json('data.0');
@@ -113,7 +113,7 @@ it('shows only what is ticked and put forward: creators, concepts, the latest se
 
     // Lucia's script 1 shows the SENT copy, not the draft edited since; Martin's script 1 shows version 2 (the one sent for him).
     $lucia = $creators[0]['scripts'];
-    expect(array_column($lucia, 'number'))->toBe([1, 2]); // the archived third one is gone
+    expect(array_column($lucia, 'number'))->toBe([1, 2, 4, 5]); // the archived third one is gone; 4 and 5 are the fix-5 walk scripts
     $martin = $creators[1]['scripts'];
     expect($martin)->toHaveCount(1)->and($martin[0]['version'])->toBe(2)->and($martin[0]['decision'])->toBeNull(); // never-sent scripts are not shown
 });
@@ -180,7 +180,7 @@ it('stops showing a section the moment it is switched off, and a creator or conc
     $second = $lucia['scripts'][1]['id'];
     WaveScript::query()->withoutGlobalScopes()->where('ulid', $second)->update(['wave_creator_id' => null, 'archived_at' => now()]);
     $a->get("waves/{$wv}/markets/{$sk}/creators/{$lucia['id']}/scripts/{$second}")->assertNotFound();
-    expect($a->get("waves/{$wv}/markets/{$sk}/creators")->json('data.0.scripts'))->toHaveCount(1);
+    expect($a->get("waves/{$wv}/markets/{$sk}/creators")->json('data.0.scripts'))->toHaveCount(3);
 });
 
 it('shows a person of the same brand the same, and a person of another brand only their own wave', function (): void {
@@ -213,3 +213,28 @@ function portalPathsFor(array $w): array
 
     return ['waves', "waves/{$wv}", "waves/{$wv}/usps", "waves/{$wv}/markets/{$w['sk']}/concepts"];
 }
+
+it('shows nothing empty to the client: an empty hook is dropped (letters kept), a language with no text anywhere is dropped, a blank row is not sent', function (): void {
+    $w = PortalWorld::build();
+    $a = $w['anna'];
+    $base = "waves/{$w['wave']->ulid}/markets/{$w['sk']}/creators";
+    $lucia = collect($a->get($base)->json('data'))->firstWhere('name', 'Lucia Horváthová');
+    $scripts = collect($lucia['scripts']);
+    $body = fn (int $n): array => $a->get("{$base}/{$lucia['id']}/scripts/{$scripts->firstWhere('number', $n)['id']}")->assertOk()->json('data');
+
+    // Script 4 was sent with an empty hook B and not a word of Hungarian.
+    $four = $body(4);
+    expect($four['languages'])->toBe(['en', 'sk'])
+        ->and(array_column($four['hooks'], 'letter'))->toBe(['A', 'C'])
+        ->and(array_keys($four['hooks'][0]['audio']))->toBe(['en', 'sk'])
+        ->and(array_keys($four['lines'][0]['texts']))->toBe(['en', 'sk'])
+        ->and($four['lines'][0]['broll'])->toBe([])      // a B-roll with no description is not sent
+        ->and($four['hooks'][1]['visual_description'])->toBeNull();
+
+    // Script 5 has text in all three languages and every field filled: nothing is taken away.
+    $five = $body(5);
+    expect($five['languages'])->toBe(['en', 'sk', 'hu'])
+        ->and($five['hooks'])->toHaveCount(1)
+        ->and(array_keys($five['hooks'][0]['overlay']))->toBe(['en', 'sk', 'hu'])
+        ->and($five['lines'][0]['broll'])->toHaveCount(1);
+});

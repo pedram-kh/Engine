@@ -60,7 +60,8 @@
   },
   "images": {
     "hint": "Klik på et billede for at se det i fuld størrelse",
-    "open": "Se {name} i fuld størrelse",
+    "open": "Vis billede {number} i fuld størrelse",
+    "alt": "Referencebillede {number}",
     "viewer": "Billedvisning",
     "close": "Luk",
     "previous": "Forrige billede",
@@ -82,7 +83,8 @@
     "chooser": "Creatorer",
     "noScript": "Der er endnu ikke sendt et manuskript.",
     "script": "Manuskript {number}",
-    "otherScripts": "Andre manuskripter"
+    "photoOpen": "Vis billedet af {name} i fuld størrelse",
+    "noScriptYet": "Intet manuskript sendt endnu"
   },
   "script": {
     "label": "Manuskript",

@@ -77,7 +77,6 @@ export interface CvMatrix {
 
 export interface CvImageRef {
   id: string
-  filename: string
   has_thumbnail: boolean
 }
 

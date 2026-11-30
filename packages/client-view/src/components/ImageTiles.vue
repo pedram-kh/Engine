@@ -1,5 +1,5 @@
 <script setup lang="ts">
-/** Picture tiles (thumbnail, zoom badge, file name) and the viewer they open. Several tiles never share a template ref. */
+/** Picture tiles (thumbnail, zoom badge) and the viewer they open. The agency's file name is never sent here: pictures are "Reference picture N". Several tiles never share a template ref. */
 import { ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -21,7 +21,10 @@ const { t } = useI18n()
 const open = ref<number | null>(null)
 
 function items(): ViewerItem[] {
-  return props.images.map((i) => ({ spec: props.specOf(i, false), name: i.filename }))
+  return props.images.map((i, n) => ({
+    spec: props.specOf(i, false),
+    name: t('cv.images.alt', { number: n + 1 }),
+  }))
 }
 </script>
 
@@ -36,21 +39,21 @@ function items(): ViewerItem[] {
       <button
         type="button"
         class="cv-tile__btn"
-        :aria-label="t('cv.images.open', { name: image.filename })"
+        :aria-label="t('cv.images.open', { number: i + 1 })"
         data-test="cv-tile"
         @click="open = i"
       >
         <CvImage
           :api="api"
           :spec="specOf(image, image.has_thumbnail)"
-          :alt="image.filename"
+          :alt="t('cv.images.alt', { number: i + 1 })"
           @unauthorized="emit('unauthorized')"
         />
         <span class="cv-tile__zoom" aria-hidden="true"
           ><span class="mdi mdi-magnify-plus-outline"></span
         ></span>
       </button>
-      <span class="cv-tile__name">{{ image.filename }}</span>
+      <span class="cv-tile__name">{{ t('cv.images.alt', { number: i + 1 }) }}</span>
     </li>
   </ul>
   <ImageViewer

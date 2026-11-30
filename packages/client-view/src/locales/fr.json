@@ -60,7 +60,8 @@
   },
   "images": {
     "hint": "Cliquez sur une image pour l'afficher en taille réelle",
-    "open": "Voir {name} en taille réelle",
+    "open": "Voir l'image {number} en taille réelle",
+    "alt": "Image de référence {number}",
     "viewer": "Visionneuse d'images",
     "close": "Fermer",
     "previous": "Image précédente",
@@ -82,7 +83,8 @@
     "chooser": "Créateurs",
     "noScript": "Aucun script n'a encore été envoyé.",
     "script": "Script {number}",
-    "otherScripts": "Autres scripts"
+    "photoOpen": "Voir la photo de {name} en taille réelle",
+    "noScriptYet": "Aucun script envoyé pour le moment"
   },
   "script": {
     "label": "Script",
