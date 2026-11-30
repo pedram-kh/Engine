@@ -35,6 +35,12 @@ describe('previewApi', () => {
     ])
   })
 
+  it('the concepts answer keeps its meta: the server sends { data: [...], meta } and the view takes both', async () => {
+    const body = { data: [{ id: 'k1' }], meta: { total: 1, approved: 0 } }
+    vi.mocked(http.get).mockResolvedValue(body)
+    expect(await previewApi(S).concepts('m1')).toEqual(body)
+  })
+
   it("a failure becomes the views' error with the same status", async () => {
     vi.mocked(http.get).mockRejectedValue(
       new ApiError({ status: 404, code: 'not_found', message: 'x' }),

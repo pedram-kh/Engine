@@ -121,7 +121,7 @@ const enc = encodeURIComponent
 /** The wave pages' reads, as the shared views' api. Every failure is the views' own error carrying the HTTP status (404 = not shared). */
 export function portalViewApi(wave: string): ClientViewApi {
   const root = `waves/${enc(wave)}`
-  const read = async <T>(path: string): Promise<T> => {
+  const readBody = async <T>(path: string): Promise<T> => {
     let res: Response
     try {
       res = await send('GET', `${root}${path}`)
@@ -129,8 +129,10 @@ export function portalViewApi(wave: string): ClientViewApi {
       throw new ClientViewError(0)
     }
     if (!res.ok) throw new ClientViewError(res.status)
-    return ((await res.json()) as { data: T }).data
+    return (await res.json()) as T
   }
+  /** Every answer is `{ data: ... }`; the view wants what is inside. */
+  const read = async <T>(path: string): Promise<T> => (await readBody<{ data: T }>(path)).data
   const imagePath = (spec: CvImageSpec): string => {
     const size = (spec as { thumbnail?: boolean }).thumbnail === true ? 'thumbnail' : 'file'
     const m = `/markets/${enc(spec.market)}`
@@ -145,7 +147,8 @@ export function portalViewApi(wave: string): ClientViewApi {
     usps: () => read<CvUsps>('/usps'),
     personas: (m) => read<CvPersona[]>(`/markets/${enc(m)}/personas`),
     matrix: (m) => read<CvMatrix>(`/markets/${enc(m)}/matrix`),
-    concepts: (m) => read<CvConcepts>(`/markets/${enc(m)}/concepts`),
+    // The concepts answer is the one with a `meta` next to `data`, and the view takes both.
+    concepts: (m) => readBody<CvConcepts>(`/markets/${enc(m)}/concepts`),
     creators: (m) => read<CvCreator[]>(`/markets/${enc(m)}/creators`),
     script: (m, c, sc) =>
       read<CvScript>(`/markets/${enc(m)}/creators/${enc(c)}/scripts/${enc(sc)}`),

@@ -101,13 +101,15 @@ export const clientShareApi = {
 /** The preview as a {@link ClientViewApi}: the same builder the portal reads, behind the agency session. It records nothing. */
 export function previewApi(s: WaveScope): ClientViewApi {
   const root = `${base(s)}/client-preview`
-  const read = async <T>(path: string): Promise<T> => {
+  const readBody = async <T>(path: string): Promise<T> => {
     try {
-      return (await http.get<{ data: T }>(`${root}${path}`)).data
+      return await http.get<T>(`${root}${path}`)
     } catch (e) {
       throw new ClientViewError(e instanceof ApiError ? e.status : 0)
     }
   }
+  /** Every answer is `{ data: ... }`; the view wants what is inside. */
+  const read = async <T>(path: string): Promise<T> => (await readBody<{ data: T }>(path)).data
   const imagePath = (spec: CvImageSpec): string => {
     const size = (spec as { thumbnail?: boolean }).thumbnail === true ? 'thumbnail' : 'file'
     if (spec.kind === 'concept')
@@ -121,7 +123,8 @@ export function previewApi(s: WaveScope): ClientViewApi {
     usps: () => read<CvUsps>('/usps'),
     personas: (m) => read<CvPersona[]>(`/markets/${m}/personas`),
     matrix: (m) => read<CvMatrix>(`/markets/${m}/matrix`),
-    concepts: (m) => read<CvConcepts>(`/markets/${m}/concepts`),
+    // The concepts answer is the one with a `meta` next to `data`, and the view takes both.
+    concepts: (m) => readBody<CvConcepts>(`/markets/${m}/concepts`),
     creators: (m) => read<CvCreator[]>(`/markets/${m}/creators`),
     script: (m, c, sc) => read<CvScript>(`/markets/${m}/creators/${c}/scripts/${sc}`),
     async image(spec): Promise<CvLoadedImage> {

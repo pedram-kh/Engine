@@ -39,6 +39,12 @@ describe('portalViewApi', () => {
       expect(c[1].credentials).toBe('include')
   })
 
+  it('the concepts answer keeps its meta: the server sends { data: [...], meta } and the view takes both', async () => {
+    const body = { data: [{ id: 'K1' }], meta: { total: 1, approved: 0 } }
+    fetchMock.mockResolvedValue(json(200, body))
+    expect(await portalViewApi('W1').concepts('M1')).toEqual(body)
+  })
+
   it('an id is encoded, never put in a path as written', async () => {
     fetchMock.mockResolvedValue(json(200, { data: {} }))
     await portalViewApi('a/b?c').header()
