@@ -15,8 +15,60 @@ env:
   PHP_VERSION: '8.4'
 
 jobs:
+  backend-quick:
+    name: Backend quick (Pint + Larastan)
+    runs-on: ubuntu-24.04
+    # The fast static checks; the E2E jobs wait for this one only.
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: apps/api
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ env.PHP_VERSION }}
+          extensions: pdo, pdo_pgsql, redis, intl, mbstring, gd, bcmath
+          coverage: none
+          tools: composer:v2
+
+      - name: Get composer cache dir
+        id: composer-cache
+        run: echo "dir=$(composer config cache-files-dir)" >> "$GITHUB_OUTPUT"
+
+      - name: Cache composer
+        uses: actions/cache@v4
+        with:
+          path: ${{ steps.composer-cache.outputs.dir }}
+          key: ${{ runner.os }}-composer-${{ hashFiles('apps/api/composer.lock') }}
+          restore-keys: ${{ runner.os }}-composer-
+
+      - name: Install composer deps
+        run: composer install --no-interaction --no-progress --prefer-dist
+
+      # An EMPTY .env, deliberately — not a copy of .env.example.
+      #
+      # Dotenv warns once per test when the file is absent, so the file has to
+      # exist; but it must stay empty, because everything the suite needs is
+      # pinned in phpunit.xml. Copying .env.example would let CI pass on values
+      # a fresh clone does not have, which is exactly the failure mode that hid
+      # the missing AWS_DEFAULT_REGION until AH-067: composer's post-install-cmd
+      # was silently writing this file on every install, and removing that hook
+      # (it also rotated the live APP_KEY) turned a latent hole into a red CI.
+      # An empty file cannot mask anything.
+      - name: Create an empty .env (values come from phpunit.xml)
+        run: touch .env
+
+      - name: Pint (lint)
+        run: composer pint:test
+
+      - name: Larastan (typecheck, level 8)
+        run: composer stan
+
   backend:
-    name: Backend (Pint + Larastan + Pest)
+    name: Backend (hermetic Pest + Pest on SQLite)
     runs-on: ubuntu-24.04
     # A hang fails in a known time: about twice the normal length of this job.
     timeout-minutes: 70
@@ -99,14 +151,77 @@ jobs:
       - name: Create an empty .env (values come from phpunit.xml)
         run: touch .env
 
-      - name: Pint (lint)
-        run: composer pint:test
-
-      - name: Larastan (typecheck, level 8)
-        run: composer stan
-
       - name: Pest (tests)
         run: composer test
+
+  backend-pg:
+    name: Backend (Pest on PostgreSQL, whole suite)
+    runs-on: ubuntu-24.04
+    # The PostgreSQL leg runs in parallel with the SQLite leg (it was the last step of one long job).
+    timeout-minutes: 70
+    defaults:
+      run:
+        working-directory: apps/api
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: catalyst
+          POSTGRES_PASSWORD: catalyst
+          POSTGRES_DB: catalyst_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ env.PHP_VERSION }}
+          extensions: pdo, pdo_pgsql, redis, intl, mbstring, gd, bcmath
+          coverage: none
+          tools: composer:v2
+
+      - name: Get composer cache dir
+        id: composer-cache
+        run: echo "dir=$(composer config cache-files-dir)" >> "$GITHUB_OUTPUT"
+
+      - name: Cache composer
+        uses: actions/cache@v4
+        with:
+          path: ${{ steps.composer-cache.outputs.dir }}
+          key: ${{ runner.os }}-composer-${{ hashFiles('apps/api/composer.lock') }}
+          restore-keys: ${{ runner.os }}-composer-
+
+      - name: Install composer deps
+        run: composer install --no-interaction --no-progress --prefer-dist
+
+      # An EMPTY .env, deliberately — not a copy of .env.example.
+      #
+      # Dotenv warns once per test when the file is absent, so the file has to
+      # exist; but it must stay empty, because everything the suite needs is
+      # pinned in phpunit.xml. Copying .env.example would let CI pass on values
+      # a fresh clone does not have, which is exactly the failure mode that hid
+      # the missing AWS_DEFAULT_REGION until AH-067: composer's post-install-cmd
+      # was silently writing this file on every install, and removing that hook
+      # (it also rotated the live APP_KEY) turned a latent hole into a red CI.
+      # An empty file cannot mask anything.
+      - name: Create an empty .env (values come from phpunit.xml)
+        run: touch .env
 
       # The same suite again on PostgreSQL 16 (AH-119 A0), against the postgres service above
       # (catalyst_test is a throwaway: RefreshDatabase migrates it fresh). The SQLite leg is fast
@@ -181,7 +296,7 @@ jobs:
     runs-on: ubuntu-24.04
     # A hang fails in a known time: about twice the normal length of this job.
     timeout-minutes: 50
-    needs: [frontend, backend]
+    needs: [frontend, backend-quick]
     services:
       postgres:
         image: postgres:16-alpine
@@ -373,7 +488,7 @@ jobs:
     runs-on: ubuntu-24.04
     # A hang fails in a known time: about twice the normal length of this job.
     timeout-minutes: 10
-    needs: [frontend, backend]
+    needs: [frontend, backend-quick]
     services:
       postgres:
         image: postgres:16-alpine
@@ -559,7 +674,7 @@ jobs:
     runs-on: ubuntu-24.04
     # A hang fails in a known time: about twice the normal length of this job.
     timeout-minutes: 10
-    needs: [portal, backend]
+    needs: [portal, backend-quick]
     services:
       postgres:
         image: postgres:16-alpine
