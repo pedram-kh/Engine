@@ -37,7 +37,7 @@ it('B1: every wave route answers 404 not_found while the flag is OFF, writes not
 
 it('B1: route table: every route in the waves route file is covered by the flag gate test above', function (): void {
     $routes = collect(app('router')->getRoutes()->getRoutes())
-        ->filter(static fn ($r): bool => str_contains($r->uri(), '/waves') && ! str_contains($r->uri(), '/waves/{wave}/strategy'))
+        ->filter(static fn ($r): bool => str_contains($r->uri(), '/waves') && ! str_contains($r->uri(), '/waves/{wave}/strategy') && ! str_contains($r->uri(), '/client-') && ! str_starts_with($r->uri(), 'api/v1/portal/'))
         ->map(static fn ($r): string => implode('|', $r->methods()).' '.$r->uri())
         ->values()->all();
 
@@ -46,6 +46,8 @@ it('B1: route table: every route in the waves route file is covered by the flag 
     // is added to one of the two. The PL-2.1 strategy routes (`/waves/{wave}/strategy/...`) have their own table and gate
     // test (Strategy/StrategyFlagGatesTest).
     // PL-3.1 A1 adds the twelfth: `POST .../waves/{wave}/campaign` (flag gate and roles in Strategy/Creators/CreatorsLinkTest).
+    // PL-4.2: the client-sharing, client-notify and client-preview routes under a wave (Portal module) and the portal's own `waves/...` reads
+    // have their own pins (PortalWallTest, ClientSharingTest, ClientPreviewTest, ClientNotifyTest) and are not counted here.
     // PL-3.3 (ruling 7) adds the thirteenth: `POST .../waves/{wave}/tracker/sync` (flag gate in WaveTrackerAccessTest F1).
     expect($routes)->toHaveCount(13);
 });
