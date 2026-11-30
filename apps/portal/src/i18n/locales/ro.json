@@ -26,12 +26,17 @@
   "shell": {
     "brandPortal": "Portalul {name}",
     "home": "Acasă",
-    "signOut": "Deconectare"
+    "signOut": "Deconectare",
+    "strategy": "Strategie și scenarii"
   },
   "home": {
     "heading": "Bun venit, {name}",
     "empty": "Nu s-a partajat încă nimic.",
-    "emptyBody": "Când agenția ta partajează ceva cu tine, va apărea aici."
+    "emptyBody": "Când agenția ta partajează ceva cu tine, va apărea aici.",
+    "waves": "Partajat cu dvs.",
+    "open": "Deschide",
+    "sharedOn": "Partajat pe {date}",
+    "markets": "Piețe: {names}"
   },
   "unavailable": {
     "heading": "Această pagină nu este disponibilă",

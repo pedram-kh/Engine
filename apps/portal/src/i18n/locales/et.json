@@ -26,12 +26,17 @@
   "shell": {
     "brandPortal": "{name} portaal",
     "home": "Avaleht",
-    "signOut": "Logi välja"
+    "signOut": "Logi välja",
+    "strategy": "Strateegia ja stsenaariumid"
   },
   "home": {
     "heading": "Tere tulemast, {name}",
     "empty": "Midagi pole veel jagatud.",
-    "emptyBody": "Kui sinu agentuur sinuga midagi jagab, ilmub see siia."
+    "emptyBody": "Kui sinu agentuur sinuga midagi jagab, ilmub see siia.",
+    "waves": "Teiega jagatud",
+    "open": "Ava",
+    "sharedOn": "Jagatud {date}",
+    "markets": "Turud: {names}"
   },
   "unavailable": {
     "heading": "See leht pole saadaval",

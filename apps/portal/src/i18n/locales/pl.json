@@ -26,12 +26,17 @@
   "shell": {
     "brandPortal": "Portal {name}",
     "home": "Start",
-    "signOut": "Wyloguj się"
+    "signOut": "Wyloguj się",
+    "strategy": "Strategia i scenariusze"
   },
   "home": {
     "heading": "Witaj, {name}",
     "empty": "Nic jeszcze nie zostało udostępnione.",
-    "emptyBody": "Gdy Twoja agencja coś Ci udostępni, pojawi się to tutaj."
+    "emptyBody": "Gdy Twoja agencja coś Ci udostępni, pojawi się to tutaj.",
+    "waves": "Udostępnione Tobie",
+    "open": "Otwórz",
+    "sharedOn": "Udostępniono {date}",
+    "markets": "Rynki: {names}"
   },
   "unavailable": {
     "heading": "Ta strona jest niedostępna",

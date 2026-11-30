@@ -26,12 +26,17 @@
   "shell": {
     "brandPortal": "Portal {name}",
     "home": "Domov",
-    "signOut": "Odjava"
+    "signOut": "Odjava",
+    "strategy": "Strategija in scenariji"
   },
   "home": {
     "heading": "Dobrodošli, {name}",
     "empty": "Še nič ni bilo deljeno.",
-    "emptyBody": "Ko bo vaša agencija z vami kaj delila, se bo prikazalo tukaj."
+    "emptyBody": "Ko bo vaša agencija z vami kaj delila, se bo prikazalo tukaj.",
+    "waves": "Deljeno z vami",
+    "open": "Odpri",
+    "sharedOn": "Deljeno {date}",
+    "markets": "Trgi: {names}"
   },
   "unavailable": {
     "heading": "Ta stran ni na voljo",

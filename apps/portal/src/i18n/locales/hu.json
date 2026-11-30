@@ -26,12 +26,17 @@
   "shell": {
     "brandPortal": "{name} portál",
     "home": "Kezdőlap",
-    "signOut": "Kijelentkezés"
+    "signOut": "Kijelentkezés",
+    "strategy": "Stratégia és forgatókönyvek"
   },
   "home": {
     "heading": "Üdv, {name}",
     "empty": "Még semmi sincs megosztva veled.",
-    "emptyBody": "Amint az ügynökséged megoszt veled valamit, itt jelenik meg."
+    "emptyBody": "Amint az ügynökséged megoszt veled valamit, itt jelenik meg.",
+    "waves": "Megosztva Önnel",
+    "open": "Megnyitás",
+    "sharedOn": "Megosztva: {date}",
+    "markets": "Piacok: {names}"
   },
   "unavailable": {
     "heading": "Ez az oldal nem érhető el",

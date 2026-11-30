@@ -26,12 +26,17 @@
   "shell": {
     "brandPortal": "{name} portalas",
     "home": "Pradžia",
-    "signOut": "Atsijungti"
+    "signOut": "Atsijungti",
+    "strategy": "Strategija ir scenarijai"
   },
   "home": {
     "heading": "Sveiki, {name}",
     "empty": "Kol kas niekas nebendrinta.",
-    "emptyBody": "Kai jūsų agentūra kuo nors su jumis pasidalins, tai atsiras čia."
+    "emptyBody": "Kai jūsų agentūra kuo nors su jumis pasidalins, tai atsiras čia.",
+    "waves": "Pasidalinta su jumis",
+    "open": "Atidaryti",
+    "sharedOn": "Pasidalinta {date}",
+    "markets": "Rinkos: {names}"
   },
   "unavailable": {
     "heading": "Šis puslapis nepasiekiamas",

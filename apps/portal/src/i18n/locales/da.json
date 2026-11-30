@@ -26,12 +26,17 @@
   "shell": {
     "brandPortal": "{name}s portal",
     "home": "Hjem",
-    "signOut": "Log ud"
+    "signOut": "Log ud",
+    "strategy": "Strategi og manuskripter"
   },
   "home": {
     "heading": "Velkommen, {name}",
     "empty": "Der er ikke delt noget endnu.",
-    "emptyBody": "Når dit bureau deler noget med dig, vises det her."
+    "emptyBody": "Når dit bureau deler noget med dig, vises det her.",
+    "waves": "Delt med dig",
+    "open": "Åbn",
+    "sharedOn": "Delt {date}",
+    "markets": "Markeder: {names}"
   },
   "unavailable": {
     "heading": "Denne side er ikke tilgængelig",

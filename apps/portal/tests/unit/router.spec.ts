@@ -51,6 +51,27 @@ describe('router guards', () => {
     expect(router.currentRoute.value.params['key']).toBe(KEY)
   })
 
+  it('a wave page without a session goes to sign-in with the "ended" line, and asks for nothing else', async () => {
+    vi.mocked(portalApi.me).mockResolvedValue(null)
+    await router.push(`/b/${KEY}/w/01HWAVE`)
+    expect(router.currentRoute.value.name).toBe('sign-in')
+    expect(router.currentRoute.value.query['ended']).toBe('1')
+  })
+
+  it("another brand's address never shows a wave: the person is sent to their own home", async () => {
+    vi.mocked(portalApi.me).mockResolvedValue(person(KEY))
+    await router.push(`/b/${OTHER}/w/01HWAVE`)
+    expect(router.currentRoute.value.name).toBe('home')
+    expect(router.currentRoute.value.params['key']).toBe(KEY)
+  })
+
+  it('a signed-in person on their own address reaches the wave page', async () => {
+    vi.mocked(portalApi.me).mockResolvedValue(person(KEY))
+    await router.push(`/b/${KEY}/w/01HWAVE?section=concepts`)
+    expect(router.currentRoute.value.name).toBe('wave')
+    expect(router.currentRoute.value.query['section']).toBe('concepts')
+  })
+
   it('the code page without an address typed goes back to sign-in', async () => {
     vi.mocked(portalApi.me).mockResolvedValue(null)
     await router.push(`/b/${KEY}/code`)

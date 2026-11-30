@@ -26,12 +26,17 @@
   "shell": {
     "brandPortal": "Portal ta' {name}",
     "home": "Id-dar",
-    "signOut": "Oħroġ"
+    "signOut": "Oħroġ",
+    "strategy": "Strateġija u skripts"
   },
   "home": {
     "heading": "Merħba, {name}",
     "empty": "Għadu ma ġie kondiviż xejn.",
-    "emptyBody": "Meta l-aġenzija tiegħek taqsam xi ħaġa miegħek, tidher hawn."
+    "emptyBody": "Meta l-aġenzija tiegħek taqsam xi ħaġa miegħek, tidher hawn.",
+    "waves": "Maqsum miegħek",
+    "open": "Iftaħ",
+    "sharedOn": "Maqsum fi {date}",
+    "markets": "Swieq: {names}"
   },
   "unavailable": {
     "heading": "Din il-paġna mhix disponibbli",

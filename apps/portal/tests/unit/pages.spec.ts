@@ -10,6 +10,8 @@ vi.mock('@/api/portalApi', async () => {
   return {
     ...actual,
     portalApi: { requestCode: vi.fn(), verifyCode: vi.fn(), me: vi.fn(), signOut: vi.fn() },
+    loadWaves: vi.fn(async () => []),
+    portalViewApi: vi.fn(() => ({ header: vi.fn(async () => null) })),
   }
 })
 
@@ -20,6 +22,7 @@ import HomePage from '@/pages/HomePage.vue'
 import SignInPage from '@/pages/SignInPage.vue'
 import UnavailablePage from '@/pages/UnavailablePage.vue'
 import { session } from '@/stores/session'
+import { resetWaves } from '@/stores/waves'
 
 const KEY = 'abcdefghjkmnpqrs'
 const PERSON = {
@@ -38,6 +41,7 @@ async function mountAt(component: object, path: string) {
       { path: '/b/:key', name: 'sign-in', component: page },
       { path: '/b/:key/code', name: 'code', component: page },
       { path: '/b/:key/home', name: 'home', component: page },
+      { path: '/b/:key/w/:wave', name: 'wave', component: page },
     ],
   })
   await router.push(path)
@@ -160,17 +164,19 @@ describe('CodePage', () => {
 describe('HomePage and UnavailablePage', () => {
   beforeEach(() => {
     vi.clearAllMocks()
+    resetWaves()
     session.person = PERSON
   })
 
-  it('the shell: Catalyst and brand header, the person, Sign out, "Nothing has been shared yet.", and only Home', async () => {
+  it('the shell: Catalyst and brand header, the person, Sign out, "Nothing has been shared yet.", and only the two tabs', async () => {
     const { w } = await mountAt(HomePage, `/b/${KEY}/home`)
+    await flushPromises()
     expect(w.get('[data-test="portal-brand"]').text()).toBe('Acme portal')
     expect(w.get('[data-test="portal-logo"]').attributes('alt')).toBe('Catalyst')
     expect(w.get('[data-test="portal-person"]').text()).toBe('Ana Client')
     expect(w.get('[data-test="home-empty"]').text()).toContain('Nothing has been shared yet.')
-    expect(w.findAll('nav a')).toHaveLength(1)
-    expect(w.get('nav a').text()).toBe('Home')
+    await flushPromises()
+    expect(w.findAll('nav a').map((a) => a.text())).toEqual(['Home', 'Strategy & scripts'])
     expect(w.find('[data-test="portal-signout"]').exists()).toBe(true)
     w.unmount()
   })

@@ -1,4 +1,5 @@
 import { UI_LOCALES } from '@catalyst/api-client'
+import { clientViewEnglish, loadClientViewMessages } from '@catalyst/client-view'
 import { createI18n } from 'vue-i18n'
 
 import en from './locales/en.json'
@@ -15,6 +16,8 @@ export const i18n = createI18n({
   fallbackLocale: 'en',
   messages: { en },
 })
+// The shared views' own strings (`cv.*`): English now, the chosen language when it is set.
+i18n.global.mergeLocaleMessage('en', { cv: clientViewEnglish })
 
 /** The stored choice, else the first browser language the portal speaks, else English. */
 export function resolveLocale(stored: string | null, browser: readonly string[]): string {
@@ -42,6 +45,8 @@ export async function setLocale(next: string, remember = false): Promise<void> {
     const loader = loaders[`./locales/${next}.json`]
     if (loader !== undefined) i18n.global.setLocaleMessage(next, (await loader()).default)
   }
+  if (next !== 'en')
+    i18n.global.mergeLocaleMessage(next, { cv: await loadClientViewMessages(next) })
   i18n.global.locale.value = next as 'en'
   document.documentElement.lang = next
   if (remember) {

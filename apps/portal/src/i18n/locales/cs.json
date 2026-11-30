@@ -26,12 +26,17 @@
   "shell": {
     "brandPortal": "Portál {name}",
     "home": "Domů",
-    "signOut": "Odhlásit se"
+    "signOut": "Odhlásit se",
+    "strategy": "Strategie a scénáře"
   },
   "home": {
     "heading": "Vítejte, {name}",
     "empty": "Zatím nebylo nic sdíleno.",
-    "emptyBody": "Jakmile s vámi vaše agentura něco sdílí, objeví se to tady."
+    "emptyBody": "Jakmile s vámi vaše agentura něco sdílí, objeví se to tady.",
+    "waves": "Sdíleno s vámi",
+    "open": "Otevřít",
+    "sharedOn": "Sdíleno {date}",
+    "markets": "Trhy: {names}"
   },
   "unavailable": {
     "heading": "Tato stránka není dostupná",

@@ -26,12 +26,17 @@
   "shell": {
     "brandPortal": "{name}s portal",
     "home": "Hem",
-    "signOut": "Logga ut"
+    "signOut": "Logga ut",
+    "strategy": "Strategi och manus"
   },
   "home": {
     "heading": "Välkommen, {name}",
     "empty": "Inget har delats ännu.",
-    "emptyBody": "När din byrå delar något med dig visas det här."
+    "emptyBody": "När din byrå delar något med dig visas det här.",
+    "waves": "Delat med dig",
+    "open": "Öppna",
+    "sharedOn": "Delat {date}",
+    "markets": "Marknader: {names}"
   },
   "unavailable": {
     "heading": "Den här sidan är inte tillgänglig",

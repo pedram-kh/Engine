@@ -9,7 +9,7 @@ import { useI18n } from 'vue-i18n'
 import { SECTIONS, type CvHeaderSection, type SectionKey } from '../types'
 
 const props = defineProps<{
-  active: SectionKey
+  active: SectionKey | null
   sections: Record<SectionKey, CvHeaderSection | undefined>
 }>()
 const emit = defineEmits<{ select: [section: SectionKey] }>()

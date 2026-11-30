@@ -26,12 +26,17 @@
   "shell": {
     "brandPortal": "{name} -portaali",
     "home": "Etusivu",
-    "signOut": "Kirjaudu ulos"
+    "signOut": "Kirjaudu ulos",
+    "strategy": "Strategia ja käsikirjoitukset"
   },
   "home": {
     "heading": "Tervetuloa, {name}",
     "empty": "Mitään ei ole vielä jaettu.",
-    "emptyBody": "Kun toimistosi jakaa jotain kanssasi, se näkyy tässä."
+    "emptyBody": "Kun toimistosi jakaa jotain kanssasi, se näkyy tässä.",
+    "waves": "Jaettu kanssasi",
+    "open": "Avaa",
+    "sharedOn": "Jaettu {date}",
+    "markets": "Markkinat: {names}"
   },
   "unavailable": {
     "heading": "Tämä sivu ei ole saatavilla",

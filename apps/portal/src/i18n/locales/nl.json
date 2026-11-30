@@ -26,12 +26,17 @@
   "shell": {
     "brandPortal": "Portaal van {name}",
     "home": "Home",
-    "signOut": "Uitloggen"
+    "signOut": "Uitloggen",
+    "strategy": "Strategie en scripts"
   },
   "home": {
     "heading": "Welkom, {name}",
     "empty": "Er is nog niets met je gedeeld.",
-    "emptyBody": "Zodra je bureau iets met je deelt, verschijnt het hier."
+    "emptyBody": "Zodra je bureau iets met je deelt, verschijnt het hier.",
+    "waves": "Met u gedeeld",
+    "open": "Openen",
+    "sharedOn": "Gedeeld op {date}",
+    "markets": "Markten: {names}"
   },
   "unavailable": {
     "heading": "Deze pagina is niet beschikbaar",

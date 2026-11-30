@@ -26,12 +26,17 @@
   "shell": {
     "brandPortal": "Portale di {name}",
     "home": "Home",
-    "signOut": "Esci"
+    "signOut": "Esci",
+    "strategy": "Strategia e script"
   },
   "home": {
     "heading": "Benvenuto, {name}",
     "empty": "Non è stato ancora condiviso nulla.",
-    "emptyBody": "Quando la tua agenzia condividerà qualcosa con te, apparirà qui."
+    "emptyBody": "Quando la tua agenzia condividerà qualcosa con te, apparirà qui.",
+    "waves": "Condiviso con te",
+    "open": "Apri",
+    "sharedOn": "Condiviso il {date}",
+    "markets": "Mercati: {names}"
   },
   "unavailable": {
     "heading": "Questa pagina non è disponibile",

@@ -26,12 +26,17 @@
   "shell": {
     "brandPortal": "Tairseach {name}",
     "home": "Baile",
-    "signOut": "Sínigh amach"
+    "signOut": "Sínigh amach",
+    "strategy": "Straitéis agus scripteanna"
   },
   "home": {
     "heading": "Fáilte, {name}",
     "empty": "Níl aon rud roinnte fós.",
-    "emptyBody": "Nuair a roinneann d'ghníomhaireacht rud éigin leat, taispeánfar anseo é."
+    "emptyBody": "Nuair a roinneann d'ghníomhaireacht rud éigin leat, taispeánfar anseo é.",
+    "waves": "Roinnte leat",
+    "open": "Oscail",
+    "sharedOn": "Roinnte ar {date}",
+    "markets": "Margaí: {names}"
   },
   "unavailable": {
     "heading": "Níl an leathanach seo ar fáil",

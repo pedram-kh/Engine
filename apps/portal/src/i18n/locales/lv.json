@@ -26,12 +26,17 @@
   "shell": {
     "brandPortal": "{name} portāls",
     "home": "Sākums",
-    "signOut": "Izrakstīties"
+    "signOut": "Izrakstīties",
+    "strategy": "Stratēģija un scenāriji"
   },
   "home": {
     "heading": "Laipni lūdzam, {name}",
     "empty": "Pagaidām nekas nav kopīgots.",
-    "emptyBody": "Kad jūsu aģentūra ar jums kaut ko kopīgos, tas parādīsies šeit."
+    "emptyBody": "Kad jūsu aģentūra ar jums kaut ko kopīgos, tas parādīsies šeit.",
+    "waves": "Kopīgots ar jums",
+    "open": "Atvērt",
+    "sharedOn": "Kopīgots {date}",
+    "markets": "Tirgi: {names}"
   },
   "unavailable": {
     "heading": "Šī lapa nav pieejama",

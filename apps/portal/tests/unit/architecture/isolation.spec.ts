@@ -42,6 +42,7 @@ describe('isolation', () => {
     )
     expect([...used].sort()).toEqual([
       '@catalyst/api-client',
+      '@catalyst/client-view',
       '@catalyst/design-tokens',
       '@catalyst/ui',
     ])
@@ -75,6 +76,8 @@ describe('isolation', () => {
     const h = read(path.join(PORTAL, 'public/_headers'))
     expect(h).toMatch(/Content-Security-Policy: default-src 'self'; script-src 'self';/)
     expect(h).toContain("connect-src 'self'")
+    // PL-4.2: the pictures are read through the portal's own routes and shown from a `blob:` URL of this page (no address of anyone else).
+    expect(h).toMatch(/img-src 'self' data: blob:;/)
     expect(h).toContain("frame-ancestors 'none'")
     // Not `no-referrer`: the API's session check (Sanctum) tells the portal's own requests apart by Referer / Origin, and a GET
     // with neither is treated as a non-browser call and gets no session cookie (found in the real browser pass). `same-origin` still
