@@ -83,3 +83,4 @@ No case was missing. Two weak pins were found by the break-reverts and closed: t
 
 - Close-out Item 2: 13 unit/Pest breaks and 5 browser breaks, all red then restored (docs/reviews/pl-4-2-break-reverts.md); two gaps closed.
 - Postgres pl42_test (close-out): WavePortalTest failed on PostgreSQL (jsonb returns object keys sorted, so language columns came as en, hu, sk); fixed in SharedWaveView (output follows the page's language order); red before the fix, green after (Portal 167 passed on pg, 165 + 2 skipped on sqlite). The sqlite run could not see it.
+- Item 4 local checks done: Pest sqlite by folder, Pest on pl42_test (pg), Pint, Larastan, Vitest main/portal/ui/client-view, vue-tsc, ESLint, Playwright (client-access 11, agency 5, design 7, portal 7).
