@@ -124,7 +124,7 @@ final class Pl42WalkSeeder extends Seeder
         $empty = $content(2, ['en', 'sk', 'hu'], [
             ['letter' => 'A', 'texts' => ['audio' => ['en' => 'Lunch for the whole floor?', 'sk' => 'Obed pre celé poschodie?', 'hu' => ''], 'overlay' => ['en' => 'One order']], 'visual_description' => 'Close-up of the bag.', 'images' => []],
             ['letter' => 'B', 'texts' => ['audio' => ['en' => '', 'sk' => ''], 'overlay' => []], 'visual_description' => '', 'images' => []],
-            ['letter' => 'C', 'texts' => ['audio' => ['en' => 'Everyone eats.', 'sk' => 'Každý sa naje.'], 'overlay' => []], 'visual_description' => null, 'images' => []],
+            ['letter' => 'C', 'texts' => ['audio' => ['en' => 'Everyone eats.', 'sk' => 'Každý sa naje.'], 'overlay' => []], 'visual_description' => '', 'images' => []],
         ], [
             ['number' => 1, 'cta' => false, 'texts' => ['en' => 'Order once.', 'sk' => 'Objednaj raz.', 'hu' => ''], 'visual_description' => 'Wide shot.', 'broll' => [['code' => '1_1', 'description' => '']], 'images' => []],
         ]);

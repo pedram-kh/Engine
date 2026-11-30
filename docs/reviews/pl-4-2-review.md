@@ -55,3 +55,30 @@ Every key not named here is not sent. Ids are ulids. `?` may be null.
 - Part A / fixes 1, 2, 3, 4, 7: Home strip drawn inside `.cv-root` (the colours were undefined outside it), labels wrap; concept cards are fixed grid tracks; the side list shows each creator's scripts beneath their name; the photo opens in the picture viewer; language names follow the page's language. 24 locales (5 keys changed or added, `otherScripts` removed).
 - Part A / fix 8: the share sheet is a dialog overlay with a scrim, sticky head, own scroll, full width at 390.
 - G1: both frames redone element by element (docs/reviews/pl-4-2-design-differences.md); Home width/wrap and 28/20/18 spacing fixed; Playwright agency 5, design 7, portal 7 passed on pl42_e2e; Home, concepts, creators shots at 1600 and 390 read.
+
+## Close-out: G2 table (Playwright on `pl42_e2e` unless stated)
+
+| Case                                                          | Covered by                                                                                            |         |
+| ------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- | ------- |
+| Markers absent from the DOM and every response                | `portal.spec` "only shared sections and ticked items show; no marker reaches the page or the network" | covered |
+| Edited after sending shows the sent version                   | `portal.spec` "a script edited after sending still shows the version that was sent"                   | covered |
+| A section switched off disappears next request, pictures stop | `portal.spec` "switching a section off removes it on the next request and its pictures stop loading"  | covered |
+| Another brand's person; a removed person                      | `portal.spec` "another brand's person…", "a removed person sees nothing…"                             | covered |
+| Hostile string as plain text                                  | `portal.spec` "a hostile string is shown as plain text…"                                              | covered |
+| Staff read-only                                               | `agency.spec` "staff read the panel but cannot change anything"                                       | covered |
+| Notify                                                        | `agency.spec` "notify: one e-mail with no strategy in it, then the rate limit…"                       | covered |
+| The seen record                                               | `design.spec` "the seen record: Anna has opened the sections…"                                        | covered |
+| Preview writes no seen record                                 | `agency.spec` "preview as the client records nothing"                                                 | covered |
+| 16-state header matrix                                        | `agency.spec` "the 16 flag states…"                                                                   | covered |
+| Fix 1 numbers on Home                                         | `design.spec` fix 1                                                                                   | covered |
+| Fix 2 equal cards 1 to 5                                      | `design.spec` fix 2                                                                                   | covered |
+| Fix 3 scripts under the creator                               | `design.spec` fix 3 and 4                                                                             | covered |
+| Fix 4 photo enlarges                                          | `design.spec` fix 3 and 4                                                                             | covered |
+| Fix 5 nothing empty                                           | `design.spec` fix 5                                                                                   | covered |
+| Fix 6 no file name, payload and headers                       | `design.spec` fix 6 and 7                                                                             | covered |
+| Fix 7 language names                                          | `design.spec` fix 6 and 7                                                                             | covered |
+| Fix 8 overlay                                                 | `design.spec` fix 8                                                                                   | covered |
+
+No case was missing. Two weak pins were found by the break-reverts and closed: the script picture refs (B4) and a blank visual description (B7); the seed now holds a blank visual on hook C.
+
+- Close-out Item 2: 13 unit/Pest breaks and 5 browser breaks, all red then restored (docs/reviews/pl-4-2-break-reverts.md); two gaps closed.

@@ -46,7 +46,8 @@ it('streams concept, script and creator images with no-store, nosniff, inline, a
             ->and(strlen($r->streamedContent()))->toBeGreaterThan(50);
     }
     // The JSON never carries an address of a stored object, signed or not.
-    $body = $a->get("{$base}/concepts")->getContent().$a->get("{$base}/creators")->getContent();
+    $body = $a->get("{$base}/concepts")->getContent().$a->get("{$base}/creators")->getContent()
+        .$a->get((string) preg_replace('#/images/[^/]+$#', '', $script))->getContent();   // the script body carries picture refs too
     $names = DB::table('wave_concept_images')->pluck('original_filename')->merge(DB::table('wave_script_version_images')->pluck('original_filename'))->filter()->unique()->all();
     expect($names)->not->toBeEmpty();
     foreach ($names as $name) {
