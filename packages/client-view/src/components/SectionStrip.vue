@@ -3,7 +3,7 @@
  * The six-section strip of the frames (13:5083): done (green check), in progress (amber number), plain (grey number), locked
  * (lock, "Not shared yet") and the active one. A locked tab is a real button that opens an explanation, not a dead one.
  */
-import { computed } from 'vue'
+import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import { SECTIONS, type CvHeaderSection, type SectionKey } from '../types'
@@ -14,6 +14,19 @@ const props = defineProps<{
 }>()
 const emit = defineEmits<{ select: [section: SectionKey] }>()
 const { t } = useI18n()
+
+// On a phone the strip scrolls sideways: keep the tab that is open in view. The strip's own ref (not one per tab); the tab is found by `aria-current`.
+const strip = ref<HTMLElement | null>(null)
+async function showActive(): Promise<void> {
+  await nextTick()
+  const box = strip.value
+  const tab = box?.querySelector<HTMLElement>('[aria-current="page"]')
+  if (box === null || box === undefined || tab === null || tab === undefined) return
+  // Scrolls the strip itself, never the page.
+  box.scrollLeft = tab.offsetLeft - (box.clientWidth - tab.offsetWidth) / 2
+}
+onMounted(showActive)
+watch(() => props.active, showActive)
 
 type Kind = 'done' | 'progress' | 'plain' | 'locked'
 const tabs = computed(() =>
@@ -41,7 +54,7 @@ const tabs = computed(() =>
 </script>
 
 <template>
-  <nav class="cv-strip" :aria-label="t('cv.strip.label')" data-test="cv-strip">
+  <nav ref="strip" class="cv-strip" :aria-label="t('cv.strip.label')" data-test="cv-strip">
     <button
       v-for="tab in tabs"
       :key="tab.key"

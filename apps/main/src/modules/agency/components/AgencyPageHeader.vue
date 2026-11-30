@@ -112,4 +112,20 @@ defineProps<{
   align-items: center;
   gap: var(--space-3, 12px);
 }
+
+/* A phone: the buttons go under the title instead of squeezing it into a column of one word per line. */
+@media (max-width: 599px) {
+  .agency-page-header {
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+
+  .agency-page-header__lead {
+    flex: 1 1 100%;
+  }
+
+  .agency-page-header__actions {
+    flex-wrap: wrap;
+  }
+}
 </style>

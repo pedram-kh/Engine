@@ -118,5 +118,7 @@ onMounted(async () => {
   border: 1px dashed rgb(var(--v-theme-on-surface-variant));
   border-radius: 10px;
   overflow: hidden;
+  /* The frame must not touch what it holds: the breadcrumb row used to sit on the dashed line. */
+  padding: 16px;
 }
 </style>

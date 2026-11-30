@@ -21,6 +21,27 @@ describe('the strip and the market switcher', () => {
     expect(w.get('[data-test="cv-tab-usps"]').attributes('aria-current')).toBe('page')
   })
 
+  it('keeps the open tab in view when the strip scrolls sideways (a phone), without scrolling the page', async () => {
+    const proto = HTMLElement.prototype
+    const saved = ['offsetLeft', 'offsetWidth', 'clientWidth'].map(
+      (k) => [k, Object.getOwnPropertyDescriptor(proto, k)] as const,
+    )
+    Object.defineProperty(proto, 'offsetLeft', { configurable: true, get: () => 500 })
+    Object.defineProperty(proto, 'offsetWidth', { configurable: true, get: () => 100 })
+    Object.defineProperty(proto, 'clientWidth', { configurable: true, get: () => 300 })
+    try {
+      const { w } = await mountWave(fakeApi(), { section: 'concepts' })
+      await flushPromises()
+      // 500 - (300 - 100) / 2 = 400: the tab sits in the middle of the strip.
+      expect((w.get('[data-test="cv-strip"]').element as HTMLElement).scrollLeft).toBe(400)
+    } finally {
+      for (const [k, d] of saved) {
+        if (d) Object.defineProperty(proto, k, d)
+        else delete (proto as unknown as Record<string, unknown>)[k]
+      }
+    }
+  })
+
   it('shows each market once, the first selected, and changes market with a click', async () => {
     const api = fakeApi()
     const { w, updates } = await mountWave(api, { section: 'concepts' })
