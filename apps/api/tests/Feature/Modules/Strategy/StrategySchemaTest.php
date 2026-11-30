@@ -92,6 +92,12 @@ it('P1: the strategy migrations run down and up again, PL-3.2b ones included (an
         '2026_11_28_100003_add_script_id_to_wave_strategy_notes',
         '2026_11_28_100004_add_created_from_to_waves',
         '2026_11_28_100005_create_wave_copy_tables',
+        // PL-4.2: the sharing tables point at the slots, the concepts and the waves, so they go down first and come up last.
+        '2026_12_01_100000_create_wave_client_shares_table',
+        '2026_12_01_100001_create_wave_client_creators_table',
+        '2026_12_01_100002_create_wave_client_concepts_table',
+        '2026_12_01_100003_create_client_section_views_table',
+        '2026_12_01_100004_create_client_notifications_table',
     ];
     $new = ['wave_market_script_languages', 'wave_script_lines', 'wave_script_line_texts', 'wave_script_broll', 'wave_script_images', 'wave_script_versions', 'wave_script_version_images', 'wave_script_decisions', 'wave_copies', 'wave_copy_images'];
     foreach ($new as $table) {
