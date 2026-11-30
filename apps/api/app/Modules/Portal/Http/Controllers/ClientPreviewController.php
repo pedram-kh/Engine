@@ -33,7 +33,13 @@ final class ClientPreviewController
 
     public function home(Request $request, Agency $agency, Brand $brand): Response
     {
-        return $this->guard($request, $agency, $brand, null, fn (?Wave $w) => PortalResponse::data($this->view->waves($agency->id, $brand->id)));
+        if ($off = $this->flagOff($request)) {
+            return $off;
+        }
+        $this->assertBrand($brand, $agency);
+        Gate::authorize('preview', WaveClientShare::class);
+
+        return PortalResponse::data($this->view->waves($agency->id, $brand->id));
     }
 
     public function wave(Request $request, Agency $agency, Brand $brand, string $wave): Response
@@ -97,17 +103,17 @@ final class ClientPreviewController
     }
 
     /**
-     * Flags (404), brand (404), wave (404; none for the home), role (403), then the same builder as the portal.
+     * Flags (404), brand (404), wave (404), role (403), then the same builder as the portal. The home does the same checks without a wave.
      *
-     * @param  callable(Wave|null): Response  $build
+     * @param  callable(Wave): Response  $build
      */
-    private function guard(Request $request, Agency $agency, Brand $brand, ?string $wave, callable $build): Response
+    private function guard(Request $request, Agency $agency, Brand $brand, string $wave, callable $build): Response
     {
         if ($off = $this->flagOff($request)) {
             return $off;
         }
         $this->assertBrand($brand, $agency);
-        $model = $wave === null ? null : $this->findWave($wave, $agency, $brand);
+        $model = $this->findWave($wave, $agency, $brand);
         Gate::authorize('preview', WaveClientShare::class);
 
         return $build($model);

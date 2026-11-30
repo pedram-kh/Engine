@@ -17,6 +17,8 @@ use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
 use Illuminate\Testing\TestResponse;
 use Laravel\Pennant\Feature;
+use Symfony\Component\HttpFoundation\Response;
+use Tests\Support\PortalFixtures;
 use Tests\Support\PortalWorld;
 use Tests\Support\StrategyFixtures;
 use Tests\TestCase;
@@ -29,10 +31,11 @@ function notifyUrl(array $w, ?string $wave = null): string
     return "/api/v1/agencies/{$w['agency']->ulid}/brands/{$w['brand']->ulid}/waves/".($wave ?? $w['wave']->ulid).'/client-notify';
 }
 
+/** @return TestResponse<Response> */
 function press(User $user, string $method, string $url): TestResponse
 {
     app('auth')->forgetGuards();
-    test()->flushSession();
+    PortalFixtures::current()->flushSession();
 
     return StrategyFixtures::call($user, $method, $url);
 }
@@ -60,10 +63,10 @@ it('sends one fixed email to each person with access (invited and active), never
     Mail::assertSent(ClientWorkReadyMail::class, fn ($m) => $m->hasTo(Pl42WalkSeeder::BEN));
     Mail::assertNotSent(ClientWorkReadyMail::class, fn ($m) => $m->hasTo('gone@client.example.test') || $m->hasTo(Pl42WalkSeeder::DORA) || $m->hasTo(Pl42WalkSeeder::INES));
 
-    $row = DB::table('client_notifications')->first();
-    expect($row->recipients)->toBe(2)->and($row->skipped)->toBe(0)->and(array_keys((array) $row))->toBe(['id', 'agency_id', 'brand_id', 'wave_id', 'sent_by_user_id', 'recipients', 'skipped', 'sent_at']);
+    $row = (array) DB::table('client_notifications')->sole();
+    expect($row['recipients'])->toBe(2)->and($row['skipped'])->toBe(0)->and(array_keys($row))->toBe(['id', 'agency_id', 'brand_id', 'wave_id', 'sent_by_user_id', 'recipients', 'skipped', 'sent_at']);
     $audit = AuditLog::query()->withoutGlobalScopes()->where('action', 'client.notified')->get();
-    expect($audit)->toHaveCount(1)->and($audit[0]->after)->toBe(['wave' => $w['wave']->ulid, 'recipients' => 2]);
+    expect($audit)->toHaveCount(1)->and($audit->sole()->after)->toBe(['wave' => $w['wave']->ulid, 'recipients' => 2]);
 });
 
 it('is one fixed message: the brand link and nothing about the work, in the language of the person', function (): void {
@@ -126,11 +129,11 @@ it('leaves no address in the jobs or failed_jobs tables, with the database queue
     // A mail system that fails: the request still answers, the failure is counted, and nothing is stored with an address.
     RateLimiter::clear('portal:notify:wave:'.$w['wave']->id);
     Mail::swap(Mockery::mock(MailManager::class, fn ($m) => $m->shouldReceive('mailer')->andThrow(new RuntimeException('boom '.Pl42WalkSeeder::ANNA))));
-    Log::spy();
+    $log = Log::spy();
     press($w['admin'], 'POST', notifyUrl($w))->assertOk();
     expect([DB::table('jobs')->count(), $addresses('jobs')])->toBe($before)->and(DB::table('failed_jobs')->count())->toBe(0)
         ->and(DB::table('client_notifications')->orderByDesc('id')->value('skipped'))->toBe(2);
-    Log::shouldHaveReceived('warning')->withArgs(fn ($m, $ctx) => $m === 'portal.notify.failed' && $ctx === ['exception' => RuntimeException::class])->twice();
+    $log->shouldHaveReceived('warning')->withArgs(fn ($m, $ctx) => $m === 'portal.notify.failed' && $ctx === ['exception' => RuntimeException::class])->twice();
 });
 
 it('sends nothing when an outer transaction rolls back after the press', function (): void {

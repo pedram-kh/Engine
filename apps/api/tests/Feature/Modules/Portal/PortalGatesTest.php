@@ -15,7 +15,9 @@ use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Testing\TestResponse;
 use Laravel\Pennant\Feature;
+use Symfony\Component\HttpFoundation\Response;
 use Tests\Support\CreatorFixtures;
+use Tests\Support\PortalFixtures;
 use Tests\Support\PortalWorld;
 use Tests\Support\StrategyFixtures;
 use Tests\TestCase;
@@ -23,10 +25,11 @@ use Tests\TestCase;
 uses(TestCase::class, RefreshDatabase::class);
 
 /** PL-4.2 S12: the gates of the plan's threat table that no other file carries (G3, G6 removal, G8, G10, G11, G14, G17). */
+/** @return TestResponse<Response> */
 function gatesPress(User $user, string $method, string $url, array $body = []): TestResponse
 {
     app('auth')->forgetGuards();
-    test()->flushSession();
+    PortalFixtures::current()->flushSession();
 
     return StrategyFixtures::call($user, $method, $url, $body);
 }
@@ -68,7 +71,7 @@ it('G8: replacing a creator removes the tick, shows the new creator only after a
     expect($lucia['name'])->toBe('Lucia Horváthová')->and($lucia['scripts'])->toHaveCount(2);
 
     $slot = PortalWorld::slot($w['wave'], 'Lucia Horváthová');
-    $new = CreatorFixtures::applicant($w['wave']->campaign, CampaignApplicationStatus::Accepted, ['display_name' => 'Nova Replacement']);
+    $new = CreatorFixtures::applicant($w['wave']->campaign()->firstOrFail(), CampaignApplicationStatus::Accepted, ['display_name' => 'Nova Replacement']);
     $url = "/api/v1/agencies/{$w['agency']->ulid}/brands/{$w['brand']->ulid}/waves/{$wv}/strategy/creators/{$slot->ulid}/replace";
     gatesPress($w['manager'], 'POST', $url, ['creator' => $new->ulid, 'scripts' => 'carry_over'])->assertOk();
 
@@ -80,7 +83,7 @@ it('G8: replacing a creator removes the tick, shows the new creator only after a
     // Put the NEW creator forward: she is shown, but the carried-over scripts were sent for Lucia and are not shown under her.
     gatesPress($w['manager'], 'PUT', "/api/v1/agencies/{$w['agency']->ulid}/brands/{$w['brand']->ulid}/waves/{$wv}/client-sharing/creators/{$slot->ulid}", ['put_forward' => true])->assertOk();
     $creators = $w['anna']->get("{$base}/creators")->json('data');
-    $nova = collect($creators)->firstWhere('name', 'Nova Replacement');
+    $nova = array_values(array_filter($creators, static fn (array $c): bool => $c['name'] === 'Nova Replacement'))[0] ?? null;
     expect($nova)->not->toBeNull()->and($nova['scripts'])->toBe([]);
     expect(json_encode($creators))->not->toContain('Lucia');
     $w['anna']->get("{$base}/creators/{$nova['id']}/scripts/{$lucia['scripts'][0]['id']}")->assertNotFound();

@@ -148,7 +148,7 @@ final class ClientSharingService
         $seen = ClientSectionView::query()->where('wave_id', $wave->id)->orderBy('first_seen_at')->get();
         $people = ClientPerson::query()->whereIn('id', $seen->pluck('client_person_id')->unique())->get()->keyBy('id');
         $seenOf = static fn (string $section, ?int $marketId): array => $seen->filter(static fn (ClientSectionView $v): bool => $v->section === $section && $v->market_id === $marketId && $people->has($v->client_person_id))
-            ->map(static fn (ClientSectionView $v): array => ['person' => $people->get($v->client_person_id)->ulid, 'name' => $people->get($v->client_person_id)->name, 'first_seen_at' => $v->first_seen_at->toIso8601String(), 'last_seen_at' => $v->last_seen_at->toIso8601String(), 'views' => $v->views])->values()->all();
+            ->map(static fn (ClientSectionView $v): array => ['person' => $people->get($v->client_person_id)?->ulid, 'name' => $people->get($v->client_person_id)?->name, 'first_seen_at' => $v->first_seen_at->toIso8601String(), 'last_seen_at' => $v->last_seen_at->toIso8601String(), 'views' => $v->views])->values()->all();
 
         $markets = [];
         foreach (WaveMarket::query()->where('wave_id', $wave->id)->orderBy('position')->orderBy('id')->get() as $market) {

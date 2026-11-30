@@ -65,9 +65,10 @@ it('switches a section on and off per market, USPs per wave, idempotently, with 
 
     expect(WaveClientShare::query()->count())->toBe(3);
     $state = StrategyFixtures::call($w['staff'], 'GET', SharingFixtures::url($w))->json('data');
-    expect(collect($state['markets'])->firstWhere('code', 'SK')['sections']['personas'])->toBeTrue()
-        ->and(collect($state['markets'])->firstWhere('code', 'RO')['sections']['personas'])->toBeFalse()
-        ->and(collect($state['markets'])->firstWhere('code', 'RO')['sections']['concepts'])->toBeTrue();
+    $byCode = array_column($state['markets'], 'sections', 'code');
+    expect($byCode['SK']['personas'])->toBeTrue()
+        ->and($byCode['RO']['personas'])->toBeFalse()
+        ->and($byCode['RO']['concepts'])->toBeTrue();
 
     SharingFixtures::section($w, 'personas', $sk, false)->assertOk();
     SharingFixtures::section($w, 'personas', $sk, false)->assertOk();
@@ -75,8 +76,9 @@ it('switches a section on and off per market, USPs per wave, idempotently, with 
         ->and(AuditLog::query()->where('action', 'wave_client_share.on')->count())->toBe(3)
         ->and(AuditLog::query()->where('action', 'wave_client_share.off')->count())->toBe(1);
     $row = AuditLog::query()->where('action', 'wave_client_share.off')->firstOrFail();
-    expect(array_keys($row->after ?? []))->toBe(['wave', 'section', 'market'])
-        ->and($row->after['section'])->toBe('personas');
+    $after = $row->after ?? [];
+    expect(array_keys($after))->toBe(['wave', 'section', 'market'])
+        ->and($after['section'])->toBe('personas');
 });
 
 it('refuses a market for USPs, no market for the others, and a market of another wave', function (): void {
@@ -163,7 +165,7 @@ it('ticks and unticks a concept (a tick PER concept), and deleting the concept r
     expect(WaveClientConcept::query()->count())->toBe(1)
         ->and(AuditLog::query()->where('action', 'wave_client_concept.put_forward')->count())->toBe(1);
     $state = StrategyFixtures::call($w['staff'], 'GET', SharingFixtures::url($w))->json('data.markets.0.concepts');
-    expect(collect($state)->where('put_forward', true))->toHaveCount(1)->and($state)->toHaveCount(2);
+    expect(array_filter($state, static fn (array $c): bool => $c['put_forward'] === true))->toHaveCount(1)->and($state)->toHaveCount(2);
 
     SharingFixtures::concept($w, $b)->assertOk();
     SharingFixtures::concept($w, $b, false)->assertOk();

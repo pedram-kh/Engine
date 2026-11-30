@@ -4,10 +4,12 @@ declare(strict_types=1);
 
 use App\Modules\Portal\Enums\ShareSection;
 use App\Modules\Portal\Services\ClientSharingService;
+use App\Modules\Strategy\Models\WaveConcept;
 use Database\Seeders\Pl42WalkSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Tests\Support\PortalClient;
+use Tests\Support\PortalFixtures;
 use Tests\Support\PortalWorld;
 use Tests\TestCase;
 
@@ -52,7 +54,7 @@ it('answers the same 404 for an unticked concept, a missing thumbnail, a foreign
     [$w, $base, $concept, $scriptBody, $script] = imageWorld();
     $a = $w['anna'];
     $luciaRow = $a->get("{$base}/creators")->json('data.0');
-    $hiddenConcept = DB::table('wave_concepts')->where('wave_id', $w['wave']->id)->where('title', 'CANARY_UNTICKED_CONCEPT')->first();
+    $hiddenConcept = WaveConcept::query()->withoutGlobalScopes()->where('wave_id', $w['wave']->id)->where('title', 'CANARY_UNTICKED_CONCEPT')->sole();
     $hiddenImage = DB::table('wave_concept_images')->where('concept_id', $hiddenConcept->id)->value('ulid');
     $martin = $a->get("{$base}/creators")->json('data.1');
     $tickedConcept = $a->get("{$base}/concepts")->json('data.0.id');
@@ -108,7 +110,7 @@ it('ends access on the very next request: sharing off, creator unticked, person 
 it('gives a signed-out request no image at all', function (): void {
     $w = PortalWorld::build(false);
     $base = "waves/{$w['wave']->ulid}/markets/{$w['sk']}";
-    $guest = new PortalClient($this);
+    $guest = new PortalClient(PortalFixtures::current());
     $nobody = '01ARZ3NDEKTSV4RRFFQ69G5FAV';
     foreach (["{$base}/concepts/{$nobody}/images/{$nobody}/file", "{$base}/concepts/{$nobody}/images/{$nobody}/thumbnail", "{$base}/creators/{$nobody}/photo", "{$base}/creators/{$nobody}/scripts/{$nobody}/images/{$nobody}/file"] as $path) {
         $guest->get($path)->assertUnauthorized();

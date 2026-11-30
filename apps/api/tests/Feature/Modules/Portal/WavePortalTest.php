@@ -11,6 +11,7 @@ use Database\Seeders\Pl42WalkSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Tests\Support\PortalClient;
+use Tests\Support\PortalFixtures;
 use Tests\Support\PortalWorld;
 use Tests\TestCase;
 
@@ -166,7 +167,7 @@ it('stops showing a section the moment it is switched off, and a creator or conc
 
     $svc->setSection($w['brand'], $w['wave'], $w['admin'], ShareSection::Concepts, $sk, false);
     $a->get("waves/{$wv}/markets/{$sk}/concepts")->assertNotFound();
-    $sections = collect($a->get("waves/{$wv}")->json('data.markets.0.sections'))->keyBy('section');
+    $sections = array_column($a->get("waves/{$wv}")->json('data.markets.0.sections'), null, 'section');
     expect($sections['concepts']['shared'])->toBeFalse()->and($sections['concepts']['count'])->toBeNull();
 
     $creator = $a->get("waves/{$wv}/markets/{$sk}/creators")->json('data.1'); // Martin
@@ -184,14 +185,14 @@ it('stops showing a section the moment it is switched off, and a creator or conc
 
 it('shows a person of the same brand the same, and a person of another brand only their own wave', function (): void {
     $w = PortalWorld::build();
-    $ben = new PortalClient($this);
+    $ben = new PortalClient(PortalFixtures::current());
     $ben->signIn($w['key'], Pl42WalkSeeder::BEN)->assertOk();
     app('auth')->forgetGuards();
     expect($ben->get('waves')->json())->toBe($w['anna']->get('waves')->json());
 
     $snacks = Wave::query()->withoutGlobalScopes()->where('name', 'Snacks Wave')->firstOrFail();
-    $dora = new PortalClient($this);
-    $dora->signIn(PortalClient::keyOf(DB::table('brands')->where('id', $snacks->brand_id)->first() ? Brand::query()->find($snacks->brand_id) : $w['brand']), Pl42WalkSeeder::DORA)->assertOk();
+    $dora = new PortalClient(PortalFixtures::current());
+    $dora->signIn(PortalClient::keyOf(Brand::query()->findOrFail($snacks->brand_id)), Pl42WalkSeeder::DORA)->assertOk();
     app('auth')->forgetGuards();
     expect(array_column($dora->get('waves')->json('data'), 'name'))->toBe(['Snacks Wave']);
     $dora->get("waves/{$w['wave']->ulid}/usps")->assertNotFound();
@@ -199,7 +200,7 @@ it('shows a person of the same brand the same, and a person of another brand onl
 
 it('has no portal route that needs a client session to be skipped: signed-out is 401 on every data route', function (): void {
     $w = PortalWorld::build(false);
-    $guest = new PortalClient($this);
+    $guest = new PortalClient(PortalFixtures::current());
     foreach (portalPathsFor($w) as $path) {
         $guest->get($path)->assertUnauthorized();
     }

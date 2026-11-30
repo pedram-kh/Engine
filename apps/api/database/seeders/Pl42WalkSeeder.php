@@ -168,7 +168,7 @@ final class Pl42WalkSeeder extends Seeder
         }
 
         // A creator in the wave who is never put forward, with the marker as the name.
-        $campaign = $wave->campaign;
+        $campaign = $wave->campaign()->firstOrFail();
         $hidden = app(Pl32WalkSeeder::class)->creator($agency, $admin, 'hidden', self::HIDDEN_CREATOR, 'SK', ['tech']);
         app(Pl32WalkSeeder::class)->applied($campaign, $hidden, CampaignApplicationStatus::Accepted);
         $sk = (string) WaveMarket::withoutGlobalScopes()->where('wave_id', $wave->id)->where('code', 'SK')->value('ulid');
@@ -253,6 +253,10 @@ final class Pl42WalkSeeder extends Seeder
         ])->save();
     }
 
+    /**
+     * @param  int<1, max>  $width
+     * @param  int<1, max>  $height
+     */
     private function png(int $width, int $height): string
     {
         $im = imagecreatetruecolor($width, $height);

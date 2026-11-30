@@ -45,7 +45,7 @@ final class ClientNotifyService
             if (! WaveClientShare::query()->where('wave_id', $wave->id)->exists()) {
                 throw ClientSharingViolation::nothingShared();
             }
-            $ids = ClientPerson::query()->where('brand_id', $brand->id)->whereIn('status', [ClientPerson::STATUS_INVITED, ClientPerson::STATUS_ACTIVE])->orderBy('id')->pluck('id')->all();
+            $ids = ClientPerson::query()->where('brand_id', $brand->id)->whereIn('status', [ClientPerson::STATUS_INVITED, ClientPerson::STATUS_ACTIVE])->orderBy('id')->get(['id'])->map(static fn (ClientPerson $p): int => $p->id)->values()->all();
             if ($ids === []) {
                 throw ClientSharingViolation::noRecipients();
             }
@@ -73,7 +73,7 @@ final class ClientNotifyService
         return $result;
     }
 
-    /** @param list<int> $ids */
+    /** @param array<int, int> $ids */
     private function send(Agency $agency, Brand $brand, int $rowId, array $ids): void
     {
         $skipped = 0;

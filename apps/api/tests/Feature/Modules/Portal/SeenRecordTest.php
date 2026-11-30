@@ -17,6 +17,7 @@ use Tests\TestCase;
 uses(TestCase::class, RefreshDatabase::class);
 
 /** PL-4.2 S8: the seen record (ruling 12). */
+/** @return Collection<int, stdClass> */
 function seenRows(): Collection
 {
     return DB::table('client_section_views')->orderBy('id')->get();
@@ -42,8 +43,8 @@ it('writes one row per person, section and market when a section answers, thrott
     $w['anna']->get("{$base}/creators/{$lucia['id']}/scripts/{$lucia['scripts'][0]['id']}")->assertOk();
     $rows = seenRows();
     expect($rows->pluck('section')->sort()->values()->all())->toBe(['concepts', 'creators', 'scripts', 'usps'])
-        ->and($rows->firstWhere('section', 'usps')->market_id)->toBeNull()
-        ->and($rows->firstWhere('section', 'concepts')->market_id)->toBe($w['skId'])
+        ->and($rows->sole('section', 'usps')->market_id)->toBeNull()
+        ->and($rows->sole('section', 'concepts')->market_id)->toBe($w['skId'])
         ->and($rows->every(fn ($r) => $r->views === 1))->toBeTrue();
     $columns = array_keys((array) $rows[0]);
     expect($columns)->toBe(['id', 'agency_id', 'brand_id', 'wave_id', 'market_id', 'client_person_id', 'section', 'first_seen_at', 'last_seen_at', 'views']); // no address, no browser, no content
@@ -51,12 +52,12 @@ it('writes one row per person, section and market when a section answers, thrott
     // Within five minutes: nothing changes.
     Carbon::setTestNow('2026-12-10 10:04:00');
     $w['anna']->get("{$base}/concepts")->assertOk();
-    expect(seenRows()->firstWhere('section', 'concepts')->views)->toBe(1);
+    expect(seenRows()->sole('section', 'concepts')->views)->toBe(1);
 
     // After five minutes: last seen and the count move, first seen does not.
     Carbon::setTestNow('2026-12-10 10:06:00');
     $w['anna']->get("{$base}/concepts")->assertOk();
-    $concepts = seenRows()->firstWhere('section', 'concepts');
+    $concepts = seenRows()->sole('section', 'concepts');
     expect($concepts->views)->toBe(2)->and($concepts->first_seen_at)->toBe('2026-12-10 10:00:00')->and($concepts->last_seen_at)->toBe('2026-12-10 10:06:00');
 });
 
