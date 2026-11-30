@@ -236,7 +236,15 @@ describe('strategy pages', () => {
   })
 
   it('Matrix: a grid of personas by points with the level and the message line; Personas: a card with its lists and angles', async () => {
+    const allShared = {
+      ...HEADER,
+      markets: HEADER.markets.map((m) => ({
+        ...m,
+        sections: m.sections.map((x) => ({ ...x, shared: true, count: 1 })),
+      })),
+    }
     const api = fakeApi({
+      header: vi.fn(async () => allShared),
       matrix: vi.fn(async () => ({
         usps: [{ id: 'u1', title: 'Selection', color_key: 'blue', position: 1 }],
         personas: [
