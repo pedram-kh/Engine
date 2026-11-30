@@ -1,0 +1,146 @@
+{
+  "section": {
+    "usps": "USPs",
+    "personas": "Personas",
+    "matrix": "Messaging-Matrix",
+    "concepts": "Konzepte",
+    "creators": "Creator",
+    "scripts": "Skripte"
+  },
+  "strip": {
+    "label": "Bereiche",
+    "notShared": "Noch nicht geteilt",
+    "approved": "Genehmigt",
+    "approvedOf": "{approved} von {count} freigegeben",
+    "total": "Insgesamt {count}",
+    "nothing": "Noch nichts"
+  },
+  "crumb": {
+    "root": "Strategie & Skripte",
+    "creatorsScripts": "Creator & Skripte"
+  },
+  "market": {
+    "label": "Markt",
+    "showing": "Angezeigt: {languages}"
+  },
+  "state": {
+    "loading": "Wird geladen",
+    "error": "Das konnte gerade nicht geladen werden.",
+    "retry": "Erneut versuchen",
+    "notSharedTitle": "Das wurde noch nicht geteilt",
+    "notSharedBody": "Deine Agentur teilt es, sobald es fertig ist.",
+    "goneTitle": "Das ist nicht mehr geteilt",
+    "goneBody": "Deine Agentur hat das Teilen dafür ausgeschaltet. Geh zurück zur Startseite, um zu sehen, was geteilt ist.",
+    "waveGoneTitle": "Das ist nicht verfügbar",
+    "waveGoneBody": "Möglicherweise wird es nicht mehr mit dir geteilt.",
+    "empty": "In diesem Bereich ist noch nichts.",
+    "noMarket": "Für einen Markt wurde noch nichts geteilt.",
+    "imageFailed": "Bild nicht verfügbar"
+  },
+  "concepts": {
+    "heading": "Konzepte",
+    "subtitle": "Konzepte für {market}: {count}",
+    "none": "Es wurden noch keine Konzepte vorgelegt.",
+    "concept": "Konzept {number}",
+    "forPersona": "Für: {persona}",
+    "angle": "Blickwinkel",
+    "primaryMessage": "Kernbotschaft",
+    "hook": "Hook",
+    "format": "Format / Visual",
+    "keyPoints": "Kernpunkte",
+    "cta": "CTA",
+    "references": "Referenzen",
+    "awaiting": "Ausstehend",
+    "approved": "Genehmigt",
+    "approvedOn": "Freigegeben · {date}",
+    "changes": "Änderungen angefordert",
+    "changesOn": "Änderungen gewünscht · {date}",
+    "overview": "Übersicht",
+    "approvedSummary": "{approved} von {count} freigegeben"
+  },
+  "images": {
+    "hint": "Auf ein Bild klicken, um es in voller Größe zu sehen",
+    "open": "{name} in voller Größe ansehen",
+    "viewer": "Bildbetrachter",
+    "close": "Schließen",
+    "previous": "Vorheriges Bild",
+    "next": "Nächstes Bild",
+    "linkOpens": "Öffnet in einem neuen Tab"
+  },
+  "creators": {
+    "heading": "Creator & Skripte",
+    "none": "Es wurden noch keine Creator vorgeschlagen.",
+    "verified": "Verifiziert",
+    "age": "Alter {age}",
+    "matchedPersona": "Passende Persona",
+    "examples": "Beispielinhalt",
+    "noExamples": "Keine Beispiele vorhanden",
+    "creator": "Creator",
+    "approved": "Genehmigt",
+    "suggestAnother": "Ein anderer Creator wurde vorgeschlagen",
+    "undecided": "Ausstehend",
+    "chooser": "Creator",
+    "noScript": "Es wurde noch kein Skript gesendet.",
+    "script": "Skript {number}",
+    "otherScripts": "Weitere Skripte"
+  },
+  "script": {
+    "label": "Skript",
+    "title": "{name} — Skript {number}",
+    "sent": "Version {version}, gesendet am {date}",
+    "persona": "Persona: {persona}",
+    "lead": "Schwerpunkt: {usps}",
+    "duration": "Etwa {seconds} s",
+    "angle": "Blickwinkel",
+    "setting": "Das allgemeine Setting des Videos",
+    "hook": "Hook {letter}",
+    "line": "Zeile {number}",
+    "audio": "Audio-Hook",
+    "overlay": "Text im Bild",
+    "visual": "Bild",
+    "visualShot": "Bild · {shot}",
+    "reference": "Referenz",
+    "scriptText": "Skript",
+    "broll": "B-Roll",
+    "cta": "Handlungsaufforderung",
+    "approved": "Skript freigegeben",
+    "changes": "Für dieses Skript wurden Änderungen gewünscht",
+    "undecided": "Ausstehend"
+  },
+  "shot": {
+    "wide": "Totale",
+    "medium": "Halbnah",
+    "close_up": "Nahaufnahme",
+    "detail": "Detail",
+    "pov": "POV",
+    "over_the_shoulder": "Über die Schulter",
+    "top_down": "Draufsicht",
+    "screen_recording": "Bildschirmaufnahme",
+    "reaction": "Reaktion",
+    "creator_to_camera": "Creator zur Kamera"
+  },
+  "usps": {
+    "heading": "Verkaufsargumente",
+    "audience": "Zielgruppe",
+    "none": "Noch keine Verkaufsargumente."
+  },
+  "personas": {
+    "heading": "Personas",
+    "none": "Noch keine Personas.",
+    "coreJob": "Kernaufgabe",
+    "need": "Bedürfnis",
+    "drivers": "Antreiber",
+    "goals": "Ziele",
+    "selfTalk": "Selbstgespräch",
+    "barriers": "Hürden",
+    "angles": "Blickwinkel"
+  },
+  "matrix": {
+    "heading": "Messaging-Matrix",
+    "none": "Die Matrix ist noch leer.",
+    "persona": "Persona",
+    "priority": "Priorität",
+    "support": "Unterstützung",
+    "low": "Niedrig"
+  }
+}

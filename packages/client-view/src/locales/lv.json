@@ -1,0 +1,146 @@
+{
+  "section": {
+    "usps": "USP",
+    "personas": "Personas",
+    "matrix": "Ziņojumu matrica",
+    "concepts": "Koncepcijas",
+    "creators": "Radītājss",
+    "scripts": "Scenāriji"
+  },
+  "strip": {
+    "label": "Sadaļas",
+    "notShared": "Vēl nav kopīgots",
+    "approved": "Apstiprinātd",
+    "approvedOf": "{approved} no {count} apstiprināti",
+    "total": "Kopā: {count}",
+    "nothing": "Vēl nekā"
+  },
+  "crumb": {
+    "root": "Stratēģija un scenāriji",
+    "creatorsScripts": "Autori un scenāriji"
+  },
+  "market": {
+    "label": "Tirgus",
+    "showing": "Rāda: {languages}"
+  },
+  "state": {
+    "loading": "Notiek ielāde",
+    "error": "Šobrīd to nevarēja ielādēt.",
+    "retry": "Mēģiniet vēlreiz",
+    "notSharedTitle": "Tas vēl nav kopīgots",
+    "notSharedBody": "Jūsu aģentūra to kopīgos, kad būs gatavs.",
+    "goneTitle": "Tas vairs netiek kopīgots",
+    "goneBody": "Jūsu aģentūra ir izslēgusi kopīgošanu. Atgriezieties sākumā, lai redzētu, kas tiek kopīgots.",
+    "waveGoneTitle": "Nav pieejams",
+    "waveGoneBody": "Iespējams, tas ar jums vairs netiek kopīgots.",
+    "empty": "Šajā sadaļā vēl nekā nav.",
+    "noMarket": "Tirgum vēl nekas nav kopīgots.",
+    "imageFailed": "Attēls nav pieejams"
+  },
+  "concepts": {
+    "heading": "Koncepcijas",
+    "subtitle": "Koncepcijas tirgum {market}: {count}",
+    "none": "Koncepcijas vēl nav iesniegtas.",
+    "concept": "Koncepcija {number}",
+    "forPersona": "Kam: {persona}",
+    "angle": "Leņķis",
+    "primaryMessage": "Galvenais vēstījums",
+    "hook": "Āķis",
+    "format": "Formāts / vizuālais",
+    "keyPoints": "Galvenie punkti",
+    "cta": "CTA",
+    "references": "Atsauces",
+    "awaiting": "Gaida",
+    "approved": "Apstiprinātd",
+    "approvedOn": "Apstiprināts · {date}",
+    "changes": "Pieprasītas izmaiņas",
+    "changesOn": "Pieprasītas izmaiņas · {date}",
+    "overview": "Pārskats",
+    "approvedSummary": "{approved} no {count} apstiprināti"
+  },
+  "images": {
+    "hint": "Noklikšķiniet uz attēla, lai skatītu to pilnā izmērā",
+    "open": "Skatīt {name} pilnā izmērā",
+    "viewer": "Attēlu skatītājs",
+    "close": "Aizvērt",
+    "previous": "Iepriekšējais attēls",
+    "next": "Nākamais attēls",
+    "linkOpens": "Atveras jaunā cilnē"
+  },
+  "creators": {
+    "heading": "Autori un scenāriji",
+    "none": "Autori vēl nav iesniegti.",
+    "verified": "Pārbaudīts",
+    "age": "Vecums {age}",
+    "matchedPersona": "Piemērotā persona",
+    "examples": "Parauga saturs",
+    "noExamples": "Nav piemēru, ko rādīt",
+    "creator": "Radītājs",
+    "approved": "Apstiprinātd",
+    "suggestAnother": "Ieteikts cits autors",
+    "undecided": "Gaida",
+    "chooser": "Radītājss",
+    "noScript": "Scenārijs vēl nav nosūtīts.",
+    "script": "Scenārijs {number}",
+    "otherScripts": "Citi scenāriji"
+  },
+  "script": {
+    "label": "Scenārijs",
+    "title": "{name} — Scenārijs {number}",
+    "sent": "Versija {version}, nosūtīta {date}",
+    "persona": "Persona: {persona}",
+    "lead": "Akcents: {usps}",
+    "duration": "Apmēram {seconds} s",
+    "angle": "Leņķis",
+    "setting": "Video vispārējā vide",
+    "hook": "Āķis {letter}",
+    "line": "Rinda {number}",
+    "audio": "Audio āķis",
+    "overlay": "Teksts ekrānā",
+    "visual": "Vizuālais",
+    "visualShot": "Attēls · {shot}",
+    "reference": "Atsauce",
+    "scriptText": "Scenārijs",
+    "broll": "B-roll",
+    "cta": "Aicinājums uz rīcību",
+    "approved": "Scenārijs apstiprināts",
+    "changes": "Šim scenārijam pieprasītas izmaiņas",
+    "undecided": "Gaida"
+  },
+  "shot": {
+    "wide": "Kopplāns",
+    "medium": "Vidējais plāns",
+    "close_up": "Tuvplāns",
+    "detail": "Detaļa",
+    "pov": "Pirmās personas skats",
+    "over_the_shoulder": "Pār plecu",
+    "top_down": "No augšas",
+    "screen_recording": "Ekrāna ieraksts",
+    "reaction": "Reakcija",
+    "creator_to_camera": "Veidotājs kamerā"
+  },
+  "usps": {
+    "heading": "Pārdošanas argumenti",
+    "audience": "Auditorija",
+    "none": "Pārdošanas argumentu vēl nav."
+  },
+  "personas": {
+    "heading": "Personas",
+    "none": "Personu vēl nav.",
+    "coreJob": "Galvenais uzdevums",
+    "need": "Vajadzība",
+    "drivers": "Dzinuļi",
+    "goals": "Mērķi",
+    "selfTalk": "Iekšējais dialogs",
+    "barriers": "Šķēršļi",
+    "angles": "Leņķi"
+  },
+  "matrix": {
+    "heading": "Ziņojumu matrica",
+    "none": "Matricā vēl nekā nav.",
+    "persona": "Persona",
+    "priority": "Prioritāte",
+    "support": "Atbalsts",
+    "low": "Zems"
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "section": {
+    "usps": "USPs",
+    "personas": "Personas",
+    "matrix": "Messaging matrix",
+    "concepts": "Concepts",
+    "creators": "Creators",
+    "scripts": "Scripts"
+  },
+  "strip": {
+    "label": "Sections",
+    "notShared": "Not shared yet",
+    "approved": "Approved",
+    "approvedOf": "{approved} of {count} approved",
+    "total": "{count} in total",
+    "nothing": "Nothing yet"
+  },
+  "crumb": {
+    "root": "Strategy & scripts",
+    "creatorsScripts": "Creators & scripts"
+  },
+  "market": {
+    "label": "Market",
+    "showing": "Showing {languages}"
+  },
+  "state": {
+    "loading": "Loading",
+    "error": "We could not load this just now.",
+    "retry": "Try again",
+    "notSharedTitle": "This hasn't been shared yet",
+    "notSharedBody": "Your agency will share it when it is ready.",
+    "goneTitle": "This is no longer shared",
+    "goneBody": "Your agency has switched sharing off for this. Go back to Home to see what is shared.",
+    "waveGoneTitle": "This isn't available",
+    "waveGoneBody": "It may no longer be shared with you.",
+    "empty": "Nothing in this section yet.",
+    "noMarket": "Nothing has been shared for a market yet.",
+    "imageFailed": "Picture not available"
+  },
+  "concepts": {
+    "heading": "Concepts",
+    "subtitle": "Concepts for {market}: {count}",
+    "none": "No concepts have been put forward yet.",
+    "concept": "Concept {number}",
+    "forPersona": "For: {persona}",
+    "angle": "Angle",
+    "primaryMessage": "Primary message",
+    "hook": "Hook",
+    "format": "Format / visual",
+    "keyPoints": "Key points",
+    "cta": "CTA",
+    "references": "References",
+    "awaiting": "Awaiting",
+    "approved": "Approved",
+    "approvedOn": "Approved · {date}",
+    "changes": "Changes requested",
+    "changesOn": "Changes requested · {date}",
+    "overview": "Overview",
+    "approvedSummary": "{approved} of {count} approved"
+  },
+  "images": {
+    "hint": "Click an image to view full size",
+    "open": "View {name} full size",
+    "viewer": "Picture viewer",
+    "close": "Close",
+    "previous": "Previous picture",
+    "next": "Next picture",
+    "linkOpens": "Opens in a new tab"
+  },
+  "creators": {
+    "heading": "Creators & scripts",
+    "none": "No creators have been put forward yet.",
+    "verified": "Verified",
+    "age": "Age {age}",
+    "matchedPersona": "Matched persona",
+    "examples": "Example content",
+    "noExamples": "No examples to show",
+    "creator": "Creator",
+    "approved": "Approved",
+    "suggestAnother": "Another creator suggested",
+    "undecided": "Awaiting",
+    "chooser": "Creators",
+    "noScript": "No script has been sent yet.",
+    "script": "Script {number}",
+    "otherScripts": "Other scripts"
+  },
+  "script": {
+    "label": "Script",
+    "title": "{name} — Script {number}",
+    "sent": "Version {version}, sent {date}",
+    "persona": "Persona: {persona}",
+    "lead": "Lead with {usps}",
+    "duration": "About {seconds} s",
+    "angle": "Angle",
+    "setting": "The overall setting of the video",
+    "hook": "Hook {letter}",
+    "line": "Line {number}",
+    "audio": "Audio hook",
+    "overlay": "On-screen text",
+    "visual": "Visual",
+    "visualShot": "Visual · {shot}",
+    "reference": "Reference",
+    "scriptText": "Script",
+    "broll": "B-roll",
+    "cta": "Call to action",
+    "approved": "Script approved",
+    "changes": "Changes requested on this script",
+    "undecided": "Awaiting"
+  },
+  "shot": {
+    "wide": "Wide shot",
+    "medium": "Medium shot",
+    "close_up": "Close-up",
+    "detail": "Detail shot",
+    "pov": "POV",
+    "over_the_shoulder": "Over the shoulder",
+    "top_down": "Top-down",
+    "screen_recording": "Screen recording",
+    "reaction": "Reaction shot",
+    "creator_to_camera": "Creator to camera"
+  },
+  "usps": {
+    "heading": "Selling points",
+    "audience": "Audience",
+    "none": "No selling points yet."
+  },
+  "personas": {
+    "heading": "Personas",
+    "none": "No personas yet.",
+    "coreJob": "Core job",
+    "need": "Need",
+    "drivers": "Drivers",
+    "goals": "Goals",
+    "selfTalk": "Self-talk",
+    "barriers": "Barriers",
+    "angles": "Angles"
+  },
+  "matrix": {
+    "heading": "Messaging matrix",
+    "none": "Nothing in the matrix yet.",
+    "persona": "Persona",
+    "priority": "Priority",
+    "support": "Support",
+    "low": "Low"
+  }
+}

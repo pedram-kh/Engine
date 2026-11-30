@@ -1,0 +1,146 @@
+{
+  "section": {
+    "usps": "USP",
+    "personas": "Personas",
+    "matrix": "Matriz de mensagens",
+    "concepts": "Conceitos",
+    "creators": "Criadores",
+    "scripts": "Guiões"
+  },
+  "strip": {
+    "label": "Secções",
+    "notShared": "Ainda não partilhado",
+    "approved": "Aprovada",
+    "approvedOf": "{approved} de {count} aprovados",
+    "total": "{count} no total",
+    "nothing": "Ainda nada"
+  },
+  "crumb": {
+    "root": "Estratégia e guiões",
+    "creatorsScripts": "Criadores e guiões"
+  },
+  "market": {
+    "label": "Mercado",
+    "showing": "A mostrar: {languages}"
+  },
+  "state": {
+    "loading": "A carregar",
+    "error": "Não foi possível carregar isto agora.",
+    "retry": "Tentar novamente",
+    "notSharedTitle": "Isto ainda não foi partilhado",
+    "notSharedBody": "A sua agência partilha-o quando estiver pronto.",
+    "goneTitle": "Isto já não está partilhado",
+    "goneBody": "A sua agência desativou a partilha. Volte ao Início para ver o que está partilhado.",
+    "waveGoneTitle": "Não disponível",
+    "waveGoneBody": "Pode já não estar partilhado consigo.",
+    "empty": "Ainda não há nada nesta secção.",
+    "noMarket": "Ainda não foi partilhado nada para um mercado.",
+    "imageFailed": "Imagem não disponível"
+  },
+  "concepts": {
+    "heading": "Conceitos",
+    "subtitle": "Conceitos para {market}: {count}",
+    "none": "Ainda não foram propostos conceitos.",
+    "concept": "Conceito {number}",
+    "forPersona": "Para: {persona}",
+    "angle": "Ângulo",
+    "primaryMessage": "Mensagem principal",
+    "hook": "Gancho",
+    "format": "Formato / visual",
+    "keyPoints": "Pontos-chave",
+    "cta": "CTA",
+    "references": "Referências",
+    "awaiting": "Pendente",
+    "approved": "Aprovada",
+    "approvedOn": "Aprovado · {date}",
+    "changes": "Alterações solicitadas",
+    "changesOn": "Alterações pedidas · {date}",
+    "overview": "Visão geral",
+    "approvedSummary": "{approved} de {count} aprovados"
+  },
+  "images": {
+    "hint": "Clique numa imagem para a ver em tamanho real",
+    "open": "Ver {name} em tamanho real",
+    "viewer": "Visualizador de imagens",
+    "close": "Fechar",
+    "previous": "Imagem anterior",
+    "next": "Imagem seguinte",
+    "linkOpens": "Abre num novo separador"
+  },
+  "creators": {
+    "heading": "Criadores e guiões",
+    "none": "Ainda não foram propostos criadores.",
+    "verified": "Verificado",
+    "age": "Idade {age}",
+    "matchedPersona": "Persona associada",
+    "examples": "Conteúdo de exemplo",
+    "noExamples": "Sem exemplos para mostrar",
+    "creator": "Criador",
+    "approved": "Aprovada",
+    "suggestAnother": "Foi sugerido outro criador",
+    "undecided": "Pendente",
+    "chooser": "Criadores",
+    "noScript": "Ainda não foi enviado nenhum guião.",
+    "script": "Guião {number}",
+    "otherScripts": "Outros guiões"
+  },
+  "script": {
+    "label": "Guião",
+    "title": "{name} — Guião {number}",
+    "sent": "Versão {version}, enviada em {date}",
+    "persona": "Persona: {persona}",
+    "lead": "Destacar {usps}",
+    "duration": "Cerca de {seconds} s",
+    "angle": "Ângulo",
+    "setting": "O cenário geral do vídeo",
+    "hook": "Gancho {letter}",
+    "line": "Linha {number}",
+    "audio": "Gancho de áudio",
+    "overlay": "Texto no ecrã",
+    "visual": "Imagem",
+    "visualShot": "Imagem · {shot}",
+    "reference": "Referência",
+    "scriptText": "Guião",
+    "broll": "B-roll",
+    "cta": "Apelo à ação",
+    "approved": "Guião aprovado",
+    "changes": "Foram pedidas alterações a este guião",
+    "undecided": "Pendente"
+  },
+  "shot": {
+    "wide": "Plano geral",
+    "medium": "Plano médio",
+    "close_up": "Plano aproximado",
+    "detail": "Plano de pormenor",
+    "pov": "Ponto de vista",
+    "over_the_shoulder": "Por cima do ombro",
+    "top_down": "Plano de cima",
+    "screen_recording": "Gravação de ecrã",
+    "reaction": "Reação",
+    "creator_to_camera": "Criador para a câmara"
+  },
+  "usps": {
+    "heading": "Argumentos de venda",
+    "audience": "Público",
+    "none": "Ainda não há argumentos de venda."
+  },
+  "personas": {
+    "heading": "Personas",
+    "none": "Ainda não há personas.",
+    "coreJob": "Tarefa principal",
+    "need": "Necessidade",
+    "drivers": "Motivações",
+    "goals": "Objetivos",
+    "selfTalk": "Diálogo interior",
+    "barriers": "Barreiras",
+    "angles": "Ângulos"
+  },
+  "matrix": {
+    "heading": "Matriz de mensagens",
+    "none": "Ainda não há nada na matriz.",
+    "persona": "Persona",
+    "priority": "Prioridade",
+    "support": "Apoio",
+    "low": "Baixa"
+  }
+}

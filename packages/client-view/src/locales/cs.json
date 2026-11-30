@@ -1,0 +1,146 @@
+{
+  "section": {
+    "usps": "USP",
+    "personas": "Persony",
+    "matrix": "Matice sdělení",
+    "concepts": "Koncepty",
+    "creators": "Tvůrci",
+    "scripts": "Skripty"
+  },
+  "strip": {
+    "label": "Sekce",
+    "notShared": "Zatím nesdíleno",
+    "approved": "Schválená",
+    "approvedOf": "{approved} z {count} schváleno",
+    "total": "Celkem: {count}",
+    "nothing": "Zatím nic"
+  },
+  "crumb": {
+    "root": "Strategie a scénáře",
+    "creatorsScripts": "Tvůrci a scénáře"
+  },
+  "market": {
+    "label": "Trh",
+    "showing": "Zobrazeno: {languages}"
+  },
+  "state": {
+    "loading": "Načítání",
+    "error": "Teď se nepodařilo načíst.",
+    "retry": "Zkusit znovu",
+    "notSharedTitle": "Tohle zatím nebylo sdíleno",
+    "notSharedBody": "Vaše agentura to sdílí, až bude hotovo.",
+    "goneTitle": "Tohle už není sdíleno",
+    "goneBody": "Vaše agentura sdílení vypnula. Vraťte se na Domů a podívejte se, co je sdíleno.",
+    "waveGoneTitle": "Není dostupné",
+    "waveGoneBody": "Možná už s vámi není sdíleno.",
+    "empty": "V této sekci zatím nic není.",
+    "noMarket": "Pro trh zatím nic nebylo sdíleno.",
+    "imageFailed": "Obrázek není dostupný"
+  },
+  "concepts": {
+    "heading": "Koncepty",
+    "subtitle": "Koncepty pro {market}: {count}",
+    "none": "Zatím nebyly předloženy žádné koncepty.",
+    "concept": "Koncept {number}",
+    "forPersona": "Pro: {persona}",
+    "angle": "Úhel",
+    "primaryMessage": "Hlavní sdělení",
+    "hook": "Hook",
+    "format": "Formát / vizuál",
+    "keyPoints": "Klíčové body",
+    "cta": "CTA",
+    "references": "Reference",
+    "awaiting": "Čeká",
+    "approved": "Schválená",
+    "approvedOn": "Schváleno · {date}",
+    "changes": "Požadovány změny",
+    "changesOn": "Požadovány změny · {date}",
+    "overview": "Přehled",
+    "approvedSummary": "{approved} z {count} schváleno"
+  },
+  "images": {
+    "hint": "Kliknutím na obrázek ho zobrazíte v plné velikosti",
+    "open": "Zobrazit {name} v plné velikosti",
+    "viewer": "Prohlížeč obrázků",
+    "close": "Zavřít",
+    "previous": "Předchozí obrázek",
+    "next": "Další obrázek",
+    "linkOpens": "Otevře se na nové kartě"
+  },
+  "creators": {
+    "heading": "Tvůrci a scénáře",
+    "none": "Zatím nebyli předloženi žádní tvůrci.",
+    "verified": "Ověřeno",
+    "age": "Věk: {age}",
+    "matchedPersona": "Přiřazená persona",
+    "examples": "Ukázkový obsah",
+    "noExamples": "Žádné příklady k zobrazení",
+    "creator": "Tvůrce",
+    "approved": "Schválená",
+    "suggestAnother": "Navržen jiný tvůrce",
+    "undecided": "Čeká",
+    "chooser": "Tvůrci",
+    "noScript": "Zatím nebyl odeslán žádný scénář.",
+    "script": "Scénář {number}",
+    "otherScripts": "Další scénáře"
+  },
+  "script": {
+    "label": "Scénář",
+    "title": "{name} — Scénář {number}",
+    "sent": "Verze {version}, odesláno {date}",
+    "persona": "Persona: {persona}",
+    "lead": "Důraz na {usps}",
+    "duration": "Asi {seconds} s",
+    "angle": "Úhel",
+    "setting": "Celkové prostředí videa",
+    "hook": "Hook {letter}",
+    "line": "Řádek {number}",
+    "audio": "Zvukový hook",
+    "overlay": "Text na obrazovce",
+    "visual": "Vizuál",
+    "visualShot": "Vizuál · {shot}",
+    "reference": "Reference",
+    "scriptText": "Scénář",
+    "broll": "B-roll",
+    "cta": "Výzva k akci",
+    "approved": "Scénář schválen",
+    "changes": "K tomuto scénáři byly požadovány změny",
+    "undecided": "Čeká"
+  },
+  "shot": {
+    "wide": "Celek",
+    "medium": "Polocelek",
+    "close_up": "Detailní záběr",
+    "detail": "Detail",
+    "pov": "Pohled z první osoby",
+    "over_the_shoulder": "Přes rameno",
+    "top_down": "Shora",
+    "screen_recording": "Záznam obrazovky",
+    "reaction": "Reakce",
+    "creator_to_camera": "Tvůrce do kamery"
+  },
+  "usps": {
+    "heading": "Prodejní argumenty",
+    "audience": "Publikum",
+    "none": "Zatím žádné prodejní argumenty."
+  },
+  "personas": {
+    "heading": "Persony",
+    "none": "Zatím žádné persony.",
+    "coreJob": "Hlavní úkol",
+    "need": "Potřeba",
+    "drivers": "Hnací síly",
+    "goals": "Cíle",
+    "selfTalk": "Vnitřní hlas",
+    "barriers": "Překážky",
+    "angles": "Úhly"
+  },
+  "matrix": {
+    "heading": "Matice sdělení",
+    "none": "V matici zatím nic není.",
+    "persona": "Persona",
+    "priority": "Priorita",
+    "support": "Podpora",
+    "low": "Nízká"
+  }
+}

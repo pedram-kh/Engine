@@ -1,0 +1,146 @@
+{
+  "section": {
+    "usps": "USP",
+    "personas": "Персони",
+    "matrix": "Матрица на посланията",
+    "concepts": "Концепции",
+    "creators": "Творецs",
+    "scripts": "Сценарии"
+  },
+  "strip": {
+    "label": "Раздели",
+    "notShared": "Още не е споделено",
+    "approved": "Одобретеd",
+    "approvedOf": "{approved} от {count} одобрени",
+    "total": "Общо: {count}",
+    "nothing": "Още нищо"
+  },
+  "crumb": {
+    "root": "Стратегия и сценарии",
+    "creatorsScripts": "Автори и сценарии"
+  },
+  "market": {
+    "label": "Пазар",
+    "showing": "Показани: {languages}"
+  },
+  "state": {
+    "loading": "Зареждане",
+    "error": "Не можахме да заредим това в момента.",
+    "retry": "Опитайте отново",
+    "notSharedTitle": "Това още не е споделено",
+    "notSharedBody": "Вашата агенция ще го сподели, когато е готово.",
+    "goneTitle": "Това вече не е споделено",
+    "goneBody": "Вашата агенция е изключила споделянето. Върнете се в Начало, за да видите какво е споделено.",
+    "waveGoneTitle": "Това не е налично",
+    "waveGoneBody": "Възможно е вече да не се споделя с вас.",
+    "empty": "Още няма нищо в този раздел.",
+    "noMarket": "Още нищо не е споделено за пазар.",
+    "imageFailed": "Снимката не е налична"
+  },
+  "concepts": {
+    "heading": "Концепции",
+    "subtitle": "Концепции за {market}: {count}",
+    "none": "Още няма предложени концепции.",
+    "concept": "Концепция {number}",
+    "forPersona": "За: {persona}",
+    "angle": "Ъгъл",
+    "primaryMessage": "Основно послание",
+    "hook": "Хук",
+    "format": "Формат / визуал",
+    "keyPoints": "Ключови точки",
+    "cta": "CTA",
+    "references": "Референции",
+    "awaiting": "Чака",
+    "approved": "Одобретеd",
+    "approvedOn": "Одобрена · {date}",
+    "changes": "Заявени промени",
+    "changesOn": "Поискани промени · {date}",
+    "overview": "Преглед",
+    "approvedSummary": "{approved} от {count} одобрени"
+  },
+  "images": {
+    "hint": "Щракнете върху изображение, за да го видите в пълен размер",
+    "open": "Вижте {name} в пълен размер",
+    "viewer": "Преглед на снимки",
+    "close": "Затваряне",
+    "previous": "Предишна снимка",
+    "next": "Следваща снимка",
+    "linkOpens": "Отваря се в нов раздел"
+  },
+  "creators": {
+    "heading": "Автори и сценарии",
+    "none": "Още няма предложени автори.",
+    "verified": "Потвърден",
+    "age": "Възраст: {age}",
+    "matchedPersona": "Подбрана персона",
+    "examples": "Примерно съдържание",
+    "noExamples": "Няма примери за показване",
+    "creator": "Творец",
+    "approved": "Одобретеd",
+    "suggestAnother": "Предложен е друг автор",
+    "undecided": "Чака",
+    "chooser": "Творецs",
+    "noScript": "Още не е изпратен сценарий.",
+    "script": "Сценарий {number}",
+    "otherScripts": "Други сценарии"
+  },
+  "script": {
+    "label": "Сценарий",
+    "title": "{name} — Сценарий {number}",
+    "sent": "Версия {version}, изпратена на {date}",
+    "persona": "Персона: {persona}",
+    "lead": "Акцент върху {usps}",
+    "duration": "Около {seconds} сек.",
+    "angle": "Ъгъл",
+    "setting": "Общата обстановка на видеото",
+    "hook": "Кука {letter}",
+    "line": "Ред {number}",
+    "audio": "Аудио кука",
+    "overlay": "Текст на екрана",
+    "visual": "Визуално",
+    "visualShot": "Визия · {shot}",
+    "reference": "Референция",
+    "scriptText": "Сценарий",
+    "broll": "B-roll",
+    "cta": "Призив за действие",
+    "approved": "Сценарият е одобрен",
+    "changes": "Поискани са промени по този сценарий",
+    "undecided": "Чака"
+  },
+  "shot": {
+    "wide": "Общ план",
+    "medium": "Среден план",
+    "close_up": "Едър план",
+    "detail": "Детайл",
+    "pov": "Поглед от първо лице",
+    "over_the_shoulder": "През рамото",
+    "top_down": "Отгоре",
+    "screen_recording": "Запис на екрана",
+    "reaction": "Реакция",
+    "creator_to_camera": "Създател към камерата"
+  },
+  "usps": {
+    "heading": "Ключови послания",
+    "audience": "Аудитория",
+    "none": "Още няма ключови предимства."
+  },
+  "personas": {
+    "heading": "Персони",
+    "none": "Още няма персони.",
+    "coreJob": "Основна задача",
+    "need": "Нужда",
+    "drivers": "Двигатели",
+    "goals": "Цели",
+    "selfTalk": "Вътрешен диалог",
+    "barriers": "Бариери",
+    "angles": "Ъгли"
+  },
+  "matrix": {
+    "heading": "Матрица на посланията",
+    "none": "Още няма нищо в матрицата.",
+    "persona": "Персона",
+    "priority": "Приоритет",
+    "support": "Подкрепа",
+    "low": "Нисък"
+  }
+}

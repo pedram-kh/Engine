@@ -1,0 +1,146 @@
+{
+  "section": {
+    "usps": "USP-d",
+    "personas": "Persoonad",
+    "matrix": "Sõnumimaatriks",
+    "concepts": "Kontseptsioonid",
+    "creators": "Loojas",
+    "scripts": "Skriptid"
+  },
+  "strip": {
+    "label": "Jaotised",
+    "notShared": "Pole veel jagatud",
+    "approved": "Kinnitad",
+    "approvedOf": "{approved} / {count} kinnitatud",
+    "total": "Kokku {count}",
+    "nothing": "Veel mitte midagi"
+  },
+  "crumb": {
+    "root": "Strateegia ja stsenaariumid",
+    "creatorsScripts": "Loojad ja stsenaariumid"
+  },
+  "market": {
+    "label": "Turg",
+    "showing": "Kuvatud: {languages}"
+  },
+  "state": {
+    "loading": "Laadimine",
+    "error": "Seda ei õnnestunud praegu laadida.",
+    "retry": "Proovi uuesti",
+    "notSharedTitle": "Seda pole veel jagatud",
+    "notSharedBody": "Teie agentuur jagab seda, kui see on valmis.",
+    "goneTitle": "Seda enam ei jagata",
+    "goneBody": "Teie agentuur lülitas selle jagamise välja. Minge tagasi avalehele, et näha, mida jagatakse.",
+    "waveGoneTitle": "See pole saadaval",
+    "waveGoneBody": "Võib-olla ei jagata seda teiega enam.",
+    "empty": "Selles jaotises pole veel midagi.",
+    "noMarket": "Turu jaoks pole veel midagi jagatud.",
+    "imageFailed": "Pilt pole saadaval"
+  },
+  "concepts": {
+    "heading": "Kontseptsioonid",
+    "subtitle": "Kontseptsioonid turule {market}: {count}",
+    "none": "Kontseptsioone pole veel esitatud.",
+    "concept": "Kontseptsioon {number}",
+    "forPersona": "Kellele: {persona}",
+    "angle": "Vaatenurk",
+    "primaryMessage": "Põhisõnum",
+    "hook": "Konks",
+    "format": "Formaat / visuaal",
+    "keyPoints": "Põhipunktid",
+    "cta": "CTA",
+    "references": "Viited",
+    "awaiting": "Ootel",
+    "approved": "Kinnitad",
+    "approvedOn": "Kinnitatud · {date}",
+    "changes": "Muudatused taotletud",
+    "changesOn": "Palutud muudatusi · {date}",
+    "overview": "Ülevaade",
+    "approvedSummary": "{approved} / {count} kinnitatud"
+  },
+  "images": {
+    "hint": "Klõpsake pildil, et seda täissuuruses vaadata",
+    "open": "Vaata {name} täissuuruses",
+    "viewer": "Pildivaataja",
+    "close": "Sulge",
+    "previous": "Eelmine pilt",
+    "next": "Järgmine pilt",
+    "linkOpens": "Avaneb uuel vahekaardil"
+  },
+  "creators": {
+    "heading": "Loojad ja stsenaariumid",
+    "none": "Loojaid pole veel esitatud.",
+    "verified": "Kinnitatud",
+    "age": "Vanus {age}",
+    "matchedPersona": "Sobitatud persoona",
+    "examples": "Näidissisu",
+    "noExamples": "Näiteid pole näidata",
+    "creator": "Looja",
+    "approved": "Kinnitad",
+    "suggestAnother": "Soovitati teist loojat",
+    "undecided": "Ootel",
+    "chooser": "Loojas",
+    "noScript": "Stsenaariumi pole veel saadetud.",
+    "script": "Stsenaarium {number}",
+    "otherScripts": "Muud stsenaariumid"
+  },
+  "script": {
+    "label": "Stsenaarium",
+    "title": "{name} — Stsenaarium {number}",
+    "sent": "Versioon {version}, saadetud {date}",
+    "persona": "Persoona: {persona}",
+    "lead": "Rõhk: {usps}",
+    "duration": "Umbes {seconds} s",
+    "angle": "Vaatenurk",
+    "setting": "Video üldine keskkond",
+    "hook": "Konks {letter}",
+    "line": "Rida {number}",
+    "audio": "Heli konks",
+    "overlay": "Tekst ekraanil",
+    "visual": "Visuaal",
+    "visualShot": "Pilt · {shot}",
+    "reference": "Viide",
+    "scriptText": "Stsenaarium",
+    "broll": "B-roll",
+    "cta": "Üleskutse tegutsema",
+    "approved": "Stsenaarium kinnitatud",
+    "changes": "Selle stsenaariumi kohta paluti muudatusi",
+    "undecided": "Ootel"
+  },
+  "shot": {
+    "wide": "Üldplaan",
+    "medium": "Keskplaan",
+    "close_up": "Lähivõte",
+    "detail": "Detail",
+    "pov": "Esimese isiku vaade",
+    "over_the_shoulder": "Üle õla",
+    "top_down": "Ülalt",
+    "screen_recording": "Ekraani salvestus",
+    "reaction": "Reaktsioon",
+    "creator_to_camera": "Looja kaamerasse"
+  },
+  "usps": {
+    "heading": "Müügiargumendid",
+    "audience": "Sihtrühm",
+    "none": "Müügiargumente pole veel."
+  },
+  "personas": {
+    "heading": "Persoonad",
+    "none": "Persoone pole veel.",
+    "coreJob": "Põhiülesanne",
+    "need": "Vajadus",
+    "drivers": "Ajendid",
+    "goals": "Eesmärgid",
+    "selfTalk": "Sisekõne",
+    "barriers": "Takistused",
+    "angles": "Nurgad"
+  },
+  "matrix": {
+    "heading": "Sõnumimaatriks",
+    "none": "Maatriksis pole veel midagi.",
+    "persona": "Persona",
+    "priority": "Prioriteet",
+    "support": "Toetav",
+    "low": "Madal"
+  }
+}

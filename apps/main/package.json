@@ -33,6 +33,7 @@
     "@capacitor/ios": "8.5.2",
     "@capacitor/share": "8.0.3",
     "@catalyst/api-client": "workspace:*",
+    "@catalyst/client-view": "workspace:*",
     "@catalyst/design-tokens": "workspace:*",
     "@catalyst/ui": "workspace:*",
     "@mdi/font": "^7.4.47",

@@ -1,0 +1,146 @@
+{
+  "section": {
+    "usps": "USP",
+    "personas": "Personas",
+    "matrix": "Matrice dei messaggi",
+    "concepts": "Concept",
+    "creators": "Creator",
+    "scripts": "Script"
+  },
+  "strip": {
+    "label": "Sezioni",
+    "notShared": "Non ancora condiviso",
+    "approved": "Approvata",
+    "approvedOf": "{approved} di {count} approvati",
+    "total": "{count} in totale",
+    "nothing": "Ancora niente"
+  },
+  "crumb": {
+    "root": "Strategia e script",
+    "creatorsScripts": "Creator e script"
+  },
+  "market": {
+    "label": "Mercato",
+    "showing": "Visualizzazione: {languages}"
+  },
+  "state": {
+    "loading": "Caricamento",
+    "error": "Non è stato possibile caricare questo contenuto ora.",
+    "retry": "Riprova",
+    "notSharedTitle": "Non è ancora stato condiviso",
+    "notSharedBody": "La tua agenzia lo condividerà quando sarà pronto.",
+    "goneTitle": "Non è più condiviso",
+    "goneBody": "La tua agenzia ha disattivato la condivisione. Torna alla Home per vedere cosa è condiviso.",
+    "waveGoneTitle": "Non disponibile",
+    "waveGoneBody": "Potrebbe non essere più condiviso con te.",
+    "empty": "Non c'è ancora nulla in questa sezione.",
+    "noMarket": "Non è ancora stato condiviso nulla per un mercato.",
+    "imageFailed": "Immagine non disponibile"
+  },
+  "concepts": {
+    "heading": "Concept",
+    "subtitle": "Concept per {market}: {count}",
+    "none": "Non sono ancora stati proposti concept.",
+    "concept": "Concept {number}",
+    "forPersona": "Per: {persona}",
+    "angle": "Angolo",
+    "primaryMessage": "Messaggio principale",
+    "hook": "Hook",
+    "format": "Formato / visual",
+    "keyPoints": "Punti chiave",
+    "cta": "CTA",
+    "references": "Riferimenti",
+    "awaiting": "In attesa",
+    "approved": "Approvata",
+    "approvedOn": "Approvato · {date}",
+    "changes": "Modifiche richieste",
+    "changesOn": "Modifiche richieste · {date}",
+    "overview": "Panoramica",
+    "approvedSummary": "{approved} di {count} approvati"
+  },
+  "images": {
+    "hint": "Fai clic su un'immagine per vederla a grandezza naturale",
+    "open": "Vedi {name} a grandezza naturale",
+    "viewer": "Visualizzatore di immagini",
+    "close": "Chiudi",
+    "previous": "Immagine precedente",
+    "next": "Immagine successiva",
+    "linkOpens": "Si apre in una nuova scheda"
+  },
+  "creators": {
+    "heading": "Creator e script",
+    "none": "Non sono ancora stati proposti creator.",
+    "verified": "Verificato",
+    "age": "Età {age}",
+    "matchedPersona": "Persona abbinata",
+    "examples": "Contenuto di esempio",
+    "noExamples": "Nessun esempio da mostrare",
+    "creator": "Creator",
+    "approved": "Approvata",
+    "suggestAnother": "È stato suggerito un altro creator",
+    "undecided": "In attesa",
+    "chooser": "Creator",
+    "noScript": "Non è ancora stato inviato nessuno script.",
+    "script": "Script {number}",
+    "otherScripts": "Altri script"
+  },
+  "script": {
+    "label": "Script",
+    "title": "{name} — Script {number}",
+    "sent": "Versione {version}, inviata il {date}",
+    "persona": "Persona: {persona}",
+    "lead": "Puntare su {usps}",
+    "duration": "Circa {seconds} s",
+    "angle": "Angolo",
+    "setting": "L’ambientazione generale del video",
+    "hook": "Hook {letter}",
+    "line": "Riga {number}",
+    "audio": "Hook audio",
+    "overlay": "Testo a schermo",
+    "visual": "Visivo",
+    "visualShot": "Visivo · {shot}",
+    "reference": "Riferimento",
+    "scriptText": "Script",
+    "broll": "B-roll",
+    "cta": "Invito all'azione",
+    "approved": "Script approvato",
+    "changes": "Sono state richieste modifiche a questo script",
+    "undecided": "In attesa"
+  },
+  "shot": {
+    "wide": "Campo lungo",
+    "medium": "Piano medio",
+    "close_up": "Primo piano",
+    "detail": "Dettaglio",
+    "pov": "Soggettiva",
+    "over_the_shoulder": "Sopra la spalla",
+    "top_down": "Dall'alto",
+    "screen_recording": "Registrazione dello schermo",
+    "reaction": "Reazione",
+    "creator_to_camera": "Creator in camera"
+  },
+  "usps": {
+    "heading": "Punti di forza",
+    "audience": "Pubblico",
+    "none": "Non ci sono ancora punti di forza."
+  },
+  "personas": {
+    "heading": "Personas",
+    "none": "Non ci sono ancora persona.",
+    "coreJob": "Compito principale",
+    "need": "Bisogno",
+    "drivers": "Motivazioni",
+    "goals": "Obiettivi",
+    "selfTalk": "Dialogo interiore",
+    "barriers": "Ostacoli",
+    "angles": "Angolazioni"
+  },
+  "matrix": {
+    "heading": "Matrice dei messaggi",
+    "none": "Non c'è ancora nulla nella matrice.",
+    "persona": "Persona",
+    "priority": "Priorità",
+    "support": "Supporto",
+    "low": "Bassa"
+  }
+}

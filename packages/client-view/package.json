@@ -1,0 +1,46 @@
+{
+  "name": "@catalyst/client-view",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Catalyst Engine — the read-only views a brand's people see (PL-4.2). Used by the client portal and by the agency's Preview as client. Plain text only; imports no agency component, store or presenter.",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "import": "./src/index.ts"
+    }
+  },
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "files": [
+    "src"
+  ],
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "eslint . --ext .ts,.vue",
+    "typecheck": "vue-tsc --noEmit"
+  },
+  "peerDependencies": {
+    "vue": "^3.5.0",
+    "vue-i18n": "^10.0.5"
+  },
+  "devDependencies": {
+    "@catalyst/api-client": "workspace:*",
+    "@types/node": "^22.10.5",
+    "@vitejs/plugin-vue": "^5.2.1",
+    "@vue/eslint-config-prettier": "^10.1.0",
+    "@vue/eslint-config-typescript": "^14.2.0",
+    "@vue/test-utils": "^2.4.6",
+    "@vue/tsconfig": "^0.7.0",
+    "eslint": "^9.18.0",
+    "eslint-plugin-vue": "^9.32.0",
+    "jsdom": "^25.0.1",
+    "typescript": "~5.6.3",
+    "vite": "^6.0.7",
+    "vitest": "^2.1.8",
+    "vue": "^3.5.13",
+    "vue-i18n": "^10.0.5",
+    "vue-tsc": "^2.2.0"
+  }
+}

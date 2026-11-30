@@ -1,0 +1,146 @@
+{
+  "section": {
+    "usps": "USPanna",
+    "personas": "Pearsana",
+    "matrix": "Maitrís teachtaireachtaí",
+    "concepts": "Coincheapa",
+    "creators": "Cruthaitheoirs",
+    "scripts": "Scripteanna"
+  },
+  "strip": {
+    "label": "Rannóga",
+    "notShared": "Gan roinnt go fóill",
+    "approved": "Faomhaighd",
+    "approvedOf": "{approved} as {count} formheasta",
+    "total": "{count} san iomlán",
+    "nothing": "Rud ar bith go fóill"
+  },
+  "crumb": {
+    "root": "Straitéis agus scripteanna",
+    "creatorsScripts": "Cruthaitheoirí agus scripteanna"
+  },
+  "market": {
+    "label": "Margadh",
+    "showing": "Ag taispeáint: {languages}"
+  },
+  "state": {
+    "loading": "Á luchtú",
+    "error": "Níorbh fhéidir é seo a luchtú anois.",
+    "retry": "Bain triail eile as",
+    "notSharedTitle": "Níor roinneadh é seo go fóill",
+    "notSharedBody": "Roinnfidh d'ghníomhaireacht é nuair a bheidh sé réidh.",
+    "goneTitle": "Níl sé seo roinnte a thuilleadh",
+    "goneBody": "Mhúch do ghníomhaireacht an roinnt air seo. Téigh ar ais go dtí an Baile le feiceáil cad atá roinnte.",
+    "waveGoneTitle": "Níl sé seo ar fáil",
+    "waveGoneBody": "B'fhéidir nach bhfuil sé roinnte leat a thuilleadh.",
+    "empty": "Níl aon rud sa rannóg seo go fóill.",
+    "noMarket": "Níor roinneadh aon rud do mhargadh go fóill.",
+    "imageFailed": "Níl an pictiúr ar fáil"
+  },
+  "concepts": {
+    "heading": "Coincheapa",
+    "subtitle": "Coincheapa do {market}: {count}",
+    "none": "Níor cuireadh coincheapa ar aghaidh go fóill.",
+    "concept": "Coincheap {number}",
+    "forPersona": "Do: {persona}",
+    "angle": "Dearcadh",
+    "primaryMessage": "Príomhtheachtaireacht",
+    "hook": "Hook",
+    "format": "Formáid / amhairc",
+    "keyPoints": "Príomhphointí",
+    "cta": "CTA",
+    "references": "Tagairtí",
+    "awaiting": "Ag fanacht",
+    "approved": "Faomhaighd",
+    "approvedOn": "Ceadaithe · {date}",
+    "changes": "Athruithe iarrtha",
+    "changesOn": "Athruithe iarrtha · {date}",
+    "overview": "Forbhreathnú",
+    "approvedSummary": "{approved} as {count} formheasta"
+  },
+  "images": {
+    "hint": "Cliceáil ar íomhá chun í a fheiceáil ar mhéid iomlán",
+    "open": "Féach ar {name} ar mhéid iomlán",
+    "viewer": "Amharcóir pictiúr",
+    "close": "Dún",
+    "previous": "An pictiúr roimhe seo",
+    "next": "An chéad phictiúr eile",
+    "linkOpens": "Osclaíonn sé i gcluaisín nua"
+  },
+  "creators": {
+    "heading": "Cruthaitheoirí agus scripteanna",
+    "none": "Níor cuireadh cruthaitheoirí ar aghaidh go fóill.",
+    "verified": "Fíoraithe",
+    "age": "Aois {age}",
+    "matchedPersona": "Pearsa meaitseáilte",
+    "examples": "Ábhar samplach",
+    "noExamples": "Gan samplaí le taispeáint",
+    "creator": "Cruthaitheoir",
+    "approved": "Faomhaighd",
+    "suggestAnother": "Moladh cruthaitheoir eile",
+    "undecided": "Ag fanacht",
+    "chooser": "Cruthaitheoirs",
+    "noScript": "Níor seoladh script go fóill.",
+    "script": "Script {number}",
+    "otherScripts": "Scripteanna eile"
+  },
+  "script": {
+    "label": "Script",
+    "title": "{name} — Script {number}",
+    "sent": "Leagan {version}, seolta ar {date}",
+    "persona": "Pearsa: {persona}",
+    "lead": "Cuir béim ar {usps}",
+    "duration": "Thart ar {seconds} s",
+    "angle": "Dearcadh",
+    "setting": "Suíomh ginearálta an fhíseáin",
+    "hook": "Amhrán greamaitheach {letter}",
+    "line": "Líne {number}",
+    "audio": "Amhrán greamaitheach fuaime",
+    "overlay": "Téacs ar an scáileán",
+    "visual": "Amhairc",
+    "visualShot": "Amharc · {shot}",
+    "reference": "Tagairt",
+    "scriptText": "Script",
+    "broll": "B-roll",
+    "cta": "Glao ar ghníomh",
+    "approved": "Script ceadaithe",
+    "changes": "Iarradh athruithe ar an script seo",
+    "undecided": "Ag fanacht"
+  },
+  "shot": {
+    "wide": "Lámhaigh leathan",
+    "medium": "Lámhaigh meánach",
+    "close_up": "Gar-ghrianghraf",
+    "detail": "Mionsonra",
+    "pov": "Radharc céad phearsa",
+    "over_the_shoulder": "Thar an ghualainn",
+    "top_down": "Ón taobh thuas",
+    "screen_recording": "Taifeadadh scáileáin",
+    "reaction": "Frithghníomh",
+    "creator_to_camera": "Cruthaitheoir chuig an gceamara"
+  },
+  "usps": {
+    "heading": "Pointí díola",
+    "audience": "Lucht féachana",
+    "none": "Níl aon phointí díola ann go fóill."
+  },
+  "personas": {
+    "heading": "Pearsana",
+    "none": "Níl aon phearsana ann go fóill.",
+    "coreJob": "Croíthasc",
+    "need": "Riachtanas",
+    "drivers": "Tiománaithe",
+    "goals": "Spriocanna",
+    "selfTalk": "Féin-chaint",
+    "barriers": "Constaicí",
+    "angles": "Uillinneacha"
+  },
+  "matrix": {
+    "heading": "Maitrís teachtaireachtaí",
+    "none": "Níl aon rud sa mhaitrís go fóill.",
+    "persona": "Pearsa",
+    "priority": "Tosaíocht",
+    "support": "Tacaíocht",
+    "low": "Íseal"
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "section": {
+    "usps": "USP",
+    "personas": "Personas",
+    "matrix": "Matriċi tal-messaġġi",
+    "concepts": "Kunċetti",
+    "creators": "Kreaturs",
+    "scripts": "Skripts"
+  },
+  "strip": {
+    "label": "Taqsimiet",
+    "notShared": "Għadu ma tqassamx",
+    "approved": "Approvad",
+    "approvedOf": "{approved} minn {count} approvati",
+    "total": "{count} b'kollox",
+    "nothing": "Għad xejn"
+  },
+  "crumb": {
+    "root": "Strateġija u skripts",
+    "creatorsScripts": "Kreaturi u skripts"
+  },
+  "market": {
+    "label": "Suq",
+    "showing": "Qed jintwera: {languages}"
+  },
+  "state": {
+    "loading": "Qed jitgħabba",
+    "error": "Ma stajniex nuru dan issa.",
+    "retry": "Erġa' pprova",
+    "notSharedTitle": "Dan għadu ma tqassamx",
+    "notSharedBody": "L-aġenzija tiegħek se taqsmu meta jkun lest.",
+    "goneTitle": "Dan m'għadux maqsum",
+    "goneBody": "L-aġenzija tiegħek intefa l-qsim. Mur lura għall-Home biex tara x'inhu maqsum.",
+    "waveGoneTitle": "Mhux disponibbli",
+    "waveGoneBody": "Jista' jkun li m'għadux maqsum miegħek.",
+    "empty": "Għad m'hemm xejn f'din it-taqsima.",
+    "noMarket": "Għad ma tqassam xejn għal suq.",
+    "imageFailed": "Ir-ritratt mhux disponibbli"
+  },
+  "concepts": {
+    "heading": "Kunċetti",
+    "subtitle": "Kunċetti għal {market}: {count}",
+    "none": "Għadhom ma tressqux kunċetti.",
+    "concept": "Kunċett {number}",
+    "forPersona": "Għal: {persona}",
+    "angle": "Angolu",
+    "primaryMessage": "Messaġġ prinċipali",
+    "hook": "Hook",
+    "format": "Format / viżiv",
+    "keyPoints": "Punti ewlenin",
+    "cta": "CTA",
+    "references": "Referenzi",
+    "awaiting": "Qed jistenna",
+    "approved": "Approvad",
+    "approvedOn": "Approvat · {date}",
+    "changes": "Intalbu tibdiliet",
+    "changesOn": "Mitluba bidliet · {date}",
+    "overview": "Ħarsa ġenerali",
+    "approvedSummary": "{approved} minn {count} approvati"
+  },
+  "images": {
+    "hint": "Ikklikkja fuq stampa biex tarha fid-daqs sħiħ",
+    "open": "Ara {name} fid-daqs sħiħ",
+    "viewer": "Wiri tal-istampi",
+    "close": "Agħlaq",
+    "previous": "Ir-ritratt ta' qabel",
+    "next": "Ir-ritratt li jmiss",
+    "linkOpens": "Jiftaħ f'tab ġdid"
+  },
+  "creators": {
+    "heading": "Kreaturi u skripts",
+    "none": "Għadhom ma tressqux kreaturi.",
+    "verified": "Verifikat",
+    "age": "Età {age}",
+    "matchedPersona": "Persona maqbula",
+    "examples": "Kontenut ta' eżempju",
+    "noExamples": "L-ebda eżempju x'jintwera",
+    "creator": "Kreatur",
+    "approved": "Approvad",
+    "suggestAnother": "Ġie suġġerit kreatur ieħor",
+    "undecided": "Qed jistenna",
+    "chooser": "Kreaturs",
+    "noScript": "Għadu ma intbagħat l-ebda skript.",
+    "script": "Skript {number}",
+    "otherScripts": "Skripts oħra"
+  },
+  "script": {
+    "label": "Skript",
+    "title": "{name} — Skript {number}",
+    "sent": "Verżjoni {version}, mibgħuta {date}",
+    "persona": "Persona: {persona}",
+    "lead": "Immira fuq {usps}",
+    "duration": "Madwar {seconds} s",
+    "angle": "Angolu",
+    "setting": "L-ambjent ġenerali tal-video",
+    "hook": "Hook {letter}",
+    "line": "Linja {number}",
+    "audio": "Hook tal-awdjo",
+    "overlay": "Test fuq l-iskrin",
+    "visual": "Viżiv",
+    "visualShot": "Viżiv · {shot}",
+    "reference": "Referenza",
+    "scriptText": "Skript",
+    "broll": "B-roll",
+    "cta": "Sejħa għall-azzjoni",
+    "approved": "Skript approvat",
+    "changes": "Intalbu bidliet f'dan l-iskript",
+    "undecided": "Qed jistenna"
+  },
+  "shot": {
+    "wide": "Shot wiesa'",
+    "medium": "Shot medju",
+    "close_up": "Close-up",
+    "detail": "Dettall",
+    "pov": "Veduta POV",
+    "over_the_shoulder": "Fuq l-ispalla",
+    "top_down": "Minn fuq",
+    "screen_recording": "Reġistrazzjoni tal-iskrin",
+    "reaction": "Reazzjoni",
+    "creator_to_camera": "Kreatur lejn il-kamera"
+  },
+  "usps": {
+    "heading": "Punti ta' bejgħ",
+    "audience": "Udjenza",
+    "none": "Għad m'hemm l-ebda argumenti tal-bejgħ."
+  },
+  "personas": {
+    "heading": "Personas",
+    "none": "Għad m'hemm l-ebda personas.",
+    "coreJob": "Kompitu ewlieni",
+    "need": "Ħtieġa",
+    "drivers": "Mutur",
+    "goals": "Għanijiet",
+    "selfTalk": "Djalogu intern",
+    "barriers": "Ostakli",
+    "angles": "Angoli"
+  },
+  "matrix": {
+    "heading": "Matriċi tal-messaġġi",
+    "none": "Għad m'hemm xejn fil-matriċi.",
+    "persona": "Persuna",
+    "priority": "Prijorità",
+    "support": "Appoġġ",
+    "low": "Baxx"
+  }
+}

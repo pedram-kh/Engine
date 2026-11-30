@@ -1,0 +1,146 @@
+{
+  "section": {
+    "usps": "USP",
+    "personas": "Persony",
+    "matrix": "Macierz komunikatów",
+    "concepts": "Koncepcje",
+    "creators": "Twórcy",
+    "scripts": "Skrypty"
+  },
+  "strip": {
+    "label": "Sekcje",
+    "notShared": "Jeszcze nie udostępniono",
+    "approved": "Zatwierdzona",
+    "approvedOf": "{approved} z {count} zatwierdzonych",
+    "total": "Razem: {count}",
+    "nothing": "Jeszcze nic"
+  },
+  "crumb": {
+    "root": "Strategia i scenariusze",
+    "creatorsScripts": "Twórcy i scenariusze"
+  },
+  "market": {
+    "label": "Rynek",
+    "showing": "Wyświetlane: {languages}"
+  },
+  "state": {
+    "loading": "Ładowanie",
+    "error": "Nie udało się teraz tego załadować.",
+    "retry": "Spróbuj ponownie",
+    "notSharedTitle": "To nie zostało jeszcze udostępnione",
+    "notSharedBody": "Twoja agencja udostępni to, gdy będzie gotowe.",
+    "goneTitle": "To nie jest już udostępniane",
+    "goneBody": "Twoja agencja wyłączyła udostępnianie. Wróć do strony głównej, aby zobaczyć, co jest udostępnione.",
+    "waveGoneTitle": "Niedostępne",
+    "waveGoneBody": "Możliwe, że nie jest już Ci udostępniane.",
+    "empty": "W tej sekcji nie ma jeszcze nic.",
+    "noMarket": "Dla rynku nie udostępniono jeszcze niczego.",
+    "imageFailed": "Obraz niedostępny"
+  },
+  "concepts": {
+    "heading": "Koncepcje",
+    "subtitle": "Koncepcje dla {market}: {count}",
+    "none": "Nie przedstawiono jeszcze koncepcji.",
+    "concept": "Koncepcja {number}",
+    "forPersona": "Dla: {persona}",
+    "angle": "Kąt",
+    "primaryMessage": "Główny przekaz",
+    "hook": "Hook",
+    "format": "Format / wizual",
+    "keyPoints": "Kluczowe punkty",
+    "cta": "CTA",
+    "references": "Materiały referencyjne",
+    "awaiting": "Oczekuje",
+    "approved": "Zatwierdzona",
+    "approvedOn": "Zatwierdzono · {date}",
+    "changes": "Zażądano zmian",
+    "changesOn": "Poproszono o zmiany · {date}",
+    "overview": "Przegląd",
+    "approvedSummary": "{approved} z {count} zatwierdzonych"
+  },
+  "images": {
+    "hint": "Kliknij obraz, aby zobaczyć go w pełnym rozmiarze",
+    "open": "Zobacz {name} w pełnym rozmiarze",
+    "viewer": "Przeglądarka obrazów",
+    "close": "Zamknij",
+    "previous": "Poprzedni obraz",
+    "next": "Następny obraz",
+    "linkOpens": "Otwiera się w nowej karcie"
+  },
+  "creators": {
+    "heading": "Twórcy i scenariusze",
+    "none": "Nie przedstawiono jeszcze twórców.",
+    "verified": "Zweryfikowany",
+    "age": "Wiek {age}",
+    "matchedPersona": "Dopasowana persona",
+    "examples": "Przykładowa treść",
+    "noExamples": "Brak przykładów do pokazania",
+    "creator": "Twórca",
+    "approved": "Zatwierdzona",
+    "suggestAnother": "Zaproponowano innego twórcę",
+    "undecided": "Oczekuje",
+    "chooser": "Twórcy",
+    "noScript": "Nie wysłano jeszcze scenariusza.",
+    "script": "Scenariusz {number}",
+    "otherScripts": "Inne scenariusze"
+  },
+  "script": {
+    "label": "Scenariusz",
+    "title": "{name} — Scenariusz {number}",
+    "sent": "Wersja {version}, wysłana {date}",
+    "persona": "Persona: {persona}",
+    "lead": "Akcent na {usps}",
+    "duration": "Około {seconds} s",
+    "angle": "Kąt",
+    "setting": "Ogólne otoczenie wideo",
+    "hook": "Hook {letter}",
+    "line": "Wiersz {number}",
+    "audio": "Hook audio",
+    "overlay": "Tekst na ekranie",
+    "visual": "Obraz",
+    "visualShot": "Obraz · {shot}",
+    "reference": "Odniesienie",
+    "scriptText": "Scenariusz",
+    "broll": "B-roll",
+    "cta": "Wezwanie do działania",
+    "approved": "Scenariusz zatwierdzony",
+    "changes": "Poproszono o zmiany w tym scenariuszu",
+    "undecided": "Oczekuje"
+  },
+  "shot": {
+    "wide": "Ujęcie ogólne",
+    "medium": "Ujęcie średnie",
+    "close_up": "Zbliżenie",
+    "detail": "Detal",
+    "pov": "Widok z perspektywy twórcy",
+    "over_the_shoulder": "Zza ramienia",
+    "top_down": "Z góry",
+    "screen_recording": "Nagranie ekranu",
+    "reaction": "Reakcja",
+    "creator_to_camera": "Twórca do kamery"
+  },
+  "usps": {
+    "heading": "Argumenty sprzedażowe",
+    "audience": "Odbiorcy",
+    "none": "Nie ma jeszcze argumentów sprzedażowych."
+  },
+  "personas": {
+    "heading": "Persony",
+    "none": "Nie ma jeszcze person.",
+    "coreJob": "Główne zadanie",
+    "need": "Potrzeba",
+    "drivers": "Motywatory",
+    "goals": "Cele",
+    "selfTalk": "Wewnętrzny dialog",
+    "barriers": "Bariery",
+    "angles": "Ujęcia"
+  },
+  "matrix": {
+    "heading": "Macierz komunikatów",
+    "none": "W macierzy nie ma jeszcze nic.",
+    "persona": "Persona",
+    "priority": "Priorytet",
+    "support": "Wsparcie",
+    "low": "Niski"
+  }
+}

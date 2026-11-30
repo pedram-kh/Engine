@@ -1,0 +1,146 @@
+{
+  "section": {
+    "usps": "USP",
+    "personas": "Personos",
+    "matrix": "Žinučių matrica",
+    "concepts": "Koncepcijos",
+    "creators": "Kūrėjass",
+    "scripts": "Scenarijai"
+  },
+  "strip": {
+    "label": "Skyriai",
+    "notShared": "Dar nesidalyta",
+    "approved": "Patvirtintid",
+    "approvedOf": "{approved} iš {count} patvirtinta",
+    "total": "Iš viso: {count}",
+    "nothing": "Dar nieko"
+  },
+  "crumb": {
+    "root": "Strategija ir scenarijai",
+    "creatorsScripts": "Kūrėjai ir scenarijai"
+  },
+  "market": {
+    "label": "Rinka",
+    "showing": "Rodoma: {languages}"
+  },
+  "state": {
+    "loading": "Įkeliama",
+    "error": "Šiuo metu to įkelti nepavyko.",
+    "retry": "Bandykite dar kartą",
+    "notSharedTitle": "Tai dar nebuvo pasidalyta",
+    "notSharedBody": "Jūsų agentūra pasidalys, kai bus paruošta.",
+    "goneTitle": "Tai nebėra bendrinama",
+    "goneBody": "Jūsų agentūra išjungė dalijimąsi. Grįžkite į pradžią ir pamatysite, kas bendrinama.",
+    "waveGoneTitle": "Nepasiekiama",
+    "waveGoneBody": "Gali būti, kad tai su jumis nebebendrinama.",
+    "empty": "Šiame skyriuje dar nieko nėra.",
+    "noMarket": "Rinkai dar niekuo nepasidalyta.",
+    "imageFailed": "Paveikslėlis nepasiekiamas"
+  },
+  "concepts": {
+    "heading": "Koncepcijos",
+    "subtitle": "Koncepcijos rinkai {market}: {count}",
+    "none": "Koncepcijų dar nepateikta.",
+    "concept": "Koncepcija {number}",
+    "forPersona": "Kam: {persona}",
+    "angle": "Kampas",
+    "primaryMessage": "Pagrindinė žinutė",
+    "hook": "Kabliukas",
+    "format": "Formatas / vizualas",
+    "keyPoints": "Pagrindiniai punktai",
+    "cta": "CTA",
+    "references": "Šaltiniai",
+    "awaiting": "Laukiama",
+    "approved": "Patvirtintid",
+    "approvedOn": "Patvirtinta · {date}",
+    "changes": "Paprašyta pakeitimų",
+    "changesOn": "Prašoma pakeitimų · {date}",
+    "overview": "Apžvalga",
+    "approvedSummary": "{approved} iš {count} patvirtinta"
+  },
+  "images": {
+    "hint": "Spustelėkite paveikslėlį, kad pamatytumėte jį pilno dydžio",
+    "open": "Žiūrėti {name} pilno dydžio",
+    "viewer": "Paveikslėlių peržiūra",
+    "close": "Uždaryti",
+    "previous": "Ankstesnis paveikslėlis",
+    "next": "Kitas paveikslėlis",
+    "linkOpens": "Atidaroma naujame skirtuke"
+  },
+  "creators": {
+    "heading": "Kūrėjai ir scenarijai",
+    "none": "Kūrėjų dar nepateikta.",
+    "verified": "Patvirtintas",
+    "age": "Amžius {age}",
+    "matchedPersona": "Priskirta persona",
+    "examples": "Pavyzdinis turinys",
+    "noExamples": "Nėra pavyzdžių",
+    "creator": "Kūrėjas",
+    "approved": "Patvirtintid",
+    "suggestAnother": "Pasiūlytas kitas kūrėjas",
+    "undecided": "Laukiama",
+    "chooser": "Kūrėjass",
+    "noScript": "Scenarijus dar neišsiųstas.",
+    "script": "Scenarijus {number}",
+    "otherScripts": "Kiti scenarijai"
+  },
+  "script": {
+    "label": "Scenarijus",
+    "title": "{name} — Scenarijus {number}",
+    "sent": "Versija {version}, išsiųsta {date}",
+    "persona": "Persona: {persona}",
+    "lead": "Akcentas: {usps}",
+    "duration": "Apie {seconds} s",
+    "angle": "Kampas",
+    "setting": "Bendra vaizdo įrašo aplinka",
+    "hook": "Kabliukas {letter}",
+    "line": "Eilutė {number}",
+    "audio": "Garso kabliukas",
+    "overlay": "Tekstas ekrane",
+    "visual": "Vaizdas",
+    "visualShot": "Vaizdas · {shot}",
+    "reference": "Nuoroda",
+    "scriptText": "Scenarijus",
+    "broll": "B-roll",
+    "cta": "Raginimas veikti",
+    "approved": "Scenarijus patvirtintas",
+    "changes": "Šiam scenarijui prašoma pakeitimų",
+    "undecided": "Laukiama"
+  },
+  "shot": {
+    "wide": "Bendras planas",
+    "medium": "Vidutinis planas",
+    "close_up": "Stambus planas",
+    "detail": "Detalė",
+    "pov": "Pirmojo asmens vaizdas",
+    "over_the_shoulder": "Per petį",
+    "top_down": "Iš viršaus",
+    "screen_recording": "Ekrano įrašas",
+    "reaction": "Reakcija",
+    "creator_to_camera": "Kūrėjas į kamerą"
+  },
+  "usps": {
+    "heading": "Pardavimo argumentai",
+    "audience": "Auditorija",
+    "none": "Pardavimo argumentų dar nėra."
+  },
+  "personas": {
+    "heading": "Personos",
+    "none": "Personų dar nėra.",
+    "coreJob": "Pagrindinė užduotis",
+    "need": "Poreikis",
+    "drivers": "Varikliai",
+    "goals": "Tikslai",
+    "selfTalk": "Vidinis dialogas",
+    "barriers": "Kliūtys",
+    "angles": "Kampai"
+  },
+  "matrix": {
+    "heading": "Žinučių matrica",
+    "none": "Matricoje dar nieko nėra.",
+    "persona": "Persona",
+    "priority": "Prioritetas",
+    "support": "Parama",
+    "low": "Žemas"
+  }
+}

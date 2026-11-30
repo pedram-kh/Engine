@@ -1,0 +1,171 @@
+/**
+ * The exact payloads of the client routes (PL-4.2), as the API sends them: no key outside these lists is ever read. The same shapes come
+ * from the portal's routes and from the agency's preview routes, because one builder answers both.
+ */
+export const SECTIONS = ['usps', 'personas', 'matrix', 'concepts', 'creators', 'scripts'] as const
+export type SectionKey = (typeof SECTIONS)[number]
+
+export type ColorKey = 'violet' | 'green' | 'blue' | 'amber' | 'teal' | 'pink' | string
+
+export interface CvMarket {
+  id: string
+  code: string
+  name: string
+}
+
+export interface CvHeaderSection {
+  section: SectionKey
+  shared: boolean
+  count: number | null
+  approved: number | null
+}
+
+export interface CvHeader {
+  id: string
+  name: string
+  usps: { shared: boolean; count: number | null; approved: number | null }
+  markets: Array<CvMarket & { sections: CvHeaderSection[] }>
+}
+
+export interface CvUsps {
+  audience_title: string | null
+  usps: Array<{
+    id: string
+    color_key: ColorKey
+    position: number
+    title: string
+    explainer: string | null
+  }>
+}
+
+export interface CvPersona {
+  id: string
+  slot: number
+  color_key: ColorKey
+  code: string
+  title: string
+  name: string
+  pronoun: string
+  summary: string | null
+  core_job: string | null
+  need: string | null
+  drivers: string[]
+  goals: string[]
+  self_talk: string[]
+  barriers: string[]
+  angles: Array<{ usp_title: string; color_key: ColorKey; explanation: string | null }>
+}
+
+export interface CvMatrix {
+  usps: Array<{ id: string; title: string; color_key: ColorKey; position: number }>
+  personas: Array<{
+    id: string
+    slot: number
+    color_key: ColorKey
+    code: string
+    title: string
+    name: string
+    summary: string | null
+  }>
+  cells: Array<{
+    persona: string
+    usp: string
+    level: 'priority' | 'support' | 'low'
+    message_line: string | null
+  }>
+}
+
+export interface CvImageRef {
+  id: string
+  filename: string
+  has_thumbnail: boolean
+}
+
+export type ConceptStatus = 'awaiting' | 'approved' | 'changes_requested'
+
+export interface CvConcept {
+  id: string
+  number: number
+  title: string
+  status: ConceptStatus
+  decided_at: string | null
+  persona: { code: string; title: string; color_key: ColorKey }
+  funnel_stage: string | null
+  funnel_note: string | null
+  angle: string | null
+  primary_message: string | null
+  hook: string | null
+  format_visual: string | null
+  key_points: string[]
+  cta: string | null
+  usps: Array<{ title: string; color_key: ColorKey }>
+  images: CvImageRef[]
+  links: Array<{ url: string; title: string | null; domain: string }>
+}
+
+export interface CvConcepts {
+  data: CvConcept[]
+  meta: { total: number; approved: number }
+}
+
+export interface CvDecision {
+  status: string
+  decided_at: string
+}
+
+export interface CvCreator {
+  id: string
+  slot_code: string
+  name: string
+  verified: boolean
+  country_code: string | null
+  region: string | null
+  age: number | null
+  primary_language: string | null
+  categories: string[]
+  persona: { code: string; title: string } | null
+  example_links: Array<{ url: string; domain: string }>
+  has_photo: boolean
+  decision: CvDecision | null
+  scripts: Array<{
+    id: string
+    number: number
+    version: number
+    sent_at: string
+    decision: CvDecision | null
+  }>
+}
+
+export interface CvScript {
+  id: string
+  number: number
+  version: number
+  sent_at: string
+  creator_name: string
+  languages: string[]
+  brief: {
+    persona: { code: string; title: string; color_key: ColorKey } | null
+    usps: Array<{ title: string; color_key: ColorKey; level: string }>
+    angle: string | null
+    duration_seconds: number | null
+    setting: string | null
+  }
+  hooks: Array<{
+    letter: string
+    shot_type: string | null
+    visual_description: string | null
+    audio: Record<string, string>
+    overlay: Record<string, string>
+    images: CvImageRef[]
+  }>
+  lines: Array<{
+    number: number
+    cta: boolean
+    shot_type: string | null
+    visual_description: string | null
+    texts: Record<string, string>
+    broll: Array<{ code: string; shot_type: string | null; description: string }>
+    images: CvImageRef[]
+  }>
+  decision: CvDecision | null
+}

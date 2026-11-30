@@ -1,0 +1,146 @@
+{
+  "section": {
+    "usps": "USP:t",
+    "personas": "Personat",
+    "matrix": "Viestimatriisi",
+    "concepts": "Konseptit",
+    "creators": "Luojas",
+    "scripts": "Käsikirjoitukset"
+  },
+  "strip": {
+    "label": "Osiot",
+    "notShared": "Ei jaettu vielä",
+    "approved": "Hyväksyd",
+    "approvedOf": "{approved} / {count} hyväksytty",
+    "total": "Yhteensä {count}",
+    "nothing": "Ei vielä mitään"
+  },
+  "crumb": {
+    "root": "Strategia ja käsikirjoitukset",
+    "creatorsScripts": "Tekijät ja käsikirjoitukset"
+  },
+  "market": {
+    "label": "Markkina",
+    "showing": "Näytetään: {languages}"
+  },
+  "state": {
+    "loading": "Ladataan",
+    "error": "Tätä ei voitu ladata juuri nyt.",
+    "retry": "Yritä uudelleen",
+    "notSharedTitle": "Tätä ei ole vielä jaettu",
+    "notSharedBody": "Toimistosi jakaa sen, kun se on valmis.",
+    "goneTitle": "Tätä ei enää jaeta",
+    "goneBody": "Toimistosi on poistanut jakamisen käytöstä. Palaa etusivulle nähdäksesi, mitä on jaettu.",
+    "waveGoneTitle": "Ei saatavilla",
+    "waveGoneBody": "Sitä ei ehkä enää jaeta sinulle.",
+    "empty": "Tässä osiossa ei ole vielä mitään.",
+    "noMarket": "Markkinalle ei ole vielä jaettu mitään.",
+    "imageFailed": "Kuva ei ole saatavilla"
+  },
+  "concepts": {
+    "heading": "Konseptit",
+    "subtitle": "Konseptit markkinalle {market}: {count}",
+    "none": "Konsepteja ei ole vielä esitetty.",
+    "concept": "Konsepti {number}",
+    "forPersona": "Kohderyhmä: {persona}",
+    "angle": "Näkökulma",
+    "primaryMessage": "Pääviesti",
+    "hook": "Koukku",
+    "format": "Muoto / visuaali",
+    "keyPoints": "Keskeiset kohdat",
+    "cta": "CTA",
+    "references": "Viitteet",
+    "awaiting": "Odottaa",
+    "approved": "Hyväksyd",
+    "approvedOn": "Hyväksytty · {date}",
+    "changes": "Muutoksia pyydetty",
+    "changesOn": "Muutoksia pyydetty · {date}",
+    "overview": "Yleiskatsaus",
+    "approvedSummary": "{approved} / {count} hyväksytty"
+  },
+  "images": {
+    "hint": "Napsauta kuvaa nähdäksesi sen koko koossa",
+    "open": "Näytä {name} koko koossa",
+    "viewer": "Kuvakatselin",
+    "close": "Sulje",
+    "previous": "Edellinen kuva",
+    "next": "Seuraava kuva",
+    "linkOpens": "Avautuu uudelle välilehdelle"
+  },
+  "creators": {
+    "heading": "Tekijät ja käsikirjoitukset",
+    "none": "Tekijöitä ei ole vielä esitetty.",
+    "verified": "Vahvistettu",
+    "age": "Ikä {age}",
+    "matchedPersona": "Sovitettu persoona",
+    "examples": "Esimerkkisisältö",
+    "noExamples": "Ei näytettäviä esimerkkejä",
+    "creator": "Luoja",
+    "approved": "Hyväksyd",
+    "suggestAnother": "Toista tekijää ehdotettu",
+    "undecided": "Odottaa",
+    "chooser": "Luojas",
+    "noScript": "Käsikirjoitusta ei ole vielä lähetetty.",
+    "script": "Käsikirjoitus {number}",
+    "otherScripts": "Muut käsikirjoitukset"
+  },
+  "script": {
+    "label": "Käsikirjoitus",
+    "title": "{name} — Käsikirjoitus {number}",
+    "sent": "Versio {version}, lähetetty {date}",
+    "persona": "Persoona: {persona}",
+    "lead": "Painopiste: {usps}",
+    "duration": "Noin {seconds} s",
+    "angle": "Näkökulma",
+    "setting": "Videon yleinen ympäristö",
+    "hook": "Koukku {letter}",
+    "line": "Rivi {number}",
+    "audio": "Äänikoukku",
+    "overlay": "Teksti ruudulla",
+    "visual": "Kuva",
+    "visualShot": "Kuva · {shot}",
+    "reference": "Viite",
+    "scriptText": "Käsikirjoitus",
+    "broll": "B-roll",
+    "cta": "Toimintakehotus",
+    "approved": "Käsikirjoitus hyväksytty",
+    "changes": "Tähän käsikirjoitukseen pyydettiin muutoksia",
+    "undecided": "Odottaa"
+  },
+  "shot": {
+    "wide": "Laaja kuva",
+    "medium": "Puolikuva",
+    "close_up": "Lähikuva",
+    "detail": "Yksityiskohta",
+    "pov": "Subjektiivinen näkymä",
+    "over_the_shoulder": "Olan yli",
+    "top_down": "Ylhäältä",
+    "screen_recording": "Näytön tallennus",
+    "reaction": "Reaktio",
+    "creator_to_camera": "Tekijä kameralle"
+  },
+  "usps": {
+    "heading": "Myyntivaltit",
+    "audience": "Yleisö",
+    "none": "Myyntiargumentteja ei ole vielä."
+  },
+  "personas": {
+    "heading": "Personat",
+    "none": "Persoonia ei ole vielä.",
+    "coreJob": "Ydintehtävä",
+    "need": "Tarve",
+    "drivers": "Ajurit",
+    "goals": "Tavoitteet",
+    "selfTalk": "Sisäinen puhe",
+    "barriers": "Esteet",
+    "angles": "Näkökulmat"
+  },
+  "matrix": {
+    "heading": "Viestimatriisi",
+    "none": "Matriisissa ei ole vielä mitään.",
+    "persona": "Persoona",
+    "priority": "Ensisijainen",
+    "support": "Tukeva",
+    "low": "Matala"
+  }
+}

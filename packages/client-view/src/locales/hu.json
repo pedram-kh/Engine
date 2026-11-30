@@ -1,0 +1,146 @@
+{
+  "section": {
+    "usps": "USP-k",
+    "personas": "Perszónák",
+    "matrix": "Üzenetmátrix",
+    "concepts": "Koncepciók",
+    "creators": "Alkotós",
+    "scripts": "Forgatókönyvek"
+  },
+  "strip": {
+    "label": "Szekciók",
+    "notShared": "Még nincs megosztva",
+    "approved": "Jóváhagyásd",
+    "approvedOf": "{approved} / {count} jóváhagyva",
+    "total": "Összesen: {count}",
+    "nothing": "Még semmi"
+  },
+  "crumb": {
+    "root": "Stratégia és forgatókönyvek",
+    "creatorsScripts": "Alkotók és forgatókönyvek"
+  },
+  "market": {
+    "label": "Piac",
+    "showing": "Megjelenítve: {languages}"
+  },
+  "state": {
+    "loading": "Betöltés",
+    "error": "Ezt most nem sikerült betölteni.",
+    "retry": "Próbáld újra",
+    "notSharedTitle": "Ezt még nem osztották meg",
+    "notSharedBody": "Az ügynökséged megosztja, amint kész lesz.",
+    "goneTitle": "Ez már nincs megosztva",
+    "goneBody": "Az ügynökséged kikapcsolta a megosztást. Térj vissza a Kezdőlapra, hogy lásd, mi van megosztva.",
+    "waveGoneTitle": "Nem érhető el",
+    "waveGoneBody": "Lehet, hogy már nincs megosztva veled.",
+    "empty": "Ebben a szekcióban még nincs semmi.",
+    "noMarket": "Egy piachoz még nincs semmi megosztva.",
+    "imageFailed": "A kép nem érhető el"
+  },
+  "concepts": {
+    "heading": "Koncepciók",
+    "subtitle": "Koncepciók – {market}: {count}",
+    "none": "Még nem terjesztettek elő koncepciót.",
+    "concept": "{number}. koncepció",
+    "forPersona": "Kinek: {persona}",
+    "angle": "Szög",
+    "primaryMessage": "Fő üzenet",
+    "hook": "Hook",
+    "format": "Formátum / vizuális",
+    "keyPoints": "Kulcspontok",
+    "cta": "CTA",
+    "references": "Hivatkozások",
+    "awaiting": "Függőben",
+    "approved": "Jóváhagyásd",
+    "approvedOn": "Jóváhagyva · {date}",
+    "changes": "Módosítás kérve",
+    "changesOn": "Módosítást kértek · {date}",
+    "overview": "Áttekintés",
+    "approvedSummary": "{approved} / {count} jóváhagyva"
+  },
+  "images": {
+    "hint": "Kattints egy képre a teljes méretű megtekintéshez",
+    "open": "{name} megtekintése teljes méretben",
+    "viewer": "Képnézegető",
+    "close": "Bezárás",
+    "previous": "Előző kép",
+    "next": "Következő kép",
+    "linkOpens": "Új lapon nyílik meg"
+  },
+  "creators": {
+    "heading": "Alkotók és forgatókönyvek",
+    "none": "Még nem terjesztettek elő alkotót.",
+    "verified": "Ellenőrzött",
+    "age": "Kor: {age}",
+    "matchedPersona": "Hozzárendelt persona",
+    "examples": "Példatartalom",
+    "noExamples": "Nincs megjeleníthető példa",
+    "creator": "Alkotó",
+    "approved": "Jóváhagyásd",
+    "suggestAnother": "Másik alkotót javasoltak",
+    "undecided": "Függőben",
+    "chooser": "Alkotós",
+    "noScript": "Még nem küldtek forgatókönyvet.",
+    "script": "{number}. forgatókönyv",
+    "otherScripts": "További forgatókönyvek"
+  },
+  "script": {
+    "label": "Forgatókönyv",
+    "title": "{name} — {number}. forgatókönyv",
+    "sent": "{version}. verzió, elküldve: {date}",
+    "persona": "Persona: {persona}",
+    "lead": "Hangsúly: {usps}",
+    "duration": "Kb. {seconds} mp",
+    "angle": "Szög",
+    "setting": "A videó általános helyszíne",
+    "hook": "{letter} hook",
+    "line": "{number}. sor",
+    "audio": "Hang hook",
+    "overlay": "Képernyőn megjelenő szöveg",
+    "visual": "Képi világ",
+    "visualShot": "Kép · {shot}",
+    "reference": "Referencia",
+    "scriptText": "Forgatókönyv",
+    "broll": "B-roll",
+    "cta": "Cselekvésre ösztönzés",
+    "approved": "Forgatókönyv jóváhagyva",
+    "changes": "Módosítást kértek ehhez a forgatókönyvhöz",
+    "undecided": "Függőben"
+  },
+  "shot": {
+    "wide": "Totál",
+    "medium": "Félközeli",
+    "close_up": "Közeli",
+    "detail": "Részlet",
+    "pov": "Első személyű nézet",
+    "over_the_shoulder": "Vállon át",
+    "top_down": "Felülről",
+    "screen_recording": "Képernyőfelvétel",
+    "reaction": "Reakció",
+    "creator_to_camera": "Alkotó kamerába"
+  },
+  "usps": {
+    "heading": "Értékesítési érvek",
+    "audience": "Közönség",
+    "none": "Még nincsenek értékesítési érvek."
+  },
+  "personas": {
+    "heading": "Perszónák",
+    "none": "Még nincsenek personák.",
+    "coreJob": "Fő feladat",
+    "need": "Igény",
+    "drivers": "Mozgatórugók",
+    "goals": "Célok",
+    "selfTalk": "Belső monológ",
+    "barriers": "Akadályok",
+    "angles": "Szögek"
+  },
+  "matrix": {
+    "heading": "Üzenetmátrix",
+    "none": "A mátrixban még nincs semmi.",
+    "persona": "Perszóna",
+    "priority": "Elsődleges",
+    "support": "Támogató",
+    "low": "Alacsony"
+  }
+}

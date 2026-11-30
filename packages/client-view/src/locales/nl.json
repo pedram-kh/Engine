@@ -1,0 +1,146 @@
+{
+  "section": {
+    "usps": "USP's",
+    "personas": "Persona's",
+    "matrix": "Berichtenmatrix",
+    "concepts": "Concepten",
+    "creators": "Creators",
+    "scripts": "Scripts"
+  },
+  "strip": {
+    "label": "Onderdelen",
+    "notShared": "Nog niet gedeeld",
+    "approved": "Goedgekeurd",
+    "approvedOf": "{approved} van {count} goedgekeurd",
+    "total": "{count} in totaal",
+    "nothing": "Nog niets"
+  },
+  "crumb": {
+    "root": "Strategie en scripts",
+    "creatorsScripts": "Creators en scripts"
+  },
+  "market": {
+    "label": "Markt",
+    "showing": "Getoond: {languages}"
+  },
+  "state": {
+    "loading": "Laden",
+    "error": "We konden dit nu niet laden.",
+    "retry": "Opnieuw proberen",
+    "notSharedTitle": "Dit is nog niet gedeeld",
+    "notSharedBody": "Je bureau deelt het zodra het klaar is.",
+    "goneTitle": "Dit wordt niet meer gedeeld",
+    "goneBody": "Je bureau heeft het delen hiervan uitgezet. Ga terug naar Home om te zien wat er gedeeld is.",
+    "waveGoneTitle": "Niet beschikbaar",
+    "waveGoneBody": "Het wordt mogelijk niet meer met je gedeeld.",
+    "empty": "In dit onderdeel staat nog niets.",
+    "noMarket": "Voor een markt is nog niets gedeeld.",
+    "imageFailed": "Afbeelding niet beschikbaar"
+  },
+  "concepts": {
+    "heading": "Concepten",
+    "subtitle": "Concepten voor {market}: {count}",
+    "none": "Er zijn nog geen concepten voorgelegd.",
+    "concept": "Concept {number}",
+    "forPersona": "Voor: {persona}",
+    "angle": "Invalshoek",
+    "primaryMessage": "Hoofdboodschap",
+    "hook": "Hook",
+    "format": "Formaat / visual",
+    "keyPoints": "Kernpunten",
+    "cta": "CTA",
+    "references": "Referenties",
+    "awaiting": "In afwachting",
+    "approved": "Goedgekeurd",
+    "approvedOn": "Goedgekeurd · {date}",
+    "changes": "Wijzigingen gevraagd",
+    "changesOn": "Wijzigingen gevraagd · {date}",
+    "overview": "Overzicht",
+    "approvedSummary": "{approved} van {count} goedgekeurd"
+  },
+  "images": {
+    "hint": "Klik op een afbeelding om haar op volledige grootte te bekijken",
+    "open": "{name} op volledige grootte bekijken",
+    "viewer": "Afbeeldingsviewer",
+    "close": "Sluiten",
+    "previous": "Vorige afbeelding",
+    "next": "Volgende afbeelding",
+    "linkOpens": "Opent in een nieuw tabblad"
+  },
+  "creators": {
+    "heading": "Creators en scripts",
+    "none": "Er zijn nog geen creators voorgelegd.",
+    "verified": "Geverifieerd",
+    "age": "Leeftijd {age}",
+    "matchedPersona": "Gekoppelde persona",
+    "examples": "Voorbeeldcontent",
+    "noExamples": "Geen voorbeelden om te tonen",
+    "creator": "Creator",
+    "approved": "Goedgekeurd",
+    "suggestAnother": "Een andere creator is voorgesteld",
+    "undecided": "In afwachting",
+    "chooser": "Creators",
+    "noScript": "Er is nog geen script verstuurd.",
+    "script": "Script {number}",
+    "otherScripts": "Andere scripts"
+  },
+  "script": {
+    "label": "Script",
+    "title": "{name} — Script {number}",
+    "sent": "Versie {version}, verstuurd op {date}",
+    "persona": "Persona: {persona}",
+    "lead": "Nadruk op {usps}",
+    "duration": "Ongeveer {seconds} s",
+    "angle": "Invalshoek",
+    "setting": "De algemene setting van de video",
+    "hook": "Hook {letter}",
+    "line": "Regel {number}",
+    "audio": "Audiohook",
+    "overlay": "Tekst in beeld",
+    "visual": "Beeld",
+    "visualShot": "Beeld · {shot}",
+    "reference": "Referentie",
+    "scriptText": "Script",
+    "broll": "B-roll",
+    "cta": "Call-to-action",
+    "approved": "Script goedgekeurd",
+    "changes": "Voor dit script zijn wijzigingen gevraagd",
+    "undecided": "In afwachting"
+  },
+  "shot": {
+    "wide": "Totaal",
+    "medium": "Halftotaal",
+    "close_up": "Close-up",
+    "detail": "Detail",
+    "pov": "POV",
+    "over_the_shoulder": "Over de schouder",
+    "top_down": "Van bovenaf",
+    "screen_recording": "Schermopname",
+    "reaction": "Reactie",
+    "creator_to_camera": "Creator naar camera"
+  },
+  "usps": {
+    "heading": "Verkoopargumenten",
+    "audience": "Doelgroep",
+    "none": "Nog geen verkoopargumenten."
+  },
+  "personas": {
+    "heading": "Persona's",
+    "none": "Nog geen persona's.",
+    "coreJob": "Kerntaak",
+    "need": "Behoefte",
+    "drivers": "Drijfveren",
+    "goals": "Doelen",
+    "selfTalk": "Innerlijke dialoog",
+    "barriers": "Drempels",
+    "angles": "Invalshoeken"
+  },
+  "matrix": {
+    "heading": "Berichtenmatrix",
+    "none": "In de matrix staat nog niets.",
+    "persona": "Persona",
+    "priority": "Prioriteit",
+    "support": "Ondersteunend",
+    "low": "Laag"
+  }
+}

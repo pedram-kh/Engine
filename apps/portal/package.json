@@ -18,6 +18,7 @@
   },
   "dependencies": {
     "@catalyst/api-client": "workspace:*",
+    "@catalyst/client-view": "workspace:*",
     "@catalyst/design-tokens": "workspace:*",
     "@catalyst/ui": "workspace:*",
     "@mdi/font": "^7.4.47",

@@ -1,0 +1,146 @@
+{
+  "section": {
+    "usps": "USP'er",
+    "personas": "Personaer",
+    "matrix": "Budskabsmatrix",
+    "concepts": "Koncepter",
+    "creators": "Creatorer",
+    "scripts": "Scripts"
+  },
+  "strip": {
+    "label": "Sektioner",
+    "notShared": "Ikke delt endnu",
+    "approved": "Godkendt",
+    "approvedOf": "{approved} af {count} godkendt",
+    "total": "{count} i alt",
+    "nothing": "Intet endnu"
+  },
+  "crumb": {
+    "root": "Strategi og manuskripter",
+    "creatorsScripts": "Skabere og manuskripter"
+  },
+  "market": {
+    "label": "Marked",
+    "showing": "Viser {languages}"
+  },
+  "state": {
+    "loading": "Indlæser",
+    "error": "Vi kunne ikke indlæse dette lige nu.",
+    "retry": "Prøv igen",
+    "notSharedTitle": "Dette er ikke delt endnu",
+    "notSharedBody": "Dit bureau deler det, når det er klart.",
+    "goneTitle": "Dette er ikke længere delt",
+    "goneBody": "Dit bureau har slået deling fra for dette. Gå tilbage til Hjem for at se, hvad der er delt.",
+    "waveGoneTitle": "Dette er ikke tilgængeligt",
+    "waveGoneBody": "Det er måske ikke længere delt med dig.",
+    "empty": "Der er endnu intet i denne sektion.",
+    "noMarket": "Der er endnu intet delt for et marked.",
+    "imageFailed": "Billedet er ikke tilgængeligt"
+  },
+  "concepts": {
+    "heading": "Koncepter",
+    "subtitle": "Koncepter for {market}: {count}",
+    "none": "Der er endnu ikke fremlagt koncepter.",
+    "concept": "Koncept {number}",
+    "forPersona": "Til: {persona}",
+    "angle": "Vinkel",
+    "primaryMessage": "Hovedbudskab",
+    "hook": "Hook",
+    "format": "Format / visuelt",
+    "keyPoints": "Nøglepunkter",
+    "cta": "CTA",
+    "references": "Referencer",
+    "awaiting": "Afventer",
+    "approved": "Godkendt",
+    "approvedOn": "Godkendt · {date}",
+    "changes": "Ændringer anmodet",
+    "changesOn": "Ændringer ønsket · {date}",
+    "overview": "Oversigt",
+    "approvedSummary": "{approved} af {count} godkendt"
+  },
+  "images": {
+    "hint": "Klik på et billede for at se det i fuld størrelse",
+    "open": "Se {name} i fuld størrelse",
+    "viewer": "Billedvisning",
+    "close": "Luk",
+    "previous": "Forrige billede",
+    "next": "Næste billede",
+    "linkOpens": "Åbner i en ny fane"
+  },
+  "creators": {
+    "heading": "Skabere og manuskripter",
+    "none": "Der er endnu ikke fremlagt skabere.",
+    "verified": "Verificeret",
+    "age": "Alder {age}",
+    "matchedPersona": "Matchet persona",
+    "examples": "Eksempelindhold",
+    "noExamples": "Ingen eksempler at vise",
+    "creator": "Creator",
+    "approved": "Godkendt",
+    "suggestAnother": "En anden skaber er foreslået",
+    "undecided": "Afventer",
+    "chooser": "Creatorer",
+    "noScript": "Der er endnu ikke sendt et manuskript.",
+    "script": "Manuskript {number}",
+    "otherScripts": "Andre manuskripter"
+  },
+  "script": {
+    "label": "Manuskript",
+    "title": "{name} — Manuskript {number}",
+    "sent": "Version {version}, sendt {date}",
+    "persona": "Persona: {persona}",
+    "lead": "Led med {usps}",
+    "duration": "Cirka {seconds} s",
+    "angle": "Vinkel",
+    "setting": "Videoens overordnede setting",
+    "hook": "Hook {letter}",
+    "line": "Linje {number}",
+    "audio": "Lydhook",
+    "overlay": "Tekst på skærmen",
+    "visual": "Visuelt",
+    "visualShot": "Visuelt · {shot}",
+    "reference": "Reference",
+    "scriptText": "Manuskript",
+    "broll": "B-roll",
+    "cta": "Opfordring til handling",
+    "approved": "Manuskript godkendt",
+    "changes": "Der er ønsket ændringer til dette manuskript",
+    "undecided": "Afventer"
+  },
+  "shot": {
+    "wide": "Total",
+    "medium": "Halvtotal",
+    "close_up": "Close-up",
+    "detail": "Detalje",
+    "pov": "POV",
+    "over_the_shoulder": "Over skulderen",
+    "top_down": "Oppefra",
+    "screen_recording": "Skærmoptagelse",
+    "reaction": "Reaktion",
+    "creator_to_camera": "Creator mod kameraet"
+  },
+  "usps": {
+    "heading": "Salgsargumenter",
+    "audience": "Målgruppe",
+    "none": "Der er endnu ingen salgsargumenter."
+  },
+  "personas": {
+    "heading": "Personaer",
+    "none": "Der er endnu ingen personaer.",
+    "coreJob": "Kerneopgave",
+    "need": "Behov",
+    "drivers": "Drivkræfter",
+    "goals": "Mål",
+    "selfTalk": "Indre dialog",
+    "barriers": "Barrierer",
+    "angles": "Vinkler"
+  },
+  "matrix": {
+    "heading": "Budskabsmatrix",
+    "none": "Der er endnu intet i matrixen.",
+    "persona": "Persona",
+    "priority": "Prioritet",
+    "support": "Støtte",
+    "low": "Lav"
+  }
+}

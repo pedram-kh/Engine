@@ -1,0 +1,146 @@
+{
+  "section": {
+    "usps": "USP-uri",
+    "personas": "Persona",
+    "matrix": "Matricea mesajelor",
+    "concepts": "Concepte",
+    "creators": "Creators",
+    "scripts": "Scripturi"
+  },
+  "strip": {
+    "label": "Secțiuni",
+    "notShared": "Încă nepartajat",
+    "approved": "Aprobațid",
+    "approvedOf": "{approved} din {count} aprobate",
+    "total": "{count} în total",
+    "nothing": "Încă nimic"
+  },
+  "crumb": {
+    "root": "Strategie și scenarii",
+    "creatorsScripts": "Creatori și scenarii"
+  },
+  "market": {
+    "label": "Piață",
+    "showing": "Se afișează: {languages}"
+  },
+  "state": {
+    "loading": "Se încarcă",
+    "error": "Nu am putut încărca acest conținut acum.",
+    "retry": "Încearcă din nou",
+    "notSharedTitle": "Acest conținut nu a fost încă partajat",
+    "notSharedBody": "Agenția ta îl va partaja când va fi gata.",
+    "goneTitle": "Acest conținut nu mai este partajat",
+    "goneBody": "Agenția ta a dezactivat partajarea. Revino la Acasă pentru a vedea ce este partajat.",
+    "waveGoneTitle": "Indisponibil",
+    "waveGoneBody": "Este posibil să nu mai fie partajat cu tine.",
+    "empty": "Nu există încă nimic în această secțiune.",
+    "noMarket": "Nu s-a partajat încă nimic pentru o piață.",
+    "imageFailed": "Imagine indisponibilă"
+  },
+  "concepts": {
+    "heading": "Concepte",
+    "subtitle": "Concepte pentru {market}: {count}",
+    "none": "Nu au fost propuse încă concepte.",
+    "concept": "Conceptul {number}",
+    "forPersona": "Pentru: {persona}",
+    "angle": "Unghi",
+    "primaryMessage": "Mesaj principal",
+    "hook": "Hook",
+    "format": "Format / vizual",
+    "keyPoints": "Puncte-cheie",
+    "cta": "CTA",
+    "references": "Referințe",
+    "awaiting": "În așteptare",
+    "approved": "Aprobațid",
+    "approvedOn": "Aprobat · {date}",
+    "changes": "Modificări solicitate",
+    "changesOn": "Modificări solicitate · {date}",
+    "overview": "Prezentare generală",
+    "approvedSummary": "{approved} din {count} aprobate"
+  },
+  "images": {
+    "hint": "Fă clic pe o imagine pentru a o vedea la dimensiune completă",
+    "open": "Vezi {name} la dimensiune completă",
+    "viewer": "Vizualizator de imagini",
+    "close": "Închide",
+    "previous": "Imaginea anterioară",
+    "next": "Imaginea următoare",
+    "linkOpens": "Se deschide într-o filă nouă"
+  },
+  "creators": {
+    "heading": "Creatori și scenarii",
+    "none": "Nu au fost propuși încă creatori.",
+    "verified": "Verificat",
+    "age": "Vârsta {age}",
+    "matchedPersona": "Persona asociată",
+    "examples": "Conținut-exemplu",
+    "noExamples": "Niciun exemplu de afișat",
+    "creator": "Creator",
+    "approved": "Aprobațid",
+    "suggestAnother": "A fost sugerat alt creator",
+    "undecided": "În așteptare",
+    "chooser": "Creators",
+    "noScript": "Nu a fost trimis încă niciun scenariu.",
+    "script": "Scenariul {number}",
+    "otherScripts": "Alte scenarii"
+  },
+  "script": {
+    "label": "Scenariu",
+    "title": "{name} — Scenariul {number}",
+    "sent": "Versiunea {version}, trimisă la {date}",
+    "persona": "Persona: {persona}",
+    "lead": "Accent pe {usps}",
+    "duration": "Aproximativ {seconds} s",
+    "angle": "Unghi",
+    "setting": "Decorul general al videoclipului",
+    "hook": "Hook {letter}",
+    "line": "Linia {number}",
+    "audio": "Hook audio",
+    "overlay": "Text pe ecran",
+    "visual": "Imagine",
+    "visualShot": "Imagine · {shot}",
+    "reference": "Referință",
+    "scriptText": "Scenariu",
+    "broll": "B-roll",
+    "cta": "Îndemn la acțiune",
+    "approved": "Scenariu aprobat",
+    "changes": "Au fost solicitate modificări pentru acest scenariu",
+    "undecided": "În așteptare"
+  },
+  "shot": {
+    "wide": "Plan general",
+    "medium": "Plan mediu",
+    "close_up": "Prim-plan",
+    "detail": "Detaliu",
+    "pov": "Vedere subiectivă",
+    "over_the_shoulder": "Peste umăr",
+    "top_down": "De sus",
+    "screen_recording": "Înregistrare de ecran",
+    "reaction": "Reacție",
+    "creator_to_camera": "Creator spre cameră"
+  },
+  "usps": {
+    "heading": "Argumente de vânzare",
+    "audience": "Public",
+    "none": "Nu există încă argumente de vânzare."
+  },
+  "personas": {
+    "heading": "Persona",
+    "none": "Nu există încă persone.",
+    "coreJob": "Sarcina principală",
+    "need": "Nevoie",
+    "drivers": "Motivații",
+    "goals": "Obiective",
+    "selfTalk": "Dialog interior",
+    "barriers": "Bariere",
+    "angles": "Unghiuri"
+  },
+  "matrix": {
+    "heading": "Matricea mesajelor",
+    "none": "Nu există încă nimic în matrice.",
+    "persona": "Persona",
+    "priority": "Prioritate",
+    "support": "Sprijin",
+    "low": "Scăzută"
+  }
+}

@@ -146,6 +146,9 @@ importers:
       '@catalyst/api-client':
         specifier: workspace:*
         version: link:../../packages/api-client
+      '@catalyst/client-view':
+        specifier: workspace:*
+        version: link:../../packages/client-view
       '@catalyst/design-tokens':
         specifier: workspace:*
         version: link:../../packages/design-tokens
@@ -267,6 +270,9 @@ importers:
       '@catalyst/api-client':
         specifier: workspace:*
         version: link:../../packages/api-client
+      '@catalyst/client-view':
+        specifier: workspace:*
+        version: link:../../packages/client-view
       '@catalyst/design-tokens':
         specifier: workspace:*
         version: link:../../packages/design-tokens
@@ -362,6 +368,57 @@ importers:
       vitest:
         specifier: ^2.1.8
         version: 2.1.9(@types/node@22.19.17)(jsdom@25.0.1)
+
+  packages/client-view:
+    devDependencies:
+      '@catalyst/api-client':
+        specifier: workspace:*
+        version: link:../api-client
+      '@types/node':
+        specifier: ^22.10.5
+        version: 22.19.17
+      '@vitejs/plugin-vue':
+        specifier: ^5.2.1
+        version: 5.2.4(vite@6.4.2(@types/node@22.19.17)(jiti@2.6.1)(yaml@2.8.4))(vue@3.5.33(typescript@5.6.3))
+      '@vue/eslint-config-prettier':
+        specifier: ^10.1.0
+        version: 10.2.0(eslint@9.39.4(jiti@2.6.1))(prettier@3.8.3)
+      '@vue/eslint-config-typescript':
+        specifier: ^14.2.0
+        version: 14.7.0(eslint-plugin-vue@9.33.0(eslint@9.39.4(jiti@2.6.1)))(eslint@9.39.4(jiti@2.6.1))(typescript@5.6.3)
+      '@vue/test-utils':
+        specifier: ^2.4.6
+        version: 2.4.10(@vue/compiler-dom@3.5.33)(@vue/server-renderer@3.5.33(vue@3.5.33(typescript@5.6.3)))(vue@3.5.33(typescript@5.6.3))
+      '@vue/tsconfig':
+        specifier: ^0.7.0
+        version: 0.7.0(typescript@5.6.3)(vue@3.5.33(typescript@5.6.3))
+      eslint:
+        specifier: ^9.18.0
+        version: 9.39.4(jiti@2.6.1)
+      eslint-plugin-vue:
+        specifier: ^9.32.0
+        version: 9.33.0(eslint@9.39.4(jiti@2.6.1))
+      jsdom:
+        specifier: ^25.0.1
+        version: 25.0.1
+      typescript:
+        specifier: ~5.6.3
+        version: 5.6.3
+      vite:
+        specifier: ^6.0.7
+        version: 6.4.2(@types/node@22.19.17)(jiti@2.6.1)(yaml@2.8.4)
+      vitest:
+        specifier: ^2.1.8
+        version: 2.1.9(@types/node@22.19.17)(jsdom@25.0.1)
+      vue:
+        specifier: ^3.5.13
+        version: 3.5.33(typescript@5.6.3)
+      vue-i18n:
+        specifier: ^10.0.5
+        version: 10.0.8(vue@3.5.33(typescript@5.6.3))
+      vue-tsc:
+        specifier: ^2.2.0
+        version: 2.2.12(typescript@5.6.3)
 
   packages/design-tokens:
     devDependencies:

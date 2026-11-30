@@ -1,0 +1,146 @@
+{
+  "section": {
+    "usps": "USP:er",
+    "personas": "Personor",
+    "matrix": "Budskapsmatris",
+    "concepts": "Koncept",
+    "creators": "Creators",
+    "scripts": "Manus"
+  },
+  "strip": {
+    "label": "Avsnitt",
+    "notShared": "Inte delat ännu",
+    "approved": "Godkänd",
+    "approvedOf": "{approved} av {count} godkända",
+    "total": "{count} totalt",
+    "nothing": "Inget ännu"
+  },
+  "crumb": {
+    "root": "Strategi och manus",
+    "creatorsScripts": "Skapare och manus"
+  },
+  "market": {
+    "label": "Marknad",
+    "showing": "Visar: {languages}"
+  },
+  "state": {
+    "loading": "Laddar",
+    "error": "Vi kunde inte ladda detta just nu.",
+    "retry": "Försök igen",
+    "notSharedTitle": "Detta har inte delats ännu",
+    "notSharedBody": "Din byrå delar det när det är klart.",
+    "goneTitle": "Detta delas inte längre",
+    "goneBody": "Din byrå har stängt av delningen. Gå tillbaka till Start för att se vad som är delat.",
+    "waveGoneTitle": "Inte tillgängligt",
+    "waveGoneBody": "Det kanske inte längre delas med dig.",
+    "empty": "Det finns inget i det här avsnittet ännu.",
+    "noMarket": "Inget har delats för en marknad ännu.",
+    "imageFailed": "Bilden är inte tillgänglig"
+  },
+  "concepts": {
+    "heading": "Koncept",
+    "subtitle": "Koncept för {market}: {count}",
+    "none": "Inga koncept har lagts fram ännu.",
+    "concept": "Koncept {number}",
+    "forPersona": "För: {persona}",
+    "angle": "Vinkel",
+    "primaryMessage": "Huvudbudskap",
+    "hook": "Hook",
+    "format": "Format / visuellt",
+    "keyPoints": "Nyckelpunkter",
+    "cta": "CTA",
+    "references": "Referenser",
+    "awaiting": "Väntar",
+    "approved": "Godkänd",
+    "approvedOn": "Godkänt · {date}",
+    "changes": "Ändringar begärda",
+    "changesOn": "Ändringar begärda · {date}",
+    "overview": "Översikt",
+    "approvedSummary": "{approved} av {count} godkända"
+  },
+  "images": {
+    "hint": "Klicka på en bild för att se den i full storlek",
+    "open": "Visa {name} i full storlek",
+    "viewer": "Bildvisare",
+    "close": "Stäng",
+    "previous": "Föregående bild",
+    "next": "Nästa bild",
+    "linkOpens": "Öppnas i en ny flik"
+  },
+  "creators": {
+    "heading": "Skapare och manus",
+    "none": "Inga skapare har lagts fram ännu.",
+    "verified": "Verifierad",
+    "age": "Ålder {age}",
+    "matchedPersona": "Matchad persona",
+    "examples": "Exempelinnehåll",
+    "noExamples": "Inga exempel att visa",
+    "creator": "Creator",
+    "approved": "Godkänd",
+    "suggestAnother": "En annan skapare har föreslagits",
+    "undecided": "Väntar",
+    "chooser": "Creators",
+    "noScript": "Inget manus har skickats ännu.",
+    "script": "Manus {number}",
+    "otherScripts": "Andra manus"
+  },
+  "script": {
+    "label": "Manus",
+    "title": "{name} — Manus {number}",
+    "sent": "Version {version}, skickad {date}",
+    "persona": "Persona: {persona}",
+    "lead": "Fokus på {usps}",
+    "duration": "Cirka {seconds} s",
+    "angle": "Vinkel",
+    "setting": "Videons övergripande miljö",
+    "hook": "Hook {letter}",
+    "line": "Rad {number}",
+    "audio": "Ljudhook",
+    "overlay": "Text på skärmen",
+    "visual": "Bild",
+    "visualShot": "Visuellt · {shot}",
+    "reference": "Referens",
+    "scriptText": "Manus",
+    "broll": "B-roll",
+    "cta": "Uppmaning till handling",
+    "approved": "Manus godkänt",
+    "changes": "Ändringar har begärts för det här manuset",
+    "undecided": "Väntar"
+  },
+  "shot": {
+    "wide": "Helbild",
+    "medium": "Halvbild",
+    "close_up": "Närbild",
+    "detail": "Detalj",
+    "pov": "POV",
+    "over_the_shoulder": "Över axeln",
+    "top_down": "Uppifrån",
+    "screen_recording": "Skärminspelning",
+    "reaction": "Reaktion",
+    "creator_to_camera": "Creator mot kameran"
+  },
+  "usps": {
+    "heading": "Säljargument",
+    "audience": "Målgrupp",
+    "none": "Inga säljargument ännu."
+  },
+  "personas": {
+    "heading": "Personor",
+    "none": "Inga personor ännu.",
+    "coreJob": "Huvuduppgift",
+    "need": "Behov",
+    "drivers": "Drivkrafter",
+    "goals": "Mål",
+    "selfTalk": "Inre dialog",
+    "barriers": "Hinder",
+    "angles": "Vinklar"
+  },
+  "matrix": {
+    "heading": "Budskapsmatris",
+    "none": "Det finns inget i matrisen ännu.",
+    "persona": "Persona",
+    "priority": "Prioritet",
+    "support": "Stöd",
+    "low": "Låg"
+  }
+}

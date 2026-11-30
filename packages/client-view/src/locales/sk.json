@@ -1,0 +1,146 @@
+{
+  "section": {
+    "usps": "USP",
+    "personas": "Persony",
+    "matrix": "Matica odkazov",
+    "concepts": "Koncepty",
+    "creators": "Tvorcovia",
+    "scripts": "Skripty"
+  },
+  "strip": {
+    "label": "Sekcie",
+    "notShared": "Zatiaľ nezdieľané",
+    "approved": "Schválená",
+    "approvedOf": "{approved} zo {count} schválených",
+    "total": "Spolu: {count}",
+    "nothing": "Zatiaľ nič"
+  },
+  "crumb": {
+    "root": "Stratégia a scenáre",
+    "creatorsScripts": "Tvorcovia a scenáre"
+  },
+  "market": {
+    "label": "Trh",
+    "showing": "Zobrazené: {languages}"
+  },
+  "state": {
+    "loading": "Načítava sa",
+    "error": "Teraz sa to nepodarilo načítať.",
+    "retry": "Skúsiť znova",
+    "notSharedTitle": "Toto sa zatiaľ nezdieľalo",
+    "notSharedBody": "Vaša agentúra to zdieľa, keď bude hotové.",
+    "goneTitle": "Toto sa už nezdieľa",
+    "goneBody": "Vaša agentúra vypla zdieľanie. Vráťte sa na Domov a pozrite si, čo je zdieľané.",
+    "waveGoneTitle": "Nie je k dispozícii",
+    "waveGoneBody": "Možno sa už s vami nezdieľa.",
+    "empty": "V tejto sekcii zatiaľ nič nie je.",
+    "noMarket": "Pre trh sa zatiaľ nič nezdieľalo.",
+    "imageFailed": "Obrázok nie je k dispozícii"
+  },
+  "concepts": {
+    "heading": "Koncepty",
+    "subtitle": "Koncepty pre {market}: {count}",
+    "none": "Zatiaľ neboli predložené žiadne koncepty.",
+    "concept": "Koncept {number}",
+    "forPersona": "Pre: {persona}",
+    "angle": "Uhol",
+    "primaryMessage": "Hlavné posolstvo",
+    "hook": "Hook",
+    "format": "Formát / vizuál",
+    "keyPoints": "Kľúčové body",
+    "cta": "CTA",
+    "references": "Referencie",
+    "awaiting": "Čaká",
+    "approved": "Schválená",
+    "approvedOn": "Schválené · {date}",
+    "changes": "Vyžiadané zmeny",
+    "changesOn": "Vyžiadané zmeny · {date}",
+    "overview": "Přehled",
+    "approvedSummary": "{approved} zo {count} schválených"
+  },
+  "images": {
+    "hint": "Kliknutím na obrázok ho zobrazíte vo plnej veľkosti",
+    "open": "Zobraziť {name} vo plnej veľkosti",
+    "viewer": "Prehliadač obrázkov",
+    "close": "Zavrieť",
+    "previous": "Predchádzajúci obrázok",
+    "next": "Ďalší obrázok",
+    "linkOpens": "Otvorí sa na novej karte"
+  },
+  "creators": {
+    "heading": "Tvorcovia a scenáre",
+    "none": "Zatiaľ neboli predložení žiadni tvorcovia.",
+    "verified": "Overené",
+    "age": "Vek {age}",
+    "matchedPersona": "Priradená persóna",
+    "examples": "Ukážkový obsah",
+    "noExamples": "Žiadne príklady na zobrazenie",
+    "creator": "Tvorcu",
+    "approved": "Schválená",
+    "suggestAnother": "Bol navrhnutý iný tvorca",
+    "undecided": "Čaká",
+    "chooser": "Tvorcovia",
+    "noScript": "Zatiaľ nebol odoslaný žiadny scenár.",
+    "script": "Scenár {number}",
+    "otherScripts": "Ďalšie scenáre"
+  },
+  "script": {
+    "label": "Scenár",
+    "title": "{name} — Scenár {number}",
+    "sent": "Verzia {version}, odoslaná {date}",
+    "persona": "Persóna: {persona}",
+    "lead": "Dôraz na {usps}",
+    "duration": "Asi {seconds} s",
+    "angle": "Uhol",
+    "setting": "Celkové prostredie videa",
+    "hook": "Hook {letter}",
+    "line": "Riadok {number}",
+    "audio": "Zvukový hook",
+    "overlay": "Text na obrazovke",
+    "visual": "Vizuál",
+    "visualShot": "Vizuál · {shot}",
+    "reference": "Referencia",
+    "scriptText": "Scenár",
+    "broll": "B-roll",
+    "cta": "Výzva na akciu",
+    "approved": "Scenár schválený",
+    "changes": "K tomuto scenáru boli vyžiadané zmeny",
+    "undecided": "Čaká"
+  },
+  "shot": {
+    "wide": "Celok",
+    "medium": "Polocelok",
+    "close_up": "Detailný záber",
+    "detail": "Detail",
+    "pov": "Pohľad z prvej osoby",
+    "over_the_shoulder": "Cez plece",
+    "top_down": "Zhora",
+    "screen_recording": "Záznam obrazovky",
+    "reaction": "Reakcia",
+    "creator_to_camera": "Tvorca do kamery"
+  },
+  "usps": {
+    "heading": "Predajné argumenty",
+    "audience": "Publikum",
+    "none": "Zatiaľ žiadne predajné argumenty."
+  },
+  "personas": {
+    "heading": "Persony",
+    "none": "Zatiaľ žiadne persóny.",
+    "coreJob": "Hlavná úloha",
+    "need": "Potreba",
+    "drivers": "Hnacie sily",
+    "goals": "Ciele",
+    "selfTalk": "Vnútorný dialóg",
+    "barriers": "Prekážky",
+    "angles": "Uhly"
+  },
+  "matrix": {
+    "heading": "Matica odkazov",
+    "none": "V matici zatiaľ nič nie je.",
+    "persona": "Persóna",
+    "priority": "Priorita",
+    "support": "Podpora",
+    "low": "Nízka"
+  }
+}

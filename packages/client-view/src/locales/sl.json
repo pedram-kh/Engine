@@ -1,0 +1,146 @@
+{
+  "section": {
+    "usps": "USP",
+    "personas": "Persone",
+    "matrix": "Matrika sporočil",
+    "concepts": "Koncepti",
+    "creators": "Ustvarjalci",
+    "scripts": "Scenariji"
+  },
+  "strip": {
+    "label": "Razdelki",
+    "notShared": "Še ni deljeno",
+    "approved": "Schválená",
+    "approvedOf": "{approved} od {count} odobrenih",
+    "total": "Skupaj: {count}",
+    "nothing": "Še nič"
+  },
+  "crumb": {
+    "root": "Strategija in scenariji",
+    "creatorsScripts": "Ustvarjalci in scenariji"
+  },
+  "market": {
+    "label": "Trg",
+    "showing": "Prikazano: {languages}"
+  },
+  "state": {
+    "loading": "Nalaganje",
+    "error": "Tega zdaj ni bilo mogoče naložiti.",
+    "retry": "Poskusi znova",
+    "notSharedTitle": "To še ni deljeno",
+    "notSharedBody": "Vaša agencija bo to delila, ko bo pripravljeno.",
+    "goneTitle": "To ni več deljeno",
+    "goneBody": "Vaša agencija je izklopila deljenje. Vrnite se na začetno stran in poglejte, kaj je deljeno.",
+    "waveGoneTitle": "Ni na voljo",
+    "waveGoneBody": "Morda ni več deljeno z vami.",
+    "empty": "V tem razdelku še ni ničesar.",
+    "noMarket": "Za trg še ni nič deljenega.",
+    "imageFailed": "Slika ni na voljo"
+  },
+  "concepts": {
+    "heading": "Koncepti",
+    "subtitle": "Koncepti za {market}: {count}",
+    "none": "Koncepti še niso bili predstavljeni.",
+    "concept": "Koncept {number}",
+    "forPersona": "Za: {persona}",
+    "angle": "Zorni kot",
+    "primaryMessage": "Glavno sporočilo",
+    "hook": "Hook",
+    "format": "Format / vizual",
+    "keyPoints": "Ključne točke",
+    "cta": "CTA",
+    "references": "Reference",
+    "awaiting": "V čakanju",
+    "approved": "Schválená",
+    "approvedOn": "Odobreno · {date}",
+    "changes": "Zahtevane spremembe",
+    "changesOn": "Zahtevane spremembe · {date}",
+    "overview": "Pregled",
+    "approvedSummary": "{approved} od {count} odobrenih"
+  },
+  "images": {
+    "hint": "Kliknite sliko, da si jo ogledate v polni velikosti",
+    "open": "Ogled {name} v polni velikosti",
+    "viewer": "Pregledovalnik slik",
+    "close": "Zapri",
+    "previous": "Prejšnja slika",
+    "next": "Naslednja slika",
+    "linkOpens": "Odpre se v novem zavihku"
+  },
+  "creators": {
+    "heading": "Ustvarjalci in scenariji",
+    "none": "Ustvarjalci še niso bili predstavljeni.",
+    "verified": "Preverjeno",
+    "age": "Starost {age}",
+    "matchedPersona": "Povezana persona",
+    "examples": "Primer vsebine",
+    "noExamples": "Ni primerov za prikaz",
+    "creator": "Ustvarjalec",
+    "approved": "Schválená",
+    "suggestAnother": "Predlagan je drug ustvarjalec",
+    "undecided": "V čakanju",
+    "chooser": "Ustvarjalci",
+    "noScript": "Scenarij še ni bil poslan.",
+    "script": "Scenarij {number}",
+    "otherScripts": "Drugi scenariji"
+  },
+  "script": {
+    "label": "Scenarij",
+    "title": "{name} — Scenarij {number}",
+    "sent": "Različica {version}, poslana {date}",
+    "persona": "Persona: {persona}",
+    "lead": "Poudarek na {usps}",
+    "duration": "Približno {seconds} s",
+    "angle": "Zorni kot",
+    "setting": "Splošno okolje videa",
+    "hook": "Kavelj {letter}",
+    "line": "Vrstica {number}",
+    "audio": "Zvočni kavelj",
+    "overlay": "Besedilo na zaslonu",
+    "visual": "Vizualno",
+    "visualShot": "Vizual · {shot}",
+    "reference": "Referenca",
+    "scriptText": "Scenarij",
+    "broll": "B-roll",
+    "cta": "Poziv k dejanju",
+    "approved": "Scenarij odobren",
+    "changes": "Za ta scenarij so bile zahtevane spremembe",
+    "undecided": "V čakanju"
+  },
+  "shot": {
+    "wide": "Total",
+    "medium": "Poltotal",
+    "close_up": "Bližnji posnetek",
+    "detail": "Detajl",
+    "pov": "Pogled prve osebe",
+    "over_the_shoulder": "Čez ramo",
+    "top_down": "Od zgoraj",
+    "screen_recording": "Posnetek zaslona",
+    "reaction": "Odziv",
+    "creator_to_camera": "Ustvarjalec v kamero"
+  },
+  "usps": {
+    "heading": "Prodajni argumenti",
+    "audience": "Občinstvo",
+    "none": "Prodajnih argumentov še ni."
+  },
+  "personas": {
+    "heading": "Persone",
+    "none": "Person še ni.",
+    "coreJob": "Glavna naloga",
+    "need": "Potreba",
+    "drivers": "Gonila",
+    "goals": "Cilji",
+    "selfTalk": "Notranji dialog",
+    "barriers": "Ovire",
+    "angles": "Koti"
+  },
+  "matrix": {
+    "heading": "Matrika sporočil",
+    "none": "V matriki še ni ničesar.",
+    "persona": "Persona",
+    "priority": "Prednost",
+    "support": "Podpora",
+    "low": "Nizka"
+  }
+}

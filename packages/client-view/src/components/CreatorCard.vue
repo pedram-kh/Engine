@@ -1,0 +1,119 @@
+<script setup lang="ts">
+/**
+ * One put-forward creator, with only the fields the agency rules allow: photo, name, slot code, verified mark, region and country, age,
+ * primary language, categories, matched persona and up to three example links. The recorded decision is plain status. No buttons: PL-5.
+ */
+import { computed } from 'vue'
+import { useI18n } from 'vue-i18n'
+
+import type { ClientViewApi } from '../api'
+import { countryName, initials, languageName, safeHref } from '../format'
+import type { CvCreator } from '../types'
+import CvImage from './CvImage.vue'
+
+const props = defineProps<{ api: ClientViewApi; market: string; creator: CvCreator }>()
+const emit = defineEmits<{ unauthorized: [] }>()
+const { t, locale } = useI18n()
+
+const place = computed(() =>
+  [
+    props.creator.region,
+    props.creator.country_code ? countryName(props.creator.country_code, locale.value) : null,
+  ]
+    .filter((p): p is string => typeof p === 'string' && p !== '')
+    .join(', '),
+)
+const language = computed(() =>
+  props.creator.primary_language
+    ? languageName(props.creator.primary_language, props.creator.primary_language)
+    : '',
+)
+const decision = computed(() => {
+  const s = props.creator.decision?.status
+  return s === 'approved'
+    ? { key: 'approved', css: 'cv-status--approved' }
+    : s === 'suggest_another'
+      ? { key: 'suggestAnother', css: 'cv-status--changes' }
+      : { key: 'undecided', css: 'cv-status--awaiting' }
+})
+const links = computed(() => props.creator.example_links.slice(0, 3))
+</script>
+
+<template>
+  <article class="cv-creator" data-test="cv-creator" :data-creator="creator.id">
+    <div class="cv-creator__photo" data-test="cv-creator-photo">
+      <CvImage
+        v-if="creator.has_photo"
+        :api="api"
+        :spec="{ kind: 'photo', market, creator: creator.id }"
+        :alt="creator.name"
+        @unauthorized="emit('unauthorized')"
+      />
+      <span v-else aria-hidden="true">{{ initials(creator.name) }}</span>
+    </div>
+    <div class="cv-creator__main">
+      <div class="cv-creator__name">
+        <span class="cv-code" data-test="cv-creator-code">{{ creator.slot_code }}</span>
+        <span data-test="cv-creator-name">{{ creator.name }}</span>
+        <span
+          v-if="creator.verified"
+          class="mdi mdi-check-decagram"
+          role="img"
+          :aria-label="t('cv.creators.verified')"
+          :title="t('cv.creators.verified')"
+          data-test="cv-creator-verified"
+        ></span>
+      </div>
+      <div class="cv-facts">
+        <span v-if="place" data-test="cv-creator-place"
+          ><span class="mdi mdi-map-marker-outline" aria-hidden="true"></span>{{ place }}</span
+        >
+        <span v-if="creator.age !== null" data-test="cv-creator-age"
+          ><span class="mdi mdi-cake-variant-outline" aria-hidden="true"></span
+          >{{ t('cv.creators.age', { age: creator.age }) }}</span
+        >
+        <span v-if="language" data-test="cv-creator-language"
+          ><span class="mdi mdi-translate" aria-hidden="true"></span>{{ language }}</span
+        >
+      </div>
+      <ul v-if="creator.categories.length > 0" class="cv-chips" data-test="cv-creator-categories">
+        <li v-for="c in creator.categories" :key="c" class="cv-chip cv-chip--plain">{{ c }}</li>
+      </ul>
+      <div v-if="creator.persona" class="cv-field" data-test="cv-creator-persona">
+        <span class="cv-field__label">{{ t('cv.creators.matchedPersona') }}</span>
+        <span class="cv-chips"
+          ><span class="cv-pill" :style="{ '--cv-chip': 'var(--cv-c-violet)' }"
+            >{{ creator.persona.code }} {{ creator.persona.title }}</span
+          ></span
+        >
+      </div>
+      <div class="cv-field" data-test="cv-creator-examples">
+        <span class="cv-field__label">{{ t('cv.creators.examples') }}</span>
+        <ul v-if="links.length > 0" class="cv-examples">
+          <li v-for="(l, i) in links" :key="`${l.url}-${i}`">
+            <a
+              v-if="safeHref(l.url)"
+              class="cv-link"
+              :href="safeHref(l.url) ?? undefined"
+              target="_blank"
+              rel="noopener noreferrer"
+              :aria-label="`${l.domain} (${t('cv.images.linkOpens')})`"
+              data-test="cv-creator-example"
+            >
+              <span class="mdi mdi-play-circle-outline" aria-hidden="true"></span>
+              <span class="cv-link__title">{{ l.domain }}</span>
+              <span class="mdi mdi-open-in-new" aria-hidden="true"></span>
+            </a>
+            <span v-else class="cv-link">{{ l.url }}</span>
+          </li>
+        </ul>
+        <span v-else class="cv-faint">{{ t('cv.creators.noExamples') }}</span>
+      </div>
+      <div>
+        <span class="cv-status" :class="decision.css" data-test="cv-creator-decision">{{
+          t(`cv.creators.${decision.key}`)
+        }}</span>
+      </div>
+    </div>
+  </article>
+</template>
