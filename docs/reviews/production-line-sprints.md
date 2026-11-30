@@ -855,7 +855,7 @@ A ticked concept is shown as it currently is (ruling 5). PL-5 approvals will nee
 
 ## PL-4.2 closed and sprint PL-4 closed (local close-out, 2026-11-30)
 
-**Status.** PL-4.1 closed 2026-11-29 (tip `66b2b62f`, CI run `46312297143` green; records run `46316691009`). PL-4.2 Stage 1 (backend) tip `740c6bc6`, CI run `46330219989` green; records run `46335267341` on `05eb45aa`. PL-4.2 Stage 2 (web), the design fixes 1 to 8 and this close-out: pushed once, CI run id in "CI for this push" at the end of this section. Nothing here is merged or deployed; `main` is `09169b5a`; `deploy-log.md` and the existing auth stack are untouched.
+**Status.** PL-4.1 closed 2026-11-29 (tip `66b2b62f`, CI run `46312297143` green; records run `46316691009`). PL-4.2 Stage 1 (backend) tip `740c6bc6`, CI run `46330219989` green; records run `46335267341` on `05eb45aa`. PL-4.2 Stage 2 (web), the design fixes 1 to 8 and this close-out: pushed once, tip `5ff60e5d`, CI run `46505556399` green on the first attempt ("CI for this push" below). Nothing here is merged or deployed; `main` is `09169b5a`; `deploy-log.md` and the existing auth stack are untouched.
 
 **Pedram checks design fixes 1 to 8 at the start of the first PL-5 walk.** There is no separate re-check.
 
@@ -901,7 +901,7 @@ A ticked concept is shown as it currently is (ruling 5). PL-5 approvals will nee
 
 ### D4. Audit, Erasure, Tenancy: the CI evidence
 
-The last green CI run before this push (`46335267341`) did not contain Stage 2 and ran the old single backend job. The evidence for the final tip is the run of this push (job "Backend (Pest on PostgreSQL, whole suite)", step "Pest on PostgreSQL (whole suite)", `composer test:pg`); its job and step ids and counts are written in "CI for this push" below, with the names `AuditActionEnumTest`, `AuditPayloadKeysGuardTest`, the Erasure registry tests and the Tenancy tests as read in that log. Locally the same files passed on `pl42_test` (counts above).
+Run `46505556399` (push to `pl`, tip `5ff60e5d`), job **"Backend (Pest on PostgreSQL, whole suite)"** (job id `142154727527`), step **"Pest on PostgreSQL (whole suite)"** (`composer test:pg`, `phpunit.pgsql.xml`): **5,783 passed, 39,304 assertions, 714 s**. In that step's log, read: `Tests\Feature\Modules\Audit\AuditActionEnumTest` PASS, `Tests\Feature\Modules\Erasure\AuditPayloadKeysGuardTest` PASS, `ErasureRegistrySchemaTest` PASS (29 Erasure test files PASS), `Tests\Feature\Tenancy\MissingContextTest` and `SetTenancyContextTest` PASS, `Tests\Unit\Core\Tenancy\BelongsToAgencyTest` PASS, and `PortalGatesTest`, `WavePortalTest` PASS. The SQLite step in job "Backend (hermetic Pest + Pest on SQLite)" (`142154727962`): 5,702 passed, 81 skipped.
 
 **Audit actions added in PL-4 (15), with the Erasure decision** (the decision is by payload key in `Erasure/Registry/AuditPayloadKeys.php`: every key is an id, a word or a number, never a name, an address, a code or a token):
 
@@ -974,4 +974,17 @@ Row numbers: rows 77 to 81 were opened in PL-4.1 and the PL-3 close (77 the flak
 
 ### CI for this push
 
-To be filled in by the records push that follows the green run.
+Run `46505556399` on `5ff60e5d`: **green, first attempt, 29 min 31 s from push to the last job** (the PL-4.2 Stage 1 run took 57 min). Jobs, in the order they finished:
+
+| Job                                       | Result | Time                               |
+| ----------------------------------------- | ------ | ---------------------------------- |
+| Portal (lint + typecheck + unit + build)  | green  | 46 s                               |
+| Backend quick (Pint + Larastan)           | green  | 3 min 12 s                         |
+| E2E portal (Playwright, 11 tests)         | green  | 2 min 27 s (started at 3 min 18 s) |
+| Frontend (lint + typecheck + unit)        | green  | 7 min 20 s                         |
+| E2E admin (2 tests)                       | green  | 1 min 54 s (started at 7 min 25 s) |
+| Backend (Pest on PostgreSQL, whole suite) | green  | 12 min 28 s                        |
+| Backend (hermetic Pest + Pest on SQLite)  | green  | 13 min 23 s                        |
+| E2E main SPA                              | green  | 22 min 5 s (started at 7 min 25 s) |
+
+**Job graph (new):** `backend-quick`, `backend`, `backend-pg`, `frontend` and `portal` start together; `e2e-portal` needs `portal` and `backend-quick`; `e2e-main` and `e2e-admin` need `frontend` and `backend-quick`. No check dropped (Pint, Larastan, the no-`.env` run, the SQLite run and the PostgreSQL run all still run); `timeout-minutes` on all eight jobs (15, 70, 70, 20, 50, 10, 10, 10); the file was parsed with Ruby's YAML parser before the push. The Playwright pl42 suites (`playwright.pl42.config.ts`) are local only and not run in CI (as before for the portal suites).

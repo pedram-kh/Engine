@@ -3791,7 +3791,7 @@ The rows from `sentry-plan.md` B5 that belonged to this commit, appended here as
 
 82. **Prettier flags `apps/admin/index.html` and `apps/main/index.html` (PL-4.2 Part 0, 2026-11-30; first written as 77, renumbered).** Prettier wants the first line `<!DOCTYPE html>` written as `<!doctype html>` in each. Old files, not touched by PL. Does not block merge.
 
-83. **The Backend CI job ran the whole suite three times in one job, and the E2E jobs waited for it (PL-4.2 Part 0, first written as 78, renumbered; CLOSED by the PL-4.2 close-out CI split if the run is green).** Now `backend-quick` (Pint, Larastan), `backend` (no-`.env` run and SQLite run) and `backend-pg` run in parallel; the E2E jobs wait for `backend-quick` only.
+83. **The Backend CI job ran the whole suite three times in one job, and the E2E jobs waited for it (PL-4.2 Part 0, first written as 78, renumbered; CLOSED by the PL-4.2 close-out CI split: run `46505556399` green, 29 min 31 s against 57 min before).** Now `backend-quick` (Pint, Larastan), `backend` (no-`.env` run and SQLite run) and `backend-pg` run in parallel; the E2E jobs wait for `backend-quick` only.
 
 84. **A concept approval will need a frozen copy of a concept as it was sent (PL-4.2 ruling 5, 2026-11-30).** Today a ticked concept is shown as it currently is. PL-5 input. Does not block merge.
 
