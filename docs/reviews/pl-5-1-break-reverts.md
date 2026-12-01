@@ -38,3 +38,7 @@ Each gate is shown red by undoing the line it protects, then green again. Method
 ## S12 (Pl51ErasureTest and the Erasure dry-run test, sqlite; each change made, tests failed, change restored)
 
 - D1 the audit scrub of the deleted person removed: 1 failed; D2 the person's comments deleted with the person: 2 failed; D3 the script arm of the comment selection removed (comments on a creator's script stay readable after erasure): 1 failed.
+
+## S13 (Pl51WalkSeederTest, sqlite; each change made, 1 test failed, change restored)
+
+- W1 the edit after the approval removed (the "approved then edited" concept would not read as changed): 1 failed; W2 the guard against the database named `catalyst` weakened: 1 failed.
