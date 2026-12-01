@@ -54,6 +54,16 @@ const allowed = ref(false)
 // `v-if` of its own), so in every other flag state the header gains no node at all, not even a comment.
 const shareItems = computed(() => shareEntries(features.value))
 const shareOpen = ref(false)
+// The sheet has no activator slot, so give the focus back to the button that opened it once the sheet has left (the dialog's own
+// restore is not the same in every browser: it failed on Linux Chromium in CI).
+let shareOpener: HTMLElement | null = null
+function openShare(e: Event): void {
+  shareOpener = e.currentTarget instanceof HTMLElement ? e.currentTarget : null
+  shareOpen.value = true
+}
+watch(shareOpen, (open) => {
+  if (!open) setTimeout(() => shareOpener?.focus(), 400)
+})
 const sharePanels = computed(() =>
   scope.value === null
     ? []
@@ -272,7 +282,7 @@ onMounted(async () => {
             color="primary"
             prepend-icon="mdi-share-variant-outline"
             data-test="strategy-share-btn"
-            @click="shareOpen = true"
+            @click="openShare"
           >
             {{ t('app.clientShare.button') }}
           </v-btn>
