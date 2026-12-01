@@ -6,6 +6,7 @@ use App\Modules\Portal\Services\BrandPortalAddress;
 use App\Modules\Strategy\Models\WaveClientAnswer;
 use App\Modules\Strategy\Models\WaveConcept;
 use App\Modules\Strategy\Services\ClientAnswerService;
+use Database\Seeders\Pl42WalkSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
@@ -192,6 +193,29 @@ it('section answers are recorded and shown, and never touch a step', function ()
         ->and(DB::table('wave_steps')->orderBy('id')->get()->toArray())->toEqual($steps)
         ->and(DB::table('wave_client_comments')->where('section_key', 'usps')->where('is_reason', true)->value('body'))->toBe('USP two is unclear');
     $w['anna']->post("waves/{$wv}/usps/answer", ['status' => 'withdrawn', 'request_id' => pl51Rid()])->assertOk()->assertJsonPath('data.status', 'awaiting');
+});
+
+it('A1: personas and matrix answer in the market they were opened in, and any one client person may undo another\'s answer; the history keeps both', function (): void {
+    $w = PortalWorld::build();
+    $wv = $w['wave']->ulid;
+    $ben = new PortalClient(PortalFixtures::current());
+    $ben->signIn($w['key'], Pl42WalkSeeder::BEN)->assertOk();
+    app('auth')->forgetGuards();
+
+    foreach (['personas', 'matrix'] as $section) {
+        $url = "waves/{$wv}/markets/{$w['sk']}/{$section}/answer";
+        $w['anna']->post($url, ['status' => 'approved', 'request_id' => pl51Rid()])->assertOk()->assertJsonPath('data.item', $section)->assertJsonPath('data.status', 'approved');
+        $w['anna']->post($url, ['status' => 'changes_requested', 'request_id' => pl51Rid()])->assertStatus(422);
+        $w['anna']->post($url, ['status' => 'changes_requested', 'reason' => 'Change the second one', 'request_id' => pl51Rid()])->assertOk()->assertJsonPath('data.status', 'changes_requested');
+        // Ben undoes Anna's answer: allowed (one answer for the brand), and both people stay in the history.
+        $ben->post($url, ['status' => 'withdrawn', 'request_id' => pl51Rid()])->assertOk()->assertJsonPath('data.status', 'awaiting')->assertJsonPath('data.recorded', true);
+        $ben->post($url, ['status' => 'approved', 'request_id' => pl51Rid()])->assertOk()->assertJsonPath('data.status', 'approved');
+        $rows = DB::table('wave_client_answers')->where('subject_kind', 'section')->where('section_key', $section)->where('market_id', $w['skId'])->orderBy('id')->get();
+        expect($rows->pluck('status')->all())->toBe(['approved', 'changes_requested', 'withdrawn', 'approved'])
+            ->and($rows->pluck('client_person_id')->unique()->count())->toBe(2);
+    }
+    // The USPs route (no market in the path) keeps working next to them.
+    $w['anna']->post("waves/{$wv}/usps/answer", ['status' => 'approved', 'request_id' => pl51Rid()])->assertOk()->assertJsonPath('data.item', 'usps');
 });
 
 it('R2: the agency records a section answer on the client\'s behalf: roles, a required reason, changes requested, never a step', function (): void {

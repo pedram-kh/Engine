@@ -94,7 +94,26 @@ final class PortalAnswerController
     }
 
     /** USPs answer per wave (no market in the path); personas and matrix per market. Shown only: a section answer never marks a step done. */
-    public function section(Request $request, string $wave, string $section, ?string $market = null): JsonResponse
+    public function usps(Request $request, string $wave): JsonResponse
+    {
+        return $this->section($request, $wave, 'usps', null);
+    }
+
+    public function personas(Request $request, string $wave, string $market): JsonResponse
+    {
+        return $this->section($request, $wave, 'personas', $market);
+    }
+
+    public function matrix(Request $request, string $wave, string $market): JsonResponse
+    {
+        return $this->section($request, $wave, 'matrix', $market);
+    }
+
+    /**
+     * One method per route: Laravel passes route parameters by position, and a route default (`section`) comes after the URI parameters, so
+     * one shared method with `($wave, $section, $market)` read the market as the section on every market route (PL-5.1 fix A1).
+     */
+    private function section(Request $request, string $wave, string $section, ?string $market): JsonResponse
     {
         $w = $this->wave($request, $wave);
         $hash = $w === null ? null : $this->view->sectionHash($w, $section, $market);

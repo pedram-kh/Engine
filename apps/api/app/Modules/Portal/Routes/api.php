@@ -59,9 +59,9 @@ Route::prefix('portal')->group(function (): void {
             Route::post('waves/{wave}/markets/{market}/concepts/{concept}/answer', [PortalAnswerController::class, 'concept'])->name('portal.concept.answer');
             Route::post('waves/{wave}/markets/{market}/creators/{creator}/answer', [PortalAnswerController::class, 'creator'])->name('portal.creator.answer');
             Route::post('waves/{wave}/markets/{market}/creators/{creator}/scripts/{script}/answer', [PortalAnswerController::class, 'script'])->name('portal.script.answer');
-            Route::post('waves/{wave}/usps/answer', [PortalAnswerController::class, 'section'])->defaults('section', 'usps')->name('portal.usps.answer');
-            Route::post('waves/{wave}/markets/{market}/personas/answer', [PortalAnswerController::class, 'section'])->defaults('section', 'personas')->name('portal.personas.answer');
-            Route::post('waves/{wave}/markets/{market}/matrix/answer', [PortalAnswerController::class, 'section'])->defaults('section', 'matrix')->name('portal.matrix.answer');
+            Route::post('waves/{wave}/usps/answer', [PortalAnswerController::class, 'usps'])->name('portal.usps.answer');
+            Route::post('waves/{wave}/markets/{market}/personas/answer', [PortalAnswerController::class, 'personas'])->name('portal.personas.answer');
+            Route::post('waves/{wave}/markets/{market}/matrix/answer', [PortalAnswerController::class, 'matrix'])->name('portal.matrix.answer');
         });
 
         // Images: streamed on every request, the whole chain re-checked each time (ruling 13).
