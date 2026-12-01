@@ -63,21 +63,27 @@ it('answers every route with exactly the decided fields', function (): void {
         ->and(keysOf($header['markets'][0]['sections'][0]))->toBe(['approved', 'count', 'section', 'shared'])
         ->and(array_column($header['markets'][0]['sections'], 'section'))->toBe(['personas', 'matrix', 'concepts', 'creators', 'scripts']);
 
+    $sections = [$a->get("waves/{$wv}/usps")->json(), $a->get("waves/{$wv}/markets/{$sk}/personas")->json(), $a->get("waves/{$wv}/markets/{$sk}/matrix")->json()];
+    foreach ($sections as $section) {
+        expect(keysOf($section))->toBe(['data', 'meta'])->and(keysOf($section['meta']))->toBe(['answer', 'comments', 'history'])->and(keysOf($section['meta']['comments']))->toBe(['open', 'resolved']);
+    }
+
     $usps = $a->get("waves/{$wv}/usps")->assertOk()->json('data');
     expect(keysOf($usps))->toBe(['audience_title', 'usps'])->and(keysOf($usps['usps'][0]))->toBe(['color_key', 'explainer', 'id', 'position', 'title']);
 
     $concept = $a->get("waves/{$wv}/markets/{$sk}/concepts")->assertOk()->json('data.0');
-    expect(keysOf($concept))->toBe(['angle', 'cta', 'decided_at', 'format_visual', 'funnel_note', 'funnel_stage', 'hook', 'id', 'images', 'key_points', 'links', 'number', 'persona', 'primary_message', 'status', 'title', 'usps'])
+    expect(keysOf($concept))->toBe(['angle', 'answer', 'changed_since_approval', 'comments', 'copy', 'cta', 'decided_at', 'format_visual', 'funnel_note', 'funnel_stage', 'history', 'hook', 'id', 'images', 'key_points', 'links', 'number', 'persona', 'primary_message', 'status', 'title', 'usps'])
         ->and(keysOf($concept['images'][0]))->toBe(['has_thumbnail', 'id'])
+        ->and(keysOf($concept['comments']))->toBe(['open', 'resolved'])
         ->and(keysOf($concept['links'][0]))->toBe(['domain', 'title', 'url']);
 
     $creator = $a->get("waves/{$wv}/markets/{$sk}/creators")->assertOk()->json('data.0');
-    expect(keysOf($creator))->toBe(['age', 'categories', 'country_code', 'decision', 'example_links', 'has_photo', 'id', 'name', 'persona', 'primary_language', 'region', 'scripts', 'slot_code', 'verified'])
+    expect(keysOf($creator))->toBe(['age', 'answer', 'categories', 'comments', 'country_code', 'decision', 'example_links', 'has_photo', 'history', 'id', 'name', 'persona', 'primary_language', 'region', 'scripts', 'slot_code', 'verified'])
         ->and(keysOf($creator['example_links'][0]))->toBe(['domain', 'url'])
-        ->and(keysOf($creator['scripts'][0]))->toBe(['decision', 'id', 'number', 'sent_at', 'version']);
+        ->and(keysOf($creator['scripts'][0]))->toBe(['answer', 'comments', 'decision', 'id', 'number', 'sent_at', 'version']);
 
     $script = $a->get("waves/{$wv}/markets/{$sk}/creators/{$creator['id']}/scripts/{$creator['scripts'][0]['id']}")->assertOk()->json('data');
-    expect(keysOf($script))->toBe(['brief', 'creator_name', 'decision', 'hooks', 'id', 'languages', 'lines', 'number', 'sent_at', 'version'])
+    expect(keysOf($script))->toBe(['answer', 'brief', 'comments', 'creator_name', 'decision', 'history', 'hooks', 'id', 'languages', 'lines', 'number', 'sent_at', 'version'])
         ->and(keysOf($script['brief']))->toBe(['angle', 'duration_seconds', 'persona', 'setting', 'usps'])
         ->and(keysOf($script['hooks'][0]))->toBe(['audio', 'images', 'letter', 'overlay', 'shot_type', 'visual_description'])
         ->and(keysOf($script['lines'][0]))->toBe(['broll', 'cta', 'images', 'number', 'shot_type', 'texts', 'visual_description'])

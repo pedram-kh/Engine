@@ -40,42 +40,42 @@ final class PortalWaveController
     {
         $w = $this->find($request, $wave);
 
-        return PortalResponse::data($this->seen($request, $w, ShareSection::Usps, null, $w === null ? null : $this->view->usps($w)));
+        return PortalResponse::data($this->seen($request, $w, ShareSection::Usps, null, $w === null ? null : $this->view->forPerson($this->person($request)->id)->usps($w)));
     }
 
     public function personas(Request $request, string $wave, string $market): JsonResponse
     {
         $w = $this->find($request, $wave);
 
-        return PortalResponse::data($this->seen($request, $w, ShareSection::Personas, $market, $w === null ? null : $this->view->personas($w, $market)));
+        return PortalResponse::data($this->seen($request, $w, ShareSection::Personas, $market, $w === null ? null : $this->view->forPerson($this->person($request)->id)->personas($w, $market)));
     }
 
     public function matrix(Request $request, string $wave, string $market): JsonResponse
     {
         $w = $this->find($request, $wave);
 
-        return PortalResponse::data($this->seen($request, $w, ShareSection::Matrix, $market, $w === null ? null : $this->view->matrix($w, $market)));
+        return PortalResponse::data($this->seen($request, $w, ShareSection::Matrix, $market, $w === null ? null : $this->view->forPerson($this->person($request)->id)->matrix($w, $market)));
     }
 
     public function concepts(Request $request, string $wave, string $market): JsonResponse
     {
         $w = $this->find($request, $wave);
 
-        return PortalResponse::data($this->seen($request, $w, ShareSection::Concepts, $market, $w === null ? null : $this->view->concepts($w, $market)));
+        return PortalResponse::data($this->seen($request, $w, ShareSection::Concepts, $market, $w === null ? null : $this->view->forPerson($this->person($request)->id)->concepts($w, $market)));
     }
 
     public function creators(Request $request, string $wave, string $market): JsonResponse
     {
         $w = $this->find($request, $wave);
 
-        return PortalResponse::data($this->seen($request, $w, ShareSection::Creators, $market, $w === null ? null : $this->view->creators($w, $market)));
+        return PortalResponse::data($this->seen($request, $w, ShareSection::Creators, $market, $w === null ? null : $this->view->forPerson($this->person($request)->id)->creators($w, $market)));
     }
 
     public function script(Request $request, string $wave, string $market, string $creator, string $script): JsonResponse
     {
         $w = $this->find($request, $wave);
 
-        return PortalResponse::data($this->seen($request, $w, ShareSection::Scripts, $market, $w === null ? null : $this->view->script($w, $market, $creator, $script)));
+        return PortalResponse::data($this->seen($request, $w, ShareSection::Scripts, $market, $w === null ? null : $this->view->forPerson($this->person($request)->id)->script($w, $market, $creator, $script)));
     }
 
     /**

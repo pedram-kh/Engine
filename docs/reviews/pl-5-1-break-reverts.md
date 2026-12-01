@@ -30,3 +30,7 @@ Each gate is shown red by undoing the line it protects, then green again. Method
 ## S10 (Pl51NotificationsTest, sqlite; each change made, tests failed, change restored)
 
 - M1 the "answer recorded by the client" guard removed (an agency on-behalf answer notifies): 4 failed; M2 the 30-minute claim removed: 1 failed; M3 the e-mail preference check removed: 1 failed; M4 the reason text added to the data bag: 1 failed.
+
+## S11 (Pl51ReadPayloadTest, sqlite; each change made, 1 test failed, change restored)
+
+- R1 the concept read from the live row instead of the frozen copy; R2 an agency user's full name sent instead of the first word; R3 every client answer marked `mine`; R4 resolved threads counted as open.

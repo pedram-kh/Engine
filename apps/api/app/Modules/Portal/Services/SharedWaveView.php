@@ -28,6 +28,7 @@ use App\Modules\Strategy\Models\WaveScriptVersionImage;
 use App\Modules\Strategy\Models\WaveUsp;
 use App\Modules\Strategy\Services\ClientAnswers;
 use App\Modules\Strategy\Services\ConceptLinkRules;
+use App\Modules\Strategy\Services\ConceptVersions;
 use App\Modules\Waves\Models\Wave;
 use App\Modules\Waves\Models\WaveMarket;
 use Illuminate\Support\Collection;
@@ -48,6 +49,18 @@ final class SharedWaveView
 {
     /** Up to three example links of a creator (the frame draws three). */
     private const EXAMPLE_LINKS = 3;
+
+    /** The signed-in person the facts (own answer, `mine`) are read for; null in the agency's preview. */
+    private ?int $personId = null;
+
+    /** A copy of this builder that reads the facts of one person (PL-5.1 S11). */
+    public function forPerson(?int $personId): self
+    {
+        $copy = clone $this;
+        $copy->personId = $personId;
+
+        return $copy;
+    }
 
     public function findWave(string $ulid, int $agencyId, int $brandId): ?Wave
     {
@@ -130,12 +143,12 @@ final class SharedWaveView
             return null;
         }
 
-        return ['data' => [
+        return $this->withSectionMeta(['data' => [
             'audience_title' => $wave->usp_audience_title,
             'usps' => WaveUsp::query()->where('wave_id', $wave->id)->orderBy('position')->orderBy('id')->get()
                 ->map(static fn (WaveUsp $u): array => ['id' => $u->ulid, 'color_key' => $u->color_key->value, 'position' => $u->position, 'title' => $u->title, 'explainer' => $u->explainer])
                 ->values()->all(),
-        ]];
+        ]], $wave, 'usps', null);
     }
 
     /**
@@ -151,7 +164,7 @@ final class SharedWaveView
         }
         $personas = WavePersona::query()->where('wave_id', $wave->id)->where('market_id', $market->id)->orderBy('slot')->orderBy('id')->with(['angles.usp'])->get();
 
-        return ['data' => $personas->map(static fn (WavePersona $p): array => [
+        return $this->withSectionMeta(['data' => $personas->map(static fn (WavePersona $p): array => [
             'id' => $p->ulid,
             'slot' => $p->slot,
             'color_key' => $p->colorKey()->value,
@@ -167,7 +180,7 @@ final class SharedWaveView
             'self_talk' => array_values($p->self_talk ?? []),
             'barriers' => array_values($p->barriers ?? []),
             'angles' => $p->angles->map(static fn (WavePersonaAngle $a): array => ['usp_title' => $a->usp->title, 'color_key' => $a->usp->color_key->value, 'explanation' => $a->explanation])->values()->all(),
-        ])->values()->all()];
+        ])->values()->all()], $wave, 'personas', $market->id);
     }
 
     /**
@@ -187,13 +200,13 @@ final class SharedWaveView
         $personaUlid = $personas->pluck('ulid', 'id');
         $uspUlid = $usps->pluck('ulid', 'id');
 
-        return ['data' => [
+        return $this->withSectionMeta(['data' => [
             'usps' => $usps->map(static fn (WaveUsp $u): array => ['id' => $u->ulid, 'title' => $u->title, 'color_key' => $u->color_key->value, 'position' => $u->position])->values()->all(),
             'personas' => $personas->map(static fn (WavePersona $p): array => ['id' => $p->ulid, 'slot' => $p->slot, 'color_key' => $p->colorKey()->value, 'code' => $p->code, 'title' => $p->title, 'name' => $p->name, 'summary' => $p->summary])->values()->all(),
             'cells' => $cells->filter(static fn (WaveMatrixCell $c): bool => $personaUlid->has($c->persona_id) && $uspUlid->has($c->usp_id))
                 ->map(static fn (WaveMatrixCell $c): array => ['persona' => $personaUlid[$c->persona_id], 'usp' => $uspUlid[$c->usp_id], 'level' => $c->level->value, 'message_line' => $c->message_line])
                 ->values()->all(),
-        ]];
+        ]], $wave, 'matrix', $market->id);
     }
 
     /**
@@ -211,31 +224,40 @@ final class SharedWaveView
         $concepts = WaveConcept::query()->where('wave_id', $wave->id)->where('market_id', $market->id)->whereIn('id', $ticked)
             ->orderBy('position')->orderBy('id')->with(['persona', 'chips.usp', 'images', 'links'])->get();
         $newest = ClientAnswers::conceptLatest(array_map('intval', $concepts->modelKeys()));
+        $copies = ConceptVersions::latestOf(array_map('intval', $concepts->modelKeys()));
 
-        $rows = $concepts->map(static function (WaveConcept $c) use ($newest): array {
+        $rows = $concepts->map(function (WaveConcept $c) use ($newest, $copies, $wave): array {
             $latest = $newest[$c->id] ?? null;
+            $copy = $copies[$c->id] ?? null;
+            // PL-5.1 ruling 6: what the client reads is the newest FROZEN copy (what was put forward), never the live concept; a concept with
+            // no copy yet (rows from before copies) reads live.
+            $f = $copy === null ? null : (array) $copy->content;
 
             return [
                 'id' => $c->ulid,
                 'number' => $c->position,
-                'title' => $c->title,
+                'title' => $f === null ? $c->title : (string) $f['title'],
                 'status' => $c->status->value,
                 'decided_at' => $latest instanceof WaveConceptDecision && $c->status->value !== 'awaiting' ? $latest->recorded_at->toIso8601String() : null,
-                'persona' => ['code' => $c->persona->code, 'title' => $c->persona->title, 'color_key' => $c->persona->colorKey()->value],
-                'funnel_stage' => $c->funnel_stage?->value,
-                'funnel_note' => $c->funnel_note,
-                'angle' => $c->angle,
-                'primary_message' => $c->primary_message,
-                'hook' => $c->hook,
-                'format_visual' => $c->format_visual,
-                'key_points' => array_values($c->key_points ?? []),
-                'cta' => $c->cta,
-                'usps' => $c->chips->map(static fn ($chip): array => ['title' => $chip->usp->title, 'color_key' => $chip->usp->color_key->value])->values()->all(),
-                'images' => $c->images->filter(static fn (WaveConceptImage $i): bool => $i->status === WaveConceptImage::READY)
-                    ->map(static fn (WaveConceptImage $i): array => ['id' => $i->ulid, 'has_thumbnail' => $i->thumb_key !== null])->values()->all(),
-                'links' => $c->links->filter(static fn ($l): bool => ConceptLinkRules::isSafeHref($l->url))
-                    ->map(static fn ($l): array => ['url' => $l->url, 'title' => $l->title, 'domain' => ConceptLinkRules::domain($l->url)])->values()->all(),
-            ];
+                'persona' => $f === null ? ['code' => $c->persona->code, 'title' => $c->persona->title, 'color_key' => $c->persona->colorKey()->value] : (array) $f['persona'],
+                'funnel_stage' => $f === null ? $c->funnel_stage?->value : $f['funnel_stage'],
+                'funnel_note' => $f === null ? $c->funnel_note : $f['funnel_note'],
+                'angle' => $f === null ? $c->angle : $f['angle'],
+                'primary_message' => $f === null ? $c->primary_message : $f['primary_message'],
+                'hook' => $f === null ? $c->hook : $f['hook'],
+                'format_visual' => $f === null ? $c->format_visual : $f['format_visual'],
+                'key_points' => array_values($f === null ? ($c->key_points ?? []) : (array) $f['key_points']),
+                'cta' => $f === null ? $c->cta : $f['cta'],
+                'usps' => $f === null ? $c->chips->map(static fn ($chip): array => ['title' => $chip->usp->title, 'color_key' => $chip->usp->color_key->value])->values()->all() : array_values((array) $f['usps']),
+                'copy' => $copy === null ? null : (int) $copy->number,
+                'changed_since_approval' => $c->status->value === 'approved' && ConceptVersions::changedSince($c, $copy),
+                'images' => $f === null
+                    ? $c->images->filter(static fn (WaveConceptImage $i): bool => $i->status === WaveConceptImage::READY)->map(static fn (WaveConceptImage $i): array => ['id' => $i->ulid, 'has_thumbnail' => $i->thumb_key !== null])->values()->all()
+                    : array_values(array_map(static fn (array $i): array => ['id' => $i['ref'], 'has_thumbnail' => (bool) $i['has_thumbnail']], (array) $f['images'])),
+                'links' => $f === null
+                    ? $c->links->filter(static fn ($l): bool => ConceptLinkRules::isSafeHref($l->url))->map(static fn ($l): array => ['url' => $l->url, 'title' => $l->title, 'domain' => ConceptLinkRules::domain($l->url)])->values()->all()
+                    : array_values(array_map(static fn (array $l): array => ['url' => $l['url'], 'title' => $l['title'], 'domain' => ConceptLinkRules::domain($l['url'])], (array) $f['links'])),
+            ] + $this->facts($wave, ['kind' => 'concept', 'id' => $c->id]);
         });
 
         return [
@@ -287,7 +309,7 @@ final class SharedWaveView
             return null;
         }
 
-        return ['data' => $this->scriptBody($script, $version, $creator)];
+        return ['data' => $this->scriptBody($wave, $script, $version, $creator)];
     }
 
     /**
@@ -440,6 +462,25 @@ final class SharedWaveView
         return false;
     }
 
+    /** @param array{kind: string, id: int, market_id?: int|null, section?: string|null} $item @return array<string, mixed> */
+    private function facts(Wave $wave, array $item): array
+    {
+        return PortalItemFacts::of($wave, $item, $this->personId);
+    }
+
+    /**
+     * A section approval is SHOWN ONLY (ruling 5): its facts ride in `meta`, beside the content.
+     *
+     * @param  array<string, mixed>  $out
+     * @return array<string, mixed>
+     */
+    private function withSectionMeta(array $out, Wave $wave, string $section, ?int $marketId): array
+    {
+        $out['meta'] = $this->facts($wave, ['kind' => 'section', 'id' => 0, 'section' => $section, 'market_id' => $marketId]);
+
+        return $out;
+    }
+
     /** @return mixed the value with every object's keys sorted (a fingerprint that does not depend on key order) */
     private static function sorted(mixed $v): mixed
     {
@@ -565,7 +606,7 @@ final class SharedWaveView
                     'version' => $version->number,
                     'sent_at' => $version->sent_at->toIso8601String(),
                     'decision' => $d === null ? null : ['status' => $d->status, 'decided_at' => $d->recorded_at->toIso8601String()],
-                ];
+                ] + array_intersect_key($this->facts($wave, ['kind' => 'script', 'id' => $script->id]), ['answer' => 1, 'comments' => 1]);
             }
         }
 
@@ -584,7 +625,7 @@ final class SharedWaveView
             'has_photo' => $creator->avatar_path !== null,
             'decision' => $decision === null ? null : ['status' => $decision->status->value, 'decided_at' => $decision->recorded_at->toIso8601String()],
             'scripts' => $scripts,
-        ];
+        ] + $this->facts($wave, ['kind' => 'creator', 'id' => $slot->id]);
     }
 
     /** @return list<array{url: string, domain: string}> */
@@ -644,7 +685,7 @@ final class SharedWaveView
      *
      * @return array<string, mixed>
      */
-    private function scriptBody(WaveScript $script, WaveScriptVersion $version, Creator $creator): array
+    private function scriptBody(Wave $wave, WaveScript $script, WaveScriptVersion $version, Creator $creator): array
     {
         $c = $version->content;
         $brief = (array) ($c['brief'] ?? []);
@@ -750,6 +791,6 @@ final class SharedWaveView
             'hooks' => $hooks,
             'lines' => $lines,
             'decision' => $d === null ? null : ['status' => $d->status, 'decided_at' => $d->recorded_at->toIso8601String()],
-        ];
+        ] + $this->facts($wave, ['kind' => 'script', 'id' => $script->id]);
     }
 }
