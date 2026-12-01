@@ -1,0 +1,57 @@
+import { execSync } from 'node:child_process'
+import { mkdirSync, writeFileSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
+
+/**
+ * PL-5.1 checks, global setup. THROWAWAY DATABASE ONLY: it refuses the database named `catalyst`, prints the name it works in, then runs
+ * `migrate:fresh` and seeds `Pl51WalkSeeder` there. No feature flag is touched by the seeder; the specs switch the four on through the
+ * test helpers.
+ */
+const DB = process.env.DB_DATABASE ?? 'pl51_e2e'
+
+export default async function globalSetup(): Promise<void> {
+  if (DB === 'catalyst')
+    throw new Error('Refusing to run migrate:fresh against the database named "catalyst".')
+  if (!process.env.TEST_HELPERS_TOKEN)
+    throw new Error(
+      'TEST_HELPERS_TOKEN is required (locally: export TEST_HELPERS_TOKEN=local-dev-test-helpers-token-replace-me).',
+    )
+  console.log(`[pl51 e2e] database: ${DB}`)
+  const cwd = fileURLToPath(new URL('../../../api', import.meta.url))
+  const env = {
+    ...process.env,
+    APP_ENV: 'local',
+    CACHE_STORE: 'array',
+    DB_DATABASE: DB,
+    MEDIA_DISK_DRIVER: 'local',
+    BCRYPT_ROUNDS: '4',
+  }
+  console.log(`[pl51 e2e] migrate:fresh on ${DB}`)
+  execSync('php artisan migrate:fresh --force', { cwd, stdio: 'inherit', env })
+  console.log(`[pl51 e2e] seeding Pl51WalkSeeder on ${DB}`)
+  execSync("php artisan db:seed --class='Database\\Seeders\\Pl51WalkSeeder' --force", {
+    cwd,
+    stdio: 'inherit',
+    env,
+  })
+
+  // The ids the specs need (generated at seed time): read through tinker from a small script, written to a file the specs read.
+  mkdirSync('/tmp/pl51', { recursive: true })
+  writeFileSync(
+    '/tmp/pl51/ids.php',
+    `<?php
+$a = \\App\\Modules\\Agencies\\Models\\Agency::query()->where('slug', 'pl32-walk-agency-a')->firstOrFail();
+$b = \\App\\Modules\\Brands\\Models\\Brand::query()->where('agency_id', $a->id)->get()->keyBy('name');
+$w = \\App\\Modules\\Waves\\Models\\Wave::query()->get()->keyBy('name');
+echo 'IDS='.json_encode(['agency' => $a->ulid, 'bolt' => $b['Bolt Food']->ulid, 'snacks' => $b['Bolt Snacks']->ulid, 'wave' => $w['Scripts Wave 1']->ulid, 'snacksWave' => $w['Snacks Wave']->ulid, 'otherWave' => $w['Other Agency Wave']->ulid]).PHP_EOL;
+`,
+  )
+  const out = execSync(`php artisan tinker --execute="include '/tmp/pl51/ids.php';"`, {
+    cwd,
+    env,
+    encoding: 'utf8',
+  })
+  const line = out.split('\n').find((l) => l.startsWith('IDS='))
+  if (line === undefined) throw new Error('could not read the seeded ids')
+  writeFileSync('/tmp/pl51/ids.json', line.slice(4))
+}

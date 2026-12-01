@@ -1409,3 +1409,12 @@
 .cv-answer--head .cv-answer__line {
   justify-content: flex-end;
 }
+.cv-answer--stack .cv-answer__line {
+  align-items: flex-start;
+}
+.cv-answer--stack .cv-answer__btn {
+  align-self: stretch;
+}
+.cv-answer--stack .cv-answer__undo {
+  padding-left: 0;
+}

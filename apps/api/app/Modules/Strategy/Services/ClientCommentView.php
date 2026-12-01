@@ -24,6 +24,31 @@ final class ClientCommentView
     public const string FORMER_CONTACT = 'A former client contact';
 
     /**
+     * A box on one hook, line or picture lists only the threads that hang on it (the item-level list has them all). The counts follow.
+     *
+     * @param  array{threads: list<array<string, mixed>>, counts: array{open: int, resolved: int}}  $out
+     * @param  array<string, mixed>  $spec  the request's anchor spec (kind, block_kind, block_ref, picture_kind, picture_ref)
+     * @return array{threads: list<array<string, mixed>>, counts: array{open: int, resolved: int}}
+     */
+    public static function narrow(array $out, array $spec): array
+    {
+        $kind = (string) ($spec['kind'] ?? $spec['anchor_kind'] ?? '');
+        if ($kind !== 'script_line' && $kind !== 'picture') {
+            return $out;
+        }
+        $threads = array_values(array_filter($out['threads'], static function (array $t) use ($spec, $kind): bool {
+            $a = (array) ($t['anchor'] ?? []);
+
+            return $kind === 'script_line'
+                ? ($a['block_kind'] ?? null) === ($spec['block_kind'] ?? '') && ($a['block_ref'] ?? null) === ($spec['block_ref'] ?? '')
+                : ($a['picture_kind'] ?? null) === ($spec['picture_kind'] ?? '') && ($a['picture_ref'] ?? null) === ($spec['picture_ref'] ?? '');
+        }));
+        $resolved = count(array_filter($threads, static fn (array $t): bool => (bool) ($t['resolved'] ?? false)));
+
+        return ['threads' => $threads, 'counts' => ['open' => count($threads) - $resolved, 'resolved' => $resolved]];
+    }
+
+    /**
      * @param  array{kind: string, id: int, market_id?: int|null, section?: string|null}  $item  kind concept|creator|script|section
      * @return array{threads: list<array<string, mixed>>, counts: array{open: int, resolved: int}}
      */

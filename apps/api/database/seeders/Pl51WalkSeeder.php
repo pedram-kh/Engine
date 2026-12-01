@@ -42,7 +42,7 @@ use RuntimeException;
  * - Creators: Lucia approved by Anna, Martin "suggest another" by Ben (with his reason), Astrid awaiting.
  * - Scripts: Martin's script 1 approved by Anna and then a newer version sent (awaiting); Lucia's script 1 changes requested by Ben, with a
  *   thread on a line; Lucia's script 2 approved on the client's behalf by the manager (a required reason, a typed name).
- * - Section approvals: usps (Anna) and personas Slovakia (Ben). Shown only; no step is marked done by them.
+ * - Section answers: usps approved (Anna), personas Slovakia approved (Ben), matrix Slovakia changes requested (Ben, with a reason). Shown only; no step is marked done by them.
  * - Two client people on Bolt Food (Anna, Ben), one on Bolt Snacks (Dora), one in the second agency (Ines): from the PL-4.2 data.
  * - Internal notes with replies carrying marker strings: from the PL-4.2 data (`CANARY_NOTE`, `CANARY_NOTE_REPLY`).
  */
@@ -66,6 +66,8 @@ final class Pl51WalkSeeder extends Seeder
 
             return;
         }
+
+        $this->giveBlocksTheirRefs();
 
         $agency = Agency::query()->where('slug', Pl32WalkSeeder::AGENCY_A_SLUG)->firstOrFail();
         $brand = Brand::query()->where('agency_id', $agency->id)->where('name', 'Bolt Food')->firstOrFail();
@@ -120,6 +122,7 @@ final class Pl51WalkSeeder extends Seeder
         $view = app(SharedWaveView::class);
         $answers->section($brand, $wave, 'usps', null, (string) $view->sectionHash($wave, 'usps', null), 'approved', $anna);
         $answers->section($brand, $wave, 'personas', $sk, (string) $view->sectionHash($wave, 'personas', $sk), 'approved', $ben);
+        $answers->section($brand, $wave, 'matrix', $sk, (string) $view->sectionHash($wave, 'matrix', $sk), 'changes_requested', $ben, 'Two of the cells feel wrong for Slovakia.');
 
         // Comment threads: on a concept (open, resolved, from two people), on a picture, on a script line, on a creator.
         $one = $concept('One Order, No Drama');
@@ -129,7 +132,7 @@ final class Pl51WalkSeeder extends Seeder
         $comments->resolve($brand, $wave, $done->ulid, ClientActor::agency($admin));
         $copyImage = WaveConceptVersionImage::query()->whereIn('version_id', DB::table('wave_concept_versions')->where('concept_id', $one->id)->select('id'))->orderByDesc('id')->first();
         if ($copyImage !== null) {
-            $comments->post($brand, $wave, $this->anchor($wave, ['kind' => 'picture', 'picture_kind' => 'concept', 'concept' => $one->ulid, 'picture_ref' => $copyImage->ulid]), self::MARK.': the colours are too cold.', $anna, (string) Str::uuid());
+            $comments->post($brand, $wave, $this->anchor($wave, ['kind' => 'picture', 'picture_kind' => 'concept', 'concept' => $one->ulid, 'picture_ref' => (string) $copyImage->image_ulid]), self::MARK.': the colours are too cold.', $anna, (string) Str::uuid());
         }
         $comments->post($brand, $wave, $this->anchor($wave, ['kind' => 'concept', 'concept' => $concept('The Fair Price Feast')->ulid]), self::MARK.': we need a price proof here.', $ben, (string) Str::uuid());
         $line = collect((array) (WaveScriptVersion::query()->withoutGlobalScopes()->where('script_id', $lucia1->id)->orderByDesc('number')->first()?->content['lines'] ?? []))->first();
@@ -138,13 +141,38 @@ final class Pl51WalkSeeder extends Seeder
         }
         $comments->post($brand, $wave, $this->anchor($wave, ['kind' => 'creator', 'creator' => $slot('Astrid Lindqvist')->ulid]), self::MARK.': is Astrid free in March?', $anna, (string) Str::uuid());
 
-        $this->say('PL-5.1 walk data: concepts awaiting, approved, changes requested and approved-then-edited; creators approved, "suggest another" and awaiting; scripts approved-then-new-version, changes requested and on behalf; two section approvals; comment threads from Anna and Ben.');
+        $this->say('PL-5.1 walk data: concepts awaiting, approved, changes requested and approved-then-edited; creators approved, "suggest another" and awaiting; scripts approved-then-new-version, changes requested and on behalf; two section approvals and one section with changes requested; comment threads from Anna and Ben.');
     }
 
     /**
      * @param  array<string, mixed>  $spec
      * @return array<string, mixed>
      */
+    /**
+     * The older walk seeders wrote some script versions straight into the table, without the block ids a real "send" stores. A comment on
+     * a hook or a line hangs on that id, so give those versions the ids of their hook and line rows (matched by position).
+     */
+    private function giveBlocksTheirRefs(): void
+    {
+        foreach (WaveScriptVersion::query()->withoutGlobalScopes()->get() as $version) {
+            $content = (array) $version->content;
+            $hooks = DB::table('wave_script_hooks')->where('script_id', $version->script_id)->pluck('ulid', 'position')->all();
+            $lines = DB::table('wave_script_lines')->where('script_id', $version->script_id)->pluck('ulid', 'position')->all();
+            $changed = false;
+            foreach (['hooks' => $hooks, 'lines' => $lines] as $key => $rows) {
+                foreach ((array) ($content[$key] ?? []) as $i => $block) {
+                    if (! isset($block['ref']) && isset($block['position'], $rows[$block['position']])) {
+                        $content[$key][$i]['ref'] = $rows[$block['position']];
+                        $changed = true;
+                    }
+                }
+            }
+            if ($changed) {
+                $version->forceFill(['content' => $content])->save();
+            }
+        }
+    }
+
     private function anchor(Wave $wave, array $spec): array
     {
         return ClientComments::resolveAnchor($wave, $spec) ?? throw new RuntimeException('Pl51WalkSeeder: an anchor did not resolve: '.json_encode($spec));

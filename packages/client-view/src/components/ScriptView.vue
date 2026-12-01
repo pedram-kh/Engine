@@ -222,7 +222,6 @@ function hasText(m: Record<string, string>): boolean {
           }"
           eager
           copy-word="version"
-          data-test="cv-hook-comments"
           @changed="answered"
           @gone="emit('gone')"
           @unauthorized="emit('unauthorized')"
@@ -305,7 +304,6 @@ function hasText(m: Record<string, string>): boolean {
           }"
           eager
           copy-word="version"
-          data-test="cv-line-comments"
           @changed="answered"
           @gone="emit('gone')"
           @unauthorized="emit('unauthorized')"

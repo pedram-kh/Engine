@@ -49,7 +49,7 @@ final class ClientCommentController
         /** @var User $user */
         $user = $request->user();
 
-        return response()->json(['data' => ClientCommentView::forItem($model, $this->item($anchor), null, $user)]);
+        return response()->json(['data' => ClientCommentView::narrow(ClientCommentView::forItem($model, $this->item($anchor), null, $user), $anchor)]);
     }
 
     public function store(Request $request, Agency $agency, Brand $brand, string $wave): JsonResponse

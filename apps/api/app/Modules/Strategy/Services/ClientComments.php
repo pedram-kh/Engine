@@ -101,7 +101,7 @@ final class ClientComments
                 if ($pictureKind === 'concept') {
                     $concept = WaveConcept::query()->where('wave_id', $wave->id)->where('ulid', (string) ($spec['concept'] ?? ''))->first();
                     $version = $concept === null ? null : ConceptVersions::latest($concept);
-                    if ($concept === null || $version === null || ! WaveConceptVersionImage::query()->where('version_id', $version->id)->where('ulid', $ref)->exists()) {
+                    if ($concept === null || $version === null || ! WaveConceptVersionImage::query()->where('version_id', $version->id)->where('image_ulid', $ref)->exists()) {
                         return null;
                     }
 

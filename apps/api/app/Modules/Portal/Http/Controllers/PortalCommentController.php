@@ -43,7 +43,7 @@ final class PortalCommentController
             return PortalResponse::notFound();
         }
         $person = $this->person($request);
-        $out = ClientCommentView::forItem($w, $target['item'], $person->id, null);
+        $out = ClientCommentView::narrow(ClientCommentView::forItem($w, $target['item'], $person->id, null), $request->query());
         $since = $this->lastVisit($person, $w);
         $out['threads'] = $this->flagNew($out['threads'], $since);
 

@@ -36,9 +36,7 @@ function step(by: number): void {
 }
 function onKey(e: KeyboardEvent): void {
   if (e.key === 'Escape') {
-    e.preventDefault()
-    e.stopPropagation()
-    emit('close')
+    // handled once, by the document listener
   } else if (e.key === 'ArrowRight') step(1)
   else if (e.key === 'ArrowLeft') step(-1)
   else if (e.key === 'Tab') {
@@ -57,12 +55,22 @@ function onKey(e: KeyboardEvent): void {
   }
 }
 
+/** Escape closes the viewer wherever the focus is (after a send the focused button is gone, and the focus falls to the page). */
+function onDocumentKey(e: KeyboardEvent): void {
+  if (e.key === 'Escape' && !e.defaultPrevented) {
+    e.preventDefault()
+    emit('close')
+  }
+}
+
 onMounted(async () => {
+  document.addEventListener('keydown', onDocumentKey)
   opener = document.activeElement instanceof HTMLElement ? document.activeElement : null
   await nextTick()
   dialog.value?.querySelector<HTMLElement>('[data-test="cv-viewer-close"]')?.focus()
 })
 onBeforeUnmount(() => {
+  document.removeEventListener('keydown', onDocumentKey)
   if (opener !== null && opener.isConnected) opener.focus()
 })
 </script>
@@ -97,12 +105,7 @@ onBeforeUnmount(() => {
         @unauthorized="emit('unauthorized')"
       />
     </div>
-    <div
-      v-if="current()?.anchor"
-      class="cv-viewer__comments"
-      data-test="cv-viewer-comments"
-      @keydown.esc.stop="emit('close')"
-    >
+    <div v-if="current()?.anchor" class="cv-viewer__comments" data-test="cv-viewer-comments">
       <CommentsBox
         :key="`${current()?.name}${index}`"
         :api="api"

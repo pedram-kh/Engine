@@ -270,6 +270,12 @@ it('comments on a creator, a section and a script line carry their anchors', fun
     $hook = $w['anna']->post("waves/{$wv}/comments", ['kind' => 'script_line', 'block_kind' => 'hook', 'block_ref' => $script['hooks'][0]['ref'], 'body' => 'On a hook', 'request_id' => (string) Str::uuid()] + $base)->assertCreated();
     $line = $w['anna']->post("waves/{$wv}/comments", ['kind' => 'script_line', 'block_kind' => 'line', 'block_ref' => $script['lines'][0]['ref'], 'body' => 'On a line', 'request_id' => (string) Str::uuid()] + $base)->assertCreated();
     expect($hook->json('data.thread.anchor.block_ref'))->toBe($script['hooks'][0]['ref'])->and($line->json('data.thread.anchor.block_kind'))->toBe('line');
+    // A box on one hook lists that hook's threads only; the script's own list has them all.
+    $q = http_build_query(['kind' => 'script_line', 'block_kind' => 'hook', 'block_ref' => $script['hooks'][0]['ref']] + $base);
+    $one = $w['anna']->get("waves/{$wv}/comments?{$q}")->assertOk();
+    $all = $w['anna']->get("waves/{$wv}/comments?".http_build_query(['kind' => 'script'] + $base))->assertOk();
+    expect(array_column($one->json('data.threads'), 'id'))->toBe([$hook->json('data.thread.id')])->and($one->json('data.counts'))->toBe(['open' => 1, 'resolved' => 0])
+        ->and(count($all->json('data.threads')))->toBeGreaterThanOrEqual(3);
     $fixed = '{"errors":[{"status":"404","code":"not_found","title":"Not found."}]}';
     $wrongKind = $w['anna']->post("waves/{$wv}/comments", ['kind' => 'script_line', 'block_kind' => 'line', 'block_ref' => $script['hooks'][0]['ref'], 'body' => 'x', 'request_id' => (string) Str::uuid()] + $base);
     $otherScript = $w['anna']->post("waves/{$wv}/comments", ['kind' => 'script_line', 'block_kind' => 'hook', 'block_ref' => $script['hooks'][0]['ref'], 'body' => 'x', 'request_id' => (string) Str::uuid(), 'script' => '01ARZ3NDEKTSV4RRFFQ69G5FAV'] + $base);
@@ -333,4 +339,16 @@ it('a comment id of another wave or of a thread that is no longer shared is the 
     $r = $w['anna']->post("waves/{$w['wave']->ulid}/comments/{$root}/replies", ['body' => 'late', 'request_id' => (string) Str::uuid()]);
     expect([$r->getStatusCode(), $r->getContent()])->toBe([404, '{"errors":[{"status":"404","code":"not_found","title":"Not found."}]}']);
     $w['anna']->post("waves/{$w['wave']->ulid}/comments/01ARZ3NDEKTSV4RRFFQ69G5FAV/resolve", ['request_id' => (string) Str::uuid()])->assertNotFound();
+});
+
+it('a comment on a picture takes the picture id the reads give, for a concept and for a script, and lists on that picture only', function (): void {
+    $w = pl51cWorld();
+    $wv = $w['wave']->ulid;
+    $concepts = PortalJson::rows($w['anna']->get("waves/{$wv}/markets/{$w['sk']}/concepts"));
+    $withPicture = collect($concepts)->first(fn (array $c): bool => ($c['images'] ?? []) !== []) ?? throw new RuntimeException('No concept has a picture.');
+    $spec = ['kind' => 'picture', 'market' => $w['sk'], 'concept' => $withPicture['id'], 'picture_kind' => 'concept', 'picture_ref' => $withPicture['images'][0]['id']];
+    $made = $w['anna']->post("waves/{$wv}/comments", $spec + ['body' => 'On a picture', 'request_id' => (string) Str::uuid()])->assertCreated();
+    expect($made->json('data.thread.anchor.kind'))->toBe('picture')->and($made->json('data.thread.anchor.picture_ref'))->toBe($withPicture['images'][0]['id']);
+    $list = $w['anna']->get("waves/{$wv}/comments?".http_build_query($spec))->assertOk();
+    expect(array_column($list->json('data.threads'), 'id'))->toBe([$made->json('data.thread.id')]);
 });
