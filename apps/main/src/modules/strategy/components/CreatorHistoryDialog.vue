@@ -8,7 +8,12 @@ import { ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import { strategyApi, type WaveScope } from '../api/strategy.api'
+import { useClientFeatures } from '../client/useClientFeatures'
+import { rowOfCreator, whoLabel } from '../client/standing'
 import { strategyErrorMessage } from '../strategyErrors'
+
+const rowOf = rowOfCreator
+const clientOn = useClientFeatures()
 
 const props = defineProps<{ modelValue: boolean; scope: WaveScope; row: WaveCreatorSlot | null }>()
 const emit = defineEmits<{ 'update:modelValue': [value: boolean] }>()
@@ -64,13 +69,20 @@ watch(
             class="history__item"
             :data-test="`creator-history-${d.id}`"
           >
-            <div class="history__head">
+            <div v-if="!clientOn" class="history__head">
               {{ t(`app.strategy.creators.decision.status.${d.status}`, { name: d.client_name }) }}
             </div>
+            <div v-else class="history__head" data-test="creator-history-who">
+              {{ t(`app.strategy.standing.status.${rowOf(d).status}`) }} ·
+              {{ whoLabel(rowOf(d), t) }}
+            </div>
+            <p v-if="clientOn && d.by === 'agency' && d.behalf_reason" class="history__text">
+              {{ t('app.strategy.standing.reason', { reason: d.behalf_reason }) }}
+            </p>
             <p v-if="d.comment || d.note" class="history__text">{{ d.comment ?? d.note }}</p>
             <span class="history__meta">
               {{ new Date(d.recorded_at).toLocaleString() }}
-              <template v-if="d.recorded_by"> · {{ d.recorded_by }}</template>
+              <template v-if="!clientOn && d.recorded_by"> · {{ d.recorded_by }}</template>
             </span>
           </li>
         </ol>

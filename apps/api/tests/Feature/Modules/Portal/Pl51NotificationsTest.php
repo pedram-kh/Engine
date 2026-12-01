@@ -93,7 +93,7 @@ it('a client comment notifies; a reply joins the same thread; no comment text an
     $rows = Notification::query()->where('type', NotificationType::WaveClientCommentPosted->value)->get();
     expect($rows)->not->toBeEmpty();
     foreach ($rows as $row) {
-        expect(array_keys($row->data ?? []))->toEqualCanonicalizing(['wave_ulid', 'brand_ulid', 'market', 'anchor', 'comment_ulid', 'is_reply'])
+        expect(array_keys($row->data ?? []))->toEqualCanonicalizing(['wave_ulid', 'brand_ulid', 'market', 'anchor', 'subject', 'item', 'comment_ulid', 'is_reply'])
             ->and(json_encode($row->toArray()))->not->toContain('ZZ-COMMENT-MARKER');
     }
     Mail::assertQueued(ClientActivityMail::class);

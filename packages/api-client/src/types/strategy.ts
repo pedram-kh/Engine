@@ -157,6 +157,8 @@ export interface StrategyNoteResource {
     market: string | null
     /** The script's ulid when the note belongs to one script (PL-3.3); null for the step's own thread. */
     script?: string | null
+    /** PL-5.1: the note this one answers (a reply); null for a note that starts a thread. */
+    parent?: string | null
     body: string
     /** Null when the author has left: `author_is_former` is then true and no name is sent. */
     author: { id: string; name: string } | null
@@ -493,7 +495,18 @@ export interface ConceptLink {
   domain: string
 }
 
-export interface ConceptDecision {
+/**
+ * PL-5.1 2.1: whose answer this is. `client`: a client person (their name is `client_name`). `agency`: recorded on the client's behalf
+ * (`behalf_reason` is why; `client_name` is who at the client said it, possibly empty). `answer_status` keeps `withdrawn` (an undone answer).
+ */
+export interface ClientAnswerWho {
+  by: 'client' | 'agency'
+  behalf_reason: string | null
+  answer_status: string
+  copy: number | null
+}
+
+export interface ConceptDecision extends ClientAnswerWho {
   id: string
   status: 'approved' | 'changes_requested'
   client_name: string
@@ -502,6 +515,15 @@ export interface ConceptDecision {
   source: string
   recorded_at: string
   recorded_by: { id: string; name: string } | null
+}
+
+/** Where a concept stands with the client: the newest copy sent, whether the live text differs, open client comments. */
+export interface ConceptClientState {
+  copy: number | null
+  sent_at: string | null
+  unsent: boolean
+  changed_since_approval: boolean
+  open_comments: number
 }
 
 export interface WaveConceptResource {
@@ -528,7 +550,7 @@ export interface WaveConceptResource {
     images: ConceptImage[]
     links: ConceptLink[]
     decision: ConceptDecision | null
-    reset_to_awaiting: boolean
+    client: ConceptClientState
     created_at: string
     updated_at: string
   }
@@ -565,7 +587,10 @@ export interface ConceptPayload {
 
 export interface ConceptDecisionPayload {
   status: 'approved' | 'changes_requested'
-  client_name: string
+  /** Who at the client said it; optional. */
+  client_name?: string | null
+  /** Why the agency records this for the client; required. */
+  reason: string
   note?: string | null
   comment?: string | null
 }
@@ -580,7 +605,7 @@ export interface ConceptImageInitResponse {
 }
 export interface ConceptImageEnvelope {
   data: ConceptImage
-  meta: { reset_to_awaiting: boolean }
+  meta: Record<string, never>
 }
 export interface ConceptLinkPayload {
   url?: string
@@ -588,9 +613,37 @@ export interface ConceptLinkPayload {
 }
 export interface ConceptLinkEnvelope {
   data: ConceptLink
-  meta: { reset_to_awaiting: boolean }
+  meta: Record<string, never>
 }
-/** What deleting an image or a link answers: whether the concept went back to Awaiting. */
+/** What deleting an image or a link answers. */
 export interface ConceptResetResponse {
-  meta: { reset_to_awaiting: boolean }
+  meta: Record<string, never>
+}
+
+/** PL-5.1 2.1: the standing and history of one strategy section (USPs; personas and matrix per market). */
+export interface SectionClientAnswer {
+  section: 'usps' | 'personas' | 'matrix'
+  market: string | null
+  standing: 'approved' | 'changes_requested' | null
+  changed_since_approval: boolean
+  history: {
+    id: string
+    section: string
+    market: string | null
+    status: 'approved' | 'changes_requested' | 'withdrawn'
+    by: 'client' | 'agency'
+    client_name: string
+    behalf_reason: string | null
+    reason: string | null
+    recorded_by: string | null
+    recorded_at: string
+  }[]
+}
+
+export interface SectionAnswerPayload {
+  status: 'approved' | 'changes_requested' | 'withdrawn'
+  market?: string | null
+  reason: string
+  client_name?: string | null
+  comment?: string | null
 }

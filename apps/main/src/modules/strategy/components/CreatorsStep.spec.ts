@@ -629,7 +629,7 @@ describe('CreatorsStep (PL-3.1)', () => {
       expect(admin.find(`[data-test="creator-decide-${SLOT_ID(1)}"]`).exists()).toBe(true)
     })
 
-    it('Approved needs a name; Suggest another needs a name and a comment; nothing is sent until both are there', async () => {
+    it('Approved needs a reason (the name is optional); nothing is sent until it is there', async () => {
       const data = makeCreatorsData([sk(1), makeCreatorMarket('RO', [])])
       vi.mocked(strategyApi.decideCreator).mockResolvedValue({
         data,
@@ -644,10 +644,14 @@ describe('CreatorsStep (PL-3.1)', () => {
 
       type('[data-test="creator-decision-name"] input', 'Jana Nováková')
       await click('[data-test="creator-decision-save"]')
+      expect(strategyApi.decideCreator).not.toHaveBeenCalled()
+      type('[data-test="creator-decision-reason"] textarea', 'Approved by phone')
+      await click('[data-test="creator-decision-save"]')
       expect(strategyApi.decideCreator).toHaveBeenCalledTimes(1)
       expect(vi.mocked(strategyApi.decideCreator).mock.calls[0]?.[2]).toMatchObject({
         status: 'approved',
         client_name: 'Jana Nováková',
+        reason: 'Approved by phone',
       })
     })
 
@@ -668,10 +672,14 @@ describe('CreatorsStep (PL-3.1)', () => {
 
       type('[data-test="creator-decision-comment"] textarea', 'Someone closer to the brand')
       await click('[data-test="creator-decision-save"]')
+      expect(strategyApi.decideCreator).not.toHaveBeenCalled()
+      type('[data-test="creator-decision-reason"] textarea', 'Email from the client')
+      await click('[data-test="creator-decision-save"]')
       expect(vi.mocked(strategyApi.decideCreator).mock.calls[0]?.[2]).toMatchObject({
         status: 'suggest_another',
         client_name: 'Jana Nováková',
         comment: 'Someone closer to the brand',
+        reason: 'Email from the client',
       })
     })
 
@@ -686,6 +694,10 @@ describe('CreatorsStep (PL-3.1)', () => {
             note: null,
             comment: HOSTILE,
             recorded_by: 'Ada',
+            by: 'client',
+            behalf_reason: null,
+            answer_status: 'approved',
+            copy: null,
             recorded_at: '2026-11-02T09:00:00.000000Z',
           },
         }),
@@ -708,6 +720,10 @@ describe('CreatorsStep (PL-3.1)', () => {
             note: HOSTILE,
             comment: null,
             recorded_by: 'Ada',
+            by: 'client',
+            behalf_reason: null,
+            answer_status: 'approved',
+            copy: null,
             recorded_at: '2026-11-02T09:00:00.000000Z',
           },
         ],

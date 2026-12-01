@@ -59,7 +59,10 @@ describe('ClientPreviewPage (PL-4.2)', () => {
     vi.clearAllMocks()
     vi.mocked(wavesApi.show).mockResolvedValue({ data: makeWave() })
     fake.header.mockResolvedValue(HEADER)
-    fake.usps.mockResolvedValue({ audience_title: null, usps: [] })
+    fake.usps.mockResolvedValue({
+      data: { audience_title: null, usps: [] },
+      meta: { answer: null, history: [], comments: { open: 0, resolved: 0 } },
+    })
   })
 
   it('flags off: goes back to the wave and asks nothing', async () => {

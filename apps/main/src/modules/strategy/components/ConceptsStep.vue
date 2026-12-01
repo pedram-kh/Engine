@@ -23,13 +23,14 @@ import { CEmptyState } from '@catalyst/ui'
 import { computed, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
+import { useFocusFromRoute } from '../client/useFocusFromRoute'
+import { useClientFeatures } from '../client/useClientFeatures'
 import { provideMarkets } from '../useMarkets'
 import MarketTabs from './MarketTabs.vue'
 import { useRoute, useRouter } from 'vue-router'
 
 import { strategyApi } from '../api/strategy.api'
 import { bannerState, marketCounts, nextFunnelNote, showUnderMinimum } from '../conceptsLogic'
-import { provideConfirmReset } from '../composables/confirmReset'
 import { useStrategyContext } from '../composables/useStrategyContext'
 import { nearLimit } from '../limitLogic'
 import { isGone, strategyErrorMessage } from '../strategyErrors'
@@ -47,7 +48,7 @@ const props = defineProps<{
 const dir = provideMarkets(() => props.summary)
 const emit = defineEmits<{ changed: [] }>()
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
 const route = useRoute()
 const router = useRouter()
 const { brandId, waveId, scope, canDecide } = useStrategyContext()
@@ -87,7 +88,19 @@ const tileText = computed(() => {
     return `${t('app.strategy.concepts.upTo', { max })} · ${t('app.strategy.limit.placesLeft', { count: max - total.value })}`
   return t('app.strategy.concepts.tile', { count: total.value })
 })
+const clientOn = useClientFeatures()
+useFocusFromRoute(() => !loading.value && !failed.value)
 const banner = computed(() => bannerState(counts.value))
+/** The newest "sent to the client" date among the market's concepts (the banner shows it, frame 13:4412). */
+const lastSent = computed(() => {
+  const dates = concepts.value
+    .map((c) => c.attributes.client.sent_at)
+    .filter((d): d is string => d !== null)
+  const latest = dates.sort().at(-1)
+  return latest === undefined
+    ? null
+    : new Intl.DateTimeFormat(locale.value, { dateStyle: 'medium' }).format(new Date(latest))
+})
 const underMinimum = computed(() =>
   showUnderMinimum(counts.value, limits.value.concept_min_recommended),
 )
@@ -172,25 +185,6 @@ async function reload(): Promise<void> {
   emit('changed')
 }
 
-// A1 — the reset confirmation ------------------------------------------------------------------------------
-const resetOpen = ref(false)
-let resetResolve: ((ok: boolean) => void) | null = null
-function settleReset(ok: boolean): void {
-  resetOpen.value = false
-  const r = resetResolve
-  resetResolve = null
-  r?.(ok)
-}
-function confirmFor(c: WaveConceptResource): Promise<boolean> {
-  if (c.attributes.status !== 'approved') return Promise.resolve(true)
-  settleReset(false)
-  return new Promise<boolean>((resolve) => {
-    resetResolve = resolve
-    resetOpen.value = true
-  })
-}
-provideConfirmReset(confirmFor)
-
 // Dialogs --------------------------------------------------------------------------------------------------
 const dialogOpen = ref(false)
 const editing = ref<WaveConceptResource | null>(null)
@@ -241,10 +235,18 @@ async function duplicate(c: WaveConceptResource): Promise<void> {
   })
 }
 
+async function send(c: WaveConceptResource): Promise<void> {
+  const s = scope.value
+  if (s === null) return
+  await withBusy(c.id, async () => {
+    await strategyApi.sendConcept(s, c.id)
+    await reload()
+  })
+}
+
 async function setStage(c: WaveConceptResource, stage: FunnelStage | null): Promise<void> {
   const s = scope.value
   if (s === null) return
-  if (!(await confirmFor(c))) return
   await withBusy(c.id, async () => {
     await strategyApi.updateConcept(s, c.id, {
       funnel_stage: stage,
@@ -302,6 +304,9 @@ const deleteBody = computed(() => {
         <p class="step-head__sub">
           {{ t('app.strategy.concepts.subtitle', { max: limits.concept_max_per_market }) }}
         </p>
+        <p v-if="clientOn" class="step-head__sub" data-test="concepts-send-help">
+          {{ t('app.strategy.client.sendHelp') }}
+        </p>
       </div>
       <div class="step-head__actions">
         <v-btn
@@ -346,6 +351,12 @@ const deleteBody = computed(() => {
           }}
         </template>
       </span>
+      <span
+        v-if="clientOn && lastSent"
+        class="concepts-banner__sent"
+        data-test="concepts-banner-sent"
+        >{{ t('app.strategy.client.bannerSent', { date: lastSent }) }}</span
+      >
       <v-btn
         v-if="canDecide"
         variant="outlined"
@@ -465,6 +476,7 @@ const deleteBody = computed(() => {
           :busy="busyIds.includes(c.id)"
           @edit="openEdit"
           @decide="openDecision"
+          @send="send"
           @duplicate="duplicate"
           @remove="askDelete"
           @stage="setStage"
@@ -517,22 +529,6 @@ const deleteBody = computed(() => {
       :busy="deleteBusy"
       :error="deleteError"
       @confirm="confirmDelete"
-    />
-    <StrategyConfirmDialog
-      :model-value="resetOpen"
-      test-id="concept-reset-dialog"
-      :title="t('app.strategy.concepts.reset.title')"
-      :body="t('app.strategy.concepts.reset.body')"
-      :confirm-label="t('app.strategy.concepts.reset.confirm')"
-      confirm-color="primary"
-      :busy="false"
-      :error="null"
-      @update:model-value="
-        (v: boolean) => {
-          if (!v) settleReset(false)
-        }
-      "
-      @confirm="settleReset(true)"
     />
   </section>
 </template>

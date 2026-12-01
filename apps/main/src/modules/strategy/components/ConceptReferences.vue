@@ -4,8 +4,8 @@
  * title and domain; https only, opened in a new tab with `rel="noopener noreferrer"`). The count and size limits are shown
  * before any byte moves, and a refused file produces a message, not a request.
  *
- * Each change here (an image added or removed, a link added, edited or removed) sends an Approved concept back to
- * Awaiting client; the first one asks (`useConfirmReset`), and Cancel changes nothing.
+ * Each change here (an image added or removed, a link added, edited or removed) leaves an approval standing; the concept shows
+ * "changed since approval" until the new version is sent (PL-5.1).
  */
 import type {
   ConceptImage,
@@ -18,7 +18,6 @@ import { useI18n } from 'vue-i18n'
 
 import { strategyApi, type WaveScope } from '../api/strategy.api'
 import { formatMegabytes, safeHref } from '../conceptsLogic'
-import { useConfirmReset } from '../composables/confirmReset'
 import { useConceptImageUpload } from '../composables/useConceptImageUpload'
 import { strategyErrorMessage } from '../strategyErrors'
 import ConceptImageTile from './ConceptImageTile.vue'
@@ -33,7 +32,6 @@ const props = defineProps<{
 const emit = defineEmits<{ changed: [] }>()
 
 const { t } = useI18n()
-const confirmReset = useConfirmReset()
 const a = computed(() => props.concept.attributes)
 const picker = ref<HTMLInputElement | null>(null)
 const viewing = ref<ConceptImage | null>(null)
@@ -56,7 +54,6 @@ const upload = useConceptImageUpload({
     bytes: props.limits.image_total_bytes,
   }),
   t: (k, n) => t(k, n ?? {}),
-  beforeStart: () => confirmReset(props.concept),
   onUploaded: () => emit('changed'),
 })
 
@@ -79,7 +76,6 @@ async function onPicked(e: Event): Promise<void> {
 
 async function removeImage(image: ConceptImage): Promise<void> {
   error.value = null
-  if (!(await confirmReset(props.concept))) return
   removing.value = image.id
   try {
     await strategyApi.removeImage(props.scope, props.concept.id, image.id)
@@ -93,13 +89,11 @@ async function removeImage(image: ConceptImage): Promise<void> {
 
 async function openLinkDialog(link: ConceptLink | null): Promise<void> {
   error.value = null
-  if (!(await confirmReset(props.concept))) return
   editingLink.value = link
   linkOpen.value = true
 }
 async function removeLink(link: ConceptLink): Promise<void> {
   error.value = null
-  if (!(await confirmReset(props.concept))) return
   removing.value = link.id
   try {
     await strategyApi.removeLink(props.scope, props.concept.id, link.id)

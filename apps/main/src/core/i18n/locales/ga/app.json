@@ -860,7 +860,9 @@
             "manual": "Manual move",
             "auto": "Automation",
             "from": "from",
-            "to": "to"
+            "to": "to",
+            "whySelected": "cruthaitheoir formheasta agus cuireadh glactha",
+            "whyReverted": "formheas tarraingthe siar nó athraithe, ar ais go Cuireadh"
           }
         },
         "wave": {
@@ -2067,7 +2069,7 @@
         },
         "menu": {
           "edit": "Cuir in eagar",
-          "decide": "Taifead cinneadh an chliaint",
+          "decide": "Taifead thar ceann an chliaint",
           "duplicate": "Dúbail",
           "delete": "Scrios",
           "deleteDecided": "Riarthóir nó bainisteoir amháin"
@@ -2075,7 +2077,7 @@
         "banner": {
           "counts": "{approved} as {total} ceadaithe · {awaiting} ag fanacht leis an gcliant · {changes} le hathruithe iarrtha",
           "allApproved": "Gach coincheap ceadaithe ({total})",
-          "record": "Taifead cinneadh an chliaint"
+          "record": "Taifead thar ceann an chliaint"
         },
         "card": {
           "number": "Coincheap {n}",
@@ -2128,11 +2130,6 @@
           "title": "An scriosfar an coincheap {title}?",
           "body": "Scriosfar an coincheap, a íomhánna agus a naisc. Ní féidir é seo a chealú.",
           "bodyDecided": "Scriostar cinneadh an chliaint leis."
-        },
-        "reset": {
-          "title": "An gcealófar ceadú an chliaint?",
-          "body": "Tá an coincheap seo ceadaithe. Má athraíonn tú é, filleann sé ar “Ag fanacht leis an gcliant” agus cealaítear ceadú an chliaint.",
-          "confirm": "Athraigh agus cealaigh an ceadú"
         },
         "images": {
           "label": "Íomhánna",
@@ -2235,7 +2232,10 @@
         "open": "Nótaí ({count})",
         "sheetTitle": "Nótaí · {market}",
         "expand": "Leathnaigh na nótaí",
-        "collapse": "Laghdaigh na nótaí"
+        "collapse": "Laghdaigh na nótaí",
+        "reply": "Freagair",
+        "replyPlaceholder": "Freagair an nóta seo (inmheánach, ní fheiceann an cliant riamh é)",
+        "replySend": "Freagair"
       },
       "creators": {
         "title": "Cruthaitheoirí · {market}",
@@ -2713,6 +2713,52 @@
             "waiting": "Ag fanacht"
           }
         }
+      },
+      "behalf": {
+        "name": "Cé ag an gcliant a dúirt é (roghnach)",
+        "reason": "Cén fáth a bhfuil tú á thaifeadadh",
+        "reasonHint": "Riachtanach. Fanann sé sa stair, m.sh. „Formheasta ar an bhfón an 3 Bealtaine“.",
+        "title": "Taifead thar ceann an chliaint",
+        "button": "Taifead thar ceann an chliaint",
+        "comment": "Nóta tráchta",
+        "shownOnly": "Ní thaispeántar freagraí na ranganna ach amháin. Ní athraíonn aon rud eile.",
+        "why": {
+          "reason": "Scríobh cén fáth a bhfuil tú ag taifeadadh an fhreagra seo.",
+          "reasonAndComment": "Scríobh cén fáth a bhfuil tú ag taifeadadh an fhreagra seo agus cad a d'iarr an cliant a athrú."
+        }
+      },
+      "standing": {
+        "status": {
+          "approved": "Formheasta",
+          "changes_requested": "Athruithe iarrtha",
+          "suggest_another": "Mol duine eile",
+          "withdrawn": "Tarraingthe siar"
+        },
+        "recordedBy": "Taifeadta thar ceann an chliaint ag {user}",
+        "saidBy": "a dúirt {name}",
+        "reason": "Cúis: {reason}",
+        "none": "Níl aon fhreagra ón gcliant fós",
+        "history": "Taispeáin an stair",
+        "hideHistory": "Folaigh an stair",
+        "loading": "Á luchtú…",
+        "copy": "cóip {number}",
+        "version": "leagan {number}",
+        "sectionTitle": "Freagra an chliaint ar an rannán seo"
+      },
+      "client": {
+        "changedPill": "Formheasta · athraithe ó formheasadh",
+        "changedSince": "Formheasadh é seo agus athraíodh ina dhiaidh sin é. Bhain an formheas leis an gcóip níos luaithe. Níl aon rud faoi ghlas.",
+        "notSent": "Níor seoladh chuig an gcliant fós",
+        "sentLine": "Seoladh cóip {number} ar {date}",
+        "unsent": "Níor seoladh na hathruithe",
+        "send": "Seol chuig an gcliant",
+        "sendNew": "Seol leagan nua",
+        "sendHelp": "Má thiceálann tú coincheap sa phainéal comhroinnte, bíonn sé le feiceáil don chliant. Seolann „Seol chuig an gcliant“ an chóip chruinn a bhfreagraíonn an cliant di; seol arís tar éis eagarthóireachta.",
+        "bannerSent": "Seoladh go deireanach {date}",
+        "markUnknown": "Cuid eile",
+        "markOpen": "{label}: {count} nóta tráchta | {label}: {count} nótaí tráchta",
+        "markTitle": "{count} nóta tráchta cliaint | {count} nótaí tráchta cliaint",
+        "lineLabel": "Líne {number}"
       }
     },
     "clientAccess": {

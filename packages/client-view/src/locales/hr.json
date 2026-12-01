@@ -234,6 +234,10 @@
       "rate": "Previše komentara u kratkom vremenu. Pričekajte trenutak.",
       "limit": "Ovdje ima previše komentara.",
       "invalid": "Nije moguće spremiti. Provjerite što ste napisali."
-    }
+    },
+    "visibleToClient": "Vidljivo klijentu",
+    "removeText": "Ukloni tekst",
+    "removeAsk": "Ukloniti tekst ovog komentara? Komentar ostaje, označen kao uklonjen.",
+    "removeYes": "Ukloni tekst"
   }
 }

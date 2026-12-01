@@ -234,6 +234,10 @@
       "rate": "Too many comments in a short time. Wait a moment.",
       "limit": "There are too many comments here.",
       "invalid": "That could not be saved. Check what you typed."
-    }
+    },
+    "visibleToClient": "Visible to the client",
+    "removeText": "Remove text",
+    "removeAsk": "Remove the text of this comment? The comment stays, marked as removed.",
+    "removeYes": "Remove text"
   }
 }

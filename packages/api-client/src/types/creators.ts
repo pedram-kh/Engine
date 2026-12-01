@@ -4,6 +4,8 @@
  * `features.creators_scripts`).
  */
 
+import type { ClientAnswerWho } from './strategy'
+
 export type WaveCreatorStatus = 'shortlisted' | 'contacted' | 'confirmed' | 'declined'
 export type CreatorStepState = 'not_started' | 'in_progress' | 'done'
 export type CreatorDecisionStatus = 'approved' | 'suggest_another'
@@ -24,7 +26,7 @@ export interface WaveCreatorCardData {
   example_content_url: string | null
 }
 
-export interface WaveCreatorDecisionData {
+export interface WaveCreatorDecisionData extends ClientAnswerWho {
   id: string
   status: CreatorDecisionStatus
   client_name: string
@@ -113,7 +115,8 @@ export interface WaveCreatorUpdatePayload {
 
 export interface WaveCreatorDecisionPayload {
   status: CreatorDecisionStatus
-  client_name: string
+  client_name?: string | null
+  reason: string
   note?: string | null
   comment?: string | null
 }

@@ -40,6 +40,9 @@ export interface CvLoadedImage {
  * Everything the views need from the outside. The portal answers it from its own routes and the agency's preview from the preview
  * routes; the views never know which. Every read rejects with {@link ClientViewError}.
  */
+/** What a comments box needs: only the writes. The agency gives just these. */
+export type CommentsApi = Pick<ClientViewApi, 'actions'>
+
 export interface ClientViewApi {
   header(): Promise<CvHeader>
   usps(): Promise<CvSectioned<CvUsps>>

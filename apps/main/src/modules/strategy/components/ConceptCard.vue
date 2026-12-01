@@ -15,6 +15,13 @@ import type { WaveScope } from '../api/strategy.api'
 import { FUNNEL_STAGES, initialsOf } from '../conceptsLogic'
 import { MENU_PROPS } from '../constants'
 import '../matrixColors.css'
+import { CommentsBox } from '@catalyst/client-view'
+
+import { strategyApi } from '../api/strategy.api'
+import { useClientFeatures } from '../client/useClientFeatures'
+import { agencyCommentsApi } from '../client/agencyComments'
+import ClientStanding from '../client/ClientStanding.vue'
+import { rowOfConcept, type StandingRow } from '../client/standing'
 import ConceptReferences from './ConceptReferences.vue'
 
 const props = defineProps<{
@@ -30,6 +37,7 @@ const props = defineProps<{
 const emit = defineEmits<{
   edit: [concept: WaveConceptResource]
   decide: [concept: WaveConceptResource]
+  send: [concept: WaveConceptResource]
   duplicate: [concept: WaveConceptResource]
   remove: [concept: WaveConceptResource]
   stage: [concept: WaveConceptResource, stage: FunnelStage | null]
@@ -38,6 +46,16 @@ const emit = defineEmits<{
 
 const { t, locale } = useI18n()
 const a = computed(() => props.concept.attributes)
+/** PL-5.1: every client-facing node needs all four flags; with fewer the card is exactly what it was. */
+const clientOn = useClientFeatures()
+const commentsApi = computed(() => agencyCommentsApi(props.scope))
+const client = computed(() => a.value.client)
+const current = computed<StandingRow | null>(() =>
+  a.value.decision === null ? null : rowOfConcept(a.value.decision),
+)
+async function loadHistory(): Promise<StandingRow[]> {
+  return (await strategyApi.conceptDecisions(props.scope, props.concept.id)).data.map(rowOfConcept)
+}
 const menuOpen = ref(false)
 const stageOpen = ref(false)
 
@@ -72,6 +90,13 @@ const decidedOn = computed(() => {
         new Date(dec.recorded_at),
       )
 })
+const sentOn = computed(() =>
+  client.value.sent_at === null
+    ? ''
+    : new Intl.DateTimeFormat(locale.value, { dateStyle: 'medium' }).format(
+        new Date(client.value.sent_at),
+      ),
+)
 
 function pickStage(stage: FunnelStage | null): void {
   stageOpen.value = false
@@ -93,6 +118,7 @@ function pick(action: 'edit' | 'decide' | 'duplicate' | 'remove'): void {
     :style="{ '--persona-color': brandColorVar(a.persona.color_key) }"
     :aria-busy="busy"
     :data-test="`concept-card-${concept.id}`"
+    :data-focus-id="concept.id"
     :data-status="a.status"
   >
     <header class="concept-card__head">
@@ -108,6 +134,12 @@ function pick(action: 'edit' | 'decide' | 'duplicate' | 'remove'): void {
           <span class="concept-card__dot" aria-hidden="true" />
           {{ t(`app.strategy.concepts.status.${a.status}`) }}
         </span>
+        <span
+          v-if="clientOn && client.changed_since_approval"
+          class="concept-card__pill concept-card__pill--amber"
+          data-test="concept-pill-changed"
+          >{{ t('app.strategy.client.changedPill') }}</span
+        >
         <v-spacer />
         <v-progress-circular v-if="busy" indeterminate size="16" width="2" class="mr-2" />
         <v-menu v-model="menuOpen" location="bottom end" v-bind="MENU_PROPS">
@@ -242,7 +274,7 @@ function pick(action: 'edit' | 'decide' | 'duplicate' | 'remove'): void {
     />
 
     <footer
-      v-if="a.status === 'approved' && a.decision"
+      v-if="!clientOn && a.status === 'approved' && a.decision"
       class="concept-card__foot concept-card__foot--approved"
       data-test="concept-footer-approved"
     >
@@ -259,7 +291,7 @@ function pick(action: 'edit' | 'decide' | 'duplicate' | 'remove'): void {
       </p>
     </footer>
     <footer
-      v-else-if="a.status === 'changes_requested' && a.decision"
+      v-else-if="!clientOn && a.status === 'changes_requested' && a.decision"
       class="concept-card__foot concept-card__foot--changes"
       data-test="concept-footer-changes"
     >
@@ -273,6 +305,59 @@ function pick(action: 'edit' | 'decide' | 'duplicate' | 'remove'): void {
       </div>
       <p class="concept-card__foot-text" data-test="concept-comment">{{ a.decision.comment }}</p>
     </footer>
+    <footer
+      v-if="clientOn && a.decision && a.status !== 'awaiting'"
+      class="concept-card__foot"
+      :class="`concept-card__foot--${a.status === 'approved' ? 'approved' : 'changes'}`"
+      :data-test="a.status === 'approved' ? 'concept-footer-approved' : 'concept-footer-changes'"
+    >
+      <ClientStanding :current="current" :load-history="loadHistory" copy-word="copy" />
+    </footer>
+
+    <section v-if="clientOn" class="concept-card__client" data-test="concept-client">
+      <p
+        v-if="client.changed_since_approval"
+        class="concept-card__changed"
+        role="status"
+        data-test="concept-changed-since"
+      >
+        {{ t('app.strategy.client.changedSince') }}
+      </p>
+      <div class="concept-card__sent" data-test="concept-sent">
+        <span v-if="client.copy === null" data-test="concept-not-sent">{{
+          t('app.strategy.client.notSent')
+        }}</span>
+        <span v-else data-test="concept-sent-line">{{
+          t('app.strategy.client.sentLine', { number: client.copy, date: sentOn })
+        }}</span>
+        <span
+          v-if="client.copy !== null && client.unsent"
+          class="concept-card__unsent"
+          data-test="concept-unsent"
+          >{{ t('app.strategy.client.unsent') }}</span
+        >
+        <v-btn
+          v-if="client.copy === null || client.unsent"
+          size="x-small"
+          variant="outlined"
+          :disabled="busy"
+          data-test="concept-send"
+          @click="emit('send', concept)"
+        >
+          {{
+            client.copy === null ? t('app.strategy.client.send') : t('app.strategy.client.sendNew')
+          }}
+        </v-btn>
+      </div>
+      <CommentsBox
+        variant="agency"
+        :api="commentsApi"
+        :anchor="{ kind: 'concept', market: a.market, concept: concept.id }"
+        :counts="{ open: client.open_comments, resolved: 0 }"
+        copy-word="copy"
+        @changed="emit('changed')"
+      />
+    </section>
   </article>
 </template>
 
@@ -521,5 +606,40 @@ function pick(action: 'edit' | 'decide' | 'duplicate' | 'remove'): void {
   color: rgb(var(--v-theme-on-surface));
   overflow-wrap: anywhere;
   white-space: pre-line;
+}
+
+.concept-card__client {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 18px 12px;
+  border-top: 1px solid rgb(var(--v-theme-border-color));
+  font-size: 12px;
+}
+.concept-card__sent {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.concept-card__unsent {
+  color: #8a5a00;
+}
+.concept-card__changed {
+  margin: 0;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: #fff4d6;
+  color: #7a4d00;
+}
+.concept-card__pill--amber {
+  background: #fff4d6;
+  color: #7a4d00;
+}
+.concept-card__client :deep(.cv-comments) {
+  padding: 8px 10px;
+  border-radius: 8px;
+  border-width: 1px 1px 1px 4px;
+  border-style: solid;
 }
 </style>

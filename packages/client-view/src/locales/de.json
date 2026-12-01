@@ -234,6 +234,10 @@
       "rate": "Zu viele Kommentare in kurzer Zeit. Warten Sie einen Moment.",
       "limit": "Hier gibt es zu viele Kommentare.",
       "invalid": "Das konnte nicht gespeichert werden. Prüfen Sie Ihre Eingabe."
-    }
+    },
+    "visibleToClient": "Für den Kunden sichtbar",
+    "removeText": "Text entfernen",
+    "removeAsk": "Den Text dieses Kommentars entfernen? Der Kommentar bleibt, als entfernt markiert.",
+    "removeYes": "Text entfernen"
   }
 }

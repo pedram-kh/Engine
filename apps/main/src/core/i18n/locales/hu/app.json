@@ -860,7 +860,9 @@
             "manual": "Manual move",
             "auto": "Automation",
             "from": "from",
-            "to": "to"
+            "to": "to",
+            "whySelected": "az alkotó jóváhagyva és a meghívás elfogadva",
+            "whyReverted": "a jóváhagyás visszavonva vagy módosítva, vissza a Meghívottakhoz"
           }
         },
         "wave": {
@@ -2067,7 +2069,7 @@
         },
         "menu": {
           "edit": "Szerkesztés",
-          "decide": "Az ügyfél döntésének rögzítése",
+          "decide": "Rögzítés az ügyfél nevében",
           "duplicate": "Duplikálás",
           "delete": "Törlés",
           "deleteDecided": "Csak adminisztrátor vagy manager"
@@ -2075,7 +2077,7 @@
         "banner": {
           "counts": "{approved} / {total} jóváhagyva · {awaiting} az ügyfélre vár · {changes} változtatást kért",
           "allApproved": "Minden koncepció jóváhagyva ({total})",
-          "record": "Az ügyfél döntésének rögzítése"
+          "record": "Rögzítés az ügyfél nevében"
         },
         "card": {
           "number": "{n}. koncepció",
@@ -2128,11 +2130,6 @@
           "title": "Törlöd a(z) {title} koncepciót?",
           "body": "A koncepció, a képei és a hivatkozásai törlődnek. Ez nem vonható vissza.",
           "bodyDecided": "Az ügyfél döntése is törlődik vele együtt."
-        },
-        "reset": {
-          "title": "Visszavonod az ügyfél jóváhagyását?",
-          "body": "Ez a koncepció jóvá van hagyva. Ha módosítod, visszakerül az „Az ügyfélre vár” állapotba, és az ügyfél jóváhagyása törlődik.",
-          "confirm": "Módosítás és jóváhagyás törlése"
         },
         "images": {
           "label": "Képek",
@@ -2235,7 +2232,10 @@
         "open": "Jegyzetek ({count})",
         "sheetTitle": "Jegyzetek · {market}",
         "expand": "Jegyzetek kibontása",
-        "collapse": "Jegyzetek összecsukása"
+        "collapse": "Jegyzetek összecsukása",
+        "reply": "Válasz",
+        "replyPlaceholder": "Válasz erre a jegyzetre (belső, az ügyfél soha nem látja)",
+        "replySend": "Válasz"
       },
       "creators": {
         "title": "Alkotók · {market}",
@@ -2713,6 +2713,52 @@
             "waiting": "Várakozik"
           }
         }
+      },
+      "behalf": {
+        "name": "Ki mondta az ügyfélnél (nem kötelező)",
+        "reason": "Miért rögzíti ezt",
+        "reasonHint": "Kötelező. Megmarad az előzményekben, pl. „Telefonon jóváhagyva május 3-án”.",
+        "title": "Rögzítés az ügyfél nevében",
+        "button": "Rögzítés az ügyfél nevében",
+        "comment": "Megjegyzés",
+        "shownOnly": "A szakaszokra adott válaszok csak megjelennek. Semmi más nem változik.",
+        "why": {
+          "reason": "Írja le, miért rögzíti ezt a választ.",
+          "reasonAndComment": "Írja le, miért rögzíti ezt a választ, és mit kért az ügyfél módosítani."
+        }
+      },
+      "standing": {
+        "status": {
+          "approved": "Jóváhagyva",
+          "changes_requested": "Módosítást kért",
+          "suggest_another": "Másik javaslata",
+          "withdrawn": "Visszavonva"
+        },
+        "recordedBy": "Az ügyfél nevében rögzítette: {user}",
+        "saidBy": "mondta: {name}",
+        "reason": "Indok: {reason}",
+        "none": "Az ügyfél még nem válaszolt",
+        "history": "Előzmények megjelenítése",
+        "hideHistory": "Előzmények elrejtése",
+        "loading": "Betöltés…",
+        "copy": "másolat: {number}",
+        "version": "verzió: {number}",
+        "sectionTitle": "Az ügyfél válasza erre a szakaszra"
+      },
+      "client": {
+        "changedPill": "Jóváhagyva · a jóváhagyás óta módosítva",
+        "changedSince": "Ezt jóváhagyták, majd módosították. A jóváhagyás a korábbi másolatra vonatkozott. Semmi sincs zárolva.",
+        "notSent": "Még nem küldve az ügyfélnek",
+        "sentLine": "{number}. másolat elküldve: {date}",
+        "unsent": "A módosítások nincsenek elküldve",
+        "send": "Küldés az ügyfélnek",
+        "sendNew": "Új verzió küldése",
+        "sendHelp": "Ha a megosztási panelen bejelöl egy koncepciót, az látható lesz az ügyfélnek. A „Küldés az ügyfélnek” azt a pontos másolatot küldi, amelyre az ügyfél válaszol; szerkesztés után küldje újra.",
+        "bannerSent": "Utoljára elküldve: {date}",
+        "markUnknown": "Másik rész",
+        "markOpen": "{label}: {count} megjegyzés | {label}: {count} megjegyzés",
+        "markTitle": "{count} ügyfélmegjegyzés | {count} ügyfélmegjegyzés",
+        "lineLabel": "{number}. sor"
       }
     },
     "clientAccess": {

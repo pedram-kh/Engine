@@ -12,12 +12,14 @@ import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import { strategyApi, type NoteStep } from '../api/strategy.api'
+import { useClientFeatures } from '../client/useClientFeatures'
 import { useStrategyContext } from '../composables/useStrategyContext'
 import { isGone, strategyErrorMessage } from '../strategyErrors'
 
 import StrategyConfirmDialog from './StrategyConfirmDialog.vue'
 
 const NOTE_MAX = 2000
+const clientOn = useClientFeatures()
 
 const props = defineProps<{ step: NoteStep; market: string | null; script?: string | null }>()
 const emit = defineEmits<{ changed: [] }>()
@@ -115,6 +117,47 @@ async function add(): Promise<void> {
   }
 }
 
+// PL-5.1 2.5: replies to an internal note. One level: a reply to a reply is not offered.
+const replyingTo = ref<string | null>(null)
+const replyDraft = ref('')
+const replyBusy = ref(false)
+const replyError = ref<string | null>(null)
+function startReply(n: StrategyNoteResource): void {
+  editingId.value = null
+  replyingTo.value = replyingTo.value === n.id ? null : n.id
+  replyDraft.value = ''
+  replyError.value = null
+}
+const replyValid = computed(
+  () =>
+    replyDraft.value.trim().length > 0 && replyDraft.value.length <= NOTE_MAX && !replyBusy.value,
+)
+async function sendReply(): Promise<void> {
+  const s = scope.value
+  const to = replyingTo.value
+  if (s === null || to === null || !replyValid.value) return
+  const mine = seq
+  replyBusy.value = true
+  replyError.value = null
+  try {
+    const r = await strategyApi.replyNote(s, to, replyDraft.value)
+    if (!alive || mine !== seq) return
+    // A reply sits right under the note it answers (and under that note's earlier replies).
+    const at = notes.value.reduce(
+      (last, n, i) => (n.id === to || n.attributes.parent === to ? i : last),
+      -1,
+    )
+    notes.value = [...notes.value.slice(0, at + 1), r.data, ...notes.value.slice(at + 1)]
+    replyingTo.value = null
+    replyDraft.value = ''
+    emit('changed')
+  } catch (e) {
+    if (alive && mine === seq) replyError.value = strategyErrorMessage(e, t)
+  } finally {
+    if (alive) replyBusy.value = false
+  }
+}
+
 function startEdit(n: StrategyNoteResource): void {
   editingId.value = n.id
   editDraft.value = n.attributes.body
@@ -202,7 +245,13 @@ function authorName(n: StrategyNoteResource): string {
           {{ t('app.strategy.notes.empty') }}
         </p>
         <ul v-else class="notes-list">
-          <li v-for="n in notes" :key="n.id" class="note" :data-test="`note-${n.id}`">
+          <li
+            v-for="n in notes"
+            :key="n.id"
+            class="note"
+            :class="{ 'note--reply': clientOn && n.attributes.parent }"
+            :data-test="`note-${n.id}`"
+          >
             <div class="note__meta">
               <span
                 class="note__author"
@@ -250,7 +299,18 @@ function authorName(n: StrategyNoteResource): string {
             </template>
             <template v-else>
               <p class="note__body" data-test="note-body">{{ n.attributes.body }}</p>
-              <div v-if="n.attributes.can_edit || n.attributes.can_delete" class="note__actions">
+              <div
+                v-if="clientOn || n.attributes.can_edit || n.attributes.can_delete"
+                class="note__actions"
+              >
+                <a
+                  v-if="clientOn && !n.attributes.parent"
+                  href="#"
+                  class="notes-link"
+                  data-test="note-reply"
+                  @click.prevent="startReply(n)"
+                  >{{ t('app.strategy.notes.reply') }}</a
+                >
                 <a
                   v-if="n.attributes.can_edit"
                   href="#"
@@ -269,6 +329,41 @@ function authorName(n: StrategyNoteResource): string {
                 >
               </div>
             </template>
+            <div v-if="replyingTo === n.id" class="note__reply" data-test="note-reply-form">
+              <v-textarea
+                v-model="replyDraft"
+                variant="outlined"
+                density="compact"
+                rows="2"
+                auto-grow
+                max-rows="6"
+                hide-details="auto"
+                :counter="NOTE_MAX"
+                :placeholder="t('app.strategy.notes.replyPlaceholder')"
+                :aria-label="t('app.strategy.notes.replyPlaceholder')"
+                :error-messages="replyError ? [replyError] : []"
+                data-test="note-reply-input"
+              />
+              <div class="note__actions note__actions--end">
+                <a
+                  href="#"
+                  class="notes-link"
+                  data-test="note-reply-cancel"
+                  @click.prevent="replyingTo = null"
+                  >{{ t('app.strategy.cancel') }}</a
+                >
+                <v-btn
+                  size="small"
+                  color="primary"
+                  variant="flat"
+                  :disabled="!replyValid"
+                  :loading="replyBusy"
+                  data-test="note-reply-send"
+                  @click="sendReply"
+                  >{{ t('app.strategy.notes.replySend') }}</v-btn
+                >
+              </div>
+            </div>
           </li>
         </ul>
       </div>
@@ -421,5 +516,13 @@ function authorName(n: StrategyNoteResource): string {
 .notes-composer :deep(.v-textarea) {
   width: 100%;
   font-size: 13px;
+}
+.note--reply {
+  margin-left: 18px;
+  padding-left: 10px;
+  border-left: 2px solid rgba(var(--v-theme-warning), 0.5);
+}
+.note__reply {
+  margin-top: 6px;
 }
 </style>

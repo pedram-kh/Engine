@@ -234,6 +234,10 @@
       "rate": "Liian monta kommenttia lyhyessä ajassa. Odota hetki.",
       "limit": "Täällä on liian paljon kommentteja.",
       "invalid": "Tallennus epäonnistui. Tarkista kirjoittamasi."
-    }
+    },
+    "visibleToClient": "Näkyy asiakkaalle",
+    "removeText": "Poista teksti",
+    "removeAsk": "Poistetaanko tämän kommentin teksti? Kommentti jää, merkittynä poistetuksi.",
+    "removeYes": "Poista teksti"
   }
 }

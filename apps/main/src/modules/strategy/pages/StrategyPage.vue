@@ -36,6 +36,8 @@ import StepCompletionBar from '../components/StepCompletionBar.vue'
 import StrategyStepper from '../components/StrategyStepper.vue'
 import UspsStep from '../components/UspsStep.vue'
 import ClientSharePanel from '../components/ClientSharePanel.vue'
+import SectionClientStrip from '../components/SectionClientStrip.vue'
+import { useClientFeatures } from '../client/useClientFeatures'
 import { shareEntries } from '../clientShareLogic'
 import { useStrategyContext } from '../composables/useStrategyContext'
 import type { StepName } from '../completionLogic'
@@ -46,7 +48,8 @@ const route = useRoute()
 const router = useRouter()
 const authStore = useAuthStore()
 const agencyStore = useAgencyStore()
-const { brandId, waveId, scope } = useStrategyContext()
+const { brandId, waveId, scope, canDecide } = useStrategyContext()
+const clientOn = useClientFeatures()
 
 const features = computed(() => authStore.user?.attributes.features)
 const allowed = ref(false)
@@ -366,6 +369,14 @@ onMounted(async () => {
         :class="{ 'strategy-grid--notes': panelOn }"
       >
         <div class="strategy-grid__main">
+          <SectionClientStrip
+            v-if="clientOn && scope && (step === 'usps' || market !== null) && step !== 'concepts'"
+            :key="`strip-${step}:${market ?? ''}`"
+            :scope="scope"
+            :section="step as 'usps' | 'personas' | 'matrix'"
+            :market="step === 'usps' ? null : market"
+            :can-record="canDecide"
+          />
           <UspsStep
             v-if="step === 'usps'"
             :key="'usps'"

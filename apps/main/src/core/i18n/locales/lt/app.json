@@ -860,7 +860,9 @@
             "manual": "Manual move",
             "auto": "Automation",
             "from": "from",
-            "to": "to"
+            "to": "to",
+            "whySelected": "kūrėjas patvirtintas ir kvietimas priimtas",
+            "whyReverted": "patvirtinimas atšauktas ar pakeistas, grįžta į Pakviestus"
           }
         },
         "wave": {
@@ -2067,7 +2069,7 @@
         },
         "menu": {
           "edit": "Redaguoti",
-          "decide": "Užfiksuoti kliento sprendimą",
+          "decide": "Užfiksuoti kliento vardu",
           "duplicate": "Dubliuoti",
           "delete": "Ištrinti",
           "deleteDecided": "Tik administratorius arba vadovas"
@@ -2075,7 +2077,7 @@
         "banner": {
           "counts": "Patvirtinta {approved} iš {total} · {awaiting} laukia kliento · {changes} su prašomais pakeitimais",
           "allApproved": "Visi konceptai patvirtinti ({total})",
-          "record": "Užfiksuoti kliento sprendimą"
+          "record": "Užfiksuoti kliento vardu"
         },
         "card": {
           "number": "Konceptas {n}",
@@ -2128,11 +2130,6 @@
           "title": "Ištrinti konceptą {title}?",
           "body": "Konceptas, jo paveikslėliai ir nuorodos bus ištrinti. To atšaukti negalima.",
           "bodyDecided": "Kliento sprendimas ištrinamas kartu su juo."
-        },
-        "reset": {
-          "title": "Atšaukti kliento patvirtinimą?",
-          "body": "Šis konceptas patvirtintas. Pakeitus jį, jis grįžta į „Laukiama kliento“, o kliento patvirtinimas atšaukiamas.",
-          "confirm": "Pakeisti ir atšaukti patvirtinimą"
         },
         "images": {
           "label": "Paveikslėliai",
@@ -2235,7 +2232,10 @@
         "open": "Pastabos ({count})",
         "sheetTitle": "Pastabos · {market}",
         "expand": "Išskleisti pastabas",
-        "collapse": "Sutraukti pastabas"
+        "collapse": "Sutraukti pastabas",
+        "reply": "Atsakyti",
+        "replyPlaceholder": "Atsakyti į šį užrašą (vidinis, klientas jo niekada nemato)",
+        "replySend": "Atsakyti"
       },
       "creators": {
         "title": "Kūrėjai · {market}",
@@ -2713,6 +2713,52 @@
             "waiting": "Laukiama"
           }
         }
+      },
+      "behalf": {
+        "name": "Kas pas klientą tai pasakė (neprivaloma)",
+        "reason": "Kodėl tai fiksuojate",
+        "reasonHint": "Privaloma. Lieka istorijoje, pvz., „Patvirtinta telefonu gegužės 3 d.“.",
+        "title": "Užfiksuoti kliento vardu",
+        "button": "Užfiksuoti kliento vardu",
+        "comment": "Komentaras",
+        "shownOnly": "Skyrių atsakymai tik rodomi. Niekas kitas nesikeičia.",
+        "why": {
+          "reason": "Parašykite, kodėl fiksuojate šį atsakymą.",
+          "reasonAndComment": "Parašykite, kodėl fiksuojate šį atsakymą ir ką klientas prašė pakeisti."
+        }
+      },
+      "standing": {
+        "status": {
+          "approved": "Patvirtinta",
+          "changes_requested": "Paprašyta pakeitimų",
+          "suggest_another": "Siūlyti kitą",
+          "withdrawn": "Atšaukta"
+        },
+        "recordedBy": "Kliento vardu užfiksavo {user}",
+        "saidBy": "pasakė {name}",
+        "reason": "Priežastis: {reason}",
+        "none": "Klientas dar neatsakė",
+        "history": "Rodyti istoriją",
+        "hideHistory": "Slėpti istoriją",
+        "loading": "Įkeliama…",
+        "copy": "kopija {number}",
+        "version": "versija {number}",
+        "sectionTitle": "Kliento atsakymas į šį skyrių"
+      },
+      "client": {
+        "changedPill": "Patvirtinta · pakeista po patvirtinimo",
+        "changedSince": "Tai buvo patvirtinta, o paskui pakeista. Patvirtinimas galiojo ankstesnei kopijai. Niekas neužrakinta.",
+        "notSent": "Klientui dar neišsiųsta",
+        "sentLine": "Kopija {number} išsiųsta {date}",
+        "unsent": "Pakeitimai neišsiųsti",
+        "send": "Siųsti klientui",
+        "sendNew": "Siųsti naują versiją",
+        "sendHelp": "Pažymėjus koncepciją bendrinimo skydelyje, ji tampa matoma klientui. „Siųsti klientui“ išsiunčia tikslią kopiją, į kurią atsako klientas; po redagavimo siųskite iš naujo.",
+        "bannerSent": "Paskutinį kartą išsiųsta {date}",
+        "markUnknown": "Kita dalis",
+        "markOpen": "{label}: {count} komentaras | {label}: {count} komentarai",
+        "markTitle": "{count} kliento komentaras | {count} kliento komentarai",
+        "lineLabel": "Eilutė {number}"
       }
     },
     "clientAccess": {

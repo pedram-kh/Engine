@@ -860,7 +860,9 @@
             "manual": "Ruční přesun",
             "auto": "Automatizace",
             "from": "z",
-            "to": "do"
+            "to": "do",
+            "whySelected": "kreator odobren i poziv prihvaćen",
+            "whyReverted": "odobrenje povučeno ili promijenjeno, natrag u Pozvane"
           }
         },
         "wave": {
@@ -2067,7 +2069,7 @@
         },
         "menu": {
           "edit": "Uredi",
-          "decide": "Zabilježi odluku klijenta",
+          "decide": "Zabilježi u ime klijenta",
           "duplicate": "Dupliciraj",
           "delete": "Izbriši",
           "deleteDecided": "Samo admin ili manager"
@@ -2075,7 +2077,7 @@
         "banner": {
           "counts": "Odobreno {approved} od {total} · {awaiting} čeka klijenta · {changes} sa zatraženim izmjenama",
           "allApproved": "Svi koncepti su odobreni ({total})",
-          "record": "Zabilježi odluku klijenta"
+          "record": "Zabilježi u ime klijenta"
         },
         "card": {
           "number": "Koncept {n}",
@@ -2128,11 +2130,6 @@
           "title": "Izbrisati koncept {title}?",
           "body": "Koncept, njegove slike i poveznice bit će izbrisani. To se ne može poništiti.",
           "bodyDecided": "Odluka klijenta briše se zajedno s njim."
-        },
-        "reset": {
-          "title": "Poništiti odobrenje klijenta?",
-          "body": "Ovaj je koncept odobren. Promjena ga vraća na Čeka klijenta i poništava odobrenje klijenta.",
-          "confirm": "Promijeni i poništi odobrenje"
         },
         "images": {
           "label": "Slike",
@@ -2235,7 +2232,10 @@
         "open": "Bilješke ({count})",
         "sheetTitle": "Bilješke · {market}",
         "expand": "Proširi bilješke",
-        "collapse": "Suzi bilješke"
+        "collapse": "Suzi bilješke",
+        "reply": "Odgovori",
+        "replyPlaceholder": "Odgovori na ovu bilješku (interna, klijent je nikad ne vidi)",
+        "replySend": "Odgovori"
       },
       "creators": {
         "title": "Kreatori · {market}",
@@ -2713,6 +2713,52 @@
             "waiting": "Čeka se"
           }
         }
+      },
+      "behalf": {
+        "name": "Tko kod klijenta je to rekao (neobavezno)",
+        "reason": "Zašto ovo bilježite",
+        "reasonHint": "Obavezno. Ostaje u povijesti, npr. „Odobreno telefonom 3. svibnja”.",
+        "title": "Zabilježi u ime klijenta",
+        "button": "Zabilježi u ime klijenta",
+        "comment": "Komentar",
+        "shownOnly": "Odgovori za odjeljke samo se prikazuju. Ništa drugo se ne mijenja.",
+        "why": {
+          "reason": "Napišite zašto bilježite ovaj odgovor.",
+          "reasonAndComment": "Napišite zašto bilježite ovaj odgovor i što klijent traži promijeniti."
+        }
+      },
+      "standing": {
+        "status": {
+          "approved": "Odobreno",
+          "changes_requested": "Zatražene izmjene",
+          "suggest_another": "Predloži drugoga",
+          "withdrawn": "Povučeno"
+        },
+        "recordedBy": "U ime klijenta zabilježio/la {user}",
+        "saidBy": "rekao/la {name}",
+        "reason": "Razlog: {reason}",
+        "none": "Klijent još nije odgovorio",
+        "history": "Prikaži povijest",
+        "hideHistory": "Sakrij povijest",
+        "loading": "Učitavanje…",
+        "copy": "kopija {number}",
+        "version": "verzija {number}",
+        "sectionTitle": "Odgovor klijenta za ovaj odjeljak"
+      },
+      "client": {
+        "changedPill": "Odobreno · promijenjeno od odobrenja",
+        "changedSince": "Ovo je odobreno, a zatim promijenjeno. Odobrenje se odnosilo na raniju kopiju. Ništa nije zaključano.",
+        "notSent": "Još nije poslano klijentu",
+        "sentLine": "Kopija {number} poslana {date}",
+        "unsent": "Izmjene nisu poslane",
+        "send": "Pošalji klijentu",
+        "sendNew": "Pošalji novu verziju",
+        "sendHelp": "Označavanje koncepta u ploči za dijeljenje čini ga vidljivim klijentu. „Pošalji klijentu” šalje točnu kopiju na koju klijent odgovara; nakon uređivanja pošaljite ponovno.",
+        "bannerSent": "Zadnje slanje {date}",
+        "markUnknown": "Drugi dio",
+        "markOpen": "{label}: {count} komentar | {label}: {count} komentara",
+        "markTitle": "{count} komentar klijenta | {count} komentara klijenta",
+        "lineLabel": "Redak {number}"
       }
     },
     "clientAccess": {

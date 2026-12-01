@@ -860,7 +860,9 @@
             "manual": "Manual move",
             "auto": "Automation",
             "from": "from",
-            "to": "to"
+            "to": "to",
+            "whySelected": "creator aprobat și invitație acceptată",
+            "whyReverted": "aprobare retrasă sau modificată, înapoi la Invitat"
           }
         },
         "wave": {
@@ -2067,7 +2069,7 @@
         },
         "menu": {
           "edit": "Editează",
-          "decide": "Înregistrează decizia clientului",
+          "decide": "Înregistrează în numele clientului",
           "duplicate": "Duplică",
           "delete": "Șterge",
           "deleteDecided": "Doar administrator sau manager"
@@ -2075,7 +2077,7 @@
         "banner": {
           "counts": "{approved} din {total} aprobate · {awaiting} în așteptarea clientului · {changes} cu modificări solicitate",
           "allApproved": "Toate conceptele sunt aprobate ({total})",
-          "record": "Înregistrează decizia clientului"
+          "record": "Înregistrează în numele clientului"
         },
         "card": {
           "number": "Concept {n}",
@@ -2128,11 +2130,6 @@
           "title": "Ștergi conceptul {title}?",
           "body": "Conceptul, imaginile și linkurile sale sunt șterse. Acțiunea nu poate fi anulată.",
           "bodyDecided": "Decizia clientului este ștearsă odată cu el."
-        },
-        "reset": {
-          "title": "Anulezi aprobarea clientului?",
-          "body": "Acest concept este aprobat. Dacă îl modifici, revine la „În așteptarea clientului” și aprobarea clientului este anulată.",
-          "confirm": "Modifică și anulează aprobarea"
         },
         "images": {
           "label": "Imagini",
@@ -2235,7 +2232,10 @@
         "open": "Notițe ({count})",
         "sheetTitle": "Notițe · {market}",
         "expand": "Extinde notele",
-        "collapse": "Restrânge notele"
+        "collapse": "Restrânge notele",
+        "reply": "Răspunde",
+        "replyPlaceholder": "Răspunde la această notă (internă, clientul nu o vede niciodată)",
+        "replySend": "Răspunde"
       },
       "creators": {
         "title": "Creatori · {market}",
@@ -2713,6 +2713,52 @@
             "waiting": "În așteptare"
           }
         }
+      },
+      "behalf": {
+        "name": "Cine de la client a spus-o (opțional)",
+        "reason": "De ce înregistrați asta",
+        "reasonHint": "Obligatoriu. Rămâne în istoric, de ex. „Aprobat telefonic pe 3 mai”.",
+        "title": "Înregistrează în numele clientului",
+        "button": "Înregistrează în numele clientului",
+        "comment": "Comentariu",
+        "shownOnly": "Răspunsurile pe secțiuni sunt doar afișate. Nimic altceva nu se schimbă.",
+        "why": {
+          "reason": "Scrieți de ce înregistrați acest răspuns.",
+          "reasonAndComment": "Scrieți de ce înregistrați acest răspuns și ce a cerut clientul să se schimbe."
+        }
+      },
+      "standing": {
+        "status": {
+          "approved": "Aprobat",
+          "changes_requested": "Modificări cerute",
+          "suggest_another": "Sugerează altul",
+          "withdrawn": "Retras"
+        },
+        "recordedBy": "Înregistrat în numele clientului de {user}",
+        "saidBy": "spus de {name}",
+        "reason": "Motiv: {reason}",
+        "none": "Încă niciun răspuns de la client",
+        "history": "Arată istoricul",
+        "hideHistory": "Ascunde istoricul",
+        "loading": "Se încarcă…",
+        "copy": "copia {number}",
+        "version": "versiunea {number}",
+        "sectionTitle": "Răspunsul clientului pentru această secțiune"
+      },
+      "client": {
+        "changedPill": "Aprobat · modificat de la aprobare",
+        "changedSince": "Aceasta a fost aprobată, apoi modificată. Aprobarea era pentru copia anterioară. Nimic nu este blocat.",
+        "notSent": "Încă netrimis clientului",
+        "sentLine": "Copia {number} trimisă pe {date}",
+        "unsent": "Modificări netrimise",
+        "send": "Trimite clientului",
+        "sendNew": "Trimite versiune nouă",
+        "sendHelp": "Bifarea unui concept în panoul de partajare îl face vizibil clientului. „Trimite clientului” trimite copia exactă la care răspunde clientul; trimiteți din nou după editare.",
+        "bannerSent": "Ultima trimitere {date}",
+        "markUnknown": "Altă parte",
+        "markOpen": "{label}: {count} comentariu | {label}: {count} comentarii",
+        "markTitle": "{count} comentariu al clientului | {count} comentarii ale clientului",
+        "lineLabel": "Rândul {number}"
       }
     },
     "clientAccess": {

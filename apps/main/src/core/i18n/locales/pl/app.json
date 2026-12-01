@@ -860,7 +860,9 @@
             "manual": "Ręczne przeniesienie",
             "auto": "Automatyzacja",
             "from": "z",
-            "to": "do"
+            "to": "do",
+            "whySelected": "twórca zatwierdzony i zaproszenie przyjęte",
+            "whyReverted": "zatwierdzenie wycofane lub zmienione, powrót do Zaproszonych"
           }
         },
         "wave": {
@@ -2067,7 +2069,7 @@
         },
         "menu": {
           "edit": "Edytuj",
-          "decide": "Zapisz decyzję klienta",
+          "decide": "Zapisz w imieniu klienta",
           "duplicate": "Duplikuj",
           "delete": "Usuń",
           "deleteDecided": "Tylko admin lub manager"
@@ -2075,7 +2077,7 @@
         "banner": {
           "counts": "{approved} z {total} zatwierdzonych · {awaiting} czeka na klienta · {changes} z prośbą o zmiany",
           "allApproved": "Wszystkie koncepty zatwierdzone ({total})",
-          "record": "Zapisz decyzję klienta"
+          "record": "Zapisz w imieniu klienta"
         },
         "card": {
           "number": "Koncept {n}",
@@ -2128,11 +2130,6 @@
           "title": "Usunąć koncept {title}?",
           "body": "Koncept, jego obrazy i linki zostaną usunięte. Tej operacji nie można cofnąć.",
           "bodyDecided": "Decyzja klienta zostanie usunięta razem z nim."
-        },
-        "reset": {
-          "title": "Cofnąć zatwierdzenie klienta?",
-          "body": "Ten koncept jest zatwierdzony. Zmiana przeniesie go z powrotem do „Czeka na klienta” i cofnie zatwierdzenie klienta.",
-          "confirm": "Zmień i cofnij zatwierdzenie"
         },
         "images": {
           "label": "Obrazy",
@@ -2235,7 +2232,10 @@
         "open": "Notatki ({count})",
         "sheetTitle": "Notatki · {market}",
         "expand": "Rozwiń notatki",
-        "collapse": "Zwiń notatki"
+        "collapse": "Zwiń notatki",
+        "reply": "Odpowiedz",
+        "replyPlaceholder": "Odpowiedz na tę notatkę (wewnętrzna, klient jej nie widzi)",
+        "replySend": "Odpowiedz"
       },
       "creators": {
         "title": "Twórcy · {market}",
@@ -2713,6 +2713,52 @@
             "waiting": "Oczekuje"
           }
         }
+      },
+      "behalf": {
+        "name": "Kto u klienta to powiedział (opcjonalnie)",
+        "reason": "Dlaczego to zapisujesz",
+        "reasonHint": "Wymagane. Zostaje w historii, np. „Zatwierdzono telefonicznie 3 maja”.",
+        "title": "Zapisz w imieniu klienta",
+        "button": "Zapisz w imieniu klienta",
+        "comment": "Komentarz",
+        "shownOnly": "Odpowiedzi dla sekcji są tylko wyświetlane. Nic innego się nie zmienia.",
+        "why": {
+          "reason": "Napisz, dlaczego zapisujesz tę odpowiedź.",
+          "reasonAndComment": "Napisz, dlaczego zapisujesz tę odpowiedź i co klient chce zmienić."
+        }
+      },
+      "standing": {
+        "status": {
+          "approved": "Zatwierdzono",
+          "changes_requested": "Poproszono o zmiany",
+          "suggest_another": "Zaproponuj innego",
+          "withdrawn": "Wycofano"
+        },
+        "recordedBy": "Zapisane w imieniu klienta przez {user}",
+        "saidBy": "powiedział(a) {name}",
+        "reason": "Powód: {reason}",
+        "none": "Klient jeszcze nie odpowiedział",
+        "history": "Pokaż historię",
+        "hideHistory": "Ukryj historię",
+        "loading": "Wczytywanie…",
+        "copy": "kopia {number}",
+        "version": "wersja {number}",
+        "sectionTitle": "Odpowiedź klienta dla tej sekcji"
+      },
+      "client": {
+        "changedPill": "Zatwierdzono · zmieniono po zatwierdzeniu",
+        "changedSince": "To zostało zatwierdzone, a potem zmienione. Zatwierdzenie dotyczyło wcześniejszej kopii. Nic nie jest zablokowane.",
+        "notSent": "Jeszcze nie wysłano do klienta",
+        "sentLine": "Kopia {number} wysłana {date}",
+        "unsent": "Zmiany niewysłane",
+        "send": "Wyślij do klienta",
+        "sendNew": "Wyślij nową wersję",
+        "sendHelp": "Zaznaczenie konceptu w panelu udostępniania czyni go widocznym dla klienta. „Wyślij do klienta” wysyła dokładną kopię, na którą klient odpowiada; wyślij ponownie po edycji.",
+        "bannerSent": "Ostatnio wysłano {date}",
+        "markUnknown": "Inna część",
+        "markOpen": "{label}: {count} komentarz | {label}: {count} komentarzy",
+        "markTitle": "{count} komentarz klienta | {count} komentarzy klienta",
+        "lineLabel": "Wiersz {number}"
       }
     },
     "clientAccess": {

@@ -69,6 +69,8 @@ export interface CvComment {
   created_at: string | null
   can_edit: boolean
   can_delete: boolean
+  /** Agency reads only: an admin or manager may remove the text of someone else's comment (the comment stays). */
+  can_remove_text?: boolean
   new?: boolean
 }
 
@@ -122,6 +124,31 @@ export interface ClientViewActions {
   remove(comment: string): Promise<void>
   resolve(comment: string): Promise<ThreadResult>
   reopen(comment: string): Promise<ThreadResult>
+  /** The agency's admin "Remove text" (needs `can_remove_text`). The portal has none. */
+  removeText?(comment: string): Promise<ThreadResult>
+}
+
+/** The query/body fields that name a comment anchor, as the server reads them (snake_case). */
+export function commentAnchorFields(a: CommentAnchor): Record<string, string> {
+  const q: Record<string, string> = { kind: a.kind }
+  if (a.kind === 'section') {
+    q['section'] = a.section
+    if (a.market !== null) q['market'] = a.market
+    return q
+  }
+  q['market'] = a.market
+  if ('concept' in a && a.concept !== undefined) q['concept'] = a.concept
+  if ('creator' in a && a.creator !== undefined) q['creator'] = a.creator
+  if ('script' in a && a.script !== undefined) q['script'] = a.script
+  if (a.kind === 'script_line') {
+    q['block_kind'] = a.blockKind
+    q['block_ref'] = a.blockRef
+  }
+  if (a.kind === 'picture') {
+    q['picture_kind'] = a.pictureKind
+    q['picture_ref'] = a.pictureRef
+  }
+  return q
 }
 
 export function newRequestId(): string {

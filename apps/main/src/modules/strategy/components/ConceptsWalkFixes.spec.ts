@@ -288,26 +288,28 @@ describe('PL-2.3 walk fixes', () => {
       w.unmount()
     })
 
-    it('says why Save cannot proceed: the name for Approved; the name and the comment for Changes requested; nothing when it can', async () => {
+    it('says why Save cannot proceed: the reason for Approved; the reason and the comment for Changes requested; nothing when it can (the name is optional)', async () => {
       const w = await openDecision()
       const why = () => overlay('[data-test="concept-decision-why"]')?.textContent?.trim() ?? null
-      expect(why()).toBe("Enter the client's name.")
-      type('[data-test="concept-decision-name"] input', 'Jana')
+      expect(why()).toBe('Write why you are recording this answer.')
+      type('[data-test="concept-decision-reason"] textarea', 'Approved by phone')
       await flushPromises()
       expect(why()).toBeNull()
       await click('[data-test="concept-decision-changes"]')
       expect(why()).toBe("Enter the client's comment.")
-      type('[data-test="concept-decision-name"] input', '')
+      type('[data-test="concept-decision-reason"] textarea', '')
       await flushPromises()
-      expect(why()).toBe("Enter the client's name and the comment.")
+      expect(why()).toBe(
+        'Write why you are recording this answer and what the client asked to change.',
+      )
       type('[data-test="concept-decision-comment-field"] textarea', 'Shorter hook please')
       await flushPromises()
-      expect(why()).toBe("Enter the client's name.")
-      type('[data-test="concept-decision-name"] input', 'Jana')
+      expect(why()).toBe('Write why you are recording this answer.')
+      type('[data-test="concept-decision-reason"] textarea', 'Email from the client')
       await flushPromises()
       expect(why()).toBeNull()
       // The line is in the error colour, as the matrix hint is.
-      type('[data-test="concept-decision-name"] input', '')
+      type('[data-test="concept-decision-reason"] textarea', '')
       await flushPromises()
       expect(overlay('[data-test="concept-decision-why"]')?.className).toContain('decision-why')
       w.unmount()

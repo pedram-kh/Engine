@@ -332,7 +332,7 @@ describe('the client decision', () => {
     w.unmount()
   })
 
-  it('needs the client name; changes requested also needs a comment; approved sends an optional note', async () => {
+  it('needs a reason; changes requested also needs a comment; the name is optional', async () => {
     vi.mocked(strategyApi.decideScript).mockResolvedValue({})
     await mountStep(sentScript())
     await click('[data-test="script-decide"]')
@@ -343,26 +343,30 @@ describe('the client decision', () => {
     await click('[data-test="script-decision-changes"]')
     await click('[data-test="script-decision-save"]')
     expect(strategyApi.decideScript).not.toHaveBeenCalled()
+    await typeIn('[data-test="script-decision-reason"] textarea', 'Phone call')
+    await click('[data-test="script-decision-save"]')
+    expect(strategyApi.decideScript).not.toHaveBeenCalled()
     await typeIn('[data-test="script-decision-comment"] textarea', 'Shorter hook, please')
     await click('[data-test="script-decision-save"]')
     expect(strategyApi.decideScript).toHaveBeenCalledWith(expect.anything(), SCRIPT_ID(1), 2, {
       status: 'changes_requested',
       client_name: 'Anna K.',
       comment: 'Shorter hook, please',
+      reason: 'Phone call',
       expected_latest_number: 2,
     })
   })
 
-  it('approved: name only is enough', async () => {
+  it('approved: a reason is enough (no name)', async () => {
     vi.mocked(strategyApi.decideScript).mockResolvedValue({})
     await mountStep(sentScript())
     await click('[data-test="script-decide"]')
-    await typeIn('[data-test="script-decision-name"] input', 'Anna K.')
+    await typeIn('[data-test="script-decision-reason"] textarea', 'Phone call')
     await click('[data-test="script-decision-save"]')
     expect(strategyApi.decideScript).toHaveBeenCalledWith(expect.anything(), SCRIPT_ID(1), 2, {
       status: 'approved',
-      client_name: 'Anna K.',
       note: null,
+      reason: 'Phone call',
       expected_latest_number: 2,
     })
   })
@@ -371,7 +375,7 @@ describe('the client decision', () => {
     vi.mocked(strategyApi.decideScript).mockRejectedValue(refusal(409, 'script.version_changed'))
     await mountStep(sentScript())
     await click('[data-test="script-decide"]')
-    await typeIn('[data-test="script-decision-name"] input', 'Anna K.')
+    await typeIn('[data-test="script-decision-reason"] textarea', 'Phone call')
     await click('[data-test="script-decision-save"]')
     expect(text('[data-test="script-decision-error"]')).toContain('newer version was sent')
   })
@@ -490,6 +494,10 @@ describe('versions', () => {
             comment_removed: false,
             source: 'agency',
             recorded_by: { name: 'Jess Manager' },
+            by: 'client' as const,
+            behalf_reason: null,
+            answer_status: 'approved',
+            copy: null,
             recorded_at: '2026-11-25T12:00:00Z',
           },
         ],
@@ -536,6 +544,10 @@ describe('versions', () => {
             comment_removed: true,
             source: 'agency',
             recorded_by: { name: null },
+            by: 'client' as const,
+            behalf_reason: null,
+            answer_status: 'approved',
+            copy: null,
             recorded_at: '2026-11-25T12:00:00Z',
           },
         ],
@@ -588,6 +600,10 @@ describe('the decision is obvious (PL-3.3 fix 1)', () => {
     comment_removed: false,
     source: 'agency',
     recorded_by: { name: 'Ada Admin' },
+    by: 'client' as const,
+    behalf_reason: null,
+    answer_status: 'approved',
+    copy: null,
     recorded_at: '2026-11-26T10:00:00Z',
     ...over,
   })

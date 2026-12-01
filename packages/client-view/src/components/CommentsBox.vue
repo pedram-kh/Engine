@@ -10,7 +10,7 @@
 import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
-import type { ClientViewApi } from '../api'
+import type { CommentsApi } from '../api'
 import { formatDate } from '../format'
 import { keptText, useIntent } from '../intent'
 import type { CvCounts } from '../types'
@@ -23,8 +23,10 @@ import {
 } from '../write'
 
 const props = defineProps<{
-  api: ClientViewApi
+  api: CommentsApi
   anchor: CommentAnchor
+  /** `agency`: the agency's own panel: a different colour and the label "Visible to the client" so it is never mistaken for the internal notes. */
+  variant?: 'agency'
   /** What the page already knows; a block or picture does not, so it passes nothing and (with `eager`) asks. */
   counts?: CvCounts
   /** Load the threads as soon as the box is drawn (blocks and pictures have no counts of their own in the payload). */
@@ -51,6 +53,7 @@ const busy = ref(false)
 const replyTo = ref<string | null>(null)
 const editing = ref<string | null>(null)
 const confirmDelete = ref<string | null>(null)
+const confirmRemove = ref<string | null>(null)
 const intent = useIntent()
 const memo = computed(() => `comment:${JSON.stringify(props.anchor)}`)
 const draft = ref(keptText.get(memo.value))
@@ -168,6 +171,22 @@ async function removeIt(c: CvComment): Promise<void> {
     busy.value = false
   }
 }
+async function removeTextOf(c: CvComment): Promise<void> {
+  const a = actions.value
+  if (a?.removeText === undefined || busy.value) return
+  const call = a.removeText
+  busy.value = true
+  error.value = null
+  try {
+    merge(await call(c.id))
+    confirmRemove.value = null
+    emit('changed')
+  } catch (e) {
+    fail(e)
+  } finally {
+    busy.value = false
+  }
+}
 async function setResolved(th: CvThread, resolved: boolean): Promise<void> {
   const a = actions.value
   if (a === undefined) return
@@ -201,7 +220,12 @@ function who(c: CvComment): string {
 </script>
 
 <template>
-  <section class="cv-comments" data-test="cv-comments">
+  <section
+    class="cv-comments"
+    :class="{ 'cv-comments--agency': variant === 'agency' }"
+    :data-variant="variant ?? 'client'"
+    data-test="cv-comments"
+  >
     <button
       type="button"
       class="cv-comments__toggle"
@@ -223,6 +247,10 @@ function who(c: CvComment): string {
     </button>
 
     <div v-if="opened" class="cv-comments__body" data-test="cv-comments-body">
+      <p v-if="variant === 'agency'" class="cv-comments__visible" data-test="cv-comments-visible">
+        <span class="mdi mdi-eye-outline" aria-hidden="true"></span
+        >{{ t('cv.comments.visibleToClient') }}
+      </p>
       <p v-if="preview" class="cv-answer__note cv-answer__preview" data-test="cv-comments-preview">
         <span class="mdi mdi-eye-outline" aria-hidden="true"></span>{{ t('cv.answer.preview') }}
       </p>
@@ -331,6 +359,40 @@ function who(c: CvComment): string {
                   </div>
                 </form>
 
+                <div
+                  v-if="c.can_remove_text && !c.mine && actions?.removeText"
+                  class="cv-comment__actions"
+                >
+                  <button
+                    v-if="confirmRemove !== c.id"
+                    type="button"
+                    class="cv-link-btn"
+                    data-test="cv-comment-remove-text"
+                    @click="confirmRemove = c.id"
+                  >
+                    {{ t('cv.comments.removeText') }}
+                  </button>
+                  <span v-else class="cv-comment__confirm" data-test="cv-remove-confirm">
+                    {{ t('cv.comments.removeAsk') }}
+                    <button
+                      type="button"
+                      class="cv-link-btn cv-link-btn--danger"
+                      data-test="cv-remove-yes"
+                      :disabled="busy"
+                      @click="removeTextOf(c)"
+                    >
+                      {{ t('cv.comments.removeYes') }}
+                    </button>
+                    <button
+                      type="button"
+                      class="cv-link-btn"
+                      data-test="cv-remove-no"
+                      @click="confirmRemove = null"
+                    >
+                      {{ t('cv.answer.cancel') }}
+                    </button>
+                  </span>
+                </div>
                 <div v-if="c.mine && editing !== c.id" class="cv-comment__actions">
                   <button
                     v-if="c.can_edit"

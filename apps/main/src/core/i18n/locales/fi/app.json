@@ -860,7 +860,9 @@
             "manual": "Manual move",
             "auto": "Automation",
             "from": "from",
-            "to": "to"
+            "to": "to",
+            "whySelected": "tekijä hyväksytty ja kutsu hyväksytty",
+            "whyReverted": "hyväksyntä peruttu tai muutettu, takaisin Kutsutut-sarakkeeseen"
           }
         },
         "wave": {
@@ -2067,7 +2069,7 @@
         },
         "menu": {
           "edit": "Muokkaa",
-          "decide": "Kirjaa asiakkaan päätös",
+          "decide": "Tallenna asiakkaan puolesta",
           "duplicate": "Monista",
           "delete": "Poista",
           "deleteDecided": "Vain ylläpitäjä tai manager"
@@ -2075,7 +2077,7 @@
         "banner": {
           "counts": "{approved}/{total} hyväksytty · {awaiting} odottaa asiakasta · {changes} muutospyyntöä",
           "allApproved": "Kaikki konseptit hyväksytty ({total})",
-          "record": "Kirjaa asiakkaan päätös"
+          "record": "Tallenna asiakkaan puolesta"
         },
         "card": {
           "number": "Konsepti {n}",
@@ -2128,11 +2130,6 @@
           "title": "Poistetaanko konsepti {title}?",
           "body": "Konsepti, sen kuvat ja linkit poistetaan. Tätä ei voi perua.",
           "bodyDecided": "Asiakkaan päätös poistetaan sen mukana."
-        },
-        "reset": {
-          "title": "Perutaanko asiakkaan hyväksyntä?",
-          "body": "Tämä konsepti on hyväksytty. Muutos palauttaa sen tilaan Odottaa asiakasta ja peruu asiakkaan hyväksynnän.",
-          "confirm": "Muuta ja peru hyväksyntä"
         },
         "images": {
           "label": "Kuvat",
@@ -2235,7 +2232,10 @@
         "open": "Muistiinpanot ({count})",
         "sheetTitle": "Muistiinpanot · {market}",
         "expand": "Laajenna muistiinpanot",
-        "collapse": "Pienennä muistiinpanot"
+        "collapse": "Pienennä muistiinpanot",
+        "reply": "Vastaa",
+        "replyPlaceholder": "Vastaa tähän muistiinpanoon (sisäinen, asiakas ei näe sitä)",
+        "replySend": "Vastaa"
       },
       "creators": {
         "title": "Tekijät · {market}",
@@ -2713,6 +2713,52 @@
             "waiting": "Odottaa"
           }
         }
+      },
+      "behalf": {
+        "name": "Kuka asiakkaalta sanoi sen (valinnainen)",
+        "reason": "Miksi tallennat tämän",
+        "reasonHint": "Pakollinen. Säilyy historiassa, esim. ”Hyväksytty puhelimitse 3. toukokuuta”.",
+        "title": "Tallenna asiakkaan puolesta",
+        "button": "Tallenna asiakkaan puolesta",
+        "comment": "Kommentti",
+        "shownOnly": "Osioiden vastaukset vain näytetään. Mikään muu ei muutu.",
+        "why": {
+          "reason": "Kirjoita, miksi tallennat tämän vastauksen.",
+          "reasonAndComment": "Kirjoita, miksi tallennat tämän vastauksen ja mitä asiakas pyysi muuttamaan."
+        }
+      },
+      "standing": {
+        "status": {
+          "approved": "Hyväksytty",
+          "changes_requested": "Muutoksia pyydetty",
+          "suggest_another": "Ehdota toista",
+          "withdrawn": "Peruttu"
+        },
+        "recordedBy": "Tallentanut asiakkaan puolesta {user}",
+        "saidBy": "sanoi {name}",
+        "reason": "Syy: {reason}",
+        "none": "Asiakas ei ole vielä vastannut",
+        "history": "Näytä historia",
+        "hideHistory": "Piilota historia",
+        "loading": "Ladataan…",
+        "copy": "kopio {number}",
+        "version": "versio {number}",
+        "sectionTitle": "Asiakkaan vastaus tähän osioon"
+      },
+      "client": {
+        "changedPill": "Hyväksytty · muutettu hyväksynnän jälkeen",
+        "changedSince": "Tämä hyväksyttiin ja sitä muutettiin sen jälkeen. Hyväksyntä koski aiempaa kopiota. Mitään ei ole lukittu.",
+        "notSent": "Ei vielä lähetetty asiakkaalle",
+        "sentLine": "Kopio {number} lähetetty {date}",
+        "unsent": "Muutoksia ei lähetetty",
+        "send": "Lähetä asiakkaalle",
+        "sendNew": "Lähetä uusi versio",
+        "sendHelp": "Konseptin ruksaaminen jakopaneelissa tekee sen näkyväksi asiakkaalle. ”Lähetä asiakkaalle” lähettää tarkan kopion, johon asiakas vastaa; lähetä uudelleen muokkauksen jälkeen.",
+        "bannerSent": "Viimeksi lähetetty {date}",
+        "markUnknown": "Toinen osa",
+        "markOpen": "{label}: {count} kommentti | {label}: {count} kommenttia",
+        "markTitle": "{count} asiakkaan kommentti | {count} asiakkaan kommenttia",
+        "lineLabel": "Rivi {number}"
       }
     },
     "clientAccess": {

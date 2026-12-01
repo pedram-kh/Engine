@@ -860,7 +860,9 @@
             "manual": "Spostamento manuale",
             "auto": "Automazione",
             "from": "da",
-            "to": "a"
+            "to": "a",
+            "whySelected": "creator approvato e invito accettato",
+            "whyReverted": "approvazione ritirata o cambiata, torna a Invitato"
           }
         },
         "wave": {
@@ -2067,7 +2069,7 @@
         },
         "menu": {
           "edit": "Modifica",
-          "decide": "Registra la decisione del cliente",
+          "decide": "Registra a nome del cliente",
           "duplicate": "Duplica",
           "delete": "Elimina",
           "deleteDecided": "Solo admin o manager"
@@ -2075,7 +2077,7 @@
         "banner": {
           "counts": "{approved} su {total} approvati · {awaiting} in attesa del cliente · {changes} con modifiche richieste",
           "allApproved": "Tutti i concept approvati ({total})",
-          "record": "Registra la decisione del cliente"
+          "record": "Registra a nome del cliente"
         },
         "card": {
           "number": "Concept {n}",
@@ -2128,11 +2130,6 @@
           "title": "Eliminare il concept {title}?",
           "body": "Il concept, le sue immagini e i suoi link vengono eliminati. L'operazione non si può annullare.",
           "bodyDecided": "Anche la decisione del cliente viene eliminata."
-        },
-        "reset": {
-          "title": "Annullare l'approvazione del cliente?",
-          "body": "Questo concept è approvato. Modificarlo lo riporta in attesa del cliente e annulla l'approvazione del cliente.",
-          "confirm": "Modifica e annulla l'approvazione"
         },
         "images": {
           "label": "Immagini",
@@ -2235,7 +2232,10 @@
         "open": "Note ({count})",
         "sheetTitle": "Note · {market}",
         "expand": "Espandi le note",
-        "collapse": "Riduci le note"
+        "collapse": "Riduci le note",
+        "reply": "Rispondi",
+        "replyPlaceholder": "Rispondi a questa nota (interna, il cliente non la vede mai)",
+        "replySend": "Rispondi"
       },
       "creators": {
         "title": "Creator · {market}",
@@ -2713,6 +2713,52 @@
             "waiting": "In attesa"
           }
         }
+      },
+      "behalf": {
+        "name": "Chi del cliente l'ha detto (facoltativo)",
+        "reason": "Perché lo registri",
+        "reasonHint": "Obbligatorio. Resta nella cronologia, ad es. «Approvato per telefono il 3 maggio».",
+        "title": "Registra a nome del cliente",
+        "button": "Registra a nome del cliente",
+        "comment": "Commento",
+        "shownOnly": "Le risposte per sezione sono solo mostrate. Nient'altro cambia.",
+        "why": {
+          "reason": "Scrivi perché registri questa risposta.",
+          "reasonAndComment": "Scrivi perché registri questa risposta e cosa ha chiesto di cambiare il cliente."
+        }
+      },
+      "standing": {
+        "status": {
+          "approved": "Approvato",
+          "changes_requested": "Modifiche richieste",
+          "suggest_another": "Suggerisci un altro",
+          "withdrawn": "Ritirato"
+        },
+        "recordedBy": "Registrato a nome del cliente da {user}",
+        "saidBy": "detto da {name}",
+        "reason": "Motivo: {reason}",
+        "none": "Ancora nessuna risposta del cliente",
+        "history": "Mostra cronologia",
+        "hideHistory": "Nascondi cronologia",
+        "loading": "Caricamento…",
+        "copy": "copia {number}",
+        "version": "versione {number}",
+        "sectionTitle": "Risposta del cliente a questa sezione"
+      },
+      "client": {
+        "changedPill": "Approvato · modificato dopo l'approvazione",
+        "changedSince": "È stato approvato e poi modificato. L'approvazione riguardava la copia precedente. Niente è bloccato.",
+        "notSent": "Non ancora inviato al cliente",
+        "sentLine": "Copia {number} inviata il {date}",
+        "unsent": "Modifiche non inviate",
+        "send": "Invia al cliente",
+        "sendNew": "Invia nuova versione",
+        "sendHelp": "Spuntare un concept nel pannello di condivisione lo rende visibile al cliente. «Invia al cliente» invia la copia esatta a cui il cliente risponde; reinvia dopo le modifiche.",
+        "bannerSent": "Ultimo invio: {date}",
+        "markUnknown": "Altra parte",
+        "markOpen": "{label}: {count} commento | {label}: {count} commenti",
+        "markTitle": "{count} commento del cliente | {count} commenti del cliente",
+        "lineLabel": "Riga {number}"
       }
     },
     "clientAccess": {

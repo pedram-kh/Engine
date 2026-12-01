@@ -6,8 +6,8 @@
  * pre-filled from the persona's matrix (Priority first, then Support) and can be changed by hand; on create the server
  * prefills them again when the chips were not touched. Changing the persona of a concept asks Replace or Keep for the chips.
  *
- * Saving an Approved concept with a change asks first (`useConfirmReset`): the client's approval will be cleared. Cancel
- * leaves the dialog open and writes nothing. Errors sit above the actions at full height (the dialog is `scrollable`).
+ * Saving an Approved concept with a change keeps the approval (PL-5.1: it shows "Approved · changed since approval" until the agency
+ * sends the new version). Errors sit above the actions at full height (the dialog is `scrollable`).
  * Everything the person types is sent as text and drawn as text.
  *
  * Angle suggestions (A1, no frame): beside the Angle field a lightbulb button opens the chosen persona's creative angles
@@ -32,7 +32,6 @@ import { brandColorVar } from '@/modules/agency/composables/brandColor'
 import { strategyApi, type WaveScope } from '../api/strategy.api'
 import { FUNNEL_STAGES, nextFunnelNote } from '../conceptsLogic'
 import { MENU_PROPS } from '../constants'
-import { useConfirmReset } from '../composables/confirmReset'
 import { fieldErrorsOf, strategyErrorMessage } from '../strategyErrors'
 import ListField from './ListField.vue'
 import { useMarkets } from '../useMarkets'
@@ -60,7 +59,6 @@ const emit = defineEmits<{
 }>()
 
 const { t } = useI18n()
-const confirmReset = useConfirmReset()
 
 const session = ref(0)
 const saving = ref(false)
@@ -267,7 +265,6 @@ async function submit(): Promise<void> {
       emit('update:modelValue', false)
       return
     }
-    if (!(await confirmReset(props.concept))) return
   }
   saving.value = true
   try {

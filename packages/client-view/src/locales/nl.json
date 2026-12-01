@@ -234,6 +234,10 @@
       "rate": "Te veel reacties in korte tijd. Wacht even.",
       "limit": "Er zijn hier te veel reacties.",
       "invalid": "Dit kon niet worden opgeslagen. Controleer wat u typte."
-    }
+    },
+    "visibleToClient": "Zichtbaar voor de klant",
+    "removeText": "Tekst verwijderen",
+    "removeAsk": "De tekst van deze opmerking verwijderen? De opmerking blijft, gemarkeerd als verwijderd.",
+    "removeYes": "Tekst verwijderen"
   }
 }

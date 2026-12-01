@@ -26,6 +26,13 @@ import { useI18n } from 'vue-i18n'
 import { creatorAvatarUrl, creatorInitial, creatorLabel } from '@/core/creators/creatorLabel'
 import { brandColorVar } from '@/modules/agency/composables/brandColor'
 import AgencyStatusPill from '@/modules/agency/components/AgencyStatusPill.vue'
+import { CommentsBox } from '@catalyst/client-view'
+
+import type { WaveScope } from '../api/strategy.api'
+import { useClientFeatures } from '../client/useClientFeatures'
+import { agencyCommentsApi } from '../client/agencyComments'
+import ClientStanding from '../client/ClientStanding.vue'
+import { rowOfCreator } from '../client/standing'
 import { MENU_PROPS } from '../constants'
 import { statusTone } from '../creatorsLogic'
 
@@ -43,6 +50,9 @@ const props = withDefaults(
     selected?: boolean
     /** The name of the market a candidate is already in. */
     inMarketName?: string
+    /** PL-5.1 2.4: the wave and the market, for the client comments box (slot variant). */
+    scope?: WaveScope
+    market?: string
   }>(),
   {
     variant: 'slot',
@@ -54,6 +64,8 @@ const props = withDefaults(
     candidate: undefined,
     selected: false,
     inMarketName: '',
+    scope: undefined,
+    market: '',
   },
 )
 const emit = defineEmits<{
@@ -121,6 +133,11 @@ const personaColor = computed(() => {
     : brandColorVar(full.attributes.color_key)
 })
 const decision = computed(() => props.row?.decision ?? null)
+const stamp = (iso: string): string => new Date(iso).toLocaleDateString()
+const clientOn = useClientFeatures()
+const commentsApi = computed(() =>
+  props.scope ? agencyCommentsApi(props.scope) : { actions: undefined },
+)
 
 const editing = ref(false)
 const draftCode = ref('')
@@ -149,7 +166,6 @@ const detailText = computed(() => {
   return te(key) ? t(key) : ''
 })
 const sameNameTitle = computed(() => t('app.strategy.creators.card.statusHint'))
-const stamp = (iso: string): string => new Date(iso).toLocaleDateString()
 </script>
 
 <template>
@@ -158,6 +174,7 @@ const stamp = (iso: string): string => new Date(iso).toLocaleDateString()
     class="wcc"
     :class="{ 'wcc--declined': declined, 'wcc--busy': busy }"
     :data-test="`creator-card-${row.id}`"
+    :data-focus-id="row.id"
     :data-status="row.status"
   >
     <div class="wcc__photo">
@@ -279,7 +296,11 @@ const stamp = (iso: string): string => new Date(iso).toLocaleDateString()
       </div>
       <p class="wcc__hint">{{ sameNameTitle }}</p>
 
-      <div v-if="decision" class="wcc__decision" :data-test="`creator-decision-${row.id}`">
+      <div
+        v-if="!clientOn && decision"
+        class="wcc__decision"
+        :data-test="`creator-decision-${row.id}`"
+      >
         <div class="wcc__decision-head">
           <v-icon
             :icon="
@@ -300,6 +321,27 @@ const stamp = (iso: string): string => new Date(iso).toLocaleDateString()
         </p>
         <span class="wcc__decision-meta">{{ stamp(decision.recorded_at) }}</span>
       </div>
+
+      <div
+        v-if="clientOn && decision"
+        class="wcc__decision"
+        :data-test="`creator-decision-${row.id}`"
+      >
+        <ClientStanding :current="rowOfCreator(decision)" />
+      </div>
+      <p v-else-if="clientOn && !erased && scope" class="wcc__hint" data-test="creator-no-answer">
+        {{ t('app.strategy.standing.none') }}
+      </p>
+
+      <CommentsBox
+        v-if="clientOn && scope && market && !erased"
+        variant="agency"
+        :api="commentsApi"
+        :anchor="{ kind: 'creator', market, creator: row.id }"
+        :counts="{ open: 0, resolved: 0 }"
+        :eager="true"
+        class="wcc__comments"
+      />
 
       <div v-if="canDecide || row.decision_count > 0" class="wcc__decide">
         <button

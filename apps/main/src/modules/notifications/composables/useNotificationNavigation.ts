@@ -19,7 +19,11 @@ import { useRouter } from 'vue-router'
 import { useAgencyStore } from '@/core/stores/useAgencyStore'
 import { useAuthStore } from '@/modules/auth/stores/useAuthStore'
 
-import { idsFromRow, resolveNotificationDestination } from '../notificationDestination'
+import {
+  idsFromRow,
+  refineClientActivity,
+  resolveNotificationDestination,
+} from '../notificationDestination'
 import { lookupThreadCounterparty } from '../threadLookup'
 
 export function useNotificationNavigation(): {
@@ -33,7 +37,7 @@ export function useNotificationNavigation(): {
     try {
       const { notification_type: type, data, subject } = row.attributes
 
-      const resolution = await resolveNotificationDestination(
+      const resolved = await resolveNotificationDestination(
         { type, ids: idsFromRow(data), subject },
         {
           hasRoute: (name) => router.hasRoute(name),
@@ -43,6 +47,7 @@ export function useNotificationNavigation(): {
         },
       )
 
+      const resolution = refineClientActivity(type, data, resolved)
       if (resolution.kind === 'route') {
         await router.push(resolution.to)
       }

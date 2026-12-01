@@ -234,6 +234,10 @@
       "rate": "Demasiados comentarios en poco tiempo. Espere un momento.",
       "limit": "Hay demasiados comentarios aquí.",
       "invalid": "No se pudo guardar. Revise lo que escribió."
-    }
+    },
+    "visibleToClient": "Visible para el cliente",
+    "removeText": "Quitar texto",
+    "removeAsk": "¿Quitar el texto de este comentario? El comentario permanece, marcado como quitado.",
+    "removeYes": "Quitar texto"
   }
 }

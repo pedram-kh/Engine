@@ -234,6 +234,10 @@
       "rate": "Túl sok megjegyzés rövid idő alatt. Várjon egy pillanatot.",
       "limit": "Itt túl sok a megjegyzés.",
       "invalid": "Nem sikerült menteni. Ellenőrizze, amit írt."
-    }
+    },
+    "visibleToClient": "Látható az ügyfélnek",
+    "removeText": "Szöveg eltávolítása",
+    "removeAsk": "Eltávolítja a megjegyzés szövegét? A megjegyzés megmarad, eltávolítottként jelölve.",
+    "removeYes": "Szöveg eltávolítása"
   }
 }

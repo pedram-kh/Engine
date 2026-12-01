@@ -860,7 +860,9 @@
             "manual": "Movimentação manual",
             "auto": "Automação",
             "from": "de",
-            "to": "para"
+            "to": "para",
+            "whySelected": "criador aprovado e convite aceite",
+            "whyReverted": "aprovação retirada ou alterada, volta a Convidado"
           }
         },
         "wave": {
@@ -2067,7 +2069,7 @@
         },
         "menu": {
           "edit": "Editar",
-          "decide": "Registar a decisão do cliente",
+          "decide": "Registar em nome do cliente",
           "duplicate": "Duplicar",
           "delete": "Eliminar",
           "deleteDecided": "Apenas administrador ou gestor"
@@ -2075,7 +2077,7 @@
         "banner": {
           "counts": "{approved} de {total} aprovados · {awaiting} a aguardar o cliente · {changes} com alterações pedidas",
           "allApproved": "Todos os conceitos aprovados ({total})",
-          "record": "Registar a decisão do cliente"
+          "record": "Registar em nome do cliente"
         },
         "card": {
           "number": "Conceito {n}",
@@ -2128,11 +2130,6 @@
           "title": "Eliminar o conceito {title}?",
           "body": "O conceito, as suas imagens e as suas ligações são eliminados. Não é possível desfazer.",
           "bodyDecided": "A decisão do cliente é eliminada com ele."
-        },
-        "reset": {
-          "title": "Anular a aprovação do cliente?",
-          "body": "Este conceito está aprovado. Alterá-lo devolve-o a «A aguardar o cliente» e anula a aprovação do cliente.",
-          "confirm": "Alterar e anular a aprovação"
         },
         "images": {
           "label": "Imagens",
@@ -2235,7 +2232,10 @@
         "open": "Notas ({count})",
         "sheetTitle": "Notas · {market}",
         "expand": "Expandir notas",
-        "collapse": "Reduzir notas"
+        "collapse": "Reduzir notas",
+        "reply": "Responder",
+        "replyPlaceholder": "Responder a esta nota (interna, o cliente nunca a vê)",
+        "replySend": "Responder"
       },
       "creators": {
         "title": "Criadores · {market}",
@@ -2713,6 +2713,52 @@
             "waiting": "À espera"
           }
         }
+      },
+      "behalf": {
+        "name": "Quem no cliente o disse (opcional)",
+        "reason": "Porque está a registar isto",
+        "reasonHint": "Obrigatório. Fica no histórico, p. ex. «Aprovado por telefone a 3 de maio».",
+        "title": "Registar em nome do cliente",
+        "button": "Registar em nome do cliente",
+        "comment": "Comentário",
+        "shownOnly": "As respostas por secção são apenas mostradas. Nada mais muda.",
+        "why": {
+          "reason": "Escreva porque está a registar esta resposta.",
+          "reasonAndComment": "Escreva porque está a registar esta resposta e o que o cliente pediu para mudar."
+        }
+      },
+      "standing": {
+        "status": {
+          "approved": "Aprovado",
+          "changes_requested": "Alterações pedidas",
+          "suggest_another": "Sugerir outro",
+          "withdrawn": "Retirado"
+        },
+        "recordedBy": "Registado em nome do cliente por {user}",
+        "saidBy": "dito por {name}",
+        "reason": "Motivo: {reason}",
+        "none": "Ainda sem resposta do cliente",
+        "history": "Ver histórico",
+        "hideHistory": "Ocultar histórico",
+        "loading": "A carregar…",
+        "copy": "cópia {number}",
+        "version": "versão {number}",
+        "sectionTitle": "Resposta do cliente a esta secção"
+      },
+      "client": {
+        "changedPill": "Aprovado · alterado desde a aprovação",
+        "changedSince": "Isto foi aprovado e depois alterado. A aprovação era da cópia anterior. Nada está bloqueado.",
+        "notSent": "Ainda não enviado ao cliente",
+        "sentLine": "Cópia {number} enviada a {date}",
+        "unsent": "Alterações não enviadas",
+        "send": "Enviar ao cliente",
+        "sendNew": "Enviar nova versão",
+        "sendHelp": "Marcar um conceito no painel de partilha torna-o visível ao cliente. «Enviar ao cliente» envia a cópia exata a que o cliente responde; envie de novo após editar.",
+        "bannerSent": "Último envio: {date}",
+        "markUnknown": "Outra parte",
+        "markOpen": "{label}: {count} comentário | {label}: {count} comentários",
+        "markTitle": "{count} comentário do cliente | {count} comentários do cliente",
+        "lineLabel": "Linha {number}"
       }
     },
     "clientAccess": {

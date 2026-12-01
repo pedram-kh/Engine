@@ -234,6 +234,10 @@
       "rate": "For mange kommentarer på kort tid. Vent et øjeblik.",
       "limit": "Der er for mange kommentarer her.",
       "invalid": "Det kunne ikke gemmes. Tjek, hvad du skrev."
-    }
+    },
+    "visibleToClient": "Synlig for kunden",
+    "removeText": "Fjern tekst",
+    "removeAsk": "Fjern teksten i denne kommentar? Kommentaren bliver stående, markeret som fjernet.",
+    "removeYes": "Fjern tekst"
   }
 }

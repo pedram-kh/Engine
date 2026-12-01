@@ -860,7 +860,9 @@
             "manual": "Manual move",
             "auto": "Automation",
             "from": "from",
-            "to": "to"
+            "to": "to",
+            "whySelected": "creator approved and invitation accepted",
+            "whyReverted": "approval withdrawn or changed, back to Invited"
           }
         },
         "wave": {
@@ -2067,7 +2069,7 @@
         },
         "menu": {
           "edit": "Edit",
-          "decide": "Record client's decision",
+          "decide": "Record on the client's behalf",
           "duplicate": "Duplicate",
           "delete": "Delete",
           "deleteDecided": "Admin or manager only"
@@ -2075,7 +2077,7 @@
         "banner": {
           "counts": "{approved} of {total} approved · {awaiting} awaiting client · {changes} changes requested",
           "allApproved": "Every concept approved ({total})",
-          "record": "Record client's decision"
+          "record": "Record on the client's behalf"
         },
         "card": {
           "number": "Concept {n}",
@@ -2128,11 +2130,6 @@
           "title": "Delete concept {title}?",
           "body": "The concept, its images and its links are deleted. This cannot be undone.",
           "bodyDecided": "The client's decision is deleted with it."
-        },
-        "reset": {
-          "title": "Clear the client's approval?",
-          "body": "This concept is approved. Changing it sends it back to Awaiting client and clears the client's approval.",
-          "confirm": "Change and clear approval"
         },
         "images": {
           "label": "Images",
@@ -2235,7 +2232,10 @@
         "open": "Notes ({count})",
         "sheetTitle": "Notes · {market}",
         "expand": "Expand notes",
-        "collapse": "Collapse notes"
+        "collapse": "Collapse notes",
+        "reply": "Reply",
+        "replyPlaceholder": "Reply to this note (internal, the client never sees it)",
+        "replySend": "Reply"
       },
       "creators": {
         "title": "Creators · {market}",
@@ -2713,6 +2713,52 @@
             "waiting": "Waiting"
           }
         }
+      },
+      "behalf": {
+        "name": "Who at the client said it (optional)",
+        "reason": "Why you are recording this",
+        "reasonHint": "Required. Kept in the history, for example “Approved by phone on 3 May”.",
+        "title": "Record on the client's behalf",
+        "button": "Record on the client's behalf",
+        "comment": "Comment",
+        "shownOnly": "Section answers are shown for information only. Nothing else changes.",
+        "why": {
+          "reason": "Write why you are recording this answer.",
+          "reasonAndComment": "Write why you are recording this answer and what the client asked to change."
+        }
+      },
+      "standing": {
+        "status": {
+          "approved": "Approved",
+          "changes_requested": "Changes requested",
+          "suggest_another": "Suggest another",
+          "withdrawn": "Withdrawn"
+        },
+        "recordedBy": "Recorded on the client's behalf by {user}",
+        "saidBy": "said by {name}",
+        "reason": "Reason: {reason}",
+        "none": "No answer from the client yet",
+        "history": "Show history",
+        "hideHistory": "Hide history",
+        "loading": "Loading…",
+        "copy": "copy {number}",
+        "version": "version {number}",
+        "sectionTitle": "Client's answer to this section"
+      },
+      "client": {
+        "changedPill": "Approved · changed since approval",
+        "changedSince": "This was approved, then changed. The approval was for the earlier copy. Nothing is locked.",
+        "notSent": "Not sent to the client yet",
+        "sentLine": "Copy {number} sent on {date}",
+        "unsent": "Changes not sent",
+        "send": "Send to client",
+        "sendNew": "Send new version",
+        "sendHelp": "Ticking a concept in the share panel makes it visible to the client. “Send to client” sends the exact copy the client answers; send again after you edit.",
+        "bannerSent": "Last sent {date}",
+        "markUnknown": "Another part",
+        "markOpen": "{label}: {count} comment | {label}: {count} comments",
+        "markTitle": "{count} client comment | {count} client comments",
+        "lineLabel": "Line {number}"
       }
     },
     "clientAccess": {

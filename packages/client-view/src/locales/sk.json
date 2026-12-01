@@ -234,6 +234,10 @@
       "rate": "Príliš veľa komentárov za krátky čas. Chvíľu počkajte.",
       "limit": "Je tu príliš veľa komentárov.",
       "invalid": "Nepodarilo sa uložiť. Skontrolujte, čo ste napísali."
-    }
+    },
+    "visibleToClient": "Viditeľné pre klienta",
+    "removeText": "Odstrániť text",
+    "removeAsk": "Odstrániť text tohto komentára? Komentár zostane, označený ako odstránený.",
+    "removeYes": "Odstrániť text"
   }
 }

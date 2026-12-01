@@ -234,6 +234,10 @@
       "rate": "Per daug komentarų per trumpą laiką. Šiek tiek palaukite.",
       "limit": "Čia per daug komentarų.",
       "invalid": "Nepavyko išsaugoti. Patikrinkite, ką parašėte."
-    }
+    },
+    "visibleToClient": "Matoma klientui",
+    "removeText": "Pašalinti tekstą",
+    "removeAsk": "Pašalinti šio komentaro tekstą? Komentaras lieka, pažymėtas kaip pašalintas.",
+    "removeYes": "Pašalinti tekstą"
   }
 }

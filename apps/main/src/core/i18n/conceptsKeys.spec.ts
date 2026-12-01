@@ -86,9 +86,6 @@ const KEYS = [
   'app.strategy.concepts.delete.title',
   'app.strategy.concepts.delete.body',
   'app.strategy.concepts.delete.bodyDecided',
-  'app.strategy.concepts.reset.title',
-  'app.strategy.concepts.reset.body',
-  'app.strategy.concepts.reset.confirm',
   'app.strategy.concepts.images.label',
   'app.strategy.concepts.images.count',
   'app.strategy.concepts.images.add',
@@ -270,8 +267,8 @@ function tokens(text: string): string[] {
 }
 
 describe('PL-2.3 concepts strings', () => {
-  it('checks 136 keys across 24 locales', () => {
-    expect(KEYS).toHaveLength(136)
+  it('checks 133 keys across 24 locales', () => {
+    expect(KEYS).toHaveLength(133)
     expect(new Set(KEYS).size).toBe(KEYS.length)
     expect(UI_LOCALES).toHaveLength(24)
   })

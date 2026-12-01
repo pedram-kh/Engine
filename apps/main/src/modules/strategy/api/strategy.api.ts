@@ -8,6 +8,7 @@
 import type {
   WaveCopyPreview,
   WaveCopyProgress,
+  ConceptDecision,
   ConceptDecisionPayload,
   ConceptEnvelope,
   ConceptImageEnvelope,
@@ -26,6 +27,8 @@ import type {
   ArchivedScript,
   ScriptBriefPayload,
   ScriptDecisionPayload,
+  SectionAnswerPayload,
+  SectionClientAnswer,
   ScriptStatus,
   ScriptVersion,
   ScriptVersionSummary,
@@ -135,6 +138,11 @@ export const strategyApi = {
       `${base(s)}/notes`,
       script === null ? { step, market, body } : { step, market, body, script },
     )
+  },
+
+  /** PL-5.1 2.5: a reply to an internal note (one level deep; agency only). */
+  replyNote(s: WaveScope, noteId: string, body: string): Promise<StrategyNoteEnvelope> {
+    return http.post<StrategyNoteEnvelope>(`${base(s)}/notes/${noteId}/replies`, { body })
   },
 
   editNote(s: WaveScope, noteId: string, body: string): Promise<StrategyNoteEnvelope> {
@@ -288,6 +296,30 @@ export const strategyApi = {
 
   removeConcept(s: WaveScope, conceptId: string): Promise<void> {
     return http.delete<void>(`${base(s)}/concepts/${conceptId}`)
+  },
+
+  /** PL-5.1 2.3: "Send to client" / "Send new version": the live concept becomes the newest copy the client reads. */
+  sendConcept(s: WaveScope, conceptId: string): Promise<ConceptEnvelope> {
+    return http.post<ConceptEnvelope>(`${base(s)}/concepts/${conceptId}/send`)
+  },
+
+  /** PL-5.1 2.1: the history of every answer on a concept, newest first (client people and on-behalf records, undone ones too). */
+  conceptDecisions(s: WaveScope, conceptId: string): Promise<{ data: ConceptDecision[] }> {
+    return http.get<{ data: ConceptDecision[] }>(`${base(s)}/concepts/${conceptId}/decisions`)
+  },
+
+  /** PL-5.1 2.1: the standing and history of each strategy section answered so far. */
+  sectionAnswers(s: WaveScope): Promise<{ data: SectionClientAnswer[] }> {
+    return http.get<{ data: SectionClientAnswer[] }>(`${base(s)}/sections-client-answers`)
+  },
+
+  /** PL-5.1 2.2: record a section answer on the client's behalf (admin and manager). */
+  recordSectionAnswer(
+    s: WaveScope,
+    section: 'usps' | 'personas' | 'matrix',
+    payload: SectionAnswerPayload,
+  ): Promise<unknown> {
+    return http.post<unknown>(`${base(s)}/sections/${section}/client-answer`, payload)
   },
 
   /** Admin and manager only (403 `forbidden` for staff). */

@@ -234,6 +234,10 @@
       "rate": "Pārāk daudz komentāru īsā laikā. Mirkli uzgaidiet.",
       "limit": "Šeit ir pārāk daudz komentāru.",
       "invalid": "Neizdevās saglabāt. Pārbaudiet uzrakstīto."
-    }
+    },
+    "visibleToClient": "Redzams klientam",
+    "removeText": "Noņemt tekstu",
+    "removeAsk": "Noņemt šī komentāra tekstu? Komentārs paliek, atzīmēts kā noņemts.",
+    "removeYes": "Noņemt tekstu"
   }
 }

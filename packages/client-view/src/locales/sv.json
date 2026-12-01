@@ -234,6 +234,10 @@
       "rate": "För många kommentarer på kort tid. Vänta en stund.",
       "limit": "Det finns för många kommentarer här.",
       "invalid": "Det gick inte att spara. Kontrollera vad du skrev."
-    }
+    },
+    "visibleToClient": "Synlig för kunden",
+    "removeText": "Ta bort text",
+    "removeAsk": "Ta bort texten i den här kommentaren? Kommentaren finns kvar, markerad som borttagen.",
+    "removeYes": "Ta bort text"
   }
 }

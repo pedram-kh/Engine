@@ -74,7 +74,7 @@ final class ClientActivityNotifier
             $wave,
             NotificationType::WaveClientCommentPosted,
             $this->recipients($wave, $this->senderOfComment($root), $this->threadAuthors($wave, $this->itemFilterOfComment($root), $root->id)),
-            ['wave_ulid' => $wave->ulid, 'brand_ulid' => $this->brandUlid($wave), 'market' => $market?->ulid, 'anchor' => (string) $root->anchor_kind, 'comment_ulid' => $comment->ulid, 'is_reply' => $comment->parent_id !== null],
+            ['wave_ulid' => $wave->ulid, 'brand_ulid' => $this->brandUlid($wave), 'market' => $market?->ulid, 'anchor' => (string) $root->anchor_kind, 'subject' => $this->subjectOfComment($root), 'item' => $this->itemOfComment($root), 'comment_ulid' => $comment->ulid, 'is_reply' => $comment->parent_id !== null],
         );
     }
 
@@ -252,6 +252,29 @@ final class ClientActivityNotifier
             'script' => DB::table('wave_scripts')->where('id', $a->script_id)->value('ulid'),
             default => (string) $a->section_key,
         };
+    }
+
+    private function subjectOfComment(WaveClientComment $c): string
+    {
+        return match (true) {
+            $c->concept_id !== null => 'concept',
+            $c->script_id !== null => 'script',
+            $c->wave_creator_id !== null => 'creator',
+            default => 'section',
+        };
+    }
+
+    /** The ulid of what the comment hangs on (a concept, script or creator slot), or the section key. */
+    private function itemOfComment(WaveClientComment $c): ?string
+    {
+        $v = match (true) {
+            $c->concept_id !== null => DB::table('wave_concepts')->where('id', $c->concept_id)->value('ulid'),
+            $c->script_id !== null => DB::table('wave_scripts')->where('id', $c->script_id)->value('ulid'),
+            $c->wave_creator_id !== null => DB::table('wave_creators')->where('id', $c->wave_creator_id)->value('ulid'),
+            default => $c->section_key,
+        };
+
+        return $v === null ? null : (string) $v;
     }
 
     private function brandUlid(Wave $wave): ?string

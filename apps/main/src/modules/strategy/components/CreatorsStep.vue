@@ -45,6 +45,7 @@ import MarketTabs from './MarketTabs.vue'
 import NotesSheet from './NotesSheet.vue'
 import StrategyConfirmDialog from './StrategyConfirmDialog.vue'
 import WaveCampaignPanel from './WaveCampaignPanel.vue'
+import { useFocusFromRoute } from '../client/useFocusFromRoute'
 import WaveCreatorCard from './WaveCreatorCard.vue'
 
 const props = defineProps<{ summary: StrategySummaryResource; wave: WaveResource }>()
@@ -60,6 +61,7 @@ const dir = provideMarkets(() => props.summary)
 const data = ref<WaveCreatorsData | null>(null)
 const personas = ref<WavePersonaResource[]>([])
 const loading = ref(true)
+useFocusFromRoute(() => !loading.value)
 const failed = ref(false)
 const pageError = ref<string | null>(null)
 const notice = ref<string | null>(null)
@@ -491,6 +493,8 @@ function onLinked(w: WaveResource): void {
           :busy="busyIds.includes(row.id)"
           :can-manage="true"
           :can-decide="canDecide"
+          :scope="scope ?? undefined"
+          :market="market"
           @persona="(id: string | null) => setPersona(row, id)"
           @slot-code="(code: string) => setSlotCode(row, code)"
           @profile="openProfile(row)"

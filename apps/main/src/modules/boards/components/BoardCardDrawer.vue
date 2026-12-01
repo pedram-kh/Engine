@@ -312,6 +312,13 @@ function triggerLabel(movement: BoardCardMovementResource): string {
   }
   const event = movement.attributes.triggered_event_key
   const auto = t('app.campaigns.board.drawer.history.auto')
+  // PL-5.1 2.7: the two moves a creator's answer makes say why in words, not as an event key.
+  if (event === 'wave_creator.selected') {
+    return `${auto} · ${t('app.campaigns.board.drawer.history.whySelected')}`
+  }
+  if (event === 'wave_creator.reverted') {
+    return `${auto} · ${t('app.campaigns.board.drawer.history.whyReverted')}`
+  }
   return event !== null ? `${auto} · ${event}` : auto
 }
 

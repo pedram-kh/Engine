@@ -860,7 +860,9 @@
             "manual": "Manual move",
             "auto": "Automation",
             "from": "from",
-            "to": "to"
+            "to": "to",
+            "whySelected": "il-kreatur approvat u l-istedina aċċettata",
+            "whyReverted": "approvazzjoni rtirata jew mibdula, lura għal Mistiedna"
           }
         },
         "wave": {
@@ -2067,7 +2069,7 @@
         },
         "menu": {
           "edit": "Editja",
-          "decide": "Irreġistra d-deċiżjoni tal-klijent",
+          "decide": "Irreġistra f'isem il-klijent",
           "duplicate": "Iddupplika",
           "delete": "Ħassar",
           "deleteDecided": "Amministratur jew maniġer biss"
@@ -2075,7 +2077,7 @@
         "banner": {
           "counts": "{approved} minn {total} approvati · {awaiting} jistennew lill-klijent · {changes} b'bidliet mitluba",
           "allApproved": "Kull kunċett huwa approvat ({total})",
-          "record": "Irreġistra d-deċiżjoni tal-klijent"
+          "record": "Irreġistra f'isem il-klijent"
         },
         "card": {
           "number": "Kunċett {n}",
@@ -2128,11 +2130,6 @@
           "title": "Tħassar il-kunċett {title}?",
           "body": "Il-kunċett, l-immaġnijiet u r-rabtiet tiegħu jitħassru. Dan ma jistax jiġi mreġġa' lura.",
           "bodyDecided": "Id-deċiżjoni tal-klijent titħassar miegħu."
-        },
-        "reset": {
-          "title": "Tħassar l-approvazzjoni tal-klijent?",
-          "body": "Dan il-kunċett huwa approvat. Jekk tibdlu, jirritorna għal “Qed jistenna lill-klijent” u l-approvazzjoni tal-klijent titħassar.",
-          "confirm": "Biddel u ħassar l-approvazzjoni"
         },
         "images": {
           "label": "Immaġnijiet",
@@ -2235,7 +2232,10 @@
         "open": "Noti ({count})",
         "sheetTitle": "Noti · {market}",
         "expand": "Kabbar in-noti",
-        "collapse": "Naqqas in-noti"
+        "collapse": "Naqqas in-noti",
+        "reply": "Wieġeb",
+        "replyPlaceholder": "Wieġeb għal din in-nota (interna, il-klijent qatt ma jarha)",
+        "replySend": "Wieġeb"
       },
       "creators": {
         "title": "Kreaturi · {market}",
@@ -2713,6 +2713,52 @@
             "waiting": "Qed tistenna"
           }
         }
+      },
+      "behalf": {
+        "name": "Min għand il-klijent qal dan (mhux obbligatorju)",
+        "reason": "Għaliex qed tirreġistra dan",
+        "reasonHint": "Obbligatorju. Jibqa' fl-istorja, eż. „Approvat bit-telefon fit-3 ta' Mejju“.",
+        "title": "Irreġistra f'isem il-klijent",
+        "button": "Irreġistra f'isem il-klijent",
+        "comment": "Kumment",
+        "shownOnly": "It-tweġibiet tat-taqsimiet jintwerew biss. Xejn ieħor ma jinbidel.",
+        "why": {
+          "reason": "Ikteb għaliex qed tirreġistra din it-tweġiba.",
+          "reasonAndComment": "Ikteb għaliex qed tirreġistra din it-tweġiba u x'talab il-klijent li jinbidel."
+        }
+      },
+      "standing": {
+        "status": {
+          "approved": "Approvat",
+          "changes_requested": "Intalbu bidliet",
+          "suggest_another": "Issuġġerixxi ieħor",
+          "withdrawn": "Irtirat"
+        },
+        "recordedBy": "Irreġistrat f'isem il-klijent minn {user}",
+        "saidBy": "qal {name}",
+        "reason": "Raġuni: {reason}",
+        "none": "Għad m'hemm l-ebda tweġiba mill-klijent",
+        "history": "Uri l-istorja",
+        "hideHistory": "Aħbi l-istorja",
+        "loading": "Qed jitgħabba…",
+        "copy": "kopja {number}",
+        "version": "verżjoni {number}",
+        "sectionTitle": "It-tweġiba tal-klijent għal din it-taqsima"
+      },
+      "client": {
+        "changedPill": "Approvat · inbidel mill-approvazzjoni",
+        "changedSince": "Dan ġie approvat u mbagħad inbidel. L-approvazzjoni kienet għall-kopja ta' qabel. Xejn mhu msakkar.",
+        "notSent": "Għadu ma ntbagħatx lill-klijent",
+        "sentLine": "Kopja {number} intbagħtet fid-{date}",
+        "unsent": "Il-bidliet ma ntbagħtux",
+        "send": "Ibgħat lill-klijent",
+        "sendNew": "Ibgħat verżjoni ġdida",
+        "sendHelp": "Meta tiċċekkja kunċett fil-pannell tal-kondiviżjoni, isir viżibbli għall-klijent. „Ibgħat lill-klijent“ jibgħat il-kopja eżatta li l-klijent iwieġeb dwarha; ibgħat mill-ġdid wara t-tibdil.",
+        "bannerSent": "Intbagħat l-aħħar {date}",
+        "markUnknown": "Parti oħra",
+        "markOpen": "{label}: {count} kumment | {label}: {count} kummenti",
+        "markTitle": "{count} kumment tal-klijent | {count} kummenti tal-klijent",
+        "lineLabel": "Linja {number}"
       }
     },
     "clientAccess": {

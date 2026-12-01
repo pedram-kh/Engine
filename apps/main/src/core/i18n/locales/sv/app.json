@@ -860,7 +860,9 @@
             "manual": "Manuell flytt",
             "auto": "Automatisering",
             "from": "från",
-            "to": "till"
+            "to": "till",
+            "whySelected": "creator godkänd och inbjudan accepterad",
+            "whyReverted": "godkännandet återkallat eller ändrat, tillbaka till Inbjuden"
           }
         },
         "wave": {
@@ -2067,7 +2069,7 @@
         },
         "menu": {
           "edit": "Redigera",
-          "decide": "Registrera kundens beslut",
+          "decide": "Registrera å kundens vägnar",
           "duplicate": "Duplicera",
           "delete": "Ta bort",
           "deleteDecided": "Endast admin eller manager"
@@ -2075,7 +2077,7 @@
         "banner": {
           "counts": "{approved} av {total} godkända · {awaiting} väntar på kunden · {changes} med begärda ändringar",
           "allApproved": "Alla koncept är godkända ({total})",
-          "record": "Registrera kundens beslut"
+          "record": "Registrera å kundens vägnar"
         },
         "card": {
           "number": "Koncept {n}",
@@ -2128,11 +2130,6 @@
           "title": "Ta bort konceptet {title}?",
           "body": "Konceptet, dess bilder och dess länkar tas bort. Det går inte att ångra.",
           "bodyDecided": "Kundens beslut tas bort tillsammans med det."
-        },
-        "reset": {
-          "title": "Ta bort kundens godkännande?",
-          "body": "Det här konceptet är godkänt. Om du ändrar det går det tillbaka till Väntar på kunden och kundens godkännande tas bort.",
-          "confirm": "Ändra och ta bort godkännandet"
         },
         "images": {
           "label": "Bilder",
@@ -2235,7 +2232,10 @@
         "open": "Anteckningar ({count})",
         "sheetTitle": "Anteckningar · {market}",
         "expand": "Utöka anteckningar",
-        "collapse": "Förminska anteckningar"
+        "collapse": "Förminska anteckningar",
+        "reply": "Svara",
+        "replyPlaceholder": "Svara på den här anteckningen (intern, kunden ser den aldrig)",
+        "replySend": "Svara"
       },
       "creators": {
         "title": "Creators · {market}",
@@ -2713,6 +2713,52 @@
             "waiting": "Väntar"
           }
         }
+      },
+      "behalf": {
+        "name": "Vem hos kunden sa det (valfritt)",
+        "reason": "Varför du registrerar detta",
+        "reasonHint": "Obligatoriskt. Sparas i historiken, t.ex. ”Godkänt per telefon den 3 maj”.",
+        "title": "Registrera å kundens vägnar",
+        "button": "Registrera å kundens vägnar",
+        "comment": "Kommentar",
+        "shownOnly": "Svar på avsnitt visas bara. Inget annat ändras.",
+        "why": {
+          "reason": "Skriv varför du registrerar det här svaret.",
+          "reasonAndComment": "Skriv varför du registrerar det här svaret och vad kunden bad om att ändra."
+        }
+      },
+      "standing": {
+        "status": {
+          "approved": "Godkänd",
+          "changes_requested": "Ändringar begärda",
+          "suggest_another": "Föreslå en annan",
+          "withdrawn": "Återkallad"
+        },
+        "recordedBy": "Registrerat å kundens vägnar av {user}",
+        "saidBy": "sagt av {name}",
+        "reason": "Orsak: {reason}",
+        "none": "Inget svar från kunden ännu",
+        "history": "Visa historik",
+        "hideHistory": "Dölj historik",
+        "loading": "Läser in…",
+        "copy": "kopia {number}",
+        "version": "version {number}",
+        "sectionTitle": "Kundens svar på detta avsnitt"
+      },
+      "client": {
+        "changedPill": "Godkänd · ändrad sedan godkännandet",
+        "changedSince": "Detta godkändes och ändrades sedan. Godkännandet gällde den tidigare kopian. Inget är låst.",
+        "notSent": "Inte skickat till kunden än",
+        "sentLine": "Kopia {number} skickad {date}",
+        "unsent": "Ändringar ej skickade",
+        "send": "Skicka till kunden",
+        "sendNew": "Skicka ny version",
+        "sendHelp": "Att kryssa ett koncept i delningspanelen gör det synligt för kunden. ”Skicka till kunden” skickar den exakta kopia kunden svarar på; skicka igen efter ändring.",
+        "bannerSent": "Senast skickat {date}",
+        "markUnknown": "Annan del",
+        "markOpen": "{label}: {count} kommentar | {label}: {count} kommentarer",
+        "markTitle": "{count} kundkommentar | {count} kundkommentarer",
+        "lineLabel": "Rad {number}"
       }
     },
     "clientAccess": {

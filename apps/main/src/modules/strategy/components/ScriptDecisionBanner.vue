@@ -10,6 +10,8 @@ import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import { strategyApi, type WaveScope } from '../api/strategy.api'
+import { useClientFeatures } from '../client/useClientFeatures'
+import { rowOfScript, whoLabel } from '../client/standing'
 import { newestDecision } from '../scriptReviewLogic'
 
 const props = defineProps<{
@@ -21,6 +23,7 @@ const props = defineProps<{
   reloadKey: number
 }>()
 const { t, locale } = useI18n()
+const clientOn = useClientFeatures()
 
 const decision = ref<ScriptRecordedDecision | null>(null)
 const shownVersion = ref<number | null>(null)
@@ -96,7 +99,7 @@ const editedNote = computed(
           )
         }}
       </p>
-      <p v-if="decision" class="dban__who" data-test="script-decision-who">
+      <p v-if="decision && !clientOn" class="dban__who" data-test="script-decision-who">
         {{
           t('app.strategy.scripts.review.banner.who', {
             client: decision.client_name,
@@ -104,6 +107,16 @@ const editedNote = computed(
             when: when(decision.recorded_at),
           })
         }}
+      </p>
+      <p v-else-if="decision" class="dban__who" data-test="script-decision-who">
+        {{ whoLabel(rowOfScript(decision), t) }} · {{ when(decision.recorded_at) }}
+      </p>
+      <p
+        v-if="clientOn && decision?.by === 'agency' && decision.behalf_reason"
+        class="dban__who"
+        data-test="script-decision-reason"
+      >
+        {{ t('app.strategy.standing.reason', { reason: decision.behalf_reason }) }}
       </p>
       <p
         v-if="decision?.comment"

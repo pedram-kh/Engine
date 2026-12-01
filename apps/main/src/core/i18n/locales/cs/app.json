@@ -860,7 +860,9 @@
             "manual": "Ruční přesun",
             "auto": "Automatizace",
             "from": "z",
-            "to": "do"
+            "to": "do",
+            "whySelected": "tvůrce schválen a pozvánka přijata",
+            "whyReverted": "schválení staženo nebo změněno, zpět do Pozvaných"
           }
         },
         "wave": {
@@ -2067,7 +2069,7 @@
         },
         "menu": {
           "edit": "Upravit",
-          "decide": "Zaznamenat rozhodnutí klienta",
+          "decide": "Zaznamenat jménem klienta",
           "duplicate": "Duplikovat",
           "delete": "Smazat",
           "deleteDecided": "Pouze admin nebo manažer"
@@ -2075,7 +2077,7 @@
         "banner": {
           "counts": "Schváleno {approved} z {total} · {awaiting} čeká na klienta · {changes} s požadovanými změnami",
           "allApproved": "Všechny koncepty schváleny ({total})",
-          "record": "Zaznamenat rozhodnutí klienta"
+          "record": "Zaznamenat jménem klienta"
         },
         "card": {
           "number": "Koncept {n}",
@@ -2128,11 +2130,6 @@
           "title": "Smazat koncept {title}?",
           "body": "Koncept, jeho obrázky a odkazy se smažou. Nelze to vrátit zpět.",
           "bodyDecided": "Rozhodnutí klienta se smaže spolu s ním."
-        },
-        "reset": {
-          "title": "Zrušit schválení klienta?",
-          "body": "Tento koncept je schválený. Změna ho vrátí do stavu Čeká na klienta a zruší schválení klienta.",
-          "confirm": "Změnit a zrušit schválení"
         },
         "images": {
           "label": "Obrázky",
@@ -2235,7 +2232,10 @@
         "open": "Poznámky ({count})",
         "sheetTitle": "Poznámky · {market}",
         "expand": "Rozbalit poznámky",
-        "collapse": "Sbalit poznámky"
+        "collapse": "Sbalit poznámky",
+        "reply": "Odpovědět",
+        "replyPlaceholder": "Odpovědět na tuto poznámku (interní, klient ji nikdy nevidí)",
+        "replySend": "Odpovědět"
       },
       "creators": {
         "title": "Tvůrci · {market}",
@@ -2713,6 +2713,52 @@
             "waiting": "Čeká se"
           }
         }
+      },
+      "behalf": {
+        "name": "Kdo u klienta to řekl (volitelné)",
+        "reason": "Proč to zaznamenáváte",
+        "reasonHint": "Povinné. Zůstane v historii, např. „Schváleno telefonicky 3. května“.",
+        "title": "Zaznamenat jménem klienta",
+        "button": "Zaznamenat jménem klienta",
+        "comment": "Komentář",
+        "shownOnly": "Odpovědi k sekcím se pouze zobrazují. Nic dalšího se nemění.",
+        "why": {
+          "reason": "Napište, proč tuto odpověď zaznamenáváte.",
+          "reasonAndComment": "Napište, proč tuto odpověď zaznamenáváte a co klient žádá změnit."
+        }
+      },
+      "standing": {
+        "status": {
+          "approved": "Schváleno",
+          "changes_requested": "Požadovány změny",
+          "suggest_another": "Navrhnout jiného",
+          "withdrawn": "Staženo"
+        },
+        "recordedBy": "Zaznamenáno jménem klienta uživatelem {user}",
+        "saidBy": "řekl(a) {name}",
+        "reason": "Důvod: {reason}",
+        "none": "Klient zatím neodpověděl",
+        "history": "Zobrazit historii",
+        "hideHistory": "Skrýt historii",
+        "loading": "Načítání…",
+        "copy": "kopie {number}",
+        "version": "verze {number}",
+        "sectionTitle": "Odpověď klienta k této sekci"
+      },
+      "client": {
+        "changedPill": "Schváleno · změněno od schválení",
+        "changedSince": "Toto bylo schváleno a poté změněno. Schválení se týkalo dřívější kopie. Nic není zamčeno.",
+        "notSent": "Klientovi zatím neodesláno",
+        "sentLine": "Kopie {number} odeslána {date}",
+        "unsent": "Změny neodeslány",
+        "send": "Odeslat klientovi",
+        "sendNew": "Odeslat novou verzi",
+        "sendHelp": "Zaškrtnutí konceptu v panelu sdílení ho zviditelní klientovi. „Odeslat klientovi“ odešle přesnou kopii, na kterou klient odpovídá; po úpravě odešlete znovu.",
+        "bannerSent": "Naposledy odesláno {date}",
+        "markUnknown": "Jiná část",
+        "markOpen": "{label}: {count} komentář | {label}: {count} komentářů",
+        "markTitle": "{count} komentář klienta | {count} komentářů klienta",
+        "lineLabel": "Řádek {number}"
       }
     },
     "clientAccess": {

@@ -225,3 +225,47 @@ export function idsFromRow(
 
   return ids
 }
+
+const CLIENT_ACTIVITY = new Set([
+  'wave_client_answer.recorded',
+  'wave_client_comment.posted',
+  'wave_client_answer.card_not_moved',
+])
+const SECTIONS = new Set(['usps', 'personas', 'matrix'])
+
+/**
+ * PL-5.1 2.6 — a client answer, a client comment or "card not moved" opens the exact place: the step of the thing (concepts, creators,
+ * scripts, or the USPs, personas or matrix section) in its market, with the item to scroll to (`focus`; a script is `?script=`). The row's
+ * `data` carries ids and codes only. Anything missing leaves the wave's strategy page, where the row already pointed.
+ */
+export function refineClientActivity(
+  type: string,
+  data: Record<string, unknown> | null | undefined,
+  resolution: Resolution,
+): Resolution {
+  if (resolution.kind !== 'route' || !CLIENT_ACTIVITY.has(type) || !data) return resolution
+  const raw = data['subject']
+  const subject =
+    raw === 'concept' || raw === 'creator' || raw === 'script' || raw === 'section' ? raw : null
+  const item = typeof data['item'] === 'string' ? data['item'] : null
+  const market = isUlid(data['market']) ? (data['market'] as string) : null
+  const query: Record<string, string> = {}
+  if (market !== null) query['market'] = market
+  let name: string | null = null
+  if (type === 'wave_client_answer.card_not_moved' || subject === 'creator') {
+    name = 'strategy.creators'
+    if (item !== null) query['focus'] = item
+  } else if (subject === 'concept') {
+    name = 'strategy.concepts'
+    if (item !== null) query['focus'] = item
+  } else if (subject === 'script') {
+    name = 'strategy.scripts'
+    if (item !== null) query['script'] = item
+  } else if (subject === 'section' && item !== null && SECTIONS.has(item)) {
+    name = `strategy.${item}`
+    if (item === 'usps') delete query['market']
+  }
+  if (name === null) return resolution
+
+  return { kind: 'route', to: { ...resolution.to, name, query } }
+}

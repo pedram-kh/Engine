@@ -860,7 +860,9 @@
             "manual": "Handmatig verplaatst",
             "auto": "Automatisering",
             "from": "van",
-            "to": "naar"
+            "to": "naar",
+            "whySelected": "creator goedgekeurd en uitnodiging geaccepteerd",
+            "whyReverted": "goedkeuring ingetrokken of gewijzigd, terug naar Uitgenodigd"
           }
         },
         "wave": {
@@ -2067,7 +2069,7 @@
         },
         "menu": {
           "edit": "Bewerken",
-          "decide": "Beslissing van de klant vastleggen",
+          "decide": "Namens de klant vastleggen",
           "duplicate": "Dupliceren",
           "delete": "Verwijderen",
           "deleteDecided": "Alleen admin of manager"
@@ -2075,7 +2077,7 @@
         "banner": {
           "counts": "{approved} van {total} goedgekeurd · {awaiting} wachten op klant · {changes} met gevraagde wijzigingen",
           "allApproved": "Elk concept goedgekeurd ({total})",
-          "record": "Beslissing van de klant vastleggen"
+          "record": "Namens de klant vastleggen"
         },
         "card": {
           "number": "Concept {n}",
@@ -2128,11 +2130,6 @@
           "title": "Concept {title} verwijderen?",
           "body": "Het concept, de afbeeldingen en de links worden verwijderd. Dit kan niet ongedaan worden gemaakt.",
           "bodyDecided": "De beslissing van de klant wordt mee verwijderd."
-        },
-        "reset": {
-          "title": "Goedkeuring van de klant wissen?",
-          "body": "Dit concept is goedgekeurd. Als je het wijzigt, gaat het terug naar Wacht op klant en wordt de goedkeuring van de klant gewist.",
-          "confirm": "Wijzigen en goedkeuring wissen"
         },
         "images": {
           "label": "Afbeeldingen",
@@ -2235,7 +2232,10 @@
         "open": "Notities ({count})",
         "sheetTitle": "Notities · {market}",
         "expand": "Notities uitbreiden",
-        "collapse": "Notities verkleinen"
+        "collapse": "Notities verkleinen",
+        "reply": "Beantwoorden",
+        "replyPlaceholder": "Op deze notitie reageren (intern, de klant ziet het nooit)",
+        "replySend": "Beantwoorden"
       },
       "creators": {
         "title": "Creators · {market}",
@@ -2713,6 +2713,52 @@
             "waiting": "Wacht"
           }
         }
+      },
+      "behalf": {
+        "name": "Wie bij de klant het zei (optioneel)",
+        "reason": "Waarom u dit vastlegt",
+        "reasonHint": "Verplicht. Blijft in de geschiedenis, bijv. „Telefonisch goedgekeurd op 3 mei”.",
+        "title": "Namens de klant vastleggen",
+        "button": "Namens de klant vastleggen",
+        "comment": "Opmerking",
+        "shownOnly": "Antwoorden per sectie worden alleen getoond. Verder verandert er niets.",
+        "why": {
+          "reason": "Schrijf waarom u dit antwoord vastlegt.",
+          "reasonAndComment": "Schrijf waarom u dit antwoord vastlegt en wat de klant wil wijzigen."
+        }
+      },
+      "standing": {
+        "status": {
+          "approved": "Goedgekeurd",
+          "changes_requested": "Wijzigingen gevraagd",
+          "suggest_another": "Stel een andere voor",
+          "withdrawn": "Ingetrokken"
+        },
+        "recordedBy": "Namens de klant vastgelegd door {user}",
+        "saidBy": "gezegd door {name}",
+        "reason": "Reden: {reason}",
+        "none": "Nog geen antwoord van de klant",
+        "history": "Geschiedenis tonen",
+        "hideHistory": "Geschiedenis verbergen",
+        "loading": "Laden…",
+        "copy": "kopie {number}",
+        "version": "versie {number}",
+        "sectionTitle": "Antwoord van de klant op deze sectie"
+      },
+      "client": {
+        "changedPill": "Goedgekeurd · gewijzigd sinds goedkeuring",
+        "changedSince": "Dit is goedgekeurd en daarna gewijzigd. De goedkeuring gold voor de eerdere kopie. Niets is vergrendeld.",
+        "notSent": "Nog niet naar de klant gestuurd",
+        "sentLine": "Kopie {number} verstuurd op {date}",
+        "unsent": "Wijzigingen niet verstuurd",
+        "send": "Naar klant sturen",
+        "sendNew": "Nieuwe versie sturen",
+        "sendHelp": "Een concept aanvinken in het deelpaneel maakt het zichtbaar voor de klant. „Naar klant sturen” stuurt de exacte kopie waarop de klant antwoordt; stuur opnieuw na bewerken.",
+        "bannerSent": "Laatst verstuurd {date}",
+        "markUnknown": "Ander onderdeel",
+        "markOpen": "{label}: {count} opmerking | {label}: {count} opmerkingen",
+        "markTitle": "{count} opmerking van de klant | {count} opmerkingen van de klant",
+        "lineLabel": "Regel {number}"
       }
     },
     "clientAccess": {

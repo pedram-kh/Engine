@@ -860,7 +860,9 @@
             "manual": "Manual move",
             "auto": "Automation",
             "from": "from",
-            "to": "to"
+            "to": "to",
+            "whySelected": "veidotājs apstiprināts un uzaicinājums pieņemts",
+            "whyReverted": "apstiprinājums atsaukts vai mainīts, atpakaļ uz Uzaicinātie"
           }
         },
         "wave": {
@@ -2067,7 +2069,7 @@
         },
         "menu": {
           "edit": "Rediģēt",
-          "decide": "Ierakstīt klienta lēmumu",
+          "decide": "Reģistrēt klienta vārdā",
           "duplicate": "Dublēt",
           "delete": "Dzēst",
           "deleteDecided": "Tikai administrators vai vadītājs"
@@ -2075,7 +2077,7 @@
         "banner": {
           "counts": "Apstiprināti {approved} no {total} · {awaiting} gaida klientu · {changes} ar pieprasītām izmaiņām",
           "allApproved": "Visi koncepti apstiprināti ({total})",
-          "record": "Ierakstīt klienta lēmumu"
+          "record": "Reģistrēt klienta vārdā"
         },
         "card": {
           "number": "Koncepts {n}",
@@ -2128,11 +2130,6 @@
           "title": "Dzēst konceptu {title}?",
           "body": "Koncepts, tā attēli un saites tiks dzēsti. Šo darbību nevar atsaukt.",
           "bodyDecided": "Klienta lēmums tiek dzēsts kopā ar to."
-        },
-        "reset": {
-          "title": "Atcelt klienta apstiprinājumu?",
-          "body": "Šis koncepts ir apstiprināts. Mainot to, tas atgriežas statusā „Gaida klientu”, un klienta apstiprinājums tiek atcelts.",
-          "confirm": "Mainīt un atcelt apstiprinājumu"
         },
         "images": {
           "label": "Attēli",
@@ -2235,7 +2232,10 @@
         "open": "Piezīmes ({count})",
         "sheetTitle": "Piezīmes · {market}",
         "expand": "Izvērst piezīmes",
-        "collapse": "Sakļaut piezīmes"
+        "collapse": "Sakļaut piezīmes",
+        "reply": "Atbildēt",
+        "replyPlaceholder": "Atbildēt uz šo piezīmi (iekšēja, klients to nekad neredz)",
+        "replySend": "Atbildēt"
       },
       "creators": {
         "title": "Veidotāji · {market}",
@@ -2713,6 +2713,52 @@
             "waiting": "Gaida"
           }
         }
+      },
+      "behalf": {
+        "name": "Kurš pie klienta to teica (nav obligāti)",
+        "reason": "Kāpēc jūs to reģistrējat",
+        "reasonHint": "Obligāti. Paliek vēsturē, piem., „Apstiprināts pa tālruni 3. maijā”.",
+        "title": "Reģistrēt klienta vārdā",
+        "button": "Reģistrēt klienta vārdā",
+        "comment": "Komentārs",
+        "shownOnly": "Sadaļu atbildes tiek tikai parādītas. Nekas cits nemainās.",
+        "why": {
+          "reason": "Uzrakstiet, kāpēc reģistrējat šo atbildi.",
+          "reasonAndComment": "Uzrakstiet, kāpēc reģistrējat šo atbildi un ko klients lūdza mainīt."
+        }
+      },
+      "standing": {
+        "status": {
+          "approved": "Apstiprināts",
+          "changes_requested": "Pieprasītas izmaiņas",
+          "suggest_another": "Ieteikt citu",
+          "withdrawn": "Atsaukts"
+        },
+        "recordedBy": "Klienta vārdā reģistrēja {user}",
+        "saidBy": "teica {name}",
+        "reason": "Iemesls: {reason}",
+        "none": "Klients vēl nav atbildējis",
+        "history": "Rādīt vēsturi",
+        "hideHistory": "Slēpt vēsturi",
+        "loading": "Ielādē…",
+        "copy": "kopija {number}",
+        "version": "versija {number}",
+        "sectionTitle": "Klienta atbilde uz šo sadaļu"
+      },
+      "client": {
+        "changedPill": "Apstiprināts · mainīts pēc apstiprināšanas",
+        "changedSince": "Tas tika apstiprināts un pēc tam mainīts. Apstiprinājums attiecās uz iepriekšējo kopiju. Nekas nav bloķēts.",
+        "notSent": "Klientam vēl nav nosūtīts",
+        "sentLine": "Kopija {number} nosūtīta {date}",
+        "unsent": "Izmaiņas nav nosūtītas",
+        "send": "Nosūtīt klientam",
+        "sendNew": "Nosūtīt jaunu versiju",
+        "sendHelp": "Atzīmējot koncepciju kopīgošanas panelī, tā kļūst redzama klientam. „Nosūtīt klientam” nosūta precīzu kopiju, uz ko klients atbild; pēc rediģēšanas sūtiet vēlreiz.",
+        "bannerSent": "Pēdējoreiz nosūtīts {date}",
+        "markUnknown": "Cita daļa",
+        "markOpen": "{label}: {count} komentārs | {label}: {count} komentāri",
+        "markTitle": "{count} klienta komentārs | {count} klienta komentāri",
+        "lineLabel": "Rinda {number}"
       }
     },
     "clientAccess": {

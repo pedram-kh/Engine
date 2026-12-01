@@ -234,6 +234,10 @@
       "rate": "Wisq kummenti f’ħin qasir. Stenna ftit.",
       "limit": "Hawn wisq kummenti.",
       "invalid": "Ma setgħetx tinżamm. Iċċekkja dak li ktibt."
-    }
+    },
+    "visibleToClient": "Viżibbli għall-klijent",
+    "removeText": "Neħħi t-test",
+    "removeAsk": "Tneħħi t-test ta' dan il-kumment? Il-kumment jibqa', mmarkat bħala mneħħi.",
+    "removeYes": "Neħħi t-test"
   }
 }

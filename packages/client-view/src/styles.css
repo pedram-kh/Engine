@@ -1418,3 +1418,21 @@
 .cv-answer--stack .cv-answer__undo {
   padding-left: 0;
 }
+
+/* PL-5.1 2.4: the agency's own comments panel. A blue frame and an eye label ("Visible to the client"), never the amber of the internal notes. */
+.cv-comments--agency {
+  border-color: #2f6fed;
+  background: color-mix(in srgb, #2f6fed 5%, transparent);
+}
+.cv-comments--agency .cv-comments__toggle {
+  color: #1f4fb8;
+}
+.cv-comments__visible {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #1f4fb8;
+}

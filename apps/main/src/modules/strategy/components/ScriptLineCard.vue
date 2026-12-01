@@ -288,6 +288,8 @@ const mineLines = computed(() => lineSummary(d.value))
 const theirsLines = computed(() =>
   block.theirs.value === null ? [] : lineSummary(block.theirs.value),
 )
+import { useClientMark } from '../client/clientMarks'
+const clientMark = useClientMark(() => props.line.id)
 </script>
 
 <template>
@@ -301,6 +303,8 @@ const theirsLines = computed(() =>
     }"
     :data-test="`script-line-${line.id}`"
     :data-number="line.number"
+    :data-block-ref="line.id"
+    tabindex="-1"
     data-block="line"
     @dragover="emit('dragover', $event)"
     @drop="emit('drop', $event)"
@@ -320,6 +324,13 @@ const theirsLines = computed(() =>
           @dragend="emit('dragend')"
         />
         <h3 class="lcard__name" :data-test="`script-line-name-${line.id}`">{{ title }}</h3>
+        <span
+          v-if="clientMark > 0"
+          class="client-mark"
+          :title="t('app.strategy.client.markTitle', { count: clientMark }, clientMark)"
+          :data-test="`client-mark-${line.id}`"
+          ><span class="mdi mdi-comment-text-outline" aria-hidden="true" />{{ clientMark }}</span
+        >
         <span v-if="d.cta" class="lcard__cta" :data-test="`script-line-cta-chip-${line.id}`">{{
           t('app.strategy.scripts.lines.cta')
         }}</span>
@@ -1056,5 +1067,16 @@ const theirsLines = computed(() =>
   .lcard__shots {
     display: none;
   }
+}
+.client-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 8px;
+  border-radius: 9999px;
+  background: #eef3ff;
+  color: #1f4fb8;
+  font-size: 11px;
+  font-weight: 600;
 }
 </style>

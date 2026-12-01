@@ -860,7 +860,9 @@
             "manual": "Déplacement manuel",
             "auto": "Automatisation",
             "from": "de",
-            "to": "vers"
+            "to": "vers",
+            "whySelected": "créateur approuvé et invitation acceptée",
+            "whyReverted": "approbation retirée ou modifiée, retour à Invité"
           }
         },
         "wave": {
@@ -2067,7 +2069,7 @@
         },
         "menu": {
           "edit": "Modifier",
-          "decide": "Enregistrer la décision du client",
+          "decide": "Enregistrer au nom du client",
           "duplicate": "Dupliquer",
           "delete": "Supprimer",
           "deleteDecided": "Réservé aux admins et managers"
@@ -2075,7 +2077,7 @@
         "banner": {
           "counts": "{approved} sur {total} approuvés · {awaiting} en attente du client · {changes} avec modifications demandées",
           "allApproved": "Tous les concepts sont approuvés ({total})",
-          "record": "Enregistrer la décision du client"
+          "record": "Enregistrer au nom du client"
         },
         "card": {
           "number": "Concept {n}",
@@ -2128,11 +2130,6 @@
           "title": "Supprimer le concept {title} ?",
           "body": "Le concept, ses images et ses liens sont supprimés. Cette action est irréversible.",
           "bodyDecided": "La décision du client est supprimée avec lui."
-        },
-        "reset": {
-          "title": "Annuler l'approbation du client ?",
-          "body": "Ce concept est approuvé. Le modifier le remet en attente du client et annule son approbation.",
-          "confirm": "Modifier et annuler l'approbation"
         },
         "images": {
           "label": "Images",
@@ -2235,7 +2232,10 @@
         "open": "Notes ({count})",
         "sheetTitle": "Notes · {market}",
         "expand": "Agrandir les notes",
-        "collapse": "Réduire les notes"
+        "collapse": "Réduire les notes",
+        "reply": "Répondre",
+        "replyPlaceholder": "Répondre à cette note (interne, le client ne la voit jamais)",
+        "replySend": "Répondre"
       },
       "creators": {
         "title": "Créateurs · {market}",
@@ -2713,6 +2713,52 @@
             "waiting": "En attente"
           }
         }
+      },
+      "behalf": {
+        "name": "Qui chez le client l'a dit (facultatif)",
+        "reason": "Pourquoi vous l'enregistrez",
+        "reasonHint": "Obligatoire. Conservé dans l'historique, par ex. « Approuvé par téléphone le 3 mai ».",
+        "title": "Enregistrer au nom du client",
+        "button": "Enregistrer au nom du client",
+        "comment": "Commentaire",
+        "shownOnly": "Les réponses par section sont affichées à titre d'information. Rien d'autre ne change.",
+        "why": {
+          "reason": "Indiquez pourquoi vous enregistrez cette réponse.",
+          "reasonAndComment": "Indiquez pourquoi vous enregistrez cette réponse et ce que le client demande de changer."
+        }
+      },
+      "standing": {
+        "status": {
+          "approved": "Approuvé",
+          "changes_requested": "Modifications demandées",
+          "suggest_another": "Proposer un autre",
+          "withdrawn": "Retiré"
+        },
+        "recordedBy": "Enregistré au nom du client par {user}",
+        "saidBy": "dit par {name}",
+        "reason": "Motif : {reason}",
+        "none": "Pas encore de réponse du client",
+        "history": "Afficher l'historique",
+        "hideHistory": "Masquer l'historique",
+        "loading": "Chargement…",
+        "copy": "copie {number}",
+        "version": "version {number}",
+        "sectionTitle": "Réponse du client pour cette section"
+      },
+      "client": {
+        "changedPill": "Approuvé · modifié depuis l'approbation",
+        "changedSince": "Ceci a été approuvé puis modifié. L'approbation portait sur la copie précédente. Rien n'est verrouillé.",
+        "notSent": "Pas encore envoyé au client",
+        "sentLine": "Copie {number} envoyée le {date}",
+        "unsent": "Modifications non envoyées",
+        "send": "Envoyer au client",
+        "sendNew": "Envoyer une nouvelle version",
+        "sendHelp": "Cocher un concept dans le panneau de partage le rend visible au client. « Envoyer au client » envoie la copie exacte sur laquelle le client répond ; renvoyez après une modification.",
+        "bannerSent": "Dernier envoi : {date}",
+        "markUnknown": "Autre partie",
+        "markOpen": "{label} : {count} commentaire | {label} : {count} commentaires",
+        "markTitle": "{count} commentaire du client | {count} commentaires du client",
+        "lineLabel": "Ligne {number}"
       }
     },
     "clientAccess": {

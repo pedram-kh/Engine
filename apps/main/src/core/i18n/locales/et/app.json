@@ -860,7 +860,9 @@
             "manual": "Manual move",
             "auto": "Automation",
             "from": "from",
-            "to": "to"
+            "to": "to",
+            "whySelected": "looja kinnitatud ja kutse vastu võetud",
+            "whyReverted": "kinnitus tagasi võetud või muudetud, tagasi Kutsutud"
           }
         },
         "wave": {
@@ -2067,7 +2069,7 @@
         },
         "menu": {
           "edit": "Muuda",
-          "decide": "Salvesta kliendi otsus",
+          "decide": "Salvesta kliendi nimel",
           "duplicate": "Dubleeri",
           "delete": "Kustuta",
           "deleteDecided": "Ainult administraator või manager"
@@ -2075,7 +2077,7 @@
         "banner": {
           "counts": "{approved}/{total} kinnitatud · {awaiting} ootab klienti · {changes} muudatustaotlusega",
           "allApproved": "Kõik kontseptsioonid kinnitatud ({total})",
-          "record": "Salvesta kliendi otsus"
+          "record": "Salvesta kliendi nimel"
         },
         "card": {
           "number": "Kontseptsioon {n}",
@@ -2128,11 +2130,6 @@
           "title": "Kas kustutada kontseptsioon {title}?",
           "body": "Kontseptsioon, selle pildid ja lingid kustutatakse. Seda ei saa tagasi võtta.",
           "bodyDecided": "Kliendi otsus kustutatakse koos sellega."
-        },
-        "reset": {
-          "title": "Kas tühistada kliendi kinnitus?",
-          "body": "See kontseptsioon on kinnitatud. Muutmine viib selle tagasi olekusse Ootab klienti ja tühistab kliendi kinnituse.",
-          "confirm": "Muuda ja tühista kinnitus"
         },
         "images": {
           "label": "Pildid",
@@ -2235,7 +2232,10 @@
         "open": "Märkmed ({count})",
         "sheetTitle": "Märkmed · {market}",
         "expand": "Laienda märkmed",
-        "collapse": "Ahenda märkmed"
+        "collapse": "Ahenda märkmed",
+        "reply": "Vasta",
+        "replyPlaceholder": "Vasta sellele märkmele (sisemine, klient ei näe seda kunagi)",
+        "replySend": "Vasta"
       },
       "creators": {
         "title": "Loojad · {market}",
@@ -2713,6 +2713,52 @@
             "waiting": "Ootel"
           }
         }
+      },
+      "behalf": {
+        "name": "Kes kliendi poolt seda ütles (valikuline)",
+        "reason": "Miks te seda salvestate",
+        "reasonHint": "Kohustuslik. Jääb ajalukku, nt „Kinnitatud telefoni teel 3. mail“.",
+        "title": "Salvesta kliendi nimel",
+        "button": "Salvesta kliendi nimel",
+        "comment": "Kommentaar",
+        "shownOnly": "Jaotiste vastuseid ainult kuvatakse. Midagi muud ei muutu.",
+        "why": {
+          "reason": "Kirjutage, miks te selle vastuse salvestate.",
+          "reasonAndComment": "Kirjutage, miks te selle vastuse salvestate ja mida klient palus muuta."
+        }
+      },
+      "standing": {
+        "status": {
+          "approved": "Kinnitatud",
+          "changes_requested": "Muudatusi palutud",
+          "suggest_another": "Paku teist",
+          "withdrawn": "Tagasi võetud"
+        },
+        "recordedBy": "Kliendi nimel salvestas {user}",
+        "saidBy": "ütles {name}",
+        "reason": "Põhjus: {reason}",
+        "none": "Klient pole veel vastanud",
+        "history": "Näita ajalugu",
+        "hideHistory": "Peida ajalugu",
+        "loading": "Laadimine…",
+        "copy": "koopia {number}",
+        "version": "versioon {number}",
+        "sectionTitle": "Kliendi vastus sellele jaotisele"
+      },
+      "client": {
+        "changedPill": "Kinnitatud · muudetud pärast kinnitamist",
+        "changedSince": "See kinnitati ja seejärel muudeti. Kinnitus kehtis varasema koopia kohta. Midagi pole lukustatud.",
+        "notSent": "Kliendile veel saatmata",
+        "sentLine": "Koopia {number} saadetud {date}",
+        "unsent": "Muudatused saatmata",
+        "send": "Saada kliendile",
+        "sendNew": "Saada uus versioon",
+        "sendHelp": "Kontseptsiooni märkimine jagamispaneelis teeb selle kliendile nähtavaks. „Saada kliendile“ saadab täpse koopia, millele klient vastab; saatke pärast muutmist uuesti.",
+        "bannerSent": "Viimati saadetud {date}",
+        "markUnknown": "Muu osa",
+        "markOpen": "{label}: {count} kommentaar | {label}: {count} kommentaari",
+        "markTitle": "{count} kliendi kommentaar | {count} kliendi kommentaari",
+        "lineLabel": "Rida {number}"
       }
     },
     "clientAccess": {

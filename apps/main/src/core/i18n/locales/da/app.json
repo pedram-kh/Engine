@@ -860,7 +860,9 @@
             "manual": "Manuel flytning",
             "auto": "Automatisering",
             "from": "fra",
-            "to": "til"
+            "to": "til",
+            "whySelected": "creator godkendt og invitation accepteret",
+            "whyReverted": "godkendelse trukket tilbage eller ændret, tilbage til Inviteret"
           }
         },
         "wave": {
@@ -2067,7 +2069,7 @@
         },
         "menu": {
           "edit": "Rediger",
-          "decide": "Registrer kundens beslutning",
+          "decide": "Registrer på kundens vegne",
           "duplicate": "Dupliker",
           "delete": "Slet",
           "deleteDecided": "Kun admin eller manager"
@@ -2075,7 +2077,7 @@
         "banner": {
           "counts": "{approved} af {total} godkendt · {awaiting} afventer kunden · {changes} med ønskede ændringer",
           "allApproved": "Alle koncepter er godkendt ({total})",
-          "record": "Registrer kundens beslutning"
+          "record": "Registrer på kundens vegne"
         },
         "card": {
           "number": "Koncept {n}",
@@ -2128,11 +2130,6 @@
           "title": "Slet konceptet {title}?",
           "body": "Konceptet, dets billeder og dets links slettes. Det kan ikke fortrydes.",
           "bodyDecided": "Kundens beslutning slettes sammen med det."
-        },
-        "reset": {
-          "title": "Ryd kundens godkendelse?",
-          "body": "Dette koncept er godkendt. Hvis du ændrer det, går det tilbage til Afventer kunden, og kundens godkendelse ryddes.",
-          "confirm": "Ændr og ryd godkendelsen"
         },
         "images": {
           "label": "Billeder",
@@ -2235,7 +2232,10 @@
         "open": "Noter ({count})",
         "sheetTitle": "Noter · {market}",
         "expand": "Udvid noter",
-        "collapse": "Skjul udvidet visning af noter"
+        "collapse": "Skjul udvidet visning af noter",
+        "reply": "Svar",
+        "replyPlaceholder": "Svar på denne note (intern, kunden ser den aldrig)",
+        "replySend": "Svar"
       },
       "creators": {
         "title": "Creators · {market}",
@@ -2713,6 +2713,52 @@
             "waiting": "Afventer"
           }
         }
+      },
+      "behalf": {
+        "name": "Hvem hos kunden sagde det (valgfrit)",
+        "reason": "Hvorfor du registrerer dette",
+        "reasonHint": "Påkrævet. Gemmes i historikken, fx „Godkendt telefonisk den 3. maj“.",
+        "title": "Registrer på kundens vegne",
+        "button": "Registrer på kundens vegne",
+        "comment": "Kommentar",
+        "shownOnly": "Svar på sektioner vises kun. Intet andet ændres.",
+        "why": {
+          "reason": "Skriv hvorfor du registrerer dette svar.",
+          "reasonAndComment": "Skriv hvorfor du registrerer dette svar, og hvad kunden bad om at få ændret."
+        }
+      },
+      "standing": {
+        "status": {
+          "approved": "Godkendt",
+          "changes_requested": "Ændringer ønsket",
+          "suggest_another": "Foreslå en anden",
+          "withdrawn": "Trukket tilbage"
+        },
+        "recordedBy": "Registreret på kundens vegne af {user}",
+        "saidBy": "sagt af {name}",
+        "reason": "Begrundelse: {reason}",
+        "none": "Intet svar fra kunden endnu",
+        "history": "Vis historik",
+        "hideHistory": "Skjul historik",
+        "loading": "Indlæser…",
+        "copy": "kopi {number}",
+        "version": "version {number}",
+        "sectionTitle": "Kundens svar på denne sektion"
+      },
+      "client": {
+        "changedPill": "Godkendt · ændret siden godkendelsen",
+        "changedSince": "Dette blev godkendt og derefter ændret. Godkendelsen gjaldt den tidligere kopi. Intet er låst.",
+        "notSent": "Ikke sendt til kunden endnu",
+        "sentLine": "Kopi {number} sendt {date}",
+        "unsent": "Ændringer ikke sendt",
+        "send": "Send til kunden",
+        "sendNew": "Send ny version",
+        "sendHelp": "Når du markerer et koncept i delingspanelet, bliver det synligt for kunden. „Send til kunden“ sender den præcise kopi, kunden svarer på; send igen efter redigering.",
+        "bannerSent": "Senest sendt {date}",
+        "markUnknown": "Anden del",
+        "markOpen": "{label}: {count} kommentar | {label}: {count} kommentarer",
+        "markTitle": "{count} kundekommentar | {count} kundekommentarer",
+        "lineLabel": "Linje {number}"
       }
     },
     "clientAccess": {

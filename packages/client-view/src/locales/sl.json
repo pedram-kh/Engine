@@ -234,6 +234,10 @@
       "rate": "Preveč komentarjev v kratkem času. Počakajte trenutek.",
       "limit": "Tu je preveč komentarjev.",
       "invalid": "Ni bilo mogoče shraniti. Preverite, kaj ste napisali."
-    }
+    },
+    "visibleToClient": "Vidno stranki",
+    "removeText": "Odstrani besedilo",
+    "removeAsk": "Odstranim besedilo tega komentarja? Komentar ostane, označen kot odstranjen.",
+    "removeYes": "Odstrani besedilo"
   }
 }

@@ -1,6 +1,12 @@
 import './styles.css'
 
-export { ClientViewError, type ClientViewApi, type CvImageSpec, type CvLoadedImage } from './api'
+export {
+  ClientViewError,
+  type ClientViewApi,
+  type CommentsApi,
+  type CvImageSpec,
+  type CvLoadedImage,
+} from './api'
 export { default as ClientWave, type WaveSelection } from './components/ClientWave.vue'
 export { default as ConceptCard } from './components/ConceptCard.vue'
 export { default as CreatorCard } from './components/CreatorCard.vue'

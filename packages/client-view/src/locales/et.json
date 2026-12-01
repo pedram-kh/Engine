@@ -234,6 +234,10 @@
       "rate": "Liiga palju kommentaare lühikese ajaga. Oodake hetk.",
       "limit": "Siin on liiga palju kommentaare.",
       "invalid": "Salvestamine ebaõnnestus. Kontrollige kirjutatut."
-    }
+    },
+    "visibleToClient": "Nähtav kliendile",
+    "removeText": "Eemalda tekst",
+    "removeAsk": "Kas eemaldada selle kommentaari tekst? Kommentaar jääb, märgitud eemaldatuks.",
+    "removeYes": "Eemalda tekst"
   }
 }

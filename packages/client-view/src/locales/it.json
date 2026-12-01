@@ -234,6 +234,10 @@
       "rate": "Troppi commenti in poco tempo. Attendi un momento.",
       "limit": "Qui ci sono troppi commenti.",
       "invalid": "Impossibile salvare. Controlla quello che hai scritto."
-    }
+    },
+    "visibleToClient": "Visibile al cliente",
+    "removeText": "Rimuovi testo",
+    "removeAsk": "Rimuovere il testo di questo commento? Il commento resta, segnato come rimosso.",
+    "removeYes": "Rimuovi testo"
   }
 }

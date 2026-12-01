@@ -17,6 +17,8 @@ import { creatorLabel } from '@/core/creators/creatorLabel'
 import { strategyApi, type WaveScope } from '../api/strategy.api'
 import { newestDecision } from '../scriptReviewLogic'
 import { strategyErrorMessage } from '../strategyErrors'
+import { useClientFeatures } from '../client/useClientFeatures'
+import { rowOfScript, whoLabel } from '../client/standing'
 import ScriptDecisionBadge from './ScriptDecisionBadge.vue'
 import ScriptVersionView from './ScriptVersionView.vue'
 
@@ -32,6 +34,7 @@ const props = defineProps<{
 }>()
 const emit = defineEmits<{ 'update:modelValue': [value: boolean] }>()
 const { t, locale } = useI18n()
+const clientOn = useClientFeatures()
 
 const session = ref(0)
 const list = ref<ScriptVersionSummary[]>([])
@@ -216,7 +219,11 @@ function forName(v: ScriptVersionSummary): string | null {
           <ul v-if="open.decisions.length > 0" class="dlist" data-test="script-version-decisions">
             <li v-for="d in open.decisions" :key="d.id" class="dlist__row">
               <ScriptDecisionBadge :kind="d.status" />
-              {{ d.client_name }} · {{ when(d.recorded_at) }}
+              {{ clientOn ? whoLabel(rowOfScript(d), t) : d.client_name }} ·
+              {{ when(d.recorded_at) }}
+              <span v-if="clientOn && d.by === 'agency' && d.behalf_reason" class="dlist__text">{{
+                t('app.strategy.standing.reason', { reason: d.behalf_reason })
+              }}</span>
               <p v-if="d.comment" class="dlist__text" data-test="script-version-comment">
                 {{ d.comment }}
               </p>

@@ -35,6 +35,9 @@ import ScriptHookCard from './ScriptHookCard.vue'
 import ScriptLanguageToggle from './ScriptLanguageToggle.vue'
 import ScriptLinesSection from './ScriptLinesSection.vue'
 import ScriptDecisionBanner from './ScriptDecisionBanner.vue'
+import { useClientFeatures } from '../client/useClientFeatures'
+import ScriptClientPanel from './ScriptClientPanel.vue'
+import { provideClientMarks } from '../client/clientMarks'
 import ScriptStatusBar from './ScriptStatusBar.vue'
 import ScriptVersionsDialog from './ScriptVersionsDialog.vue'
 import StrategyConfirmDialog from './StrategyConfirmDialog.vue'
@@ -61,6 +64,17 @@ const { t, locale } = useI18n()
 const { canDecide } = useStrategyContext()
 
 const registry = provideSaveRegistry()
+const clientOn = useClientFeatures()
+const clientMarks = ref<Record<string, number>>({})
+provideClientMarks(clientMarks)
+const blockLabels = computed<Record<string, string>>(() => {
+  const out: Record<string, string> = {}
+  for (const h of script.value?.hooks ?? [])
+    out[h.id] = t('app.strategy.scripts.hooks.hook', { letter: h.letter })
+  for (const l of script.value?.lines ?? [])
+    out[l.id] = t('app.strategy.client.lineLabel', { number: l.number })
+  return out
+})
 const script = ref<WaveScript | null>(null)
 const loading = ref(true)
 const loadError = ref<string | null>(null)
@@ -495,6 +509,15 @@ defineExpose({ unsaved: registry.unsaved, flushAll: registry.flushAll, refresh }
         :status="script.status"
         :review="script.review"
         :reload-key="versionsKey"
+      />
+      <ScriptClientPanel
+        v-if="clientOn && script.slot"
+        :scope="scope"
+        :market="script.market"
+        :creator="script.slot.id"
+        :script="script.id"
+        :labels="blockLabels"
+        @marks="(m: Record<string, number>) => (clientMarks = m)"
       />
 
       <v-alert

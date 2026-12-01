@@ -229,6 +229,8 @@ const lineFor = (v: HookValue): { label: string; text: string }[] => [
 ]
 const mineLines = computed(() => lineFor(d.value))
 const theirsLines = computed(() => (block.theirs.value === null ? [] : lineFor(block.theirs.value)))
+import { useClientMark } from '../client/clientMarks'
+const clientMark = useClientMark(() => props.hook.id)
 </script>
 
 <template>
@@ -241,6 +243,8 @@ const theirsLines = computed(() => (block.theirs.value === null ? [] : lineFor(b
     }"
     :data-test="`script-hook-${hook.id}`"
     :data-letter="hook.letter"
+    :data-block-ref="hook.id"
+    tabindex="-1"
     data-block="hook"
     @dragover="emit('dragover', $event)"
     @drop="emit('drop', $event)"
@@ -277,6 +281,13 @@ const theirsLines = computed(() => (block.theirs.value === null ? [] : lineFor(b
         <h3 class="hcard__name">
           {{ t('app.strategy.scripts.hooks.hook', { letter: hook.letter }) }}
         </h3>
+        <span
+          v-if="clientMark > 0"
+          class="client-mark"
+          :title="t('app.strategy.client.markTitle', { count: clientMark }, clientMark)"
+          :data-test="`client-mark-${hook.id}`"
+          ><span class="mdi mdi-comment-text-outline" aria-hidden="true" />{{ clientMark }}</span
+        >
         <span v-if="!open" class="hcard__summary" :data-test="`script-hook-summary-${hook.id}`">{{
           summary === '' ? t('app.strategy.scripts.hooks.empty') : `“${summary}”`
         }}</span>
@@ -706,5 +717,16 @@ const theirsLines = computed(() => (block.theirs.value === null ? [] : lineFor(b
   .hcard__label {
     width: auto;
   }
+}
+.client-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 8px;
+  border-radius: 9999px;
+  background: #eef3ff;
+  color: #1f4fb8;
+  font-size: 11px;
+  font-weight: 600;
 }
 </style>

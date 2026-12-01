@@ -860,7 +860,9 @@
             "manual": "Manuell verschoben",
             "auto": "Automatisierung",
             "from": "von",
-            "to": "nach"
+            "to": "nach",
+            "whySelected": "Creator freigegeben und Einladung angenommen",
+            "whyReverted": "Freigabe zurückgezogen oder geändert, zurück zu Eingeladen"
           }
         },
         "wave": {
@@ -2067,7 +2069,7 @@
         },
         "menu": {
           "edit": "Bearbeiten",
-          "decide": "Entscheidung des Kunden erfassen",
+          "decide": "Im Namen des Kunden erfassen",
           "duplicate": "Duplizieren",
           "delete": "Löschen",
           "deleteDecided": "Nur Admin oder Manager"
@@ -2075,7 +2077,7 @@
         "banner": {
           "counts": "{approved} von {total} genehmigt · {awaiting} warten auf den Kunden · {changes} mit Änderungswünschen",
           "allApproved": "Alle Konzepte genehmigt ({total})",
-          "record": "Entscheidung des Kunden erfassen"
+          "record": "Im Namen des Kunden erfassen"
         },
         "card": {
           "number": "Konzept {n}",
@@ -2128,11 +2130,6 @@
           "title": "Konzept {title} löschen?",
           "body": "Das Konzept, seine Bilder und seine Links werden gelöscht. Das lässt sich nicht rückgängig machen.",
           "bodyDecided": "Die Entscheidung des Kunden wird mitgelöscht."
-        },
-        "reset": {
-          "title": "Genehmigung des Kunden aufheben?",
-          "body": "Dieses Konzept ist genehmigt. Eine Änderung setzt es auf „Wartet auf den Kunden“ zurück und hebt die Genehmigung des Kunden auf.",
-          "confirm": "Ändern und Genehmigung aufheben"
         },
         "images": {
           "label": "Bilder",
@@ -2235,7 +2232,10 @@
         "open": "Notizen ({count})",
         "sheetTitle": "Notizen · {market}",
         "expand": "Notizen erweitern",
-        "collapse": "Notizen verkleinern"
+        "collapse": "Notizen verkleinern",
+        "reply": "Antworten",
+        "replyPlaceholder": "Auf diese Notiz antworten (intern, der Kunde sieht sie nie)",
+        "replySend": "Antworten"
       },
       "creators": {
         "title": "Creator · {market}",
@@ -2713,6 +2713,52 @@
             "waiting": "Wartet"
           }
         }
+      },
+      "behalf": {
+        "name": "Wer beim Kunden hat es gesagt (optional)",
+        "reason": "Warum Sie das erfassen",
+        "reasonHint": "Pflichtfeld. Bleibt im Verlauf, z. B. „Telefonisch freigegeben am 3. Mai“.",
+        "title": "Im Namen des Kunden erfassen",
+        "button": "Im Namen des Kunden erfassen",
+        "comment": "Kommentar",
+        "shownOnly": "Antworten zu Abschnitten werden nur angezeigt. Sonst ändert sich nichts.",
+        "why": {
+          "reason": "Schreiben Sie, warum Sie diese Antwort erfassen.",
+          "reasonAndComment": "Schreiben Sie, warum Sie diese Antwort erfassen und was der Kunde ändern möchte."
+        }
+      },
+      "standing": {
+        "status": {
+          "approved": "Freigegeben",
+          "changes_requested": "Änderungen gewünscht",
+          "suggest_another": "Anderen vorschlagen",
+          "withdrawn": "Zurückgezogen"
+        },
+        "recordedBy": "Im Namen des Kunden erfasst von {user}",
+        "saidBy": "gesagt von {name}",
+        "reason": "Grund: {reason}",
+        "none": "Noch keine Antwort des Kunden",
+        "history": "Verlauf anzeigen",
+        "hideHistory": "Verlauf ausblenden",
+        "loading": "Wird geladen…",
+        "copy": "Kopie {number}",
+        "version": "Version {number}",
+        "sectionTitle": "Antwort des Kunden zu diesem Abschnitt"
+      },
+      "client": {
+        "changedPill": "Freigegeben · seit der Freigabe geändert",
+        "changedSince": "Dies wurde freigegeben und danach geändert. Die Freigabe galt für die frühere Kopie. Nichts ist gesperrt.",
+        "notSent": "Noch nicht an den Kunden gesendet",
+        "sentLine": "Kopie {number} gesendet am {date}",
+        "unsent": "Änderungen nicht gesendet",
+        "send": "An Kunden senden",
+        "sendNew": "Neue Version senden",
+        "sendHelp": "Das Häkchen im Freigabe-Bereich macht ein Konzept für den Kunden sichtbar. „An Kunden senden“ sendet die genaue Kopie, auf die der Kunde antwortet; nach Änderungen erneut senden.",
+        "bannerSent": "Zuletzt gesendet {date}",
+        "markUnknown": "Anderer Teil",
+        "markOpen": "{label}: {count} Kommentar | {label}: {count} Kommentare",
+        "markTitle": "{count} Kundenkommentar | {count} Kundenkommentare",
+        "lineLabel": "Zeile {number}"
       }
     },
     "clientAccess": {

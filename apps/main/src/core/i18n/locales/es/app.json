@@ -860,7 +860,9 @@
             "manual": "Movimiento manual",
             "auto": "Automatización",
             "from": "de",
-            "to": "a"
+            "to": "a",
+            "whySelected": "creador aprobado e invitación aceptada",
+            "whyReverted": "aprobación retirada o cambiada, vuelve a Invitado"
           }
         },
         "wave": {
@@ -2067,7 +2069,7 @@
         },
         "menu": {
           "edit": "Editar",
-          "decide": "Registrar la decisión del cliente",
+          "decide": "Registrar en nombre del cliente",
           "duplicate": "Duplicar",
           "delete": "Eliminar",
           "deleteDecided": "Solo administrador o manager"
@@ -2075,7 +2077,7 @@
         "banner": {
           "counts": "{approved} de {total} aprobados · {awaiting} pendientes del cliente · {changes} con cambios solicitados",
           "allApproved": "Todos los conceptos aprobados ({total})",
-          "record": "Registrar la decisión del cliente"
+          "record": "Registrar en nombre del cliente"
         },
         "card": {
           "number": "Concepto {n}",
@@ -2128,11 +2130,6 @@
           "title": "¿Eliminar el concepto {title}?",
           "body": "Se eliminan el concepto, sus imágenes y sus enlaces. No se puede deshacer.",
           "bodyDecided": "La decisión del cliente se elimina con él."
-        },
-        "reset": {
-          "title": "¿Anular la aprobación del cliente?",
-          "body": "Este concepto está aprobado. Si lo cambias, vuelve a «Pendiente del cliente» y se anula la aprobación del cliente.",
-          "confirm": "Cambiar y anular la aprobación"
         },
         "images": {
           "label": "Imágenes",
@@ -2235,7 +2232,10 @@
         "open": "Notas ({count})",
         "sheetTitle": "Notas · {market}",
         "expand": "Ampliar notas",
-        "collapse": "Reducir notas"
+        "collapse": "Reducir notas",
+        "reply": "Responder",
+        "replyPlaceholder": "Responder a esta nota (interna, el cliente nunca la ve)",
+        "replySend": "Responder"
       },
       "creators": {
         "title": "Creadores · {market}",
@@ -2713,6 +2713,52 @@
             "waiting": "En espera"
           }
         }
+      },
+      "behalf": {
+        "name": "Quién del cliente lo dijo (opcional)",
+        "reason": "Por qué lo registra",
+        "reasonHint": "Obligatorio. Se conserva en el historial, p. ej. «Aprobado por teléfono el 3 de mayo».",
+        "title": "Registrar en nombre del cliente",
+        "button": "Registrar en nombre del cliente",
+        "comment": "Comentario",
+        "shownOnly": "Las respuestas por sección solo se muestran. Nada más cambia.",
+        "why": {
+          "reason": "Escriba por qué registra esta respuesta.",
+          "reasonAndComment": "Escriba por qué registra esta respuesta y qué pidió cambiar el cliente."
+        }
+      },
+      "standing": {
+        "status": {
+          "approved": "Aprobado",
+          "changes_requested": "Cambios solicitados",
+          "suggest_another": "Sugerir otro",
+          "withdrawn": "Retirado"
+        },
+        "recordedBy": "Registrado en nombre del cliente por {user}",
+        "saidBy": "dicho por {name}",
+        "reason": "Motivo: {reason}",
+        "none": "Aún no hay respuesta del cliente",
+        "history": "Ver historial",
+        "hideHistory": "Ocultar historial",
+        "loading": "Cargando…",
+        "copy": "copia {number}",
+        "version": "versión {number}",
+        "sectionTitle": "Respuesta del cliente a esta sección"
+      },
+      "client": {
+        "changedPill": "Aprobado · cambiado desde la aprobación",
+        "changedSince": "Esto se aprobó y luego se cambió. La aprobación era de la copia anterior. Nada está bloqueado.",
+        "notSent": "Aún no enviado al cliente",
+        "sentLine": "Copia {number} enviada el {date}",
+        "unsent": "Cambios sin enviar",
+        "send": "Enviar al cliente",
+        "sendNew": "Enviar nueva versión",
+        "sendHelp": "Marcar un concepto en el panel de compartir lo hace visible al cliente. «Enviar al cliente» envía la copia exacta que el cliente responde; vuelva a enviar tras editar.",
+        "bannerSent": "Último envío: {date}",
+        "markUnknown": "Otra parte",
+        "markOpen": "{label}: {count} comentario | {label}: {count} comentarios",
+        "markTitle": "{count} comentario del cliente | {count} comentarios del cliente",
+        "lineLabel": "Línea {number}"
       }
     },
     "clientAccess": {

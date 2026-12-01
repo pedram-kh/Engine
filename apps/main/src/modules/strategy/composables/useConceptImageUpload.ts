@@ -39,7 +39,7 @@ export function useConceptImageUpload(opts: {
   limits: () => { images: number; bytes: number }
   t: Translate
   /** Asked once before the first byte moves; false cancels the whole choice and changes nothing. */
-  beforeStart: () => Promise<boolean>
+  beforeStart?: () => Promise<boolean>
   onUploaded: () => void
 }): {
   items: Ref<UploadItem[]>
@@ -159,7 +159,7 @@ export function useConceptImageUpload(opts: {
     )
     notices.value = plan.refused.map((r) => refusalText(r.reason, files[r.index]?.name ?? ''))
     if (plan.accepted.length === 0) return
-    if (!(await opts.beforeStart())) return
+    if (opts.beforeStart && !(await opts.beforeStart())) return
     for (const index of plan.accepted) {
       const file = files[index]
       if (file === undefined) continue

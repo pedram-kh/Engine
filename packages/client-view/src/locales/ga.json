@@ -234,6 +234,10 @@
       "rate": "An iomarca tuairimí in achar gearr. Fan nóiméad.",
       "limit": "Tá an iomarca tuairimí anseo.",
       "invalid": "Níorbh fhéidir é a shábháil. Seiceáil an méid a chlóscríobh tú."
-    }
+    },
+    "visibleToClient": "Le feiceáil don chliant",
+    "removeText": "Bain an téacs",
+    "removeAsk": "An mbainfear téacs an nóta tráchta seo? Fanann an nóta, marcáilte mar bhainte.",
+    "removeYes": "Bain an téacs"
   }
 }

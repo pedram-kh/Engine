@@ -59,6 +59,10 @@ const decision = (
   source: 'agency',
   recorded_at: '2026-11-02T09:00:00.000000Z',
   recorded_by: { id: 'U1', name: 'Ada' },
+  by: 'client' as const,
+  behalf_reason: null,
+  answer_status: 'approved',
+  copy: null,
   ...over,
 })
 
@@ -284,7 +288,7 @@ describe('ConceptsStep (PL-2.3)', () => {
     admin.unmount()
   })
 
-  it('A1: editing an Approved concept asks first; Cancel changes nothing; OK saves', async () => {
+  it('PL-5.1: editing an Approved concept asks nothing and saves; no reset warning exists any more', async () => {
     const approved = makeConcept(1, persona, { decision: decision() }, 'approved')
     vi.mocked(strategyApi.updateConcept).mockResolvedValue({
       data: makeConcept(1, persona, { title: 'New' }),
@@ -296,16 +300,8 @@ describe('ConceptsStep (PL-2.3)', () => {
     type('[data-test="concept-field-title"] input', 'New title')
     await click('[data-test="concept-dialog-save"]')
 
-    expect(overlay('[data-test="concept-reset-dialog"]')).not.toBeNull()
-    expect(overlay('[data-test="concept-reset-dialog"]')?.textContent).toContain(
-      "clears the client's approval",
-    )
-    await click('[data-test="concept-reset-dialog"] [data-test="confirm-cancel"]')
-    expect(strategyApi.updateConcept).not.toHaveBeenCalled()
-    expect(overlay('[data-test="concept-dialog"]')).not.toBeNull()
-
-    await click('[data-test="concept-dialog-save"]')
-    await click('[data-test="concept-reset-dialog"] [data-test="confirm-ok"]')
+    expect(overlay('[data-test="concept-reset-dialog"]')).toBeNull()
+    expect(document.body.textContent).not.toContain("clears the client's approval")
     expect(strategyApi.updateConcept).toHaveBeenCalledTimes(1)
     expect(vi.mocked(strategyApi.updateConcept).mock.calls[0]?.[2]).toEqual({ title: 'New title' })
     w.unmount()
@@ -335,7 +331,7 @@ describe('ConceptsStep (PL-2.3)', () => {
     aw.unmount()
   })
 
-  it('A1: removing a link or an image from an Approved concept asks first; Cancel removes nothing', async () => {
+  it('PL-5.1: removing a link or an image from an Approved concept, or adding one, asks nothing', async () => {
     const approved = makeConcept(
       1,
       persona,
@@ -356,38 +352,20 @@ describe('ConceptsStep (PL-2.3)', () => {
       },
       'approved',
     )
-    vi.mocked(strategyApi.removeLink).mockResolvedValue({ meta: { reset_to_awaiting: true } })
-    vi.mocked(strategyApi.removeImage).mockResolvedValue({ meta: { reset_to_awaiting: true } })
+    vi.mocked(strategyApi.removeLink).mockResolvedValue({ meta: {} })
+    vi.mocked(strategyApi.removeImage).mockResolvedValue({ meta: {} })
     const w = await mountStep([approved])
     await w.get('[data-test="concept-link-remove"]').trigger('click')
     await flushPromises()
-    expect(overlay('[data-test="concept-reset-dialog"]')).not.toBeNull()
-    await click('[data-test="concept-reset-dialog"] [data-test="confirm-cancel"]')
-    expect(strategyApi.removeLink).not.toHaveBeenCalled()
-
+    expect(overlay('[data-test="concept-reset-dialog"]')).toBeNull()
+    expect(strategyApi.removeLink).toHaveBeenCalledTimes(1)
     await w.get('[data-test="concept-image-remove"]').trigger('click')
     await flushPromises()
-    expect(strategyApi.removeImage).not.toHaveBeenCalled()
-    await click('[data-test="concept-reset-dialog"] [data-test="confirm-ok"]')
     expect(strategyApi.removeImage).toHaveBeenCalledTimes(1)
-    w.unmount()
-  })
-
-  it('A1: adding a link or an image to an Approved concept asks first; Cancel opens and uploads nothing', async () => {
-    const w = await mountStep([makeConcept(1, persona, { decision: decision() }, 'approved')])
     await w.get('[data-test="concept-link-add"]').trigger('click')
     await flushPromises()
-    expect(overlay('[data-test="concept-reset-dialog"]')).not.toBeNull()
-    await click('[data-test="concept-reset-dialog"] [data-test="confirm-cancel"]')
-    expect(overlay('[data-test="concept-link-dialog"]')).toBeNull()
-
-    const input = w.get('[data-test="concept-image-input"]').element as HTMLInputElement
-    const picked = pick(input, [new File(['x'], 'ok.jpg', { type: 'image/jpeg' })])
-    await flushPromises()
-    expect(overlay('[data-test="concept-reset-dialog"]')).not.toBeNull()
-    await click('[data-test="concept-reset-dialog"] [data-test="confirm-cancel"]')
-    await picked
-    expect(strategyApi.initImage).not.toHaveBeenCalled()
+    expect(overlay('[data-test="concept-reset-dialog"]')).toBeNull()
+    expect(overlay('[data-test="concept-link-dialog"]')).not.toBeNull()
     w.unmount()
   })
 
@@ -413,7 +391,7 @@ describe('ConceptsStep (PL-2.3)', () => {
   it('add link: http and javascript: are refused before any request; https is sent trimmed', async () => {
     vi.mocked(strategyApi.addLink).mockResolvedValue({
       data: { id: 'L1', url: 'https://example.com/x', title: 'T', domain: 'example.com' },
-      meta: { reset_to_awaiting: false },
+      meta: {},
     })
     const w = await mountStep([makeConcept(1, persona)])
     await w.get('[data-test="concept-link-add"]').trigger('click')
@@ -523,11 +501,15 @@ describe('ConceptsStep (PL-2.3)', () => {
     expect(strategyApi.decideConcept).not.toHaveBeenCalled()
     type('[data-test="concept-decision-comment-field"] textarea', HOSTILE)
     await click('[data-test="concept-decision-save"]')
+    expect(strategyApi.decideConcept).not.toHaveBeenCalled()
+    type('[data-test="concept-decision-reason"] textarea', HOSTILE)
+    await click('[data-test="concept-decision-save"]')
     expect(strategyApi.decideConcept).toHaveBeenCalledTimes(1)
     expect(vi.mocked(strategyApi.decideConcept).mock.calls[0]?.[2]).toEqual({
       status: 'changes_requested',
       client_name: HOSTILE,
       comment: HOSTILE,
+      reason: HOSTILE,
     })
     w.unmount()
   })

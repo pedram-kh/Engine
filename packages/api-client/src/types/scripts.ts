@@ -3,6 +3,8 @@
  * (`MOD/Strategy`). Ulids only. The hook letter is derived from `position` and never stored.
  */
 
+import type { ClientAnswerWho } from './strategy'
+
 /** The ten shot types, in the order the editor lists them. `ShotType.php` is the source; `scripts.spec.ts` keeps both equal. */
 export const SHOT_TYPES = [
   'wide',
@@ -338,7 +340,7 @@ export interface ScriptVersionSummary {
   decisions_count: number
 }
 
-export interface ScriptRecordedDecision {
+export interface ScriptRecordedDecision extends ClientAnswerWho {
   id: string
   status: ScriptDecisionStatus
   client_name: string
@@ -368,7 +370,8 @@ export interface ScriptVersion extends ScriptVersionSummary {
 
 export interface ScriptDecisionPayload {
   status: ScriptDecisionStatus
-  client_name: string
+  client_name?: string | null
+  reason: string
   note?: string | null
   comment?: string | null
   expected_latest_number: number

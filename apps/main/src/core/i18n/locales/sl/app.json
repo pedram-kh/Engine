@@ -860,7 +860,9 @@
             "manual": "Ruční přesun",
             "auto": "Automatizace",
             "from": "z",
-            "to": "do"
+            "to": "do",
+            "whySelected": "ustvarjalec odobren in povabilo sprejeto",
+            "whyReverted": "odobritev umaknjena ali spremenjena, nazaj med Povabljene"
           }
         },
         "wave": {
@@ -2067,7 +2069,7 @@
         },
         "menu": {
           "edit": "Uredi",
-          "decide": "Zabeleži odločitev stranke",
+          "decide": "Zabeleži v imenu stranke",
           "duplicate": "Podvoji",
           "delete": "Izbriši",
           "deleteDecided": "Samo skrbnik ali manager"
@@ -2075,7 +2077,7 @@
         "banner": {
           "counts": "Odobreno {approved} od {total} · {awaiting} čaka na stranko · {changes} z zahtevanimi spremembami",
           "allApproved": "Vsi koncepti so odobreni ({total})",
-          "record": "Zabeleži odločitev stranke"
+          "record": "Zabeleži v imenu stranke"
         },
         "card": {
           "number": "Koncept {n}",
@@ -2128,11 +2130,6 @@
           "title": "Izbrišem koncept {title}?",
           "body": "Koncept, njegove slike in povezave bodo izbrisani. Tega ni mogoče razveljaviti.",
           "bodyDecided": "Odločitev stranke se izbriše skupaj z njim."
-        },
-        "reset": {
-          "title": "Prekličem odobritev stranke?",
-          "body": "Ta koncept je odobren. S spremembo se vrne na Čaka na stranko, odobritev stranke pa se prekliče.",
-          "confirm": "Spremeni in prekliči odobritev"
         },
         "images": {
           "label": "Slike",
@@ -2235,7 +2232,10 @@
         "open": "Opombe ({count})",
         "sheetTitle": "Opombe · {market}",
         "expand": "Razširi opombe",
-        "collapse": "Skrči opombe"
+        "collapse": "Skrči opombe",
+        "reply": "Odgovori",
+        "replyPlaceholder": "Odgovori na ta zapis (interno, stranka ga nikoli ne vidi)",
+        "replySend": "Odgovori"
       },
       "creators": {
         "title": "Ustvarjalci · {market}",
@@ -2713,6 +2713,52 @@
             "waiting": "Čaka"
           }
         }
+      },
+      "behalf": {
+        "name": "Kdo pri stranki je to rekel (neobvezno)",
+        "reason": "Zakaj to beležite",
+        "reasonHint": "Obvezno. Ostane v zgodovini, npr. „Odobreno po telefonu 3. maja“.",
+        "title": "Zabeleži v imenu stranke",
+        "button": "Zabeleži v imenu stranke",
+        "comment": "Komentar",
+        "shownOnly": "Odgovori za razdelke so samo prikazani. Nič drugega se ne spremeni.",
+        "why": {
+          "reason": "Napišite, zakaj beležite ta odgovor.",
+          "reasonAndComment": "Napišite, zakaj beležite ta odgovor in kaj želi stranka spremeniti."
+        }
+      },
+      "standing": {
+        "status": {
+          "approved": "Odobreno",
+          "changes_requested": "Zahtevane spremembe",
+          "suggest_another": "Predlagaj drugega",
+          "withdrawn": "Umaknjeno"
+        },
+        "recordedBy": "V imenu stranke zabeležil(a) {user}",
+        "saidBy": "rekel(a) {name}",
+        "reason": "Razlog: {reason}",
+        "none": "Stranka še ni odgovorila",
+        "history": "Pokaži zgodovino",
+        "hideHistory": "Skrij zgodovino",
+        "loading": "Nalaganje …",
+        "copy": "kopija {number}",
+        "version": "različica {number}",
+        "sectionTitle": "Odgovor stranke za ta razdelek"
+      },
+      "client": {
+        "changedPill": "Odobreno · spremenjeno od odobritve",
+        "changedSince": "To je bilo odobreno in nato spremenjeno. Odobritev je veljala za prejšnjo kopijo. Nič ni zaklenjeno.",
+        "notSent": "Stranki še ni poslano",
+        "sentLine": "Kopija {number} poslana {date}",
+        "unsent": "Spremembe niso poslane",
+        "send": "Pošlji stranki",
+        "sendNew": "Pošlji novo različico",
+        "sendHelp": "Obkljukan koncept v plošči za deljenje postane viden stranki. „Pošlji stranki“ pošlje natančno kopijo, na katero stranka odgovarja; po urejanju pošljite znova.",
+        "bannerSent": "Nazadnje poslano {date}",
+        "markUnknown": "Drug del",
+        "markOpen": "{label}: {count} komentar | {label}: {count} komentarjev",
+        "markTitle": "{count} komentar stranke | {count} komentarjev stranke",
+        "lineLabel": "Vrstica {number}"
       }
     },
     "clientAccess": {

@@ -234,6 +234,10 @@
       "rate": "Trop de commentaires en peu de temps. Patientez un instant.",
       "limit": "Il y a trop de commentaires ici.",
       "invalid": "Enregistrement impossible. Vérifiez ce que vous avez saisi."
-    }
+    },
+    "visibleToClient": "Visible par le client",
+    "removeText": "Supprimer le texte",
+    "removeAsk": "Supprimer le texte de ce commentaire ? Le commentaire reste, marqué comme supprimé.",
+    "removeYes": "Supprimer le texte"
   }
 }

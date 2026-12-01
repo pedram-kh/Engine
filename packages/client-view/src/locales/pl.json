@@ -234,6 +234,10 @@
       "rate": "Zbyt wiele komentarzy w krótkim czasie. Poczekaj chwilę.",
       "limit": "Jest tu zbyt wiele komentarzy.",
       "invalid": "Nie udało się zapisać. Sprawdź wpisany tekst."
-    }
+    },
+    "visibleToClient": "Widoczne dla klienta",
+    "removeText": "Usuń tekst",
+    "removeAsk": "Usunąć tekst tego komentarza? Komentarz zostaje, oznaczony jako usunięty.",
+    "removeYes": "Usuń tekst"
   }
 }

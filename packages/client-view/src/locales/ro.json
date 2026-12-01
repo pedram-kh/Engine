@@ -234,6 +234,10 @@
       "rate": "Prea multe comentarii într-un timp scurt. Așteptați puțin.",
       "limit": "Sunt prea multe comentarii aici.",
       "invalid": "Nu s-a putut salva. Verificați ce ați scris."
-    }
+    },
+    "visibleToClient": "Vizibil clientului",
+    "removeText": "Elimină textul",
+    "removeAsk": "Eliminați textul acestui comentariu? Comentariul rămâne, marcat ca eliminat.",
+    "removeYes": "Elimină textul"
   }
 }
