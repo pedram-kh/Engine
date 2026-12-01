@@ -18,3 +18,7 @@ Each gate is shown red by undoing the line it protects, then green again. Method
 - Board rule ignores a withdrawn answer: 2 failed. Restored.
 - Guard "past Selected never moves" turned into a no-op: 1 failed. Restored.
 - `creatorApprovedByWave` counts a withdrawn answer as approved: 0 failed. Equivalent mutant: the board rule already puts the card back to Invited, so the derived status is not "done" whatever the flag says. The first mutation is the one that guards undo.
+
+## S8 (Pl51CommentsTest, sqlite; each change made, 1 test failed, change restored)
+
+- C1 the "still shared" check of a comment removed; C2 any client may resolve; C3 remove-text open to managers; C4 resolved threads of an older copy shown; C5 the agency author's full name sent to the client; C6 text not cleaned (direction and zero-width characters kept); C7 edit allowed after a reply.

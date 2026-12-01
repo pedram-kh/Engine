@@ -145,6 +145,8 @@ final class StrategyFixtures
             ['PUT', 'completions/usps'], ['DELETE', 'completions/usps'], ['GET', 'notes'], ['POST', 'notes'], ['PATCH', "notes/{$u}"], ['DELETE', "notes/{$u}"],
             ['POST', "concepts/{$u}/links"], ['PATCH', "concepts/{$u}/links/{$u}"], ['DELETE', "concepts/{$u}/links/{$u}"],
             ['GET', 'copy-preview'], ['GET', 'copy'], ['POST', 'copy/retry'],
+            ['GET', 'client-comments'], ['POST', 'client-comments'], ['POST', "client-comments/{$u}/replies"], ['PATCH', "client-comments/{$u}"], ['DELETE', "client-comments/{$u}"],
+            ['PUT', "client-comments/{$u}/resolution"], ['DELETE', "client-comments/{$u}/resolution"], ['POST', "client-comments/{$u}/remove-text"],
         ];
     }
 }

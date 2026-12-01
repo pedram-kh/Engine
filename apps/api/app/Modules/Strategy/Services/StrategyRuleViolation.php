@@ -493,6 +493,11 @@ final class StrategyRuleViolation extends RuntimeException
     }
 
     /** PL-5.1: too many threads on one thing, or too many replies in one thread. */
+    public static function commentInvalid(string $title): self
+    {
+        return new self('comment.invalid', $title, 422);
+    }
+
     public static function commentLimit(): self
     {
         return new self('comment.limit', 'There are too many comments here.', 422);

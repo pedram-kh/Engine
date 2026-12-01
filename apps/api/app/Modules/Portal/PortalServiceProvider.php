@@ -52,6 +52,11 @@ final class PortalServiceProvider extends ServiceProvider
 
             return Limit::perMinute(60)->by('portal-answers:'.($person instanceof ClientPerson ? $person->id : $request->ip()));
         });
+        RateLimiter::for('portal-comments', static function (Request $request): Limit {
+            $person = $request->attributes->get('client_person');
+
+            return Limit::perMinute(30)->by('portal-comments:'.($person instanceof ClientPerson ? $person->id : $request->ip()));
+        });
         $this->registerRoutes();
     }
 

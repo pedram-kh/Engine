@@ -7,6 +7,7 @@ use App\Modules\Portal\Http\Controllers\ClientPreviewController;
 use App\Modules\Portal\Http\Controllers\ClientSharingController;
 use App\Modules\Portal\Http\Controllers\PortalAnswerController;
 use App\Modules\Portal\Http\Controllers\PortalAuthController;
+use App\Modules\Portal\Http\Controllers\PortalCommentController;
 use App\Modules\Portal\Http\Controllers\PortalImageController;
 use App\Modules\Portal\Http\Controllers\PortalWaveController;
 use App\Modules\Portal\Http\Middleware\EnsurePortalAccess;
@@ -41,6 +42,17 @@ Route::prefix('portal')->group(function (): void {
         Route::get('waves/{wave}/markets/{market}/concepts', [PortalWaveController::class, 'concepts'])->name('portal.concepts');
         Route::get('waves/{wave}/markets/{market}/creators', [PortalWaveController::class, 'creators'])->name('portal.creators');
         Route::get('waves/{wave}/markets/{market}/creators/{creator}/scripts/{script}', [PortalWaveController::class, 'script'])->name('portal.script');
+
+        // PL-5.1 S8: comments. The list is a read; every write is a POST behind a named rate limit.
+        Route::get('waves/{wave}/comments', [PortalCommentController::class, 'index'])->name('portal.comments.index');
+        Route::middleware('throttle:portal-comments')->group(function (): void {
+            Route::post('waves/{wave}/comments', [PortalCommentController::class, 'store'])->name('portal.comments.store');
+            Route::post('waves/{wave}/comments/{comment}/replies', [PortalCommentController::class, 'reply'])->name('portal.comments.reply');
+            Route::post('waves/{wave}/comments/{comment}/edit', [PortalCommentController::class, 'update'])->name('portal.comments.edit');
+            Route::post('waves/{wave}/comments/{comment}/delete', [PortalCommentController::class, 'destroy'])->name('portal.comments.delete');
+            Route::post('waves/{wave}/comments/{comment}/resolve', [PortalCommentController::class, 'resolveThread'])->name('portal.comments.resolve');
+            Route::post('waves/{wave}/comments/{comment}/reopen', [PortalCommentController::class, 'reopen'])->name('portal.comments.reopen');
+        });
 
         // PL-5.1 S6: what the person answers. POST only; the target is resolved like the reads (one fixed 404); named rate limit.
         Route::middleware('throttle:portal-answers')->group(function (): void {

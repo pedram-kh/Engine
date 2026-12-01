@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Modules\Strategy\Policies;
 
 use App\Core\Tenancy\CurrentAgencyRole;
+use App\Modules\Agencies\Enums\AgencyRole;
 use App\Modules\Identity\Models\User;
 use Illuminate\Auth\Access\HandlesAuthorization;
 
@@ -74,5 +75,11 @@ final class WaveStrategyPolicy
     public function decideScripts(User $user): bool
     {
         return CurrentAgencyRole::canManage($user);
+    }
+
+    /** PL-5.1 S8: an admin blanks the text of one client-thread comment ("removed by the agency"). */
+    public function removeCommentText(User $user): bool
+    {
+        return CurrentAgencyRole::for($user) === AgencyRole::AgencyAdmin;
     }
 }

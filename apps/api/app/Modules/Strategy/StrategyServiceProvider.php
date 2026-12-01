@@ -10,6 +10,7 @@ use App\Modules\Strategy\Console\SweepPendingScriptImages;
 use App\Modules\Strategy\Features\CreatorsScriptsEnabled;
 use App\Modules\Strategy\Features\StrategyEnabled;
 use App\Modules\Strategy\Listeners\ReconcileWaveTrackerOnAssignmentChange;
+use App\Modules\Strategy\Models\WaveClientComment;
 use App\Modules\Strategy\Models\WaveConcept;
 use App\Modules\Strategy\Models\WaveConceptDecision;
 use App\Modules\Strategy\Models\WaveConceptImage;
@@ -26,9 +27,12 @@ use App\Modules\Strategy\Services\StrategyWaveMarketGuard;
 use App\Modules\Strategy\Services\StrategyWaveState;
 use App\Modules\Waves\Contracts\WaveMarketGuard;
 use App\Modules\Waves\Contracts\WaveStrategyState;
+use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Contracts\Foundation\CachesRoutes;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider;
 use Laravel\Pennant\Feature;
@@ -51,6 +55,7 @@ final class StrategyServiceProvider extends ServiceProvider
         Gate::policy(WavePersona::class, WaveStrategyPolicy::class);
         Gate::policy(WavePersonaAngle::class, WaveStrategyPolicy::class);
         Gate::policy(WaveStrategyNote::class, WaveStrategyPolicy::class);
+        Gate::policy(WaveClientComment::class, WaveStrategyPolicy::class);
         Gate::policy(WaveCreator::class, WaveStrategyPolicy::class);
         Gate::policy(WaveScript::class, WaveStrategyPolicy::class);
         Gate::policy(WaveConcept::class, WaveConceptPolicy::class);
@@ -62,6 +67,8 @@ final class StrategyServiceProvider extends ServiceProvider
         if ($this->app->runningInConsole()) {
             $this->commands([SweepPendingConceptImages::class, SweepPendingScriptImages::class]);
         }
+        // PL-5.1 S8: an agency user's comment writes, per minute.
+        RateLimiter::for('agency-comments', static fn (Request $r): Limit => Limit::perMinute(60)->by('agency-comments:'.($r->user()?->getAuthIdentifier() ?? $r->ip())));
         $this->registerRoutes();
     }
 

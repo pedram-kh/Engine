@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Modules\Strategy\Http\Controllers\AngleController;
+use App\Modules\Strategy\Http\Controllers\ClientCommentController;
 use App\Modules\Strategy\Http\Controllers\CompletionController;
 use App\Modules\Strategy\Http\Controllers\ConceptController;
 use App\Modules\Strategy\Http\Controllers\ConceptImageController;
@@ -46,6 +47,18 @@ Route::middleware(['auth:web', 'tenancy.agency', 'tenancy'])
         Route::post('notes', [NoteController::class, 'store'])->withTrashed()->name('waves.strategy.notes.store');
         Route::patch('notes/{note}', [NoteController::class, 'update'])->withTrashed()->name('waves.strategy.notes.update');
         Route::delete('notes/{note}', [NoteController::class, 'destroy'])->withTrashed()->name('waves.strategy.notes.destroy');
+
+        // PL-5.1 S8 — the comment threads with the brand's people (NOT the internal notes). Writes are rate limited per user.
+        Route::get('client-comments', [ClientCommentController::class, 'index'])->withTrashed()->name('waves.strategy.client-comments.index');
+        Route::middleware('throttle:agency-comments')->group(function (): void {
+            Route::post('client-comments', [ClientCommentController::class, 'store'])->withTrashed()->name('waves.strategy.client-comments.store');
+            Route::post('client-comments/{comment}/replies', [ClientCommentController::class, 'reply'])->withTrashed()->name('waves.strategy.client-comments.reply');
+            Route::patch('client-comments/{comment}', [ClientCommentController::class, 'update'])->withTrashed()->name('waves.strategy.client-comments.update');
+            Route::delete('client-comments/{comment}', [ClientCommentController::class, 'destroy'])->withTrashed()->name('waves.strategy.client-comments.destroy');
+            Route::put('client-comments/{comment}/resolution', [ClientCommentController::class, 'resolve'])->withTrashed()->name('waves.strategy.client-comments.resolve');
+            Route::delete('client-comments/{comment}/resolution', [ClientCommentController::class, 'reopen'])->withTrashed()->name('waves.strategy.client-comments.reopen');
+            Route::post('client-comments/{comment}/remove-text', [ClientCommentController::class, 'removeText'])->withTrashed()->name('waves.strategy.client-comments.remove-text');
+        });
 
         // PL-3.3 — copy from a previous wave: what a copy of this wave would bring, and the image copy of this (new) wave.
         Route::get('copy-preview', [WaveCopyController::class, 'preview'])->withTrashed()->name('waves.strategy.copy.preview');

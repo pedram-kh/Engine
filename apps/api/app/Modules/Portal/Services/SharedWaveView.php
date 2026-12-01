@@ -12,6 +12,7 @@ use App\Modules\Portal\Models\WaveClientConcept;
 use App\Modules\Portal\Models\WaveClientCreator;
 use App\Modules\Portal\Models\WaveClientShare;
 use App\Modules\Strategy\Enums\CreatorDecisionStatus;
+use App\Modules\Strategy\Models\WaveClientComment;
 use App\Modules\Strategy\Models\WaveConcept;
 use App\Modules\Strategy\Models\WaveConceptDecision;
 use App\Modules\Strategy\Models\WaveConceptImage;
@@ -404,6 +405,39 @@ final class SharedWaveView
         };
 
         return $payload === null ? null : hash('sha256', (string) json_encode(self::sorted($payload['data'] ?? $payload)));
+    }
+
+    /**
+     * PL-5.1 S8: is the thing a comment hangs on still shared with this person's brand (its section ticked, its concept ticked, its creator
+     * put forward, its script sent)? A comment on something that is no longer shared is a miss, like every other unshared target.
+     */
+    public function commentShared(Wave $wave, WaveClientComment $c): bool
+    {
+        $market = $c->market_id === null ? null : WaveMarket::query()->where('wave_id', $wave->id)->find($c->market_id);
+        if ($c->anchor_kind === 'section') {
+            return $this->sectionHash($wave, (string) $c->section_key, $market?->ulid) !== null;
+        }
+        if ($market === null) {
+            return false;
+        }
+        if ($c->concept_id !== null) {
+            $concept = WaveConcept::query()->where('wave_id', $wave->id)->find($c->concept_id);
+
+            return $concept !== null && $this->conceptTarget($wave, $market->ulid, $concept->ulid) !== null;
+        }
+        $script = $c->script_id === null ? null : WaveScript::query()->where('wave_id', $wave->id)->find($c->script_id);
+        $slotId = $script !== null ? $script->wave_creator_id : $c->wave_creator_id;
+        foreach ($this->visibleCreators($wave, $market) as [$tick, $slot]) {
+            if ($slot->id !== $slotId) {
+                continue;
+            }
+
+            return $script === null
+                ? $this->creatorTarget($wave, $market->ulid, $tick->ulid) !== null
+                : $this->scriptTarget($wave, $market->ulid, $tick->ulid, $script->ulid) !== null;
+        }
+
+        return false;
     }
 
     /** @return mixed the value with every object's keys sorted (a fingerprint that does not depend on key order) */
