@@ -1031,7 +1031,7 @@ One chunk, one backend push, one walk. No new flag: `portal_enabled` sits with t
 
 ### Stage 1 CI
 
-See the PL-5.1 review file (`pl-5-1-review.md`) for run ids and times.
+Tip `69116fcb`, run 46567410107, green on all eight jobs (run 1 and 2 were red for a missing migrate step and a focus-return failure on Linux; both fixed in the product or the workflow, nothing skipped). Details and times in `pl-5-1-review.md`.
 
 ### Added to the merge checklist (PL-5.1)
 
