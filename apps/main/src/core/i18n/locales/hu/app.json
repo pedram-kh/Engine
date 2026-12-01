@@ -2112,7 +2112,7 @@
           "fixFields": "Javítsd az alább megjelölt mezőket."
         },
         "decision": {
-          "title": "Az ügyfél döntésének rögzítése",
+          "title": "Rögzítés az ügyfél nevében",
           "concept": "Koncepció",
           "clientName": "Az ügyfél neve",
           "note": "Megjegyzés (nem kötelező)",
@@ -2285,7 +2285,7 @@
           "remove": "Eltávolítás"
         },
         "decision": {
-          "title": "Az ügyfél döntésének rögzítése",
+          "title": "Rögzítés az ügyfél nevében",
           "choice": "Döntés",
           "choices": {
             "approved": "Jóváhagyva",
@@ -2304,7 +2304,7 @@
             "approved": "Jóváhagyta: {name}",
             "suggest_another": "{name} másik alkotót javasol"
           },
-          "record": "Döntés rögzítése",
+          "record": "Rögzítés az ügyfél nevében",
           "history": "Előzmények ({count})",
           "historyTitle": "Az ügyfél döntései",
           "cardMoved": "Az alkotó kártyája a táblán átkerült a Kiválasztva oszlopba.",
@@ -2657,7 +2657,7 @@
           "approvedEdited": "Jóváhagyva v{v} · azóta szerkesztve",
           "editedSince": "Szerkesztve v{v} óta",
           "decide": {
-            "action": "Ügyfél döntésének rögzítése",
+            "action": "Rögzítés az ügyfél nevében",
             "title": "Az ügyfél döntése a(z) {v}. verzióról",
             "replaces": "Egy későbbi döntés ezt váltja le aktuálisként. A korábbi döntések a saját verziójuknál továbbra is láthatók."
           },

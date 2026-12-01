@@ -2112,7 +2112,7 @@
           "fixFields": "Opravte polia označené nižšie."
         },
         "decision": {
-          "title": "Zaznamenať rozhodnutie klienta",
+          "title": "Zaznamenať v mene klienta",
           "concept": "Koncept",
           "clientName": "Meno klienta",
           "note": "Poznámka (voliteľná)",
@@ -2285,7 +2285,7 @@
           "remove": "Odstrániť"
         },
         "decision": {
-          "title": "Zaznamenať rozhodnutie klienta",
+          "title": "Zaznamenať v mene klienta",
           "choice": "Rozhodnutie",
           "choices": {
             "approved": "Schválené",
@@ -2304,7 +2304,7 @@
             "approved": "Schválil(a): {name}",
             "suggest_another": "{name} navrhuje iného tvorcu"
           },
-          "record": "Zaznamenať rozhodnutie",
+          "record": "Zaznamenať v mene klienta",
           "history": "História ({count})",
           "historyTitle": "Rozhodnutia klienta",
           "cardMoved": "Karta tvorcu bola na nástenke presunutá do Vybraní.",
@@ -2657,7 +2657,7 @@
           "approvedEdited": "Schválené v{v} · odvtedy upravené",
           "editedSince": "Upravené od v{v}",
           "decide": {
-            "action": "Zaznamenať rozhodnutie klienta",
+            "action": "Zaznamenať v mene klienta",
             "title": "Rozhodnutie klienta o verzii {v}",
             "replaces": "Neskoršie rozhodnutie nahradí toto ako aktuálne. Skoršie rozhodnutia zostanú uvedené pri svojej verzii."
           },

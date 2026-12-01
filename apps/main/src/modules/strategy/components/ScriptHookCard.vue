@@ -724,8 +724,8 @@ const clientMark = useClientMark(() => props.hook.id)
   gap: 4px;
   padding: 1px 8px;
   border-radius: 9999px;
-  background: #eef3ff;
-  color: #1f4fb8;
+  background: rgba(var(--v-theme-info), 0.18);
+  color: rgb(var(--v-theme-info));
   font-size: 11px;
   font-weight: 600;
 }

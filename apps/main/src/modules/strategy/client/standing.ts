@@ -99,7 +99,10 @@ export function whoLabel(
   t: (key: string, named?: Record<string, unknown>) => string,
 ): string {
   if (r.by === 'client') return r.name
-  const by = t('app.strategy.standing.recordedBy', { user: r.user ?? '' })
+  // An agency answer always has the user who recorded it; one whose account is gone reads as the former member.
+  const by = t('app.strategy.standing.recordedBy', {
+    user: (r.user ?? '').trim() === '' ? t('app.strategy.notes.former') : r.user,
+  })
   return r.name.trim() === ''
     ? by
     : `${by} · ${t('app.strategy.standing.saidBy', { name: r.name })}`

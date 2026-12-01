@@ -2112,7 +2112,7 @@
           "fixFields": "Rätta fälten som är markerade nedan."
         },
         "decision": {
-          "title": "Registrera kundens beslut",
+          "title": "Registrera å kundens vägnar",
           "concept": "Koncept",
           "clientName": "Kundens namn",
           "note": "Anteckning (valfritt)",
@@ -2285,7 +2285,7 @@
           "remove": "Ta bort"
         },
         "decision": {
-          "title": "Registrera kundens beslut",
+          "title": "Registrera å kundens vägnar",
           "choice": "Beslut",
           "choices": {
             "approved": "Godkänt",
@@ -2304,7 +2304,7 @@
             "approved": "Godkänt av {name}",
             "suggest_another": "{name} föreslår en annan creator"
           },
-          "record": "Registrera beslut",
+          "record": "Registrera å kundens vägnar",
           "history": "Historik ({count})",
           "historyTitle": "Kundens beslut",
           "cardMoved": "Creatorns kort flyttades till Utvalda på tavlan.",
@@ -2657,7 +2657,7 @@
           "approvedEdited": "Godkänd v{v} · redigerad sedan dess",
           "editedSince": "Redigerad sedan v{v}",
           "decide": {
-            "action": "Registrera kundens beslut",
+            "action": "Registrera å kundens vägnar",
             "title": "Kundens beslut om version {v}",
             "replaces": "Ett senare beslut ersätter detta som det gällande. Tidigare beslut finns kvar i listan på sin version."
           },

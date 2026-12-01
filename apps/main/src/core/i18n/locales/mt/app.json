@@ -2112,7 +2112,7 @@
           "fixFields": "Irranġa l-oqsma mmarkati hawn taħt."
         },
         "decision": {
-          "title": "Irreġistra d-deċiżjoni tal-klijent",
+          "title": "Irreġistra f'isem il-klijent",
           "concept": "Kunċett",
           "clientName": "Isem il-klijent",
           "note": "Nota (mhux obbligatorja)",
@@ -2285,7 +2285,7 @@
           "remove": "Neħħi"
         },
         "decision": {
-          "title": "Irreġistra d-deċiżjoni tal-klijent",
+          "title": "Irreġistra f'isem il-klijent",
           "choice": "Deċiżjoni",
           "choices": {
             "approved": "Approvat",
@@ -2304,7 +2304,7 @@
             "approved": "Approvat minn {name}",
             "suggest_another": "{name} jissuġġerixxi kreatur ieħor"
           },
-          "record": "Irreġistra d-deċiżjoni",
+          "record": "Irreġistra f'isem il-klijent",
           "history": "Storja ({count})",
           "historyTitle": "Deċiżjonijiet tal-klijent",
           "cardMoved": "Il-karta tal-kreatur ġiet imċaqalqa għal Magħżula fuq il-bord.",
@@ -2657,7 +2657,7 @@
           "approvedEdited": "Approvat v{v} · editjat minn dak iż-żmien",
           "editedSince": "Editjat wara v{v}",
           "decide": {
-            "action": "Irreġistra d-deċiżjoni tal-klijent",
+            "action": "Irreġistra f'isem il-klijent",
             "title": "Deċiżjoni tal-klijent dwar il-verżjoni {v}",
             "replaces": "Deċiżjoni aktar tard tieħu post din bħala dik kurrenti. Id-deċiżjonijiet preċedenti jibqgħu elenkati fuq il-verżjoni tagħhom."
           },

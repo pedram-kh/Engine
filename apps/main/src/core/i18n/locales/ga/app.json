@@ -2112,7 +2112,7 @@
           "fixFields": "Ceartaigh na réimsí atá marcáilte thíos."
         },
         "decision": {
-          "title": "Taifead cinneadh an chliaint",
+          "title": "Taifead thar ceann an chliaint",
           "concept": "Coincheap",
           "clientName": "Ainm an chliaint",
           "note": "Nóta (roghnach)",
@@ -2285,7 +2285,7 @@
           "remove": "Bain"
         },
         "decision": {
-          "title": "Taifead cinneadh an chliaint",
+          "title": "Taifead thar ceann an chliaint",
           "choice": "Cinneadh",
           "choices": {
             "approved": "Ceadaithe",
@@ -2304,7 +2304,7 @@
             "approved": "Ceadaithe ag {name}",
             "suggest_another": "Molann {name} cruthaitheoir eile"
           },
-          "record": "Taifead an cinneadh",
+          "record": "Taifead thar ceann an chliaint",
           "history": "Stair ({count})",
           "historyTitle": "Cinntí an chliaint",
           "cardMoved": "Aistríodh cárta an chruthaitheora go Roghnaithe ar an mbord.",
@@ -2657,7 +2657,7 @@
           "approvedEdited": "Ceadaithe v{v} · curtha in eagar ó shin",
           "editedSince": "Curtha in eagar ó v{v}",
           "decide": {
-            "action": "Taifead cinneadh an chliaint",
+            "action": "Taifead thar ceann an chliaint",
             "title": "Cinneadh an chliaint ar leagan {v}",
             "replaces": "Cuireann cinneadh níos déanaí an ceann seo in ionad mar an cinneadh reatha. Fanann cinntí níos luaithe liostaithe ar a leagan."
           },

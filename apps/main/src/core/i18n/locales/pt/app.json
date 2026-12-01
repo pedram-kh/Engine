@@ -2112,7 +2112,7 @@
           "fixFields": "Corrija os campos assinalados abaixo."
         },
         "decision": {
-          "title": "Registar a decisão do cliente",
+          "title": "Registar em nome do cliente",
           "concept": "Conceito",
           "clientName": "Nome do cliente",
           "note": "Nota (opcional)",
@@ -2285,7 +2285,7 @@
           "remove": "Remover"
         },
         "decision": {
-          "title": "Registar a decisão do cliente",
+          "title": "Registar em nome do cliente",
           "choice": "Decisão",
           "choices": {
             "approved": "Aprovado",
@@ -2304,7 +2304,7 @@
             "approved": "Aprovado por {name}",
             "suggest_another": "{name} sugere outro criador"
           },
-          "record": "Registar decisão",
+          "record": "Registar em nome do cliente",
           "history": "Histórico ({count})",
           "historyTitle": "Decisões do cliente",
           "cardMoved": "O cartão do criador passou para Selecionado no quadro.",
@@ -2657,7 +2657,7 @@
           "approvedEdited": "Aprovado v{v} · editado desde então",
           "editedSince": "Editado desde v{v}",
           "decide": {
-            "action": "Registar decisão do cliente",
+            "action": "Registar em nome do cliente",
             "title": "Decisão do cliente sobre a versão {v}",
             "replaces": "Uma decisão posterior substitui esta como a atual. As decisões anteriores continuam listadas na respetiva versão."
           },

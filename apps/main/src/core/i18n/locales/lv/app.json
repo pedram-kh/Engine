@@ -2112,7 +2112,7 @@
           "fixFields": "Izlabojiet zemāk atzīmētos laukus."
         },
         "decision": {
-          "title": "Ierakstīt klienta lēmumu",
+          "title": "Reģistrēt klienta vārdā",
           "concept": "Koncepts",
           "clientName": "Klienta vārds",
           "note": "Piezīme (nav obligāta)",
@@ -2285,7 +2285,7 @@
           "remove": "Noņemt"
         },
         "decision": {
-          "title": "Reģistrēt klienta lēmumu",
+          "title": "Reģistrēt klienta vārdā",
           "choice": "Lēmums",
           "choices": {
             "approved": "Apstiprināts",
@@ -2304,7 +2304,7 @@
             "approved": "Apstiprināja: {name}",
             "suggest_another": "{name} iesaka citu veidotāju"
           },
-          "record": "Reģistrēt lēmumu",
+          "record": "Reģistrēt klienta vārdā",
           "history": "Vēsture ({count})",
           "historyTitle": "Klienta lēmumi",
           "cardMoved": "Veidotāja kartīte tāfelē pārvietota uz Izvēlētie.",
@@ -2657,7 +2657,7 @@
           "approvedEdited": "Apstiprināts v{v} · pēc tam rediģēts",
           "editedSince": "Rediģēts pēc v{v}",
           "decide": {
-            "action": "Reģistrēt klienta lēmumu",
+            "action": "Reģistrēt klienta vārdā",
             "title": "Klienta lēmums par versiju {v}",
             "replaces": "Vēlāks lēmums aizstāj šo kā spēkā esošo. Iepriekšējie lēmumi paliek uzskaitīti pie savas versijas."
           },

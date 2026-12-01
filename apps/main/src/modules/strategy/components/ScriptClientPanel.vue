@@ -5,6 +5,7 @@
  * mark (see `clientMarks.ts`), and lists those marks here as links to the block.
  */
 import { CommentsBox, type CvThread } from '@catalyst/client-view'
+import { useClientViewStrings } from '../client/useClientViewStrings'
 import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -23,6 +24,7 @@ const props = defineProps<{
 const emit = defineEmits<{ marks: [marks: Record<string, number>] }>()
 
 const { t } = useI18n()
+useClientViewStrings()
 const api = computed(() => agencyCommentsApi(props.scope))
 const anchor = computed(() => ({
   kind: 'script' as const,
@@ -104,10 +106,10 @@ function jump(ref: string): void {
 }
 .scp__mark {
   padding: 2px 10px;
-  border: 1px solid #2f6fed;
+  border: 1px solid rgb(var(--v-theme-info));
   border-radius: 9999px;
-  background: #eef3ff;
-  color: #1f4fb8;
+  background: rgba(var(--v-theme-info), 0.18);
+  color: rgb(var(--v-theme-info));
   font-size: 12px;
   cursor: pointer;
 }

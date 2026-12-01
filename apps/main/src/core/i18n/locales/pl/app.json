@@ -2112,7 +2112,7 @@
           "fixFields": "Popraw pola zaznaczone poniżej."
         },
         "decision": {
-          "title": "Zapisz decyzję klienta",
+          "title": "Zapisz w imieniu klienta",
           "concept": "Koncept",
           "clientName": "Imię i nazwisko klienta",
           "note": "Notatka (opcjonalnie)",
@@ -2285,7 +2285,7 @@
           "remove": "Usuń"
         },
         "decision": {
-          "title": "Zapisz decyzję klienta",
+          "title": "Zapisz w imieniu klienta",
           "choice": "Decyzja",
           "choices": {
             "approved": "Zatwierdzony",
@@ -2304,7 +2304,7 @@
             "approved": "Zatwierdził: {name}",
             "suggest_another": "{name} proponuje innego twórcę"
           },
-          "record": "Zapisz decyzję",
+          "record": "Zapisz w imieniu klienta",
           "history": "Historia ({count})",
           "historyTitle": "Decyzje klienta",
           "cardMoved": "Karta twórcy została przeniesiona do Wybrani na tablicy.",
@@ -2657,7 +2657,7 @@
           "approvedEdited": "Zatwierdzono v{v} · od tego czasu edytowano",
           "editedSince": "Edytowano od v{v}",
           "decide": {
-            "action": "Zapisz decyzję klienta",
+            "action": "Zapisz w imieniu klienta",
             "title": "Decyzja klienta w sprawie wersji {v}",
             "replaces": "Późniejsza decyzja zastępuje tę jako obowiązującą. Wcześniejsze decyzje pozostają na liście przy swojej wersji."
           },

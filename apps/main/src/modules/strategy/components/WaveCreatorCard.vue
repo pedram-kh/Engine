@@ -27,6 +27,7 @@ import { creatorAvatarUrl, creatorInitial, creatorLabel } from '@/core/creators/
 import { brandColorVar } from '@/modules/agency/composables/brandColor'
 import AgencyStatusPill from '@/modules/agency/components/AgencyStatusPill.vue'
 import { CommentsBox } from '@catalyst/client-view'
+import { useClientViewStrings } from '../client/useClientViewStrings'
 
 import type { WaveScope } from '../api/strategy.api'
 import { useClientFeatures } from '../client/useClientFeatures'
@@ -80,6 +81,7 @@ const emit = defineEmits<{
 }>()
 
 const { t, te } = useI18n()
+useClientViewStrings()
 
 const creator = computed<WaveCreatorCardData | null>(() =>
   props.variant === 'picker' ? (props.candidate ?? null) : (props.row?.creator ?? null),

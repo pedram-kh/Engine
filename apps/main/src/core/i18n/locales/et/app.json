@@ -2112,7 +2112,7 @@
           "fixFields": "Paranda allpool märgitud väljad."
         },
         "decision": {
-          "title": "Salvesta kliendi otsus",
+          "title": "Salvesta kliendi nimel",
           "concept": "Kontseptsioon",
           "clientName": "Kliendi nimi",
           "note": "Märkus (valikuline)",
@@ -2285,7 +2285,7 @@
           "remove": "Eemalda"
         },
         "decision": {
-          "title": "Salvesta kliendi otsus",
+          "title": "Salvesta kliendi nimel",
           "choice": "Otsus",
           "choices": {
             "approved": "Heaks kiidetud",
@@ -2304,7 +2304,7 @@
             "approved": "Kiitis heaks: {name}",
             "suggest_another": "{name} pakub teist loojat"
           },
-          "record": "Salvesta otsus",
+          "record": "Salvesta kliendi nimel",
           "history": "Ajalugu ({count})",
           "historyTitle": "Kliendi otsused",
           "cardMoved": "Looja kaart liigutati tahvlil rühma Valitud.",
@@ -2657,7 +2657,7 @@
           "approvedEdited": "Kinnitatud v{v} · pärast seda muudetud",
           "editedSince": "Muudetud pärast v{v}",
           "decide": {
-            "action": "Salvesta kliendi otsus",
+            "action": "Salvesta kliendi nimel",
             "title": "Kliendi otsus versiooni {v} kohta",
             "replaces": "Hilisem otsus asendab selle kehtiva otsusena. Varasemad otsused jäävad nende versiooni juures nähtavale."
           },

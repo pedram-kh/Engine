@@ -16,6 +16,7 @@ import { FUNNEL_STAGES, initialsOf } from '../conceptsLogic'
 import { MENU_PROPS } from '../constants'
 import '../matrixColors.css'
 import { CommentsBox } from '@catalyst/client-view'
+import { useClientViewStrings } from '../client/useClientViewStrings'
 
 import { strategyApi } from '../api/strategy.api'
 import { useClientFeatures } from '../client/useClientFeatures'
@@ -45,6 +46,7 @@ const emit = defineEmits<{
 }>()
 
 const { t, locale } = useI18n()
+useClientViewStrings()
 const a = computed(() => props.concept.attributes)
 /** PL-5.1: every client-facing node needs all four flags; with fewer the card is exactly what it was. */
 const clientOn = useClientFeatures()
@@ -623,18 +625,18 @@ function pick(action: 'edit' | 'decide' | 'duplicate' | 'remove'): void {
   gap: 8px;
 }
 .concept-card__unsent {
-  color: #8a5a00;
+  color: rgb(var(--v-theme-warning));
 }
 .concept-card__changed {
   margin: 0;
   padding: 6px 10px;
   border-radius: 8px;
-  background: #fff4d6;
-  color: #7a4d00;
+  background: rgba(var(--v-theme-warning), 0.18);
+  color: rgb(var(--v-theme-warning));
 }
 .concept-card__pill--amber {
-  background: #fff4d6;
-  color: #7a4d00;
+  background: rgba(var(--v-theme-warning), 0.18);
+  color: rgb(var(--v-theme-warning));
 }
 .concept-card__client :deep(.cv-comments) {
   padding: 8px 10px;

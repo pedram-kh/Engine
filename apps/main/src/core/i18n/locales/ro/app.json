@@ -2112,7 +2112,7 @@
           "fixFields": "Corectează câmpurile marcate mai jos."
         },
         "decision": {
-          "title": "Înregistrează decizia clientului",
+          "title": "Înregistrează în numele clientului",
           "concept": "Concept",
           "clientName": "Numele clientului",
           "note": "Notă (opțional)",
@@ -2285,7 +2285,7 @@
           "remove": "Elimină"
         },
         "decision": {
-          "title": "Înregistrează decizia clientului",
+          "title": "Înregistrează în numele clientului",
           "choice": "Decizie",
           "choices": {
             "approved": "Aprobat",
@@ -2304,7 +2304,7 @@
             "approved": "Aprobat de {name}",
             "suggest_another": "{name} sugerează alt creator"
           },
-          "record": "Înregistrează decizia",
+          "record": "Înregistrează în numele clientului",
           "history": "Istoric ({count})",
           "historyTitle": "Deciziile clientului",
           "cardMoved": "Cardul creatorului a fost mutat în Selectați pe tablă.",
@@ -2657,7 +2657,7 @@
           "approvedEdited": "Aprobat v{v} · editat de atunci",
           "editedSince": "Editat după v{v}",
           "decide": {
-            "action": "Înregistrează decizia clientului",
+            "action": "Înregistrează în numele clientului",
             "title": "Decizia clientului privind versiunea {v}",
             "replaces": "O decizie ulterioară o înlocuiește pe aceasta ca decizie curentă. Deciziile anterioare rămân listate la versiunea lor."
           },

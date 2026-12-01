@@ -2112,7 +2112,7 @@
           "fixFields": "Pataisykite žemiau pažymėtus laukus."
         },
         "decision": {
-          "title": "Užfiksuoti kliento sprendimą",
+          "title": "Užfiksuoti kliento vardu",
           "concept": "Konceptas",
           "clientName": "Kliento vardas",
           "note": "Pastaba (neprivaloma)",
@@ -2285,7 +2285,7 @@
           "remove": "Pašalinti"
         },
         "decision": {
-          "title": "Užfiksuoti kliento sprendimą",
+          "title": "Užfiksuoti kliento vardu",
           "choice": "Sprendimas",
           "choices": {
             "approved": "Patvirtinta",
@@ -2304,7 +2304,7 @@
             "approved": "Patvirtino: {name}",
             "suggest_another": "{name} siūlo kitą kūrėją"
           },
-          "record": "Užfiksuoti sprendimą",
+          "record": "Užfiksuoti kliento vardu",
           "history": "Istorija ({count})",
           "historyTitle": "Kliento sprendimai",
           "cardMoved": "Kūrėjo kortelė lentoje perkelta į Pasirinkti.",
@@ -2657,7 +2657,7 @@
           "approvedEdited": "Patvirtinta v{v} · nuo to laiko redaguota",
           "editedSince": "Redaguota po v{v}",
           "decide": {
-            "action": "Užregistruoti kliento sprendimą",
+            "action": "Užfiksuoti kliento vardu",
             "title": "Kliento sprendimas dėl versijos {v}",
             "replaces": "Vėlesnis sprendimas pakeičia šį kaip galiojantį. Ankstesni sprendimai lieka išvardyti prie savo versijos."
           },

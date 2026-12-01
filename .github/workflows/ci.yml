@@ -816,6 +816,27 @@ jobs:
           MEDIA_DISK_DRIVER: local
         run: pnpm exec playwright test --config playwright.pl42.config.ts
 
+      # PL-5.1: what the brand's people can answer and say (portal.spec.ts) and what the agency sees and does (agency.spec.ts), on the
+      # throwaway database `pl51_e2e`. Same pre-migrate step as above (the config starts the API before global-setup runs).
+      - name: Create the throwaway database for the PL-5.1 suites
+        env:
+          PGPASSWORD: catalyst
+        run: psql -h 127.0.0.1 -U catalyst -d catalyst -c "CREATE DATABASE pl51_e2e"
+
+      - name: Migrate the PL-5.1 throwaway database
+        working-directory: apps/api
+        env:
+          DB_DATABASE: pl51_e2e
+        run: php artisan migrate --force
+
+      - name: Run Playwright tests (PL-5.1 portal answers and comments, agency side)
+        working-directory: apps/portal
+        env:
+          DB_DATABASE: pl51_e2e
+          CATALYST_PORTAL_API_PORT: '8000'
+          MEDIA_DISK_DRIVER: local
+        run: pnpm exec playwright test --config playwright.pl51.config.ts
+
       - name: Upload Playwright report
         if: always()
         uses: actions/upload-artifact@v4

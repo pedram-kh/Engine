@@ -17,6 +17,7 @@ import {
   CANARY,
   HOSTILE,
   Agent,
+  type Json,
   ids,
   portalKey,
   setFlags,
@@ -82,7 +83,7 @@ async function both(page: Page, name: string): Promise<void> {
   await page.setViewportSize({ width: 1600, height: 900 })
 }
 
-async function apiGet(page: Page, path: string): Promise<{ status: number; json: any }> {
+async function apiGet(page: Page, path: string): Promise<{ status: number; json: Json }> {
   const origin = 'http://portal.localhost:5175'
   const res = await page.request.get(`/api/v1/portal/${path}`, {
     headers: { Origin: origin, Referer: `${origin}/`, Accept: 'application/json' },

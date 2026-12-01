@@ -2112,7 +2112,7 @@
           "fixFields": "Ispravite polja označena u nastavku."
         },
         "decision": {
-          "title": "Zabilježi odluku klijenta",
+          "title": "Zabilježi u ime klijenta",
           "concept": "Koncept",
           "clientName": "Ime klijenta",
           "note": "Bilješka (neobavezno)",
@@ -2285,7 +2285,7 @@
           "remove": "Ukloni"
         },
         "decision": {
-          "title": "Zabilježi odluku klijenta",
+          "title": "Zabilježi u ime klijenta",
           "choice": "Odluka",
           "choices": {
             "approved": "Odobreno",
@@ -2304,7 +2304,7 @@
             "approved": "Odobrio/la: {name}",
             "suggest_another": "{name} predlaže drugog kreatora"
           },
-          "record": "Zabilježi odluku",
+          "record": "Zabilježi u ime klijenta",
           "history": "Povijest ({count})",
           "historyTitle": "Odluke klijenta",
           "cardMoved": "Kartica kreatora premještena je na ploči u Odabrani.",
@@ -2657,7 +2657,7 @@
           "approvedEdited": "Odobreno v{v} · uređeno nakon toga",
           "editedSince": "Uređeno nakon v{v}",
           "decide": {
-            "action": "Zabilježi odluku klijenta",
+            "action": "Zabilježi u ime klijenta",
             "title": "Odluka klijenta o verziji {v}",
             "replaces": "Kasnija odluka zamjenjuje ovu kao trenutnu. Ranije odluke ostaju navedene uz svoju verziju."
           },

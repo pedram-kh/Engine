@@ -2112,7 +2112,7 @@
           "fixFields": "Ret felterne markeret nedenfor."
         },
         "decision": {
-          "title": "Registrer kundens beslutning",
+          "title": "Registrer på kundens vegne",
           "concept": "Koncept",
           "clientName": "Kundens navn",
           "note": "Note (valgfri)",
@@ -2285,7 +2285,7 @@
           "remove": "Fjern"
         },
         "decision": {
-          "title": "Registrer kundens beslutning",
+          "title": "Registrer på kundens vegne",
           "choice": "Beslutning",
           "choices": {
             "approved": "Godkendt",
@@ -2304,7 +2304,7 @@
             "approved": "Godkendt af {name}",
             "suggest_another": "{name} foreslår en anden creator"
           },
-          "record": "Registrer beslutning",
+          "record": "Registrer på kundens vegne",
           "history": "Historik ({count})",
           "historyTitle": "Kundens beslutninger",
           "cardMoved": "Creatorens kort blev flyttet til Valgt på tavlen.",
@@ -2657,7 +2657,7 @@
           "approvedEdited": "Godkendt v{v} · redigeret siden",
           "editedSince": "Redigeret siden v{v}",
           "decide": {
-            "action": "Registrér kundens beslutning",
+            "action": "Registrer på kundens vegne",
             "title": "Kundens beslutning om version {v}",
             "replaces": "En senere beslutning erstatter denne som den gældende. Tidligere beslutninger står stadig på deres version."
           },

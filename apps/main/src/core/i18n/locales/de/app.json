@@ -2112,7 +2112,7 @@
           "fixFields": "Korrigiere die unten markierten Felder."
         },
         "decision": {
-          "title": "Entscheidung des Kunden erfassen",
+          "title": "Im Namen des Kunden erfassen",
           "concept": "Konzept",
           "clientName": "Name des Kunden",
           "note": "Notiz (optional)",
@@ -2285,7 +2285,7 @@
           "remove": "Entfernen"
         },
         "decision": {
-          "title": "Entscheidung des Kunden erfassen",
+          "title": "Im Namen des Kunden erfassen",
           "choice": "Entscheidung",
           "choices": {
             "approved": "Freigegeben",
@@ -2304,7 +2304,7 @@
             "approved": "Freigegeben von {name}",
             "suggest_another": "{name} schlägt einen anderen Creator vor"
           },
-          "record": "Entscheidung erfassen",
+          "record": "Im Namen des Kunden erfassen",
           "history": "Verlauf ({count})",
           "historyTitle": "Entscheidungen des Kunden",
           "cardMoved": "Die Karte des Creators wurde im Board nach „Ausgewählt“ verschoben.",
@@ -2657,7 +2657,7 @@
           "approvedEdited": "Freigegeben v{v} · seitdem bearbeitet",
           "editedSince": "Seit v{v} bearbeitet",
           "decide": {
-            "action": "Kundenentscheidung erfassen",
+            "action": "Im Namen des Kunden erfassen",
             "title": "Kundenentscheidung zu Version {v}",
             "replaces": "Eine spätere Entscheidung ersetzt diese als die aktuelle. Frühere Entscheidungen bleiben bei ihrer Version aufgelistet."
           },

@@ -2112,7 +2112,7 @@
           "fixFields": "Popravite spodaj označena polja."
         },
         "decision": {
-          "title": "Zabeleži odločitev stranke",
+          "title": "Zabeleži v imenu stranke",
           "concept": "Koncept",
           "clientName": "Ime stranke",
           "note": "Opomba (neobvezno)",
@@ -2285,7 +2285,7 @@
           "remove": "Odstrani"
         },
         "decision": {
-          "title": "Zabeleži odločitev stranke",
+          "title": "Zabeleži v imenu stranke",
           "choice": "Odločitev",
           "choices": {
             "approved": "Odobreno",
@@ -2304,7 +2304,7 @@
             "approved": "Odobril(a): {name}",
             "suggest_another": "{name} predlaga drugega ustvarjalca"
           },
-          "record": "Zabeleži odločitev",
+          "record": "Zabeleži v imenu stranke",
           "history": "Zgodovina ({count})",
           "historyTitle": "Odločitve stranke",
           "cardMoved": "Kartica ustvarjalca je bila na tabli premaknjena v Izbrani.",
@@ -2657,7 +2657,7 @@
           "approvedEdited": "Odobreno v{v} · od takrat urejeno",
           "editedSince": "Urejeno po v{v}",
           "decide": {
-            "action": "Zabeleži odločitev stranke",
+            "action": "Zabeleži v imenu stranke",
             "title": "Odločitev stranke o različici {v}",
             "replaces": "Poznejša odločitev to nadomesti kot trenutno. Prejšnje odločitve ostanejo navedene pri svoji različici."
           },

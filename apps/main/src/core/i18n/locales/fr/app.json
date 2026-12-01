@@ -2112,7 +2112,7 @@
           "fixFields": "Corrigez les champs signalés ci-dessous."
         },
         "decision": {
-          "title": "Enregistrer la décision du client",
+          "title": "Enregistrer au nom du client",
           "concept": "Concept",
           "clientName": "Nom du client",
           "note": "Note (facultatif)",
@@ -2285,7 +2285,7 @@
           "remove": "Retirer"
         },
         "decision": {
-          "title": "Enregistrer la décision du client",
+          "title": "Enregistrer au nom du client",
           "choice": "Décision",
           "choices": {
             "approved": "Approuvé",
@@ -2304,7 +2304,7 @@
             "approved": "Approuvé par {name}",
             "suggest_another": "{name} propose un autre créateur"
           },
-          "record": "Enregistrer la décision",
+          "record": "Enregistrer au nom du client",
           "history": "Historique ({count})",
           "historyTitle": "Décisions du client",
           "cardMoved": "La carte du créateur a été déplacée vers Sélectionné sur le tableau.",
@@ -2657,7 +2657,7 @@
           "approvedEdited": "Approuvé v{v} · modifié depuis",
           "editedSince": "Modifié depuis v{v}",
           "decide": {
-            "action": "Enregistrer la décision du client",
+            "action": "Enregistrer au nom du client",
             "title": "Décision du client sur la version {v}",
             "replaces": "Une décision ultérieure remplace celle-ci comme décision actuelle. Les décisions précédentes restent listées sur leur version."
           },

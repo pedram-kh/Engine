@@ -2112,7 +2112,7 @@
           "fixFields": "Fix the fields marked below."
         },
         "decision": {
-          "title": "Record client's decision",
+          "title": "Record on the client's behalf",
           "concept": "Concept",
           "clientName": "Client's name",
           "note": "Note (optional)",
@@ -2285,7 +2285,7 @@
           "remove": "Remove"
         },
         "decision": {
-          "title": "Record the client's decision",
+          "title": "Record on the client's behalf",
           "choice": "Decision",
           "choices": {
             "approved": "Approved",
@@ -2304,7 +2304,7 @@
             "approved": "Approved by {name}",
             "suggest_another": "{name} suggests another creator"
           },
-          "record": "Record decision",
+          "record": "Record on the client's behalf",
           "history": "History ({count})",
           "historyTitle": "Client decisions",
           "cardMoved": "The creator's card moved to Selected on the board.",
@@ -2657,7 +2657,7 @@
           "approvedEdited": "Approved v{v} · edited since",
           "editedSince": "Edited since v{v}",
           "decide": {
-            "action": "Record client decision",
+            "action": "Record on the client's behalf",
             "title": "Client decision on version {v}",
             "replaces": "A later decision replaces this one as the current one. Earlier decisions stay listed on their version."
           },

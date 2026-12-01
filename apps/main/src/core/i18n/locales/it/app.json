@@ -2112,7 +2112,7 @@
           "fixFields": "Correggi i campi segnalati qui sotto."
         },
         "decision": {
-          "title": "Registra la decisione del cliente",
+          "title": "Registra a nome del cliente",
           "concept": "Concept",
           "clientName": "Nome del cliente",
           "note": "Nota (facoltativa)",
@@ -2285,7 +2285,7 @@
           "remove": "Rimuovi"
         },
         "decision": {
-          "title": "Registra la decisione del cliente",
+          "title": "Registra a nome del cliente",
           "choice": "Decisione",
           "choices": {
             "approved": "Approvato",
@@ -2304,7 +2304,7 @@
             "approved": "Approvato da {name}",
             "suggest_another": "{name} suggerisce un altro creator"
           },
-          "record": "Registra la decisione",
+          "record": "Registra a nome del cliente",
           "history": "Cronologia ({count})",
           "historyTitle": "Decisioni del cliente",
           "cardMoved": "La scheda del creator è passata a Selezionato sulla bacheca.",
@@ -2657,7 +2657,7 @@
           "approvedEdited": "Approvato v{v} · modificato da allora",
           "editedSince": "Modificato da v{v}",
           "decide": {
-            "action": "Registra la decisione del cliente",
+            "action": "Registra a nome del cliente",
             "title": "Decisione del cliente sulla versione {v}",
             "replaces": "Una decisione successiva sostituisce questa come quella corrente. Le decisioni precedenti restano elencate sulla loro versione."
           },

@@ -2112,7 +2112,7 @@
           "fixFields": "Korjaa alla merkityt kentät."
         },
         "decision": {
-          "title": "Kirjaa asiakkaan päätös",
+          "title": "Tallenna asiakkaan puolesta",
           "concept": "Konsepti",
           "clientName": "Asiakkaan nimi",
           "note": "Muistiinpano (valinnainen)",
@@ -2285,7 +2285,7 @@
           "remove": "Poista"
         },
         "decision": {
-          "title": "Kirjaa asiakkaan päätös",
+          "title": "Tallenna asiakkaan puolesta",
           "choice": "Päätös",
           "choices": {
             "approved": "Hyväksytty",
@@ -2304,7 +2304,7 @@
             "approved": "Hyväksynyt: {name}",
             "suggest_another": "{name} ehdottaa toista tekijää"
           },
-          "record": "Kirjaa päätös",
+          "record": "Tallenna asiakkaan puolesta",
           "history": "Historia ({count})",
           "historyTitle": "Asiakkaan päätökset",
           "cardMoved": "Tekijän kortti siirrettiin taulussa kohtaan Valitut.",
@@ -2657,7 +2657,7 @@
           "approvedEdited": "Hyväksytty v{v} · muokattu sen jälkeen",
           "editedSince": "Muokattu v{v} jälkeen",
           "decide": {
-            "action": "Kirjaa asiakkaan päätös",
+            "action": "Tallenna asiakkaan puolesta",
             "title": "Asiakkaan päätös versiosta {v}",
             "replaces": "Myöhempi päätös korvaa tämän voimassa olevana. Aiemmat päätökset pysyvät versionsa kohdalla luettelossa."
           },

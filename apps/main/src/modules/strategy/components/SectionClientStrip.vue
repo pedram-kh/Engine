@@ -6,6 +6,7 @@
  */
 import type { SectionClientAnswer } from '@catalyst/api-client'
 import { CommentsBox } from '@catalyst/client-view'
+import { useClientViewStrings } from '../client/useClientViewStrings'
 import { computed, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -23,6 +24,7 @@ const props = defineProps<{
 }>()
 
 const { t } = useI18n()
+useClientViewStrings()
 const answer = ref<SectionClientAnswer | null>(null)
 const failed = ref(false)
 const dialog = ref(false)
@@ -103,8 +105,14 @@ watch(() => [props.section, props.market], load)
 }
 .scs__head {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 8px;
+}
+@media (max-width: 600px) {
+  .scs__title {
+    flex: 1 1 100%;
+  }
 }
 .scs__title {
   font-size: 13px;
@@ -113,8 +121,8 @@ watch(() => [props.section, props.market], load)
 .scs__changed {
   padding: 2px 10px;
   border-radius: 9999px;
-  background: #fff4d6;
-  color: #7a4d00;
+  background: rgba(var(--v-theme-warning), 0.18);
+  color: rgb(var(--v-theme-warning));
   font-size: 11px;
 }
 .scs__none {

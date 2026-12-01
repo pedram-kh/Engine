@@ -2112,7 +2112,7 @@
           "fixFields": "Corrigeer de hieronder gemarkeerde velden."
         },
         "decision": {
-          "title": "Beslissing van de klant vastleggen",
+          "title": "Namens de klant vastleggen",
           "concept": "Concept",
           "clientName": "Naam van de klant",
           "note": "Notitie (optioneel)",
@@ -2285,7 +2285,7 @@
           "remove": "Verwijderen"
         },
         "decision": {
-          "title": "Beslissing van de klant vastleggen",
+          "title": "Namens de klant vastleggen",
           "choice": "Beslissing",
           "choices": {
             "approved": "Goedgekeurd",
@@ -2304,7 +2304,7 @@
             "approved": "Goedgekeurd door {name}",
             "suggest_another": "{name} stelt een andere creator voor"
           },
-          "record": "Beslissing vastleggen",
+          "record": "Namens de klant vastleggen",
           "history": "Geschiedenis ({count})",
           "historyTitle": "Beslissingen van de klant",
           "cardMoved": "De kaart van de creator is op het bord naar Geselecteerd verplaatst.",
@@ -2657,7 +2657,7 @@
           "approvedEdited": "Goedgekeurd v{v} · sindsdien bewerkt",
           "editedSince": "Bewerkt sinds v{v}",
           "decide": {
-            "action": "Beslissing van klant vastleggen",
+            "action": "Namens de klant vastleggen",
             "title": "Beslissing van de klant over versie {v}",
             "replaces": "Een latere beslissing vervangt deze als de huidige. Eerdere beslissingen blijven bij hun versie vermeld."
           },

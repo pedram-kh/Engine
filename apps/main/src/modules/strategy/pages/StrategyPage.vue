@@ -50,6 +50,7 @@ const authStore = useAuthStore()
 const agencyStore = useAgencyStore()
 const { brandId, waveId, scope, canDecide } = useStrategyContext()
 const clientOn = useClientFeatures()
+const stripSection = computed(() => step.value as 'usps' | 'personas' | 'matrix')
 
 const features = computed(() => authStore.user?.attributes.features)
 const allowed = ref(false)
@@ -373,7 +374,7 @@ onMounted(async () => {
             v-if="clientOn && scope && (step === 'usps' || market !== null) && step !== 'concepts'"
             :key="`strip-${step}:${market ?? ''}`"
             :scope="scope"
-            :section="step as 'usps' | 'personas' | 'matrix'"
+            :section="stripSection"
             :market="step === 'usps' ? null : market"
             :can-record="canDecide"
           />
