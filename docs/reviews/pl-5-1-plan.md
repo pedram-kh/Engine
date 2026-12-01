@@ -455,3 +455,11 @@ Merge checklist additions:
 The frontend components named in the inventory, `ConceptPresenter`, the PL-2.3 concept lock tests, `SharedWaveView` bodies,
 the seen recorder's throttle, `docs/security/tenancy.md`, the full tech-debt file, and Figma pages other than the five frames. The
 size and the "13 files" count come from the inventory searches and `git diff --numstat`, not from reading each file.
+
+## Changes made by the rulings (record, Stage 1 close-out)
+
+- **Ruling 5** (B5, D6): section approvals are shown only; they never mark a step done.
+- **Ruling 6** (B2, D1, D4, D5): approvals belong to an exact copy; "changed since approval" is computed from the content hash; `resetIfApproved` is removed. Concepts follow the script rule, so D1 reads "newest answer on the newest copy".
+- **Ruling 10** (B6): the reason with "Request changes" or "Suggest another" is the first comment of its thread; the old approval text is also served in `note` and `comment` until Stage 2.
+- **Ruling 11** (B17 item 1): comments and decisions are kept after a client person is deleted; only the identity and the sign-in trail are removed; an admin can remove one comment's text.
+- **Ruling 14** (B8): recipients are the wave's creator, the sender and anyone in the thread, falling back to all admins and managers; one email per 30 minutes per recipient and wave; sent after commit (built with `DB::afterCommit`, so it is dropped on rollback).

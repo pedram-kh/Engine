@@ -3804,3 +3804,7 @@ The rows from `sentry-plan.md` B5 that belonged to this commit, appended here as
 88. **The Figma frames' functional differences F1 to F14 (PL-4.2 close-out; `docs/reviews/pl-4-2-design-differences.md`, section C).** Approvals, comments, the header tabs and the bell belong to PL-5. Does not block merge.
 
 89. **The legacy agency decision routes accept a missing reason (PL-5.1 S5, 2026-12-01).** An absent `reason` is stored as the fixed sentence `ClientActor::LEGACY_REASON` so the current web keeps working. Accepted ONLY until Stage 2 sends a real reason: Stage 2 makes the reason required at the three routes, removes `LEGACY_REASON`, and a test pins both. Does not block merge of Stage 1; it blocks the PL-5.1 close-out.
+
+90. **Stale reset wording in the agency concept edit dialog (PL-5.1 Stage 1, 2026-12-01).** The web still shows the "this clears the approval" confirm on editing an approved concept, but the backend no longer resets (ruling 6). The Playwright spec `pl23-concepts` was changed to expect "Approved" after the edit. Stage 2 removes the dialog and shows "changed since approval". Blocks the PL-5.1 close-out, not the Stage 1 merge.
+
+91. **`apps/main` `appIconAssets` unit test fails locally on macOS (splash.png differs), 2026-12-01.** Not touched by PL-5.1; whether it also fails in CI is recorded in the PL-5.1 review file. One `pl32-scripts` staff test failed once in a serial run (opening the page) and passed alone and on a full re-run; cause not found; watch.

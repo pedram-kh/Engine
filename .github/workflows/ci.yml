@@ -800,6 +800,14 @@ jobs:
           PGPASSWORD: catalyst
         run: psql -h 127.0.0.1 -U catalyst -d catalyst -c "CREATE DATABASE pl42_e2e"
 
+      # The config starts the API before `global-setup.ts` runs, and the API needs its cache and session tables to answer, so the
+      # throwaway database is migrated first (global-setup then runs migrate:fresh again and seeds it).
+      - name: Migrate the throwaway database
+        working-directory: apps/api
+        env:
+          DB_DATABASE: pl42_e2e
+        run: php artisan migrate --force
+
       - name: Run Playwright tests (PL-4.2 portal, share, design, client access)
         working-directory: apps/portal
         env:

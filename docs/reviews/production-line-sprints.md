@@ -988,3 +988,55 @@ Run `46505556399` on `5ff60e5d`: **green, first attempt, 29 min 31 s from push t
 | E2E main SPA                              | green  | 22 min 5 s (started at 7 min 25 s) |
 
 **Job graph (new):** `backend-quick`, `backend`, `backend-pg`, `frontend` and `portal` start together; `e2e-portal` needs `portal` and `backend-quick`; `e2e-main` and `e2e-admin` need `frontend` and `backend-quick`. No check dropped (Pint, Larastan, the no-`.env` run, the SQLite run and the PostgreSQL run all still run); `timeout-minutes` on all eight jobs (15, 70, 70, 20, 50, 10, 10, 10); the file was parsed with Ruby's YAML parser before the push. The Playwright pl42 suites (`playwright.pl42.config.ts`) are local only and not run in CI (as before for the portal suites).
+
+---
+
+## Sprint PL-5 opened as one chunk: PL-5.1, client approvals and comments (Stage 1, backend), 2026-12-01
+
+One chunk, one backend push, one walk. No new flag: `portal_enabled` sits with the other three. Stage 2 (web) is not started.
+
+### Rulings 1 to 18 (Pedram)
+
+1. One chunk, one backend push, one walk. No new flag.
+2. Any one client person answers for the brand. The latest answer stands. Every answer is kept with who gave it.
+3. The client can undo or change an answer. Each change is recorded and the agency is notified. No lock.
+4. "Suggest another" means "not this one". A reason is required. The client picks no replacement.
+5. Section approvals (USPs per wave, personas and matrix per market) are shown only and never mark a step done.
+6. An approval belongs to an exact copy (scripts: the sent version; concepts: a frozen copy). "Changed since approval" comes from the content hash. `resetIfApproved` is removed.
+7. No hard locks. "Changes requested" never forces Draft.
+8. "Record on the client's behalf" (admin, manager): required reason, optional typed name, stored as its own kind `agency_on_behalf`.
+9. Board: the only automatic card move is Invited to Selected. A card past Selected never moves; the agency gets a warning.
+10. Comments with anchors (section, concept, creator, script, script line, picture); reply; resolve (agency or thread author); counts; edit and delete by the author; open comments on an older copy stay visible from the newer; the reason with "Request changes" or "Suggest another" is the first comment of its thread; plain text, length- and rate-limited.
+11. Deleting a client person: comments keep their text and decisions stay; only the identity goes ("a former client contact"); IP, browser and sign-in history are scrubbed; an admin can remove the text of one comment. The residual risk is on the merge checklist.
+12. Internal notes stay internal, replies through `parent_note_id`. A marker canary covers every portal read and write response.
+13. The client sees an agency user as the first word of the name plus the agency name.
+14. Agency notifications (in-app and email): the wave's creator, whoever sent the item, anyone in the thread; if empty, all admins and managers. Ids only; at most one email per 30 minutes per recipient and wave; preferences respected; after commit.
+15. The client gets no automatic email.
+16. Portal writes are POST only, retry-safe, rate-limited. Foreign or missing targets give the same 404. A stale copy is refused with a code.
+17. One reader seam over the legacy decision tables and the new answers table.
+18. Preview as client stays read-only.
+
+### Done rules D1 to D10, as built
+
+- **D1** A concept is approved when the newest answer on its newest frozen copy is "approved" (client or on behalf). A later change request or withdrawal makes it not approved. Answers on an older copy do not count.
+- **D2** The Concepts step of a market is done when it has at least one concept and all count as approved (D1), whoever answered.
+- **D3** A creator is approved when the newest answer is "approved". "Suggest another" and "withdrawn" are not approved. The Creators step keeps its existing rule.
+- **D4** A script is approved when the newest answer on its latest sent version is "approved". The Scripts step keeps its existing rule.
+- **D5** Editing after approval never changes D1 to D4; it shows "changed since approval" (content hash). Built as ruling 6.
+- **D6** Section answers are shown; they never finish a step or change the tracker.
+- **D7** Brand bar, board card, tracker rows and stepper read the same seam (`ClientAnswers`) and agree after any answer, including an undo.
+- **D8** Two client people on one item: the last one stands; both are in the history with who gave each.
+- **D9** Only Invited to Selected moves automatically (and back on undo or "suggest another"). A card past Selected is not moved; the agency gets `wave_client_answer.card_not_moved`.
+- **D10** Admin and manager can record on the client's behalf with a required reason; shown as such, never as the client's own. A database check enforces reason present and no client person.
+
+### Stage 1 CI
+
+See the PL-5.1 review file (`pl-5-1-review.md`) for run ids and times.
+
+### Added to the merge checklist (PL-5.1)
+
+18. **Privacy text for client people's decisions and comments**, including that comment text and decisions are KEPT after "Delete person" (identity replaced by "a former client contact"; IP, browser and sign-in history scrubbed; an admin can remove one comment's text). Needs Jordan. Residual risk: personal data typed by a client inside a comment stays until an admin removes it.
+19. **Agency users' first names shown to clients** (first word plus agency name), written in the privacy text. Needs Pedram.
+20. **Notification emails to the agency** (`wave_client_answer.recorded`, `wave_client_comment.posted`): read in English and one other language; no comment text in the mail; at most one per 30 minutes per recipient and wave.
+21. **Concept reset removed on purpose**: editing an approved concept no longer clears the approval (PL-2.3 behaviour changed). Check on a copy of a wave. The agency web dialog still warns about a reset until Stage 2.
+22. **Old decision tables** kept (read through the seam); decide at merge whether to drop them. They hold only dev data.
