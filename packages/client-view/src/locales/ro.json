@@ -238,6 +238,21 @@
     "visibleToClient": "Vizibil clientului",
     "removeText": "Elimină textul",
     "removeAsk": "Eliminați textul acestui comentariu? Comentariul rămâne, marcat ca eliminat.",
-    "removeYes": "Elimină textul"
+    "removeYes": "Elimină textul",
+    "part": {
+      "concept": "Tot conceptul",
+      "picture": "Imaginea {number}",
+      "script": "Tot scenariul",
+      "hook": "Cârlig {letter}",
+      "hookPicture": "Imagine la cârligul {letter}",
+      "line": "Rândul {number}",
+      "linePicture": "Imagine la rândul {number}",
+      "creator": "Creator",
+      "section": "Secțiune",
+      "other": "O parte care nu mai există"
+    },
+    "newComment": "Comentariu nou",
+    "badge": "Comentarii la {part}: {count} deschise",
+    "show": "Arată această parte în pagină"
   }
 }

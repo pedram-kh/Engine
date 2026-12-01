@@ -238,6 +238,21 @@
     "visibleToClient": "Viżibbli għall-klijent",
     "removeText": "Neħħi t-test",
     "removeAsk": "Tneħħi t-test ta' dan il-kumment? Il-kumment jibqa', mmarkat bħala mneħħi.",
-    "removeYes": "Neħħi t-test"
+    "removeYes": "Neħħi t-test",
+    "part": {
+      "concept": "Il-kunċett kollu",
+      "picture": "Stampa {number}",
+      "script": "L-iskrittura kollha",
+      "hook": "Hook {letter}",
+      "hookPicture": "Stampa mal-hook {letter}",
+      "line": "Linja {number}",
+      "linePicture": "Stampa mal-linja {number}",
+      "creator": "Il-kreatur",
+      "section": "Taqsima",
+      "other": "Parti li m'għadhiex hemm"
+    },
+    "newComment": "Kumment ġdid",
+    "badge": "Kummenti dwar {part}: {count} miftuħa",
+    "show": "Uri din il-parti fuq il-paġna"
   }
 }

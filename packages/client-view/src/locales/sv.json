@@ -238,6 +238,21 @@
     "visibleToClient": "Synlig för kunden",
     "removeText": "Ta bort text",
     "removeAsk": "Ta bort texten i den här kommentaren? Kommentaren finns kvar, markerad som borttagen.",
-    "removeYes": "Ta bort text"
+    "removeYes": "Ta bort text",
+    "part": {
+      "concept": "Hela konceptet",
+      "picture": "Bild {number}",
+      "script": "Hela manuset",
+      "hook": "Hook {letter}",
+      "hookPicture": "Bild till hook {letter}",
+      "line": "Rad {number}",
+      "linePicture": "Bild till rad {number}",
+      "creator": "Creator",
+      "section": "Avsnitt",
+      "other": "En del som inte finns längre"
+    },
+    "newComment": "Ny kommentar",
+    "badge": "Kommentarer om {part}: {count} öppna",
+    "show": "Visa den här delen på sidan"
   }
 }

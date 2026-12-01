@@ -238,6 +238,21 @@
     "visibleToClient": "Visible par le client",
     "removeText": "Supprimer le texte",
     "removeAsk": "Supprimer le texte de ce commentaire ? Le commentaire reste, marqué comme supprimé.",
-    "removeYes": "Supprimer le texte"
+    "removeYes": "Supprimer le texte",
+    "part": {
+      "concept": "Tout le concept",
+      "picture": "Image {number}",
+      "script": "Tout le script",
+      "hook": "Accroche {letter}",
+      "hookPicture": "Image de l'accroche {letter}",
+      "line": "Ligne {number}",
+      "linePicture": "Image de la ligne {number}",
+      "creator": "Créateur",
+      "section": "Section",
+      "other": "Une partie qui n'existe plus"
+    },
+    "newComment": "Nouveau commentaire",
+    "badge": "Commentaires sur {part} : {count} ouverts",
+    "show": "Montrer cette partie dans la page"
   }
 }

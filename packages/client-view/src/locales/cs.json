@@ -238,6 +238,21 @@
     "visibleToClient": "Viditelné pro klienta",
     "removeText": "Odstranit text",
     "removeAsk": "Odstranit text tohoto komentáře? Komentář zůstane, označený jako odstraněný.",
-    "removeYes": "Odstranit text"
+    "removeYes": "Odstranit text",
+    "part": {
+      "concept": "Celý koncept",
+      "picture": "Obrázek {number}",
+      "script": "Celý scénář",
+      "hook": "Hák {letter}",
+      "hookPicture": "Obrázek k háku {letter}",
+      "line": "Řádek {number}",
+      "linePicture": "Obrázek k řádku {number}",
+      "creator": "Tvůrce",
+      "section": "Sekce",
+      "other": "Část, která už neexistuje"
+    },
+    "newComment": "Nový komentář",
+    "badge": "Komentáře k {part}: {count} otevřených",
+    "show": "Ukázat tuto část na stránce"
   }
 }

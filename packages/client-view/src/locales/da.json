@@ -238,6 +238,21 @@
     "visibleToClient": "Synlig for kunden",
     "removeText": "Fjern tekst",
     "removeAsk": "Fjern teksten i denne kommentar? Kommentaren bliver stående, markeret som fjernet.",
-    "removeYes": "Fjern tekst"
+    "removeYes": "Fjern tekst",
+    "part": {
+      "concept": "Hele konceptet",
+      "picture": "Billede {number}",
+      "script": "Hele manuskriptet",
+      "hook": "Hook {letter}",
+      "hookPicture": "Billede til hook {letter}",
+      "line": "Linje {number}",
+      "linePicture": "Billede til linje {number}",
+      "creator": "Creator",
+      "section": "Afsnit",
+      "other": "En del, der ikke findes mere"
+    },
+    "newComment": "Ny kommentar",
+    "badge": "Kommentarer til {part}: {count} åbne",
+    "show": "Vis denne del på siden"
   }
 }

@@ -7,6 +7,7 @@ import { nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import type { ClientViewApi, CvImageSpec } from '../api'
+import { useCommentStore } from '../commentStore'
 import type { CommentAnchor } from '../write'
 import CommentsBox from './CommentsBox.vue'
 import CvImage from './CvImage.vue'
@@ -16,6 +17,8 @@ export interface ViewerItem {
   name: string
   /** Where a comment on this picture hangs (PL-5.1); none in a place that cannot comment. */
   anchor?: CommentAnchor
+  /** The part key of this picture in the comment store (`pic:<id>`). */
+  part?: string
 }
 
 const props = defineProps<{ api: ClientViewApi; items: ViewerItem[]; start: number }>()
@@ -24,10 +27,15 @@ const { t } = useI18n()
 
 const index = ref(Math.min(Math.max(props.start, 0), Math.max(props.items.length - 1, 0)))
 const dialog = ref<HTMLElement | null>(null)
+const store = useCommentStore()
 let opener: HTMLElement | null = null
 
 function current(): ViewerItem | undefined {
   return props.items[index.value]
+}
+function showPanel(): boolean {
+  const c = current()
+  return store !== null && c?.part !== undefined && c.anchor !== undefined
 }
 function step(by: number): void {
   const n = props.items.length
@@ -95,25 +103,29 @@ onBeforeUnmount(() => {
     >
       <span class="mdi mdi-close" aria-hidden="true"></span>
     </button>
-    <div v-if="current()" class="cv-viewer__stage" data-test="cv-viewer-stage">
-      <CvImage
-        :key="current()?.name + String(index)"
-        :api="api"
-        :spec="current()!.spec"
-        :alt="current()!.name"
-        class="cv-viewer__img"
-        @unauthorized="emit('unauthorized')"
-      />
-    </div>
-    <div v-if="current()?.anchor" class="cv-viewer__comments" data-test="cv-viewer-comments">
-      <CommentsBox
-        :key="`${current()?.name}${index}`"
-        :api="api"
-        :anchor="current()!.anchor!"
-        start-open
-        @changed="emit('changed')"
-        @unauthorized="emit('unauthorized')"
-      />
+    <div class="cv-viewer__main" :class="{ 'cv-viewer__main--panel': showPanel() }">
+      <div v-if="current()" class="cv-viewer__stage" data-test="cv-viewer-stage">
+        <CvImage
+          :key="current()?.name + String(index)"
+          :api="api"
+          :spec="current()!.spec"
+          :alt="current()!.name"
+          class="cv-viewer__img"
+          @unauthorized="emit('unauthorized')"
+        />
+      </div>
+      <aside v-if="showPanel()" class="cv-viewer__comments" data-test="cv-viewer-comments">
+        <CommentsBox
+          :key="`${current()?.name}${index}`"
+          :api="api"
+          :anchor="current()!.anchor!"
+          :store="store!"
+          :only="current()!.part"
+          :whole-label="current()!.name"
+          @changed="emit('changed')"
+          @unauthorized="emit('unauthorized')"
+        />
+      </aside>
     </div>
     <div class="cv-viewer__bar">
       <button

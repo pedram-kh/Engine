@@ -238,6 +238,21 @@
     "visibleToClient": "Für den Kunden sichtbar",
     "removeText": "Text entfernen",
     "removeAsk": "Den Text dieses Kommentars entfernen? Der Kommentar bleibt, als entfernt markiert.",
-    "removeYes": "Text entfernen"
+    "removeYes": "Text entfernen",
+    "part": {
+      "concept": "Ganzes Konzept",
+      "picture": "Bild {number}",
+      "script": "Ganzes Skript",
+      "hook": "Hook {letter}",
+      "hookPicture": "Bild zu Hook {letter}",
+      "line": "Zeile {number}",
+      "linePicture": "Bild zu Zeile {number}",
+      "creator": "Creator",
+      "section": "Abschnitt",
+      "other": "Ein Teil, den es nicht mehr gibt"
+    },
+    "newComment": "Neuer Kommentar",
+    "badge": "Kommentare zu {part}: {count} offen",
+    "show": "Diesen Teil auf der Seite zeigen"
   }
 }

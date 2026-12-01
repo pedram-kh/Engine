@@ -37,7 +37,8 @@ import ScriptLinesSection from './ScriptLinesSection.vue'
 import ScriptDecisionBanner from './ScriptDecisionBanner.vue'
 import { useClientFeatures } from '../client/useClientFeatures'
 import ScriptClientPanel from './ScriptClientPanel.vue'
-import { provideClientMarks } from '../client/clientMarks'
+import { createCommentStore, provideCommentStore, type CommentPart } from '@catalyst/client-view'
+import { agencyCommentsApi } from '../client/agencyComments'
 import ScriptStatusBar from './ScriptStatusBar.vue'
 import ScriptVersionsDialog from './ScriptVersionsDialog.vue'
 import StrategyConfirmDialog from './StrategyConfirmDialog.vue'
@@ -65,17 +66,63 @@ const { canDecide } = useStrategyContext()
 
 const registry = provideSaveRegistry()
 const clientOn = useClientFeatures()
-const clientMarks = ref<Record<string, number>>({})
-provideClientMarks(clientMarks)
-const blockLabels = computed<Record<string, string>>(() => {
-  const out: Record<string, string> = {}
-  for (const h of script.value?.hooks ?? [])
-    out[h.id] = t('app.strategy.scripts.hooks.hook', { letter: h.letter })
-  for (const l of script.value?.lines ?? [])
-    out[l.id] = t('app.strategy.client.lineLabel', { number: l.number })
+const script = ref<WaveScript | null>(null)
+/** PL-5.1 (B): one comment store for the script: the panel, the badges on its hooks, lines and pictures, and the numbers all read it. */
+const commentParts = computed<CommentPart[]>(() => {
+  const sc = script.value
+  if (sc === null || sc.slot === null) return []
+  const base = { market: sc.market, creator: sc.slot.id, script: sc.id }
+  const out: CommentPart[] = []
+  for (const h of sc.hooks) {
+    const label = t('app.strategy.scripts.hooks.hook', { letter: h.letter })
+    out.push({
+      key: `hook:${h.id}`,
+      label,
+      anchor: { kind: 'script_line', ...base, blockKind: 'hook', blockRef: h.id },
+    })
+    for (const i of h.images)
+      out.push({
+        key: `pic:${i.id}`,
+        label: t('cv.comments.part.hookPicture', { letter: h.letter }),
+        anchor: { kind: 'picture', ...base, pictureKind: 'script', pictureRef: i.id },
+      })
+  }
+  for (const l of sc.lines) {
+    out.push({
+      key: `line:${l.id}`,
+      label: t('app.strategy.client.lineLabel', { number: l.number }),
+      anchor: { kind: 'script_line', ...base, blockKind: 'line', blockRef: l.id },
+    })
+    for (const i of l.images)
+      out.push({
+        key: `pic:${i.id}`,
+        label: t('cv.comments.part.linePicture', { number: l.number }),
+        anchor: { kind: 'picture', ...base, pictureKind: 'script', pictureRef: i.id },
+      })
+  }
   return out
 })
-const script = ref<WaveScript | null>(null)
+const commentStore = createCommentStore(
+  () => agencyCommentsApi(props.scope),
+  () => ({
+    kind: 'script',
+    market: script.value?.market ?? '',
+    creator: script.value?.slot?.id ?? '',
+    script: script.value?.id ?? props.scriptId,
+  }),
+  () => commentParts.value,
+  { variant: 'agency', enabled: () => clientOn.value },
+)
+provideCommentStore(commentStore)
+watch(
+  () => (clientOn.value ? (script.value?.id ?? null) : null),
+  (id) => {
+    commentStore.threads.value = []
+    commentStore.loaded.value = false
+    if (id !== null) void commentStore.load()
+  },
+  { immediate: true },
+)
 const loading = ref(true)
 const loadError = ref<string | null>(null)
 const actionError = ref<string | null>(null)
@@ -516,8 +563,6 @@ defineExpose({ unsaved: registry.unsaved, flushAll: registry.flushAll, refresh }
         :market="script.market"
         :creator="script.slot.id"
         :script="script.id"
-        :labels="blockLabels"
-        @marks="(m: Record<string, number>) => (clientMarks = m)"
       />
 
       <v-alert

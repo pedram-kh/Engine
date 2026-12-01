@@ -288,8 +288,8 @@ const mineLines = computed(() => lineSummary(d.value))
 const theirsLines = computed(() =>
   block.theirs.value === null ? [] : lineSummary(block.theirs.value),
 )
-import { useClientMark } from '../client/clientMarks'
-const clientMark = useClientMark(() => props.line.id)
+import { CommentBadge, useCommentStore } from '@catalyst/client-view'
+const commentStore = useCommentStore()
 </script>
 
 <template>
@@ -304,6 +304,7 @@ const clientMark = useClientMark(() => props.line.id)
     :data-test="`script-line-${line.id}`"
     :data-number="line.number"
     :data-block-ref="line.id"
+    :data-cv-part="commentStore?.attr(`line:${line.id}`)"
     tabindex="-1"
     data-block="line"
     @dragover="emit('dragover', $event)"
@@ -324,13 +325,7 @@ const clientMark = useClientMark(() => props.line.id)
           @dragend="emit('dragend')"
         />
         <h3 class="lcard__name" :data-test="`script-line-name-${line.id}`">{{ title }}</h3>
-        <span
-          v-if="clientMark > 0"
-          class="client-mark"
-          :title="t('app.strategy.client.markTitle', { count: clientMark }, clientMark)"
-          :data-test="`client-mark-${line.id}`"
-          ><span class="mdi mdi-comment-text-outline" aria-hidden="true" />{{ clientMark }}</span
-        >
+        <CommentBadge :part="`line:${line.id}`" :label="title" />
         <span v-if="d.cta" class="lcard__cta" :data-test="`script-line-cta-chip-${line.id}`">{{
           t('app.strategy.scripts.lines.cta')
         }}</span>
@@ -1067,16 +1062,5 @@ const clientMark = useClientMark(() => props.line.id)
   .lcard__shots {
     display: none;
   }
-}
-.client-mark {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 1px 8px;
-  border-radius: 9999px;
-  background: rgba(var(--v-theme-info), 0.18);
-  color: rgb(var(--v-theme-info));
-  font-size: 11px;
-  font-weight: 600;
 }
 </style>

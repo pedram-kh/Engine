@@ -18,4 +18,6 @@ export { clientViewEnglish, loadClientViewMessages, registerClientViewMessages }
 export * from './types'
 export { default as AnswerBar } from './components/AnswerBar.vue'
 export { default as CommentsBox } from './components/CommentsBox.vue'
+export { default as CommentBadge } from './components/CommentBadge.vue'
+export * from './commentStore'
 export * from './write'

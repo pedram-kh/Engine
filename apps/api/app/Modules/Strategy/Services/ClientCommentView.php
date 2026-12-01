@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Modules\Strategy\Services;
 
+use App\Core\Tenancy\CurrentAgencyRole;
+use App\Modules\Agencies\Enums\AgencyRole;
 use App\Modules\Identity\Models\User;
 use App\Modules\Strategy\Models\WaveClientComment;
 use App\Modules\Waves\Models\Wave;
@@ -190,7 +192,8 @@ final class ClientCommentView
             'can_delete' => $mine && $state !== 'deleted',
         ];
         if ($agencyView) {
-            $out['can_remove_text'] = $state === 'ok';
+            // Only an agency admin may take a client's words away (the policy and the service say the same): a button that is refused is not offered.
+            $out['can_remove_text'] = $state === 'ok' && CurrentAgencyRole::for($user) === AgencyRole::AgencyAdmin;
         }
 
         return $out;

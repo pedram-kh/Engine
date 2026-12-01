@@ -7,7 +7,7 @@
  * card text, the client name and the comment are plain text, never HTML.
  */
 import type { FunnelStage, StrategyLimits, WaveConceptResource } from '@catalyst/api-client'
-import { computed, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import { brandColorVar } from '@/modules/agency/composables/brandColor'
@@ -15,7 +15,13 @@ import type { WaveScope } from '../api/strategy.api'
 import { FUNNEL_STAGES, initialsOf } from '../conceptsLogic'
 import { MENU_PROPS } from '../constants'
 import '../matrixColors.css'
-import { CommentsBox } from '@catalyst/client-view'
+import {
+  CommentBadge,
+  CommentsBox,
+  createCommentStore,
+  provideCommentStore,
+  type CommentPart,
+} from '@catalyst/client-view'
 import { useClientViewStrings } from '../client/useClientViewStrings'
 
 import { strategyApi } from '../api/strategy.api'
@@ -51,6 +57,29 @@ const a = computed(() => props.concept.attributes)
 /** PL-5.1: every client-facing node needs all four flags; with fewer the card is exactly what it was. */
 const clientOn = useClientFeatures()
 const commentsApi = computed(() => agencyCommentsApi(props.scope))
+const commentParts = computed<CommentPart[]>(() =>
+  a.value.images.map((img, n) => ({
+    key: `pic:${img.id}`,
+    label: t('cv.comments.part.picture', { number: n + 1 }),
+    anchor: {
+      kind: 'picture' as const,
+      market: a.value.market,
+      concept: props.concept.id,
+      pictureKind: 'concept' as const,
+      pictureRef: img.id,
+    },
+  })),
+)
+const commentStore = createCommentStore(
+  () => commentsApi.value,
+  () => ({ kind: 'concept', market: a.value.market, concept: props.concept.id }),
+  () => commentParts.value,
+  { variant: 'agency', enabled: () => clientOn.value, onChanged: () => emit('changed') },
+)
+provideCommentStore(commentStore)
+onMounted(() => {
+  if (clientOn.value) void commentStore.load()
+})
 const client = computed(() => a.value.client)
 const current = computed<StandingRow | null>(() =>
   a.value.decision === null ? null : rowOfConcept(a.value.decision),
@@ -122,6 +151,7 @@ function pick(action: 'edit' | 'decide' | 'duplicate' | 'remove'): void {
     :data-test="`concept-card-${concept.id}`"
     :data-focus-id="concept.id"
     :data-status="a.status"
+    :data-cv-part="commentStore.attr('whole')"
   >
     <header class="concept-card__head">
       <div class="concept-card__row">
@@ -129,6 +159,7 @@ function pick(action: 'edit' | 'decide' | 'duplicate' | 'remove'): void {
           {{ t('app.strategy.concepts.card.number', { n: a.number }) }}
         </span>
         <span
+          v-if="!(clientOn && client.changed_since_approval)"
           class="concept-card__pill"
           :class="`concept-card__pill--${a.status}`"
           data-test="concept-status"
@@ -142,6 +173,7 @@ function pick(action: 'edit' | 'decide' | 'duplicate' | 'remove'): void {
           data-test="concept-pill-changed"
           >{{ t('app.strategy.client.changedPill') }}</span
         >
+        <CommentBadge part="whole" :label="t('cv.comments.part.concept')" />
         <v-spacer />
         <v-progress-circular v-if="busy" indeterminate size="16" width="2" class="mr-2" />
         <v-menu v-model="menuOpen" location="bottom end" v-bind="MENU_PROPS">
@@ -340,8 +372,8 @@ function pick(action: 'edit' | 'decide' | 'duplicate' | 'remove'): void {
         >
         <v-btn
           v-if="client.copy === null || client.unsent"
-          size="x-small"
-          variant="outlined"
+          color="primary"
+          variant="flat"
           :disabled="busy"
           data-test="concept-send"
           @click="emit('send', concept)"
@@ -356,8 +388,10 @@ function pick(action: 'edit' | 'decide' | 'duplicate' | 'remove'): void {
         :api="commentsApi"
         :anchor="{ kind: 'concept', market: a.market, concept: concept.id }"
         :counts="{ open: client.open_comments, resolved: 0 }"
+        :store="commentStore"
+        :parts="commentParts"
         copy-word="copy"
-        @changed="emit('changed')"
+        eager
       />
     </section>
   </article>
@@ -397,6 +431,8 @@ function pick(action: 'edit' | 'decide' | 'duplicate' | 'remove'): void {
   gap: 8px;
 }
 .concept-card__chip {
+  white-space: nowrap;
+  flex: none;
   padding: 2px 8px;
   border-radius: 6px;
   font-size: 10.5px;

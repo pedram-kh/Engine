@@ -238,6 +238,21 @@
     "visibleToClient": "Matoma klientui",
     "removeText": "Pašalinti tekstą",
     "removeAsk": "Pašalinti šio komentaro tekstą? Komentaras lieka, pažymėtas kaip pašalintas.",
-    "removeYes": "Pašalinti tekstą"
+    "removeYes": "Pašalinti tekstą",
+    "part": {
+      "concept": "Visa koncepcija",
+      "picture": "Paveikslėlis {number}",
+      "script": "Visas scenarijus",
+      "hook": "Kabliukas {letter}",
+      "hookPicture": "Paveikslėlis prie kabliuko {letter}",
+      "line": "Eilutė {number}",
+      "linePicture": "Paveikslėlis prie eilutės {number}",
+      "creator": "Kūrėjas",
+      "section": "Skyrius",
+      "other": "Dalis, kurios nebėra"
+    },
+    "newComment": "Naujas komentaras",
+    "badge": "Komentarai: {part}, atvirų {count}",
+    "show": "Parodyti šią dalį puslapyje"
   }
 }

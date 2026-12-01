@@ -238,6 +238,21 @@
     "visibleToClient": "Visibile al cliente",
     "removeText": "Rimuovi testo",
     "removeAsk": "Rimuovere il testo di questo commento? Il commento resta, segnato come rimosso.",
-    "removeYes": "Rimuovi testo"
+    "removeYes": "Rimuovi testo",
+    "part": {
+      "concept": "Tutto il concept",
+      "picture": "Immagine {number}",
+      "script": "Tutto lo script",
+      "hook": "Gancio {letter}",
+      "hookPicture": "Immagine del gancio {letter}",
+      "line": "Riga {number}",
+      "linePicture": "Immagine della riga {number}",
+      "creator": "Creator",
+      "section": "Sezione",
+      "other": "Una parte che non esiste più"
+    },
+    "newComment": "Nuovo commento",
+    "badge": "Commenti su {part}: {count} aperti",
+    "show": "Mostra questa parte nella pagina"
   }
 }

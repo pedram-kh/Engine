@@ -4,14 +4,16 @@
  * references (pictures that enlarge, links that open in a new tab) and a plain status footer. The footer keeps its room for PL-5.
  * Everything the agency wrote is text; no HTML is ever rendered.
  */
-import { computed } from 'vue'
+import { computed, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import type { ClientViewApi, CvImageSpec } from '../api'
 import { colorVar, safeHref } from '../format'
 import type { CvConcept, CvImageRef } from '../types'
+import { createCommentStore, provideCommentStore, type CommentPart } from '../commentStore'
 import type { CommentAnchor } from '../write'
 import AnswerBar from './AnswerBar.vue'
+import CommentBadge from './CommentBadge.vue'
 import CommentsBox from './CommentsBox.vue'
 import ImageTiles from './ImageTiles.vue'
 
@@ -29,6 +31,29 @@ function pictureAnchor(image: CvImageRef): CommentAnchor {
 }
 const emit = defineEmits<{ unauthorized: []; gone: []; changed: [] }>()
 const { t } = useI18n()
+
+/** The concept itself and each of its pictures are the parts a comment can hang on. */
+const parts = computed<CommentPart[]>(() =>
+  props.concept.images.map((i, n) => ({
+    key: `pic:${i.id}`,
+    label: t('cv.comments.part.picture', { number: n + 1 }),
+    anchor: pictureAnchor(i),
+  })),
+)
+const store = createCommentStore(
+  () => props.api,
+  () => ({ kind: 'concept', market: props.market, concept: props.concept.id }),
+  () => parts.value,
+  {
+    onChanged: () => emit('changed'),
+    onGone: () => emit('gone'),
+    onUnauthorized: () => emit('unauthorized'),
+  },
+)
+provideCommentStore(store)
+onMounted(() => {
+  if (props.api.actions !== undefined) void store.load()
+})
 
 const funnel = computed(() =>
   [props.concept.funnel_stage?.toUpperCase(), props.concept.funnel_note]
@@ -74,6 +99,7 @@ function specOf(image: CvImageRef, thumbnail: boolean): CvImageSpec {
     :style="{ '--cv-chip': colorVar(concept.persona.color_key) }"
     data-test="cv-concept"
     :data-concept="concept.id"
+    :data-cv-part="store.attr('whole')"
     tabindex="-1"
   >
     <header class="cv-concept__head">
@@ -82,6 +108,7 @@ function specOf(image: CvImageRef, thumbnail: boolean): CvImageSpec {
           t('cv.concepts.concept', { number: concept.number })
         }}</span>
         <span v-if="funnel" data-test="cv-concept-funnel">{{ funnel }}</span>
+        <CommentBadge part="whole" :label="t('cv.comments.part.concept')" />
       </div>
       <h3 class="cv-concept__title" data-test="cv-concept-title">“{{ concept.title }}”</h3>
       <div class="cv-chips">
@@ -172,10 +199,10 @@ function specOf(image: CvImageRef, thumbnail: boolean): CvImageSpec {
       :api="api"
       :anchor="{ kind: 'concept', market, concept: concept.id }"
       :counts="concept.comments"
+      :store="store"
+      :parts="parts"
       copy-word="copy"
-      @changed="emit('changed')"
-      @gone="emit('gone')"
-      @unauthorized="emit('unauthorized')"
+      eager
     />
   </article>
 </template>

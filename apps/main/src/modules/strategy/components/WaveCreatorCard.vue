@@ -20,13 +20,18 @@ import type {
   WavePersonaResource,
 } from '@catalyst/api-client'
 import { labelForCountryCode, languageEndonym } from '@catalyst/api-client'
-import { computed, nextTick, ref } from 'vue'
+import { computed, nextTick, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import { creatorAvatarUrl, creatorInitial, creatorLabel } from '@/core/creators/creatorLabel'
 import { brandColorVar } from '@/modules/agency/composables/brandColor'
 import AgencyStatusPill from '@/modules/agency/components/AgencyStatusPill.vue'
-import { CommentsBox } from '@catalyst/client-view'
+import {
+  CommentBadge,
+  CommentsBox,
+  createCommentStore,
+  provideCommentStore,
+} from '@catalyst/client-view'
 import { useClientViewStrings } from '../client/useClientViewStrings'
 
 import type { WaveScope } from '../api/strategy.api'
@@ -141,6 +146,26 @@ const commentsApi = computed(() =>
   props.scope ? agencyCommentsApi(props.scope) : { actions: undefined },
 )
 
+const commentStore = createCommentStore(
+  () => commentsApi.value,
+  () => ({ kind: 'creator', market: props.market ?? '', creator: props.row?.id ?? '' }),
+  () => [],
+  {
+    variant: 'agency',
+    enabled: () => clientOn.value && !erased.value && props.scope !== undefined,
+  },
+)
+provideCommentStore(commentStore)
+watch(
+  () => (clientOn.value && !erased.value && props.scope && props.market ? props.row?.id : null),
+  (id) => {
+    commentStore.threads.value = []
+    commentStore.loaded.value = false
+    if (id) void commentStore.load()
+  },
+  { immediate: true },
+)
+
 const editing = ref(false)
 const draftCode = ref('')
 const codeInput = ref<HTMLInputElement | null>(null)
@@ -225,6 +250,7 @@ const sameNameTitle = computed(() => t('app.strategy.creators.card.statusHint'))
           :aria-label="t('app.strategy.creators.card.verified')"
           :data-test="`creator-verified-${row.id}`"
         />
+        <CommentBadge part="whole" :label="t('cv.comments.part.creator')" />
       </div>
 
       <div v-if="location || languages" class="wcc__meta">
@@ -341,6 +367,7 @@ const sameNameTitle = computed(() => t('app.strategy.creators.card.statusHint'))
         :api="commentsApi"
         :anchor="{ kind: 'creator', market, creator: row.id }"
         :counts="{ open: 0, resolved: 0 }"
+        :store="commentStore"
         :eager="true"
         class="wcc__comments"
       />

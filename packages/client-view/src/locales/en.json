@@ -238,6 +238,21 @@
     "visibleToClient": "Visible to the client",
     "removeText": "Remove text",
     "removeAsk": "Remove the text of this comment? The comment stays, marked as removed.",
-    "removeYes": "Remove text"
+    "removeYes": "Remove text",
+    "part": {
+      "concept": "Whole concept",
+      "picture": "Picture {number}",
+      "script": "Whole script",
+      "hook": "Hook {letter}",
+      "hookPicture": "Picture on hook {letter}",
+      "line": "Line {number}",
+      "linePicture": "Picture on line {number}",
+      "creator": "Creator",
+      "section": "Section",
+      "other": "A part that is no longer there"
+    },
+    "newComment": "New comment",
+    "badge": "Comments on {part}: {count} open",
+    "show": "Show this part on the page"
   }
 }

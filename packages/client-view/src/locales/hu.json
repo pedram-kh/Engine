@@ -238,6 +238,21 @@
     "visibleToClient": "Látható az ügyfélnek",
     "removeText": "Szöveg eltávolítása",
     "removeAsk": "Eltávolítja a megjegyzés szövegét? A megjegyzés megmarad, eltávolítottként jelölve.",
-    "removeYes": "Szöveg eltávolítása"
+    "removeYes": "Szöveg eltávolítása",
+    "part": {
+      "concept": "Az egész koncepció",
+      "picture": "{number}. kép",
+      "script": "Az egész forgatókönyv",
+      "hook": "{letter} nyitány",
+      "hookPicture": "Kép a(z) {letter} nyitányhoz",
+      "line": "{number}. sor",
+      "linePicture": "Kép a(z) {number}. sorhoz",
+      "creator": "Alkotó",
+      "section": "Szakasz",
+      "other": "Egy már nem létező rész"
+    },
+    "newComment": "Új megjegyzés",
+    "badge": "Megjegyzések: {part}, {count} nyitott",
+    "show": "A rész megmutatása az oldalon"
   }
 }

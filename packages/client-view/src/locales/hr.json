@@ -238,6 +238,21 @@
     "visibleToClient": "Vidljivo klijentu",
     "removeText": "Ukloni tekst",
     "removeAsk": "Ukloniti tekst ovog komentara? Komentar ostaje, označen kao uklonjen.",
-    "removeYes": "Ukloni tekst"
+    "removeYes": "Ukloni tekst",
+    "part": {
+      "concept": "Cijeli koncept",
+      "picture": "Slika {number}",
+      "script": "Cijela skripta",
+      "hook": "Udica {letter}",
+      "hookPicture": "Slika uz udicu {letter}",
+      "line": "Redak {number}",
+      "linePicture": "Slika uz redak {number}",
+      "creator": "Kreator",
+      "section": "Odjeljak",
+      "other": "Dio koji više ne postoji"
+    },
+    "newComment": "Novi komentar",
+    "badge": "Komentari na {part}: {count} otvorenih",
+    "show": "Prikaži ovaj dio na stranici"
   }
 }

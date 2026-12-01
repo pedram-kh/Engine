@@ -238,6 +238,21 @@
     "visibleToClient": "Zichtbaar voor de klant",
     "removeText": "Tekst verwijderen",
     "removeAsk": "De tekst van deze opmerking verwijderen? De opmerking blijft, gemarkeerd als verwijderd.",
-    "removeYes": "Tekst verwijderen"
+    "removeYes": "Tekst verwijderen",
+    "part": {
+      "concept": "Het hele concept",
+      "picture": "Afbeelding {number}",
+      "script": "Het hele script",
+      "hook": "Hook {letter}",
+      "hookPicture": "Afbeelding bij hook {letter}",
+      "line": "Regel {number}",
+      "linePicture": "Afbeelding bij regel {number}",
+      "creator": "Creator",
+      "section": "Onderdeel",
+      "other": "Een onderdeel dat er niet meer is"
+    },
+    "newComment": "Nieuwe reactie",
+    "badge": "Reacties op {part}: {count} open",
+    "show": "Dit deel op de pagina tonen"
   }
 }

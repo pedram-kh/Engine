@@ -238,6 +238,21 @@
     "visibleToClient": "Nähtav kliendile",
     "removeText": "Eemalda tekst",
     "removeAsk": "Kas eemaldada selle kommentaari tekst? Kommentaar jääb, märgitud eemaldatuks.",
-    "removeYes": "Eemalda tekst"
+    "removeYes": "Eemalda tekst",
+    "part": {
+      "concept": "Terve kontseptsioon",
+      "picture": "Pilt {number}",
+      "script": "Terve stsenaarium",
+      "hook": "Konks {letter}",
+      "hookPicture": "Pilt konksu {letter} juures",
+      "line": "Rida {number}",
+      "linePicture": "Pilt rea {number} juures",
+      "creator": "Looja",
+      "section": "Jaotis",
+      "other": "Osa, mida enam ei ole"
+    },
+    "newComment": "Uus kommentaar",
+    "badge": "Kommentaarid: {part}, avatud {count}",
+    "show": "Näita seda osa lehel"
   }
 }

@@ -238,6 +238,21 @@
     "visibleToClient": "Redzams klientam",
     "removeText": "Noņemt tekstu",
     "removeAsk": "Noņemt šī komentāra tekstu? Komentārs paliek, atzīmēts kā noņemts.",
-    "removeYes": "Noņemt tekstu"
+    "removeYes": "Noņemt tekstu",
+    "part": {
+      "concept": "Visa koncepcija",
+      "picture": "Attēls {number}",
+      "script": "Viss scenārijs",
+      "hook": "Āķis {letter}",
+      "hookPicture": "Attēls pie āķa {letter}",
+      "line": "Rinda {number}",
+      "linePicture": "Attēls pie rindas {number}",
+      "creator": "Satura veidotājs",
+      "section": "Sadaļa",
+      "other": "Daļa, kuras vairs nav"
+    },
+    "newComment": "Jauns komentārs",
+    "badge": "Komentāri: {part}, atvērti {count}",
+    "show": "Parādīt šo daļu lapā"
   }
 }

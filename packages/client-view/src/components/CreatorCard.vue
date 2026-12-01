@@ -3,13 +3,15 @@
  * One put-forward creator, with only the fields the agency rules allow: photo, name, slot code, verified mark, region and country, age,
  * primary language, categories, matched persona and up to three example links. The recorded decision is plain status. No buttons: PL-5.
  */
-import { computed, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import type { ClientViewApi } from '../api'
 import { countryName, initials, languageName, safeHref } from '../format'
 import type { CvCreator } from '../types'
+import { createCommentStore, provideCommentStore } from '../commentStore'
 import AnswerBar from './AnswerBar.vue'
+import CommentBadge from './CommentBadge.vue'
 import CommentsBox from './CommentsBox.vue'
 import CvImage from './CvImage.vue'
 import ImageViewer from './ImageViewer.vue'
@@ -17,6 +19,21 @@ import ImageViewer from './ImageViewer.vue'
 const props = defineProps<{ api: ClientViewApi; market: string; creator: CvCreator }>()
 const emit = defineEmits<{ unauthorized: []; gone: []; changed: [] }>()
 const { t, locale } = useI18n()
+
+const store = createCommentStore(
+  () => props.api,
+  () => ({ kind: 'creator', market: props.market, creator: props.creator.id }),
+  () => [],
+  {
+    onChanged: () => emit('changed'),
+    onGone: () => emit('gone'),
+    onUnauthorized: () => emit('unauthorized'),
+  },
+)
+provideCommentStore(store)
+onMounted(() => {
+  if (props.api.actions !== undefined) void store.load()
+})
 
 /** The frame writes a category with a capital first letter ("Lifestyle", "Office life"); the data is a plain lower-case word. */
 function initialCap(word: string): string {
@@ -47,7 +64,12 @@ const links = computed(() => props.creator.example_links.slice(0, 3))
 </script>
 
 <template>
-  <article class="cv-creator" data-test="cv-creator" :data-creator="creator.id">
+  <article
+    class="cv-creator"
+    data-test="cv-creator"
+    :data-creator="creator.id"
+    :data-cv-part="store.attr('whole')"
+  >
     <div class="cv-creator__photo" data-test="cv-creator-photo">
       <button
         v-if="creator.has_photo"
@@ -86,6 +108,7 @@ const links = computed(() => props.creator.example_links.slice(0, 3))
           :title="t('cv.creators.verified')"
           data-test="cv-creator-verified"
         ></span>
+        <CommentBadge part="whole" :label="t('cv.comments.part.creator')" />
       </div>
       <div class="cv-facts">
         <span v-if="place" data-test="cv-creator-place"
@@ -138,9 +161,8 @@ const links = computed(() => props.creator.example_links.slice(0, 3))
         :api="api"
         :anchor="{ kind: 'creator', market, creator: creator.id }"
         :counts="creator.comments"
-        @changed="emit('changed')"
-        @gone="emit('gone')"
-        @unauthorized="emit('unauthorized')"
+        :store="store"
+        eager
       />
     </div>
     <AnswerBar

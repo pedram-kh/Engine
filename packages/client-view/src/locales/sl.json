@@ -238,6 +238,21 @@
     "visibleToClient": "Vidno stranki",
     "removeText": "Odstrani besedilo",
     "removeAsk": "Odstranim besedilo tega komentarja? Komentar ostane, označen kot odstranjen.",
-    "removeYes": "Odstrani besedilo"
+    "removeYes": "Odstrani besedilo",
+    "part": {
+      "concept": "Celoten koncept",
+      "picture": "Slika {number}",
+      "script": "Celoten scenarij",
+      "hook": "Kavelj {letter}",
+      "hookPicture": "Slika h kavlju {letter}",
+      "line": "Vrstica {number}",
+      "linePicture": "Slika k vrstici {number}",
+      "creator": "Ustvarjalec",
+      "section": "Razdelek",
+      "other": "Del, ki ga ni več"
+    },
+    "newComment": "Nov komentar",
+    "badge": "Komentarji na {part}: {count} odprtih",
+    "show": "Pokaži ta del na strani"
   }
 }

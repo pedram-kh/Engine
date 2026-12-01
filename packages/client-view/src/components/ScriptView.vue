@@ -12,7 +12,9 @@ import { formatDate, languageName } from '../format'
 import { useSectionData } from '../useSectionData'
 import type { CvImageRef, CvScript } from '../types'
 import type { CommentAnchor } from '../write'
+import { createCommentStore, provideCommentStore, type CommentPart } from '../commentStore'
 import AnswerBar from './AnswerBar.vue'
+import CommentBadge from './CommentBadge.vue'
 import CommentsBox from './CommentsBox.vue'
 import ImageTiles from './ImageTiles.vue'
 import SectionFrame from './SectionFrame.vue'
@@ -79,6 +81,62 @@ function pictureAnchor(image: CvImageRef): CommentAnchor {
   }
 }
 
+/** The parts of this script a comment can hang on, in the order they read: the script, its hooks, its lines, and the pictures under them. */
+const parts = computed<CommentPart[]>(() => {
+  const d = data.value
+  if (d === null) return []
+  const base = { market: props.market, creator: props.creator, script: props.script }
+  const out: CommentPart[] = []
+  for (const h of d.hooks) {
+    if (h.ref)
+      out.push({
+        key: `hook:${h.ref}`,
+        label: t('cv.comments.part.hook', { letter: h.letter }),
+        anchor: { kind: 'script_line', ...base, blockKind: 'hook', blockRef: h.ref },
+      })
+    for (const i of h.images)
+      out.push({
+        key: `pic:${i.id}`,
+        label: t('cv.comments.part.hookPicture', { letter: h.letter }),
+        anchor: pictureAnchor(i),
+      })
+  }
+  for (const l of d.lines) {
+    if (l.ref)
+      out.push({
+        key: `line:${l.ref}`,
+        label: t('cv.comments.part.line', { number: l.number }),
+        anchor: { kind: 'script_line', ...base, blockKind: 'line', blockRef: l.ref },
+      })
+    for (const i of l.images)
+      out.push({
+        key: `pic:${i.id}`,
+        label: t('cv.comments.part.linePicture', { number: l.number }),
+        anchor: pictureAnchor(i),
+      })
+  }
+  return out
+})
+
+const store = createCommentStore(
+  () => props.api,
+  () => ({ kind: 'script', market: props.market, creator: props.creator, script: props.script }),
+  () => parts.value,
+  {
+    onChanged: () => void answered(),
+    onGone: () => emit('gone'),
+    onUnauthorized: () => emit('unauthorized'),
+  },
+)
+provideCommentStore(store)
+function reloadThreads(): void {
+  store.threads.value = []
+  store.loaded.value = false
+  if (props.api.actions !== undefined) void store.load()
+}
+onMounted(reloadThreads)
+watch(() => [props.market, props.creator, props.script].join('/'), reloadThreads)
+
 /** An answer reloads this script quietly and tells the creators list (its pills and counts) to do the same. */
 async function answered(): Promise<void> {
   await load(true)
@@ -108,7 +166,13 @@ function hasText(m: Record<string, string>): boolean {
 
 <template>
   <SectionFrame :state="state" @retry="run">
-    <section v-if="data" class="cv-main" data-test="cv-script" :data-script="data.id">
+    <section
+      v-if="data"
+      class="cv-main"
+      data-test="cv-script"
+      :data-script="data.id"
+      :data-cv-part="store.attr('whole')"
+    >
       <header class="cv-script__head">
         <div class="cv-script__intro">
           <span class="cv-script__label">{{ t('cv.script.label') }}</span>
@@ -157,8 +221,16 @@ function hasText(m: Record<string, string>): boolean {
         class="cv-block"
         data-test="cv-hook"
         :data-hook="hook.letter"
+        :data-cv-part="hook.ref ? store.attr(`hook:${hook.ref}`) : undefined"
       >
-        <h4 class="cv-block__title">{{ t('cv.script.hook', { letter: hook.letter }) }}</h4>
+        <h4 class="cv-block__title">
+          {{ t('cv.script.hook', { letter: hook.letter }) }}
+          <CommentBadge
+            v-if="hook.ref"
+            :part="`hook:${hook.ref}`"
+            :label="t('cv.script.hook', { letter: hook.letter })"
+          />
+        </h4>
         <div v-if="hasText(hook.audio)" class="cv-field">
           <span class="cv-label"
             ><span class="mdi mdi-microphone-outline" aria-hidden="true"></span
@@ -209,23 +281,6 @@ function hasText(m: Record<string, string>): boolean {
             @changed="emit('changed')"
           />
         </div>
-        <CommentsBox
-          v-if="hook.ref"
-          :api="api"
-          :anchor="{
-            kind: 'script_line',
-            market,
-            creator,
-            script,
-            blockKind: 'hook',
-            blockRef: hook.ref,
-          }"
-          eager
-          copy-word="version"
-          @changed="answered"
-          @gone="emit('gone')"
-          @unauthorized="emit('unauthorized')"
-        />
       </article>
 
       <article
@@ -234,9 +289,15 @@ function hasText(m: Record<string, string>): boolean {
         class="cv-block"
         data-test="cv-line"
         :data-line="line.number"
+        :data-cv-part="line.ref ? store.attr(`line:${line.ref}`) : undefined"
       >
         <h4 class="cv-block__title">
           {{ t('cv.script.line', { number: line.number }) }}
+          <CommentBadge
+            v-if="line.ref"
+            :part="`line:${line.ref}`"
+            :label="t('cv.script.line', { number: line.number })"
+          />
           <span v-if="line.cta" class="cv-chip cv-chip--plain" data-test="cv-line-cta">{{
             t('cv.script.cta')
           }}</span>
@@ -291,32 +352,15 @@ function hasText(m: Record<string, string>): boolean {
             @changed="emit('changed')"
           />
         </div>
-        <CommentsBox
-          v-if="line.ref"
-          :api="api"
-          :anchor="{
-            kind: 'script_line',
-            market,
-            creator,
-            script,
-            blockKind: 'line',
-            blockRef: line.ref,
-          }"
-          eager
-          copy-word="version"
-          @changed="answered"
-          @gone="emit('gone')"
-          @unauthorized="emit('unauthorized')"
-        />
       </article>
       <CommentsBox
         :api="api"
         :anchor="{ kind: 'script', market, creator, script }"
         :counts="data.comments"
+        :store="store"
+        :parts="parts"
+        eager
         copy-word="version"
-        @changed="answered"
-        @gone="emit('gone')"
-        @unauthorized="emit('unauthorized')"
       />
     </section>
   </SectionFrame>

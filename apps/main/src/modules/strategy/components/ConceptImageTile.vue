@@ -5,6 +5,7 @@
  * be read, a placeholder icon stands in. Click opens the enlarged view; the corner button removes the image.
  */
 import type { ConceptImage } from '@catalyst/api-client'
+import { CommentBadge, useCommentStore } from '@catalyst/client-view'
 import { useI18n } from 'vue-i18n'
 
 import { useAuthenticatedImage } from '../composables/useAuthenticatedImage'
@@ -13,13 +14,18 @@ const props = defineProps<{ image: ConceptImage; busy: boolean }>()
 const emit = defineEmits<{ open: [image: ConceptImage]; remove: [image: ConceptImage] }>()
 
 const { t } = useI18n()
+const commentStore = useCommentStore()
 const { url, failed } = useAuthenticatedImage(() =>
   props.image.has_thumbnail ? props.image.thumbnail_url : null,
 )
 </script>
 
 <template>
-  <div class="image-tile" data-test="concept-image-tile">
+  <div
+    class="image-tile"
+    data-test="concept-image-tile"
+    :data-cv-part="commentStore?.attr(`pic:${image.id}`)"
+  >
     <button
       type="button"
       class="image-tile__open"
@@ -46,11 +52,19 @@ const { url, failed } = useAuthenticatedImage(() =>
     >
       <v-icon icon="mdi-close" size="10" />
     </button>
+    <CommentBadge
+      :part="`pic:${image.id}`"
+      :label="image.original_filename"
+      class="image-tile__comment"
+    />
     <span class="image-tile__name">{{ image.original_filename }}</span>
   </div>
 </template>
 
 <style scoped>
+.image-tile__comment {
+  align-self: flex-start;
+}
 /* Frame 13:4412: 96 x 64, radius 6, the file name (10.5px, tertiary) under it; the remove button is a 16px circle at 5px / 6px. */
 .image-tile {
   position: relative;

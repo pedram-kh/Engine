@@ -238,6 +238,21 @@
     "visibleToClient": "Le feiceáil don chliant",
     "removeText": "Bain an téacs",
     "removeAsk": "An mbainfear téacs an nóta tráchta seo? Fanann an nóta, marcáilte mar bhainte.",
-    "removeYes": "Bain an téacs"
+    "removeYes": "Bain an téacs",
+    "part": {
+      "concept": "An coincheap iomlán",
+      "picture": "Pictiúr {number}",
+      "script": "An script iomlán",
+      "hook": "Corrmhaisiú {letter}",
+      "hookPicture": "Pictiúr ag corrmhaisiú {letter}",
+      "line": "Líne {number}",
+      "linePicture": "Pictiúr ar líne {number}",
+      "creator": "Cruthaitheoir",
+      "section": "Alt",
+      "other": "Cuid nach bhfuil ann a thuilleadh"
+    },
+    "newComment": "Trácht nua",
+    "badge": "Tuairimí ar {part}: {count} oscailte",
+    "show": "Taispeáin an chuid seo ar an leathanach"
   }
 }

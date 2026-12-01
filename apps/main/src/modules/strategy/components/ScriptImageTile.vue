@@ -6,6 +6,7 @@
  * or when it cannot be read, a placeholder icon stands in. The image itself is a button: Enter and Space enlarge it.
  */
 import type { ScriptImage } from '@catalyst/api-client'
+import { CommentBadge, useCommentStore } from '@catalyst/client-view'
 import { useI18n } from 'vue-i18n'
 
 import { useAuthenticatedImage } from '../composables/useAuthenticatedImage'
@@ -14,13 +15,19 @@ const props = defineProps<{ image: ScriptImage; busy: boolean }>()
 const emit = defineEmits<{ open: [image: ScriptImage]; remove: [image: ScriptImage] }>()
 
 const { t } = useI18n()
+const commentStore = useCommentStore()
 const { url, failed } = useAuthenticatedImage(() =>
   props.image.has_thumbnail ? props.image.thumbnail_url : null,
 )
 </script>
 
 <template>
-  <div class="stile" data-test="script-image-tile" :data-image="image.id">
+  <div
+    class="stile"
+    data-test="script-image-tile"
+    :data-image="image.id"
+    :data-cv-part="commentStore?.attr(`pic:${image.id}`)"
+  >
     <button
       type="button"
       class="stile__open"
@@ -48,11 +55,19 @@ const { url, failed } = useAuthenticatedImage(() =>
     >
       <v-icon icon="mdi-close" size="10" aria-hidden="true" />
     </button>
+    <CommentBadge
+      :part="`pic:${image.id}`"
+      :label="image.original_filename"
+      class="stile__comment"
+    />
     <span class="stile__name" :title="image.original_filename">{{ image.original_filename }}</span>
   </div>
 </template>
 
 <style scoped>
+.stile__comment {
+  align-self: flex-start;
+}
 .stile {
   position: relative;
   display: flex;

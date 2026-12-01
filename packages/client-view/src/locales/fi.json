@@ -238,6 +238,21 @@
     "visibleToClient": "Näkyy asiakkaalle",
     "removeText": "Poista teksti",
     "removeAsk": "Poistetaanko tämän kommentin teksti? Kommentti jää, merkittynä poistetuksi.",
-    "removeYes": "Poista teksti"
+    "removeYes": "Poista teksti",
+    "part": {
+      "concept": "Koko konsepti",
+      "picture": "Kuva {number}",
+      "script": "Koko käsikirjoitus",
+      "hook": "Koukku {letter}",
+      "hookPicture": "Kuva koukussa {letter}",
+      "line": "Rivi {number}",
+      "linePicture": "Kuva rivillä {number}",
+      "creator": "Tekijä",
+      "section": "Osio",
+      "other": "Osa, jota ei enää ole"
+    },
+    "newComment": "Uusi kommentti",
+    "badge": "Kommentit kohteessa {part}: {count} avointa",
+    "show": "Näytä tämä osa sivulla"
   }
 }

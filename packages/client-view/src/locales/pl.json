@@ -238,6 +238,21 @@
     "visibleToClient": "Widoczne dla klienta",
     "removeText": "Usuń tekst",
     "removeAsk": "Usunąć tekst tego komentarza? Komentarz zostaje, oznaczony jako usunięty.",
-    "removeYes": "Usuń tekst"
+    "removeYes": "Usuń tekst",
+    "part": {
+      "concept": "Cały koncept",
+      "picture": "Obraz {number}",
+      "script": "Cały scenariusz",
+      "hook": "Hak {letter}",
+      "hookPicture": "Obraz przy haku {letter}",
+      "line": "Wiersz {number}",
+      "linePicture": "Obraz przy wierszu {number}",
+      "creator": "Twórca",
+      "section": "Sekcja",
+      "other": "Część, której już nie ma"
+    },
+    "newComment": "Nowy komentarz",
+    "badge": "Komentarze do: {part}, otwartych {count}",
+    "show": "Pokaż tę część na stronie"
   }
 }
