@@ -42,7 +42,7 @@ it('G6: an approval on the latest version moves the script to Approved; changes 
         ->assertJsonPath('meta.script.review.approved_version', 1);
     dcDecide($w, $id, 1, ['status' => 'changes_requested', 'client_name' => 'Jana', 'comment' => 'Shorter', 'note' => 'ignored', 'expected_latest_number' => 1], 'manager')->assertCreated();
     expect(dcStatus($id))->toBe('changes_requested')->and(WaveClientAnswer::query()->count())->toBe(2)
-        ->and(ClientAnswers::scriptDecisionsOfScript(WaveScript::query()->firstOrFail()->id)->last()->note)->toBeNull();
+        ->and(ClientAnswers::scriptDecisionsOfScript(WaveScript::query()->firstOrFail()->id)->last()?->note)->toBeNull();
     $decisions = S::call($w['staff'], 'GET', SF::url($w, "{$id}/versions/1"))->json('data.decisions');
     // P1: the approval's typed note is still served in the old field (it is the first comment of the thread now).
     expect($decisions)->toHaveCount(2)->and(array_column($decisions, 'note'))->toContain('Great')

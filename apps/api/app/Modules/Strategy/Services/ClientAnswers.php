@@ -12,6 +12,7 @@ use App\Modules\Strategy\Models\WaveConceptDecision;
 use App\Modules\Strategy\Models\WaveCreatorDecision;
 use App\Modules\Strategy\Models\WaveScriptDecision;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Support\Collection as SupportCollection;
 use Illuminate\Support\Facades\DB;
 
 /**
@@ -109,9 +110,9 @@ final class ClientAnswers
     public static function conceptHistory(int $conceptId): Collection
     {
         $rows = WaveClientAnswer::query()->where('subject_kind', 'concept')->where('concept_id', $conceptId)->orderBy('id')->get();
-        $mapped = self::mapConcepts($rows->all());
-        $all = WaveConceptDecision::query()->where('concept_id', $conceptId)->with('recordedBy:id,ulid,name')->orderBy('id')->get()
-            ->map(static fn (WaveConceptDecision $d): WaveConceptDecision => self::legacyConcept($d))->all();
+        $mapped = self::mapConcepts(array_values($rows->all()));
+        $all = array_values(WaveConceptDecision::query()->where('concept_id', $conceptId)->with('recordedBy:id,ulid,name')->orderBy('id')->get()
+            ->map(static fn (WaveConceptDecision $d): WaveConceptDecision => self::legacyConcept($d))->all());
         foreach ($rows as $r) {
             $all[] = $mapped[$r->id];
         }
@@ -142,17 +143,17 @@ final class ClientAnswers
     public static function creatorHistory(int $slotId): Collection
     {
         return self::mergeCreators(
-            WaveCreatorDecision::query()->where('wave_creator_id', $slotId)->with('recordedBy:id,name')->get()->all(),
-            WaveClientAnswer::query()->where('subject_kind', 'creator')->where('wave_creator_id', $slotId)->orderBy('id')->get()->all(),
+            array_values(WaveCreatorDecision::query()->where('wave_creator_id', $slotId)->with('recordedBy:id,name')->get()->all()),
+            array_values(WaveClientAnswer::query()->where('subject_kind', 'creator')->where('wave_creator_id', $slotId)->orderBy('id')->get()->all()),
         );
     }
 
     /**
      * Every decision of the wave, newest first, grouped by slot id.
      *
-     * @return Collection<int, Collection<int, WaveCreatorDecision>>
+     * @return SupportCollection<int, Collection<int, WaveCreatorDecision>>
      */
-    public static function creatorHistoryByWave(int $waveId): Collection
+    public static function creatorHistoryByWave(int $waveId): SupportCollection
     {
         $legacy = WaveCreatorDecision::query()->where('wave_id', $waveId)->with('recordedBy:id,name')->get();
         $new = WaveClientAnswer::query()->where('subject_kind', 'creator')->where('wave_id', $waveId)->orderBy('id')->get();
@@ -163,7 +164,7 @@ final class ClientAnswers
         foreach ($new as $a) {
             $bySlot[(int) $a->wave_creator_id]['new'][] = $a;
         }
-        $out = new Collection;
+        $out = new SupportCollection;
         foreach ($bySlot as $slotId => $parts) {
             $out->put($slotId, self::mergeCreators($parts['legacy'] ?? [], $parts['new'] ?? []));
         }
@@ -212,8 +213,8 @@ final class ClientAnswers
     public static function scriptDecisionsOfVersion(int $versionId): Collection
     {
         return self::mergeScripts(
-            WaveScriptDecision::query()->where('version_id', $versionId)->orderBy('id')->get()->all(),
-            WaveClientAnswer::query()->where('subject_kind', 'script')->where('script_version_id', $versionId)->orderBy('id')->get()->all(),
+            array_values(WaveScriptDecision::query()->where('version_id', $versionId)->orderBy('id')->get()->all()),
+            array_values(WaveClientAnswer::query()->where('subject_kind', 'script')->where('script_version_id', $versionId)->orderBy('id')->get()->all()),
         );
     }
 
@@ -221,8 +222,8 @@ final class ClientAnswers
     public static function scriptDecisionsOfScript(int $scriptId): Collection
     {
         return self::mergeScripts(
-            WaveScriptDecision::query()->where('script_id', $scriptId)->orderBy('id')->get()->all(),
-            WaveClientAnswer::query()->where('subject_kind', 'script')->where('script_id', $scriptId)->orderBy('id')->get()->all(),
+            array_values(WaveScriptDecision::query()->where('script_id', $scriptId)->orderBy('id')->get()->all()),
+            array_values(WaveClientAnswer::query()->where('subject_kind', 'script')->where('script_id', $scriptId)->orderBy('id')->get()->all()),
         );
     }
 
@@ -258,7 +259,21 @@ final class ClientAnswers
 
     /**
      * @param  list<WaveClientAnswer>  $rows
-     * @return array{names: array<int, string>, users: array<int, User>, reasons: array<int, string|null>, numbers: array<int, array<int, int>>}
+     * @return array<int, WaveClientAnswer>
+     */
+    private static function byId(array $rows): array
+    {
+        $out = [];
+        foreach ($rows as $r) {
+            $out[(int) $r->id] = $r;
+        }
+
+        return $out;
+    }
+
+    /**
+     * @param  list<WaveClientAnswer>  $rows
+     * @return array{names: array<int, string>, users: array<int, User>, reasons: array<int, string|null>, numbers: array{concept: array<int, int>, script: array<int, int>}}
      */
     private static function lookups(array $rows): array
     {
@@ -317,8 +332,9 @@ final class ClientAnswers
     private static function mapConcepts(array $rows): array
     {
         $out = [];
+        $byId = self::byId($rows);
         foreach (self::shape($rows) as $id => $s) {
-            $row = collect($rows)->firstWhere('id', $id);
+            $row = $byId[$id];
             $d = new WaveConceptDecision;
             $d->forceFill($s['attrs'] + [
                 'concept_id' => $row->concept_id, 'status' => $row->status === 'withdrawn' ? ConceptStatus::Awaiting : ConceptStatus::from($row->status),
@@ -341,8 +357,9 @@ final class ClientAnswers
     private static function mapCreators(array $rows): array
     {
         $out = [];
+        $byId = self::byId($rows);
         foreach (self::shape($rows) as $id => $s) {
-            $row = collect($rows)->firstWhere('id', $id);
+            $row = $byId[$id];
             $d = new WaveCreatorDecision;
             $d->forceFill($s['attrs'] + ['wave_creator_id' => $row->wave_creator_id, 'status' => CreatorDecisionStatus::from($row->status)]);
             foreach ($s['extra'] as $k => $v) {
@@ -362,8 +379,9 @@ final class ClientAnswers
     private static function mapScripts(array $rows): array
     {
         $out = [];
+        $byId = self::byId($rows);
         foreach (self::shape($rows) as $id => $s) {
-            $row = collect($rows)->firstWhere('id', $id);
+            $row = $byId[$id];
             $d = new WaveScriptDecision;
             $d->forceFill($s['attrs'] + [
                 'script_id' => $row->script_id, 'version_id' => $row->script_version_id, 'status' => $row->status,
@@ -426,7 +444,7 @@ final class ClientAnswers
     /**
      * A STABLE sort by time (the input is already in write order, so rows of the same second keep it).
      *
-     * @template T of \Illuminate\Database\Eloquent\Model
+     * @template T of WaveConceptDecision|WaveCreatorDecision|WaveScriptDecision
      *
      * @param  list<T>  $rows
      * @return list<T>
@@ -443,7 +461,7 @@ final class ClientAnswers
     }
 
     /**
-     * @template T of \Illuminate\Database\Eloquent\Model
+     * @template T of WaveConceptDecision|WaveCreatorDecision|WaveScriptDecision
      *
      * @param  list<T>  $rows
      * @return list<T>

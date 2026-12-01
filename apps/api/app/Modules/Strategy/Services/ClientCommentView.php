@@ -47,15 +47,21 @@ final class ClientCommentView
                 $versionCol = 'script_version_id';
                 break;
             default: // section
-                $q->where('anchor_kind', 'section')->where('section_key', (string) $item['section']);
-                $item['market_id'] === null ? $q->whereNull('market_id') : $q->where('market_id', $item['market_id']);
+                $q->where('anchor_kind', 'section')->where('section_key', (string) ($item['section'] ?? ''));
+                ($item['market_id'] ?? null) === null ? $q->whereNull('market_id') : $q->where('market_id', $item['market_id']);
                 $current = 0;
                 $versionCol = null;
         }
 
         $roots = $q->get();
         $replies = $roots->isEmpty() ? collect() : WaveClientComment::query()->whereIn('parent_id', $roots->pluck('id'))->orderBy('id')->get()->groupBy('parent_id');
-        $lookups = self::lookups($roots->concat($replies->flatten(1)), $wave);
+        $every = new Collection($roots->all());
+        foreach ($replies as $group) {
+            foreach ($group as $reply) {
+                $every->push($reply);
+            }
+        }
+        $lookups = self::lookups($every, $wave);
 
         $threads = [];
         $open = 0;

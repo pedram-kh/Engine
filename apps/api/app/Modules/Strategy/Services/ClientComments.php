@@ -269,7 +269,7 @@ final class ClientComments
         if ($anchorKind !== null) {
             $q->where('anchor_kind', $anchorKind);
         }
-        $rows = $q->selectRaw('(resolved_at is not null) as r, count(*) as n')->groupBy(DB::raw('(resolved_at is not null)'))->get();
+        $rows = $q->toBase()->selectRaw('(resolved_at is not null) as r, count(*) as n')->groupBy(DB::raw('(resolved_at is not null)'))->get();
         $open = 0;
         $resolved = 0;
         foreach ($rows as $row) {

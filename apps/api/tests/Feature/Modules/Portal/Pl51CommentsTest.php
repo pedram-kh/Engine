@@ -11,8 +11,10 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Str;
 use Illuminate\Testing\TestResponse;
+use Symfony\Component\HttpFoundation\Response;
 use Tests\Support\PortalClient;
 use Tests\Support\PortalFixtures;
+use Tests\Support\PortalJson;
 use Tests\Support\PortalWorld;
 use Tests\Support\StrategyFixtures as S;
 use Tests\TestCase;
@@ -40,6 +42,7 @@ function pl51cConcept(array $w): array
     return $w['anna']->get("waves/{$w['wave']->ulid}/markets/{$w['sk']}/concepts")->assertOk()->json('data.0');
 }
 
+/** @return TestResponse<Response> */
 function pl51cPost(array $w, string $body = 'Can the hook be shorter?', ?array $extra = null, $as = null): TestResponse
 {
     $c = pl51cConcept($w);
@@ -57,12 +60,17 @@ final class Pl51cWho
 
     public function __construct(private readonly string $key, private readonly string $email, private readonly PortalClient $client) {}
 
+    /** @return TestResponse<Response> */
     public function get(string $path): TestResponse
     {
         return $this->ready()->get($path);
     }
 
     /** @param  array<string, mixed>  $data */
+    /**
+     * @param  array<string, mixed>  $data
+     * @return TestResponse<Response>
+     */
     public function post(string $path, array $data = []): TestResponse
     {
         return $this->ready()->post($path, $data);
@@ -86,6 +94,7 @@ function pl51cBoris(array $w): Pl51cWho
     return new Pl51cWho($w['key'], Pl42WalkSeeder::BEN, new PortalClient(PortalFixtures::current()));
 }
 
+/** @return TestResponse<Response> */
 function pl51cAgency(array $w, string $method, string $suffix, array $body = [], string $as = 'manager'): TestResponse
 {
     return S::call($w[$as], $method, S::u($w, 'client-comments'.$suffix), $body);
@@ -170,8 +179,10 @@ it('replies, and the thread shows both people: a colleague by name, the agency b
     $author = $w['anna']->get("waves/{$w['wave']->ulid}/comments?kind=concept&market={$w['sk']}&concept=".pl51cConcept($w)['id'])->assertOk()->json('data.threads.0.comments.2.author');
     expect($agency->json('data.thread.comments.2.author.name'))->toBe($w['manager']->name)
         ->and(array_keys($author))->toBe(['kind', 'name', 'agency'])->and($author['name'])->toBe(explode(' ', $w['manager']->name)[0])->and($author['agency'])->toBe($w['agency']->name);
-    $blob = $w['anna']->get("waves/{$w['wave']->ulid}/comments?kind=concept&market={$w['sk']}&concept=".pl51cConcept($w)['id'])->getContent();
-    expect($blob)->not->toContain($w['manager']->email)->not->toContain('role')->not->toContain($w['manager']->ulid);
+    $blob = PortalJson::body($w['anna']->get("waves/{$w['wave']->ulid}/comments?kind=concept&market={$w['sk']}&concept=".pl51cConcept($w)['id']));
+    foreach ([$w['manager']->email, 'role', $w['manager']->ulid] as $secret) {
+        expect($blob)->not->toContain($secret);
+    }
 });
 
 it('a reply is one level deep: a reply to a reply is refused', function (): void {
@@ -241,8 +252,8 @@ it('open comments of an older copy stay visible from the newer one; resolved one
 it('comments on a creator, a section and a script line carry their anchors', function (): void {
     $w = pl51cWorld();
     $wv = $w['wave']->ulid;
-    $creators = $w['anna']->get("waves/{$wv}/markets/{$w['sk']}/creators")->json('data');
-    $withScript = collect($creators)->first(fn (array $c): bool => ($c['scripts'] ?? []) !== []);
+    $creators = PortalJson::rows($w['anna']->get("waves/{$wv}/markets/{$w['sk']}/creators"));
+    $withScript = collect($creators)->first(fn (array $c): bool => ($c['scripts'] ?? []) !== []) ?? throw new RuntimeException('No creator has a script.');
     $script = $w['anna']->get("waves/{$wv}/markets/{$w['sk']}/creators/{$withScript['id']}/scripts/{$withScript['scripts'][0]['id']}")->assertOk()->json('data');
 
     $c = $w['anna']->post("waves/{$wv}/comments", ['kind' => 'creator', 'market' => $w['sk'], 'creator' => $creators[0]['id'], 'body' => 'Nice', 'request_id' => (string) Str::uuid()])->assertCreated();

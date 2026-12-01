@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Modules\Strategy\Mail\ClientActivityMail;
+use App\Modules\Strategy\Models\WaveClientAnswer;
 use App\Modules\Strategy\Models\WaveConcept;
 use App\Modules\Strategy\Models\WaveConceptVersionImage;
 use App\Modules\Strategy\Services\ClientActor;
@@ -17,6 +18,8 @@ use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
 use Illuminate\Testing\TestResponse;
 use Laravel\Pennant\Feature;
+use Symfony\Component\HttpFoundation\Response;
+use Tests\Support\PortalJson;
 use Tests\Support\PortalWorld;
 use Tests\Support\StrategyFixtures as S;
 use Tests\TestCase;
@@ -37,6 +40,7 @@ function pl51gConcept(array $w): array
     return $w['anna']->get("waves/{$w['wave']->ulid}/markets/{$w['sk']}/concepts")->assertOk()->json('data.0');
 }
 
+/** @return TestResponse<Response> */
 function pl51gComment(array $w, string $body = 'A comment'): TestResponse
 {
     $c = pl51gConcept($w);
@@ -44,6 +48,7 @@ function pl51gComment(array $w, string $body = 'A comment'): TestResponse
     return $w['anna']->post("waves/{$w['wave']->ulid}/comments", ['kind' => 'concept', 'market' => $w['sk'], 'concept' => $c['id'], 'body' => $body, 'request_id' => (string) Str::uuid()]);
 }
 
+/** @return TestResponse<Response> */
 function pl51gAnswer(array $w, string $status = 'changes_requested', string $reason = 'Please shorten it'): TestResponse
 {
     $c = pl51gConcept($w);
@@ -83,8 +88,8 @@ it('T13 every portal write is refused, and writes nothing, when the person is re
 it('T10 and T11: no marker, no e-mail address and no internal key in any write response or any comment read', function (): void {
     Mail::fake();
     $w = PortalWorld::build();
-    $body = pl51gComment($w, 'Thread opener')->assertCreated()->getContent();
-    $body .= pl51gAnswer($w)->assertOk()->getContent();
+    $body = PortalJson::body(pl51gComment($w, 'Thread opener')->assertCreated());
+    $body .= PortalJson::body(pl51gAnswer($w)->assertOk());
     $thread = $w['anna']->get("waves/{$w['wave']->ulid}/comments?kind=concept&market={$w['sk']}&concept=".pl51gConcept($w)['id']);
     $body .= $thread->getContent();
     $body .= json_encode($w['anna']->get("waves/{$w['wave']->ulid}/markets/{$w['sk']}/concepts")->json());
@@ -145,13 +150,13 @@ it('T19 an answer an agency user records for the client is its own kind, with a 
 
     expect(fn () => $svc->concept($w['brand'], $w['wave'], $c['id'], null, 'approved', ClientActor::agency($w['manager'], '   ')))->toThrow(StrategyRuleViolation::class);
     $svc->concept($w['brand'], $w['wave'], $c['id'], null, 'approved', ClientActor::agency($w['manager'], 'Agreed by phone', 'A. Typed'));
-    $row = DB::table('wave_client_answers')->latest('id')->first();
+    $row = WaveClientAnswer::query()->latest('id')->firstOrFail();
     expect($row->by_kind)->toBe('agency_on_behalf')->and($row->client_person_id)->toBeNull()->and($row->recorded_by_user_id)->toBe($w['manager']->id)
         ->and($row->behalf_reason)->toBe('Agreed by phone');
 
-    $item = collect($w['anna']->get("waves/{$w['wave']->ulid}/markets/{$w['sk']}/concepts")->json('data'))->firstWhere('id', $c['id']);
+    $item = PortalJson::find($w['anna']->get("waves/{$w['wave']->ulid}/markets/{$w['sk']}/concepts"), 'id', $c['id']);
     expect($item['answer'])->toBeNull() // not Anna's own
-        ->and(collect($item['history'])->first()['by']['kind'])->toBe('agency');
+        ->and($item['history'][0]['by']['kind'])->toBe('agency');
     expect(DB::table('audit_logs')->where('action', 'wave_client_answer.recorded_on_behalf')->count())->toBeGreaterThanOrEqual(1)
         ->and(DB::table('audit_logs')->where('action', 'wave_client_answer.recorded')->where('metadata', 'like', '%on_behalf%')->count())->toBe(0);
 });
@@ -177,7 +182,7 @@ it('T21 editing an approved concept leaves it approved and says "changed since a
     $id = $c['id'];
     S::call($w['admin'], 'PATCH', S::u($w, "concepts/{$id}"), ['title' => 'A changed title'])->assertOk();
 
-    $after = collect($w['anna']->get("waves/{$w['wave']->ulid}/markets/{$w['sk']}/concepts")->json('data'))->firstWhere('id', $id);
+    $after = PortalJson::find($w['anna']->get("waves/{$w['wave']->ulid}/markets/{$w['sk']}/concepts"), 'id', $id);
     expect(DB::table('wave_concepts')->where('ulid', $id)->value('status'))->toBe('approved')->and($after['status'])->toBe('approved')
         ->and($after['changed_since_approval'])->toBeTrue()->and($after['title'])->toBe($c['title']);
 });

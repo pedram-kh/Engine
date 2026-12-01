@@ -9,9 +9,26 @@ use App\Core\Tenancy\BelongsToAgency;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Carbon;
 use LogicException;
 
-/** PL-5.1: the frozen copy of a concept as it was sent (see `ConceptVersions`). Never edited. */
+/**
+ * PL-5.1: the frozen copy of a concept as it was sent (see `ConceptVersions`). Never edited.
+ *
+ * @property int $id
+ * @property string $ulid
+ * @property int $agency_id
+ * @property int $brand_id
+ * @property int $wave_id
+ * @property int $market_id
+ * @property int $concept_id
+ * @property int $number
+ * @property array<string, mixed> $content
+ * @property string $content_hash
+ * @property string $made_reason
+ * @property int|null $made_by_user_id
+ * @property Carbon $made_at
+ */
 final class WaveConceptVersion extends Model
 {
     use BelongsToAgency;
@@ -19,6 +36,7 @@ final class WaveConceptVersion extends Model
 
     protected $guarded = [];
 
+    /** @return BelongsTo<WaveConcept, $this> */
     public function concept(): BelongsTo
     {
         return $this->belongsTo(WaveConcept::class, 'concept_id');

@@ -50,7 +50,7 @@ final class ConceptVersions
             'images' => $ready->map(static fn (WaveConceptImage $i): array => ['ref' => $i->ulid, 'has_thumbnail' => $i->thumb_key !== null])->values()->all(),
         ];
 
-        return ['content' => $content, 'images' => $ready->all()];
+        return ['content' => $content, 'images' => array_values($ready->all())];
     }
 
     /** @param array<string, mixed> $content */

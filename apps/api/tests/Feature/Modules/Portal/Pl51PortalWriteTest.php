@@ -12,6 +12,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Tests\Support\PortalClient;
 use Tests\Support\PortalFixtures;
+use Tests\Support\PortalJson;
 use Tests\Support\PortalWorld;
 use Tests\Support\SharingFixtures as Sh;
 use Tests\TestCase;
@@ -28,7 +29,7 @@ function pl51Ids(array $w): array
     $wv = $w['wave']->ulid;
     $sk = $w['sk'];
     $concept = $w['anna']->get("waves/{$wv}/markets/{$sk}/concepts")->json('data.0');
-    $creators = $w['anna']->get("waves/{$wv}/markets/{$sk}/creators")->json('data');
+    $creators = PortalJson::rows($w['anna']->get("waves/{$wv}/markets/{$sk}/creators"));
     $withScript = collect($creators)->first(fn (array $c): bool => ($c['scripts'] ?? []) !== []);
 
     return [$wv, $sk, $concept, $creators[0], $withScript];
@@ -50,7 +51,9 @@ it('answers a concept copy: the exact fields back, the person\'s own id on the r
         ->and($r->headers->get('Cache-Control'))->toContain('no-store');
     $row = WaveClientAnswer::query()->latest('id')->firstOrFail();
     expect($row->by_kind)->toBe('client')->and($row->client_person_id)->not->toBeNull()->and($row->recorded_by_user_id)->toBeNull();
-    expect(strtolower($r->getContent()))->not->toContain('agency')->not->toContain('board')->not->toContain('note');
+    foreach (['agency', 'board', 'note'] as $word) {
+        expect(strtolower(PortalJson::body($r)))->not->toContain($word);
+    }
 });
 
 it('refuses an answer on a copy that is not the newest sent one, with a code the web can explain; "Send new version" is what moves it', function (): void {
@@ -99,9 +102,9 @@ it('the same 404, byte for byte, for a missing, unticked, foreign, other-market 
     $before = WaveClientAnswer::query()->count();
     foreach ($cases as $label => [$path, $payload]) {
         $r = $w['anna']->post($path, $payload);
-        $bodies[$label] = $r->status().$r->getContent();
+        $bodies[$label] = $r->status().PortalJson::body($r);
     }
-    expect(array_unique(array_values($bodies)))->toHaveCount(1, json_encode(array_map(fn ($b) => substr($b, 0, 60), $bodies)))
+    expect(array_unique(array_values($bodies)))->toHaveCount(1, (string) json_encode(array_map(fn ($b) => substr($b, 0, 60), $bodies)))
         ->and(array_values($bodies)[0])->toStartWith('404');
 
     // Unticked and no-longer-shared: switch the item off, and the very same call becomes that 404.
@@ -154,7 +157,10 @@ it('creators: approve, suggest another needs a reason, undo reads as awaiting; t
     $w['anna']->post($url, ['status' => 'suggest_another', 'request_id' => pl51Rid()])->assertStatus(422);
     $w['anna']->post($url, ['status' => 'suggest_another', 'reason' => 'Wrong audience', 'request_id' => pl51Rid()])->assertOk()->assertJsonPath('data.status', 'suggest_another');
     $w['anna']->post($url, ['status' => 'withdrawn', 'request_id' => pl51Rid()])->assertOk()->assertJsonPath('data.status', 'awaiting')->assertJsonPath('data.answered_at', null);
-    expect(strtolower($w['anna']->post($url, ['status' => 'approved', 'request_id' => pl51Rid()])->getContent()))->not->toContain('card')->not->toContain('moved');
+    $text = strtolower(PortalJson::body($w['anna']->post($url, ['status' => 'approved', 'request_id' => pl51Rid()])));
+    foreach (['card', 'moved'] as $word) {
+        expect($text)->not->toContain($word);
+    }
 });
 
 it('scripts: an answer is on a version, the newest one only; a stale version is refused with its code', function (): void {

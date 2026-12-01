@@ -81,7 +81,7 @@ final class WaveScriptStepState
         $approvedIds = $scripts->filter(static fn (WaveScript $s): bool => $s->status === ScriptStatus::Approved)->pluck('id')->all();
         $revisionAtApproval = [];
         if ($approvedIds !== []) {
-            $versionOf = ClientAnswers::scriptApprovedVersionIds(array_map('intval', $approvedIds));
+            $versionOf = ClientAnswers::scriptApprovedVersionIds(array_values(array_map('intval', $approvedIds)));
             $revisions = WaveScriptVersion::query()->whereIn('id', array_values($versionOf))->pluck('script_revision', 'id');
             foreach ($versionOf as $scriptId => $versionId) {
                 $revisionAtApproval[$scriptId] = $revisions[$versionId] ?? null;

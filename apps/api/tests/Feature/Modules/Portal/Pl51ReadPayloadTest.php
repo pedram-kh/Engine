@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
 use Tests\Support\PortalClient;
 use Tests\Support\PortalFixtures;
+use Tests\Support\PortalJson;
 use Tests\Support\PortalWorld;
 use Tests\TestCase;
 
@@ -56,7 +57,7 @@ it('gives each person their own answer; a colleague sees it in the history by na
     $boris = new PortalClient(PortalFixtures::current());
     $boris->signIn($w['key'], Pl42WalkSeeder::BEN)->assertOk();
     app('auth')->forgetGuards();
-    $seen = collect($boris->get("waves/{$wv}/markets/{$w['sk']}/concepts")->assertOk()->json('data'))->firstWhere('id', $c['id']);
+    $seen = PortalJson::find($boris->get("waves/{$wv}/markets/{$w['sk']}/concepts")->assertOk(), 'id', $c['id']);
     expect($seen['answer'])->toBeNull()->and($seen['status'])->toBe('changes_requested')
         ->and($seen['history'][0]['by']['mine'])->toBeFalse()->and($seen['history'][0]['by']['name'])->toBe('Anna Client');
 });

@@ -223,8 +223,8 @@ final class SharedWaveView
         $ticked = WaveClientConcept::query()->where('wave_id', $wave->id)->where('market_id', $market->id)->pluck('concept_id');
         $concepts = WaveConcept::query()->where('wave_id', $wave->id)->where('market_id', $market->id)->whereIn('id', $ticked)
             ->orderBy('position')->orderBy('id')->with(['persona', 'chips.usp', 'images', 'links'])->get();
-        $newest = ClientAnswers::conceptLatest(array_map('intval', $concepts->modelKeys()));
-        $copies = ConceptVersions::latestOf(array_map('intval', $concepts->modelKeys()));
+        $newest = ClientAnswers::conceptLatest(array_values(array_map('intval', $concepts->modelKeys())));
+        $copies = ConceptVersions::latestOf(array_values(array_map('intval', $concepts->modelKeys())));
 
         $rows = $concepts->map(function (WaveConcept $c) use ($newest, $copies, $wave): array {
             $latest = $newest[$c->id] ?? null;
@@ -233,7 +233,7 @@ final class SharedWaveView
             // no copy yet (rows from before copies) reads live.
             $f = $copy === null ? null : (array) $copy->content;
 
-            return [
+            return array_merge([
                 'id' => $c->ulid,
                 'number' => $c->position,
                 'title' => $f === null ? $c->title : (string) $f['title'],
@@ -257,7 +257,7 @@ final class SharedWaveView
                 'links' => $f === null
                     ? $c->links->filter(static fn ($l): bool => ConceptLinkRules::isSafeHref($l->url))->map(static fn ($l): array => ['url' => $l->url, 'title' => $l->title, 'domain' => ConceptLinkRules::domain($l->url)])->values()->all()
                     : array_values(array_map(static fn (array $l): array => ['url' => $l['url'], 'title' => $l['title'], 'domain' => ConceptLinkRules::domain($l['url'])], (array) $f['links'])),
-            ] + $this->facts($wave, ['kind' => 'concept', 'id' => $c->id]);
+            ], $this->facts($wave, ['kind' => 'concept', 'id' => $c->id]));
         });
 
         return [

@@ -171,7 +171,10 @@ final class ClientCommentController
         return response()->json(['data' => ['thread' => $thread, 'comment_id' => $row->ulid, 'counts' => $view['counts']]], $status);
     }
 
-    /** @param  array<string, mixed>  $anchor @return array{kind: string, id: int, market_id: int|null, section: string|null} */
+    /**
+     * @param  array<string, mixed>  $anchor
+     * @return array{kind: string, id: int, market_id: int|null, section: string|null}
+     */
     private function item(array $anchor): array
     {
         return match (true) {
@@ -222,7 +225,12 @@ final class ClientCommentController
         return ClientActor::agency($user);
     }
 
-    /** @param  callable(): (JsonResponse|Response)  $do */
+    /**
+     * @template T of JsonResponse|Response
+     *
+     * @param  callable(): T  $do
+     * @return T|JsonResponse
+     */
     private function guard(Request $request, callable $do): JsonResponse|Response
     {
         try {

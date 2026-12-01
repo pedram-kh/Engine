@@ -290,8 +290,8 @@ final class ClientAnswerService
     // ---- internals ----
 
     /**
-     * @param  Closure(Wave): array<string, mixed>  $change
-     * @return array<string, mixed>
+     * @param  Closure(Wave): array{answer: ?WaveClientAnswer, written: bool}  $change
+     * @return array{answer: ?WaveClientAnswer, written: bool}
      */
     private function run(Wave $wave, string $mode, ClientActor $actor, Closure $change): array
     {

@@ -62,7 +62,11 @@ final class ConceptImageStorage
         return $pos === false ? '' : substr($key, 0, $pos + 1);
     }
 
-    /** Every object an image owns (the original and, when there is one, the thumbnail). @return list<string> */
+    /**
+     * Every object an image owns (the original and, when there is one, the thumbnail).
+     *
+     * @return list<string>
+     */
     public static function keysOf(WaveConceptImage $image): array
     {
         return array_values(array_filter([$image->storage_key, $image->thumb_key], static fn (?string $k): bool => $k !== null && $k !== ''));

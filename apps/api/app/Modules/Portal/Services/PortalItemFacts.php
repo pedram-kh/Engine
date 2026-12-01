@@ -34,7 +34,7 @@ final class PortalItemFacts
             'concept' => $q->where('concept_id', $item['id']),
             'creator' => $q->where('wave_creator_id', $item['id']),
             'script' => $q->where('script_id', $item['id']),
-            default => $q->where('section_key', (string) $item['section'])->when(($item['market_id'] ?? null) === null, static fn ($w) => $w->whereNull('market_id'), static fn ($w) => $w->where('market_id', $item['market_id'])),
+            default => $q->where('section_key', (string) ($item['section'] ?? ''))->when(($item['market_id'] ?? null) === null, static fn ($w) => $w->whereNull('market_id'), static fn ($w) => $w->where('market_id', $item['market_id'])),
         };
         $rows = $q->orderByDesc('id')->limit(self::HISTORY)->get();
 
@@ -69,7 +69,10 @@ final class PortalItemFacts
         ];
     }
 
-    /** @param array{kind: string, id: int, market_id?: int|null, section?: string|null} $item @return array{open: int, resolved: int} */
+    /**
+     * @param  array{kind: string, id: int, market_id?: int|null, section?: string|null}  $item
+     * @return array{open: int, resolved: int}
+     */
     private static function commentCounts(Wave $wave, array $item): array
     {
         $q = DB::table('wave_client_comments')->where('wave_id', $wave->id)->whereNull('parent_id');
@@ -77,7 +80,7 @@ final class PortalItemFacts
             'concept' => $q->where('concept_id', $item['id']),
             'creator' => $q->where('anchor_kind', 'creator')->where('wave_creator_id', $item['id']),
             'script' => $q->where('script_id', $item['id']),
-            default => $q->where('anchor_kind', 'section')->where('section_key', (string) $item['section'])->when(($item['market_id'] ?? null) === null, static fn ($w) => $w->whereNull('market_id'), static fn ($w) => $w->where('market_id', $item['market_id'])),
+            default => $q->where('anchor_kind', 'section')->where('section_key', (string) ($item['section'] ?? ''))->when(($item['market_id'] ?? null) === null, static fn ($w) => $w->whereNull('market_id'), static fn ($w) => $w->where('market_id', $item['market_id'])),
         };
         $resolved = (clone $q)->whereNotNull('resolved_at')->count();
         $total = (clone $q)->count();

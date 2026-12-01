@@ -60,14 +60,15 @@ it('a client answer notifies the wave creator: ids and codes only, never the rea
     expect($rows)->not->toBeEmpty()
         ->and($rows->pluck('recipient_user_id')->map(fn ($i) => (int) $i)->all())->toContain((int) $w['wave']->created_by_user_id);
     foreach ($rows as $row) {
-        expect(array_keys($row->data))->toEqualCanonicalizing(['wave_ulid', 'brand_ulid', 'market', 'subject', 'item', 'status'])
-            ->and($row->data['wave_ulid'])->toBe($w['wave']->ulid)
-            ->and($row->data['brand_ulid'])->toBe($w['brand']->ulid)
-            ->and($row->data['status'])->toBe('changes_requested')
+        $data = $row->data ?? [];
+        expect(array_keys($data))->toEqualCanonicalizing(['wave_ulid', 'brand_ulid', 'market', 'subject', 'item', 'status'])
+            ->and($data['wave_ulid'] ?? null)->toBe($w['wave']->ulid)
+            ->and($data['brand_ulid'] ?? null)->toBe($w['brand']->ulid)
+            ->and($data['status'] ?? null)->toBe('changes_requested')
             ->and(json_encode($row->toArray()))->not->toContain(PL51N_REASON);
     }
     Mail::assertQueued(ClientActivityMail::class);
-    Mail::assertQueued(ClientActivityMail::class, fn (ClientActivityMail $m): bool => ! str_contains(json_encode([$m->recipientName, $m->brandName, $m->waveName, $m->actionUrl]), PL51N_REASON));
+    Mail::assertQueued(ClientActivityMail::class, fn (ClientActivityMail $m): bool => ! str_contains((string) json_encode([$m->recipientName, $m->brandName, $m->waveName, $m->actionUrl]), PL51N_REASON));
 });
 
 it('an answer an agency user records on the client\'s behalf tells the agency nothing', function (): void {
@@ -86,7 +87,7 @@ it('a client comment notifies; a reply joins the same thread; no comment text an
     $rows = Notification::query()->where('type', NotificationType::WaveClientCommentPosted->value)->get();
     expect($rows)->not->toBeEmpty();
     foreach ($rows as $row) {
-        expect(array_keys($row->data))->toEqualCanonicalizing(['wave_ulid', 'brand_ulid', 'market', 'anchor', 'comment_ulid', 'is_reply'])
+        expect(array_keys($row->data ?? []))->toEqualCanonicalizing(['wave_ulid', 'brand_ulid', 'market', 'anchor', 'comment_ulid', 'is_reply'])
             ->and(json_encode($row->toArray()))->not->toContain('ZZ-COMMENT-MARKER');
     }
     Mail::assertQueued(ClientActivityMail::class);
@@ -129,7 +130,12 @@ it('a recipient who switched e-mail off still gets the in-app row, and no mail',
     pl51nAnswer($w);
 
     expect(Notification::query()->where('recipient_user_id', $creator)->where('type', NotificationType::WaveClientAnswerRecorded->value)->count())->toBe(1);
-    $to = collect(Mail::queued(ClientActivityMail::class))->flatMap(fn ($m) => $m->to)->pluck('address')->all();
+    $to = [];
+    foreach (Mail::queued(ClientActivityMail::class) as $queued) {
+        foreach ($queued->to as $recipient) {
+            $to[] = $recipient['address'];
+        }
+    }
     expect($to)->not->toContain(DB::table('users')->where('id', $creator)->value('email'));
 });
 
@@ -141,8 +147,9 @@ it('the card-not-moved warning is in-app only, audited with literal ids, and the
     expect(Notification::query()->where('type', NotificationType::WaveClientCardNotMoved->value)->count())->toBeGreaterThan(0);
     Mail::assertNothingQueued();
     $audit = AuditLog::query()->where('action', 'wave_client_answer.card_not_moved')->firstOrFail();
-    expect(array_keys($audit->metadata))->toEqualCanonicalizing(['wave', 'market', 'subject', 'item', 'cause'])
-        ->and($audit->metadata['cause'])->toBe('beyond_selected');
+    $meta = $audit->metadata ?? [];
+    expect(array_keys($meta))->toEqualCanonicalizing(['wave', 'market', 'subject', 'item', 'cause'])
+        ->and($meta['cause'] ?? null)->toBe('beyond_selected');
     $clientEmails = DB::table('client_people')->pluck('email')->all();
     Mail::assertNotQueued(ClientActivityMail::class, fn ($m): bool => $m->hasTo($clientEmails[0] ?? 'none@none.invalid'));
 });

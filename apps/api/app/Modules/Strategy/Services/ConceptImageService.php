@@ -176,7 +176,7 @@ final class ConceptImageService
             $wasReady = $image->status === WaveConceptImage::READY;
             $image->delete();
 
-            $reset = $wasReady && false;
+            $reset = false;
             if ($wasReady) {
                 Audit::log(
                     action: AuditAction::WaveConceptImageRemoved,

@@ -164,11 +164,11 @@ final class ClientActivityNotifier
         $active = $ids === [] ? [] : AgencyMembership::query()->where('agency_id', $wave->agency_id)->whereIn('user_id', $ids)
             ->whereNotNull('accepted_at')->whereNull('deleted_at')->pluck('user_id')->map(static fn ($i): int => (int) $i)->all();
         if ($active !== []) {
-            return User::query()->whereIn('id', $active)->orderBy('id')->get()->all();
+            return array_values(User::query()->whereIn('id', $active)->orderBy('id')->get()->all());
         }
         $agency = Agency::query()->whereKey($wave->agency_id)->first();
 
-        return $agency === null ? [] : $agency->notifiableMembers()->all();
+        return $agency === null ? [] : array_values($agency->notifiableMembers()->all());
     }
 
     /** @return list<int> */
@@ -241,7 +241,7 @@ final class ClientActivityNotifier
             $q->where($filter['col'], $filter['value']);
         }
 
-        return $q->pluck('author_user_id')->map(static fn ($i): int => (int) $i)->unique()->values()->all();
+        return array_values($q->pluck('author_user_id')->map(static fn ($i): int => (int) $i)->unique()->all());
     }
 
     private function itemUlid(WaveClientAnswer $a): ?string

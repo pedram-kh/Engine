@@ -13,6 +13,7 @@ use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
 use Tests\Support\PortalClient;
 use Tests\Support\PortalFixtures;
+use Tests\Support\PortalJson;
 use Tests\Support\PortalWorld;
 use Tests\TestCase;
 
@@ -29,8 +30,7 @@ function pl51eWorld(): array
     $w = PortalWorld::build();
     $wv = $w['wave']->ulid;
     DB::table('wave_client_comments')->delete();
-    $c = $w['anna']->get("waves/{$wv}/markets/{$w['sk']}/concepts")->assertOk()->json('data');
-    $c = collect($c)->firstWhere('status', 'awaiting');
+    $c = PortalJson::find($w['anna']->get("waves/{$wv}/markets/{$w['sk']}/concepts")->assertOk(), 'status', 'awaiting');
     $w['anna']->post("waves/{$wv}/markets/{$w['sk']}/concepts/{$c['id']}/answer", ['status' => 'changes_requested', 'copy' => $c['copy'], 'reason' => 'ZZ-KEEP-THIS-TEXT', 'request_id' => (string) Str::uuid()])->assertOk();
     $w['anna']->post("waves/{$wv}/comments", ['kind' => 'concept', 'market' => $w['sk'], 'concept' => $c['id'], 'body' => 'ZZ-KEEP-THIS-COMMENT', 'request_id' => (string) Str::uuid()])->assertCreated();
     $w['concept_id'] = $c['id'];
@@ -73,7 +73,7 @@ it('shows the kept words and decisions to a colleague as "a former client contac
     $boris->signIn($w['key'], Pl42WalkSeeder::BEN)->assertOk();
     app('auth')->forgetGuards();
 
-    $item = collect($boris->get("waves/{$wv}/markets/{$w['sk']}/concepts")->assertOk()->json('data'))->firstWhere('id', $w['concept_id']);
+    $item = PortalJson::find($boris->get("waves/{$wv}/markets/{$w['sk']}/concepts")->assertOk(), 'id', $w['concept_id']);
     expect($item['status'])->toBe('changes_requested')->and($item['history'][0]['by'])->toBe(['kind' => 'client', 'name' => ClientCommentView::FORMER_CONTACT, 'mine' => false, 'agency' => null]);
 
     $threads = $boris->get("waves/{$wv}/comments?kind=concept&market={$w['sk']}&concept={$w['concept_id']}")->assertOk()->json('data.threads');

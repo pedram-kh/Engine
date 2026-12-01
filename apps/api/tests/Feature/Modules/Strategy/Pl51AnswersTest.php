@@ -41,8 +41,8 @@ function pl51Concept(): array
 it('makes a frozen copy when a concept is put forward, and the copy never changes with later edits (D5)', function (): void {
     [$w, $id] = pl51Concept();
     $concept = WaveConcept::query()->where('ulid', $id)->firstOrFail();
-    $copy = ConceptVersions::latest($concept);
-    expect($copy)->not->toBeNull()->and((int) $copy->number)->toBe(1)->and($copy->made_reason)->toBe('tick')
+    $copy = ConceptVersions::latest($concept) ?? throw new RuntimeException('The concept has no frozen copy.');
+    expect((int) $copy->number)->toBe(1)->and($copy->made_reason)->toBe('tick')
         ->and(ConceptVersions::changedSince($concept, $copy))->toBeFalse();
 
     S::call($w['staff'], 'PATCH', S::u($w, "concepts/{$id}"), ['hook' => 'New hook'])->assertOk();
@@ -69,7 +69,7 @@ it('stores who answered, takes the latest answer of any client person, and keeps
     $svc->concept($w['brand'], $w['wave'], $id, 1, 'changes_requested', $boris, 'Shorter hook please');
 
     $concept = WaveConcept::query()->where('ulid', $id)->firstOrFail();
-    $newest = ClientAnswers::conceptNewest($concept->id);
+    $newest = ClientAnswers::conceptNewest($concept->id) ?? throw new RuntimeException('The concept has no answer.');
     expect($concept->status->value)->toBe('changes_requested')
         ->and($newest->client_name)->toBe('Boris')->and($newest->source)->toBe('client')->and($newest->comment)->toBe('Shorter hook please');
     $history = ClientAnswers::conceptHistory($concept->id);
@@ -100,7 +100,7 @@ it('only an answer on the newest copy counts: "Send new version" makes copy 2 an
     $svc->sendNewConceptVersion($w['brand'], $w['wave'], $id, $w['manager']);
 
     $concept = WaveConcept::query()->where('ulid', $id)->firstOrFail();
-    expect((int) ConceptVersions::latest($concept)->number)->toBe(2)->and($concept->status->value)->toBe('awaiting')
+    expect((int) ConceptVersions::latest($concept)?->number)->toBe(2)->and($concept->status->value)->toBe('awaiting')
         ->and(ClientAnswers::conceptNewest($concept->id))->toBeNull();
 
     try {
@@ -153,9 +153,12 @@ it('audit rows of an answer carry literal keys: ids, words and numbers, never a 
     [$w, $id, $svc, $anna] = pl51Concept();
     $svc->concept($w['brand'], $w['wave'], $id, 1, 'changes_requested', $anna, 'SECRET-REASON-TEXT');
     $row = AuditLog::query()->where('action', 'wave_client_answer.recorded')->firstOrFail();
-    $meta = $row->after ?? $row->metadata ?? [];
-    expect(array_keys($meta))->toBe(['wave', 'market', 'subject', 'item', 'ref', 'by', 'status', 'previous_status', 'copy', 'has_comment'])
-        ->and(json_encode($row->toArray()))->not->toContain('SECRET-REASON-TEXT')->not->toContain('Anna');
+    $meta = $row->metadata ?? [];
+    expect(array_keys($meta))->toBe(['wave', 'market', 'subject', 'item', 'ref', 'by', 'status', 'previous_status', 'copy', 'has_comment']);
+    $whole = (string) json_encode($row->toArray());
+    foreach (['SECRET-REASON-TEXT', 'Anna'] as $secret) {
+        expect($whole)->not->toContain($secret);
+    }
 });
 
 it('creator answers: approve, suggest another needs a reason, the newest answer decides, undo reads as no answer', function (): void {

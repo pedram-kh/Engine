@@ -76,7 +76,7 @@ final class ConceptService
         ]);
 
         $ids = $concepts->modelKeys();
-        $latest = ClientAnswers::conceptLatest(array_map('intval', $ids));
+        $latest = ClientAnswers::conceptLatest(array_values(array_map('intval', $ids)));
 
         foreach ($concepts as $concept) {
             $concept->setRelation('latestDecision', $latest[$concept->id] ?? null);

@@ -69,7 +69,7 @@ final class PortalAnswerController
             $state = $newest === null || $newest->status->value === 'withdrawn' ? 'awaiting' : $newest->status->value;
 
             // The tick's key is what the person knows; the slot's own key and the board result stay on the agency side.
-            return $this->result($creator, $state, $state === 'awaiting' ? null : $newest?->recorded_at?->toIso8601String(), null, $out['written']);
+            return $this->result($creator, $state, $newest === null || $state === 'awaiting' ? null : $newest->recorded_at->toIso8601String(), null, $out['written']);
         });
     }
 
