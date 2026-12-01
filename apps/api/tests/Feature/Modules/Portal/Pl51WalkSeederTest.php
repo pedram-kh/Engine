@@ -46,7 +46,8 @@ it('seeds every state the walk needs', function (): void {
     $versions = DB::table('wave_script_versions')->where('script_id', $martin->id)->orderBy('number')->get();
     expect($versions->count())->toBeGreaterThanOrEqual(2)
         ->and(DB::table('wave_client_answers')->where('script_version_id', $versions->get($versions->count() - 2)->id)->where('status', 'approved')->where('by_kind', 'client')->exists())->toBeTrue()
-        ->and(DB::table('wave_client_answers')->where('script_version_id', $versions->last()->id)->exists())->toBeFalse();
+        ->and(DB::table('wave_client_answers')->where('script_version_id', $versions->last()->id)->exists())->toBeFalse()
+        ->and($versions->last()->content)->not->toBe($versions->get($versions->count() - 2)->content); // the new version really differs (a real edit was sent)
 
     $threads = DB::table('wave_client_comments')->whereNull('parent_id')->where('body', 'like', 'WALK-51%')->get();
     expect($threads->count())->toBeGreaterThanOrEqual(5)->and($threads->whereNotNull('resolved_at')->count())->toBe(1)->and($threads->whereNull('resolved_at')->count())->toBeGreaterThanOrEqual(4)

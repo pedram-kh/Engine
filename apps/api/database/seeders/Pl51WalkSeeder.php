@@ -108,7 +108,7 @@ final class Pl51WalkSeeder extends Seeder
         // Scripts: Martin's script 1 approved, then a newer version is sent; Lucia's script 1 changes requested; Lucia's script 2 on behalf.
         $martin1 = $script('Martin Kováč', 1);
         $answers->script($brand, $wave, $martin1->ulid, (int) WaveScriptVersion::query()->withoutGlobalScopes()->where('script_id', $martin1->id)->max('number'), 'approved', $anna);
-        DB::table('wave_script_hooks')->where('script_id', $martin1->id)->where('letter', 'A')->update(['visual_description' => 'Opens on the kitchen door, then the order lands.']);
+        DB::table('wave_script_hooks')->where('script_id', $martin1->id)->where('position', 1)->update(['visual_description' => 'Opens on the kitchen door, then the order lands.']);
         app(ScriptVersionService::class)->send($brand, $wave, $admin, $martin1->ulid);
         $lucia1 = $script('Lucia Horváthová', 1);
         $answers->script($brand, $wave, $lucia1->ulid, (int) WaveScriptVersion::query()->withoutGlobalScopes()->where('script_id', $lucia1->id)->max('number'), 'changes_requested', $ben, 'The first line is too long for a hook.');
