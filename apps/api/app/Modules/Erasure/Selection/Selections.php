@@ -168,6 +168,23 @@ final class Selections
                     ->where(function (Builder $q): void {
                         $q->whereNotNull('note')->orWhereNotNull('comment');
                     })),
+            // PL-5.1 S12: the client portal's threads about the creator's slot or scripts, and the typed reasons of on-behalf answers about them.
+            new Selection('wave_client_comments.creator_text', 'wave_client_comments', Disposition::Anon, '4c', 'comments on the creator\'s slot, or on a script of the creator (a line or a picture of it included), that still hold text',
+                fn (SubjectSet $s, ConnectionInterface $db): Builder => $db->table('wave_client_comments')
+                    ->whereNotNull('body')
+                    ->where(function (Builder $q) use ($s): void {
+                        $q->whereIn('wave_creator_id', fn (Builder $w) => $w->select('id')->from('wave_creators')->where('creator_id', $s->creatorId))
+                            ->orWhereIn('script_id', fn (Builder $w) => $w->select('id')->from('wave_scripts')->where('creator_id', $s->creatorId));
+                    })),
+            new Selection('wave_client_answers.behalf_text', 'wave_client_answers', Disposition::Anon, '4c', 'answers on the creator\'s slot or a script of the creator that still hold a typed on-behalf reason (not yet `[erased]`) or client name',
+                fn (SubjectSet $s, ConnectionInterface $db): Builder => $db->table('wave_client_answers')
+                    ->where(function (Builder $q): void {
+                        $q->where('behalf_reason', '<>', '[erased]')->orWhereNotNull('behalf_client_name');
+                    })
+                    ->where(function (Builder $q) use ($s): void {
+                        $q->whereIn('wave_creator_id', fn (Builder $w) => $w->select('id')->from('wave_creators')->where('creator_id', $s->creatorId))
+                            ->orWhereIn('script_id', fn (Builder $w) => $w->select('id')->from('wave_scripts')->where('creator_id', $s->creatorId));
+                    })),
             new Selection('wave_strategy_notes.script_body', 'wave_strategy_notes', Disposition::Anon, '4c', 'internal notes on a script of the creator whose body is not yet erased',
                 fn (SubjectSet $s, ConnectionInterface $db): Builder => $db->table('wave_strategy_notes')
                     ->whereIn('script_id', fn (Builder $q) => $q->select('id')->from('wave_scripts')->where('creator_id', $s->creatorId))

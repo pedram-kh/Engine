@@ -115,6 +115,9 @@ final class ErasureGraph
             // PL-3.3: the subject's script decision holding a note and a comment, and a script note; their already-scrubbed twins are not counted.
             'wave_script_decisions.free_text' => 1,
             'wave_strategy_notes.script_body' => 1,
+            // PL-5.1 S12: the subject's two comments with text, and the one on-behalf answer holding typed text.
+            'wave_client_comments.creator_text' => 2,
+            'wave_client_answers.behalf_text' => 1,
             // The graph's open assignment; its terminal twin (seeded below) is deliberately not counted.
             'campaign_assignments.cancel' => 1,
             'messages.attachments' => 1,
@@ -213,6 +216,23 @@ final class ErasureGraph
         WaveScriptDecision::factory()->createOne(['version_id' => $version->id, 'status' => 'approved']);
         WaveStrategyNote::factory()->createOne(['wave_id' => $script->wave_id, 'step' => 'scripts', 'market_id' => $script->market_id, 'script_id' => $script->id, 'body' => "about the script {$tag}"]);
         WaveStrategyNote::factory()->createOne(['wave_id' => $script->wave_id, 'step' => 'scripts', 'market_id' => $script->market_id, 'script_id' => $script->id, 'body' => '[erased]']);
+        // PL-5.1 S12: two client-portal comments about the subject's slot and script (text kept until the scrub), their text-less twin (not
+        // counted), and an on-behalf answer holding typed text about the script (its already-scrubbed twin is not counted).
+        $plBrand = DB::table('waves')->where('id', $script->wave_id)->value('brand_id');
+        $plBlank = ['market_id' => null, 'section_key' => null, 'concept_id' => null, 'wave_creator_id' => null, 'script_id' => null, 'deleted_at' => null, 'body' => null];
+        $plThread = $plBlank + ['agency_id' => $script->agency_id, 'brand_id' => $plBrand, 'wave_id' => $script->wave_id, 'author_kind' => 'client', 'created_at' => now(), 'updated_at' => now()];
+        foreach ([
+            ['anchor_kind' => 'creator', 'wave_creator_id' => $slot->id, 'body' => "about the creator {$tag}"],
+            ['anchor_kind' => 'script', 'script_id' => $script->id, 'body' => "about the script line {$tag}"],
+            ['anchor_kind' => 'script', 'script_id' => $script->id, 'deleted_at' => now()],
+        ] as $row) {
+            DB::table('wave_client_comments')->insert(['ulid' => (string) Str::ulid()] + $row + $plThread);
+        }
+        $plAnswer = array_merge($plBlank, ['market_id' => null, 'agency_id' => $script->agency_id, 'brand_id' => $plBrand, 'wave_id' => $script->wave_id, 'subject_kind' => 'script', 'script_id' => $script->id, 'script_version_id' => $version->id, 'status' => 'approved', 'by_kind' => 'agency_on_behalf', 'answered_at' => now(), 'created_at' => now()]);
+        unset($plAnswer['deleted_at'], $plAnswer['body']);
+        foreach ([["phone call {$tag}", "Mr {$tag}"], ['[erased]', null]] as [$reason, $who]) {
+            DB::table('wave_client_answers')->insert(['ulid' => (string) Str::ulid(), 'behalf_reason' => $reason, 'behalf_client_name' => $who] + $plAnswer);
+        }
         $ownAttachment = [['s3_path' => "messages/{$thread->ulid}/{$tag}-own.pdf", 'name' => 'file.pdf']];
         $agencyAttachment = [['s3_path' => "messages/{$thread->ulid}/{$tag}-agency.pdf", 'name' => 'brief.pdf']];
         $ownRelationshipAttachment = [['s3_path' => "relationship-messages/{$relationshipThread->ulid}/{$tag}-own.pdf", 'name' => 'file.pdf']];

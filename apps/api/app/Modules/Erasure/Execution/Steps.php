@@ -64,6 +64,8 @@ final class Steps
             'campaign_applications.note' => $anon,
             'wave_creator_decisions.free_text' => $anon,
             'wave_script_decisions.free_text' => $anon,
+            'wave_client_comments.creator_text' => $anon,
+            'wave_client_answers.behalf_text' => $anon,
             'wave_strategy_notes.script_body' => $anon,
             'messages.attachments' => fn (Selection $sel, SubjectSet $s, ConnectionInterface $db, string $now): int => self::updateEach($sel, $s, $db, fn (stdClass $row): array => ['attachments' => null]),
             'relationship_messages.attachments' => fn (Selection $sel, SubjectSet $s, ConnectionInterface $db, string $now): int => self::updateEach($sel, $s, $db, fn (stdClass $row): array => ['attachments' => null]),

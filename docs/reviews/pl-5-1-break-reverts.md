@@ -34,3 +34,7 @@ Each gate is shown red by undoing the line it protects, then green again. Method
 ## S11 (Pl51ReadPayloadTest, sqlite; each change made, 1 test failed, change restored)
 
 - R1 the concept read from the live row instead of the frozen copy; R2 an agency user's full name sent instead of the first word; R3 every client answer marked `mine`; R4 resolved threads counted as open.
+
+## S12 (Pl51ErasureTest and the Erasure dry-run test, sqlite; each change made, tests failed, change restored)
+
+- D1 the audit scrub of the deleted person removed: 1 failed; D2 the person's comments deleted with the person: 2 failed; D3 the script arm of the comment selection removed (comments on a creator's script stay readable after erasure): 1 failed.
