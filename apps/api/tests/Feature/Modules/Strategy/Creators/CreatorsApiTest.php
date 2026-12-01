@@ -283,7 +283,7 @@ it('B13: decisions: names required, Suggest another needs a comment, Approved ta
 
     $history = S::call($w['staff'], 'GET', $url)->assertOk()->json('data');
     expect(array_column($history, 'status'))->toBe(['suggest_another', 'approved'])
-        ->and($history[0]['note'])->toBeNull()->and($history[1]['client_name'])->toBe('Anna K.');
+        ->and($history[0]['note'])->toBeNull()->and($history[1]['note'])->toBe('lovely')->and($history[1]['client_name'])->toBe('Anna K.');
     $list = S::call($w['staff'], 'GET', F::url($w))->json('data.markets.0.slots.0');
     expect($list['decision']['status'])->toBe('suggest_another')->and($list['decision_count'])->toBe(2);
 });

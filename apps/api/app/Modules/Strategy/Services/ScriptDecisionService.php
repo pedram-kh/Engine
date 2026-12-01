@@ -51,7 +51,7 @@ final class ScriptDecisionService
         // PL-5.1 S5: an on-behalf record in the answers table (on an older version it is recorded without a status change).
         $reason = array_key_exists('reason', $data) ? (string) $data['reason'] : ClientActor::LEGACY_REASON;
         app(ClientAnswerService::class)->script(
-            $brand, $wave, $scriptUlid, $number, $status, ClientActor::agency($actor, $reason, $name), $comment, null, (int) $data['expected_latest_number'],
+            $brand, $wave, $scriptUlid, $number, $status, ClientActor::agency($actor, $reason, $name), $comment ?? $note, null, (int) $data['expected_latest_number'],
         );
         $script = WaveScript::query()->where('wave_id', $wave->id)->where('ulid', $scriptUlid)->firstOrFail();
         $version = WaveScriptVersion::query()->where('script_id', $script->id)->where('number', $number)->firstOrFail();

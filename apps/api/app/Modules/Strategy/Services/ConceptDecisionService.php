@@ -53,7 +53,7 @@ final class ConceptDecisionService
         // PL-5.1 S5: the agency's "record on the client's behalf" writes the answers table, as its own kind (never a client's answer).
         $reason = array_key_exists('reason', $data) ? (string) $data['reason'] : ClientActor::LEGACY_REASON;
         $out = app(ClientAnswerService::class)->concept(
-            $brand, $wave, $conceptUlid, null, $status->value, ClientActor::agency($actor, $reason, $name), $comment,
+            $brand, $wave, $conceptUlid, null, $status->value, ClientActor::agency($actor, $reason, $name), $comment ?? $note,
         );
 
         return ClientAnswers::conceptNewest(WaveConcept::query()->where('ulid', $conceptUlid)->where('wave_id', $wave->id)->firstOrFail()->id)

@@ -304,7 +304,7 @@ it('decisions: the name is required; approved takes a note and no comment; chang
     expect(WaveClientAnswer::query()->count())->toBe(0);
 
     $ok = S::call($w['manager'], 'POST', $url, ['status' => 'approved', 'client_name' => 'Anna K.', 'note' => 'Love it'])->assertOk()->json('data.attributes');
-    expect($ok['status'])->toBe('approved')->and($ok['decision'])->toMatchArray(['status' => 'approved', 'client_name' => 'Anna K.', 'note' => null, 'comment' => null, 'source' => 'agency'])
+    expect($ok['status'])->toBe('approved')->and($ok['decision'])->toMatchArray(['status' => 'approved', 'client_name' => 'Anna K.', 'note' => 'Love it', 'comment' => null, 'source' => 'agency'])
         ->and($ok['decision']['recorded_by']['id'])->toBe($w['manager']->ulid);
 
     $red = S::call($w['admin'], 'POST', $url, ['status' => 'changes_requested', 'client_name' => 'Boris', 'comment' => 'Shorter hook', 'note' => 'ignored'])->assertOk()->json('data.attributes');
@@ -341,7 +341,7 @@ it('audit rows carry ids, counts and flags: never a title, card text, client nam
     $decided = C::auditMeta('wave_client_answer.recorded_on_behalf');
     expect($decided)->toHaveCount(2)
         ->and(array_keys($decided[0]))->toBe(['wave', 'market', 'subject', 'item', 'ref', 'by', 'status', 'previous_status', 'copy', 'has_comment'])
-        ->and($decided[0]['has_comment'])->toBeFalse()->and($decided[1]['has_comment'])->toBeTrue();
+        ->and($decided[0]['has_comment'])->toBeTrue()->and($decided[1]['has_comment'])->toBeTrue();
     expect(AuditLog::query()->whereIn('action', ['wave_concept.created', 'wave_concept.updated', 'wave_client_answer.recorded_on_behalf', 'wave_concept.duplicated', 'wave_concept.deleted', 'wave_concept_link.added'])->count())->toBe(7);
 });
 

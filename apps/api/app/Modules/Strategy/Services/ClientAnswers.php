@@ -296,7 +296,7 @@ final class ClientAnswers
             $out[$r->id] = [
                 'attrs' => [
                     'ulid' => $r->ulid, 'agency_id' => $r->agency_id, 'wave_id' => $r->wave_id, 'market_id' => $r->market_id,
-                    'client_name' => $name, 'note' => null, 'comment' => $reason,
+                    'client_name' => $name, 'note' => $r->status === 'approved' ? $reason : null, 'comment' => $r->status === 'approved' ? null : $reason,
                     'recorded_by_user_id' => $r->recorded_by_user_id, 'recorded_at' => $r->answered_at,
                 ],
                 'user' => $r->recorded_by_user_id === null ? null : ($l['users'][(int) $r->recorded_by_user_id] ?? null),

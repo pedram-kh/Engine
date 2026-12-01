@@ -315,7 +315,8 @@ final class ClientAnswerService
             throw StrategyRuleViolation::answerInvalid('A reason is required.');
         }
         if ($status !== $needsReason) {
-            return null;
+            // The text an agency user typed with an approval (the legacy "note") is kept as the thread's first comment (P1).
+            return $actor->isClient() ? null : $clean;
         }
         if (! $actor->isClient()) {
             // Ruling 8: an answer recorded for the client carries the agency's reason (a stored column); the client's own words are optional.
@@ -389,12 +390,12 @@ final class ClientAnswerService
      */
     private function attachReason(Wave $locked, WaveClientAnswer $answer, ClientActor $actor, ?string $text, array $anchor, bool $isReasonStatus): void
     {
-        if (! $isReasonStatus || $text === null) {
+        if ($text === null || (! $isReasonStatus && $actor->isClient())) {
             return;
         }
         $full = [...['section_key' => null, 'concept_id' => null, 'wave_creator_id' => null, 'script_id' => null, 'concept_version_id' => null,
             'script_version_id' => null, 'block_kind' => null, 'block_ref' => null, 'picture_kind' => null, 'picture_ref' => null], ...$anchor];
-        $comment = ClientComments::post($locked, $full, $text, $actor, null, null, true);
+        $comment = ClientComments::post($locked, $full, $text, $actor, null, null, $isReasonStatus);
         DB::table('wave_client_answers')->where('id', $answer->id)->update(['reason_comment_id' => $comment->id]);
         $answer->setAttribute('reason_comment_id', $comment->id);
         $answer->syncOriginal();

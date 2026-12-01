@@ -56,7 +56,7 @@ final class WaveCreatorDecisionService
 
         // PL-5.1 S5: written to the answers table as an on-behalf record; the board rule runs inside the answer service.
         $reason = array_key_exists('reason', $data) ? (string) $data['reason'] : ClientActor::LEGACY_REASON;
-        $out = app(ClientAnswerService::class)->creator($brand, $wave, $slotUlid, $status->value, ClientActor::agency($actor, $reason, $name), $comment);
+        $out = app(ClientAnswerService::class)->creator($brand, $wave, $slotUlid, $status->value, ClientActor::agency($actor, $reason, $name), $comment ?? $note);
         $slot = $this->creators->find($wave, $slotUlid);
 
         return ['decision' => ClientAnswers::creatorNewest($slot->id) ?? throw StrategyRuleViolation::conflict404(), 'slot' => $slot, 'board' => $out['board']];

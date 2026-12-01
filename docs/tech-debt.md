@@ -3802,3 +3802,5 @@ The rows from `sentry-plan.md` B5 that belonged to this commit, appended here as
 87. **PostgreSQL returns JSON object keys sorted, SQLite does not (found by the PL-4.2 close-out `pl42_test` run, 2026-11-30).** The client script builder was fixed to follow the page's language order and is pinned by `WavePortalTest` on both databases. Other code that reads text keyed by language and relies on stored order has not been checked. Does not block merge.
 
 88. **The Figma frames' functional differences F1 to F14 (PL-4.2 close-out; `docs/reviews/pl-4-2-design-differences.md`, section C).** Approvals, comments, the header tabs and the bell belong to PL-5. Does not block merge.
+
+89. **The legacy agency decision routes accept a missing reason (PL-5.1 S5, 2026-12-01).** An absent `reason` is stored as the fixed sentence `ClientActor::LEGACY_REASON` so the current web keeps working. Accepted ONLY until Stage 2 sends a real reason: Stage 2 makes the reason required at the three routes, removes `LEGACY_REASON`, and a test pins both. Does not block merge of Stage 1; it blocks the PL-5.1 close-out.
