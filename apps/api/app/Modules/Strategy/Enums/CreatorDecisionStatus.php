@@ -9,4 +9,6 @@ enum CreatorDecisionStatus: string
 {
     case Approved = 'approved';
     case SuggestAnother = 'suggest_another';
+    /** PL-5.1: "undo". Only the answers table holds it; the reader hands it out in a history, never as the newest decision. */
+    case Withdrawn = 'withdrawn';
 }

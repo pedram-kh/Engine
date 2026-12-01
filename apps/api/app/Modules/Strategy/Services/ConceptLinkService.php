@@ -45,7 +45,7 @@ final class ConceptLinkService
                 'title' => $title,
                 'position' => $count + 1,
             ]);
-            $reset = ConceptService::resetIfApproved($concept);
+            $reset = false;
             Audit::log(
                 action: AuditAction::WaveConceptLinkAdded,
                 actor: $actor,
@@ -86,7 +86,7 @@ final class ConceptLinkService
             }
 
             $link->save();
-            $reset = ConceptService::resetIfApproved($concept);
+            $reset = false;
             Audit::log(
                 action: AuditAction::WaveConceptLinkUpdated,
                 actor: $actor,
@@ -109,7 +109,7 @@ final class ConceptLinkService
             $link = $this->find($concept->id, $linkUlid);
             $link->delete();
 
-            $reset = ConceptService::resetIfApproved($concept);
+            $reset = false;
             Audit::log(
                 action: AuditAction::WaveConceptLinkRemoved,
                 actor: $actor,

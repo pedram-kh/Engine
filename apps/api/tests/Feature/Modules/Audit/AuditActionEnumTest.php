@@ -308,6 +308,18 @@ it('AuditAction catalogue lists every Sprint 1-6 auth + user + mfa + brand + inv
         'wave_client_creator.put_forward',
         'wave_client_creator.withdrawn',
         'wave_client_concept.put_forward',
+        // PL-5.1 — client answers, frozen concept copies, comments, note replies.
+        'wave_client_answer.recorded',
+        'wave_client_answer.withdrawn',
+        'wave_client_answer.recorded_on_behalf',
+        'wave_concept_version.made',
+        'wave_client_comment.posted',
+        'wave_client_comment.edited',
+        'wave_client_comment.deleted',
+        'wave_client_comment.resolved',
+        'wave_client_comment.reopened',
+        'wave_client_comment.text_removed',
+        'wave_strategy_note.replied',
         'wave_client_concept.withdrawn',
         'client.notified',
         // AH-104a — one row per completed account erasure run.

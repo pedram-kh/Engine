@@ -211,14 +211,11 @@ final class UspService
                 $angles = WavePersonaAngle::query()->where('usp_id', $usp->id)->delete();
                 $cells = WaveMatrixCell::query()->where('usp_id', $usp->id)->delete();
 
-                // PL-2.3 (Q4): the chip goes, the concept stays; an approved one goes back to Awaiting (a chip is part of
-                // what the client approved). Lock order: wave (held), then each concept.
+                // PL-2.3 (Q4): the chip goes, the concept stays. PL-5.1 (ruling 6): an approved concept is NOT reset; the edit
+                // shows as "changed since approval" (the copy's hash no longer equals the live content). Lock order: wave (held),
+                // then each concept.
                 $conceptIds = WaveConceptUsp::query()->where('usp_id', $usp->id)->pluck('concept_id')->all();
-                foreach (WaveConcept::query()->whereIn('id', $conceptIds)->orderBy('id')->lockForUpdate()->get() as $concept) {
-                    if (ConceptService::resetIfApproved($concept)) {
-                        $conceptsReset++;
-                    }
-                }
+                WaveConcept::query()->whereIn('id', $conceptIds)->orderBy('id')->lockForUpdate()->get();
                 $chipsRemoved = WaveConceptUsp::query()->where('usp_id', $usp->id)->delete();
                 ConceptService::renumberChips($conceptIds);
             }

@@ -151,7 +151,7 @@ it('the list is a constant number of queries however many concepts it holds', fu
     expect($count())->toBe($one);
 });
 
-it('edits only what is sent; a no-op writes nothing, audits nothing and resets nothing', function (): void {
+it('edits only what is sent; a no-op writes nothing, audits nothing; an edit never changes an approval (PL-5.1 D5)', function (): void {
     $w = S::world();
     $p = C::persona($w);
     $id = C::make($w, $p, ['hook' => 'Old hook']);
@@ -164,10 +164,12 @@ it('edits only what is sent; a no-op writes nothing, audits nothing and resets n
     $changed = S::call($w['staff'], 'PATCH', S::u($w, "concepts/{$id}"), ['hook' => 'New hook', 'cta' => 'Order now'])->assertOk()->json('data.attributes');
     expect($changed['hook'])->toBe('New hook')->and($changed['cta'])->toBe('Order now')->and($changed['title'])->toBe('One Order, No Drama');
     $meta = C::lastAudit('wave_concept.updated');
-    expect($meta['fields_changed'] ?? null)->toBe(['hook', 'cta'])->and($meta['reset_to_awaiting'] ?? null)->toBeTrue();
+    expect($meta['fields_changed'] ?? null)->toBe(['hook', 'cta'])->and($meta['reset_to_awaiting'] ?? null)->toBeFalse();
+    // PL-5.1 D5: the approval stays approved after the edit; "changed since approval" is computed, not stored.
+    expect(WaveConcept::query()->where('ulid', $id)->firstOrFail()->status->value)->toBe('approved');
 });
 
-it('Q6: editing an Approved concept sends it to Awaiting and keeps the decision; Changes requested stays red; Awaiting stays', function (): void {
+it('Q6 (PL-5.1 D5): editing an Approved concept NEVER changes the approval; Changes requested stays red; Awaiting stays', function (): void {
     $w = S::world();
     $p = C::persona($w);
     $approved = C::make($w, $p);
@@ -177,7 +179,7 @@ it('Q6: editing an Approved concept sends it to Awaiting and keeps the decision;
     C::decide($w, $red, 'changes_requested')->assertOk();
 
     expect(S::call($w['staff'], 'PATCH', S::u($w, "concepts/{$approved}"), ['payoff' => 'x'])->json('data.attributes'))
-        ->toMatchArray(['status' => 'awaiting', 'reset_to_awaiting' => true]);
+        ->toMatchArray(['status' => 'approved', 'reset_to_awaiting' => false]);
     expect(S::call($w['staff'], 'PATCH', S::u($w, "concepts/{$red}"), ['payoff' => 'x'])->json('data.attributes'))
         ->toMatchArray(['status' => 'changes_requested', 'reset_to_awaiting' => false]);
     expect(S::call($w['staff'], 'PATCH', S::u($w, "concepts/{$awaiting}"), ['payoff' => 'x'])->json('data.attributes'))
@@ -363,7 +365,7 @@ it('Q4: a persona that concepts use cannot be deleted, for any role; with its co
     S::call($w['staff'], 'DELETE', S::u($w, "personas/{$p->ulid}"))->assertNoContent();
 });
 
-it('Q4: deleting a USP removes its chip, keeps the concepts, resets an approved one, and lists the concepts first', function (): void {
+it('Q4: deleting a USP removes its chip, keeps the concepts, leaves an approved one approved (PL-5.1 D5), and lists the concepts first', function (): void {
     $w = S::world();
     $p = C::persona($w);
     $x = C::usp($w, 'X');
@@ -385,13 +387,13 @@ it('Q4: deleting a USP removes its chip, keeps the concepts, resets an approved 
     S::call($w['admin'], 'DELETE', $url, ['confirm_count' => $list['count']])->assertNoContent();
 
     expect(WaveConcept::query()->count())->toBe(2)
-        ->and(WaveConcept::query()->where('ulid', $approved)->firstOrFail()->status->value)->toBe('awaiting')
+        ->and(WaveConcept::query()->where('ulid', $approved)->firstOrFail()->status->value)->toBe('approved')
         ->and(WaveConceptDecision::query()->count())->toBe(1)
         ->and(WaveConceptUsp::query()->count())->toBe(2);
     $row = S::call($w['admin'], 'GET', S::u($w, "concepts?market={$w['mk']['SK']}"))->json('data.0.attributes');
     expect(array_column($row['usps'], 'title'))->toBe(['Y'])->and(array_column(WaveConceptUsp::query()->orderBy('id')->get()->all(), 'position'))->toBe([1, 1]);
     $audit = C::lastAudit('wave_usp.deleted');
-    expect($audit['chips_removed'] ?? null)->toBe(2)->and($audit['concepts_reset'] ?? null)->toBe(1);
+    expect($audit['chips_removed'] ?? null)->toBe(2)->and($audit['concepts_reset'] ?? null)->toBe(0);
 });
 
 it('Q4: a market that has concepts cannot be removed from the wave (its personas are refused the same way)', function (): void {

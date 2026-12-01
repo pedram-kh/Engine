@@ -100,7 +100,7 @@ it('B5 / K2: the wave step is done only when done in every market; "n of m"; rem
         ->and(P::st($w, 'ugc.concepts'))->toBe(['done', 'system']);
 });
 
-it('B6: concepts is automatic: approve all = done; unapprove one, edit an approved one, a new one = not done again', function (): void {
+it('B6: concepts is automatic: approve all = done; unapprove one, a new one = not done again; an edit of an approved one keeps it done (PL-5.1 D5)', function (): void {
     $w = S::world();
     S::keepMarkets($w, ['SK'])->assertOk();
     [$persona] = P::personas($w, 'SK');
@@ -117,7 +117,7 @@ it('B6: concepts is automatic: approve all = done; unapprove one, edit an approv
     expect(P::st($w, 'ugc.concepts')[0])->toBe('done');
 
     S::call($w['staff'], 'PATCH', S::u($w, "concepts/{$a}"), ['title' => 'Edited after approval'])->assertOk();
-    expect(P::st($w, 'ugc.concepts')[0])->toBe('in_progress');
+    expect(P::st($w, 'ugc.concepts')[0])->toBe('done');
 
     ConceptFixtures::decide($w, $a)->assertOk();
     P::concept($w, 'SK', $persona);

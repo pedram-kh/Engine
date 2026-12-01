@@ -213,7 +213,7 @@ final class ConceptService
             if ($newChips !== null) {
                 $this->setChips($concept, $newChips);
             }
-            $reset = self::resetIfApproved($concept);
+            $reset = false;
 
             Audit::log(
                 action: AuditAction::WaveConceptUpdated,
@@ -232,21 +232,6 @@ final class ConceptService
 
             return ['concept' => $concept, 'reset_to_awaiting' => $reset, 'changed' => $changed];
         });
-    }
-
-    /**
-     * The one place an edit of what the client saw is turned into "back to Awaiting" (ruling Q6). Call inside the
-     * transaction, on the locked concept, after the change was made. Returns true when it reset.
-     */
-    public static function resetIfApproved(WaveConcept $concept): bool
-    {
-        if ($concept->status !== ConceptStatus::Approved) {
-            return false;
-        }
-        $concept->status = ConceptStatus::Awaiting;
-        $concept->save();
-
-        return true;
     }
 
     /**

@@ -112,7 +112,7 @@ it('the server never fetches a pasted URL: no HTTP request on add, edit, list, d
     expect($source)->not->toMatch('/Http::|curl_|file_get_contents\(|fopen\(|Guzzle|get_headers/');
 });
 
-it('Q6: adding, editing and removing a link each send an Approved concept back to Awaiting; a no-op edit does not', function (): void {
+it('Q6 (PL-5.1 D5): adding, editing and removing a link never change an approval', function (): void {
     $w = S::world();
     $id = C::make($w, C::persona($w));
     $link = S::call($w['staff'], 'POST', linkUrl($w, $id), ['url' => 'https://example.com/a', 'title' => 'A'])->assertCreated()->json('data.id');
@@ -122,16 +122,16 @@ it('Q6: adding, editing and removing a link each send an Approved concept back t
     S::call($w['staff'], 'PATCH', linkUrl($w, $id, $link), ['url' => 'https://example.com/a', 'title' => 'A'])->assertOk()->assertJsonPath('meta.reset_to_awaiting', false);
     expect($status())->toBe('approved');
 
-    S::call($w['staff'], 'PATCH', linkUrl($w, $id, $link), ['title' => 'B'])->assertOk()->assertJsonPath('meta.reset_to_awaiting', true);
-    expect($status())->toBe('awaiting');
+    S::call($w['staff'], 'PATCH', linkUrl($w, $id, $link), ['title' => 'B'])->assertOk()->assertJsonPath('meta.reset_to_awaiting', false);
+    expect($status())->toBe('approved');
 
     C::decide($w, $id, 'approved')->assertOk();
-    S::call($w['staff'], 'POST', linkUrl($w, $id), ['url' => 'https://example.com/c', 'title' => 'C'])->assertCreated()->assertJsonPath('meta.reset_to_awaiting', true);
-    expect($status())->toBe('awaiting');
+    S::call($w['staff'], 'POST', linkUrl($w, $id), ['url' => 'https://example.com/c', 'title' => 'C'])->assertCreated()->assertJsonPath('meta.reset_to_awaiting', false);
+    expect($status())->toBe('approved');
 
     C::decide($w, $id, 'approved')->assertOk();
-    S::call($w['staff'], 'DELETE', linkUrl($w, $id, $link))->assertOk()->assertJsonPath('meta.reset_to_awaiting', true);
-    expect($status())->toBe('awaiting');
+    S::call($w['staff'], 'DELETE', linkUrl($w, $id, $link))->assertOk()->assertJsonPath('meta.reset_to_awaiting', false);
+    expect($status())->toBe('approved');
 
     C::decide($w, $id, 'changes_requested')->assertOk();
     S::call($w['staff'], 'POST', linkUrl($w, $id), ['url' => 'https://example.com/d', 'title' => 'D'])->assertCreated()->assertJsonPath('meta.reset_to_awaiting', false);

@@ -676,6 +676,21 @@ enum AuditAction: string
     case WaveClientConceptWithdrawn = 'wave_client_concept.withdrawn';
     case ClientNotified = 'client.notified';
 
+    // PL-5.1 — what the brand's people answer and write, and what the agency records for them. Literal payload keys, ids and enum words
+    // only: NEVER a name, a reason, a comment or a note (a third party's words). No reason is required at the audit layer (the
+    // on-behalf reason is a stored column, checked by the service).
+    case WaveClientAnswerRecorded = 'wave_client_answer.recorded';
+    case WaveClientAnswerWithdrawn = 'wave_client_answer.withdrawn';
+    case WaveClientAnswerRecordedOnBehalf = 'wave_client_answer.recorded_on_behalf';
+    case WaveConceptVersionMade = 'wave_concept_version.made';
+    case WaveClientCommentPosted = 'wave_client_comment.posted';
+    case WaveClientCommentEdited = 'wave_client_comment.edited';
+    case WaveClientCommentDeleted = 'wave_client_comment.deleted';
+    case WaveClientCommentResolved = 'wave_client_comment.resolved';
+    case WaveClientCommentReopened = 'wave_client_comment.reopened';
+    case WaveClientCommentTextRemoved = 'wave_client_comment.text_removed';
+    case WaveStrategyNoteReplied = 'wave_strategy_note.replied';
+
     /**
      * True when the action requires a non-empty reason at the service layer.
      *

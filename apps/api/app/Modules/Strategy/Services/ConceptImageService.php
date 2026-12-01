@@ -137,7 +137,7 @@ final class ConceptImageService
             ])->save();
             $image->setRawAttributes($fresh->getAttributes(), true);
 
-            $reset = ConceptService::resetIfApproved($locked);
+            $reset = false;
             Audit::log(
                 action: AuditAction::WaveConceptImageAdded,
                 actor: $actor,
@@ -163,7 +163,9 @@ final class ConceptImageService
         if ($image === null) {
             throw StrategyRuleViolation::conceptNotFound();
         }
-        if (! ConceptImageStorage::deleteAll(ConceptImageStorage::keysOf($image))) {
+        // PL-5.1 (ruling 6): the object stays while a frozen copy of a sent concept still points at it ("held by a copy").
+        $keys = ConceptImageStorage::keysOf($image);
+        if (! ConceptImageStorage::deleteAll(array_values(array_diff($keys, ConceptVersions::heldKeys($keys))))) {
             throw StrategyRuleViolation::imageDeleteFailed();
         }
 
@@ -174,7 +176,7 @@ final class ConceptImageService
             $wasReady = $image->status === WaveConceptImage::READY;
             $image->delete();
 
-            $reset = $wasReady && ConceptService::resetIfApproved($locked);
+            $reset = $wasReady && false;
             if ($wasReady) {
                 Audit::log(
                     action: AuditAction::WaveConceptImageRemoved,

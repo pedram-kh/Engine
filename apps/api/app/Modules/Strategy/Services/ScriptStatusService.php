@@ -11,6 +11,7 @@ use App\Modules\Identity\Models\User;
 use App\Modules\Strategy\Enums\ScriptStatus;
 use App\Modules\Strategy\Models\WaveScript;
 use App\Modules\Waves\Models\Wave;
+use Illuminate\Contracts\Auth\Authenticatable;
 
 /**
  * THE ONLY writer of `wave_scripts.status` (PL-3.3, C1; an architecture test reads the source and refuses any other). A status
@@ -55,7 +56,7 @@ final class ScriptStatusService
      * Write the status (call inside {@see ScriptGuard::transaction()} with the script locked). Writes nothing when it is
      * already `$to`. Never touches `revision`.
      */
-    public static function apply(Wave $locked, WaveScript $script, ScriptStatus $to, User $actor): void
+    public static function apply(Wave $locked, WaveScript $script, ScriptStatus $to, ?User $actor, ?string $actorType = null, ?Authenticatable $model = null): void
     {
         $from = $script->status;
         if ($from === $to) {
@@ -66,7 +67,8 @@ final class ScriptStatusService
 
         Audit::log(
             action: AuditAction::WaveScriptStatusChanged,
-            actor: $actor,
+            actor: $actor ?? $model,
+            actorType: $actorType,
             subject: $script,
             metadata: ['wave' => $locked->ulid, 'market' => ScriptGuard::marketUlid($script), 'script' => $script->ulid, 'from_status' => $from->value, 'to_status' => $to->value],
             agencyId: $locked->agency_id,

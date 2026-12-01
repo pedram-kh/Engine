@@ -284,7 +284,7 @@ it('Q9: an image over the byte threshold gets the placeholder and still download
     S::call($w['staff'], 'GET', S::u($w, "concepts/{$id}/images/{$image->json('data.id')}/file"))->assertOk();
 });
 
-it('delete: the object and its thumbnail go first, then the row; a decided concept goes back to Awaiting', function (): void {
+it('delete: the object and its thumbnail go first, then the row; a decided concept stays decided (PL-5.1 D5)', function (): void {
     $w = S::world();
     $id = C::make($w, C::persona($w));
     $image = C::upload($w, $id, C::png())->assertCreated()->json('data.id');
@@ -292,15 +292,15 @@ it('delete: the object and its thumbnail go first, then the row; a decided conce
     $keys = [$row->storage_key, $row->thumb_key];
     C::decide($w, $id, 'approved')->assertOk();
 
-    S::call($w['staff'], 'DELETE', S::u($w, "concepts/{$id}/images/{$image}"))->assertOk()->assertJsonPath('meta.reset_to_awaiting', true);
+    S::call($w['staff'], 'DELETE', S::u($w, "concepts/{$id}/images/{$image}"))->assertOk()->assertJsonPath('meta.reset_to_awaiting', false);
     foreach ($keys as $key) {
         Storage::disk('media')->assertMissing((string) $key);
     }
-    expect(WaveConceptImage::query()->count())->toBe(0)->and((string) DB::table('wave_concepts')->value('status'))->toBe('awaiting');
+    expect(WaveConceptImage::query()->count())->toBe(0)->and((string) DB::table('wave_concepts')->value('status'))->toBe('approved');
     S::call($w['staff'], 'DELETE', S::u($w, "concepts/{$id}/images/{$image}"))->assertNotFound();
 });
 
-it('Q6: adding an image sends an Approved concept back to Awaiting; Changes requested stays', function (): void {
+it('Q6 (PL-5.1 D5): adding an image never changes an approval; Changes requested stays', function (): void {
     $w = S::world();
     $p = C::persona($w);
     $a = C::make($w, $p);
@@ -310,7 +310,7 @@ it('Q6: adding an image sends an Approved concept back to Awaiting; Changes requ
 
     C::upload($w, $a, C::png())->assertCreated();
     C::upload($w, $b, C::png())->assertCreated();
-    expect(DB::table('wave_concepts')->where('ulid', $a)->value('status'))->toBe('awaiting')->and(DB::table('wave_concepts')->where('ulid', $b)->value('status'))->toBe('changes_requested');
+    expect(DB::table('wave_concepts')->where('ulid', $a)->value('status'))->toBe('approved')->and(DB::table('wave_concepts')->where('ulid', $b)->value('status'))->toBe('changes_requested');
 });
 
 it('delete concept removes every object; duplicate shares no object with its source', function (): void {

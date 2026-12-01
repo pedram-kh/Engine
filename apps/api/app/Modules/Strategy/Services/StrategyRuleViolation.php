@@ -480,6 +480,24 @@ final class StrategyRuleViolation extends RuntimeException
         return new self('script.version_changed', 'A newer version was sent. Reload.', 409, ['latest' => $latest]);
     }
 
+    /** PL-5.1: the copy the person answered is not the newest one sent. The web explains it ("a newer version was sent"). */
+    public static function conceptVersionChanged(int $latest): self
+    {
+        return new self('concept.version_changed', 'A newer version was sent. Reload.', 409, ['latest' => $latest]);
+    }
+
+    /** PL-5.1: an answer that is not allowed (a status the subject does not take, a missing reason). */
+    public static function answerInvalid(string $title): self
+    {
+        return new self('answer.invalid', $title, 422);
+    }
+
+    /** PL-5.1: too many threads on one thing, or too many replies in one thread. */
+    public static function commentLimit(): self
+    {
+        return new self('comment.limit', 'There are too many comments here.', 422);
+    }
+
     /** A move the status table does not allow (for example Draft straight to Approved). */
     public static function scriptStatusMoveRefused(string $from, string $to): self
     {

@@ -14,9 +14,13 @@ use App\Modules\Portal\Models\ClientSectionView;
 use App\Modules\Portal\Models\WaveClientConcept;
 use App\Modules\Portal\Models\WaveClientCreator;
 use App\Modules\Portal\Models\WaveClientShare;
+use App\Modules\Strategy\Enums\ConceptStatus;
 use App\Modules\Strategy\Models\WaveConcept;
 use App\Modules\Strategy\Models\WaveCreator;
+use App\Modules\Strategy\Services\ConceptVersions;
 use App\Modules\Strategy\Services\StrategyGuard;
+use App\Modules\Strategy\Services\StrategyStepState;
+use App\Modules\Strategy\Services\StrategyTrackerSync;
 use App\Modules\Strategy\Services\WaveCreatorService;
 use App\Modules\Waves\Models\Wave;
 use App\Modules\Waves\Models\WaveMarket;
@@ -99,7 +103,8 @@ final class ClientSharingService
     {
         StrategyGuard::assertBrandWritable($brand);
 
-        DB::transaction(function () use ($brand, $wave, $actor, $conceptUlid, $putForward): void {
+        // The tracker choke point: a concept that goes back to awaiting (a changed concept put forward again) moves the step (F1).
+        StrategyTrackerSync::transaction($wave, $actor, [StrategyStepState::CONCEPTS], function () use ($brand, $wave, $actor, $conceptUlid, $putForward): void {
             $locked = StrategyGuard::lockWave($wave);
             $concept = WaveConcept::query()->where('wave_id', $locked->id)->where('ulid', $conceptUlid)->firstOrFail();
             $market = WaveMarket::query()->findOrFail($concept->market_id);
@@ -110,6 +115,15 @@ final class ClientSharingService
                     'agency_id' => $locked->agency_id, 'brand_id' => $brand->id, 'wave_id' => $locked->id, 'market_id' => $concept->market_id,
                     'concept_id' => $concept->id, 'put_forward_by_user_id' => $actor->id, 'put_forward_at' => now(),
                 ]);
+                // PL-5.1 (ruling 6): what the client sees is a frozen copy. Put forward again after a change: a new copy, back to awaiting.
+                $latest = ConceptVersions::latest($concept);
+                if ($latest === null || $latest->content_hash !== ConceptVersions::liveHash($concept)) {
+                    ConceptVersions::make($locked, $concept, $actor, 'tick');
+                    if ($latest !== null && $concept->status !== ConceptStatus::Awaiting) {
+                        $concept->status = ConceptStatus::Awaiting;
+                        $concept->save();
+                    }
+                }
                 Audit::log(
                     action: AuditAction::WaveClientConceptPutForward,
                     actor: $actor,
