@@ -62,6 +62,9 @@ export type NotificationType =
   | 'campaign_application.submitted'
   | 'campaign_application.accepted'
   | 'campaign_application.rejected'
+  | 'wave_client_answer.recorded'
+  | 'wave_client_comment.posted'
+  | 'wave_client_answer.card_not_moved'
 
 /** The acting user who drove the event, when one exists (null for system-driven). */
 export interface NotificationActor {

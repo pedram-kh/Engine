@@ -114,7 +114,12 @@ describe('tab parity — a destination only names a tab the campaign page opens'
 })
 
 describe('recipient parity — a notification never opens the other app', () => {
-  const agencyRoutes = new Set(['campaigns.detail', 'messages.thread', 'messages.inbox'])
+  const agencyRoutes = new Set([
+    'campaigns.detail',
+    'messages.thread',
+    'messages.inbox',
+    'strategy.index',
+  ])
 
   it.each(CONTRACT_TYPES)('%s: the destination belongs to the recipient', (type) => {
     const recipient = notificationRecipient(type)

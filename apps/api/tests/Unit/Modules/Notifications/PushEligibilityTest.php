@@ -64,6 +64,10 @@ it('every NOT-eligible type is out — agency-only, live_verified, application.r
         NotificationType::AssignmentContracted,
         NotificationType::AssignmentCancelled, // AH-104b-del: live, agency-only, in-app only
         NotificationType::MessageReceivedByAgency,
+        // PL-5.1 S10: agency-only client-activity types — in-app and email, never push
+        NotificationType::WaveClientAnswerRecorded,
+        NotificationType::WaveClientCommentPosted,
+        NotificationType::WaveClientCardNotMoved,
         NotificationType::MessageRelationshipReceivedByAgency,
         NotificationType::CampaignApplicationSubmitted,
         // not live

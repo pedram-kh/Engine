@@ -43,7 +43,10 @@
       "campaign_application_accepted": "{agency_name} priėmė jūsų paraišką dėl {campaign_name}.",
       "campaign_application_rejected": "Jūsų paraiška dėl {campaign_name} nebuvo atrinkta.",
       "fallback": "You have a new notification.",
-      "assignment_offer_edited": "Pasiūlymas kampanijai {campaign_name} pasikeitė iš {previous_amount} į {new_amount}."
+      "assignment_offer_edited": "Pasiūlymas kampanijai {campaign_name} pasikeitė iš {previous_amount} į {new_amount}.",
+      "wave_client_answer_recorded": "Klientas atsakė dėl bangos.",
+      "wave_client_comment_posted": "Klientas pakomentavo bangą.",
+      "wave_client_answer_card_not_moved": "Kliento atsakymas nepaslinko kūrėjo kortelės, nes ji jau už etapo „Pasirinkta“."
     },
     "preferences": {
       "title": "Netification settings",
@@ -58,7 +61,8 @@
         "assignment": "Užduotiss",
         "jobs_board": "Darbo pasiūlymai",
         "creator": "Kūrėjas account",
-        "messaging": "Žinutės"
+        "messaging": "Žinutės",
+        "client_portal": "Klientų portalas"
       },
       "channels": {
         "in_app": "In-app",
@@ -93,7 +97,10 @@
         "campaign_application_submitted": "Kūrėjas pateikia paraišką dėl kampanijos",
         "campaign_application_accepted": "Paraiška priimama",
         "campaign_application_rejected": "Paraiška atmetama",
-        "assignment_offer_edited": "Agentūra keičia tavo pasiūlymą"
+        "assignment_offer_edited": "Agentūra keičia tavo pasiūlymą",
+        "wave_client_answer_recorded": "Klientas atsako dėl bangos",
+        "wave_client_comment_posted": "Klientas komentuoja bangą",
+        "wave_client_answer_card_not_moved": "Kliento atsakymas negali paslinkti kūrėjo kortelės"
       }
     },
     "push": {

@@ -31,8 +31,8 @@ it('replies to a note in the same thread, one level deep, with the parent on the
     S::call($w['staff'], 'POST', S::u($w, 'notes/01ARZ3NDEKTSV4RRFFQ69G5FAV/replies'), ['body' => 'x'])->assertNotFound();
     S::call($w['staff'], 'POST', S::u($w, "notes/{$root}/replies"), ['body' => ''])->assertStatus(422);
 
-    $audit = AuditLog::query()->where('action', 'wave_strategy_note.created')->get()->map(fn (AuditLog $a): string => (string) json_encode($a->metadata))->implode(' ');
-    expect($audit)->not->toContain('SECRET')->and($audit)->toContain($root);
+    $audit = AuditLog::query()->where('action', 'like', 'wave_strategy_note.%')->get()->map(fn (AuditLog $a): string => (string) json_encode($a->metadata))->implode(' ');
+    expect($audit)->not->toContain('SECRET')->and($audit)->toContain($root)->and(AuditLog::query()->where('action', 'wave_strategy_note.replied')->count())->toBe(1);
 });
 
 it('a reply is in the thread of its note only: another market and another wave never see it, and the root delete takes its replies', function (): void {

@@ -43,7 +43,10 @@
       "campaign_application_accepted": "{agency_name} har accepteret din ansøgning til {campaign_name}.",
       "campaign_application_rejected": "Din ansøgning til {campaign_name} blev ikke imødekommet.",
       "fallback": "Du har en ny notifikation.",
-      "assignment_offer_edited": "Tilbuddet til {campaign_name} er ændret fra {previous_amount} til {new_amount}."
+      "assignment_offer_edited": "Tilbuddet til {campaign_name} er ændret fra {previous_amount} til {new_amount}.",
+      "wave_client_answer_recorded": "Kunden har svaret på en bølge.",
+      "wave_client_comment_posted": "Kunden har kommenteret en bølge.",
+      "wave_client_answer_card_not_moved": "Et kundesvar flyttede ikke et creator-kort, fordi det allerede er forbi Valgt."
     },
     "preferences": {
       "title": "Notifikationsindstillinger",
@@ -58,7 +61,8 @@
         "assignment": "Opgaver",
         "jobs_board": "Jobopslag",
         "creator": "Creator-konto",
-        "messaging": "Beskeder"
+        "messaging": "Beskeder",
+        "client_portal": "Kundeportal"
       },
       "channels": {
         "in_app": "I appen",
@@ -93,7 +97,10 @@
         "campaign_application_submitted": "En creator søger en kampagne",
         "campaign_application_accepted": "En ansøgning accepteres",
         "campaign_application_rejected": "En ansøgning afvises",
-        "assignment_offer_edited": "Bureauet ændrer dit tilbud"
+        "assignment_offer_edited": "Bureauet ændrer dit tilbud",
+        "wave_client_answer_recorded": "Kunden svarer på en bølge",
+        "wave_client_comment_posted": "Kunden kommenterer en bølge",
+        "wave_client_answer_card_not_moved": "Et kundesvar kan ikke flytte et creator-kort"
       }
     },
     "push": {

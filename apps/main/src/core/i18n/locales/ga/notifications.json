@@ -43,7 +43,10 @@
       "campaign_application_accepted": "Ghlac {agency_name} le d'iarratas ar {campaign_name}.",
       "campaign_application_rejected": "Níor éirigh le d'iarratas ar {campaign_name}.",
       "fallback": "You have a new notification.",
-      "assignment_offer_edited": "Athraíodh an tairiscint do {campaign_name} ó {previous_amount} go {new_amount}."
+      "assignment_offer_edited": "Athraíodh an tairiscint do {campaign_name} ó {previous_amount} go {new_amount}.",
+      "wave_client_answer_recorded": "D'fhreagair an cliant ar thonn.",
+      "wave_client_comment_posted": "Rinne an cliant trácht ar thonn.",
+      "wave_client_answer_card_not_moved": "Níor bhog freagra cliaint cárta cruthaitheora, mar tá sé thar \"Roghnaithe\" cheana."
     },
     "preferences": {
       "title": "Níltification settings",
@@ -58,7 +61,8 @@
         "assignment": "Cúrams",
         "jobs_board": "Clár post",
         "creator": "Cruthaitheoir account",
-        "messaging": "Teachtaireachtaí"
+        "messaging": "Teachtaireachtaí",
+        "client_portal": "Tairseach cliaint"
       },
       "channels": {
         "in_app": "In-app",
@@ -93,7 +97,10 @@
         "campaign_application_submitted": "Cuireann cruthaitheoir iarratas isteach ar fheachtas",
         "campaign_application_accepted": "Glacadh le hiarratas",
         "campaign_application_rejected": "Diúltaítear iarratas",
-        "assignment_offer_edited": "Athraíonn an ghníomhaireacht do thairiscint"
+        "assignment_offer_edited": "Athraíonn an ghníomhaireacht do thairiscint",
+        "wave_client_answer_recorded": "Freagraíonn an cliant ar thonn",
+        "wave_client_comment_posted": "Déanann an cliant trácht ar thonn",
+        "wave_client_answer_card_not_moved": "Ní féidir le freagra cliaint cárta cruthaitheora a bhogadh"
       }
     },
     "push": {

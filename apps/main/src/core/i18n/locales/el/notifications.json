@@ -43,7 +43,10 @@
       "campaign_application_accepted": "Η {agency_name} αποδέχτηκε την αίτησή σας για {campaign_name}.",
       "campaign_application_rejected": "Η αίτησή σας για {campaign_name} δεν ευδοκίμησε.",
       "fallback": "You have a new notification.",
-      "assignment_offer_edited": "Η προσφορά για το {campaign_name} άλλαξε από {previous_amount} σε {new_amount}."
+      "assignment_offer_edited": "Η προσφορά για το {campaign_name} άλλαξε από {previous_amount} σε {new_amount}.",
+      "wave_client_answer_recorded": "Ο πελάτης απάντησε σε ένα κύμα.",
+      "wave_client_comment_posted": "Ο πελάτης σχολίασε ένα κύμα.",
+      "wave_client_answer_card_not_moved": "Μια απάντηση του πελάτη δεν μετακίνησε την κάρτα δημιουργού, επειδή έχει ήδη περάσει το «Επιλέχθηκε»."
     },
     "preferences": {
       "title": "Όχιtification settings",
@@ -58,7 +61,8 @@
         "assignment": "Ανάθεσηs",
         "jobs_board": "Αγγελίες εργασίας",
         "creator": "Δημιουργός account",
-        "messaging": "Μηνύματα"
+        "messaging": "Μηνύματα",
+        "client_portal": "Πύλη πελατών"
       },
       "channels": {
         "in_app": "In-app",
@@ -93,7 +97,10 @@
         "campaign_application_submitted": "Ένας δημιουργός υποβάλλει αίτηση για καμπάνια",
         "campaign_application_accepted": "Μια αίτηση γίνεται αποδεκτή",
         "campaign_application_rejected": "Μια αίτηση απορρίπτεται",
-        "assignment_offer_edited": "Το πρακτορείο αλλάζει την προσφορά σου"
+        "assignment_offer_edited": "Το πρακτορείο αλλάζει την προσφορά σου",
+        "wave_client_answer_recorded": "Ο πελάτης απαντά σε ένα κύμα",
+        "wave_client_comment_posted": "Ο πελάτης σχολιάζει ένα κύμα",
+        "wave_client_answer_card_not_moved": "Μια απάντηση πελάτη δεν μπορεί να μετακινήσει κάρτα δημιουργού"
       }
     },
     "push": {

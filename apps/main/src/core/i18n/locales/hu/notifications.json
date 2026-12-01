@@ -43,7 +43,10 @@
       "campaign_application_accepted": "A(z) {agency_name} elfogadta a jelentkezésedet a következőre: {campaign_name}.",
       "campaign_application_rejected": "A jelentkezésed nem járt sikerrel a következőnél: {campaign_name}.",
       "fallback": "You have a new notification.",
-      "assignment_offer_edited": "A(z) {campaign_name} ajánlata {previous_amount} összegről {new_amount} összegre változott."
+      "assignment_offer_edited": "A(z) {campaign_name} ajánlata {previous_amount} összegről {new_amount} összegre változott.",
+      "wave_client_answer_recorded": "Az ügyfél válaszolt egy hullámra.",
+      "wave_client_comment_posted": "Az ügyfél hozzászólt egy hullámhoz.",
+      "wave_client_answer_card_not_moved": "Egy ügyfélválasz nem mozgatta el az alkotó kártyáját, mert az már túl van a Kiválasztva állapoton."
     },
     "preferences": {
       "title": "Nemtification settings",
@@ -58,7 +61,8 @@
         "assignment": "Feladats",
         "jobs_board": "Álláshirdetések",
         "creator": "Alkotó account",
-        "messaging": "Üzenetek"
+        "messaging": "Üzenetek",
+        "client_portal": "Ügyfélportál"
       },
       "channels": {
         "in_app": "In-app",
@@ -93,7 +97,10 @@
         "campaign_application_submitted": "Egy alkotó jelentkezik egy kampányra",
         "campaign_application_accepted": "Egy jelentkezést elfogadnak",
         "campaign_application_rejected": "Egy jelentkezést elutasítanak",
-        "assignment_offer_edited": "Az ügynökség módosítja az ajánlatodat"
+        "assignment_offer_edited": "Az ügynökség módosítja az ajánlatodat",
+        "wave_client_answer_recorded": "Az ügyfél válaszol egy hullámra",
+        "wave_client_comment_posted": "Az ügyfél hozzászól egy hullámhoz",
+        "wave_client_answer_card_not_moved": "Egy ügyfélválasz nem tud alkotói kártyát mozgatni"
       }
     },
     "push": {

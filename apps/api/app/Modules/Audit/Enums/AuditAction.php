@@ -682,6 +682,8 @@ enum AuditAction: string
     case WaveClientAnswerRecorded = 'wave_client_answer.recorded';
     case WaveClientAnswerWithdrawn = 'wave_client_answer.withdrawn';
     case WaveClientAnswerRecordedOnBehalf = 'wave_client_answer.recorded_on_behalf';
+    /** A client's creator answer could not move a card that is already past Selected; the agency is warned (ids only). */
+    case WaveClientCardNotMoved = 'wave_client_answer.card_not_moved';
     case WaveConceptVersionMade = 'wave_concept_version.made';
     case WaveClientCommentPosted = 'wave_client_comment.posted';
     case WaveClientCommentEdited = 'wave_client_comment.edited';

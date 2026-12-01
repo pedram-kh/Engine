@@ -43,7 +43,10 @@
       "campaign_application_accepted": "{agency_name} võttis teie kandideerimise tööle {campaign_name} vastu.",
       "campaign_application_rejected": "Teie kandideerimine tööle {campaign_name} ei osutunud edukaks.",
       "fallback": "You have a new notification.",
-      "assignment_offer_edited": "Pakkumine kampaaniale {campaign_name} muutus: {previous_amount} → {new_amount}."
+      "assignment_offer_edited": "Pakkumine kampaaniale {campaign_name} muutus: {previous_amount} → {new_amount}.",
+      "wave_client_answer_recorded": "Klient vastas lainel.",
+      "wave_client_comment_posted": "Klient kommenteeris lainet.",
+      "wave_client_answer_card_not_moved": "Kliendi vastus ei liigutanud loojakaarti, sest see on juba etapist „Valitud“ kaugemal."
     },
     "preferences": {
       "title": "Eitification settings",
@@ -58,7 +61,8 @@
         "assignment": "Ülesannes",
         "jobs_board": "Tööpakkumised",
         "creator": "Looja account",
-        "messaging": "Sõnumid"
+        "messaging": "Sõnumid",
+        "client_portal": "Kliendiportaal"
       },
       "channels": {
         "in_app": "In-app",
@@ -93,7 +97,10 @@
         "campaign_application_submitted": "Looja kandideerib kampaaniale",
         "campaign_application_accepted": "Kandideerimine võetakse vastu",
         "campaign_application_rejected": "Kandideerimine lükatakse tagasi",
-        "assignment_offer_edited": "Agentuur muudab sinu pakkumist"
+        "assignment_offer_edited": "Agentuur muudab sinu pakkumist",
+        "wave_client_answer_recorded": "Klient vastab lainel",
+        "wave_client_comment_posted": "Klient kommenteerib lainet",
+        "wave_client_answer_card_not_moved": "Kliendi vastus ei saa loojakaarti liigutada"
       }
     },
     "push": {

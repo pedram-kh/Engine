@@ -275,6 +275,8 @@ describe('AH-101 preference matrix registry', () => {
     'campaign_application.submitted',
     'campaign_application.accepted',
     'campaign_application.rejected',
+    'wave_client_answer.recorded',
+    'wave_client_comment.posted',
   ]
 
   it('offers an email switch for exactly the guarded types', () => {

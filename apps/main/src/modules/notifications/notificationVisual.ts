@@ -53,6 +53,9 @@ const VISUALS: Partial<Record<NotificationType, NotificationVisual>> = {
   'message.relationship_received_by_creator': { icon: 'mdi-message-outline', tone: 'accent' },
   'message.relationship_received_by_agency': { icon: 'mdi-message-outline', tone: 'accent' },
   // Job-board applications.
+  'wave_client_answer.recorded': { icon: 'mdi-check-decagram-outline', tone: 'info' },
+  'wave_client_comment.posted': { icon: 'mdi-comment-text-outline', tone: 'info' },
+  'wave_client_answer.card_not_moved': { icon: 'mdi-alert-outline', tone: 'neutral' },
   'campaign_application.submitted': { icon: 'mdi-briefcase-outline', tone: 'info' },
   'campaign_application.accepted': { icon: 'mdi-check-circle-outline', tone: 'success' },
   'campaign_application.rejected': { icon: 'mdi-close-circle-outline', tone: 'danger' },

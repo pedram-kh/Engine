@@ -43,7 +43,10 @@
       "campaign_application_accepted": "{agency_name} přijala vaši přihlášku na {campaign_name}.",
       "campaign_application_rejected": "Vaše přihláška na {campaign_name} nebyla úspěšná.",
       "fallback": "Máte nové oznámení.",
-      "assignment_offer_edited": "Nabídka pro {campaign_name} se změnila z {previous_amount} na {new_amount}."
+      "assignment_offer_edited": "Nabídka pro {campaign_name} se změnila z {previous_amount} na {new_amount}.",
+      "wave_client_answer_recorded": "Klient odpověděl u vlny.",
+      "wave_client_comment_posted": "Klient okomentoval vlnu.",
+      "wave_client_answer_card_not_moved": "Odpověď klienta nepřesunula kartu tvůrce, protože už je za stavem Vybraný."
     },
     "preferences": {
       "title": "Nastavení oznámení",
@@ -58,7 +61,8 @@
         "assignment": "Úkoly",
         "jobs_board": "Nabídky práce",
         "creator": "Účet tvůrce",
-        "messaging": "Zprávy"
+        "messaging": "Zprávy",
+        "client_portal": "Klientský portál"
       },
       "channels": {
         "in_app": "V aplikaci",
@@ -93,7 +97,10 @@
         "campaign_application_submitted": "Tvůrce se přihlásí na kampaň",
         "campaign_application_accepted": "Přihláška je přijata",
         "campaign_application_rejected": "Přihláška je odmítnuta",
-        "assignment_offer_edited": "Agentura mění tvou nabídku"
+        "assignment_offer_edited": "Agentura mění tvou nabídku",
+        "wave_client_answer_recorded": "Klient odpoví u vlny",
+        "wave_client_comment_posted": "Klient okomentuje vlnu",
+        "wave_client_answer_card_not_moved": "Odpověď klienta nemůže přesunout kartu tvůrce"
       }
     },
     "push": {

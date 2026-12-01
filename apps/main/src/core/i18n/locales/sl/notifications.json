@@ -43,7 +43,10 @@
       "campaign_application_accepted": "{agency_name} je sprejela vašo prijavo za {campaign_name}.",
       "campaign_application_rejected": "Vaša prijava za {campaign_name} ni bila uspešna.",
       "fallback": "Máte nové oznámení.",
-      "assignment_offer_edited": "Ponudba za {campaign_name} se je spremenila z {previous_amount} na {new_amount}."
+      "assignment_offer_edited": "Ponudba za {campaign_name} se je spremenila z {previous_amount} na {new_amount}.",
+      "wave_client_answer_recorded": "Naročnik je odgovoril pri valu.",
+      "wave_client_comment_posted": "Naročnik je komentiral val.",
+      "wave_client_answer_card_not_moved": "Odgovor naročnika ni premaknil kartice ustvarjalca, ker je že za stanjem Izbran."
     },
     "preferences": {
       "title": "Nastanjeitve oznámení",
@@ -58,7 +61,8 @@
         "assignment": "Úkoly",
         "jobs_board": "Ponudbe dela",
         "creator": "Účet ustvarjalca",
-        "messaging": "Sporočila"
+        "messaging": "Sporočila",
+        "client_portal": "Portal za naročnike"
       },
       "channels": {
         "in_app": "V aplikaci",
@@ -93,7 +97,10 @@
         "campaign_application_submitted": "Ustvarjalec se prijavi na kampanjo",
         "campaign_application_accepted": "Prijava je sprejeta",
         "campaign_application_rejected": "Prijava je zavrnjena",
-        "assignment_offer_edited": "Agencija spreminja tvojo ponudbo"
+        "assignment_offer_edited": "Agencija spreminja tvojo ponudbo",
+        "wave_client_answer_recorded": "Naročnik odgovori pri valu",
+        "wave_client_comment_posted": "Naročnik komentira val",
+        "wave_client_answer_card_not_moved": "Odgovor naročnika ne more premakniti kartice ustvarjalca"
       }
     },
     "push": {

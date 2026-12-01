@@ -42,6 +42,9 @@ final class ClientAnswerService
     /** @var list<Closure(WaveClientAnswer, Wave, bool): void> run after commit with the answer, the wave and whether a row was written */
     private static array $afterCommit = [];
 
+    /** @var list<Closure(WaveClientAnswer, Wave, string): void> run after commit when a creator answer could not move the card (the code) */
+    private static array $afterCardNotMoved = [];
+
     public function __construct(private readonly ConceptService $concepts, private readonly WaveCreatorService $creators) {}
 
     /** @param Closure(WaveClientAnswer, Wave, bool): void $listener */
@@ -50,10 +53,17 @@ final class ClientAnswerService
         self::$afterCommit[] = $listener;
     }
 
+    /** @param Closure(WaveClientAnswer, Wave, string): void $listener */
+    public static function afterCardNotMoved(Closure $listener): void
+    {
+        self::$afterCardNotMoved[] = $listener;
+    }
+
     /** For tests: forget every listener. */
     public static function forgetListeners(): void
     {
         self::$afterCommit = [];
+        self::$afterCardNotMoved = [];
     }
 
     /**
@@ -140,6 +150,16 @@ final class ClientAnswerService
 
             return ['answer' => $answer, 'written' => true, 'board' => $board];
         });
+
+        if (($out['written'] ?? false) === true && $out['answer'] instanceof WaveClientAnswer && $out['board']['card_not_moved'] !== null) {
+            foreach (self::$afterCardNotMoved as $listener) {
+                try {
+                    $listener($out['answer'], $wave, (string) $out['board']['card_not_moved']);
+                } catch (\Throwable $e) {
+                    report($e);
+                }
+            }
+        }
 
         return $out;
     }

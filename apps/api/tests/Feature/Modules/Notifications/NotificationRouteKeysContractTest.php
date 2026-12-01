@@ -24,11 +24,16 @@ use App\Modules\Identity\Models\User;
 use App\Modules\Messaging\Models\RelationshipThread;
 use App\Modules\Notifications\Enums\NotificationType;
 use App\Modules\Notifications\Models\Notification;
+use App\Modules\Strategy\Models\WaveClientAnswer;
+use App\Modules\Strategy\Services\ClientActivityNotifier;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Str;
 use Laravel\Pennant\Feature;
 use Tests\Fixtures\JobsBoard\CreatorJobFixture;
 use Tests\Support\NotificationRouteKeys;
+use Tests\Support\PortalWorld;
 use Tests\TestCase;
 
 uses(TestCase::class, RefreshDatabase::class);
@@ -86,6 +91,9 @@ function rkDriverTypes(): array
         'campaign_application.accepted',
         'campaign_application.submitted',
         'campaign.job_posted',
+        'wave_client_answer.recorded',
+        'wave_client_comment.posted',
+        'wave_client_answer.card_not_moved',
     ];
 }
 
@@ -318,6 +326,32 @@ function rkDrivers(): array
                 ->assertSuccessful();
 
             return ['assignment_ulid' => CampaignAssignment::withoutGlobalScopes()->where('campaign_id', $fixture->campaign->id)->firstOrFail()->ulid];
+        },
+
+        // PL-5.1 S10: the real portal answer and comment routes, as a client person; the agency (the wave's creator) is told.
+        'wave_client_answer.recorded' => function (mixed $t): array {
+            $w = PortalWorld::build();
+            $wv = $w['wave']->ulid;
+            $c = $w['anna']->get("waves/{$wv}/markets/{$w['sk']}/concepts")->assertOk()->json('data.0');
+            $copy = (int) DB::table('wave_concept_versions')->join('wave_concepts as c', 'c.id', '=', 'wave_concept_versions.concept_id')->where('c.ulid', $c['id'])->max('wave_concept_versions.number');
+            $w['anna']->post("waves/{$wv}/markets/{$w['sk']}/concepts/{$c['id']}/answer", ['status' => 'changes_requested', 'copy' => $copy, 'reason' => 'Shorter', 'request_id' => (string) Str::uuid()])->assertOk();
+
+            return ['brand_ulid' => $w['brand']->ulid, 'wave_ulid' => $wv];
+        },
+        'wave_client_comment.posted' => function (mixed $t): array {
+            $w = PortalWorld::build();
+            $wv = $w['wave']->ulid;
+            $c = $w['anna']->get("waves/{$wv}/markets/{$w['sk']}/concepts")->assertOk()->json('data.0');
+            $w['anna']->post("waves/{$wv}/comments", ['kind' => 'concept', 'market' => $w['sk'], 'concept' => $c['id'], 'body' => 'Hook?', 'request_id' => (string) Str::uuid()])->assertCreated();
+
+            return ['brand_ulid' => $w['brand']->ulid, 'wave_ulid' => $wv];
+        },
+        'wave_client_answer.card_not_moved' => function (mixed $t): array {
+            $w = PortalWorld::build();
+            $answer = (new WaveClientAnswer)->forceFill(['by_kind' => 'client', 'subject_kind' => 'creator', 'market_id' => $w['skId']]);
+            app(ClientActivityNotifier::class)->cardNotMoved($answer, $w['wave'], 'beyond_selected');
+
+            return ['brand_ulid' => $w['brand']->ulid, 'wave_ulid' => $w['wave']->ulid];
         },
 
         'campaign.job_posted' => function (mixed $t): array {

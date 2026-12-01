@@ -312,6 +312,7 @@ it('AuditAction catalogue lists every Sprint 1-6 auth + user + mfa + brand + inv
         'wave_client_answer.recorded',
         'wave_client_answer.withdrawn',
         'wave_client_answer.recorded_on_behalf',
+        'wave_client_answer.card_not_moved',
         'wave_concept_version.made',
         'wave_client_comment.posted',
         'wave_client_comment.edited',

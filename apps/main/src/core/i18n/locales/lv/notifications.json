@@ -43,7 +43,10 @@
       "campaign_application_accepted": "{agency_name} pieņēma jūsu pieteikumu darbam {campaign_name}.",
       "campaign_application_rejected": "Jūsu pieteikums darbam {campaign_name} netika izraudzīts.",
       "fallback": "You have a new notification.",
-      "assignment_offer_edited": "Piedāvājums kampaņai {campaign_name} mainījās no {previous_amount} uz {new_amount}."
+      "assignment_offer_edited": "Piedāvājums kampaņai {campaign_name} mainījās no {previous_amount} uz {new_amount}.",
+      "wave_client_answer_recorded": "Klients atbildēja par vilni.",
+      "wave_client_comment_posted": "Klients komentēja vilni.",
+      "wave_client_answer_card_not_moved": "Klienta atbilde nepārvietoja satura veidotāja karti, jo tā jau ir tālāk par “Izvēlēts”."
     },
     "preferences": {
       "title": "Nētification settings",
@@ -58,7 +61,8 @@
         "assignment": "Uzdevumss",
         "jobs_board": "Darba piedāvājumi",
         "creator": "Radītājs account",
-        "messaging": "Ziņojumi"
+        "messaging": "Ziņojumi",
+        "client_portal": "Klientu portāls"
       },
       "channels": {
         "in_app": "In-app",
@@ -93,7 +97,10 @@
         "campaign_application_submitted": "Radītājs piesakās kampaņai",
         "campaign_application_accepted": "Pieteikums tiek pieņemts",
         "campaign_application_rejected": "Pieteikums tiek atteikts",
-        "assignment_offer_edited": "Aģentūra maina tavu piedāvājumu"
+        "assignment_offer_edited": "Aģentūra maina tavu piedāvājumu",
+        "wave_client_answer_recorded": "Klients atbild par vilni",
+        "wave_client_comment_posted": "Klients komentē vilni",
+        "wave_client_answer_card_not_moved": "Klienta atbilde nevar pārvietot satura veidotāja karti"
       }
     },
     "push": {

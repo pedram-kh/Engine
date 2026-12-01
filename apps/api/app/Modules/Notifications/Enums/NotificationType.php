@@ -167,6 +167,14 @@ enum NotificationType: string
     case CampaignApplicationAccepted = 'campaign_application.accepted';
     case CampaignApplicationRejected = 'campaign_application.rejected';
 
+    // PL-5.1 S10 (ruling 14) — what the brand's people do on a shared wave, for the AGENCY users who own it. Three single-direction
+    // types (the client gets no automatic email): a client answer (or the undo of one), a client comment, and the warning that a
+    // creator answer could not move a card already past Selected. The data bag holds ids and codes ONLY: never a name, a reason or a
+    // comment. The mail leg is batched (one e-mail per recipient and wave in 30 minutes) and honours the `email` preference.
+    case WaveClientAnswerRecorded = 'wave_client_answer.recorded';
+    case WaveClientCommentPosted = 'wave_client_comment.posted';
+    case WaveClientCardNotMoved = 'wave_client_answer.card_not_moved';
+
     /**
      * The AuditAction this notification type mirrors. Proves the one-vocabulary
      * tie — every NotificationType value MUST be a live AuditAction value.

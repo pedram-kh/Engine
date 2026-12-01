@@ -43,7 +43,10 @@
       "campaign_application_accepted": "{agency_name} aċċettat l-applikazzjoni tiegħek għal {campaign_name}.",
       "campaign_application_rejected": "L-applikazzjoni tiegħek għal {campaign_name} ma ntgħażlitx.",
       "fallback": "You have a new notification.",
-      "assignment_offer_edited": "L-offerta għal {campaign_name} nbidlet minn {previous_amount} għal {new_amount}."
+      "assignment_offer_edited": "L-offerta għal {campaign_name} nbidlet minn {previous_amount} għal {new_amount}.",
+      "wave_client_answer_recorded": "Il-klijent wieġeb fuq mewġa.",
+      "wave_client_comment_posted": "Il-klijent ikkummenta fuq mewġa.",
+      "wave_client_answer_card_not_moved": "Tweġiba tal-klijent ma ċaqalqitx il-kard ta' kreatur, għax diġà hi lil hinn minn \"Magħżul\"."
     },
     "preferences": {
       "title": "Letification settings",
@@ -58,7 +61,8 @@
         "assignment": "Assenjaments",
         "jobs_board": "Bord tax-xogħol",
         "creator": "Kreatur account",
-        "messaging": "Messaġġi"
+        "messaging": "Messaġġi",
+        "client_portal": "Portal tal-klijent"
       },
       "channels": {
         "in_app": "In-app",
@@ -93,7 +97,10 @@
         "campaign_application_submitted": "Kreatur japplika għal kampanja",
         "campaign_application_accepted": "Applikazzjoni tiġi aċċettata",
         "campaign_application_rejected": "Applikazzjoni tiġi rifjutata",
-        "assignment_offer_edited": "L-aġenzija tbiddel l-offerta tiegħek"
+        "assignment_offer_edited": "L-aġenzija tbiddel l-offerta tiegħek",
+        "wave_client_answer_recorded": "Il-klijent iwieġeb fuq mewġa",
+        "wave_client_comment_posted": "Il-klijent jikkummenta fuq mewġa",
+        "wave_client_answer_card_not_moved": "Tweġiba tal-klijent ma tistax iċċaqlaq kard ta' kreatur"
       }
     },
     "push": {

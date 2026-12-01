@@ -27,7 +27,13 @@ const ULID_SHAPE = /^[0-9A-HJKMNP-TV-Z]{26}$/i
 /** The payload version this build understands. Higher is still read (additive contract). */
 export const KNOWN_PUSH_PAYLOAD_VERSION = 1
 
-const ROUTE_ID_KEYS: readonly RouteIdKey[] = ['assignment_ulid', 'campaign_ulid', 'thread_ulid']
+const ROUTE_ID_KEYS: readonly RouteIdKey[] = [
+  'assignment_ulid',
+  'campaign_ulid',
+  'thread_ulid',
+  'brand_ulid',
+  'wave_ulid',
+]
 
 export function isUlid(value: unknown): value is string {
   return typeof value === 'string' && ULID_SHAPE.test(value)

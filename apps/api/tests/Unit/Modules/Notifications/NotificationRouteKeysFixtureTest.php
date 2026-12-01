@@ -30,7 +30,7 @@ it('every contract type is a real backend notification type', function (): void 
     expect($unknown)->toBe([]);
 });
 
-it('every key in the contract is one of the three route keys', function (): void {
+it('every key in the contract is one of the route keys', function (): void {
     foreach (NotificationRouteKeys::types() as $type => $keys) {
         foreach ([...$keys['bag'], ...$keys['push']] as $key) {
             expect(in_array($key, NotificationRouteKeys::ROUTE_KEYS, true))->toBeTrue("{$type} uses an unknown route key {$key}");

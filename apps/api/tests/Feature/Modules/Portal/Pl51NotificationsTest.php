@@ -1,0 +1,156 @@
+<?php
+
+declare(strict_types=1);
+
+use App\Modules\Audit\Models\AuditLog;
+use App\Modules\Notifications\Enums\NotificationChannel;
+use App\Modules\Notifications\Enums\NotificationType;
+use App\Modules\Notifications\Models\Notification;
+use App\Modules\Notifications\Models\NotificationPreference;
+use App\Modules\Strategy\Mail\ClientActivityMail;
+use App\Modules\Strategy\Models\WaveClientAnswer;
+use App\Modules\Strategy\Services\ClientActivityNotifier;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Str;
+use Tests\Support\PortalWorld;
+use Tests\TestCase;
+
+uses(TestCase::class, RefreshDatabase::class);
+
+/*
+ * PL-5.1 S10 (ruling 14): the agency is told when the brand's people answer or comment. Ids only, batched e-mail, preferences respected,
+ * after commit, nothing for the client. Break-reverts: pl-5-1-break-reverts.md.
+ */
+
+const PL51N_REASON = 'ZZ-REASON-MARKER-do-not-leak';
+
+function pl51nWorld(): array
+{
+    Mail::fake();
+    $w = PortalWorld::build();
+    DB::table('wave_client_comments')->delete();
+    Notification::query()->delete();
+    DB::table('agency_activity_mail_marks')->delete();
+
+    return $w;
+}
+
+function pl51nAnswer(array $w, string $status = 'changes_requested', ?string $reason = PL51N_REASON): void
+{
+    $wv = $w['wave']->ulid;
+    $c = $w['anna']->get("waves/{$wv}/markets/{$w['sk']}/concepts")->assertOk()->json('data.0');
+    $copy = (int) DB::table('wave_concept_versions')->join('wave_concepts as c', 'c.id', '=', 'wave_concept_versions.concept_id')->where('c.ulid', $c['id'])->max('wave_concept_versions.number');
+    $w['anna']->post("waves/{$wv}/markets/{$w['sk']}/concepts/{$c['id']}/answer", ['status' => $status, 'copy' => $copy, 'request_id' => (string) Str::uuid()] + ($reason === null ? [] : ['reason' => $reason]))->assertOk();
+}
+
+function pl51nComment(array $w, string $body = 'ZZ-COMMENT-MARKER-do-not-leak'): void
+{
+    $wv = $w['wave']->ulid;
+    $c = $w['anna']->get("waves/{$wv}/markets/{$w['sk']}/concepts")->assertOk()->json('data.0');
+    $w['anna']->post("waves/{$wv}/comments", ['kind' => 'concept', 'market' => $w['sk'], 'concept' => $c['id'], 'body' => $body, 'request_id' => (string) Str::uuid()])->assertCreated();
+}
+
+it('a client answer notifies the wave creator: ids and codes only, never the reason', function (): void {
+    $w = pl51nWorld();
+    pl51nAnswer($w);
+
+    $rows = Notification::query()->where('type', NotificationType::WaveClientAnswerRecorded->value)->get();
+    expect($rows)->not->toBeEmpty()
+        ->and($rows->pluck('recipient_user_id')->map(fn ($i) => (int) $i)->all())->toContain((int) $w['wave']->created_by_user_id);
+    foreach ($rows as $row) {
+        expect(array_keys($row->data))->toEqualCanonicalizing(['wave_ulid', 'brand_ulid', 'market', 'subject', 'item', 'status'])
+            ->and($row->data['wave_ulid'])->toBe($w['wave']->ulid)
+            ->and($row->data['brand_ulid'])->toBe($w['brand']->ulid)
+            ->and($row->data['status'])->toBe('changes_requested')
+            ->and(json_encode($row->toArray()))->not->toContain(PL51N_REASON);
+    }
+    Mail::assertQueued(ClientActivityMail::class);
+    Mail::assertQueued(ClientActivityMail::class, fn (ClientActivityMail $m): bool => ! str_contains(json_encode([$m->recipientName, $m->brandName, $m->waveName, $m->actionUrl]), PL51N_REASON));
+});
+
+it('an answer an agency user records on the client\'s behalf tells the agency nothing', function (): void {
+    $w = pl51nWorld();
+    $answer = (new WaveClientAnswer)->forceFill(['by_kind' => WaveClientAnswer::BY_AGENCY, 'subject_kind' => 'concept', 'status' => 'approved', 'wave_id' => $w['wave']->id]);
+    app(ClientActivityNotifier::class)->answered($answer, $w['wave']);
+
+    expect(Notification::query()->count())->toBe(0);
+    Mail::assertNothingQueued();
+});
+
+it('a client comment notifies; a reply joins the same thread; no comment text anywhere', function (): void {
+    $w = pl51nWorld();
+    pl51nComment($w);
+
+    $rows = Notification::query()->where('type', NotificationType::WaveClientCommentPosted->value)->get();
+    expect($rows)->not->toBeEmpty();
+    foreach ($rows as $row) {
+        expect(array_keys($row->data))->toEqualCanonicalizing(['wave_ulid', 'brand_ulid', 'market', 'anchor', 'comment_ulid', 'is_reply'])
+            ->and(json_encode($row->toArray()))->not->toContain('ZZ-COMMENT-MARKER');
+    }
+    Mail::assertQueued(ClientActivityMail::class);
+});
+
+it('with nobody tied to the item, every admin and manager of the agency is told', function (): void {
+    $w = pl51nWorld();
+    // The creator left the agency (another agency's user stands in for "no active member"); nobody sent the item.
+    DB::table('waves')->where('id', $w['wave']->id)->update(['created_by_user_id' => $w['otherAdmin']->id]);
+    DB::table('wave_client_concepts')->update(['put_forward_by_user_id' => null]);
+    DB::table('wave_client_comments')->delete();
+    pl51nAnswer($w);
+
+    $who = Notification::query()->where('type', NotificationType::WaveClientAnswerRecorded->value)->pluck('recipient_user_id')->map(fn ($i) => (int) $i)->all();
+    expect($who)->toContain($w['admin']->id, $w['manager']->id)
+        ->and($who)->not->toContain($w['staff']->id)
+        ->and($who)->not->toContain($w['otherAdmin']->id);
+});
+
+it('e-mail is batched: one per recipient and wave in 30 minutes, then again after the window', function (): void {
+    $w = pl51nWorld();
+    pl51nAnswer($w);
+    $first = count(Mail::queued(ClientActivityMail::class));
+    pl51nComment($w);
+    pl51nAnswer($w, 'approved', null);
+    expect(count(Mail::queued(ClientActivityMail::class)))->toBe($first)
+        ->and(Notification::query()->count())->toBeGreaterThan($first);
+
+    DB::table('agency_activity_mail_marks')->update(['last_emailed_at' => now()->subMinutes(31)]);
+    pl51nComment($w);
+    expect(count(Mail::queued(ClientActivityMail::class)))->toBe($first * 2);
+});
+
+it('a recipient who switched e-mail off still gets the in-app row, and no mail', function (): void {
+    $w = pl51nWorld();
+    $creator = (int) $w['wave']->created_by_user_id;
+    foreach ([NotificationType::WaveClientAnswerRecorded, NotificationType::WaveClientCommentPosted] as $type) {
+        NotificationPreference::factory()->state(['user_id' => $creator, 'type' => $type->value, 'channel' => NotificationChannel::Email->value])->disabled()->create();
+    }
+    pl51nAnswer($w);
+
+    expect(Notification::query()->where('recipient_user_id', $creator)->where('type', NotificationType::WaveClientAnswerRecorded->value)->count())->toBe(1);
+    $to = collect(Mail::queued(ClientActivityMail::class))->flatMap(fn ($m) => $m->to)->pluck('address')->all();
+    expect($to)->not->toContain(DB::table('users')->where('id', $creator)->value('email'));
+});
+
+it('the card-not-moved warning is in-app only, audited with literal ids, and the client is never mailed', function (): void {
+    $w = pl51nWorld();
+    $answer = (new WaveClientAnswer)->forceFill(['by_kind' => WaveClientAnswer::BY_CLIENT, 'subject_kind' => 'creator', 'market_id' => $w['skId']]);
+    app(ClientActivityNotifier::class)->cardNotMoved($answer, $w['wave'], 'beyond_selected');
+
+    expect(Notification::query()->where('type', NotificationType::WaveClientCardNotMoved->value)->count())->toBeGreaterThan(0);
+    Mail::assertNothingQueued();
+    $audit = AuditLog::query()->where('action', 'wave_client_answer.card_not_moved')->firstOrFail();
+    expect(array_keys($audit->metadata))->toEqualCanonicalizing(['wave', 'market', 'subject', 'item', 'cause'])
+        ->and($audit->metadata['cause'])->toBe('beyond_selected');
+    $clientEmails = DB::table('client_people')->pluck('email')->all();
+    Mail::assertNotQueued(ClientActivityMail::class, fn ($m): bool => $m->hasTo($clientEmails[0] ?? 'none@none.invalid'));
+});
+
+it('a notifier failure never fails the client\'s answer', function (): void {
+    $w = pl51nWorld();
+    app()->bind(ClientActivityNotifier::class, fn () => throw new RuntimeException('boom'));
+    pl51nAnswer($w);
+
+    expect(WaveClientAnswer::query()->where('status', 'changes_requested')->exists())->toBeTrue();
+});

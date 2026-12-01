@@ -10,6 +10,7 @@ use App\Modules\Strategy\Console\SweepPendingScriptImages;
 use App\Modules\Strategy\Features\CreatorsScriptsEnabled;
 use App\Modules\Strategy\Features\StrategyEnabled;
 use App\Modules\Strategy\Listeners\ReconcileWaveTrackerOnAssignmentChange;
+use App\Modules\Strategy\Models\WaveClientAnswer;
 use App\Modules\Strategy\Models\WaveClientComment;
 use App\Modules\Strategy\Models\WaveConcept;
 use App\Modules\Strategy\Models\WaveConceptDecision;
@@ -23,10 +24,14 @@ use App\Modules\Strategy\Models\WaveStrategyNote;
 use App\Modules\Strategy\Models\WaveUsp;
 use App\Modules\Strategy\Policies\WaveConceptPolicy;
 use App\Modules\Strategy\Policies\WaveStrategyPolicy;
+use App\Modules\Strategy\Services\ClientActivityNotifier;
+use App\Modules\Strategy\Services\ClientAnswerService;
+use App\Modules\Strategy\Services\ClientCommentService;
 use App\Modules\Strategy\Services\StrategyWaveMarketGuard;
 use App\Modules\Strategy\Services\StrategyWaveState;
 use App\Modules\Waves\Contracts\WaveMarketGuard;
 use App\Modules\Waves\Contracts\WaveStrategyState;
+use App\Modules\Waves\Models\Wave;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Contracts\Foundation\CachesRoutes;
 use Illuminate\Http\Request;
@@ -67,6 +72,13 @@ final class StrategyServiceProvider extends ServiceProvider
         if ($this->app->runningInConsole()) {
             $this->commands([SweepPendingConceptImages::class, SweepPendingScriptImages::class]);
         }
+        // PL-5.1 S10: after a commit, tell the agency (the listeners never fail the write: each is wrapped where it runs). The
+        // lists are static, so a provider that boots twice in one process (tests build many apps) forgets before it registers.
+        ClientAnswerService::forgetListeners();
+        ClientCommentService::forgetListeners();
+        ClientAnswerService::afterCommit(static fn (WaveClientAnswer $a, Wave $w, bool $written) => $written ? app(ClientActivityNotifier::class)->answered($a, $w) : null);
+        ClientAnswerService::afterCardNotMoved(static fn (WaveClientAnswer $a, Wave $w, string $code) => app(ClientActivityNotifier::class)->cardNotMoved($a, $w, $code));
+        ClientCommentService::afterCommit(static fn (WaveClientComment $c, Wave $w) => app(ClientActivityNotifier::class)->commented($c, $w));
         // PL-5.1 S8: an agency user's comment writes, per minute.
         RateLimiter::for('agency-comments', static fn (Request $r): Limit => Limit::perMinute(60)->by('agency-comments:'.($r->user()?->getAuthIdentifier() ?? $r->ip())));
         $this->registerRoutes();

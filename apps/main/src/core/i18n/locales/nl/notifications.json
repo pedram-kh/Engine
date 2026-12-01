@@ -43,7 +43,10 @@
       "campaign_application_accepted": "{agency_name} heeft je aanmelding voor {campaign_name} geaccepteerd.",
       "campaign_application_rejected": "Je aanmelding voor {campaign_name} is niet geselecteerd.",
       "fallback": "Je hebt een nieuwe melding.",
-      "assignment_offer_edited": "Het aanbod voor {campaign_name} is gewijzigd van {previous_amount} naar {new_amount}."
+      "assignment_offer_edited": "Het aanbod voor {campaign_name} is gewijzigd van {previous_amount} naar {new_amount}.",
+      "wave_client_answer_recorded": "De klant heeft op een golf geantwoord.",
+      "wave_client_comment_posted": "De klant heeft op een golf gereageerd.",
+      "wave_client_answer_card_not_moved": "Een antwoord van de klant verplaatste de kaart van een creator niet, omdat die al voorbij Geselecteerd is."
     },
     "preferences": {
       "title": "Meldingsinstellingen",
@@ -58,7 +61,8 @@
         "assignment": "Opdrachten",
         "jobs_board": "Vacatures",
         "creator": "Creator-account",
-        "messaging": "Berichten"
+        "messaging": "Berichten",
+        "client_portal": "Klantenportaal"
       },
       "channels": {
         "in_app": "In de app",
@@ -93,7 +97,10 @@
         "campaign_application_submitted": "Een creator meldt zich aan voor een campagne",
         "campaign_application_accepted": "Een aanmelding wordt geaccepteerd",
         "campaign_application_rejected": "Een aanmelding wordt afgewezen",
-        "assignment_offer_edited": "Het bureau wijzigt je aanbod"
+        "assignment_offer_edited": "Het bureau wijzigt je aanbod",
+        "wave_client_answer_recorded": "De klant antwoordt op een golf",
+        "wave_client_comment_posted": "De klant reageert op een golf",
+        "wave_client_answer_card_not_moved": "Een klantantwoord kan de kaart van een creator niet verplaatsen"
       }
     },
     "push": {

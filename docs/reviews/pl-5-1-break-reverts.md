@@ -26,3 +26,7 @@ Each gate is shown red by undoing the line it protects, then green again. Method
 ## S9 (Pl51NoteRepliesTest, sqlite; each change made, 1 test failed, change restored)
 
 - N1 a note reply's text added to a portal answer response; N2 the same in the portal comment list; N3 a reply to a reply allowed.
+
+## S10 (Pl51NotificationsTest, sqlite; each change made, tests failed, change restored)
+
+- M1 the "answer recorded by the client" guard removed (an agency on-behalf answer notifies): 4 failed; M2 the 30-minute claim removed: 1 failed; M3 the e-mail preference check removed: 1 failed; M4 the reason text added to the data bag: 1 failed.

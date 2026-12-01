@@ -43,7 +43,10 @@
       "campaign_application_accepted": "{agency_name} ha accettato la tua candidatura per {campaign_name}.",
       "campaign_application_rejected": "La tua candidatura per {campaign_name} non è stata accolta.",
       "fallback": "Hai una nuova notifica.",
-      "assignment_offer_edited": "L'offerta per {campaign_name} è passata da {previous_amount} a {new_amount}."
+      "assignment_offer_edited": "L'offerta per {campaign_name} è passata da {previous_amount} a {new_amount}.",
+      "wave_client_answer_recorded": "Il cliente ha risposto su un'ondata.",
+      "wave_client_comment_posted": "Il cliente ha commentato un'ondata.",
+      "wave_client_answer_card_not_moved": "Una risposta del cliente non ha spostato la scheda di un creator, perché è già oltre «Selezionato»."
     },
     "preferences": {
       "title": "Impostazioni notifiche",
@@ -58,7 +61,8 @@
         "assignment": "Incarichi",
         "jobs_board": "Bacheca lavori",
         "creator": "Account creator",
-        "messaging": "Messaggi"
+        "messaging": "Messaggi",
+        "client_portal": "Portale cliente"
       },
       "channels": {
         "in_app": "Nell'app",
@@ -93,7 +97,10 @@
         "campaign_application_submitted": "Un creator si candida a una campagna",
         "campaign_application_accepted": "Una candidatura viene accettata",
         "campaign_application_rejected": "Una candidatura viene rifiutata",
-        "assignment_offer_edited": "L'agenzia modifica la tua offerta"
+        "assignment_offer_edited": "L'agenzia modifica la tua offerta",
+        "wave_client_answer_recorded": "Il cliente risponde su un'ondata",
+        "wave_client_comment_posted": "Il cliente commenta un'ondata",
+        "wave_client_answer_card_not_moved": "Una risposta del cliente non può spostare la scheda di un creator"
       }
     },
     "push": {

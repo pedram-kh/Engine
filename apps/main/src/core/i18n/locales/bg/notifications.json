@@ -43,7 +43,10 @@
       "campaign_application_accepted": "{agency_name} прие вашата кандидатура за {campaign_name}.",
       "campaign_application_rejected": "Вашата кандидатура за {campaign_name} не беше успешна.",
       "fallback": "You have a new notification.",
-      "assignment_offer_edited": "Офертата за {campaign_name} се промени от {previous_amount} на {new_amount}."
+      "assignment_offer_edited": "Офертата за {campaign_name} се промени от {previous_amount} на {new_amount}.",
+      "wave_client_answer_recorded": "Клиентът отговори по вълна.",
+      "wave_client_comment_posted": "Клиентът коментира вълна.",
+      "wave_client_answer_card_not_moved": "Отговор на клиента не премести картата на създателя, защото тя вече е отвъд „Избран“."
     },
     "preferences": {
       "title": "Неtification settings",
@@ -58,7 +61,8 @@
         "assignment": "Задачаs",
         "jobs_board": "Обяви за работа",
         "creator": "Творец account",
-        "messaging": "Съобщения"
+        "messaging": "Съобщения",
+        "client_portal": "Клиентски портал"
       },
       "channels": {
         "in_app": "In-app",
@@ -93,7 +97,10 @@
         "campaign_application_submitted": "Създател кандидатства за кампания",
         "campaign_application_accepted": "Кандидатура е приета",
         "campaign_application_rejected": "Кандидатура е отхвърлена",
-        "assignment_offer_edited": "Агенцията променя офертата ти"
+        "assignment_offer_edited": "Агенцията променя офертата ти",
+        "wave_client_answer_recorded": "Клиентът отговаря по вълна",
+        "wave_client_comment_posted": "Клиентът коментира вълна",
+        "wave_client_answer_card_not_moved": "Отговор на клиента не може да премести карта на създател"
       }
     },
     "push": {

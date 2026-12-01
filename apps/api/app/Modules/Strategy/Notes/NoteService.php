@@ -122,7 +122,7 @@ final class NoteService
             ]);
 
             Audit::log(
-                action: AuditAction::WaveStrategyNoteCreated,
+                action: AuditAction::WaveStrategyNoteReplied,
                 actor: $actor,
                 subject: $note,
                 // Literal keys. The length, never the text.

@@ -43,7 +43,10 @@
       "campaign_application_accepted": "{agency_name} har accepterat din ansökan till {campaign_name}.",
       "campaign_application_rejected": "Din ansökan till {campaign_name} gick inte vidare.",
       "fallback": "Du har en ny avisering.",
-      "assignment_offer_edited": "Erbjudandet för {campaign_name} ändrades från {previous_amount} till {new_amount}."
+      "assignment_offer_edited": "Erbjudandet för {campaign_name} ändrades från {previous_amount} till {new_amount}.",
+      "wave_client_answer_recorded": "Kunden svarade på en våg.",
+      "wave_client_comment_posted": "Kunden kommenterade en våg.",
+      "wave_client_answer_card_not_moved": "Ett kundsvar flyttade inte en kreatörs kort, eftersom det redan är bortom Vald."
     },
     "preferences": {
       "title": "Aviseringsinställningar",
@@ -58,7 +61,8 @@
         "assignment": "Uppdrag",
         "jobs_board": "Jobbannonser",
         "creator": "Creator-konto",
-        "messaging": "Meddelanden"
+        "messaging": "Meddelanden",
+        "client_portal": "Kundportal"
       },
       "channels": {
         "in_app": "I appen",
@@ -93,7 +97,10 @@
         "campaign_application_submitted": "En creator söker en kampanj",
         "campaign_application_accepted": "En ansökan accepteras",
         "campaign_application_rejected": "En ansökan avslås",
-        "assignment_offer_edited": "Byrån ändrar ditt erbjudande"
+        "assignment_offer_edited": "Byrån ändrar ditt erbjudande",
+        "wave_client_answer_recorded": "Kunden svarar på en våg",
+        "wave_client_comment_posted": "Kunden kommenterar en våg",
+        "wave_client_answer_card_not_moved": "Ett kundsvar kan inte flytta en kreatörs kort"
       }
     },
     "push": {

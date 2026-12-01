@@ -43,7 +43,10 @@
       "campaign_application_accepted": "{agency_name} hyväksyi hakemuksesi työhön {campaign_name}.",
       "campaign_application_rejected": "Hakemuksesi työhön {campaign_name} ei tullut valituksi.",
       "fallback": "You have a new notification.",
-      "assignment_offer_edited": "Tarjous kampanjaan {campaign_name} muuttui: {previous_amount} → {new_amount}."
+      "assignment_offer_edited": "Tarjous kampanjaan {campaign_name} muuttui: {previous_amount} → {new_amount}.",
+      "wave_client_answer_recorded": "Asiakas vastasi aaltoon.",
+      "wave_client_comment_posted": "Asiakas kommentoi aaltoa.",
+      "wave_client_answer_card_not_moved": "Asiakkaan vastaus ei siirtänyt tekijäkorttia, koska se on jo Valittu-vaiheen jälkeen."
     },
     "preferences": {
       "title": "Eitification settings",
@@ -58,7 +61,8 @@
         "assignment": "Tehtäväs",
         "jobs_board": "Työpaikat",
         "creator": "Luoja account",
-        "messaging": "Viestit"
+        "messaging": "Viestit",
+        "client_portal": "Asiakasportaali"
       },
       "channels": {
         "in_app": "In-app",
@@ -93,7 +97,10 @@
         "campaign_application_submitted": "Sisällöntuottaja hakee kampanjaan",
         "campaign_application_accepted": "Hakemus hyväksytään",
         "campaign_application_rejected": "Hakemus hylätään",
-        "assignment_offer_edited": "Toimisto muuttaa tarjoustasi"
+        "assignment_offer_edited": "Toimisto muuttaa tarjoustasi",
+        "wave_client_answer_recorded": "Asiakas vastaa aaltoon",
+        "wave_client_comment_posted": "Asiakas kommentoi aaltoa",
+        "wave_client_answer_card_not_moved": "Asiakkaan vastaus ei voi siirtää tekijäkorttia"
       }
     },
     "push": {

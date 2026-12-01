@@ -43,7 +43,10 @@
       "campaign_application_accepted": "{agency_name} accepted your application for {campaign_name}.",
       "campaign_application_rejected": "Your application for {campaign_name} was not successful.",
       "fallback": "You have a new notification.",
-      "assignment_offer_edited": "The offer for {campaign_name} changed from {previous_amount} to {new_amount}."
+      "assignment_offer_edited": "The offer for {campaign_name} changed from {previous_amount} to {new_amount}.",
+      "wave_client_answer_recorded": "The client answered on a wave.",
+      "wave_client_comment_posted": "The client commented on a wave.",
+      "wave_client_answer_card_not_moved": "A client answer did not move a creator card, because it is already past Selected."
     },
     "preferences": {
       "title": "Notification settings",
@@ -58,7 +61,8 @@
         "assignment": "Assignments",
         "jobs_board": "Jobs board",
         "creator": "Creator account",
-        "messaging": "Messages"
+        "messaging": "Messages",
+        "client_portal": "Client portal"
       },
       "channels": {
         "in_app": "In-app",
@@ -93,7 +97,10 @@
         "campaign_application_submitted": "A creator applies to a campaign",
         "campaign_application_accepted": "An application is accepted",
         "campaign_application_rejected": "An application is declined",
-        "assignment_offer_edited": "The agency changes your offer"
+        "assignment_offer_edited": "The agency changes your offer",
+        "wave_client_answer_recorded": "The client answers on a wave",
+        "wave_client_comment_posted": "The client comments on a wave",
+        "wave_client_answer_card_not_moved": "A client answer cannot move a creator card"
       }
     },
     "push": {

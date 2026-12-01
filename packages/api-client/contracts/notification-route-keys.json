@@ -31,6 +31,9 @@
     "assignment.cancelled": { "bag": ["campaign_ulid"], "push": [] },
     "message.received_by_agency": { "bag": ["campaign_ulid"], "push": [] },
     "message.relationship_received_by_agency": { "bag": ["thread_ulid"], "push": [] },
-    "campaign_application.submitted": { "bag": ["campaign_ulid"], "push": [] }
+    "campaign_application.submitted": { "bag": ["campaign_ulid"], "push": [] },
+    "wave_client_answer.recorded": { "bag": ["brand_ulid", "wave_ulid"], "push": [] },
+    "wave_client_comment.posted": { "bag": ["brand_ulid", "wave_ulid"], "push": [] },
+    "wave_client_answer.card_not_moved": { "bag": ["brand_ulid", "wave_ulid"], "push": [] }
   }
 }

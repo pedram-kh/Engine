@@ -10,6 +10,7 @@ use App\Modules\Strategy\Models\WaveClientAnswer;
 use App\Modules\Strategy\Services\ClientActor;
 use App\Modules\Strategy\Services\ClientAnswerService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Mail;
 use Laravel\Pennant\Feature;
 use Tests\Support\CreatorFixtures as F;
 use Tests\Support\SharingFixtures as Sh;
@@ -26,6 +27,8 @@ uses(TestCase::class, RefreshDatabase::class);
 
 function pl51Slot(): array
 {
+    // A client answer now e-mails the agency (PL-5.1 S10): catch it, as every notifier test does.
+    Mail::fake();
     $w = Sh::world();
     $c = F::invitee($w['campaign']);
     $a = CampaignAssignment::query()->withoutGlobalScopes()->where('creator_id', $c->id)->firstOrFail();

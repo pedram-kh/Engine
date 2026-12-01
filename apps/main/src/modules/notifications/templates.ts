@@ -54,7 +54,12 @@ export type NotificationRecipientRole = 'creator' | 'agency'
 export type NotificationReach = NotificationRecipientRole | 'both'
 
 /** The Ch3b prefs-UI category a live type is grouped under. */
-export type NotificationPreferenceGroup = 'assignment' | 'jobs_board' | 'creator' | 'messaging'
+export type NotificationPreferenceGroup =
+  | 'assignment'
+  | 'jobs_board'
+  | 'creator'
+  | 'messaging'
+  | 'client_portal'
 
 /**
  * A live type's preferences row: the group it appears under and the channels it
@@ -81,7 +86,12 @@ interface NotificationPreferenceDefinition {
  * (the shared contract `packages/api-client/contracts/notification-route-keys.json`
  * lists them per type; the registry parity spec pins this file to it).
  */
-export type RouteIdKey = 'assignment_ulid' | 'campaign_ulid' | 'thread_ulid'
+export type RouteIdKey =
+  | 'assignment_ulid'
+  | 'campaign_ulid'
+  | 'thread_ulid'
+  | 'brand_ulid'
+  | 'wave_ulid'
 
 /**
  * Where a tap on a notification lands (AH-103). A REQUIRED field on every live
@@ -196,6 +206,12 @@ const TO_ASSIGNMENT_CHAT: NotificationDestination = {
   name: 'creator.assignment.detail',
   params: { ulid: 'assignment_ulid' },
   query: { focus: 'messages' },
+}
+// PL-5.1 S10 — a wave's strategy page, where the brand's answers and comments are read.
+const TO_WAVE_STRATEGY: NotificationDestination = {
+  kind: 'route',
+  name: 'strategy.index',
+  params: { ulid: 'brand_ulid', waveUlid: 'wave_ulid' },
 }
 const campaignTab = (tab: string): NotificationDestination => ({
   kind: 'route',
@@ -405,6 +421,27 @@ const LIVE_TYPES: Partial<Record<NotificationType, LiveNotificationType>> = {
     },
     preference: { group: 'jobs_board', channels: IN_APP_EMAIL_PUSH },
   },
+  // PL-5.1 S10 (ruling 14) — what the brand's people do on a shared wave. Agency-only; the row carries ids and codes, never what the
+  // client wrote, so the line names no one. The answer and the comment also send a batched e-mail (the preference toggles both
+  // channels); the warning that a card did not move is in-app only.
+  'wave_client_answer.recorded': {
+    templateKey: 'notifications.types.wave_client_answer_recorded',
+    recipient: 'agency',
+    destination: TO_WAVE_STRATEGY,
+    preference: { group: 'client_portal', channels: IN_APP_AND_EMAIL },
+  },
+  'wave_client_comment.posted': {
+    templateKey: 'notifications.types.wave_client_comment_posted',
+    recipient: 'agency',
+    destination: TO_WAVE_STRATEGY,
+    preference: { group: 'client_portal', channels: IN_APP_AND_EMAIL },
+  },
+  'wave_client_answer.card_not_moved': {
+    templateKey: 'notifications.types.wave_client_answer_card_not_moved',
+    recipient: 'agency',
+    destination: TO_WAVE_STRATEGY,
+    preference: { group: 'client_portal', channels: IN_APP_ONLY },
+  },
   'campaign_application.submitted': {
     templateKey: 'notifications.types.campaign_application_submitted',
     recipient: 'agency',
@@ -498,6 +535,7 @@ const PREFERENCE_GROUP_ORDER: readonly NotificationPreferenceGroup[] = [
   'jobs_board',
   'creator',
   'messaging',
+  'client_portal',
 ]
 
 /**
