@@ -176,7 +176,10 @@ test.describe('Concepts step', () => {
       await expect(card.locator('[data-test="concept-title"]')).toHaveText('Team lunch')
       await page.locator('[data-test="concept-dialog-save"]').click()
       await page.locator('[data-test="confirm-ok"]').click()
-      await expect(card.locator('[data-test="concept-status"]')).toHaveText('Awaiting client')
+      // PL-5.1 ruling 6/7: an edit no longer clears the approval; it stays on the copy
+      // that was approved and reads "changed since approval". (The confirm dialog's
+      // wording is stale until Stage 2 of PL-5.1.)
+      await expect(card.locator('[data-test="concept-status"]')).toHaveText('Approved')
       await expect(card.locator('[data-test="concept-title"]')).toHaveText('Team lunch v2')
 
       // Hostile client name and comment show as text.
