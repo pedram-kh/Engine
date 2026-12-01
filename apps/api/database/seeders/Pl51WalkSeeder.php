@@ -128,6 +128,7 @@ final class Pl51WalkSeeder extends Seeder
         $one = $concept('One Order, No Drama');
         $open = $comments->post($brand, $wave, $this->anchor($wave, ['kind' => 'concept', 'concept' => $one->ulid]), self::MARK.': can the hook be a question instead?', $anna, (string) Str::uuid());
         $comments->reply($brand, $wave, $open->ulid, 'Agree, a question reads warmer.', $ben, (string) Str::uuid());
+        $comments->reply($brand, $wave, $open->ulid, self::MARK.' (agency): thanks, we will try a question hook in the next copy.', ClientActor::agency($admin), (string) Str::uuid());
         $done = $comments->post($brand, $wave, $this->anchor($wave, ['kind' => 'concept', 'concept' => $one->ulid]), self::MARK.': the CTA is fine for us.', $ben, (string) Str::uuid());
         $comments->resolve($brand, $wave, $done->ulid, ClientActor::agency($admin));
         $copyImage = WaveConceptVersionImage::query()->whereIn('version_id', DB::table('wave_concept_versions')->where('concept_id', $one->id)->select('id'))->orderByDesc('id')->first();
