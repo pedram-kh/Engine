@@ -209,6 +209,13 @@ it('R2: the agency records a section answer on the client\'s behalf: roles, a re
         ->and($rows[0]->behalf_client_name)->toBe('Quirina')->and($rows[1]->behalf_reason)->toBe('Email from the client')
         ->and(DB::table('wave_steps')->orderBy('id')->get()->toArray())->toEqual($steps);
     S::call($w['manager'], 'POST', S::u($w, 'sections/personas/client-answer'), ['status' => 'approved', 'reason' => 'x'])->assertNotFound();   // personas need a market
+
+    // 2.1: the agency reads the standing and the history, with who.
+    $read = S::call($w['staff'], 'GET', S::u($w, 'sections-client-answers'))->assertOk()->json('data');
+    expect($read)->toHaveCount(1)->and($read[0])->toMatchArray(['section' => 'usps', 'standing' => 'changes_requested', 'changed_since_approval' => false])
+        ->and($read[0]['history'][0])->toMatchArray(['by' => 'agency', 'status' => 'changes_requested', 'behalf_reason' => 'Email from the client', 'reason' => 'Swap USP two'])
+        ->and($read[0]['history'][1])->toMatchArray(['status' => 'approved', 'client_name' => 'Quirina'])
+        ->and($read[0]['history'][0])->not->toHaveKey('content_hash');
 });
 
 it('has a named rate limit per person on the writes', function (): void {

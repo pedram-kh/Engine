@@ -51,6 +51,7 @@ Route::middleware(['auth:web', 'tenancy.agency', 'tenancy'])
         Route::delete('notes/{note}', [NoteController::class, 'destroy'])->withTrashed()->name('waves.strategy.notes.destroy');
 
         // PL-5.1 R2 — record a section answer on the client's behalf (admin, manager).
+        Route::get('sections-client-answers', [SectionAnswerController::class, 'index'])->withTrashed()->name('waves.strategy.sections.client-answers');
         Route::post('sections/{section}/client-answer', [SectionAnswerController::class, 'record'])->whereIn('section', ['usps', 'personas', 'matrix'])->withTrashed()->name('waves.strategy.sections.client-answer');
 
         // PL-5.1 S8 — the comment threads with the brand's people (NOT the internal notes). Writes are rate limited per user.
@@ -147,6 +148,7 @@ Route::middleware(['auth:web', 'tenancy.agency', 'tenancy'])
         Route::post('concepts', [ConceptController::class, 'store'])->withTrashed()->name('waves.strategy.concepts.store');
         Route::patch('concepts/{concept}', [ConceptController::class, 'update'])->withTrashed()->name('waves.strategy.concepts.update');
         Route::delete('concepts/{concept}', [ConceptController::class, 'destroy'])->withTrashed()->name('waves.strategy.concepts.destroy');
+        Route::post('concepts/{concept}/send', [ConceptController::class, 'send'])->withTrashed()->name('waves.strategy.concepts.send');
         Route::post('concepts/{concept}/duplicate', [ConceptController::class, 'duplicate'])->withTrashed()->name('waves.strategy.concepts.duplicate');
         Route::post('concepts/{concept}/decision', [ConceptController::class, 'decide'])->withTrashed()->name('waves.strategy.concepts.decide');
         Route::get('concepts/{concept}/decisions', [ConceptController::class, 'decisionHistory'])->withTrashed()->name('waves.strategy.concepts.decisions');

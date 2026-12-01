@@ -107,6 +107,7 @@ final class WaveCreatorPresenter
     public static function decision(WaveCreatorDecision $d): array
     {
         return [
+            ...ClientAnswers::whoOf($d),
             'id' => $d->ulid,
             'status' => $d->status->value,
             'client_name' => $d->client_name,

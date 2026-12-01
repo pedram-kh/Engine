@@ -85,6 +85,7 @@ final class ScriptVersionPresenter
         $users = User::query()->whereIn('id', $decisions->pluck('recorded_by_user_id')->filter()->unique()->all())->pluck('name', 'id');
 
         return array_values($decisions->map(static fn (WaveScriptDecision $d): array => [
+            ...ClientAnswers::whoOf($d),
             'id' => $d->ulid,
             'status' => $d->status,
             'client_name' => $d->client_name,

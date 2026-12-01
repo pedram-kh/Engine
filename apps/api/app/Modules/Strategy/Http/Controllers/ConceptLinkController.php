@@ -53,7 +53,7 @@ final class ConceptLinkController
             return $this->refuse($request, $e);
         }
 
-        return response()->json(['data' => ConceptPresenter::link($out['link']), 'meta' => ['reset_to_awaiting' => $out['reset_to_awaiting']]], Response::HTTP_CREATED);
+        return response()->json(['data' => ConceptPresenter::link($out['link'])], Response::HTTP_CREATED);
     }
 
     public function update(Request $request, Agency $agency, Brand $brand, string $wave, string $concept, string $link): JsonResponse
@@ -80,7 +80,7 @@ final class ConceptLinkController
             return $this->refuse($request, $e);
         }
 
-        return response()->json(['data' => ConceptPresenter::link($out['link']), 'meta' => ['reset_to_awaiting' => $out['reset_to_awaiting']]]);
+        return response()->json(['data' => ConceptPresenter::link($out['link'])]);
     }
 
     public function destroy(Request $request, Agency $agency, Brand $brand, string $wave, string $concept, string $link): JsonResponse
@@ -101,6 +101,6 @@ final class ConceptLinkController
             return $this->refuse($request, $e);
         }
 
-        return response()->json(['meta' => ['reset_to_awaiting' => $reset]]);
+        return response()->json(['meta' => new \stdClass]);
     }
 }

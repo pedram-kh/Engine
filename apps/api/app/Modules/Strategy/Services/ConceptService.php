@@ -12,6 +12,7 @@ use App\Modules\Strategy\Enums\ConceptOrigin;
 use App\Modules\Strategy\Enums\ConceptStatus;
 use App\Modules\Strategy\Enums\FunnelStage;
 use App\Modules\Strategy\Enums\MatrixLevel;
+use App\Modules\Strategy\Models\WaveClientComment;
 use App\Modules\Strategy\Models\WaveConcept;
 use App\Modules\Strategy\Models\WaveConceptImage;
 use App\Modules\Strategy\Models\WaveConceptLink;
@@ -78,8 +79,14 @@ final class ConceptService
         $ids = $concepts->modelKeys();
         $latest = ClientAnswers::conceptLatest(array_values(array_map('intval', $ids)));
 
+        $copies = ConceptVersions::latestOf(array_values(array_map('intval', $ids)));
+        $open = WaveClientComment::query()->whereIn('concept_id', $ids)->whereNull('parent_id')->whereNull('deleted_at')->whereNull('resolved_at')
+            ->selectRaw('concept_id, count(*) as n')->groupBy('concept_id')->pluck('n', 'concept_id');
+
         foreach ($concepts as $concept) {
             $concept->setRelation('latestDecision', $latest[$concept->id] ?? null);
+            $concept->setRelation('latestCopy', $copies[$concept->id] ?? null);
+            $concept->setAttribute('open_client_comments', (int) ($open[$concept->id] ?? 0));
         }
 
         return $concepts;

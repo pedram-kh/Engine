@@ -8,8 +8,10 @@ use App\Modules\Strategy\Models\WaveConcept;
 use App\Modules\Strategy\Models\WaveConceptDecision;
 use App\Modules\Strategy\Models\WaveConceptImage;
 use App\Modules\Strategy\Models\WaveConceptLink;
+use App\Modules\Strategy\Services\ClientAnswers;
 use App\Modules\Strategy\Services\ConceptLinkRules;
 use App\Modules\Strategy\Services\ConceptService;
+use App\Modules\Strategy\Services\ConceptVersions;
 use App\Modules\Waves\Models\Wave;
 
 /**
@@ -22,11 +24,12 @@ final class ConceptPresenter
     /**
      * @return array<string, mixed>
      */
-    public static function concept(WaveConcept $concept, Wave $wave, string $agencyUlid, string $brandUlid, bool $resetToAwaiting = false): array
+    public static function concept(WaveConcept $concept, Wave $wave, string $agencyUlid, string $brandUlid): array
     {
         $base = '/api/v1/agencies/'.$agencyUlid.'/brands/'.$brandUlid.'/waves/'.$wave->ulid.'/strategy/concepts/'.$concept->ulid;
         $persona = $concept->persona;
 
+        $copy = $concept->relationLoaded('latestCopy') ? $concept->getRelation('latestCopy') : null;
         $latest = $concept->relationLoaded('latestDecision') ? $concept->getRelation('latestDecision') : null;
 
         return [
@@ -57,7 +60,15 @@ final class ConceptPresenter
                 'images' => $concept->images->map(static fn (WaveConceptImage $i): array => self::image($i, $base))->values()->all(),
                 'links' => $concept->links->map(static fn (WaveConceptLink $l): array => self::link($l))->values()->all(),
                 'decision' => $latest instanceof WaveConceptDecision ? self::decision($latest) : null,
-                'reset_to_awaiting' => $resetToAwaiting,
+                // PL-5.1 2.3: where this concept stands with the client. `copy` is the newest frozen copy (what the client reads); `unsent`
+                // is true when the live concept differs from it (or nothing was sent yet); `changed_since_approval` only when approved.
+                'client' => [
+                    'copy' => $copy === null ? null : (int) $copy->number,
+                    'sent_at' => $copy === null ? null : $copy->made_at->toIso8601String(),
+                    'unsent' => $copy === null || $copy->content_hash !== ConceptVersions::liveHash($concept),
+                    'changed_since_approval' => $concept->status->value === 'approved' && ConceptVersions::changedSince($concept, $copy),
+                    'open_comments' => (int) $concept->getAttribute('open_client_comments'),
+                ],
                 'created_at' => $concept->created_at->toIso8601String(),
                 'updated_at' => $concept->updated_at->toIso8601String(),
             ],
@@ -94,6 +105,7 @@ final class ConceptPresenter
     public static function decision(WaveConceptDecision $d): array
     {
         return [
+            ...ClientAnswers::whoOf($d),
             'id' => $d->ulid,
             'status' => $d->status->value,
             'client_name' => $d->client_name,

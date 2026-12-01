@@ -11,6 +11,7 @@ use App\Modules\Portal\Services\SharedWaveView;
 use App\Modules\Strategy\Http\Controllers\Concerns\ResolvesStrategyRoute;
 use App\Modules\Strategy\Models\WaveConcept;
 use App\Modules\Strategy\Services\ClientActor;
+use App\Modules\Strategy\Services\ClientAnswers;
 use App\Modules\Strategy\Services\ClientAnswerService;
 use App\Modules\Strategy\Services\StrategyRuleViolation;
 use Illuminate\Http\JsonResponse;
@@ -28,6 +29,35 @@ final class SectionAnswerController
     use ResolvesStrategyRoute;
 
     public function __construct(private readonly ClientAnswerService $answers, private readonly SharedWaveView $view) {}
+
+    /** The standing and history of each section answered so far, for the agency's three strategy steps. */
+    public function index(Request $request, Agency $agency, Brand $brand, string $wave): JsonResponse
+    {
+        if ($off = $this->flagOff($request)) {
+            return $off;
+        }
+        $this->assertBrand($brand, $agency);
+        $model = $this->findWave($wave, $agency, $brand);
+        Gate::authorize('view', WaveConcept::class);
+
+        $groups = [];
+        foreach (ClientAnswers::sectionRows($model->id) as $row) {
+            $groups[$row['section'].'|'.($row['market'] ?? '')][] = $row;
+        }
+        $out = [];
+        foreach ($groups as $rows) {
+            $first = $rows[0];
+            $standing = $first['status'] === 'withdrawn' ? null : $first['status'];
+            $now = $this->view->sectionHash($model, $first['section'], $first['market']);
+            $out[] = [
+                'section' => $first['section'], 'market' => $first['market'], 'standing' => $standing,
+                'changed_since_approval' => $standing === 'approved' && $now !== null && $now !== $first['content_hash'],
+                'history' => array_map(static fn (array $r): array => array_diff_key($r, ['content_hash' => 1]), $rows),
+            ];
+        }
+
+        return response()->json(['data' => $out]);
+    }
 
     public function record(Request $request, Agency $agency, Brand $brand, string $wave, string $section): JsonResponse
     {

@@ -11,7 +11,9 @@ use App\Modules\Strategy\Models\WaveClientAnswer;
 use App\Modules\Strategy\Models\WaveConceptDecision;
 use App\Modules\Strategy\Models\WaveCreatorDecision;
 use App\Modules\Strategy\Models\WaveScriptDecision;
+use App\Modules\Waves\Models\WaveMarket;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Collection as SupportCollection;
 use Illuminate\Support\Facades\DB;
 
@@ -253,6 +255,51 @@ final class ClientAnswers
     {
         return WaveScriptDecision::query()->where('script_id', $scriptId)->delete()
             + WaveClientAnswer::query()->where('subject_kind', 'script')->where('script_id', $scriptId)->delete();
+    }
+
+    /**
+     * PL-5.1 2.1: who an answer is from, for the agency screens. `by` is client (the client person's name is in `client_name`), or agency
+     * (recorded on the client's behalf: `behalf_reason` is why, `client_name` is who at the client said it, if anyone). `answer_status`
+     * keeps `withdrawn` (an undone answer) which the legacy `status` hides.
+     *
+     * @return array{by: string, behalf_reason: ?string, answer_status: string, copy: ?int}
+     */
+    public static function whoOf(Model $d): array
+    {
+        $by = (string) $d->getAttribute('by_kind');
+        $copy = $d->getAttribute('copy');
+
+        return [
+            'by' => $by === WaveClientAnswer::BY_CLIENT ? 'client' : 'agency',
+            'behalf_reason' => $d->getAttribute('behalf_reason'),
+            'answer_status' => (string) ($d->getAttribute('answer_status') ?? ''),
+            'copy' => $copy === null ? null : (int) $copy,
+        ];
+    }
+
+    /**
+     * Every section answer of a wave (USPs, personas, matrix), newest first, shaped for the agency screens (PL-5.1 2.1).
+     *
+     * @return list<array<string, mixed>>
+     */
+    public static function sectionRows(int $waveId): array
+    {
+        $rows = WaveClientAnswer::query()->where('subject_kind', 'section')->where('wave_id', $waveId)->orderByDesc('id')->get();
+        $shaped = self::shape(array_values($rows->all()));
+        $markets = WaveMarket::query()->whereIn('id', $rows->pluck('market_id')->filter()->unique()->all())->pluck('ulid', 'id');
+        $out = [];
+        foreach ($rows as $r) {
+            $s = $shaped[$r->id];
+            $out[] = [
+                'id' => $r->ulid, 'section' => (string) $r->section_key, 'market' => $r->market_id === null ? null : ($markets[$r->market_id] ?? null),
+                'status' => (string) $r->status, 'content_hash' => $r->content_hash, 'by' => $r->by_kind === WaveClientAnswer::BY_CLIENT ? 'client' : 'agency',
+                'client_name' => $s['attrs']['client_name'], 'behalf_reason' => $r->behalf_reason,
+                'reason' => $r->status === 'approved' ? $s['attrs']['note'] : $s['attrs']['comment'],
+                'recorded_by' => $s['user']?->name, 'recorded_at' => $r->answered_at->toIso8601String(),
+            ];
+        }
+
+        return $out;
     }
 
     // ---- mapping: an answers row shaped like a legacy decision row ----

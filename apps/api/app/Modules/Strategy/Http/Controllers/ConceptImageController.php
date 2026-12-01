@@ -88,7 +88,7 @@ final class ConceptImageController
         $base = '/api/v1/agencies/'.$agency->ulid.'/brands/'.$brand->ulid.'/waves/'.$model->ulid.'/strategy/concepts/'.$concept;
 
         return response()->json(
-            ['data' => ConceptPresenter::image($out['image'], $base), 'meta' => ['reset_to_awaiting' => $out['reset_to_awaiting']]],
+            ['data' => ConceptPresenter::image($out['image'], $base)],
             Response::HTTP_CREATED,
         );
     }
@@ -111,7 +111,7 @@ final class ConceptImageController
             return $this->refuse($request, $e);
         }
 
-        return response()->json(['meta' => ['reset_to_awaiting' => $reset]]);
+        return response()->json(['meta' => new \stdClass]);
     }
 
     public function file(Request $request, Agency $agency, Brand $brand, string $wave, string $concept, string $image): StreamedResponse|JsonResponse

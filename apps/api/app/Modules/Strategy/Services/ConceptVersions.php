@@ -30,7 +30,10 @@ final class ConceptVersions
     public static function build(WaveConcept $concept): array
     {
         $concept->loadMissing(['persona', 'chips.usp', 'links']);
-        $ready = WaveConceptImage::query()->where('concept_id', $concept->id)->where('status', WaveConceptImage::READY)->orderBy('position')->orderBy('id')->get();
+        // A list read has the images loaded already: use them (no query per concept), in the same order the query gives.
+        $ready = $concept->relationLoaded('images')
+            ? $concept->images->filter(static fn (WaveConceptImage $i): bool => $i->status === WaveConceptImage::READY)->sortBy([['position', 'asc'], ['id', 'asc']])->values()
+            : WaveConceptImage::query()->where('concept_id', $concept->id)->where('status', WaveConceptImage::READY)->orderBy('position')->orderBy('id')->get();
 
         $content = [
             'v' => 1,

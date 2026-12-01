@@ -160,7 +160,7 @@ it('edits only what is sent; a no-op writes nothing, audits nothing; an edit nev
     $audits = AuditLog::query()->count();
 
     $same = S::call($w['staff'], 'PATCH', S::u($w, "concepts/{$id}"), ['title' => 'One Order, No Drama', 'hook' => 'Old hook'])->assertOk()->json('data.attributes');
-    expect($same['status'])->toBe('approved')->and($same['reset_to_awaiting'])->toBeFalse()->and(AuditLog::query()->count())->toBe($audits);
+    expect($same['status'])->toBe('approved')->and($same)->not->toHaveKey('reset_to_awaiting')->and(AuditLog::query()->count())->toBe($audits);
 
     $changed = S::call($w['staff'], 'PATCH', S::u($w, "concepts/{$id}"), ['hook' => 'New hook', 'cta' => 'Order now'])->assertOk()->json('data.attributes');
     expect($changed['hook'])->toBe('New hook')->and($changed['cta'])->toBe('Order now')->and($changed['title'])->toBe('One Order, No Drama');
@@ -180,11 +180,11 @@ it('Q6 (PL-5.1 D5): editing an Approved concept NEVER changes the approval; Chan
     C::decide($w, $red, 'changes_requested')->assertOk();
 
     expect(S::call($w['staff'], 'PATCH', S::u($w, "concepts/{$approved}"), ['payoff' => 'x'])->json('data.attributes'))
-        ->toMatchArray(['status' => 'approved', 'reset_to_awaiting' => false]);
+        ->toMatchArray(['status' => 'approved']);
     expect(S::call($w['staff'], 'PATCH', S::u($w, "concepts/{$red}"), ['payoff' => 'x'])->json('data.attributes'))
-        ->toMatchArray(['status' => 'changes_requested', 'reset_to_awaiting' => false]);
+        ->toMatchArray(['status' => 'changes_requested']);
     expect(S::call($w['staff'], 'PATCH', S::u($w, "concepts/{$awaiting}"), ['payoff' => 'x'])->json('data.attributes'))
-        ->toMatchArray(['status' => 'awaiting', 'reset_to_awaiting' => false]);
+        ->toMatchArray(['status' => 'awaiting']);
 
     expect(WaveClientAnswer::query()->count())->toBe(2)
         ->and(S::call($w['admin'], 'GET', S::u($w, "concepts/{$approved}/decisions"))->json('data'))->toHaveCount(1);

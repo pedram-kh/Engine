@@ -119,22 +119,22 @@ it('Q6 (PL-5.1 D5): adding, editing and removing a link never change an approval
     $status = fn (): string => (string) DB::table('wave_concepts')->value('status');
 
     C::decide($w, $id, 'approved')->assertOk();
-    S::call($w['staff'], 'PATCH', linkUrl($w, $id, $link), ['url' => 'https://example.com/a', 'title' => 'A'])->assertOk()->assertJsonPath('meta.reset_to_awaiting', false);
+    S::call($w['staff'], 'PATCH', linkUrl($w, $id, $link), ['url' => 'https://example.com/a', 'title' => 'A'])->assertOk()->assertJsonMissingPath('meta.reset_to_awaiting');
     expect($status())->toBe('approved');
 
-    S::call($w['staff'], 'PATCH', linkUrl($w, $id, $link), ['title' => 'B'])->assertOk()->assertJsonPath('meta.reset_to_awaiting', false);
-    expect($status())->toBe('approved');
-
-    C::decide($w, $id, 'approved')->assertOk();
-    S::call($w['staff'], 'POST', linkUrl($w, $id), ['url' => 'https://example.com/c', 'title' => 'C'])->assertCreated()->assertJsonPath('meta.reset_to_awaiting', false);
+    S::call($w['staff'], 'PATCH', linkUrl($w, $id, $link), ['title' => 'B'])->assertOk()->assertJsonMissingPath('meta.reset_to_awaiting');
     expect($status())->toBe('approved');
 
     C::decide($w, $id, 'approved')->assertOk();
-    S::call($w['staff'], 'DELETE', linkUrl($w, $id, $link))->assertOk()->assertJsonPath('meta.reset_to_awaiting', false);
+    S::call($w['staff'], 'POST', linkUrl($w, $id), ['url' => 'https://example.com/c', 'title' => 'C'])->assertCreated()->assertJsonMissingPath('meta.reset_to_awaiting');
+    expect($status())->toBe('approved');
+
+    C::decide($w, $id, 'approved')->assertOk();
+    S::call($w['staff'], 'DELETE', linkUrl($w, $id, $link))->assertOk()->assertJsonMissingPath('meta.reset_to_awaiting');
     expect($status())->toBe('approved');
 
     C::decide($w, $id, 'changes_requested')->assertOk();
-    S::call($w['staff'], 'POST', linkUrl($w, $id), ['url' => 'https://example.com/d', 'title' => 'D'])->assertCreated()->assertJsonPath('meta.reset_to_awaiting', false);
+    S::call($w['staff'], 'POST', linkUrl($w, $id), ['url' => 'https://example.com/d', 'title' => 'D'])->assertCreated()->assertJsonMissingPath('meta.reset_to_awaiting');
     expect($status())->toBe('changes_requested');
 });
 

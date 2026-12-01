@@ -292,7 +292,7 @@ it('delete: the object and its thumbnail go first, then the row; a decided conce
     $keys = [$row->storage_key, $row->thumb_key];
     C::decide($w, $id, 'approved')->assertOk();
 
-    S::call($w['staff'], 'DELETE', S::u($w, "concepts/{$id}/images/{$image}"))->assertOk()->assertJsonPath('meta.reset_to_awaiting', false);
+    S::call($w['staff'], 'DELETE', S::u($w, "concepts/{$id}/images/{$image}"))->assertOk()->assertJsonMissingPath('meta.reset_to_awaiting');
     // PL-5.1 ruling 6: the approval (made here on the client's behalf) froze a copy that points at the picture, so the stored
     // object STAYS while the copy holds it ("held by a copy"); the live row is gone.
     foreach ($keys as $key) {

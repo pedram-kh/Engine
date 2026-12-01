@@ -12,6 +12,7 @@ use App\Modules\Strategy\Http\Controllers\Concerns\ResolvesStrategyRoute;
 use App\Modules\Strategy\Http\Resources\ConceptPresenter;
 use App\Modules\Strategy\Models\WaveConcept;
 use App\Modules\Strategy\Models\WaveConceptDecision;
+use App\Modules\Strategy\Services\ClientAnswerService;
 use App\Modules\Strategy\Services\ConceptDecisionService;
 use App\Modules\Strategy\Services\ConceptService;
 use App\Modules\Strategy\Services\StrategyRuleViolation;
@@ -111,7 +112,30 @@ final class ConceptController
             return $this->refuse($request, $e);
         }
 
-        return response()->json(['data' => $this->one($result['concept'], $model, $agency, $brand, $result['reset_to_awaiting'])]);
+        return response()->json(['data' => $this->one($result['concept'], $model, $agency, $brand)]);
+    }
+
+    /** PL-5.1 2.3: "Send to client" / "Send new version": freeze the live concept as the newest copy the client reads. */
+    public function send(Request $request, Agency $agency, Brand $brand, string $wave, string $concept): JsonResponse
+    {
+        if ($off = $this->flagOff($request)) {
+            return $off;
+        }
+        $this->assertBrand($brand, $agency);
+        $model = $this->findWave($wave, $agency, $brand);
+        Gate::authorize('update', WaveConcept::class);
+
+        /** @var User $actor */
+        $actor = $request->user();
+
+        try {
+            app(ClientAnswerService::class)->sendNewConceptVersion($brand, $model, $concept, $actor);
+            $fresh = $this->concepts->find($model, $concept);
+        } catch (StrategyRuleViolation $e) {
+            return $this->refuse($request, $e);
+        }
+
+        return response()->json(['data' => $this->one($fresh, $model, $agency, $brand)]);
     }
 
     public function duplicate(Request $request, Agency $agency, Brand $brand, string $wave, string $concept): JsonResponse
@@ -210,11 +234,11 @@ final class ConceptController
     }
 
     /** @return array<string, mixed> */
-    private function one(WaveConcept $concept, Wave $wave, Agency $agency, Brand $brand, bool $reset = false): array
+    private function one(WaveConcept $concept, Wave $wave, Agency $agency, Brand $brand): array
     {
         $hydrated = ConceptService::hydrate(new \Illuminate\Database\Eloquent\Collection([$concept->refresh()]))->first();
 
-        return ConceptPresenter::concept($hydrated ?? $concept, $wave, $agency->ulid, $brand->ulid, $reset);
+        return ConceptPresenter::concept($hydrated ?? $concept, $wave, $agency->ulid, $brand->ulid);
     }
 
     /**
