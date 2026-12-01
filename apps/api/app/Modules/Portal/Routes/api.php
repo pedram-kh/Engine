@@ -5,6 +5,7 @@ declare(strict_types=1);
 use App\Modules\Portal\Http\Controllers\ClientAccessController;
 use App\Modules\Portal\Http\Controllers\ClientPreviewController;
 use App\Modules\Portal\Http\Controllers\ClientSharingController;
+use App\Modules\Portal\Http\Controllers\PortalAnswerController;
 use App\Modules\Portal\Http\Controllers\PortalAuthController;
 use App\Modules\Portal\Http\Controllers\PortalImageController;
 use App\Modules\Portal\Http\Controllers\PortalWaveController;
@@ -40,6 +41,16 @@ Route::prefix('portal')->group(function (): void {
         Route::get('waves/{wave}/markets/{market}/concepts', [PortalWaveController::class, 'concepts'])->name('portal.concepts');
         Route::get('waves/{wave}/markets/{market}/creators', [PortalWaveController::class, 'creators'])->name('portal.creators');
         Route::get('waves/{wave}/markets/{market}/creators/{creator}/scripts/{script}', [PortalWaveController::class, 'script'])->name('portal.script');
+
+        // PL-5.1 S6: what the person answers. POST only; the target is resolved like the reads (one fixed 404); named rate limit.
+        Route::middleware('throttle:portal-answers')->group(function (): void {
+            Route::post('waves/{wave}/markets/{market}/concepts/{concept}/answer', [PortalAnswerController::class, 'concept'])->name('portal.concept.answer');
+            Route::post('waves/{wave}/markets/{market}/creators/{creator}/answer', [PortalAnswerController::class, 'creator'])->name('portal.creator.answer');
+            Route::post('waves/{wave}/markets/{market}/creators/{creator}/scripts/{script}/answer', [PortalAnswerController::class, 'script'])->name('portal.script.answer');
+            Route::post('waves/{wave}/usps/answer', [PortalAnswerController::class, 'section'])->defaults('section', 'usps')->name('portal.usps.answer');
+            Route::post('waves/{wave}/markets/{market}/personas/answer', [PortalAnswerController::class, 'section'])->defaults('section', 'personas')->name('portal.personas.answer');
+            Route::post('waves/{wave}/markets/{market}/matrix/answer', [PortalAnswerController::class, 'section'])->defaults('section', 'matrix')->name('portal.matrix.answer');
+        });
 
         // Images: streamed on every request, the whole chain re-checked each time (ruling 13).
         $img = 'waves/{wave}/markets/{market}';

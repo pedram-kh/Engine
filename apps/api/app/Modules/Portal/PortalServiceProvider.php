@@ -16,11 +16,14 @@ use App\Modules\Portal\Models\WaveClientShare;
 use App\Modules\Portal\Policies\ClientAccessPolicy;
 use App\Modules\Portal\Policies\ClientSharingPolicy;
 use Illuminate\Auth\EloquentUserProvider;
+use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Contracts\Foundation\CachesRoutes;
+use Illuminate\Http\Request;
 use Illuminate\Mail\Events\MessageSending;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider;
 use Laravel\Pennant\Feature;
@@ -43,6 +46,12 @@ final class PortalServiceProvider extends ServiceProvider
         Event::listen(MessageSending::class, BlockPortalMailOutsideProduction::class);
         Event::listen(ClientPersonInvited::class, SendClientInvitation::class);
         Event::listen(ClientCodeIssued::class, SendClientCode::class);
+        // PL-5.1 S6: one person's answers, per minute (a person cannot hammer a write; a retry with the same request id is free of effect).
+        RateLimiter::for('portal-answers', static function (Request $request): Limit {
+            $person = $request->attributes->get('client_person');
+
+            return Limit::perMinute(60)->by('portal-answers:'.($person instanceof ClientPerson ? $person->id : $request->ip()));
+        });
         $this->registerRoutes();
     }
 

@@ -339,6 +339,86 @@ final class SharedWaveView
         return null;
     }
 
+    // ───────────────────────────── write targets (PL-5.1 S6) ─────────────────────────────
+    // The writes resolve their target through the SAME rules as the reads: a miss, an unshared item, an unticked one, a foreign one and a
+    // no-longer-shared one are all `null`, and the controller answers the one fixed 404.
+
+    /** A concept the agency put forward, in a market whose Concepts section is shared. */
+    public function conceptTarget(Wave $wave, string $marketUlid, string $conceptUlid): ?WaveConcept
+    {
+        $market = $this->sharedMarket($wave, $marketUlid, ShareSection::Concepts);
+        if ($market === null) {
+            return null;
+        }
+        $ticked = WaveClientConcept::query()->where('wave_id', $wave->id)->where('market_id', $market->id)->pluck('concept_id');
+
+        return WaveConcept::query()->where('wave_id', $wave->id)->where('market_id', $market->id)->whereIn('id', $ticked)->where('ulid', $conceptUlid)->first();
+    }
+
+    /** A creator put forward (not erased), in a market whose Creators section is shared: the slot. The key is the tick's key, as in the reads. */
+    public function creatorTarget(Wave $wave, string $marketUlid, string $creatorKey): ?WaveCreator
+    {
+        $market = $this->sharedMarket($wave, $marketUlid, ShareSection::Creators);
+        if ($market === null) {
+            return null;
+        }
+        foreach ($this->visibleCreators($wave, $market) as [$tick, $slot]) {
+            if ($tick->ulid === $creatorKey) {
+                return $slot;
+            }
+        }
+
+        return null;
+    }
+
+    /**
+     * A script with a version sent for the creator now in its slot, with both Creators and Scripts shared.
+     *
+     * @return array{0: WaveScript, 1: WaveScriptVersion}|null
+     */
+    public function scriptTarget(Wave $wave, string $marketUlid, string $creatorKey, string $scriptUlid): ?array
+    {
+        $market = $this->sharedMarket($wave, $marketUlid, ShareSection::Scripts);
+        if ($market === null || ! $this->isShared($this->shares($wave), ShareSection::Creators, $market->id)) {
+            return null;
+        }
+        $slot = $this->creatorTarget($wave, $marketUlid, $creatorKey);
+        $script = $slot === null ? null : WaveScript::query()->where('wave_id', $wave->id)->where('market_id', $market->id)->where('wave_creator_id', $slot->id)->whereNull('archived_at')->where('ulid', $scriptUlid)->first();
+        $version = $script === null ? null : $this->latestSent($script, $slot);
+
+        return $script === null || $version === null ? null : [$script, $version];
+    }
+
+    /**
+     * The fingerprint of a shared section as the person sees it now (what a section answer is "about"), or null when it is not shared.
+     * `usps` takes no market; `personas` and `matrix` need one.
+     */
+    public function sectionHash(Wave $wave, string $section, ?string $marketUlid): ?string
+    {
+        $payload = match ($section) {
+            'usps' => $marketUlid === null ? $this->usps($wave) : null,
+            'personas' => $marketUlid === null ? null : $this->personas($wave, $marketUlid),
+            'matrix' => $marketUlid === null ? null : $this->matrix($wave, $marketUlid),
+            default => null,
+        };
+
+        return $payload === null ? null : hash('sha256', (string) json_encode(self::sorted($payload['data'] ?? $payload)));
+    }
+
+    /** @return mixed the value with every object's keys sorted (a fingerprint that does not depend on key order) */
+    private static function sorted(mixed $v): mixed
+    {
+        if (! is_array($v)) {
+            return $v;
+        }
+        $out = array_map(static fn ($x) => self::sorted($x), $v);
+        if (! array_is_list($out)) {
+            ksort($out);
+        }
+
+        return $out;
+    }
+
     // ───────────────────────────── internals ─────────────────────────────
 
     /** @return Collection<int, WaveClientShare> */

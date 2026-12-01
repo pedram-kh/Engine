@@ -13,6 +13,7 @@ use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Str;
 use Tests\Support\PortalClient;
 use Tests\Support\PortalFixtures;
 use Tests\Support\PortalWorld;
@@ -215,6 +216,13 @@ it('pins the portal route table: every route under api/v1/portal is known, and e
         'GET api/v1/portal/waves/{wave}/markets/{market}/creators/{creator}/scripts/{script}/images/{image}/file' => true,
         'GET api/v1/portal/waves/{wave}/markets/{market}/creators/{creator}/scripts/{script}/images/{image}/thumbnail' => true,
         'GET api/v1/portal/waves/{wave}/markets/{market}/creators/{creator}/photo' => true,
+        // PL-5.1 S6: what the person answers. POST only; every one needs a person.
+        'POST api/v1/portal/waves/{wave}/markets/{market}/concepts/{concept}/answer' => true,
+        'POST api/v1/portal/waves/{wave}/markets/{market}/creators/{creator}/answer' => true,
+        'POST api/v1/portal/waves/{wave}/markets/{market}/creators/{creator}/scripts/{script}/answer' => true,
+        'POST api/v1/portal/waves/{wave}/usps/answer' => true,
+        'POST api/v1/portal/waves/{wave}/markets/{market}/personas/answer' => true,
+        'POST api/v1/portal/waves/{wave}/markets/{market}/matrix/answer' => true,
     ];
     $actual = [];
     foreach (wallRoutes(true) as $r) {
@@ -386,7 +394,10 @@ it('B: a client session of one brand cannot reach another brand or another agenc
         }
         foreach ([$snacks, $other, WALL_ULID, 'junk'] as $wave) {
             $url = str_replace(['{wave}', '{market}', '{creator}', '{script}', '{concept}', '{image}'], [$wave, WALL_ULID, WALL_ULID, WALL_ULID, WALL_ULID, WALL_ULID], substr($r['uri'], strlen('api/v1/portal/')));
-            $resp = $w['anna']->get($url);
+            // PL-5.1 S6: the writes walk the same way: a valid body to a wave that is not the person's own is the same bytes.
+            $resp = $r['method'] === 'POST'
+                ? $w['anna']->post($url, ['status' => 'approved', 'copy' => 1, 'version' => 1, 'request_id' => (string) Str::uuid()])
+                : $w['anna']->get($url);
             $answers[] = [$r['key'].' '.$wave, $resp->getStatusCode(), $resp->getContent()];
         }
     }
