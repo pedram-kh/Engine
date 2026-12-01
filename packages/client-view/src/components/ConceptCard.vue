@@ -74,6 +74,7 @@ function specOf(image: CvImageRef, thumbnail: boolean): CvImageSpec {
     :style="{ '--cv-chip': colorVar(concept.persona.color_key) }"
     data-test="cv-concept"
     :data-concept="concept.id"
+    tabindex="-1"
   >
     <header class="cv-concept__head">
       <div class="cv-concept__meta">

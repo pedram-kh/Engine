@@ -109,20 +109,23 @@ function hasText(m: Record<string, string>): boolean {
 <template>
   <SectionFrame :state="state" @retry="run">
     <section v-if="data" class="cv-main" data-test="cv-script" :data-script="data.id">
-      <header class="cv-main">
-        <span class="cv-script__label">{{ t('cv.script.label') }}</span>
-        <h3 class="cv-script__title" data-test="cv-script-title">
-          {{ t('cv.script.title', { name: data.creator_name, number: data.number }) }}
-        </h3>
-        <p v-if="briefLine" class="cv-muted" data-test="cv-script-brief">{{ briefLine }}</p>
-        <p class="cv-faint" data-test="cv-script-sent">
-          {{
-            t('cv.script.sent', { version: data.version, date: formatDate(data.sent_at, locale) })
-          }}
-        </p>
+      <header class="cv-script__head">
+        <div class="cv-script__intro">
+          <span class="cv-script__label">{{ t('cv.script.label') }}</span>
+          <h3 class="cv-script__title" data-test="cv-script-title">
+            {{ t('cv.script.title', { name: data.creator_name, number: data.number }) }}
+          </h3>
+          <p v-if="briefLine" class="cv-muted" data-test="cv-script-brief">{{ briefLine }}</p>
+          <p class="cv-faint" data-test="cv-script-sent">
+            {{
+              t('cv.script.sent', { version: data.version, date: formatDate(data.sent_at, locale) })
+            }}
+          </p>
+        </div>
         <AnswerBar
           :api="api"
           kind="script"
+          layout="head"
           :target="{ kind: 'script', market, creator, script }"
           :standing="standing"
           :at="data.decision?.decided_at ?? null"

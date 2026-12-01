@@ -32,6 +32,8 @@ const props = defineProps<{
   changedSinceApproval?: boolean
   /** Whether the thing can be answered at all right now (e.g. nothing to approve yet). */
   disabled?: boolean
+  /** `footer` (concept, section), `stack` (creator: the actions in the card's right column), `head` (script: beside the title), per 13:4096. */
+  layout?: 'footer' | 'stack' | 'head'
 }>()
 const emit = defineEmits<{
   changed: []
@@ -147,7 +149,7 @@ function submitNegative(): void {
 <template>
   <footer
     class="cv-answer"
-    :class="`cv-answer--${standing}`"
+    :class="[`cv-answer--${standing}`, `cv-answer--${layout ?? 'footer'}`]"
     data-test="cv-answer"
     :data-standing="standing"
     :aria-busy="busy"

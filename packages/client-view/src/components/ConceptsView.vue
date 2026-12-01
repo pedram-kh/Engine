@@ -19,6 +19,14 @@ const { state, data, load } = useSectionData<CvConcepts>(() => props.api.concept
 })
 onMounted(load)
 watch(() => props.market, load)
+
+/** The panel's row jumps to the card (comments are on each card, not in a side list). */
+function jump(id: string): void {
+  const card = document.querySelector<HTMLElement>(`[data-concept="${CSS.escape(id)}"]`)
+  if (card === null) return
+  card.scrollIntoView({ block: 'start', behavior: 'smooth' })
+  card.focus({ preventScroll: true })
+}
 </script>
 
 <template>
@@ -68,7 +76,20 @@ watch(() => props.market, load)
           </p>
           <ol class="cv-list">
             <li v-for="c in data?.data ?? []" :key="c.id" class="cv-list__item">
-              <span class="cv-list__name">{{ c.number }}. {{ c.title }}</span>
+              <button
+                type="button"
+                class="cv-link-btn cv-list__name"
+                data-test="cv-overview-jump"
+                @click="jump(c.id)"
+              >
+                {{ c.number }}. {{ c.title }}
+              </button>
+              <span
+                v-if="c.comments.open > 0"
+                class="cv-pill cv-pill--amber"
+                data-test="cv-overview-open"
+                >{{ t('cv.comments.open', { count: c.comments.open }) }}</span
+              >
               <span
                 class="cv-status"
                 :class="{

@@ -134,17 +134,6 @@ const links = computed(() => props.creator.example_links.slice(0, 3))
         </ul>
         <span v-else class="cv-faint">{{ t('cv.creators.noExamples') }}</span>
       </div>
-      <AnswerBar
-        :api="api"
-        kind="creator"
-        :target="{ kind: 'creator', market, creator: creator.id }"
-        :standing="standing"
-        :at="creator.decision?.decided_at ?? null"
-        :by="by"
-        @changed="emit('changed')"
-        @gone="emit('gone')"
-        @unauthorized="emit('unauthorized')"
-      />
       <CommentsBox
         :api="api"
         :anchor="{ kind: 'creator', market, creator: creator.id }"
@@ -154,5 +143,17 @@ const links = computed(() => props.creator.example_links.slice(0, 3))
         @unauthorized="emit('unauthorized')"
       />
     </div>
+    <AnswerBar
+      :api="api"
+      kind="creator"
+      layout="stack"
+      :target="{ kind: 'creator', market, creator: creator.id }"
+      :standing="standing"
+      :at="creator.decision?.decided_at ?? null"
+      :by="by"
+      @changed="emit('changed')"
+      @gone="emit('gone')"
+      @unauthorized="emit('unauthorized')"
+    />
   </article>
 </template>
