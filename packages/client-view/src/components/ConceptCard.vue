@@ -10,11 +10,23 @@ import { useI18n } from 'vue-i18n'
 import type { ClientViewApi, CvImageSpec } from '../api'
 import { colorVar, safeHref } from '../format'
 import type { CvConcept, CvImageRef } from '../types'
+import type { CommentAnchor } from '../write'
 import AnswerBar from './AnswerBar.vue'
 import CommentsBox from './CommentsBox.vue'
 import ImageTiles from './ImageTiles.vue'
 
 const props = defineProps<{ api: ClientViewApi; market: string; concept: CvConcept }>()
+
+/** Where a comment on one of this concept's pictures hangs. */
+function pictureAnchor(image: CvImageRef): CommentAnchor {
+  return {
+    kind: 'picture',
+    market: props.market,
+    concept: props.concept.id,
+    pictureKind: 'concept',
+    pictureRef: image.id,
+  }
+}
 const emit = defineEmits<{ unauthorized: []; gone: []; changed: [] }>()
 const { t } = useI18n()
 
@@ -116,7 +128,9 @@ function specOf(image: CvImageRef, thumbnail: boolean): CvImageSpec {
         :api="api"
         :images="concept.images"
         :spec-of="specOf"
+        :anchor-of="pictureAnchor"
         @unauthorized="emit('unauthorized')"
+        @changed="emit('changed')"
       />
       <ul v-if="concept.links.length > 0" class="cv-links">
         <li v-for="(link, i) in concept.links" :key="`${link.url}-${i}`">

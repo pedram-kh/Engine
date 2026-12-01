@@ -155,7 +155,8 @@
     "negative": {
       "concept": "Zatraži izmjene",
       "creator": "Predloži drugog",
-      "script": "Zatraži izmjene"
+      "script": "Zatraži izmjene",
+      "section": "Zatraži izmjene"
     },
     "awaiting": {
       "concept": "Čeka vaš odgovor",
@@ -190,7 +191,8 @@
     "reasonLabel": {
       "concept": "Što treba promijeniti? (obavezno)",
       "creator": "Zašto drugi kreator? (obavezno)",
-      "script": "Što treba promijeniti? (obavezno)"
+      "script": "Što treba promijeniti? (obavezno)",
+      "section": "Što treba promijeniti? (obavezno)"
     },
     "preview": "Pregled: ništa se ne sprema.",
     "notice": {

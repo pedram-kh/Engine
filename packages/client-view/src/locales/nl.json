@@ -155,7 +155,8 @@
     "negative": {
       "concept": "Wijzigingen vragen",
       "creator": "Andere voorstellen",
-      "script": "Wijzigingen vragen"
+      "script": "Wijzigingen vragen",
+      "section": "Wijzigingen vragen"
     },
     "awaiting": {
       "concept": "Wacht op uw antwoord",
@@ -190,7 +191,8 @@
     "reasonLabel": {
       "concept": "Wat moet er veranderen? (verplicht)",
       "creator": "Waarom een andere creator? (verplicht)",
-      "script": "Wat moet er veranderen? (verplicht)"
+      "script": "Wat moet er veranderen? (verplicht)",
+      "section": "Wat moet er veranderen? (verplicht)"
     },
     "preview": "Voorbeeld: er wordt niets opgeslagen.",
     "notice": {

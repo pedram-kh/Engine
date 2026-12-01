@@ -155,7 +155,8 @@
     "negative": {
       "concept": "Prašyti pakeitimų",
       "creator": "Siūlyti kitą",
-      "script": "Prašyti pakeitimų"
+      "script": "Prašyti pakeitimų",
+      "section": "Prašyti pakeitimų"
     },
     "awaiting": {
       "concept": "Laukia jūsų atsakymo",
@@ -190,7 +191,8 @@
     "reasonLabel": {
       "concept": "Ką reikėtų pakeisti? (privaloma)",
       "creator": "Kodėl kitas kūrėjas? (privaloma)",
-      "script": "Ką reikėtų pakeisti? (privaloma)"
+      "script": "Ką reikėtų pakeisti? (privaloma)",
+      "section": "Ką reikėtų pakeisti? (privaloma)"
     },
     "preview": "Peržiūra: nieko neišsaugoma.",
     "notice": {

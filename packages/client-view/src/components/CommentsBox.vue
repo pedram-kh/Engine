@@ -7,7 +7,7 @@
  * their copy named. A comment whose text was removed says so; a former contact is named as such. Plain text only (`white-space: pre-wrap`,
  * never HTML). In the agency's preview (`api.actions` missing) it shows the counts and a disabled composer; nothing is sent.
  */
-import { computed, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import type { ClientViewApi } from '../api'
@@ -25,7 +25,12 @@ import {
 const props = defineProps<{
   api: ClientViewApi
   anchor: CommentAnchor
-  counts: CvCounts
+  /** What the page already knows; a block or picture does not, so it passes nothing and (with `eager`) asks. */
+  counts?: CvCounts
+  /** Load the threads as soon as the box is drawn (blocks and pictures have no counts of their own in the payload). */
+  eager?: boolean
+  /** Start opened (the picture viewer). */
+  startOpen?: boolean
   /** What the newest copy or version is called here ("copy" for concepts, "version" for scripts). */
   copyWord?: 'copy' | 'version'
 }>()
@@ -36,7 +41,7 @@ const MAX = 4000
 const NEAR = 3500
 const actions = computed(() => props.api.actions)
 const preview = computed(() => actions.value === undefined)
-const opened = ref(false)
+const opened = ref(props.startOpen === true)
 const loading = ref(false)
 const error = ref<string | null>(null)
 const threads = ref<CvThread[]>([])
@@ -50,7 +55,7 @@ const intent = useIntent()
 const memo = computed(() => `comment:${JSON.stringify(props.anchor)}`)
 const draft = ref(keptText.get(memo.value))
 const sub = ref('')
-const counts = computed(() => live.value ?? props.counts)
+const counts = computed(() => live.value ?? props.counts ?? { open: 0, resolved: 0 })
 const hasNew = computed(() => threads.value.some((th) => th.comments.some((c) => c.new === true)))
 const sorted = computed(() => [...threads.value])
 
@@ -79,6 +84,9 @@ async function load(): Promise<void> {
     loading.value = false
   }
 }
+onMounted(() => {
+  if ((props.eager === true || props.startOpen === true) && !preview.value) void load()
+})
 function toggle(): void {
   opened.value = !opened.value
   if (opened.value && !preview.value) void load()

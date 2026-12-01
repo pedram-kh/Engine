@@ -155,7 +155,8 @@
     "negative": {
       "concept": "Palu muudatusi",
       "creator": "Paku teist",
-      "script": "Palu muudatusi"
+      "script": "Palu muudatusi",
+      "section": "Palu muudatusi"
     },
     "awaiting": {
       "concept": "Ootab teie vastust",
@@ -190,7 +191,8 @@
     "reasonLabel": {
       "concept": "Mida tuleks muuta? (kohustuslik)",
       "creator": "Miks teine sisulooja? (kohustuslik)",
-      "script": "Mida tuleks muuta? (kohustuslik)"
+      "script": "Mida tuleks muuta? (kohustuslik)",
+      "section": "Mida tuleks muuta? (kohustuslik)"
     },
     "preview": "Eelvaade: midagi ei salvestata.",
     "notice": {

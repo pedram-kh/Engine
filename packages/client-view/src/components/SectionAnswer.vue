@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /**
- * PL-5.1: Approve section and the comments of a whole section (USPs per wave, personas and matrix per market). No frame draws this: it
+ * PL-5.1: Approve section / Request changes and the comments of a whole section (USPs per wave, personas and matrix per market). No frame draws this: it
  * is the concept footer's design, placed under the section. A section answer is shown to the agency; it never finishes a step.
  */
 import { computed } from 'vue'

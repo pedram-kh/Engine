@@ -7,15 +7,19 @@ import { nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import type { ClientViewApi, CvImageSpec } from '../api'
+import type { CommentAnchor } from '../write'
+import CommentsBox from './CommentsBox.vue'
 import CvImage from './CvImage.vue'
 
 export interface ViewerItem {
   spec: CvImageSpec
   name: string
+  /** Where a comment on this picture hangs (PL-5.1); none in a place that cannot comment. */
+  anchor?: CommentAnchor
 }
 
 const props = defineProps<{ api: ClientViewApi; items: ViewerItem[]; start: number }>()
-const emit = defineEmits<{ close: []; unauthorized: [] }>()
+const emit = defineEmits<{ close: []; unauthorized: []; changed: [] }>()
 const { t } = useI18n()
 
 const index = ref(Math.min(Math.max(props.start, 0), Math.max(props.items.length - 1, 0)))
@@ -38,7 +42,7 @@ function onKey(e: KeyboardEvent): void {
   } else if (e.key === 'ArrowRight') step(1)
   else if (e.key === 'ArrowLeft') step(-1)
   else if (e.key === 'Tab') {
-    const nodes = Array.from(dialog.value?.querySelectorAll<HTMLElement>('button') ?? [])
+    const nodes = Array.from(dialog.value?.querySelectorAll<HTMLElement>('button, textarea') ?? [])
     if (nodes.length === 0) return
     const first = nodes[0] as HTMLElement
     const last = nodes[nodes.length - 1] as HTMLElement
@@ -90,6 +94,21 @@ onBeforeUnmount(() => {
         :spec="current()!.spec"
         :alt="current()!.name"
         class="cv-viewer__img"
+        @unauthorized="emit('unauthorized')"
+      />
+    </div>
+    <div
+      v-if="current()?.anchor"
+      class="cv-viewer__comments"
+      data-test="cv-viewer-comments"
+      @keydown.esc.stop="emit('close')"
+    >
+      <CommentsBox
+        :key="`${current()?.name}${index}`"
+        :api="api"
+        :anchor="current()!.anchor!"
+        start-open
+        @changed="emit('changed')"
         @unauthorized="emit('unauthorized')"
       />
     </div>

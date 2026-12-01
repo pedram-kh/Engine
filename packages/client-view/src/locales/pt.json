@@ -155,7 +155,8 @@
     "negative": {
       "concept": "Pedir alterações",
       "creator": "Sugerir outro",
-      "script": "Pedir alterações"
+      "script": "Pedir alterações",
+      "section": "Pedir alterações"
     },
     "awaiting": {
       "concept": "À espera da sua resposta",
@@ -190,7 +191,8 @@
     "reasonLabel": {
       "concept": "O que deve mudar? (obrigatório)",
       "creator": "Porquê outro criador? (obrigatório)",
-      "script": "O que deve mudar? (obrigatório)"
+      "script": "O que deve mudar? (obrigatório)",
+      "section": "O que deve mudar? (obrigatório)"
     },
     "preview": "Pré-visualização: nada é guardado.",
     "notice": {

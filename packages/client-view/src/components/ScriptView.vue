@@ -11,6 +11,7 @@ import type { ClientViewApi, CvImageSpec } from '../api'
 import { formatDate, languageName } from '../format'
 import { useSectionData } from '../useSectionData'
 import type { CvImageRef, CvScript } from '../types'
+import type { CommentAnchor } from '../write'
 import AnswerBar from './AnswerBar.vue'
 import CommentsBox from './CommentsBox.vue'
 import ImageTiles from './ImageTiles.vue'
@@ -66,6 +67,18 @@ const standing = computed(() => {
 const by = computed(() =>
   standing.value === 'awaiting' ? null : (data.value?.history[0]?.by ?? null),
 )
+/** Where a comment on one of this script's pictures hangs. */
+function pictureAnchor(image: CvImageRef): CommentAnchor {
+  return {
+    kind: 'picture',
+    market: props.market,
+    creator: props.creator,
+    script: props.script,
+    pictureKind: 'script',
+    pictureRef: image.id,
+  }
+}
+
 /** An answer reloads this script quietly and tells the creators list (its pills and counts) to do the same. */
 async function answered(): Promise<void> {
   await load(true)
@@ -187,10 +200,30 @@ function hasText(m: Record<string, string>): boolean {
             :api="api"
             :images="hook.images"
             :spec-of="specOf"
+            :anchor-of="pictureAnchor"
             wide
             @unauthorized="emit('unauthorized')"
+            @changed="emit('changed')"
           />
         </div>
+        <CommentsBox
+          v-if="hook.ref"
+          :api="api"
+          :anchor="{
+            kind: 'script_line',
+            market,
+            creator,
+            script,
+            blockKind: 'hook',
+            blockRef: hook.ref,
+          }"
+          eager
+          copy-word="version"
+          data-test="cv-hook-comments"
+          @changed="answered"
+          @gone="emit('gone')"
+          @unauthorized="emit('unauthorized')"
+        />
       </article>
 
       <article
@@ -250,10 +283,30 @@ function hasText(m: Record<string, string>): boolean {
             :api="api"
             :images="line.images"
             :spec-of="specOf"
+            :anchor-of="pictureAnchor"
             wide
             @unauthorized="emit('unauthorized')"
+            @changed="emit('changed')"
           />
         </div>
+        <CommentsBox
+          v-if="line.ref"
+          :api="api"
+          :anchor="{
+            kind: 'script_line',
+            market,
+            creator,
+            script,
+            blockKind: 'line',
+            blockRef: line.ref,
+          }"
+          eager
+          copy-word="version"
+          data-test="cv-line-comments"
+          @changed="answered"
+          @gone="emit('gone')"
+          @unauthorized="emit('unauthorized')"
+        />
       </article>
       <CommentsBox
         :api="api"

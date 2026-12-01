@@ -155,7 +155,8 @@
     "negative": {
       "concept": "Požádat o změny",
       "creator": "Navrhnout jiného",
-      "script": "Požádat o změny"
+      "script": "Požádat o změny",
+      "section": "Požádat o změny"
     },
     "awaiting": {
       "concept": "Čeká na vaši odpověď",
@@ -190,7 +191,8 @@
     "reasonLabel": {
       "concept": "Co se má změnit? (povinné)",
       "creator": "Proč jiný tvůrce? (povinné)",
-      "script": "Co se má změnit? (povinné)"
+      "script": "Co se má změnit? (povinné)",
+      "section": "Co se má změnit? (povinné)"
     },
     "preview": "Náhled: nic se neukládá.",
     "notice": {

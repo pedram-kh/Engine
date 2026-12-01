@@ -155,7 +155,8 @@
     "negative": {
       "concept": "Pyydä muutoksia",
       "creator": "Ehdota toista",
-      "script": "Pyydä muutoksia"
+      "script": "Pyydä muutoksia",
+      "section": "Pyydä muutoksia"
     },
     "awaiting": {
       "concept": "Odottaa vastaustasi",
@@ -190,7 +191,8 @@
     "reasonLabel": {
       "concept": "Mitä pitäisi muuttaa? (pakollinen)",
       "creator": "Miksi toinen tekijä? (pakollinen)",
-      "script": "Mitä pitäisi muuttaa? (pakollinen)"
+      "script": "Mitä pitäisi muuttaa? (pakollinen)",
+      "section": "Mitä pitäisi muuttaa? (pakollinen)"
     },
     "preview": "Esikatselu: mitään ei tallenneta.",
     "notice": {

@@ -155,7 +155,8 @@
     "negative": {
       "concept": "Poproś o zmiany",
       "creator": "Zaproponuj innego",
-      "script": "Poproś o zmiany"
+      "script": "Poproś o zmiany",
+      "section": "Poproś o zmiany"
     },
     "awaiting": {
       "concept": "Czeka na Twoją odpowiedź",
@@ -190,7 +191,8 @@
     "reasonLabel": {
       "concept": "Co należy zmienić? (wymagane)",
       "creator": "Dlaczego inny twórca? (wymagane)",
-      "script": "Co należy zmienić? (wymagane)"
+      "script": "Co należy zmienić? (wymagane)",
+      "section": "Co należy zmienić? (wymagane)"
     },
     "preview": "Podgląd: nic nie jest zapisywane.",
     "notice": {

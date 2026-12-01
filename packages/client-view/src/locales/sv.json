@@ -155,7 +155,8 @@
     "negative": {
       "concept": "Be om ändringar",
       "creator": "Föreslå en annan",
-      "script": "Be om ändringar"
+      "script": "Be om ändringar",
+      "section": "Be om ändringar"
     },
     "awaiting": {
       "concept": "Väntar på ditt svar",
@@ -190,7 +191,8 @@
     "reasonLabel": {
       "concept": "Vad ska ändras? (obligatoriskt)",
       "creator": "Varför en annan creator? (obligatoriskt)",
-      "script": "Vad ska ändras? (obligatoriskt)"
+      "script": "Vad ska ändras? (obligatoriskt)",
+      "section": "Vad ska ändras? (obligatoriskt)"
     },
     "preview": "Förhandsvisning: inget sparas.",
     "notice": {

@@ -2,7 +2,7 @@
 /**
  * PL-5.1: the answer footer of a concept, a creator, a script or a whole section, one component for all four.
  *
- * States (13:5062): awaiting (negative button + approve button), approved (who and when, Undo), changes requested / another creator
+ * States (13:5062): awaiting (negative button + approve button; a section too, PL-5.1 R2), approved (who and when, Undo), changes requested / another creator
  * suggested (who and when, "Catalyst is revising", Undo). Any one person of the brand answers for the brand; the newest answer stands
  * and `by` says whose it is. A negative answer asks for a reason first (required); the text is kept when a send is refused or fails.
  * In the agency's preview (`api.actions` missing) every control is drawn disabled with a "preview" label and nothing is sent.
@@ -53,7 +53,6 @@ const preview = computed(() => props.api.actions === undefined)
 const locked = computed(() => preview.value || props.disabled === true || busy.value)
 const negativeLabel = computed(() => t(`cv.answer.negative.${props.kind}`))
 const approveLabel = computed(() => t(`cv.answer.approve.${props.kind}`))
-const hasNegative = computed(() => props.kind !== 'section')
 const date = computed(() => (props.at ? formatDate(props.at, locale.value) : ''))
 
 const whoText = computed(() => {
@@ -179,7 +178,7 @@ function submitNegative(): void {
         {{ t('cv.answer.undo') }}
       </button>
       <button
-        v-if="hasNegative && standing !== 'negative'"
+        v-if="standing !== 'negative'"
         type="button"
         class="cv-answer__btn cv-answer__btn--negative"
         data-test="cv-answer-negative"

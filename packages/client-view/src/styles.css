@@ -1328,3 +1328,24 @@
     display: none;
   }
 }
+
+/* PL-5.1: comments on a picture, inside the viewer (a light panel on the dark stage) and the tile's comment link. */
+.cv-viewer__comments {
+  position: relative;
+  z-index: 1;
+  width: min(640px, calc(100vw - 32px));
+  max-height: 38vh;
+  overflow: auto;
+  margin: 0 auto 8px;
+  padding: 8px 12px;
+  background: var(--cv-surface, #fff);
+  color: var(--cv-text, #1a1a1a);
+  border-radius: 10px;
+}
+.cv-tile__comment {
+  align-self: flex-start;
+  font-size: 12px;
+}
+.cv-viewer:has(.cv-viewer__comments) .cv-viewer__img {
+  max-height: calc(62vh - 140px);
+}

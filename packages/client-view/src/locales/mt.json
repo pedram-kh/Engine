@@ -155,7 +155,8 @@
     "negative": {
       "concept": "Itlob bidliet",
       "creator": "Issuġġerixxi ieħor",
-      "script": "Itlob bidliet"
+      "script": "Itlob bidliet",
+      "section": "Itlob bidliet"
     },
     "awaiting": {
       "concept": "Qed jistenna t-tweġiba tiegħek",
@@ -190,7 +191,8 @@
     "reasonLabel": {
       "concept": "X’għandu jinbidel? (meħtieġ)",
       "creator": "Għaliex kreatur ieħor? (meħtieġ)",
-      "script": "X’għandu jinbidel? (meħtieġ)"
+      "script": "X’għandu jinbidel? (meħtieġ)",
+      "section": "X’għandu jinbidel? (meħtieġ)"
     },
     "preview": "Previżjoni: ma jinżamm xejn.",
     "notice": {

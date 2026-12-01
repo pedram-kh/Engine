@@ -155,7 +155,8 @@
     "negative": {
       "concept": "Lūgt izmaiņas",
       "creator": "Ieteikt citu",
-      "script": "Lūgt izmaiņas"
+      "script": "Lūgt izmaiņas",
+      "section": "Lūgt izmaiņas"
     },
     "awaiting": {
       "concept": "Gaida jūsu atbildi",
@@ -190,7 +191,8 @@
     "reasonLabel": {
       "concept": "Kas jāmaina? (obligāti)",
       "creator": "Kāpēc cits veidotājs? (obligāti)",
-      "script": "Kas jāmaina? (obligāti)"
+      "script": "Kas jāmaina? (obligāti)",
+      "section": "Kas jāmaina? (obligāti)"
     },
     "preview": "Priekšskatījums: nekas netiek saglabāts.",
     "notice": {

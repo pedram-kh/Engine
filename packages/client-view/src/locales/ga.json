@@ -155,7 +155,8 @@
     "negative": {
       "concept": "Iarr athruithe",
       "creator": "Mol duine eile",
-      "script": "Iarr athruithe"
+      "script": "Iarr athruithe",
+      "section": "Iarr athruithe"
     },
     "awaiting": {
       "concept": "Ag fanacht le do fhreagra",
@@ -190,7 +191,8 @@
     "reasonLabel": {
       "concept": "Cad ba cheart a athrú? (riachtanach)",
       "creator": "Cén fáth cruthaitheoir eile? (riachtanach)",
-      "script": "Cad ba cheart a athrú? (riachtanach)"
+      "script": "Cad ba cheart a athrú? (riachtanach)",
+      "section": "Cad ba cheart a athrú? (riachtanach)"
     },
     "preview": "Réamhamharc: ní shábháiltear faic.",
     "notice": {

@@ -186,6 +186,8 @@ export interface CvScript extends CvFacts {
     setting: string | null
   }
   hooks: Array<{
+    /** The hook's own id from the sent version; what a comment on it hangs on (null on a version sent before refs existed). */
+    ref: string | null
     letter: string
     shot_type: string | null
     visual_description: string | null
@@ -194,6 +196,7 @@ export interface CvScript extends CvFacts {
     images: CvImageRef[]
   }>
   lines: Array<{
+    ref: string | null
     number: number
     cta: boolean
     shot_type: string | null

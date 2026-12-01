@@ -155,7 +155,8 @@
     "negative": {
       "concept": "Cere modificări",
       "creator": "Propune altul",
-      "script": "Cere modificări"
+      "script": "Cere modificări",
+      "section": "Cere modificări"
     },
     "awaiting": {
       "concept": "Așteaptă răspunsul dvs.",
@@ -190,7 +191,8 @@
     "reasonLabel": {
       "concept": "Ce trebuie schimbat? (obligatoriu)",
       "creator": "De ce alt creator? (obligatoriu)",
-      "script": "Ce trebuie schimbat? (obligatoriu)"
+      "script": "Ce trebuie schimbat? (obligatoriu)",
+      "section": "Ce trebuie schimbat? (obligatoriu)"
     },
     "preview": "Previzualizare: nu se salvează nimic.",
     "notice": {

@@ -155,7 +155,8 @@
     "negative": {
       "concept": "Módosítás kérése",
       "creator": "Másik javaslata",
-      "script": "Módosítás kérése"
+      "script": "Módosítás kérése",
+      "section": "Módosítás kérése"
     },
     "awaiting": {
       "concept": "Várja az Ön válaszát",
@@ -190,7 +191,8 @@
     "reasonLabel": {
       "concept": "Mit kell módosítani? (kötelező)",
       "creator": "Miért másik alkotó? (kötelező)",
-      "script": "Mit kell módosítani? (kötelező)"
+      "script": "Mit kell módosítani? (kötelező)",
+      "section": "Mit kell módosítani? (kötelező)"
     },
     "preview": "Előnézet: semmi sem kerül mentésre.",
     "notice": {

@@ -121,6 +121,7 @@ export const SCRIPT: CvScript = {
   },
   hooks: [
     {
+      ref: 'hook-ref-a',
       letter: 'A',
       shot_type: 'close_up',
       visual_description: 'A calendar close-up',
@@ -131,6 +132,7 @@ export const SCRIPT: CvScript = {
   ],
   lines: [
     {
+      ref: 'line-ref-1',
       number: 1,
       cta: false,
       shot_type: null,

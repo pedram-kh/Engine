@@ -155,7 +155,8 @@
     "negative": {
       "concept": "Bed om ændringer",
       "creator": "Foreslå en anden",
-      "script": "Bed om ændringer"
+      "script": "Bed om ændringer",
+      "section": "Bed om ændringer"
     },
     "awaiting": {
       "concept": "Afventer dit svar",
@@ -190,7 +191,8 @@
     "reasonLabel": {
       "concept": "Hvad skal ændres? (påkrævet)",
       "creator": "Hvorfor en anden creator? (påkrævet)",
-      "script": "Hvad skal ændres? (påkrævet)"
+      "script": "Hvad skal ændres? (påkrævet)",
+      "section": "Hvad skal ændres? (påkrævet)"
     },
     "preview": "Forhåndsvisning: intet gemmes.",
     "notice": {
