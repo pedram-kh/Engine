@@ -304,13 +304,18 @@ final class ClientAnswerService
 
         // The transaction has committed here. A listener (a notification) never fails an answer that is already stored.
         if (($result['written'] ?? false) === true && $result['answer'] instanceof WaveClientAnswer) {
-            foreach (self::$afterCommit as $listener) {
-                try {
-                    $listener($result['answer'], $wave, true);
-                } catch (\Throwable $e) {
-                    report($e);
+            // Through the connection's after-commit hook: when a caller wraps this in its own transaction, the listeners wait for THAT
+            // commit and are dropped if it rolls back (PL-5.1 threat T20). With no outer transaction they run at once.
+            $answer = $result['answer'];
+            DB::afterCommit(static function () use ($answer, $wave): void {
+                foreach (self::$afterCommit as $listener) {
+                    try {
+                        $listener($answer, $wave, true);
+                    } catch (\Throwable $e) {
+                        report($e);
+                    }
                 }
-            }
+            });
         }
 
         return $result;

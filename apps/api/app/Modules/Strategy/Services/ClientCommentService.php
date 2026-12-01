@@ -142,12 +142,15 @@ final class ClientCommentService
         if (! $row->wasRecentlyCreated) {
             return;
         }
-        foreach (self::$afterCommit as $listener) {
-            try {
-                $listener($row, $wave);
-            } catch (\Throwable $e) {
-                report($e);
+        // After the outermost commit; dropped when a caller's own transaction rolls back (PL-5.1 threat T20).
+        DB::afterCommit(static function () use ($row, $wave): void {
+            foreach (self::$afterCommit as $listener) {
+                try {
+                    $listener($row, $wave);
+                } catch (\Throwable $e) {
+                    report($e);
+                }
             }
-        }
+        });
     }
 }

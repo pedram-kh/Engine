@@ -42,3 +42,9 @@ Each gate is shown red by undoing the line it protects, then green again. Method
 ## S13 (Pl51WalkSeederTest, sqlite; each change made, 1 test failed, change restored)
 
 - W1 the edit after the approval removed (the "approved then edited" concept would not read as changed): 1 failed; W2 the guard against the database named `catalyst` weakened: 1 failed.
+
+## S14 (Pl51GatesTest, sqlite; each change made, the test run, the change restored)
+
+- B1 notifiers back to "straight after the inner commit": 1 failed (T20); B2 the suspended-agency refusal removed from `EnsurePortalAccess`: 1 failed (T13); B4 the removed-person refusal removed: 1 failed (T13); B5 the on-behalf reason requirement removed: 1 failed (T19); B6 `heldKeys` reporting nothing held: 1 failed (T17).
+- B3 the archived-brand refusal removed from `EnsurePortalAccess`: **7 passed, the gate did not go red.** Another layer in front of it (the portal's brand lookup) also refuses an archived brand, so T13 for an archived brand is held by two layers and the middleware line alone is not shown by this test. I did not find which layer it is; not weakened, recorded as is. The first version of the T13 test was itself too weak (the first refused request logged Anna out, so the later cases were refused for that reason); caught by this break-revert and fixed before commit.
+- Not broken (T10/T11, T15, T21): the sentinel assertions in those tests are guarded by "the scan is not empty" checks; I did not break a presenter line for them in S14 (S11 and S10 break-reverts cover the presenters and the notifier).
