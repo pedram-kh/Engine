@@ -101,6 +101,11 @@ const LIVE_TYPES = [
   'campaign_application.submitted',
   'campaign_application.accepted',
   'campaign_application.rejected',
+  // PL-5.1 S10 — what the brand's people do on a shared wave (agency-only): the answer, the comment, and the warning that a board card
+  // did not move. 24 → 27 templates.
+  'wave_client_answer.recorded',
+  'wave_client_comment.posted',
+  'wave_client_answer.card_not_moved',
 ] as const
 
 /** Emit-less / forward-declared types that MUST route to the fallback. */
@@ -156,7 +161,7 @@ describe('i18n notifications.* — en/pt/it parity + only-8-templated invariant'
     }
   })
 
-  it('notifications.types holds EXACTLY the 23 live templates + fallback', async () => {
+  it('notifications.types holds EXACTLY the 26 live templates + fallback', async () => {
     const en = await loadBundle('en')
     const typeKeys = Object.keys(en.notifications.types).sort()
 
@@ -185,6 +190,9 @@ describe('i18n notifications.* — en/pt/it parity + only-8-templated invariant'
       'message_received_by_creator',
       'message_relationship_received_by_agency',
       'message_relationship_received_by_creator',
+      'wave_client_answer_card_not_moved',
+      'wave_client_answer_recorded',
+      'wave_client_comment_posted',
     ]
     expect(typeKeys).toEqual(expected)
   })
@@ -265,7 +273,7 @@ describe('notifications prefs role-partition — single live-set source of truth
     }
   })
 
-  it('the known role split is honest (creator = 15 invite/review/lifecycle/messaging/jobs, agency = 5 fan-out/messaging/jobs)', () => {
+  it('the known role split is honest (creator = 15 invite/review/lifecycle/messaging/jobs, agency = 8 fan-out/messaging/jobs/client portal)', () => {
     expect([...creatorTypes].sort()).toEqual(
       [
         // AH-083 — the invite dual-emit. Creator-only by construction: the
@@ -306,6 +314,10 @@ describe('notifications prefs role-partition — single live-set source of truth
         'campaign_application.submitted',
         'message.received_by_agency',
         'message.relationship_received_by_agency',
+        // PL-5.1 S10 — what the brand's people do on a shared wave (agency-only).
+        'wave_client_answer.card_not_moved',
+        'wave_client_answer.recorded',
+        'wave_client_comment.posted',
       ].sort(),
     )
   })
@@ -338,7 +350,8 @@ describe('notifications prefs role-partition — single live-set source of truth
     ].flatMap((g) => g.types)
 
     const withEmail = rows.filter((r) => r.channels.includes('email')).map((r) => r.type)
-    expect(withEmail).toHaveLength(14)
+    // PL-5.1 S10: the answer and the comment get the batched e-mail; the card-not-moved warning is in-app only.
+    expect(withEmail).toHaveLength(16)
     // The agency-inviter mails and the account-lifecycle mails never get a switch.
     for (const type of [
       'assignment.draft_submitted',
