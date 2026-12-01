@@ -105,7 +105,7 @@ it('tenancy: a concept of another wave, brand or agency is a 404', function (): 
 
     S::call($w['admin'], 'PATCH', $url, ['title' => 'x'])->assertNotFound();
     S::call($w['admin'], 'DELETE', $url)->assertNotFound();
-    S::call($w['admin'], 'POST', $url.'/decision', ['status' => 'approved', 'client_name' => 'A'])->assertNotFound();
+    S::call($w['admin'], 'POST', $url.'/decision', ['status' => 'approved', 'reason' => 'Said so by phone', 'client_name' => 'A'])->assertNotFound();
     S::call($w['otherAdmin'], 'PATCH', S::u($w, "concepts/{$id}"), ['title' => 'x'])->assertNotFound();
     S::call($w['otherAdmin'], 'PATCH', S::url($w['otherAgency'], $w['otherBrand'], $w['otherWave'], "concepts/{$id}"), ['title' => 'x'])->assertNotFound();
     expect(DB::table('wave_concepts')->where('ulid', $id)->value('title'))->toBe('One Order, No Drama');
@@ -295,19 +295,18 @@ it('decisions: the name is required; approved takes a note and no comment; chang
     $url = S::u($w, "concepts/{$id}/decision");
 
     S::call($w['manager'], 'POST', $url, ['status' => 'approved'])->assertUnprocessable();
-    S::call($w['manager'], 'POST', $url, ['status' => 'approved', 'client_name' => '   '])->assertUnprocessable();
-    S::call($w['manager'], 'POST', $url, ['status' => 'approved', 'client_name' => 'Anna', 'comment' => 'x'])->assertUnprocessable()->assertJsonPath('errors.0.code', 'concept.decision_invalid');
-    S::call($w['manager'], 'POST', $url, ['status' => 'changes_requested', 'client_name' => 'Anna'])->assertUnprocessable()->assertJsonPath('errors.0.code', 'concept.decision_invalid');
-    S::call($w['manager'], 'POST', $url, ['status' => 'awaiting', 'client_name' => 'Anna'])->assertUnprocessable();
-    S::call($w['manager'], 'POST', $url, ['status' => 'approved', 'client_name' => str_repeat('a', 81)])->assertUnprocessable();
-    S::call($w['manager'], 'POST', $url, ['status' => 'changes_requested', 'client_name' => 'A', 'comment' => str_repeat('a', 1001)])->assertUnprocessable();
+    S::call($w['manager'], 'POST', $url, ['status' => 'approved', 'reason' => 'Said so by phone', 'client_name' => 'Anna', 'comment' => 'x'])->assertUnprocessable()->assertJsonPath('errors.0.code', 'concept.decision_invalid');
+    S::call($w['manager'], 'POST', $url, ['status' => 'changes_requested', 'reason' => 'Said so by phone', 'client_name' => 'Anna'])->assertUnprocessable()->assertJsonPath('errors.0.code', 'concept.decision_invalid');
+    S::call($w['manager'], 'POST', $url, ['status' => 'awaiting', 'reason' => 'Said so by phone', 'client_name' => 'Anna'])->assertUnprocessable();
+    S::call($w['manager'], 'POST', $url, ['status' => 'approved', 'reason' => 'Said so by phone', 'client_name' => str_repeat('a', 81)])->assertUnprocessable();
+    S::call($w['manager'], 'POST', $url, ['status' => 'changes_requested', 'reason' => 'Said so by phone', 'client_name' => 'A', 'comment' => str_repeat('a', 1001)])->assertUnprocessable();
     expect(WaveClientAnswer::query()->count())->toBe(0);
 
-    $ok = S::call($w['manager'], 'POST', $url, ['status' => 'approved', 'client_name' => 'Anna K.', 'note' => 'Love it'])->assertOk()->json('data.attributes');
+    $ok = S::call($w['manager'], 'POST', $url, ['status' => 'approved', 'reason' => 'Said so by phone', 'client_name' => 'Anna K.', 'note' => 'Love it'])->assertOk()->json('data.attributes');
     expect($ok['status'])->toBe('approved')->and($ok['decision'])->toMatchArray(['status' => 'approved', 'client_name' => 'Anna K.', 'note' => 'Love it', 'comment' => null, 'source' => 'agency'])
         ->and($ok['decision']['recorded_by']['id'])->toBe($w['manager']->ulid);
 
-    $red = S::call($w['admin'], 'POST', $url, ['status' => 'changes_requested', 'client_name' => 'Boris', 'comment' => 'Shorter hook', 'note' => 'ignored'])->assertOk()->json('data.attributes');
+    $red = S::call($w['admin'], 'POST', $url, ['status' => 'changes_requested', 'reason' => 'Said so by phone', 'client_name' => 'Boris', 'comment' => 'Shorter hook', 'note' => 'ignored'])->assertOk()->json('data.attributes');
     expect($red['status'])->toBe('changes_requested')->and($red['decision']['client_name'])->toBe('Boris')->and($red['decision']['note'])->toBeNull();
 
     $history = S::call($w['admin'], 'GET', S::u($w, "concepts/{$id}/decisions"))->assertOk()->json('data');
@@ -330,8 +329,8 @@ it('audit rows carry ids, counts and flags: never a title, card text, client nam
     $id = C::make($w, $p, ['title' => 'SECRET-TITLE-QZ', 'hook' => 'SECRET-HOOK-QZ']);
     S::call($w['staff'], 'PATCH', S::u($w, "concepts/{$id}"), ['payoff' => 'SECRET-PAYOFF-QZ'])->assertOk();
     S::call($w['staff'], 'POST', S::u($w, "concepts/{$id}/links"), ['url' => 'https://secret-link-qz.example.com/p', 'title' => 'SECRET-LINKTITLE-QZ'])->assertCreated();
-    S::call($w['manager'], 'POST', S::u($w, "concepts/{$id}/decision"), ['status' => 'approved', 'client_name' => 'SECRET-CLIENT-QZ', 'note' => 'SECRET-NOTE-QZ'])->assertOk();
-    S::call($w['manager'], 'POST', S::u($w, "concepts/{$id}/decision"), ['status' => 'changes_requested', 'client_name' => 'SECRET-CLIENT-QZ', 'comment' => 'SECRET-COMMENT-QZ'])->assertOk();
+    S::call($w['manager'], 'POST', S::u($w, "concepts/{$id}/decision"), ['status' => 'approved', 'reason' => 'Said so by phone', 'client_name' => 'SECRET-CLIENT-QZ', 'note' => 'SECRET-NOTE-QZ'])->assertOk();
+    S::call($w['manager'], 'POST', S::u($w, "concepts/{$id}/decision"), ['status' => 'changes_requested', 'reason' => 'Said so by phone', 'client_name' => 'SECRET-CLIENT-QZ', 'comment' => 'SECRET-COMMENT-QZ'])->assertOk();
     $dup = S::call($w['staff'], 'POST', S::u($w, "concepts/{$id}/duplicate"))->assertCreated()->json('data.id');
     S::call($w['admin'], 'DELETE', S::u($w, "concepts/{$dup}"))->assertNoContent();
 
@@ -463,7 +462,7 @@ it('an archived brand is read-only: every concept write is 422 wave.brand_archiv
         ['PATCH', "concepts/{$id}", ['title' => 'x']],
         ['POST', "concepts/{$id}/duplicate", []],
         ['DELETE', "concepts/{$id}", []],
-        ['POST', "concepts/{$id}/decision", ['status' => 'approved', 'client_name' => 'A']],
+        ['POST', "concepts/{$id}/decision", ['status' => 'approved', 'reason' => 'Said so by phone', 'client_name' => 'A']],
         ['POST', "concepts/{$id}/links", ['url' => 'https://example.com', 'title' => 'x']],
         ['POST', "concepts/{$id}/images/uploads/init", ['mime_type' => 'image/png', 'declared_bytes' => 10, 'original_filename' => 'a.png']],
     ] as [$method, $suffix, $body]) {

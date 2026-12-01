@@ -41,9 +41,6 @@ final class WaveCreatorDecisionService
         $name = $data['client_name'] ?? '';
         $note = $data['note'] ?? null;
         $comment = $data['comment'] ?? null;
-        if ($name === '') {
-            throw StrategyRuleViolation::creatorDecisionInvalid("The client's name is required.");
-        }
         if ($status === CreatorDecisionStatus::Approved && $comment !== null) {
             throw StrategyRuleViolation::creatorDecisionInvalid('An approval carries a note, not a comment.');
         }
@@ -55,8 +52,11 @@ final class WaveCreatorDecisionService
         }
 
         // PL-5.1 S5: written to the answers table as an on-behalf record; the board rule runs inside the answer service.
-        $reason = array_key_exists('reason', $data) ? (string) $data['reason'] : ClientActor::LEGACY_REASON;
-        $out = app(ClientAnswerService::class)->creator($brand, $wave, $slotUlid, $status->value, ClientActor::agency($actor, $reason, $name), $comment ?? $note);
+        $reason = trim((string) ($data['reason'] ?? ''));
+        if ($reason === '') {
+            throw StrategyRuleViolation::creatorDecisionInvalid('A reason is required to record an answer on the client\'s behalf.');
+        }
+        $out = app(ClientAnswerService::class)->creator($brand, $wave, $slotUlid, $status->value, ClientActor::agency($actor, $reason, $name === '' ? null : $name), $comment ?? $note);
         $slot = $this->creators->find($wave, $slotUlid);
 
         return ['decision' => ClientAnswers::creatorNewest($slot->id) ?? throw StrategyRuleViolation::conflict404(), 'slot' => $slot, 'board' => $out['board']];

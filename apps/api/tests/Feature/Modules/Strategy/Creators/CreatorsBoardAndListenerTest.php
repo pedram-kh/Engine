@@ -40,7 +40,7 @@ uses(TestCase::class, RefreshDatabase::class);
  */
 function pl31Decide(array $w, WaveCreator $slot, string $status = 'approved'): TestResponse
 {
-    $body = $status === 'approved' ? ['status' => 'approved', 'client_name' => 'Anna'] : ['status' => 'suggest_another', 'client_name' => 'Anna', 'comment' => 'someone else'];
+    $body = $status === 'approved' ? ['status' => 'approved', 'reason' => 'Said so by phone', 'client_name' => 'Anna'] : ['status' => 'suggest_another', 'reason' => 'Said so by phone', 'client_name' => 'Anna', 'comment' => 'someone else'];
 
     return S::call($w['admin'], 'POST', F::url($w, "{$slot->ulid}/decisions"), $body);
 }

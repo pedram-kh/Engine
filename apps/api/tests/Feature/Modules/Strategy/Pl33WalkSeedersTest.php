@@ -67,7 +67,7 @@ it('S2: the Nordics are one script short of done; sending the sent-back script a
     $admin = User::query()->where('email', Pl32WalkSeeder::ADMIN_EMAIL)->firstOrFail();
     $brand = $wave->brand;
     app(ScriptVersionService::class)->send($brand, $wave, $admin, $draft);
-    app(ScriptDecisionService::class)->record($brand, $wave, $admin, $draft, 2, ['status' => 'approved', 'client_name' => 'Anna K.', 'expected_latest_number' => 2]);
+    app(ScriptDecisionService::class)->record($brand, $wave, $admin, $draft, 2, ['status' => 'approved', 'reason' => 'Said so by phone', 'client_name' => 'Anna K.', 'expected_latest_number' => 2]);
 
     $after = WaveScriptStepState::readMarkets($wave)[$nor];
     expect($after['state'])->toBe('done')

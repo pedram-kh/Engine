@@ -75,9 +75,9 @@ it('B3: roles: all three agency roles manage and see; only admin and manager dec
     foreach (['admin', 'manager', 'staff'] as $role) {
         S::call($w[$role], 'GET', F::url($w))->assertOk();
     }
-    S::call($w['staff'], 'POST', F::url($w, "{$slot->ulid}/decisions"), ['status' => 'approved', 'client_name' => 'Anna'])->assertForbidden();
-    S::call($w['manager'], 'POST', F::url($w, "{$slot->ulid}/decisions"), ['status' => 'approved', 'client_name' => 'Anna'])->assertCreated();
-    S::call($w['admin'], 'POST', F::url($w, "{$slot->ulid}/decisions"), ['status' => 'approved', 'client_name' => 'Anna'])->assertCreated();
+    S::call($w['staff'], 'POST', F::url($w, "{$slot->ulid}/decisions"), ['status' => 'approved', 'reason' => 'Said so by phone', 'client_name' => 'Anna'])->assertForbidden();
+    S::call($w['manager'], 'POST', F::url($w, "{$slot->ulid}/decisions"), ['status' => 'approved', 'reason' => 'Said so by phone', 'client_name' => 'Anna'])->assertCreated();
+    S::call($w['admin'], 'POST', F::url($w, "{$slot->ulid}/decisions"), ['status' => 'approved', 'reason' => 'Said so by phone', 'client_name' => 'Anna'])->assertCreated();
     S::call($w['otherAdmin'], 'GET', F::url($w))->assertNotFound();
 });
 
@@ -273,13 +273,13 @@ it('B13: decisions: names required, Suggest another needs a comment, Approved ta
     $url = F::url($w, "{$slot->ulid}/decisions");
 
     S::call($w['admin'], 'POST', $url, ['status' => 'approved'])->assertStatus(422);
-    S::call($w['admin'], 'POST', $url, ['status' => 'suggest_another', 'client_name' => 'Anna'])->assertStatus(422)->assertJsonPath('errors.0.code', 'wave_creator.decision_invalid');
-    S::call($w['admin'], 'POST', $url, ['status' => 'approved', 'client_name' => 'Anna', 'comment' => 'no'])->assertStatus(422);
-    S::call($w['admin'], 'POST', $url, ['status' => 'approved', 'client_name' => str_repeat('x', 81)])->assertStatus(422);
-    S::call($w['admin'], 'POST', $url, ['status' => 'suggest_another', 'client_name' => 'Anna', 'comment' => str_repeat('x', 1001)])->assertStatus(422);
+    S::call($w['admin'], 'POST', $url, ['status' => 'suggest_another', 'reason' => 'Said so by phone', 'client_name' => 'Anna'])->assertStatus(422)->assertJsonPath('errors.0.code', 'wave_creator.decision_invalid');
+    S::call($w['admin'], 'POST', $url, ['status' => 'approved', 'reason' => 'Said so by phone', 'client_name' => 'Anna', 'comment' => 'no'])->assertStatus(422);
+    S::call($w['admin'], 'POST', $url, ['status' => 'approved', 'reason' => 'Said so by phone', 'client_name' => str_repeat('x', 81)])->assertStatus(422);
+    S::call($w['admin'], 'POST', $url, ['status' => 'suggest_another', 'reason' => 'Said so by phone', 'client_name' => 'Anna', 'comment' => str_repeat('x', 1001)])->assertStatus(422);
 
-    S::call($w['admin'], 'POST', $url, ['status' => 'approved', 'client_name' => '  Anna K. ', 'note' => 'lovely'])->assertCreated();
-    S::call($w['admin'], 'POST', $url, ['status' => 'suggest_another', 'client_name' => 'Anna K.', 'comment' => 'older audience', 'note' => 'ignored'])->assertCreated();
+    S::call($w['admin'], 'POST', $url, ['status' => 'approved', 'reason' => 'Said so by phone', 'client_name' => '  Anna K. ', 'note' => 'lovely'])->assertCreated();
+    S::call($w['admin'], 'POST', $url, ['status' => 'suggest_another', 'reason' => 'Said so by phone', 'client_name' => 'Anna K.', 'comment' => 'older audience', 'note' => 'ignored'])->assertCreated();
 
     $history = S::call($w['staff'], 'GET', $url)->assertOk()->json('data');
     expect(array_column($history, 'status'))->toBe(['suggest_another', 'approved'])
@@ -293,8 +293,8 @@ it('B14: no audit row holds a client name, note or comment, or a creator name', 
     $c = F::applicant($w['campaign'], creator: ['display_name' => 'Zora Unique-Name']);
     S::call($w['admin'], 'POST', F::url($w), ['market' => $w['mk']['SK'], 'creators' => [$c->ulid]])->assertCreated();
     $slot = WaveCreator::query()->firstOrFail();
-    S::call($w['admin'], 'POST', F::url($w, "{$slot->ulid}/decisions"), ['status' => 'suggest_another', 'client_name' => 'Quirina Client', 'comment' => 'secret comment words'])->assertCreated();
-    S::call($w['admin'], 'POST', F::url($w, "{$slot->ulid}/decisions"), ['status' => 'approved', 'client_name' => 'Quirina Client', 'note' => 'secret note words'])->assertCreated();
+    S::call($w['admin'], 'POST', F::url($w, "{$slot->ulid}/decisions"), ['status' => 'suggest_another', 'reason' => 'Said so by phone', 'client_name' => 'Quirina Client', 'comment' => 'secret comment words'])->assertCreated();
+    S::call($w['admin'], 'POST', F::url($w, "{$slot->ulid}/decisions"), ['status' => 'approved', 'reason' => 'Said so by phone', 'client_name' => 'Quirina Client', 'note' => 'secret note words'])->assertCreated();
     S::call($w['admin'], 'DELETE', F::url($w, $slot->ulid))->assertOk();
 
     $blob = AuditLog::query()->where('action', 'like', 'wave_creator.%')->get()->map(fn ($a) => json_encode([$a->metadata, $a->before, $a->after]))->implode(' ');

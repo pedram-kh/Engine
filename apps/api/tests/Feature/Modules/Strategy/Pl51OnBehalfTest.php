@@ -21,15 +21,21 @@ uses(TestCase::class, RefreshDatabase::class);
  * `wave_client_answer.recorded_on_behalf`, and a `reason` is accepted (optional on the wire until Stage 2; a blank one is refused).
  */
 
-it('stores the old concept call as an on-behalf answer with the fixed reason when none is sent, and the typed name as its own column', function (): void {
+it('PL-5.1 row 89: the reason is required at all three agency routes (missing or blank is 422, nothing is written), and the typed name is optional', function (): void {
     $w = S::world();
     $id = C::make($w, C::persona($w));
-    C::decide($w, $id, 'approved')->assertOk();
+    $url = S::u($w, "concepts/{$id}/decision");
+    S::call($w['manager'], 'POST', $url, ['status' => 'approved', 'client_name' => 'Anna K.'])->assertUnprocessable();
+    S::call($w['manager'], 'POST', $url, ['status' => 'approved', 'client_name' => 'Anna K.', 'reason' => '   '])->assertUnprocessable();
+    expect(WaveClientAnswer::query()->count())->toBe(0);
 
+    S::call($w['manager'], 'POST', $url, ['status' => 'approved', 'reason' => 'Said yes on the phone'])->assertOk();
     $row = WaveClientAnswer::query()->firstOrFail();
     expect($row->by_kind)->toBe('agency_on_behalf')->and($row->client_person_id)->toBeNull()
-        ->and($row->behalf_reason)->toBe(ClientActor::LEGACY_REASON)->and($row->behalf_client_name)->toBe('Anna K.')
+        ->and($row->behalf_reason)->toBe('Said yes on the phone')->and($row->behalf_client_name)->toBeNull()
         ->and($row->recorded_by_user_id)->toBe($w['manager']->id);
+
+    expect(defined(ClientActor::class.'::LEGACY_REASON'))->toBeFalse();
 });
 
 it('keeps a sent reason, and refuses a blank one (the reason is never silently empty)', function (): void {
@@ -57,7 +63,7 @@ it('creator and script calls write the same kind, and no call of the agency can 
     $c = F::applicant($w['campaign']);
     S::call($w['admin'], 'POST', F::url($w), ['market' => $w['mk']['SK'], 'creators' => [$c->ulid]])->assertCreated();
     $slot = WaveCreator::query()->firstOrFail();
-    S::call($w['admin'], 'POST', F::url($w, "{$slot->ulid}/decisions"), ['status' => 'approved', 'client_name' => 'Quirina'])->assertCreated();
+    S::call($w['admin'], 'POST', F::url($w, "{$slot->ulid}/decisions"), ['status' => 'approved', 'reason' => 'Said so by phone', 'client_name' => 'Quirina'])->assertCreated();
     S::call($w['admin'], 'POST', F::url($w, "{$slot->ulid}/decisions"), ['status' => 'suggest_another', 'client_name' => 'Quirina', 'comment' => 'Older audience', 'reason' => 'Email from the client'])->assertCreated();
 
     expect(WaveClientAnswer::query()->where('subject_kind', 'creator')->pluck('by_kind')->unique()->all())->toBe(['agency_on_behalf'])
@@ -68,7 +74,7 @@ it('creator and script calls write the same kind, and no call of the agency can 
 it('P1: the text an agency user types with an approval is the first comment of the thread and is still served in the old `note` field', function (): void {
     $w = S::world();
     $id = C::make($w, C::persona($w));
-    $res = S::call($w['manager'], 'POST', S::u($w, "concepts/{$id}/decision"), ['status' => 'approved', 'client_name' => 'Anna K.', 'note' => 'Loved the hook'])->assertOk();
+    $res = S::call($w['manager'], 'POST', S::u($w, "concepts/{$id}/decision"), ['status' => 'approved', 'reason' => 'Said so by phone', 'client_name' => 'Anna K.', 'note' => 'Loved the hook'])->assertOk();
 
     $comment = WaveClientComment::query()->firstOrFail();
     expect($comment->body)->toBe('Loved the hook')->and($comment->author_kind)->toBe('agency')->and($comment->parent_id)->toBeNull()

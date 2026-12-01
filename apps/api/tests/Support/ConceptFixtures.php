@@ -59,8 +59,8 @@ final class ConceptFixtures
     public static function decide(array $w, string $concept, string $status = 'approved', ?User $as = null): TestResponse
     {
         $body = $status === 'approved'
-            ? ['status' => 'approved', 'client_name' => 'Anna K.']
-            : ['status' => 'changes_requested', 'client_name' => 'Anna K.', 'comment' => 'Make the hook shorter.'];
+            ? ['status' => 'approved', 'reason' => 'Said so by phone', 'client_name' => 'Anna K.']
+            : ['status' => 'changes_requested', 'reason' => 'Said so by phone', 'client_name' => 'Anna K.', 'comment' => 'Make the hook shorter.'];
 
         return StrategyFixtures::call($as ?? $w['manager'], 'POST', StrategyFixtures::u($w, "concepts/{$concept}/decision"), $body);
     }

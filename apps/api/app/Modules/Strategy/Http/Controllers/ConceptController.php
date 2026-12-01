@@ -167,14 +167,14 @@ final class ConceptController
 
         $input = StrategyText::cleanInput($request->all(), ['client_name', 'note', 'comment', 'reason']);
 
-        /** @var array{status: string, client_name: string, note?: string|null, comment?: string|null} $data */
+        /** @var array{status: string, client_name?: string|null, note?: string|null, comment?: string|null} $data */
         $data = Validator::make($input, [
             'status' => ['required', 'string', Rule::in(['approved', 'changes_requested'])],
-            'client_name' => ['required', 'string', 'max:80'],
+            'client_name' => ['sometimes', 'nullable', 'string', 'max:80'],
             'note' => ['sometimes', 'nullable', 'string', 'max:'.StrategyLimits::DECISION_NOTE],
             'comment' => ['sometimes', 'nullable', 'string', 'max:'.StrategyLimits::DECISION_COMMENT],
-            // PL-5.1: why an agency user records this for the client. Optional on the wire until Stage 2; a given one must not be blank.
-            'reason' => ['sometimes', 'string', 'min:1', 'max:500'],
+            // PL-5.1 ruling 8: why an agency user records this for the client (required); who at the client said it is optional.
+            'reason' => ['required', 'string', 'min:1', 'max:500'],
         ])->validate();
 
         /** @var User $actor */

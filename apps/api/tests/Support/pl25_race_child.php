@@ -51,7 +51,7 @@ if ((int) $args['barrier'] > 0) {
 $out = ['action' => $args['action']];
 try {
     if ($args['action'] === 'decide') {
-        app(ConceptDecisionService::class)->record($brand, $wave, (string) $args['concept'], $actor, ['status' => 'approved', 'client_name' => 'Anna K.']);
+        app(ConceptDecisionService::class)->record($brand, $wave, (string) $args['concept'], $actor, ['status' => 'approved', 'reason' => 'Said so by phone', 'client_name' => 'Anna K.']);
         $out['result'] = 'ok';
     } else {
         app(WaveStepService::class)->update($brand, $wave, (string) $args['step'], $actor, ['status' => 'done']);

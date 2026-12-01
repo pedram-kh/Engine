@@ -52,7 +52,7 @@ function ssApprove(array $w, string $id): void
         S::call($w['staff'], 'POST', SF::url($w, "{$id}/versions"))->assertCreated();
         $latest = 1;
     }
-    S::call($w['admin'], 'POST', SF::url($w, "{$id}/versions/{$latest}/decision"), ['status' => 'approved', 'client_name' => 'C', 'expected_latest_number' => $latest])->assertCreated();
+    S::call($w['admin'], 'POST', SF::url($w, "{$id}/versions/{$latest}/decision"), ['status' => 'approved', 'reason' => 'Said so by phone', 'client_name' => 'C', 'expected_latest_number' => $latest])->assertCreated();
 }
 
 it('G8: step 6 per market: not started, in progress, done only when every creator has a script and every script is Approved', function (): void {
@@ -115,7 +115,7 @@ it('G8: a decision of changes requested takes the market back and the row follow
     $w = SF::world();
     $id = SF::api($w);
     ssApprove($w, $id);
-    S::call($w['admin'], 'POST', SF::url($w, "{$id}/versions/1/decision"), ['status' => 'changes_requested', 'client_name' => 'C', 'comment' => 'no', 'expected_latest_number' => 1])->assertCreated();
+    S::call($w['admin'], 'POST', SF::url($w, "{$id}/versions/1/decision"), ['status' => 'changes_requested', 'reason' => 'Said so by phone', 'client_name' => 'C', 'comment' => 'no', 'expected_latest_number' => 1])->assertCreated();
     expect(ssSk($w)[0])->toBe('in_progress')->and(ssRow($w, 'ugc.scripts')[0])->toBe('in_progress');
 });
 

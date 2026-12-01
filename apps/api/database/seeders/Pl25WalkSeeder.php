@@ -124,7 +124,7 @@ final class Pl25WalkSeeder extends Seeder
         $this->concept($bolt, $w1, $admin, 'SK', $sk2, 'Fair price, good food', [
             'funnel_stage' => 'tofu', 'funnel_note' => 'Awareness', 'angle' => 'Value without compromise', 'hook' => 'Good food does not have to cost more.',
         ]);
-        app(ConceptDecisionService::class)->record($bolt, $w1, $approved->ulid, $admin, ['status' => 'approved', 'client_name' => 'Jana Nováková', 'note' => 'Good to go.']);
+        app(ConceptDecisionService::class)->record($bolt, $w1, $approved->ulid, $admin, ['status' => 'approved', 'reason' => 'Recorded for the walk', 'client_name' => 'Jana Nováková', 'note' => 'Good to go.']);
         app(WaveStepProvisioner::class)->ensure($w1);
         $completions->mark($bolt, $w1, $admin, 'usps', null);
         $completions->mark($bolt, $w1, $admin, 'personas', WaveFactory::marketUlid($w1, 'SK'));
@@ -151,7 +151,7 @@ final class Pl25WalkSeeder extends Seeder
         $c2 = $this->concept($bolt, $w2, $admin, 'SK', $p2, 'Saturday for four', [
             'funnel_stage' => 'mofu', 'funnel_note' => 'Consideration', 'angle' => 'The family order', 'hook' => 'Saturday, sorted.',
         ]);
-        app(ConceptDecisionService::class)->record($bolt, $w2, $c2->ulid, $admin, ['status' => 'approved', 'client_name' => 'Jana Nováková', 'note' => 'Approved.']);
+        app(ConceptDecisionService::class)->record($bolt, $w2, $c2->ulid, $admin, ['status' => 'approved', 'reason' => 'Recorded for the walk', 'client_name' => 'Jana Nováková', 'note' => 'Approved.']);
         app(WaveStepProvisioner::class)->ensure($w2);
         $sk2m = WaveFactory::marketUlid($w2, 'SK');
         $completions->mark($bolt, $w2, $admin, 'usps', null);

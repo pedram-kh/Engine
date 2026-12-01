@@ -135,7 +135,7 @@ it('B19 / A2: a hand-set waits for an uncommitted decision on the same wave, the
 
         DB::beginTransaction();
         $open = true;
-        app(ConceptDecisionService::class)->record($w['brand'], $w['wave'], $concept, $w['manager'], ['status' => 'approved', 'client_name' => 'Anna K.']);
+        app(ConceptDecisionService::class)->record($w['brand'], $w['wave'], $concept, $w['manager'], ['status' => 'approved', 'reason' => 'Said so by phone', 'client_name' => 'Anna K.']);
 
         $job = ['agency_id' => $w['agency']->id, 'brand_id' => $w['brand']->id, 'wave_id' => $w['wave']->id, 'barrier' => 0, 'action' => 'hand', 'user_id' => $w['admin']->id, 'step' => $step->ulid];
         $env = array_merge(getenv(), ['DB_DATABASE' => $race, 'PENNANT_STORE' => 'array', 'APP_ENV' => 'testing']);

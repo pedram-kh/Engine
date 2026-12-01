@@ -35,9 +35,6 @@ final class ScriptDecisionService
         if (! in_array($status, ['approved', 'changes_requested'], true)) {
             throw StrategyRuleViolation::decisionInvalid('A decision is Approved or Changes requested.');
         }
-        if ($name === '') {
-            throw StrategyRuleViolation::decisionInvalid("The client's name is required.");
-        }
         if ($status === 'approved' && $comment !== null) {
             throw StrategyRuleViolation::decisionInvalid('An approval carries a note, not a comment.');
         }
@@ -49,9 +46,12 @@ final class ScriptDecisionService
         }
 
         // PL-5.1 S5: an on-behalf record in the answers table (on an older version it is recorded without a status change).
-        $reason = array_key_exists('reason', $data) ? (string) $data['reason'] : ClientActor::LEGACY_REASON;
+        $reason = trim((string) ($data['reason'] ?? ''));
+        if ($reason === '') {
+            throw StrategyRuleViolation::decisionInvalid('A reason is required to record an answer on the client\'s behalf.');
+        }
         app(ClientAnswerService::class)->script(
-            $brand, $wave, $scriptUlid, $number, $status, ClientActor::agency($actor, $reason, $name), $comment ?? $note, null, (int) $data['expected_latest_number'],
+            $brand, $wave, $scriptUlid, $number, $status, ClientActor::agency($actor, $reason, $name === '' ? null : $name), $comment ?? $note, null, (int) $data['expected_latest_number'],
         );
         $script = WaveScript::query()->where('wave_id', $wave->id)->where('ulid', $scriptUlid)->firstOrFail();
         $version = WaveScriptVersion::query()->where('script_id', $script->id)->where('number', $number)->firstOrFail();

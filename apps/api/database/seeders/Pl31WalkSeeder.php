@@ -192,7 +192,7 @@ final class Pl31WalkSeeder extends Seeder
         $nor = $this->persona($w1, 'NOR', 'The Dark-Winter Homebody', 'Astrid', PersonaPronoun::She, 'it is dark at four, the couch wins');
         foreach ([[$sk1, 'SK', 'Lunch for the floor'], [$sk2, 'SK', 'Fair price, good food'], [$nor, 'NOR', 'Cosy in, lit up']] as [$persona, $market, $title]) {
             $concept = $this->concept($bolt, $w1, $admin, $market, $persona, $title);
-            app(ConceptDecisionService::class)->record($bolt, $w1, $concept->ulid, $admin, ['status' => 'approved', 'client_name' => 'Jana Nováková', 'note' => 'Good to go.']);
+            app(ConceptDecisionService::class)->record($bolt, $w1, $concept->ulid, $admin, ['status' => 'approved', 'reason' => 'Recorded for the walk', 'client_name' => 'Jana Nováková', 'note' => 'Good to go.']);
         }
         unset($usps);
 
@@ -203,7 +203,7 @@ final class Pl31WalkSeeder extends Seeder
         $service->add($bolt, $w1, $admin, $sk, [$creators['martin']->ulid], $sk2->ulid);
         $service->add($bolt, $w1, $admin, $sk, [$creators['jana']->ulid], null);
         $slot = WaveCreator::query()->where('wave_id', $w1->id)->where('creator_id', $creators['lucia']->id)->firstOrFail();
-        app(WaveCreatorDecisionService::class)->record($bolt, $w1, $admin, $slot->ulid, ['status' => 'approved', 'client_name' => 'Jana Nováková', 'note' => 'Great fit.']);
+        app(WaveCreatorDecisionService::class)->record($bolt, $w1, $admin, $slot->ulid, ['status' => 'approved', 'reason' => 'Recorded for the walk', 'client_name' => 'Jana Nováková', 'note' => 'Great fit.']);
     }
 
     /**

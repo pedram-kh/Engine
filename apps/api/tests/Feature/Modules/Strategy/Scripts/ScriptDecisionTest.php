@@ -38,9 +38,9 @@ it('G6: an approval on the latest version moves the script to Approved; changes 
     $id = SF::api($w);
     S::call($w['staff'], 'POST', SF::url($w, "{$id}/versions"))->assertCreated();
 
-    dcDecide($w, $id, 1, ['status' => 'approved', 'client_name' => 'Jana', 'note' => 'Great', 'expected_latest_number' => 1])->assertCreated()->assertJsonPath('meta.script.status', 'approved')
+    dcDecide($w, $id, 1, ['status' => 'approved', 'reason' => 'Said so by phone', 'client_name' => 'Jana', 'note' => 'Great', 'expected_latest_number' => 1])->assertCreated()->assertJsonPath('meta.script.status', 'approved')
         ->assertJsonPath('meta.script.review.approved_version', 1);
-    dcDecide($w, $id, 1, ['status' => 'changes_requested', 'client_name' => 'Jana', 'comment' => 'Shorter', 'note' => 'ignored', 'expected_latest_number' => 1], 'manager')->assertCreated();
+    dcDecide($w, $id, 1, ['status' => 'changes_requested', 'reason' => 'Said so by phone', 'client_name' => 'Jana', 'comment' => 'Shorter', 'note' => 'ignored', 'expected_latest_number' => 1], 'manager')->assertCreated();
     expect(dcStatus($id))->toBe('changes_requested')->and(WaveClientAnswer::query()->count())->toBe(2)
         ->and(ClientAnswers::scriptDecisionsOfScript(WaveScript::query()->firstOrFail()->id)->last()?->note)->toBeNull();
     $decisions = S::call($w['staff'], 'GET', SF::url($w, "{$id}/versions/1"))->json('data.decisions');
@@ -55,25 +55,25 @@ it('G6: a decision on an OLDER version is recorded but never moves the status; a
     foreach ([1, 2] as $_) {
         S::call($w['staff'], 'POST', SF::url($w, "{$id}/versions"))->assertCreated();
     }
-    dcDecide($w, $id, 2, ['status' => 'approved', 'client_name' => 'J', 'expected_latest_number' => 1])->assertStatus(409)->assertJsonPath('errors.0.code', 'script.version_changed');
+    dcDecide($w, $id, 2, ['status' => 'approved', 'reason' => 'Said so by phone', 'client_name' => 'J', 'expected_latest_number' => 1])->assertStatus(409)->assertJsonPath('errors.0.code', 'script.version_changed');
     expect(WaveClientAnswer::query()->count())->toBe(0);
 
-    dcDecide($w, $id, 1, ['status' => 'approved', 'client_name' => 'J', 'expected_latest_number' => 2])->assertCreated();
+    dcDecide($w, $id, 1, ['status' => 'approved', 'reason' => 'Said so by phone', 'client_name' => 'J', 'expected_latest_number' => 2])->assertCreated();
     expect(dcStatus($id))->toBe('client_review')->and(WaveClientAnswer::query()->count())->toBe(1);
-    dcDecide($w, $id, 9, ['status' => 'approved', 'client_name' => 'J', 'expected_latest_number' => 2])->assertNotFound();
+    dcDecide($w, $id, 9, ['status' => 'approved', 'reason' => 'Said so by phone', 'client_name' => 'J', 'expected_latest_number' => 2])->assertNotFound();
 });
 
-it('G6: validation: a name always, a comment with changes requested, no comment with an approval; nothing is written', function (): void {
+it('G6: validation: a reason always, a comment with changes requested, no comment with an approval; nothing is written', function (): void {
     $w = SF::world();
     $id = SF::api($w);
     S::call($w['staff'], 'POST', SF::url($w, "{$id}/versions"))->assertCreated();
 
     foreach ([
-        ['status' => 'approved', 'client_name' => '', 'expected_latest_number' => 1],
-        ['status' => 'changes_requested', 'client_name' => 'J', 'expected_latest_number' => 1],
-        ['status' => 'changes_requested', 'client_name' => 'J', 'comment' => '  ', 'expected_latest_number' => 1],
-        ['status' => 'approved', 'client_name' => 'J', 'comment' => 'x', 'expected_latest_number' => 1],
-        ['status' => 'draft', 'client_name' => 'J', 'expected_latest_number' => 1],
+        ['status' => 'approved', 'client_name' => 'J', 'expected_latest_number' => 1], // no reason
+        ['status' => 'changes_requested', 'reason' => 'Said so by phone', 'client_name' => 'J', 'expected_latest_number' => 1],
+        ['status' => 'changes_requested', 'reason' => 'Said so by phone', 'client_name' => 'J', 'comment' => '  ', 'expected_latest_number' => 1],
+        ['status' => 'approved', 'reason' => 'Said so by phone', 'client_name' => 'J', 'comment' => 'x', 'expected_latest_number' => 1],
+        ['status' => 'draft', 'reason' => 'Said so by phone', 'client_name' => 'J', 'expected_latest_number' => 1],
     ] as $body) {
         expect(dcDecide($w, $id, 1, $body)->status())->toBeIn([422]);
     }
@@ -84,10 +84,10 @@ it('G6: staff are refused; the audit row holds no client name, note or comment',
     $w = SF::world();
     $id = SF::api($w);
     S::call($w['staff'], 'POST', SF::url($w, "{$id}/versions"))->assertCreated();
-    dcDecide($w, $id, 1, ['status' => 'approved', 'client_name' => 'Jana', 'expected_latest_number' => 1], 'staff')->assertForbidden();
+    dcDecide($w, $id, 1, ['status' => 'approved', 'reason' => 'Said so by phone', 'client_name' => 'Jana', 'expected_latest_number' => 1], 'staff')->assertForbidden();
     expect(WaveClientAnswer::query()->count())->toBe(0);
 
-    dcDecide($w, $id, 1, ['status' => 'changes_requested', 'client_name' => 'Zuzana-Secret', 'comment' => 'Hostile-comment', 'expected_latest_number' => 1])->assertCreated();
+    dcDecide($w, $id, 1, ['status' => 'changes_requested', 'reason' => 'Said so by phone', 'client_name' => 'Zuzana-Secret', 'comment' => 'Hostile-comment', 'expected_latest_number' => 1])->assertCreated();
     $rows = AuditLog::query()->get();
     expect(array_keys(ConceptFixtures::lastAudit('wave_client_answer.recorded_on_behalf')))->toBe(['wave', 'market', 'subject', 'item', 'ref', 'by', 'status', 'previous_status', 'copy', 'has_comment']);
     $encoded = (string) json_encode($rows->pluck('metadata'));

@@ -128,7 +128,7 @@ final class Pl24WalkSeeder extends Seeder
         $this->concept($bolt, $w1, $admin, 'NOR', $nor1, 'A night in, sorted', [
             'funnel_stage' => 'tofu', 'funnel_note' => 'Awareness', 'angle' => 'Hygge delivered', 'hook' => 'Four o\'clock and already dark.', 'cta' => 'Stay in',
         ]);
-        app(ConceptDecisionService::class)->record($bolt, $w1, $approved->ulid, $admin, ['status' => 'approved', 'client_name' => 'Jana Nováková', 'note' => 'Good to go.']);
+        app(ConceptDecisionService::class)->record($bolt, $w1, $approved->ulid, $admin, ['status' => 'approved', 'reason' => 'Recorded for the walk', 'client_name' => 'Jana Nováková', 'note' => 'Good to go.']);
         unset($sk1);
 
         $this->wave($agency, $bolt, $admin, 'Markets Wave 2', '2027-02-01', [['name' => 'Slovakia', 'code' => 'SK', 'countries' => ['SK']]]);

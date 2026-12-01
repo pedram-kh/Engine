@@ -49,7 +49,7 @@ it('B38: every creator write takes the WAVE lock as the first statement of its t
     $calls = [
         'add' => fn () => S::call($w['admin'], 'POST', F::url($w), ['market' => $w['mk']['SK'], 'creators' => [$a->ulid]])->assertCreated(),
         'edit' => fn () => S::call($w['admin'], 'PATCH', F::url($w, $slot->ulid), ['slot_code' => 'ZED'])->assertOk(),
-        'decide' => fn () => S::call($w['admin'], 'POST', F::url($w, "{$slot->ulid}/decisions"), ['status' => 'approved', 'client_name' => 'Anna'])->assertCreated(),
+        'decide' => fn () => S::call($w['admin'], 'POST', F::url($w, "{$slot->ulid}/decisions"), ['status' => 'approved', 'reason' => 'Said so by phone', 'client_name' => 'Anna'])->assertCreated(),
         'replace' => fn () => S::call($w['admin'], 'POST', F::url($w, "{$slot->ulid}/replace"), ['creator' => F::applicant($w['campaign'])->ulid])->assertOk(),
         'remove' => fn () => S::call($w['admin'], 'DELETE', F::url($w, $slot->ulid))->assertOk(),
     ];

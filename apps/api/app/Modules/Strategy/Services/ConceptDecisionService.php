@@ -37,9 +37,6 @@ final class ConceptDecisionService
         $name = $data['client_name'] ?? '';
         $note = $data['note'] ?? null;
         $comment = $data['comment'] ?? null;
-        if ($name === '') {
-            throw StrategyRuleViolation::decisionInvalid("The client's name is required.");
-        }
         if ($status === ConceptStatus::Approved && $comment !== null) {
             throw StrategyRuleViolation::decisionInvalid('An approval carries a note, not a comment.');
         }
@@ -51,9 +48,12 @@ final class ConceptDecisionService
         }
 
         // PL-5.1 S5: the agency's "record on the client's behalf" writes the answers table, as its own kind (never a client's answer).
-        $reason = array_key_exists('reason', $data) ? (string) $data['reason'] : ClientActor::LEGACY_REASON;
+        $reason = trim((string) ($data['reason'] ?? ''));
+        if ($reason === '') {
+            throw StrategyRuleViolation::decisionInvalid('A reason is required to record an answer on the client\'s behalf.');
+        }
         $out = app(ClientAnswerService::class)->concept(
-            $brand, $wave, $conceptUlid, null, $status->value, ClientActor::agency($actor, $reason, $name), $comment ?? $note,
+            $brand, $wave, $conceptUlid, null, $status->value, ClientActor::agency($actor, $reason, $name === '' ? null : $name), $comment ?? $note,
         );
 
         return ClientAnswers::conceptNewest(WaveConcept::query()->where('ulid', $conceptUlid)->where('wave_id', $wave->id)->firstOrFail()->id)

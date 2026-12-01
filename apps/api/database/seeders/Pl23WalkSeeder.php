@@ -152,8 +152,8 @@ final class Pl23WalkSeeder extends Seeder
         $links->add($bolt, $w1, $approved->ulid, $admin, 'https://www.example.com/brand-guidelines', 'Brand guidelines');
         $links->add($bolt, $w1, $awaiting->ulid, $admin, 'https://www.example.com/competitor-ad', 'Competitor ad, for tone');
         $decisions = app(ConceptDecisionService::class);
-        $decisions->record($bolt, $w1, $approved->ulid, $admin, ['status' => 'approved', 'client_name' => 'Jana Nováková', 'note' => 'Good to go. Please keep the office setting.']);
-        $decisions->record($bolt, $w1, $changes->ulid, $admin, ['status' => 'changes_requested', 'client_name' => 'Tomáš Kováč', 'comment' => 'The hook is too casual for our brand voice. Please make it warmer and shorter, and show a mixed team, not only young people.']);
+        $decisions->record($bolt, $w1, $approved->ulid, $admin, ['status' => 'approved', 'reason' => 'Recorded for the walk', 'client_name' => 'Jana Nováková', 'note' => 'Good to go. Please keep the office setting.']);
+        $decisions->record($bolt, $w1, $changes->ulid, $admin, ['status' => 'changes_requested', 'reason' => 'Recorded for the walk', 'client_name' => 'Tomáš Kováč', 'comment' => 'The hook is too casual for our brand voice. Please make it warmer and shorter, and show a mixed team, not only young people.']);
 
         // Wave 2: two concepts, both approved; RO empty.
         $w2 = $make('Concepts Wave 2', '2027-02-01', ['SK', 'RO']);
@@ -164,7 +164,7 @@ final class Pl23WalkSeeder extends Seeder
         $decisions = app(ConceptDecisionService::class);
         foreach (['Thirty-minute lunch', 'Lunch at the desk'] as $title) {
             $c = $this->concept($bolt, $w2, $admin, 'SK', $p2, $title, ['funnel_stage' => 'tofu', 'funnel_note' => 'Awareness', 'hook' => 'Back before the meeting.']);
-            $decisions->record($bolt, $w2, $c->ulid, $admin, ['status' => 'approved', 'client_name' => 'Jana Nováková']);
+            $decisions->record($bolt, $w2, $c->ulid, $admin, ['status' => 'approved', 'reason' => 'Recorded for the walk', 'client_name' => 'Jana Nováková']);
         }
 
         // Wave 3: one concept for images and links.

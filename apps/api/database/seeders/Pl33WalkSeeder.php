@@ -88,17 +88,17 @@ final class Pl33WalkSeeder extends Seeder
         // Lucia 1: v1 approved, then edited. Lucia 2: approved.
         $l1 = $this->script($wave, 'Lucia Horváthová', 0);
         $send->send($brand, $wave, $admin, $l1->ulid);
-        $decide->record($brand, $wave, $admin, $l1->ulid, 1, ['status' => 'approved', 'client_name' => 'Anna K.', 'note' => 'Lovely, go ahead.', 'expected_latest_number' => 1]);
+        $decide->record($brand, $wave, $admin, $l1->ulid, 1, ['status' => 'approved', 'reason' => 'Recorded for the walk', 'client_name' => 'Anna K.', 'note' => 'Lovely, go ahead.', 'expected_latest_number' => 1]);
         $line = WaveScriptLine::query()->withoutGlobalScopes()->where('script_id', $l1->id)->orderBy('position')->firstOrFail();
         app(ScriptLineService::class)->update($brand, $wave, $admin, $l1->ulid, $line->ulid, ['texts' => ['en' => 'Lunch for the whole floor: edited after the client approved version 1.']], $line->revision);
         $l2 = $this->script($wave, 'Lucia Horváthová', 1);
         $send->send($brand, $wave, $admin, $l2->ulid);
-        $decide->record($brand, $wave, $admin, $l2->ulid, 1, ['status' => 'approved', 'client_name' => 'Anna K.', 'expected_latest_number' => 1]);
+        $decide->record($brand, $wave, $admin, $l2->ulid, 1, ['status' => 'approved', 'reason' => 'Recorded for the walk', 'client_name' => 'Anna K.', 'expected_latest_number' => 1]);
 
         // Martin 1: v1 changes requested (hostile comment), v2 sent. Martin 2: internal review. Martin 3: draft.
         $m1 = $this->script($wave, 'Martin Kováč', 0);
         $send->send($brand, $wave, $admin, $m1->ulid);
-        $decide->record($brand, $wave, $admin, $m1->ulid, 1, ['status' => 'changes_requested', 'client_name' => 'Anna K.', 'comment' => Pl32WalkSeeder::HOSTILE, 'expected_latest_number' => 1]);
+        $decide->record($brand, $wave, $admin, $m1->ulid, 1, ['status' => 'changes_requested', 'reason' => 'Recorded for the walk', 'client_name' => 'Anna K.', 'comment' => Pl32WalkSeeder::HOSTILE, 'expected_latest_number' => 1]);
         $send->send($brand, $wave, $admin, $m1->ulid);
         $m2 = $this->script($wave, 'Martin Kováč', 1);
         // Martin 3 (draft) is written too long for its 30 seconds: about 100 spoken words, so the Brief shows the amber estimate.
@@ -120,14 +120,14 @@ final class Pl33WalkSeeder extends Seeder
         // Astrid: one approved, one draft = the Nordics are one script short.
         $a1 = $this->script($wave, 'Astrid Lindqvist', 0);
         $send->send($brand, $wave, $admin, $a1->ulid);
-        $decide->record($brand, $wave, $admin, $a1->ulid, 1, ['status' => 'approved', 'client_name' => 'Anna K.', 'expected_latest_number' => 1]);
+        $decide->record($brand, $wave, $admin, $a1->ulid, 1, ['status' => 'approved', 'reason' => 'Recorded for the walk', 'client_name' => 'Anna K.', 'expected_latest_number' => 1]);
         $slot = WaveCreator::query()->where('wave_id', $wave->id)->whereIn('creator_id', Creator::query()->where('display_name', 'Astrid Lindqvist')->select('id'))->firstOrFail();
         $a2 = app(ScriptService::class)->create($brand, $wave, $admin, $slot->ulid);
 
         // Astrid 2: sent and sent back with a long, multi-line comment (the banner scrolls after about eight lines).
         $send->send($brand, $wave, $admin, $a2->ulid);
         $comment = implode("\n", array_map(static fn (int $n): string => "Point {$n}: name the product in the first two seconds.", range(1, 11)));
-        $decide->record($brand, $wave, $admin, $a2->ulid, 1, ['status' => 'changes_requested', 'client_name' => 'Erik N.', 'comment' => $comment, 'expected_latest_number' => 1]);
+        $decide->record($brand, $wave, $admin, $a2->ulid, 1, ['status' => 'changes_requested', 'reason' => 'Recorded for the walk', 'client_name' => 'Erik N.', 'comment' => $comment, 'expected_latest_number' => 1]);
     }
 
     private function script(Wave $wave, string $creator, int $nth): WaveScript
