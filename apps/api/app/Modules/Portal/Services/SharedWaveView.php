@@ -11,6 +11,7 @@ use App\Modules\Portal\Enums\ShareSection;
 use App\Modules\Portal\Models\WaveClientConcept;
 use App\Modules\Portal\Models\WaveClientCreator;
 use App\Modules\Portal\Models\WaveClientShare;
+use App\Modules\Strategy\Enums\CreatorDecisionStatus;
 use App\Modules\Strategy\Models\WaveConcept;
 use App\Modules\Strategy\Models\WaveConceptDecision;
 use App\Modules\Strategy\Models\WaveConceptImage;
@@ -569,7 +570,10 @@ final class SharedWaveView
 
     private function latestCreatorDecision(WaveCreator $slot): ?WaveCreatorDecision
     {
-        return ClientAnswers::creatorNewest($slot->id);
+        $newest = ClientAnswers::creatorNewest($slot->id);
+
+        // An undo reads as "no answer" to the person (PL-5.1 ruling 3).
+        return $newest?->status === CreatorDecisionStatus::Withdrawn ? null : $newest;
     }
 
     /**

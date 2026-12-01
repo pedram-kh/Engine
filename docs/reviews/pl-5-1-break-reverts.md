@@ -12,3 +12,9 @@ Each gate is shown red by undoing the line it protects, then green again. Method
 | S6 write allow-list (`Pl51PortalWriteTest` "answers a concept copy: the exact fields back")                | an extra key (`board`) added to the write result                                                                | 1 failed                 | 10 passed       |
 | S6 rate limit (`Pl51PortalWriteTest` "has a named rate limit")                                             | the `throttle:portal-answers` group removed from the routes                                                     | 1 failed                 | 10 passed       |
 | S6 stale copy over the portal (`Pl51PortalWriteTest` "refuses an answer on a copy that is not the newest") | the stale-copy refusal switched off                                                                             | 1 failed                 | 10 passed       |
+
+## S7 (Pl51BoardEffectsTest, sqlite)
+
+- Board rule ignores a withdrawn answer: 2 failed. Restored.
+- Guard "past Selected never moves" turned into a no-op: 1 failed. Restored.
+- `creatorApprovedByWave` counts a withdrawn answer as approved: 0 failed. Equivalent mutant: the board rule already puts the card back to Invited, so the derived status is not "done" whatever the flag says. The first mutation is the one that guards undo.
