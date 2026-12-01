@@ -3,6 +3,10 @@
 declare(strict_types=1);
 
 use App\Modules\Audit\Models\AuditLog;
+use App\Modules\Campaigns\Enums\AssignmentStatus;
+use App\Modules\Campaigns\Models\Campaign;
+use App\Modules\Campaigns\Models\CampaignAssignment;
+use App\Modules\Creators\Models\Creator;
 use App\Modules\Notifications\Enums\NotificationChannel;
 use App\Modules\Notifications\Enums\NotificationType;
 use App\Modules\Notifications\Models\Notification;
@@ -14,6 +18,8 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
+use Tests\Support\CreatorFixtures;
+use Tests\Support\PortalJson;
 use Tests\Support\PortalWorld;
 use Tests\TestCase;
 
@@ -160,4 +166,30 @@ it('a notifier failure never fails the client\'s answer', function (): void {
     pl51nAnswer($w);
 
     expect(WaveClientAnswer::query()->where('status', 'changes_requested')->exists())->toBeTrue();
+});
+
+it('PL-5.1 0.4: through the real portal route, a withdrawn creator approval on a card past Selected writes the answer, leaves the card, and warns the agency in-app only', function (): void {
+    $w = pl51nWorld();
+    $wv = $w['wave']->ulid;
+    $creator = collect($w['anna']->get("waves/{$wv}/markets/{$w['sk']}/creators")->assertOk()->json('data'))->first(fn (array $c): bool => ! empty($c['id']));
+    $url = "waves/{$wv}/markets/{$w['sk']}/creators/{$creator['id']}/answer";
+    $tick = DB::table('wave_client_creators')->where('ulid', $creator['id'])->first();
+    expect($tick)->not->toBeNull();
+    $campaign = Campaign::query()->withoutGlobalScopes()->findOrFail($w['wave']->campaign_id);
+    $assignment = CampaignAssignment::query()->withoutGlobalScopes()->where('campaign_id', $campaign->id)->where('creator_id', $tick->creator_id)->first()
+        ?? CreatorFixtures::assign($campaign, Creator::query()->findOrFail($tick->creator_id), AssignmentStatus::Accepted);
+    $card = CreatorFixtures::card($assignment);
+
+    $w['anna']->post($url, ['status' => 'approved', 'request_id' => (string) Str::uuid()])->assertOk();
+    $filming = (int) DB::table('board_columns')->where('board_id', $card->board_id)->where('stage_key', 'filming')->value('id');
+    DB::table('board_cards')->where('id', $card->id)->update(['column_id' => $filming]);
+    Notification::query()->delete();
+    Mail::fake();
+
+    $r = $w['anna']->post($url, ['status' => 'withdrawn', 'request_id' => (string) Str::uuid()])->assertOk();
+
+    expect((int) DB::table('board_cards')->where('id', $card->id)->value('column_id'))->toBe($filming)
+        ->and(Notification::query()->where('type', NotificationType::WaveClientCardNotMoved->value)->count())->toBeGreaterThan(0)
+        ->and(PortalJson::body($r))->not->toContain('beyond_selected');
+    Mail::assertNothingQueued();
 });

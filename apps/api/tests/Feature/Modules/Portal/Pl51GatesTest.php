@@ -79,7 +79,8 @@ it('T13 every portal write is refused, and writes nothing, when the person is re
         $break();
         $c = $w['anna']->post("waves/{$w['wave']->ulid}/comments", ['kind' => 'concept', 'market' => $w['sk'], 'concept' => $concept['id'], 'body' => 'x', 'request_id' => (string) Str::uuid()]);
         $a = $w['anna']->post("waves/{$w['wave']->ulid}/markets/{$w['sk']}/concepts/{$concept['id']}/answer", ['status' => 'approved', 'copy' => 1, 'request_id' => (string) Str::uuid()]);
-        expect([$name, $c->getStatusCode()])->toBeIn([[$name, 401], [$name, 404]])->and([$name, $a->getStatusCode()])->toBeIn([[$name, 401], [$name, 404]])
+        // 401 exactly: the access middleware itself refuses (a 404 would mean a later layer did, which would hide a removed middleware line).
+        expect([$name, $c->getStatusCode()])->toBe([$name, 401])->and([$name, $a->getStatusCode()])->toBe([$name, 401])
             ->and($count())->toBe($before);
         $mend();
     }
