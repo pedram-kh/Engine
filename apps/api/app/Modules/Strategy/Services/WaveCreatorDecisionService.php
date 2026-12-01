@@ -27,7 +27,7 @@ final class WaveCreatorDecisionService
     public function __construct(private readonly WaveCreatorService $creators) {}
 
     /**
-     * @param  array{status: string, client_name: string, note?: string|null, comment?: string|null, reason?: string|null}  $data  cleaned
+     * @param  array{status: string, client_name?: string|null, note?: string|null, comment?: string|null, reason?: string|null}  $data  cleaned
      * @return array{decision: WaveCreatorDecision, slot: WaveCreator, board: array{moved: bool, card_not_moved: string|null}}
      */
     public function record(Brand $brand, Wave $wave, User $actor, string $slotUlid, array $data): array

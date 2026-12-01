@@ -24,7 +24,7 @@ final class ConceptDecisionService
     public function __construct(private readonly ConceptService $concepts) {}
 
     /**
-     * @param  array{status: string, client_name: string, note?: string|null, comment?: string|null, reason?: string|null}  $data  cleaned
+     * @param  array{status: string, client_name?: string|null, note?: string|null, comment?: string|null, reason?: string|null}  $data  cleaned
      */
     public function record(Brand $brand, Wave $wave, string $conceptUlid, User $actor, array $data): WaveConceptDecision
     {

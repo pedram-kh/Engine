@@ -264,6 +264,16 @@ it('comments on a creator, a section and a script line carry their anchors', fun
     expect($sp->json('data.thread.anchor.kind'))->toBe('script')->and($sp->json('data.thread.written_on'))->toBe($script['version']);
     // A line that does not exist is a miss.
     $w['anna']->post("waves/{$wv}/comments", ['kind' => 'script_line', 'market' => $w['sk'], 'creator' => $withScript['id'], 'script' => $withScript['scripts'][0]['id'], 'block_kind' => 'line', 'block_ref' => '01ARZ3NDEKTSV4RRFFQ69G5FAV', 'body' => 'x', 'request_id' => (string) Str::uuid()])->assertNotFound();
+    // The refs the portal payload itself gives (R1): a hook and a line take a comment; a ref used as the wrong kind, or against a
+    // script that is not this wave's, is the same fixed 404.
+    $base = ['market' => $w['sk'], 'creator' => $withScript['id'], 'script' => $withScript['scripts'][0]['id']];
+    $hook = $w['anna']->post("waves/{$wv}/comments", ['kind' => 'script_line', 'block_kind' => 'hook', 'block_ref' => $script['hooks'][0]['ref'], 'body' => 'On a hook', 'request_id' => (string) Str::uuid()] + $base)->assertCreated();
+    $line = $w['anna']->post("waves/{$wv}/comments", ['kind' => 'script_line', 'block_kind' => 'line', 'block_ref' => $script['lines'][0]['ref'], 'body' => 'On a line', 'request_id' => (string) Str::uuid()] + $base)->assertCreated();
+    expect($hook->json('data.thread.anchor.block_ref'))->toBe($script['hooks'][0]['ref'])->and($line->json('data.thread.anchor.block_kind'))->toBe('line');
+    $fixed = '{"errors":[{"status":"404","code":"not_found","title":"Not found."}]}';
+    $wrongKind = $w['anna']->post("waves/{$wv}/comments", ['kind' => 'script_line', 'block_kind' => 'line', 'block_ref' => $script['hooks'][0]['ref'], 'body' => 'x', 'request_id' => (string) Str::uuid()] + $base);
+    $otherScript = $w['anna']->post("waves/{$wv}/comments", ['kind' => 'script_line', 'block_kind' => 'hook', 'block_ref' => $script['hooks'][0]['ref'], 'body' => 'x', 'request_id' => (string) Str::uuid(), 'script' => '01ARZ3NDEKTSV4RRFFQ69G5FAV'] + $base);
+    expect([$wrongKind->getStatusCode(), $wrongKind->getContent()])->toBe([404, $fixed])->and([$otherScript->getStatusCode(), $otherScript->getContent()])->toBe([404, $fixed]);
 });
 
 it('agency side: every role comments and replies, the author edits, only an admin removes the text of one comment', function (): void {

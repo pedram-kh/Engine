@@ -167,7 +167,7 @@ final class ConceptController
 
         $input = StrategyText::cleanInput($request->all(), ['client_name', 'note', 'comment', 'reason']);
 
-        /** @var array{status: string, client_name?: string|null, note?: string|null, comment?: string|null} $data */
+        /** @var array{status: string, client_name?: string|null, note?: string|null, comment?: string|null, reason: string} $data */
         $data = Validator::make($input, [
             'status' => ['required', 'string', Rule::in(['approved', 'changes_requested'])],
             'client_name' => ['sometimes', 'nullable', 'string', 'max:80'],

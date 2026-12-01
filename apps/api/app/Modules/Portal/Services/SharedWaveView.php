@@ -744,6 +744,7 @@ final class SharedWaveView
                 continue;   // a hook with nothing in it; the others keep their letters
             }
             $hooks[] = [
+                'ref' => $h['ref'] ?? null,
                 'letter' => $h['letter'],
                 'shot_type' => $h['shot_type'] ?? null,
                 'visual_description' => $filled($h['visual_description'] ?? null) ? $h['visual_description'] : null,
@@ -759,6 +760,7 @@ final class SharedWaveView
                 array_filter((array) ($l['broll'] ?? []), static fn (array $b): bool => $filled($b['description'] ?? null)),
             ));
             $lines[] = [
+                'ref' => $l['ref'] ?? null,
                 'number' => $l['number'],
                 'cta' => (bool) ($l['cta'] ?? false),
                 'shot_type' => $l['shot_type'] ?? null,

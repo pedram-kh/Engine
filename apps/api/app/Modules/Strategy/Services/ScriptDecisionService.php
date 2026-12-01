@@ -22,7 +22,7 @@ use App\Modules\Waves\Models\Wave;
 final class ScriptDecisionService
 {
     /**
-     * @param  array{status: string, client_name: string, note?: string|null, comment?: string|null, reason?: string|null, expected_latest_number: int}  $data  cleaned
+     * @param  array{status: string, client_name?: string|null, note?: string|null, comment?: string|null, reason?: string|null, expected_latest_number: int}  $data  cleaned
      */
     public function record(Brand $brand, Wave $wave, User $actor, string $scriptUlid, int $number, array $data): WaveScriptDecision
     {

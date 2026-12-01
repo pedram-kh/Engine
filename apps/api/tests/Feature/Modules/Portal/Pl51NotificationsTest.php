@@ -171,13 +171,16 @@ it('a notifier failure never fails the client\'s answer', function (): void {
 it('PL-5.1 0.4: through the real portal route, a withdrawn creator approval on a card past Selected writes the answer, leaves the card, and warns the agency in-app only', function (): void {
     $w = pl51nWorld();
     $wv = $w['wave']->ulid;
-    $creator = collect($w['anna']->get("waves/{$wv}/markets/{$w['sk']}/creators")->assertOk()->json('data'))->first(fn (array $c): bool => ! empty($c['id']));
+    /** @var array<string, mixed> $creator */
+    $creator = collect((array) $w['anna']->get("waves/{$wv}/markets/{$w['sk']}/creators")->assertOk()->json('data'))->first(fn (array $c): bool => ! empty($c['id']));
     $url = "waves/{$wv}/markets/{$w['sk']}/creators/{$creator['id']}/answer";
     $tick = DB::table('wave_client_creators')->where('ulid', $creator['id'])->first();
     expect($tick)->not->toBeNull();
+    $creatorId = (int) data_get($tick, 'creator_id');
+    /** @var Campaign $campaign */
     $campaign = Campaign::query()->withoutGlobalScopes()->findOrFail($w['wave']->campaign_id);
-    $assignment = CampaignAssignment::query()->withoutGlobalScopes()->where('campaign_id', $campaign->id)->where('creator_id', $tick->creator_id)->first()
-        ?? CreatorFixtures::assign($campaign, Creator::query()->findOrFail($tick->creator_id), AssignmentStatus::Accepted);
+    $assignment = CampaignAssignment::query()->withoutGlobalScopes()->where('campaign_id', $campaign->id)->where('creator_id', $creatorId)->first()
+        ?? CreatorFixtures::assign($campaign, Creator::query()->findOrFail($creatorId), AssignmentStatus::Accepted);
     $card = CreatorFixtures::card($assignment);
 
     $w['anna']->post($url, ['status' => 'approved', 'request_id' => (string) Str::uuid()])->assertOk();

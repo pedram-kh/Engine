@@ -15,6 +15,7 @@ use App\Modules\Strategy\Http\Controllers\ScriptImageController;
 use App\Modules\Strategy\Http\Controllers\ScriptLanguageController;
 use App\Modules\Strategy\Http\Controllers\ScriptLineController;
 use App\Modules\Strategy\Http\Controllers\ScriptReviewController;
+use App\Modules\Strategy\Http\Controllers\SectionAnswerController;
 use App\Modules\Strategy\Http\Controllers\StrategyController;
 use App\Modules\Strategy\Http\Controllers\UspController;
 use App\Modules\Strategy\Http\Controllers\WaveCopyController;
@@ -48,6 +49,9 @@ Route::middleware(['auth:web', 'tenancy.agency', 'tenancy'])
         Route::post('notes/{note}/replies', [NoteController::class, 'reply'])->withTrashed()->name('waves.strategy.notes.reply');
         Route::patch('notes/{note}', [NoteController::class, 'update'])->withTrashed()->name('waves.strategy.notes.update');
         Route::delete('notes/{note}', [NoteController::class, 'destroy'])->withTrashed()->name('waves.strategy.notes.destroy');
+
+        // PL-5.1 R2 — record a section answer on the client's behalf (admin, manager).
+        Route::post('sections/{section}/client-answer', [SectionAnswerController::class, 'record'])->whereIn('section', ['usps', 'personas', 'matrix'])->withTrashed()->name('waves.strategy.sections.client-answer');
 
         // PL-5.1 S8 — the comment threads with the brand's people (NOT the internal notes). Writes are rate limited per user.
         Route::get('client-comments', [ClientCommentController::class, 'index'])->withTrashed()->name('waves.strategy.client-comments.index');

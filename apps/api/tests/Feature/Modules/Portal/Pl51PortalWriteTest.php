@@ -15,6 +15,7 @@ use Tests\Support\PortalFixtures;
 use Tests\Support\PortalJson;
 use Tests\Support\PortalWorld;
 use Tests\Support\SharingFixtures as Sh;
+use Tests\Support\StrategyFixtures as S;
 use Tests\TestCase;
 
 uses(TestCase::class, RefreshDatabase::class);
@@ -184,8 +185,30 @@ it('section answers are recorded and shown, and never touch a step', function ()
     $r = $w['anna']->post("waves/{$wv}/usps/answer", ['status' => 'approved', 'request_id' => pl51Rid()])->assertOk();
     expect($r->json('data.status'))->toBe('approved')->and($r->json('data.item'))->toBe('usps')
         ->and(DB::table('wave_steps')->orderBy('id')->get()->toArray())->toEqual($steps);
+    // R2: a section can have changes requested; the reason is required and becomes the first comment on the section.
     $w['anna']->post("waves/{$wv}/usps/answer", ['status' => 'changes_requested', 'request_id' => pl51Rid()])->assertStatus(422);
+    $cr = $w['anna']->post("waves/{$wv}/usps/answer", ['status' => 'changes_requested', 'reason' => 'USP two is unclear', 'request_id' => pl51Rid()])->assertOk();
+    expect($cr->json('data.status'))->toBe('changes_requested')
+        ->and(DB::table('wave_steps')->orderBy('id')->get()->toArray())->toEqual($steps)
+        ->and(DB::table('wave_client_comments')->where('section_key', 'usps')->where('is_reason', true)->value('body'))->toBe('USP two is unclear');
     $w['anna']->post("waves/{$wv}/usps/answer", ['status' => 'withdrawn', 'request_id' => pl51Rid()])->assertOk()->assertJsonPath('data.status', 'awaiting');
+});
+
+it('R2: the agency records a section answer on the client\'s behalf: roles, a required reason, changes requested, never a step', function (): void {
+    $w = PortalWorld::build();
+    $steps = DB::table('wave_steps')->orderBy('id')->get()->toArray();
+    $url = S::u($w, 'sections/usps/client-answer');
+    S::call($w['staff'], 'POST', $url, ['status' => 'approved', 'reason' => 'Phone call'])->assertForbidden();
+    S::call($w['manager'], 'POST', $url, ['status' => 'approved'])->assertUnprocessable();
+    S::call($w['manager'], 'POST', $url, ['status' => 'approved', 'reason' => '   '])->assertUnprocessable();
+    S::call($w['manager'], 'POST', $url, ['status' => 'approved', 'reason' => 'Phone call', 'client_name' => 'Quirina'])->assertOk();
+    S::call($w['admin'], 'POST', $url, ['status' => 'changes_requested', 'reason' => 'Email from the client', 'comment' => 'Swap USP two'])->assertOk();
+    $rows = DB::table('wave_client_answers')->where('subject_kind', 'section')->orderBy('id')->get();
+    assert(isset($rows[0], $rows[1]));
+    expect($rows->pluck('status')->all())->toBe(['approved', 'changes_requested'])->and($rows->pluck('by_kind')->unique()->all())->toBe(['agency_on_behalf'])
+        ->and($rows[0]->behalf_client_name)->toBe('Quirina')->and($rows[1]->behalf_reason)->toBe('Email from the client')
+        ->and(DB::table('wave_steps')->orderBy('id')->get()->toArray())->toEqual($steps);
+    S::call($w['manager'], 'POST', S::u($w, 'sections/personas/client-answer'), ['status' => 'approved', 'reason' => 'x'])->assertNotFound();   // personas need a market
 });
 
 it('has a named rate limit per person on the writes', function (): void {

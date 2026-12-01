@@ -139,7 +139,7 @@ final class ScriptReviewController
 
         $input = StrategyText::cleanInput($request->all(), ['client_name', 'note', 'comment', 'reason']);
 
-        /** @var array{status: string, client_name?: string|null, note?: string|null, comment?: string|null, expected_latest_number: int} $data */
+        /** @var array{status: string, client_name?: string|null, note?: string|null, comment?: string|null, reason: string, expected_latest_number: int} $data */
         $data = Validator::make($input, [
             'status' => ['required', 'string', Rule::in(['approved', 'changes_requested'])],
             'client_name' => ['sometimes', 'nullable', 'string', 'max:80'],

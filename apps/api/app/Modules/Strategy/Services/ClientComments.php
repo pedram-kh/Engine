@@ -90,7 +90,7 @@ final class ClientComments
                 $blockKind = (string) ($spec['block_kind'] ?? '');
                 $ref = (string) ($spec['block_ref'] ?? '');
                 $list = $blockKind === 'hook' ? 'hooks' : ($blockKind === 'line' ? 'lines' : null);
-                if ($version === null || $list === null || ! in_array($ref, array_map(static fn ($b): string => (string) ($b['ref'] ?? ''), (array) ($version->content[$list] ?? [])), true)) {
+                if ($version === null || $list === null || $ref === '' || ! in_array($ref, array_map(static fn ($b): string => (string) ($b['ref'] ?? ''), (array) ($version->content[$list] ?? [])), true)) {
                     return null;
                 }
 

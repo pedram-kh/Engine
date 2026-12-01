@@ -101,13 +101,13 @@ final class PortalAnswerController
         if ($w === null || $hash === null) {
             return PortalResponse::notFound();
         }
-        $data = $this->validated($request, ['approved', 'withdrawn']);
+        $data = $this->validated($request, ['approved', 'changes_requested', 'withdrawn']);
         if ($data instanceof JsonResponse) {
             return $data;
         }
 
         return $this->guard($request, function () use ($w, $section, $market, $hash, $data, $request): JsonResponse {
-            $out = $this->answers->section($this->brand($request), $w, $section, $market, $hash, $data['status'], $this->actor($request), null, $data['request_id']);
+            $out = $this->answers->section($this->brand($request), $w, $section, $market, $hash, $data['status'], $this->actor($request), $data['reason'] ?? null, $data['request_id']);
             $mk = $market === null ? null : (int) DB::table('wave_markets')->where('wave_id', $w->id)->where('ulid', $market)->value('id');
             $current = ClientAnswers::currentSectionAnswer($w->id, $section, $mk);
             $state = $current === null || $current->status === 'withdrawn' ? 'awaiting' : $current->status;
