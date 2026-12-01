@@ -49,7 +49,7 @@ final class NoteService
         $market = $this->scope($wave, $step, $marketUlid);
         $script = $this->scriptScope($wave, $step, $market, $scriptUlid, false);
 
-        return $this->query($wave, $step, $market?->id, $script?->id)->with(['author', 'market', 'script'])->orderBy('created_at')->orderBy('id')->get();
+        return $this->query($wave, $step, $market?->id, $script?->id)->with(['author', 'market', 'script', 'parent'])->orderBy('created_at')->orderBy('id')->get();
     }
 
     public function create(Brand $brand, Wave $wave, User $actor, string $step, ?string $marketUlid, string $body, ?string $scriptUlid = null): WaveStrategyNote
@@ -84,6 +84,49 @@ final class NoteService
                 metadata: $script === null
                     ? ['wave' => $locked->ulid, 'step' => $step, 'market' => $market?->ulid, 'length' => mb_strlen($text)]
                     : ['wave' => $locked->ulid, 'step' => $step, 'market' => $market?->ulid, 'script' => $script->ulid, 'length' => mb_strlen($text)],
+                agencyId: $locked->agency_id,
+            );
+
+            return $note;
+        });
+    }
+
+    /**
+     * PL-5.1 S9 (ruling 12): a reply to an internal note, in the same thread (step, market, script) as the note it answers. One level
+     * deep: a reply to a reply is a 404. Agency users only, like every note; never served to the portal.
+     */
+    public function reply(Brand $brand, Wave $wave, User $actor, string $parentUlid, string $body): WaveStrategyNote
+    {
+        StrategyGuard::assertBrandWritable($brand);
+
+        return DB::transaction(function () use ($wave, $actor, $parentUlid, $body): WaveStrategyNote {
+            $locked = StrategyGuard::lockWave($wave);
+            $parent = $this->find($locked, $parentUlid);
+            if ($parent->parent_note_id !== null) {
+                throw StrategyRuleViolation::conflict404();
+            }
+            $text = $this->body($body);
+            if ($this->query($locked, $parent->step, $parent->market_id, $parent->script_id)->count() >= self::THREAD_MAX) {
+                throw StrategyRuleViolation::noteThreadFull();
+            }
+
+            $note = WaveStrategyNote::query()->create([
+                'agency_id' => $locked->agency_id,
+                'wave_id' => $locked->id,
+                'step' => $parent->step,
+                'market_id' => $parent->market_id,
+                'script_id' => $parent->script_id,
+                'author_user_id' => $actor->id,
+                'parent_note_id' => $parent->id,
+                'body' => $text,
+            ]);
+
+            Audit::log(
+                action: AuditAction::WaveStrategyNoteCreated,
+                actor: $actor,
+                subject: $note,
+                // Literal keys. The length, never the text.
+                metadata: ['wave' => $locked->ulid, 'step' => $parent->step, 'market' => $parent->market?->ulid, 'parent' => $parent->ulid, 'length' => mb_strlen($text)],
                 agencyId: $locked->agency_id,
             );
 

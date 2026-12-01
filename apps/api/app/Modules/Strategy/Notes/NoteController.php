@@ -82,6 +82,31 @@ final class NoteController
         return response()->json(['data' => NotePresenter::one($note, $actor, true, true)], Response::HTTP_CREATED);
     }
 
+    /** PL-5.1 S9: a reply to an internal note (any agency role that may write a note). */
+    public function reply(Request $request, Agency $agency, Brand $brand, string $wave, string $note): JsonResponse
+    {
+        if ($off = $this->flagOff($request)) {
+            return $off;
+        }
+        $this->assertBrand($brand, $agency);
+        $model = $this->findWave($wave, $agency, $brand);
+        Gate::authorize('create', WaveStrategyNote::class);
+
+        /** @var array<string, mixed> $data */
+        $data = Validator::make($request->all(), ['body' => ['required', 'string']])->validate();
+        /** @var User $actor */
+        $actor = $request->user();
+
+        try {
+            $reply = $this->notes->reply($brand, $model, $actor, $note, (string) $data['body']);
+        } catch (StrategyRuleViolation $e) {
+            return $this->refuse($request, $e);
+        }
+        $reply->load(['market', 'script', 'parent']);
+
+        return response()->json(['data' => NotePresenter::one($reply, $actor, true, true)], Response::HTTP_CREATED);
+    }
+
     public function update(Request $request, Agency $agency, Brand $brand, string $wave, string $note): JsonResponse
     {
         if ($off = $this->flagOff($request)) {

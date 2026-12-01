@@ -22,3 +22,7 @@ Each gate is shown red by undoing the line it protects, then green again. Method
 ## S8 (Pl51CommentsTest, sqlite; each change made, 1 test failed, change restored)
 
 - C1 the "still shared" check of a comment removed; C2 any client may resolve; C3 remove-text open to managers; C4 resolved threads of an older copy shown; C5 the agency author's full name sent to the client; C6 text not cleaned (direction and zero-width characters kept); C7 edit allowed after a reply.
+
+## S9 (Pl51NoteRepliesTest, sqlite; each change made, 1 test failed, change restored)
+
+- N1 a note reply's text added to a portal answer response; N2 the same in the portal comment list; N3 a reply to a reply allowed.

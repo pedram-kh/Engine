@@ -224,7 +224,7 @@ final class PortalCommentController
         };
         $view = ClientCommentView::forItem($w, $item, $this->person($request)->id, null);
 
-        return $this->json(['thread' => collect($view['threads'])->firstWhere('id', $root->ulid), 'comment' => $row->ulid, 'counts' => $view['counts']], $status);
+        return $this->json(['thread' => collect($view['threads'])->firstWhere('id', $root->ulid), 'comment_id' => $row->ulid, 'counts' => $view['counts']], $status);
     }
 
     /** @param  array<string, mixed>  $data */

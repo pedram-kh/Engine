@@ -45,6 +45,7 @@ Route::middleware(['auth:web', 'tenancy.agency', 'tenancy'])
         Route::delete('completions/{step}', [CompletionController::class, 'reopen'])->whereIn('step', ['usps', 'personas', 'matrix'])->withTrashed()->name('waves.strategy.completions.reopen');
         Route::get('notes', [NoteController::class, 'index'])->withTrashed()->name('waves.strategy.notes.index');
         Route::post('notes', [NoteController::class, 'store'])->withTrashed()->name('waves.strategy.notes.store');
+        Route::post('notes/{note}/replies', [NoteController::class, 'reply'])->withTrashed()->name('waves.strategy.notes.reply');
         Route::patch('notes/{note}', [NoteController::class, 'update'])->withTrashed()->name('waves.strategy.notes.update');
         Route::delete('notes/{note}', [NoteController::class, 'destroy'])->withTrashed()->name('waves.strategy.notes.destroy');
 

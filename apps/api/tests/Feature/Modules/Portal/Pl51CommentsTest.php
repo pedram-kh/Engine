@@ -95,7 +95,7 @@ it('posts a comment on a concept copy: the exact fields back, the copy it was wr
     $w = pl51cWorld();
     $r = pl51cPost($w)->assertCreated();
 
-    expect(array_keys($r->json('data')))->toBe(['thread', 'comment', 'counts'])
+    expect(array_keys($r->json('data')))->toBe(['thread', 'comment_id', 'counts'])
         ->and($r->json('data.counts'))->toBe(['open' => 1, 'resolved' => 0])
         ->and($r->json('data.thread.written_on'))->toBe(1)->and($r->json('data.thread.on_older'))->toBeFalse()
         ->and($r->json('data.thread.comments.0.body'))->toBe('Can the hook be shorter?')->and($r->json('data.thread.comments.0.mine'))->toBeTrue()
@@ -177,7 +177,7 @@ it('replies, and the thread shows both people: a colleague by name, the agency b
 it('a reply is one level deep: a reply to a reply is refused', function (): void {
     $w = pl51cWorld();
     $root = pl51cPost($w)->json('data.thread.id');
-    $reply = $w['anna']->post("waves/{$w['wave']->ulid}/comments/{$root}/replies", ['body' => 'r', 'request_id' => (string) Str::uuid()])->json('data.comment');
+    $reply = $w['anna']->post("waves/{$w['wave']->ulid}/comments/{$root}/replies", ['body' => 'r', 'request_id' => (string) Str::uuid()])->json('data.comment_id');
     $w['anna']->post("waves/{$w['wave']->ulid}/comments/{$reply}/replies", ['body' => 'rr', 'request_id' => (string) Str::uuid()])->assertNotFound();
 });
 
@@ -260,7 +260,7 @@ it('agency side: every role comments and replies, the author edits, only an admi
     $c = pl51cConcept($w);
     $spec = ['kind' => 'concept', 'market' => $w['sk'], 'concept' => $c['id']];
     $made = pl51cAgency($w, 'POST', '', $spec + ['body' => 'Agency side'], 'staff')->assertCreated();
-    $id = $made->json('data.comment');
+    $id = $made->json('data.comment_id');
     expect($made->json('data.thread.comments.0.mine'))->toBeTrue();
 
     pl51cAgency($w, 'PATCH', "/{$id}", ['body' => 'Agency side, edited'], 'manager')->assertNotFound();

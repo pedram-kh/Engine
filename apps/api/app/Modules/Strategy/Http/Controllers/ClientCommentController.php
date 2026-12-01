@@ -168,7 +168,7 @@ final class ClientCommentController
         $view = ClientCommentView::forItem($wave, $this->item($anchor), null, $user);
         $thread = collect($view['threads'])->firstWhere('id', $root->ulid);
 
-        return response()->json(['data' => ['thread' => $thread, 'comment' => $row->ulid, 'counts' => $view['counts']]], $status);
+        return response()->json(['data' => ['thread' => $thread, 'comment_id' => $row->ulid, 'counts' => $view['counts']]], $status);
     }
 
     /** @param  array<string, mixed>  $anchor @return array{kind: string, id: int, market_id: int|null, section: string|null} */

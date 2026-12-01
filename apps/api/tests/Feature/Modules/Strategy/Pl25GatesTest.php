@@ -102,8 +102,9 @@ it('B16: only the Notes namespace (and the files that must know the table) touch
 });
 
 it('B16: the note routes exist only under the agency strategy prefix with the web guard; no other route file knows notes', function (): void {
+    // PL-5.1 S9: the reply route joins the four note routes and the two completion routes (7).
     $notes = collect(Route::getRoutes()->getRoutes())->filter(fn ($r) => str_contains($r->uri(), '/strategy/notes') || str_ends_with($r->uri(), '/strategy/completions/{step}'));
-    expect($notes)->toHaveCount(6);
+    expect($notes)->toHaveCount(7);
     foreach ($notes as $r) {
         expect($r->uri())->toStartWith('api/v1/agencies/{agency}/brands/{brand}/waves/{wave}/strategy/')
             ->and($r->gatherMiddleware())->toContain('auth:web');

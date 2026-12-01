@@ -71,7 +71,7 @@ final class Pl42WalkSeeder extends Seeder
 
     /** Markers: internal text that must never reach a client. */
     public const array CANARY = [
-        'CANARY_NOTE', 'CANARY_DRAFT', 'CANARY_HYPOTHESIS', 'CANARY_PRODUCT', 'CANARY_PAYOFF', 'CANARY_RATIONALE', 'CANARY_CREATIVE_ANGLE',
+        'CANARY_NOTE', 'CANARY_NOTE_REPLY', 'CANARY_DRAFT', 'CANARY_HYPOTHESIS', 'CANARY_PRODUCT', 'CANARY_PAYOFF', 'CANARY_RATIONALE', 'CANARY_CREATIVE_ANGLE',
         'CANARY_COPY_SEED', 'CANARY_DECISION_NOTE', 'CANARY_DECISION_COMMENT', 'CANARY_CLIENT_NAME', 'CANARY_UNTICKED_CONCEPT', self::HIDDEN_CREATOR,
         'CANARY_OTHER_BRAND', 'CANARY_ARCHIVED', 'CANARY_OTHER_AGENCY', 'CANARY_CREATOR_BIO', 'CANARY_CREATOR_HANDLE',
     ];
@@ -154,7 +154,9 @@ final class Pl42WalkSeeder extends Seeder
         // Internal on the strategy: a creative angle, a copy seed and a matrix rationale (the scripts' brief can read the rationale).
         $usp->forceFill(['creative_angle' => 'CANARY_CREATIVE_ANGLE', 'copy_seed' => 'CANARY_COPY_SEED'])->save();
         DB::table('wave_matrix_cells')->where('wave_id', $wave->id)->update(['rationale' => 'CANARY_RATIONALE']);
-        WaveStrategyNote::factory()->create(['wave_id' => $wave->id, 'agency_id' => $agency->id, 'step' => 'concepts', 'market_id' => $sk, 'author_user_id' => $admin->id, 'body' => 'CANARY_NOTE: internal note on the concepts.']);
+        $note = WaveStrategyNote::factory()->create(['wave_id' => $wave->id, 'agency_id' => $agency->id, 'step' => 'concepts', 'market_id' => $sk, 'author_user_id' => $admin->id, 'body' => 'CANARY_NOTE: internal note on the concepts.']);
+        // PL-5.1 S9: a reply to an internal note (agency only) carries its own marker: it must reach no portal read or write.
+        WaveStrategyNote::factory()->create(['wave_id' => $wave->id, 'agency_id' => $agency->id, 'step' => 'concepts', 'market_id' => $sk, 'author_user_id' => $admin->id, 'parent_note_id' => $note->id, 'body' => 'CANARY_NOTE_REPLY: reply to an internal note.']);
 
         // A draft edited AFTER the version was sent: the client sees the sent copy, never this.
         DB::table('wave_script_lines')->whereIn('script_id', DB::table('wave_scripts')->where('wave_id', $wave->id)->select('id'))->update(['visual_description' => 'CANARY_DRAFT']);

@@ -27,6 +27,7 @@ use Illuminate\Support\Carbon;
  * @property int|null $market_id
  * @property int|null $script_id
  * @property int|null $author_user_id
+ * @property int|null $parent_note_id the note this one replies to (one level deep; agency only, like every note)
  * @property string $body
  * @property Carbon|null $edited_at
  * @property Carbon $created_at
@@ -46,7 +47,13 @@ final class WaveStrategyNote extends Model
     /**
      * @var list<string>
      */
-    protected $fillable = ['agency_id', 'wave_id', 'step', 'market_id', 'script_id', 'author_user_id', 'body', 'edited_at'];
+    protected $fillable = ['agency_id', 'wave_id', 'step', 'market_id', 'script_id', 'author_user_id', 'body', 'edited_at', 'parent_note_id'];
+
+    /** @return BelongsTo<WaveStrategyNote, $this> */
+    public function parent(): BelongsTo
+    {
+        return $this->belongsTo(self::class, 'parent_note_id');
+    }
 
     /** @return BelongsTo<WaveMarket, $this> */
     public function market(): BelongsTo
