@@ -82,10 +82,11 @@ it('C2: Wave 1 has three concepts in three statuses in SK, personas but no conce
         ->and(DB::table('wave_matrix_cells')->where('wave_id', $wave->id)->count())->toBeGreaterThan(0);
 
     $changes = WaveConcept::withoutGlobalScopes()->where('wave_id', $wave->id)->where('status', 'changes_requested')->firstOrFail();
-    $decision = DB::table('wave_concept_decisions')->where('concept_id', $changes->id)->first();
+    $decision = DB::table('wave_client_answers')->where('concept_id', $changes->id)->first();
     expect($decision)->not->toBeNull();
-    expect(data_get($decision, 'client_name'))->toBe('Tomáš Kováč')
-        ->and(data_get($decision, 'comment'))->not->toBeNull();
+    // PL-5.1 S5: recorded on the client's behalf, as its own kind; the words of the client are the first comment of the thread.
+    expect(data_get($decision, 'behalf_client_name'))->toBe('Tomáš Kováč')->and(data_get($decision, 'by_kind'))->toBe('agency_on_behalf')
+        ->and(data_get($decision, 'reason_comment_id'))->not->toBeNull();
 
     // The approved concept carries a link and stayed approved (the link was added before the decision).
     $approved = WaveConcept::withoutGlobalScopes()->where('wave_id', $wave->id)->where('status', 'approved')->firstOrFail();

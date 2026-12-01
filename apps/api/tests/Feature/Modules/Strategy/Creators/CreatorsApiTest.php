@@ -299,7 +299,9 @@ it('B14: no audit row holds a client name, note or comment, or a creator name', 
 
     $blob = AuditLog::query()->where('action', 'like', 'wave_creator.%')->get()->map(fn ($a) => json_encode([$a->metadata, $a->before, $a->after]))->implode(' ');
     $blob = (string) $blob;
-    expect(AuditLog::query()->where('action', 'like', 'wave_creator.%')->count())->toBeGreaterThanOrEqual(4);
+    expect(AuditLog::query()->where('action', 'like', 'wave_creator.%')->count())->toBeGreaterThanOrEqual(2)
+        ->and(AuditLog::query()->where('action', 'wave_client_answer.recorded_on_behalf')->count())->toBe(2);
+    $blob .= (string) AuditLog::query()->where('action', 'like', 'wave_client_answer.%')->get()->map(fn ($a) => json_encode([$a->metadata, $a->before, $a->after]))->implode(' ');
     foreach (['Quirina', 'secret', 'Zora'] as $needle) {
         expect(str_contains($blob, $needle))->toBeFalse();
     }

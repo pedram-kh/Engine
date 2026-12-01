@@ -78,7 +78,7 @@ it('P4: three creators are in the wave, one with the client approval; the board 
     $w1 = pl31WalkWave('Creators Wave 1');
 
     expect(DB::table('wave_creators')->where('wave_id', $w1->id)->count())->toBe(3)
-        ->and(DB::table('wave_creator_decisions')->where('wave_id', $w1->id)->where('status', 'approved')->count())->toBe(1);
+        ->and(DB::table('wave_client_answers')->where('wave_id', $w1->id)->where('subject_kind', 'creator')->where('status', 'approved')->count())->toBe(1);
 });
 
 it('P5: the cleanup removes the walk rows and nothing else, twice', function (): void {

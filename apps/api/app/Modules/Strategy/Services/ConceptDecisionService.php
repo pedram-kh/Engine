@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Modules\Strategy\Services;
 
-use App\Modules\Audit\Enums\AuditAction;
 use App\Modules\Audit\Facades\Audit;
 use App\Modules\Brands\Models\Brand;
 use App\Modules\Identity\Models\User;
@@ -25,7 +24,7 @@ final class ConceptDecisionService
     public function __construct(private readonly ConceptService $concepts) {}
 
     /**
-     * @param  array{status: string, client_name: string, note?: string|null, comment?: string|null}  $data  cleaned
+     * @param  array{status: string, client_name: string, note?: string|null, comment?: string|null, reason?: string|null}  $data  cleaned
      */
     public function record(Brand $brand, Wave $wave, string $conceptUlid, User $actor, array $data): WaveConceptDecision
     {
@@ -51,37 +50,14 @@ final class ConceptDecisionService
             $note = null;
         }
 
-        return StrategyTrackerSync::transaction($wave, $actor, [StrategyStepState::CONCEPTS], function () use ($wave, $conceptUlid, $actor, $status, $name, $note, $comment): WaveConceptDecision {
-            $locked = StrategyGuard::lockWave($wave);
-            $concept = $this->concepts->lockedConcept($locked, $conceptUlid);
+        // PL-5.1 S5: the agency's "record on the client's behalf" writes the answers table, as its own kind (never a client's answer).
+        $reason = array_key_exists('reason', $data) ? (string) $data['reason'] : ClientActor::LEGACY_REASON;
+        $out = app(ClientAnswerService::class)->concept(
+            $brand, $wave, $conceptUlid, null, $status->value, ClientActor::agency($actor, $reason, $name), $comment,
+        );
 
-            $decision = WaveConceptDecision::query()->create([
-                'agency_id' => $locked->agency_id,
-                'wave_id' => $locked->id,
-                'market_id' => $concept->market_id,
-                'concept_id' => $concept->id,
-                'status' => $status,
-                'client_name' => $name,
-                'note' => $note,
-                'comment' => $comment,
-                'source' => 'agency',
-                'recorded_by_user_id' => $actor->id,
-                'recorded_at' => now(),
-            ]);
-            $concept->status = $status;
-            $concept->save();
-
-            Audit::log(
-                action: AuditAction::WaveConceptDecided,
-                actor: $actor,
-                subject: $concept,
-                // Literal keys. Never the client's name, note or comment (they are a third party's words).
-                metadata: ['wave' => $locked->ulid, 'concept' => $concept->ulid, 'market' => $concept->market->ulid, 'status' => $status->value, 'has_note' => $note !== null, 'has_comment' => $comment !== null],
-                agencyId: $locked->agency_id,
-            );
-
-            return $decision;
-        });
+        return ClientAnswers::conceptNewest(WaveConcept::query()->where('ulid', $conceptUlid)->where('wave_id', $wave->id)->firstOrFail()->id)
+            ?? throw StrategyRuleViolation::conflict404();
     }
 
     /**

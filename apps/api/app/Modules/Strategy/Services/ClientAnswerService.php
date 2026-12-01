@@ -147,13 +147,13 @@ final class ClientAnswerService
     /**
      * @return array{answer: ?WaveClientAnswer, written: bool}
      */
-    public function script(Brand $brand, Wave $wave, string $scriptUlid, int $versionNumber, string $status, ClientActor $actor, ?string $comment = null, ?string $requestId = null): array
+    public function script(Brand $brand, Wave $wave, string $scriptUlid, int $versionNumber, string $status, ClientActor $actor, ?string $comment = null, ?string $requestId = null, ?int $expectedLatest = null): array
     {
         StrategyGuard::assertBrandWritable($brand);
         $this->assertStatus($status, self::CONCEPT_STATUSES);
         $comment = $this->assertReason($status, 'changes_requested', $comment, $actor);
 
-        return $this->run($wave, 'scripts', $actor, function (Wave $locked) use ($scriptUlid, $versionNumber, $status, $actor, $comment, $requestId): array {
+        return $this->run($wave, 'scripts', $actor, function (Wave $locked) use ($scriptUlid, $versionNumber, $status, $actor, $comment, $requestId, $expectedLatest): array {
             $script = ScriptGuard::lockedScript($locked, $scriptUlid);
             if (($early = $this->retry($actor, $requestId)) !== null) {
                 return ['answer' => $early, 'written' => false];
@@ -162,6 +162,9 @@ final class ClientAnswerService
             $version = WaveScriptVersion::query()->where('script_id', $script->id)->where('number', $versionNumber)->first();
             if ($version === null) {
                 throw StrategyRuleViolation::conflict404();
+            }
+            if ($expectedLatest !== null && $latest !== $expectedLatest) {
+                throw StrategyRuleViolation::scriptVersionChanged($latest);
             }
             // A person always answers on the newest version; the old agency endpoint may name an older one (recorded, no status change).
             if ($actor->isClient() && $latest !== $versionNumber) {

@@ -293,8 +293,10 @@ it('delete: the object and its thumbnail go first, then the row; a decided conce
     C::decide($w, $id, 'approved')->assertOk();
 
     S::call($w['staff'], 'DELETE', S::u($w, "concepts/{$id}/images/{$image}"))->assertOk()->assertJsonPath('meta.reset_to_awaiting', false);
+    // PL-5.1 ruling 6: the approval (made here on the client's behalf) froze a copy that points at the picture, so the stored
+    // object STAYS while the copy holds it ("held by a copy"); the live row is gone.
     foreach ($keys as $key) {
-        Storage::disk('media')->assertMissing((string) $key);
+        Storage::disk('media')->assertExists((string) $key);
     }
     expect(WaveConceptImage::query()->count())->toBe(0)->and((string) DB::table('wave_concepts')->value('status'))->toBe('approved');
     S::call($w['staff'], 'DELETE', S::u($w, "concepts/{$id}/images/{$image}"))->assertNotFound();

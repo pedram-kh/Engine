@@ -212,7 +212,7 @@ final class WaveCreatorController
         $model = $this->findWave($wave, $agency, $brand);
         Gate::authorize('decideCreators', WaveCreator::class);
 
-        $input = StrategyText::cleanInput($request->all(), ['client_name', 'note', 'comment']);
+        $input = StrategyText::cleanInput($request->all(), ['client_name', 'note', 'comment', 'reason']);
 
         /** @var array{status: string, client_name: string, note?: string|null, comment?: string|null} $data */
         $data = Validator::make($input, [
@@ -220,6 +220,8 @@ final class WaveCreatorController
             'client_name' => ['required', 'string', 'max:'.StrategyLimits::CLIENT_NAME],
             'note' => ['sometimes', 'nullable', 'string', 'max:'.StrategyLimits::DECISION_NOTE],
             'comment' => ['sometimes', 'nullable', 'string', 'max:'.StrategyLimits::DECISION_COMMENT],
+            // PL-5.1: why an agency user records this for the client. Optional on the wire until Stage 2; a given one must not be blank.
+            'reason' => ['sometimes', 'string', 'min:1', 'max:500'],
         ])->validate();
         /** @var User $actor */
         $actor = $request->user();

@@ -48,7 +48,7 @@ function p25Expect(bool $ok, string $why): void
 }
 
 it('B20 / A1: every step-changing writer goes through StrategyTrackerSync::transaction; raw DB::transaction is only where no step can change', function (): void {
-    $mustUse = ['UspService', 'PersonaService', 'MatrixService', 'ConceptService', 'ConceptDecisionService', 'ConceptImageService', 'ConceptLinkService', 'CompletionService'];
+    $mustUse = ['UspService', 'PersonaService', 'MatrixService', 'ConceptService', 'ClientAnswerService', 'ConceptImageService', 'ConceptLinkService', 'CompletionService'];
     foreach ($mustUse as $name) {
         $src = (string) file_get_contents(app_path("Modules/Strategy/Services/{$name}.php"));
         p25Expect(str_contains($src, 'StrategyTrackerSync::transaction('), "{$name} must call StrategyTrackerSync::transaction");

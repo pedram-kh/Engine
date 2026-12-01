@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Modules\Strategy\Services;
 
-use App\Modules\Audit\Enums\AuditAction;
 use App\Modules\Audit\Facades\Audit;
 use App\Modules\Brands\Models\Brand;
 use App\Modules\Identity\Models\User;
@@ -28,7 +27,7 @@ final class WaveCreatorDecisionService
     public function __construct(private readonly WaveCreatorService $creators) {}
 
     /**
-     * @param  array{status: string, client_name: string, note?: string|null, comment?: string|null}  $data  cleaned
+     * @param  array{status: string, client_name: string, note?: string|null, comment?: string|null, reason?: string|null}  $data  cleaned
      * @return array{decision: WaveCreatorDecision, slot: WaveCreator, board: array{moved: bool, card_not_moved: string|null}}
      */
     public function record(Brand $brand, Wave $wave, User $actor, string $slotUlid, array $data): array
@@ -55,34 +54,12 @@ final class WaveCreatorDecisionService
             $note = null;
         }
 
-        return WaveCreatorGuard::transaction($wave, function (Wave $locked) use ($actor, $slotUlid, $status, $name, $note, $comment): array {
-            $slot = $this->creators->lockedSlot($locked, $slotUlid);
+        // PL-5.1 S5: written to the answers table as an on-behalf record; the board rule runs inside the answer service.
+        $reason = array_key_exists('reason', $data) ? (string) $data['reason'] : ClientActor::LEGACY_REASON;
+        $out = app(ClientAnswerService::class)->creator($brand, $wave, $slotUlid, $status->value, ClientActor::agency($actor, $reason, $name), $comment);
+        $slot = $this->creators->find($wave, $slotUlid);
 
-            $decision = WaveCreatorDecision::query()->create([
-                'agency_id' => $locked->agency_id,
-                'wave_id' => $locked->id,
-                'wave_creator_id' => $slot->id,
-                'status' => $status,
-                'client_name' => $name,
-                'note' => $note,
-                'comment' => $comment,
-                'recorded_by_user_id' => $actor->id,
-                'recorded_at' => now(),
-            ]);
-
-            Audit::log(
-                action: AuditAction::WaveCreatorDecided,
-                actor: $actor,
-                subject: $slot,
-                // Literal keys. Never the client's name, note or comment (a third party's words about a person).
-                metadata: ['wave' => $locked->ulid, 'market' => $slot->market->ulid, 'slot' => $slot->slot, 'creator_id' => $slot->creator_id, 'status' => $status->value, 'has_note' => $note !== null, 'has_comment' => $comment !== null],
-                agencyId: $locked->agency_id,
-            );
-
-            $board = WaveCreatorBoardRules::reconcile($locked, $slot, WaveCreatorBoardRules::TRIGGER_DECISION, $actor);
-
-            return ['decision' => $decision, 'slot' => $slot, 'board' => $board];
-        });
+        return ['decision' => ClientAnswers::creatorNewest($slot->id) ?? throw StrategyRuleViolation::conflict404(), 'slot' => $slot, 'board' => $out['board']];
     }
 
     /**

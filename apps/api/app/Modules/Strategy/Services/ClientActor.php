@@ -18,6 +18,9 @@ final class ClientActor
 
     public const string AGENCY = 'agency';
 
+    /** Stored when the agency screen of before Stage 2 records an answer without a reason (the web is not asked for one yet). */
+    public const string LEGACY_REASON = 'Recorded from the agency screen; no reason was asked at the time.';
+
     private function __construct(
         public readonly string $kind,
         public readonly ?int $personId,

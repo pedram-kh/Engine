@@ -7,6 +7,7 @@ use App\Modules\Brands\Enums\BrandStatus;
 use App\Modules\Identity\Models\User;
 use App\Modules\Strategy\Enums\MatrixLevel;
 use App\Modules\Strategy\Features\StrategyEnabled;
+use App\Modules\Strategy\Models\WaveClientAnswer;
 use App\Modules\Strategy\Models\WaveConcept;
 use App\Modules\Strategy\Models\WaveConceptDecision;
 use App\Modules\Strategy\Models\WaveConceptUsp;
@@ -185,7 +186,7 @@ it('Q6 (PL-5.1 D5): editing an Approved concept NEVER changes the approval; Chan
     expect(S::call($w['staff'], 'PATCH', S::u($w, "concepts/{$awaiting}"), ['payoff' => 'x'])->json('data.attributes'))
         ->toMatchArray(['status' => 'awaiting', 'reset_to_awaiting' => false]);
 
-    expect(WaveConceptDecision::query()->count())->toBe(2)
+    expect(WaveClientAnswer::query()->count())->toBe(2)
         ->and(S::call($w['admin'], 'GET', S::u($w, "concepts/{$approved}/decisions"))->json('data'))->toHaveCount(1);
 });
 
@@ -300,10 +301,10 @@ it('decisions: the name is required; approved takes a note and no comment; chang
     S::call($w['manager'], 'POST', $url, ['status' => 'awaiting', 'client_name' => 'Anna'])->assertUnprocessable();
     S::call($w['manager'], 'POST', $url, ['status' => 'approved', 'client_name' => str_repeat('a', 81)])->assertUnprocessable();
     S::call($w['manager'], 'POST', $url, ['status' => 'changes_requested', 'client_name' => 'A', 'comment' => str_repeat('a', 1001)])->assertUnprocessable();
-    expect(WaveConceptDecision::query()->count())->toBe(0);
+    expect(WaveClientAnswer::query()->count())->toBe(0);
 
     $ok = S::call($w['manager'], 'POST', $url, ['status' => 'approved', 'client_name' => 'Anna K.', 'note' => 'Love it'])->assertOk()->json('data.attributes');
-    expect($ok['status'])->toBe('approved')->and($ok['decision'])->toMatchArray(['status' => 'approved', 'client_name' => 'Anna K.', 'note' => 'Love it', 'comment' => null, 'source' => 'agency'])
+    expect($ok['status'])->toBe('approved')->and($ok['decision'])->toMatchArray(['status' => 'approved', 'client_name' => 'Anna K.', 'note' => null, 'comment' => null, 'source' => 'agency'])
         ->and($ok['decision']['recorded_by']['id'])->toBe($w['manager']->ulid);
 
     $red = S::call($w['admin'], 'POST', $url, ['status' => 'changes_requested', 'client_name' => 'Boris', 'comment' => 'Shorter hook', 'note' => 'ignored'])->assertOk()->json('data.attributes');
@@ -319,7 +320,7 @@ it('Q13: no undo: a new decision replaces the status and every decision stays in
     C::decide($w, $id, 'approved')->assertOk();
     C::decide($w, $id, 'changes_requested')->assertOk();
     C::decide($w, $id, 'approved')->assertOk();
-    expect(WaveConcept::query()->firstOrFail()->status->value)->toBe('approved')->and(WaveConceptDecision::query()->count())->toBe(3);
+    expect(WaveConcept::query()->firstOrFail()->status->value)->toBe('approved')->and(WaveClientAnswer::query()->count())->toBe(3);
     S::call($w['admin'], 'DELETE', S::u($w, "concepts/{$id}/decisions"))->assertStatus(405);
 });
 
@@ -337,11 +338,11 @@ it('audit rows carry ids, counts and flags: never a title, card text, client nam
     $dump = AuditLog::query()->where('action', 'like', 'wave_concept%')->get()->map(fn (AuditLog $r): string => (string) json_encode([$r->metadata, $r->action]))->implode("\n");
     expect($dump)->not->toContain('SECRET')->and($dump)->not->toContain('secret-link');
 
-    $decided = C::auditMeta('wave_concept.decided');
+    $decided = C::auditMeta('wave_client_answer.recorded_on_behalf');
     expect($decided)->toHaveCount(2)
-        ->and(array_keys($decided[0]))->toBe(['wave', 'concept', 'market', 'status', 'has_note', 'has_comment'])
-        ->and($decided[0]['has_note'])->toBeTrue()->and($decided[1]['has_comment'])->toBeTrue();
-    expect(AuditLog::query()->whereIn('action', ['wave_concept.created', 'wave_concept.updated', 'wave_concept.decided', 'wave_concept.duplicated', 'wave_concept.deleted', 'wave_concept_link.added'])->count())->toBe(7);
+        ->and(array_keys($decided[0]))->toBe(['wave', 'market', 'subject', 'item', 'ref', 'by', 'status', 'previous_status', 'copy', 'has_comment'])
+        ->and($decided[0]['has_comment'])->toBeFalse()->and($decided[1]['has_comment'])->toBeTrue();
+    expect(AuditLog::query()->whereIn('action', ['wave_concept.created', 'wave_concept.updated', 'wave_client_answer.recorded_on_behalf', 'wave_concept.duplicated', 'wave_concept.deleted', 'wave_concept_link.added'])->count())->toBe(7);
 });
 
 it('Q4: a persona that concepts use cannot be deleted, for any role; with its concepts gone it can', function (): void {
@@ -388,7 +389,7 @@ it('Q4: deleting a USP removes its chip, keeps the concepts, leaves an approved 
 
     expect(WaveConcept::query()->count())->toBe(2)
         ->and(WaveConcept::query()->where('ulid', $approved)->firstOrFail()->status->value)->toBe('approved')
-        ->and(WaveConceptDecision::query()->count())->toBe(1)
+        ->and(WaveClientAnswer::query()->count())->toBe(1)
         ->and(WaveConceptUsp::query()->count())->toBe(2);
     $row = S::call($w['admin'], 'GET', S::u($w, "concepts?market={$w['mk']['SK']}"))->json('data.0.attributes');
     expect(array_column($row['usps'], 'title'))->toBe(['Y'])->and(array_column(WaveConceptUsp::query()->orderBy('id')->get()->all(), 'position'))->toBe([1, 1]);

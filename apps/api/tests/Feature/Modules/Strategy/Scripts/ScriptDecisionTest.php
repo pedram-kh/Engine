@@ -3,7 +3,9 @@
 declare(strict_types=1);
 
 use App\Modules\Audit\Models\AuditLog;
-use App\Modules\Strategy\Models\WaveScriptDecision;
+use App\Modules\Strategy\Models\WaveClientAnswer;
+use App\Modules\Strategy\Models\WaveScript;
+use App\Modules\Strategy\Services\ClientAnswers;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
@@ -39,8 +41,8 @@ it('G6: an approval on the latest version moves the script to Approved; changes 
     dcDecide($w, $id, 1, ['status' => 'approved', 'client_name' => 'Jana', 'note' => 'Great', 'expected_latest_number' => 1])->assertCreated()->assertJsonPath('meta.script.status', 'approved')
         ->assertJsonPath('meta.script.review.approved_version', 1);
     dcDecide($w, $id, 1, ['status' => 'changes_requested', 'client_name' => 'Jana', 'comment' => 'Shorter', 'note' => 'ignored', 'expected_latest_number' => 1], 'manager')->assertCreated();
-    expect(dcStatus($id))->toBe('changes_requested')->and(WaveScriptDecision::query()->count())->toBe(2)
-        ->and(WaveScriptDecision::query()->orderByDesc('id')->firstOrFail()->note)->toBeNull();
+    expect(dcStatus($id))->toBe('changes_requested')->and(WaveClientAnswer::query()->count())->toBe(2)
+        ->and(ClientAnswers::scriptDecisionsOfScript(WaveScript::query()->firstOrFail()->id)->last()->note)->toBeNull();
     expect(S::call($w['staff'], 'GET', SF::url($w, "{$id}/versions/1"))->json('data.decisions'))->toHaveCount(2);
 });
 
@@ -51,10 +53,10 @@ it('G6: a decision on an OLDER version is recorded but never moves the status; a
         S::call($w['staff'], 'POST', SF::url($w, "{$id}/versions"))->assertCreated();
     }
     dcDecide($w, $id, 2, ['status' => 'approved', 'client_name' => 'J', 'expected_latest_number' => 1])->assertStatus(409)->assertJsonPath('errors.0.code', 'script.version_changed');
-    expect(WaveScriptDecision::query()->count())->toBe(0);
+    expect(WaveClientAnswer::query()->count())->toBe(0);
 
     dcDecide($w, $id, 1, ['status' => 'approved', 'client_name' => 'J', 'expected_latest_number' => 2])->assertCreated();
-    expect(dcStatus($id))->toBe('client_review')->and(WaveScriptDecision::query()->count())->toBe(1);
+    expect(dcStatus($id))->toBe('client_review')->and(WaveClientAnswer::query()->count())->toBe(1);
     dcDecide($w, $id, 9, ['status' => 'approved', 'client_name' => 'J', 'expected_latest_number' => 2])->assertNotFound();
 });
 
@@ -72,7 +74,7 @@ it('G6: validation: a name always, a comment with changes requested, no comment 
     ] as $body) {
         expect(dcDecide($w, $id, 1, $body)->status())->toBeIn([422]);
     }
-    expect(WaveScriptDecision::query()->count())->toBe(0)->and(dcStatus($id))->toBe('client_review');
+    expect(WaveClientAnswer::query()->count())->toBe(0)->and(dcStatus($id))->toBe('client_review');
 });
 
 it('G6: staff are refused; the audit row holds no client name, note or comment', function (): void {
@@ -80,11 +82,11 @@ it('G6: staff are refused; the audit row holds no client name, note or comment',
     $id = SF::api($w);
     S::call($w['staff'], 'POST', SF::url($w, "{$id}/versions"))->assertCreated();
     dcDecide($w, $id, 1, ['status' => 'approved', 'client_name' => 'Jana', 'expected_latest_number' => 1], 'staff')->assertForbidden();
-    expect(WaveScriptDecision::query()->count())->toBe(0);
+    expect(WaveClientAnswer::query()->count())->toBe(0);
 
     dcDecide($w, $id, 1, ['status' => 'changes_requested', 'client_name' => 'Zuzana-Secret', 'comment' => 'Hostile-comment', 'expected_latest_number' => 1])->assertCreated();
     $rows = AuditLog::query()->get();
-    expect(array_keys(ConceptFixtures::lastAudit('wave_script.decided')))->toBe(['wave', 'market', 'script', 'version', 'status', 'has_note', 'has_comment', 'on_latest']);
+    expect(array_keys(ConceptFixtures::lastAudit('wave_client_answer.recorded_on_behalf')))->toBe(['wave', 'market', 'subject', 'item', 'ref', 'by', 'status', 'previous_status', 'copy', 'has_comment']);
     $encoded = (string) json_encode($rows->pluck('metadata'));
     expect(str_contains($encoded, 'Zuzana-Secret') || str_contains($encoded, 'Hostile-comment'))->toBeFalse();
 });

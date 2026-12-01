@@ -45,11 +45,11 @@ it('S1: every script status is there, v1 approved and edited since, v1 changes r
 
     $martin = DB::table('wave_script_versions')->where('wave_id', $wave->id)->selectRaw('script_id, count(*) as n')->groupBy('script_id')->havingRaw('count(*) = 2')->pluck('script_id');
     expect($martin)->toHaveCount(1)
-        ->and(DB::table('wave_script_decisions')->whereIn('script_id', $martin)->where('status', 'changes_requested')->count())->toBe(1);
+        ->and(DB::table('wave_client_answers')->where('subject_kind', 'script')->whereIn('script_id', $martin)->where('status', 'changes_requested')->count())->toBe(1);
 
-    $before = [DB::table('wave_script_versions')->count(), DB::table('waves')->count(), DB::table('wave_script_decisions')->count()];
+    $before = [DB::table('wave_script_versions')->count(), DB::table('waves')->count(), DB::table('wave_client_answers')->count()];
     $this->seed(Pl33WalkSeeder::class);
-    expect([DB::table('wave_script_versions')->count(), DB::table('waves')->count(), DB::table('wave_script_decisions')->count()])->toBe($before);
+    expect([DB::table('wave_script_versions')->count(), DB::table('waves')->count(), DB::table('wave_client_answers')->count()])->toBe($before);
 });
 
 it('S2: the Nordics are one script short of done; sending the sent-back script again and approving it completes the market but not the wave', function (): void {
@@ -85,7 +85,7 @@ it('S3: the source wave is ready to be copied (same market codes, USPs, personas
         ->and(DB::table('wave_concepts')->where('wave_id', $src->id)->count())->toBe(3)
         ->and(DB::table('wave_concept_images')->where('wave_id', $src->id)->where('status', 'ready')->count())->toBe(3)
         ->and(DB::table('wave_concepts')->where('wave_id', $src->id)->where('status', 'approved')->count())->toBe(1)
-        ->and(DB::table('wave_script_decisions')->where('comment', Pl32WalkSeeder::HOSTILE)->count())->toBe(1)
+        ->and(DB::table('wave_client_comments')->where('body', Pl32WalkSeeder::HOSTILE)->count())->toBe(1)
         ->and(DB::table('wave_strategy_notes')->where('body', Pl32WalkSeeder::HOSTILE)->whereNotNull('script_id')->count())->toBe(1);
     Storage::disk('media')->assertExists(DB::table('wave_concept_images')->where('wave_id', $src->id)->pluck('storage_key')->all());
 });
@@ -99,7 +99,7 @@ it('S4: the cleanup removes the walk rows and objects and nothing else, twice', 
 
     expect(Agency::query()->whereIn('slug', [Pl32WalkSeeder::AGENCY_A_SLUG, Pl32WalkSeeder::AGENCY_B_SLUG])->count())->toBe(0)
         ->and(DB::table('wave_script_versions')->count())->toBe(0)
-        ->and(DB::table('wave_script_decisions')->count())->toBe(0)
+        ->and(DB::table('wave_client_answers')->count())->toBe(0)
         ->and(DB::table('wave_concept_images')->count())->toBe(0)
         ->and(Wave::withoutGlobalScopes()->whereKey($other->id)->exists())->toBeTrue();
     Storage::disk('media')->assertMissing($keys);
@@ -117,7 +117,7 @@ it('S6 (fix prompt): the source SK market writes in Slovak, one script is sent b
     $sk = (int) DB::table('wave_markets')->where('wave_id', $src->id)->where('code', 'SK')->value('id');
     expect(DB::table('wave_market_script_languages')->where('market_id', $sk)->pluck('language')->all())->toBe(['sk']);
 
-    $long = DB::table('wave_script_decisions')->where('status', 'changes_requested')->whereRaw('length(comment) > 500')->count();
+    $long = DB::table('wave_client_comments')->where('is_reason', true)->whereRaw('length(body) > 500')->count();
     expect($long)->toBe(1);
 
     $wave = pl33Wave();

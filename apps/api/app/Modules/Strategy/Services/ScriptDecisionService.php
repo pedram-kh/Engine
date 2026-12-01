@@ -4,15 +4,12 @@ declare(strict_types=1);
 
 namespace App\Modules\Strategy\Services;
 
-use App\Modules\Audit\Enums\AuditAction;
 use App\Modules\Audit\Facades\Audit;
 use App\Modules\Brands\Models\Brand;
 use App\Modules\Identity\Models\User;
-use App\Modules\Strategy\Enums\ScriptStatus;
+use App\Modules\Strategy\Models\WaveScript;
 use App\Modules\Strategy\Models\WaveScriptDecision;
 use App\Modules\Strategy\Models\WaveScriptVersion;
-use App\Modules\Waves\Models\Wave;
-
 /**
  * The client's decision on a SCRIPT VERSION, recorded by an admin or manager on the client's behalf (PL-3.3, ruling 3).
  * Append-only: a later decision is a new row. A decision on the LATEST version moves the script to Approved or Changes requested
@@ -20,10 +17,12 @@ use App\Modules\Waves\Models\Wave;
  * the status. The request names the latest version it saw; a newer one is a 409. Approved needs the client's name (note optional);
  * Changes requested needs the name and a comment. The audit row says that a decision was made, never the name, note or comment.
  */
+use App\Modules\Waves\Models\Wave;
+
 final class ScriptDecisionService
 {
     /**
-     * @param  array{status: string, client_name: string, note?: string|null, comment?: string|null, expected_latest_number: int}  $data  cleaned
+     * @param  array{status: string, client_name: string, note?: string|null, comment?: string|null, reason?: string|null, expected_latest_number: int}  $data  cleaned
      */
     public function record(Brand $brand, Wave $wave, User $actor, string $scriptUlid, int $number, array $data): WaveScriptDecision
     {
@@ -49,42 +48,14 @@ final class ScriptDecisionService
             $note = null;
         }
 
-        return ScriptGuard::transaction($wave, function (Wave $locked) use ($actor, $scriptUlid, $number, $data, $status, $name, $note, $comment): WaveScriptDecision {
-            $script = ScriptGuard::lockedScript($locked, $scriptUlid);
-            $latest = (int) WaveScriptVersion::query()->where('script_id', $script->id)->max('number');
-            $version = WaveScriptVersion::query()->where('script_id', $script->id)->where('number', $number)->first();
-            if ($version === null) {
-                throw StrategyRuleViolation::conflict404();
-            }
-            if ($latest !== (int) $data['expected_latest_number']) {
-                throw StrategyRuleViolation::scriptVersionChanged($latest);
-            }
+        // PL-5.1 S5: an on-behalf record in the answers table (on an older version it is recorded without a status change).
+        $reason = array_key_exists('reason', $data) ? (string) $data['reason'] : ClientActor::LEGACY_REASON;
+        app(ClientAnswerService::class)->script(
+            $brand, $wave, $scriptUlid, $number, $status, ClientActor::agency($actor, $reason, $name), $comment, null, (int) $data['expected_latest_number'],
+        );
+        $script = WaveScript::query()->where('wave_id', $wave->id)->where('ulid', $scriptUlid)->firstOrFail();
+        $version = WaveScriptVersion::query()->where('script_id', $script->id)->where('number', $number)->firstOrFail();
 
-            $decision = new WaveScriptDecision;
-            $decision->forceFill([
-                'agency_id' => $locked->agency_id, 'wave_id' => $locked->id, 'script_id' => $script->id,
-                'version_id' => $version->id, 'status' => $status, 'client_name' => $name, 'note' => $note, 'comment' => $comment,
-                'source' => 'agency', 'recorded_by_user_id' => $actor->id, 'recorded_at' => now(),
-            ])->save();
-
-            $onLatest = $number === $latest;
-            if ($onLatest) {
-                ScriptStatusService::apply($locked, $script, $status === 'approved' ? ScriptStatus::Approved : ScriptStatus::ChangesRequested, $actor);
-            }
-
-            Audit::log(
-                action: AuditAction::WaveScriptDecided,
-                actor: $actor,
-                subject: $script,
-                // Literal keys. Never the client's name, note or comment (they are a third party's words).
-                metadata: [
-                    'wave' => $locked->ulid, 'market' => ScriptGuard::marketUlid($script), 'script' => $script->ulid, 'version' => $number,
-                    'status' => $status, 'has_note' => $note !== null, 'has_comment' => $comment !== null, 'on_latest' => $onLatest,
-                ],
-                agencyId: $locked->agency_id,
-            );
-
-            return $decision;
-        });
+        return ClientAnswers::scriptNewestOfVersion($version->id) ?? throw StrategyRuleViolation::conflict404();
     }
 }
