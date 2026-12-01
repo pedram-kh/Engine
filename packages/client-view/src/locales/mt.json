@@ -144,5 +144,94 @@
     "priority": "Prijorità",
     "support": "Appoġġ",
     "low": "Baxx"
+  },
+  "answer": {
+    "approve": {
+      "concept": "Approva l-kunċett",
+      "creator": "Approva l-kreatur",
+      "script": "Approva x-xenarju",
+      "section": "Approva s-sezzjoni"
+    },
+    "negative": {
+      "concept": "Itlob bidliet",
+      "creator": "Issuġġerixxi ieħor",
+      "script": "Itlob bidliet"
+    },
+    "awaiting": {
+      "concept": "Qed jistenna t-tweġiba tiegħek",
+      "creator": "Qed jistenna l-approvazzjoni tiegħek",
+      "script": "Qed jistenna t-tweġiba tiegħek",
+      "section": "Għadu mhux approvat"
+    },
+    "line": {
+      "approvedByYou": "Approvat minnek · {date}",
+      "approvedByOther": "Approvat minn {name} · {date}",
+      "approvedByAgency": "Approvat · irreġistrat minn {name} ({agency}) f’ismek · {date}",
+      "changesByYou": "Talabt bidliet · {date}",
+      "changesByOther": "{name} talab bidliet · {date}",
+      "changesByAgency": "Intalbu bidliet · irreġistrat minn {name} ({agency}) f’ismek · {date}",
+      "anotherByYou": "Talabt kreatur ieħor · {date}",
+      "anotherByOther": "{name} talab kreatur ieħor · {date}",
+      "anotherByAgency": "Intalab kreatur ieħor · irreġistrat minn {name} ({agency}) f’ismek · {date}"
+    },
+    "revising": {
+      "concept": "Catalyst qed jirrevedi.",
+      "creator": "Catalyst qed ifittex kreatur ieħor.",
+      "script": "Catalyst qed jirrevedi.",
+      "section": "Catalyst qed jirrevedi."
+    },
+    "byYou": "minnek",
+    "byOther": "minn {name}",
+    "byAgency": "minn {name} fi {agency}",
+    "changedSince": "Mibdul wara l-approvazzjoni",
+    "undo": "Ħassar l-azzjoni",
+    "cancel": "Ikkanċella",
+    "send": "Ibgħat",
+    "reasonLabel": {
+      "concept": "X’għandu jinbidel? (meħtieġ)",
+      "creator": "Għaliex kreatur ieħor? (meħtieġ)",
+      "script": "X’għandu jinbidel? (meħtieġ)"
+    },
+    "preview": "Previżjoni: ma jinżamm xejn.",
+    "notice": {
+      "stale": "Intbagħtet verżjoni aktar riċenti waqt li kont qed taqra. Issa qed turi; dak li kteb inżamm.",
+      "rate": "Wisq talbiet. Stenna ftit u erġa’ pprova.",
+      "invalid": "Ma setgħetx tinżamm. Iċċekkja dak li ktibt.",
+      "failed": "Ma nżammitx. Iċċekkja l-konnessjoni u erġa’ pprova."
+    }
+  },
+  "comments": {
+    "title": "Kummenti",
+    "open": "Miftuħa {count}",
+    "resolved": "Solvuti {count}",
+    "new": "Ġdid",
+    "none": "Għad m’hemm l-ebda kummenti.",
+    "placeholder": "Ikteb kumment…",
+    "replyPlaceholder": "Ikteb tweġiba…",
+    "send": "Ibgħat",
+    "save": "Ħares",
+    "reply": "Wieġeb",
+    "resolve": "Solvi",
+    "reopen": "Erġa’ iftaħ",
+    "edit": "Editja",
+    "delete": "Ħassar",
+    "deleteAsk": "Tħassar dan il-kumment?",
+    "deleteYes": "Iva, ħassar",
+    "edited": "editjat",
+    "you": "Int",
+    "team": "Tim ta’ Catalyst",
+    "resolvedBadge": "Solvut",
+    "deleted": "Dan il-kumment tħassar.",
+    "removedByAgency": "Tneħħa mill-aġenzija.",
+    "onOlder": {
+      "copy": "Fuq il-kopja {number}",
+      "version": "Fuq il-verżjoni {number}"
+    },
+    "error": {
+      "failed": "Ma nżammitx. Iċċekkja l-konnessjoni u erġa’ pprova.",
+      "rate": "Wisq kummenti f’ħin qasir. Stenna ftit.",
+      "limit": "Hawn wisq kummenti.",
+      "invalid": "Ma setgħetx tinżamm. Iċċekkja dak li ktibt."
+    }
   }
 }

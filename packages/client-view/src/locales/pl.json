@@ -144,5 +144,94 @@
     "priority": "Priorytet",
     "support": "Wsparcie",
     "low": "Niski"
+  },
+  "answer": {
+    "approve": {
+      "concept": "Zatwierdź koncepcję",
+      "creator": "Zatwierdź twórcę",
+      "script": "Zatwierdź scenariusz",
+      "section": "Zatwierdź sekcję"
+    },
+    "negative": {
+      "concept": "Poproś o zmiany",
+      "creator": "Zaproponuj innego",
+      "script": "Poproś o zmiany"
+    },
+    "awaiting": {
+      "concept": "Czeka na Twoją odpowiedź",
+      "creator": "Czeka na Twoje zatwierdzenie",
+      "script": "Czeka na Twoją odpowiedź",
+      "section": "Jeszcze niezatwierdzone"
+    },
+    "line": {
+      "approvedByYou": "Zatwierdzone przez Ciebie · {date}",
+      "approvedByOther": "Zatwierdził(a) {name} · {date}",
+      "approvedByAgency": "Zatwierdzone · zapisał(a) w Twoim imieniu {name} ({agency}) · {date}",
+      "changesByYou": "Poprosiłeś(aś) o zmiany · {date}",
+      "changesByOther": "{name} poprosił(a) o zmiany · {date}",
+      "changesByAgency": "Poproszono o zmiany · zapisał(a) w Twoim imieniu {name} ({agency}) · {date}",
+      "anotherByYou": "Poprosiłeś(aś) o innego twórcę · {date}",
+      "anotherByOther": "{name} poprosił(a) o innego twórcę · {date}",
+      "anotherByAgency": "Poproszono o innego twórcę · zapisał(a) w Twoim imieniu {name} ({agency}) · {date}"
+    },
+    "revising": {
+      "concept": "Catalyst poprawia.",
+      "creator": "Catalyst szuka innego twórcy.",
+      "script": "Catalyst poprawia.",
+      "section": "Catalyst poprawia."
+    },
+    "byYou": "przez Ciebie",
+    "byOther": "przez {name}",
+    "byAgency": "przez {name} z {agency}",
+    "changedSince": "Zmienione po zatwierdzeniu",
+    "undo": "Cofnij",
+    "cancel": "Anuluj",
+    "send": "Wyślij",
+    "reasonLabel": {
+      "concept": "Co należy zmienić? (wymagane)",
+      "creator": "Dlaczego inny twórca? (wymagane)",
+      "script": "Co należy zmienić? (wymagane)"
+    },
+    "preview": "Podgląd: nic nie jest zapisywane.",
+    "notice": {
+      "stale": "Podczas czytania wysłano nowszą wersję. Jest teraz widoczna; wpisany tekst został zachowany.",
+      "rate": "Zbyt wiele żądań. Poczekaj chwilę i spróbuj ponownie.",
+      "invalid": "Nie udało się zapisać. Sprawdź wpisany tekst.",
+      "failed": "Nie zapisano. Sprawdź połączenie i spróbuj ponownie."
+    }
+  },
+  "comments": {
+    "title": "Komentarze",
+    "open": "Otwarte {count}",
+    "resolved": "Rozwiązane {count}",
+    "new": "Nowy",
+    "none": "Brak komentarzy.",
+    "placeholder": "Napisz komentarz…",
+    "replyPlaceholder": "Napisz odpowiedź…",
+    "send": "Wyślij",
+    "save": "Zapisz",
+    "reply": "Odpowiedz",
+    "resolve": "Rozwiąż",
+    "reopen": "Otwórz ponownie",
+    "edit": "Edytuj",
+    "delete": "Usuń",
+    "deleteAsk": "Usunąć ten komentarz?",
+    "deleteYes": "Tak, usuń",
+    "edited": "edytowano",
+    "you": "Ty",
+    "team": "Zespół Catalyst",
+    "resolvedBadge": "Rozwiązane",
+    "deleted": "Ten komentarz został usunięty.",
+    "removedByAgency": "Usunięte przez agencję.",
+    "onOlder": {
+      "copy": "Przy kopii {number}",
+      "version": "Przy wersji {number}"
+    },
+    "error": {
+      "failed": "Nie zapisano. Sprawdź połączenie i spróbuj ponownie.",
+      "rate": "Zbyt wiele komentarzy w krótkim czasie. Poczekaj chwilę.",
+      "limit": "Jest tu zbyt wiele komentarzy.",
+      "invalid": "Nie udało się zapisać. Sprawdź wpisany tekst."
+    }
   }
 }

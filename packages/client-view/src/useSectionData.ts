@@ -11,14 +11,14 @@ export type LoadState = 'loading' | 'ready' | 'gone' | 'error'
 export function useSectionData<T>(
   read: () => Promise<T>,
   hooks: { onGone: () => void; onUnauthorized: () => void },
-): { state: Ref<LoadState>; data: Ref<T | null>; load: () => Promise<void> } {
+): { state: Ref<LoadState>; data: Ref<T | null>; load: (silent?: unknown) => Promise<void> } {
   const state = ref<LoadState>('loading')
   const data = ref(null) as Ref<T | null>
   let seq = 0
 
-  async function load(): Promise<void> {
+  async function load(silent: unknown = false): Promise<void> {
     const mine = ++seq
-    state.value = 'loading'
+    if (silent !== true || data.value === null) state.value = 'loading'
     try {
       const got = await read()
       if (mine !== seq) return

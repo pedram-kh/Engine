@@ -15,6 +15,7 @@ import type {
   CvMatrix,
   CvPersona,
   CvScript,
+  CvSectioned,
   CvUsps,
 } from '@catalyst/client-view'
 import { ClientViewError } from '@catalyst/client-view'
@@ -120,9 +121,9 @@ export function previewApi(s: WaveScope): ClientViewApi {
   }
   return {
     header: () => read<CvHeader>('/'),
-    usps: () => read<CvUsps>('/usps'),
-    personas: (m) => read<CvPersona[]>(`/markets/${m}/personas`),
-    matrix: (m) => read<CvMatrix>(`/markets/${m}/matrix`),
+    usps: () => readBody<CvSectioned<CvUsps>>('/usps'),
+    personas: (m) => readBody<CvSectioned<CvPersona[]>>(`/markets/${m}/personas`),
+    matrix: (m) => readBody<CvSectioned<CvMatrix>>(`/markets/${m}/matrix`),
     // The concepts answer is the one with a `meta` next to `data`, and the view takes both.
     concepts: (m) => readBody<CvConcepts>(`/markets/${m}/concepts`),
     creators: (m) => read<CvCreator[]>(`/markets/${m}/creators`),

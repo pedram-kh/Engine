@@ -9,11 +9,13 @@ import { useI18n } from 'vue-i18n'
 import type { ClientViewApi } from '../api'
 import { countryName, initials, languageName, safeHref } from '../format'
 import type { CvCreator } from '../types'
+import AnswerBar from './AnswerBar.vue'
+import CommentsBox from './CommentsBox.vue'
 import CvImage from './CvImage.vue'
 import ImageViewer from './ImageViewer.vue'
 
 const props = defineProps<{ api: ClientViewApi; market: string; creator: CvCreator }>()
-const emit = defineEmits<{ unauthorized: [] }>()
+const emit = defineEmits<{ unauthorized: []; gone: []; changed: [] }>()
 const { t, locale } = useI18n()
 
 /** The frame writes a category with a capital first letter ("Lifestyle", "Office life"); the data is a plain lower-case word. */
@@ -32,14 +34,13 @@ const place = computed(() =>
 const language = computed(() =>
   props.creator.primary_language ? languageName(props.creator.primary_language, locale.value) : '',
 )
-const decision = computed(() => {
-  const s = props.creator.decision?.status
-  return s === 'approved'
-    ? { key: 'approved', css: 'cv-status--approved' }
-    : s === 'suggest_another'
-      ? { key: 'suggestAnother', css: 'cv-status--changes' }
-      : { key: 'undecided', css: 'cv-status--awaiting' }
+const standing = computed(() => {
+  const st = props.creator.decision?.status
+  return st === 'approved' ? 'approved' : st === 'suggest_another' ? 'negative' : 'awaiting'
 })
+const by = computed(() =>
+  standing.value === 'awaiting' ? null : (props.creator.history[0]?.by ?? null),
+)
 /** The photo opens in the same viewer as the reference pictures (keyboard, Escape, the focus goes back to the photo). */
 const zoom = ref(false)
 const links = computed(() => props.creator.example_links.slice(0, 3))
@@ -133,11 +134,25 @@ const links = computed(() => props.creator.example_links.slice(0, 3))
         </ul>
         <span v-else class="cv-faint">{{ t('cv.creators.noExamples') }}</span>
       </div>
-      <div>
-        <span class="cv-status" :class="decision.css" data-test="cv-creator-decision">{{
-          t(`cv.creators.${decision.key}`)
-        }}</span>
-      </div>
+      <AnswerBar
+        :api="api"
+        kind="creator"
+        :target="{ kind: 'creator', market, creator: creator.id }"
+        :standing="standing"
+        :at="creator.decision?.decided_at ?? null"
+        :by="by"
+        @changed="emit('changed')"
+        @gone="emit('gone')"
+        @unauthorized="emit('unauthorized')"
+      />
+      <CommentsBox
+        :api="api"
+        :anchor="{ kind: 'creator', market, creator: creator.id }"
+        :counts="creator.comments"
+        @changed="emit('changed')"
+        @gone="emit('gone')"
+        @unauthorized="emit('unauthorized')"
+      />
     </div>
   </article>
 </template>

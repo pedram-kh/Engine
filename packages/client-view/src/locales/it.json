@@ -144,5 +144,94 @@
     "priority": "Priorità",
     "support": "Supporto",
     "low": "Bassa"
+  },
+  "answer": {
+    "approve": {
+      "concept": "Approva il concept",
+      "creator": "Approva il creator",
+      "script": "Approva lo script",
+      "section": "Approva la sezione"
+    },
+    "negative": {
+      "concept": "Richiedi modifiche",
+      "creator": "Suggerisci un altro",
+      "script": "Richiedi modifiche"
+    },
+    "awaiting": {
+      "concept": "In attesa della tua risposta",
+      "creator": "In attesa della tua approvazione",
+      "script": "In attesa della tua risposta",
+      "section": "Non ancora approvato"
+    },
+    "line": {
+      "approvedByYou": "Approvato da te · {date}",
+      "approvedByOther": "Approvato da {name} · {date}",
+      "approvedByAgency": "Approvato · registrato da {name} ({agency}) per tuo conto · {date}",
+      "changesByYou": "Hai richiesto modifiche · {date}",
+      "changesByOther": "{name} ha richiesto modifiche · {date}",
+      "changesByAgency": "Modifiche richieste · registrato da {name} ({agency}) per tuo conto · {date}",
+      "anotherByYou": "Hai chiesto un altro creator · {date}",
+      "anotherByOther": "{name} ha chiesto un altro creator · {date}",
+      "anotherByAgency": "Altro creator richiesto · registrato da {name} ({agency}) per tuo conto · {date}"
+    },
+    "revising": {
+      "concept": "Catalyst lo sta rivedendo.",
+      "creator": "Catalyst cerca un altro creator.",
+      "script": "Catalyst lo sta rivedendo.",
+      "section": "Catalyst lo sta rivedendo."
+    },
+    "byYou": "da te",
+    "byOther": "da {name}",
+    "byAgency": "da {name} di {agency}",
+    "changedSince": "Modificato dopo l’approvazione",
+    "undo": "Annulla l’azione",
+    "cancel": "Annulla",
+    "send": "Invia",
+    "reasonLabel": {
+      "concept": "Cosa va cambiato? (obbligatorio)",
+      "creator": "Perché un altro creator? (obbligatorio)",
+      "script": "Cosa va cambiato? (obbligatorio)"
+    },
+    "preview": "Anteprima: non viene salvato nulla.",
+    "notice": {
+      "stale": "Mentre leggevi è stata inviata una versione più recente. Ora è visibile; quello che hai scritto è conservato.",
+      "rate": "Troppe richieste. Attendi un momento e riprova.",
+      "invalid": "Impossibile salvare. Controlla quello che hai scritto.",
+      "failed": "Non salvato. Controlla la connessione e riprova."
+    }
+  },
+  "comments": {
+    "title": "Commenti",
+    "open": "Aperti {count}",
+    "resolved": "Risolti {count}",
+    "new": "Nuovo",
+    "none": "Ancora nessun commento.",
+    "placeholder": "Scrivi un commento…",
+    "replyPlaceholder": "Scrivi una risposta…",
+    "send": "Invia",
+    "save": "Salva",
+    "reply": "Rispondi",
+    "resolve": "Risolvi",
+    "reopen": "Riapri",
+    "edit": "Modifica",
+    "delete": "Elimina",
+    "deleteAsk": "Eliminare questo commento?",
+    "deleteYes": "Sì, elimina",
+    "edited": "modificato",
+    "you": "Tu",
+    "team": "Team Catalyst",
+    "resolvedBadge": "Risolto",
+    "deleted": "Questo commento è stato eliminato.",
+    "removedByAgency": "Rimosso dall’agenzia.",
+    "onOlder": {
+      "copy": "Sulla copia {number}",
+      "version": "Sulla versione {number}"
+    },
+    "error": {
+      "failed": "Non salvato. Controlla la connessione e riprova.",
+      "rate": "Troppi commenti in poco tempo. Attendi un momento.",
+      "limit": "Qui ci sono troppi commenti.",
+      "invalid": "Impossibile salvare. Controlla quello che hai scritto."
+    }
   }
 }

@@ -11,11 +11,18 @@ import type { ClientViewApi, CvImageSpec } from '../api'
 import { formatDate, languageName } from '../format'
 import { useSectionData } from '../useSectionData'
 import type { CvImageRef, CvScript } from '../types'
+import AnswerBar from './AnswerBar.vue'
+import CommentsBox from './CommentsBox.vue'
 import ImageTiles from './ImageTiles.vue'
 import SectionFrame from './SectionFrame.vue'
 
 const props = defineProps<{ api: ClientViewApi; market: string; creator: string; script: string }>()
-const emit = defineEmits<{ gone: []; unauthorized: []; loaded: [languages: string[]] }>()
+const emit = defineEmits<{
+  gone: []
+  unauthorized: []
+  loaded: [languages: string[]]
+  changed: []
+}>()
 const { t, te, locale } = useI18n()
 
 const { state, data, load } = useSectionData<CvScript>(
@@ -52,14 +59,18 @@ const lead = computed(() =>
     .map((u) => u.title)
     .join(' + '),
 )
-const decision = computed(() => {
-  const s = data.value?.decision?.status
-  return s === 'approved'
-    ? { key: 'approved', css: 'cv-status--approved' }
-    : s === 'changes_requested'
-      ? { key: 'changes', css: 'cv-status--changes' }
-      : { key: 'undecided', css: 'cv-status--awaiting' }
+const standing = computed(() => {
+  const st = data.value?.decision?.status
+  return st === 'approved' ? 'approved' : st === 'changes_requested' ? 'negative' : 'awaiting'
 })
+const by = computed(() =>
+  standing.value === 'awaiting' ? null : (data.value?.history[0]?.by ?? null),
+)
+/** An answer reloads this script quietly and tells the creators list (its pills and counts) to do the same. */
+async function answered(): Promise<void> {
+  await load(true)
+  emit('changed')
+}
 const briefLine = computed(() => {
   const b = data.value?.brief
   if (!b) return ''
@@ -96,11 +107,18 @@ function hasText(m: Record<string, string>): boolean {
             t('cv.script.sent', { version: data.version, date: formatDate(data.sent_at, locale) })
           }}
         </p>
-        <div>
-          <span class="cv-status" :class="decision.css" data-test="cv-script-decision">{{
-            t(`cv.script.${decision.key}`)
-          }}</span>
-        </div>
+        <AnswerBar
+          :api="api"
+          kind="script"
+          :target="{ kind: 'script', market, creator, script }"
+          :standing="standing"
+          :at="data.decision?.decided_at ?? null"
+          :by="by"
+          :copy="data.version"
+          @changed="answered"
+          @gone="emit('gone')"
+          @unauthorized="emit('unauthorized')"
+        />
       </header>
       <p v-if="hasPictures" class="cv-faint" data-test="cv-images-hint">
         {{ t('cv.images.hint') }}
@@ -237,6 +255,15 @@ function hasText(m: Record<string, string>): boolean {
           />
         </div>
       </article>
+      <CommentsBox
+        :api="api"
+        :anchor="{ kind: 'script', market, creator, script }"
+        :counts="data.comments"
+        copy-word="version"
+        @changed="answered"
+        @gone="emit('gone')"
+        @unauthorized="emit('unauthorized')"
+      />
     </section>
   </SectionFrame>
 </template>

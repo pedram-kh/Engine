@@ -6,17 +6,23 @@ import { useI18n } from 'vue-i18n'
 import type { ClientViewApi } from '../api'
 import { colorVar } from '../format'
 import { useSectionData } from '../useSectionData'
-import type { CvMatrix } from '../types'
+import type { CvMatrix, CvSectioned } from '../types'
+import SectionAnswer from './SectionAnswer.vue'
 import SectionFrame from './SectionFrame.vue'
 import StatePanel from './StatePanel.vue'
 
 const props = defineProps<{ api: ClientViewApi; market: string }>()
 const emit = defineEmits<{ gone: []; unauthorized: [] }>()
 const { t } = useI18n()
-const { state, data, load } = useSectionData<CvMatrix>(() => props.api.matrix(props.market), {
+const {
+  state,
+  data: sec,
+  load,
+} = useSectionData<CvSectioned<CvMatrix>>(() => props.api.matrix(props.market), {
   onGone: () => emit('gone'),
   onUnauthorized: () => emit('unauthorized'),
 })
+const data = computed(() => sec.value?.data ?? null)
 onMounted(load)
 watch(() => props.market, load)
 
@@ -74,6 +80,16 @@ function cellOf(persona: string, usp: string) {
           </tbody>
         </table>
       </div>
+      <SectionAnswer
+        v-if="sec"
+        :api="api"
+        section="matrix"
+        :market="market"
+        :facts="sec.meta"
+        @changed="load(true)"
+        @gone="emit('gone')"
+        @unauthorized="emit('unauthorized')"
+      />
     </div>
   </SectionFrame>
 </template>

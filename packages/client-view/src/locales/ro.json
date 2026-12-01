@@ -144,5 +144,94 @@
     "priority": "Prioritate",
     "support": "Sprijin",
     "low": "Scăzută"
+  },
+  "answer": {
+    "approve": {
+      "concept": "Aprobă conceptul",
+      "creator": "Aprobă creatorul",
+      "script": "Aprobă scenariul",
+      "section": "Aprobă secțiunea"
+    },
+    "negative": {
+      "concept": "Cere modificări",
+      "creator": "Propune altul",
+      "script": "Cere modificări"
+    },
+    "awaiting": {
+      "concept": "Așteaptă răspunsul dvs.",
+      "creator": "Așteaptă aprobarea dvs.",
+      "script": "Așteaptă răspunsul dvs.",
+      "section": "Încă neaprobat"
+    },
+    "line": {
+      "approvedByYou": "Aprobat de dvs. · {date}",
+      "approvedByOther": "Aprobat de {name} · {date}",
+      "approvedByAgency": "Aprobat · înregistrat de {name} ({agency}) în numele dvs. · {date}",
+      "changesByYou": "Ați cerut modificări · {date}",
+      "changesByOther": "{name} a cerut modificări · {date}",
+      "changesByAgency": "Modificări cerute · înregistrat de {name} ({agency}) în numele dvs. · {date}",
+      "anotherByYou": "Ați cerut alt creator · {date}",
+      "anotherByOther": "{name} a cerut alt creator · {date}",
+      "anotherByAgency": "Alt creator cerut · înregistrat de {name} ({agency}) în numele dvs. · {date}"
+    },
+    "revising": {
+      "concept": "Catalyst revizuiește.",
+      "creator": "Catalyst caută alt creator.",
+      "script": "Catalyst revizuiește.",
+      "section": "Catalyst revizuiește."
+    },
+    "byYou": "de dvs.",
+    "byOther": "de {name}",
+    "byAgency": "de {name} la {agency}",
+    "changedSince": "Modificat după aprobare",
+    "undo": "Anulează",
+    "cancel": "Renunță",
+    "send": "Trimite",
+    "reasonLabel": {
+      "concept": "Ce trebuie schimbat? (obligatoriu)",
+      "creator": "De ce alt creator? (obligatoriu)",
+      "script": "Ce trebuie schimbat? (obligatoriu)"
+    },
+    "preview": "Previzualizare: nu se salvează nimic.",
+    "notice": {
+      "stale": "O versiune mai nouă a fost trimisă cât citeați. Se afișează acum; ce ați scris a fost păstrat.",
+      "rate": "Prea multe cereri. Așteptați puțin și încercați din nou.",
+      "invalid": "Nu s-a putut salva. Verificați ce ați scris.",
+      "failed": "Nesalvat. Verificați conexiunea și încercați din nou."
+    }
+  },
+  "comments": {
+    "title": "Comentarii",
+    "open": "Deschise {count}",
+    "resolved": "Rezolvate {count}",
+    "new": "Nou",
+    "none": "Încă niciun comentariu.",
+    "placeholder": "Scrieți un comentariu…",
+    "replyPlaceholder": "Scrieți un răspuns…",
+    "send": "Trimite",
+    "save": "Salvează",
+    "reply": "Răspunde",
+    "resolve": "Rezolvă",
+    "reopen": "Redeschide",
+    "edit": "Editează",
+    "delete": "Șterge",
+    "deleteAsk": "Ștergeți acest comentariu?",
+    "deleteYes": "Da, șterge",
+    "edited": "editat",
+    "you": "Dvs.",
+    "team": "Echipa Catalyst",
+    "resolvedBadge": "Rezolvat",
+    "deleted": "Acest comentariu a fost șters.",
+    "removedByAgency": "Eliminat de agenție.",
+    "onOlder": {
+      "copy": "Pe copia {number}",
+      "version": "Pe versiunea {number}"
+    },
+    "error": {
+      "failed": "Nesalvat. Verificați conexiunea și încercați din nou.",
+      "rate": "Prea multe comentarii într-un timp scurt. Așteptați puțin.",
+      "limit": "Sunt prea multe comentarii aici.",
+      "invalid": "Nu s-a putut salva. Verificați ce ați scris."
+    }
   }
 }

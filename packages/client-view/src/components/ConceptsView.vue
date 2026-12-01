@@ -42,6 +42,8 @@ watch(() => props.market, load)
             :market="market"
             :concept="c"
             @unauthorized="emit('unauthorized')"
+            @gone="emit('gone')"
+            @changed="load(true)"
           />
         </div>
       </div>

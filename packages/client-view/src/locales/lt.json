@@ -144,5 +144,94 @@
     "priority": "Prioritetas",
     "support": "Parama",
     "low": "Žemas"
+  },
+  "answer": {
+    "approve": {
+      "concept": "Patvirtinti koncepciją",
+      "creator": "Patvirtinti kūrėją",
+      "script": "Patvirtinti scenarijų",
+      "section": "Patvirtinti skyrių"
+    },
+    "negative": {
+      "concept": "Prašyti pakeitimų",
+      "creator": "Siūlyti kitą",
+      "script": "Prašyti pakeitimų"
+    },
+    "awaiting": {
+      "concept": "Laukia jūsų atsakymo",
+      "creator": "Laukia jūsų patvirtinimo",
+      "script": "Laukia jūsų atsakymo",
+      "section": "Dar nepatvirtinta"
+    },
+    "line": {
+      "approvedByYou": "Jūsų patvirtinta · {date}",
+      "approvedByOther": "Patvirtino {name} · {date}",
+      "approvedByAgency": "Patvirtinta · jūsų vardu užregistravo {name} ({agency}) · {date}",
+      "changesByYou": "Paprašėte pakeitimų · {date}",
+      "changesByOther": "{name} paprašė pakeitimų · {date}",
+      "changesByAgency": "Prašoma pakeitimų · jūsų vardu užregistravo {name} ({agency}) · {date}",
+      "anotherByYou": "Paprašėte kito kūrėjo · {date}",
+      "anotherByOther": "{name} paprašė kito kūrėjo · {date}",
+      "anotherByAgency": "Prašoma kito kūrėjo · jūsų vardu užregistravo {name} ({agency}) · {date}"
+    },
+    "revising": {
+      "concept": "„Catalyst“ tobulina.",
+      "creator": "„Catalyst“ ieško kito kūrėjo.",
+      "script": "„Catalyst“ tobulina.",
+      "section": "„Catalyst“ tobulina."
+    },
+    "byYou": "jūsų",
+    "byOther": "{name}",
+    "byAgency": "{name}, {agency}",
+    "changedSince": "Pakeista po patvirtinimo",
+    "undo": "Atšaukti",
+    "cancel": "Atšaukti veiksmą",
+    "send": "Siųsti",
+    "reasonLabel": {
+      "concept": "Ką reikėtų pakeisti? (privaloma)",
+      "creator": "Kodėl kitas kūrėjas? (privaloma)",
+      "script": "Ką reikėtų pakeisti? (privaloma)"
+    },
+    "preview": "Peržiūra: nieko neišsaugoma.",
+    "notice": {
+      "stale": "Jums skaitant buvo išsiųsta naujesnė versija. Dabar rodoma ji; tai, ką parašėte, išsaugota.",
+      "rate": "Per daug užklausų. Šiek tiek palaukite ir bandykite dar kartą.",
+      "invalid": "Nepavyko išsaugoti. Patikrinkite, ką parašėte.",
+      "failed": "Neišsaugota. Patikrinkite ryšį ir bandykite dar kartą."
+    }
+  },
+  "comments": {
+    "title": "Komentarai",
+    "open": "Atviri {count}",
+    "resolved": "Išspręsti {count}",
+    "new": "Naujas",
+    "none": "Komentarų dar nėra.",
+    "placeholder": "Parašykite komentarą…",
+    "replyPlaceholder": "Parašykite atsakymą…",
+    "send": "Siųsti",
+    "save": "Išsaugoti",
+    "reply": "Atsakyti",
+    "resolve": "Pažymėti išspręstu",
+    "reopen": "Atidaryti iš naujo",
+    "edit": "Redaguoti",
+    "delete": "Ištrinti",
+    "deleteAsk": "Ištrinti šį komentarą?",
+    "deleteYes": "Taip, ištrinti",
+    "edited": "redaguota",
+    "you": "Jūs",
+    "team": "„Catalyst“ komanda",
+    "resolvedBadge": "Išspręsta",
+    "deleted": "Šis komentaras ištrintas.",
+    "removedByAgency": "Pašalino agentūra.",
+    "onOlder": {
+      "copy": "Prie kopijos {number}",
+      "version": "Prie versijos {number}"
+    },
+    "error": {
+      "failed": "Neišsaugota. Patikrinkite ryšį ir bandykite dar kartą.",
+      "rate": "Per daug komentarų per trumpą laiką. Šiek tiek palaukite.",
+      "limit": "Čia per daug komentarų.",
+      "invalid": "Nepavyko išsaugoti. Patikrinkite, ką parašėte."
+    }
   }
 }

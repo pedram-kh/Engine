@@ -144,5 +144,94 @@
     "priority": "Prioritet",
     "support": "Stöd",
     "low": "Låg"
+  },
+  "answer": {
+    "approve": {
+      "concept": "Godkänn koncept",
+      "creator": "Godkänn creator",
+      "script": "Godkänn manus",
+      "section": "Godkänn avsnitt"
+    },
+    "negative": {
+      "concept": "Be om ändringar",
+      "creator": "Föreslå en annan",
+      "script": "Be om ändringar"
+    },
+    "awaiting": {
+      "concept": "Väntar på ditt svar",
+      "creator": "Väntar på ditt godkännande",
+      "script": "Väntar på ditt svar",
+      "section": "Inte godkänt ännu"
+    },
+    "line": {
+      "approvedByYou": "Godkänt av dig · {date}",
+      "approvedByOther": "Godkänt av {name} · {date}",
+      "approvedByAgency": "Godkänt · registrerat av {name} ({agency}) för din räkning · {date}",
+      "changesByYou": "Du bad om ändringar · {date}",
+      "changesByOther": "{name} bad om ändringar · {date}",
+      "changesByAgency": "Ändringar begärda · registrerat av {name} ({agency}) för din räkning · {date}",
+      "anotherByYou": "Du bad om en annan creator · {date}",
+      "anotherByOther": "{name} bad om en annan creator · {date}",
+      "anotherByAgency": "Annan creator begärd · registrerat av {name} ({agency}) för din räkning · {date}"
+    },
+    "revising": {
+      "concept": "Catalyst reviderar.",
+      "creator": "Catalyst letar efter en annan creator.",
+      "script": "Catalyst reviderar.",
+      "section": "Catalyst reviderar."
+    },
+    "byYou": "av dig",
+    "byOther": "av {name}",
+    "byAgency": "av {name} på {agency}",
+    "changedSince": "Ändrat sedan godkännandet",
+    "undo": "Ångra",
+    "cancel": "Avbryt",
+    "send": "Skicka",
+    "reasonLabel": {
+      "concept": "Vad ska ändras? (obligatoriskt)",
+      "creator": "Varför en annan creator? (obligatoriskt)",
+      "script": "Vad ska ändras? (obligatoriskt)"
+    },
+    "preview": "Förhandsvisning: inget sparas.",
+    "notice": {
+      "stale": "En nyare version skickades medan du läste. Den visas nu; det du skrev är sparat.",
+      "rate": "För många förfrågningar. Vänta en stund och försök igen.",
+      "invalid": "Det gick inte att spara. Kontrollera vad du skrev.",
+      "failed": "Inte sparat. Kontrollera anslutningen och försök igen."
+    }
+  },
+  "comments": {
+    "title": "Kommentarer",
+    "open": "Öppna {count}",
+    "resolved": "Lösta {count}",
+    "new": "Ny",
+    "none": "Inga kommentarer ännu.",
+    "placeholder": "Skriv en kommentar…",
+    "replyPlaceholder": "Skriv ett svar…",
+    "send": "Skicka",
+    "save": "Spara",
+    "reply": "Svara",
+    "resolve": "Lös",
+    "reopen": "Öppna igen",
+    "edit": "Redigera",
+    "delete": "Radera",
+    "deleteAsk": "Radera den här kommentaren?",
+    "deleteYes": "Ja, radera",
+    "edited": "redigerad",
+    "you": "Du",
+    "team": "Catalyst-teamet",
+    "resolvedBadge": "Löst",
+    "deleted": "Den här kommentaren har raderats.",
+    "removedByAgency": "Borttagen av byrån.",
+    "onOlder": {
+      "copy": "På kopia {number}",
+      "version": "På version {number}"
+    },
+    "error": {
+      "failed": "Inte sparat. Kontrollera anslutningen och försök igen.",
+      "rate": "För många kommentarer på kort tid. Vänta en stund.",
+      "limit": "Det finns för många kommentarer här.",
+      "invalid": "Det gick inte att spara. Kontrollera vad du skrev."
+    }
   }
 }

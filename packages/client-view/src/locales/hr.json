@@ -144,5 +144,94 @@
     "priority": "Prioritet",
     "support": "Podrška",
     "low": "Nizak"
+  },
+  "answer": {
+    "approve": {
+      "concept": "Odobri koncept",
+      "creator": "Odobri kreatora",
+      "script": "Odobri scenarij",
+      "section": "Odobri odjeljak"
+    },
+    "negative": {
+      "concept": "Zatraži izmjene",
+      "creator": "Predloži drugog",
+      "script": "Zatraži izmjene"
+    },
+    "awaiting": {
+      "concept": "Čeka vaš odgovor",
+      "creator": "Čeka vaše odobrenje",
+      "script": "Čeka vaš odgovor",
+      "section": "Još nije odobreno"
+    },
+    "line": {
+      "approvedByYou": "Odobrili ste · {date}",
+      "approvedByOther": "Odobrio/la {name} · {date}",
+      "approvedByAgency": "Odobreno · unio/la {name} ({agency}) u vaše ime · {date}",
+      "changesByYou": "Zatražili ste izmjene · {date}",
+      "changesByOther": "{name} je zatražio/la izmjene · {date}",
+      "changesByAgency": "Zatražene izmjene · unio/la {name} ({agency}) u vaše ime · {date}",
+      "anotherByYou": "Zatražili ste drugog kreatora · {date}",
+      "anotherByOther": "{name} je zatražio/la drugog kreatora · {date}",
+      "anotherByAgency": "Zatražen drugi kreator · unio/la {name} ({agency}) u vaše ime · {date}"
+    },
+    "revising": {
+      "concept": "Catalyst revidira.",
+      "creator": "Catalyst traži drugog kreatora.",
+      "script": "Catalyst revidira.",
+      "section": "Catalyst revidira."
+    },
+    "byYou": "od vas",
+    "byOther": "od {name}",
+    "byAgency": "od {name} u {agency}",
+    "changedSince": "Promijenjeno nakon odobrenja",
+    "undo": "Poništi",
+    "cancel": "Odustani",
+    "send": "Pošalji",
+    "reasonLabel": {
+      "concept": "Što treba promijeniti? (obavezno)",
+      "creator": "Zašto drugi kreator? (obavezno)",
+      "script": "Što treba promijeniti? (obavezno)"
+    },
+    "preview": "Pregled: ništa se ne sprema.",
+    "notice": {
+      "stale": "Dok ste čitali, poslana je novija verzija. Sada je prikazana; ono što ste napisali je sačuvano.",
+      "rate": "Previše zahtjeva. Pričekajte trenutak i pokušajte ponovno.",
+      "invalid": "Nije moguće spremiti. Provjerite što ste napisali.",
+      "failed": "Nije spremljeno. Provjerite vezu i pokušajte ponovno."
+    }
+  },
+  "comments": {
+    "title": "Komentari",
+    "open": "Otvoreno {count}",
+    "resolved": "Riješeno {count}",
+    "new": "Novo",
+    "none": "Još nema komentara.",
+    "placeholder": "Napišite komentar…",
+    "replyPlaceholder": "Napišite odgovor…",
+    "send": "Pošalji",
+    "save": "Spremi",
+    "reply": "Odgovori",
+    "resolve": "Riješi",
+    "reopen": "Ponovno otvori",
+    "edit": "Uredi",
+    "delete": "Izbriši",
+    "deleteAsk": "Izbrisati ovaj komentar?",
+    "deleteYes": "Da, izbriši",
+    "edited": "uređeno",
+    "you": "Vi",
+    "team": "Catalyst tim",
+    "resolvedBadge": "Riješeno",
+    "deleted": "Ovaj je komentar izbrisan.",
+    "removedByAgency": "Uklonila agencija.",
+    "onOlder": {
+      "copy": "Na kopiji {number}",
+      "version": "Na verziji {number}"
+    },
+    "error": {
+      "failed": "Nije spremljeno. Provjerite vezu i pokušajte ponovno.",
+      "rate": "Previše komentara u kratkom vremenu. Pričekajte trenutak.",
+      "limit": "Ovdje ima previše komentara.",
+      "invalid": "Nije moguće spremiti. Provjerite što ste napisali."
+    }
   }
 }

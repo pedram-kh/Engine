@@ -1,22 +1,28 @@
 <script setup lang="ts">
 /** Personas: a card per persona in its colour, the lists as sections, the angles as chips with their explanation. No frame exists. */
-import { onMounted, watch } from 'vue'
+import { computed, onMounted, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import type { ClientViewApi } from '../api'
 import { colorVar } from '../format'
 import { useSectionData } from '../useSectionData'
-import type { CvPersona } from '../types'
+import type { CvSectioned, CvPersona } from '../types'
+import SectionAnswer from './SectionAnswer.vue'
 import SectionFrame from './SectionFrame.vue'
 import StatePanel from './StatePanel.vue'
 
 const props = defineProps<{ api: ClientViewApi; market: string }>()
 const emit = defineEmits<{ gone: []; unauthorized: [] }>()
 const { t } = useI18n()
-const { state, data, load } = useSectionData<CvPersona[]>(() => props.api.personas(props.market), {
+const {
+  state,
+  data: sec,
+  load,
+} = useSectionData<CvSectioned<CvPersona[]>>(() => props.api.personas(props.market), {
   onGone: () => emit('gone'),
   onUnauthorized: () => emit('unauthorized'),
 })
+const data = computed(() => sec.value?.data ?? null)
 onMounted(load)
 watch(() => props.market, load)
 
@@ -85,6 +91,16 @@ const LABEL = {
           </ul>
         </div>
       </article>
+      <SectionAnswer
+        v-if="sec"
+        :api="api"
+        section="personas"
+        :market="market"
+        :facts="sec.meta"
+        @changed="load(true)"
+        @gone="emit('gone')"
+        @unauthorized="emit('unauthorized')"
+      />
     </div>
   </SectionFrame>
 </template>

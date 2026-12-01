@@ -2,7 +2,17 @@ import { flushPromises } from '@vue/test-utils'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import { ClientViewError } from '../../src'
-import { HEADER, HOSTILE, SCRIPT, concept, creator, fakeApi, mountWave, notFound } from './kit'
+import {
+  FACTS,
+  HEADER,
+  HOSTILE,
+  SCRIPT,
+  concept,
+  creator,
+  fakeApi,
+  mountWave,
+  notFound,
+} from './kit'
 
 const SCRIPT_LINE = SCRIPT.lines[0]!
 
@@ -134,7 +144,7 @@ describe('concepts', () => {
     expect(card.find('[data-row="angle"]').exists()).toBe(true)
     expect(card.find('[data-row="format"]').exists()).toBe(false)
     expect(card.find('[data-row="keyPoints"]').text()).toContain('No hidden fee')
-    expect(card.get('[data-test="cv-concept-status"]').text()).toBe('Awaiting')
+    expect(card.get('[data-test="cv-answer-text"]').text()).toBe('Awaiting your answer')
     expect(card.find('button.cv-btn').exists()).toBe(false)
     expect(w.get('[data-test="cv-overview-summary"]').text()).toBe('0 of 1 approved')
   })
@@ -170,7 +180,7 @@ describe('concepts', () => {
       })),
     })
     const { w } = await mountWave(api, { section: 'concepts' })
-    expect(w.get('[data-test="cv-concept-status"]').text()).toMatch(/^Approved · /)
+    expect(w.get('[data-test="cv-answer-text"]').text()).toMatch(/^Approved by you · /)
   })
 
   it('enlarges a picture on click; Escape closes it and focus returns to the tile', async () => {
@@ -212,7 +222,7 @@ describe('creators and scripts', () => {
     expect(w.get('[data-test="cv-hook"]').text()).toContain('Close-up')
     expect(w.get('[data-test="cv-line-broll"]').text()).toContain('1_1')
     expect(w.get('[data-test="cv-languages"]').text()).toContain('+')
-    expect(w.get('[data-test="cv-script-decision"]').text()).toBe('Awaiting')
+    expect(w.get('[data-test="cv-answer"]').attributes('data-standing')).toBe('awaiting')
   })
 
   it('asks for the creator and the script of the selection, and a creator with none says so plainly', async () => {
@@ -272,8 +282,28 @@ describe('strategy pages', () => {
     const api = fakeApi({
       header: vi.fn(async () => allShared),
       matrix: vi.fn(async () => ({
-        usps: [{ id: 'u1', title: 'Selection', color_key: 'blue', position: 1 }],
-        personas: [
+        meta: FACTS,
+        data: {
+          usps: [{ id: 'u1', title: 'Selection', color_key: 'blue', position: 1 }],
+          personas: [
+            {
+              id: 'p1',
+              slot: 1,
+              color_key: 'violet',
+              code: 'P1',
+              title: 'Organiser',
+              name: 'Anna',
+              summary: null,
+            },
+          ],
+          cells: [
+            { persona: 'p1', usp: 'u1', level: 'priority' as const, message_line: 'Everyone eats' },
+          ],
+        },
+      })),
+      personas: vi.fn(async () => ({
+        meta: FACTS,
+        data: [
           {
             id: 'p1',
             slot: 1,
@@ -281,32 +311,18 @@ describe('strategy pages', () => {
             code: 'P1',
             title: 'Organiser',
             name: 'Anna',
-            summary: null,
+            pronoun: 'she',
+            summary: 'Plans lunch',
+            core_job: 'Feed the team',
+            need: 'Speed',
+            drivers: ['Time'],
+            goals: [],
+            self_talk: [],
+            barriers: ['Choice'],
+            angles: [{ usp_title: 'Selection', color_key: 'blue', explanation: 'Many places' }],
           },
         ],
-        cells: [
-          { persona: 'p1', usp: 'u1', level: 'priority' as const, message_line: 'Everyone eats' },
-        ],
       })),
-      personas: vi.fn(async () => [
-        {
-          id: 'p1',
-          slot: 1,
-          color_key: 'violet',
-          code: 'P1',
-          title: 'Organiser',
-          name: 'Anna',
-          pronoun: 'she',
-          summary: 'Plans lunch',
-          core_job: 'Feed the team',
-          need: 'Speed',
-          drivers: ['Time'],
-          goals: [],
-          self_talk: [],
-          barriers: ['Choice'],
-          angles: [{ usp_title: 'Selection', color_key: 'blue', explanation: 'Many places' }],
-        },
-      ]),
     })
     const m = await mountWave(api, { section: 'matrix' })
     expect(m.w.get('[data-test="cv-matrix-cell"]').text()).toContain('Priority')
@@ -324,6 +340,8 @@ describe('PL-4.2 design fixes', () => {
   const sc = (id: string, number: number) => ({
     id,
     number,
+    answer: null,
+    comments: { open: 0, resolved: 0 },
     version: 1,
     sent_at: '2026-11-28T10:00:00Z',
     decision: null,

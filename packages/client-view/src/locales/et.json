@@ -144,5 +144,94 @@
     "priority": "Prioriteet",
     "support": "Toetav",
     "low": "Madal"
+  },
+  "answer": {
+    "approve": {
+      "concept": "Kinnita kontseptsioon",
+      "creator": "Kinnita sisulooja",
+      "script": "Kinnita stsenaarium",
+      "section": "Kinnita jaotis"
+    },
+    "negative": {
+      "concept": "Palu muudatusi",
+      "creator": "Paku teist",
+      "script": "Palu muudatusi"
+    },
+    "awaiting": {
+      "concept": "Ootab teie vastust",
+      "creator": "Ootab teie kinnitust",
+      "script": "Ootab teie vastust",
+      "section": "Veel kinnitamata"
+    },
+    "line": {
+      "approvedByYou": "Teie kinnitatud · {date}",
+      "approvedByOther": "Kinnitas {name} · {date}",
+      "approvedByAgency": "Kinnitatud · kandis teie nimel sisse {name} ({agency}) · {date}",
+      "changesByYou": "Palusite muudatusi · {date}",
+      "changesByOther": "{name} palus muudatusi · {date}",
+      "changesByAgency": "Muudatused soovitud · kandis teie nimel sisse {name} ({agency}) · {date}",
+      "anotherByYou": "Palusite teist sisulooja · {date}",
+      "anotherByOther": "{name} palus teist sisulooja · {date}",
+      "anotherByAgency": "Teine sisulooja soovitud · kandis teie nimel sisse {name} ({agency}) · {date}"
+    },
+    "revising": {
+      "concept": "Catalyst vaatab üle.",
+      "creator": "Catalyst otsib teist sisulooja.",
+      "script": "Catalyst vaatab üle.",
+      "section": "Catalyst vaatab üle."
+    },
+    "byYou": "teie poolt",
+    "byOther": "{name} poolt",
+    "byAgency": "{name}, {agency}",
+    "changedSince": "Muudetud pärast kinnitamist",
+    "undo": "Võta tagasi",
+    "cancel": "Tühista",
+    "send": "Saada",
+    "reasonLabel": {
+      "concept": "Mida tuleks muuta? (kohustuslik)",
+      "creator": "Miks teine sisulooja? (kohustuslik)",
+      "script": "Mida tuleks muuta? (kohustuslik)"
+    },
+    "preview": "Eelvaade: midagi ei salvestata.",
+    "notice": {
+      "stale": "Lugemise ajal saadeti uuem versioon. See on nüüd näha; teie kirjutatu on alles.",
+      "rate": "Liiga palju päringuid. Oodake hetk ja proovige uuesti.",
+      "invalid": "Salvestamine ebaõnnestus. Kontrollige kirjutatut.",
+      "failed": "Ei salvestatud. Kontrollige ühendust ja proovige uuesti."
+    }
+  },
+  "comments": {
+    "title": "Kommentaarid",
+    "open": "Avatud {count}",
+    "resolved": "Lahendatud {count}",
+    "new": "Uus",
+    "none": "Kommentaare veel pole.",
+    "placeholder": "Kirjutage kommentaar…",
+    "replyPlaceholder": "Kirjutage vastus…",
+    "send": "Saada",
+    "save": "Salvesta",
+    "reply": "Vasta",
+    "resolve": "Märgi lahendatuks",
+    "reopen": "Ava uuesti",
+    "edit": "Muuda",
+    "delete": "Kustuta",
+    "deleteAsk": "Kas kustutada see kommentaar?",
+    "deleteYes": "Jah, kustuta",
+    "edited": "muudetud",
+    "you": "Teie",
+    "team": "Catalysti meeskond",
+    "resolvedBadge": "Lahendatud",
+    "deleted": "See kommentaar kustutati.",
+    "removedByAgency": "Agentuur eemaldas.",
+    "onOlder": {
+      "copy": "Koopial {number}",
+      "version": "Versioonil {number}"
+    },
+    "error": {
+      "failed": "Ei salvestatud. Kontrollige ühendust ja proovige uuesti.",
+      "rate": "Liiga palju kommentaare lühikese ajaga. Oodake hetk.",
+      "limit": "Siin on liiga palju kommentaare.",
+      "invalid": "Salvestamine ebaõnnestus. Kontrollige kirjutatut."
+    }
   }
 }

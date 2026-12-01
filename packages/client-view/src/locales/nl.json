@@ -144,5 +144,94 @@
     "priority": "Prioriteit",
     "support": "Ondersteunend",
     "low": "Laag"
+  },
+  "answer": {
+    "approve": {
+      "concept": "Concept goedkeuren",
+      "creator": "Creator goedkeuren",
+      "script": "Script goedkeuren",
+      "section": "Onderdeel goedkeuren"
+    },
+    "negative": {
+      "concept": "Wijzigingen vragen",
+      "creator": "Andere voorstellen",
+      "script": "Wijzigingen vragen"
+    },
+    "awaiting": {
+      "concept": "Wacht op uw antwoord",
+      "creator": "Wacht op uw goedkeuring",
+      "script": "Wacht op uw antwoord",
+      "section": "Nog niet goedgekeurd"
+    },
+    "line": {
+      "approvedByYou": "Door u goedgekeurd · {date}",
+      "approvedByOther": "Goedgekeurd door {name} · {date}",
+      "approvedByAgency": "Goedgekeurd · namens u vastgelegd door {name} ({agency}) · {date}",
+      "changesByYou": "U vroeg wijzigingen · {date}",
+      "changesByOther": "{name} vroeg wijzigingen · {date}",
+      "changesByAgency": "Wijzigingen gevraagd · namens u vastgelegd door {name} ({agency}) · {date}",
+      "anotherByYou": "U vroeg een andere creator · {date}",
+      "anotherByOther": "{name} vroeg een andere creator · {date}",
+      "anotherByAgency": "Andere creator gevraagd · namens u vastgelegd door {name} ({agency}) · {date}"
+    },
+    "revising": {
+      "concept": "Catalyst past het aan.",
+      "creator": "Catalyst zoekt een andere creator.",
+      "script": "Catalyst past het aan.",
+      "section": "Catalyst past het aan."
+    },
+    "byYou": "door u",
+    "byOther": "door {name}",
+    "byAgency": "door {name} bij {agency}",
+    "changedSince": "Gewijzigd sinds goedkeuring",
+    "undo": "Ongedaan maken",
+    "cancel": "Annuleren",
+    "send": "Verzenden",
+    "reasonLabel": {
+      "concept": "Wat moet er veranderen? (verplicht)",
+      "creator": "Waarom een andere creator? (verplicht)",
+      "script": "Wat moet er veranderen? (verplicht)"
+    },
+    "preview": "Voorbeeld: er wordt niets opgeslagen.",
+    "notice": {
+      "stale": "Terwijl u las, is er een nieuwere versie verzonden. Die ziet u nu; wat u typte blijft bewaard.",
+      "rate": "Te veel verzoeken. Wacht even en probeer het opnieuw.",
+      "invalid": "Dit kon niet worden opgeslagen. Controleer wat u typte.",
+      "failed": "Niet opgeslagen. Controleer uw verbinding en probeer het opnieuw."
+    }
+  },
+  "comments": {
+    "title": "Reacties",
+    "open": "Open {count}",
+    "resolved": "Opgelost {count}",
+    "new": "Nieuw",
+    "none": "Nog geen reacties.",
+    "placeholder": "Schrijf een reactie…",
+    "replyPlaceholder": "Schrijf een antwoord…",
+    "send": "Verzenden",
+    "save": "Opslaan",
+    "reply": "Beantwoorden",
+    "resolve": "Oplossen",
+    "reopen": "Heropenen",
+    "edit": "Bewerken",
+    "delete": "Verwijderen",
+    "deleteAsk": "Deze reactie verwijderen?",
+    "deleteYes": "Ja, verwijderen",
+    "edited": "bewerkt",
+    "you": "U",
+    "team": "Catalyst-team",
+    "resolvedBadge": "Opgelost",
+    "deleted": "Deze reactie is verwijderd.",
+    "removedByAgency": "Verwijderd door het bureau.",
+    "onOlder": {
+      "copy": "Bij kopie {number}",
+      "version": "Bij versie {number}"
+    },
+    "error": {
+      "failed": "Niet opgeslagen. Controleer uw verbinding en probeer het opnieuw.",
+      "rate": "Te veel reacties in korte tijd. Wacht even.",
+      "limit": "Er zijn hier te veel reacties.",
+      "invalid": "Dit kon niet worden opgeslagen. Controleer wat u typte."
+    }
   }
 }

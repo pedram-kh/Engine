@@ -41,12 +41,17 @@ export const HEADER: CvHeader = {
   ],
 }
 
+export const FACTS = { answer: null, history: [], comments: { open: 0, resolved: 0 } }
+
 export const HOSTILE = '<img src=x onerror=alert(1)><b>bold</b>'
 
 export function concept(over: Partial<CvConcept> = {}): CvConcept {
   return {
     id: 'c1',
     number: 1,
+    copy: 1,
+    changed_since_approval: false,
+    ...FACTS,
     title: 'One Order, No Drama',
     status: 'awaiting',
     decided_at: null,
@@ -84,7 +89,18 @@ export function creator(over: Partial<CvCreator> = {}): CvCreator {
     example_links: [{ url: 'https://tiktok.com/a', domain: 'tiktok.com' }],
     has_photo: true,
     decision: null,
-    scripts: [{ id: 's1', number: 1, version: 2, sent_at: '2026-11-28T10:00:00Z', decision: null }],
+    ...FACTS,
+    scripts: [
+      {
+        id: 's1',
+        number: 1,
+        version: 2,
+        sent_at: '2026-11-28T10:00:00Z',
+        decision: null,
+        answer: null,
+        comments: { open: 0, resolved: 0 },
+      },
+    ],
     ...over,
   }
 }
@@ -125,19 +141,29 @@ export const SCRIPT: CvScript = {
     },
   ],
   decision: null,
+  ...FACTS,
 }
 
 export function fakeApi(over: Partial<ClientViewApi> = {}): ClientViewApi {
   return {
     header: vi.fn(async () => HEADER),
     usps: vi.fn(async () => ({
-      audience_title: 'Office workers',
-      usps: [
-        { id: 'u1', color_key: 'blue', position: 1, title: 'Selection', explainer: 'Many places' },
-      ],
+      data: {
+        audience_title: 'Office workers',
+        usps: [
+          {
+            id: 'u1',
+            color_key: 'blue',
+            position: 1,
+            title: 'Selection',
+            explainer: 'Many places',
+          },
+        ],
+      },
+      meta: FACTS,
     })),
-    personas: vi.fn(async () => []),
-    matrix: vi.fn(async () => ({ usps: [], personas: [], cells: [] })),
+    personas: vi.fn(async () => ({ data: [], meta: FACTS })),
+    matrix: vi.fn(async () => ({ data: { usps: [], personas: [], cells: [] }, meta: FACTS })),
     concepts: vi.fn(async () => ({ data: [concept()], meta: { total: 1, approved: 0 } })),
     creators: vi.fn(async () => [creator()]),
     script: vi.fn(async () => SCRIPT),

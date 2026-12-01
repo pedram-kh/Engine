@@ -88,6 +88,8 @@ function pick(c: CvCreator): void {
             :market="market"
             :creator="current"
             @unauthorized="emit('unauthorized')"
+            @gone="emit('gone')"
+            @changed="load(true)"
           />
           <div v-if="scriptsShared" ref="scriptEl" data-test="cv-script-anchor">
             <ScriptView
@@ -98,6 +100,7 @@ function pick(c: CvCreator): void {
               :creator="current.id"
               :script="currentScript.id"
               @gone="load"
+              @changed="load(true)"
               @loaded="(l) => emit('languages', l)"
               @unauthorized="emit('unauthorized')"
             />

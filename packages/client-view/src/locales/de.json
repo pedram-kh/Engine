@@ -144,5 +144,94 @@
     "priority": "Priorität",
     "support": "Unterstützung",
     "low": "Niedrig"
+  },
+  "answer": {
+    "approve": {
+      "concept": "Konzept freigeben",
+      "creator": "Creator freigeben",
+      "script": "Skript freigeben",
+      "section": "Abschnitt freigeben"
+    },
+    "negative": {
+      "concept": "Änderungen anfordern",
+      "creator": "Anderen vorschlagen",
+      "script": "Änderungen anfordern"
+    },
+    "awaiting": {
+      "concept": "Wartet auf Ihre Antwort",
+      "creator": "Wartet auf Ihre Freigabe",
+      "script": "Wartet auf Ihre Antwort",
+      "section": "Noch nicht freigegeben"
+    },
+    "line": {
+      "approvedByYou": "Von Ihnen freigegeben · {date}",
+      "approvedByOther": "Freigegeben von {name} · {date}",
+      "approvedByAgency": "Freigegeben · von {name} ({agency}) in Ihrem Namen erfasst · {date}",
+      "changesByYou": "Sie haben Änderungen angefordert · {date}",
+      "changesByOther": "{name} hat Änderungen angefordert · {date}",
+      "changesByAgency": "Änderungen angefordert · von {name} ({agency}) in Ihrem Namen erfasst · {date}",
+      "anotherByYou": "Sie haben einen anderen Creator gewünscht · {date}",
+      "anotherByOther": "{name} hat einen anderen Creator gewünscht · {date}",
+      "anotherByAgency": "Anderer Creator gewünscht · von {name} ({agency}) in Ihrem Namen erfasst · {date}"
+    },
+    "revising": {
+      "concept": "Catalyst überarbeitet.",
+      "creator": "Catalyst sucht einen anderen Creator.",
+      "script": "Catalyst überarbeitet.",
+      "section": "Catalyst überarbeitet."
+    },
+    "byYou": "von Ihnen",
+    "byOther": "von {name}",
+    "byAgency": "von {name} bei {agency}",
+    "changedSince": "Seit der Freigabe geändert",
+    "undo": "Rückgängig",
+    "cancel": "Abbrechen",
+    "send": "Senden",
+    "reasonLabel": {
+      "concept": "Was soll sich ändern? (Pflicht)",
+      "creator": "Warum ein anderer Creator? (Pflicht)",
+      "script": "Was soll sich ändern? (Pflicht)"
+    },
+    "preview": "Vorschau: Es wird nichts gespeichert.",
+    "notice": {
+      "stale": "Während Sie lasen, wurde eine neuere Version gesendet. Sie wird jetzt angezeigt; Ihr Text bleibt erhalten.",
+      "rate": "Zu viele Anfragen. Warten Sie einen Moment und versuchen Sie es erneut.",
+      "invalid": "Das konnte nicht gespeichert werden. Prüfen Sie Ihre Eingabe.",
+      "failed": "Nicht gespeichert. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut."
+    }
+  },
+  "comments": {
+    "title": "Kommentare",
+    "open": "Offen {count}",
+    "resolved": "Erledigt {count}",
+    "new": "Neu",
+    "none": "Noch keine Kommentare.",
+    "placeholder": "Kommentar schreiben…",
+    "replyPlaceholder": "Antwort schreiben…",
+    "send": "Senden",
+    "save": "Speichern",
+    "reply": "Antworten",
+    "resolve": "Erledigt markieren",
+    "reopen": "Wieder öffnen",
+    "edit": "Bearbeiten",
+    "delete": "Löschen",
+    "deleteAsk": "Diesen Kommentar löschen?",
+    "deleteYes": "Ja, löschen",
+    "edited": "bearbeitet",
+    "you": "Sie",
+    "team": "Catalyst-Team",
+    "resolvedBadge": "Erledigt",
+    "deleted": "Dieser Kommentar wurde gelöscht.",
+    "removedByAgency": "Von der Agentur entfernt.",
+    "onOlder": {
+      "copy": "Zu Fassung {number}",
+      "version": "Zu Version {number}"
+    },
+    "error": {
+      "failed": "Nicht gespeichert. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
+      "rate": "Zu viele Kommentare in kurzer Zeit. Warten Sie einen Moment.",
+      "limit": "Hier gibt es zu viele Kommentare.",
+      "invalid": "Das konnte nicht gespeichert werden. Prüfen Sie Ihre Eingabe."
+    }
   }
 }

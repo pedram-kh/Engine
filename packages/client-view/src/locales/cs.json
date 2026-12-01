@@ -144,5 +144,94 @@
     "priority": "Priorita",
     "support": "Podpora",
     "low": "Nízká"
+  },
+  "answer": {
+    "approve": {
+      "concept": "Schválit koncept",
+      "creator": "Schválit tvůrce",
+      "script": "Schválit scénář",
+      "section": "Schválit sekci"
+    },
+    "negative": {
+      "concept": "Požádat o změny",
+      "creator": "Navrhnout jiného",
+      "script": "Požádat o změny"
+    },
+    "awaiting": {
+      "concept": "Čeká na vaši odpověď",
+      "creator": "Čeká na vaše schválení",
+      "script": "Čeká na vaši odpověď",
+      "section": "Zatím neschváleno"
+    },
+    "line": {
+      "approvedByYou": "Schválili jste · {date}",
+      "approvedByOther": "Schválil(a) {name} · {date}",
+      "approvedByAgency": "Schváleno · zaznamenal(a) {name} ({agency}) vaším jménem · {date}",
+      "changesByYou": "Požádali jste o změny · {date}",
+      "changesByOther": "{name} požádal(a) o změny · {date}",
+      "changesByAgency": "Požadavek na změny · zaznamenal(a) {name} ({agency}) vaším jménem · {date}",
+      "anotherByYou": "Požádali jste o jiného tvůrce · {date}",
+      "anotherByOther": "{name} požádal(a) o jiného tvůrce · {date}",
+      "anotherByAgency": "Žádost o jiného tvůrce · zaznamenal(a) {name} ({agency}) vaším jménem · {date}"
+    },
+    "revising": {
+      "concept": "Catalyst upravuje.",
+      "creator": "Catalyst hledá jiného tvůrce.",
+      "script": "Catalyst upravuje.",
+      "section": "Catalyst upravuje."
+    },
+    "byYou": "vámi",
+    "byOther": "od {name}",
+    "byAgency": "od {name} z {agency}",
+    "changedSince": "Změněno od schválení",
+    "undo": "Vrátit zpět",
+    "cancel": "Zrušit",
+    "send": "Odeslat",
+    "reasonLabel": {
+      "concept": "Co se má změnit? (povinné)",
+      "creator": "Proč jiný tvůrce? (povinné)",
+      "script": "Co se má změnit? (povinné)"
+    },
+    "preview": "Náhled: nic se neukládá.",
+    "notice": {
+      "stale": "Během čtení byla odeslána novější verze. Zobrazuje se nyní; co jste napsali, zůstalo zachováno.",
+      "rate": "Příliš mnoho požadavků. Chvíli počkejte a zkuste to znovu.",
+      "invalid": "Nepodařilo se uložit. Zkontrolujte, co jste napsali.",
+      "failed": "Neuloženo. Zkontrolujte připojení a zkuste to znovu."
+    }
+  },
+  "comments": {
+    "title": "Komentáře",
+    "open": "Otevřené {count}",
+    "resolved": "Vyřešené {count}",
+    "new": "Nový",
+    "none": "Zatím žádné komentáře.",
+    "placeholder": "Napište komentář…",
+    "replyPlaceholder": "Napište odpověď…",
+    "send": "Odeslat",
+    "save": "Uložit",
+    "reply": "Odpovědět",
+    "resolve": "Vyřešit",
+    "reopen": "Znovu otevřít",
+    "edit": "Upravit",
+    "delete": "Smazat",
+    "deleteAsk": "Smazat tento komentář?",
+    "deleteYes": "Ano, smazat",
+    "edited": "upraveno",
+    "you": "Vy",
+    "team": "Tým Catalyst",
+    "resolvedBadge": "Vyřešeno",
+    "deleted": "Tento komentář byl smazán.",
+    "removedByAgency": "Odstraněno agenturou.",
+    "onOlder": {
+      "copy": "K kopii {number}",
+      "version": "K verzi {number}"
+    },
+    "error": {
+      "failed": "Neuloženo. Zkontrolujte připojení a zkuste to znovu.",
+      "rate": "Příliš mnoho komentářů za krátkou dobu. Chvíli počkejte.",
+      "limit": "Je zde příliš mnoho komentářů.",
+      "invalid": "Nepodařilo se uložit. Zkontrolujte, co jste napsali."
+    }
   }
 }

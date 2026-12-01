@@ -144,5 +144,94 @@
     "priority": "Priority",
     "support": "Support",
     "low": "Low"
+  },
+  "answer": {
+    "approve": {
+      "concept": "Approve concept",
+      "creator": "Approve creator",
+      "script": "Approve script",
+      "section": "Approve section"
+    },
+    "negative": {
+      "concept": "Request changes",
+      "creator": "Suggest another",
+      "script": "Request changes"
+    },
+    "awaiting": {
+      "concept": "Awaiting your answer",
+      "creator": "Awaiting your approval",
+      "script": "Awaiting your answer",
+      "section": "Not approved yet"
+    },
+    "line": {
+      "approvedByYou": "Approved by you · {date}",
+      "approvedByOther": "Approved by {name} · {date}",
+      "approvedByAgency": "Approved · recorded by {name} ({agency}) on your behalf · {date}",
+      "changesByYou": "You requested changes · {date}",
+      "changesByOther": "{name} requested changes · {date}",
+      "changesByAgency": "Changes requested · recorded by {name} ({agency}) on your behalf · {date}",
+      "anotherByYou": "You asked for another creator · {date}",
+      "anotherByOther": "{name} asked for another creator · {date}",
+      "anotherByAgency": "Another creator asked for · recorded by {name} ({agency}) on your behalf · {date}"
+    },
+    "revising": {
+      "concept": "Catalyst is revising.",
+      "creator": "Catalyst is looking for another creator.",
+      "script": "Catalyst is revising.",
+      "section": "Catalyst is revising."
+    },
+    "byYou": "by you",
+    "byOther": "by {name}",
+    "byAgency": "by {name} at {agency}",
+    "changedSince": "Changed since approval",
+    "undo": "Undo",
+    "cancel": "Cancel",
+    "send": "Send",
+    "reasonLabel": {
+      "concept": "What should change? (required)",
+      "creator": "Why another creator? (required)",
+      "script": "What should change? (required)"
+    },
+    "preview": "Preview: nothing is saved.",
+    "notice": {
+      "stale": "A newer version was sent while you were reading. It is shown now; what you typed is kept.",
+      "rate": "Too many requests. Wait a moment and try again.",
+      "invalid": "That could not be saved. Check what you typed.",
+      "failed": "Not saved. Check your connection and try again."
+    }
+  },
+  "comments": {
+    "title": "Comments",
+    "open": "Open {count}",
+    "resolved": "Resolved {count}",
+    "new": "New",
+    "none": "No comments yet.",
+    "placeholder": "Write a comment…",
+    "replyPlaceholder": "Write a reply…",
+    "send": "Send",
+    "save": "Save",
+    "reply": "Reply",
+    "resolve": "Resolve",
+    "reopen": "Reopen",
+    "edit": "Edit",
+    "delete": "Delete",
+    "deleteAsk": "Delete this comment?",
+    "deleteYes": "Yes, delete",
+    "edited": "edited",
+    "you": "You",
+    "team": "Catalyst team",
+    "resolvedBadge": "Resolved",
+    "deleted": "This comment was deleted.",
+    "removedByAgency": "Removed by the agency.",
+    "onOlder": {
+      "copy": "On copy {number}",
+      "version": "On version {number}"
+    },
+    "error": {
+      "failed": "Not saved. Check your connection and try again.",
+      "rate": "Too many comments in a short time. Wait a moment.",
+      "limit": "There are too many comments here.",
+      "invalid": "That could not be saved. Check what you typed."
+    }
   }
 }

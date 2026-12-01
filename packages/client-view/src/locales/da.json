@@ -144,5 +144,94 @@
     "priority": "Prioritet",
     "support": "Støtte",
     "low": "Lav"
+  },
+  "answer": {
+    "approve": {
+      "concept": "Godkend koncept",
+      "creator": "Godkend creator",
+      "script": "Godkend manuskript",
+      "section": "Godkend afsnit"
+    },
+    "negative": {
+      "concept": "Bed om ændringer",
+      "creator": "Foreslå en anden",
+      "script": "Bed om ændringer"
+    },
+    "awaiting": {
+      "concept": "Afventer dit svar",
+      "creator": "Afventer din godkendelse",
+      "script": "Afventer dit svar",
+      "section": "Endnu ikke godkendt"
+    },
+    "line": {
+      "approvedByYou": "Godkendt af dig · {date}",
+      "approvedByOther": "Godkendt af {name} · {date}",
+      "approvedByAgency": "Godkendt · registreret af {name} ({agency}) på dine vegne · {date}",
+      "changesByYou": "Du bad om ændringer · {date}",
+      "changesByOther": "{name} bad om ændringer · {date}",
+      "changesByAgency": "Ændringer ønsket · registreret af {name} ({agency}) på dine vegne · {date}",
+      "anotherByYou": "Du bad om en anden creator · {date}",
+      "anotherByOther": "{name} bad om en anden creator · {date}",
+      "anotherByAgency": "Anden creator ønsket · registreret af {name} ({agency}) på dine vegne · {date}"
+    },
+    "revising": {
+      "concept": "Catalyst reviderer.",
+      "creator": "Catalyst leder efter en anden creator.",
+      "script": "Catalyst reviderer.",
+      "section": "Catalyst reviderer."
+    },
+    "byYou": "af dig",
+    "byOther": "af {name}",
+    "byAgency": "af {name} hos {agency}",
+    "changedSince": "Ændret siden godkendelsen",
+    "undo": "Fortryd",
+    "cancel": "Annuller",
+    "send": "Send",
+    "reasonLabel": {
+      "concept": "Hvad skal ændres? (påkrævet)",
+      "creator": "Hvorfor en anden creator? (påkrævet)",
+      "script": "Hvad skal ændres? (påkrævet)"
+    },
+    "preview": "Forhåndsvisning: intet gemmes.",
+    "notice": {
+      "stale": "En nyere version blev sendt, mens du læste. Den vises nu; det du skrev, er bevaret.",
+      "rate": "For mange forespørgsler. Vent et øjeblik og prøv igen.",
+      "invalid": "Det kunne ikke gemmes. Tjek, hvad du skrev.",
+      "failed": "Ikke gemt. Tjek din forbindelse, og prøv igen."
+    }
+  },
+  "comments": {
+    "title": "Kommentarer",
+    "open": "Åbne {count}",
+    "resolved": "Løste {count}",
+    "new": "Ny",
+    "none": "Ingen kommentarer endnu.",
+    "placeholder": "Skriv en kommentar…",
+    "replyPlaceholder": "Skriv et svar…",
+    "send": "Send",
+    "save": "Gem",
+    "reply": "Svar",
+    "resolve": "Løs",
+    "reopen": "Åbn igen",
+    "edit": "Rediger",
+    "delete": "Slet",
+    "deleteAsk": "Slet denne kommentar?",
+    "deleteYes": "Ja, slet",
+    "edited": "redigeret",
+    "you": "Dig",
+    "team": "Catalyst-teamet",
+    "resolvedBadge": "Løst",
+    "deleted": "Denne kommentar er slettet.",
+    "removedByAgency": "Fjernet af bureauet.",
+    "onOlder": {
+      "copy": "På kopi {number}",
+      "version": "På version {number}"
+    },
+    "error": {
+      "failed": "Ikke gemt. Tjek din forbindelse, og prøv igen.",
+      "rate": "For mange kommentarer på kort tid. Vent et øjeblik.",
+      "limit": "Der er for mange kommentarer her.",
+      "invalid": "Det kunne ikke gemmes. Tjek, hvad du skrev."
+    }
   }
 }

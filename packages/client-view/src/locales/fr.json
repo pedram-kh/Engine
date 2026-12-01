@@ -144,5 +144,94 @@
     "priority": "Priorité",
     "support": "Soutien",
     "low": "Faible"
+  },
+  "answer": {
+    "approve": {
+      "concept": "Approuver le concept",
+      "creator": "Approuver le créateur",
+      "script": "Approuver le script",
+      "section": "Approuver la section"
+    },
+    "negative": {
+      "concept": "Demander des modifications",
+      "creator": "Proposer un autre",
+      "script": "Demander des modifications"
+    },
+    "awaiting": {
+      "concept": "En attente de votre réponse",
+      "creator": "En attente de votre approbation",
+      "script": "En attente de votre réponse",
+      "section": "Pas encore approuvé"
+    },
+    "line": {
+      "approvedByYou": "Approuvé par vous · {date}",
+      "approvedByOther": "Approuvé par {name} · {date}",
+      "approvedByAgency": "Approuvé · enregistré par {name} ({agency}) en votre nom · {date}",
+      "changesByYou": "Vous avez demandé des modifications · {date}",
+      "changesByOther": "{name} a demandé des modifications · {date}",
+      "changesByAgency": "Modifications demandées · enregistré par {name} ({agency}) en votre nom · {date}",
+      "anotherByYou": "Vous avez demandé un autre créateur · {date}",
+      "anotherByOther": "{name} a demandé un autre créateur · {date}",
+      "anotherByAgency": "Autre créateur demandé · enregistré par {name} ({agency}) en votre nom · {date}"
+    },
+    "revising": {
+      "concept": "Catalyst révise.",
+      "creator": "Catalyst cherche un autre créateur.",
+      "script": "Catalyst révise.",
+      "section": "Catalyst révise."
+    },
+    "byYou": "par vous",
+    "byOther": "par {name}",
+    "byAgency": "par {name} chez {agency}",
+    "changedSince": "Modifié depuis l’approbation",
+    "undo": "Annuler l’action",
+    "cancel": "Annuler",
+    "send": "Envoyer",
+    "reasonLabel": {
+      "concept": "Que faut-il changer ? (obligatoire)",
+      "creator": "Pourquoi un autre créateur ? (obligatoire)",
+      "script": "Que faut-il changer ? (obligatoire)"
+    },
+    "preview": "Aperçu : rien n’est enregistré.",
+    "notice": {
+      "stale": "Une version plus récente a été envoyée pendant votre lecture. Elle s’affiche maintenant ; votre texte est conservé.",
+      "rate": "Trop de requêtes. Patientez un instant et réessayez.",
+      "invalid": "Enregistrement impossible. Vérifiez ce que vous avez saisi.",
+      "failed": "Non enregistré. Vérifiez votre connexion et réessayez."
+    }
+  },
+  "comments": {
+    "title": "Commentaires",
+    "open": "Ouverts {count}",
+    "resolved": "Résolus {count}",
+    "new": "Nouveau",
+    "none": "Aucun commentaire pour l’instant.",
+    "placeholder": "Écrire un commentaire…",
+    "replyPlaceholder": "Écrire une réponse…",
+    "send": "Envoyer",
+    "save": "Enregistrer",
+    "reply": "Répondre",
+    "resolve": "Résoudre",
+    "reopen": "Rouvrir",
+    "edit": "Modifier",
+    "delete": "Supprimer",
+    "deleteAsk": "Supprimer ce commentaire ?",
+    "deleteYes": "Oui, supprimer",
+    "edited": "modifié",
+    "you": "Vous",
+    "team": "Équipe Catalyst",
+    "resolvedBadge": "Résolu",
+    "deleted": "Ce commentaire a été supprimé.",
+    "removedByAgency": "Supprimé par l’agence.",
+    "onOlder": {
+      "copy": "Sur la copie {number}",
+      "version": "Sur la version {number}"
+    },
+    "error": {
+      "failed": "Non enregistré. Vérifiez votre connexion et réessayez.",
+      "rate": "Trop de commentaires en peu de temps. Patientez un instant.",
+      "limit": "Il y a trop de commentaires ici.",
+      "invalid": "Enregistrement impossible. Vérifiez ce que vous avez saisi."
+    }
   }
 }

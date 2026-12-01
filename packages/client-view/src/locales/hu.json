@@ -144,5 +144,94 @@
     "priority": "Elsődleges",
     "support": "Támogató",
     "low": "Alacsony"
+  },
+  "answer": {
+    "approve": {
+      "concept": "Koncepció jóváhagyása",
+      "creator": "Alkotó jóváhagyása",
+      "script": "Forgatókönyv jóváhagyása",
+      "section": "Szakasz jóváhagyása"
+    },
+    "negative": {
+      "concept": "Módosítás kérése",
+      "creator": "Másik javaslata",
+      "script": "Módosítás kérése"
+    },
+    "awaiting": {
+      "concept": "Várja az Ön válaszát",
+      "creator": "Várja az Ön jóváhagyását",
+      "script": "Várja az Ön válaszát",
+      "section": "Még nincs jóváhagyva"
+    },
+    "line": {
+      "approvedByYou": "Ön jóváhagyta · {date}",
+      "approvedByOther": "{name} jóváhagyta · {date}",
+      "approvedByAgency": "Jóváhagyva · rögzítette {name} ({agency}) az Ön nevében · {date}",
+      "changesByYou": "Ön módosítást kért · {date}",
+      "changesByOther": "{name} módosítást kért · {date}",
+      "changesByAgency": "Módosítás kérve · rögzítette {name} ({agency}) az Ön nevében · {date}",
+      "anotherByYou": "Ön másik alkotót kért · {date}",
+      "anotherByOther": "{name} másik alkotót kért · {date}",
+      "anotherByAgency": "Másik alkotó kérve · rögzítette {name} ({agency}) az Ön nevében · {date}"
+    },
+    "revising": {
+      "concept": "A Catalyst átdolgozza.",
+      "creator": "A Catalyst másik alkotót keres.",
+      "script": "A Catalyst átdolgozza.",
+      "section": "A Catalyst átdolgozza."
+    },
+    "byYou": "Ön által",
+    "byOther": "{name} által",
+    "byAgency": "{name}, {agency}",
+    "changedSince": "A jóváhagyás óta módosult",
+    "undo": "Visszavonás",
+    "cancel": "Mégse",
+    "send": "Küldés",
+    "reasonLabel": {
+      "concept": "Mit kell módosítani? (kötelező)",
+      "creator": "Miért másik alkotó? (kötelező)",
+      "script": "Mit kell módosítani? (kötelező)"
+    },
+    "preview": "Előnézet: semmi sem kerül mentésre.",
+    "notice": {
+      "stale": "Olvasás közben újabb verziót küldtek. Most ez látható; amit írt, megmaradt.",
+      "rate": "Túl sok kérés. Várjon egy pillanatot, és próbálja újra.",
+      "invalid": "Nem sikerült menteni. Ellenőrizze, amit írt.",
+      "failed": "Nincs mentve. Ellenőrizze a kapcsolatot, és próbálja újra."
+    }
+  },
+  "comments": {
+    "title": "Megjegyzések",
+    "open": "Nyitott {count}",
+    "resolved": "Megoldott {count}",
+    "new": "Új",
+    "none": "Még nincs megjegyzés.",
+    "placeholder": "Írjon megjegyzést…",
+    "replyPlaceholder": "Írjon választ…",
+    "send": "Küldés",
+    "save": "Mentés",
+    "reply": "Válasz",
+    "resolve": "Megoldva",
+    "reopen": "Újranyitás",
+    "edit": "Szerkesztés",
+    "delete": "Törlés",
+    "deleteAsk": "Törli ezt a megjegyzést?",
+    "deleteYes": "Igen, törlés",
+    "edited": "szerkesztve",
+    "you": "Ön",
+    "team": "A Catalyst csapata",
+    "resolvedBadge": "Megoldva",
+    "deleted": "Ez a megjegyzés törölve lett.",
+    "removedByAgency": "Az ügynökség eltávolította.",
+    "onOlder": {
+      "copy": "A(z) {number}. példányhoz",
+      "version": "A(z) {number}. verzióhoz"
+    },
+    "error": {
+      "failed": "Nincs mentve. Ellenőrizze a kapcsolatot, és próbálja újra.",
+      "rate": "Túl sok megjegyzés rövid idő alatt. Várjon egy pillanatot.",
+      "limit": "Itt túl sok a megjegyzés.",
+      "invalid": "Nem sikerült menteni. Ellenőrizze, amit írt."
+    }
   }
 }

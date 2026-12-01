@@ -5,8 +5,10 @@ import type {
   CvMatrix,
   CvPersona,
   CvScript,
+  CvSectioned,
   CvUsps,
 } from './types'
+import type { ClientViewActions } from './write'
 
 /** A failed read. `status` 404 is the one fixed answer for "not shared (any more)"; 401 means the person's session ended. */
 export class ClientViewError extends Error {
@@ -40,12 +42,17 @@ export interface CvLoadedImage {
  */
 export interface ClientViewApi {
   header(): Promise<CvHeader>
-  usps(): Promise<CvUsps>
-  personas(market: string): Promise<CvPersona[]>
-  matrix(market: string): Promise<CvMatrix>
+  usps(): Promise<CvSectioned<CvUsps>>
+  personas(market: string): Promise<CvSectioned<CvPersona[]>>
+  matrix(market: string): Promise<CvSectioned<CvMatrix>>
   concepts(market: string): Promise<CvConcepts>
   creators(market: string): Promise<CvCreator[]>
   script(market: string, creator: string, script: string): Promise<CvScript>
   /** Resolves with a source for an `<img>`; rejects with {@link ClientViewError} when it is not there (any more). */
   image(spec: CvImageSpec): Promise<CvLoadedImage>
+  /**
+   * PL-5.1: the writes (answers, comments). The portal supplies them; the agency's preview does not, and every control then shows
+   * disabled with a "preview" label and nothing is ever sent.
+   */
+  actions?: ClientViewActions
 }

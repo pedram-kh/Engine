@@ -1,6 +1,14 @@
 import {
   ClientViewError,
+  ClientViewWriteError,
+  type AnswerResult,
+  type AnswerTarget,
+  type ClientViewActions,
   type ClientViewApi,
+  type CommentAnchor,
+  type CvSectioned,
+  type CvThreads,
+  type ThreadResult,
   type CvConcepts,
   type CvCreator,
   type CvHeader,
@@ -144,14 +152,15 @@ export function portalViewApi(wave: string): ClientViewApi {
   }
   return {
     header: () => read<CvHeader>(''),
-    usps: () => read<CvUsps>('/usps'),
-    personas: (m) => read<CvPersona[]>(`/markets/${enc(m)}/personas`),
-    matrix: (m) => read<CvMatrix>(`/markets/${enc(m)}/matrix`),
+    usps: () => readBody<CvSectioned<CvUsps>>('/usps'),
+    personas: (m) => readBody<CvSectioned<CvPersona[]>>(`/markets/${enc(m)}/personas`),
+    matrix: (m) => readBody<CvSectioned<CvMatrix>>(`/markets/${enc(m)}/matrix`),
     // The concepts answer is the one with a `meta` next to `data`, and the view takes both.
     concepts: (m) => readBody<CvConcepts>(`/markets/${enc(m)}/concepts`),
     creators: (m) => read<CvCreator[]>(`/markets/${enc(m)}/creators`),
     script: (m, c, sc) =>
       read<CvScript>(`/markets/${enc(m)}/creators/${enc(c)}/scripts/${enc(sc)}`),
+    actions: portalActions(wave),
     async image(spec): Promise<CvLoadedImage> {
       let res: Response
       try {
@@ -163,6 +172,102 @@ export function portalViewApi(wave: string): ClientViewApi {
       const src = URL.createObjectURL(await res.blob())
       return { src, release: () => URL.revokeObjectURL(src) }
     },
+  }
+}
+
+/** What a refused write says: the HTTP status and the server's own code (and the newest copy for "a newer version was sent"). */
+async function writeError(res: Response): Promise<ClientViewWriteError> {
+  let code: string | null = null
+  let latest: number | null = null
+  try {
+    const e = (
+      (await res.json()) as { errors?: Array<{ code?: string; meta?: { latest?: number } }> }
+    ).errors?.[0]
+    code = typeof e?.code === 'string' ? e.code : null
+    latest = typeof e?.meta?.latest === 'number' ? e.meta.latest : null
+  } catch {
+    // no body: the status is all there is
+  }
+  return new ClientViewWriteError(res.status, code, latest)
+}
+
+/** The client's writes (PL-5.1): POST only, each with the request id of the user's one intent, so a retry never writes twice. */
+function portalActions(wave: string): ClientViewActions {
+  const root = `waves/${enc(wave)}`
+  const post = async <T>(path: string, body: unknown): Promise<T> => {
+    let res: Response
+    try {
+      res = await send('POST', `${root}${path}`, body)
+    } catch {
+      throw new ClientViewWriteError(0)
+    }
+    if (!res.ok) throw await writeError(res)
+    return ((await res.json()) as { data: T }).data
+  }
+  const anchorQuery = (a: CommentAnchor): Record<string, string> => {
+    const q: Record<string, string> = { kind: a.kind }
+    if (a.kind === 'section') {
+      q['section'] = a.section
+      if (a.market !== null) q['market'] = a.market
+      return q
+    }
+    q['market'] = a.market
+    if ('concept' in a && a.concept !== undefined) q['concept'] = a.concept
+    if ('creator' in a && a.creator !== undefined) q['creator'] = a.creator
+    if ('script' in a && a.script !== undefined) q['script'] = a.script
+    if (a.kind === 'script_line') {
+      q['block_kind'] = a.blockKind
+      q['block_ref'] = a.blockRef
+    }
+    if (a.kind === 'picture') {
+      q['picture_kind'] = a.pictureKind
+      q['picture_ref'] = a.pictureRef
+    }
+    return q
+  }
+  const answerPath = (t: AnswerTarget): string => {
+    if (t.kind === 'concept') return `/markets/${enc(t.market)}/concepts/${enc(t.concept)}/answer`
+    if (t.kind === 'creator') return `/markets/${enc(t.market)}/creators/${enc(t.creator)}/answer`
+    if (t.kind === 'script')
+      return `/markets/${enc(t.market)}/creators/${enc(t.creator)}/scripts/${enc(t.script)}/answer`
+    return t.section === 'usps'
+      ? '/usps/answer'
+      : `/markets/${enc(t.market ?? '')}/${t.section}/answer`
+  }
+  return {
+    answer(target, body): Promise<AnswerResult> {
+      const out: Record<string, unknown> = { status: body.status, request_id: body.requestId }
+      if (body.reason !== undefined) out['reason'] = body.reason
+      if (target.kind === 'concept' && body.copy !== undefined) out['copy'] = body.copy
+      if (target.kind === 'script' && body.copy !== undefined) out['version'] = body.copy
+      return post<AnswerResult>(answerPath(target), out)
+    },
+    async threads(anchor): Promise<CvThreads> {
+      let res: Response
+      try {
+        res = await send(
+          'GET',
+          `${root}/comments?${new URLSearchParams(anchorQuery(anchor)).toString()}`,
+        )
+      } catch {
+        throw new ClientViewWriteError(0)
+      }
+      if (!res.ok) throw await writeError(res)
+      return ((await res.json()) as { data: CvThreads }).data
+    },
+    post: (anchor, body, requestId): Promise<ThreadResult> =>
+      post<ThreadResult>('/comments', { ...anchorQuery(anchor), body, request_id: requestId }),
+    reply: (comment, body, requestId): Promise<ThreadResult> =>
+      post<ThreadResult>(`/comments/${enc(comment)}/replies`, { body, request_id: requestId }),
+    edit: (comment, body, requestId): Promise<ThreadResult> =>
+      post<ThreadResult>(`/comments/${enc(comment)}/edit`, { body, request_id: requestId }),
+    async remove(comment): Promise<void> {
+      await post<unknown>(`/comments/${enc(comment)}/delete`, {})
+    },
+    resolve: (comment): Promise<ThreadResult> =>
+      post<ThreadResult>(`/comments/${enc(comment)}/resolve`, {}),
+    reopen: (comment): Promise<ThreadResult> =>
+      post<ThreadResult>(`/comments/${enc(comment)}/reopen`, {}),
   }
 }
 

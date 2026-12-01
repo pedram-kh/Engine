@@ -7,6 +7,37 @@ export type SectionKey = (typeof SECTIONS)[number]
 
 export type ColorKey = 'violet' | 'green' | 'blue' | 'amber' | 'teal' | 'pink' | string
 
+/** PL-5.1: what the person (and the brand's others) answered on one item, and its comment counts. */
+export interface CvAnswer {
+  status: string
+  answered_at: string
+  copy: number | null
+}
+
+export interface CvHistoryEntry {
+  status: string
+  answered_at: string
+  copy: number | null
+  by: { kind: 'client' | 'agency'; name: string; mine: boolean; agency: string | null }
+}
+
+export interface CvCounts {
+  open: number
+  resolved: number
+}
+
+export interface CvFacts {
+  answer: CvAnswer | null
+  history: CvHistoryEntry[]
+  comments: CvCounts
+}
+
+/** A section's answer next to its data (usps, personas, matrix). */
+export interface CvSectioned<T> {
+  data: T
+  meta: CvFacts
+}
+
 export interface CvMarket {
   id: string
   code: string
@@ -82,9 +113,12 @@ export interface CvImageRef {
 
 export type ConceptStatus = 'awaiting' | 'approved' | 'changes_requested'
 
-export interface CvConcept {
+export interface CvConcept extends CvFacts {
   id: string
   number: number
+  /** The newest copy sent (answers belong to one copy). */
+  copy: number
+  changed_since_approval: boolean
   title: string
   status: ConceptStatus
   decided_at: string | null
@@ -112,7 +146,7 @@ export interface CvDecision {
   decided_at: string
 }
 
-export interface CvCreator {
+export interface CvCreator extends CvFacts {
   id: string
   slot_code: string
   name: string
@@ -132,10 +166,12 @@ export interface CvCreator {
     version: number
     sent_at: string
     decision: CvDecision | null
+    answer: CvAnswer | null
+    comments: CvCounts
   }>
 }
 
-export interface CvScript {
+export interface CvScript extends CvFacts {
   id: string
   number: number
   version: number

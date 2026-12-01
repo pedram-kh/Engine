@@ -1,22 +1,28 @@
 <script setup lang="ts">
 /** Selling points: the audience title, then a card per point. Built from the portal's look and the agency page's structure with every internal part removed (no frame exists). */
-import { onMounted } from 'vue'
+import { computed, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import type { ClientViewApi } from '../api'
 import { colorVar } from '../format'
 import { useSectionData } from '../useSectionData'
-import type { CvUsps } from '../types'
+import type { CvSectioned, CvUsps } from '../types'
+import SectionAnswer from './SectionAnswer.vue'
 import SectionFrame from './SectionFrame.vue'
 import StatePanel from './StatePanel.vue'
 
 const props = defineProps<{ api: ClientViewApi }>()
 const emit = defineEmits<{ gone: []; unauthorized: [] }>()
 const { t } = useI18n()
-const { state, data, load } = useSectionData<CvUsps>(() => props.api.usps(), {
+const {
+  state,
+  data: sec,
+  load,
+} = useSectionData<CvSectioned<CvUsps>>(() => props.api.usps(), {
   onGone: () => emit('gone'),
   onUnauthorized: () => emit('unauthorized'),
 })
+const data = computed(() => sec.value?.data ?? null)
 onMounted(load)
 </script>
 
@@ -44,6 +50,16 @@ onMounted(load)
           <p v-if="u.explainer" class="cv-muted">{{ u.explainer }}</p>
         </li>
       </ul>
+      <SectionAnswer
+        v-if="sec"
+        :api="api"
+        section="usps"
+        :market="null"
+        :facts="sec.meta"
+        @changed="load(true)"
+        @gone="emit('gone')"
+        @unauthorized="emit('unauthorized')"
+      />
     </div>
   </SectionFrame>
 </template>

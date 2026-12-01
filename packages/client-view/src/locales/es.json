@@ -144,5 +144,94 @@
     "priority": "Prioridad",
     "support": "Apoyo",
     "low": "Baja"
+  },
+  "answer": {
+    "approve": {
+      "concept": "Aprobar concepto",
+      "creator": "Aprobar creador",
+      "script": "Aprobar guion",
+      "section": "Aprobar sección"
+    },
+    "negative": {
+      "concept": "Pedir cambios",
+      "creator": "Sugerir otro",
+      "script": "Pedir cambios"
+    },
+    "awaiting": {
+      "concept": "Esperando su respuesta",
+      "creator": "Esperando su aprobación",
+      "script": "Esperando su respuesta",
+      "section": "Aún sin aprobar"
+    },
+    "line": {
+      "approvedByYou": "Aprobado por usted · {date}",
+      "approvedByOther": "Aprobado por {name} · {date}",
+      "approvedByAgency": "Aprobado · registrado por {name} ({agency}) en su nombre · {date}",
+      "changesByYou": "Usted pidió cambios · {date}",
+      "changesByOther": "{name} pidió cambios · {date}",
+      "changesByAgency": "Cambios solicitados · registrado por {name} ({agency}) en su nombre · {date}",
+      "anotherByYou": "Usted pidió otro creador · {date}",
+      "anotherByOther": "{name} pidió otro creador · {date}",
+      "anotherByAgency": "Otro creador solicitado · registrado por {name} ({agency}) en su nombre · {date}"
+    },
+    "revising": {
+      "concept": "Catalyst lo está revisando.",
+      "creator": "Catalyst busca otro creador.",
+      "script": "Catalyst lo está revisando.",
+      "section": "Catalyst lo está revisando."
+    },
+    "byYou": "por usted",
+    "byOther": "por {name}",
+    "byAgency": "por {name} en {agency}",
+    "changedSince": "Cambiado desde la aprobación",
+    "undo": "Deshacer",
+    "cancel": "Cancelar",
+    "send": "Enviar",
+    "reasonLabel": {
+      "concept": "¿Qué debe cambiar? (obligatorio)",
+      "creator": "¿Por qué otro creador? (obligatorio)",
+      "script": "¿Qué debe cambiar? (obligatorio)"
+    },
+    "preview": "Vista previa: no se guarda nada.",
+    "notice": {
+      "stale": "Se envió una versión más reciente mientras leía. Se muestra ahora; lo que escribió se conserva.",
+      "rate": "Demasiadas solicitudes. Espere un momento e inténtelo de nuevo.",
+      "invalid": "No se pudo guardar. Revise lo que escribió.",
+      "failed": "No se guardó. Revise su conexión e inténtelo de nuevo."
+    }
+  },
+  "comments": {
+    "title": "Comentarios",
+    "open": "Abiertos {count}",
+    "resolved": "Resueltos {count}",
+    "new": "Nuevo",
+    "none": "Aún no hay comentarios.",
+    "placeholder": "Escriba un comentario…",
+    "replyPlaceholder": "Escriba una respuesta…",
+    "send": "Enviar",
+    "save": "Guardar",
+    "reply": "Responder",
+    "resolve": "Resolver",
+    "reopen": "Reabrir",
+    "edit": "Editar",
+    "delete": "Eliminar",
+    "deleteAsk": "¿Eliminar este comentario?",
+    "deleteYes": "Sí, eliminar",
+    "edited": "editado",
+    "you": "Usted",
+    "team": "Equipo de Catalyst",
+    "resolvedBadge": "Resuelto",
+    "deleted": "Este comentario fue eliminado.",
+    "removedByAgency": "Eliminado por la agencia.",
+    "onOlder": {
+      "copy": "En la copia {number}",
+      "version": "En la versión {number}"
+    },
+    "error": {
+      "failed": "No se guardó. Revise su conexión e inténtelo de nuevo.",
+      "rate": "Demasiados comentarios en poco tiempo. Espere un momento.",
+      "limit": "Hay demasiados comentarios aquí.",
+      "invalid": "No se pudo guardar. Revise lo que escribió."
+    }
   }
 }

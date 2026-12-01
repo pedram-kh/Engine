@@ -144,5 +144,94 @@
     "priority": "Prioritāte",
     "support": "Atbalsts",
     "low": "Zems"
+  },
+  "answer": {
+    "approve": {
+      "concept": "Apstiprināt koncepciju",
+      "creator": "Apstiprināt veidotāju",
+      "script": "Apstiprināt scenāriju",
+      "section": "Apstiprināt sadaļu"
+    },
+    "negative": {
+      "concept": "Lūgt izmaiņas",
+      "creator": "Ieteikt citu",
+      "script": "Lūgt izmaiņas"
+    },
+    "awaiting": {
+      "concept": "Gaida jūsu atbildi",
+      "creator": "Gaida jūsu apstiprinājumu",
+      "script": "Gaida jūsu atbildi",
+      "section": "Vēl nav apstiprināts"
+    },
+    "line": {
+      "approvedByYou": "Jūs apstiprinājāt · {date}",
+      "approvedByOther": "Apstiprināja {name} · {date}",
+      "approvedByAgency": "Apstiprināts · jūsu vārdā reģistrēja {name} ({agency}) · {date}",
+      "changesByYou": "Jūs lūdzāt izmaiņas · {date}",
+      "changesByOther": "{name} lūdza izmaiņas · {date}",
+      "changesByAgency": "Lūgtas izmaiņas · jūsu vārdā reģistrēja {name} ({agency}) · {date}",
+      "anotherByYou": "Jūs lūdzāt citu veidotāju · {date}",
+      "anotherByOther": "{name} lūdza citu veidotāju · {date}",
+      "anotherByAgency": "Lūgts cits veidotājs · jūsu vārdā reģistrēja {name} ({agency}) · {date}"
+    },
+    "revising": {
+      "concept": "Catalyst pārstrādā.",
+      "creator": "Catalyst meklē citu veidotāju.",
+      "script": "Catalyst pārstrādā.",
+      "section": "Catalyst pārstrādā."
+    },
+    "byYou": "jūsu",
+    "byOther": "{name}",
+    "byAgency": "{name}, {agency}",
+    "changedSince": "Mainīts pēc apstiprināšanas",
+    "undo": "Atsaukt",
+    "cancel": "Atcelt",
+    "send": "Sūtīt",
+    "reasonLabel": {
+      "concept": "Kas jāmaina? (obligāti)",
+      "creator": "Kāpēc cits veidotājs? (obligāti)",
+      "script": "Kas jāmaina? (obligāti)"
+    },
+    "preview": "Priekšskatījums: nekas netiek saglabāts.",
+    "notice": {
+      "stale": "Kamēr lasījāt, tika nosūtīta jaunāka versija. Tagad tā ir redzama; jūsu rakstītais ir saglabāts.",
+      "rate": "Pārāk daudz pieprasījumu. Mirkli uzgaidiet un mēģiniet vēlreiz.",
+      "invalid": "Neizdevās saglabāt. Pārbaudiet uzrakstīto.",
+      "failed": "Nav saglabāts. Pārbaudiet savienojumu un mēģiniet vēlreiz."
+    }
+  },
+  "comments": {
+    "title": "Komentāri",
+    "open": "Atvērti {count}",
+    "resolved": "Atrisināti {count}",
+    "new": "Jauns",
+    "none": "Komentāru vēl nav.",
+    "placeholder": "Uzrakstiet komentāru…",
+    "replyPlaceholder": "Uzrakstiet atbildi…",
+    "send": "Sūtīt",
+    "save": "Saglabāt",
+    "reply": "Atbildēt",
+    "resolve": "Atzīmēt kā atrisinātu",
+    "reopen": "Atvērt vēlreiz",
+    "edit": "Rediģēt",
+    "delete": "Dzēst",
+    "deleteAsk": "Vai dzēst šo komentāru?",
+    "deleteYes": "Jā, dzēst",
+    "edited": "rediģēts",
+    "you": "Jūs",
+    "team": "Catalyst komanda",
+    "resolvedBadge": "Atrisināts",
+    "deleted": "Šis komentārs ir dzēsts.",
+    "removedByAgency": "Noņēma aģentūra.",
+    "onOlder": {
+      "copy": "Pie kopijas {number}",
+      "version": "Pie versijas {number}"
+    },
+    "error": {
+      "failed": "Nav saglabāts. Pārbaudiet savienojumu un mēģiniet vēlreiz.",
+      "rate": "Pārāk daudz komentāru īsā laikā. Mirkli uzgaidiet.",
+      "limit": "Šeit ir pārāk daudz komentāru.",
+      "invalid": "Neizdevās saglabāt. Pārbaudiet uzrakstīto."
+    }
   }
 }

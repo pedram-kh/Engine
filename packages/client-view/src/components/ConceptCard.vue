@@ -8,13 +8,15 @@ import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import type { ClientViewApi, CvImageSpec } from '../api'
-import { colorVar, formatDate, safeHref } from '../format'
+import { colorVar, safeHref } from '../format'
 import type { CvConcept, CvImageRef } from '../types'
+import AnswerBar from './AnswerBar.vue'
+import CommentsBox from './CommentsBox.vue'
 import ImageTiles from './ImageTiles.vue'
 
 const props = defineProps<{ api: ClientViewApi; market: string; concept: CvConcept }>()
-const emit = defineEmits<{ unauthorized: [] }>()
-const { t, locale } = useI18n()
+const emit = defineEmits<{ unauthorized: []; gone: []; changed: [] }>()
+const { t } = useI18n()
 
 const funnel = computed(() =>
   [props.concept.funnel_stage?.toUpperCase(), props.concept.funnel_note]
@@ -32,27 +34,16 @@ const rows = computed(() =>
     ] as const
   ).filter(([, v]) => typeof v === 'string' && v.trim() !== ''),
 )
-const date = computed(() =>
-  props.concept.decided_at ? formatDate(props.concept.decided_at, locale.value) : '',
-)
-const statusText = computed(() => {
-  const s = props.concept.status
-  if (s === 'approved')
-    return date.value
-      ? t('cv.concepts.approvedOn', { date: date.value })
-      : t('cv.concepts.approved')
-  if (s === 'changes_requested')
-    return date.value ? t('cv.concepts.changesOn', { date: date.value }) : t('cv.concepts.changes')
-  return t('cv.concepts.awaiting')
-})
-const icon = computed(() =>
+const standing = computed(() =>
   props.concept.status === 'approved'
-    ? 'mdi-check-circle-outline'
+    ? 'approved'
     : props.concept.status === 'changes_requested'
-      ? 'mdi-pencil-outline'
-      : 'mdi-clock-outline',
+      ? 'negative'
+      : 'awaiting',
 )
-
+const by = computed(() =>
+  standing.value === 'awaiting' ? null : (props.concept.history[0]?.by ?? null),
+)
 function specOf(image: CvImageRef, thumbnail: boolean): CvImageSpec {
   return {
     kind: 'concept',
@@ -149,9 +140,27 @@ function specOf(image: CvImageRef, thumbnail: boolean): CvImageSpec {
         </li>
       </ul>
     </section>
-    <footer class="cv-concept__foot" data-test="cv-concept-status">
-      <span class="mdi" :class="icon" aria-hidden="true"></span>
-      <span>{{ statusText }}</span>
-    </footer>
+    <AnswerBar
+      :api="api"
+      kind="concept"
+      :target="{ kind: 'concept', market, concept: concept.id }"
+      :standing="standing"
+      :at="concept.decided_at"
+      :by="by"
+      :copy="concept.copy"
+      :changed-since-approval="concept.changed_since_approval && standing === 'approved'"
+      @changed="emit('changed')"
+      @gone="emit('gone')"
+      @unauthorized="emit('unauthorized')"
+    />
+    <CommentsBox
+      :api="api"
+      :anchor="{ kind: 'concept', market, concept: concept.id }"
+      :counts="concept.comments"
+      copy-word="copy"
+      @changed="emit('changed')"
+      @gone="emit('gone')"
+      @unauthorized="emit('unauthorized')"
+    />
   </article>
 </template>

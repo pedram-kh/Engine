@@ -199,8 +199,14 @@ describe('WavePage', () => {
     session.person = PERSON
     vi.mocked(loadWaves).mockResolvedValue([])
     fake.header.mockResolvedValue(header(['usps', 'personas']))
-    fake.usps.mockResolvedValue({ audience_title: null, usps: [] })
-    fake.personas.mockResolvedValue([])
+    fake.usps.mockResolvedValue({
+      data: { audience_title: null, usps: [] },
+      meta: { answer: null, history: [], comments: { open: 0, resolved: 0 } },
+    })
+    fake.personas.mockResolvedValue({
+      data: [],
+      meta: { answer: null, history: [], comments: { open: 0, resolved: 0 } },
+    })
   })
 
   it('draws the shared views from the portal api and keeps the choice in the address', async () => {

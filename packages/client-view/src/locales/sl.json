@@ -144,5 +144,94 @@
     "priority": "Prednost",
     "support": "Podpora",
     "low": "Nizka"
+  },
+  "answer": {
+    "approve": {
+      "concept": "Odobri koncept",
+      "creator": "Odobri ustvarjalca",
+      "script": "Odobri scenarij",
+      "section": "Odobri razdelek"
+    },
+    "negative": {
+      "concept": "Zahtevaj spremembe",
+      "creator": "Predlagaj drugega",
+      "script": "Zahtevaj spremembe"
+    },
+    "awaiting": {
+      "concept": "Čaka na vaš odgovor",
+      "creator": "Čaka na vašo odobritev",
+      "script": "Čaka na vaš odgovor",
+      "section": "Še ni odobreno"
+    },
+    "line": {
+      "approvedByYou": "Odobrili ste · {date}",
+      "approvedByOther": "Odobril(a) {name} · {date}",
+      "approvedByAgency": "Odobreno · v vašem imenu zabeležil(a) {name} ({agency}) · {date}",
+      "changesByYou": "Zahtevali ste spremembe · {date}",
+      "changesByOther": "{name} je zahteval(a) spremembe · {date}",
+      "changesByAgency": "Zahtevane spremembe · v vašem imenu zabeležil(a) {name} ({agency}) · {date}",
+      "anotherByYou": "Zahtevali ste drugega ustvarjalca · {date}",
+      "anotherByOther": "{name} je zahteval(a) drugega ustvarjalca · {date}",
+      "anotherByAgency": "Zahtevan drug ustvarjalec · v vašem imenu zabeležil(a) {name} ({agency}) · {date}"
+    },
+    "revising": {
+      "concept": "Catalyst popravlja.",
+      "creator": "Catalyst išče drugega ustvarjalca.",
+      "script": "Catalyst popravlja.",
+      "section": "Catalyst popravlja."
+    },
+    "byYou": "vi",
+    "byOther": "{name}",
+    "byAgency": "{name}, {agency}",
+    "changedSince": "Spremenjeno po odobritvi",
+    "undo": "Razveljavi",
+    "cancel": "Prekliči",
+    "send": "Pošlji",
+    "reasonLabel": {
+      "concept": "Kaj je treba spremeniti? (obvezno)",
+      "creator": "Zakaj drug ustvarjalec? (obvezno)",
+      "script": "Kaj je treba spremeniti? (obvezno)"
+    },
+    "preview": "Predogled: nič se ne shrani.",
+    "notice": {
+      "stale": "Med branjem je bila poslana novejša različica. Zdaj je prikazana; kar ste napisali, je ohranjeno.",
+      "rate": "Preveč zahtev. Počakajte trenutek in poskusite znova.",
+      "invalid": "Ni bilo mogoče shraniti. Preverite, kaj ste napisali.",
+      "failed": "Ni shranjeno. Preverite povezavo in poskusite znova."
+    }
+  },
+  "comments": {
+    "title": "Komentarji",
+    "open": "Odprti {count}",
+    "resolved": "Rešeni {count}",
+    "new": "Novo",
+    "none": "Še ni komentarjev.",
+    "placeholder": "Napišite komentar…",
+    "replyPlaceholder": "Napišite odgovor…",
+    "send": "Pošlji",
+    "save": "Shrani",
+    "reply": "Odgovori",
+    "resolve": "Reši",
+    "reopen": "Znova odpri",
+    "edit": "Uredi",
+    "delete": "Izbriši",
+    "deleteAsk": "Izbrišem ta komentar?",
+    "deleteYes": "Da, izbriši",
+    "edited": "urejeno",
+    "you": "Vi",
+    "team": "Ekipa Catalyst",
+    "resolvedBadge": "Rešeno",
+    "deleted": "Ta komentar je izbrisan.",
+    "removedByAgency": "Odstranila agencija.",
+    "onOlder": {
+      "copy": "Pri kopiji {number}",
+      "version": "Pri različici {number}"
+    },
+    "error": {
+      "failed": "Ni shranjeno. Preverite povezavo in poskusite znova.",
+      "rate": "Preveč komentarjev v kratkem času. Počakajte trenutek.",
+      "limit": "Tu je preveč komentarjev.",
+      "invalid": "Ni bilo mogoče shraniti. Preverite, kaj ste napisali."
+    }
   }
 }

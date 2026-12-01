@@ -144,5 +144,94 @@
     "priority": "Prioridade",
     "support": "Apoio",
     "low": "Baixa"
+  },
+  "answer": {
+    "approve": {
+      "concept": "Aprovar conceito",
+      "creator": "Aprovar criador",
+      "script": "Aprovar guião",
+      "section": "Aprovar secção"
+    },
+    "negative": {
+      "concept": "Pedir alterações",
+      "creator": "Sugerir outro",
+      "script": "Pedir alterações"
+    },
+    "awaiting": {
+      "concept": "À espera da sua resposta",
+      "creator": "À espera da sua aprovação",
+      "script": "À espera da sua resposta",
+      "section": "Ainda não aprovado"
+    },
+    "line": {
+      "approvedByYou": "Aprovado por si · {date}",
+      "approvedByOther": "Aprovado por {name} · {date}",
+      "approvedByAgency": "Aprovado · registado por {name} ({agency}) em seu nome · {date}",
+      "changesByYou": "Pediu alterações · {date}",
+      "changesByOther": "{name} pediu alterações · {date}",
+      "changesByAgency": "Alterações pedidas · registado por {name} ({agency}) em seu nome · {date}",
+      "anotherByYou": "Pediu outro criador · {date}",
+      "anotherByOther": "{name} pediu outro criador · {date}",
+      "anotherByAgency": "Outro criador pedido · registado por {name} ({agency}) em seu nome · {date}"
+    },
+    "revising": {
+      "concept": "A Catalyst está a rever.",
+      "creator": "A Catalyst procura outro criador.",
+      "script": "A Catalyst está a rever.",
+      "section": "A Catalyst está a rever."
+    },
+    "byYou": "por si",
+    "byOther": "por {name}",
+    "byAgency": "por {name} na {agency}",
+    "changedSince": "Alterado desde a aprovação",
+    "undo": "Anular",
+    "cancel": "Cancelar",
+    "send": "Enviar",
+    "reasonLabel": {
+      "concept": "O que deve mudar? (obrigatório)",
+      "creator": "Porquê outro criador? (obrigatório)",
+      "script": "O que deve mudar? (obrigatório)"
+    },
+    "preview": "Pré-visualização: nada é guardado.",
+    "notice": {
+      "stale": "Foi enviada uma versão mais recente enquanto lia. Aparece agora; o que escreveu foi mantido.",
+      "rate": "Demasiados pedidos. Aguarde um momento e tente novamente.",
+      "invalid": "Não foi possível guardar. Verifique o que escreveu.",
+      "failed": "Não guardado. Verifique a ligação e tente novamente."
+    }
+  },
+  "comments": {
+    "title": "Comentários",
+    "open": "Abertos {count}",
+    "resolved": "Resolvidos {count}",
+    "new": "Novo",
+    "none": "Ainda sem comentários.",
+    "placeholder": "Escreva um comentário…",
+    "replyPlaceholder": "Escreva uma resposta…",
+    "send": "Enviar",
+    "save": "Guardar",
+    "reply": "Responder",
+    "resolve": "Resolver",
+    "reopen": "Reabrir",
+    "edit": "Editar",
+    "delete": "Eliminar",
+    "deleteAsk": "Eliminar este comentário?",
+    "deleteYes": "Sim, eliminar",
+    "edited": "editado",
+    "you": "Você",
+    "team": "Equipa Catalyst",
+    "resolvedBadge": "Resolvido",
+    "deleted": "Este comentário foi eliminado.",
+    "removedByAgency": "Removido pela agência.",
+    "onOlder": {
+      "copy": "Na cópia {number}",
+      "version": "Na versão {number}"
+    },
+    "error": {
+      "failed": "Não guardado. Verifique a ligação e tente novamente.",
+      "rate": "Demasiados comentários em pouco tempo. Aguarde um momento.",
+      "limit": "Há demasiados comentários aqui.",
+      "invalid": "Não foi possível guardar. Verifique o que escreveu."
+    }
   }
 }

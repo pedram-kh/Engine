@@ -144,5 +144,94 @@
     "priority": "Tosaíocht",
     "support": "Tacaíocht",
     "low": "Íseal"
+  },
+  "answer": {
+    "approve": {
+      "concept": "Formheas an coincheap",
+      "creator": "Formheas an cruthaitheoir",
+      "script": "Formheas an script",
+      "section": "Formheas an chuid"
+    },
+    "negative": {
+      "concept": "Iarr athruithe",
+      "creator": "Mol duine eile",
+      "script": "Iarr athruithe"
+    },
+    "awaiting": {
+      "concept": "Ag fanacht le do fhreagra",
+      "creator": "Ag fanacht le do cheadú",
+      "script": "Ag fanacht le do fhreagra",
+      "section": "Gan formheas fós"
+    },
+    "line": {
+      "approvedByYou": "Formheasta agat · {date}",
+      "approvedByOther": "Formheasta ag {name} · {date}",
+      "approvedByAgency": "Formheasta · taifeadta ag {name} ({agency}) thar do cheann · {date}",
+      "changesByYou": "D’iarr tú athruithe · {date}",
+      "changesByOther": "D’iarr {name} athruithe · {date}",
+      "changesByAgency": "Athruithe iarrtha · taifeadta ag {name} ({agency}) thar do cheann · {date}",
+      "anotherByYou": "D’iarr tú cruthaitheoir eile · {date}",
+      "anotherByOther": "D’iarr {name} cruthaitheoir eile · {date}",
+      "anotherByAgency": "Cruthaitheoir eile iarrtha · taifeadta ag {name} ({agency}) thar do cheann · {date}"
+    },
+    "revising": {
+      "concept": "Tá Catalyst á athbhreithniú.",
+      "creator": "Tá Catalyst ag lorg cruthaitheora eile.",
+      "script": "Tá Catalyst á athbhreithniú.",
+      "section": "Tá Catalyst á athbhreithniú."
+    },
+    "byYou": "agat",
+    "byOther": "ag {name}",
+    "byAgency": "ag {name} ag {agency}",
+    "changedSince": "Athraithe ó formheasadh",
+    "undo": "Cealaigh an gníomh",
+    "cancel": "Cealaigh",
+    "send": "Seol",
+    "reasonLabel": {
+      "concept": "Cad ba cheart a athrú? (riachtanach)",
+      "creator": "Cén fáth cruthaitheoir eile? (riachtanach)",
+      "script": "Cad ba cheart a athrú? (riachtanach)"
+    },
+    "preview": "Réamhamharc: ní shábháiltear faic.",
+    "notice": {
+      "stale": "Seoladh leagan níos nuaí agus tú ag léamh. Taispeántar anois é; coinníodh an méid a chlóscríobh tú.",
+      "rate": "An iomarca iarrataí. Fan nóiméad agus bain triail eile as.",
+      "invalid": "Níorbh fhéidir é a shábháil. Seiceáil an méid a chlóscríobh tú.",
+      "failed": "Níor sábháladh. Seiceáil do cheangal agus bain triail eile as."
+    }
+  },
+  "comments": {
+    "title": "Tuairimí",
+    "open": "Oscailte {count}",
+    "resolved": "Réitithe {count}",
+    "new": "Nua",
+    "none": "Níl aon tuairim fós.",
+    "placeholder": "Scríobh tuairim…",
+    "replyPlaceholder": "Scríobh freagra…",
+    "send": "Seol",
+    "save": "Sábháil",
+    "reply": "Freagair",
+    "resolve": "Réitigh",
+    "reopen": "Athoscail",
+    "edit": "Cuir in eagar",
+    "delete": "Scrios",
+    "deleteAsk": "Scrios an tuairim seo?",
+    "deleteYes": "Tá, scrios",
+    "edited": "curtha in eagar",
+    "you": "Tusa",
+    "team": "Foireann Catalyst",
+    "resolvedBadge": "Réitithe",
+    "deleted": "Scriosadh an tuairim seo.",
+    "removedByAgency": "Bhain an ghníomhaireacht amach é.",
+    "onOlder": {
+      "copy": "Ar chóip {number}",
+      "version": "Ar leagan {number}"
+    },
+    "error": {
+      "failed": "Níor sábháladh. Seiceáil do cheangal agus bain triail eile as.",
+      "rate": "An iomarca tuairimí in achar gearr. Fan nóiméad.",
+      "limit": "Tá an iomarca tuairimí anseo.",
+      "invalid": "Níorbh fhéidir é a shábháil. Seiceáil an méid a chlóscríobh tú."
+    }
   }
 }

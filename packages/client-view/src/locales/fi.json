@@ -144,5 +144,94 @@
     "priority": "Ensisijainen",
     "support": "Tukeva",
     "low": "Matala"
+  },
+  "answer": {
+    "approve": {
+      "concept": "Hyväksy konsepti",
+      "creator": "Hyväksy tekijä",
+      "script": "Hyväksy käsikirjoitus",
+      "section": "Hyväksy osio"
+    },
+    "negative": {
+      "concept": "Pyydä muutoksia",
+      "creator": "Ehdota toista",
+      "script": "Pyydä muutoksia"
+    },
+    "awaiting": {
+      "concept": "Odottaa vastaustasi",
+      "creator": "Odottaa hyväksyntääsi",
+      "script": "Odottaa vastaustasi",
+      "section": "Ei vielä hyväksytty"
+    },
+    "line": {
+      "approvedByYou": "Hyväksyit · {date}",
+      "approvedByOther": "Hyväksyi {name} · {date}",
+      "approvedByAgency": "Hyväksytty · kirjasi puolestasi {name} ({agency}) · {date}",
+      "changesByYou": "Pyysit muutoksia · {date}",
+      "changesByOther": "{name} pyysi muutoksia · {date}",
+      "changesByAgency": "Muutoksia pyydetty · kirjasi puolestasi {name} ({agency}) · {date}",
+      "anotherByYou": "Pyysit toista tekijää · {date}",
+      "anotherByOther": "{name} pyysi toista tekijää · {date}",
+      "anotherByAgency": "Toista tekijää pyydetty · kirjasi puolestasi {name} ({agency}) · {date}"
+    },
+    "revising": {
+      "concept": "Catalyst tarkistaa.",
+      "creator": "Catalyst etsii toista tekijää.",
+      "script": "Catalyst tarkistaa.",
+      "section": "Catalyst tarkistaa."
+    },
+    "byYou": "sinun toimesta",
+    "byOther": "{name}",
+    "byAgency": "{name}, {agency}",
+    "changedSince": "Muutettu hyväksynnän jälkeen",
+    "undo": "Kumoa",
+    "cancel": "Peruuta",
+    "send": "Lähetä",
+    "reasonLabel": {
+      "concept": "Mitä pitäisi muuttaa? (pakollinen)",
+      "creator": "Miksi toinen tekijä? (pakollinen)",
+      "script": "Mitä pitäisi muuttaa? (pakollinen)"
+    },
+    "preview": "Esikatselu: mitään ei tallenneta.",
+    "notice": {
+      "stale": "Uudempi versio lähetettiin lukiessasi. Se näytetään nyt; kirjoittamasi säilyy.",
+      "rate": "Liian monta pyyntöä. Odota hetki ja yritä uudelleen.",
+      "invalid": "Tallennus epäonnistui. Tarkista kirjoittamasi.",
+      "failed": "Ei tallennettu. Tarkista yhteytesi ja yritä uudelleen."
+    }
+  },
+  "comments": {
+    "title": "Kommentit",
+    "open": "Avoimet {count}",
+    "resolved": "Ratkaistut {count}",
+    "new": "Uusi",
+    "none": "Ei vielä kommentteja.",
+    "placeholder": "Kirjoita kommentti…",
+    "replyPlaceholder": "Kirjoita vastaus…",
+    "send": "Lähetä",
+    "save": "Tallenna",
+    "reply": "Vastaa",
+    "resolve": "Merkitse ratkaistuksi",
+    "reopen": "Avaa uudelleen",
+    "edit": "Muokkaa",
+    "delete": "Poista",
+    "deleteAsk": "Poistetaanko tämä kommentti?",
+    "deleteYes": "Kyllä, poista",
+    "edited": "muokattu",
+    "you": "Sinä",
+    "team": "Catalyst-tiimi",
+    "resolvedBadge": "Ratkaistu",
+    "deleted": "Tämä kommentti poistettiin.",
+    "removedByAgency": "Toimisto poisti.",
+    "onOlder": {
+      "copy": "Kopiossa {number}",
+      "version": "Versiossa {number}"
+    },
+    "error": {
+      "failed": "Ei tallennettu. Tarkista yhteytesi ja yritä uudelleen.",
+      "rate": "Liian monta kommenttia lyhyessä ajassa. Odota hetki.",
+      "limit": "Täällä on liian paljon kommentteja.",
+      "invalid": "Tallennus epäonnistui. Tarkista kirjoittamasi."
+    }
   }
 }
