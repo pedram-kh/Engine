@@ -1,5 +1,7 @@
 # PL-6.1 Plan: what creators are told
 
+> **Changes after the rulings (2026-12-02).** The plan's B-sections stand as ruled in `production-line-sprints.md` ("PL-6.1 Stage 1 (backend) rulings and as built"), with these differences: the marker table is `assignment_candidate_markers` (renamed during S6); the agency label rename is Stage 2 item one; the S10 proof is a golden file recorded at `15e742e3` (not a hand-written list); the walks show differences on this Mac that also appear on the old tip (see `pl-6-1-review.md`); local checks are targeted and the full suites run only in CI (L1).
+
 **Date:** 2026-12-02. **Branch:** `pl`. **Documents only: nothing is built, merged, deployed or pushed.** Facts and line references are in `pl-6-1-inventory.md` (cited as "Inv. A#"). This plan is a **proposal** for Pedram: where it goes beyond a ruling it says so, and the decisions that are his are the seven questions at the end.
 
 **PROD-DATA RISK for this prompt: none** (markdown files). For the build, see B13.
