@@ -2258,7 +2258,7 @@
         "status": {
           "shortlisted": "Pe lista scurtă",
           "contacted": "Contactat",
-          "confirmed": "Confirmat",
+          "confirmed": "Acceptat",
           "declined": "Refuzat"
         },
         "detail": {

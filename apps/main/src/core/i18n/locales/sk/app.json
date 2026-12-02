@@ -2258,7 +2258,7 @@
         "status": {
           "shortlisted": "Vo výbere",
           "contacted": "Oslovený",
-          "confirmed": "Potvrdený",
+          "confirmed": "Prijaté",
           "declined": "Odmietol"
         },
         "detail": {

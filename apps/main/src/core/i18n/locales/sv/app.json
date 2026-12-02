@@ -2258,7 +2258,7 @@
         "status": {
           "shortlisted": "Kortlistad",
           "contacted": "Kontaktad",
-          "confirmed": "Bekräftad",
+          "confirmed": "Accepterad",
           "declined": "Tackade nej"
         },
         "detail": {

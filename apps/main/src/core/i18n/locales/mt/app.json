@@ -2258,7 +2258,7 @@
         "status": {
           "shortlisted": "Fil-lista qasira",
           "contacted": "Ġie kkuntattjat",
-          "confirmed": "Ikkonfermat",
+          "confirmed": "Aċċettat",
           "declined": "Irrifjuta"
         },
         "detail": {

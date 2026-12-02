@@ -2258,7 +2258,7 @@
         "status": {
           "shortlisted": "Szűk listán",
           "contacted": "Megkeresve",
-          "confirmed": "Megerősítve",
+          "confirmed": "Elfogadva",
           "declined": "Elutasította"
         },
         "detail": {

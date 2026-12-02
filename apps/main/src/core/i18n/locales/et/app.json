@@ -2258,7 +2258,7 @@
         "status": {
           "shortlisted": "Lühinimekirjas",
           "contacted": "Kontakteeritud",
-          "confirmed": "Kinnitatud",
+          "confirmed": "Aktsepteeritud",
           "declined": "Keeldus"
         },
         "detail": {

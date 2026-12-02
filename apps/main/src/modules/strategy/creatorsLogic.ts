@@ -19,7 +19,7 @@ export const STATUS_ORDER: WaveCreatorStatus[] = [
 
 export type StatusTone = 'neutral' | 'info' | 'success' | 'danger'
 
-/** Shortlisted is neutral, Contacted blue, Confirmed green, Declined red (frame 13:1953's pills). */
+/** Shortlisted is neutral, Contacted blue, Accepted green, Declined red (frame 13:1953's pills). */
 export function statusTone(status: WaveCreatorStatus): StatusTone {
   switch (status) {
     case 'contacted':

@@ -2258,7 +2258,7 @@
         "status": {
           "shortlisted": "Στη βραχεία λίστα",
           "contacted": "Έγινε επικοινωνία",
-          "confirmed": "Επιβεβαιωμένος",
+          "confirmed": "Αποδεκτό",
           "declined": "Αρνήθηκε"
         },
         "detail": {

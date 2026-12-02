@@ -2258,7 +2258,7 @@
         "status": {
           "shortlisted": "В късия списък",
           "contacted": "Установен контакт",
-          "confirmed": "Потвърден",
+          "confirmed": "Приет",
           "declined": "Отказа"
         },
         "detail": {

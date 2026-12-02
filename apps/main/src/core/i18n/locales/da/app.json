@@ -2258,7 +2258,7 @@
         "status": {
           "shortlisted": "På shortlisten",
           "contacted": "Kontaktet",
-          "confirmed": "Bekræftet",
+          "confirmed": "Accepteret",
           "declined": "Afslog"
         },
         "detail": {

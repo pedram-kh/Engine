@@ -2258,7 +2258,7 @@
         "status": {
           "shortlisted": "Preseleccionado",
           "contacted": "Contactado",
-          "confirmed": "Confirmado",
+          "confirmed": "Aceptado",
           "declined": "Rechazado"
         },
         "detail": {

@@ -2258,7 +2258,7 @@
         "status": {
           "shortlisted": "U užem izboru",
           "contacted": "Kontaktiran",
-          "confirmed": "Potvrđen",
+          "confirmed": "Prihvaćeno",
           "declined": "Odbio"
         },
         "detail": {

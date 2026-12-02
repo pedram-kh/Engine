@@ -498,7 +498,7 @@ describe('CreatorsStep (PL-3.1)', () => {
       })
       await openPicker(makeCreatorsData([sk(1), makeCreatorMarket('RO', [])]))
       expect(overlay(`[data-test="picker-status-${CREATOR_ID(101)}"]`)?.textContent).toContain(
-        'Confirmed',
+        'Accepted',
       )
       expect(overlay(`[data-test="picker-status-${CREATOR_ID(102)}"]`)?.textContent).toContain(
         'Declined',

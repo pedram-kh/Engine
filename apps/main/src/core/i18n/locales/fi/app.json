@@ -2258,7 +2258,7 @@
         "status": {
           "shortlisted": "Lyhytlistalla",
           "contacted": "Yhteydessä",
-          "confirmed": "Vahvistettu",
+          "confirmed": "Hyväksytty",
           "declined": "Kieltäytyi"
         },
         "detail": {

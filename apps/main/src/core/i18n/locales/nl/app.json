@@ -2258,7 +2258,7 @@
         "status": {
           "shortlisted": "Op de shortlist",
           "contacted": "Benaderd",
-          "confirmed": "Bevestigd",
+          "confirmed": "Geaccepteerd",
           "declined": "Afgewezen"
         },
         "detail": {
