@@ -5,7 +5,8 @@
     "email": "Indirizz tal-email",
     "send": "Ibgħatli kodiċi",
     "ended": "Inħarġt. Idħol mill-ġdid biex tkompli.",
-    "invalidEmail": "Daħħal indirizz tal-email validu."
+    "invalidEmail": "Daħħal indirizz tal-email validu.",
+    "endedKept": "Dak li ktibt jinżamm għalissa fuq dan l-apparat."
   },
   "code": {
     "heading": "Daħħal il-kodiċi tiegħek",

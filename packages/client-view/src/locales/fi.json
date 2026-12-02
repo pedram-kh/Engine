@@ -35,7 +35,8 @@
     "waveGoneBody": "Sitä ei ehkä enää jaeta sinulle.",
     "empty": "Tässä osiossa ei ole vielä mitään.",
     "noMarket": "Markkinalle ei ole vielä jaettu mitään.",
-    "imageFailed": "Kuva ei ole saatavilla"
+    "imageFailed": "Kuva ei ole saatavilla",
+    "keptNote": "Kirjoittamasi teksti säilyy toistaiseksi tällä laitteella."
   },
   "concepts": {
     "heading": "Konseptit",

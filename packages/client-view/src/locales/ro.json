@@ -35,7 +35,8 @@
     "waveGoneBody": "Este posibil să nu mai fie partajat cu tine.",
     "empty": "Nu există încă nimic în această secțiune.",
     "noMarket": "Nu s-a partajat încă nimic pentru o piață.",
-    "imageFailed": "Imagine indisponibilă"
+    "imageFailed": "Imagine indisponibilă",
+    "keptNote": "Ceea ce ați scris rămâne deocamdată salvat pe acest dispozitiv."
   },
   "concepts": {
     "heading": "Concepte",

@@ -5,7 +5,8 @@
     "email": "El. pašto adresas",
     "send": "Atsiųskite man kodą",
     "ended": "Buvote atjungti. Norėdami tęsti, prisijunkite iš naujo.",
-    "invalidEmail": "Įveskite galiojantį el. pašto adresą."
+    "invalidEmail": "Įveskite galiojantį el. pašto adresą.",
+    "endedKept": "Tai, ką parašėte, kol kas išsaugoma šiame įrenginyje."
   },
   "code": {
     "heading": "Įveskite savo kodą",

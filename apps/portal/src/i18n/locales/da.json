@@ -5,7 +5,8 @@
     "email": "E-mailadresse",
     "send": "Send mig en kode",
     "ended": "Du er blevet logget ud. Log ind igen for at fortsætte.",
-    "invalidEmail": "Indtast en gyldig e-mailadresse."
+    "invalidEmail": "Indtast en gyldig e-mailadresse.",
+    "endedKept": "Det, du har skrevet, bliver for nu gemt på denne enhed."
   },
   "code": {
     "heading": "Indtast din kode",

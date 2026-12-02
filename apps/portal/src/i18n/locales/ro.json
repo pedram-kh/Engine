@@ -5,7 +5,8 @@
     "email": "Adresă de e-mail",
     "send": "Trimite-mi un cod",
     "ended": "Ai fost deconectat(ă). Autentifică-te din nou pentru a continua.",
-    "invalidEmail": "Introdu o adresă de e-mail validă."
+    "invalidEmail": "Introdu o adresă de e-mail validă.",
+    "endedKept": "Ceea ce ați scris rămâne deocamdată salvat pe acest dispozitiv."
   },
   "code": {
     "heading": "Introdu codul",

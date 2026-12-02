@@ -2,6 +2,7 @@
 /** The four states every section shares: loading, a retryable error, "no longer shared" (a 404 on a page that was open), and the content. */
 import { useI18n } from 'vue-i18n'
 
+import { keptText } from '../intent'
 import type { LoadState } from '../useSectionData'
 import StatePanel from './StatePanel.vue'
 
@@ -30,7 +31,11 @@ const { t } = useI18n()
     v-else-if="state === 'gone'"
     icon="mdi-eye-off-outline"
     :title="t('cv.state.goneTitle')"
-    :body="t('cv.state.goneBody')"
+    :body="
+      keptText.any()
+        ? `${t('cv.state.goneBody')} ${t('cv.state.keptNote')}`
+        : t('cv.state.goneBody')
+    "
     data-test="cv-gone"
   />
   <slot v-else />

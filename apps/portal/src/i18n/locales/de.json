@@ -5,7 +5,8 @@
     "email": "E-Mail-Adresse",
     "send": "Code senden",
     "ended": "Du wurdest abgemeldet. Melde dich erneut an, um fortzufahren.",
-    "invalidEmail": "Gib eine gültige E-Mail-Adresse ein."
+    "invalidEmail": "Gib eine gültige E-Mail-Adresse ein.",
+    "endedKept": "Was du geschrieben hast, bleibt vorerst auf diesem Gerät erhalten."
   },
   "code": {
     "heading": "Code eingeben",

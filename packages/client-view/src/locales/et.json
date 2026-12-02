@@ -35,7 +35,8 @@
     "waveGoneBody": "Võib-olla ei jagata seda teiega enam.",
     "empty": "Selles jaotises pole veel midagi.",
     "noMarket": "Turu jaoks pole veel midagi jagatud.",
-    "imageFailed": "Pilt pole saadaval"
+    "imageFailed": "Pilt pole saadaval",
+    "keptNote": "Sinu kirjutatud tekst jääb praegu sellesse seadmesse alles."
   },
   "concepts": {
     "heading": "Kontseptsioonid",

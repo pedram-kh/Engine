@@ -5,7 +5,8 @@
     "email": "E-mailadres",
     "send": "Stuur me een code",
     "ended": "Je bent afgemeld. Log opnieuw in om verder te gaan.",
-    "invalidEmail": "Vul een geldig e-mailadres in."
+    "invalidEmail": "Vul een geldig e-mailadres in.",
+    "endedKept": "Wat je hebt getypt blijft voorlopig op dit apparaat bewaard."
   },
   "code": {
     "heading": "Vul je code in",

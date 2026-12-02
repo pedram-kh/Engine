@@ -35,7 +35,8 @@
     "waveGoneBody": "Możliwe, że nie jest już Ci udostępniane.",
     "empty": "W tej sekcji nie ma jeszcze nic.",
     "noMarket": "Dla rynku nie udostępniono jeszcze niczego.",
-    "imageFailed": "Obraz niedostępny"
+    "imageFailed": "Obraz niedostępny",
+    "keptNote": "To, co wpisano, jest na razie zachowane na tym urządzeniu."
   },
   "concepts": {
     "heading": "Koncepcje",

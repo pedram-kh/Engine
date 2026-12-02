@@ -35,7 +35,8 @@
     "waveGoneBody": "Iespējams, tas ar jums vairs netiek kopīgots.",
     "empty": "Šajā sadaļā vēl nekā nav.",
     "noMarket": "Tirgum vēl nekas nav kopīgots.",
-    "imageFailed": "Attēls nav pieejams"
+    "imageFailed": "Attēls nav pieejams",
+    "keptNote": "Tas, ko uzrakstījāt, pagaidām tiek saglabāts šajā ierīcē."
   },
   "concepts": {
     "heading": "Koncepcijas",

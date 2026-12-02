@@ -5,7 +5,8 @@
     "email": "Email address",
     "send": "Send me a code",
     "ended": "You were signed out. Sign in again to continue.",
-    "invalidEmail": "Enter a valid email address."
+    "invalidEmail": "Enter a valid email address.",
+    "endedKept": "What you typed is kept on this device for now."
   },
   "code": {
     "heading": "Enter your code",

@@ -35,7 +35,8 @@
     "waveGoneBody": "Ce contenu n'est peut-être plus partagé avec vous.",
     "empty": "Rien dans cette rubrique pour l'instant.",
     "noMarket": "Rien n'a encore été partagé pour un marché.",
-    "imageFailed": "Image non disponible"
+    "imageFailed": "Image non disponible",
+    "keptNote": "Ce que vous avez saisi est conservé sur cet appareil pour l’instant."
   },
   "concepts": {
     "heading": "Concepts",

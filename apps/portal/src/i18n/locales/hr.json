@@ -5,7 +5,8 @@
     "email": "E-adresa",
     "send": "Pošalji mi kod",
     "ended": "Odjavljeni ste. Za nastavak se ponovno prijavite.",
-    "invalidEmail": "Unesite valjanu e-adresu."
+    "invalidEmail": "Unesite valjanu e-adresu.",
+    "endedKept": "Ono što ste upisali zasad ostaje spremljeno na ovom uređaju."
   },
   "code": {
     "heading": "Unesite svoj kod",

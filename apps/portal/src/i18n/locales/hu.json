@@ -5,7 +5,8 @@
     "email": "E-mail-cím",
     "send": "Kódot kérek",
     "ended": "Kijelentkeztettünk. A folytatáshoz jelentkezz be újra.",
-    "invalidEmail": "Adj meg érvényes e-mail-címet."
+    "invalidEmail": "Adj meg érvényes e-mail-címet.",
+    "endedKept": "Amit beírtál, az egyelőre megmarad ezen az eszközön."
   },
   "code": {
     "heading": "Add meg a kódot",

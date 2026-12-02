@@ -35,7 +35,8 @@
     "waveGoneBody": "Možno sa už s vami nezdieľa.",
     "empty": "V tejto sekcii zatiaľ nič nie je.",
     "noMarket": "Pre trh sa zatiaľ nič nezdieľalo.",
-    "imageFailed": "Obrázok nie je k dispozícii"
+    "imageFailed": "Obrázok nie je k dispozícii",
+    "keptNote": "To, čo ste napísali, zostáva zatiaľ uložené v tomto zariadení."
   },
   "concepts": {
     "heading": "Koncepty",

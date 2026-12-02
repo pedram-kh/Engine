@@ -35,7 +35,8 @@
     "waveGoneBody": "Možná už s vámi není sdíleno.",
     "empty": "V této sekci zatím nic není.",
     "noMarket": "Pro trh zatím nic nebylo sdíleno.",
-    "imageFailed": "Obrázek není dostupný"
+    "imageFailed": "Obrázek není dostupný",
+    "keptNote": "To, co jste napsali, zůstává zatím uloženo v tomto zařízení."
   },
   "concepts": {
     "heading": "Koncepty",

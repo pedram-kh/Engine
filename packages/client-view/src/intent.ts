@@ -28,4 +28,6 @@ export const keptText = {
   get: (k: string): string => kept.get(k) ?? '',
   set: (k: string, v: string): void => void (v === '' ? kept.delete(k) : kept.set(k, v)),
   clear: (k: string): void => void kept.delete(k),
+  /** Is any text being kept (so a page can say so when it cannot take the send)? */
+  any: (): boolean => kept.size > 0,
 }

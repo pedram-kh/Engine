@@ -35,7 +35,8 @@
     "waveGoneBody": "Det er måske ikke længere delt med dig.",
     "empty": "Der er endnu intet i denne sektion.",
     "noMarket": "Der er endnu intet delt for et marked.",
-    "imageFailed": "Billedet er ikke tilgængeligt"
+    "imageFailed": "Billedet er ikke tilgængeligt",
+    "keptNote": "Det, du har skrevet, bliver for nu gemt på denne enhed."
   },
   "concepts": {
     "heading": "Koncepter",

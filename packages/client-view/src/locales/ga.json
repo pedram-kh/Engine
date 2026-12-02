@@ -35,7 +35,8 @@
     "waveGoneBody": "B'fhéidir nach bhfuil sé roinnte leat a thuilleadh.",
     "empty": "Níl aon rud sa rannóg seo go fóill.",
     "noMarket": "Níor roinneadh aon rud do mhargadh go fóill.",
-    "imageFailed": "Níl an pictiúr ar fáil"
+    "imageFailed": "Níl an pictiúr ar fáil",
+    "keptNote": "Coinnítear an méid a chlóscríobh tú ar an ngléas seo faoi láthair."
   },
   "concepts": {
     "heading": "Coincheapa",

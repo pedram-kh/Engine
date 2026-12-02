@@ -10,6 +10,7 @@ import { useI18n } from 'vue-i18n'
 
 import { ClientViewError, type ClientViewApi } from '../api'
 import { languageName } from '../format'
+import { keptText } from '../intent'
 import { SECTIONS, type CvHeader, type CvHeaderSection, type SectionKey } from '../types'
 import ConceptsView from './ConceptsView.vue'
 import CreatorsView from './CreatorsView.vue'
@@ -162,7 +163,11 @@ const crumb = computed(() => t(`cv.section.${section.value}`))
         v-if="!shared && wentAway === key"
         icon="mdi-eye-off-outline"
         :title="t('cv.state.goneTitle')"
-        :body="t('cv.state.goneBody')"
+        :body="
+          keptText.any()
+            ? `${t('cv.state.goneBody')} ${t('cv.state.keptNote')}`
+            : t('cv.state.goneBody')
+        "
         data-test="cv-gone"
       />
       <StatePanel

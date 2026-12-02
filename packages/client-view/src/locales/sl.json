@@ -35,7 +35,8 @@
     "waveGoneBody": "Morda ni več deljeno z vami.",
     "empty": "V tem razdelku še ni ničesar.",
     "noMarket": "Za trg še ni nič deljenega.",
-    "imageFailed": "Slika ni na voljo"
+    "imageFailed": "Slika ni na voljo",
+    "keptNote": "To, kar ste napisali, je zaenkrat shranjeno v tej napravi."
   },
   "concepts": {
     "heading": "Koncepti",

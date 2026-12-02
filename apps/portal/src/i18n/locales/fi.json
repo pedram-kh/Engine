@@ -5,7 +5,8 @@
     "email": "Sähköpostiosoite",
     "send": "Lähetä minulle koodi",
     "ended": "Sinut kirjattiin ulos. Kirjaudu uudelleen jatkaaksesi.",
-    "invalidEmail": "Anna kelvollinen sähköpostiosoite."
+    "invalidEmail": "Anna kelvollinen sähköpostiosoite.",
+    "endedKept": "Kirjoittamasi teksti säilyy toistaiseksi tällä laitteella."
   },
   "code": {
     "heading": "Anna koodisi",

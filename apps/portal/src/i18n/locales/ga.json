@@ -5,7 +5,8 @@
     "email": "Seoladh ríomhphoist",
     "send": "Seol cód chugam",
     "ended": "Síníodh amach thú. Sínigh isteach arís chun leanúint ar aghaidh.",
-    "invalidEmail": "Cuir isteach seoladh ríomhphoist bailí."
+    "invalidEmail": "Cuir isteach seoladh ríomhphoist bailí.",
+    "endedKept": "Coinnítear an méid a chlóscríobh tú ar an ngléas seo faoi láthair."
   },
   "code": {
     "heading": "Cuir isteach do chód",

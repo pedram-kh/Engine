@@ -5,7 +5,8 @@
     "email": "Indirizzo e-mail",
     "send": "Inviami un codice",
     "ended": "Sei stato disconnesso. Accedi di nuovo per continuare.",
-    "invalidEmail": "Inserisci un indirizzo e-mail valido."
+    "invalidEmail": "Inserisci un indirizzo e-mail valido.",
+    "endedKept": "Quello che hai scritto resta per ora su questo dispositivo."
   },
   "code": {
     "heading": "Inserisci il codice",

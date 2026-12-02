@@ -5,7 +5,8 @@
     "email": "E-posti aadress",
     "send": "Saada mulle kood",
     "ended": "Sind logiti välja. Jätkamiseks logi uuesti sisse.",
-    "invalidEmail": "Sisesta kehtiv e-posti aadress."
+    "invalidEmail": "Sisesta kehtiv e-posti aadress.",
+    "endedKept": "Sinu kirjutatud tekst jääb praegu sellesse seadmesse alles."
   },
   "code": {
     "heading": "Sisesta oma kood",

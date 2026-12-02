@@ -5,7 +5,8 @@
     "email": "E-pasta adrese",
     "send": "Atsūtiet man kodu",
     "ended": "Jūs izrakstīja. Lai turpinātu, pierakstieties vēlreiz.",
-    "invalidEmail": "Ievadiet derīgu e-pasta adresi."
+    "invalidEmail": "Ievadiet derīgu e-pasta adresi.",
+    "endedKept": "Tas, ko uzrakstījāt, pagaidām tiek saglabāts šajā ierīcē."
   },
   "code": {
     "heading": "Ievadiet savu kodu",

@@ -5,7 +5,8 @@
     "email": "E-mailová adresa",
     "send": "Poslať mi kód",
     "ended": "Boli ste odhlásení. Na pokračovanie sa prihláste znova.",
-    "invalidEmail": "Zadajte platnú e-mailovú adresu."
+    "invalidEmail": "Zadajte platnú e-mailovú adresu.",
+    "endedKept": "To, čo ste napísali, zostáva zatiaľ uložené v tomto zariadení."
   },
   "code": {
     "heading": "Zadajte svoj kód",

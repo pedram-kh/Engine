@@ -35,7 +35,8 @@
     "waveGoneBody": "Gali būti, kad tai su jumis nebebendrinama.",
     "empty": "Šiame skyriuje dar nieko nėra.",
     "noMarket": "Rinkai dar niekuo nepasidalyta.",
-    "imageFailed": "Paveikslėlis nepasiekiamas"
+    "imageFailed": "Paveikslėlis nepasiekiamas",
+    "keptNote": "Tai, ką parašėte, kol kas išsaugoma šiame įrenginyje."
   },
   "concepts": {
     "heading": "Koncepcijos",

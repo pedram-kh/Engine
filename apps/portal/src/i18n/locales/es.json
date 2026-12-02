@@ -5,7 +5,8 @@
     "email": "Correo electrónico",
     "send": "Enviarme un código",
     "ended": "Se cerró tu sesión. Inicia sesión de nuevo para continuar.",
-    "invalidEmail": "Introduce un correo electrónico válido."
+    "invalidEmail": "Introduce un correo electrónico válido.",
+    "endedKept": "Lo que escribiste se conserva por ahora en este dispositivo."
   },
   "code": {
     "heading": "Introduce tu código",

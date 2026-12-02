@@ -35,7 +35,8 @@
     "waveGoneBody": "Det kanske inte längre delas med dig.",
     "empty": "Det finns inget i det här avsnittet ännu.",
     "noMarket": "Inget har delats för en marknad ännu.",
-    "imageFailed": "Bilden är inte tillgänglig"
+    "imageFailed": "Bilden är inte tillgänglig",
+    "keptNote": "Det du skrev sparas tills vidare på den här enheten."
   },
   "concepts": {
     "heading": "Koncept",

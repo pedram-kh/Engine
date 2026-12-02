@@ -35,7 +35,8 @@
     "waveGoneBody": "Lehet, hogy már nincs megosztva veled.",
     "empty": "Ebben a szekcióban még nincs semmi.",
     "noMarket": "Egy piachoz még nincs semmi megosztva.",
-    "imageFailed": "A kép nem érhető el"
+    "imageFailed": "A kép nem érhető el",
+    "keptNote": "Amit beírtál, az egyelőre megmarad ezen az eszközön."
   },
   "concepts": {
     "heading": "Koncepciók",

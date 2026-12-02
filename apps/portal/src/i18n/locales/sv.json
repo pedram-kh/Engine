@@ -5,7 +5,8 @@
     "email": "E-postadress",
     "send": "Skicka en kod till mig",
     "ended": "Du har loggats ut. Logga in igen för att fortsätta.",
-    "invalidEmail": "Ange en giltig e-postadress."
+    "invalidEmail": "Ange en giltig e-postadress.",
+    "endedKept": "Det du skrev sparas tills vidare på den här enheten."
   },
   "code": {
     "heading": "Ange din kod",

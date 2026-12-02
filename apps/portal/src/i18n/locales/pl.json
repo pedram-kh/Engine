@@ -5,7 +5,8 @@
     "email": "Adres e-mail",
     "send": "Wyślij mi kod",
     "ended": "Zostałeś(-aś) wylogowany(-a). Zaloguj się ponownie, aby kontynuować.",
-    "invalidEmail": "Wpisz prawidłowy adres e-mail."
+    "invalidEmail": "Wpisz prawidłowy adres e-mail.",
+    "endedKept": "To, co wpisano, jest na razie zachowane na tym urządzeniu."
   },
   "code": {
     "heading": "Wpisz swój kod",

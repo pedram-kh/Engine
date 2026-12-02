@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { keptText } from '@catalyst/client-view'
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
@@ -53,6 +54,7 @@ async function submit(): Promise<void> {
       role="status"
     >
       {{ t('signIn.ended') }}
+      <template v-if="keptText.any()"> {{ t('signIn.endedKept') }}</template>
     </v-alert>
     <form novalidate @submit.prevent="submit">
       <v-text-field

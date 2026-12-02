@@ -5,7 +5,8 @@
     "email": "Adresse e-mail",
     "send": "Envoyez-moi un code",
     "ended": "Vous avez été déconnecté. Connectez-vous à nouveau pour continuer.",
-    "invalidEmail": "Saisissez une adresse e-mail valide."
+    "invalidEmail": "Saisissez une adresse e-mail valide.",
+    "endedKept": "Ce que vous avez saisi est conservé sur cet appareil pour l’instant."
   },
   "code": {
     "heading": "Saisissez votre code",
