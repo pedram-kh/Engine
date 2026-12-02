@@ -218,4 +218,12 @@ describe('BoardCard', () => {
     expect(absent.find('[data-test="board-card-client-k1"]').exists()).toBe(false)
     expect((absent.html().match(/<!--/g) ?? []).length).toBe(19)
   })
+
+  it('PL-6.1: a creator told "not selected" shows that label, red, whatever way they came in', () => {
+    const c = card(assignmentData({ status: 'cancelled' }))
+    c.invite_state = 'not_selected'
+    const w = mountCard(c)
+    expect(w.text()).toContain('Not selected')
+    expect(w.text()).not.toContain('Cancelled')
+  })
 })

@@ -167,7 +167,8 @@
         "minChars": "Skriv minst 2 tecken för att söka i meddelanden.",
         "fromYou": "Du",
         "inThreadWith": "i konversationen med {name}"
-      }
+      },
+      "notToldYet": "Den här skaparen har inte informerats än. Hen hör av dig när briefen skickas eller när du berättar att hen inte blev vald."
     },
     "nav": {
       "dashboard": "Dashboard",
@@ -2372,6 +2373,43 @@
           "personaInUse": "Creators är kopplade till den här personan ({count}). Koppla dem först till en annan persona eller till ingen.",
           "slotCodeTaken": "Koden {code} används redan på den här marknaden.",
           "removeBlockedInWork": "Den här creatorns kort är redan i produktion på tavlan. Flytta först tillbaka kortet."
+        },
+        "notSelected": {
+          "action": "Berätta att de inte blev valda",
+          "bulkAction": "Alla återstående kandidater…",
+          "chip": "Inte vald",
+          "notTold": "Inte informerad än",
+          "notToldHint": "Den här skaparen har inte informerats än. Hen hör av dig när briefen skickas eller när du berättar att hen inte blev vald.",
+          "title": "Berätta att de inte blev valda",
+          "who": "{name} får besked via e-post och i appen om att hen inte blev vald till den här kampanjen.",
+          "whoSilent": "{name} har inte fått något besked hittills. Hen får nu veta att hen inte blev vald.",
+          "happenScripts": "Hens manus i den här vågen arkiveras.",
+          "happenClient": "Kunden ser hen inte längre.",
+          "happenInvite": "Du kan bjuda in hen igen senare.",
+          "note": "Anteckning till skaparen (valfri)",
+          "noteHint": "Ren text, upp till {max} tecken. Skaparen läser den.",
+          "clientWarning": "Kunden har godkänt den här skaparen.",
+          "clientConfirm": "Jag vet. Berätta ändå.",
+          "submit": "Berätta",
+          "told": "{name} fick besked om att hen inte blev vald.",
+          "endedNotTold": "{name} flyttades till Inte vald. Hen hade inte fått något besked, så inget skickades.",
+          "bulkIntro": "Kryssa i de kandidater som inte blev valda. De får besked, deras manus arkiveras, kunden ser dem inte längre och du kan bjuda in dem igen.",
+          "bulkCount": "{count} av {total} ikryssade",
+          "bulkAll": "Kryssa i alla",
+          "bulkPending": "{count} ansökningar väntar fortfarande. Stäng dem på fliken Ansökningar i kampanjen; de ingår inte i den här listan.",
+          "bulkNone": "Det finns inga kandidater kvar att informera.",
+          "resultSummary": "{told} informerade, {notTold} inte informerade.",
+          "outcomeTold": "Informerad",
+          "outcomeEnded": "Inte vald, inte informerad (hen hade inte fått något besked)",
+          "outcomeRefused": "Oförändrad: {reason}",
+          "done": "Klar",
+          "rPending": "Hens ansökan väntar fortfarande.",
+          "rNoAssignment": "Hen har ingen inbjudan till den här kampanjen.",
+          "rWrongState": "Hen är inte längre kandidat (tackat nej, avbruten eller klar).",
+          "rInWork": "Arbetet med hen har startat. Använd kampanjtavlan i stället.",
+          "rContract": "Ett avtal är kopplat. Avbryt uppdraget på tavlan i stället.",
+          "rNeedsConfirm": "Kunden har godkänt den här skaparen. Bekräfta för att fortsätta.",
+          "rUnavailable": "Den här skaparen kunde inte ändras. Ladda om och försök igen."
         }
       },
       "limit": {

@@ -167,7 +167,8 @@
         "minChars": "Kirjoita vähintään 2 merkkiä hakeaksesi viesteistä.",
         "fromYou": "Sinä",
         "inThreadWith": "keskustelussa: {name}"
-      }
+      },
+      "notToldYet": "Tälle tekijälle ei ole vielä kerrottu mitään. Hän kuulee sinusta, kun brief lähetetään tai kun kerrot, ettei häntä valittu."
     },
     "nav": {
       "dashboard": "Kojelauta",
@@ -2372,6 +2373,43 @@
           "personaInUse": "Tähän persoonaan on yhdistetty tekijöitä ({count}). Yhdistä heidät ensin toiseen persoonaan tai ei mihinkään.",
           "slotCodeTaken": "Koodi {code} on jo käytössä tällä markkinalla.",
           "removeBlockedInWork": "Tämän tekijän kortti on taulussa jo tuotannossa. Siirrä kortti ensin takaisin."
+        },
+        "notSelected": {
+          "action": "Kerro, ettei heitä valittu",
+          "bulkAction": "Kaikki jäljellä olevat ehdokkaat…",
+          "chip": "Ei valittu",
+          "notTold": "Ei vielä ilmoitettu",
+          "notToldHint": "Tälle tekijälle ei ole vielä kerrottu mitään. Hän kuulee sinusta, kun brief lähetetään tai kun kerrot, ettei häntä valittu.",
+          "title": "Kerro, ettei heitä valittu",
+          "who": "{name} saa sähköpostilla ja sovelluksessa tiedon, ettei häntä valittu tähän kampanjaan.",
+          "whoSilent": "{name}lle ei ole toistaiseksi kerrottu mitään. Hänelle kerrotaan nyt, ettei häntä valittu.",
+          "happenScripts": "Hänen käsikirjoituksensa tässä aallossa arkistoidaan.",
+          "happenClient": "Asiakas ei enää näe häntä.",
+          "happenInvite": "Voit kutsua hänet myöhemmin uudelleen.",
+          "note": "Viesti tekijälle (valinnainen)",
+          "noteHint": "Pelkkää tekstiä, enintään {max} merkkiä. Tekijä lukee sen.",
+          "clientWarning": "Asiakas hyväksyi tämän tekijän.",
+          "clientConfirm": "Tiedän. Kerro silti.",
+          "submit": "Kerro",
+          "told": "{name}lle kerrottiin, ettei häntä valittu.",
+          "endedNotTold": "{name} siirrettiin tilaan Ei valittu. Hänelle ei ollut kerrottu mitään, joten mitään ei lähetetty.",
+          "bulkIntro": "Rastita ehdokkaat, joita ei valittu. Heille kerrotaan, heidän käsikirjoituksensa arkistoidaan, asiakas ei enää näe heitä ja voit kutsua heidät uudelleen.",
+          "bulkCount": "{count} / {total} rastitettu",
+          "bulkAll": "Rastita kaikki",
+          "bulkPending": "{count} hakemusta on yhä avoinna. Sulje ne kampanjan Hakemukset-välilehdellä; ne eivät kuulu tähän luetteloon.",
+          "bulkNone": "Ilmoitettavia ehdokkaita ei ole jäljellä.",
+          "resultSummary": "{told} ilmoitettu, {notTold} ilmoittamatta.",
+          "outcomeTold": "Ilmoitettu",
+          "outcomeEnded": "Ei valittu, ei ilmoitettu (hänelle ei ollut kerrottu mitään)",
+          "outcomeRefused": "Ei muutosta: {reason}",
+          "done": "Valmis",
+          "rPending": "Hänen hakemuksensa on yhä avoinna.",
+          "rNoAssignment": "Hänellä ei ole kutsua tähän kampanjaan.",
+          "rWrongState": "Hän ei ole enää ehdokas (kieltäytyi, peruttu tai valmis).",
+          "rInWork": "Työ hänen kanssaan on alkanut. Käytä kampanjataulua.",
+          "rContract": "Sopimus on liitetty. Peruuta toimeksianto taululla.",
+          "rNeedsConfirm": "Asiakas hyväksyi tämän tekijän. Vahvista jatkaaksesi.",
+          "rUnavailable": "Tätä tekijää ei voitu muuttaa. Lataa uudelleen ja yritä uudestaan."
         }
       },
       "limit": {

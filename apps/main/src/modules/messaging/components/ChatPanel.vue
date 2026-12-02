@@ -56,6 +56,7 @@ const {
   loadingOlder,
   sending,
   loadError,
+  notRevealed,
   humanSendBlocked,
   loadOlder,
   sendMessage,
@@ -169,8 +170,13 @@ function openFilePicker(): void {
   attachOpen.value = false
 }
 
+// PL-6.1: an accepted applicant the agency has not told yet. The composer is disabled and says why; nothing is sent.
+const notRevealedOnSend = ref(false)
+const silent = computed(() => notRevealed.value || notRevealedOnSend.value)
+
 const canSend = computed(
   () =>
+    !silent.value &&
     !humanSendBlocked.value &&
     !sending.value &&
     !uploading.value &&
@@ -321,6 +327,10 @@ async function submit(): Promise<void> {
       fileInput.value.value = ''
     }
   } catch (err) {
+    if (err instanceof ApiError && err.code === 'message.creator_not_revealed') {
+      notRevealedOnSend.value = true
+      return
+    }
     if (err instanceof ApiError) {
       fieldErrors.value = extractFieldErrors<ComposeField>(err)
       if (Object.keys(fieldErrors.value).length === 0) {
@@ -339,6 +349,16 @@ async function submit(): Promise<void> {
 
     <div ref="feedEl" class="chat-panel__feed" data-test="chat-feed">
       <v-skeleton-loader v-if="loading" type="list-item-three-line@2" />
+
+      <v-alert
+        v-else-if="silent"
+        type="info"
+        variant="tonal"
+        density="compact"
+        data-test="chat-not-told"
+      >
+        {{ t('app.messaging.notToldYet') }}
+      </v-alert>
 
       <v-alert v-else-if="loadError" type="error" variant="tonal" density="compact">
         {{ t('app.messaging.loadError') }}
@@ -529,6 +549,7 @@ async function submit(): Promise<void> {
           variant="outlined"
           hide-details="auto"
           class="chat-panel__input"
+          :disabled="silent"
           data-test="chat-compose-body"
           @keydown="onComposerKeydown"
         >

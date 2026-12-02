@@ -167,7 +167,8 @@
         "minChars": "Type at least 2 characters to search messages.",
         "fromYou": "You",
         "inThreadWith": "in {name}"
-      }
+      },
+      "notToldYet": "This creator has not been told yet. They hear from you when the brief is sent or when you tell them they were not selected."
     },
     "nav": {
       "dashboard": "Dashboard",
@@ -2372,6 +2373,43 @@
           "personaInUse": "Creators are matched to this persona ({count}). Match them to another persona or none first.",
           "slotCodeTaken": "The code {code} is already used in this market.",
           "removeBlockedInWork": "This creator's card is already in production on the board. Move the card back first."
+        },
+        "notSelected": {
+          "action": "Tell them they were not selected",
+          "bulkAction": "All remaining candidates…",
+          "chip": "Not selected",
+          "notTold": "Not told yet",
+          "notToldHint": "This creator has not been told yet. They hear from you when the brief is sent or when you tell them they were not selected.",
+          "title": "Tell them they were not selected",
+          "who": "{name} will be told, by email and in the app, that they were not selected for this campaign.",
+          "whoSilent": "{name} has not been told anything so far. They will now be told they were not selected.",
+          "happenScripts": "Their scripts in this wave are archived.",
+          "happenClient": "The client no longer sees them.",
+          "happenInvite": "You can invite them again later.",
+          "note": "Note to the creator (optional)",
+          "noteHint": "Plain text, up to {max} characters. The creator will read it.",
+          "clientWarning": "The client approved this creator.",
+          "clientConfirm": "I know. Tell them anyway.",
+          "submit": "Tell them",
+          "told": "{name} was told they were not selected.",
+          "endedNotTold": "{name} was moved to Not selected. They had not been told anything, so nothing was sent.",
+          "bulkIntro": "Tick the candidates who were not selected. They are told, their scripts are archived, the client no longer sees them, and you can invite them again.",
+          "bulkCount": "{count} of {total} ticked",
+          "bulkAll": "Tick all",
+          "bulkPending": "{count} applications are still pending. Close them from the campaign's Applications tab; they are not part of this list.",
+          "bulkNone": "There are no candidates left to tell.",
+          "resultSummary": "{told} told, {notTold} not told.",
+          "outcomeTold": "Told",
+          "outcomeEnded": "Not selected, not told (they had not been told anything)",
+          "outcomeRefused": "Not changed: {reason}",
+          "done": "Done",
+          "rPending": "Their application is still pending.",
+          "rNoAssignment": "They have no invitation on this campaign.",
+          "rWrongState": "They are no longer a candidate (declined, cancelled or finished).",
+          "rInWork": "Work has started with them. Use the campaign board instead.",
+          "rContract": "A contract is attached. Cancel the assignment on the board instead.",
+          "rNeedsConfirm": "The client approved this creator. Confirm to continue.",
+          "rUnavailable": "This creator could not be changed. Reload and try again."
         }
       },
       "limit": {

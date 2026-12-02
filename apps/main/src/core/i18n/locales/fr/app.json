@@ -167,7 +167,8 @@
         "minChars": "Saisissez au moins 2 caractères pour rechercher des messages.",
         "fromYou": "Vous",
         "inThreadWith": "dans la conversation avec {name}"
-      }
+      },
+      "notToldYet": "Ce créateur n’a pas encore été informé. Il aura de vos nouvelles à l’envoi du brief ou quand vous lui direz qu’il n’a pas été retenu."
     },
     "nav": {
       "dashboard": "Tableau de bord",
@@ -2372,6 +2373,43 @@
           "personaInUse": "Des créateurs sont associés à ce persona ({count}). Associe-les d'abord à un autre persona ou à aucun.",
           "slotCodeTaken": "Le code {code} est déjà utilisé dans ce marché.",
           "removeBlockedInWork": "La carte de ce créateur est déjà en production sur le tableau. Replace d'abord la carte en arrière."
+        },
+        "notSelected": {
+          "action": "Leur dire qu’ils n’ont pas été retenus",
+          "bulkAction": "Tous les candidats restants…",
+          "chip": "Non retenu",
+          "notTold": "Pas encore informé",
+          "notToldHint": "Ce créateur n’a pas encore été informé. Il aura de vos nouvelles à l’envoi du brief ou quand vous lui direz qu’il n’a pas été retenu.",
+          "title": "Leur dire qu’ils n’ont pas été retenus",
+          "who": "{name} sera informé(e), par e-mail et dans l’app, qu’il ou elle n’a pas été retenu(e) pour cette campagne.",
+          "whoSilent": "{name} n’a encore été informé(e) de rien. Il ou elle va maintenant apprendre qu’il ou elle n’a pas été retenu(e).",
+          "happenScripts": "Ses scripts de cette vague sont archivés.",
+          "happenClient": "Le client ne le voit plus.",
+          "happenInvite": "Vous pourrez l’inviter à nouveau plus tard.",
+          "note": "Note pour le créateur (facultative)",
+          "noteHint": "Texte brut, {max} caractères maximum. Le créateur la lira.",
+          "clientWarning": "Le client a approuvé ce créateur.",
+          "clientConfirm": "Je sais. L’informer quand même.",
+          "submit": "Informer",
+          "told": "{name} a été informé(e) qu’il ou elle n’a pas été retenu(e).",
+          "endedNotTold": "{name} est passé(e) à Non retenu. Il ou elle n’avait été informé(e) de rien, donc rien n’a été envoyé.",
+          "bulkIntro": "Cochez les candidats non retenus. Ils sont informés, leurs scripts sont archivés, le client ne les voit plus et vous pourrez les inviter à nouveau.",
+          "bulkCount": "{count} sur {total} cochés",
+          "bulkAll": "Tout cocher",
+          "bulkPending": "{count} candidatures sont encore en attente. Clôturez-les depuis l’onglet Candidatures de la campagne ; elles ne font pas partie de cette liste.",
+          "bulkNone": "Il ne reste aucun candidat à informer.",
+          "resultSummary": "{told} informés, {notTold} non informés.",
+          "outcomeTold": "Informé",
+          "outcomeEnded": "Non retenu, non informé (il n’avait été informé de rien)",
+          "outcomeRefused": "Inchangé : {reason}",
+          "done": "Terminé",
+          "rPending": "Sa candidature est encore en attente.",
+          "rNoAssignment": "Il n’a pas d’invitation sur cette campagne.",
+          "rWrongState": "Il n’est plus candidat (refus, annulation ou terminé).",
+          "rInWork": "Le travail avec lui a commencé. Utilisez plutôt le tableau de la campagne.",
+          "rContract": "Un contrat est joint. Annulez plutôt l’affectation sur le tableau.",
+          "rNeedsConfirm": "Le client a approuvé ce créateur. Confirmez pour continuer.",
+          "rUnavailable": "Ce créateur n’a pas pu être modifié. Rechargez et réessayez."
         }
       },
       "limit": {

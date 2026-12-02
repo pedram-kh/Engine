@@ -167,7 +167,8 @@
         "minChars": "Az üzenetek kereséséhez írj be legalább 2 karaktert.",
         "fromYou": "Te",
         "inThreadWith": "itt: {name}"
-      }
+      },
+      "notToldYet": "Ezt az alkotót még nem értesítettük. Akkor hall rólad, amikor elküldöd a briefet, vagy amikor megmondod neki, hogy nem őt választották."
     },
     "nav": {
       "dashboard": "Irányítópult",
@@ -2372,6 +2373,43 @@
           "personaInUse": "Ehhez a perszónához alkotók vannak rendelve ({count}). Előbb rendeld őket másik perszónához vagy egyikhez sem.",
           "slotCodeTaken": "A(z) {code} kód már használatban van ezen a piacon.",
           "removeBlockedInWork": "Ennek az alkotónak a kártyája a táblán már gyártásban van. Előbb vidd vissza a kártyát."
+        },
+        "notSelected": {
+          "action": "Értesítés, hogy nem őt választották",
+          "bulkAction": "Az összes többi jelölt…",
+          "chip": "Nem választották",
+          "notTold": "Még nincs értesítve",
+          "notToldHint": "Ezt az alkotót még nem értesítettük. Akkor hall rólad, amikor elküldöd a briefet, vagy amikor megmondod neki, hogy nem őt választották.",
+          "title": "Értesítés, hogy nem őt választották",
+          "who": "{name} e-mailben és az alkalmazásban értesül arról, hogy nem őt választották ehhez a kampányhoz.",
+          "whoSilent": "{name} eddig semmiről nem kapott értesítést. Most értesül arról, hogy nem őt választották.",
+          "happenScripts": "A forgatókönyvei ebben a hullámban archiválódnak.",
+          "happenClient": "Az ügyfél már nem látja.",
+          "happenInvite": "Később újra meghívhatod.",
+          "note": "Megjegyzés az alkotónak (nem kötelező)",
+          "noteHint": "Egyszerű szöveg, legfeljebb {max} karakter. Az alkotó el fogja olvasni.",
+          "clientWarning": "Az ügyfél jóváhagyta ezt az alkotót.",
+          "clientConfirm": "Tudom. Értesítsd mégis.",
+          "submit": "Értesítés",
+          "told": "{name} értesült arról, hogy nem őt választották.",
+          "endedNotTold": "{name} átkerült a Nem választották állapotba. Semmiről nem volt értesítve, ezért nem ment ki semmi.",
+          "bulkIntro": "Jelöld be azokat a jelölteket, akiket nem választottak. Értesülnek, a forgatókönyveik archiválódnak, az ügyfél már nem látja őket, és újra meghívhatod őket.",
+          "bulkCount": "{count} / {total} bejelölve",
+          "bulkAll": "Mind bejelölése",
+          "bulkPending": "{count} jelentkezés még függőben van. Zárd le őket a kampány Jelentkezések lapján; nem tartoznak ebbe a listába.",
+          "bulkNone": "Nincs több értesítendő jelölt.",
+          "resultSummary": "{told} értesítve, {notTold} nincs értesítve.",
+          "outcomeTold": "Értesítve",
+          "outcomeEnded": "Nem választották, nincs értesítve (semmiről nem volt értesítve)",
+          "outcomeRefused": "Nem változott: {reason}",
+          "done": "Kész",
+          "rPending": "A jelentkezése még függőben van.",
+          "rNoAssignment": "Nincs meghívása ebben a kampányban.",
+          "rWrongState": "Már nem jelölt (elutasította, törölték vagy befejezték).",
+          "rInWork": "A munka vele már megkezdődött. Használd inkább a kampánytáblát.",
+          "rContract": "Szerződés van csatolva. Inkább a táblán töröld a megbízást.",
+          "rNeedsConfirm": "Az ügyfél jóváhagyta ezt az alkotót. A folytatáshoz erősítsd meg.",
+          "rUnavailable": "Ezt az alkotót nem sikerült módosítani. Töltsd újra, és próbáld újra."
         }
       },
       "limit": {

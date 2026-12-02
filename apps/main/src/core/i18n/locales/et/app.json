@@ -167,7 +167,8 @@
         "minChars": "Sõnumite otsimiseks sisesta vähemalt 2 märki.",
         "fromYou": "Sina",
         "inThreadWith": "vestluses kasutajaga {name}"
-      }
+      },
+      "notToldYet": "Seda loojat ei ole veel teavitatud. Ta kuuleb sinust, kui brief saadetakse või kui ütled talle, et teda ei valitud."
     },
     "nav": {
       "dashboard": "Juhtpaneel",
@@ -2372,6 +2373,43 @@
           "personaInUse": "Selle personaga on seotud loojaid ({count}). Seo nad kõigepealt teise personaga või mitte ühegagi.",
           "slotCodeTaken": "Kood {code} on sellel turul juba kasutusel.",
           "removeBlockedInWork": "Selle looja kaart on tahvlil juba tootmises. Liiguta kaart kõigepealt tagasi."
+        },
+        "notSelected": {
+          "action": "Teata, et neid ei valitud",
+          "bulkAction": "Kõik ülejäänud kandidaadid…",
+          "chip": "Ei osutunud valituks",
+          "notTold": "Pole veel teavitatud",
+          "notToldHint": "Seda loojat ei ole veel teavitatud. Ta kuuleb sinust, kui brief saadetakse või kui ütled talle, et teda ei valitud.",
+          "title": "Teata, et neid ei valitud",
+          "who": "{name} saab e-postiga ja rakenduses teate, et teda ei valitud sellesse kampaaniasse.",
+          "whoSilent": "{name}, keda ei ole seni millestki teavitatud, saab nüüd teate, et teda ei valitud.",
+          "happenScripts": "Tema stsenaariumid selles lainetes arhiveeritakse.",
+          "happenClient": "Klient ei näe teda enam.",
+          "happenInvite": "Saad ta hiljem uuesti kutsuda.",
+          "note": "Märkus loojale (valikuline)",
+          "noteHint": "Lihttekst, kuni {max} märki. Looja loeb seda.",
+          "clientWarning": "Klient kinnitas selle looja.",
+          "clientConfirm": "Tean. Teata ikkagi.",
+          "submit": "Teata",
+          "told": "{name}le teatati, et teda ei valitud.",
+          "endedNotTold": "{name} viidi olekusse Ei osutunud valituks. Teda ei olnud millestki teavitatud, seega midagi ei saadetud.",
+          "bulkIntro": "Märgi kandidaadid, keda ei valitud. Neile teatatakse, nende stsenaariumid arhiveeritakse, klient ei näe neid enam ja saad nad uuesti kutsuda.",
+          "bulkCount": "{count} / {total} märgitud",
+          "bulkAll": "Märgi kõik",
+          "bulkPending": "{count} taotlust on veel ootel. Sulge need kampaania vahekaardil Taotlused; need ei kuulu sellesse loendisse.",
+          "bulkNone": "Teavitamiseks pole kandidaate järel.",
+          "resultSummary": "{told} teavitatud, {notTold} teavitamata.",
+          "outcomeTold": "Teavitatud",
+          "outcomeEnded": "Ei osutunud valituks, teavitamata (teda ei olnud millestki teavitatud)",
+          "outcomeRefused": "Muutmata: {reason}",
+          "done": "Valmis",
+          "rPending": "Tema taotlus on veel ootel.",
+          "rNoAssignment": "Tal pole selles kampaanias kutset.",
+          "rWrongState": "Ta pole enam kandidaat (keeldus, tühistati või lõpetatud).",
+          "rInWork": "Temaga töö on alanud. Kasuta hoopis kampaania tahvlit.",
+          "rContract": "Lisatud on leping. Tühista ülesanne tahvlil.",
+          "rNeedsConfirm": "Klient kinnitas selle looja. Jätkamiseks kinnita.",
+          "rUnavailable": "Seda loojat ei saanud muuta. Laadi uuesti ja proovi uuesti."
         }
       },
       "limit": {

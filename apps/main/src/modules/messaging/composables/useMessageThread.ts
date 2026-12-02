@@ -12,6 +12,7 @@
  * of the notification bell's own 45s poll.
  */
 
+import { ApiError } from '@catalyst/api-client'
 import type { MessageResource, MessageThreadMeta, SendMessagePayload } from '@catalyst/api-client'
 import { computed, getCurrentInstance, onBeforeUnmount, onMounted, ref, watch, type Ref } from 'vue'
 
@@ -72,6 +73,8 @@ export function useMessageThread<
   const loadingOlder = ref(false)
   const sending = ref(false)
   const loadError = ref(false)
+  // PL-6.1: the agency opened the thread of an accepted applicant who has not been told yet (422 `message.creator_not_revealed`).
+  const notRevealed = ref(false)
 
   // Message ids with an edit / delete in flight: a poll must not overwrite their optimistic state.
   const inFlight = new Set<string>()
@@ -140,7 +143,11 @@ export function useMessageThread<
           threadMeta.value = { ...threadMeta.value, unread_count: 0 }
         }
       }
-    } catch {
+    } catch (err) {
+      if (err instanceof ApiError && err.code === 'message.creator_not_revealed') {
+        notRevealed.value = true
+        return
+      }
       // Transient failures keep the existing feed; only flag when we have none.
       if (messages.value.length === 0) {
         loadError.value = true
@@ -310,6 +317,7 @@ export function useMessageThread<
     loadingOlder,
     sending,
     loadError,
+    notRevealed,
     humanSendBlocked,
     unreadCount,
     refresh,

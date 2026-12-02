@@ -41,6 +41,7 @@ import ClientStanding from '../client/ClientStanding.vue'
 import { rowOfCreator } from '../client/standing'
 import { MENU_PROPS } from '../constants'
 import { statusTone } from '../creatorsLogic'
+import { canBeNotSelected, isNotSelected } from '../notSelectedLogic'
 
 const props = withDefaults(
   defineProps<{
@@ -51,6 +52,8 @@ const props = withDefaults(
     busy?: boolean
     canManage?: boolean
     canDecide?: boolean
+    /** PL-6.1: the hand-off is on and the viewer is an admin or manager ("Tell them they were not selected"). */
+    canNotSelect?: boolean
     // picker variant
     candidate?: WaveCreatorCandidate
     selected?: boolean
@@ -67,6 +70,7 @@ const props = withDefaults(
     busy: false,
     canManage: false,
     canDecide: false,
+    canNotSelect: false,
     candidate: undefined,
     selected: false,
     inMarketName: '',
@@ -81,6 +85,7 @@ const emit = defineEmits<{
   replace: []
   remove: []
   decide: []
+  'not-selected': []
   history: []
   toggle: []
 }>()
@@ -124,6 +129,15 @@ const exampleUrl = computed(() => {
 
 // slot variant --------------------------------------------------------------------------------------------------------
 const declined = computed(() => props.row?.status === 'declined')
+// PL-6.1: a creator told "not selected" stays Declined underneath; the pill says what happened.
+const notSelected = computed(() => props.row !== undefined && isNotSelected(props.row))
+const notTold = computed(() => props.row?.not_told_yet === true)
+const canTell = computed(
+  () => props.canNotSelect && props.row !== undefined && canBeNotSelected(props.row),
+)
+// Zero-or-one lists, not `v-if`: with the hand-off off the card has no extra node (not even a comment), as before.
+const notToldItems = computed<number[]>(() => (notTold.value ? [1] : []))
+const tellItems = computed<number[]>(() => (canTell.value ? [1] : []))
 const persona = computed(() => props.row?.persona ?? null)
 const personaItems = computed(() => [
   { value: null as string | null, title: t('app.strategy.creators.card.notAssigned'), code: '' },
@@ -317,9 +331,21 @@ const sameNameTitle = computed(() => t('app.strategy.creators.card.statusHint'))
       <div class="wcc__status" :title="sameNameTitle">
         <AgencyStatusPill
           :tone="statusTone(row.status)"
-          :label="t(`app.strategy.creators.status.${row.status}`)"
+          :label="
+            notSelected
+              ? t('app.strategy.creators.notSelected.chip')
+              : t(`app.strategy.creators.status.${row.status}`)
+          "
           :data-test="`creator-status-${row.id}`"
         />
+        <span
+          v-for="n in notToldItems"
+          :key="n"
+          class="wcc__nottold"
+          :title="t('app.strategy.creators.notSelected.notToldHint')"
+          :data-test="`creator-not-told-${row.id}`"
+          >{{ t('app.strategy.creators.notSelected.notTold') }}</span
+        >
         <span class="wcc__detail" :data-test="`creator-detail-${row.id}`">{{ detailText }}</span>
       </div>
       <p class="wcc__hint">{{ sameNameTitle }}</p>
@@ -391,6 +417,18 @@ const sameNameTitle = computed(() => t('app.strategy.creators.card.statusHint'))
           @click="emit('history')"
         >
           {{ t('app.strategy.creators.decision.history', { count: row.decision_count }) }}
+        </button>
+      </div>
+
+      <div v-for="n in tellItems" :key="n" class="wcc__decide">
+        <button
+          type="button"
+          class="wcc__link"
+          :disabled="busy || erased"
+          :data-test="`creator-not-selected-${row.id}`"
+          @click="emit('not-selected')"
+        >
+          {{ t('app.strategy.creators.notSelected.action') }}
         </button>
       </div>
 
@@ -700,6 +738,17 @@ const sameNameTitle = computed(() => t('app.strategy.creators.card.statusHint'))
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
+}
+.wcc__nottold {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 8px;
+  border-radius: 10px;
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 600;
+  color: rgb(var(--v-theme-warning));
+  background: rgba(var(--v-theme-warning), 0.12);
 }
 .wcc__detail {
   font-size: 12px;

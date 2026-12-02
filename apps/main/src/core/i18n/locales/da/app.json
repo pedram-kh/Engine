@@ -167,7 +167,8 @@
         "minChars": "Skriv mindst 2 tegn for at søge i beskeder.",
         "fromYou": "Dig",
         "inThreadWith": "i samtale med {name}"
-      }
+      },
+      "notToldYet": "Denne creator er endnu ikke informeret. De hører fra dig, når briefen sendes, eller når du fortæller dem, at de ikke blev valgt."
     },
     "nav": {
       "dashboard": "Dashboard",
@@ -2372,6 +2373,43 @@
           "personaInUse": "Creators er knyttet til denne persona ({count}). Knyt dem først til en anden persona eller ingen.",
           "slotCodeTaken": "Koden {code} bruges allerede på dette marked.",
           "removeBlockedInWork": "Denne creators kort er allerede i produktion på tavlen. Flyt først kortet tilbage."
+        },
+        "notSelected": {
+          "action": "Fortæl dem, at de ikke blev valgt",
+          "bulkAction": "Alle resterende kandidater…",
+          "chip": "Ikke valgt",
+          "notTold": "Endnu ikke informeret",
+          "notToldHint": "Denne creator er endnu ikke informeret. De hører fra dig, når briefen sendes, eller når du fortæller dem, at de ikke blev valgt.",
+          "title": "Fortæl dem, at de ikke blev valgt",
+          "who": "{name} får besked på e-mail og i appen om, at de ikke blev valgt til denne kampagne.",
+          "whoSilent": "{name} er ikke blevet informeret om noget endnu. De får nu besked om, at de ikke blev valgt.",
+          "happenScripts": "Deres scripts i denne bølge arkiveres.",
+          "happenClient": "Kunden kan ikke længere se dem.",
+          "happenInvite": "Du kan invitere dem igen senere.",
+          "note": "Note til creatoren (valgfri)",
+          "noteHint": "Almindelig tekst, op til {max} tegn. Creatoren kan læse den.",
+          "clientWarning": "Kunden har godkendt denne creator.",
+          "clientConfirm": "Jeg ved det. Fortæl dem det alligevel.",
+          "submit": "Fortæl dem det",
+          "told": "{name} fik besked om, at de ikke blev valgt.",
+          "endedNotTold": "{name} er flyttet til Ikke valgt. De var ikke blevet informeret om noget, så der blev ikke sendt noget.",
+          "bulkIntro": "Sæt kryds ved de kandidater, der ikke blev valgt. De får besked, deres scripts arkiveres, kunden kan ikke længere se dem, og du kan invitere dem igen.",
+          "bulkCount": "{count} af {total} valgt",
+          "bulkAll": "Vælg alle",
+          "bulkPending": "{count} ansøgninger afventer stadig. Luk dem under fanen Ansøgninger i kampagnen; de er ikke med på denne liste.",
+          "bulkNone": "Der er ingen kandidater tilbage at informere.",
+          "resultSummary": "{told} informeret, {notTold} ikke informeret.",
+          "outcomeTold": "Informeret",
+          "outcomeEnded": "Ikke valgt, ikke informeret (de var ikke blevet informeret om noget)",
+          "outcomeRefused": "Uændret: {reason}",
+          "done": "Færdig",
+          "rPending": "Deres ansøgning afventer stadig.",
+          "rNoAssignment": "De har ingen invitation til denne kampagne.",
+          "rWrongState": "De er ikke længere kandidat (afslået, annulleret eller afsluttet).",
+          "rInWork": "Arbejdet med dem er startet. Brug kampagnetavlen i stedet.",
+          "rContract": "Der er vedhæftet en kontrakt. Annullér opgaven på tavlen i stedet.",
+          "rNeedsConfirm": "Kunden har godkendt denne creator. Bekræft for at fortsætte.",
+          "rUnavailable": "Denne creator kunne ikke ændres. Genindlæs og prøv igen."
         }
       },
       "limit": {

@@ -36,7 +36,7 @@ export type BoardWaveStage =
   | 'dropped'
 
 /** PL-1.2 — the label on an Invited-column card of a wave board. */
-export type BoardInviteState = 'invited' | 'accepted' | 'declined'
+export type BoardInviteState = 'invited' | 'accepted' | 'declined' | 'not_selected'
 
 /** PL-1.2 (D3): how the creator reached the Invited column: the agency invited them, or accepted their application. */
 export type BoardInviteOrigin = 'invite' | 'application'

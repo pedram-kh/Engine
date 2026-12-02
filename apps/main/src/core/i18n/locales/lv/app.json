@@ -167,7 +167,8 @@
         "minChars": "Ievadiet vismaz 2 rakstzīmes, lai meklētu ziņās.",
         "fromYou": "Jūs",
         "inThreadWith": "sarunā ar {name}"
-      }
+      },
+      "notToldYet": "Šim satura veidotājam vēl nav paziņots. Viņš dzirdēs no jums, kad tiks nosūtīts brīfs vai kad pateiksiet, ka viņš netika izvēlēts."
     },
     "nav": {
       "dashboard": "Vadības panelis",
@@ -2372,6 +2373,43 @@
           "personaInUse": "Ar šo personu ir sasaistīti veidotāji ({count}). Vispirms sasaisti viņus ar citu personu vai nevienu.",
           "slotCodeTaken": "Kods {code} šajā tirgū jau tiek izmantots.",
           "removeBlockedInWork": "Šī veidotāja kartīte tāfelē jau ir ražošanā. Vispirms atgriez kartīti atpakaļ."
+        },
+        "notSelected": {
+          "action": "Paziņot, ka viņi netika izvēlēti",
+          "bulkAction": "Visi atlikušie kandidāti…",
+          "chip": "Nav izvēlēts",
+          "notTold": "Vēl nav paziņots",
+          "notToldHint": "Šim satura veidotājam vēl nav paziņots. Viņš dzirdēs no jums, kad tiks nosūtīts brīfs vai kad pateiksiet, ka viņš netika izvēlēts.",
+          "title": "Paziņot, ka viņi netika izvēlēti",
+          "who": "{name} e-pastā un lietotnē tiks paziņots, ka viņš (viņa) netika izvēlēts (-a) šai kampaņai.",
+          "whoSilent": "{name} līdz šim nekas nav paziņots. Tagad tiks paziņots, ka viņš (viņa) netika izvēlēts (-a).",
+          "happenScripts": "Viņa scenāriji šajā vilnī tiek arhivēti.",
+          "happenClient": "Klients viņu vairs neredz.",
+          "happenInvite": "Vēlāk varēsiet viņu uzaicināt vēlreiz.",
+          "note": "Piezīme satura veidotājam (neobligāta)",
+          "noteHint": "Vienkāršs teksts, līdz {max} rakstzīmēm. Satura veidotājs to izlasīs.",
+          "clientWarning": "Klients apstiprināja šo satura veidotāju.",
+          "clientConfirm": "Zinu. Tomēr paziņot.",
+          "submit": "Paziņot",
+          "told": "{name} tika paziņots, ka viņš (viņa) netika izvēlēts (-a).",
+          "endedNotTold": "{name} pārvietots (-a) uz Nav izvēlēts. Viņam (viņai) nekas nebija paziņots, tāpēc nekas netika nosūtīts.",
+          "bulkIntro": "Atzīmējiet kandidātus, kas netika izvēlēti. Viņiem tiks paziņots, viņu scenāriji tiks arhivēti, klients viņus vairs neredzēs, un jūs varēsiet viņus uzaicināt vēlreiz.",
+          "bulkCount": "Atzīmēti {count} no {total}",
+          "bulkAll": "Atzīmēt visus",
+          "bulkPending": "{count} pieteikumi joprojām gaida. Aizveriet tos kampaņas cilnē Pieteikumi; tie nav šajā sarakstā.",
+          "bulkNone": "Vairs nav kandidātu, kam paziņot.",
+          "resultSummary": "{told} paziņots, {notTold} nav paziņots.",
+          "outcomeTold": "Paziņots",
+          "outcomeEnded": "Nav izvēlēts, nav paziņots (viņam nekas nebija paziņots)",
+          "outcomeRefused": "Nav mainīts: {reason}",
+          "done": "Gatavs",
+          "rPending": "Viņa pieteikums joprojām gaida.",
+          "rNoAssignment": "Viņam šajā kampaņā nav uzaicinājuma.",
+          "rWrongState": "Viņš vairs nav kandidāts (atteicās, atcelts vai pabeigts).",
+          "rInWork": "Darbs ar viņu jau sākts. Izmantojiet kampaņas dēli.",
+          "rContract": "Pievienots līgums. Atceliet uzdevumu dēlī.",
+          "rNeedsConfirm": "Klients apstiprināja šo satura veidotāju. Apstipriniet, lai turpinātu.",
+          "rUnavailable": "Šo satura veidotāju neizdevās mainīt. Pārlādējiet un mēģiniet vēlreiz."
         }
       },
       "limit": {

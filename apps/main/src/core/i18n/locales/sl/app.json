@@ -167,7 +167,8 @@
         "minChars": "Za iskanje po sporočilih vnesite vsaj 2 znaka.",
         "fromYou": "Vi",
         "inThreadWith": "v pogovoru z {name}"
-      }
+      },
+      "notToldYet": "Ta ustvarjalec še ni bil obveščen. Slišal bo od vas, ko bo poslan brief ali ko mu poveste, da ni bil izbran."
     },
     "nav": {
       "dashboard": "Nadzorna plošča",
@@ -2372,6 +2373,43 @@
           "personaInUse": "S to persono so povezani ustvarjalci ({count}). Najprej jih povežite z drugo persono ali z nobeno.",
           "slotCodeTaken": "Koda {code} se na tem trgu že uporablja.",
           "removeBlockedInWork": "Kartica tega ustvarjalca je na tabli že v produkciji. Kartico najprej vrnite nazaj."
+        },
+        "notSelected": {
+          "action": "Sporoči, da niso bili izbrani",
+          "bulkAction": "Vsi preostali kandidati…",
+          "chip": "Ni izbran",
+          "notTold": "Še ni obveščen",
+          "notToldHint": "Ta ustvarjalec še ni bil obveščen. Slišal bo od vas, ko bo poslan brief ali ko mu poveste, da ni bil izbran.",
+          "title": "Sporoči, da niso bili izbrani",
+          "who": "{name} bo po e-pošti in v aplikaciji obveščen(a), da ni bil(a) izbran(a) za to kampanjo.",
+          "whoSilent": "{name} doslej o ničemer ni bil(a) obveščen(a). Zdaj bo izvedel(a), da ni bil(a) izbran(a).",
+          "happenScripts": "Njegovi scenariji v tem valu se arhivirajo.",
+          "happenClient": "Naročnik ga ne vidi več.",
+          "happenInvite": "Pozneje ga lahko znova povabite.",
+          "note": "Opomba za ustvarjalca (neobvezno)",
+          "noteHint": "Navadno besedilo, do {max} znakov. Ustvarjalec jo bo prebral.",
+          "clientWarning": "Naročnik je odobril tega ustvarjalca.",
+          "clientConfirm": "Vem. Vseeno sporoči.",
+          "submit": "Sporoči",
+          "told": "{name} je bil(a) obveščen(a), da ni bil(a) izbran(a).",
+          "endedNotTold": "{name} je bil(a) premaknjen(a) v Ni izbran. O ničemer ni bil(a) obveščen(a), zato ni bilo poslano nič.",
+          "bulkIntro": "Označite kandidate, ki niso bili izbrani. Obveščeni bodo, njihovi scenariji se arhivirajo, naročnik jih ne vidi več, vi pa jih lahko znova povabite.",
+          "bulkCount": "{count} od {total} označenih",
+          "bulkAll": "Označi vse",
+          "bulkPending": "{count} prijav še čaka. Zaprite jih na zavihku Prijave v kampanji; niso del tega seznama.",
+          "bulkNone": "Ni več kandidatov za obveščanje.",
+          "resultSummary": "{told} obveščenih, {notTold} neobveščenih.",
+          "outcomeTold": "Obveščen",
+          "outcomeEnded": "Ni izbran, neobveščen (o ničemer ni bil obveščen)",
+          "outcomeRefused": "Brez spremembe: {reason}",
+          "done": "Končano",
+          "rPending": "Njegova prijava še čaka.",
+          "rNoAssignment": "V tej kampanji nima povabila.",
+          "rWrongState": "Ni več kandidat (zavrnil, preklicano ali končano).",
+          "rInWork": "Delo z njim se je že začelo. Raje uporabite tablo kampanje.",
+          "rContract": "Priložena je pogodba. Raje prekličite nalogo na tabli.",
+          "rNeedsConfirm": "Naročnik je odobril tega ustvarjalca. Potrdite za nadaljevanje.",
+          "rUnavailable": "Tega ustvarjalca ni bilo mogoče spremeniti. Osvežite in poskusite znova."
         }
       },
       "limit": {

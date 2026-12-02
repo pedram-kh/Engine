@@ -167,7 +167,8 @@
         "minChars": "Įveskite bent 2 simbolius, kad ieškotumėte pranešimų.",
         "fromYou": "Jūs",
         "inThreadWith": "pokalbyje su {name}"
-      }
+      },
+      "notToldYet": "Šiam kūrėjui dar nepranešta. Jis išgirs iš jūsų, kai bus išsiųstas brief arba kai pasakysite, kad jis nebuvo pasirinktas."
     },
     "nav": {
       "dashboard": "Valdymo skydelis",
@@ -2372,6 +2373,43 @@
           "personaInUse": "Su šia persona susieti kūrėjai ({count}). Pirmiausia susiekite juos su kita persona arba su jokia.",
           "slotCodeTaken": "Kodas {code} šioje rinkoje jau naudojamas.",
           "removeBlockedInWork": "Šio kūrėjo kortelė lentoje jau gaminama. Pirmiausia grąžinkite kortelę atgal."
+        },
+        "notSelected": {
+          "action": "Pranešti, kad jie nebuvo pasirinkti",
+          "bulkAction": "Visi likę kandidatai…",
+          "chip": "Nepasirinkta",
+          "notTold": "Dar nepranešta",
+          "notToldHint": "Šiam kūrėjui dar nepranešta. Jis išgirs iš jūsų, kai bus išsiųstas brief arba kai pasakysite, kad jis nebuvo pasirinktas.",
+          "title": "Pranešti, kad jie nebuvo pasirinkti",
+          "who": "{name} el. paštu ir programėlėje bus pranešta, kad jis (ji) nebuvo pasirinktas (-a) šiai kampanijai.",
+          "whoSilent": "{name} iki šiol nieko nepranešta. Dabar bus pranešta, kad jis (ji) nebuvo pasirinktas (-a).",
+          "happenScripts": "Jo scenarijai šioje bangoje archyvuojami.",
+          "happenClient": "Klientas jo nebemato.",
+          "happenInvite": "Vėliau galėsite jį pakviesti dar kartą.",
+          "note": "Pastaba kūrėjui (neprivaloma)",
+          "noteHint": "Paprastas tekstas, iki {max} simbolių. Kūrėjas ją perskaitys.",
+          "clientWarning": "Klientas patvirtino šį kūrėją.",
+          "clientConfirm": "Žinau. Vis tiek pranešti.",
+          "submit": "Pranešti",
+          "told": "{name} pranešta, kad jis (ji) nebuvo pasirinktas (-a).",
+          "endedNotTold": "{name} perkeltas (-a) į Nepasirinkta. Jam (jai) nieko nebuvo pranešta, todėl nieko neišsiųsta.",
+          "bulkIntro": "Pažymėkite kandidatus, kurie nebuvo pasirinkti. Jiems bus pranešta, jų scenarijai archyvuojami, klientas jų nebemato, o jūs galėsite juos pakviesti dar kartą.",
+          "bulkCount": "Pažymėta {count} iš {total}",
+          "bulkAll": "Pažymėti visus",
+          "bulkPending": "{count} paraiškų vis dar laukia. Uždarykite jas kampanijos skirtuke Paraiškos; jos nėra šiame sąraše.",
+          "bulkNone": "Nebeliko kandidatų, kuriems reikėtų pranešti.",
+          "resultSummary": "{told} pranešta, {notTold} nepranešta.",
+          "outcomeTold": "Pranešta",
+          "outcomeEnded": "Nepasirinkta, nepranešta (jam nieko nebuvo pranešta)",
+          "outcomeRefused": "Nepakeista: {reason}",
+          "done": "Atlikta",
+          "rPending": "Jo paraiška vis dar laukia.",
+          "rNoAssignment": "Jis neturi kvietimo šioje kampanijoje.",
+          "rWrongState": "Jis nebe kandidatas (atsisakė, atšaukta arba baigta).",
+          "rInWork": "Darbas su juo jau prasidėjo. Naudokite kampanijos lentą.",
+          "rContract": "Pridėta sutartis. Atšaukite užduotį lentoje.",
+          "rNeedsConfirm": "Klientas patvirtino šį kūrėją. Patvirtinkite, kad tęstumėte.",
+          "rUnavailable": "Šio kūrėjo pakeisti nepavyko. Perkraukite ir bandykite dar kartą."
         }
       },
       "limit": {

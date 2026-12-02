@@ -167,7 +167,8 @@
         "minChars": "Ikteb mill-inqas 2 karattri biex tfittex fil-messaġġi.",
         "fromYou": "Int",
         "inThreadWith": "fil-konversazzjoni ma’ {name}"
-      }
+      },
+      "notToldYet": "Dan il-kreatur għadu ma ġiex infurmat. Se jisma’ minnek meta jintbagħat il-brief jew meta tgħidlu li ma ntgħażilx."
     },
     "nav": {
       "dashboard": "Dashboard",
@@ -2372,6 +2373,43 @@
           "personaInUse": "Kreaturi huma mqabbdin ma' dan il-persunaġġ ({count}). Qabbadhom l-ewwel ma' persunaġġ ieħor jew mal-ebda wieħed.",
           "slotCodeTaken": "Il-kodiċi {code} diġà jintuża f'dan is-suq.",
           "removeBlockedInWork": "Il-karta ta' dan il-kreatur diġà qiegħda fil-produzzjoni fuq il-bord. Erġa' l-karta lura l-ewwel."
+        },
+        "notSelected": {
+          "action": "Għidilhom li ma ntgħażlux",
+          "bulkAction": "Il-kandidati kollha li fadal…",
+          "chip": "Ma ntgħażilx",
+          "notTold": "Għadu ma ġiex infurmat",
+          "notToldHint": "Dan il-kreatur għadu ma ġiex infurmat. Se jisma’ minnek meta jintbagħat il-brief jew meta tgħidlu li ma ntgħażilx.",
+          "title": "Għidilhom li ma ntgħażlux",
+          "who": "{name} se jiġi infurmat, bl-email u fl-app, li ma ntgħażilx għal din il-kampanja.",
+          "whoSilent": "{name} sa issa ma ġie infurmat b’xejn. Issa se jiġi infurmat li ma ntgħażilx.",
+          "happenScripts": "L-iskripts tiegħu f’din il-mewġa jiġu arkivjati.",
+          "happenClient": "Il-klijent ma jarahx aktar.",
+          "happenInvite": "Tista’ stedinu mill-ġdid aktar tard.",
+          "note": "Nota għall-kreatur (mhux obbligatorja)",
+          "noteHint": "Test sempliċi, sa {max} karattru. Il-kreatur se jaqrahom.",
+          "clientWarning": "Il-klijent approva dan il-kreatur.",
+          "clientConfirm": "Naf. Għidlu xorta.",
+          "submit": "Għidlu",
+          "told": "{name} ġie infurmat li ma ntgħażilx.",
+          "endedNotTold": "{name} ġie mċaqlaq għal Ma ntgħażilx. Ma kien ġie infurmat b’xejn, għalhekk ma nbagħat xejn.",
+          "bulkIntro": "Immarka l-kandidati li ma ntgħażlux. Jiġu infurmati, l-iskripts tagħhom jiġu arkivjati, il-klijent ma jarahomx aktar u tista’ stedinhom mill-ġdid.",
+          "bulkCount": "{count} minn {total} mmarkati",
+          "bulkAll": "Immarka kollha",
+          "bulkPending": "{count} applikazzjonijiet għadhom pendenti. Agħlaqhom mit-tab Applikazzjonijiet tal-kampanja; mhumiex parti minn din il-lista.",
+          "bulkNone": "M’hemmx kandidati li fadal biex jiġu infurmati.",
+          "resultSummary": "{told} infurmati, {notTold} mhux infurmati.",
+          "outcomeTold": "Infurmat",
+          "outcomeEnded": "Ma ntgħażilx, mhux infurmat (ma kien ġie infurmat b’xejn)",
+          "outcomeRefused": "Mhux mibdul: {reason}",
+          "done": "Lest",
+          "rPending": "L-applikazzjoni tiegħu għadha pendenti.",
+          "rNoAssignment": "M’għandux stedina f’din il-kampanja.",
+          "rWrongState": "Ma għadux kandidat (irrifjuta, ikkanċellat jew spiċċa).",
+          "rInWork": "Ix-xogħol miegħu beda. Uża l-bord tal-kampanja minflok.",
+          "rContract": "Hemm kuntratt mehmuż. Ikkanċella l-inkarigu fuq il-bord minflok.",
+          "rNeedsConfirm": "Il-klijent approva dan il-kreatur. Ikkonferma biex tkompli.",
+          "rUnavailable": "Dan il-kreatur ma setax jinbidel. Erġa’ tgħabbi u erġa’ pprova."
         }
       },
       "limit": {

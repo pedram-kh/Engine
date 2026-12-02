@@ -47,6 +47,8 @@ export interface WaveCreatorSlot {
   decision: WaveCreatorDecisionData | null
   decision_count: number
   board: { column: string | null; stage: string | null } | null
+  /** PL-6.1: agency side only, with all five flags: an accepted applicant who has not been told yet. Absent otherwise. */
+  not_told_yet?: boolean
 }
 
 export interface WaveCreatorMarketSummary {
@@ -128,4 +130,42 @@ export interface WaveCreatorDecideResponse {
 
 export interface WaveCreatorDecisionHistoryResponse {
   data: WaveCreatorDecisionData[]
+}
+
+/** PL-6.1: "Tell them they were not selected". */
+export type NotSelectedOutcome = 'told' | 'ended_not_told' | 'refused'
+
+export interface NotSelectedPayload {
+  note?: string | null
+  confirm_client_approved?: boolean
+}
+
+export interface NotSelectedBulkPayload extends NotSelectedPayload {
+  slots: string[]
+}
+
+export interface NotSelectedResult {
+  slot: string
+  outcome: NotSelectedOutcome
+  /** The refusal code (`not_selected.*`) when the outcome is `refused`. */
+  code: string | null
+}
+
+export interface NotSelectedOneResponse {
+  data: WaveCreatorsData['markets'][number]['slots'][number] | Record<string, unknown>
+  meta: { told: boolean }
+}
+
+export interface NotSelectedBulkResponse {
+  data: unknown
+  meta: {
+    results: NotSelectedResult[]
+    told: number
+    not_told: number
+    pending_applications: number
+  }
+}
+
+export interface NotSelectedRemainingResponse {
+  data: { slots: string[]; pending_applications: number }
 }

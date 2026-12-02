@@ -167,7 +167,8 @@
         "minChars": "Introdu cel puțin 2 caractere pentru a căuta în mesaje.",
         "fromYou": "Tu",
         "inThreadWith": "în conversația cu {name}"
-      }
+      },
+      "notToldYet": "Acest creator nu a fost încă informat. Va auzi de la tine când se trimite brief-ul sau când îi spui că nu a fost selectat."
     },
     "nav": {
       "dashboard": "Panou de control",
@@ -2372,6 +2373,43 @@
           "personaInUse": "Unei persona i-au fost asociați creatori ({count}). Asociază-i mai întâi altei persona sau niciuneia.",
           "slotCodeTaken": "Codul {code} este deja folosit pe această piață.",
           "removeBlockedInWork": "Cardul acestui creator este deja în producție pe tablă. Mută mai întâi cardul înapoi."
+        },
+        "notSelected": {
+          "action": "Anunță-i că nu au fost selectați",
+          "bulkAction": "Toți candidații rămași…",
+          "chip": "Neselectat",
+          "notTold": "Încă neinformat",
+          "notToldHint": "Acest creator nu a fost încă informat. Va auzi de la tine când se trimite brief-ul sau când îi spui că nu a fost selectat.",
+          "title": "Anunță-i că nu au fost selectați",
+          "who": "{name} va fi informat(ă), prin e-mail și în aplicație, că nu a fost selectat(ă) pentru această campanie.",
+          "whoSilent": "{name} nu a fost informat(ă) de nimic până acum. Acum va afla că nu a fost selectat(ă).",
+          "happenScripts": "Scenariile sale din acest val sunt arhivate.",
+          "happenClient": "Clientul nu îl mai vede.",
+          "happenInvite": "Îl poți invita din nou mai târziu.",
+          "note": "Notă pentru creator (opțională)",
+          "noteHint": "Text simplu, până la {max} de caractere. Creatorul o va citi.",
+          "clientWarning": "Clientul a aprobat acest creator.",
+          "clientConfirm": "Știu. Anunță-l oricum.",
+          "submit": "Anunță",
+          "told": "{name} a fost informat(ă) că nu a fost selectat(ă).",
+          "endedNotTold": "{name} a fost mutat(ă) la Neselectat. Nu fusese informat(ă) de nimic, deci nu s-a trimis nimic.",
+          "bulkIntro": "Bifează candidații care nu au fost selectați. Sunt informați, scenariile lor sunt arhivate, clientul nu îi mai vede și îi poți invita din nou.",
+          "bulkCount": "{count} din {total} bifați",
+          "bulkAll": "Bifează toți",
+          "bulkPending": "{count} candidaturi sunt încă în așteptare. Închide-le din fila Candidaturi a campaniei; nu fac parte din această listă.",
+          "bulkNone": "Nu mai sunt candidați de informat.",
+          "resultSummary": "{told} informați, {notTold} neinformați.",
+          "outcomeTold": "Informat",
+          "outcomeEnded": "Neselectat, neinformat (nu fusese informat de nimic)",
+          "outcomeRefused": "Neschimbat: {reason}",
+          "done": "Gata",
+          "rPending": "Candidatura sa este încă în așteptare.",
+          "rNoAssignment": "Nu are invitație la această campanie.",
+          "rWrongState": "Nu mai este candidat (a refuzat, anulat sau finalizat).",
+          "rInWork": "Lucrul cu el a început. Folosește în schimb tabla campaniei.",
+          "rContract": "Este atașat un contract. Anulează în schimb sarcina pe tablă.",
+          "rNeedsConfirm": "Clientul a aprobat acest creator. Confirmă pentru a continua.",
+          "rUnavailable": "Acest creator nu a putut fi modificat. Reîncarcă și încearcă din nou."
         }
       },
       "limit": {

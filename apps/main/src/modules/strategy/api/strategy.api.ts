@@ -41,6 +41,11 @@ import type {
   ScriptsOnReplace,
   ScriptsOverview,
   WaveCreatorAddPayload,
+  NotSelectedBulkPayload,
+  NotSelectedBulkResponse,
+  NotSelectedOneResponse,
+  NotSelectedPayload,
+  NotSelectedRemainingResponse,
   WaveScript,
   WaveCreatorCandidatesResponse,
   WaveCreatorDecideResponse,
@@ -444,6 +449,23 @@ export const strategyApi = {
       `${base(s)}/creators/${slotId}`,
       scripts === undefined ? undefined : { scripts },
     )
+  },
+
+  // PL-6.1 — "Tell them they were not selected" (admin and manager; 404 unless all five flags are on).
+  notSelectedRemaining(s: WaveScope): Promise<NotSelectedRemainingResponse> {
+    return http.get<NotSelectedRemainingResponse>(`${base(s)}/creators/not-selected/remaining`)
+  },
+
+  notSelectedOne(
+    s: WaveScope,
+    slotId: string,
+    payload: NotSelectedPayload,
+  ): Promise<NotSelectedOneResponse> {
+    return http.post<NotSelectedOneResponse>(`${base(s)}/creators/${slotId}/not-selected`, payload)
+  },
+
+  notSelectedMany(s: WaveScope, payload: NotSelectedBulkPayload): Promise<NotSelectedBulkResponse> {
+    return http.post<NotSelectedBulkResponse>(`${base(s)}/creators/not-selected`, payload)
   },
 
   creatorDecisions(s: WaveScope, slotId: string): Promise<WaveCreatorDecisionHistoryResponse> {

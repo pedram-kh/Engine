@@ -167,7 +167,8 @@
         "minChars": "Wpisz co najmniej 2 znaki, aby przeszukać wiadomości.",
         "fromYou": "Ty",
         "inThreadWith": "w rozmowie z {name}"
-      }
+      },
+      "notToldYet": "Ten twórca nie został jeszcze poinformowany. Usłyszy od Ciebie, gdy zostanie wysłany brief albo gdy powiesz mu, że nie został wybrany."
     },
     "nav": {
       "dashboard": "Pulpit nawigacyjny",
@@ -2372,6 +2373,43 @@
           "personaInUse": "Do tej persony przypisani są twórcy ({count}). Najpierw przypisz ich do innej persony lub do żadnej.",
           "slotCodeTaken": "Kod {code} jest już używany na tym rynku.",
           "removeBlockedInWork": "Karta tego twórcy jest już w produkcji na tablicy. Najpierw cofnij kartę."
+        },
+        "notSelected": {
+          "action": "Poinformuj, że nie zostali wybrani",
+          "bulkAction": "Wszyscy pozostali kandydaci…",
+          "chip": "Nie wybrano",
+          "notTold": "Jeszcze nie poinformowano",
+          "notToldHint": "Ten twórca nie został jeszcze poinformowany. Usłyszy od Ciebie, gdy zostanie wysłany brief albo gdy powiesz mu, że nie został wybrany.",
+          "title": "Poinformuj, że nie zostali wybrani",
+          "who": "{name} dowie się e-mailem i w aplikacji, że nie został(a) wybrany(a) do tej kampanii.",
+          "whoSilent": "{name} dotąd o niczym nie wiedział(a). Teraz dowie się, że nie został(a) wybrany(a).",
+          "happenScripts": "Jego scenariusze w tej fali zostaną zarchiwizowane.",
+          "happenClient": "Klient już go nie widzi.",
+          "happenInvite": "Możesz zaprosić go ponownie później.",
+          "note": "Notatka dla twórcy (opcjonalna)",
+          "noteHint": "Zwykły tekst, do {max} znaków. Twórca ją przeczyta.",
+          "clientWarning": "Klient zatwierdził tego twórcę.",
+          "clientConfirm": "Wiem. Poinformuj mimo to.",
+          "submit": "Poinformuj",
+          "told": "{name} został(a) poinformowany(a), że nie został(a) wybrany(a).",
+          "endedNotTold": "{name} trafił(a) do Nie wybrano. Nie był(a) o niczym informowany(a), więc nic nie wysłano.",
+          "bulkIntro": "Zaznacz kandydatów, którzy nie zostali wybrani. Zostaną poinformowani, ich scenariusze zostaną zarchiwizowane, klient ich już nie zobaczy, a Ty możesz zaprosić ich ponownie.",
+          "bulkCount": "Zaznaczono {count} z {total}",
+          "bulkAll": "Zaznacz wszystkich",
+          "bulkPending": "{count} zgłoszeń nadal czeka. Zamknij je w zakładce Zgłoszenia kampanii; nie ma ich na tej liście.",
+          "bulkNone": "Nie zostali już żadni kandydaci do poinformowania.",
+          "resultSummary": "Poinformowano: {told}, nie poinformowano: {notTold}.",
+          "outcomeTold": "Poinformowano",
+          "outcomeEnded": "Nie wybrano, nie poinformowano (nie był(a) o niczym informowany(a))",
+          "outcomeRefused": "Bez zmian: {reason}",
+          "done": "Gotowe",
+          "rPending": "Jego zgłoszenie nadal czeka.",
+          "rNoAssignment": "Nie ma zaproszenia do tej kampanii.",
+          "rWrongState": "Nie jest już kandydatem (odrzucił, anulowano lub zakończono).",
+          "rInWork": "Praca z nim już się zaczęła. Użyj zamiast tego tablicy kampanii.",
+          "rContract": "Dołączono umowę. Anuluj zlecenie na tablicy.",
+          "rNeedsConfirm": "Klient zatwierdził tego twórcę. Potwierdź, aby kontynuować.",
+          "rUnavailable": "Nie udało się zmienić tego twórcy. Odśwież i spróbuj ponownie."
         }
       },
       "limit": {

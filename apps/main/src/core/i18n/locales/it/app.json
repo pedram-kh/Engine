@@ -167,7 +167,8 @@
         "minChars": "Digita almeno 2 caratteri per cercare i messaggi.",
         "fromYou": "Tu",
         "inThreadWith": "nella conversazione con {name}"
-      }
+      },
+      "notToldYet": "Questo creator non è ancora stato informato. Sentirà parlare di te quando verrà inviato il brief o quando gli comunicherai che non è stato selezionato."
     },
     "nav": {
       "dashboard": "Dashboard",
@@ -2372,6 +2373,43 @@
           "personaInUse": "Ci sono creator abbinati a questa persona ({count}). Abbinali prima a un'altra persona o a nessuna.",
           "slotCodeTaken": "Il codice {code} è già usato in questo mercato.",
           "removeBlockedInWork": "La scheda di questo creator è già in produzione sulla bacheca. Riporta prima indietro la scheda."
+        },
+        "notSelected": {
+          "action": "Comunica che non sono stati selezionati",
+          "bulkAction": "Tutti i candidati rimanenti…",
+          "chip": "Non selezionato",
+          "notTold": "Non ancora informato",
+          "notToldHint": "Questo creator non è ancora stato informato. Sentirà parlare di te quando verrà inviato il brief o quando gli comunicherai che non è stato selezionato.",
+          "title": "Comunica che non sono stati selezionati",
+          "who": "{name} sarà informato/a, via e-mail e nell’app, di non essere stato/a selezionato/a per questa campagna.",
+          "whoSilent": "{name} finora non è stato/a informato/a di nulla. Ora gli/le verrà comunicato che non è stato/a selezionato/a.",
+          "happenScripts": "I suoi script in questa ondata vengono archiviati.",
+          "happenClient": "Il cliente non lo vede più.",
+          "happenInvite": "Potrai invitarlo di nuovo più avanti.",
+          "note": "Nota per il creator (facoltativa)",
+          "noteHint": "Testo semplice, fino a {max} caratteri. Il creator la leggerà.",
+          "clientWarning": "Il cliente ha approvato questo creator.",
+          "clientConfirm": "Lo so. Comunicalo comunque.",
+          "submit": "Comunica",
+          "told": "{name} è stato/a informato/a di non essere stato/a selezionato/a.",
+          "endedNotTold": "{name} è passato/a a Non selezionato. Non era stato/a informato/a di nulla, quindi non è stato inviato nulla.",
+          "bulkIntro": "Spunta i candidati non selezionati. Vengono informati, i loro script vengono archiviati, il cliente non li vede più e potrai invitarli di nuovo.",
+          "bulkCount": "{count} di {total} selezionati",
+          "bulkAll": "Seleziona tutti",
+          "bulkPending": "{count} candidature sono ancora in sospeso. Chiudile dalla scheda Candidature della campagna; non fanno parte di questo elenco.",
+          "bulkNone": "Non restano candidati da informare.",
+          "resultSummary": "{told} informati, {notTold} non informati.",
+          "outcomeTold": "Informato",
+          "outcomeEnded": "Non selezionato, non informato (non era stato informato di nulla)",
+          "outcomeRefused": "Invariato: {reason}",
+          "done": "Fatto",
+          "rPending": "La sua candidatura è ancora in sospeso.",
+          "rNoAssignment": "Non ha un invito su questa campagna.",
+          "rWrongState": "Non è più candidato (rifiutato, annullato o concluso).",
+          "rInWork": "Il lavoro con lui è iniziato. Usa invece la bacheca della campagna.",
+          "rContract": "È allegato un contratto. Annulla invece l’incarico sulla bacheca.",
+          "rNeedsConfirm": "Il cliente ha approvato questo creator. Conferma per continuare.",
+          "rUnavailable": "Non è stato possibile modificare questo creator. Ricarica e riprova."
         }
       },
       "limit": {

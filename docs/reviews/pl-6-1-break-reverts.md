@@ -94,3 +94,23 @@ Empty-loop floors added: the creator canary (≥3 needles, >20 swept routes in b
 ## Merge checklist: "test repairs included"
 
 Repaired tests that test code already on main (09169b5a): `PushTestCommandTest`, `ErasedCreatorAgencySurfacesTest`, `AuditedTraitTest`, `CreatorJobDetailTest`, `Sprint3Chunk2InvariantsTest`, `ErasureCancelOpenAssignmentsTest`, `AdminNeverReadsWithdrawnTextTest`. These matter for production confidence. The other repaired files (PortalWall, Concept, ConceptImage, Pl51ImageNames, ScriptImages, ScriptsPostgres, Usp, BrandFile, Wave, Pl61 labels and canary) test code that exists only on `pl`.
+
+## Part 1 (agency web) — Vitest plants
+
+Each plant changes one line in product code, runs the spec, and restores it. All 14 went red; each was restored.
+
+| Gate                 | Plant                                  | Red test                                 |
+| -------------------- | -------------------------------------- | ---------------------------------------- |
+| hand-off flag        | button gate ignores `features.handoff` | admin/manager button test; flag-off test |
+| role                 | gate ignores admin/manager             | button test                              |
+| client-approved tick | tick not required                      | client-approved confirmation test        |
+| note counter         | counter always shown / limit 5000      | note counter test (both)                 |
+| flag false vs absent | `!== undefined` instead of `=== true`  | button test; flag-off test               |
+| slot label           | "Not selected" label not computed      | slot label test                          |
+| silent chip          | not-told never set                     | slot label test                          |
+| pending applicant    | button offered on pending              | button test                              |
+| note trim            | note sent untrimmed                    | single dialog test                       |
+| bulk pending line    | line hidden                            | bulk test                                |
+| silent composer      | composer stays enabled                 | ChatPanel not-told test                  |
+| silent line          | explanation removed                    | ChatPanel not-told test                  |
+| board card           | "not_selected" label broken            | BoardCard test                           |

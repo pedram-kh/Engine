@@ -167,7 +167,8 @@
         "minChars": "Gib mindestens 2 Zeichen ein, um Nachrichten zu durchsuchen.",
         "fromYou": "Du",
         "inThreadWith": "in Unterhaltung mit {name}"
-      }
+      },
+      "notToldYet": "Dieser Creator wurde noch nicht informiert. Er hört von dir, wenn das Briefing verschickt wird oder wenn du ihm mitteilst, dass er nicht ausgewählt wurde."
     },
     "nav": {
       "dashboard": "Dashboard",
@@ -2372,6 +2373,43 @@
           "personaInUse": "Dieser Persona sind Creator zugeordnet ({count}). Ordne sie zuerst einer anderen Persona oder keiner zu.",
           "slotCodeTaken": "Der Code {code} wird in diesem Markt bereits verwendet.",
           "removeBlockedInWork": "Die Karte dieses Creators ist im Board bereits in Produktion. Verschiebe die Karte zuerst zurück."
+        },
+        "notSelected": {
+          "action": "Mitteilen, dass sie nicht ausgewählt wurden",
+          "bulkAction": "Alle übrigen Kandidaten…",
+          "chip": "Nicht ausgewählt",
+          "notTold": "Noch nicht informiert",
+          "notToldHint": "Dieser Creator wurde noch nicht informiert. Er hört von dir, wenn das Briefing verschickt wird oder wenn du ihm mitteilst, dass er nicht ausgewählt wurde.",
+          "title": "Mitteilen, dass sie nicht ausgewählt wurden",
+          "who": "{name} erfährt per E-Mail und in der App, dass er oder sie für diese Kampagne nicht ausgewählt wurde.",
+          "whoSilent": "{name} wurde bisher über nichts informiert. Jetzt erfährt er oder sie, dass er oder sie nicht ausgewählt wurde.",
+          "happenScripts": "Die Skripte in dieser Welle werden archiviert.",
+          "happenClient": "Der Kunde sieht sie nicht mehr.",
+          "happenInvite": "Du kannst sie später erneut einladen.",
+          "note": "Notiz an den Creator (optional)",
+          "noteHint": "Reiner Text, bis zu {max} Zeichen. Der Creator liest sie.",
+          "clientWarning": "Der Kunde hat diesen Creator freigegeben.",
+          "clientConfirm": "Ich weiß. Trotzdem mitteilen.",
+          "submit": "Mitteilen",
+          "told": "{name} wurde mitgeteilt, dass er oder sie nicht ausgewählt wurde.",
+          "endedNotTold": "{name} wurde zu „Nicht ausgewählt“ verschoben. Es war nichts mitgeteilt worden, daher wurde nichts gesendet.",
+          "bulkIntro": "Hake die Kandidaten an, die nicht ausgewählt wurden. Sie werden informiert, ihre Skripte werden archiviert, der Kunde sieht sie nicht mehr, und du kannst sie erneut einladen.",
+          "bulkCount": "{count} von {total} angehakt",
+          "bulkAll": "Alle anhaken",
+          "bulkPending": "{count} Bewerbungen sind noch offen. Schließe sie im Tab „Bewerbungen“ der Kampagne; sie gehören nicht zu dieser Liste.",
+          "bulkNone": "Es sind keine Kandidaten mehr zu informieren.",
+          "resultSummary": "{told} informiert, {notTold} nicht informiert.",
+          "outcomeTold": "Informiert",
+          "outcomeEnded": "Nicht ausgewählt, nicht informiert (es war nichts mitgeteilt worden)",
+          "outcomeRefused": "Unverändert: {reason}",
+          "done": "Fertig",
+          "rPending": "Die Bewerbung ist noch offen.",
+          "rNoAssignment": "Es gibt keine Einladung für diese Kampagne.",
+          "rWrongState": "Nicht mehr im Rennen (abgelehnt, storniert oder abgeschlossen).",
+          "rInWork": "Die Arbeit mit ihm hat begonnen. Nutze stattdessen das Kampagnenboard.",
+          "rContract": "Ein Vertrag ist angehängt. Storniere den Auftrag stattdessen im Board.",
+          "rNeedsConfirm": "Der Kunde hat diesen Creator freigegeben. Zum Fortfahren bestätigen.",
+          "rUnavailable": "Dieser Creator konnte nicht geändert werden. Neu laden und erneut versuchen."
         }
       },
       "limit": {

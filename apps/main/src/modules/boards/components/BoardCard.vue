@@ -52,6 +52,8 @@ const avatarInitial = computed(() => creatorInitial(assignment.value?.creator))
 // working columns, the label is the assignment status, as before.
 const inviteLabelKey = computed<string | null>(() => {
   const state = props.card.invite_state
+  // PL-6.1: a creator told "not selected" sits in Dropped with that label, whatever way they came in.
+  if (state === 'not_selected') return 'app.strategy.creators.notSelected.chip'
   if (state === undefined || props.card.invite_origin === undefined) return null
   const applied = props.card.invite_origin === 'application'
   if (state === 'declined') return 'app.campaigns.assignmentStatus.declined'
@@ -96,6 +98,7 @@ const inviteColor = computed(() => {
     case 'accepted':
       return 'success'
     case 'declined':
+    case 'not_selected':
       return 'error'
     default:
       return undefined

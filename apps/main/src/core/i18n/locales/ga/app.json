@@ -167,7 +167,8 @@
         "minChars": "Clóscríobh 2 charachtar ar a laghad chun teachtaireachtaí a chuardach.",
         "fromYou": "Tú",
         "inThreadWith": "sa chomhrá le {name}"
-      }
+      },
+      "notToldYet": "Níor insíodh don chruthaitheoir seo fós. Cloisfidh sé uait nuair a sheolfar an brief nó nuair a insíonn tú dó nár roghnaíodh é."
     },
     "nav": {
       "dashboard": "Deais",
@@ -2372,6 +2373,43 @@
           "personaInUse": "Tá cruthaitheoirí nasctha leis an bpearsa seo ({count}). Nasc iad le pearsa eile nó le haon cheann ar dtús.",
           "slotCodeTaken": "Úsáidtear an cód {code} sa mhargadh seo cheana.",
           "removeBlockedInWork": "Tá cárta an chruthaitheora seo i léiriú cheana ar an mbord. Cuir an cárta ar ais ar dtús."
+        },
+        "notSelected": {
+          "action": "Inis dóibh nár roghnaíodh iad",
+          "bulkAction": "Gach iarrthóir eile atá fágtha…",
+          "chip": "Níor roghnaíodh",
+          "notTold": "Gan insint fós",
+          "notToldHint": "Níor insíodh don chruthaitheoir seo fós. Cloisfidh sé uait nuair a sheolfar an brief nó nuair a insíonn tú dó nár roghnaíodh é.",
+          "title": "Inis dóibh nár roghnaíodh iad",
+          "who": "Inseofar do {name}, trí ríomhphost agus san aip, nár roghnaíodh é don fheachtas seo.",
+          "whoSilent": "Níor insíodh rud ar bith do {name} go dtí seo. Inseofar anois nár roghnaíodh é.",
+          "happenScripts": "Cartlannaítear a script sa tonn seo.",
+          "happenClient": "Ní fheiceann an cliant é a thuilleadh.",
+          "happenInvite": "Is féidir leat cuireadh a thabhairt dó arís níos déanaí.",
+          "note": "Nóta don chruthaitheoir (roghnach)",
+          "noteHint": "Gnáth-théacs, suas le {max} carachtar. Léifidh an cruthaitheoir é.",
+          "clientWarning": "Cheadaigh an cliant an cruthaitheoir seo.",
+          "clientConfirm": "Tá a fhios agam. Inis dó ar aon nós.",
+          "submit": "Inis dóibh",
+          "told": "Insíodh do {name} nár roghnaíodh é.",
+          "endedNotTold": "Aistríodh {name} go Níor roghnaíodh. Níor insíodh rud ar bith dó, mar sin níor seoladh aon rud.",
+          "bulkIntro": "Cuir tic leis na hiarrthóirí nár roghnaíodh. Insítear dóibh, cartlannaítear a scripteanna, ní fheiceann an cliant iad a thuilleadh agus is féidir cuireadh a thabhairt dóibh arís.",
+          "bulkCount": "{count} as {total} ticeáilte",
+          "bulkAll": "Tic leis na cinn uile",
+          "bulkPending": "Tá {count} iarratas ar feitheamh fós. Dún iad ó chluaisín Iarratais an fheachtais; níl siad ar an liosta seo.",
+          "bulkNone": "Níl aon iarrthóir fágtha le hinsint dó.",
+          "resultSummary": "{told} insithe, {notTold} gan insint.",
+          "outcomeTold": "Insithe",
+          "outcomeEnded": "Níor roghnaíodh, gan insint (níor insíodh rud ar bith dó)",
+          "outcomeRefused": "Gan athrú: {reason}",
+          "done": "Déanta",
+          "rPending": "Tá a iarratas ar feitheamh fós.",
+          "rNoAssignment": "Níl cuireadh aige ar an bhfeachtas seo.",
+          "rWrongState": "Níl sé ina iarrthóir a thuilleadh (dhiúltaigh, cealaithe nó críochnaithe).",
+          "rInWork": "Tá obair tosaithe leis. Úsáid clár an fheachtais ina ionad.",
+          "rContract": "Tá conradh ceangailte. Cealaigh an tasc ar an gclár ina ionad.",
+          "rNeedsConfirm": "Cheadaigh an cliant an cruthaitheoir seo. Deimhnigh chun leanúint ar aghaidh.",
+          "rUnavailable": "Níorbh fhéidir an cruthaitheoir seo a athrú. Athluchtaigh agus bain triail eile as."
         }
       },
       "limit": {

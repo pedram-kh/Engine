@@ -167,7 +167,8 @@
         "minChars": "Typ minstens 2 tekens om berichten te zoeken.",
         "fromYou": "Jij",
         "inThreadWith": "in gesprek met {name}"
-      }
+      },
+      "notToldYet": "Deze creator is nog niet geïnformeerd. Hij of zij hoort van je wanneer de brief wordt verstuurd of wanneer je laat weten dat hij of zij niet gekozen is."
     },
     "nav": {
       "dashboard": "Dashboard",
@@ -2372,6 +2373,43 @@
           "personaInUse": "Er zijn creators aan deze persona gekoppeld ({count}). Koppel ze eerst aan een andere persona of aan geen.",
           "slotCodeTaken": "De code {code} wordt al gebruikt in deze markt.",
           "removeBlockedInWork": "De kaart van deze creator staat op het bord al in productie. Zet de kaart eerst terug."
+        },
+        "notSelected": {
+          "action": "Laat weten dat ze niet gekozen zijn",
+          "bulkAction": "Alle overgebleven kandidaten…",
+          "chip": "Niet gekozen",
+          "notTold": "Nog niet geïnformeerd",
+          "notToldHint": "Deze creator is nog niet geïnformeerd. Hij of zij hoort van je wanneer de brief wordt verstuurd of wanneer je laat weten dat hij of zij niet gekozen is.",
+          "title": "Laat weten dat ze niet gekozen zijn",
+          "who": "{name} krijgt per e-mail en in de app te horen dat hij of zij niet gekozen is voor deze campagne.",
+          "whoSilent": "{name} is tot nu toe nergens over geïnformeerd. Nu krijgt hij of zij te horen dat hij of zij niet gekozen is.",
+          "happenScripts": "Zijn of haar scripts in deze golf worden gearchiveerd.",
+          "happenClient": "De klant ziet hem of haar niet meer.",
+          "happenInvite": "Je kunt hem of haar later opnieuw uitnodigen.",
+          "note": "Notitie voor de creator (optioneel)",
+          "noteHint": "Platte tekst, maximaal {max} tekens. De creator leest het.",
+          "clientWarning": "De klant heeft deze creator goedgekeurd.",
+          "clientConfirm": "Ik weet het. Laat het toch weten.",
+          "submit": "Laat het weten",
+          "told": "{name} is geïnformeerd dat hij of zij niet gekozen is.",
+          "endedNotTold": "{name} is verplaatst naar Niet gekozen. Er was nog niets laten weten, dus er is niets verstuurd.",
+          "bulkIntro": "Vink de kandidaten aan die niet gekozen zijn. Ze worden geïnformeerd, hun scripts worden gearchiveerd, de klant ziet ze niet meer en je kunt ze opnieuw uitnodigen.",
+          "bulkCount": "{count} van {total} aangevinkt",
+          "bulkAll": "Alles aanvinken",
+          "bulkPending": "{count} aanmeldingen staan nog open. Sluit ze via het tabblad Aanmeldingen van de campagne; ze horen niet bij deze lijst.",
+          "bulkNone": "Er zijn geen kandidaten meer om te informeren.",
+          "resultSummary": "{told} geïnformeerd, {notTold} niet geïnformeerd.",
+          "outcomeTold": "Geïnformeerd",
+          "outcomeEnded": "Niet gekozen, niet geïnformeerd (er was nog niets laten weten)",
+          "outcomeRefused": "Ongewijzigd: {reason}",
+          "done": "Klaar",
+          "rPending": "Zijn of haar aanmelding staat nog open.",
+          "rNoAssignment": "Er is geen uitnodiging voor deze campagne.",
+          "rWrongState": "Hij of zij is geen kandidaat meer (geweigerd, geannuleerd of afgerond).",
+          "rInWork": "Het werk met hem of haar is begonnen. Gebruik het campagnebord.",
+          "rContract": "Er is een contract gekoppeld. Annuleer de opdracht op het bord.",
+          "rNeedsConfirm": "De klant heeft deze creator goedgekeurd. Bevestig om door te gaan.",
+          "rUnavailable": "Deze creator kon niet worden gewijzigd. Laad opnieuw en probeer het nog eens."
         }
       },
       "limit": {

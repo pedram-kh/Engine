@@ -24,6 +24,7 @@ import { useRoute, useRouter } from 'vue-router'
 
 import CreatorProfileDialog from '@/components/CreatorProfileDialog.vue'
 import { useAgencyStore } from '@/core/stores/useAgencyStore'
+import { useAuthStore } from '@/modules/auth/stores/useAuthStore'
 import { brandColorVar } from '@/modules/agency/composables/brandColor'
 import AgencyStatusPill from '@/modules/agency/components/AgencyStatusPill.vue'
 import { strategyApi } from '../api/strategy.api'
@@ -39,6 +40,8 @@ import {
 import { isGone, strategyErrorMessage } from '../strategyErrors'
 import { provideMarkets } from '../useMarkets'
 import CreatorDecisionDialog from './CreatorDecisionDialog.vue'
+import NotSelectedBulkDialog from './NotSelectedBulkDialog.vue'
+import NotSelectedDialog from './NotSelectedDialog.vue'
 import CreatorHistoryDialog from './CreatorHistoryDialog.vue'
 import CreatorPickerDialog from './CreatorPickerDialog.vue'
 import MarketTabs from './MarketTabs.vue'
@@ -55,6 +58,7 @@ const { t } = useI18n()
 const route = useRoute()
 const router = useRouter()
 const agencyStore = useAgencyStore()
+const auth = useAuthStore()
 const { scope, canDecide } = useStrategyContext()
 const dir = provideMarkets(() => props.summary)
 
@@ -271,6 +275,28 @@ const removeBody = computed(() => {
     : base
 })
 
+// PL-6.1 — "Tell them they were not selected". Admin and manager, and only with all five flags (`features.handoff`). The
+// buttons and the dialogs are zero-or-one lists, not `v-if`, so with the hand-off off the page has no extra node.
+const handoffOn = computed(() => auth.user?.attributes.features?.handoff === true)
+const canNotSelect = computed(() => handoffOn.value && canDecide.value)
+const notSelectedItems = computed<number[]>(() => (canNotSelect.value ? [1] : []))
+const notSelectedOpen = ref(false)
+const notSelectedFor = ref<WaveCreatorSlot | null>(null)
+function openNotSelected(row: WaveCreatorSlot): void {
+  notSelectedFor.value = row
+  notSelectedOpen.value = true
+}
+const bulkOpen = ref(false)
+function onNotSelectedDone(meta: { told: boolean; name: string }): void {
+  notice.value = t(
+    meta.told
+      ? 'app.strategy.creators.notSelected.told'
+      : 'app.strategy.creators.notSelected.endedNotTold',
+    { name: meta.name },
+  )
+  void reload()
+}
+
 const decisionOpen = ref(false)
 const decisionFor = ref<WaveCreatorSlot | null>(null)
 function openDecision(row: WaveCreatorSlot): void {
@@ -358,6 +384,19 @@ function onLinked(w: WaveResource): void {
           @click="notesOpen = true"
         >
           {{ t('app.strategy.notes.open', { count: noteCount }) }}
+        </v-btn>
+        <v-btn
+          v-for="n in notSelectedItems"
+          :key="n"
+          variant="outlined"
+          size="small"
+          class="step-btn"
+          prepend-icon="mdi-account-off-outline"
+          :disabled="loading || failed || !linked || market === ''"
+          data-test="creators-not-selected-all"
+          @click="bulkOpen = true"
+        >
+          {{ t('app.strategy.creators.notSelected.bulkAction') }}
         </v-btn>
         <v-btn
           v-if="linked"
@@ -493,6 +532,7 @@ function onLinked(w: WaveResource): void {
           :busy="busyIds.includes(row.id)"
           :can-manage="true"
           :can-decide="canDecide"
+          :can-not-select="canNotSelect"
           :scope="scope ?? undefined"
           :market="market"
           @persona="(id: string | null) => setPersona(row, id)"
@@ -501,6 +541,7 @@ function onLinked(w: WaveResource): void {
           @replace="openReplace(row)"
           @remove="askRemove(row)"
           @decide="openDecision(row)"
+          @not-selected="openNotSelected(row)"
           @history="openHistory(row)"
         />
         <button
@@ -544,6 +585,20 @@ function onLinked(w: WaveResource): void {
         :limits="limits"
         @saved="onDecided"
       />
+      <template v-for="n in notSelectedItems" :key="n">
+        <NotSelectedDialog
+          v-model="notSelectedOpen"
+          :scope="scope"
+          :row="notSelectedFor"
+          @done="onNotSelectedDone"
+        />
+        <NotSelectedBulkDialog
+          v-model="bulkOpen"
+          :scope="scope"
+          :markets="data?.markets ?? []"
+          @done="reload"
+        />
+      </template>
       <CreatorHistoryDialog v-model="historyOpen" :scope="scope" :row="historyFor" />
       <StrategyConfirmDialog
         v-model="removeOpen"

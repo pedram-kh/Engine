@@ -167,7 +167,8 @@
         "minChars": "Unesite najmanje 2 znaka za pretraživanje poruka.",
         "fromYou": "Vi",
         "inThreadWith": "u razgovoru s {name}"
-      }
+      },
+      "notToldYet": "Ovaj kreator još nije obaviješten. Čut će te kad se pošalje brief ili kad mu kažeš da nije odabran."
     },
     "nav": {
       "dashboard": "Upravljačka ploča",
@@ -2372,6 +2373,43 @@
           "personaInUse": "S ovom personom povezani su kreatori ({count}). Prvo ih povežite s drugom personom ili ni s jednom.",
           "slotCodeTaken": "Kod {code} već se koristi na ovom tržištu.",
           "removeBlockedInWork": "Kartica ovog kreatora na ploči je već u produkciji. Prvo vratite karticu natrag."
+        },
+        "notSelected": {
+          "action": "Obavijesti ih da nisu odabrani",
+          "bulkAction": "Svi preostali kandidati…",
+          "chip": "Nije odabran",
+          "notTold": "Još nije obaviješten",
+          "notToldHint": "Ovaj kreator još nije obaviješten. Čut će te kad se pošalje brief ili kad mu kažeš da nije odabran.",
+          "title": "Obavijesti ih da nisu odabrani",
+          "who": "{name} će e-poštom i u aplikaciji saznati da nije odabran/a za ovu kampanju.",
+          "whoSilent": "{name} dosad nije ni o čemu obaviješten/a. Sada će saznati da nije odabran/a.",
+          "happenScripts": "Njegovi scenariji u ovom valu arhiviraju se.",
+          "happenClient": "Klijent ga više ne vidi.",
+          "happenInvite": "Možeš ga ponovno pozvati kasnije.",
+          "note": "Poruka kreatoru (neobavezno)",
+          "noteHint": "Običan tekst, do {max} znakova. Kreator će je pročitati.",
+          "clientWarning": "Klijent je odobrio ovog kreatora.",
+          "clientConfirm": "Znam. Ipak obavijesti.",
+          "submit": "Obavijesti",
+          "told": "{name} je obaviješten/a da nije odabran/a.",
+          "endedNotTold": "{name} je premješten/a u Nije odabran. Nije bio/la ni o čemu obaviješten/a pa ništa nije poslano.",
+          "bulkIntro": "Označi kandidate koji nisu odabrani. Bit će obaviješteni, njihovi se scenariji arhiviraju, klijent ih više ne vidi i možeš ih ponovno pozvati.",
+          "bulkCount": "{count} od {total} označeno",
+          "bulkAll": "Označi sve",
+          "bulkPending": "{count} prijava još čeka. Zatvori ih na kartici Prijave u kampanji; nisu dio ovog popisa.",
+          "bulkNone": "Nema više kandidata za obavijest.",
+          "resultSummary": "{told} obaviješteno, {notTold} neobaviješteno.",
+          "outcomeTold": "Obaviješten",
+          "outcomeEnded": "Nije odabran, neobaviješten (nije bio ni o čemu obaviješten)",
+          "outcomeRefused": "Bez promjene: {reason}",
+          "done": "Gotovo",
+          "rPending": "Njegova prijava još čeka.",
+          "rNoAssignment": "Nema poziv u ovoj kampanji.",
+          "rWrongState": "Više nije kandidat (odbio, otkazano ili završeno).",
+          "rInWork": "Rad s njim je počeo. Umjesto toga koristi ploču kampanje.",
+          "rContract": "Priložen je ugovor. Umjesto toga otkaži zadatak na ploči.",
+          "rNeedsConfirm": "Klijent je odobrio ovog kreatora. Potvrdi za nastavak.",
+          "rUnavailable": "Ovaj kreator nije mogao biti promijenjen. Ponovno učitaj i pokušaj opet."
         }
       },
       "limit": {

@@ -109,6 +109,8 @@ export interface MountKitOptions {
   creatorsScripts?: boolean
   /** PL-4.1: `features.portal`. Left out the key is absent. */
   portal?: boolean
+  /** PL-6.1: `features.handoff`. Left out the key is absent. */
+  handoff?: boolean
   route?: string
 }
 
@@ -138,6 +140,7 @@ export async function mountWithApp(
                 ? {}
                 : { creators_scripts: options.creatorsScripts }),
               ...(options.portal === undefined ? {} : { portal: options.portal }),
+              ...(options.handoff === undefined ? {} : { handoff: options.handoff }),
             },
     },
   } as never

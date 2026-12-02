@@ -65,7 +65,21 @@ const CODE_KEYS: Record<string, string> = {
   'wave_script_image.delete_failed': 'app.strategy.scripts.errors.imageDeleteFailed',
   'wave_script_hook.deleted': 'app.strategy.scripts.hooks.goneTitle',
   'wave_creator.scripts_choice_required': 'app.strategy.scripts.errors.choiceRequired',
+  // PL-6.1: why "not selected" was refused, in plain words.
+  'not_selected.pending_application': 'app.strategy.creators.notSelected.rPending',
+  'not_selected.no_assignment': 'app.strategy.creators.notSelected.rNoAssignment',
+  'not_selected.wrong_state': 'app.strategy.creators.notSelected.rWrongState',
+  'not_selected.in_work': 'app.strategy.creators.notSelected.rInWork',
+  'not_selected.contract_attached': 'app.strategy.creators.notSelected.rContract',
+  'not_selected.needs_confirmation': 'app.strategy.creators.notSelected.rNeedsConfirm',
+  'not_selected.unavailable': 'app.strategy.creators.notSelected.rUnavailable',
+  'not_selected.email': 'app.strategy.creators.notSelected.rUnavailable',
   forbidden: 'app.strategy.errors.forbidden',
+}
+
+/** The i18n key that says, in plain words, why one creator was not changed (the codes the server puts in a result row). */
+export function notSelectedReasonKey(code: string | null): string {
+  return CODE_KEYS[code ?? ''] ?? 'app.strategy.creators.notSelected.rUnavailable'
 }
 
 /**

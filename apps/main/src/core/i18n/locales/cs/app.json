@@ -167,7 +167,8 @@
         "minChars": "Pro hledání ve zprávách zadejte alespoň 2 znaky.",
         "fromYou": "Vy",
         "inThreadWith": "v konverzaci s {name}"
-      }
+      },
+      "notToldYet": "Tento tvůrce zatím nebyl informován. Ozveme se mu, až bude odeslán brief nebo až mu sdělíte, že nebyl vybrán."
     },
     "nav": {
       "dashboard": "Řídicí panel",
@@ -2372,6 +2373,43 @@
           "personaInUse": "K této personě jsou přiřazeni tvůrci ({count}). Nejprve je přiřaďte k jiné personě nebo k žádné.",
           "slotCodeTaken": "Kód {code} se na tomto trhu už používá.",
           "removeBlockedInWork": "Karta tohoto tvůrce je na nástěnce už ve výrobě. Nejprve kartu vraťte zpět."
+        },
+        "notSelected": {
+          "action": "Sdělit, že nebyli vybráni",
+          "bulkAction": "Všichni zbývající kandidáti…",
+          "chip": "Nevybráno",
+          "notTold": "Zatím neinformován",
+          "notToldHint": "Tento tvůrce zatím nebyl informován. Ozveme se mu, až bude odeslán brief nebo až mu sdělíte, že nebyl vybrán.",
+          "title": "Sdělit, že nebyli vybráni",
+          "who": "{name} se e-mailem i v aplikaci dozví, že nebyl(a) pro tuto kampaň vybrán(a).",
+          "whoSilent": "{name} zatím nebyl(a) o ničem informován(a). Nyní se dozví, že nebyl(a) vybrán(a).",
+          "happenScripts": "Jeho scénáře v této vlně se archivují.",
+          "happenClient": "Klient jej už neuvidí.",
+          "happenInvite": "Můžete jej později pozvat znovu.",
+          "note": "Poznámka pro tvůrce (volitelná)",
+          "noteHint": "Prostý text, nejvýše {max} znaků. Tvůrce si ji přečte.",
+          "clientWarning": "Klient tohoto tvůrce schválil.",
+          "clientConfirm": "Vím. Přesto mu to sdělit.",
+          "submit": "Sdělit",
+          "told": "{name} byl(a) informován(a), že nebyl(a) vybrán(a).",
+          "endedNotTold": "{name} byl(a) přesunut(a) do Nevybráno. O ničem nebyl(a) informován(a), proto nebylo nic odesláno.",
+          "bulkIntro": "Zaškrtněte kandidáty, kteří nebyli vybráni. Dozvědí se to, jejich scénáře se archivují, klient je už neuvidí a můžete je znovu pozvat.",
+          "bulkCount": "Zaškrtnuto {count} z {total}",
+          "bulkAll": "Zaškrtnout vše",
+          "bulkPending": "{count} přihlášek stále čeká. Uzavřete je na kartě Přihlášky v kampani; v tomto seznamu nejsou.",
+          "bulkNone": "Nezbývají žádní kandidáti k informování.",
+          "resultSummary": "{told} informováno, {notTold} neinformováno.",
+          "outcomeTold": "Informován(a)",
+          "outcomeEnded": "Nevybráno, neinformován(a) (o ničem nebyl(a) informován(a))",
+          "outcomeRefused": "Beze změny: {reason}",
+          "done": "Hotovo",
+          "rPending": "Jeho přihláška stále čeká.",
+          "rNoAssignment": "Nemá v této kampani pozvánku.",
+          "rWrongState": "Už není kandidátem (odmítl, zrušeno nebo dokončeno).",
+          "rInWork": "Práce s ním už začala. Použijte tabuli kampaně.",
+          "rContract": "Je připojena smlouva. Zrušte zakázku na tabuli.",
+          "rNeedsConfirm": "Klient tohoto tvůrce schválil. Pokračujte potvrzením.",
+          "rUnavailable": "Tohoto tvůrce nelze změnit. Načtěte stránku znovu a zkuste to znovu."
         }
       },
       "limit": {

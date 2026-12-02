@@ -465,4 +465,38 @@ describe.each([['web', false]])('ChatPanel AH-119 A6 (%s)', (_label, native) => 
     )
     wrapper.unmount()
   })
+
+  it('PL-6.1: an accepted applicant who has not been told yet: the composer is disabled and says why (read and write)', async () => {
+    const refused = new ApiError({
+      status: 422,
+      code: 'message.creator_not_revealed',
+      message: 'x',
+    })
+    const readTransport = makeTransport({ list: vi.fn().mockRejectedValue(refused) })
+    const read = await mountPanel(readTransport)
+    expect(read.get('[data-test="chat-not-told"]').text()).toContain(
+      'This creator has not been told yet. They hear from you when the brief is sent or when you tell them they were not selected.',
+    )
+    expect(
+      read.find('[data-test="chat-compose-body"] textarea').attributes('disabled'),
+    ).toBeDefined()
+    expect(read.get('[data-test="chat-send"]').attributes('disabled')).toBeDefined()
+
+    // the same on a write: the first send is refused, and the composer then says why
+    const writeTransport = makeTransport({ send: vi.fn().mockRejectedValue(refused) })
+    const write = await mountPanel(writeTransport)
+    expect(write.find('[data-test="chat-not-told"]').exists()).toBe(false)
+    await write.get('[data-test="chat-compose-body"] textarea').setValue('hi')
+    await write.get('[data-test="chat-send"]').trigger('click')
+    await flushPromises()
+    expect(write.find('[data-test="chat-not-told"]').exists()).toBe(true)
+  })
+
+  it('PL-6.1: an ordinary thread has no not-told line and an enabled composer', async () => {
+    const wrapper = await mountPanel(makeTransport())
+    expect(wrapper.find('[data-test="chat-not-told"]').exists()).toBe(false)
+    expect(
+      wrapper.find('[data-test="chat-compose-body"] textarea').attributes('disabled'),
+    ).toBeUndefined()
+  })
 })

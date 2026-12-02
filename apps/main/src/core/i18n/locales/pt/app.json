@@ -167,7 +167,8 @@
         "minChars": "Escreva pelo menos 2 caracteres para pesquisar mensagens.",
         "fromYou": "Você",
         "inThreadWith": "na conversa com {name}"
-      }
+      },
+      "notToldYet": "Este criador ainda não foi avisado. Ele ouvirá de ti quando o briefing for enviado ou quando lhe disseres que não foi selecionado."
     },
     "nav": {
       "dashboard": "Painel",
@@ -2372,6 +2373,43 @@
           "personaInUse": "Há criadores associados a esta persona ({count}). Associa-os primeiro a outra persona ou a nenhuma.",
           "slotCodeTaken": "O código {code} já é usado neste mercado.",
           "removeBlockedInWork": "O cartão deste criador já está em produção no quadro. Recua primeiro o cartão."
+        },
+        "notSelected": {
+          "action": "Avisar que não foram selecionados",
+          "bulkAction": "Todos os candidatos restantes…",
+          "chip": "Não selecionado",
+          "notTold": "Ainda sem aviso",
+          "notToldHint": "Este criador ainda não foi avisado. Ele ouvirá de ti quando o briefing for enviado ou quando lhe disseres que não foi selecionado.",
+          "title": "Avisar que não foram selecionados",
+          "who": "{name} será avisado(a), por e-mail e na app, de que não foi selecionado(a) para esta campanha.",
+          "whoSilent": "{name} não recebeu qualquer aviso até agora. Será agora avisado(a) de que não foi selecionado(a).",
+          "happenScripts": "Os guiões dele(a) nesta vaga são arquivados.",
+          "happenClient": "O cliente deixa de o(a) ver.",
+          "happenInvite": "Podes convidá-lo(a) de novo mais tarde.",
+          "note": "Nota para o criador (opcional)",
+          "noteHint": "Texto simples, até {max} caracteres. O criador vai lê-la.",
+          "clientWarning": "O cliente aprovou este criador.",
+          "clientConfirm": "Sei. Avisar na mesma.",
+          "submit": "Avisar",
+          "told": "{name} foi avisado(a) de que não foi selecionado(a).",
+          "endedNotTold": "{name} passou para Não selecionado. Não tinha recebido qualquer aviso, por isso nada foi enviado.",
+          "bulkIntro": "Assinala os candidatos que não foram selecionados. São avisados, os guiões deles são arquivados, o cliente deixa de os ver e podes convidá-los de novo.",
+          "bulkCount": "{count} de {total} assinalados",
+          "bulkAll": "Assinalar todos",
+          "bulkPending": "{count} candidaturas continuam pendentes. Fecha-as no separador Candidaturas da campanha; não fazem parte desta lista.",
+          "bulkNone": "Já não há candidatos para avisar.",
+          "resultSummary": "{told} avisados, {notTold} sem aviso.",
+          "outcomeTold": "Avisado",
+          "outcomeEnded": "Não selecionado, sem aviso (não tinha recebido qualquer aviso)",
+          "outcomeRefused": "Sem alteração: {reason}",
+          "done": "Concluído",
+          "rPending": "A candidatura dele(a) continua pendente.",
+          "rNoAssignment": "Não tem convite nesta campanha.",
+          "rWrongState": "Já não é candidato (recusou, cancelado ou concluído).",
+          "rInWork": "O trabalho com ele(a) já começou. Usa antes o quadro da campanha.",
+          "rContract": "Há um contrato anexado. Cancela antes a atribuição no quadro.",
+          "rNeedsConfirm": "O cliente aprovou este criador. Confirma para continuar.",
+          "rUnavailable": "Não foi possível alterar este criador. Recarrega e tenta de novo."
         }
       },
       "limit": {
