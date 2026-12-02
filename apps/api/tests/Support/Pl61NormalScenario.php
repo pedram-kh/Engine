@@ -39,6 +39,8 @@ final class Pl61NormalScenario
     /** @var array<string, string> */
     private static array $ulids = [];
 
+    private static ?string $brandSlug = null;
+
     /**
      * @param  string  $flags  'off', 'four' or 'all'
      * @return array<string, mixed>
@@ -71,6 +73,7 @@ final class Pl61NormalScenario
 
         $agency = Agency::factory()->createOne(['name' => 'Bright Harbour']);
         $brand = Brand::factory()->forAgency($agency->id)->createOne(['name' => 'Bolt Food']);
+        self::$brandSlug = $brand->slug;
         $factory = $wave ? Campaign::factory()->forWave() : Campaign::factory();
         $campaign = $factory->listed()->createOne(['agency_id' => $agency->id, 'brand_id' => $brand->id, 'name' => 'Spring wave', 'budget_currency' => 'EUR']);
         $admin = User::factory()->agencyAdmin($agency)->createOne(['name' => 'Ana Admin', 'email' => 'ana@example.test']);
@@ -254,10 +257,10 @@ final class Pl61NormalScenario
         return $out;
     }
 
-    /** The faker-made brand slug inside a logo path (`/brands/<slug>/logo/`), the same rule for the run and the golden file. */
+    /** The brand slug in the golden file (recorded at `15e742e3`), turned into the same placeholder the run uses. */
     public static function scrubBrandSlug(string $text): string
     {
-        return preg_replace('#/brands/[^/"\s]+/logo/#', '/brands/BRAND/logo/', $text) ?? $text;
+        return str_replace('saunders-ltd-90058', 'BRAND', $text);
     }
 
     /**
@@ -322,9 +325,11 @@ final class Pl61NormalScenario
         }, $text) ?? $text;
         $text = preg_replace('/\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}:\d{2}(\.\d+)?(Z|[+-]\d{2}:\d{2})?/', 'TS', $text) ?? $text;
 
-        // The brand factory builds its logo path from a faker slug, which depends on how many random values the test process has
-        // drawn before (whole-suite order); the slug is not what is compared.
-        $text = self::scrubBrandSlug($text);
+        // The brand factory makes its slug with `fake()->unique()`, whose memory lasts for the whole test process, so the slug
+        // depends on what ran before (whole-suite order). It shows in the logo path and the website address; it is not compared.
+        if (self::$brandSlug !== null) {
+            $text = str_replace(self::$brandSlug, 'BRAND', $text);
+        }
 
         return preg_replace('/\?X-Amz-[^"\s]*/', '?SIGNED', $text) ?? $text;
     }
