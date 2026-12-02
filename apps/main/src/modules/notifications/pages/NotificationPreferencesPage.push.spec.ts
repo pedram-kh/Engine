@@ -77,14 +77,16 @@ function envelope(
   }
 }
 
-function mountPage(userType: UserType = 'creator') {
+const ALL_FLAGS = { waves: true, strategy: true, creators_scripts: true, portal: true }
+
+function mountPage(userType: UserType = 'creator', features: Record<string, boolean> = {}) {
   const pinia = createPinia()
   setActivePinia(pinia)
   const auth = useAuthStore()
   auth.user = {
     id: '01USERULIDXXXXXXXXXXXXXXXXX',
     type: 'users',
-    attributes: { name: 'Test', email: 't@example.com', user_type: userType },
+    attributes: { name: 'Test', email: 't@example.com', user_type: userType, features },
   } as never
 
   const i18n = createI18n({
@@ -180,7 +182,7 @@ describe('push column — native (push available)', () => {
 
   it('never shows a push cell to an agency user', async () => {
     vi.mocked(notificationsApi.getPreferences).mockResolvedValue(envelope())
-    const wrapper = mountPage('agency_user')
+    const wrapper = mountPage('agency_user', ALL_FLAGS)
     await flushPromises()
 
     expect(wrapper.findAll('[data-test$="-push"]')).toHaveLength(0)

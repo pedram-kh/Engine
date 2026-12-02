@@ -246,10 +246,35 @@ describe('AH-051 relation notifications', () => {
   })
 })
 
+describe('PL-5.1 A4: the client-activity preference rows', () => {
+  const CLIENT = [
+    'wave_client_answer.recorded',
+    'wave_client_comment.posted',
+    'wave_client_answer.card_not_moved',
+  ]
+  const types = (options?: { clientPortal?: boolean }): string[] =>
+    preferenceGroupsForRole('agency', options).flatMap((g) => g.types.map((t) => t.type))
+
+  it('are not offered by default, so with a flag off the page is what it was before PL-5', () => {
+    expect(preferenceGroupsForRole('agency').map((g) => g.group)).not.toContain('client_portal')
+    for (const type of CLIENT) expect(types()).not.toContain(type)
+    expect(types({ clientPortal: false })).toEqual(types())
+  })
+
+  it('are offered, and only to agency users, when asked for', () => {
+    for (const type of CLIENT) expect(types({ clientPortal: true })).toContain(type)
+    expect(
+      preferenceGroupsForRole('creator', { clientPortal: true })
+        .flatMap((g) => g.types.map((t) => t.type))
+        .filter((t) => CLIENT.includes(t)),
+    ).toEqual([])
+  })
+})
+
 describe('AH-101 preference matrix registry', () => {
   /** Every (type, channel) pair the registry offers as a SWITCH, for a role. */
   function switches(role: 'creator' | 'agency'): string[] {
-    return preferenceGroupsForRole(role).flatMap((group) =>
+    return preferenceGroupsForRole(role, { clientPortal: true }).flatMap((group) =>
       group.types.flatMap((view) => view.channels.map((channel) => `${view.type}::${channel}`)),
     )
   }

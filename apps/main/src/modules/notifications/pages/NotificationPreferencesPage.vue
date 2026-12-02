@@ -52,6 +52,7 @@ import { useI18n } from 'vue-i18n'
 import { useMobileShell } from '@/composables/useMobileShell'
 import { pushChannelAvailable } from '@/core/platform/push/pushChannelAvailable'
 import { useAuthStore } from '@/modules/auth/stores/useAuthStore'
+import { shareEntries } from '@/modules/strategy/clientShareLogic'
 
 import { notificationsApi } from '../api/notifications.api'
 import PushStateRow from '../components/PushStateRow.vue'
@@ -78,6 +79,8 @@ const { isMobile } = useMobileShell()
 const preferenceGroups = computed(() =>
   preferenceGroupsForRole(recipientRoleForUserType(user.value?.attributes.user_type ?? 'creator'), {
     includeNativeOnly: pushChannelAvailable(),
+    // PL-5.1 A4: the client-activity rows exist only while all four flags are on.
+    clientPortal: shareEntries(user.value?.attributes.features).length > 0,
   }),
 )
 

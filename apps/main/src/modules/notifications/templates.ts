@@ -517,6 +517,11 @@ export interface PreferenceGroupOptions {
    * page passes `pushChannelAvailable()`.
    */
   includeNativeOnly?: boolean
+  /**
+   * PL-5.1 A4: offer the `client_portal` group (what the brand's people do on a shared wave). Default `false`: with any of the four
+   * flags off the page is exactly as it was before PL-5. The page passes `shareEntries(features).length > 0`.
+   */
+  clientPortal?: boolean
 }
 
 /** A prefs-UI group with the live types (for one recipient role) it contains. */
@@ -552,7 +557,7 @@ export function preferenceGroupsForRole(
   role: NotificationRecipientRole,
   options: PreferenceGroupOptions = {},
 ): NotificationPreferenceGroupView[] {
-  const { includeNativeOnly = false } = options
+  const { includeNativeOnly = false, clientPortal = false } = options
   const keep = (channel: NotificationChannel): boolean =>
     includeNativeOnly || !NATIVE_ONLY_CHANNELS.includes(channel)
 
@@ -567,6 +572,9 @@ export function preferenceGroupsForRole(
       continue
     }
     if (definition.recipient !== role && definition.recipient !== 'both') {
+      continue
+    }
+    if (preference.group === 'client_portal' && !clientPortal) {
       continue
     }
     const existing = byGroup.get(preference.group) ?? []

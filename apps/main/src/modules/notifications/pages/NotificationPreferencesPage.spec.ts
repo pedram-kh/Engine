@@ -42,14 +42,16 @@ function envelope(
   }
 }
 
-function mountPage(userType: UserType = 'creator') {
+const ALL_FLAGS = { waves: true, strategy: true, creators_scripts: true, portal: true }
+
+function mountPage(userType: UserType = 'creator', features: Record<string, boolean> = {}) {
   const pinia = createPinia()
   setActivePinia(pinia)
   const auth = useAuthStore()
   auth.user = {
     id: '01USERULIDXXXXXXXXXXXXXXXXX',
     type: 'users',
-    attributes: { name: 'Test', email: 't@example.com', user_type: userType },
+    attributes: { name: 'Test', email: 't@example.com', user_type: userType, features },
   } as never
 
   const i18n = createI18n({
@@ -149,9 +151,25 @@ describe('NotificationPreferencesPage', () => {
     wrapper.unmount()
   })
 
+  it('A4: with any of the four flags off an agency user sees the five types of before PL-5 and no client group', async () => {
+    vi.mocked(notificationsApi.getPreferences).mockResolvedValue(envelope())
+    for (const off of ['waves', 'strategy', 'creators_scripts', 'portal']) {
+      const wrapper = mountPage('agency_user', { ...ALL_FLAGS, [off]: false })
+      await flushPromises()
+      expect(wrapper.findAll('[data-test^="prefs-type-"]'), off).toHaveLength(5)
+      expect(wrapper.find('[data-test="prefs-group-client_portal"]').exists(), off).toBe(false)
+      expect(wrapper.findAll('[data-test^="prefs-toggle-"]'), off).toHaveLength(7)
+      wrapper.unmount()
+    }
+    const bare = mountPage('agency_user')
+    await flushPromises()
+    expect(bare.find('[data-test="prefs-group-client_portal"]').exists()).toBe(false)
+    bare.unmount()
+  })
+
   it('role filter — an AGENCY user sees 8 types / 12 toggles (assignment + jobs board + messaging w/ digest + client portal)', async () => {
     vi.mocked(notificationsApi.getPreferences).mockResolvedValue(envelope())
-    const wrapper = mountPage('agency_user')
+    const wrapper = mountPage('agency_user', ALL_FLAGS)
     await flushPromises()
 
     expect(wrapper.findAll('[data-test^="prefs-type-"]')).toHaveLength(8)
@@ -337,7 +355,7 @@ describe('NotificationPreferencesPage', () => {
 
     it('offers no email cell for the agency-inviter mails (Q3 — a dead control on that page)', async () => {
       vi.mocked(notificationsApi.getPreferences).mockResolvedValue(envelope())
-      const agency = mountPage('agency_user')
+      const agency = mountPage('agency_user', ALL_FLAGS)
       await flushPromises()
 
       for (const type of ['assignment.draft_submitted', 'assignment.contracted']) {
