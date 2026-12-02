@@ -246,7 +246,9 @@ describe('i18n notifications.* — en/pt/it parity + only-8-templated invariant'
  */
 describe('notifications prefs role-partition — single live-set source of truth', () => {
   const creatorTypes = preferenceGroupsForRole('creator').flatMap((g) => g.types.map((t) => t.type))
-  const agencyTypes = preferenceGroupsForRole('agency').flatMap((g) => g.types.map((t) => t.type))
+  const agencyTypes = preferenceGroupsForRole('agency', { clientPortal: true }).flatMap((g) =>
+    g.types.map((t) => t.type),
+  )
 
   /** Live, rendered, and deliberately not user-mutable (AH-051 D7). */
   const ALWAYS_ON_TYPES: readonly string[] = [
@@ -332,7 +334,7 @@ describe('notifications prefs role-partition — single live-set source of truth
   it('the digest channel is exposed ONLY for the messaging types (D-10 honest channel lift)', () => {
     const rows = [
       ...preferenceGroupsForRole('creator'),
-      ...preferenceGroupsForRole('agency'),
+      ...preferenceGroupsForRole('agency', { clientPortal: true }),
     ].flatMap((g) => g.types)
 
     const withDigest = rows.filter((r) => r.channels.includes('digest')).map((r) => r.type)
@@ -346,7 +348,7 @@ describe('notifications prefs role-partition — single live-set source of truth
   it('the email channel is exposed only where the backend guard exists (AH-101)', () => {
     const rows = [
       ...preferenceGroupsForRole('creator'),
-      ...preferenceGroupsForRole('agency'),
+      ...preferenceGroupsForRole('agency', { clientPortal: true }),
     ].flatMap((g) => g.types)
 
     const withEmail = rows.filter((r) => r.channels.includes('email')).map((r) => r.type)

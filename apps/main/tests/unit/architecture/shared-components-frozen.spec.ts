@@ -93,8 +93,9 @@ const FROZEN_COMPONENTS: ReadonlyArray<readonly [string, string]> = [
     '4f521041689f0a54156821b92db43c8faab301e4cd71ac7e78c0373ddd4449da',
   ],
   [
+    // PL-5.1 A4: the client-activity rows are offered only while all four flags are on (`clientPortal` option, default off) — intended edit, hash re-pinned; the flag-off DOM is the pre-PL-5 one, proved by the agency walk (126/126) and NotificationPreferencesPage.spec.
     'apps/main/src/modules/notifications/pages/NotificationPreferencesPage.vue',
-    '92c3c0748f308e0af6b5059fcfc5903b7d4f5677bf4f643767a248c39d06768f',
+    '718dd4ea321a5df4d467d7231ae12936687a63657072cac7355a6f27f13fd3a7',
   ],
   [
     'apps/main/src/modules/notifications/pages/NotificationsPage.vue',
