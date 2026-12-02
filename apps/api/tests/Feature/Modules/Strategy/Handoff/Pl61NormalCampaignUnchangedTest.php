@@ -24,7 +24,7 @@ uses(TestCase::class, RefreshDatabase::class);
 
 function golden61(): array
 {
-    return json_decode((string) file_get_contents(base_path('tests/Fixtures/pl61-normal-golden.json')), true, 512, JSON_THROW_ON_ERROR);
+    return json_decode(Pl61NormalScenario::scrubBrandSlug((string) file_get_contents(base_path('tests/Fixtures/pl61-normal-golden.json'))), true, 512, JSON_THROW_ON_ERROR);
 }
 
 // A8 rows 3 to 10 and 14 to 17 for the invite, accept, decline, re-invite, apply, message, jobs, chat, push, draft and board paths.
@@ -43,7 +43,13 @@ it('reproduces the story of 15e742e3 step by step, including the query counts', 
     expect(array_keys($actual['steps']))->toBe(array_keys($expected['steps']));
     foreach ($expected['steps'] as $name => $step) {
         foreach (['status', 'body', 'mails', 'in_app', 'chat', 'queries'] as $part) {
-            expect($actual['steps'][$name][$part])->toEqual($step[$part], "$key: step $name: $part");
+            $got = $actual['steps'][$name][$part];
+            $want = $step[$part];
+            if ($name === 'agency_board') {
+                $got = Pl61NormalScenario::canonicalBoard($got);
+                $want = Pl61NormalScenario::canonicalBoard($want);
+            }
+            expect($got)->toEqual($want, "$key: step $name: $part");
         }
     }
     expect($actual['final_rows'])->toEqual($expected['final_rows'])

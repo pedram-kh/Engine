@@ -254,6 +254,42 @@ final class Pl61NormalScenario
         return $out;
     }
 
+    /** The faker-made brand slug inside a logo path (`/brands/<slug>/logo/`), the same rule for the run and the golden file. */
+    public static function scrubBrandSlug(string $text): string
+    {
+        return preg_replace('#/brands/[^/"\s]+/logo/#', '/brands/BRAND/logo/', $text) ?? $text;
+    }
+
+    /**
+     * The board answers its automations in no stated order (no ORDER BY), so on Postgres the order follows the table's physical
+     * layout, which depends on what ran before in the same database. The comparison therefore puts the automations in event
+     * order and leaves out their own id and target column id (both are numbered by order of appearance); what each automation
+     * does (event, action, enabled, condition) is still compared. Applied to the run and to the golden file alike.
+     */
+    public static function canonicalBoard(mixed $value): mixed
+    {
+        if (! is_array($value)) {
+            return $value;
+        }
+        $value = array_map(self::canonicalBoard(...), $value);
+        if (array_is_list($value)) {
+            $slots = array_keys(array_filter($value, static fn ($v): bool => is_array($v) && ($v['type'] ?? null) === 'board_automations'));
+            $items = array_map(static function (int $i) use ($value): array {
+                $item = $value[$i];
+                $item['id'] = 'AUTOMATION';
+                unset($item['attributes']['target_column_id']);
+
+                return $item;
+            }, $slots);
+            usort($items, static fn (array $a, array $b): int => strcmp((string) ($a['attributes']['event_key'] ?? ''), (string) ($b['attributes']['event_key'] ?? '')));
+            foreach ($slots as $n => $slot) {
+                $value[$slot] = $items[$n];
+            }
+        }
+
+        return $value;
+    }
+
     /** @param  mixed  $value */
     private static function norm($value, ?string $key = null): mixed
     {
@@ -285,6 +321,10 @@ final class Pl61NormalScenario
             return self::$ulids[$m[0]] ??= 'ULID'.(count(self::$ulids) + 1);
         }, $text) ?? $text;
         $text = preg_replace('/\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}:\d{2}(\.\d+)?(Z|[+-]\d{2}:\d{2})?/', 'TS', $text) ?? $text;
+
+        // The brand factory builds its logo path from a faker slug, which depends on how many random values the test process has
+        // drawn before (whole-suite order); the slug is not what is compared.
+        $text = self::scrubBrandSlug($text);
 
         return preg_replace('/\?X-Amz-[^"\s]*/', '?SIGNED', $text) ?? $text;
     }
