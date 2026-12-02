@@ -473,6 +473,7 @@ test('A3 and A4: a picture shows its own comment count, and the viewer opens wit
   const card = concept(anna, 'One Order, No Drama')
   const badge = card.locator('[data-test="cv-tiles"] [data-test="cv-badge"]').first()
   const own = Number((await badge.getAttribute('data-count')) ?? '0')
+  expect(own, 'the first picture of this concept has comments of its own').toBeGreaterThan(0)
   await card.locator('[data-test="cv-tile"]').first().click()
   const viewer = anna.locator('[data-test="cv-viewer"]')
   await expect(viewer.locator('[data-test="cv-group-open"]')).toContainText(String(own))
