@@ -242,7 +242,9 @@ it('pins the portal route table: every route under api/v1/portal is known, and e
 });
 
 it('no route outside the portal names the portal guard or the portal gate, and no route uses Sanctum token auth', function (): void {
+    $checked = 0;
     foreach (Route::getRoutes()->getRoutes() as $route) {
+        $checked++;
         $uri = $route->uri();
         $mw = implode('|', array_map(static fn ($m): string => is_string($m) ? $m : 'closure', $route->gatherMiddleware()));
         $isPortal = $uri === 'api/v1/portal' || str_starts_with($uri, 'api/v1/portal/');
@@ -253,6 +255,7 @@ it('no route outside the portal names the portal guard or the portal gate, and n
         }
         expect($mw)->not->toContain('auth:sanctum');
     }
+    expect($checked)->toBeGreaterThan(300); // a loop over nothing would pass every check above
     expect(config('sanctum.guard'))->toBe(['web', 'web_admin']); // unchanged by PL-4: the portal guard is not in it
 });
 

@@ -154,6 +154,8 @@ it('R-D: every creator-facing route, called as the accepted-but-hidden creator, 
         $a['application']->refresh()->responded_at?->toIso8601String(),
     ]);
 
+    expect(count($needles))->toBeGreaterThanOrEqual(3);
+
     foreach ($hidden as $label => $result) {
         foreach ($needles as $needle) {
             expect(str_contains($result['body'], $needle))->toBeFalse("{$label} leaks {$needle}");
@@ -179,7 +181,9 @@ it('R-D (Stage 2): the agency-only `not_told_yet` signal is on no creator route,
 
     foreach ([$a, $b] as $who) {
         Pl61Fixtures::allFlags();
-        foreach (sweep(Pl61Current::test(), $who['user'], $base) as $label => $result) {
+        $swept = sweep(Pl61Current::test(), $who['user'], $base);
+        expect(count($swept))->toBeGreaterThan(20);
+        foreach ($swept as $label => $result) {
             expect(str_contains($result['body'], 'not_told_yet'))->toBeFalse($label);
         }
     }

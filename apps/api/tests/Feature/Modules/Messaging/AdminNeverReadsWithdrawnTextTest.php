@@ -54,6 +54,7 @@ it('has no HTTP resource or controller outside the revision service naming them 
         'Models/Message.php',
         'Models/RelationshipMessage.php',
     ];
+    $scanned = 0;
     foreach (phpFilesUnder(app_path('Modules/Messaging')) as $file) {
         $relative = str_replace(app_path('Modules/Messaging').'/', '', $file);
         if (in_array($relative, $allowed, true) || str_contains($file, '/Database/')) {
@@ -61,7 +62,9 @@ it('has no HTTP resource or controller outside the revision service naming them 
         }
         $source = codeWithoutComments($file);
         expect($source)->not->toContain('original_body')->and($source)->not->toContain('deleted_body');
+        $scanned++;
     }
+    expect($scanned)->toBeGreaterThan(20);
 });
 
 it('never selects them in the search service, the inbox query or the resources', function (): void {

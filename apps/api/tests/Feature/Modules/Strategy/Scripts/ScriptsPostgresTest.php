@@ -379,11 +379,14 @@ it('P1: nothing the database holds is a derived value: no stored line number, no
         expect($columns)->not->toContain('number');
         expect($columns)->not->toContain('code');
         expect($columns)->not->toContain('letter');
+        $uniques = 0;
         foreach (Schema::getIndexes($table) as $index) {
             if ($index['unique']) {
+                $uniques++;
                 expect($index['columns'])->not->toContain('position');
             }
         }
+        expect($uniques)->toBeGreaterThanOrEqual(1); // the ulid key at least: the loop looked at real indexes
     }
 });
 
