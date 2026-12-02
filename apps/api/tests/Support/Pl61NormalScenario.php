@@ -203,7 +203,9 @@ final class Pl61NormalScenario
         foreach (['campaign_assignments', 'campaign_applications', 'creator_availability_blocks', 'messages', 'message_threads'] as $table) {
             $schema[$table] = [
                 'columns' => Schema::getColumnListing($table),
-                'indexes' => collect(Schema::getIndexes($table))->map(fn ($i) => $i['name'].':'.implode(',', $i['columns']))->sort()->values()->all(),
+                // Postgres only: an expression index (the messages full-text index, made by an older migration for that engine) lists no
+                // columns and does not exist on sqlite; it is left out so one golden serves both engines.
+                'indexes' => collect(Schema::getIndexes($table))->filter(fn ($i) => $i['columns'] !== [])->map(fn ($i) => ($i['primary'] ? 'primary' : $i['name']).':'.implode(',', $i['columns']))->sort()->values()->all(),
             ];
         }
 
@@ -234,7 +236,7 @@ final class Pl61NormalScenario
                         str_contains($type, 'CampaignAssignment') => $assignment,
                         str_contains($type, 'User') => null,
                         $type === 'int' => 100,
-                        $type === 'string' => $param->getName() === 'agreedFeeCurrency' ? 'EUR' : 'reason',
+                        $type === 'string' => str_ends_with(strtolower($param->getName()), 'currency') ? 'EUR' : 'reason',
                         str_contains($type, 'string') => null,
                         str_contains($type, 'array') => str_starts_with($type, '?') ? null : [],
                         default => $param->isDefaultValueAvailable() ? $param->getDefaultValue() : null,
