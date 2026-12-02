@@ -23,6 +23,7 @@ import {
   setFlags,
   shareState,
   signInThroughPage,
+  waveBase,
 } from './kit'
 
 /**
@@ -66,6 +67,10 @@ async function open(page: Page, section: string, extra = ''): Promise<void> {
   await page.locator('[data-test="cv-wave"]').waitFor()
   await page.waitForLoadState('networkidle')
 }
+
+/** C1: the Creators tab is the cards; Lucia's answer bar is on her card. */
+const luciaBar = (page: Page): Locator =>
+  page.locator('[data-test="cv-creator"]', { hasText: 'Lucia' }).locator('[data-test="cv-answer"]')
 
 const concept = (page: Page, title: string): Locator =>
   page.locator('[data-test="cv-concept"]', { hasText: title })
@@ -152,8 +157,7 @@ test('the second client person overrides the first; both stay in the history', a
 
 test('a double click writes one answer', async () => {
   await open(anna, 'creators')
-  await anna.locator('[data-test="cv-pick"]', { hasText: 'Lucia' }).click()
-  const bar = anna.locator('[data-test="cv-creator"] [data-test="cv-answer"]')
+  const bar = luciaBar(anna)
   await expect(bar).toHaveAttribute('data-standing', 'approved')
   await bar.locator('[data-test="cv-answer-undo"]').dblclick()
   await expect(bar).toHaveAttribute('data-standing', 'awaiting')
@@ -168,27 +172,21 @@ test('a double click writes one answer', async () => {
 
 test('suggest another asks for a reason; another person sees it', async () => {
   await open(anna, 'creators')
-  await anna.locator('[data-test="cv-pick"]', { hasText: 'Lucia' }).click()
-  const bar = anna.locator('[data-test="cv-creator"] [data-test="cv-answer"]')
+  const bar = luciaBar(anna)
   await bar.locator('[data-test="cv-answer-negative"]').click()
   await expect(bar.locator('[data-test="cv-answer-send"]')).toBeDisabled()
   await bar.locator('[data-test="cv-answer-reason"]').fill('A creator from Košice, please.')
   await bar.locator('[data-test="cv-answer-send"]').click()
   await expect(bar).toHaveAttribute('data-standing', 'negative')
   await open(ben, 'creators')
-  await ben.locator('[data-test="cv-pick"]', { hasText: 'Lucia' }).click()
-  await expect(ben.locator('[data-test="cv-creator"] [data-test="cv-answer-text"]')).toContainText(
+  await expect(luciaBar(ben).locator('[data-test="cv-answer-text"]')).toContainText(
     'asked for another creator',
   )
   await both(ben, 'creator-suggest-another')
   // Put it back: Anna approves again.
   await open(anna, 'creators')
-  await anna.locator('[data-test="cv-pick"]', { hasText: 'Lucia' }).click()
-  await anna.locator('[data-test="cv-creator"] [data-test="cv-answer-approve"]').click()
-  await expect(anna.locator('[data-test="cv-creator"] [data-test="cv-answer"]')).toHaveAttribute(
-    'data-standing',
-    'approved',
-  )
+  await luciaBar(anna).locator('[data-test="cv-answer-approve"]').click()
+  await expect(luciaBar(anna)).toHaveAttribute('data-standing', 'approved')
 })
 
 test('a script: request changes needs a reason; a section can be approved or sent back', async () => {
@@ -219,8 +217,9 @@ test('comments: write, reply, edit, delete, resolve on a concept; plain text; li
   await card.locator('[data-test="cv-comments-toggle"]').click()
   await expect(card.locator('[data-test="cv-thread"]').first()).toBeVisible()
   await expect(card.locator('[data-test="cv-comments-open"]')).toBeVisible()
-  await card.locator('[data-test="cv-composer-input"]').fill(`E2E ${HOSTILE}`)
-  await card.locator('[data-test="cv-composer-send"]').click()
+  const whole = card.locator('[data-test="cv-group"][data-part="whole"]')
+  await whole.locator('[data-test="cv-composer-input"]').fill(`E2E ${HOSTILE}`)
+  await whole.locator('[data-test="cv-composer-send"]').click()
   const mine = card.locator('[data-test="cv-comment"]', { hasText: 'E2E' })
   await expect(mine.locator('[data-test="cv-comment-body"]')).toHaveText(`E2E ${HOSTILE}`)
   await mine.locator('[data-test="cv-comment-edit"]').click()
@@ -232,51 +231,90 @@ test('comments: write, reply, edit, delete, resolve on a concept; plain text; li
   await card.locator('[data-test="cv-reply-input"]').fill('A reply')
   await card.locator('[data-test="cv-reply-send"]').click()
   await expect(thread.locator('[data-test="cv-comment-body"]').last()).toHaveText('A reply')
-  await thread.locator('[data-test="cv-thread-resolve"]').click()
-  await expect(thread.locator('[data-test="cv-thread-resolved"]')).toBeVisible()
   await both(anna, 'concept-comments')
+  // B3: Resolve is on the thread; a resolved thread collapses under "Resolved n" and can be opened and reopened.
+  const openBefore = Number(
+    ((await whole.locator('[data-test="cv-group-open"]').textContent()) ?? '').replace(/\D/g, ''),
+  )
+  await thread.locator('[data-test="cv-thread-resolve"]').click()
+  await expect(whole.locator('[data-test="cv-thread"]', { hasText: 'E2E edited' })).toHaveCount(0)
+  await expect(whole.locator('[data-test="cv-group-open"]')).toContainText(String(openBefore - 1))
+  await whole.locator('[data-test="cv-group-resolved"]').click()
+  const back = whole.locator('[data-test="cv-thread"]', { hasText: 'E2E edited' })
+  await expect(back.locator('[data-test="cv-thread-resolved"]')).toBeVisible()
+  await back.locator('[data-test="cv-thread-reopen"]').click()
+  await expect(whole.locator('[data-test="cv-group-open"]')).toContainText(String(openBefore))
   await mine.locator('[data-test="cv-comment-delete"]').click()
   await card.locator('[data-test="cv-delete-yes"]').click()
   await expect(card.locator('[data-test="cv-comment-deleted"]').first()).toBeVisible()
   expect(dialogs).toBe(0)
 })
 
-test('comments on a creator, a script, a script line and a picture', async () => {
+/** B3/B4: write a new comment in the group of one part, from its badge; the badge then counts it. */
+async function writeInGroup(
+  box: Locator,
+  badge: Locator,
+  part: string,
+  text: string,
+): Promise<void> {
+  const before = Number((await badge.getAttribute('data-count')) ?? '0')
+  await badge.click()
+  const group = box.locator(`[data-test="cv-group"][data-part="${part}"]`)
+  await expect(group).toBeVisible()
+  await group.locator('[data-test="cv-composer-input"]').fill(text)
+  await group.locator('[data-test="cv-composer-send"]').click()
+  await expect(group.locator('[data-test="cv-comment-body"]', { hasText: text })).toBeVisible()
+  await expect(badge).toHaveAttribute('data-count', String(before + 1))
+}
+
+test('comments on a creator, a script, a script line and a picture: per part, from the badge on the thing itself', async () => {
   await open(anna, 'creators')
-  await anna.locator('[data-test="cv-pick"]', { hasText: 'Lucia' }).click()
-  const cc = anna.locator('[data-test="cv-creator"] [data-test="cv-comments"]').first()
-  await cc.locator('[data-test="cv-comments-toggle"]').click()
-  await cc.locator('[data-test="cv-composer-input"]').fill('E2E on a creator')
-  await cc.locator('[data-test="cv-composer-send"]').click()
-  await expect(cc.locator('[data-test="cv-comment-body"]').last()).toHaveText('E2E on a creator')
+  const card = anna.locator('[data-test="cv-creator"]', { hasText: 'Lucia' })
+  await writeInGroup(
+    card.locator('[data-test="cv-comments"]'),
+    card.locator('[data-test="cv-badge"][data-part="whole"]').first(),
+    'whole',
+    'E2E on a creator',
+  )
 
   await open(anna, 'scripts')
   await anna.locator('[data-test="cv-script-pick"]').first().click()
-  const hook = anna.locator('[data-test="cv-hook"] [data-test="cv-comments"]').first()
-  await hook.locator('[data-test="cv-comments-toggle"]').click()
-  await hook.locator('[data-test="cv-composer-input"]').fill('E2E on a hook')
-  await hook.locator('[data-test="cv-composer-send"]').click()
-  await expect(hook.locator('[data-test="cv-comment-body"]').last()).toHaveText('E2E on a hook')
-  const line = anna.locator('[data-test="cv-line"] [data-test="cv-comments"]').first()
-  await line.locator('[data-test="cv-comments-toggle"]').click()
-  await line.locator('[data-test="cv-composer-input"]').fill('E2E on a line')
-  await line.locator('[data-test="cv-composer-send"]').click()
-  await expect(line.locator('[data-test="cv-comment-body"]').last()).toHaveText('E2E on a line')
-  const whole = anna.locator('[data-test="cv-script"] > [data-test="cv-comments"]')
-  await whole.locator('[data-test="cv-comments-toggle"]').click()
-  await whole.locator('[data-test="cv-composer-input"]').fill('E2E on the script')
-  await whole.locator('[data-test="cv-composer-send"]').click()
-  await expect(whole.locator('[data-test="cv-comment-body"]').last()).toHaveText(
+  const box = anna.locator('[data-test="cv-script"] > [data-test="cv-comments"]')
+  const hook = anna.locator('[data-test="cv-hook"]').first()
+  const hookPart =
+    (await hook.locator('[data-test="cv-badge"]').first().getAttribute('data-part')) ?? ''
+  expect(hookPart).toMatch(/^hook:/)
+  await writeInGroup(box, hook.locator('[data-test="cv-badge"]').first(), hookPart, 'E2E on a hook')
+  const line = anna.locator('[data-test="cv-line"]').first()
+  const linePart =
+    (await line.locator('[data-test="cv-badge"]').first().getAttribute('data-part')) ?? ''
+  expect(linePart).toMatch(/^line:/)
+  await writeInGroup(box, line.locator('[data-test="cv-badge"]').first(), linePart, 'E2E on a line')
+  // The group headings name the part, and the whole script has its own group.
+  await expect(box.locator('[data-test="cv-group-title"]', { hasText: 'Hook A' })).toBeVisible()
+  await expect(box.locator('[data-test="cv-group-title"]', { hasText: /Line \d+/ })).toBeVisible()
+  await writeInGroup(
+    box,
+    anna.locator('[data-test="cv-script"] [data-test="cv-badge"][data-part="whole"]').first(),
+    'whole',
     'E2E on the script',
   )
   await both(anna, 'script-comments')
 
-  // A picture: from its tile, in the viewer.
+  // A picture: from its tile badge, in the viewer; the viewer's panel sits beside it, not over it.
   await open(anna, 'concepts')
-  const card = concept(anna, 'One Order, No Drama')
-  await card.locator('[data-test="cv-tile-comment"]').first().click()
+  const concept1 = concept(anna, 'One Order, No Drama')
+  // The badge on the picture opens that picture's group in the concept's comments.
+  await concept1.locator('[data-test="cv-tiles"] [data-test="cv-badge"]').first().click()
+  await expect(
+    concept1.locator('[data-test="cv-group-title"]', { hasText: 'Picture 1' }),
+  ).toBeVisible()
+  await concept1.locator('[data-test="cv-tile"]').first().click()
   const viewer = anna.locator('[data-test="cv-viewer"]')
   await expect(viewer).toBeVisible()
+  const pic = await viewer.locator('[data-test="cv-viewer-stage"]').boundingBox()
+  const panel = await viewer.locator('[data-test="cv-viewer-comments"]').boundingBox()
+  expect(pic && panel && pic.x + pic.width <= panel.x + 1).toBe(true)
   await viewer.locator('[data-test="cv-composer-input"]').fill('E2E on a picture')
   await viewer.locator('[data-test="cv-composer-send"]').click()
   await expect(viewer.locator('[data-test="cv-comment-body"]').last()).toHaveText(
@@ -286,9 +324,10 @@ test('comments on a creator, a script, a script line and a picture', async () =>
   await anna.keyboard.press('Escape')
   await expect(viewer).toHaveCount(0)
   // Open, close, quick reopen.
-  await card.locator('[data-test="cv-tile-comment"]').first().click()
+  const tile = concept1.locator('[data-test="cv-tile"]').first()
+  await tile.click()
   await anna.keyboard.press('Escape')
-  await card.locator('[data-test="cv-tile-comment"]').first().click()
+  await tile.click()
   await expect(viewer).toBeVisible()
   await anna.keyboard.press('Escape')
 })
@@ -332,6 +371,149 @@ test('another brand, an unshared item and a foreign comment id all answer the sa
       request_id: rid,
     }),
   ).toEqual([404, fixed])
+})
+
+/** Where a section is opened in a given market (the shared `open` uses Slovakia). */
+async function openIn(page: Page, section: string, market: string): Promise<void> {
+  await page.goto(`/b/${key}/w/${I.wave}?section=${section}&market=${market}`)
+  await page.locator('[data-test="cv-wave"]').waitFor()
+  await page.waitForLoadState('networkidle')
+}
+
+test('A1: "Request changes" with a reason and "Undo" work on Personas and Matrix in every market, and one person may undo another\'s answer', async () => {
+  const st = await shareState(agent, I)
+  const nor = st.markets.find((m: { code: string }) => m.code === 'NOR' || m.code === 'NO')?.id
+  expect(nor).toBeTruthy()
+  for (const section of ['personas', 'matrix']) {
+    for (const market of [nor as string, sk]) {
+      await openIn(anna, section, market)
+      const sec = anna.locator('[data-test="cv-section-answer"]')
+      await expect(sec).toBeVisible()
+      const bar = sec.locator('[data-test="cv-answer"]')
+      if ((await bar.getAttribute('data-standing')) !== 'awaiting') {
+        await sec.locator('[data-test="cv-answer-undo"]').click()
+        await expect(bar).toHaveAttribute('data-standing', 'awaiting')
+      }
+      await sec.locator('[data-test="cv-answer-negative"]').click()
+      await sec.locator('[data-test="cv-answer-reason"]').fill(`A1 ${section} ${market}`)
+      await sec.locator('[data-test="cv-answer-send"]').click()
+      await expect(bar, `${section} ${market} request changes`).toHaveAttribute(
+        'data-standing',
+        'negative',
+      )
+      await sec.locator('[data-test="cv-answer-undo"]').click()
+      await expect(bar, `${section} ${market} undo`).toHaveAttribute('data-standing', 'awaiting')
+    }
+  }
+  // Ben answers the Slovakia matrix; Anna undoes it (any client person answers for the brand) and the history keeps both.
+  await openIn(ben, 'matrix', sk)
+  await ben.locator('[data-test="cv-section-answer"] [data-test="cv-answer-approve"]').click()
+  await expect(
+    ben.locator('[data-test="cv-section-answer"] [data-test="cv-answer"]'),
+  ).toHaveAttribute('data-standing', 'approved')
+  await openIn(anna, 'matrix', sk)
+  const bar = anna.locator('[data-test="cv-section-answer"] [data-test="cv-answer"]')
+  await expect(bar).toHaveAttribute('data-standing', 'approved')
+  await anna.locator('[data-test="cv-section-answer"] [data-test="cv-answer-undo"]').click()
+  await expect(bar).toHaveAttribute('data-standing', 'awaiting')
+  await both(anna, 'a1-matrix-undo')
+})
+
+test('A5 and C5: the answer-bar buttons use the design colours in every state; Undo is a secondary button; the creator row is one tidy row', async () => {
+  await open(anna, 'concepts')
+  const approve = concept(anna, 'The Fair Price Feast').locator('[data-test="cv-answer-approve"]')
+  await expect(approve).toBeVisible()
+  const colours = await approve.evaluate((el) => {
+    const cs = getComputedStyle(el)
+    const label = getComputedStyle(el.querySelector('span:not(.mdi)') ?? el)
+    return { color: cs.color, bg: cs.backgroundColor, label: label.color }
+  })
+  // The label is the button's own colour (dark on the green), never an orange or red inherited from the state.
+  expect(colours.label).toBe(colours.color)
+  const [r, g, b] = (colours.color.match(/\d+/g) ?? []).map(Number)
+  expect(r! + g! + b!).toBeLessThan(200)
+
+  await open(anna, 'creators')
+  const lucia = luciaBar(anna)
+  await expect(lucia).toBeVisible()
+  const boxes = await lucia
+    .locator(
+      '[data-test="cv-answer-text"], [data-test="cv-answer-undo"], [data-test="cv-answer-negative"]',
+    )
+    .evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().top)))
+  expect(boxes.length).toBeGreaterThanOrEqual(3)
+  expect(Math.max(...boxes) - Math.min(...boxes)).toBeLessThan(24)
+  const undo = lucia.locator('[data-test="cv-answer-undo"]')
+  expect(await undo.evaluate((el) => getComputedStyle(el).borderTopWidth)).not.toBe('0px')
+})
+
+test('C2 and C3: "Your approval" rows are one line each; the cards are two independent columns wide and one column narrow', async () => {
+  await open(anna, 'concepts')
+  const rows = anna.locator('[data-test="cv-overview"] li')
+  const heights = await rows.evaluateAll((els) =>
+    els.map((e) => Math.round(e.getBoundingClientRect().height)),
+  )
+  expect(heights.length).toBeGreaterThan(1)
+  expect(Math.max(...heights) - Math.min(...heights)).toBeLessThan(6)
+  expect(await anna.locator('.cv-concepts__col').count()).toBe(2)
+  const tops = await anna
+    .locator('.cv-concepts__col')
+    .evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().top)))
+  expect(Math.abs(tops[0]! - tops[1]!)).toBeLessThan(4)
+  await anna.setViewportSize({ width: 390, height: 844 })
+  await expect(anna.locator('.cv-concepts__col')).toHaveCount(1)
+  await expect(
+    anna.locator('[data-test="cv-overview-summary"], [data-test="cv-overview"]').first(),
+  ).toBeVisible()
+  await anna.setViewportSize({ width: 1600, height: 900 })
+})
+
+test('A3 and A4: a picture shows its own comment count, and the viewer opens with that picture only', async () => {
+  await open(anna, 'concepts')
+  const card = concept(anna, 'One Order, No Drama')
+  const badge = card.locator('[data-test="cv-tiles"] [data-test="cv-badge"]').first()
+  const own = Number((await badge.getAttribute('data-count')) ?? '0')
+  await card.locator('[data-test="cv-tile"]').first().click()
+  const viewer = anna.locator('[data-test="cv-viewer"]')
+  await expect(viewer.locator('[data-test="cv-group-open"]')).toContainText(String(own))
+  await expect(viewer.locator('[data-test="cv-thread"]')).toHaveCount(own)
+  await anna.keyboard.press('Escape')
+})
+
+test('D1: sharing switched off while writing: the typed text is not thrown away, and it is there when sharing is back', async () => {
+  const text = 'D1 a reason typed while the section was shared'
+  await open(anna, 'concepts')
+  const card = concept(anna, 'Late-night Bites')
+  const bar = card.locator('[data-test="cv-answer"]')
+  if ((await bar.getAttribute('data-standing')) !== 'awaiting') {
+    await card.locator('[data-test="cv-answer-undo"]').click()
+    await expect(bar).toHaveAttribute('data-standing', 'awaiting')
+  }
+  await card.locator('[data-test="cv-answer-negative"]').click()
+  await card.locator('[data-test="cv-answer-reason"]').fill(text)
+  const off = await agent.send('PUT', `${waveBase(I)}/client-sharing/sections`, {
+    section: 'concepts',
+    market: sk,
+    shared: false,
+  })
+  expect(off.status).toBe(200)
+  await card.locator('[data-test="cv-answer-send"]').click()
+  await expect(anna.locator('[data-test="cv-gone"]')).toContainText('What you typed is kept')
+  await both(anna, 'd1-gone-while-writing')
+  const on = await agent.send('PUT', `${waveBase(I)}/client-sharing/sections`, {
+    section: 'concepts',
+    market: sk,
+    shared: true,
+  })
+  expect(on.status).toBe(200)
+  // In-app change (not a reload): the page keeps what was typed while it stays open.
+  await anna.locator('[data-test="cv-market"]').nth(1).click()
+  await anna.locator('[data-test="cv-market"]').nth(0).click()
+  await anna.locator('[data-test="cv-tab-concepts"]').click()
+  await expect(
+    concept(anna, 'Late-night Bites').locator('[data-test="cv-answer-reason"]'),
+  ).toHaveValue(text)
+  await concept(anna, 'Late-night Bites').locator('[data-test="cv-answer-cancel"]').click()
 })
 
 test('internal notes and their replies never reach the page or any response', async () => {

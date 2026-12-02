@@ -178,6 +178,7 @@ function hasText(m: Record<string, string>): boolean {
           <span class="cv-script__label">{{ t('cv.script.label') }}</span>
           <h3 class="cv-script__title" data-test="cv-script-title">
             {{ t('cv.script.title', { name: data.creator_name, number: data.number }) }}
+            <CommentBadge part="whole" :label="t('cv.comments.part.script')" />
           </h3>
           <p v-if="briefLine" class="cv-muted" data-test="cv-script-brief">{{ briefLine }}</p>
           <p class="cv-faint" data-test="cv-script-sent">

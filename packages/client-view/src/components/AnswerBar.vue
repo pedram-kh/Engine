@@ -46,10 +46,11 @@ const { t, locale } = useI18n()
 const intent = useIntent()
 const uid = Math.random().toString(36).slice(2, 9)
 const busy = ref(false)
-const asking = ref(false)
 const notice = ref<'stale' | 'rate' | 'invalid' | 'failed' | null>(null)
 const memoKey = computed(() => `answer:${JSON.stringify(props.target)}`)
 const reason = ref(keptText.get(memoKey.value))
+// A card that was drawn again (the page changed from one column to two, a newer version arrived) opens the form again when text was typed.
+const asking = ref(reason.value !== '')
 const MAX = 1000
 const preview = computed(() => props.api.actions === undefined)
 const locked = computed(() => preview.value || props.disabled === true || busy.value)

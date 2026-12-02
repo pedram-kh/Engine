@@ -307,6 +307,111 @@ test('phone width: every agency screen reads on 390', async ({ browser }) => {
   await ctx.close()
 })
 
+test('B1, B2, B4, A4, C6: the agency comments are grouped under headings, the badges count what is on the thing, the composer is readable, the concept header is tidy', async ({
+  browser,
+}) => {
+  const [ctx, page] = await session(browser, admin)
+  await openConcepts(page)
+  const one = card(page, 'One Order, No Drama')
+
+  // C6: one status pill (not a pill per thing), the number on one line, a normal Send button.
+  const number = one.locator('[data-test="concept-number"]')
+  const lineHeight = await number.evaluate((e) => parseFloat(getComputedStyle(e).lineHeight) || 16)
+  expect((await number.boundingBox())!.height).toBeLessThan(lineHeight * 2.2)
+  expect(
+    await one.locator('[data-test="concept-status"], [data-test="concept-pill-changed"]').count(),
+  ).toBe(1)
+
+  // B2: the badge on the whole concept shows how many comments are open on it.
+  const whole = one.locator('[data-test="cv-badge"][data-part="whole"]').first()
+  await expect(whole).toBeVisible()
+  const picture = one.locator('[data-test="cv-badge"][data-part^="pic:"]').first()
+  await expect(picture, 'the picture carries its own badge on the agency side').toBeVisible()
+  const pictureCount = Number((await picture.getAttribute('data-count')) ?? '0')
+  expect(pictureCount).toBeGreaterThan(0)
+
+  // B1 + A4: grouped, headed, and the picture's comments are under the picture's own heading.
+  await one.locator('[data-test="cv-comments-toggle"]').click()
+  const box = one.locator('[data-test="cv-comments"]')
+  const groups = box.locator('[data-test="cv-group"]')
+  expect(await groups.count()).toBeGreaterThanOrEqual(2)
+  for (const g of await groups.all()) {
+    await expect(g.locator('[data-test="cv-group-title"]')).not.toBeEmpty()
+  }
+  const pictureGroup = box.locator(
+    `[data-test="cv-group"][data-part="${await picture.getAttribute('data-part')}"]`,
+  )
+  await expect(pictureGroup.locator('[data-test="cv-group-open"]')).toContainText(
+    String(pictureCount),
+  )
+
+  // B4: text in the composer is readable against its own background (not dark on dark).
+  const input = box.locator('[data-test="cv-composer-input"]').first()
+  await input.scrollIntoViewIfNeeded()
+  const [fg, bg] = await input.evaluate((e) => {
+    const rgb = (c: string) => (c.match(/[\d.]+/g) ?? []).slice(0, 3).map(Number)
+    const lum = (c: number[]) => 0.2126 * c[0]! + 0.7152 * c[1]! + 0.0722 * c[2]!
+    const s = getComputedStyle(e)
+    let el: Element | null = e
+    let back = rgb(s.backgroundColor)
+    while (el && (s.backgroundColor === 'rgba(0, 0, 0, 0)' || back.length === 0)) {
+      el = el.parentElement
+      if (!el) break
+      const c = getComputedStyle(el).backgroundColor
+      if (c !== 'rgba(0, 0, 0, 0)') back = rgb(c)
+      break
+    }
+    return [lum(rgb(s.color)), lum(back.length ? back : [255, 255, 255])]
+  })
+  expect(Math.abs(fg! - bg!)).toBeGreaterThan(80)
+  await page.screenshot({ path: `${SHOTS}/a-comments-grouped-1600.png`, fullPage: true })
+  await ctx.close()
+})
+
+test('A2: a manager (not an admin) is not offered "Remove text"; an admin is', async ({
+  browser,
+}) => {
+  const [sctx, spage] = await session(browser, staff)
+  await openConcepts(spage)
+  const sone = card(spage, 'One Order, No Drama')
+  await sone.locator('[data-test="cv-comments-toggle"]').click()
+  await expect(sone.locator('[data-test="cv-comments"]')).toBeVisible()
+  await expect(sone.locator('[data-test="cv-comment-remove-text"]')).toHaveCount(0)
+  await sctx.close()
+  const [ctx, page] = await session(browser, admin)
+  await openConcepts(page)
+  const one = card(page, 'One Order, No Drama')
+  await one.locator('[data-test="cv-comments-toggle"]').click()
+  await expect(one.locator('[data-test="cv-comment-remove-text"]').first()).toBeVisible()
+  await ctx.close()
+})
+
+test('C7 and C8: a client answer on the board says so, and a card that did not move says why', async ({
+  browser,
+}) => {
+  const res = await admin.send('GET', '/me/notifications')
+  const rows = (
+    res.json.data as Array<{
+      attributes: { notification_type: string; data: Record<string, unknown> }
+    }>
+  ).map((r) => r.attributes)
+  const client = rows.filter((r) => r.notification_type.startsWith('wave_client_'))
+  expect(client.length).toBeGreaterThan(0)
+  for (const r of client) {
+    const raw = JSON.stringify(r.data)
+    expect(raw).not.toContain('the colours are too cold')
+    expect(raw).not.toContain('can the hook be a question')
+  }
+  const [ctx, page] = await session(browser, admin)
+  await page.goto(`${MAIN}/brands/${I.bolt}/waves/${I.wave}`)
+  await page.waitForLoadState('networkidle')
+  await page.locator('[data-test="notification-bell-btn"]').first().click()
+  const panel = page.locator('[data-test="notification-list"]').first()
+  await expect(panel).toContainText(/Anna|Ben/)
+  await page.screenshot({ path: `${SHOTS}/a-notification-lines-1600.png` })
+  await ctx.close()
+})
+
 test('flags: with the portal flag, or the creators-and-scripts flag, off, none of the client parts is on the page', async ({
   browser,
   request,
