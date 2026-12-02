@@ -50,6 +50,8 @@ final class Pl61NormalScenario
         self::$ulids = [];
         CarbonImmutable::setTestNow('2026-12-02 10:00:00');
         fake()->seed(20261202);
+        // The mail text carries the application name; the golden file was recorded with the developer's `.env` ("Catalyst Engine"), CI has none.
+        config(['app.name' => 'Catalyst Engine']);
         Mail::fake();
 
         $arm = static function () use ($flags): void {

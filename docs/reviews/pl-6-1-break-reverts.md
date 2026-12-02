@@ -45,3 +45,4 @@ Note on R-D: "remove the filter from one read at a time" does not apply as worde
 | S12 | The walk seeder's silent applicant is accepted through the product | accept replaced by reject | 2 failed | restored |
 | P3 | The flag allowlist pin | (the pin test itself compares the list; a missing entry fails it) | not separately reverted | n/a |
 | S10 (CI fix) | The faker brand slug is not compared | the slug replacement in `Pl61NormalScenario::scrub` switched off | S10 story tests red when `Campaigns` runs first (the CI failure reproduced); green again with it on |
+| S10 (CI fix) | The application name is pinned for the mail text | the `config(["app.name"])` line off, empty `.env` | 5 of 7 S10 tests red (the CI failure reproduced); green with it on |
