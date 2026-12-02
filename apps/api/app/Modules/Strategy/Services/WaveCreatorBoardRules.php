@@ -70,7 +70,7 @@ final class WaveCreatorBoardRules
             return $none;
         }
         if ($stage === 'selected') {
-            return self::move($locked, $slot, $assignment, $card, 'invited', 'wave_creator.reverted', $trigger, $actor);
+            return self::move($locked, $slot, $assignment, $card, 'invited', $latest->status === CreatorDecisionStatus::SuggestAnother ? 'wave_creator.suggested_another' : 'wave_creator.reverted', $trigger, $actor);
         }
         if ($stage !== null && in_array($stage, ['filming', 'submitted', 'in_edits', 'client_review', 'approved'], true)) {
             return ['moved' => false, 'card_not_moved' => self::CARD_NOT_MOVED_BEYOND_SELECTED];
@@ -90,7 +90,7 @@ final class WaveCreatorBoardRules
         $stage = $card->column?->stage_key;
 
         if ($stage === 'selected') {
-            self::move($locked, $slot, $assignment, $card, 'invited', 'wave_creator.reverted', self::TRIGGER_REMOVE, $actor);
+            self::move($locked, $slot, $assignment, $card, 'invited', 'wave_creator.removed', self::TRIGGER_REMOVE, $actor);
         }
     }
 

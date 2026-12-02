@@ -862,7 +862,9 @@
             "from": "da",
             "to": "a",
             "whySelected": "creator approvato e invito accettato",
-            "whyReverted": "approvazione ritirata o cambiata, torna a Invitato"
+            "whyReverted": "il cliente ha ritirato l’approvazione, torna a Invitato",
+            "whySuggestedAnother": "il cliente ha chiesto un altro creator, torna a Invitato",
+            "whyRemoved": "il creator è stato tolto dall’ondata, torna a Invitato"
           }
         },
         "wave": {
@@ -2711,6 +2713,15 @@
           },
           "badge": {
             "waiting": "In attesa"
+          }
+        },
+        "board": {
+          "approved": "Script: {approved} su {count} approvati",
+          "none": "Script: ancora nessuno",
+          "client": {
+            "approved": "Cliente: approvato",
+            "not_this_one": "Cliente: non questo",
+            "awaiting": "Cliente: in attesa"
           }
         }
       },

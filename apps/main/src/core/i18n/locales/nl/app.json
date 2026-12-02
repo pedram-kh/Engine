@@ -862,7 +862,9 @@
             "from": "van",
             "to": "naar",
             "whySelected": "creator goedgekeurd en uitnodiging geaccepteerd",
-            "whyReverted": "goedkeuring ingetrokken of gewijzigd, terug naar Uitgenodigd"
+            "whyReverted": "de klant heeft de goedkeuring ingetrokken, terug naar Uitgenodigd",
+            "whySuggestedAnother": "de klant wil een andere creator, terug naar Uitgenodigd",
+            "whyRemoved": "de creator is uit de wave gehaald, terug naar Uitgenodigd"
           }
         },
         "wave": {
@@ -2711,6 +2713,15 @@
           },
           "badge": {
             "waiting": "Wacht"
+          }
+        },
+        "board": {
+          "approved": "Scripts: {approved} van {count} goedgekeurd",
+          "none": "Scripts: nog geen",
+          "client": {
+            "approved": "Klant: goedgekeurd",
+            "not_this_one": "Klant: deze niet",
+            "awaiting": "Klant: wacht"
           }
         }
       },

@@ -118,6 +118,8 @@ export interface BoardCardResource {
     in_wave?: boolean
     /** PL-3.3: present only on a wave board with all flags on, for a creator in the wave: live scripts and how many are Approved. */
     scripts_progress?: { approved: number; total: number }
+    /** PL-5.1 C8: the client's current answer on this creator; only for a creator put forward to the client. */
+    client_answer?: 'approved' | 'not_this_one' | 'awaiting'
   }
   relationships: {
     column: {

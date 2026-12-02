@@ -862,7 +862,9 @@
             "from": "de",
             "to": "a",
             "whySelected": "creador aprobado e invitación aceptada",
-            "whyReverted": "aprobación retirada o cambiada, vuelve a Invitado"
+            "whyReverted": "el cliente retiró la aprobación, vuelve a Invitado",
+            "whySuggestedAnother": "el cliente pidió otro creador, vuelve a Invitado",
+            "whyRemoved": "el creador se quitó de la oleada, vuelve a Invitado"
           }
         },
         "wave": {
@@ -2711,6 +2713,15 @@
           },
           "badge": {
             "waiting": "En espera"
+          }
+        },
+        "board": {
+          "approved": "Guiones: {approved} de {count} aprobados",
+          "none": "Guiones: aún ninguno",
+          "client": {
+            "approved": "Cliente: aprobado",
+            "not_this_one": "Cliente: este no",
+            "awaiting": "Cliente: pendiente"
           }
         }
       },

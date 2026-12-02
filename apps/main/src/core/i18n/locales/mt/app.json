@@ -862,7 +862,9 @@
             "from": "from",
             "to": "to",
             "whySelected": "il-kreatur approvat u l-istedina aċċettata",
-            "whyReverted": "approvazzjoni rtirata jew mibdula, lura għal Mistiedna"
+            "whyReverted": "il-klijent irtira l-approvazzjoni, lura għal Mistedna",
+            "whySuggestedAnother": "il-klijent talab ħallieq ieħor, lura għal Mistedna",
+            "whyRemoved": "il-ħallieq tneħħa mill-mewġa, lura għal Mistedna"
           }
         },
         "wave": {
@@ -2711,6 +2713,15 @@
           },
           "badge": {
             "waiting": "Qed tistenna"
+          }
+        },
+        "board": {
+          "approved": "Skripts: {approved} minn {count} approvati",
+          "none": "Skripts: għad m’hemm xejn",
+          "client": {
+            "approved": "Klijent: approvat",
+            "not_this_one": "Klijent: mhux dan",
+            "awaiting": "Klijent: qed jistenna"
           }
         }
       },

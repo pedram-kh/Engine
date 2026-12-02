@@ -862,7 +862,9 @@
             "from": "z",
             "to": "do",
             "whySelected": "tvorca schválený a pozvánka prijatá",
-            "whyReverted": "schválenie stiahnuté alebo zmenené, späť do Pozvaných"
+            "whyReverted": "klient stiahol schválenie, späť do Pozvaní",
+            "whySuggestedAnother": "klient chce iného tvorcu, späť do Pozvaní",
+            "whyRemoved": "tvorca bol z vlny odstránený, späť do Pozvaní"
           }
         },
         "wave": {
@@ -2711,6 +2713,15 @@
           },
           "badge": {
             "waiting": "Čaká sa"
+          }
+        },
+        "board": {
+          "approved": "Skripty: {approved} z {count} schválených",
+          "none": "Skripty: zatiaľ žiadne",
+          "client": {
+            "approved": "Klient: schválené",
+            "not_this_one": "Klient: nie tento",
+            "awaiting": "Klient: čaká"
           }
         }
       },

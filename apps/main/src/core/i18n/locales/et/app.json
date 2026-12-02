@@ -862,7 +862,9 @@
             "from": "from",
             "to": "to",
             "whySelected": "looja kinnitatud ja kutse vastu võetud",
-            "whyReverted": "kinnitus tagasi võetud või muudetud, tagasi Kutsutud"
+            "whyReverted": "klient võttis kinnituse tagasi, tagasi staatusesse Kutsutud",
+            "whySuggestedAnother": "klient soovib teist loojat, tagasi staatusesse Kutsutud",
+            "whyRemoved": "looja eemaldati lainest, tagasi staatusesse Kutsutud"
           }
         },
         "wave": {
@@ -2711,6 +2713,15 @@
           },
           "badge": {
             "waiting": "Ootel"
+          }
+        },
+        "board": {
+          "approved": "Stsenaariumid: {approved} / {count} kinnitatud",
+          "none": "Stsenaariumid: veel pole",
+          "client": {
+            "approved": "Klient: kinnitatud",
+            "not_this_one": "Klient: mitte see",
+            "awaiting": "Klient: ootab"
           }
         }
       },

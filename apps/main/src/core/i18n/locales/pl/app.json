@@ -862,7 +862,9 @@
             "from": "z",
             "to": "do",
             "whySelected": "twórca zatwierdzony i zaproszenie przyjęte",
-            "whyReverted": "zatwierdzenie wycofane lub zmienione, powrót do Zaproszonych"
+            "whyReverted": "klient wycofał zatwierdzenie, wraca do Zaproszeni",
+            "whySuggestedAnother": "klient chce innego twórcy, wraca do Zaproszeni",
+            "whyRemoved": "twórcę usunięto z fali, wraca do Zaproszeni"
           }
         },
         "wave": {
@@ -2711,6 +2713,15 @@
           },
           "badge": {
             "waiting": "Oczekuje"
+          }
+        },
+        "board": {
+          "approved": "Skrypty: {approved} z {count} zatwierdzonych",
+          "none": "Skrypty: jeszcze brak",
+          "client": {
+            "approved": "Klient: zatwierdzony",
+            "not_this_one": "Klient: nie ten",
+            "awaiting": "Klient: czeka"
           }
         }
       },

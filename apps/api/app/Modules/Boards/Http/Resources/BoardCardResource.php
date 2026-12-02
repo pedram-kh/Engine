@@ -62,6 +62,8 @@ final class BoardCardResource extends JsonResource
                 ...($this->inWave($request, $card) === null ? [] : ['in_wave' => $this->inWave($request, $card)]),
                 // PL-3.3 — present ONLY for a creator in the wave of a wave board with all flags on.
                 ...(($progress = WaveScriptProgress::forCreator($request, $card->assignment?->creator_id)) === null ? [] : ['scripts_progress' => $progress]),
+                // PL-5.1 C8 — the client's current answer on the creator, only for a creator put forward to the client.
+                ...(($client = WaveScriptProgress::clientAnswerFor($request, $card->assignment?->creator_id)) === null ? [] : ['client_answer' => $client]),
             ],
             // PL-1.2 — the label on a wave board's cards: present ONLY when the card's column is a wave column
             // (it carries a stage key) and the assignment is still at the invite stage. Absent on a normal board and

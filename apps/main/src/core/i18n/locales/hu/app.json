@@ -862,7 +862,9 @@
             "from": "from",
             "to": "to",
             "whySelected": "az alkotó jóváhagyva és a meghívás elfogadva",
-            "whyReverted": "a jóváhagyás visszavonva vagy módosítva, vissza a Meghívottakhoz"
+            "whyReverted": "az ügyfél visszavonta a jóváhagyást, vissza a Meghívva oszlopba",
+            "whySuggestedAnother": "az ügyfél másik alkotót kért, vissza a Meghívva oszlopba",
+            "whyRemoved": "az alkotót kivették a hullámból, vissza a Meghívva oszlopba"
           }
         },
         "wave": {
@@ -2711,6 +2713,15 @@
           },
           "badge": {
             "waiting": "Várakozik"
+          }
+        },
+        "board": {
+          "approved": "Forgatókönyvek: {approved}/{count} jóváhagyva",
+          "none": "Forgatókönyvek: még nincs",
+          "client": {
+            "approved": "Ügyfél: jóváhagyta",
+            "not_this_one": "Ügyfél: nem ez",
+            "awaiting": "Ügyfél: vár"
           }
         }
       },

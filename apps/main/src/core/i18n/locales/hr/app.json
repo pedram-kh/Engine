@@ -862,7 +862,9 @@
             "from": "z",
             "to": "do",
             "whySelected": "kreator odobren i poziv prihvaćen",
-            "whyReverted": "odobrenje povučeno ili promijenjeno, natrag u Pozvane"
+            "whyReverted": "klijent je povukao odobrenje, natrag na Pozvani",
+            "whySuggestedAnother": "klijent želi drugog kreatora, natrag na Pozvani",
+            "whyRemoved": "kreator je uklonjen iz vala, natrag na Pozvani"
           }
         },
         "wave": {
@@ -2711,6 +2713,15 @@
           },
           "badge": {
             "waiting": "Čeka se"
+          }
+        },
+        "board": {
+          "approved": "Scenariji: {approved} od {count} odobreno",
+          "none": "Scenariji: još nijedan",
+          "client": {
+            "approved": "Klijent: odobreno",
+            "not_this_one": "Klijent: ne ovaj",
+            "awaiting": "Klijent: čeka"
           }
         }
       },

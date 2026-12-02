@@ -862,7 +862,9 @@
             "from": "von",
             "to": "nach",
             "whySelected": "Creator freigegeben und Einladung angenommen",
-            "whyReverted": "Freigabe zurückgezogen oder geändert, zurück zu Eingeladen"
+            "whyReverted": "Kunde hat die Freigabe zurückgenommen, zurück zu Eingeladen",
+            "whySuggestedAnother": "Kunde wünscht eine andere Person, zurück zu Eingeladen",
+            "whyRemoved": "Creator wurde aus der Welle entfernt, zurück zu Eingeladen"
           }
         },
         "wave": {
@@ -2711,6 +2713,15 @@
           },
           "badge": {
             "waiting": "Wartet"
+          }
+        },
+        "board": {
+          "approved": "Skripte: {approved} von {count} freigegeben",
+          "none": "Skripte: noch keine",
+          "client": {
+            "approved": "Kunde: freigegeben",
+            "not_this_one": "Kunde: nicht dieser",
+            "awaiting": "Kunde: wartet"
           }
         }
       },

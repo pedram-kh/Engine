@@ -319,6 +319,12 @@ function triggerLabel(movement: BoardCardMovementResource): string {
   if (event === 'wave_creator.reverted') {
     return `${auto} · ${t('app.campaigns.board.drawer.history.whyReverted')}`
   }
+  if (event === 'wave_creator.suggested_another') {
+    return `${auto} · ${t('app.campaigns.board.drawer.history.whySuggestedAnother')}`
+  }
+  if (event === 'wave_creator.removed') {
+    return `${auto} · ${t('app.campaigns.board.drawer.history.whyRemoved')}`
+  }
   return event !== null ? `${auto} · ${event}` : auto
 }
 

@@ -862,7 +862,9 @@
             "from": "fra",
             "to": "til",
             "whySelected": "creator godkendt og invitation accepteret",
-            "whyReverted": "godkendelse trukket tilbage eller ændret, tilbage til Inviteret"
+            "whyReverted": "kunden trak godkendelsen tilbage, tilbage til Inviteret",
+            "whySuggestedAnother": "kunden ønsker en anden creator, tilbage til Inviteret",
+            "whyRemoved": "creatoren blev fjernet fra bølgen, tilbage til Inviteret"
           }
         },
         "wave": {
@@ -2711,6 +2713,15 @@
           },
           "badge": {
             "waiting": "Afventer"
+          }
+        },
+        "board": {
+          "approved": "Manuskripter: {approved} af {count} godkendt",
+          "none": "Manuskripter: endnu ingen",
+          "client": {
+            "approved": "Kunde: godkendt",
+            "not_this_one": "Kunde: ikke denne",
+            "awaiting": "Kunde: afventer"
           }
         }
       },

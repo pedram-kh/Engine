@@ -19,6 +19,9 @@ final class WaveScriptProgress
 {
     public const ATTRIBUTE = 'strategy.script_progress';
 
+    /** PL-5.1 C8: creator id => the client's current answer on that creator (approved, not_this_one, awaiting); only creators put forward. */
+    public const CLIENT_ATTRIBUTE = 'strategy.client_creator_answer';
+
     public static function remember(Request $request, Board $board): void
     {
         if (! CreatorsScriptsEnabled::active()) {
@@ -46,6 +49,14 @@ final class WaveScriptProgress
             $out[$creatorId] = $by[$creatorId] ?? ['approved' => 0, 'total' => 0];
         }
         $request->attributes->set(self::ATTRIBUTE, $out);
+        $request->attributes->set(self::CLIENT_ATTRIBUTE, self::clientAnswers($board, $inWave));
+    }
+
+    public static function clientAnswerFor(Request $request, ?int $creatorId): ?string
+    {
+        $all = $request->attributes->get(self::CLIENT_ATTRIBUTE);
+
+        return is_array($all) && $creatorId !== null ? ($all[$creatorId] ?? null) : null;
     }
 
     /**
@@ -56,5 +67,29 @@ final class WaveScriptProgress
         $all = $request->attributes->get(self::ATTRIBUTE);
 
         return is_array($all) && $creatorId !== null ? ($all[$creatorId] ?? null) : null;
+    }
+
+    /**
+     * @param  list<int>  $inWave
+     * @return array<int, string>
+     */
+    private static function clientAnswers(Board $board, array $inWave): array
+    {
+        $rows = DB::table('wave_client_creators')
+            ->join('waves', 'waves.id', '=', 'wave_client_creators.wave_id')
+            ->where('waves.agency_id', $board->agency_id)->where('waves.campaign_id', $board->campaign_id)->whereNull('waves.deleted_at')
+            ->whereIn('wave_client_creators.creator_id', $inWave)
+            ->selectRaw("wave_client_creators.creator_id as creator_id, (select a.status from wave_client_answers a where a.subject_kind = 'creator' and a.wave_creator_id = wave_client_creators.wave_creator_id order by a.id desc limit 1) as latest")
+            ->get();
+        $out = [];
+        foreach ($rows as $row) {
+            $out[(int) $row->creator_id] = match ($row->latest) {
+                'approved' => 'approved',
+                'changes_requested' => 'not_this_one',
+                default => 'awaiting',
+            };
+        }
+
+        return $out;
     }
 }

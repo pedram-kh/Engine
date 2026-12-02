@@ -190,15 +190,32 @@ describe('BoardCard', () => {
     const some = card(assignmentData())
     some.attributes.scripts_progress = { approved: 2, total: 3 }
     expect(mountCard(some).get('[data-test="board-card-scripts-k1"]').text()).toBe(
-      '2 of 3 approved',
+      'Scripts: 2 of 3 approved',
     )
 
     const none = card(assignmentData())
     none.attributes.scripts_progress = { approved: 0, total: 0 }
-    expect(mountCard(none).get('[data-test="board-card-scripts-k1"]').text()).toBe('No scripts yet')
+    expect(mountCard(none).get('[data-test="board-card-scripts-k1"]').text()).toBe(
+      'Scripts: none yet',
+    )
 
     const absent = mountCard(card(assignmentData()))
     expect(absent.find('[data-test="board-card-scripts-k1"]').exists()).toBe(false)
+    expect((absent.html().match(/<!--/g) ?? []).length).toBe(19)
+  })
+
+  it("PL-5.1 C8: a small separate label shows the client's answer on the creator, only when the server sends it", () => {
+    for (const [answer, text] of [
+      ['approved', 'Client: approved'],
+      ['not_this_one', 'Client: not this one'],
+      ['awaiting', 'Client: awaiting'],
+    ] as const) {
+      const c = card(assignmentData())
+      c.attributes.client_answer = answer
+      expect(mountCard(c).get('[data-test="board-card-client-k1"]').text()).toBe(text)
+    }
+    const absent = mountCard(card(assignmentData()))
+    expect(absent.find('[data-test="board-card-client-k1"]').exists()).toBe(false)
     expect((absent.html().match(/<!--/g) ?? []).length).toBe(19)
   })
 })

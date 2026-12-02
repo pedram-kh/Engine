@@ -8,6 +8,7 @@ use App\Modules\Strategy\Features\CreatorsScriptsEnabled;
 use App\Modules\Strategy\Models\WaveScript;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 use Laravel\Pennant\Feature;
 use Tests\Support\CreatorFixtures as F;
 use Tests\Support\ScriptFixtures as SF;
@@ -85,4 +86,28 @@ it('G10: a wave board reads the progress with exactly ONE extra query however ma
         SF::script($slot, [], 1);
     }
     expect(WaveScript::query()->count())->toBe(7)->and($one)->toBe(1)->and($count())->toBe(1);
+});
+
+it('C8: a creator put forward to the client carries the client\'s answer (approved, not this one, awaiting) in one extra query; others carry none', function (): void {
+    $w = F::world();
+    $in = F::invitee($w['campaign']);
+    $other = F::invitee($w['campaign']);
+    $slot = F::slot($w, $in);
+    F::slot($w, $other);
+    SF::script($slot, [], 1);
+    $row = static fn (string $status) => DB::table('wave_client_answers')->insert([
+        'ulid' => (string) Str::ulid(), 'agency_id' => $w['agency']->id, 'brand_id' => $w['brand']->id, 'wave_id' => $slot->wave_id, 'market_id' => $slot->market_id, 'subject_kind' => 'creator', 'wave_creator_id' => $slot->id, 'status' => $status,
+        'by_kind' => 'client', 'answered_at' => now(),
+    ]);
+    DB::table('wave_client_creators')->insert([
+        'ulid' => (string) Str::ulid(), 'agency_id' => $w['agency']->id, 'brand_id' => $w['brand']->id, 'wave_id' => $slot->wave_id, 'market_id' => $slot->market_id,
+        'wave_creator_id' => $slot->id, 'creator_id' => $in->id, 'put_forward_at' => now(), 'created_at' => now(), 'updated_at' => now(),
+    ]);
+
+    $body = fn (): string => (string) $this->actingAs($w['admin'])->getJson(pb33Url($w))->assertOk()->getContent();
+    expect($body())->toContain('"client_answer":"awaiting"')->and(substr_count($body(), '"client_answer"'))->toBe(1);
+    $row('changes_requested');
+    expect($body())->toContain('"client_answer":"not_this_one"');
+    $row('approved');
+    expect($body())->toContain('"client_answer":"approved"');
 });

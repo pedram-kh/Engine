@@ -862,7 +862,9 @@
             "from": "from",
             "to": "to",
             "whySelected": "creator aprobat și invitație acceptată",
-            "whyReverted": "aprobare retrasă sau modificată, înapoi la Invitat"
+            "whyReverted": "clientul și-a retras aprobarea, înapoi la Invitat",
+            "whySuggestedAnother": "clientul dorește alt creator, înapoi la Invitat",
+            "whyRemoved": "creatorul a fost scos din val, înapoi la Invitat"
           }
         },
         "wave": {
@@ -2711,6 +2713,15 @@
           },
           "badge": {
             "waiting": "În așteptare"
+          }
+        },
+        "board": {
+          "approved": "Scripturi: {approved} din {count} aprobate",
+          "none": "Scripturi: încă niciunul",
+          "client": {
+            "approved": "Client: aprobat",
+            "not_this_one": "Client: nu acesta",
+            "awaiting": "Client: în așteptare"
           }
         }
       },

@@ -862,7 +862,9 @@
             "from": "from",
             "to": "to",
             "whySelected": "tekijä hyväksytty ja kutsu hyväksytty",
-            "whyReverted": "hyväksyntä peruttu tai muutettu, takaisin Kutsutut-sarakkeeseen"
+            "whyReverted": "asiakas veti hyväksynnän pois, takaisin kohtaan Kutsuttu",
+            "whySuggestedAnother": "asiakas haluaa toisen tekijän, takaisin kohtaan Kutsuttu",
+            "whyRemoved": "tekijä poistettiin aallosta, takaisin kohtaan Kutsuttu"
           }
         },
         "wave": {
@@ -2711,6 +2713,15 @@
           },
           "badge": {
             "waiting": "Odottaa"
+          }
+        },
+        "board": {
+          "approved": "Käsikirjoitukset: {approved}/{count} hyväksytty",
+          "none": "Käsikirjoitukset: ei vielä",
+          "client": {
+            "approved": "Asiakas: hyväksytty",
+            "not_this_one": "Asiakas: ei tämä",
+            "awaiting": "Asiakas: odottaa"
           }
         }
       },

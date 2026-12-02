@@ -118,9 +118,14 @@ const progressLabel = computed(() => {
   const p = props.card.attributes.scripts_progress
   if (p === undefined) return ''
   return p.total === 0
-    ? t('app.strategy.scripts.stepper.none')
-    : t('app.strategy.scripts.stepper.approved', { approved: p.approved, count: p.total })
+    ? t('app.strategy.scripts.board.none')
+    : t('app.strategy.scripts.board.approved', { approved: p.approved, count: p.total })
 })
+// PL-5.1 C8 — a separate small label: what the CLIENT said about this creator. Present only for a creator put forward to the client
+// (zero-or-one list, so a board without it has no extra node).
+const clientItems = computed<string[]>(() =>
+  props.card.attributes.client_answer === undefined ? [] : [props.card.attributes.client_answer],
+)
 const progressDone = computed(() => {
   const p = props.card.attributes.scripts_progress
   return p !== undefined && p.total > 0 && p.approved === p.total
@@ -242,6 +247,22 @@ const dueInfo = computed<DueInfo | null>(() => {
             aria-hidden="true"
           />
           {{ progressLabel }}
+        </div>
+
+        <div
+          v-for="answer in clientItems"
+          :key="answer"
+          class="board-card__client text-caption mt-1"
+          :class="
+            answer === 'approved'
+              ? 'text-success'
+              : answer === 'not_this_one'
+                ? 'text-error'
+                : 'text-medium-emphasis'
+          "
+          :data-test="`board-card-client-${card.id}`"
+        >
+          {{ t(`app.strategy.scripts.board.client.${answer}`) }}
         </div>
 
         <slot v-for="n in slimItems" :key="n" name="scripts" :card="card" />

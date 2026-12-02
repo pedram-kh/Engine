@@ -862,7 +862,9 @@
             "from": "from",
             "to": "to",
             "whySelected": "kūrėjas patvirtintas ir kvietimas priimtas",
-            "whyReverted": "patvirtinimas atšauktas ar pakeistas, grįžta į Pakviestus"
+            "whyReverted": "klientas atsiėmė patvirtinimą, atgal į Pakviesti",
+            "whySuggestedAnother": "klientas nori kito kūrėjo, atgal į Pakviesti",
+            "whyRemoved": "kūrėjas pašalintas iš bangos, atgal į Pakviesti"
           }
         },
         "wave": {
@@ -2711,6 +2713,15 @@
           },
           "badge": {
             "waiting": "Laukiama"
+          }
+        },
+        "board": {
+          "approved": "Scenarijai: {approved} iš {count} patvirtinta",
+          "none": "Scenarijai: dar nėra",
+          "client": {
+            "approved": "Klientas: patvirtinta",
+            "not_this_one": "Klientas: ne šis",
+            "awaiting": "Klientas: laukiama"
           }
         }
       },

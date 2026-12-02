@@ -862,7 +862,9 @@
             "from": "from",
             "to": "to",
             "whySelected": "cruthaitheoir formheasta agus cuireadh glactha",
-            "whyReverted": "formheas tarraingthe siar nó athraithe, ar ais go Cuireadh"
+            "whyReverted": "tharraing an cliant an cead siar, ar ais go Tugtha cuireadh",
+            "whySuggestedAnother": "theastaigh ón gcliant cruthaitheoir eile, ar ais go Tugtha cuireadh",
+            "whyRemoved": "baineadh an cruthaitheoir den tonn, ar ais go Tugtha cuireadh"
           }
         },
         "wave": {
@@ -2711,6 +2713,15 @@
           },
           "badge": {
             "waiting": "Ag fanacht"
+          }
+        },
+        "board": {
+          "approved": "Scripteanna: {approved} as {count} ceadaithe",
+          "none": "Scripteanna: aon cheann fós",
+          "client": {
+            "approved": "Cliant: ceadaithe",
+            "not_this_one": "Cliant: ní seo",
+            "awaiting": "Cliant: ag fanacht"
           }
         }
       },

@@ -862,7 +862,9 @@
             "from": "från",
             "to": "till",
             "whySelected": "creator godkänd och inbjudan accepterad",
-            "whyReverted": "godkännandet återkallat eller ändrat, tillbaka till Inbjuden"
+            "whyReverted": "kunden drog tillbaka godkännandet, tillbaka till Inbjuden",
+            "whySuggestedAnother": "kunden vill ha en annan creator, tillbaka till Inbjuden",
+            "whyRemoved": "creatorn togs bort från vågen, tillbaka till Inbjuden"
           }
         },
         "wave": {
@@ -2711,6 +2713,15 @@
           },
           "badge": {
             "waiting": "Väntar"
+          }
+        },
+        "board": {
+          "approved": "Manus: {approved} av {count} godkända",
+          "none": "Manus: inga ännu",
+          "client": {
+            "approved": "Kund: godkänd",
+            "not_this_one": "Kund: inte denna",
+            "awaiting": "Kund: väntar"
           }
         }
       },

@@ -862,7 +862,9 @@
             "from": "from",
             "to": "to",
             "whySelected": "veidotājs apstiprināts un uzaicinājums pieņemts",
-            "whyReverted": "apstiprinājums atsaukts vai mainīts, atpakaļ uz Uzaicinātie"
+            "whyReverted": "klients atsauca apstiprinājumu, atpakaļ uz Uzaicināti",
+            "whySuggestedAnother": "klients vēlas citu veidotāju, atpakaļ uz Uzaicināti",
+            "whyRemoved": "veidotājs izņemts no viļņa, atpakaļ uz Uzaicināti"
           }
         },
         "wave": {
@@ -2711,6 +2713,15 @@
           },
           "badge": {
             "waiting": "Gaida"
+          }
+        },
+        "board": {
+          "approved": "Scenāriji: {approved} no {count} apstiprināti",
+          "none": "Scenāriji: vēl nav",
+          "client": {
+            "approved": "Klients: apstiprināts",
+            "not_this_one": "Klients: ne šis",
+            "awaiting": "Klients: gaida"
           }
         }
       },

@@ -862,7 +862,9 @@
             "from": "z",
             "to": "do",
             "whySelected": "ustvarjalec odobren in povabilo sprejeto",
-            "whyReverted": "odobritev umaknjena ali spremenjena, nazaj med Povabljene"
+            "whyReverted": "stranka je umaknila odobritev, nazaj na Povabljeni",
+            "whySuggestedAnother": "stranka želi drugega ustvarjalca, nazaj na Povabljeni",
+            "whyRemoved": "ustvarjalec je odstranjen iz vala, nazaj na Povabljeni"
           }
         },
         "wave": {
@@ -2711,6 +2713,15 @@
           },
           "badge": {
             "waiting": "Čaka"
+          }
+        },
+        "board": {
+          "approved": "Scenariji: {approved} od {count} odobrenih",
+          "none": "Scenariji: še noben",
+          "client": {
+            "approved": "Stranka: odobreno",
+            "not_this_one": "Stranka: ne ta",
+            "awaiting": "Stranka: čaka"
           }
         }
       },
