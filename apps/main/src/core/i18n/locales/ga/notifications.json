@@ -44,6 +44,7 @@
       "campaign_application_rejected": "Níor éirigh le d'iarratas ar {campaign_name}.",
       "fallback": "You have a new notification.",
       "assignment_offer_edited": "Athraíodh an tairiscint do {campaign_name} ó {previous_amount} go {new_amount}.",
+      "assignment_not_selected": "Níor roghnaíodh thú don fheachtas seo: {campaign_name}.",
       "wave_client_answer_recorded": "D'fhreagair an cliant ar thonn.",
       "wave_client_comment_posted": "Rinne an cliant trácht ar thonn.",
       "wave_client_answer_card_not_moved": "Níor bhog freagra cliaint cárta cruthaitheora, mar tá sé thar \"Roghnaithe\" cheana."
@@ -98,6 +99,7 @@
         "campaign_application_accepted": "Glacadh le hiarratas",
         "campaign_application_rejected": "Diúltaítear iarratas",
         "assignment_offer_edited": "Athraíonn an ghníomhaireacht do thairiscint",
+        "assignment_not_selected": "Níor roghnaíodh thú le haghaidh feachtais",
         "wave_client_answer_recorded": "Freagraíonn an cliant ar thonn",
         "wave_client_comment_posted": "Déanann an cliant trácht ar thonn",
         "wave_client_answer_card_not_moved": "Ní féidir le freagra cliaint cárta cruthaitheora a bhogadh"

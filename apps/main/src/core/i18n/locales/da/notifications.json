@@ -44,6 +44,7 @@
       "campaign_application_rejected": "Din ansøgning til {campaign_name} blev ikke imødekommet.",
       "fallback": "Du har en ny notifikation.",
       "assignment_offer_edited": "Tilbuddet til {campaign_name} er ændret fra {previous_amount} til {new_amount}.",
+      "assignment_not_selected": "Du blev ikke valgt til denne kampagne: {campaign_name}.",
       "wave_client_answer_recorded": "Kunden har svaret på en bølge.",
       "wave_client_comment_posted": "Kunden har kommenteret en bølge.",
       "wave_client_answer_card_not_moved": "Et kundesvar flyttede ikke et creator-kort, fordi det allerede er forbi Valgt."
@@ -98,6 +99,7 @@
         "campaign_application_accepted": "En ansøgning accepteres",
         "campaign_application_rejected": "En ansøgning afvises",
         "assignment_offer_edited": "Bureauet ændrer dit tilbud",
+        "assignment_not_selected": "Du er ikke valgt til en kampagne",
         "wave_client_answer_recorded": "Kunden svarer på en bølge",
         "wave_client_comment_posted": "Kunden kommenterer en bølge",
         "wave_client_answer_card_not_moved": "Et kundesvar kan ikke flytte et creator-kort"

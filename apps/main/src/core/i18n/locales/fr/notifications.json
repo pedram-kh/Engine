@@ -44,6 +44,7 @@
       "campaign_application_rejected": "Votre candidature pour {campaign_name} n'a pas été retenue.",
       "fallback": "Vous avez une nouvelle notification.",
       "assignment_offer_edited": "L'offre pour {campaign_name} est passée de {previous_amount} à {new_amount}.",
+      "assignment_not_selected": "Vous n'avez pas été retenu pour cette campagne : {campaign_name}.",
       "wave_client_answer_recorded": "Le client a répondu sur une vague.",
       "wave_client_comment_posted": "Le client a commenté une vague.",
       "wave_client_answer_card_not_moved": "Une réponse du client n'a pas déplacé la carte d'un créateur, car elle est déjà au-delà de « Sélectionné »."
@@ -98,6 +99,7 @@
         "campaign_application_accepted": "Une candidature est acceptée",
         "campaign_application_rejected": "Une candidature est refusée",
         "assignment_offer_edited": "L'agence modifie votre offre",
+        "assignment_not_selected": "Vous n'avez pas été sélectionné pour une campagne",
         "wave_client_answer_recorded": "Le client répond sur une vague",
         "wave_client_comment_posted": "Le client commente une vague",
         "wave_client_answer_card_not_moved": "Une réponse du client ne peut pas déplacer la carte d'un créateur"

@@ -44,6 +44,7 @@
       "campaign_application_rejected": "Vaša prijava za {campaign_name} nije bila uspješna.",
       "fallback": "Máte nové oznámení.",
       "assignment_offer_edited": "Ponuda za {campaign_name} promijenila se s {previous_amount} na {new_amount}.",
+      "assignment_not_selected": "Niste odabrani za ovu kampanju: {campaign_name}.",
       "wave_client_answer_recorded": "Klijent je odgovorio na val.",
       "wave_client_comment_posted": "Klijent je komentirao val.",
       "wave_client_answer_card_not_moved": "Odgovor klijenta nije pomaknuo karticu kreatora jer je već iza „Odabran“."
@@ -98,6 +99,7 @@
         "campaign_application_accepted": "Prijava je prihvaćena",
         "campaign_application_rejected": "Prijava je odbijena",
         "assignment_offer_edited": "Agencija mijenja tvoju ponudu",
+        "assignment_not_selected": "Niste odabrani za kampanju",
         "wave_client_answer_recorded": "Klijent odgovara na val",
         "wave_client_comment_posted": "Klijent komentira val",
         "wave_client_answer_card_not_moved": "Odgovor klijenta ne može pomaknuti karticu kreatora"

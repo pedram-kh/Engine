@@ -44,6 +44,7 @@
       "campaign_application_rejected": "A jelentkezésed nem járt sikerrel a következőnél: {campaign_name}.",
       "fallback": "You have a new notification.",
       "assignment_offer_edited": "A(z) {campaign_name} ajánlata {previous_amount} összegről {new_amount} összegre változott.",
+      "assignment_not_selected": "Önt nem választották ki erre a kampányra: {campaign_name}.",
       "wave_client_answer_recorded": "Az ügyfél válaszolt egy hullámra.",
       "wave_client_comment_posted": "Az ügyfél hozzászólt egy hullámhoz.",
       "wave_client_answer_card_not_moved": "Egy ügyfélválasz nem mozgatta el az alkotó kártyáját, mert az már túl van a Kiválasztva állapoton."
@@ -98,6 +99,7 @@
         "campaign_application_accepted": "Egy jelentkezést elfogadnak",
         "campaign_application_rejected": "Egy jelentkezést elutasítanak",
         "assignment_offer_edited": "Az ügynökség módosítja az ajánlatodat",
+        "assignment_not_selected": "Nem választottak ki egy kampányra",
         "wave_client_answer_recorded": "Az ügyfél válaszol egy hullámra",
         "wave_client_comment_posted": "Az ügyfél hozzászól egy hullámhoz",
         "wave_client_answer_card_not_moved": "Egy ügyfélválasz nem tud alkotói kártyát mozgatni"

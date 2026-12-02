@@ -44,6 +44,7 @@
       "campaign_application_rejected": "Deine Bewerbung für {campaign_name} war nicht erfolgreich.",
       "fallback": "Du hast eine neue Benachrichtigung.",
       "assignment_offer_edited": "Das Angebot für {campaign_name} wurde von {previous_amount} auf {new_amount} geändert.",
+      "assignment_not_selected": "Du wurdest für diese Kampagne nicht ausgewählt: {campaign_name}.",
       "wave_client_answer_recorded": "Der Kunde hat bei einer Welle geantwortet.",
       "wave_client_comment_posted": "Der Kunde hat eine Welle kommentiert.",
       "wave_client_answer_card_not_moved": "Eine Kundenantwort hat eine Creator-Karte nicht verschoben, weil sie schon über „Ausgewählt“ hinaus ist."
@@ -98,6 +99,7 @@
         "campaign_application_accepted": "Eine Bewerbung wird angenommen",
         "campaign_application_rejected": "Eine Bewerbung wird abgelehnt",
         "assignment_offer_edited": "Die Agentur ändert dein Angebot",
+        "assignment_not_selected": "Du wurdest für eine Kampagne nicht ausgewählt",
         "wave_client_answer_recorded": "Der Kunde antwortet bei einer Welle",
         "wave_client_comment_posted": "Der Kunde kommentiert eine Welle",
         "wave_client_answer_card_not_moved": "Eine Kundenantwort kann eine Creator-Karte nicht verschieben"

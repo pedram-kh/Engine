@@ -425,7 +425,8 @@ describe('AH-102 push column registry', () => {
     })
   }
 
-  const NATIVE = { includeNativeOnly: true } as const
+  // PL-6.1: the hand-off rows are part of the ruled set once the hand-off flags are on.
+  const NATIVE = { includeNativeOnly: true, handoff: true } as const
 
   /** Types offering a `push` SWITCH, across both roles, native shape. */
   function pushSwitchTypes(): string[] {
@@ -445,14 +446,37 @@ describe('AH-102 push column registry', () => {
     )
   }
 
-  it('reads the backend lists (the spec is looking at the ruled sets: 11 toggleable, 4 always-on)', () => {
-    expect(eligibilityList('TOGGLEABLE')).toHaveLength(11)
+  it('reads the backend lists (the spec is looking at the ruled sets: 12 toggleable, 4 always-on)', () => {
+    expect(eligibilityList('TOGGLEABLE')).toHaveLength(12)
     expect(eligibilityList('ALWAYS_ON')).toHaveLength(4)
   })
 
   it('offers a push switch for exactly PushEligibility::TOGGLEABLE — no more, no fewer', () => {
     expect([...pushSwitchTypes()].sort()).toEqual([...eligibilityList('TOGGLEABLE')].sort())
-    expect(pushSwitchTypes()).toHaveLength(11)
+    expect(pushSwitchTypes()).toHaveLength(12)
+  })
+
+  it('PL-6.1: with the hand-off flags off the "not selected" row is absent for every role and shape', () => {
+    for (const role of ['creator', 'agency'] as const) {
+      for (const native of [true, false]) {
+        const types = preferenceGroupsForRole(role, { includeNativeOnly: native }).flatMap((g) =>
+          g.types.map((v) => v.type as string),
+        )
+        expect(types).not.toContain('assignment.not_selected')
+        expect(
+          preferenceGroupsForRole(role, { includeNativeOnly: native, handoff: false }),
+        ).toEqual(preferenceGroupsForRole(role, { includeNativeOnly: native }))
+      }
+    }
+    const on = preferenceGroupsForRole('creator', { handoff: true }).flatMap((g) =>
+      g.types.map((v) => v.type as string),
+    )
+    expect(on).toContain('assignment.not_selected')
+    expect(
+      preferenceGroupsForRole('agency', { handoff: true }).flatMap((g) =>
+        g.types.map((v) => v.type as string),
+      ),
+    ).not.toContain('assignment.not_selected')
   })
 
   it('shows push as an always-on caption for the ALWAYS_ON types that HAVE a matrix row, and registers the rest as toggle-less', () => {
@@ -526,7 +550,7 @@ describe('AH-102 push column registry', () => {
           alwaysOn: v.alwaysOn.filter((c) => c !== 'push'),
         })),
       }))
-      expect(stripped).toEqual(preferenceGroupsForRole(role))
+      expect(stripped).toEqual(preferenceGroupsForRole(role, { handoff: true }))
     }
   })
 

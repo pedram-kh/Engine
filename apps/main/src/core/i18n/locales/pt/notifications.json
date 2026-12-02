@@ -44,6 +44,7 @@
       "campaign_application_rejected": "A sua candidatura a {campaign_name} não foi selecionada.",
       "fallback": "Tem uma nova notificação.",
       "assignment_offer_edited": "A oferta para {campaign_name} mudou de {previous_amount} para {new_amount}.",
+      "assignment_not_selected": "Não foi selecionado para esta campanha: {campaign_name}.",
       "wave_client_answer_recorded": "O cliente respondeu numa vaga.",
       "wave_client_comment_posted": "O cliente comentou numa vaga.",
       "wave_client_answer_card_not_moved": "Uma resposta do cliente não moveu o cartão de um criador, porque já está além de «Selecionado»."
@@ -98,6 +99,7 @@
         "campaign_application_accepted": "Uma candidatura é aceite",
         "campaign_application_rejected": "Uma candidatura é recusada",
         "assignment_offer_edited": "A agência altera a tua oferta",
+        "assignment_not_selected": "Não foi selecionado para uma campanha",
         "wave_client_answer_recorded": "O cliente responde numa vaga",
         "wave_client_comment_posted": "O cliente comenta numa vaga",
         "wave_client_answer_card_not_moved": "Uma resposta do cliente não pode mover o cartão de um criador"

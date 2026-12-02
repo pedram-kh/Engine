@@ -15,6 +15,7 @@ use App\Modules\Messaging\Features\MessagesV2EditSearchEnabled;
 use App\Modules\Messaging\Features\MessagesV2InboxEnabled;
 use App\Modules\Portal\Features\PortalEnabled;
 use App\Modules\Strategy\Features\CreatorsScriptsEnabled;
+use App\Modules\Strategy\Features\HandoffEnabled;
 use App\Modules\Strategy\Features\StrategyEnabled;
 use App\Modules\Waves\Features\WavesEnabled;
 use Illuminate\Http\Request;
@@ -93,6 +94,8 @@ final class UserResource extends JsonResource
                     'creators_scripts' => $this->isAgencySide($user) && CreatorsScriptsEnabled::active(),
                     // PL-4 — the client portal. Needs all four flags; agency side only. UI gate only; the API enforces the flag (404).
                     'portal' => $this->isAgencySide($user) && PortalEnabled::active(),
+                    // PL-6.1 — the hand-off (candidate wording, "not selected"). Creator side only; UI gate only, the API enforces the flag.
+                    'handoff' => $user->isCreator() && HandoffEnabled::active(),
                     'messages_v2_edit_search' => ! $user->isPlatformAdmin() && Feature::active(MessagesV2EditSearchEnabled::NAME),
                 ],
             ],

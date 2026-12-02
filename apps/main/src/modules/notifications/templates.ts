@@ -78,6 +78,8 @@ interface NotificationPreferenceDefinition {
    * (`creator.approved` / `creator.rejected`). Never overlaps `channels`.
    */
   alwaysOnChannels?: NotificationChannel[]
+  /** PL-6.1: offered only while the hand-off flags are on (`handoff` in the options). The type itself still renders either way. */
+  handoffOnly?: boolean
 }
 
 /**
@@ -442,6 +444,14 @@ const LIVE_TYPES: Partial<Record<NotificationType, LiveNotificationType>> = {
     destination: TO_WAVE_STRATEGY,
     preference: { group: 'client_portal', channels: IN_APP_ONLY },
   },
+  // PL-6.1 S7 — the agency told the creator "not selected". Creator-only, all three channels. Its preference row exists only
+  // while the hand-off flags are on (`handoffOnly`), so with them off the preferences page is exactly as it was.
+  'assignment.not_selected': {
+    templateKey: 'notifications.types.assignment_not_selected',
+    recipient: 'creator',
+    destination: TO_ASSIGNMENT,
+    preference: { group: 'assignment', channels: IN_APP_EMAIL_PUSH, handoffOnly: true },
+  },
   'campaign_application.submitted': {
     templateKey: 'notifications.types.campaign_application_submitted',
     recipient: 'agency',
@@ -522,6 +532,8 @@ export interface PreferenceGroupOptions {
    * flags off the page is exactly as it was before PL-5. The page passes `shareEntries(features).length > 0`.
    */
   clientPortal?: boolean
+  /** PL-6.1: offer the "not selected" row. Default `false`. The page passes the `handoff` feature. */
+  handoff?: boolean
 }
 
 /** A prefs-UI group with the live types (for one recipient role) it contains. */
@@ -557,7 +569,7 @@ export function preferenceGroupsForRole(
   role: NotificationRecipientRole,
   options: PreferenceGroupOptions = {},
 ): NotificationPreferenceGroupView[] {
-  const { includeNativeOnly = false, clientPortal = false } = options
+  const { includeNativeOnly = false, clientPortal = false, handoff = false } = options
   const keep = (channel: NotificationChannel): boolean =>
     includeNativeOnly || !NATIVE_ONLY_CHANNELS.includes(channel)
 
@@ -575,6 +587,9 @@ export function preferenceGroupsForRole(
       continue
     }
     if (preference.group === 'client_portal' && !clientPortal) {
+      continue
+    }
+    if (preference.handoffOnly === true && !handoff) {
       continue
     }
     const existing = byGroup.get(preference.group) ?? []

@@ -44,6 +44,7 @@
       "campaign_application_rejected": "Je aanmelding voor {campaign_name} is niet geselecteerd.",
       "fallback": "Je hebt een nieuwe melding.",
       "assignment_offer_edited": "Het aanbod voor {campaign_name} is gewijzigd van {previous_amount} naar {new_amount}.",
+      "assignment_not_selected": "Je bent niet geselecteerd voor deze campagne: {campaign_name}.",
       "wave_client_answer_recorded": "De klant heeft op een golf geantwoord.",
       "wave_client_comment_posted": "De klant heeft op een golf gereageerd.",
       "wave_client_answer_card_not_moved": "Een antwoord van de klant verplaatste de kaart van een creator niet, omdat die al voorbij Geselecteerd is."
@@ -98,6 +99,7 @@
         "campaign_application_accepted": "Een aanmelding wordt geaccepteerd",
         "campaign_application_rejected": "Een aanmelding wordt afgewezen",
         "assignment_offer_edited": "Het bureau wijzigt je aanbod",
+        "assignment_not_selected": "Je bent niet geselecteerd voor een campagne",
         "wave_client_answer_recorded": "De klant antwoordt op een golf",
         "wave_client_comment_posted": "De klant reageert op een golf",
         "wave_client_answer_card_not_moved": "Een klantantwoord kan de kaart van een creator niet verplaatsen"

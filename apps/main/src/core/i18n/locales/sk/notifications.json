@@ -44,6 +44,7 @@
       "campaign_application_rejected": "Vaša prihláška na {campaign_name} nebola úspešná.",
       "fallback": "Máte nové oznámenia.",
       "assignment_offer_edited": "Ponuka pre {campaign_name} sa zmenila z {previous_amount} na {new_amount}.",
+      "assignment_not_selected": "Neboli ste vybraní pre túto kampaň: {campaign_name}.",
       "wave_client_answer_recorded": "Klient odpovedal pri vlne.",
       "wave_client_comment_posted": "Klient okomentoval vlnu.",
       "wave_client_answer_card_not_moved": "Odpoveď klienta nepresunula kartu tvorcu, pretože je už za stavom Vybraný."
@@ -98,6 +99,7 @@
         "campaign_application_accepted": "Prihláška je prijatá",
         "campaign_application_rejected": "Prihláška je odmietnutá",
         "assignment_offer_edited": "Agentúra mení tvoju ponuku",
+        "assignment_not_selected": "Neboli ste vybraní do kampane",
         "wave_client_answer_recorded": "Klient odpovie pri vlne",
         "wave_client_comment_posted": "Klient okomentuje vlnu",
         "wave_client_answer_card_not_moved": "Odpoveď klienta nemôže presunúť kartu tvorcu"

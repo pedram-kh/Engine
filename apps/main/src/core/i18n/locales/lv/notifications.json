@@ -44,6 +44,7 @@
       "campaign_application_rejected": "Jūsu pieteikums darbam {campaign_name} netika izraudzīts.",
       "fallback": "You have a new notification.",
       "assignment_offer_edited": "Piedāvājums kampaņai {campaign_name} mainījās no {previous_amount} uz {new_amount}.",
+      "assignment_not_selected": "Jūs netikāt izvēlēts šai kampaņai: {campaign_name}.",
       "wave_client_answer_recorded": "Klients atbildēja par vilni.",
       "wave_client_comment_posted": "Klients komentēja vilni.",
       "wave_client_answer_card_not_moved": "Klienta atbilde nepārvietoja satura veidotāja karti, jo tā jau ir tālāk par “Izvēlēts”."
@@ -98,6 +99,7 @@
         "campaign_application_accepted": "Pieteikums tiek pieņemts",
         "campaign_application_rejected": "Pieteikums tiek atteikts",
         "assignment_offer_edited": "Aģentūra maina tavu piedāvājumu",
+        "assignment_not_selected": "Jūs neizvēlēja kampaņai",
         "wave_client_answer_recorded": "Klients atbild par vilni",
         "wave_client_comment_posted": "Klients komentē vilni",
         "wave_client_answer_card_not_moved": "Klienta atbilde nevar pārvietot satura veidotāja karti"

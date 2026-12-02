@@ -34,3 +34,4 @@ Note on R-D: "remove the filter from one read at a time" does not apply as worde
 | S7 | A contract attached refuses | check disabled | 1 failed | restored |
 | S8 | An invite reopens a not-selected row (controller edge) | edge disabled | 1 failed | restored |
 | S8 | Only reason `not_selected` reopens (machine) | reason check disabled | 1 failed (the machine test) | restored |
+| S7 web | Preferences row hidden with the flags off | `handoffOnly` gate neutralised | 10 failed (templates and page specs) | restored |

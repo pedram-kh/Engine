@@ -44,6 +44,7 @@
       "campaign_application_rejected": "Вашата кандидатура за {campaign_name} не беше успешна.",
       "fallback": "You have a new notification.",
       "assignment_offer_edited": "Офертата за {campaign_name} се промени от {previous_amount} на {new_amount}.",
+      "assignment_not_selected": "Не сте избрани за тази кампания: {campaign_name}.",
       "wave_client_answer_recorded": "Клиентът отговори по вълна.",
       "wave_client_comment_posted": "Клиентът коментира вълна.",
       "wave_client_answer_card_not_moved": "Отговор на клиента не премести картата на създателя, защото тя вече е отвъд „Избран“."
@@ -98,6 +99,7 @@
         "campaign_application_accepted": "Кандидатура е приета",
         "campaign_application_rejected": "Кандидатура е отхвърлена",
         "assignment_offer_edited": "Агенцията променя офертата ти",
+        "assignment_not_selected": "Не сте избрани за кампания",
         "wave_client_answer_recorded": "Клиентът отговаря по вълна",
         "wave_client_comment_posted": "Клиентът коментира вълна",
         "wave_client_answer_card_not_moved": "Отговор на клиента не може да премести карта на създател"

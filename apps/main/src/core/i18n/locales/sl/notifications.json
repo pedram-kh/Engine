@@ -44,6 +44,7 @@
       "campaign_application_rejected": "Vaša prijava za {campaign_name} ni bila uspešna.",
       "fallback": "Máte nové oznámení.",
       "assignment_offer_edited": "Ponudba za {campaign_name} se je spremenila z {previous_amount} na {new_amount}.",
+      "assignment_not_selected": "Za to kampanjo niste bili izbrani: {campaign_name}.",
       "wave_client_answer_recorded": "Naročnik je odgovoril pri valu.",
       "wave_client_comment_posted": "Naročnik je komentiral val.",
       "wave_client_answer_card_not_moved": "Odgovor naročnika ni premaknil kartice ustvarjalca, ker je že za stanjem Izbran."
@@ -98,6 +99,7 @@
         "campaign_application_accepted": "Prijava je sprejeta",
         "campaign_application_rejected": "Prijava je zavrnjena",
         "assignment_offer_edited": "Agencija spreminja tvojo ponudbo",
+        "assignment_not_selected": "Niste bili izbrani za kampanjo",
         "wave_client_answer_recorded": "Naročnik odgovori pri valu",
         "wave_client_comment_posted": "Naročnik komentira val",
         "wave_client_answer_card_not_moved": "Odgovor naročnika ne more premakniti kartice ustvarjalca"

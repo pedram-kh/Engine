@@ -81,6 +81,8 @@ const preferenceGroups = computed(() =>
     includeNativeOnly: pushChannelAvailable(),
     // PL-5.1 A4: the client-activity rows exist only while all four flags are on.
     clientPortal: shareEntries(user.value?.attributes.features).length > 0,
+    // PL-6.1: the "not selected" row exists only while the hand-off flags are on.
+    handoff: user.value?.attributes.features?.handoff === true,
   }),
 )
 

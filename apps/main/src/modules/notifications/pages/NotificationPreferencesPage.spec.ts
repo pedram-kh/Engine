@@ -167,6 +167,34 @@ describe('NotificationPreferencesPage', () => {
     bare.unmount()
   })
 
+  it('PL-6.1: the "not selected" row exists only for a creator with the hand-off flag on; with it off the page is as before', async () => {
+    vi.mocked(notificationsApi.getPreferences).mockResolvedValue(envelope())
+    const off = mountPage('creator', { handoff: false })
+    await flushPromises()
+    const offTypes = off.findAll('[data-test^="prefs-type-"]').map((w) => w.attributes('data-test'))
+    expect(offTypes).not.toContain('prefs-type-assignment.not_selected')
+    off.unmount()
+
+    const bare = mountPage('creator')
+    await flushPromises()
+    expect(
+      bare.findAll('[data-test^="prefs-type-"]').map((w) => w.attributes('data-test')),
+    ).toEqual(offTypes)
+    bare.unmount()
+
+    const on = mountPage('creator', { handoff: true })
+    await flushPromises()
+    const onTypes = on.findAll('[data-test^="prefs-type-"]').map((w) => w.attributes('data-test'))
+    expect(onTypes).toContain('prefs-type-assignment.not_selected')
+    expect(onTypes).toHaveLength(offTypes.length + 1)
+    on.unmount()
+
+    const agency = mountPage('agency_user', { ...ALL_FLAGS, handoff: true })
+    await flushPromises()
+    expect(agency.find('[data-test="prefs-type-assignment.not_selected"]').exists()).toBe(false)
+    agency.unmount()
+  })
+
   it('role filter — an AGENCY user sees 8 types / 12 toggles (assignment + jobs board + messaging w/ digest + client portal)', async () => {
     vi.mocked(notificationsApi.getPreferences).mockResolvedValue(envelope())
     const wrapper = mountPage('agency_user', ALL_FLAGS)

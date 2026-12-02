@@ -44,6 +44,7 @@
       "campaign_application_rejected": "Candidatura ta pentru {campaign_name} nu a fost selectată.",
       "fallback": "You have a new notification.",
       "assignment_offer_edited": "Oferta pentru {campaign_name} s-a schimbat de la {previous_amount} la {new_amount}.",
+      "assignment_not_selected": "Nu ați fost selectat pentru această campanie: {campaign_name}.",
       "wave_client_answer_recorded": "Clientul a răspuns într-un val.",
       "wave_client_comment_posted": "Clientul a comentat un val.",
       "wave_client_answer_card_not_moved": "Un răspuns al clientului nu a mutat cardul unui creator, pentru că este deja dincolo de „Selectat”."
@@ -98,6 +99,7 @@
         "campaign_application_accepted": "O candidatură este acceptată",
         "campaign_application_rejected": "O candidatură este respinsă",
         "assignment_offer_edited": "Agenția îți modifică oferta",
+        "assignment_not_selected": "Nu ai fost selectat pentru o campanie",
         "wave_client_answer_recorded": "Clientul răspunde într-un val",
         "wave_client_comment_posted": "Clientul comentează un val",
         "wave_client_answer_card_not_moved": "Un răspuns al clientului nu poate muta cardul unui creator"

@@ -44,6 +44,7 @@
       "campaign_application_rejected": "Η αίτησή σας για {campaign_name} δεν ευδοκίμησε.",
       "fallback": "You have a new notification.",
       "assignment_offer_edited": "Η προσφορά για το {campaign_name} άλλαξε από {previous_amount} σε {new_amount}.",
+      "assignment_not_selected": "Δεν επιλεγήκατε για αυτή την καμπάνια: {campaign_name}.",
       "wave_client_answer_recorded": "Ο πελάτης απάντησε σε ένα κύμα.",
       "wave_client_comment_posted": "Ο πελάτης σχολίασε ένα κύμα.",
       "wave_client_answer_card_not_moved": "Μια απάντηση του πελάτη δεν μετακίνησε την κάρτα δημιουργού, επειδή έχει ήδη περάσει το «Επιλέχθηκε»."
@@ -98,6 +99,7 @@
         "campaign_application_accepted": "Μια αίτηση γίνεται αποδεκτή",
         "campaign_application_rejected": "Μια αίτηση απορρίπτεται",
         "assignment_offer_edited": "Το πρακτορείο αλλάζει την προσφορά σου",
+        "assignment_not_selected": "Δεν επιλεγήκατε για μια καμπάνια",
         "wave_client_answer_recorded": "Ο πελάτης απαντά σε ένα κύμα",
         "wave_client_comment_posted": "Ο πελάτης σχολιάζει ένα κύμα",
         "wave_client_answer_card_not_moved": "Μια απάντηση πελάτη δεν μπορεί να μετακινήσει κάρτα δημιουργού"

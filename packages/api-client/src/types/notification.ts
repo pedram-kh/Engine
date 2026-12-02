@@ -42,6 +42,7 @@ export type NotificationType =
   | 'assignment.completed_on_approval'
   | 'assignment.manually_verified'
   | 'assignment.offer_edited'
+  | 'assignment.not_selected'
   | 'assignment.live_verified'
   | 'assignment.cancelled'
   | 'assignment.payment_funded'
