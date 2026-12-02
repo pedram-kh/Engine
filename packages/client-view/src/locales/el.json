@@ -55,7 +55,7 @@
     "approvedOn": "Εγκρίθηκε · {date}",
     "changes": "Ζητήθηκαν αλλαγές",
     "changesOn": "Ζητήθηκαν αλλαγές · {date}",
-    "overview": "Επισκόπηση",
+    "overview": "Η έγκρισή σας",
     "approvedSummary": "{approved} από {count} εγκεκριμένα"
   },
   "images": {

@@ -3,8 +3,10 @@
 declare(strict_types=1);
 
 use App\Modules\Portal\Services\BrandPortalAddress;
+use App\Modules\Strategy\Enums\ScriptStatus;
 use App\Modules\Strategy\Models\WaveClientAnswer;
 use App\Modules\Strategy\Models\WaveConcept;
+use App\Modules\Strategy\Models\WaveScript;
 use App\Modules\Strategy\Services\ClientAnswerService;
 use Database\Seeders\Pl42WalkSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -86,7 +88,7 @@ it('a retry with the same request id writes once', function (): void {
 
 it('the same 404, byte for byte, for a missing, unticked, foreign, other-market and no-longer-shared target, before the body is read', function (): void {
     $w = PortalWorld::build();
-    [$wv, $sk, $concept, $creator] = pl51Ids($w);
+    [$wv, $sk, $concept, $creator, $withScript] = pl51Ids($w);
     $body = ['status' => 'approved', 'copy' => 1, 'request_id' => pl51Rid()];
     $bad = ['nonsense' => 1]; // an invalid body must not change the answer for a bad target
 
@@ -98,7 +100,7 @@ it('the same 404, byte for byte, for a missing, unticked, foreign, other-market 
         'invalid body, bad target' => ["waves/{$wv}/markets/{$sk}/concepts/01ARZ3NDEKTSV4RRFFQ69G5FAV/answer", $bad],
         'creator missing' => ["waves/{$wv}/markets/{$sk}/creators/01ARZ3NDEKTSV4RRFFQ69G5FAV/answer", $body],
         'script missing' => ["waves/{$wv}/markets/{$sk}/creators/{$creator['id']}/scripts/01ARZ3NDEKTSV4RRFFQ69G5FAV/answer", $body],
-        'section not shared (matrix, NOR)' => ["waves/{$wv}/markets/{$w['nor']}/matrix/answer", ['status' => 'approved', 'request_id' => pl51Rid()]],
+        'script in a market that does not share Scripts (NOR)' => ["waves/{$wv}/markets/{$w['nor']}/creators/{$withScript['id']}/scripts/{$withScript['scripts'][0]['id']}/answer", $body],
     ];
     $bodies = [];
     $before = WaveClientAnswer::query()->count();
@@ -177,6 +179,22 @@ it('scripts: an answer is on a version, the newest one only; a stale version is 
     $w['anna']->post($url, ['status' => 'changes_requested', 'version' => $latest, 'reason' => 'Opening is slow', 'request_id' => pl51Rid()])->assertOk()->assertJsonPath('data.status', 'changes_requested')->assertJsonPath('data.copy', $latest);
     $stale = $w['anna']->post($url, ['status' => 'approved', 'version' => $latest + 1, 'request_id' => pl51Rid()]);
     expect($stale->status())->toBeIn([404, 409]);
+});
+
+it('A6: a client approval of the newest sent version makes the script Approved for the agency, with the person on the answer row; a newer version sent afterwards puts it back in client review', function (): void {
+    $w = PortalWorld::build();
+    [$wv, $sk, , , $withScript] = pl51Ids($w);
+    $script = $withScript['scripts'][0];
+    $url = "waves/{$wv}/markets/{$sk}/creators/{$withScript['id']}/scripts/{$script['id']}";
+    $latest = (int) $w['anna']->get($url)->json('data.version');
+    $w['anna']->post($url.'/answer', ['status' => 'changes_requested', 'version' => $latest, 'reason' => 'Opening is slow', 'request_id' => pl51Rid()])->assertOk();
+    $row = WaveScript::query()->where('ulid', $script['id'])->firstOrFail();
+    expect($row->status)->toBe(ScriptStatus::ChangesRequested);
+    $w['anna']->post($url.'/answer', ['status' => 'approved', 'version' => $latest, 'request_id' => pl51Rid()])->assertOk();
+    $row->refresh();
+    expect($row->status)->toBe(ScriptStatus::Approved);
+    $answer = WaveClientAnswer::query()->where('subject_kind', 'script')->where('status', 'approved')->where('by_kind', 'client')->latest('id')->firstOrFail();
+    expect($answer->client_person_id)->not->toBeNull();
 });
 
 it('section answers are recorded and shown, and never touch a step', function (): void {

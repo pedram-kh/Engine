@@ -55,7 +55,7 @@
     "approvedOn": "Kinnitatud · {date}",
     "changes": "Muudatused taotletud",
     "changesOn": "Palutud muudatusi · {date}",
-    "overview": "Ülevaade",
+    "overview": "Teie kinnitus",
     "approvedSummary": "{approved} / {count} kinnitatud"
   },
   "images": {

@@ -55,7 +55,7 @@
     "approvedOn": "Godkendt · {date}",
     "changes": "Ændringer anmodet",
     "changesOn": "Ændringer ønsket · {date}",
-    "overview": "Oversigt",
+    "overview": "Din godkendelse",
     "approvedSummary": "{approved} af {count} godkendt"
   },
   "images": {

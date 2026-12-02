@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onMounted, watch } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import type { ClientViewApi } from '../api'
@@ -19,6 +19,31 @@ const { state, data, load } = useSectionData<CvConcepts>(() => props.api.concept
 })
 onMounted(load)
 watch(() => props.market, load)
+
+/**
+ * Two columns that stack on their own (no gap under a short card). The cards are dealt 1 left, 2 right, 3 left, 4 right…, so the reading
+ * order stays 1, 2, 3 left to right and top to bottom as far as the heights allow; below ~860 px of room it is one column in order.
+ */
+const grid = ref<HTMLElement | null>(null)
+const wide = ref(true)
+let watcher: ResizeObserver | null = null
+onMounted(() => {
+  if (typeof ResizeObserver === 'undefined') return
+  watcher = new ResizeObserver((entries) => {
+    const w = entries[0]?.contentRect.width ?? 0
+    if (w > 0) wide.value = w >= 860
+  })
+  if (grid.value !== null) watcher.observe(grid.value)
+})
+watch(grid, (el, old) => {
+  if (old) watcher?.unobserve(old)
+  if (el) watcher?.observe(el)
+})
+onBeforeUnmount(() => watcher?.disconnect())
+const columns = computed(() => {
+  const all = data.value?.data ?? []
+  return wide.value ? [all.filter((_, i) => i % 2 === 0), all.filter((_, i) => i % 2 === 1)] : [all]
+})
 
 /** The panel's row jumps to the card (comments are on each card, not in a side list). */
 function jump(id: string): void {
@@ -42,20 +67,22 @@ function jump(id: string): void {
           icon="mdi-lightbulb-outline"
           :title="t('cv.concepts.none')"
         />
-        <div v-else class="cv-concepts">
-          <ConceptCard
-            v-for="c in data?.data ?? []"
-            :key="c.id"
-            :api="api"
-            :market="market"
-            :concept="c"
-            @unauthorized="emit('unauthorized')"
-            @gone="emit('gone')"
-            @changed="load(true)"
-          />
+        <div v-else ref="grid" class="cv-concepts" data-test="cv-concepts-grid">
+          <div v-for="(col, n) in columns" :key="n" class="cv-concepts__col">
+            <ConceptCard
+              v-for="c in col"
+              :key="c.id"
+              :api="api"
+              :market="market"
+              :concept="c"
+              @unauthorized="emit('unauthorized')"
+              @gone="emit('gone')"
+              @changed="load(true)"
+            />
+          </div>
         </div>
       </div>
-      <aside v-if="(data?.data.length ?? 0) > 0" class="cv-aside">
+      <aside v-if="(data?.data.length ?? 0) > 0" class="cv-aside cv-aside--summary">
         <section class="cv-panel" data-test="cv-overview">
           <h3 class="cv-panel__title">{{ t('cv.concepts.overview') }}</h3>
           <div class="cv-bar" aria-hidden="true">
@@ -66,7 +93,7 @@ function jump(id: string): void {
               :class="`cv-bar__seg--${c.status}`"
             ></span>
           </div>
-          <p data-test="cv-overview-summary">
+          <p class="cv-muted" data-test="cv-overview-summary">
             {{
               t('cv.concepts.approvedSummary', {
                 approved: data?.meta.approved ?? 0,
@@ -74,24 +101,27 @@ function jump(id: string): void {
               })
             }}
           </p>
-          <ol class="cv-list">
-            <li v-for="c in data?.data ?? []" :key="c.id" class="cv-list__item">
+          <ol class="cv-rows">
+            <li v-for="c in data?.data ?? []" :key="c.id" class="cv-rows__item">
               <button
                 type="button"
-                class="cv-link-btn cv-list__name"
+                class="cv-rows__name"
+                :title="`${c.number}. ${c.title}`"
                 data-test="cv-overview-jump"
                 @click="jump(c.id)"
               >
                 {{ c.number }}. {{ c.title }}
               </button>
               <span
-                v-if="c.comments.open > 0"
-                class="cv-pill cv-pill--amber"
+                class="cv-rows__comments"
+                :class="{ 'cv-rows__comments--has': c.comments.open > 0 }"
+                :title="t('cv.comments.open', { count: c.comments.open })"
                 data-test="cv-overview-open"
-                >{{ t('cv.comments.open', { count: c.comments.open }) }}</span
+                ><span class="mdi mdi-comment-outline" aria-hidden="true"></span
+                >{{ c.comments.open }}</span
               >
               <span
-                class="cv-status"
+                class="cv-status cv-rows__status"
                 :class="{
                   'cv-status--approved': c.status === 'approved',
                   'cv-status--changes': c.status === 'changes_requested',

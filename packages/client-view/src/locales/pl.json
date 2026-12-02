@@ -55,7 +55,7 @@
     "approvedOn": "Zatwierdzono · {date}",
     "changes": "Zażądano zmian",
     "changesOn": "Poproszono o zmiany · {date}",
-    "overview": "Przegląd",
+    "overview": "Twoja akceptacja",
     "approvedSummary": "{approved} z {count} zatwierdzonych"
   },
   "images": {

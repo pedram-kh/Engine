@@ -55,7 +55,7 @@
     "approvedOn": "Jóváhagyva · {date}",
     "changes": "Módosítás kérve",
     "changesOn": "Módosítást kértek · {date}",
-    "overview": "Áttekintés",
+    "overview": "Az Ön jóváhagyása",
     "approvedSummary": "{approved} / {count} jóváhagyva"
   },
   "images": {

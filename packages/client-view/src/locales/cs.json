@@ -55,7 +55,7 @@
     "approvedOn": "Schváleno · {date}",
     "changes": "Požadovány změny",
     "changesOn": "Požadovány změny · {date}",
-    "overview": "Přehled",
+    "overview": "Vaše schválení",
     "approvedSummary": "{approved} z {count} schváleno"
   },
   "images": {

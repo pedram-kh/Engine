@@ -207,8 +207,10 @@ describe('concepts', () => {
 
 describe('creators and scripts', () => {
   it('draws the ruled creator fields and the latest sent script; languages side by side', async () => {
-    const { w } = await mountWave(fakeApi(), { section: 'scripts' })
-    const card = w.get('[data-test="cv-creator"]')
+    const creatorsTab = await mountWave(fakeApi(), { section: 'creators' })
+    const card = creatorsTab.w.get('[data-test="cv-creator"]')
+    // C1: the Creators tab shows the cards only, no script.
+    expect(creatorsTab.w.find('[data-test="cv-script"]').exists()).toBe(false)
     expect(card.get('[data-test="cv-creator-code"]').text()).toBe('SK1')
     expect(card.get('[data-test="cv-creator-name"]').text()).toBe('Lucia Horváthová')
     expect(card.find('[data-test="cv-creator-verified"]').exists()).toBe(true)
@@ -216,6 +218,9 @@ describe('creators and scripts', () => {
     expect(card.get('[data-test="cv-creator-place"]').text()).toContain('Bratislava')
     expect(card.findAll('[data-test="cv-creator-categories"] li')).toHaveLength(2)
     expect(card.find('[data-test="cv-creator-example"]').attributes('rel')).toContain('noopener')
+    // C1: the Scripts tab shows the script (side list grouped under the creator), no creator card.
+    const { w } = await mountWave(fakeApi(), { section: 'scripts' })
+    expect(w.find('[data-test="cv-creator"]').exists()).toBe(false)
     expect(w.get('[data-test="cv-script-title"]').text()).toContain('Script 1')
     expect(w.get('[data-test="cv-script-setting"]').text()).toContain('open-plan office')
     expect(w.findAll('[data-test="cv-hook-audio"] .cv-col')).toHaveLength(2)
@@ -227,7 +232,7 @@ describe('creators and scripts', () => {
 
   it('asks for the creator and the script of the selection, and a creator with none says so plainly', async () => {
     const api = fakeApi({ creators: vi.fn(async () => [creator({ scripts: [] })]) })
-    const { w } = await mountWave(api, { section: 'creators' })
+    const { w } = await mountWave(api, { section: 'scripts' })
     expect(api.script).not.toHaveBeenCalled()
     expect(w.find('[data-test="cv-no-script"]').exists()).toBe(true)
   })

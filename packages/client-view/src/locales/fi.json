@@ -55,7 +55,7 @@
     "approvedOn": "Hyväksytty · {date}",
     "changes": "Muutoksia pyydetty",
     "changesOn": "Muutoksia pyydetty · {date}",
-    "overview": "Yleiskatsaus",
+    "overview": "Hyväksyntäsi",
     "approvedSummary": "{approved} / {count} hyväksytty"
   },
   "images": {

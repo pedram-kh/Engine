@@ -113,9 +113,7 @@ const languagesText = computed(() =>
     : '',
 )
 watch(locale, () => (scriptLanguages.value = [...scriptLanguages.value]))
-const crumb = computed(() =>
-  onCreatorsPage.value ? t('cv.crumb.creatorsScripts') : t(`cv.section.${section.value}`),
-)
+const crumb = computed(() => t(`cv.section.${section.value}`))
 </script>
 
 <template>

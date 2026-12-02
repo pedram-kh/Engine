@@ -55,7 +55,7 @@
     "approvedOn": "Patvirtinta · {date}",
     "changes": "Paprašyta pakeitimų",
     "changesOn": "Prašoma pakeitimų · {date}",
-    "overview": "Apžvalga",
+    "overview": "Jūsų patvirtinimas",
     "approvedSummary": "{approved} iš {count} patvirtinta"
   },
   "images": {

@@ -55,7 +55,7 @@
     "approvedOn": "Godkänt · {date}",
     "changes": "Ändringar begärda",
     "changesOn": "Ändringar begärda · {date}",
-    "overview": "Översikt",
+    "overview": "Ditt godkännande",
     "approvedSummary": "{approved} av {count} godkända"
   },
   "images": {

@@ -55,7 +55,7 @@
     "approvedOn": "Apstiprināts · {date}",
     "changes": "Pieprasītas izmaiņas",
     "changesOn": "Pieprasītas izmaiņas · {date}",
-    "overview": "Pārskats",
+    "overview": "Jūsu apstiprinājums",
     "approvedSummary": "{approved} no {count} apstiprināti"
   },
   "images": {

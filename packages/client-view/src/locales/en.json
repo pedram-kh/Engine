@@ -55,7 +55,7 @@
     "approvedOn": "Approved · {date}",
     "changes": "Changes requested",
     "changesOn": "Changes requested · {date}",
-    "overview": "Overview",
+    "overview": "Your approval",
     "approvedSummary": "{approved} of {count} approved"
   },
   "images": {

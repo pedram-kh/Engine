@@ -55,7 +55,7 @@
     "approvedOn": "Goedgekeurd · {date}",
     "changes": "Wijzigingen gevraagd",
     "changesOn": "Wijzigingen gevraagd · {date}",
-    "overview": "Overzicht",
+    "overview": "Uw goedkeuring",
     "approvedSummary": "{approved} van {count} goedgekeurd"
   },
   "images": {

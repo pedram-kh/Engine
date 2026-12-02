@@ -66,11 +66,14 @@ describe('safeHref', () => {
       expect(safeHref(bad)).toBeNull()
   })
 
-  it('fix 2: concept cards are fixed-width grid tracks, so every card is as wide as the others and the last row does not stretch', () => {
+  it('C3: the concept cards stack in two independent columns (no hole under a short card), one column when narrow', () => {
     const css = readFileSync(path.join(SRC, 'styles.css'), 'utf8')
-    const grid = /\.cv-concepts\s*\{([^}]*)\}/.exec(css)?.[1] ?? ''
-    expect(grid).toMatch(/display:\s*grid/)
-    expect(grid).toMatch(/repeat\(auto-fill,\s*minmax\(min\(420px,\s*100%\),\s*558px\)\)/)
+    const col = /\.cv-concepts__col\s*\{([^}]*)\}/.exec(css)?.[1] ?? ''
+    expect(col).toMatch(/display:\s*flex/)
+    expect(col).toMatch(/flex-direction:\s*column/)
+    expect(css).toMatch(
+      /\.cv-concepts:has\(> \.cv-concepts__col:nth-child\(2\)\)\s*\{[^}]*repeat\(2,/,
+    )
     const card = /\.cv-concept\s*\{([^}]*)\}/.exec(css)?.[1] ?? ''
     expect(card).not.toMatch(/flex:|flex-grow|max-width/)
   })

@@ -55,7 +55,7 @@
     "approvedOn": "Freigegeben · {date}",
     "changes": "Änderungen angefordert",
     "changesOn": "Änderungen gewünscht · {date}",
-    "overview": "Übersicht",
+    "overview": "Ihre Freigabe",
     "approvedSummary": "{approved} von {count} freigegeben"
   },
   "images": {

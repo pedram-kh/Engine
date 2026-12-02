@@ -337,10 +337,19 @@
 /* Fixed-width tracks: every card is the same width at any count and the last row never stretches (fix 2). */
 .cv-concepts {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(420px, 100%), 558px));
-  justify-content: start;
-  align-items: start; /* the frame keeps each card its own height */
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
   gap: 16px;
+}
+/* Two columns when there is room; each column stacks its own cards, so a short card leaves no hole under it. */
+.cv-concepts:has(> .cv-concepts__col:nth-child(2)) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.cv-concepts__col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
 }
 .cv-concept {
   min-width: 0;
@@ -941,7 +950,7 @@
   justify-content: center;
   gap: 12px;
   padding: 24px;
-  background: rgba(0, 0, 0, 0.88);
+  background: rgba(0, 0, 0, 0.94);
 }
 .cv-viewer__main {
   flex: 1 1 auto;
@@ -1366,9 +1375,15 @@
     justify-content: flex-start;
     overflow-y: auto;
   }
+  .cv-viewer__main {
+    flex: 0 0 auto;
+  }
   .cv-viewer__main--panel {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: minmax(160px, 42vh) auto;
+    grid-template-rows: 42vh auto;
+  }
+  .cv-viewer__close {
+    position: fixed;
   }
   .cv-viewer__comments {
     overflow: visible;
@@ -1701,4 +1716,100 @@ button.cv-cgroup__title:hover {
 .cv-answer__textarea::placeholder {
   color: var(--cv-text-3);
   opacity: 1;
+}
+
+/* Creators tab: the cards, one under the other (fix C1). */
+.cv-creatorcards {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.cv-pick--group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  font-weight: 600;
+}
+
+/* "Your approval" (13:5062): one clean row per concept, the title on one line, the state at the right. */
+.cv-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.cv-rows__item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 8px;
+}
+.cv-rows__name {
+  min-width: 0;
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  color: var(--cv-text);
+  font-size: 13px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cv-rows__name:hover {
+  text-decoration: underline;
+}
+.cv-rows__comments {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 12px;
+  color: var(--cv-text-3);
+}
+.cv-rows__comments--has {
+  color: var(--cv-amber);
+  font-weight: 600;
+}
+.cv-rows__status {
+  white-space: nowrap;
+}
+/* Narrow: the summary sits above the cards, compact. */
+@media (max-width: 1279px) {
+  .cv-aside--summary {
+    order: -1;
+  }
+  .cv-aside--summary .cv-rows {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 2px 20px;
+  }
+}
+
+/* C5: the creator's answer is one tidy row under the card (state, date, Undo, Suggest another), the same bar as everywhere else. */
+.cv-creator {
+  flex-wrap: wrap;
+}
+.cv-creator__main {
+  flex: 1 1 320px;
+  min-width: 0;
+}
+.cv-answer--stack {
+  flex: 1 1 100%;
+  align-self: auto;
+  padding: 12px 0 0;
+  border-top: 1px solid var(--cv-border);
+}
+.cv-answer--stack .cv-answer__line {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.cv-answer--stack .cv-answer__spacer {
+  display: block;
+}
+.cv-answer--stack .cv-answer__btn {
+  align-self: auto;
+}
+.cv-answer--stack .cv-answer__undo {
+  padding-left: 14px;
 }

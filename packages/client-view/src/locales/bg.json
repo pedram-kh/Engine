@@ -55,7 +55,7 @@
     "approvedOn": "Одобрена · {date}",
     "changes": "Заявени промени",
     "changesOn": "Поискани промени · {date}",
-    "overview": "Преглед",
+    "overview": "Вашето одобрение",
     "approvedSummary": "{approved} от {count} одобрени"
   },
   "images": {
