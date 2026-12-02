@@ -686,6 +686,18 @@
   flex-direction: column;
   gap: 6px;
 }
+/* B3 (frame 13:4096): in a hook or a line the label sits in a column of its own at the left, the content to its right (stacked on a phone). */
+@media (min-width: 900px) {
+  .cv-block > .cv-field {
+    display: grid;
+    grid-template-columns: 150px minmax(0, 1fr);
+    column-gap: 16px;
+    align-items: start;
+  }
+  .cv-block > .cv-field > .cv-label {
+    padding-top: 3px;
+  }
+}
 .cv-field__label {
   font-size: 12px;
   font-weight: 500;

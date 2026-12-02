@@ -68,6 +68,10 @@ test('answers are shown with who, and an approved-then-edited concept says so wi
     'changed since approval',
   )
   await expect(half.locator('[data-test="concept-send"]')).toHaveText('Send new version')
+  // C6: the "changed since approval" card has that one pill and not the usual status pill beside it.
+  await expect(
+    half.locator('[data-test="concept-status"], [data-test="concept-pill-changed"]'),
+  ).toHaveCount(1)
   // nothing is locked: the menu still offers Edit
   await half.locator('[data-test="concept-menu"]').click()
   await expect(page.locator('[data-test="concept-menu-edit"]')).not.toHaveClass(/disabled/)
@@ -411,10 +415,6 @@ test('B1, B2, B4, A4, C6: the agency comments are grouped under headings, the ba
       await c.locator('[data-test="concept-status"], [data-test="concept-pill-changed"]').count(),
     ).toBe(1)
   }
-  expect(
-    await page.locator('[data-test="concept-pill-changed"]').count(),
-    'one card reads "changed since approval"',
-  ).toBeGreaterThan(0)
 
   // B2: the badge on the whole concept shows how many comments are open on it.
   const whole = one.locator('[data-test="cv-badge"][data-part="whole"]').first()
