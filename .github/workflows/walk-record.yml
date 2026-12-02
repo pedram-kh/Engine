@@ -1,0 +1,51 @@
+name: Walk record
+
+# PL-6.1 0.1: records the Linux walk baselines. Manual only. Run it from the `pl` branch with the ref to record from
+# (unchanged main: 09169b5a); download the `walk-linux-baselines` artifact, commit agency.json and creator.json to
+# docs/reviews/walk-linux-baselines/ in their own commit, and say why in the review file. This is the only way a baseline changes.
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: 'Git ref to record from (unchanged main: 09169b5a)'
+        required: true
+        default: '09169b5a04a68269c86698069d0fa17b24e9725f'
+
+env:
+  NODE_VERSION: '22'
+
+jobs:
+  record:
+    name: Record Linux walk baselines
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.inputs.ref }}
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'pnpm'
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Install Chromium
+        run: pnpm --filter @catalyst/main exec playwright install --with-deps chromium
+
+      - name: Record
+        working-directory: apps/main
+        run: |
+          node tools/walk/walk.mjs --set agency --out "$RUNNER_TEMP/walk-baselines/agency.json"
+          node tools/walk/walk.mjs --set creator --out "$RUNNER_TEMP/walk-baselines/creator.json"
+
+      - name: Upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: walk-linux-baselines
+          path: ${{ runner.temp }}/walk-baselines/*.json

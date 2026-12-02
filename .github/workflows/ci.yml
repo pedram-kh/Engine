@@ -667,6 +667,47 @@ jobs:
       - name: Build
         run: pnpm --filter @catalyst/portal build
 
+  # PL-6.1 0.1 — the flag-off walks, on Linux. The agency walk (126 targets) and the creator walk (146) render the real pages
+  # over a mock API in headless Chromium and compare DOM, style and screenshot hashes with a baseline. The Mac baselines
+  # (docs/reviews/ah-115-*) differ on this developer's Mac with no code change, so the proof is a Linux one: the baselines in
+  # docs/reviews/walk-linux-baselines were recorded HERE (the manual workflow walk-record.yml, run from unchanged main 09169b5a) and every push
+  # is compared with them. A baseline changes only by a deliberate, reviewed re-record: run walk-record.yml with the ref
+  # to record from, download the artifact, commit the two files in their own commit and say why in the review file.
+  walks:
+    name: Walks (agency 126 + creator 146, Linux)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'pnpm'
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Install Chromium
+        run: pnpm --filter @catalyst/main exec playwright install --with-deps chromium
+
+      - name: Baselines present
+        run: |
+          for f in agency creator; do
+            test -s "docs/reviews/walk-linux-baselines/$f.json" || { echo "::error::docs/reviews/walk-linux-baselines/$f.json is missing. Record it with the manual workflow walk-record.yml (ref 09169b5a) and commit it; a missing baseline is a failure, never a pass."; exit 1; }
+          done
+
+      - name: Agency walk (compare)
+        working-directory: apps/main
+        run: node tools/walk/walk.mjs --set agency --compare ../../docs/reviews/walk-linux-baselines/agency.json
+
+      - name: Creator walk (compare)
+        working-directory: apps/main
+        run: node tools/walk/walk.mjs --set creator --compare ../../docs/reviews/walk-linux-baselines/creator.json
+
   # E2E — portal. Same shape as e2e-admin (own API port 8002, own Vite port 5175, own database), plus a mail catcher service
   # container: the specs read the sign-in code out of the e-mail the way a person would, through the catcher's HTTP API.
   e2e-portal:
