@@ -6,6 +6,7 @@ namespace App\Modules\Notifications\Http\Resources;
 
 use App\Modules\Identity\Models\User;
 use App\Modules\Notifications\Models\Notification;
+use App\Modules\Strategy\Services\ClientActivityDisplay;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
@@ -36,6 +37,9 @@ final class NotificationResource extends JsonResource
             'attributes' => [
                 'notification_type' => $notification->type->value,
                 'data' => $notification->data ?? [],
+                'display' => in_array($notification->type->value, ['wave_client_answer.recorded', 'wave_client_comment.posted', 'wave_client_answer.card_not_moved'], true)
+                    ? ClientActivityDisplay::for($notification->type->value, $notification->data ?? [])
+                    : null,
                 'read_at' => $notification->read_at?->toIso8601String(),
                 'created_at' => $notification->created_at->toIso8601String(),
                 'actor' => $this->actorPayload($notification),

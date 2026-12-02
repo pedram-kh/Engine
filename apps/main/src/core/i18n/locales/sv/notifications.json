@@ -115,6 +115,31 @@
         "name": "Nyheter",
         "description": "Inbjudningar, granskningar, meddelanden och kontouppdateringar."
       }
+    },
+    "client": {
+      "who_unknown": "En kontaktperson hos kunden",
+      "approved": "{who} godkände: {at}",
+      "changes": "{who} bad om ändringar: {at}",
+      "another": "{who} vill ha en annan creator i stället för: {at}",
+      "undone": "{who} drog tillbaka sitt svar: {at}",
+      "commented": "{who} kommenterade: {at}",
+      "replied": "{who} svarade i: {at}",
+      "not_moved": "{who} svarade på {at}, men kortet flyttades inte eftersom det redan är förbi “Vald”",
+      "where": {
+        "concept": "koncept “{title}”",
+        "creator": "creator {title}",
+        "script": "{creator} – manus {title}",
+        "script_hook": "{creator} – manus {title}, hook {n}",
+        "script_line": "{creator} – manus {title}, rad {n}",
+        "picture_concept": "bild till koncept “{title}”",
+        "picture_creator": "bild på creator {title}",
+        "picture_script": "bild till {creator} – manus {title}"
+      },
+      "section": {
+        "usps": "USP:er",
+        "personas": "personas",
+        "matrix": "budskapsmatris"
+      }
     }
   }
 }

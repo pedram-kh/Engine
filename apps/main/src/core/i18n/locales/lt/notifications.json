@@ -115,6 +115,31 @@
         "name": "Naujienos",
         "description": "Kvietimai, peržiūros, žinutės ir paskyros naujienos."
       }
+    },
+    "client": {
+      "who_unknown": "Kliento kontaktinis asmuo",
+      "approved": "{who} patvirtino: {at}",
+      "changes": "{who} paprašė pakeitimų: {at}",
+      "another": "{who} nori kito kūrėjo vietoje: {at}",
+      "undone": "{who} atsiėmė savo atsakymą: {at}",
+      "commented": "{who} pakomentavo: {at}",
+      "replied": "{who} atsakė gijoje: {at}",
+      "not_moved": "{who} atsakė dėl {at}, bet kortelė nebuvo perkelta, nes ji jau už etapo „Pasirinkta“ ribų",
+      "where": {
+        "concept": "koncepcija „{title}“",
+        "creator": "kūrėjas {title}",
+        "script": "{creator} – scenarijus {title}",
+        "script_hook": "{creator} – scenarijus {title}, kabliukas {n}",
+        "script_line": "{creator} – scenarijus {title}, eilutė {n}",
+        "picture_concept": "paveikslėlis koncepcijai „{title}“",
+        "picture_creator": "kūrėjo {title} paveikslėlis",
+        "picture_script": "paveikslėlis: {creator} – scenarijus {title}"
+      },
+      "section": {
+        "usps": "USP",
+        "personas": "personos",
+        "matrix": "žinučių matrica"
+      }
     }
   }
 }

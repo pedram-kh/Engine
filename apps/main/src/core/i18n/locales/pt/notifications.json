@@ -115,6 +115,31 @@
         "name": "Novidades",
         "description": "Convites, revisões, mensagens e novidades da conta."
       }
+    },
+    "client": {
+      "who_unknown": "Um contacto do cliente",
+      "approved": "{who} aprovou: {at}",
+      "changes": "{who} pediu alterações: {at}",
+      "another": "{who} pediu outro criador em vez de: {at}",
+      "undone": "{who} retirou a resposta: {at}",
+      "commented": "{who} comentou: {at}",
+      "replied": "{who} respondeu em: {at}",
+      "not_moved": "{who} respondeu sobre {at}, mas o cartão não se moveu porque já passou de «Selecionado»",
+      "where": {
+        "concept": "conceito «{title}»",
+        "creator": "criador {title}",
+        "script": "{creator} – guião {title}",
+        "script_hook": "{creator} – guião {title}, gancho {n}",
+        "script_line": "{creator} – guião {title}, linha {n}",
+        "picture_concept": "imagem do conceito «{title}»",
+        "picture_creator": "imagem do criador {title}",
+        "picture_script": "imagem de {creator} – guião {title}"
+      },
+      "section": {
+        "usps": "USP",
+        "personas": "personas",
+        "matrix": "matriz de mensagens"
+      }
     }
   }
 }

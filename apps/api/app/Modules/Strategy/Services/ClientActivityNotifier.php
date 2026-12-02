@@ -56,7 +56,7 @@ final class ClientActivityNotifier
             $wave,
             NotificationType::WaveClientAnswerRecorded,
             $this->recipients($wave, $this->senderOf($answer), $this->threadAuthors($wave, $this->itemFilterOf($answer))),
-            ['wave_ulid' => $wave->ulid, 'brand_ulid' => $this->brandUlid($wave), 'market' => $market?->ulid, 'subject' => (string) $answer->subject_kind, 'item' => $item, 'status' => (string) $answer->status],
+            ['wave_ulid' => $wave->ulid, 'brand_ulid' => $this->brandUlid($wave), 'market' => $market?->ulid, 'subject' => (string) $answer->subject_kind, 'item' => $item, 'status' => (string) $answer->status, 'person' => $this->personUlid($answer->client_person_id)],
         );
     }
 
@@ -74,7 +74,7 @@ final class ClientActivityNotifier
             $wave,
             NotificationType::WaveClientCommentPosted,
             $this->recipients($wave, $this->senderOfComment($root), $this->threadAuthors($wave, $this->itemFilterOfComment($root), $root->id)),
-            ['wave_ulid' => $wave->ulid, 'brand_ulid' => $this->brandUlid($wave), 'market' => $market?->ulid, 'anchor' => (string) $root->anchor_kind, 'subject' => $this->subjectOfComment($root), 'item' => $this->itemOfComment($root), 'comment_ulid' => $comment->ulid, 'is_reply' => $comment->parent_id !== null],
+            ['wave_ulid' => $wave->ulid, 'brand_ulid' => $this->brandUlid($wave), 'market' => $market?->ulid, 'anchor' => (string) $root->anchor_kind, 'subject' => $this->subjectOfComment($root), 'item' => $this->itemOfComment($root), 'comment_ulid' => $comment->ulid, 'is_reply' => $comment->parent_id !== null, 'person' => $this->personUlid($comment->client_person_id), 'block_kind' => $root->block_kind, 'block_ref' => $root->block_ref, 'picture_kind' => $root->picture_kind],
         );
     }
 
@@ -98,7 +98,7 @@ final class ClientActivityNotifier
             $wave,
             NotificationType::WaveClientCardNotMoved,
             $recipients,
-            ['wave_ulid' => $wave->ulid, 'brand_ulid' => $this->brandUlid($wave), 'market' => $market?->ulid, 'item' => $slot, 'code' => $code],
+            ['wave_ulid' => $wave->ulid, 'brand_ulid' => $this->brandUlid($wave), 'market' => $market?->ulid, 'item' => $slot, 'code' => $code, 'person' => $this->personUlid($answer->client_person_id)],
             mail: false,
         );
     }
@@ -275,6 +275,14 @@ final class ClientActivityNotifier
         };
 
         return $v === null ? null : (string) $v;
+    }
+
+    /** The ulid of the client person (an id, never a name: the name is read when the row is shown). */
+    private function personUlid(?int $id): ?string
+    {
+        $ulid = $id === null ? null : DB::table('client_people')->where('id', $id)->value('ulid');
+
+        return $ulid === null ? null : (string) $ulid;
     }
 
     private function brandUlid(Wave $wave): ?string

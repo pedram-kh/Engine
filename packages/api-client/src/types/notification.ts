@@ -82,6 +82,18 @@ export interface NotificationSubject {
   ulid: string | null
 }
 
+export interface ClientActivityDisplay {
+  who: string | null
+  kind: 'concept' | 'creator' | 'script' | 'section'
+  title: string | null
+  creator: string | null
+  wave: string | null
+  market: string | null
+  part: { kind: 'hook' | 'line' | 'picture'; number: number | null } | null
+  status: string | null
+  is_reply: boolean
+}
+
 export interface NotificationAttributes {
   notification_type: NotificationType
   /**
@@ -91,6 +103,11 @@ export interface NotificationAttributes {
    * `assignment_ulid`; `creator.approved` may be `{}`).
    */
   data: Record<string, unknown>
+  /**
+   * PL-5.1 C7: for the three client-activity types only, the names and titles the server read from the ids when the row was fetched
+   * (who, which item, which wave and market, which hook or line). Never the words a client wrote. Null for every other type.
+   */
+  display?: ClientActivityDisplay | null
   /** ISO 8601 with UTC offset, or null when still unread. */
   read_at: string | null
   /** ISO 8601 with UTC offset. */

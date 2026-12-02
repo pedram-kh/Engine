@@ -115,6 +115,31 @@
         "name": "Aġġornamenti",
         "description": "Stediniet, reviżjonijiet, messaġġi u aġġornamenti tal-kont."
       }
+    },
+    "client": {
+      "who_unknown": "Kuntatt tal-klijent",
+      "approved": "{who} approva: {at}",
+      "changes": "{who} talab bidliet: {at}",
+      "another": "{who} irid ħallieq ieħor minflok: {at}",
+      "undone": "{who} irtira t-tweġiba tiegħu: {at}",
+      "commented": "{who} ikkummenta: {at}",
+      "replied": "{who} wieġeb f’: {at}",
+      "not_moved": "{who} wieġeb dwar {at}, imma l-kard ma ċċaqilqitx għax diġà għaddiet minn “Magħżul”",
+      "where": {
+        "concept": "kunċett “{title}”",
+        "creator": "ħallieq {title}",
+        "script": "{creator} – skript {title}",
+        "script_hook": "{creator} – skript {title}, hook {n}",
+        "script_line": "{creator} – skript {title}, linja {n}",
+        "picture_concept": "stampa tal-kunċett “{title}”",
+        "picture_creator": "stampa tal-ħallieq {title}",
+        "picture_script": "stampa ta’ {creator} – skript {title}"
+      },
+      "section": {
+        "usps": "USPs",
+        "personas": "persunaġġi",
+        "matrix": "matriċi tal-messaġġi"
+      }
     }
   }
 }

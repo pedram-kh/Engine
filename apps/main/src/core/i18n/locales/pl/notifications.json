@@ -115,6 +115,31 @@
         "name": "Aktualności",
         "description": "Zaproszenia, oceny, wiadomości i aktualności konta."
       }
+    },
+    "client": {
+      "who_unknown": "Osoba kontaktowa klienta",
+      "approved": "{who} zatwierdził(a): {at}",
+      "changes": "{who} poprosił(a) o zmiany: {at}",
+      "another": "{who} woli innego twórcę zamiast: {at}",
+      "undone": "{who} wycofał(a) odpowiedź: {at}",
+      "commented": "{who} skomentował(a): {at}",
+      "replied": "{who} odpowiedział(a) w: {at}",
+      "not_moved": "{who} odpowiedział(a) dla {at}, ale karta się nie przesunęła, bo jest już dalej niż „Wybrany”",
+      "where": {
+        "concept": "koncepcja „{title}”",
+        "creator": "twórca {title}",
+        "script": "{creator} – skrypt {title}",
+        "script_hook": "{creator} – skrypt {title}, hook {n}",
+        "script_line": "{creator} – skrypt {title}, wiersz {n}",
+        "picture_concept": "obraz do koncepcji „{title}”",
+        "picture_creator": "obraz twórcy {title}",
+        "picture_script": "obraz do {creator} – skrypt {title}"
+      },
+      "section": {
+        "usps": "USP",
+        "personas": "persony",
+        "matrix": "macierz komunikatów"
+      }
     }
   }
 }

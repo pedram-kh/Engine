@@ -115,6 +115,31 @@
         "name": "Nuashonruithe",
         "description": "Cuirí, athbhreithnithe, teachtaireachtaí agus nuashonruithe cuntais."
       }
+    },
+    "client": {
+      "who_unknown": "Teagmhálaí an chliaint",
+      "approved": "Cheadaigh {who}: {at}",
+      "changes": "D’iarr {who} athruithe: {at}",
+      "another": "Theastaigh ó {who} cruthaitheoir eile in ionad: {at}",
+      "undone": "Tharraing {who} a fhreagra siar: {at}",
+      "commented": "Rinne {who} trácht: {at}",
+      "replied": "D’fhreagair {who} in: {at}",
+      "not_moved": "D’fhreagair {who} maidir le {at}, ach níor bhog an cárta mar go bhfuil sé thar “Roghnaithe” cheana",
+      "where": {
+        "concept": "coincheap “{title}”",
+        "creator": "cruthaitheoir {title}",
+        "script": "{creator} – script {title}",
+        "script_hook": "{creator} – script {title}, duán {n}",
+        "script_line": "{creator} – script {title}, líne {n}",
+        "picture_concept": "pictiúr don choincheap “{title}”",
+        "picture_creator": "pictiúr den chruthaitheoir {title}",
+        "picture_script": "pictiúr do {creator} – script {title}"
+      },
+      "section": {
+        "usps": "USPanna",
+        "personas": "pearsana",
+        "matrix": "maitrís teachtaireachtaí"
+      }
     }
   }
 }

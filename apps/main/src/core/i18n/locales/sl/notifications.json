@@ -115,6 +115,31 @@
         "name": "Posodobitve",
         "description": "Povabila, pregledi, sporočila in novosti računa."
       }
+    },
+    "client": {
+      "who_unknown": "Kontaktna oseba stranke",
+      "approved": "{who} je odobril(a): {at}",
+      "changes": "{who} je zahteval(a) spremembe: {at}",
+      "another": "{who} želi drugega ustvarjalca namesto: {at}",
+      "undone": "{who} je umaknil(a) odgovor: {at}",
+      "commented": "{who} je komentiral(a): {at}",
+      "replied": "{who} je odgovoril(a) v: {at}",
+      "not_moved": "{who} je odgovoril(a) glede {at}, vendar se kartica ni premaknila, ker je že mimo stanja »Izbran«",
+      "where": {
+        "concept": "koncept »{title}«",
+        "creator": "ustvarjalec {title}",
+        "script": "{creator} – scenarij {title}",
+        "script_hook": "{creator} – scenarij {title}, kavelj {n}",
+        "script_line": "{creator} – scenarij {title}, vrstica {n}",
+        "picture_concept": "slika h konceptu »{title}«",
+        "picture_creator": "slika ustvarjalca {title}",
+        "picture_script": "slika k {creator} – scenarij {title}"
+      },
+      "section": {
+        "usps": "USP",
+        "personas": "persone",
+        "matrix": "matrika sporočil"
+      }
     }
   }
 }

@@ -115,6 +115,31 @@
         "name": "Uuendused",
         "description": "Kutsed, ülevaatused, sõnumid ja konto uuendused."
       }
+    },
+    "client": {
+      "who_unknown": "Kliendi kontaktisik",
+      "approved": "{who} kiitis heaks: {at}",
+      "changes": "{who} palus muudatusi: {at}",
+      "another": "{who} soovib teist loojat selle asemel: {at}",
+      "undone": "{who} võttis oma vastuse tagasi: {at}",
+      "commented": "{who} kommenteeris: {at}",
+      "replied": "{who} vastas lõimes: {at}",
+      "not_moved": "{who} vastas kohta {at}, kuid kaarti ei liigutatud, sest see on juba etapist „Valitud“ kaugemal",
+      "where": {
+        "concept": "kontseptsioon „{title}“",
+        "creator": "looja {title}",
+        "script": "{creator} – stsenaarium {title}",
+        "script_hook": "{creator} – stsenaarium {title}, konks {n}",
+        "script_line": "{creator} – stsenaarium {title}, rida {n}",
+        "picture_concept": "pilt kontseptsioonile „{title}“",
+        "picture_creator": "looja {title} pilt",
+        "picture_script": "pilt: {creator} – stsenaarium {title}"
+      },
+      "section": {
+        "usps": "USP-d",
+        "personas": "personad",
+        "matrix": "sõnumimaatriks"
+      }
     }
   }
 }

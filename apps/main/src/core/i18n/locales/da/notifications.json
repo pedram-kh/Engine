@@ -115,6 +115,31 @@
         "name": "Opdateringer",
         "description": "Invitationer, gennemgange, beskeder og kontoopdateringer."
       }
+    },
+    "client": {
+      "who_unknown": "En kontaktperson hos kunden",
+      "approved": "{who} godkendte: {at}",
+      "changes": "{who} bad om ændringer: {at}",
+      "another": "{who} ønsker en anden creator i stedet for: {at}",
+      "undone": "{who} trak sit svar tilbage: {at}",
+      "commented": "{who} kommenterede: {at}",
+      "replied": "{who} svarede i: {at}",
+      "not_moved": "{who} svarede på {at}, men kortet blev ikke flyttet, fordi det allerede er forbi “Valgt”",
+      "where": {
+        "concept": "koncept “{title}”",
+        "creator": "creator {title}",
+        "script": "{creator} – manuskript {title}",
+        "script_hook": "{creator} – manuskript {title}, hook {n}",
+        "script_line": "{creator} – manuskript {title}, linje {n}",
+        "picture_concept": "billede til koncept “{title}”",
+        "picture_creator": "billede af creator {title}",
+        "picture_script": "billede til {creator} – manuskript {title}"
+      },
+      "section": {
+        "usps": "USP’er",
+        "personas": "personas",
+        "matrix": "budskabsmatrix"
+      }
     }
   }
 }

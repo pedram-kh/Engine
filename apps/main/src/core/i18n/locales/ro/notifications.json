@@ -115,6 +115,31 @@
         "name": "Noutăți",
         "description": "Invitații, evaluări, mesaje și noutăți despre cont."
       }
+    },
+    "client": {
+      "who_unknown": "O persoană de contact a clientului",
+      "approved": "{who} a aprobat: {at}",
+      "changes": "{who} a cerut modificări: {at}",
+      "another": "{who} dorește un alt creator în loc de: {at}",
+      "undone": "{who} și-a retras răspunsul: {at}",
+      "commented": "{who} a comentat: {at}",
+      "replied": "{who} a răspuns în: {at}",
+      "not_moved": "{who} a răspuns la {at}, dar cardul nu s-a mutat fiindcă este deja dincolo de „Selectat”",
+      "where": {
+        "concept": "conceptul „{title}”",
+        "creator": "creatorul {title}",
+        "script": "{creator} – scriptul {title}",
+        "script_hook": "{creator} – scriptul {title}, hook {n}",
+        "script_line": "{creator} – scriptul {title}, linia {n}",
+        "picture_concept": "imagine la conceptul „{title}”",
+        "picture_creator": "imagine a creatorului {title}",
+        "picture_script": "imagine la {creator} – scriptul {title}"
+      },
+      "section": {
+        "usps": "USP-uri",
+        "personas": "persone",
+        "matrix": "matricea mesajelor"
+      }
     }
   }
 }

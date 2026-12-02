@@ -115,6 +115,31 @@
         "name": "Ενημερώσεις",
         "description": "Προσκλήσεις, αξιολογήσεις, μηνύματα και ενημερώσεις λογαριασμού."
       }
+    },
+    "client": {
+      "who_unknown": "Μια επαφή του πελάτη",
+      "approved": "{who} ενέκρινε: {at}",
+      "changes": "{who} ζήτησε αλλαγές: {at}",
+      "another": "{who} ζήτησε άλλον δημιουργό αντί για: {at}",
+      "undone": "{who} απέσυρε την απάντησή του: {at}",
+      "commented": "{who} σχολίασε: {at}",
+      "replied": "{who} απάντησε σε: {at}",
+      "not_moved": "{who} απάντησε για {at}, αλλά η κάρτα δεν μετακινήθηκε επειδή είναι ήδη πέρα από το «Επιλεγμένος»",
+      "where": {
+        "concept": "ιδέα «{title}»",
+        "creator": "δημιουργός {title}",
+        "script": "{creator} – σενάριο {title}",
+        "script_hook": "{creator} – σενάριο {title}, hook {n}",
+        "script_line": "{creator} – σενάριο {title}, γραμμή {n}",
+        "picture_concept": "εικόνα της ιδέας «{title}»",
+        "picture_creator": "εικόνα του δημιουργού {title}",
+        "picture_script": "εικόνα στο {creator} – σενάριο {title}"
+      },
+      "section": {
+        "usps": "USP",
+        "personas": "περσόνες",
+        "matrix": "μήτρα μηνυμάτων"
+      }
     }
   }
 }

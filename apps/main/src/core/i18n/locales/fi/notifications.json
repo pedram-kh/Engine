@@ -115,6 +115,31 @@
         "name": "Päivitykset",
         "description": "Kutsut, tarkastukset, viestit ja tilipäivitykset."
       }
+    },
+    "client": {
+      "who_unknown": "Asiakkaan yhteyshenkilö",
+      "approved": "{who} hyväksyi: {at}",
+      "changes": "{who} pyysi muutoksia: {at}",
+      "another": "{who} haluaa toisen tekijän tilalle: {at}",
+      "undone": "{who} veti vastauksensa pois: {at}",
+      "commented": "{who} kommentoi: {at}",
+      "replied": "{who} vastasi keskustelussa: {at}",
+      "not_moved": "{who} vastasi kohteeseen {at}, mutta korttia ei siirretty, koska se on jo vaiheen “Valittu” ohi",
+      "where": {
+        "concept": "konsepti “{title}”",
+        "creator": "tekijä {title}",
+        "script": "{creator} – käsikirjoitus {title}",
+        "script_hook": "{creator} – käsikirjoitus {title}, koukku {n}",
+        "script_line": "{creator} – käsikirjoitus {title}, rivi {n}",
+        "picture_concept": "kuva konseptiin “{title}”",
+        "picture_creator": "kuva tekijästä {title}",
+        "picture_script": "kuva kohteeseen {creator} – käsikirjoitus {title}"
+      },
+      "section": {
+        "usps": "USP:t",
+        "personas": "personat",
+        "matrix": "viestimatriisi"
+      }
     }
   }
 }

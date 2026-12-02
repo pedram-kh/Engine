@@ -115,6 +115,31 @@
         "name": "Jaunumi",
         "description": "Uzaicinājumi, pārbaudes, ziņojumi un konta jaunumi."
       }
+    },
+    "client": {
+      "who_unknown": "Klienta kontaktpersona",
+      "approved": "{who} apstiprināja: {at}",
+      "changes": "{who} lūdza izmaiņas: {at}",
+      "another": "{who} vēlas citu veidotāju tā vietā: {at}",
+      "undone": "{who} atsauca savu atbildi: {at}",
+      "commented": "{who} komentēja: {at}",
+      "replied": "{who} atbildēja pie: {at}",
+      "not_moved": "{who} atbildēja par {at}, taču kartīte netika pārvietota, jo tā jau ir tālāk par “Izvēlēts”",
+      "where": {
+        "concept": "koncepts “{title}”",
+        "creator": "veidotājs {title}",
+        "script": "{creator} – scenārijs {title}",
+        "script_hook": "{creator} – scenārijs {title}, āķis {n}",
+        "script_line": "{creator} – scenārijs {title}, rinda {n}",
+        "picture_concept": "attēls konceptam “{title}”",
+        "picture_creator": "veidotāja {title} attēls",
+        "picture_script": "attēls: {creator} – scenārijs {title}"
+      },
+      "section": {
+        "usps": "USP",
+        "personas": "personas",
+        "matrix": "vēstījumu matrica"
+      }
     }
   }
 }

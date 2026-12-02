@@ -115,6 +115,31 @@
         "name": "Nieuws",
         "description": "Uitnodigingen, beoordelingen, berichten en accountnieuws."
       }
+    },
+    "client": {
+      "who_unknown": "Een contactpersoon van de klant",
+      "approved": "{who} heeft goedgekeurd: {at}",
+      "changes": "{who} heeft wijzigingen gevraagd: {at}",
+      "another": "{who} wil een andere creator in plaats van: {at}",
+      "undone": "{who} heeft het antwoord ingetrokken: {at}",
+      "commented": "{who} heeft gereageerd: {at}",
+      "replied": "{who} heeft geantwoord in: {at}",
+      "not_moved": "{who} antwoordde op {at}, maar de kaart is niet verplaatst omdat die al voorbij “Geselecteerd” is",
+      "where": {
+        "concept": "concept “{title}”",
+        "creator": "creator {title}",
+        "script": "{creator} – script {title}",
+        "script_hook": "{creator} – script {title}, hook {n}",
+        "script_line": "{creator} – script {title}, regel {n}",
+        "picture_concept": "afbeelding bij concept “{title}”",
+        "picture_creator": "afbeelding van creator {title}",
+        "picture_script": "afbeelding bij {creator} – script {title}"
+      },
+      "section": {
+        "usps": "USP’s",
+        "personas": "persona’s",
+        "matrix": "berichtenmatrix"
+      }
     }
   }
 }

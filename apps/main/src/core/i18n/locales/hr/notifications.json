@@ -115,6 +115,31 @@
         "name": "Ažuriranja",
         "description": "Pozivi, pregledi, poruke i novosti o računu."
       }
+    },
+    "client": {
+      "who_unknown": "Kontakt osoba klijenta",
+      "approved": "{who} je odobrio/la: {at}",
+      "changes": "{who} je zatražio/la izmjene: {at}",
+      "another": "{who} želi drugog kreatora umjesto: {at}",
+      "undone": "{who} je povukao/la odgovor: {at}",
+      "commented": "{who} je komentirao/la: {at}",
+      "replied": "{who} je odgovorio/la u: {at}",
+      "not_moved": "{who} je odgovorio/la za {at}, ali se kartica nije pomaknula jer je već iza stanja „Odabran”",
+      "where": {
+        "concept": "koncept „{title}”",
+        "creator": "kreator {title}",
+        "script": "{creator} – scenarij {title}",
+        "script_hook": "{creator} – scenarij {title}, udica {n}",
+        "script_line": "{creator} – scenarij {title}, redak {n}",
+        "picture_concept": "slika uz koncept „{title}”",
+        "picture_creator": "slika kreatora {title}",
+        "picture_script": "slika uz {creator} – scenarij {title}"
+      },
+      "section": {
+        "usps": "USP",
+        "personas": "persone",
+        "matrix": "matrica poruka"
+      }
     }
   }
 }

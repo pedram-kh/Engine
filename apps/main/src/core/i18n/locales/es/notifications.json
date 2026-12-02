@@ -115,6 +115,31 @@
         "name": "Novedades",
         "description": "Invitaciones, revisiones, mensajes y novedades de la cuenta."
       }
+    },
+    "client": {
+      "who_unknown": "Un contacto del cliente",
+      "approved": "{who} aprobó: {at}",
+      "changes": "{who} pidió cambios: {at}",
+      "another": "{who} pidió otro creador en lugar de: {at}",
+      "undone": "{who} retiró su respuesta: {at}",
+      "commented": "{who} comentó: {at}",
+      "replied": "{who} respondió en: {at}",
+      "not_moved": "{who} respondió sobre {at}, pero la tarjeta no se movió porque ya está más allá de «Seleccionado»",
+      "where": {
+        "concept": "concepto «{title}»",
+        "creator": "creador {title}",
+        "script": "{creator} – guion {title}",
+        "script_hook": "{creator} – guion {title}, gancho {n}",
+        "script_line": "{creator} – guion {title}, línea {n}",
+        "picture_concept": "imagen del concepto «{title}»",
+        "picture_creator": "imagen del creador {title}",
+        "picture_script": "imagen de {creator} – guion {title}"
+      },
+      "section": {
+        "usps": "USP",
+        "personas": "personas",
+        "matrix": "matriz de mensajes"
+      }
     }
   }
 }

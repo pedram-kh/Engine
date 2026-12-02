@@ -9,10 +9,12 @@ use App\Modules\Campaigns\Models\CampaignAssignment;
 use App\Modules\Creators\Models\Creator;
 use App\Modules\Notifications\Enums\NotificationChannel;
 use App\Modules\Notifications\Enums\NotificationType;
+use App\Modules\Notifications\Http\Resources\NotificationResource;
 use App\Modules\Notifications\Models\Notification;
 use App\Modules\Notifications\Models\NotificationPreference;
 use App\Modules\Strategy\Mail\ClientActivityMail;
 use App\Modules\Strategy\Models\WaveClientAnswer;
+use App\Modules\Strategy\Services\ClientActivityDisplay;
 use App\Modules\Strategy\Services\ClientActivityNotifier;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
@@ -67,7 +69,7 @@ it('a client answer notifies the wave creator: ids and codes only, never the rea
         ->and($rows->pluck('recipient_user_id')->map(fn ($i) => (int) $i)->all())->toContain((int) $w['wave']->created_by_user_id);
     foreach ($rows as $row) {
         $data = $row->data ?? [];
-        expect(array_keys($data))->toEqualCanonicalizing(['wave_ulid', 'brand_ulid', 'market', 'subject', 'item', 'status'])
+        expect(array_keys($data))->toEqualCanonicalizing(['wave_ulid', 'brand_ulid', 'market', 'subject', 'item', 'status', 'person'])
             ->and($data['wave_ulid'] ?? null)->toBe($w['wave']->ulid)
             ->and($data['brand_ulid'] ?? null)->toBe($w['brand']->ulid)
             ->and($data['status'] ?? null)->toBe('changes_requested')
@@ -93,7 +95,7 @@ it('a client comment notifies; a reply joins the same thread; no comment text an
     $rows = Notification::query()->where('type', NotificationType::WaveClientCommentPosted->value)->get();
     expect($rows)->not->toBeEmpty();
     foreach ($rows as $row) {
-        expect(array_keys($row->data ?? []))->toEqualCanonicalizing(['wave_ulid', 'brand_ulid', 'market', 'anchor', 'subject', 'item', 'comment_ulid', 'is_reply'])
+        expect(array_keys($row->data ?? []))->toEqualCanonicalizing(['wave_ulid', 'brand_ulid', 'market', 'anchor', 'subject', 'item', 'comment_ulid', 'is_reply', 'person', 'block_kind', 'block_ref', 'picture_kind'])
             ->and(json_encode($row->toArray()))->not->toContain('ZZ-COMMENT-MARKER');
     }
     Mail::assertQueued(ClientActivityMail::class);
@@ -195,4 +197,23 @@ it('PL-5.1 0.4: through the real portal route, a withdrawn creator approval on a
         ->and(Notification::query()->where('type', NotificationType::WaveClientCardNotMoved->value)->count())->toBeGreaterThan(0)
         ->and(PortalJson::body($r))->not->toContain('beyond_selected');
     Mail::assertNothingQueued();
+});
+
+it('C7: the line is built when it is read, from ids: who, what, which item, where; never the words a client wrote', function (): void {
+    $w = pl51nWorld();
+    pl51nAnswer($w, 'changes_requested');
+    pl51nComment($w);
+    $answer = Notification::query()->where('type', NotificationType::WaveClientAnswerRecorded->value)->firstOrFail();
+    $comment = Notification::query()->where('type', NotificationType::WaveClientCommentPosted->value)->firstOrFail();
+    $title = (string) DB::table('wave_concepts')->where('ulid', $answer->data['item'])->value('title');
+
+    $d = ClientActivityDisplay::for($answer->type->value, $answer->data);
+    expect($d['who'])->toBe('Anna Client')->and($d['kind'])->toBe('concept')->and($d['title'])->toBe($title)->and($d['status'])->toBe('changes_requested')
+        ->and($d['wave'])->toBe($w['wave']->name)->and($d['market'])->not->toBeNull();
+    $c = ClientActivityDisplay::for($comment->type->value, $comment->data);
+    expect($c['who'])->toBe('Anna Client')->and($c['title'])->toBe($title)->and($c['is_reply'])->toBeFalse();
+    expect(json_encode([$d, $c]))->not->toContain(PL51N_REASON)->and(json_encode([$d, $c]))->not->toContain('ZZ-COMMENT-MARKER');
+    // The resource carries it, so the feed shows names, not ids.
+    $res = (new NotificationResource($answer))->toArray(request());
+    expect($res['attributes']['display']['title'])->toBe($title);
 });

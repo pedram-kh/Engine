@@ -115,6 +115,31 @@
         "name": "Aggiornamenti",
         "description": "Inviti, revisioni, messaggi e novità dell'account."
       }
+    },
+    "client": {
+      "who_unknown": "Un contatto del cliente",
+      "approved": "{who} ha approvato: {at}",
+      "changes": "{who} ha chiesto modifiche: {at}",
+      "another": "{who} ha chiesto un altro creator al posto di: {at}",
+      "undone": "{who} ha ritirato la risposta: {at}",
+      "commented": "{who} ha commentato: {at}",
+      "replied": "{who} ha risposto in: {at}",
+      "not_moved": "{who} ha risposto su {at}, ma la scheda non si è spostata perché è già oltre «Selezionato»",
+      "where": {
+        "concept": "concept «{title}»",
+        "creator": "creator {title}",
+        "script": "{creator} – script {title}",
+        "script_hook": "{creator} – script {title}, hook {n}",
+        "script_line": "{creator} – script {title}, riga {n}",
+        "picture_concept": "immagine del concept «{title}»",
+        "picture_creator": "immagine del creator {title}",
+        "picture_script": "immagine di {creator} – script {title}"
+      },
+      "section": {
+        "usps": "USP",
+        "personas": "buyer persona",
+        "matrix": "matrice dei messaggi"
+      }
     }
   }
 }

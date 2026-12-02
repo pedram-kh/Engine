@@ -115,6 +115,31 @@
         "name": "Актуализации",
         "description": "Покани, прегледи, съобщения и новини за акаунта."
       }
+    },
+    "client": {
+      "who_unknown": "Лице за контакт на клиента",
+      "approved": "{who} одобри: {at}",
+      "changes": "{who} поиска промени: {at}",
+      "another": "{who} иска друг създател вместо: {at}",
+      "undone": "{who} оттегли отговора си: {at}",
+      "commented": "{who} коментира: {at}",
+      "replied": "{who} отговори в: {at}",
+      "not_moved": "{who} отговори относно {at}, но картата не се премести, защото вече е отвъд „Избран“",
+      "where": {
+        "concept": "концепция „{title}“",
+        "creator": "създател {title}",
+        "script": "{creator} – сценарий {title}",
+        "script_hook": "{creator} – сценарий {title}, куки {n}",
+        "script_line": "{creator} – сценарий {title}, ред {n}",
+        "picture_concept": "изображение към концепция „{title}“",
+        "picture_creator": "изображение на създателя {title}",
+        "picture_script": "изображение към {creator} – сценарий {title}"
+      },
+      "section": {
+        "usps": "USP",
+        "personas": "персони",
+        "matrix": "матрица на съобщенията"
+      }
     }
   }
 }

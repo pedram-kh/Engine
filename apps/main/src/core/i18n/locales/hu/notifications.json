@@ -115,6 +115,31 @@
         "name": "Frissítések",
         "description": "Meghívók, értékelések, üzenetek és fiókfrissítések."
       }
+    },
+    "client": {
+      "who_unknown": "Az ügyfél kapcsolattartója",
+      "approved": "{who} jóváhagyta: {at}",
+      "changes": "{who} módosítást kért: {at}",
+      "another": "{who} másik alkotót kér ennek helyére: {at}",
+      "undone": "{who} visszavonta a válaszát: {at}",
+      "commented": "{who} hozzászólt: {at}",
+      "replied": "{who} válaszolt itt: {at}",
+      "not_moved": "{who} válaszolt ehhez: {at}, de a kártya nem mozdult, mert már túl van a „Kiválasztva” állapoton",
+      "where": {
+        "concept": "„{title}” koncepció",
+        "creator": "{title} alkotó",
+        "script": "{creator} – {title} forgatókönyv",
+        "script_hook": "{creator} – {title} forgatókönyv, hook {n}",
+        "script_line": "{creator} – {title} forgatókönyv, {n}. sor",
+        "picture_concept": "kép a(z) „{title}” koncepcióhoz",
+        "picture_creator": "{title} alkotó képe",
+        "picture_script": "kép: {creator} – {title} forgatókönyv"
+      },
+      "section": {
+        "usps": "USP-k",
+        "personas": "perszónák",
+        "matrix": "üzenetmátrix"
+      }
     }
   }
 }

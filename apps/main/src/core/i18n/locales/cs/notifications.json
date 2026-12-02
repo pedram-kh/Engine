@@ -115,6 +115,31 @@
         "name": "Aktualizace",
         "description": "Pozvánky, hodnocení, zprávy a novinky o účtu."
       }
+    },
+    "client": {
+      "who_unknown": "Kontaktní osoba klienta",
+      "approved": "{who} schválil(a): {at}",
+      "changes": "{who} požádal(a) o změny: {at}",
+      "another": "{who} chce jiného tvůrce místo: {at}",
+      "undone": "{who} stáhl(a) svou odpověď: {at}",
+      "commented": "{who} okomentoval(a): {at}",
+      "replied": "{who} odpověděl(a) ve: {at}",
+      "not_moved": "{who} odpověděl(a) k {at}, ale karta se nepřesunula, protože je už za stavem „Vybráno“",
+      "where": {
+        "concept": "koncept „{title}“",
+        "creator": "tvůrce {title}",
+        "script": "{creator} – skript {title}",
+        "script_hook": "{creator} – skript {title}, hook {n}",
+        "script_line": "{creator} – skript {title}, řádek {n}",
+        "picture_concept": "obrázek ke konceptu „{title}“",
+        "picture_creator": "obrázek tvůrce {title}",
+        "picture_script": "obrázek k {creator} – skript {title}"
+      },
+      "section": {
+        "usps": "USP",
+        "personas": "persony",
+        "matrix": "matice sdělení"
+      }
     }
   }
 }

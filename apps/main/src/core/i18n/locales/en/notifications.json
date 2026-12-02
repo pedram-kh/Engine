@@ -115,6 +115,31 @@
         "name": "Updates",
         "description": "Invites, reviews, messages and account updates."
       }
+    },
+    "client": {
+      "who_unknown": "A client contact",
+      "approved": "{who} approved {at}",
+      "changes": "{who} asked for changes on {at}",
+      "another": "{who} asked for another creator instead of {at}",
+      "undone": "{who} withdrew their answer on {at}",
+      "commented": "{who} commented on {at}",
+      "replied": "{who} replied in a thread on {at}",
+      "not_moved": "{who} answered on {at}, but the card did not move because it is already past Selected",
+      "where": {
+        "concept": "the concept “{title}”",
+        "creator": "the creator {title}",
+        "script": "{creator}’s Script {title}",
+        "script_hook": "{creator}’s Script {title}, hook {n}",
+        "script_line": "{creator}’s Script {title}, line {n}",
+        "picture_concept": "a picture on the concept “{title}”",
+        "picture_creator": "a picture of the creator {title}",
+        "picture_script": "a picture on {creator}’s Script {title}"
+      },
+      "section": {
+        "usps": "the USPs",
+        "personas": "the personas",
+        "matrix": "the messaging matrix"
+      }
     }
   }
 }

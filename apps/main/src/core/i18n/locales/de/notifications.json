@@ -115,6 +115,31 @@
         "name": "Neuigkeiten",
         "description": "Einladungen, Prüfungen, Nachrichten und Kontoupdates."
       }
+    },
+    "client": {
+      "who_unknown": "Eine Kontaktperson des Kunden",
+      "approved": "{who} hat freigegeben: {at}",
+      "changes": "{who} hat Änderungen angefragt: {at}",
+      "another": "{who} wünscht eine andere Person statt: {at}",
+      "undone": "{who} hat die Antwort zurückgenommen: {at}",
+      "commented": "{who} hat kommentiert: {at}",
+      "replied": "{who} hat geantwortet in: {at}",
+      "not_moved": "{who} hat geantwortet zu {at}, aber die Karte wurde nicht verschoben, weil sie schon über „Ausgewählt“ hinaus ist",
+      "where": {
+        "concept": "Konzept „{title}“",
+        "creator": "Creator {title}",
+        "script": "{creator} – Skript {title}",
+        "script_hook": "{creator} – Skript {title}, Hook {n}",
+        "script_line": "{creator} – Skript {title}, Zeile {n}",
+        "picture_concept": "Bild zum Konzept „{title}“",
+        "picture_creator": "Bild des Creators {title}",
+        "picture_script": "Bild zu {creator} – Skript {title}"
+      },
+      "section": {
+        "usps": "USPs",
+        "personas": "Personas",
+        "matrix": "Botschaftsmatrix"
+      }
     }
   }
 }

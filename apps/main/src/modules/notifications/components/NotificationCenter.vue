@@ -35,6 +35,7 @@ import { useNativeLook } from '@/composables/useNativeLook'
 import { notificationsApi } from '../api/notifications.api'
 import { useNotificationNavigation } from '../composables/useNotificationNavigation'
 import type { NotificationPollHandle } from '../composables/useNotificationPoll'
+import { clientActivityLine } from '../clientActivityLine'
 import { compactAge, notificationVisual } from '../notificationVisual'
 import { notificationTemplateKey } from '../templates'
 
@@ -80,6 +81,8 @@ const hasRows = computed(() => rows.value.length > 0)
 const KNOWN_REASON_CODES: ReadonlySet<string> = new Set(['creator_account_erased'])
 
 function bodyText(row: NotificationResource): string {
+  const line = clientActivityLine(row.attributes.notification_type, row.attributes.display, t)
+  if (line !== null) return line
   const key = notificationTemplateKey(row.attributes.notification_type)
   // Pass the row's `data` bag as named-interpolation params. Each template
   // references ONLY the keys its emit site sends; extra keys are ignored and

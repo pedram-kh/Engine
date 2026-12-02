@@ -115,6 +115,31 @@
         "name": "Mises à jour",
         "description": "Invitations, validations, messages et actualités du compte."
       }
+    },
+    "client": {
+      "who_unknown": "Un contact du client",
+      "approved": "{who} a approuvé : {at}",
+      "changes": "{who} a demandé des modifications : {at}",
+      "another": "{who} souhaite un autre créateur à la place de : {at}",
+      "undone": "{who} a retiré sa réponse : {at}",
+      "commented": "{who} a commenté : {at}",
+      "replied": "{who} a répondu dans : {at}",
+      "not_moved": "{who} a répondu sur {at}, mais la carte n’a pas bougé car elle est déjà au-delà de « Sélectionné »",
+      "where": {
+        "concept": "concept « {title} »",
+        "creator": "créateur {title}",
+        "script": "{creator} – script {title}",
+        "script_hook": "{creator} – script {title}, accroche {n}",
+        "script_line": "{creator} – script {title}, ligne {n}",
+        "picture_concept": "image du concept « {title} »",
+        "picture_creator": "image du créateur {title}",
+        "picture_script": "image de {creator} – script {title}"
+      },
+      "section": {
+        "usps": "arguments clés (USP)",
+        "personas": "personas",
+        "matrix": "matrice de messages"
+      }
     }
   }
 }
