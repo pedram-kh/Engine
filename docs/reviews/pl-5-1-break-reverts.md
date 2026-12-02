@@ -88,10 +88,10 @@ One edit, one test, file restored by the script (`git status` clean afterwards).
 | C7 names nobody            | `who` replaced by "someone"                                                    | Vitest `clientActivityLine`                                  | red    |
 | A2 group strip             | the coloured left strip removed                                                | `portal.spec.ts` A2                                          | red    |
 | A3 close button            | viewer padding removed so the panel covers the button                          | `portal.spec.ts` A3 (band overlap check)                     | red    |
-| A4 rows                    | client-activity rows always offered                                            | Vitest `templates.spec.ts`                                   | red    |
-| A4 page                    | the page ignores the flags                                                     | Vitest `NotificationPreferencesPage.spec.ts`                 | red    |
-| A1 locale                  | one German part key renamed                                                    | Vitest comment-part key walk                                 | red    |
-| A1 script picture          | `client_ref` missing on script pictures                                        | Pest `Pl51CommentsTest`                                      | red    |
+| A4 rows                    | client-activity rows always offered                                            | Vitest `src/modules/notifications` folder                    | red    |
+| A4 page                    | the page ignores the flags                                                     | Vitest `src/modules/notifications` folder                    | red    |
+| A1 locale                  | one German part key renamed                                                    | Vitest `commentPartKeys.spec.ts`                             | red    |
+| A1 script picture          | `client_ref` missing on script pictures                                        | `agency.spec.ts` A1 (browser)                                | red    |
 | A5 stored key              | the user's file name put back in the stored key                                | Pest `Pl51ImageNamesTest`                                    | red    |
 | A5 store check             | `media:check-store` passes on the local driver                                 | Pest `Pl51ImageNamesTest`                                    | red    |
 
