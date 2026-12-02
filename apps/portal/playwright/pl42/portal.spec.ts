@@ -101,7 +101,7 @@ test('home lists only the wave shared with this brand', async () => {
 test('only shared sections and ticked items show; no marker reaches the page or the network', async () => {
   // Slovakia: everything shared; Lucia, Martin put forward; Katarína, Tomáš and the hidden creator not; three concepts of four.
   await open('creators', sk)
-  await expect(page.locator('[data-test="cv-pick"] .cv-list__name')).toHaveText([
+  await expect(page.locator('[data-test="cv-creator-name"]')).toHaveText([
     'Lucia Horváthová',
     'Martin Kováč',
   ])
@@ -126,9 +126,7 @@ test('only shared sections and ticked items show; no marker reaches the page or 
     await expect(page.locator(`[data-test="cv-tab-${s}"]`)).toHaveAttribute('data-kind', 'locked')
   await open('matrix', nor)
   await open('creators', nor)
-  await expect(page.locator('[data-test="cv-pick"] .cv-list__name')).toHaveText([
-    'Astrid Lindqvist',
-  ])
+  await expect(page.locator('[data-test="cv-creator-name"]')).toHaveText(['Astrid Lindqvist'])
   // Asking for a locked section straight away shows the explanation, with no data behind it.
   await open('concepts', nor)
   await expect(page.locator('[data-test="cv-not-shared"]')).toBeVisible()
@@ -210,7 +208,7 @@ test('switching a section off removes it on the next request and its pictures st
       ).status,
     ).toBe(200)
   await open('creators', sk)
-  await expect(page.locator('[data-test="cv-pick"]')).toHaveCount(2)
+  await expect(page.locator('[data-test="cv-creator"]')).toHaveCount(2)
 })
 
 test("another brand's person sees only their own wave and none of this one", async ({

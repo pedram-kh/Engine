@@ -166,7 +166,7 @@ test('fix 2: concept cards are the same width at 1 to 5 cards, and the last row 
 
 test('fix 3 and 4: the side list shows each creator with their scripts, the photo enlarges', async () => {
   const [lucia, martin] = await creatorsOf()
-  await open('creators', `&creator=${lucia?.id}&script=${lucia?.scripts[1]?.id}`)
+  await open('scripts', `&creator=${lucia?.id}&script=${lucia?.scripts[1]?.id}`)
   await expect(page.locator('body')).not.toContainText('Other scripts')
   const chooser = page.locator('[data-test="cv-chooser"]')
   await expect(
@@ -188,6 +188,8 @@ test('fix 3 and 4: the side list shows each creator with their scripts, the phot
     .focus()
   await page.keyboard.press('Enter')
   await expect(page.locator('[data-test="cv-script-title"]')).toContainText('Script 1')
+  // The photo is on the Creators tab (PL-5.1 C1: Creators and Scripts are two tabs).
+  await open('creators', `&creator=${lucia?.id}`)
   // The photo: click opens the viewer, Escape closes it, the focus is back on the photo.
   const photo = page.locator('[data-test="cv-creator-photo-open"]')
   await photo.focus()
@@ -198,10 +200,10 @@ test('fix 3 and 4: the side list shows each creator with their scripts, the phot
   await expect(photo).toBeFocused()
   // A phone: the list is a compact picker ABOVE the creator.
   await page.setViewportSize(PHONE)
-  await open('creators', `&creator=${lucia?.id}&script=${lucia?.scripts[0]?.id}`)
+  await open('scripts', `&creator=${lucia?.id}&script=${lucia?.scripts[0]?.id}`)
   const above = await page.evaluate(() => {
     const c = document.querySelector('[data-test="cv-chooser"]')?.getBoundingClientRect()
-    const card = document.querySelector('[data-test="cv-creator"]')?.getBoundingClientRect()
+    const card = document.querySelector('[data-test="cv-script-title"]')?.getBoundingClientRect()
     return {
       chooser: c?.top ?? 0,
       card: card?.top ?? 0,
@@ -210,7 +212,7 @@ test('fix 3 and 4: the side list shows each creator with their scripts, the phot
   })
   expect(above.chooser).toBeLessThan(above.card)
   expect(above.overflowX).toBe(false)
-  await shot('creators-390')
+  await shot('scripts-picker-390')
   await page.setViewportSize(WIDE)
 })
 
@@ -267,8 +269,12 @@ test('fix 6 and 7: no file name anywhere, neutral download name, language names 
     .evaluateAll((els) => els.map((e) => e.getAttribute('alt')))
   for (const a of alts) expect(a).toMatch(/^Reference picture \d+$/)
   await open('creators', `&creator=${lucia?.id}`)
-  await expect(page.locator('[data-test="cv-creator-language"]')).toHaveText('Slovak')
-  await expect(page.locator('[data-test="cv-creator-language"]')).not.toContainText('slovenčina')
+  // The Creators tab shows every put-forward creator (PL-5.1 C1): read Lucia's card.
+  const language = page
+    .locator('[data-test="cv-creator"]', { hasText: 'Lucia' })
+    .locator('[data-test="cv-creator-language"]')
+  await expect(language).toHaveText('Slovak')
+  await expect(language).not.toContainText('slovenčina')
 })
 
 test('the seen record: Anna has opened the sections, and the panel counts her', async () => {
