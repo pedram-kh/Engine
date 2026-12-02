@@ -106,7 +106,7 @@ it('C8: a creator put forward to the client carries the client\'s answer (approv
 
     $body = fn (): string => (string) $this->actingAs($w['admin'])->getJson(pb33Url($w))->assertOk()->getContent();
     expect($body())->toContain('"client_answer":"awaiting"')->and(substr_count($body(), '"client_answer"'))->toBe(1);
-    $row('changes_requested');
+    $row('suggest_another');
     expect($body())->toContain('"client_answer":"not_this_one"');
     $row('approved');
     expect($body())->toContain('"client_answer":"approved"');

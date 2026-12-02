@@ -85,7 +85,7 @@ final class WaveScriptProgress
         foreach ($rows as $row) {
             $out[(int) $row->creator_id] = match ($row->latest) {
                 'approved' => 'approved',
-                'changes_requested' => 'not_this_one',
+                'suggest_another' => 'not_this_one',
                 default => 'awaiting',
             };
         }

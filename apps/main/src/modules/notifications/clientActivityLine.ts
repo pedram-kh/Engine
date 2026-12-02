@@ -42,7 +42,8 @@ export function clientActivityLine(
   if (type === 'wave_client_comment.posted') verb = d.is_reply ? 'replied' : 'commented'
   else if (type === 'wave_client_answer.card_not_moved') verb = 'not_moved'
   else if (d.status === 'approved') verb = 'approved'
-  else if (d.status === 'changes_requested') verb = d.kind === 'creator' ? 'another' : 'changes'
+  else if (d.status === 'suggest_another') verb = 'another'
+  else if (d.status === 'changes_requested') verb = 'changes'
   else verb = 'undone'
   const where_ = [d.wave, d.market].filter((x): x is string => x !== null && x !== '')
 

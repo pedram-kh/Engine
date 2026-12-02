@@ -67,6 +67,18 @@ describe('clientActivityLine', () => {
     expect(clientActivityLine('wave_client_answer.recorded', null, t)).toBeNull()
   })
 
+  it('a creator answer: approved, "suggest another" asks for another creator, withdrawn is an undo', () => {
+    const c = (status: string) =>
+      clientActivityLine(
+        'wave_client_answer.recorded',
+        D({ kind: 'creator', title: 'Lucia Horváthová', status }),
+        t,
+      )
+    expect(c('approved')).toContain('approved the creator Lucia Horváthová')
+    expect(c('suggest_another')).toContain('asked for another creator instead of the creator Lucia')
+    expect(c('withdrawn')).toContain('withdrew their answer')
+  })
+
   it('every locale carries every key', () => {
     const keys = JSON.stringify(Object.keys(en.notifications.client))
     for (const l of readdirSync(LOCALES)) {
