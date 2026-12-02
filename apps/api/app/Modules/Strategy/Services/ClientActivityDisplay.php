@@ -68,12 +68,12 @@ final class ClientActivityDisplay
             return [$n, $n];
         }
         if ($kind === 'script') {
-            $row = DB::table('wave_scripts')->where('ulid', $ref)->first(['creator_id', 'number']);
-            if ($row === null) {
+            $number = DB::table('wave_scripts')->where('ulid', $ref)->value('number');
+            if ($number === null) {
                 return [null, null];
             }
 
-            return [(string) $row->number, self::creatorName($row->creator_id)];
+            return [(string) $number, self::creatorName(DB::table('wave_scripts')->where('ulid', $ref)->value('creator_id'))];
         }
 
         return [$ref, null]; // a section: its key; the web names it

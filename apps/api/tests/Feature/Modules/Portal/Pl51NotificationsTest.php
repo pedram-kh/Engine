@@ -205,12 +205,14 @@ it('C7: the line is built when it is read, from ids: who, what, which item, wher
     pl51nComment($w);
     $answer = Notification::query()->where('type', NotificationType::WaveClientAnswerRecorded->value)->firstOrFail();
     $comment = Notification::query()->where('type', NotificationType::WaveClientCommentPosted->value)->firstOrFail();
-    $title = (string) DB::table('wave_concepts')->where('ulid', $answer->data['item'])->value('title');
+    $answerData = $answer->data ?? [];
+    $commentData = $comment->data ?? [];
+    $title = (string) DB::table('wave_concepts')->where('ulid', $answerData['item'] ?? '')->value('title');
 
-    $d = ClientActivityDisplay::for($answer->type->value, $answer->data);
+    $d = ClientActivityDisplay::for($answer->type->value, $answerData);
     expect($d['who'])->toBe('Anna Client')->and($d['kind'])->toBe('concept')->and($d['title'])->toBe($title)->and($d['status'])->toBe('changes_requested')
         ->and($d['wave'])->toBe($w['wave']->name)->and($d['market'])->not->toBeNull();
-    $c = ClientActivityDisplay::for($comment->type->value, $comment->data);
+    $c = ClientActivityDisplay::for($comment->type->value, $commentData);
     expect($c['who'])->toBe('Anna Client')->and($c['title'])->toBe($title)->and($c['is_reply'])->toBeFalse();
     expect(json_encode([$d, $c]))->not->toContain(PL51N_REASON)->and(json_encode([$d, $c]))->not->toContain('ZZ-COMMENT-MARKER');
     // The resource carries it, so the feed shows names, not ids.

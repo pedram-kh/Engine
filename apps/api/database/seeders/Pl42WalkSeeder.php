@@ -302,7 +302,7 @@ final class Pl42WalkSeeder extends Seeder
         $bands = 64;
         for ($i = 0; $i < $bands; $i++) {
             $t = $i / ($bands - 1);
-            $c = (int) imagecolorallocate($im, (int) (62 + 150 * $t), (int) (207 - 90 * $t), (int) (158 + 60 * $t));
+            $c = (int) imagecolorallocate($im, max(0, min(255, (int) (62 + 150 * $t))), max(0, min(255, (int) (207 - 90 * $t))), max(0, min(255, (int) (158 + 60 * $t))));
             imagefilledrectangle($im, 0, (int) floor($i * $height / $bands), $width, (int) ceil(($i + 1) * $height / $bands), $c);
         }
         $frame = (int) imagecolorallocate($im, 255, 255, 255);
