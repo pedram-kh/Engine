@@ -250,3 +250,46 @@ describe('CreatorDashboardPage — web (unchanged)', () => {
     }
   })
 })
+
+describe('CreatorDashboardPage — PL-6.1: an invitation to a wave campaign', () => {
+  function waveInvite(): never {
+    return {
+      data: [
+        {
+          id: 'w1',
+          type: 'assignments',
+          attributes: {
+            status: 'invited',
+            wave_wording: true,
+            wave_status: 'invited',
+            campaign: { name: 'Summer Launch' },
+          },
+        },
+      ],
+    } as never
+  }
+  const SENTENCE =
+    "You're invited as a candidate for Summer Launch, subject to the brand's approval."
+
+  it.each([
+    ['web', false],
+    ['native (the phone app)', true],
+  ])(
+    '%s: the dashboard card says the candidate sentence with the campaign name',
+    async (_l, native) => {
+      vi.mocked(creatorAssignmentsApi.list).mockResolvedValue(waveInvite())
+      const wrapper = await mountDashboard(native, bootstrap('approved', 100, ALL_DONE))
+      expect(wrapper.get('[data-testid="dashboard-wave-invite"]').text()).toBe(SENTENCE)
+    },
+  )
+
+  it.each([
+    ['web', false],
+    ['native (the phone app)', true],
+  ])('%s: a normal invitation has no candidate line', async (_l, native) => {
+    vi.mocked(creatorAssignmentsApi.list).mockResolvedValue(invited(1))
+    const wrapper = await mountDashboard(native, bootstrap('approved', 100, ALL_DONE))
+    expect(wrapper.find('[data-testid="dashboard-wave-invite"]').exists()).toBe(false)
+    expect(wrapper.text()).not.toContain('candidate')
+  })
+})

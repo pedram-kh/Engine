@@ -1,0 +1,40 @@
+/**
+ * PL-6.1 — the creator's words on a for-a-wave campaign.
+ *
+ * The server marks such a row with `wave_wording` (all five flags on, and the campaign belongs to a wave). Every
+ * other row — a normal campaign, or a wave campaign with a flag off — has no such key, and every function here
+ * returns what the page showed before: the raw status word, no extra block.
+ */
+import type { CreatorAssignmentResource } from '@catalyst/api-client'
+
+type Attributes = CreatorAssignmentResource['attributes']
+
+export function isWaveRow(attributes: Attributes | null | undefined): boolean {
+  return attributes?.wave_wording === true && attributes.wave_status !== undefined
+}
+
+/** The i18n key of the status chip: Invited, Candidate, Not selected, Declined on a wave row; the usual word otherwise. */
+export function assignmentStatusKey(attributes: Attributes): string {
+  if (isWaveRow(attributes)) {
+    switch (attributes.wave_status) {
+      case 'candidate':
+        return 'creator.ui.wave.candidate'
+      case 'not_selected':
+        return 'app.strategy.creators.notSelected.chip'
+      case 'declined':
+        return 'app.campaigns.assignmentStatus.declined'
+      default:
+        return 'app.campaigns.assignmentStatus.invited'
+    }
+  }
+  return `app.campaigns.assignmentStatus.${attributes.status}`
+}
+
+/** Zero-or-one list (not a `v-if`), so a normal row's markup gains no node and no comment. */
+export function whenWave<T>(
+  attributes: Attributes | null | undefined,
+  only: Attributes['wave_status'],
+  item: T,
+): T[] {
+  return isWaveRow(attributes) && attributes?.wave_status === only ? [item] : []
+}

@@ -40,6 +40,7 @@
         "assignment": {
           "contracted": "Zmluva bola podepsána — produkce môže začít.",
           "contracted_without_contract": "Produkcia môže začať.",
+          "contracted_as_candidate": "Prijaté ako kandidát, s výhradou schválenia značkou.",
           "draft_submitted": "Byl odeslán návrh k posúdenie.",
           "draft_approved": "Návrh byl schválen.",
           "revision_requested": "Byly požadovány revize návrhu.",

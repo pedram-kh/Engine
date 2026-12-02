@@ -633,6 +633,13 @@
           "typeLabel": "Vahvistussana",
           "word": "POISTA"
         }
+      },
+      "wave": {
+        "candidate": "Ehdokas",
+        "invitedAs": "Sinut on kutsuttu ehdokkaaksi kampanjaan {campaign}, brändin hyväksynnän mukaisesti.",
+        "acceptedToast": "Kiitos. Olet listalla ehdokkaana. Kerromme sinulle, kun brändi on päättänyt.",
+        "notSelectedTitle": "Sinua ei valittu tähän kampanjaan",
+        "noteLabel": "Viesti toimistolta"
       }
     },
     "unavailable": "Tämä sisällöntuottaja ei ole enää saatavilla."

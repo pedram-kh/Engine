@@ -633,6 +633,13 @@
           "typeLabel": "Cuvânt de confirmare",
           "word": "ȘTERGE"
         }
+      },
+      "wave": {
+        "candidate": "Candidat",
+        "invitedAs": "Ești invitat ca și candidat pentru {campaign}, sub rezerva aprobării mărcii.",
+        "acceptedToast": "Mulțumim. Ești pe listă ca candidat. Te vom anunța când marca va decide.",
+        "notSelectedTitle": "Nu ai fost selectat pentru această campanie",
+        "noteLabel": "O notă de la agenție"
       }
     },
     "unavailable": "Acest creator nu mai este disponibil."

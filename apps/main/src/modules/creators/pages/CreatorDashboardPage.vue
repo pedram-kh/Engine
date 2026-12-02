@@ -142,13 +142,20 @@ async function loadRequests(): Promise<void> {
 // A lightweight count of assignments awaiting the creator's response, linking
 // to the dedicated /creator/assignments surface. Approved-only, like the inbox.
 const invitedCount = ref(0)
+// PL-6.1: the first invitation that is for a wave campaign (its name), shown as the candidate line. Empty for normal ones.
+const waveInviteNames = ref<string[]>([])
 
 async function loadInvitedCount(): Promise<void> {
   try {
     const res = await creatorAssignmentsApi.list()
     invitedCount.value = res.data.filter((a) => a.attributes.status === 'invited').length
+    const firstWave = res.data.find(
+      (a) => a.attributes.status === 'invited' && a.attributes.wave_wording === true,
+    )
+    waveInviteNames.value = firstWave ? [firstWave.attributes.campaign?.name ?? ''] : []
   } catch {
     invitedCount.value = 0
+    waveInviteNames.value = []
   }
 }
 
@@ -354,7 +361,11 @@ onMounted(async () => {
     <!-- Campaign-invitation teaser (Sprint 8 Chunk 2, D-10). Approved-only;
          links to the dedicated assignments surface. Shows a count badge when
          invitations await a response. -->
-    <DashboardInvitationCard v-if="nativeApproved" :count="invitedCount" />
+    <DashboardInvitationCard
+      v-if="nativeApproved"
+      :count="invitedCount"
+      :wave-campaigns="waveInviteNames"
+    />
     <v-alert
       v-else-if="status === 'approved'"
       type="info"
@@ -371,6 +382,14 @@ onMounted(async () => {
                 ? t('creator.ui.dashboard.assignments.pending', { count: invitedCount })
                 : t('creator.ui.dashboard.assignments.none')
             }}
+          </p>
+          <p
+            v-for="name in waveInviteNames"
+            :key="`wave-${name}`"
+            class="text-body-2 mb-0 mt-1"
+            data-testid="dashboard-wave-invite"
+          >
+            {{ t('creator.ui.wave.invitedAs', { campaign: name }) }}
           </p>
         </div>
         <v-btn

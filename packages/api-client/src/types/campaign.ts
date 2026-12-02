@@ -560,6 +560,15 @@ export interface CreatorAssignmentResource {
     deliverables: string[] | null
     posting_due_at: string | null
     invited_at: string | null
+    /**
+     * PL-6.1: present ONLY on a for-a-wave campaign (all five flags on). `wave_status` is the
+     * word to show: invited, candidate, not_selected or declined. `status` is then never
+     * `contracted`. `not_selected_note` is the agency's optional personal note, plain text,
+     * only on a not-selected row. A normal campaign's row has none of the three keys.
+     */
+    wave_wording?: true
+    wave_status?: 'invited' | 'candidate' | 'not_selected' | 'declined'
+    not_selected_note?: string | null
     campaign: {
       id: string
       name: string
@@ -687,6 +696,10 @@ export interface CreatorAssignmentDetailResource {
     countered_fee_minor_units: number | null
     countered_fee_currency: string | null
     deliverables: string[] | null
+    /** PL-6.1: wave campaigns only; see CreatorAssignmentResource. */
+    wave_wording?: true
+    wave_status?: 'invited' | 'candidate' | 'not_selected' | 'declined'
+    not_selected_note?: string | null
     /**
      * Campaign attachments from the Files library, chunk B (AH-092, D4). The
      * campaign's creator-visible Files-library documents. Always an array

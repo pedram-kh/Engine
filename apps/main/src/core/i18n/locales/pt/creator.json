@@ -633,6 +633,13 @@
           "typeLabel": "Palavra de confirmação",
           "word": "ELIMINAR"
         }
+      },
+      "wave": {
+        "candidate": "Candidato",
+        "invitedAs": "Estás convidado como candidato para {campaign}, sujeito à aprovação da marca.",
+        "acceptedToast": "Obrigado. Estás na lista como candidato. Avisamos-te quando a marca decidir.",
+        "notSelectedTitle": "Não foste selecionado para esta campanha",
+        "noteLabel": "Uma nota da agência"
       }
     },
     "unavailable": "Este criador já não está disponível."

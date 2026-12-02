@@ -47,6 +47,7 @@ import { useNativeLook } from '@/composables/useNativeLook'
 import CampaignStatusBanner from '../components/CampaignStatusBanner.vue'
 import CampaignStatusChip from '../components/CampaignStatusChip.vue'
 import { creatorAssignmentsApi } from '../assignments.api'
+import { assignmentStatusKey, isWaveRow, whenWave } from '../waveWording'
 import CreatorAttachmentsBlock from '../components/CreatorAttachmentsBlock.vue'
 import RichBrief from '@/components/RichBrief.vue'
 import { roundStateColor, roundStateKey } from '@/modules/campaigns/draftRounds'
@@ -139,6 +140,8 @@ const submittingInPlace = ref(false)
 const answering = ref<'accept' | 'decline' | null>(null)
 
 const status = computed(() => assignment.value?.attributes.status ?? null)
+// PL-6.1: a for-a-wave campaign. There is no contract and no draft here yet; a normal row never has the key.
+const isWave = computed(() => isWaveRow(assignment.value?.attributes))
 // Campaign attachments from the Files library, chunk B (AH-092, S6). The
 // resource always sends an array (empty when nothing is creator-visible),
 // so the `?? []` here is belt-and-suspenders, not a real fallback path.
@@ -148,10 +151,14 @@ const postedContent = computed(() => assignment.value?.relationships.posted_cont
 const pendingContract = computed(() => assignment.value?.relationships.contract ?? null)
 
 const canAcceptContract = computed(
-  () => status.value === 'accepted' && pendingContract.value?.attributes.status === 'sent',
+  () =>
+    !isWave.value &&
+    status.value === 'accepted' &&
+    pendingContract.value?.attributes.status === 'sent',
 )
 const isAwaitingContract = computed(
   () =>
+    !isWave.value &&
     status.value === 'accepted' &&
     requiresPerCampaignContract.value &&
     perCampaignContractEnabled.value &&
@@ -159,16 +166,19 @@ const isAwaitingContract = computed(
 )
 const isContractSigningDisabled = computed(
   () =>
+    !isWave.value &&
     status.value === 'accepted' &&
     requiresPerCampaignContract.value &&
     !perCampaignContractEnabled.value,
 )
 
+// PL-6.1: never on a wave campaign ("Submit your draft" is not offered; the server refuses it too).
 const canSubmitDraft = computed(
   () =>
-    status.value === 'producing' ||
-    status.value === 'contracted' ||
-    status.value === 'revision_requested',
+    !isWave.value &&
+    (status.value === 'producing' ||
+      status.value === 'contracted' ||
+      status.value === 'revision_requested'),
 )
 const isInvited = computed(() => status.value === 'invited')
 const isResubmit = computed(() => status.value === 'revision_requested')
@@ -293,7 +303,12 @@ async function answer(action: 'accept' | 'decline'): Promise<void> {
         : await creatorAssignmentsApi.decline(ulid.value)
     snackbar.value =
       res.meta.code === 'assignment.accepted'
-        ? { color: 'success', text: t('creator.ui.assignments.toast.accepted') }
+        ? {
+            color: 'success',
+            text: isWave.value
+              ? t('creator.ui.wave.acceptedToast')
+              : t('creator.ui.assignments.toast.accepted'),
+          }
         : { color: 'info', text: t('creator.ui.assignments.toast.declined') }
     await load()
   } catch {
@@ -541,7 +556,7 @@ onMounted(() => {
           :data-status="isNative ? assignment.attributes.status : undefined"
           data-testid="assignment-detail-status"
         >
-          {{ t(`app.campaigns.assignmentStatus.${assignment.attributes.status}`) }}
+          {{ t(assignmentStatusKey(assignment.attributes)) }}
         </v-chip>
         <!-- AH-107: the CAMPAIGN's state (all five, Q3). The header is flex-wrap, and the chip is
              `flex: 0 0 auto`, so it wraps to a new line rather than squeezing. -->
@@ -565,6 +580,45 @@ onMounted(() => {
           / {{ assignment.attributes.fee_per }}</span
         >
       </p>
+
+      <v-alert
+        v-for="n in whenWave(assignment.attributes, 'invited', 1)"
+        :key="`wave-invite-${n}`"
+        type="info"
+        variant="tonal"
+        data-testid="assignment-detail-wave-invite"
+      >
+        {{
+          t('creator.ui.wave.invitedAs', { campaign: assignment.attributes.campaign?.name ?? '' })
+        }}
+      </v-alert>
+      <v-alert
+        v-for="n in whenWave(assignment.attributes, 'candidate', 1)"
+        :key="`wave-candidate-${n}`"
+        type="success"
+        variant="tonal"
+        data-testid="assignment-detail-wave-candidate"
+      >
+        {{ t('creator.ui.wave.acceptedToast') }}
+      </v-alert>
+      <div
+        v-for="n in whenWave(assignment.attributes, 'not_selected', 1)"
+        :key="`wave-not-selected-${n}`"
+        class="assignment-detail__not-selected"
+        data-testid="assignment-detail-not-selected"
+      >
+        <p class="assignment-detail__not-selected-title">
+          {{ t('creator.ui.wave.notSelectedTitle') }}
+        </p>
+        <figure
+          v-if="assignment.attributes.not_selected_note"
+          class="assignment-detail__not-selected-note"
+          data-testid="assignment-detail-not-selected-note"
+        >
+          <figcaption>{{ t('creator.ui.wave.noteLabel') }}</figcaption>
+          <blockquote>{{ assignment.attributes.not_selected_note }}</blockquote>
+        </figure>
+      </div>
 
       <!-- AH-107 (Q2): paused / completed / cancelled. DISPLAY ONLY: every action
            below still renders; the campaign status gates nothing (tech-debt row). -->
@@ -1196,5 +1250,31 @@ onMounted(() => {
     flex: 1 1 0;
     min-width: 0;
   }
+}
+/* PL-6.1: the "not selected" card — the creator app's own card look (frame 12h), neutral not red. */
+.assignment-detail__not-selected {
+  padding: 16px;
+  border: 1px solid rgba(var(--v-border-color), var(--v-border-opacity));
+  border-radius: 12px;
+  background: rgba(var(--v-theme-on-surface), 0.04);
+}
+.assignment-detail__not-selected-title {
+  margin: 0;
+  font-weight: 600;
+}
+.assignment-detail__not-selected-note {
+  margin: 8px 0 0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: rgba(var(--v-theme-on-surface), 0.05);
+}
+.assignment-detail__not-selected-note figcaption {
+  font-size: 0.75rem;
+  opacity: 0.7;
+}
+.assignment-detail__not-selected-note blockquote {
+  margin: 2px 0 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 </style>

@@ -28,6 +28,7 @@ import { useNativeLook } from '@/composables/useNativeLook'
 
 import CampaignStatusChip from '../components/CampaignStatusChip.vue'
 import { creatorAssignmentsApi } from '../assignments.api'
+import { assignmentStatusKey, whenWave } from '../waveWording'
 
 const { t, locale } = useI18n()
 
@@ -107,7 +108,10 @@ async function accept(item: CreatorAssignmentResource): Promise<void> {
   actioningId.value = item.id
   try {
     const res = await creatorAssignmentsApi.accept(item.id)
-    snackbar.value = snackbarFor(res.meta.code)
+    snackbar.value =
+      item.attributes.wave_wording === true && res.meta.code === 'assignment.accepted'
+        ? { color: 'success', text: t('creator.ui.wave.acceptedToast') }
+        : snackbarFor(res.meta.code)
     await load()
   } catch {
     snackbar.value = { color: 'error', text: t('creator.ui.assignments.toast.error') }
@@ -181,7 +185,7 @@ onMounted(() => {
                 :data-status="item.attributes.status"
                 :data-testid="`creator-assignment-status-${item.id}`"
               >
-                {{ t(`app.campaigns.assignmentStatus.${item.attributes.status}`) }}
+                {{ t(assignmentStatusKey(item.attributes)) }}
               </v-chip>
             </div>
 
@@ -277,7 +281,7 @@ onMounted(() => {
                   variant="tonal"
                   :data-testid="`creator-assignment-status-${item.id}`"
                 >
-                  {{ t(`app.campaigns.assignmentStatus.${item.attributes.status}`) }}
+                  {{ t(assignmentStatusKey(item.attributes)) }}
                 </v-chip>
               </div>
               <!-- AH-107: the CAMPAIGN's state on its own line under the title, so it never
@@ -347,6 +351,33 @@ onMounted(() => {
               </v-chip>
             </div>
           </template>
+
+          <p
+            v-for="n in whenWave(item.attributes, 'invited', 1)"
+            :key="`wave-invite-${n}`"
+            class="assignment__wave-invite"
+            :data-testid="`creator-assignment-wave-invite-${item.id}`"
+          >
+            {{ t('creator.ui.wave.invitedAs', { campaign: item.attributes.campaign?.name ?? '' }) }}
+          </p>
+          <div
+            v-for="n in whenWave(item.attributes, 'not_selected', 1)"
+            :key="`wave-not-selected-${n}`"
+            class="assignment__not-selected"
+            :data-testid="`creator-assignment-not-selected-${item.id}`"
+          >
+            <p class="assignment__not-selected-title">
+              {{ t('creator.ui.wave.notSelectedTitle') }}
+            </p>
+            <figure
+              v-if="item.attributes.not_selected_note"
+              class="assignment__not-selected-note"
+              :data-testid="`creator-assignment-not-selected-note-${item.id}`"
+            >
+              <figcaption>{{ t('creator.ui.wave.noteLabel') }}</figcaption>
+              <blockquote>{{ item.attributes.not_selected_note }}</blockquote>
+            </figure>
+          </div>
 
           <div class="assignment__actions">
             <v-btn
@@ -509,5 +540,38 @@ onMounted(() => {
     flex: 1 1 0;
     min-width: 0;
   }
+}
+/* PL-6.1: the wave candidate line and the "not selected" card. Taken from the creator app's own look (frame 12h): a
+   tonal card with a quiet border, a small label above a quoted agency note. Neutral, not red: nothing went wrong. */
+.assignment__wave-invite {
+  margin: 4px 0 0;
+  font-size: 0.875rem;
+  color: rgb(var(--v-theme-on-surface-variant, var(--v-theme-on-surface)));
+}
+.assignment__not-selected {
+  margin-top: 8px;
+  padding: 12px;
+  border: 1px solid rgba(var(--v-border-color), var(--v-border-opacity));
+  border-radius: 12px;
+  background: rgba(var(--v-theme-on-surface), 0.04);
+}
+.assignment__not-selected-title {
+  margin: 0;
+  font-weight: 600;
+}
+.assignment__not-selected-note {
+  margin: 8px 0 0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: rgba(var(--v-theme-on-surface), 0.05);
+}
+.assignment__not-selected-note figcaption {
+  font-size: 0.75rem;
+  opacity: 0.7;
+}
+.assignment__not-selected-note blockquote {
+  margin: 2px 0 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 </style>

@@ -633,6 +633,13 @@
           "typeLabel": "Bevestigingswoord",
           "word": "VERWIJDEREN"
         }
+      },
+      "wave": {
+        "candidate": "Kandidaat",
+        "invitedAs": "Je bent uitgenodigd als kandidaat voor {campaign}, onder voorbehoud van goedkeuring door het merk.",
+        "acceptedToast": "Bedankt. Je staat op de lijst als kandidaat. We laten het je weten zodra het merk heeft besloten.",
+        "notSelectedTitle": "Je bent niet gekozen voor deze campagne",
+        "noteLabel": "Een bericht van het bureau"
       }
     },
     "unavailable": "Deze creator is niet meer beschikbaar."

@@ -633,6 +633,13 @@
           "typeLabel": "Potvrzovací slovo",
           "word": "SMAZAT"
         }
+      },
+      "wave": {
+        "candidate": "Kandidát",
+        "invitedAs": "Jste pozváni jako kandidát na kampaň {campaign}, s výhradou schválení značkou.",
+        "acceptedToast": "Děkujeme. Jste na seznamu jako kandidát. Dáme vám vědět, až značka rozhodne.",
+        "notSelectedTitle": "Pro tuto kampaň jste nebyli vybráni",
+        "noteLabel": "Poznámka od agentury"
       }
     },
     "unavailable": "Tento tvůrce již není k dispozici."

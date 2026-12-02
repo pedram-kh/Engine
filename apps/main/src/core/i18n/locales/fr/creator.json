@@ -633,6 +633,13 @@
           "typeLabel": "Mot de confirmation",
           "word": "SUPPRIMER"
         }
+      },
+      "wave": {
+        "candidate": "Candidat",
+        "invitedAs": "Vous êtes invité comme candidat pour {campaign}, sous réserve de l’approbation de la marque.",
+        "acceptedToast": "Merci. Vous êtes sur la liste en tant que candidat. Nous vous dirons quand la marque aura décidé.",
+        "notSelectedTitle": "Vous n’avez pas été retenu pour cette campagne",
+        "noteLabel": "Un message de l’agence"
       }
     },
     "unavailable": "Ce créateur n'est plus disponible."

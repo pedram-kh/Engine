@@ -633,6 +633,13 @@
           "typeLabel": "Potrditvena beseda",
           "word": "IZBRIŠI"
         }
+      },
+      "wave": {
+        "candidate": "Kandidat",
+        "invitedAs": "Vabljeni ste kot kandidat za {campaign}, s pridržkom odobritve znamke.",
+        "acceptedToast": "Hvala. Na seznamu ste kot kandidat. Sporočili vam bomo, ko se bo znamka odločila.",
+        "notSelectedTitle": "Za to kampanjo niste bili izbrani",
+        "noteLabel": "Sporočilo agencije"
       }
     },
     "unavailable": "Ta ustvarjalec ni več na voljo."

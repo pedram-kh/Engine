@@ -633,6 +633,13 @@
           "typeLabel": "Megerősítő szó",
           "word": "TÖRLÉS"
         }
+      },
+      "wave": {
+        "candidate": "Jelölt",
+        "invitedAs": "Meghívunk jelöltként a(z) {campaign} kampányra, a márka jóváhagyásával.",
+        "acceptedToast": "Köszönjük. Jelöltként szerepelsz a listán. Szólunk, amint a márka döntött.",
+        "notSelectedTitle": "Téged nem választottak ki erre a kampányra",
+        "noteLabel": "Üzenet az ügynökségtől"
       }
     },
     "unavailable": "Ez az alkotó már nem érhető el."

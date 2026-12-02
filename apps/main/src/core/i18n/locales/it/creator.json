@@ -633,6 +633,13 @@
           "typeLabel": "Parola di conferma",
           "word": "ELIMINA"
         }
+      },
+      "wave": {
+        "candidate": "Candidato",
+        "invitedAs": "Sei invitato come candidato per {campaign}, previa approvazione del brand.",
+        "acceptedToast": "Grazie. Sei in lista come candidato. Ti faremo sapere quando il brand avrà deciso.",
+        "notSelectedTitle": "Non sei stato selezionato per questa campagna",
+        "noteLabel": "Un messaggio dell’agenzia"
       }
     },
     "unavailable": "Questo creator non è più disponibile."

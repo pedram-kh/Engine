@@ -633,6 +633,13 @@
           "typeLabel": "Bestätigungswort",
           "word": "LÖSCHEN"
         }
+      },
+      "wave": {
+        "candidate": "Kandidat",
+        "invitedAs": "Du bist als Kandidat für {campaign} eingeladen, vorbehaltlich der Zustimmung der Marke.",
+        "acceptedToast": "Danke. Du stehst als Kandidat auf der Liste. Wir sagen dir Bescheid, sobald die Marke entschieden hat.",
+        "notSelectedTitle": "Du wurdest für diese Kampagne nicht ausgewählt",
+        "noteLabel": "Eine Nachricht der Agentur"
       }
     },
     "unavailable": "Dieser Creator ist nicht mehr verfügbar."

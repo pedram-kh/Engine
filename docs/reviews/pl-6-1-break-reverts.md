@@ -116,3 +116,22 @@ Each plant changes one line in product code, runs the spec, and restores it. All
 | silent composer      | composer stays enabled                 | ChatPanel not-told test                  |
 | silent line          | explanation removed                    | ChatPanel not-told test                  |
 | board card           | "not_selected" label broken            | BoardCard test                           |
+
+## Part 2 (creator web and phone app) — Vitest plants
+
+One line changed in product code, spec run, restored. Every plant below went red except where stated.
+
+| Gate                        | Plant                                                                              | Result                                                                                                                 |
+| --------------------------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| chip words on a wave row    | `isWaveRow` branch off / detection off / candidate key wrong                       | 3 / 8 / 2 failed                                                                                                       |
+| the zero-or-one blocks      | not-selected shown on every wave row; sentence shown for normal rows               | 1 / 3 failed                                                                                                           |
+| no draft form on wave       | `!isWave` removed from `canSubmitDraft`                                            | 1 failed                                                                                                               |
+| accept toast (list, detail) | wave toast off in each                                                             | 1 / 1 failed                                                                                                           |
+| no contract wording on wave | `!isWave` removed from awaiting-contract / signing-disabled                        | 1 / 1 failed (first attempt stayed green: the test never set the contract flags; fixed by a test that does)            |
+| the agency note             | note block hidden                                                                  | 2 failed                                                                                                               |
+| dashboard candidate line    | line dropped / shown for every invitation                                          | 2 / 2 failed                                                                                                           |
+| chat line                   | (key only) the spec asserts the sentence and that "Production can begin" is absent | not planted: it is a translation key, a missing key falls back to "The assignment was updated", which the spec rejects |
+
+Not proven by a plant: the `canAcceptContract` wave gate (no fixture with a sent contract on a wave row).
+
+Normal-row pin: the three-row list HTML was compared byte for byte with the old page (git stash of the page): identical; the spec pins the 58 comment nodes of the old markup.

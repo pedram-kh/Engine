@@ -40,6 +40,7 @@
         "assignment": {
           "contracted": "Ugovor byla podepsána — produkce může začít.",
           "contracted_without_contract": "Produkcija može početi.",
+          "contracted_as_candidate": "Prihvaćeno kao kandidat, uz odobrenje brenda.",
           "draft_submitted": "Byl odeslán nacrt k pregled.",
           "draft_approved": "Nacrt byl schválen.",
           "revision_requested": "Byly požadovány revize nacrtu.",

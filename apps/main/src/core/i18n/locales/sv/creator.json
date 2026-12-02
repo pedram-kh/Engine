@@ -633,6 +633,13 @@
           "typeLabel": "Bekräftelseord",
           "word": "RADERA"
         }
+      },
+      "wave": {
+        "candidate": "Kandidat",
+        "invitedAs": "Du är inbjuden som kandidat till {campaign}, med förbehåll för varumärkets godkännande.",
+        "acceptedToast": "Tack. Du står på listan som kandidat. Vi berättar när varumärket har bestämt sig.",
+        "notSelectedTitle": "Du blev inte vald till den här kampanjen",
+        "noteLabel": "Ett meddelande från byrån"
       }
     },
     "unavailable": "Den här skaparen är inte längre tillgänglig."

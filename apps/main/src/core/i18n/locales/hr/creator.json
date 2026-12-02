@@ -633,6 +633,13 @@
           "typeLabel": "Riječ za potvrdu",
           "word": "OBRIŠI"
         }
+      },
+      "wave": {
+        "candidate": "Kandidat",
+        "invitedAs": "Pozvani ste kao kandidat za {campaign}, uz odobrenje brenda.",
+        "acceptedToast": "Hvala. Na popisu ste kao kandidat. Javit ćemo vam kad brend odluči.",
+        "notSelectedTitle": "Niste odabrani za ovu kampanju",
+        "noteLabel": "Poruka agencije"
       }
     },
     "unavailable": "Ovaj kreator više nije dostupan."

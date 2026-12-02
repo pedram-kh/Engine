@@ -633,6 +633,13 @@
           "typeLabel": "Kelma ta' konferma",
           "word": "ĦASSAR"
         }
+      },
+      "wave": {
+        "candidate": "Kandidat",
+        "invitedAs": "Int mistieden bħala kandidat għal {campaign}, soġġett għall-approvazzjoni tal-marka.",
+        "acceptedToast": "Grazzi. Int fil-lista bħala kandidat. Se ngħidulek meta l-marka tiddeċiedi.",
+        "notSelectedTitle": "Ma ntgħażiltx għal din il-kampanja",
+        "noteLabel": "Nota mill-aġenzija"
       }
     },
     "unavailable": "Dan il-kreatur m'għadux disponibbli."

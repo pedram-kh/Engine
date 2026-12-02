@@ -40,6 +40,7 @@
         "assignment": {
           "contracted": "The contract was signed — production can begin.",
           "contracted_without_contract": "Η παραγωγή μπορεί να ξεκινήσει.",
+          "contracted_as_candidate": "Αποδοχή ως υποψήφιος, με την επιφύλαξη της έγκρισης του brand.",
           "draft_submitted": "A draft was submitted for review.",
           "draft_approved": "The draft was approved.",
           "revision_requested": "Revisions were requested on the draft.",

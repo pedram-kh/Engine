@@ -633,6 +633,13 @@
           "typeLabel": "Słowo potwierdzające",
           "word": "USUŃ"
         }
+      },
+      "wave": {
+        "candidate": "Kandydat",
+        "invitedAs": "Zapraszamy Cię jako kandydata do kampanii {campaign}, z zastrzeżeniem zatwierdzenia przez markę.",
+        "acceptedToast": "Dziękujemy. Jesteś na liście jako kandydat. Powiemy Ci, gdy marka podejmie decyzję.",
+        "notSelectedTitle": "Nie wybrano Cię do tej kampanii",
+        "noteLabel": "Wiadomość od agencji"
       }
     },
     "unavailable": "Ten twórca nie jest już dostępny."

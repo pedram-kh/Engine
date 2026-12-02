@@ -633,6 +633,13 @@
           "typeLabel": "Confirmation word",
           "word": "DELETE"
         }
+      },
+      "wave": {
+        "candidate": "Candidate",
+        "invitedAs": "You're invited as a candidate for {campaign}, subject to the brand's approval.",
+        "acceptedToast": "Thank you. You are on the list as a candidate. We will tell you when the brand has decided.",
+        "notSelectedTitle": "You were not selected for this campaign",
+        "noteLabel": "A note from the agency"
       }
     },
     "unavailable": "This creator is no longer available."

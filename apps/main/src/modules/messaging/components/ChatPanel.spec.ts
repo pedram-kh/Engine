@@ -115,6 +115,24 @@ describe('ChatPanel', () => {
     wrapper.unmount()
   })
 
+  it('PL-6.1: an invited creator\'s accept on a wave campaign says "Accepted as a candidate", never "Production can begin"', async () => {
+    const system = msg('s3', {
+      kind: 'system',
+      sender_role: 'system',
+      body: null,
+      sender: null,
+      system_event_key: 'assignment.contracted_as_candidate',
+    })
+    const wrapper = await mountPanel(
+      makeTransport({ list: vi.fn().mockResolvedValue(feed([system])) }),
+    )
+    const feedText = wrapper.find('[data-test="chat-feed"]').text()
+    expect(feedText).toContain("Accepted as a candidate, subject to the brand's approval.")
+    expect(feedText).not.toContain('Production can begin')
+    expect(feedText).not.toContain('The assignment was updated')
+    wrapper.unmount()
+  })
+
   // ── AH-118: the offer-edit history line ────────────────────────────────────
 
   function offerEdited(data: Record<string, unknown> | null): MessageResource {

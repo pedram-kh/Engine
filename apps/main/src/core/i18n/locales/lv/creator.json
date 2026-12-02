@@ -633,6 +633,13 @@
           "typeLabel": "Apstiprinājuma vārds",
           "word": "DZĒST"
         }
+      },
+      "wave": {
+        "candidate": "Kandidāts",
+        "invitedAs": "Jūs esat uzaicināts kā kandidāts kampaņai {campaign}, ja zīmols apstiprinās.",
+        "acceptedToast": "Paldies. Jūs esat sarakstā kā kandidāts. Mēs paziņosim, kad zīmols būs izlēmis.",
+        "notSelectedTitle": "Jūs netikāt izvēlēts šai kampaņai",
+        "noteLabel": "Aģentūras ziņa"
       }
     },
     "unavailable": "Šis satura veidotājs vairs nav pieejams."

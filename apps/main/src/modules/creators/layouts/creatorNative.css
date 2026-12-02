@@ -617,6 +617,29 @@
   border-radius: var(--native-radius-2xl);
 }
 
+/* PL-6.1: "You were not selected". The card look of frame 12h (surface card, 1px border, the agency's note in a
+   raised box under a small label), neutral: nothing went wrong, so no danger tone. */
+.creator-main--native :deep(.assignment-detail__not-selected) {
+  padding: 20px;
+  background: var(--native-bg-surface);
+  border: 1px solid var(--native-border-default);
+  border-radius: var(--native-radius-2xl);
+}
+
+.creator-main--native :deep(.assignment-detail__not-selected-title) {
+  margin: 0;
+  font: var(--native-type-h4);
+  color: var(--native-text-primary);
+}
+
+.creator-main--native :deep(.assignment-detail__not-selected-note) {
+  margin: 12px 0 0;
+  padding: 12px;
+  background: var(--native-bg-surface-raised);
+  border-radius: var(--native-radius-lg);
+  color: var(--native-text-primary);
+}
+
 .creator-main--native :deep(.assignment-detail__section h2),
 .creator-main--native :deep(.job-detail__section h2),
 .creator-main--native :deep(.creator-attachments-block h2) {

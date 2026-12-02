@@ -40,6 +40,7 @@
         "assignment": {
           "contracted": "The contract was signed — production can begin.",
           "contracted_without_contract": "Production can begin.",
+          "contracted_as_candidate": "Accepted as a candidate, subject to the brand's approval.",
           "draft_submitted": "A draft was submitted for review.",
           "draft_approved": "The draft was approved.",
           "revision_requested": "Revisions were requested on the draft.",

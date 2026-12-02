@@ -633,6 +633,13 @@
           "typeLabel": "Kinnitussõna",
           "word": "KUSTUTA"
         }
+      },
+      "wave": {
+        "candidate": "Kandidaat",
+        "invitedAs": "Sind kutsutakse kampaania {campaign} kandidaadiks, kui bränd selle heaks kiidab.",
+        "acceptedToast": "Aitäh. Oled nimekirjas kandidaadina. Anname sulle teada, kui bränd on otsustanud.",
+        "notSelectedTitle": "Sind ei valitud selle kampaania jaoks",
+        "noteLabel": "Märkus agentuurilt"
       }
     },
     "unavailable": "See sisulooja ei ole enam saadaval."

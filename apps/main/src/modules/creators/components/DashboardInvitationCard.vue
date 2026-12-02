@@ -17,9 +17,11 @@ import { useI18n } from 'vue-i18n'
 interface Props {
   /** Assignments awaiting the creator's response. */
   count: number
+  /** PL-6.1: the name of a for-a-wave campaign that invited the creator, at most one. Absent for a normal campaign. */
+  waveCampaigns?: string[]
 }
 
-defineProps<Props>()
+withDefaults(defineProps<Props>(), { waveCampaigns: () => [] })
 
 const { t } = useI18n()
 </script>
@@ -45,6 +47,14 @@ const { t } = useI18n()
               ? t('creator.ui.dashboard.native.invitations.waiting')
               : t('creator.ui.dashboard.assignments.none')
           }}
+        </p>
+        <p
+          v-for="name in waveCampaigns"
+          :key="`wave-${name}`"
+          class="dash-invites__status"
+          data-testid="dashboard-wave-invite"
+        >
+          {{ t('creator.ui.wave.invitedAs', { campaign: name }) }}
         </p>
       </div>
 

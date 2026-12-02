@@ -40,6 +40,7 @@
         "assignment": {
           "contracted": "The contract was signed — production can begin.",
           "contracted_without_contract": "Tootmine võib alata.",
+          "contracted_as_candidate": "Võetud vastu kandidaadina, kui bränd selle heaks kiidab.",
           "draft_submitted": "A draft was submitted for review.",
           "draft_approved": "The draft was approved.",
           "revision_requested": "Revisions were requested on the draft.",

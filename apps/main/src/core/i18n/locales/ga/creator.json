@@ -633,6 +633,13 @@
           "typeLabel": "Focal deimhnithe",
           "word": "SCRIOS"
         }
+      },
+      "wave": {
+        "candidate": "Iarrthóir",
+        "invitedAs": "Tá tú ar cuireadh mar iarrthóir do {campaign}, faoi réir cheadú an bhranda.",
+        "acceptedToast": "Go raibh maith agat. Tá tú ar an liosta mar iarrthóir. Inseoimid duit nuair a bheidh cinneadh déanta ag an mbrandáil.",
+        "notSelectedTitle": "Níor roghnaíodh thú don fheachtas seo",
+        "noteLabel": "Nóta ón ngníomhaireacht"
       }
     },
     "unavailable": "Níl an cruthaitheoir seo ar fáil a thuilleadh."

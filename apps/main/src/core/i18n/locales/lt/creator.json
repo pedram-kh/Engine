@@ -633,6 +633,13 @@
           "typeLabel": "Patvirtinimo žodis",
           "word": "IŠTRINTI"
         }
+      },
+      "wave": {
+        "candidate": "Kandidatas",
+        "invitedAs": "Esate pakviesti kaip kandidatas kampanijai {campaign}, jei prekės ženklas pritars.",
+        "acceptedToast": "Ačiū. Esate sąraše kaip kandidatas. Pranešime, kai prekės ženklas apsispręs.",
+        "notSelectedTitle": "Jūsų nepasirinko šiai kampanijai",
+        "noteLabel": "Agentūros žinutė"
       }
     },
     "unavailable": "Šis kūrėjas nebepasiekiamas."

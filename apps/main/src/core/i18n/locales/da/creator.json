@@ -633,6 +633,13 @@
           "typeLabel": "Bekræftelsesord",
           "word": "SLET"
         }
+      },
+      "wave": {
+        "candidate": "Kandidat",
+        "invitedAs": "Du er inviteret som kandidat til {campaign}, med forbehold for brandets godkendelse.",
+        "acceptedToast": "Tak. Du står på listen som kandidat. Vi giver dig besked, når brandet har besluttet sig.",
+        "notSelectedTitle": "Du blev ikke valgt til denne kampagne",
+        "noteLabel": "En besked fra bureauet"
       }
     },
     "unavailable": "Denne creator er ikke længere tilgængelig."
