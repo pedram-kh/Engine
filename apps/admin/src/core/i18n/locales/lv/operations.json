@@ -88,7 +88,8 @@
           "creator_rejected": "Satura veidotājs noraidīts",
           "agency_creator_relation_admin_connected": "Administratora izveidots savienojums",
           "agency_creator_relation_disconnected": "Savienojums beidzies",
-          "assignment_offer_edited": "Piedāvājuma summa rediģēta"
+          "assignment_offer_edited": "Piedāvājuma summa rediģēta",
+          "assignment_not_selected": "Jūs neizvēlēja kampaņai"
         }
       }
     }

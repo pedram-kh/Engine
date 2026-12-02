@@ -43,7 +43,7 @@ function holds(array $w, $creator): array
 
 it('wave: an invited creator who accepts is a candidate and holds no block and no exclusivity', function (): void {
     $w = exclusivityWorld(true);
-    $a = Pl61Fixtures::applicant($w, 'Maria', apply: false);
+    $a = Pl61Fixtures::creatorOnly($w, 'Maria');
     $this->actingAs($w['admin'])->postJson("/api/v1/agencies/{$w['agency']->ulid}/campaigns/{$w['campaign']->ulid}/assignments", ['creator_id' => $a['creator']->ulid, 'agreed_fee_minor_units' => 1, 'agreed_fee_currency' => 'EUR'])->assertCreated();
     $assignment = CampaignAssignment::query()->withoutGlobalScopes()->firstOrFail();
     $this->actingAs($a['user'])->postJson("/api/v1/creators/me/assignments/{$assignment->ulid}/accept")->assertOk();
@@ -73,7 +73,7 @@ it('normal campaign (and wave campaign with the flag off): accept still blocks t
     if ($wave) {
         Feature::deactivate(HandoffEnabled::NAME);
     }
-    $a = Pl61Fixtures::applicant($w, 'Maria', apply: false);
+    $a = Pl61Fixtures::creatorOnly($w, 'Maria');
     $this->actingAs($w['admin'])->postJson("/api/v1/agencies/{$w['agency']->ulid}/campaigns/{$w['campaign']->ulid}/assignments", ['creator_id' => $a['creator']->ulid, 'agreed_fee_minor_units' => 1, 'agreed_fee_currency' => 'EUR'])->assertCreated();
     $assignment = CampaignAssignment::query()->withoutGlobalScopes()->firstOrFail();
     $this->actingAs($a['user'])->postJson("/api/v1/creators/me/assignments/{$assignment->ulid}/accept")->assertOk();

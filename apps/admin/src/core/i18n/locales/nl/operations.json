@@ -88,7 +88,8 @@
           "creator_rejected": "Creator afgewezen",
           "agency_creator_relation_admin_connected": "Door een beheerder gekoppeld",
           "agency_creator_relation_disconnected": "Koppeling beëindigd",
-          "assignment_offer_edited": "Bedrag van het aanbod gewijzigd"
+          "assignment_offer_edited": "Bedrag van het aanbod gewijzigd",
+          "assignment_not_selected": "Je bent niet geselecteerd voor een campagne"
         }
       }
     }

@@ -57,25 +57,34 @@ final class Pl61Fixtures
     }
 
     /**
-     * A creator on the agency's roster who applied to the campaign.
+     * A creator on the agency's roster, who has not applied.
      *
-     * @return array{user: User, creator: Creator, application: CampaignApplication}
+     * @return array{user: User, creator: Creator}
      */
-    public static function applicant(array $w, string $name = 'Maria', bool $apply = true): array
+    public static function creatorOnly(array $w, string $name = 'Maria'): array
     {
         $user = User::factory()->creator()->createOne(['name' => $name, 'preferred_language' => 'de']);
         $creator = CreatorFactory::new()->approved()->createOne(['user_id' => $user->id, 'display_name' => $name.' Lopez']);
         AgencyCreatorRelation::factory()->createOne(['agency_id' => $w['agency']->id, 'creator_id' => $creator->id]);
-        $application = null;
-        if ($apply) {
-            $application = CampaignApplication::factory()->createOne([
-                'campaign_id' => $w['campaign']->id,
-                'agency_id' => $w['agency']->id,
-                'creator_id' => $creator->id,
-            ]);
-        }
 
-        return ['user' => $user, 'creator' => $creator, 'application' => $application];
+        return ['user' => $user, 'creator' => $creator];
+    }
+
+    /**
+     * A creator on the agency's roster who applied to the campaign.
+     *
+     * @return array{user: User, creator: Creator, application: CampaignApplication}
+     */
+    public static function applicant(array $w, string $name = 'Maria'): array
+    {
+        $one = self::creatorOnly($w, $name);
+        $application = CampaignApplication::factory()->createOne([
+            'campaign_id' => $w['campaign']->id,
+            'agency_id' => $w['agency']->id,
+            'creator_id' => $one['creator']->id,
+        ]);
+
+        return $one + ['application' => $application];
     }
 
     public static function acceptUrl(array $w, CampaignApplication $application): string

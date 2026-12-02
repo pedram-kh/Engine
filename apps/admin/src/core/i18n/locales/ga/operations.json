@@ -88,7 +88,8 @@
           "creator_rejected": "Cruthaitheoir diúltaithe",
           "agency_creator_relation_admin_connected": "Ceangailte ag riarthóir",
           "agency_creator_relation_disconnected": "Ceangal críochnaithe",
-          "assignment_offer_edited": "Méid na tairisceana curtha in eagar"
+          "assignment_offer_edited": "Méid na tairisceana curtha in eagar",
+          "assignment_not_selected": "Níor roghnaíodh thú le haghaidh feachtais"
         }
       }
     }

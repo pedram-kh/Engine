@@ -37,6 +37,7 @@ export const PUSH_NOTIFICATION_TYPES = [
   'assignment.completed_on_approval',
   'assignment.manually_verified',
   'assignment.offer_edited',
+  'assignment.not_selected',
   'message.received_by_creator',
   'message.relationship_received_by_creator',
   'campaign_application.accepted',

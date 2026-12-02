@@ -35,7 +35,7 @@ it('accepts with an EMPTY body: candidate assignment, marker, no offer, no notic
 
     $this->actingAs($w['admin'])->postJson(Pl61Fixtures::acceptUrl($w, $a['application']), [])->assertCreated();
 
-    $application = $a['application']->fresh();
+    $application = $a['application']->refresh();
     $assignment = CampaignAssignment::query()->withoutGlobalScopes()->firstOrFail();
 
     expect($application->status)->toBe(CampaignApplicationStatus::Accepted)

@@ -17,6 +17,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Storage;
+use Tests\Support\Pl61Current;
 use Tests\Support\Pl61Fixtures;
 use Tests\Support\StrategyFixtures;
 use Tests\TestCase;
@@ -50,17 +51,17 @@ function walk61(): array
 it('seeds every state the walk needs', function (): void {
     $this->seed(Pl61WalkSeeder::class);
     ['campaign' => $campaign, 'row' => $row] = walk61();
-    $marker = fn (string $local) => AssignmentCandidateMarker::query()->where('assignment_id', $row($local)->id)->first();
+    $marker = fn (string $local): AssignmentCandidateMarker => AssignmentCandidateMarker::query()->where('assignment_id', $row($local)->id)->firstOrFail();
 
-    expect($row('tomas')->status)->toBe('invited')->and($marker('tomas'))->toBeNull()
-        ->and($row('nina')->status)->toBeIn(['accepted', 'contracted'])->and($marker('nina'))->not->toBeNull()->and((bool) $marker('nina')->hidden)->toBeFalse()
+    expect($row('tomas')->status)->toBe('invited')->and(AssignmentCandidateMarker::query()->where('assignment_id', $row('tomas')->id)->exists())->toBeFalse()
+        ->and($row('nina')->status)->toBeIn(['accepted', 'contracted'])->and((bool) $marker('nina')->hidden)->toBeFalse()
         ->and($row('astrid')->status)->toBeIn(['accepted', 'contracted'])->and((bool) $marker('astrid')->hidden)->toBeTrue()->and($marker('astrid')->revealed_at)->toBeNull()
         ->and($row('jana')->status)->toBe('declined')
         ->and(DB::table('campaign_applications')->where('campaign_id', $campaign->id)->where('status', 'pending')->count())->toBe(2)
         ->and(DB::table('wave_client_answers')->where('subject_kind', 'creator')->where('status', 'approved')->count())->toBe(1);
 
     $martinCard = BoardCard::query()->withoutGlobalScopes()->where('assignment_id', $row('martin')->id)->firstOrFail();
-    expect($martinCard->column()->withoutGlobalScopes()->first()->stage_key)->toBe('filming');
+    expect($martinCard->column()->withoutGlobalScopes()->firstOrFail()->stage_key)->toBe('filming');
 
     $normal = Campaign::query()->withoutGlobalScopes()->where('name', Pl61WalkSeeder::NORMAL_CAMPAIGN)->firstOrFail();
     expect($normal->isForWave())->toBeFalse()
@@ -77,7 +78,7 @@ it('is idempotent and every creator can sign in', function (): void {
     expect($counts())->toBe($before);
     foreach (['lucia', 'martin', 'katarina', 'tomas', 'jana', 'astrid', 'nina'] as $local) {
         $user = User::query()->where('email', $local.Pl32WalkSeeder::DOMAIN)->firstOrFail();
-        expect(Hash::check(Pl32WalkSeeder::PASSWORD, $user->password), $local)->toBeTrue();
+        expect(Hash::check(Pl32WalkSeeder::PASSWORD, $user->password))->toBeTrue($local);
     }
 });
 
@@ -90,7 +91,7 @@ it('the states behave as the walk expects: refused for pending, Filming; allowed
     $post = function (string $local, array $body = []) use ($agency, $brand, $wave, $admin, $slotOf) {
         Pl61Fixtures::allFlags();
 
-        return test()->actingAs($admin)->postJson(StrategyFixtures::url($agency, $brand, $wave, 'creators/'.$slotOf($local).'/not-selected'), $body);
+        return Pl61Current::test()->actingAs($admin)->postJson(StrategyFixtures::url($agency, $brand, $wave, 'creators/'.$slotOf($local).'/not-selected'), $body);
     };
 
     $post('martin')->assertStatus(422)->assertJsonPath('errors.0.code', 'not_selected.in_work');

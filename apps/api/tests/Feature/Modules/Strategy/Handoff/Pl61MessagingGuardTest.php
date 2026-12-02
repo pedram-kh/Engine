@@ -9,6 +9,7 @@ use App\Modules\Messaging\Models\MessageThread;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
+use Tests\Support\Pl61Current;
 use Tests\Support\Pl61Fixtures;
 use Tests\TestCase;
 
@@ -25,7 +26,7 @@ function mg61Setup(bool $wave = true, bool $flags = true): array
     $flags && Pl61Fixtures::allFlags();
     $w = Pl61Fixtures::world($wave);
     $a = Pl61Fixtures::applicant($w);
-    test()->actingAs($w['admin'])->postJson(Pl61Fixtures::acceptUrl($w, $a['application']), [])->assertCreated();
+    Pl61Current::test()->actingAs($w['admin'])->postJson(Pl61Fixtures::acceptUrl($w, $a['application']), [])->assertCreated();
     $assignment = CampaignAssignment::query()->withoutGlobalScopes()->where('creator_id', $a['creator']->id)->firstOrFail();
     $base = "/api/v1/agencies/{$w['agency']->ulid}/campaigns/{$w['campaign']->ulid}/assignments/{$assignment->ulid}/messages";
 
@@ -37,7 +38,7 @@ it('hidden applicant: send, open, attachments and read are refused with the expl
 
     foreach ([['post', $base, ['body' => 'Hello']], ['get', $base, []], ['post', $base.'/attachments/init', []], ['post', $base.'/attachments/complete', []], ['post', $base.'/read', []]] as [$method, $url, $body]) {
         Pl61Fixtures::allFlags();
-        $r = test()->actingAs($w['admin'])->{$method.'Json'}($url, $body)->assertUnprocessable();
+        $r = Pl61Current::test()->actingAs($w['admin'])->{$method.'Json'}($url, $body)->assertUnprocessable();
         $r->assertJsonPath('errors.0.code', 'message.creator_not_revealed');
         expect($r->json('errors.0.detail') ?? $r->json('errors.0.title'))->toContain('has not been told yet');
     }
@@ -55,7 +56,7 @@ it('after the reveal (not selected) the agency can write again', function (): vo
     [$w, , $assignment, $base] = mg61Setup();
     AssignmentCandidateMarker::query()->where('assignment_id', $assignment->id)->update(['revealed_at' => now(), 'reveal_reason' => 'not_selected']);
     Pl61Fixtures::allFlags();
-    test()->actingAs($w['admin'])->postJson($base, ['body' => 'Hello'])->assertCreated();
+    Pl61Current::test()->actingAs($w['admin'])->postJson($base, ['body' => 'Hello'])->assertCreated();
 });
 
 it('a normal campaign: messaging is exactly as before (no marker is read)', function (): void {
@@ -63,7 +64,7 @@ it('a normal campaign: messaging is exactly as before (no marker is read)', func
     $w = Pl61Fixtures::world(false);
     $a = Pl61Fixtures::applicant($w);
     $offer = ['agreed_fee_minor_units' => 100_00, 'agreed_fee_currency' => 'EUR', 'fee_per' => 'video'];
-    test()->actingAs($w['admin'])->postJson(Pl61Fixtures::acceptUrl($w, $a['application']), $offer)->assertCreated();
+    Pl61Current::test()->actingAs($w['admin'])->postJson(Pl61Fixtures::acceptUrl($w, $a['application']), $offer)->assertCreated();
     $assignment = CampaignAssignment::query()->withoutGlobalScopes()->where('creator_id', $a['creator']->id)->firstOrFail();
     $base = "/api/v1/agencies/{$w['agency']->ulid}/campaigns/{$w['campaign']->ulid}/assignments/{$assignment->ulid}/messages";
 
@@ -71,7 +72,7 @@ it('a normal campaign: messaging is exactly as before (no marker is read)', func
     DB::listen(function ($q) use (&$queries): void {
         $queries[] = $q->sql;
     });
-    test()->actingAs($w['admin'])->postJson($base, ['body' => 'Hello'])->assertCreated();
+    Pl61Current::test()->actingAs($w['admin'])->postJson($base, ['body' => 'Hello'])->assertCreated();
 
     expect(array_filter($queries, fn (string $q): bool => str_contains($q, 'assignment_candidate_markers')))->toBe([]);
 });

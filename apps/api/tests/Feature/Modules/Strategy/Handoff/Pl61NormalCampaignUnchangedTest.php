@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Support\Pl61Current;
 use Tests\Support\Pl61NormalScenario;
 use Tests\TestCase;
 
@@ -37,7 +38,7 @@ dataset('stories', [
 
 it('reproduces the story of 15e742e3 step by step, including the query counts', function (bool $wave, string $flags, string $key): void {
     $expected = golden61()[$key];
-    $actual = Pl61NormalScenario::run($this, $wave, $flags);
+    $actual = Pl61NormalScenario::run(Pl61Current::test(), $wave, $flags);
 
     expect(array_keys($actual['steps']))->toBe(array_keys($expected['steps']));
     foreach ($expected['steps'] as $name => $step) {
@@ -51,7 +52,7 @@ it('reproduces the story of 15e742e3 step by step, including the query counts', 
 })->with('stories');
 
 it('A8 row 17: no column or index of the neighbouring tables changed', function (): void {
-    $actual = Pl61NormalScenario::run($this, false, 'off');
+    $actual = Pl61NormalScenario::run(Pl61Current::test(), false, 'off');
 
     expect($actual['schema'])->toEqual(golden61()['normal-off']['schema']);
 });

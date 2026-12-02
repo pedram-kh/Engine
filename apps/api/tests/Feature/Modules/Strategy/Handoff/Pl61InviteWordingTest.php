@@ -3,11 +3,13 @@
 declare(strict_types=1);
 
 use App\Core\Enums\Locale;
+use App\Modules\Agencies\Models\Agency;
 use App\Modules\Campaigns\Mail\InviteReceivedMail;
 use App\Modules\Campaigns\Models\Campaign;
 use App\Modules\Campaigns\Models\CampaignAssignment;
 use App\Modules\Creators\Database\Factories\CreatorFactory;
 use App\Modules\Creators\Features\MissingCreatorMailsEnabled;
+use App\Modules\Creators\Models\Creator;
 use App\Modules\Identity\Models\User;
 use App\Modules\Notifications\Enums\NotificationType;
 use App\Modules\Notifications\Models\Notification;
@@ -21,6 +23,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Mail;
 use Laravel\Pennant\Feature;
+use Tests\Support\Pl61Current;
 use Tests\Support\WaveFixtures;
 use Tests\TestCase;
 
@@ -38,7 +41,7 @@ function allHandoffFlags(): void
     }
 }
 
-/** @return array{agency: App\Modules\Agencies\Models\Agency, admin: User, creator: App\Modules\Creators\Models\Creator, creatorUser: User} */
+/** @return array{w: array<string, mixed>, agency: Agency, admin: User, creator: Creator, creatorUser: User} */
 function wording61World(): array
 {
     $w = WaveFixtures::world();
@@ -50,7 +53,7 @@ function wording61World(): array
 
 function invite61(array $s, Campaign $campaign): void
 {
-    test()->actingAs($s['admin'])
+    Pl61Current::test()->actingAs($s['admin'])
         ->postJson("/api/v1/agencies/{$s['agency']->ulid}/campaigns/{$campaign->ulid}/assignments", [
             'creator_id' => $s['creator']->ulid,
             'agreed_fee_minor_units' => 500_000,
@@ -70,7 +73,7 @@ it('wave campaign, flag on: the invite mail is the candidate wording, the in-app
     $row = Notification::query()->where('type', NotificationType::AssignmentInvited->value)->firstOrFail();
     expect($row->data)->toHaveKey('wave', true);
 
-    $push = app(PushMessageFactory::class)->make(NotificationType::AssignmentInvited, $s['creatorUser'], $row->data);
+    $push = app(PushMessageFactory::class)->make(NotificationType::AssignmentInvited, $s['creatorUser'], $row->data ?? []);
     expect($push?->title)->toBe(trans('push.assignment_invited_candidate.title', [], 'de'))
         ->and($push?->data)->not->toHaveKey('wave');
 });
@@ -100,17 +103,19 @@ it('normal campaign with everything on, and wave campaign with the flag off: tod
         'assignment_ulid' => $assignment->ulid,
     ]);
 
-    $push = app(PushMessageFactory::class)->make(NotificationType::AssignmentInvited, $s['creatorUser'], $row->data);
+    $push = app(PushMessageFactory::class)->make(NotificationType::AssignmentInvited, $s['creatorUser'], $row->data ?? []);
     expect($push?->title)->toBe(trans('push.assignment_invited.title', [], 'de'));
 })->with(['wave campaign, flag off' => [true], 'normal campaign, all on' => [false]]);
 
 it('candidate copy exists and differs from English in all 23 other locales (mail, push, chat line)', function (string $locale): void {
     foreach (['subject_candidate', 'body_candidate', 'subject_re_offer_candidate', 'body_re_offer_candidate', 'cta_candidate'] as $k) {
         $key = "campaigns.assignment_notifications.invite_received.email.{$k}";
-        expect(trans($key, [], $locale))->not->toBe($key)->not->toBe(trans($key, [], 'en'), "{$locale} {$k}");
+        expect(trans($key, [], $locale))->not->toBe($key);
+        expect(trans($key, [], $locale))->not->toBe(trans($key, [], 'en'), "{$locale} {$k}");
     }
     foreach (['push.assignment_invited_candidate.title', 'push.assignment_invited_candidate.body', 'messages.system.assignment.contracted_as_candidate'] as $key) {
-        expect(trans($key, [], $locale))->not->toBe($key)->not->toBe(trans($key, [], 'en'), "{$locale} {$key}");
+        expect(trans($key, [], $locale))->not->toBe($key);
+        expect(trans($key, [], $locale))->not->toBe(trans($key, [], 'en'), "{$locale} {$key}");
     }
     // placeholders survive translation
     expect(trans('campaigns.assignment_notifications.invite_received.email.body_candidate', ['campaign' => 'ZZZ'], $locale))->toContain('ZZZ')

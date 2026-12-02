@@ -22,6 +22,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Schema;
 use Laravel\Pennant\Feature;
+use Tests\TestCase;
 
 /**
  * PL-6.1 S10: one fixed story on a campaign, recorded as data: every response body, every mail (subject and text), every
@@ -39,10 +40,10 @@ final class Pl61NormalScenario
     private static array $ulids = [];
 
     /**
-     * @param  'off'|'four'|'all'  $flags
+     * @param  string  $flags  'off', 'four' or 'all'
      * @return array<string, mixed>
      */
-    public static function run(object $t, bool $wave, string $flags): array
+    public static function run(TestCase $t, bool $wave, string $flags): array
     {
         self::$ulids = [];
         CarbonImmutable::setTestNow('2026-12-02 10:00:00');
@@ -103,7 +104,7 @@ final class Pl61NormalScenario
                     'class' => (new \ReflectionClass($m))->getShortName(),
                     'outcome' => $m->outcome ?? null,
                     'subject' => $m->envelope()->subject,
-                    'text' => self::scrub(trim(preg_replace('/\s+/', ' ', strip_tags($m->render())))),
+                    'text' => self::scrub(trim((string) preg_replace('/\s+/', ' ', strip_tags((string) $m->render())))),
                 ];
             }
             $mailSeen = count($all);
@@ -113,7 +114,7 @@ final class Pl61NormalScenario
                 $data = json_decode((string) $row->data, true) ?? [];
                 $push = null;
                 try {
-                    $message = app(PushMessageFactory::class)->make(NotificationType::from($row->type), User::query()->findOrFail($row->recipient_user_id), $data, $row->ulid);
+                    $message = app(PushMessageFactory::class)->make(NotificationType::from($row->type), User::query()->whereKey($row->recipient_user_id)->firstOrFail(), $data, $row->ulid);
                     $push = $message === null ? null : ['title' => $message->title, 'body' => $message->body, 'data' => self::norm($message->data)];
                 } catch (\Throwable $e) {
                     $push = 'error:'.get_class($e);
@@ -140,7 +141,7 @@ final class Pl61NormalScenario
 
         $agencyBase = "/api/v1/agencies/{$agency->ulid}/campaigns/{$campaign->ulid}";
         $offer = ['agreed_fee_minor_units' => 500_000, 'agreed_fee_currency' => 'EUR'];
-        $assignmentOf = static fn (string $key) => DB::table('campaign_assignments')->where('campaign_id', $campaign->id)->where('creator_id', $people[$key]['creator']->id)->first();
+        $assignmentOf = static fn (string $key): CampaignAssignment => CampaignAssignment::query()->withoutGlobalScopes()->where('campaign_id', $campaign->id)->where('creator_id', $people[$key]['creator']->id)->firstOrFail();
 
         // 1. A applies on the jobs board; the board and the detail before and after.
         $record('jobs_list_before', fn () => $t->actingAs($people['A']['user'])->getJson('/api/v1/creators/me/jobs'));

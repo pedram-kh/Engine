@@ -88,7 +88,8 @@
           "creator_rejected": "Ustvarjalec zavrnjen",
           "agency_creator_relation_admin_connected": "Povezal skrbnik",
           "agency_creator_relation_disconnected": "Povezava prekinjena",
-          "assignment_offer_edited": "Znesek ponudbe urejen"
+          "assignment_offer_edited": "Znesek ponudbe urejen",
+          "assignment_not_selected": "Niste bili izbrani za kampanjo"
         }
       }
     }

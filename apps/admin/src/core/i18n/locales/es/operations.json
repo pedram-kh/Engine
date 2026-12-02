@@ -88,7 +88,8 @@
           "creator_rejected": "Creador rechazado",
           "agency_creator_relation_admin_connected": "Conectado por un administrador",
           "agency_creator_relation_disconnected": "Conexión finalizada",
-          "assignment_offer_edited": "Importe de la oferta editado"
+          "assignment_offer_edited": "Importe de la oferta editado",
+          "assignment_not_selected": "No te han seleccionado para una campaña"
         }
       }
     }

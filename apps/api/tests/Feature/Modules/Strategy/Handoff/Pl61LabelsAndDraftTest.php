@@ -11,6 +11,7 @@ use App\Modules\Strategy\Features\StrategyEnabled;
 use App\Modules\Waves\Features\WavesEnabled;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Laravel\Pennant\Feature;
+use Tests\Support\Pl61Current;
 use Tests\Support\Pl61Fixtures;
 use Tests\TestCase;
 
@@ -23,30 +24,30 @@ uses(TestCase::class, RefreshDatabase::class);
 
 function inviteAndAccept61(array $w, array $a, bool $accept = true): CampaignAssignment
 {
-    test()->actingAs($w['admin'])->postJson("/api/v1/agencies/{$w['agency']->ulid}/campaigns/{$w['campaign']->ulid}/assignments", [
+    Pl61Current::test()->actingAs($w['admin'])->postJson("/api/v1/agencies/{$w['agency']->ulid}/campaigns/{$w['campaign']->ulid}/assignments", [
         'creator_id' => $a['creator']->ulid,
         'agreed_fee_minor_units' => 500_000,
         'agreed_fee_currency' => 'EUR',
     ])->assertCreated();
     $assignment = CampaignAssignment::query()->withoutGlobalScopes()->firstOrFail();
     if ($accept) {
-        test()->actingAs($a['user'])->postJson("/api/v1/creators/me/assignments/{$assignment->ulid}/accept")->assertOk();
+        Pl61Current::test()->actingAs($a['user'])->postJson("/api/v1/creators/me/assignments/{$assignment->ulid}/accept")->assertOk();
     }
 
-    return $assignment->fresh();
+    return $assignment->refresh();
 }
 
 it('wave campaign: invited creator is Invited, then Candidate; "contracted" is served as accepted, never as contracted', function (): void {
     Pl61Fixtures::allFlags();
     $w = Pl61Fixtures::world();
-    $a = Pl61Fixtures::applicant($w, 'Maria', apply: false);
+    $a = Pl61Fixtures::creatorOnly($w, 'Maria');
 
     $assignment = inviteAndAccept61($w, $a, accept: false);
     $row = $this->actingAs($a['user'])->getJson('/api/v1/creators/me/assignments')->assertOk()->json('data.0.attributes');
     expect($row['wave_wording'])->toBeTrue()->and($row['wave_status'])->toBe('invited')->and($row['status'])->toBe('invited');
 
     $this->actingAs($a['user'])->postJson("/api/v1/creators/me/assignments/{$assignment->ulid}/accept")->assertOk();
-    expect($assignment->fresh()->status)->toBe(AssignmentStatus::Contracted); // the machine's own state (agency side)
+    expect($assignment->refresh()->status)->toBe(AssignmentStatus::Contracted); // the machine's own state (agency side)
 
     $list = $this->actingAs($a['user'])->getJson('/api/v1/creators/me/assignments')->json('data.0.attributes');
     $show = $this->actingAs($a['user'])->getJson("/api/v1/creators/me/assignments/{$assignment->ulid}")->assertOk()->json('data.attributes');
@@ -59,7 +60,7 @@ it('wave campaign: invited creator is Invited, then Candidate; "contracted" is s
 it('wave campaign: the draft form is refused (S9)', function (): void {
     Pl61Fixtures::allFlags();
     $w = Pl61Fixtures::world();
-    $a = Pl61Fixtures::applicant($w, 'Maria', apply: false);
+    $a = Pl61Fixtures::creatorOnly($w, 'Maria');
     $assignment = inviteAndAccept61($w, $a);
 
     $this->actingAs($a['user'])->postJson("/api/v1/creators/me/assignments/{$assignment->ulid}/drafts", ['caption' => 'x', 'links' => [['url' => 'https://example.com/v']]])
@@ -75,7 +76,7 @@ it('normal campaign and wave campaign with the flag off: no wave keys, "contract
         Pl61Fixtures::allFlags();
     }
     $w = Pl61Fixtures::world($wave);
-    $a = Pl61Fixtures::applicant($w, 'Maria', apply: false);
+    $a = Pl61Fixtures::creatorOnly($w, 'Maria');
     $assignment = inviteAndAccept61($w, $a);
 
     $list = $this->actingAs($a['user'])->getJson('/api/v1/creators/me/assignments')->json('data.0.attributes');
@@ -91,7 +92,7 @@ it('normal campaign and wave campaign with the flag off: no wave keys, "contract
 it('chat line: an invited creator\'s accept on a wave campaign writes the candidate line; a normal campaign keeps today\'s line', function (bool $wave): void {
     Pl61Fixtures::allFlags();
     $w = Pl61Fixtures::world($wave);
-    $a = Pl61Fixtures::applicant($w, 'Maria', apply: false);
+    $a = Pl61Fixtures::creatorOnly($w, 'Maria');
     inviteAndAccept61($w, $a);
 
     $keys = Message::query()->whereNotNull('system_event_key')->pluck('system_event_key')->all();

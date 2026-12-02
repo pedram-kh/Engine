@@ -317,6 +317,9 @@ final class CampaignApplicationController
             return $this->acceptAsWaveCandidate($application, $campaign, $creator, $actor, $decisions);
         }
 
+        // A normal campaign: the offer exists (the wave branch above returned).
+        $offer ??= AssignmentOffer::fromValidated($validated);
+
         $reoffered = $existing instanceof CampaignAssignment;
 
         $assignment = DB::transaction(function () use (

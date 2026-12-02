@@ -24,11 +24,13 @@ use App\Modules\Strategy\Enums\CreatorDecisionStatus;
 use App\Modules\Strategy\Models\WaveCreatorDecision;
 use App\Modules\Strategy\Models\WaveScript;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Testing\TestResponse;
 use Laravel\Pennant\Feature;
 use Tests\Support\CreatorFixtures as F;
+use Tests\Support\Pl61Current;
 use Tests\Support\Pl61Fixtures;
 use Tests\Support\ScriptFixtures;
 use Tests\TestCase;
@@ -48,11 +50,12 @@ function ns61World(): array
     return $w;
 }
 
+/** @return TestResponse<JsonResponse> */
 function ns61Post(array $w, $user, $slot, array $body = [], bool $arm = true): TestResponse
 {
     $arm && Pl61Fixtures::allFlags(); // the array Pennant store is flushed by every processed (sync) job; the database store is not
 
-    return test()->actingAs($user)->postJson(F::url($w, "{$slot->ulid}/not-selected"), $body);
+    return Pl61Current::test()->actingAs($user)->postJson(F::url($w, "{$slot->ulid}/not-selected"), $body);
 }
 
 function ns61Assignment(array $w, $creator): CampaignAssignment
@@ -77,18 +80,18 @@ it('invited candidate: ends as not_selected under its own verb, slot stays, card
         ->and(DB::table('wave_creators')->where('id', $slot->id)->exists())->toBeTrue()
         ->and(WaveClientCreator::query()->where('wave_creator_id', $slot->id)->count())->toBe(0)
         ->and(WaveCreatorDecision::query()->where('wave_creator_id', $slot->id)->count())->toBe(1)
-        ->and(F::card($a)->column->stage_key)->toBe('dropped')
+        ->and(F::card($a)->column?->stage_key)->toBe('dropped')
         // Its own verb; erasure's and the Dropped automation's verb is NOT used, and the agency gets no erasure notice.
         ->and(AuditLog::query()->where('action', 'assignment.not_selected')->count())->toBe(1)
         ->and(AuditLog::query()->where('action', 'assignment.cancelled')->count())->toBe(0)
         ->and(Notification::query()->where('type', NotificationType::AssignmentCancelled->value)->count())->toBe(0);
 
-    $meta = AuditLog::query()->where('action', 'assignment.not_selected')->firstOrFail()->metadata;
+    $meta = AuditLog::query()->where('action', 'assignment.not_selected')->firstOrFail()->metadata ?? [];
     expect(array_keys($meta))->toBe(['from', 'to', 'reason', 'wave', 'has_note']);
 
     Mail::assertQueued(NotSelectedMail::class, 1);
     $row = Notification::query()->where('type', NotificationType::AssignmentNotSelected->value)->firstOrFail();
-    expect(array_keys($row->data))->toEqualCanonicalizing(['campaign_name', 'assignment_ulid']);
+    expect(array_keys($row->data ?? []))->toEqualCanonicalizing(['campaign_name', 'assignment_ulid']);
 });
 
 it('the note: stored, max 500, never in mail, push data, notification or audit', function (): void {
@@ -105,10 +108,10 @@ it('the note: stored, max 500, never in mail, push data, notification or audit',
         ->and(AssignmentNotSelectedNotice::query()->firstOrFail()->note)->toBe($secret);
     $blob = json_encode([AuditLog::query()->get()->map(fn ($a) => [$a->metadata, $a->before, $a->after])->all(), Notification::query()->get()->map->data->all()]);
     expect($blob)->not->toContain('hair colour');
-    Mail::assertQueued(NotSelectedMail::class, function (NotSelectedMail $m) use ($secret): bool {
-        return ! str_contains($m->render(), 'hair colour') && ! str_contains((string) $m->envelope()->subject, 'hair') && $secret !== '';
+    Mail::assertQueued(NotSelectedMail::class, function (NotSelectedMail $m): bool {
+        return ! str_contains($m->render(), 'hair colour') && ! str_contains((string) $m->envelope()->subject, 'hair');
     });
-    expect(AuditLog::query()->where('action', 'assignment.not_selected')->firstOrFail()->metadata['has_note'])->toBeTrue();
+    expect(AuditLog::query()->where('action', 'assignment.not_selected')->firstOrFail()->metadata['has_note'] ?? null)->toBeTrue();
 
     // 500 exactly is fine.
     $other = F::invitee($w['campaign']);
@@ -119,11 +122,11 @@ it('a silent applicant: the same message, the outcome only, and nothing about ha
     $w = ns61World();
     $w['campaign']->forceFill(['status' => 'active'])->save();
     $a = Pl61Fixtures::applicant($w);
-    test()->actingAs($w['admin'])->postJson(Pl61Fixtures::acceptUrl($w, $a['application']), [])->assertCreated();
+    Pl61Current::test()->actingAs($w['admin'])->postJson(Pl61Fixtures::acceptUrl($w, $a['application']), [])->assertCreated();
     $slot = F::slot($w, $a['creator']);
 
     // Before: the creator sees nothing (pending, no assignment).
-    test()->actingAs($a['user'])->getJson('/api/v1/creators/me/assignments')->assertOk()->assertJsonCount(0, 'data');
+    Pl61Current::test()->actingAs($a['user'])->getJson('/api/v1/creators/me/assignments')->assertOk()->assertJsonCount(0, 'data');
 
     ns61Post($w, $w['admin'], $slot)->assertOk()->assertJsonPath('meta.told', true);
 
@@ -132,8 +135,11 @@ it('a silent applicant: the same message, the outcome only, and nothing about ha
     expect($marker->revealed_at)->not->toBeNull()->and($marker->reveal_reason)->toBe('not_selected');
 
     Pl61Fixtures::allFlags();
-    $rows = test()->actingAs($a['user'])->getJson('/api/v1/creators/me/assignments')->assertOk()->assertJsonCount(1, 'data')->json('data');
-    expect(json_encode($rows))->toContain('not_selected')->not->toContain('"accepted"')->not->toContain('contracted');
+    $rows = Pl61Current::test()->actingAs($a['user'])->getJson('/api/v1/creators/me/assignments')->assertOk()->assertJsonCount(1, 'data')->json('data');
+    $encoded = (string) json_encode($rows);
+    expect($encoded)->toContain('not_selected');
+    expect($encoded)->not->toContain('"accepted"');
+    expect($encoded)->not->toContain('contracted');
     Mail::assertQueued(NotSelectedMail::class, 1);
 });
 
@@ -201,14 +207,18 @@ it('all remaining: the ticked invited and accepted candidates, never a pending a
     $slots = [F::slot($w, $invited), F::slot($w, $accepted), F::slot($w, $declined), F::slot($w, $pending)];
 
     Pl61Fixtures::allFlags();
-    $remaining = test()->actingAs($w['admin'])->getJson(F::url($w, 'not-selected/remaining'))->assertOk()->json('data');
+    $remaining = Pl61Current::test()->actingAs($w['admin'])->getJson(F::url($w, 'not-selected/remaining'))->assertOk()->json('data');
     expect($remaining['slots'])->toEqualCanonicalizing([$slots[0]->ulid, $slots[1]->ulid])->and($remaining['pending_applications'])->toBe(1);
 
     Pl61Fixtures::allFlags();
-    $res = test()->actingAs($w['admin'])->postJson(F::url($w, 'not-selected'), ['slots' => array_map(fn ($s) => $s->ulid, $slots)])->assertOk()->json('meta');
-    expect(collect($res['results'])->groupBy('outcome')->map->count()->all())->toBe(['told' => 2, 'refused' => 2])
+    $res = Pl61Current::test()->actingAs($w['admin'])->postJson(F::url($w, 'not-selected'), ['slots' => array_map(fn ($s) => $s->ulid, $slots)])->assertOk()->json('meta');
+    $outcomes = array_count_values(array_column($res['results'], 'outcome'));
+    ksort($outcomes);
+    $codes = array_values(array_filter(array_column($res['results'], 'code')));
+    sort($codes);
+    expect($outcomes)->toBe(['refused' => 2, 'told' => 2])
         ->and($res['told'])->toBe(2)
-        ->and(collect($res['results'])->pluck('code')->filter()->sort()->values()->all())->toBe(['not_selected.pending_application', 'not_selected.wrong_state'])
+        ->and($codes)->toBe(['not_selected.pending_application', 'not_selected.wrong_state'])
         ->and($res['pending_applications'])->toBe(1);
     Mail::assertQueued(NotSelectedMail::class, 2);
     expect(ns61Assignment($w, $invited)->status)->toBe(AssignmentStatus::Cancelled)
@@ -222,16 +232,16 @@ it('the creator sees the outcome and the note in the app: wave_status not_select
     $listed = Campaign::factory()->listed()->make()->getAttributes();
     $w['campaign']->forceFill(array_diff_key($listed, array_flip(['ulid', 'agency_id', 'brand_id', 'name', 'campaign_type', 'slug', 'id'])))->save();
     $a = Pl61Fixtures::applicant($w);
-    test()->actingAs($w['admin'])->postJson(Pl61Fixtures::acceptUrl($w, $a['application']), [])->assertCreated();
+    Pl61Current::test()->actingAs($w['admin'])->postJson(Pl61Fixtures::acceptUrl($w, $a['application']), [])->assertCreated();
     ns61Post($w, $w['admin'], F::slot($w, $a['creator']), ['note' => 'Thank you for applying, we went another way'])->assertOk();
 
     Pl61Fixtures::allFlags();
-    $rows = test()->actingAs($a['user'])->getJson('/api/v1/creators/me/assignments')->assertOk()->json('data');
+    $rows = Pl61Current::test()->actingAs($a['user'])->getJson('/api/v1/creators/me/assignments')->assertOk()->json('data');
     expect($rows[0]['attributes']['wave_status'])->toBe('not_selected')
         ->and($rows[0]['attributes']['not_selected_note'])->toBe('Thank you for applying, we went another way');
 
     Pl61Fixtures::allFlags();
-    $detail = test()->actingAs($a['user'])->getJson("/api/v1/creators/me/jobs/{$w['campaign']->ulid}")->assertOk();
+    $detail = Pl61Current::test()->actingAs($a['user'])->getJson("/api/v1/creators/me/jobs/{$w['campaign']->ulid}")->assertOk();
     expect($detail->json('data.attributes.application_status'))->toBe('rejected')
         ->and(json_encode($detail->json()))->not->toContain('"accepted"');
 });
@@ -252,9 +262,9 @@ it('the agency sees "Not selected": the slot detail, and the board card label (t
             array_map($walk, $node);
         }
     };
-    $walk(test()->actingAs($w['admin'])->getJson(F::url($w))->assertOk()->json());
-    $row = $found;
-    expect($row['status'])->toBe('declined')->and($row['detail'])->toBe('not_selected')->and($row['board']['stage'])->toBe('dropped');
+    $walk(Pl61Current::test()->actingAs($w['admin'])->getJson(F::url($w))->assertOk()->json());
+    $row = is_array($found) ? $found : [];
+    expect($row['status'] ?? null)->toBe('declined')->and($row['detail'] ?? null)->toBe('not_selected')->and($row['board']['stage'] ?? null)->toBe('dropped');
 });
 
 it('S8: invited again after "not selected" (same row, offer renewed, re-invite wording); erasure-cancelled rows stay closed; no self re-apply', function (): void {
@@ -262,19 +272,19 @@ it('S8: invited again after "not selected" (same row, offer renewed, re-invite w
     $listed = Campaign::factory()->listed()->make()->getAttributes();
     $w['campaign']->forceFill(array_diff_key($listed, array_flip(['ulid', 'agency_id', 'brand_id', 'name', 'campaign_type', 'slug', 'id'])))->save();
     $a = Pl61Fixtures::applicant($w);
-    test()->actingAs($w['admin'])->postJson(Pl61Fixtures::acceptUrl($w, $a['application']), [])->assertCreated();
+    Pl61Current::test()->actingAs($w['admin'])->postJson(Pl61Fixtures::acceptUrl($w, $a['application']), [])->assertCreated();
     ns61Post($w, $w['admin'], F::slot($w, $a['creator']))->assertOk();
     $before = ns61Assignment($w, $a['creator']);
 
     // No self re-apply: the creator is not offered a second application to the same campaign.
     Pl61Fixtures::allFlags();
-    test()->actingAs($a['user'])->postJson("/api/v1/creators/me/jobs/{$w['campaign']->ulid}/apply", [])->assertStatus(409);
+    Pl61Current::test()->actingAs($a['user'])->postJson("/api/v1/creators/me/jobs/{$w['campaign']->ulid}/apply", [])->assertStatus(409);
     expect(CampaignApplication::query()->withoutGlobalScopes()->where('creator_id', $a['creator']->id)->where('campaign_id', $w['campaign']->id)->count())->toBe(1);
 
     // The agency invites again.
     Pl61Fixtures::allFlags();
     Feature::activate(MissingCreatorMailsEnabled::NAME);
-    test()->actingAs($w['admin'])->postJson("/api/v1/agencies/{$w['agency']->ulid}/campaigns/{$w['campaign']->ulid}/assignments", ['creator_id' => $a['creator']->ulid, 'agreed_fee_minor_units' => 400_00, 'agreed_fee_currency' => 'EUR'])->assertOk();
+    Pl61Current::test()->actingAs($w['admin'])->postJson("/api/v1/agencies/{$w['agency']->ulid}/campaigns/{$w['campaign']->ulid}/assignments", ['creator_id' => $a['creator']->ulid, 'agreed_fee_minor_units' => 400_00, 'agreed_fee_currency' => 'EUR'])->assertOk();
 
     $after = ns61Assignment($w, $a['creator']);
     expect($after->id)->toBe($before->id)
@@ -288,7 +298,7 @@ it('S8: invited again after "not selected" (same row, offer renewed, re-invite w
     $erased = F::invitee($w['campaign'], AssignmentStatus::Cancelled);
     ns61Assignment($w, $erased)->forceFill(['cancelled_reason' => 'creator_account_erased'])->save();
     Pl61Fixtures::allFlags();
-    test()->actingAs($w['admin'])->postJson("/api/v1/agencies/{$w['agency']->ulid}/campaigns/{$w['campaign']->ulid}/assignments", ['creator_id' => $erased->ulid, 'agreed_fee_minor_units' => 400_00, 'agreed_fee_currency' => 'EUR'])->assertOk();
+    Pl61Current::test()->actingAs($w['admin'])->postJson("/api/v1/agencies/{$w['agency']->ulid}/campaigns/{$w['campaign']->ulid}/assignments", ['creator_id' => $erased->ulid, 'agreed_fee_minor_units' => 400_00, 'agreed_fee_currency' => 'EUR'])->assertOk();
     expect(ns61Assignment($w, $erased)->status)->toBe(AssignmentStatus::Cancelled);
 });
 

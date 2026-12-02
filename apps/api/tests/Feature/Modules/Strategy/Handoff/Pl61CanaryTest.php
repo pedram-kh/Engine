@@ -5,6 +5,7 @@ declare(strict_types=1);
 use App\Modules\Campaigns\Models\CampaignAssignment;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Route;
+use Tests\Support\Pl61Current;
 use Tests\Support\Pl61Fixtures;
 use Tests\TestCase;
 
@@ -48,7 +49,7 @@ const NOT_CALLED_PREFIXES = [
 function creatorRoutes(): array
 {
     $out = [];
-    foreach (Route::getRoutes() as $route) {
+    foreach (Route::getRoutes()->getRoutes() as $route) {
         $uri = $route->uri();
         $creatorFacing = str_starts_with($uri, 'api/v1/creators/me') || $uri === 'api/v1/me' || str_starts_with($uri, 'api/v1/me/');
         if (! $creatorFacing) {
@@ -125,7 +126,7 @@ function canaryWorld(): array
     $w = Pl61Fixtures::world();
     $a = Pl61Fixtures::applicant($w, 'Maria');   // accepted by the agency, hidden
     $b = Pl61Fixtures::applicant($w, 'Petra');   // still pending
-    test()->actingAs($w['admin'])->postJson(Pl61Fixtures::acceptUrl($w, $a['application']), [])->assertCreated();
+    Pl61Current::test()->actingAs($w['admin'])->postJson(Pl61Fixtures::acceptUrl($w, $a['application']), [])->assertCreated();
     $assignment = CampaignAssignment::query()->withoutGlobalScopes()->firstOrFail();
 
     return [$w, $a, $b, $assignment];
@@ -135,8 +136,8 @@ it('R-D: every creator-facing route, called as the accepted-but-hidden creator, 
     [$w, $a, $b, $assignment] = canaryWorld();
     $base = ['agency' => $w['agency']->ulid, 'campaign' => $w['campaign']->ulid];
 
-    $hidden = sweep($this, $a['user'], $base + ['assignment' => $assignment->ulid]);
-    $pending = sweep($this, $b['user'], $base + ['assignment' => $assignment->ulid]);
+    $hidden = sweep(Pl61Current::test(), $a['user'], $base + ['assignment' => $assignment->ulid]);
+    $pending = sweep(Pl61Current::test(), $b['user'], $base + ['assignment' => $assignment->ulid]);
 
     expect(count($hidden))->toBeGreaterThan(20)->and(array_keys($hidden))->toBe(array_keys($pending));
 
@@ -145,7 +146,7 @@ it('R-D: every creator-facing route, called as the accepted-but-hidden creator, 
         $assignment->accepted_at?->toIso8601String(),
         $assignment->invited_at?->toIso8601String(),
         $assignment->created_at?->toIso8601String(),
-        $a['application']->fresh()->responded_at?->toIso8601String(),
+        $a['application']->refresh()->responded_at?->toIso8601String(),
     ]);
 
     foreach ($hidden as $label => $result) {

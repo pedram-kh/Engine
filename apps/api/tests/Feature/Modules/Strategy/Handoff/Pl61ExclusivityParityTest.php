@@ -28,7 +28,7 @@ uses(TestCase::class, RefreshDatabase::class);
  * cancelled and a completed campaign, and the same creator on several brands.
  */
 
-/** @return array{creators: list<Creator>, brands: list<Brand>, campaigns: list<Campaign>} */
+/** @return array{creators: array<int, Creator>, brands: array<int, Brand>, campaigns: array<int, Campaign>} */
 function exclParityWorld(bool $wave, int $seed): array
 {
     mt_srand($seed);
@@ -74,7 +74,7 @@ function exclParityDecisions(array $w): array
         $out['blocked:'.$creator->id] = $ids;
     }
     foreach ($w['campaigns'] as $campaign) {
-        $out['conflicts:'.$campaign->id] = $svc->conflictsFor($campaign, array_map(static fn (Creator $c): int => $c->id, $w['creators']));
+        $out['conflicts:'.$campaign->id] = $svc->conflictsFor($campaign, array_values(array_map(static fn (Creator $c): int => $c->id, $w['creators'])));
         $q = Creator::query()->whereIn('id', array_map(static fn (Creator $c): int => $c->id, $w['creators']));
         $svc->excludeBlockedCreators($q, $campaign);
         $out['mirror:'.$campaign->id] = $q->orderBy('id')->pluck('id')->all();
@@ -124,6 +124,7 @@ it('flag off: the SQL of the rule has no candidate-marker leg; flag on it has', 
     Pl61Fixtures::allFlags();
     $on = $sql();
 
-    expect($off)->not->toBe('')->not->toContain('assignment_candidate_markers')
-        ->and($on)->toContain('assignment_candidate_markers');
+    expect($off)->not->toBe('');
+    expect($off)->not->toContain('assignment_candidate_markers');
+    expect($on)->toContain('assignment_candidate_markers');
 });

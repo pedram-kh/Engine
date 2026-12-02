@@ -26,6 +26,6 @@ it('features.handoff is true for a creator with all five flags, false with any o
     foreach ([WavesEnabled::NAME, PortalEnabled::NAME] as $name) {
         Pl61Fixtures::allFlags();
         Feature::deactivate($name);
-        expect($read($creator), $name)->toBeFalse();
+        expect($read($creator))->toBeFalse();
     }
 });

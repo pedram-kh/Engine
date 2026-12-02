@@ -148,7 +148,7 @@ final class NotSelectedService
         }
         $states = [AssignmentStatus::Invited, AssignmentStatus::Countered, AssignmentStatus::Accepted, AssignmentStatus::Contracted];
 
-        return WaveCreator::query()->where('wave_id', $wave->id)->orderBy('id')->get()
+        $slots = WaveCreator::query()->where('wave_id', $wave->id)->orderBy('id')->get()
             ->filter(function (WaveCreator $slot) use ($wave, $states): bool {
                 $a = CampaignAssignment::query()->withoutGlobalScope(BelongsToAgencyScope::class)
                     ->where('agency_id', $wave->agency_id)->where('campaign_id', $wave->campaign_id)->where('creator_id', $slot->creator_id)
@@ -157,6 +157,8 @@ final class NotSelectedService
                 return $a !== null && in_array($a->status, $states, true) && $a->contract_id === null;
             })
             ->map(static fn (WaveCreator $slot): string => $slot->ulid)->values()->all();
+
+        return array_values($slots);
     }
 
     /** Plain text, trimmed, at most 500 characters (counted in characters, not bytes); an empty note is no note. */

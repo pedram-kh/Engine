@@ -88,7 +88,8 @@
           "creator_rejected": "Creator rifiutato",
           "agency_creator_relation_admin_connected": "Collegato da un amministratore",
           "agency_creator_relation_disconnected": "Collegamento terminato",
-          "assignment_offer_edited": "Importo dell'offerta modificato"
+          "assignment_offer_edited": "Importo dell'offerta modificato",
+          "assignment_not_selected": "Non sei stato selezionato per una campagna"
         }
       }
     }

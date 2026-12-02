@@ -20,6 +20,7 @@ use Illuminate\Support\Facades\Auth;
  */
 final class HiddenFromCreatorScope implements Scope
 {
+    /** @param  Builder<Model>  $builder */
     public function apply(Builder $builder, Model $model): void
     {
         $guard = Auth::guard();

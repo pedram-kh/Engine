@@ -132,7 +132,7 @@ final class Pl61WalkSeeder extends Seeder
     {
         $this->flagsOn();
         Auth::guard('web')->setUser($user);
-        $request = Request::create($uri, $method, $payload, [], [], ['HTTP_ACCEPT' => 'application/json', 'CONTENT_TYPE' => 'application/json'], $payload === [] ? null : json_encode($payload));
+        $request = Request::create($uri, $method, $payload, [], [], ['HTTP_ACCEPT' => 'application/json', 'CONTENT_TYPE' => 'application/json'], $payload === [] ? null : (string) json_encode($payload));
         $response = app(Kernel::class)->handle($request);
         if ($response->getStatusCode() >= 400) {
             throw new RuntimeException("Pl61WalkSeeder: {$method} {$uri} answered {$response->getStatusCode()}: ".mb_substr((string) $response->getContent(), 0, 300));
@@ -151,6 +151,8 @@ final class Pl61WalkSeeder extends Seeder
 
     private function say(string $message): void
     {
-        $this->command?->info($message);
+        if ((new \ReflectionProperty($this, 'command'))->isInitialized($this)) {
+            $this->command->info($message);
+        }
     }
 }

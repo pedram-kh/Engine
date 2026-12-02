@@ -48,9 +48,9 @@ it('is off by default and needs all four others (every partial state answers off
 });
 
 it('reads its own flag first: off costs one read and does not ask the prerequisites', function (): void {
-    Feature::spy();
+    $spy = Feature::spy();
     expect(HandoffEnabled::active())->toBeFalse();
-    Feature::shouldHaveReceived('active')->once();
+    $spy->shouldHaveReceived('active')->once();
 });
 
 it('wave wording applies to a for-a-wave campaign with all five on, and to nothing else', function (): void {
@@ -70,14 +70,14 @@ it('a normal campaign never reads the flag: no Pennant read, no query, even with
     }
     $normal = campaignOfType(CampaignType::Normal);
 
-    Feature::spy();
+    $spy = Feature::spy();
     $queries = 0;
     DB::listen(static function () use (&$queries): void {
         $queries++;
     });
 
     expect(WaveWording::applies($normal))->toBeFalse()->and($queries)->toBe(0);
-    Feature::shouldNotHaveReceived('active');
+    $spy->shouldNotHaveReceived('active');
 });
 
 it('is in the admin flag list as off and in docs/feature-flags.md', function (): void {

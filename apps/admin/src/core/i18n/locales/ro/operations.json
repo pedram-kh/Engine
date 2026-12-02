@@ -88,7 +88,8 @@
           "creator_rejected": "Creator respins",
           "agency_creator_relation_admin_connected": "Conectat de un administrator",
           "agency_creator_relation_disconnected": "Conexiune încheiată",
-          "assignment_offer_edited": "Suma ofertei a fost editată"
+          "assignment_offer_edited": "Suma ofertei a fost editată",
+          "assignment_not_selected": "Nu ai fost selectat pentru o campanie"
         }
       }
     }

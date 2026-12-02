@@ -88,7 +88,8 @@
           "creator_rejected": "Sisällöntuottaja hylätty",
           "agency_creator_relation_admin_connected": "Ylläpitäjän luoma yhteys",
           "agency_creator_relation_disconnected": "Yhteys päättynyt",
-          "assignment_offer_edited": "Tarjouksen summaa muokattu"
+          "assignment_offer_edited": "Tarjouksen summaa muokattu",
+          "assignment_not_selected": "Sinua ei valittu kampanjaan"
         }
       }
     }

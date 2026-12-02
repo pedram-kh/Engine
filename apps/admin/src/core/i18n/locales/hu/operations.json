@@ -88,7 +88,8 @@
           "creator_rejected": "Alkotó elutasítva",
           "agency_creator_relation_admin_connected": "Adminisztrátor által összekapcsolva",
           "agency_creator_relation_disconnected": "Kapcsolat megszűnt",
-          "assignment_offer_edited": "Ajánlat összege szerkesztve"
+          "assignment_offer_edited": "Ajánlat összege szerkesztve",
+          "assignment_not_selected": "Nem választottak ki egy kampányra"
         }
       }
     }
