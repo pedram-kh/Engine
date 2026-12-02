@@ -38,3 +38,9 @@ Note on R-D: "remove the filter from one read at a time" does not apply as worde
 | S10 | Chat line fork reads only the wave context | the fork made unconditional | 5 failed (chat line and counts differ from 15e742e3) | restored |
 | S10 | Wave wording needs a wave campaign | `applies()` reduced to the flag | 1 failed (a normal campaign with all five flags on differs) | restored |
 | S10 | Messaging guard skipped for normal campaigns | guard reads the marker on every campaign | 5 failed (extra query on message send, counts differ) | restored |
+| S13 | "Not selected" frees a block or hold | the delete removed | 1 failed | restored |
+| S13 | "Not selected" archives the scripts | archive off | 2 failed (archive test and the rollback test) | restored |
+| S13 | The notice leaves only after the commit | notifier called inside the transaction | 4 failed | restored |
+| S12 | The walk seeder puts Martin's card in Filming | target stage changed | 2 failed | restored |
+| S12 | The walk seeder's silent applicant is accepted through the product | accept replaced by reject | 2 failed | restored |
+| P3 | The flag allowlist pin | (the pin test itself compares the list; a missing entry fails it) | not separately reverted | n/a |

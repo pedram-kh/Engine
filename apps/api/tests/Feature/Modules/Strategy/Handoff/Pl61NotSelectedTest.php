@@ -15,12 +15,14 @@ use App\Modules\Campaigns\Models\CampaignAssignment;
 use App\Modules\Campaigns\Services\CampaignAssignmentStateMachine;
 use App\Modules\Creators\Features\MissingCreatorMailsEnabled;
 use App\Modules\Creators\Models\Contract;
+use App\Modules\Creators\Models\CreatorAvailabilityBlock;
 use App\Modules\Identity\Models\User;
 use App\Modules\Notifications\Enums\NotificationType;
 use App\Modules\Notifications\Models\Notification;
 use App\Modules\Portal\Models\WaveClientCreator;
 use App\Modules\Strategy\Enums\CreatorDecisionStatus;
 use App\Modules\Strategy\Models\WaveCreatorDecision;
+use App\Modules\Strategy\Models\WaveScript;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
@@ -28,6 +30,7 @@ use Illuminate\Testing\TestResponse;
 use Laravel\Pennant\Feature;
 use Tests\Support\CreatorFixtures as F;
 use Tests\Support\Pl61Fixtures;
+use Tests\Support\ScriptFixtures;
 use Tests\TestCase;
 
 uses(TestCase::class, RefreshDatabase::class);
@@ -297,4 +300,44 @@ it('S8: the machine itself refuses to reopen anything cancelled for another reas
 
     expect(fn () => app(CampaignAssignmentStateMachine::class)->reinviteAfterNotSelected($a, 100, 'EUR', null, null, null, $w['admin']))
         ->toThrow(AssignmentTransitionException::class);
+});
+
+it('S13: "not selected" frees the creator\'s dates, archives the scripts, and tells nobody but the creator', function (): void {
+    $w = ns61World();
+    $creator = F::invitee($w['campaign']);
+    $slot = F::slot($w, $creator);
+    F::card(ns61Assignment($w, $creator));
+    $assignment = ns61Assignment($w, $creator);
+    CreatorAvailabilityBlock::factory()->createOne(['creator_id' => $creator->id, 'assignment_id' => $assignment->id]);
+    $script = ScriptFixtures::script($slot);
+
+    ns61Post($w, $w['admin'], $slot)->assertOk();
+
+    expect(CreatorAvailabilityBlock::query()->where('assignment_id', $assignment->id)->count())->toBe(0)
+        ->and(DB::table('wave_scripts')->where('id', $script->id)->value('archived_at'))->not->toBeNull()
+        ->and(DB::table('wave_scripts')->where('id', $script->id)->value('wave_creator_id'))->toBeNull();
+    // The only notification written is the creator's; no agency user, no client, no erasure notice.
+    expect(Notification::query()->count())->toBe(1)
+        ->and(Notification::query()->firstOrFail()->recipient_user_id)->toBe($creator->user_id);
+    Mail::assertQueued(NotSelectedMail::class, 1);
+    Mail::assertQueuedCount(1);
+});
+
+it('S13: the notice leaves only after the commit: a failure inside the transaction tells the creator nothing', function (): void {
+    $w = ns61World();
+    $creator = F::invitee($w['campaign']);
+    $slot = F::slot($w, $creator);
+    F::card(ns61Assignment($w, $creator));
+    // A failure after the assignment ended, inside the same transaction.
+    ScriptFixtures::script($slot);
+    WaveScript::saving(function (): void {
+        throw new RuntimeException('forced failure');
+    });
+
+    ns61Post($w, $w['admin'], $slot)->assertServerError();
+
+    expect(ns61Assignment($w, $creator)->status)->not->toBe(AssignmentStatus::Cancelled)
+        ->and(Notification::query()->count())->toBe(0);
+    Mail::assertNothingQueued();
+    WaveScript::flushEventListeners();
 });
