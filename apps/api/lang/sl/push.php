@@ -17,6 +17,10 @@ return [
         'title' => 'Novo vabilo v kampanjo',
         'body' => 'Prejeli ste vabilo: :campaign_name',
     ],
+    'assignment_invited_candidate' => [
+        'title' => 'Povabilo kot kandidat',
+        'body' => 'S pridržkom odobritve blagovne znamke: :campaign_name',
+    ],
     'assignment_revision_requested' => [
         'title' => 'Zahtevani popravki',
         'body' => 'Zahtevane spremembe osnutka: :campaign_name',

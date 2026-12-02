@@ -68,6 +68,12 @@ final class PushMessageFactory
         'agency_creator_relation.disconnected' => [],
     ];
 
+    /**
+     * PL-6.1: the copy keys that are a VARIANT of an eligible type's copy (chosen by {@see self::copyKeyFor()}), not a type of
+     * their own. The copy-file parity test expects exactly the eligible types plus these.
+     */
+    public const array VARIANT_COPY_KEYS = ['assignment_invited_candidate'];
+
     public const int NAME_MAX_CHARS = 60;
 
     /** Payload schema version the app can branch on. */
@@ -86,7 +92,7 @@ final class PushMessageFactory
         }
 
         $locale = $this->localeFor($recipient);
-        $base = 'push.'.self::copyKey($type);
+        $base = 'push.'.self::copyKeyFor($type, $data);
 
         $title = trans($base.'.title', [], $locale);
 
@@ -135,6 +141,22 @@ final class PushMessageFactory
         }
 
         return $key[0].':'.$key[1];
+    }
+
+    /**
+     * PL-6.1 (ruling 2): the invitation of a for-a-wave campaign reads "candidate". The notifier sets `wave` in the data bag
+     * ONLY when WaveWording::applies; this is the one allow-listed variant selector, and the flag itself never reaches the
+     * payload. Every other type, and a bag without `wave`, takes the copy key of {@see self::copyKey()} unchanged.
+     *
+     * @param  array<string, mixed>  $data
+     */
+    public static function copyKeyFor(NotificationType $type, array $data): string
+    {
+        if ($type === NotificationType::AssignmentInvited && ($data['wave'] ?? false) === true) {
+            return self::copyKey($type).'_candidate';
+        }
+
+        return self::copyKey($type);
     }
 
     /** `agency_creator_relation.disconnected` → `agency_creator_relation_disconnected`. */

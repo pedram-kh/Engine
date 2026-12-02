@@ -7,6 +7,7 @@ return [
         'assignment' => [
             'contracted' => 'Договорът е подписан — производството може да започне.',
             'contracted_without_contract' => 'Производството може да започне.',
+            'contracted_as_candidate' => 'Приет като кандидат, при условие че марката одобри.',
             'draft_submitted' => 'Черновата е изпратена за преглед.',
             'draft_approved' => 'Черновата е одобрена.',
             'revision_requested' => 'Поискани са ревизии на черновата.',

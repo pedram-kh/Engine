@@ -17,6 +17,10 @@ return [
         'title' => 'Stedina ġdida għal kampanja',
         'body' => 'Irċevejt stedina: :campaign_name',
     ],
+    'assignment_invited_candidate' => [
+        'title' => 'Stedina bħala kandidat',
+        'body' => 'Soġġett għall-approvazzjoni tal-marka: :campaign_name',
+    ],
     'assignment_revision_requested' => [
         'title' => 'Intalbu reviżjonijiet',
         'body' => 'Intalbu bidliet fid-abbozz tiegħek: :campaign_name',

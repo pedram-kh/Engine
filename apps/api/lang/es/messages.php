@@ -7,6 +7,7 @@ return [
         'assignment' => [
             'contracted' => 'Se ha firmado el contrato: puede comenzar la producción.',
             'contracted_without_contract' => 'Puede comenzar la producción.',
+            'contracted_as_candidate' => 'Aceptado como candidato/a, sujeto a la aprobación de la marca.',
             'draft_submitted' => 'Se ha enviado un borrador para revisión.',
             'draft_approved' => 'El borrador se ha aprobado.',
             'revision_requested' => 'Se han solicitado revisiones del borrador.',

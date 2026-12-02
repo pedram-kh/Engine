@@ -17,6 +17,10 @@ return [
         'title' => 'Νέα πρόσκληση σε καμπάνια',
         'body' => 'Λάβατε πρόσκληση: :campaign_name',
     ],
+    'assignment_invited_candidate' => [
+        'title' => 'Πρόσκληση ως υποψήφιος',
+        'body' => 'Με την επιφύλαξη της έγκρισης της επωνυμίας: :campaign_name',
+    ],
     'assignment_revision_requested' => [
         'title' => 'Ζητήθηκαν αναθεωρήσεις',
         'body' => 'Ζητήθηκαν αλλαγές στο προσχέδιό σας: :campaign_name',

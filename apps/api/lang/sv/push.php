@@ -17,6 +17,10 @@ return [
         'title' => 'Ny kampanjinbjudan',
         'body' => 'Du har blivit inbjuden: :campaign_name',
     ],
+    'assignment_invited_candidate' => [
+        'title' => 'Inbjudan som kandidat',
+        'body' => 'Med förbehåll för varumärkets godkännande: :campaign_name',
+    ],
     'assignment_revision_requested' => [
         'title' => 'Ändringar begärda',
         'body' => 'Ändringar begärda i ditt utkast: :campaign_name',

@@ -7,6 +7,7 @@ return [
         'assignment' => [
             'contracted' => 'Zmluva bola podpísaná — produkcia môže začať.',
             'contracted_without_contract' => 'Produkcia môže začať.',
+            'contracted_as_candidate' => 'Prijatý ako kandidát, s výhradou schválenia značky.',
             'draft_submitted' => 'Bol odoslaný návrh na posúdenie.',
             'draft_approved' => 'Návrh bol schválený.',
             'revision_requested' => 'Boli požadované revízie návrhu.',

@@ -17,6 +17,10 @@ return [
         'title' => 'Neue Kampagneneinladung',
         'body' => 'Du wurdest eingeladen: :campaign_name',
     ],
+    'assignment_invited_candidate' => [
+        'title' => 'Einladung als Kandidat/in',
+        'body' => 'Vorbehaltlich der Freigabe durch die Marke: :campaign_name',
+    ],
     'assignment_revision_requested' => [
         'title' => 'Überarbeitung angefordert',
         'body' => 'Änderungen an deinem Entwurf angefordert: :campaign_name',

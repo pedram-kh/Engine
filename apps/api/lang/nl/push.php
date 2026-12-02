@@ -17,6 +17,10 @@ return [
         'title' => 'Nieuwe campagne-uitnodiging',
         'body' => 'Je bent uitgenodigd: :campaign_name',
     ],
+    'assignment_invited_candidate' => [
+        'title' => 'Uitnodiging als kandidaat',
+        'body' => 'Onder voorbehoud van goedkeuring door het merk: :campaign_name',
+    ],
     'assignment_revision_requested' => [
         'title' => 'Aanpassingen gevraagd',
         'body' => 'Wijzigingen gevraagd voor je concept: :campaign_name',

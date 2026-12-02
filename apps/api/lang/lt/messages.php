@@ -7,6 +7,7 @@ return [
         'assignment' => [
             'contracted' => 'Sutartis pasirašyta — gamyba gali prasidėti.',
             'contracted_without_contract' => 'Gamyba gali prasidėti.',
+            'contracted_as_candidate' => 'Priimta kandidatu, jei prekės ženklas pritars.',
             'draft_submitted' => 'Juodraštis pateiktas peržiūrai.',
             'draft_approved' => 'Juodraštis patvirtintas.',
             'revision_requested' => 'Paprašyta juodraščio pataisymų.',

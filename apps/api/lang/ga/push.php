@@ -17,6 +17,10 @@ return [
         'title' => 'Cuireadh nua chuig feachtas',
         'body' => 'Tugadh cuireadh duit: :campaign_name',
     ],
+    'assignment_invited_candidate' => [
+        'title' => 'Cuireadh mar iarrthóir',
+        'body' => 'Faoi réir cheadú an bhranda: :campaign_name',
+    ],
     'assignment_revision_requested' => [
         'title' => 'Athruithe iarrtha',
         'body' => 'Iarradh athruithe ar do dhréacht: :campaign_name',

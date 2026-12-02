@@ -26,6 +26,7 @@ use App\Modules\Creators\Features\PostVerifiedMailEnabled;
 use App\Modules\Identity\Models\User;
 use App\Modules\Notifications\Enums\NotificationType;
 use App\Modules\Notifications\Services\NotificationService;
+use App\Modules\Strategy\Support\WaveWording;
 use Illuminate\Mail\Mailable;
 use Illuminate\Support\Facades\Mail;
 use Laravel\Pennant\Feature;
@@ -368,6 +369,11 @@ final class SendAssignmentNotifications
         }
 
         $outcome = $action === AuditAction::AssignmentInvited ? 'fresh' : 're_offer';
+        // PL-6.1 (ruling 2): the ONE wave-wording rule. A normal campaign returns false before any flag read.
+        $wave = WaveWording::applies($campaign);
+        if ($wave) {
+            $outcome = $action === AuditAction::AssignmentInvited ? 'candidate' : 're_offer_candidate';
+        }
         $creatorName = $creator->display_name ?? $recipient->name;
 
         $this->queueInviteMail($recipient, new InviteReceivedMail(
@@ -390,7 +396,7 @@ final class SendAssignmentNotifications
                 'campaign_name' => $campaign->name,
                 'creator_name' => $creatorName,
                 'assignment_ulid' => $assignment->ulid,
-            ],
+            ] + ($wave ? ['wave' => true] : []),
         );
     }
 

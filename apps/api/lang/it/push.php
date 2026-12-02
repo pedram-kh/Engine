@@ -17,6 +17,10 @@ return [
         'title' => 'Nuovo invito a una campagna',
         'body' => 'Hai ricevuto un invito: :campaign_name',
     ],
+    'assignment_invited_candidate' => [
+        'title' => 'Invito come candidato/a',
+        'body' => 'Soggetto all\'approvazione del brand: :campaign_name',
+    ],
     'assignment_revision_requested' => [
         'title' => 'Revisioni richieste',
         'body' => 'Modifiche richieste alla tua bozza: :campaign_name',

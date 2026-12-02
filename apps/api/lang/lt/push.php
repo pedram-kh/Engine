@@ -17,6 +17,10 @@ return [
         'title' => 'Naujas kvietimas į kampaniją',
         'body' => 'Gavote kvietimą: :campaign_name',
     ],
+    'assignment_invited_candidate' => [
+        'title' => 'Kvietimas kandidatu',
+        'body' => 'Jei prekės ženklas pritars: :campaign_name',
+    ],
     'assignment_revision_requested' => [
         'title' => 'Paprašyta pataisymų',
         'body' => 'Paprašyta pakeisti jūsų juodraštį: :campaign_name',

@@ -7,6 +7,7 @@ return [
         'assignment' => [
             'contracted' => 'Síníodh an conradh — is féidir léiriú tosú.',
             'contracted_without_contract' => 'Is féidir léiriú tosú.',
+            'contracted_as_candidate' => 'Glacadh leat mar iarrthóir, faoi réir cheadú an bhranda.',
             'draft_submitted' => 'Cuireadh an dréacht isteach le hathbhreithniú.',
             'draft_approved' => 'Ceadaíodh an dréacht.',
             'revision_requested' => 'Iarradh athbhreithnithe dréachta.',

@@ -7,6 +7,7 @@ return [
         'assignment' => [
             'contracted' => 'Umowa została podpisana — można rozpocząć produkcję.',
             'contracted_without_contract' => 'Można rozpocząć produkcję.',
+            'contracted_as_candidate' => 'Przyjęto jako kandydata, z zastrzeżeniem akceptacji marki.',
             'draft_submitted' => 'Szkic został przesłany do recenzji.',
             'draft_approved' => 'Szkic został zatwierdzony.',
             'revision_requested' => 'Zażądano poprawek szkicu.',

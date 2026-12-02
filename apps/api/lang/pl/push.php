@@ -17,6 +17,10 @@ return [
         'title' => 'Nowe zaproszenie do kampanii',
         'body' => 'Masz zaproszenie: :campaign_name',
     ],
+    'assignment_invited_candidate' => [
+        'title' => 'Zaproszenie jako kandydata',
+        'body' => 'Z zastrzeżeniem akceptacji marki: :campaign_name',
+    ],
     'assignment_revision_requested' => [
         'title' => 'Poproszono o poprawki',
         'body' => 'Poproszono o zmiany w szkicu: :campaign_name',

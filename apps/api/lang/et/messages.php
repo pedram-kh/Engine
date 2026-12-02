@@ -7,6 +7,7 @@ return [
         'assignment' => [
             'contracted' => 'Leping on allkirjastatud — tootmine võib alata.',
             'contracted_without_contract' => 'Tootmine võib alata.',
+            'contracted_as_candidate' => 'Kandidaadina vastu võetud, sõltub brändi heakskiidust.',
             'draft_submitted' => 'Mustand on ülevaatamiseks esitatud.',
             'draft_approved' => 'Mustand on kinnitatud.',
             'revision_requested' => 'Mustandi läbivaatamised on taotletud.',

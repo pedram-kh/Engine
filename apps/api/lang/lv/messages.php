@@ -7,6 +7,7 @@ return [
         'assignment' => [
             'contracted' => 'Līgums ir parakstīts — ražošana var sākties.',
             'contracted_without_contract' => 'Ražošana var sākties.',
+            'contracted_as_candidate' => 'Pieņemts kā kandidāts, ja zīmols to apstiprinās.',
             'draft_submitted' => 'Melnraksts ir iesniegts pārskatīšanai.',
             'draft_approved' => 'Melnraksts ir apstiprināts.',
             'revision_requested' => 'Pieprasītas melnraksta pārskatīšanas.',

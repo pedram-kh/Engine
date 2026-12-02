@@ -17,6 +17,10 @@ return [
         'title' => 'Invitație nouă la o campanie',
         'body' => 'Ai primit o invitație: :campaign_name',
     ],
+    'assignment_invited_candidate' => [
+        'title' => 'Invitație ca candidat',
+        'body' => 'Sub rezerva aprobării mărcii: :campaign_name',
+    ],
     'assignment_revision_requested' => [
         'title' => 'Revizuiri solicitate',
         'body' => 'Modificări solicitate la ciorna ta: :campaign_name',

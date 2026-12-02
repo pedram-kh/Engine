@@ -17,6 +17,10 @@ return [
         'title' => 'Jauns uzaicinājums uz kampaņu',
         'body' => 'Saņemts uzaicinājums: :campaign_name',
     ],
+    'assignment_invited_candidate' => [
+        'title' => 'Uzaicinājums kā kandidātam',
+        'body' => 'Ja zīmols to apstiprinās: :campaign_name',
+    ],
     'assignment_revision_requested' => [
         'title' => 'Pieprasīti labojumi',
         'body' => 'Pieprasītas izmaiņas jūsu melnrakstā: :campaign_name',

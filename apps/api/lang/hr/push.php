@@ -17,6 +17,10 @@ return [
         'title' => 'Nova pozivnica za kampanju',
         'body' => 'Imate pozivnicu: :campaign_name',
     ],
+    'assignment_invited_candidate' => [
+        'title' => 'Pozivnica kao kandidat',
+        'body' => 'Uz odobrenje brenda: :campaign_name',
+    ],
     'assignment_revision_requested' => [
         'title' => 'Zatražene izmjene',
         'body' => 'Zatražene izmjene vašeg nacrta: :campaign_name',

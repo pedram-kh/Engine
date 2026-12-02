@@ -17,6 +17,10 @@ return [
         'title' => 'Нова покана за кампания',
         'body' => 'Поканени сте: :campaign_name',
     ],
+    'assignment_invited_candidate' => [
+        'title' => 'Покана като кандидат',
+        'body' => 'При условие че марката одобри: :campaign_name',
+    ],
     'assignment_revision_requested' => [
         'title' => 'Заявени корекции',
         'body' => 'Заявени промени по вашата чернова: :campaign_name',

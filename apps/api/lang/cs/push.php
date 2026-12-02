@@ -17,6 +17,10 @@ return [
         'title' => 'Nová pozvánka do kampaně',
         'body' => 'Byli jste pozváni: :campaign_name',
     ],
+    'assignment_invited_candidate' => [
+        'title' => 'Pozvánka jako kandidát',
+        'body' => 'Podléhá schválení značky: :campaign_name',
+    ],
     'assignment_revision_requested' => [
         'title' => 'Požadovány úpravy',
         'body' => 'Požadovány změny vašeho konceptu: :campaign_name',

@@ -17,6 +17,10 @@ return [
         'title' => 'Új kampánymeghívó',
         'body' => 'Meghívást kaptál: :campaign_name',
     ],
+    'assignment_invited_candidate' => [
+        'title' => 'Meghívó jelöltként',
+        'body' => 'A márka jóváhagyásától függően: :campaign_name',
+    ],
     'assignment_revision_requested' => [
         'title' => 'Módosítást kértek',
         'body' => 'Módosítást kértek a vázlatodhoz: :campaign_name',

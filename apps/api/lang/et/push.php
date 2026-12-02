@@ -17,6 +17,10 @@ return [
         'title' => 'Uus kampaaniakutse',
         'body' => 'Sind on kutsutud: :campaign_name',
     ],
+    'assignment_invited_candidate' => [
+        'title' => 'Kutse kandidaadina',
+        'body' => 'Sõltub brändi heakskiidust: :campaign_name',
+    ],
     'assignment_revision_requested' => [
         'title' => 'Paluti parandusi',
         'body' => 'Palutud muudatusi sinu mustandis: :campaign_name',

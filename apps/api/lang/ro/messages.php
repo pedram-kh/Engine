@@ -7,6 +7,7 @@ return [
         'assignment' => [
             'contracted' => 'Contractul a fost semnat — producția poate începe.',
             'contracted_without_contract' => 'Producția poate începe.',
+            'contracted_as_candidate' => 'Acceptat ca candidat, sub rezerva aprobării mărcii.',
             'draft_submitted' => 'Ciorna a fost trimisă pentru revizuire.',
             'draft_approved' => 'Ciorna a fost aprobată.',
             'revision_requested' => 'Au fost solicitate revizuiri ale ciornei.',

@@ -39,7 +39,8 @@ final class InviteReceivedMail extends Mailable implements ShouldQueue
     use Queueable;
 
     /**
-     * @param  'fresh'|'re_offer'  $outcome
+     * @param  'fresh'|'re_offer'|'candidate'|'re_offer_candidate'  $outcome  the last two are the PL-6.1 wave wording
+     *                                                                        (WaveWording::applies), chosen by the listener only
      */
     public function __construct(
         public readonly string $creatorName,
@@ -63,6 +64,7 @@ final class InviteReceivedMail extends Mailable implements ShouldQueue
                 'creatorName' => $this->creatorName,
                 'campaignName' => $this->campaignName,
                 'outcome' => $this->outcome,
+                'ctaKey' => str_ends_with($this->outcome, 'candidate') ? 'cta_candidate' : 'cta',
                 'assignmentUrl' => $this->buildAssignmentUrl(),
             ],
         );

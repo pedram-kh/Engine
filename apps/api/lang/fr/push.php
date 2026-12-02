@@ -17,6 +17,10 @@ return [
         'title' => 'Nouvelle invitation à une campagne',
         'body' => 'Invitation reçue : :campaign_name',
     ],
+    'assignment_invited_candidate' => [
+        'title' => 'Invitation comme candidat(e)',
+        'body' => 'Sous réserve de l\'approbation de la marque : :campaign_name',
+    ],
     'assignment_revision_requested' => [
         'title' => 'Révisions demandées',
         'body' => 'Modifications demandées sur votre brouillon : :campaign_name',

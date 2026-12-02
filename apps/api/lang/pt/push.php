@@ -17,6 +17,10 @@ return [
         'title' => 'Novo convite para uma campanha',
         'body' => 'Convite recebido: :campaign_name',
     ],
+    'assignment_invited_candidate' => [
+        'title' => 'Convite como candidato/a',
+        'body' => 'Sujeito à aprovação da marca: :campaign_name',
+    ],
     'assignment_revision_requested' => [
         'title' => 'Revisões solicitadas',
         'body' => 'Alterações solicitadas ao rascunho: :campaign_name',

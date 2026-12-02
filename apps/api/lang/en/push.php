@@ -17,6 +17,10 @@ return [
         'title' => 'New campaign invitation',
         'body' => 'You\'ve been invited: :campaign_name',
     ],
+    'assignment_invited_candidate' => [
+        'title' => 'Invitation as a candidate',
+        'body' => 'Subject to the brand\'s approval: :campaign_name',
+    ],
     'assignment_revision_requested' => [
         'title' => 'Revisions requested',
         'body' => 'Changes requested on your draft: :campaign_name',

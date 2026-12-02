@@ -461,6 +461,7 @@ it('uses the single app notification channel', function (): void {
 
 it('copy ⇔ eligibility: en has exactly one title+body per eligible type, no orphans', function (): void {
     $keys = array_map(fn (NotificationType $t): string => PushMessageFactory::copyKey($t), pushEligibleTypes());
+    $keys = [...$keys, ...PushMessageFactory::VARIANT_COPY_KEYS]; // PL-6.1: a variant of an eligible type's copy
     sort($keys);
     $en = pushLang('en');
     $have = array_keys($en);

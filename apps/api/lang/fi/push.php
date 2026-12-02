@@ -17,6 +17,10 @@ return [
         'title' => 'Uusi kampanjakutsu',
         'body' => 'Sinut on kutsuttu: :campaign_name',
     ],
+    'assignment_invited_candidate' => [
+        'title' => 'Kutsu ehdokkaaksi',
+        'body' => 'Brändin hyväksynnän mukaisesti: :campaign_name',
+    ],
     'assignment_revision_requested' => [
         'title' => 'Muutoksia pyydetty',
         'body' => 'Luonnokseesi pyydettiin muutoksia: :campaign_name',

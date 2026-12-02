@@ -17,6 +17,10 @@ return [
         'title' => 'Ny kampagneinvitation',
         'body' => 'Du er inviteret: :campaign_name',
     ],
+    'assignment_invited_candidate' => [
+        'title' => 'Invitation som kandidat',
+        'body' => 'Med forbehold for brandets godkendelse: :campaign_name',
+    ],
     'assignment_revision_requested' => [
         'title' => 'Rettelser ønskes',
         'body' => 'Ændringer ønskes i dit udkast: :campaign_name',

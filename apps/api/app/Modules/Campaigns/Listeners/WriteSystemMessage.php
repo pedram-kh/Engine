@@ -8,6 +8,7 @@ use App\Modules\Audit\Enums\AuditAction;
 use App\Modules\Campaigns\Events\AssignmentTransitioned;
 use App\Modules\Messaging\Services\MessageService;
 use App\Modules\Messaging\Services\MessageThreadService;
+use App\Modules\Strategy\Support\WaveWording;
 
 /**
  * Writes a system message into the assignment's thread on curated lifecycle
@@ -65,6 +66,13 @@ final class WriteSystemMessage
      */
     public const string CONTRACTED_WITHOUT_CONTRACT_KEY = 'assignment.contracted_without_contract';
 
+    /**
+     * PL-6.1 (ruling 2): the line for an invited creator's accept on a for-a-wave campaign with the flag on
+     * ("Accepted as a candidate, subject to the brand's approval."). "Production can begin" would be untrue: nothing is
+     * confirmed. Chosen only when WaveWording::applies; a normal campaign never reaches it.
+     */
+    public const string CONTRACTED_AS_CANDIDATE_KEY = 'assignment.contracted_as_candidate';
+
     public function __construct(
         private readonly MessageThreadService $threads,
         private readonly MessageService $messages,
@@ -87,6 +95,15 @@ final class WriteSystemMessage
      */
     private function eventKeyFor(AssignmentTransitioned $event): string
     {
+        if (
+            $event->action === AuditAction::AssignmentContracted
+            && $event->assignment->contract_id === null
+            && ($campaign = $event->assignment->campaign) !== null
+            && WaveWording::applies($campaign)
+        ) {
+            return self::CONTRACTED_AS_CANDIDATE_KEY;
+        }
+
         if (
             $event->action === AuditAction::AssignmentContracted
             && $event->assignment->contract_id === null

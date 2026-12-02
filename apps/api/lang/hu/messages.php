@@ -7,6 +7,7 @@ return [
         'assignment' => [
             'contracted' => 'A szerződés aláírva — a gyártás megkezdődhet.',
             'contracted_without_contract' => 'A gyártás megkezdődhet.',
+            'contracted_as_candidate' => 'Jelöltként elfogadva, a márka jóváhagyásától függően.',
             'draft_submitted' => 'A vázlat ellenőrzésre beküldve.',
             'draft_approved' => 'A vázlat jóváhagyva.',
             'revision_requested' => 'Vázlat módosításait kérték.',
