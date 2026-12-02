@@ -408,6 +408,7 @@ test('C7 and C8: a client answer on the board says so, and a card that did not m
   await page.locator('[data-test="notification-bell-btn"]').first().click()
   const panel = page.locator('[data-test="notification-list"]').first()
   await expect(panel).toContainText(/Anna|Ben/)
+  await page.waitForTimeout(700)
   await page.screenshot({ path: `${SHOTS}/a-notification-lines-1600.png` })
   await ctx.close()
 })
