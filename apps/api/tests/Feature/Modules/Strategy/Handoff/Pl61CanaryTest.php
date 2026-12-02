@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Modules\Campaigns\Models\CampaignAssignment;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Route;
 use Tests\Support\Pl61Current;
 use Tests\Support\Pl61Fixtures;
@@ -21,6 +22,8 @@ uses(TestCase::class, RefreshDatabase::class);
  * assignment-scoped is NOT called (account deletion, wizard writes, uploads...): it must be listed in NOT_CALLED with the
  * reason, so a NEW creator route fails this test until someone decides (the list is the canary's own tripwire).
  */
+
+afterEach(fn () => Carbon::setTestNow());
 
 const NOT_CALLED = [
     'POST api/v1/me/account-deletion' => 'deletes the account under test; reads no assignment',
@@ -126,6 +129,8 @@ function canaryWorld(): array
     $w = Pl61Fixtures::world();
     $a = Pl61Fixtures::applicant($w, 'Maria');   // accepted by the agency, hidden
     $b = Pl61Fixtures::applicant($w, 'Petra');   // still pending
+    // The accept happens days after the creators were made, so no timestamp of the assignment can equal one of a creator's own rows.
+    Carbon::setTestNow(now()->addDays(3)->addMinutes(7));
     Pl61Current::test()->actingAs($w['admin'])->postJson(Pl61Fixtures::acceptUrl($w, $a['application']), [])->assertCreated();
     $assignment = CampaignAssignment::query()->withoutGlobalScopes()->firstOrFail();
 
@@ -151,9 +156,10 @@ it('R-D: every creator-facing route, called as the accepted-but-hidden creator, 
 
     foreach ($hidden as $label => $result) {
         foreach ($needles as $needle) {
-            expect($result['body'])->not->toContain($needle, "{$label} leaks {$needle}");
+            expect(str_contains($result['body'], $needle))->toBeFalse("{$label} leaks {$needle}");
         }
-        expect($result['body'])->not->toContain('"accepted"', "{$label} serves an accepted signal");
+        expect(str_contains($result['body'], '"accepted"'))->toBeFalse("{$label} serves an accepted signal");
+        expect(str_contains($result['body'], 'not_told_yet'))->toBeFalse("{$label} serves the agency-only not-told-yet signal");
         expect($result['status'])->toBe($pending[$label]['status'], "{$label}: status differs from the pending creator's");
         expect(signature($result['json']))->toEqual(signature($pending[$label]['json']), "{$label}: shape or count differs from the pending creator's");
     }
@@ -163,6 +169,18 @@ it('R-D: every creator-facing route, called as the accepted-but-hidden creator, 
     foreach ($hidden as $label => $result) {
         if (str_contains($label, '{assignment}')) {
             expect($result['status'])->toBeIn([404, 422], $label);
+        }
+    }
+});
+
+it('R-D (Stage 2): the agency-only `not_told_yet` signal is on no creator route, for the hidden creator or the pending one', function (): void {
+    [$w, $a, $b, $assignment] = canaryWorld();
+    $base = ['agency' => $w['agency']->ulid, 'campaign' => $w['campaign']->ulid, 'assignment' => $assignment->ulid];
+
+    foreach ([$a, $b] as $who) {
+        Pl61Fixtures::allFlags();
+        foreach (sweep(Pl61Current::test(), $who['user'], $base) as $label => $result) {
+            expect(str_contains($result['body'], 'not_told_yet'))->toBeFalse($label);
         }
     }
 });

@@ -6,8 +6,10 @@ namespace App\Modules\Strategy\Http\Resources;
 
 use App\Core\Tenancy\BelongsToAgencyScope;
 use App\Modules\Boards\Models\BoardCard;
+use App\Modules\Campaigns\Models\AssignmentCandidateMarker;
 use App\Modules\Campaigns\Models\Campaign;
 use App\Modules\Strategy\Enums\CreatorDecisionStatus;
+use App\Modules\Strategy\Features\HandoffEnabled;
 use App\Modules\Strategy\Models\WaveCreator;
 use App\Modules\Strategy\Models\WaveCreatorDecision;
 use App\Modules\Strategy\Models\WavePersona;
@@ -50,6 +52,13 @@ final class WaveCreatorPresenter
         /** @var Collection<int, Collection<int, WaveCreatorDecision>> $decisions */
         $decisions = ClientAnswers::creatorHistoryByWave($wave->id);
 
+        // PL-6.1: agency side only. With the hand-off flag on, the slots whose creator has not been told yet (an applicant the agency
+        // accepted: hidden candidate marker, not lifted). Read only then, so a normal campaign and every flag-off state pay no query and
+        // serve no new key.
+        $notToldIds = HandoffEnabled::active() && ! $assignments->isEmpty()
+            ? AssignmentCandidateMarker::query()->whereIn('assignment_id', $assignments->pluck('id')->all())->where('hidden', true)->whereNull('revealed_at')->pluck('assignment_id')->all()
+            : [];
+
         $noteCounts = NoteService::creatorCounts($wave);
         $marketRows = [];
         $marketStates = [];
@@ -75,7 +84,7 @@ final class WaveCreatorPresenter
                     'decision' => $latest === null ? null : self::decision($latest),
                     'decision_count' => $history->count(),
                     'board' => $card === null ? null : ['column' => $card->column?->name, 'stage' => $card->column?->stage_key],
-                ];
+                ] + ($assignment !== null && in_array($assignment->id, $notToldIds, true) ? ['not_told_yet' => true] : []);
                 $forState[] = ['status' => $derived['status'], 'approved' => $latest?->status === CreatorDecisionStatus::Approved];
             }
 

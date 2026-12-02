@@ -12,16 +12,15 @@ use Tests\TestCase;
 
 uses(TestCase::class, RefreshDatabase::class);
 
-/** PL-6.1 S7 — `features.handoff` on `/me`: creator side only, true only with all five flags. */
-it('features.handoff is true for a creator with all five flags, false with any off and false for an agency user', function (): void {
+/** PL-6.1 S7 — `features.handoff` on `/me`: true for a creator and (Stage 2) for an agency user, only with all five flags; the agency half is in Pl61AgencySignalsTest. */
+it('features.handoff is true for a creator with all five flags, false with any off and false for a platform admin', function (): void {
     $creator = User::factory()->creator()->createOne();
-    $admin = User::factory()->agencyAdmin()->createOne();
     $read = fn (User $u) => $this->actingAs($u, 'web')->getJson('/api/v1/me')->assertOk()->json('data.attributes.features.handoff');
 
     expect($read($creator))->toBeFalse();
     Pl61Fixtures::allFlags();
     expect($read($creator))->toBeTrue()
-        ->and($read($admin))->toBeFalse();
+        ->and($read(User::factory()->platformAdmin()->createOne()))->toBeFalse();
 
     foreach ([WavesEnabled::NAME, PortalEnabled::NAME] as $name) {
         Pl61Fixtures::allFlags();

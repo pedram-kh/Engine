@@ -94,8 +94,9 @@ final class UserResource extends JsonResource
                     'creators_scripts' => $this->isAgencySide($user) && CreatorsScriptsEnabled::active(),
                     // PL-4 — the client portal. Needs all four flags; agency side only. UI gate only; the API enforces the flag (404).
                     'portal' => $this->isAgencySide($user) && PortalEnabled::active(),
-                    // PL-6.1 — the hand-off (candidate wording, "not selected"). Creator side only; UI gate only, the API enforces the flag.
-                    'handoff' => $user->isCreator() && HandoffEnabled::active(),
+                    // PL-6.1 — the hand-off (candidate wording, "not selected"). Creator side and agency side (the Creators step's "Not selected"
+                    // buttons); `false` without reading the flags for a platform admin. True only with all five flags. UI gate only, the API enforces the flag.
+                    'handoff' => ($user->isCreator() || $this->isAgencySide($user)) && HandoffEnabled::active(),
                     'messages_v2_edit_search' => ! $user->isPlatformAdmin() && Feature::active(MessagesV2EditSearchEnabled::NAME),
                 ],
             ],
