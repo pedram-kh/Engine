@@ -35,3 +35,6 @@ Note on R-D: "remove the filter from one read at a time" does not apply as worde
 | S8 | An invite reopens a not-selected row (controller edge) | edge disabled | 1 failed | restored |
 | S8 | Only reason `not_selected` reopens (machine) | reason check disabled | 1 failed (the machine test) | restored |
 | S7 web | Preferences row hidden with the flags off | `handoffOnly` gate neutralised | 10 failed (templates and page specs) | restored |
+| S10 | Chat line fork reads only the wave context | the fork made unconditional | 5 failed (chat line and counts differ from 15e742e3) | restored |
+| S10 | Wave wording needs a wave campaign | `applies()` reduced to the flag | 1 failed (a normal campaign with all five flags on differs) | restored |
+| S10 | Messaging guard skipped for normal campaigns | guard reads the marker on every campaign | 5 failed (extra query on message send, counts differ) | restored |
