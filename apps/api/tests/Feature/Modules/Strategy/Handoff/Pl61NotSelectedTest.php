@@ -4,11 +4,16 @@ declare(strict_types=1);
 
 use App\Modules\Audit\Models\AuditLog;
 use App\Modules\Campaigns\Enums\AssignmentStatus;
+use App\Modules\Campaigns\Exceptions\AssignmentTransitionException;
+use App\Modules\Campaigns\Mail\InviteReceivedMail;
 use App\Modules\Campaigns\Mail\NotSelectedMail;
 use App\Modules\Campaigns\Models\AssignmentCandidateMarker;
 use App\Modules\Campaigns\Models\AssignmentNotSelectedNotice;
 use App\Modules\Campaigns\Models\Campaign;
+use App\Modules\Campaigns\Models\CampaignApplication;
 use App\Modules\Campaigns\Models\CampaignAssignment;
+use App\Modules\Campaigns\Services\CampaignAssignmentStateMachine;
+use App\Modules\Creators\Features\MissingCreatorMailsEnabled;
 use App\Modules\Creators\Models\Contract;
 use App\Modules\Identity\Models\User;
 use App\Modules\Notifications\Enums\NotificationType;
@@ -226,4 +231,70 @@ it('the creator sees the outcome and the note in the app: wave_status not_select
     $detail = test()->actingAs($a['user'])->getJson("/api/v1/creators/me/jobs/{$w['campaign']->ulid}")->assertOk();
     expect($detail->json('data.attributes.application_status'))->toBe('rejected')
         ->and(json_encode($detail->json()))->not->toContain('"accepted"');
+});
+
+it('the agency sees "Not selected": the slot detail, and the board card label (the column is Dropped); the step-5 status stays declined', function (): void {
+    $w = ns61World();
+    $creator = F::invitee($w['campaign']);
+    $slot = F::slot($w, $creator);
+    ns61Post($w, $w['admin'], $slot)->assertOk();
+
+    Pl61Fixtures::allFlags();
+    $found = null;
+    $walk = function (mixed $node) use (&$walk, &$found, $slot): void {
+        if (is_array($node)) {
+            if (($node['id'] ?? null) === $slot->ulid && isset($node['detail'])) {
+                $found = $node;
+            }
+            array_map($walk, $node);
+        }
+    };
+    $walk(test()->actingAs($w['admin'])->getJson(F::url($w))->assertOk()->json());
+    $row = $found;
+    expect($row['status'])->toBe('declined')->and($row['detail'])->toBe('not_selected')->and($row['board']['stage'])->toBe('dropped');
+});
+
+it('S8: invited again after "not selected" (same row, offer renewed, re-invite wording); erasure-cancelled rows stay closed; no self re-apply', function (): void {
+    $w = ns61World();
+    $listed = Campaign::factory()->listed()->make()->getAttributes();
+    $w['campaign']->forceFill(array_diff_key($listed, array_flip(['ulid', 'agency_id', 'brand_id', 'name', 'campaign_type', 'slug', 'id'])))->save();
+    $a = Pl61Fixtures::applicant($w);
+    test()->actingAs($w['admin'])->postJson(Pl61Fixtures::acceptUrl($w, $a['application']), [])->assertCreated();
+    ns61Post($w, $w['admin'], F::slot($w, $a['creator']))->assertOk();
+    $before = ns61Assignment($w, $a['creator']);
+
+    // No self re-apply: the creator is not offered a second application to the same campaign.
+    Pl61Fixtures::allFlags();
+    test()->actingAs($a['user'])->postJson("/api/v1/creators/me/jobs/{$w['campaign']->ulid}/apply", [])->assertStatus(409);
+    expect(CampaignApplication::query()->withoutGlobalScopes()->where('creator_id', $a['creator']->id)->where('campaign_id', $w['campaign']->id)->count())->toBe(1);
+
+    // The agency invites again.
+    Pl61Fixtures::allFlags();
+    Feature::activate(MissingCreatorMailsEnabled::NAME);
+    test()->actingAs($w['admin'])->postJson("/api/v1/agencies/{$w['agency']->ulid}/campaigns/{$w['campaign']->ulid}/assignments", ['creator_id' => $a['creator']->ulid, 'agreed_fee_minor_units' => 400_00, 'agreed_fee_currency' => 'EUR'])->assertOk();
+
+    $after = ns61Assignment($w, $a['creator']);
+    expect($after->id)->toBe($before->id)
+        ->and($after->status)->toBe(AssignmentStatus::Invited)
+        ->and($after->cancelled_reason)->toBeNull()
+        ->and($after->agreed_fee_minor_units)->toBe(400_00)
+        ->and(AuditLog::query()->where('action', 'assignment.re_invited')->count())->toBe(1);
+    Mail::assertQueued(InviteReceivedMail::class, fn ($m) => $m->outcome === 're_offer_candidate');
+
+    // An erasure-cancelled row is not reopened by an invite.
+    $erased = F::invitee($w['campaign'], AssignmentStatus::Cancelled);
+    ns61Assignment($w, $erased)->forceFill(['cancelled_reason' => 'creator_account_erased'])->save();
+    Pl61Fixtures::allFlags();
+    test()->actingAs($w['admin'])->postJson("/api/v1/agencies/{$w['agency']->ulid}/campaigns/{$w['campaign']->ulid}/assignments", ['creator_id' => $erased->ulid, 'agreed_fee_minor_units' => 400_00, 'agreed_fee_currency' => 'EUR'])->assertOk();
+    expect(ns61Assignment($w, $erased)->status)->toBe(AssignmentStatus::Cancelled);
+});
+
+it('S8: the machine itself refuses to reopen anything cancelled for another reason', function (): void {
+    $w = ns61World();
+    $erased = F::invitee($w['campaign'], AssignmentStatus::Cancelled);
+    $a = ns61Assignment($w, $erased);
+    $a->forceFill(['cancelled_reason' => 'creator_account_erased'])->save();
+
+    expect(fn () => app(CampaignAssignmentStateMachine::class)->reinviteAfterNotSelected($a, 100, 'EUR', null, null, null, $w['admin']))
+        ->toThrow(AssignmentTransitionException::class);
 });

@@ -67,6 +67,12 @@ final class WaveCreatorStatus
         if ($assignment !== null) {
             [$status, $detail] = self::ASSIGNMENT[$assignment->status->value];
 
+            // PL-6.1: an assignment the agency ended with "not selected" keeps the Declined status (the step-5 counts are unchanged) and
+            // says so in the detail; the slot shows "Not selected".
+            if ($assignment->status === AssignmentStatus::Cancelled && $assignment->cancelled_reason === CampaignAssignment::CANCELLED_REASON_NOT_SELECTED) {
+                $detail = 'not_selected';
+            }
+
             // An invitation to a creator whose application the agency accepted is the "Offer sent" step of PL-1.2.
             if ($assignment->status === AssignmentStatus::Invited && $application?->status === CampaignApplicationStatus::Accepted) {
                 $detail = 'offer_sent';

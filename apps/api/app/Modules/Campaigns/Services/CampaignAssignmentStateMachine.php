@@ -207,6 +207,52 @@ final class CampaignAssignmentStateMachine
         );
     }
 
+    /**
+     * PL-6.1 S8: invite again a creator the agency told "not selected" (same campaign). The ONE edge out of `cancelled`, and only for
+     * that reason: an assignment cancelled any other way, erasure's `creator_account_erased` included, can never be reopened. The same
+     * row goes back to `invited` with the fresh offer (history and thread are kept), under the re-invite verb, so the creator reads the
+     * ordinary "an update to your invitation" wording.
+     */
+    public function reinviteAfterNotSelected(
+        CampaignAssignment $assignment,
+        int $agreedFeeMinorUnits,
+        string $agreedFeeCurrency,
+        ?string $feePer,
+        ?string $offerDescription,
+        ?array $attachment,
+        ?User $actor = null,
+    ): CampaignAssignment {
+        if ($assignment->status !== AssignmentStatus::Cancelled || $assignment->cancelled_reason !== CampaignAssignment::CANCELLED_REASON_NOT_SELECTED) {
+            throw AssignmentTransitionException::illegal($assignment->status, AssignmentStatus::Invited);
+        }
+
+        return $this->commit(
+            $assignment,
+            AssignmentStatus::Invited,
+            AuditAction::AssignmentReInvited,
+            $actor,
+            mutate: function (CampaignAssignment $a) use ($agreedFeeMinorUnits, $agreedFeeCurrency, $feePer, $offerDescription, $attachment): void {
+                $a->agreed_fee_minor_units = $agreedFeeMinorUnits;
+                $a->agreed_fee_currency = $agreedFeeCurrency;
+                $a->fee_per = $feePer;
+                $a->offer_description = $offerDescription;
+                $a->offer_attachment_path = $attachment['path'] ?? null;
+                $a->offer_attachment_name = $attachment['name'] ?? null;
+                $a->offer_attachment_mime = $attachment['mime'] ?? null;
+                $a->offer_attachment_size_bytes = $attachment['size'] ?? null;
+                $a->responded_at = null;
+                $a->cancelled_at = null;
+                $a->cancelled_reason = null;
+                $a->cancelled_by_user_id = null;
+            },
+            context: [
+                'agreed_fee_minor_units' => $agreedFeeMinorUnits,
+                'agreed_fee_currency' => $agreedFeeCurrency,
+                're_invited_after_not_selected' => true,
+            ],
+        );
+    }
+
     public function accept(CampaignAssignment $assignment, ?User $actor = null): CampaignAssignment
     {
         $this->assertSource($assignment, [AssignmentStatus::Invited], AssignmentStatus::Accepted);

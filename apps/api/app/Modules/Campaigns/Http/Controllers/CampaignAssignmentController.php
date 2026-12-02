@@ -29,6 +29,7 @@ use App\Modules\Creators\Features\AssignmentOfferEditEnabled;
 use App\Modules\Creators\Features\PerCampaignContractEnabled;
 use App\Modules\Creators\Models\Creator;
 use App\Modules\Identity\Models\User;
+use App\Modules\Strategy\Support\WaveWording;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
@@ -197,12 +198,18 @@ final class CampaignAssignmentController
             ->first();
 
         if ($existing !== null) {
-            if ($existing->status === AssignmentStatus::Declined) {
+            // PL-6.1 S8: a wave creator the agency told "not selected" can be invited again (this one edge, this one reason).
+            $afterNotSelected = $existing->status === AssignmentStatus::Cancelled
+                && $existing->cancelled_reason === CampaignAssignment::CANCELLED_REASON_NOT_SELECTED
+                && WaveWording::applies($campaign);
+
+            if ($existing->status === AssignmentStatus::Declined || $afterNotSelected) {
                 // The AH-035 re-offer branch settles the application too (D3b):
                 // a creator who declined, applied later, and is now being
                 // re-offered is exactly the pair a create-only hook would miss.
-                $settled = DB::transaction(function () use ($existing, $offer, $actor, $machine, $decisions, $campaign): ?CampaignApplication {
-                    $machine->reofferAfterDecline(
+                $settled = DB::transaction(function () use ($existing, $offer, $actor, $machine, $decisions, $campaign, $afterNotSelected): ?CampaignApplication {
+                    $reopen = $afterNotSelected ? $machine->reinviteAfterNotSelected(...) : $machine->reofferAfterDecline(...);
+                    $reopen(
                         $existing,
                         $offer->agreedFeeMinorUnits,
                         $offer->agreedFeeCurrency,

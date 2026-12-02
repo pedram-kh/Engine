@@ -32,3 +32,5 @@ Note on R-D: "remove the filter from one read at a time" does not apply as worde
 | S7 | An applicant is revealed (the outcome only) | reveal update limited to 0 rows | 2 failed | restored |
 | S7 | The client-approved warning must be confirmed | check disabled | 1 failed | restored |
 | S7 | A contract attached refuses | check disabled | 1 failed | restored |
+| S8 | An invite reopens a not-selected row (controller edge) | edge disabled | 1 failed | restored |
+| S8 | Only reason `not_selected` reopens (machine) | reason check disabled | 1 failed (the machine test) | restored |

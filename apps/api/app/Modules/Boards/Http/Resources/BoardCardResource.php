@@ -8,6 +8,7 @@ use App\Modules\Agencies\Http\Resources\CreatorDiscoveryResource;
 use App\Modules\Boards\Models\BoardCard;
 use App\Modules\Boards\Services\WaveInviteOrigin;
 use App\Modules\Campaigns\Enums\AssignmentStatus;
+use App\Modules\Campaigns\Models\CampaignAssignment;
 use App\Modules\Creators\Concerns\EmitsErasedState;
 use App\Modules\Strategy\Services\WaveCreatorMarker;
 use App\Modules\Strategy\Services\WaveScriptProgress;
@@ -134,6 +135,8 @@ final class BoardCardResource extends JsonResource
         return match (true) {
             $status === null => null,
             $status === AssignmentStatus::Invited, $status === AssignmentStatus::Countered => 'invited',
+            // PL-6.1: a card ended with "not selected" says so (the Dropped column and this label). Reads the reason already loaded.
+            $status === AssignmentStatus::Cancelled && $card->assignment?->cancelled_reason === CampaignAssignment::CANCELLED_REASON_NOT_SELECTED => 'not_selected',
             $status === AssignmentStatus::Declined => 'declined',
             $accepted => 'accepted',
             default => null,
