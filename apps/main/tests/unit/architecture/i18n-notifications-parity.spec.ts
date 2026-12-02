@@ -161,7 +161,7 @@ describe('i18n notifications.* — en/pt/it parity + only-8-templated invariant'
     }
   })
 
-  it('notifications.types holds EXACTLY the 26 live templates + fallback', async () => {
+  it('notifications.types holds EXACTLY the 27 live templates + fallback', async () => {
     const en = await loadBundle('en')
     const typeKeys = Object.keys(en.notifications.types).sort()
 
@@ -177,6 +177,7 @@ describe('i18n notifications.* — en/pt/it parity + only-8-templated invariant'
       'assignment_invited',
       'assignment_live_verified',
       'assignment_manually_verified',
+      'assignment_not_selected',
       'assignment_offer_edited',
       'assignment_revision_requested',
       'campaign_application_accepted',
