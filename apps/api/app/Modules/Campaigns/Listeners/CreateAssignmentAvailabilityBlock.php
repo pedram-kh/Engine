@@ -9,6 +9,7 @@ use App\Modules\Campaigns\Events\AssignmentTransitioned;
 use App\Modules\Creators\Enums\BlockType;
 use App\Modules\Creators\Enums\Kind;
 use App\Modules\Creators\Models\CreatorAvailabilityBlock;
+use App\Modules\Strategy\Support\WaveWording;
 use Illuminate\Support\Facades\Log;
 
 /**
@@ -47,6 +48,12 @@ final class CreateAssignmentAvailabilityBlock
         $campaign = $assignment->campaign;
 
         if ($campaign === null) {
+            return;
+        }
+
+        // PL-6.1 ruling 6 / R-E: a wave candidate holds no calendar block. Dates are held from "Confirmed" (the brief is
+        // sent, PL-6.2), with a conflict check then. The campaign type is read before the flag.
+        if (WaveWording::applies($campaign)) {
             return;
         }
 

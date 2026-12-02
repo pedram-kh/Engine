@@ -18,3 +18,7 @@ Each gate is shown red by undoing the line it protects, then green again.
 | S3/S5 | Chat line fork only on a wave campaign        | fork condition `&& false`                                                   | 1 failed                                                                        | restored            |
 
 Note on R-D: "remove the filter from one read at a time" does not apply as worded: the filter is ONE global scope on `CampaignAssignment` (plus the application-status CASE), not a filter per read. Removing the scope turns the canary red; removing the CASE turns the R-C test red.
+| S6 | A wave candidate creates no calendar block | listener guard off | 1 failed (invited accept) | restored |
+| S6 | A wave candidate holds no exclusivity before `confirmed_at` | exclusivity NOT EXISTS neutralised | 2 failed | restored |
+| S6 | An invited accept on a wave campaign writes the candidate marker | marker write off | 1 failed | restored |
+| S6 | The block guard is wave-only | guard applies to every campaign | 2 failed (normal and flag-off keep their block) | restored |

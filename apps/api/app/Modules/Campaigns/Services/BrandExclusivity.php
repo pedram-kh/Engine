@@ -167,6 +167,13 @@ final class BrandExclusivity
             ->whereNull('a.deleted_at')
             ->whereNull('z.deleted_at')
             ->whereIn('a.status', $selected)
+            // PL-6.1 ruling 6: a wave candidate holds no exclusivity until "Confirmed" (`confirmed_at`, PL-6.2). Data, not a flag:
+            // an assignment without a candidate marker (every normal campaign) is unaffected.
+            ->whereNotExists(static function (QueryBuilder $m): void {
+                $m->selectRaw('1')->from('assignment_candidate_markers as m')
+                    ->whereColumn('m.assignment_id', 'a.id')
+                    ->whereNull('m.confirmed_at');
+            })
             ->where('z.status', '<>', CampaignStatus::Cancelled->value)
             ->where(function (QueryBuilder $rule) use ($completed, $today): void {
                 // Date set: the date wins.

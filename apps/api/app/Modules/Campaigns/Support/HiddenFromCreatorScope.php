@@ -30,9 +30,10 @@ final class HiddenFromCreatorScope implements Scope
 
         $builder->whereNotExists(static function ($q) use ($model): void {
             $q->selectRaw('1')
-                ->from('assignment_reveal_markers')
-                ->whereColumn('assignment_reveal_markers.assignment_id', $model->getTable().'.id')
-                ->whereNull('assignment_reveal_markers.revealed_at');
+                ->from('assignment_candidate_markers')
+                ->whereColumn('assignment_candidate_markers.assignment_id', $model->getTable().'.id')
+                ->where('assignment_candidate_markers.hidden', true)
+                ->whereNull('assignment_candidate_markers.revealed_at');
         });
     }
 }

@@ -6,6 +6,7 @@ namespace App\Modules\Creators\Http\Controllers;
 
 use App\Core\Tenancy\BelongsToAgencyScope;
 use App\Modules\Campaigns\Enums\AssignmentStatus;
+use App\Modules\Campaigns\Models\AssignmentCandidateMarker;
 use App\Modules\Campaigns\Models\Campaign;
 use App\Modules\Campaigns\Models\CampaignAssignment;
 use App\Modules\Campaigns\Services\AssignmentOfferAttachmentUploadService;
@@ -81,6 +82,15 @@ final class CreatorAssignmentController
 
                 if ($campaign !== null && ! $campaign->requires_per_campaign_contract) {
                     $machine->contract($a, null, $actor, ['auto_advanced' => true]);
+                }
+
+                // PL-6.1 ruling 6: an invited creator's accept on a wave campaign makes a CANDIDATE, who holds no dates
+                // and no exclusivity until "Confirmed". The marker is that fact, as data (not hidden: they were invited).
+                if ($campaign !== null && WaveWording::applies($campaign)) {
+                    AssignmentCandidateMarker::query()->firstOrCreate(
+                        ['assignment_id' => $a->id],
+                        ['agency_id' => $a->agency_id, 'creator_id' => $a->creator_id, 'hidden' => false],
+                    );
                 }
             });
         });

@@ -15,10 +15,12 @@ use Illuminate\Support\Carbon;
  * @property int $agency_id
  * @property int $assignment_id
  * @property int $creator_id
+ * @property bool $hidden
+ * @property Carbon|null $confirmed_at
  * @property Carbon|null $revealed_at
  * @property string|null $reveal_reason
  */
-final class AssignmentRevealMarker extends Model
+final class AssignmentCandidateMarker extends Model
 {
     public const string REASON_BRIEF_SENT = 'brief_sent';
 
@@ -26,12 +28,12 @@ final class AssignmentRevealMarker extends Model
 
     public $timestamps = false;
 
-    protected $table = 'assignment_reveal_markers';
+    protected $table = 'assignment_candidate_markers';
 
     protected $guarded = [];
 
     protected function casts(): array
     {
-        return ['revealed_at' => 'datetime', 'created_at' => 'datetime'];
+        return ['hidden' => 'boolean', 'revealed_at' => 'datetime', 'confirmed_at' => 'datetime', 'created_at' => 'datetime'];
     }
 }

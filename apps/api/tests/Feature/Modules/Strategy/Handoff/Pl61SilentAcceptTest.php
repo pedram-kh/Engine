@@ -5,7 +5,7 @@ declare(strict_types=1);
 use App\Modules\Boards\Models\BoardCard;
 use App\Modules\Campaigns\Enums\AssignmentStatus;
 use App\Modules\Campaigns\Enums\CampaignApplicationStatus;
-use App\Modules\Campaigns\Models\AssignmentRevealMarker;
+use App\Modules\Campaigns\Models\AssignmentCandidateMarker;
 use App\Modules\Campaigns\Models\CampaignAssignment;
 use App\Modules\Creators\Models\CreatorAvailabilityBlock;
 use App\Modules\Messaging\Models\MessageThread;
@@ -50,7 +50,7 @@ it('accepts with an EMPTY body: candidate assignment, marker, no offer, no notic
         ->and($assignment->posting_due_at)->toBeNull()
         ->and($assignment->draft_due_at)->toBeNull()
         ->and($assignment->contract_id)->toBeNull()
-        ->and(AssignmentRevealMarker::query()->where('assignment_id', $assignment->id)->whereNull('revealed_at')->count())->toBe(1);
+        ->and(AssignmentCandidateMarker::query()->where('assignment_id', $assignment->id)->whereNull('revealed_at')->count())->toBe(1);
 
     // R-A: nothing creator-visible was written.
     expect(Notification::query()->count())->toBe(0)
@@ -101,7 +101,7 @@ it('a normal campaign (and a wave campaign with the flag off) still needs the of
     $this->actingAs($w['admin'])->postJson(Pl61Fixtures::acceptUrl($w, $a['application']), ['agreed_fee_minor_units' => 500_000, 'agreed_fee_currency' => 'EUR'])
         ->assertCreated()->assertJsonPath('data.attributes.status', 'invited');
 
-    expect(AssignmentRevealMarker::query()->count())->toBe(0)
+    expect(AssignmentCandidateMarker::query()->count())->toBe(0)
         ->and(Notification::query()->where('recipient_user_id', $a['user']->id)->count())->toBeGreaterThan(0);
     $this->actingAs($a['user'])->getJson('/api/v1/creators/me/assignments')->assertOk()->assertJsonCount(1, 'data');
 })->with(['wave campaign, flag off' => [true], 'normal campaign, all on' => [false]]);

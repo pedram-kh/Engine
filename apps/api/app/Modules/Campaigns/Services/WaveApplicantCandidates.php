@@ -8,7 +8,7 @@ use App\Modules\Audit\Enums\AuditAction;
 use App\Modules\Audit\Facades\Audit;
 use App\Modules\Campaigns\Enums\AssignmentStatus;
 use App\Modules\Campaigns\Events\AssignmentTransitioned;
-use App\Modules\Campaigns\Models\AssignmentRevealMarker;
+use App\Modules\Campaigns\Models\AssignmentCandidateMarker;
 use App\Modules\Campaigns\Models\Campaign;
 use App\Modules\Campaigns\Models\CampaignAssignment;
 use App\Modules\Creators\Http\Controllers\CreatorAssignmentController;
@@ -41,10 +41,11 @@ final class WaveApplicantCandidates
             'accepted_at' => now(),
         ]);
 
-        AssignmentRevealMarker::query()->create([
+        AssignmentCandidateMarker::query()->create([
             'agency_id' => $campaign->agency_id,
             'assignment_id' => $assignment->id,
             'creator_id' => $creator->id,
+            'hidden' => true,
         ]);
 
         Audit::log(
