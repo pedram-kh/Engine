@@ -14,6 +14,9 @@ use App\Modules\Notifications\Models\Notification;
 use App\Modules\Notifications\Models\NotificationPreference;
 use App\Modules\Strategy\Mail\ClientActivityMail;
 use App\Modules\Strategy\Models\WaveClientAnswer;
+use App\Modules\Strategy\Models\WaveScript;
+use App\Modules\Strategy\Models\WaveScriptHook;
+use App\Modules\Strategy\Models\WaveScriptLine;
 use App\Modules\Strategy\Services\ClientActivityDisplay;
 use App\Modules\Strategy\Services\ClientActivityNotifier;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -218,4 +221,18 @@ it('C7: the line is built when it is read, from ids: who, what, which item, wher
     // The resource carries it, so the feed shows names, not ids.
     $res = (new NotificationResource($answer))->toArray(request());
     expect($res['attributes']['display']['title'])->toBe($title);
+});
+
+it('B2: a comment on a line says the number the editor shows (the first line is 2), and on a hook the 1-based position', function (): void {
+    $w = pl51nWorld();
+    $script = WaveScript::factory()->create();
+    $line = WaveScriptLine::factory()->create(['script_id' => $script->id, 'position' => 0]);
+    $hook = WaveScriptHook::factory()->create(['script_id' => $script->id, 'position' => 2]);
+    $base = ['wave_ulid' => $w['wave']->ulid, 'item' => $script->ulid, 'subject' => 'script', 'person' => null, 'is_reply' => false];
+
+    $l = ClientActivityDisplay::for(NotificationType::WaveClientCommentPosted->value, $base + ['block_kind' => 'line', 'block_ref' => $line->ulid]);
+    $h = ClientActivityDisplay::for(NotificationType::WaveClientCommentPosted->value, $base + ['block_kind' => 'hook', 'block_ref' => $hook->ulid]);
+
+    expect($l['part'])->toBe(['kind' => 'line', 'number' => 2])
+        ->and($h['part'])->toBe(['kind' => 'hook', 'number' => 2]);
 });

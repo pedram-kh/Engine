@@ -97,7 +97,8 @@ final class ClientActivityDisplay
         if (is_string($ref) && $ref !== '' && in_array($kind, ['hook', 'line'], true)) {
             $pos = DB::table($kind === 'hook' ? 'wave_script_hooks' : 'wave_script_lines')->where('ulid', $ref)->value('position');
 
-            return ['kind' => $kind, 'number' => $pos === null ? null : (int) $pos];
+            // A hook is lettered from its 1-based position; a line shows the number the editor shows (the hook is line 1, so the first line is 2).
+            return ['kind' => $kind, 'number' => $pos === null ? null : ($kind === 'line' ? ScriptCodes::lineNumber((int) $pos) : (int) $pos)];
         }
         if (($data['picture_kind'] ?? null) !== null || ($data['anchor'] ?? null) === 'picture') {
             return ['kind' => 'picture', 'number' => null];
