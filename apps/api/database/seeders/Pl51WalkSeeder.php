@@ -113,6 +113,18 @@ final class Pl51WalkSeeder extends Seeder
         // again, so the client sees them; Martin's script 1 gets one on hook A (it goes out again below).
         $lucia1 = $script('Lucia Horváthová', 1);
         $martin1 = $script('Martin Kováč', 1);
+        // The older walk seeder leaves a draft marker in every script's live text; a send copies live text, so give these two real text first
+        // and put the marker back after the last send (the client must never see text edited after a send).
+        foreach ([$lucia1, $martin1] as $s) {
+            DB::table('wave_script_hooks')->where('script_id', $s->id)->update(['visual_description' => 'Opens on the kitchen counter, the bag lands.']);
+            DB::table('wave_script_lines')->where('script_id', $s->id)->update(['visual_description' => 'A hand reaches for the bag, then the door.']);
+        }
+        // The older walk seeder leaves a draft marker in every script's live text; a send copies live text, so give these two real text first
+        // and put the marker back after the last send (the client must never see text edited after a send).
+        foreach ([$lucia1, $martin1] as $s) {
+            DB::table('wave_script_hooks')->where('script_id', $s->id)->update(['visual_description' => 'Opens on the kitchen counter, the bag lands.']);
+            DB::table('wave_script_lines')->where('script_id', $s->id)->update(['visual_description' => 'A hand reaches for the bag, then the door.']);
+        }
         $this->scriptPicture($agency, $brand, $wave, $admin, $lucia1, 'hook', 1600, 1000, 'hook-a-wide.png');
         $this->scriptPicture($agency, $brand, $wave, $admin, $lucia1, 'hook', 1200, 1500, 'hook-a-tall.png');
         $this->scriptPicture($agency, $brand, $wave, $admin, $lucia1, 'line', 1600, 1000, 'line-1-frame.png');
@@ -127,6 +139,18 @@ final class Pl51WalkSeeder extends Seeder
         $lucia2 = $script('Lucia Horváthová', 2);
         $answers->script($brand, $wave, $lucia2->ulid, (int) WaveScriptVersion::query()->withoutGlobalScopes()->where('script_id', $lucia2->id)->max('number'), 'approved',
             ClientActor::agency($manager, 'Anna approved it on a call, then confirmed by phone.', 'Anna Client'));
+
+        // A draft edited AFTER the sends: the client sees the sent copies, never this.
+        foreach ([$lucia1, $martin1] as $s) {
+            DB::table('wave_script_hooks')->where('script_id', $s->id)->update(['visual_description' => 'CANARY_DRAFT']);
+            DB::table('wave_script_lines')->where('script_id', $s->id)->update(['visual_description' => 'CANARY_DRAFT']);
+        }
+
+        // A draft edited AFTER the sends: the client sees the sent copies, never this.
+        foreach ([$lucia1, $martin1] as $s) {
+            DB::table('wave_script_hooks')->where('script_id', $s->id)->update(['visual_description' => 'CANARY_DRAFT']);
+            DB::table('wave_script_lines')->where('script_id', $s->id)->update(['visual_description' => 'CANARY_DRAFT']);
+        }
 
         // Section approvals (shown only).
         $view = app(SharedWaveView::class);

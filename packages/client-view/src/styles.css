@@ -949,7 +949,8 @@
   align-items: center;
   justify-content: center;
   gap: 12px;
-  padding: 24px;
+  /* Fix A3: a band at the top of its own for the close button, so nothing (the comments panel least of all) can sit over it. */
+  padding: 64px 24px 24px;
   background: rgba(0, 0, 0, 0.94);
 }
 .cv-viewer__main {
@@ -993,9 +994,10 @@
   background: var(--cv-surface);
 }
 .cv-viewer__close {
-  position: absolute;
-  top: 16px;
+  position: fixed;
+  top: 12px;
   right: 16px;
+  z-index: 5;
 }
 
 /* phone: no frame; the strip scrolls sideways in itself, one column, the card stacks */
@@ -1371,7 +1373,7 @@
 @media (max-width: 900px) {
   /* Narrow: the picture on top, the comments under it, never over it. */
   .cv-viewer {
-    padding: 12px;
+    padding: 60px 12px 12px;
     justify-content: flex-start;
     overflow-y: auto;
   }
@@ -1381,9 +1383,6 @@
   .cv-viewer__main--panel {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: 42vh auto;
-  }
-  .cv-viewer__close {
-    position: fixed;
   }
   .cv-viewer__comments {
     overflow: visible;
@@ -1519,28 +1518,49 @@
     outline: 2px solid var(--cv-accent);
   }
 }
+/*
+ * Fix A2: every group of comments is its own framed block: a coloured strip on the left edge, a tinted heading bar, space between the
+ * groups, and the "New comment" composer inside the same frame (under a divider) so it visibly belongs to the group above it.
+ */
 .cv-cgroup {
+  --cv-strip: var(--cv-accent);
   display: flex;
   flex-direction: column;
   gap: 10px;
-  padding: 12px 0;
-  border-top: 1px solid var(--cv-border);
+  margin: 0 0 16px;
+  padding: 0 12px 12px;
+  border: 1px solid var(--cv-border);
+  border-left: 4px solid var(--cv-strip);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--cv-surface) 92%, var(--cv-strip));
+  overflow: hidden;
 }
-.cv-cgroup:first-of-type {
-  border-top: 0;
-  padding-top: 4px;
+.cv-cgroup:last-of-type {
+  margin-bottom: 0;
 }
 .cv-cgroup--focus {
-  background: color-mix(in srgb, var(--cv-accent) 6%, transparent);
-  border-radius: 8px;
-  padding-left: 8px;
-  padding-right: 8px;
+  border-color: var(--cv-strip);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--cv-strip) 40%, transparent);
 }
 .cv-cgroup__head {
   display: flex;
   align-items: center;
   gap: 8px;
   flex-wrap: wrap;
+  margin: 0 -12px;
+  padding: 8px 12px;
+  background: color-mix(in srgb, var(--cv-strip) 16%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--cv-strip) 30%, var(--cv-border));
+}
+.cv-cgroup .cv-composer {
+  margin-top: 4px;
+  border: 0;
+  border-top: 1px dashed var(--cv-border-strong);
+  border-radius: 0;
+  padding: 10px 0 0;
+}
+.cv-comments--agency .cv-cgroup {
+  --cv-strip: #2f6fed;
 }
 .cv-cgroup__title {
   display: inline-flex;

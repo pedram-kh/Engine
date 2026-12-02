@@ -291,8 +291,12 @@ test('comments on a creator, a script, a script line and a picture: per part, fr
   expect(linePart).toMatch(/^line:/)
   await writeInGroup(box, line.locator('[data-test="cv-badge"]').first(), linePart, 'E2E on a line')
   // The group headings name the part, and the whole script has its own group.
-  await expect(box.locator('[data-test="cv-group-title"]', { hasText: 'Hook A' })).toBeVisible()
-  await expect(box.locator('[data-test="cv-group-title"]', { hasText: /Line \d+/ })).toBeVisible()
+  await expect(
+    box.locator('[data-test="cv-group-title"]', { hasText: /^\s*Hook A\s*$/ }),
+  ).toBeVisible()
+  await expect(
+    box.locator('[data-test="cv-group-title"]', { hasText: /^\s*Line \d+\s*$/ }),
+  ).toBeVisible()
   await writeInGroup(
     box,
     anna.locator('[data-test="cv-script"] [data-test="cv-badge"][data-part="whole"]').first(),
@@ -515,6 +519,109 @@ test('D1: sharing switched off while writing: the typed text is not thrown away,
     concept(anna, 'Late-night Bites').locator('[data-test="cv-answer-reason"]'),
   ).toHaveValue(text)
   await concept(anna, 'Late-night Bites').locator('[data-test="cv-answer-cancel"]').click()
+})
+
+test("A3: the picture viewer's close button is on top and clickable at 1600 and 390, with and without comments; Escape returns the focus", async () => {
+  for (const [w, h] of [
+    [1600, 900],
+    [390, 844],
+  ] as const) {
+    await anna.setViewportSize({ width: w, height: h })
+    await open(anna, 'concepts')
+    // With comments: the first picture of "One Order, No Drama".
+    const tile = concept(anna, 'One Order, No Drama').locator('[data-test="cv-tile"]').first()
+    await tile.click()
+    const viewer = anna.locator('[data-test="cv-viewer"]')
+    await expect(viewer.locator('[data-test="cv-viewer-comments"]')).toBeVisible()
+    const close = viewer.locator('[data-test="cv-viewer-close"]')
+    await expect(close).toBeVisible()
+    const onTop = await close.evaluate((el) => {
+      const r = el.getBoundingClientRect()
+      const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2)
+      return hit === el || el.contains(hit)
+    })
+    expect(onTop, `close button is the top element at ${w}`).toBe(true)
+    await expect
+      .poll(() =>
+        viewer
+          .locator('img')
+          .first()
+          .evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth > 0),
+      )
+      .toBe(true)
+    mkdirSync(SHOTS, { recursive: true })
+    await anna.screenshot({ path: `${SHOTS}/a3-viewer-comments-${w}.png` })
+    await close.click()
+    await expect(viewer).toHaveCount(0)
+
+    // Without comments: a creator photo has none.
+    await open(anna, 'creators')
+    const photo = anna
+      .locator('[data-test="cv-creator"]')
+      .first()
+      .locator('[data-test="cv-tile"], [data-test="cv-photo"] button, button[data-test*="photo"]')
+      .first()
+    if ((await photo.count()) > 0) {
+      await photo.click()
+      const v2 = anna.locator('[data-test="cv-viewer"]')
+      await expect(v2.locator('[data-test="cv-viewer-close"]')).toBeVisible()
+      await anna.keyboard.press('Escape')
+      await expect(v2).toHaveCount(0)
+    }
+    // Escape with comments: the focus goes back to the opener.
+    await open(anna, 'concepts')
+    const opener = concept(anna, 'One Order, No Drama').locator('[data-test="cv-tile"]').first()
+    await opener.click()
+    await anna.locator('[data-test="cv-viewer"]').waitFor()
+    await anna.keyboard.press('Escape')
+    await expect(anna.locator('[data-test="cv-viewer"]')).toHaveCount(0)
+    await expect
+      .poll(() =>
+        anna.evaluate(() => document.activeElement?.closest('[data-test="cv-tile"]') !== null),
+      )
+      .toBe(true)
+  }
+  await anna.setViewportSize({ width: 1600, height: 900 })
+})
+
+test('A2: every comment group is its own framed block with a strip, a tinted heading bar, space between groups and its composer inside', async () => {
+  for (const [w, h] of [
+    [1600, 900],
+    [390, 844],
+  ] as const) {
+    await anna.setViewportSize({ width: w, height: h })
+    await open(anna, 'concepts')
+    const card = concept(anna, 'One Order, No Drama')
+    await card.locator('[data-test="cv-comments-toggle"]').click()
+    const groups = card.locator('[data-test="cv-group"]')
+    expect(await groups.count()).toBeGreaterThanOrEqual(2)
+    const facts = await groups.evaluateAll((els) =>
+      els.map((e) => {
+        const cs = getComputedStyle(e)
+        const head = e.querySelector('.cv-cgroup__head') as HTMLElement
+        const form = e.querySelector('[data-test="cv-composer"]')
+        return {
+          strip: parseFloat(cs.borderLeftWidth),
+          radius: parseFloat(cs.borderTopLeftRadius),
+          head: getComputedStyle(head).backgroundColor,
+          top: e.getBoundingClientRect().top,
+          bottom: e.getBoundingClientRect().bottom,
+          composerInside: form !== null && e.contains(form),
+        }
+      }),
+    )
+    for (const f of facts) {
+      expect(f.strip).toBeGreaterThanOrEqual(3)
+      expect(f.radius).toBeGreaterThan(4)
+      expect(f.head).not.toBe('rgba(0, 0, 0, 0)')
+      expect(f.composerInside).toBe(true)
+    }
+    for (let i = 1; i < facts.length; i++)
+      expect(facts[i]!.top - facts[i - 1]!.bottom).toBeGreaterThanOrEqual(12)
+    await card.locator('[data-test="cv-comments"]').scrollIntoViewIfNeeded()
+    await shot(anna, `a2-groups-${w}`)
+  }
+  await anna.setViewportSize({ width: 1600, height: 900 })
 })
 
 test('internal notes and their replies never reach the page or any response', async () => {
