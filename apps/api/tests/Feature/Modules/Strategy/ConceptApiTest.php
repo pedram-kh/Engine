@@ -62,7 +62,7 @@ it('creates a concept with chips from the matrix: Priority first, then Support, 
         ->and($row['attributes']['key_points'])->toBe(['a', 'b'])
         ->and(array_column($row['attributes']['usps'], 'title'))->toBe(['Two', 'Three', 'One'])
         ->and($row['attributes']['persona']['id'])->toBe($p->ulid)
-        ->and($row['attributes'])->not->toHaveKeys(['id', 'agency_id', 'wave_id', 'persona_id'])
+        ->and($row['attributes'])->not->toHaveKey('id')->and($row['attributes'])->not->toHaveKey('agency_id')->and($row['attributes'])->not->toHaveKey('wave_id')->and($row['attributes'])->not->toHaveKey('persona_id')
         ->and($row['attributes']['decision'])->toBeNull();
 
     $second = C::create($w, C::persona($w))->assertCreated()->json('data');

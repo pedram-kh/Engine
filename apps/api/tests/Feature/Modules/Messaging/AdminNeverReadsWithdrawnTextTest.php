@@ -24,13 +24,27 @@ function phpFilesUnder(string $dir): array
     return $out;
 }
 
+/** The PHP source with comments removed: a comment that explains the rule must not trip a check about code. */
+function codeWithoutComments(string $file): string
+{
+    $out = '';
+    foreach (token_get_all((string) file_get_contents($file)) as $token) {
+        if (is_array($token) && in_array($token[0], [T_COMMENT, T_DOC_COMMENT], true)) {
+            continue;
+        }
+        $out .= is_array($token) ? $token[1] : $token;
+    }
+
+    return $out;
+}
+
 it('has no admin-module code that names the withdrawn-text columns', function (): void {
     $files = phpFilesUnder(app_path('Modules/Admin'));
     expect($files)->not->toBeEmpty();
 
     foreach ($files as $file) {
-        $source = (string) file_get_contents($file);
-        expect($source)->not->toContain('original_body', $file)->and($source)->not->toContain('deleted_body', $file);
+        $source = codeWithoutComments($file);
+        expect($source)->not->toContain('original_body')->and($source)->not->toContain('deleted_body');
     }
 });
 
@@ -45,14 +59,14 @@ it('has no HTTP resource or controller outside the revision service naming them 
         if (in_array($relative, $allowed, true) || str_contains($file, '/Database/')) {
             continue;
         }
-        $source = (string) file_get_contents($file);
-        expect($source)->not->toContain('original_body', $relative)->and($source)->not->toContain('deleted_body', $relative);
+        $source = codeWithoutComments($file);
+        expect($source)->not->toContain('original_body')->and($source)->not->toContain('deleted_body');
     }
 });
 
 it('never selects them in the search service, the inbox query or the resources', function (): void {
     foreach (['Services/MessageSearch.php', 'Services/MessageInboxQuery.php', 'Http/Resources/MessageResource.php', 'Http/Resources/RelationshipMessageResource.php'] as $relative) {
-        $source = (string) file_get_contents(app_path('Modules/Messaging/'.$relative));
-        expect($source)->not->toContain('original_body', $relative)->and($source)->not->toContain('deleted_body', $relative);
+        $source = codeWithoutComments(app_path('Modules/Messaging/'.$relative));
+        expect($source)->not->toContain('original_body')->and($source)->not->toContain('deleted_body');
     }
 });

@@ -381,7 +381,7 @@ it('P1: nothing the database holds is a derived value: no stored line number, no
         expect($columns)->not->toContain('letter');
         foreach (Schema::getIndexes($table) as $index) {
             if ($index['unique']) {
-                expect($index['columns'])->not->toContain('position', "{$table} must not have a unique key on position");
+                expect($index['columns'])->not->toContain('position');
             }
         }
     }

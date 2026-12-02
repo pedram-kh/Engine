@@ -247,11 +247,11 @@ it('no route outside the portal names the portal guard or the portal gate, and n
         $mw = implode('|', array_map(static fn ($m): string => is_string($m) ? $m : 'closure', $route->gatherMiddleware()));
         $isPortal = $uri === 'api/v1/portal' || str_starts_with($uri, 'api/v1/portal/');
         if (! $isPortal) {
-            expect($mw)->not->toContain('web_portal', $uri);
-            expect($mw)->not->toContain('EnsurePortalAccess', $uri);
-            expect($mw)->not->toContain('portal.access', $uri);
+            expect($mw)->not->toContain('web_portal');
+            expect($mw)->not->toContain('EnsurePortalAccess');
+            expect($mw)->not->toContain('portal.access');
         }
-        expect($mw)->not->toContain('auth:sanctum', $uri);
+        expect($mw)->not->toContain('auth:sanctum');
     }
     expect(config('sanctum.guard'))->toBe(['web', 'web_admin']); // unchanged by PL-4: the portal guard is not in it
 });

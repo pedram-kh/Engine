@@ -46,7 +46,7 @@ it('creates USPs with the colours in the S3 order and positions 1 to n, and list
     expect(array_column(array_column($rows, 'attributes'), 'color_key'))->toBe(['violet', 'green', 'blue', 'amber', 'teal', 'pink'])
         ->and(array_column(array_column($rows, 'attributes'), 'position'))->toBe([1, 2, 3, 4, 5, 6])
         ->and($rows[0]['type'])->toBe('wave_usp')
-        ->and($rows[0]['attributes'])->not->toHaveKeys(['id', 'agency_id', 'wave_id']);
+        ->and($rows[0]['attributes'])->not->toHaveKey('id')->and($rows[0]['attributes'])->not->toHaveKey('agency_id')->and($rows[0]['attributes'])->not->toHaveKey('wave_id');
 });
 
 it('L1: the 7th USP is 422 usp.max_reached; deleting one and adding re-uses the freed colour', function (): void {

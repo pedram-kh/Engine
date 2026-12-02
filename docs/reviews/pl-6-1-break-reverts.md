@@ -46,3 +46,18 @@ Note on R-D: "remove the filter from one read at a time" does not apply as worde
 | P3 | The flag allowlist pin | (the pin test itself compares the list; a missing entry fails it) | not separately reverted | n/a |
 | S10 (CI fix) | The faker brand slug is not compared | the slug replacement in `Pl61NormalScenario::scrub` switched off | S10 story tests red when `Campaigns` runs first (the CI failure reproduced); green again with it on |
 | S10 (CI fix) | The application name is pinned for the mail text | the `config(["app.name"])` line off, empty `.env` | 5 of 7 S10 tests red (the CI failure reproduced); green with it on |
+
+## Vacuous assertions (Stage 2, Part 0b)
+
+Pattern: `->not->toContain(A, B)` / `->not->toHaveKeys([...])` / `->not->toHaveKey(k, v)` in Pest pass unless every value holds. 29 sites, repaired to one negation per value. Planted, red, restored:
+
+| Test                                                         | Planted                                    | Result   |
+| ------------------------------------------------------------ | ------------------------------------------ | -------- |
+| `WaveApiTest` B12 (`not->toHaveKeys` agency_id…)             | `'agency_id'` in `WaveResource` attributes | 1 failed |
+| `BrandFileApiTest` B12 (`storage_key`…)                      | `'storage_key'` in `BrandFileResource`     | 1 failed |
+| `AdminNeverReadsWithdrawnTextTest`                           | `original_body` read in `MessageResource`  | 2 failed |
+| `Pl61LabelsAndDraftTest` (no wave keys on a normal campaign) | wave attributes served for every campaign  | 2 failed |
+| `Pl61CanaryTest` (Stage 1 needles + `not_told_yet`)          | `not_told_yet` on `/me`                    | 2 failed |
+| `NoVacuousNegationsTest` (the guard)                         | a `->not->toContain(2, "m")` test file     | 1 failed |
+
+The other repaired sites (PortalWall, AuditedTrait, CreatorJobDetail, ErasedCreatorAgencySurfaces, ScriptsPostgres, PushTestCommand, the image-name/`storage_key` checks, the tenancy architecture tests, Erasure cancel) were repaired and run green; **a plant for each was not run**.

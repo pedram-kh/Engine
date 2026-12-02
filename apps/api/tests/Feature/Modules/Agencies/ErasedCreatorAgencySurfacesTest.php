@@ -143,10 +143,10 @@ it('says is_erased and shows no name on every agency surface that carries the er
     foreach ($urls as $label => $url) {
         $body = $this->actingAs($s['admin'])->getJson($url)->assertOk()->getContent();
 
-        expect($body)->not->toContain(ERASED_SURFACE_NAME, "{$label} leaked the erased creator's name")
-            ->and($body)->not->toContain(ERASED_SURFACE_EMAIL, "{$label} leaked the erased creator's email")
-            ->and($body)->not->toContain('[erased]', "{$label} leaked the sentinel")
-            ->and($body)->not->toContain('erased.invalid', "{$label} leaked the placeholder address");
+        expect($body)->not->toContain(ERASED_SURFACE_NAME)
+            ->and($body)->not->toContain(ERASED_SURFACE_EMAIL)
+            ->and($body)->not->toContain('[erased]')
+            ->and($body)->not->toContain('erased.invalid');
     }
 
     $roster = erRows($get('roster'));

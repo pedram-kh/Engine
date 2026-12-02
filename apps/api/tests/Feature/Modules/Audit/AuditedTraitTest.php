@@ -109,7 +109,7 @@ it('User::auditableAllowlist() excludes every sensitive Phase 1 column', functio
         'two_factor_confirmed_at',
         'remember_token',
     ] as $sensitive) {
-        expect($allowlist)->not->toContain($sensitive, "{$sensitive} must NEVER be auditable.");
+        expect($allowlist)->not->toContain($sensitive);
     }
 });
 

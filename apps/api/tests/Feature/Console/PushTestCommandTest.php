@@ -106,7 +106,7 @@ it('fails loudly when the user has no LIVE token (none / invalidated only)', fun
 it('exposes no way to fan out or choose the message: no --all / --limit / --message / --title options', function (): void {
     $definition = (new PushTest)->getDefinition();
 
-    expect(array_keys($definition->getOptions()))->not->toContain('all', 'limit', 'message', 'title', 'body')
+    expect(array_keys($definition->getOptions()))->not->toContain('all')->and(array_keys($definition->getOptions()))->not->toContain('limit')->and(array_keys($definition->getOptions()))->not->toContain('message')->and(array_keys($definition->getOptions()))->not->toContain('title')->and(array_keys($definition->getOptions()))->not->toContain('body')
         ->and(array_keys($definition->getOptions()))->toContain('user', 'validate-only', 'dry-run');
 });
 

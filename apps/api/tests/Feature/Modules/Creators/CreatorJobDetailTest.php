@@ -238,7 +238,7 @@ it('never crosses any other brand field to a creator, on either shape', function
         $flat = json_encode($payload, JSON_THROW_ON_ERROR);
 
         foreach ($withheld as $marker) {
-            expect($flat)->not->toContain($marker, "The {$shape} shape leaked [{$marker}].");
+            expect($flat)->not->toContain($marker);
         }
     }
 

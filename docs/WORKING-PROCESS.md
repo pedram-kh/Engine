@@ -141,6 +141,10 @@ Every batch close-out demands **evidence, not assertion**:
   in the flaky 10** — real MT baseline at merge time (the AH-028/AH-046/047
   ruling; "match the surrounding English" is rejected — surroundings are debt).
 
+### 4.0 "Must not appear" tests must be able to fail
+
+In Pest a negated matcher given several values passes unless **all** of them hold: `->not->toContain('a', 'b')`, `->not->toHaveKeys([...])`, and `->not->toContain($needle, 'message')` (the message is read as a second needle) can never fail. Write one negation per value (`->not->toHaveKey('a')->not->toHaveKey('b')`). `tests/Feature/Core/Architecture/NoVacuousNegationsTest.php` fails on the pattern. Every new leak test is proven by planting the forbidden value once and seeing it go red.
+
 ### 4.1 Local-run rules (standing; a full-board run froze the machine, twice)
 
 Incidents: a run with ~16 Vitest workers plus Playwright/Chrome and Docker forced a reboot. On 2026-11-22 an uncapped full

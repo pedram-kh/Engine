@@ -54,7 +54,7 @@ it('I1: a hook and a line take an image: reserved, stored, verified from the sto
     foreach ([['line', $line], ['hook', $hook]] as [$block, $owner]) {
         $done = SF::upload($w, $id, $block, $owner, $bytes)->assertCreated();
         expect($done->json('data'))->toMatchArray(['mime_type' => 'image/png', 'size_bytes' => strlen($bytes), 'has_thumbnail' => true]);
-        expect($done->json('data'))->not->toHaveKeys(['storage_key', 'thumb_key']);
+        expect($done->json('data'))->not->toHaveKey('storage_key')->and($done->json('data'))->not->toHaveKey('thumb_key');
     }
 
     $shown = S::call($w['staff'], 'GET', SF::url($w, $id))->assertOk();

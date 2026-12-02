@@ -387,7 +387,7 @@ it('B12: the resource shape carries ulids only: no storage_key, no internal ids'
 
     expect($json['id'])->toBe($file->ulid)
         ->and($json['attributes'])->toHaveKeys(['original_filename', 'mime_type', 'size_bytes', 'file_type', 'download_url', 'created_at'])
-        ->and($json['attributes'])->not->toHaveKeys(['storage_key', 'agency_id', 'brand_id', 'uploaded_by_user_id'])
+        ->and($json['attributes'])->not->toHaveKey('storage_key')->and($json['attributes'])->not->toHaveKey('agency_id')->and($json['attributes'])->not->toHaveKey('brand_id')->and($json['attributes'])->not->toHaveKey('uploaded_by_user_id')
         ->and($json['relationships']['uploaded_by']['data']['id'])->toBe($w['admin']->ulid)
         ->and(json_encode($json))->not->toContain($file->storage_key);
 });

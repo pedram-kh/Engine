@@ -84,7 +84,7 @@ it('complete: reads the stored object (size and MIME from it, not from the reque
     $row = WaveConceptImage::query()->firstOrFail();
 
     expect($row->status)->toBe('ready')->and($row->size_bytes)->toBe(strlen($bytes))->and($row->mime_type)->toBe('image/png')->and($row->expires_at)->toBeNull()
-        ->and($res->json('data.size_bytes'))->toBe(strlen($bytes))->and($res->json('data'))->not->toHaveKeys(['storage_key', 'thumb_key']);
+        ->and($res->json('data.size_bytes'))->toBe(strlen($bytes))->and($res->json('data'))->not->toHaveKey('storage_key')->and($res->json('data'))->not->toHaveKey('thumb_key');
     Storage::disk('media')->assertExists($row->storage_key);
     expect($row->thumb_key)->not->toBeNull();
     Storage::disk('media')->assertExists((string) $row->thumb_key);

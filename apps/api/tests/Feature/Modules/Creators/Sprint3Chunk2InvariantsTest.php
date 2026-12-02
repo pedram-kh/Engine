@@ -75,10 +75,7 @@ it('integration_credentials.credentials cast is encrypted:array (docs/03-DATA-MO
 it('IntegrationEvent does NOT use the Audited trait or auto-emit audit rows (Refinement 5)', function (): void {
     $traits = class_uses_recursive(IntegrationEvent::class);
 
-    expect($traits)->not->toHaveKey(
-        Audited::class,
-        'IntegrationEvent must NOT use the Audited trait — vendor-payload history is logged separately by InboundWebhookIngestor (integration.webhook.received / .processed audit actions). Auto-auditing here would double-log every webhook.',
-    );
+    expect($traits)->not->toHaveKey(Audited::class);
 });
 
 it('webhooks rate limiter resolves to 1000 req/min keyed on the trailing path segment', function (): void {

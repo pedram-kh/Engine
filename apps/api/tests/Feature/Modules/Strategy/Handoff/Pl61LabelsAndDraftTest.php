@@ -82,7 +82,7 @@ it('normal campaign and wave campaign with the flag off: no wave keys, "contract
     $list = $this->actingAs($a['user'])->getJson('/api/v1/creators/me/assignments')->json('data.0.attributes');
     $show = $this->actingAs($a['user'])->getJson("/api/v1/creators/me/assignments/{$assignment->ulid}")->json('data.attributes');
     foreach ([$list, $show] as $attributes) {
-        expect($attributes)->not->toHaveKeys(['wave_wording', 'wave_status'])->and($attributes['status'])->toBe($assignment->status->value);
+        expect($attributes)->not->toHaveKey('wave_wording')->and($attributes)->not->toHaveKey('wave_status')->and($attributes['status'])->toBe($assignment->status->value);
     }
 
     $this->actingAs($a['user'])->postJson("/api/v1/creators/me/assignments/{$assignment->ulid}/drafts", ['caption' => 'x', 'links' => [['url' => 'https://example.com/v']]])

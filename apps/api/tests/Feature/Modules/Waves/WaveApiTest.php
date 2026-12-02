@@ -233,7 +233,7 @@ it('B12: the resource shape carries ulids only: no internal id, no agency_id; da
         ->getJson(WaveFixtures::wavesUrl($w['agency'], $w['brand'], $wave->ulid))->assertOk()->json('data');
 
     expect($json['id'])->toBe($wave->ulid)
-        ->and($json['attributes'])->not->toHaveKeys(['agency_id', 'brand_id', 'campaign_id', 'created_by_user_id'])
+        ->and($json['attributes'])->not->toHaveKey('agency_id')->and($json['attributes'])->not->toHaveKey('brand_id')->and($json['attributes'])->not->toHaveKey('campaign_id')->and($json['attributes'])->not->toHaveKey('created_by_user_id')
         ->and($json['attributes']['go_live_on'])->toBe('2026-11-07')
         ->and($json['attributes']['created_at'])->toMatch('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}/')
         ->and($json['relationships']['campaign']['data']['id'])->toBe($campaign->ulid)

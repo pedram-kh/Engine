@@ -188,7 +188,7 @@ it('tells each affected agency once: admins and managers get an in-app row, staf
             $printed = json_encode($row->toArray(), JSON_THROW_ON_ERROR);
             expect($row->actor_user_id)->toBeNull()
                 ->and($row->data)->toMatchArray(['is_erased' => true, 'reason' => CREATOR_ERASED, 'assignment_ulid' => $assignment->ulid])
-                ->and($row->data)->not->toHaveKeys(['creator_name', 'counterparty_name', 'sender_name'])
+                ->and($row->data)->not->toHaveKey('creator_name')->and($row->data)->not->toHaveKey('counterparty_name')->and($row->data)->not->toHaveKey('sender_name')
                 ->and($printed)->not->toContain((string) $a->creator->display_name)
                 ->and($printed)->not->toContain($a->user->name)
                 ->and($printed)->not->toContain($a->email);

@@ -45,7 +45,7 @@ it('A5: concept images accept file names with =, &, spaces, U+202F, %, # and ?; 
     $bytes = C::png();
 
     $done = C::upload($w, $id, $bytes, 'image/png', $name)->assertCreated();
-    expect($done->json('data'))->not->toHaveKeys(['storage_key', 'thumb_key']);
+    expect($done->json('data'))->not->toHaveKey('storage_key')->and($done->json('data'))->not->toHaveKey('thumb_key');
 
     $row = WaveConceptImage::query()->firstOrFail();
     expect($row->storage_key)->toMatch('#^agencies/[0-9A-Z]{26}/brands/[0-9A-Z]{26}/waves/[0-9A-Z]{26}/concepts/[0-9A-Z]{26}/images/[0-9A-Z]{26}\.png$#')

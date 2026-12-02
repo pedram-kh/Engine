@@ -55,10 +55,7 @@ it('Creator-side satellite models do NOT use BelongsToAgency trait', function ()
 
     foreach ($satellites as $class) {
         $traits = class_uses($class);
-        expect($traits)->not->toHaveKey(
-            BelongsToAgency::class,
-            "{$class} should not use BelongsToAgency — creator-side data is global",
-        );
+        expect($traits)->not->toHaveKey(BelongsToAgency::class);
     }
 });
 
