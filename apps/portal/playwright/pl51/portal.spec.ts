@@ -189,6 +189,21 @@ test('suggest another asks for a reason; another person sees it', async () => {
   await expect(luciaBar(anna)).toHaveAttribute('data-standing', 'approved')
 })
 
+test('C1: Creators and Scripts are two tabs; each opens its own view, with its own cards', async () => {
+  await open(anna, 'concepts')
+  const creators = anna.locator('[data-test="cv-tab-creators"]')
+  const scripts = anna.locator('[data-test="cv-tab-scripts"]')
+  await expect(creators).toBeVisible()
+  await expect(scripts).toBeVisible()
+  await expect(creators).not.toHaveText(await scripts.innerText())
+  await creators.click()
+  await expect(anna.locator('[data-test="cv-creator"]').first()).toBeVisible()
+  await expect(anna.locator('[data-test="cv-script"]')).toHaveCount(0)
+  await scripts.click()
+  await expect(anna.locator('[data-test="cv-script-pick"]').first()).toBeVisible()
+  await expect(anna.locator('[data-test="cv-creator"]')).toHaveCount(0)
+})
+
 test('a script: request changes needs a reason; a section can be approved or sent back', async () => {
   await open(anna, 'scripts')
   await anna.locator('[data-test="cv-script-pick"]').first().click()
@@ -521,6 +536,58 @@ test('D1: sharing switched off while writing: the typed text is not thrown away,
   await concept(anna, 'Late-night Bites').locator('[data-test="cv-answer-cancel"]').click()
 })
 
+test('D1: a newer copy sent while the person was writing: nothing is written, the notice says so, the typed text is kept; the notice reads on a phone', async () => {
+  const text = 'D1 typed before a newer copy was sent'
+  for (const [w, h] of [
+    [1600, 900],
+    [390, 844],
+  ] as const) {
+    await anna.setViewportSize({ width: w, height: h })
+    await open(anna, 'concepts')
+    const card = concept(anna, 'Late-night Bites')
+    const bar = card.locator('[data-test="cv-answer"]')
+    if ((await bar.getAttribute('data-standing')) !== 'awaiting') {
+      await card.locator('[data-test="cv-answer-undo"]').click()
+      await expect(bar).toHaveAttribute('data-standing', 'awaiting')
+    }
+    await card.locator('[data-test="cv-answer-negative"]').click()
+    await card.locator('[data-test="cv-answer-reason"]').fill(text)
+    const list = await agent.send('GET', `${waveBase(I)}/strategy/concepts?market=${sk}`)
+    const rows = (list.json['data'] ?? []) as Array<{ id: string; attributes: { title: string } }>
+    const ulid = rows.find((r) => r.attributes.title === 'Late-night Bites')?.id ?? ''
+    expect(ulid, JSON.stringify(list).slice(0, 300)).not.toBe('')
+    // A copy is only new when the live text changed since the last one.
+    const edit = await agent.send('PATCH', `${waveBase(I)}/strategy/concepts/${ulid}`, {
+      hook: `Hungry at midnight? One tap. (${w})`,
+    })
+    expect(edit.status).toBe(200)
+    const sent = await agent.send('POST', `${waveBase(I)}/strategy/concepts/${ulid}/send`)
+    expect(sent.status).toBe(200)
+    await card.locator('[data-test="cv-answer-send"]').click()
+    const notice = concept(anna, 'Late-night Bites').locator('[data-test="cv-answer-notice"]')
+    await expect(notice).toContainText('A newer version was sent while you were reading')
+    await expect(
+      concept(anna, 'Late-night Bites').locator('[data-test="cv-answer-reason"]'),
+    ).toHaveValue(text)
+    // "It is shown now": the card carries the newer text.
+    await expect(concept(anna, 'Late-night Bites')).toContainText(`One tap. (${w})`)
+    // Nothing was written: the standing is still "awaiting".
+    await expect(
+      concept(anna, 'Late-night Bites').locator('[data-test="cv-answer"]'),
+    ).toHaveAttribute('data-standing', 'awaiting')
+    // On a phone the notice and the buttons stay inside the screen and do not overlap.
+    const fits = await anna.evaluate(() => {
+      const n = document.querySelector('[data-test="cv-answer-notice"]') as HTMLElement
+      const r = n.getBoundingClientRect()
+      return r.left >= 0 && r.right <= window.innerWidth && n.scrollWidth <= n.clientWidth + 1
+    })
+    expect(fits, `the notice fits at ${w}`).toBe(true)
+    await both(anna, `d1-newer-version-${w}`)
+    await concept(anna, 'Late-night Bites').locator('[data-test="cv-answer-cancel"]').click()
+  }
+  await anna.setViewportSize({ width: 1600, height: 900 })
+})
+
 test("A3: the picture viewer's close button is on top and clickable at 1600 and 390, with and without comments; Escape returns the focus", async () => {
   for (const [w, h] of [
     [1600, 900],
@@ -541,6 +608,19 @@ test("A3: the picture viewer's close button is on top and clickable at 1600 and 
       return hit === el || el.contains(hit)
     })
     expect(onTop, `close button is the top element at ${w}`).toBe(true)
+    // It also sits in a band of its own: it overlaps neither the picture nor the comments panel.
+    const closeBox = (await close.boundingBox())!
+    const clear = async (sel: string): Promise<void> => {
+      const b = (await viewer.locator(sel).boundingBox())!
+      const overlap =
+        closeBox.x < b.x + b.width &&
+        closeBox.x + closeBox.width > b.x &&
+        closeBox.y < b.y + b.height &&
+        closeBox.y + closeBox.height > b.y
+      expect(overlap, `close button overlaps ${sel} at ${w}`).toBe(false)
+    }
+    await clear('[data-test="cv-viewer-stage"]')
+    await clear('[data-test="cv-viewer-comments"]')
     await expect
       .poll(() =>
         viewer

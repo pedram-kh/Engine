@@ -398,11 +398,23 @@ test('B1, B2, B4, A4, C6: the agency comments are grouped under headings, the ba
 
   // C6: one status pill (not a pill per thing), the number on one line, a normal Send button.
   const number = one.locator('[data-test="concept-number"]')
-  const lineHeight = await number.evaluate((e) => parseFloat(getComputedStyle(e).lineHeight) || 16)
-  expect((await number.boundingBox())!.height).toBeLessThan(lineHeight * 2.2)
+  // The words "CONCEPT 1" sit on ONE line: the text's own line boxes (a range over it) number one.
+  const lines = await number.evaluate((e) => {
+    const r = document.createRange()
+    r.selectNodeContents(e)
+    return new Set([...r.getClientRects()].map((x) => Math.round(x.top))).size
+  })
+  expect(lines, 'the concept number is on one line').toBe(1)
+  // One status pill per card: the usual one, or the amber "changed since approval" one, never both. Checked on every card.
+  for (const c of await page.locator('[data-test^="concept-card-"]').all()) {
+    expect(
+      await c.locator('[data-test="concept-status"], [data-test="concept-pill-changed"]').count(),
+    ).toBe(1)
+  }
   expect(
-    await one.locator('[data-test="concept-status"], [data-test="concept-pill-changed"]').count(),
-  ).toBe(1)
+    await page.locator('[data-test="concept-pill-changed"]').count(),
+    'one card reads "changed since approval"',
+  ).toBeGreaterThan(0)
 
   // B2: the badge on the whole concept shows how many comments are open on it.
   const whole = one.locator('[data-test="cv-badge"][data-part="whole"]').first()
