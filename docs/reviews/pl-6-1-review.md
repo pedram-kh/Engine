@@ -69,3 +69,14 @@ Next step: S4, after that decision.
 
 - The next difference was the mail text: it starts with the application name, "Catalyst Engine" in the golden file (recorded with my `.env`) and "Laravel" in CI, which has an empty `.env`. So all three failures had one cause: the test compared values that come from the machine it runs on (a random slug, a table's physical order, the `.env`), not from the code.
 - **Fix.** The run pins `app.name` to the recorded value. This time I reproduced CI's setup before pushing: an empty `.env` as in the CI workflow, and the module folders Admin to Strategy in one process on sqlite: 5,068 passed, 80 skipped. With the pin switched off, 5 of the 7 S10 tests fail (as in CI); switched on, all pass. (The same run on Postgres with an empty `.env` could not connect from this Mac because the database login is in my `.env`; the CI Postgres job has its own settings, so it is the CI run that tests that case.)
+
+## CI result for Stage 1 (2026-12-02)
+
+| Run id      | Tip        | Result                                                                                                                                                                      |
+| ----------- | ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 46893722227 | `fb638e6a` | red: Backend (Postgres) and Backend (SQLite), five S10 tests (random brand slug)                                                                                            |
+| 46900343903 | `69c5a4ee` | red: same two jobs, same five tests (slug in the website address)                                                                                                           |
+| 46910633283 | `183a6303` | red: same two jobs, same five tests (application name in the mail text)                                                                                                     |
+| 46917333262 | `8fe3ad07` | green, all eight jobs: Backend Postgres 21m42s, Backend SQLite 13m33s, Frontend 10m49s, Portal 45s, Backend quick 2m42s, E2E portal 7m21s, E2E admin 5m45s, E2E main 25m57s |
+
+Suites that only CI ran: the whole Pest suite on both engines, the whole Vitest suites of `apps/main`, `apps/portal`, `apps/admin` and every package, the main, admin and portal Playwright suites in full. `pl61_test` and `pl61_e2e` are dropped.
