@@ -13,6 +13,7 @@ use App\Modules\Messaging\Features\MessagesV2EditSearchEnabled;
 use App\Modules\Messaging\Features\MessagesV2InboxEnabled;
 use App\Modules\Portal\Features\PortalEnabled;
 use App\Modules\Strategy\Features\CreatorsScriptsEnabled;
+use App\Modules\Strategy\Features\HandoffEnabled;
 use App\Modules\Strategy\Features\StrategyEnabled;
 use App\Modules\Waves\Features\WavesEnabled;
 use Illuminate\Http\JsonResponse;
@@ -71,6 +72,7 @@ final class SetFeatureFlagController
         CreatorsScriptsEnabled::NAME,
         // PL-4.1 — OFF at deploy; the portal and agency Client access E2E legs drive it on, then off.
         PortalEnabled::NAME,
+        HandoffEnabled::NAME, // PL-6.1: the hand-off E2E legs arm it (a reviewed entry).
     ];
 
     public function store(Request $request, string $name): JsonResponse

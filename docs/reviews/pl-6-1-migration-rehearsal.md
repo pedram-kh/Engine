@@ -25,4 +25,13 @@ Tested with foreign-key triggers off (`session_replication_role = replica`, thro
 
 ## Second table: `assignment_candidate_markers` (migration `2026_12_02_100006`)
 
-Added with the rulings R-A to R-G (wave candidates, hidden applicants, `confirmed_at` for PL-6.2). New empty table, no existing table altered; same shape of foreign keys (`agencies`, `campaign_assignments`, `creators`) and the same `SET LOCAL lock_timeout = '5s'`, so the lock picture is the one measured above for those three tables. **The locks of this second migration were NOT measured separately** (not run: the first rehearsal is the evidence for the pattern). It applied cleanly through `migrate:fresh` on `pl61_test` during the Postgres test runs. Its two CHECK constraints (reason known; `revealed_at` and `reveal_reason` together) and the notices table's 500-character CHECK are now a Pest test (`Pl61SchemaPostgresTest`, Postgres only, skipped on sqlite): 2 passed on `pl61_test`.
+Added with the rulings R-A to R-G (wave candidates, hidden applicants, `confirmed_at` for PL-6.2). New empty table, no existing table altered; same shape of foreign keys (`agencies`, `campaign_assignments`, `creators`) and the same `SET LOCAL lock_timeout = '5s'`, so the lock picture is the one measured above for those three tables. **Locks measured on `pl61_test`** (`up()` inside one transaction, `pg_locks` read for the same backend before the rollback; the table was absent before, absent after the rollback, then created by `migrate:fresh`):
+
+| Table                                | Locks held during the migration                                                     |
+| ------------------------------------ | ----------------------------------------------------------------------------------- |
+| `assignment_candidate_markers` (new) | AccessExclusive, AccessShare, Share, ShareRowExclusive (its own creation and index) |
+| `agencies`                           | AccessShare, RowShare, ShareRowExclusive (FK referenced table)                      |
+| `campaign_assignments`               | AccessShare, RowShare, ShareRowExclusive                                            |
+| `creators`                           | AccessShare, RowShare, ShareRowExclusive                                            |
+
+All granted at once (empty throwaway database, no concurrent writer). `lock_timeout` inside the transaction: **5s**. `up()` took 17 ms. No ACCESS EXCLUSIVE lock on any existing table (it is held only on the table being created). A concurrent-writer case was not rehearsed. It applied cleanly through `migrate:fresh` on `pl61_test` during the Postgres test runs. Its two CHECK constraints (reason known; `revealed_at` and `reveal_reason` together) and the notices table's 500-character CHECK are now a Pest test (`Pl61SchemaPostgresTest`, Postgres only, skipped on sqlite): 2 passed on `pl61_test`.
