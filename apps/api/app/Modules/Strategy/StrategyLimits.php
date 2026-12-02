@@ -88,6 +88,9 @@ final class StrategyLimits
     /** PL-3.1 (Q10): creators per market and per wave; (Q1) the slot code. */
     public const CREATORS_PER_MARKET = 30;
 
+    /** PL-6.1 ruling 9: the optional note of a "not selected" (plain text, characters). Also the database CHECK. */
+    public const NOT_SELECTED_NOTE_MAX = 500;
+
     public const CREATORS_PER_WAVE = 100;
 
     public const CREATOR_SLOT_CODE_MIN = 2;

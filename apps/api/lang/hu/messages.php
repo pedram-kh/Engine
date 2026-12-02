@@ -37,4 +37,7 @@ return [
         'body_relationship' => ':sender (:counterparty) új üzenetet küldött.',
         'cta' => 'Beszélgetés megnyitása',
     ],
+
+    // PL-6.1 (P2): the agency may not write to a creator who has not been told yet.
+    'creator_not_revealed' => 'Ezt az alkotót még nem értesítették. Akkor hall Önről, amikor a brief elmegy, vagy amikor Ön közli vele, hogy nem őt választották.',
 ];

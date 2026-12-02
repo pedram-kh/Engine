@@ -21,6 +21,10 @@ return [
         'title' => 'Povabilo kot kandidat',
         'body' => 'S pridržkom odobritve blagovne znamke: :campaign_name',
     ],
+    'assignment_not_selected' => [
+        'title' => 'Novica o kampanji',
+        'body' => 'Za to kampanjo niste bili izbrani: :campaign_name',
+    ],
     'assignment_revision_requested' => [
         'title' => 'Zahtevani popravki',
         'body' => 'Zahtevane spremembe osnutka: :campaign_name',

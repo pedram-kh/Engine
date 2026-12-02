@@ -37,4 +37,7 @@ return [
         'body_relationship' => ':sender iš :counterparty atsiuntė jums naują pranešimą.',
         'cta' => 'Atidaryti pokalbį',
     ],
+
+    // PL-6.1 (P2): the agency may not write to a creator who has not been told yet.
+    'creator_not_revealed' => 'Šiam kūrėjui dar nepranešta. Jis išgirs iš jūsų, kai bus išsiųstas brief arba kai pasakysite, kad jis nebuvo pasirinktas.',
 ];

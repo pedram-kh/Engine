@@ -97,6 +97,13 @@ return [
                 'cta' => 'Žiūrėti kampaniją',
             ],
         ],
+        'not_selected' => [
+            'email' => [
+                'subject' => 'Naujienos apie :campaign',
+                'body' => 'Yra naujienų apie „:campaign“. Jūsų nepasirinko šiai kampanijai. Atidarykite programėlę, kad pamatytumėte.',
+                'cta' => 'Peržiūrėti naujieną',
+            ],
+        ],
         'invite_received' => [
             'email' => [
                 'subject_fresh' => 'Turite naują pasiūlymą kampanijai :campaign',

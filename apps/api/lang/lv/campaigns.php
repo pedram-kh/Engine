@@ -97,6 +97,13 @@ return [
                 'cta' => 'Skatīt kampaņu',
             ],
         ],
+        'not_selected' => [
+            'email' => [
+                'subject' => 'Jaunumi par :campaign',
+                'body' => 'Ir jaunumi par „:campaign“. Jūs netikāt izvēlēts šai kampaņai. Atveriet lietotni, lai redzētu.',
+                'cta' => 'Skatīt jaunumu',
+            ],
+        ],
         'invite_received' => [
             'email' => [
                 'subject_fresh' => 'Jums ir jauns piedāvājums priekš :campaign',

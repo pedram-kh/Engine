@@ -392,7 +392,8 @@ final class CreatorJobBoardController
             ->withoutGlobalScope(BelongsToAgencyScope::class)
             // PL-6.1 R-C: an application the agency accepted on a wave campaign reads exactly as it did before the agency
             // acted (`pending`) for as long as the candidate has not been revealed to the creator.
-            ->selectRaw("case when exists (select 1 from assignment_candidate_markers m join campaign_assignments a on a.id = m.assignment_id where a.campaign_id = campaign_applications.campaign_id and a.creator_id = campaign_applications.creator_id and m.hidden = true and m.revealed_at is null) then 'pending' else campaign_applications.status end as status")
+            // After "not selected" (R-F) it reads `rejected`: the ordinary "not selected" outcome, never `accepted`.
+            ->selectRaw("case when exists (select 1 from assignment_candidate_markers m join campaign_assignments a on a.id = m.assignment_id where a.campaign_id = campaign_applications.campaign_id and a.creator_id = campaign_applications.creator_id and m.hidden = true and m.revealed_at is null) then 'pending' when exists (select 1 from assignment_candidate_markers m join campaign_assignments a on a.id = m.assignment_id where a.campaign_id = campaign_applications.campaign_id and a.creator_id = campaign_applications.creator_id and m.hidden = true and m.reveal_reason = 'not_selected') then 'rejected' else campaign_applications.status end as status")
             ->whereColumn('campaign_applications.campaign_id', 'campaigns.id')
             ->where('campaign_applications.creator_id', $creator->id)
             ->limit(1);

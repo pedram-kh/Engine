@@ -156,6 +156,8 @@ final class Selections
                 })),
             new Selection('campaign_applications.note', 'campaign_applications', Disposition::Anon, '4c', 'applications still holding the creator\'s pitch',
                 fn (SubjectSet $s, ConnectionInterface $db): Builder => $db->table('campaign_applications')->where('creator_id', $s->creatorId)->whereNotNull('note')),
+            new Selection('assignment_not_selected_notices.note', 'assignment_not_selected_notices', Disposition::Anon, '4c', 'notes the agency wrote to the creator with "not selected"',
+                fn (SubjectSet $s, ConnectionInterface $db): Builder => $db->table('assignment_not_selected_notices')->where('creator_id', $s->creatorId)->whereNotNull('note')),
             new Selection('wave_creator_decisions.free_text', 'wave_creator_decisions', Disposition::Anon, '4c', 'client decisions on the creator that still hold a note or a comment',
                 fn (SubjectSet $s, ConnectionInterface $db): Builder => $db->table('wave_creator_decisions')
                     ->whereIn('wave_creator_id', fn (Builder $q) => $q->select('id')->from('wave_creators')->where('creator_id', $s->creatorId))

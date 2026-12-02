@@ -97,6 +97,13 @@ return [
                 'cta' => 'Campagne bekijken',
             ],
         ],
+        'not_selected' => [
+            'email' => [
+                'subject' => 'Een update over :campaign',
+                'body' => 'Er is een update over ":campaign". Je bent niet geselecteerd voor deze campagne. Open de app om het te zien.',
+                'cta' => 'Bekijk de update',
+            ],
+        ],
         'invite_received' => [
             'email' => [
                 'subject_fresh' => 'Je hebt een nieuw aanbod voor :campaign',

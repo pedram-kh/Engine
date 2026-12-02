@@ -38,4 +38,7 @@ return [
         'body_relationship' => ':sender iz :counterparty vam je poslal(a) novo sporočilo.',
         'cta' => 'Odpri pogovor',
     ],
+
+    // PL-6.1 (P2): the agency may not write to a creator who has not been told yet.
+    'creator_not_revealed' => 'Temu ustvarjalcu še ni bilo sporočeno. Slišal bo od vas, ko bo poslan brief ali ko mu sporočite, da ni bil izbran.',
 ];

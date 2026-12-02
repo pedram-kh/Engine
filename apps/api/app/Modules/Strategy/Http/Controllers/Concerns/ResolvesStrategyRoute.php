@@ -7,6 +7,7 @@ namespace App\Modules\Strategy\Http\Controllers\Concerns;
 use App\Core\Errors\ErrorResponse;
 use App\Modules\Agencies\Models\Agency;
 use App\Modules\Brands\Models\Brand;
+use App\Modules\Strategy\Features\HandoffEnabled;
 use App\Modules\Strategy\Features\StrategyEnabled;
 use App\Modules\Strategy\Services\StrategyRuleViolation;
 use App\Modules\Waves\Models\Wave;
@@ -24,6 +25,16 @@ trait ResolvesStrategyRoute
     private function flagOff(Request $request): ?JsonResponse
     {
         if (StrategyEnabled::active()) {
+            return null;
+        }
+
+        return ErrorResponse::single($request, Response::HTTP_NOT_FOUND, 'not_found', 'Not found.');
+    }
+
+    /** PL-6.1: the hand-off routes need the hand-off flag and the four before it; any off is a 404. */
+    private function handoffOff(Request $request): ?JsonResponse
+    {
+        if (HandoffEnabled::prerequisites() && HandoffEnabled::active()) {
             return null;
         }
 

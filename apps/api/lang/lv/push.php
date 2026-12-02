@@ -21,6 +21,10 @@ return [
         'title' => 'Uzaicinājums kā kandidātam',
         'body' => 'Ja zīmols to apstiprinās: :campaign_name',
     ],
+    'assignment_not_selected' => [
+        'title' => 'Kampaņas jaunumi',
+        'body' => 'Netika izvēlēts šai kampaņai: :campaign_name',
+    ],
     'assignment_revision_requested' => [
         'title' => 'Pieprasīti labojumi',
         'body' => 'Pieprasītas izmaiņas jūsu melnrakstā: :campaign_name',

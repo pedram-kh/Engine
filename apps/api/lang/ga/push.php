@@ -21,6 +21,10 @@ return [
         'title' => 'Cuireadh mar iarrthóir',
         'body' => 'Faoi réir cheadú an bhranda: :campaign_name',
     ],
+    'assignment_not_selected' => [
+        'title' => 'Nuashonrú feachtais',
+        'body' => 'Níor roghnaíodh don fheachtas seo: :campaign_name',
+    ],
     'assignment_revision_requested' => [
         'title' => 'Athruithe iarrtha',
         'body' => 'Iarradh athruithe ar do dhréacht: :campaign_name',

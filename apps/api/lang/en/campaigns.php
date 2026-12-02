@@ -107,6 +107,13 @@ return [
         // creator's own counter (kickoff Q4) — the latter two share the
         // `re_offer` copy, since the creator's experience is identical either
         // way.
+        'not_selected' => [
+            'email' => [
+                'subject' => 'An update on :campaign',
+                'body' => 'There is an update on ":campaign". You were not selected for this campaign. Open the app to see it.',
+                'cta' => 'View the update',
+            ],
+        ],
         'invite_received' => [
             'email' => [
                 'subject_fresh' => 'You have a new offer for :campaign',

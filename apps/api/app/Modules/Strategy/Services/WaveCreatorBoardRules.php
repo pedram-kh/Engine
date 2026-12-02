@@ -34,6 +34,8 @@ final class WaveCreatorBoardRules
 
     public const TRIGGER_REMOVE = 'remove';
 
+    public const TRIGGER_NOT_SELECTED = 'not_selected';
+
     public const CARD_NOT_MOVED_BEYOND_SELECTED = 'beyond_selected';
 
     /**
@@ -95,6 +97,25 @@ final class WaveCreatorBoardRules
     }
 
     /** Row 17: refused BEFORE anything is written. */
+    /** The stage key of the creator's card in this wave's campaign, or null when there is no card (PL-6.1). */
+    public static function stageOf(Wave $locked, WaveCreator $slot): ?string
+    {
+        $found = self::cardOf($locked, $slot);
+
+        return $found === null ? null : $found[1]->column?->stage_key;
+    }
+
+    /** PL-6.1 "not selected": the card goes to Dropped (the card face reads the assignment's reason, not a column name). */
+    public static function drop(Wave $locked, WaveCreator $slot, ?User $actor): void
+    {
+        $found = self::cardOf($locked, $slot);
+        if ($found === null) {
+            return;
+        }
+        [$assignment, $card] = $found;
+        self::move($locked, $slot, $assignment, $card, 'dropped', 'wave_creator.not_selected', self::TRIGGER_NOT_SELECTED, $actor);
+    }
+
     public static function assertRemovable(Wave $locked, WaveCreator $slot): void
     {
         $found = self::cardOf($locked, $slot);

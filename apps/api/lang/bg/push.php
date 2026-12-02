@@ -21,6 +21,10 @@ return [
         'title' => 'Покана като кандидат',
         'body' => 'При условие че марката одобри: :campaign_name',
     ],
+    'assignment_not_selected' => [
+        'title' => 'Новини за кампания',
+        'body' => 'Не сте избрани за тази кампания: :campaign_name',
+    ],
     'assignment_revision_requested' => [
         'title' => 'Заявени корекции',
         'body' => 'Заявени промени по вашата чернова: :campaign_name',

@@ -21,6 +21,10 @@ return [
         'title' => 'Inbjudan som kandidat',
         'body' => 'Med förbehåll för varumärkets godkännande: :campaign_name',
     ],
+    'assignment_not_selected' => [
+        'title' => 'Kampanjbesked',
+        'body' => 'Inte vald för den här kampanjen: :campaign_name',
+    ],
     'assignment_revision_requested' => [
         'title' => 'Ändringar begärda',
         'body' => 'Ändringar begärda i ditt utkast: :campaign_name',

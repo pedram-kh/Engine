@@ -314,6 +314,10 @@ enum AuditAction: string
     // contract yet. NOT a transition (the status does not move), so it is logged
     // by AssignmentOfferEditor and never goes through the state machine.
     case AssignmentOfferEdited = 'assignment.offer_edited';
+    // PL-6.1 — the agency told a wave candidate they were NOT SELECTED. A transition of its own (the assignment ends with the reason
+    // `not_selected`); deliberately not `assignment.cancelled`, which erasure and the Dropped automation key on. Payload: ids and
+    // codes only, `has_note` as a boolean, never the note.
+    case AssignmentNotSelected = 'assignment.not_selected';
     case AssignmentPostedByCreator = 'assignment.posted_by_creator';
     case AssignmentLiveVerified = 'assignment.live_verified';
     // Verification-resolution chunk — the agency's resolution of a FAILED

@@ -626,6 +626,36 @@ final class CampaignAssignmentStateMachine
     }
 
     /**
+     * PL-6.1 ruling 7: the agency's "NOT SELECTED" on a wave candidate. An ending of its own: it does NOT go through `cancel()`
+     * (whose audit verb erasure, the Dropped automation and the erasure notice key on). Legal from invited, countered, accepted and
+     * contracted (a wave candidate sits in `contracted` without a contract); everything later or already ended is refused. The
+     * caller (the wave service) checks the contract, the card and the client's answer under the wave lock.
+     *
+     * @param  array<string, mixed>  $context  literal keys, ids and codes only (the audit payload)
+     */
+    public function endNotSelected(CampaignAssignment $assignment, User $actor, array $context = []): CampaignAssignment
+    {
+        $this->assertSource(
+            $assignment,
+            [AssignmentStatus::Invited, AssignmentStatus::Countered, AssignmentStatus::Accepted, AssignmentStatus::Contracted],
+            AssignmentStatus::Cancelled,
+        );
+
+        return $this->commit(
+            $assignment,
+            AssignmentStatus::Cancelled,
+            AuditAction::AssignmentNotSelected,
+            $actor,
+            mutate: function (CampaignAssignment $a) use ($actor): void {
+                $a->cancelled_at = now();
+                $a->cancelled_reason = CampaignAssignment::CANCELLED_REASON_NOT_SELECTED;
+                $a->cancelled_by_user_id = $actor->id;
+            },
+            context: ['reason' => CampaignAssignment::CANCELLED_REASON_NOT_SELECTED] + $context,
+        );
+    }
+
+    /**
      * @param  list<AssignmentStatus>  $allowedFrom
      */
     private function assertSource(CampaignAssignment $assignment, array $allowedFrom, AssignmentStatus $to): void

@@ -21,6 +21,10 @@ return [
         'title' => 'Pozvánka ako kandidát',
         'body' => 'S výhradou schválenia značky: :campaign_name',
     ],
+    'assignment_not_selected' => [
+        'title' => 'Novinky ku kampani',
+        'body' => 'Pre túto kampaň nevybraní: :campaign_name',
+    ],
     'assignment_revision_requested' => [
         'title' => 'Vyžiadané úpravy',
         'body' => 'Vyžiadané zmeny vášho konceptu: :campaign_name',

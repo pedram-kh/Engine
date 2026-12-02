@@ -9,6 +9,7 @@ use App\Modules\Campaigns\Enums\CampaignStatus;
 use App\Modules\Campaigns\Models\Campaign;
 use App\Modules\Creators\Features\CampaignBrandExclusivityEnabled;
 use App\Modules\Creators\Models\Creator;
+use App\Modules\Strategy\Features\HandoffEnabled;
 use Illuminate\Database\Eloquent\Builder as EloquentBuilder;
 use Illuminate\Database\Query\Builder as QueryBuilder;
 use Illuminate\Support\Carbon;
@@ -160,20 +161,26 @@ final class BrandExclusivity
         $completed = $this->statuses(static fn (AssignmentStatus $s): bool => $s->isCompletedForExclusivity());
         $today = Carbon::now('UTC')->toDateString();
 
-        return $query
+        $query
             ->from('campaign_assignments as a')
             ->join('campaigns as z', 'z.id', '=', 'a.campaign_id')
             ->join('campaign_exclusive_brands as x', 'x.campaign_id', '=', 'z.id')
             ->whereNull('a.deleted_at')
             ->whereNull('z.deleted_at')
-            ->whereIn('a.status', $selected)
-            // PL-6.1 ruling 6: a wave candidate holds no exclusivity until "Confirmed" (`confirmed_at`, PL-6.2). Data, not a flag:
-            // an assignment without a candidate marker (every normal campaign) is unaffected.
-            ->whereNotExists(static function (QueryBuilder $m): void {
+            ->whereIn('a.status', $selected);
+
+        // PL-6.1 ruling 6 (P1): a wave candidate holds no exclusivity until "Confirmed" (`confirmed_at`, PL-6.2). The blocking rows
+        // are OTHER campaigns, so the type of the campaign being acted on cannot decide this; the hand-off flag does. Flag off (the
+        // default, and every normal installation): this is the SQL of the pushed tip, byte for byte. Flag on: candidates are skipped.
+        if (HandoffEnabled::active()) {
+            $query->whereNotExists(static function (QueryBuilder $m): void {
                 $m->selectRaw('1')->from('assignment_candidate_markers as m')
                     ->whereColumn('m.assignment_id', 'a.id')
                     ->whereNull('m.confirmed_at');
-            })
+            });
+        }
+
+        return $query
             ->where('z.status', '<>', CampaignStatus::Cancelled->value)
             ->where(function (QueryBuilder $rule) use ($completed, $today): void {
                 // Date set: the date wins.

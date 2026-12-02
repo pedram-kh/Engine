@@ -8,7 +8,6 @@ use App\Modules\Audit\Enums\AuditAction;
 use App\Modules\Campaigns\Events\AssignmentTransitioned;
 use App\Modules\Messaging\Services\MessageService;
 use App\Modules\Messaging\Services\MessageThreadService;
-use App\Modules\Strategy\Support\WaveWording;
 
 /**
  * Writes a system message into the assignment's thread on curated lifecycle
@@ -98,8 +97,7 @@ final class WriteSystemMessage
         if (
             $event->action === AuditAction::AssignmentContracted
             && $event->assignment->contract_id === null
-            && ($campaign = $event->assignment->campaign) !== null
-            && WaveWording::applies($campaign)
+            && ($event->context['wave'] ?? false) === true
         ) {
             return self::CONTRACTED_AS_CANDIDATE_KEY;
         }

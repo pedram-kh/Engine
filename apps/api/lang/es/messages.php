@@ -38,4 +38,7 @@ return [
         'body_relationship' => ':sender de :counterparty te ha enviado un nuevo mensaje.',
         'cta' => 'Abrir la conversación',
     ],
+
+    // PL-6.1 (P2): the agency may not write to a creator who has not been told yet.
+    'creator_not_revealed' => 'A este creador aún no se le ha avisado. Sabrá de ti cuando se envíe el briefing o cuando le digas que no ha sido seleccionado.',
 ];

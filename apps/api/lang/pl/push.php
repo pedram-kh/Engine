@@ -21,6 +21,10 @@ return [
         'title' => 'Zaproszenie jako kandydata',
         'body' => 'Z zastrzeżeniem akceptacji marki: :campaign_name',
     ],
+    'assignment_not_selected' => [
+        'title' => 'Aktualizacja kampanii',
+        'body' => 'Nie wybrano do tej kampanii: :campaign_name',
+    ],
     'assignment_revision_requested' => [
         'title' => 'Poproszono o poprawki',
         'body' => 'Poproszono o zmiany w szkicu: :campaign_name',

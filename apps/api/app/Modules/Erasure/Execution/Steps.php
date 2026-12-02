@@ -62,6 +62,7 @@ final class Steps
             // 4c rows an agency holds
             'agency_creator_relations.invitation' => $anon,
             'campaign_applications.note' => $anon,
+            'assignment_not_selected_notices.note' => $anon,
             'wave_creator_decisions.free_text' => $anon,
             'wave_script_decisions.free_text' => $anon,
             'wave_client_comments.creator_text' => $anon,

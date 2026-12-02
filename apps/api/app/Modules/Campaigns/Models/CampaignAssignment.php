@@ -96,6 +96,9 @@ final class CampaignAssignment extends Model
      */
     public const string CANCELLED_REASON_CREATOR_ERASED = 'creator_account_erased';
 
+    /** PL-6.1: the agency told a wave candidate they were not selected. The one reason a creator may be invited again after (S8). */
+    public const string CANCELLED_REASON_NOT_SELECTED = 'not_selected';
+
     /**
      * @var list<string>
      */

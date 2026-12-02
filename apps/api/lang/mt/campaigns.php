@@ -97,6 +97,13 @@ return [
                 'cta' => 'Ara l-kampanja',
             ],
         ],
+        'not_selected' => [
+            'email' => [
+                'subject' => 'Aġġornament dwar :campaign',
+                'body' => 'Hemm aġġornament dwar ":campaign". Ma ntgħażiltx għal din il-kampanja. Iftaħ l-app biex tarah.',
+                'cta' => 'Ara l-aġġornament',
+            ],
+        ],
         'invite_received' => [
             'email' => [
                 'subject_fresh' => 'Għandek offerta ġdida għal :campaign',

@@ -97,6 +97,13 @@ return [
                 'cta' => 'Wyświetl kampanię',
             ],
         ],
+        'not_selected' => [
+            'email' => [
+                'subject' => 'Aktualizacja dotycząca :campaign',
+                'body' => 'Jest aktualizacja dotycząca „:campaign”. Nie zostałeś wybrany do tej kampanii. Otwórz aplikację, aby ją zobaczyć.',
+                'cta' => 'Zobacz aktualizację',
+            ],
+        ],
         'invite_received' => [
             'email' => [
                 'subject_fresh' => 'Masz nową ofertę dla :campaign',

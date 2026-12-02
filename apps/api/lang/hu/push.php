@@ -21,6 +21,10 @@ return [
         'title' => 'Meghívó jelöltként',
         'body' => 'A márka jóváhagyásától függően: :campaign_name',
     ],
+    'assignment_not_selected' => [
+        'title' => 'Kampányhír',
+        'body' => 'Nem választották ki erre a kampányra: :campaign_name',
+    ],
     'assignment_revision_requested' => [
         'title' => 'Módosítást kértek',
         'body' => 'Módosítást kértek a vázlatodhoz: :campaign_name',

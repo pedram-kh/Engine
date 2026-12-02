@@ -97,6 +97,13 @@ return [
                 'cta' => 'Vedi la campagna',
             ],
         ],
+        'not_selected' => [
+            'email' => [
+                'subject' => 'Aggiornamento su :campaign',
+                'body' => 'C\'è un aggiornamento su «:campaign». Non sei stato selezionato per questa campagna. Apri l\'app per vederlo.',
+                'cta' => 'Vedi l\'aggiornamento',
+            ],
+        ],
         'invite_received' => [
             'email' => [
                 'subject_fresh' => 'Hai una nuova offerta per :campaign',

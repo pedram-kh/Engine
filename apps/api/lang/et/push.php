@@ -21,6 +21,10 @@ return [
         'title' => 'Kutse kandidaadina',
         'body' => 'Sõltub brändi heakskiidust: :campaign_name',
     ],
+    'assignment_not_selected' => [
+        'title' => 'Kampaania uudis',
+        'body' => 'Sellesse kampaaniasse ei valitud: :campaign_name',
+    ],
     'assignment_revision_requested' => [
         'title' => 'Paluti parandusi',
         'body' => 'Palutud muudatusi sinu mustandis: :campaign_name',

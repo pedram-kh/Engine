@@ -21,6 +21,10 @@ return [
         'title' => 'Uitnodiging als kandidaat',
         'body' => 'Onder voorbehoud van goedkeuring door het merk: :campaign_name',
     ],
+    'assignment_not_selected' => [
+        'title' => 'Campagne-update',
+        'body' => 'Niet geselecteerd voor deze campagne: :campaign_name',
+    ],
     'assignment_revision_requested' => [
         'title' => 'Aanpassingen gevraagd',
         'body' => 'Wijzigingen gevraagd voor je concept: :campaign_name',

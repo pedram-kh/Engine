@@ -21,6 +21,10 @@ return [
         'title' => 'Kvietimas kandidatu',
         'body' => 'Jei prekės ženklas pritars: :campaign_name',
     ],
+    'assignment_not_selected' => [
+        'title' => 'Kampanijos naujiena',
+        'body' => 'Nepasirinkta šiai kampanijai: :campaign_name',
+    ],
     'assignment_revision_requested' => [
         'title' => 'Paprašyta pataisymų',
         'body' => 'Paprašyta pakeisti jūsų juodraštį: :campaign_name',

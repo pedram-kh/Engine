@@ -54,6 +54,12 @@ final class WaveStrategyPolicy
         return CurrentAgencyRole::for($user) !== null;
     }
 
+    /** PL-6.1: tell a candidate they were not selected. Admin and manager only (staff: 403). */
+    public function notSelectCreators(User $user): bool
+    {
+        return CurrentAgencyRole::canManage($user);
+    }
+
     public function decideCreators(User $user): bool
     {
         return CurrentAgencyRole::canManage($user);

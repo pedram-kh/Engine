@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Modules\Strategy\Support;
 
 use App\Modules\Campaigns\Enums\AssignmentStatus;
+use App\Modules\Campaigns\Models\AssignmentNotSelectedNotice;
 use App\Modules\Campaigns\Models\Campaign;
 use App\Modules\Campaigns\Models\CampaignAssignment;
 
@@ -52,10 +53,19 @@ final class WaveCreatorWording
     /**
      * The additive keys a wave campaign's row carries. A normal campaign's row never has them.
      *
-     * @return array{wave_wording: true, wave_status: string}
+     * `not_selected_note` (the agency's optional personal note, plain text, shown in the app only) is present ONLY on a not-selected row.
+     *
+     * @return array<string, mixed>
      */
     public static function attributesFor(Campaign $campaign, CampaignAssignment $assignment): array
     {
-        return ['wave_wording' => true, 'wave_status' => self::status($assignment)];
+        $status = self::status($assignment);
+        $out = ['wave_wording' => true, 'wave_status' => $status];
+        if ($status === self::NOT_SELECTED) {
+            $out['not_selected_note'] = AssignmentNotSelectedNotice::query()
+                ->where('assignment_id', $assignment->id)->orderByDesc('id')->value('note');
+        }
+
+        return $out;
     }
 }

@@ -21,6 +21,10 @@ return [
         'title' => 'Pozivnica kao kandidat',
         'body' => 'Uz odobrenje brenda: :campaign_name',
     ],
+    'assignment_not_selected' => [
+        'title' => 'Novost o kampanji',
+        'body' => 'Niste odabrani za ovu kampanju: :campaign_name',
+    ],
     'assignment_revision_requested' => [
         'title' => 'Zatražene izmjene',
         'body' => 'Zatražene izmjene vašeg nacrta: :campaign_name',

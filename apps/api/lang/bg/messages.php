@@ -38,4 +38,7 @@ return [
         'body_relationship' => ':sender от :counterparty ви изпрати ново съобщение.',
         'cta' => 'Отвори разговора',
     ],
+
+    // PL-6.1 (P2): the agency may not write to a creator who has not been told yet.
+    'creator_not_revealed' => 'На този създател още не е казано. Той ще чуе от вас, когато брифът бъде изпратен или когато му съобщите, че не е избран.',
 ];

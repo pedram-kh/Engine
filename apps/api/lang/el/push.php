@@ -21,6 +21,10 @@ return [
         'title' => 'Πρόσκληση ως υποψήφιος',
         'body' => 'Με την επιφύλαξη της έγκρισης της επωνυμίας: :campaign_name',
     ],
+    'assignment_not_selected' => [
+        'title' => 'Ενημέρωση καμπάνιας',
+        'body' => 'Δεν επιλεγήκατε για αυτή την καμπάνια: :campaign_name',
+    ],
     'assignment_revision_requested' => [
         'title' => 'Ζητήθηκαν αναθεωρήσεις',
         'body' => 'Ζητήθηκαν αλλαγές στο προσχέδιό σας: :campaign_name',

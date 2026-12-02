@@ -6,6 +6,7 @@ namespace App\Modules\Messaging\Http\Controllers;
 
 use App\Core\Errors\ErrorResponse;
 use App\Modules\Agencies\Models\Agency;
+use App\Modules\Campaigns\Models\AssignmentCandidateMarker;
 use App\Modules\Campaigns\Models\Campaign;
 use App\Modules\Campaigns\Models\CampaignAssignment;
 use App\Modules\Identity\Models\User;
@@ -21,6 +22,7 @@ use App\Modules\Messaging\Models\MessageThread;
 use App\Modules\Messaging\Services\MessageAttachmentUploadService;
 use App\Modules\Messaging\Services\MessageService;
 use App\Modules\Messaging\Services\MessageThreadService;
+use App\Modules\Strategy\Support\WaveWording;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
@@ -98,6 +100,9 @@ final class AgencyMessageController
         $this->assertCampaignBelongsToAgency($campaign, $agency);
         $this->assertAssignmentBelongsToCampaign($assignment, $campaign);
         Gate::authorize('view', $campaign);
+        if ($hidden = $this->creatorNotRevealed($request, $campaign, $assignment)) {
+            return $hidden;
+        }
 
         /** @var User $viewer */
         $viewer = $request->user();
@@ -120,6 +125,9 @@ final class AgencyMessageController
         $this->assertCampaignBelongsToAgency($campaign, $agency);
         $this->assertAssignmentBelongsToCampaign($assignment, $campaign);
         Gate::authorize('message', $campaign);
+        if ($hidden = $this->creatorNotRevealed($request, $campaign, $assignment)) {
+            return $hidden;
+        }
 
         /** @var User $sender */
         $sender = $request->user();
@@ -152,6 +160,9 @@ final class AgencyMessageController
         $this->assertCampaignBelongsToAgency($campaign, $agency);
         $this->assertAssignmentBelongsToCampaign($assignment, $campaign);
         Gate::authorize('message', $campaign);
+        if ($hidden = $this->creatorNotRevealed($request, $campaign, $assignment)) {
+            return $hidden;
+        }
 
         return $this->attachmentInitResponse($request, $this->threads->forAssignment($assignment));
     }
@@ -161,6 +172,9 @@ final class AgencyMessageController
         $this->assertCampaignBelongsToAgency($campaign, $agency);
         $this->assertAssignmentBelongsToCampaign($assignment, $campaign);
         Gate::authorize('message', $campaign);
+        if ($hidden = $this->creatorNotRevealed($request, $campaign, $assignment)) {
+            return $hidden;
+        }
 
         return $this->attachmentCompleteResponse($request, $this->threads->forAssignment($assignment));
     }
@@ -170,6 +184,9 @@ final class AgencyMessageController
         $this->assertCampaignBelongsToAgency($campaign, $agency);
         $this->assertAssignmentBelongsToCampaign($assignment, $campaign);
         Gate::authorize('view', $campaign);
+        if ($hidden = $this->creatorNotRevealed($request, $campaign, $assignment)) {
+            return $hidden;
+        }
 
         /** @var User $viewer */
         $viewer = $request->user();
@@ -243,5 +260,22 @@ final class AgencyMessageController
         if ($assignment->campaign_id !== $campaign->id) {
             abort(404);
         }
+    }
+
+    /**
+     * PL-6.1 (P2): a wave applicant the agency accepted has not been told yet, so nothing may be written to, or opened for, them: no
+     * thread is started (opening one would create it), no message, no attachment. The campaign type is read first (a normal campaign
+     * costs nothing); only a wave campaign with the hand-off flag on reads the marker.
+     */
+    private function creatorNotRevealed(Request $request, Campaign $campaign, CampaignAssignment $assignment): ?JsonResponse
+    {
+        if (! WaveWording::applies($campaign)) {
+            return null;
+        }
+        if (! AssignmentCandidateMarker::query()->where('assignment_id', $assignment->id)->where('hidden', true)->whereNull('revealed_at')->exists()) {
+            return null;
+        }
+
+        return ErrorResponse::single($request, Response::HTTP_UNPROCESSABLE_ENTITY, 'message.creator_not_revealed', __('messages.creator_not_revealed'));
     }
 }

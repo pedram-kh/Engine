@@ -97,6 +97,13 @@ return [
                 'cta' => 'Kampány megtekintése',
             ],
         ],
+        'not_selected' => [
+            'email' => [
+                'subject' => 'Hír a következőről: :campaign',
+                'body' => 'Hír érkezett a(z) „:campaign” kampányról. Önt nem választották ki erre a kampányra. Nyissa meg az alkalmazást a megtekintéséhez.',
+                'cta' => 'Hír megtekintése',
+            ],
+        ],
         'invite_received' => [
             'email' => [
                 'subject_fresh' => 'Új ajánlata érkezett a(z) :campaign kampányhoz',

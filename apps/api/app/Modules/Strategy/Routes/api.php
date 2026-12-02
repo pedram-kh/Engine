@@ -76,6 +76,10 @@ Route::middleware(['auth:web', 'tenancy.agency', 'tenancy'])
         Route::get('creators/candidates', [WaveCreatorController::class, 'candidates'])->withTrashed()->name('waves.strategy.creators.candidates');
         Route::post('creators', [WaveCreatorController::class, 'store'])->withTrashed()->name('waves.strategy.creators.store');
         Route::patch('creators/{slot}', [WaveCreatorController::class, 'update'])->withTrashed()->name('waves.strategy.creators.update');
+        // PL-6.1 — "not selected" (admin, manager). Literal `not-selected` BEFORE `{slot}`. Needs the hand-off flag too (404).
+        Route::get('creators/not-selected/remaining', [WaveCreatorController::class, 'notSelectedRemaining'])->withTrashed()->name('waves.strategy.creators.not-selected.remaining');
+        Route::post('creators/not-selected', [WaveCreatorController::class, 'notSelectedMany'])->withTrashed()->name('waves.strategy.creators.not-selected.many');
+        Route::post('creators/{slot}/not-selected', [WaveCreatorController::class, 'notSelected'])->withTrashed()->name('waves.strategy.creators.not-selected');
         Route::post('creators/{slot}/replace', [WaveCreatorController::class, 'replace'])->withTrashed()->name('waves.strategy.creators.replace');
         Route::delete('creators/{slot}', [WaveCreatorController::class, 'destroy'])->withTrashed()->name('waves.strategy.creators.destroy');
         Route::get('creators/{slot}/decisions', [WaveCreatorController::class, 'decisionHistory'])->withTrashed()->name('waves.strategy.creators.decisions');

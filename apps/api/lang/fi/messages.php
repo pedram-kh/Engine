@@ -37,4 +37,7 @@ return [
         'body_relationship' => ':sender yritykseltä :counterparty lähetti sinulle uuden viestin.',
         'cta' => 'Avaa keskustelu',
     ],
+
+    // PL-6.1 (P2): the agency may not write to a creator who has not been told yet.
+    'creator_not_revealed' => 'Tälle tekijälle ei ole vielä kerrottu. Hän kuulee sinusta, kun brief lähetetään tai kun kerrot, ettei häntä valittu.',
 ];

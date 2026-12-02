@@ -22,3 +22,13 @@ Note on R-D: "remove the filter from one read at a time" does not apply as worde
 | S6 | A wave candidate holds no exclusivity before `confirmed_at` | exclusivity NOT EXISTS neutralised | 2 failed | restored |
 | S6 | An invited accept on a wave campaign writes the candidate marker | marker write off | 1 failed | restored |
 | S6 | The block guard is wave-only | guard applies to every campaign | 2 failed (normal and flag-off keep their block) | restored |
+| P1 | Exclusivity SQL has the candidate leg only with the hand-off flag on | leg added for every campaign | `Pl61ExclusivityParityTest` 1 failed (SQL has the leg with the flag off) | restored |
+| P2 | The agency cannot write to or open a hidden applicant's thread | guard off | 1 failed (send, open, attachments, read all went through) | restored |
+| S7 | After "not selected" an applicant reads `rejected`, never `accepted` | the `rejected` branch of the job-board CASE neutralised | 1 failed | restored |
+| S7 | "Not selected" has its own audit verb | the ending logged as `assignment.cancelled` | 6 failed | restored |
+| S7 | The card moves to Dropped | `WaveCreatorBoardRules::drop` removed | 1 failed | restored |
+| S7 | The client's share tick is removed | tick delete removed | 1 failed | restored |
+| S7 | Admin and manager only | policy returns true | 1 failed (staff got 200) | restored |
+| S7 | An applicant is revealed (the outcome only) | reveal update limited to 0 rows | 2 failed | restored |
+| S7 | The client-approved warning must be confirmed | check disabled | 1 failed | restored |
+| S7 | A contract attached refuses | check disabled | 1 failed | restored |

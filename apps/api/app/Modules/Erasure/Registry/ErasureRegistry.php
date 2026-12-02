@@ -383,6 +383,12 @@ final class ErasureRegistry
                 'note' => 'The agency\'s note on an approval, about a client contact. Tech-debt 48.',
                 'comment' => 'What the client contact asked to change, as the agency typed it. Tech-debt 48.',
             ]),
+            // PL-6.1: the hand-off of a wave campaign. Ids, switches and dates; the note is the one text and is scrubbed.
+            'assignment_candidate_markers' => new TableRule(Disposition::NotApplicable, 'Whether a wave candidate has been told and when they were confirmed (PL-6.1): ids, a switch, a reason word and dates. No free text, no name. The creator row is anonymised in place and never deleted, so `creator_id` stays.', ['creator_id']),
+            'assignment_not_selected_notices' => new TableRule(null, 'The optional personal note an agency person wrote when a creator was "not selected" (PL-6.1): plain text for the creator, shown in the app only. The row (ids, who, when, the batch) stays as the agency\'s record; the NOTE is scrubbed for an erased creator (selection `assignment_not_selected_notices.note`).', ['creator_id', 'created_by_user_id'], [
+                ...self::anon('note', AnonValue::Null, 'Text the agency wrote TO the creator: scrubbed when the creator is erased (ruling 9).'),
+                ...self::keep('id,ulid,agency_id,wave_id,assignment_id,creator_id,batch_ulid,created_by_user_id,created_at', 'Ids, the batch and a date: the record that a notice was sent.'),
+            ]),
             'wave_creators' => new TableRule(null, 'Agency-authored (§3.7); the structure of a wave\'s creator slots (PL-3.1): which creator sits in which slot of which market. The creator row is anonymised in place and never deleted, so `creator_id` stays and the slot shows "Deleted creator" (Q6). No free text here.', ['creator_id', 'added_by_user_id'], [
                 ...self::keep('id,ulid,agency_id,wave_id,market_id,creator_id,persona_id,slot,slot_code,added_by_user_id,created_at,updated_at', 'Structure: the slot, its code and the creator reference; the creator row itself is anonymised (Q6).'),
             ]),

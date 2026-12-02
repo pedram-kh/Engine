@@ -97,6 +97,13 @@ return [
                 'cta' => 'Ver a campanha',
             ],
         ],
+        'not_selected' => [
+            'email' => [
+                'subject' => 'Novidades sobre :campaign',
+                'body' => 'Há novidades sobre «:campaign». Não foi selecionado para esta campanha. Abra a app para as ver.',
+                'cta' => 'Ver a novidade',
+            ],
+        ],
         'invite_received' => [
             'email' => [
                 'subject_fresh' => 'Tem uma nova oferta para :campaign',

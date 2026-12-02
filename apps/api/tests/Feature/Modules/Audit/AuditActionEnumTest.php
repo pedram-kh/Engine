@@ -139,6 +139,7 @@ it('AuditAction catalogue lists every Sprint 1-6 auth + user + mfa + brand + inv
         'assignment.completed_on_approval',
         // AH-118 — the agency edited the offer amount (not a transition).
         'assignment.offer_edited',
+        'assignment.not_selected',
         'assignment.posted_by_creator',
         'assignment.live_verified',
         'assignment.payment_funded',

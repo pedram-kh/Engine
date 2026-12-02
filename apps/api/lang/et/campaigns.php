@@ -97,6 +97,13 @@ return [
                 'cta' => 'Vaata kampaaniat',
             ],
         ],
+        'not_selected' => [
+            'email' => [
+                'subject' => 'Uudis kampaania :campaign kohta',
+                'body' => 'Kampaania „:campaign“ kohta on uudiseid. Teid ei valitud sellesse kampaaniasse. Avage rakendus, et näha.',
+                'cta' => 'Vaata uudist',
+            ],
+        ],
         'invite_received' => [
             'email' => [
                 'subject_fresh' => 'Teil on uus pakkumine kampaaniale :campaign',

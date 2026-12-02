@@ -80,13 +80,16 @@ final class CreatorAssignmentController
                     ->withoutGlobalScope(BelongsToAgencyScope::class)
                     ->find($a->campaign_id);
 
+                $wave = $campaign !== null && WaveWording::applies($campaign);
+
                 if ($campaign !== null && ! $campaign->requires_per_campaign_contract) {
-                    $machine->contract($a, null, $actor, ['auto_advanced' => true]);
+                    // `wave: true` (a literal boolean) tells the chat-line listener which line to write without a second read.
+                    $machine->contract($a, null, $actor, $wave ? ['auto_advanced' => true, 'wave' => true] : ['auto_advanced' => true]);
                 }
 
                 // PL-6.1 ruling 6: an invited creator's accept on a wave campaign makes a CANDIDATE, who holds no dates
                 // and no exclusivity until "Confirmed". The marker is that fact, as data (not hidden: they were invited).
-                if ($campaign !== null && WaveWording::applies($campaign)) {
+                if ($wave) {
                     AssignmentCandidateMarker::query()->firstOrCreate(
                         ['assignment_id' => $a->id],
                         ['agency_id' => $a->agency_id, 'creator_id' => $a->creator_id, 'hidden' => false],

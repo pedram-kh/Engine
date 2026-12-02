@@ -21,6 +21,10 @@ return [
         'title' => 'Convite como candidato/a',
         'body' => 'Sujeito à aprovação da marca: :campaign_name',
     ],
+    'assignment_not_selected' => [
+        'title' => 'Novidade da campanha',
+        'body' => 'Não selecionado para esta campanha: :campaign_name',
+    ],
     'assignment_revision_requested' => [
         'title' => 'Revisões solicitadas',
         'body' => 'Alterações solicitadas ao rascunho: :campaign_name',

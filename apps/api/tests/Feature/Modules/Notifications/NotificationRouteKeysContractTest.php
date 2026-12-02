@@ -32,7 +32,9 @@ use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
 use Laravel\Pennant\Feature;
 use Tests\Fixtures\JobsBoard\CreatorJobFixture;
+use Tests\Support\CreatorFixtures;
 use Tests\Support\NotificationRouteKeys;
+use Tests\Support\Pl61Fixtures;
 use Tests\Support\PortalWorld;
 use Tests\TestCase;
 
@@ -79,6 +81,7 @@ function rkDriverTypes(): array
         'assignment.draft_rejected',
         'assignment.completed_on_approval',
         'assignment.offer_edited',
+        'assignment.not_selected',
         'assignment.manually_verified',
         'assignment.live_verified',
         'assignment.draft_submitted',
@@ -256,6 +259,18 @@ function rkDrivers(): array
                 ->assertOk();
 
             return ['assignment_ulid' => $s['assignment']->ulid];
+        },
+
+        // PL-6.1: the real "not selected" route of a wave (all five flags on).
+        'assignment.not_selected' => function (mixed $t): array {
+            Mail::fake();
+            Pl61Fixtures::allFlags();
+            $w = CreatorFixtures::world();
+            $creator = CreatorFixtures::invitee($w['campaign']);
+            $slot = CreatorFixtures::slot($w, $creator);
+            $t->actingAs($w['admin'])->postJson(CreatorFixtures::url($w, "{$slot->ulid}/not-selected"), [])->assertOk();
+
+            return ['assignment_ulid' => CampaignAssignment::query()->withoutGlobalScopes()->where('creator_id', $creator->id)->value('ulid')];
         },
 
         // The real HTTP routes — the same ones MessageNotificationTest drives.

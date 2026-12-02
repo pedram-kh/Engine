@@ -37,4 +37,7 @@ return [
         'body_relationship' => 'Sheol :sender ó :counterparty teachtaireacht nua chugat.',
         'cta' => 'Oscail an comhrá',
     ],
+
+    // PL-6.1 (P2): the agency may not write to a creator who has not been told yet.
+    'creator_not_revealed' => 'Níor cuireadh in iúl don chruthaitheoir seo go fóill. Cloisfidh sé uait nuair a sheolfar an giolcadh nó nuair a insíonn tú dó nár roghnaíodh é.',
 ];

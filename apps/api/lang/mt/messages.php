@@ -37,4 +37,7 @@ return [
         'body_relationship' => ':sender minn :counterparty bagħtlek messaġġ ġdid.',
         'cta' => 'Iftaħ il-konversazzjoni',
     ],
+
+    // PL-6.1 (P2): the agency may not write to a creator who has not been told yet.
+    'creator_not_revealed' => 'Dan il-kreatur għadu ma ġiex infurmat. Se jisma\' minnek meta jintbagħat il-brief jew meta tgħidlu li ma ntgħażilx.',
 ];

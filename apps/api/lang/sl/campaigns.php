@@ -97,6 +97,13 @@ return [
                 'cta' => 'Poglej kampanjo',
             ],
         ],
+        'not_selected' => [
+            'email' => [
+                'subject' => 'Novice o :campaign',
+                'body' => 'Na voljo so novice o »:campaign«. Za to kampanjo niste bili izbrani. Odprite aplikacijo, da jih vidite.',
+                'cta' => 'Poglej novico',
+            ],
+        ],
         'invite_received' => [
             'email' => [
                 'subject_fresh' => 'Imate novo ponudbo za :campaign',

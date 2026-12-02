@@ -97,6 +97,13 @@ return [
                 'cta' => 'Vizualizați campania',
             ],
         ],
+        'not_selected' => [
+            'email' => [
+                'subject' => 'O actualizare despre :campaign',
+                'body' => 'Există o actualizare despre „:campaign”. Nu ați fost selectat pentru această campanie. Deschideți aplicația pentru a o vedea.',
+                'cta' => 'Vezi actualizarea',
+            ],
+        ],
         'invite_received' => [
             'email' => [
                 'subject_fresh' => 'Aveți o ofertă nouă pentru :campaign',

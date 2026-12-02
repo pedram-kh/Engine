@@ -21,6 +21,10 @@ return [
         'title' => 'Invitation som kandidat',
         'body' => 'Med forbehold for brandets godkendelse: :campaign_name',
     ],
+    'assignment_not_selected' => [
+        'title' => 'Kampagneopdatering',
+        'body' => 'Ikke valgt til denne kampagne: :campaign_name',
+    ],
     'assignment_revision_requested' => [
         'title' => 'Rettelser ønskes',
         'body' => 'Ændringer ønskes i dit udkast: :campaign_name',

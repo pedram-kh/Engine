@@ -111,6 +111,8 @@ final class ErasureGraph
             'agency_creator_relations.invitation' => 1,
             'campaign_applications.note' => 1,
             // PL-3.1 (Q6): the subject's decision rows that hold a note or comment; the already-scrubbed twin is not counted.
+            // PL-6.1: the subject's "not selected" note; its already-scrubbed twin (no note) is not counted.
+            'assignment_not_selected_notices.note' => 1,
             'wave_creator_decisions.free_text' => 1,
             // PL-3.3: the subject's script decision holding a note and a comment, and a script note; their already-scrubbed twins are not counted.
             'wave_script_decisions.free_text' => 1,
@@ -209,6 +211,13 @@ final class ErasureGraph
         $slot = WaveCreator::factory()->createOne(['creator_id' => $creator->id]);
         WaveCreatorDecision::factory()->createOne(['wave_creator_id' => $slot->id, 'status' => CreatorDecisionStatus::SuggestAnother, 'comment' => "swap {$tag}"]);
         WaveCreatorDecision::factory()->createOne(['wave_creator_id' => $slot->id, 'status' => CreatorDecisionStatus::Approved]);
+        // PL-6.1: a "not selected" notice with a note, and one without (nothing to scrub).
+        foreach (["note {$tag}", null] as $note) {
+            DB::table('assignment_not_selected_notices')->insert([
+                'ulid' => (string) Str::ulid(), 'agency_id' => $assignment->agency_id, 'wave_id' => $slot->wave_id, 'assignment_id' => $assignment->id,
+                'creator_id' => $creator->id, 'note' => $note, 'created_by_user_id' => $agencyMember->id, 'created_at' => now(),
+            ]);
+        }
         // PL-3.3: a script of that slot, one version, a decision with a comment, one already scrubbed, and notes on it (one erased).
         $script = WaveScript::factory()->createOne(['wave_creator_id' => $slot->id]);
         $version = WaveScriptVersion::factory()->createOne(['script_id' => $script->id]);

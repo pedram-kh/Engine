@@ -97,6 +97,13 @@ return [
                 'cta' => 'Katso kampanja',
             ],
         ],
+        'not_selected' => [
+            'email' => [
+                'subject' => 'Päivitys kampanjasta :campaign',
+                'body' => 'Kampanjasta ":campaign" on päivitys. Sinua ei valittu tähän kampanjaan. Avaa sovellus nähdäksesi sen.',
+                'cta' => 'Näytä päivitys',
+            ],
+        ],
         'invite_received' => [
             'email' => [
                 'subject_fresh' => 'Sinulle on uusi tarjous kampanjaan :campaign',

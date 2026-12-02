@@ -38,6 +38,7 @@ final class PushEligibility
         NotificationType::AssignmentDraftRejected,
         NotificationType::AssignmentCompletedOnApproval,
         NotificationType::AssignmentOfferEdited,
+        NotificationType::AssignmentNotSelected,
         NotificationType::AssignmentManuallyVerified,
         NotificationType::MessageReceivedByCreator,
         NotificationType::MessageRelationshipReceivedByCreator,

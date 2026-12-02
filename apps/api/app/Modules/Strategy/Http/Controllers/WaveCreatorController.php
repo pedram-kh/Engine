@@ -12,6 +12,8 @@ use App\Modules\Strategy\Features\CreatorsScriptsEnabled;
 use App\Modules\Strategy\Http\Controllers\Concerns\ResolvesStrategyRoute;
 use App\Modules\Strategy\Http\Resources\WaveCreatorPresenter;
 use App\Modules\Strategy\Models\WaveCreator;
+use App\Modules\Strategy\Services\NotSelectedRefused;
+use App\Modules\Strategy\Services\NotSelectedService;
 use App\Modules\Strategy\Services\PersonaService;
 use App\Modules\Strategy\Services\StrategyRuleViolation;
 use App\Modules\Strategy\Services\StrategyText;
@@ -40,6 +42,7 @@ final class WaveCreatorController
         private readonly WaveCreatorService $creators,
         private readonly WaveCreatorDecisionService $decisions,
         private readonly WaveCreatorCandidates $candidates,
+        private readonly NotSelectedService $notSelected,
     ) {}
 
     public function index(Request $request, Agency $agency, Brand $brand, string $wave): JsonResponse
@@ -161,6 +164,73 @@ final class WaveCreatorController
         }
 
         return response()->json(['data' => WaveCreatorPresenter::show($model, $request)]);
+    }
+
+    /** PL-6.1: one creator. */
+    public function notSelected(Request $request, Agency $agency, Brand $brand, string $wave, string $slot): JsonResponse
+    {
+        if ($off = $this->handoffOff($request)) {
+            return $off;
+        }
+        $this->assertBrand($brand, $agency);
+        $model = $this->findWave($wave, $agency, $brand);
+        Gate::authorize('notSelectCreators', WaveCreator::class);
+        $data = Validator::make($request->all(), [
+            'note' => ['sometimes', 'nullable', 'string', 'max:'.StrategyLimits::NOT_SELECTED_NOTE_MAX],
+            'confirm_client_approved' => ['sometimes', 'boolean'],
+        ])->validate();
+        /** @var User $actor */
+        $actor = $request->user();
+
+        try {
+            $done = $this->notSelected->one($brand, $model, $actor, $slot, $data['note'] ?? null, (bool) ($data['confirm_client_approved'] ?? false));
+        } catch (NotSelectedRefused $e) {
+            return ErrorResponse::single($request, Response::HTTP_UNPROCESSABLE_ENTITY, $e->errorCode, $e->getMessage());
+        } catch (StrategyRuleViolation $e) {
+            return $this->refuse($request, $e);
+        }
+
+        return response()->json(['data' => WaveCreatorPresenter::show($model, $request), 'meta' => ['told' => $done['told']]]);
+    }
+
+    /** PL-6.1: "all remaining candidates". The ticked slots only; each is handled on its own. */
+    public function notSelectedMany(Request $request, Agency $agency, Brand $brand, string $wave): JsonResponse
+    {
+        if ($off = $this->handoffOff($request)) {
+            return $off;
+        }
+        $this->assertBrand($brand, $agency);
+        $model = $this->findWave($wave, $agency, $brand);
+        Gate::authorize('notSelectCreators', WaveCreator::class);
+        $data = Validator::make($request->all(), [
+            'slots' => ['required', 'array', 'min:1', 'max:'.NotSelectedService::BULK_CAP],
+            'slots.*' => ['required', 'string', 'max:26'],
+            'note' => ['sometimes', 'nullable', 'string', 'max:'.StrategyLimits::NOT_SELECTED_NOTE_MAX],
+            'confirm_client_approved' => ['sometimes', 'boolean'],
+        ])->validate();
+        /** @var User $actor */
+        $actor = $request->user();
+
+        try {
+            $result = $this->notSelected->many($brand, $model, $actor, array_values($data['slots']), $data['note'] ?? null, (bool) ($data['confirm_client_approved'] ?? false));
+        } catch (StrategyRuleViolation $e) {
+            return $this->refuse($request, $e);
+        }
+
+        return response()->json(['data' => WaveCreatorPresenter::show($model, $request), 'meta' => $result]);
+    }
+
+    /** PL-6.1: the tick list of the dialog (who "all remaining" would reach) and how many applications are still pending. */
+    public function notSelectedRemaining(Request $request, Agency $agency, Brand $brand, string $wave): JsonResponse
+    {
+        if ($off = $this->handoffOff($request)) {
+            return $off;
+        }
+        $this->assertBrand($brand, $agency);
+        $model = $this->findWave($wave, $agency, $brand);
+        Gate::authorize('notSelectCreators', WaveCreator::class);
+
+        return response()->json(['data' => ['slots' => $this->notSelected->remainingCandidateSlots($model), 'pending_applications' => $this->notSelected->pendingApplications($model)]]);
     }
 
     public function destroy(Request $request, Agency $agency, Brand $brand, string $wave, string $slot): JsonResponse

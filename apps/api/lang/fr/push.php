@@ -21,6 +21,10 @@ return [
         'title' => 'Invitation comme candidat(e)',
         'body' => 'Sous réserve de l\'approbation de la marque : :campaign_name',
     ],
+    'assignment_not_selected' => [
+        'title' => 'Mise à jour de campagne',
+        'body' => 'Non retenu pour cette campagne : :campaign_name',
+    ],
     'assignment_revision_requested' => [
         'title' => 'Révisions demandées',
         'body' => 'Modifications demandées sur votre brouillon : :campaign_name',

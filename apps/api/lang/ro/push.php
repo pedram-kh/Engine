@@ -21,6 +21,10 @@ return [
         'title' => 'Invitație ca candidat',
         'body' => 'Sub rezerva aprobării mărcii: :campaign_name',
     ],
+    'assignment_not_selected' => [
+        'title' => 'Actualizare de campanie',
+        'body' => 'Neselectat pentru această campanie: :campaign_name',
+    ],
     'assignment_revision_requested' => [
         'title' => 'Revizuiri solicitate',
         'body' => 'Modificări solicitate la ciorna ta: :campaign_name',

@@ -97,6 +97,13 @@ return [
                 'cta' => 'Féach ar fheachtas',
             ],
         ],
+        'not_selected' => [
+            'email' => [
+                'subject' => 'Nuashonrú ar :campaign',
+                'body' => 'Tá nuashonrú ann ar ":campaign". Níor roghnaíodh thú don fheachtas seo. Oscail an aip chun é a fheiceáil.',
+                'cta' => 'Féach ar an nuashonrú',
+            ],
+        ],
         'invite_received' => [
             'email' => [
                 'subject_fresh' => 'Tá tairiscint nua agat do :campaign',

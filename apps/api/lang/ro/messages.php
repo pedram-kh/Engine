@@ -37,4 +37,7 @@ return [
         'body_relationship' => ':sender de la :counterparty v-a trimis un mesaj nou.',
         'cta' => 'Deschideți conversația',
     ],
+
+    // PL-6.1 (P2): the agency may not write to a creator who has not been told yet.
+    'creator_not_revealed' => 'Acestui creator încă nu i s-a spus. Va auzi de la dumneavoastră când se trimite brieful sau când îi spuneți că nu a fost selectat.',
 ];

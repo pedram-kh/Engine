@@ -37,4 +37,7 @@ return [
         'body_relationship' => 'Ο/Η :sender από :counterparty σας έστειλε νέο μήνυμα.',
         'cta' => 'Άνοιγμα συνομιλίας',
     ],
+
+    // PL-6.1 (P2): the agency may not write to a creator who has not been told yet.
+    'creator_not_revealed' => 'Αυτός ο δημιουργός δεν έχει ενημερωθεί ακόμη. Θα ακούσει από εσάς όταν σταλεί το brief ή όταν του πείτε ότι δεν επιλέχθηκε.',
 ];

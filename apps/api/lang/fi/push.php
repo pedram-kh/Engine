@@ -21,6 +21,10 @@ return [
         'title' => 'Kutsu ehdokkaaksi',
         'body' => 'Brändin hyväksynnän mukaisesti: :campaign_name',
     ],
+    'assignment_not_selected' => [
+        'title' => 'Kampanjapäivitys',
+        'body' => 'Ei valittu tähän kampanjaan: :campaign_name',
+    ],
     'assignment_revision_requested' => [
         'title' => 'Muutoksia pyydetty',
         'body' => 'Luonnokseesi pyydettiin muutoksia: :campaign_name',

@@ -69,6 +69,9 @@ enum NotificationType: string
     // AH-118 — the agency edited the offer amount. Creator-facing; in-app, push
     // (toggleable, default ON) and mail (rides `assignment_offer_edit_enabled`).
     case AssignmentOfferEdited = 'assignment.offer_edited';
+    // PL-6.1 — the creator is told they were not selected (a wave campaign, hand-off flag on). In-app, mail and push; the preference
+    // entry on the web exists only while all five flags are on.
+    case AssignmentNotSelected = 'assignment.not_selected';
     case AssignmentCancelled = 'assignment.cancelled';
 
     // Forward payment verbs (deferred-S10 escrow alerts — drop-in, D-5).

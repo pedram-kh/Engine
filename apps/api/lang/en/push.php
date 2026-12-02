@@ -21,6 +21,10 @@ return [
         'title' => 'Invitation as a candidate',
         'body' => 'Subject to the brand\'s approval: :campaign_name',
     ],
+    'assignment_not_selected' => [
+        'title' => 'Campaign update',
+        'body' => 'Not selected for this campaign: :campaign_name',
+    ],
     'assignment_revision_requested' => [
         'title' => 'Revisions requested',
         'body' => 'Changes requested on your draft: :campaign_name',
