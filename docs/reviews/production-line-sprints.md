@@ -1218,4 +1218,4 @@ Run `46817174150` on `ee54f7f1`: **green, first attempt, 32 min 25 s from push t
 | Backend (Pest on PostgreSQL, whole suite) | green  | 15 min 44 s                         |
 | E2E main SPA                              | green  | 24 min 50 s (started at 7 min 35 s) |
 
-The E2E portal job is the check that caught nothing this time because the three out-of-date PL-4.2 specs and the order dependency were found and fixed locally first (rows 93 and 94). Records-only push after this one: its run is cited in the PL-5.1 report, not here.
+The E2E portal job runs the `pl42` and `pl51` suites; the three out-of-date PL-4.2 specs and the order dependency of the PL-5.1 specs were found by running these suites locally before the push (rows 93 and 94), so CI was green on the first attempt. A later records-only push gets its own run, cited in the PL-5.1 report.
