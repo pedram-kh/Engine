@@ -62,7 +62,7 @@ Pattern: `->not->toContain(A, B)` / `->not->toHaveKeys([...])` / `->not->toHaveK
 
 The other repaired sites (PortalWall, AuditedTrait, CreatorJobDetail, ErasedCreatorAgencySurfaces, ScriptsPostgres, PushTestCommand, the image-name/`storage_key` checks, the tenancy architecture tests, Erasure cancel) were repaired and run green; **a plant for each was not run**.
 
-### Part 0c: every repaired check seen red (plant, red, restore). 29 of 29 sites proven.
+### Part 0c: every repaired check seen red (plant, red, restore). Proven by a plant: all but the three listed under the table.
 
 | Check                                                                                                                          | Planted                                                                                                                                                                                      | Result                                                                                                                                                            |
 | ------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -86,6 +86,8 @@ The other repaired sites (PortalWall, AuditedTrait, CreatorJobDetail, ErasedCrea
 | AdminNeverReadsWithdrawnText (admin module scan)                                                                               | `original_body`, `deleted_body` in an admin file's code                                                                                                                                      | 2 × red                                                                                                                                                           |
 | Playwright `pl42/portal.spec.ts`, network check                                                                                | `CANARY_NOTE` injected into a `/portal/waves` response by a test-side `page.route` (no product code touched)                                                                                 | red ("Expected substring: not CANARY_NOTE")                                                                                                                       |
 | Playwright `pl42/portal.spec.ts`, DOM check                                                                                    | marker appended to the page body before the check                                                                                                                                            | red                                                                                                                                                               |
+
+| Pl51ImageNames (concept, script) | a space in the stored key | 9 failed each |
 
 Not proven by a plant: the erased-creator NAME and EMAIL checks in the Erasure-cancel test (the notification keeps no creator text, so there is no honest value to plant without product code), and the same two checks in the `pl51/portal.spec.ts` (same pattern as the pl42 one proven above; not run).
 
