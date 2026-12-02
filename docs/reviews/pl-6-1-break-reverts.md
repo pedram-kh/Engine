@@ -135,3 +135,9 @@ One line changed in product code, spec run, restored. Every plant below went red
 Not proven by a plant: the `canAcceptContract` wave gate (no fixture with a sent contract on a wave row).
 
 Normal-row pin: the three-row list HTML was compared byte for byte with the old page (git stash of the page): identical; the spec pins the 58 comment nodes of the old markup.
+
+## Part 3 plant (Playwright)
+
+| Gate                                 | Plant           | Result                                                |
+| ------------------------------------ | --------------- | ----------------------------------------------------- |
+| Creator wave detection (`isWaveRow`) | forced to false | pl61 test 1 red (candidate wording missing); restored |

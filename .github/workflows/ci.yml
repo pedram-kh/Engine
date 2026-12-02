@@ -878,6 +878,26 @@ jobs:
           MEDIA_DISK_DRIVER: local
         run: pnpm exec playwright test --config playwright.pl51.config.ts
 
+      # PL-6.1: wave campaigns, "not selected" and the candidate wording, agency and creator side, on the throwaway database `pl61_e2e`.
+      - name: Create the throwaway database for the PL-6.1 suite
+        env:
+          PGPASSWORD: catalyst
+        run: psql -h 127.0.0.1 -U catalyst -d catalyst -c "CREATE DATABASE pl61_e2e"
+
+      - name: Migrate the PL-6.1 throwaway database
+        working-directory: apps/api
+        env:
+          DB_DATABASE: pl61_e2e
+        run: php artisan migrate --force
+
+      - name: Run Playwright tests (PL-6.1 not selected and candidate wording)
+        working-directory: apps/portal
+        env:
+          DB_DATABASE: pl61_e2e
+          CATALYST_PORTAL_API_PORT: '8000'
+          MEDIA_DISK_DRIVER: local
+        run: pnpm exec playwright test --config playwright.pl61.config.ts
+
       - name: Upload Playwright report
         if: always()
         uses: actions/upload-artifact@v4

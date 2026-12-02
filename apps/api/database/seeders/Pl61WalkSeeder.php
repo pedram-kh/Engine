@@ -124,7 +124,8 @@ final class Pl61WalkSeeder extends Seeder
         $assignment = $this->assignmentOf($campaign, $creator);
         $card = BoardCard::query()->withoutGlobalScopes()->where('assignment_id', $assignment->id)->firstOrFail();
         $column = BoardColumn::query()->withoutGlobalScopes()->where('board_id', $card->board_id)->where('stage_key', $stage)->firstOrFail();
-        app(BoardCardMoveService::class)->moveByRule($card, $column, 'wave_creator.walk_seed', $actor->id);
+        // The rule-driven move must run inside its caller's transaction (the tests' own wrapper hid that on a real database).
+        DB::transaction(fn () => app(BoardCardMoveService::class)->moveByRule($card, $column, 'wave_creator.walk_seed', $actor->id));
     }
 
     /** One real request through the application kernel, as the given user. */
