@@ -8,6 +8,7 @@ use App\Modules\Campaigns\Events\AssignmentTransitioned;
 use App\Modules\Strategy\Console\SweepPendingConceptImages;
 use App\Modules\Strategy\Console\SweepPendingScriptImages;
 use App\Modules\Strategy\Features\CreatorsScriptsEnabled;
+use App\Modules\Strategy\Features\HandoffEnabled;
 use App\Modules\Strategy\Features\StrategyEnabled;
 use App\Modules\Strategy\Listeners\ReconcileWaveTrackerOnAssignmentChange;
 use App\Modules\Strategy\Models\WaveClientAnswer;
@@ -56,6 +57,7 @@ final class StrategyServiceProvider extends ServiceProvider
     {
         Feature::define(StrategyEnabled::NAME, StrategyEnabled::default());
         Feature::define(CreatorsScriptsEnabled::NAME, CreatorsScriptsEnabled::default());
+        Feature::define(HandoffEnabled::NAME, HandoffEnabled::default());
         Gate::policy(WaveUsp::class, WaveStrategyPolicy::class);
         Gate::policy(WavePersona::class, WaveStrategyPolicy::class);
         Gate::policy(WavePersonaAngle::class, WaveStrategyPolicy::class);

@@ -30,6 +30,7 @@ use App\Modules\Messaging\Features\MessagesV2EditSearchEnabled;
 use App\Modules\Messaging\Features\MessagesV2InboxEnabled;
 use App\Modules\Portal\Features\PortalEnabled;
 use App\Modules\Strategy\Features\CreatorsScriptsEnabled;
+use App\Modules\Strategy\Features\HandoffEnabled;
 use App\Modules\Strategy\Features\StrategyEnabled;
 use App\Modules\Waves\Features\WavesEnabled;
 use Illuminate\Http\JsonResponse;
@@ -160,6 +161,10 @@ final class AdminFeatureFlagController
         PortalEnabled::NAME => [
             'label' => 'Client portal',
             'description' => 'PL-4: the brand\'s own people sign in with their email and a one-time code and look at what the agency shares; the Client access section on the Brand page. Needs the Waves, Strategy and Creators and scripts flags. Off: the agency endpoints answer 404, the portal answers as an unknown address, and the Brand page is exactly as PL-3 left it. Arm only after the portal subdomain, certificate and mail sender are confirmed.',
+        ],
+        HandoffEnabled::NAME => [
+            'label' => 'Hand-off and footage',
+            'description' => 'PL-6: what creators are told on a for-a-wave campaign (candidate wording, silent application acceptance, "not selected", no draft form), and later the brief and footage. Needs the Waves, Strategy, Creators and scripts and Client portal flags. Off: every wave endpoint answers 404 and creators and agencies see exactly what PL-5 left. Arm only after a creator app build that contains PL-6.1 is out.',
         ],
         AccountErasureExecuteEnabled::NAME => [
             'label' => 'Account erasure (admin Erase button)',
