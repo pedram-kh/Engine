@@ -2770,6 +2770,13 @@
         "markOpen": "{label}: {count} komentar | {label}: {count} komentara",
         "markTitle": "{count} komentar klijenta | {count} komentara klijenta",
         "lineLabel": "Redak {number}"
+      },
+      "commentParts": {
+        "concept": "Cijeli koncept",
+        "creator": "Kreator",
+        "picture": "Slika {number}",
+        "hookPicture": "Slika uz udicu {letter}",
+        "linePicture": "Slika uz redak {number}"
       }
     },
     "clientAccess": {

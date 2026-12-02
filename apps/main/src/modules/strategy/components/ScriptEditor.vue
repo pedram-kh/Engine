@@ -83,7 +83,7 @@ const commentParts = computed<CommentPart[]>(() => {
     for (const i of h.images)
       out.push({
         key: `pic:${i.id}`,
-        label: t('cv.comments.part.hookPicture', { letter: h.letter }),
+        label: t('app.strategy.commentParts.hookPicture', { letter: h.letter }),
         anchor: { kind: 'picture', ...base, pictureKind: 'script', pictureRef: i.id },
       })
   }
@@ -96,7 +96,7 @@ const commentParts = computed<CommentPart[]>(() => {
     for (const i of l.images)
       out.push({
         key: `pic:${i.id}`,
-        label: t('cv.comments.part.linePicture', { number: l.number }),
+        label: t('app.strategy.commentParts.linePicture', { number: l.number }),
         anchor: { kind: 'picture', ...base, pictureKind: 'script', pictureRef: i.id },
       })
   }

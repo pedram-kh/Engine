@@ -199,7 +199,7 @@ final class Pl42WalkSeeder extends Seeder
         $lucia = Creator::query()->where('display_name', 'Lucia Horváthová')->firstOrFail();
         $lucia->forceFill(['region' => 'Bratislava', 'date_of_birth' => now()->subYears(29)->subDays(40)->toDateString(), 'bio' => 'CANARY_CREATOR_BIO'])->save();
         $photo = 'creators/'.$lucia->ulid.'/avatar-walk.png';
-        Storage::disk('media')->put($photo, $this->png(120, 150));
+        Storage::disk('media')->put($photo, $this->png(1200, 1500));
         $lucia->forceFill(['avatar_path' => $photo])->save();
         foreach ([[1, 'https://www.instagram.com/p/walk-1'], [2, 'https://www.tiktok.com/@walk/video/2'], [3, 'http://insecure.example.test/video'], [4, 'https://www.youtube.com/watch?v=walk4']] as [$pos, $url]) {
             CreatorPortfolioItem::factory()->create(['creator_id' => $lucia->id, 'external_url' => $url, 'position' => $pos, 'title' => 'CANARY_CREATOR_HANDLE']);
@@ -280,7 +280,7 @@ final class Pl42WalkSeeder extends Seeder
 
     private function image(Agency $agency, Brand $brand, Wave $wave, WaveConcept $concept, string $name): void
     {
-        $bytes = $this->png(60, 40);
+        $bytes = $this->png(1600, 1000);
         $ulid = (string) Str::ulid();
         $key = ConceptImageStorage::imageKey(ConceptImageStorage::conceptPrefix($agency, $brand, $wave, $concept), $ulid, 'png');
         ConceptImageStorage::disk()->put($key, $bytes);
@@ -297,8 +297,18 @@ final class Pl42WalkSeeder extends Seeder
      */
     private function png(int $width, int $height): string
     {
+        // PL-5.1: a real-sized picture (the long side is at least 1200 px) with a diagonal-ish gradient and a frame, so a crop or a stretch shows.
         $im = imagecreatetruecolor($width, $height);
-        imagefill($im, 0, 0, (int) imagecolorallocate($im, 62, 207, 158));
+        $bands = 64;
+        for ($i = 0; $i < $bands; $i++) {
+            $t = $i / ($bands - 1);
+            $c = (int) imagecolorallocate($im, (int) (62 + 150 * $t), (int) (207 - 90 * $t), (int) (158 + 60 * $t));
+            imagefilledrectangle($im, 0, (int) floor($i * $height / $bands), $width, (int) ceil(($i + 1) * $height / $bands), $c);
+        }
+        $frame = (int) imagecolorallocate($im, 255, 255, 255);
+        imagerectangle($im, 4, 4, $width - 5, $height - 5, $frame);
+        imageline($im, 0, 0, $width, $height, $frame);
+        imageline($im, 0, $height, $width, 0, $frame);
         ob_start();
         imagepng($im);
 

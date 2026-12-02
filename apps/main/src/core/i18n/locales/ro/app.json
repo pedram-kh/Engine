@@ -2770,6 +2770,13 @@
         "markOpen": "{label}: {count} comentariu | {label}: {count} comentarii",
         "markTitle": "{count} comentariu al clientului | {count} comentarii ale clientului",
         "lineLabel": "Rândul {number}"
+      },
+      "commentParts": {
+        "concept": "Tot conceptul",
+        "creator": "Creator",
+        "picture": "Imaginea {number}",
+        "hookPicture": "Imagine la cârligul {letter}",
+        "linePicture": "Imagine la rândul {number}"
       }
     },
     "clientAccess": {

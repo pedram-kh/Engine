@@ -2770,6 +2770,13 @@
         "markOpen": "{label}: {count} kommentar | {label}: {count} kommentarer",
         "markTitle": "{count} kundekommentar | {count} kundekommentarer",
         "lineLabel": "Linje {number}"
+      },
+      "commentParts": {
+        "concept": "Hele konceptet",
+        "creator": "Creator",
+        "picture": "Billede {number}",
+        "hookPicture": "Billede til hook {letter}",
+        "linePicture": "Billede til linje {number}"
       }
     },
     "clientAccess": {

@@ -2770,6 +2770,13 @@
         "markOpen": "{label}: {count} komentar | {label}: {count} komentarjev",
         "markTitle": "{count} komentar stranke | {count} komentarjev stranke",
         "lineLabel": "Vrstica {number}"
+      },
+      "commentParts": {
+        "concept": "Celoten koncept",
+        "creator": "Ustvarjalec",
+        "picture": "Slika {number}",
+        "hookPicture": "Slika h kavlju {letter}",
+        "linePicture": "Slika k vrstici {number}"
       }
     },
     "clientAccess": {

@@ -2770,6 +2770,13 @@
         "markOpen": "{label}: {count} komentārs | {label}: {count} komentāri",
         "markTitle": "{count} klienta komentārs | {count} klienta komentāri",
         "lineLabel": "Rinda {number}"
+      },
+      "commentParts": {
+        "concept": "Visa koncepcija",
+        "creator": "Satura veidotājs",
+        "picture": "Attēls {number}",
+        "hookPicture": "Attēls pie āķa {letter}",
+        "linePicture": "Attēls pie rindas {number}"
       }
     },
     "clientAccess": {

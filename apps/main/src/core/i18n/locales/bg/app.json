@@ -2770,6 +2770,13 @@
         "markOpen": "{label}: {count} коментар | {label}: {count} коментара",
         "markTitle": "{count} коментар на клиента | {count} коментара на клиента",
         "lineLabel": "Ред {number}"
+      },
+      "commentParts": {
+        "concept": "Цялата концепция",
+        "creator": "Създател",
+        "picture": "Снимка {number}",
+        "hookPicture": "Снимка към хук {letter}",
+        "linePicture": "Снимка към ред {number}"
       }
     },
     "clientAccess": {

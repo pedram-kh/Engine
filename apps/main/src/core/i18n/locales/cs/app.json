@@ -2770,6 +2770,13 @@
         "markOpen": "{label}: {count} komentář | {label}: {count} komentářů",
         "markTitle": "{count} komentář klienta | {count} komentářů klienta",
         "lineLabel": "Řádek {number}"
+      },
+      "commentParts": {
+        "concept": "Celý koncept",
+        "creator": "Tvůrce",
+        "picture": "Obrázek {number}",
+        "hookPicture": "Obrázek k háku {letter}",
+        "linePicture": "Obrázek k řádku {number}"
       }
     },
     "clientAccess": {

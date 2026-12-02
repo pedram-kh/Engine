@@ -2770,6 +2770,13 @@
         "markOpen": "{label}: {count} megjegyzés | {label}: {count} megjegyzés",
         "markTitle": "{count} ügyfélmegjegyzés | {count} ügyfélmegjegyzés",
         "lineLabel": "{number}. sor"
+      },
+      "commentParts": {
+        "concept": "Az egész koncepció",
+        "creator": "Alkotó",
+        "picture": "{number}. kép",
+        "hookPicture": "Kép a(z) {letter} nyitányhoz",
+        "linePicture": "Kép a(z) {number}. sorhoz"
       }
     },
     "clientAccess": {

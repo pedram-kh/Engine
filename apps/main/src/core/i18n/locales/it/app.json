@@ -2770,6 +2770,13 @@
         "markOpen": "{label}: {count} commento | {label}: {count} commenti",
         "markTitle": "{count} commento del cliente | {count} commenti del cliente",
         "lineLabel": "Riga {number}"
+      },
+      "commentParts": {
+        "concept": "Tutto il concept",
+        "creator": "Creator",
+        "picture": "Immagine {number}",
+        "hookPicture": "Immagine del gancio {letter}",
+        "linePicture": "Immagine della riga {number}"
       }
     },
     "clientAccess": {

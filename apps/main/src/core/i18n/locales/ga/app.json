@@ -2770,6 +2770,13 @@
         "markOpen": "{label}: {count} nóta tráchta | {label}: {count} nótaí tráchta",
         "markTitle": "{count} nóta tráchta cliaint | {count} nótaí tráchta cliaint",
         "lineLabel": "Líne {number}"
+      },
+      "commentParts": {
+        "concept": "An coincheap iomlán",
+        "creator": "Cruthaitheoir",
+        "picture": "Pictiúr {number}",
+        "hookPicture": "Pictiúr ag corrmhaisiú {letter}",
+        "linePicture": "Pictiúr ar líne {number}"
       }
     },
     "clientAccess": {

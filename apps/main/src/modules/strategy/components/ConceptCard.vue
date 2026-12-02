@@ -60,7 +60,7 @@ const commentsApi = computed(() => agencyCommentsApi(props.scope))
 const commentParts = computed<CommentPart[]>(() =>
   a.value.images.map((img, n) => ({
     key: `pic:${img.id}`,
-    label: t('cv.comments.part.picture', { number: n + 1 }),
+    label: t('app.strategy.commentParts.picture', { number: n + 1 }),
     anchor: {
       kind: 'picture' as const,
       market: a.value.market,
@@ -173,7 +173,7 @@ function pick(action: 'edit' | 'decide' | 'duplicate' | 'remove'): void {
           data-test="concept-pill-changed"
           >{{ t('app.strategy.client.changedPill') }}</span
         >
-        <CommentBadge part="whole" :label="t('cv.comments.part.concept')" />
+        <CommentBadge part="whole" :label="t('app.strategy.commentParts.concept')" />
         <v-spacer />
         <v-progress-circular v-if="busy" indeterminate size="16" width="2" class="mr-2" />
         <v-menu v-model="menuOpen" location="bottom end" v-bind="MENU_PROPS">

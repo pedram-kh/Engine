@@ -2770,6 +2770,13 @@
         "markOpen": "{label}: {count} kommentti | {label}: {count} kommenttia",
         "markTitle": "{count} asiakkaan kommentti | {count} asiakkaan kommenttia",
         "lineLabel": "Rivi {number}"
+      },
+      "commentParts": {
+        "concept": "Koko konsepti",
+        "creator": "Tekijä",
+        "picture": "Kuva {number}",
+        "hookPicture": "Kuva koukussa {letter}",
+        "linePicture": "Kuva rivillä {number}"
       }
     },
     "clientAccess": {

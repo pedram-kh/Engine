@@ -2770,6 +2770,13 @@
         "markOpen": "{label}: {count} kumment | {label}: {count} kummenti",
         "markTitle": "{count} kumment tal-klijent | {count} kummenti tal-klijent",
         "lineLabel": "Linja {number}"
+      },
+      "commentParts": {
+        "concept": "Il-kunċett kollu",
+        "creator": "Il-kreatur",
+        "picture": "Stampa {number}",
+        "hookPicture": "Stampa mal-hook {letter}",
+        "linePicture": "Stampa mal-linja {number}"
       }
     },
     "clientAccess": {

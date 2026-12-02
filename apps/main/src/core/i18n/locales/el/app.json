@@ -2770,6 +2770,13 @@
         "markOpen": "{label}: {count} σχόλιο | {label}: {count} σχόλια",
         "markTitle": "{count} σχόλιο πελάτη | {count} σχόλια πελάτη",
         "lineLabel": "Γραμμή {number}"
+      },
+      "commentParts": {
+        "concept": "Ολόκληρη η ιδέα",
+        "creator": "Δημιουργός",
+        "picture": "Εικόνα {number}",
+        "hookPicture": "Εικόνα στο hook {letter}",
+        "linePicture": "Εικόνα στη γραμμή {number}"
       }
     },
     "clientAccess": {

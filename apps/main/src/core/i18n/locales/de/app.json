@@ -2770,6 +2770,13 @@
         "markOpen": "{label}: {count} Kommentar | {label}: {count} Kommentare",
         "markTitle": "{count} Kundenkommentar | {count} Kundenkommentare",
         "lineLabel": "Zeile {number}"
+      },
+      "commentParts": {
+        "concept": "Ganzes Konzept",
+        "creator": "Creator",
+        "picture": "Bild {number}",
+        "hookPicture": "Bild zu Hook {letter}",
+        "linePicture": "Bild zu Zeile {number}"
       }
     },
     "clientAccess": {

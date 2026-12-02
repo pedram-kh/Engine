@@ -250,7 +250,7 @@ const sameNameTitle = computed(() => t('app.strategy.creators.card.statusHint'))
           :aria-label="t('app.strategy.creators.card.verified')"
           :data-test="`creator-verified-${row.id}`"
         />
-        <CommentBadge part="whole" :label="t('cv.comments.part.creator')" />
+        <CommentBadge part="whole" :label="t('app.strategy.commentParts.creator')" />
       </div>
 
       <div v-if="location || languages" class="wcc__meta">

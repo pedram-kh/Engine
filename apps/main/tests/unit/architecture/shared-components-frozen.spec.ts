@@ -84,8 +84,9 @@ const FROZEN_COMPONENTS: ReadonlyArray<readonly [string, string]> = [
     // AH-118 C5: offer_edited body money — intended edit, hash re-pinned.
     // AH-115 L2: look gate reads useNativeLook() (default false: the agency feed is unchanged).
     // AH-115 L4: optional hide-title prop (the creator page draws its own header); default renders the previous DOM.
+    // PL-5.1 C7: the body of the three client-activity rows is built from `attributes.display` (agency-only rows); a row without it renders as before — intended edit, hash re-pinned.
     'apps/main/src/modules/notifications/components/NotificationCenter.vue',
-    '99f1815261473c6f478fc10b68846bcac4bd3f955cfbeeca3f97322310b44b5e',
+    '3f1b372a0d168dc21fce3a247d21925799a643c103440705135c6071ab00955c',
   ],
   [
     'apps/main/src/modules/notifications/components/PushStateRow.vue',

@@ -163,7 +163,10 @@ export function createCommentStore(
   const total = computed<CvCounts>(() => {
     let open = 0
     let resolved = 0
-    for (const t of threads.value) t.resolved ? resolved++ : open++
+    for (const t of threads.value) {
+      if (t.resolved) resolved++
+      else open++
+    }
     return { open, resolved }
   })
 
@@ -172,7 +175,8 @@ export function createCommentStore(
     let resolved = 0
     for (const t of threads.value) {
       if (partKeyOfThread(t.anchor) !== key) continue
-      t.resolved ? resolved++ : open++
+      if (t.resolved) resolved++
+      else open++
     }
     return { open, resolved }
   }

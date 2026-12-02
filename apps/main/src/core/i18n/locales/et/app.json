@@ -2770,6 +2770,13 @@
         "markOpen": "{label}: {count} kommentaar | {label}: {count} kommentaari",
         "markTitle": "{count} kliendi kommentaar | {count} kliendi kommentaari",
         "lineLabel": "Rida {number}"
+      },
+      "commentParts": {
+        "concept": "Terve kontseptsioon",
+        "creator": "Looja",
+        "picture": "Pilt {number}",
+        "hookPicture": "Pilt konksu {letter} juures",
+        "linePicture": "Pilt rea {number} juures"
       }
     },
     "clientAccess": {
