@@ -23,11 +23,13 @@ use App\Modules\Campaigns\Services\CampaignApplicationDecisionService;
 use App\Modules\Campaigns\Services\CampaignApplicationNotifier;
 use App\Modules\Campaigns\Services\CampaignAssignmentStateMachine;
 use App\Modules\Campaigns\Services\CampaignInvitationService;
+use App\Modules\Campaigns\Services\WaveApplicantCandidates;
 use App\Modules\Campaigns\ValueObjects\AssignmentOffer;
 use App\Modules\Creators\Enums\ApplicationStatus;
 use App\Modules\Creators\Models\Creator;
 use App\Modules\Identity\Models\User;
 use App\Modules\Strategy\Services\WaveCreatorMarker;
+use App\Modules\Strategy\Support\WaveWording;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -209,14 +211,18 @@ final class CampaignApplicationController
             return $this->refuseNotPending($application);
         }
 
-        $offer = AssignmentOffer::fromValidated($validated);
+        // PL-6.1 R-A: ONE rule, read once (the campaign type first, so a normal campaign never reads the flag). On a
+        // for-a-wave campaign applying was the creator's yes: no offer, no notice, no availability warning.
+        $wave = WaveWording::applies($campaign);
+
+        $offer = $wave ? null : AssignmentOffer::fromValidated($validated);
 
         // The attachment isolation backstop, identical to the invite path: the
         // upload_id must sit under THIS campaign's offer prefix and exist.
         /** @var array{upload_id: string, name: string, mime_type: string, size_bytes: int}|null $attachment */
         $attachment = $validated['attachment'] ?? null;
 
-        if ($attachment !== null) {
+        if ($attachment !== null && ! $wave) {
             try {
                 $offerUploads->assertUploadBelongs($agency, $campaign, (string) $attachment['upload_id']);
             } catch (RuntimeException $e) {
@@ -270,7 +276,7 @@ final class CampaignApplicationController
             ->where('creator_id', $creator->id)
             ->first();
 
-        if ($existing instanceof CampaignAssignment && $existing->status !== AssignmentStatus::Declined) {
+        if ($existing instanceof CampaignAssignment && ($wave || $existing->status !== AssignmentStatus::Declined)) {
             return response()->json([
                 'message' => 'This creator is already engaged on this campaign.',
                 'meta' => [
@@ -288,7 +294,7 @@ final class CampaignApplicationController
         // the agency can re-submit past it.
         $acknowledged = (bool) ($validated['acknowledged'] ?? false);
 
-        if (! $acknowledged) {
+        if (! $acknowledged && ! $wave) {
             $conflict = $gate->availabilityConflict($campaign, $creator);
 
             if ($conflict->hasConflict) {
@@ -305,6 +311,10 @@ final class CampaignApplicationController
                     ],
                 ], Response::HTTP_CONFLICT);
             }
+        }
+
+        if ($wave) {
+            return $this->acceptAsWaveCandidate($application, $campaign, $creator, $actor, $decisions);
         }
 
         $reoffered = $existing instanceof CampaignAssignment;
@@ -406,6 +416,29 @@ final class CampaignApplicationController
             ],
             'meta' => ['code' => 'application.rejected'],
         ]);
+    }
+
+    /**
+     * PL-6.1 R-A: accepting an application on a for-a-wave campaign. The application becomes `accepted` for the agency; the
+     * creator becomes a candidate (R-B marker, no offer) and is told NOTHING: no in-app row, mail, push or chat line, and
+     * the application keeps reading `pending` to them (R-C).
+     */
+    private function acceptAsWaveCandidate(
+        CampaignApplication $application,
+        Campaign $campaign,
+        Creator $creator,
+        User $actor,
+        CampaignApplicationDecisionService $decisions,
+    ): JsonResponse {
+        $assignment = DB::transaction(function () use ($application, $campaign, $creator, $actor, $decisions): CampaignAssignment {
+            $decisions->accept($application);
+
+            return app(WaveApplicantCandidates::class)->create($campaign, $creator, $actor);
+        });
+
+        return (new CampaignAssignmentResource($assignment->load('creator:id,ulid,display_name,erased_at')))
+            ->response()
+            ->setStatusCode(Response::HTTP_CREATED);
     }
 
     /**

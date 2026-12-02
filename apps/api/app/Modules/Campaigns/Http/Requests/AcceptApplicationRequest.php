@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace App\Modules\Campaigns\Http\Requests;
 
 use App\Modules\Campaigns\Http\Requests\Concerns\ValidatesAssignmentOffer;
+use App\Modules\Campaigns\Models\Campaign;
+use App\Modules\Strategy\Support\WaveWording;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Validator;
 
@@ -30,6 +32,14 @@ final class AcceptApplicationRequest extends FormRequest
      */
     public function rules(): array
     {
+        // PL-6.1 R-A/R-G: on a for-a-wave campaign (flag on) there is no offer: applying was the creator's yes, and fee,
+        // deliverables, dates and attachment are neither required nor read. The campaign type is read before the flag.
+        $campaign = $this->route('campaign');
+
+        if ($campaign instanceof Campaign && WaveWording::applies($campaign)) {
+            return ['acknowledged' => ['sometimes', 'boolean']];
+        }
+
         return $this->assignmentOfferRules();
     }
 

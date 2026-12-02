@@ -34,6 +34,11 @@ final class CreateMessageThread
             return;
         }
 
+        // PL-6.1 R-A: no thread (so no chat line, no unread count) for a candidate the creator has not been told about.
+        if (($event->context['silent'] ?? false) === true) {
+            return;
+        }
+
         $this->threads->forAssignment($event->assignment);
     }
 }

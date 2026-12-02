@@ -95,6 +95,11 @@ final class SendAssignmentNotifications
 
     public function handle(AssignmentTransitioned $event): void
     {
+        // PL-6.1 R-A: a silent wave-application candidate hears nothing, and nothing is said about them either.
+        if (($event->context['silent'] ?? false) === true) {
+            return;
+        }
+
         $assignment = $event->assignment;
 
         // The user who drove the transition (D-3) — the in-app notification's

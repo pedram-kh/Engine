@@ -12,6 +12,7 @@ use App\Modules\Brands\Models\Brand;
 use App\Modules\Campaigns\Database\Factories\CampaignAssignmentFactory;
 use App\Modules\Campaigns\Enums\AssignmentStatus;
 use App\Modules\Campaigns\Services\CampaignAssignmentStateMachine;
+use App\Modules\Campaigns\Support\HiddenFromCreatorScope;
 use App\Modules\Creators\Enums\ContractStatus;
 use App\Modules\Creators\Models\Contract;
 use App\Modules\Creators\Models\Creator;
@@ -247,6 +248,12 @@ final class CampaignAssignment extends Model
     public function isTerminal(): bool
     {
         return $this->status->isTerminal();
+    }
+
+    /** PL-6.1 R-B: a creator never reads an assignment that has not been revealed to them. */
+    protected static function booted(): void
+    {
+        self::addGlobalScope(new HiddenFromCreatorScope);
     }
 
     /**
