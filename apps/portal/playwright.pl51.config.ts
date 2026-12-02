@@ -32,8 +32,17 @@ export default defineConfig({
     extraHTTPHeaders: { 'X-Test-Helper-Token': TOKEN },
   },
   projects: [
+    // One seeded world, shared by both specs, so the ORDER matters: the portal spec first (it answers as the brand's people), then the
+    // agency spec (it records on a client's behalf on the concept the portal spec has already finished with).
     {
       name: 'desktop',
+      testMatch: /portal\.spec\.ts/,
+      use: { ...devices['Desktop Chrome'], viewport: { width: 1600, height: 900 } },
+    },
+    {
+      name: 'desktop-agency',
+      testMatch: /agency\.spec\.ts/,
+      dependencies: ['desktop'],
       use: { ...devices['Desktop Chrome'], viewport: { width: 1600, height: 900 } },
     },
   ],
