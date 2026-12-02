@@ -29,6 +29,8 @@ use App\Modules\Creators\Models\Contract;
 use App\Modules\Creators\Models\Creator;
 use App\Modules\Creators\Services\PortfolioUploadService;
 use App\Modules\Identity\Models\User;
+use App\Modules\Strategy\Support\WaveCreatorWording;
+use App\Modules\Strategy\Support\WaveWording;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -113,12 +115,15 @@ final class CreatorAssignmentDraftController
             ? CampaignAttachment::query()->where('campaign_id', $campaign->id)->creatorVisible()->with('agencyFile')->get()
             : collect();
 
+        // PL-6.1: one rule. A wave campaign (flag on) is served the wave words and never "contracted".
+        $wave = $campaign !== null && WaveWording::applies($campaign);
+
         return response()->json([
             'data' => [
                 'id' => $model->ulid,
                 'type' => 'campaign_assignment',
-                'attributes' => [
-                    'status' => $model->status->value,
+                'attributes' => ($wave ? WaveCreatorWording::attributesFor($campaign, $model) : []) + [
+                    'status' => $wave ? WaveCreatorWording::servedStatus($model->status) : $model->status->value,
                     'agreed_fee_minor_units' => $model->agreed_fee_minor_units,
                     'agreed_fee_currency' => $model->agreed_fee_currency,
                     // Invite-offer context (invite-offer-details batch); the
@@ -302,6 +307,16 @@ final class CreatorAssignmentDraftController
         $user = $request->user();
 
         $model = $this->resolveOwnedAssignment($creator, $assignment);
+
+        // PL-6.1 ruling 12: a wave candidate is not asked for a draft. The campaign type is read before the flag.
+        if ($model->campaign !== null && WaveWording::applies($model->campaign)) {
+            return ErrorResponse::single(
+                $request,
+                422,
+                'assignment.draft_not_for_wave',
+                'This campaign does not take a draft submission.',
+            );
+        }
 
         // Fail-closed: a draft may only be submitted from a state the machine
         // can drive to draft_submitted (directly, or via startProducing).
@@ -564,7 +579,7 @@ final class CreatorAssignmentDraftController
             ->withoutGlobalScope(BelongsToAgencyScope::class)
             ->where('creator_id', $creator->id)
             ->where('ulid', $assignmentUlid)
-            ->with(['campaign:id,ulid,name,status,description,posting_window_starts_at,posting_window_ends_at,starts_at,ends_at,brand_id,requires_per_campaign_contract,creator_posts_content', 'campaign.brand:id,ulid,name'])
+            ->with(['campaign:id,ulid,name,status,campaign_type,description,posting_window_starts_at,posting_window_ends_at,starts_at,ends_at,brand_id,requires_per_campaign_contract,creator_posts_content', 'campaign.brand:id,ulid,name'])
             ->first();
 
         if ($assignment === null) {

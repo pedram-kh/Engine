@@ -18,3 +18,9 @@ S4 is not started in code. Reading `CampaignApplicationController::accept` shows
 - The application a creator sees must also keep reading "Applied": the creator-facing application payload must serve `pending` and a null `responded_at` for an application that was accepted on a wave campaign.
 
 Next step: S4, after that decision.
+
+## Continued after the rulings R-A to R-G
+
+- **S4 done (local).** Marker table `assignment_reveal_markers` (migration `2026_12_02_100006`; a NEW table, no existing table altered; hidden while `revealed_at IS NULL`, lifted by PL-6.2 at brief send and by "not selected"). One global scope on `CampaignAssignment` hides an unrevealed assignment from every read made while a creator is signed in. Accepting an application on a wave campaign (flag on) takes an EMPTY body, creates a `contracted` candidate with no offer, no marker-visible effects, no notice, thread, chat line or calendar block; the creator's application keeps reading `pending`. `Pl61SilentAcceptTest` (4), `Pl61CanaryTest` (every one of the creator-facing routes: GET routes compared with a pending creator's; assignment-scoped writes answered as for a missing assignment; other writes listed with a reason, and a NEW creator route fails the test until classified).
+- **S5 done (local), partly.** Creator payloads on a wave campaign carry `wave_wording` and `wave_status` (invited / candidate / not_selected / declined) and never "contracted" (`status` is served as `accepted`). **The agency label rename "Confirmed" to "Accepted" is a web string (24 locale files, `app.json`), not an API field: the API serves the code `confirmed`. It is left for Stage 2 together with the code decision for PL-6.2.**
+- **S9 done (local).** `POST .../drafts` answers 422 `assignment.draft_not_for_wave` on a wave campaign (flag on). Chat-line fork now tested.

@@ -2,9 +2,19 @@
 
 Each gate is shown red by undoing the line it protects, then green again.
 
-| Step | Gate                                          | Undo                                                                        | Result                                                                          | Restored            |
-| ---- | --------------------------------------------- | --------------------------------------------------------------------------- | ------------------------------------------------------------------------------- | ------------------- |
-| S1   | A normal campaign never reads the flag        | `WaveWording::applies` asks `HandoffEnabled::active()` before `isForWave()` | `HandoffFlagTest` 1 failed, 4 passed (the "no Pennant read" test)               | 5 passed            |
-| S3   | Wave wording only when `WaveWording::applies` | listener: `$wave = true`                                                    | 5 failed (wave test and the normal/flag-off tests, plus the old exact-bag test) | restored, 60 passed |
-| S3   | Wave campaign gets the candidate outcome      | listener: `$wave = false`                                                   | 1 failed                                                                        | restored            |
-| S3   | Push variant only when the bag says `wave`    | factory: variant always                                                     | 2 failed                                                                        | restored            |
+| Step  | Gate                                          | Undo                                                                        | Result                                                                          | Restored            |
+| ----- | --------------------------------------------- | --------------------------------------------------------------------------- | ------------------------------------------------------------------------------- | ------------------- |
+| S1    | A normal campaign never reads the flag        | `WaveWording::applies` asks `HandoffEnabled::active()` before `isForWave()` | `HandoffFlagTest` 1 failed, 4 passed (the "no Pennant read" test)               | 5 passed            |
+| S3    | Wave wording only when `WaveWording::applies` | listener: `$wave = true`                                                    | 5 failed (wave test and the normal/flag-off tests, plus the old exact-bag test) | restored, 60 passed |
+| S3    | Wave campaign gets the candidate outcome      | listener: `$wave = false`                                                   | 1 failed                                                                        | restored            |
+| S3    | Push variant only when the bag says `wave`    | factory: variant always                                                     | 2 failed                                                                        | restored            |
+| S4    | Creator reads exclude a hidden assignment     | remove the global scope on `CampaignAssignment`                             | canary (R-D) and R-C test red (2 failed)                                        | restored            |
+| S4    | The creator's application reads `pending`     | jobs-board subquery CASE serves `accepted`                                  | R-C test red (1 failed)                                                         | restored            |
+| S4    | No notice for a silent candidate              | notifier: `silent` check off                                                | canary and S4 test red (2 failed)                                               | restored            |
+| S4    | No thread for a silent candidate              | thread listener: `silent` check off                                         | S4 test red (1 failed)                                                          | restored            |
+| S5    | "contracted" never served to a wave creator   | `servedStatus` returns the raw status                                       | 1 failed                                                                        | restored            |
+| S5    | Normal rows carry no wave keys                | wave rule becomes "campaign exists"                                         | 2 failed (both normal/flag-off cases)                                           | restored            |
+| S9    | The draft form is refused on a wave campaign  | refusal off                                                                 | 1 failed                                                                        | restored            |
+| S3/S5 | Chat line fork only on a wave campaign        | fork condition `&& false`                                                   | 1 failed                                                                        | restored            |
+
+Note on R-D: "remove the filter from one read at a time" does not apply as worded: the filter is ONE global scope on `CampaignAssignment` (plus the application-status CASE), not a filter per read. Removing the scope turns the canary red; removing the CASE turns the R-C test red.

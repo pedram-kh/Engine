@@ -13,6 +13,8 @@ use App\Modules\Campaigns\Services\CampaignAssignmentStateMachine;
 use App\Modules\Creators\Http\Requests\CounterAssignmentRequest;
 use App\Modules\Creators\Models\Creator;
 use App\Modules\Identity\Models\User;
+use App\Modules\Strategy\Support\WaveCreatorWording;
+use App\Modules\Strategy\Support\WaveWording;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -47,7 +49,7 @@ final class CreatorAssignmentController
         $assignments = CampaignAssignment::query()
             ->withoutGlobalScope(BelongsToAgencyScope::class)
             ->where('creator_id', $creator->id)
-            ->with(['campaign:id,ulid,name,status,posting_window_starts_at,posting_window_ends_at,starts_at,ends_at,brand_id', 'campaign.brand:id,ulid,name'])
+            ->with(['campaign:id,ulid,name,status,campaign_type,posting_window_starts_at,posting_window_ends_at,starts_at,ends_at,brand_id', 'campaign.brand:id,ulid,name'])
             ->orderByDesc('invited_at')
             ->orderByDesc('id')
             ->get();
@@ -173,12 +175,14 @@ final class CreatorAssignmentController
     {
         $campaign = $assignment->campaign;
         $brand = $campaign?->brand;
+        // PL-6.1: one rule. A wave campaign (flag on) is served the wave words and never "contracted".
+        $wave = $campaign !== null && WaveWording::applies($campaign);
 
         return [
             'id' => $assignment->ulid,
             'type' => 'campaign_assignment',
-            'attributes' => [
-                'status' => $assignment->status->value,
+            'attributes' => ($wave ? WaveCreatorWording::attributesFor($campaign, $assignment) : []) + [
+                'status' => $wave ? WaveCreatorWording::servedStatus($assignment->status) : $assignment->status->value,
                 'agreed_fee_minor_units' => $assignment->agreed_fee_minor_units,
                 'agreed_fee_currency' => $assignment->agreed_fee_currency,
                 // Invite-offer context (invite-offer-details batch). The signed
