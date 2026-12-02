@@ -158,6 +158,8 @@ locally" instruction in chunk prompts):
 5. **PostgreSQL locally only by file**, for tests that need locks, unique indexes or transactions (see item 8).
 6. If a run looks stuck or the machine slows, stop it and report; never start another on top of it.
 
+   Since 2026-12-02 every Vitest config reads `VITEST_MAX_WORKERS` through the shared `vitest.local-cap.ts` and defaults to 2 workers when `CI` is not set, so a forgotten variable no longer lifts the cap; CI is unchanged.
+
 7. **Erasure folder before a push.** Any chunk that adds an audit call
    (`Audit::log`, an `Audited` model), a table or a column runs the whole
    Erasure test folder locally before the push:

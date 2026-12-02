@@ -1,6 +1,7 @@
 import { fileURLToPath } from 'node:url'
 import { defineConfig, mergeConfig } from 'vitest/config'
 import viteConfig from './vite.config'
+import { localWorkerCap } from '../../vitest.local-cap'
 
 export default mergeConfig(
   viteConfig,
@@ -13,18 +14,8 @@ export default mergeConfig(
       // must be excluded from the Vitest scan.
       exclude: ['tests/e2e/**', 'playwright/**', 'node_modules/**', 'ios/**', 'android/**'],
       globals: true,
-      // Local-run cap (docs/WORKING-PROCESS.md § 4.1): set VITEST_MAX_WORKERS=4
-      // on a laptop. Unset in CI, so CI keeps Vitest's default.
-      // (Vitest 2.x: --maxWorkers on the CLI conflicts with the default minimum
-      // in the forks pool, so the cap is set through poolOptions here.)
-      ...(process.env.VITEST_MAX_WORKERS
-        ? {
-            poolOptions: {
-              forks: { minForks: 1, maxForks: Number(process.env.VITEST_MAX_WORKERS) },
-              threads: { minThreads: 1, maxThreads: Number(process.env.VITEST_MAX_WORKERS) },
-            },
-          }
-        : {}),
+      // Local-run worker cap (docs/WORKING-PROCESS.md § 4.1), shared helper; a no-op in CI.
+      ...localWorkerCap(),
       root: fileURLToPath(new URL('./', import.meta.url)),
       setupFiles: ['./tests/unit/setup.ts'],
       server: {
