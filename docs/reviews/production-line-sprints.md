@@ -1239,3 +1239,48 @@ Run `46817174150` on `ee54f7f1`: **green, first attempt, 32 min 25 s from push t
 | E2E main SPA                              | green  | 24 min 50 s (started at 7 min 35 s) |
 
 The E2E portal job runs the `pl42` and `pl51` suites; the three out-of-date PL-4.2 specs and the order dependency of the PL-5.1 specs were found by running these suites locally before the push (rows 93 and 94), so CI was green on the first attempt. A later records-only push gets its own run, cited in the PL-5.1 report.
+
+## PL-6.1 Stage 1 (backend) rulings and as built, 2026-12-02
+
+Recorded from Pedram's rulings on `pl-6-1-plan.md`. Built on `pl`; the pushed tip before this stage was `15e742e3`.
+
+**Rulings 1 to 13**
+
+1. The flag `handoff_enabled` is off by default and works only with the other four flags (waves, strategy, creators_scripts, portal). One wave-wording rule. A normal campaign never reads the flag.
+2. Invited creators get the candidate wording.
+3. Applicants are told nothing when the agency accepts.
+4. Creator labels on a wave campaign: Invited, Applied, Candidate, Not selected, Declined. "Contracted" is never shown.
+5. The agency label "Confirmed" becomes "Accepted" in Stage 2 (Stage 2 item one, below).
+6. A candidate is not blocked; blocks and exclusivity start only at "Confirmed" (PL-6.2).
+7. to 11. "Not selected" is a new ending: admin and manager only; allowed when invited, countered, accepted (a silent applicant included) or client-approved (the agency confirms a warning); refused for a pending application, Filming or later, any work, posted or paid state, an already ended row, or a contract attached. It ends the assignment with reason `not_selected` (audit verb `assignment.not_selected`), frees blocks and holds, keeps the wave slot, archives scripts, removes the share tick, keeps the client's answers, moves the card to Dropped, does not tell the client, and sends the creator a message after commit. Optional note, 500 characters at most, in-app only, never in mail, push or audit. A single action and "all remaining candidates", each creator handled separately. A later invite after "not selected" reopens the same row; erasure-cancelled rows stay closed; there is no self re-apply.
+8. The draft form is hidden and refused on a wave campaign with the flag on (422 `assignment.draft_not_for_wave`).
+9. Remove and Replace inside a wave stay silent.
+
+**R-A to R-G**
+
+- R-A: applying counts as the creator's yes; the agency accepting is silent.
+- R-B: the accepted applicant is hidden by a marker in a PL-owned table (`assignment_candidate_markers`), not by a column on an existing table.
+- R-C: the creator's application keeps reading "pending".
+- R-D: a canary test over every creator-facing route.
+- R-E: no block or hold at application acceptance.
+- R-F: "Not selected" for an applicant sends the ordinary message.
+- R-G: what an offer carries is reported (in `pl-6-1-review.md`).
+
+**P1 as built (exclusivity).** `BrandExclusivity` adds its marker leg only when `HandoffEnabled::active()`, so the SQL of a normal campaign and of a wave campaign with the flag off is the SQL of `15e742e3` (checked by `Pl61ExclusivityParityTest`). With the flag on, the leg is one `NOT EXISTS` on the marker table. Plan cost on 3,001 creators, 400 campaigns, 119,857 assignments: `blockedBrandIdsFor` 167.47 against 167.64, `conflictsFor` 2154.16 against 2160.04 (flag on against flag off).
+
+**P2 as built (hidden applicant).** The agency cannot write to a hidden applicant's thread, system messages are not written to hidden threads, and the query count of the normal story equals `15e742e3` (golden file, below).
+
+**Normal campaign unchanged (S10).** `Pl61NormalCampaignUnchangedTest` replays a 25-step story and the transition matrix against `tests/Fixtures/pl61-normal-golden.json`, recorded by running the same code in a checkout of `15e742e3`. It compares status, body, mails, in-app rows with their push, chat lines, query counts, final rows, audit verbs and the schema of five neighbouring tables, on a normal campaign (flags off, four on, five on) and on a wave campaign with the hand-off flag off. It passes on sqlite and on Postgres (the Postgres-only full-text index is left out of the schema compare so one file serves both).
+
+**Input for PL-6.2 (decided now).** At the moment the brief is sent: the candidate marker is lifted and `confirmed_at` is set; blocks and holds start at send, with a conflict check and a warning; "Confirmed" is shown to the creator from send.
+
+**Stage 2 item one.** Rename the agency label "Confirmed" to "Accepted", and the drawer text with it (ruling 5).
+
+**Merge-checklist additions from PL-6.1**
+
+- The creator-facing strings (the invite, candidate and "not selected" wording, the mail, the in-app text, the preference label) exist in 24 locales as machine translation and need native reading before real creators see them (PL-10 pass).
+- On a wave campaign with the flag on, dates and exclusivity are held at the brief, not at accept. This is a change to behaviour real agencies may notice; tell them before `handoff_enabled` is switched on.
+- The exclusivity query changed (P1); with the flag off it is the old one. Run the plan-cost check on production-sized data before switching the flag on.
+- `handoff_enabled` stays off for real creators until PL-6.2 ships the brief (otherwise a candidate is never confirmed).
+
+**Local-run rulings L1 to L3 (2026-12-02).** See `pl-6-1-review.md`: local checks are targeted and in the foreground; every Vitest config now takes its worker cap from `vitest.local-cap.ts` (2 workers when `CI` is not set); the incident that caused it is written there.

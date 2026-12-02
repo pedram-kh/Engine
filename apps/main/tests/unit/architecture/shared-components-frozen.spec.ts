@@ -94,7 +94,7 @@ const FROZEN_COMPONENTS: ReadonlyArray<readonly [string, string]> = [
   ],
   [
     // PL-5.1 A4: the client-activity rows are offered only while all four flags are on (`clientPortal` option, default off) — intended edit, hash re-pinned; the flag-off DOM is the pre-PL-5 one, proved by the agency walk (126/126) and NotificationPreferencesPage.spec.
-    // PL-6.1 S7: the page passes `handoff: features?.handoff === true`, so the "not selected" row is offered only to a creator on a campaign setup with all five flags on — intended edit, hash re-pinned; the flag-off DOM is unchanged, proved by the creator walk (146/146) and NotificationPreferencesPage.spec.
+    // PL-6.1 S7: the page passes `handoff: features?.handoff === true`, so the "not selected" row is offered only to a creator on a campaign setup with all five flags on — intended edit, hash re-pinned; the flag-off DOM is unchanged, proved by NotificationPreferencesPage.spec (flag-off test) and by the creator walk giving the same result with and without this edit.
     'apps/main/src/modules/notifications/pages/NotificationPreferencesPage.vue',
     'a345968879f8e54743ae822c41aed34414e3d1c2ae55f5b233af7dce48a26351',
   ],
