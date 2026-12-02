@@ -69,3 +69,31 @@ Run by `/tmp/pl51/breakrevert.py` (one edit, one test, file restored by the scri
 
 A6 had no code defect to break: the agency side already read the portal approval; the test pins it (changes requested, then approved gives Approved plus a client answer row).
 Not broken on purpose: C1 tabs, C4 viewer layout, C6 header spacing, D1 409 and phone layout (covered by unit and browser specs, no per-line break-revert).
+
+## Close-out stage (2026-12-02): every new gate broken on purpose, all re-run together at the final code
+
+One edit, one test, file restored by the script (`git status` clean afterwards). Browser tests on `pl51_e2e`, Pest on SQLite, Vitest in `apps/main`. A first break of C1, C4, C6, the D1 phone layout and A3 stayed GREEN; each got a real gate (below) and then went red.
+
+| Item                       | Break                                                                          | Test                                                         | Result |
+| -------------------------- | ------------------------------------------------------------------------------ | ------------------------------------------------------------ | ------ |
+| C1 Scripts tab             | the Scripts tab removed from the strip                                         | `portal.spec.ts` C1 (two tabs)                               | red    |
+| C1 Creators tab            | the Creators tab removed                                                       | `portal.spec.ts` C1                                          | red    |
+| C4 viewer                  | one column: comments under the picture, not beside it                          | `portal.spec.ts` viewer test                                 | red    |
+| C6 two pills               | the "changed" pill shown beside the status pill                                | `agency.spec.ts` B1/B2 (exactly one pill per card)           | red    |
+| C6 number wraps            | the concept number given a width that wraps it                                 | `agency.spec.ts` B1/B2 (one line, by `Range.getClientRects`) | red    |
+| D1 409 notice              | the "newer version" notice not set                                             | `portal.spec.ts` newer copy                                  | red    |
+| D1 typed text              | the typed reason thrown away on 409                                            | `portal.spec.ts` newer copy                                  | red    |
+| D1 phone                   | the notice 700 px wide                                                         | `portal.spec.ts` newer copy (fits 390)                       | red    |
+| C7 bell line (behavioural) | the bell line built with no `display` (null), a real call, not a compile error | `agency.spec.ts` C7 and C8                                   | red    |
+| C7 names nobody            | `who` replaced by "someone"                                                    | Vitest `clientActivityLine`                                  | red    |
+| A2 group strip             | the coloured left strip removed                                                | `portal.spec.ts` A2                                          | red    |
+| A3 close button            | viewer padding removed so the panel covers the button                          | `portal.spec.ts` A3 (band overlap check)                     | red    |
+| A4 rows                    | client-activity rows always offered                                            | Vitest `templates.spec.ts`                                   | red    |
+| A4 page                    | the page ignores the flags                                                     | Vitest `NotificationPreferencesPage.spec.ts`                 | red    |
+| A1 locale                  | one German part key renamed                                                    | Vitest comment-part key walk                                 | red    |
+| A1 script picture          | `client_ref` missing on script pictures                                        | Pest `Pl51CommentsTest`                                      | red    |
+| A5 stored key              | the user's file name put back in the stored key                                | Pest `Pl51ImageNamesTest`                                    | red    |
+| A5 store check             | `media:check-store` passes on the local driver                                 | Pest `Pl51ImageNamesTest`                                    | red    |
+
+B2 (the notification line number) was a defect, not a gate: the test was written first, shown red on the old code (line 0), then green on the fix.
+Not broken on purpose: B3 CSS (a visual change with no assertion; read in the screenshots at 1600), B4 seeder pictures (covered by `Pl51WalkSeederTest`).

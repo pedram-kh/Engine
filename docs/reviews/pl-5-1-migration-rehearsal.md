@@ -27,3 +27,26 @@ ShareRowExclusive blocks concurrent writes (not reads) to `agencies`, `brands` a
 - The comments table was created before the answers table (the answer points at its reason comment).
 - The CHECK constraints on `wave_client_answers` (subject columns, status per kind, and the pairing "a client's own row has no agency user and no reason; an on-behalf row has a reason and no client person") are Postgres-only, like the PL-4.2 ones. The service and a test enforce the same on SQLite.
 - The CHECK does NOT require `client_person_id` on a client row, because deleting a person sets it to NULL (ruling 11: "a former client contact").
+
+## Close-out rehearsal, 2026-12-02 (throwaway `pl5_close`)
+
+PostgreSQL 16, container `catalyst-postgres`, port 5435; `select current_database()` printed `pl5_close` before every command; `catalyst` not touched.
+
+| Step                                         | Result                                                                         |
+| -------------------------------------------- | ------------------------------------------------------------------------------ |
+| Build every migration from empty             | 150 migrations, all DONE                                                       |
+| Roll back the 5 PL-5 migrations (`--step=5`) | 5 rolled back, 145 left; the 5 new tables and the `parent_note_id` column gone |
+| Build again                                  | 5 DONE, 150; the 5 tables and the column back                                  |
+| Drop                                         | Done at cleanup                                                                |
+
+The five PL-5 migrations, by file name:
+
+| File                                                          | What it does                                                                                           | Touches a table that exists on `main`?                                 |
+| ------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------- |
+| `2026_12_02_100000_create_wave_concept_versions_tables`       | creates `wave_concept_versions` and `wave_concept_version_images` (frozen copies of a concept as sent) | no (new tables)                                                        |
+| `2026_12_02_100001_create_wave_client_comments_table`         | creates `wave_client_comments`                                                                         | no                                                                     |
+| `2026_12_02_100002_create_wave_client_answers_table`          | creates `wave_client_answers` (with its database checks)                                               | no                                                                     |
+| `2026_12_02_100003_create_agency_activity_mail_marks_table`   | creates `agency_activity_mail_marks` (the 30-minute mail batching mark)                                | no                                                                     |
+| `2026_12_02_100004_add_parent_note_id_to_wave_strategy_notes` | adds one nullable column `parent_note_id` to `wave_strategy_notes`, a PL table                         | no: `wave_strategy_notes` is not on `main` (no migration for it there) |
+
+None of the five changes a table that exists on `main` (`campaigns` and `board_columns` were changed in PL-1, not here).
