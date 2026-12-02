@@ -157,30 +157,25 @@ test.describe('Concepts step', () => {
       await api(page, 'POST', `${s.base}/concepts/${first.data.id}/decision`, {
         status: 'approved',
         client_name: 'Dana',
+        reason: 'Approved by phone.',
       })
       await s.open()
       await expect(page.locator('[data-test^="concept-card-"]')).toHaveCount(3)
       await expect(page.locator('[data-test="concepts-banner-text"]')).toContainText('1 of 3')
       expect(await sideways(page)).toBeLessThanOrEqual(1)
 
-      // A1: Cancel changes nothing, OK clears the approval.
+      // PL-5.1 ruling 6/7: an edit asks nothing and does not clear the approval: it stays on the copy that was approved and the
+      // card reads "changed since approval".
       const card = page.locator(`[data-test="concept-card-${first.data.id}"]`)
       await expect(card.locator('[data-test="concept-status"]')).toHaveText('Approved')
       await card.locator('[data-test="concept-menu"]').click()
       await page.locator('[data-test="concept-menu-edit"]').click()
       await page.locator('[data-test="concept-field-title"] input').fill('Team lunch v2')
       await page.locator('[data-test="concept-dialog-save"]').click()
-      await expect(page.locator('[data-test="concept-reset-dialog"]')).toBeVisible()
-      await page.locator('[data-test="confirm-cancel"]').click()
-      await expect(card.locator('[data-test="concept-status"]')).toHaveText('Approved')
-      await expect(card.locator('[data-test="concept-title"]')).toHaveText('Team lunch')
-      await page.locator('[data-test="concept-dialog-save"]').click()
-      await page.locator('[data-test="confirm-ok"]').click()
-      // PL-5.1 ruling 6/7: an edit no longer clears the approval; it stays on the copy
-      // that was approved and reads "changed since approval". (The confirm dialog's
-      // wording is stale until Stage 2 of PL-5.1.)
-      await expect(card.locator('[data-test="concept-status"]')).toHaveText('Approved')
+      await expect(page.locator('[data-test="concept-reset-dialog"]')).toHaveCount(0)
       await expect(card.locator('[data-test="concept-title"]')).toHaveText('Team lunch v2')
+      // The approval stays (the "changed since approval" pill needs the portal flag; this spec runs without it).
+      await expect(card.locator('[data-test="concept-status"]')).toHaveText('Approved')
 
       // Hostile client name and comment show as text.
       await page
@@ -188,6 +183,9 @@ test.describe('Concepts step', () => {
         .click()
       await page.locator('[data-test="concept-menu-decide"]').click()
       await page.locator('[data-test="concept-decision-changes"]').click()
+      await page
+        .locator('[data-test="concept-decision-reason"] textarea:not([aria-hidden])')
+        .fill('Said so by phone.')
       await page.locator('[data-test="concept-decision-name"] input').fill(HOSTILE)
       await page
         .locator('[data-test="concept-decision-comment-field"] textarea:not([aria-hidden])')
@@ -255,15 +253,18 @@ test.describe('Concepts step', () => {
       const changes = page.locator('[data-test="concept-decision-changes"]')
       await expect(approved).toHaveAttribute('aria-checked', 'true')
       await expect(page.locator('[data-test="concept-decision-why"]')).toHaveText(
-        "Enter the client's name.",
+        'Write why you are recording this answer.',
       )
       await changes.click()
       await expect(changes).toHaveAttribute('aria-checked', 'true')
       await expect(approved).toHaveAttribute('aria-checked', 'false')
       await expect(page.locator('[data-test="concept-decision-why"]')).toHaveText(
-        "Enter the client's name and the comment.",
+        'Write why you are recording this answer and what the client asked to change.',
       )
       await approved.click()
+      await page
+        .locator('[data-test="concept-decision-reason"] textarea:not([aria-hidden])')
+        .fill('Said so by phone.')
       await page.locator('[data-test="concept-decision-name"] input').fill('Dana')
       await expect(page.locator('[data-test="concept-decision-why"]')).toHaveCount(0)
       await page.locator('[data-test="concept-decision-save"]').click()

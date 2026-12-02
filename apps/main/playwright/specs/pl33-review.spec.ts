@@ -124,6 +124,7 @@ async function setup(page: Page, request: APIRequestContext) {
     decide: (number: number, body: Json) =>
       api(page, 'POST', `${scriptPath}/versions/${number}/decision`, {
         client_name: 'Anna K.',
+        reason: 'Said so by phone.',
         expected_latest_number: number,
         ...body,
       }),
@@ -191,6 +192,9 @@ test.describe('PL-3.3 review: scripts, notes, stepper, tracker, board, copy', ()
     await page.goto(s.url)
     await page.locator('[data-test="script-decide"]').click()
     await expect(page.locator('[data-test="script-decision-dialog"]')).toBeVisible()
+    await page
+      .locator('[data-test="script-decision-reason"] textarea:not([aria-hidden])')
+      .fill('Said so by phone.')
     await page.locator('[data-test="script-decision-name"] input').fill('Anna K.')
     await page.locator('[data-test="script-decision-save"]').click()
     await expect(page.locator('[data-test="script-status-pill"]')).toContainText('Approved')

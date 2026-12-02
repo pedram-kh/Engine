@@ -222,6 +222,9 @@ test.describe('Creators step', () => {
     await expect(page.locator('[data-test^="creator-card-"]')).toHaveCount(1)
 
     await page.locator('[data-test^="creator-decide-"]').click()
+    await page
+      .locator('[data-test="creator-decision-reason"] textarea:not([aria-hidden])')
+      .fill('Said so by phone.')
     await page.locator('[data-test="creator-decision-name"] input').fill(HOSTILE)
     await page.locator('[data-test="creator-decision-save"]').click()
     await expect(page.locator('[data-test^="creator-card-"]')).toContainText(HOSTILE)
