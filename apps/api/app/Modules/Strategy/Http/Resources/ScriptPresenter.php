@@ -14,6 +14,7 @@ use App\Modules\Strategy\Models\WaveScriptHookText;
 use App\Modules\Strategy\Models\WaveScriptImage;
 use App\Modules\Strategy\Models\WaveScriptLine;
 use App\Modules\Strategy\Models\WaveScriptLineText;
+use App\Modules\Strategy\Models\WaveScriptVersionImage;
 use App\Modules\Strategy\Notes\NoteService;
 use App\Modules\Strategy\Services\ScriptBriefReader;
 use App\Modules\Strategy\Services\ScriptCodes;
@@ -166,6 +167,7 @@ final class ScriptPresenter
         $images = WaveScriptImage::query()->where('script_id', $script->id)->where('status', WaveScriptImage::READY)->orderBy('position')->orderBy('id')->get();
         $hookImages = $images->whereNotNull('hook_id')->groupBy('hook_id');
         $lineImages = $images->whereNotNull('line_id')->groupBy('line_id');
+        $refs = self::clientRefs($images);
 
         $hookRows = [];
         $audio = [];
@@ -174,7 +176,7 @@ final class ScriptPresenter
             foreach ($hookTexts->get($hook->id, []) as $t) {
                 $byField[$t->field][$t->language] = $t->body;
             }
-            $hookRows[] = self::hook($hook, $byField, self::images($hookImages->get($hook->id, []), $base));
+            $hookRows[] = self::hook($hook, $byField, self::images($hookImages->get($hook->id, []), $base, $refs));
             $audio[] = ScriptLanguages::pick($byField[WaveScriptHookText::AUDIO] ?? [], $local);
         }
 
@@ -188,7 +190,7 @@ final class ScriptPresenter
             foreach ($lineTexts->get($line->id, []) as $t) {
                 $byLanguage[$t->language] = $t->body;
             }
-            $lineRows[] = self::line($line, $byLanguage, $broll->get($line->id, []), self::images($lineImages->get($line->id, []), $base));
+            $lineRows[] = self::line($line, $byLanguage, $broll->get($line->id, []), self::images($lineImages->get($line->id, []), $base, $refs));
             $lineSpoken[] = ScriptLanguages::pick($byLanguage, $local);
         }
 
@@ -291,14 +293,19 @@ final class ScriptPresenter
      * The ready images of a block, in order.
      *
      * @param  iterable<WaveScriptImage>  $images
+     * @param  array<string, string>|null  $refs  the client refs of the whole script when the caller already read them (one query)
      * @return list<array<string, mixed>>
      */
-    public static function images(iterable $images, string $scriptBase): array
+    public static function images(iterable $images, string $scriptBase, ?array $refs = null): array
     {
         $out = [];
+        $refs ??= self::clientRefs($images);
         foreach ($images as $image) {
             $out[] = [
                 'id' => $image->ulid,
+                // The ulid this picture has in the newest SENT copy of the script: what the client's comments on it are anchored to
+                // (PL-5.1 A1/A4). Null until the picture has been sent.
+                'client_ref' => $refs[(int) $image->script_id.'|'.$image->storage_key] ?? null,
                 'position' => $image->position,
                 'original_filename' => $image->original_filename,
                 'mime_type' => $image->mime_type,
@@ -405,5 +412,31 @@ final class ScriptPresenter
             ->where('waves.id', $script->wave_id)->first(['agencies.ulid as agency', 'brands.ulid as brand', 'waves.ulid as wave']);
 
         return '/api/v1/agencies/'.($ids->agency ?? '').'/brands/'.($ids->brand ?? '').'/waves/'.($ids->wave ?? '').'/strategy/scripts/'.$script->ulid;
+    }
+
+    /**
+     * @param  iterable<WaveScriptImage>  $images
+     * @return array<string, string> 'scriptId|storageKey' => the version image ulid in the script's newest sent version (one query)
+     */
+    private static function clientRefs(iterable $images): array
+    {
+        $scriptIds = [];
+        foreach ($images as $image) {
+            $scriptIds[(int) $image->script_id] = true;
+        }
+        if ($scriptIds === []) {
+            return [];
+        }
+        $out = [];
+        $rows = WaveScriptVersionImage::query()
+            ->join('wave_script_versions as v', 'v.id', '=', 'wave_script_version_images.version_id')
+            ->whereIn('v.script_id', array_keys($scriptIds))
+            ->whereRaw('v.number = (select max(m.number) from wave_script_versions m where m.script_id = v.script_id)')
+            ->get(['wave_script_version_images.ulid', 'wave_script_version_images.storage_key', 'v.script_id as owner_script_id']);
+        foreach ($rows as $row) {
+            $out[(int) $row->getAttribute('owner_script_id').'|'.$row->storage_key] = $row->ulid;
+        }
+
+        return $out;
     }
 }

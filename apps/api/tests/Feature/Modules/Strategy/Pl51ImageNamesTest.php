@@ -67,7 +67,9 @@ it('A5: script images (hook and line) accept the same names: reservation, presig
             'block' => $block, 'id' => $owner, 'mime_type' => 'image/png', 'declared_bytes' => strlen($bytes), 'original_filename' => $name,
         ])->assertCreated();
         // The presigned address is the server's own; the object key inside it is ulids, never the name.
-        expect((string) $init->json('data.upload_url'))->not->toContain('portal.localhost')->not->toContain('Screenshot')->not->toContain('section=');
+        foreach (['portal.localhost', 'Screenshot', 'section='] as $piece) {
+            expect(str_contains((string) $init->json('data.upload_url'), $piece))->toBeFalse();
+        }
         expect((string) $init->json('data.upload_id'))->toMatch('#^agencies/[0-9A-Z]{26}/.+/scripts/[0-9A-Z]{26}/images/[0-9A-Z]{26}\.png$#');
         Storage::disk('media')->put((string) $init->json('data.upload_id'), $bytes);
         S::call($w['staff'], 'POST', SF::url($w, "{$id}/images/uploads/complete"), ['upload_id' => $init->json('data.upload_id')])->assertCreated();
@@ -76,7 +78,9 @@ it('A5: script images (hook and line) accept the same names: reservation, presig
 
     expect(WaveScriptImage::query()->where('status', WaveScriptImage::READY)->count())->toBe(2);
     foreach (WaveScriptImage::query()->get() as $row) {
-        expect((string) $row->storage_key)->not->toContain('=')->not->toContain('&')->not->toContain(' ')->not->toContain("\u{202F}");
+        foreach (['=', '&', ' ', "\u{202F}"] as $piece) {
+            expect(str_contains((string) $row->storage_key, $piece))->toBeFalse();
+        }
     }
 })->with(pl51OddNames());
 

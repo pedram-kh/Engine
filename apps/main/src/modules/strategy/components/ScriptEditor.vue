@@ -80,12 +80,15 @@ const commentParts = computed<CommentPart[]>(() => {
       label,
       anchor: { kind: 'script_line', ...base, blockKind: 'hook', blockRef: h.id },
     })
-    for (const i of h.images)
+    for (const i of h.images) {
+      // Comments hang on the picture's id in the newest SENT copy; a picture that was never sent cannot be commented on yet.
+      if (i.client_ref === null || i.client_ref === undefined) continue
       out.push({
-        key: `pic:${i.id}`,
+        key: `pic:${i.client_ref}`,
         label: t('app.strategy.commentParts.hookPicture', { letter: h.letter }),
-        anchor: { kind: 'picture', ...base, pictureKind: 'script', pictureRef: i.id },
+        anchor: { kind: 'picture', ...base, pictureKind: 'script', pictureRef: i.client_ref },
       })
+    }
   }
   for (const l of sc.lines) {
     out.push({
@@ -93,12 +96,14 @@ const commentParts = computed<CommentPart[]>(() => {
       label: t('app.strategy.client.lineLabel', { number: l.number }),
       anchor: { kind: 'script_line', ...base, blockKind: 'line', blockRef: l.id },
     })
-    for (const i of l.images)
+    for (const i of l.images) {
+      if (i.client_ref === null || i.client_ref === undefined) continue
       out.push({
-        key: `pic:${i.id}`,
+        key: `pic:${i.client_ref}`,
         label: t('app.strategy.commentParts.linePicture', { number: l.number }),
-        anchor: { kind: 'picture', ...base, pictureKind: 'script', pictureRef: i.id },
+        anchor: { kind: 'picture', ...base, pictureKind: 'script', pictureRef: i.client_ref },
       })
+    }
   }
   return out
 })

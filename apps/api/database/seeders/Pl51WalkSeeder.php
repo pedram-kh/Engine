@@ -154,7 +154,7 @@ final class Pl51WalkSeeder extends Seeder
             $pic = DB::table('wave_script_version_images')->where('script_id', $lucia1->id)->where('owner_kind', $ownerKind)
                 ->where('version_id', WaveScriptVersion::query()->withoutGlobalScopes()->where('script_id', $lucia1->id)->max('id'))->orderBy('position')->first();
             if ($pic !== null) {
-                $comments->post($brand, $wave, $this->anchor($wave, ['kind' => 'picture', 'picture_kind' => 'script', 'script' => $lucia1->ulid, 'picture_ref' => (string) $pic->ulid]), self::MARK.': the framing of this '.$ownerKind.' picture is off.', $ben, (string) Str::uuid());
+                $comments->post($brand, $wave, $this->anchor($wave, ['kind' => 'picture', 'picture_kind' => 'script', 'script' => $lucia1->ulid, 'picture_ref' => (string) data_get($pic, 'ulid')]), self::MARK.': the framing of this '.$ownerKind.' picture is off.', $ben, (string) Str::uuid());
             }
         }
         $comments->post($brand, $wave, $this->anchor($wave, ['kind' => 'creator', 'creator' => $slot('Astrid Lindqvist')->ulid]), self::MARK.': is Astrid free in March?', $anna, (string) Str::uuid());
@@ -197,6 +197,10 @@ final class Pl51WalkSeeder extends Seeder
     }
 
     /** One real-sized reference picture on the first hook or the first line of a script, through the real reservation and verify. */
+    /**
+     * @param  int<1, max>  $width
+     * @param  int<1, max>  $height
+     */
     private function scriptPicture(Agency $agency, Brand $brand, Wave $wave, User $admin, WaveScript $script, string $block, int $width, int $height, string $name): void
     {
         $table = $block === 'hook' ? 'wave_script_hooks' : 'wave_script_lines';

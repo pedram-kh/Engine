@@ -26,7 +26,7 @@ const { url, failed } = useAuthenticatedImage(() =>
     class="stile"
     data-test="script-image-tile"
     :data-image="image.id"
-    :data-cv-part="commentStore?.attr(`pic:${image.id}`)"
+    :data-cv-part="image.client_ref ? commentStore?.attr(`pic:${image.client_ref}`) : undefined"
   >
     <button
       type="button"
@@ -56,7 +56,8 @@ const { url, failed } = useAuthenticatedImage(() =>
       <v-icon icon="mdi-close" size="10" aria-hidden="true" />
     </button>
     <CommentBadge
-      :part="`pic:${image.id}`"
+      v-if="image.client_ref"
+      :part="`pic:${image.client_ref}`"
       :label="image.original_filename"
       class="stile__comment"
     />

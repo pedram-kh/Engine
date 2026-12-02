@@ -166,6 +166,8 @@ export interface ScriptImage {
   has_thumbnail: boolean
   file_url: string
   thumbnail_url: string | null
+  /** PL-5.1: the id this picture has in the newest SENT copy (what client comments on it hang on); null until it has been sent. */
+  client_ref?: string | null
 }
 
 export interface ScriptBriefUsp {
