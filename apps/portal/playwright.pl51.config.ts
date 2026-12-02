@@ -53,7 +53,8 @@ export default defineConfig({
         TEST_HELPERS_TOKEN: TOKEN,
         DB_DATABASE: DB,
         BCRYPT_ROUNDS: '4',
-        MEDIA_DISK_DRIVER: 'local',
+        // PL51_MEDIA=s3 uses the dev object store (MinIO), the only way a browser upload can really work (A5).
+        MEDIA_DISK_DRIVER: process.env.PL51_MEDIA === 's3' ? '' : 'local',
         MAIL_MAILER: 'smtp',
         MAIL_HOST: '127.0.0.1',
         MAIL_PORT: process.env.CATALYST_MAIL_SMTP_PORT ?? '1025',

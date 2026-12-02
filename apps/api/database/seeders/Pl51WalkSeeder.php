@@ -21,6 +21,8 @@ use App\Modules\Strategy\Services\ClientAnswerService;
 use App\Modules\Strategy\Services\ClientComments;
 use App\Modules\Strategy\Services\ClientCommentService;
 use App\Modules\Strategy\Services\ConceptVersions;
+use App\Modules\Strategy\Services\ScriptImageService;
+use App\Modules\Strategy\Services\ScriptImageStorage;
 use App\Modules\Strategy\Services\ScriptVersionService;
 use App\Modules\Waves\Models\Wave;
 use App\Modules\Waves\Models\WaveMarket;
@@ -107,12 +109,20 @@ final class Pl51WalkSeeder extends Seeder
         $answers->creator($brand, $wave, $slot('Lucia Horváthová')->ulid, 'approved', $anna);
         $answers->creator($brand, $wave, $slot('Martin Kováč')->ulid, 'suggest_another', $ben, 'We would like a creator who cooks on camera.');
 
-        // Scripts: Martin's script 1 approved, then a newer version is sent; Lucia's script 1 changes requested; Lucia's script 2 on behalf.
+        // Reference pictures on scripts (real-sized, so the viewer can be judged): Lucia's script 1 gets two on hook A and one on line 1 and is sent
+        // again, so the client sees them; Martin's script 1 gets one on hook A (it goes out again below).
+        $lucia1 = $script('Lucia Horváthová', 1);
         $martin1 = $script('Martin Kováč', 1);
+        $this->scriptPicture($agency, $brand, $wave, $admin, $lucia1, 'hook', 1600, 1000, 'hook-a-wide.png');
+        $this->scriptPicture($agency, $brand, $wave, $admin, $lucia1, 'hook', 1200, 1500, 'hook-a-tall.png');
+        $this->scriptPicture($agency, $brand, $wave, $admin, $lucia1, 'line', 1600, 1000, 'line-1-frame.png');
+        $this->scriptPicture($agency, $brand, $wave, $admin, $martin1, 'hook', 1600, 1000, 'martin-hook-a.png');
+        app(ScriptVersionService::class)->send($brand, $wave, $admin, $lucia1->ulid);
+
+        // Scripts: Martin's script 1 approved, then a newer version is sent; Lucia's script 1 changes requested; Lucia's script 2 on behalf.
         $answers->script($brand, $wave, $martin1->ulid, (int) WaveScriptVersion::query()->withoutGlobalScopes()->where('script_id', $martin1->id)->max('number'), 'approved', $anna);
         DB::table('wave_script_hooks')->where('script_id', $martin1->id)->where('position', 1)->update(['visual_description' => 'Opens on the kitchen door, then the order lands.']);
         app(ScriptVersionService::class)->send($brand, $wave, $admin, $martin1->ulid);
-        $lucia1 = $script('Lucia Horváthová', 1);
         $answers->script($brand, $wave, $lucia1->ulid, (int) WaveScriptVersion::query()->withoutGlobalScopes()->where('script_id', $lucia1->id)->max('number'), 'changes_requested', $ben, 'The first line is too long for a hook.');
         $lucia2 = $script('Lucia Horváthová', 2);
         $answers->script($brand, $wave, $lucia2->ulid, (int) WaveScriptVersion::query()->withoutGlobalScopes()->where('script_id', $lucia2->id)->max('number'), 'approved',
@@ -139,6 +149,13 @@ final class Pl51WalkSeeder extends Seeder
         $line = collect((array) (WaveScriptVersion::query()->withoutGlobalScopes()->where('script_id', $lucia1->id)->orderByDesc('number')->first()?->content['lines'] ?? []))->first();
         if (is_array($line) && isset($line['ref'])) {
             $comments->post($brand, $wave, $this->anchor($wave, ['kind' => 'script_line', 'script' => $lucia1->ulid, 'block_kind' => 'line', 'block_ref' => (string) $line['ref']]), self::MARK.': this line is too long.', $ben, (string) Str::uuid());
+        }
+        foreach (['hook', 'line'] as $ownerKind) {
+            $pic = DB::table('wave_script_version_images')->where('script_id', $lucia1->id)->where('owner_kind', $ownerKind)
+                ->where('version_id', WaveScriptVersion::query()->withoutGlobalScopes()->where('script_id', $lucia1->id)->max('id'))->orderBy('position')->first();
+            if ($pic !== null) {
+                $comments->post($brand, $wave, $this->anchor($wave, ['kind' => 'picture', 'picture_kind' => 'script', 'script' => $lucia1->ulid, 'picture_ref' => (string) $pic->ulid]), self::MARK.': the framing of this '.$ownerKind.' picture is off.', $ben, (string) Str::uuid());
+            }
         }
         $comments->post($brand, $wave, $this->anchor($wave, ['kind' => 'creator', 'creator' => $slot('Astrid Lindqvist')->ulid]), self::MARK.': is Astrid free in March?', $anna, (string) Str::uuid());
 
@@ -177,6 +194,40 @@ final class Pl51WalkSeeder extends Seeder
     private function anchor(Wave $wave, array $spec): array
     {
         return ClientComments::resolveAnchor($wave, $spec) ?? throw new RuntimeException('Pl51WalkSeeder: an anchor did not resolve: '.json_encode($spec));
+    }
+
+    /** One real-sized reference picture on the first hook or the first line of a script, through the real reservation and verify. */
+    private function scriptPicture(Agency $agency, Brand $brand, Wave $wave, User $admin, WaveScript $script, string $block, int $width, int $height, string $name): void
+    {
+        $table = $block === 'hook' ? 'wave_script_hooks' : 'wave_script_lines';
+        $owner = (string) DB::table($table)->where('script_id', $script->id)->orderBy('position')->value('ulid');
+        $bytes = $this->png($width, $height);
+        $service = app(ScriptImageService::class);
+        $init = $service->init($agency, $brand, $wave, $admin, $script->ulid, $block, $owner, 'image/png', strlen($bytes), $name);
+        ScriptImageStorage::disk()->put($init['upload_id'], $bytes);
+        $service->complete($brand, $wave, $admin, $script->ulid, $init['upload_id']);
+    }
+
+    /**
+     * @param  int<1, max>  $width
+     * @param  int<1, max>  $height
+     */
+    private function png(int $width, int $height): string
+    {
+        $im = imagecreatetruecolor($width, $height);
+        $bands = 64;
+        for ($i = 0; $i < $bands; $i++) {
+            $t = $i / ($bands - 1);
+            $c = (int) imagecolorallocate($im, max(0, min(255, (int) (210 - 150 * $t))), max(0, min(255, (int) (110 + 90 * $t))), max(0, min(255, (int) (90 + 140 * $t))));
+            imagefilledrectangle($im, 0, (int) floor($i * $height / $bands), $width, (int) ceil(($i + 1) * $height / $bands), $c);
+        }
+        $frame = (int) imagecolorallocate($im, 255, 255, 255);
+        imagerectangle($im, 4, 4, $width - 5, $height - 5, $frame);
+        imageline($im, 0, 0, $width, $height, $frame);
+        ob_start();
+        imagepng($im);
+
+        return (string) ob_get_clean();
     }
 
     private function say(string $message): void

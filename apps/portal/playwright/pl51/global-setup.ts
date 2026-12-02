@@ -23,7 +23,8 @@ export default async function globalSetup(): Promise<void> {
     APP_ENV: 'local',
     CACHE_STORE: 'array',
     DB_DATABASE: DB,
-    MEDIA_DISK_DRIVER: 'local',
+    // PL51_MEDIA=s3 uses the dev object store (MinIO): a browser upload can only really work there (A5).
+    MEDIA_DISK_DRIVER: process.env.PL51_MEDIA === 's3' ? '' : 'local',
     BCRYPT_ROUNDS: '4',
   }
   console.log(`[pl51 e2e] migrate:fresh on ${DB}`)

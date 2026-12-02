@@ -307,6 +307,87 @@ test('phone width: every agency screen reads on 390', async ({ browser }) => {
   await ctx.close()
 })
 
+/** A1: no screen of the client parts shows a raw translation key (`app.strategy.commentParts.picture`, `cv.comments.part.line` ...). */
+const RAW_KEY = /\b(?:app|cv|notifications|portal)\.[a-zA-Z]+\.[a-zA-Z_.]+/
+
+async function expectNoRawKeys(page: Page, where: string): Promise<void> {
+  const text = await page.locator('body').innerText()
+  const hit = RAW_KEY.exec(text)
+  expect(hit, `${where}: raw key "${hit?.[0] ?? ''}" on the page`).toBeNull()
+}
+
+test('A1: comment group headings and badges read as words on concepts, creators and scripts, never as keys', async ({
+  browser,
+}) => {
+  const [ctx, page] = await session(browser, admin)
+  await openConcepts(page)
+  for (const t of await page.locator('[data-test="cv-comments-toggle"]').all()) await t.click()
+  await expect(page.locator('[data-test="cv-group-title"]').first()).toBeVisible()
+  const titles = await page.locator('[data-test="cv-group-title"]').allInnerTexts()
+  expect(titles.join('|')).toMatch(/Whole concept/)
+  expect(titles.join('|')).toMatch(/Picture 1/)
+  await expectNoRawKeys(page, 'concepts')
+  await page.goto(step('creators'))
+  await page.locator('[data-test^="creator-card-"]').first().waitFor()
+  await page.waitForLoadState('networkidle')
+  for (const t of await page.locator('[data-test="cv-comments-toggle"]').all()) await t.click()
+  await expectNoRawKeys(page, 'creators')
+  await page.goto(step('scripts'))
+  await page.waitForLoadState('networkidle')
+  await page.locator('[data-test="script-editor"]').first().waitFor()
+  for (const t of await page.locator('[data-test="cv-comments-toggle"]').all()) await t.click()
+  const heads = (await page.locator('[data-test="cv-group-title"]').allInnerTexts()).join('|')
+  expect(heads).toMatch(/Whole script/)
+  expect(heads).toMatch(/Hook A/)
+  expect(heads).toMatch(/Line 2/)
+  await expectNoRawKeys(page, 'scripts')
+  await ctx.close()
+})
+
+/**
+ * A5: the reference-image upload in a real browser, with the file names from the walk (`=`, `&`, spaces, the narrow no-break space).
+ * With the dev object store (PL51_MEDIA=s3) every upload goes through: reservation, the browser's PUT, verify. With the test disk (the
+ * default here, MEDIA_DISK_DRIVER=local) the upload address has no route, so the same files end in "The upload failed. Try again.":
+ * that is the cause found on the walk stack, pinned so the walk stack's start-up check (`media:check-store`) stays necessary.
+ */
+const PNG_1X1 = Buffer.from(
+  'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==',
+  'base64',
+)
+const ODD_NAMES = [
+  'portal.localhost_5175_b_wfzsbs3paf9u53yw_w_01M8R3S40ZX50T17R39SRRWXVS_section=concepts&market=01M8R3S40ZX50T17R39SRRWXVS.png',
+  'Screenshot 2026-12-01 at 19.35.00.png',
+  'Screenshot 2026-12-01 at 7.35.00\u202fPM.png',
+]
+
+test('A5: files with the walk file names upload on the object store; on the test disk the failure is the documented one', async ({
+  browser,
+}) => {
+  const viaStore = process.env.PL51_MEDIA === 's3'
+  const [ctx, page] = await session(browser, admin)
+  await page.goto(step('scripts'))
+  await page.locator('[data-test="script-editor"]').first().waitFor()
+  await page.waitForLoadState('networkidle')
+  const input = page.locator('[data-test$="-image-input"]').first()
+  const field = page.locator('[data-test$="-references"]').first()
+  const before = await field.locator('[data-test="script-image-tile"]').count()
+  await input.setInputFiles(
+    ODD_NAMES.map((name) => ({ name, mimeType: 'image/png', buffer: PNG_1X1 })),
+  )
+  if (viaStore) {
+    await expect(field.locator('[data-test="script-image-tile"]')).toHaveCount(
+      before + ODD_NAMES.length,
+      { timeout: 30_000 },
+    )
+    await expect(field.locator('[data-test$="-upload-error"]')).toHaveCount(0)
+  } else {
+    await expect(field).toContainText('The upload failed. Try again.')
+  }
+  await field.scrollIntoViewIfNeeded()
+  await field.screenshot({ path: `${SHOTS}/a-upload-names-1600.png` })
+  await ctx.close()
+})
+
 test('B1, B2, B4, A4, C6: the agency comments are grouped under headings, the badges count what is on the thing, the composer is readable, the concept header is tidy', async ({
   browser,
 }) => {
