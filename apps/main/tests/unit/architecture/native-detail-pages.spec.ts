@@ -169,6 +169,7 @@ const NO_VISUAL: Record<string, string> = {
   'chat-panel__load-earlier': 'a centred text button, correct as is',
   'chat-panel__pending': 'composer pending-files list, ordinary text',
   'chat-panel__error': 'composer error line, danger text',
+  'chat-panel__not-told': 'PL-6.1 agency-only quiet line, styled by the chat panel itself',
   'chat-panel__closed': 'wrapper around a banner',
   'chat-panel__compose': 'form wrapper; the row inside is styled by the chat panel itself',
   'chat-panel__compose-row': 'flex row owned by the component',

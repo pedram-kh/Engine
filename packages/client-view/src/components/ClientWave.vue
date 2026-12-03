@@ -188,7 +188,8 @@ function navigate(): void {
   }, STAGE_TIMEOUT_MS)
 }
 watch(
-  () => [bodyVisible.value, sectionKey.value, props.modelValue.creator, props.modelValue.script],
+  // Picking another creator or script is not a section switch: the creators view reads `creator` and `script` live and changes in place.
+  () => [bodyVisible.value, sectionKey.value],
   () => {
     if (!bodyVisible.value) {
       clearStageTimer()

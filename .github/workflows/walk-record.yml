@@ -3,7 +3,12 @@ name: Walk record
 # PL-6.1 0.1: records the Linux walk baselines. Manual only. Run it from the `pl` branch with the ref to record from
 # (unchanged main: 09169b5a); download the `walk-linux-baselines` artifact, commit agency.json and creator.json to
 # docs/reviews/walk-linux-baselines/ in their own commit, and say why in the review file. This is the only way a baseline changes.
+# GitHub only offers "Run workflow" for a workflow file that is on the default branch (main), and this file is on `pl` only. So it
+# also runs when a push to `pl` changes THIS file (the recording itself still checks out the ref below, never the pushed tip).
 on:
+  push:
+    branches: [pl]
+    paths: ['.github/workflows/walk-record.yml']
   workflow_dispatch:
     inputs:
       ref:
@@ -22,7 +27,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.inputs.ref }}
+          ref: ${{ github.event.inputs.ref || '09169b5a04a68269c86698069d0fa17b24e9725f' }}
 
       - name: Setup pnpm
         uses: pnpm/action-setup@v4

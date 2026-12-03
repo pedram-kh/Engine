@@ -130,7 +130,9 @@ describe('Not selected (PL-6.1)', () => {
   it('with the hand-off off the step has the same DOM as with the key absent', async () => {
     const off = await mountStep('agency_admin', false)
     const absent = await mountStep('agency_admin', undefined)
-    expect(off.html()).toBe(absent.html())
+    // Vuetify's drawer writes a `transition: none;` into its style while it settles; that is timing, not markup.
+    const settled = (html: string): string => html.replace(/ transition: none;/g, '')
+    expect(settled(off.html())).toBe(settled(absent.html()))
   })
 
   it('the single dialog says who is told and what happens, sends the note, and reports the result', async () => {

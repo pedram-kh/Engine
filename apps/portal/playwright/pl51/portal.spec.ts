@@ -198,10 +198,11 @@ test('C1: Creators and Scripts are two tabs; each opens its own view, with its o
   await expect(creators).not.toHaveText(await scripts.innerText())
   await creators.click()
   await expect(anna.locator('[data-test="cv-creator"]').first()).toBeVisible()
-  await expect(anna.locator('[data-test="cv-script"]')).toHaveCount(0)
+  // A visited tab stays mounted but hidden (PL-6.1 A5), so "not shown" is what a person sees: `:visible`.
+  await expect(anna.locator('[data-test="cv-script"]:visible')).toHaveCount(0)
   await scripts.click()
   await expect(anna.locator('[data-test="cv-script-pick"]').first()).toBeVisible()
-  await expect(anna.locator('[data-test="cv-creator"]')).toHaveCount(0)
+  await expect(anna.locator('[data-test="cv-creator"]:visible')).toHaveCount(0)
 })
 
 test('a script: request changes needs a reason; a section can be approved or sent back', async () => {

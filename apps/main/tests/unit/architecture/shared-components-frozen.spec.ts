@@ -50,9 +50,10 @@ const FROZEN_COMPONENTS: ReadonlyArray<readonly [string, string]> = [
     // AH-119 walk: the inline image is the shared MessageImage (thumbnail button + lightbox) instead of a new-tab link; hash re-pinned (flag-off DOM for text-only messages is unchanged).
     // AH-119 Stage B: edit / delete actions, "edited" tag and deleted placeholder behind messages_v2_edit_search — intended edit, hash re-pinned (flag off renders the pre-Stage-B DOM, pinned in stageBFlagOffPins.json).
     // PL-6.1: an accepted applicant the agency has not told yet (422 message.creator_not_revealed): an info line and a disabled composer; renders only in that state, flag-off DOM unchanged — intended edit, hash re-pinned.
+    // PL-6.1 last fixes (A4): the not-told line also shows above an enabled composer when the agency writes in the direct thread (agency-only, from the 422); flag-off DOM unchanged — intended edit, hash re-pinned.
     // AH-115 L2: look gate reads useNativeLook() (default false outside the creator shell) instead of isNativePlatform(); flag-off DOM unchanged.
     'apps/main/src/modules/messaging/components/ChatPanel.vue',
-    'a839fa11bac1d150a57436619a368af07a4cad8c9bea917f2b9138b0c96b4b19',
+    '0787af1b0720ffd554be0537e5fd3372f03b97d42da71d52b4e4fec28d7c956c',
   ],
   [
     'apps/main/src/modules/messaging/components/ContactPicker.vue',
