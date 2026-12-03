@@ -184,7 +184,7 @@ function thumbDiff(a, b) {
   return { cell: max, mean: sum / n }
 }
 
-async function newPage(
+async function newPageInner(
   browser,
   { viewport, theme, user, base, fixtures = false, fixtureFn = null },
 ) {
@@ -225,6 +225,18 @@ async function newPage(
   if (fixtures) await context.clock.setFixedTime(new Date(FROZEN_NOW))
   const page = await context.newPage()
   return { context, page, base, theme, user }
+}
+
+/** Opens a page, held to 30 s: a browser that does not answer ends the walk with a sentence, not a silent job. */
+function newPage(browser, opts) {
+  return within(30000, 'opening a browser page', () => newPageInner(browser, opts))
+}
+
+/** Closes a page's context. A close that does not return (seen as silence in CI) is given up after 15 s; the page is only leaked. */
+async function closeHandle(h) {
+  await within(15000, 'closing a page', () => h.context.close()).catch((err) =>
+    console.error(`walk: ${String(err).slice(0, 160)}`),
+  )
 }
 
 /** Run `work()`, but give up with an error after `ms`. Used where a step has no time limit of its own (the walk never measures through it). */
@@ -357,7 +369,7 @@ async function creatorTargets(base, browser) {
   const h = await newPage(browser, { viewport: 'desktop', theme: 'dark', user: 'creator', base })
   await open(h, '/creator/dashboard')
   const routes = await h.page.evaluate(() => window.__walk.routes)
-  await h.context.close()
+  await closeHandle(h)
   return routes.filter((r) => r.layout !== 'agency' && (!ONLY || r.name.includes(ONLY)))
 }
 
@@ -376,7 +388,7 @@ async function warmRoute(browser, base, handleOpts, route, openOpts = {}) {
       if (attempt === 3) throw err
       await new Promise((r) => setTimeout(r, 3000))
     } finally {
-      await h.context.close()
+      await closeHandle(h)
     }
   }
 }
@@ -406,6 +418,7 @@ async function pool(items, worker) {
     Array.from({ length: CONCURRENCY }, async () => {
       while (next < items.length) {
         const i = next++
+        if (i % 20 === 0) console.error(`walk: target ${i + 1} of ${items.length}`)
         out[i] = await runAgainIfReloaded(() => worker(items[i], i))
       }
     }),
@@ -441,7 +454,7 @@ async function runCreator(base, browser) {
         viewport,
       })
     } finally {
-      await h.context.close()
+      await closeHandle(h)
     }
   })
   // Crossover: an agency page first, then a client-side push to the creator route.
@@ -466,7 +479,7 @@ async function runCreator(base, browser) {
         viewport: 'desktop',
       })
     } finally {
-      await h.context.close()
+      await closeHandle(h)
     }
   })
   return [...direct, ...cross, ...(await runBrandLockedJob(base, browser))]
@@ -505,7 +518,7 @@ async function runBrandLockedJob(base, browser) {
         viewport,
       })
     } finally {
-      await h.context.close()
+      await closeHandle(h)
     }
   })
 }
@@ -523,7 +536,7 @@ async function runShell(base, browser) {
         { includeOverlays: true },
       ),
     )
-    await h.context.close()
+    await closeHandle(h)
   }
   return out
 }
@@ -534,6 +547,7 @@ async function runAgency(base, browser) {
     if (ONLY && !slug.includes(ONLY)) continue
     const page = agencyPageFor(slug, 1280)
     if (!page) continue
+    console.error(`walk: warming agency ${slug}`)
     await warmRoute(
       browser,
       base,
@@ -566,7 +580,7 @@ async function runAgency(base, browser) {
         viewport,
       })
     } finally {
-      await h.context.close()
+      await closeHandle(h)
     }
   })
   // Crossover: a creator page first (its layout registers whatever it registers), then a
@@ -598,7 +612,7 @@ async function runAgency(base, browser) {
         viewport: 'desktop',
       })
     } finally {
-      await h.context.close()
+      await closeHandle(h)
     }
   })
   // The auth screens the creator restyle must NOT change (AH-115 rulings Q3 and 1): the agency
@@ -626,7 +640,7 @@ async function runAgency(base, browser) {
         viewport,
       })
     } finally {
-      await h.context.close()
+      await closeHandle(h)
     }
   })
   return [...direct, ...cross, ...auth]
