@@ -89,7 +89,11 @@
           "agency_creator_relation_admin_connected": "Свързване от администратор",
           "agency_creator_relation_disconnected": "Връзката е прекратена",
           "assignment_offer_edited": "Сумата на офертата е редактирана",
-          "assignment_not_selected": "Не сте избрани за кампания"
+          "assignment_not_selected": "Не сте избрани за кампания",
+          "handoff_brief_sent": "Вашият бриф е готов",
+          "handoff_brief_updated": "Вашият бриф беше актуализиран",
+          "handoff_reminder_sent": "Напомняне",
+          "handoff_ack_overdue": "Моля, потвърдете брифа си"
         }
       }
     }

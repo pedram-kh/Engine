@@ -89,7 +89,11 @@
           "agency_creator_relation_admin_connected": "Administraatori loodud ühendus",
           "agency_creator_relation_disconnected": "Ühendus lõpetatud",
           "assignment_offer_edited": "Pakkumise summat muudetud",
-          "assignment_not_selected": "Sind ei valitud kampaaniasse"
+          "assignment_not_selected": "Sind ei valitud kampaaniasse",
+          "handoff_brief_sent": "Sinu briif on valmis",
+          "handoff_brief_updated": "Sinu briifi on uuendatud",
+          "handoff_reminder_sent": "Meeldetuletus",
+          "handoff_ack_overdue": "Palun kinnita oma briif"
         }
       }
     }

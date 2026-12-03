@@ -89,7 +89,11 @@
           "agency_creator_relation_admin_connected": "Povezao administrator",
           "agency_creator_relation_disconnected": "Veza prekinuta",
           "assignment_offer_edited": "Iznos ponude uređen",
-          "assignment_not_selected": "Niste odabrani za kampanju"
+          "assignment_not_selected": "Niste odabrani za kampanju",
+          "handoff_brief_sent": "Vaš brief je spreman",
+          "handoff_brief_updated": "Vaš brief je ažuriran",
+          "handoff_reminder_sent": "Podsjetnik",
+          "handoff_ack_overdue": "Molimo potvrdite svoj brief"
         }
       }
     }

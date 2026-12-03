@@ -89,7 +89,11 @@
           "agency_creator_relation_admin_connected": "Propojeno administrátorem",
           "agency_creator_relation_disconnected": "Propojení ukončeno",
           "assignment_offer_edited": "Částka nabídky upravena",
-          "assignment_not_selected": "Nebyli jste vybráni do kampaně"
+          "assignment_not_selected": "Nebyli jste vybráni do kampaně",
+          "handoff_brief_sent": "Váš brief je připraven",
+          "handoff_brief_updated": "Váš brief byl aktualizován",
+          "handoff_reminder_sent": "Připomínka",
+          "handoff_ack_overdue": "Potvrďte prosím svůj brief"
         }
       }
     }

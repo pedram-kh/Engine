@@ -31,6 +31,10 @@ Date: 2026-12-03. Branch `pl`. Stage 2 (web) is not built. Plan: `pl-6-2-plan.md
 - Reminder bodies were only the campaign name, identical to English in 23 locales; the "never ship English" test caught it. They now carry the same sentence as "brief received" in each locale.
 - The "normal campaign" gate had not looked at the job page; a test was added (see the plants file).
 
+## The first CI run (tip `ebf6f99e`, run `47189244521`) and what it found
+
+Three jobs were red, all for the same reason: **I ran only `tests/Feature/Modules/*` folders locally and not `tests/Unit`, and not the admin app's Vitest**. (1) `PushEligibilityTest` and `EmailPreferenceGuardArchitectureTest` (both Backend jobs): the pinned lists of push-eligible types and of mail-guarded files lacked the new types and `HandoffNotifier`; the lists were updated and `Q9` got a real proof for "brief received" (it had one only for "overdue"; the first version of the guard comment claimed both). (2) `push-notification-types.spec.ts` in `apps/admin` (Frontend job): the admin filter and its 24 locale labels lacked the four creator hand-off types; added (labels are the push titles, machine-written). The Walks jobs (agency 126, creator 146) and Quick (Pint, Larastan) and the portal were green on the first run.
+
 ## Honest notes
 
 - Send is open to every agency role that can manage creators (as ruled); staff therefore can send.

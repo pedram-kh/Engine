@@ -89,7 +89,11 @@
           "agency_creator_relation_admin_connected": "Conectado por un administrador",
           "agency_creator_relation_disconnected": "Conexión finalizada",
           "assignment_offer_edited": "Importe de la oferta editado",
-          "assignment_not_selected": "No te han seleccionado para una campaña"
+          "assignment_not_selected": "No te han seleccionado para una campaña",
+          "handoff_brief_sent": "Tu briefing está listo",
+          "handoff_brief_updated": "Tu briefing se ha actualizado",
+          "handoff_reminder_sent": "Recordatorio",
+          "handoff_ack_overdue": "Por favor, confirma tu briefing"
         }
       }
     }

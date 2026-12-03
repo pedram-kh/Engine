@@ -8,6 +8,7 @@ use App\Modules\Creators\Enums\BlockType;
 use App\Modules\Creators\Enums\Kind;
 use App\Modules\Creators\Models\CreatorAvailabilityBlock;
 use App\Modules\Notifications\Models\Notification;
+use App\Modules\Strategy\Handoff\Mail\HandoffBriefMail;
 use App\Modules\Strategy\Models\HandoffBrief;
 use App\Modules\Strategy\Models\HandoffBriefVersion;
 use App\Modules\Strategy\Models\WaveScriptVersion;
@@ -124,4 +125,27 @@ it('Q6/Q5: dates default to the wave, the wave\'s own dates win, a typed date wi
     expect($brief->film_due_on->toDateString())->toBe($today->addDays(20)->toDateString())
         ->and($brief->upload_due_on->toDateString())->toBe($today->addDays(23)->toDateString())
         ->and(HandoffBriefVersion::query()->firstOrFail()->creator_notes)->toBe('Bring good light.');
+});
+
+it('Q9: "brief received" mails the creator by default (queued, kind received)', function (): void {
+    Mail::fake();
+    $w = F::ready();
+
+    F::as($w['admin'])->postJson(F::url($w, $w['slot']), [])->assertCreated();
+
+    Mail::assertQueued(HandoffBriefMail::class, fn (HandoffBriefMail $m): bool => $m->kind === HandoffBriefMail::RECEIVED);
+    expect(Notification::query()->where('type', 'handoff.brief_sent')->count())->toBe(1);
+});
+
+it('Q9: with the e-mail preference off, "brief received" sends no mail and the in-app notice still comes', function (): void {
+    Mail::fake();
+    $w = F::ready();
+    DB::table('user_notification_preferences')->insert([
+        'user_id' => $w['creator']->user_id, 'type' => 'handoff.brief_sent', 'channel' => 'email', 'is_enabled' => false, 'created_at' => now(), 'updated_at' => now(),
+    ]);
+
+    F::as($w['admin'])->postJson(F::url($w, $w['slot']), [])->assertCreated();
+
+    Mail::assertNothingQueued();
+    expect(Notification::query()->where('type', 'handoff.brief_sent')->count())->toBe(1);
 });

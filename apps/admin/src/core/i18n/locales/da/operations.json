@@ -89,7 +89,11 @@
           "agency_creator_relation_admin_connected": "Forbundet af en administrator",
           "agency_creator_relation_disconnected": "Forbindelse afsluttet",
           "assignment_offer_edited": "Tilbuddets beløb redigeret",
-          "assignment_not_selected": "Du er ikke valgt til en kampagne"
+          "assignment_not_selected": "Du er ikke valgt til en kampagne",
+          "handoff_brief_sent": "Dit brief er klar",
+          "handoff_brief_updated": "Dit brief er opdateret",
+          "handoff_reminder_sent": "Påmindelse",
+          "handoff_ack_overdue": "Bekræft dit brief"
         }
       }
     }

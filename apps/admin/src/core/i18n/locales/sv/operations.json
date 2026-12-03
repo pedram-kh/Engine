@@ -89,7 +89,11 @@
           "agency_creator_relation_admin_connected": "Ansluten av en administratör",
           "agency_creator_relation_disconnected": "Anslutning avslutad",
           "assignment_offer_edited": "Erbjudandets belopp redigerat",
-          "assignment_not_selected": "Du valdes inte för en kampanj"
+          "assignment_not_selected": "Du valdes inte för en kampanj",
+          "handoff_brief_sent": "Din brief är klar",
+          "handoff_brief_updated": "Din brief har uppdaterats",
+          "handoff_reminder_sent": "Påminnelse",
+          "handoff_ack_overdue": "Bekräfta din brief"
         }
       }
     }

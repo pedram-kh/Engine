@@ -21,7 +21,7 @@ function pushValues(array $types): array
     return $values;
 }
 
-it('the toggleable set is exactly the ruled twelve', function (): void {
+it('the toggleable set is exactly the ruled twelve plus the four creator hand-off types of PL-6.2', function (): void {
     expect(pushValues(PushEligibility::TOGGLEABLE))->toBe([
         'assignment.completed_on_approval',
         'assignment.draft_approved',
@@ -33,6 +33,10 @@ it('the toggleable set is exactly the ruled twelve', function (): void {
         'assignment.revision_requested',
         'campaign.job_posted',
         'campaign_application.accepted',
+        'handoff.ack_overdue',
+        'handoff.brief_sent',
+        'handoff.brief_updated',
+        'handoff.reminder_sent',
         'message.received_by_creator',
         'message.relationship_received_by_creator',
     ]);
@@ -47,12 +51,12 @@ it('the always-on set is exactly the ruled four', function (): void {
     ]);
 });
 
-it('the two sets are disjoint and together make sixteen eligible types', function (): void {
+it('the two sets are disjoint and together make twenty eligible types', function (): void {
     $both = array_intersect(pushValues(PushEligibility::TOGGLEABLE), pushValues(PushEligibility::ALWAYS_ON));
     $eligible = array_filter(NotificationType::cases(), PushEligibility::isEligible(...));
 
     expect($both)->toBe([])
-        ->and($eligible)->toHaveCount(16);
+        ->and($eligible)->toHaveCount(20);
 });
 
 it('every NOT-eligible type is out — agency-only, live_verified, application.rejected, the non-live cases', function (): void {
@@ -71,6 +75,8 @@ it('every NOT-eligible type is out — agency-only, live_verified, application.r
         NotificationType::WaveClientCardNotMoved,
         NotificationType::MessageRelationshipReceivedByAgency,
         NotificationType::CampaignApplicationSubmitted,
+        // PL-6.2: the agency alert on a decline (agency-only: in-app, no token)
+        NotificationType::HandoffAgencyAlert,
         // not live
         NotificationType::AssignmentDeclined,
         NotificationType::AssignmentCountered,
@@ -85,8 +91,8 @@ it('every NOT-eligible type is out — agency-only, live_verified, application.r
             ->and(PushEligibility::isToggleable($type))->toBeFalse();
     }
 
-    // 29 cases = 16 eligible + 13 out: the enumeration above is complete.
-    expect(count(NotificationType::cases()))->toBe(16 + count($out));
+    // every case is either eligible (20) or in the list above: the enumeration is complete.
+    expect(count(NotificationType::cases()))->toBe(20 + count($out));
 });
 
 it('always-on and toggleable are mutually exclusive per type', function (): void {

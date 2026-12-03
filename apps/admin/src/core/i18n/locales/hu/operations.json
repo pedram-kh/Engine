@@ -89,7 +89,11 @@
           "agency_creator_relation_admin_connected": "Adminisztrátor által összekapcsolva",
           "agency_creator_relation_disconnected": "Kapcsolat megszűnt",
           "assignment_offer_edited": "Ajánlat összege szerkesztve",
-          "assignment_not_selected": "Nem választottak ki egy kampányra"
+          "assignment_not_selected": "Nem választottak ki egy kampányra",
+          "handoff_brief_sent": "A briefed elkészült",
+          "handoff_brief_updated": "A briefed frissült",
+          "handoff_reminder_sent": "Emlékeztető",
+          "handoff_ack_overdue": "Kérjük, erősítsd meg a briefet"
         }
       }
     }

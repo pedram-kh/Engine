@@ -46,6 +46,10 @@ export const PUSH_NOTIFICATION_TYPES = [
   'creator.rejected',
   'agency_creator_relation.admin_connected',
   'agency_creator_relation.disconnected',
+  'handoff.brief_sent',
+  'handoff.brief_updated',
+  'handoff.reminder_sent',
+  'handoff.ack_overdue',
 ] as const
 
 export type PushNotificationType = (typeof PUSH_NOTIFICATION_TYPES)[number]

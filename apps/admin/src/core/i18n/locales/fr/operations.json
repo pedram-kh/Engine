@@ -89,7 +89,11 @@
           "agency_creator_relation_admin_connected": "Connecté par un administrateur",
           "agency_creator_relation_disconnected": "Connexion terminée",
           "assignment_offer_edited": "Montant de l'offre modifié",
-          "assignment_not_selected": "Vous n'avez pas été sélectionné pour une campagne"
+          "assignment_not_selected": "Vous n'avez pas été sélectionné pour une campagne",
+          "handoff_brief_sent": "Votre brief est prêt",
+          "handoff_brief_updated": "Votre brief a été mis à jour",
+          "handoff_reminder_sent": "Rappel",
+          "handoff_ack_overdue": "Merci de confirmer la réception de votre brief"
         }
       }
     }

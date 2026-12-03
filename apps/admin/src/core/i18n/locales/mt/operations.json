@@ -89,7 +89,11 @@
           "agency_creator_relation_admin_connected": "Konness minn amministratur",
           "agency_creator_relation_disconnected": "Konnessjoni intemmet",
           "assignment_offer_edited": "L-ammont tal-offerta ġie editjat",
-          "assignment_not_selected": "Ma ntgħażiltx għal kampanja"
+          "assignment_not_selected": "Ma ntgħażiltx għal kampanja",
+          "handoff_brief_sent": "Il-brief tiegħek lest",
+          "handoff_brief_updated": "Il-brief tiegħek ġie aġġornat",
+          "handoff_reminder_sent": "Tfakkira",
+          "handoff_ack_overdue": "Jekk jogħġbok ikkonferma l-brief tiegħek"
         }
       }
     }
