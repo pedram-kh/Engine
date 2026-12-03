@@ -676,7 +676,9 @@ jobs:
   walks:
     name: Walks (agency 126 + creator 146, Linux)
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    # A good run takes 8 minutes. On a slow runner the same walk opens each page in 15 s (tech-debt row 102), which is not a hang
+    # but does not fit in 20 minutes; every browser step has its own deadline now, so a real hang still ends in minutes.
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
 

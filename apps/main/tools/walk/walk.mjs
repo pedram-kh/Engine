@@ -284,10 +284,18 @@ async function openRoute(
   page.on('requestfailed', (r) =>
     note(`requestfailed: ${r.url().slice(0, 200)} ${r.failure()?.errorText ?? ''}`),
   )
+  const t0 = Date.now()
+  const marks = []
+  const mark = (name) => marks.push(`${name} ${((Date.now() - t0) / 1000).toFixed(1)}s`)
+  const inFlight = new Set()
+  page.on('request', (r) => inFlight.add(r))
+  page.on('requestfinished', (r) => inFlight.delete(r))
+  page.on('requestfailed', (r) => inFlight.delete(r))
   await page.goto(`${base}/tools/walk/index.html?${qs}`, {
     waitUntil: 'domcontentloaded',
     timeout: gotoTimeout,
   })
+  mark('goto')
   try {
     await page.waitForFunction(() => window.__walk && window.__walk.ready === true, null, {
       timeout: readyTimeout,
@@ -298,7 +306,9 @@ async function openRoute(
     )
     throw err
   }
+  mark('ready')
   await page.evaluate(() => document.fonts.ready)
+  mark('fonts.ready')
   // AH-115 L5: `fonts.ready` can resolve before a face is requested at all (nothing has used it yet).
   // The locale select is auto-width and its options are written in every script (Latin-extended,
   // Cyrillic, Greek), so its width depends on which Inter subset files have arrived (MEASURED:
@@ -313,8 +323,20 @@ async function openRoute(
     )
     await document.fonts.ready
   })
+  mark('fonts.load')
   await page.waitForTimeout(settle)
   await untilStable(page)
+  mark('stable')
+  // Diagnostics only: a slow open says which phase took the time and what the page was still waiting for.
+  if (Date.now() - t0 > 6000)
+    console.error(
+      `walk: slow open of ${route}: ${marks.join(', ')}; still loading: ${
+        [...inFlight]
+          .map((r) => r.url().slice(0, 90))
+          .slice(0, 6)
+          .join(' | ') || 'nothing'
+      }`,
+    )
 }
 
 /**

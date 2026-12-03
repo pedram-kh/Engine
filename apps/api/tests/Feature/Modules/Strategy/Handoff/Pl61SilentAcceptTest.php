@@ -75,8 +75,18 @@ it('R-C: the creator\'s application keeps reading pending on the jobs board, and
     $accepted = $job($a['user']);
     $pending = $job($b['user']);
 
+    // The brand logo is a signed link whose signature carries the second it was made in: two requests a second apart (a slow CI
+    // runner) differ only there, so compare the link without its query.
+    $unsigned = function (array $row): array {
+        if (isset($row['brand']['logo_url']) && is_string($row['brand']['logo_url'])) {
+            $row['brand']['logo_url'] = strtok($row['brand']['logo_url'], '?');
+        }
+
+        return $row;
+    };
+
     expect($accepted['application_status'])->toBe('pending')
-        ->and($accepted)->toEqual(array_merge($pending, array_intersect_key($accepted, ['applicant_count' => 1])))
+        ->and($unsigned($accepted))->toEqual($unsigned(array_merge($pending, array_intersect_key($accepted, ['applicant_count' => 1]))))
         ->and(json_encode($accepted))->not->toContain($assignment->ulid);
 
     $this->actingAs($a['user'])->getJson('/api/v1/creators/me/assignments')->assertOk()->assertExactJson(['data' => []]);
