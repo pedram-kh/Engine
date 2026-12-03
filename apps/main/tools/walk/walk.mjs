@@ -227,7 +227,11 @@ async function newPage(
   return { context, page, base, theme, user }
 }
 
-async function open(handle, route, { real = '', settle = 400, readyTimeout = 60000 } = {}) {
+async function open(
+  handle,
+  route,
+  { real = '', settle = 400, readyTimeout = 60000, gotoTimeout = 30000 } = {},
+) {
   const { page, base, theme, user } = handle
   const qs = new URLSearchParams({ to: route, user, theme })
   if (real) qs.set('real', real)
@@ -244,7 +248,10 @@ async function open(handle, route, { real = '', settle = 400, readyTimeout = 600
   page.on('requestfailed', (r) =>
     note(`requestfailed: ${r.url().slice(0, 200)} ${r.failure()?.errorText ?? ''}`),
   )
-  await page.goto(`${base}/tools/walk/index.html?${qs}`, { waitUntil: 'domcontentloaded' })
+  await page.goto(`${base}/tools/walk/index.html?${qs}`, {
+    waitUntil: 'domcontentloaded',
+    timeout: gotoTimeout,
+  })
   try {
     await page.waitForFunction(() => window.__walk && window.__walk.ready === true, null, {
       timeout: readyTimeout,
@@ -618,14 +625,14 @@ try {
     // On a cold cache the optimiser can find more dependencies while the first page loads, rewrite its chunks and leave that page
     // asking for chunks that are gone (404). Nothing is measured here, so the warm-up simply starts again; a target never retries.
     let warmed = false
-    for (let attempt = 1; attempt <= 4 && !warmed; attempt++) {
+    for (let attempt = 1; attempt <= 3 && !warmed; attempt++) {
       const h = await newPage(browser, { viewport: 'desktop', theme: 'dark', user, base })
       try {
-        await open(h, route, { readyTimeout: 30000 })
+        await open(h, route, { readyTimeout: 90000, gotoTimeout: 90000 })
         warmed = true
       } catch (err) {
-        console.error(`walk: warm-up of ${route} failed (attempt ${attempt} of 4)`)
-        if (attempt === 4) throw err
+        console.error(`walk: warm-up of ${route} failed (attempt ${attempt} of 3)`)
+        if (attempt === 3) throw err
         await new Promise((r) => setTimeout(r, 3000))
       } finally {
         await h.context.close()
