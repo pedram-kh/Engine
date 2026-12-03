@@ -135,3 +135,62 @@ Suites that only CI ran: the whole Pest suite on both engines, the whole Vitest 
 - **F6 (ruling D): STOPPED, nothing built.** Today `CreatorPickerDialog.submit()` only calls `replaceCreator` or `addCreators`, so a creator whose assignment ended as declined or not selected cannot be invited again from the wave picker. The one existing re-invite path is `POST /agencies/{a}/campaigns/{c}/assignments` (`CampaignAssignmentController::store`): it reopens a declined row (`reofferAfterDecline`) or a not-selected wave row (`reinviteAfterNotSelected`). It needs the offer's fee fields (`InviteAssignmentPayload`: fee, currency), which the picker has no place to ask for. "Invite again?" therefore needs a fee step in the picker (more than a small change), so I stopped as instructed. No migration is needed.
 - **F7.** Reproduced: switching section in the portal collapsed the content to the loading skeleton (1240 px to 160 px) and grew back. **Not from PL-6.1**: `ClientWave.vue` and `useSectionData.ts` have no PL-6.1 change; the behaviour is already in `ee54f7f1`. Fix: `ClientWave` keeps the old section's height as a minimum until the new content has no skeleton left. Check: `playwright/pl51/sectionswitch.spec.ts`; with the fix the box stays 1240 px; with the fix removed it drops to 160 px and the test fails.
 - **F8.** See `pl-6-1-design-differences.md`. The frames 12a to 12j are the creator scripts flow; none of them is an invitation card, a candidate detail or a not-selected screen. No VISUAL item was fixed for that reason.
+
+## Last fixes, close-out and push (2026-12-03, after Pedram's re-check)
+
+### B1. The raw keys, still not explained
+
+After a hard reload on the rebuilt stack the raw keys did not come back. **The cause is not proven.** The most likely reason is a stale language file in the browser or in the dev server (the app loads the 23 other languages lazily, and only English is in the first bundle). That is a guess, not a finding. The raw-key Playwright guard (`noRawKeys`) stays.
+
+### B2. Repaired checks and items still not proven by a plant
+
+The four repaired checks (one line each):
+
+- `ErasureCancelOpenAssignmentsTest`, creator NAME check: not planted (the notification keeps no creator text, so there is no honest value to plant without product code).
+- `ErasureCancelOpenAssignmentsTest`, creator EMAIL check: not planted (same reason).
+- `apps/portal/playwright/pl51/portal.spec.ts`, erased-creator NAME check: not planted, not run.
+- `apps/portal/playwright/pl51/portal.spec.ts`, erased-creator EMAIL check: not planted, not run.
+
+The two Part 2 items without a plant:
+
+- The `canAcceptContract` wave gate (no fixture has a sent contract on a wave row).
+- The creator chat-line key (a missing key falls back to the generic line, which the spec rejects, but the key itself was not planted).
+
+All six are one tech-debt row (97).
+
+### A1. The picker and "invite again first" (ruling)
+
+- With the hand-off on, a creator whose assignment on the wave's campaign ended as **declined** or **not selected** is shown disabled in the wave picker with the line "Invite again from the campaign first" (card state `invite-again`, not selectable, a click does nothing).
+- The server refuses the add and the swap too: `422`, code `wave_creator.invite_again_first`, nothing written (Pest). The way back stays the campaign's "Invite creators" (the one invite path).
+- With the hand-off flag off nothing changes: the candidate row has no new key and a declined creator can still be added (Pest, flag-off case).
+- The check is on the creator's **latest** assignment row on that campaign (rows are read in id order, the last wins), so a creator who was invited again and is now invited is selectable.
+
+### A2 and A3. The agency Creators tab
+
+- **A2.** The payload now says `not_selected: true` (only when true, only on a not-selected cancellation); the tab shows "Not selected" instead of "Cancelled" on a wave campaign with the hand-off on. A normal campaign, and a wave campaign with the flag off, keep "Cancelled" (Vitest, three cases).
+- **A3, the cause: ONE assignment row, drawn twice.** `reofferAfterDecline` reopens the same row (same assignment, status back to invited, `previously_declined = true`). The tab was built to draw a second, grey "Declined" chip beside the live status for such a row (the "declined, then re-invited" history tag, `creators-declined-history-*`), on purpose, from an earlier chunk. So two chips were by design, not two rows. On a wave campaign with the hand-off on the history chip is no longer drawn; the row shows one chip, the current state ("Invited"). A normal campaign and the flag-off wave keep the history chip (pinned by test).
+
+### A4. The agency can write to a creator it accepted but has not told
+
+- **Where the creator reads the message: the same place a pending applicant does, the Messages inbox and its direct thread with the agency** (`/creators/me/relationship-threads/{agency}/messages`). The agency writes through the direct thread because the assignment thread of a not-yet-told creator stays closed (`message.creator_not_revealed`, unchanged and still tested). The creator never needs to open a page that shows the acceptance, so this was not a stop condition.
+- The agency chat transport falls back to the direct thread when the assignment thread answers "not revealed" and the creator's ulid is known (the board card drawer passes it). The panel shows the composer enabled and, above it, one quiet line for the agency only: "This creator has not been told they were accepted." The thread meta carries `not_told: true`, built on the agency side from the 422; it is never in a creator response.
+- If the direct thread is closed too (no roster relation, blacklist), the original refusal stands: composer off, the same sentence in the box, as before.
+- **Not covered:** the campaign Messages roll-up dialog and the full-page assignment thread do not pass the creator's ulid, so for a not-told creator they still show the sentence with the composer off. The board card drawer is the covered path. Tech-debt row 100.
+- **Canary:** a new test (`R-D (A4)`) has the agency write to both the accepted-but-hidden creator and the pending one, then sweeps every creator-facing route as both: statuses, shapes, counts and the needles (assignment ulid, accept time, "accepted", `not_told_yet`) are equal or absent. **Plant:** `'accepted' => true` added to the creator's relationship-message resource: the new test went red ("serves an accepted signal") while the two older canary tests stayed green (they never reach the direct thread); restored. The notification the creator gets for a direct message is the ordinary new-message one (no wording about acceptance); I did not read the mail and push templates line by line again in this round.
+
+### A5. Section switch
+
+- Cause of the remaining flicker: the new section was mounted in place of the old one and started as a skeleton; the height hold from F7 only kept the box tall.
+- Now each section is mounted in a **slot**. The one on screen stays; the next one loads out of sight (laid over the box, invisible, not focusable, not in the tab order) and the two swap once, when its frame reports it has stopped loading. A section already opened in this visit is kept hidden and shows at once, and is read again out of sight (the same re-read as before, now unseen). When sharing is switched off the slots are dropped.
+- Playwright (`pl51/sectionswitch.spec.ts`): during a switch whose read is held for 1.5 s, the box never fell below its old height, the visible section always had text (1323 characters in all 25 samples, one every 40 ms), and no loading placeholder was visible in any sample (0 of 25); then one shown slot; then coming back to the opened section shows text in the first frame. Vitest (`wave.spec.ts`) pins the same with a held read.
+- The staged copy of the creators page does not scroll the page until it is shown (`active` prop).
+
+### Walk on `pl61_walk`: what was and was not done
+
+The real-browser checks for A1 to A4 ran in Chromium through Playwright on the throwaway database `pl61_e2e`, seeded by `Pl61WalkSeeder`, at 1600 and 390; the screenshots were read line by line (a1 picker, a2/a3 Creators tab, a2 board drawer). **They were not taken on the database `pl61_walk` itself.** My first Playwright run in this round used a shell that still had the walk variables and reset `pl61_walk` (migrate:fresh and the same seed; it is a throwaway); the walk stack on ports 8000, 5173 and 5175 was stopped and is not running now. A5 has numbers instead of a screenshot (the sample line above).
+
+### Honest notes
+
+- Plants of the two Playwright specs only take effect with the Vite cache of `apps/portal` removed (`node_modules/.vite`): two A5 plant runs stayed green with a warm cache and went red once it was cleared. The recorded red is the cleared one.
+- The A1 browser test finds the creator who must be invited again from the candidate list at run time; in the seed that is Jana (declined, not in the wave).
+- Strings: four new or changed (`not_selected`, `picker.inviteAgainFirst`, `errors.inviteAgainFirst`, `messaging.notToldYet`) in all 24 locales, **machine-written**, need a native read.

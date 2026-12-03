@@ -1283,4 +1283,33 @@ Recorded from Pedram's rulings on `pl-6-1-plan.md`. Built on `pl`; the pushed ti
 - The exclusivity query changed (P1); with the flag off it is the old one. Run the plan-cost check on production-sized data before switching the flag on.
 - `handoff_enabled` stays off for real creators until PL-6.2 ships the brief (otherwise a candidate is never confirmed).
 
+- **Test repairs included.** Seven repaired tests check code already on `main` (`09169b5a`) and the merge must carry them: `PushTestCommandTest`, `ErasedCreatorAgencySurfacesTest`, `AuditedTraitTest`, `CreatorJobDetailTest`, `Sprint3Chunk2InvariantsTest`, `ErasureCancelOpenAssignmentsTest`, `AdminNeverReadsWithdrawnTextTest` (named in `pl-6-1-break-reverts.md`).
+- **Person-only checks (nobody ran them):** the light theme on the agency, creator and portal screens PL-6.1 touched; Safari and Firefox; a real phone (the creator pages and the app).
+- **Staging checks (not run anywhere):** the client portal behind the real proxy (sign-in needs the `Origin` or `Referer` header to arrive); the production session store; the production mail path (the invite, candidate and not-selected mails, the direct message mail); the scheduler entries.
+- **No race was ever run on production-size data or on PostgreSQL 17.** The Postgres runs here are on the development container's Postgres, on small seeded data.
+
 **Local-run rulings L1 to L3 (2026-12-02).** See `pl-6-1-review.md`: local checks are targeted and in the foreground; every Vitest config now takes its worker cap from `vitest.local-cap.ts` (2 workers when `CI` is not set); the incident that caused it is written there.
+
+### PL-6.1 closed locally (2026-12-03): what was built, the rulings, what was not run
+
+**What was built.** A wave campaign, with the hand-off flag on, speaks to the creator as a candidate until the brief: the invitation, the candidate detail (no draft form, no contract), the chips (Invited, Candidate, Not selected, Declined) and the chat line. The agency can tell creators they were "not selected" (one, or all remaining, with a note; admin and manager; an extra tick for a creator the client approved; refused for a creator already filming). An applicant the agency accepts is held back (a marker in its own table): the creator still reads "Applied", nothing about it is on any creator route (canary over every creator-facing route), and no block or hold starts at accept. "Contracted" reads "Accepted" on the wave's Creators tab and board. A creator who ended not selected reads "Not selected" on the wave's Creators tab; a re-invited creator shows one chip. The wave picker disables a creator who must be invited again and the server refuses the add.
+
+**Rulings that stand.**
+
+1. An applicant the agency has accepted is **told nothing**, and the agency **can message them**: the composer is on, in the direct thread (where a pending applicant is written to), with one quiet line for the agency, "This creator has not been told they were accepted." The creator reads and answers in the Messages inbox; no chip, system line or notification wording says accepted or candidate.
+2. **Picker rule:** a creator whose assignment on the wave's campaign ended declined or not selected is disabled in the picker ("Invite again from the campaign first"), the server refuses with `wave_creator.invite_again_first`, and the only way back is the campaign's "Invite creators".
+3. **Agency label:** "Accepted" (not "Confirmed", not "Contracted") on a wave campaign with the flag on.
+4. A section switch in the client portal keeps the section on screen until the next one is ready, then swaps once.
+
+**Not run / not read.** Light theme; Safari and Firefox; a real phone; staging (portal behind the real proxy, production session store and mail path, scheduler); races on production-size data or on PostgreSQL 17; the A1 to A4 real-browser checks were taken on `pl61_e2e`, not on `pl61_walk`; the native reading of the strings (24 locales are machine-written); the plant for four repaired checks and two Part 2 items (tech-debt row 97); the mail and push templates were not re-read in this round; the direct-thread fallback covers the board card drawer only (tech-debt row 100); the cause of the raw keys Pedram saw is not proven (stale language file in the browser or dev server is a guess).
+
+**PROD-DATA RISK: LOW.** PL-6.1 adds **two new tables and no column on an existing table**, no backfill and no data change: `assignment_not_selected_notices` and `assignment_candidate_markers`. Each is created with foreign keys to existing tables, and adding a foreign key takes a SHARE ROW EXCLUSIVE lock on the referenced table (writes wait for an instant). Not measured here; stated from the database's lock rules. The exclusivity query changed (P1): the new leg exists only with the flag on and the plan cost was read on 3,001 creators and 119,857 assignments, never on production-size data (checklist). Nothing in this last round touches the schema.
+
+**PL-6.1 migrations and their locks** (both set `lock_timeout` to 5 s on Postgres and are reversible with `dropIfExists`):
+
+| Migration                                                        | What it does                                                                                                                                                                                | Locks on existing tables                                                                                                          |
+| ---------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| `2026_12_02_100005_create_assignment_not_selected_notices_table` | new table (note up to the length check, batch id), indexes on assignment, creator, agency; foreign keys to agencies, waves, campaign_assignments, creators, users                           | SHARE ROW EXCLUSIVE, briefly, on `agencies`, `waves`, `campaign_assignments`, `creators`, `users` while each foreign key is added |
+| `2026_12_02_100006_create_assignment_candidate_markers_table`    | new table (hidden, confirmed_at, revealed_at, reveal_reason with two check constraints), one unique on `assignment_id`, one index; foreign keys to agencies, campaign_assignments, creators | SHARE ROW EXCLUSIVE, briefly, on `agencies`, `campaign_assignments`, `creators` while each foreign key is added                   |
+
+(The five earlier `2026_12_02_1000xx` migrations belong to PL-5.1.)

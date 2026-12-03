@@ -27,3 +27,5 @@ I read 12b and 12j with `get_design_context` (screenshot and code) as the neares
 
 - Agency board at 390 (`a9b`): the "Invite creators" button sits over the campaign's status chips in the header. This is in the shared campaign header, not in PL-6.1. Not changed.
 - Agency Creators tab (`a9`): creators told "not selected" read "Cancelled" in that list (only the board and the strategy step say "Not selected"). Not part of the asked fixes; listed for Pedram.
+
+**The invitation, candidate and not-selected screens have no frame in Figma, so nothing could be compared; they were built from the existing creator pages.**

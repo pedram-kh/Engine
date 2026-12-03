@@ -161,3 +161,25 @@ Normal-row pin: the three-row list HTML was compared byte for byte with the old 
 Not planted: the F4 chat line text itself (a missing key is caught by the F1 guard instead); the F2 sideways-scroll measure (the page was fixed by CSS and measured at 0, but I did not plant the old CSS back).
 
 Environment note: an earlier Pest run in this round was polluted by walk-stack variables left in my shell (`CACHE_STORE`, `QUEUE_CONNECTION`, and others), which broke the S10 "normal campaign unchanged" query-count test. All results above are from a clean environment (`env -i`).
+
+## Last fixes: plants (one line changed, one test file run, restored)
+
+| Gate                                      | Plant                                                                 | Result                                                                                             |
+| ----------------------------------------- | --------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| A1 server, add                            | the "invite again first" check removed from `add`                     | Pest red (1 failed)                                                                                |
+| A1 server, swap                           | same, from `replace`                                                  | Pest red (1 failed)                                                                                |
+| A1 picker flag                            | `needsReinvite` always false                                          | Pest red (2 failed)                                                                                |
+| A1 flag off                               | the hand-off gate in the check forced off                             | Pest red (1 failed: flag-off case)                                                                 |
+| A1 card                                   | `pickerBlocked` ignores `invite_again_first`                          | Vitest red                                                                                         |
+| A1 `selectable`                           | `invite_again_first` dropped from `selectable()`                      | **stayed green** in the dialog spec (the card blocks the click first); a unit case added, then red |
+| A2 payload                                | `not_selected` never added                                            | Pest red (1 failed)                                                                                |
+| A2 label                                  | the "Not selected" pill never drawn / drawn without the hand-off gate | Vitest red (1 failed) / red (2 failed)                                                             |
+| A3 one chip                               | the history chip drawn on a hand-off wave                             | Vitest red                                                                                         |
+| A4 transport                              | the fallback to the direct thread removed                             | Vitest red (2 failed)                                                                              |
+| A4 line                                   | the quiet line never drawn                                            | Vitest red                                                                                         |
+| A4 composer                               | composer disabled in direct mode                                      | Vitest red                                                                                         |
+| A4 canary                                 | `'accepted' => true` added to the creator's relationship message      | `R-D (A4)` red (1 failed), the two older canary tests green; restored                              |
+| A5 slot swap (Vitest)                     | the new slot shown at once / the opened-section cache off             | red (1 failed) / red (1 failed)                                                                    |
+| A5 slot swap (Playwright `sectionswitch`) | the new slot shown at once                                            | red (1 failed) **with the Vite cache cleared**; two earlier runs with a warm cache stayed green    |
+
+Not planted: the A1 Playwright test (covered at the unit level by the plants above); the A2/A3 Playwright test; the A4 Playwright test (covered by the Vitest and Pest plants).
