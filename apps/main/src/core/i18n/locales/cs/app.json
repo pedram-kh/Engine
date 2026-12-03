@@ -171,7 +171,7 @@
         "fromYou": "Vy",
         "inThreadWith": "v konverzaci s {name}"
       },
-      "notToldYet": "Tomuto tvůrci ještě nebylo řečeno, že byl přijat, proto mu zatím nemůžete psát."
+      "notToldYet": "Tomuto tvůrci nebylo oznámeno, že byl přijat."
     },
     "nav": {
       "dashboard": "Řídicí panel",
@@ -912,7 +912,8 @@
         "manually_verified": "Ověřeno ručně",
         "payment_held": "Platba pozastavena",
         "payment_released": "Platba uvolněna",
-        "cancelled": "Zrušeno"
+        "cancelled": "Zrušeno",
+        "not_selected": "Nevybrán"
       },
       "review": {
         "action": "Posouzení",
@@ -2365,7 +2366,8 @@
           "upToMarket": "Až {max} tvůrců na trh",
           "upToWave": "Až {max} tvůrců na vlnu",
           "maxMarket": "Na trhu {market} je dosaženo maxima {max} tvůrců",
-          "maxWave": "V této vlně je dosaženo maxima {max} tvůrců"
+          "maxWave": "V této vlně je dosaženo maxima {max} tvůrců",
+          "inviteAgainFirst": "Nejdřív pozvěte znovu z kampaně"
         },
         "errors": {
           "campaignRequired": "Tato vlna zatím nemá kampaň. Nejprve nějakou propojte nebo vytvořte.",
@@ -2375,7 +2377,8 @@
           "capWave": "Vlna má nejvýše {max} tvůrců.",
           "personaInUse": "K této personě jsou přiřazeni tvůrci ({count}). Nejprve je přiřaďte k jiné personě nebo k žádné.",
           "slotCodeTaken": "Kód {code} se na tomto trhu už používá.",
-          "removeBlockedInWork": "Karta tohoto tvůrce je na nástěnce už ve výrobě. Nejprve kartu vraťte zpět."
+          "removeBlockedInWork": "Karta tohoto tvůrce je na nástěnce už ve výrobě. Nejprve kartu vraťte zpět.",
+          "inviteAgainFirst": "Nejdřív tohoto tvůrce pozvěte znovu z kampaně."
         },
         "notSelected": {
           "action": "Sdělit, že nebyli vybráni",

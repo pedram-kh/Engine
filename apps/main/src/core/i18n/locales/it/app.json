@@ -171,7 +171,7 @@
         "fromYou": "Tu",
         "inThreadWith": "nella conversazione con {name}"
       },
-      "notToldYet": "A questo creator non è ancora stato detto che è stato accettato, quindi non puoi ancora scrivergli."
+      "notToldYet": "A questo creator non è stato ancora comunicato che è stato accettato."
     },
     "nav": {
       "dashboard": "Dashboard",
@@ -912,7 +912,8 @@
         "manually_verified": "Verificato manualmente",
         "payment_held": "Pagamento trattenuto",
         "payment_released": "Pagamento rilasciato",
-        "cancelled": "Annullato"
+        "cancelled": "Annullato",
+        "not_selected": "Non selezionato"
       },
       "review": {
         "action": "Rivedi",
@@ -2365,7 +2366,8 @@
           "upToMarket": "Fino a {max} creator per mercato",
           "upToWave": "Fino a {max} creator per ondata",
           "maxMarket": "Raggiunto il massimo di {max} creator in {market}",
-          "maxWave": "Raggiunto il massimo di {max} creator in questa ondata"
+          "maxWave": "Raggiunto il massimo di {max} creator in questa ondata",
+          "inviteAgainFirst": "Prima invita di nuovo dalla campagna"
         },
         "errors": {
           "campaignRequired": "Questa ondata non ha ancora una campagna. Collegane o creane una prima.",
@@ -2375,7 +2377,8 @@
           "capWave": "Un'ondata ha al massimo {max} creator.",
           "personaInUse": "Ci sono creator abbinati a questa persona ({count}). Abbinali prima a un'altra persona o a nessuna.",
           "slotCodeTaken": "Il codice {code} è già usato in questo mercato.",
-          "removeBlockedInWork": "La scheda di questo creator è già in produzione sulla bacheca. Riporta prima indietro la scheda."
+          "removeBlockedInWork": "La scheda di questo creator è già in produzione sulla bacheca. Riporta prima indietro la scheda.",
+          "inviteAgainFirst": "Prima invita di nuovo questo creator dalla campagna."
         },
         "notSelected": {
           "action": "Comunica che non sono stati selezionati",

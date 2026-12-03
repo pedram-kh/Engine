@@ -171,7 +171,7 @@
         "fromYou": "Tú",
         "inThreadWith": "en la conversación con {name}"
       },
-      "notToldYet": "A este creador aún no se le ha dicho que fue aceptado, así que todavía no puedes escribirle."
+      "notToldYet": "A este creador aún no se le ha dicho que fue aceptado."
     },
     "nav": {
       "dashboard": "Panel",
@@ -912,7 +912,8 @@
         "manually_verified": "Verificado manualmente",
         "payment_held": "Pago retenido",
         "payment_released": "Pago liberado",
-        "cancelled": "Cancelada"
+        "cancelled": "Cancelada",
+        "not_selected": "No seleccionado"
       },
       "review": {
         "action": "Revisar",
@@ -2365,7 +2366,8 @@
           "upToMarket": "Hasta {max} creadores por mercado",
           "upToWave": "Hasta {max} creadores por oleada",
           "maxMarket": "Máximo de {max} creadores alcanzado en {market}",
-          "maxWave": "Máximo de {max} creadores alcanzado en esta oleada"
+          "maxWave": "Máximo de {max} creadores alcanzado en esta oleada",
+          "inviteAgainFirst": "Primero invita de nuevo desde la campaña"
         },
         "errors": {
           "campaignRequired": "Esta oleada aún no tiene campaña. Vincula o crea una primero.",
@@ -2375,7 +2377,8 @@
           "capWave": "Una oleada tiene como máximo {max} creadores.",
           "personaInUse": "Hay creadores asignados a este persona ({count}). Asígnalos antes a otro persona o a ninguno.",
           "slotCodeTaken": "El código {code} ya se usa en este mercado.",
-          "removeBlockedInWork": "La tarjeta de este creador ya está en producción en el tablero. Devuelve antes la tarjeta atrás."
+          "removeBlockedInWork": "La tarjeta de este creador ya está en producción en el tablero. Devuelve antes la tarjeta atrás.",
+          "inviteAgainFirst": "Primero invita de nuevo a este creador desde la campaña."
         },
         "notSelected": {
           "action": "Avisarles de que no fueron seleccionados",

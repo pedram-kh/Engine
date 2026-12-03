@@ -46,6 +46,7 @@ describe('creatorsLogic (PL-3.1)', () => {
   it('selectable: not when already in the wave, not when erased', () => {
     expect(selectable(makeCandidate(1))).toBe(true)
     expect(selectable(makeCandidate(2, { already_in_wave: true }))).toBe(false)
+    expect(selectable(makeCandidate(2, { invite_again_first: true }))).toBe(false)
     expect(selectable(makeCandidate(3, { is_erased: true }))).toBe(false)
   })
 

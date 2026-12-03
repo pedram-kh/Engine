@@ -385,6 +385,34 @@ describe('CreatorsStep (PL-3.1)', () => {
       })
     })
 
+    it('PL-6.1 (A1): a creator who must be invited again is disabled, says why, and cannot be ticked or sent', async () => {
+      vi.mocked(strategyApi.creatorCandidates).mockResolvedValue({
+        data: [makeCandidate(1), makeCandidate(2, { invite_again_first: true })],
+        meta: meta(2),
+      })
+      vi.mocked(strategyApi.addCreators).mockResolvedValue({
+        data: makeCreatorsData([sk(3)]),
+      } as never)
+      await openPicker(makeCreatorsData([sk(1), makeCreatorMarket('RO', [])]))
+
+      const card = overlay(`[data-test="picker-card-${CREATOR_ID(102)}"]`)
+      expect(card?.getAttribute('aria-disabled')).toBe('true')
+      expect(card?.getAttribute('data-state')).toBe('invite-again')
+      expect(
+        overlay(`[data-test="picker-invite-again-${CREATOR_ID(102)}"]`)?.textContent,
+      ).toContain('Invite again from the campaign first')
+      expect(overlay(`[data-test="picker-invite-again-${CREATOR_ID(101)}"]`)).toBeNull()
+
+      await click(`[data-test="picker-card-${CREATOR_ID(102)}"]`)
+      expect(overlay('[data-test="creator-picker-selected"]')?.textContent).toContain('0')
+      await click(`[data-test="picker-card-${CREATOR_ID(101)}"]`)
+      await click('[data-test="creator-picker-submit"]')
+      expect(strategyApi.addCreators).toHaveBeenCalledWith(expect.anything(), {
+        market: 'SK',
+        creators: [CREATOR_ID(101)],
+      })
+    })
+
     it('the cap is shown before the request: ticking more than the room disables the submit and sends nothing', async () => {
       const market = makeCreatorMarket(
         'SK',

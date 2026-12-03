@@ -171,7 +171,7 @@
         "fromYou": "Tú",
         "inThreadWith": "sa chomhrá le {name}"
       },
-      "notToldYet": "Níor cuireadh in iúl don chruthaitheoir seo gur glacadh leo, mar sin ní féidir leat teachtaireacht a sheoladh chucu go fóill."
+      "notToldYet": "Níor inseadh don chruthaitheoir seo gur glacadh leis."
     },
     "nav": {
       "dashboard": "Deais",
@@ -912,7 +912,8 @@
         "manually_verified": "Manually verified",
         "payment_held": "Íocaíocht held",
         "payment_released": "Íocaíocht released",
-        "cancelled": "Cealaighled"
+        "cancelled": "Cealaighled",
+        "not_selected": "Gan roghnú"
       },
       "review": {
         "action": "Review",
@@ -2365,7 +2366,8 @@
           "upToMarket": "Suas le {max} cruthaitheoir in aghaidh an mhargaidh",
           "upToWave": "Suas le {max} cruthaitheoir in aghaidh an tonn",
           "maxMarket": "Sroichte an uastáth de {max} cruthaitheoir i {market}",
-          "maxWave": "Sroichte an uastáth de {max} cruthaitheoir sa tonn seo"
+          "maxWave": "Sroichte an uastáth de {max} cruthaitheoir sa tonn seo",
+          "inviteAgainFirst": "Tabhair cuireadh arís ón bhfeachtas ar dtús"
         },
         "errors": {
           "campaignRequired": "Níl feachtas ag an tonn seo fós. Nasc nó cruthaigh ceann ar dtús.",
@@ -2375,7 +2377,8 @@
           "capWave": "Tá {max} cruthaitheoir ar a mhéad i dtonn.",
           "personaInUse": "Tá cruthaitheoirí nasctha leis an bpearsa seo ({count}). Nasc iad le pearsa eile nó le haon cheann ar dtús.",
           "slotCodeTaken": "Úsáidtear an cód {code} sa mhargadh seo cheana.",
-          "removeBlockedInWork": "Tá cárta an chruthaitheora seo i léiriú cheana ar an mbord. Cuir an cárta ar ais ar dtús."
+          "removeBlockedInWork": "Tá cárta an chruthaitheora seo i léiriú cheana ar an mbord. Cuir an cárta ar ais ar dtús.",
+          "inviteAgainFirst": "Tabhair cuireadh don chruthaitheoir seo arís ón bhfeachtas ar dtús."
         },
         "notSelected": {
           "action": "Inis dóibh nár roghnaíodh iad",

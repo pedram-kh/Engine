@@ -107,12 +107,11 @@ const canEdit = computed(
 const wavesEnabled = computed(() => authStore.user?.attributes.features?.waves === true)
 const isForWave = computed(() => campaign.value?.attributes.campaign_type === 'for_wave')
 // PL-6.1 (ruling A): on a wave campaign, with the handoff on, "Contracted" reads "Accepted" (a wave has no contract).
+const waveHandoff = computed(
+  () => isForWave.value && authStore.user?.attributes.features?.handoff === true,
+)
 function agencyStatus(status: string): string {
-  return status === 'contracted' &&
-    isForWave.value &&
-    authStore.user?.attributes.features?.handoff === true
-    ? 'accepted'
-    : status
+  return status === 'contracted' && waveHandoff.value ? 'accepted' : status
 }
 const waveTypePillRows = computed<number[]>(() => (isForWave.value ? [1] : []))
 const waveCardRows = computed<number[]>(() => (wavesEnabled.value && isForWave.value ? [1] : []))
@@ -1164,12 +1163,23 @@ const requirementRows = computed<RequirementRow[]>(() => {
                      status so the agency sees "declined → re-invited". Reuses
                      the declined status label. -->
                 <AgencyStatusPill
-                  v-if="a.attributes.previously_declined && a.attributes.status !== 'declined'"
+                  v-if="
+                    a.attributes.previously_declined &&
+                    a.attributes.status !== 'declined' &&
+                    !waveHandoff
+                  "
                   tone="neutral"
                   :label="t('app.campaigns.assignmentStatus.declined')"
                   :data-test="`creators-declined-history-${a.id}`"
                 />
                 <AgencyStatusPill
+                  v-if="waveHandoff && a.attributes.not_selected === true"
+                  tone="neutral"
+                  :label="t('app.campaigns.assignmentStatus.not_selected')"
+                  :data-test="`creators-status-${a.id}`"
+                />
+                <AgencyStatusPill
+                  v-else
                   kind="assignment"
                   :status="agencyStatus(a.attributes.status)"
                   :data-test="`creators-status-${a.id}`"

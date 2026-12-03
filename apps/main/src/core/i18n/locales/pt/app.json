@@ -171,7 +171,7 @@
         "fromYou": "Você",
         "inThreadWith": "na conversa com {name}"
       },
-      "notToldYet": "Ainda não foi dito a este criador que foi aceite, por isso ainda não lhe pode escrever."
+      "notToldYet": "Este criador ainda não foi informado de que foi aceite."
     },
     "nav": {
       "dashboard": "Painel",
@@ -912,7 +912,8 @@
         "manually_verified": "Verificado manualmente",
         "payment_held": "Pagamento retido",
         "payment_released": "Pagamento liberado",
-        "cancelled": "Cancelado"
+        "cancelled": "Cancelado",
+        "not_selected": "Não selecionado"
       },
       "review": {
         "action": "Rever",
@@ -2365,7 +2366,8 @@
           "upToMarket": "Até {max} criadores por mercado",
           "upToWave": "Até {max} criadores por onda",
           "maxMarket": "Máximo de {max} criadores atingido em {market}",
-          "maxWave": "Máximo de {max} criadores atingido nesta onda"
+          "maxWave": "Máximo de {max} criadores atingido nesta onda",
+          "inviteAgainFirst": "Convide primeiro de novo a partir da campanha"
         },
         "errors": {
           "campaignRequired": "Esta onda ainda não tem campanha. Associa ou cria uma primeiro.",
@@ -2375,7 +2377,8 @@
           "capWave": "Uma onda tem no máximo {max} criadores.",
           "personaInUse": "Há criadores associados a esta persona ({count}). Associa-os primeiro a outra persona ou a nenhuma.",
           "slotCodeTaken": "O código {code} já é usado neste mercado.",
-          "removeBlockedInWork": "O cartão deste criador já está em produção no quadro. Recua primeiro o cartão."
+          "removeBlockedInWork": "O cartão deste criador já está em produção no quadro. Recua primeiro o cartão.",
+          "inviteAgainFirst": "Convide primeiro este criador de novo a partir da campanha."
         },
         "notSelected": {
           "action": "Avisar que não foram selecionados",

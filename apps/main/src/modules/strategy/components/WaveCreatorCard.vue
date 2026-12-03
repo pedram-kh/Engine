@@ -100,6 +100,10 @@ const name = computed(() => creatorLabel(creator.value, t, t('app.strategy.creat
 const avatar = computed(() => creatorAvatarUrl(creator.value))
 const initial = computed(() => creatorInitial(creator.value))
 const erased = computed(() => creator.value?.is_erased === true)
+/** The picker card cannot be chosen: already in the wave, or (PL-6.1) the creator must be invited again from the campaign first. */
+const pickerBlocked = computed(
+  () => props.candidate?.already_in_wave === true || props.candidate?.invite_again_first === true,
+)
 
 const country = computed(() => {
   const code = creator.value?.country_code
@@ -477,18 +481,26 @@ const sameNameTitle = computed(() => t('app.strategy.creators.card.statusHint'))
     class="wcp"
     :class="{
       'wcp--selected': selected,
-      'wcp--blocked': candidate.already_in_wave,
+      'wcp--blocked': pickerBlocked,
     }"
-    :role="candidate.already_in_wave ? undefined : 'checkbox'"
-    :aria-checked="candidate.already_in_wave ? undefined : selected"
-    :aria-disabled="candidate.already_in_wave ? true : undefined"
-    :tabindex="candidate.already_in_wave ? -1 : 0"
+    :role="pickerBlocked ? undefined : 'checkbox'"
+    :aria-checked="pickerBlocked ? undefined : selected"
+    :aria-disabled="pickerBlocked ? true : undefined"
+    :tabindex="pickerBlocked ? -1 : 0"
     :aria-label="name"
     :data-test="`picker-card-${candidate.id}`"
-    :data-state="candidate.already_in_wave ? 'in-wave' : selected ? 'selected' : 'free'"
-    @click="!candidate.already_in_wave && emit('toggle')"
-    @keydown.enter.self.prevent="!candidate.already_in_wave && emit('toggle')"
-    @keydown.space.self.prevent="!candidate.already_in_wave && emit('toggle')"
+    :data-state="
+      candidate.already_in_wave
+        ? 'in-wave'
+        : candidate.invite_again_first
+          ? 'invite-again'
+          : selected
+            ? 'selected'
+            : 'free'
+    "
+    @click="!pickerBlocked && emit('toggle')"
+    @keydown.enter.self.prevent="!pickerBlocked && emit('toggle')"
+    @keydown.space.self.prevent="!pickerBlocked && emit('toggle')"
   >
     <div class="wcp__photo">
       <img v-if="avatar" class="wcc__img" :src="avatar" :alt="name" loading="lazy" />
@@ -527,6 +539,13 @@ const sameNameTitle = computed(() => t('app.strategy.creators.card.statusHint'))
         <span v-for="tag in tags" :key="tag" class="wcc__tag wcc__tag--sm">{{ tag }}</span>
         <span v-if="moreTags > 0" class="wcp__more">+{{ moreTags }}</span>
       </div>
+      <p
+        v-if="candidate.invite_again_first"
+        class="wcp__again text-caption"
+        :data-test="`picker-invite-again-${candidate.id}`"
+      >
+        {{ t('app.strategy.creators.picker.inviteAgainFirst') }}
+      </p>
       <div class="wcp__status">
         <AgencyStatusPill
           :tone="statusTone(candidate.status)"
@@ -851,6 +870,10 @@ const sameNameTitle = computed(() => t('app.strategy.creators.card.statusHint'))
 .wcp--blocked {
   opacity: 0.5;
   cursor: default;
+}
+.wcp__again {
+  margin: 0;
+  font-weight: 600;
 }
 .wcp__photo {
   height: 150px;

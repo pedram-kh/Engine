@@ -171,7 +171,7 @@
         "fromYou": "Vy",
         "inThreadWith": "v konverzácii s {name}"
       },
-      "notToldYet": "Tomuto tvorcovi ešte nebolo povedané, že bol prijatý, preto mu zatiaľ nemôžete písať."
+      "notToldYet": "Tomuto tvorcovi nebolo oznámené, že bol prijatý."
     },
     "nav": {
       "dashboard": "Riadiaci panel",
@@ -912,7 +912,8 @@
         "manually_verified": "Overené ručne",
         "payment_held": "Platba pozastavena",
         "payment_released": "Platba uvolněna",
-        "cancelled": "Zrušeno"
+        "cancelled": "Zrušeno",
+        "not_selected": "Nevybraný"
       },
       "review": {
         "action": "Posúdenie",
@@ -2365,7 +2366,8 @@
           "upToMarket": "Až {max} tvorcov na trh",
           "upToWave": "Až {max} tvorcov na vlnu",
           "maxMarket": "Na trhu {market} je dosiahnuté maximum {max} tvorcov",
-          "maxWave": "V tejto vlne je dosiahnuté maximum {max} tvorcov"
+          "maxWave": "V tejto vlne je dosiahnuté maximum {max} tvorcov",
+          "inviteAgainFirst": "Najprv pozvite znova z kampane"
         },
         "errors": {
           "campaignRequired": "Táto vlna zatiaľ nemá kampaň. Najprv nejakú prepojte alebo vytvorte.",
@@ -2375,7 +2377,8 @@
           "capWave": "Vlna má najviac {max} tvorcov.",
           "personaInUse": "K tejto persóne sú priradení tvorcovia ({count}). Najprv ich priraďte k inej persóne alebo k žiadnej.",
           "slotCodeTaken": "Kód {code} sa na tomto trhu už používa.",
-          "removeBlockedInWork": "Karta tohto tvorcu je na nástenke už vo výrobe. Najprv kartu vráťte späť."
+          "removeBlockedInWork": "Karta tohto tvorcu je na nástenke už vo výrobe. Najprv kartu vráťte späť.",
+          "inviteAgainFirst": "Najprv tohto tvorcu pozvite znova z kampane."
         },
         "notSelected": {
           "action": "Oznámiť, že neboli vybraní",

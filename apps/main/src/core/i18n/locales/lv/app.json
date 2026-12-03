@@ -171,7 +171,7 @@
         "fromYou": "Jūs",
         "inThreadWith": "sarunā ar {name}"
       },
-      "notToldYet": "Šim veidotājam vēl nav pateikts, ka viņš ir pieņemts, tāpēc jūs vēl nevarat viņam rakstīt."
+      "notToldYet": "Šim veidotājam vēl nav paziņots, ka viņš ir pieņemts."
     },
     "nav": {
       "dashboard": "Vadības panelis",
@@ -912,7 +912,8 @@
         "manually_verified": "Manually verified",
         "payment_held": "Maksājums held",
         "payment_released": "Maksājums released",
-        "cancelled": "Atceltled"
+        "cancelled": "Atceltled",
+        "not_selected": "Nav izvēlēts"
       },
       "review": {
         "action": "Review",
@@ -2365,7 +2366,8 @@
           "upToMarket": "Līdz {max} veidotājiem katrā tirgū",
           "upToWave": "Līdz {max} veidotājiem katrā vilnī",
           "maxMarket": "Tirgū {market} sasniegts maksimums — {max} veidotāji",
-          "maxWave": "Šajā vilnī sasniegts maksimums — {max} veidotāji"
+          "maxWave": "Šajā vilnī sasniegts maksimums — {max} veidotāji",
+          "inviteAgainFirst": "Vispirms uzaiciniet vēlreiz no kampaņas"
         },
         "errors": {
           "campaignRequired": "Šim vilnim vēl nav kampaņas. Vispirms sasaisti vai izveido kampaņu.",
@@ -2375,7 +2377,8 @@
           "capWave": "Vilnī var būt ne vairāk kā {max} veidotāju.",
           "personaInUse": "Ar šo personu ir sasaistīti veidotāji ({count}). Vispirms sasaisti viņus ar citu personu vai nevienu.",
           "slotCodeTaken": "Kods {code} šajā tirgū jau tiek izmantots.",
-          "removeBlockedInWork": "Šī veidotāja kartīte tāfelē jau ir ražošanā. Vispirms atgriez kartīti atpakaļ."
+          "removeBlockedInWork": "Šī veidotāja kartīte tāfelē jau ir ražošanā. Vispirms atgriez kartīti atpakaļ.",
+          "inviteAgainFirst": "Vispirms uzaiciniet šo veidotāju vēlreiz no kampaņas."
         },
         "notSelected": {
           "action": "Paziņot, ka viņi netika izvēlēti",

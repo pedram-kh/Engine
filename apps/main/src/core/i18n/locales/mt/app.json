@@ -171,7 +171,7 @@
         "fromYou": "Int",
         "inThreadWith": "fil-konversazzjoni ma’ {name}"
       },
-      "notToldYet": "Dan il-ħallieq għadu ma ġiex mgħarraf li ġie aċċettat, għalhekk għadek ma tistax tikteb lilu."
+      "notToldYet": "Lil dan il-kreatur għadu ma qalulux li ġie aċċettat."
     },
     "nav": {
       "dashboard": "Dashboard",
@@ -912,7 +912,8 @@
         "manually_verified": "Manually verified",
         "payment_held": "Ħlas held",
         "payment_released": "Ħlas released",
-        "cancelled": "Ikkanċellaled"
+        "cancelled": "Ikkanċellaled",
+        "not_selected": "Mhux magħżul"
       },
       "review": {
         "action": "Review",
@@ -2365,7 +2366,8 @@
           "upToMarket": "Sa {max} kreaturi għal kull suq",
           "upToWave": "Sa {max} kreaturi għal kull mewġa",
           "maxMarket": "Intlaħaq il-massimu ta' {max} kreaturi f'{market}",
-          "maxWave": "Intlaħaq il-massimu ta' {max} kreaturi f'din il-mewġa"
+          "maxWave": "Intlaħaq il-massimu ta' {max} kreaturi f'din il-mewġa",
+          "inviteAgainFirst": "L-ewwel stieden mill-ġdid mill-kampanja"
         },
         "errors": {
           "campaignRequired": "Din il-mewġa għad m'għandhiex kampanja. Qabbad jew oħloq waħda l-ewwel.",
@@ -2375,7 +2377,8 @@
           "capWave": "Mewġa għandha l-aktar {max} kreaturi.",
           "personaInUse": "Kreaturi huma mqabbdin ma' dan il-persunaġġ ({count}). Qabbadhom l-ewwel ma' persunaġġ ieħor jew mal-ebda wieħed.",
           "slotCodeTaken": "Il-kodiċi {code} diġà jintuża f'dan is-suq.",
-          "removeBlockedInWork": "Il-karta ta' dan il-kreatur diġà qiegħda fil-produzzjoni fuq il-bord. Erġa' l-karta lura l-ewwel."
+          "removeBlockedInWork": "Il-karta ta' dan il-kreatur diġà qiegħda fil-produzzjoni fuq il-bord. Erġa' l-karta lura l-ewwel.",
+          "inviteAgainFirst": "L-ewwel stieden lil dan il-kreatur mill-ġdid mill-kampanja."
         },
         "notSelected": {
           "action": "Għidilhom li ma ntgħażlux",

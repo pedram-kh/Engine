@@ -171,7 +171,7 @@
         "fromYou": "Te",
         "inThreadWith": "itt: {name}"
       },
-      "notToldYet": "Ennek az alkotónak még nem mondták el, hogy elfogadták, ezért még nem írhat neki."
+      "notToldYet": "Ezt az alkotót még nem értesítették arról, hogy elfogadták."
     },
     "nav": {
       "dashboard": "Irányítópult",
@@ -912,7 +912,8 @@
         "manually_verified": "Manually verified",
         "payment_held": "Fizetés held",
         "payment_released": "Fizetés released",
-        "cancelled": "Mégseled"
+        "cancelled": "Mégseled",
+        "not_selected": "Nincs kiválasztva"
       },
       "review": {
         "action": "Review",
@@ -2365,7 +2366,8 @@
           "upToMarket": "Piaconként legfeljebb {max} alkotó",
           "upToWave": "Hullámonként legfeljebb {max} alkotó",
           "maxMarket": "Elérted a(z) {max} alkotós maximumot itt: {market}",
-          "maxWave": "Elérted a(z) {max} alkotós maximumot ebben a hullámban"
+          "maxWave": "Elérted a(z) {max} alkotós maximumot ebben a hullámban",
+          "inviteAgainFirst": "Előbb hívja meg újra a kampányból"
         },
         "errors": {
           "campaignRequired": "Ennek a hullámnak még nincs kampánya. Előbb kapcsolj hozzá vagy hozz létre egyet.",
@@ -2375,7 +2377,8 @@
           "capWave": "Egy hullámban legfeljebb {max} alkotó lehet.",
           "personaInUse": "Ehhez a perszónához alkotók vannak rendelve ({count}). Előbb rendeld őket másik perszónához vagy egyikhez sem.",
           "slotCodeTaken": "A(z) {code} kód már használatban van ezen a piacon.",
-          "removeBlockedInWork": "Ennek az alkotónak a kártyája a táblán már gyártásban van. Előbb vidd vissza a kártyát."
+          "removeBlockedInWork": "Ennek az alkotónak a kártyája a táblán már gyártásban van. Előbb vidd vissza a kártyát.",
+          "inviteAgainFirst": "Előbb hívja meg újra ezt az alkotót a kampányból."
         },
         "notSelected": {
           "action": "Értesítés, hogy nem őt választották",

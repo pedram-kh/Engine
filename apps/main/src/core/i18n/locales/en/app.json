@@ -171,7 +171,7 @@
         "fromYou": "You",
         "inThreadWith": "in {name}"
       },
-      "notToldYet": "This creator has not been told they were accepted, so you cannot message them yet."
+      "notToldYet": "This creator has not been told they were accepted."
     },
     "nav": {
       "dashboard": "Dashboard",
@@ -912,7 +912,8 @@
         "manually_verified": "Manually verified",
         "payment_held": "Payment held",
         "payment_released": "Payment released",
-        "cancelled": "Cancelled"
+        "cancelled": "Cancelled",
+        "not_selected": "Not selected"
       },
       "review": {
         "action": "Review",
@@ -2365,7 +2366,8 @@
           "upToMarket": "Up to {max} creators per market",
           "upToWave": "Up to {max} creators per wave",
           "maxMarket": "Maximum of {max} creators reached in {market}",
-          "maxWave": "Maximum of {max} creators reached in this wave"
+          "maxWave": "Maximum of {max} creators reached in this wave",
+          "inviteAgainFirst": "Invite again from the campaign first"
         },
         "errors": {
           "campaignRequired": "This wave has no campaign yet. Link or create one first.",
@@ -2375,7 +2377,8 @@
           "capWave": "A wave has at most {max} creators.",
           "personaInUse": "Creators are matched to this persona ({count}). Match them to another persona or none first.",
           "slotCodeTaken": "The code {code} is already used in this market.",
-          "removeBlockedInWork": "This creator's card is already in production on the board. Move the card back first."
+          "removeBlockedInWork": "This creator's card is already in production on the board. Move the card back first.",
+          "inviteAgainFirst": "Invite this creator again from the campaign first."
         },
         "notSelected": {
           "action": "Tell them they were not selected",

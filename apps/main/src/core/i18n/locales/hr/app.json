@@ -171,7 +171,7 @@
         "fromYou": "Vi",
         "inThreadWith": "u razgovoru s {name}"
       },
-      "notToldYet": "Ovom kreatoru još nije rečeno da je prihvaćen, pa mu još ne možete pisati."
+      "notToldYet": "Ovom kreatoru nije priopćeno da je prihvaćen."
     },
     "nav": {
       "dashboard": "Upravljačka ploča",
@@ -912,7 +912,8 @@
         "manually_verified": "Preverjeno ročno",
         "payment_held": "Platba pozastanjeena",
         "payment_released": "Platba uvolněna",
-        "cancelled": "Zrušeno"
+        "cancelled": "Zrušeno",
+        "not_selected": "Nije odabran"
       },
       "review": {
         "action": "Pregled",
@@ -2365,7 +2366,8 @@
           "upToMarket": "Do {max} kreatora po tržištu",
           "upToWave": "Do {max} kreatora po valu",
           "maxMarket": "Dosegnut je maksimum od {max} kreatora na tržištu {market}",
-          "maxWave": "Dosegnut je maksimum od {max} kreatora u ovom valu"
+          "maxWave": "Dosegnut je maksimum od {max} kreatora u ovom valu",
+          "inviteAgainFirst": "Prvo ponovno pozovite iz kampanje"
         },
         "errors": {
           "campaignRequired": "Ovaj val još nema kampanju. Prvo je povežite ili izradite.",
@@ -2375,7 +2377,8 @@
           "capWave": "Val ima najviše {max} kreatora.",
           "personaInUse": "S ovom personom povezani su kreatori ({count}). Prvo ih povežite s drugom personom ili ni s jednom.",
           "slotCodeTaken": "Kod {code} već se koristi na ovom tržištu.",
-          "removeBlockedInWork": "Kartica ovog kreatora na ploči je već u produkciji. Prvo vratite karticu natrag."
+          "removeBlockedInWork": "Kartica ovog kreatora na ploči je već u produkciji. Prvo vratite karticu natrag.",
+          "inviteAgainFirst": "Prvo ponovno pozovite ovog kreatora iz kampanje."
         },
         "notSelected": {
           "action": "Obavijesti ih da nisu odabrani",

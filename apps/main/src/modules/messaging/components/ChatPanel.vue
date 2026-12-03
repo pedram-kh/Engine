@@ -57,6 +57,7 @@ const {
   sending,
   loadError,
   notRevealed,
+  threadMeta,
   humanSendBlocked,
   loadOlder,
   sendMessage,
@@ -172,7 +173,12 @@ function openFilePicker(): void {
 
 // PL-6.1: an accepted applicant the agency has not told yet. The composer is disabled and says why; nothing is sent.
 const notRevealedOnSend = ref(false)
+// The composer stays off only when the direct thread is closed too; the line shows for the agency in both cases.
 const silent = computed(() => notRevealed.value || notRevealedOnSend.value)
+// A zero-or-one list, not a `v-if`: with the flag off no anchor node is added to the composer.
+const notToldLineRows = computed<number[]>(() =>
+  !silent.value && threadMeta.value?.not_told === true ? [1] : [],
+)
 
 const canSend = computed(
   () =>
@@ -493,6 +499,14 @@ async function submit(): Promise<void> {
       data-test="chat-compose"
       @submit.prevent="submit"
     >
+      <p
+        v-for="n in notToldLineRows"
+        :key="n"
+        class="chat-panel__not-told text-caption"
+        data-test="chat-not-told-line"
+      >
+        {{ t('app.messaging.notToldYet') }}
+      </p>
       <div v-if="dragging" class="chat-panel__drop-hint" data-test="chat-drop-hint">
         {{ t('app.messaging.attachmentDropHint') }}
       </div>
@@ -733,6 +747,10 @@ async function submit(): Promise<void> {
   font-size: 0.85rem;
 }
 
+.chat-panel__not-told {
+  color: rgb(var(--v-theme-on-surface-variant, var(--v-theme-on-surface)));
+  margin: 0;
+}
 .chat-panel__error {
   color: rgb(var(--v-theme-error));
   font-size: 0.85rem;

@@ -171,7 +171,7 @@
         "fromYou": "Jūs",
         "inThreadWith": "pokalbyje su {name}"
       },
-      "notToldYet": "Šiam kūrėjui dar nepasakyta, kad jis priimtas, todėl dar negalite jam rašyti."
+      "notToldYet": "Šiam kūrėjui dar nepranešta, kad jis priimtas."
     },
     "nav": {
       "dashboard": "Valdymo skydelis",
@@ -912,7 +912,8 @@
         "manually_verified": "Manually verified",
         "payment_held": "Mokėjimas held",
         "payment_released": "Mokėjimas released",
-        "cancelled": "Atšauktiled"
+        "cancelled": "Atšauktiled",
+        "not_selected": "Neatrinktas"
       },
       "review": {
         "action": "Review",
@@ -2365,7 +2366,8 @@
           "upToMarket": "Iki {max} kūrėjų vienai rinkai",
           "upToWave": "Iki {max} kūrėjų vienai bangai",
           "maxMarket": "Rinkoje {market} pasiektas {max} kūrėjų maksimumas",
-          "maxWave": "Šioje bangoje pasiektas {max} kūrėjų maksimumas"
+          "maxWave": "Šioje bangoje pasiektas {max} kūrėjų maksimumas",
+          "inviteAgainFirst": "Pirmiausia pakvieskite iš naujo iš kampanijos"
         },
         "errors": {
           "campaignRequired": "Ši banga dar neturi kampanijos. Pirmiausia susiekite arba sukurkite kampaniją.",
@@ -2375,7 +2377,8 @@
           "capWave": "Bangoje gali būti ne daugiau kaip {max} kūrėjų.",
           "personaInUse": "Su šia persona susieti kūrėjai ({count}). Pirmiausia susiekite juos su kita persona arba su jokia.",
           "slotCodeTaken": "Kodas {code} šioje rinkoje jau naudojamas.",
-          "removeBlockedInWork": "Šio kūrėjo kortelė lentoje jau gaminama. Pirmiausia grąžinkite kortelę atgal."
+          "removeBlockedInWork": "Šio kūrėjo kortelė lentoje jau gaminama. Pirmiausia grąžinkite kortelę atgal.",
+          "inviteAgainFirst": "Pirmiausia pakvieskite šį kūrėją iš naujo iš kampanijos."
         },
         "notSelected": {
           "action": "Pranešti, kad jie nebuvo pasirinkti",

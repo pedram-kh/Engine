@@ -171,7 +171,7 @@
         "fromYou": "Jij",
         "inThreadWith": "in gesprek met {name}"
       },
-      "notToldYet": "Deze creator is nog niet verteld dat die is geaccepteerd, dus je kunt nog geen bericht sturen."
+      "notToldYet": "Deze creator is nog niet verteld dat ze zijn geaccepteerd."
     },
     "nav": {
       "dashboard": "Dashboard",
@@ -912,7 +912,8 @@
         "manually_verified": "Handmatig geverifieerd",
         "payment_held": "Betaling ingehouden",
         "payment_released": "Betaling vrijgegeven",
-        "cancelled": "Geannuleerd"
+        "cancelled": "Geannuleerd",
+        "not_selected": "Niet geselecteerd"
       },
       "review": {
         "action": "Beoordelen",
@@ -2365,7 +2366,8 @@
           "upToMarket": "Maximaal {max} creators per markt",
           "upToWave": "Maximaal {max} creators per golf",
           "maxMarket": "Maximum van {max} creators bereikt in {market}",
-          "maxWave": "Maximum van {max} creators bereikt in deze golf"
+          "maxWave": "Maximum van {max} creators bereikt in deze golf",
+          "inviteAgainFirst": "Nodig eerst opnieuw uit vanuit de campagne"
         },
         "errors": {
           "campaignRequired": "Deze golf heeft nog geen campagne. Koppel of maak er eerst een.",
@@ -2375,7 +2377,8 @@
           "capWave": "Een golf heeft maximaal {max} creators.",
           "personaInUse": "Er zijn creators aan deze persona gekoppeld ({count}). Koppel ze eerst aan een andere persona of aan geen.",
           "slotCodeTaken": "De code {code} wordt al gebruikt in deze markt.",
-          "removeBlockedInWork": "De kaart van deze creator staat op het bord al in productie. Zet de kaart eerst terug."
+          "removeBlockedInWork": "De kaart van deze creator staat op het bord al in productie. Zet de kaart eerst terug.",
+          "inviteAgainFirst": "Nodig deze creator eerst opnieuw uit vanuit de campagne."
         },
         "notSelected": {
           "action": "Laat weten dat ze niet gekozen zijn",

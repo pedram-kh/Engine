@@ -1488,6 +1488,53 @@ describe('CampaignDetailPage — agency restyle (AH-114, S3.2)', () => {
       },
     )
 
+    it.each([
+      ['for_wave', true, 'Not selected'],
+      ['for_wave', false, 'Cancelled'],
+      ['standard', true, 'Cancelled'],
+    ])(
+      'PL-6.1 (A2): a not-selected row of a %s campaign with the handoff %s reads %s',
+      async (type, handoff, word) => {
+        const row = makeAssignment('N', 'cancelled')
+        row.attributes.not_selected = true
+        const harness = await mountDetail('agency_admin', [row], {
+          campaign: { campaign_type: type as 'for_wave' },
+          features: { waves: true, handoff },
+        })
+        cleanup = harness.cleanup
+        ;(harness.wrapper.vm as unknown as { tab: string }).tab = 'creators'
+        await flushPromises()
+        const pill = harness.wrapper.find('[data-test="creators-status-N"]').text()
+        expect(pill).toContain(word)
+        if (word === 'Not selected') expect(pill).not.toContain('Cancelled')
+      },
+    )
+
+    it.each([
+      ['for_wave', true, 0],
+      ['for_wave', false, 1],
+      ['standard', true, 1],
+    ])(
+      'PL-6.1 (A3): a re-invited row of a %s campaign with the handoff %s shows %i history chip(s) and always one status chip',
+      async (type, handoff, history) => {
+        const harness = await mountDetail(
+          'agency_admin',
+          [makeAssignment('R', 'invited', null, null, true)],
+          {
+            campaign: { campaign_type: type as 'for_wave' },
+            features: { waves: true, handoff },
+          },
+        )
+        cleanup = harness.cleanup
+        ;(harness.wrapper.vm as unknown as { tab: string }).tab = 'creators'
+        await flushPromises()
+        const w = harness.wrapper
+        expect(w.findAll('[data-test="creators-declined-history-R"]')).toHaveLength(history)
+        expect(w.findAll('[data-test="creators-status-R"]')).toHaveLength(1)
+        if (history === 0) expect(w.find('[data-test="creators-status-R"]').text()).toBe('Invited')
+      },
+    )
+
     it('a for-a-wave campaign with waves off keeps the pill but never the wave card', async () => {
       const harness = await mountDetail('agency_admin', [], {
         campaign: { campaign_type: 'for_wave' },

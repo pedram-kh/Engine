@@ -171,7 +171,7 @@
         "fromYou": "Du",
         "inThreadWith": "i konversationen med {name}"
       },
-      "notToldYet": "Den här skaparen har inte fått veta att hen blivit accepterad, så du kan inte skriva till hen än."
+      "notToldYet": "Den här skaparen har inte fått veta att hen har blivit antagen."
     },
     "nav": {
       "dashboard": "Dashboard",
@@ -912,7 +912,8 @@
         "manually_verified": "Manuellt verifierad",
         "payment_held": "Betalning innestående",
         "payment_released": "Betalning frigjord",
-        "cancelled": "Avbruten"
+        "cancelled": "Avbruten",
+        "not_selected": "Inte vald"
       },
       "review": {
         "action": "Granska",
@@ -2365,7 +2366,8 @@
           "upToMarket": "Upp till {max} creators per marknad",
           "upToWave": "Upp till {max} creators per våg",
           "maxMarket": "Maxgränsen på {max} creators är nådd i {market}",
-          "maxWave": "Maxgränsen på {max} creators är nådd i den här vågen"
+          "maxWave": "Maxgränsen på {max} creators är nådd i den här vågen",
+          "inviteAgainFirst": "Bjud in igen från kampanjen först"
         },
         "errors": {
           "campaignRequired": "Den här vågen har ingen kampanj än. Koppla eller skapa en först.",
@@ -2375,7 +2377,8 @@
           "capWave": "En våg har högst {max} creators.",
           "personaInUse": "Creators är kopplade till den här personan ({count}). Koppla dem först till en annan persona eller till ingen.",
           "slotCodeTaken": "Koden {code} används redan på den här marknaden.",
-          "removeBlockedInWork": "Den här creatorns kort är redan i produktion på tavlan. Flytta först tillbaka kortet."
+          "removeBlockedInWork": "Den här creatorns kort är redan i produktion på tavlan. Flytta först tillbaka kortet.",
+          "inviteAgainFirst": "Bjud in den här skaparen igen från kampanjen först."
         },
         "notSelected": {
           "action": "Berätta att de inte blev valda",

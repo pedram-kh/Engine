@@ -171,7 +171,7 @@
         "fromYou": "Dig",
         "inThreadWith": "i samtale med {name}"
       },
-      "notToldYet": "Denne creator har ikke fået besked om, at de er accepteret, så du kan ikke skrive til dem endnu."
+      "notToldYet": "Denne creator er ikke blevet fortalt, at vedkommende er blevet accepteret."
     },
     "nav": {
       "dashboard": "Dashboard",
@@ -912,7 +912,8 @@
         "manually_verified": "Manuelt verificeret",
         "payment_held": "Betaling tilbageholdt",
         "payment_released": "Betaling frigivet",
-        "cancelled": "Annulleret"
+        "cancelled": "Annulleret",
+        "not_selected": "Ikke valgt"
       },
       "review": {
         "action": "Gennemse",
@@ -2365,7 +2366,8 @@
           "upToMarket": "Op til {max} creators pr. marked",
           "upToWave": "Op til {max} creators pr. bølge",
           "maxMarket": "Maksimum på {max} creators er nået på {market}",
-          "maxWave": "Maksimum på {max} creators er nået i denne bølge"
+          "maxWave": "Maksimum på {max} creators er nået i denne bølge",
+          "inviteAgainFirst": "Invitér igen fra kampagnen først"
         },
         "errors": {
           "campaignRequired": "Denne bølge har ingen kampagne endnu. Knyt eller opret en først.",
@@ -2375,7 +2377,8 @@
           "capWave": "En bølge har højst {max} creators.",
           "personaInUse": "Creators er knyttet til denne persona ({count}). Knyt dem først til en anden persona eller ingen.",
           "slotCodeTaken": "Koden {code} bruges allerede på dette marked.",
-          "removeBlockedInWork": "Denne creators kort er allerede i produktion på tavlen. Flyt først kortet tilbage."
+          "removeBlockedInWork": "Denne creators kort er allerede i produktion på tavlen. Flyt først kortet tilbage.",
+          "inviteAgainFirst": "Invitér denne creator igen fra kampagnen først."
         },
         "notSelected": {
           "action": "Fortæl dem, at de ikke blev valgt",

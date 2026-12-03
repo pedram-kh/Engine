@@ -128,7 +128,12 @@ const showDeclinedHistory = computed(
 const chatTransport = computed<ChatTransport | null>(() => {
   const assignmentId = assignmentData.value?.id ?? null
   if (assignmentId === null) return null
-  return agencyChatTransport(props.agencyId, props.campaignId, assignmentId)
+  return agencyChatTransport(
+    props.agencyId,
+    props.campaignId,
+    assignmentId,
+    assignmentData.value?.creator?.id ?? null,
+  )
 })
 
 // The chat header label — the creator's name (the counterparty).

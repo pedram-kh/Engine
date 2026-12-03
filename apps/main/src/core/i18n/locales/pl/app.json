@@ -171,7 +171,7 @@
         "fromYou": "Ty",
         "inThreadWith": "w rozmowie z {name}"
       },
-      "notToldYet": "Temu twórcy nie powiedziano jeszcze, że został zaakceptowany, więc nie możesz jeszcze do niego napisać."
+      "notToldYet": "Ten twórca nie został jeszcze poinformowany o przyjęciu."
     },
     "nav": {
       "dashboard": "Pulpit nawigacyjny",
@@ -912,7 +912,8 @@
         "manually_verified": "Zweryfikowany ręcznie",
         "payment_held": "Płatność wstrzymana",
         "payment_released": "Płatność zwolniona",
-        "cancelled": "Anulowany"
+        "cancelled": "Anulowany",
+        "not_selected": "Niewybrany"
       },
       "review": {
         "action": "Recenzja",
@@ -2365,7 +2366,8 @@
           "upToMarket": "Do {max} twórców na rynek",
           "upToWave": "Do {max} twórców na falę",
           "maxMarket": "Na rynku {market} osiągnięto maksimum {max} twórców",
-          "maxWave": "W tej fali osiągnięto maksimum {max} twórców"
+          "maxWave": "W tej fali osiągnięto maksimum {max} twórców",
+          "inviteAgainFirst": "Najpierw zaproś ponownie z kampanii"
         },
         "errors": {
           "campaignRequired": "Ta fala nie ma jeszcze kampanii. Najpierw połącz lub utwórz kampanię.",
@@ -2375,7 +2377,8 @@
           "capWave": "Fala ma co najwyżej {max} twórców.",
           "personaInUse": "Do tej persony przypisani są twórcy ({count}). Najpierw przypisz ich do innej persony lub do żadnej.",
           "slotCodeTaken": "Kod {code} jest już używany na tym rynku.",
-          "removeBlockedInWork": "Karta tego twórcy jest już w produkcji na tablicy. Najpierw cofnij kartę."
+          "removeBlockedInWork": "Karta tego twórcy jest już w produkcji na tablicy. Najpierw cofnij kartę.",
+          "inviteAgainFirst": "Najpierw zaproś tego twórcę ponownie z kampanii."
         },
         "notSelected": {
           "action": "Poinformuj, że nie zostali wybrani",

@@ -50,7 +50,7 @@ export function personasWithoutCreator(market: WaveCreatorMarket): string[] {
 
 /** A candidate can be ticked unless the server already placed them in the wave or the account is erased. */
 export function selectable(c: WaveCreatorCandidate): boolean {
-  return !c.already_in_wave && !c.is_erased
+  return !c.already_in_wave && !c.is_erased && c.invite_again_first !== true
 }
 
 /** How many more creators a market takes before the per-market cap, never below zero. */

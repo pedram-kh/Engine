@@ -171,7 +171,7 @@
         "fromYou": "Du",
         "inThreadWith": "in Unterhaltung mit {name}"
       },
-      "notToldYet": "Dieser Person wurde noch nicht mitgeteilt, dass sie angenommen wurde, deshalb können Sie ihr noch nicht schreiben."
+      "notToldYet": "Dieser Person wurde noch nicht mitgeteilt, dass sie angenommen wurde."
     },
     "nav": {
       "dashboard": "Dashboard",
@@ -912,7 +912,8 @@
         "manually_verified": "Manuell verifiziert",
         "payment_held": "Zahlung zurückgehalten",
         "payment_released": "Zahlung freigegeben",
-        "cancelled": "Abgebrochen"
+        "cancelled": "Abgebrochen",
+        "not_selected": "Nicht ausgewählt"
       },
       "review": {
         "action": "Prüfen",
@@ -2365,7 +2366,8 @@
           "upToMarket": "Bis zu {max} Creator pro Markt",
           "upToWave": "Bis zu {max} Creator pro Welle",
           "maxMarket": "Maximal {max} Creator in {market} erreicht",
-          "maxWave": "Maximal {max} Creator in dieser Welle erreicht"
+          "maxWave": "Maximal {max} Creator in dieser Welle erreicht",
+          "inviteAgainFirst": "Zuerst in der Kampagne erneut einladen"
         },
         "errors": {
           "campaignRequired": "Diese Welle hat noch keine Kampagne. Verknüpfe oder erstelle zuerst eine.",
@@ -2375,7 +2377,8 @@
           "capWave": "Eine Welle hat höchstens {max} Creator.",
           "personaInUse": "Dieser Persona sind Creator zugeordnet ({count}). Ordne sie zuerst einer anderen Persona oder keiner zu.",
           "slotCodeTaken": "Der Code {code} wird in diesem Markt bereits verwendet.",
-          "removeBlockedInWork": "Die Karte dieses Creators ist im Board bereits in Produktion. Verschiebe die Karte zuerst zurück."
+          "removeBlockedInWork": "Die Karte dieses Creators ist im Board bereits in Produktion. Verschiebe die Karte zuerst zurück.",
+          "inviteAgainFirst": "Laden Sie diese Person zuerst in der Kampagne erneut ein."
         },
         "notSelected": {
           "action": "Mitteilen, dass sie nicht ausgewählt wurden",

@@ -517,7 +517,7 @@ describe.each([['web', false]])('ChatPanel AH-119 A6 (%s)', (_label, native) => 
     const readTransport = makeTransport({ list: vi.fn().mockRejectedValue(refused) })
     const read = await mountPanel(readTransport)
     expect(read.get('[data-test="chat-not-told"]').text()).toContain(
-      'This creator has not been told they were accepted, so you cannot message them yet.',
+      'This creator has not been told they were accepted.',
     )
     expect(
       read.find('[data-test="chat-compose-body"] textarea').attributes('disabled'),
@@ -534,9 +534,28 @@ describe.each([['web', false]])('ChatPanel AH-119 A6 (%s)', (_label, native) => 
     expect(write.find('[data-test="chat-not-told"]').exists()).toBe(true)
   })
 
+  it('PL-6.1 (A4): read through the direct thread, the composer is enabled and one quiet line sits above it', async () => {
+    const base = feed([msg('m1')])
+    const transport = makeTransport({
+      list: vi.fn().mockResolvedValue({
+        ...base,
+        meta: { ...base.meta, thread: { ...base.meta.thread, not_told: true } },
+      }),
+    })
+    const wrapper = await mountPanel(transport)
+    expect(wrapper.find('[data-test="chat-not-told"]').exists()).toBe(false)
+    expect(wrapper.get('[data-test="chat-not-told-line"]').text()).toBe(
+      'This creator has not been told they were accepted.',
+    )
+    expect(
+      wrapper.find('[data-test="chat-compose-body"] textarea').attributes('disabled'),
+    ).toBeUndefined()
+  })
+
   it('PL-6.1: an ordinary thread has no not-told line and an enabled composer', async () => {
     const wrapper = await mountPanel(makeTransport())
     expect(wrapper.find('[data-test="chat-not-told"]').exists()).toBe(false)
+    expect(wrapper.find('[data-test="chat-not-told-line"]').exists()).toBe(false)
     expect(
       wrapper.find('[data-test="chat-compose-body"] textarea').attributes('disabled'),
     ).toBeUndefined()

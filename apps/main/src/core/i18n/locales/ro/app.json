@@ -171,7 +171,7 @@
         "fromYou": "Tu",
         "inThreadWith": "în conversația cu {name}"
       },
-      "notToldYet": "Acestui creator nu i s-a spus încă că a fost acceptat, așa că nu îi puteți scrie încă."
+      "notToldYet": "Acestui creator nu i s-a comunicat încă faptul că a fost acceptat."
     },
     "nav": {
       "dashboard": "Panou de control",
@@ -912,7 +912,8 @@
         "manually_verified": "Manually verified",
         "payment_held": "Plată held",
         "payment_released": "Plată released",
-        "cancelled": "Anulațiled"
+        "cancelled": "Anulațiled",
+        "not_selected": "Neales"
       },
       "review": {
         "action": "Review",
@@ -2365,7 +2366,8 @@
           "upToMarket": "Până la {max} creatori pe piață",
           "upToWave": "Până la {max} creatori pe val",
           "maxMarket": "Maximum de {max} creatori atins pe piața {market}",
-          "maxWave": "Maximum de {max} creatori atins în acest val"
+          "maxWave": "Maximum de {max} creatori atins în acest val",
+          "inviteAgainFirst": "Mai întâi invită din nou din campanie"
         },
         "errors": {
           "campaignRequired": "Acest val nu are încă o campanie. Asociază sau creează mai întâi una.",
@@ -2375,7 +2377,8 @@
           "capWave": "Un val are cel mult {max} creatori.",
           "personaInUse": "Unei persona i-au fost asociați creatori ({count}). Asociază-i mai întâi altei persona sau niciuneia.",
           "slotCodeTaken": "Codul {code} este deja folosit pe această piață.",
-          "removeBlockedInWork": "Cardul acestui creator este deja în producție pe tablă. Mută mai întâi cardul înapoi."
+          "removeBlockedInWork": "Cardul acestui creator este deja în producție pe tablă. Mută mai întâi cardul înapoi.",
+          "inviteAgainFirst": "Mai întâi invită din nou acest creator din campanie."
         },
         "notSelected": {
           "action": "Anunță-i că nu au fost selectați",

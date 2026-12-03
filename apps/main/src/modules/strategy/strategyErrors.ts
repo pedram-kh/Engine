@@ -38,6 +38,7 @@ const CODE_KEYS: Record<string, string> = {
   'note.body_invalid': 'app.strategy.errors.noteBodyInvalid',
   'wave_creator.campaign_required': 'app.strategy.creators.errors.campaignRequired',
   'wave_creator.not_eligible': 'app.strategy.creators.errors.notEligible',
+  'wave_creator.invite_again_first': 'app.strategy.creators.errors.inviteAgainFirst',
   'wave_creator.already_in_wave': 'app.strategy.creators.errors.alreadyInWave',
   'wave_creator.remove_blocked_in_work': 'app.strategy.creators.errors.removeBlockedInWork',
   'wave.campaign_already_linked': 'app.waves.errors.campaignAlreadyLinked',

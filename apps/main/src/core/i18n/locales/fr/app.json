@@ -171,7 +171,7 @@
         "fromYou": "Vous",
         "inThreadWith": "dans la conversation avec {name}"
       },
-      "notToldYet": "On n'a pas encore dit à ce créateur qu'il était accepté : vous ne pouvez donc pas encore lui écrire."
+      "notToldYet": "Ce créateur n’a pas encore été informé qu’il a été accepté."
     },
     "nav": {
       "dashboard": "Tableau de bord",
@@ -912,7 +912,8 @@
         "manually_verified": "Vérifié manuellement",
         "payment_held": "Paiement retenu",
         "payment_released": "Paiement versé",
-        "cancelled": "Annulée"
+        "cancelled": "Annulée",
+        "not_selected": "Non retenu"
       },
       "review": {
         "action": "Examiner",
@@ -2365,7 +2366,8 @@
           "upToMarket": "Jusqu'à {max} créateurs par marché",
           "upToWave": "Jusqu'à {max} créateurs par vague",
           "maxMarket": "Maximum de {max} créateurs atteint sur {market}",
-          "maxWave": "Maximum de {max} créateurs atteint dans cette vague"
+          "maxWave": "Maximum de {max} créateurs atteint dans cette vague",
+          "inviteAgainFirst": "Réinvitez d’abord depuis la campagne"
         },
         "errors": {
           "campaignRequired": "Cette vague n'a pas encore de campagne. Associe-en ou crées-en une d'abord.",
@@ -2375,7 +2377,8 @@
           "capWave": "Une vague compte au plus {max} créateurs.",
           "personaInUse": "Des créateurs sont associés à ce persona ({count}). Associe-les d'abord à un autre persona ou à aucun.",
           "slotCodeTaken": "Le code {code} est déjà utilisé dans ce marché.",
-          "removeBlockedInWork": "La carte de ce créateur est déjà en production sur le tableau. Replace d'abord la carte en arrière."
+          "removeBlockedInWork": "La carte de ce créateur est déjà en production sur le tableau. Replace d'abord la carte en arrière.",
+          "inviteAgainFirst": "Réinvitez d’abord ce créateur depuis la campagne."
         },
         "notSelected": {
           "action": "Leur dire qu’ils n’ont pas été retenus",

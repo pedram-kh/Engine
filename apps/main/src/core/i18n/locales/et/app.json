@@ -171,7 +171,7 @@
         "fromYou": "Sina",
         "inThreadWith": "vestluses kasutajaga {name}"
       },
-      "notToldYet": "Sellele loojale pole veel öeldud, et ta on vastu võetud, seega ei saa te talle veel kirjutada."
+      "notToldYet": "Sellele loojale pole teatatud, et ta on vastu võetud."
     },
     "nav": {
       "dashboard": "Juhtpaneel",
@@ -912,7 +912,8 @@
         "manually_verified": "Manually verified",
         "payment_held": "Makse held",
         "payment_released": "Makse released",
-        "cancelled": "Tühistaled"
+        "cancelled": "Tühistaled",
+        "not_selected": "Valimata"
       },
       "review": {
         "action": "Review",
@@ -2365,7 +2366,8 @@
           "upToMarket": "Kuni {max} loojat turu kohta",
           "upToWave": "Kuni {max} loojat laine kohta",
           "maxMarket": "Turul {market} on maksimum {max} loojat täis",
-          "maxWave": "Sellel lainel on maksimum {max} loojat täis"
+          "maxWave": "Sellel lainel on maksimum {max} loojat täis",
+          "inviteAgainFirst": "Kutsu kõigepealt uuesti kampaaniast"
         },
         "errors": {
           "campaignRequired": "Sellel lainel pole veel kampaaniat. Seo või loo see kõigepealt.",
@@ -2375,7 +2377,8 @@
           "capWave": "Lainel on kuni {max} loojat.",
           "personaInUse": "Selle personaga on seotud loojaid ({count}). Seo nad kõigepealt teise personaga või mitte ühegagi.",
           "slotCodeTaken": "Kood {code} on sellel turul juba kasutusel.",
-          "removeBlockedInWork": "Selle looja kaart on tahvlil juba tootmises. Liiguta kaart kõigepealt tagasi."
+          "removeBlockedInWork": "Selle looja kaart on tahvlil juba tootmises. Liiguta kaart kõigepealt tagasi.",
+          "inviteAgainFirst": "Kutsu see looja kõigepealt kampaaniast uuesti."
         },
         "notSelected": {
           "action": "Teata, et neid ei valitud",

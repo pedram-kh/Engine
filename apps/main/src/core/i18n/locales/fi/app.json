@@ -171,7 +171,7 @@
         "fromYou": "Sinä",
         "inThreadWith": "keskustelussa: {name}"
       },
-      "notToldYet": "Tälle tekijälle ei ole vielä kerrottu, että hänet hyväksyttiin, joten et voi vielä lähettää hänelle viestiä."
+      "notToldYet": "Tälle tekijälle ei ole kerrottu, että hänet hyväksyttiin."
     },
     "nav": {
       "dashboard": "Kojelauta",
@@ -912,7 +912,8 @@
         "manually_verified": "Manually verified",
         "payment_held": "Maksu held",
         "payment_released": "Maksu released",
-        "cancelled": "Peruutaled"
+        "cancelled": "Peruutaled",
+        "not_selected": "Ei valittu"
       },
       "review": {
         "action": "Review",
@@ -2365,7 +2366,8 @@
           "upToMarket": "Enintään {max} tekijää markkinaa kohti",
           "upToWave": "Enintään {max} tekijää aaltoa kohti",
           "maxMarket": "Markkinalla {market} on enimmäismäärä {max} tekijää saavutettu",
-          "maxWave": "Tässä aallossa on enimmäismäärä {max} tekijää saavutettu"
+          "maxWave": "Tässä aallossa on enimmäismäärä {max} tekijää saavutettu",
+          "inviteAgainFirst": "Kutsu ensin uudelleen kampanjasta"
         },
         "errors": {
           "campaignRequired": "Tällä aallolla ei ole vielä kampanjaa. Yhdistä tai luo ensin kampanja.",
@@ -2375,7 +2377,8 @@
           "capWave": "Aallossa on enintään {max} tekijää.",
           "personaInUse": "Tähän persoonaan on yhdistetty tekijöitä ({count}). Yhdistä heidät ensin toiseen persoonaan tai ei mihinkään.",
           "slotCodeTaken": "Koodi {code} on jo käytössä tällä markkinalla.",
-          "removeBlockedInWork": "Tämän tekijän kortti on taulussa jo tuotannossa. Siirrä kortti ensin takaisin."
+          "removeBlockedInWork": "Tämän tekijän kortti on taulussa jo tuotannossa. Siirrä kortti ensin takaisin.",
+          "inviteAgainFirst": "Kutsu tämä tekijä ensin uudelleen kampanjasta."
         },
         "notSelected": {
           "action": "Kerro, ettei heitä valittu",
