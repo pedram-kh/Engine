@@ -650,8 +650,15 @@ test.describe('Scripts: lines, B-roll, languages, images', () => {
     await s.open(other)
     await api(other, 'DELETE', `${s.scriptPath}/lines/${b}`)
     down = false
-    await page.locator(`[data-test="script-line-status-${b}-retry"]`).click()
-    await expect(page.locator(`[data-test="script-line-gone-${b}"]`)).toBeVisible({ timeout: 8000 })
+    // Two ways reach the same card. The person presses Retry, or the block's own automatic retry (3 s after the failed save) gets
+    // there first: on a slow runner the other tab's steps take longer than 3 s, the automatic save meets the deleted line, the
+    // card turns to "gone" and the Retry button is removed under the click (seen in CI: "element was detached", 3 attempts of 3).
+    // Both are the product working, so the test presses Retry only while it is there and asserts the same outcome either way.
+    const retryButton = page.locator(`[data-test="script-line-status-${b}-retry"]`)
+    const goneCard = page.locator(`[data-test="script-line-gone-${b}"]`)
+    await expect(retryButton.or(goneCard)).toBeVisible({ timeout: 8000 })
+    if (await retryButton.isVisible()) await retryButton.click({ timeout: 3000 }).catch(() => {})
+    await expect(goneCard).toBeVisible({ timeout: 8000 })
     await expect(lineText(page, b)).toHaveValue('typed while the line was being deleted')
     await expect(page.locator(`[data-test="script-line-gone-copy-${b}"]`)).toBeVisible()
     await shot(page, 'line-gone')

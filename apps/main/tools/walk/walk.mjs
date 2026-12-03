@@ -242,7 +242,16 @@ async function within(ms, what, work) {
   }
 }
 
-async function open(
+/**
+ * Every browser step of a target is held to a deadline. In CI the agency walk once stopped printing after the warm-up and sat
+ * silent until the job's 20 minute limit cancelled it: a call with no time limit of its own (`page.evaluate`, a font wait) never
+ * returns when the page is reloaded under it. Now such a target fails after two minutes and the error names the route.
+ */
+function open(handle, route, opts = {}) {
+  return within(120000, `opening ${route}`, () => openRoute(handle, route, opts))
+}
+
+async function openRoute(
   handle,
   route,
   { real = '', settle = 400, readyTimeout = 90000, gotoTimeout = 90000 } = {},
@@ -328,7 +337,11 @@ async function untilStable(page) {
   )
 }
 
-async function measure(handle, id, meta, opts = {}) {
+function measure(handle, id, meta, opts = {}) {
+  return within(90000, `measuring ${id}`, () => measureTarget(handle, id, meta, opts))
+}
+
+async function measureTarget(handle, id, meta, opts = {}) {
   const { page } = handle
   const probe = await page.evaluate(probeInPage, opts)
   const png = await page.screenshot({ animations: 'disabled', caret: 'hide' })
@@ -661,6 +674,9 @@ const server = BASE
       root: APP_ROOT,
       logLevel: 'error',
       server: { host: '127.0.0.1', port: PORT, strictPort: true, hmr: false },
+      // The walk page is not the app's index.html, so the optimiser's first scan never saw what only the walk page imports: on a cold
+      // runner it found those dependencies while the first page loaded, rewrote its chunks and the page asked for chunks that were gone.
+      optimizeDeps: { entries: ['index.html', 'tools/walk/index.html'] },
     })
 if (server) await server.listen()
 const base = BASE || `http://127.0.0.1:${PORT}`
@@ -745,7 +761,7 @@ try {
     if (problems.length) exit = 1
   }
 } finally {
-  await browser.close()
-  if (server) await server.close()
+  await within(20000, 'closing the browser', () => browser.close()).catch(() => {})
+  if (server) await within(20000, 'closing the dev server', () => server.close()).catch(() => {})
 }
 process.exit(exit)
