@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Modules\Strategy\Http\Resources;
 
 use App\Core\Tenancy\BelongsToAgencyScope;
+use App\Core\Tenancy\CurrentAgencyRole;
 use App\Modules\Boards\Models\BoardCard;
 use App\Modules\Campaigns\Models\AssignmentCandidateMarker;
 use App\Modules\Campaigns\Models\Campaign;
@@ -64,7 +65,10 @@ final class WaveCreatorPresenter
         $handoff = [];
         if (HandoffEnabled::active()) {
             $slots->loadMissing('creator.user');
-            $handoff = HandoffPresenter::forWave($wave, $slots, $assignments, $decisions);
+            $handoff = HandoffPresenter::forWave(
+                $wave, $slots, $assignments, $decisions,
+                withReason: $request->user() !== null && CurrentAgencyRole::canManage($request->user()),
+            );
         }
 
         $noteCounts = NoteService::creatorCounts($wave);

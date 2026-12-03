@@ -79,3 +79,19 @@ it('G9: a user of another agency, a creator and a guest reach none of the agency
         expect($status)->toBeIn([401, 403, 404], "{$name}: a guest got {$status}");
     }
 });
+
+it('the creator\'s decline reason is on the Creators step for an admin and a manager, never for staff', function (): void {
+    $w = F::ready();
+    F::as($w['admin'])->postJson(F::url($w, $w['slot']), [])->assertCreated();
+    F::as($w['creator']->user)->postJson("/api/v1/creators/me/assignments/{$w['assignment']->ulid}/brief/decline", ['reason' => 'Family trip that week.'])->assertOk();
+
+    $list = '/api/v1/agencies/'.$w['agency']->ulid.'/brands/'.$w['brand']->ulid.'/waves/'.$w['wave']->ulid.'/strategy/creators';
+    $find = static fn ($response) => collect($response->json('data.markets'))->flatMap(fn ($m) => $m['slots'])->firstWhere('id', $w['slot']->ulid);
+
+    foreach (['admin', 'manager'] as $role) {
+        $row = $find(F::as($w[$role])->getJson($list)->assertOk());
+        expect($row['handoff']['state'])->toBe('declined')->and($row['handoff']['decline_reason'])->toBe('Family trip that week.');
+    }
+    $row = $find(F::as($w['staff'])->getJson($list)->assertOk());
+    expect($row['handoff']['state'])->toBe('declined')->and($row['handoff'])->not->toHaveKey('decline_reason');
+});

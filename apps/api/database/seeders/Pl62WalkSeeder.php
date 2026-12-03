@@ -52,7 +52,7 @@ use RuntimeException;
  * - Ivana: ready, and her script has English text only: the market's languages (Slovak, Hungarian) are missing, so the Send dialog shows the note.
  * - Oskar: brief SENT, not opened.        - Emil: VIEWED, not acknowledged.        - Filip: ACKNOWLEDGED.
  * - Zuzana: OVERDUE (the acknowledge date passed; the sweeper has told her and the agency).
- * - Peter: DECLINED (with a reason).      - Dana: UPDATED (a new approved script version was sent after the brief).
+ * - Peter: DECLINED (with a reason).      - Dana: UPDATE PENDING (she viewed the brief; a new approved script version was approved after it).
  * Every creator signs in with the walk password. Undo with {@see Pl62WalkCleanupSeeder}.
  */
 final class Pl62WalkSeeder extends Seeder
@@ -130,7 +130,8 @@ final class Pl62WalkSeeder extends Seeder
         $this->flagsOn();
         app(HandoffSweeper::class)->run(CarbonImmutable::now());
 
-        // Dana: a NEW script version, sent to the client and approved, after the brief went out: "Send update" is pending.
+        // Dana: she opened the brief, then a NEW script version was sent to the client and approved: "Send update" is pending (and, once sent, her page shows the "updated" mark: the first look at version 1 is not an update).
+        $creatorSide->view($slots['dana'][1], $assignmentUlid('dana'));
         $this->newApprovedVersion($brand, $wave, $admin, $slots['dana'][0]);
 
         // Hana: a calendar entry from the OTHER agency (the walk's agency B), on a campaign there. It informs; it prevents nothing.
@@ -143,7 +144,7 @@ final class Pl62WalkSeeder extends Seeder
             CampaignWorkEntry::place($slots['hana'][1]->id, $row->id, CarbonImmutable::today()->addDays(3), CarbonImmutable::today()->addDays(20));
         }
 
-        $this->say('PL-6.2 walk data: Hana ready (+ an entry from another agency); Ivana ready (Slovak text missing); Oskar sent; Emil viewed; Filip acknowledged; Zuzana overdue; Peter declined; Dana updated. Every account uses the walk password.');
+        $this->say('PL-6.2 walk data: Hana ready (+ an entry from another agency); Ivana ready (Slovak text missing); Oskar sent; Emil viewed; Filip acknowledged; Zuzana overdue; Peter declined; Dana viewed, update pending. Every account uses the walk password.');
     }
 
     /** One approved script with English text (and Slovak unless asked not to), sent to the client and approved. */

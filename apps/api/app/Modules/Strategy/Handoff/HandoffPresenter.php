@@ -29,9 +29,10 @@ final class HandoffPresenter
      * @param  Collection<int, WaveCreator>  $slots
      * @param  Collection<int, CampaignAssignment>  $assignments  keyed by creator id
      * @param  Collection<int, Collection<int, WaveCreatorDecision>>  $decisions
+     * @param  bool  $withReason  the creator's reason for declining: only for an admin or manager (staff and clients never read it)
      * @return array<int, array<string, mixed>> keyed by slot id
      */
-    public static function forWave(Wave $wave, Collection $slots, Collection $assignments, Collection $decisions, ?CarbonImmutable $now = null): array
+    public static function forWave(Wave $wave, Collection $slots, Collection $assignments, Collection $decisions, ?CarbonImmutable $now = null, bool $withReason = false): array
     {
         $now ??= CarbonImmutable::now();
         $rows = HandoffReadiness::forWave($wave, $slots, $assignments, $decisions);
@@ -93,6 +94,7 @@ final class HandoffPresenter
                 'viewed_at' => $brief->viewed_at?->toIso8601String(),
                 'acknowledged_at' => $brief->acknowledged_at?->toIso8601String(),
                 'declined_at' => $brief->declined_at?->toIso8601String(),
+            ] + ($withReason && $brief->declined_at !== null ? ['decline_reason' => $brief->decline_reason] : []) + [
                 'dates' => [
                     'acknowledge_by' => $brief->ack_due_on->toDateString(),
                     'film_by' => $brief->film_due_on->toDateString(),

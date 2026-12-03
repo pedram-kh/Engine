@@ -60,7 +60,7 @@ it('seeds every hand-off state the walk needs', function (): void {
 
     expect($states)->toBe([
         'hana' => 'not_sent', 'ivana' => 'not_sent', 'oskar' => 'sent', 'emil' => 'viewed', 'filip' => 'acknowledged',
-        'zuzana' => 'overdue', 'peter' => 'declined', 'dana' => 'sent',
+        'zuzana' => 'overdue', 'peter' => 'declined', 'dana' => 'viewed',
     ]);
     expect(stateOf('dana')['update_pending'] ?? null)->toBeTrue()
         ->and(DB::table('handoff_briefs')->count())->toBe(6)
