@@ -227,6 +227,21 @@ async function newPage(
   return { context, page, base, theme, user }
 }
 
+/** Run `work()`, but give up with an error after `ms`. Used where a step has no time limit of its own (the walk never measures through it). */
+async function within(ms, what, work) {
+  let timer
+  try {
+    return await Promise.race([
+      work(),
+      new Promise((_, reject) => {
+        timer = setTimeout(() => reject(new Error(`${what} took longer than ${ms / 1000} s`)), ms)
+      }),
+    ])
+  } finally {
+    clearTimeout(timer)
+  }
+}
+
 async function open(
   handle,
   route,
@@ -652,6 +667,7 @@ const base = BASE || `http://127.0.0.1:${PORT}`
 const browser = await chromium.launch()
 let exit = 0
 try {
+  const warmUntil = Date.now() + 8 * 60000
   // Warm the dependency optimiser so a mid-run "optimized dependencies changed, reloading" cannot hit a target.
   for (const [route, user] of [
     ['/creator/dashboard', 'creator'],
@@ -662,16 +678,30 @@ try {
     // asking for chunks that are gone (404). Nothing is measured here, so the warm-up simply starts again; a target never retries.
     let warmed = false
     for (let attempt = 1; attempt <= 3 && !warmed; attempt++) {
-      const h = await newPage(browser, { viewport: 'desktop', theme: 'dark', user, base })
+      if (Date.now() > warmUntil)
+        throw new Error(
+          'walk: the warm-up used its whole 8 minute budget; the dev server is not coming up',
+        )
+      console.error(`walk: warming ${route} (attempt ${attempt} of 3)`)
+      let h = null
       try {
-        await open(h, route, { readyTimeout: 90000, gotoTimeout: 90000 })
+        // Every step of an attempt, the page open, the font waits and the close, is held to ONE deadline: a CI run once went silent for
+        // 18 minutes after a failed first attempt (no time limit on a later step) until the job's own limit cancelled it.
+        h = await within(30000, `opening the browser page for ${route}`, () =>
+          newPage(browser, { viewport: 'desktop', theme: 'dark', user, base }),
+        )
+        await within(150000, `warm-up of ${route}`, () =>
+          open(h, route, { readyTimeout: 90000, gotoTimeout: 90000 }),
+        )
         warmed = true
       } catch (err) {
-        console.error(`walk: warm-up of ${route} failed (attempt ${attempt} of 3)`)
+        console.error(
+          `walk: warm-up of ${route} failed (attempt ${attempt} of 3): ${String(err).slice(0, 200)}`,
+        )
         if (attempt === 3) throw err
         await new Promise((r) => setTimeout(r, 3000))
       } finally {
-        await h.context.close()
+        if (h) await within(15000, 'closing the page', () => h.context.close()).catch(() => {})
       }
     }
   }
