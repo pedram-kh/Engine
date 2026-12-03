@@ -673,11 +673,15 @@ jobs:
   # docs/reviews/walk-linux-baselines were recorded HERE (the manual workflow walk-record.yml, run from unchanged main 09169b5a) and every push
   # is compared with them. A baseline changes only by a deliberate, reviewed re-record: run walk-record.yml with the ref
   # to record from, download the artifact, commit the two files in their own commit and say why in the review file.
-  walks:
-    name: Walks (agency 126 + creator 146, Linux)
+  # PL-6.2 C4: the job is now TWO jobs that run side by side (agency, creator) and each prints the runner's CPU first (a log only).
+  # What is measured is unchanged: the same walk.mjs, the same sets, the same baselines and the same compare; only the number of pages
+  # open at once is 2 instead of 4 (PL-4.1's 'untilStable' makes a page wait until it has settled, so load does not change what is
+  # captured). Tech-debt row 102.
+  walks-agency:
+    name: Walks (agency 126, Linux)
     runs-on: ubuntu-24.04
-    # A good run takes 8 minutes. On runner image 20261129.29.1 the same walk takes about 45 minutes per set (every step 4 to 5 s,
-    # tech-debt row 102), which is not a hang but does not fit in 20 or 45 minutes; every browser step has its own deadline now, so a real hang still ends in minutes.
+    # A good run takes 8 minutes. On runner image 20261129.29.1 the same walk took about 45 minutes per set (every step 4 to 5 s,
+    # tech-debt row 102), which is not a hang but did not fit in 20 or 45 minutes; every browser step has its own deadline now, so a real hang still ends in minutes.
     timeout-minutes: 100
     steps:
       - uses: actions/checkout@v4
@@ -693,22 +697,67 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
+      - name: Runner diagnostics (log only)
+        run: |
+          echo "image: ${ImageVersion:-unknown}"
+          grep -m1 'model name' /proc/cpuinfo || true
+          echo "nproc: $(nproc)"
+          cat /proc/loadavg
+          free -m | head -2
+          node -e "const t=Date.now();let n=0;let r=0;while(Date.now()-t<10000){for(let i=0;i<1e6;i++)n+=Math.sqrt(i);r++}console.log('10 s CPU loop, rounds of 1e6 square roots:',r)"
+          cat /proc/loadavg
+
       - name: Install Chromium
         run: pnpm --filter @catalyst/main exec playwright install --with-deps chromium
 
-      - name: Baselines present
+      - name: Baseline present
         run: |
-          for f in agency creator; do
-            test -s "docs/reviews/walk-linux-baselines/$f.json" || { echo "::error::docs/reviews/walk-linux-baselines/$f.json is missing. Record it with the manual workflow walk-record.yml (ref 09169b5a) and commit it; a missing baseline is a failure, never a pass."; exit 1; }
-          done
+          test -s "docs/reviews/walk-linux-baselines/agency.json" || { echo "::error::docs/reviews/walk-linux-baselines/agency.json is missing. Record it with the manual workflow walk-record.yml (ref 09169b5a) and commit it; a missing baseline is a failure, never a pass."; exit 1; }
 
       - name: Agency walk (compare)
         working-directory: apps/main
-        run: node tools/walk/walk.mjs --set agency --compare ../../docs/reviews/walk-linux-baselines/agency.json
+        run: node tools/walk/walk.mjs --set agency --concurrency 2 --compare ../../docs/reviews/walk-linux-baselines/agency.json
+
+  walks-creator:
+    name: Walks (creator 146, Linux)
+    runs-on: ubuntu-24.04
+    # A good run takes 8 minutes. On runner image 20261129.29.1 the same walk took about 45 minutes per set (every step 4 to 5 s,
+    # tech-debt row 102), which is not a hang but did not fit in 20 or 45 minutes; every browser step has its own deadline now, so a real hang still ends in minutes.
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'pnpm'
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Runner diagnostics (log only)
+        run: |
+          echo "image: ${ImageVersion:-unknown}"
+          grep -m1 'model name' /proc/cpuinfo || true
+          echo "nproc: $(nproc)"
+          cat /proc/loadavg
+          free -m | head -2
+          node -e "const t=Date.now();let n=0;let r=0;while(Date.now()-t<10000){for(let i=0;i<1e6;i++)n+=Math.sqrt(i);r++}console.log('10 s CPU loop, rounds of 1e6 square roots:',r)"
+          cat /proc/loadavg
+
+      - name: Install Chromium
+        run: pnpm --filter @catalyst/main exec playwright install --with-deps chromium
+
+      - name: Baseline present
+        run: |
+          test -s "docs/reviews/walk-linux-baselines/creator.json" || { echo "::error::docs/reviews/walk-linux-baselines/creator.json is missing. Record it with the manual workflow walk-record.yml (ref 09169b5a) and commit it; a missing baseline is a failure, never a pass."; exit 1; }
 
       - name: Creator walk (compare)
         working-directory: apps/main
-        run: node tools/walk/walk.mjs --set creator --compare ../../docs/reviews/walk-linux-baselines/creator.json
+        run: node tools/walk/walk.mjs --set creator --concurrency 2 --compare ../../docs/reviews/walk-linux-baselines/creator.json
 
   # E2E — portal. Same shape as e2e-admin (own API port 8002, own Vite port 5175, own database), plus a mail catcher service
   # container: the specs read the sign-in code out of the e-mail the way a person would, through the catcher's HTTP API.
