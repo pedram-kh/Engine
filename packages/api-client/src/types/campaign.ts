@@ -427,6 +427,8 @@ export interface CampaignAssignmentResource {
      * Optional for back-compat with older payloads.
      */
     previously_declined?: boolean
+    /** PL-6.1: present (true) only when the assignment ended as "not selected" on a wave campaign. */
+    not_selected?: true
     invited_at: string | null
     responded_at: string | null
     posting_due_at: string | null

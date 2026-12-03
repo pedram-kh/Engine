@@ -63,6 +63,7 @@ final class WaveCreatorService
 
             $creators = WaveCreatorSource::require($locked, $campaign, $creatorUlids);
             $this->assertNotInWave($locked, array_values($creators->pluck('id')->all()));
+            WaveCreatorSource::assertNoReinviteNeeded($locked, $campaign, $creators);
 
             $slots = array_values($inMarket->pluck('slot')->map(static fn (mixed $s): int => (int) $s)->all());
             $codes = array_values(array_map('strval', $inMarket->pluck('slot_code')->all()));
@@ -177,6 +178,7 @@ final class WaveCreatorService
                 throw StrategyRuleViolation::creatorReplaceSame();
             }
             $this->assertNotInWave($locked, [$new->id]);
+            WaveCreatorSource::assertNoReinviteNeeded($locked, $campaign, [$new]);
 
             WaveCreatorBoardRules::assertRemovable($locked, $slot);
 

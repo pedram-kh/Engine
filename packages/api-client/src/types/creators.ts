@@ -86,6 +86,8 @@ export interface WaveCreatorCandidate extends WaveCreatorCardData {
   applied: boolean
   invited: boolean
   already_in_wave: boolean
+  /** PL-6.1: present (true) only with the hand-off on, when the creator's assignment ended as declined or not selected: invite again from the campaign first. */
+  invite_again_first?: true
   /** The market ulid the creator is already in. */
   in_market: string | null
   /** Archived scripts this creator has in the market the list was asked for; they come back on Add or Replace, up to three live. */

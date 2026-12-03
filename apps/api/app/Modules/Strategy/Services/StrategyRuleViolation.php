@@ -271,6 +271,15 @@ final class StrategyRuleViolation extends RuntimeException
     }
 
     /**
+     * PL-6.1 (walk ruling): a creator whose assignment on the wave's campaign ended as declined or not selected is not put in a slot
+     * from the picker: a slot of a creator who cannot be reached would be dead. The way back is the campaign's "Invite creators".
+     */
+    public static function creatorInviteAgainFirst(): self
+    {
+        return new self('wave_creator.invite_again_first', 'Invite this creator again from the campaign first.');
+    }
+
+    /**
      * @param  string|null  $market  the ulid of the market the creator is already in
      */
     public static function creatorAlreadyInWave(?string $market): self

@@ -6,12 +6,14 @@ namespace App\Modules\Strategy\Services;
 
 use App\Core\Tenancy\BelongsToAgencyScope;
 use App\Modules\Agencies\Enums\BlacklistType;
+use App\Modules\Campaigns\Enums\AssignmentStatus;
 use App\Modules\Campaigns\Models\Campaign;
 use App\Modules\Campaigns\Models\CampaignApplication;
 use App\Modules\Campaigns\Models\CampaignAssignment;
 use App\Modules\Campaigns\Services\BrandExclusivity;
 use App\Modules\Creators\Enums\ApplicationStatus;
 use App\Modules\Creators\Models\Creator;
+use App\Modules\Strategy\Support\WaveWording;
 use App\Modules\Waves\Models\Wave;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
@@ -72,6 +74,47 @@ final class WaveCreatorSource
         }
 
         return $found;
+    }
+
+    /**
+     * PL-6.1 (walk ruling): with the hand-off on, an assignment that ended as declined or as "not selected" means the creator must be
+     * invited again from the campaign before a slot is made for them. A normal campaign and a wave with the flag off are untouched.
+     */
+    public static function needsReinvite(?CampaignAssignment $assignment): bool
+    {
+        if ($assignment === null) {
+            return false;
+        }
+
+        return $assignment->status === AssignmentStatus::Declined
+            || ($assignment->status === AssignmentStatus::Cancelled && $assignment->cancelled_reason === CampaignAssignment::CANCELLED_REASON_NOT_SELECTED);
+    }
+
+    /**
+     * @param  iterable<Creator>  $creators
+     *
+     * @throws StrategyRuleViolation
+     */
+    public static function assertNoReinviteNeeded(Wave $wave, Campaign $campaign, iterable $creators): void
+    {
+        if (! WaveWording::applies($campaign)) {
+            return;
+        }
+        $ids = [];
+        foreach ($creators as $creator) {
+            $ids[] = $creator->id;
+        }
+        if ($ids === []) {
+            return;
+        }
+        $latest = CampaignAssignment::query()->withoutGlobalScope(BelongsToAgencyScope::class)
+            ->where('agency_id', $wave->agency_id)->where('campaign_id', $campaign->id)->whereIn('creator_id', $ids)
+            ->orderBy('id')->get()->keyBy('creator_id');
+        foreach ($latest as $assignment) {
+            if (self::needsReinvite($assignment)) {
+                throw StrategyRuleViolation::creatorInviteAgainFirst();
+            }
+        }
     }
 
     /**

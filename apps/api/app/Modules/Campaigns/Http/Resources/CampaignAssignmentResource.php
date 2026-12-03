@@ -6,6 +6,7 @@ namespace App\Modules\Campaigns\Http\Resources;
 
 use App\Modules\Agencies\Http\Resources\CreatorDiscoveryResource;
 use App\Modules\Boards\Http\Resources\BoardCardResource;
+use App\Modules\Campaigns\Enums\AssignmentStatus;
 use App\Modules\Campaigns\Models\CampaignAssignment;
 use App\Modules\Campaigns\Services\AssignmentOfferAttachmentUploadService;
 use App\Modules\Campaigns\Services\AssignmentOfferLock;
@@ -110,7 +111,9 @@ final class CampaignAssignmentResource extends JsonResource
                     'is_erased' => $this->creatorIsErased($creator),
                     'avatar_url' => $this->signedViewUrl($creator->avatar_path),
                 ] : null,
-            ],
+            ] + ($assignment->status === AssignmentStatus::Cancelled && $assignment->cancelled_reason === CampaignAssignment::CANCELLED_REASON_NOT_SELECTED
+                // PL-6.1: a wave's creator who was not selected reads "Not selected", not "Cancelled". Present only when true.
+                ? ['not_selected' => true] : []),
         ];
     }
 

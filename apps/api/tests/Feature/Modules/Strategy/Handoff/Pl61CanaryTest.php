@@ -137,20 +137,17 @@ function canaryWorld(): array
     return [$w, $a, $b, $assignment];
 }
 
-it('R-D: every creator-facing route, called as the accepted-but-hidden creator, reveals nothing and equals the pending creator\'s', function (): void {
-    [$w, $a, $b, $assignment] = canaryWorld();
-    $base = ['agency' => $w['agency']->ulid, 'campaign' => $w['campaign']->ulid];
-
-    $hidden = sweep(Pl61Current::test(), $a['user'], $base + ['assignment' => $assignment->ulid]);
-    $pending = sweep(Pl61Current::test(), $b['user'], $base + ['assignment' => $assignment->ulid]);
-
-    expect(count($hidden))->toBeGreaterThan(20)->and(array_keys($hidden))->toBe(array_keys($pending));
-
+/**
+ * @param  array<string, array{status: int, body: string, json: mixed}>  $hidden
+ * @param  array<string, array{status: int, body: string, json: mixed}>  $pending
+ */
+function canaryCompare(array $hidden, array $pending, CampaignAssignment $assignment, array $a): void
+{
     $needles = array_filter([
         $assignment->ulid,
         $assignment->accepted_at?->toIso8601String(),
         $assignment->invited_at?->toIso8601String(),
-        $assignment->created_at?->toIso8601String(),
+        $assignment->created_at->toIso8601String(),
         $a['application']->refresh()->responded_at?->toIso8601String(),
     ]);
 
@@ -165,6 +162,18 @@ it('R-D: every creator-facing route, called as the accepted-but-hidden creator, 
         expect($result['status'])->toBe($pending[$label]['status'], "{$label}: status differs from the pending creator's");
         expect(signature($result['json']))->toEqual(signature($pending[$label]['json']), "{$label}: shape or count differs from the pending creator's");
     }
+}
+
+it('R-D: every creator-facing route, called as the accepted-but-hidden creator, reveals nothing and equals the pending creator\'s', function (): void {
+    [$w, $a, $b, $assignment] = canaryWorld();
+    $base = ['agency' => $w['agency']->ulid, 'campaign' => $w['campaign']->ulid];
+
+    $hidden = sweep(Pl61Current::test(), $a['user'], $base + ['assignment' => $assignment->ulid]);
+    $pending = sweep(Pl61Current::test(), $b['user'], $base + ['assignment' => $assignment->ulid]);
+
+    expect(count($hidden))->toBeGreaterThan(20)->and(array_keys($hidden))->toBe(array_keys($pending));
+
+    canaryCompare($hidden, $pending, $assignment, $a);
 
     // Every assignment-scoped route answers the hidden assignment as it answers one that does not exist (404, or the body
     // validation that runs first, 422): the equality with the pending creator above is the leak check, this is the floor.
@@ -187,4 +196,28 @@ it('R-D (Stage 2): the agency-only `not_told_yet` signal is on no creator route,
             expect(str_contains($result['body'], 'not_told_yet'))->toBeFalse($label);
         }
     }
+});
+
+it('R-D (A4): after the agency has written to both creators in the direct thread, the accepted-but-hidden creator still equals the pending one', function (): void {
+    [$w, $a, $b, $assignment] = canaryWorld();
+    $base = ['agency' => $w['agency']->ulid, 'campaign' => $w['campaign']->ulid, 'assignment' => $assignment->ulid];
+
+    // The messages are written hours after the accept, so no message timestamp can equal one of the assignment's.
+    Carbon::setTestNow(now()->addHours(5)->addMinutes(13));
+    foreach ([$a, $b] as $who) {
+        Pl61Fixtures::allFlags();
+        Pl61Current::test()->actingAs($w['admin'])
+            ->postJson("/api/v1/agencies/{$w['agency']->ulid}/creators/{$who['creator']->ulid}/relationship-messages", ['body' => 'Hello, a question about your application.'])
+            ->assertCreated();
+    }
+
+    Pl61Fixtures::allFlags();
+    $hidden = sweep(Pl61Current::test(), $a['user'], $base);
+    Pl61Fixtures::allFlags();
+    $pending = sweep(Pl61Current::test(), $b['user'], $base);
+
+    expect(array_keys($hidden))->toBe(array_keys($pending));
+    expect($hidden['GET api/v1/creators/me/relationship-threads/{agency}/messages']['body'])->toContain('a question about your application');
+
+    canaryCompare($hidden, $pending, $assignment, $a);
 });

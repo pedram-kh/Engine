@@ -76,3 +76,18 @@ it('a normal campaign: messaging is exactly as before (no marker is read)', func
 
     expect(array_filter($queries, fn (string $q): bool => str_contains($q, 'assignment_candidate_markers')))->toBe([]);
 });
+
+it('A4: the agency CAN write to the hidden applicant in the direct thread; the creator reads it there; the assignment stays closed', function (): void {
+    [$w, $a, $assignment, $base] = mg61Setup();
+    $direct = "/api/v1/agencies/{$w['agency']->ulid}/creators/{$a['creator']->ulid}/relationship-messages";
+
+    Pl61Fixtures::allFlags();
+    Pl61Current::test()->actingAs($w['admin'])->postJson($direct, ['body' => 'Could you send a short intro?'])->assertCreated();
+    Pl61Fixtures::allFlags();
+    Pl61Current::test()->actingAs($a['user'])->getJson("/api/v1/creators/me/relationship-threads/{$w['agency']->ulid}/messages")
+        ->assertOk()->assertJsonPath('data.0.attributes.body', 'Could you send a short intro?');
+    Pl61Fixtures::allFlags();
+    Pl61Current::test()->actingAs($w['admin'])->postJson($base, ['body' => 'Hello'])->assertUnprocessable()
+        ->assertJsonPath('errors.0.code', 'message.creator_not_revealed');
+    expect(MessageThread::query()->where('assignment_id', $assignment->id)->count())->toBe(0);
+});

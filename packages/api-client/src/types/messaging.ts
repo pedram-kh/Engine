@@ -60,6 +60,8 @@ export interface MessageThreadMeta {
   last_message_at: string | null
   unread_count: number
   human_send_blocked: boolean
+  /** PL-6.1: set (true) only while the agency reads a creator it accepted but has not told, through the direct thread. Never on the creator's side. */
+  not_told?: true
 }
 
 export interface MessageFeedEnvelope {

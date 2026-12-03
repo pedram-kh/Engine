@@ -10,6 +10,7 @@ use App\Modules\Creators\Models\Creator;
 use App\Modules\Strategy\Http\Resources\WaveCreatorCard;
 use App\Modules\Strategy\Models\WaveCreator;
 use App\Modules\Strategy\Models\WaveScript;
+use App\Modules\Strategy\Support\WaveWording;
 use App\Modules\Waves\Models\Wave;
 use App\Modules\Waves\Models\WaveMarket;
 use Illuminate\Http\Request;
@@ -67,6 +68,7 @@ final class WaveCreatorCandidates
             ->where('wave_id', $wave->id)->where('market_id', $market->id)->whereIn('creator_id', $ids)->whereNotNull('archived_at')
             ->selectRaw('creator_id, count(*) as total')->groupBy('creator_id')->pluck('total', 'creator_id')->all();
 
+        $handoff = WaveWording::applies($campaign);
         $rows = [];
         foreach ($creators as $creator) {
             $derived = WaveCreatorStatus::derive($applications->get($creator->id), $assignments->get($creator->id));
@@ -79,7 +81,7 @@ final class WaveCreatorCandidates
                 'already_in_wave' => $slot !== null,
                 'in_market' => $slot === null ? null : ($marketUlids[$slot->market_id] ?? null),
                 'archived_scripts' => (int) ($archived[$creator->id] ?? 0),
-            ];
+            ] + ($handoff && WaveCreatorSource::needsReinvite($assignments->get($creator->id)) ? ['invite_again_first' => true] : []);
         }
 
         return [
