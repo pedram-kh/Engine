@@ -231,10 +231,30 @@ async function open(handle, route, { real = '', settle = 400 } = {}) {
   const { page, base, theme, user } = handle
   const qs = new URLSearchParams({ to: route, user, theme })
   if (real) qs.set('real', real)
+  // Diagnostics only (nothing here reaches a hash): if the page never reports ready, say what it logged and what failed to load.
+  const seen = []
+  const note = (line) => seen.length < 40 && seen.push(line)
+  page.on(
+    'console',
+    (m) =>
+      ['error', 'warning'].includes(m.type()) &&
+      note(`console.${m.type()}: ${m.text().slice(0, 300)}`),
+  )
+  page.on('pageerror', (e) => note(`pageerror: ${String(e).slice(0, 300)}`))
+  page.on('requestfailed', (r) =>
+    note(`requestfailed: ${r.url().slice(0, 200)} ${r.failure()?.errorText ?? ''}`),
+  )
   await page.goto(`${base}/tools/walk/index.html?${qs}`, { waitUntil: 'domcontentloaded' })
-  await page.waitForFunction(() => window.__walk && window.__walk.ready === true, null, {
-    timeout: 60000,
-  })
+  try {
+    await page.waitForFunction(() => window.__walk && window.__walk.ready === true, null, {
+      timeout: 60000,
+    })
+  } catch (err) {
+    console.error(
+      `walk: the page for ${route} (${user}) never became ready. What it logged:\n  ${seen.join('\n  ') || '(nothing)'}`,
+    )
+    throw err
+  }
   await page.evaluate(() => document.fonts.ready)
   // AH-115 L5: `fonts.ready` can resolve before a face is requested at all (nothing has used it yet).
   // The locale select is auto-width and its options are written in every script (Latin-extended,
