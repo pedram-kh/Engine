@@ -48,7 +48,13 @@ const transport = computed(() => {
     return null
   }
   return assignmentThreadTransport(
-    agencyChatTransport(agencyId, campaignUlid.value, assignmentUlid.value),
+    // PL-6.2 (C1): with the creator's id known, an accepted applicant who has not been told yet can be written to.
+    agencyChatTransport(
+      agencyId,
+      campaignUlid.value,
+      assignmentUlid.value,
+      () => row.value?.attributes.creator?.id ?? null,
+    ),
   )
 })
 

@@ -78,6 +78,8 @@ function openThread(row: MessageThreadRollupRow): void {
     props.agencyId,
     props.campaignUlid,
     row.attributes.assignment_id,
+    // PL-6.2 (C1): the creator's id, so an accepted applicant who has not been told yet can still be written to (the quiet line shows).
+    row.attributes.creator?.id ?? null,
   )
   activeTitle.value = creatorLabel(row.attributes.creator, t, t('app.messaging.title'))
   dialogOpen.value = true

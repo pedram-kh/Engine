@@ -205,7 +205,12 @@ describe('AgencyAssignmentThreadPage', () => {
   describe('transport', () => {
     it('builds the chat transport for the route campaign and assignment, in the current agency', async () => {
       const { wrapper } = await mountPage()
-      expect(agencyChatTransport).toHaveBeenCalledWith('agency-ulid', 'camp1', 'asg1')
+      expect(agencyChatTransport).toHaveBeenCalledWith(
+        'agency-ulid',
+        'camp1',
+        'asg1',
+        expect.any(Function),
+      )
       wrapper.unmount()
     })
 
@@ -398,7 +403,12 @@ describe('AgencyAssignmentThreadPage', () => {
       await flushPromises()
       expect(title(wrapper)).toBe('Next Hint')
       expect(wrapper.find('[data-test="thread-campaign-tag"]').exists()).toBe(false)
-      expect(agencyChatTransport).toHaveBeenLastCalledWith('agency-ulid', 'camp1', 'asg2')
+      expect(agencyChatTransport).toHaveBeenLastCalledWith(
+        'agency-ulid',
+        'camp1',
+        'asg2',
+        expect.any(Function),
+      )
 
       second.resolve(inbox(inboxRow('asg2', 'Priya Rao')))
       await flushPromises()

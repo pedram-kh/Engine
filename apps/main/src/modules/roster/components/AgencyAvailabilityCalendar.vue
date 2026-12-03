@@ -140,7 +140,11 @@ function barColor(occurrence: AgencyAvailabilityOccurrenceResource): string {
 }
 
 function barLabel(occurrence: AgencyAvailabilityOccurrenceResource): string {
-  const kindLabel = t(`availability.kind.${occurrence.attributes.kind}`)
+  // PL-6.2: another agency reads dates and "working on another campaign" only (never whose, never what).
+  const kindLabel =
+    occurrence.attributes.kind === 'campaign_work'
+      ? t('availability.agencyKind.campaign_work')
+      : t(`availability.kind.${occurrence.attributes.kind}`)
   if (occurrence.attributes.is_all_day) {
     return `${t('availability.allDay')} · ${kindLabel}`
   }

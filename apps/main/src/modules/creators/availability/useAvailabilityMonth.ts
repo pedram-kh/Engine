@@ -166,7 +166,20 @@ export function useAvailabilityMonth() {
     dialogOpen.value = true
   }
 
+  // PL-6.2: the entry a sent brief makes is the system's, not hers to edit or delete: a tap says so instead of opening the editor.
+  const workNotice = ref(false)
+  const workNoticeItems = computed<number[]>(() => (workNotice.value ? [1] : []))
+  let workTimer: ReturnType<typeof setTimeout> | null = null
+
   function openEdit(occurrence: AvailabilityOccurrenceResource): void {
+    if (occurrence.attributes.kind === 'campaign_work') {
+      workNotice.value = true
+      if (workTimer !== null) clearTimeout(workTimer)
+      workTimer = setTimeout(() => {
+        workNotice.value = false
+      }, 6000)
+      return
+    }
     editingOccurrence.value = occurrence
     createSeedDate.value = null
     dialogOpen.value = true
@@ -202,6 +215,7 @@ export function useAvailabilityMonth() {
     goNext,
     openCreate,
     openEdit,
+    workNoticeItems,
     onMutated,
   }
 }

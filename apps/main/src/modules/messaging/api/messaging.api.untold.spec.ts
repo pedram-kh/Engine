@@ -108,4 +108,24 @@ describe('agencyChatTransport, creator not told yet', () => {
     await chat.send({ body: 'Hi' })
     expect(http.post).toHaveBeenCalledWith(ASSIGNMENT, { body: 'Hi' })
   })
+
+  it('PL-6.2 C1: the creator id may be read late (the thread page loads the row first): the same transport, no second feed', async () => {
+    let creator: string | null = null
+    vi.mocked(http.get).mockImplementation(async (url: string) => {
+      if (url.startsWith(ASSIGNMENT)) throw refused()
+      return direct(true) as never
+    })
+    vi.mocked(http.post).mockResolvedValue({ data: direct(true).data[0] } as never)
+    const chat = agencyChatTransport('ag', 'ca', 'as', () => creator)
+
+    // The row has not loaded: the original refusal stands.
+    await expect(chat.list()).rejects.toMatchObject({ code: 'message.creator_not_revealed' })
+
+    // The row has loaded: the same transport now falls back to the direct thread, and writes there.
+    creator = 'cr'
+    const feed = await chat.list()
+    expect(feed.meta.thread.not_told).toBe(true)
+    await chat.send({ body: 'Hi' })
+    expect(http.post).toHaveBeenCalledWith(DIRECT, { body: 'Hi' })
+  })
 })

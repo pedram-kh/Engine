@@ -97,10 +97,23 @@ function isNotRevealed(err: unknown): boolean {
  */
 function withUntoldFallback(
   agencyId: string,
-  creatorUlid: string,
+  creatorOf: () => string | null,
   direct: ChatTransport,
 ): ChatTransport {
-  const rel = agencyRelationshipTransport(agencyId, creatorUlid)
+  // The creator's id may arrive after the transport is made (the thread page loads the row first): read it when it is needed, so the
+  // transport itself stays the same object and the feed is not loaded twice.
+  type Relationship = ReturnType<typeof agencyRelationshipTransport>
+  let made: Relationship | null = null
+  const relation = (): Relationship | null => {
+    const id = creatorOf()
+    if (id === null) return null
+    made ??= agencyRelationshipTransport(agencyId, id)
+    return made
+  }
+  // Only reached once `viaDirect` is true, which needs the relationship transport to exist.
+  const rel = new Proxy({} as Relationship, {
+    get: (_t, key: string) => (relation() as unknown as Record<string, unknown>)[key],
+  })
   let viaDirect = false
   return {
     ...direct,
@@ -119,9 +132,11 @@ function withUntoldFallback(
         return res
       } catch (err) {
         if (!isNotRevealed(err)) throw err
+        const available = relation()
+        if (available === null) throw err
         let feed: RelationshipMessageFeedEnvelope
         try {
-          feed = await rel.list(before)
+          feed = await available.list(before)
         } catch {
           throw err
         }
@@ -133,7 +148,7 @@ function withUntoldFallback(
           meta: {
             has_more: feed.meta.has_more,
             thread: {
-              id: t.id ?? `direct-${creatorUlid}`,
+              id: t.id ?? `direct-${creatorOf() ?? 'creator'}`,
               assignment_id: null,
               last_message_at: t.last_message_at,
               unread_count: t.unread_count,
@@ -161,12 +176,20 @@ export function agencyChatTransport(
   agencyId: string,
   campaignUlid: string,
   assignmentUlid: string,
-  /** PL-6.1: the creator's ulid; lets the transport fall back to the direct thread while the creator has not been told. */
-  creatorUlid: string | null = null,
+  /**
+   * PL-6.1: the creator's ulid (or a function that reads it when needed); lets the transport fall back to the direct thread while
+   * the creator has not been told. Nothing given: the plain assignment thread.
+   */
+  creatorUlid: string | null | (() => string | null) = null,
 ): ChatTransport {
   const base = agencyBase(agencyId, campaignUlid, assignmentUlid)
   const direct = plainAgencyChatTransport(base)
-  return creatorUlid === null ? direct : withUntoldFallback(agencyId, creatorUlid, direct)
+  if (creatorUlid === null) return direct
+  return withUntoldFallback(
+    agencyId,
+    typeof creatorUlid === 'function' ? creatorUlid : () => creatorUlid,
+    direct,
+  )
 }
 
 function plainAgencyChatTransport(base: string): ChatTransport {

@@ -55,6 +55,7 @@ const {
   goNext,
   openCreate,
   openEdit,
+  workNoticeItems,
   onMutated,
 } = useAvailabilityMonth()
 
@@ -256,6 +257,16 @@ defineExpose({ loadedWindow, year, month })
       </CEmptyState>
     </template>
 
+    <p
+      v-for="n in workNoticeItems"
+      :key="n"
+      class="availability-work-notice"
+      role="status"
+      data-test="availability-work-notice"
+    >
+      {{ t('availability.campaignWork.notice') }}
+    </p>
+
     <AvailabilityBlockDialog
       v-model="dialogOpen"
       :occurrence="editingOccurrence"
@@ -268,6 +279,12 @@ defineExpose({ loadedWindow, year, month })
 </template>
 
 <style scoped>
+.availability-work-notice {
+  margin: 8px 0 0;
+  font-size: 13px;
+  line-height: 1.4;
+  color: rgb(var(--v-theme-on-surface-variant));
+}
 /* Full-cell colour wash for an all-day-blocked day. Bleeds over the cell
    padding to the border, and sits BEHIND the day number + chips (the cell
    is an isolated stacking context in CMonthGrid, so z-index:-1 is scoped). */

@@ -50,6 +50,7 @@ const {
   goNext,
   openCreate,
   openEdit,
+  workNoticeItems,
   onMutated,
 } = useAvailabilityMonth()
 
@@ -182,6 +183,16 @@ const agendaDays = computed(() => {
       </div>
     </template>
 
+    <p
+      v-for="n in workNoticeItems"
+      :key="n"
+      class="availability-work-notice"
+      role="status"
+      data-test="availability-work-notice"
+    >
+      {{ t('availability.campaignWork.notice') }}
+    </p>
+
     <AvailabilityBlockDialog
       v-model="dialogOpen"
       :occurrence="editingOccurrence"
@@ -194,6 +205,12 @@ const agendaDays = computed(() => {
 </template>
 
 <style scoped>
+.availability-work-notice {
+  margin: 8px 0 0;
+  font-size: 13px;
+  line-height: 1.4;
+  color: rgb(var(--v-theme-on-surface-variant));
+}
 /* Figma frame 12. CMonthGrid's own rules are restyled from here through
    :deep() so the shared primitive (and the web calendar) stay untouched. */
 .availability-native {
