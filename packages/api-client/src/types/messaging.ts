@@ -90,7 +90,8 @@ export interface MessageThreadRollupRow {
   attributes: {
     assignment_id: string | null
     status: string | null
-    creator: { display_name: string | null; is_erased?: boolean }
+    /** PL-6.2 (C1): `id` is the creator's ulid, so the thread can fall back to the direct chat while she has not been told. */
+    creator: { id?: string | null; display_name: string | null; is_erased?: boolean }
     last_message_at: string | null
     last_message_preview: string | null
     /** AH-119 Stage B: the newest message was deleted (`last_message_preview` is then null). */

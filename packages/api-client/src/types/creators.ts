@@ -4,6 +4,7 @@
  * `features.creators_scripts`).
  */
 
+import type { WaveCreatorHandoff } from './handoff'
 import type { ClientAnswerWho } from './strategy'
 
 export type WaveCreatorStatus = 'shortlisted' | 'contacted' | 'confirmed' | 'declined'
@@ -49,6 +50,8 @@ export interface WaveCreatorSlot {
   board: { column: string | null; stage: string | null } | null
   /** PL-6.1: agency side only, with all five flags: an accepted applicant who has not been told yet. Absent otherwise. */
   not_told_yet?: boolean
+  /** PL-6.2: the hand-off on (all five flags): ready or why not, and once sent where it stands. Absent otherwise. */
+  handoff?: WaveCreatorHandoff
 }
 
 export interface WaveCreatorMarketSummary {

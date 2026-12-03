@@ -972,6 +972,13 @@ export interface AgencySettingsAttributes {
    * key surfaced from the `settings` jsonb. Default `false`.
    */
   blacklist_notification_policy: boolean
+  /**
+   * PL-6.2 (Q5): the starting rule for a brief's three dates. Present only with the hand-off on (all five flags); a normal
+   * installation's payload has none of the three keys.
+   */
+  handoff_ack_working_days?: number
+  handoff_film_days_before?: number
+  handoff_upload_days_before?: number
 }
 
 export interface AgencySettingsResource {
@@ -988,6 +995,9 @@ export interface UpdateAgencySettingsPayload {
   default_currency?: string
   default_language?: string
   blacklist_notification_policy?: boolean
+  handoff_ack_working_days?: number
+  handoff_film_days_before?: number
+  handoff_upload_days_before?: number
 }
 
 // ---------------------------------------------------------------------------

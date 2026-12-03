@@ -569,8 +569,10 @@ export interface CreatorAssignmentResource {
      * only on a not-selected row. A normal campaign's row has none of the three keys.
      */
     wave_wording?: true
-    wave_status?: 'invited' | 'candidate' | 'not_selected' | 'declined'
+    wave_status?: 'invited' | 'candidate' | 'confirmed' | 'not_selected' | 'declined'
     not_selected_note?: string | null
+    /** PL-6.2: present (true) only on a wave row whose `wave_status` is `confirmed`: the agency sent the brief. */
+    has_brief?: true
     campaign: {
       id: string
       name: string
@@ -700,8 +702,10 @@ export interface CreatorAssignmentDetailResource {
     deliverables: string[] | null
     /** PL-6.1: wave campaigns only; see CreatorAssignmentResource. */
     wave_wording?: true
-    wave_status?: 'invited' | 'candidate' | 'not_selected' | 'declined'
+    wave_status?: 'invited' | 'candidate' | 'confirmed' | 'not_selected' | 'declined'
     not_selected_note?: string | null
+    /** PL-6.2: present (true) only on a wave row whose `wave_status` is `confirmed`: the agency sent the brief. */
+    has_brief?: true
     /**
      * Campaign attachments from the Files library, chunk B (AH-092, D4). The
      * campaign's creator-visible Files-library documents. Always an array
@@ -1168,6 +1172,9 @@ export interface CreatorJobDetailResource {
     description: string | null
     /** PL-6.1: present (true) only when the pair's assignment on a wave campaign ended as "not selected". */
     wave_not_selected?: true
+    /** PL-6.2 (C2): the wave words on the job page (present only on a for-a-wave campaign with the hand-off on, for a creator with an assignment). */
+    wave_wording?: true
+    wave_status?: 'invited' | 'candidate' | 'confirmed' | 'not_selected' | 'declined'
     listing_languages: string[] | null
     listing_regions: string[] | null
     /**
