@@ -242,6 +242,7 @@ async function closeHandle(h) {
 /** Run `work()`, but give up with an error after `ms`. Used where a step has no time limit of its own (the walk never measures through it). */
 async function within(ms, what, work) {
   let timer
+  const started = Date.now()
   try {
     return await Promise.race([
       work(),
@@ -251,6 +252,9 @@ async function within(ms, what, work) {
     ])
   } finally {
     clearTimeout(timer)
+    // Diagnostics only: which step of a slow run is the slow one (CI row 102).
+    if (Date.now() - started > 5000)
+      console.error(`walk: slow step "${what}": ${((Date.now() - started) / 1000).toFixed(1)} s`)
   }
 }
 
