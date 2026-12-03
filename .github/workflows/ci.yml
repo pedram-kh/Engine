@@ -949,6 +949,26 @@ jobs:
           MEDIA_DISK_DRIVER: local
         run: pnpm exec playwright test --config playwright.pl61.config.ts
 
+      # PL-6.2: sending the brief (agency Send dialog, creator brief page, flag states), on the throwaway database `pl62_e2e`.
+      - name: Create the throwaway database for the PL-6.2 suite
+        env:
+          PGPASSWORD: catalyst
+        run: psql -h 127.0.0.1 -U catalyst -d catalyst -c "CREATE DATABASE pl62_e2e"
+
+      - name: Migrate the PL-6.2 throwaway database
+        working-directory: apps/api
+        env:
+          DB_DATABASE: pl62_e2e
+        run: php artisan migrate --force
+
+      - name: Run Playwright tests (PL-6.2 sending the brief)
+        working-directory: apps/portal
+        env:
+          DB_DATABASE: pl62_e2e
+          CATALYST_PORTAL_API_PORT: '8000'
+          MEDIA_DISK_DRIVER: local
+        run: pnpm exec playwright test --config playwright.pl62.config.ts
+
       - name: Upload Playwright report
         if: always()
         uses: actions/upload-artifact@v4
