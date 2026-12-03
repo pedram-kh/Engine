@@ -434,6 +434,31 @@ onMounted(() => {
              here too and the append is inert — it is kept rather than deleted
              because the ULID and the state are separately sourced, and the
              graceful degradation is the point of the guard. -->
+        <!-- PL-6.2 (C2): a creator who applied and was then invited reads the wave words, not "your application was accepted".
+             Only with the wave key (all five flags on, a for-a-wave campaign): every other page keeps the branch below. -->
+        <v-alert
+          v-else-if="
+            job?.attributes.wave_wording === true &&
+            job.attributes.wave_status === 'invited' &&
+            assignmentUlid !== null
+          "
+          type="info"
+          variant="tonal"
+          density="compact"
+          data-testid="creator-job-wave-invited-notice"
+        >
+          {{ t('creator.ui.wave.invitedAs', { campaign: job.attributes.name }) }}
+          <template #append>
+            <v-btn
+              variant="text"
+              size="small"
+              :to="{ name: 'creator.assignment.detail', params: { ulid: assignmentUlid } }"
+              data-testid="creator-job-wave-invited-link"
+            >
+              {{ t('creator.ui.jobs.detail.viewOffer') }}
+            </v-btn>
+          </template>
+        </v-alert>
         <v-alert
           v-else-if="status === 'accepted'"
           type="success"

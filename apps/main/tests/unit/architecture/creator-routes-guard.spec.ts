@@ -91,6 +91,9 @@ describe('creator-shell routes — requireAuth registration (AH-056, C3)', () =>
     // Adding a creator-layout route without adding it here fails CI before
     // merge — and dropping its guard fails the next assertion.
     expect(creatorShell).toEqual([
+      // PL-6.2 (H8) — the brief the agency sent. Named here with its reason: it is the one new creator page of the hand-off, closed
+      // with the flag off (the page redirects without a request; the API answers 404): see CreatorBriefPage.spec.ts.
+      'creator.assignment.brief',
       'creator.assignment.detail',
       'creator.assignments',
       'creator.availability',

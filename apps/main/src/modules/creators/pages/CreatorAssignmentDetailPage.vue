@@ -601,6 +601,31 @@ onMounted(() => {
       >
         {{ t('creator.ui.wave.acceptedToast') }}
       </v-alert>
+      <!-- PL-6.2: the agency sent the brief. Zero-or-one list: a normal row gains no node. -->
+      <v-alert
+        v-for="n in whenWave(assignment.attributes, 'confirmed', 1)"
+        :key="`wave-confirmed-${n}`"
+        type="success"
+        variant="tonal"
+        data-testid="assignment-detail-wave-confirmed"
+      >
+        {{
+          t('creator.ui.wave.confirmedNotice', {
+            campaign: assignment.attributes.campaign?.name ?? '',
+          })
+        }}
+        <template v-if="assignment.attributes.has_brief" #append>
+          <v-btn
+            variant="flat"
+            color="primary"
+            size="small"
+            :to="{ name: 'creator.assignment.brief', params: { ulid } }"
+            data-testid="assignment-detail-open-brief"
+          >
+            {{ t('creator.ui.wave.openBrief') }}
+          </v-btn>
+        </template>
+      </v-alert>
       <div
         v-for="n in whenWave(assignment.attributes, 'not_selected', 1)"
         :key="`wave-not-selected-${n}`"

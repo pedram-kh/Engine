@@ -72,6 +72,17 @@ export const creatorsRoutes: RouteRecordRaw[] = [
     },
   },
   {
+    // PL-6.2 — the brief the agency sent (read, acknowledge, decline). A creator route like the assignment it belongs to: `requireAuth`.
+    // With the hand-off flag off the page redirects to the assignment without a request, and every API route behind it is a 404.
+    path: '/creator/assignments/:ulid/brief',
+    name: 'creator.assignment.brief',
+    component: () => import('./pages/CreatorBriefPage.vue'),
+    meta: {
+      layout: 'creator',
+      guards: ['requireAuth'],
+    },
+  },
+  {
     // Jobs Board chunk 3 (AH-056, D9) — the creator's job board: the listed
     // campaigns of every agency that has them on its roster.
     //

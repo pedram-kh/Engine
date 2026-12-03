@@ -13,12 +13,14 @@ export function isWaveRow(attributes: Attributes | null | undefined): boolean {
   return attributes?.wave_wording === true && attributes.wave_status !== undefined
 }
 
-/** The i18n key of the status chip: Invited, Candidate, Not selected, Declined on a wave row; the usual word otherwise. */
+/** The i18n key of the status chip: Invited, Candidate, Confirmed (PL-6.2), Not selected, Declined on a wave row; the usual word otherwise. */
 export function assignmentStatusKey(attributes: Attributes): string {
   if (isWaveRow(attributes)) {
     switch (attributes.wave_status) {
       case 'candidate':
         return 'creator.ui.wave.candidate'
+      case 'confirmed':
+        return 'creator.ui.wave.confirmed'
       case 'not_selected':
         return 'app.strategy.creators.notSelected.chip'
       case 'declined':

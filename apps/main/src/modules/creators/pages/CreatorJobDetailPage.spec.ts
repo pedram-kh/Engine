@@ -427,6 +427,22 @@ describe('CreatorJobDetailPage', () => {
     expect(wrapper.find('[data-testid="creator-job-apply"]').exists()).toBe(false)
   })
 
+  it('PL-6.2 C2 — an applied-then-invited creator reads "invited as a candidate", not "accepted"', async () => {
+    mockApi.show.mockResolvedValue(
+      detail({
+        application_status: 'accepted',
+        assignment_state: null,
+        assignment_ulid: '01ASSIGN',
+        wave_status: 'invited',
+        wave_wording: true,
+      }) as never,
+    )
+    const wrapper = await mountPage()
+    const notice = wrapper.find('[data-testid="creator-job-wave-invited-notice"]')
+    expect(notice.exists()).toBe(true)
+    expect(wrapper.find('[data-testid="creator-job-accepted-notice"]').exists()).toBe(false)
+  })
+
   it('degrades to the notice alone when there is no assignment to link (C6)', async () => {
     // Accepted, but the assignment is gone. The page must not offer a link into
     // a 404 — the notice still tells the creator the truth about the decision.
