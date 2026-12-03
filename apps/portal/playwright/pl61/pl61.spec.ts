@@ -29,6 +29,7 @@ test.describe.configure({ mode: 'serial' })
 
 const I = ids()
 const SHOTS = '/tmp/pl61/shots'
+const QUESTION = 'Could you send a short intro video before we decide?'
 const NOTE = 'Thank you for applying. We kept you in mind for the next wave, you were close.'
 
 const agents: Record<string, Agent> = {}
@@ -384,7 +385,7 @@ test('agency: the creators step with the new button, at both widths', async ({ b
   )
 })
 
-test('agency: a silent applicant is "not told yet", and the message composer is off with the explanation', async ({
+test('agency: a silent applicant is "not told yet": the assignment thread stays closed, the agency can still write to them, with one quiet line', async ({
   browser,
 }) => {
   const s = await slots(admin)
@@ -422,13 +423,43 @@ test('agency: a silent applicant is "not told yet", and the message composer is 
     await card.scrollIntoViewIfNeeded()
     await card.click({ timeout: 15_000 })
     await page.locator('[data-test="board-card-drawer-tab-messages"]').click()
-    await expect(page.locator('[data-test="chat-not-told"]')).toContainText(
-      'has not been told they were accepted',
+    // A4 (ruling): the composer is ON, above it one quiet line for the agency, and no error box.
+    await expect(page.locator('[data-test="chat-not-told-line"]')).toHaveText(
+      'This creator has not been told they were accepted.',
     )
-    await expect(page.locator('[data-test="chat-compose-body"] textarea').first()).toBeDisabled()
+    await expect(page.locator('[data-test="chat-not-told"]')).toHaveCount(0)
+    await expect(page.locator('[data-test="chat-compose-body"] textarea').first()).toBeEnabled()
+    if (width === 1600) {
+      await page.locator('[data-test="chat-compose-body"] textarea').first().fill(QUESTION)
+      await page.locator('[data-test="chat-send"]').click()
+      await expect(page.locator('[data-test="chat-feed"]')).toContainText(QUESTION)
+    }
     await page.screenshot({ path: `${SHOTS}/a2-silent-composer-${width}.png` })
     await ctx.close()
   }
+})
+
+test('A4: the creator reads the question in the Messages inbox, where an applicant is written to; no sign of the acceptance anywhere', async () => {
+  const astrid = await creator('Astrid')
+  const inbox = await astrid.send('GET', '/creators/me/relationship-threads')
+  expect(inbox.status).toBe(200)
+  expect(JSON.stringify(inbox.json)).toContain(QUESTION)
+  const thread = await astrid.send('GET', `/creators/me/relationship-threads/${I.agency}/messages`)
+  expect(thread.status).toBe(200)
+  const body = JSON.stringify(thread.json)
+  expect(body).toContain(QUESTION)
+  for (const word of ['accepted', 'candidate', 'not_told', 'assignment']) {
+    expect(body.toLowerCase()).not.toContain(word)
+  }
+  // The same creator can answer it, in the same thread.
+  const reply = await astrid.send(
+    'POST',
+    `/creators/me/relationship-threads/${I.agency}/messages`,
+    {
+      body: 'Yes, I will send it tomorrow.',
+    },
+  )
+  expect(reply.status).toBe(201)
 })
 
 test('agency: single "not selected" with a note, then the creator sees it', async ({ browser }) => {
@@ -626,6 +657,103 @@ test('creator: Nina, not selected in bulk, sees it without a note; Astrid now re
       )
     },
   )
+})
+
+test('A1: a creator whose assignment ended not selected is disabled in the picker with the line, and the server refuses the add', async ({
+  browser,
+}) => {
+  const base = strategyBase(I)
+  const board = await admin.send('GET', `${base}/creators`)
+  const markets: string[] = board.json.data.markets.map((m: { market: string }) => m.market)
+  let found: { market: string; id: string; inWave: boolean } | null = null
+  for (const market of markets) {
+    const r = await admin.send('GET', `${base}/creators/candidates?market=${market}&per_page=100`)
+    expect(r.status).toBe(200)
+    for (const row of r.json.data) {
+      if (
+        row.invite_again_first === true &&
+        (found === null || (found.inWave && !row.already_in_wave))
+      ) {
+        found = { market, id: row.id, inWave: row.already_in_wave === true }
+      }
+    }
+  }
+  expect(found, 'at least one creator that must be invited again').not.toBeNull()
+  const add = await admin.send('POST', `${base}/creators`, {
+    market: found!.market,
+    creators: [found!.id],
+  })
+  expect([422]).toContain(add.status)
+  expect(JSON.stringify(add.json)).toContain('wave_creator.invite_again_first')
+
+  for (const width of [1600, 390]) {
+    const [ctx, page] = await ctxFor(browser, admin, width)
+    await page.goto(`${MAIN}${stepUrl(found!.market)}`)
+    await closeNav(page)
+    await page.locator('[data-test="creators-add"]').first().click()
+    const card = page.locator(`[data-test="picker-card-${found!.id}"]`)
+    await expect(card).toBeVisible()
+    await expect(card).toHaveAttribute('aria-disabled', 'true')
+    await expect(page.locator(`[data-test="picker-invite-again-${found!.id}"]`)).toHaveText(
+      'Invite again from the campaign first',
+    )
+    await card.click({ force: true })
+    await expect(page.locator('[data-test="creator-picker-selected"]')).toContainText('0')
+    await snap(page, `${SHOTS}/a1-picker-invite-again-${width}.png`)
+    await ctx.close()
+  }
+})
+
+test('A2 and A3: the Creators tab says "Not selected", never "Cancelled", and a re-invited row has one chip', async ({
+  browser,
+}) => {
+  const assignmentsUrl = `/agencies/${I.agency}/campaigns/${I.waveCampaign}/assignments`
+  // Jana declined in the seed: invite her again the one way there is (the campaign's invite), so her row is declined-then-invited.
+  const again = await admin.send('POST', assignmentsUrl, {
+    creator_id: I.creators['Jana'],
+    agreed_fee_minor_units: 400_000,
+    agreed_fee_currency: 'EUR',
+  })
+  expect([200, 201]).toContain(again.status)
+  const list = await admin.send('GET', assignmentsUrl)
+  expect(list.status).toBe(200)
+  const rows: Array<{ id: string; attributes: Record<string, unknown> }> = list.json.data
+  const notSelected = rows.filter((r) => r.attributes['not_selected'] === true)
+  expect(notSelected.length).toBeGreaterThan(0)
+  const reinvited = rows.filter(
+    (r) => r.attributes['previously_declined'] === true && r.attributes['status'] === 'invited',
+  )
+  expect(reinvited.length, 'Jana is now declined-then-invited').toBeGreaterThan(0)
+
+  for (const width of [1600, 390]) {
+    const [ctx, page] = await ctxFor(browser, admin, width)
+    await page.goto(`${MAIN}/campaigns/${I.waveCampaign}?tab=creators`)
+    await closeNav(page)
+    for (const r of notSelected) {
+      const chip = page.locator(`[data-test="creators-status-${r.id}"]`)
+      await expect(chip).toHaveText('Not selected')
+      await expect(chip).not.toContainText('Cancelled')
+    }
+    for (const r of reinvited) {
+      await expect(page.locator(`[data-test="creators-status-${r.id}"]`)).toHaveText('Invited')
+      await expect(page.locator(`[data-test="creators-declined-history-${r.id}"]`)).toHaveCount(0)
+      await expect(
+        page
+          .locator(`[data-test="creators-status-${r.id}"]`)
+          .locator('xpath=..')
+          .locator('.agency-status-pill'),
+      ).toHaveCount(1)
+    }
+    await closeNav(page)
+    await closeNav(page)
+    await page.locator(`[data-test="creators-status-${reinvited[0]!.id}"]`).scrollIntoViewIfNeeded()
+    await page.waitForTimeout(700)
+    await closeNav(page) // the drawer can come back while the page settles
+    await page.waitForTimeout(300)
+    await noRawKeys(page)
+    await page.screenshot({ path: `${SHOTS}/a2a3-creators-tab-${width}.png` })
+    await ctx.close()
+  }
 })
 
 test('agency: re-invite after "not selected" goes through the usual invite flow, and the creator is Invited again', async ({

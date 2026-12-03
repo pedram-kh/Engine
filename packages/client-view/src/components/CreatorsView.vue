@@ -14,14 +14,19 @@ import ScriptView from './ScriptView.vue'
 import SectionFrame from './SectionFrame.vue'
 import StatePanel from './StatePanel.vue'
 
-const props = defineProps<{
-  api: ClientViewApi
-  market: string
-  focus: 'creators' | 'scripts'
-  scriptsShared: boolean
-  creator: string | null
-  script: string | null
-}>()
+const props = withDefaults(
+  defineProps<{
+    api: ClientViewApi
+    market: string
+    focus: 'creators' | 'scripts'
+    /** False while the section loads out of sight: it must not scroll the page under the section that is on screen. */
+    active?: boolean
+    scriptsShared: boolean
+    creator: string | null
+    script: string | null
+  }>(),
+  { active: true },
+)
 const emit = defineEmits<{
   select: [selection: { creator: string; script: string | null }]
   gone: []
@@ -48,9 +53,9 @@ const currentScript = computed(() => {
 })
 const scriptEl = ref<HTMLElement | null>(null)
 watch(
-  [state, () => props.focus],
-  async ([s, f]) => {
-    if (s !== 'ready' || f !== 'scripts') return
+  [state, () => props.focus, () => props.active],
+  async ([s, f, on]) => {
+    if (s !== 'ready' || f !== 'scripts' || !on) return
     await nextTick()
     scriptEl.value?.scrollIntoView?.({ block: 'start' })
   },

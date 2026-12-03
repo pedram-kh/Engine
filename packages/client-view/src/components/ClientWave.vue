@@ -5,7 +5,7 @@
  * navigation and whenever the window comes back into focus, so sharing switched off while the page is open shows "no longer shared"
  * on the next request, never an error page.
  */
-import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import { ClientViewError, type ClientViewApi } from '../api'
@@ -17,6 +17,7 @@ import CreatorsView from './CreatorsView.vue'
 import MarketSwitcher from './MarketSwitcher.vue'
 import MatrixView from './MatrixView.vue'
 import PersonasView from './PersonasView.vue'
+import SectionSlot from './SectionSlot.vue'
 import SectionStrip from './SectionStrip.vue'
 import StatePanel from './StatePanel.vue'
 import UspsView from './UspsView.vue'
@@ -39,8 +40,6 @@ const { t, locale } = useI18n()
 const header = ref<CvHeader | null>(null)
 const phase = ref<'loading' | 'ready' | 'gone' | 'error'>('loading')
 const wentAway = ref<string | null>(null)
-const scriptLanguages = ref<string[]>([])
-const reloadKey = ref(0)
 
 async function loadHeader(): Promise<void> {
   try {
@@ -85,15 +84,13 @@ const section = computed<SectionKey>(() => {
   return SECTIONS.find((k) => sections.value[k]?.shared === true) ?? 'usps'
 })
 const shared = computed(() => sections.value[section.value]?.shared === true)
-const key = computed(
+const sectionKey = computed(
   () => `${section.value}:${section.value === 'usps' ? '' : (marketId.value ?? '')}`,
 )
 const onCreatorsPage = computed(() => section.value === 'creators' || section.value === 'scripts')
 
 function go(patch: Partial<WaveSelection>): void {
   wentAway.value = null
-  scriptLanguages.value = []
-  reloadKey.value++
   emit('update:modelValue', {
     section: section.value,
     market: marketId.value,
@@ -104,49 +101,114 @@ function go(patch: Partial<WaveSelection>): void {
   void loadHeader()
 }
 async function onGone(): Promise<void> {
-  wentAway.value = key.value
+  wentAway.value = sectionKey.value
   await loadHeader()
 }
 
-const languagesText = computed(() =>
-  onCreatorsPage.value && scriptLanguages.value.length > 0
-    ? scriptLanguages.value.map((l) => languageName(l, locale.value)).join(' + ')
-    : '',
-)
-watch(locale, () => (scriptLanguages.value = [...scriptLanguages.value]))
+const languagesText = computed(() => {
+  const list = shownId.value === null ? [] : (languagesBySlot.value[shownId.value] ?? [])
+  return onCreatorsPage.value && list.length > 0
+    ? list.map((l) => languageName(l, locale.value)).join(' + ')
+    : ''
+})
 const crumb = computed(() => t(`cv.section.${section.value}`))
 
-// PL-6.1 walk: changing section used to collapse the content and bring it back (the new section starts as a short skeleton). The
-// box keeps the height of what was there until the new section has loaded, so nothing jumps. Not a PL-6.1 change in kind: this
-// switch came with the shared view.
-const body = ref<HTMLElement | null>(null)
-const holdHeight = ref<number | null>(null)
-let holdToken = 0
+// PL-6.1 walk (A5): changing section never shows a blank frame or a placeholder. The section that is on screen stays until the next one
+// has finished loading (it loads out of sight in a `staged` slot), then the two swap once. A section already opened in this visit is
+// kept hidden and shows at once; it is read again out of sight, and swapped in when that read is done.
+interface Slot {
+  id: number
+  key: string
+  section: SectionKey
+  market: string | null
+  settled: boolean
+}
+const MAX_CACHED = 8
+const STAGE_TIMEOUT_MS = 20000
+const slots = ref<Slot[]>([])
+const shownId = ref<number | null>(null)
+const languagesBySlot = ref<Record<number, string[]>>({})
+let nextId = 1
+let targetId = 0
+let stageTimer: ReturnType<typeof setTimeout> | null = null
+
+const bodyVisible = computed(() => phase.value === 'ready' && header.value !== null && shared.value)
+
+function dropSlots(keep: (s: Slot) => boolean): void {
+  slots.value = slots.value.filter(keep)
+  const alive = new Set(slots.value.map((s) => s.id))
+  languagesBySlot.value = Object.fromEntries(
+    Object.entries(languagesBySlot.value).filter(([id]) => alive.has(Number(id))),
+  )
+}
+function clearStageTimer(): void {
+  if (stageTimer !== null) clearTimeout(stageTimer)
+  stageTimer = null
+}
+function swapIn(id: number): void {
+  clearStageTimer()
+  const slot = slots.value.find((s) => s.id === id)
+  if (slot === undefined) return
+  slot.settled = true
+  shownId.value = id
+  // The copy it replaces (same section) and anything still loading go; other opened sections stay as the cache.
+  dropSlots((s) => s.id === id || (s.settled && s.key !== slot.key))
+  const cached = slots.value.filter((s) => s.id !== id)
+  if (cached.length > MAX_CACHED) {
+    const drop = new Set(cached.slice(0, cached.length - MAX_CACHED).map((s) => s.id))
+    dropSlots((s) => !drop.has(s.id))
+  }
+}
+function onSettled(id: number): void {
+  const slot = slots.value.find((s) => s.id === id)
+  if (slot === undefined) return
+  if (id === targetId) swapIn(id)
+  else slot.settled = true
+}
+function navigate(): void {
+  // Anything still loading out of sight is stale now; what is on screen stays.
+  dropSlots((s) => s.settled || s.id === shownId.value)
+  const key = sectionKey.value
+  const cached = [...slots.value].reverse().find((s) => s.settled && s.key === key)
+  if (cached !== undefined) shownId.value = cached.id
+  const slot: Slot = {
+    id: nextId++,
+    key,
+    section: section.value,
+    market: marketId.value,
+    settled: false,
+  }
+  targetId = slot.id
+  slots.value = [...slots.value, slot]
+  if (shownId.value === null) shownId.value = slot.id
+  clearStageTimer()
+  const mine = slot.id
+  stageTimer = setTimeout(() => {
+    if (targetId === mine) swapIn(mine)
+  }, STAGE_TIMEOUT_MS)
+}
 watch(
-  () => [section.value, marketId.value, props.modelValue.creator, reloadKey.value],
+  () => [bodyVisible.value, sectionKey.value, props.modelValue.creator, props.modelValue.script],
   () => {
-    const el = body.value
-    if (el === null || el.offsetHeight === 0) return
-    holdHeight.value = el.offsetHeight
-    const mine = ++holdToken
-    const started = Date.now()
-    const check = (): void => {
-      if (mine !== holdToken) return
-      const loading = body.value?.querySelector('.cv-skeleton') ?? null
-      if (loading === null && Date.now() - started > 150) {
-        holdHeight.value = null
-        return
-      }
-      if (Date.now() - started > 8000) {
-        holdHeight.value = null
-        return
-      }
-      requestAnimationFrame(check)
+    if (!bodyVisible.value) {
+      clearStageTimer()
+      slots.value = []
+      shownId.value = null
+      targetId = 0
+      languagesBySlot.value = {}
+      return
     }
-    void nextTick(() => requestAnimationFrame(check))
+    navigate()
   },
-  { flush: 'pre' },
+  { immediate: true },
 )
+onBeforeUnmount(clearStageTimer)
+function modeOf(s: Slot): 'shown' | 'staged' | 'cached' {
+  return s.id === shownId.value ? 'shown' : s.settled ? 'cached' : 'staged'
+}
+function setLanguages(id: number, list: string[]): void {
+  languagesBySlot.value = { ...languagesBySlot.value, [id]: list }
+}
 </script>
 
 <template>
@@ -192,7 +254,7 @@ watch(
         @select="(m) => go({ market: m })"
       />
       <StatePanel
-        v-if="!shared && wentAway === key"
+        v-if="!shared && wentAway === sectionKey"
         icon="mdi-eye-off-outline"
         :title="t('cv.state.goneTitle')"
         :body="
@@ -209,62 +271,59 @@ watch(
         :body="t('cv.state.notSharedBody')"
         data-test="cv-not-shared"
       />
-      <div
-        v-else
-        ref="body"
-        class="cv-section-body"
-        :style="holdHeight === null ? undefined : { minHeight: `${holdHeight}px` }"
-        data-test="cv-section-body"
-      >
-        <UspsView
-          v-if="section === 'usps'"
-          :key="`${key}:${reloadKey}`"
-          :api="api"
-          @gone="onGone"
-          @unauthorized="emit('unauthorized')"
-        />
-        <template v-else-if="marketId === null">
-          <StatePanel icon="mdi-earth" :title="t('cv.state.noMarket')" />
-        </template>
-        <PersonasView
-          v-else-if="section === 'personas'"
-          :key="`${key}:${reloadKey}`"
-          :api="api"
-          :market="marketId"
-          @gone="onGone"
-          @unauthorized="emit('unauthorized')"
-        />
-        <MatrixView
-          v-else-if="section === 'matrix'"
-          :key="`${key}:${reloadKey}`"
-          :api="api"
-          :market="marketId"
-          @gone="onGone"
-          @unauthorized="emit('unauthorized')"
-        />
-        <ConceptsView
-          v-else-if="section === 'concepts'"
-          :key="`${key}:${reloadKey}`"
-          :api="api"
-          :market="marketId"
-          :market-name="market?.name ?? ''"
-          @gone="onGone"
-          @unauthorized="emit('unauthorized')"
-        />
-        <CreatorsView
-          v-else
-          :key="`creators:${marketId}:${reloadKey}`"
-          :api="api"
-          :market="marketId"
-          :focus="section === 'scripts' ? 'scripts' : 'creators'"
-          :scripts-shared="sections.scripts?.shared === true"
-          :creator="modelValue.creator"
-          :script="modelValue.script"
-          @select="(s) => go({ creator: s.creator, script: s.script })"
-          @languages="(l) => (scriptLanguages = l)"
-          @gone="onGone"
-          @unauthorized="emit('unauthorized')"
-        />
+      <div v-else class="cv-section-body cv-section-body--slots" data-test="cv-section-body">
+        <SectionSlot
+          v-for="slot in slots"
+          :key="slot.id"
+          :mode="modeOf(slot)"
+          @settled="onSettled(slot.id)"
+        >
+          <UspsView
+            v-if="slot.section === 'usps'"
+            :api="api"
+            @gone="onGone"
+            @unauthorized="emit('unauthorized')"
+          />
+          <template v-else-if="slot.market === null">
+            <StatePanel icon="mdi-earth" :title="t('cv.state.noMarket')" />
+          </template>
+          <PersonasView
+            v-else-if="slot.section === 'personas'"
+            :api="api"
+            :market="slot.market"
+            @gone="onGone"
+            @unauthorized="emit('unauthorized')"
+          />
+          <MatrixView
+            v-else-if="slot.section === 'matrix'"
+            :api="api"
+            :market="slot.market"
+            @gone="onGone"
+            @unauthorized="emit('unauthorized')"
+          />
+          <ConceptsView
+            v-else-if="slot.section === 'concepts'"
+            :api="api"
+            :market="slot.market"
+            :market-name="markets.find((m) => m.id === slot.market)?.name ?? ''"
+            @gone="onGone"
+            @unauthorized="emit('unauthorized')"
+          />
+          <CreatorsView
+            v-else
+            :api="api"
+            :market="slot.market"
+            :focus="slot.section === 'scripts' ? 'scripts' : 'creators'"
+            :active="modeOf(slot) === 'shown'"
+            :scripts-shared="sections.scripts?.shared === true"
+            :creator="modelValue.creator"
+            :script="modelValue.script"
+            @select="(s) => go({ creator: s.creator, script: s.script })"
+            @languages="(l) => setLanguages(slot.id, l)"
+            @gone="onGone"
+            @unauthorized="emit('unauthorized')"
+          />
+        </SectionSlot>
       </div>
     </template>
   </div>

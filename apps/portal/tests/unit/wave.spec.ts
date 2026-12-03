@@ -221,6 +221,43 @@ describe('WavePage', () => {
     w.unmount()
   })
 
+  it('PL-6.1 (A5): a section switch keeps the old content on screen until the new one is ready, then swaps once; an opened section shows at once', async () => {
+    const empty = {
+      data: [],
+      meta: { answer: null, history: [], comments: { open: 0, resolved: 0 } },
+    }
+    let release: (v: unknown) => void = () => undefined
+    const { w } = await mountAt(WavePage, `/b/${KEY}/w/W1?section=usps`)
+    const shown = () => w.get('[data-slot="shown"]')
+    expect(shown().find('[data-test="cv-usps"]').exists()).toBe(true)
+
+    // Switch to Personas, whose read is held back: USPS stays, nothing loading is on screen.
+    fake.personas.mockImplementation(() => new Promise((r) => (release = r)))
+    await w.get('[data-test="cv-tab-personas"]').trigger('click')
+    await flushPromises()
+    expect(shown().find('[data-test="cv-usps"]').exists()).toBe(true)
+    expect(shown().find('[data-test="cv-loading"]').exists()).toBe(false)
+    await vi.waitFor(() => expect(w.find('[data-slot="staged"]').exists()).toBe(true))
+    expect(shown().find('[data-test="cv-usps"]').exists()).toBe(true)
+    expect(w.get('[data-slot="staged"]').attributes('aria-hidden')).toBe('true')
+
+    release(empty)
+    await flushPromises()
+    expect(shown().find('[data-test="cv-personas"]').exists()).toBe(true)
+    expect(w.findAll('[data-slot="shown"]')).toHaveLength(1)
+
+    // Back to USPS (opened before): it shows at once, even while its fresh read is held back.
+    let releaseUsps: (v: unknown) => void = () => undefined
+    fake.usps.mockImplementation(() => new Promise((r) => (releaseUsps = r)))
+    await w.get('[data-test="cv-tab-usps"]').trigger('click')
+    await vi.waitFor(() => expect(shown().find('[data-test="cv-usps"]').exists()).toBe(true))
+    expect(shown().find('[data-test="cv-loading"]').exists()).toBe(false)
+    releaseUsps({ data: { audience_title: null, usps: [] }, meta: empty.meta })
+    await flushPromises()
+    expect(w.findAll('[data-slot="shown"]')).toHaveLength(1)
+    w.unmount()
+  })
+
   it('the breadcrumb root goes Home', async () => {
     const { w, router } = await mountAt(WavePage, `/b/${KEY}/w/W1`)
     await w.get('[data-test="cv-crumb-root"]').trigger('click')
