@@ -227,7 +227,7 @@ async function newPage(
   return { context, page, base, theme, user }
 }
 
-async function open(handle, route, { real = '', settle = 400 } = {}) {
+async function open(handle, route, { real = '', settle = 400, readyTimeout = 60000 } = {}) {
   const { page, base, theme, user } = handle
   const qs = new URLSearchParams({ to: route, user, theme })
   if (real) qs.set('real', real)
@@ -247,7 +247,7 @@ async function open(handle, route, { real = '', settle = 400 } = {}) {
   await page.goto(`${base}/tools/walk/index.html?${qs}`, { waitUntil: 'domcontentloaded' })
   try {
     await page.waitForFunction(() => window.__walk && window.__walk.ready === true, null, {
-      timeout: 60000,
+      timeout: readyTimeout,
     })
   } catch (err) {
     console.error(
@@ -597,9 +597,22 @@ try {
     ['/campaigns', 'agency'],
     ['/sign-in', 'none'],
   ]) {
-    const h = await newPage(browser, { viewport: 'desktop', theme: 'dark', user, base })
-    await open(h, route)
-    await h.context.close()
+    // On a cold cache the optimiser can find more dependencies while the first page loads, rewrite its chunks and leave that page
+    // asking for chunks that are gone (404). Nothing is measured here, so the warm-up simply starts again; a target never retries.
+    let warmed = false
+    for (let attempt = 1; attempt <= 4 && !warmed; attempt++) {
+      const h = await newPage(browser, { viewport: 'desktop', theme: 'dark', user, base })
+      try {
+        await open(h, route, { readyTimeout: 30000 })
+        warmed = true
+      } catch (err) {
+        console.error(`walk: warm-up of ${route} failed (attempt ${attempt} of 4)`)
+        if (attempt === 4) throw err
+        await new Promise((r) => setTimeout(r, 3000))
+      } finally {
+        await h.context.close()
+      }
+    }
   }
   await new Promise((r) => setTimeout(r, 4000))
 
