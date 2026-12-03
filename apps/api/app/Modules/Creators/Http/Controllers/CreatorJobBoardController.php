@@ -94,6 +94,9 @@ final class CreatorJobBoardController
         // AH-118 — read by the region predicate for `is_region_locked`; never
         // emitted itself.
         'campaigns.restrict_to_listing_regions',
+        // PL-6.1 — read by `wave_not_selected` (is this a for-a-wave campaign?); never emitted itself. Without it the attribute is null and
+        // the job page of a not-selected creator kept saying "This job has ended."
+        'campaigns.campaign_type',
     ];
 
     public function __construct(

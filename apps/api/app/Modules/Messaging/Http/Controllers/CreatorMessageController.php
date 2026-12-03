@@ -57,7 +57,7 @@ final class CreatorMessageController
         [$viewer, $thread] = $this->resolve($request, $assignment);
 
         $beforeId = $this->resolveBeforeCursor($request, $thread);
-        $page = $this->messages->pageForThread($thread, $beforeId);
+        $page = $this->messages->pageForThread($thread, $beforeId, forCreator: true);
 
         return response()->json([
             'data' => MessageResource::collection($page['messages'])->resolve($request),

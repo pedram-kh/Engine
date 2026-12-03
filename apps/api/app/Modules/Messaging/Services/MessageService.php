@@ -32,6 +32,9 @@ use Illuminate\Support\Collection;
  */
 final class MessageService
 {
+    /** @var list<string> system lines only the agency's feed carries (PL-6.1) */
+    public const array AGENCY_ONLY_KEYS = ['assignment.not_selected', 'assignment.not_selected_silent'];
+
     public const int DEFAULT_PAGE_SIZE = 50;
 
     public function __construct(private readonly SendMessageNotifications $messageNotifications) {}
@@ -118,7 +121,7 @@ final class MessageService
      *
      * @return array{messages: Collection<int, Message>, has_more: bool}
      */
-    public function pageForThread(MessageThread $thread, ?int $beforeId = null, int $perPage = self::DEFAULT_PAGE_SIZE): array
+    public function pageForThread(MessageThread $thread, ?int $beforeId = null, int $perPage = self::DEFAULT_PAGE_SIZE, bool $forCreator = false): array
     {
         // AH-119 B2: the FEED opts in to deleted rows (masked by the resource); unread, digest and search
         // keep the SoftDeletes scope, so a deleted message never counts or matches.
@@ -126,6 +129,12 @@ final class MessageService
             ->where('thread_id', $thread->id)
             ->with('sender:id,name')
             ->orderByDesc('id');
+
+        // PL-6.1 (ruling B): a few system lines record what the AGENCY did (e.g. "told they were not selected"). The creator's feed
+        // never carries them, so the creator side stays exactly as it was.
+        if ($forCreator) {
+            $query->where(static fn ($w) => $w->whereNull('system_event_key')->orWhereNotIn('system_event_key', self::AGENCY_ONLY_KEYS));
+        }
 
         if ($beforeId !== null) {
             $query->where('id', '<', $beforeId);

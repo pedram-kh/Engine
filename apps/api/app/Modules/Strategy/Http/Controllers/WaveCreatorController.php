@@ -230,7 +230,9 @@ final class WaveCreatorController
         $model = $this->findWave($wave, $agency, $brand);
         Gate::authorize('notSelectCreators', WaveCreator::class);
 
-        return response()->json(['data' => ['slots' => $this->notSelected->remainingCandidateSlots($model), 'pending_applications' => $this->notSelected->pendingApplications($model)]]);
+        $slots = $this->notSelected->remainingCandidateSlots($model);
+
+        return response()->json(['data' => ['slots' => $slots, 'in_work' => $this->notSelected->inWorkSlots($model, $slots), 'pending_applications' => $this->notSelected->pendingApplications($model)]]);
     }
 
     public function destroy(Request $request, Agency $agency, Brand $brand, string $wave, string $slot): JsonResponse

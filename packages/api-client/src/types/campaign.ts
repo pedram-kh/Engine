@@ -1164,6 +1164,8 @@ export interface CreatorJobDetailResource {
   attributes: CreatorJobCardResource['attributes'] & {
     /** The CAMPAIGN's description (the job copy) — never the brand's. */
     description: string | null
+    /** PL-6.1: present (true) only when the pair's assignment on a wave campaign ended as "not selected". */
+    wave_not_selected?: true
     listing_languages: string[] | null
     listing_regions: string[] | null
     /**

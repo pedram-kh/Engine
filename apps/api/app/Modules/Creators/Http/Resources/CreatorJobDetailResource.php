@@ -6,7 +6,10 @@ namespace App\Modules\Creators\Http\Resources;
 
 use App\Modules\Campaigns\Http\Resources\CreatorCampaignAttachmentResource;
 use App\Modules\Campaigns\Models\Campaign;
+use App\Modules\Campaigns\Models\CampaignAssignment;
 use App\Modules\Campaigns\Models\CampaignAttachment;
+use App\Modules\Strategy\Support\WaveCreatorWording;
+use App\Modules\Strategy\Support\WaveWording;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
 
@@ -108,6 +111,7 @@ final class CreatorJobDetailResource extends CreatorJobCardResource
                 'is_brand_locked' => (bool) $campaign->getAttribute('caller_brand_locked'),
                 'brand_lock_reason' => $campaign->getAttribute('caller_brand_locked') === true ? 'brand_exclusive' : null,
                 'assignment_ulid' => $this->callerAssignmentUlid($campaign),
+                ...($this->waveNotSelected($campaign) ? ['wave_not_selected' => true] : []),
                 'attachments' => CreatorCampaignAttachmentResource::collection($this->creatorVisibleAttachments($campaign))->resolve($request),
                 'brand' => $brand,
             ],
@@ -119,6 +123,21 @@ final class CreatorJobDetailResource extends CreatorJobCardResource
         $reason = $campaign->getAttribute('caller_region_lock_reason');
 
         return is_string($reason) ? $reason : null;
+    }
+
+    /**
+     * PL-6.1: on a for-a-wave campaign (flag on), an assignment that ended as "not selected". The key exists only then, so every other
+     * job page keeps exactly the keys it had; the page says "You were not selected for this campaign" instead of "This job has ended".
+     */
+    private function waveNotSelected(Campaign $campaign): bool
+    {
+        $ulid = $this->callerAssignmentUlid($campaign);
+        if ($ulid === null || ! WaveWording::applies($campaign)) {
+            return false;
+        }
+        $assignment = CampaignAssignment::query()->withoutGlobalScopes()->where('ulid', $ulid)->first();
+
+        return $assignment !== null && WaveCreatorWording::status($assignment) === WaveCreatorWording::NOT_SELECTED;
     }
 
     private function callerAssignmentUlid(Campaign $campaign): ?string

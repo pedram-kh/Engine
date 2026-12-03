@@ -16,6 +16,8 @@ use App\Modules\Campaigns\Services\AssignmentNotSelectedNotifier;
 use App\Modules\Campaigns\Services\CampaignAssignmentStateMachine;
 use App\Modules\Creators\Models\CreatorAvailabilityBlock;
 use App\Modules\Identity\Models\User;
+use App\Modules\Messaging\Services\MessageService;
+use App\Modules\Messaging\Services\MessageThreadService;
 use App\Modules\Portal\Models\WaveClientCreator;
 use App\Modules\Strategy\Enums\CreatorDecisionStatus;
 use App\Modules\Strategy\Models\WaveCreator;
@@ -37,10 +39,15 @@ final class NotSelectedService
 {
     public const int BULK_CAP = 100;
 
+    /** @var list<string> board stages from which a creator is working: "not selected" no longer applies */
+    public const array IN_WORK_STAGES = ['filming', 'submitted', 'in_edits', 'client_review', 'approved'];
+
     public function __construct(
         private readonly CampaignAssignmentStateMachine $machine,
         private readonly AssignmentNotSelectedNotifier $notifier,
         private readonly WaveCreatorService $creators,
+        private readonly MessageThreadService $threads,
+        private readonly MessageService $messages,
     ) {}
 
     /**
@@ -92,6 +99,9 @@ final class NotSelectedService
 
         // After the commit. A failure above sent nothing.
         $told = $this->notifier->notify($ended->fresh(['creator.user', 'campaign']) ?? $ended, $actor);
+
+        // The agency's chat records what happened (ruling B). Agency-only: the creator's feed filters these lines out.
+        $this->messages->writeSystemMessage($this->threads->forAssignment($ended), $told ? 'assignment.not_selected' : 'assignment.not_selected_silent');
 
         return ['told' => $told, 'assignment_ulid' => $ended->ulid];
     }
@@ -161,6 +171,26 @@ final class NotSelectedService
         return array_values($slots);
     }
 
+    /**
+     * Of the remaining candidates, the ones whose card is already in Filming or later: "not selected" is refused for them, so the
+     * dialog shows them switched off with the reason instead of offering them.
+     *
+     * @param  list<string>  $slotUlids
+     * @return list<string>
+     */
+    public function inWorkSlots(Wave $wave, array $slotUlids): array
+    {
+        $out = [];
+        foreach (WaveCreator::query()->where('wave_id', $wave->id)->whereIn('ulid', $slotUlids)->orderBy('id')->get() as $slot) {
+            $stage = WaveCreatorBoardRules::stageOf($wave, $slot);
+            if ($stage !== null && in_array($stage, self::IN_WORK_STAGES, true)) {
+                $out[] = $slot->ulid;
+            }
+        }
+
+        return $out;
+    }
+
     /** Plain text, trimmed, at most 500 characters (counted in characters, not bytes); an empty note is no note. */
     public static function cleanNote(?string $note): ?string
     {
@@ -191,7 +221,7 @@ final class NotSelectedService
     {
         $allowed = [AssignmentStatus::Invited, AssignmentStatus::Countered, AssignmentStatus::Accepted, AssignmentStatus::Contracted];
         $stage = WaveCreatorBoardRules::stageOf($locked, $slot);
-        if ($stage !== null && in_array($stage, ['filming', 'submitted', 'in_edits', 'client_review', 'approved'], true)) {
+        if ($stage !== null && in_array($stage, self::IN_WORK_STAGES, true)) {
             throw new NotSelectedRefused(NotSelectedRefused::IN_WORK, 'The creator is already working: a card in Filming or later is not ended with "not selected".');
         }
         if (! in_array($assignment->status, $allowed, true)) {

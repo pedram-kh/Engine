@@ -167,5 +167,5 @@ export interface NotSelectedBulkResponse {
 }
 
 export interface NotSelectedRemainingResponse {
-  data: { slots: string[]; pending_applications: number }
+  data: { slots: string[]; in_work: string[]; pending_applications: number }
 }
