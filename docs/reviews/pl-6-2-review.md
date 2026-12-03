@@ -37,7 +37,7 @@ Three jobs were red, all for the same reason: **I ran only `tests/Feature/Module
 
 ## Honest notes
 
-- Send is open to every agency role that can manage creators (as ruled); staff therefore can send.
+- CORRECTED in Stage 2 (Part 0.1): Stage 1 built Send open to staff, which was wrong: the ruling is admin and manager only. Send now uses the `handoffCreators` ability; staff get 403 and see the status.
 - A confirmed wave row costs one extra query (the marker's `confirmed_at`), flag on only.
 - A creator can edit or delete her own `campaign_work` entry through the existing availability routes (existing behaviour; deleting it loses nothing the agency needs).
 - Reminders are at-most-once: a crash after the claim and before the send loses that reminder, by design (never twice). A brief sent on the same day gets no reminder for a date that is already tomorrow or past, except acknowledge-overdue.

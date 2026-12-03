@@ -60,7 +60,7 @@ final class WaveStrategyPolicy
         return CurrentAgencyRole::canManage($user);
     }
 
-    /** PL-6.2 Q8: Send again, Send update and Change dates. Admin and manager only (staff: 403). */
+    /** PL-6.2 Q8: Send, Send again, Send update and Change dates. Admin and manager only (staff: 403; they see the status). */
     public function handoffCreators(User $user): bool
     {
         return CurrentAgencyRole::canManage($user);

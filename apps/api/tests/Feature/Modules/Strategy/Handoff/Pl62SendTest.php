@@ -32,7 +32,7 @@ it('sends the brief: brief + version, confirmed marker, a soft campaign_work ent
     Mail::fake();
     $w = F::ready();
 
-    F::as($w['staff'])->postJson(F::url($w, $w['slot']), [])->assertCreated();
+    F::as($w['admin'])->postJson(F::url($w, $w['slot']), [])->assertCreated();
 
     $brief = HandoffBrief::query()->withoutGlobalScopes()->firstOrFail();
     $marker = AssignmentCandidateMarker::query()->where('assignment_id', $w['assignment']->id)->firstOrFail();
@@ -56,9 +56,11 @@ it('a second send is refused plainly', function (): void {
     F::as($w['admin'])->postJson(F::url($w, $w['slot']), [])->assertStatus(409)->assertJsonPath('errors.0.code', 'handoff.already_sent');
 });
 
-it('Q8: staff may send; Send again, Send update and Change dates are admin and manager only', function (): void {
+it('Q8: Send, Send again, Send update and Change dates are admin and manager only; staff get 403 and nothing is written', function (): void {
     $w = F::ready();
-    F::as($w['staff'])->postJson(F::url($w, $w['slot']), [])->assertCreated();
+    F::as($w['staff'])->postJson(F::url($w, $w['slot']), [])->assertForbidden();
+    expect(HandoffBrief::query()->withoutGlobalScopes()->count())->toBe(0);
+    F::as($w['manager'])->postJson(F::url($w, $w['slot']), [])->assertCreated();
 
     F::as($w['staff'])->postJson(F::url($w, $w['slot'], '/resend'))->assertForbidden();
     F::as($w['staff'])->postJson(F::url($w, $w['slot'], '/update'))->assertForbidden();

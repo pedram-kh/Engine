@@ -24,7 +24,7 @@ use Illuminate\Support\Facades\Validator;
 /**
  * PL-6.2: sending the brief, the agency side. Order in every action: the hand-off flag and the four before it (404 `not_found`, before
  * the policy and before the body is read), the brand (404), the wave (404), the policy, validation, the service.
- * Send is open to every role that can manage the creators; Send again, Send update and Change dates are admin and manager (Q8).
+ * Send, Send again, Send update and Change dates are admin and manager only (Q8, corrected in PL-6.2 Stage 2: Stage 1 built Send open to staff by mistake). Staff see the status and get 403 on every write.
  */
 final class HandoffController
 {
@@ -54,7 +54,8 @@ final class HandoffController
         }
         $this->assertBrand($brand, $agency);
         $model = $this->findWave($wave, $agency, $brand);
-        Gate::authorize('manageCreators', WaveCreator::class);
+        // Creator-facing dates and notes: the same roles as Change dates (Q8). Staff read them.
+        Gate::authorize('handoffCreators', WaveCreator::class);
 
         $data = Validator::make($request->all(), [
             'ack_by_on' => ['sometimes', 'nullable', 'date_format:Y-m-d'],
@@ -93,7 +94,7 @@ final class HandoffController
         }
         $this->assertBrand($brand, $agency);
         $model = $this->findWave($wave, $agency, $brand);
-        Gate::authorize('manageCreators', WaveCreator::class);
+        Gate::authorize('handoffCreators', WaveCreator::class);
 
         $data = Validator::make($request->all(), $this->dateRules() + ['acknowledge_warnings' => ['sometimes', 'boolean']])->validate();
         /** @var User $actor */
