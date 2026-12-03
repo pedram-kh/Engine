@@ -45,6 +45,12 @@ export default defineConfig({
       dependencies: ['desktop'],
       use: { ...devices['Desktop Chrome'], viewport: { width: 1600, height: 900 } },
     },
+    // PL-6.1 walk fix F7: a read-only check (changing section keeps the content's height), so it needs no order.
+    {
+      name: 'desktop-sectionswitch',
+      testMatch: /sectionswitch\.spec\.ts/,
+      use: { ...devices['Desktop Chrome'], viewport: { width: 1600, height: 900 } },
+    },
   ],
   globalSetup: './playwright/pl51/global-setup.ts',
   webServer: [

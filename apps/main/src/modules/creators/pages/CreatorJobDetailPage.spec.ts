@@ -503,6 +503,22 @@ describe('CreatorJobDetailPage', () => {
     expect(wrapper.find('[data-testid="creator-job-rejected-notice"]').exists()).toBe(false)
   })
 
+  it('PL-6.1 F5 — a wave campaign whose assignment ended as not selected says so, with the link, never "This job has ended"', async () => {
+    mockApi.show.mockResolvedValue(
+      detail({
+        application_status: 'rejected',
+        assignment_state: 'ended',
+        assignment_ulid: '01ASSIGN',
+        wave_not_selected: true,
+      }) as never,
+    )
+    const wrapper = await mountPage()
+    const notice = wrapper.find('[data-testid="creator-job-lifecycle-notice"]')
+    expect(notice.text()).toContain('You were not selected for this campaign')
+    expect(notice.text()).not.toContain('This job has ended')
+    expect(wrapper.find('[data-testid="creator-job-lifecycle-link"]').exists()).toBe(true)
+  })
+
   it('D1 case 4 — accepted + engagement: the stage replaces the accepted notice', async () => {
     mockApi.show.mockResolvedValue(
       detail({

@@ -141,3 +141,23 @@ Normal-row pin: the three-row list HTML was compared byte for byte with the old 
 | Gate                                 | Plant           | Result                                                |
 | ------------------------------------ | --------------- | ----------------------------------------------------- |
 | Creator wave detection (`isWaveRow`) | forced to false | pl61 test 1 red (candidate wording missing); restored |
+
+## Walk fixes: plants (one line changed, tests run, restored)
+
+| Gate                               | Plant                                                                  | Result                                                                       |
+| ---------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| F1 key guard (Vitest)              | `notSelected.rInWork` deleted from `sk` / a mistyped key in the dialog | red in `sk` only / red in all 24                                             |
+| F1 raw-key guard (Playwright pl61) | `notSelected.title` deleted from `en`                                  | the single-dialog test red, key printed                                      |
+| F2 server list                     | `in_work` returned empty                                               | Pest red                                                                     |
+| F2 dialog                          | `:disabled` removed from the row                                       | Vitest red                                                                   |
+| F3 board chip                      | `accepted` mapped back to `contracted`                                 | Vitest red                                                                   |
+| F3 Creators tab                    | same, in `agencyStatus`                                                | Vitest red                                                                   |
+| F4 agency line                     | the `writeSystemMessage` call in `NotSelectedService::one` removed     | 2 Pest tests red                                                             |
+| F4 creator feed                    | the `forCreator` filter turned off                                     | 1 Pest test red                                                              |
+| F5 job page (server)               | `campaigns.campaign_type` removed from the detail columns              | 1 Pest test red (this is the plant that found the first version did nothing) |
+| F5 job page (page)                 | `wave_not_selected` ignored                                            | Vitest red                                                                   |
+| F7 section switch                  | `min-height` binding removed                                           | Playwright red (160 px instead of at least 1178)                             |
+
+Not planted: the F4 chat line text itself (a missing key is caught by the F1 guard instead); the F2 sideways-scroll measure (the page was fixed by CSS and measured at 0, but I did not plant the old CSS back).
+
+Environment note: an earlier Pest run in this round was polluted by walk-stack variables left in my shell (`CACHE_STORE`, `QUEUE_CONNECTION`, and others), which broke the S10 "normal campaign unchanged" query-count test. All results above are from a clean environment (`env -i`).

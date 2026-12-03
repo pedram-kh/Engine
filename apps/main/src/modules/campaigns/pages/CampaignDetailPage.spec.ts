@@ -236,6 +236,8 @@ async function mountDetail(
       campaign_brand_exclusivity?: boolean
       /** PL-1.2: `waves_enabled`. */
       waves?: boolean
+      /** PL-6.1: `handoff`. */
+      handoff?: boolean
     }
     /** AH-116: the files read fails. */
     filesError?: boolean
@@ -1465,6 +1467,26 @@ describe('CampaignDetailPage — agency restyle (AH-114, S3.2)', () => {
       expect(w.find('[data-test="campaign-detail-type"]').text()).toBe('For a wave')
       expect(w.find('[data-test="campaign-wave-card"]').exists()).toBe(true)
     })
+
+    it.each([
+      ['for_wave', true, 'Accepted'],
+      ['for_wave', false, 'Contracted'],
+      ['standard', true, 'Contracted'],
+    ])(
+      'PL-6.1 (ruling A): the Creators tab of a %s campaign with the handoff %s says %s',
+      async (type, handoff, word) => {
+        const harness = await mountDetail('agency_admin', [makeAssignment('A', 'contracted')], {
+          campaign: { campaign_type: type as 'for_wave' },
+          features: { waves: true, handoff },
+        })
+        cleanup = harness.cleanup
+        ;(harness.wrapper.vm as unknown as { tab: string }).tab = 'creators'
+        await flushPromises()
+        const pill = harness.wrapper.find('[data-test="creators-status-A"]').text()
+        expect(pill).toContain(word)
+        if (word === 'Accepted') expect(pill).not.toContain('Contracted')
+      },
+    )
 
     it('a for-a-wave campaign with waves off keeps the pill but never the wave card', async () => {
       const harness = await mountDetail('agency_admin', [], {

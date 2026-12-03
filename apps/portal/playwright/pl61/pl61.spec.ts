@@ -53,6 +53,22 @@ async function ctxFor(
 }
 
 /**
+ * Walk fix F1: no screen or dialog the suite opens may show a raw i18n key (`app.strategy.creators.notSelected.title` instead of
+ * words). Read from the visible text, so a dialog that is open counts.
+ */
+async function noRawKeys(page: Page): Promise<void> {
+  const text = await page.locator('body').innerText()
+  expect(text.match(/\bapp\.[a-z]+\.[A-Za-z.]+/g) ?? []).toEqual([])
+}
+
+/** The screenshot every dialog gets: first the raw-key check, then the picture. */
+async function snap(page: Page, file: string): Promise<void> {
+  await page.waitForTimeout(700) // let the dialog finish fading in
+  await noRawKeys(page)
+  await page.screenshot({ path: file })
+}
+
+/**
  * On a phone-width screen the agency app opens with its navigation drawer over the page (it starts open at any width: an
  * existing trait of the agency shell, not part of PL-6.1). The photograph shows the page with the drawer closed, the way a person
  * working at that width would use it.
@@ -86,6 +102,7 @@ async function photograph(
     if (after) await after(page, width)
     await closeNav(page) // the drawer can come back while the page settles
     await page.waitForTimeout(300)
+    await noRawKeys(page)
     await page.screenshot({
       path: `${SHOTS}/${name}-${width}.png`,
       fullPage: width < 600 && name.startsWith('c'),
@@ -405,7 +422,9 @@ test('agency: a silent applicant is "not told yet", and the message composer is 
     await card.scrollIntoViewIfNeeded()
     await card.click({ timeout: 15_000 })
     await page.locator('[data-test="board-card-drawer-tab-messages"]').click()
-    await expect(page.locator('[data-test="chat-not-told"]')).toContainText('has not been told yet')
+    await expect(page.locator('[data-test="chat-not-told"]')).toContainText(
+      'has not been told they were accepted',
+    )
     await expect(page.locator('[data-test="chat-compose-body"] textarea').first()).toBeDisabled()
     await page.screenshot({ path: `${SHOTS}/a2-silent-composer-${width}.png` })
     await ctx.close()
@@ -425,8 +444,7 @@ test('agency: single "not selected" with a note, then the creator sees it', asyn
     await expect(dialog).toBeVisible()
     await expect(dialog.locator('[data-test="not-selected-who"]')).toContainText('Tomáš')
     await dialog.locator('[data-test="not-selected-note"] textarea').first().fill(NOTE)
-    await page.waitForTimeout(700) // let the dialog finish fading in
-    await page.screenshot({ path: `${SHOTS}/a3-not-selected-dialog-${width}.png` })
+    await snap(page, `${SHOTS}/a3-not-selected-dialog-${width}.png`)
     if (width === 1600) {
       await dialog.locator('[data-test="not-selected-submit"]').click()
       await expect(dialog).toBeHidden()
@@ -473,6 +491,19 @@ test('agency: single "not selected" with a note, then the creator sees it', asyn
       await expect(page.locator('[data-testid="assignment-detail-accept"]')).toHaveCount(0)
     },
   )
+  // F5: the job page of that campaign says what happened, with the link to the assignment, not "This job has ended."
+  await photograph(
+    browser,
+    tomas,
+    `/creator/jobs/${I.waveCampaign}`,
+    'c9b-job-not-selected',
+    async (page) => {
+      const card = page.locator('[data-testid="creator-job-detail"]')
+      await expect(card).toContainText('You were not selected for this campaign')
+      await expect(card).not.toContainText('This job has ended')
+      await expect(card.getByText('View assignment')).toBeVisible()
+    },
+  )
   await photograph(
     browser,
     tomas,
@@ -503,8 +534,7 @@ test('agency: a creator the client approved needs the extra tick; a creator in F
   await expect(dialog.locator('[data-test="not-selected-submit"]')).toBeDisabled()
   await dialog.locator('[data-test="not-selected-client-confirm"] input').check()
   await expect(dialog.locator('[data-test="not-selected-submit"]')).toBeEnabled()
-  await page.waitForTimeout(700) // let the dialog finish fading in
-  await page.screenshot({ path: `${SHOTS}/a5-client-approved-warning-1600.png` })
+  await snap(page, `${SHOTS}/a5-client-approved-warning-1600.png`)
   await dialog.locator('[data-test="not-selected-cancel"]').click()
   await ctx.close()
   const [c2, p2] = await ctxFor(browser, admin, 390)
@@ -512,8 +542,7 @@ test('agency: a creator the client approved needs the extra tick; a creator in F
   await closeNav(p2)
   await p2.locator(`[data-test="creator-not-selected-${l.id}"]`).click()
   await p2.locator('[data-test="not-selected-dialog"]').waitFor()
-  await p2.waitForTimeout(700) // let the dialog finish fading in
-  await p2.screenshot({ path: `${SHOTS}/a5-client-approved-warning-390.png` })
+  await snap(p2, `${SHOTS}/a5-client-approved-warning-390.png`)
   await c2.close()
 
   // Martin (Filming): the server refuses with the plain code, and the page shows the reason
@@ -537,8 +566,22 @@ test('agency: "All remaining candidates" shows the count and the pending applica
     await expect(dialog).toBeVisible()
     await expect(dialog.locator('[data-test="not-selected-bulk-count"]')).toBeVisible()
     await expect(dialog.locator('[data-test="not-selected-bulk-pending"]')).toBeVisible()
-    await page.waitForTimeout(700) // let the dialog finish fading in
-    await page.screenshot({ path: `${SHOTS}/a6-bulk-dialog-${width}.png` })
+    // F2: no sideways scroll, and a creator who is filming is shown, disabled, with the plain reason (not offered)
+    const wide = await dialog.evaluate((el) => {
+      const list = el.querySelector('.bulk-list') ?? el
+      return {
+        dialog: el.scrollWidth - el.clientWidth,
+        list: list.scrollWidth - list.clientWidth,
+        page: document.documentElement.scrollWidth - window.innerWidth,
+      }
+    })
+    expect(wide).toEqual({ dialog: 0, list: 0, page: 0 })
+    const martin = dialog.locator(`[data-test="not-selected-bulk-row-${s['Martin']!.id}"]`)
+    await expect(martin.locator('input[type="checkbox"]')).toBeDisabled()
+    await expect(
+      dialog.locator(`[data-test="not-selected-bulk-reason-${s['Martin']!.id}"]`),
+    ).toContainText('already filming or further')
+    await snap(page, `${SHOTS}/a6-bulk-dialog-${width}.png`)
     if (width === 1600) {
       // Lucia (client approved) needs the tick: untick everyone except Nina and Astrid, then send.
       const rows = dialog.locator('[data-test^="not-selected-bulk-row-"]')
@@ -552,8 +595,7 @@ test('agency: "All remaining candidates" shows the count and the pending applica
       }
       await dialog.locator('[data-test="not-selected-bulk-submit"]').click()
       await expect(dialog.locator('[data-test="not-selected-bulk-results"]')).toBeVisible()
-      await page.waitForTimeout(700) // let the dialog finish fading in
-      await page.screenshot({ path: `${SHOTS}/a7-bulk-result-1600.png` })
+      await snap(page, `${SHOTS}/a7-bulk-result-1600.png`)
     }
     await ctx.close()
   }
@@ -619,6 +661,48 @@ test('agency: re-invite after "not selected" goes through the usual invite flow,
       ).toHaveCount(0)
     },
   )
+})
+
+test('agency: a wave campaign says "Accepted" where it said "Contracted" (Creators tab and board), and the chat tells what happened', async ({
+  browser,
+}) => {
+  await photograph(
+    browser,
+    admin,
+    `/campaigns/${I.waveCampaign}?tab=creators`,
+    'a9-wave-campaign-creators-tab',
+    async (page) => {
+      await page.waitForLoadState('networkidle')
+    },
+    async (page) => {
+      const text = await page.locator('body').innerText()
+      expect(text).not.toContain('Contracted')
+      expect(text).toContain('Accepted')
+    },
+  )
+  await photograph(
+    browser,
+    admin,
+    `/campaigns/${I.waveCampaign}?tab=board`,
+    'a9b-wave-campaign-board',
+    async (page) => {
+      await page.waitForLoadState('networkidle')
+    },
+    async (page) => {
+      const text = await page.locator('body').innerText()
+      expect(text).not.toContain('Contracted')
+    },
+  )
+  // The chat of the creator who was told "not selected" (the drawer of the card on the board)
+  const [ctx, page] = await ctxFor(browser, admin, 1600)
+  await page.goto(`${MAIN}/campaigns/${I.waveCampaign}?tab=board`)
+  await closeNav(page)
+  await page.locator('[data-test^="board-card-"]', { hasText: 'Tomáš' }).first().click()
+  const chat = page.locator('[data-test="chat-feed"]')
+  await expect(chat).toContainText('They were told they were not selected.')
+  await expect(chat).not.toContainText('The assignment was updated.')
+  await snap(page, `${SHOTS}/a9c-agency-chat-not-selected-1600.png`)
+  await ctx.close()
 })
 
 test('agency: a normal campaign is unchanged (no button, no wave words), with all five flags on', async ({

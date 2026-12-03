@@ -220,13 +220,13 @@ describe('Not selected (PL-6.1)', () => {
     await flushPromises()
     await click('[data-test="not-selected-submit"]')
     expect(overlay('[data-test="not-selected-error"]')?.textContent).toContain(
-      'Work has started with them',
+      'already filming or further along',
     )
   })
 
   it('bulk: lists the remaining candidates with a count and the pending applications, then the result with reasons', async () => {
     vi.mocked(strategyApi.notSelectedRemaining).mockResolvedValue({
-      data: { slots: [SLOT_ID(1), SLOT_ID(2)], pending_applications: 3 },
+      data: { slots: [SLOT_ID(1), SLOT_ID(2)], in_work: [], pending_applications: 3 },
     })
     vi.mocked(strategyApi.notSelectedMany).mockResolvedValue({
       data: {},
@@ -266,9 +266,43 @@ describe('Not selected (PL-6.1)', () => {
     ).toBe('ended_not_told')
   })
 
+  it('bulk (F2): a creator who is filming or further is shown disabled with the plain reason, never ticked by "Tick all", never sent', async () => {
+    vi.mocked(strategyApi.notSelectedRemaining).mockResolvedValue({
+      data: { slots: [SLOT_ID(1), SLOT_ID(2)], in_work: [SLOT_ID(2)], pending_applications: 0 },
+    })
+    vi.mocked(strategyApi.notSelectedMany).mockResolvedValue({
+      data: {},
+      meta: {
+        results: [{ slot: SLOT_ID(1), outcome: 'told', code: null }],
+        told: 1,
+        not_told: 0,
+        pending_applications: 0,
+      },
+    })
+    const w = await mountStep('agency_admin', true)
+    await w.get('[data-test="creators-not-selected-all"]').trigger('click')
+    await flushPromises()
+
+    const row = overlay(`[data-test="not-selected-bulk-row-${SLOT_ID(2)}"] input`)
+    expect(row?.hasAttribute('disabled')).toBe(true)
+    expect(overlay(`[data-test="not-selected-bulk-reason-${SLOT_ID(2)}"]`)?.textContent).toContain(
+      'already filming or further along',
+    )
+    expect(overlay(`[data-test="not-selected-bulk-reason-${SLOT_ID(1)}"]`)).toBeNull()
+    expect(overlay('[data-test="not-selected-bulk-count"]')?.textContent).toContain('0 of 1')
+
+    await click('[data-test="not-selected-bulk-all"]')
+    expect(overlay('[data-test="not-selected-bulk-count"]')?.textContent).toContain('1 of 1')
+    await click('[data-test="not-selected-bulk-submit"]')
+    expect(strategyApi.notSelectedMany).toHaveBeenCalledWith(expect.anything(), {
+      slots: [SLOT_ID(1)],
+      note: null,
+    })
+  })
+
   it('bulk: a refused row shows its reason and the list says so when nobody is left', async () => {
     vi.mocked(strategyApi.notSelectedRemaining).mockResolvedValue({
-      data: { slots: [], pending_applications: 0 },
+      data: { slots: [], in_work: [], pending_applications: 0 },
     })
     const w = await mountStep('agency_admin', true)
     await w.get('[data-test="creators-not-selected-all"]').trigger('click')

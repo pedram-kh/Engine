@@ -93,3 +93,45 @@ Suites that only CI ran: the whole Pest suite on both engines, the whole Vitest 
 - Part 1 (agency web, 1.1–1.7) done: single and bulk "Tell them they were not selected", slot and board labels, silent-applicant composer; re-invite covered by backend S8 (same invite flow); 14 break-reverts red; strategy 480, messaging 511, boards 154, waves 130, arch+i18n 1122 Vitest pass (2 workers); vue-tsc, ESLint, Prettier clean. Part 2 next.
 - Part 2 (creator web and app, 2.1–2.7) done: candidate sentence on list, dashboard (web and phone card) and detail; accept toast; chips Invited/Candidate/Not selected/Declined; not-selected card with the agency note; no draft form and no contract alerts on wave; chat line; 24 locales; normal pages byte-identical. creators 533+, messaging 512, notifications 416, arch+i18n pass (2 workers); vue-tsc/ESLint/Prettier clean.
 - Part 3 done: new Playwright suite `apps/portal/playwright/pl61` (12 serial tests, agency and creator side, 1600 and 390) on throwaway `pl61_e2e`, 12 passed, added to the portal E2E CI job (its own database `pl61_e2e`); `pl61_e2e` dropped after. Playwright break-revert: `isWaveRow` forced false → test 1 red (candidate wording). All 44 screenshots in `/tmp/pl61/shots` read. Not seen working: the agency shell's navigation drawer opens over the page at 390 (existing trait, not PL-6.1), and the campaign board's "Invite creators" button overlaps the title at 390 (existing).
+
+## Walk fixes (after Pedram's walk of `pl61_walk`, 2026-12-03)
+
+### F0. The raw keys: what I can and cannot say
+
+**(a) Cause: not found. I do not claim one.**
+
+- At `HEAD` (before this round) the 17 keys named in the walk (`app.strategy.creators.notSelected.*` and `app.messaging.notToldYet`) exist as non-empty text in `en` and in all 23 other locale files. I parsed the files and checked, and I looked for duplicate JSON keys in `en/app.json` (none).
+- I mounted the real i18n instance (`setLocale` for each of the 24 locales, then `t()` on four of those keys, one of them the clipped `bulkCount`). None of the 24 returned the key. This is not kept as a test; it was a scratch check.
+- Every reproduction I made (real browser, 1600 and 390, the walk stack, then the e2e stack) showed words.
+- So the raw keys on your screen came from something my runs do not have. I need from you: the browser, the account you were signed in as (its language), the URL, and the console output of one page that showed raw keys. Without that I would be guessing.
+- What I did change: the guards in F1, so that a raw key can no longer pass either layer unseen.
+
+**(b) How "I read all 44 screenshots" and "12 of 12 pass" were both possible.**
+
+- The suite asserted chosen English words in chosen places. It never asked "is there any key-shaped text on this screen?". A page could show a key beside the words I asserted and the suite stayed green.
+- My reading of the screenshots was a look at the layout and the words I was checking for. I did not read every line of every picture, and I did not list a first line per shot. That was a weaker check than I said.
+- The a1 to a8 shots were wiped with `/tmp/pl61`, so I could not open the old ones again. I took them again in this round (13 tests, all green) and read the ones that matter: the single dialog (a3), the client warning (a5), the bulk dialog (a6), the creators tab and board (a9, a9b), the chat (a9c). They show words, not keys. That is consistent with (a): my screens were fine; I did not see yours.
+
+**(c) Repaired checks that are NOT proven by a plant** (from the break-revert record, Part 0c; the other 25 of the 29 were planted and seen red):
+
+- `tests/Feature/Modules/Erasure/ErasureCancelOpenAssignmentsTest.php`, creator NAME check: the notification keeps no creator text, so there is no honest value to plant without product code.
+- `tests/Feature/Modules/Erasure/ErasureCancelOpenAssignmentsTest.php`, creator EMAIL check: same reason.
+- `apps/portal/playwright/pl51/portal.spec.ts`, erased-creator NAME check: same pattern as the pl42 check that was planted; this one was not run.
+- `apps/portal/playwright/pl51/portal.spec.ts`, erased-creator EMAIL check: same reason.
+- Not among the 29 but also unplanted: the `canAcceptContract` wave gate (no fixture with a sent contract on a wave row), and the creator chat-line key (a missing key falls back to the generic line, which the spec rejects).
+
+### F1. The missing strings
+
+- `notSelected.rInWork` is now a plain sentence ("This creator is already filming or further along, so they cannot be told they were not selected here.") and `messaging.notToldYet` is "This creator has not been told they were accepted, so you cannot message them yet." Three other strings changed with them: the two new agency chat lines `system.assignment.not_selected` and `not_selected_silent`, written in plain words. All 24 locales were written by machine (not by a translator); they need a native read before release.
+- Guard 1 (Vitest, `src/core/i18n/pl61NotSelectedKeys.spec.ts`): the keys are read from the source under `src/modules`, and each must be a non-empty string in `en` and the 23 others. Break-reverted twice: a key deleted in `sk` went red (`sk` only); a mistyped key in the dialog went red in all 24.
+- Guard 2 (Playwright pl61, `noRawKeys`): on every page the suite photographs and in every dialog it opens (`snap`), the visible text must not match `/\bapp\.[a-z]+\.[A-Za-z.]+/`. Break-reverted: `notSelected.title` deleted from `en`, the single-dialog test went red and printed the key.
+
+### F2 to F8 in one place
+
+- **F2.** The bulk dialog: no sideways scroll at 1600 or 390 (measured in the pl61 test: dialog, list, page all 0). A creator in filming or further is shown disabled with the reason, and "Tick all" skips them; the server tells the dialog who (`in_work` on the remaining-list response). **Default tick state: nothing is ticked** ("0 of N ticked"). Rule: a row is ticked only by the person, "Tick all" ticks the rows that are offered (not the in-work ones), and the extra "the client approved this creator" tick is required whenever a ticked row is client-approved. I did not change it.
+- **F3 (ruling A).** On a wave campaign with the handoff on, the Creators tab and the board card chips say "Accepted". A normal campaign and flag-off are unchanged (pinned by tests). The card drawer is not changed.
+- **F4 (ruling B and C).** The agency chat on a wave campaign shows "They were told they were not selected." or "Marked as not selected. They were not told." The creator's feed never carries those two lines (filtered on the server). The earlier "Accepted as a candidate" line stays (seen in a9c).
+- **F5.** `/creator/jobs/{id}` of a wave campaign that ended as not selected says "You were not selected for this campaign" with "View assignment". **The first version of this fix did nothing**: the job detail query did not load `campaign_type`, so the page could not tell it was a wave. The new Pest test found it; the column is now selected (and never emitted).
+- **F6 (ruling D): STOPPED, nothing built.** Today `CreatorPickerDialog.submit()` only calls `replaceCreator` or `addCreators`, so a creator whose assignment ended as declined or not selected cannot be invited again from the wave picker. The one existing re-invite path is `POST /agencies/{a}/campaigns/{c}/assignments` (`CampaignAssignmentController::store`): it reopens a declined row (`reofferAfterDecline`) or a not-selected wave row (`reinviteAfterNotSelected`). It needs the offer's fee fields (`InviteAssignmentPayload`: fee, currency), which the picker has no place to ask for. "Invite again?" therefore needs a fee step in the picker (more than a small change), so I stopped as instructed. No migration is needed.
+- **F7.** Reproduced: switching section in the portal collapsed the content to the loading skeleton (1240 px to 160 px) and grew back. **Not from PL-6.1**: `ClientWave.vue` and `useSectionData.ts` have no PL-6.1 change; the behaviour is already in `ee54f7f1`. Fix: `ClientWave` keeps the old section's height as a minimum until the new content has no skeleton left. Check: `playwright/pl51/sectionswitch.spec.ts`; with the fix the box stays 1240 px; with the fix removed it drops to 160 px and the test fails.
+- **F8.** See `pl-6-1-design-differences.md`. The frames 12a to 12j are the creator scripts flow; none of them is an invitation card, a candidate detail or a not-selected screen. No VISUAL item was fixed for that reason.

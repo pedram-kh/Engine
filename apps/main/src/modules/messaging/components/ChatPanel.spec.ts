@@ -98,6 +98,30 @@ describe('ChatPanel', () => {
     wrapper.unmount()
   })
 
+  it('PL-6.1 F4: the agency sees what happened on a not-selected creator, not "The assignment was updated."', async () => {
+    const lines = [
+      'assignment.not_selected',
+      'assignment.not_selected_silent',
+      'assignment.contracted_as_candidate',
+    ].map((key, i) =>
+      msg(`n${i}`, {
+        kind: 'system',
+        sender_role: 'system',
+        body: null,
+        sender: null,
+        system_event_key: key,
+      }),
+    )
+    const wrapper = await mountPanel(
+      makeTransport({ list: vi.fn().mockResolvedValue(feed(lines)) }),
+    )
+    const text = wrapper.find('[data-test="chat-feed"]').text()
+    expect(text).toContain('They were told they were not selected.')
+    expect(text).toContain('Marked as not selected. They were not told.')
+    expect(text).not.toContain('The assignment was updated.')
+    wrapper.unmount()
+  })
+
   it('renders the truthful no-contract line for a contract-less advance (never claims a signed contract)', async () => {
     const system = msg('s2', {
       kind: 'system',
@@ -493,7 +517,7 @@ describe.each([['web', false]])('ChatPanel AH-119 A6 (%s)', (_label, native) => 
     const readTransport = makeTransport({ list: vi.fn().mockRejectedValue(refused) })
     const read = await mountPanel(readTransport)
     expect(read.get('[data-test="chat-not-told"]').text()).toContain(
-      'This creator has not been told yet. They hear from you when the brief is sent or when you tell them they were not selected.',
+      'This creator has not been told they were accepted, so you cannot message them yet.',
     )
     expect(
       read.find('[data-test="chat-compose-body"] textarea').attributes('disabled'),

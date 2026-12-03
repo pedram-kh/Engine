@@ -7,6 +7,7 @@
 
 import type { BoardCardResource } from '@catalyst/api-client'
 import { mount } from '@vue/test-utils'
+import { createPinia, setActivePinia } from 'pinia'
 import { describe, expect, it } from 'vitest'
 import { createI18n } from 'vue-i18n'
 import { createVuetify } from 'vuetify'
@@ -14,6 +15,8 @@ import * as vuetifyComponents from 'vuetify/components'
 import * as vuetifyDirectives from 'vuetify/directives'
 
 import enApp from '@/core/i18n/locales/en/app.json'
+
+import { useAuthStore } from '@/modules/auth/stores/useAuthStore'
 
 import BoardCard from './BoardCard.vue'
 
@@ -49,11 +52,11 @@ function assignmentData(
   }
 }
 
-function mountCard(c: BoardCardResource) {
+function mountCard(c: BoardCardResource, slim = false) {
   const i18n = createI18n({ legacy: false, locale: 'en', messages: { en: enApp } as never })
   const vuetify = createVuetify({ components: vuetifyComponents, directives: vuetifyDirectives })
   return mount(BoardCard, {
-    props: { card: c },
+    props: { card: c, slim },
     global: { plugins: [i18n, vuetify] },
   })
 }
@@ -225,5 +228,34 @@ describe('BoardCard', () => {
     const w = mountCard(c)
     expect(w.text()).toContain('Not selected')
     expect(w.text()).not.toContain('Cancelled')
+  })
+
+  describe('PL-6.1 (ruling A): a wave board says "Accepted", not "Contracted"', () => {
+    function withHandoff(on: boolean): void {
+      setActivePinia(createPinia())
+      const auth = useAuthStore()
+      auth.user = { attributes: { features: { handoff: on } } } as never
+    }
+
+    it('a wave board (slim) with the handoff on: Accepted', () => {
+      withHandoff(true)
+      expect(mountCard(card(assignmentData({ status: 'contracted' })), true).text()).toContain(
+        'Accepted',
+      )
+      expect(mountCard(card(assignmentData({ status: 'contracted' })), true).text()).not.toContain(
+        'Contracted',
+      )
+    })
+
+    it('a wave board with the flag off, and a normal board with it on, keep "Contracted"', () => {
+      withHandoff(false)
+      expect(mountCard(card(assignmentData({ status: 'contracted' })), true).text()).toContain(
+        'Contracted',
+      )
+      withHandoff(true)
+      expect(mountCard(card(assignmentData({ status: 'contracted' })), false).text()).toContain(
+        'Contracted',
+      )
+    })
   })
 })
