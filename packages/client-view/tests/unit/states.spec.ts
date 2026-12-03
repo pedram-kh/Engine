@@ -46,6 +46,18 @@ describe('writing states', () => {
     expect(vi.mocked(api.concepts).mock.calls.length).toBeGreaterThanOrEqual(2)
   })
 
+  it('409 locked_after_send (PL-6.2): the answer was locked when the brief was sent; the page says so plainly and does not call it a newer version', async () => {
+    const answer = vi
+      .fn()
+      .mockRejectedValue(new ClientViewWriteError(409, 'answer.locked_after_send'))
+    const api = fakeApi({ actions: actions({ answer }) })
+    const { w } = await mountWave(api, { section: 'concepts' })
+    await typeReason(w, 'Changed my mind')
+    const text = w.get('[data-test="cv-answer-notice"]').text()
+    expect(text).toContain('locked')
+    expect(text).not.toContain('newer version')
+  })
+
   it('404 while writing: the page says it is no longer shared, and says the typed text is kept', async () => {
     const answer = vi.fn().mockRejectedValue(new ClientViewWriteError(404))
     const header = vi.fn().mockResolvedValueOnce((await import('./kit')).HEADER)

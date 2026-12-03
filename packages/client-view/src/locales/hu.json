@@ -200,7 +200,8 @@
       "stale": "Olvasás közben újabb verziót küldtek. Most ez látható; amit írt, megmaradt.",
       "rate": "Túl sok kérés. Várjon egy pillanatot, és próbálja újra.",
       "invalid": "Nem sikerült menteni. Ellenőrizze, amit írt.",
-      "failed": "Nincs mentve. Ellenőrizze a kapcsolatot, és próbálja újra."
+      "failed": "Nincs mentve. Ellenőrizze a kapcsolatot, és próbálja újra.",
+      "locked": "Ez a válasz zárolva lett, amikor az ügynökség elküldte a briefet az alkotónak. Már nem módosítható."
     }
   },
   "comments": {

@@ -639,7 +639,77 @@
         "invitedAs": "Ești invitat ca și candidat pentru {campaign}, sub rezerva aprobării mărcii.",
         "acceptedToast": "Mulțumim. Ești pe listă ca candidat. Te vom anunța când marca va decide.",
         "notSelectedTitle": "Nu ai fost selectat pentru această campanie",
-        "noteLabel": "O notă de la agenție"
+        "noteLabel": "O notă de la agenție",
+        "confirmed": "Confirmat",
+        "confirmedNotice": "Ești confirmat pentru {campaign}. Brieful tău este gata.",
+        "openBrief": "Deschide brieful"
+      },
+      "brief": {
+        "back": "Înapoi",
+        "notFound": "Aici nu există niciun brief.",
+        "loadFailed": "Brieful nu a putut fi încărcat.",
+        "retry": "Încearcă din nou",
+        "title": "Brieful tău pentru {campaign}",
+        "sentOn": "Trimis {when}",
+        "chip": {
+          "confirmed": "Confirmat",
+          "acknowledged": "Luat la cunoștință",
+          "declined": "Refuzat"
+        },
+        "updatedBanner": "Agenția a trimis o actualizare. Scenariile modificate sunt marcate.",
+        "declinedNotice": "Ai refuzat acest brief.",
+        "dates": {
+          "title": "Datele tale",
+          "ack": "Confirmă până la",
+          "film": "Filmează până la",
+          "upload": "Încarcă până la",
+          "zone": "Zile în fusul tău orar: {zone}",
+          "changed": "agenția a schimbat datele"
+        },
+        "notes": "Note de la agenție",
+        "script": "Scenariul {number}",
+        "updatedMark": "Actualizat",
+        "theBrief": "Brieful",
+        "whoYouAre": "Cine ești în acest videoclip",
+        "story": "Povestea",
+        "setting": "Decorul videoclipului",
+        "keyMessages": "Mesaje-cheie",
+        "whatYouFilm": "Ce vei filma",
+        "hooks": "hook-uri",
+        "lines": "replici de scenariu",
+        "broll": "cadre B-roll",
+        "seconds": "s de video final",
+        "hooksTitle": "Hook-uri",
+        "hooksSub": "Filmează-le pe toate {count}. Vom testa care funcționează cel mai bine.",
+        "hook": "Hook {letter}",
+        "audio": "Audio",
+        "overlay": "Text pe ecran",
+        "reference": "Imagine de referință pentru {name}",
+        "linesTitle": "Replici de scenariu",
+        "linesSub": "Fiecare replică este cadrul tău spre cameră, cu cadrele B-roll aferente.",
+        "line": "Replica {number}",
+        "cta": "CTA",
+        "imageFailed": "Imaginea nu este disponibilă",
+        "acknowledge": "Am citit",
+        "acknowledgedOn": "Ai confirmat pe {when}.",
+        "errors": {
+          "declined": "Ai refuzat acest brief.",
+          "generic": "Nu a mers. Încearcă din nou."
+        },
+        "decline": {
+          "action": "Refuză această lucrare",
+          "title": "Refuză această lucrare",
+          "body": "Spune agenției de ce. Vei fi scos din această lucrare.",
+          "reason": "Motivul tău",
+          "required": "Te rugăm să dai un motiv.",
+          "tooLong": "Cel mult {max} caractere.",
+          "next": "Continuă",
+          "cancel": "Anulează",
+          "back": "Înapoi",
+          "confirmTitle": "Ești sigur?",
+          "confirmBody": "Agenția este înștiințată, iar tu ești scos din această lucrare. Nu se poate anula.",
+          "confirm": "Da, refuz"
+        }
       }
     },
     "unavailable": "Acest creator nu mai este disponibil."

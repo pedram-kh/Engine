@@ -53,7 +53,8 @@
       "personal": "Personal",
       "exclusive_contract": "Exclusive contract",
       "assignment_auto": "From campaign",
-      "other": "Other"
+      "other": "Other",
+      "campaign_work": "Kampaņas darbs"
     },
     "weekday": {
       "MO": "Mon",
@@ -99,6 +100,12 @@
     },
     "legend": {
       "today": "Šodien"
+    },
+    "agencyKind": {
+      "campaign_work": "Strādā pie citas kampaņas"
+    },
+    "campaignWork": {
+      "notice": "Šis ieraksts nāk no jūsu brīfa. Lai mainītu datumus, rakstiet aģentūrai."
     }
   }
 }

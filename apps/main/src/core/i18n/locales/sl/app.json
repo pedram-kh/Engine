@@ -1415,6 +1415,15 @@
       "errors": {
         "loadFailed": "Ni uspelo naložiti nastanjeení.",
         "saveFailed": "Ni uspelo shraniti nastanjeení."
+      },
+      "handoff": {
+        "title": "Datumi briefa",
+        "hint": "Začetni datumi za vsak brief. Vsak val in vsako pošiljanje jih lahko spremeni.",
+        "ack": "Potrdi v roku",
+        "film": "Posnemi do",
+        "upload": "Naloži do",
+        "workingDays": "delovnih dni",
+        "daysBefore": "dni pred objavo"
       }
     },
     "files": {
@@ -2821,6 +2830,82 @@
         "picture": "Slika {number}",
         "hookPicture": "Slika h kavlju {letter}",
         "linePicture": "Slika k vrstici {number}"
+      },
+      "handoff": {
+        "label": "Brief",
+        "chip": {
+          "ready": "Pripravljen za pošiljanje",
+          "notReady": "Ni pripravljen",
+          "sent": "Brief poslan",
+          "viewed": "Ogledan",
+          "acknowledged": "Potrjen",
+          "overdue": "Zamuja",
+          "declined": "Zavrnjen"
+        },
+        "updatePending": "Posodobitev čaka",
+        "reasonNotAccepted": "Ustvarjalec še ni rekel da.",
+        "reasonClientCreator": "Znamka tega ustvarjalca še ni odobrila.",
+        "reasonNoScripts": "Ta ustvarjalec še nima scenarija.",
+        "reasonScripts": "Znamka mora odobriti vsak scenarij.",
+        "reasonAlreadySent": "Brief je že poslan.",
+        "reasonDeclined": "Ustvarjalec je zavrnil.",
+        "reasonUnavailable": "Ustvarjalec ni na voljo.",
+        "datesLine": "Potrdi do {ack} · Posnemi do {film} · Naloži do {upload}",
+        "declinedWhy": "Razlog: {reason}",
+        "declinedPlain": "Ustvarjalec je zavrnil brief.",
+        "send": "Pošlji brief",
+        "sendAgain": "Pošlji znova",
+        "sendUpdate": "Pošlji posodobitev",
+        "changeDates": "Spremeni datume",
+        "sent": "Brief poslan ustvarjalcu {name}.",
+        "sentAgain": "Brief je bil poslan znova.",
+        "updateSent": "Posodobljeni brief je bil poslan.",
+        "datesSaved": "Datumi spremenjeni za {name}.",
+        "warnHoldEnds": "Druga znamka ima rezervacijo tega ustvarjalca, vendar poteče pred snemanjem.",
+        "warnBlockedDates": "Ustvarjalec je te dneve označil kot zasedene:",
+        "dialog": {
+          "title": "Pošlji brief ustvarjalcu {name}",
+          "who": "{name} prejme obvestilo, spodnji scenariji pa gredo, kot jih je odobrila znamka.",
+          "scripts": "Scenariji, ki bodo poslani",
+          "scriptLine": "Scenarij {number}, različica {version}",
+          "notApproved": "Še ni odobren.",
+          "englishOnly": "Ni besedila v jeziku: {languages}. Ustvarjalec prejme samo angleščino.",
+          "dates": "Datumi za tega ustvarjalca",
+          "sendAnyway": "Vseeno pošlji"
+        },
+        "datesDialog": {
+          "title": "Spremeni datume za {name}",
+          "submit": "Shrani datume"
+        },
+        "dates": {
+          "ack": "Potrdi do",
+          "film": "Posnemi do",
+          "upload": "Naloži do",
+          "past": "Ta datum je v preteklosti.",
+          "order": "Datumi morajo biti v tem vrstnem redu: potrditev, snemanje, nalaganje.",
+          "required": "Izberi datum."
+        },
+        "panel": {
+          "title": "Datumi za ustvarjalce",
+          "subtitle": "Veljajo za vsak brief, poslan iz tega vala, razen če jih ob pošiljanju spremeniš.",
+          "ackHint": "Pusti prazno za uporabo pravila iz Nastavitev.",
+          "notes": "Opombe za ustvarjalce",
+          "notesHint": "Navadno besedilo. Vsak brief, poslan po shranjevanju, prejme te opombe.",
+          "save": "Shrani",
+          "saved": "Shranjeno"
+        },
+        "errors": {
+          "notReady": "Ta ustvarjalec ni pripravljen: znamka mora odobriti ustvarjalca in vsak scenarij.",
+          "alreadySent": "Brief je bil temu ustvarjalcu že poslan.",
+          "notSent": "Temu ustvarjalcu briefa še nismo poslali.",
+          "declined": "Ustvarjalec je zavrnil ta brief.",
+          "exclusive": "Druga znamka ima ekskluzivnost nad tem ustvarjalcem za te datume, zato briefa ni mogoče poslati.",
+          "warnings": "Potrdi, da želiš poslati kljub opozorilom.",
+          "noText": "Ta scenarij nima besedila v nobenem jeziku.",
+          "noUpdate": "Ni novejšega odobrenega scenarija za pošiljanje.",
+          "tooSoon": "Brief je bil poslan pred trenutkom. Pred ponovnim pošiljanjem počakaj nekaj minut.",
+          "locked": "Zaklenjeno, odkar je bil brief poslan."
+        }
       }
     },
     "clientAccess": {

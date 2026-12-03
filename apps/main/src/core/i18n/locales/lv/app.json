@@ -1415,6 +1415,15 @@
       "errors": {
         "loadFailed": "Failed to load settings.",
         "saveFailed": "Failed to save settings."
+      },
+      "handoff": {
+        "title": "Brīfa datumi",
+        "hint": "Katra brīfa sākuma datumi. Katrs vilnis un katra sūtīšana tos var mainīt.",
+        "ack": "Apstiprināšanas termiņš",
+        "film": "Nofilmēt līdz",
+        "upload": "Augšupielādēt līdz",
+        "workingDays": "darbadienas",
+        "daysBefore": "dienas pirms publicēšanas"
       }
     },
     "files": {
@@ -2821,6 +2830,82 @@
         "picture": "Attēls {number}",
         "hookPicture": "Attēls pie āķa {letter}",
         "linePicture": "Attēls pie rindas {number}"
+      },
+      "handoff": {
+        "label": "Brīfs",
+        "chip": {
+          "ready": "Gatavs nosūtīšanai",
+          "notReady": "Nav gatavs",
+          "sent": "Brīfs nosūtīts",
+          "viewed": "Skatīts",
+          "acknowledged": "Apstiprināts",
+          "overdue": "Nokavēts",
+          "declined": "Noraidīts"
+        },
+        "updatePending": "Gaida atjauninājumu",
+        "reasonNotAccepted": "Veidotājs vēl nav teicis jā.",
+        "reasonClientCreator": "Zīmols vēl nav apstiprinājis šo veidotāju.",
+        "reasonNoScripts": "Šim veidotājam vēl nav scenārija.",
+        "reasonScripts": "Zīmolam jāapstiprina katrs scenārijs.",
+        "reasonAlreadySent": "Brīfs jau ir nosūtīts.",
+        "reasonDeclined": "Veidotājs noraidīja.",
+        "reasonUnavailable": "Veidotājs nav pieejams.",
+        "datesLine": "Apstiprināt līdz {ack} · Nofilmēt līdz {film} · Augšupielādēt līdz {upload}",
+        "declinedWhy": "Iemesls: {reason}",
+        "declinedPlain": "Veidotājs noraidīja brīfu.",
+        "send": "Sūtīt brīfu",
+        "sendAgain": "Sūtīt vēlreiz",
+        "sendUpdate": "Sūtīt atjauninājumu",
+        "changeDates": "Mainīt datumus",
+        "sent": "Brīfs nosūtīts veidotājam {name}.",
+        "sentAgain": "Brīfs nosūtīts vēlreiz.",
+        "updateSent": "Atjauninātais brīfs nosūtīts.",
+        "datesSaved": "Datumi mainīti veidotājam {name}.",
+        "warnHoldEnds": "Cits zīmols tur šo veidotāju, bet rezervācija beidzas pirms filmēšanas.",
+        "warnBlockedDates": "Veidotājs šīs dienas atzīmēja kā aizņemtas:",
+        "dialog": {
+          "title": "Sūtīt brīfu veidotājam {name}",
+          "who": "{name} saņem paziņojumu, un tālāk redzamie scenāriji aiziet tādi, kādus apstiprināja zīmols.",
+          "scripts": "Scenāriji, kas tiks nosūtīti",
+          "scriptLine": "Scenārijs {number}, versija {version}",
+          "notApproved": "Vēl nav apstiprināts.",
+          "englishOnly": "Nav teksta valodā: {languages}. Veidotājs saņem tikai angļu valodu.",
+          "dates": "Šī veidotāja datumi",
+          "sendAnyway": "Tomēr sūtīt"
+        },
+        "datesDialog": {
+          "title": "Mainīt datumus veidotājam {name}",
+          "submit": "Saglabāt datumus"
+        },
+        "dates": {
+          "ack": "Apstiprināt līdz",
+          "film": "Nofilmēt līdz",
+          "upload": "Augšupielādēt līdz",
+          "past": "Šis datums ir pagātnē.",
+          "order": "Datumiem jābūt šādā secībā: apstiprināšana, filmēšana, augšupielāde.",
+          "required": "Izvēlieties datumu."
+        },
+        "panel": {
+          "title": "Datumi veidotājiem",
+          "subtitle": "Tiek izmantoti katram no šī viļņa nosūtītajam brīfam, ja vien tos nemainīsiet sūtīšanas brīdī.",
+          "ackHint": "Atstājiet tukšu, lai izmantotu noteikumu no Iestatījumiem.",
+          "notes": "Piezīmes veidotājiem",
+          "notesHint": "Vienkāršs teksts. Katrs pēc saglabāšanas nosūtītais brīfs saņem šīs piezīmes.",
+          "save": "Saglabāt",
+          "saved": "Saglabāts"
+        },
+        "errors": {
+          "notReady": "Šis veidotājs nav gatavs: zīmolam jāapstiprina veidotājs un katrs scenārijs.",
+          "alreadySent": "Brīfs šim veidotājam jau ir nosūtīts.",
+          "notSent": "Šim veidotājam brīfs vēl nav nosūtīts.",
+          "declined": "Veidotājs noraidīja šo brīfu.",
+          "exclusive": "Citam zīmolam ir ekskluzivitāte pār šo veidotāju šajos datumos, tāpēc brīfu nosūtīt nevar.",
+          "warnings": "Apstipriniet, ka vēlaties sūtīt, neskatoties uz brīdinājumiem.",
+          "noText": "Šim scenārijam nav teksta nevienā valodā.",
+          "noUpdate": "Nav jaunāka apstiprināta scenārija, ko sūtīt.",
+          "tooSoon": "Brīfs tika nosūtīts pirms brīža. Pirms sūtāt vēlreiz, uzgaidiet dažas minūtes.",
+          "locked": "Bloķēts kopš brīfa nosūtīšanas."
+        }
       }
     },
     "clientAccess": {

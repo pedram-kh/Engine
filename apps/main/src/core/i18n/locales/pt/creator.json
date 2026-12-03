@@ -639,7 +639,77 @@
         "invitedAs": "Estás convidado como candidato para {campaign}, sujeito à aprovação da marca.",
         "acceptedToast": "Obrigado. Estás na lista como candidato. Avisamos-te quando a marca decidir.",
         "notSelectedTitle": "Não foste selecionado para esta campanha",
-        "noteLabel": "Uma nota da agência"
+        "noteLabel": "Uma nota da agência",
+        "confirmed": "Confirmado",
+        "confirmedNotice": "Está confirmado para {campaign}. O seu briefing está pronto.",
+        "openBrief": "Abrir o briefing"
+      },
+      "brief": {
+        "back": "Voltar",
+        "notFound": "Aqui não há nenhum briefing.",
+        "loadFailed": "Não foi possível carregar o briefing.",
+        "retry": "Tentar novamente",
+        "title": "O seu briefing para {campaign}",
+        "sentOn": "Enviado {when}",
+        "chip": {
+          "confirmed": "Confirmado",
+          "acknowledged": "Reconhecido",
+          "declined": "Recusado"
+        },
+        "updatedBanner": "A agência enviou uma atualização. Os guiões alterados estão assinalados.",
+        "declinedNotice": "Recusou este briefing.",
+        "dates": {
+          "title": "As suas datas",
+          "ack": "Confirmar até",
+          "film": "Gravar até",
+          "upload": "Carregar até",
+          "zone": "Dias no seu fuso horário: {zone}",
+          "changed": "a agência alterou as datas"
+        },
+        "notes": "Notas da agência",
+        "script": "Guião {number}",
+        "updatedMark": "Atualizado",
+        "theBrief": "O briefing",
+        "whoYouAre": "Quem é no vídeo",
+        "story": "A história",
+        "setting": "O cenário do vídeo",
+        "keyMessages": "Mensagens-chave",
+        "whatYouFilm": "O que vai gravar",
+        "hooks": "ganchos",
+        "lines": "linhas de guião",
+        "broll": "planos B-roll",
+        "seconds": "s de vídeo final",
+        "hooksTitle": "Ganchos",
+        "hooksSub": "Grave todos os {count}. Vamos testar qual funciona melhor.",
+        "hook": "Gancho {letter}",
+        "audio": "Áudio",
+        "overlay": "Texto no ecrã",
+        "reference": "Imagem de referência para {name}",
+        "linesTitle": "Linhas de guião",
+        "linesSub": "Cada linha é a sua gravação para a câmara, com os respetivos planos B-roll.",
+        "line": "Linha {number}",
+        "cta": "CTA",
+        "imageFailed": "Imagem indisponível",
+        "acknowledge": "Já li",
+        "acknowledgedOn": "Confirmou isto em {when}.",
+        "errors": {
+          "declined": "Recusou este briefing.",
+          "generic": "Não funcionou. Tente novamente."
+        },
+        "decline": {
+          "action": "Recusar este trabalho",
+          "title": "Recusar este trabalho",
+          "body": "Diga à agência porquê. Será retirado deste trabalho.",
+          "reason": "O seu motivo",
+          "required": "Indique um motivo.",
+          "tooLong": "No máximo {max} caracteres.",
+          "next": "Continuar",
+          "cancel": "Cancelar",
+          "back": "Voltar",
+          "confirmTitle": "Tem a certeza?",
+          "confirmBody": "A agência é avisada e é retirado deste trabalho. Não é possível desfazer.",
+          "confirm": "Sim, recusar"
+        }
       }
     },
     "unavailable": "Este criador já não está disponível."

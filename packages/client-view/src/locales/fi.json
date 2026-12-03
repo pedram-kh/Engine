@@ -200,7 +200,8 @@
       "stale": "Uudempi versio lähetettiin lukiessasi. Se näytetään nyt; kirjoittamasi säilyy.",
       "rate": "Liian monta pyyntöä. Odota hetki ja yritä uudelleen.",
       "invalid": "Tallennus epäonnistui. Tarkista kirjoittamasi.",
-      "failed": "Ei tallennettu. Tarkista yhteytesi ja yritä uudelleen."
+      "failed": "Ei tallennettu. Tarkista yhteytesi ja yritä uudelleen.",
+      "locked": "Tämä vastaus lukittiin, kun toimisto lähetti briefin tekijälle. Sitä ei voi enää muuttaa."
     }
   },
   "comments": {

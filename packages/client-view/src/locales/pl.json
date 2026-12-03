@@ -200,7 +200,8 @@
       "stale": "Podczas czytania wysłano nowszą wersję. Jest teraz widoczna; wpisany tekst został zachowany.",
       "rate": "Zbyt wiele żądań. Poczekaj chwilę i spróbuj ponownie.",
       "invalid": "Nie udało się zapisać. Sprawdź wpisany tekst.",
-      "failed": "Nie zapisano. Sprawdź połączenie i spróbuj ponownie."
+      "failed": "Nie zapisano. Sprawdź połączenie i spróbuj ponownie.",
+      "locked": "Ta odpowiedź została zablokowana, gdy agencja wysłała brief twórcy. Nie można jej już zmienić."
     }
   },
   "comments": {

@@ -639,7 +639,77 @@
         "invitedAs": "Du er inviteret som kandidat til {campaign}, med forbehold for brandets godkendelse.",
         "acceptedToast": "Tak. Du står på listen som kandidat. Vi giver dig besked, når brandet har besluttet sig.",
         "notSelectedTitle": "Du blev ikke valgt til denne kampagne",
-        "noteLabel": "En besked fra bureauet"
+        "noteLabel": "En besked fra bureauet",
+        "confirmed": "Bekræftet",
+        "confirmedNotice": "Du er bekræftet til {campaign}. Din brief er klar.",
+        "openBrief": "Åbn din brief"
+      },
+      "brief": {
+        "back": "Tilbage",
+        "notFound": "Der er ingen brief her.",
+        "loadFailed": "Briefen kunne ikke indlæses.",
+        "retry": "Prøv igen",
+        "title": "Din brief til {campaign}",
+        "sentOn": "Sendt {when}",
+        "chip": {
+          "confirmed": "Bekræftet",
+          "acknowledged": "Kvitteret",
+          "declined": "Afvist"
+        },
+        "updatedBanner": "Bureauet har sendt en opdatering. Ændrede manuskripter er markeret.",
+        "declinedNotice": "Du afviste denne brief.",
+        "dates": {
+          "title": "Dine datoer",
+          "ack": "Bekræft senest",
+          "film": "Optag senest",
+          "upload": "Upload senest",
+          "zone": "Dage i din tidszone: {zone}",
+          "changed": "bureauet ændrede datoerne"
+        },
+        "notes": "Noter fra bureauet",
+        "script": "Manuskript {number}",
+        "updatedMark": "Opdateret",
+        "theBrief": "Briefen",
+        "whoYouAre": "Hvem du er i videoen",
+        "story": "Historien",
+        "setting": "Videoens setting",
+        "keyMessages": "Nøglebudskaber",
+        "whatYouFilm": "Det skal du optage",
+        "hooks": "hooks",
+        "lines": "manuskriptlinjer",
+        "broll": "B-roll-klip",
+        "seconds": "sek. færdig video",
+        "hooksTitle": "Hooks",
+        "hooksSub": "Optag alle {count}. Vi tester, hvilken der virker bedst.",
+        "hook": "Hook {letter}",
+        "audio": "Lyd",
+        "overlay": "Tekst på skærmen",
+        "reference": "Referencebillede til {name}",
+        "linesTitle": "Manuskriptlinjer",
+        "linesSub": "Hver linje er dit take til kameraet, med tilhørende B-roll-klip.",
+        "line": "Linje {number}",
+        "cta": "CTA",
+        "imageFailed": "Billedet er ikke tilgængeligt",
+        "acknowledge": "Jeg har læst den",
+        "acknowledgedOn": "Du bekræftede dette {when}.",
+        "errors": {
+          "declined": "Du afviste denne brief.",
+          "generic": "Det virkede ikke. Prøv igen."
+        },
+        "decline": {
+          "action": "Afvis dette job",
+          "title": "Afvis dette job",
+          "body": "Fortæl bureauet hvorfor. Du bliver fjernet fra jobbet.",
+          "reason": "Din årsag",
+          "required": "Angiv en årsag.",
+          "tooLong": "Højst {max} tegn.",
+          "next": "Fortsæt",
+          "cancel": "Annuller",
+          "back": "Tilbage",
+          "confirmTitle": "Er du sikker?",
+          "confirmBody": "Bureauet får besked, og du bliver fjernet fra jobbet. Det kan ikke fortrydes.",
+          "confirm": "Ja, afvis"
+        }
       }
     },
     "unavailable": "Denne creator er ikke længere tilgængelig."

@@ -1415,6 +1415,15 @@
       "errors": {
         "loadFailed": "Ni uspelo učitajti nastanjeení.",
         "saveFailed": "Ni uspelo spremiti nastanjeení."
+      },
+      "handoff": {
+        "title": "Datumi briefa",
+        "hint": "Početni datumi za svaki brief. Svaki val i svako slanje mogu ih promijeniti.",
+        "ack": "Potvrda u roku od",
+        "film": "Snimi do",
+        "upload": "Učitaj do",
+        "workingDays": "radnih dana",
+        "daysBefore": "dana prije objave"
       }
     },
     "files": {
@@ -2821,6 +2830,82 @@
         "picture": "Slika {number}",
         "hookPicture": "Slika uz udicu {letter}",
         "linePicture": "Slika uz redak {number}"
+      },
+      "handoff": {
+        "label": "Brief",
+        "chip": {
+          "ready": "Spreman za slanje",
+          "notReady": "Nije spreman",
+          "sent": "Brief poslan",
+          "viewed": "Pregledan",
+          "acknowledged": "Potvrđen",
+          "overdue": "Kasni",
+          "declined": "Odbijen"
+        },
+        "updatePending": "Ažuriranje čeka",
+        "reasonNotAccepted": "Kreator još nije rekao da.",
+        "reasonClientCreator": "Brend još nije odobrio ovog kreatora.",
+        "reasonNoScripts": "Ovaj kreator još nema skriptu.",
+        "reasonScripts": "Brend mora odobriti svaku skriptu.",
+        "reasonAlreadySent": "Brief je već poslan.",
+        "reasonDeclined": "Kreator je odbio.",
+        "reasonUnavailable": "Kreator nije dostupan.",
+        "datesLine": "Potvrdi do {ack} · Snimi do {film} · Učitaj do {upload}",
+        "declinedWhy": "Razlog: {reason}",
+        "declinedPlain": "Kreator je odbio brief.",
+        "send": "Pošalji brief",
+        "sendAgain": "Pošalji ponovno",
+        "sendUpdate": "Pošalji ažuriranje",
+        "changeDates": "Promijeni datume",
+        "sent": "Brief poslan kreatoru {name}.",
+        "sentAgain": "Brief je poslan ponovno.",
+        "updateSent": "Ažurirani brief je poslan.",
+        "datesSaved": "Datumi promijenjeni za {name}.",
+        "warnHoldEnds": "Drugi brend drži ovog kreatora, ali rezervacija završava prije snimanja.",
+        "warnBlockedDates": "Kreator je označio ove dane kao zauzete:",
+        "dialog": {
+          "title": "Pošalji brief kreatoru {name}",
+          "who": "{name} dobiva obavijest, a skripte u nastavku odlaze onako kako ih je brend odobrio.",
+          "scripts": "Skripte koje će biti poslane",
+          "scriptLine": "Skripta {number}, verzija {version}",
+          "notApproved": "Još nije odobrena.",
+          "englishOnly": "Nema teksta na jeziku: {languages}. Kreator dobiva samo engleski.",
+          "dates": "Datumi za ovog kreatora",
+          "sendAnyway": "Ipak pošalji"
+        },
+        "datesDialog": {
+          "title": "Promijeni datume za {name}",
+          "submit": "Spremi datume"
+        },
+        "dates": {
+          "ack": "Potvrdi do",
+          "film": "Snimi do",
+          "upload": "Učitaj do",
+          "past": "Ovaj datum je u prošlosti.",
+          "order": "Datumi moraju biti ovim redom: potvrda, snimanje, učitavanje.",
+          "required": "Odaberi datum."
+        },
+        "panel": {
+          "title": "Datumi za kreatore",
+          "subtitle": "Koriste se za svaki brief poslan iz ovog vala, osim ako ih ne promijeniš pri slanju.",
+          "ackHint": "Ostavi prazno za primjenu pravila iz Postavki.",
+          "notes": "Bilješke za kreatore",
+          "notesHint": "Običan tekst. Svaki brief poslan nakon spremanja dobiva ove bilješke.",
+          "save": "Spremi",
+          "saved": "Spremljeno"
+        },
+        "errors": {
+          "notReady": "Ovaj kreator nije spreman: brend mora odobriti kreatora i svaku skriptu.",
+          "alreadySent": "Brief je već poslan ovom kreatoru.",
+          "notSent": "Ovom kreatoru još nije poslan nijedan brief.",
+          "declined": "Kreator je odbio ovaj brief.",
+          "exclusive": "Drugi brend ima ekskluzivu na ovog kreatora za ove datume, pa se brief ne može poslati.",
+          "warnings": "Potvrdi da želiš poslati unatoč upozorenjima.",
+          "noText": "Ova skripta nema tekst ni na jednom jeziku.",
+          "noUpdate": "Nema novije odobrene skripte za slanje.",
+          "tooSoon": "Brief je poslan upravo sada. Pričekaj nekoliko minuta prije ponovnog slanja.",
+          "locked": "Zaključano otkako je brief poslan."
+        }
       }
     },
     "clientAccess": {

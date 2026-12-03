@@ -200,7 +200,8 @@
       "stale": "En nyare version skickades medan du läste. Den visas nu; det du skrev är sparat.",
       "rate": "För många förfrågningar. Vänta en stund och försök igen.",
       "invalid": "Det gick inte att spara. Kontrollera vad du skrev.",
-      "failed": "Inte sparat. Kontrollera anslutningen och försök igen."
+      "failed": "Inte sparat. Kontrollera anslutningen och försök igen.",
+      "locked": "Det här svaret låstes när byrån skickade briefen till kreatören. Det kan inte längre ändras."
     }
   },
   "comments": {

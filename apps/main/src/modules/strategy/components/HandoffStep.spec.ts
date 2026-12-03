@@ -1,0 +1,354 @@
+/**
+ * PL-6.2 — "Sending the brief" on the Creators step: the word on each card for each state, who sees the four buttons (admin and
+ * manager only, and only with the hand-off on), the send dialog (scripts, the language note, three dates, the exclusivity refusal,
+ * the "send anyway" step), "Change dates", the wave's "Dates for creators" and "Notes for creators", the declined reason for an
+ * admin, and that with the hand-off off the step has exactly the nodes it had before.
+ */
+import type { HandoffPreview, WaveCreatorHandoff, WaveCreatorsData } from '@catalyst/api-client'
+import { ApiError } from '@catalyst/api-client'
+import { flushPromises } from '@vue/test-utils'
+import { defineComponent, h } from 'vue'
+import { VLayout } from 'vuetify/components'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+
+vi.mock('../api/strategy.api', () => ({
+  strategyApi: {
+    listPersonas: vi.fn(),
+    creators: vi.fn(),
+    scripts: vi.fn(),
+    listNotes: vi.fn(),
+    handoffSettings: vi.fn(),
+    updateHandoffSettings: vi.fn(),
+    briefPreview: vi.fn(),
+    sendBrief: vi.fn(),
+    resendBrief: vi.fn(),
+    sendBriefUpdate: vi.fn(),
+    changeBriefDates: vi.fn(),
+  },
+}))
+vi.mock('@/modules/waves/api/waves.api', () => ({
+  wavesApi: { campaignOptions: vi.fn(), update: vi.fn(), createCampaign: vi.fn() },
+}))
+
+import { strategyApi } from '../api/strategy.api'
+import { makeCreatorMarket, makeCreatorsData, makeSlot, SLOT_ID } from '../creatorsTestKit'
+import {
+  BRAND_ULID,
+  makePersona,
+  makeSummary,
+  makeWave,
+  mkt,
+  mountStrategy,
+  overlay,
+  overlayText,
+  WAVE_ULID,
+} from '../strategyTestKit'
+import CreatorsStep from './CreatorsStep.vue'
+
+const ROUTE = `/brands/${BRAND_ULID}/waves/${WAVE_ULID}/strategy/creators`
+type Role = 'agency_admin' | 'agency_manager' | 'agency_staff'
+
+const Host = defineComponent({
+  props: { summary: { type: Object, required: true }, wave: { type: Object, required: true } },
+  setup(props) {
+    return () =>
+      h(VLayout, null, () =>
+        h(CreatorsStep, { summary: props.summary as never, wave: props.wave as never }),
+      )
+  },
+})
+
+const D = { acknowledge_by: '2099-05-03', film_by: '2099-05-20', upload_by: '2099-05-22' }
+const ho = (over: Partial<WaveCreatorHandoff>): WaveCreatorHandoff =>
+  ({ state: 'not_sent', ready: false, reasons: [], ...over }) as WaveCreatorHandoff
+const acc = { status: 'confirmed', detail: 'contracted' } as const
+
+function data(): WaveCreatorsData {
+  return makeCreatorsData([
+    makeCreatorMarket('SK', [
+      makeSlot(1, { ...acc, handoff: ho({ ready: true }) }),
+      makeSlot(2, { ...acc, handoff: ho({ ready: false, reasons: ['scripts_not_approved'] }) }),
+      makeSlot(3, { ...acc, handoff: ho({ state: 'sent', dates: D }) }),
+      makeSlot(4, { ...acc, handoff: ho({ state: 'viewed', dates: D }) }),
+      makeSlot(5, {
+        ...acc,
+        handoff: ho({ state: 'acknowledged', dates: D, update_pending: true }),
+      }),
+      makeSlot(6, { ...acc, handoff: ho({ state: 'overdue', dates: D }) }),
+      makeSlot(7, {
+        ...acc,
+        handoff: ho({ state: 'declined', dates: D, decline_reason: 'I am away that week' }),
+      }),
+    ]),
+  ])
+}
+
+function dataWithoutNode(): WaveCreatorsData {
+  return makeCreatorsData([makeCreatorMarket('SK', [makeSlot(1, { ...acc })])])
+}
+
+const preview = (over: Partial<HandoffPreview> = {}): HandoffPreview => ({
+  slot: SLOT_ID(1),
+  creator: { name: 'Creator 1' },
+  ready: true,
+  reasons: [],
+  scripts: [
+    { number: 1, version: 2, approved: true, has_text: true, languages_missing: [] },
+    { number: 2, version: 1, approved: true, has_text: true, languages_missing: ['sk'] },
+  ],
+  dates: { ack_due_on: '2099-05-03', film_due_on: '2099-05-20', upload_due_on: '2099-05-22' },
+  notes: null,
+  blocked: null,
+  warnings: [],
+  ...over,
+})
+
+async function mountStep(role: Role, handoff: boolean | undefined, d = data()) {
+  vi.mocked(strategyApi.listPersonas).mockResolvedValue({ data: [makePersona(1, 'SK')] })
+  vi.mocked(strategyApi.creators).mockResolvedValue({ data: d })
+  vi.mocked(strategyApi.scripts).mockResolvedValue({ data: { rail: null } } as never)
+  vi.mocked(strategyApi.handoffSettings).mockResolvedValue({
+    data: {
+      ack_by_on: null,
+      film_by_on: '2099-05-20',
+      upload_by_on: '2099-05-22',
+      creator_notes: null,
+      stored: false,
+    },
+  })
+  const w = await mountStrategy(
+    Host,
+    { summary: makeSummary({ markets: [mkt('SK', 1)] }), wave: makeWave({}) },
+    { role, route: ROUTE, handoff },
+  )
+  await flushPromises()
+  return w
+}
+
+async function click(selector: string): Promise<void> {
+  const el = overlay(selector)
+  if (el === null) throw new Error(`no ${selector}`)
+  el.click()
+  await flushPromises()
+}
+
+describe('Sending the brief (PL-6.2): the cards', () => {
+  beforeEach(() => vi.clearAllMocks())
+  afterEach(() => {
+    document.body.innerHTML = ''
+  })
+
+  it('each state has its own word', async () => {
+    const w = await mountStep('agency_admin', true)
+    const word = (n: number): string =>
+      w.get(`[data-test="creator-handoff-chip-${SLOT_ID(n)}"]`).text()
+    expect(word(1)).toBe('Ready to send')
+    expect(word(2)).toBe('Not ready')
+    expect(word(3)).toBe('Brief sent')
+    expect(word(4)).toBe('Viewed')
+    expect(word(5)).toBe('Acknowledged')
+    expect(word(6)).toBe('Overdue')
+    expect(word(7)).toBe('Declined')
+  })
+
+  it('a not-ready creator says why, in plain words', async () => {
+    const w = await mountStep('agency_admin', true)
+    expect(w.get(`[data-test="creator-handoff-reasons-${SLOT_ID(2)}"]`).text()).toContain(
+      'The brand must approve every script.',
+    )
+  })
+
+  it('admin and manager get the buttons the state allows', async () => {
+    for (const role of ['agency_admin', 'agency_manager'] as const) {
+      const w = await mountStep(role, true)
+      const has = (kind: string, n: number): boolean =>
+        w.find(`[data-test="creator-handoff-${kind}-${SLOT_ID(n)}"]`).exists()
+      expect(has('send', 1)).toBe(true)
+      expect(has('send', 2)).toBe(false)
+      expect(has('again', 3)).toBe(true)
+      expect(has('change-dates', 3)).toBe(true)
+      expect(has('again', 5)).toBe(false)
+      expect(has('update', 5)).toBe(true)
+      expect(has('update-pending', 5)).toBe(true)
+      expect(has('again', 7)).toBe(false)
+    }
+  })
+
+  it('staff see the state and none of the four buttons', async () => {
+    const w = await mountStep('agency_staff', true)
+    expect(w.find(`[data-test="creator-handoff-chip-${SLOT_ID(3)}"]`).exists()).toBe(true)
+    for (const [kind, n] of [
+      ['send', 1],
+      ['again', 3],
+      ['update', 5],
+      ['change-dates', 3],
+    ] as const) {
+      expect(w.find(`[data-test="creator-handoff-${kind}-${SLOT_ID(n)}"]`).exists()).toBe(false)
+    }
+    // The "Update waiting" mark is state, not a button: staff still read it.
+    expect(w.find(`[data-test="creator-handoff-update-pending-${SLOT_ID(5)}"]`).exists()).toBe(true)
+  })
+
+  it('the creator’s reason shows when the server sent it, as text', async () => {
+    const w = await mountStep('agency_admin', true)
+    expect(w.get(`[data-test="creator-handoff-declined-${SLOT_ID(7)}"]`).text()).toContain(
+      'I am away that week',
+    )
+    const staff = await mountStep(
+      'agency_staff',
+      true,
+      (() => {
+        const d = data()
+        for (const m of d.markets)
+          for (const s of m.slots) if (s.handoff) delete s.handoff.decline_reason
+        return d
+      })(),
+    )
+    expect(staff.get(`[data-test="creator-handoff-declined-${SLOT_ID(7)}"]`).text()).not.toContain(
+      'I am away',
+    )
+  })
+
+  it('with the hand-off off the step has the same DOM as with the key absent, and asks for nothing', async () => {
+    const off = await mountStep('agency_admin', false, dataWithoutNode())
+    const absent = await mountStep('agency_admin', undefined, dataWithoutNode())
+    const settled = (html: string): string => html.replace(/ transition: none;/g, '')
+    expect(settled(off.html())).toBe(settled(absent.html()))
+    expect(off.find('[data-test^="creator-handoff"]').exists()).toBe(false)
+    expect(off.find('[data-test="handoff-panel"]').exists()).toBe(false)
+    expect(strategyApi.handoffSettings).not.toHaveBeenCalled()
+    expect(strategyApi.briefPreview).not.toHaveBeenCalled()
+  })
+})
+
+describe('Sending the brief (PL-6.2): the dialog', () => {
+  beforeEach(() => vi.clearAllMocks())
+  afterEach(() => {
+    document.body.innerHTML = ''
+  })
+
+  async function openSend(p: HandoffPreview = preview()) {
+    vi.mocked(strategyApi.briefPreview).mockResolvedValue({ data: p })
+    const w = await mountStep('agency_admin', true)
+    await w.get(`[data-test="creator-handoff-send-${SLOT_ID(1)}"]`).trigger('click')
+    await flushPromises()
+    return w
+  }
+
+  it('lists the scripts with the English-only note on the one missing a language, and has no contract wording', async () => {
+    await openSend()
+    expect(overlay('[data-test="handoff-script-1"]')).not.toBeNull()
+    expect(overlay('[data-test="handoff-language-note-1"]')).toBeNull()
+    expect(overlay('[data-test="handoff-language-note-2"]')?.textContent).toMatch(
+      /No Slovak text\. The creator receives English only\./,
+    )
+    expect(overlayText().toLowerCase()).not.toMatch(/contract|sign|payment/)
+    expect(overlay('[data-test="handoff-date-ack"]')).not.toBeNull()
+    expect(overlay('[data-test="handoff-date-film"]')).not.toBeNull()
+    expect(overlay('[data-test="handoff-date-upload"]')).not.toBeNull()
+  })
+
+  it('sends with the three dates and no acknowledge flag when there is no warning', async () => {
+    vi.mocked(strategyApi.sendBrief).mockResolvedValue({ data: data() })
+    await openSend()
+    await click('[data-test="handoff-submit"]')
+    expect(strategyApi.sendBrief).toHaveBeenCalledTimes(1)
+    const payload = vi.mocked(strategyApi.sendBrief).mock.calls[0]![2]
+    expect(payload).toEqual({
+      ack_due_on: '2099-05-03',
+      film_due_on: '2099-05-20',
+      upload_due_on: '2099-05-22',
+    })
+    expect(
+      overlay('[data-test="handoff-dialog"] .v-overlay__content')?.style.display ?? 'none',
+    ).toBe('none')
+  })
+
+  it('an exclusivity block is a plain refusal: no way to send', async () => {
+    await openSend(preview({ blocked: 'handoff.exclusive_elsewhere' }))
+    expect(overlay('[data-test="handoff-blocked"]')).not.toBeNull()
+    const submit = overlay('[data-test="handoff-submit"]') as HTMLButtonElement | null
+    expect(submit === null || submit.disabled).toBe(true)
+    submit?.click()
+    await flushPromises()
+    expect(strategyApi.sendBrief).not.toHaveBeenCalled()
+  })
+
+  it('a warning needs the "Send anyway" step and then sends with the acknowledgement', async () => {
+    vi.mocked(strategyApi.sendBrief).mockResolvedValue({ data: data() })
+    await openSend(preview({ warnings: [{ code: 'exclusive_hold_ends_before_film' } as never] }))
+    expect(overlay('[data-test="handoff-warnings"]')).not.toBeNull()
+    expect(overlay('[data-test="handoff-submit"]')?.textContent).toMatch(/Send anyway/)
+    await click('[data-test="handoff-submit"]')
+    expect(vi.mocked(strategyApi.sendBrief).mock.calls[0]![2]).toMatchObject({
+      acknowledge_warnings: true,
+    })
+  })
+
+  it('a warning the server finds on a changed date turns the button into "Send anyway" and sends nothing yet', async () => {
+    vi.mocked(strategyApi.sendBrief).mockRejectedValueOnce(
+      new ApiError({
+        status: 409,
+        code: 'handoff.warnings_unacknowledged',
+        message: 'x',
+        details: [
+          {
+            code: 'handoff.warnings_unacknowledged',
+            meta: { warnings: [{ code: 'blocked_dates', blocks: [] }] },
+          },
+        ],
+        raw: null,
+      } as never),
+    )
+    await openSend()
+    await click('[data-test="handoff-submit"]')
+    expect(overlay('[data-test="handoff-warnings"]')).not.toBeNull()
+    expect(overlay('[data-test="handoff-submit"]')?.textContent).toMatch(/Send anyway/)
+  })
+
+  it('"Change dates" sends only the dates that changed, and nothing when none did', async () => {
+    vi.mocked(strategyApi.changeBriefDates).mockResolvedValue({ data: data() })
+    const w = await mountStep('agency_admin', true)
+    await w.get(`[data-test="creator-handoff-change-dates-${SLOT_ID(3)}"]`).trigger('click')
+    await flushPromises()
+    await click('[data-test="handoff-submit"]')
+    expect(strategyApi.changeBriefDates).not.toHaveBeenCalled()
+    expect(strategyApi.briefPreview).not.toHaveBeenCalled()
+  })
+})
+
+describe('Sending the brief (PL-6.2): dates and notes for the wave', () => {
+  beforeEach(() => vi.clearAllMocks())
+  afterEach(() => {
+    document.body.innerHTML = ''
+  })
+
+  it('shows "Dates for creators" and "Notes for creators", and saves only the field that changed', async () => {
+    vi.mocked(strategyApi.updateHandoffSettings).mockResolvedValue({
+      data: {
+        ack_by_on: null,
+        film_by_on: '2099-05-20',
+        upload_by_on: '2099-05-22',
+        creator_notes: 'Film outdoors',
+        stored: true,
+      },
+    })
+    const w = await mountStep('agency_admin', true)
+    expect(w.get('[data-test="handoff-panel"]').text()).toContain('Dates for creators')
+    expect(w.get('[data-test="handoff-panel"]').text()).toContain('Notes for creators')
+    const notes = w.get('[data-test="handoff-panel-notes"] textarea')
+    await notes.setValue('Film outdoors')
+    await w.get('[data-test="handoff-panel-save"]').trigger('click')
+    await flushPromises()
+    expect(strategyApi.updateHandoffSettings).toHaveBeenCalledTimes(1)
+    expect(vi.mocked(strategyApi.updateHandoffSettings).mock.calls[0]![1]).toEqual({
+      creator_notes: 'Film outdoors',
+    })
+  })
+
+  it('staff can read them but not save', async () => {
+    const w = await mountStep('agency_staff', true)
+    const save = w.find('[data-test="handoff-panel-save"]')
+    expect(save.exists() ? (save.element as HTMLButtonElement).disabled : true).toBe(true)
+  })
+})

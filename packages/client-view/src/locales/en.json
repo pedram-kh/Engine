@@ -200,7 +200,8 @@
       "stale": "A newer version was sent while you were reading. It is shown now; what you typed is kept.",
       "rate": "Too many requests. Wait a moment and try again.",
       "invalid": "That could not be saved. Check what you typed.",
-      "failed": "Not saved. Check your connection and try again."
+      "failed": "Not saved. Check your connection and try again.",
+      "locked": "This answer was locked when the agency sent the brief to the creator. It can no longer be changed."
     }
   },
   "comments": {

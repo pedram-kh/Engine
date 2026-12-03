@@ -200,7 +200,8 @@
       "stale": "Počas čítania bola odoslaná novšia verzia. Zobrazuje sa teraz; to, čo ste napísali, zostalo zachované.",
       "rate": "Príliš veľa požiadaviek. Chvíľu počkajte a skúste to znova.",
       "invalid": "Nepodarilo sa uložiť. Skontrolujte, čo ste napísali.",
-      "failed": "Neuložené. Skontrolujte pripojenie a skúste to znova."
+      "failed": "Neuložené. Skontrolujte pripojenie a skúste to znova.",
+      "locked": "Táto odpoveď bola uzamknutá, keď agentúra odoslala brief tvorcovi. Už sa nedá zmeniť."
     }
   },
   "comments": {

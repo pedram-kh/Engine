@@ -639,7 +639,77 @@
         "invitedAs": "Jūs esat uzaicināts kā kandidāts kampaņai {campaign}, ja zīmols apstiprinās.",
         "acceptedToast": "Paldies. Jūs esat sarakstā kā kandidāts. Mēs paziņosim, kad zīmols būs izlēmis.",
         "notSelectedTitle": "Jūs netikāt izvēlēts šai kampaņai",
-        "noteLabel": "Aģentūras ziņa"
+        "noteLabel": "Aģentūras ziņa",
+        "confirmed": "Apstiprināts",
+        "confirmedNotice": "Esat apstiprināts kampaņai {campaign}. Jūsu brīfs ir gatavs.",
+        "openBrief": "Atvērt brīfu"
+      },
+      "brief": {
+        "back": "Atpakaļ",
+        "notFound": "Šeit nav brīfa.",
+        "loadFailed": "Brīfu neizdevās ielādēt.",
+        "retry": "Mēģināt vēlreiz",
+        "title": "Jūsu brīfs kampaņai {campaign}",
+        "sentOn": "Nosūtīts {when}",
+        "chip": {
+          "confirmed": "Apstiprināts",
+          "acknowledged": "Apstiprināta saņemšana",
+          "declined": "Noraidīts"
+        },
+        "updatedBanner": "Aģentūra nosūtīja atjauninājumu. Mainītie scenāriji ir atzīmēti.",
+        "declinedNotice": "Jūs noraidījāt šo brīfu.",
+        "dates": {
+          "title": "Jūsu datumi",
+          "ack": "Apstiprināt līdz",
+          "film": "Nofilmēt līdz",
+          "upload": "Augšupielādēt līdz",
+          "zone": "Dienas jūsu laika joslā: {zone}",
+          "changed": "aģentūra mainīja datumus"
+        },
+        "notes": "Aģentūras piezīmes",
+        "script": "Scenārijs {number}",
+        "updatedMark": "Atjaunināts",
+        "theBrief": "Brīfs",
+        "whoYouAre": "Kas jūs esat šajā video",
+        "story": "Stāsts",
+        "setting": "Video vide",
+        "keyMessages": "Galvenie vēstījumi",
+        "whatYouFilm": "Ko jūs filmēsiet",
+        "hooks": "āķu",
+        "lines": "scenārija rindu",
+        "broll": "B-roll kadru",
+        "seconds": "s gatavā video",
+        "hooksTitle": "Āķi",
+        "hooksSub": "Nofilmējiet visus {count}. Mēs pārbaudīsim, kurš darbojas vislabāk.",
+        "hook": "Āķis {letter}",
+        "audio": "Skaņa",
+        "overlay": "Teksts ekrānā",
+        "reference": "Atsauces attēls: {name}",
+        "linesTitle": "Scenārija rindas",
+        "linesSub": "Katra rinda ir jūsu kadrs kamerā ar tai piederošajiem B-roll kadriem.",
+        "line": "Rinda {number}",
+        "cta": "CTA",
+        "imageFailed": "Attēls nav pieejams",
+        "acknowledge": "Esmu izlasījis",
+        "acknowledgedOn": "Jūs to apstiprinājāt {when}.",
+        "errors": {
+          "declined": "Jūs noraidījāt šo brīfu.",
+          "generic": "Neizdevās. Lūdzu, mēģiniet vēlreiz."
+        },
+        "decline": {
+          "action": "Noraidīt šo darbu",
+          "title": "Noraidīt šo darbu",
+          "body": "Pastāstiet aģentūrai, kāpēc. Jūs tiksiet noņemts no šī darba.",
+          "reason": "Jūsu iemesls",
+          "required": "Lūdzu, norādiet iemeslu.",
+          "tooLong": "Ne vairāk kā {max} rakstzīmes.",
+          "next": "Turpināt",
+          "cancel": "Atcelt",
+          "back": "Atpakaļ",
+          "confirmTitle": "Vai esat pārliecināts?",
+          "confirmBody": "Aģentūra saņem paziņojumu, un jūs tiekat noņemts no šī darba. To nevar atsaukt.",
+          "confirm": "Jā, noraidīt"
+        }
       }
     },
     "unavailable": "Šis satura veidotājs vairs nav pieejams."

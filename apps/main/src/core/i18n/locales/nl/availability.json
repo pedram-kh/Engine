@@ -53,7 +53,8 @@
       "personal": "Persoonlijk",
       "exclusive_contract": "Exclusief contract",
       "assignment_auto": "Vanuit campagne",
-      "other": "Overig"
+      "other": "Overig",
+      "campaign_work": "Campagnewerk"
     },
     "weekday": {
       "MO": "Ma",
@@ -99,6 +100,12 @@
     },
     "legend": {
       "today": "Vandaag"
+    },
+    "agencyKind": {
+      "campaign_work": "Werkt aan een andere campagne"
+    },
+    "campaignWork": {
+      "notice": "Deze afspraak komt uit je brief. Stuur de agency een bericht om de datums te wijzigen."
     }
   }
 }

@@ -1415,6 +1415,15 @@
       "errors": {
         "loadFailed": "Failed to load settings.",
         "saveFailed": "Failed to save settings."
+      },
+      "handoff": {
+        "title": "Datele briefului",
+        "hint": "Datele de pornire pentru fiecare brief. Fiecare val și fiecare trimitere le pot schimba.",
+        "ack": "Confirmă în",
+        "film": "Filmează până la",
+        "upload": "Încarcă până la",
+        "workingDays": "zile lucrătoare",
+        "daysBefore": "zile înainte de lansare"
       }
     },
     "files": {
@@ -2821,6 +2830,82 @@
         "picture": "Imaginea {number}",
         "hookPicture": "Imagine la cârligul {letter}",
         "linePicture": "Imagine la rândul {number}"
+      },
+      "handoff": {
+        "label": "Brief",
+        "chip": {
+          "ready": "Gata de trimis",
+          "notReady": "Nu e gata",
+          "sent": "Brief trimis",
+          "viewed": "Vizualizat",
+          "acknowledged": "Confirmat",
+          "overdue": "Întârziat",
+          "declined": "Refuzat"
+        },
+        "updatePending": "Actualizare în așteptare",
+        "reasonNotAccepted": "Creatorul nu a spus încă da.",
+        "reasonClientCreator": "Brandul nu a aprobat încă acest creator.",
+        "reasonNoScripts": "Acest creator nu are încă un scenariu.",
+        "reasonScripts": "Brandul trebuie să aprobe fiecare scenariu.",
+        "reasonAlreadySent": "Brieful a fost deja trimis.",
+        "reasonDeclined": "Creatorul a refuzat.",
+        "reasonUnavailable": "Creatorul nu este disponibil.",
+        "datesLine": "Confirmă până la {ack} · Filmează până la {film} · Încarcă până la {upload}",
+        "declinedWhy": "Motiv: {reason}",
+        "declinedPlain": "Creatorul a refuzat brieful.",
+        "send": "Trimite brieful",
+        "sendAgain": "Trimite din nou",
+        "sendUpdate": "Trimite actualizarea",
+        "changeDates": "Schimbă datele",
+        "sent": "Brief trimis către {name}.",
+        "sentAgain": "Brieful a fost retrimis.",
+        "updateSent": "Brieful actualizat a fost trimis.",
+        "datesSaved": "Datele au fost schimbate pentru {name}.",
+        "warnHoldEnds": "Alt brand ține rezervat acest creator, dar rezervarea se termină înainte de filmare.",
+        "warnBlockedDates": "Creatorul a marcat aceste zile ca ocupate:",
+        "dialog": {
+          "title": "Trimite brieful către {name}",
+          "who": "{name} este înștiințat, iar scenariile de mai jos pleacă așa cum le-a aprobat brandul.",
+          "scripts": "Scenarii care vor fi trimise",
+          "scriptLine": "Scenariul {number}, versiunea {version}",
+          "notApproved": "Încă neaprobat.",
+          "englishOnly": "Fără text în {languages}. Creatorul primește doar engleza.",
+          "dates": "Datele pentru acest creator",
+          "sendAnyway": "Trimite oricum"
+        },
+        "datesDialog": {
+          "title": "Schimbă datele pentru {name}",
+          "submit": "Salvează datele"
+        },
+        "dates": {
+          "ack": "Confirmă până la",
+          "film": "Filmează până la",
+          "upload": "Încarcă până la",
+          "past": "Această dată este în trecut.",
+          "order": "Datele trebuie să fie în această ordine: confirmare, filmare, încărcare.",
+          "required": "Alege o dată."
+        },
+        "panel": {
+          "title": "Date pentru creatori",
+          "subtitle": "Se folosesc pentru fiecare brief trimis din acest val, dacă nu le schimbi la trimitere.",
+          "ackHint": "Lasă gol pentru a folosi regula din Setări.",
+          "notes": "Note pentru creatori",
+          "notesHint": "Text simplu. Fiecare brief trimis după salvare primește aceste note.",
+          "save": "Salvează",
+          "saved": "Salvat"
+        },
+        "errors": {
+          "notReady": "Acest creator nu este gata: brandul trebuie să aprobe creatorul și fiecare scenariu.",
+          "alreadySent": "Brieful a fost deja trimis acestui creator.",
+          "notSent": "Acestui creator nu i s-a trimis încă niciun brief.",
+          "declined": "Creatorul a refuzat acest brief.",
+          "exclusive": "Alt brand are exclusivitate pe acest creator în aceste date, deci brieful nu poate fi trimis.",
+          "warnings": "Confirmă că vrei să trimiți în ciuda avertismentelor.",
+          "noText": "Acest scenariu nu are text în nicio limbă.",
+          "noUpdate": "Nu există un scenariu aprobat mai nou de trimis.",
+          "tooSoon": "Brieful a fost trimis chiar acum. Așteaptă câteva minute înainte să-l retrimiți.",
+          "locked": "Blocat de când brieful a fost trimis."
+        }
       }
     },
     "clientAccess": {

@@ -53,7 +53,8 @@
       "personal": "Pessoal",
       "exclusive_contract": "Contrato exclusivo",
       "assignment_auto": "De campanha",
-      "other": "Outro"
+      "other": "Outro",
+      "campaign_work": "Trabalho de campanha"
     },
     "weekday": {
       "MO": "Seg",
@@ -99,6 +100,12 @@
     },
     "legend": {
       "today": "Hoje"
+    },
+    "agencyKind": {
+      "campaign_work": "A trabalhar noutra campanha"
+    },
+    "campaignWork": {
+      "notice": "Esta entrada vem do seu briefing. Para alterar as datas, escreva à agência."
     }
   }
 }

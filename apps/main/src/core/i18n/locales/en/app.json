@@ -1453,6 +1453,15 @@
       "errors": {
         "loadFailed": "Failed to load settings.",
         "saveFailed": "Failed to save settings."
+      },
+      "handoff": {
+        "title": "Brief dates",
+        "hint": "Starting dates for every brief. Each wave and each send can change them.",
+        "ack": "Acknowledge within",
+        "film": "Film by",
+        "upload": "Upload by",
+        "workingDays": "working days",
+        "daysBefore": "days before go-live"
       }
     },
     "creatorErased": "Deleted creator",
@@ -2821,6 +2830,82 @@
         "picture": "Picture {number}",
         "hookPicture": "Picture on hook {letter}",
         "linePicture": "Picture on line {number}"
+      },
+      "handoff": {
+        "label": "Brief",
+        "chip": {
+          "ready": "Ready to send",
+          "notReady": "Not ready",
+          "sent": "Brief sent",
+          "viewed": "Viewed",
+          "acknowledged": "Acknowledged",
+          "overdue": "Overdue",
+          "declined": "Declined"
+        },
+        "updatePending": "Update waiting",
+        "reasonNotAccepted": "The creator has not said yes yet.",
+        "reasonClientCreator": "The brand has not approved this creator.",
+        "reasonNoScripts": "This creator has no script yet.",
+        "reasonScripts": "The brand must approve every script.",
+        "reasonAlreadySent": "The brief was already sent.",
+        "reasonDeclined": "The creator declined.",
+        "reasonUnavailable": "The creator is not available.",
+        "datesLine": "Acknowledge by {ack} · Film by {film} · Upload by {upload}",
+        "declinedWhy": "Reason: {reason}",
+        "declinedPlain": "The creator declined the brief.",
+        "send": "Send brief",
+        "sendAgain": "Send again",
+        "sendUpdate": "Send update",
+        "changeDates": "Change dates",
+        "sent": "Brief sent to {name}.",
+        "sentAgain": "The brief was sent again.",
+        "updateSent": "The updated brief was sent.",
+        "datesSaved": "Dates changed for {name}.",
+        "warnHoldEnds": "Another brand holds this creator, but the hold ends before filming.",
+        "warnBlockedDates": "The creator marked these days as busy:",
+        "dialog": {
+          "title": "Send the brief to {name}",
+          "who": "{name} is told, and the scripts below go out as the brand approved them.",
+          "scripts": "Scripts that will go",
+          "scriptLine": "Script {number}, version {version}",
+          "notApproved": "Not approved yet.",
+          "englishOnly": "No {languages} text. The creator receives English only.",
+          "dates": "Dates for this creator",
+          "sendAnyway": "Send anyway"
+        },
+        "datesDialog": {
+          "title": "Change dates for {name}",
+          "submit": "Save dates"
+        },
+        "dates": {
+          "ack": "Acknowledge by",
+          "film": "Film by",
+          "upload": "Upload by",
+          "past": "This date is in the past.",
+          "order": "The dates must be in this order: acknowledge, film, upload.",
+          "required": "Choose a date."
+        },
+        "panel": {
+          "title": "Dates for creators",
+          "subtitle": "Used for every brief sent from this wave, unless you change them when sending.",
+          "ackHint": "Leave empty to use the rule in Settings.",
+          "notes": "Notes for creators",
+          "notesHint": "Plain text. Every brief sent after you save gets these notes.",
+          "save": "Save",
+          "saved": "Saved"
+        },
+        "errors": {
+          "notReady": "This creator is not ready: the brand must approve the creator and every script.",
+          "alreadySent": "The brief was already sent to this creator.",
+          "notSent": "No brief has been sent to this creator yet.",
+          "declined": "The creator declined this brief.",
+          "exclusive": "Another brand holds this creator exclusively for these dates, so the brief cannot be sent.",
+          "warnings": "Please confirm that you want to send despite the warnings.",
+          "noText": "This script has no text in any language.",
+          "noUpdate": "There is no newer approved script to send.",
+          "tooSoon": "The brief was sent a moment ago. Wait a few minutes before sending it again.",
+          "locked": "Locked since the brief was sent."
+        }
       }
     },
     "clientAccess": {

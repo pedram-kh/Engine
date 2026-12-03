@@ -1415,6 +1415,15 @@
       "errors": {
         "loadFailed": "Failed to load settings.",
         "saveFailed": "Failed to save settings."
+      },
+      "handoff": {
+        "title": "Dátaí giorrúcháin",
+        "hint": "Dátaí tosaigh do gach giorrúchán. Féadann gach tonn agus gach seoladh iad a athrú.",
+        "ack": "Deimhnigh laistigh de",
+        "film": "Scannánaigh faoi",
+        "upload": "Uaslódáil faoi",
+        "workingDays": "lá oibre",
+        "daysBefore": "lá roimh an seoladh beo"
       }
     },
     "files": {
@@ -2821,6 +2830,82 @@
         "picture": "Pictiúr {number}",
         "hookPicture": "Pictiúr ag corrmhaisiú {letter}",
         "linePicture": "Pictiúr ar líne {number}"
+      },
+      "handoff": {
+        "label": "Giorrúchán",
+        "chip": {
+          "ready": "Réidh le seoladh",
+          "notReady": "Níl sé réidh",
+          "sent": "Seoladh an giorrúchán",
+          "viewed": "Féachta air",
+          "acknowledged": "Deimhnithe",
+          "overdue": "Thar téarma",
+          "declined": "Diúltaithe"
+        },
+        "updatePending": "Nuashonrú ag fanacht",
+        "reasonNotAccepted": "Níor dhúirt an cruthaitheoir tá fós.",
+        "reasonClientCreator": "Níor cheadaigh an branda an cruthaitheoir seo fós.",
+        "reasonNoScripts": "Níl script ag an gcruthaitheoir seo fós.",
+        "reasonScripts": "Caithfidh an branda gach script a cheadú.",
+        "reasonAlreadySent": "Seoladh an giorrúchán cheana.",
+        "reasonDeclined": "Dhiúltaigh an cruthaitheoir.",
+        "reasonUnavailable": "Níl an cruthaitheoir ar fáil.",
+        "datesLine": "Deimhnigh faoi {ack} · Scannánaigh faoi {film} · Uaslódáil faoi {upload}",
+        "declinedWhy": "Cúis: {reason}",
+        "declinedPlain": "Dhiúltaigh an cruthaitheoir don ghiorrúchán.",
+        "send": "Seol an giorrúchán",
+        "sendAgain": "Seol arís",
+        "sendUpdate": "Seol nuashonrú",
+        "changeDates": "Athraigh dátaí",
+        "sent": "Seoladh an giorrúchán chuig {name}.",
+        "sentAgain": "Seoladh an giorrúchán arís.",
+        "updateSent": "Seoladh an giorrúchán nuashonraithe.",
+        "datesSaved": "Athraíodh na dátaí do {name}.",
+        "warnHoldEnds": "Tá branda eile ag coinneáil an chruthaitheora seo, ach críochnaíonn an coinneáil roimh an scannánú.",
+        "warnBlockedDates": "Mharcáil an cruthaitheoir na laethanta seo mar ghnóthach:",
+        "dialog": {
+          "title": "Seol an giorrúchán chuig {name}",
+          "who": "Cuirtear {name} ar an eolas agus imíonn na scripteanna thíos mar a cheadaigh an branda iad.",
+          "scripts": "Scripteanna a sheolfar",
+          "scriptLine": "Script {number}, leagan {version}",
+          "notApproved": "Níl sé ceadaithe fós.",
+          "englishOnly": "Gan téacs i {languages}. Ní fhaigheann an cruthaitheoir ach Béarla.",
+          "dates": "Dátaí don chruthaitheoir seo",
+          "sendAnyway": "Seol ar aon nós"
+        },
+        "datesDialog": {
+          "title": "Athraigh dátaí do {name}",
+          "submit": "Sábháil dátaí"
+        },
+        "dates": {
+          "ack": "Deimhnigh faoi",
+          "film": "Scannánaigh faoi",
+          "upload": "Uaslódáil faoi",
+          "past": "Tá an dáta seo san am atá caite.",
+          "order": "Caithfidh na dátaí a bheith san ord seo: deimhniú, scannánú, uaslódáil.",
+          "required": "Roghnaigh dáta."
+        },
+        "panel": {
+          "title": "Dátaí do chruthaitheoirí",
+          "subtitle": "Úsáidtear iad do gach giorrúchán a sheoltar ón tonn seo, mura n-athraíonn tú iad agus tú á seoladh.",
+          "ackHint": "Fág folamh chun riail na Socruithe a úsáid.",
+          "notes": "Nótaí do chruthaitheoirí",
+          "notesHint": "Gnáththéacs. Faigheann gach giorrúchán a sheoltar tar éis duit sábháil na nótaí seo.",
+          "save": "Sábháil",
+          "saved": "Sábháilte"
+        },
+        "errors": {
+          "notReady": "Níl an cruthaitheoir seo réidh: caithfidh an branda an cruthaitheoir agus gach script a cheadú.",
+          "alreadySent": "Seoladh an giorrúchán chuig an gcruthaitheoir seo cheana.",
+          "notSent": "Níor seoladh giorrúchán chuig an gcruthaitheoir seo fós.",
+          "declined": "Dhiúltaigh an cruthaitheoir don ghiorrúchán seo.",
+          "exclusive": "Tá eisiachtúlacht ag branda eile ar an gcruthaitheoir seo na dátaí seo, mar sin ní féidir an giorrúchán a sheoladh.",
+          "warnings": "Deimhnigh gur mian leat seoladh d’ainneoin na rabhaidh.",
+          "noText": "Níl téacs sa script seo in aon teanga.",
+          "noUpdate": "Níl script níos nuaí ceadaithe le seoladh.",
+          "tooSoon": "Seoladh an giorrúchán tamall beag ó shin. Fan cúpla nóiméad sula seolfaidh tú arís é.",
+          "locked": "Faoi ghlas ó seoladh an giorrúchán."
+        }
       }
     },
     "clientAccess": {

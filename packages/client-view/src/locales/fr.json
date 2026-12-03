@@ -200,7 +200,8 @@
       "stale": "Une version plus récente a été envoyée pendant votre lecture. Elle s’affiche maintenant ; votre texte est conservé.",
       "rate": "Trop de requêtes. Patientez un instant et réessayez.",
       "invalid": "Enregistrement impossible. Vérifiez ce que vous avez saisi.",
-      "failed": "Non enregistré. Vérifiez votre connexion et réessayez."
+      "failed": "Non enregistré. Vérifiez votre connexion et réessayez.",
+      "locked": "Cette réponse a été verrouillée quand l’agence a envoyé le brief au créateur. Elle ne peut plus être modifiée."
     }
   },
   "comments": {

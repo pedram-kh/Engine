@@ -639,7 +639,77 @@
         "invitedAs": "Zapraszamy Cię jako kandydata do kampanii {campaign}, z zastrzeżeniem zatwierdzenia przez markę.",
         "acceptedToast": "Dziękujemy. Jesteś na liście jako kandydat. Powiemy Ci, gdy marka podejmie decyzję.",
         "notSelectedTitle": "Nie wybrano Cię do tej kampanii",
-        "noteLabel": "Wiadomość od agencji"
+        "noteLabel": "Wiadomość od agencji",
+        "confirmed": "Potwierdzony",
+        "confirmedNotice": "Jesteś potwierdzony dla {campaign}. Twój brief jest gotowy.",
+        "openBrief": "Otwórz brief"
+      },
+      "brief": {
+        "back": "Wstecz",
+        "notFound": "Nie ma tu briefu.",
+        "loadFailed": "Nie udało się wczytać briefu.",
+        "retry": "Spróbuj ponownie",
+        "title": "Twój brief dla {campaign}",
+        "sentOn": "Wysłano {when}",
+        "chip": {
+          "confirmed": "Potwierdzony",
+          "acknowledged": "Przyjęty do wiadomości",
+          "declined": "Odrzucony"
+        },
+        "updatedBanner": "Agencja wysłała aktualizację. Zmienione skrypty są oznaczone.",
+        "declinedNotice": "Odrzucono ten brief.",
+        "dates": {
+          "title": "Twoje terminy",
+          "ack": "Potwierdź do",
+          "film": "Nagraj do",
+          "upload": "Prześlij do",
+          "zone": "Dni w Twojej strefie czasowej: {zone}",
+          "changed": "agencja zmieniła terminy"
+        },
+        "notes": "Uwagi od agencji",
+        "script": "Skrypt {number}",
+        "updatedMark": "Zaktualizowano",
+        "theBrief": "Brief",
+        "whoYouAre": "Kim jesteś w tym filmie",
+        "story": "Historia",
+        "setting": "Miejsce akcji filmu",
+        "keyMessages": "Kluczowe komunikaty",
+        "whatYouFilm": "Co nagrasz",
+        "hooks": "hooków",
+        "lines": "linii skryptu",
+        "broll": "ujęć B-roll",
+        "seconds": "s gotowego filmu",
+        "hooksTitle": "Hooki",
+        "hooksSub": "Nagraj wszystkie {count}. Sprawdzimy, który działa najlepiej.",
+        "hook": "Hook {letter}",
+        "audio": "Dźwięk",
+        "overlay": "Tekst na ekranie",
+        "reference": "Obraz referencyjny dla {name}",
+        "linesTitle": "Linie skryptu",
+        "linesSub": "Każda linia to Twoje ujęcie do kamery wraz z ujęciami B-roll.",
+        "line": "Linia {number}",
+        "cta": "CTA",
+        "imageFailed": "Obraz niedostępny",
+        "acknowledge": "Przeczytałem(-am)",
+        "acknowledgedOn": "Potwierdzono {when}.",
+        "errors": {
+          "declined": "Odrzucono ten brief.",
+          "generic": "To nie zadziałało. Spróbuj ponownie."
+        },
+        "decline": {
+          "action": "Odrzuć to zlecenie",
+          "title": "Odrzuć to zlecenie",
+          "body": "Powiedz agencji dlaczego. Zostaniesz usunięty(-a) z tego zlecenia.",
+          "reason": "Twój powód",
+          "required": "Podaj powód.",
+          "tooLong": "Najwyżej {max} znaków.",
+          "next": "Dalej",
+          "cancel": "Anuluj",
+          "back": "Wstecz",
+          "confirmTitle": "Na pewno?",
+          "confirmBody": "Agencja zostanie powiadomiona, a Ty zostaniesz usunięty(-a) z tego zlecenia. Tego nie można cofnąć.",
+          "confirm": "Tak, odrzuć"
+        }
       }
     },
     "unavailable": "Ten twórca nie jest już dostępny."

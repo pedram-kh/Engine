@@ -200,7 +200,8 @@
       "stale": "Lugemise ajal saadeti uuem versioon. See on nüüd näha; teie kirjutatu on alles.",
       "rate": "Liiga palju päringuid. Oodake hetk ja proovige uuesti.",
       "invalid": "Salvestamine ebaõnnestus. Kontrollige kirjutatut.",
-      "failed": "Ei salvestatud. Kontrollige ühendust ja proovige uuesti."
+      "failed": "Ei salvestatud. Kontrollige ühendust ja proovige uuesti.",
+      "locked": "See vastus lukustati, kui agentuur saatis brief’i loojale. Seda ei saa enam muuta."
     }
   },
   "comments": {

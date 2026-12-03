@@ -639,7 +639,77 @@
         "invitedAs": "Esate pakviesti kaip kandidatas kampanijai {campaign}, jei prekės ženklas pritars.",
         "acceptedToast": "Ačiū. Esate sąraše kaip kandidatas. Pranešime, kai prekės ženklas apsispręs.",
         "notSelectedTitle": "Jūsų nepasirinko šiai kampanijai",
-        "noteLabel": "Agentūros žinutė"
+        "noteLabel": "Agentūros žinutė",
+        "confirmed": "Patvirtinta",
+        "confirmedNotice": "Esate patvirtinti kampanijai {campaign}. Jūsų brifas paruoštas.",
+        "openBrief": "Atidaryti brifą"
+      },
+      "brief": {
+        "back": "Atgal",
+        "notFound": "Čia brifo nėra.",
+        "loadFailed": "Brifo nepavyko įkelti.",
+        "retry": "Bandyti dar kartą",
+        "title": "Jūsų brifas kampanijai {campaign}",
+        "sentOn": "Išsiųsta {when}",
+        "chip": {
+          "confirmed": "Patvirtinta",
+          "acknowledged": "Susipažinta",
+          "declined": "Atmesta"
+        },
+        "updatedBanner": "Agentūra atsiuntė atnaujinimą. Pakeisti scenarijai pažymėti.",
+        "declinedNotice": "Atmetėte šį brifą.",
+        "dates": {
+          "title": "Jūsų datos",
+          "ack": "Patvirtinti iki",
+          "film": "Nufilmuoti iki",
+          "upload": "Įkelti iki",
+          "zone": "Dienos jūsų laiko juostoje: {zone}",
+          "changed": "agentūra pakeitė datas"
+        },
+        "notes": "Agentūros pastabos",
+        "script": "Scenarijus {number}",
+        "updatedMark": "Atnaujinta",
+        "theBrief": "Brifas",
+        "whoYouAre": "Kas esate šiame vaizdo įraše",
+        "story": "Istorija",
+        "setting": "Vaizdo įrašo aplinka",
+        "keyMessages": "Pagrindinės žinutės",
+        "whatYouFilm": "Ką filmuosite",
+        "hooks": "užkabinimų",
+        "lines": "scenarijaus eilučių",
+        "broll": "B-roll kadrų",
+        "seconds": "s galutinio vaizdo įrašo",
+        "hooksTitle": "Užkabinimai",
+        "hooksSub": "Nufilmuokite visus {count}. Išbandysime, kuris veikia geriausiai.",
+        "hook": "Užkabinimas {letter}",
+        "audio": "Garsas",
+        "overlay": "Tekstas ekrane",
+        "reference": "Nuorodinis paveikslėlis: {name}",
+        "linesTitle": "Scenarijaus eilutės",
+        "linesSub": "Kiekviena eilutė yra jūsų kadras į kamerą su savo B-roll kadrais.",
+        "line": "Eilutė {number}",
+        "cta": "CTA",
+        "imageFailed": "Paveikslėlis nepasiekiamas",
+        "acknowledge": "Perskaičiau",
+        "acknowledgedOn": "Tai patvirtinote {when}.",
+        "errors": {
+          "declined": "Atmetėte šį brifą.",
+          "generic": "Nepavyko. Bandykite dar kartą."
+        },
+        "decline": {
+          "action": "Atmesti šį darbą",
+          "title": "Atmesti šį darbą",
+          "body": "Pasakykite agentūrai kodėl. Būsite pašalinti iš šio darbo.",
+          "reason": "Jūsų priežastis",
+          "required": "Nurodykite priežastį.",
+          "tooLong": "Daugiausiai {max} simbolių.",
+          "next": "Tęsti",
+          "cancel": "Atšaukti",
+          "back": "Atgal",
+          "confirmTitle": "Ar tikrai?",
+          "confirmBody": "Agentūra gauna pranešimą, o jūs pašalinami iš šio darbo. To atšaukti negalima.",
+          "confirm": "Taip, atmesti"
+        }
       }
     },
     "unavailable": "Šis kūrėjas nebepasiekiamas."

@@ -200,7 +200,8 @@
       "stale": "Mentre leggevi è stata inviata una versione più recente. Ora è visibile; quello che hai scritto è conservato.",
       "rate": "Troppe richieste. Attendi un momento e riprova.",
       "invalid": "Impossibile salvare. Controlla quello che hai scritto.",
-      "failed": "Non salvato. Controlla la connessione e riprova."
+      "failed": "Non salvato. Controlla la connessione e riprova.",
+      "locked": "Questa risposta è stata bloccata quando l’agenzia ha inviato il brief al creator. Non si può più cambiare."
     }
   },
   "comments": {

@@ -639,7 +639,77 @@
         "invitedAs": "Du bist als Kandidat für {campaign} eingeladen, vorbehaltlich der Zustimmung der Marke.",
         "acceptedToast": "Danke. Du stehst als Kandidat auf der Liste. Wir sagen dir Bescheid, sobald die Marke entschieden hat.",
         "notSelectedTitle": "Du wurdest für diese Kampagne nicht ausgewählt",
-        "noteLabel": "Eine Nachricht der Agentur"
+        "noteLabel": "Eine Nachricht der Agentur",
+        "confirmed": "Bestätigt",
+        "confirmedNotice": "Du bist für {campaign} bestätigt. Dein Briefing ist bereit.",
+        "openBrief": "Briefing öffnen"
+      },
+      "brief": {
+        "back": "Zurück",
+        "notFound": "Hier gibt es kein Briefing.",
+        "loadFailed": "Das Briefing konnte nicht geladen werden.",
+        "retry": "Erneut versuchen",
+        "title": "Dein Briefing für {campaign}",
+        "sentOn": "Gesendet {when}",
+        "chip": {
+          "confirmed": "Bestätigt",
+          "acknowledged": "Quittiert",
+          "declined": "Abgelehnt"
+        },
+        "updatedBanner": "Die Agentur hat ein Update gesendet. Geänderte Skripte sind markiert.",
+        "declinedNotice": "Du hast dieses Briefing abgelehnt.",
+        "dates": {
+          "title": "Deine Termine",
+          "ack": "Bestätigen bis",
+          "film": "Drehen bis",
+          "upload": "Hochladen bis",
+          "zone": "Tage in deiner Zeitzone: {zone}",
+          "changed": "die Agentur hat die Termine geändert"
+        },
+        "notes": "Hinweise der Agentur",
+        "script": "Skript {number}",
+        "updatedMark": "Aktualisiert",
+        "theBrief": "Das Briefing",
+        "whoYouAre": "Wer du in diesem Video bist",
+        "story": "Die Geschichte",
+        "setting": "Das Setting des Videos",
+        "keyMessages": "Kernbotschaften",
+        "whatYouFilm": "Was du drehst",
+        "hooks": "Hooks",
+        "lines": "Skriptzeilen",
+        "broll": "B-Roll-Aufnahmen",
+        "seconds": "Sek. fertiges Video",
+        "hooksTitle": "Hooks",
+        "hooksSub": "Dreh alle {count}. Wir testen, welcher am besten funktioniert.",
+        "hook": "Hook {letter}",
+        "audio": "Audio",
+        "overlay": "Text im Bild",
+        "reference": "Referenzbild für {name}",
+        "linesTitle": "Skriptzeilen",
+        "linesSub": "Jede Zeile ist dein Take in die Kamera, mit ihren B-Roll-Aufnahmen.",
+        "line": "Zeile {number}",
+        "cta": "CTA",
+        "imageFailed": "Bild nicht verfügbar",
+        "acknowledge": "Ich habe es gelesen",
+        "acknowledgedOn": "Du hast dies am {when} bestätigt.",
+        "errors": {
+          "declined": "Du hast dieses Briefing abgelehnt.",
+          "generic": "Das hat nicht geklappt. Bitte versuche es erneut."
+        },
+        "decline": {
+          "action": "Job ablehnen",
+          "title": "Job ablehnen",
+          "body": "Sag der Agentur, warum. Du wirst von diesem Job abgezogen.",
+          "reason": "Dein Grund",
+          "required": "Bitte gib einen Grund an.",
+          "tooLong": "Höchstens {max} Zeichen.",
+          "next": "Weiter",
+          "cancel": "Abbrechen",
+          "back": "Zurück",
+          "confirmTitle": "Bist du sicher?",
+          "confirmBody": "Die Agentur wird informiert und du wirst von diesem Job abgezogen. Das lässt sich nicht rückgängig machen.",
+          "confirm": "Ja, ablehnen"
+        }
       }
     },
     "unavailable": "Dieser Creator ist nicht mehr verfügbar."

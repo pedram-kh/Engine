@@ -1415,6 +1415,15 @@
       "errors": {
         "loadFailed": "Kunde inte ladda inställningar.",
         "saveFailed": "Kunde inte spara inställningar."
+      },
+      "handoff": {
+        "title": "Briefdatum",
+        "hint": "Startdatum för varje brief. Varje våg och varje sändning kan ändra dem.",
+        "ack": "Bekräfta inom",
+        "film": "Filma senast",
+        "upload": "Ladda upp senast",
+        "workingDays": "arbetsdagar",
+        "daysBefore": "dagar före publicering"
       }
     },
     "files": {
@@ -2821,6 +2830,82 @@
         "picture": "Bild {number}",
         "hookPicture": "Bild till hook {letter}",
         "linePicture": "Bild till rad {number}"
+      },
+      "handoff": {
+        "label": "Brief",
+        "chip": {
+          "ready": "Redo att skicka",
+          "notReady": "Inte redo",
+          "sent": "Brief skickad",
+          "viewed": "Visad",
+          "acknowledged": "Bekräftad",
+          "overdue": "Försenad",
+          "declined": "Avböjd"
+        },
+        "updatePending": "Uppdatering väntar",
+        "reasonNotAccepted": "Kreatören har inte sagt ja ännu.",
+        "reasonClientCreator": "Varumärket har inte godkänt den här kreatören ännu.",
+        "reasonNoScripts": "Den här kreatören har inget manus ännu.",
+        "reasonScripts": "Varumärket måste godkänna varje manus.",
+        "reasonAlreadySent": "Briefen har redan skickats.",
+        "reasonDeclined": "Kreatören avböjde.",
+        "reasonUnavailable": "Kreatören är inte tillgänglig.",
+        "datesLine": "Bekräfta senast {ack} · Filma senast {film} · Ladda upp senast {upload}",
+        "declinedWhy": "Skäl: {reason}",
+        "declinedPlain": "Kreatören avböjde briefen.",
+        "send": "Skicka brief",
+        "sendAgain": "Skicka igen",
+        "sendUpdate": "Skicka uppdatering",
+        "changeDates": "Ändra datum",
+        "sent": "Briefen skickades till {name}.",
+        "sentAgain": "Briefen skickades igen.",
+        "updateSent": "Den uppdaterade briefen skickades.",
+        "datesSaved": "Datum ändrade för {name}.",
+        "warnHoldEnds": "Ett annat varumärke har en hållning på den här kreatören, men den upphör före inspelningen.",
+        "warnBlockedDates": "Kreatören har markerat de här dagarna som upptagna:",
+        "dialog": {
+          "title": "Skicka briefen till {name}",
+          "who": "{name} får besked och manusen nedan skickas så som varumärket godkände dem.",
+          "scripts": "Manus som skickas",
+          "scriptLine": "Manus {number}, version {version}",
+          "notApproved": "Inte godkänt ännu.",
+          "englishOnly": "Ingen text på {languages}. Kreatören får bara engelska.",
+          "dates": "Datum för den här kreatören",
+          "sendAnyway": "Skicka ändå"
+        },
+        "datesDialog": {
+          "title": "Ändra datum för {name}",
+          "submit": "Spara datum"
+        },
+        "dates": {
+          "ack": "Bekräfta senast",
+          "film": "Filma senast",
+          "upload": "Ladda upp senast",
+          "past": "Datumet har redan passerat.",
+          "order": "Datumen måste ligga i den här ordningen: bekräfta, filma, ladda upp.",
+          "required": "Välj ett datum."
+        },
+        "panel": {
+          "title": "Datum för kreatörer",
+          "subtitle": "Används för varje brief som skickas från den här vågen, om du inte ändrar dem vid sändning.",
+          "ackHint": "Lämna tomt för att använda regeln i Inställningar.",
+          "notes": "Anteckningar till kreatörer",
+          "notesHint": "Ren text. Varje brief som skickas efter att du sparat får de här anteckningarna.",
+          "save": "Spara",
+          "saved": "Sparat"
+        },
+        "errors": {
+          "notReady": "Den här kreatören är inte redo: varumärket måste godkänna kreatören och varje manus.",
+          "alreadySent": "Briefen har redan skickats till den här kreatören.",
+          "notSent": "Ingen brief har skickats till den här kreatören ännu.",
+          "declined": "Kreatören avböjde den här briefen.",
+          "exclusive": "Ett annat varumärke har exklusivitet på den här kreatören för de här datumen, så briefen kan inte skickas.",
+          "warnings": "Bekräfta att du vill skicka trots varningarna.",
+          "noText": "Det här manuset har ingen text på något språk.",
+          "noUpdate": "Det finns inget nyare godkänt manus att skicka.",
+          "tooSoon": "Briefen skickades nyss. Vänta några minuter innan du skickar den igen.",
+          "locked": "Låst sedan briefen skickades."
+        }
       }
     },
     "clientAccess": {

@@ -200,7 +200,8 @@
       "stale": "O versiune mai nouă a fost trimisă cât citeați. Se afișează acum; ce ați scris a fost păstrat.",
       "rate": "Prea multe cereri. Așteptați puțin și încercați din nou.",
       "invalid": "Nu s-a putut salva. Verificați ce ați scris.",
-      "failed": "Nesalvat. Verificați conexiunea și încercați din nou."
+      "failed": "Nesalvat. Verificați conexiunea și încercați din nou.",
+      "locked": "Acest răspuns a fost blocat când agenția a trimis brieful creatorului. Nu mai poate fi schimbat."
     }
   },
   "comments": {

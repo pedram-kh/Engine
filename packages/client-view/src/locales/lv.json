@@ -200,7 +200,8 @@
       "stale": "Kamēr lasījāt, tika nosūtīta jaunāka versija. Tagad tā ir redzama; jūsu rakstītais ir saglabāts.",
       "rate": "Pārāk daudz pieprasījumu. Mirkli uzgaidiet un mēģiniet vēlreiz.",
       "invalid": "Neizdevās saglabāt. Pārbaudiet uzrakstīto.",
-      "failed": "Nav saglabāts. Pārbaudiet savienojumu un mēģiniet vēlreiz."
+      "failed": "Nav saglabāts. Pārbaudiet savienojumu un mēģiniet vēlreiz.",
+      "locked": "Šī atbilde tika bloķēta, kad aģentūra nosūtīja brīfu veidotājam. To vairs nevar mainīt."
     }
   },
   "comments": {

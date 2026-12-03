@@ -200,7 +200,8 @@
       "stale": "Jums skaitant buvo išsiųsta naujesnė versija. Dabar rodoma ji; tai, ką parašėte, išsaugota.",
       "rate": "Per daug užklausų. Šiek tiek palaukite ir bandykite dar kartą.",
       "invalid": "Nepavyko išsaugoti. Patikrinkite, ką parašėte.",
-      "failed": "Neišsaugota. Patikrinkite ryšį ir bandykite dar kartą."
+      "failed": "Neišsaugota. Patikrinkite ryšį ir bandykite dar kartą.",
+      "locked": "Šis atsakymas buvo užrakintas, kai agentūra išsiuntė brifą kūrėjui. Jo nebegalima pakeisti."
     }
   },
   "comments": {

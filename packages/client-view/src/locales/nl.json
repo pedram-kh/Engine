@@ -200,7 +200,8 @@
       "stale": "Terwijl u las, is er een nieuwere versie verzonden. Die ziet u nu; wat u typte blijft bewaard.",
       "rate": "Te veel verzoeken. Wacht even en probeer het opnieuw.",
       "invalid": "Dit kon niet worden opgeslagen. Controleer wat u typte.",
-      "failed": "Niet opgeslagen. Controleer uw verbinding en probeer het opnieuw."
+      "failed": "Niet opgeslagen. Controleer uw verbinding en probeer het opnieuw.",
+      "locked": "Dit antwoord is vergrendeld toen de agency de brief naar de creator stuurde. Het kan niet meer worden gewijzigd."
     }
   },
   "comments": {

@@ -1415,6 +1415,15 @@
       "errors": {
         "loadFailed": "Failed to load settings.",
         "saveFailed": "Failed to save settings."
+      },
+      "handoff": {
+        "title": "Dati tal-brief",
+        "hint": "Dati inizjali għal kull brief. Kull mewġa u kull ħruġ jistgħu jbiddluhom.",
+        "ack": "Ikkonferma fi żmien",
+        "film": "Iffilmja sa",
+        "upload": "Tella’ sa",
+        "workingDays": "jiem tax-xogħol",
+        "daysBefore": "jiem qabel it-tnedija"
       }
     },
     "files": {
@@ -2821,6 +2830,82 @@
         "picture": "Stampa {number}",
         "hookPicture": "Stampa mal-hook {letter}",
         "linePicture": "Stampa mal-linja {number}"
+      },
+      "handoff": {
+        "label": "Brief",
+        "chip": {
+          "ready": "Lest biex jintbagħat",
+          "notReady": "Mhux lest",
+          "sent": "Brief intbagħat",
+          "viewed": "Ġie rivedut",
+          "acknowledged": "Ikkonfermat",
+          "overdue": "Tard",
+          "declined": "Miċħud"
+        },
+        "updatePending": "Aġġornament qed jistenna",
+        "reasonNotAccepted": "Il-kreatur għadu ma qalx iva.",
+        "reasonClientCreator": "Il-marka għadha ma approvatx dan il-kreatur.",
+        "reasonNoScripts": "Dan il-kreatur għad m’għandu l-ebda skript.",
+        "reasonScripts": "Il-marka trid tapprova kull skript.",
+        "reasonAlreadySent": "Il-brief diġà ntbagħat.",
+        "reasonDeclined": "Il-kreatur irrifjuta.",
+        "reasonUnavailable": "Il-kreatur mhuwiex disponibbli.",
+        "datesLine": "Ikkonferma sa {ack} · Iffilmja sa {film} · Tella’ sa {upload}",
+        "declinedWhy": "Raġuni: {reason}",
+        "declinedPlain": "Il-kreatur irrifjuta l-brief.",
+        "send": "Ibgħat il-brief",
+        "sendAgain": "Ibgħat mill-ġdid",
+        "sendUpdate": "Ibgħat aġġornament",
+        "changeDates": "Biddel id-dati",
+        "sent": "Il-brief intbagħat lil {name}.",
+        "sentAgain": "Il-brief intbagħat mill-ġdid.",
+        "updateSent": "Il-brief aġġornat intbagħat.",
+        "datesSaved": "Id-dati nbidlu għal {name}.",
+        "warnHoldEnds": "Marka oħra żżomm dan il-kreatur, iżda l-ħrid jispiċċa qabel il-filmjar.",
+        "warnBlockedDates": "Il-kreatur immarka dawn il-jiem bħala mhux disponibbli:",
+        "dialog": {
+          "title": "Ibgħat il-brief lil {name}",
+          "who": "{name} jiġi nnotifikat u l-iskripts hawn taħt jitilqu kif approvathom il-marka.",
+          "scripts": "Skripts li se jintbagħtu",
+          "scriptLine": "Skript {number}, verżjoni {version}",
+          "notApproved": "Għadu mhux approvat.",
+          "englishOnly": "L-ebda test bil-{languages}. Il-kreatur jirċievi biss bl-Ingliż.",
+          "dates": "Dati għal dan il-kreatur",
+          "sendAnyway": "Ibgħat xorta"
+        },
+        "datesDialog": {
+          "title": "Biddel id-dati għal {name}",
+          "submit": "Issejvja d-dati"
+        },
+        "dates": {
+          "ack": "Ikkonferma sa",
+          "film": "Iffilmja sa",
+          "upload": "Tella’ sa",
+          "past": "Din id-data hija fl-imgħoddi.",
+          "order": "Id-dati jridu jkunu f’dan l-ordni: konferma, filmjar, tlugħ.",
+          "required": "Agħżel data."
+        },
+        "panel": {
+          "title": "Dati għall-kreaturi",
+          "subtitle": "Użati għal kull brief mibgħut minn din il-mewġa, sakemm ma tbiddilhomx meta tibgħat.",
+          "ackHint": "Ħalli vojt biex tintuża r-regola mis-Settings.",
+          "notes": "Noti għall-kreaturi",
+          "notesHint": "Test sempliċi. Kull brief mibgħut wara li ssejvja jirċievi dawn in-noti.",
+          "save": "Issejvja",
+          "saved": "Issejvjat"
+        },
+        "errors": {
+          "notReady": "Dan il-kreatur mhuwiex lest: il-marka trid tapprova l-kreatur u kull skript.",
+          "alreadySent": "Il-brief diġà ntbagħat lil dan il-kreatur.",
+          "notSent": "Għadu ma ntbagħat l-ebda brief lil dan il-kreatur.",
+          "declined": "Il-kreatur irrifjuta dan il-brief.",
+          "exclusive": "Marka oħra għandha esklussività fuq dan il-kreatur f’dawn id-dati, għalhekk il-brief ma jistax jintbagħat.",
+          "warnings": "Ikkonferma li trid tibgħat minkejja twissijiet.",
+          "noText": "Dan l-iskript m’għandu test fl-ebda lingwa.",
+          "noUpdate": "M’hemm l-ebda skript approvat aktar reċenti x’tibgħat.",
+          "tooSoon": "Il-brief intbagħat ftit ilu. Stenna ftit minuti qabel terġa’ tibgħatu.",
+          "locked": "Imsakkar minn meta ntbagħat il-brief."
+        }
       }
     },
     "clientAccess": {

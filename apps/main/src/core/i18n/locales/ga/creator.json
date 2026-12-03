@@ -639,7 +639,77 @@
         "invitedAs": "Tá tú ar cuireadh mar iarrthóir do {campaign}, faoi réir cheadú an bhranda.",
         "acceptedToast": "Go raibh maith agat. Tá tú ar an liosta mar iarrthóir. Inseoimid duit nuair a bheidh cinneadh déanta ag an mbrandáil.",
         "notSelectedTitle": "Níor roghnaíodh thú don fheachtas seo",
-        "noteLabel": "Nóta ón ngníomhaireacht"
+        "noteLabel": "Nóta ón ngníomhaireacht",
+        "confirmed": "Deimhnithe",
+        "confirmedNotice": "Tá tú deimhnithe do {campaign}. Tá do ghiorrúchán réidh.",
+        "openBrief": "Oscail do ghiorrúchán"
+      },
+      "brief": {
+        "back": "Ar ais",
+        "notFound": "Níl aon ghiorrúchán anseo.",
+        "loadFailed": "Níorbh fhéidir an giorrúchán a lódáil.",
+        "retry": "Bain triail eile as",
+        "title": "Do ghiorrúchán do {campaign}",
+        "sentOn": "Seolta {when}",
+        "chip": {
+          "confirmed": "Deimhnithe",
+          "acknowledged": "Admhaithe",
+          "declined": "Diúltaithe"
+        },
+        "updatedBanner": "Sheol an ghníomhaireacht nuashonrú. Tá na scripteanna a athraíodh marcáilte.",
+        "declinedNotice": "Dhiúltaigh tú don ghiorrúchán seo.",
+        "dates": {
+          "title": "Do dhátaí",
+          "ack": "Deimhnigh faoi",
+          "film": "Scannánaigh faoi",
+          "upload": "Uaslódáil faoi",
+          "zone": "Laethanta i do chrios ama: {zone}",
+          "changed": "d’athraigh an ghníomhaireacht na dátaí"
+        },
+        "notes": "Nótaí ón ngníomhaireacht",
+        "script": "Script {number}",
+        "updatedMark": "Nuashonraithe",
+        "theBrief": "An giorrúchán",
+        "whoYouAre": "Cé thú sa físeán seo",
+        "story": "An scéal",
+        "setting": "Suíomh an fhíseáin",
+        "keyMessages": "Príomhthéachtanna",
+        "whatYouFilm": "An rud a scannánóidh tú",
+        "hooks": "duillíní",
+        "lines": "líne scripte",
+        "broll": "seatanna B-roll",
+        "seconds": "soic físeán deiridh",
+        "hooksTitle": "Duillíní",
+        "hooksSub": "Scannánaigh na {count} ar fad. Déanfaimid tástáil ar cé acu is fearr.",
+        "hook": "Duillín {letter}",
+        "audio": "Fuaim",
+        "overlay": "Téacs ar an scáileán",
+        "reference": "Pictiúr tagartha do {name}",
+        "linesTitle": "Línte scripte",
+        "linesSub": "Is é gach líne do thóg don cheamara, lena seatanna B-roll.",
+        "line": "Líne {number}",
+        "cta": "CTA",
+        "imageFailed": "Níl an pictiúr ar fáil",
+        "acknowledge": "Léigh mé é",
+        "acknowledgedOn": "Dheimhnigh tú é seo ar {when}.",
+        "errors": {
+          "declined": "Dhiúltaigh tú don ghiorrúchán seo.",
+          "generic": "Níor oibrigh sé sin. Bain triail eile as."
+        },
+        "decline": {
+          "action": "Diúltaigh don phost seo",
+          "title": "Diúltaigh don phost seo",
+          "body": "Inis don ghníomhaireacht cén fáth. Bainfear thú den phost seo.",
+          "reason": "Do chúis",
+          "required": "Tabhair cúis le do thoil.",
+          "tooLong": "Uasmhéid {max} carachtar.",
+          "next": "Lean ar aghaidh",
+          "cancel": "Cealaigh",
+          "back": "Ar ais",
+          "confirmTitle": "An bhfuil tú cinnte?",
+          "confirmBody": "Cuirtear an ghníomhaireacht ar an eolas agus bainfear thú den phost seo. Ní féidir é a chealú.",
+          "confirm": "Tá, diúltaigh"
+        }
       }
     },
     "unavailable": "Níl an cruthaitheoir seo ar fáil a thuilleadh."

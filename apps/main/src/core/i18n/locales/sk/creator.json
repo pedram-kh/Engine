@@ -639,7 +639,77 @@
         "invitedAs": "Ste pozvaní ako kandidát na kampaň {campaign}, s výhradou schválenia značkou.",
         "acceptedToast": "Ďakujeme. Ste na zozname ako kandidát. Dáme vám vedieť, keď značka rozhodne.",
         "notSelectedTitle": "Pre túto kampaň ste neboli vybraní",
-        "noteLabel": "Poznámka od agentúry"
+        "noteLabel": "Poznámka od agentúry",
+        "confirmed": "Potvrdené",
+        "confirmedNotice": "Ste potvrdení pre {campaign}. Váš brief je pripravený.",
+        "openBrief": "Otvoriť brief"
+      },
+      "brief": {
+        "back": "Späť",
+        "notFound": "Žiadny brief tu nie je.",
+        "loadFailed": "Brief sa nepodarilo načítať.",
+        "retry": "Skúsiť znova",
+        "title": "Váš brief pre {campaign}",
+        "sentOn": "Odoslané {when}",
+        "chip": {
+          "confirmed": "Potvrdené",
+          "acknowledged": "Vzaté na vedomie",
+          "declined": "Odmietnuté"
+        },
+        "updatedBanner": "Agentúra poslala aktualizáciu. Zmenené skripty sú označené.",
+        "declinedNotice": "Tento brief ste odmietli.",
+        "dates": {
+          "title": "Vaše termíny",
+          "ack": "Potvrdiť do",
+          "film": "Natočiť do",
+          "upload": "Nahrať do",
+          "zone": "Dni vo vašom časovom pásme: {zone}",
+          "changed": "agentúra zmenila termíny"
+        },
+        "notes": "Poznámky od agentúry",
+        "script": "Skript {number}",
+        "updatedMark": "Aktualizované",
+        "theBrief": "Brief",
+        "whoYouAre": "Kto ste v tomto videu",
+        "story": "Príbeh",
+        "setting": "Prostredie videa",
+        "keyMessages": "Kľúčové posolstvá",
+        "whatYouFilm": "Čo budete natáčať",
+        "hooks": "háčikov",
+        "lines": "riadkov skriptu",
+        "broll": "záberov B-roll",
+        "seconds": "s hotového videa",
+        "hooksTitle": "Háčiky",
+        "hooksSub": "Natočte všetkých {count}. Otestujeme, ktorý funguje najlepšie.",
+        "hook": "Háčik {letter}",
+        "audio": "Zvuk",
+        "overlay": "Text na obrazovke",
+        "reference": "Referenčný obrázok pre {name}",
+        "linesTitle": "Riadky skriptu",
+        "linesSub": "Každý riadok je váš záber do kamery so svojimi zábermi B-roll.",
+        "line": "Riadok {number}",
+        "cta": "CTA",
+        "imageFailed": "Obrázok nie je k dispozícii",
+        "acknowledge": "Prečítal(a) som",
+        "acknowledgedOn": "Potvrdili ste {when}.",
+        "errors": {
+          "declined": "Tento brief ste odmietli.",
+          "generic": "Nepodarilo sa. Skúste to prosím znova."
+        },
+        "decline": {
+          "action": "Odmietnuť zákazku",
+          "title": "Odmietnuť zákazku",
+          "body": "Povedzte agentúre prečo. Budete z tejto zákazky odobratí.",
+          "reason": "Váš dôvod",
+          "required": "Uveďte dôvod.",
+          "tooLong": "Najviac {max} znakov.",
+          "next": "Pokračovať",
+          "cancel": "Zrušiť",
+          "back": "Späť",
+          "confirmTitle": "Naozaj?",
+          "confirmBody": "Agentúra sa to dozvie a budete z tejto zákazky odobratí. Nedá sa to vrátiť späť.",
+          "confirm": "Áno, odmietnuť"
+        }
       }
     },
     "unavailable": "Tento tvorca už nie je k dispozícii."

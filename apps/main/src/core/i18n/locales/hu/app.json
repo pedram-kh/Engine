@@ -1415,6 +1415,15 @@
       "errors": {
         "loadFailed": "Failed to load settings.",
         "saveFailed": "Failed to save settings."
+      },
+      "handoff": {
+        "title": "Brief dátumok",
+        "hint": "Minden brief kezdő dátumai. Minden hullám és minden küldés módosíthatja őket.",
+        "ack": "Visszaigazolás ennyin belül:",
+        "film": "Forgatás eddig",
+        "upload": "Feltöltés eddig",
+        "workingDays": "munkanap",
+        "daysBefore": "nappal az indulás előtt"
       }
     },
     "files": {
@@ -2821,6 +2830,82 @@
         "picture": "{number}. kép",
         "hookPicture": "Kép a(z) {letter} nyitányhoz",
         "linePicture": "Kép a(z) {number}. sorhoz"
+      },
+      "handoff": {
+        "label": "Brief",
+        "chip": {
+          "ready": "Küldésre kész",
+          "notReady": "Nem kész",
+          "sent": "Brief elküldve",
+          "viewed": "Megtekintve",
+          "acknowledged": "Visszaigazolva",
+          "overdue": "Késésben",
+          "declined": "Elutasítva"
+        },
+        "updatePending": "Frissítés vár",
+        "reasonNotAccepted": "Az alkotó még nem mondott igent.",
+        "reasonClientCreator": "A márka még nem hagyta jóvá ezt az alkotót.",
+        "reasonNoScripts": "Ennek az alkotónak még nincs forgatókönyve.",
+        "reasonScripts": "A márkának minden forgatókönyvet jóvá kell hagynia.",
+        "reasonAlreadySent": "A briefet már elküldték.",
+        "reasonDeclined": "Az alkotó elutasította.",
+        "reasonUnavailable": "Az alkotó nem elérhető.",
+        "datesLine": "Visszaigazolás: {ack} · Forgatás: {film} · Feltöltés: {upload}",
+        "declinedWhy": "Indok: {reason}",
+        "declinedPlain": "Az alkotó elutasította a briefet.",
+        "send": "Brief küldése",
+        "sendAgain": "Küldés újra",
+        "sendUpdate": "Frissítés küldése",
+        "changeDates": "Dátumok módosítása",
+        "sent": "A brief elküldve neki: {name}.",
+        "sentAgain": "A briefet újra elküldtük.",
+        "updateSent": "A frissített briefet elküldtük.",
+        "datesSaved": "A dátumok módosítva: {name}.",
+        "warnHoldEnds": "Egy másik márka foglalta ezt az alkotót, de a foglalás a forgatás előtt lejár.",
+        "warnBlockedDates": "Az alkotó ezeket a napokat foglaltnak jelölte:",
+        "dialog": {
+          "title": "Brief küldése neki: {name}",
+          "who": "{name} értesítést kap, az alábbi forgatókönyvek pedig úgy mennek ki, ahogy a márka jóváhagyta őket.",
+          "scripts": "Elküldendő forgatókönyvek",
+          "scriptLine": "{number}. forgatókönyv, {version}. verzió",
+          "notApproved": "Még nincs jóváhagyva.",
+          "englishOnly": "Nincs szöveg ezen a nyelven: {languages}. Az alkotó csak angolt kap.",
+          "dates": "Dátumok ehhez az alkotóhoz",
+          "sendAnyway": "Küldés mégis"
+        },
+        "datesDialog": {
+          "title": "{name} dátumainak módosítása",
+          "submit": "Dátumok mentése"
+        },
+        "dates": {
+          "ack": "Visszaigazolás eddig",
+          "film": "Forgatás eddig",
+          "upload": "Feltöltés eddig",
+          "past": "Ez a dátum a múltban van.",
+          "order": "A dátumoknak ebben a sorrendben kell lenniük: visszaigazolás, forgatás, feltöltés.",
+          "required": "Válassz dátumot."
+        },
+        "panel": {
+          "title": "Dátumok az alkotóknak",
+          "subtitle": "Az ebből a hullámból küldött minden briefre érvényes, hacsak küldéskor nem módosítod.",
+          "ackHint": "Hagyd üresen a Beállításokban megadott szabály használatához.",
+          "notes": "Megjegyzések az alkotóknak",
+          "notesHint": "Egyszerű szöveg. A mentés után küldött minden brief ezt a megjegyzést kapja.",
+          "save": "Mentés",
+          "saved": "Mentve"
+        },
+        "errors": {
+          "notReady": "Ez az alkotó nem kész: a márkának jóvá kell hagynia az alkotót és minden forgatókönyvet.",
+          "alreadySent": "A briefet már elküldték ennek az alkotónak.",
+          "notSent": "Ennek az alkotónak még nem küldtek briefet.",
+          "declined": "Az alkotó elutasította ezt a briefet.",
+          "exclusive": "Egy másik márkának kizárólagossága van erre az alkotóra ezeken a napokon, ezért a brief nem küldhető el.",
+          "warnings": "Erősítsd meg, hogy a figyelmeztetések ellenére is küldeni akarsz.",
+          "noText": "Ennek a forgatókönyvnek egyetlen nyelven sincs szövege.",
+          "noUpdate": "Nincs újabb jóváhagyott forgatókönyv, amit el lehetne küldeni.",
+          "tooSoon": "A briefet az imént küldték el. Várj néhány percet, mielőtt újra elküldöd.",
+          "locked": "Zárolva a brief elküldése óta."
+        }
       }
     },
     "clientAccess": {

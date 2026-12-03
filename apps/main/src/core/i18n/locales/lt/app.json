@@ -1415,6 +1415,15 @@
       "errors": {
         "loadFailed": "Failed to load settings.",
         "saveFailed": "Failed to save settings."
+      },
+      "handoff": {
+        "title": "Brifo datos",
+        "hint": "Pradinės kiekvieno brifo datos. Kiekviena banga ir kiekvienas siuntimas gali jas pakeisti.",
+        "ack": "Patvirtinti per",
+        "film": "Nufilmuoti iki",
+        "upload": "Įkelti iki",
+        "workingDays": "darbo dienas",
+        "daysBefore": "dienas prieš paleidimą"
       }
     },
     "files": {
@@ -2821,6 +2830,82 @@
         "picture": "Paveikslėlis {number}",
         "hookPicture": "Paveikslėlis prie kabliuko {letter}",
         "linePicture": "Paveikslėlis prie eilutės {number}"
+      },
+      "handoff": {
+        "label": "Brifas",
+        "chip": {
+          "ready": "Paruoštas siųsti",
+          "notReady": "Nepasiruošęs",
+          "sent": "Brifas išsiųstas",
+          "viewed": "Peržiūrėtas",
+          "acknowledged": "Patvirtintas",
+          "overdue": "Pavėluotas",
+          "declined": "Atmestas"
+        },
+        "updatePending": "Laukiama atnaujinimo",
+        "reasonNotAccepted": "Kūrėjas dar nepasakė „taip“.",
+        "reasonClientCreator": "Prekės ženklas dar nepatvirtino šio kūrėjo.",
+        "reasonNoScripts": "Šis kūrėjas dar neturi scenarijaus.",
+        "reasonScripts": "Prekės ženklas turi patvirtinti kiekvieną scenarijų.",
+        "reasonAlreadySent": "Brifas jau išsiųstas.",
+        "reasonDeclined": "Kūrėjas atsisakė.",
+        "reasonUnavailable": "Kūrėjas nepasiekiamas.",
+        "datesLine": "Patvirtinti iki {ack} · Nufilmuoti iki {film} · Įkelti iki {upload}",
+        "declinedWhy": "Priežastis: {reason}",
+        "declinedPlain": "Kūrėjas atmetė brifą.",
+        "send": "Siųsti brifą",
+        "sendAgain": "Siųsti dar kartą",
+        "sendUpdate": "Siųsti atnaujinimą",
+        "changeDates": "Keisti datas",
+        "sent": "Brifas išsiųstas kūrėjui {name}.",
+        "sentAgain": "Brifas išsiųstas dar kartą.",
+        "updateSent": "Atnaujintas brifas išsiųstas.",
+        "datesSaved": "Datos pakeistos kūrėjui {name}.",
+        "warnHoldEnds": "Kitas prekės ženklas laiko šį kūrėją, bet rezervacija baigiasi prieš filmavimą.",
+        "warnBlockedDates": "Kūrėjas šias dienas pažymėjo kaip užimtas:",
+        "dialog": {
+          "title": "Siųsti brifą kūrėjui {name}",
+          "who": "{name} gauna pranešimą, o toliau esantys scenarijai išeina tokie, kokius patvirtino prekės ženklas.",
+          "scripts": "Scenarijai, kurie bus išsiųsti",
+          "scriptLine": "Scenarijus {number}, versija {version}",
+          "notApproved": "Dar nepatvirtintas.",
+          "englishOnly": "Nėra teksto kalba: {languages}. Kūrėjas gauna tik anglų kalbą.",
+          "dates": "Šio kūrėjo datos",
+          "sendAnyway": "Vis tiek siųsti"
+        },
+        "datesDialog": {
+          "title": "Keisti datas kūrėjui {name}",
+          "submit": "Išsaugoti datas"
+        },
+        "dates": {
+          "ack": "Patvirtinti iki",
+          "film": "Nufilmuoti iki",
+          "upload": "Įkelti iki",
+          "past": "Ši data jau praėjo.",
+          "order": "Datos turi būti tokia tvarka: patvirtinimas, filmavimas, įkėlimas.",
+          "required": "Pasirinkite datą."
+        },
+        "panel": {
+          "title": "Datos kūrėjams",
+          "subtitle": "Taikomos kiekvienam iš šios bangos siunčiamam brifui, nebent pakeisite jas siųsdami.",
+          "ackHint": "Palikite tuščią, kad būtų taikoma taisyklė iš Nustatymų.",
+          "notes": "Pastabos kūrėjams",
+          "notesHint": "Paprastas tekstas. Kiekvienas po išsaugojimo išsiųstas brifas gauna šias pastabas.",
+          "save": "Išsaugoti",
+          "saved": "Išsaugota"
+        },
+        "errors": {
+          "notReady": "Šis kūrėjas nepasiruošęs: prekės ženklas turi patvirtinti kūrėją ir kiekvieną scenarijų.",
+          "alreadySent": "Brifas šiam kūrėjui jau išsiųstas.",
+          "notSent": "Šiam kūrėjui brifas dar neišsiųstas.",
+          "declined": "Kūrėjas atmetė šį brifą.",
+          "exclusive": "Kitas prekės ženklas turi išskirtinę teisę į šį kūrėją šiomis datomis, todėl brifo išsiųsti negalima.",
+          "warnings": "Patvirtinkite, kad norite siųsti nepaisydami įspėjimų.",
+          "noText": "Šis scenarijus neturi teksto jokia kalba.",
+          "noUpdate": "Nėra naujesnio patvirtinto scenarijaus siuntimui.",
+          "tooSoon": "Brifas ką tik išsiųstas. Palaukite kelias minutes prieš siųsdami dar kartą.",
+          "locked": "Užrakinta nuo brifo išsiuntimo."
+        }
       }
     },
     "clientAccess": {

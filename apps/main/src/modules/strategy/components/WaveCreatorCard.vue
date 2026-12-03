@@ -41,6 +41,7 @@ import ClientStanding from '../client/ClientStanding.vue'
 import { rowOfCreator } from '../client/standing'
 import { MENU_PROPS } from '../constants'
 import { statusTone } from '../creatorsLogic'
+import { actionsFor, chipKey, chipTone, dayLabel, reasonKey, showsHandoff } from '../handoffLogic'
 import { canBeNotSelected, isNotSelected } from '../notSelectedLogic'
 
 const props = withDefaults(
@@ -54,6 +55,8 @@ const props = withDefaults(
     canDecide?: boolean
     /** PL-6.1: the hand-off is on and the viewer is an admin or manager ("Tell them they were not selected"). */
     canNotSelect?: boolean
+    /** PL-6.2: admin and manager (Send, Send again, Send update, Change dates). Staff read the state and see none of the four. */
+    canHandoff?: boolean
     // picker variant
     candidate?: WaveCreatorCandidate
     selected?: boolean
@@ -71,6 +74,7 @@ const props = withDefaults(
     canManage: false,
     canDecide: false,
     canNotSelect: false,
+    canHandoff: false,
     candidate: undefined,
     selected: false,
     inMarketName: '',
@@ -86,6 +90,10 @@ const emit = defineEmits<{
   remove: []
   decide: []
   'not-selected': []
+  'handoff-send': []
+  'handoff-again': []
+  'handoff-update': []
+  'handoff-dates': []
   history: []
   toggle: []
 }>()
@@ -142,6 +150,21 @@ const canTell = computed(
 // Zero-or-one lists, not `v-if`: with the hand-off off the card has no extra node (not even a comment), as before.
 const notToldItems = computed<number[]>(() => (notTold.value ? [1] : []))
 const tellItems = computed<number[]>(() => (canTell.value ? [1] : []))
+// PL-6.2: the brief block. A zero-or-one list as well: with the hand-off off (no `handoff` node) the card gains no node.
+const handoff = computed(() => props.row?.handoff)
+const handoffItems = computed<number[]>(() =>
+  props.row !== undefined && showsHandoff(props.row) ? [1] : [],
+)
+const handoffChip = computed(() =>
+  handoff.value === undefined ? 'notReady' : chipKey(handoff.value),
+)
+const handoffActions = computed(() => actionsFor(handoff.value, props.canHandoff))
+const handoffReasons = computed(() =>
+  handoff.value !== undefined && handoff.value.state === 'not_sent' && !handoff.value.ready
+    ? handoff.value.reasons
+    : [],
+)
+const handoffDates = computed(() => handoff.value?.dates ?? null)
 const persona = computed(() => props.row?.persona ?? null)
 const personaItems = computed(() => [
   { value: null as string | null, title: t('app.strategy.creators.card.notAssigned'), code: '' },
@@ -434,6 +457,107 @@ const sameNameTitle = computed(() => t('app.strategy.creators.card.statusHint'))
         >
           {{ t('app.strategy.creators.notSelected.action') }}
         </button>
+      </div>
+
+      <div
+        v-for="n in handoffItems"
+        :key="n"
+        class="wcc__handoff"
+        :data-test="`creator-handoff-${row.id}`"
+        :data-handoff="handoffChip"
+      >
+        <div class="wcc__label">{{ t('app.strategy.handoff.label') }}</div>
+        <div class="wcc__status">
+          <AgencyStatusPill
+            :tone="chipTone(handoffChip)"
+            :label="t(`app.strategy.handoff.chip.${handoffChip}`)"
+            :data-test="`creator-handoff-chip-${row.id}`"
+          />
+          <span
+            v-if="handoff?.update_pending && handoff.state !== 'declined'"
+            class="wcc__nottold"
+            :data-test="`creator-handoff-update-pending-${row.id}`"
+            >{{ t('app.strategy.handoff.updatePending') }}</span
+          >
+        </div>
+        <ul
+          v-if="handoffReasons.length > 0"
+          class="wcc__reasons"
+          :data-test="`creator-handoff-reasons-${row.id}`"
+        >
+          <li v-for="code in handoffReasons" :key="code">
+            {{ t(`app.strategy.handoff.${reasonKey(code)}`) }}
+          </li>
+        </ul>
+        <p v-if="handoffDates" class="wcc__hint" :data-test="`creator-handoff-dates-${row.id}`">
+          {{
+            t('app.strategy.handoff.datesLine', {
+              ack: dayLabel(handoffDates.acknowledge_by),
+              film: dayLabel(handoffDates.film_by),
+              upload: dayLabel(handoffDates.upload_by),
+            })
+          }}
+        </p>
+        <p
+          v-if="handoff?.state === 'declined'"
+          class="wcc__declined-reason"
+          :data-test="`creator-handoff-declined-${row.id}`"
+        >
+          <template v-if="handoff.decline_reason">{{
+            t('app.strategy.handoff.declinedWhy', { reason: handoff.decline_reason })
+          }}</template>
+          <template v-else>{{ t('app.strategy.handoff.declinedPlain') }}</template>
+        </p>
+        <div
+          v-if="
+            handoffActions.send ||
+            handoffActions.sendAgain ||
+            handoffActions.sendUpdate ||
+            handoffActions.changeDates
+          "
+          class="wcc__decide"
+        >
+          <button
+            v-if="handoffActions.send"
+            type="button"
+            class="wcc__link"
+            :disabled="busy || erased"
+            :data-test="`creator-handoff-send-${row.id}`"
+            @click="emit('handoff-send')"
+          >
+            {{ t('app.strategy.handoff.send') }}
+          </button>
+          <button
+            v-if="handoffActions.sendAgain"
+            type="button"
+            class="wcc__link"
+            :disabled="busy || erased"
+            :data-test="`creator-handoff-again-${row.id}`"
+            @click="emit('handoff-again')"
+          >
+            {{ t('app.strategy.handoff.sendAgain') }}
+          </button>
+          <button
+            v-if="handoffActions.sendUpdate"
+            type="button"
+            class="wcc__link"
+            :disabled="busy || erased"
+            :data-test="`creator-handoff-update-${row.id}`"
+            @click="emit('handoff-update')"
+          >
+            {{ t('app.strategy.handoff.sendUpdate') }}
+          </button>
+          <button
+            v-if="handoffActions.changeDates"
+            type="button"
+            class="wcc__link"
+            :disabled="busy || erased"
+            :data-test="`creator-handoff-change-dates-${row.id}`"
+            @click="emit('handoff-dates')"
+          >
+            {{ t('app.strategy.handoff.changeDates') }}
+          </button>
+        </div>
       </div>
 
       <div class="wcc__actions">
@@ -751,6 +875,27 @@ const sameNameTitle = computed(() => t('app.strategy.creators.card.statusHint'))
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+.wcc__handoff {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid rgb(var(--v-theme-border-color));
+}
+.wcc__reasons {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: rgb(var(--v-theme-on-surface-variant));
+}
+.wcc__declined-reason {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.4;
+  color: rgb(var(--v-theme-on-surface));
+  overflow-wrap: anywhere;
 }
 .wcc__status {
   display: flex;

@@ -639,7 +639,77 @@
         "invitedAs": "Meghívunk jelöltként a(z) {campaign} kampányra, a márka jóváhagyásával.",
         "acceptedToast": "Köszönjük. Jelöltként szerepelsz a listán. Szólunk, amint a márka döntött.",
         "notSelectedTitle": "Téged nem választottak ki erre a kampányra",
-        "noteLabel": "Üzenet az ügynökségtől"
+        "noteLabel": "Üzenet az ügynökségtől",
+        "confirmed": "Visszaigazolva",
+        "confirmedNotice": "Visszaigazoltak a(z) {campaign} kampányra. A briefed kész.",
+        "openBrief": "Brief megnyitása"
+      },
+      "brief": {
+        "back": "Vissza",
+        "notFound": "Itt nincs brief.",
+        "loadFailed": "A brief nem tölthető be.",
+        "retry": "Újra",
+        "title": "A briefed a(z) {campaign} kampányhoz",
+        "sentOn": "Elküldve {when}",
+        "chip": {
+          "confirmed": "Visszaigazolva",
+          "acknowledged": "Tudomásul véve",
+          "declined": "Elutasítva"
+        },
+        "updatedBanner": "Az ügynökség frissítést küldött. A módosult forgatókönyvek meg vannak jelölve.",
+        "declinedNotice": "Elutasítottad ezt a briefet.",
+        "dates": {
+          "title": "A dátumaid",
+          "ack": "Visszaigazolás eddig",
+          "film": "Forgatás eddig",
+          "upload": "Feltöltés eddig",
+          "zone": "Napok a te időzónádban: {zone}",
+          "changed": "az ügynökség módosította a dátumokat"
+        },
+        "notes": "Megjegyzések az ügynökségtől",
+        "script": "{number}. forgatókönyv",
+        "updatedMark": "Frissítve",
+        "theBrief": "A brief",
+        "whoYouAre": "Ki vagy ebben a videóban",
+        "story": "A történet",
+        "setting": "A videó helyszíne",
+        "keyMessages": "Kulcsüzenetek",
+        "whatYouFilm": "Mit fogsz forgatni",
+        "hooks": "hook",
+        "lines": "forgatókönyvsor",
+        "broll": "B-roll felvétel",
+        "seconds": "mp kész videó",
+        "hooksTitle": "Hookok",
+        "hooksSub": "Forgasd le mind a(z) {count} darabot. Kipróbáljuk, melyik működik a legjobban.",
+        "hook": "{letter} hook",
+        "audio": "Hang",
+        "overlay": "Képernyőn megjelenő szöveg",
+        "reference": "Referenciakép: {name}",
+        "linesTitle": "Forgatókönyvsorok",
+        "linesSub": "Minden sor a te felvételed a kamerába, a hozzá tartozó B-roll felvételekkel.",
+        "line": "{number}. sor",
+        "cta": "CTA",
+        "imageFailed": "A kép nem érhető el",
+        "acknowledge": "Elolvastam",
+        "acknowledgedOn": "Ezt visszaigazoltad: {when}.",
+        "errors": {
+          "declined": "Elutasítottad ezt a briefet.",
+          "generic": "Ez nem sikerült. Próbáld újra."
+        },
+        "decline": {
+          "action": "A munka elutasítása",
+          "title": "A munka elutasítása",
+          "body": "Mondd el az ügynökségnek, miért. Kikerülsz ebből a munkából.",
+          "reason": "Az indokod",
+          "required": "Kérjük, adj meg egy indokot.",
+          "tooLong": "Legfeljebb {max} karakter.",
+          "next": "Tovább",
+          "cancel": "Mégse",
+          "back": "Vissza",
+          "confirmTitle": "Biztos vagy benne?",
+          "confirmBody": "Az ügynökség értesítést kap, te pedig kikerülsz ebből a munkából. Ez nem vonható vissza.",
+          "confirm": "Igen, elutasítom"
+        }
       }
     },
     "unavailable": "Ez az alkotó már nem érhető el."

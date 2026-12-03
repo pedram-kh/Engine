@@ -639,7 +639,77 @@
         "invitedAs": "Sinut on kutsuttu ehdokkaaksi kampanjaan {campaign}, brändin hyväksynnän mukaisesti.",
         "acceptedToast": "Kiitos. Olet listalla ehdokkaana. Kerromme sinulle, kun brändi on päättänyt.",
         "notSelectedTitle": "Sinua ei valittu tähän kampanjaan",
-        "noteLabel": "Viesti toimistolta"
+        "noteLabel": "Viesti toimistolta",
+        "confirmed": "Vahvistettu",
+        "confirmedNotice": "Sinut on vahvistettu kampanjaan {campaign}. Briefisi on valmis.",
+        "openBrief": "Avaa briefisi"
+      },
+      "brief": {
+        "back": "Takaisin",
+        "notFound": "Täällä ei ole briefiä.",
+        "loadFailed": "Briefiä ei voitu ladata.",
+        "retry": "Yritä uudelleen",
+        "title": "Briefisi kampanjaan {campaign}",
+        "sentOn": "Lähetetty {when}",
+        "chip": {
+          "confirmed": "Vahvistettu",
+          "acknowledged": "Kuitattu",
+          "declined": "Hylätty"
+        },
+        "updatedBanner": "Toimisto lähetti päivityksen. Muuttuneet käsikirjoitukset on merkitty.",
+        "declinedNotice": "Hylkäsit tämän briefin.",
+        "dates": {
+          "title": "Päivämääräsi",
+          "ack": "Vahvista viimeistään",
+          "film": "Kuvaa viimeistään",
+          "upload": "Lataa viimeistään",
+          "zone": "Päivät aikavyöhykkeelläsi: {zone}",
+          "changed": "toimisto muutti päivämääriä"
+        },
+        "notes": "Toimiston huomautukset",
+        "script": "Käsikirjoitus {number}",
+        "updatedMark": "Päivitetty",
+        "theBrief": "Briefi",
+        "whoYouAre": "Kuka olet tässä videossa",
+        "story": "Tarina",
+        "setting": "Videon miljöö",
+        "keyMessages": "Avainviestit",
+        "whatYouFilm": "Mitä kuvaat",
+        "hooks": "koukkua",
+        "lines": "käsikirjoitusriviä",
+        "broll": "B-roll-kuvaa",
+        "seconds": "s valmista videota",
+        "hooksTitle": "Koukut",
+        "hooksSub": "Kuvaa kaikki {count}. Testaamme, mikä toimii parhaiten.",
+        "hook": "Koukku {letter}",
+        "audio": "Ääni",
+        "overlay": "Kuvassa näkyvä teksti",
+        "reference": "Viitekuva: {name}",
+        "linesTitle": "Käsikirjoitusrivit",
+        "linesSub": "Jokainen rivi on oma otoksesi kameralle B-roll-kuvineen.",
+        "line": "Rivi {number}",
+        "cta": "CTA",
+        "imageFailed": "Kuva ei ole saatavilla",
+        "acknowledge": "Olen lukenut sen",
+        "acknowledgedOn": "Vahvistit tämän {when}.",
+        "errors": {
+          "declined": "Hylkäsit tämän briefin.",
+          "generic": "Se ei onnistunut. Yritä uudelleen."
+        },
+        "decline": {
+          "action": "Hylkää tämä työ",
+          "title": "Hylkää tämä työ",
+          "body": "Kerro toimistolle syy. Sinut poistetaan tästä työstä.",
+          "reason": "Syysi",
+          "required": "Anna syy.",
+          "tooLong": "Enintään {max} merkkiä.",
+          "next": "Jatka",
+          "cancel": "Peruuta",
+          "back": "Takaisin",
+          "confirmTitle": "Oletko varma?",
+          "confirmBody": "Toimisto saa ilmoituksen ja sinut poistetaan tästä työstä. Tätä ei voi perua.",
+          "confirm": "Kyllä, hylkää"
+        }
       }
     },
     "unavailable": "Tämä sisällöntuottaja ei ole enää saatavilla."

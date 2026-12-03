@@ -639,7 +639,77 @@
         "invitedAs": "Vabljeni ste kot kandidat za {campaign}, s pridržkom odobritve znamke.",
         "acceptedToast": "Hvala. Na seznamu ste kot kandidat. Sporočili vam bomo, ko se bo znamka odločila.",
         "notSelectedTitle": "Za to kampanjo niste bili izbrani",
-        "noteLabel": "Sporočilo agencije"
+        "noteLabel": "Sporočilo agencije",
+        "confirmed": "Potrjen",
+        "confirmedNotice": "Potrjen si za {campaign}. Tvoj brief je pripravljen.",
+        "openBrief": "Odpri brief"
+      },
+      "brief": {
+        "back": "Nazaj",
+        "notFound": "Tukaj ni briefa.",
+        "loadFailed": "Briefa ni bilo mogoče naložiti.",
+        "retry": "Poskusi znova",
+        "title": "Tvoj brief za {campaign}",
+        "sentOn": "Poslano {when}",
+        "chip": {
+          "confirmed": "Potrjen",
+          "acknowledged": "Potrjeno prejetje",
+          "declined": "Zavrnjen"
+        },
+        "updatedBanner": "Agencija je poslala posodobitev. Spremenjeni scenariji so označeni.",
+        "declinedNotice": "Ta brief si zavrnil/a.",
+        "dates": {
+          "title": "Tvoji datumi",
+          "ack": "Potrdi do",
+          "film": "Posnemi do",
+          "upload": "Naloži do",
+          "zone": "Dnevi v tvojem časovnem pasu: {zone}",
+          "changed": "agencija je spremenila datume"
+        },
+        "notes": "Opombe agencije",
+        "script": "Scenarij {number}",
+        "updatedMark": "Posodobljeno",
+        "theBrief": "Brief",
+        "whoYouAre": "Kdo si v tem videu",
+        "story": "Zgodba",
+        "setting": "Okolje videa",
+        "keyMessages": "Ključna sporočila",
+        "whatYouFilm": "Kaj boš snemal/a",
+        "hooks": "hookov",
+        "lines": "vrstic scenarija",
+        "broll": "B-roll posnetkov",
+        "seconds": "s končnega videa",
+        "hooksTitle": "Hooki",
+        "hooksSub": "Posnemi vseh {count}. Preizkusili bomo, katera deluje najbolje.",
+        "hook": "Hook {letter}",
+        "audio": "Zvok",
+        "overlay": "Besedilo na zaslonu",
+        "reference": "Referenčna slika za {name}",
+        "linesTitle": "Vrstice scenarija",
+        "linesSub": "Vsaka vrstica je tvoj posnetek v kamero z njenimi B-roll posnetki.",
+        "line": "Vrstica {number}",
+        "cta": "CTA",
+        "imageFailed": "Slika ni na voljo",
+        "acknowledge": "Prebral/a sem",
+        "acknowledgedOn": "To si potrdil/a {when}.",
+        "errors": {
+          "declined": "Ta brief si zavrnil/a.",
+          "generic": "Ni uspelo. Poskusi znova."
+        },
+        "decline": {
+          "action": "Zavrni to delo",
+          "title": "Zavrni to delo",
+          "body": "Povej agenciji, zakaj. Odstranjen/a boš s tega dela.",
+          "reason": "Tvoj razlog",
+          "required": "Navedi razlog.",
+          "tooLong": "Največ {max} znakov.",
+          "next": "Naprej",
+          "cancel": "Prekliči",
+          "back": "Nazaj",
+          "confirmTitle": "Ali si prepričan/a?",
+          "confirmBody": "Agencija prejme obvestilo, ti pa si odstranjen/a s tega dela. Tega ni mogoče razveljaviti.",
+          "confirm": "Da, zavrni"
+        }
       }
     },
     "unavailable": "Ta ustvarjalec ni več na voljo."

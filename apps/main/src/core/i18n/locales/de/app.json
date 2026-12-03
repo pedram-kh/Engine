@@ -1415,6 +1415,15 @@
       "errors": {
         "loadFailed": "Einstellungen konnten nicht geladen werden.",
         "saveFailed": "Einstellungen konnten nicht gespeichert werden."
+      },
+      "handoff": {
+        "title": "Briefing-Termine",
+        "hint": "Startwerte für jedes Briefing. Jede Welle und jeder Versand kann sie ändern.",
+        "ack": "Bestätigen innerhalb von",
+        "film": "Drehen bis",
+        "upload": "Hochladen bis",
+        "workingDays": "Werktagen",
+        "daysBefore": "Tage vor dem Start"
       }
     },
     "files": {
@@ -2821,6 +2830,82 @@
         "picture": "Bild {number}",
         "hookPicture": "Bild zu Hook {letter}",
         "linePicture": "Bild zu Zeile {number}"
+      },
+      "handoff": {
+        "label": "Briefing",
+        "chip": {
+          "ready": "Bereit zum Senden",
+          "notReady": "Noch nicht bereit",
+          "sent": "Briefing gesendet",
+          "viewed": "Angesehen",
+          "acknowledged": "Bestätigt",
+          "overdue": "Überfällig",
+          "declined": "Abgelehnt"
+        },
+        "updatePending": "Update wartet",
+        "reasonNotAccepted": "Die Creatorin bzw. der Creator hat noch nicht zugesagt.",
+        "reasonClientCreator": "Die Marke hat diese Person noch nicht freigegeben.",
+        "reasonNoScripts": "Für diese Person gibt es noch kein Skript.",
+        "reasonScripts": "Die Marke muss jedes Skript freigeben.",
+        "reasonAlreadySent": "Das Briefing wurde bereits gesendet.",
+        "reasonDeclined": "Die Person hat abgelehnt.",
+        "reasonUnavailable": "Die Person ist nicht verfügbar.",
+        "datesLine": "Bestätigen bis {ack} · Drehen bis {film} · Hochladen bis {upload}",
+        "declinedWhy": "Grund: {reason}",
+        "declinedPlain": "Die Person hat das Briefing abgelehnt.",
+        "send": "Briefing senden",
+        "sendAgain": "Erneut senden",
+        "sendUpdate": "Update senden",
+        "changeDates": "Termine ändern",
+        "sent": "Briefing an {name} gesendet.",
+        "sentAgain": "Das Briefing wurde erneut gesendet.",
+        "updateSent": "Das aktualisierte Briefing wurde gesendet.",
+        "datesSaved": "Termine für {name} geändert.",
+        "warnHoldEnds": "Eine andere Marke hält diese Person, aber die Sperre endet vor dem Dreh.",
+        "warnBlockedDates": "Die Person hat diese Tage als belegt markiert:",
+        "dialog": {
+          "title": "Briefing an {name} senden",
+          "who": "{name} wird benachrichtigt, und die Skripte unten gehen so hinaus, wie die Marke sie freigegeben hat.",
+          "scripts": "Skripte, die gesendet werden",
+          "scriptLine": "Skript {number}, Version {version}",
+          "notApproved": "Noch nicht freigegeben.",
+          "englishOnly": "Kein Text auf {languages}. Die Person erhält nur Englisch.",
+          "dates": "Termine für diese Person",
+          "sendAnyway": "Trotzdem senden"
+        },
+        "datesDialog": {
+          "title": "Termine für {name} ändern",
+          "submit": "Termine speichern"
+        },
+        "dates": {
+          "ack": "Bestätigen bis",
+          "film": "Drehen bis",
+          "upload": "Hochladen bis",
+          "past": "Dieses Datum liegt in der Vergangenheit.",
+          "order": "Die Termine müssen in dieser Reihenfolge liegen: bestätigen, drehen, hochladen.",
+          "required": "Wähle ein Datum."
+        },
+        "panel": {
+          "title": "Termine für Creator",
+          "subtitle": "Gilt für jedes Briefing dieser Welle, es sei denn, du änderst es beim Senden.",
+          "ackHint": "Leer lassen, um die Regel aus den Einstellungen zu nutzen.",
+          "notes": "Hinweise für Creator",
+          "notesHint": "Nur Text. Jedes Briefing, das nach dem Speichern gesendet wird, enthält diese Hinweise.",
+          "save": "Speichern",
+          "saved": "Gespeichert"
+        },
+        "errors": {
+          "notReady": "Diese Person ist nicht bereit: Die Marke muss die Person und jedes Skript freigeben.",
+          "alreadySent": "Das Briefing wurde dieser Person bereits gesendet.",
+          "notSent": "Dieser Person wurde noch kein Briefing gesendet.",
+          "declined": "Die Person hat dieses Briefing abgelehnt.",
+          "exclusive": "Eine andere Marke hält diese Person für diese Termine exklusiv, daher kann das Briefing nicht gesendet werden.",
+          "warnings": "Bitte bestätige, dass du trotz der Warnungen senden möchtest.",
+          "noText": "Dieses Skript hat in keiner Sprache Text.",
+          "noUpdate": "Es gibt kein neueres freigegebenes Skript zum Senden.",
+          "tooSoon": "Das Briefing wurde gerade gesendet. Warte einige Minuten, bevor du es erneut sendest.",
+          "locked": "Gesperrt, seit das Briefing gesendet wurde."
+        }
       }
     },
     "clientAccess": {

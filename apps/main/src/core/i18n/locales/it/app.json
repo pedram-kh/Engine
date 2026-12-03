@@ -1415,6 +1415,15 @@
       "errors": {
         "loadFailed": "Caricamento impostazioni fallito.",
         "saveFailed": "Salvataggio impostazioni fallito."
+      },
+      "handoff": {
+        "title": "Date del brief",
+        "hint": "Date iniziali per ogni brief. Ogni wave e ogni invio può cambiarle.",
+        "ack": "Conferma entro",
+        "film": "Girare entro",
+        "upload": "Caricare entro",
+        "workingDays": "giorni lavorativi",
+        "daysBefore": "giorni prima della pubblicazione"
       }
     },
     "files": {
@@ -2821,6 +2830,82 @@
         "picture": "Immagine {number}",
         "hookPicture": "Immagine del gancio {letter}",
         "linePicture": "Immagine della riga {number}"
+      },
+      "handoff": {
+        "label": "Brief",
+        "chip": {
+          "ready": "Pronto da inviare",
+          "notReady": "Non pronto",
+          "sent": "Brief inviato",
+          "viewed": "Visualizzato",
+          "acknowledged": "Confermato",
+          "overdue": "In ritardo",
+          "declined": "Rifiutato"
+        },
+        "updatePending": "Aggiornamento in attesa",
+        "reasonNotAccepted": "Il creator non ha ancora detto di sì.",
+        "reasonClientCreator": "Il brand non ha ancora approvato questo creator.",
+        "reasonNoScripts": "Questo creator non ha ancora uno script.",
+        "reasonScripts": "Il brand deve approvare ogni script.",
+        "reasonAlreadySent": "Il brief è già stato inviato.",
+        "reasonDeclined": "Il creator ha rifiutato.",
+        "reasonUnavailable": "Il creator non è disponibile.",
+        "datesLine": "Conferma entro il {ack} · Girare entro il {film} · Caricare entro il {upload}",
+        "declinedWhy": "Motivo: {reason}",
+        "declinedPlain": "Il creator ha rifiutato il brief.",
+        "send": "Invia brief",
+        "sendAgain": "Invia di nuovo",
+        "sendUpdate": "Invia aggiornamento",
+        "changeDates": "Cambia date",
+        "sent": "Brief inviato a {name}.",
+        "sentAgain": "Il brief è stato inviato di nuovo.",
+        "updateSent": "Il brief aggiornato è stato inviato.",
+        "datesSaved": "Date cambiate per {name}.",
+        "warnHoldEnds": "Un altro brand ha un vincolo su questo creator, ma termina prima delle riprese.",
+        "warnBlockedDates": "Il creator ha segnato questi giorni come occupati:",
+        "dialog": {
+          "title": "Invia il brief a {name}",
+          "who": "{name} viene avvisato e gli script qui sotto partono come li ha approvati il brand.",
+          "scripts": "Script che verranno inviati",
+          "scriptLine": "Script {number}, versione {version}",
+          "notApproved": "Non ancora approvato.",
+          "englishOnly": "Nessun testo in {languages}. Il creator riceve solo l’inglese.",
+          "dates": "Date per questo creator",
+          "sendAnyway": "Invia comunque"
+        },
+        "datesDialog": {
+          "title": "Cambia le date di {name}",
+          "submit": "Salva le date"
+        },
+        "dates": {
+          "ack": "Conferma entro",
+          "film": "Girare entro",
+          "upload": "Caricare entro",
+          "past": "Questa data è nel passato.",
+          "order": "Le date devono seguire quest’ordine: conferma, riprese, caricamento.",
+          "required": "Scegli una data."
+        },
+        "panel": {
+          "title": "Date per i creator",
+          "subtitle": "Valide per ogni brief inviato da questa wave, a meno che tu non le cambi all’invio.",
+          "ackHint": "Lascia vuoto per usare la regola nelle Impostazioni.",
+          "notes": "Note per i creator",
+          "notesHint": "Testo semplice. Ogni brief inviato dopo il salvataggio riceve queste note.",
+          "save": "Salva",
+          "saved": "Salvato"
+        },
+        "errors": {
+          "notReady": "Questo creator non è pronto: il brand deve approvare il creator e ogni script.",
+          "alreadySent": "Il brief è già stato inviato a questo creator.",
+          "notSent": "A questo creator non è ancora stato inviato nessun brief.",
+          "declined": "Il creator ha rifiutato questo brief.",
+          "exclusive": "Un altro brand ha l’esclusiva su questo creator per queste date, quindi il brief non può essere inviato.",
+          "warnings": "Conferma di voler inviare nonostante gli avvisi.",
+          "noText": "Questo script non ha testo in nessuna lingua.",
+          "noUpdate": "Non c’è uno script approvato più recente da inviare.",
+          "tooSoon": "Il brief è stato inviato poco fa. Attendi qualche minuto prima di inviarlo di nuovo.",
+          "locked": "Bloccato da quando il brief è stato inviato."
+        }
       }
     },
     "clientAccess": {

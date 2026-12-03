@@ -1415,6 +1415,15 @@
       "errors": {
         "loadFailed": "Failed to load settings.",
         "saveFailed": "Failed to save settings."
+      },
+      "handoff": {
+        "title": "Briefin päivämäärät",
+        "hint": "Jokaisen briefin lähtöpäivämäärät. Jokainen aalto ja lähetys voi muuttaa niitä.",
+        "ack": "Vahvista kuluessa",
+        "film": "Kuvaa viimeistään",
+        "upload": "Lataa viimeistään",
+        "workingDays": "työpäivää",
+        "daysBefore": "päivää ennen julkaisua"
       }
     },
     "files": {
@@ -2821,6 +2830,82 @@
         "picture": "Kuva {number}",
         "hookPicture": "Kuva koukussa {letter}",
         "linePicture": "Kuva rivillä {number}"
+      },
+      "handoff": {
+        "label": "Briefi",
+        "chip": {
+          "ready": "Valmis lähetettäväksi",
+          "notReady": "Ei valmis",
+          "sent": "Briefi lähetetty",
+          "viewed": "Katsottu",
+          "acknowledged": "Vahvistettu",
+          "overdue": "Myöhässä",
+          "declined": "Hylätty"
+        },
+        "updatePending": "Päivitys odottaa",
+        "reasonNotAccepted": "Tekijä ei ole vielä sanonut kyllä.",
+        "reasonClientCreator": "Brändi ei ole vielä hyväksynyt tätä tekijää.",
+        "reasonNoScripts": "Tällä tekijällä ei ole vielä käsikirjoitusta.",
+        "reasonScripts": "Brändin on hyväksyttävä jokainen käsikirjoitus.",
+        "reasonAlreadySent": "Briefi on jo lähetetty.",
+        "reasonDeclined": "Tekijä hylkäsi sen.",
+        "reasonUnavailable": "Tekijä ei ole saatavilla.",
+        "datesLine": "Vahvista viimeistään {ack} · Kuvaa viimeistään {film} · Lataa viimeistään {upload}",
+        "declinedWhy": "Syy: {reason}",
+        "declinedPlain": "Tekijä hylkäsi briefin.",
+        "send": "Lähetä briefi",
+        "sendAgain": "Lähetä uudelleen",
+        "sendUpdate": "Lähetä päivitys",
+        "changeDates": "Muuta päivämääriä",
+        "sent": "Briefi lähetetty tekijälle {name}.",
+        "sentAgain": "Briefi lähetettiin uudelleen.",
+        "updateSent": "Päivitetty briefi lähetettiin.",
+        "datesSaved": "Päivämäärät muutettu tekijälle {name}.",
+        "warnHoldEnds": "Toinen brändi on varannut tämän tekijän, mutta varaus päättyy ennen kuvauksia.",
+        "warnBlockedDates": "Tekijä on merkinnyt nämä päivät varatuiksi:",
+        "dialog": {
+          "title": "Lähetä briefi tekijälle {name}",
+          "who": "{name} saa ilmoituksen, ja alla olevat käsikirjoitukset lähtevät sellaisina kuin brändi ne hyväksyi.",
+          "scripts": "Lähtevät käsikirjoitukset",
+          "scriptLine": "Käsikirjoitus {number}, versio {version}",
+          "notApproved": "Ei vielä hyväksytty.",
+          "englishOnly": "Ei tekstiä kielellä {languages}. Tekijä saa vain englannin.",
+          "dates": "Tämän tekijän päivämäärät",
+          "sendAnyway": "Lähetä silti"
+        },
+        "datesDialog": {
+          "title": "Muuta tekijän {name} päivämääriä",
+          "submit": "Tallenna päivämäärät"
+        },
+        "dates": {
+          "ack": "Vahvista viimeistään",
+          "film": "Kuvaa viimeistään",
+          "upload": "Lataa viimeistään",
+          "past": "Päivämäärä on menneisyydessä.",
+          "order": "Päivämäärien on oltava tässä järjestyksessä: vahvistus, kuvaus, lataus.",
+          "required": "Valitse päivämäärä."
+        },
+        "panel": {
+          "title": "Päivämäärät tekijöille",
+          "subtitle": "Käytetään jokaisessa tämän aallon briefissä, ellet muuta niitä lähetettäessä.",
+          "ackHint": "Jätä tyhjäksi, niin käytetään Asetusten sääntöä.",
+          "notes": "Huomautukset tekijöille",
+          "notesHint": "Pelkkää tekstiä. Jokainen tallennuksen jälkeen lähetetty briefi sisältää nämä huomautukset.",
+          "save": "Tallenna",
+          "saved": "Tallennettu"
+        },
+        "errors": {
+          "notReady": "Tämä tekijä ei ole valmis: brändin on hyväksyttävä tekijä ja jokainen käsikirjoitus.",
+          "alreadySent": "Briefi on jo lähetetty tälle tekijälle.",
+          "notSent": "Tälle tekijälle ei ole vielä lähetetty briefiä.",
+          "declined": "Tekijä hylkäsi tämän briefin.",
+          "exclusive": "Toisella brändillä on yksinoikeus tähän tekijään näinä päivinä, joten briefiä ei voi lähettää.",
+          "warnings": "Vahvista, että haluat lähettää varoituksista huolimatta.",
+          "noText": "Tällä käsikirjoituksella ei ole tekstiä millään kielellä.",
+          "noUpdate": "Lähetettäväksi ei ole uudempaa hyväksyttyä käsikirjoitusta.",
+          "tooSoon": "Briefi lähetettiin juuri. Odota muutama minuutti ennen kuin lähetät sen uudelleen.",
+          "locked": "Lukittu briefin lähettämisestä lähtien."
+        }
       }
     },
     "clientAccess": {

@@ -1415,6 +1415,15 @@
       "errors": {
         "loadFailed": "Failed to load settings.",
         "saveFailed": "Failed to save settings."
+      },
+      "handoff": {
+        "title": "Brief’i kuupäevad",
+        "hint": "Iga brief’i algkuupäevad. Iga laine ja iga saatmine võib neid muuta.",
+        "ack": "Kinnita jooksul",
+        "film": "Filmi hiljemalt",
+        "upload": "Lae üles hiljemalt",
+        "workingDays": "tööpäeva",
+        "daysBefore": "päeva enne avaldamist"
       }
     },
     "files": {
@@ -2821,6 +2830,82 @@
         "picture": "Pilt {number}",
         "hookPicture": "Pilt konksu {letter} juures",
         "linePicture": "Pilt rea {number} juures"
+      },
+      "handoff": {
+        "label": "Brief",
+        "chip": {
+          "ready": "Valmis saatmiseks",
+          "notReady": "Pole valmis",
+          "sent": "Brief saadetud",
+          "viewed": "Vaadatud",
+          "acknowledged": "Kinnitatud",
+          "overdue": "Hilinenud",
+          "declined": "Tagasi lükatud"
+        },
+        "updatePending": "Värskendus ootab",
+        "reasonNotAccepted": "Looja pole veel jah öelnud.",
+        "reasonClientCreator": "Bränd pole seda loojat veel heaks kiitnud.",
+        "reasonNoScripts": "Sellel loojal pole veel stsenaariumi.",
+        "reasonScripts": "Bränd peab iga stsenaariumi heaks kiitma.",
+        "reasonAlreadySent": "Brief on juba saadetud.",
+        "reasonDeclined": "Looja lükkas tagasi.",
+        "reasonUnavailable": "Looja pole saadaval.",
+        "datesLine": "Kinnita hiljemalt {ack} · Filmi hiljemalt {film} · Lae üles hiljemalt {upload}",
+        "declinedWhy": "Põhjus: {reason}",
+        "declinedPlain": "Looja lükkas brief’i tagasi.",
+        "send": "Saada brief",
+        "sendAgain": "Saada uuesti",
+        "sendUpdate": "Saada värskendus",
+        "changeDates": "Muuda kuupäevi",
+        "sent": "Brief saadetud loojale {name}.",
+        "sentAgain": "Brief saadeti uuesti.",
+        "updateSent": "Värskendatud brief saadeti.",
+        "datesSaved": "Kuupäevad muudetud loojale {name}.",
+        "warnHoldEnds": "Teine bränd on selle looja broneerinud, kuid broneering lõpeb enne filmimist.",
+        "warnBlockedDates": "Looja märkis need päevad hõivatuks:",
+        "dialog": {
+          "title": "Saada brief loojale {name}",
+          "who": "{name} saab teate ja allolevad stsenaariumid lähevad nii, nagu bränd need kinnitas.",
+          "scripts": "Saadetavad stsenaariumid",
+          "scriptLine": "Stsenaarium {number}, versioon {version}",
+          "notApproved": "Pole veel kinnitatud.",
+          "englishOnly": "Teksti pole keeles {languages}. Looja saab ainult inglise keele.",
+          "dates": "Selle looja kuupäevad",
+          "sendAnyway": "Saada ikkagi"
+        },
+        "datesDialog": {
+          "title": "Muuda kuupäevi: {name}",
+          "submit": "Salvesta kuupäevad"
+        },
+        "dates": {
+          "ack": "Kinnita hiljemalt",
+          "film": "Filmi hiljemalt",
+          "upload": "Lae üles hiljemalt",
+          "past": "See kuupäev on minevikus.",
+          "order": "Kuupäevad peavad olema selles järjekorras: kinnitamine, filmimine, üleslaadimine.",
+          "required": "Vali kuupäev."
+        },
+        "panel": {
+          "title": "Loojate kuupäevad",
+          "subtitle": "Kehtivad igale sellest lainest saadetud brief’ile, kui sa neid saatmisel ei muuda.",
+          "ackHint": "Jäta tühjaks, et kasutada seadete reeglit.",
+          "notes": "Märkused loojatele",
+          "notesHint": "Lihttekst. Iga pärast salvestamist saadetud brief saab need märkused.",
+          "save": "Salvesta",
+          "saved": "Salvestatud"
+        },
+        "errors": {
+          "notReady": "See looja pole valmis: bränd peab kinnitama looja ja iga stsenaariumi.",
+          "alreadySent": "Brief on sellele loojale juba saadetud.",
+          "notSent": "Sellele loojale pole veel brief’i saadetud.",
+          "declined": "Looja lükkas selle brief’i tagasi.",
+          "exclusive": "Teisel brändil on sellele loojale nendeks kuupäevadeks ainuõigus, seega brief’i ei saa saata.",
+          "warnings": "Kinnita, et soovid hoiatustest hoolimata saata.",
+          "noText": "Sellel stsenaariumil pole teksti üheski keeles.",
+          "noUpdate": "Saatmiseks pole uuemat kinnitatud stsenaariumi.",
+          "tooSoon": "Brief saadeti äsja. Oota paar minutit enne uuesti saatmist.",
+          "locked": "Lukus alates brief’i saatmisest."
+        }
       }
     },
     "clientAccess": {

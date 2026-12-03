@@ -7,7 +7,7 @@
  */
 
 import { euLanguageOptions } from '@catalyst/api-client'
-import { onMounted, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { storeToRefs } from 'pinia'
 
@@ -23,6 +23,10 @@ const defaultCurrency = ref<string>('')
 const defaultLanguage = ref<string>('')
 // Sprint 7 (D-4) — whether creators are emailed when blacklisted. Default off.
 const blacklistNotificationPolicy = ref<boolean>(false)
+// PL-6.2 (Q5) — the starting rule for a brief's three dates. The server sends the three numbers only with the hand-off on, so
+// their absence is the flag: with it off the form has no extra node (a zero-or-one list, not a `v-if`).
+const handoffRule = ref<{ ack: number; film: number; upload: number } | null>(null)
+const ruleItems = computed<number[]>(() => (handoffRule.value === null ? [] : [1]))
 const loading = ref(true)
 const saving = ref(false)
 const loadError = ref<string | null>(null)
@@ -53,6 +57,17 @@ async function loadSettings(): Promise<void> {
     defaultCurrency.value = res.data.attributes.default_currency
     defaultLanguage.value = res.data.attributes.default_language
     blacklistNotificationPolicy.value = res.data.attributes.blacklist_notification_policy
+    const a = res.data.attributes
+    handoffRule.value =
+      a.handoff_ack_working_days === undefined ||
+      a.handoff_film_days_before === undefined ||
+      a.handoff_upload_days_before === undefined
+        ? null
+        : {
+            ack: a.handoff_ack_working_days,
+            film: a.handoff_film_days_before,
+            upload: a.handoff_upload_days_before,
+          }
   } catch {
     loadError.value = t('app.settings.errors.loadFailed')
   } finally {
@@ -72,6 +87,13 @@ async function onSave(): Promise<void> {
       default_currency: defaultCurrency.value,
       default_language: defaultLanguage.value,
       blacklist_notification_policy: blacklistNotificationPolicy.value,
+      ...(handoffRule.value === null
+        ? {}
+        : {
+            handoff_ack_working_days: Number(handoffRule.value.ack),
+            handoff_film_days_before: Number(handoffRule.value.film),
+            handoff_upload_days_before: Number(handoffRule.value.upload),
+          }),
     })
     saveSuccess.value = true
     setTimeout(() => {
@@ -155,6 +177,52 @@ onMounted(loadSettings)
         <p class="agency-field__text mb-4" data-test="settings-blacklist-hint">
           {{ t('app.settings.fields.blacklistNotificationPolicyHint') }}
         </p>
+
+        <section v-for="n in ruleItems" :key="n" class="mb-4" data-test="settings-handoff-rule">
+          <h3 class="text-subtitle-2 mb-1">{{ t('app.settings.handoff.title') }}</h3>
+          <p class="agency-field__text mb-3">{{ t('app.settings.handoff.hint') }}</p>
+          <div v-if="handoffRule" class="d-flex flex-wrap ga-3">
+            <v-text-field
+              v-model.number="handoffRule.ack"
+              type="number"
+              min="1"
+              max="30"
+              :label="t('app.settings.handoff.ack')"
+              :suffix="t('app.settings.handoff.workingDays')"
+              :readonly="!isAdmin"
+              :disabled="!isAdmin"
+              hide-details
+              class="flex-1-1"
+              data-test="settings-handoff-ack"
+            />
+            <v-text-field
+              v-model.number="handoffRule.film"
+              type="number"
+              min="0"
+              max="120"
+              :label="t('app.settings.handoff.film')"
+              :suffix="t('app.settings.handoff.daysBefore')"
+              :readonly="!isAdmin"
+              :disabled="!isAdmin"
+              hide-details
+              class="flex-1-1"
+              data-test="settings-handoff-film"
+            />
+            <v-text-field
+              v-model.number="handoffRule.upload"
+              type="number"
+              min="0"
+              max="120"
+              :label="t('app.settings.handoff.upload')"
+              :suffix="t('app.settings.handoff.daysBefore')"
+              :readonly="!isAdmin"
+              :disabled="!isAdmin"
+              hide-details
+              class="flex-1-1"
+              data-test="settings-handoff-upload"
+            />
+          </div>
+        </section>
 
         <div
           v-if="saveError"

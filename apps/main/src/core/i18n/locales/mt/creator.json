@@ -639,7 +639,77 @@
         "invitedAs": "Int mistieden bħala kandidat għal {campaign}, soġġett għall-approvazzjoni tal-marka.",
         "acceptedToast": "Grazzi. Int fil-lista bħala kandidat. Se ngħidulek meta l-marka tiddeċiedi.",
         "notSelectedTitle": "Ma ntgħażiltx għal din il-kampanja",
-        "noteLabel": "Nota mill-aġenzija"
+        "noteLabel": "Nota mill-aġenzija",
+        "confirmed": "Ikkonfermat",
+        "confirmedNotice": "Int ikkonfermat għal {campaign}. Il-brief tiegħek huwa lest.",
+        "openBrief": "Iftaħ il-brief"
+      },
+      "brief": {
+        "back": "Lura",
+        "notFound": "M’hemm l-ebda brief hawn.",
+        "loadFailed": "Il-brief ma setax jitgħabba.",
+        "retry": "Erġa’ pprova",
+        "title": "Il-brief tiegħek għal {campaign}",
+        "sentOn": "Intbagħat {when}",
+        "chip": {
+          "confirmed": "Ikkonfermat",
+          "acknowledged": "Rikonoxxut",
+          "declined": "Miċħud"
+        },
+        "updatedBanner": "L-aġenzija bagħtet aġġornament. L-iskripts li nbidlu huma mmarkati.",
+        "declinedNotice": "Irrifjutajt dan il-brief.",
+        "dates": {
+          "title": "Id-dati tiegħek",
+          "ack": "Ikkonferma sa",
+          "film": "Iffilmja sa",
+          "upload": "Tella’ sa",
+          "zone": "Jiem fiż-żona tal-ħin tiegħek: {zone}",
+          "changed": "l-aġenzija biddlet id-dati"
+        },
+        "notes": "Noti mill-aġenzija",
+        "script": "Skript {number}",
+        "updatedMark": "Aġġornat",
+        "theBrief": "Il-brief",
+        "whoYouAre": "Min int f’dan il-vidjo",
+        "story": "L-istorja",
+        "setting": "Is-settings tal-vidjo",
+        "keyMessages": "Messaġġi ewlenin",
+        "whatYouFilm": "X’se tiffilmja",
+        "hooks": "hooks",
+        "lines": "linji tal-iskript",
+        "broll": "shots B-roll",
+        "seconds": "sek vidjo finali",
+        "hooksTitle": "Hooks",
+        "hooksSub": "Iffilmja lil kollha {count}. Se nittestjaw liema jaħdem l-aħjar.",
+        "hook": "Hook {letter}",
+        "audio": "Awdjo",
+        "overlay": "Test fuq l-iskrin",
+        "reference": "Stampa ta’ referenza għal {name}",
+        "linesTitle": "Linji tal-iskript",
+        "linesSub": "Kull linja hija t-take tiegħek lejn il-kamera, bix-shots B-roll tagħha.",
+        "line": "Linja {number}",
+        "cta": "CTA",
+        "imageFailed": "L-istampa mhijiex disponibbli",
+        "acknowledge": "Qrajtu",
+        "acknowledgedOn": "Ikkonfermajt dan fl-{when}.",
+        "errors": {
+          "declined": "Irrifjutajt dan il-brief.",
+          "generic": "Ma ħadimx. Jekk jogħġbok erġa’ pprova."
+        },
+        "decline": {
+          "action": "Irrifjuta dan ix-xogħol",
+          "title": "Irrifjuta dan ix-xogħol",
+          "body": "Għid lill-aġenzija għaliex. Se tiġi neħħi minn dan ix-xogħol.",
+          "reason": "Ir-raġuni tiegħek",
+          "required": "Jekk jogħġbok agħti raġuni.",
+          "tooLong": "Massimu ta’ {max} karattri.",
+          "next": "Kompli",
+          "cancel": "Ikkanċella",
+          "back": "Lura",
+          "confirmTitle": "Żgur?",
+          "confirmBody": "L-aġenzija tiġi nnotifikata u int tiġi neħħi minn dan ix-xogħol. Ma jistax jiġi mreġġa’ lura.",
+          "confirm": "Iva, irrifjuta"
+        }
       }
     },
     "unavailable": "Dan il-kreatur m'għadux disponibbli."

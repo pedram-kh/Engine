@@ -200,7 +200,8 @@
       "stale": "Während Sie lasen, wurde eine neuere Version gesendet. Sie wird jetzt angezeigt; Ihr Text bleibt erhalten.",
       "rate": "Zu viele Anfragen. Warten Sie einen Moment und versuchen Sie es erneut.",
       "invalid": "Das konnte nicht gespeichert werden. Prüfen Sie Ihre Eingabe.",
-      "failed": "Nicht gespeichert. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut."
+      "failed": "Nicht gespeichert. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
+      "locked": "Diese Antwort wurde gesperrt, als die Agentur das Briefing an die Person gesendet hat. Sie kann nicht mehr geändert werden."
     }
   },
   "comments": {

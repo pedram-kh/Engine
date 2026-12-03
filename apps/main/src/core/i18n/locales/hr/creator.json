@@ -639,7 +639,77 @@
         "invitedAs": "Pozvani ste kao kandidat za {campaign}, uz odobrenje brenda.",
         "acceptedToast": "Hvala. Na popisu ste kao kandidat. Javit ćemo vam kad brend odluči.",
         "notSelectedTitle": "Niste odabrani za ovu kampanju",
-        "noteLabel": "Poruka agencije"
+        "noteLabel": "Poruka agencije",
+        "confirmed": "Potvrđen",
+        "confirmedNotice": "Potvrđen si za {campaign}. Tvoj brief je spreman.",
+        "openBrief": "Otvori brief"
+      },
+      "brief": {
+        "back": "Natrag",
+        "notFound": "Ovdje nema briefa.",
+        "loadFailed": "Brief nije bilo moguće učitati.",
+        "retry": "Pokušaj ponovno",
+        "title": "Tvoj brief za {campaign}",
+        "sentOn": "Poslano {when}",
+        "chip": {
+          "confirmed": "Potvrđen",
+          "acknowledged": "Primljeno na znanje",
+          "declined": "Odbijen"
+        },
+        "updatedBanner": "Agencija je poslala ažuriranje. Promijenjene skripte su označene.",
+        "declinedNotice": "Odbio si ovaj brief.",
+        "dates": {
+          "title": "Tvoji datumi",
+          "ack": "Potvrdi do",
+          "film": "Snimi do",
+          "upload": "Učitaj do",
+          "zone": "Dani u tvojoj vremenskoj zoni: {zone}",
+          "changed": "agencija je promijenila datume"
+        },
+        "notes": "Bilješke agencije",
+        "script": "Skripta {number}",
+        "updatedMark": "Ažurirano",
+        "theBrief": "Brief",
+        "whoYouAre": "Tko si ti u ovom videu",
+        "story": "Priča",
+        "setting": "Okruženje videa",
+        "keyMessages": "Ključne poruke",
+        "whatYouFilm": "Što ćeš snimati",
+        "hooks": "hookova",
+        "lines": "redaka skripte",
+        "broll": "B-roll kadrova",
+        "seconds": "s gotovog videa",
+        "hooksTitle": "Hookovi",
+        "hooksSub": "Snimi svih {count}. Testirat ćemo koji radi najbolje.",
+        "hook": "Hook {letter}",
+        "audio": "Zvuk",
+        "overlay": "Tekst na ekranu",
+        "reference": "Referentna slika za {name}",
+        "linesTitle": "Reci skripte",
+        "linesSub": "Svaki redak je tvoj kadar u kameru, s pripadajućim B-roll kadrovima.",
+        "line": "Redak {number}",
+        "cta": "CTA",
+        "imageFailed": "Slika nije dostupna",
+        "acknowledge": "Pročitao/la sam",
+        "acknowledgedOn": "Potvrdio/la si {when}.",
+        "errors": {
+          "declined": "Odbio si ovaj brief.",
+          "generic": "Nije uspjelo. Pokušaj ponovno."
+        },
+        "decline": {
+          "action": "Odbij ovaj posao",
+          "title": "Odbij ovaj posao",
+          "body": "Reci agenciji zašto. Bit ćeš uklonjen/a s ovog posla.",
+          "reason": "Tvoj razlog",
+          "required": "Navedi razlog.",
+          "tooLong": "Najviše {max} znakova.",
+          "next": "Nastavi",
+          "cancel": "Odustani",
+          "back": "Natrag",
+          "confirmTitle": "Jesi li siguran/na?",
+          "confirmBody": "Agencija dobiva obavijest, a ti si uklonjen/a s ovog posla. To se ne može poništiti.",
+          "confirm": "Da, odbij"
+        }
       }
     },
     "unavailable": "Ovaj kreator više nije dostupan."

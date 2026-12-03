@@ -200,7 +200,8 @@
       "stale": "En nyere version blev sendt, mens du læste. Den vises nu; det du skrev, er bevaret.",
       "rate": "For mange forespørgsler. Vent et øjeblik og prøv igen.",
       "invalid": "Det kunne ikke gemmes. Tjek, hvad du skrev.",
-      "failed": "Ikke gemt. Tjek din forbindelse, og prøv igen."
+      "failed": "Ikke gemt. Tjek din forbindelse, og prøv igen.",
+      "locked": "Dette svar blev låst, da bureauet sendte briefen til creatoren. Det kan ikke længere ændres."
     }
   },
   "comments": {

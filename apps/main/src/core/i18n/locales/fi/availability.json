@@ -53,7 +53,8 @@
       "personal": "Personal",
       "exclusive_contract": "Exclusive contract",
       "assignment_auto": "From campaign",
-      "other": "Other"
+      "other": "Other",
+      "campaign_work": "Kampanjatyö"
     },
     "weekday": {
       "MO": "Mon",
@@ -99,6 +100,12 @@
     },
     "legend": {
       "today": "Tänään"
+    },
+    "agencyKind": {
+      "campaign_work": "Työskentelee toisen kampanjan parissa"
+    },
+    "campaignWork": {
+      "notice": "Tämä merkintä tulee briefistäsi. Jos haluat muuttaa päivämääriä, kirjoita toimistolle."
     }
   }
 }

@@ -200,7 +200,8 @@
       "stale": "Seoladh leagan níos nuaí agus tú ag léamh. Taispeántar anois é; coinníodh an méid a chlóscríobh tú.",
       "rate": "An iomarca iarrataí. Fan nóiméad agus bain triail eile as.",
       "invalid": "Níorbh fhéidir é a shábháil. Seiceáil an méid a chlóscríobh tú.",
-      "failed": "Níor sábháladh. Seiceáil do cheangal agus bain triail eile as."
+      "failed": "Níor sábháladh. Seiceáil do cheangal agus bain triail eile as.",
+      "locked": "Cuireadh an freagra seo faoi ghlas nuair a sheol an ghníomhaireacht an giorrúchán chuig an gcruthaitheoir. Ní féidir é a athrú a thuilleadh."
     }
   },
   "comments": {

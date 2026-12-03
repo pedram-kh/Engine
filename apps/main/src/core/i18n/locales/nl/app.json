@@ -1415,6 +1415,15 @@
       "errors": {
         "loadFailed": "Instellingen konden niet worden geladen.",
         "saveFailed": "Instellingen konden niet worden opgeslagen."
+      },
+      "handoff": {
+        "title": "Briefdatums",
+        "hint": "Startdatums voor elke brief. Elke wave en elke verzending kan ze wijzigen.",
+        "ack": "Bevestigen binnen",
+        "film": "Filmen vóór",
+        "upload": "Uploaden vóór",
+        "workingDays": "werkdagen",
+        "daysBefore": "dagen voor livegang"
       }
     },
     "files": {
@@ -2821,6 +2830,82 @@
         "picture": "Afbeelding {number}",
         "hookPicture": "Afbeelding bij hook {letter}",
         "linePicture": "Afbeelding bij regel {number}"
+      },
+      "handoff": {
+        "label": "Brief",
+        "chip": {
+          "ready": "Klaar om te versturen",
+          "notReady": "Niet klaar",
+          "sent": "Brief verstuurd",
+          "viewed": "Bekeken",
+          "acknowledged": "Bevestigd",
+          "overdue": "Te laat",
+          "declined": "Afgewezen"
+        },
+        "updatePending": "Update wacht",
+        "reasonNotAccepted": "De creator heeft nog niet ja gezegd.",
+        "reasonClientCreator": "Het merk heeft deze creator nog niet goedgekeurd.",
+        "reasonNoScripts": "Deze creator heeft nog geen script.",
+        "reasonScripts": "Het merk moet elk script goedkeuren.",
+        "reasonAlreadySent": "De brief is al verstuurd.",
+        "reasonDeclined": "De creator heeft afgewezen.",
+        "reasonUnavailable": "De creator is niet beschikbaar.",
+        "datesLine": "Bevestigen vóór {ack} · Filmen vóór {film} · Uploaden vóór {upload}",
+        "declinedWhy": "Reden: {reason}",
+        "declinedPlain": "De creator heeft de brief afgewezen.",
+        "send": "Brief versturen",
+        "sendAgain": "Opnieuw versturen",
+        "sendUpdate": "Update versturen",
+        "changeDates": "Datums wijzigen",
+        "sent": "Brief verstuurd naar {name}.",
+        "sentAgain": "De brief is opnieuw verstuurd.",
+        "updateSent": "De bijgewerkte brief is verstuurd.",
+        "datesSaved": "Datums gewijzigd voor {name}.",
+        "warnHoldEnds": "Een ander merk heeft deze creator vastgehouden, maar die optie loopt af vóór het filmen.",
+        "warnBlockedDates": "De creator heeft deze dagen als bezet gemarkeerd:",
+        "dialog": {
+          "title": "De brief versturen naar {name}",
+          "who": "{name} krijgt bericht en de scripts hieronder gaan zoals het merk ze heeft goedgekeurd.",
+          "scripts": "Scripts die worden verstuurd",
+          "scriptLine": "Script {number}, versie {version}",
+          "notApproved": "Nog niet goedgekeurd.",
+          "englishOnly": "Geen tekst in het {languages}. De creator ontvangt alleen Engels.",
+          "dates": "Datums voor deze creator",
+          "sendAnyway": "Toch versturen"
+        },
+        "datesDialog": {
+          "title": "Datums wijzigen voor {name}",
+          "submit": "Datums opslaan"
+        },
+        "dates": {
+          "ack": "Bevestigen vóór",
+          "film": "Filmen vóór",
+          "upload": "Uploaden vóór",
+          "past": "Deze datum ligt in het verleden.",
+          "order": "De datums moeten in deze volgorde staan: bevestigen, filmen, uploaden.",
+          "required": "Kies een datum."
+        },
+        "panel": {
+          "title": "Datums voor creators",
+          "subtitle": "Gebruikt voor elke brief uit deze wave, tenzij je ze bij het versturen wijzigt.",
+          "ackHint": "Laat leeg om de regel uit Instellingen te gebruiken.",
+          "notes": "Notities voor creators",
+          "notesHint": "Platte tekst. Elke brief die na het opslaan wordt verstuurd, bevat deze notities.",
+          "save": "Opslaan",
+          "saved": "Opgeslagen"
+        },
+        "errors": {
+          "notReady": "Deze creator is niet klaar: het merk moet de creator en elk script goedkeuren.",
+          "alreadySent": "De brief is al naar deze creator verstuurd.",
+          "notSent": "Er is nog geen brief naar deze creator verstuurd.",
+          "declined": "De creator heeft deze brief afgewezen.",
+          "exclusive": "Een ander merk heeft deze creator exclusief voor deze datums, dus de brief kan niet worden verstuurd.",
+          "warnings": "Bevestig dat je de brief ondanks de waarschuwingen wilt versturen.",
+          "noText": "Dit script heeft in geen enkele taal tekst.",
+          "noUpdate": "Er is geen nieuwer goedgekeurd script om te versturen.",
+          "tooSoon": "De brief is net verstuurd. Wacht een paar minuten voordat je hem opnieuw verstuurt.",
+          "locked": "Vergrendeld sinds de brief is verstuurd."
+        }
       }
     },
     "clientAccess": {

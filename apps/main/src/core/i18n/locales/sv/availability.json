@@ -53,7 +53,8 @@
       "personal": "Personlig",
       "exclusive_contract": "Exklusivt kontrakt",
       "assignment_auto": "Från kampanj",
-      "other": "Övrigt"
+      "other": "Övrigt",
+      "campaign_work": "Kampanjarbete"
     },
     "weekday": {
       "MO": "Mån",
@@ -99,6 +100,12 @@
     },
     "legend": {
       "today": "Idag"
+    },
+    "agencyKind": {
+      "campaign_work": "Arbetar med en annan kampanj"
+    },
+    "campaignWork": {
+      "notice": "Den här posten kommer från din brief. Skriv till byrån om du vill ändra datumen."
     }
   }
 }

@@ -200,7 +200,8 @@
       "stale": "Během čtení byla odeslána novější verze. Zobrazuje se nyní; co jste napsali, zůstalo zachováno.",
       "rate": "Příliš mnoho požadavků. Chvíli počkejte a zkuste to znovu.",
       "invalid": "Nepodařilo se uložit. Zkontrolujte, co jste napsali.",
-      "failed": "Neuloženo. Zkontrolujte připojení a zkuste to znovu."
+      "failed": "Neuloženo. Zkontrolujte připojení a zkuste to znovu.",
+      "locked": "Tato odpověď byla uzamčena, když agentura odeslala brief tvůrci. Už ji nelze změnit."
     }
   },
   "comments": {

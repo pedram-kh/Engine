@@ -639,7 +639,77 @@
         "invitedAs": "Te invitamos como candidato para {campaign}, sujeto a la aprobación de la marca.",
         "acceptedToast": "Gracias. Estás en la lista como candidato. Te avisaremos cuando la marca haya decidido.",
         "notSelectedTitle": "No fuiste seleccionado para esta campaña",
-        "noteLabel": "Una nota de la agencia"
+        "noteLabel": "Una nota de la agencia",
+        "confirmed": "Confirmado",
+        "confirmedNotice": "Estás confirmado para {campaign}. Tu briefing está listo.",
+        "openBrief": "Abrir tu briefing"
+      },
+      "brief": {
+        "back": "Atrás",
+        "notFound": "Aquí no hay ningún briefing.",
+        "loadFailed": "No se pudo cargar el briefing.",
+        "retry": "Reintentar",
+        "title": "Tu briefing de {campaign}",
+        "sentOn": "Enviado {when}",
+        "chip": {
+          "confirmed": "Confirmado",
+          "acknowledged": "Recibido",
+          "declined": "Rechazado"
+        },
+        "updatedBanner": "La agencia envió una actualización. Los guiones modificados están marcados.",
+        "declinedNotice": "Rechazaste este briefing.",
+        "dates": {
+          "title": "Tus fechas",
+          "ack": "Confirmar antes del",
+          "film": "Grabar antes del",
+          "upload": "Subir antes del",
+          "zone": "Días en tu zona horaria: {zone}",
+          "changed": "la agencia cambió las fechas"
+        },
+        "notes": "Notas de la agencia",
+        "script": "Guion {number}",
+        "updatedMark": "Actualizado",
+        "theBrief": "El briefing",
+        "whoYouAre": "Quién eres en este vídeo",
+        "story": "La historia",
+        "setting": "El escenario del vídeo",
+        "keyMessages": "Mensajes clave",
+        "whatYouFilm": "Lo que vas a grabar",
+        "hooks": "ganchos",
+        "lines": "líneas de guion",
+        "broll": "planos de apoyo",
+        "seconds": "s de vídeo final",
+        "hooksTitle": "Ganchos",
+        "hooksSub": "Graba los {count}. Probaremos cuál funciona mejor.",
+        "hook": "Gancho {letter}",
+        "audio": "Audio",
+        "overlay": "Texto en pantalla",
+        "reference": "Imagen de referencia de {name}",
+        "linesTitle": "Líneas de guion",
+        "linesSub": "Cada línea es tu toma a cámara, con sus planos de apoyo.",
+        "line": "Línea {number}",
+        "cta": "CTA",
+        "imageFailed": "Imagen no disponible",
+        "acknowledge": "Lo he leído",
+        "acknowledgedOn": "Lo confirmaste el {when}.",
+        "errors": {
+          "declined": "Rechazaste este briefing.",
+          "generic": "No ha funcionado. Inténtalo de nuevo."
+        },
+        "decline": {
+          "action": "Rechazar este trabajo",
+          "title": "Rechazar este trabajo",
+          "body": "Cuéntale a la agencia por qué. Te retirarán de este trabajo.",
+          "reason": "Tu motivo",
+          "required": "Indica un motivo.",
+          "tooLong": "Máximo {max} caracteres.",
+          "next": "Continuar",
+          "cancel": "Cancelar",
+          "back": "Atrás",
+          "confirmTitle": "¿Seguro?",
+          "confirmBody": "Se avisa a la agencia y te retiran de este trabajo. No se puede deshacer.",
+          "confirm": "Sí, rechazar"
+        }
       }
     },
     "unavailable": "Este creador ya no está disponible."

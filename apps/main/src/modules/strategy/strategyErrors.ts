@@ -75,6 +75,21 @@ const CODE_KEYS: Record<string, string> = {
   'not_selected.needs_confirmation': 'app.strategy.creators.notSelected.rNeedsConfirm',
   'not_selected.unavailable': 'app.strategy.creators.notSelected.rUnavailable',
   'not_selected.email': 'app.strategy.creators.notSelected.rUnavailable',
+  // PL-6.2: sending the brief, in plain words.
+  'handoff.not_found': 'app.strategy.errors.gone',
+  'handoff.not_ready': 'app.strategy.handoff.errors.notReady',
+  'handoff.already_sent': 'app.strategy.handoff.errors.alreadySent',
+  'handoff.not_sent': 'app.strategy.handoff.errors.notSent',
+  'handoff.declined': 'app.strategy.handoff.errors.declined',
+  'handoff.exclusive_elsewhere': 'app.strategy.handoff.errors.exclusive',
+  'handoff.warnings_unacknowledged': 'app.strategy.handoff.errors.warnings',
+  'handoff.dates_out_of_order': 'app.strategy.handoff.dates.order',
+  'handoff.date_in_the_past': 'app.strategy.handoff.dates.past',
+  'handoff.script_has_no_text': 'app.strategy.handoff.errors.noText',
+  'handoff.no_update_pending': 'app.strategy.handoff.errors.noUpdate',
+  'handoff.resend_too_soon': 'app.strategy.handoff.errors.tooSoon',
+  // PL-6.2 Q1: the client's answer is locked once the brief is sent (undo and "record on their behalf" are refused).
+  'answer.locked_after_send': 'app.strategy.handoff.errors.locked',
   forbidden: 'app.strategy.errors.forbidden',
 }
 

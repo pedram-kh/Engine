@@ -41,6 +41,11 @@ import type {
   ScriptsOnReplace,
   ScriptsOverview,
   WaveCreatorAddPayload,
+  HandoffDatesPayload,
+  HandoffPreviewResponse,
+  HandoffSendPayload,
+  HandoffSettingsPayload,
+  HandoffSettingsResponse,
   NotSelectedBulkPayload,
   NotSelectedBulkResponse,
   NotSelectedOneResponse,
@@ -466,6 +471,46 @@ export const strategyApi = {
 
   notSelectedMany(s: WaveScope, payload: NotSelectedBulkPayload): Promise<NotSelectedBulkResponse> {
     return http.post<NotSelectedBulkResponse>(`${base(s)}/creators/not-selected`, payload)
+  },
+
+  // PL-6.2 — sending the brief (send, send again, send update, change dates: admin and manager; 404 unless all five flags are on).
+  handoffSettings(s: WaveScope): Promise<HandoffSettingsResponse> {
+    return http.get<HandoffSettingsResponse>(`${base(s)}/handoff`)
+  },
+
+  updateHandoffSettings(
+    s: WaveScope,
+    payload: HandoffSettingsPayload,
+  ): Promise<HandoffSettingsResponse> {
+    return http.patch<HandoffSettingsResponse>(`${base(s)}/handoff`, payload)
+  },
+
+  briefPreview(s: WaveScope, slotId: string): Promise<HandoffPreviewResponse> {
+    return http.get<HandoffPreviewResponse>(`${base(s)}/creators/${slotId}/brief/preview`)
+  },
+
+  sendBrief(
+    s: WaveScope,
+    slotId: string,
+    payload: HandoffSendPayload,
+  ): Promise<WaveCreatorsResponse> {
+    return http.post<WaveCreatorsResponse>(`${base(s)}/creators/${slotId}/brief`, payload)
+  },
+
+  resendBrief(s: WaveScope, slotId: string): Promise<WaveCreatorsResponse> {
+    return http.post<WaveCreatorsResponse>(`${base(s)}/creators/${slotId}/brief/resend`)
+  },
+
+  sendBriefUpdate(s: WaveScope, slotId: string): Promise<WaveCreatorsResponse> {
+    return http.post<WaveCreatorsResponse>(`${base(s)}/creators/${slotId}/brief/update`)
+  },
+
+  changeBriefDates(
+    s: WaveScope,
+    slotId: string,
+    payload: HandoffDatesPayload,
+  ): Promise<WaveCreatorsResponse> {
+    return http.patch<WaveCreatorsResponse>(`${base(s)}/creators/${slotId}/brief/dates`, payload)
   },
 
   creatorDecisions(s: WaveScope, slotId: string): Promise<WaveCreatorDecisionHistoryResponse> {

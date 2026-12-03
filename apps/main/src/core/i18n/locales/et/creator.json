@@ -639,7 +639,77 @@
         "invitedAs": "Sind kutsutakse kampaania {campaign} kandidaadiks, kui bränd selle heaks kiidab.",
         "acceptedToast": "Aitäh. Oled nimekirjas kandidaadina. Anname sulle teada, kui bränd on otsustanud.",
         "notSelectedTitle": "Sind ei valitud selle kampaania jaoks",
-        "noteLabel": "Märkus agentuurilt"
+        "noteLabel": "Märkus agentuurilt",
+        "confirmed": "Kinnitatud",
+        "confirmedNotice": "Oled kampaaniaks {campaign} kinnitatud. Sinu brief on valmis.",
+        "openBrief": "Ava brief"
+      },
+      "brief": {
+        "back": "Tagasi",
+        "notFound": "Siin pole brief’i.",
+        "loadFailed": "Brief’i ei õnnestunud laadida.",
+        "retry": "Proovi uuesti",
+        "title": "Sinu brief kampaaniale {campaign}",
+        "sentOn": "Saadetud {when}",
+        "chip": {
+          "confirmed": "Kinnitatud",
+          "acknowledged": "Teadmiseks võetud",
+          "declined": "Tagasi lükatud"
+        },
+        "updatedBanner": "Agentuur saatis värskenduse. Muudetud stsenaariumid on märgitud.",
+        "declinedNotice": "Lükkasid selle brief’i tagasi.",
+        "dates": {
+          "title": "Sinu kuupäevad",
+          "ack": "Kinnita hiljemalt",
+          "film": "Filmi hiljemalt",
+          "upload": "Lae üles hiljemalt",
+          "zone": "Päevad sinu ajavööndis: {zone}",
+          "changed": "agentuur muutis kuupäevi"
+        },
+        "notes": "Märkused agentuurilt",
+        "script": "Stsenaarium {number}",
+        "updatedMark": "Värskendatud",
+        "theBrief": "Brief",
+        "whoYouAre": "Kes sa selles videos oled",
+        "story": "Lugu",
+        "setting": "Video keskkond",
+        "keyMessages": "Võtmesõnumid",
+        "whatYouFilm": "Mida sa filmid",
+        "hooks": "konksu",
+        "lines": "stsenaariumirida",
+        "broll": "B-roll-kaadrit",
+        "seconds": "s valmis videot",
+        "hooksTitle": "Konksud",
+        "hooksSub": "Filmi kõik {count}. Testime, milline töötab kõige paremini.",
+        "hook": "Konks {letter}",
+        "audio": "Heli",
+        "overlay": "Ekraanitekst",
+        "reference": "Viitepilt: {name}",
+        "linesTitle": "Stsenaariumiread",
+        "linesSub": "Iga rida on sinu võte kaamerasse koos selle B-roll-kaadritega.",
+        "line": "Rida {number}",
+        "cta": "CTA",
+        "imageFailed": "Pilt pole saadaval",
+        "acknowledge": "Olen lugenud",
+        "acknowledgedOn": "Kinnitasid selle {when}.",
+        "errors": {
+          "declined": "Lükkasid selle brief’i tagasi.",
+          "generic": "See ei õnnestunud. Proovi uuesti."
+        },
+        "decline": {
+          "action": "Lükka see töö tagasi",
+          "title": "Lükka see töö tagasi",
+          "body": "Ütle agentuurile, miks. Sind eemaldatakse sellest tööst.",
+          "reason": "Sinu põhjus",
+          "required": "Palun esita põhjus.",
+          "tooLong": "Kuni {max} tähemärki.",
+          "next": "Jätka",
+          "cancel": "Tühista",
+          "back": "Tagasi",
+          "confirmTitle": "Kas oled kindel?",
+          "confirmBody": "Agentuur saab teate ja sind eemaldatakse sellest tööst. Seda ei saa tagasi võtta.",
+          "confirm": "Jah, lükka tagasi"
+        }
       }
     },
     "unavailable": "See sisulooja ei ole enam saadaval."

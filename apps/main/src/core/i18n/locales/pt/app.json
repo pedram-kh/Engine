@@ -1415,6 +1415,15 @@
       "errors": {
         "loadFailed": "Falha ao carregar configurações.",
         "saveFailed": "Falha ao salvar configurações."
+      },
+      "handoff": {
+        "title": "Datas do briefing",
+        "hint": "Datas iniciais de cada briefing. Cada vaga e cada envio podem alterá-las.",
+        "ack": "Confirmar no prazo de",
+        "film": "Gravar até",
+        "upload": "Carregar até",
+        "workingDays": "dias úteis",
+        "daysBefore": "dias antes da publicação"
       }
     },
     "files": {
@@ -2821,6 +2830,82 @@
         "picture": "Imagem {number}",
         "hookPicture": "Imagem do gancho {letter}",
         "linePicture": "Imagem da linha {number}"
+      },
+      "handoff": {
+        "label": "Briefing",
+        "chip": {
+          "ready": "Pronto para enviar",
+          "notReady": "Não está pronto",
+          "sent": "Briefing enviado",
+          "viewed": "Visto",
+          "acknowledged": "Confirmado",
+          "overdue": "Em atraso",
+          "declined": "Recusado"
+        },
+        "updatePending": "Atualização pendente",
+        "reasonNotAccepted": "O criador ainda não disse que sim.",
+        "reasonClientCreator": "A marca ainda não aprovou este criador.",
+        "reasonNoScripts": "Este criador ainda não tem guião.",
+        "reasonScripts": "A marca tem de aprovar cada guião.",
+        "reasonAlreadySent": "O briefing já foi enviado.",
+        "reasonDeclined": "O criador recusou.",
+        "reasonUnavailable": "O criador não está disponível.",
+        "datesLine": "Confirmar até {ack} · Gravar até {film} · Carregar até {upload}",
+        "declinedWhy": "Motivo: {reason}",
+        "declinedPlain": "O criador recusou o briefing.",
+        "send": "Enviar briefing",
+        "sendAgain": "Enviar novamente",
+        "sendUpdate": "Enviar atualização",
+        "changeDates": "Alterar datas",
+        "sent": "Briefing enviado a {name}.",
+        "sentAgain": "O briefing foi enviado novamente.",
+        "updateSent": "O briefing atualizado foi enviado.",
+        "datesSaved": "Datas alteradas para {name}.",
+        "warnHoldEnds": "Outra marca reservou este criador, mas a reserva termina antes das filmagens.",
+        "warnBlockedDates": "O criador marcou estes dias como ocupados:",
+        "dialog": {
+          "title": "Enviar o briefing a {name}",
+          "who": "{name} é avisado e os guiões abaixo seguem como a marca os aprovou.",
+          "scripts": "Guiões que vão ser enviados",
+          "scriptLine": "Guião {number}, versão {version}",
+          "notApproved": "Ainda não aprovado.",
+          "englishOnly": "Sem texto em {languages}. O criador recebe apenas inglês.",
+          "dates": "Datas para este criador",
+          "sendAnyway": "Enviar mesmo assim"
+        },
+        "datesDialog": {
+          "title": "Alterar datas de {name}",
+          "submit": "Guardar datas"
+        },
+        "dates": {
+          "ack": "Confirmar até",
+          "film": "Gravar até",
+          "upload": "Carregar até",
+          "past": "Esta data já passou.",
+          "order": "As datas têm de seguir esta ordem: confirmar, gravar, carregar.",
+          "required": "Escolha uma data."
+        },
+        "panel": {
+          "title": "Datas para criadores",
+          "subtitle": "Usadas em cada briefing enviado desta vaga, a menos que as altere ao enviar.",
+          "ackHint": "Deixe em branco para usar a regra das Definições.",
+          "notes": "Notas para criadores",
+          "notesHint": "Texto simples. Cada briefing enviado depois de guardar inclui estas notas.",
+          "save": "Guardar",
+          "saved": "Guardado"
+        },
+        "errors": {
+          "notReady": "Este criador não está pronto: a marca tem de aprovar o criador e cada guião.",
+          "alreadySent": "O briefing já foi enviado a este criador.",
+          "notSent": "Ainda não foi enviado nenhum briefing a este criador.",
+          "declined": "O criador recusou este briefing.",
+          "exclusive": "Outra marca tem este criador em exclusivo para estas datas, por isso o briefing não pode ser enviado.",
+          "warnings": "Confirme que quer enviar apesar dos avisos.",
+          "noText": "Este guião não tem texto em nenhum idioma.",
+          "noUpdate": "Não há um guião aprovado mais recente para enviar.",
+          "tooSoon": "O briefing foi enviado há instantes. Aguarde alguns minutos antes de o enviar novamente.",
+          "locked": "Bloqueado desde que o briefing foi enviado."
+        }
       }
     },
     "clientAccess": {

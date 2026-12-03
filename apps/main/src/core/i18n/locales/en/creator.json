@@ -639,7 +639,77 @@
         "invitedAs": "You're invited as a candidate for {campaign}, subject to the brand's approval.",
         "acceptedToast": "Thank you. You are on the list as a candidate. We will tell you when the brand has decided.",
         "notSelectedTitle": "You were not selected for this campaign",
-        "noteLabel": "A note from the agency"
+        "noteLabel": "A note from the agency",
+        "confirmed": "Confirmed",
+        "confirmedNotice": "You are confirmed for {campaign}. Your brief is ready.",
+        "openBrief": "Open your brief"
+      },
+      "brief": {
+        "back": "Back",
+        "notFound": "There is no brief here.",
+        "loadFailed": "The brief could not be loaded.",
+        "retry": "Try again",
+        "title": "Your brief for {campaign}",
+        "sentOn": "Sent {when}",
+        "chip": {
+          "confirmed": "Confirmed",
+          "acknowledged": "Acknowledged",
+          "declined": "Declined"
+        },
+        "updatedBanner": "The agency sent an update. The scripts that changed are marked.",
+        "declinedNotice": "You declined this brief.",
+        "dates": {
+          "title": "Your dates",
+          "ack": "Acknowledge by",
+          "film": "Film by",
+          "upload": "Upload by",
+          "zone": "Days in your time zone: {zone}",
+          "changed": "the agency changed the dates"
+        },
+        "notes": "Notes from the agency",
+        "script": "Script {number}",
+        "updatedMark": "Updated",
+        "theBrief": "The brief",
+        "whoYouAre": "Who you are in this video",
+        "story": "The story",
+        "setting": "The setting of the video",
+        "keyMessages": "Key messages",
+        "whatYouFilm": "What you will film",
+        "hooks": "hooks",
+        "lines": "script lines",
+        "broll": "B-roll shots",
+        "seconds": "sec final video",
+        "hooksTitle": "Hooks",
+        "hooksSub": "Film all {count}. We will test which one works best.",
+        "hook": "Hook {letter}",
+        "audio": "Audio",
+        "overlay": "On-screen text",
+        "reference": "Reference picture for {name}",
+        "linesTitle": "Script lines",
+        "linesSub": "Each line is your take to camera, with its B-roll shots.",
+        "line": "Line {number}",
+        "cta": "CTA",
+        "imageFailed": "Picture not available",
+        "acknowledge": "I have read it",
+        "acknowledgedOn": "You acknowledged this on {when}.",
+        "errors": {
+          "declined": "You declined this brief.",
+          "generic": "That did not work. Please try again."
+        },
+        "decline": {
+          "action": "Decline this job",
+          "title": "Decline this job",
+          "body": "Tell the agency why. You will be taken off this job.",
+          "reason": "Your reason",
+          "required": "Please give a reason.",
+          "tooLong": "At most {max} characters.",
+          "next": "Continue",
+          "cancel": "Cancel",
+          "back": "Back",
+          "confirmTitle": "Are you sure?",
+          "confirmBody": "The agency is told and you are taken off this job. This cannot be undone.",
+          "confirm": "Yes, decline"
+        }
       }
     },
     "unavailable": "This creator is no longer available."

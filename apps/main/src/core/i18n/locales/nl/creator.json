@@ -639,7 +639,77 @@
         "invitedAs": "Je bent uitgenodigd als kandidaat voor {campaign}, onder voorbehoud van goedkeuring door het merk.",
         "acceptedToast": "Bedankt. Je staat op de lijst als kandidaat. We laten het je weten zodra het merk heeft besloten.",
         "notSelectedTitle": "Je bent niet gekozen voor deze campagne",
-        "noteLabel": "Een bericht van het bureau"
+        "noteLabel": "Een bericht van het bureau",
+        "confirmed": "Bevestigd",
+        "confirmedNotice": "Je bent bevestigd voor {campaign}. Je brief staat klaar.",
+        "openBrief": "Brief openen"
+      },
+      "brief": {
+        "back": "Terug",
+        "notFound": "Er is hier geen brief.",
+        "loadFailed": "De brief kon niet worden geladen.",
+        "retry": "Opnieuw proberen",
+        "title": "Je brief voor {campaign}",
+        "sentOn": "Verstuurd {when}",
+        "chip": {
+          "confirmed": "Bevestigd",
+          "acknowledged": "Bevestigd ontvangen",
+          "declined": "Afgewezen"
+        },
+        "updatedBanner": "De agency heeft een update gestuurd. Gewijzigde scripts zijn gemarkeerd.",
+        "declinedNotice": "Je hebt deze brief afgewezen.",
+        "dates": {
+          "title": "Jouw datums",
+          "ack": "Bevestigen vóór",
+          "film": "Filmen vóór",
+          "upload": "Uploaden vóór",
+          "zone": "Dagen in jouw tijdzone: {zone}",
+          "changed": "de agency heeft de datums gewijzigd"
+        },
+        "notes": "Notities van de agency",
+        "script": "Script {number}",
+        "updatedMark": "Bijgewerkt",
+        "theBrief": "De brief",
+        "whoYouAre": "Wie je bent in deze video",
+        "story": "Het verhaal",
+        "setting": "De setting van de video",
+        "keyMessages": "Kernboodschappen",
+        "whatYouFilm": "Wat je gaat filmen",
+        "hooks": "hooks",
+        "lines": "scriptregels",
+        "broll": "B-roll-shots",
+        "seconds": "sec eindvideo",
+        "hooksTitle": "Hooks",
+        "hooksSub": "Film alle {count}. We testen welke het beste werkt.",
+        "hook": "Hook {letter}",
+        "audio": "Audio",
+        "overlay": "Tekst in beeld",
+        "reference": "Referentiebeeld voor {name}",
+        "linesTitle": "Scriptregels",
+        "linesSub": "Elke regel is jouw take in de camera, met de bijbehorende B-roll-shots.",
+        "line": "Regel {number}",
+        "cta": "CTA",
+        "imageFailed": "Beeld niet beschikbaar",
+        "acknowledge": "Ik heb het gelezen",
+        "acknowledgedOn": "Je hebt dit bevestigd op {when}.",
+        "errors": {
+          "declined": "Je hebt deze brief afgewezen.",
+          "generic": "Dat is niet gelukt. Probeer het opnieuw."
+        },
+        "decline": {
+          "action": "Deze klus afwijzen",
+          "title": "Deze klus afwijzen",
+          "body": "Vertel de agency waarom. Je wordt van deze klus gehaald.",
+          "reason": "Jouw reden",
+          "required": "Geef een reden op.",
+          "tooLong": "Maximaal {max} tekens.",
+          "next": "Doorgaan",
+          "cancel": "Annuleren",
+          "back": "Terug",
+          "confirmTitle": "Weet je het zeker?",
+          "confirmBody": "De agency krijgt bericht en je wordt van deze klus gehaald. Dit kan niet ongedaan worden gemaakt.",
+          "confirm": "Ja, afwijzen"
+        }
       }
     },
     "unavailable": "Deze creator is niet meer beschikbaar."

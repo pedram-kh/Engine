@@ -53,7 +53,8 @@
       "personal": "Osobisty",
       "exclusive_contract": "Wyłączna umowa",
       "assignment_auto": "Z kampanii",
-      "other": "Inne"
+      "other": "Inne",
+      "campaign_work": "Praca przy kampanii"
     },
     "weekday": {
       "MO": "Pon",
@@ -99,6 +100,12 @@
     },
     "legend": {
       "today": "Dziś"
+    },
+    "agencyKind": {
+      "campaign_work": "Pracuje nad inną kampanią"
+    },
+    "campaignWork": {
+      "notice": "Ten wpis pochodzi z Twojego briefu. Aby zmienić terminy, napisz do agencji."
     }
   }
 }

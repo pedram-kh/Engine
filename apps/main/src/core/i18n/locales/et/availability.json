@@ -53,7 +53,8 @@
       "personal": "Personal",
       "exclusive_contract": "Exclusive contract",
       "assignment_auto": "From campaign",
-      "other": "Other"
+      "other": "Other",
+      "campaign_work": "Kampaaniatöö"
     },
     "weekday": {
       "MO": "Mon",
@@ -99,6 +100,12 @@
     },
     "legend": {
       "today": "Täna"
+    },
+    "agencyKind": {
+      "campaign_work": "Töötab teise kampaania kallal"
+    },
+    "campaignWork": {
+      "notice": "See kirje tuleb sinu brief’ist. Kuupäevade muutmiseks kirjuta agentuurile."
     }
   }
 }

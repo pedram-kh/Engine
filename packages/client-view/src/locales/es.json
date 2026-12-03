@@ -200,7 +200,8 @@
       "stale": "Se envió una versión más reciente mientras leía. Se muestra ahora; lo que escribió se conserva.",
       "rate": "Demasiadas solicitudes. Espere un momento e inténtelo de nuevo.",
       "invalid": "No se pudo guardar. Revise lo que escribió.",
-      "failed": "No se guardó. Revise su conexión e inténtelo de nuevo."
+      "failed": "No se guardó. Revise su conexión e inténtelo de nuevo.",
+      "locked": "Esta respuesta se bloqueó cuando la agencia envió el briefing al creador. Ya no se puede cambiar."
     }
   },
   "comments": {

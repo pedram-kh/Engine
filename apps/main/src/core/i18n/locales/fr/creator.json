@@ -639,7 +639,77 @@
         "invitedAs": "Vous êtes invité comme candidat pour {campaign}, sous réserve de l’approbation de la marque.",
         "acceptedToast": "Merci. Vous êtes sur la liste en tant que candidat. Nous vous dirons quand la marque aura décidé.",
         "notSelectedTitle": "Vous n’avez pas été retenu pour cette campagne",
-        "noteLabel": "Un message de l’agence"
+        "noteLabel": "Un message de l’agence",
+        "confirmed": "Confirmé",
+        "confirmedNotice": "Vous êtes confirmé pour {campaign}. Votre brief est prêt.",
+        "openBrief": "Ouvrir votre brief"
+      },
+      "brief": {
+        "back": "Retour",
+        "notFound": "Il n’y a pas de brief ici.",
+        "loadFailed": "Le brief n’a pas pu être chargé.",
+        "retry": "Réessayer",
+        "title": "Votre brief pour {campaign}",
+        "sentOn": "Envoyé {when}",
+        "chip": {
+          "confirmed": "Confirmé",
+          "acknowledged": "Accusé de réception",
+          "declined": "Refusé"
+        },
+        "updatedBanner": "L’agence a envoyé une mise à jour. Les scripts modifiés sont signalés.",
+        "declinedNotice": "Vous avez refusé ce brief.",
+        "dates": {
+          "title": "Vos dates",
+          "ack": "Confirmer avant le",
+          "film": "Tourner avant le",
+          "upload": "Envoyer avant le",
+          "zone": "Jours dans votre fuseau horaire : {zone}",
+          "changed": "l’agence a modifié les dates"
+        },
+        "notes": "Notes de l’agence",
+        "script": "Script {number}",
+        "updatedMark": "Mis à jour",
+        "theBrief": "Le brief",
+        "whoYouAre": "Qui vous êtes dans cette vidéo",
+        "story": "L’histoire",
+        "setting": "Le décor de la vidéo",
+        "keyMessages": "Messages clés",
+        "whatYouFilm": "Ce que vous allez filmer",
+        "hooks": "accroches",
+        "lines": "lignes de script",
+        "broll": "plans B-roll",
+        "seconds": "s de vidéo finale",
+        "hooksTitle": "Accroches",
+        "hooksSub": "Tournez les {count}. Nous testerons laquelle fonctionne le mieux.",
+        "hook": "Accroche {letter}",
+        "audio": "Audio",
+        "overlay": "Texte à l’écran",
+        "reference": "Image de référence pour {name}",
+        "linesTitle": "Lignes de script",
+        "linesSub": "Chaque ligne est votre prise face caméra, avec ses plans B-roll.",
+        "line": "Ligne {number}",
+        "cta": "CTA",
+        "imageFailed": "Image indisponible",
+        "acknowledge": "J’ai lu",
+        "acknowledgedOn": "Vous avez confirmé la lecture le {when}.",
+        "errors": {
+          "declined": "Vous avez refusé ce brief.",
+          "generic": "Cela n’a pas fonctionné. Veuillez réessayer."
+        },
+        "decline": {
+          "action": "Refuser ce job",
+          "title": "Refuser ce job",
+          "body": "Dites à l’agence pourquoi. Vous serez retiré de ce job.",
+          "reason": "Votre motif",
+          "required": "Veuillez indiquer un motif.",
+          "tooLong": "{max} caractères au maximum.",
+          "next": "Continuer",
+          "cancel": "Annuler",
+          "back": "Retour",
+          "confirmTitle": "Êtes-vous sûr ?",
+          "confirmBody": "L’agence est prévenue et vous êtes retiré de ce job. C’est irréversible.",
+          "confirm": "Oui, refuser"
+        }
       }
     },
     "unavailable": "Ce créateur n'est plus disponible."

@@ -639,7 +639,77 @@
         "invitedAs": "Du är inbjuden som kandidat till {campaign}, med förbehåll för varumärkets godkännande.",
         "acceptedToast": "Tack. Du står på listan som kandidat. Vi berättar när varumärket har bestämt sig.",
         "notSelectedTitle": "Du blev inte vald till den här kampanjen",
-        "noteLabel": "Ett meddelande från byrån"
+        "noteLabel": "Ett meddelande från byrån",
+        "confirmed": "Bekräftad",
+        "confirmedNotice": "Du är bekräftad för {campaign}. Din brief är klar.",
+        "openBrief": "Öppna din brief"
+      },
+      "brief": {
+        "back": "Tillbaka",
+        "notFound": "Det finns ingen brief här.",
+        "loadFailed": "Briefen kunde inte laddas.",
+        "retry": "Försök igen",
+        "title": "Din brief för {campaign}",
+        "sentOn": "Skickad {when}",
+        "chip": {
+          "confirmed": "Bekräftad",
+          "acknowledged": "Mottagen",
+          "declined": "Avböjd"
+        },
+        "updatedBanner": "Byrån skickade en uppdatering. Manus som ändrats är markerade.",
+        "declinedNotice": "Du avböjde den här briefen.",
+        "dates": {
+          "title": "Dina datum",
+          "ack": "Bekräfta senast",
+          "film": "Filma senast",
+          "upload": "Ladda upp senast",
+          "zone": "Dagar i din tidszon: {zone}",
+          "changed": "byrån ändrade datumen"
+        },
+        "notes": "Anteckningar från byrån",
+        "script": "Manus {number}",
+        "updatedMark": "Uppdaterad",
+        "theBrief": "Briefen",
+        "whoYouAre": "Vem du är i den här videon",
+        "story": "Berättelsen",
+        "setting": "Videons miljö",
+        "keyMessages": "Nyckelbudskap",
+        "whatYouFilm": "Det här ska du filma",
+        "hooks": "hooks",
+        "lines": "manusrader",
+        "broll": "B-roll-klipp",
+        "seconds": "sek färdig video",
+        "hooksTitle": "Hooks",
+        "hooksSub": "Filma alla {count}. Vi testar vilken som fungerar bäst.",
+        "hook": "Hook {letter}",
+        "audio": "Ljud",
+        "overlay": "Text på skärmen",
+        "reference": "Referensbild för {name}",
+        "linesTitle": "Manusrader",
+        "linesSub": "Varje rad är din tagning mot kameran, med tillhörande B-roll-klipp.",
+        "line": "Rad {number}",
+        "cta": "CTA",
+        "imageFailed": "Bilden är inte tillgänglig",
+        "acknowledge": "Jag har läst den",
+        "acknowledgedOn": "Du bekräftade detta {when}.",
+        "errors": {
+          "declined": "Du avböjde den här briefen.",
+          "generic": "Det gick inte. Försök igen."
+        },
+        "decline": {
+          "action": "Avböj det här jobbet",
+          "title": "Avböj det här jobbet",
+          "body": "Berätta för byrån varför. Du tas bort från jobbet.",
+          "reason": "Ditt skäl",
+          "required": "Ange ett skäl.",
+          "tooLong": "Högst {max} tecken.",
+          "next": "Fortsätt",
+          "cancel": "Avbryt",
+          "back": "Tillbaka",
+          "confirmTitle": "Är du säker?",
+          "confirmBody": "Byrån får besked och du tas bort från jobbet. Det går inte att ångra.",
+          "confirm": "Ja, avböj"
+        }
       }
     },
     "unavailable": "Den här skaparen är inte längre tillgänglig."

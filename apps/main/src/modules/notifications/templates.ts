@@ -204,6 +204,12 @@ const TO_ASSIGNMENT: NotificationDestination = {
 }
 // A new message lands on the assignment WITH the chat in view (`?focus=messages`; the
 // page scrolls the thread into view once it has loaded).
+// PL-6.2 — the brief the agency sent: the notification opens the brief itself.
+const TO_BRIEF: NotificationDestination = {
+  kind: 'route',
+  name: 'creator.assignment.brief',
+  params: { ulid: 'assignment_ulid' },
+}
 const TO_ASSIGNMENT_CHAT: NotificationDestination = {
   kind: 'route',
   name: 'creator.assignment.detail',
@@ -458,25 +464,25 @@ const LIVE_TYPES: Partial<Record<NotificationType, LiveNotificationType>> = {
   'handoff.brief_sent': {
     templateKey: 'notifications.types.handoff_brief_sent',
     recipient: 'creator',
-    destination: TO_ASSIGNMENT,
+    destination: TO_BRIEF,
     preference: { group: 'assignment', channels: IN_APP_EMAIL_PUSH, handoffOnly: true },
   },
   'handoff.brief_updated': {
     templateKey: 'notifications.types.handoff_brief_updated',
     recipient: 'creator',
-    destination: TO_ASSIGNMENT,
+    destination: TO_BRIEF,
     preference: { group: 'assignment', channels: IN_APP_AND_PUSH, handoffOnly: true },
   },
   'handoff.reminder_sent': {
     templateKey: 'notifications.types.handoff_reminder_sent',
     recipient: 'creator',
-    destination: TO_ASSIGNMENT,
+    destination: TO_BRIEF,
     preference: { group: 'assignment', channels: IN_APP_AND_PUSH, handoffOnly: true },
   },
   'handoff.ack_overdue': {
     templateKey: 'notifications.types.handoff_ack_overdue',
     recipient: 'creator',
-    destination: TO_ASSIGNMENT,
+    destination: TO_BRIEF,
     preference: { group: 'assignment', channels: IN_APP_EMAIL_PUSH, handoffOnly: true },
   },
   // The agency's alert (not acknowledged in time, a decline): in-app only, always on (no toggle).

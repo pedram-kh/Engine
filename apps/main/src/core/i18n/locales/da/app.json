@@ -1415,6 +1415,15 @@
       "errors": {
         "loadFailed": "Indstillinger kunne ikke indlæses.",
         "saveFailed": "Indstillinger kunne ikke gemmes."
+      },
+      "handoff": {
+        "title": "Briefdatoer",
+        "hint": "Startdatoer for hver brief. Hver bølge og hver afsendelse kan ændre dem.",
+        "ack": "Bekræft inden for",
+        "film": "Optag senest",
+        "upload": "Upload senest",
+        "workingDays": "hverdage",
+        "daysBefore": "dage før lancering"
       }
     },
     "files": {
@@ -2821,6 +2830,82 @@
         "picture": "Billede {number}",
         "hookPicture": "Billede til hook {letter}",
         "linePicture": "Billede til linje {number}"
+      },
+      "handoff": {
+        "label": "Brief",
+        "chip": {
+          "ready": "Klar til afsendelse",
+          "notReady": "Ikke klar",
+          "sent": "Brief sendt",
+          "viewed": "Set",
+          "acknowledged": "Bekræftet",
+          "overdue": "Forsinket",
+          "declined": "Afvist"
+        },
+        "updatePending": "Opdatering venter",
+        "reasonNotAccepted": "Creatoren har ikke sagt ja endnu.",
+        "reasonClientCreator": "Brandet har ikke godkendt denne creator endnu.",
+        "reasonNoScripts": "Denne creator har ikke noget manuskript endnu.",
+        "reasonScripts": "Brandet skal godkende hvert manuskript.",
+        "reasonAlreadySent": "Briefen er allerede sendt.",
+        "reasonDeclined": "Creatoren afviste.",
+        "reasonUnavailable": "Creatoren er ikke tilgængelig.",
+        "datesLine": "Bekræft senest {ack} · Optag senest {film} · Upload senest {upload}",
+        "declinedWhy": "Årsag: {reason}",
+        "declinedPlain": "Creatoren afviste briefen.",
+        "send": "Send brief",
+        "sendAgain": "Send igen",
+        "sendUpdate": "Send opdatering",
+        "changeDates": "Skift datoer",
+        "sent": "Brief sendt til {name}.",
+        "sentAgain": "Briefen blev sendt igen.",
+        "updateSent": "Den opdaterede brief blev sendt.",
+        "datesSaved": "Datoer ændret for {name}.",
+        "warnHoldEnds": "Et andet brand har en reservation på denne creator, men den udløber før optagelsen.",
+        "warnBlockedDates": "Creatoren har markeret disse dage som optaget:",
+        "dialog": {
+          "title": "Send briefen til {name}",
+          "who": "{name} får besked, og manuskripterne nedenfor sendes, som brandet godkendte dem.",
+          "scripts": "Manuskripter, der sendes",
+          "scriptLine": "Manuskript {number}, version {version}",
+          "notApproved": "Endnu ikke godkendt.",
+          "englishOnly": "Ingen tekst på {languages}. Creatoren får kun engelsk.",
+          "dates": "Datoer for denne creator",
+          "sendAnyway": "Send alligevel"
+        },
+        "datesDialog": {
+          "title": "Skift datoer for {name}",
+          "submit": "Gem datoer"
+        },
+        "dates": {
+          "ack": "Bekræft senest",
+          "film": "Optag senest",
+          "upload": "Upload senest",
+          "past": "Datoen ligger i fortiden.",
+          "order": "Datoerne skal komme i denne rækkefølge: bekræft, optag, upload.",
+          "required": "Vælg en dato."
+        },
+        "panel": {
+          "title": "Datoer til creators",
+          "subtitle": "Bruges til hver brief fra denne bølge, medmindre du ændrer dem ved afsendelsen.",
+          "ackHint": "Lad feltet stå tomt for at bruge reglen i Indstillinger.",
+          "notes": "Noter til creators",
+          "notesHint": "Almindelig tekst. Hver brief, der sendes efter du har gemt, får disse noter.",
+          "save": "Gem",
+          "saved": "Gemt"
+        },
+        "errors": {
+          "notReady": "Denne creator er ikke klar: brandet skal godkende creatoren og hvert manuskript.",
+          "alreadySent": "Briefen er allerede sendt til denne creator.",
+          "notSent": "Der er endnu ikke sendt nogen brief til denne creator.",
+          "declined": "Creatoren afviste denne brief.",
+          "exclusive": "Et andet brand har eksklusiv ret til denne creator i disse datoer, så briefen kan ikke sendes.",
+          "warnings": "Bekræft, at du vil sende trods advarslerne.",
+          "noText": "Dette manuskript har ingen tekst på noget sprog.",
+          "noUpdate": "Der er intet nyere godkendt manuskript at sende.",
+          "tooSoon": "Briefen blev sendt for lidt siden. Vent et par minutter, før du sender den igen.",
+          "locked": "Låst, siden briefen blev sendt."
+        }
       }
     },
     "clientAccess": {

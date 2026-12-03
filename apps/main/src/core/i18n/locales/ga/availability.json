@@ -53,7 +53,8 @@
       "personal": "Personal",
       "exclusive_contract": "Exclusive contract",
       "assignment_auto": "From campaign",
-      "other": "Other"
+      "other": "Other",
+      "campaign_work": "Obair feachtais"
     },
     "weekday": {
       "MO": "Mon",
@@ -99,6 +100,12 @@
     },
     "legend": {
       "today": "Inniu"
+    },
+    "agencyKind": {
+      "campaign_work": "Ag obair ar fheachtas eile"
+    },
+    "campaignWork": {
+      "notice": "Tagann an iontráil seo ó do ghiorrúchán. Chun na dátaí a athrú, seol teachtaireacht chuig an ngníomhaireacht."
     }
   }
 }

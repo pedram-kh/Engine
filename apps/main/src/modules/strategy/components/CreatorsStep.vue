@@ -44,6 +44,8 @@ import NotSelectedBulkDialog from './NotSelectedBulkDialog.vue'
 import NotSelectedDialog from './NotSelectedDialog.vue'
 import CreatorHistoryDialog from './CreatorHistoryDialog.vue'
 import CreatorPickerDialog from './CreatorPickerDialog.vue'
+import HandoffSendDialog from './HandoffSendDialog.vue'
+import WaveHandoffPanel from './WaveHandoffPanel.vue'
 import MarketTabs from './MarketTabs.vue'
 import NotesSheet from './NotesSheet.vue'
 import StrategyConfirmDialog from './StrategyConfirmDialog.vue'
@@ -297,6 +299,40 @@ function onNotSelectedDone(meta: { told: boolean; name: string }): void {
   void reload()
 }
 
+// PL-6.2 — sending the brief. The panel and the dialog are zero-or-one lists too: with the hand-off off the page gains no node.
+// Send, Send again, Send update and Change dates are admin and manager only (the server enforces it; staff see no button).
+const handoffItems = computed<number[]>(() => (handoffOn.value ? [1] : []))
+const handoffOpen = ref(false)
+const handoffMode = ref<'send' | 'dates'>('send')
+const handoffFor = ref<WaveCreatorSlot | null>(null)
+function openHandoff(row: WaveCreatorSlot, mode: 'send' | 'dates'): void {
+  handoffFor.value = row
+  handoffMode.value = mode
+  handoffOpen.value = true
+}
+function onHandoffDone(meta: { kind: 'sent' | 'dates'; name: string }): void {
+  notice.value = t(
+    meta.kind === 'sent' ? 'app.strategy.handoff.sent' : 'app.strategy.handoff.datesSaved',
+    { name: meta.name },
+  )
+  void reload()
+}
+async function handoffAgain(row: WaveCreatorSlot, kind: 'again' | 'update'): Promise<void> {
+  const s = scope.value
+  if (s === null) return
+  await withBusy(row.id, async () => {
+    apply(
+      (kind === 'again'
+        ? await strategyApi.resendBrief(s, row.id)
+        : await strategyApi.sendBriefUpdate(s, row.id)
+      ).data,
+    )
+    notice.value = t(
+      kind === 'again' ? 'app.strategy.handoff.sentAgain' : 'app.strategy.handoff.updateSent',
+    )
+  })
+}
+
 const decisionOpen = ref(false)
 const decisionFor = ref<WaveCreatorSlot | null>(null)
 function openDecision(row: WaveCreatorSlot): void {
@@ -456,6 +492,10 @@ function onLinked(w: WaveResource): void {
         </template>
       </div>
 
+      <template v-for="n in handoffItems" :key="n">
+        <WaveHandoffPanel v-if="scope" :scope="scope" :can-edit="canDecide" />
+      </template>
+
       <v-alert
         v-if="missing.length > 0"
         type="warning"
@@ -533,6 +573,7 @@ function onLinked(w: WaveResource): void {
           :can-manage="true"
           :can-decide="canDecide"
           :can-not-select="canNotSelect"
+          :can-handoff="canDecide"
           :scope="scope ?? undefined"
           :market="market"
           @persona="(id: string | null) => setPersona(row, id)"
@@ -542,6 +583,10 @@ function onLinked(w: WaveResource): void {
           @remove="askRemove(row)"
           @decide="openDecision(row)"
           @not-selected="openNotSelected(row)"
+          @handoff-send="openHandoff(row, 'send')"
+          @handoff-dates="openHandoff(row, 'dates')"
+          @handoff-again="handoffAgain(row, 'again')"
+          @handoff-update="handoffAgain(row, 'update')"
           @history="openHistory(row)"
         />
         <button
@@ -599,6 +644,15 @@ function onLinked(w: WaveResource): void {
           @done="reload"
         />
       </template>
+      <HandoffSendDialog
+        v-for="n in handoffItems"
+        :key="n"
+        v-model="handoffOpen"
+        :scope="scope"
+        :row="handoffFor"
+        :mode="handoffMode"
+        @done="onHandoffDone"
+      />
       <CreatorHistoryDialog v-model="historyOpen" :scope="scope" :row="historyFor" />
       <StrategyConfirmDialog
         v-model="removeOpen"

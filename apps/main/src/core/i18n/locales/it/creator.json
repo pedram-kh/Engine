@@ -639,7 +639,77 @@
         "invitedAs": "Sei invitato come candidato per {campaign}, previa approvazione del brand.",
         "acceptedToast": "Grazie. Sei in lista come candidato. Ti faremo sapere quando il brand avrà deciso.",
         "notSelectedTitle": "Non sei stato selezionato per questa campagna",
-        "noteLabel": "Un messaggio dell’agenzia"
+        "noteLabel": "Un messaggio dell’agenzia",
+        "confirmed": "Confermato",
+        "confirmedNotice": "Sei confermato per {campaign}. Il tuo brief è pronto.",
+        "openBrief": "Apri il tuo brief"
+      },
+      "brief": {
+        "back": "Indietro",
+        "notFound": "Qui non c’è nessun brief.",
+        "loadFailed": "Impossibile caricare il brief.",
+        "retry": "Riprova",
+        "title": "Il tuo brief per {campaign}",
+        "sentOn": "Inviato {when}",
+        "chip": {
+          "confirmed": "Confermato",
+          "acknowledged": "Preso in carico",
+          "declined": "Rifiutato"
+        },
+        "updatedBanner": "L’agenzia ha inviato un aggiornamento. Gli script modificati sono segnati.",
+        "declinedNotice": "Hai rifiutato questo brief.",
+        "dates": {
+          "title": "Le tue date",
+          "ack": "Conferma entro",
+          "film": "Girare entro",
+          "upload": "Caricare entro",
+          "zone": "Giorni nel tuo fuso orario: {zone}",
+          "changed": "l’agenzia ha cambiato le date"
+        },
+        "notes": "Note dell’agenzia",
+        "script": "Script {number}",
+        "updatedMark": "Aggiornato",
+        "theBrief": "Il brief",
+        "whoYouAre": "Chi sei in questo video",
+        "story": "La storia",
+        "setting": "L’ambientazione del video",
+        "keyMessages": "Messaggi chiave",
+        "whatYouFilm": "Cosa girerai",
+        "hooks": "hook",
+        "lines": "righe di script",
+        "broll": "inquadrature B-roll",
+        "seconds": "sec di video finale",
+        "hooksTitle": "Hook",
+        "hooksSub": "Gira tutti e {count}. Testeremo quale funziona meglio.",
+        "hook": "Hook {letter}",
+        "audio": "Audio",
+        "overlay": "Testo a schermo",
+        "reference": "Immagine di riferimento per {name}",
+        "linesTitle": "Righe di script",
+        "linesSub": "Ogni riga è la tua ripresa in camera, con le sue inquadrature B-roll.",
+        "line": "Riga {number}",
+        "cta": "CTA",
+        "imageFailed": "Immagine non disponibile",
+        "acknowledge": "L’ho letto",
+        "acknowledgedOn": "Hai confermato il {when}.",
+        "errors": {
+          "declined": "Hai rifiutato questo brief.",
+          "generic": "Non ha funzionato. Riprova."
+        },
+        "decline": {
+          "action": "Rifiuta questo lavoro",
+          "title": "Rifiuta questo lavoro",
+          "body": "Spiega all’agenzia il motivo. Verrai tolto da questo lavoro.",
+          "reason": "Il tuo motivo",
+          "required": "Indica un motivo.",
+          "tooLong": "Al massimo {max} caratteri.",
+          "next": "Continua",
+          "cancel": "Annulla",
+          "back": "Indietro",
+          "confirmTitle": "Sei sicuro?",
+          "confirmBody": "L’agenzia viene avvisata e verrai tolto da questo lavoro. Non si può annullare.",
+          "confirm": "Sì, rifiuta"
+        }
       }
     },
     "unavailable": "Questo creator non è più disponibile."

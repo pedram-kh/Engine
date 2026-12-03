@@ -1415,6 +1415,15 @@
       "errors": {
         "loadFailed": "Nie udało się załadować ustawień.",
         "saveFailed": "Nie udało się zapisać ustawień."
+      },
+      "handoff": {
+        "title": "Terminy briefu",
+        "hint": "Terminy początkowe dla każdego briefu. Każda fala i każda wysyłka może je zmienić.",
+        "ack": "Potwierdzenie w ciągu",
+        "film": "Nagraj do",
+        "upload": "Prześlij do",
+        "workingDays": "dni roboczych",
+        "daysBefore": "dni przed publikacją"
       }
     },
     "files": {
@@ -2821,6 +2830,82 @@
         "picture": "Obraz {number}",
         "hookPicture": "Obraz przy haku {letter}",
         "linePicture": "Obraz przy wierszu {number}"
+      },
+      "handoff": {
+        "label": "Brief",
+        "chip": {
+          "ready": "Gotowy do wysłania",
+          "notReady": "Niegotowy",
+          "sent": "Brief wysłany",
+          "viewed": "Wyświetlony",
+          "acknowledged": "Potwierdzony",
+          "overdue": "Po terminie",
+          "declined": "Odrzucony"
+        },
+        "updatePending": "Aktualizacja czeka",
+        "reasonNotAccepted": "Twórca jeszcze nie powiedział „tak”.",
+        "reasonClientCreator": "Marka jeszcze nie zatwierdziła tego twórcy.",
+        "reasonNoScripts": "Ten twórca nie ma jeszcze skryptu.",
+        "reasonScripts": "Marka musi zatwierdzić każdy skrypt.",
+        "reasonAlreadySent": "Brief został już wysłany.",
+        "reasonDeclined": "Twórca odrzucił brief.",
+        "reasonUnavailable": "Twórca jest niedostępny.",
+        "datesLine": "Potwierdź do {ack} · Nagraj do {film} · Prześlij do {upload}",
+        "declinedWhy": "Powód: {reason}",
+        "declinedPlain": "Twórca odrzucił brief.",
+        "send": "Wyślij brief",
+        "sendAgain": "Wyślij ponownie",
+        "sendUpdate": "Wyślij aktualizację",
+        "changeDates": "Zmień terminy",
+        "sent": "Brief wysłany do {name}.",
+        "sentAgain": "Brief został wysłany ponownie.",
+        "updateSent": "Zaktualizowany brief został wysłany.",
+        "datesSaved": "Zmieniono terminy dla {name}.",
+        "warnHoldEnds": "Inna marka rezerwuje tego twórcę, ale rezerwacja kończy się przed zdjęciami.",
+        "warnBlockedDates": "Twórca oznaczył te dni jako zajęte:",
+        "dialog": {
+          "title": "Wyślij brief do {name}",
+          "who": "{name} dostaje powiadomienie, a skrypty poniżej wychodzą tak, jak zatwierdziła je marka.",
+          "scripts": "Skrypty, które zostaną wysłane",
+          "scriptLine": "Skrypt {number}, wersja {version}",
+          "notApproved": "Jeszcze niezatwierdzony.",
+          "englishOnly": "Brak tekstu w języku: {languages}. Twórca otrzyma tylko angielski.",
+          "dates": "Terminy dla tego twórcy",
+          "sendAnyway": "Wyślij mimo to"
+        },
+        "datesDialog": {
+          "title": "Zmień terminy dla {name}",
+          "submit": "Zapisz terminy"
+        },
+        "dates": {
+          "ack": "Potwierdź do",
+          "film": "Nagraj do",
+          "upload": "Prześlij do",
+          "past": "Ta data jest w przeszłości.",
+          "order": "Terminy muszą mieć tę kolejność: potwierdzenie, nagranie, przesłanie.",
+          "required": "Wybierz datę."
+        },
+        "panel": {
+          "title": "Terminy dla twórców",
+          "subtitle": "Używane w każdym briefie wysłanym z tej fali, chyba że zmienisz je przy wysyłaniu.",
+          "ackHint": "Zostaw puste, aby użyć reguły z Ustawień.",
+          "notes": "Uwagi dla twórców",
+          "notesHint": "Zwykły tekst. Każdy brief wysłany po zapisaniu zawiera te uwagi.",
+          "save": "Zapisz",
+          "saved": "Zapisano"
+        },
+        "errors": {
+          "notReady": "Ten twórca nie jest gotowy: marka musi zatwierdzić twórcę i każdy skrypt.",
+          "alreadySent": "Brief został już wysłany temu twórcy.",
+          "notSent": "Temu twórcy nie wysłano jeszcze briefu.",
+          "declined": "Twórca odrzucił ten brief.",
+          "exclusive": "Inna marka ma wyłączność na tego twórcę w tych terminach, więc briefu nie można wysłać.",
+          "warnings": "Potwierdź, że chcesz wysłać mimo ostrzeżeń.",
+          "noText": "Ten skrypt nie ma tekstu w żadnym języku.",
+          "noUpdate": "Nie ma nowszego zatwierdzonego skryptu do wysłania.",
+          "tooSoon": "Brief został wysłany chwilę temu. Poczekaj kilka minut przed ponownym wysłaniem.",
+          "locked": "Zablokowane od wysłania briefu."
+        }
       }
     },
     "clientAccess": {

@@ -1415,6 +1415,15 @@
       "errors": {
         "loadFailed": "Nepodařilo se načíst nastavení.",
         "saveFailed": "Nepodařilo se uložit nastavení."
+      },
+      "handoff": {
+        "title": "Termíny briefu",
+        "hint": "Výchozí termíny každého briefu. Každá vlna i každé odeslání je může změnit.",
+        "ack": "Potvrdit do",
+        "film": "Natočit do",
+        "upload": "Nahrát do",
+        "workingDays": "pracovních dnů",
+        "daysBefore": "dní před spuštěním"
       }
     },
     "files": {
@@ -2821,6 +2830,82 @@
         "picture": "Obrázek {number}",
         "hookPicture": "Obrázek k háku {letter}",
         "linePicture": "Obrázek k řádku {number}"
+      },
+      "handoff": {
+        "label": "Brief",
+        "chip": {
+          "ready": "Připraveno k odeslání",
+          "notReady": "Není připraveno",
+          "sent": "Brief odeslán",
+          "viewed": "Zobrazeno",
+          "acknowledged": "Potvrzeno",
+          "overdue": "Po termínu",
+          "declined": "Odmítnuto"
+        },
+        "updatePending": "Čeká aktualizace",
+        "reasonNotAccepted": "Tvůrce zatím neřekl ano.",
+        "reasonClientCreator": "Značka tohoto tvůrce zatím neschválila.",
+        "reasonNoScripts": "Tento tvůrce zatím nemá skript.",
+        "reasonScripts": "Značka musí schválit každý skript.",
+        "reasonAlreadySent": "Brief už byl odeslán.",
+        "reasonDeclined": "Tvůrce odmítl.",
+        "reasonUnavailable": "Tvůrce není k dispozici.",
+        "datesLine": "Potvrdit do {ack} · Natočit do {film} · Nahrát do {upload}",
+        "declinedWhy": "Důvod: {reason}",
+        "declinedPlain": "Tvůrce brief odmítl.",
+        "send": "Odeslat brief",
+        "sendAgain": "Odeslat znovu",
+        "sendUpdate": "Odeslat aktualizaci",
+        "changeDates": "Změnit termíny",
+        "sent": "Brief odeslán tvůrci {name}.",
+        "sentAgain": "Brief byl odeslán znovu.",
+        "updateSent": "Aktualizovaný brief byl odeslán.",
+        "datesSaved": "Termíny změněny pro {name}.",
+        "warnHoldEnds": "Jiná značka drží tohoto tvůrce, ale držení končí před natáčením.",
+        "warnBlockedDates": "Tvůrce označil tyto dny jako obsazené:",
+        "dialog": {
+          "title": "Odeslat brief tvůrci {name}",
+          "who": "{name} dostane upozornění a skripty níže odejdou tak, jak je značka schválila.",
+          "scripts": "Skripty, které odejdou",
+          "scriptLine": "Skript {number}, verze {version}",
+          "notApproved": "Zatím neschváleno.",
+          "englishOnly": "Žádný text v jazyce: {languages}. Tvůrce dostane jen angličtinu.",
+          "dates": "Termíny pro tohoto tvůrce",
+          "sendAnyway": "Přesto odeslat"
+        },
+        "datesDialog": {
+          "title": "Změnit termíny pro {name}",
+          "submit": "Uložit termíny"
+        },
+        "dates": {
+          "ack": "Potvrdit do",
+          "film": "Natočit do",
+          "upload": "Nahrát do",
+          "past": "Toto datum je v minulosti.",
+          "order": "Termíny musí jít v tomto pořadí: potvrdit, natočit, nahrát.",
+          "required": "Vyberte datum."
+        },
+        "panel": {
+          "title": "Termíny pro tvůrce",
+          "subtitle": "Platí pro každý brief odeslaný z této vlny, pokud je při odeslání nezměníte.",
+          "ackHint": "Nechte prázdné pro použití pravidla z Nastavení.",
+          "notes": "Poznámky pro tvůrce",
+          "notesHint": "Prostý text. Každý brief odeslaný po uložení bude tyto poznámky obsahovat.",
+          "save": "Uložit",
+          "saved": "Uloženo"
+        },
+        "errors": {
+          "notReady": "Tento tvůrce není připraven: značka musí schválit tvůrce i každý skript.",
+          "alreadySent": "Brief už byl tomuto tvůrci odeslán.",
+          "notSent": "Tomuto tvůrci zatím nebyl odeslán žádný brief.",
+          "declined": "Tvůrce tento brief odmítl.",
+          "exclusive": "Jiná značka má tohoto tvůrce v těchto termínech exkluzivně, brief proto nelze odeslat.",
+          "warnings": "Potvrďte, že chcete odeslat i přes varování.",
+          "noText": "Tento skript nemá text v žádném jazyce.",
+          "noUpdate": "Není k odeslání novější schválený skript.",
+          "tooSoon": "Brief byl odeslán před chvílí. Před dalším odesláním počkejte několik minut.",
+          "locked": "Uzamčeno od odeslání briefu."
+        }
       }
     },
     "clientAccess": {

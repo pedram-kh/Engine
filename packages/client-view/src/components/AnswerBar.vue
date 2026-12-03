@@ -46,7 +46,7 @@ const { t, locale } = useI18n()
 const intent = useIntent()
 const uid = Math.random().toString(36).slice(2, 9)
 const busy = ref(false)
-const notice = ref<'stale' | 'rate' | 'invalid' | 'failed' | null>(null)
+const notice = ref<'stale' | 'rate' | 'invalid' | 'failed' | 'locked' | null>(null)
 const memoKey = computed(() => `answer:${JSON.stringify(props.target)}`)
 const reason = ref(keptText.get(memoKey.value))
 // A card that was drawn again (the page changed from one column to two, a newer version arrived) opens the form again when text was typed.
@@ -120,7 +120,12 @@ async function send(status: AnswerStatus, why?: string): Promise<void> {
     emit('changed')
   } catch (e) {
     if (!(e instanceof ClientViewWriteError)) notice.value = 'failed'
-    else if (e.status === 409) {
+    else if (e.status === 409 && e.code === 'answer.locked_after_send') {
+      // PL-6.2: the agency sent the brief to the creator, so this answer can no longer change (undo included). Nothing was written.
+      intent.done()
+      notice.value = 'locked'
+      emit('changed')
+    } else if (e.status === 409) {
       // A newer copy or version was sent while this page was open: nothing was written; the page shows the newer one (the text stays).
       intent.done()
       notice.value = 'stale'

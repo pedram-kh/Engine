@@ -200,7 +200,8 @@
       "stale": "Dok ste čitali, poslana je novija verzija. Sada je prikazana; ono što ste napisali je sačuvano.",
       "rate": "Previše zahtjeva. Pričekajte trenutak i pokušajte ponovno.",
       "invalid": "Nije moguće spremiti. Provjerite što ste napisali.",
-      "failed": "Nije spremljeno. Provjerite vezu i pokušajte ponovno."
+      "failed": "Nije spremljeno. Provjerite vezu i pokušajte ponovno.",
+      "locked": "Ovaj odgovor je zaključan kad je agencija poslala brief kreatoru. Više se ne može promijeniti."
     }
   },
   "comments": {

@@ -53,7 +53,8 @@
       "personal": "Osobní",
       "exclusive_contract": "Exkluzivní smlouva",
       "assignment_auto": "Z kampaně",
-      "other": "Jiné"
+      "other": "Jiné",
+      "campaign_work": "Práce na kampani"
     },
     "weekday": {
       "MO": "Po",
@@ -99,6 +100,12 @@
     },
     "legend": {
       "today": "Dnes"
+    },
+    "agencyKind": {
+      "campaign_work": "Pracuje na jiné kampani"
+    },
+    "campaignWork": {
+      "notice": "Tento záznam pochází z vašeho briefu. Chcete-li změnit termíny, napište agentuře."
     }
   }
 }

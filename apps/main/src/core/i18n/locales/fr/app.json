@@ -1415,6 +1415,15 @@
       "errors": {
         "loadFailed": "Échec du chargement des paramètres.",
         "saveFailed": "Échec de l'enregistrement des paramètres."
+      },
+      "handoff": {
+        "title": "Dates du brief",
+        "hint": "Dates de départ de chaque brief. Chaque vague et chaque envoi peut les modifier.",
+        "ack": "Confirmer sous",
+        "film": "Tourner avant le",
+        "upload": "Envoyer avant le",
+        "workingDays": "jours ouvrés",
+        "daysBefore": "jours avant la mise en ligne"
       }
     },
     "files": {
@@ -2821,6 +2830,82 @@
         "picture": "Image {number}",
         "hookPicture": "Image de l'accroche {letter}",
         "linePicture": "Image de la ligne {number}"
+      },
+      "handoff": {
+        "label": "Brief",
+        "chip": {
+          "ready": "Prêt à envoyer",
+          "notReady": "Pas prêt",
+          "sent": "Brief envoyé",
+          "viewed": "Consulté",
+          "acknowledged": "Confirmé",
+          "overdue": "En retard",
+          "declined": "Refusé"
+        },
+        "updatePending": "Mise à jour en attente",
+        "reasonNotAccepted": "Le créateur n’a pas encore dit oui.",
+        "reasonClientCreator": "La marque n’a pas encore approuvé ce créateur.",
+        "reasonNoScripts": "Ce créateur n’a pas encore de script.",
+        "reasonScripts": "La marque doit approuver chaque script.",
+        "reasonAlreadySent": "Le brief a déjà été envoyé.",
+        "reasonDeclined": "Le créateur a refusé.",
+        "reasonUnavailable": "Le créateur n’est pas disponible.",
+        "datesLine": "Confirmer avant le {ack} · Tourner avant le {film} · Envoyer avant le {upload}",
+        "declinedWhy": "Motif : {reason}",
+        "declinedPlain": "Le créateur a refusé le brief.",
+        "send": "Envoyer le brief",
+        "sendAgain": "Renvoyer",
+        "sendUpdate": "Envoyer la mise à jour",
+        "changeDates": "Modifier les dates",
+        "sent": "Brief envoyé à {name}.",
+        "sentAgain": "Le brief a été renvoyé.",
+        "updateSent": "Le brief mis à jour a été envoyé.",
+        "datesSaved": "Dates modifiées pour {name}.",
+        "warnHoldEnds": "Une autre marque retient ce créateur, mais la réservation prend fin avant le tournage.",
+        "warnBlockedDates": "Le créateur a marqué ces jours comme occupés :",
+        "dialog": {
+          "title": "Envoyer le brief à {name}",
+          "who": "{name} est prévenu, et les scripts ci-dessous partent tels que la marque les a approuvés.",
+          "scripts": "Scripts qui seront envoyés",
+          "scriptLine": "Script {number}, version {version}",
+          "notApproved": "Pas encore approuvé.",
+          "englishOnly": "Pas de texte en {languages}. Le créateur reçoit l’anglais uniquement.",
+          "dates": "Dates pour ce créateur",
+          "sendAnyway": "Envoyer quand même"
+        },
+        "datesDialog": {
+          "title": "Modifier les dates de {name}",
+          "submit": "Enregistrer les dates"
+        },
+        "dates": {
+          "ack": "Confirmer avant le",
+          "film": "Tourner avant le",
+          "upload": "Envoyer avant le",
+          "past": "Cette date est dans le passé.",
+          "order": "Les dates doivent suivre cet ordre : confirmer, tourner, envoyer.",
+          "required": "Choisissez une date."
+        },
+        "panel": {
+          "title": "Dates pour les créateurs",
+          "subtitle": "Utilisées pour chaque brief envoyé depuis cette vague, sauf si vous les modifiez à l’envoi.",
+          "ackHint": "Laissez vide pour appliquer la règle des paramètres.",
+          "notes": "Notes pour les créateurs",
+          "notesHint": "Texte simple. Chaque brief envoyé après l’enregistrement reçoit ces notes.",
+          "save": "Enregistrer",
+          "saved": "Enregistré"
+        },
+        "errors": {
+          "notReady": "Ce créateur n’est pas prêt : la marque doit approuver le créateur et chaque script.",
+          "alreadySent": "Le brief a déjà été envoyé à ce créateur.",
+          "notSent": "Aucun brief n’a encore été envoyé à ce créateur.",
+          "declined": "Le créateur a refusé ce brief.",
+          "exclusive": "Une autre marque retient ce créateur en exclusivité pour ces dates ; le brief ne peut donc pas être envoyé.",
+          "warnings": "Veuillez confirmer que vous voulez envoyer malgré les avertissements.",
+          "noText": "Ce script n’a de texte dans aucune langue.",
+          "noUpdate": "Il n’y a pas de script approuvé plus récent à envoyer.",
+          "tooSoon": "Le brief vient d’être envoyé. Attendez quelques minutes avant de le renvoyer.",
+          "locked": "Verrouillé depuis l’envoi du brief."
+        }
       }
     },
     "clientAccess": {

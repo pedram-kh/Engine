@@ -200,7 +200,8 @@
       "stale": "Intbagħtet verżjoni aktar riċenti waqt li kont qed taqra. Issa qed turi; dak li kteb inżamm.",
       "rate": "Wisq talbiet. Stenna ftit u erġa’ pprova.",
       "invalid": "Ma setgħetx tinżamm. Iċċekkja dak li ktibt.",
-      "failed": "Ma nżammitx. Iċċekkja l-konnessjoni u erġa’ pprova."
+      "failed": "Ma nżammitx. Iċċekkja l-konnessjoni u erġa’ pprova.",
+      "locked": "Din it-tweġiba ġiet imsakkra meta l-aġenzija bagħtet il-brief lill-kreatur. Ma tistax tinbidel aktar."
     }
   },
   "comments": {

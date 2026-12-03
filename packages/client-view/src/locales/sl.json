@@ -200,7 +200,8 @@
       "stale": "Med branjem je bila poslana novejša različica. Zdaj je prikazana; kar ste napisali, je ohranjeno.",
       "rate": "Preveč zahtev. Počakajte trenutek in poskusite znova.",
       "invalid": "Ni bilo mogoče shraniti. Preverite, kaj ste napisali.",
-      "failed": "Ni shranjeno. Preverite povezavo in poskusite znova."
+      "failed": "Ni shranjeno. Preverite povezavo in poskusite znova.",
+      "locked": "Ta odgovor je bil zaklenjen, ko je agencija poslala brief ustvarjalcu. Ni ga več mogoče spremeniti."
     }
   },
   "comments": {
