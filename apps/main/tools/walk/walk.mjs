@@ -326,6 +326,24 @@ async function creatorTargets(base, browser) {
   return routes.filter((r) => r.layout !== 'agency' && (!ONLY || r.name.includes(ONLY)))
 }
 
+/**
+ * A target is started again, from a fresh page, only when the dev server rewrote its optimised dependencies under it (the page
+ * navigates by itself and the running step fails with "Execution context was destroyed"). That is the server, not the page: whatever
+ * is measured is read from a settled page of a second, identical attempt. Any other failure is thrown at once.
+ */
+async function runAgainIfReloaded(run) {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return await run()
+    } catch (err) {
+      if (attempt >= 3 || !/Execution context was destroyed/.test(String(err))) throw err
+      console.error(
+        `walk: the dev server reloaded under a target (attempt ${attempt} of 3); it is started again`,
+      )
+    }
+  }
+}
+
 async function pool(items, worker) {
   const out = new Array(items.length)
   let next = 0
@@ -333,7 +351,7 @@ async function pool(items, worker) {
     Array.from({ length: CONCURRENCY }, async () => {
       while (next < items.length) {
         const i = next++
-        out[i] = await worker(items[i], i)
+        out[i] = await runAgainIfReloaded(() => worker(items[i], i))
       }
     }),
   )
