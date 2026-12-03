@@ -51,7 +51,9 @@
           "manually_verified": "The post was manually verified.",
           "resubmit_requested": "A resubmission was requested.",
           "payment_released": "Íocaíocht was released.",
-          "offer_edited": "Athraíodh an tairiscint ó {from} go {to}."
+          "offer_edited": "Athraíodh an tairiscint ó {from} go {to}.",
+          "not_selected": "Cuireadh in iúl dóibh nár roghnaíodh iad.",
+          "not_selected_silent": "Marcáilte mar nár roghnaíodh. Níor cuireadh in iúl dóibh."
         }
       },
       "rollup": {
@@ -169,7 +171,7 @@
         "fromYou": "Tú",
         "inThreadWith": "sa chomhrá le {name}"
       },
-      "notToldYet": "Níor insíodh don chruthaitheoir seo fós. Cloisfidh sé uait nuair a sheolfar an brief nó nuair a insíonn tú dó nár roghnaíodh é."
+      "notToldYet": "Níor cuireadh in iúl don chruthaitheoir seo gur glacadh leo, mar sin ní féidir leat teachtaireacht a sheoladh chucu go fóill."
     },
     "nav": {
       "dashboard": "Deais",
@@ -2407,7 +2409,7 @@
           "rPending": "Tá a iarratas ar feitheamh fós.",
           "rNoAssignment": "Níl cuireadh aige ar an bhfeachtas seo.",
           "rWrongState": "Níl sé ina iarrthóir a thuilleadh (dhiúltaigh, cealaithe nó críochnaithe).",
-          "rInWork": "Tá obair tosaithe leis. Úsáid clár an fheachtais ina ionad.",
+          "rInWork": "Tá an cruthaitheoir seo ag scannánú cheana nó níos faide chun cinn, mar sin ní féidir a rá leo anseo nár roghnaíodh iad.",
           "rContract": "Tá conradh ceangailte. Cealaigh an tasc ar an gclár ina ionad.",
           "rNeedsConfirm": "Cheadaigh an cliant an cruthaitheoir seo. Deimhnigh chun leanúint ar aghaidh.",
           "rUnavailable": "Níorbh fhéidir an cruthaitheoir seo a athrú. Athluchtaigh agus bain triail eile as."

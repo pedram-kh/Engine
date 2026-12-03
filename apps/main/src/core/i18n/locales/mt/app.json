@@ -51,7 +51,9 @@
           "manually_verified": "The post was manually verified.",
           "resubmit_requested": "A resubmission was requested.",
           "payment_released": "Ħlas was released.",
-          "offer_edited": "L-offerta nbidlet minn {from} għal {to}."
+          "offer_edited": "L-offerta nbidlet minn {from} għal {to}.",
+          "not_selected": "Ġie mgħarraf li ma ntgħażilx.",
+          "not_selected_silent": "Immarkat bħala mhux magħżul. Ma ġiex mgħarraf."
         }
       },
       "rollup": {
@@ -169,7 +171,7 @@
         "fromYou": "Int",
         "inThreadWith": "fil-konversazzjoni ma’ {name}"
       },
-      "notToldYet": "Dan il-kreatur għadu ma ġiex infurmat. Se jisma’ minnek meta jintbagħat il-brief jew meta tgħidlu li ma ntgħażilx."
+      "notToldYet": "Dan il-ħallieq għadu ma ġiex mgħarraf li ġie aċċettat, għalhekk għadek ma tistax tikteb lilu."
     },
     "nav": {
       "dashboard": "Dashboard",
@@ -2407,7 +2409,7 @@
           "rPending": "L-applikazzjoni tiegħu għadha pendenti.",
           "rNoAssignment": "M’għandux stedina f’din il-kampanja.",
           "rWrongState": "Ma għadux kandidat (irrifjuta, ikkanċellat jew spiċċa).",
-          "rInWork": "Ix-xogħol miegħu beda. Uża l-bord tal-kampanja minflok.",
+          "rInWork": "Dan il-ħallieq diġà qed jiffilmja jew huwa aktar 'il quddiem, għalhekk hawnhekk ma jistax jiġi mgħarraf li ma ntgħażilx.",
           "rContract": "Hemm kuntratt mehmuż. Ikkanċella l-inkarigu fuq il-bord minflok.",
           "rNeedsConfirm": "Il-klijent approva dan il-kreatur. Ikkonferma biex tkompli.",
           "rUnavailable": "Dan il-kreatur ma setax jinbidel. Erġa’ tgħabbi u erġa’ pprova."

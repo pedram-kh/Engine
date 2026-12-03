@@ -51,7 +51,9 @@
           "manually_verified": "La publicación se ha verificado manualmente.",
           "resubmit_requested": "Se ha solicitado un reenvío.",
           "payment_released": "Se ha liberado el pago.",
-          "offer_edited": "La oferta cambió de {from} a {to}."
+          "offer_edited": "La oferta cambió de {from} a {to}.",
+          "not_selected": "Se le avisó de que no fue seleccionado.",
+          "not_selected_silent": "Marcado como no seleccionado. No se le avisó."
         }
       },
       "rollup": {
@@ -169,7 +171,7 @@
         "fromYou": "Tú",
         "inThreadWith": "en la conversación con {name}"
       },
-      "notToldYet": "Este creador aún no ha recibido ningún aviso. Sabrá de ti cuando se envíe el brief o cuando le digas que no fue seleccionado."
+      "notToldYet": "A este creador aún no se le ha dicho que fue aceptado, así que todavía no puedes escribirle."
     },
     "nav": {
       "dashboard": "Panel",
@@ -2407,7 +2409,7 @@
           "rPending": "Su solicitud sigue pendiente.",
           "rNoAssignment": "No tiene invitación en esta campaña.",
           "rWrongState": "Ya no es candidato (rechazó, cancelado o finalizado).",
-          "rInWork": "El trabajo con él ya empezó. Usa el tablero de la campaña.",
+          "rInWork": "Este creador ya está grabando o más avanzado, así que aquí no se le puede avisar de que no fue seleccionado.",
           "rContract": "Hay un contrato adjunto. Cancela la asignación en el tablero.",
           "rNeedsConfirm": "El cliente aprobó a este creador. Confirma para continuar.",
           "rUnavailable": "No se pudo cambiar a este creador. Recarga e inténtalo de nuevo."

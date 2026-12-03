@@ -51,7 +51,9 @@
           "manually_verified": "Příspěvek byl ověřen ročno.",
           "resubmit_requested": "Bylo požadováno opětovné odeslání.",
           "payment_released": "Platba byla uvolněna.",
-          "offer_edited": "Ponudba se je spremenila z {from} na {to}."
+          "offer_edited": "Ponudba se je spremenila z {from} na {to}.",
+          "not_selected": "Sporočeno mu je bilo, da ni bil izbran.",
+          "not_selected_silent": "Označen kot neizbran. Ni bil obveščen."
         }
       },
       "rollup": {
@@ -169,7 +171,7 @@
         "fromYou": "Vi",
         "inThreadWith": "v pogovoru z {name}"
       },
-      "notToldYet": "Ta ustvarjalec še ni bil obveščen. Slišal bo od vas, ko bo poslan brief ali ko mu poveste, da ni bil izbran."
+      "notToldYet": "Temu ustvarjalcu še ni bilo povedano, da je sprejet, zato mu še ne morete pisati."
     },
     "nav": {
       "dashboard": "Nadzorna plošča",
@@ -2407,7 +2409,7 @@
           "rPending": "Njegova prijava še čaka.",
           "rNoAssignment": "V tej kampanji nima povabila.",
           "rWrongState": "Ni več kandidat (zavrnil, preklicano ali končano).",
-          "rInWork": "Delo z njim se je že začelo. Raje uporabite tablo kampanje.",
+          "rInWork": "Ta ustvarjalec že snema ali je dlje, zato mu tu ni mogoče sporočiti, da ni bil izbran.",
           "rContract": "Priložena je pogodba. Raje prekličite nalogo na tabli.",
           "rNeedsConfirm": "Naročnik je odobril tega ustvarjalca. Potrdite za nadaljevanje.",
           "rUnavailable": "Tega ustvarjalca ni bilo mogoče spremeniti. Osvežite in poskusite znova."

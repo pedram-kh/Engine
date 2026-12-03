@@ -51,7 +51,9 @@
           "manually_verified": "Inlägget verifierades manuellt.",
           "resubmit_requested": "En ny inlämning begärdes.",
           "payment_released": "Betalning släpptes.",
-          "offer_edited": "Erbjudandet ändrades från {from} till {to}."
+          "offer_edited": "Erbjudandet ändrades från {from} till {to}.",
+          "not_selected": "Hen fick veta att hen inte valdes.",
+          "not_selected_silent": "Markerad som ej vald. Hen fick inte veta det."
         }
       },
       "rollup": {
@@ -169,7 +171,7 @@
         "fromYou": "Du",
         "inThreadWith": "i konversationen med {name}"
       },
-      "notToldYet": "Den här skaparen har inte informerats än. Hen hör av dig när briefen skickas eller när du berättar att hen inte blev vald."
+      "notToldYet": "Den här skaparen har inte fått veta att hen blivit accepterad, så du kan inte skriva till hen än."
     },
     "nav": {
       "dashboard": "Dashboard",
@@ -2407,7 +2409,7 @@
           "rPending": "Hens ansökan väntar fortfarande.",
           "rNoAssignment": "Hen har ingen inbjudan till den här kampanjen.",
           "rWrongState": "Hen är inte längre kandidat (tackat nej, avbruten eller klar).",
-          "rInWork": "Arbetet med hen har startat. Använd kampanjtavlan i stället.",
+          "rInWork": "Den här skaparen filmar redan eller har kommit längre, så hen kan inte få besked här om att hen inte valdes.",
           "rContract": "Ett avtal är kopplat. Avbryt uppdraget på tavlan i stället.",
           "rNeedsConfirm": "Kunden har godkänt den här skaparen. Bekräfta för att fortsätta.",
           "rUnavailable": "Den här skaparen kunde inte ändras. Ladda om och försök igen."

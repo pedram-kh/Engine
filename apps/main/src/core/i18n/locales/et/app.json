@@ -51,7 +51,9 @@
           "manually_verified": "The post was manually verified.",
           "resubmit_requested": "A resubmission was requested.",
           "payment_released": "Makse was released.",
-          "offer_edited": "Pakkumine muutus: {from} → {to}."
+          "offer_edited": "Pakkumine muutus: {from} → {to}.",
+          "not_selected": "Talle teatati, et teda ei valitud.",
+          "not_selected_silent": "Märgitud valimata. Talle ei teatatud."
         }
       },
       "rollup": {
@@ -169,7 +171,7 @@
         "fromYou": "Sina",
         "inThreadWith": "vestluses kasutajaga {name}"
       },
-      "notToldYet": "Seda loojat ei ole veel teavitatud. Ta kuuleb sinust, kui brief saadetakse või kui ütled talle, et teda ei valitud."
+      "notToldYet": "Sellele loojale pole veel öeldud, et ta on vastu võetud, seega ei saa te talle veel kirjutada."
     },
     "nav": {
       "dashboard": "Juhtpaneel",
@@ -2407,7 +2409,7 @@
           "rPending": "Tema taotlus on veel ootel.",
           "rNoAssignment": "Tal pole selles kampaanias kutset.",
           "rWrongState": "Ta pole enam kandidaat (keeldus, tühistati või lõpetatud).",
-          "rInWork": "Temaga töö on alanud. Kasuta hoopis kampaania tahvlit.",
+          "rInWork": "See looja filmib juba või on kaugemal, seega ei saa talle siin teatada, et teda ei valitud.",
           "rContract": "Lisatud on leping. Tühista ülesanne tahvlil.",
           "rNeedsConfirm": "Klient kinnitas selle looja. Jätkamiseks kinnita.",
           "rUnavailable": "Seda loojat ei saanud muuta. Laadi uuesti ja proovi uuesti."

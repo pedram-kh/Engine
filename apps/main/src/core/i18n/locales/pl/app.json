@@ -51,7 +51,9 @@
           "manually_verified": "Post został zweryfikowany ręcznie.",
           "resubmit_requested": "Zażądano ponownego przesłania.",
           "payment_released": "Płatność została zwolniona.",
-          "offer_edited": "Oferta zmieniła się z {from} na {to}."
+          "offer_edited": "Oferta zmieniła się z {from} na {to}.",
+          "not_selected": "Powiedziano mu, że nie został wybrany.",
+          "not_selected_silent": "Oznaczony jako niewybrany. Nie został o tym poinformowany."
         }
       },
       "rollup": {
@@ -169,7 +171,7 @@
         "fromYou": "Ty",
         "inThreadWith": "w rozmowie z {name}"
       },
-      "notToldYet": "Ten twórca nie został jeszcze poinformowany. Usłyszy od Ciebie, gdy zostanie wysłany brief albo gdy powiesz mu, że nie został wybrany."
+      "notToldYet": "Temu twórcy nie powiedziano jeszcze, że został zaakceptowany, więc nie możesz jeszcze do niego napisać."
     },
     "nav": {
       "dashboard": "Pulpit nawigacyjny",
@@ -2407,7 +2409,7 @@
           "rPending": "Jego zgłoszenie nadal czeka.",
           "rNoAssignment": "Nie ma zaproszenia do tej kampanii.",
           "rWrongState": "Nie jest już kandydatem (odrzucił, anulowano lub zakończono).",
-          "rInWork": "Praca z nim już się zaczęła. Użyj zamiast tego tablicy kampanii.",
+          "rInWork": "Ten twórca już kręci lub jest dalej, więc nie można tu mu powiedzieć, że nie został wybrany.",
           "rContract": "Dołączono umowę. Anuluj zlecenie na tablicy.",
           "rNeedsConfirm": "Klient zatwierdził tego twórcę. Potwierdź, aby kontynuować.",
           "rUnavailable": "Nie udało się zmienić tego twórcy. Odśwież i spróbuj ponownie."

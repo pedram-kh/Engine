@@ -31,6 +31,7 @@ const { t } = useI18n()
 const loading = ref(false)
 const failed = ref<string | null>(null)
 const remaining = ref<string[]>([])
+const inWork = ref<string[]>([])
 const pending = ref(0)
 const ticked = ref<string[]>([])
 const note = ref('')
@@ -41,6 +42,10 @@ const results = ref<NotSelectedResult[] | null>(null)
 const session = ref(0)
 
 const slots = computed<WaveCreatorSlot[]>(() => remainingSlots(props.markets, remaining.value))
+/** Creators already in Filming or later are listed but switched off (the server refuses them): they never count as ticked or tickable. */
+const offered = computed<WaveCreatorSlot[]>(() =>
+  slots.value.filter((s) => !inWork.value.includes(s.id)),
+)
 const clientApproved = computed(() => anyClientApproved(slots.value, ticked.value))
 const length = computed(() => Array.from(note.value).length)
 const tooLong = computed(() => length.value > NOTE_MAX)
@@ -64,6 +69,7 @@ async function load(): Promise<void> {
   try {
     const res = await strategyApi.notSelectedRemaining(props.scope)
     remaining.value = res.data.slots
+    inWork.value = res.data.in_work ?? []
     pending.value = res.data.pending_applications
     ticked.value = []
   } catch (err) {
@@ -84,6 +90,7 @@ watch(
     error.value = null
     results.value = null
     remaining.value = []
+    inWork.value = []
     ticked.value = []
     void load()
   },
@@ -96,7 +103,7 @@ function toggle(id: string): void {
     : [...ticked.value, id]
 }
 function tickAll(): void {
-  ticked.value = ticked.value.length === slots.value.length ? [] : slots.value.map((s) => s.id)
+  ticked.value = ticked.value.length === offered.value.length ? [] : offered.value.map((s) => s.id)
 }
 
 function close(): void {
@@ -178,7 +185,7 @@ function outcomeText(r: NotSelectedResult): string {
                 <span class="text-body-2" data-test="not-selected-bulk-count">{{
                   t('app.strategy.creators.notSelected.bulkCount', {
                     count: ticked.length,
-                    total: slots.length,
+                    total: offered.length,
                   })
                 }}</span>
                 <v-btn
@@ -194,6 +201,7 @@ function outcomeText(r: NotSelectedResult): string {
                 <li v-for="s in slots" :key="s.id" class="bulk-row">
                   <v-checkbox
                     :model-value="ticked.includes(s.id)"
+                    :disabled="inWork.includes(s.id)"
                     density="compact"
                     hide-details
                     :data-test="`not-selected-bulk-row-${s.id}`"
@@ -205,6 +213,13 @@ function outcomeText(r: NotSelectedResult): string {
                       >
                     </template>
                   </v-checkbox>
+                  <p
+                    v-if="inWork.includes(s.id)"
+                    class="bulk-reason text-caption text-medium-emphasis"
+                    :data-test="`not-selected-bulk-reason-${s.id}`"
+                  >
+                    {{ t('app.strategy.creators.notSelected.rInWork') }}
+                  </p>
                 </li>
               </ul>
               <v-textarea
@@ -333,9 +348,19 @@ function outcomeText(r: NotSelectedResult): string {
   padding: 0;
   max-height: 280px;
   overflow-y: auto;
+  overflow-x: hidden;
 }
 .bulk-row {
   min-height: 36px;
+}
+.bulk-row :deep(.v-label) {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.bulk-reason {
+  margin: 0 0 6px 40px;
+  overflow-wrap: anywhere;
 }
 .bulk-result {
   display: flex;

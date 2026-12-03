@@ -51,7 +51,9 @@
           "manually_verified": "The post was manually verified.",
           "resubmit_requested": "A resubmission was requested.",
           "payment_released": "Maksājums was released.",
-          "offer_edited": "Piedāvājums mainījās no {from} uz {to}."
+          "offer_edited": "Piedāvājums mainījās no {from} uz {to}.",
+          "not_selected": "Viņam paziņots, ka viņš netika izvēlēts.",
+          "not_selected_silent": "Atzīmēts kā neizvēlēts. Viņam nav paziņots."
         }
       },
       "rollup": {
@@ -169,7 +171,7 @@
         "fromYou": "Jūs",
         "inThreadWith": "sarunā ar {name}"
       },
-      "notToldYet": "Šim satura veidotājam vēl nav paziņots. Viņš dzirdēs no jums, kad tiks nosūtīts brīfs vai kad pateiksiet, ka viņš netika izvēlēts."
+      "notToldYet": "Šim veidotājam vēl nav pateikts, ka viņš ir pieņemts, tāpēc jūs vēl nevarat viņam rakstīt."
     },
     "nav": {
       "dashboard": "Vadības panelis",
@@ -2407,7 +2409,7 @@
           "rPending": "Viņa pieteikums joprojām gaida.",
           "rNoAssignment": "Viņam šajā kampaņā nav uzaicinājuma.",
           "rWrongState": "Viņš vairs nav kandidāts (atteicās, atcelts vai pabeigts).",
-          "rInWork": "Darbs ar viņu jau sākts. Izmantojiet kampaņas dēli.",
+          "rInWork": "Šis veidotājs jau filmē vai ir tālāk, tāpēc šeit viņam nevar paziņot, ka viņš netika izvēlēts.",
           "rContract": "Pievienots līgums. Atceliet uzdevumu dēlī.",
           "rNeedsConfirm": "Klients apstiprināja šo satura veidotāju. Apstipriniet, lai turpinātu.",
           "rUnavailable": "Šo satura veidotāju neizdevās mainīt. Pārlādējiet un mēģiniet vēlreiz."

@@ -5,7 +5,7 @@
  * navigation and whenever the window comes back into focus, so sharing switched off while the page is open shows "no longer shared"
  * on the next request, never an error page.
  */
-import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import { ClientViewError, type ClientViewApi } from '../api'
@@ -115,6 +115,38 @@ const languagesText = computed(() =>
 )
 watch(locale, () => (scriptLanguages.value = [...scriptLanguages.value]))
 const crumb = computed(() => t(`cv.section.${section.value}`))
+
+// PL-6.1 walk: changing section used to collapse the content and bring it back (the new section starts as a short skeleton). The
+// box keeps the height of what was there until the new section has loaded, so nothing jumps. Not a PL-6.1 change in kind: this
+// switch came with the shared view.
+const body = ref<HTMLElement | null>(null)
+const holdHeight = ref<number | null>(null)
+let holdToken = 0
+watch(
+  () => [section.value, marketId.value, props.modelValue.creator, reloadKey.value],
+  () => {
+    const el = body.value
+    if (el === null || el.offsetHeight === 0) return
+    holdHeight.value = el.offsetHeight
+    const mine = ++holdToken
+    const started = Date.now()
+    const check = (): void => {
+      if (mine !== holdToken) return
+      const loading = body.value?.querySelector('.cv-skeleton') ?? null
+      if (loading === null && Date.now() - started > 150) {
+        holdHeight.value = null
+        return
+      }
+      if (Date.now() - started > 8000) {
+        holdHeight.value = null
+        return
+      }
+      requestAnimationFrame(check)
+    }
+    void nextTick(() => requestAnimationFrame(check))
+  },
+  { flush: 'pre' },
+)
 </script>
 
 <template>
@@ -177,7 +209,13 @@ const crumb = computed(() => t(`cv.section.${section.value}`))
         :body="t('cv.state.notSharedBody')"
         data-test="cv-not-shared"
       />
-      <template v-else>
+      <div
+        v-else
+        ref="body"
+        class="cv-section-body"
+        :style="holdHeight === null ? undefined : { minHeight: `${holdHeight}px` }"
+        data-test="cv-section-body"
+      >
         <UspsView
           v-if="section === 'usps'"
           :key="`${key}:${reloadKey}`"
@@ -227,7 +265,7 @@ const crumb = computed(() => t(`cv.section.${section.value}`))
           @gone="onGone"
           @unauthorized="emit('unauthorized')"
         />
-      </template>
+      </div>
     </template>
   </div>
 </template>

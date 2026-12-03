@@ -51,7 +51,9 @@
           "manually_verified": "Il post è stato verificato manualmente.",
           "resubmit_requested": "È stato richiesto un nuovo invio.",
           "payment_released": "Il pagamento è stato rilasciato.",
-          "offer_edited": "L'offerta è passata da {from} a {to}."
+          "offer_edited": "L'offerta è passata da {from} a {to}.",
+          "not_selected": "Gli è stato comunicato che non è stato selezionato.",
+          "not_selected_silent": "Segnato come non selezionato. Non ne è stato informato."
         }
       },
       "rollup": {
@@ -169,7 +171,7 @@
         "fromYou": "Tu",
         "inThreadWith": "nella conversazione con {name}"
       },
-      "notToldYet": "Questo creator non è ancora stato informato. Sentirà parlare di te quando verrà inviato il brief o quando gli comunicherai che non è stato selezionato."
+      "notToldYet": "A questo creator non è ancora stato detto che è stato accettato, quindi non puoi ancora scrivergli."
     },
     "nav": {
       "dashboard": "Dashboard",
@@ -2407,7 +2409,7 @@
           "rPending": "La sua candidatura è ancora in sospeso.",
           "rNoAssignment": "Non ha un invito su questa campagna.",
           "rWrongState": "Non è più candidato (rifiutato, annullato o concluso).",
-          "rInWork": "Il lavoro con lui è iniziato. Usa invece la bacheca della campagna.",
+          "rInWork": "Questo creator sta già girando o è più avanti, quindi qui non si può comunicargli che non è stato selezionato.",
           "rContract": "È allegato un contratto. Annulla invece l’incarico sulla bacheca.",
           "rNeedsConfirm": "Il cliente ha approvato questo creator. Conferma per continuare.",
           "rUnavailable": "Non è stato possibile modificare questo creator. Ricarica e riprova."

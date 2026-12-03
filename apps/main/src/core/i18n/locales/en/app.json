@@ -51,7 +51,9 @@
           "manually_verified": "The post was manually verified.",
           "resubmit_requested": "A resubmission was requested.",
           "payment_released": "Payment was released.",
-          "offer_edited": "The offer changed from {from} to {to}."
+          "offer_edited": "The offer changed from {from} to {to}.",
+          "not_selected": "They were told they were not selected.",
+          "not_selected_silent": "Marked as not selected. They were not told."
         }
       },
       "rollup": {
@@ -169,7 +171,7 @@
         "fromYou": "You",
         "inThreadWith": "in {name}"
       },
-      "notToldYet": "This creator has not been told yet. They hear from you when the brief is sent or when you tell them they were not selected."
+      "notToldYet": "This creator has not been told they were accepted, so you cannot message them yet."
     },
     "nav": {
       "dashboard": "Dashboard",
@@ -2407,7 +2409,7 @@
           "rPending": "Their application is still pending.",
           "rNoAssignment": "They have no invitation on this campaign.",
           "rWrongState": "They are no longer a candidate (declined, cancelled or finished).",
-          "rInWork": "Work has started with them. Use the campaign board instead.",
+          "rInWork": "This creator is already filming or further along, so they cannot be told they were not selected here.",
           "rContract": "A contract is attached. Cancel the assignment on the board instead.",
           "rNeedsConfirm": "The client approved this creator. Confirm to continue.",
           "rUnavailable": "This creator could not be changed. Reload and try again."

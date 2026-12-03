@@ -51,7 +51,9 @@
           "manually_verified": "The post was manually verified.",
           "resubmit_requested": "A resubmission was requested.",
           "payment_released": "Fizetés was released.",
-          "offer_edited": "Az ajánlat {from} összegről {to} összegre változott."
+          "offer_edited": "Az ajánlat {from} összegről {to} összegre változott.",
+          "not_selected": "Közölték vele, hogy nem őt választották.",
+          "not_selected_silent": "Nem kiválasztottként megjelölve. Nem értesítették."
         }
       },
       "rollup": {
@@ -169,7 +171,7 @@
         "fromYou": "Te",
         "inThreadWith": "itt: {name}"
       },
-      "notToldYet": "Ezt az alkotót még nem értesítettük. Akkor hall rólad, amikor elküldöd a briefet, vagy amikor megmondod neki, hogy nem őt választották."
+      "notToldYet": "Ennek az alkotónak még nem mondták el, hogy elfogadták, ezért még nem írhat neki."
     },
     "nav": {
       "dashboard": "Irányítópult",
@@ -2407,7 +2409,7 @@
           "rPending": "A jelentkezése még függőben van.",
           "rNoAssignment": "Nincs meghívása ebben a kampányban.",
           "rWrongState": "Már nem jelölt (elutasította, törölték vagy befejezték).",
-          "rInWork": "A munka vele már megkezdődött. Használd inkább a kampánytáblát.",
+          "rInWork": "Ez az alkotó már forgat vagy továbbhaladt, ezért itt nem közölhető vele, hogy nem őt választották.",
           "rContract": "Szerződés van csatolva. Inkább a táblán töröld a megbízást.",
           "rNeedsConfirm": "Az ügyfél jóváhagyta ezt az alkotót. A folytatáshoz erősítsd meg.",
           "rUnavailable": "Ezt az alkotót nem sikerült módosítani. Töltsd újra, és próbáld újra."

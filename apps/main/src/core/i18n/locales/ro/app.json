@@ -51,7 +51,9 @@
           "manually_verified": "The post was manually verified.",
           "resubmit_requested": "A resubmission was requested.",
           "payment_released": "Plată was released.",
-          "offer_edited": "Oferta s-a schimbat de la {from} la {to}."
+          "offer_edited": "Oferta s-a schimbat de la {from} la {to}.",
+          "not_selected": "I s-a spus că nu a fost selectat.",
+          "not_selected_silent": "Marcat ca neselectat. Nu a fost informat."
         }
       },
       "rollup": {
@@ -169,7 +171,7 @@
         "fromYou": "Tu",
         "inThreadWith": "în conversația cu {name}"
       },
-      "notToldYet": "Acest creator nu a fost încă informat. Va auzi de la tine când se trimite brief-ul sau când îi spui că nu a fost selectat."
+      "notToldYet": "Acestui creator nu i s-a spus încă că a fost acceptat, așa că nu îi puteți scrie încă."
     },
     "nav": {
       "dashboard": "Panou de control",
@@ -2407,7 +2409,7 @@
           "rPending": "Candidatura sa este încă în așteptare.",
           "rNoAssignment": "Nu are invitație la această campanie.",
           "rWrongState": "Nu mai este candidat (a refuzat, anulat sau finalizat).",
-          "rInWork": "Lucrul cu el a început. Folosește în schimb tabla campaniei.",
+          "rInWork": "Acest creator filmează deja sau este mai departe, așa că nu i se poate spune aici că nu a fost selectat.",
           "rContract": "Este atașat un contract. Anulează în schimb sarcina pe tablă.",
           "rNeedsConfirm": "Clientul a aprobat acest creator. Confirmă pentru a continua.",
           "rUnavailable": "Acest creator nu a putut fi modificat. Reîncarcă și încearcă din nou."

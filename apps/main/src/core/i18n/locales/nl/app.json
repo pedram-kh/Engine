@@ -51,7 +51,9 @@
           "manually_verified": "De post is handmatig geverifieerd.",
           "resubmit_requested": "Er is een herindienst gevraagd.",
           "payment_released": "De betaling is vrijgegeven.",
-          "offer_edited": "Het aanbod is gewijzigd van {from} naar {to}."
+          "offer_edited": "Het aanbod is gewijzigd van {from} naar {to}.",
+          "not_selected": "Die is ervan op de hoogte gebracht dat die niet is geselecteerd.",
+          "not_selected_silent": "Gemarkeerd als niet geselecteerd. Die is niet op de hoogte gebracht."
         }
       },
       "rollup": {
@@ -169,7 +171,7 @@
         "fromYou": "Jij",
         "inThreadWith": "in gesprek met {name}"
       },
-      "notToldYet": "Deze creator is nog niet geïnformeerd. Hij of zij hoort van je wanneer de brief wordt verstuurd of wanneer je laat weten dat hij of zij niet gekozen is."
+      "notToldYet": "Deze creator is nog niet verteld dat die is geaccepteerd, dus je kunt nog geen bericht sturen."
     },
     "nav": {
       "dashboard": "Dashboard",
@@ -2407,7 +2409,7 @@
           "rPending": "Zijn of haar aanmelding staat nog open.",
           "rNoAssignment": "Er is geen uitnodiging voor deze campagne.",
           "rWrongState": "Hij of zij is geen kandidaat meer (geweigerd, geannuleerd of afgerond).",
-          "rInWork": "Het werk met hem of haar is begonnen. Gebruik het campagnebord.",
+          "rInWork": "Deze creator is al aan het filmen of verder, dus hier kun je niet meedelen dat die niet is geselecteerd.",
           "rContract": "Er is een contract gekoppeld. Annuleer de opdracht op het bord.",
           "rNeedsConfirm": "De klant heeft deze creator goedgekeurd. Bevestig om door te gaan.",
           "rUnavailable": "Deze creator kon niet worden gewijzigd. Laad opnieuw en probeer het nog eens."

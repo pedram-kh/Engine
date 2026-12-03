@@ -21,8 +21,10 @@
  */
 
 import { formatCurrency, type BoardCardResource } from '@catalyst/api-client'
+import { getActivePinia } from 'pinia'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { useAuthStore } from '@/modules/auth/stores/useAuthStore'
 import { creatorAvatarUrl, creatorInitial, creatorLabel } from '@/core/creators/creatorLabel'
 
 const props = defineProps<{
@@ -36,6 +38,8 @@ const props = defineProps<{
 }>()
 
 const { t, locale } = useI18n()
+// The store is only read on the slim (wave board) face; a card mounted with no Pinia (a bare unit mount) simply has no handoff flag.
+const auth = getActivePinia() === undefined ? null : useAuthStore()
 
 const assignment = computed(() => props.card.relationships.assignment.data)
 
@@ -70,7 +74,15 @@ const inviteLabelKey = computed<string | null>(() => {
 const statusLabel = computed(() => {
   if (inviteLabelKey.value !== null) return t(inviteLabelKey.value)
   const status = assignment.value?.status
-  return status ? t(`app.campaigns.assignmentStatus.${status}`) : null
+  // PL-6.1 (ruling A): on a wave board, with the handoff on, an agency never says "Contracted" (there is no contract in a wave):
+  // the creator accepted, and the label says so. A normal board, and a wave board with the flag off, keep the status as it was.
+  const shown =
+    props.slim === true &&
+    status === 'contracted' &&
+    auth?.user?.attributes.features?.handoff === true
+      ? 'accepted'
+      : status
+  return shown ? t(`app.campaigns.assignmentStatus.${shown}`) : null
 })
 
 const feeLabel = computed(() => {

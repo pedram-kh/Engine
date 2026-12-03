@@ -51,7 +51,9 @@
           "manually_verified": "Příspěvek byl ověřen ročno.",
           "resubmit_requested": "Bylo požadováno opětovné odeslání.",
           "payment_released": "Platba byla uvolněna.",
-          "offer_edited": "Ponuda se promijenila s {from} na {to}."
+          "offer_edited": "Ponuda se promijenila s {from} na {to}.",
+          "not_selected": "Rečeno mu je da nije odabran.",
+          "not_selected_silent": "Označen kao neodabran. Nije obaviješten."
         }
       },
       "rollup": {
@@ -169,7 +171,7 @@
         "fromYou": "Vi",
         "inThreadWith": "u razgovoru s {name}"
       },
-      "notToldYet": "Ovaj kreator još nije obaviješten. Čut će te kad se pošalje brief ili kad mu kažeš da nije odabran."
+      "notToldYet": "Ovom kreatoru još nije rečeno da je prihvaćen, pa mu još ne možete pisati."
     },
     "nav": {
       "dashboard": "Upravljačka ploča",
@@ -2407,7 +2409,7 @@
           "rPending": "Njegova prijava još čeka.",
           "rNoAssignment": "Nema poziv u ovoj kampanji.",
           "rWrongState": "Više nije kandidat (odbio, otkazano ili završeno).",
-          "rInWork": "Rad s njim je počeo. Umjesto toga koristi ploču kampanje.",
+          "rInWork": "Ovaj kreator već snima ili je dalje, pa mu se ovdje ne može javiti da nije odabran.",
           "rContract": "Priložen je ugovor. Umjesto toga otkaži zadatak na ploči.",
           "rNeedsConfirm": "Klijent je odobrio ovog kreatora. Potvrdi za nastavak.",
           "rUnavailable": "Ovaj kreator nije mogao biti promijenjen. Ponovno učitaj i pokušaj opet."

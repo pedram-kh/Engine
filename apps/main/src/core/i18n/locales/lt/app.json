@@ -51,7 +51,9 @@
           "manually_verified": "The post was manually verified.",
           "resubmit_requested": "A resubmission was requested.",
           "payment_released": "Mokėjimas was released.",
-          "offer_edited": "Pasiūlymas pasikeitė iš {from} į {to}."
+          "offer_edited": "Pasiūlymas pasikeitė iš {from} į {to}.",
+          "not_selected": "Jam pranešta, kad jis nebuvo pasirinktas.",
+          "not_selected_silent": "Pažymėtas kaip nepasirinktas. Jam nepranešta."
         }
       },
       "rollup": {
@@ -169,7 +171,7 @@
         "fromYou": "Jūs",
         "inThreadWith": "pokalbyje su {name}"
       },
-      "notToldYet": "Šiam kūrėjui dar nepranešta. Jis išgirs iš jūsų, kai bus išsiųstas brief arba kai pasakysite, kad jis nebuvo pasirinktas."
+      "notToldYet": "Šiam kūrėjui dar nepasakyta, kad jis priimtas, todėl dar negalite jam rašyti."
     },
     "nav": {
       "dashboard": "Valdymo skydelis",
@@ -2407,7 +2409,7 @@
           "rPending": "Jo paraiška vis dar laukia.",
           "rNoAssignment": "Jis neturi kvietimo šioje kampanijoje.",
           "rWrongState": "Jis nebe kandidatas (atsisakė, atšaukta arba baigta).",
-          "rInWork": "Darbas su juo jau prasidėjo. Naudokite kampanijos lentą.",
+          "rInWork": "Šis kūrėjas jau filmuoja arba yra toliau, todėl čia jam negalima pranešti, kad jis nebuvo pasirinktas.",
           "rContract": "Pridėta sutartis. Atšaukite užduotį lentoje.",
           "rNeedsConfirm": "Klientas patvirtino šį kūrėją. Patvirtinkite, kad tęstumėte.",
           "rUnavailable": "Šio kūrėjo pakeisti nepavyko. Perkraukite ir bandykite dar kartą."

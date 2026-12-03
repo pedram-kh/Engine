@@ -106,6 +106,14 @@ const canEdit = computed(
 // campaign) a `v-if` would leave a `<!--v-if-->` anchor and the campaign walk targets would differ from baseline.
 const wavesEnabled = computed(() => authStore.user?.attributes.features?.waves === true)
 const isForWave = computed(() => campaign.value?.attributes.campaign_type === 'for_wave')
+// PL-6.1 (ruling A): on a wave campaign, with the handoff on, "Contracted" reads "Accepted" (a wave has no contract).
+function agencyStatus(status: string): string {
+  return status === 'contracted' &&
+    isForWave.value &&
+    authStore.user?.attributes.features?.handoff === true
+    ? 'accepted'
+    : status
+}
 const waveTypePillRows = computed<number[]>(() => (isForWave.value ? [1] : []))
 const waveCardRows = computed<number[]>(() => (wavesEnabled.value && isForWave.value ? [1] : []))
 
@@ -1163,7 +1171,7 @@ const requirementRows = computed<RequirementRow[]>(() => {
                 />
                 <AgencyStatusPill
                   kind="assignment"
-                  :status="a.attributes.status"
+                  :status="agencyStatus(a.attributes.status)"
                   :data-test="`creators-status-${a.id}`"
                 />
               </v-list-item-title>

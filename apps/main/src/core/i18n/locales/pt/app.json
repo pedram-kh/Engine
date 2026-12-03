@@ -51,7 +51,9 @@
           "manually_verified": "A publicação foi verificada manualmente.",
           "resubmit_requested": "Foi solicitado um reenvio.",
           "payment_released": "O pagamento foi liberado.",
-          "offer_edited": "A oferta mudou de {from} para {to}."
+          "offer_edited": "A oferta mudou de {from} para {to}.",
+          "not_selected": "Foi-lhe dito que não foi selecionado.",
+          "not_selected_silent": "Marcado como não selecionado. Não foi informado."
         }
       },
       "rollup": {
@@ -169,7 +171,7 @@
         "fromYou": "Você",
         "inThreadWith": "na conversa com {name}"
       },
-      "notToldYet": "Este criador ainda não foi avisado. Ele ouvirá de ti quando o briefing for enviado ou quando lhe disseres que não foi selecionado."
+      "notToldYet": "Ainda não foi dito a este criador que foi aceite, por isso ainda não lhe pode escrever."
     },
     "nav": {
       "dashboard": "Painel",
@@ -2407,7 +2409,7 @@
           "rPending": "A candidatura dele(a) continua pendente.",
           "rNoAssignment": "Não tem convite nesta campanha.",
           "rWrongState": "Já não é candidato (recusou, cancelado ou concluído).",
-          "rInWork": "O trabalho com ele(a) já começou. Usa antes o quadro da campanha.",
+          "rInWork": "Este criador já está a filmar ou mais avançado, por isso não lhe pode ser dito aqui que não foi selecionado.",
           "rContract": "Há um contrato anexado. Cancela antes a atribuição no quadro.",
           "rNeedsConfirm": "O cliente aprovou este criador. Confirma para continuar.",
           "rUnavailable": "Não foi possível alterar este criador. Recarrega e tenta de novo."

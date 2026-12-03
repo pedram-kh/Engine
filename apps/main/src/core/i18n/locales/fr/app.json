@@ -51,7 +51,9 @@
           "manually_verified": "La publication a été vérifiée manuellement.",
           "resubmit_requested": "Une nouvelle soumission a été demandée.",
           "payment_released": "Le paiement a été versé.",
-          "offer_edited": "L'offre est passée de {from} à {to}."
+          "offer_edited": "L'offre est passée de {from} à {to}.",
+          "not_selected": "On lui a annoncé qu'il n'avait pas été retenu.",
+          "not_selected_silent": "Marqué comme non retenu. Il n'en a pas été informé."
         }
       },
       "rollup": {
@@ -169,7 +171,7 @@
         "fromYou": "Vous",
         "inThreadWith": "dans la conversation avec {name}"
       },
-      "notToldYet": "Ce créateur n’a pas encore été informé. Il aura de vos nouvelles à l’envoi du brief ou quand vous lui direz qu’il n’a pas été retenu."
+      "notToldYet": "On n'a pas encore dit à ce créateur qu'il était accepté : vous ne pouvez donc pas encore lui écrire."
     },
     "nav": {
       "dashboard": "Tableau de bord",
@@ -2407,7 +2409,7 @@
           "rPending": "Sa candidature est encore en attente.",
           "rNoAssignment": "Il n’a pas d’invitation sur cette campagne.",
           "rWrongState": "Il n’est plus candidat (refus, annulation ou terminé).",
-          "rInWork": "Le travail avec lui a commencé. Utilisez plutôt le tableau de la campagne.",
+          "rInWork": "Ce créateur tourne déjà ou est plus avancé : on ne peut donc pas lui annoncer ici qu'il n'a pas été retenu.",
           "rContract": "Un contrat est joint. Annulez plutôt l’affectation sur le tableau.",
           "rNeedsConfirm": "Le client a approuvé ce créateur. Confirmez pour continuer.",
           "rUnavailable": "Ce créateur n’a pas pu être modifié. Rechargez et réessayez."

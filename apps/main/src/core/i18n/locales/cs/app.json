@@ -51,7 +51,9 @@
           "manually_verified": "Příspěvek byl ověřen ručně.",
           "resubmit_requested": "Bylo požadováno opětovné odeslání.",
           "payment_released": "Platba byla uvolněna.",
-          "offer_edited": "Nabídka se změnila z {from} na {to}."
+          "offer_edited": "Nabídka se změnila z {from} na {to}.",
+          "not_selected": "Bylo mu oznámeno, že nebyl vybrán.",
+          "not_selected_silent": "Označen jako nevybraný. Nebylo mu to oznámeno."
         }
       },
       "rollup": {
@@ -169,7 +171,7 @@
         "fromYou": "Vy",
         "inThreadWith": "v konverzaci s {name}"
       },
-      "notToldYet": "Tento tvůrce zatím nebyl informován. Ozveme se mu, až bude odeslán brief nebo až mu sdělíte, že nebyl vybrán."
+      "notToldYet": "Tomuto tvůrci ještě nebylo řečeno, že byl přijat, proto mu zatím nemůžete psát."
     },
     "nav": {
       "dashboard": "Řídicí panel",
@@ -2407,7 +2409,7 @@
           "rPending": "Jeho přihláška stále čeká.",
           "rNoAssignment": "Nemá v této kampani pozvánku.",
           "rWrongState": "Už není kandidátem (odmítl, zrušeno nebo dokončeno).",
-          "rInWork": "Práce s ním už začala. Použijte tabuli kampaně.",
+          "rInWork": "Tento tvůrce už natáčí nebo je dál, proto mu zde nelze oznámit, že nebyl vybrán.",
           "rContract": "Je připojena smlouva. Zrušte zakázku na tabuli.",
           "rNeedsConfirm": "Klient tohoto tvůrce schválil. Pokračujte potvrzením.",
           "rUnavailable": "Tohoto tvůrce nelze změnit. Načtěte stránku znovu a zkuste to znovu."

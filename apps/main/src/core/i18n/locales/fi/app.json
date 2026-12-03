@@ -51,7 +51,9 @@
           "manually_verified": "The post was manually verified.",
           "resubmit_requested": "A resubmission was requested.",
           "payment_released": "Maksu was released.",
-          "offer_edited": "Tarjous muuttui: {from} → {to}."
+          "offer_edited": "Tarjous muuttui: {from} → {to}.",
+          "not_selected": "Hänelle kerrottiin, ettei häntä valittu.",
+          "not_selected_silent": "Merkitty ei-valituksi. Hänelle ei kerrottu."
         }
       },
       "rollup": {
@@ -169,7 +171,7 @@
         "fromYou": "Sinä",
         "inThreadWith": "keskustelussa: {name}"
       },
-      "notToldYet": "Tälle tekijälle ei ole vielä kerrottu mitään. Hän kuulee sinusta, kun brief lähetetään tai kun kerrot, ettei häntä valittu."
+      "notToldYet": "Tälle tekijälle ei ole vielä kerrottu, että hänet hyväksyttiin, joten et voi vielä lähettää hänelle viestiä."
     },
     "nav": {
       "dashboard": "Kojelauta",
@@ -2407,7 +2409,7 @@
           "rPending": "Hänen hakemuksensa on yhä avoinna.",
           "rNoAssignment": "Hänellä ei ole kutsua tähän kampanjaan.",
           "rWrongState": "Hän ei ole enää ehdokas (kieltäytyi, peruttu tai valmis).",
-          "rInWork": "Työ hänen kanssaan on alkanut. Käytä kampanjataulua.",
+          "rInWork": "Tämä tekijä kuvaa jo tai on pidemmällä, joten hänelle ei voi täällä ilmoittaa, ettei häntä valittu.",
           "rContract": "Sopimus on liitetty. Peruuta toimeksianto taululla.",
           "rNeedsConfirm": "Asiakas hyväksyi tämän tekijän. Vahvista jatkaaksesi.",
           "rUnavailable": "Tätä tekijää ei voitu muuttaa. Lataa uudelleen ja yritä uudestaan."

@@ -51,7 +51,9 @@
           "manually_verified": "Opslaget er manuelt verificeret.",
           "resubmit_requested": "Der er anmodet om genindsendelse.",
           "payment_released": "Betalingen er frigivet.",
-          "offer_edited": "Tilbuddet er ændret fra {from} til {to}."
+          "offer_edited": "Tilbuddet er ændret fra {from} til {to}.",
+          "not_selected": "De fik besked om, at de ikke blev valgt.",
+          "not_selected_silent": "Markeret som ikke valgt. De fik ikke besked."
         }
       },
       "rollup": {
@@ -169,7 +171,7 @@
         "fromYou": "Dig",
         "inThreadWith": "i samtale med {name}"
       },
-      "notToldYet": "Denne creator er endnu ikke informeret. De hører fra dig, når briefen sendes, eller når du fortæller dem, at de ikke blev valgt."
+      "notToldYet": "Denne creator har ikke fået besked om, at de er accepteret, så du kan ikke skrive til dem endnu."
     },
     "nav": {
       "dashboard": "Dashboard",
@@ -2407,7 +2409,7 @@
           "rPending": "Deres ansøgning afventer stadig.",
           "rNoAssignment": "De har ingen invitation til denne kampagne.",
           "rWrongState": "De er ikke længere kandidat (afslået, annulleret eller afsluttet).",
-          "rInWork": "Arbejdet med dem er startet. Brug kampagnetavlen i stedet.",
+          "rInWork": "Denne creator filmer allerede eller er nået længere, så de kan ikke få besked om, at de ikke blev valgt, her.",
           "rContract": "Der er vedhæftet en kontrakt. Annullér opgaven på tavlen i stedet.",
           "rNeedsConfirm": "Kunden har godkendt denne creator. Bekræft for at fortsætte.",
           "rUnavailable": "Denne creator kunne ikke ændres. Genindlæs og prøv igen."

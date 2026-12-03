@@ -397,7 +397,11 @@ onMounted(() => {
           density="compact"
           data-testid="creator-job-lifecycle-notice"
         >
-          {{ t(`creator.ui.jobs.detail.lifecycleNotice.${lifecycleState}`) }}
+          {{
+            job?.attributes.wave_not_selected === true
+              ? t('creator.ui.wave.notSelectedTitle')
+              : t(`creator.ui.jobs.detail.lifecycleNotice.${lifecycleState}`)
+          }}
           <template v-if="assignmentUlid" #append>
             <v-btn
               variant="text"

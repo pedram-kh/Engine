@@ -51,7 +51,9 @@
           "manually_verified": "Der Post wurde manuell verifiziert.",
           "resubmit_requested": "Eine erneute Einreichung wurde angefordert.",
           "payment_released": "Die Zahlung wurde freigegeben.",
-          "offer_edited": "Das Angebot wurde von {from} auf {to} geändert."
+          "offer_edited": "Das Angebot wurde von {from} auf {to} geändert.",
+          "not_selected": "Ihr wurde mitgeteilt, dass sie nicht ausgewählt wurde.",
+          "not_selected_silent": "Als nicht ausgewählt markiert. Es wurde ihr nicht mitgeteilt."
         }
       },
       "rollup": {
@@ -169,7 +171,7 @@
         "fromYou": "Du",
         "inThreadWith": "in Unterhaltung mit {name}"
       },
-      "notToldYet": "Dieser Creator wurde noch nicht informiert. Er hört von dir, wenn das Briefing verschickt wird oder wenn du ihm mitteilst, dass er nicht ausgewählt wurde."
+      "notToldYet": "Dieser Person wurde noch nicht mitgeteilt, dass sie angenommen wurde, deshalb können Sie ihr noch nicht schreiben."
     },
     "nav": {
       "dashboard": "Dashboard",
@@ -2407,7 +2409,7 @@
           "rPending": "Die Bewerbung ist noch offen.",
           "rNoAssignment": "Es gibt keine Einladung für diese Kampagne.",
           "rWrongState": "Nicht mehr im Rennen (abgelehnt, storniert oder abgeschlossen).",
-          "rInWork": "Die Arbeit mit ihm hat begonnen. Nutze stattdessen das Kampagnenboard.",
+          "rInWork": "Diese Person dreht bereits oder ist weiter, deshalb kann ihr hier nicht mitgeteilt werden, dass sie nicht ausgewählt wurde.",
           "rContract": "Ein Vertrag ist angehängt. Storniere den Auftrag stattdessen im Board.",
           "rNeedsConfirm": "Der Kunde hat diesen Creator freigegeben. Zum Fortfahren bestätigen.",
           "rUnavailable": "Dieser Creator konnte nicht geändert werden. Neu laden und erneut versuchen."
