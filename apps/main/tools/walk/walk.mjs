@@ -230,7 +230,7 @@ async function newPage(
 async function open(
   handle,
   route,
-  { real = '', settle = 400, readyTimeout = 60000, gotoTimeout = 30000 } = {},
+  { real = '', settle = 400, readyTimeout = 90000, gotoTimeout = 90000 } = {},
 ) {
   const { page, base, theme, user } = handle
   const qs = new URLSearchParams({ to: route, user, theme })
@@ -334,6 +334,26 @@ async function creatorTargets(base, browser) {
 }
 
 /**
+ * Opens one route once, before anything is measured, so the dev server has found every dependency of every page before the
+ * measured pass starts (a cold runner otherwise rewrites its optimised chunks in the middle of a target). Nothing from here is kept.
+ */
+async function warmRoute(browser, base, handleOpts, route, openOpts = {}) {
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    const h = await newPage(browser, { base, ...handleOpts })
+    try {
+      await open(h, route, openOpts)
+      return
+    } catch (err) {
+      console.error(`walk: warming ${route} failed (attempt ${attempt} of 3)`)
+      if (attempt === 3) throw err
+      await new Promise((r) => setTimeout(r, 3000))
+    } finally {
+      await h.context.close()
+    }
+  }
+}
+
+/**
  * A target is started again, from a fresh page, only when the dev server rewrote its optimised dependencies under it (the page
  * navigates by itself and the running step fails with "Execution context was destroyed"). That is the server, not the page: whatever
  * is measured is read from a settled page of a second, identical attempt. Any other failure is thrown at once.
@@ -367,6 +387,10 @@ async function pool(items, worker) {
 
 async function runCreator(base, browser) {
   const routes = await creatorTargets(base, browser)
+  for (const r of routes) {
+    const user = r.layout === 'auth' || r.layout === 'error' ? 'none' : 'creator'
+    await warmRoute(browser, base, { viewport: 'desktop', theme: 'dark', user }, r.path)
+  }
   const jobs = []
   for (const r of routes) {
     for (const theme of ['dark', 'light']) {
@@ -478,6 +502,18 @@ async function runShell(base, browser) {
 
 /** AH-115 L0.1: every agency route as the real page over the mock API, plus creator-to-agency crossovers. */
 async function runAgency(base, browser) {
+  for (const [, slug] of AGENCY_ROUTES) {
+    if (ONLY && !slug.includes(ONLY)) continue
+    const page = agencyPageFor(slug, 1280)
+    if (!page) continue
+    await warmRoute(
+      browser,
+      base,
+      { viewport: 'desktop', theme: 'dark', user: 'agency', fixtures: true },
+      page.to,
+      { real: page.names, settle: 400 },
+    )
+  }
   const jobs = []
   for (const [route, slug] of AGENCY_ROUTES) {
     for (const theme of ['dark', 'light']) {
