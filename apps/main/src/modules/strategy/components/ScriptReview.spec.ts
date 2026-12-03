@@ -16,6 +16,7 @@ vi.mock('../api/strategy.api', () => ({
     script: vi.fn(),
     moveScriptStatus: vi.fn(),
     sendScript: vi.fn(),
+    saveHook: vi.fn(),
     scriptVersions: vi.fn(),
     scriptVersion: vi.fn(),
     decideScript: vi.fn(),
@@ -30,6 +31,7 @@ vi.mock('../api/strategy.api', () => ({
 import { strategyApi } from '../api/strategy.api'
 import { BRAND_ULID, makeSummary, mkt, mountStrategy, WAVE_ULID } from '../strategyTestKit'
 import {
+  afterHookSave,
   HOOK_ID,
   makeHook,
   makeOverview,
@@ -291,6 +293,51 @@ describe('send', () => {
     expect(text('[data-test="script-send"]')).toBe('Send new version')
     await click('[data-test="script-send"]')
     expect(text('[data-test="script-send-dialog"]')).toContain('version 3')
+  })
+
+  // PL-3.3 close-out (R2): the version is frozen from what the server has, so text still in the debounce is saved first.
+  describe.each([
+    ['Send to client', () => makeScript(1)],
+    [
+      'Send new version',
+      () => makeScript(1, { review: review({ latest_version: 2, versions: 2 }) }),
+    ],
+  ])('"%s" flushes the editor\'s unsaved blocks first', (label, make) => {
+    it('saves the typed text, then sends (in that order)', async () => {
+      const script = make()
+      vi.mocked(strategyApi.saveHook).mockResolvedValue({
+        data: afterHookSave(script, HOOK_ID(1), {
+          texts: { audio: { en: 'typed now' }, overlay: {} },
+        }),
+      })
+      vi.mocked(strategyApi.sendScript).mockResolvedValue({
+        data: makeVersion(script, 3),
+        meta: { script },
+      })
+      await mountStep(script)
+      expect(text('[data-test="script-send"]')).toBe(label)
+      await typeIn(`[data-test="script-hook-audio-${HOOK_ID(1)}"] textarea`, 'typed now')
+      expect(strategyApi.saveHook).not.toHaveBeenCalled() // still inside the debounce
+      await click('[data-test="script-send"]')
+      await click('[data-test="script-send-dialog"] .v-btn--variant-flat')
+      expect(strategyApi.saveHook).toHaveBeenCalledTimes(1)
+      expect(strategyApi.sendScript).toHaveBeenCalledTimes(1)
+      const saved = vi.mocked(strategyApi.saveHook).mock.invocationCallOrder[0] ?? 0
+      const sent = vi.mocked(strategyApi.sendScript).mock.invocationCallOrder[0] ?? 0
+      expect(saved).toBeLessThan(sent)
+    })
+
+    it('does not send when the text could not be saved, and says so in the dialog', async () => {
+      const script = make()
+      vi.mocked(strategyApi.saveHook).mockRejectedValue(new Error('network'))
+      await mountStep(script)
+      await typeIn(`[data-test="script-hook-audio-${HOOK_ID(1)}"] textarea`, 'typed now')
+      await click('[data-test="script-send"]')
+      await click('[data-test="script-send-dialog"] .v-btn--variant-flat')
+      expect(strategyApi.sendScript).not.toHaveBeenCalled()
+      expect(q('[data-test="script-send-dialog"]')).not.toBeNull()
+      expect(text('[data-test="script-send-dialog"]')).toContain('could not be saved yet')
+    })
   })
 
   it('a refusal (images still uploading) is shown in the dialog, which stays open', async () => {

@@ -1,0 +1,91 @@
+<?php
+
+/*
+ * PL close-out R1: one side of a two-connection lock proof (PostgreSQL only). Boots the app in its own process, optionally waits on
+ * the advisory lock the parent holds (the barrier), runs ONE real service call and prints the outcome as one JSON line. Never part
+ * of a request path; only the lock-proof tests spawn it, and it refuses a database that is not a throwaway `_test` database.
+ *
+ * ops: wave_link (WaveService::update with a campaign), step_add (WaveStepService::add), hook_save (ScriptHookService::update),
+ *      person_add (ClientPeopleService::add).
+ */
+
+declare(strict_types=1);
+
+use App\Core\Tenancy\TenancyContext;
+use App\Modules\Agencies\Models\Agency;
+use App\Modules\Brands\Models\Brand;
+use App\Modules\Identity\Models\User;
+use App\Modules\Portal\Features\PortalEnabled;
+use App\Modules\Portal\Services\ClientAccessViolation;
+use App\Modules\Portal\Services\ClientPeopleService;
+use App\Modules\Strategy\Features\CreatorsScriptsEnabled;
+use App\Modules\Strategy\Features\StrategyEnabled;
+use App\Modules\Strategy\Services\ScriptHookService;
+use App\Modules\Strategy\Services\StrategyRuleViolation;
+use App\Modules\Waves\Features\WavesEnabled;
+use App\Modules\Waves\Models\Wave;
+use App\Modules\Waves\Services\WaveRuleViolation;
+use App\Modules\Waves\Services\WaveService;
+use App\Modules\Waves\Services\WaveStepService;
+use Illuminate\Contracts\Console\Kernel;
+use Illuminate\Support\Facades\DB;
+use Laravel\Pennant\Feature;
+
+$base = dirname(__DIR__, 2);
+require $base.'/vendor/autoload.php';
+$app = require $base.'/bootstrap/app.php';
+$app->make(Kernel::class)->bootstrap();
+
+$args = json_decode((string) base64_decode((string) ($argv[1] ?? ''), true), true, 512, JSON_THROW_ON_ERROR);
+
+$database = (string) DB::connection()->getDatabaseName();
+if (! str_ends_with($database, '_test')) {
+    fwrite(STDOUT, (string) json_encode(['error' => 'refusing a database that is not a throwaway _test database']));
+    exit(2);
+}
+
+Feature::activate(WavesEnabled::NAME);
+Feature::activate(StrategyEnabled::NAME);
+Feature::activate(CreatorsScriptsEnabled::NAME);
+Feature::activate(PortalEnabled::NAME);
+config(['queue.default' => 'null']);
+app(TenancyContext::class)->setAgencyId((int) $args['agency_id']);
+
+$agency = Agency::query()->withoutGlobalScopes()->whereKey($args['agency_id'])->firstOrFail();
+$brand = Brand::withoutGlobalScopes()->whereKey($args['brand_id'])->firstOrFail();
+$wave = isset($args['wave_id']) ? Wave::withoutGlobalScopes()->whereKey($args['wave_id'])->firstOrFail() : null;
+$actor = User::query()->whereKey($args['user_id'])->firstOrFail();
+
+if ((int) ($args['barrier'] ?? 0) > 0) {
+    DB::select('select pg_advisory_lock(?)', [(int) $args['barrier']]);
+    DB::select('select pg_advisory_unlock(?)', [(int) $args['barrier']]);
+}
+
+$out = ['side' => $args['side'] ?? ''];
+try {
+    switch ($args['op']) {
+        case 'wave_link':
+            app(WaveService::class)->update($agency, $brand, $wave ?? throw new RuntimeException('wave_id needed'), ['campaign_id' => (string) $args['campaign']]);
+            break;
+        case 'step_add':
+            $step = app(WaveStepService::class)->add($brand, $wave ?? throw new RuntimeException('wave_id needed'), $actor, ['stream' => (string) $args['stream'], 'name' => (string) $args['name']]);
+            $out['position'] = $step->position;
+            break;
+        case 'hook_save':
+            app(ScriptHookService::class)->update($brand, $wave ?? throw new RuntimeException('wave_id needed'), $actor, (string) $args['script'], (string) $args['hook'], ['texts' => ['audio' => ['en' => (string) $args['text']]]], (int) $args['revision']);
+            break;
+        case 'person_add':
+            app(ClientPeopleService::class)->add($agency, $brand, $actor, (string) $args['name'], (string) $args['email']);
+            break;
+        default:
+            throw new RuntimeException('unknown op');
+    }
+    $out['result'] = 'ok';
+} catch (WaveRuleViolation|StrategyRuleViolation $e) {
+    $out['result'] = $e->errorCode;
+} catch (ClientAccessViolation $e) {
+    $out['result'] = $e->errorCode;
+} catch (Throwable $e) {
+    $out['result'] = 'exception:'.get_class($e);
+}
+fwrite(STDOUT, (string) json_encode($out));
