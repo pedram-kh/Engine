@@ -47,7 +47,12 @@
       "assignment_not_selected": "Du wurdest für diese Kampagne nicht ausgewählt: {campaign_name}.",
       "wave_client_answer_recorded": "Der Kunde hat bei einer Welle geantwortet.",
       "wave_client_comment_posted": "Der Kunde hat eine Welle kommentiert.",
-      "wave_client_answer_card_not_moved": "Eine Kundenantwort hat eine Creator-Karte nicht verschoben, weil sie schon über „Ausgewählt“ hinaus ist."
+      "wave_client_answer_card_not_moved": "Eine Kundenantwort hat eine Creator-Karte nicht verschoben, weil sie schon über „Ausgewählt“ hinaus ist.",
+      "handoff_brief_sent": "Dein Briefing für {campaign_name} ist bereit.",
+      "handoff_brief_updated": "Dein Briefing für {campaign_name} wurde aktualisiert.",
+      "handoff_reminder_sent": "Ein Termin für {campaign_name} ist morgen.",
+      "handoff_ack_overdue": "Bitte bestätige dein Briefing für {campaign_name}: Das Datum ist verstrichen.",
+      "handoff_agency_alert": "Ein Briefing braucht deine Aufmerksamkeit."
     },
     "preferences": {
       "title": "Benachrichtigungseinstellungen",
@@ -102,7 +107,11 @@
         "assignment_not_selected": "Du wurdest für eine Kampagne nicht ausgewählt",
         "wave_client_answer_recorded": "Der Kunde antwortet bei einer Welle",
         "wave_client_comment_posted": "Der Kunde kommentiert eine Welle",
-        "wave_client_answer_card_not_moved": "Eine Kundenantwort kann eine Creator-Karte nicht verschieben"
+        "wave_client_answer_card_not_moved": "Eine Kundenantwort kann eine Creator-Karte nicht verschieben",
+        "handoff_brief_sent": "Dein Briefing ist bereit",
+        "handoff_brief_updated": "Dein Briefing wurde aktualisiert",
+        "handoff_reminder_sent": "Eine Erinnerung am Tag vor einem Termin",
+        "handoff_ack_overdue": "Dein Briefing wurde nicht rechtzeitig bestätigt"
       }
     },
     "push": {

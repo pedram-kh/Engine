@@ -81,4 +81,32 @@ return [
         'title' => 'Agency connection ended',
         'body' => 'Connection ended: :counterparty_name',
     ],
+    'handoff_brief_sent' => [
+        'title' => 'Your brief is ready',
+        'body' => 'Open your brief: :campaign_name',
+    ],
+    'handoff_brief_updated' => [
+        'title' => 'Your brief was updated',
+        'body' => 'Take a look: :campaign_name',
+    ],
+    'handoff_reminder_sent' => [
+        'title' => 'Reminder',
+        'body' => 'Open your brief: :campaign_name',
+    ],
+    'handoff_reminder_sent_ack' => [
+        'title' => 'Acknowledge your brief by tomorrow',
+        'body' => 'Open your brief: :campaign_name',
+    ],
+    'handoff_reminder_sent_film' => [
+        'title' => 'Filming is due tomorrow',
+        'body' => 'Open your brief: :campaign_name',
+    ],
+    'handoff_reminder_sent_upload' => [
+        'title' => 'Upload is due tomorrow',
+        'body' => 'Open your brief: :campaign_name',
+    ],
+    'handoff_ack_overdue' => [
+        'title' => 'Please acknowledge your brief',
+        'body' => 'The date has passed: :campaign_name',
+    ],
 ];

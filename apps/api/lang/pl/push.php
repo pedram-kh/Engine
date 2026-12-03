@@ -81,4 +81,32 @@ return [
         'title' => 'Połączenie z agencją zakończone',
         'body' => 'Połączenie zakończone: :counterparty_name',
     ],
+    'handoff_brief_sent' => [
+        'title' => 'Twój brief jest gotowy',
+        'body' => 'Otwórz swój brief: :campaign_name',
+    ],
+    'handoff_brief_updated' => [
+        'title' => 'Twój brief został zaktualizowany',
+        'body' => 'Zajrzyj do niego: :campaign_name',
+    ],
+    'handoff_reminder_sent' => [
+        'title' => 'Przypomnienie',
+        'body' => 'Otwórz swój brief: :campaign_name',
+    ],
+    'handoff_reminder_sent_ack' => [
+        'title' => 'Potwierdź brief do jutra',
+        'body' => 'Otwórz swój brief: :campaign_name',
+    ],
+    'handoff_reminder_sent_film' => [
+        'title' => 'Nagrywanie jest do jutra',
+        'body' => 'Otwórz swój brief: :campaign_name',
+    ],
+    'handoff_reminder_sent_upload' => [
+        'title' => 'Wgranie materiału jest do jutra',
+        'body' => 'Otwórz swój brief: :campaign_name',
+    ],
+    'handoff_ack_overdue' => [
+        'title' => 'Potwierdź swój brief',
+        'body' => 'Termin minął: :campaign_name',
+    ],
 ];

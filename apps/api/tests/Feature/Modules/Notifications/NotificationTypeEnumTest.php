@@ -34,6 +34,11 @@ it('NotificationType catalogue lists exactly the curated membership', function (
         // AH-118 — creator-facing, the agency edited the offer amount.
         'assignment.offer_edited',
         'assignment.not_selected',
+        'handoff.brief_sent',
+        'handoff.brief_updated',
+        'handoff.reminder_sent',
+        'handoff.ack_overdue',
+        'handoff.agency_alert',
         'assignment.manually_verified',
         // AH-101 (⑦) — the silent success branch of verification, now creator-facing.
         'assignment.live_verified',

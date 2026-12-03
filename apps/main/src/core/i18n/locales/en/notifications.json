@@ -47,7 +47,12 @@
       "assignment_not_selected": "You were not selected for this campaign: {campaign_name}.",
       "wave_client_answer_recorded": "The client answered on a wave.",
       "wave_client_comment_posted": "The client commented on a wave.",
-      "wave_client_answer_card_not_moved": "A client answer did not move a creator card, because it is already past Selected."
+      "wave_client_answer_card_not_moved": "A client answer did not move a creator card, because it is already past Selected.",
+      "handoff_brief_sent": "Your brief for {campaign_name} is ready.",
+      "handoff_brief_updated": "Your brief for {campaign_name} was updated.",
+      "handoff_reminder_sent": "A date for {campaign_name} is tomorrow.",
+      "handoff_ack_overdue": "Please acknowledge your brief for {campaign_name}: the date has passed.",
+      "handoff_agency_alert": "A brief needs your attention."
     },
     "preferences": {
       "title": "Notification settings",
@@ -102,7 +107,11 @@
         "assignment_not_selected": "You were not selected for a campaign",
         "wave_client_answer_recorded": "The client answers on a wave",
         "wave_client_comment_posted": "The client comments on a wave",
-        "wave_client_answer_card_not_moved": "A client answer cannot move a creator card"
+        "wave_client_answer_card_not_moved": "A client answer cannot move a creator card",
+        "handoff_brief_sent": "Your brief is ready",
+        "handoff_brief_updated": "Your brief is updated",
+        "handoff_reminder_sent": "A reminder the day before a date",
+        "handoff_ack_overdue": "Your brief was not acknowledged in time"
       }
     },
     "push": {

@@ -47,7 +47,12 @@
       "assignment_not_selected": "Vous n'avez pas été retenu pour cette campagne : {campaign_name}.",
       "wave_client_answer_recorded": "Le client a répondu sur une vague.",
       "wave_client_comment_posted": "Le client a commenté une vague.",
-      "wave_client_answer_card_not_moved": "Une réponse du client n'a pas déplacé la carte d'un créateur, car elle est déjà au-delà de « Sélectionné »."
+      "wave_client_answer_card_not_moved": "Une réponse du client n'a pas déplacé la carte d'un créateur, car elle est déjà au-delà de « Sélectionné ».",
+      "handoff_brief_sent": "Votre brief pour {campaign_name} est prêt.",
+      "handoff_brief_updated": "Votre brief pour {campaign_name} a été mis à jour.",
+      "handoff_reminder_sent": "Une date pour {campaign_name} est demain.",
+      "handoff_ack_overdue": "Merci de confirmer la réception de votre brief pour {campaign_name} : la date est dépassée.",
+      "handoff_agency_alert": "Un brief demande votre attention."
     },
     "preferences": {
       "title": "Paramètres de notification",
@@ -102,7 +107,11 @@
         "assignment_not_selected": "Vous n'avez pas été sélectionné pour une campagne",
         "wave_client_answer_recorded": "Le client répond sur une vague",
         "wave_client_comment_posted": "Le client commente une vague",
-        "wave_client_answer_card_not_moved": "Une réponse du client ne peut pas déplacer la carte d'un créateur"
+        "wave_client_answer_card_not_moved": "Une réponse du client ne peut pas déplacer la carte d'un créateur",
+        "handoff_brief_sent": "Votre brief est prêt",
+        "handoff_brief_updated": "Votre brief est mis à jour",
+        "handoff_reminder_sent": "Un rappel la veille d'une date",
+        "handoff_ack_overdue": "Votre brief n'a pas été confirmé à temps"
       }
     },
     "push": {

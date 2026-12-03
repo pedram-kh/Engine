@@ -81,4 +81,32 @@ return [
         'title' => 'Byråanslutning avslutad',
         'body' => 'Anslutning avslutad: :counterparty_name',
     ],
+    'handoff_brief_sent' => [
+        'title' => 'Din brief är klar',
+        'body' => 'Öppna din brief: :campaign_name',
+    ],
+    'handoff_brief_updated' => [
+        'title' => 'Din brief har uppdaterats',
+        'body' => 'Ta en titt: :campaign_name',
+    ],
+    'handoff_reminder_sent' => [
+        'title' => 'Påminnelse',
+        'body' => 'Öppna din brief: :campaign_name',
+    ],
+    'handoff_reminder_sent_ack' => [
+        'title' => 'Bekräfta din brief senast imorgon',
+        'body' => 'Öppna din brief: :campaign_name',
+    ],
+    'handoff_reminder_sent_film' => [
+        'title' => 'Filmningen ska vara klar imorgon',
+        'body' => 'Öppna din brief: :campaign_name',
+    ],
+    'handoff_reminder_sent_upload' => [
+        'title' => 'Uppladdningen ska vara klar imorgon',
+        'body' => 'Öppna din brief: :campaign_name',
+    ],
+    'handoff_ack_overdue' => [
+        'title' => 'Bekräfta din brief',
+        'body' => 'Datumet har passerat: :campaign_name',
+    ],
 ];

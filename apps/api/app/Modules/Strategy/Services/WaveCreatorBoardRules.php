@@ -36,6 +36,10 @@ final class WaveCreatorBoardRules
 
     public const TRIGGER_NOT_SELECTED = 'not_selected';
 
+    public const TRIGGER_BRIEF_SENT = 'brief_sent';
+
+    public const TRIGGER_DECLINED = 'declined';
+
     public const CARD_NOT_MOVED_BEYOND_SELECTED = 'beyond_selected';
 
     /**
@@ -114,6 +118,28 @@ final class WaveCreatorBoardRules
         }
         [$assignment, $card] = $found;
         self::move($locked, $slot, $assignment, $card, 'dropped', 'wave_creator.not_selected', self::TRIGGER_NOT_SELECTED, $actor);
+    }
+
+    /** PL-6.2 Q4: the brief was sent: the card goes to Filming (from then on Remove and Replace are refused, as for any working card). */
+    public static function toFilming(Wave $locked, WaveCreator $slot, ?User $actor): void
+    {
+        $found = self::cardOf($locked, $slot);
+        if ($found === null) {
+            return;
+        }
+        [$assignment, $card] = $found;
+        self::move($locked, $slot, $assignment, $card, 'filming', 'wave_creator.brief_sent', self::TRIGGER_BRIEF_SENT, $actor);
+    }
+
+    /** PL-6.2 Q4: a Confirmed creator declined: the card goes to Dropped (not a working stage), so Replace can be used. */
+    public static function dropDeclined(Wave $locked, WaveCreator $slot, ?User $actor): void
+    {
+        $found = self::cardOf($locked, $slot);
+        if ($found === null) {
+            return;
+        }
+        [$assignment, $card] = $found;
+        self::move($locked, $slot, $assignment, $card, 'dropped', 'wave_creator.declined', self::TRIGGER_DECLINED, $actor);
     }
 
     public static function assertRemovable(Wave $locked, WaveCreator $slot): void

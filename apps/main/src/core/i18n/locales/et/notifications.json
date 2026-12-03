@@ -47,7 +47,12 @@
       "assignment_not_selected": "Teid ei valitud sellesse kampaaniasse: {campaign_name}.",
       "wave_client_answer_recorded": "Klient vastas lainel.",
       "wave_client_comment_posted": "Klient kommenteeris lainet.",
-      "wave_client_answer_card_not_moved": "Kliendi vastus ei liigutanud loojakaarti, sest see on juba etapist „Valitud“ kaugemal."
+      "wave_client_answer_card_not_moved": "Kliendi vastus ei liigutanud loojakaarti, sest see on juba etapist „Valitud“ kaugemal.",
+      "handoff_brief_sent": "Sinu briif kampaaniale {campaign_name} on valmis.",
+      "handoff_brief_updated": "Sinu briifi kampaaniale {campaign_name} on uuendatud.",
+      "handoff_reminder_sent": "Kampaania {campaign_name} tähtaeg on homme.",
+      "handoff_ack_overdue": "Palun kinnita briif kampaaniale {campaign_name}: tähtaeg on möödas.",
+      "handoff_agency_alert": "Üks briif vajab sinu tähelepanu."
     },
     "preferences": {
       "title": "Eitification settings",
@@ -102,7 +107,11 @@
         "assignment_not_selected": "Sind ei valitud kampaaniasse",
         "wave_client_answer_recorded": "Klient vastab lainel",
         "wave_client_comment_posted": "Klient kommenteerib lainet",
-        "wave_client_answer_card_not_moved": "Kliendi vastus ei saa loojakaarti liigutada"
+        "wave_client_answer_card_not_moved": "Kliendi vastus ei saa loojakaarti liigutada",
+        "handoff_brief_sent": "Sinu briif on valmis",
+        "handoff_brief_updated": "Sinu briifi on uuendatud",
+        "handoff_reminder_sent": "Meeldetuletus päev enne tähtaega",
+        "handoff_ack_overdue": "Briifi ei kinnitatud õigeks ajaks"
       }
     },
     "push": {

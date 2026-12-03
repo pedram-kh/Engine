@@ -81,4 +81,32 @@ return [
         'title' => 'Връзката с агенцията приключи',
         'body' => 'Връзката приключи: :counterparty_name',
     ],
+    'handoff_brief_sent' => [
+        'title' => 'Вашият бриф е готов',
+        'body' => 'Отворете брифа: :campaign_name',
+    ],
+    'handoff_brief_updated' => [
+        'title' => 'Вашият бриф беше актуализиран',
+        'body' => 'Погледнете го: :campaign_name',
+    ],
+    'handoff_reminder_sent' => [
+        'title' => 'Напомняне',
+        'body' => 'Отворете брифа: :campaign_name',
+    ],
+    'handoff_reminder_sent_ack' => [
+        'title' => 'Потвърдете брифа до утре',
+        'body' => 'Отворете брифа: :campaign_name',
+    ],
+    'handoff_reminder_sent_film' => [
+        'title' => 'Снимането е до утре',
+        'body' => 'Отворете брифа: :campaign_name',
+    ],
+    'handoff_reminder_sent_upload' => [
+        'title' => 'Качването е до утре',
+        'body' => 'Отворете брифа: :campaign_name',
+    ],
+    'handoff_ack_overdue' => [
+        'title' => 'Моля, потвърдете брифа си',
+        'body' => 'Крайният срок е изтекъл: :campaign_name',
+    ],
 ];

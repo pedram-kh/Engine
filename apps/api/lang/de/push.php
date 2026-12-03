@@ -81,4 +81,32 @@ return [
         'title' => 'Agenturverbindung beendet',
         'body' => 'Verbindung beendet: :counterparty_name',
     ],
+    'handoff_brief_sent' => [
+        'title' => 'Dein Briefing ist bereit',
+        'body' => 'Briefing öffnen: :campaign_name',
+    ],
+    'handoff_brief_updated' => [
+        'title' => 'Dein Briefing wurde aktualisiert',
+        'body' => 'Sieh es dir an: :campaign_name',
+    ],
+    'handoff_reminder_sent' => [
+        'title' => 'Erinnerung',
+        'body' => 'Briefing öffnen: :campaign_name',
+    ],
+    'handoff_reminder_sent_ack' => [
+        'title' => 'Bestätige dein Briefing bis morgen',
+        'body' => 'Briefing öffnen: :campaign_name',
+    ],
+    'handoff_reminder_sent_film' => [
+        'title' => 'Der Dreh ist morgen fällig',
+        'body' => 'Briefing öffnen: :campaign_name',
+    ],
+    'handoff_reminder_sent_upload' => [
+        'title' => 'Der Upload ist morgen fällig',
+        'body' => 'Briefing öffnen: :campaign_name',
+    ],
+    'handoff_ack_overdue' => [
+        'title' => 'Bitte bestätige dein Briefing',
+        'body' => 'Das Datum ist verstrichen: :campaign_name',
+    ],
 ];

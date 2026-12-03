@@ -25,7 +25,8 @@ export type AvailabilityBlockType = 'hard' | 'soft'
 
 /**
  * Mirrors `App\Modules\Creators\Enums\Kind` — the full set, including the
- * system-reserved `assignment_auto` which can appear on a READ but is
+ * system-reserved `assignment_auto` and `campaign_work` (PL-6.2: the calendar entry a sent brief makes; it informs and never
+ * blocks anything) which can appear on a READ but are
  * never creator-settable (see {@link CreatorSettableKind}).
  */
 export type AvailabilityKind =
@@ -33,6 +34,7 @@ export type AvailabilityKind =
   | 'personal'
   | 'exclusive_contract'
   | 'assignment_auto'
+  | 'campaign_work'
   | 'other'
 
 /**
@@ -41,7 +43,7 @@ export type AvailabilityKind =
  * deferred Sprint 8 auto-block flow, D-a2/D-b9). The create/edit dialog
  * offers ONLY these.
  */
-export type CreatorSettableKind = Exclude<AvailabilityKind, 'assignment_auto'>
+export type CreatorSettableKind = Exclude<AvailabilityKind, 'assignment_auto' | 'campaign_work'>
 
 /**
  * The concrete instant + metadata for one expanded occurrence. For a

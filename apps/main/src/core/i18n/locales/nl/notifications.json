@@ -47,7 +47,12 @@
       "assignment_not_selected": "Je bent niet geselecteerd voor deze campagne: {campaign_name}.",
       "wave_client_answer_recorded": "De klant heeft op een golf geantwoord.",
       "wave_client_comment_posted": "De klant heeft op een golf gereageerd.",
-      "wave_client_answer_card_not_moved": "Een antwoord van de klant verplaatste de kaart van een creator niet, omdat die al voorbij Geselecteerd is."
+      "wave_client_answer_card_not_moved": "Een antwoord van de klant verplaatste de kaart van een creator niet, omdat die al voorbij Geselecteerd is.",
+      "handoff_brief_sent": "Je briefing voor {campaign_name} staat klaar.",
+      "handoff_brief_updated": "Je briefing voor {campaign_name} is bijgewerkt.",
+      "handoff_reminder_sent": "Een datum voor {campaign_name} is morgen.",
+      "handoff_ack_overdue": "Bevestig je briefing voor {campaign_name}: de datum is verstreken.",
+      "handoff_agency_alert": "Een briefing heeft je aandacht nodig."
     },
     "preferences": {
       "title": "Meldingsinstellingen",
@@ -102,7 +107,11 @@
         "assignment_not_selected": "Je bent niet geselecteerd voor een campagne",
         "wave_client_answer_recorded": "De klant antwoordt op een golf",
         "wave_client_comment_posted": "De klant reageert op een golf",
-        "wave_client_answer_card_not_moved": "Een klantantwoord kan de kaart van een creator niet verplaatsen"
+        "wave_client_answer_card_not_moved": "Een klantantwoord kan de kaart van een creator niet verplaatsen",
+        "handoff_brief_sent": "Je briefing staat klaar",
+        "handoff_brief_updated": "Je briefing is bijgewerkt",
+        "handoff_reminder_sent": "Een herinnering de dag voor een datum",
+        "handoff_ack_overdue": "Je briefing is niet op tijd bevestigd"
       }
     },
     "push": {

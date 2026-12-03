@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace App\Modules\Agencies\Http\Resources;
 
 use App\Modules\Agencies\Models\Agency;
+use App\Modules\Strategy\Features\HandoffEnabled;
+use App\Modules\Strategy\Handoff\HandoffDates;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -35,7 +37,7 @@ final class AgencySettingsResource extends JsonResource
                 'default_language' => $agency->default_language,
                 // Sprint 7 (D-4) — read from the settings jsonb; default OFF.
                 'blacklist_notification_policy' => (bool) ($agency->settings['blacklist_notification_policy'] ?? false),
-            ],
+            ] + (HandoffEnabled::active() ? HandoffDates::ruleOf($agency) : []),
         ];
     }
 }

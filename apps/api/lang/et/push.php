@@ -81,4 +81,32 @@ return [
         'title' => 'Agentuuriga ühendus lõppes',
         'body' => 'Ühendus lõppes: :counterparty_name',
     ],
+    'handoff_brief_sent' => [
+        'title' => 'Sinu briif on valmis',
+        'body' => 'Ava oma briif: :campaign_name',
+    ],
+    'handoff_brief_updated' => [
+        'title' => 'Sinu briifi on uuendatud',
+        'body' => 'Vaata see üle: :campaign_name',
+    ],
+    'handoff_reminder_sent' => [
+        'title' => 'Meeldetuletus',
+        'body' => 'Ava oma briif: :campaign_name',
+    ],
+    'handoff_reminder_sent_ack' => [
+        'title' => 'Kinnita briif homseks',
+        'body' => 'Ava oma briif: :campaign_name',
+    ],
+    'handoff_reminder_sent_film' => [
+        'title' => 'Filmimine on homme tähtaeg',
+        'body' => 'Ava oma briif: :campaign_name',
+    ],
+    'handoff_reminder_sent_upload' => [
+        'title' => 'Üleslaadimine on homme tähtaeg',
+        'body' => 'Ava oma briif: :campaign_name',
+    ],
+    'handoff_ack_overdue' => [
+        'title' => 'Palun kinnita oma briif',
+        'body' => 'Tähtaeg on möödas: :campaign_name',
+    ],
 ];

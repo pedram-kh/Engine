@@ -87,8 +87,16 @@ it('N5: the cleanup removes the walk rows, notes and completions, and nothing el
 });
 
 it('N6: every earlier walk cleanup seeder deletes the notes and the completions BEFORE the markets (L2)', function (): void {
+    // PL-6.2: a clean-up that removes ONLY its own rows from tables that nothing in the wave depends on, and touches no agency, wave or
+    // market, has no order to keep. It is named here with the reason, and the exemption is checked (it must not mention any of them).
+    $onlyOwnRows = ['Pl62WalkCleanupSeeder.php' => 'hand-off rows only'];
     foreach (glob(database_path('seeders/Pl*WalkCleanupSeeder.php')) ?: [] as $file) {
         $code = (string) file_get_contents($file);
+        if (isset($onlyOwnRows[basename($file)])) {
+            expect($code)->not->toContain("'agencies'")->and($code)->not->toContain("'wave_markets'")->and($code)->not->toContain("'waves'");
+
+            continue;
+        }
         // PL-3.3: a clean-up that removes only its own additions and then CALLS an earlier clean-up seeder is checked through that one.
         if (preg_match('/\$this->call\(Pl\d+WalkCleanupSeeder::class\)/', $code) === 1) {
             continue;

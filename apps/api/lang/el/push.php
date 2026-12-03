@@ -81,4 +81,32 @@ return [
         'title' => 'Η σύνδεση με το πρακτορείο έληξε',
         'body' => 'Η σύνδεση έληξε: :counterparty_name',
     ],
+    'handoff_brief_sent' => [
+        'title' => 'Το briefing σας είναι έτοιμο',
+        'body' => 'Ανοίξτε το briefing: :campaign_name',
+    ],
+    'handoff_brief_updated' => [
+        'title' => 'Το briefing σας ενημερώθηκε',
+        'body' => 'Ρίξτε μια ματιά: :campaign_name',
+    ],
+    'handoff_reminder_sent' => [
+        'title' => 'Υπενθύμιση',
+        'body' => 'Ανοίξτε το briefing: :campaign_name',
+    ],
+    'handoff_reminder_sent_ack' => [
+        'title' => 'Επιβεβαιώστε το briefing μέχρι αύριο',
+        'body' => 'Ανοίξτε το briefing: :campaign_name',
+    ],
+    'handoff_reminder_sent_film' => [
+        'title' => 'Το γύρισμα λήγει αύριο',
+        'body' => 'Ανοίξτε το briefing: :campaign_name',
+    ],
+    'handoff_reminder_sent_upload' => [
+        'title' => 'Η μεταφόρτωση λήγει αύριο',
+        'body' => 'Ανοίξτε το briefing: :campaign_name',
+    ],
+    'handoff_ack_overdue' => [
+        'title' => 'Παρακαλούμε επιβεβαιώστε το briefing',
+        'body' => 'Η ημερομηνία έχει περάσει: :campaign_name',
+    ],
 ];

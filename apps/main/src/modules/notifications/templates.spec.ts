@@ -446,14 +446,14 @@ describe('AH-102 push column registry', () => {
     )
   }
 
-  it('reads the backend lists (the spec is looking at the ruled sets: 12 toggleable, 4 always-on)', () => {
-    expect(eligibilityList('TOGGLEABLE')).toHaveLength(12)
+  it('reads the backend lists (the spec is looking at the ruled sets: 16 toggleable, 4 always-on)', () => {
+    expect(eligibilityList('TOGGLEABLE')).toHaveLength(16)
     expect(eligibilityList('ALWAYS_ON')).toHaveLength(4)
   })
 
   it('offers a push switch for exactly PushEligibility::TOGGLEABLE — no more, no fewer', () => {
     expect([...pushSwitchTypes()].sort()).toEqual([...eligibilityList('TOGGLEABLE')].sort())
-    expect(pushSwitchTypes()).toHaveLength(12)
+    expect(pushSwitchTypes()).toHaveLength(16)
   })
 
   it('PL-6.1: with the hand-off flags off the "not selected" row is absent for every role and shape', () => {

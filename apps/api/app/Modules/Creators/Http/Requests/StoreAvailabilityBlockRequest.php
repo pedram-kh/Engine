@@ -44,7 +44,7 @@ class StoreAvailabilityBlockRequest extends FormRequest
             'ends_at' => ['required', 'date', 'after:starts_at'],
             'is_all_day' => ['sometimes', 'boolean'],
             'block_type' => ['required', Rule::enum(BlockType::class)],
-            'kind' => ['required', Rule::enum(Kind::class)->except([Kind::AssignmentAuto])],
+            'kind' => ['required', Rule::enum(Kind::class)->except([Kind::AssignmentAuto, Kind::CampaignWork])],
             'reason' => ['sometimes', 'nullable', 'string', 'max:255'],
             'is_recurring' => ['sometimes', 'boolean'],
             'recurrence_rule' => ['sometimes', 'nullable', 'string', 'max:255', new WeeklyRecurrenceRule],

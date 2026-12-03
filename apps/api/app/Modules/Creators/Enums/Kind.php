@@ -30,6 +30,12 @@ enum Kind: string
     case Personal = 'personal';
     case ExclusiveContract = 'exclusive_contract';
     case AssignmentAuto = 'assignment_auto';
+    /**
+     * PL-6.2 Q2: the calendar entry a SENT brief puts on the creator's calendar (send day to upload-by, all day). INFORMS ONLY: it is
+     * always written as a SOFT block, and every enforcing reader (the roster availability filter, the invite and accept warning) looks
+     * at hard blocks only. System-reserved like `assignment_auto`: a creator cannot mint one.
+     */
+    case CampaignWork = 'campaign_work';
     case Other = 'other';
 
     /**
@@ -47,7 +53,7 @@ enum Kind: string
             static fn (self $kind): string => $kind->value,
             array_filter(
                 self::cases(),
-                static fn (self $kind): bool => $kind !== self::AssignmentAuto,
+                static fn (self $kind): bool => $kind !== self::AssignmentAuto && $kind !== self::CampaignWork,
             ),
         ));
     }

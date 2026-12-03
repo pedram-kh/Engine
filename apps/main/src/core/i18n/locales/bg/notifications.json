@@ -47,7 +47,12 @@
       "assignment_not_selected": "Не сте избрани за тази кампания: {campaign_name}.",
       "wave_client_answer_recorded": "Клиентът отговори по вълна.",
       "wave_client_comment_posted": "Клиентът коментира вълна.",
-      "wave_client_answer_card_not_moved": "Отговор на клиента не премести картата на създателя, защото тя вече е отвъд „Избран“."
+      "wave_client_answer_card_not_moved": "Отговор на клиента не премести картата на създателя, защото тя вече е отвъд „Избран“.",
+      "handoff_brief_sent": "Вашият бриф за {campaign_name} е готов.",
+      "handoff_brief_updated": "Вашият бриф за {campaign_name} беше актуализиран.",
+      "handoff_reminder_sent": "Срок за {campaign_name} е утре.",
+      "handoff_ack_overdue": "Моля, потвърдете брифа за {campaign_name}: срокът е изтекъл.",
+      "handoff_agency_alert": "Един бриф изисква вашето внимание."
     },
     "preferences": {
       "title": "Неtification settings",
@@ -102,7 +107,11 @@
         "assignment_not_selected": "Не сте избрани за кампания",
         "wave_client_answer_recorded": "Клиентът отговаря по вълна",
         "wave_client_comment_posted": "Клиентът коментира вълна",
-        "wave_client_answer_card_not_moved": "Отговор на клиента не може да премести карта на създател"
+        "wave_client_answer_card_not_moved": "Отговор на клиента не може да премести карта на създател",
+        "handoff_brief_sent": "Вашият бриф е готов",
+        "handoff_brief_updated": "Вашият бриф е актуализиран",
+        "handoff_reminder_sent": "Напомняне в деня преди срок",
+        "handoff_ack_overdue": "Брифът не е потвърден навреме"
       }
     },
     "push": {

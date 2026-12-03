@@ -81,4 +81,32 @@ return [
         'title' => 'Ryšys su agentūra baigtas',
         'body' => 'Ryšys baigtas: :counterparty_name',
     ],
+    'handoff_brief_sent' => [
+        'title' => 'Jūsų brifas paruoštas',
+        'body' => 'Atidarykite brifą: :campaign_name',
+    ],
+    'handoff_brief_updated' => [
+        'title' => 'Jūsų brifas atnaujintas',
+        'body' => 'Pažvelkite: :campaign_name',
+    ],
+    'handoff_reminder_sent' => [
+        'title' => 'Priminimas',
+        'body' => 'Atidarykite brifą: :campaign_name',
+    ],
+    'handoff_reminder_sent_ack' => [
+        'title' => 'Patvirtinkite brifą iki rytojaus',
+        'body' => 'Atidarykite brifą: :campaign_name',
+    ],
+    'handoff_reminder_sent_film' => [
+        'title' => 'Filmavimo terminas – rytoj',
+        'body' => 'Atidarykite brifą: :campaign_name',
+    ],
+    'handoff_reminder_sent_upload' => [
+        'title' => 'Įkėlimo terminas – rytoj',
+        'body' => 'Atidarykite brifą: :campaign_name',
+    ],
+    'handoff_ack_overdue' => [
+        'title' => 'Prašome patvirtinti brifą',
+        'body' => 'Terminas praėjo: :campaign_name',
+    ],
 ];

@@ -81,4 +81,32 @@ return [
         'title' => 'Toimistoyhteys päättyi',
         'body' => 'Yhteys päättyi: :counterparty_name',
     ],
+    'handoff_brief_sent' => [
+        'title' => 'Briiffisi on valmis',
+        'body' => 'Avaa briiffisi: :campaign_name',
+    ],
+    'handoff_brief_updated' => [
+        'title' => 'Briiffiäsi on päivitetty',
+        'body' => 'Vilkaise sitä: :campaign_name',
+    ],
+    'handoff_reminder_sent' => [
+        'title' => 'Muistutus',
+        'body' => 'Avaa briiffisi: :campaign_name',
+    ],
+    'handoff_reminder_sent_ack' => [
+        'title' => 'Vahvista briiffisi huomiseen mennessä',
+        'body' => 'Avaa briiffisi: :campaign_name',
+    ],
+    'handoff_reminder_sent_film' => [
+        'title' => 'Kuvaus erääntyy huomenna',
+        'body' => 'Avaa briiffisi: :campaign_name',
+    ],
+    'handoff_reminder_sent_upload' => [
+        'title' => 'Lataus erääntyy huomenna',
+        'body' => 'Avaa briiffisi: :campaign_name',
+    ],
+    'handoff_ack_overdue' => [
+        'title' => 'Vahvista briiffisi',
+        'body' => 'Päivämäärä on mennyt: :campaign_name',
+    ],
 ];

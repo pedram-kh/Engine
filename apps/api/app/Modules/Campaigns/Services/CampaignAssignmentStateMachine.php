@@ -702,6 +702,36 @@ final class CampaignAssignmentStateMachine
     }
 
     /**
+     * PL-6.2: a creator who was Confirmed (the brief was sent) DECLINES. A new edge: before it there was none after accept. Legal from
+     * accepted and contracted only (a wave candidate sits in `contracted` without a contract). The status ends in `cancelled` with the
+     * reason code `declined_after_confirmed`, and a verb of its own (not `assignment.cancelled`, which erasure and the Dropped
+     * automation key on). The creator's free-text reason is NEVER passed here: it lives in `handoff_briefs`.
+     *
+     * @param  array<string, mixed>  $context  literal keys, ids and codes only (the audit payload)
+     */
+    public function endDeclinedAfterConfirmed(CampaignAssignment $assignment, User $actor, array $context = []): CampaignAssignment
+    {
+        $this->assertSource(
+            $assignment,
+            [AssignmentStatus::Accepted, AssignmentStatus::Contracted],
+            AssignmentStatus::Cancelled,
+        );
+
+        return $this->commit(
+            $assignment,
+            AssignmentStatus::Cancelled,
+            AuditAction::AssignmentDeclinedAfterConfirmed,
+            $actor,
+            mutate: function (CampaignAssignment $a) use ($actor): void {
+                $a->cancelled_at = now();
+                $a->cancelled_reason = CampaignAssignment::CANCELLED_REASON_DECLINED_AFTER_CONFIRMED;
+                $a->cancelled_by_user_id = $actor->id;
+            },
+            context: ['reason' => CampaignAssignment::CANCELLED_REASON_DECLINED_AFTER_CONFIRMED] + $context,
+        );
+    }
+
+    /**
      * @param  list<AssignmentStatus>  $allowedFrom
      */
     private function assertSource(CampaignAssignment $assignment, array $allowedFrom, AssignmentStatus $to): void

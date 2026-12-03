@@ -5,7 +5,7 @@
  * the advisory lock the parent holds (the barrier), runs ONE real service call and prints the outcome as one JSON line. Never part
  * of a request path; only the lock-proof tests spawn it, and it refuses a database that is not a throwaway `_test` database.
  *
- * ops: wave_link (WaveService::update with a campaign), step_add (WaveStepService::add), hook_save (ScriptHookService::update),
+ * ops: handoff_send, handoff_decline, handoff_sweep (PL-6.2), wave_link (WaveService::update with a campaign), step_add (WaveStepService::add), hook_save (ScriptHookService::update),
  *      person_add (ClientPeopleService::add).
  */
 
@@ -14,12 +14,18 @@ declare(strict_types=1);
 use App\Core\Tenancy\TenancyContext;
 use App\Modules\Agencies\Models\Agency;
 use App\Modules\Brands\Models\Brand;
+use App\Modules\Creators\Models\Creator;
 use App\Modules\Identity\Models\User;
 use App\Modules\Portal\Features\PortalEnabled;
 use App\Modules\Portal\Services\ClientAccessViolation;
 use App\Modules\Portal\Services\ClientPeopleService;
 use App\Modules\Strategy\Features\CreatorsScriptsEnabled;
+use App\Modules\Strategy\Features\HandoffEnabled;
 use App\Modules\Strategy\Features\StrategyEnabled;
+use App\Modules\Strategy\Handoff\HandoffCreatorService;
+use App\Modules\Strategy\Handoff\HandoffRefused;
+use App\Modules\Strategy\Handoff\HandoffSendService;
+use App\Modules\Strategy\Handoff\HandoffSweeper;
 use App\Modules\Strategy\Services\ScriptHookService;
 use App\Modules\Strategy\Services\StrategyRuleViolation;
 use App\Modules\Waves\Features\WavesEnabled;
@@ -27,6 +33,7 @@ use App\Modules\Waves\Models\Wave;
 use App\Modules\Waves\Services\WaveRuleViolation;
 use App\Modules\Waves\Services\WaveService;
 use App\Modules\Waves\Services\WaveStepService;
+use Carbon\CarbonImmutable;
 use Illuminate\Contracts\Console\Kernel;
 use Illuminate\Support\Facades\DB;
 use Laravel\Pennant\Feature;
@@ -48,6 +55,7 @@ Feature::activate(WavesEnabled::NAME);
 Feature::activate(StrategyEnabled::NAME);
 Feature::activate(CreatorsScriptsEnabled::NAME);
 Feature::activate(PortalEnabled::NAME);
+Feature::activate(HandoffEnabled::NAME);
 config(['queue.default' => 'null']);
 app(TenancyContext::class)->setAgencyId((int) $args['agency_id']);
 
@@ -77,11 +85,23 @@ try {
         case 'person_add':
             app(ClientPeopleService::class)->add($agency, $brand, $actor, (string) $args['name'], (string) $args['email']);
             break;
+        case 'handoff_send':
+            app(HandoffSendService::class)->send($brand, $wave ?? throw new RuntimeException('wave_id needed'), $agency, $actor, (string) $args['slot'], ['acknowledge_warnings' => true]);
+            break;
+        case 'handoff_decline':
+            app(HandoffCreatorService::class)->decline(Creator::query()->whereKey($args['creator_id'])->firstOrFail(), $actor, (string) $args['assignment'], (string) ($args['reason'] ?? 'Not available.'));
+            break;
+        case 'handoff_sweep':
+            $res = app(HandoffSweeper::class)->run(CarbonImmutable::parse((string) $args['now']));
+            $out['sent'] = $res['reminders'] + $res['overdue'] + $res['alerts'];
+            break;
         default:
             throw new RuntimeException('unknown op');
     }
     $out['result'] = 'ok';
 } catch (WaveRuleViolation|StrategyRuleViolation $e) {
+    $out['result'] = $e->errorCode;
+} catch (HandoffRefused $e) {
     $out['result'] = $e->errorCode;
 } catch (ClientAccessViolation $e) {
     $out['result'] = $e->errorCode;

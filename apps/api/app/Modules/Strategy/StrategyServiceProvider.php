@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Modules\Strategy;
 
 use App\Modules\Campaigns\Events\AssignmentTransitioned;
+use App\Modules\Strategy\Console\SweepHandoff;
 use App\Modules\Strategy\Console\SweepPendingConceptImages;
 use App\Modules\Strategy\Console\SweepPendingScriptImages;
 use App\Modules\Strategy\Features\CreatorsScriptsEnabled;
@@ -72,7 +73,7 @@ final class StrategyServiceProvider extends ServiceProvider
         // PL-3.1: the one listener on a path every campaign runs; six binding conditions, see the class.
         Event::listen(AssignmentTransitioned::class, [ReconcileWaveTrackerOnAssignmentChange::class, 'handle']);
         if ($this->app->runningInConsole()) {
-            $this->commands([SweepPendingConceptImages::class, SweepPendingScriptImages::class]);
+            $this->commands([SweepPendingConceptImages::class, SweepPendingScriptImages::class, SweepHandoff::class]);
         }
         // PL-5.1 S10: after a commit, tell the agency (the listeners never fail the write: each is wrapped where it runs). The
         // lists are static, so a provider that boots twice in one process (tests build many apps) forgets before it registers.

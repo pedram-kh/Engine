@@ -47,7 +47,12 @@
       "assignment_not_selected": "Níor roghnaíodh thú don fheachtas seo: {campaign_name}.",
       "wave_client_answer_recorded": "D'fhreagair an cliant ar thonn.",
       "wave_client_comment_posted": "Rinne an cliant trácht ar thonn.",
-      "wave_client_answer_card_not_moved": "Níor bhog freagra cliaint cárta cruthaitheora, mar tá sé thar \"Roghnaithe\" cheana."
+      "wave_client_answer_card_not_moved": "Níor bhog freagra cliaint cárta cruthaitheora, mar tá sé thar \"Roghnaithe\" cheana.",
+      "handoff_brief_sent": "Tá do bhriefing do {campaign_name} réidh.",
+      "handoff_brief_updated": "Nuashonraíodh do bhriefing do {campaign_name}.",
+      "handoff_reminder_sent": "Tá dáta do {campaign_name} amárach.",
+      "handoff_ack_overdue": "Deimhnigh do bhriefing do {campaign_name}: tá an dáta imithe.",
+      "handoff_agency_alert": "Tá briefing ag teastáil d'aird."
     },
     "preferences": {
       "title": "Níltification settings",
@@ -102,7 +107,11 @@
         "assignment_not_selected": "Níor roghnaíodh thú le haghaidh feachtais",
         "wave_client_answer_recorded": "Freagraíonn an cliant ar thonn",
         "wave_client_comment_posted": "Déanann an cliant trácht ar thonn",
-        "wave_client_answer_card_not_moved": "Ní féidir le freagra cliaint cárta cruthaitheora a bhogadh"
+        "wave_client_answer_card_not_moved": "Ní féidir le freagra cliaint cárta cruthaitheora a bhogadh",
+        "handoff_brief_sent": "Tá do bhriefing réidh",
+        "handoff_brief_updated": "Nuashonraíodh do bhriefing",
+        "handoff_reminder_sent": "Meabhrúchán an lá roimh dháta",
+        "handoff_ack_overdue": "Níor deimhníodh do bhriefing in am"
       }
     },
     "push": {

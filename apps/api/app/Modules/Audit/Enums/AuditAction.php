@@ -318,6 +318,23 @@ enum AuditAction: string
     // `not_selected`); deliberately not `assignment.cancelled`, which erasure and the Dropped automation key on. Payload: ids and
     // codes only, `has_note` as a boolean, never the note.
     case AssignmentNotSelected = 'assignment.not_selected';
+    // PL-6.2 — a creator who was Confirmed (the brief was sent) declined with a reason. A transition of its own (the assignment ends with
+    // the reason `declined_after_confirmed`), not `assignment.cancelled`. Payload: ids and codes, never the reason.
+    case AssignmentDeclinedAfterConfirmed = 'assignment.declined_after_confirmed';
+    // PL-6.2 — sending the brief (Stage 1). Every payload is literal keys: ids, a version number, counts, words and flags. NEVER the
+    // creator's reason, the notes for creators, a name or a script text. `handoff.brief_sent`, `.brief_updated`, `.reminder_sent`,
+    // `.ack_overdue` and `.agency_alert` are also notification types (a NotificationType value must be a live audit verb).
+    case HandoffBriefSent = 'handoff.brief_sent';
+    case HandoffBriefResent = 'handoff.brief_resent';
+    case HandoffBriefUpdated = 'handoff.brief_updated';
+    case HandoffDatesChanged = 'handoff.dates_changed';
+    case HandoffBriefViewed = 'handoff.brief_viewed';
+    case HandoffBriefAcknowledged = 'handoff.brief_acknowledged';
+    case HandoffBriefDeclined = 'handoff.brief_declined';
+    case HandoffSettingsUpdated = 'handoff.settings_updated';
+    case HandoffReminderSent = 'handoff.reminder_sent';
+    case HandoffAckOverdue = 'handoff.ack_overdue';
+    case HandoffAgencyAlert = 'handoff.agency_alert';
     case AssignmentPostedByCreator = 'assignment.posted_by_creator';
     case AssignmentLiveVerified = 'assignment.live_verified';
     // Verification-resolution chunk — the agency's resolution of a FAILED

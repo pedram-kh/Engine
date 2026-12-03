@@ -91,7 +91,9 @@ it('F5: the job page says "wave_not_selected" only on a wave campaign whose assi
     Pl61Fixtures::allFlags();
     $after = wf61As($a['user'])->getJson($url)->assertOk()->json('data.attributes');
     expect($after['wave_not_selected'])->toBeTrue()
-        ->and(array_keys(array_diff_key($after, ['wave_not_selected' => 1])))->toBe(array_keys($before));
+        ->and(array_keys(array_diff_key($after, ['wave_not_selected' => 1, 'wave_wording' => 1, 'wave_status' => 1, 'not_selected_note' => 1])))->toBe(array_keys($before))
+        // PL-6.2 C2: the page now carries the same wording keys as the list (the wording of the candidate's own assignment).
+        ->and($after)->toHaveKeys(['wave_wording', 'wave_status', 'not_selected_note']);
 
     // Flag off: the key is gone, the page is as it was.
     Pl61Fixtures::allFlags();

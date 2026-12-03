@@ -113,6 +113,8 @@ final class ErasureGraph
             // PL-3.1 (Q6): the subject's decision rows that hold a note or comment; the already-scrubbed twin is not counted.
             // PL-6.1: the subject's "not selected" note; its already-scrubbed twin (no note) is not counted.
             'assignment_not_selected_notices.note' => 1,
+            // PL-6.2: the subject's brief holding the reason they gave when declining.
+            'handoff_briefs.decline_reason' => 1,
             'wave_creator_decisions.free_text' => 1,
             // PL-3.3: the subject's script decision holding a note and a comment, and a script note; their already-scrubbed twins are not counted.
             'wave_script_decisions.free_text' => 1,
@@ -218,6 +220,13 @@ final class ErasureGraph
                 'creator_id' => $creator->id, 'note' => $note, 'created_by_user_id' => $agencyMember->id, 'created_at' => now(),
             ]);
         }
+        // PL-6.2: the subject's brief, declined with a reason (the reason is scrubbed).
+        DB::table('handoff_briefs')->insert([
+            'ulid' => (string) Str::ulid(), 'agency_id' => $assignment->agency_id, 'wave_id' => $slot->wave_id, 'wave_creator_id' => $slot->id,
+            'assignment_id' => $assignment->id, 'creator_id' => $creator->id, 'current_version' => 1, 'sent_at' => now(), 'declined_at' => now(),
+            'decline_reason' => "cannot film {$tag}", 'ack_due_on' => '2027-01-05', 'film_due_on' => '2027-01-10', 'upload_due_on' => '2027-01-12',
+            'created_at' => now(), 'updated_at' => now(),
+        ]);
         // PL-3.3: a script of that slot, one version, a decision with a comment, one already scrubbed, and notes on it (one erased).
         $script = WaveScript::factory()->createOne(['wave_creator_id' => $slot->id]);
         $version = WaveScriptVersion::factory()->createOne(['script_id' => $script->id]);

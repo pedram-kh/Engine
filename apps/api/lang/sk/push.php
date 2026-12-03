@@ -81,4 +81,32 @@ return [
         'title' => 'Spojenie s agentúrou skončilo',
         'body' => 'Spojenie skončilo: :counterparty_name',
     ],
+    'handoff_brief_sent' => [
+        'title' => 'Váš brief je pripravený',
+        'body' => 'Otvorte svoj brief: :campaign_name',
+    ],
+    'handoff_brief_updated' => [
+        'title' => 'Váš brief bol aktualizovaný',
+        'body' => 'Pozrite sa naň: :campaign_name',
+    ],
+    'handoff_reminder_sent' => [
+        'title' => 'Pripomienka',
+        'body' => 'Otvorte svoj brief: :campaign_name',
+    ],
+    'handoff_reminder_sent_ack' => [
+        'title' => 'Potvrďte brief do zajtra',
+        'body' => 'Otvorte svoj brief: :campaign_name',
+    ],
+    'handoff_reminder_sent_film' => [
+        'title' => 'Natáčanie je splatné zajtra',
+        'body' => 'Otvorte svoj brief: :campaign_name',
+    ],
+    'handoff_reminder_sent_upload' => [
+        'title' => 'Nahratie je splatné zajtra',
+        'body' => 'Otvorte svoj brief: :campaign_name',
+    ],
+    'handoff_ack_overdue' => [
+        'title' => 'Potvrďte, prosím, svoj brief',
+        'body' => 'Termín už uplynul: :campaign_name',
+    ],
 ];

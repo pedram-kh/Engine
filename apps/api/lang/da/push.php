@@ -81,4 +81,32 @@ return [
         'title' => 'Bureauforbindelse afsluttet',
         'body' => 'Forbindelsen er afsluttet: :counterparty_name',
     ],
+    'handoff_brief_sent' => [
+        'title' => 'Dit brief er klar',
+        'body' => 'Åbn dit brief: :campaign_name',
+    ],
+    'handoff_brief_updated' => [
+        'title' => 'Dit brief er opdateret',
+        'body' => 'Tag et kig: :campaign_name',
+    ],
+    'handoff_reminder_sent' => [
+        'title' => 'Påmindelse',
+        'body' => 'Åbn dit brief: :campaign_name',
+    ],
+    'handoff_reminder_sent_ack' => [
+        'title' => 'Bekræft dit brief senest i morgen',
+        'body' => 'Åbn dit brief: :campaign_name',
+    ],
+    'handoff_reminder_sent_film' => [
+        'title' => 'Optagelsen skal være klar i morgen',
+        'body' => 'Åbn dit brief: :campaign_name',
+    ],
+    'handoff_reminder_sent_upload' => [
+        'title' => 'Uploaden skal være klar i morgen',
+        'body' => 'Åbn dit brief: :campaign_name',
+    ],
+    'handoff_ack_overdue' => [
+        'title' => 'Bekræft dit brief',
+        'body' => 'Datoen er overskredet: :campaign_name',
+    ],
 ];

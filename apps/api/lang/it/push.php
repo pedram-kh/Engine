@@ -81,4 +81,32 @@ return [
         'title' => 'Collegamento con l\'agenzia terminato',
         'body' => 'Collegamento terminato: :counterparty_name',
     ],
+    'handoff_brief_sent' => [
+        'title' => 'Il tuo brief è pronto',
+        'body' => 'Apri il tuo brief: :campaign_name',
+    ],
+    'handoff_brief_updated' => [
+        'title' => 'Il tuo brief è stato aggiornato',
+        'body' => 'Dagli un\'occhiata: :campaign_name',
+    ],
+    'handoff_reminder_sent' => [
+        'title' => 'Promemoria',
+        'body' => 'Apri il tuo brief: :campaign_name',
+    ],
+    'handoff_reminder_sent_ack' => [
+        'title' => 'Conferma il tuo brief entro domani',
+        'body' => 'Apri il tuo brief: :campaign_name',
+    ],
+    'handoff_reminder_sent_film' => [
+        'title' => 'Le riprese scadono domani',
+        'body' => 'Apri il tuo brief: :campaign_name',
+    ],
+    'handoff_reminder_sent_upload' => [
+        'title' => 'Il caricamento scade domani',
+        'body' => 'Apri il tuo brief: :campaign_name',
+    ],
+    'handoff_ack_overdue' => [
+        'title' => 'Conferma il tuo brief',
+        'body' => 'La data è passata: :campaign_name',
+    ],
 ];

@@ -47,7 +47,12 @@
       "assignment_not_selected": "Sinua ei valittu tähän kampanjaan: {campaign_name}.",
       "wave_client_answer_recorded": "Asiakas vastasi aaltoon.",
       "wave_client_comment_posted": "Asiakas kommentoi aaltoa.",
-      "wave_client_answer_card_not_moved": "Asiakkaan vastaus ei siirtänyt tekijäkorttia, koska se on jo Valittu-vaiheen jälkeen."
+      "wave_client_answer_card_not_moved": "Asiakkaan vastaus ei siirtänyt tekijäkorttia, koska se on jo Valittu-vaiheen jälkeen.",
+      "handoff_brief_sent": "Briiffisi kampanjaan {campaign_name} on valmis.",
+      "handoff_brief_updated": "Briiffiäsi kampanjaan {campaign_name} on päivitetty.",
+      "handoff_reminder_sent": "Kampanjan {campaign_name} määräaika on huomenna.",
+      "handoff_ack_overdue": "Vahvista briiffisi kampanjaan {campaign_name}: päivämäärä on mennyt.",
+      "handoff_agency_alert": "Briiffi tarvitsee huomiotasi."
     },
     "preferences": {
       "title": "Eitification settings",
@@ -102,7 +107,11 @@
         "assignment_not_selected": "Sinua ei valittu kampanjaan",
         "wave_client_answer_recorded": "Asiakas vastaa aaltoon",
         "wave_client_comment_posted": "Asiakas kommentoi aaltoa",
-        "wave_client_answer_card_not_moved": "Asiakkaan vastaus ei voi siirtää tekijäkorttia"
+        "wave_client_answer_card_not_moved": "Asiakkaan vastaus ei voi siirtää tekijäkorttia",
+        "handoff_brief_sent": "Briiffisi on valmis",
+        "handoff_brief_updated": "Briiffiäsi on päivitetty",
+        "handoff_reminder_sent": "Muistutus päivää ennen määräaikaa",
+        "handoff_ack_overdue": "Briiffiäsi ei vahvistettu ajoissa"
       }
     },
     "push": {

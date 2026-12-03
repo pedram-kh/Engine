@@ -99,6 +99,9 @@ final class CampaignAssignment extends Model
     /** PL-6.1: the agency told a wave candidate they were not selected. The one reason a creator may be invited again after (S8). */
     public const string CANCELLED_REASON_NOT_SELECTED = 'not_selected';
 
+    /** PL-6.2: a creator who was Confirmed (the brief was sent) declined. The creator's own words are NOT here: they live in `handoff_briefs`. */
+    public const string CANCELLED_REASON_DECLINED_AFTER_CONFIRMED = 'declined_after_confirmed';
+
     /**
      * @var list<string>
      */

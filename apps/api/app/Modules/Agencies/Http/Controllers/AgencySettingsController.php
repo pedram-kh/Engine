@@ -13,6 +13,8 @@ use App\Modules\Agencies\Models\AgencyMembership;
 use App\Modules\Audit\Enums\AuditAction;
 use App\Modules\Audit\Facades\Audit;
 use App\Modules\Identity\Models\User;
+use App\Modules\Strategy\Features\HandoffEnabled;
+use App\Modules\Strategy\Handoff\HandoffDates;
 use Illuminate\Http\Request;
 
 final class AgencySettingsController
@@ -39,7 +41,7 @@ final class AgencySettingsController
 
         $validated = $request->validated();
 
-        $before = $this->settingsSnapshot($agency);
+        $before = $this->settingsSnapshot($agency) + $this->handoffSnapshot($agency, $validated);
 
         // default_currency / default_language are top-level columns;
         // blacklist_notification_policy (Sprint 7) lives INSIDE the settings
@@ -55,9 +57,22 @@ final class AgencySettingsController
             $agency->settings = $settings;
         }
 
+        // PL-6.2 (Q5): the agency rule for a brief's dates lives in the settings JSON. Without the hand-off flag these keys do not exist.
+        $handoffKeys = array_intersect_key($validated, array_flip(HandoffDates::RULE_KEYS));
+        if ($handoffKeys !== []) {
+            if (! HandoffEnabled::active()) {
+                abort(404);
+            }
+            $settings = $agency->settings ?? [];
+            foreach ($handoffKeys as $key => $value) {
+                $settings[$key] = (int) $value;
+            }
+            $agency->settings = $settings;
+        }
+
         $agency->save();
 
-        $after = $this->settingsSnapshot($agency);
+        $after = $this->settingsSnapshot($agency) + $this->handoffSnapshot($agency, $validated);
 
         Audit::log(
             action: AuditAction::AgencySettingsUpdated,
@@ -73,6 +88,22 @@ final class AgencySettingsController
     /**
      * @return array<string, mixed>
      */
+    /**
+     * PL-6.2: the three rule keys, in the audit snapshot ONLY when this request carried one (so a request that does not touch them,
+     * and every request without the flag, writes the same snapshot as before).
+     *
+     * @param  array<string, mixed>  $validated
+     * @return array<string, int>
+     */
+    private function handoffSnapshot(Agency $agency, array $validated): array
+    {
+        if (array_intersect_key($validated, array_flip(HandoffDates::RULE_KEYS)) === []) {
+            return [];
+        }
+
+        return HandoffDates::ruleOf($agency);
+    }
+
     private function settingsSnapshot(Agency $agency): array
     {
         return [

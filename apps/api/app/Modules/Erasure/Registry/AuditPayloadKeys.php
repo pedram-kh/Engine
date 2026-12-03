@@ -76,6 +76,7 @@ final class AuditPayloadKeys
             'PL-1.2 campaign snapshot written when a wave is created with its campaign (P3): the campaign\'s own settings (objective, budget, posting and listing flags). An agency\'s planning data, no creator is a field of it.' => 'budget_currency,budget_minor_units,creator_posts_content,listed_on_jobs_board,objective',
             'A from/to state or column transition label.' => 'from,to',
             'PL-4.2 sharing and notifying: a section word (usps, personas, matrix, concepts, creators, scripts), the ulid of a wave slot, and a count of recipients. Ids, a word and a number; never a name, an address or content.' => 'recipients,section,wave_creator',
+            'PL-6.2 sending the brief: the numeric id of a wave, and one flag saying the agent confirmed the warnings. An id and a boolean; never a date, a note or a reason.' => 'wave_id,warnings_acknowledged',
             'A user id on each side of an owner reassign (AH-119 A3): an id, not a name.' => 'from_user,to_user',
             'The ulids of a message and its thread (AH-119 B2 edit and delete audit rows): ids, never the text.' => 'message_ulid,thread_ulid',
             'Locale, currency or UI preference.' => 'categories,country_code,preferred_currency,preferred_language,primary_language,theme_preference,timezone',

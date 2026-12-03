@@ -47,7 +47,12 @@
       "assignment_not_selected": "Neboli ste vybraní pre túto kampaň: {campaign_name}.",
       "wave_client_answer_recorded": "Klient odpovedal pri vlne.",
       "wave_client_comment_posted": "Klient okomentoval vlnu.",
-      "wave_client_answer_card_not_moved": "Odpoveď klienta nepresunula kartu tvorcu, pretože je už za stavom Vybraný."
+      "wave_client_answer_card_not_moved": "Odpoveď klienta nepresunula kartu tvorcu, pretože je už za stavom Vybraný.",
+      "handoff_brief_sent": "Váš brief ku kampani {campaign_name} je pripravený.",
+      "handoff_brief_updated": "Váš brief ku kampani {campaign_name} bol aktualizovaný.",
+      "handoff_reminder_sent": "Termín pre kampaň {campaign_name} je zajtra.",
+      "handoff_ack_overdue": "Potvrďte brief ku kampani {campaign_name}: termín už uplynul.",
+      "handoff_agency_alert": "Brief vyžaduje vašu pozornosť."
     },
     "preferences": {
       "title": "Nastavenia oznámenia",
@@ -102,7 +107,11 @@
         "assignment_not_selected": "Neboli ste vybraní do kampane",
         "wave_client_answer_recorded": "Klient odpovie pri vlne",
         "wave_client_comment_posted": "Klient okomentuje vlnu",
-        "wave_client_answer_card_not_moved": "Odpoveď klienta nemôže presunúť kartu tvorcu"
+        "wave_client_answer_card_not_moved": "Odpoveď klienta nemôže presunúť kartu tvorcu",
+        "handoff_brief_sent": "Váš brief je pripravený",
+        "handoff_brief_updated": "Váš brief bol aktualizovaný",
+        "handoff_reminder_sent": "Pripomienka deň pred termínom",
+        "handoff_ack_overdue": "Brief nebol potvrdený včas"
       }
     },
     "push": {

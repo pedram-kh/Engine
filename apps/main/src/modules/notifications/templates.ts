@@ -162,6 +162,7 @@ const IN_APP_AND_EMAIL: NotificationChannel[] = ['in_app', 'email']
  * column is native-only (see {@link NATIVE_ONLY_CHANNELS}).
  */
 const IN_APP_EMAIL_PUSH: NotificationChannel[] = ['in_app', 'email', 'push']
+const IN_APP_AND_PUSH: NotificationChannel[] = ['in_app', 'push']
 
 /**
  * The matrix's column order — the ONE place a channel's position is decided.
@@ -451,6 +452,39 @@ const LIVE_TYPES: Partial<Record<NotificationType, LiveNotificationType>> = {
     recipient: 'creator',
     destination: TO_ASSIGNMENT,
     preference: { group: 'assignment', channels: IN_APP_EMAIL_PUSH, handoffOnly: true },
+  },
+  // PL-6.2 — sending the brief. The creator's four are behind the same hand-off flags as "not selected" (`handoffOnly`). The reminder
+  // has in-app and push ONLY (no mail path exists in code); the brief and the overdue notice also mail (the preference applies).
+  'handoff.brief_sent': {
+    templateKey: 'notifications.types.handoff_brief_sent',
+    recipient: 'creator',
+    destination: TO_ASSIGNMENT,
+    preference: { group: 'assignment', channels: IN_APP_EMAIL_PUSH, handoffOnly: true },
+  },
+  'handoff.brief_updated': {
+    templateKey: 'notifications.types.handoff_brief_updated',
+    recipient: 'creator',
+    destination: TO_ASSIGNMENT,
+    preference: { group: 'assignment', channels: IN_APP_AND_PUSH, handoffOnly: true },
+  },
+  'handoff.reminder_sent': {
+    templateKey: 'notifications.types.handoff_reminder_sent',
+    recipient: 'creator',
+    destination: TO_ASSIGNMENT,
+    preference: { group: 'assignment', channels: IN_APP_AND_PUSH, handoffOnly: true },
+  },
+  'handoff.ack_overdue': {
+    templateKey: 'notifications.types.handoff_ack_overdue',
+    recipient: 'creator',
+    destination: TO_ASSIGNMENT,
+    preference: { group: 'assignment', channels: IN_APP_EMAIL_PUSH, handoffOnly: true },
+  },
+  // The agency's alert (not acknowledged in time, a decline): in-app only, always on (no toggle).
+  'handoff.agency_alert': {
+    templateKey: 'notifications.types.handoff_agency_alert',
+    recipient: 'agency',
+    destination: TO_WAVE_STRATEGY,
+    preference: null,
   },
   'campaign_application.submitted': {
     templateKey: 'notifications.types.campaign_application_submitted',

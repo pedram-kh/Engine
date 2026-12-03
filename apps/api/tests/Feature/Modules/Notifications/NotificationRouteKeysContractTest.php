@@ -24,9 +24,12 @@ use App\Modules\Identity\Models\User;
 use App\Modules\Messaging\Models\RelationshipThread;
 use App\Modules\Notifications\Enums\NotificationType;
 use App\Modules\Notifications\Models\Notification;
+use App\Modules\Strategy\Models\HandoffBrief;
 use App\Modules\Strategy\Models\WaveClientAnswer;
 use App\Modules\Strategy\Services\ClientActivityNotifier;
+use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
@@ -35,6 +38,7 @@ use Tests\Fixtures\JobsBoard\CreatorJobFixture;
 use Tests\Support\CreatorFixtures;
 use Tests\Support\NotificationRouteKeys;
 use Tests\Support\Pl61Fixtures;
+use Tests\Support\Pl62Fixtures;
 use Tests\Support\PortalWorld;
 use Tests\TestCase;
 
@@ -97,6 +101,11 @@ function rkDriverTypes(): array
         'wave_client_answer.recorded',
         'wave_client_comment.posted',
         'wave_client_answer.card_not_moved',
+        'handoff.brief_sent',
+        'handoff.brief_updated',
+        'handoff.reminder_sent',
+        'handoff.ack_overdue',
+        'handoff.agency_alert',
     ];
 }
 
@@ -369,6 +378,40 @@ function rkDrivers(): array
             return ['brand_ulid' => $w['brand']->ulid, 'wave_ulid' => $w['wave']->ulid];
         },
 
+        // PL-6.2 S8: the real send, the real change of dates, the real sweeper, and the creator's real decline.
+        'handoff.brief_sent' => function (mixed $t): array {
+            $w = rk62Sent();
+
+            return ['assignment_ulid' => $w['assignment']->ulid];
+        },
+        'handoff.brief_updated' => function (mixed $t): array {
+            $w = rk62Sent();
+            $brief = HandoffBrief::query()->withoutGlobalScopes()->firstOrFail();
+            Pl62Fixtures::as($w['admin'])->patchJson(Pl62Fixtures::url($w, $w['slot'], '/dates'), ['upload_due_on' => CarbonImmutable::parse($brief->upload_due_on->toDateString())->addDays(3)->toDateString()])->assertOk();
+
+            return ['assignment_ulid' => $w['assignment']->ulid];
+        },
+        'handoff.reminder_sent' => function (mixed $t): array {
+            $w = rk62Sent();
+            $brief = HandoffBrief::query()->withoutGlobalScopes()->firstOrFail();
+            rk62Sweep(CarbonImmutable::parse($brief->ack_due_on->toDateString().' 09:00:00', 'UTC')->subDay());
+
+            return ['assignment_ulid' => $w['assignment']->ulid];
+        },
+        'handoff.ack_overdue' => function (mixed $t): array {
+            $w = rk62Sent();
+            $brief = HandoffBrief::query()->withoutGlobalScopes()->firstOrFail();
+            rk62Sweep(CarbonImmutable::parse($brief->ack_due_on->toDateString().' 09:00:00', 'UTC')->addDay());
+
+            return ['assignment_ulid' => $w['assignment']->ulid];
+        },
+        'handoff.agency_alert' => function (mixed $t): array {
+            $w = rk62Sent();
+            Pl62Fixtures::as($w['creator']->user()->firstOrFail())->postJson("/api/v1/creators/me/assignments/{$w['assignment']->ulid}/brief/decline", ['reason' => 'Not free.'])->assertOk();
+
+            return ['brand_ulid' => $w['brand']->ulid, 'wave_ulid' => $w['wave']->ulid];
+        },
+
         'campaign.job_posted' => function (mixed $t): array {
             Mail::fake();
             Feature::activate(JobPostedNotificationsEnabled::NAME);
@@ -379,6 +422,22 @@ function rkDrivers(): array
             return ['campaign_ulid' => $fixture->campaign->ulid];
         },
     ];
+}
+
+/** PL-6.2: a wave world whose one creator has been SENT the brief (real HTTP send). */
+function rk62Sent(): array
+{
+    Mail::fake();
+    $w = Pl62Fixtures::ready();
+    Pl62Fixtures::as($w['admin'])->postJson(Pl62Fixtures::url($w, $w['slot']), [])->assertCreated();
+
+    return $w;
+}
+
+function rk62Sweep(CarbonImmutable $now): void
+{
+    Pl62Fixtures::allFlags();
+    Artisan::call('handoff:sweep', ['--now' => $now->toIso8601String()]);
 }
 
 // ── The contract ─────────────────────────────────────────────────────────────

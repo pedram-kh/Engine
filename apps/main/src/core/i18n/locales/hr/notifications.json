@@ -47,7 +47,12 @@
       "assignment_not_selected": "Niste odabrani za ovu kampanju: {campaign_name}.",
       "wave_client_answer_recorded": "Klijent je odgovorio na val.",
       "wave_client_comment_posted": "Klijent je komentirao val.",
-      "wave_client_answer_card_not_moved": "Odgovor klijenta nije pomaknuo karticu kreatora jer je već iza „Odabran“."
+      "wave_client_answer_card_not_moved": "Odgovor klijenta nije pomaknuo karticu kreatora jer je već iza „Odabran“.",
+      "handoff_brief_sent": "Vaš brief za {campaign_name} je spreman.",
+      "handoff_brief_updated": "Vaš brief za {campaign_name} je ažuriran.",
+      "handoff_reminder_sent": "Rok za {campaign_name} je sutra.",
+      "handoff_ack_overdue": "Molimo potvrdite brief za {campaign_name}: rok je istekao.",
+      "handoff_agency_alert": "Jedan brief treba vašu pozornost."
     },
     "preferences": {
       "title": "Nastanjeitve oznámení",
@@ -102,7 +107,11 @@
         "assignment_not_selected": "Niste odabrani za kampanju",
         "wave_client_answer_recorded": "Klijent odgovara na val",
         "wave_client_comment_posted": "Klijent komentira val",
-        "wave_client_answer_card_not_moved": "Odgovor klijenta ne može pomaknuti karticu kreatora"
+        "wave_client_answer_card_not_moved": "Odgovor klijenta ne može pomaknuti karticu kreatora",
+        "handoff_brief_sent": "Vaš brief je spreman",
+        "handoff_brief_updated": "Vaš brief je ažuriran",
+        "handoff_reminder_sent": "Podsjetnik dan prije roka",
+        "handoff_ack_overdue": "Brief nije potvrđen na vrijeme"
       }
     },
     "push": {

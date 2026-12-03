@@ -47,7 +47,12 @@
       "assignment_not_selected": "Non sei stato selezionato per questa campagna: {campaign_name}.",
       "wave_client_answer_recorded": "Il cliente ha risposto su un'ondata.",
       "wave_client_comment_posted": "Il cliente ha commentato un'ondata.",
-      "wave_client_answer_card_not_moved": "Una risposta del cliente non ha spostato la scheda di un creator, perché è già oltre «Selezionato»."
+      "wave_client_answer_card_not_moved": "Una risposta del cliente non ha spostato la scheda di un creator, perché è già oltre «Selezionato».",
+      "handoff_brief_sent": "Il tuo brief per {campaign_name} è pronto.",
+      "handoff_brief_updated": "Il tuo brief per {campaign_name} è stato aggiornato.",
+      "handoff_reminder_sent": "Una data per {campaign_name} è domani.",
+      "handoff_ack_overdue": "Conferma il tuo brief per {campaign_name}: la data è passata.",
+      "handoff_agency_alert": "Un brief richiede la tua attenzione."
     },
     "preferences": {
       "title": "Impostazioni notifiche",
@@ -102,7 +107,11 @@
         "assignment_not_selected": "Non sei stato selezionato per una campagna",
         "wave_client_answer_recorded": "Il cliente risponde su un'ondata",
         "wave_client_comment_posted": "Il cliente commenta un'ondata",
-        "wave_client_answer_card_not_moved": "Una risposta del cliente non può spostare la scheda di un creator"
+        "wave_client_answer_card_not_moved": "Una risposta del cliente non può spostare la scheda di un creator",
+        "handoff_brief_sent": "Il tuo brief è pronto",
+        "handoff_brief_updated": "Il tuo brief è stato aggiornato",
+        "handoff_reminder_sent": "Un promemoria il giorno prima di una data",
+        "handoff_ack_overdue": "Il tuo brief non è stato confermato in tempo"
       }
     },
     "push": {

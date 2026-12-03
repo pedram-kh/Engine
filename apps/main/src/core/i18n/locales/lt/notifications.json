@@ -47,7 +47,12 @@
       "assignment_not_selected": "Jūsų nepasirinko šiai kampanijai: {campaign_name}.",
       "wave_client_answer_recorded": "Klientas atsakė dėl bangos.",
       "wave_client_comment_posted": "Klientas pakomentavo bangą.",
-      "wave_client_answer_card_not_moved": "Kliento atsakymas nepaslinko kūrėjo kortelės, nes ji jau už etapo „Pasirinkta“."
+      "wave_client_answer_card_not_moved": "Kliento atsakymas nepaslinko kūrėjo kortelės, nes ji jau už etapo „Pasirinkta“.",
+      "handoff_brief_sent": "Jūsų brifas kampanijai {campaign_name} paruoštas.",
+      "handoff_brief_updated": "Jūsų brifas kampanijai {campaign_name} atnaujintas.",
+      "handoff_reminder_sent": "Kampanijos {campaign_name} terminas – rytoj.",
+      "handoff_ack_overdue": "Prašome patvirtinti brifą kampanijai {campaign_name}: terminas praėjo.",
+      "handoff_agency_alert": "Vienam brifui reikia jūsų dėmesio."
     },
     "preferences": {
       "title": "Netification settings",
@@ -102,7 +107,11 @@
         "assignment_not_selected": "Nebuvote atrinkti kampanijai",
         "wave_client_answer_recorded": "Klientas atsako dėl bangos",
         "wave_client_comment_posted": "Klientas komentuoja bangą",
-        "wave_client_answer_card_not_moved": "Kliento atsakymas negali paslinkti kūrėjo kortelės"
+        "wave_client_answer_card_not_moved": "Kliento atsakymas negali paslinkti kūrėjo kortelės",
+        "handoff_brief_sent": "Jūsų brifas paruoštas",
+        "handoff_brief_updated": "Jūsų brifas atnaujintas",
+        "handoff_reminder_sent": "Priminimas dieną prieš terminą",
+        "handoff_ack_overdue": "Brifas nebuvo patvirtintas laiku"
       }
     },
     "push": {

@@ -129,6 +129,31 @@ final class BrandExclusivity
     }
 
     /**
+     * PL-6.2 Q3: the holds that block THIS campaign's brand for one creator, with the end date of each (null = open-ended). The same
+     * rule as {@see conflictsFor()} (one predicate, {@see blockingAssignments()}), other campaigns only. Agency-side, never served to a
+     * creator. Empty while the brand-exclusivity flag is off.
+     *
+     * @return list<string|null> one entry per hold: the `exclusivity_ends_on` date (Y-m-d) or null
+     */
+    public function holdEndsFor(Campaign $campaign, int $creatorId): array
+    {
+        if (! $this->enabled()) {
+            return [];
+        }
+
+        $rows = $this->blockingAssignments(DB::query())
+            ->where('a.creator_id', $creatorId)
+            ->where('x.brand_id', $campaign->brand_id)
+            ->where('z.id', '<>', $campaign->id)
+            ->get(['z.exclusivity_ends_on as ends_on']);
+
+        return array_values(array_map(
+            static fn (object $row): ?string => $row->ends_on === null ? null : Carbon::parse((string) $row->ends_on)->toDateString(),
+            $rows->all(),
+        ));
+    }
+
+    /**
      * The SQL mirror, for a query over `creators`: drop every creator who is
      * blocked from this campaign's brand. A no-op while the flag is off.
      *

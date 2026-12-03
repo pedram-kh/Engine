@@ -112,6 +112,7 @@ final class CreatorJobDetailResource extends CreatorJobCardResource
                 'brand_lock_reason' => $campaign->getAttribute('caller_brand_locked') === true ? 'brand_exclusive' : null,
                 'assignment_ulid' => $this->callerAssignmentUlid($campaign),
                 ...($this->waveNotSelected($campaign) ? ['wave_not_selected' => true] : []),
+                ...$this->waveWording($campaign),
                 'attachments' => CreatorCampaignAttachmentResource::collection($this->creatorVisibleAttachments($campaign))->resolve($request),
                 'brand' => $brand,
             ],
@@ -138,6 +139,24 @@ final class CreatorJobDetailResource extends CreatorJobCardResource
         $assignment = CampaignAssignment::query()->withoutGlobalScopes()->where('ulid', $ulid)->first();
 
         return $assignment !== null && WaveCreatorWording::status($assignment) === WaveCreatorWording::NOT_SELECTED;
+    }
+
+    /**
+     * PL-6.2 C2: on a for-a-wave campaign (flag on) for a creator who HAS an assignment: the wave words, so a creator who applied and was
+     * then invited reads "You're invited as a candidate" (not "your application was accepted"). Absent otherwise: every other job page
+     * keeps exactly the keys it had.
+     *
+     * @return array<string, mixed>
+     */
+    private function waveWording(Campaign $campaign): array
+    {
+        $ulid = $this->callerAssignmentUlid($campaign);
+        if ($ulid === null || ! WaveWording::applies($campaign)) {
+            return [];
+        }
+        $assignment = CampaignAssignment::query()->withoutGlobalScopes()->where('ulid', $ulid)->first();
+
+        return $assignment === null ? [] : WaveCreatorWording::attributesFor($campaign, $assignment);
     }
 
     private function callerAssignmentUlid(Campaign $campaign): ?string

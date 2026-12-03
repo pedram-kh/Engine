@@ -47,7 +47,12 @@
       "assignment_not_selected": "Nie zostałeś wybrany do tej kampanii: {campaign_name}.",
       "wave_client_answer_recorded": "Klient odpowiedział w fali.",
       "wave_client_comment_posted": "Klient skomentował falę.",
-      "wave_client_answer_card_not_moved": "Odpowiedź klienta nie przesunęła karty twórcy, bo jest już za etapem Wybrany."
+      "wave_client_answer_card_not_moved": "Odpowiedź klienta nie przesunęła karty twórcy, bo jest już za etapem Wybrany.",
+      "handoff_brief_sent": "Twój brief do kampanii {campaign_name} jest gotowy.",
+      "handoff_brief_updated": "Twój brief do kampanii {campaign_name} został zaktualizowany.",
+      "handoff_reminder_sent": "Termin dla kampanii {campaign_name} mija jutro.",
+      "handoff_ack_overdue": "Potwierdź brief do kampanii {campaign_name}: termin minął.",
+      "handoff_agency_alert": "Brief wymaga Twojej uwagi."
     },
     "preferences": {
       "title": "Ustawienia powiadomień",
@@ -102,7 +107,11 @@
         "assignment_not_selected": "Nie wybrano Cię do kampanii",
         "wave_client_answer_recorded": "Klient odpowiada w fali",
         "wave_client_comment_posted": "Klient komentuje falę",
-        "wave_client_answer_card_not_moved": "Odpowiedź klienta nie może przesunąć karty twórcy"
+        "wave_client_answer_card_not_moved": "Odpowiedź klienta nie może przesunąć karty twórcy",
+        "handoff_brief_sent": "Twój brief jest gotowy",
+        "handoff_brief_updated": "Twój brief został zaktualizowany",
+        "handoff_reminder_sent": "Przypomnienie dzień przed terminem",
+        "handoff_ack_overdue": "Brief nie został potwierdzony na czas"
       }
     },
     "push": {

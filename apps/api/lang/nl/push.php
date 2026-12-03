@@ -81,4 +81,32 @@ return [
         'title' => 'Bureauverbinding beëindigd',
         'body' => 'Verbinding beëindigd: :counterparty_name',
     ],
+    'handoff_brief_sent' => [
+        'title' => 'Je briefing staat klaar',
+        'body' => 'Open je briefing: :campaign_name',
+    ],
+    'handoff_brief_updated' => [
+        'title' => 'Je briefing is bijgewerkt',
+        'body' => 'Bekijk het even: :campaign_name',
+    ],
+    'handoff_reminder_sent' => [
+        'title' => 'Herinnering',
+        'body' => 'Open je briefing: :campaign_name',
+    ],
+    'handoff_reminder_sent_ack' => [
+        'title' => 'Bevestig je briefing vóór morgen',
+        'body' => 'Open je briefing: :campaign_name',
+    ],
+    'handoff_reminder_sent_film' => [
+        'title' => 'Filmen moet morgen klaar zijn',
+        'body' => 'Open je briefing: :campaign_name',
+    ],
+    'handoff_reminder_sent_upload' => [
+        'title' => 'Uploaden moet morgen klaar zijn',
+        'body' => 'Open je briefing: :campaign_name',
+    ],
+    'handoff_ack_overdue' => [
+        'title' => 'Bevestig je briefing alsjeblieft',
+        'body' => 'De datum is verstreken: :campaign_name',
+    ],
 ];

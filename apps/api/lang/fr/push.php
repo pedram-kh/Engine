@@ -81,4 +81,32 @@ return [
         'title' => 'Connexion à l\'agence terminée',
         'body' => 'Connexion terminée : :counterparty_name',
     ],
+    'handoff_brief_sent' => [
+        'title' => 'Votre brief est prêt',
+        'body' => 'Ouvrez votre brief: :campaign_name',
+    ],
+    'handoff_brief_updated' => [
+        'title' => 'Votre brief a été mis à jour',
+        'body' => 'Jetez-y un œil: :campaign_name',
+    ],
+    'handoff_reminder_sent' => [
+        'title' => 'Rappel',
+        'body' => 'Ouvrez votre brief: :campaign_name',
+    ],
+    'handoff_reminder_sent_ack' => [
+        'title' => 'Confirmez la réception de votre brief d\'ici demain',
+        'body' => 'Ouvrez votre brief: :campaign_name',
+    ],
+    'handoff_reminder_sent_film' => [
+        'title' => 'Le tournage est à rendre demain',
+        'body' => 'Ouvrez votre brief: :campaign_name',
+    ],
+    'handoff_reminder_sent_upload' => [
+        'title' => 'La mise en ligne est due demain',
+        'body' => 'Ouvrez votre brief: :campaign_name',
+    ],
+    'handoff_ack_overdue' => [
+        'title' => 'Merci de confirmer la réception de votre brief',
+        'body' => 'La date est dépassée: :campaign_name',
+    ],
 ];

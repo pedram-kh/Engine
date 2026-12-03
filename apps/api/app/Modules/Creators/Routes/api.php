@@ -11,6 +11,7 @@ use App\Modules\Creators\Http\Controllers\CreatorAssignmentContractController;
 use App\Modules\Creators\Http\Controllers\CreatorAssignmentController;
 use App\Modules\Creators\Http\Controllers\CreatorAssignmentDraftController;
 use App\Modules\Creators\Http\Controllers\CreatorAvailabilityController;
+use App\Modules\Creators\Http\Controllers\CreatorBriefController;
 use App\Modules\Creators\Http\Controllers\CreatorConnectionRequestController;
 use App\Modules\Creators\Http\Controllers\CreatorJobBoardController;
 use App\Modules\Creators\Http\Controllers\CreatorWizardController;
@@ -225,6 +226,13 @@ Route::prefix('creators/me')
             // the CampaignAssignmentStateMachine. STOPS at posted/pending —
             // review + verifyLive are Chunk 2. Allowlisted in
             // docs/security/tenancy.md § 4.
+            // PL-6.2 — the brief the agency sent. Flag off: 404 `not_found`. Ownership structural (through her own assignment).
+            Route::get('{assignment}/brief', [CreatorBriefController::class, 'show'])->name('brief.show');
+            Route::post('{assignment}/brief/acknowledge', [CreatorBriefController::class, 'acknowledge'])->name('brief.acknowledge');
+            Route::post('{assignment}/brief/decline', [CreatorBriefController::class, 'decline'])->name('brief.decline');
+            Route::get('{assignment}/brief/images/{image}/file', [CreatorBriefController::class, 'imageFile'])->name('brief.image');
+            Route::get('{assignment}/brief/images/{image}/thumbnail', [CreatorBriefController::class, 'imageThumbnail'])->name('brief.image.thumbnail');
+
             Route::get('{assignment}', [CreatorAssignmentDraftController::class, 'show'])
                 ->name('show');
             Route::post('{assignment}/drafts', [CreatorAssignmentDraftController::class, 'submitDraft'])

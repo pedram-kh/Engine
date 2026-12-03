@@ -81,4 +81,32 @@ return [
         'title' => 'Ceangal gníomhaireachta críochnaithe',
         'body' => 'Ceangal críochnaithe: :counterparty_name',
     ],
+    'handoff_brief_sent' => [
+        'title' => 'Tá do bhriefing réidh',
+        'body' => 'Oscail do bhriefing: :campaign_name',
+    ],
+    'handoff_brief_updated' => [
+        'title' => 'Nuashonraíodh do bhriefing',
+        'body' => 'Tabhair súil air: :campaign_name',
+    ],
+    'handoff_reminder_sent' => [
+        'title' => 'Meabhrúchán',
+        'body' => 'Oscail do bhriefing: :campaign_name',
+    ],
+    'handoff_reminder_sent_ack' => [
+        'title' => 'Deimhnigh do bhriefing roimh amárach',
+        'body' => 'Oscail do bhriefing: :campaign_name',
+    ],
+    'handoff_reminder_sent_film' => [
+        'title' => 'Tá an scannánú dlite amárach',
+        'body' => 'Oscail do bhriefing: :campaign_name',
+    ],
+    'handoff_reminder_sent_upload' => [
+        'title' => 'Tá an uaslódáil dlite amárach',
+        'body' => 'Oscail do bhriefing: :campaign_name',
+    ],
+    'handoff_ack_overdue' => [
+        'title' => 'Deimhnigh do bhriefing le do thoil',
+        'body' => 'Tá an dáta imithe: :campaign_name',
+    ],
 ];

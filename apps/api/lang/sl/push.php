@@ -81,4 +81,32 @@ return [
         'title' => 'Povezava z agencijo končana',
         'body' => 'Povezava končana: :counterparty_name',
     ],
+    'handoff_brief_sent' => [
+        'title' => 'Vaš brief je pripravljen',
+        'body' => 'Odprite brief: :campaign_name',
+    ],
+    'handoff_brief_updated' => [
+        'title' => 'Vaš brief je posodobljen',
+        'body' => 'Oglejte si ga: :campaign_name',
+    ],
+    'handoff_reminder_sent' => [
+        'title' => 'Opomnik',
+        'body' => 'Odprite brief: :campaign_name',
+    ],
+    'handoff_reminder_sent_ack' => [
+        'title' => 'Potrdite brief do jutri',
+        'body' => 'Odprite brief: :campaign_name',
+    ],
+    'handoff_reminder_sent_film' => [
+        'title' => 'Snemanje je do jutri',
+        'body' => 'Odprite brief: :campaign_name',
+    ],
+    'handoff_reminder_sent_upload' => [
+        'title' => 'Nalaganje je do jutri',
+        'body' => 'Odprite brief: :campaign_name',
+    ],
+    'handoff_ack_overdue' => [
+        'title' => 'Prosimo, potrdite svoj brief',
+        'body' => 'Rok je potekel: :campaign_name',
+    ],
 ];

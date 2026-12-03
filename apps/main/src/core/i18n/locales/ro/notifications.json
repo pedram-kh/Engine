@@ -47,7 +47,12 @@
       "assignment_not_selected": "Nu ați fost selectat pentru această campanie: {campaign_name}.",
       "wave_client_answer_recorded": "Clientul a răspuns într-un val.",
       "wave_client_comment_posted": "Clientul a comentat un val.",
-      "wave_client_answer_card_not_moved": "Un răspuns al clientului nu a mutat cardul unui creator, pentru că este deja dincolo de „Selectat”."
+      "wave_client_answer_card_not_moved": "Un răspuns al clientului nu a mutat cardul unui creator, pentru că este deja dincolo de „Selectat”.",
+      "handoff_brief_sent": "Briefingul tău pentru {campaign_name} este gata.",
+      "handoff_brief_updated": "Briefingul tău pentru {campaign_name} a fost actualizat.",
+      "handoff_reminder_sent": "O dată pentru {campaign_name} este mâine.",
+      "handoff_ack_overdue": "Confirmă briefingul pentru {campaign_name}: data a trecut.",
+      "handoff_agency_alert": "Un briefing necesită atenția ta."
     },
     "preferences": {
       "title": "Setări notificări",
@@ -102,7 +107,11 @@
         "assignment_not_selected": "Nu ai fost selectat pentru o campanie",
         "wave_client_answer_recorded": "Clientul răspunde într-un val",
         "wave_client_comment_posted": "Clientul comentează un val",
-        "wave_client_answer_card_not_moved": "Un răspuns al clientului nu poate muta cardul unui creator"
+        "wave_client_answer_card_not_moved": "Un răspuns al clientului nu poate muta cardul unui creator",
+        "handoff_brief_sent": "Briefingul tău este gata",
+        "handoff_brief_updated": "Briefingul tău a fost actualizat",
+        "handoff_reminder_sent": "Un memento cu o zi înainte de o dată",
+        "handoff_ack_overdue": "Briefingul tău nu a fost confirmat la timp"
       }
     },
     "push": {

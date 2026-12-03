@@ -385,10 +385,23 @@ final class ErasureRegistry
             ]),
             // PL-6.1: the hand-off of a wave campaign. Ids, switches and dates; the note is the one text and is scrubbed.
             'assignment_candidate_markers' => new TableRule(Disposition::NotApplicable, 'Whether a wave candidate has been told and when they were confirmed (PL-6.1): ids, a switch, a reason word and dates. No free text, no name. The creator row is anonymised in place and never deleted, so `creator_id` stays.', ['creator_id']),
-            'assignment_not_selected_notices' => new TableRule(null, 'The optional personal note an agency person wrote when a creator was "not selected" (PL-6.1): plain text for the creator, shown in the app only. The row (ids, who, when, the batch) stays as the agency\'s record; the NOTE is scrubbed for an erased creator (selection `assignment_not_selected_notices.note`).', ['creator_id', 'created_by_user_id'], [
+            'assignment_not_selected_notices' => new TableRule(null, 'The optional personal note an agency person wrote when a creator was "not selected" (PL-6.1): plain text for the creator, shown in the app only. The row (ids, who, when, the batch) stays as the agency\'s record; the NOTE is scrubbed to `[erased]` for an erased creator (selection `assignment_not_selected_notices.note`).', ['creator_id', 'created_by_user_id'], [
                 ...self::anon('note', AnonValue::Null, 'Text the agency wrote TO the creator: scrubbed when the creator is erased (ruling 9).'),
                 ...self::keep('id,ulid,agency_id,wave_id,assignment_id,creator_id,batch_ulid,created_by_user_id,created_at', 'Ids, the batch and a date: the record that a notice was sent.'),
             ]),
+            // PL-6.2: sending the brief. The decline reason is the creator's own words and is scrubbed; everything else is ids and dates.
+            'wave_handoff_settings' => new TableRule(Disposition::NotApplicable, 'Agency-authored (PL-6.2): a wave\'s hand-off dates and its one "Notes for creators" block. No creator reference. The notes are an agency text to every creator of the wave.', ['updated_by_user_id'], [], null, [
+                'creator_notes' => 'One block of text the agency wrote for ALL creators of the wave; not about one creator.',
+            ]),
+            'handoff_briefs' => new TableRule(null, 'One brief per wave creator (PL-6.2): the dates, when it was viewed, acknowledged or declined. The creator row is anonymised in place and never deleted, so `creator_id` stays. `decline_reason` is the creator\'s own words and is scrubbed to `[erased]` for an erased creator (selection `handoff_briefs.decline_reason`); the reason is never in an audit row, a push or a mail.', ['creator_id', 'sent_by_user_id'], [
+                ...self::anon('decline_reason', AnonValue::Erased, 'The creator\'s own words when they declined: scrubbed to `[erased]` when the creator is erased (PL-6.2). Not null: a database check pairs the reason with `declined_at`.'),
+                ...self::keep('id,ulid,agency_id,wave_id,wave_creator_id,assignment_id,creator_id,current_version,sent_at,sent_by_user_id,viewed_at,viewed_version,acknowledged_at,declined_at,ack_due_on,film_due_on,upload_due_on,dates_changed_at,created_at,updated_at', 'Ids, counters and dates: the record of what was sent and when.'),
+            ]),
+            'handoff_brief_versions' => new TableRule(Disposition::NotApplicable, 'Agency-authored (PL-6.2): what one send contained. The notes are a snapshot of the wave\'s block of text for all creators; no creator reference.', ['sent_by_user_id'], [], null, [
+                'creator_notes' => 'A snapshot of the one block of text the agency wrote for all creators of the wave.',
+            ]),
+            'handoff_brief_version_scripts' => new TableRule(Disposition::NotApplicable, 'Ids only (PL-6.2): which frozen script version was in which brief version.'),
+            'handoff_brief_reminders' => new TableRule(Disposition::NotApplicable, 'Ids, a word and a date (PL-6.2): that a reminder was sent once. No free text.'),
             'wave_creators' => new TableRule(null, 'Agency-authored (§3.7); the structure of a wave\'s creator slots (PL-3.1): which creator sits in which slot of which market. The creator row is anonymised in place and never deleted, so `creator_id` stays and the slot shows "Deleted creator" (Q6). No free text here.', ['creator_id', 'added_by_user_id'], [
                 ...self::keep('id,ulid,agency_id,wave_id,market_id,creator_id,persona_id,slot,slot_code,added_by_user_id,created_at,updated_at', 'Structure: the slot, its code and the creator reference; the creator row itself is anonymised (Q6).'),
             ]),

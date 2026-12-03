@@ -17,6 +17,7 @@ use App\Modules\Identity\Http\Middleware\SetLocale;
 use App\Modules\Identity\Http\Middleware\UseAdminSessionCookie;
 use App\Modules\Portal\Console\PruneSeenRecords;
 use App\Modules\Portal\Http\Middleware\UsePortalSession;
+use App\Modules\Strategy\Console\SweepHandoff;
 use App\Modules\Strategy\Console\SweepPendingConceptImages;
 use App\Modules\Strategy\Console\SweepPendingScriptImages;
 use Illuminate\Console\Scheduling\Schedule;
@@ -78,6 +79,10 @@ return Application::configure(basePath: dirname(__DIR__))
 
         // PL-4.2: the seen record of the brand's people is kept 12 months. A THIRD scheduler entry for the merge list; without it rows only pile up (nothing breaks).
         $schedule->command(PruneSeenRecords::class)->daily();
+
+        // PL-6.2 (H7): the hand-off reminders and the "acknowledge date passed" notices. A FOURTH scheduler entry for the merge list
+        // ("production scheduler confirmed running"). Each reminder is claimed by a unique row, so a second server cannot send it twice.
+        $schedule->command(SweepHandoff::class)->hourly()->withoutOverlapping();
     })
     ->withMiddleware(function (Middleware $middleware): void {
         // Sanctum SPA cookie auth. EnsureFrontendRequestsAreStateful is

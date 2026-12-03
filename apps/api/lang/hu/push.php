@@ -81,4 +81,32 @@ return [
         'title' => 'Az ügynökségi kapcsolat megszűnt',
         'body' => 'Kapcsolat megszűnt: :counterparty_name',
     ],
+    'handoff_brief_sent' => [
+        'title' => 'A briefed elkészült',
+        'body' => 'Nyisd meg a briefet: :campaign_name',
+    ],
+    'handoff_brief_updated' => [
+        'title' => 'A briefed frissült',
+        'body' => 'Nézd meg: :campaign_name',
+    ],
+    'handoff_reminder_sent' => [
+        'title' => 'Emlékeztető',
+        'body' => 'Nyisd meg a briefet: :campaign_name',
+    ],
+    'handoff_reminder_sent_ack' => [
+        'title' => 'Erősítsd meg a briefet holnapig',
+        'body' => 'Nyisd meg a briefet: :campaign_name',
+    ],
+    'handoff_reminder_sent_film' => [
+        'title' => 'A forgatás holnap esedékes',
+        'body' => 'Nyisd meg a briefet: :campaign_name',
+    ],
+    'handoff_reminder_sent_upload' => [
+        'title' => 'A feltöltés holnap esedékes',
+        'body' => 'Nyisd meg a briefet: :campaign_name',
+    ],
+    'handoff_ack_overdue' => [
+        'title' => 'Kérjük, erősítsd meg a briefet',
+        'body' => 'A határidő lejárt: :campaign_name',
+    ],
 ];

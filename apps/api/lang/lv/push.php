@@ -81,4 +81,32 @@ return [
         'title' => 'Savienojums ar aģentūru beidzies',
         'body' => 'Savienojums beidzies: :counterparty_name',
     ],
+    'handoff_brief_sent' => [
+        'title' => 'Jūsu brīfs ir gatavs',
+        'body' => 'Atveriet brīfu: :campaign_name',
+    ],
+    'handoff_brief_updated' => [
+        'title' => 'Jūsu brīfs ir atjaunināts',
+        'body' => 'Apskatiet to: :campaign_name',
+    ],
+    'handoff_reminder_sent' => [
+        'title' => 'Atgādinājums',
+        'body' => 'Atveriet brīfu: :campaign_name',
+    ],
+    'handoff_reminder_sent_ack' => [
+        'title' => 'Apstipriniet brīfu līdz rītdienai',
+        'body' => 'Atveriet brīfu: :campaign_name',
+    ],
+    'handoff_reminder_sent_film' => [
+        'title' => 'Filmēšanas termiņš ir rīt',
+        'body' => 'Atveriet brīfu: :campaign_name',
+    ],
+    'handoff_reminder_sent_upload' => [
+        'title' => 'Augšupielādes termiņš ir rīt',
+        'body' => 'Atveriet brīfu: :campaign_name',
+    ],
+    'handoff_ack_overdue' => [
+        'title' => 'Lūdzu, apstipriniet brīfu',
+        'body' => 'Termiņš ir beidzies: :campaign_name',
+    ],
 ];

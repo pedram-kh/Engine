@@ -186,7 +186,11 @@ describe('NotificationPreferencesPage', () => {
     await flushPromises()
     const onTypes = on.findAll('[data-test^="prefs-type-"]').map((w) => w.attributes('data-test'))
     expect(onTypes).toContain('prefs-type-assignment.not_selected')
-    expect(onTypes).toHaveLength(offTypes.length + 1)
+    // PL-6.2: "not selected" plus the four creator rows of the brief (brief, update, reminder, overdue).
+    expect(onTypes).toContain('prefs-type-handoff.brief_sent')
+    expect(onTypes).toContain('prefs-type-handoff.reminder_sent')
+    expect(offTypes.filter((t) => t?.includes('handoff.'))).toEqual([])
+    expect(onTypes).toHaveLength(offTypes.length + 5)
     on.unmount()
 
     const agency = mountPage('agency_user', { ...ALL_FLAGS, handoff: true })

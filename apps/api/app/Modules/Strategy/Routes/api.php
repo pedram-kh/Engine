@@ -8,6 +8,7 @@ use App\Modules\Strategy\Http\Controllers\CompletionController;
 use App\Modules\Strategy\Http\Controllers\ConceptController;
 use App\Modules\Strategy\Http\Controllers\ConceptImageController;
 use App\Modules\Strategy\Http\Controllers\ConceptLinkController;
+use App\Modules\Strategy\Http\Controllers\HandoffController;
 use App\Modules\Strategy\Http\Controllers\MatrixController;
 use App\Modules\Strategy\Http\Controllers\PersonaController;
 use App\Modules\Strategy\Http\Controllers\ScriptController;
@@ -81,6 +82,14 @@ Route::middleware(['auth:web', 'tenancy.agency', 'tenancy'])
         Route::post('creators/not-selected', [WaveCreatorController::class, 'notSelectedMany'])->withTrashed()->name('waves.strategy.creators.not-selected.many');
         Route::post('creators/{slot}/not-selected', [WaveCreatorController::class, 'notSelected'])->withTrashed()->name('waves.strategy.creators.not-selected');
         Route::post('creators/{slot}/replace', [WaveCreatorController::class, 'replace'])->withTrashed()->name('waves.strategy.creators.replace');
+        // PL-6.2 — sending the brief. The hand-off flag and the four before it (404). Literal `handoff` BEFORE nothing: no `{slot}` clash.
+        Route::get('handoff', [HandoffController::class, 'settings'])->withTrashed()->name('waves.strategy.handoff.settings');
+        Route::patch('handoff', [HandoffController::class, 'updateSettings'])->withTrashed()->name('waves.strategy.handoff.settings.update');
+        Route::get('creators/{slot}/brief/preview', [HandoffController::class, 'preview'])->withTrashed()->name('waves.strategy.creators.brief.preview');
+        Route::post('creators/{slot}/brief', [HandoffController::class, 'send'])->withTrashed()->name('waves.strategy.creators.brief.send');
+        Route::post('creators/{slot}/brief/resend', [HandoffController::class, 'resend'])->withTrashed()->name('waves.strategy.creators.brief.resend');
+        Route::post('creators/{slot}/brief/update', [HandoffController::class, 'update'])->withTrashed()->name('waves.strategy.creators.brief.update');
+        Route::patch('creators/{slot}/brief/dates', [HandoffController::class, 'changeDates'])->withTrashed()->name('waves.strategy.creators.brief.dates');
         Route::delete('creators/{slot}', [WaveCreatorController::class, 'destroy'])->withTrashed()->name('waves.strategy.creators.destroy');
         Route::get('creators/{slot}/decisions', [WaveCreatorController::class, 'decisionHistory'])->withTrashed()->name('waves.strategy.creators.decisions');
         Route::post('creators/{slot}/decisions', [WaveCreatorController::class, 'decide'])->withTrashed()->name('waves.strategy.creators.decide');

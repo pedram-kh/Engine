@@ -27,6 +27,12 @@ final class StrategyRuleViolation extends RuntimeException
         parent::__construct($title);
     }
 
+    /** PL-6.2 Q1: the client's answer on a creator, or on a script version, that was already sent to the creator. */
+    public static function answerLockedAfterSend(): self
+    {
+        return new self('answer.locked_after_send', 'This was already sent to the creator, so it can no longer be changed here.', 409);
+    }
+
     public static function brandArchived(): self
     {
         return new self('wave.brand_archived', 'An archived brand is read-only; restore it before changing its waves.');

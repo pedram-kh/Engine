@@ -81,4 +81,32 @@ return [
         'title' => 'Conexión con la agencia finalizada',
         'body' => 'Conexión finalizada: :counterparty_name',
     ],
+    'handoff_brief_sent' => [
+        'title' => 'Tu briefing está listo',
+        'body' => 'Abre tu briefing: :campaign_name',
+    ],
+    'handoff_brief_updated' => [
+        'title' => 'Tu briefing se ha actualizado',
+        'body' => 'Échale un vistazo: :campaign_name',
+    ],
+    'handoff_reminder_sent' => [
+        'title' => 'Recordatorio',
+        'body' => 'Abre tu briefing: :campaign_name',
+    ],
+    'handoff_reminder_sent_ack' => [
+        'title' => 'Confirma tu briefing antes de mañana',
+        'body' => 'Abre tu briefing: :campaign_name',
+    ],
+    'handoff_reminder_sent_film' => [
+        'title' => 'El rodaje vence mañana',
+        'body' => 'Abre tu briefing: :campaign_name',
+    ],
+    'handoff_reminder_sent_upload' => [
+        'title' => 'La subida vence mañana',
+        'body' => 'Abre tu briefing: :campaign_name',
+    ],
+    'handoff_ack_overdue' => [
+        'title' => 'Por favor, confirma tu briefing',
+        'body' => 'La fecha ya ha pasado: :campaign_name',
+    ],
 ];

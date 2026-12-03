@@ -47,7 +47,12 @@
       "assignment_not_selected": "Önt nem választották ki erre a kampányra: {campaign_name}.",
       "wave_client_answer_recorded": "Az ügyfél válaszolt egy hullámra.",
       "wave_client_comment_posted": "Az ügyfél hozzászólt egy hullámhoz.",
-      "wave_client_answer_card_not_moved": "Egy ügyfélválasz nem mozgatta el az alkotó kártyáját, mert az már túl van a Kiválasztva állapoton."
+      "wave_client_answer_card_not_moved": "Egy ügyfélválasz nem mozgatta el az alkotó kártyáját, mert az már túl van a Kiválasztva állapoton.",
+      "handoff_brief_sent": "A(z) {campaign_name} kampányhoz tartozó briefed elkészült.",
+      "handoff_brief_updated": "A(z) {campaign_name} kampányhoz tartozó briefed frissült.",
+      "handoff_reminder_sent": "A(z) {campaign_name} egyik határideje holnap van.",
+      "handoff_ack_overdue": "Kérjük, erősítsd meg a(z) {campaign_name} briefjét: a határidő lejárt.",
+      "handoff_agency_alert": "Egy brief a figyelmedet igényli."
     },
     "preferences": {
       "title": "Nemtification settings",
@@ -102,7 +107,11 @@
         "assignment_not_selected": "Nem választottak ki egy kampányra",
         "wave_client_answer_recorded": "Az ügyfél válaszol egy hullámra",
         "wave_client_comment_posted": "Az ügyfél hozzászól egy hullámhoz",
-        "wave_client_answer_card_not_moved": "Egy ügyfélválasz nem tud alkotói kártyát mozgatni"
+        "wave_client_answer_card_not_moved": "Egy ügyfélválasz nem tud alkotói kártyát mozgatni",
+        "handoff_brief_sent": "A briefed elkészült",
+        "handoff_brief_updated": "A briefed frissült",
+        "handoff_reminder_sent": "Emlékeztető a határidő előtti napon",
+        "handoff_ack_overdue": "A briefet nem erősítették meg időben"
       }
     },
     "push": {

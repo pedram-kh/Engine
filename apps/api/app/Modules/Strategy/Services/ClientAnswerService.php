@@ -11,6 +11,7 @@ use App\Modules\Identity\Models\User;
 use App\Modules\Strategy\Enums\ConceptStatus;
 use App\Modules\Strategy\Enums\CreatorDecisionStatus;
 use App\Modules\Strategy\Enums\ScriptStatus;
+use App\Modules\Strategy\Handoff\HandoffLock;
 use App\Modules\Strategy\Models\WaveClientAnswer;
 use App\Modules\Strategy\Models\WaveConceptVersion;
 use App\Modules\Strategy\Models\WaveScriptVersion;
@@ -136,6 +137,9 @@ final class ClientAnswerService
                 return ['answer' => $early, 'written' => false, 'board' => ['moved' => false, 'card_not_moved' => null]];
             }
 
+            // PL-6.2 Q1: once the brief is sent the client's answer on this creator is locked (inside the wave lock).
+            HandoffLock::assertCreatorAnswerOpen($slot->id);
+
             $current = ClientAnswers::currentCreatorAnswer($slot->id);
             if ($this->isNoOp($current, $status, $actor, ($legacy = ClientAnswers::creatorNewest($slot->id)) === null || $legacy->status !== CreatorDecisionStatus::Approved)) {
                 return ['answer' => $current, 'written' => false, 'board' => ['moved' => false, 'card_not_moved' => null]];
@@ -190,6 +194,9 @@ final class ClientAnswerService
             if ($actor->isClient() && $latest !== $versionNumber) {
                 throw StrategyRuleViolation::scriptVersionChanged($latest);
             }
+
+            // PL-6.2 Q1: a script version that is part of a sent brief takes no new answer (a NEWER version still can).
+            HandoffLock::assertScriptVersionAnswerOpen($version->id);
 
             $current = ClientAnswers::currentScriptAnswer($version->id);
             if ($this->isNoOp($current, $status, $actor, ! in_array($script->status, [ScriptStatus::Approved, ScriptStatus::ChangesRequested], true))) {

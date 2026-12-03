@@ -29,6 +29,14 @@ function removeCreatorFromEveryWave(int $creatorId): void
     $scripts = DB::table('wave_scripts')->whereIn('wave_creator_id', $slots)->pluck('id')->all();
     $versions = DB::table('wave_script_versions')->whereIn('script_id', $scripts)->pluck('id')->all();
 
+    // PL-6.2: the hand-off rows hang on the slot and its scripts, so they go first.
+    $briefs = DB::table('handoff_briefs')->whereIn('wave_creator_id', $slots)->pluck('id')->all();
+    $briefVersions = DB::table('handoff_brief_versions')->whereIn('brief_id', $briefs)->pluck('id')->all();
+    DB::table('handoff_brief_version_scripts')->whereIn('version_id', $briefVersions)->delete();
+    DB::table('handoff_brief_versions')->whereIn('id', $briefVersions)->delete();
+    DB::table('handoff_brief_reminders')->whereIn('brief_id', $briefs)->delete();
+    DB::table('handoff_briefs')->whereIn('id', $briefs)->delete();
+
     DB::table('wave_script_decisions')->whereIn('version_id', $versions)->delete();
     DB::table('wave_strategy_notes')->whereIn('script_id', $scripts)->delete();
     DB::table('wave_script_versions')->whereIn('id', $versions)->delete();

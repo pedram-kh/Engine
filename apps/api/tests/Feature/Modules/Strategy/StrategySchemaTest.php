@@ -104,6 +104,11 @@ it('P1: the strategy migrations run down and up again, PL-3.2b ones included (an
         '2026_12_02_100002_create_wave_client_answers_table',
         '2026_12_02_100003_create_agency_activity_mail_marks_table',
         '2026_12_02_100004_add_parent_note_id_to_wave_strategy_notes',
+        // PL-6.2: the hand-off tables point at the slots, the scripts and the script versions, so they go down first and come up last.
+        '2026_12_03_100000_create_wave_handoff_settings_table',
+        '2026_12_03_100001_create_handoff_briefs_table',
+        '2026_12_03_100002_create_handoff_brief_versions_tables',
+        '2026_12_03_100003_create_handoff_brief_reminders_table',
     ];
     $new = ['wave_market_script_languages', 'wave_script_lines', 'wave_script_line_texts', 'wave_script_broll', 'wave_script_images', 'wave_script_versions', 'wave_script_version_images', 'wave_script_decisions', 'wave_copies', 'wave_copy_images'];
     foreach ($new as $table) {

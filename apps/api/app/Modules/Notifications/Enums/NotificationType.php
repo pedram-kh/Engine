@@ -72,6 +72,15 @@ enum NotificationType: string
     // PL-6.1 — the creator is told they were not selected (a wave campaign, hand-off flag on). In-app, mail and push; the preference
     // entry on the web exists only while all five flags are on.
     case AssignmentNotSelected = 'assignment.not_selected';
+    // PL-6.2 — sending the brief. Creator-facing: `brief_sent` (in-app, mail, push: "your brief is ready", the first thing an accepted
+    // applicant is told), `brief_updated` (in-app, push: "Send update" and "Change dates"), `reminder_sent` (in-app and push ONLY, the
+    // day before a date: no mail path exists in code), `ack_overdue` (in-app, mail, push). Agency-facing: `agency_alert` (in-app only,
+    // when a person is needed: not acknowledged in time, a decline). All are behind the hand-off flag.
+    case HandoffBriefSent = 'handoff.brief_sent';
+    case HandoffBriefUpdated = 'handoff.brief_updated';
+    case HandoffReminderSent = 'handoff.reminder_sent';
+    case HandoffAckOverdue = 'handoff.ack_overdue';
+    case HandoffAgencyAlert = 'handoff.agency_alert';
     case AssignmentCancelled = 'assignment.cancelled';
 
     // Forward payment verbs (deferred-S10 escrow alerts — drop-in, D-5).

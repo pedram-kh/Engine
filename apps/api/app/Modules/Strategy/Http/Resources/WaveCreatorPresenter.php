@@ -10,6 +10,7 @@ use App\Modules\Campaigns\Models\AssignmentCandidateMarker;
 use App\Modules\Campaigns\Models\Campaign;
 use App\Modules\Strategy\Enums\CreatorDecisionStatus;
 use App\Modules\Strategy\Features\HandoffEnabled;
+use App\Modules\Strategy\Handoff\HandoffPresenter;
 use App\Modules\Strategy\Models\WaveCreator;
 use App\Modules\Strategy\Models\WaveCreatorDecision;
 use App\Modules\Strategy\Models\WavePersona;
@@ -59,6 +60,13 @@ final class WaveCreatorPresenter
             ? AssignmentCandidateMarker::query()->whereIn('assignment_id', $assignments->pluck('id')->all())->where('hidden', true)->whereNull('revealed_at')->pluck('assignment_id')->all()
             : [];
 
+        // PL-6.2: the `handoff` node of every slot (ready or why not; once sent, where it stands). Flag on only.
+        $handoff = [];
+        if (HandoffEnabled::active()) {
+            $slots->loadMissing('creator.user');
+            $handoff = HandoffPresenter::forWave($wave, $slots, $assignments, $decisions);
+        }
+
         $noteCounts = NoteService::creatorCounts($wave);
         $marketRows = [];
         $marketStates = [];
@@ -84,7 +92,8 @@ final class WaveCreatorPresenter
                     'decision' => $latest === null ? null : self::decision($latest),
                     'decision_count' => $history->count(),
                     'board' => $card === null ? null : ['column' => $card->column?->name, 'stage' => $card->column?->stage_key],
-                ] + ($assignment !== null && in_array($assignment->id, $notToldIds, true) ? ['not_told_yet' => true] : []);
+                ] + ($assignment !== null && in_array($assignment->id, $notToldIds, true) ? ['not_told_yet' => true] : [])
+                    + ($handoff === [] ? [] : ['handoff' => $handoff[$slot->id]]);
                 $forState[] = ['status' => $derived['status'], 'approved' => $latest?->status === CreatorDecisionStatus::Approved];
             }
 

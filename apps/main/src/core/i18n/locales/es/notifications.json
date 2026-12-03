@@ -47,7 +47,12 @@
       "assignment_not_selected": "No has sido seleccionado para esta campaña: {campaign_name}.",
       "wave_client_answer_recorded": "El cliente ha respondido en una oleada.",
       "wave_client_comment_posted": "El cliente ha comentado en una oleada.",
-      "wave_client_answer_card_not_moved": "Una respuesta del cliente no movió la tarjeta de un creador, porque ya está más allá de Seleccionado."
+      "wave_client_answer_card_not_moved": "Una respuesta del cliente no movió la tarjeta de un creador, porque ya está más allá de Seleccionado.",
+      "handoff_brief_sent": "Tu briefing para {campaign_name} está listo.",
+      "handoff_brief_updated": "Tu briefing para {campaign_name} se ha actualizado.",
+      "handoff_reminder_sent": "Una fecha de {campaign_name} es mañana.",
+      "handoff_ack_overdue": "Por favor, confirma tu briefing de {campaign_name}: la fecha ya ha pasado.",
+      "handoff_agency_alert": "Un briefing necesita tu atención."
     },
     "preferences": {
       "title": "Configuración de notificaciones",
@@ -102,7 +107,11 @@
         "assignment_not_selected": "No te han seleccionado para una campaña",
         "wave_client_answer_recorded": "El cliente responde en una oleada",
         "wave_client_comment_posted": "El cliente comenta en una oleada",
-        "wave_client_answer_card_not_moved": "Una respuesta del cliente no puede mover la tarjeta de un creador"
+        "wave_client_answer_card_not_moved": "Una respuesta del cliente no puede mover la tarjeta de un creador",
+        "handoff_brief_sent": "Tu briefing está listo",
+        "handoff_brief_updated": "Tu briefing se ha actualizado",
+        "handoff_reminder_sent": "Un recordatorio el día antes de una fecha",
+        "handoff_ack_overdue": "Tu briefing no se confirmó a tiempo"
       }
     },
     "push": {

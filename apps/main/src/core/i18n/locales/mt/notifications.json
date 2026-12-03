@@ -47,7 +47,12 @@
       "assignment_not_selected": "Ma ntgħażiltx għal din il-kampanja: {campaign_name}.",
       "wave_client_answer_recorded": "Il-klijent wieġeb fuq mewġa.",
       "wave_client_comment_posted": "Il-klijent ikkummenta fuq mewġa.",
-      "wave_client_answer_card_not_moved": "Tweġiba tal-klijent ma ċaqalqitx il-kard ta' kreatur, għax diġà hi lil hinn minn \"Magħżul\"."
+      "wave_client_answer_card_not_moved": "Tweġiba tal-klijent ma ċaqalqitx il-kard ta' kreatur, għax diġà hi lil hinn minn \"Magħżul\".",
+      "handoff_brief_sent": "Il-brief tiegħek għal {campaign_name} lest.",
+      "handoff_brief_updated": "Il-brief tiegħek għal {campaign_name} ġie aġġornat.",
+      "handoff_reminder_sent": "Data għal {campaign_name} hija għada.",
+      "handoff_ack_overdue": "Jekk jogħġbok ikkonferma l-brief tiegħek għal {campaign_name}: id-data għaddiet.",
+      "handoff_agency_alert": "Brief jeħtieġ l-attenzjoni tiegħek."
     },
     "preferences": {
       "title": "Letification settings",
@@ -102,7 +107,11 @@
         "assignment_not_selected": "Ma ntgħażiltx għal kampanja",
         "wave_client_answer_recorded": "Il-klijent iwieġeb fuq mewġa",
         "wave_client_comment_posted": "Il-klijent jikkummenta fuq mewġa",
-        "wave_client_answer_card_not_moved": "Tweġiba tal-klijent ma tistax iċċaqlaq kard ta' kreatur"
+        "wave_client_answer_card_not_moved": "Tweġiba tal-klijent ma tistax iċċaqlaq kard ta' kreatur",
+        "handoff_brief_sent": "Il-brief tiegħek lest",
+        "handoff_brief_updated": "Il-brief tiegħek ġie aġġornat",
+        "handoff_reminder_sent": "Tfakkira l-jum ta' qabel data",
+        "handoff_ack_overdue": "Il-brief ma ġiex ikkonfermat fil-ħin"
       }
     },
     "push": {

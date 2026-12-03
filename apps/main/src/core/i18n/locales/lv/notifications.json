@@ -47,7 +47,12 @@
       "assignment_not_selected": "Jūs netikāt izvēlēts šai kampaņai: {campaign_name}.",
       "wave_client_answer_recorded": "Klients atbildēja par vilni.",
       "wave_client_comment_posted": "Klients komentēja vilni.",
-      "wave_client_answer_card_not_moved": "Klienta atbilde nepārvietoja satura veidotāja karti, jo tā jau ir tālāk par “Izvēlēts”."
+      "wave_client_answer_card_not_moved": "Klienta atbilde nepārvietoja satura veidotāja karti, jo tā jau ir tālāk par “Izvēlēts”.",
+      "handoff_brief_sent": "Jūsu brīfs kampaņai {campaign_name} ir gatavs.",
+      "handoff_brief_updated": "Jūsu brīfs kampaņai {campaign_name} ir atjaunināts.",
+      "handoff_reminder_sent": "Kampaņas {campaign_name} termiņš ir rīt.",
+      "handoff_ack_overdue": "Lūdzu, apstipriniet brīfu kampaņai {campaign_name}: termiņš ir beidzies.",
+      "handoff_agency_alert": "Kādam brīfam nepieciešama jūsu uzmanība."
     },
     "preferences": {
       "title": "Nētification settings",
@@ -102,7 +107,11 @@
         "assignment_not_selected": "Jūs neizvēlēja kampaņai",
         "wave_client_answer_recorded": "Klients atbild par vilni",
         "wave_client_comment_posted": "Klients komentē vilni",
-        "wave_client_answer_card_not_moved": "Klienta atbilde nevar pārvietot satura veidotāja karti"
+        "wave_client_answer_card_not_moved": "Klienta atbilde nevar pārvietot satura veidotāja karti",
+        "handoff_brief_sent": "Jūsu brīfs ir gatavs",
+        "handoff_brief_updated": "Jūsu brīfs ir atjaunināts",
+        "handoff_reminder_sent": "Atgādinājums dienu pirms termiņa",
+        "handoff_ack_overdue": "Brīfs netika apstiprināts laikā"
       }
     },
     "push": {

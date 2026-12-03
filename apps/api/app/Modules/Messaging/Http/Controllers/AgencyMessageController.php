@@ -83,6 +83,8 @@ final class AgencyMessageController
                     'assignment_id' => $thread->assignment?->ulid,
                     'status' => $thread->assignment?->status->value,
                     'creator' => [
+                        // PL-6.2 C1: the creator's ulid, so the page can open the direct chat of a candidate who was accepted and not told yet.
+                        'id' => $thread->assignment?->creator?->ulid,
                         'display_name' => $thread->assignment?->creator?->display_name,
                         'is_erased' => $thread->assignment?->creator?->isErased() ?? false,
                     ],

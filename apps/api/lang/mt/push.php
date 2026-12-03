@@ -81,4 +81,32 @@ return [
         'title' => 'Il-konnessjoni mal-aġenzija ntemmet',
         'body' => 'Konnessjoni mitmuma: :counterparty_name',
     ],
+    'handoff_brief_sent' => [
+        'title' => 'Il-brief tiegħek lest',
+        'body' => 'Iftaħ il-brief tiegħek: :campaign_name',
+    ],
+    'handoff_brief_updated' => [
+        'title' => 'Il-brief tiegħek ġie aġġornat',
+        'body' => 'Ħares lejh: :campaign_name',
+    ],
+    'handoff_reminder_sent' => [
+        'title' => 'Tfakkira',
+        'body' => 'Iftaħ il-brief tiegħek: :campaign_name',
+    ],
+    'handoff_reminder_sent_ack' => [
+        'title' => 'Ikkonferma l-brief tiegħek sa għada',
+        'body' => 'Iftaħ il-brief tiegħek: :campaign_name',
+    ],
+    'handoff_reminder_sent_film' => [
+        'title' => 'Il-iffilmjar huwa dovut għada',
+        'body' => 'Iftaħ il-brief tiegħek: :campaign_name',
+    ],
+    'handoff_reminder_sent_upload' => [
+        'title' => 'It-tagħbija hija dovuta għada',
+        'body' => 'Iftaħ il-brief tiegħek: :campaign_name',
+    ],
+    'handoff_ack_overdue' => [
+        'title' => 'Jekk jogħġbok ikkonferma l-brief tiegħek',
+        'body' => 'Id-data għaddiet: :campaign_name',
+    ],
 ];

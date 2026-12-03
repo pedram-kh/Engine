@@ -81,4 +81,32 @@ return [
         'title' => 'Conexiunea cu agenția s-a încheiat',
         'body' => 'Conexiune încheiată: :counterparty_name',
     ],
+    'handoff_brief_sent' => [
+        'title' => 'Briefingul tău este gata',
+        'body' => 'Deschide briefingul: :campaign_name',
+    ],
+    'handoff_brief_updated' => [
+        'title' => 'Briefingul tău a fost actualizat',
+        'body' => 'Aruncă o privire: :campaign_name',
+    ],
+    'handoff_reminder_sent' => [
+        'title' => 'Memento',
+        'body' => 'Deschide briefingul: :campaign_name',
+    ],
+    'handoff_reminder_sent_ack' => [
+        'title' => 'Confirmă briefingul până mâine',
+        'body' => 'Deschide briefingul: :campaign_name',
+    ],
+    'handoff_reminder_sent_film' => [
+        'title' => 'Filmarea este scadentă mâine',
+        'body' => 'Deschide briefingul: :campaign_name',
+    ],
+    'handoff_reminder_sent_upload' => [
+        'title' => 'Încărcarea este scadentă mâine',
+        'body' => 'Deschide briefingul: :campaign_name',
+    ],
+    'handoff_ack_overdue' => [
+        'title' => 'Te rugăm să confirmi briefingul',
+        'body' => 'Data a trecut: :campaign_name',
+    ],
 ];

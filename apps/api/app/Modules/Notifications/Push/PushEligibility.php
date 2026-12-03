@@ -39,6 +39,11 @@ final class PushEligibility
         NotificationType::AssignmentCompletedOnApproval,
         NotificationType::AssignmentOfferEdited,
         NotificationType::AssignmentNotSelected,
+        // PL-6.2: the brief, its update, the reminders and the overdue notice (the agency alert has no push: no agency app).
+        NotificationType::HandoffBriefSent,
+        NotificationType::HandoffBriefUpdated,
+        NotificationType::HandoffReminderSent,
+        NotificationType::HandoffAckOverdue,
         NotificationType::AssignmentManuallyVerified,
         NotificationType::MessageReceivedByCreator,
         NotificationType::MessageRelationshipReceivedByCreator,
