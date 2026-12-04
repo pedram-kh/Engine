@@ -796,6 +796,20 @@ jobs:
         ports:
           - 1025:1025
           - 8025:8025
+      # PL-6.3: a real object store for the footage suite (a browser upload cannot work on the local disk). MinIO answers browsers
+      # from any origin by default, which is what the browser's direct PUT of a part needs here.
+      minio:
+        image: bitnamilegacy/minio:latest
+        env:
+          MINIO_ROOT_USER: minioadmin
+          MINIO_ROOT_PASSWORD: minioadmin
+        ports:
+          - 9000:9000
+        options: >-
+          --health-cmd "curl -fsS http://127.0.0.1:9000/minio/health/live"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
     env:
       APP_ENV: local
       APP_DEBUG: 'true'
@@ -968,6 +982,33 @@ jobs:
           CATALYST_PORTAL_API_PORT: '8000'
           MEDIA_DISK_DRIVER: local
         run: pnpm exec playwright test --config playwright.pl62.config.ts
+
+      # PL-6.3: the creator's footage (upload, interrupted upload that resumes, replace, submit, review, re-film, board mark, who may look,
+      # the flag matrix) on the throwaway database `pl63_e2e` and the MinIO service above.
+      - name: Create the throwaway database for the PL-6.3 suite
+        env:
+          PGPASSWORD: catalyst
+        run: psql -h 127.0.0.1 -U catalyst -d catalyst -c "CREATE DATABASE pl63_e2e"
+
+      - name: Migrate the PL-6.3 throwaway database
+        working-directory: apps/api
+        env:
+          DB_DATABASE: pl63_e2e
+        run: php artisan migrate --force
+
+      - name: Create the media bucket in MinIO
+        env:
+          AWS_ENDPOINT_URL: http://127.0.0.1:9000
+        run: aws s3 mb s3://catalyst-engine-media
+
+      - name: Run Playwright tests (PL-6.3 footage)
+        working-directory: apps/portal
+        env:
+          DB_DATABASE: pl63_e2e
+          CATALYST_PORTAL_API_PORT: '8000'
+          AWS_ENDPOINT_URL: http://127.0.0.1:9000
+          AWS_USE_PATH_STYLE_ENDPOINT: 'true'
+        run: pnpm exec playwright test --config playwright.pl63.config.ts
 
       - name: Upload Playwright report
         if: always()

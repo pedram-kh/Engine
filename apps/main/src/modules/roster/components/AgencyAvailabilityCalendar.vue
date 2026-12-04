@@ -158,6 +158,13 @@ function barColor(occurrence: AgencyAvailabilityOccurrenceResource): string {
   return occurrence.attributes.block_type === 'hard' ? 'error' : 'warning'
 }
 
+/** What is written IN the day cell. The information band says "all day" with its colour; the full text stays in the title. */
+function cellLabel(entry: DayEntry): string {
+  return isInfoEntry(entry)
+    ? t('availability.agencyKind.campaign_work')
+    : barLabel(entry.occurrence)
+}
+
 function barLabel(occurrence: AgencyAvailabilityOccurrenceResource): string {
   // PL-6.2: another agency reads dates and "working on another campaign" only (never whose, never what).
   const kindLabel =
@@ -259,7 +266,7 @@ watch([year, month, zone, () => props.creatorUlid], () => void load(), { immedia
             :title="barLabel(entry.occurrence)"
           >
             <span v-if="showsLabel(entry, cell.date)" class="availability-bar__label">{{
-              barLabel(entry.occurrence)
+              cellLabel(entry)
             }}</span>
           </span>
 
