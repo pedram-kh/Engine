@@ -190,9 +190,12 @@ final class MessageService
         return count($rows);
     }
 
-    public function unreadCountForUser(MessageThread $thread, User $user): int
+    public function unreadCountForUser(MessageThread $thread, User $user, bool $humanOnly = false): int
     {
-        return $this->unreadQuery($thread, $user)->count();
+        $query = $this->unreadQuery($thread, $user);
+
+        // F7b: the campaign Messages tab counts what a person wrote; system lines are not a preview and are not "new" there.
+        return ($humanOnly ? $query->where('messages.kind', '!=', MessageKind::System->value) : $query)->count();
     }
 
     /**

@@ -26,6 +26,7 @@ use App\Modules\Strategy\Support\WaveWording;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Gate;
 use RuntimeException;
 
@@ -75,26 +76,28 @@ final class AgencyMessageController
             ->orderByDesc('id')
             ->get();
 
-        return response()->json([
-            'data' => $threads->map(fn (MessageThread $thread): array => [
-                'id' => $thread->ulid,
-                'type' => 'message_thread',
-                'attributes' => [
-                    'assignment_id' => $thread->assignment?->ulid,
-                    'status' => $thread->assignment?->status->value,
-                    'creator' => [
-                        // PL-6.2 C1: the creator's ulid, so the page can open the direct chat of a candidate who was accepted and not told yet.
-                        'id' => $thread->assignment?->creator?->ulid,
-                        'display_name' => $thread->assignment?->creator?->display_name,
-                        'is_erased' => $thread->assignment?->creator?->isErased() ?? false,
-                    ],
-                    'last_message_at' => $thread->last_message_at?->toIso8601String(),
-                    'last_message_preview' => $this->preview($thread->latestMessageWithTrashed),
-                    'last_message_is_deleted' => $thread->latestMessageWithTrashed?->deleted_at !== null,
-                    'unread_count' => $this->messages->unreadCountForUser($thread, $viewer),
+        $rows = $threads->map(fn (MessageThread $thread): array => [
+            'id' => $thread->ulid,
+            'type' => 'message_thread',
+            'attributes' => [
+                'assignment_id' => $thread->assignment?->ulid,
+                'status' => $thread->assignment?->status->value,
+                'creator' => [
+                    // PL-6.2 C1: the creator's ulid, so the page can open the direct chat of a candidate who was accepted and not told yet.
+                    'id' => $thread->assignment?->creator?->ulid,
+                    'display_name' => $thread->assignment?->creator?->display_name,
+                    'is_erased' => $thread->assignment?->creator?->isErased() ?? false,
                 ],
-            ])->all(),
-        ]);
+                'last_message_at' => $thread->last_message_at?->toIso8601String(),
+                'last_message_preview' => $this->preview($thread->latestMessageWithTrashed),
+                'last_message_is_deleted' => $thread->latestMessageWithTrashed?->deleted_at !== null,
+                // PL-6.2 F7b: what the row says it counts is what it counts: messages from people. The system lines the thread opens
+                // with ("invited", "brief sent") are not drawn as a preview, so they must not make a "1" beside "No messages yet".
+                'unread_count' => $this->messages->unreadCountForUser($thread, $viewer, humanOnly: WaveWording::applies($campaign)),
+            ],
+        ])->all();
+
+        return response()->json(['data' => [...$rows, ...$this->untoldRows($campaign, $threads)]]);
     }
 
     public function index(Request $request, Agency $agency, Campaign $campaign, CampaignAssignment $assignment): JsonResponse
@@ -213,6 +216,46 @@ final class AgencyMessageController
     public function destroy(Request $request, Agency $agency, Campaign $campaign, CampaignAssignment $assignment, string $message): JsonResponse
     {
         return $this->deleteMessageResponse($request, $this->reviseThread($agency, $campaign, $assignment), $message);
+    }
+
+    /**
+     * PL-6.2 F7a: on a wave campaign an applicant who was accepted and not told yet has no assignment thread (the creator cannot see
+     * the offer), so the thread list alone never names her. She gets a row of her own; opening it writes to the direct conversation.
+     *
+     * @param  Collection<int, MessageThread>  $threads
+     * @return array<int, array<string, mixed>>
+     */
+    private function untoldRows(Campaign $campaign, Collection $threads): array
+    {
+        if (! WaveWording::applies($campaign)) {
+            return [];
+        }
+
+        $assignments = CampaignAssignment::query()
+            ->where('campaign_id', $campaign->id)
+            ->whereIn('id', AssignmentCandidateMarker::query()->where('hidden', true)->whereNull('revealed_at')->select('assignment_id'))
+            ->whereNotIn('id', $threads->pluck('assignment_id')->filter()->all())
+            ->with('creator:id,ulid,display_name,erased_at')
+            ->orderBy('id')
+            ->get();
+
+        return $assignments->map(fn (CampaignAssignment $a): array => [
+            'id' => 'untold-'.$a->ulid,
+            'type' => 'message_thread',
+            'attributes' => [
+                'assignment_id' => $a->ulid,
+                'status' => $a->status->value,
+                'creator' => [
+                    'id' => $a->creator?->ulid,
+                    'display_name' => $a->creator?->display_name,
+                    'is_erased' => $a->creator?->isErased() ?? false,
+                ],
+                'last_message_at' => null,
+                'last_message_preview' => null,
+                'last_message_is_deleted' => false,
+                'unread_count' => 0,
+            ],
+        ])->values()->all();
     }
 
     private function reviseThread(Agency $agency, Campaign $campaign, CampaignAssignment $assignment): ?MessageThread

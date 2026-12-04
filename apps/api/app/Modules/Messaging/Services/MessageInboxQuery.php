@@ -14,9 +14,12 @@ use App\Modules\Messaging\Enums\MessageKind;
 use App\Modules\Messaging\Models\Message;
 use App\Modules\Messaging\Models\RelationshipMessage;
 use App\Modules\Messaging\Support\ContactMediaUrl;
+use App\Modules\Strategy\Features\HandoffEnabled;
 use Illuminate\Database\Query\Builder;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
+use Laravel\Pennant\Feature;
 
 /**
  * AH-119 A2 — the unified agency inbox: ONE query over both thread tables.
@@ -264,12 +267,14 @@ final class MessageInboxQuery
             ->groupBy('inbox.brand_id');
 
         $counts = $q->get()->keyBy('facet_id');
-        if ($counts->isEmpty()) {
+        // PL-6.2 F7c: a wave campaign has no assignment thread until someone writes, so its brand was never offered.
+        $ids = $counts->keys()->merge($this->waveCampaigns($agency, [], $campaignIds)->pluck('brand_id'))->unique()->filter()->values();
+        if ($ids->isEmpty()) {
             return [];
         }
 
         return Brand::query()->where('agency_id', $agency->id)->withTrashed()
-            ->whereIn('id', $counts->keys()->all())->orderBy('name')->get()
+            ->whereIn('id', $ids->all())->orderBy('name')->get()
             ->map(fn (Brand $b): array => [
                 'id' => $b->ulid,
                 'name' => $b->name,
@@ -293,13 +298,15 @@ final class MessageInboxQuery
             ->groupBy('inbox.campaign_id');
 
         $counts = $q->get()->keyBy('facet_id');
-        if ($counts->isEmpty()) {
+        // PL-6.2 F7c: likewise the wave campaign itself.
+        $ids = $counts->keys()->merge($this->waveCampaigns($agency, $brandIds, [])->pluck('id'))->unique()->values();
+        if ($ids->isEmpty()) {
             return [];
         }
 
         return Campaign::query()->where('agency_id', $agency->id)->withTrashed()
             ->with('brand:id,ulid,color')
-            ->whereIn('id', $counts->keys()->all())->orderBy('name')->get()
+            ->whereIn('id', $ids->all())->orderBy('name')->get()
             ->map(fn (Campaign $c): array => [
                 'id' => $c->ulid,
                 'name' => $c->name,
@@ -307,6 +314,26 @@ final class MessageInboxQuery
                 'brand_id' => $c->brand?->ulid,
                 'unread_threads' => (int) ($counts[$c->id]->unread_threads ?? 0),
             ])->values()->all();
+    }
+
+    /**
+     * PL-6.2 F7c: the agency's live wave campaigns (hand-off on only), so a filter can name a campaign that has no thread yet.
+     * With the flag off, or for normal campaigns, nothing is added: the facets are what they were.
+     *
+     * @param  list<int>  $brandIds
+     * @param  list<int>  $campaignIds
+     * @return Collection<int, Campaign>
+     */
+    private function waveCampaigns(Agency $agency, array $brandIds, array $campaignIds): Collection
+    {
+        if (! Feature::active(HandoffEnabled::NAME)) {
+            return new Collection;
+        }
+
+        return Campaign::query()->where('agency_id', $agency->id)->where('campaign_type', 'for_wave')
+            ->when($brandIds !== [], fn ($q) => $q->whereIn('brand_id', $brandIds))
+            ->when($campaignIds !== [], fn ($q) => $q->whereIn('id', $campaignIds))
+            ->get(['id', 'brand_id']);
     }
 
     /**
