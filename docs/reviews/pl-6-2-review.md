@@ -99,3 +99,8 @@ Neither commit is rewritten (history is already pushed in part); this note is th
 - Reminders are at-most-once (tech-debt row 104); the "Send again" limit is a cache key (row 105).
 - The brief page title under the sticky bar (Pedram's walk) could not be reproduced in a desktop browser: the bar's bottom is at 65 px and the title's top at 130 px at 390 and at 1600, also after arriving from a scrolled page. It may only happen in the native app, which was not run (row 107). The Playwright test F8 checks the title is below the bar.
 - While running the suite alone the Docker engine was stopped by mistake (a process listening on the mail catcher's port belonged to Docker Desktop and was killed together with the walk stack). Docker was restarted, the containers came back with their data, and nothing was lost; the lesson is to stop the walk stack by the PIDs of the processes it started, not by the ports.
+
+## CI on the push (2026-12-04)
+
+- **Run `47273974774` (tip `d988287e`): one red job, `Frontend (lint + typecheck + unit)`.** The failing test was `useShellBack.spec.ts`, "shows on every creator page that is neither a tab nor already carries its own back": the brief page (`creator.assignment.brief`, added earlier in this sprint) draws its own back link but was not in `SHELL_OWN_BACK_ROUTE_NAMES`, so the shell drew a second arrow. I had not run `src/composables` locally (the folders I ran did not include it, and a full suite is not run locally). Fix: the route name joins the "own back" list; the spec is unchanged. All other jobs were green.
+- **`appIconAssets` in CI:** in that run the whole `apps/main` suite ran (463 files, 462 passed, 1 failed, the one above), so the two `appIconAssets` tests passed in CI as in row 106.

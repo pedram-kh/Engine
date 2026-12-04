@@ -50,6 +50,7 @@ export const SHELL_TAB_ROUTE_NAMES: readonly string[] = [
 export const SHELL_OWN_BACK_ROUTE_NAMES: readonly string[] = [
   'creator.job.detail',
   'creator.assignment.detail',
+  'creator.assignment.brief',
   'creator.messages.thread',
 ]
 
