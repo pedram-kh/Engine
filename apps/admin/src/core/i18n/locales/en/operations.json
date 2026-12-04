@@ -93,7 +93,8 @@
           "handoff_brief_sent": "Your brief is ready",
           "handoff_brief_updated": "Your brief was updated",
           "handoff_reminder_sent": "Reminder",
-          "handoff_ack_overdue": "Please acknowledge your brief"
+          "handoff_ack_overdue": "Please acknowledge your brief",
+          "handoff_footage_creator": "Footage news"
         }
       }
     }

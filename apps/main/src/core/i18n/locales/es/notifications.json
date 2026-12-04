@@ -52,7 +52,8 @@
       "handoff_brief_updated": "Tu briefing para {campaign_name} se ha actualizado.",
       "handoff_reminder_sent": "Una fecha de {campaign_name} es mañana.",
       "handoff_ack_overdue": "Por favor, confirma tu briefing de {campaign_name}: la fecha ya ha pasado.",
-      "handoff_agency_alert": "Un briefing necesita tu atención."
+      "handoff_agency_alert": "Un briefing necesita tu atención.",
+      "handoff_footage_creator": "Your footage for {campaign_name} needs your attention."
     },
     "preferences": {
       "title": "Configuración de notificaciones",
@@ -111,7 +112,8 @@
         "handoff_brief_sent": "Tu briefing está listo",
         "handoff_brief_updated": "Tu briefing se ha actualizado",
         "handoff_reminder_sent": "Un recordatorio el día antes de una fecha",
-        "handoff_ack_overdue": "Tu briefing no se confirmó a tiempo"
+        "handoff_ack_overdue": "Tu briefing no se confirmó a tiempo",
+        "handoff_footage_creator": "News about your footage"
       }
     },
     "push": {

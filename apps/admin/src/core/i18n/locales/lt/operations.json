@@ -93,7 +93,8 @@
           "handoff_brief_sent": "Jūsų brifas paruoštas",
           "handoff_brief_updated": "Jūsų brifas atnaujintas",
           "handoff_reminder_sent": "Priminimas",
-          "handoff_ack_overdue": "Prašome patvirtinti brifą"
+          "handoff_ack_overdue": "Prašome patvirtinti brifą",
+          "handoff_footage_creator": "Footage news"
         }
       }
     }

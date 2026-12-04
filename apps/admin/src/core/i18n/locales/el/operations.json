@@ -93,7 +93,8 @@
           "handoff_brief_sent": "Το briefing σας είναι έτοιμο",
           "handoff_brief_updated": "Το briefing σας ενημερώθηκε",
           "handoff_reminder_sent": "Υπενθύμιση",
-          "handoff_ack_overdue": "Παρακαλούμε επιβεβαιώστε το briefing"
+          "handoff_ack_overdue": "Παρακαλούμε επιβεβαιώστε το briefing",
+          "handoff_footage_creator": "Footage news"
         }
       }
     }

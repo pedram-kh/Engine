@@ -93,7 +93,8 @@
           "handoff_brief_sent": "Din brief är klar",
           "handoff_brief_updated": "Din brief har uppdaterats",
           "handoff_reminder_sent": "Påminnelse",
-          "handoff_ack_overdue": "Bekräfta din brief"
+          "handoff_ack_overdue": "Bekräfta din brief",
+          "handoff_footage_creator": "Footage news"
         }
       }
     }

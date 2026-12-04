@@ -93,7 +93,8 @@
           "handoff_brief_sent": "Il-brief tiegħek lest",
           "handoff_brief_updated": "Il-brief tiegħek ġie aġġornat",
           "handoff_reminder_sent": "Tfakkira",
-          "handoff_ack_overdue": "Jekk jogħġbok ikkonferma l-brief tiegħek"
+          "handoff_ack_overdue": "Jekk jogħġbok ikkonferma l-brief tiegħek",
+          "handoff_footage_creator": "Footage news"
         }
       }
     }

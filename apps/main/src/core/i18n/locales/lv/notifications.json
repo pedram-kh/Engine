@@ -52,7 +52,8 @@
       "handoff_brief_updated": "Jūsu brīfs kampaņai {campaign_name} ir atjaunināts.",
       "handoff_reminder_sent": "Kampaņas {campaign_name} termiņš ir rīt.",
       "handoff_ack_overdue": "Lūdzu, apstipriniet brīfu kampaņai {campaign_name}: termiņš ir beidzies.",
-      "handoff_agency_alert": "Kādam brīfam nepieciešama jūsu uzmanība."
+      "handoff_agency_alert": "Kādam brīfam nepieciešama jūsu uzmanība.",
+      "handoff_footage_creator": "Your footage for {campaign_name} needs your attention."
     },
     "preferences": {
       "title": "Nētification settings",
@@ -111,7 +112,8 @@
         "handoff_brief_sent": "Jūsu brīfs ir gatavs",
         "handoff_brief_updated": "Jūsu brīfs ir atjaunināts",
         "handoff_reminder_sent": "Atgādinājums dienu pirms termiņa",
-        "handoff_ack_overdue": "Brīfs netika apstiprināts laikā"
+        "handoff_ack_overdue": "Brīfs netika apstiprināts laikā",
+        "handoff_footage_creator": "News about your footage"
       }
     },
     "push": {

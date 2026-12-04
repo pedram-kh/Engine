@@ -93,7 +93,8 @@
           "handoff_brief_sent": "Je briefing staat klaar",
           "handoff_brief_updated": "Je briefing is bijgewerkt",
           "handoff_reminder_sent": "Herinnering",
-          "handoff_ack_overdue": "Bevestig je briefing alsjeblieft"
+          "handoff_ack_overdue": "Bevestig je briefing alsjeblieft",
+          "handoff_footage_creator": "Footage news"
         }
       }
     }

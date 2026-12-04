@@ -93,7 +93,8 @@
           "handoff_brief_sent": "Tá do bhriefing réidh",
           "handoff_brief_updated": "Nuashonraíodh do bhriefing",
           "handoff_reminder_sent": "Meabhrúchán",
-          "handoff_ack_overdue": "Deimhnigh do bhriefing le do thoil"
+          "handoff_ack_overdue": "Deimhnigh do bhriefing le do thoil",
+          "handoff_footage_creator": "Footage news"
         }
       }
     }

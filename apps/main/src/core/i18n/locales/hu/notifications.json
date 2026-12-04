@@ -52,7 +52,8 @@
       "handoff_brief_updated": "A(z) {campaign_name} kampányhoz tartozó briefed frissült.",
       "handoff_reminder_sent": "A(z) {campaign_name} egyik határideje holnap van.",
       "handoff_ack_overdue": "Kérjük, erősítsd meg a(z) {campaign_name} briefjét: a határidő lejárt.",
-      "handoff_agency_alert": "Egy brief a figyelmedet igényli."
+      "handoff_agency_alert": "Egy brief a figyelmedet igényli.",
+      "handoff_footage_creator": "Your footage for {campaign_name} needs your attention."
     },
     "preferences": {
       "title": "Nemtification settings",
@@ -111,7 +112,8 @@
         "handoff_brief_sent": "A briefed elkészült",
         "handoff_brief_updated": "A briefed frissült",
         "handoff_reminder_sent": "Emlékeztető a határidő előtti napon",
-        "handoff_ack_overdue": "A briefet nem erősítették meg időben"
+        "handoff_ack_overdue": "A briefet nem erősítették meg időben",
+        "handoff_footage_creator": "News about your footage"
       }
     },
     "push": {

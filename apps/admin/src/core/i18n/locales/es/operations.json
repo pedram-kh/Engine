@@ -93,7 +93,8 @@
           "handoff_brief_sent": "Tu briefing está listo",
           "handoff_brief_updated": "Tu briefing se ha actualizado",
           "handoff_reminder_sent": "Recordatorio",
-          "handoff_ack_overdue": "Por favor, confirma tu briefing"
+          "handoff_ack_overdue": "Por favor, confirma tu briefing",
+          "handoff_footage_creator": "Footage news"
         }
       }
     }

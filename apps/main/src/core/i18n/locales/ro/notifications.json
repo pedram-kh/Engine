@@ -52,7 +52,8 @@
       "handoff_brief_updated": "Briefingul tău pentru {campaign_name} a fost actualizat.",
       "handoff_reminder_sent": "O dată pentru {campaign_name} este mâine.",
       "handoff_ack_overdue": "Confirmă briefingul pentru {campaign_name}: data a trecut.",
-      "handoff_agency_alert": "Un briefing necesită atenția ta."
+      "handoff_agency_alert": "Un briefing necesită atenția ta.",
+      "handoff_footage_creator": "Your footage for {campaign_name} needs your attention."
     },
     "preferences": {
       "title": "Setări notificări",
@@ -111,7 +112,8 @@
         "handoff_brief_sent": "Briefingul tău este gata",
         "handoff_brief_updated": "Briefingul tău a fost actualizat",
         "handoff_reminder_sent": "Un memento cu o zi înainte de o dată",
-        "handoff_ack_overdue": "Briefingul tău nu a fost confirmat la timp"
+        "handoff_ack_overdue": "Briefingul tău nu a fost confirmat la timp",
+        "handoff_footage_creator": "News about your footage"
       }
     },
     "push": {

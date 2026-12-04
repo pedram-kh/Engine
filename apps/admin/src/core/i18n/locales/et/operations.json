@@ -93,7 +93,8 @@
           "handoff_brief_sent": "Sinu briif on valmis",
           "handoff_brief_updated": "Sinu briifi on uuendatud",
           "handoff_reminder_sent": "Meeldetuletus",
-          "handoff_ack_overdue": "Palun kinnita oma briif"
+          "handoff_ack_overdue": "Palun kinnita oma briif",
+          "handoff_footage_creator": "Footage news"
         }
       }
     }

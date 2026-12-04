@@ -47,6 +47,7 @@ export type NotificationType =
   | 'handoff.brief_updated'
   | 'handoff.reminder_sent'
   | 'handoff.ack_overdue'
+  | 'handoff.footage_creator'
   | 'handoff.agency_alert'
   | 'assignment.live_verified'
   | 'assignment.cancelled'

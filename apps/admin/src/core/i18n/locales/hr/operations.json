@@ -93,7 +93,8 @@
           "handoff_brief_sent": "Vaš brief je spreman",
           "handoff_brief_updated": "Vaš brief je ažuriran",
           "handoff_reminder_sent": "Podsjetnik",
-          "handoff_ack_overdue": "Molimo potvrdite svoj brief"
+          "handoff_ack_overdue": "Molimo potvrdite svoj brief",
+          "handoff_footage_creator": "Footage news"
         }
       }
     }

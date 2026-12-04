@@ -93,7 +93,8 @@
           "handoff_brief_sent": "A briefed elkészült",
           "handoff_brief_updated": "A briefed frissült",
           "handoff_reminder_sent": "Emlékeztető",
-          "handoff_ack_overdue": "Kérjük, erősítsd meg a briefet"
+          "handoff_ack_overdue": "Kérjük, erősítsd meg a briefet",
+          "handoff_footage_creator": "Footage news"
         }
       }
     }

@@ -52,7 +52,8 @@
       "handoff_brief_updated": "Vaš brief za {campaign_name} je ažuriran.",
       "handoff_reminder_sent": "Rok za {campaign_name} je sutra.",
       "handoff_ack_overdue": "Molimo potvrdite brief za {campaign_name}: rok je istekao.",
-      "handoff_agency_alert": "Jedan brief treba vašu pozornost."
+      "handoff_agency_alert": "Jedan brief treba vašu pozornost.",
+      "handoff_footage_creator": "Your footage for {campaign_name} needs your attention."
     },
     "preferences": {
       "title": "Nastanjeitve oznámení",
@@ -111,7 +112,8 @@
         "handoff_brief_sent": "Vaš brief je spreman",
         "handoff_brief_updated": "Vaš brief je ažuriran",
         "handoff_reminder_sent": "Podsjetnik dan prije roka",
-        "handoff_ack_overdue": "Brief nije potvrđen na vrijeme"
+        "handoff_ack_overdue": "Brief nije potvrđen na vrijeme",
+        "handoff_footage_creator": "News about your footage"
       }
     },
     "push": {

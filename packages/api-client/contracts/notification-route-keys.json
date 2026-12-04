@@ -21,6 +21,7 @@
     "handoff.brief_updated": { "bag": ["assignment_ulid"], "push": ["assignment_ulid"] },
     "handoff.reminder_sent": { "bag": ["assignment_ulid"], "push": ["assignment_ulid"] },
     "handoff.ack_overdue": { "bag": ["assignment_ulid"], "push": ["assignment_ulid"] },
+    "handoff.footage_creator": { "bag": ["assignment_ulid"], "push": ["assignment_ulid"] },
     "handoff.agency_alert": { "bag": ["brand_ulid", "wave_ulid"], "push": [] },
     "assignment.live_verified": { "bag": ["assignment_ulid"], "push": [] },
     "message.received_by_creator": { "bag": ["assignment_ulid"], "push": ["assignment_ulid"] },

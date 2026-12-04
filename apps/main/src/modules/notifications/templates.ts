@@ -485,6 +485,13 @@ const LIVE_TYPES: Partial<Record<NotificationType, LiveNotificationType>> = {
     destination: TO_BRIEF,
     preference: { group: 'assignment', channels: IN_APP_EMAIL_PUSH, handoffOnly: true },
   },
+  // PL-6.3: the creator's footage news: asked to re-film, approved, a film-by or upload-by date passed. In-app and push, never mail.
+  'handoff.footage_creator': {
+    templateKey: 'notifications.types.handoff_footage_creator',
+    recipient: 'creator',
+    destination: TO_BRIEF,
+    preference: { group: 'assignment', channels: IN_APP_AND_PUSH, handoffOnly: true },
+  },
   // The agency's alert (not acknowledged in time, a decline): in-app only, always on (no toggle).
   'handoff.agency_alert': {
     templateKey: 'notifications.types.handoff_agency_alert',

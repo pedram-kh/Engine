@@ -93,7 +93,8 @@
           "handoff_brief_sent": "Váš brief je připraven",
           "handoff_brief_updated": "Váš brief byl aktualizován",
           "handoff_reminder_sent": "Připomínka",
-          "handoff_ack_overdue": "Potvrďte prosím svůj brief"
+          "handoff_ack_overdue": "Potvrďte prosím svůj brief",
+          "handoff_footage_creator": "Footage news"
         }
       }
     }

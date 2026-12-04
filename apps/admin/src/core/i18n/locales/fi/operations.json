@@ -93,7 +93,8 @@
           "handoff_brief_sent": "Briiffisi on valmis",
           "handoff_brief_updated": "Briiffiäsi on päivitetty",
           "handoff_reminder_sent": "Muistutus",
-          "handoff_ack_overdue": "Vahvista briiffisi"
+          "handoff_ack_overdue": "Vahvista briiffisi",
+          "handoff_footage_creator": "Footage news"
         }
       }
     }

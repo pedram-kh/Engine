@@ -52,7 +52,8 @@
       "handoff_brief_updated": "Sinu briifi kampaaniale {campaign_name} on uuendatud.",
       "handoff_reminder_sent": "Kampaania {campaign_name} tähtaeg on homme.",
       "handoff_ack_overdue": "Palun kinnita briif kampaaniale {campaign_name}: tähtaeg on möödas.",
-      "handoff_agency_alert": "Üks briif vajab sinu tähelepanu."
+      "handoff_agency_alert": "Üks briif vajab sinu tähelepanu.",
+      "handoff_footage_creator": "Your footage for {campaign_name} needs your attention."
     },
     "preferences": {
       "title": "Eitification settings",
@@ -111,7 +112,8 @@
         "handoff_brief_sent": "Sinu briif on valmis",
         "handoff_brief_updated": "Sinu briifi on uuendatud",
         "handoff_reminder_sent": "Meeldetuletus päev enne tähtaega",
-        "handoff_ack_overdue": "Briifi ei kinnitatud õigeks ajaks"
+        "handoff_ack_overdue": "Briifi ei kinnitatud õigeks ajaks",
+        "handoff_footage_creator": "News about your footage"
       }
     },
     "push": {

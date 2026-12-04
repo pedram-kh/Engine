@@ -50,6 +50,7 @@ export const PUSH_NOTIFICATION_TYPES = [
   'handoff.brief_updated',
   'handoff.reminder_sent',
   'handoff.ack_overdue',
+  'handoff.footage_creator',
 ] as const
 
 export type PushNotificationType = (typeof PUSH_NOTIFICATION_TYPES)[number]

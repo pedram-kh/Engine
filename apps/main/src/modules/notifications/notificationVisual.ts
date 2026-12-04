@@ -48,6 +48,7 @@ const VISUALS: Partial<Record<NotificationType, NotificationVisual>> = {
   'handoff.brief_updated': { icon: 'mdi-file-document-edit-outline', tone: 'info' },
   'handoff.reminder_sent': { icon: 'mdi-bell-outline', tone: 'info' },
   'handoff.ack_overdue': { icon: 'mdi-alert-outline', tone: 'neutral' },
+  'handoff.footage_creator': { icon: 'mdi-video-outline', tone: 'neutral' },
   'handoff.agency_alert': { icon: 'mdi-alert-outline', tone: 'neutral' },
   'assignment.draft_submitted': { icon: 'mdi-upload-outline', tone: 'info' },
   'assignment.revision_requested': { icon: 'mdi-pencil-outline', tone: 'info' },

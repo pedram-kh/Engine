@@ -191,6 +191,7 @@ describe('i18n notifications.* — en/pt/it parity + only-8-templated invariant'
       'handoff_agency_alert',
       'handoff_brief_sent',
       'handoff_brief_updated',
+      'handoff_footage_creator',
       'handoff_reminder_sent',
       'message_received_by_agency',
       'message_received_by_creator',

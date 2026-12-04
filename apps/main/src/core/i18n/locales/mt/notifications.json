@@ -52,7 +52,8 @@
       "handoff_brief_updated": "Il-brief tiegħek għal {campaign_name} ġie aġġornat.",
       "handoff_reminder_sent": "Data għal {campaign_name} hija għada.",
       "handoff_ack_overdue": "Jekk jogħġbok ikkonferma l-brief tiegħek għal {campaign_name}: id-data għaddiet.",
-      "handoff_agency_alert": "Brief jeħtieġ l-attenzjoni tiegħek."
+      "handoff_agency_alert": "Brief jeħtieġ l-attenzjoni tiegħek.",
+      "handoff_footage_creator": "Your footage for {campaign_name} needs your attention."
     },
     "preferences": {
       "title": "Letification settings",
@@ -111,7 +112,8 @@
         "handoff_brief_sent": "Il-brief tiegħek lest",
         "handoff_brief_updated": "Il-brief tiegħek ġie aġġornat",
         "handoff_reminder_sent": "Tfakkira l-jum ta' qabel data",
-        "handoff_ack_overdue": "Il-brief ma ġiex ikkonfermat fil-ħin"
+        "handoff_ack_overdue": "Il-brief ma ġiex ikkonfermat fil-ħin",
+        "handoff_footage_creator": "News about your footage"
       }
     },
     "push": {

@@ -52,7 +52,8 @@
       "handoff_brief_updated": "Je briefing voor {campaign_name} is bijgewerkt.",
       "handoff_reminder_sent": "Een datum voor {campaign_name} is morgen.",
       "handoff_ack_overdue": "Bevestig je briefing voor {campaign_name}: de datum is verstreken.",
-      "handoff_agency_alert": "Een briefing heeft je aandacht nodig."
+      "handoff_agency_alert": "Een briefing heeft je aandacht nodig.",
+      "handoff_footage_creator": "Your footage for {campaign_name} needs your attention."
     },
     "preferences": {
       "title": "Meldingsinstellingen",
@@ -111,7 +112,8 @@
         "handoff_brief_sent": "Je briefing staat klaar",
         "handoff_brief_updated": "Je briefing is bijgewerkt",
         "handoff_reminder_sent": "Een herinnering de dag voor een datum",
-        "handoff_ack_overdue": "Je briefing is niet op tijd bevestigd"
+        "handoff_ack_overdue": "Je briefing is niet op tijd bevestigd",
+        "handoff_footage_creator": "News about your footage"
       }
     },
     "push": {
