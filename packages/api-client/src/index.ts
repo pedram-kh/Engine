@@ -38,6 +38,20 @@ export {
 export { formatCurrency, formatDate, formatDateTime, formatFileSize } from './format'
 export { downloadPresignedBlob, uploadToPresignedUrl } from './presigned'
 export {
+  blobSource,
+  createFootageUploader,
+  FootagePutError,
+  FootageUploadError,
+  putPartWithFetch,
+  type FootageProgressEvent,
+  type FootageSource,
+  type FootageUploadApi,
+  type FootageUploader,
+  type FootageUploaderOptions,
+  type FootageUploadFailure,
+  type FootageUploadRun,
+} from './footageUpload'
+export {
   EU_LANGUAGES,
   WORLD_LANGUAGES,
   UI_LOCALES,

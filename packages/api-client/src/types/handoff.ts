@@ -195,3 +195,123 @@ export interface CreatorBrief {
 export interface CreatorBriefResponse {
   data: CreatorBrief
 }
+
+/* ------------------------------------------------------------------------------------------------------------------------------ *
+ * PL-6.3 — footage. The creator uploads one clip per slot straight to the object store in parts; the agency reviews them slot by
+ * slot. No signed link is ever part of a stored shape: a link comes back from its own call and is used at once.
+ * ------------------------------------------------------------------------------------------------------------------------------ */
+
+/** The whole submission: `not_started` before the first clip, then `in_progress`, `submitted`, `refilm_asked`, `approved`. */
+export type FootageState = 'not_started' | 'in_progress' | 'submitted' | 'refilm_asked' | 'approved'
+
+export type FootageSlotKind = 'hook' | 'line' | 'broll'
+
+/** A slot: `empty`, `uploaded` (a clip is there), `refilm_asked` (the agency asked again), `approved`. */
+export type FootageSlotState = 'empty' | 'uploaded' | 'refilm_asked' | 'approved'
+
+export interface FootageProgress {
+  total: number
+  uploaded: number
+  approved: number
+  refilm_asked: number
+  /** Hooks and lines still empty: they block Submit. */
+  required_missing: number
+  /** B-roll still empty: allowed, with a warning. */
+  broll_missing: number
+  to_review: number
+}
+
+export interface FootageClipInfo {
+  id: string
+  bytes: number | null
+  container: string | null
+  /** The creator's own file name: only in the creator's view, never the agency's. */
+  name?: string | null
+  completed_at: string | null
+}
+
+export interface FootageSlotBase {
+  id: string
+  script: number
+  kind: FootageSlotKind
+  ref: string | null
+  code: string | null
+  position: number
+  /** Hooks and lines are required; B-roll is not. */
+  required: boolean
+  state: FootageSlotState
+  /** The brief changed after this clip was uploaded. */
+  changed: boolean
+  /** The agency's note when it asked for this clip again. */
+  refilm_note?: string | null
+  said_text: string | null
+}
+
+/** An upload still open on the slot (what a reload or a reopened app uses to carry on). */
+export interface FootageOpenUpload {
+  id: string
+  status: string
+  bytes: number
+  name: string | null
+}
+
+export interface CreatorFootageSlot extends FootageSlotBase {
+  editable: boolean
+  clip: FootageClipInfo | null
+  open_upload: FootageOpenUpload | null
+}
+
+export interface CreatorFootage {
+  assignment: string
+  state: FootageState
+  submitted_at: string | null
+  resubmitted_at: string | null
+  refilm_round: number
+  progress: FootageProgress
+  limits: { max_bytes: number; part_bytes: number; containers: string[] }
+  slots: CreatorFootageSlot[]
+}
+
+export interface AgencyFootageSlot extends FootageSlotBase {
+  /** The scripted text (hook or line) or the B-roll brief, as sent. */
+  spec: Record<string, unknown> | string | null
+  clip: FootageClipInfo | null
+}
+
+export interface AgencyFootage {
+  state: FootageState
+  submitted_at?: string | null
+  resubmitted_at?: string | null
+  approved_at?: string | null
+  refilm_round?: number
+  progress: FootageProgress
+  slots: AgencyFootageSlot[]
+}
+
+/** The one-line summary on a creators-list row. */
+export interface FootageSummary {
+  state: FootageState
+  slots: number
+  filled: number
+  approved: number
+  refilm: number
+}
+
+/** What the server says about one upload (start, resume, complete). */
+export interface FootageUploadInfo {
+  clip: string
+  status: string
+  bytes: number
+  part_bytes: number
+  part_count: number
+  uploaded_parts: number[]
+  resumed: boolean
+  expires_at: string
+}
+
+export interface FootagePartLink {
+  number: number
+  bytes: number
+  /** A signed link. Used at once, never stored, logged or shown. */
+  url: string
+}
