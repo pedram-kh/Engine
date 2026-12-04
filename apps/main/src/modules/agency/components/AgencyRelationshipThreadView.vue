@@ -121,6 +121,9 @@ const {
 // brief optimistic composer beats flashing a "closed" notice on every thread
 // open. The server stays authoritative either way.
 const threadOpen = computed(() => threadMeta.value?.can_send ?? true)
+// PL-6.2 A3: a zero-or-one list, not a `v-if`: a thread with the flag off (or a told creator) gains no node above the composer.
+// Only the agency's server answer carries `not_told`; the creator's view of the same thread never does.
+const notToldRows = computed<number[]>(() => (threadMeta.value?.not_told === true ? [1] : []))
 
 // AH-119 Stage B — edit and delete, behind the `/me` switch. Off, none of the helpers below
 // changes what renders. The transport must offer them too (both agency transports do).
@@ -846,6 +849,14 @@ async function submit(): Promise<void> {
       data-test="relationship-compose"
       @submit.prevent="submit"
     >
+      <p
+        v-for="n in notToldRows"
+        :key="n"
+        class="agency-thread__not-told text-caption"
+        data-test="relationship-not-told-line"
+      >
+        {{ t('app.messaging.notToldYet') }}
+      </p>
       <div v-if="dragging" class="agency-thread__drop-hint" data-test="thread-drop-hint">
         {{ t('app.messaging.attachmentDropHint') }}
       </div>
@@ -1254,6 +1265,11 @@ a.agency-attach:focus-visible {
   display: flex;
   flex-direction: column;
   gap: var(--space-2, 8px);
+}
+
+.agency-thread__not-told {
+  color: rgb(var(--v-theme-on-surface-variant, var(--v-theme-on-surface)));
+  margin: 0;
 }
 
 .agency-thread__compose-row {

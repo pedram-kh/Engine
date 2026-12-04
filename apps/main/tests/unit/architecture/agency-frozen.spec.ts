@@ -16,6 +16,10 @@
  *
  * Anyone who sees this fail has edited the agency shell. Outside AH-115 that can be
  * intended: re-pin the file in the same commit and say why.
+ *
+ * Re-pinned on purpose: `AgencyRelationshipThreadView.vue` (PL-6.2 A3, 2026-12-04) gained a zero-or-one list that draws the quiet
+ * "This creator has not been told they were accepted." line above the composer. With no such answer from the server it renders no node,
+ * so the agency baseline walk is expected to be identical (CI `walks` job).
  */
 
 import { createHash } from 'node:crypto'
@@ -73,7 +77,7 @@ const FROZEN_AGENCY_FILES: ReadonlyArray<readonly [string, string]> = [
   ],
   [
     'apps/main/src/modules/agency/components/AgencyRelationshipThreadView.vue',
-    'e18a433d589336d52998444eaff9cc0bc202d30f0ce2a1cb14bb2db88dedf5b8',
+    'e5bbe432e06ef78aa62fa5fdc0d690284e2561ccc24645c2173ee8345fce8612',
   ],
   [
     'apps/main/src/modules/agency/components/AgencyStatusPill.vue',
