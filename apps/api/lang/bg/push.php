@@ -110,23 +110,23 @@ return [
         'body' => 'Крайният срок е изтекъл: :campaign_name',
     ],
     'handoff_footage_creator' => [
-        'title' => 'Напомняне',
+        'title' => 'Вашите кадри',
         'body' => 'Отворете брифа: :campaign_name',
     ],
     'handoff_footage_creator_refilm' => [
-        'title' => 'Напомняне',
+        'title' => 'Моля, заснемете отново клип',
         'body' => 'Отворете брифа: :campaign_name',
     ],
     'handoff_footage_creator_approved' => [
-        'title' => 'Напомняне',
-        'body' => 'Отворете брифа: :campaign_name',
+        'title' => 'Вашите кадри са одобрени',
+        'body' => 'Благодарим ви: :campaign_name',
     ],
     'handoff_footage_creator_film_passed' => [
-        'title' => 'Напомняне',
+        'title' => 'Срокът за заснемане изтече',
         'body' => 'Отворете брифа: :campaign_name',
     ],
     'handoff_footage_creator_upload_passed' => [
-        'title' => 'Напомняне',
+        'title' => 'Срокът за качване изтече',
         'body' => 'Отворете брифа: :campaign_name',
     ],
 ];

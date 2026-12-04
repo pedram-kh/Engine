@@ -110,23 +110,23 @@ return [
         'body' => 'Das Datum ist verstrichen: :campaign_name',
     ],
     'handoff_footage_creator' => [
-        'title' => 'Erinnerung',
+        'title' => 'Dein Footage',
         'body' => 'Briefing öffnen: :campaign_name',
     ],
     'handoff_footage_creator_refilm' => [
-        'title' => 'Erinnerung',
+        'title' => 'Bitte filme einen Clip neu',
         'body' => 'Briefing öffnen: :campaign_name',
     ],
     'handoff_footage_creator_approved' => [
-        'title' => 'Erinnerung',
-        'body' => 'Briefing öffnen: :campaign_name',
+        'title' => 'Dein Footage ist freigegeben',
+        'body' => 'Danke: :campaign_name',
     ],
     'handoff_footage_creator_film_passed' => [
-        'title' => 'Erinnerung',
+        'title' => 'Das Dreh-Datum ist verstrichen',
         'body' => 'Briefing öffnen: :campaign_name',
     ],
     'handoff_footage_creator_upload_passed' => [
-        'title' => 'Erinnerung',
+        'title' => 'Das Upload-Datum ist verstrichen',
         'body' => 'Briefing öffnen: :campaign_name',
     ],
 ];

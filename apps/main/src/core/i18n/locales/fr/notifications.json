@@ -53,7 +53,7 @@
       "handoff_reminder_sent": "Une date pour {campaign_name} est demain.",
       "handoff_ack_overdue": "Merci de confirmer la réception de votre brief pour {campaign_name} : la date est dépassée.",
       "handoff_agency_alert": "Un brief demande votre attention.",
-      "handoff_footage_creator": "Your footage for {campaign_name} needs your attention."
+      "handoff_footage_creator": "Vos rushs pour {campaign_name} demandent votre attention."
     },
     "preferences": {
       "title": "Paramètres de notification",
@@ -113,7 +113,7 @@
         "handoff_brief_updated": "Votre brief est mis à jour",
         "handoff_reminder_sent": "Un rappel la veille d'une date",
         "handoff_ack_overdue": "Votre brief n'a pas été confirmé à temps",
-        "handoff_footage_creator": "News about your footage"
+        "handoff_footage_creator": "Du nouveau sur vos rushs"
       }
     },
     "push": {

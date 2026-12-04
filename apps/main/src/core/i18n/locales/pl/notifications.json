@@ -53,7 +53,7 @@
       "handoff_reminder_sent": "Termin dla kampanii {campaign_name} mija jutro.",
       "handoff_ack_overdue": "Potwierdź brief do kampanii {campaign_name}: termin minął.",
       "handoff_agency_alert": "Brief wymaga Twojej uwagi.",
-      "handoff_footage_creator": "Your footage for {campaign_name} needs your attention."
+      "handoff_footage_creator": "Twój materiał dla {campaign_name} wymaga Twojej uwagi."
     },
     "preferences": {
       "title": "Ustawienia powiadomień",
@@ -113,7 +113,7 @@
         "handoff_brief_updated": "Twój brief został zaktualizowany",
         "handoff_reminder_sent": "Przypomnienie dzień przed terminem",
         "handoff_ack_overdue": "Brief nie został potwierdzony na czas",
-        "handoff_footage_creator": "News about your footage"
+        "handoff_footage_creator": "Nowości o Twoim materiale"
       }
     },
     "push": {

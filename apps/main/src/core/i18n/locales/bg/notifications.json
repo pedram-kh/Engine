@@ -53,7 +53,7 @@
       "handoff_reminder_sent": "Срок за {campaign_name} е утре.",
       "handoff_ack_overdue": "Моля, потвърдете брифа за {campaign_name}: срокът е изтекъл.",
       "handoff_agency_alert": "Един бриф изисква вашето внимание.",
-      "handoff_footage_creator": "Your footage for {campaign_name} needs your attention."
+      "handoff_footage_creator": "Вашите кадри за {campaign_name} изискват вниманието ви."
     },
     "preferences": {
       "title": "Неtification settings",
@@ -113,7 +113,7 @@
         "handoff_brief_updated": "Вашият бриф е актуализиран",
         "handoff_reminder_sent": "Напомняне в деня преди срок",
         "handoff_ack_overdue": "Брифът не е потвърден навреме",
-        "handoff_footage_creator": "News about your footage"
+        "handoff_footage_creator": "Новини за вашите кадри"
       }
     },
     "push": {

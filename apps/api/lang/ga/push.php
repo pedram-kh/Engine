@@ -110,23 +110,23 @@ return [
         'body' => 'Tá an dáta imithe: :campaign_name',
     ],
     'handoff_footage_creator' => [
-        'title' => 'Meabhrúchán',
+        'title' => 'Do scannáin',
         'body' => 'Oscail do bhriefing: :campaign_name',
     ],
     'handoff_footage_creator_refilm' => [
-        'title' => 'Meabhrúchán',
+        'title' => 'Athscannáin clip, le do thoil',
         'body' => 'Oscail do bhriefing: :campaign_name',
     ],
     'handoff_footage_creator_approved' => [
-        'title' => 'Meabhrúchán',
-        'body' => 'Oscail do bhriefing: :campaign_name',
+        'title' => 'Tá do scannáin formheasta',
+        'body' => 'Go raibh maith agat: :campaign_name',
     ],
     'handoff_footage_creator_film_passed' => [
-        'title' => 'Meabhrúchán',
+        'title' => 'Tá dáta an scannánaithe imithe',
         'body' => 'Oscail do bhriefing: :campaign_name',
     ],
     'handoff_footage_creator_upload_passed' => [
-        'title' => 'Meabhrúchán',
+        'title' => 'Tá dáta an uaslódála imithe',
         'body' => 'Oscail do bhriefing: :campaign_name',
     ],
 ];

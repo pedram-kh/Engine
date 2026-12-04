@@ -53,7 +53,7 @@
       "handoff_reminder_sent": "Termín pre kampaň {campaign_name} je zajtra.",
       "handoff_ack_overdue": "Potvrďte brief ku kampani {campaign_name}: termín už uplynul.",
       "handoff_agency_alert": "Brief vyžaduje vašu pozornosť.",
-      "handoff_footage_creator": "Your footage for {campaign_name} needs your attention."
+      "handoff_footage_creator": "Vaše zábery pre {campaign_name} vyžadujú vašu pozornosť."
     },
     "preferences": {
       "title": "Nastavenia oznámenia",
@@ -113,7 +113,7 @@
         "handoff_brief_updated": "Váš brief bol aktualizovaný",
         "handoff_reminder_sent": "Pripomienka deň pred termínom",
         "handoff_ack_overdue": "Brief nebol potvrdený včas",
-        "handoff_footage_creator": "News about your footage"
+        "handoff_footage_creator": "Novinky o vašich záberoch"
       }
     },
     "push": {

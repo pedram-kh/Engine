@@ -516,6 +516,31 @@ it('FLAKY-TEN VALUE CHECK: bg, el, et, fi, ga, hu, lt, lv, mt, ro never ship Eng
     expect($offenders)->toBe([], 'English left in a non-English locale: '.implode(', ', $offenders));
 });
 
+it('PL-6.3 (row 114): no locale answers a new push type with another type\'s line (English says two things, the locale must too)', function (): void {
+    $en = pushLang('en');
+    $offenders = [];
+
+    foreach (Locale::uiValues() as $locale) {
+        if ($locale === 'en') {
+            continue;
+        }
+
+        $lang = pushLang($locale);
+        foreach (array_keys($en) as $a) {
+            foreach (array_keys($en) as $b) {
+                if ($a < $b && $en[$a]['title'] !== $en[$b]['title'] && $lang[$a]['title'] === $lang[$b]['title']) {
+                    $offenders[] = "{$locale}: {$a} and {$b} share the title '{$lang[$a]['title']}'";
+                }
+            }
+        }
+    }
+
+    // The five footage lines are the ones this check was written for: each has its own title in every locale.
+    $footage = array_values(array_filter(array_keys($en), static fn (string $k): bool => str_starts_with($k, 'handoff_footage_creator')));
+    expect($footage)->toHaveCount(5)
+        ->and($offenders)->toBe([], implode("\n", $offenders));
+});
+
 it('the value check is not vacuous: en would fail it against itself, and the flaky ten are in the registry', function (): void {
     $en = pushLang('en');
 

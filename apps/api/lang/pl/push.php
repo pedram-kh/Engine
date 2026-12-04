@@ -110,23 +110,23 @@ return [
         'body' => 'Termin minął: :campaign_name',
     ],
     'handoff_footage_creator' => [
-        'title' => 'Przypomnienie',
+        'title' => 'Twój materiał',
         'body' => 'Otwórz swój brief: :campaign_name',
     ],
     'handoff_footage_creator_refilm' => [
-        'title' => 'Przypomnienie',
+        'title' => 'Nagraj proszę klip ponownie',
         'body' => 'Otwórz swój brief: :campaign_name',
     ],
     'handoff_footage_creator_approved' => [
-        'title' => 'Przypomnienie',
-        'body' => 'Otwórz swój brief: :campaign_name',
+        'title' => 'Twój materiał został zatwierdzony',
+        'body' => 'Dziękujemy: :campaign_name',
     ],
     'handoff_footage_creator_film_passed' => [
-        'title' => 'Przypomnienie',
+        'title' => 'Termin nagrywania minął',
         'body' => 'Otwórz swój brief: :campaign_name',
     ],
     'handoff_footage_creator_upload_passed' => [
-        'title' => 'Przypomnienie',
+        'title' => 'Termin przesłania minął',
         'body' => 'Otwórz swój brief: :campaign_name',
     ],
 ];

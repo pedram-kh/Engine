@@ -110,23 +110,23 @@ return [
         'body' => 'La fecha ya ha pasado: :campaign_name',
     ],
     'handoff_footage_creator' => [
-        'title' => 'Recordatorio',
+        'title' => 'Tu material',
         'body' => 'Abre tu briefing: :campaign_name',
     ],
     'handoff_footage_creator_refilm' => [
-        'title' => 'Recordatorio',
+        'title' => 'Vuelve a grabar un clip',
         'body' => 'Abre tu briefing: :campaign_name',
     ],
     'handoff_footage_creator_approved' => [
-        'title' => 'Recordatorio',
-        'body' => 'Abre tu briefing: :campaign_name',
+        'title' => 'Tu material está aprobado',
+        'body' => 'Gracias: :campaign_name',
     ],
     'handoff_footage_creator_film_passed' => [
-        'title' => 'Recordatorio',
+        'title' => 'Ha pasado la fecha de grabación',
         'body' => 'Abre tu briefing: :campaign_name',
     ],
     'handoff_footage_creator_upload_passed' => [
-        'title' => 'Recordatorio',
+        'title' => 'Ha pasado la fecha de subida',
         'body' => 'Abre tu briefing: :campaign_name',
     ],
 ];

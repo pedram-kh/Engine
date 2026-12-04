@@ -110,23 +110,23 @@ return [
         'body' => 'La data è passata: :campaign_name',
     ],
     'handoff_footage_creator' => [
-        'title' => 'Promemoria',
+        'title' => 'Il tuo girato',
         'body' => 'Apri il tuo brief: :campaign_name',
     ],
     'handoff_footage_creator_refilm' => [
-        'title' => 'Promemoria',
+        'title' => 'Per favore, rigira una clip',
         'body' => 'Apri il tuo brief: :campaign_name',
     ],
     'handoff_footage_creator_approved' => [
-        'title' => 'Promemoria',
-        'body' => 'Apri il tuo brief: :campaign_name',
+        'title' => 'Il tuo girato è approvato',
+        'body' => 'Grazie: :campaign_name',
     ],
     'handoff_footage_creator_film_passed' => [
-        'title' => 'Promemoria',
+        'title' => 'La data delle riprese è passata',
         'body' => 'Apri il tuo brief: :campaign_name',
     ],
     'handoff_footage_creator_upload_passed' => [
-        'title' => 'Promemoria',
+        'title' => 'La data di caricamento è passata',
         'body' => 'Apri il tuo brief: :campaign_name',
     ],
 ];

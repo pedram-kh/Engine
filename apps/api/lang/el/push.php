@@ -110,23 +110,23 @@ return [
         'body' => 'Η ημερομηνία έχει περάσει: :campaign_name',
     ],
     'handoff_footage_creator' => [
-        'title' => 'Υπενθύμιση',
+        'title' => 'Το υλικό σας',
         'body' => 'Ανοίξτε το briefing: :campaign_name',
     ],
     'handoff_footage_creator_refilm' => [
-        'title' => 'Υπενθύμιση',
+        'title' => 'Παρακαλούμε ξαναγυρίστε ένα κλιπ',
         'body' => 'Ανοίξτε το briefing: :campaign_name',
     ],
     'handoff_footage_creator_approved' => [
-        'title' => 'Υπενθύμιση',
-        'body' => 'Ανοίξτε το briefing: :campaign_name',
+        'title' => 'Το υλικό σας εγκρίθηκε',
+        'body' => 'Ευχαριστούμε: :campaign_name',
     ],
     'handoff_footage_creator_film_passed' => [
-        'title' => 'Υπενθύμιση',
+        'title' => 'Η προθεσμία γυρίσματος πέρασε',
         'body' => 'Ανοίξτε το briefing: :campaign_name',
     ],
     'handoff_footage_creator_upload_passed' => [
-        'title' => 'Υπενθύμιση',
+        'title' => 'Η προθεσμία μεταφόρτωσης πέρασε',
         'body' => 'Ανοίξτε το briefing: :campaign_name',
     ],
 ];

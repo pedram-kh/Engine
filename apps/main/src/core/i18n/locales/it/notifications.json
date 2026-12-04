@@ -53,7 +53,7 @@
       "handoff_reminder_sent": "Una data per {campaign_name} è domani.",
       "handoff_ack_overdue": "Conferma il tuo brief per {campaign_name}: la data è passata.",
       "handoff_agency_alert": "Un brief richiede la tua attenzione.",
-      "handoff_footage_creator": "Your footage for {campaign_name} needs your attention."
+      "handoff_footage_creator": "Il tuo girato per {campaign_name} richiede la tua attenzione."
     },
     "preferences": {
       "title": "Impostazioni notifiche",
@@ -113,7 +113,7 @@
         "handoff_brief_updated": "Il tuo brief è stato aggiornato",
         "handoff_reminder_sent": "Un promemoria il giorno prima di una data",
         "handoff_ack_overdue": "Il tuo brief non è stato confermato in tempo",
-        "handoff_footage_creator": "News about your footage"
+        "handoff_footage_creator": "Novità sul tuo girato"
       }
     },
     "push": {

@@ -110,23 +110,23 @@ return [
         'body' => 'Rok je istekao: :campaign_name',
     ],
     'handoff_footage_creator' => [
-        'title' => 'Podsjetnik',
+        'title' => 'Vaš snimljeni materijal',
         'body' => 'Otvorite brief: :campaign_name',
     ],
     'handoff_footage_creator_refilm' => [
-        'title' => 'Podsjetnik',
+        'title' => 'Molimo ponovno snimite isječak',
         'body' => 'Otvorite brief: :campaign_name',
     ],
     'handoff_footage_creator_approved' => [
-        'title' => 'Podsjetnik',
-        'body' => 'Otvorite brief: :campaign_name',
+        'title' => 'Vaš materijal je odobren',
+        'body' => 'Hvala: :campaign_name',
     ],
     'handoff_footage_creator_film_passed' => [
-        'title' => 'Podsjetnik',
+        'title' => 'Rok za snimanje je istekao',
         'body' => 'Otvorite brief: :campaign_name',
     ],
     'handoff_footage_creator_upload_passed' => [
-        'title' => 'Podsjetnik',
+        'title' => 'Rok za prijenos je istekao',
         'body' => 'Otvorite brief: :campaign_name',
     ],
 ];

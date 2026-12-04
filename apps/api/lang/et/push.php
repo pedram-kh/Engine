@@ -110,23 +110,23 @@ return [
         'body' => 'Tähtaeg on möödas: :campaign_name',
     ],
     'handoff_footage_creator' => [
-        'title' => 'Meeldetuletus',
+        'title' => 'Teie filmimaterjal',
         'body' => 'Ava oma briif: :campaign_name',
     ],
     'handoff_footage_creator_refilm' => [
-        'title' => 'Meeldetuletus',
+        'title' => 'Palun filmige klipp uuesti',
         'body' => 'Ava oma briif: :campaign_name',
     ],
     'handoff_footage_creator_approved' => [
-        'title' => 'Meeldetuletus',
-        'body' => 'Ava oma briif: :campaign_name',
+        'title' => 'Teie filmimaterjal on kinnitatud',
+        'body' => 'Aitäh: :campaign_name',
     ],
     'handoff_footage_creator_film_passed' => [
-        'title' => 'Meeldetuletus',
+        'title' => 'Filmimise tähtaeg on möödas',
         'body' => 'Ava oma briif: :campaign_name',
     ],
     'handoff_footage_creator_upload_passed' => [
-        'title' => 'Meeldetuletus',
+        'title' => 'Üleslaadimise tähtaeg on möödas',
         'body' => 'Ava oma briif: :campaign_name',
     ],
 ];

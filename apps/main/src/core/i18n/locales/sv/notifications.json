@@ -53,7 +53,7 @@
       "handoff_reminder_sent": "Ett datum för {campaign_name} är imorgon.",
       "handoff_ack_overdue": "Bekräfta din brief för {campaign_name}: datumet har passerat.",
       "handoff_agency_alert": "En brief behöver din uppmärksamhet.",
-      "handoff_footage_creator": "Your footage for {campaign_name} needs your attention."
+      "handoff_footage_creator": "Ditt material för {campaign_name} behöver din uppmärksamhet."
     },
     "preferences": {
       "title": "Aviseringsinställningar",
@@ -113,7 +113,7 @@
         "handoff_brief_updated": "Din brief har uppdaterats",
         "handoff_reminder_sent": "En påminnelse dagen före ett datum",
         "handoff_ack_overdue": "Din brief bekräftades inte i tid",
-        "handoff_footage_creator": "News about your footage"
+        "handoff_footage_creator": "Nyheter om ditt material"
       }
     },
     "push": {

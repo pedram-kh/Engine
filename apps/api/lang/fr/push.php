@@ -110,23 +110,23 @@ return [
         'body' => 'La date est dépassée: :campaign_name',
     ],
     'handoff_footage_creator' => [
-        'title' => 'Rappel',
+        'title' => 'Vos rushs',
         'body' => 'Ouvrez votre brief: :campaign_name',
     ],
     'handoff_footage_creator_refilm' => [
-        'title' => 'Rappel',
+        'title' => 'Merci de retourner un clip',
         'body' => 'Ouvrez votre brief: :campaign_name',
     ],
     'handoff_footage_creator_approved' => [
-        'title' => 'Rappel',
-        'body' => 'Ouvrez votre brief: :campaign_name',
+        'title' => 'Vos rushs sont approuvés',
+        'body' => 'Merci: :campaign_name',
     ],
     'handoff_footage_creator_film_passed' => [
-        'title' => 'Rappel',
+        'title' => 'La date de tournage est dépassée',
         'body' => 'Ouvrez votre brief: :campaign_name',
     ],
     'handoff_footage_creator_upload_passed' => [
-        'title' => 'Rappel',
+        'title' => 'La date de téléversement est dépassée',
         'body' => 'Ouvrez votre brief: :campaign_name',
     ],
 ];

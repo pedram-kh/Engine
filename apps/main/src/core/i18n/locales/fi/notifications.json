@@ -53,7 +53,7 @@
       "handoff_reminder_sent": "Kampanjan {campaign_name} määräaika on huomenna.",
       "handoff_ack_overdue": "Vahvista briiffisi kampanjaan {campaign_name}: päivämäärä on mennyt.",
       "handoff_agency_alert": "Briiffi tarvitsee huomiotasi.",
-      "handoff_footage_creator": "Your footage for {campaign_name} needs your attention."
+      "handoff_footage_creator": "Kuvamateriaalisi kampanjaan {campaign_name} tarvitsee huomiotasi."
     },
     "preferences": {
       "title": "Eitification settings",
@@ -113,7 +113,7 @@
         "handoff_brief_updated": "Briiffiäsi on päivitetty",
         "handoff_reminder_sent": "Muistutus päivää ennen määräaikaa",
         "handoff_ack_overdue": "Briiffiäsi ei vahvistettu ajoissa",
-        "handoff_footage_creator": "News about your footage"
+        "handoff_footage_creator": "Uutisia kuvamateriaalistasi"
       }
     },
     "push": {

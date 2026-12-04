@@ -110,23 +110,23 @@ return [
         'body' => 'Päivämäärä on mennyt: :campaign_name',
     ],
     'handoff_footage_creator' => [
-        'title' => 'Muistutus',
+        'title' => 'Kuvamateriaalisi',
         'body' => 'Avaa briiffisi: :campaign_name',
     ],
     'handoff_footage_creator_refilm' => [
-        'title' => 'Muistutus',
+        'title' => 'Kuvaa yksi klippi uudelleen',
         'body' => 'Avaa briiffisi: :campaign_name',
     ],
     'handoff_footage_creator_approved' => [
-        'title' => 'Muistutus',
-        'body' => 'Avaa briiffisi: :campaign_name',
+        'title' => 'Kuvamateriaalisi on hyväksytty',
+        'body' => 'Kiitos: :campaign_name',
     ],
     'handoff_footage_creator_film_passed' => [
-        'title' => 'Muistutus',
+        'title' => 'Kuvauksen määräpäivä on mennyt',
         'body' => 'Avaa briiffisi: :campaign_name',
     ],
     'handoff_footage_creator_upload_passed' => [
-        'title' => 'Muistutus',
+        'title' => 'Latauksen määräpäivä on mennyt',
         'body' => 'Avaa briiffisi: :campaign_name',
     ],
 ];

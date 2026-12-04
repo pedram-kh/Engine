@@ -110,23 +110,23 @@ return [
         'body' => 'De datum is verstreken: :campaign_name',
     ],
     'handoff_footage_creator' => [
-        'title' => 'Herinnering',
+        'title' => 'Je beeldmateriaal',
         'body' => 'Open je briefing: :campaign_name',
     ],
     'handoff_footage_creator_refilm' => [
-        'title' => 'Herinnering',
+        'title' => 'Film een clip opnieuw',
         'body' => 'Open je briefing: :campaign_name',
     ],
     'handoff_footage_creator_approved' => [
-        'title' => 'Herinnering',
-        'body' => 'Open je briefing: :campaign_name',
+        'title' => 'Je beeldmateriaal is goedgekeurd',
+        'body' => 'Bedankt: :campaign_name',
     ],
     'handoff_footage_creator_film_passed' => [
-        'title' => 'Herinnering',
+        'title' => 'De opnamedatum is verstreken',
         'body' => 'Open je briefing: :campaign_name',
     ],
     'handoff_footage_creator_upload_passed' => [
-        'title' => 'Herinnering',
+        'title' => 'De uploaddatum is verstreken',
         'body' => 'Open je briefing: :campaign_name',
     ],
 ];

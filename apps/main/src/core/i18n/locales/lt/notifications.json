@@ -53,7 +53,7 @@
       "handoff_reminder_sent": "Kampanijos {campaign_name} terminas – rytoj.",
       "handoff_ack_overdue": "Prašome patvirtinti brifą kampanijai {campaign_name}: terminas praėjo.",
       "handoff_agency_alert": "Vienam brifui reikia jūsų dėmesio.",
-      "handoff_footage_creator": "Your footage for {campaign_name} needs your attention."
+      "handoff_footage_creator": "Jūsų medžiagai kampanijai {campaign_name} reikia jūsų dėmesio."
     },
     "preferences": {
       "title": "Netification settings",
@@ -113,7 +113,7 @@
         "handoff_brief_updated": "Jūsų brifas atnaujintas",
         "handoff_reminder_sent": "Priminimas dieną prieš terminą",
         "handoff_ack_overdue": "Brifas nebuvo patvirtintas laiku",
-        "handoff_footage_creator": "News about your footage"
+        "handoff_footage_creator": "Naujienos apie jūsų medžiagą"
       }
     },
     "push": {

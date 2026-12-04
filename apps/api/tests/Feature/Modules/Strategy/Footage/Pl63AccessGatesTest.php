@@ -23,6 +23,8 @@ use Tests\Support\CreatorFixtures;
 use Tests\Support\FakeFootageStorage;
 use Tests\Support\Pl61Current;
 use Tests\Support\Pl62Fixtures;
+use Tests\Support\PortalClient;
+use Tests\Support\PortalFixtures;
 use Tests\Support\Pl63Fixtures as F;
 use Tests\TestCase;
 
@@ -228,4 +230,54 @@ it('G1: a member of the SAME agency whose invitation was never accepted has no r
         expect($r->getStatusCode())->toBeIn([401, 403, 404], "$method $url")->and($r->getContent())->not->toContain(FakeFootageStorage::CANARY);
     }
     expect($w['store']->calls)->toBe($calls);
+});
+
+it('G1 (row 0.2): a client person with a real portal session is refused on every footage route, creator side and agency side, play and download included, with the same answer as a signed-out caller and no link', function (): void {
+    $w = submittedWorld();
+    $calls = $w['store']->calls;
+    $probes = [
+        // creator side: all eight
+        ['getJson', F::creatorUrl($w), []],
+        ['postJson', F::creatorUrl($w, "/slots/{$w['firstSlot']}/uploads"), ['size' => 100, 'mime' => 'video/mp4']],
+        ['putJson', F::creatorUrl($w, "/slots/{$w['firstSlot']}/said"), ['text' => 'x']],
+        ['getJson', F::creatorUrl($w, "/uploads/{$w['firstClip']}"), []],
+        ['postJson', F::creatorUrl($w, "/uploads/{$w['firstClip']}/parts"), ['numbers' => [1]]],
+        ['postJson', F::creatorUrl($w, "/uploads/{$w['firstClip']}/complete"), []],
+        ['deleteJson', F::creatorUrl($w, "/uploads/{$w['firstClip']}"), []],
+        ['postJson', F::creatorUrl($w, '/submit'), []],
+        // agency side: the five, the two link makers among them
+        ['getJson', F::agencyUrl($w), []],
+        ['postJson', F::agencyUrl($w, "/clips/{$w['firstClip']}/play"), []],
+        ['postJson', F::agencyUrl($w, "/clips/{$w['firstClip']}/download"), []],
+        ['postJson', F::agencyUrl($w, "/clips/{$w['firstClip']}/approve"), []],
+        ['postJson', F::agencyUrl($w, "/clips/{$w['firstClip']}/refilm"), ['note' => 'x']],
+    ];
+    expect($probes)->toHaveCount(13);
+
+    // The signed-out answers first, from a browser that holds nothing.
+    $signedOut = [];
+    foreach ($probes as $i => [$method, $url, $body]) {
+        auth()->forgetGuards();
+        $r = Pl61Current::test()->{$method}($url, $body);
+        $signedOut[$i] = [$r->getStatusCode(), $r->getContent()];
+        expect($signedOut[$i][0])->toBe(401);
+    }
+
+    // Now a client person of the SAME brand, invited by the agency admin, who signed in through the portal: a real session,
+    // proven by the portal itself accepting it.
+    $this->actingAs($w['admin'], 'web')->postJson(PortalFixtures::url($w['agency'], $w['brand'], 'people'), ['name' => 'Ana Client', 'email' => 'ana@client.example.test'])->assertCreated();
+    $portal = new PortalClient($this);
+    auth()->forgetGuards();
+    $portal->signIn(PortalClient::keyOf($w['brand']), 'ana@client.example.test')->assertOk();
+    $cookie = (string) $portal->cookie;
+    expect($cookie)->not->toBe('')->and($portal->get('me')->getStatusCode())->toBe(200);
+    foreach ($probes as $i => [$method, $url, $body]) {
+        auth()->forgetGuards();
+        $r = $this->withHeaders(['Origin' => PortalClient::ORIGIN])->withUnencryptedCookie('catalyst_portal_session', $cookie)->{$method}($url, $body);
+        expect($r->getStatusCode())->toBe($signedOut[$i][0], "$method $url")
+            ->and($r->getContent())->toBe($signedOut[$i][1], "$method $url")
+            ->and($r->getContent())->not->toContain(FakeFootageStorage::CANARY)->and($r->getContent())->not->toContain('http');
+    }
+    expect($w['store']->calls)->toBe($calls)
+        ->and(DB::table('audit_logs')->where('action', 'handoff.footage_clip_downloaded')->count())->toBe(0);
 });

@@ -53,7 +53,7 @@
       "handoff_reminder_sent": "Μια ημερομηνία για την καμπάνια {campaign_name} είναι αύριο.",
       "handoff_ack_overdue": "Παρακαλούμε επιβεβαιώστε το briefing για την καμπάνια {campaign_name}: η ημερομηνία έχει περάσει.",
       "handoff_agency_alert": "Ένα briefing χρειάζεται την προσοχή σας.",
-      "handoff_footage_creator": "Your footage for {campaign_name} needs your attention."
+      "handoff_footage_creator": "Το υλικό σας για το {campaign_name} χρειάζεται την προσοχή σας."
     },
     "preferences": {
       "title": "Όχιtification settings",
@@ -113,7 +113,7 @@
         "handoff_brief_updated": "Το briefing σας ενημερώθηκε",
         "handoff_reminder_sent": "Υπενθύμιση την προηγούμενη ημέρα μιας ημερομηνίας",
         "handoff_ack_overdue": "Το briefing δεν επιβεβαιώθηκε εγκαίρως",
-        "handoff_footage_creator": "News about your footage"
+        "handoff_footage_creator": "Νέα για το υλικό σας"
       }
     },
     "push": {

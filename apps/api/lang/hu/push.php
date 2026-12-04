@@ -110,23 +110,23 @@ return [
         'body' => 'A határidő lejárt: :campaign_name',
     ],
     'handoff_footage_creator' => [
-        'title' => 'Emlékeztető',
+        'title' => 'A felvételeid',
         'body' => 'Nyisd meg a briefet: :campaign_name',
     ],
     'handoff_footage_creator_refilm' => [
-        'title' => 'Emlékeztető',
+        'title' => 'Kérjük, vedd újra az egyik klipet',
         'body' => 'Nyisd meg a briefet: :campaign_name',
     ],
     'handoff_footage_creator_approved' => [
-        'title' => 'Emlékeztető',
-        'body' => 'Nyisd meg a briefet: :campaign_name',
+        'title' => 'A felvételeid jóváhagyva',
+        'body' => 'Köszönjük: :campaign_name',
     ],
     'handoff_footage_creator_film_passed' => [
-        'title' => 'Emlékeztető',
+        'title' => 'A forgatási határidő lejárt',
         'body' => 'Nyisd meg a briefet: :campaign_name',
     ],
     'handoff_footage_creator_upload_passed' => [
-        'title' => 'Emlékeztető',
+        'title' => 'A feltöltési határidő lejárt',
         'body' => 'Nyisd meg a briefet: :campaign_name',
     ],
 ];

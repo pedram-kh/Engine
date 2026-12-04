@@ -110,23 +110,23 @@ return [
         'body' => 'Datoen er overskredet: :campaign_name',
     ],
     'handoff_footage_creator' => [
-        'title' => 'Påmindelse',
+        'title' => 'Dit optagede materiale',
         'body' => 'Åbn dit brief: :campaign_name',
     ],
     'handoff_footage_creator_refilm' => [
-        'title' => 'Påmindelse',
+        'title' => 'Optag venligst et klip igen',
         'body' => 'Åbn dit brief: :campaign_name',
     ],
     'handoff_footage_creator_approved' => [
-        'title' => 'Påmindelse',
-        'body' => 'Åbn dit brief: :campaign_name',
+        'title' => 'Dit materiale er godkendt',
+        'body' => 'Tak: :campaign_name',
     ],
     'handoff_footage_creator_film_passed' => [
-        'title' => 'Påmindelse',
+        'title' => 'Fristen for optagelse er overskredet',
         'body' => 'Åbn dit brief: :campaign_name',
     ],
     'handoff_footage_creator_upload_passed' => [
-        'title' => 'Påmindelse',
+        'title' => 'Fristen for upload er overskredet',
         'body' => 'Åbn dit brief: :campaign_name',
     ],
 ];
