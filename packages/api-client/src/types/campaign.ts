@@ -7,6 +7,7 @@
  */
 
 import type { BrandColorKey } from './messaging'
+import type { WaveCreatorHandoff } from './handoff'
 
 // ---------------------------------------------------------------------------
 // Enums (mirror App\Modules\Campaigns\Enums\*)
@@ -429,6 +430,10 @@ export interface CampaignAssignmentResource {
     previously_declined?: boolean
     /** PL-6.1: present (true) only when the assignment ended as "not selected" on a wave campaign. */
     not_selected?: true
+    /** PL-6.2: present (true) only when the creator declined after the brief was sent: "Declined", never "Cancelled". */
+    declined_by_creator?: true
+    /** PL-6.2: present (true) only while a sent, not declined brief exists: the agency's chip reads "Confirmed". */
+    brief_sent?: true
     invited_at: string | null
     responded_at: string | null
     posting_due_at: string | null
@@ -825,6 +830,11 @@ export interface AgencyAssignmentDetailResource {
       name: string
       brand_name: string | null
     } | null
+    /** PL-6.2 F3: on a wave campaign with the hand-off on only: the wave status and the brief node (the drawer's Detail tab). */
+    wave_handoff?: {
+      wave_status: 'shortlisted' | 'contacted' | 'confirmed' | 'declined'
+      handoff: WaveCreatorHandoff
+    }
   }
   relationships: {
     drafts: CampaignDraftResource[]

@@ -868,7 +868,10 @@
             "whySelected": "twórca zatwierdzony i zaproszenie przyjęte",
             "whyReverted": "klient wycofał zatwierdzenie, wraca do Zaproszeni",
             "whySuggestedAnother": "klient chce innego twórcy, wraca do Zaproszeni",
-            "whyRemoved": "twórcę usunięto z fali, wraca do Zaproszeni"
+            "whyRemoved": "twórcę usunięto z fali, wraca do Zaproszeni",
+            "whyNotSelected": "twórca poinformowany o niewybraniu",
+            "whyBriefSent": "brief wysłany do twórcy",
+            "whyDeclined": "twórca odmówił"
           }
         },
         "wave": {
@@ -913,7 +916,8 @@
         "payment_held": "Płatność wstrzymana",
         "payment_released": "Płatność zwolniona",
         "cancelled": "Anulowany",
-        "not_selected": "Niewybrany"
+        "not_selected": "Niewybrany",
+        "confirmed": "Potwierdzony"
       },
       "review": {
         "action": "Recenzja",
@@ -2905,7 +2909,8 @@
           "noUpdate": "Nie ma nowszego zatwierdzonego skryptu do wysłania.",
           "tooSoon": "Brief został wysłany chwilę temu. Poczekaj kilka minut przed ponownym wysłaniem.",
           "locked": "Zablokowane od wysłania briefu."
-        }
+        },
+        "otherWork": "Pracuje przy innej kampanii, {from} – {to}"
       }
     },
     "clientAccess": {
@@ -2963,7 +2968,8 @@
         "tooMany": "Zbyt wiele e-maili w tej chwili. Spróbuj później.",
         "actionFailed": "To się nie udało. Spróbuj ponownie.",
         "loadFailed": "Nie udało się wczytać listy."
-      }
+      },
+      "noAddress": "Na tym serwerze nie ustawiono adresu portalu, więc nie można skopiować linku ani wysłać zaproszeń e-mailem. Poproś osobę zarządzającą serwerem o jego ustawienie."
     },
     "clientShare": {
       "title": "Udostępnij klientowi",

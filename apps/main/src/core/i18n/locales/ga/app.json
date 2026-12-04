@@ -868,7 +868,10 @@
             "whySelected": "cruthaitheoir formheasta agus cuireadh glactha",
             "whyReverted": "tharraing an cliant an cead siar, ar ais go Tugtha cuireadh",
             "whySuggestedAnother": "theastaigh ón gcliant cruthaitheoir eile, ar ais go Tugtha cuireadh",
-            "whyRemoved": "baineadh an cruthaitheoir den tonn, ar ais go Tugtha cuireadh"
+            "whyRemoved": "baineadh an cruthaitheoir den tonn, ar ais go Tugtha cuireadh",
+            "whyNotSelected": "cuireadh in iúl don chruthaitheoir nár roghnaíodh é",
+            "whyBriefSent": "seoladh an giorrachán chuig an gcruthaitheoir",
+            "whyDeclined": "dhiúltaigh an cruthaitheoir"
           }
         },
         "wave": {
@@ -913,7 +916,8 @@
         "payment_held": "Íocaíocht held",
         "payment_released": "Íocaíocht released",
         "cancelled": "Cealaighled",
-        "not_selected": "Gan roghnú"
+        "not_selected": "Gan roghnú",
+        "confirmed": "Deimhnithe"
       },
       "review": {
         "action": "Review",
@@ -2905,7 +2909,8 @@
           "noUpdate": "Níl script níos nuaí ceadaithe le seoladh.",
           "tooSoon": "Seoladh an giorrúchán tamall beag ó shin. Fan cúpla nóiméad sula seolfaidh tú arís é.",
           "locked": "Faoi ghlas ó seoladh an giorrúchán."
-        }
+        },
+        "otherWork": "Ag obair ar fheachtas eile, {from} – {to}"
       }
     },
     "clientAccess": {
@@ -2963,7 +2968,8 @@
         "tooMany": "An iomarca ríomhphost faoi láthair. Bain triail eile as ar ball.",
         "actionFailed": "Níor oibrigh sé sin. Bain triail eile as.",
         "loadFailed": "Níorbh fhéidir an liosta a luchtú."
-      }
+      },
+      "noAddress": "Níl seoladh tairsí socraithe ar an bhfreastalaí seo, mar sin ní féidir an nasc a chóipeáil ná cuirí a sheoladh trí r-phost. Iarr ar an duine a bhainistíonn an freastalaí é a shocrú."
     },
     "clientShare": {
       "title": "Comhroinn leis an gcliant",

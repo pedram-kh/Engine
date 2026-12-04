@@ -868,7 +868,10 @@
             "whySelected": "az alkotó jóváhagyva és a meghívás elfogadva",
             "whyReverted": "az ügyfél visszavonta a jóváhagyást, vissza a Meghívva oszlopba",
             "whySuggestedAnother": "az ügyfél másik alkotót kért, vissza a Meghívva oszlopba",
-            "whyRemoved": "az alkotót kivették a hullámból, vissza a Meghívva oszlopba"
+            "whyRemoved": "az alkotót kivették a hullámból, vissza a Meghívva oszlopba",
+            "whyNotSelected": "az alkotó értesítést kapott, hogy nem őt választották",
+            "whyBriefSent": "a brief elküldve az alkotónak",
+            "whyDeclined": "az alkotó elutasította"
           }
         },
         "wave": {
@@ -913,7 +916,8 @@
         "payment_held": "Fizetés held",
         "payment_released": "Fizetés released",
         "cancelled": "Mégseled",
-        "not_selected": "Nincs kiválasztva"
+        "not_selected": "Nincs kiválasztva",
+        "confirmed": "Visszaigazolva"
       },
       "review": {
         "action": "Review",
@@ -2905,7 +2909,8 @@
           "noUpdate": "Nincs újabb jóváhagyott forgatókönyv, amit el lehetne küldeni.",
           "tooSoon": "A briefet az imént küldték el. Várj néhány percet, mielőtt újra elküldöd.",
           "locked": "Zárolva a brief elküldése óta."
-        }
+        },
+        "otherWork": "Másik kampányon dolgozik, {from} – {to}"
       }
     },
     "clientAccess": {
@@ -2963,7 +2968,8 @@
         "tooMany": "Most túl sok az e-mail. Próbáld később.",
         "actionFailed": "Nem sikerült. Próbáld újra.",
         "loadFailed": "A listát nem sikerült betölteni."
-      }
+      },
+      "noAddress": "Ezen a szerveren nincs beállítva portálcím, ezért a hivatkozás nem másolható, és a meghívók sem küldhetők e-mailben. Kérd meg a szerver üzemeltetőjét, hogy állítsa be."
     },
     "clientShare": {
       "title": "Megosztás az ügyféllel",

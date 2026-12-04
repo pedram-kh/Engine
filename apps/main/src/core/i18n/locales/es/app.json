@@ -868,7 +868,10 @@
             "whySelected": "creador aprobado e invitación aceptada",
             "whyReverted": "el cliente retiró la aprobación, vuelve a Invitado",
             "whySuggestedAnother": "el cliente pidió otro creador, vuelve a Invitado",
-            "whyRemoved": "el creador se quitó de la oleada, vuelve a Invitado"
+            "whyRemoved": "el creador se quitó de la oleada, vuelve a Invitado",
+            "whyNotSelected": "creador informado de que no fue seleccionado",
+            "whyBriefSent": "briefing enviado al creador",
+            "whyDeclined": "el creador rechazó"
           }
         },
         "wave": {
@@ -913,7 +916,8 @@
         "payment_held": "Pago retenido",
         "payment_released": "Pago liberado",
         "cancelled": "Cancelada",
-        "not_selected": "No seleccionado"
+        "not_selected": "No seleccionado",
+        "confirmed": "Confirmado"
       },
       "review": {
         "action": "Revisar",
@@ -2905,7 +2909,8 @@
           "noUpdate": "No hay un guion aprobado más reciente que enviar.",
           "tooSoon": "El briefing se envió hace un momento. Espera unos minutos antes de enviarlo de nuevo.",
           "locked": "Bloqueado desde que se envió el briefing."
-        }
+        },
+        "otherWork": "Trabaja en otra campaña, {from} – {to}"
       }
     },
     "clientAccess": {
@@ -2963,7 +2968,8 @@
         "tooMany": "Demasiados correos en este momento. Inténtalo más tarde.",
         "actionFailed": "No ha funcionado. Inténtalo de nuevo.",
         "loadFailed": "No se pudo cargar la lista."
-      }
+      },
+      "noAddress": "No hay una dirección de portal configurada en este servidor, así que no se puede copiar el enlace ni enviar invitaciones por correo. Pide a quien administra el servidor que la configure."
     },
     "clientShare": {
       "title": "Compartir con el cliente",

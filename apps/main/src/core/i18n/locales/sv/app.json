@@ -868,7 +868,10 @@
             "whySelected": "creator godkänd och inbjudan accepterad",
             "whyReverted": "kunden drog tillbaka godkännandet, tillbaka till Inbjuden",
             "whySuggestedAnother": "kunden vill ha en annan creator, tillbaka till Inbjuden",
-            "whyRemoved": "creatorn togs bort från vågen, tillbaka till Inbjuden"
+            "whyRemoved": "creatorn togs bort från vågen, tillbaka till Inbjuden",
+            "whyNotSelected": "skaparen har fått besked om att hen inte valdes",
+            "whyBriefSent": "briefen skickades till skaparen",
+            "whyDeclined": "skaparen tackade nej"
           }
         },
         "wave": {
@@ -913,7 +916,8 @@
         "payment_held": "Betalning innestående",
         "payment_released": "Betalning frigjord",
         "cancelled": "Avbruten",
-        "not_selected": "Inte vald"
+        "not_selected": "Inte vald",
+        "confirmed": "Bekräftad"
       },
       "review": {
         "action": "Granska",
@@ -2905,7 +2909,8 @@
           "noUpdate": "Det finns inget nyare godkänt manus att skicka.",
           "tooSoon": "Briefen skickades nyss. Vänta några minuter innan du skickar den igen.",
           "locked": "Låst sedan briefen skickades."
-        }
+        },
+        "otherWork": "Arbetar med en annan kampanj, {from} – {to}"
       }
     },
     "clientAccess": {
@@ -2963,7 +2968,8 @@
         "tooMany": "För många e-postmeddelanden just nu. Försök igen senare.",
         "actionFailed": "Det fungerade inte. Försök igen.",
         "loadFailed": "Listan kunde inte laddas."
-      }
+      },
+      "noAddress": "Ingen portaladress är inställd på den här servern, så länken kan inte kopieras och inbjudningar kan inte mejlas. Be den som driver servern att ställa in den."
     },
     "clientShare": {
       "title": "Dela med kunden",

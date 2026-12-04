@@ -63,6 +63,8 @@ import CreatorProfileContent from '@/components/CreatorProfileContent.vue'
 import RichBrief from '@/components/RichBrief.vue'
 import { campaignsApi } from '@/modules/campaigns/api/campaigns.api'
 import CampaignFilesStrip from '@/modules/campaigns/components/CampaignFilesStrip.vue'
+import { WAVE_MOVE_REASON_KEYS } from '../historyReasons'
+import WaveHandoffDetail from './WaveHandoffDetail.vue'
 import DraftReviewPanel from '@/modules/campaigns/components/DraftReviewPanel.vue'
 import EditOfferDialog from '@/modules/campaigns/components/EditOfferDialog.vue'
 import { useCampaignFiles } from '@/modules/campaigns/composables/useCampaignFiles'
@@ -256,6 +258,10 @@ async function onOfferEdited(): Promise<void> {
   void store.refresh()
 }
 
+// PL-6.2 F3: zero-or-one list; without the hand-off the server sends no `wave_handoff` and the tab gains no node.
+const waveNode = computed(() => detail.value?.attributes.wave_handoff ?? null)
+const waveItems = computed<number[]>(() => (waveNode.value === null ? [] : [1]))
+
 const deliverables = computed(() => assignmentData.value?.deliverables ?? [])
 
 const postingDueLabel = computed(() => {
@@ -273,7 +279,8 @@ interface TimelineStep {
 // shown). Labels reuse the assignmentStatus keys — no new i18n surface.
 const timelineSteps = computed<TimelineStep[]>(() => {
   const a = detail.value?.attributes
-  if (!a) return []
+  // F3: a wave has no draft, post or contract: its Detail tab draws the wave block instead of these milestones.
+  if (!a || a.wave_handoff !== undefined) return []
   return [
     {
       key: 'invited',
@@ -317,19 +324,9 @@ function triggerLabel(movement: BoardCardMovementResource): string {
   }
   const event = movement.attributes.triggered_event_key
   const auto = t('app.campaigns.board.drawer.history.auto')
-  // PL-5.1 2.7: the two moves a creator's answer makes say why in words, not as an event key.
-  if (event === 'wave_creator.selected') {
-    return `${auto} · ${t('app.campaigns.board.drawer.history.whySelected')}`
-  }
-  if (event === 'wave_creator.reverted') {
-    return `${auto} · ${t('app.campaigns.board.drawer.history.whyReverted')}`
-  }
-  if (event === 'wave_creator.suggested_another') {
-    return `${auto} · ${t('app.campaigns.board.drawer.history.whySuggestedAnother')}`
-  }
-  if (event === 'wave_creator.removed') {
-    return `${auto} · ${t('app.campaigns.board.drawer.history.whyRemoved')}`
-  }
+  // PL-5.1 2.7, PL-6.2 F6: the automatic moves of a wave creator say why in words, never as an event key.
+  const whyKey = event === null ? undefined : WAVE_MOVE_REASON_KEYS[event]
+  if (whyKey !== undefined) return `${auto} · ${t(whyKey)}`
   return event !== null ? `${auto} · ${event}` : auto
 }
 
@@ -506,7 +503,11 @@ function onDraftReviewed(): void {
                         )
                       }}
                     </span>
-                    <v-chip v-if="assignmentData" size="x-small" variant="tonal">
+                    <v-chip
+                      v-if="assignmentData && waveNode === null"
+                      size="x-small"
+                      variant="tonal"
+                    >
                       {{ t(`app.campaigns.assignmentStatus.${assignmentData.status}`) }}
                     </v-chip>
                     <!-- "Declined, then re-invited" history tag (re-offer-
@@ -546,6 +547,13 @@ function onDraftReviewed(): void {
                   </div>
                 </div>
               </div>
+
+              <WaveHandoffDetail
+                v-for="n in waveItems"
+                :key="n"
+                :wave-status="waveNode!.wave_status"
+                :handoff="waveNode!.handoff"
+              />
 
               <!-- Offer terms: the invitation's fee / per / description /
                    attachment (invite-offer-details fields, now readable from
@@ -663,7 +671,7 @@ function onDraftReviewed(): void {
               </template>
 
               <v-list density="compact" class="mt-2">
-                <v-list-item>
+                <v-list-item v-if="waveNode === null">
                   <v-list-item-title>{{
                     t('app.campaigns.board.drawer.detail.postingDue')
                   }}</v-list-item-title>

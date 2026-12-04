@@ -19,6 +19,7 @@ use App\Modules\Boards\Services\BoardService;
 use App\Modules\Boards\Services\WaveInviteOrigin;
 use App\Modules\Campaigns\Models\Campaign;
 use App\Modules\Identity\Models\User;
+use App\Modules\Strategy\Handoff\HandoffBriefMarker;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
@@ -64,6 +65,9 @@ final class BoardCardController
 
         // The resource reads the application request; a FormRequest is a copy of it, so write to the original.
         WaveInviteOrigin::remember(request(), $board);
+        if ($campaign->isForWave()) {
+            HandoffBriefMarker::watch(request(), (int) $board->campaign_id);
+        }
 
         return new BoardCardResource(
             $card->fresh([
@@ -71,7 +75,7 @@ final class BoardCardController
                 // Keep the moved-card face in parity with the board GET select
                 // (board-card facelift + re-offer chunk) — otherwise the card
                 // loses its avatar / fee / decline-history on move.
-                'assignment:id,ulid,status,previously_declined,deliverables,posting_due_at,agreed_fee_minor_units,agreed_fee_currency,fee_per,creator_id',
+                'assignment:id,ulid,status,previously_declined,deliverables,posting_due_at,agreed_fee_minor_units,agreed_fee_currency,fee_per,creator_id,campaign_id,cancelled_reason',
                 'assignment.creator:id,ulid,display_name,avatar_path,erased_at',
             ]) ?? $card,
         );

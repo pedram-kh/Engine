@@ -92,7 +92,7 @@ final class HandoffCreatorService
                 'acknowledge_by' => $brief->ack_due_on->toDateString(),
                 'film_by' => $brief->film_due_on->toDateString(),
                 'upload_by' => $brief->upload_due_on->toDateString(),
-                'time_zone' => HandoffClock::zoneOf($creator),
+                'time_zone' => HandoffClock::storedZone($creator),
             ],
             'dates_changed' => $brief->dates_changed_at !== null,
             'notes' => $version->creator_notes,

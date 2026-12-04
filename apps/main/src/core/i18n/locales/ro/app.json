@@ -868,7 +868,10 @@
             "whySelected": "creator aprobat și invitație acceptată",
             "whyReverted": "clientul și-a retras aprobarea, înapoi la Invitat",
             "whySuggestedAnother": "clientul dorește alt creator, înapoi la Invitat",
-            "whyRemoved": "creatorul a fost scos din val, înapoi la Invitat"
+            "whyRemoved": "creatorul a fost scos din val, înapoi la Invitat",
+            "whyNotSelected": "creatorul a fost informat că nu a fost selectat",
+            "whyBriefSent": "briefing trimis creatorului",
+            "whyDeclined": "creatorul a refuzat"
           }
         },
         "wave": {
@@ -913,7 +916,8 @@
         "payment_held": "Plată held",
         "payment_released": "Plată released",
         "cancelled": "Anulațiled",
-        "not_selected": "Neales"
+        "not_selected": "Neales",
+        "confirmed": "Confirmat"
       },
       "review": {
         "action": "Review",
@@ -2905,7 +2909,8 @@
           "noUpdate": "Nu există un scenariu aprobat mai nou de trimis.",
           "tooSoon": "Brieful a fost trimis chiar acum. Așteaptă câteva minute înainte să-l retrimiți.",
           "locked": "Blocat de când brieful a fost trimis."
-        }
+        },
+        "otherWork": "Lucrează la o altă campanie, {from} – {to}"
       }
     },
     "clientAccess": {
@@ -2963,7 +2968,8 @@
         "tooMany": "Prea multe e-mailuri chiar acum. Încearcă mai târziu.",
         "actionFailed": "Nu a mers. Încearcă din nou.",
         "loadFailed": "Lista nu a putut fi încărcată."
-      }
+      },
+      "noAddress": "Pe acest server nu este setată o adresă de portal, deci linkul nu poate fi copiat și invitațiile nu pot fi trimise prin e-mail. Cere-i celui care administrează serverul să o seteze."
     },
     "clientShare": {
       "title": "Distribuie clientului",

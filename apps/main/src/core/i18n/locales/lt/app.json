@@ -868,7 +868,10 @@
             "whySelected": "kūrėjas patvirtintas ir kvietimas priimtas",
             "whyReverted": "klientas atsiėmė patvirtinimą, atgal į Pakviesti",
             "whySuggestedAnother": "klientas nori kito kūrėjo, atgal į Pakviesti",
-            "whyRemoved": "kūrėjas pašalintas iš bangos, atgal į Pakviesti"
+            "whyRemoved": "kūrėjas pašalintas iš bangos, atgal į Pakviesti",
+            "whyNotSelected": "kūrėjui pranešta, kad jis nebuvo pasirinktas",
+            "whyBriefSent": "brifas išsiųstas kūrėjui",
+            "whyDeclined": "kūrėjas atsisakė"
           }
         },
         "wave": {
@@ -913,7 +916,8 @@
         "payment_held": "Mokėjimas held",
         "payment_released": "Mokėjimas released",
         "cancelled": "Atšauktiled",
-        "not_selected": "Neatrinktas"
+        "not_selected": "Neatrinktas",
+        "confirmed": "Patvirtinta"
       },
       "review": {
         "action": "Review",
@@ -2905,7 +2909,8 @@
           "noUpdate": "Nėra naujesnio patvirtinto scenarijaus siuntimui.",
           "tooSoon": "Brifas ką tik išsiųstas. Palaukite kelias minutes prieš siųsdami dar kartą.",
           "locked": "Užrakinta nuo brifo išsiuntimo."
-        }
+        },
+        "otherWork": "Dirba su kita kampanija, {from} – {to}"
       }
     },
     "clientAccess": {
@@ -2963,7 +2968,8 @@
         "tooMany": "Šiuo metu per daug el. laiškų. Bandykite vėliau.",
         "actionFailed": "Nepavyko. Bandykite dar kartą.",
         "loadFailed": "Nepavyko įkelti sąrašo."
-      }
+      },
+      "noAddress": "Šiame serveryje nenustatytas portalo adresas, todėl nuorodos nukopijuoti ir kvietimų el. paštu išsiųsti negalima. Paprašykite serverio administratoriaus jį nustatyti."
     },
     "clientShare": {
       "title": "Dalytis su klientu",

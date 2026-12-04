@@ -868,7 +868,10 @@
             "whySelected": "Creator freigegeben und Einladung angenommen",
             "whyReverted": "Kunde hat die Freigabe zurückgenommen, zurück zu Eingeladen",
             "whySuggestedAnother": "Kunde wünscht eine andere Person, zurück zu Eingeladen",
-            "whyRemoved": "Creator wurde aus der Welle entfernt, zurück zu Eingeladen"
+            "whyRemoved": "Creator wurde aus der Welle entfernt, zurück zu Eingeladen",
+            "whyNotSelected": "Creator über die Nichtauswahl informiert",
+            "whyBriefSent": "Briefing an den Creator gesendet",
+            "whyDeclined": "der Creator hat abgelehnt"
           }
         },
         "wave": {
@@ -913,7 +916,8 @@
         "payment_held": "Zahlung zurückgehalten",
         "payment_released": "Zahlung freigegeben",
         "cancelled": "Abgebrochen",
-        "not_selected": "Nicht ausgewählt"
+        "not_selected": "Nicht ausgewählt",
+        "confirmed": "Bestätigt"
       },
       "review": {
         "action": "Prüfen",
@@ -2905,7 +2909,8 @@
           "noUpdate": "Es gibt kein neueres freigegebenes Skript zum Senden.",
           "tooSoon": "Das Briefing wurde gerade gesendet. Warte einige Minuten, bevor du es erneut sendest.",
           "locked": "Gesperrt, seit das Briefing gesendet wurde."
-        }
+        },
+        "otherWork": "Arbeitet an einer anderen Kampagne, {from} – {to}"
       }
     },
     "clientAccess": {
@@ -2963,7 +2968,8 @@
         "tooMany": "Gerade zu viele E-Mails. Versuche es später erneut.",
         "actionFailed": "Das hat nicht geklappt. Versuche es erneut.",
         "loadFailed": "Die Liste konnte nicht geladen werden."
-      }
+      },
+      "noAddress": "Auf diesem Server ist keine Portal-Adresse eingerichtet, daher kann der Link nicht kopiert und keine Einladung per E-Mail gesendet werden. Bitte die Person, die den Server betreibt, die Adresse einzurichten."
     },
     "clientShare": {
       "title": "Mit dem Kunden teilen",

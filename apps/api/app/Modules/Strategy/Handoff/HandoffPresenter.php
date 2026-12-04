@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Modules\Strategy\Handoff;
 
+use App\Modules\Agencies\Models\Agency;
 use App\Modules\Campaigns\Models\CampaignAssignment;
 use App\Modules\Strategy\Enums\ScriptStatus;
 use App\Modules\Strategy\Models\HandoffBrief;
@@ -56,13 +57,23 @@ final class HandoffPresenter
             ->whereIn('wave_creator_id', $slots->pluck('id')->all())->get(['id', 'wave_creator_id', 'status'])->groupBy('wave_creator_id');
         $approvedIds = $live === [] ? [] : ClientAnswers::scriptApprovedVersionIds(array_values($live->flatten(1)->pluck('id')->map(static fn ($id): int => (int) $id)->all()));
 
+        // F2: the dates each creator already works on another campaign (information only; one query for the wave).
+        $others = $wave->campaign_id === null ? [] : CampaignWorkEntry::othersByCreator(array_values($slots->pluck('creator_id')->map(static fn ($id): int => (int) $id)->all()), (int) $wave->campaign_id);
+
+        $agency = Agency::query()->withoutGlobalScopes()->find($wave->agency_id);
+        $windowEnd = $agency === null ? $now->addDays(60)->toDateString()
+            : (HandoffSettings::of($wave, $agency)['upload_by_on'] ?? HandoffDates::fromRule($agency, $wave->go_live_on ?? $now, $now)['upload']->toDateString());
+
         $out = [];
         foreach ($slots as $slot) {
             $row = $rows[$slot->id];
+            // Only the ranges that touch the brief's days: today to its upload-by date (the sent brief's, else the wave's held or rule date).
+            $until = $row['brief']?->upload_due_on?->toDateString() ?? $windowEnd;
+            $otherWork = array_values(array_filter($others[$slot->creator_id] ?? [], static fn (array $r): bool => $r['from'] <= $until));
             /** @var HandoffBrief|null $brief */
             $brief = $row['brief'];
             if ($brief === null) {
-                $out[$slot->id] = ['ready' => $row['ready'], 'reasons' => $row['reasons'], 'state' => 'not_sent'];
+                $out[$slot->id] = ['ready' => $row['ready'], 'reasons' => $row['reasons'], 'state' => 'not_sent', 'other_work' => $otherWork];
 
                 continue;
             }
@@ -102,6 +113,7 @@ final class HandoffPresenter
                 ],
                 // A newer approved script is waiting: every live script approved, and the set differs from what the creator holds.
                 'update_pending' => $brief->declined_at === null && $allApproved && $currentSet !== ($sent[$brief->id] ?? []),
+                'other_work' => $otherWork,
             ];
         }
 

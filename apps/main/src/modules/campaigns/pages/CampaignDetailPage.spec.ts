@@ -1535,6 +1535,56 @@ describe('CampaignDetailPage — agency restyle (AH-114, S3.2)', () => {
       },
     )
 
+    it.each([
+      ['for_wave', true, false],
+      ['for_wave', false, true],
+      ['standard', true, true],
+    ])(
+      'PL-6.2 (F5): the Payments tab of a %s campaign with the handoff %s is shown: %s',
+      async (type, handoff, shown) => {
+        const harness = await mountDetail('agency_admin', [], {
+          campaign: { campaign_type: type as 'for_wave' },
+          features: { waves: true, handoff },
+        })
+        cleanup = harness.cleanup
+        const w = harness.wrapper
+        expect(w.find('[data-test="tab-payments"]').exists()).toBe(shown)
+        expect(w.find('[data-test="panel-payments"]').exists()).toBe(shown)
+        // Drafts is not touched by the rule.
+        expect(w.find('[data-test="tab-drafts"]').exists()).toBe(true)
+      },
+    )
+
+    it.each([
+      ['for_wave', true, 'Confirmed', 'Declined'],
+      ['for_wave', false, 'Contracted', 'Cancelled'],
+      ['standard', true, 'Contracted', 'Cancelled'],
+    ])(
+      'PL-6.2 (F4): on a %s campaign with the handoff %s a sent brief reads %s and a decline after it reads %s',
+      async (type, handoff, sent, declined) => {
+        const a = makeAssignment('S', 'contracted')
+        a.attributes.brief_sent = true
+        const d = makeAssignment('D', 'cancelled')
+        d.attributes.declined_by_creator = true
+        const harness = await mountDetail('agency_admin', [a, d], {
+          campaign: { campaign_type: type as 'for_wave' },
+          features: { waves: true, handoff },
+        })
+        cleanup = harness.cleanup
+        ;(harness.wrapper.vm as unknown as { tab: string }).tab = 'creators'
+        await flushPromises()
+        const w = harness.wrapper
+        // With the flag off or on a normal campaign the server never sends the two markers; the page ignores them anyway.
+        expect(w.find('[data-test="creators-status-S"]').text()).toContain(
+          handoff && type === 'for_wave' ? sent : 'Contracted',
+        )
+        expect(w.find('[data-test="creators-status-D"]').text()).toContain(declined)
+        if (handoff && type === 'for_wave') {
+          expect(w.find('[data-test="creators-status-D"]').text()).not.toContain('Cancelled')
+        }
+      },
+    )
+
     it('a for-a-wave campaign with waves off keeps the pill but never the wave card', async () => {
       const harness = await mountDetail('agency_admin', [], {
         campaign: { campaign_type: 'for_wave' },

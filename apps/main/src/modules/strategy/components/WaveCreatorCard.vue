@@ -165,6 +165,13 @@ const handoffReasons = computed(() =>
     : [],
 )
 const handoffDates = computed(() => handoff.value?.dates ?? null)
+// F4 (ruling C): once the brief is sent (and not declined) the agency's chip reads "Confirmed", not "Accepted".
+const briefConfirmed = computed(
+  () =>
+    handoff.value !== undefined &&
+    handoff.value.state !== 'not_sent' &&
+    handoff.value.state !== 'declined',
+)
 const persona = computed(() => props.row?.persona ?? null)
 const personaItems = computed(() => [
   { value: null as string | null, title: t('app.strategy.creators.card.notAssigned'), code: '' },
@@ -361,7 +368,9 @@ const sameNameTitle = computed(() => t('app.strategy.creators.card.statusHint'))
           :label="
             notSelected
               ? t('app.strategy.creators.notSelected.chip')
-              : t(`app.strategy.creators.status.${row.status}`)
+              : briefConfirmed
+                ? t('app.campaigns.assignmentStatus.confirmed')
+                : t(`app.strategy.creators.status.${row.status}`)
           "
           :data-test="`creator-status-${row.id}`"
         />
@@ -489,6 +498,14 @@ const sameNameTitle = computed(() => t('app.strategy.creators.card.statusHint'))
             {{ t(`app.strategy.handoff.${reasonKey(code)}`) }}
           </li>
         </ul>
+        <p
+          v-for="r in handoff?.other_work ?? []"
+          :key="`${r.from}|${r.to}`"
+          class="wcc__hint"
+          :data-test="`creator-handoff-other-work-${row.id}`"
+        >
+          {{ t('app.strategy.handoff.otherWork', { from: dayLabel(r.from), to: dayLabel(r.to) }) }}
+        </p>
         <p v-if="handoffDates" class="wcc__hint" :data-test="`creator-handoff-dates-${row.id}`">
           {{
             t('app.strategy.handoff.datesLine', {

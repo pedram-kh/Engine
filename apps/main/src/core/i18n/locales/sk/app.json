@@ -868,7 +868,10 @@
             "whySelected": "tvorca schválený a pozvánka prijatá",
             "whyReverted": "klient stiahol schválenie, späť do Pozvaní",
             "whySuggestedAnother": "klient chce iného tvorcu, späť do Pozvaní",
-            "whyRemoved": "tvorca bol z vlny odstránený, späť do Pozvaní"
+            "whyRemoved": "tvorca bol z vlny odstránený, späť do Pozvaní",
+            "whyNotSelected": "tvorca informovaný, že nebol vybraný",
+            "whyBriefSent": "brief odoslaný tvorcovi",
+            "whyDeclined": "tvorca odmietol"
           }
         },
         "wave": {
@@ -913,7 +916,8 @@
         "payment_held": "Platba pozastavena",
         "payment_released": "Platba uvolněna",
         "cancelled": "Zrušeno",
-        "not_selected": "Nevybraný"
+        "not_selected": "Nevybraný",
+        "confirmed": "Potvrdené"
       },
       "review": {
         "action": "Posúdenie",
@@ -2905,7 +2909,8 @@
           "noUpdate": "Nie je k dispozícii novší schválený skript na odoslanie.",
           "tooSoon": "Brief bol odoslaný pred chvíľou. Pred ďalším odoslaním počkajte niekoľko minút.",
           "locked": "Uzamknuté od odoslania briefu."
-        }
+        },
+        "otherWork": "Pracuje na inej kampani, {from} – {to}"
       }
     },
     "clientAccess": {
@@ -2963,7 +2968,8 @@
         "tooMany": "Práve je príliš veľa e-mailov. Skúste to neskôr.",
         "actionFailed": "Nepodarilo sa. Skúste to znova.",
         "loadFailed": "Zoznam sa nepodarilo načítať."
-      }
+      },
+      "noAddress": "Na tomto serveri nie je nastavená adresa portálu, takže nemožno skopírovať odkaz ani poslať pozvánky e-mailom. Požiadajte správcu servera, aby ju nastavil."
     },
     "clientShare": {
       "title": "Zdieľať s klientom",

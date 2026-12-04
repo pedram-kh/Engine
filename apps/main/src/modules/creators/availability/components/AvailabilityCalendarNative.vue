@@ -44,6 +44,9 @@ const {
   occurrencesByDay,
   isEmpty,
   allDayEntries,
+  labelEntries,
+  workLegendItems,
+  isWork,
   timedEntries,
   barLabel,
   goPrev,
@@ -62,7 +65,8 @@ function isHard(entry: DayEntry): boolean {
 function dayMark(date: string): string | null {
   const allDay = allDayEntries(date)
   if (allDay.length > 0) {
-    return allDay.some(isHard) ? 'fill-hard' : 'fill-soft'
+    if (allDay.some(isHard)) return 'fill-hard'
+    return allDay.every((e) => isWork(e.occurrence)) ? 'fill-work' : 'fill-soft'
   }
   const timed = timedEntries(date)
   if (timed.length > 0) {
@@ -72,16 +76,21 @@ function dayMark(date: string): string | null {
 }
 
 function blockTypeClass(occurrence: AvailabilityOccurrenceResource): string {
+  if (isWork(occurrence)) return 'availability-native__swatch--work'
   return `availability-native__swatch--${occurrence.attributes.block_type}`
 }
 
 /** The displayed month's days that carry blocks, in date order. */
 const agendaDays = computed(() => {
   const prefix = `${year.value}-${String(month.value).padStart(2, '0')}-`
-  return [...occurrencesByDay.value.keys()]
-    .filter((date) => date.startsWith(prefix))
-    .sort()
-    .map((date) => ({ date, entries: [...allDayEntries(date), ...timedEntries(date)] }))
+  return (
+    [...occurrencesByDay.value.keys()]
+      .filter((date) => date.startsWith(prefix))
+      .sort()
+      // A campaign-work entry is ONE row (on its first visible day), not one per day it covers.
+      .map((date) => ({ date, entries: [...labelEntries(date), ...timedEntries(date)] }))
+      .filter((day) => day.entries.length > 0)
+  )
 })
 </script>
 
@@ -135,6 +144,15 @@ const agendaDays = computed(() => {
         <span class="availability-native__legend">
           <span class="availability-native__swatch availability-native__swatch--soft" />
           {{ t('availability.blockType.soft') }}
+        </span>
+        <span
+          v-for="n in workLegendItems"
+          :key="n"
+          class="availability-native__legend"
+          data-test="availability-legend-work"
+        >
+          <span class="availability-native__swatch availability-native__swatch--work" />
+          {{ t('availability.kind.campaign_work') }}
         </span>
         <v-spacer />
         <v-btn
@@ -280,6 +298,7 @@ const agendaDays = computed(() => {
 }
 
 .availability-native__mark--fill-hard,
+.availability-native__mark--fill-work,
 .availability-native__mark--fill-soft {
   position: absolute;
   inset: 0;
@@ -292,6 +311,10 @@ const agendaDays = computed(() => {
 
 .availability-native__mark--fill-soft {
   background: var(--native-status-warning-subtle);
+}
+
+.availability-native__mark--fill-work {
+  background: var(--native-status-info-subtle);
 }
 
 .availability-native__mark--dot-hard,
@@ -343,6 +366,10 @@ const agendaDays = computed(() => {
 
 .availability-native__swatch--soft {
   background: var(--native-status-warning);
+}
+
+.availability-native__swatch--work {
+  background: var(--native-status-info);
 }
 
 .availability-native__agenda {

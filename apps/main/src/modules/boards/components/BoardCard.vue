@@ -58,9 +58,10 @@ const inviteLabelKey = computed<string | null>(() => {
   const state = props.card.invite_state
   // PL-6.1: a creator told "not selected" sits in Dropped with that label, whatever way they came in.
   if (state === 'not_selected') return 'app.strategy.creators.notSelected.chip'
+  // PL-6.2 F4: a creator who declined after the brief reads "Declined" in whatever column the card sits (not "Cancelled").
+  if (state === 'declined') return 'app.campaigns.assignmentStatus.declined'
   if (state === undefined || props.card.invite_origin === undefined) return null
   const applied = props.card.invite_origin === 'application'
-  if (state === 'declined') return 'app.campaigns.assignmentStatus.declined'
   if (state === 'invited') {
     return applied
       ? 'app.campaigns.board.inviteLabel.offerSent'
@@ -73,6 +74,10 @@ const inviteLabelKey = computed<string | null>(() => {
 
 const statusLabel = computed(() => {
   if (inviteLabelKey.value !== null) return t(inviteLabelKey.value)
+  // PL-6.2 F4 (ruling C): once the brief is sent, the agency's chip reads "Confirmed". The server sends `brief_sent` only with the
+  // hand-off on and a sent, not declined brief, so every other card keeps the status it had.
+  if (props.card.attributes.brief_sent === true)
+    return t('app.campaigns.assignmentStatus.confirmed')
   const status = assignment.value?.status
   // PL-6.1 (ruling A): on a wave board, with the handoff on, an agency never says "Contracted" (there is no contract in a wave):
   // the creator accepted, and the label says so. A normal board, and a wave board with the flag off, keep the status as it was.

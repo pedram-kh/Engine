@@ -6,6 +6,7 @@
  */
 import type {
   HandoffDates,
+  HandoffOtherWork,
   HandoffPreview,
   HandoffReason,
   HandoffSendDates,
@@ -205,4 +206,13 @@ export function warningsOf(meta: unknown): HandoffWarning[] {
       ((w as { code?: unknown }).code === 'blocked_dates' ||
         (w as { code?: unknown }).code === 'exclusive_hold_ends_before_film'),
   )
+}
+
+/** F2: the ranges of work on another campaign that touch the days from `from` to `to` (information for the agency; never a block). */
+export function otherWorkWithin(
+  ranges: HandoffOtherWork[] | undefined,
+  from: string,
+  to: string,
+): HandoffOtherWork[] {
+  return (ranges ?? []).filter((r) => r.from <= to && r.to >= from)
 }

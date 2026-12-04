@@ -165,6 +165,58 @@ describe('flag on', () => {
     expect(q('creator-brief-updated')).toBeNull()
   })
 
+  it('F8 (ruling E): the time-zone line appears only for a creator with a stored zone', async () => {
+    vi.mocked(creatorBriefApi.show).mockResolvedValue({ data: brief() })
+    await mountPage(true)
+    expect(q('creator-brief-zone')?.textContent).toContain('Europe/Lisbon')
+    wrapper?.unmount()
+
+    vi.mocked(creatorBriefApi.show).mockResolvedValue({
+      data: brief({
+        dates: {
+          acknowledge_by: '2030-05-03',
+          film_by: '2030-05-20',
+          upload_by: '2030-05-22',
+          time_zone: null,
+        },
+      }),
+    })
+    await mountPage(true)
+    expect(q('creator-brief-zone')).toBeNull()
+    expect(q('creator-brief-date-film')).not.toBeNull()
+  })
+
+  it('F8: the overall setting of the video is shown when the script carries it, and not otherwise', async () => {
+    const script = (setting: string | null) =>
+      ({
+        number: 1,
+        version: 1,
+        languages: ['en'],
+        changed: false,
+        brief: {
+          persona: null,
+          usps: [],
+          angle: { value: null, source: null, custom: false },
+          duration_seconds: 30,
+          setting,
+          revision: 1,
+        },
+        hooks: [],
+        lines: [],
+      }) as never
+    vi.mocked(creatorBriefApi.show).mockResolvedValue({
+      data: brief({ scripts: [script('A kitchen at lunchtime.')] }),
+    })
+    await mountPage(true)
+    expect(
+      document.body.querySelector('[data-test="brief-script-setting"]')?.textContent,
+    ).toContain('A kitchen at lunchtime.')
+    wrapper?.unmount()
+    vi.mocked(creatorBriefApi.show).mockResolvedValue({ data: brief({ scripts: [script(null)] }) })
+    await mountPage(true)
+    expect(document.body.querySelector('[data-test="brief-script-setting"]')).toBeNull()
+  })
+
   it('marks an updated brief', async () => {
     vi.mocked(creatorBriefApi.show).mockResolvedValue({ data: brief({ updated: true }) })
     await mountPage(true)

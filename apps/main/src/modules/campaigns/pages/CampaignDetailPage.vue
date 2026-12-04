@@ -348,6 +348,12 @@ watch(
 )
 
 const campaign = ref<CampaignResource | null>(null)
+
+// F5: a deep link to the Payments tab of a wave campaign with the hand-off on lands on the default tab, not on a tab that is not drawn.
+watch(waveHandoff, (on) => {
+  if (on && tab.value === 'payments') tab.value = DEFAULT_CAMPAIGN_TAB
+})
+
 const loading = ref(false)
 const error = ref<string | null>(null)
 
@@ -413,7 +419,10 @@ const listingToggleHint = computed(() => {
   return t('app.campaigns.listing.toggleHint')
 })
 
-const comingSoonTabs = ['payments'] as const
+// PL-6.2 F5 (ruling D): a wave campaign with the hand-off on has no Payments tab (a wave has no payments of its own). A zero-or-one list,
+// never a `v-if`: a normal campaign and the flag off draw exactly what they drew before.
+const comingSoonTabs = computed<string[]>(() => (waveHandoff.value ? [] : ['payments']))
+const paymentsTabItems = computed<number[]>(() => (waveHandoff.value ? [] : [1]))
 
 function toDateInput(iso: string | null): string | undefined {
   return iso ? iso.slice(0, 10) : undefined
@@ -872,7 +881,7 @@ const requirementRows = computed<RequirementRow[]>(() => {
             data-test="tab-applications-badge"
           />
         </v-tab>
-        <v-tab value="payments" data-test="tab-payments">{{
+        <v-tab v-for="n in paymentsTabItems" :key="n" value="payments" data-test="tab-payments">{{
           t('app.campaigns.tabs.payments')
         }}</v-tab>
         <v-tab value="messages" data-test="tab-messages">{{
@@ -1176,6 +1185,18 @@ const requirementRows = computed<RequirementRow[]>(() => {
                   v-if="waveHandoff && a.attributes.not_selected === true"
                   tone="neutral"
                   :label="t('app.campaigns.assignmentStatus.not_selected')"
+                  :data-test="`creators-status-${a.id}`"
+                />
+                <AgencyStatusPill
+                  v-else-if="waveHandoff && a.attributes.declined_by_creator === true"
+                  tone="danger"
+                  :label="t('app.campaigns.assignmentStatus.declined')"
+                  :data-test="`creators-status-${a.id}`"
+                />
+                <AgencyStatusPill
+                  v-else-if="waveHandoff && a.attributes.brief_sent === true"
+                  tone="success"
+                  :label="t('app.campaigns.assignmentStatus.confirmed')"
                   :data-test="`creators-status-${a.id}`"
                 />
                 <AgencyStatusPill

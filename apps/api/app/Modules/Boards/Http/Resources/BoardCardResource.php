@@ -10,6 +10,7 @@ use App\Modules\Boards\Services\WaveInviteOrigin;
 use App\Modules\Campaigns\Enums\AssignmentStatus;
 use App\Modules\Campaigns\Models\CampaignAssignment;
 use App\Modules\Creators\Concerns\EmitsErasedState;
+use App\Modules\Strategy\Handoff\HandoffBriefMarker;
 use App\Modules\Strategy\Services\WaveCreatorMarker;
 use App\Modules\Strategy\Services\WaveScriptProgress;
 use Illuminate\Filesystem\AwsS3V3Adapter;
@@ -65,6 +66,8 @@ final class BoardCardResource extends JsonResource
                 ...(($progress = WaveScriptProgress::forCreator($request, $card->assignment?->creator_id)) === null ? [] : ['scripts_progress' => $progress]),
                 // PL-5.1 C8 — the client's current answer on the creator, only for a creator put forward to the client.
                 ...(($client = WaveScriptProgress::clientAnswerFor($request, $card->assignment?->creator_id)) === null ? [] : ['client_answer' => $client]),
+                // PL-6.2 F4 — the brief was sent (and not declined): the agency's chip reads "Confirmed". Flag on and a sent brief only.
+                ...($assignment !== null && HandoffBriefMarker::sent($request, (int) $assignment->campaign_id, (int) $assignment->id) ? ['brief_sent' => true] : []),
             ],
             // PL-1.2 — the label on a wave board's cards: present ONLY when the card's column is a wave column
             // (it carries a stage key) and the assignment is still at the invite stage. Absent on a normal board and
@@ -138,6 +141,8 @@ final class BoardCardResource extends JsonResource
             // PL-6.1: a card ended with "not selected" says so (the Dropped column and this label). Reads the reason already loaded.
             $status === AssignmentStatus::Cancelled && $card->assignment->cancelled_reason === CampaignAssignment::CANCELLED_REASON_NOT_SELECTED => 'not_selected',
             $status === AssignmentStatus::Declined => 'declined',
+            // PL-6.2 F4: a creator who declined after the brief reads "Declined" on the board, not "Cancelled".
+            $status === AssignmentStatus::Cancelled && $card->assignment->cancelled_reason === CampaignAssignment::CANCELLED_REASON_DECLINED_AFTER_CONFIRMED => 'declined',
             $accepted => 'accepted',
             default => null,
         };

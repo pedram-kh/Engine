@@ -138,3 +138,12 @@ export function addDays(dateKey: string, n: number): string {
   const dt = DateTime.fromISO(dateKey)
   return dt.plus({ days: n }).toISODate() ?? dateKey
 }
+
+/** `"3 Dec – 1 Jan"`: the range an all-day entry covers, in the target zone (the end day is the last covered day). */
+export function rangeLabel(startIso: string, endIso: string, zone: string, locale: string): string {
+  const days = eachDayKey(startIso, endIso, zone)
+  const first = days[0] ?? ''
+  const last = days[days.length - 1] ?? first
+  const fmt = (key: string): string => DateTime.fromISO(key).setLocale(locale).toFormat('d LLL')
+  return first === last ? fmt(first) : `${fmt(first)} – ${fmt(last)}`
+}

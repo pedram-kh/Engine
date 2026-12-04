@@ -51,7 +51,7 @@ it('the creator reads the brief as sent: the frozen script, the dates, the notes
         ->and($data['updated'])->toBeFalse()
         ->and($data['scripts'])->toHaveCount(1)
         ->and($data['scripts'][0]['hooks'][0]['texts']['audio']['en'])->toBe('Hello there')
-        ->and($data['dates']['time_zone'])->toBe('UTC')
+        ->and($data['dates']['time_zone'])->toBeNull()
         ->and($data['acknowledged_at'])->toBeNull();
 
     $brief = HandoffBrief::query()->withoutGlobalScopes()->firstOrFail();

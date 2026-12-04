@@ -12,6 +12,7 @@ use App\Modules\Campaigns\Services\AssignmentOfferAttachmentUploadService;
 use App\Modules\Campaigns\Services\AssignmentOfferLock;
 use App\Modules\Creators\Concerns\EmitsErasedState;
 use App\Modules\Creators\Models\Creator;
+use App\Modules\Strategy\Handoff\HandoffBriefMarker;
 use Illuminate\Filesystem\AwsS3V3Adapter;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
@@ -113,7 +114,11 @@ final class CampaignAssignmentResource extends JsonResource
                 ] : null,
             ] + ($assignment->status === AssignmentStatus::Cancelled && $assignment->cancelled_reason === CampaignAssignment::CANCELLED_REASON_NOT_SELECTED
                 // PL-6.1: a wave's creator who was not selected reads "Not selected", not "Cancelled". Present only when true.
-                ? ['not_selected' => true] : []),
+                ? ['not_selected' => true] : [])
+                // PL-6.2 F4: "Declined" for a creator who declined after the brief; "Confirmed" once the brief is sent. Present only when true.
+                + ($assignment->status === AssignmentStatus::Cancelled && $assignment->cancelled_reason === CampaignAssignment::CANCELLED_REASON_DECLINED_AFTER_CONFIRMED
+                    ? ['declined_by_creator' => true] : [])
+                + (HandoffBriefMarker::sent($request, (int) $assignment->campaign_id, (int) $assignment->id) ? ['brief_sent' => true] : []),
         ];
     }
 

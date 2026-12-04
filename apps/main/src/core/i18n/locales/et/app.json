@@ -868,7 +868,10 @@
             "whySelected": "looja kinnitatud ja kutse vastu võetud",
             "whyReverted": "klient võttis kinnituse tagasi, tagasi staatusesse Kutsutud",
             "whySuggestedAnother": "klient soovib teist loojat, tagasi staatusesse Kutsutud",
-            "whyRemoved": "looja eemaldati lainest, tagasi staatusesse Kutsutud"
+            "whyRemoved": "looja eemaldati lainest, tagasi staatusesse Kutsutud",
+            "whyNotSelected": "loojale anti teada, et teda ei valitud",
+            "whyBriefSent": "briif saadeti loojale",
+            "whyDeclined": "looja keeldus"
           }
         },
         "wave": {
@@ -913,7 +916,8 @@
         "payment_held": "Makse held",
         "payment_released": "Makse released",
         "cancelled": "Tühistaled",
-        "not_selected": "Valimata"
+        "not_selected": "Valimata",
+        "confirmed": "Kinnitatud"
       },
       "review": {
         "action": "Review",
@@ -2905,7 +2909,8 @@
           "noUpdate": "Saatmiseks pole uuemat kinnitatud stsenaariumi.",
           "tooSoon": "Brief saadeti äsja. Oota paar minutit enne uuesti saatmist.",
           "locked": "Lukus alates brief’i saatmisest."
-        }
+        },
+        "otherWork": "Töötab teise kampaania kallal, {from} – {to}"
       }
     },
     "clientAccess": {
@@ -2963,7 +2968,8 @@
         "tooMany": "Praegu on liiga palju e-kirju. Proovi hiljem uuesti.",
         "actionFailed": "See ei õnnestunud. Proovi uuesti.",
         "loadFailed": "Loendit ei õnnestunud laadida."
-      }
+      },
+      "noAddress": "Sellel serveril pole portaali aadressi seatud, seega ei saa linki kopeerida ega kutseid e-postiga saata. Palu serveri haldajal see seada."
     },
     "clientShare": {
       "title": "Jaga kliendiga",

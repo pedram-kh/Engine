@@ -868,7 +868,10 @@
             "whySelected": "tekijä hyväksytty ja kutsu hyväksytty",
             "whyReverted": "asiakas veti hyväksynnän pois, takaisin kohtaan Kutsuttu",
             "whySuggestedAnother": "asiakas haluaa toisen tekijän, takaisin kohtaan Kutsuttu",
-            "whyRemoved": "tekijä poistettiin aallosta, takaisin kohtaan Kutsuttu"
+            "whyRemoved": "tekijä poistettiin aallosta, takaisin kohtaan Kutsuttu",
+            "whyNotSelected": "tekijälle kerrottiin, ettei häntä valittu",
+            "whyBriefSent": "tiedote lähetetty tekijälle",
+            "whyDeclined": "tekijä kieltäytyi"
           }
         },
         "wave": {
@@ -913,7 +916,8 @@
         "payment_held": "Maksu held",
         "payment_released": "Maksu released",
         "cancelled": "Peruutaled",
-        "not_selected": "Ei valittu"
+        "not_selected": "Ei valittu",
+        "confirmed": "Vahvistettu"
       },
       "review": {
         "action": "Review",
@@ -2905,7 +2909,8 @@
           "noUpdate": "Lähetettäväksi ei ole uudempaa hyväksyttyä käsikirjoitusta.",
           "tooSoon": "Briefi lähetettiin juuri. Odota muutama minuutti ennen kuin lähetät sen uudelleen.",
           "locked": "Lukittu briefin lähettämisestä lähtien."
-        }
+        },
+        "otherWork": "Työskentelee toisen kampanjan parissa, {from} – {to}"
       }
     },
     "clientAccess": {
@@ -2963,7 +2968,8 @@
         "tooMany": "Liikaa sähköposteja juuri nyt. Yritä myöhemmin uudelleen.",
         "actionFailed": "Se ei onnistunut. Yritä uudelleen.",
         "loadFailed": "Luetteloa ei voitu ladata."
-      }
+      },
+      "noAddress": "Tälle palvelimelle ei ole asetettu portaalin osoitetta, joten linkkiä ei voi kopioida eikä kutsuja lähettää sähköpostilla. Pyydä palvelimen ylläpitäjää asettamaan se."
     },
     "clientShare": {
       "title": "Jaa asiakkaalle",

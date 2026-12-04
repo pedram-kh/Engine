@@ -868,7 +868,10 @@
             "whySelected": "creator approved and invitation accepted",
             "whyReverted": "the client withdrew the approval, back to Invited",
             "whySuggestedAnother": "the client asked for another creator, back to Invited",
-            "whyRemoved": "the creator was taken out of the wave, back to Invited"
+            "whyRemoved": "the creator was taken out of the wave, back to Invited",
+            "whyNotSelected": "creator told they were not selected",
+            "whyBriefSent": "brief sent to the creator",
+            "whyDeclined": "the creator declined"
           }
         },
         "wave": {
@@ -913,7 +916,8 @@
         "payment_held": "Payment held",
         "payment_released": "Payment released",
         "cancelled": "Cancelled",
-        "not_selected": "Not selected"
+        "not_selected": "Not selected",
+        "confirmed": "Confirmed"
       },
       "review": {
         "action": "Review",
@@ -2905,7 +2909,8 @@
           "noUpdate": "There is no newer approved script to send.",
           "tooSoon": "The brief was sent a moment ago. Wait a few minutes before sending it again.",
           "locked": "Locked since the brief was sent."
-        }
+        },
+        "otherWork": "Working on another campaign, {from} – {to}"
       }
     },
     "clientAccess": {
@@ -2963,7 +2968,8 @@
         "tooMany": "Too many emails just now. Try again later.",
         "actionFailed": "That did not work. Try again.",
         "loadFailed": "The list could not be loaded."
-      }
+      },
+      "noAddress": "No portal address is set up on this server, so the link cannot be copied and invitations cannot be e-mailed. Ask whoever runs the server to set it."
     },
     "clientShare": {
       "title": "Share with client",

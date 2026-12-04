@@ -28,6 +28,7 @@ import {
   dayLabel,
   isBlocked,
   languageName,
+  otherWorkWithin,
   localToday,
   sendableScripts,
   toSendDates,
@@ -135,6 +136,12 @@ const canSend = computed(
     !blocked.value &&
     check.value?.allHaveText === true &&
     !saving.value,
+)
+/** F2: work the creator already has on another campaign inside these dates: shown as information, with no extra click. */
+const otherWork = computed(() =>
+  props.mode === 'send'
+    ? otherWorkWithin(preview.value?.other_work, today, dates.value.upload_due_on || today)
+    : [],
 )
 const anyway = computed(() => warnings.value.length > 0)
 const canSubmit = computed(() => (props.mode === 'dates' ? !saving.value : canSend.value))
@@ -296,6 +303,17 @@ async function submit(): Promise<void> {
             {{ preview.notes }}
           </p>
 
+          <p
+            v-for="r in otherWork"
+            :key="`${r.from}|${r.to}`"
+            class="hd-other"
+            data-test="handoff-other-work"
+          >
+            {{
+              t('app.strategy.handoff.otherWork', { from: dayLabel(r.from), to: dayLabel(r.to) })
+            }}
+          </p>
+
           <v-alert
             v-if="blocked"
             type="error"
@@ -420,6 +438,12 @@ async function submit(): Promise<void> {
   font-weight: 600;
   letter-spacing: 0.6px;
   text-transform: uppercase;
+  color: rgb(var(--v-theme-on-surface-variant));
+}
+.hd-other {
+  margin: 0 0 12px;
+  font-size: 13px;
+  line-height: 1.4;
   color: rgb(var(--v-theme-on-surface-variant));
 }
 .hd-warnings {

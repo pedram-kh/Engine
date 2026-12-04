@@ -29,6 +29,7 @@ use App\Modules\Creators\Features\AssignmentOfferEditEnabled;
 use App\Modules\Creators\Features\PerCampaignContractEnabled;
 use App\Modules\Creators\Models\Creator;
 use App\Modules\Identity\Models\User;
+use App\Modules\Strategy\Handoff\HandoffBriefMarker;
 use App\Modules\Strategy\Support\WaveWording;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -62,6 +63,9 @@ final class CampaignAssignmentController
         Gate::authorize('view', $campaign);
 
         $perPage = max(1, min((int) $request->integer('per_page', 25), 100));
+        if ($campaign->isForWave()) {
+            HandoffBriefMarker::watch($request, (int) $campaign->id);
+        }
 
         $paginator = $campaign->assignments()
             ->where('campaign_assignments.agency_id', $agency->id)

@@ -868,7 +868,10 @@
             "whySelected": "il-kreatur approvat u l-istedina aċċettata",
             "whyReverted": "il-klijent irtira l-approvazzjoni, lura għal Mistedna",
             "whySuggestedAnother": "il-klijent talab ħallieq ieħor, lura għal Mistedna",
-            "whyRemoved": "il-ħallieq tneħħa mill-mewġa, lura għal Mistedna"
+            "whyRemoved": "il-ħallieq tneħħa mill-mewġa, lura għal Mistedna",
+            "whyNotSelected": "il-kreatur ġie infurmat li ma ntgħażilx",
+            "whyBriefSent": "il-brief intbagħat lill-kreatur",
+            "whyDeclined": "il-kreatur irrifjuta"
           }
         },
         "wave": {
@@ -913,7 +916,8 @@
         "payment_held": "Ħlas held",
         "payment_released": "Ħlas released",
         "cancelled": "Ikkanċellaled",
-        "not_selected": "Mhux magħżul"
+        "not_selected": "Mhux magħżul",
+        "confirmed": "Ikkonfermat"
       },
       "review": {
         "action": "Review",
@@ -2905,7 +2909,8 @@
           "noUpdate": "M’hemm l-ebda skript approvat aktar reċenti x’tibgħat.",
           "tooSoon": "Il-brief intbagħat ftit ilu. Stenna ftit minuti qabel terġa’ tibgħatu.",
           "locked": "Imsakkar minn meta ntbagħat il-brief."
-        }
+        },
+        "otherWork": "Qed jaħdem fuq kampanja oħra, {from} – {to}"
       }
     },
     "clientAccess": {
@@ -2963,7 +2968,8 @@
         "tooMany": "Wisq emails bħalissa. Erġa' pprova aktar tard.",
         "actionFailed": "Ma ħadmitx. Erġa' pprova.",
         "loadFailed": "Il-lista ma setgħetx titgħabba."
-      }
+      },
+      "noAddress": "Ma hemm l-ebda indirizz tal-portal issettjat fuq dan is-server, għalhekk il-link ma jistax jiġi kkopjat u l-istedituri ma jistgħux jintbagħtu bl-e-mail. Itlob lil min imexxi s-server biex jissettjah."
     },
     "clientShare": {
       "title": "Aqsam mal-klijent",

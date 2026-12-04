@@ -21,6 +21,17 @@ final class HandoffClock
         return is_string($zone) && $zone !== '' && in_array($zone, DateTimeZone::listIdentifiers(), true) ? $zone : 'UTC';
     }
 
+    /**
+     * PL-6.2 F8 (ruling E): the zone the creator CHOSE, to be named on her brief page; null when she has none. `users.timezone` is
+     * 'UTC' by column default, so a bare 'UTC' is read as "no zone stored" and the page names none (the dates still end at midnight UTC).
+     */
+    public static function storedZone(Creator $creator): ?string
+    {
+        $zone = self::zoneOf($creator);
+
+        return $zone === 'UTC' ? null : $zone;
+    }
+
     /** The instant the given date (Y-m-d) ends for this creator. */
     public static function endOf(string $date, Creator $creator): CarbonImmutable
     {

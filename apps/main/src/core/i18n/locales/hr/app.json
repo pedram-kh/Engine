@@ -868,7 +868,10 @@
             "whySelected": "kreator odobren i poziv prihvaćen",
             "whyReverted": "klijent je povukao odobrenje, natrag na Pozvani",
             "whySuggestedAnother": "klijent želi drugog kreatora, natrag na Pozvani",
-            "whyRemoved": "kreator je uklonjen iz vala, natrag na Pozvani"
+            "whyRemoved": "kreator je uklonjen iz vala, natrag na Pozvani",
+            "whyNotSelected": "kreator obaviješten da nije odabran",
+            "whyBriefSent": "brief poslan kreatoru",
+            "whyDeclined": "kreator je odbio"
           }
         },
         "wave": {
@@ -913,7 +916,8 @@
         "payment_held": "Platba pozastanjeena",
         "payment_released": "Platba uvolněna",
         "cancelled": "Zrušeno",
-        "not_selected": "Nije odabran"
+        "not_selected": "Nije odabran",
+        "confirmed": "Potvrđen"
       },
       "review": {
         "action": "Pregled",
@@ -2905,7 +2909,8 @@
           "noUpdate": "Nema novije odobrene skripte za slanje.",
           "tooSoon": "Brief je poslan upravo sada. Pričekaj nekoliko minuta prije ponovnog slanja.",
           "locked": "Zaključano otkako je brief poslan."
-        }
+        },
+        "otherWork": "Radi na drugoj kampanji, {from} – {to}"
       }
     },
     "clientAccess": {
@@ -2963,7 +2968,8 @@
         "tooMany": "Trenutno je previše e-pošte. Pokušajte kasnije.",
         "actionFailed": "To nije uspjelo. Pokušajte ponovno.",
         "loadFailed": "Popis se nije mogao učitati."
-      }
+      },
+      "noAddress": "Na ovom poslužitelju nije postavljena adresa portala pa se poveznica ne može kopirati niti se pozivnice mogu slati e-poštom. Zamolite osobu koja upravlja poslužiteljem da je postavi."
     },
     "clientShare": {
       "title": "Podijeli s klijentom",

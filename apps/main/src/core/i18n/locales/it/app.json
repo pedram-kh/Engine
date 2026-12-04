@@ -868,7 +868,10 @@
             "whySelected": "creator approvato e invito accettato",
             "whyReverted": "il cliente ha ritirato l’approvazione, torna a Invitato",
             "whySuggestedAnother": "il cliente ha chiesto un altro creator, torna a Invitato",
-            "whyRemoved": "il creator è stato tolto dall’ondata, torna a Invitato"
+            "whyRemoved": "il creator è stato tolto dall’ondata, torna a Invitato",
+            "whyNotSelected": "creator informato della mancata selezione",
+            "whyBriefSent": "brief inviato al creator",
+            "whyDeclined": "il creator ha rifiutato"
           }
         },
         "wave": {
@@ -913,7 +916,8 @@
         "payment_held": "Pagamento trattenuto",
         "payment_released": "Pagamento rilasciato",
         "cancelled": "Annullato",
-        "not_selected": "Non selezionato"
+        "not_selected": "Non selezionato",
+        "confirmed": "Confermato"
       },
       "review": {
         "action": "Rivedi",
@@ -2905,7 +2909,8 @@
           "noUpdate": "Non c’è uno script approvato più recente da inviare.",
           "tooSoon": "Il brief è stato inviato poco fa. Attendi qualche minuto prima di inviarlo di nuovo.",
           "locked": "Bloccato da quando il brief è stato inviato."
-        }
+        },
+        "otherWork": "Lavora a un’altra campagna, {from} – {to}"
       }
     },
     "clientAccess": {
@@ -2963,7 +2968,8 @@
         "tooMany": "Troppe e-mail in questo momento. Riprova più tardi.",
         "actionFailed": "Non ha funzionato. Riprova.",
         "loadFailed": "Non è stato possibile caricare l'elenco."
-      }
+      },
+      "noAddress": "Su questo server non è impostato alcun indirizzo del portale, quindi il link non può essere copiato né gli inviti inviati via e-mail. Chiedi a chi gestisce il server di impostarlo."
     },
     "clientShare": {
       "title": "Condividi con il cliente",

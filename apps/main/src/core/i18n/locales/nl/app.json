@@ -868,7 +868,10 @@
             "whySelected": "creator goedgekeurd en uitnodiging geaccepteerd",
             "whyReverted": "de klant heeft de goedkeuring ingetrokken, terug naar Uitgenodigd",
             "whySuggestedAnother": "de klant wil een andere creator, terug naar Uitgenodigd",
-            "whyRemoved": "de creator is uit de wave gehaald, terug naar Uitgenodigd"
+            "whyRemoved": "de creator is uit de wave gehaald, terug naar Uitgenodigd",
+            "whyNotSelected": "creator verteld dat ze niet gekozen zijn",
+            "whyBriefSent": "briefing naar de creator gestuurd",
+            "whyDeclined": "de creator heeft afgewezen"
           }
         },
         "wave": {
@@ -913,7 +916,8 @@
         "payment_held": "Betaling ingehouden",
         "payment_released": "Betaling vrijgegeven",
         "cancelled": "Geannuleerd",
-        "not_selected": "Niet geselecteerd"
+        "not_selected": "Niet geselecteerd",
+        "confirmed": "Bevestigd"
       },
       "review": {
         "action": "Beoordelen",
@@ -2905,7 +2909,8 @@
           "noUpdate": "Er is geen nieuwer goedgekeurd script om te versturen.",
           "tooSoon": "De brief is net verstuurd. Wacht een paar minuten voordat je hem opnieuw verstuurt.",
           "locked": "Vergrendeld sinds de brief is verstuurd."
-        }
+        },
+        "otherWork": "Werkt aan een andere campagne, {from} – {to}"
       }
     },
     "clientAccess": {
@@ -2963,7 +2968,8 @@
         "tooMany": "Op dit moment te veel e-mails. Probeer het later opnieuw.",
         "actionFailed": "Dat is niet gelukt. Probeer het opnieuw.",
         "loadFailed": "De lijst kon niet worden geladen."
-      }
+      },
+      "noAddress": "Er is geen portaaladres ingesteld op deze server, dus de link kan niet worden gekopieerd en uitnodigingen kunnen niet worden gemaild. Vraag wie de server beheert om het in te stellen."
     },
     "clientShare": {
       "title": "Delen met de klant",

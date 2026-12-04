@@ -352,3 +352,53 @@ describe('Sending the brief (PL-6.2): dates and notes for the wave', () => {
     expect(save.exists() ? (save.element as HTMLButtonElement).disabled : true).toBe(true)
   })
 })
+
+describe('Sending the brief (PL-6.2 walk fixes F2 and F4)', () => {
+  beforeEach(() => vi.clearAllMocks())
+  afterEach(() => {
+    document.body.innerHTML = ''
+  })
+
+  const OTHER = [{ from: '2099-05-10', to: '2099-05-14' }]
+
+  it('F4: the chip reads Confirmed once the brief is sent, Accepted before, Declined after a decline', async () => {
+    const w = await mountStep('agency_admin', true)
+    const pill = (n: number): string => w.get(`[data-test="creator-status-${SLOT_ID(n)}"]`).text()
+    expect(pill(1)).toBe('Accepted')
+    expect(pill(2)).toBe('Accepted')
+    for (const n of [3, 4, 5, 6]) expect(pill(n)).toBe('Confirmed')
+    expect(pill(7)).not.toBe('Confirmed')
+  })
+
+  it('F2: a creator already working on another campaign in these days is shown as information, with no name', async () => {
+    const d = data()
+    d.markets[0]!.slots[0]!.handoff!.other_work = OTHER
+    const w = await mountStep('agency_admin', true, d)
+    const line = w.get(`[data-test="creator-handoff-other-work-${SLOT_ID(1)}"]`).text()
+    expect(line).toContain('Working on another campaign')
+    expect(w.find(`[data-test="creator-handoff-other-work-${SLOT_ID(2)}"]`).exists()).toBe(false)
+  })
+
+  it('F2: the send dialog says it too, and sending is still one click', async () => {
+    vi.mocked(strategyApi.briefPreview).mockResolvedValue({
+      data: preview({ other_work: OTHER }),
+    })
+    vi.mocked(strategyApi.sendBrief).mockResolvedValue({ data: data() })
+    const w = await mountStep('agency_admin', true)
+    await w.get(`[data-test="creator-handoff-send-${SLOT_ID(1)}"]`).trigger('click')
+    await flushPromises()
+    expect(overlay('[data-test="handoff-other-work"]')?.textContent).toContain(
+      'Working on another campaign',
+    )
+    await click('[data-test="handoff-submit"]')
+    expect(strategyApi.sendBrief).toHaveBeenCalledTimes(1)
+  })
+
+  it('F2: a dialog with no overlap has no such line', async () => {
+    vi.mocked(strategyApi.briefPreview).mockResolvedValue({ data: preview() })
+    const w = await mountStep('agency_admin', true)
+    await w.get(`[data-test="creator-handoff-send-${SLOT_ID(1)}"]`).trigger('click')
+    await flushPromises()
+    expect(overlay('[data-test="handoff-other-work"]')).toBeNull()
+  })
+})

@@ -49,7 +49,7 @@ final class BoardController
             'columns' => fn ($q) => $q->withCount('cards'),
             'automations.targetColumn:id,ulid',
             'cards.column:id,ulid,stage_key',
-            'cards.assignment:id,ulid,status,previously_declined,deliverables,posting_due_at,agreed_fee_minor_units,agreed_fee_currency,fee_per,creator_id',
+            'cards.assignment:id,ulid,status,previously_declined,deliverables,posting_due_at,agreed_fee_minor_units,agreed_fee_currency,fee_per,creator_id,campaign_id,cancelled_reason',
             'cards.assignment.creator:id,ulid,display_name,avatar_path,erased_at',
         ]);
 
@@ -77,7 +77,7 @@ final class BoardController
             'columns' => fn ($q) => $q->withCount('cards'),
             'automations.targetColumn:id,ulid',
             'cards.column:id,ulid,stage_key',
-            'cards.assignment:id,ulid,status,previously_declined,deliverables,posting_due_at,agreed_fee_minor_units,agreed_fee_currency,fee_per,creator_id',
+            'cards.assignment:id,ulid,status,previously_declined,deliverables,posting_due_at,agreed_fee_minor_units,agreed_fee_currency,fee_per,creator_id,campaign_id,cancelled_reason',
             'cards.assignment.creator:id,ulid,display_name,avatar_path,erased_at',
         ]);
 

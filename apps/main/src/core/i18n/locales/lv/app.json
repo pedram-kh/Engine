@@ -868,7 +868,10 @@
             "whySelected": "veidotājs apstiprināts un uzaicinājums pieņemts",
             "whyReverted": "klients atsauca apstiprinājumu, atpakaļ uz Uzaicināti",
             "whySuggestedAnother": "klients vēlas citu veidotāju, atpakaļ uz Uzaicināti",
-            "whyRemoved": "veidotājs izņemts no viļņa, atpakaļ uz Uzaicināti"
+            "whyRemoved": "veidotājs izņemts no viļņa, atpakaļ uz Uzaicināti",
+            "whyNotSelected": "veidotājam paziņots, ka viņš netika izvēlēts",
+            "whyBriefSent": "īss apraksts nosūtīts veidotājam",
+            "whyDeclined": "veidotājs atteicās"
           }
         },
         "wave": {
@@ -913,7 +916,8 @@
         "payment_held": "Maksājums held",
         "payment_released": "Maksājums released",
         "cancelled": "Atceltled",
-        "not_selected": "Nav izvēlēts"
+        "not_selected": "Nav izvēlēts",
+        "confirmed": "Apstiprināts"
       },
       "review": {
         "action": "Review",
@@ -2905,7 +2909,8 @@
           "noUpdate": "Nav jaunāka apstiprināta scenārija, ko sūtīt.",
           "tooSoon": "Brīfs tika nosūtīts pirms brīža. Pirms sūtāt vēlreiz, uzgaidiet dažas minūtes.",
           "locked": "Bloķēts kopš brīfa nosūtīšanas."
-        }
+        },
+        "otherWork": "Strādā pie citas kampaņas, {from} – {to}"
       }
     },
     "clientAccess": {
@@ -2963,7 +2968,8 @@
         "tooMany": "Pašlaik pārāk daudz e-pastu. Mēģiniet vēlāk.",
         "actionFailed": "Neizdevās. Mēģiniet vēlreiz.",
         "loadFailed": "Sarakstu neizdevās ielādēt."
-      }
+      },
+      "noAddress": "Šajā serverī nav iestatīta portāla adrese, tāpēc saiti nevar nokopēt un ielūgumus nevar nosūtīt pa e-pastu. Lūdziet servera pārvaldniekam to iestatīt."
     },
     "clientShare": {
       "title": "Kopīgot ar klientu",

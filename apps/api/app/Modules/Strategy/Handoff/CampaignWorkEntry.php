@@ -7,7 +7,9 @@ namespace App\Modules\Strategy\Handoff;
 use App\Modules\Creators\Enums\BlockType;
 use App\Modules\Creators\Enums\Kind;
 use App\Modules\Creators\Models\CreatorAvailabilityBlock;
+use Carbon\CarbonImmutable;
 use Carbon\CarbonInterface;
+use Illuminate\Support\Facades\DB;
 
 /**
  * PL-6.2 Q2: the calendar entry a SENT brief puts on the creator's calendar: from the send day to the upload-by date, all day, marked as
@@ -44,5 +46,38 @@ final class CampaignWorkEntry
     public static function remove(int $assignmentId): int
     {
         return CreatorAvailabilityBlock::query()->where('assignment_id', $assignmentId)->where('kind', Kind::CampaignWork->value)->delete();
+    }
+
+    /**
+     * PL-6.2 F2: what the AGENCY is told, as information: the dates a creator is already working on ANOTHER campaign (an entry of any
+     * other campaign than this one), from today on. Dates only, no name: the agency view never reads the campaign. It never blocks and
+     * the caller filters it by the dates of the brief. One query for any number of creators.
+     *
+     * @param  list<int>  $creatorIds
+     * @return array<int, list<array{from: string, to: string}>> keyed by creator id; a creator with none has no key
+     */
+    public static function othersByCreator(array $creatorIds, int $campaignId, ?CarbonInterface $today = null): array
+    {
+        if ($creatorIds === []) {
+            return [];
+        }
+        $from = ($today ?? CarbonImmutable::today())->copy()->startOfDay();
+        $out = [];
+        $rows = DB::table('creator_availability_blocks as b')
+            ->join('campaign_assignments as a', 'a.id', '=', 'b.assignment_id')
+            ->where('b.kind', Kind::CampaignWork->value)
+            ->whereIn('b.creator_id', $creatorIds)
+            ->where('a.campaign_id', '!=', $campaignId)
+            ->where('b.ends_at', '>=', $from)
+            ->orderBy('b.starts_at')
+            ->get(['b.creator_id', 'b.starts_at', 'b.ends_at']);
+        foreach ($rows as $row) {
+            $out[(int) $row->creator_id][] = [
+                'from' => CarbonImmutable::parse($row->starts_at)->toDateString(),
+                'to' => CarbonImmutable::parse($row->ends_at)->toDateString(),
+            ];
+        }
+
+        return $out;
     }
 }

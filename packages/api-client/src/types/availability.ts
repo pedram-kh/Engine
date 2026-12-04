@@ -64,6 +64,18 @@ export interface AvailabilityOccurrenceAttributes {
   is_recurring: boolean
   /** RRULE body (weekly ceiling), or null for a one-off. */
   recurrence_rule: string | null
+  /**
+   * PL-6.2: on the creator's OWN `campaign_work` entry only (the entry a sent brief makes): the campaign and the brand it is for, and the
+   * assignment whose brief it opens. Never on any other kind, and never in the agency view.
+   */
+  campaign?: AvailabilityCampaignRef
+}
+
+export interface AvailabilityCampaignRef {
+  /** The assignment's ULID: the brief lives at `/creator/assignments/:id/brief`. */
+  assignment_id: string
+  campaign_name: string | null
+  brand_name: string | null
 }
 
 export interface AvailabilityOccurrenceResource {

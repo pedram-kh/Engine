@@ -49,6 +49,9 @@ const {
   gridToday,
   isEmpty,
   allDayEntries,
+  labelEntries,
+  workLegendItems,
+  isWork,
   timedEntries,
   barLabel,
   goPrev,
@@ -80,7 +83,11 @@ function dayFillClass(date: string): string | null {
   const all = allDayEntries(date)
   if (all.length === 0) return null
   const hasHard = all.some((e) => e.occurrence.attributes.block_type === 'hard')
-  return hasHard ? 'availability-fill--hard' : 'availability-fill--soft'
+  if (hasHard) return 'availability-fill--hard'
+  // PL-6.2: a day only the brief's entry covers has its own colour (it informs; it is not a block she made).
+  return all.every((e) => isWork(e.occurrence))
+    ? 'availability-fill--work'
+    : 'availability-fill--soft'
 }
 
 function barColor(occurrence: AvailabilityOccurrenceResource): string {
@@ -137,6 +144,16 @@ defineExpose({ loadedWindow, year, month })
         {{ t('availability.errors.loadFailed') }}
       </v-alert>
 
+      <div
+        v-for="n in workLegendItems"
+        :key="n"
+        class="availability-legend"
+        data-test="availability-legend-work"
+      >
+        <span class="availability-legend__swatch" />
+        {{ t('availability.kind.campaign_work') }}
+      </div>
+
       <CMonthGrid
         :year="year"
         :month="month"
@@ -177,7 +194,7 @@ defineExpose({ loadedWindow, year, month })
 
           <!-- All-day blocks: a clickable label riding on the wash. -->
           <button
-            v-for="entry in allDayEntries(cell.date)"
+            v-for="entry in labelEntries(cell.date)"
             :key="entry.key"
             type="button"
             class="availability-allday"
@@ -300,6 +317,23 @@ defineExpose({ loadedWindow, year, month })
 .availability-fill--soft {
   background: rgb(var(--v-theme-warning));
 }
+.availability-fill--work {
+  background: rgb(var(--v-theme-info));
+}
+.availability-legend {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 8px;
+  font-size: 13px;
+  color: rgb(var(--v-theme-on-surface-variant));
+}
+.availability-legend__swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  background: rgb(var(--v-theme-info));
+}
 
 /* Transparent full-cell click target on all-day days. Sits above the wash
    (z-index:0 vs the wash's -1) so clicking anywhere on the block opens the
@@ -333,6 +367,9 @@ defineExpose({ loadedWindow, year, month })
 }
 .availability-fill--soft ~ .availability-allday {
   color: rgb(var(--v-theme-on-warning));
+}
+.availability-fill--work ~ .availability-allday {
+  color: rgb(var(--v-theme-on-info));
 }
 
 .availability-bar {

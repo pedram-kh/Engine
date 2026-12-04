@@ -120,6 +120,8 @@ export interface BoardCardResource {
     scripts_progress?: { approved: number; total: number }
     /** PL-5.1 C8: the client's current answer on this creator; only for a creator put forward to the client. */
     client_answer?: 'approved' | 'not_this_one' | 'awaiting'
+    /** PL-6.2 F4: present (true) only while a sent, not declined brief exists: the card's chip reads "Confirmed". */
+    brief_sent?: true
   }
   relationships: {
     column: {

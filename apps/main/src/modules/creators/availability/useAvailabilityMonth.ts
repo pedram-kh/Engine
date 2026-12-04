@@ -23,14 +23,16 @@
  */
 
 import type { AvailabilityOccurrenceResource } from '@catalyst/api-client'
-import { computed, ref, watch } from 'vue'
+import { computed, inject, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { routerKey } from 'vue-router'
 
 import { availabilityApi } from './availability.api'
 import {
   eachDayKey,
   monthLabel,
   monthQueryWindow,
+  rangeLabel,
   todayKey,
   weekdayLabels,
   zonedTime,
@@ -46,6 +48,8 @@ export interface DayEntry {
 
 export function useAvailabilityMonth() {
   const { t, locale } = useI18n()
+  // `inject` with a default: a shell mounted without a router (a unit spec) only loses the open-the-brief click, with no warning.
+  const router = inject(routerKey, null)
   const zone = useResolvedTimezone()
 
   // Current month — seeded to "today" in the resolved tz.
@@ -111,11 +115,52 @@ export function useAvailabilityMonth() {
     return occurrencesByDay.value.get(date)?.allDay ?? []
   }
 
+  /** True for the entry a sent brief makes (PL-6.2): ONE entry per brief, however many days it covers. */
+  function isWork(occurrence: AvailabilityOccurrenceResource): boolean {
+    return occurrence.attributes.kind === 'campaign_work'
+  }
+
+  /** The entries that carry a LABEL on this day: every ordinary entry, and a campaign-work entry on ITS FIRST visible day only. */
+  function labelEntries(date: string): DayEntry[] {
+    const monthStart = `${String(year.value).padStart(4, '0')}-${String(month.value).padStart(2, '0')}-01`
+    return allDayEntries(date).filter((entry) => {
+      if (!isWork(entry.occurrence)) return true
+      const days = eachDayKey(
+        entry.occurrence.attributes.starts_at,
+        entry.occurrence.attributes.ends_at,
+        zone.value,
+      )
+      const first = days[0] ?? date
+      return date === first || (first < monthStart && date === monthStart)
+    })
+  }
+
+  /** How many campaign-work entries the creator has in the loaded window (0 or more): the legend shows only when there is one. */
+  const workLegendItems = computed<number[]>(() =>
+    occurrences.value.some((o) => isWork(o)) ? [1] : [],
+  )
+
   function timedEntries(date: string): DayEntry[] {
     return occurrencesByDay.value.get(date)?.timed ?? []
   }
 
   function barLabel(occurrence: AvailabilityOccurrenceResource): string {
+    if (isWork(occurrence)) {
+      // "3 Dec – 1 Jan · Bolt Scripts Campaign · Bolt Food": one entry for the brief, with what it is for.
+      const ref = occurrence.attributes.campaign
+      const range = rangeLabel(
+        occurrence.attributes.starts_at,
+        occurrence.attributes.ends_at,
+        zone.value,
+        locale.value,
+      )
+      const named = [ref?.campaign_name, ref?.brand_name].filter(
+        (part): part is string => typeof part === 'string' && part !== '',
+      )
+      return [range, ...(named.length > 0 ? named : [t('availability.kind.campaign_work')])].join(
+        ' · ',
+      )
+    }
     const kindLabel = t(`availability.kind.${occurrence.attributes.kind}`)
     if (occurrence.attributes.is_all_day) {
       return `${t('availability.allDay')} · ${kindLabel}`
@@ -173,6 +218,12 @@ export function useAvailabilityMonth() {
 
   function openEdit(occurrence: AvailabilityOccurrenceResource): void {
     if (occurrence.attributes.kind === 'campaign_work') {
+      // F1: the entry opens the brief it is about; an old entry with no campaign on it only says what it is.
+      const ref = occurrence.attributes.campaign
+      if (ref !== undefined && router !== null) {
+        void router.push({ name: 'creator.assignment.brief', params: { ulid: ref.assignment_id } })
+        return
+      }
       workNotice.value = true
       if (workTimer !== null) clearTimeout(workTimer)
       workTimer = setTimeout(() => {
@@ -209,6 +260,9 @@ export function useAvailabilityMonth() {
     occurrencesByDay,
     isEmpty,
     allDayEntries,
+    labelEntries,
+    workLegendItems,
+    isWork,
     timedEntries,
     barLabel,
     goPrev,

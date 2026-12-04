@@ -137,6 +137,11 @@ async function confirmDecline(): Promise<void> {
 const sentOn = computed(() =>
   brief.value === null ? '' : formatDateTime(brief.value.sent_at, String(locale.value)),
 )
+// F8 (ruling E): the zone line is drawn only for a creator who has a stored zone (a zero-or-one list).
+const zoneItems = computed<string[]>(() => {
+  const zone = brief.value?.dates.time_zone
+  return zone ? [zone] : []
+})
 const dateRows = computed(() => {
   const d = brief.value?.dates
   if (d === undefined) return []
@@ -230,8 +235,10 @@ const dateRows = computed(() => {
             <span class="cbp__date-day">{{ d.day }}</span>
           </li>
         </ul>
-        <p class="cbp__zone">
-          {{ t('creator.ui.brief.dates.zone', { zone: brief.dates.time_zone }) }}
+        <p v-if="zoneItems.length > 0 || brief.dates_changed" class="cbp__zone">
+          <span v-for="z in zoneItems" :key="z" data-testid="creator-brief-zone">{{
+            t('creator.ui.brief.dates.zone', { zone: z })
+          }}</span>
           <span v-if="brief.dates_changed" data-testid="creator-brief-dates-changed">
             · {{ t('creator.ui.brief.dates.changed') }}</span
           >

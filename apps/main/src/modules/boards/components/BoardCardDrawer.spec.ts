@@ -207,6 +207,8 @@ async function mountDrawer(
     /** The campaign's attached files (default: none); `'error'` makes the read fail (AH-116). */
     files?: CampaignAttachmentResource[] | 'error'
     postedContent?: ReturnType<typeof postedRow>[]
+    /** PL-6.2 F3: the server's `wave_handoff` node (wave campaign, hand-off on). */
+    waveHandoff?: Record<string, unknown>
     /** Newest-first, as the endpoint returns them. Drives the latest-draft row. */
     drafts?: Array<{
       version: number
@@ -248,6 +250,7 @@ async function mountDrawer(
         submitted_draft_at: '2026-06-03T00:00:00+00:00',
         approved_at: null,
         posted_at: null,
+        ...(opts.waveHandoff === undefined ? {} : { wave_handoff: opts.waveHandoff }),
         verified_live_at: null,
         creator: { id: 'cr1', display_name: 'Jane Q' },
         campaign: { id: 'cmp1', name: 'Summer Push', brand_name: 'Acme' },
@@ -828,6 +831,38 @@ describe('BoardCardDrawer', () => {
 
     expect(mockCampaigns.showAssignment).toHaveBeenCalledTimes(1)
     expect(refresh).toHaveBeenCalledTimes(1)
+    wrapper.unmount()
+  })
+
+  it('PL-6.2 F3: a wave creator gets the wave block and none of the draft, post or contract lines', async () => {
+    const wrapper = await mountDrawer(card('a1'), [], {
+      waveHandoff: {
+        wave_status: 'confirmed',
+        handoff: {
+          ready: true,
+          reasons: [],
+          state: 'sent',
+          dates: { acknowledge_by: '2026-12-08', film_by: '2026-12-30', upload_by: '2027-01-01' },
+        },
+      },
+    })
+    expect(wrapper.find('[data-test="board-card-drawer-wave"]').exists()).toBe(true)
+    expect(wrapper.find('[data-test="board-card-drawer-wave-status"]').text()).toBe('Confirmed')
+    expect(wrapper.find('[data-test="board-card-drawer-wave-brief"]').text()).toBe('Brief sent')
+    expect(wrapper.find('[data-test="board-card-drawer-timeline"]').exists()).toBe(false)
+    expect(wrapper.find('[data-test="board-card-drawer-due"]').exists()).toBe(false)
+    const detail = wrapper.find('[data-test="board-card-drawer-detail"]').text()
+    for (const word of ['Draft submitted', 'Live verified', 'Posting due', 'Contracted']) {
+      expect(detail).not.toContain(word)
+    }
+    wrapper.unmount()
+  })
+
+  it('PL-6.2 F3: with no `wave_handoff` the Detail tab is exactly what it was', async () => {
+    const wrapper = await mountDrawer(card('a1'), [])
+    expect(wrapper.find('[data-test="board-card-drawer-wave"]').exists()).toBe(false)
+    expect(wrapper.find('[data-test="board-card-drawer-timeline"]').exists()).toBe(true)
+    expect(wrapper.find('[data-test="board-card-drawer-due"]').exists()).toBe(true)
     wrapper.unmount()
   })
 })

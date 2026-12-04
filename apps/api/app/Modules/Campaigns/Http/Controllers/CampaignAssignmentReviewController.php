@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Modules\Campaigns\Http\Controllers;
 
 use App\Core\Errors\ErrorResponse;
+use App\Core\Tenancy\CurrentAgencyRole;
 use App\Modules\Agencies\Models\Agency;
 use App\Modules\Campaigns\Enums\AssignmentStatus;
 use App\Modules\Campaigns\Enums\DraftReviewStatus;
@@ -19,6 +20,7 @@ use App\Modules\Campaigns\Services\AssignmentOfferAttachmentUploadService;
 use App\Modules\Campaigns\Services\AssignmentOfferLock;
 use App\Modules\Campaigns\Services\CampaignAssignmentStateMachine;
 use App\Modules\Identity\Models\User;
+use App\Modules\Strategy\Handoff\HandoffAssignmentNode;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
@@ -111,7 +113,9 @@ final class CampaignAssignmentReviewController
                         'name' => $campaignModel->name,
                         'brand_name' => $campaignModel->brand?->name,
                     ] : null,
-                ],
+                    // PL-6.2 F3: a wave campaign with the hand-off on: the wave status, the brief's state and its dates (the drawer's Detail tab).
+                    // Absent for a normal campaign and with the flag off.
+                ] + (($waveHandoff = HandoffAssignmentNode::for($assignment, $request->user() !== null && CurrentAgencyRole::canManage($request->user()))) === null ? [] : ['wave_handoff' => $waveHandoff]),
                 'relationships' => [
                     'drafts' => CampaignDraftResource::collection($drafts)->resolve($request),
                     'posted_content' => CampaignPostedContentResource::collection($posted)->resolve($request),

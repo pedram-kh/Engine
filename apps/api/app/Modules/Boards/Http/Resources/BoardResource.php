@@ -9,6 +9,7 @@ use App\Modules\Boards\Models\BoardAutomation;
 use App\Modules\Boards\Models\BoardColumn;
 use App\Modules\Boards\Services\WaveInviteOrigin;
 use App\Modules\Boards\Support\BoardDefaults;
+use App\Modules\Strategy\Handoff\HandoffBriefMarker;
 use App\Modules\Strategy\Services\WaveCreatorMarker;
 use App\Modules\Strategy\Services\WaveScriptProgress;
 use Illuminate\Http\Request;
@@ -90,6 +91,8 @@ final class BoardResource extends JsonResource
             WaveCreatorMarker::remember($request, $board);
             // PL-3.3: "n of m scripts approved" for the same cards, ONE grouped read, same conditions.
             WaveScriptProgress::remember($request, $board);
+            // PL-6.2 F4: "Confirmed" once the brief is sent (one read, wave boards only).
+            HandoffBriefMarker::watch($request, (int) $board->campaign_id);
         }
 
         return BoardCardResource::collection($board->cards)->resolve($request);

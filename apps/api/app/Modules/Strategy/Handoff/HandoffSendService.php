@@ -106,6 +106,8 @@ final class HandoffSendService
             'notes' => HandoffSettings::of($wave, $agency)['creator_notes'],
             'blocked' => $checks['blocked'],
             'warnings' => $checks['warnings'],
+            // F2 (information only, no name): the dates this creator already works on another campaign. The dialog shows those that touch the dates.
+            'other_work' => $campaign === null ? [] : (CampaignWorkEntry::othersByCreator([(int) $slot->creator_id], (int) $campaign->id)[$slot->creator_id] ?? []),
         ];
     }
 

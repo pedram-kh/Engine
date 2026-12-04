@@ -73,6 +73,11 @@ final class WaveCreatorStatus
                 $detail = 'not_selected';
             }
 
+            // F4: a creator who declined AFTER the brief reads "Declined" and nothing more (the pill says it): the reason code is not a "Cancelled" line.
+            if ($assignment->status === AssignmentStatus::Cancelled && $assignment->cancelled_reason === CampaignAssignment::CANCELLED_REASON_DECLINED_AFTER_CONFIRMED) {
+                $detail = 'declined_after_confirmed';
+            }
+
             // An invitation to a creator whose application the agency accepted is the "Offer sent" step of PL-1.2.
             if ($assignment->status === AssignmentStatus::Invited && $application?->status === CampaignApplicationStatus::Accepted) {
                 $detail = 'offer_sent';

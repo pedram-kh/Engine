@@ -868,7 +868,10 @@
             "whySelected": "créateur approuvé et invitation acceptée",
             "whyReverted": "le client a retiré son approbation, retour à Invité",
             "whySuggestedAnother": "le client souhaite un autre créateur, retour à Invité",
-            "whyRemoved": "le créateur a été retiré de la vague, retour à Invité"
+            "whyRemoved": "le créateur a été retiré de la vague, retour à Invité",
+            "whyNotSelected": "créateur informé de sa non-sélection",
+            "whyBriefSent": "brief envoyé au créateur",
+            "whyDeclined": "le créateur a refusé"
           }
         },
         "wave": {
@@ -913,7 +916,8 @@
         "payment_held": "Paiement retenu",
         "payment_released": "Paiement versé",
         "cancelled": "Annulée",
-        "not_selected": "Non retenu"
+        "not_selected": "Non retenu",
+        "confirmed": "Confirmé"
       },
       "review": {
         "action": "Examiner",
@@ -2905,7 +2909,8 @@
           "noUpdate": "Il n’y a pas de script approuvé plus récent à envoyer.",
           "tooSoon": "Le brief vient d’être envoyé. Attendez quelques minutes avant de le renvoyer.",
           "locked": "Verrouillé depuis l’envoi du brief."
-        }
+        },
+        "otherWork": "Travaille sur une autre campagne, {from} – {to}"
       }
     },
     "clientAccess": {
@@ -2963,7 +2968,8 @@
         "tooMany": "Trop d'e-mails à l'instant. Réessayez plus tard.",
         "actionFailed": "Cela n'a pas fonctionné. Réessayez.",
         "loadFailed": "La liste n'a pas pu être chargée."
-      }
+      },
+      "noAddress": "Aucune adresse de portail n’est configurée sur ce serveur : le lien ne peut pas être copié ni les invitations envoyées par e-mail. Demandez à la personne qui gère le serveur de la définir."
     },
     "clientShare": {
       "title": "Partager avec le client",

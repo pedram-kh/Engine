@@ -868,7 +868,10 @@
             "whySelected": "ustvarjalec odobren in povabilo sprejeto",
             "whyReverted": "stranka je umaknila odobritev, nazaj na Povabljeni",
             "whySuggestedAnother": "stranka želi drugega ustvarjalca, nazaj na Povabljeni",
-            "whyRemoved": "ustvarjalec je odstranjen iz vala, nazaj na Povabljeni"
+            "whyRemoved": "ustvarjalec je odstranjen iz vala, nazaj na Povabljeni",
+            "whyNotSelected": "ustvarjalec obveščen, da ni bil izbran",
+            "whyBriefSent": "povzetek poslan ustvarjalcu",
+            "whyDeclined": "ustvarjalec je zavrnil"
           }
         },
         "wave": {
@@ -913,7 +916,8 @@
         "payment_held": "Platba pozastanjeena",
         "payment_released": "Platba uvolněna",
         "cancelled": "Zrušeno",
-        "not_selected": "Ni izbran"
+        "not_selected": "Ni izbran",
+        "confirmed": "Potrjen"
       },
       "review": {
         "action": "Pregled",
@@ -2905,7 +2909,8 @@
           "noUpdate": "Ni novejšega odobrenega scenarija za pošiljanje.",
           "tooSoon": "Brief je bil poslan pred trenutkom. Pred ponovnim pošiljanjem počakaj nekaj minut.",
           "locked": "Zaklenjeno, odkar je bil brief poslan."
-        }
+        },
+        "otherWork": "Dela pri drugi kampanji, {from} – {to}"
       }
     },
     "clientAccess": {
@@ -2963,7 +2968,8 @@
         "tooMany": "Trenutno je preveč e-pošte. Poskusite pozneje.",
         "actionFailed": "To ni uspelo. Poskusite znova.",
         "loadFailed": "Seznama ni bilo mogoče naložiti."
-      }
+      },
+      "noAddress": "Na tem strežniku ni nastavljen naslov portala, zato povezave ni mogoče kopirati in povabil ni mogoče poslati po e-pošti. Prosite skrbnika strežnika, naj ga nastavi."
     },
     "clientShare": {
       "title": "Deli s stranko",

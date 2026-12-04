@@ -42,6 +42,13 @@ export interface WaveCreatorHandoff {
   dates?: HandoffDates
   /** A newer approved script is waiting to be sent. */
   update_pending?: boolean
+  /** F2: dates (no name) the creator already works on ANOTHER campaign, touching this brief's days. Information only. */
+  other_work?: HandoffOtherWork[]
+}
+
+export interface HandoffOtherWork {
+  from: string
+  to: string
 }
 
 /** What the send dialog shows about one script. */
@@ -75,6 +82,8 @@ export interface HandoffPreview {
   /** A code (`handoff.exclusive_elsewhere`) when the creator is held exclusively by another brand for these dates: a plain refusal. */
   blocked: string | null
   warnings: HandoffWarning[]
+  /** F2: every range of work on another campaign from today on; the dialog shows those that touch the dates it holds. */
+  other_work?: HandoffOtherWork[]
 }
 
 export interface HandoffPreviewResponse {
@@ -174,7 +183,8 @@ export interface CreatorBrief {
   sent_at: string
   /** A newer version she has not opened yet. */
   updated: boolean
-  dates: HandoffDates & { time_zone: string }
+  /** `time_zone` is the zone the creator stored, or null (the page then names none). */
+  dates: HandoffDates & { time_zone: string | null }
   dates_changed: boolean
   notes: string | null
   acknowledged_at: string | null

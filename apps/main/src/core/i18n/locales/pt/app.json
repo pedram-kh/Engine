@@ -868,7 +868,10 @@
             "whySelected": "criador aprovado e convite aceite",
             "whyReverted": "o cliente retirou a aprovação, volta a Convidado",
             "whySuggestedAnother": "o cliente pediu outro criador, volta a Convidado",
-            "whyRemoved": "o criador foi retirado da vaga, volta a Convidado"
+            "whyRemoved": "o criador foi retirado da vaga, volta a Convidado",
+            "whyNotSelected": "criador informado de que não foi selecionado",
+            "whyBriefSent": "briefing enviado ao criador",
+            "whyDeclined": "o criador recusou"
           }
         },
         "wave": {
@@ -913,7 +916,8 @@
         "payment_held": "Pagamento retido",
         "payment_released": "Pagamento liberado",
         "cancelled": "Cancelado",
-        "not_selected": "Não selecionado"
+        "not_selected": "Não selecionado",
+        "confirmed": "Confirmado"
       },
       "review": {
         "action": "Rever",
@@ -2905,7 +2909,8 @@
           "noUpdate": "Não há um guião aprovado mais recente para enviar.",
           "tooSoon": "O briefing foi enviado há instantes. Aguarde alguns minutos antes de o enviar novamente.",
           "locked": "Bloqueado desde que o briefing foi enviado."
-        }
+        },
+        "otherWork": "A trabalhar noutra campanha, {from} – {to}"
       }
     },
     "clientAccess": {
@@ -2963,7 +2968,8 @@
         "tooMany": "E-mails a mais neste momento. Tente mais tarde.",
         "actionFailed": "Não funcionou. Tente novamente.",
         "loadFailed": "Não foi possível carregar a lista."
-      }
+      },
+      "noAddress": "Este servidor não tem um endereço de portal configurado, por isso não é possível copiar a ligação nem enviar convites por e-mail. Peça a quem gere o servidor que o defina."
     },
     "clientShare": {
       "title": "Partilhar com o cliente",

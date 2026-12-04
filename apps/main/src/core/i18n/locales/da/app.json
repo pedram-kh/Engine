@@ -868,7 +868,10 @@
             "whySelected": "creator godkendt og invitation accepteret",
             "whyReverted": "kunden trak godkendelsen tilbage, tilbage til Inviteret",
             "whySuggestedAnother": "kunden ønsker en anden creator, tilbage til Inviteret",
-            "whyRemoved": "creatoren blev fjernet fra bølgen, tilbage til Inviteret"
+            "whyRemoved": "creatoren blev fjernet fra bølgen, tilbage til Inviteret",
+            "whyNotSelected": "skaberen er informeret om, at vedkommende ikke blev valgt",
+            "whyBriefSent": "briefen er sendt til skaberen",
+            "whyDeclined": "skaberen har afvist"
           }
         },
         "wave": {
@@ -913,7 +916,8 @@
         "payment_held": "Betaling tilbageholdt",
         "payment_released": "Betaling frigivet",
         "cancelled": "Annulleret",
-        "not_selected": "Ikke valgt"
+        "not_selected": "Ikke valgt",
+        "confirmed": "Bekræftet"
       },
       "review": {
         "action": "Gennemse",
@@ -2905,7 +2909,8 @@
           "noUpdate": "Der er intet nyere godkendt manuskript at sende.",
           "tooSoon": "Briefen blev sendt for lidt siden. Vent et par minutter, før du sender den igen.",
           "locked": "Låst, siden briefen blev sendt."
-        }
+        },
+        "otherWork": "Arbejder på en anden kampagne, {from} – {to}"
       }
     },
     "clientAccess": {
@@ -2963,7 +2968,8 @@
         "tooMany": "For mange e-mails lige nu. Prøv igen senere.",
         "actionFailed": "Det virkede ikke. Prøv igen.",
         "loadFailed": "Listen kunne ikke indlæses."
-      }
+      },
+      "noAddress": "Der er ikke indstillet nogen portaladresse på denne server, så linket kan ikke kopieres, og invitationer kan ikke sendes på e-mail. Bed den, der driver serveren, om at indstille den."
     },
     "clientShare": {
       "title": "Del med klienten",
