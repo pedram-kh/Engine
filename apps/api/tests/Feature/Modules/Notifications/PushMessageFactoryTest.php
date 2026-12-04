@@ -60,6 +60,7 @@ function pushRealBags(): array
         'handoff.brief_updated' => ['campaign_name' => 'Summer Launch', 'assignment_ulid' => PUSH_ASSIGN_ULID],
         'handoff.reminder_sent' => ['campaign_name' => 'Summer Launch', 'assignment_ulid' => PUSH_ASSIGN_ULID, 'kind' => 'film'],
         'handoff.ack_overdue' => ['campaign_name' => 'Summer Launch', 'assignment_ulid' => PUSH_ASSIGN_ULID],
+        'handoff.footage_creator' => ['campaign_name' => 'Summer Launch', 'assignment_ulid' => PUSH_ASSIGN_ULID, 'kind' => 'refilm'],
         'agency_creator_relation.admin_connected' => ['agency_name' => 'Acme Agency'],
         'agency_creator_relation.disconnected' => ['counterparty_name' => 'Acme Agency'],
     ];
@@ -74,7 +75,7 @@ const PUSH_CAMPAIGN_ULID = '01J9ZK3Q8M5T7WXYCAMPAGNAAA';
 
 const PUSH_SENTINELS = ['SENTINEL-FEEDBACK-xyz', 'SENTINEL-MESSAGE-TEXT-xyz', 'SENTINEL-WELCOME-xyz', 'SENTINEL-REJECTION-REASON-xyz'];
 
-/** @return list<NotificationType> the 20 eligible types */
+/** @return list<NotificationType> the 21 eligible types */
 function pushEligibleTypes(): array
 {
     return [...PushEligibility::TOGGLEABLE, ...PushEligibility::ALWAYS_ON];
@@ -120,13 +121,13 @@ function pushLang(string $locale): array
 // 1. Real rendering matrix — 16 types × 24 locales
 // =============================================================================
 
-it('the fixture bags cover exactly the 20 eligible types', function (): void {
+it('the fixture bags cover exactly the 21 eligible types', function (): void {
     $types = array_map(fn (NotificationType $t): string => $t->value, pushEligibleTypes());
     sort($types);
     $bags = array_keys(pushRealBags());
     sort($bags);
 
-    expect($bags)->toBe($types)->and($types)->toHaveCount(20);
+    expect($bags)->toBe($types)->and($types)->toHaveCount(21);
 });
 
 it('renders a real title AND body for every eligible type in every UI locale, with the names injected and no placeholder left', function (): void {
@@ -439,7 +440,7 @@ it('returns null for every ineligible type (nothing to send)', function (): void
         $checked++;
     }
 
-    expect($checked)->toBe(count(NotificationType::cases()) - 20)->and($checked)->toBeGreaterThan(10);
+    expect($checked)->toBe(count(NotificationType::cases()) - 21)->and($checked)->toBeGreaterThan(10);
 });
 
 it('collapse key: per-assignment / per-thread for the two message types only; null otherwise or when the ulid is absent', function (): void {

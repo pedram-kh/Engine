@@ -6,7 +6,7 @@
  * of a request path; only the lock-proof tests spawn it, and it refuses a database that is not a throwaway `_test` database.
  *
  * ops: handoff_send, handoff_decline, handoff_sweep (PL-6.2), wave_link (WaveService::update with a campaign), step_add (WaveStepService::add), hook_save (ScriptHookService::update),
- *      person_add (ClientPeopleService::add).
+ *      person_add (ClientPeopleService::add), footage_start, footage_complete, footage_submit, footage_approve, handoff_update (PL-6.3; they share a file-backed store, `store_dir`).
  */
 
 declare(strict_types=1);
@@ -22,6 +22,11 @@ use App\Modules\Portal\Services\ClientPeopleService;
 use App\Modules\Strategy\Features\CreatorsScriptsEnabled;
 use App\Modules\Strategy\Features\HandoffEnabled;
 use App\Modules\Strategy\Features\StrategyEnabled;
+use App\Modules\Strategy\Footage\FootageCreatorService;
+use App\Modules\Strategy\Footage\FootageRefused;
+use App\Modules\Strategy\Footage\FootageReviewService;
+use App\Modules\Strategy\Footage\FootageStorage;
+use App\Modules\Strategy\Footage\FootageSubmitService;
 use App\Modules\Strategy\Handoff\HandoffCreatorService;
 use App\Modules\Strategy\Handoff\HandoffRefused;
 use App\Modules\Strategy\Handoff\HandoffSendService;
@@ -37,6 +42,7 @@ use Carbon\CarbonImmutable;
 use Illuminate\Contracts\Console\Kernel;
 use Illuminate\Support\Facades\DB;
 use Laravel\Pennant\Feature;
+use Tests\Support\FileFootageStorage;
 
 $base = dirname(__DIR__, 2);
 require $base.'/vendor/autoload.php';
@@ -69,6 +75,10 @@ if ((int) ($args['barrier'] ?? 0) > 0) {
     DB::select('select pg_advisory_unlock(?)', [(int) $args['barrier']]);
 }
 
+if (isset($args['store_dir'])) {
+    app()->instance(FootageStorage::class, new FileFootageStorage((string) $args['store_dir']));
+}
+
 $out = ['side' => $args['side'] ?? ''];
 try {
     switch ($args['op']) {
@@ -95,13 +105,29 @@ try {
             $res = app(HandoffSweeper::class)->run(CarbonImmutable::parse((string) $args['now']));
             $out['sent'] = $res['reminders'] + $res['overdue'] + $res['alerts'];
             break;
+        case 'footage_start':
+            $r = app(FootageCreatorService::class)->start(Creator::query()->whereKey($args['creator_id'])->firstOrFail(), $actor, (string) $args['assignment'], (string) $args['footage_slot'], ['size' => (int) $args['input']['size'], 'filename' => isset($args['input']['filename']) ? (string) $args['input']['filename'] : null, 'mime' => isset($args['input']['mime']) ? (string) $args['input']['mime'] : null, 'last_modified' => null]);
+            $out['clip'] = $r['clip'];
+            break;
+        case 'footage_complete':
+            app(FootageCreatorService::class)->complete(Creator::query()->whereKey($args['creator_id'])->firstOrFail(), $actor, (string) $args['assignment'], (string) $args['clip']);
+            break;
+        case 'footage_submit':
+            app(FootageSubmitService::class)->submit(Creator::query()->whereKey($args['creator_id'])->firstOrFail(), $actor, (string) $args['assignment'], true);
+            break;
+        case 'footage_approve':
+            app(FootageReviewService::class)->approve($wave ?? throw new RuntimeException('wave_id needed'), $actor, (string) $args['slot'], (string) $args['clip']);
+            break;
+        case 'handoff_update':
+            app(HandoffSendService::class)->update($brand, $wave ?? throw new RuntimeException('wave_id needed'), $agency, $actor, (string) $args['slot']);
+            break;
         default:
             throw new RuntimeException('unknown op');
     }
     $out['result'] = 'ok';
 } catch (WaveRuleViolation|StrategyRuleViolation $e) {
     $out['result'] = $e->errorCode;
-} catch (HandoffRefused $e) {
+} catch (HandoffRefused|FootageRefused $e) {
     $out['result'] = $e->errorCode;
 } catch (ClientAccessViolation $e) {
     $out['result'] = $e->errorCode;

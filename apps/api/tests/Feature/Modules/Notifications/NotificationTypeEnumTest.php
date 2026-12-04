@@ -37,6 +37,7 @@ it('NotificationType catalogue lists exactly the curated membership', function (
         'handoff.brief_sent',
         'handoff.brief_updated',
         'handoff.reminder_sent',
+        'handoff.footage_creator',
         'handoff.ack_overdue',
         'handoff.agency_alert',
         'assignment.manually_verified',

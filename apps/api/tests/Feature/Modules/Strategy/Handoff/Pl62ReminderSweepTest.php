@@ -80,7 +80,7 @@ it('does not remind about the acknowledge date once acknowledged, and not for a 
     expect(told('handoff.reminder_sent'))->toBe(0);
 });
 
-it('"date passed" exists for the acknowledge date only: the creator and the agency are told once; a passed film or upload date says nothing', function (): void {
+it('"date passed" for the acknowledge date: the creator and the agency are told once (PL-6.3 adds film-by and upload-by, only while no footage is submitted)', function (): void {
     $w = sweepWorld();
 
     sweepAt(CarbonImmutable::parse($w['ack']->addDay()->toDateString().' 00:30:00', 'UTC'));
@@ -88,9 +88,10 @@ it('"date passed" exists for the acknowledge date only: the creator and the agen
     expect(told('handoff.ack_overdue'))->toBe(1)->and(told('handoff.agency_alert'))->toBe(1);
     Mail::assertQueued(HandoffBriefMail::class, fn (HandoffBriefMail $m): bool => $m->kind === HandoffBriefMail::OVERDUE);
 
-    $before = Notification::query()->count();
+    // PL-6.3 (ruling): a passed film-by or upload-by date IS told now (once each), because no footage was submitted. The old PL-6.2
+    // expectation that these said nothing was the PL-6.2 scope, not a rule; the new behaviour is proved in Pl63DatePassedTest.
     sweepAt(CarbonImmutable::parse($w['upload']->addDays(3)->toDateString().' 09:00:00', 'UTC'));
-    expect(Notification::query()->count())->toBe($before)->and(told('handoff.reminder_sent'))->toBe(0);
+    expect(told('handoff.footage_creator'))->toBe(2)->and(told('handoff.reminder_sent'))->toBe(0);
 });
 
 it('the day is the creator\'s: a date has ended earlier for a creator ahead of UTC', function (): void {

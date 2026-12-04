@@ -24,6 +24,7 @@ use App\Modules\Identity\Models\User;
 use App\Modules\Messaging\Models\RelationshipThread;
 use App\Modules\Notifications\Enums\NotificationType;
 use App\Modules\Notifications\Models\Notification;
+use App\Modules\Strategy\Handoff\HandoffNotifier;
 use App\Modules\Strategy\Models\HandoffBrief;
 use App\Modules\Strategy\Models\WaveClientAnswer;
 use App\Modules\Strategy\Services\ClientActivityNotifier;
@@ -104,6 +105,7 @@ function rkDriverTypes(): array
         'handoff.brief_sent',
         'handoff.brief_updated',
         'handoff.reminder_sent',
+        'handoff.footage_creator',
         'handoff.ack_overdue',
         'handoff.agency_alert',
     ];
@@ -395,6 +397,13 @@ function rkDrivers(): array
             $w = rk62Sent();
             $brief = HandoffBrief::query()->withoutGlobalScopes()->firstOrFail();
             rk62Sweep(CarbonImmutable::parse($brief->ack_due_on->toDateString().' 09:00:00', 'UTC')->subDay());
+
+            return ['assignment_ulid' => $w['assignment']->ulid];
+        },
+        'handoff.footage_creator' => function (mixed $t): array {
+            $w = rk62Sent();
+            $brief = HandoffBrief::query()->withoutGlobalScopes()->firstOrFail();
+            app(HandoffNotifier::class)->footageToCreator($brief, 'refilm');
 
             return ['assignment_ulid' => $w['assignment']->ulid];
         },

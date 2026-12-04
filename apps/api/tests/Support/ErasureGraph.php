@@ -115,6 +115,9 @@ final class ErasureGraph
             'assignment_not_selected_notices.note' => 1,
             // PL-6.2: the subject's brief holding the reason they gave when declining.
             'handoff_briefs.decline_reason' => 1,
+            // PL-6.3: the subject's footage keeps its objects; only the words she wrote (what she said, her file name) are scrubbed.
+            'footage_slots.said_text' => 1,
+            'footage_clips.file_name' => 1,
             'wave_creator_decisions.free_text' => 1,
             // PL-3.3: the subject's script decision holding a note and a comment, and a script note; their already-scrubbed twins are not counted.
             'wave_script_decisions.free_text' => 1,
@@ -221,7 +224,7 @@ final class ErasureGraph
             ]);
         }
         // PL-6.2: the subject's brief, declined with a reason (the reason is scrubbed).
-        DB::table('handoff_briefs')->insert([
+        $plBriefId = DB::table('handoff_briefs')->insertGetId([
             'ulid' => (string) Str::ulid(), 'agency_id' => $assignment->agency_id, 'wave_id' => $slot->wave_id, 'wave_creator_id' => $slot->id,
             'assignment_id' => $assignment->id, 'creator_id' => $creator->id, 'current_version' => 1, 'sent_at' => now(), 'declined_at' => now(),
             'decline_reason' => "cannot film {$tag}", 'ack_due_on' => '2027-01-05', 'film_due_on' => '2027-01-10', 'upload_due_on' => '2027-01-12',
@@ -229,6 +232,21 @@ final class ErasureGraph
         ]);
         // PL-3.3: a script of that slot, one version, a decision with a comment, one already scrubbed, and notes on it (one erased).
         $script = WaveScript::factory()->createOne(['wave_creator_id' => $slot->id]);
+        // PL-6.3: the subject's footage: one slot holding what she said and a re-film note the agency wrote, one clip with her file name.
+        $plSub = DB::table('footage_submissions')->insertGetId([
+            'ulid' => (string) Str::ulid(), 'agency_id' => $assignment->agency_id, 'wave_id' => $slot->wave_id, 'brief_id' => $plBriefId,
+            'assignment_id' => $assignment->id, 'creator_id' => $creator->id, 'state' => 'in_progress', 'created_at' => now(), 'updated_at' => now(),
+        ]);
+        $plFootageSlot = DB::table('footage_slots')->insertGetId([
+            'ulid' => (string) Str::ulid(), 'agency_id' => $assignment->agency_id, 'submission_id' => $plSub, 'script_id' => $script->id, 'kind' => 'hook',
+            'ref' => 'hook', 'spec_hash' => str_repeat('a', 40), 'state' => 'uploaded', 'said_text' => "what I said {$tag}", 'refilm_note' => "agency note {$tag}",
+            'created_at' => now(), 'updated_at' => now(),
+        ]);
+        DB::table('footage_clips')->insert([
+            'ulid' => (string) Str::ulid(), 'agency_id' => $assignment->agency_id, 'slot_id' => $plFootageSlot, 'status' => 'uploaded', 'object_key' => "footage-{$tag}",
+            'part_size' => 16777216, 'declared_bytes' => 1000, 'actual_bytes' => 1000, 'container' => 'mp4', 'original_filename' => "my {$tag} holiday.mp4",
+            'file_last_modified' => 1700000000000, 'started_at' => now(), 'last_activity_at' => now(), 'expires_at' => now()->addDays(7), 'created_at' => now(), 'updated_at' => now(),
+        ]);
         $version = WaveScriptVersion::factory()->createOne(['script_id' => $script->id]);
         WaveScriptDecision::factory()->createOne(['version_id' => $version->id, 'status' => 'changes_requested', 'comment' => "redo {$tag}"]);
         WaveScriptDecision::factory()->createOne(['version_id' => $version->id, 'status' => 'approved']);

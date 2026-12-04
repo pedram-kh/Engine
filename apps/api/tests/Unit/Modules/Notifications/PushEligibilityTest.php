@@ -36,6 +36,7 @@ it('the toggleable set is exactly the ruled twelve plus the four creator hand-of
         'handoff.ack_overdue',
         'handoff.brief_sent',
         'handoff.brief_updated',
+        'handoff.footage_creator',
         'handoff.reminder_sent',
         'message.received_by_creator',
         'message.relationship_received_by_creator',
@@ -51,12 +52,12 @@ it('the always-on set is exactly the ruled four', function (): void {
     ]);
 });
 
-it('the two sets are disjoint and together make twenty eligible types', function (): void {
+it('the two sets are disjoint and together make twenty-one eligible types', function (): void {
     $both = array_intersect(pushValues(PushEligibility::TOGGLEABLE), pushValues(PushEligibility::ALWAYS_ON));
     $eligible = array_filter(NotificationType::cases(), PushEligibility::isEligible(...));
 
     expect($both)->toBe([])
-        ->and($eligible)->toHaveCount(20);
+        ->and($eligible)->toHaveCount(21);
 });
 
 it('every NOT-eligible type is out — agency-only, live_verified, application.rejected, the non-live cases', function (): void {
@@ -91,8 +92,8 @@ it('every NOT-eligible type is out — agency-only, live_verified, application.r
             ->and(PushEligibility::isToggleable($type))->toBeFalse();
     }
 
-    // every case is either eligible (20) or in the list above: the enumeration is complete.
-    expect(count(NotificationType::cases()))->toBe(20 + count($out));
+    // every case is either eligible (21) or in the list above: the enumeration is complete.
+    expect(count(NotificationType::cases()))->toBe(21 + count($out));
 });
 
 it('always-on and toggleable are mutually exclusive per type', function (): void {
