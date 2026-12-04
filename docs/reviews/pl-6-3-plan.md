@@ -2,6 +2,24 @@
 
 **Date:** 2026-12-04. **Branch:** `pl`, on top of `d7b45a25`. **Documents only; nothing built.** Read with `pl-6-3-inventory.md` (cited below as "Inv. I1" and so on, with file and line there). `M/` = `apps/api/app/Modules/`, `API/` = `apps/api/`, `WEB/` = `apps/main/src/`.
 
+## What changed from this plan while building Stage 1 (2026-12-04)
+
+Written before the build was finished, so a reader of the plan knows where it no longer says what the code does.
+
+- **Rulings taken as written (Q1 to Q4 and "Also ruled").** Q3 is recorded as Pedram's own ruling of 2026-12-04 (footage is KEPT on erasure; the creator's file names and "what I actually said" are scrubbed); "footage retention period" is an open point for Jordan.
+- **The old draft form was only partly open.** The inventory said the old draft route was open for a wave creator. The code shows `init media` and `complete media` were reachable and `submit draft` too, but through different checks; all three now refuse a wave creator with the flag on (`assignment.draft_not_for_wave`, 422), and a normal campaign makes no new query and no flag read (proven by test).
+- **Refusal statuses.** "Too large" and "not a video" are answered with **422**, not 413 or 415 as the plan wrote: the product's error shape keeps 4xx validation in one family. The codes are as planned.
+- **Slots are made lazily** at the creator's first look at the footage page, and are reconciled again at Send update only when a submission exists. A creator who never opened the page has no footage rows, and Send update leaves her alone (tested).
+- **The stored object key has no file extension** (ulids only; the type is a column). **The agency's "not submitted by the date" alert reuses the existing `agency_alert` notification type**; only the creator gets the new `handoff.footage_creator`.
+- **B-roll adoption.** A clip uploaded against a position code (`{lineRef}#{code}`) is adopted by the shot that sits at that line and code in a later version that carries refs; the clip is kept, nothing is duplicated, and a different spec marks the slot "changed". This is the statement asked for in the rulings.
+- **Lock proofs.** The plan's four RACE proofs turned out not to be sensitive (removing every footage lock left them green). Five deterministic HOLD proofs were added (h1 to h5, plus h2b); see `pl-6-3-break-reverts.md`.
+- **The reminders migration** (the fourth) widens a CHECK on an existing table; the three statements share one transaction, so the strong lock is held through the validate (milliseconds, a small table). Stated in `pl-6-3-migration-rehearsal.md`; the wording in the migration was corrected.
+- **Seed.** Six states, not the five in the plan's seed paragraph (nothing uploaded, half, submitted, re-film asked, approved, and a brief update after clips), built from the PL-6.2 walk's creators (Oskar, Emil, Filip, Zuzana, Hana, Dana) by the product's own calls, with three real small videos (see `database/seeders/walk-media/README.md`). The seed has no "second agency with an overlapping block" (row 108 is web-only).
+- **Carry-overs.** Row 109 (the Messages tab row of a not-told applicant) had a backend part and is done (`UntoldRollupTest`). Rows 108 and 112 are web only: left for Stage 2.
+- **Tests are named `Pl63*Test` in `Feature/Modules/Strategy/Footage/`** (and `Feature/Modules/LockProofs/Pl63LockProofsTest`), not the per-S-step file names of the table below; one file per concern rather than per step.
+- **Notification copy.** The new creator notification type and its push lines are real English; the other 23 languages carry the English text (placeholder translation) in the web and admin files, and reuse an existing push line in `lang/*/push.php`. Logged in tech-debt.
+- **There is no `tests/Feature/Modules/Media` folder** (the "Media" folder of the checks list does not exist in this repository).
+
 ## Rulings recorded (Pedram, 2026-12-04)
 
 Taken as written. Only the places where today's code or the frames make a ruling hard are in section 0.
