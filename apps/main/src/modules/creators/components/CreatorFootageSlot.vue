@@ -233,9 +233,20 @@ const SAID_MAX = 2000
 .cfs--approved {
   border-color: rgb(var(--v-theme-success));
 }
+/* Frame 12h: an empty slot has a dashed accent border; a failed upload and a re-film ask are red. */
+.cfs--empty {
+  border: 1px dashed rgb(var(--v-theme-primary));
+}
 .cfs--refilm_asked,
 .cfs--failed {
-  border-color: rgb(var(--v-theme-warning));
+  border-color: rgb(var(--v-theme-error));
+}
+.cfs--refilm_asked .cfs__state,
+.cfs--failed .cfs__state {
+  color: rgb(var(--v-theme-error));
+}
+.cfs--uploaded .cfs__state {
+  color: rgb(var(--v-theme-success));
 }
 .cfs__top {
   display: flex;

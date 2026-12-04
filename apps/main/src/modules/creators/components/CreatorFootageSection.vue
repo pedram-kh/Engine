@@ -109,7 +109,7 @@ async function submitAnyway(): Promise<void> {
       </v-alert>
       <v-alert
         v-else-if="footage.state === 'refilm_asked' || refilmCount > 0"
-        type="warning"
+        type="error"
         variant="tonal"
         density="compact"
         data-testid="creator-footage-refilm"
