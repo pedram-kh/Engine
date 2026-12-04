@@ -59,7 +59,8 @@
       "rollup": {
         "empty": "Níl message threads yet for this campaign.",
         "noMessages": "Níl messages yet.",
-        "loadError": "We couldn't load the message threads."
+        "loadError": "We couldn't load the message threads.",
+        "notTold": "Níor cuireadh ar an eolas fós. Téann teachtaireachtaí chuig an gcomhrá díreach."
       },
       "relationship": {
         "inboxTitle": "Teachtaireachtaí",
@@ -2912,6 +2913,73 @@
           "locked": "Faoi ghlas ó seoladh an giorrúchán."
         },
         "otherWork": "Ag obair ar fheachtas eile, {from} – {to}"
+      },
+      "footage": {
+        "title": "{name} · scannáin",
+        "close": "Dún",
+        "submittedLine": "Scannáin curtha isteach {when} · Clipeanna: {count}",
+        "loadFailed": "Níorbh fhéidir na scannáin a luchtú.",
+        "retry": "Bain triail eile as",
+        "allApproved": "Tá gach clip formheasta.",
+        "filters": {
+          "label": "Scag clipeanna",
+          "all": "Gach roinn · {count}",
+          "amended": "Athraithe ag an gcruthaitheoir · {count}",
+          "refilm": "Athscannánú de dhíth · {count}",
+          "unreviewed": "Gan athbhreithniú · {count}"
+        },
+        "none": "Ní chomhoireann aon chlip leis an scagaire seo.",
+        "kind": {
+          "hook": "Hook {code}",
+          "line": "Líne {code}",
+          "broll": "B-roll {code}"
+        },
+        "state": {
+          "empty": "Gan clip",
+          "uploaded": "Le hathbhreithniú",
+          "refilm_asked": "Iarradh athscannánú",
+          "approved": "Formheasta"
+        },
+        "changed": "Athraíodh an brief ón uaslódáil",
+        "scripted": "Mar a seoladh é",
+        "field": {
+          "audio": "Labhartha",
+          "overlay": "Téacs ar an scáileán"
+        },
+        "noScript": "Níl aon téacs don roinn seo.",
+        "play": "Seinn",
+        "cannotPlay": "Ní féidir leis an mbrabhsálaí seo an clip seo a sheinm. Íoslódáil é.",
+        "said": "An rud a dúradh i ndáiríre",
+        "yourNote": "Do nóta:",
+        "approve": "Formheas",
+        "refilm": "Iarr athscannánú",
+        "download": "Íoslódáil",
+        "noClip": "Níor uaslódáladh clip don roinn seo.",
+        "errors": {
+          "generic": "Níor oibrigh sé sin. Bain triail eile as.",
+          "noteRequired": "Inis don chruthaitheoir cad atá le hathrú.",
+          "noteTooLong": "Tá an nóta rófhada.",
+          "decided": "Rinneadh cinneadh faoin gclip seo cheana.",
+          "changed": "D'athsholáthair an cruthaitheoir an clip seo. Oscail na scannáin arís chun an ceann nua a fheiceáil.",
+          "notSubmitted": "Níor chuir an cruthaitheoir na scannáin isteach fós."
+        },
+        "refilmDialog": {
+          "title": "Iarr athscannánú",
+          "body": "Cuirtear an cruthaitheoir ar an eolas agus uaslódálann sé taifead nua den chlip seo.",
+          "note": "Cad atá le hathrú?",
+          "cancel": "Cealaigh",
+          "send": "Seol an iarratas"
+        },
+        "label": "Scannáin",
+        "chip": {
+          "notStarted": "Gan tosú",
+          "uploading": "Ag uaslódáil {filled} as {slots}",
+          "submitted": "Curtha isteach",
+          "refilm": "Iarradh athscannánú",
+          "approved": "Scannáin formheasta"
+        },
+        "review": "Athbhreithnigh scannáin",
+        "counts": "{approved} as {slots} formheasta · le hathscannánú: {refilm}"
       }
     },
     "clientAccess": {

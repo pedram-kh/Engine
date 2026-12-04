@@ -59,7 +59,8 @@
       "rollup": {
         "empty": "Ei message threads yet for this campaign.",
         "noMessages": "Ei messages yet.",
-        "loadError": "We couldn't load the message threads."
+        "loadError": "We couldn't load the message threads.",
+        "notTold": "Pole veel teavitatud. Sõnumid lähevad otsevestlusse."
       },
       "relationship": {
         "inboxTitle": "Sõnumid",
@@ -2912,6 +2913,73 @@
           "locked": "Lukus alates brief’i saatmisest."
         },
         "otherWork": "Töötab teise kampaania kallal, {from} – {to}"
+      },
+      "footage": {
+        "title": "{name} · materjal",
+        "close": "Sulge",
+        "submittedLine": "Materjal esitatud {when} · Klippe: {count}",
+        "loadFailed": "Materjali ei õnnestunud laadida.",
+        "retry": "Proovi uuesti",
+        "allApproved": "Kõik klipid on kinnitatud.",
+        "filters": {
+          "label": "Filtreeri klippe",
+          "all": "Kõik osad · {count}",
+          "amended": "Sisuloojalt muudetud · {count}",
+          "refilm": "Vaja uuesti filmida · {count}",
+          "unreviewed": "Läbi vaatamata · {count}"
+        },
+        "none": "Ükski klipp ei vasta sellele filtrile.",
+        "kind": {
+          "hook": "Hook {code}",
+          "line": "Repliik {code}",
+          "broll": "B-roll {code}"
+        },
+        "state": {
+          "empty": "Klippi pole",
+          "uploaded": "Vaatamiseks",
+          "refilm_asked": "Taotleti uuesti filmimist",
+          "approved": "Kinnitatud"
+        },
+        "changed": "Brief on pärast üleslaadimist muutunud",
+        "scripted": "Nagu saadetud",
+        "field": {
+          "audio": "Öeldud",
+          "overlay": "Tekst ekraanil"
+        },
+        "noScript": "Selle osa jaoks pole teksti.",
+        "play": "Esita",
+        "cannotPlay": "See brauser ei saa seda klippi esitada. Laadige see alla.",
+        "said": "Mida tegelikult öeldi",
+        "yourNote": "Teie märkus:",
+        "approve": "Kinnita",
+        "refilm": "Palu uuesti filmida",
+        "download": "Laadi alla",
+        "noClip": "Selle osa jaoks pole klippi üles laaditud.",
+        "errors": {
+          "generic": "See ei õnnestunud. Proovige uuesti.",
+          "noteRequired": "Öelge sisuloojale, mida muuta.",
+          "noteTooLong": "Märkus on liiga pikk.",
+          "decided": "Selle klipi kohta on otsus juba tehtud.",
+          "changed": "Sisulooja asendas selle klipi. Avage materjal uuesti, et näha uut.",
+          "notSubmitted": "Sisulooja pole materjali veel esitanud."
+        },
+        "refilmDialog": {
+          "title": "Palu uuesti filmida",
+          "body": "Sisulooja saab teate ja laadib üles selle klipi uue võtte.",
+          "note": "Mida tuleb muuta?",
+          "cancel": "Tühista",
+          "send": "Saada taotlus"
+        },
+        "label": "Materjal",
+        "chip": {
+          "notStarted": "Alustamata",
+          "uploading": "Üleslaadimine {filled} / {slots}",
+          "submitted": "Esitatud",
+          "refilm": "Taotleti uuesti filmimist",
+          "approved": "Materjal kinnitatud"
+        },
+        "review": "Vaata materjal üle",
+        "counts": "Kinnitatud {approved} / {slots} · uuesti filmida: {refilm}"
       }
     },
     "clientAccess": {

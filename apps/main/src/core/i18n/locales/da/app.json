@@ -59,7 +59,8 @@
       "rollup": {
         "empty": "Ingen beskedtråde endnu for denne kampagne.",
         "noMessages": "Ingen beskeder endnu.",
-        "loadError": "Beskedtrådene kunne ikke indlæses."
+        "loadError": "Beskedtrådene kunne ikke indlæses.",
+        "notTold": "Har ikke fået besked endnu. Beskeder går til den direkte chat."
       },
       "relationship": {
         "inboxTitle": "Beskeder",
@@ -2912,6 +2913,73 @@
           "locked": "Låst, siden briefen blev sendt."
         },
         "otherWork": "Arbejder på en anden kampagne, {from} – {to}"
+      },
+      "footage": {
+        "title": "{name} · materiale",
+        "close": "Luk",
+        "submittedLine": "Materiale sendt {when} · Klip: {count}",
+        "loadFailed": "Materialet kunne ikke indlæses.",
+        "retry": "Prøv igen",
+        "allApproved": "Alle klip er godkendt.",
+        "filters": {
+          "label": "Filtrer klip",
+          "all": "Alle afsnit · {count}",
+          "amended": "Ændret af creator · {count}",
+          "refilm": "Skal optages igen · {count}",
+          "unreviewed": "Ikke gennemset · {count}"
+        },
+        "none": "Ingen klip matcher dette filter.",
+        "kind": {
+          "hook": "Hook {code}",
+          "line": "Linje {code}",
+          "broll": "B-roll {code}"
+        },
+        "state": {
+          "empty": "Intet klip",
+          "uploaded": "Skal gennemses",
+          "refilm_asked": "Optag igen er bedt om",
+          "approved": "Godkendt"
+        },
+        "changed": "Brief ændret siden upload",
+        "scripted": "Som sendt",
+        "field": {
+          "audio": "Talt",
+          "overlay": "Tekst på skærmen"
+        },
+        "noScript": "Ingen tekst til dette afsnit.",
+        "play": "Afspil",
+        "cannotPlay": "Denne browser kan ikke afspille klippet. Download det.",
+        "said": "Hvad der faktisk blev sagt",
+        "yourNote": "Din note:",
+        "approve": "Godkend",
+        "refilm": "Bed om at optage igen",
+        "download": "Download",
+        "noClip": "Intet klip uploadet til dette afsnit.",
+        "errors": {
+          "generic": "Det virkede ikke. Prøv igen.",
+          "noteRequired": "Fortæl creatoren, hvad der skal ændres.",
+          "noteTooLong": "Noten er for lang.",
+          "decided": "Der er allerede truffet beslutning om dette klip.",
+          "changed": "Creatoren har udskiftet dette klip. Åbn materialet igen for at se det nye.",
+          "notSubmitted": "Creatoren har ikke sendt materialet endnu."
+        },
+        "refilmDialog": {
+          "title": "Bed om at optage igen",
+          "body": "Creatoren får besked og uploader en ny optagelse af dette klip.",
+          "note": "Hvad skal ændres?",
+          "cancel": "Annuller",
+          "send": "Send anmodning"
+        },
+        "label": "Materiale",
+        "chip": {
+          "notStarted": "Ikke startet",
+          "uploading": "Uploader {filled} af {slots}",
+          "submitted": "Sendt",
+          "refilm": "Optag igen er bedt om",
+          "approved": "Materiale godkendt"
+        },
+        "review": "Gennemse materiale",
+        "counts": "{approved} af {slots} godkendt · optag igen: {refilm}"
       }
     },
     "clientAccess": {

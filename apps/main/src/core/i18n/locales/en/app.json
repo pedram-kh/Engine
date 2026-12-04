@@ -59,7 +59,8 @@
       "rollup": {
         "empty": "No message threads yet for this campaign.",
         "noMessages": "No messages yet.",
-        "loadError": "We couldn't load the message threads."
+        "loadError": "We couldn't load the message threads.",
+        "notTold": "Not told yet. Messages go to the direct chat."
       },
       "relationship": {
         "inboxTitle": "Messages",
@@ -2912,6 +2913,73 @@
           "locked": "Locked since the brief was sent."
         },
         "otherWork": "Working on another campaign, {from} – {to}"
+      },
+      "footage": {
+        "title": "{name} · footage",
+        "close": "Close",
+        "submittedLine": "Footage submitted {when} · Clips: {count}",
+        "loadFailed": "The footage could not be loaded.",
+        "retry": "Try again",
+        "allApproved": "All clips are approved.",
+        "filters": {
+          "label": "Filter clips",
+          "all": "All sections · {count}",
+          "amended": "Amended by creator · {count}",
+          "refilm": "Needs re-film · {count}",
+          "unreviewed": "Unreviewed · {count}"
+        },
+        "none": "No clips match this filter.",
+        "kind": {
+          "hook": "Hook {code}",
+          "line": "Line {code}",
+          "broll": "B-roll {code}"
+        },
+        "state": {
+          "empty": "No clip",
+          "uploaded": "To review",
+          "refilm_asked": "Re-film asked",
+          "approved": "Approved"
+        },
+        "changed": "Brief changed since upload",
+        "scripted": "As sent",
+        "field": {
+          "audio": "Spoken",
+          "overlay": "On-screen text"
+        },
+        "noScript": "No text for this section.",
+        "play": "Play",
+        "cannotPlay": "This browser can't play this clip. Download it.",
+        "said": "What they actually said",
+        "yourNote": "Your note:",
+        "approve": "Approve",
+        "refilm": "Ask to re-film",
+        "download": "Download",
+        "noClip": "No clip uploaded for this section.",
+        "errors": {
+          "generic": "That did not work. Please try again.",
+          "noteRequired": "Tell the creator what to change.",
+          "noteTooLong": "That note is too long.",
+          "decided": "This clip was already decided.",
+          "changed": "The creator replaced this clip. Reopen the footage to see the new one.",
+          "notSubmitted": "The creator has not submitted the footage yet."
+        },
+        "refilmDialog": {
+          "title": "Ask to re-film",
+          "body": "The creator is told and uploads a new take of this clip.",
+          "note": "What should change?",
+          "cancel": "Cancel",
+          "send": "Send request"
+        },
+        "label": "Footage",
+        "chip": {
+          "notStarted": "Not started",
+          "uploading": "Uploading {filled} of {slots}",
+          "submitted": "Submitted",
+          "refilm": "Re-film asked",
+          "approved": "Footage approved"
+        },
+        "review": "Review footage",
+        "counts": "{approved} of {slots} approved · re-film: {refilm}"
       }
     },
     "clientAccess": {

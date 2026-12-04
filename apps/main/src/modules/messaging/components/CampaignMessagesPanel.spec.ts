@@ -178,6 +178,22 @@ describe('CampaignMessagesPanel untold applicant (PL-6.2 F7a, A5)', () => {
     wrapper.unmount()
   })
 
+  it("says she has not been told yet, and shows her direct conversation's last message (row 109)", async () => {
+    const wrapper = await mountWith([
+      {
+        ...UNTOLD,
+        attributes: {
+          ...UNTOLD.attributes,
+          last_message_preview: 'Hi Astrid, are you free in May?',
+        },
+      },
+    ])
+    const row = wrapper.get('[data-test="thread-row-untold-assignment-9"]')
+    expect(row.text()).toContain('Not told yet')
+    expect(row.text()).toContain('Hi Astrid, are you free in May?')
+    wrapper.unmount()
+  })
+
   it('opening her row talks through the assignment route with her creator id (the direct-thread fallback)', async () => {
     const wrapper = await mountWith([UNTOLD])
 

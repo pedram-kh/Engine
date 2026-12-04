@@ -9,6 +9,7 @@ import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import type { WaveCreatorHandoff } from '@catalyst/api-client'
 import AgencyStatusPill from '@/modules/agency/components/AgencyStatusPill.vue'
+import { canReviewFootage, footageChip } from '@/modules/strategy/footageLogic'
 import { chipKey, chipTone, dayLabel, reasonKey } from '@/modules/strategy/handoffLogic'
 
 const props = defineProps<{
@@ -25,6 +26,12 @@ const statusLabel = computed(() =>
     ? t('app.campaigns.assignmentStatus.confirmed')
     : t(`app.strategy.creators.status.${props.waveStatus}`),
 )
+// PL-6.3: the footage state, once the brief is sent (a zero-or-one list: before it the drawer gains no node).
+const footageItems = computed<number[]>(() =>
+  props.handoff.state !== 'not_sent' && props.handoff.state !== 'declined' ? [1] : [],
+)
+const footageView = computed(() => footageChip(props.handoff.footage))
+const footageSummary = computed(() => props.handoff.footage)
 const reasons = computed(() =>
   props.handoff.state === 'not_sent' && !props.handoff.ready ? props.handoff.reasons : [],
 )
@@ -46,6 +53,34 @@ const reasons = computed(() =>
         :label="t(`app.strategy.handoff.chip.${briefChip}`)"
         data-test="board-card-drawer-wave-brief"
       />
+    </div>
+    <div
+      v-for="n in footageItems"
+      :key="`footage-${n}`"
+      class="wave-detail__footage"
+      data-test="board-card-drawer-wave-footage-block"
+    >
+      <div class="text-overline text-medium-emphasis">{{ t('app.strategy.footage.label') }}</div>
+      <div class="d-flex flex-wrap align-center ga-2">
+        <AgencyStatusPill
+          :tone="footageView.tone"
+          :label="t(`app.strategy.footage.chip.${footageView.key}`, footageView.params)"
+          data-test="board-card-drawer-wave-footage"
+        />
+        <span
+          v-if="footageSummary && canReviewFootage(footageSummary)"
+          class="text-body-2 text-medium-emphasis"
+          data-test="board-card-drawer-wave-footage-counts"
+        >
+          {{
+            t('app.strategy.footage.counts', {
+              approved: footageSummary.approved,
+              slots: footageSummary.slots,
+              refilm: footageSummary.refilm,
+            })
+          }}
+        </span>
+      </div>
     </div>
     <ul
       v-if="reasons.length > 0"

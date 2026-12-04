@@ -59,7 +59,8 @@
       "rollup": {
         "empty": "Ei message threads yet for this campaign.",
         "noMessages": "Ei messages yet.",
-        "loadError": "We couldn't load the message threads."
+        "loadError": "We couldn't load the message threads.",
+        "notTold": "Ei vielä ilmoitettu. Viestit menevät suoraan keskusteluun."
       },
       "relationship": {
         "inboxTitle": "Viestit",
@@ -2912,6 +2913,73 @@
           "locked": "Lukittu briefin lähettämisestä lähtien."
         },
         "otherWork": "Työskentelee toisen kampanjan parissa, {from} – {to}"
+      },
+      "footage": {
+        "title": "{name} · materiaali",
+        "close": "Sulje",
+        "submittedLine": "Materiaali lähetetty {when} · Klippejä: {count}",
+        "loadFailed": "Materiaalia ei voitu ladata.",
+        "retry": "Yritä uudelleen",
+        "allApproved": "Kaikki klipit on hyväksytty.",
+        "filters": {
+          "label": "Suodata klipit",
+          "all": "Kaikki osiot · {count}",
+          "amended": "Tekijän muuttamat · {count}",
+          "refilm": "Kuvattava uudelleen · {count}",
+          "unreviewed": "Tarkistamatta · {count}"
+        },
+        "none": "Mikään klippi ei vastaa suodatinta.",
+        "kind": {
+          "hook": "Hook {code}",
+          "line": "Repliikki {code}",
+          "broll": "B-roll {code}"
+        },
+        "state": {
+          "empty": "Ei klippiä",
+          "uploaded": "Tarkistettavana",
+          "refilm_asked": "Uudelleenkuvausta pyydetty",
+          "approved": "Hyväksytty"
+        },
+        "changed": "Brief muuttunut latauksen jälkeen",
+        "scripted": "Kuten lähetetty",
+        "field": {
+          "audio": "Puhuttu",
+          "overlay": "Teksti kuvassa"
+        },
+        "noScript": "Tälle osiolle ei ole tekstiä.",
+        "play": "Toista",
+        "cannotPlay": "Tämä selain ei voi toistaa tätä klippiä. Lataa se.",
+        "said": "Mitä todella sanottiin",
+        "yourNote": "Muistiinpanosi:",
+        "approve": "Hyväksy",
+        "refilm": "Pyydä kuvaamaan uudelleen",
+        "download": "Lataa",
+        "noClip": "Tälle osiolle ei ole ladattu klippiä.",
+        "errors": {
+          "generic": "Se ei onnistunut. Yritä uudelleen.",
+          "noteRequired": "Kerro tekijälle, mitä muutetaan.",
+          "noteTooLong": "Muistiinpano on liian pitkä.",
+          "decided": "Tästä klipistä on jo päätetty.",
+          "changed": "Tekijä korvasi tämän klipin. Avaa materiaali uudelleen nähdäksesi uuden.",
+          "notSubmitted": "Tekijä ei ole vielä lähettänyt materiaalia."
+        },
+        "refilmDialog": {
+          "title": "Pyydä kuvaamaan uudelleen",
+          "body": "Tekijälle ilmoitetaan, ja hän lataa uuden oton tästä klipistä.",
+          "note": "Mitä pitää muuttaa?",
+          "cancel": "Peruuta",
+          "send": "Lähetä pyyntö"
+        },
+        "label": "Materiaali",
+        "chip": {
+          "notStarted": "Ei aloitettu",
+          "uploading": "Ladataan {filled} / {slots}",
+          "submitted": "Lähetetty",
+          "refilm": "Uudelleenkuvausta pyydetty",
+          "approved": "Materiaali hyväksytty"
+        },
+        "review": "Tarkista materiaali",
+        "counts": "Hyväksytty {approved} / {slots} · kuvattava uudelleen: {refilm}"
       }
     },
     "clientAccess": {

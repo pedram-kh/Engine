@@ -694,7 +694,8 @@
         "acknowledgedOn": "Hai confermato il {when}.",
         "errors": {
           "declined": "Hai rifiutato questo brief.",
-          "generic": "Non ha funzionato. Riprova."
+          "generic": "Non ha funzionato. Riprova.",
+          "footageSubmitted": "Hai già inviato il girato, quindi non puoi più rifiutare."
         },
         "decline": {
           "action": "Rifiuta questo lavoro",
@@ -709,6 +710,67 @@
           "confirmTitle": "Sei sicuro?",
           "confirmBody": "L’agenzia viene avvisata e verrai tolto da questo lavoro. Non si può annullare.",
           "confirm": "Sì, rifiuta"
+        }
+      },
+      "footage": {
+        "title": "Il tuo girato",
+        "intro": "Una clip per ogni hook, riga e inquadratura B-roll. Puoi sostituire una clip in qualsiasi momento prima dell'invio.",
+        "keepOpen": "Tieni l'app aperta durante il caricamento",
+        "overall": "{done} di {total} caricati",
+        "optional": "Facoltativo",
+        "slot": {
+          "hook": "Hook {code}",
+          "line": "Riga {code}",
+          "broll": "B-roll {code}"
+        },
+        "state": {
+          "empty": "Ancora nessuna clip",
+          "uploading": "Caricamento… {percent}%",
+          "finishing": "Quasi finito…",
+          "uploaded": "Caricato",
+          "failed": "Caricamento non riuscito",
+          "refilm_asked": "Richiesto di rigirare",
+          "approved": "Approvato"
+        },
+        "sent": "{done} di {total}",
+        "agencyNote": "L'agenzia dice:",
+        "changed": "Il brief è cambiato dopo il caricamento di questa clip. Controlla che vada ancora bene.",
+        "resume": "Questo caricamento non è stato completato. Scegli di nuovo lo stesso video per continuare.",
+        "upload": "Carica clip",
+        "replace": "Sostituisci",
+        "newTake": "Carica nuova ripresa",
+        "pickSame": "Scegli lo stesso video",
+        "record": "Registra",
+        "retry": "Riprova",
+        "another": "Scegline un'altra",
+        "cancel": "Annulla",
+        "said": "Cosa ho detto davvero",
+        "saidHint": "Solo se è diverso dal copione.",
+        "submit": "Invia il girato",
+        "need": "Aggiungi una clip per ogni hook e riga prima di inviare (ne mancano {count}).",
+        "submittedNotice": "Girato inviato. L'agenzia lo guarderà.",
+        "approvedNotice": "Il tuo girato è approvato. Grazie.",
+        "refilmNotice": "L'agenzia ti chiede di rigirare alcune clip. Apri le clip segnalate e carica una nuova ripresa.",
+        "loadFailed": "Non è stato possibile caricare il tuo girato.",
+        "broll": {
+          "title": "Alcune inquadrature B-roll sono vuote",
+          "body": "{count} inquadrature B-roll non hanno ancora una clip. Puoi inviare comunque.",
+          "back": "Indietro",
+          "confirm": "Invia comunque"
+        },
+        "errors": {
+          "notVideo": "Quel file non è un video. Scegli un video MP4 o MOV.",
+          "tooLarge": "Quel video supera i 2 GB. Scegline uno più piccolo.",
+          "empty": "Quel video è vuoto. Scegline un altro.",
+          "locked": "Questa clip non può più essere modificata.",
+          "busy": "Questa clip è ancora in caricamento. Attendi un momento.",
+          "incomplete": "Prima aggiungi una clip per ogni hook e riga.",
+          "brollWarning": "Conferma di voler inviare senza le inquadrature B-roll vuote.",
+          "declined": "Hai rifiutato questo lavoro, quindi non si può inviare il girato.",
+          "expired": "Questo caricamento è scaduto. Scegli di nuovo il video per riavviarlo.",
+          "connection": "La connessione si è interrotta. Riprova: il caricamento riprende da dove si era fermato.",
+          "storage": "Al momento non è stato possibile salvare il video. Riprova.",
+          "generic": "Non ha funzionato. Riprova."
         }
       }
     },

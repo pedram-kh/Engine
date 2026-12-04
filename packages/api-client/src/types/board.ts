@@ -1,3 +1,4 @@
+import type { FootageSummary } from './handoff'
 /**
  * Wire-contract types for the Sprint 12 board surfaces (Chunk 2, D-12).
  *
@@ -122,6 +123,8 @@ export interface BoardCardResource {
     client_answer?: 'approved' | 'not_this_one' | 'awaiting'
     /** PL-6.2 F4: present (true) only while a sent, not declined brief exists: the card's chip reads "Confirmed". */
     brief_sent?: true
+    /** PL-6.3: the footage line, present once the creator has begun uploading (hand-off flag on, wave campaign only). */
+    footage?: FootageSummary
   }
   relationships: {
     column: {

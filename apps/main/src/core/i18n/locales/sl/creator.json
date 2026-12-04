@@ -694,7 +694,8 @@
         "acknowledgedOn": "To si potrdil/a {when}.",
         "errors": {
           "declined": "Ta brief si zavrnil/a.",
-          "generic": "Ni uspelo. Poskusi znova."
+          "generic": "Ni uspelo. Poskusi znova.",
+          "footageSubmitted": "Posnetke ste že oddali, zato zavrnitev ni več mogoča."
         },
         "decline": {
           "action": "Zavrni to delo",
@@ -709,6 +710,67 @@
           "confirmTitle": "Ali si prepričan/a?",
           "confirmBody": "Agencija prejme obvestilo, ti pa si odstranjen/a s tega dela. Tega ni mogoče razveljaviti.",
           "confirm": "Da, zavrni"
+        }
+      },
+      "footage": {
+        "title": "Vaš posnetek",
+        "intro": "En posnetek za vsak hook, vrstico in B-roll kader. Posnetek lahko pred oddajo kadar koli zamenjate.",
+        "keepOpen": "Med nalaganjem naj bo aplikacija odprta",
+        "overall": "Naloženo {done} od {total}",
+        "optional": "Neobvezno",
+        "slot": {
+          "hook": "Hook {code}",
+          "line": "Vrstica {code}",
+          "broll": "B-roll {code}"
+        },
+        "state": {
+          "empty": "Še ni posnetka",
+          "uploading": "Nalaganje… {percent} %",
+          "finishing": "Zaključevanje…",
+          "uploaded": "Naloženo",
+          "failed": "Nalaganje ni uspelo",
+          "refilm_asked": "Zahtevano je ponovno snemanje",
+          "approved": "Odobreno"
+        },
+        "sent": "{done} od {total}",
+        "agencyNote": "Agencija sporoča:",
+        "changed": "Brief se je spremenil po nalaganju tega posnetka. Preverite, ali še ustreza.",
+        "resume": "To nalaganje ni bilo dokončano. Ponovno izberite isti video in nadaljujte.",
+        "upload": "Naloži posnetek",
+        "replace": "Zamenjaj",
+        "newTake": "Naloži nov posnetek",
+        "pickSame": "Izberi isti video",
+        "record": "Snemaj",
+        "retry": "Poskusi znova",
+        "another": "Izberi drugega",
+        "cancel": "Prekliči",
+        "said": "Kaj sem dejansko rekel(-a)",
+        "saidHint": "Samo če se razlikuje od scenarija.",
+        "submit": "Oddaj posnetke",
+        "need": "Pred oddajo dodajte posnetek za vsak hook in vrstico (manjka {count}).",
+        "submittedNotice": "Posnetki so oddani. Agencija jih bo pogledala.",
+        "approvedNotice": "Vaši posnetki so odobreni. Hvala.",
+        "refilmNotice": "Agencija vas prosi, da nekaj posnetkov posnamete znova. Odprite označene posnetke in naložite nov posnetek.",
+        "loadFailed": "Vaših posnetkov ni bilo mogoče naložiti.",
+        "broll": {
+          "title": "Nekateri B-roll kadri so prazni",
+          "body": "{count} B-roll kadrov še nima posnetka. Oddate lahko tudi brez njih.",
+          "back": "Nazaj",
+          "confirm": "Vseeno oddaj"
+        },
+        "errors": {
+          "notVideo": "Ta datoteka ni video. Izberite video MP4 ali MOV.",
+          "tooLarge": "Ta video je večji od 2 GB. Izberite manjšega.",
+          "empty": "Ta video je prazen. Izberite drugega.",
+          "locked": "Tega posnetka zdaj ni mogoče spremeniti.",
+          "busy": "Ta posnetek se še nalaga. Počakajte trenutek.",
+          "incomplete": "Najprej dodajte posnetek za vsak hook in vrstico.",
+          "brollWarning": "Potrdite, da želite oddati brez praznih B-roll kadrov.",
+          "declined": "To delo ste zavrnili, zato posnetkov ni mogoče poslati.",
+          "expired": "To nalaganje je poteklo. Ponovno izberite video, da začnete znova.",
+          "connection": "Povezava je bila prekinjena. Poskusite znova: nalaganje se nadaljuje tam, kjer se je ustavilo.",
+          "storage": "Videa trenutno ni bilo mogoče shraniti. Poskusite znova.",
+          "generic": "Ni uspelo. Poskusite znova."
         }
       }
     },

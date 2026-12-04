@@ -694,7 +694,8 @@
         "acknowledgedOn": "Potvrdili ste {when}.",
         "errors": {
           "declined": "Tento brief ste odmietli.",
-          "generic": "Nepodarilo sa. Skúste to prosím znova."
+          "generic": "Nepodarilo sa. Skúste to prosím znova.",
+          "footageSubmitted": "Svoje zábery ste už odoslali, preto už nemožno odmietnuť."
         },
         "decline": {
           "action": "Odmietnuť zákazku",
@@ -709,6 +710,67 @@
           "confirmTitle": "Naozaj?",
           "confirmBody": "Agentúra sa to dozvie a budete z tejto zákazky odobratí. Nedá sa to vrátiť späť.",
           "confirm": "Áno, odmietnuť"
+        }
+      },
+      "footage": {
+        "title": "Vaše zábery",
+        "intro": "Jeden klip pre každý hook, vetu a B-roll záber. Klip môžete pred odoslaním kedykoľvek nahradiť.",
+        "keepOpen": "Počas nahrávania nechajte aplikáciu otvorenú",
+        "overall": "Nahraté {done} z {total}",
+        "optional": "Voliteľné",
+        "slot": {
+          "hook": "Hook {code}",
+          "line": "Veta {code}",
+          "broll": "B-roll {code}"
+        },
+        "state": {
+          "empty": "Zatiaľ žiadny klip",
+          "uploading": "Nahrávanie… {percent} %",
+          "finishing": "Dokončovanie…",
+          "uploaded": "Nahraté",
+          "failed": "Nahrávanie zlyhalo",
+          "refilm_asked": "Vyžiadané opätovné natočenie",
+          "approved": "Schválené"
+        },
+        "sent": "{done} z {total}",
+        "agencyNote": "Agentúra píše:",
+        "changed": "Brief sa zmenil po nahraní tohto klipu. Skontrolujte, či stále sedí.",
+        "resume": "Toto nahrávanie nebolo dokončené. Vyberte rovnaké video znova a pokračujte.",
+        "upload": "Nahrať klip",
+        "replace": "Nahradiť",
+        "newTake": "Nahrať nový záber",
+        "pickSame": "Vybrať rovnaké video",
+        "record": "Natočiť",
+        "retry": "Skúsiť znova",
+        "another": "Vybrať iné",
+        "cancel": "Zrušiť",
+        "said": "Čo som skutočne povedal(a)",
+        "saidHint": "Len ak sa líši od scenára.",
+        "submit": "Odoslať zábery",
+        "need": "Pred odoslaním pridajte klip ku každému hooku a vete (chýba {count}).",
+        "submittedNotice": "Zábery odoslané. Agentúra sa na ne pozrie.",
+        "approvedNotice": "Vaše zábery sú schválené. Ďakujeme.",
+        "refilmNotice": "Agentúra vás žiada, aby ste niektoré klipy natočili znova. Otvorte označené klipy a nahrajte nový záber.",
+        "loadFailed": "Vaše zábery sa nepodarilo načítať.",
+        "broll": {
+          "title": "Niektoré B-roll zábery sú prázdne",
+          "body": "{count} B-roll záberov zatiaľ nemá klip. Odoslať môžete aj bez nich.",
+          "back": "Späť",
+          "confirm": "Napriek tomu odoslať"
+        },
+        "errors": {
+          "notVideo": "Tento súbor nie je video. Vyberte video MP4 alebo MOV.",
+          "tooLarge": "Toto video má vyše 2 GB. Vyberte menšie.",
+          "empty": "Toto video je prázdne. Vyberte iné.",
+          "locked": "Tento klip sa teraz nedá zmeniť.",
+          "busy": "Tento klip sa ešte nahráva. Chvíľu strpenia.",
+          "incomplete": "Najprv pridajte klip ku každému hooku a vete.",
+          "brollWarning": "Potvrďte, že chcete odoslať bez prázdnych B-roll záberov.",
+          "declined": "Túto zákazku ste odmietli, zábery preto nemožno odoslať.",
+          "expired": "Platnosť tohto nahrávania vypršala. Vyberte video znova a začnite odznova.",
+          "connection": "Spojenie sa prerušilo. Skúste to znova: nahrávanie pokračuje tam, kde skončilo.",
+          "storage": "Video sa teraz nepodarilo uložiť. Skúste to znova.",
+          "generic": "To sa nepodarilo. Skúste to znova."
         }
       }
     },

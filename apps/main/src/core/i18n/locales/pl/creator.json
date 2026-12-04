@@ -694,7 +694,8 @@
         "acknowledgedOn": "Potwierdzono {when}.",
         "errors": {
           "declined": "Odrzucono ten brief.",
-          "generic": "To nie zadziałało. Spróbuj ponownie."
+          "generic": "To nie zadziałało. Spróbuj ponownie.",
+          "footageSubmitted": "Materiał został już wysłany, więc nie możesz już odrzucić zlecenia."
         },
         "decline": {
           "action": "Odrzuć to zlecenie",
@@ -709,6 +710,67 @@
           "confirmTitle": "Na pewno?",
           "confirmBody": "Agencja zostanie powiadomiona, a Ty zostaniesz usunięty(-a) z tego zlecenia. Tego nie można cofnąć.",
           "confirm": "Tak, odrzuć"
+        }
+      },
+      "footage": {
+        "title": "Twój materiał",
+        "intro": "Jeden klip na każdy hook, linijkę i ujęcie B-roll. Klip możesz zastąpić w dowolnej chwili przed wysłaniem.",
+        "keepOpen": "Nie zamykaj aplikacji podczas przesyłania",
+        "overall": "Przesłano {done} z {total}",
+        "optional": "Opcjonalnie",
+        "slot": {
+          "hook": "Hook {code}",
+          "line": "Linijka {code}",
+          "broll": "B-roll {code}"
+        },
+        "state": {
+          "empty": "Brak klipu",
+          "uploading": "Przesyłanie… {percent}%",
+          "finishing": "Kończenie…",
+          "uploaded": "Przesłano",
+          "failed": "Przesyłanie nie powiodło się",
+          "refilm_asked": "Poproszono o ponowne nagranie",
+          "approved": "Zatwierdzono"
+        },
+        "sent": "{done} z {total}",
+        "agencyNote": "Agencja pisze:",
+        "changed": "Brief zmienił się po przesłaniu tego klipu. Sprawdź, czy nadal pasuje.",
+        "resume": "To przesyłanie nie zostało dokończone. Wybierz ten sam film ponownie, aby kontynuować.",
+        "upload": "Prześlij klip",
+        "replace": "Zastąp",
+        "newTake": "Prześlij nowe nagranie",
+        "pickSame": "Wybierz ten sam film",
+        "record": "Nagraj",
+        "retry": "Spróbuj ponownie",
+        "another": "Wybierz inny",
+        "cancel": "Anuluj",
+        "said": "Co faktycznie powiedziałem(-am)",
+        "saidHint": "Tylko jeśli różni się od scenariusza.",
+        "submit": "Wyślij materiał",
+        "need": "Dodaj klip do każdego hooka i każdej linijki przed wysłaniem (puste: {count}).",
+        "submittedNotice": "Materiał wysłany. Agencja go obejrzy.",
+        "approvedNotice": "Twój materiał został zatwierdzony. Dziękujemy.",
+        "refilmNotice": "Agencja prosi o ponowne nagranie kilku klipów. Otwórz oznaczone klipy i prześlij nowe nagranie.",
+        "loadFailed": "Nie udało się wczytać Twojego materiału.",
+        "broll": {
+          "title": "Niektóre ujęcia B-roll są puste",
+          "body": "{count} ujęć B-roll nie ma jeszcze klipu. Nadal możesz wysłać materiał.",
+          "back": "Wróć",
+          "confirm": "Wyślij mimo to"
+        },
+        "errors": {
+          "notVideo": "Ten plik nie jest filmem. Wybierz film MP4 lub MOV.",
+          "tooLarge": "Ten film ma ponad 2 GB. Wybierz mniejszy.",
+          "empty": "Ten film jest pusty. Wybierz inny.",
+          "locked": "Tego klipu nie można teraz zmienić.",
+          "busy": "Ten klip jest jeszcze przesyłany. Poczekaj chwilę.",
+          "incomplete": "Najpierw dodaj klip do każdego hooka i każdej linijki.",
+          "brollWarning": "Potwierdź, że chcesz wysłać materiał bez pustych ujęć B-roll.",
+          "declined": "Odrzucono to zlecenie, więc nie można wysłać materiału.",
+          "expired": "To przesyłanie wygasło. Wybierz film ponownie, aby zacząć od nowa.",
+          "connection": "Połączenie zostało przerwane. Spróbuj ponownie: przesyłanie wznowi się od miejsca przerwania.",
+          "storage": "Nie udało się teraz zapisać filmu. Spróbuj ponownie.",
+          "generic": "To nie zadziałało. Spróbuj ponownie."
         }
       }
     },

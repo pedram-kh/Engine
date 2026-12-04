@@ -694,7 +694,8 @@
         "acknowledgedOn": "Du bekräftade detta {when}.",
         "errors": {
           "declined": "Du avböjde den här briefen.",
-          "generic": "Det gick inte. Försök igen."
+          "generic": "Det gick inte. Försök igen.",
+          "footageSubmitted": "Du har redan skickat in ditt material, så du kan inte tacka nej längre."
         },
         "decline": {
           "action": "Avböj det här jobbet",
@@ -709,6 +710,67 @@
           "confirmTitle": "Är du säker?",
           "confirmBody": "Byrån får besked och du tas bort från jobbet. Det går inte att ångra.",
           "confirm": "Ja, avböj"
+        }
+      },
+      "footage": {
+        "title": "Ditt material",
+        "intro": "Ett klipp för varje hook, replik och B-roll-bild. Du kan byta ut ett klipp när som helst innan du skickar in.",
+        "keepOpen": "Låt appen vara öppen under uppladdningen",
+        "overall": "{done} av {total} uppladdade",
+        "optional": "Valfritt",
+        "slot": {
+          "hook": "Hook {code}",
+          "line": "Replik {code}",
+          "broll": "B-roll {code}"
+        },
+        "state": {
+          "empty": "Inget klipp ännu",
+          "uploading": "Laddar upp… {percent} %",
+          "finishing": "Slutför…",
+          "uploaded": "Uppladdat",
+          "failed": "Uppladdningen misslyckades",
+          "refilm_asked": "Ny inspelning begärd",
+          "approved": "Godkänt"
+        },
+        "sent": "{done} av {total}",
+        "agencyNote": "Byrån säger:",
+        "changed": "Briefen ändrades efter att du laddade upp det här klippet. Kontrollera att det fortfarande passar.",
+        "resume": "Uppladdningen blev inte klar. Välj samma video igen för att fortsätta.",
+        "upload": "Ladda upp klipp",
+        "replace": "Byt ut",
+        "newTake": "Ladda upp ny tagning",
+        "pickSame": "Välj samma video",
+        "record": "Spela in",
+        "retry": "Försök igen",
+        "another": "Välj en annan",
+        "cancel": "Avbryt",
+        "said": "Vad jag faktiskt sa",
+        "saidHint": "Bara om det skiljer sig från manuset.",
+        "submit": "Skicka in material",
+        "need": "Lägg till ett klipp för varje hook och replik innan du skickar in ({count} saknas).",
+        "submittedNotice": "Materialet är inskickat. Byrån tittar på det.",
+        "approvedNotice": "Ditt material är godkänt. Tack.",
+        "refilmNotice": "Byrån har bett dig filma om några klipp. Öppna de markerade klippen och ladda upp en ny tagning.",
+        "loadFailed": "Ditt material kunde inte laddas.",
+        "broll": {
+          "title": "Vissa B-roll-bilder är tomma",
+          "body": "{count} B-roll-bilder saknar klipp. Du kan ändå skicka in.",
+          "back": "Tillbaka",
+          "confirm": "Skicka in ändå"
+        },
+        "errors": {
+          "notVideo": "Filen är ingen video. Välj en MP4- eller MOV-video.",
+          "tooLarge": "Videon är större än 2 GB. Välj en mindre.",
+          "empty": "Videon är tom. Välj en annan.",
+          "locked": "Det här klippet kan inte ändras nu.",
+          "busy": "Klippet laddas fortfarande upp. Vänta en stund.",
+          "incomplete": "Lägg först till ett klipp för varje hook och replik.",
+          "brollWarning": "Bekräfta att du vill skicka in utan de tomma B-roll-bilderna.",
+          "declined": "Du har tackat nej till jobbet, så material kan inte skickas.",
+          "expired": "Uppladdningen har gått ut. Välj videon igen för att börja om.",
+          "connection": "Anslutningen bröts. Försök igen: uppladdningen fortsätter där den slutade.",
+          "storage": "Videon kunde inte sparas just nu. Försök igen.",
+          "generic": "Det fungerade inte. Försök igen."
         }
       }
     },

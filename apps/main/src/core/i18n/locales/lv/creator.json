@@ -694,7 +694,8 @@
         "acknowledgedOn": "Jūs to apstiprinājāt {when}.",
         "errors": {
           "declined": "Jūs noraidījāt šo brīfu.",
-          "generic": "Neizdevās. Lūdzu, mēģiniet vēlreiz."
+          "generic": "Neizdevās. Lūdzu, mēģiniet vēlreiz.",
+          "footageSubmitted": "Jūs materiālu jau iesniedzāt, tāpēc vairs nevarat noraidīt."
         },
         "decline": {
           "action": "Noraidīt šo darbu",
@@ -709,6 +710,67 @@
           "confirmTitle": "Vai esat pārliecināts?",
           "confirmBody": "Aģentūra saņem paziņojumu, un jūs tiekat noņemts no šī darba. To nevar atsaukt.",
           "confirm": "Jā, noraidīt"
+        }
+      },
+      "footage": {
+        "title": "Jūsu filmētais materiāls",
+        "intro": "Pa vienam klipam katram hook, rindai un B-roll kadram. Klipu var aizstāt jebkurā laikā pirms iesniegšanas.",
+        "keepOpen": "Augšupielādes laikā turiet lietotni atvērtu",
+        "overall": "Augšupielādēti {done} no {total}",
+        "optional": "Pēc izvēles",
+        "slot": {
+          "hook": "Hook {code}",
+          "line": "Rinda {code}",
+          "broll": "B-roll {code}"
+        },
+        "state": {
+          "empty": "Klipa vēl nav",
+          "uploading": "Augšupielādē… {percent}%",
+          "finishing": "Pabeidz…",
+          "uploaded": "Augšupielādēts",
+          "failed": "Augšupielāde neizdevās",
+          "refilm_asked": "Pieprasīta atkārtota filmēšana",
+          "approved": "Apstiprināts"
+        },
+        "sent": "{done} no {total}",
+        "agencyNote": "Aģentūra raksta:",
+        "changed": "Brīfs mainījās pēc šī klipa augšupielādes. Pārbaudiet, vai tas joprojām der.",
+        "resume": "Šī augšupielāde netika pabeigta. Lai turpinātu, vēlreiz izvēlieties to pašu videoklipu.",
+        "upload": "Augšupielādēt klipu",
+        "replace": "Aizstāt",
+        "newTake": "Augšupielādēt jaunu dublu",
+        "pickSame": "Izvēlēties to pašu videoklipu",
+        "record": "Ierakstīt",
+        "retry": "Mēģināt vēlreiz",
+        "another": "Izvēlēties citu",
+        "cancel": "Atcelt",
+        "said": "Ko es patiesībā teicu",
+        "saidHint": "Tikai tad, ja tas atšķiras no scenārija.",
+        "submit": "Iesniegt materiālu",
+        "need": "Pirms iesniegšanas pievienojiet klipu katram hook un rindai (trūkst {count}).",
+        "submittedNotice": "Materiāls iesniegts. Aģentūra to apskatīs.",
+        "approvedNotice": "Jūsu materiāls ir apstiprināts. Paldies.",
+        "refilmNotice": "Aģentūra lūdz dažus klipus filmēt vēlreiz. Atveriet atzīmētos klipus un augšupielādējiet jaunu dublu.",
+        "loadFailed": "Jūsu materiālu neizdevās ielādēt.",
+        "broll": {
+          "title": "Daži B-roll kadri ir tukši",
+          "body": "{count} B-roll kadriem vēl nav klipa. Varat iesniegt arī bez tiem.",
+          "back": "Atpakaļ",
+          "confirm": "Tomēr iesniegt"
+        },
+        "errors": {
+          "notVideo": "Šis fails nav videoklips. Izvēlieties MP4 vai MOV videoklipu.",
+          "tooLarge": "Šis videoklips ir lielāks par 2 GB. Izvēlieties mazāku.",
+          "empty": "Šis videoklips ir tukšs. Izvēlieties citu.",
+          "locked": "Šo klipu tagad nevar mainīt.",
+          "busy": "Šis klips vēl tiek augšupielādēts. Uzgaidiet brīdi.",
+          "incomplete": "Vispirms pievienojiet klipu katram hook un rindai.",
+          "brollWarning": "Apstipriniet, ka vēlaties iesniegt bez tukšajiem B-roll kadriem.",
+          "declined": "Jūs noraidījāt šo darbu, tāpēc materiālu nevar nosūtīt.",
+          "expired": "Šī augšupielāde ir beigusies. Vēlreiz izvēlieties videoklipu, lai sāktu no jauna.",
+          "connection": "Savienojums pārtrūka. Mēģiniet vēlreiz: augšupielāde turpinās no vietas, kur apstājās.",
+          "storage": "Videoklipu pašlaik neizdevās saglabāt. Mēģiniet vēlreiz.",
+          "generic": "Neizdevās. Mēģiniet vēlreiz."
         }
       }
     },

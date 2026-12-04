@@ -128,14 +128,33 @@ function timedOverflow(date: string): number {
   return Math.max(0, timedEntries(date).length - MAX_TIMED_PER_CELL)
 }
 
+/** PL-6.3 (row 108): another agency's "working on another campaign" is information, not a block. */
+function isInfoEntry(e: DayEntry): boolean {
+  return e.occurrence.attributes.kind === 'campaign_work'
+}
+
+function previousDay(date: string): string {
+  const [y, m, d] = date.split('-').map(Number)
+  const prev = new Date(Date.UTC(y ?? 1970, (m ?? 1) - 1, (d ?? 1) - 1))
+  return prev.toISOString().slice(0, 10)
+}
+
+/** The information label is written once, on the first day of the run (the following days only carry the colour). */
+function showsLabel(entry: DayEntry, date: string): boolean {
+  if (!isInfoEntry(entry)) return true
+  return !allDayEntries(previousDay(date)).some((e) => e.key === entry.key)
+}
+
 function dayFillClass(date: string): string | null {
   const all = allDayEntries(date)
   if (all.length === 0) return null
+  if (all.every(isInfoEntry)) return 'availability-fill--info'
   const hasHard = all.some((e) => e.occurrence.attributes.block_type === 'hard')
   return hasHard ? 'availability-fill--hard' : 'availability-fill--soft'
 }
 
 function barColor(occurrence: AgencyAvailabilityOccurrenceResource): string {
+  if (occurrence.attributes.kind === 'campaign_work') return 'info'
   return occurrence.attributes.block_type === 'hard' ? 'error' : 'warning'
 }
 
@@ -235,10 +254,13 @@ watch([year, month, zone, () => props.creatorUlid], () => void load(), { immedia
             v-for="entry in allDayEntries(cell.date)"
             :key="entry.key"
             class="availability-allday"
+            :class="{ 'availability-allday--info': isInfoEntry(entry) }"
             :data-test="`agency-availability-bar-${entry.key}`"
             :title="barLabel(entry.occurrence)"
           >
-            <span class="availability-bar__label">{{ barLabel(entry.occurrence) }}</span>
+            <span v-if="showsLabel(entry, cell.date)" class="availability-bar__label">{{
+              barLabel(entry.occurrence)
+            }}</span>
           </span>
 
           <!-- Timed blocks: small tonal chips (read-only, non-clickable). -->
@@ -295,6 +317,10 @@ watch([year, month, zone, () => props.creatorUlid], () => void load(), { immedia
 .availability-fill--soft {
   background: rgb(var(--v-theme-warning));
 }
+/* Information, not a warning: the calm blue the creator's own calendar uses for the same entry. */
+.availability-fill--info {
+  background: color-mix(in srgb, rgb(var(--v-theme-info)) 18%, transparent);
+}
 
 .availability-allday {
   position: relative;
@@ -307,6 +333,9 @@ watch([year, month, zone, () => props.creatorUlid], () => void load(), { immedia
   font-size: var(--catalyst-typography-caption-size, 0.75rem);
   font-weight: 600;
   color: rgb(var(--v-theme-on-error));
+}
+.availability-allday--info {
+  color: rgb(var(--v-theme-on-surface));
 }
 .availability-fill--soft ~ .availability-allday {
   color: rgb(var(--v-theme-on-warning));

@@ -59,7 +59,8 @@
       "rollup": {
         "empty": "Inga meddelandetrådar ännu för den här kampanjen.",
         "noMessages": "Inga meddelanden ännu.",
-        "loadError": "Vi kunde inte ladda meddelandetrådarna."
+        "loadError": "Vi kunde inte ladda meddelandetrådarna.",
+        "notTold": "Har inte fått veta än. Meddelanden går till den direkta chatten."
       },
       "relationship": {
         "inboxTitle": "Meddelanden",
@@ -2912,6 +2913,73 @@
           "locked": "Låst sedan briefen skickades."
         },
         "otherWork": "Arbetar med en annan kampanj, {from} – {to}"
+      },
+      "footage": {
+        "title": "{name} · material",
+        "close": "Stäng",
+        "submittedLine": "Material inskickat {when} · Klipp: {count}",
+        "loadFailed": "Materialet kunde inte laddas.",
+        "retry": "Försök igen",
+        "allApproved": "Alla klipp är godkända.",
+        "filters": {
+          "label": "Filtrera klipp",
+          "all": "Alla delar · {count}",
+          "amended": "Ändrade av creatorn · {count}",
+          "refilm": "Behöver filmas om · {count}",
+          "unreviewed": "Ej granskade · {count}"
+        },
+        "none": "Inga klipp matchar filtret.",
+        "kind": {
+          "hook": "Hook {code}",
+          "line": "Replik {code}",
+          "broll": "B-roll {code}"
+        },
+        "state": {
+          "empty": "Inget klipp",
+          "uploaded": "Att granska",
+          "refilm_asked": "Ny inspelning begärd",
+          "approved": "Godkänt"
+        },
+        "changed": "Briefen ändrad sedan uppladdningen",
+        "scripted": "Som skickat",
+        "field": {
+          "audio": "Talat",
+          "overlay": "Text i bild"
+        },
+        "noScript": "Ingen text för den här delen.",
+        "play": "Spela upp",
+        "cannotPlay": "Webbläsaren kan inte spela upp klippet. Ladda ner det.",
+        "said": "Vad som faktiskt sades",
+        "yourNote": "Din anteckning:",
+        "approve": "Godkänn",
+        "refilm": "Be om ny inspelning",
+        "download": "Ladda ner",
+        "noClip": "Inget klipp uppladdat för den här delen.",
+        "errors": {
+          "generic": "Det fungerade inte. Försök igen.",
+          "noteRequired": "Berätta för creatorn vad som ska ändras.",
+          "noteTooLong": "Anteckningen är för lång.",
+          "decided": "Det här klippet är redan avgjort.",
+          "changed": "Creatorn har bytt ut klippet. Öppna materialet igen för att se det nya.",
+          "notSubmitted": "Creatorn har inte skickat in materialet än."
+        },
+        "refilmDialog": {
+          "title": "Be om ny inspelning",
+          "body": "Creatorn får veta det och laddar upp en ny tagning av klippet.",
+          "note": "Vad ska ändras?",
+          "cancel": "Avbryt",
+          "send": "Skicka begäran"
+        },
+        "label": "Material",
+        "chip": {
+          "notStarted": "Ej påbörjat",
+          "uploading": "Laddar upp {filled} av {slots}",
+          "submitted": "Inskickat",
+          "refilm": "Ny inspelning begärd",
+          "approved": "Material godkänt"
+        },
+        "review": "Granska material",
+        "counts": "{approved} av {slots} godkända · ny inspelning: {refilm}"
       }
     },
     "clientAccess": {

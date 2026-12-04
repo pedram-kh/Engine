@@ -11,7 +11,12 @@
  * With the hand-off flag off the page does not exist: it sends the creator back to the assignment WITHOUT asking the server, and
  * the server answers 404 on every route anyway. No contract, no payment and no draft appear here.
  */
-import { ApiError, formatDateTime, type CreatorBrief } from '@catalyst/api-client'
+import {
+  ApiError,
+  formatDateTime,
+  type CreatorBrief,
+  type FootageState,
+} from '@catalyst/api-client'
 import { computed, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
@@ -23,6 +28,8 @@ import { useAuthStore } from '@/modules/auth/stores/useAuthStore'
 import { briefDay } from '../briefLogic'
 import { BRIEF_REASON_MAX, creatorBriefApi } from '../briefs.api'
 import CreatorBriefScript from '../components/CreatorBriefScript.vue'
+import CreatorFootageSection from '../components/CreatorFootageSection.vue'
+import { declineAllowed } from '../footage/footageLogic'
 
 const { t, locale } = useI18n()
 const route = useRoute()
@@ -38,6 +45,11 @@ const loading = ref(true)
 const failed = ref<'not_found' | 'generic' | null>(null)
 const acting = ref(false)
 const actionError = ref<string | null>(null)
+// PL-6.3: once the footage is submitted she can no longer decline, so the button is not drawn.
+const footageState = ref<FootageState | null>(null)
+// If the footage cannot be read at all the button stays (the server refuses a decline after a submit anyway, in plain words).
+const footageUnknown = ref(false)
+const mayDecline = computed(() => footageUnknown.value || declineAllowed(footageState.value))
 
 const declined = computed(() => brief.value?.declined_at != null)
 const acknowledged = computed(() => brief.value?.acknowledged_at != null)
@@ -74,6 +86,8 @@ watch(ulid, () => {
 function plain(err: unknown): string {
   if (err instanceof ApiError && err.code === 'handoff.declined')
     return t('creator.ui.brief.errors.declined')
+  if (err instanceof ApiError && err.code === 'brief.footage_submitted')
+    return t('creator.ui.brief.errors.footageSubmitted')
   return t('creator.ui.brief.errors.generic')
 }
 
@@ -257,6 +271,14 @@ const dateRows = computed(() => {
         :show-updated="brief.updated"
       />
 
+      <CreatorFootageSection
+        v-if="!declined"
+        :assignment="ulid"
+        :brief="brief"
+        @state="(st) => (footageState = st)"
+        @unknown="footageUnknown = true"
+      />
+
       <v-alert
         v-if="actionError"
         type="error"
@@ -288,6 +310,7 @@ const dateRows = computed(() => {
           }}
         </p>
         <v-btn
+          v-if="mayDecline"
           variant="text"
           color="error"
           size="small"

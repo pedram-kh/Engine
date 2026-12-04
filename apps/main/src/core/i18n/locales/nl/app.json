@@ -59,7 +59,8 @@
       "rollup": {
         "empty": "Nog geen berichtenthreads voor deze campagne.",
         "noMessages": "Nog geen berichten.",
-        "loadError": "De berichtenthreads konden niet worden geladen."
+        "loadError": "De berichtenthreads konden niet worden geladen.",
+        "notTold": "Nog niet op de hoogte gebracht. Berichten gaan naar de directe chat."
       },
       "relationship": {
         "inboxTitle": "Berichten",
@@ -2912,6 +2913,73 @@
           "locked": "Vergrendeld sinds de brief is verstuurd."
         },
         "otherWork": "Werkt aan een andere campagne, {from} – {to}"
+      },
+      "footage": {
+        "title": "{name} · beeldmateriaal",
+        "close": "Sluiten",
+        "submittedLine": "Beeldmateriaal ingediend {when} · Clips: {count}",
+        "loadFailed": "Het beeldmateriaal kon niet worden geladen.",
+        "retry": "Probeer opnieuw",
+        "allApproved": "Alle clips zijn goedgekeurd.",
+        "filters": {
+          "label": "Clips filteren",
+          "all": "Alle onderdelen · {count}",
+          "amended": "Aangepast door creator · {count}",
+          "refilm": "Opnieuw filmen nodig · {count}",
+          "unreviewed": "Niet beoordeeld · {count}"
+        },
+        "none": "Geen clips passen bij dit filter.",
+        "kind": {
+          "hook": "Hook {code}",
+          "line": "Regel {code}",
+          "broll": "B-roll {code}"
+        },
+        "state": {
+          "empty": "Geen clip",
+          "uploaded": "Te beoordelen",
+          "refilm_asked": "Opnieuw filmen gevraagd",
+          "approved": "Goedgekeurd"
+        },
+        "changed": "Brief gewijzigd sinds de upload",
+        "scripted": "Zoals verstuurd",
+        "field": {
+          "audio": "Gesproken",
+          "overlay": "Tekst in beeld"
+        },
+        "noScript": "Geen tekst voor dit onderdeel.",
+        "play": "Afspelen",
+        "cannotPlay": "Deze browser kan deze clip niet afspelen. Download hem.",
+        "said": "Wat er echt gezegd is",
+        "yourNote": "Je notitie:",
+        "approve": "Goedkeuren",
+        "refilm": "Vraag om opnieuw te filmen",
+        "download": "Downloaden",
+        "noClip": "Voor dit onderdeel is geen clip geüpload.",
+        "errors": {
+          "generic": "Dat is niet gelukt. Probeer het opnieuw.",
+          "noteRequired": "Vertel de creator wat er moet veranderen.",
+          "noteTooLong": "Die notitie is te lang.",
+          "decided": "Over deze clip is al besloten.",
+          "changed": "De creator heeft deze clip vervangen. Open het beeldmateriaal opnieuw om de nieuwe te zien.",
+          "notSubmitted": "De creator heeft het beeldmateriaal nog niet ingediend."
+        },
+        "refilmDialog": {
+          "title": "Vraag om opnieuw te filmen",
+          "body": "De creator krijgt bericht en uploadt een nieuwe take van deze clip.",
+          "note": "Wat moet er veranderen?",
+          "cancel": "Annuleren",
+          "send": "Verzoek versturen"
+        },
+        "label": "Beeldmateriaal",
+        "chip": {
+          "notStarted": "Niet gestart",
+          "uploading": "Uploaden {filled} van {slots}",
+          "submitted": "Ingediend",
+          "refilm": "Opnieuw filmen gevraagd",
+          "approved": "Beeldmateriaal goedgekeurd"
+        },
+        "review": "Beeldmateriaal beoordelen",
+        "counts": "{approved} van {slots} goedgekeurd · opnieuw filmen: {refilm}"
       }
     },
     "clientAccess": {

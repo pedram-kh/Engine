@@ -59,7 +59,8 @@
       "rollup": {
         "empty": "Žádná vlákna zpráv pro tuto kampanja.",
         "noMessages": "Žádné zprávy.",
-        "loadError": "Ni nam uspelo načíst vlákna zpráv."
+        "loadError": "Ni nam uspelo načíst vlákna zpráv.",
+        "notTold": "Još nije obaviješten(a). Poruke idu u izravan razgovor."
       },
       "relationship": {
         "inboxTitle": "Poruke",
@@ -2912,6 +2913,73 @@
           "locked": "Zaključano otkako je brief poslan."
         },
         "otherWork": "Radi na drugoj kampanji, {from} – {to}"
+      },
+      "footage": {
+        "title": "{name} · materijal",
+        "close": "Zatvori",
+        "submittedLine": "Materijal poslan {when} · Isječci: {count}",
+        "loadFailed": "Materijal nije bilo moguće učitati.",
+        "retry": "Pokušaj ponovno",
+        "allApproved": "Svi su isječci odobreni.",
+        "filters": {
+          "label": "Filtriraj isječke",
+          "all": "Svi dijelovi · {count}",
+          "amended": "Izmijenio kreator · {count}",
+          "refilm": "Treba ponovno snimiti · {count}",
+          "unreviewed": "Nepregledano · {count}"
+        },
+        "none": "Nijedan isječak ne odgovara ovom filtru.",
+        "kind": {
+          "hook": "Hook {code}",
+          "line": "Rečenica {code}",
+          "broll": "B-roll {code}"
+        },
+        "state": {
+          "empty": "Nema isječka",
+          "uploaded": "Za pregled",
+          "refilm_asked": "Zatraženo je ponovno snimanje",
+          "approved": "Odobreno"
+        },
+        "changed": "Brief promijenjen od prijenosa",
+        "scripted": "Kako je poslano",
+        "field": {
+          "audio": "Izgovoreno",
+          "overlay": "Tekst na ekranu"
+        },
+        "noScript": "Nema teksta za ovaj dio.",
+        "play": "Reproduciraj",
+        "cannotPlay": "Ovaj preglednik ne može reproducirati ovaj isječak. Preuzmite ga.",
+        "said": "Što je zapravo rečeno",
+        "yourNote": "Vaša bilješka:",
+        "approve": "Odobri",
+        "refilm": "Zatraži ponovno snimanje",
+        "download": "Preuzmi",
+        "noClip": "Za ovaj dio nije preuzet nijedan isječak.",
+        "errors": {
+          "generic": "To nije uspjelo. Pokušajte ponovno.",
+          "noteRequired": "Recite kreatoru što treba promijeniti.",
+          "noteTooLong": "Bilješka je predugačka.",
+          "decided": "O ovom je isječku već odlučeno.",
+          "changed": "Kreator je zamijenio ovaj isječak. Ponovno otvorite materijal da vidite novi.",
+          "notSubmitted": "Kreator još nije poslao materijal."
+        },
+        "refilmDialog": {
+          "title": "Zatraži ponovno snimanje",
+          "body": "Kreator će biti obaviješten i prenijet će novi snimak ovog isječka.",
+          "note": "Što treba promijeniti?",
+          "cancel": "Odustani",
+          "send": "Pošalji zahtjev"
+        },
+        "label": "Materijal",
+        "chip": {
+          "notStarted": "Nije započeto",
+          "uploading": "Prijenos {filled} od {slots}",
+          "submitted": "Poslano",
+          "refilm": "Zatraženo je ponovno snimanje",
+          "approved": "Materijal odobren"
+        },
+        "review": "Pregledaj materijal",
+        "counts": "Odobreno {approved} od {slots} · za ponovno snimanje: {refilm}"
       }
     },
     "clientAccess": {

@@ -694,7 +694,8 @@
         "acknowledgedOn": "You acknowledged this on {when}.",
         "errors": {
           "declined": "You declined this brief.",
-          "generic": "That did not work. Please try again."
+          "generic": "That did not work. Please try again.",
+          "footageSubmitted": "You already submitted your footage, so you can no longer decline."
         },
         "decline": {
           "action": "Decline this job",
@@ -709,6 +710,67 @@
           "confirmTitle": "Are you sure?",
           "confirmBody": "The agency is told and you are taken off this job. This cannot be undone.",
           "confirm": "Yes, decline"
+        }
+      },
+      "footage": {
+        "title": "Your footage",
+        "intro": "One clip for each hook, line and B-roll shot. You can replace a clip any time before you submit.",
+        "keepOpen": "Keep the app open while uploading",
+        "overall": "{done} of {total} uploaded",
+        "optional": "Optional",
+        "slot": {
+          "hook": "Hook {code}",
+          "line": "Line {code}",
+          "broll": "B-roll {code}"
+        },
+        "state": {
+          "empty": "No clip yet",
+          "uploading": "Uploading… {percent}%",
+          "finishing": "Finishing…",
+          "uploaded": "Uploaded",
+          "failed": "Upload failed",
+          "refilm_asked": "Re-film requested",
+          "approved": "Approved"
+        },
+        "sent": "{done} of {total}",
+        "agencyNote": "The agency says:",
+        "changed": "The brief changed after you uploaded this clip. Check that it still fits.",
+        "resume": "This upload was not finished. Pick the same video again to carry on.",
+        "upload": "Upload clip",
+        "replace": "Replace",
+        "newTake": "Upload new take",
+        "pickSame": "Pick the same video",
+        "record": "Record",
+        "retry": "Try again",
+        "another": "Choose another",
+        "cancel": "Cancel",
+        "said": "What I actually said",
+        "saidHint": "Only if it differs from the script.",
+        "submit": "Submit footage",
+        "need": "Add a clip for every hook and line before you submit ({count} still empty).",
+        "submittedNotice": "Footage submitted. The agency will look at it.",
+        "approvedNotice": "Your footage is approved. Thank you.",
+        "refilmNotice": "The agency asked you to film some clips again. Open the marked clips and upload a new take.",
+        "loadFailed": "Your footage could not be loaded.",
+        "broll": {
+          "title": "Some B-roll shots are empty",
+          "body": "{count} B-roll shots have no clip yet. You can still submit without them.",
+          "back": "Go back",
+          "confirm": "Submit anyway"
+        },
+        "errors": {
+          "notVideo": "That file is not a video. Choose an MP4 or MOV video.",
+          "tooLarge": "That video is over 2 GB. Choose a smaller one.",
+          "empty": "That video is empty. Choose another one.",
+          "locked": "This clip cannot be changed now.",
+          "busy": "This clip is still being uploaded. Give it a moment.",
+          "incomplete": "Add a clip for every hook and line first.",
+          "brollWarning": "Please confirm that you want to submit without the empty B-roll shots.",
+          "declined": "You declined this job, so footage can not be sent.",
+          "expired": "This upload expired. Pick the video again to start it again.",
+          "connection": "The connection dropped. Try again: the upload carries on where it stopped.",
+          "storage": "The video could not be saved right now. Please try again.",
+          "generic": "That did not work. Please try again."
         }
       }
     },

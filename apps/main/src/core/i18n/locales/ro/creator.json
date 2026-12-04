@@ -694,7 +694,8 @@
         "acknowledgedOn": "Ai confirmat pe {when}.",
         "errors": {
           "declined": "Ai refuzat acest brief.",
-          "generic": "Nu a mers. Încearcă din nou."
+          "generic": "Nu a mers. Încearcă din nou.",
+          "footageSubmitted": "Ți-ai trimis deja materialul, așa că nu mai poți refuza."
         },
         "decline": {
           "action": "Refuză această lucrare",
@@ -709,6 +710,67 @@
           "confirmTitle": "Ești sigur?",
           "confirmBody": "Agenția este înștiințată, iar tu ești scos din această lucrare. Nu se poate anula.",
           "confirm": "Da, refuz"
+        }
+      },
+      "footage": {
+        "title": "Materialul tău",
+        "intro": "Câte un clip pentru fiecare hook, replică și cadru B-roll. Poți înlocui un clip oricând înainte de trimitere.",
+        "keepOpen": "Ține aplicația deschisă cât timp se încarcă",
+        "overall": "{done} din {total} încărcate",
+        "optional": "Opțional",
+        "slot": {
+          "hook": "Hook {code}",
+          "line": "Replica {code}",
+          "broll": "B-roll {code}"
+        },
+        "state": {
+          "empty": "Încă niciun clip",
+          "uploading": "Se încarcă… {percent}%",
+          "finishing": "Se finalizează…",
+          "uploaded": "Încărcat",
+          "failed": "Încărcarea a eșuat",
+          "refilm_asked": "S-a cerut refilmarea",
+          "approved": "Aprobat"
+        },
+        "sent": "{done} din {total}",
+        "agencyNote": "Agenția spune:",
+        "changed": "Briefului i s-a schimbat conținutul după ce ai încărcat acest clip. Verifică dacă încă se potrivește.",
+        "resume": "Această încărcare nu s-a terminat. Alege din nou același videoclip pentru a continua.",
+        "upload": "Încarcă clip",
+        "replace": "Înlocuiește",
+        "newTake": "Încarcă o nouă filmare",
+        "pickSame": "Alege același videoclip",
+        "record": "Înregistrează",
+        "retry": "Încearcă din nou",
+        "another": "Alege altul",
+        "cancel": "Anulează",
+        "said": "Ce am spus de fapt",
+        "saidHint": "Doar dacă diferă de script.",
+        "submit": "Trimite materialul",
+        "need": "Adaugă un clip pentru fiecare hook și replică înainte de trimitere (mai lipsesc {count}).",
+        "submittedNotice": "Materialul a fost trimis. Agenția îl va vedea.",
+        "approvedNotice": "Materialul tău a fost aprobat. Mulțumim.",
+        "refilmNotice": "Agenția îți cere să refilmezi unele clipuri. Deschide clipurile marcate și încarcă o nouă filmare.",
+        "loadFailed": "Materialul tău nu a putut fi încărcat.",
+        "broll": {
+          "title": "Unele cadre B-roll sunt goale",
+          "body": "{count} cadre B-roll nu au încă un clip. Poți trimite și fără ele.",
+          "back": "Înapoi",
+          "confirm": "Trimite oricum"
+        },
+        "errors": {
+          "notVideo": "Fișierul nu este un videoclip. Alege un videoclip MP4 sau MOV.",
+          "tooLarge": "Videoclipul depășește 2 GB. Alege unul mai mic.",
+          "empty": "Videoclipul este gol. Alege altul.",
+          "locked": "Acest clip nu mai poate fi modificat acum.",
+          "busy": "Acest clip încă se încarcă. Așteaptă puțin.",
+          "incomplete": "Adaugă mai întâi un clip pentru fiecare hook și replică.",
+          "brollWarning": "Confirmă că vrei să trimiți fără cadrele B-roll goale.",
+          "declined": "Ai refuzat această lucrare, deci materialul nu poate fi trimis.",
+          "expired": "Această încărcare a expirat. Alege din nou videoclipul pentru a reîncepe.",
+          "connection": "Conexiunea s-a întrerupt. Încearcă din nou: încărcarea continuă de unde a rămas.",
+          "storage": "Videoclipul nu a putut fi salvat acum. Încearcă din nou.",
+          "generic": "Nu a mers. Încearcă din nou."
         }
       }
     },

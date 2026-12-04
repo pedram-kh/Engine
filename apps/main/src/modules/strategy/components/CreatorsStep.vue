@@ -44,6 +44,7 @@ import NotSelectedBulkDialog from './NotSelectedBulkDialog.vue'
 import NotSelectedDialog from './NotSelectedDialog.vue'
 import CreatorHistoryDialog from './CreatorHistoryDialog.vue'
 import CreatorPickerDialog from './CreatorPickerDialog.vue'
+import FootageReviewDialog from './FootageReviewDialog.vue'
 import HandoffSendDialog from './HandoffSendDialog.vue'
 import WaveHandoffPanel from './WaveHandoffPanel.vue'
 import MarketTabs from './MarketTabs.vue'
@@ -302,6 +303,12 @@ function onNotSelectedDone(meta: { told: boolean; name: string }): void {
 // PL-6.2 — sending the brief. The panel and the dialog are zero-or-one lists too: with the hand-off off the page gains no node.
 // Send, Send again, Send update and Change dates are admin and manager only (the server enforces it; staff see no button).
 const handoffItems = computed<number[]>(() => (handoffOn.value ? [1] : []))
+const footageOpen = ref(false)
+const footageFor = ref<WaveCreatorSlot | null>(null)
+function openFootage(row: WaveCreatorSlot): void {
+  footageFor.value = row
+  footageOpen.value = true
+}
 const handoffOpen = ref(false)
 const handoffMode = ref<'send' | 'dates'>('send')
 const handoffFor = ref<WaveCreatorSlot | null>(null)
@@ -583,6 +590,7 @@ function onLinked(w: WaveResource): void {
           @remove="askRemove(row)"
           @decide="openDecision(row)"
           @not-selected="openNotSelected(row)"
+          @footage-review="openFootage(row)"
           @handoff-send="openHandoff(row, 'send')"
           @handoff-dates="openHandoff(row, 'dates')"
           @handoff-again="handoffAgain(row, 'again')"
@@ -652,6 +660,14 @@ function onLinked(w: WaveResource): void {
         :row="handoffFor"
         :mode="handoffMode"
         @done="onHandoffDone"
+      />
+      <FootageReviewDialog
+        v-for="n in handoffItems"
+        :key="`footage-${n}`"
+        v-model="footageOpen"
+        :scope="scope"
+        :row="footageFor"
+        @changed="reload"
       />
       <CreatorHistoryDialog v-model="historyOpen" :scope="scope" :row="historyFor" />
       <StrategyConfirmDialog

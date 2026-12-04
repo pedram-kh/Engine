@@ -694,7 +694,8 @@
         "acknowledgedOn": "Dheimhnigh tú é seo ar {when}.",
         "errors": {
           "declined": "Dhiúltaigh tú don ghiorrúchán seo.",
-          "generic": "Níor oibrigh sé sin. Bain triail eile as."
+          "generic": "Níor oibrigh sé sin. Bain triail eile as.",
+          "footageSubmitted": "Chuir tú do scannáin isteach cheana, mar sin ní féidir leat diúltú a thuilleadh."
         },
         "decline": {
           "action": "Diúltaigh don phost seo",
@@ -709,6 +710,67 @@
           "confirmTitle": "An bhfuil tú cinnte?",
           "confirmBody": "Cuirtear an ghníomhaireacht ar an eolas agus bainfear thú den phost seo. Ní féidir é a chealú.",
           "confirm": "Tá, diúltaigh"
+        }
+      },
+      "footage": {
+        "title": "Do scannáin",
+        "intro": "Clip amháin do gach hook, líne agus seat B-roll. Is féidir leat clip a athsholáthar am ar bith sula gcuireann tú isteach é.",
+        "keepOpen": "Coinnigh an aip oscailte le linn uaslódála",
+        "overall": "{done} as {total} uaslódáilte",
+        "optional": "Roghnach",
+        "slot": {
+          "hook": "Hook {code}",
+          "line": "Líne {code}",
+          "broll": "B-roll {code}"
+        },
+        "state": {
+          "empty": "Gan clip fós",
+          "uploading": "Ag uaslódáil… {percent}%",
+          "finishing": "Ag críochnú…",
+          "uploaded": "Uaslódáilte",
+          "failed": "Theip ar an uaslódáil",
+          "refilm_asked": "Iarradh athscannánú",
+          "approved": "Formheasta"
+        },
+        "sent": "{done} as {total}",
+        "agencyNote": "Deir an ghníomhaireacht:",
+        "changed": "Tá an brief athraithe tar éis duit an clip seo a uaslódáil. Seiceáil an bhfuil sé fós oiriúnach.",
+        "resume": "Níor críochnaíodh an uaslódáil seo. Roghnaigh an físeán céanna arís chun leanúint ar aghaidh.",
+        "upload": "Uaslódáil clip",
+        "replace": "Athsholáthar",
+        "newTake": "Uaslódáil taifead nua",
+        "pickSame": "Roghnaigh an físeán céanna",
+        "record": "Taifead",
+        "retry": "Bain triail eile as",
+        "another": "Roghnaigh ceann eile",
+        "cancel": "Cealaigh",
+        "said": "An rud a dúirt mé i ndáiríre",
+        "saidHint": "Ach amháin má tá sé difriúil ón script.",
+        "submit": "Cuir scannáin isteach",
+        "need": "Cuir clip leis do gach hook agus líne sula gcuireann tú isteach é ({count} fós folamh).",
+        "submittedNotice": "Cuireadh na scannáin isteach. Féachfaidh an ghníomhaireacht orthu.",
+        "approvedNotice": "Tá do scannáin formheasta. Go raibh maith agat.",
+        "refilmNotice": "Iarrann an ghníomhaireacht ort roinnt clipeanna a athscannánú. Oscail na clipeanna marcáilte agus uaslódáil taifead nua.",
+        "loadFailed": "Níorbh fhéidir do scannáin a luchtú.",
+        "broll": {
+          "title": "Tá roinnt seatanna B-roll folamh",
+          "body": "Níl clip ag {count} seat B-roll fós. Is féidir leat iad a chur isteach gan iad.",
+          "back": "Ar ais",
+          "confirm": "Cuir isteach ar aon nós"
+        },
+        "errors": {
+          "notVideo": "Ní físeán é an comhad sin. Roghnaigh físeán MP4 nó MOV.",
+          "tooLarge": "Tá an físeán sin os cionn 2 GB. Roghnaigh ceann níos lú.",
+          "empty": "Tá an físeán sin folamh. Roghnaigh ceann eile.",
+          "locked": "Ní féidir an clip seo a athrú anois.",
+          "busy": "Tá an clip seo á uaslódáil fós. Fan nóiméad.",
+          "incomplete": "Cuir clip leis do gach hook agus líne ar dtús.",
+          "brollWarning": "Deimhnigh gur mian leat a chur isteach gan na seatanna B-roll folmha.",
+          "declined": "Dhiúltaigh tú don obair seo, mar sin ní féidir scannáin a sheoladh.",
+          "expired": "Chuaigh an uaslódáil seo in éag. Roghnaigh an físeán arís chun tosú as an nua.",
+          "connection": "Briseadh an nasc. Bain triail eile as: leanann an uaslódáil ón áit ar stop sé.",
+          "storage": "Níorbh fhéidir an físeán a shábháil faoi láthair. Bain triail eile as.",
+          "generic": "Níor oibrigh sé sin. Bain triail eile as."
         }
       }
     },

@@ -59,7 +59,8 @@
       "rollup": {
         "empty": "Не message threads yet for this campaign.",
         "noMessages": "Не messages yet.",
-        "loadError": "We couldn't load the message threads."
+        "loadError": "We couldn't load the message threads.",
+        "notTold": "Още не е уведомен. Съобщенията отиват в директния чат."
       },
       "relationship": {
         "inboxTitle": "Съобщения",
@@ -2912,6 +2913,73 @@
           "locked": "Заключено, откакто брифът е изпратен."
         },
         "otherWork": "Работи по друга кампания, {from} – {to}"
+      },
+      "footage": {
+        "title": "{name} · кадри",
+        "close": "Затвори",
+        "submittedLine": "Кадрите са изпратени {when} · Клипове: {count}",
+        "loadFailed": "Кадрите не можаха да бъдат заредени.",
+        "retry": "Опитайте отново",
+        "allApproved": "Всички клипове са одобрени.",
+        "filters": {
+          "label": "Филтриране на клипове",
+          "all": "Всички части · {count}",
+          "amended": "Променени от създателя · {count}",
+          "refilm": "Нужно е ново заснемане · {count}",
+          "unreviewed": "Непрегледани · {count}"
+        },
+        "none": "Няма клипове за този филтър.",
+        "kind": {
+          "hook": "Кука {code}",
+          "line": "Реплика {code}",
+          "broll": "B-roll {code}"
+        },
+        "state": {
+          "empty": "Няма клип",
+          "uploaded": "За преглед",
+          "refilm_asked": "Поискано е ново заснемане",
+          "approved": "Одобрен"
+        },
+        "changed": "Брифът е променен след качването",
+        "scripted": "Както е изпратено",
+        "field": {
+          "audio": "Изговорено",
+          "overlay": "Текст на екрана"
+        },
+        "noScript": "Няма текст за тази част.",
+        "play": "Пусни",
+        "cannotPlay": "Този браузър не може да пусне този клип. Изтеглете го.",
+        "said": "Какво действително е казано",
+        "yourNote": "Вашата бележка:",
+        "approve": "Одобри",
+        "refilm": "Поискай ново заснемане",
+        "download": "Изтегли",
+        "noClip": "За тази част не е качен клип.",
+        "errors": {
+          "generic": "Не се получи. Опитайте отново.",
+          "noteRequired": "Кажете на създателя какво да промени.",
+          "noteTooLong": "Бележката е твърде дълга.",
+          "decided": "За този клип вече е взето решение.",
+          "changed": "Създателят замени този клип. Отворете кадрите отново, за да видите новия.",
+          "notSubmitted": "Създателят още не е изпратил кадрите."
+        },
+        "refilmDialog": {
+          "title": "Поискай ново заснемане",
+          "body": "Създателят ще бъде уведомен и качва нов дубъл на този клип.",
+          "note": "Какво трябва да се промени?",
+          "cancel": "Отказ",
+          "send": "Изпрати заявката"
+        },
+        "label": "Кадри",
+        "chip": {
+          "notStarted": "Не е започнато",
+          "uploading": "Качване {filled} от {slots}",
+          "submitted": "Изпратено",
+          "refilm": "Поискано е ново заснемане",
+          "approved": "Кадрите са одобрени"
+        },
+        "review": "Прегледай кадрите",
+        "counts": "Одобрени {approved} от {slots} · за ново заснемане: {refilm}"
       }
     },
     "clientAccess": {

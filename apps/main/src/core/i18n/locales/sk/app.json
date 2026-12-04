@@ -59,7 +59,8 @@
       "rollup": {
         "empty": "Žádná vlákna zpráv pro tuto kampaň.",
         "noMessages": "Žádné správy.",
-        "loadError": "Nepodařilo sa nám načíst vlákna zpráv."
+        "loadError": "Nepodařilo sa nám načíst vlákna zpráv.",
+        "notTold": "Zatiaľ neinformovaný(á). Správy idú do priameho chatu."
       },
       "relationship": {
         "inboxTitle": "Správy",
@@ -2912,6 +2913,73 @@
           "locked": "Uzamknuté od odoslania briefu."
         },
         "otherWork": "Pracuje na inej kampani, {from} – {to}"
+      },
+      "footage": {
+        "title": "{name} · zábery",
+        "close": "Zavrieť",
+        "submittedLine": "Zábery odoslané {when} · Klipy: {count}",
+        "loadFailed": "Zábery sa nepodarilo načítať.",
+        "retry": "Skúsiť znova",
+        "allApproved": "Všetky klipy sú schválené.",
+        "filters": {
+          "label": "Filtrovať klipy",
+          "all": "Všetky časti · {count}",
+          "amended": "Upravené tvorcom · {count}",
+          "refilm": "Treba natočiť znova · {count}",
+          "unreviewed": "Neskontrolované · {count}"
+        },
+        "none": "Tomuto filtru nezodpovedá žiadny klip.",
+        "kind": {
+          "hook": "Hook {code}",
+          "line": "Veta {code}",
+          "broll": "B-roll {code}"
+        },
+        "state": {
+          "empty": "Žiadny klip",
+          "uploaded": "Na kontrolu",
+          "refilm_asked": "Vyžiadané opätovné natočenie",
+          "approved": "Schválené"
+        },
+        "changed": "Brief zmenený od nahratia",
+        "scripted": "Ako bolo odoslané",
+        "field": {
+          "audio": "Hovorené slovo",
+          "overlay": "Text na obrazovke"
+        },
+        "noScript": "Pre túto časť nie je žiadny text.",
+        "play": "Prehrať",
+        "cannotPlay": "Tento prehliadač tento klip neprehrá. Stiahnite si ho.",
+        "said": "Čo skutočne povedali",
+        "yourNote": "Vaša poznámka:",
+        "approve": "Schváliť",
+        "refilm": "Požiadať o opätovné natočenie",
+        "download": "Stiahnuť",
+        "noClip": "Pre túto časť nebol nahratý žiadny klip.",
+        "errors": {
+          "generic": "To sa nepodarilo. Skúste to znova.",
+          "noteRequired": "Napíšte tvorcovi, čo zmeniť.",
+          "noteTooLong": "Poznámka je príliš dlhá.",
+          "decided": "O tomto klipe sa už rozhodlo.",
+          "changed": "Tvorca tento klip nahradil. Otvorte zábery znova a uvidíte nový.",
+          "notSubmitted": "Tvorca zábery ešte neodoslal."
+        },
+        "refilmDialog": {
+          "title": "Požiadať o opätovné natočenie",
+          "body": "Tvorca sa to dozvie a nahrá nový záber tohto klipu.",
+          "note": "Čo sa má zmeniť?",
+          "cancel": "Zrušiť",
+          "send": "Odoslať žiadosť"
+        },
+        "label": "Zábery",
+        "chip": {
+          "notStarted": "Nezačaté",
+          "uploading": "Nahrávanie {filled} z {slots}",
+          "submitted": "Odoslané",
+          "refilm": "Vyžiadané opätovné natočenie",
+          "approved": "Zábery schválené"
+        },
+        "review": "Skontrolovať zábery",
+        "counts": "Schválené {approved} z {slots} · na opätovné natočenie: {refilm}"
       }
     },
     "clientAccess": {

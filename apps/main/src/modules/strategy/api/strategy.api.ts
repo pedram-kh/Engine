@@ -41,6 +41,9 @@ import type {
   ScriptsOnReplace,
   ScriptsOverview,
   WaveCreatorAddPayload,
+  AgencyFootage,
+  FootageDecision,
+  FootageLink,
   HandoffDatesPayload,
   HandoffPreviewResponse,
   HandoffSendPayload,
@@ -511,6 +514,51 @@ export const strategyApi = {
     payload: HandoffDatesPayload,
   ): Promise<WaveCreatorsResponse> {
     return http.patch<WaveCreatorsResponse>(`${base(s)}/creators/${slotId}/brief/dates`, payload)
+  },
+
+  /** PL-6.3: the creator's footage (script as sent beside the clips). Admin, manager and staff. No link in it. */
+  async footage(s: WaveScope, slotId: string): Promise<AgencyFootage> {
+    return (await http.get<{ data: AgencyFootage }>(`${base(s)}/creators/${slotId}/footage`)).data
+  },
+
+  /** A link to PLAY one clip (15 minutes). Hand it to the player and let go of it. */
+  async footagePlayLink(s: WaveScope, slotId: string, clipId: string): Promise<FootageLink> {
+    return (
+      await http.post<{ data: FootageLink }>(
+        `${base(s)}/creators/${slotId}/footage/clips/${clipId}/play`,
+      )
+    ).data
+  },
+
+  /** A link to DOWNLOAD the original (5 minutes; the server writes an audit row for it). */
+  async footageDownloadLink(s: WaveScope, slotId: string, clipId: string): Promise<FootageLink> {
+    return (
+      await http.post<{ data: FootageLink }>(
+        `${base(s)}/creators/${slotId}/footage/clips/${clipId}/download`,
+      )
+    ).data
+  },
+
+  async approveFootageClip(s: WaveScope, slotId: string, clipId: string): Promise<FootageDecision> {
+    return (
+      await http.post<{ data: FootageDecision }>(
+        `${base(s)}/creators/${slotId}/footage/clips/${clipId}/approve`,
+      )
+    ).data
+  },
+
+  async refilmFootageClip(
+    s: WaveScope,
+    slotId: string,
+    clipId: string,
+    note: string,
+  ): Promise<FootageDecision> {
+    return (
+      await http.post<{ data: FootageDecision }>(
+        `${base(s)}/creators/${slotId}/footage/clips/${clipId}/refilm`,
+        { note },
+      )
+    ).data
   },
 
   creatorDecisions(s: WaveScope, slotId: string): Promise<WaveCreatorDecisionHistoryResponse> {

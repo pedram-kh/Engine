@@ -694,7 +694,8 @@
         "acknowledgedOn": "Je hebt dit bevestigd op {when}.",
         "errors": {
           "declined": "Je hebt deze brief afgewezen.",
-          "generic": "Dat is niet gelukt. Probeer het opnieuw."
+          "generic": "Dat is niet gelukt. Probeer het opnieuw.",
+          "footageSubmitted": "Je hebt je beeldmateriaal al ingediend, dus je kunt niet meer afwijzen."
         },
         "decline": {
           "action": "Deze klus afwijzen",
@@ -709,6 +710,67 @@
           "confirmTitle": "Weet je het zeker?",
           "confirmBody": "De agency krijgt bericht en je wordt van deze klus gehaald. Dit kan niet ongedaan worden gemaakt.",
           "confirm": "Ja, afwijzen"
+        }
+      },
+      "footage": {
+        "title": "Je beeldmateriaal",
+        "intro": "Eén clip voor elke hook, regel en B-roll-shot. Je kunt een clip op elk moment vervangen voordat je indient.",
+        "keepOpen": "Houd de app open tijdens het uploaden",
+        "overall": "{done} van {total} geüpload",
+        "optional": "Optioneel",
+        "slot": {
+          "hook": "Hook {code}",
+          "line": "Regel {code}",
+          "broll": "B-roll {code}"
+        },
+        "state": {
+          "empty": "Nog geen clip",
+          "uploading": "Uploaden… {percent}%",
+          "finishing": "Afronden…",
+          "uploaded": "Geüpload",
+          "failed": "Upload mislukt",
+          "refilm_asked": "Opnieuw filmen gevraagd",
+          "approved": "Goedgekeurd"
+        },
+        "sent": "{done} van {total}",
+        "agencyNote": "Het bureau zegt:",
+        "changed": "De brief is gewijzigd nadat je deze clip uploadde. Controleer of hij nog past.",
+        "resume": "Deze upload is niet afgerond. Kies dezelfde video opnieuw om verder te gaan.",
+        "upload": "Clip uploaden",
+        "replace": "Vervangen",
+        "newTake": "Nieuwe take uploaden",
+        "pickSame": "Dezelfde video kiezen",
+        "record": "Opnemen",
+        "retry": "Probeer opnieuw",
+        "another": "Andere kiezen",
+        "cancel": "Annuleren",
+        "said": "Wat ik echt zei",
+        "saidHint": "Alleen als het afwijkt van het script.",
+        "submit": "Beeldmateriaal indienen",
+        "need": "Voeg eerst een clip toe voor elke hook en regel ({count} nog leeg).",
+        "submittedNotice": "Beeldmateriaal ingediend. Het bureau kijkt ernaar.",
+        "approvedNotice": "Je beeldmateriaal is goedgekeurd. Bedankt.",
+        "refilmNotice": "Het bureau vraagt je enkele clips opnieuw te filmen. Open de gemarkeerde clips en upload een nieuwe take.",
+        "loadFailed": "Je beeldmateriaal kon niet worden geladen.",
+        "broll": {
+          "title": "Sommige B-roll-shots zijn leeg",
+          "body": "{count} B-roll-shots hebben nog geen clip. Je kunt toch indienen.",
+          "back": "Terug",
+          "confirm": "Toch indienen"
+        },
+        "errors": {
+          "notVideo": "Dat bestand is geen video. Kies een MP4- of MOV-video.",
+          "tooLarge": "Die video is groter dan 2 GB. Kies een kleinere.",
+          "empty": "Die video is leeg. Kies een andere.",
+          "locked": "Deze clip kan nu niet meer worden gewijzigd.",
+          "busy": "Deze clip wordt nog geüpload. Even geduld.",
+          "incomplete": "Voeg eerst een clip toe voor elke hook en regel.",
+          "brollWarning": "Bevestig dat je wilt indienen zonder de lege B-roll-shots.",
+          "declined": "Je hebt deze opdracht afgewezen, dus beeldmateriaal kan niet worden verstuurd.",
+          "expired": "Deze upload is verlopen. Kies de video opnieuw om opnieuw te beginnen.",
+          "connection": "De verbinding viel weg. Probeer opnieuw: de upload gaat verder waar hij stopte.",
+          "storage": "De video kon nu niet worden opgeslagen. Probeer het opnieuw.",
+          "generic": "Dat is niet gelukt. Probeer het opnieuw."
         }
       }
     },

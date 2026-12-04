@@ -41,7 +41,16 @@ import ClientStanding from '../client/ClientStanding.vue'
 import { rowOfCreator } from '../client/standing'
 import { MENU_PROPS } from '../constants'
 import { statusTone } from '../creatorsLogic'
-import { actionsFor, chipKey, chipTone, dayLabel, reasonKey, showsHandoff } from '../handoffLogic'
+import { canReviewFootage, footageChip } from '../footageLogic'
+import {
+  actionsFor,
+  chipKey,
+  chipTone,
+  dayLabel,
+  localToday,
+  reasonKey,
+  showsHandoff,
+} from '../handoffLogic'
 import { canBeNotSelected, isNotSelected } from '../notSelectedLogic'
 
 const props = withDefaults(
@@ -94,6 +103,7 @@ const emit = defineEmits<{
   'handoff-again': []
   'handoff-update': []
   'handoff-dates': []
+  'footage-review': []
   history: []
   toggle: []
 }>()
@@ -164,6 +174,17 @@ const handoffReasons = computed(() =>
     ? handoff.value.reasons
     : [],
 )
+// PL-6.3: the footage line, only once the brief is sent (a zero-or-one list: before it the card gains no node).
+const footage = computed(() => handoff.value?.footage)
+const footageItems = computed<number[]>(() =>
+  handoff.value !== undefined &&
+  handoff.value.state !== 'not_sent' &&
+  handoff.value.state !== 'declined'
+    ? [1]
+    : [],
+)
+const footageView = computed(() => footageChip(footage.value))
+const footageReviewable = computed(() => canReviewFootage(footage.value))
 const handoffDates = computed(() => handoff.value?.dates ?? null)
 // F4 (ruling C): once the brief is sent (and not declined) the agency's chip reads "Confirmed", not "Accepted".
 const briefConfirmed = computed(
@@ -188,7 +209,8 @@ const personaColor = computed(() => {
     : brandColorVar(full.attributes.color_key)
 })
 const decision = computed(() => props.row?.decision ?? null)
-const stamp = (iso: string): string => new Date(iso).toLocaleDateString()
+// Row 112: the one hand-off date format (day, short month, year, in the app language).
+const stamp = (iso: string): string => dayLabel(localToday(new Date(iso)))
 const clientOn = useClientFeatures()
 const commentsApi = computed(() =>
   props.scope ? agencyCommentsApi(props.scope) : { actions: undefined },
@@ -510,6 +532,32 @@ const sameNameTitle = computed(() => t('app.strategy.creators.card.statusHint'))
         >
           {{ t('app.strategy.handoff.otherWork', { from: dayLabel(r.from), to: dayLabel(r.to) }) }}
         </v-alert>
+        <div
+          v-for="m in footageItems"
+          :key="m"
+          class="wcc__footage"
+          :data-test="`creator-footage-${row.id}`"
+          :data-footage="footageView.key"
+        >
+          <div class="wcc__label">{{ t('app.strategy.footage.label') }}</div>
+          <div class="wcc__status">
+            <AgencyStatusPill
+              :tone="footageView.tone"
+              :label="t(`app.strategy.footage.chip.${footageView.key}`, footageView.params)"
+              :data-test="`creator-footage-chip-${row.id}`"
+            />
+            <button
+              v-if="footageReviewable"
+              type="button"
+              class="wcc__link"
+              :disabled="busy || erased"
+              :data-test="`creator-footage-review-${row.id}`"
+              @click="emit('footage-review')"
+            >
+              {{ t('app.strategy.footage.review') }}
+            </button>
+          </div>
+        </div>
         <p v-if="handoffDates" class="wcc__hint" :data-test="`creator-handoff-dates-${row.id}`">
           {{
             t('app.strategy.handoff.datesLine', {
@@ -903,6 +951,11 @@ const sameNameTitle = computed(() => t('app.strategy.creators.card.statusHint'))
   gap: 8px;
   padding-top: 10px;
   border-top: 1px solid rgb(var(--v-theme-border-color));
+}
+.wcc__footage {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
 }
 .wcc__reasons {
   margin: 0;

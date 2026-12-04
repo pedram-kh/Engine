@@ -694,7 +694,8 @@
         "acknowledgedOn": "Vahvistit tämän {when}.",
         "errors": {
           "declined": "Hylkäsit tämän briefin.",
-          "generic": "Se ei onnistunut. Yritä uudelleen."
+          "generic": "Se ei onnistunut. Yritä uudelleen.",
+          "footageSubmitted": "Olet jo lähettänyt materiaalisi, joten et voi enää hylätä."
         },
         "decline": {
           "action": "Hylkää tämä työ",
@@ -709,6 +710,67 @@
           "confirmTitle": "Oletko varma?",
           "confirmBody": "Toimisto saa ilmoituksen ja sinut poistetaan tästä työstä. Tätä ei voi perua.",
           "confirm": "Kyllä, hylkää"
+        }
+      },
+      "footage": {
+        "title": "Kuvamateriaalisi",
+        "intro": "Yksi klippi jokaiselle hookille, repliikille ja B-roll-kuvalle. Voit korvata klipin milloin tahansa ennen lähettämistä.",
+        "keepOpen": "Pidä sovellus auki latauksen ajan",
+        "overall": "{done} / {total} ladattu",
+        "optional": "Valinnainen",
+        "slot": {
+          "hook": "Hook {code}",
+          "line": "Repliikki {code}",
+          "broll": "B-roll {code}"
+        },
+        "state": {
+          "empty": "Ei vielä klippiä",
+          "uploading": "Ladataan… {percent} %",
+          "finishing": "Viimeistellään…",
+          "uploaded": "Ladattu",
+          "failed": "Lataus epäonnistui",
+          "refilm_asked": "Uudelleenkuvausta pyydetty",
+          "approved": "Hyväksytty"
+        },
+        "sent": "{done} / {total}",
+        "agencyNote": "Toimisto sanoo:",
+        "changed": "Brief muuttui sen jälkeen, kun latasit tämän klipin. Tarkista, sopiiko se yhä.",
+        "resume": "Tämä lataus ei valmistunut. Valitse sama video uudelleen jatkaaksesi.",
+        "upload": "Lataa klippi",
+        "replace": "Korvaa",
+        "newTake": "Lataa uusi otto",
+        "pickSame": "Valitse sama video",
+        "record": "Kuvaa",
+        "retry": "Yritä uudelleen",
+        "another": "Valitse toinen",
+        "cancel": "Peruuta",
+        "said": "Mitä todella sanoin",
+        "saidHint": "Vain jos se poikkeaa käsikirjoituksesta.",
+        "submit": "Lähetä materiaali",
+        "need": "Lisää klippi jokaiselle hookille ja repliikille ennen lähettämistä ({count} puuttuu).",
+        "submittedNotice": "Materiaali lähetetty. Toimisto katsoo sen.",
+        "approvedNotice": "Materiaalisi on hyväksytty. Kiitos.",
+        "refilmNotice": "Toimisto pyytää kuvaamaan joitakin klippejä uudelleen. Avaa merkityt klipit ja lataa uusi otto.",
+        "loadFailed": "Materiaalia ei voitu ladata.",
+        "broll": {
+          "title": "Joitakin B-roll-kuvia puuttuu",
+          "body": "{count} B-roll-kuvalla ei ole vielä klippiä. Voit lähettää ilman niitäkin.",
+          "back": "Takaisin",
+          "confirm": "Lähetä silti"
+        },
+        "errors": {
+          "notVideo": "Tiedosto ei ole video. Valitse MP4- tai MOV-video.",
+          "tooLarge": "Video on yli 2 Gt. Valitse pienempi.",
+          "empty": "Video on tyhjä. Valitse toinen.",
+          "locked": "Tätä klippiä ei voi nyt muuttaa.",
+          "busy": "Tätä klippiä ladataan vielä. Odota hetki.",
+          "incomplete": "Lisää ensin klippi jokaiselle hookille ja repliikille.",
+          "brollWarning": "Vahvista, että haluat lähettää ilman tyhjiä B-roll-kuvia.",
+          "declined": "Hylkäsit tämän työn, joten materiaalia ei voi lähettää.",
+          "expired": "Lataus vanheni. Valitse video uudelleen aloittaaksesi alusta.",
+          "connection": "Yhteys katkesi. Yritä uudelleen: lataus jatkuu siitä, mihin se jäi.",
+          "storage": "Videota ei voitu tallentaa juuri nyt. Yritä uudelleen.",
+          "generic": "Se ei onnistunut. Yritä uudelleen."
         }
       }
     },

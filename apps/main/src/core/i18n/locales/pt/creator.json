@@ -694,7 +694,8 @@
         "acknowledgedOn": "Confirmou isto em {when}.",
         "errors": {
           "declined": "Recusou este briefing.",
-          "generic": "Não funcionou. Tente novamente."
+          "generic": "Não funcionou. Tente novamente.",
+          "footageSubmitted": "Já enviaste o teu material, por isso já não podes recusar."
         },
         "decline": {
           "action": "Recusar este trabalho",
@@ -709,6 +710,67 @@
           "confirmTitle": "Tem a certeza?",
           "confirmBody": "A agência é avisada e é retirado deste trabalho. Não é possível desfazer.",
           "confirm": "Sim, recusar"
+        }
+      },
+      "footage": {
+        "title": "O teu material",
+        "intro": "Um clipe para cada gancho, linha e plano de B-roll. Podes substituir um clipe a qualquer momento antes de enviar.",
+        "keepOpen": "Mantém a app aberta durante o envio",
+        "overall": "{done} de {total} enviados",
+        "optional": "Opcional",
+        "slot": {
+          "hook": "Gancho {code}",
+          "line": "Linha {code}",
+          "broll": "B-roll {code}"
+        },
+        "state": {
+          "empty": "Ainda sem clipe",
+          "uploading": "A enviar… {percent}%",
+          "finishing": "A concluir…",
+          "uploaded": "Enviado",
+          "failed": "Falha no envio",
+          "refilm_asked": "Pedido para gravar de novo",
+          "approved": "Aprovado"
+        },
+        "sent": "{done} de {total}",
+        "agencyNote": "A agência diz:",
+        "changed": "O briefing mudou depois de enviares este clipe. Confirma se ainda serve.",
+        "resume": "Este envio não foi concluído. Escolhe o mesmo vídeo outra vez para continuar.",
+        "upload": "Enviar clipe",
+        "replace": "Substituir",
+        "newTake": "Enviar nova gravação",
+        "pickSame": "Escolher o mesmo vídeo",
+        "record": "Gravar",
+        "retry": "Tentar de novo",
+        "another": "Escolher outro",
+        "cancel": "Cancelar",
+        "said": "O que eu disse mesmo",
+        "saidHint": "Só se for diferente do guião.",
+        "submit": "Enviar material",
+        "need": "Adiciona um clipe para cada gancho e linha antes de enviar (faltam {count}).",
+        "submittedNotice": "Material enviado. A agência vai vê-lo.",
+        "approvedNotice": "O teu material foi aprovado. Obrigado.",
+        "refilmNotice": "A agência pediu-te que voltes a gravar alguns clipes. Abre os clipes assinalados e envia uma nova gravação.",
+        "loadFailed": "Não foi possível carregar o teu material.",
+        "broll": {
+          "title": "Alguns planos de B-roll estão vazios",
+          "body": "{count} planos de B-roll ainda não têm clipe. Podes enviar na mesma.",
+          "back": "Voltar",
+          "confirm": "Enviar na mesma"
+        },
+        "errors": {
+          "notVideo": "Esse ficheiro não é um vídeo. Escolhe um vídeo MP4 ou MOV.",
+          "tooLarge": "Esse vídeo tem mais de 2 GB. Escolhe um mais pequeno.",
+          "empty": "Esse vídeo está vazio. Escolhe outro.",
+          "locked": "Este clipe já não pode ser alterado.",
+          "busy": "Este clipe ainda está a ser enviado. Espera um momento.",
+          "incomplete": "Primeiro adiciona um clipe para cada gancho e linha.",
+          "brollWarning": "Confirma que queres enviar sem os planos de B-roll vazios.",
+          "declined": "Recusaste este trabalho, por isso não é possível enviar material.",
+          "expired": "Este envio expirou. Escolhe o vídeo outra vez para o recomeçar.",
+          "connection": "A ligação caiu. Tenta de novo: o envio continua onde parou.",
+          "storage": "Não foi possível guardar o vídeo agora. Tenta de novo.",
+          "generic": "Não funcionou. Tenta de novo."
         }
       }
     },

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Modules\Strategy\Handoff;
 
 use App\Modules\Strategy\Features\HandoffEnabled;
+use App\Modules\Strategy\Footage\FootagePresenter;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -19,6 +20,8 @@ final class HandoffBriefMarker
     private const ATTRIBUTE = 'strategy.handoff.sent_assignments';
 
     private const WATCHED = 'strategy.handoff.watched_campaigns';
+
+    private const FOOTAGE = 'strategy.handoff.footage_by_assignment';
 
     /** A caller that knows the campaign is a wave campaign opts in. Nothing else is ever read, so a normal campaign costs no query (and never reads the flag). */
     public static function watch(Request $request, int $campaignId): void
@@ -49,5 +52,39 @@ final class HandoffBriefMarker
         }
 
         return isset($memo[$campaignId][$assignmentId]);
+    }
+
+    /**
+     * PL-6.3: the footage line of a card or row ({state, slots, filled, approved, refilm}), for an assignment whose creator has begun
+     * the footage. Same rules as {@see self::sent()}: watched campaigns only, flag on only, one pair of queries per request and
+     * campaign. Null when nothing was started (a card then carries no key at all).
+     *
+     * @return array{state: string, slots: int, filled: int, approved: int, refilm: int}|null
+     */
+    public static function footage(Request $request, int $campaignId, ?int $assignmentId): ?array
+    {
+        /** @var array<int, true> $watched */
+        $watched = $request->attributes->get(self::WATCHED, []);
+        if ($assignmentId === null || ! isset($watched[$campaignId]) || ! HandoffEnabled::active()) {
+            return null;
+        }
+        /** @var array<int, array<int, array{state: string, slots: int, filled: int, approved: int, refilm: int}>> $memo */
+        $memo = $request->attributes->get(self::FOOTAGE, []);
+        if (! isset($memo[$campaignId])) {
+            $briefs = DB::table('handoff_briefs')
+                ->join('waves', 'waves.id', '=', 'handoff_briefs.wave_id')
+                ->where('waves.campaign_id', $campaignId)
+                ->whereNull('handoff_briefs.declined_at')
+                ->pluck('handoff_briefs.assignment_id', 'handoff_briefs.id');
+            $summaries = FootagePresenter::summaries($briefs->keys()->map(static fn ($id): int => (int) $id)->all());
+            $byAssignment = [];
+            foreach ($summaries as $briefId => $summary) {
+                $byAssignment[(int) $briefs[$briefId]] = $summary;
+            }
+            $memo[$campaignId] = $byAssignment;
+            $request->attributes->set(self::FOOTAGE, $memo);
+        }
+
+        return $memo[$campaignId][$assignmentId] ?? null;
     }
 }

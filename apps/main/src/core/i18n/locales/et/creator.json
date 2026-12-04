@@ -694,7 +694,8 @@
         "acknowledgedOn": "Kinnitasid selle {when}.",
         "errors": {
           "declined": "Lükkasid selle brief’i tagasi.",
-          "generic": "See ei õnnestunud. Proovi uuesti."
+          "generic": "See ei õnnestunud. Proovi uuesti.",
+          "footageSubmitted": "Olete oma materjali juba esitanud, seega ei saa enam tagasi lükata."
         },
         "decline": {
           "action": "Lükka see töö tagasi",
@@ -709,6 +710,67 @@
           "confirmTitle": "Kas oled kindel?",
           "confirmBody": "Agentuur saab teate ja sind eemaldatakse sellest tööst. Seda ei saa tagasi võtta.",
           "confirm": "Jah, lükka tagasi"
+        }
+      },
+      "footage": {
+        "title": "Teie filmimaterjal",
+        "intro": "Üks klipp iga hooki, repliigi ja B-roll-kaadri jaoks. Klippi saab enne esitamist igal ajal asendada.",
+        "keepOpen": "Hoidke rakendus üleslaadimise ajal avatuna",
+        "overall": "{done} / {total} üles laaditud",
+        "optional": "Valikuline",
+        "slot": {
+          "hook": "Hook {code}",
+          "line": "Repliik {code}",
+          "broll": "B-roll {code}"
+        },
+        "state": {
+          "empty": "Klippi veel pole",
+          "uploading": "Üleslaadimine… {percent}%",
+          "finishing": "Lõpetamine…",
+          "uploaded": "Üles laaditud",
+          "failed": "Üleslaadimine ebaõnnestus",
+          "refilm_asked": "Taotleti uuesti filmimist",
+          "approved": "Kinnitatud"
+        },
+        "sent": "{done} / {total}",
+        "agencyNote": "Agentuur ütleb:",
+        "changed": "Brief muutus pärast selle klipi üleslaadimist. Kontrollige, kas see sobib endiselt.",
+        "resume": "See üleslaadimine ei lõppenud. Jätkamiseks valige sama video uuesti.",
+        "upload": "Laadi klipp üles",
+        "replace": "Asenda",
+        "newTake": "Laadi üles uus võte",
+        "pickSame": "Vali sama video",
+        "record": "Salvesta",
+        "retry": "Proovi uuesti",
+        "another": "Vali teine",
+        "cancel": "Tühista",
+        "said": "Mida ma tegelikult ütlesin",
+        "saidHint": "Ainult siis, kui see erineb skriptist.",
+        "submit": "Esita materjal",
+        "need": "Lisage enne esitamist klipp igale hookile ja repliigile (puudu {count}).",
+        "submittedNotice": "Materjal esitatud. Agentuur vaatab selle üle.",
+        "approvedNotice": "Teie materjal on kinnitatud. Aitäh.",
+        "refilmNotice": "Agentuur palub mõned klipid uuesti filmida. Avage märgitud klipid ja laadige üles uus võte.",
+        "loadFailed": "Teie materjali ei õnnestunud laadida.",
+        "broll": {
+          "title": "Mõned B-roll-kaadrid on tühjad",
+          "body": "{count} B-roll-kaadril pole veel klippi. Võite esitada ka ilma nendeta.",
+          "back": "Tagasi",
+          "confirm": "Esita ikkagi"
+        },
+        "errors": {
+          "notVideo": "See fail ei ole video. Valige MP4- või MOV-video.",
+          "tooLarge": "See video on üle 2 GB. Valige väiksem.",
+          "empty": "See video on tühi. Valige mõni teine.",
+          "locked": "Seda klippi ei saa praegu muuta.",
+          "busy": "Seda klippi laaditakse veel üles. Oodake hetk.",
+          "incomplete": "Lisage kõigepealt klipp igale hookile ja repliigile.",
+          "brollWarning": "Kinnitage, et soovite esitada ilma tühjade B-roll-kaadriteta.",
+          "declined": "Lükkasite selle töö tagasi, seega ei saa materjali saata.",
+          "expired": "See üleslaadimine aegus. Valige video uuesti, et alustada otsast.",
+          "connection": "Ühendus katkes. Proovige uuesti: üleslaadimine jätkub sealt, kus see pooleli jäi.",
+          "storage": "Videot ei õnnestunud praegu salvestada. Proovige uuesti.",
+          "generic": "See ei õnnestunud. Proovige uuesti."
         }
       }
     },

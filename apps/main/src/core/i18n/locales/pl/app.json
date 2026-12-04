@@ -59,7 +59,8 @@
       "rollup": {
         "empty": "Brak wątków wiadomości dla tej kampanii.",
         "noMessages": "Brak wiadomości.",
-        "loadError": "Nie mogliśmy załadować wątków wiadomości."
+        "loadError": "Nie mogliśmy załadować wątków wiadomości.",
+        "notTold": "Jeszcze nie powiadomiono. Wiadomości trafiają do czatu bezpośredniego."
       },
       "relationship": {
         "inboxTitle": "Wiadomości",
@@ -2912,6 +2913,73 @@
           "locked": "Zablokowane od wysłania briefu."
         },
         "otherWork": "Pracuje przy innej kampanii, {from} – {to}"
+      },
+      "footage": {
+        "title": "{name} · materiał",
+        "close": "Zamknij",
+        "submittedLine": "Materiał wysłany {when} · Klipy: {count}",
+        "loadFailed": "Nie udało się wczytać materiału.",
+        "retry": "Spróbuj ponownie",
+        "allApproved": "Wszystkie klipy są zatwierdzone.",
+        "filters": {
+          "label": "Filtruj klipy",
+          "all": "Wszystkie sekcje · {count}",
+          "amended": "Zmienione przez twórcę · {count}",
+          "refilm": "Do ponownego nagrania · {count}",
+          "unreviewed": "Nieprzejrzane · {count}"
+        },
+        "none": "Żaden klip nie pasuje do tego filtra.",
+        "kind": {
+          "hook": "Hook {code}",
+          "line": "Linijka {code}",
+          "broll": "B-roll {code}"
+        },
+        "state": {
+          "empty": "Brak klipu",
+          "uploaded": "Do przejrzenia",
+          "refilm_asked": "Poproszono o ponowne nagranie",
+          "approved": "Zatwierdzono"
+        },
+        "changed": "Brief zmieniony od czasu przesłania",
+        "scripted": "Jak wysłano",
+        "field": {
+          "audio": "Mówione",
+          "overlay": "Tekst na ekranie"
+        },
+        "noScript": "Brak tekstu dla tej sekcji.",
+        "play": "Odtwórz",
+        "cannotPlay": "Ta przeglądarka nie odtworzy tego klipu. Pobierz go.",
+        "said": "Co faktycznie powiedziano",
+        "yourNote": "Twoja notatka:",
+        "approve": "Zatwierdź",
+        "refilm": "Poproś o ponowne nagranie",
+        "download": "Pobierz",
+        "noClip": "Dla tej sekcji nie przesłano klipu.",
+        "errors": {
+          "generic": "To nie zadziałało. Spróbuj ponownie.",
+          "noteRequired": "Napisz twórcy, co zmienić.",
+          "noteTooLong": "Ta notatka jest za długa.",
+          "decided": "Ten klip został już oceniony.",
+          "changed": "Twórca zastąpił ten klip. Otwórz materiał ponownie, aby zobaczyć nowy.",
+          "notSubmitted": "Twórca nie wysłał jeszcze materiału."
+        },
+        "refilmDialog": {
+          "title": "Poproś o ponowne nagranie",
+          "body": "Twórca dostanie wiadomość i prześle nowe nagranie tego klipu.",
+          "note": "Co należy zmienić?",
+          "cancel": "Anuluj",
+          "send": "Wyślij prośbę"
+        },
+        "label": "Materiał",
+        "chip": {
+          "notStarted": "Nie rozpoczęto",
+          "uploading": "Przesyłanie {filled} z {slots}",
+          "submitted": "Wysłano",
+          "refilm": "Poproszono o ponowne nagranie",
+          "approved": "Materiał zatwierdzony"
+        },
+        "review": "Przejrzyj materiał",
+        "counts": "Zatwierdzono {approved} z {slots} · do ponownego nagrania: {refilm}"
       }
     },
     "clientAccess": {

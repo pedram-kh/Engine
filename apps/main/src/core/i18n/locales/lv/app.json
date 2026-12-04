@@ -59,7 +59,8 @@
       "rollup": {
         "empty": "Nē message threads yet for this campaign.",
         "noMessages": "Nē messages yet.",
-        "loadError": "We couldn't load the message threads."
+        "loadError": "We couldn't load the message threads.",
+        "notTold": "Vēl nav informēts. Ziņojumi iet uz tiešo sarunu."
       },
       "relationship": {
         "inboxTitle": "Ziņojumi",
@@ -2912,6 +2913,73 @@
           "locked": "Bloķēts kopš brīfa nosūtīšanas."
         },
         "otherWork": "Strādā pie citas kampaņas, {from} – {to}"
+      },
+      "footage": {
+        "title": "{name} · materiāls",
+        "close": "Aizvērt",
+        "submittedLine": "Materiāls iesniegts {when} · Klipi: {count}",
+        "loadFailed": "Materiālu neizdevās ielādēt.",
+        "retry": "Mēģināt vēlreiz",
+        "allApproved": "Visi klipi ir apstiprināti.",
+        "filters": {
+          "label": "Filtrēt klipus",
+          "all": "Visas daļas · {count}",
+          "amended": "Satura veidotāja mainīti · {count}",
+          "refilm": "Jāfilmē vēlreiz · {count}",
+          "unreviewed": "Neapskatīti · {count}"
+        },
+        "none": "Neviens klips neatbilst šim filtram.",
+        "kind": {
+          "hook": "Hook {code}",
+          "line": "Rinda {code}",
+          "broll": "B-roll {code}"
+        },
+        "state": {
+          "empty": "Nav klipa",
+          "uploaded": "Jāapskata",
+          "refilm_asked": "Pieprasīta atkārtota filmēšana",
+          "approved": "Apstiprināts"
+        },
+        "changed": "Brīfs mainīts pēc augšupielādes",
+        "scripted": "Kā nosūtīts",
+        "field": {
+          "audio": "Runātais",
+          "overlay": "Teksts ekrānā"
+        },
+        "noScript": "Šai daļai nav teksta.",
+        "play": "Atskaņot",
+        "cannotPlay": "Šī pārlūkprogramma nevar atskaņot šo klipu. Lejupielādējiet to.",
+        "said": "Ko patiesībā teica",
+        "yourNote": "Jūsu piezīme:",
+        "approve": "Apstiprināt",
+        "refilm": "Lūgt filmēt vēlreiz",
+        "download": "Lejupielādēt",
+        "noClip": "Šai daļai nav augšupielādēts klips.",
+        "errors": {
+          "generic": "Neizdevās. Mēģiniet vēlreiz.",
+          "noteRequired": "Pasakiet satura veidotājam, ko mainīt.",
+          "noteTooLong": "Piezīme ir pārāk gara.",
+          "decided": "Par šo klipu jau ir lemts.",
+          "changed": "Satura veidotājs aizstāja šo klipu. Atveriet materiālu vēlreiz, lai redzētu jauno.",
+          "notSubmitted": "Satura veidotājs vēl nav iesniedzis materiālu."
+        },
+        "refilmDialog": {
+          "title": "Lūgt filmēt vēlreiz",
+          "body": "Satura veidotājs tiek informēts un augšupielādē jaunu šī klipa dublu.",
+          "note": "Kas jāmaina?",
+          "cancel": "Atcelt",
+          "send": "Sūtīt pieprasījumu"
+        },
+        "label": "Materiāls",
+        "chip": {
+          "notStarted": "Nav sākts",
+          "uploading": "Augšupielādē {filled} no {slots}",
+          "submitted": "Iesniegts",
+          "refilm": "Pieprasīta atkārtota filmēšana",
+          "approved": "Materiāls apstiprināts"
+        },
+        "review": "Apskatīt materiālu",
+        "counts": "Apstiprināti {approved} no {slots} · jāfilmē vēlreiz: {refilm}"
       }
     },
     "clientAccess": {

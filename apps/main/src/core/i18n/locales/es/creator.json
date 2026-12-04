@@ -694,7 +694,8 @@
         "acknowledgedOn": "Lo confirmaste el {when}.",
         "errors": {
           "declined": "Rechazaste este briefing.",
-          "generic": "No ha funcionado. Inténtalo de nuevo."
+          "generic": "No ha funcionado. Inténtalo de nuevo.",
+          "footageSubmitted": "Ya enviaste tu material, así que ya no puedes rechazar."
         },
         "decline": {
           "action": "Rechazar este trabajo",
@@ -709,6 +710,67 @@
           "confirmTitle": "¿Seguro?",
           "confirmBody": "Se avisa a la agencia y te retiran de este trabajo. No se puede deshacer.",
           "confirm": "Sí, rechazar"
+        }
+      },
+      "footage": {
+        "title": "Tu material",
+        "intro": "Un clip para cada gancho, línea y plano de B-roll. Puedes sustituir un clip en cualquier momento antes de enviar.",
+        "keepOpen": "Mantén la app abierta mientras se sube",
+        "overall": "{done} de {total} subidos",
+        "optional": "Opcional",
+        "slot": {
+          "hook": "Gancho {code}",
+          "line": "Línea {code}",
+          "broll": "B-roll {code}"
+        },
+        "state": {
+          "empty": "Aún sin clip",
+          "uploading": "Subiendo… {percent} %",
+          "finishing": "Terminando…",
+          "uploaded": "Subido",
+          "failed": "Error al subir",
+          "refilm_asked": "Se pidió volver a grabar",
+          "approved": "Aprobado"
+        },
+        "sent": "{done} de {total}",
+        "agencyNote": "La agencia dice:",
+        "changed": "El briefing cambió después de subir este clip. Comprueba que sigue encajando.",
+        "resume": "Esta subida no terminó. Elige de nuevo el mismo vídeo para continuar.",
+        "upload": "Subir clip",
+        "replace": "Sustituir",
+        "newTake": "Subir nueva toma",
+        "pickSame": "Elegir el mismo vídeo",
+        "record": "Grabar",
+        "retry": "Reintentar",
+        "another": "Elegir otro",
+        "cancel": "Cancelar",
+        "said": "Lo que dije en realidad",
+        "saidHint": "Solo si difiere del guion.",
+        "submit": "Enviar material",
+        "need": "Añade un clip para cada gancho y línea antes de enviar (faltan {count}).",
+        "submittedNotice": "Material enviado. La agencia lo revisará.",
+        "approvedNotice": "Tu material está aprobado. Gracias.",
+        "refilmNotice": "La agencia te pide volver a grabar algunos clips. Abre los clips marcados y sube una nueva toma.",
+        "loadFailed": "No se pudo cargar tu material.",
+        "broll": {
+          "title": "Algunos planos de B-roll están vacíos",
+          "body": "{count} planos de B-roll aún no tienen clip. Puedes enviar sin ellos.",
+          "back": "Volver",
+          "confirm": "Enviar igualmente"
+        },
+        "errors": {
+          "notVideo": "Ese archivo no es un vídeo. Elige un vídeo MP4 o MOV.",
+          "tooLarge": "Ese vídeo pesa más de 2 GB. Elige uno más pequeño.",
+          "empty": "Ese vídeo está vacío. Elige otro.",
+          "locked": "Este clip ya no se puede cambiar.",
+          "busy": "Este clip aún se está subiendo. Espera un momento.",
+          "incomplete": "Primero añade un clip para cada gancho y línea.",
+          "brollWarning": "Confirma que quieres enviar sin los planos de B-roll vacíos.",
+          "declined": "Rechazaste este trabajo, así que no se puede enviar material.",
+          "expired": "Esta subida caducó. Elige el vídeo de nuevo para empezarla otra vez.",
+          "connection": "Se perdió la conexión. Inténtalo de nuevo: la subida continúa donde se detuvo.",
+          "storage": "No se pudo guardar el vídeo ahora mismo. Inténtalo de nuevo.",
+          "generic": "No funcionó. Inténtalo de nuevo."
         }
       }
     },

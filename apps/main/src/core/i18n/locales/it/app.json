@@ -59,7 +59,8 @@
       "rollup": {
         "empty": "Ancora nessuna conversazione per questa campagna.",
         "noMessages": "Ancora nessun messaggio.",
-        "loadError": "Impossibile caricare le conversazioni."
+        "loadError": "Impossibile caricare le conversazioni.",
+        "notTold": "Non ancora avvisato. I messaggi vanno nella chat diretta."
       },
       "relationship": {
         "inboxTitle": "Messaggi",
@@ -2912,6 +2913,73 @@
           "locked": "Bloccato da quando il brief è stato inviato."
         },
         "otherWork": "Lavora a un’altra campagna, {from} – {to}"
+      },
+      "footage": {
+        "title": "{name} · girato",
+        "close": "Chiudi",
+        "submittedLine": "Girato inviato {when} · Clip: {count}",
+        "loadFailed": "Non è stato possibile caricare il girato.",
+        "retry": "Riprova",
+        "allApproved": "Tutte le clip sono approvate.",
+        "filters": {
+          "label": "Filtra le clip",
+          "all": "Tutte le sezioni · {count}",
+          "amended": "Modificate dal creator · {count}",
+          "refilm": "Da rigirare · {count}",
+          "unreviewed": "Da rivedere · {count}"
+        },
+        "none": "Nessuna clip corrisponde a questo filtro.",
+        "kind": {
+          "hook": "Hook {code}",
+          "line": "Riga {code}",
+          "broll": "B-roll {code}"
+        },
+        "state": {
+          "empty": "Nessuna clip",
+          "uploaded": "Da rivedere",
+          "refilm_asked": "Richiesto di rigirare",
+          "approved": "Approvata"
+        },
+        "changed": "Brief modificato dopo il caricamento",
+        "scripted": "Come inviato",
+        "field": {
+          "audio": "Parlato",
+          "overlay": "Testo a schermo"
+        },
+        "noScript": "Nessun testo per questa sezione.",
+        "play": "Riproduci",
+        "cannotPlay": "Questo browser non riesce a riprodurre questa clip. Scaricala.",
+        "said": "Cosa è stato detto davvero",
+        "yourNote": "La tua nota:",
+        "approve": "Approva",
+        "refilm": "Chiedi di rigirare",
+        "download": "Scarica",
+        "noClip": "Nessuna clip caricata per questa sezione.",
+        "errors": {
+          "generic": "Non ha funzionato. Riprova.",
+          "noteRequired": "Spiega al creator cosa cambiare.",
+          "noteTooLong": "Quella nota è troppo lunga.",
+          "decided": "Su questa clip è già stata presa una decisione.",
+          "changed": "Il creator ha sostituito questa clip. Riapri il girato per vedere la nuova.",
+          "notSubmitted": "Il creator non ha ancora inviato il girato."
+        },
+        "refilmDialog": {
+          "title": "Chiedi di rigirare",
+          "body": "Il creator viene avvisato e carica una nuova ripresa di questa clip.",
+          "note": "Cosa deve cambiare?",
+          "cancel": "Annulla",
+          "send": "Invia richiesta"
+        },
+        "label": "Girato",
+        "chip": {
+          "notStarted": "Non iniziato",
+          "uploading": "Caricamento {filled} di {slots}",
+          "submitted": "Inviato",
+          "refilm": "Richiesto di rigirare",
+          "approved": "Girato approvato"
+        },
+        "review": "Rivedi il girato",
+        "counts": "{approved} di {slots} approvate · da rigirare: {refilm}"
       }
     },
     "clientAccess": {

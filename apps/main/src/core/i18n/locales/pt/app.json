@@ -59,7 +59,8 @@
       "rollup": {
         "empty": "Ainda não há conversas para esta campanha.",
         "noMessages": "Ainda não há mensagens.",
-        "loadError": "Não foi possível carregar as conversas."
+        "loadError": "Não foi possível carregar as conversas.",
+        "notTold": "Ainda não foi avisado. As mensagens vão para a conversa direta."
       },
       "relationship": {
         "inboxTitle": "Mensagens",
@@ -2912,6 +2913,73 @@
           "locked": "Bloqueado desde que o briefing foi enviado."
         },
         "otherWork": "A trabalhar noutra campanha, {from} – {to}"
+      },
+      "footage": {
+        "title": "{name} · material",
+        "close": "Fechar",
+        "submittedLine": "Material enviado {when} · Clipes: {count}",
+        "loadFailed": "Não foi possível carregar o material.",
+        "retry": "Tentar de novo",
+        "allApproved": "Todos os clipes estão aprovados.",
+        "filters": {
+          "label": "Filtrar clipes",
+          "all": "Todas as secções · {count}",
+          "amended": "Alterados pelo criador · {count}",
+          "refilm": "A gravar de novo · {count}",
+          "unreviewed": "Por rever · {count}"
+        },
+        "none": "Nenhum clipe corresponde a este filtro.",
+        "kind": {
+          "hook": "Gancho {code}",
+          "line": "Linha {code}",
+          "broll": "B-roll {code}"
+        },
+        "state": {
+          "empty": "Sem clipe",
+          "uploaded": "Para rever",
+          "refilm_asked": "Pedido para gravar de novo",
+          "approved": "Aprovado"
+        },
+        "changed": "Briefing alterado desde o envio",
+        "scripted": "Como enviado",
+        "field": {
+          "audio": "Falado",
+          "overlay": "Texto no ecrã"
+        },
+        "noScript": "Sem texto para esta secção.",
+        "play": "Reproduzir",
+        "cannotPlay": "Este navegador não consegue reproduzir este clipe. Transfere-o.",
+        "said": "O que disseram mesmo",
+        "yourNote": "A tua nota:",
+        "approve": "Aprovar",
+        "refilm": "Pedir para gravar de novo",
+        "download": "Transferir",
+        "noClip": "Nenhum clipe enviado para esta secção.",
+        "errors": {
+          "generic": "Não funcionou. Tenta de novo.",
+          "noteRequired": "Diz ao criador o que deve mudar.",
+          "noteTooLong": "Essa nota é demasiado longa.",
+          "decided": "Este clipe já foi decidido.",
+          "changed": "O criador substituiu este clipe. Abre o material de novo para ver o novo.",
+          "notSubmitted": "O criador ainda não enviou o material."
+        },
+        "refilmDialog": {
+          "title": "Pedir para gravar de novo",
+          "body": "O criador é avisado e envia uma nova gravação deste clipe.",
+          "note": "O que deve mudar?",
+          "cancel": "Cancelar",
+          "send": "Enviar pedido"
+        },
+        "label": "Material",
+        "chip": {
+          "notStarted": "Não iniciado",
+          "uploading": "A enviar {filled} de {slots}",
+          "submitted": "Enviado",
+          "refilm": "Pedido para gravar de novo",
+          "approved": "Material aprovado"
+        },
+        "review": "Rever material",
+        "counts": "{approved} de {slots} aprovados · gravar de novo: {refilm}"
       }
     },
     "clientAccess": {

@@ -59,7 +59,8 @@
       "rollup": {
         "empty": "Noch keine Nachrichtenthreads für diese Kampagne.",
         "noMessages": "Noch keine Nachrichten.",
-        "loadError": "Die Nachrichtenthreads konnten nicht geladen werden."
+        "loadError": "Die Nachrichtenthreads konnten nicht geladen werden.",
+        "notTold": "Noch nicht informiert. Nachrichten gehen in den direkten Chat."
       },
       "relationship": {
         "inboxTitle": "Nachrichten",
@@ -2912,6 +2913,73 @@
           "locked": "Gesperrt, seit das Briefing gesendet wurde."
         },
         "otherWork": "Arbeitet an einer anderen Kampagne, {from} – {to}"
+      },
+      "footage": {
+        "title": "{name} · Footage",
+        "close": "Schließen",
+        "submittedLine": "Footage abgesendet {when} · Clips: {count}",
+        "loadFailed": "Das Footage konnte nicht geladen werden.",
+        "retry": "Erneut versuchen",
+        "allApproved": "Alle Clips sind freigegeben.",
+        "filters": {
+          "label": "Clips filtern",
+          "all": "Alle Abschnitte · {count}",
+          "amended": "Vom Creator geändert · {count}",
+          "refilm": "Neu drehen nötig · {count}",
+          "unreviewed": "Ungeprüft · {count}"
+        },
+        "none": "Kein Clip passt zu diesem Filter.",
+        "kind": {
+          "hook": "Hook {code}",
+          "line": "Zeile {code}",
+          "broll": "B-Roll {code}"
+        },
+        "state": {
+          "empty": "Kein Clip",
+          "uploaded": "Zu prüfen",
+          "refilm_asked": "Neu drehen angefragt",
+          "approved": "Freigegeben"
+        },
+        "changed": "Brief seit dem Upload geändert",
+        "scripted": "Wie gesendet",
+        "field": {
+          "audio": "Gesprochen",
+          "overlay": "Text im Bild"
+        },
+        "noScript": "Kein Text für diesen Abschnitt.",
+        "play": "Abspielen",
+        "cannotPlay": "Dieser Browser kann diesen Clip nicht abspielen. Lade ihn herunter.",
+        "said": "Was tatsächlich gesagt wurde",
+        "yourNote": "Deine Notiz:",
+        "approve": "Freigeben",
+        "refilm": "Neu drehen anfragen",
+        "download": "Herunterladen",
+        "noClip": "Für diesen Abschnitt wurde kein Clip hochgeladen.",
+        "errors": {
+          "generic": "Das hat nicht geklappt. Bitte versuche es erneut.",
+          "noteRequired": "Sag dem Creator, was geändert werden soll.",
+          "noteTooLong": "Diese Notiz ist zu lang.",
+          "decided": "Über diesen Clip wurde bereits entschieden.",
+          "changed": "Der Creator hat diesen Clip ersetzt. Öffne das Footage erneut, um den neuen zu sehen.",
+          "notSubmitted": "Der Creator hat das Footage noch nicht abgesendet."
+        },
+        "refilmDialog": {
+          "title": "Neu drehen anfragen",
+          "body": "Der Creator wird informiert und lädt eine neue Aufnahme dieses Clips hoch.",
+          "note": "Was soll sich ändern?",
+          "cancel": "Abbrechen",
+          "send": "Anfrage senden"
+        },
+        "label": "Footage",
+        "chip": {
+          "notStarted": "Nicht gestartet",
+          "uploading": "{filled} von {slots} hochgeladen",
+          "submitted": "Abgesendet",
+          "refilm": "Neu drehen angefragt",
+          "approved": "Footage freigegeben"
+        },
+        "review": "Footage prüfen",
+        "counts": "{approved} von {slots} freigegeben · Neu drehen: {refilm}"
       }
     },
     "clientAccess": {

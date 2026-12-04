@@ -3,16 +3,8 @@
  */
 
 /**
- * `YYYY-MM-DD` as a long date in the viewer's language, without shifting the day by a time zone: the agency chose a calendar day
- * (read in the creator's own zone, which the page names under the dates), so the day is shown as it was written.
+ * `YYYY-MM-DD` in the ONE date format of the hand-off screens (PL-6.3, row 112): "8 Dec 2026" in the language of the app, with no
+ * weekday. The day is shown as written, not shifted by a time zone (the agency chose a calendar day, read in the creator's own zone,
+ * which the page names under the dates). Agency and creator screens call the same function.
  */
-export function briefDay(iso: string, locale: string): string {
-  const [y, m, d] = iso.split('-').map(Number)
-  if (y === undefined || m === undefined || d === undefined) return iso
-  return new Date(y, m - 1, d).toLocaleDateString(locale, {
-    weekday: 'short',
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric',
-  })
-}
+export { dayLabel as briefDay } from '@/modules/strategy/handoffLogic'

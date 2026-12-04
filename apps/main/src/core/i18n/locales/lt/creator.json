@@ -694,7 +694,8 @@
         "acknowledgedOn": "Tai patvirtinote {when}.",
         "errors": {
           "declined": "Atmetėte šį brifą.",
-          "generic": "Nepavyko. Bandykite dar kartą."
+          "generic": "Nepavyko. Bandykite dar kartą.",
+          "footageSubmitted": "Medžiagą jau pateikėte, todėl atsisakyti nebegalite."
         },
         "decline": {
           "action": "Atmesti šį darbą",
@@ -709,6 +710,67 @@
           "confirmTitle": "Ar tikrai?",
           "confirmBody": "Agentūra gauna pranešimą, o jūs pašalinami iš šio darbo. To atšaukti negalima.",
           "confirm": "Taip, atmesti"
+        }
+      },
+      "footage": {
+        "title": "Jūsų filmuota medžiaga",
+        "intro": "Po vieną klipą kiekvienam hook, eilutei ir B-roll kadrui. Klipą galite pakeisti bet kada prieš pateikdami.",
+        "keepOpen": "Įkeldami laikykite programėlę atidarytą",
+        "overall": "Įkelta {done} iš {total}",
+        "optional": "Neprivaloma",
+        "slot": {
+          "hook": "Hook {code}",
+          "line": "Eilutė {code}",
+          "broll": "B-roll {code}"
+        },
+        "state": {
+          "empty": "Klipo dar nėra",
+          "uploading": "Įkeliama… {percent} %",
+          "finishing": "Baigiama…",
+          "uploaded": "Įkelta",
+          "failed": "Įkelti nepavyko",
+          "refilm_asked": "Paprašyta filmuoti iš naujo",
+          "approved": "Patvirtinta"
+        },
+        "sent": "{done} iš {total}",
+        "agencyNote": "Agentūra sako:",
+        "changed": "Brifas pasikeitė po to, kai įkėlėte šį klipą. Patikrinkite, ar jis vis dar tinka.",
+        "resume": "Šis įkėlimas nebuvo baigtas. Norėdami tęsti, dar kartą pasirinkite tą patį vaizdo įrašą.",
+        "upload": "Įkelti klipą",
+        "replace": "Pakeisti",
+        "newTake": "Įkelti naują dublį",
+        "pickSame": "Pasirinkti tą patį vaizdo įrašą",
+        "record": "Filmuoti",
+        "retry": "Bandyti dar kartą",
+        "another": "Pasirinkti kitą",
+        "cancel": "Atšaukti",
+        "said": "Ką iš tikrųjų pasakiau",
+        "saidHint": "Tik jei skiriasi nuo scenarijaus.",
+        "submit": "Pateikti medžiagą",
+        "need": "Prieš pateikdami pridėkite klipą kiekvienam hook ir eilutei (trūksta {count}).",
+        "submittedNotice": "Medžiaga pateikta. Agentūra ją peržiūrės.",
+        "approvedNotice": "Jūsų medžiaga patvirtinta. Ačiū.",
+        "refilmNotice": "Agentūra prašo kai kuriuos klipus perfilmuoti. Atidarykite pažymėtus klipus ir įkelkite naują dublį.",
+        "loadFailed": "Jūsų medžiagos nepavyko įkelti.",
+        "broll": {
+          "title": "Kai kurie B-roll kadrai tušti",
+          "body": "{count} B-roll kadrų dar neturi klipo. Vis tiek galite pateikti.",
+          "back": "Atgal",
+          "confirm": "Vis tiek pateikti"
+        },
+        "errors": {
+          "notVideo": "Šis failas nėra vaizdo įrašas. Pasirinkite MP4 arba MOV vaizdo įrašą.",
+          "tooLarge": "Šis vaizdo įrašas didesnis nei 2 GB. Pasirinkite mažesnį.",
+          "empty": "Šis vaizdo įrašas tuščias. Pasirinkite kitą.",
+          "locked": "Šio klipo dabar pakeisti negalima.",
+          "busy": "Šis klipas dar įkeliamas. Palaukite akimirką.",
+          "incomplete": "Pirmiausia pridėkite klipą kiekvienam hook ir eilutei.",
+          "brollWarning": "Patvirtinkite, kad norite pateikti be tuščių B-roll kadrų.",
+          "declined": "Atsisakėte šio darbo, todėl medžiagos siųsti negalima.",
+          "expired": "Šis įkėlimas nebegalioja. Dar kartą pasirinkite vaizdo įrašą, kad pradėtumėte iš naujo.",
+          "connection": "Ryšys nutrūko. Bandykite dar kartą: įkėlimas tęsiamas ten, kur sustojo.",
+          "storage": "Vaizdo įrašo dabar išsaugoti nepavyko. Bandykite dar kartą.",
+          "generic": "Nepavyko. Bandykite dar kartą."
         }
       }
     },

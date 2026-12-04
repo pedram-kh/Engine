@@ -694,7 +694,8 @@
         "acknowledgedOn": "Ikkonfermajt dan fl-{when}.",
         "errors": {
           "declined": "Irrifjutajt dan il-brief.",
-          "generic": "Ma ħadimx. Jekk jogħġbok erġa’ pprova."
+          "generic": "Ma ħadimx. Jekk jogħġbok erġa’ pprova.",
+          "footageSubmitted": "Diġà bgħatt il-filmati tiegħek, għalhekk ma tistax tirrifjuta aktar."
         },
         "decline": {
           "action": "Irrifjuta dan ix-xogħol",
@@ -709,6 +710,67 @@
           "confirmTitle": "Żgur?",
           "confirmBody": "L-aġenzija tiġi nnotifikata u int tiġi neħħi minn dan ix-xogħol. Ma jistax jiġi mreġġa’ lura.",
           "confirm": "Iva, irrifjuta"
+        }
+      },
+      "footage": {
+        "title": "Il-filmati tiegħek",
+        "intro": "Klip wieħed għal kull hook, linja u shot B-roll. Tista' tissostitwixxi klip fi kwalunkwe ħin qabel tibgħat.",
+        "keepOpen": "Żomm l-app miftuħa waqt l-upload",
+        "overall": "{done} minn {total} ittellgħu",
+        "optional": "Mhux obbligatorju",
+        "slot": {
+          "hook": "Hook {code}",
+          "line": "Linja {code}",
+          "broll": "B-roll {code}"
+        },
+        "state": {
+          "empty": "Għad m'hemm l-ebda klip",
+          "uploading": "Qed jitella'… {percent}%",
+          "finishing": "Qed jitlesta…",
+          "uploaded": "Tella'",
+          "failed": "L-upload falla",
+          "refilm_asked": "Intalab filmar mill-ġdid",
+          "approved": "Approvat"
+        },
+        "sent": "{done} minn {total}",
+        "agencyNote": "L-aġenzija tgħid:",
+        "changed": "Il-brief inbidel wara li tellajt dan il-klip. Iċċekkja jekk għadux jaqbel.",
+        "resume": "Dan l-upload ma tlestiex. Agħżel l-istess vidjo mill-ġdid biex tkompli.",
+        "upload": "Tella' klip",
+        "replace": "Ibdel",
+        "newTake": "Tella' take ġdid",
+        "pickSame": "Agħżel l-istess vidjo",
+        "record": "Irrekordja",
+        "retry": "Erġa' pprova",
+        "another": "Agħżel ieħor",
+        "cancel": "Ikkanċella",
+        "said": "Dak li fil-fatt għedt",
+        "saidHint": "Biss jekk ikun differenti mill-iskrittura.",
+        "submit": "Ibgħat il-filmati",
+        "need": "Żid klip għal kull hook u linja qabel tibgħat ({count} għadhom vojta).",
+        "submittedNotice": "Il-filmati intbagħtu. L-aġenzija se tarahom.",
+        "approvedNotice": "Il-filmati tiegħek ġew approvati. Grazzi.",
+        "refilmNotice": "L-aġenzija titolbok terġa' tiffilma xi klipep. Iftaħ il-klipep immarkati u tella' take ġdid.",
+        "loadFailed": "Il-filmati tiegħek ma setgħux jitgħabbew.",
+        "broll": {
+          "title": "Xi shots B-roll huma vojta",
+          "body": "{count} shots B-roll għad m'għandhomx klip. Xorta tista' tibgħat.",
+          "back": "Lura",
+          "confirm": "Ibgħat xorta"
+        },
+        "errors": {
+          "notVideo": "Dak il-fajl mhuwiex vidjo. Agħżel vidjo MP4 jew MOV.",
+          "tooLarge": "Dak il-vidjo huwa ta' aktar minn 2 GB. Agħżel wieħed iżgħar.",
+          "empty": "Dak il-vidjo huwa vojt. Agħżel ieħor.",
+          "locked": "Dan il-klip ma jistax jinbidel issa.",
+          "busy": "Dan il-klip għadu qed jitella'. Stenna ftit.",
+          "incomplete": "L-ewwel żid klip għal kull hook u linja.",
+          "brollWarning": "Ikkonferma li trid tibgħat mingħajr is-shots B-roll vojta.",
+          "declined": "Irrifjutajt dan ix-xogħol, għalhekk ma jistgħux jintbagħtu filmati.",
+          "expired": "Dan l-upload skada. Agħżel il-vidjo mill-ġdid biex tibda mill-ġdid.",
+          "connection": "Il-konnessjoni twaqqfet. Erġa' pprova: l-upload ikompli minn fejn waqaf.",
+          "storage": "Il-vidjo ma setax jiġi ssejvjat issa. Erġa' pprova.",
+          "generic": "Ma ħadmitx. Erġa' pprova."
         }
       }
     },

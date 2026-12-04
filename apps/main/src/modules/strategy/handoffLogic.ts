@@ -16,6 +16,7 @@ import type {
   WaveCreatorSlot,
 } from '@catalyst/api-client'
 
+import { i18n } from '@/core/i18n'
 import type { StatusTone } from './creatorsLogic'
 
 /** The word on the card: "Ready to send" or "Not ready" before the send, then where the brief stands. */
@@ -167,11 +168,15 @@ export function localToday(now: Date = new Date()): string {
   return `${now.getFullYear()}-${p(now.getMonth() + 1)}-${p(now.getDate())}`
 }
 
-/** `YYYY-MM-DD` shown as a short date in the viewer's locale, without shifting the day by a time zone. */
+/**
+ * THE date format of every hand-off screen (PL-6.3, row 112): `YYYY-MM-DD` as "8 Dec 2026" in the language of the app (not of the
+ * browser), without shifting the day by a time zone. The agency's dialog and cards, the board drawer and the creator's brief page all
+ * call this one function.
+ */
 export function dayLabel(iso: string, locale?: string): string {
   const [y, m, d] = iso.split('-').map(Number)
   if (y === undefined || m === undefined || d === undefined) return iso
-  return new Date(y, m - 1, d).toLocaleDateString(locale, {
+  return new Date(y, m - 1, d).toLocaleDateString(locale ?? String(i18n.global.locale.value), {
     day: 'numeric',
     month: 'short',
     year: 'numeric',

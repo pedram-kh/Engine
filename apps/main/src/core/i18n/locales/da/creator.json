@@ -694,7 +694,8 @@
         "acknowledgedOn": "Du bekræftede dette {when}.",
         "errors": {
           "declined": "Du afviste denne brief.",
-          "generic": "Det virkede ikke. Prøv igen."
+          "generic": "Det virkede ikke. Prøv igen.",
+          "footageSubmitted": "Du har allerede sendt dit materiale, så du kan ikke afslå længere."
         },
         "decline": {
           "action": "Afvis dette job",
@@ -709,6 +710,67 @@
           "confirmTitle": "Er du sikker?",
           "confirmBody": "Bureauet får besked, og du bliver fjernet fra jobbet. Det kan ikke fortrydes.",
           "confirm": "Ja, afvis"
+        }
+      },
+      "footage": {
+        "title": "Dit materiale",
+        "intro": "Ét klip til hver hook, linje og B-roll-optagelse. Du kan udskifte et klip når som helst, før du sender.",
+        "keepOpen": "Hold appen åben under upload",
+        "overall": "{done} af {total} uploadet",
+        "optional": "Valgfrit",
+        "slot": {
+          "hook": "Hook {code}",
+          "line": "Linje {code}",
+          "broll": "B-roll {code}"
+        },
+        "state": {
+          "empty": "Intet klip endnu",
+          "uploading": "Uploader… {percent} %",
+          "finishing": "Gør færdig…",
+          "uploaded": "Uploadet",
+          "failed": "Upload mislykkedes",
+          "refilm_asked": "Optag igen er bedt om",
+          "approved": "Godkendt"
+        },
+        "sent": "{done} af {total}",
+        "agencyNote": "Bureauet skriver:",
+        "changed": "Briefen er ændret, efter du uploadede dette klip. Tjek, at det stadig passer.",
+        "resume": "Denne upload blev ikke færdig. Vælg den samme video igen for at fortsætte.",
+        "upload": "Upload klip",
+        "replace": "Udskift",
+        "newTake": "Upload ny optagelse",
+        "pickSame": "Vælg den samme video",
+        "record": "Optag",
+        "retry": "Prøv igen",
+        "another": "Vælg et andet",
+        "cancel": "Annuller",
+        "said": "Hvad jeg faktisk sagde",
+        "saidHint": "Kun hvis det afviger fra manuskriptet.",
+        "submit": "Send materiale",
+        "need": "Tilføj et klip til hver hook og linje, før du sender ({count} mangler).",
+        "submittedNotice": "Materialet er sendt. Bureauet kigger på det.",
+        "approvedNotice": "Dit materiale er godkendt. Tak.",
+        "refilmNotice": "Bureauet har bedt dig optage nogle klip igen. Åbn de markerede klip og upload en ny optagelse.",
+        "loadFailed": "Dit materiale kunne ikke indlæses.",
+        "broll": {
+          "title": "Nogle B-roll-optagelser er tomme",
+          "body": "{count} B-roll-optagelser har endnu intet klip. Du kan stadig sende.",
+          "back": "Tilbage",
+          "confirm": "Send alligevel"
+        },
+        "errors": {
+          "notVideo": "Filen er ikke en video. Vælg en MP4- eller MOV-video.",
+          "tooLarge": "Videoen er over 2 GB. Vælg en mindre.",
+          "empty": "Videoen er tom. Vælg en anden.",
+          "locked": "Dette klip kan ikke ændres nu.",
+          "busy": "Dette klip uploades stadig. Vent et øjeblik.",
+          "incomplete": "Tilføj først et klip til hver hook og linje.",
+          "brollWarning": "Bekræft, at du vil sende uden de tomme B-roll-optagelser.",
+          "declined": "Du har afslået dette job, så materiale kan ikke sendes.",
+          "expired": "Denne upload er udløbet. Vælg videoen igen for at starte forfra.",
+          "connection": "Forbindelsen blev afbrudt. Prøv igen: uploaden fortsætter, hvor den stoppede.",
+          "storage": "Videoen kunne ikke gemmes lige nu. Prøv igen.",
+          "generic": "Det virkede ikke. Prøv igen."
         }
       }
     },

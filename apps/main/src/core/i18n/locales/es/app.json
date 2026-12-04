@@ -59,7 +59,8 @@
       "rollup": {
         "empty": "Aún no hay hilos de mensajes para esta campaña.",
         "noMessages": "Aún no hay mensajes.",
-        "loadError": "No hemos podido cargar los hilos de mensajes."
+        "loadError": "No hemos podido cargar los hilos de mensajes.",
+        "notTold": "Aún no se le ha avisado. Los mensajes van al chat directo."
       },
       "relationship": {
         "inboxTitle": "Mensajes",
@@ -2912,6 +2913,73 @@
           "locked": "Bloqueado desde que se envió el briefing."
         },
         "otherWork": "Trabaja en otra campaña, {from} – {to}"
+      },
+      "footage": {
+        "title": "{name} · material",
+        "close": "Cerrar",
+        "submittedLine": "Material enviado {when} · Clips: {count}",
+        "loadFailed": "No se pudo cargar el material.",
+        "retry": "Reintentar",
+        "allApproved": "Todos los clips están aprobados.",
+        "filters": {
+          "label": "Filtrar clips",
+          "all": "Todas las secciones · {count}",
+          "amended": "Modificados por el creador · {count}",
+          "refilm": "Hay que volver a grabar · {count}",
+          "unreviewed": "Sin revisar · {count}"
+        },
+        "none": "Ningún clip coincide con este filtro.",
+        "kind": {
+          "hook": "Gancho {code}",
+          "line": "Línea {code}",
+          "broll": "B-roll {code}"
+        },
+        "state": {
+          "empty": "Sin clip",
+          "uploaded": "Por revisar",
+          "refilm_asked": "Se pidió volver a grabar",
+          "approved": "Aprobado"
+        },
+        "changed": "Briefing modificado desde la subida",
+        "scripted": "Tal como se envió",
+        "field": {
+          "audio": "Hablado",
+          "overlay": "Texto en pantalla"
+        },
+        "noScript": "No hay texto para esta sección.",
+        "play": "Reproducir",
+        "cannotPlay": "Este navegador no puede reproducir este clip. Descárgalo.",
+        "said": "Lo que dijo en realidad",
+        "yourNote": "Tu nota:",
+        "approve": "Aprobar",
+        "refilm": "Pedir que se vuelva a grabar",
+        "download": "Descargar",
+        "noClip": "No se subió ningún clip para esta sección.",
+        "errors": {
+          "generic": "No funcionó. Inténtalo de nuevo.",
+          "noteRequired": "Dile al creador qué debe cambiar.",
+          "noteTooLong": "Esa nota es demasiado larga.",
+          "decided": "Este clip ya tiene una decisión.",
+          "changed": "El creador sustituyó este clip. Vuelve a abrir el material para ver el nuevo.",
+          "notSubmitted": "El creador aún no ha enviado el material."
+        },
+        "refilmDialog": {
+          "title": "Pedir que se vuelva a grabar",
+          "body": "Se avisa al creador y sube una nueva toma de este clip.",
+          "note": "¿Qué debe cambiar?",
+          "cancel": "Cancelar",
+          "send": "Enviar solicitud"
+        },
+        "label": "Material",
+        "chip": {
+          "notStarted": "Sin empezar",
+          "uploading": "Subiendo {filled} de {slots}",
+          "submitted": "Enviado",
+          "refilm": "Se pidió volver a grabar",
+          "approved": "Material aprobado"
+        },
+        "review": "Revisar material",
+        "counts": "{approved} de {slots} aprobados · volver a grabar: {refilm}"
       }
     },
     "clientAccess": {

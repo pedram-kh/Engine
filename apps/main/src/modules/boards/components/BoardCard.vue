@@ -20,6 +20,7 @@
  * face is null-safe and renders a minimal "removed" tile rather than crashing.
  */
 
+import { footageChip } from '@/modules/strategy/footageLogic'
 import { formatCurrency, type BoardCardResource } from '@catalyst/api-client'
 import { getActivePinia } from 'pinia'
 import { computed } from 'vue'
@@ -71,6 +72,12 @@ const inviteLabelKey = computed<string | null>(() => {
     ? 'app.campaigns.board.inviteLabel.applicationAccepted'
     : 'app.campaigns.board.inviteLabel.acceptedInvite'
 })
+
+// PL-6.3: the footage chip, only when the server sent the `footage` line (a wave campaign, hand-off flag on, footage begun).
+const footageItems = computed<number[]>(() =>
+  props.card.attributes.footage === undefined ? [] : [1],
+)
+const footageView = computed(() => footageChip(props.card.attributes.footage))
 
 const statusLabel = computed(() => {
   if (inviteLabelKey.value !== null) return t(inviteLabelKey.value)
@@ -233,6 +240,17 @@ const dueInfo = computed<DueInfo | null>(() => {
             :data-test="`board-card-status-${card.id}`"
           >
             {{ statusLabel }}
+          </v-chip>
+          <v-chip
+            v-for="n in footageItems"
+            :key="`footage-${n}`"
+            size="x-small"
+            variant="tonal"
+            :color="footageView.tone === 'success' ? 'success' : 'primary'"
+            :data-test="`board-card-footage-${card.id}`"
+            :data-footage="footageView.key"
+          >
+            {{ t(`app.strategy.footage.chip.${footageView.key}`, footageView.params) }}
           </v-chip>
           <v-chip
             v-for="n in inWaveItems"

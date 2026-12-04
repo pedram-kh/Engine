@@ -59,7 +59,8 @@
       "rollup": {
         "empty": "Ne message threads yet for this campaign.",
         "noMessages": "Ne messages yet.",
-        "loadError": "We couldn't load the message threads."
+        "loadError": "We couldn't load the message threads.",
+        "notTold": "Dar nepranešta. Žinutės eina į tiesioginį pokalbį."
       },
       "relationship": {
         "inboxTitle": "Žinutės",
@@ -2912,6 +2913,73 @@
           "locked": "Užrakinta nuo brifo išsiuntimo."
         },
         "otherWork": "Dirba su kita kampanija, {from} – {to}"
+      },
+      "footage": {
+        "title": "{name} · medžiaga",
+        "close": "Uždaryti",
+        "submittedLine": "Medžiaga pateikta {when} · Klipų: {count}",
+        "loadFailed": "Medžiagos nepavyko įkelti.",
+        "retry": "Bandyti dar kartą",
+        "allApproved": "Visi klipai patvirtinti.",
+        "filters": {
+          "label": "Filtruoti klipus",
+          "all": "Visos dalys · {count}",
+          "amended": "Kūrėjo pakeisti · {count}",
+          "refilm": "Reikia perfilmuoti · {count}",
+          "unreviewed": "Neperžiūrėti · {count}"
+        },
+        "none": "Nė vienas klipas neatitinka šio filtro.",
+        "kind": {
+          "hook": "Hook {code}",
+          "line": "Eilutė {code}",
+          "broll": "B-roll {code}"
+        },
+        "state": {
+          "empty": "Nėra klipo",
+          "uploaded": "Peržiūrėti",
+          "refilm_asked": "Paprašyta filmuoti iš naujo",
+          "approved": "Patvirtinta"
+        },
+        "changed": "Brifas pakeistas po įkėlimo",
+        "scripted": "Kaip išsiųsta",
+        "field": {
+          "audio": "Kalbama",
+          "overlay": "Tekstas ekrane"
+        },
+        "noScript": "Šiai daliai teksto nėra.",
+        "play": "Groti",
+        "cannotPlay": "Ši naršyklė negali paleisti šio klipo. Atsisiųskite jį.",
+        "said": "Ką iš tikrųjų pasakė",
+        "yourNote": "Jūsų pastaba:",
+        "approve": "Patvirtinti",
+        "refilm": "Prašyti filmuoti iš naujo",
+        "download": "Atsisiųsti",
+        "noClip": "Šiai daliai klipas neįkeltas.",
+        "errors": {
+          "generic": "Nepavyko. Bandykite dar kartą.",
+          "noteRequired": "Pasakykite kūrėjui, ką pakeisti.",
+          "noteTooLong": "Pastaba per ilga.",
+          "decided": "Dėl šio klipo jau nuspręsta.",
+          "changed": "Kūrėjas pakeitė šį klipą. Iš naujo atidarykite medžiagą, kad pamatytumėte naują.",
+          "notSubmitted": "Kūrėjas dar nepateikė medžiagos."
+        },
+        "refilmDialog": {
+          "title": "Prašyti filmuoti iš naujo",
+          "body": "Kūrėjas gauna pranešimą ir įkelia naują šio klipo dublį.",
+          "note": "Ką reikia pakeisti?",
+          "cancel": "Atšaukti",
+          "send": "Siųsti prašymą"
+        },
+        "label": "Medžiaga",
+        "chip": {
+          "notStarted": "Nepradėta",
+          "uploading": "Įkeliama {filled} iš {slots}",
+          "submitted": "Pateikta",
+          "refilm": "Paprašyta filmuoti iš naujo",
+          "approved": "Medžiaga patvirtinta"
+        },
+        "review": "Peržiūrėti medžiagą",
+        "counts": "Patvirtinta {approved} iš {slots} · perfilmuoti: {refilm}"
       }
     },
     "clientAccess": {

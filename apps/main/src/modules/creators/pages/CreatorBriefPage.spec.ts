@@ -5,7 +5,7 @@
  * the H8 "closed with the flag off" proof for the new creator route); with it on the brief loads; Acknowledge is one tap; Decline
  * needs a reason, then a second step, and only then asks the server.
  */
-import type { CreatorBrief, User } from '@catalyst/api-client'
+import type { CreatorBrief, CreatorFootage, CreatorFootageSlot, User } from '@catalyst/api-client'
 import { flushPromises, mount } from '@vue/test-utils'
 import { createPinia, setActivePinia } from 'pinia'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
@@ -29,6 +29,10 @@ vi.mock('../briefs.api', () => ({
   BRIEF_REASON_MAX: 1000,
   creatorBriefApi: { show: vi.fn(), acknowledge: vi.fn(), decline: vi.fn() },
 }))
+vi.mock('../footage/footage.api', () => ({
+  creatorFootageApi: { show: vi.fn(), say: vi.fn(), submit: vi.fn(), uploadApi: vi.fn() },
+}))
+vi.mock('../footage/footagePicker', () => ({ pickFootage: vi.fn() }))
 vi.mock('@/modules/strategy/composables/useAuthenticatedImage', () => ({
   useAuthenticatedImage: () => ({
     src: { value: null },
@@ -38,6 +42,8 @@ vi.mock('@/modules/strategy/composables/useAuthenticatedImage', () => ({
 }))
 
 import { creatorBriefApi } from '../briefs.api'
+import { creatorFootageApi } from '../footage/footage.api'
+import { pickFootage } from '../footage/footagePicker'
 import CreatorBriefPage from './CreatorBriefPage.vue'
 
 const ULID = '01ASSIGNMENT'
@@ -87,6 +93,64 @@ function brief(over: Partial<CreatorBrief> = {}): CreatorBrief {
   }
 }
 
+function fslot(id: string, over: Partial<CreatorFootageSlot> = {}): CreatorFootageSlot {
+  return {
+    id,
+    script: 1,
+    kind: 'hook',
+    ref: `r-${id}`,
+    code: 'A',
+    position: 1,
+    required: true,
+    state: 'empty',
+    changed: false,
+    refilm_note: null,
+    said_text: null,
+    editable: true,
+    clip: null,
+    open_upload: null,
+    ...over,
+  }
+}
+
+function footage(
+  over: Partial<CreatorFootage> = {},
+  slots: CreatorFootageSlot[] = [
+    fslot('s1'),
+    fslot('s2', { kind: 'line', code: '2' }),
+    fslot('s3', { kind: 'broll', code: '2_1', required: false }),
+  ],
+): CreatorFootage {
+  const filled = slots.filter((x) => x.state !== 'empty').length
+  return {
+    assignment: ULID,
+    state: 'not_started',
+    submitted_at: null,
+    resubmitted_at: null,
+    refilm_round: 0,
+    progress: {
+      total: slots.length,
+      uploaded: filled,
+      approved: slots.filter((x) => x.state === 'approved').length,
+      refilm_asked: slots.filter((x) => x.state === 'refilm_asked').length,
+      required_missing: slots.filter((x) => x.required && x.state === 'empty').length,
+      broll_missing: slots.filter((x) => !x.required && x.state === 'empty').length,
+      to_review: 0,
+    },
+    limits: { max_bytes: 2147483648, part_bytes: 16777216, containers: ['mp4', 'mov'] },
+    slots,
+    ...over,
+  }
+}
+
+const clip = {
+  id: 'c1',
+  bytes: 5000,
+  container: 'mp4',
+  name: 'take.mp4',
+  completed_at: '2030-05-02T10:00:00+00:00',
+}
+
 let wrapper: ReturnType<typeof mount> | null = null
 
 async function mountPage(handoff: boolean) {
@@ -134,6 +198,8 @@ async function mountPage(handoff: boolean) {
 const q = (id: string): HTMLElement | null => document.body.querySelector(`[data-testid="${id}"]`)
 
 beforeEach(() => {
+  vi.mocked(creatorFootageApi.show).mockResolvedValue(footage())
+  vi.mocked(pickFootage).mockReset()
   platform.native = false
   vi.mocked(creatorBriefApi.show).mockReset()
   vi.mocked(creatorBriefApi.acknowledge).mockReset()
@@ -292,5 +358,142 @@ describe('flag on', () => {
     expect(creatorBriefApi.decline).toHaveBeenCalledTimes(1)
     expect(creatorBriefApi.decline).toHaveBeenCalledWith(ULID, 'I am away that week')
     expect(q('creator-brief-declined')).not.toBeNull()
+  })
+
+  describe('PL-6.3 footage', () => {
+    it('shows one slot per hook, line and B-roll shot, the overall count and the keep-open line', async () => {
+      vi.mocked(creatorBriefApi.show).mockResolvedValue({ data: brief() })
+      vi.mocked(creatorFootageApi.show).mockResolvedValue(
+        footage({}, [
+          fslot('s1', { state: 'uploaded', clip }),
+          fslot('s2', { kind: 'line', code: '2' }),
+          fslot('s3', { kind: 'broll', code: '2_1', required: false }),
+        ]),
+      )
+      await mountPage(true)
+      expect(
+        document.body.querySelectorAll('[data-testid^="footage-slot-s"]').length,
+      ).toBeGreaterThanOrEqual(3)
+      expect(q('creator-footage-count')?.textContent).toContain('1 of 3 uploaded')
+      expect(q('creator-footage-keep-open')?.textContent).toContain(
+        'Keep the app open while uploading',
+      )
+      expect(
+        q('footage-slot-s1')?.querySelector('[data-testid="footage-slot-said"]'),
+      ).not.toBeNull()
+      // B-roll has no "what I actually said"
+      expect(q('footage-slot-s3')?.querySelector('[data-testid="footage-slot-said"]')).toBeNull()
+    })
+
+    it('Submit is shut while a hook or line is empty, and a B-roll gap asks first', async () => {
+      vi.mocked(creatorBriefApi.show).mockResolvedValue({ data: brief() })
+      vi.mocked(creatorFootageApi.show).mockResolvedValueOnce(footage())
+      await mountPage(true)
+      expect(q('creator-footage-submit')?.hasAttribute('disabled')).toBe(true)
+      expect(q('creator-footage-need')?.textContent).toContain('2 still empty')
+      wrapper?.unmount()
+
+      vi.mocked(creatorFootageApi.show).mockResolvedValue(
+        footage({ state: 'in_progress' }, [
+          fslot('s1', { state: 'uploaded', clip }),
+          fslot('s2', { kind: 'line', code: '2', state: 'uploaded', clip }),
+          fslot('s3', { kind: 'broll', code: '2_1', required: false }),
+        ]),
+      )
+      vi.mocked(creatorFootageApi.submit).mockResolvedValue()
+      await mountPage(true)
+      expect(q('creator-footage-submit')?.hasAttribute('disabled')).toBe(false)
+      q('creator-footage-submit')?.click()
+      await flushPromises()
+      expect(creatorFootageApi.submit).not.toHaveBeenCalled()
+      expect(q('creator-footage-broll-warning')).not.toBeNull()
+      ;(q('creator-footage-broll-confirm') as HTMLElement).click()
+      await flushPromises()
+      expect(creatorFootageApi.submit).toHaveBeenCalledWith(ULID, true)
+    })
+
+    it('Decline is not drawn once the footage is submitted, re-film asked or approved; it is while the footage is not', async () => {
+      for (const state of ['submitted', 'refilm_asked', 'approved'] as const) {
+        vi.mocked(creatorBriefApi.show).mockResolvedValue({ data: brief() })
+        vi.mocked(creatorFootageApi.show).mockResolvedValue(
+          footage({ state }, [fslot('s1', { state: 'uploaded', clip, editable: false })]),
+        )
+        await mountPage(true)
+        expect(q('creator-brief-decline'), state).toBeNull()
+        wrapper?.unmount()
+      }
+      vi.mocked(creatorFootageApi.show).mockResolvedValue(footage({ state: 'in_progress' }))
+      await mountPage(true)
+      expect(q('creator-brief-decline')).not.toBeNull()
+    })
+
+    it("after a submit only the re-film slot is open, and it carries the agency's note", async () => {
+      vi.mocked(creatorBriefApi.show).mockResolvedValue({ data: brief() })
+      vi.mocked(creatorFootageApi.show).mockResolvedValue(
+        footage({ state: 'refilm_asked' }, [
+          fslot('s1', { state: 'approved', clip, editable: false }),
+          fslot('s2', {
+            kind: 'line',
+            code: '2',
+            state: 'refilm_asked',
+            clip,
+            refilm_note: 'Too dark, film by a window.',
+          }),
+        ]),
+      )
+      await mountPage(true)
+      expect(q('footage-slot-s1')?.querySelector('[data-testid="footage-slot-choose"]')).toBeNull()
+      expect(
+        q('footage-slot-s2')?.querySelector('[data-testid="footage-slot-refilm-note"]')
+          ?.textContent,
+      ).toContain('Too dark, film by a window.')
+      expect(
+        q('footage-slot-s2')?.querySelector('[data-testid="footage-slot-choose"]')?.textContent,
+      ).toContain('Upload new take')
+      expect(q('creator-footage-submit')).not.toBeNull()
+    })
+
+    it('says plainly that a file is not a video, or is over 2 GB, before sending a byte', async () => {
+      vi.mocked(creatorBriefApi.show).mockResolvedValue({ data: brief() })
+      await mountPage(true)
+      const start = vi.fn()
+      vi.mocked(creatorFootageApi.uploadApi).mockReturnValue({
+        start,
+        signParts: vi.fn(),
+        complete: vi.fn(),
+        abort: vi.fn(),
+      })
+      vi.mocked(pickFootage).mockResolvedValueOnce({
+        name: 'notes.txt',
+        size: 100,
+        mime: 'text/plain',
+        lastModified: 1,
+        read: vi.fn(),
+      })
+      ;(
+        q('footage-slot-s1')?.querySelector('[data-testid="footage-slot-choose"]') as HTMLElement
+      ).click()
+      await flushPromises()
+      expect(
+        q('footage-slot-s1')?.querySelector('[data-testid="footage-slot-error"]')?.textContent,
+      ).toContain('That file is not a video')
+      vi.mocked(pickFootage).mockResolvedValueOnce({
+        name: 'big.mp4',
+        size: 3_000_000_000,
+        mime: 'video/mp4',
+        lastModified: 1,
+        read: vi.fn(),
+      })
+      ;(
+        q('footage-slot-s1')?.querySelector(
+          '[data-testid="footage-slot-another"], [data-testid="footage-slot-choose"]',
+        ) as HTMLElement
+      ).click()
+      await flushPromises()
+      expect(
+        q('footage-slot-s1')?.querySelector('[data-testid="footage-slot-error"]')?.textContent,
+      ).toContain('over 2 GB')
+      expect(start).not.toHaveBeenCalled()
+    })
   })
 })

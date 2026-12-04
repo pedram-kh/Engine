@@ -59,7 +59,8 @@
       "rollup": {
         "empty": "Nem message threads yet for this campaign.",
         "noMessages": "Nem messages yet.",
-        "loadError": "We couldn't load the message threads."
+        "loadError": "We couldn't load the message threads.",
+        "notTold": "Még nem értesítették. Az üzenetek a közvetlen csevegésbe mennek."
       },
       "relationship": {
         "inboxTitle": "Üzenetek",
@@ -2912,6 +2913,73 @@
           "locked": "Zárolva a brief elküldése óta."
         },
         "otherWork": "Másik kampányon dolgozik, {from} – {to}"
+      },
+      "footage": {
+        "title": "{name} · felvételek",
+        "close": "Bezárás",
+        "submittedLine": "Felvételek beküldve {when} · Klipek: {count}",
+        "loadFailed": "A felvételeket nem sikerült betölteni.",
+        "retry": "Próbáld újra",
+        "allApproved": "Minden klip jóvá van hagyva.",
+        "filters": {
+          "label": "Klipek szűrése",
+          "all": "Minden szakasz · {count}",
+          "amended": "Az alkotó módosította · {count}",
+          "refilm": "Újraforgatás szükséges · {count}",
+          "unreviewed": "Átnézetlen · {count}"
+        },
+        "none": "Egy klip sem felel meg ennek a szűrőnek.",
+        "kind": {
+          "hook": "Hook {code}",
+          "line": "Sor {code}",
+          "broll": "B-roll {code}"
+        },
+        "state": {
+          "empty": "Nincs klip",
+          "uploaded": "Átnézendő",
+          "refilm_asked": "Újraforgatást kértek",
+          "approved": "Jóváhagyva"
+        },
+        "changed": "A brief a feltöltés óta megváltozott",
+        "scripted": "Ahogy elküldve",
+        "field": {
+          "audio": "Beszélt szöveg",
+          "overlay": "Képernyőn megjelenő szöveg"
+        },
+        "noScript": "Ehhez a szakaszhoz nincs szöveg.",
+        "play": "Lejátszás",
+        "cannotPlay": "Ez a böngésző nem tudja lejátszani ezt a klipet. Töltsd le.",
+        "said": "Amit valójában mondtak",
+        "yourNote": "A megjegyzésed:",
+        "approve": "Jóváhagyás",
+        "refilm": "Újraforgatás kérése",
+        "download": "Letöltés",
+        "noClip": "Ehhez a szakaszhoz nincs feltöltött klip.",
+        "errors": {
+          "generic": "Ez nem sikerült. Próbáld újra.",
+          "noteRequired": "Írd meg az alkotónak, mit változtasson.",
+          "noteTooLong": "A megjegyzés túl hosszú.",
+          "decided": "Erről a klipről már döntés született.",
+          "changed": "Az alkotó lecserélte ezt a klipet. Nyisd meg újra a felvételeket az új megtekintéséhez.",
+          "notSubmitted": "Az alkotó még nem küldte be a felvételeket."
+        },
+        "refilmDialog": {
+          "title": "Újraforgatás kérése",
+          "body": "Az alkotó értesítést kap, és új felvételt tölt fel erről a klipről.",
+          "note": "Mit kell megváltoztatni?",
+          "cancel": "Mégse",
+          "send": "Kérés küldése"
+        },
+        "label": "Felvételek",
+        "chip": {
+          "notStarted": "Nincs elkezdve",
+          "uploading": "Feltöltés {filled} / {slots}",
+          "submitted": "Beküldve",
+          "refilm": "Újraforgatást kértek",
+          "approved": "Felvételek jóváhagyva"
+        },
+        "review": "Felvételek átnézése",
+        "counts": "Jóváhagyva {approved} / {slots} · újraforgatás: {refilm}"
       }
     },
     "clientAccess": {

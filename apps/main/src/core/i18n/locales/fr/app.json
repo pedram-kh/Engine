@@ -59,7 +59,8 @@
       "rollup": {
         "empty": "Aucun fil de messages pour cette campagne pour le moment.",
         "noMessages": "Aucun message pour le moment.",
-        "loadError": "Nous n'avons pas pu charger les fils de messages."
+        "loadError": "Nous n'avons pas pu charger les fils de messages.",
+        "notTold": "Pas encore prévenu. Les messages vont dans la conversation directe."
       },
       "relationship": {
         "inboxTitle": "Messages",
@@ -2912,6 +2913,73 @@
           "locked": "Verrouillé depuis l’envoi du brief."
         },
         "otherWork": "Travaille sur une autre campagne, {from} – {to}"
+      },
+      "footage": {
+        "title": "{name} · rushs",
+        "close": "Fermer",
+        "submittedLine": "Rushs envoyés {when} · Clips : {count}",
+        "loadFailed": "Les rushs n'ont pas pu être chargés.",
+        "retry": "Réessayer",
+        "allApproved": "Tous les clips sont approuvés.",
+        "filters": {
+          "label": "Filtrer les clips",
+          "all": "Toutes les sections · {count}",
+          "amended": "Modifiés par le créateur · {count}",
+          "refilm": "À retourner · {count}",
+          "unreviewed": "Non examinés · {count}"
+        },
+        "none": "Aucun clip ne correspond à ce filtre.",
+        "kind": {
+          "hook": "Accroche {code}",
+          "line": "Réplique {code}",
+          "broll": "B-roll {code}"
+        },
+        "state": {
+          "empty": "Aucun clip",
+          "uploaded": "À examiner",
+          "refilm_asked": "Nouveau tournage demandé",
+          "approved": "Approuvé"
+        },
+        "changed": "Brief modifié depuis le téléversement",
+        "scripted": "Tel qu'envoyé",
+        "field": {
+          "audio": "Parlé",
+          "overlay": "Texte à l'écran"
+        },
+        "noScript": "Aucun texte pour cette section.",
+        "play": "Lire",
+        "cannotPlay": "Ce navigateur ne peut pas lire ce clip. Téléchargez-le.",
+        "said": "Ce qui a réellement été dit",
+        "yourNote": "Votre note :",
+        "approve": "Approuver",
+        "refilm": "Demander un nouveau tournage",
+        "download": "Télécharger",
+        "noClip": "Aucun clip téléversé pour cette section.",
+        "errors": {
+          "generic": "Cela n'a pas fonctionné. Veuillez réessayer.",
+          "noteRequired": "Dites au créateur ce qu'il faut changer.",
+          "noteTooLong": "Cette note est trop longue.",
+          "decided": "Ce clip a déjà fait l'objet d'une décision.",
+          "changed": "Le créateur a remplacé ce clip. Rouvrez les rushs pour voir le nouveau.",
+          "notSubmitted": "Le créateur n'a pas encore envoyé les rushs."
+        },
+        "refilmDialog": {
+          "title": "Demander un nouveau tournage",
+          "body": "Le créateur est prévenu et téléverse une nouvelle prise de ce clip.",
+          "note": "Que faut-il changer ?",
+          "cancel": "Annuler",
+          "send": "Envoyer la demande"
+        },
+        "label": "Rushs",
+        "chip": {
+          "notStarted": "Pas commencé",
+          "uploading": "Téléversement {filled} sur {slots}",
+          "submitted": "Envoyé",
+          "refilm": "Nouveau tournage demandé",
+          "approved": "Rushs approuvés"
+        },
+        "review": "Examiner les rushs",
+        "counts": "{approved} sur {slots} approuvés · à retourner : {refilm}"
       }
     },
     "clientAccess": {

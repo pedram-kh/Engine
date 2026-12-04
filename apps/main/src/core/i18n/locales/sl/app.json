@@ -59,7 +59,8 @@
       "rollup": {
         "empty": "Žádná vlákna zpráv pro tuto kampanja.",
         "noMessages": "Žádné zprávy.",
-        "loadError": "Ni nam uspelo načíst vlákna zpráv."
+        "loadError": "Ni nam uspelo načíst vlákna zpráv.",
+        "notTold": "Še ni obveščen(a). Sporočila gredo v neposredni klepet."
       },
       "relationship": {
         "inboxTitle": "Sporočila",
@@ -2912,6 +2913,73 @@
           "locked": "Zaklenjeno, odkar je bil brief poslan."
         },
         "otherWork": "Dela pri drugi kampanji, {from} – {to}"
+      },
+      "footage": {
+        "title": "{name} · posnetki",
+        "close": "Zapri",
+        "submittedLine": "Posnetki oddani {when} · Posnetki: {count}",
+        "loadFailed": "Posnetkov ni bilo mogoče naložiti.",
+        "retry": "Poskusi znova",
+        "allApproved": "Vsi posnetki so odobreni.",
+        "filters": {
+          "label": "Filtriraj posnetke",
+          "all": "Vsi deli · {count}",
+          "amended": "Spremenil ustvarjalec · {count}",
+          "refilm": "Treba posneti znova · {count}",
+          "unreviewed": "Nepregledano · {count}"
+        },
+        "none": "Noben posnetek ne ustreza temu filtru.",
+        "kind": {
+          "hook": "Hook {code}",
+          "line": "Vrstica {code}",
+          "broll": "B-roll {code}"
+        },
+        "state": {
+          "empty": "Ni posnetka",
+          "uploaded": "Za pregled",
+          "refilm_asked": "Zahtevano je ponovno snemanje",
+          "approved": "Odobreno"
+        },
+        "changed": "Brief spremenjen od nalaganja",
+        "scripted": "Kot poslano",
+        "field": {
+          "audio": "Govorjeno",
+          "overlay": "Besedilo na zaslonu"
+        },
+        "noScript": "Za ta del ni besedila.",
+        "play": "Predvajaj",
+        "cannotPlay": "Ta brskalnik tega posnetka ne more predvajati. Prenesite ga.",
+        "said": "Kaj so dejansko rekli",
+        "yourNote": "Vaša opomba:",
+        "approve": "Odobri",
+        "refilm": "Zahtevaj ponovno snemanje",
+        "download": "Prenesi",
+        "noClip": "Za ta del ni naloženega posnetka.",
+        "errors": {
+          "generic": "Ni uspelo. Poskusite znova.",
+          "noteRequired": "Ustvarjalcu sporočite, kaj naj spremeni.",
+          "noteTooLong": "Opomba je predolga.",
+          "decided": "O tem posnetku je že odločeno.",
+          "changed": "Ustvarjalec je zamenjal ta posnetek. Znova odprite posnetke, da vidite novega.",
+          "notSubmitted": "Ustvarjalec posnetkov še ni oddal."
+        },
+        "refilmDialog": {
+          "title": "Zahtevaj ponovno snemanje",
+          "body": "Ustvarjalec bo obveščen in naloži nov posnetek tega dela.",
+          "note": "Kaj naj se spremeni?",
+          "cancel": "Prekliči",
+          "send": "Pošlji zahtevo"
+        },
+        "label": "Posnetki",
+        "chip": {
+          "notStarted": "Ni začeto",
+          "uploading": "Nalaganje {filled} od {slots}",
+          "submitted": "Oddano",
+          "refilm": "Zahtevano je ponovno snemanje",
+          "approved": "Posnetki odobreni"
+        },
+        "review": "Preglej posnetke",
+        "counts": "Odobreno {approved} od {slots} · za ponovno snemanje: {refilm}"
       }
     },
     "clientAccess": {

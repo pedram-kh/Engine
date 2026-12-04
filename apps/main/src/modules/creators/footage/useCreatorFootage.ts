@@ -1,0 +1,195 @@
+/**
+ * PL-6.3 — the state of the creator's footage on the brief page: the slots from the server, one upload per slot at a time, and the
+ * Submit. An upload that stopped (a dropped connection) keeps its picked file in memory so "Try again" carries on without choosing
+ * the video again; after a reload there is no file in memory, so the slot says "Pick the same video again to carry on".
+ */
+import {
+  createFootageUploader,
+  type CreatorFootage,
+  type FootageSource,
+} from '@catalyst/api-client'
+import { computed, onBeforeUnmount, ref, type Ref } from 'vue'
+
+import { creatorFootageApi } from './footage.api'
+import { fileProblem, refusalKey, submitCheck, type RefusalKey } from './footageLogic'
+import { pickFootage } from './footagePicker'
+
+export interface SlotUpload {
+  phase: 'uploading' | 'finishing' | 'failed'
+  percent: number
+  bytes: number
+  total: number
+  error: RefusalKey | null
+  /** Kept only for "Try again" in this page's life; never written anywhere. */
+  source: FootageSource | null
+}
+
+export function useCreatorFootage(assignment: Ref<string>) {
+  const footage = ref<CreatorFootage | null>(null)
+  const uploads = ref<Record<string, SlotUpload>>({})
+  const loadError = ref(false)
+  const submitting = ref(false)
+  const submitError = ref<RefusalKey | null>(null)
+  const controllers = new Map<string, AbortController>()
+
+  const busy = computed(() =>
+    Object.values(uploads.value).some((u) => u.phase === 'uploading' || u.phase === 'finishing'),
+  )
+  const check = computed(() =>
+    footage.value === null ? null : submitCheck(footage.value, busy.value || submitting.value),
+  )
+
+  const guard = (e: BeforeUnloadEvent): void => {
+    if (busy.value) e.preventDefault()
+  }
+  window.addEventListener('beforeunload', guard)
+  onBeforeUnmount(() => {
+    window.removeEventListener('beforeunload', guard)
+    for (const c of controllers.values()) c.abort()
+  })
+
+  async function load(): Promise<void> {
+    loadError.value = false
+    try {
+      footage.value = await creatorFootageApi.show(assignment.value)
+    } catch {
+      loadError.value = true
+    }
+  }
+
+  function setUpload(slot: string, patch: Partial<SlotUpload>): void {
+    const base: SlotUpload = uploads.value[slot] ?? {
+      phase: 'uploading',
+      percent: 0,
+      bytes: 0,
+      total: 0,
+      error: null,
+      source: null,
+    }
+    uploads.value = { ...uploads.value, [slot]: { ...base, ...patch } }
+  }
+  function clearUpload(slot: string): void {
+    const { [slot]: _gone, ...rest } = uploads.value
+    uploads.value = rest
+  }
+
+  async function send(slot: string, source: FootageSource): Promise<void> {
+    const problem = fileProblem(source)
+    if (problem !== null) {
+      setUpload(slot, {
+        phase: 'failed',
+        error:
+          problem === 'not_video' ? 'notVideo' : problem === 'too_large' ? 'tooLarge' : 'empty',
+        source: null,
+        percent: 0,
+      })
+      return
+    }
+    const controller = new AbortController()
+    controllers.set(slot, controller)
+    setUpload(slot, {
+      phase: 'uploading',
+      percent: 0,
+      bytes: 0,
+      total: source.size,
+      error: null,
+      source,
+    })
+    const uploader = createFootageUploader({ api: creatorFootageApi.uploadApi(assignment.value) })
+    try {
+      await uploader.upload({
+        slot,
+        source,
+        signal: controller.signal,
+        onProgress: (e) => {
+          setUpload(slot, {
+            phase: e.phase === 'finishing' || e.phase === 'done' ? 'finishing' : 'uploading',
+            bytes: e.bytes,
+            total: e.total,
+            percent: e.total === 0 ? 0 : Math.floor((e.bytes / e.total) * 100),
+          })
+        },
+      })
+      clearUpload(slot)
+      await load()
+    } catch (err) {
+      const key = refusalKey(err)
+      if (controller.signal.aborted) {
+        clearUpload(slot)
+      } else {
+        // A refusal of the file itself is not mended by trying again: drop the file; a dropped connection keeps it.
+        const keep = key === 'connection' || key === 'storage' || key === 'generic'
+        setUpload(slot, { phase: 'failed', error: key, source: keep ? source : null })
+      }
+      await load()
+    } finally {
+      controllers.delete(slot)
+    }
+  }
+
+  /** Choose a video (or record one) for a slot, and send it. Choosing again on a filled slot replaces the clip. */
+  async function choose(slot: string, record = false): Promise<void> {
+    const picked = await pickFootage({ record })
+    if (picked === null) return
+    await send(slot, picked)
+  }
+
+  async function retry(slot: string): Promise<void> {
+    const source = uploads.value[slot]?.source
+    if (source === null || source === undefined) return choose(slot)
+    await send(slot, source)
+  }
+
+  function cancel(slot: string): void {
+    controllers.get(slot)?.abort()
+  }
+
+  function dismiss(slot: string): void {
+    clearUpload(slot)
+  }
+
+  async function say(slot: string, text: string): Promise<boolean> {
+    try {
+      await creatorFootageApi.say(assignment.value, slot, text.trim() === '' ? null : text)
+      const row = footage.value?.slots.find((s) => s.id === slot)
+      if (row !== undefined) row.said_text = text.trim() === '' ? null : text
+      return true
+    } catch {
+      return false
+    }
+  }
+
+  async function submit(brollAcknowledged: boolean): Promise<boolean> {
+    if (submitting.value) return false
+    submitting.value = true
+    submitError.value = null
+    try {
+      await creatorFootageApi.submit(assignment.value, brollAcknowledged)
+      await load()
+      return true
+    } catch (err) {
+      submitError.value = refusalKey(err)
+      await load()
+      return false
+    } finally {
+      submitting.value = false
+    }
+  }
+
+  return {
+    footage,
+    uploads,
+    loadError,
+    busy,
+    check,
+    submitting,
+    submitError,
+    load,
+    choose,
+    retry,
+    cancel,
+    dismiss,
+    say,
+    submit,
+  }
+}

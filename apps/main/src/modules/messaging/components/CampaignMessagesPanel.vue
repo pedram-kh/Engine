@@ -148,6 +148,13 @@ onBeforeUnmount(() => {
             ) ?? t('app.messaging.rollup.noMessages')
           }}
         </v-list-item-subtitle>
+        <p
+          v-if="row.id.startsWith('untold-')"
+          class="campaign-messages__nottold"
+          :data-test="`thread-not-told-${row.id}`"
+        >
+          {{ t('app.messaging.rollup.notTold') }}
+        </p>
         <template #append>
           <v-badge
             v-if="row.attributes.unread_count > 0"
@@ -169,6 +176,11 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
+.campaign-messages__nottold {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: rgb(var(--v-theme-on-surface-variant));
+}
 .campaign-messages__empty {
   opacity: 0.6;
   text-align: center;

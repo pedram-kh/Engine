@@ -23,6 +23,7 @@ import { useI18n } from 'vue-i18n'
 
 import { creatorLabel } from '@/core/creators/creatorLabel'
 import { strategyApi, type WaveScope } from '../api/strategy.api'
+import HandoffDateField from './HandoffDateField.vue'
 import {
   dateProblems,
   dayLabel,
@@ -279,15 +280,12 @@ async function submit(): Promise<void> {
 
           <h3 class="hd-h">{{ t('app.strategy.handoff.dialog.dates') }}</h3>
           <div class="hd-dates mb-3">
-            <v-text-field
+            <HandoffDateField
               v-for="f in FIELDS"
               :key="f.field"
               v-model="dates[f.field]"
-              type="date"
               :label="t(`app.strategy.handoff.dates.${f.key}`)"
-              variant="outlined"
-              density="comfortable"
-              :error-messages="problemOf(f.field)"
+              :errors="problemOf(f.field)"
               :disabled="saving"
               hide-details="auto"
               :data-test="`handoff-date-${f.key}`"

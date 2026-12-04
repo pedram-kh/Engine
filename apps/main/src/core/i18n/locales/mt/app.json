@@ -59,7 +59,8 @@
       "rollup": {
         "empty": "Le message threads yet for this campaign.",
         "noMessages": "Le messages yet.",
-        "loadError": "We couldn't load the message threads."
+        "loadError": "We couldn't load the message threads.",
+        "notTold": "Għadu ma ġiex infurmat. Il-messaġġi jmorru fiċ-chat diretta."
       },
       "relationship": {
         "inboxTitle": "Messaġġi",
@@ -2912,6 +2913,73 @@
           "locked": "Imsakkar minn meta ntbagħat il-brief."
         },
         "otherWork": "Qed jaħdem fuq kampanja oħra, {from} – {to}"
+      },
+      "footage": {
+        "title": "{name} · filmati",
+        "close": "Għalaq",
+        "submittedLine": "Filmati mibgħuta {when} · Klipep: {count}",
+        "loadFailed": "Il-filmati ma setgħux jitgħabbew.",
+        "retry": "Erġa' pprova",
+        "allApproved": "Il-klipep kollha huma approvati.",
+        "filters": {
+          "label": "Iffiltra l-klipep",
+          "all": "It-taqsimiet kollha · {count}",
+          "amended": "Mibdulin mill-kreatur · {count}",
+          "refilm": "Jeħtieġu filmar mill-ġdid · {count}",
+          "unreviewed": "Mhux riveduti · {count}"
+        },
+        "none": "L-ebda klip ma jaqbel ma' dan il-filtru.",
+        "kind": {
+          "hook": "Hook {code}",
+          "line": "Linja {code}",
+          "broll": "B-roll {code}"
+        },
+        "state": {
+          "empty": "L-ebda klip",
+          "uploaded": "Biex jiġi rivedut",
+          "refilm_asked": "Intalab filmar mill-ġdid",
+          "approved": "Approvat"
+        },
+        "changed": "Il-brief inbidel mill-upload",
+        "scripted": "Kif intbagħat",
+        "field": {
+          "audio": "Mitkellem",
+          "overlay": "Test fuq l-iskrin"
+        },
+        "noScript": "M'hemm l-ebda test għal din it-taqsima.",
+        "play": "Ħaddem",
+        "cannotPlay": "Dan il-browser ma jistax iħaddem dan il-klip. Niżżlu.",
+        "said": "Dak li tassew intqal",
+        "yourNote": "In-nota tiegħek:",
+        "approve": "Approva",
+        "refilm": "Itlob filmar mill-ġdid",
+        "download": "Niżżel",
+        "noClip": "M'hemm l-ebda klip mitliegħ għal din it-taqsima.",
+        "errors": {
+          "generic": "Ma ħadmitx. Erġa' pprova.",
+          "noteRequired": "Għid lill-kreatur x'għandu jinbidel.",
+          "noteTooLong": "In-nota twila wisq.",
+          "decided": "Diġà ttieħdet deċiżjoni dwar dan il-klip.",
+          "changed": "Il-kreatur issostitwixxa dan il-klip. Erġa' iftaħ il-filmati biex tara l-ġdid.",
+          "notSubmitted": "Il-kreatur għad ma bgħatx il-filmati."
+        },
+        "refilmDialog": {
+          "title": "Itlob filmar mill-ġdid",
+          "body": "Il-kreatur jiġi infurmat u jtella' take ġdid ta' dan il-klip.",
+          "note": "X'għandu jinbidel?",
+          "cancel": "Ikkanċella",
+          "send": "Ibgħat it-talba"
+        },
+        "label": "Filmati",
+        "chip": {
+          "notStarted": "Għadu ma nbediex",
+          "uploading": "Qed jitella' {filled} minn {slots}",
+          "submitted": "Mibgħut",
+          "refilm": "Intalab filmar mill-ġdid",
+          "approved": "Filmati approvati"
+        },
+        "review": "Irrevedi l-filmati",
+        "counts": "{approved} minn {slots} approvati · filmar mill-ġdid: {refilm}"
       }
     },
     "clientAccess": {

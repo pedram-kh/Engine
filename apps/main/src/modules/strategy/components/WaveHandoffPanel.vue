@@ -111,6 +111,7 @@ async function save(): Promise<void> {
     saving.value = false
   }
 }
+import HandoffDateField from './HandoffDateField.vue'
 </script>
 
 <template>
@@ -131,38 +132,29 @@ async function save(): Promise<void> {
     </v-alert>
     <template v-else>
       <div class="whp__dates">
-        <v-text-field
+        <HandoffDateField
           v-model="ack"
-          type="date"
           :min="today"
           :label="t('app.strategy.handoff.dates.ack')"
           :hint="t('app.strategy.handoff.panel.ackHint')"
           persistent-hint
-          variant="outlined"
-          density="comfortable"
           :disabled="!canEdit || saving"
           data-test="handoff-panel-ack"
         />
-        <v-text-field
+        <HandoffDateField
           v-model="film"
-          type="date"
           :min="today"
           :label="t('app.strategy.handoff.dates.film')"
-          variant="outlined"
-          density="comfortable"
-          :disabled="!canEdit || saving"
           hide-details="auto"
+          :disabled="!canEdit || saving"
           data-test="handoff-panel-film"
         />
-        <v-text-field
+        <HandoffDateField
           v-model="upload"
-          type="date"
           :min="today"
           :label="t('app.strategy.handoff.dates.upload')"
-          variant="outlined"
-          density="comfortable"
-          :disabled="!canEdit || saving"
           hide-details="auto"
+          :disabled="!canEdit || saving"
           data-test="handoff-panel-upload"
         />
       </div>

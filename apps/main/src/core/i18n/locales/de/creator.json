@@ -694,7 +694,8 @@
         "acknowledgedOn": "Du hast dies am {when} bestätigt.",
         "errors": {
           "declined": "Du hast dieses Briefing abgelehnt.",
-          "generic": "Das hat nicht geklappt. Bitte versuche es erneut."
+          "generic": "Das hat nicht geklappt. Bitte versuche es erneut.",
+          "footageSubmitted": "Du hast dein Footage bereits abgesendet und kannst daher nicht mehr ablehnen."
         },
         "decline": {
           "action": "Job ablehnen",
@@ -709,6 +710,67 @@
           "confirmTitle": "Bist du sicher?",
           "confirmBody": "Die Agentur wird informiert und du wirst von diesem Job abgezogen. Das lässt sich nicht rückgängig machen.",
           "confirm": "Ja, ablehnen"
+        }
+      },
+      "footage": {
+        "title": "Dein Footage",
+        "intro": "Ein Clip für jeden Hook, jede Zeile und jede B-Roll-Einstellung. Du kannst einen Clip bis zum Absenden jederzeit ersetzen.",
+        "keepOpen": "App beim Hochladen geöffnet lassen",
+        "overall": "{done} von {total} hochgeladen",
+        "optional": "Optional",
+        "slot": {
+          "hook": "Hook {code}",
+          "line": "Zeile {code}",
+          "broll": "B-Roll {code}"
+        },
+        "state": {
+          "empty": "Noch kein Clip",
+          "uploading": "Wird hochgeladen… {percent}%",
+          "finishing": "Wird abgeschlossen…",
+          "uploaded": "Hochgeladen",
+          "failed": "Upload fehlgeschlagen",
+          "refilm_asked": "Neu drehen angefragt",
+          "approved": "Freigegeben"
+        },
+        "sent": "{done} von {total}",
+        "agencyNote": "Die Agentur schreibt:",
+        "changed": "Der Brief wurde geändert, nachdem du diesen Clip hochgeladen hast. Prüfe, ob er noch passt.",
+        "resume": "Dieser Upload wurde nicht beendet. Wähle dasselbe Video erneut, um weiterzumachen.",
+        "upload": "Clip hochladen",
+        "replace": "Ersetzen",
+        "newTake": "Neue Aufnahme hochladen",
+        "pickSame": "Dasselbe Video wählen",
+        "record": "Aufnehmen",
+        "retry": "Erneut versuchen",
+        "another": "Anderes wählen",
+        "cancel": "Abbrechen",
+        "said": "Was ich tatsächlich gesagt habe",
+        "saidHint": "Nur, wenn es vom Skript abweicht.",
+        "submit": "Footage absenden",
+        "need": "Füge zuerst für jeden Hook und jede Zeile einen Clip hinzu (noch {count} leer).",
+        "submittedNotice": "Footage abgesendet. Die Agentur sieht es sich an.",
+        "approvedNotice": "Dein Footage ist freigegeben. Danke.",
+        "refilmNotice": "Die Agentur bittet dich, einige Clips neu zu drehen. Öffne die markierten Clips und lade eine neue Aufnahme hoch.",
+        "loadFailed": "Dein Footage konnte nicht geladen werden.",
+        "broll": {
+          "title": "Einige B-Roll-Einstellungen sind leer",
+          "body": "{count} B-Roll-Einstellungen haben noch keinen Clip. Du kannst trotzdem absenden.",
+          "back": "Zurück",
+          "confirm": "Trotzdem absenden"
+        },
+        "errors": {
+          "notVideo": "Diese Datei ist kein Video. Wähle ein MP4- oder MOV-Video.",
+          "tooLarge": "Dieses Video ist größer als 2 GB. Wähle ein kleineres.",
+          "empty": "Dieses Video ist leer. Wähle ein anderes.",
+          "locked": "Dieser Clip kann jetzt nicht mehr geändert werden.",
+          "busy": "Dieser Clip wird noch hochgeladen. Einen Moment bitte.",
+          "incomplete": "Füge zuerst für jeden Hook und jede Zeile einen Clip hinzu.",
+          "brollWarning": "Bitte bestätige, dass du ohne die leeren B-Roll-Einstellungen absenden möchtest.",
+          "declined": "Du hast diesen Auftrag abgelehnt, daher kann kein Footage gesendet werden.",
+          "expired": "Dieser Upload ist abgelaufen. Wähle das Video erneut, um ihn neu zu starten.",
+          "connection": "Die Verbindung wurde unterbrochen. Versuche es erneut: Der Upload macht dort weiter, wo er stehen geblieben ist.",
+          "storage": "Das Video konnte gerade nicht gespeichert werden. Bitte versuche es erneut.",
+          "generic": "Das hat nicht geklappt. Bitte versuche es erneut."
         }
       }
     },

@@ -694,7 +694,8 @@
         "acknowledgedOn": "Vous avez confirmé la lecture le {when}.",
         "errors": {
           "declined": "Vous avez refusé ce brief.",
-          "generic": "Cela n’a pas fonctionné. Veuillez réessayer."
+          "generic": "Cela n’a pas fonctionné. Veuillez réessayer.",
+          "footageSubmitted": "Vous avez déjà envoyé vos rushs : vous ne pouvez plus refuser."
         },
         "decline": {
           "action": "Refuser ce job",
@@ -709,6 +710,67 @@
           "confirmTitle": "Êtes-vous sûr ?",
           "confirmBody": "L’agence est prévenue et vous êtes retiré de ce job. C’est irréversible.",
           "confirm": "Oui, refuser"
+        }
+      },
+      "footage": {
+        "title": "Vos rushs",
+        "intro": "Un clip pour chaque accroche, chaque réplique et chaque plan B-roll. Vous pouvez remplacer un clip à tout moment avant l'envoi.",
+        "keepOpen": "Gardez l'appli ouverte pendant le téléversement",
+        "overall": "{done} sur {total} téléversés",
+        "optional": "Facultatif",
+        "slot": {
+          "hook": "Accroche {code}",
+          "line": "Réplique {code}",
+          "broll": "B-roll {code}"
+        },
+        "state": {
+          "empty": "Pas encore de clip",
+          "uploading": "Téléversement… {percent} %",
+          "finishing": "Finalisation…",
+          "uploaded": "Téléversé",
+          "failed": "Échec du téléversement",
+          "refilm_asked": "Nouveau tournage demandé",
+          "approved": "Approuvé"
+        },
+        "sent": "{done} sur {total}",
+        "agencyNote": "L'agence dit :",
+        "changed": "Le brief a changé après le téléversement de ce clip. Vérifiez qu'il convient toujours.",
+        "resume": "Ce téléversement n'a pas été terminé. Choisissez de nouveau la même vidéo pour continuer.",
+        "upload": "Téléverser un clip",
+        "replace": "Remplacer",
+        "newTake": "Téléverser une nouvelle prise",
+        "pickSame": "Choisir la même vidéo",
+        "record": "Filmer",
+        "retry": "Réessayer",
+        "another": "En choisir une autre",
+        "cancel": "Annuler",
+        "said": "Ce que j'ai réellement dit",
+        "saidHint": "Seulement si cela diffère du script.",
+        "submit": "Envoyer les rushs",
+        "need": "Ajoutez un clip pour chaque accroche et chaque réplique avant d'envoyer ({count} encore vides).",
+        "submittedNotice": "Rushs envoyés. L'agence va les regarder.",
+        "approvedNotice": "Vos rushs sont approuvés. Merci.",
+        "refilmNotice": "L'agence vous demande de retourner certains clips. Ouvrez les clips signalés et téléversez une nouvelle prise.",
+        "loadFailed": "Vos rushs n'ont pas pu être chargés.",
+        "broll": {
+          "title": "Certains plans B-roll sont vides",
+          "body": "{count} plans B-roll n'ont pas encore de clip. Vous pouvez quand même envoyer.",
+          "back": "Retour",
+          "confirm": "Envoyer quand même"
+        },
+        "errors": {
+          "notVideo": "Ce fichier n'est pas une vidéo. Choisissez une vidéo MP4 ou MOV.",
+          "tooLarge": "Cette vidéo dépasse 2 Go. Choisissez-en une plus petite.",
+          "empty": "Cette vidéo est vide. Choisissez-en une autre.",
+          "locked": "Ce clip ne peut plus être modifié.",
+          "busy": "Ce clip est encore en cours de téléversement. Patientez un instant.",
+          "incomplete": "Ajoutez d'abord un clip pour chaque accroche et chaque réplique.",
+          "brollWarning": "Veuillez confirmer que vous voulez envoyer sans les plans B-roll vides.",
+          "declined": "Vous avez refusé cette mission : les rushs ne peuvent pas être envoyés.",
+          "expired": "Ce téléversement a expiré. Choisissez de nouveau la vidéo pour le relancer.",
+          "connection": "La connexion a été coupée. Réessayez : le téléversement reprend là où il s'était arrêté.",
+          "storage": "La vidéo n'a pas pu être enregistrée pour le moment. Veuillez réessayer.",
+          "generic": "Cela n'a pas fonctionné. Veuillez réessayer."
         }
       }
     },

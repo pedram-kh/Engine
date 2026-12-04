@@ -32,6 +32,7 @@
     "@capacitor/core": "8.5.2",
     "@capacitor/ios": "8.5.2",
     "@capacitor/share": "8.0.3",
+    "@capawesome/capacitor-file-picker": "8.1.1",
     "@catalyst/api-client": "workspace:*",
     "@catalyst/client-view": "workspace:*",
     "@catalyst/design-tokens": "workspace:*",

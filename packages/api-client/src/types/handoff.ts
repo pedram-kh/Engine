@@ -44,6 +44,8 @@ export interface WaveCreatorHandoff {
   update_pending?: boolean
   /** F2: dates (no name) the creator already works on ANOTHER campaign, touching this brief's days. Information only. */
   other_work?: HandoffOtherWork[]
+  /** PL-6.3: the footage line, once the creator has begun uploading. */
+  footage?: FootageSummary
 }
 
 export interface HandoffOtherWork {
@@ -314,4 +316,17 @@ export interface FootagePartLink {
   bytes: number
   /** A signed link. Used at once, never stored, logged or shown. */
   url: string
+}
+
+/** A play or download link: used at once (a player's `src`, a download), never kept. */
+export interface FootageLink {
+  url: string
+  expires_in: number
+}
+
+/** What the agency changed on one clip. */
+export interface FootageDecision {
+  slot: string
+  state: FootageSlotState
+  footage_state: FootageState
 }

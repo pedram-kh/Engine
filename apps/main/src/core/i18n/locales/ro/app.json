@@ -59,7 +59,8 @@
       "rollup": {
         "empty": "Nu message threads yet for this campaign.",
         "noMessages": "Nu messages yet.",
-        "loadError": "We couldn't load the message threads."
+        "loadError": "We couldn't load the message threads.",
+        "notTold": "Încă nu a fost înștiințat. Mesajele merg în conversația directă."
       },
       "relationship": {
         "inboxTitle": "Mesaje",
@@ -2912,6 +2913,73 @@
           "locked": "Blocat de când brieful a fost trimis."
         },
         "otherWork": "Lucrează la o altă campanie, {from} – {to}"
+      },
+      "footage": {
+        "title": "{name} · material",
+        "close": "Închide",
+        "submittedLine": "Material trimis {when} · Clipuri: {count}",
+        "loadFailed": "Materialul nu a putut fi încărcat.",
+        "retry": "Încearcă din nou",
+        "allApproved": "Toate clipurile sunt aprobate.",
+        "filters": {
+          "label": "Filtrează clipurile",
+          "all": "Toate secțiunile · {count}",
+          "amended": "Modificate de creator · {count}",
+          "refilm": "De refilmat · {count}",
+          "unreviewed": "Nerevizuite · {count}"
+        },
+        "none": "Niciun clip nu se potrivește cu acest filtru.",
+        "kind": {
+          "hook": "Hook {code}",
+          "line": "Replica {code}",
+          "broll": "B-roll {code}"
+        },
+        "state": {
+          "empty": "Niciun clip",
+          "uploaded": "De revizuit",
+          "refilm_asked": "S-a cerut refilmarea",
+          "approved": "Aprobat"
+        },
+        "changed": "Brief modificat de la încărcare",
+        "scripted": "Așa cum a fost trimis",
+        "field": {
+          "audio": "Vorbit",
+          "overlay": "Text pe ecran"
+        },
+        "noScript": "Nu există text pentru această secțiune.",
+        "play": "Redă",
+        "cannotPlay": "Acest browser nu poate reda acest clip. Descarcă-l.",
+        "said": "Ce s-a spus de fapt",
+        "yourNote": "Nota ta:",
+        "approve": "Aprobă",
+        "refilm": "Cere refilmarea",
+        "download": "Descarcă",
+        "noClip": "Pentru această secțiune nu s-a încărcat niciun clip.",
+        "errors": {
+          "generic": "Nu a mers. Încearcă din nou.",
+          "noteRequired": "Spune-i creatorului ce să schimbe.",
+          "noteTooLong": "Nota este prea lungă.",
+          "decided": "Pentru acest clip s-a decis deja.",
+          "changed": "Creatorul a înlocuit acest clip. Redeschide materialul pentru a-l vedea pe cel nou.",
+          "notSubmitted": "Creatorul nu a trimis încă materialul."
+        },
+        "refilmDialog": {
+          "title": "Cere refilmarea",
+          "body": "Creatorul este înștiințat și încarcă o nouă filmare a acestui clip.",
+          "note": "Ce trebuie schimbat?",
+          "cancel": "Anulează",
+          "send": "Trimite cererea"
+        },
+        "label": "Material",
+        "chip": {
+          "notStarted": "Neînceput",
+          "uploading": "Se încarcă {filled} din {slots}",
+          "submitted": "Trimis",
+          "refilm": "S-a cerut refilmarea",
+          "approved": "Material aprobat"
+        },
+        "review": "Revizuiește materialul",
+        "counts": "{approved} din {slots} aprobate · de refilmat: {refilm}"
       }
     },
     "clientAccess": {

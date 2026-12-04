@@ -68,6 +68,7 @@ final class BoardCardResource extends JsonResource
                 ...(($client = WaveScriptProgress::clientAnswerFor($request, $card->assignment?->creator_id)) === null ? [] : ['client_answer' => $client]),
                 // PL-6.2 F4 — the brief was sent (and not declined): the agency's chip reads "Confirmed". Flag on and a sent brief only.
                 ...($assignment !== null && HandoffBriefMarker::sent($request, (int) $assignment->campaign_id, (int) $assignment->id) ? ['brief_sent' => true] : []),
+                ...($assignment !== null && ($footage = HandoffBriefMarker::footage($request, (int) $assignment->campaign_id, (int) $assignment->id)) !== null ? ['footage' => $footage] : []),
             ],
             // PL-1.2 — the label on a wave board's cards: present ONLY when the card's column is a wave column
             // (it carries a stage key) and the assignment is still at the invite stage. Absent on a normal board and
