@@ -5,6 +5,7 @@
  */
 
 import { creatorFixtureFor } from './l2-fixtures.mjs'
+import { walkNow } from './freeze-clock.mjs'
 
 export const ASSIGNMENT = '01HASSIGNMENT0000000001'
 export const JOB = '01HJOB0000000000000000001'
@@ -12,7 +13,7 @@ export const JOB = '01HJOB0000000000000000001'
 export const JOB_BRAND_LOCKED = '01HJOB0000000000000000002'
 
 const iso = (days, hours = 0) =>
-  new Date(Date.now() + days * 86_400_000 + hours * 3_600_000).toISOString()
+  new Date(walkNow() + days * 86_400_000 + hours * 3_600_000).toISOString()
 
 function creator(status) {
   const incomplete = status === 'incomplete'

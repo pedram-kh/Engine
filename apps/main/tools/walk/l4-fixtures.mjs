@@ -5,6 +5,8 @@
  * Fixture text avoids the vocabulary the chunk bans. Dev tool only.
  */
 
+import { walkNow } from './freeze-clock.mjs'
+
 export const AGENCY = '01HWALKAGENCY000000000000'
 const API = `/api/v1/agencies/${AGENCY}`
 
@@ -20,7 +22,7 @@ const pager = (total, perPage = 25) => ({
 const links = { first: null, last: null, prev: null, next: null }
 
 /** An ISO time `days` days before now. */
-const ago = (days) => new Date(Date.now() - days * 86_400_000).toISOString()
+const ago = (days) => new Date(walkNow() - days * 86_400_000).toISOString()
 
 // ── Roster ────────────────────────────────────────────────────────────────────────────────
 const ROSTER = [

@@ -13,6 +13,7 @@
 export const AGENCY = '01HWALKAGENCY000000000000'
 export const DETAIL_ID = '01HCAMPAIGN00000000000001'
 
+import { walkDate, walkNow } from './freeze-clock.mjs'
 import { L4_REAL_PAGES, brandResource, l4FixtureFor } from './l4-fixtures.mjs'
 
 const MESSAGES_NAMES = 'messages.inbox,messages.thread'
@@ -158,7 +159,7 @@ export const CAMPAIGNS = CAMPAIGN_ROWS.map((row, i) => campaignFixture(i, row))
 
 /** Local date `n` days from today as YYYY-MM-DD (the page counts days from the local date). */
 export function daysFromToday(n) {
-  const d = new Date()
+  const d = walkDate()
   d.setDate(d.getDate() + n)
   const pad = (v) => String(v).padStart(2, '0')
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
@@ -212,7 +213,7 @@ export const DISCOVER_CREATORS = CREATOR_ROWS.map(
 
 /** An ISO time `days` days and `minutes` minutes before now (inbox dates are relative). */
 function ago(days, minutes = 0) {
-  return new Date(Date.now() - days * 86_400_000 - minutes * 60_000).toISOString()
+  return new Date(walkNow() - days * 86_400_000 - minutes * 60_000).toISOString()
 }
 
 const THREADS = [

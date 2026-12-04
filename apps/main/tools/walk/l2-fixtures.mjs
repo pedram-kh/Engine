@@ -5,11 +5,12 @@
  */
 
 import { fixtureFor } from './l3-fixtures.mjs'
+import { walkNow } from './freeze-clock.mjs'
 
 export const CREATOR_AGENCY = '01HWALKAGENCY000000000000'
 
 const ago = (days, minutes = 0) =>
-  new Date(Date.now() - days * 86_400_000 - minutes * 60_000).toISOString()
+  new Date(walkNow() - days * 86_400_000 - minutes * 60_000).toISOString()
 
 const AGENCIES = [
   [

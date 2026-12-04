@@ -46,6 +46,8 @@ Nothing was weakened; tests were added until each gate had teeth, or the mutatio
 
 | N1 | the signed link is written into the download audit row | CAUGHT: `no signed link is ever written to the log, the audit table, a notification or a stored row` |
 
+| W1 | the walk freezes the global node `Date` again (the 2^31 ms time bomb) | CAUGHT: `walk-clock.spec.ts` "the global Date stays the real clock" (expected 1794222000000 to be >= 1796396967760) |
+
 ## Carry-over row 109 (API part)
 
 | id    | mutation                                                                                  | result                                                                              |
