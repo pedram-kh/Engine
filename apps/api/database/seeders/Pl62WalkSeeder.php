@@ -8,11 +8,19 @@ use App\Modules\Agencies\Models\Agency;
 use App\Modules\Boards\Services\BoardService;
 use App\Modules\Brands\Models\Brand;
 use App\Modules\Campaigns\Enums\AssignmentStatus;
+use App\Modules\Campaigns\Enums\CampaignApplicationStatus;
 use App\Modules\Campaigns\Models\Campaign;
 use App\Modules\Campaigns\Models\CampaignAssignment;
+use App\Modules\Creators\Enums\BlockType;
+use App\Modules\Creators\Enums\Kind;
+use App\Modules\Creators\Features\CampaignBrandExclusivityEnabled;
 use App\Modules\Creators\Models\Creator;
+use App\Modules\Creators\Models\CreatorAvailabilityBlock;
 use App\Modules\Identity\Models\User;
+use App\Modules\Portal\Enums\ShareSection;
 use App\Modules\Portal\Features\PortalEnabled;
+use App\Modules\Portal\Models\ClientPerson;
+use App\Modules\Portal\Services\ClientSharingService;
 use App\Modules\Strategy\Features\CreatorsScriptsEnabled;
 use App\Modules\Strategy\Features\HandoffEnabled;
 use App\Modules\Strategy\Features\StrategyEnabled;
@@ -23,6 +31,7 @@ use App\Modules\Strategy\Handoff\HandoffSweeper;
 use App\Modules\Strategy\Models\WaveCreator;
 use App\Modules\Strategy\Models\WaveScript;
 use App\Modules\Strategy\Models\WaveScriptHook;
+use App\Modules\Strategy\Models\WaveUsp;
 use App\Modules\Strategy\Services\ClientActor;
 use App\Modules\Strategy\Services\ClientAnswerService;
 use App\Modules\Strategy\Services\ScriptHookService;
@@ -53,6 +62,8 @@ use RuntimeException;
  * - Oskar: brief SENT, not opened.        - Emil: VIEWED, not acknowledged.        - Filip: ACKNOWLEDGED.
  * - Zuzana: OVERDUE (the acknowledge date passed; the sweeper has told her and the agency).
  * - Peter: DECLINED (with a reason).      - Dana: UPDATE PENDING (she viewed the brief; a new approved script version was approved after it).
+ * Walk fixes (F11): Bruno (held open-ended: BLOCK), Clara (hold ends before film-by: WARN), Dario (own hard block: WARN), Vera (applied, then invited),
+ * Leo (not selected), Mira (declined, then invited again), a second wave "Scripts Wave 2" shared with the client.
  * Every creator signs in with the walk password. Undo with {@see Pl62WalkCleanupSeeder}.
  */
 final class Pl62WalkSeeder extends Seeder
@@ -144,7 +155,95 @@ final class Pl62WalkSeeder extends Seeder
             CampaignWorkEntry::place($slots['hana'][1]->id, $row->id, CarbonImmutable::today()->addDays(3), CarbonImmutable::today()->addDays(20));
         }
 
+        $this->walkFixes($agency, $brand, $wave, $campaign, $admin, $sk);
+
         $this->say('PL-6.2 walk data: Hana ready (+ an entry from another agency); Ivana ready (Slovak text missing); Oskar sent; Emil viewed; Filip acknowledged; Zuzana overdue; Peter declined; Dana viewed, update pending. Every account uses the walk password.');
+    }
+
+    /**
+     * Walk fixes (F11): the states Pedram's walk needed and the first seed did not have.
+     *  - Bruno: ready, but held EXCLUSIVELY by another brand with no end date: the send is refused (the BLOCK).
+     *  - Clara: ready, held exclusively with an end date BEFORE film-by: the send asks to be confirmed (the WARN).
+     *  - Dario: ready, with a hard block of his own inside the filming dates: the send asks to be confirmed (the other WARN).
+     *  - Vera: applied, then the agency invited her directly (C2: the invite answers the application).
+     *  - Leo: invited, accepted, then told "not selected".   - Mira: declined her invitation, then was invited again (re-invited).
+     *  - "Scripts Wave 2": a second wave of Bolt Food, shared with the client (Anna and Ben, who already have access).
+     */
+    private function walkFixes(Agency $agency, Brand $brand, Wave $wave, Campaign $campaign, User $admin, string $sk): void
+    {
+        $this->flagsOn();
+        $legacy = new Pl32WalkSeeder;
+        $other = Brand::query()->where('agency_id', $agency->id)->where('name', 'Bolt Snacks')->firstOrFail();
+        $offer = ['agreed_fee_minor_units' => 90_000, 'agreed_fee_currency' => 'EUR'];
+        $assignmentOf = static fn (Creator $c): CampaignAssignment => CampaignAssignment::query()->withoutGlobalScopes()->where('campaign_id', $campaign->id)->where('creator_id', $c->id)->firstOrFail();
+
+        // The three "ready" creators: the same road as the first eight (invited through the endpoint, accepted by her, approved, one script).
+        $ready = function (string $local, string $name) use ($legacy, $agency, $brand, $wave, $campaign, $admin, $sk, $offer, $assignmentOf): Creator {
+            $creator = $legacy->creator($agency, $admin, $local, $name, 'SK', ['lifestyle']);
+            $this->call_($admin, 'POST', "/api/v1/agencies/{$agency->ulid}/campaigns/{$campaign->ulid}/assignments", ['creator_id' => $creator->ulid] + $offer);
+            app(WaveCreatorService::class)->add($brand, $wave, $admin, $sk, [$creator->ulid], null);
+            $this->call_(User::query()->findOrFail($creator->user_id), 'POST', "/api/v1/creators/me/assignments/{$assignmentOf($creator)->ulid}/accept");
+            $slot = WaveCreator::query()->withoutGlobalScopes()->where('wave_id', $wave->id)->where('creator_id', $creator->id)->firstOrFail();
+            app(ClientAnswerService::class)->creator($brand, $wave, $slot->ulid, 'approved', ClientActor::agency($admin, 'The client said yes by phone (walk data).'));
+            $this->approvedScript($brand, $wave, $admin, $slot, true);
+
+            return $creator;
+        };
+        $bruno = $ready('bruno', 'Bruno Held-Open');
+        $clara = $ready('clara', 'Clara Held-Short');
+        $dario = $ready('dario', 'Dario Away');
+
+        // A hold is a selected assignment on ANOTHER campaign whose exclusive list names Bolt Food. No end date: open-ended (BLOCK).
+        // An end date before the film-by date: the WARN. (The hold comes from the other campaign, never from this wave.)
+        $hold = function (Creator $creator, string $name, ?string $endsOn) use ($agency, $other, $brand, $admin): void {
+            $deal = Campaign::factory()->active()->create([
+                'agency_id' => $agency->id, 'brand_id' => $other->id, 'created_by_user_id' => $admin->id, 'name' => $name, 'exclusivity_ends_on' => $endsOn,
+            ]);
+            DB::table('campaign_exclusive_brands')->insert(['campaign_id' => $deal->id, 'brand_id' => $brand->id, 'created_at' => now(), 'updated_at' => now()]);
+            CampaignAssignment::factory()->create([
+                'agency_id' => $agency->id, 'brand_id' => $other->id, 'campaign_id' => $deal->id, 'creator_id' => $creator->id, 'status' => AssignmentStatus::Contracted,
+            ]);
+        };
+        $hold($bruno, 'Snacks exclusive deal (open-ended)', null);
+        $hold($clara, 'Snacks exclusive deal (ends in ten days)', CarbonImmutable::today()->addDays(10)->toDateString());
+
+        // Dario: his own hard block across the filming-to-upload days (the default dates of the wave).
+        $film = CarbonImmutable::parse((string) $wave->fresh()->go_live_on)->subDays(15);
+        CreatorAvailabilityBlock::query()->create([
+            'creator_id' => $dario->id, 'starts_at' => $film->subDays(2)->startOfDay(), 'ends_at' => $film->addDays(30)->endOfDay(), 'is_all_day' => true,
+            'kind' => Kind::Vacation, 'block_type' => BlockType::Hard, 'reason' => 'Holiday (walk data)', 'assignment_id' => null, 'is_recurring' => false,
+        ]);
+
+        // Vera (C2): she applied (pending), then the agency invited her directly. The invite answers the application.
+        $vera = $legacy->creator($agency, $admin, 'vera', 'Vera Applied-Then-Invited', 'SK', ['lifestyle']);
+        $legacy->applied($campaign, $vera, CampaignApplicationStatus::Pending);
+        $this->call_($admin, 'POST', "/api/v1/agencies/{$agency->ulid}/campaigns/{$campaign->ulid}/assignments", ['creator_id' => $vera->ulid] + $offer);
+
+        // Leo: invited, accepted, in the wave, then told he was not selected.
+        $leo = $legacy->creator($agency, $admin, 'leo', 'Leo Not-Selected', 'SK', ['lifestyle']);
+        $this->call_($admin, 'POST', "/api/v1/agencies/{$agency->ulid}/campaigns/{$campaign->ulid}/assignments", ['creator_id' => $leo->ulid] + $offer);
+        app(WaveCreatorService::class)->add($brand, $wave, $admin, $sk, [$leo->ulid], null);
+        $this->call_(User::query()->findOrFail($leo->user_id), 'POST', "/api/v1/creators/me/assignments/{$assignmentOf($leo)->ulid}/accept");
+        $leoSlot = WaveCreator::query()->withoutGlobalScopes()->where('wave_id', $wave->id)->where('creator_id', $leo->id)->firstOrFail();
+        $this->call_($admin, 'POST', "/api/v1/agencies/{$agency->ulid}/brands/{$brand->ulid}/waves/{$wave->ulid}/strategy/creators/{$leoSlot->ulid}/not-selected", ['note' => 'Thank you, we went another way (walk data).']);
+
+        // Mira: invited, declined, then invited again (the agency's re-offer): her card reads "Declined, then re-invited".
+        $mira = $legacy->creator($agency, $admin, 'mira', 'Mira Re-Invited', 'SK', ['lifestyle']);
+        $this->call_($admin, 'POST', "/api/v1/agencies/{$agency->ulid}/campaigns/{$campaign->ulid}/assignments", ['creator_id' => $mira->ulid] + $offer);
+        app(WaveCreatorService::class)->add($brand, $wave, $admin, $sk, [$mira->ulid], null);
+        $this->call_(User::query()->findOrFail($mira->user_id), 'POST', "/api/v1/creators/me/assignments/{$assignmentOf($mira)->ulid}/decline", ['reason' => 'Not this month (walk data).']);
+        $this->call_($admin, 'POST', "/api/v1/agencies/{$agency->ulid}/campaigns/{$campaign->ulid}/assignments", ['creator_id' => $mira->ulid] + $offer);
+
+        // A SECOND wave of Bolt Food, shared with the client (Anna and Ben see it beside the first).
+        $second = Wave::factory()->forBrand($agency->id, $brand->id)->withMarkets([['name' => 'Slovakia', 'code' => 'SK', 'countries' => ['SK']]])
+            ->create(['name' => 'Scripts Wave 2', 'go_live_on' => CarbonImmutable::today()->addDays(70)->toDateString(), 'created_by_user_id' => $admin->id]);
+        WaveUsp::factory()->create(['wave_id' => $second->id, 'agency_id' => $agency->id, 'title' => 'Second wave: free delivery']);
+        app(ClientSharingService::class)->setSection($brand, $second, $admin, ShareSection::Usps, null, true);
+
+        // Working client access: the portal key exists, and BOTH people (Anna and Ben) are active. A person is activated by her first
+        // sign-in; the walk skips that step so a code to Anna works from the first try.
+        DB::table('client_people')->where('brand_id', $brand->id)->where('status', 'invited')->whereIn('email_normalized', [Pl42WalkSeeder::ANNA, Pl42WalkSeeder::BEN])
+            ->update(['status' => ClientPerson::STATUS_ACTIVE, 'activated_at' => now()]);
     }
 
     /** One approved script with English text (and Slovak unless asked not to), sent to the client and approved. */
@@ -152,6 +251,8 @@ final class Pl62WalkSeeder extends Seeder
     {
         $script = app(ScriptService::class)->create($brand, $wave, $admin, $slot->ulid);
         $this->writeHooks($brand, $wave, $admin, $script, 'Lunch for the whole floor, in ten minutes'.$suffix, $slovak ? 'Obed pre celé poschodie, za desať minút'.$suffix : null);
+        // "The overall setting of the video": it travels in the version that is sent, so it must be written BEFORE the send.
+        app(ScriptService::class)->updateBrief($brand, $wave, $admin, $script->ulid, ['setting' => 'A kitchen at lunchtime, daylight, phone and a delivery bag on the counter'.$suffix], $script->refresh()->brief_revision);
         $version = app(ScriptVersionService::class)->send($brand, $wave, $admin, $script->ulid);
         app(ClientAnswerService::class)->script($brand, $wave, $script->ulid, $version->number, 'approved', ClientActor::agency($admin, 'The client said yes by phone (walk data).'));
 
@@ -188,11 +289,11 @@ final class Pl62WalkSeeder extends Seeder
         $this->flagsOn();
     }
 
-    /** The five flags, on in this throwaway database (re-armed because a request or a processed job can flush an in-memory store). */
+    /** The five flags (and brand exclusivity, which the BLOCK and the WARN need), on in this throwaway database (re-armed because a request or a processed job can flush an in-memory store). */
     private function flagsOn(): void
     {
         Feature::flushCache();
-        foreach ([WavesEnabled::NAME, StrategyEnabled::NAME, CreatorsScriptsEnabled::NAME, PortalEnabled::NAME, HandoffEnabled::NAME] as $flag) {
+        foreach ([WavesEnabled::NAME, StrategyEnabled::NAME, CreatorsScriptsEnabled::NAME, PortalEnabled::NAME, HandoffEnabled::NAME, CampaignBrandExclusivityEnabled::NAME] as $flag) {
             Feature::activate($flag);
         }
     }

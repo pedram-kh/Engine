@@ -115,3 +115,43 @@ it('refuses the databases named catalyst and catalyst_demo (source pin)', functi
         expect($source)->toContain("'catalyst'")->and($source)->toContain("'catalyst_demo'")->and($source)->toContain("['local', 'testing']");
     }
 });
+
+it('F11: the walk fixes: a BLOCK, two WARNs, applied-then-invited, not selected, re-invited, a second shared wave, working client access', function (): void {
+    $this->seed(Pl62WalkSeeder::class);
+    $agency = Agency::query()->where('slug', Pl32WalkSeeder::AGENCY_A_SLUG)->firstOrFail();
+    $brand = Brand::query()->where('agency_id', $agency->id)->where('name', 'Bolt Food')->firstOrFail();
+    $wave = Wave::query()->where('agency_id', $agency->id)->where('name', 'Scripts Wave 1')->firstOrFail();
+    $admin = User::query()->where('email', Pl32WalkSeeder::ADMIN_EMAIL)->firstOrFail();
+    foreach (['waves_enabled', 'strategy_enabled', 'creators_scripts_enabled', 'portal_enabled', 'handoff_enabled', 'campaign_brand_exclusivity_enabled'] as $flag) {
+        Feature::activate($flag);
+    }
+    $slotOf = function (string $local) use ($wave): string {
+        $creator = DB::table('creators')->whereIn('user_id', User::query()->where('email', $local.Pl32WalkSeeder::DOMAIN)->select('id'))->value('id');
+
+        return (string) DB::table('wave_creators')->where('wave_id', $wave->id)->where('creator_id', $creator)->value('ulid');
+    };
+    $preview = fn (string $local) => Pl61Current::test()->actingAs($admin)->getJson("/api/v1/agencies/{$agency->ulid}/brands/{$brand->ulid}/waves/{$wave->ulid}/strategy/creators/{$slotOf($local)}/brief/preview")->assertOk()->json('data');
+
+    // BLOCK (held with no end date), WARN (hold ends before film-by), WARN (his own hard block), and a plain ready one with none.
+    expect($preview('bruno')['blocked'])->not->toBeNull();
+    expect($preview('clara')['blocked'])->toBeNull()->and(array_column($preview('clara')['warnings'], 'code'))->toContain('exclusive_hold_ends_before_film');
+    expect($preview('dario')['blocked'])->toBeNull()->and(array_column($preview('dario')['warnings'], 'code'))->toContain('blocked_dates');
+    expect($preview('hana')['blocked'])->toBeNull()->and($preview('hana')['warnings'])->toBe([]);
+
+    // The overall setting of the video is written on every approved script.
+    expect($preview('hana')['scripts'][0])->toHaveKey('number');
+    expect((int) DB::table('wave_scripts')->whereNotNull('setting')->count())->toBeGreaterThanOrEqual(8);
+
+    // Vera: applied, then invited (one assignment, the application settled). Leo: not selected. Mira: declined, then invited again.
+    $assignment = fn (string $local) => DB::table('campaign_assignments')->whereIn('creator_id', DB::table('creators')->whereIn('user_id', User::query()->where('email', $local.Pl32WalkSeeder::DOMAIN)->select('id'))->select('id'))->where('campaign_id', $wave->campaign_id);
+    expect($assignment('vera')->count())->toBe(1)->and($assignment('vera')->value('status'))->toBe('invited');
+    expect(DB::table('campaign_applications')->whereIn('creator_id', DB::table('creators')->whereIn('user_id', User::query()->where('email', 'vera'.Pl32WalkSeeder::DOMAIN)->select('id'))->select('id'))->value('status'))->toBe('accepted');
+    expect($assignment('leo')->value('status'))->toBe('cancelled')->and($assignment('leo')->value('cancelled_reason'))->toBe('not_selected');
+    expect($assignment('mira')->value('status'))->toBe('invited')->and((bool) $assignment('mira')->value('previously_declined'))->toBeTrue();
+
+    // A second wave of the brand, shared with the client; and the client can really sign in: the portal key and two people with access.
+    $second = Wave::query()->where('agency_id', $agency->id)->where('name', 'Scripts Wave 2')->firstOrFail();
+    expect(DB::table('wave_client_shares')->where('wave_id', $second->id)->count())->toBeGreaterThan(0);
+    expect(DB::table('brand_portals')->where('brand_id', $brand->id)->count())->toBe(1)
+        ->and(DB::table('client_people')->where('brand_id', $brand->id)->where('status', 'active')->count())->toBe(2);
+});
