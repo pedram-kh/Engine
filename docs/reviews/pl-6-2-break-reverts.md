@@ -29,3 +29,18 @@ Date: 2026-12-03. Method: for each gate the code (never the test) is broken on p
 - **Decline: the row locks on the slot, the assignment and the brief inside the decline transaction.** Each was removed in turn (`slot`, `assignment`, `brief`); `h7b RACE: two declines at the same moment` stayed green every time. The reason is that decline runs inside the wave lock (`WaveCreatorGuard::transaction`), which already makes two declines of one brief take turns; the three row locks are not proven necessary by any test. They are kept as the stated order (wave, slot, assignment, brief) so that a later change that lets decline run without the wave lock does not silently lose the order. **Not proven: that any of the three is needed today.** The lock that is proven for decline is the wave lock (by the race test passing and by the idempotent second decline writing one audit row).
 - Plants of the remaining lock-proof tests (h9a PROBE on the wave, h9b HOLD, h9c RACE of one slot and of two brands) were not each broken separately: the creator-row and user-row plants above turn the h9 group red; a plant of the wave lock itself was **not run**.
 - **Not run (no planted break-revert in this stage):** the brief allow-list canary `Pl62BriefCanaryTest` (G8), roles (G9), the Q3 and Q2 checks in `Pl62ChecksTest` (G10), no free text in audit, notifications and mails (G11), the channel and preference tests (G13), the route-key drivers, the walk seeder test and the 24-locale parity tests. The parity test and the route-key contract test did go red on their own while the build was fixed (see the review file), which is evidence that they bite, not a plant.
+
+## Close-out round (2026-12-04): plants for the last fixes
+
+Each line: what was broken on purpose, which check went red, and that it was put back.
+
+| Change                                                 | Plant                                                           | Went red                                                                         | Put back |
+| ------------------------------------------------------ | --------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------- |
+| A3 the "not told" line on the agency thread view       | the zero-or-one list always empty                               | `AgencyRelationshipThreadView.notTold.spec.ts` (shows the line, composer stays)  | yes      |
+| Walk data turn the unified Messages inbox on           | `MessagesV2InboxEnabled` removed from `Pl62WalkSeeder::flagsOn` | `Pl62WalkSeederTest` F11                                                         | yes      |
+| H8 the creator brief route is closed with the flag off | `CreatorBriefPage.vue`: `features?.handoff === true \|\| true`  | `CreatorBriefPage.spec.ts` "flag off: the brief page is closed"                  | yes      |
+| H8 the route is in the walk tool's list                | key renamed to `creator.assignment.briefX`                      | `walk-new-routes.spec.ts` (three tests: listed, real route, tolerates the id)    | yes      |
+| H8 the list names its flag-off proof                   | proof name changed in `new-routes.mjs`                          | `walk-new-routes.spec.ts` "has its flag-off proof in a spec that is not skipped" | yes      |
+| A1 to A6 and G8, 0.3                                   | see `pl-6-2-review.md`, "Second walk"                           | red as recorded there                                                            | yes      |
+
+Not plant-proved: the `compare` function of `walk.mjs` (a script that starts a server; only the id matcher has a test), and the `for_wave` clause in `untoldCreatorIds` (defensive; data cannot reach it).

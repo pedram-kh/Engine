@@ -1,6 +1,8 @@
-# PL-6.2 review: sending the brief (Stage 1, backend)
+# PL-6.2 review: sending the brief (Stage 1 backend, Stage 2 web, two walks)
 
-Date: 2026-12-03. Branch `pl`. Stage 2 (web) is not built. Plan: `pl-6-2-plan.md` (the top section says what the rulings changed). Plants: `pl-6-2-break-reverts.md`. Migrations: `pl-6-2-migration-rehearsal.md`.
+Dates: Stage 1 2026-12-03; Stage 2 and both walks 2026-12-03 to 2026-12-04. Branch `pl`. Plan: `pl-6-2-plan.md` (the top section says what the rulings changed). Plants: `pl-6-2-break-reverts.md`. Migrations: `pl-6-2-migration-rehearsal.md`. Design: `pl-6-2-design-differences.md`. Sprint record: `production-line-sprints.md`, section "PL-6.2 closed".
+
+The first part of this file is the Stage 1 record as written then; Stage 2 and the two walks follow it under "Stage 2".
 
 ## One line per finished step
 
@@ -23,7 +25,7 @@ Date: 2026-12-03. Branch `pl`. Stage 2 (web) is not built. Plan: `pl-6-2-plan.md
 - [ ] Runbook: one new scheduled command, `handoff:sweep` (safe on more than one server; `--dry-run` counts only).
 - [ ] The 24 locales of the new copy are machine-written: native reading before release.
 - [ ] Behaviour change for agencies: after the send the client's answer on that creator and on the sent script versions is locked; a decline moves the card to Dropped.
-- [ ] Linux walk baselines are NOT re-recorded in this stage; the new creator routes are SPA-less in Stage 1 (H8 allow-list is Stage 2).
+- [x] Linux walk baselines are NOT re-recorded in this stage; the new creator route (`creator.assignment.brief`) is in `apps/main/tools/walk/new-routes.mjs` with a reason, and `tests/unit/architecture/walk-new-routes.spec.ts` checks it (see Stage 2, H8).
 
 ## What the build found (all fixed in this stage)
 
@@ -44,3 +46,56 @@ Three jobs were red, all for the same reason: **I ran only `tests/Feature/Module
 - Resend is rate-limited with `Cache::add` for 600 s (a cache, not a table).
 - The walk seeder cleanup leaves creators, scripts and card columns in place (it removes hand-off rows, entries, notifications and audit rows).
 - Not run locally: the whole suites (CI runs them); a native read of the locales; browsers (no web in this stage). Branch rulesets not read.
+
+# Stage 2 (web) and the two walks
+
+## What Stage 2 built
+
+The Send dialog and the brief row on the wave creator card (state chip, reasons, actions); "Dates for creators" and "Notes for creators" on the wave; the agency rule in Settings; Send again, Send update, Change dates; the creator brief page (viewed, acknowledge, decline with a reason and a confirmation, the "updated" mark); the "Confirmed" wording for the creator; the calendar entry; the agency-side reading of another agency's entry; the quiet "not told" line and writing to an accepted-but-not-told applicant. Commits: `546f3dfc` (types), `114976e5` (agency), `d3875614` (messaging and calendars), `b571e56a` (creator), `ab364cb4` (presenters and seeder), `02d53698` (record, Playwright suite, CI step).
+
+## Part 0: the wrong ruling (staff could send)
+
+Stage 1 had built Send open to every role that manages creators. The ruling is **admin and manager only**. Fixed in `81ee3038`: Send, Send again, Send update and Change dates use the `handoffCreators` ability; staff get 403 and still read the status and the preview. The decline reason is returned to admin and manager only. Plant-proved (`Pl62RolesTest`); the Playwright test "staff cannot send" checks both the API (403 or 404) and the page (no Send button, the state chip still shown).
+
+## First walk (Pedram, 2026-12-03) and its fixes F1 to F12
+
+Fixes in `0d7b20f2`, `a9d8be37`, `0718157e`, `11d9975f`:
+
+- F1 the creator calendar shows ONE entry for the brief, named, and it opens the brief; F2 the agency is told, as information, when a creator is working on another campaign; F3 the board drawer has a Detail tab for a wave hand-off; F4 "Confirmed", "Declined", "Not selected" on the card, the board and the Creators tab; F5 no Payments tab on a wave campaign; F6 the movement history reads in plain words; F7 messaging (list the not-told applicant, count only people's messages, offer the wave filters); F8 the brief page shows the setting and no time-zone line; F9 the overdue mail; F10 Copy link and Send email say why they do nothing when the portal address is unset; F11 the walk seed gains a block, two warnings, applied-then-invited, not selected, re-invited, a second shared wave and working client access; F12 UI locations.
+
+## Second walk (Pedram, 2026-12-04) and its fixes A1 to A6
+
+Everything passed except these, fixed in `bac8c415`:
+
+- A1 "Working on another campaign, <dates>" is a blue information box with a calendar icon in the Send dialog, on the card and in the drawer. Blue means information, amber means a warning with "Send anyway", red means refusal; the three stay distinct.
+- A2 the main Messages page did not list a conversation with an accepted-but-not-told applicant when the wave campaign was chosen in the filter. **Cause:** that applicant's conversation is a direct (relationship) thread, and the campaign filter hid every direct thread; the campaign facet and the roll-up only knew assignment threads. Now `MessageInboxQuery::untoldCreatorIds` lets the direct thread of an untold creator of the chosen wave campaign through (and under "Direct"). A thread with no human message still does not appear (the Q2 rule is kept).
+- A3 the agency's thread shows "This creator has not been told they were accepted." above the composer. **Found in the third pass (2026-12-04, browser):** the first version of A3 was put in `RelationshipThreadView.vue`, which is the CREATOR's thread view; the agency uses `AgencyRelationshipThreadView.vue`. The Vitest test passed because it mounted the wrong component, and no browser test had looked at the agency page. Moved to the agency view; the creator's view is back to what it was; a spec on the agency view plant-proves it (`AgencyRelationshipThreadView.notTold.spec.ts`), and the Playwright test F7 reads it on the main Messages page at 1600 and 390.
+- A4 one confirmed creator (Oskar) is also on the SECOND agency's roster, so that agency can be seen reading "Working on another campaign" with no name.
+- A5 a spec for the untold applicant's row in `CampaignMessagesPanel`.
+- A6 the client-comment marker in the G8 brief canary and the 0.3 untold-applicant canary are plant-proved (the 0.3 canary goes red only when the hidden-from-creator scope is off AND a route tells an existing assignment apart; the `for_wave` clause in `untoldCreatorIds` is defensive and cannot be proven by data).
+
+## Third pass: the browser (Part B, 2026-12-04)
+
+- B1 the Playwright suite `pl62` is now 18 tests (it was 12): "F2" (blue information, Bruno red, Clara and Dario amber), "F1" (one calendar entry, named, opens the brief; agency B sees dates and no name), "F3-F6" (Confirmed, Declined, Not selected; no Payments tab; drawer Detail has no draft, posting or contract words; history has no raw event key), "F7" (Astrid in the campaign Messages tab and in the main Messages list under the campaign filter, under Direct and with no filter; the not-told line), "F8" (setting shown, no zone line, title below the top bar), "F10" (two waves in the portal). They found two real things: A3 was in the wrong component (above), and the walk data did not turn the unified Messages inbox on, so the campaign filter did not exist on the walk stack (`Pl62WalkSeeder` now turns on `messages_v2_inbox_enabled`; the seeder test checks it).
+- B2 every screen at 1600 and 390 was read one by one; the list and what looked wrong are in the final report of this round and in tech-debt rows 104 to 112.
+- B3 (H8) the new creator route is in the walk tool's list with a reason (`apps/main/tools/walk/new-routes.mjs`); `walk.mjs --compare` tolerates exactly the listed ids and reports a listed id that has since entered a baseline; `walk-new-routes.spec.ts` checks that each entry is a real route, has a reason, names a flag-off spec that exists and is not skipped, and is not in a baseline; the flag-off proof is `CreatorBriefPage.spec.ts` ("flag off: the brief page is closed") and the Pest 404 tests. Plants: the page open with the flag off turns the spec red; a misnamed route or a renamed proof turns the architecture spec red. Baselines are not re-recorded. The `compare` function itself is not unit-tested (it lives in a script that starts a server); only the id matcher is.
+
+## What Cursor did not view before the first walk
+
+Before Pedram's first walk Cursor read **5 of the 12 screenshots** of the Stage 2 Playwright run (the cards, the Send dialog with its warning and its language note, the 390 px blocked send and the 390 px brief page). The other seven were taken and checked only for raw i18n keys, not looked at. The walk then found F1 to F12; several of them (one calendar entry per brief, the information line, the drawer, the wording) were visible in screenshots that were not opened. The agency calendar, the Messages page and the drawer had no browser test at all. Since then every screenshot of this pass was opened and read.
+
+## The two commits whose message does not match their content
+
+Found by diffing, not by memory:
+
+- `02d53698` is labelled `docs(reviews)`, but carries the pl62 Playwright suite, its config, its global setup and kit, and the CI job (`.github/workflows/ci.yml`). A reader of the log would not know the CI changed there.
+- `114976e5` is labelled `feat(strategy)`, but also changes `packages/client-view` (the client's answer bar, "locked since the brief was sent"), the notification templates and the key checks in `core/i18n`.
+
+Neither commit is rewritten (history is already pushed in part); this note is the record.
+
+## Honest notes (Stage 2)
+
+- The first draft of the "Messages" proof for Astrid used the campaign filter on a database where the unified inbox was off; the test failed and showed the walk data gap above.
+- Reminders are at-most-once (tech-debt row 104); the "Send again" limit is a cache key (row 105).
+- The brief page title under the sticky bar (Pedram's walk) could not be reproduced in a desktop browser: the bar's bottom is at 65 px and the title's top at 130 px at 390 and at 1600, also after arriving from a scrolled page. It may only happen in the native app, which was not run (row 107). The Playwright test F8 checks the title is below the bar.
+- While running the suite alone the Docker engine was stopped by mistake (a process listening on the mail catcher's port belonged to Docker Desktop and was killed together with the walk stack). Docker was restarted, the containers came back with their data, and nothing was lost; the lesson is to stop the walk stack by the PIDs of the processes it started, not by the ports.

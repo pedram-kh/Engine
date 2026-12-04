@@ -11,13 +11,13 @@ import {
   ids,
   MAIN,
   MANAGER,
-  moveHoldEnd,
   placeHold,
   releaseHold,
   setFlag,
   STAFF,
   strategyBase,
 } from './kit'
+import { signInThroughPage } from '../fixtures/stack'
 
 /**
  * PL-6.2 checks. A real browser against the throwaway database `pl62_e2e` (seeded by Pl62WalkSeeder, all five flags on there).
@@ -196,7 +196,10 @@ test('the cards: every state has its own word, at both widths', async ({ browser
     ).toBeVisible()
     await page.waitForTimeout(400)
     await noRawKeys(page)
-    await page.screenshot({ path: `${SHOTS}/a1-cards-${width}.png`, fullPage: width < 600 })
+    await page
+      .locator(`[data-test="creator-handoff-chip-${s['Zuzana']!.id}"]`)
+      .scrollIntoViewIfNeeded()
+    await page.screenshot({ path: `${SHOTS}/a1-cards-${width}.png`, fullPage: false })
     await ctx.close()
   }
   // A manager sees the reason, staff does not.
@@ -204,6 +207,61 @@ test('the cards: every state has its own word, at both widths', async ({ browser
   expect(staffView['Peter']!.handoff?.decline_reason).toBeUndefined()
   const managerView = await slots(manager)
   expect(managerView['Peter']!.handoff?.decline_reason).toContain('not available')
+})
+
+test('F2: "working on another campaign" is information (blue); the block and the two warns stay red and amber', async ({
+  browser,
+}) => {
+  const s = await slots(admin)
+  const open = async (page: Page, first: string) => {
+    await openStep(page, s[first]!.market)
+    await page.locator(`[data-test="creator-handoff-send-${s[first]!.id}"]`).click()
+    await page.locator('[data-test="handoff-dialog"]').waitFor()
+  }
+  for (const width of [1600, 390]) {
+    // Hana: an entry from another agency only. A blue information line with a calendar icon; no warning, no block.
+    {
+      const [ctx, page] = await ctxFor(browser, admin, width)
+      await expect(async () => {
+        await open(page, 'Hana')
+        await expect(page.locator('[data-test="handoff-other-work"]')).toBeVisible()
+      }).toPass({ timeout: 15_000 })
+      const info = page.locator('[data-test="handoff-other-work"]')
+      await expect(info).toContainText('Working on another campaign')
+      await expect(info).toHaveClass(/text-info/)
+      await expect(info.locator('.mdi-calendar-blank')).toHaveCount(1)
+      await expect(page.locator('[data-test="handoff-blocked"]')).toHaveCount(0)
+      await expect(page.locator('[data-test="handoff-warnings"]')).toHaveCount(0)
+      await expect(page.locator('[data-test="handoff-submit"]')).not.toContainText('Send anyway')
+      expect(await info.innerText()).not.toMatch(/Bright|Walk campaign|Bolt Scripts/)
+      await snap(page, `f2-info-${width}.png`)
+      // The card carries the same line.
+      await page.keyboard.press('Escape')
+      await expect(
+        page.locator(`[data-test="creator-handoff-other-work-${s['Hana']!.id}"]`),
+      ).toHaveClass(/text-info/)
+      await ctx.close()
+    }
+    // Bruno: held exclusively by another brand, open-ended -> red refusal, no send button.
+    {
+      const [ctx, page] = await ctxFor(browser, admin, width)
+      await open(page, 'Bruno')
+      await expect(page.locator('[data-test="handoff-blocked"]')).toHaveClass(/text-error/)
+      await expect(page.locator('[data-test="handoff-warnings"]')).toHaveCount(0)
+      await snap(page, `f2-bruno-block-${width}.png`)
+      await ctx.close()
+    }
+    // Clara: held exclusively until before film-by -> amber, "Send anyway". Dario: his own hard block -> amber too.
+    for (const first of ['Clara', 'Dario']) {
+      const [ctx, page] = await ctxFor(browser, admin, width)
+      await open(page, first)
+      await expect(page.locator('[data-test="handoff-warnings"]')).toHaveClass(/text-warning/)
+      await expect(page.locator('[data-test="handoff-blocked"]')).toHaveCount(0)
+      await expect(page.locator('[data-test="handoff-submit"]')).toContainText('Send anyway')
+      await snap(page, `f2-${first.toLowerCase()}-warn-${width}.png`)
+      await ctx.close()
+    }
+  }
 })
 
 test('block: a creator held exclusively by another brand cannot be sent to, and nothing is written', async ({
@@ -428,7 +486,7 @@ test('the wave: "Dates for creators" and "Notes for creators" save, the settings
     }
     await page.waitForTimeout(400)
     await noRawKeys(page)
-    await page.screenshot({ path: `${SHOTS}/a7-wave-panel-${width}.png`, fullPage: width < 600 })
+    await page.screenshot({ path: `${SHOTS}/a7-wave-panel-${width}.png`, fullPage: false })
     await ctx.close()
   }
   const [sctx, spage] = await ctxFor(browser, staff, 1600)
@@ -511,4 +569,193 @@ test('a normal campaign is unchanged: no brief words, with all five flags on', a
   expect(text).not.toMatch(/ready to send|brief sent|send brief|dates for creators/i)
   await noRawKeys(page)
   await ctx.close()
+})
+
+test('F1: the creator calendar shows ONE entry for the campaign, named, and it opens the brief; another agency sees no name', async ({
+  browser,
+}) => {
+  const oskar = await creator('Oskar')
+  const ulid = await assignmentOf(oskar)
+  const month = new Date().toISOString().slice(0, 7)
+  const from = `${month}-01T00:00:00Z`
+  const to = new Date(Date.now() + 120 * 86_400_000).toISOString().slice(0, 10) + 'T00:00:00Z'
+  const api = await oskar.send('GET', `/creators/me/availability?from=${from}&to=${to}`)
+  const work = (api.json.data as Array<{ attributes: { kind: string } }>).filter(
+    (b) => b.attributes.kind === 'campaign_work',
+  )
+  expect(work).toHaveLength(1) // one entry for the one brief, whatever the number of weeks it spans
+  for (const width of [1600, 390]) {
+    const [ctx, page] = await ctxFor(browser, oskar, width)
+    await page.goto(`${MAIN}/creator/availability`)
+    await page.locator('[data-test="availability-grid"]').waitFor()
+    // The legend shows once the month's entries have loaded (it is only drawn when there is campaign work).
+    await page.locator('[data-test="availability-legend-work"]').waitFor()
+    // The month is drawn as a wash plus an agenda list (the creator app's look); a grid with labelled bars is the older drawing.
+    // Either way the brief is ONE entry, named.
+    const bars = page.locator(
+      '[data-test^="availability-agenda-item-"], [data-test^="availability-bar-"]',
+      { hasText: 'Bolt Scripts Campaign' },
+    )
+    for (let i = 0; i < 4 && (await bars.count()) === 0; i++) {
+      await page.locator('[data-test="cmg-next"]').click()
+      await page.waitForTimeout(500)
+    }
+    // One entry per brief: the bar is a single element with the campaign name and the brand (it may be drawn as one bar per week row).
+    await expect(bars).toHaveCount(1)
+    await expect(bars.first()).toContainText('Bolt Food')
+    await expect(page.locator('[data-test="availability-legend-work"]')).toBeVisible()
+    await expect(page.locator('[data-test="availability-legend-work"]')).toContainText(
+      'Campaign work',
+    )
+    await snap(page, `f1-calendar-${width}.png`)
+    if (width === 1600) {
+      await bars.first().click()
+      await expect(page).toHaveURL(new RegExp(`/creator/assignments/${ulid}/brief$`))
+      await expect(page.locator('[data-testid="creator-brief-title"]')).toBeVisible()
+    }
+    await ctx.close()
+  }
+
+  // Agency B (Oskar is on its roster too): "Working on another campaign", dates, no name of the campaign or the brand.
+  const b = await as('admin@pl32-walk-b.local')
+  for (const width of [1600, 390]) {
+    const [ctx, page] = await ctxFor(browser, b, width)
+    await page.goto(`${MAIN}/roster/${I.creators['Oskar']}`)
+    const card = page.locator('[data-test="creator-detail-availability"]')
+    await card.waitFor()
+    await closeNav(page)
+    await card.scrollIntoViewIfNeeded()
+    await expect(card).toContainText('Working on another campaign')
+    expect(await card.innerText()).not.toMatch(/Bolt|Scripts/)
+    await snap(page, `f1-agency-b-roster-${width}.png`)
+    await ctx.close()
+  }
+})
+
+test('F3-F6: the wave campaign says Confirmed, Declined, Not selected; no Payments tab; the drawer Detail tab and the history are plain', async ({
+  browser,
+}) => {
+  for (const width of [1600, 390]) {
+    const [ctx, page] = await ctxFor(browser, admin, width)
+    await page.goto(`${MAIN}/campaigns/${I.waveCampaign}?tab=creators`)
+    await page.locator('[data-test="campaign-tabs"]').waitFor()
+    await closeNav(page)
+    await expect(page.locator('[data-test="tab-payments"]')).toHaveCount(0)
+    await expect(page.locator('[data-test="tab-drafts"]')).toHaveCount(1)
+    const words = (await page.locator('[data-test^="creators-status-"]').allInnerTexts()).map((t) =>
+      t.trim(),
+    )
+    expect(words).toEqual(expect.arrayContaining(['Confirmed', 'Declined', 'Not selected']))
+    await snap(page, `f4-creators-tab-${width}.png`)
+
+    await page.goto(`${MAIN}/campaigns/${I.waveCampaign}?tab=board`)
+    await page.locator('[data-test^="board-card-"]').first().waitFor()
+    await closeNav(page)
+    const card = page.locator('[data-test^="board-card-"]', { hasText: 'Filip' }).first()
+    await card.scrollIntoViewIfNeeded()
+    await card.click({ timeout: 15_000 })
+    const drawer = page.locator('[data-test="board-card-drawer"]')
+    await drawer.waitFor()
+    await page.locator('[data-test="board-card-drawer-tab-detail"]').click()
+    const detail = (await drawer.innerText()).toLowerCase()
+    for (const gone of [
+      'draft submitted',
+      'posting due',
+      'live verified',
+      'contracted',
+      'posted',
+    ]) {
+      expect(detail).not.toContain(gone)
+    }
+    await expect(page.locator('[data-test="board-card-drawer-wave"]')).toBeVisible()
+    await snap(page, `f3-drawer-detail-${width}.png`)
+
+    await page.locator('[data-test="board-card-drawer-tab-history"]').click()
+    await page.waitForTimeout(500)
+    const history = await drawer.innerText()
+    expect(history).not.toMatch(/wave_creator\.|handoff\.|assignment\.[a-z_]+|\b[a-z]+_[a-z_]+\b/)
+    await snap(page, `f6-drawer-history-${width}.png`)
+    await ctx.close()
+  }
+})
+
+test('F7: Astrid (accepted, not told) is in the campaign Messages tab and in the main Messages list, and her thread says she was not told', async ({
+  browser,
+}) => {
+  // The agency writes to her once, as the Messages page lets it (a direct conversation).
+  const posted = await admin.send(
+    'POST',
+    `/agencies/${I.agency}/creators/${I.creators['Astrid']}/relationship-messages`,
+    { body: 'Hello Astrid, a quick question about your filming dates.' },
+  )
+  expect(posted.status).toBe(201)
+
+  for (const width of [1600, 390]) {
+    const [ctx, page] = await ctxFor(browser, admin, width)
+    await page.goto(`${MAIN}/campaigns/${I.waveCampaign}?tab=messages`)
+    await page.locator('[data-test="campaign-messages-panel"]').waitFor()
+    await closeNav(page)
+    const row = page.locator('[data-test^="thread-row-"]', { hasText: 'Astrid' })
+    await expect(row).toHaveCount(1)
+    await row.scrollIntoViewIfNeeded()
+    await snap(page, `f7-campaign-messages-${width}.png`)
+
+    for (const query of [`campaign=${I.waveCampaign}`, 'direct=1', '']) {
+      await page.goto(`${MAIN}/messages${query === '' ? '' : `?${query}`}`)
+      await page.locator('[data-test="unified-inbox"]').waitFor()
+      await closeNav(page)
+      const inbox = page.locator('[data-test^="inbox-row-"]', { hasText: 'Astrid' })
+      await expect(inbox).toHaveCount(1)
+      await snap(
+        page,
+        `f7-main-messages-${query === '' ? 'all' : query.split('=')[0]}-${width}.png`,
+      )
+    }
+    await page.locator('[data-test^="inbox-row-"]', { hasText: 'Astrid' }).first().click()
+    await expect(page.locator('[data-test="relationship-not-told-line"]')).toHaveText(
+      'This creator has not been told they were accepted.',
+    )
+    await snap(page, `f7-thread-not-told-${width}.png`)
+    await ctx.close()
+  }
+})
+
+test('F8: the creator brief shows the setting and no time-zone line; the title is clear of the top bar', async ({
+  browser,
+}) => {
+  const filip = await creator('Filip')
+  const ulid = await assignmentOf(filip)
+  for (const width of [1600, 390]) {
+    const [ctx, page] = await ctxFor(browser, filip, width)
+    await page.goto(`${MAIN}/creator/assignments/${ulid}/brief`)
+    const title = page.locator('[data-testid="creator-brief-title"]')
+    await title.waitFor()
+    await expect(page.locator('[data-testid="creator-brief-zone"]')).toHaveCount(0)
+    const text = await page.locator('body').innerText()
+    expect(text).not.toMatch(/time ?zone/i)
+    await expect(page.locator('[data-test="brief-script-setting"]').first()).toBeVisible()
+    const bar = await page.locator('[data-test="creator-topbar"]').boundingBox()
+    const top = (await title.boundingBox())!.y
+    expect(top).toBeGreaterThanOrEqual((bar?.y ?? 0) + (bar?.height ?? 0))
+    await snap(page, `f8-brief-${width}.png`)
+    await ctx.close()
+  }
+})
+
+test('F10: the portal shows two waves for Anna, and no raw key', async ({ browser, request }) => {
+  const access = await admin.send('GET', `/agencies/${I.agency}/brands/${I.bolt}/client-access`)
+  const key = String(access.json.meta.portal_url).split('/b/')[1] ?? ''
+  const context = await browser.newContext({
+    baseURL: process.env.PORTAL_ORIGIN ?? 'http://portal.localhost:5175',
+    viewport: { width: 1600, height: 900 },
+  })
+  const page = await context.newPage()
+  await signInThroughPage(page, request, key, 'anna@client.example.test')
+  const names = page.locator('[data-test="home-wave-name"]')
+  await expect(names).toHaveCount(2)
+  expect((await names.allInnerTexts()).sort()).toEqual(['Scripts Wave 1', 'Scripts Wave 2'])
+  await snap(page, 'f10-portal-waves-1600.png')
+  await page.setViewportSize({ width: 390, height: 844 })
+  await snap(page, 'f10-portal-waves-390.png')
+  await context.close()
 })

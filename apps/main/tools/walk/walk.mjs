@@ -34,6 +34,7 @@ import { createServer } from 'vite'
 
 import { AGENCY_ROUTES, agencyPageFor, PROTECTED_AUTH } from './agency-routes.mjs'
 import { JOB_BRAND_LOCKED, l3CreatorFixtures } from './l3-creator-fixtures.mjs'
+import { isAllowedNew } from './new-routes.mjs'
 import { fixtureFor } from './l3-fixtures.mjs'
 
 const HERE = path.dirname(fileURLToPath(import.meta.url))
@@ -687,9 +688,13 @@ function compare(baseline, run) {
   for (const t of run) {
     const b = byId.get(t.id)
     if (!b) {
+      // PL-6.2 H8: a route that is new and listed (with a reason) in new-routes.mjs is not a difference; any other new target is.
+      if (isAllowedNew(t.id)) continue
       problems.push(`${t.id}: not in baseline`)
       continue
     }
+    if (isAllowedNew(t.id))
+      problems.push(`${t.id}: is in the baseline now; remove it from new-routes.mjs`)
     for (const f of FIELDS) {
       if (JSON.stringify(b[f]) !== JSON.stringify(t[f])) {
         problems.push(`${t.id}: ${f} baseline=${JSON.stringify(b[f])} run=${JSON.stringify(t[f])}`)

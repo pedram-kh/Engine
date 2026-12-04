@@ -1340,3 +1340,48 @@ Recorded from Pedram's rulings on `pl-6-1-plan.md`. Built on `pl`; the pushed ti
 - **Lock proofs repaired (list).** Two-connection proofs on PostgreSQL, in `tests/Feature/Modules/LockProofs/LockProofsTest.php` (details, plants and which test is the gate for which lock: `pl-close-out-lock-proofs.md`): (a) PL-1 the wave-to-campaign link race (F2) and the tracker step add; (b) PL-2.2 L5 confirmed real, no change; (c) PL-2.5 B19 and PL-3, three writers that touch several scripts, gated by a probe on `StrategyGuard::lockWave`; (d) PL-4.1 two managers adding the same client person. Not run: the same proofs on production-size data and on staging.
 - **Migration rehearsal on PostgreSQL 17 done:** `pl-pg17-rehearsal.md` (57 PL migrations up, down, up; same locks and the same schema as 16; the Postgres-only tests of the Strategy, Waves, Portal and Handoff folders pass on 17). The statement above, "no race was ever run on PostgreSQL 17", is no longer true for the files listed there; races on production-size data are still not run.
 - **Tech-debt rows touched:** 78 (timing of a listed against an unlisted sign-in request now written down), 85 (the frame P05 exists), 91 (measured), new 101 (orphan image object) and 102 (the `walks` job, one green run).
+
+## PL-6.2 closed locally (2026-12-04): sending the brief
+
+### What was built
+
+The agency sends the brief from the wave: the Send dialog (scripts as the client approved them, three dates, a quiet note about a language the script lacks, a refusal when another brand holds the creator exclusively, a warning with "Send anyway" for a hold that ends before filming or the creator's own blocked dates), Send again, Send update and Change dates (admin and manager only; staff read the state). "Dates for creators" and "Notes for creators" on the wave, and the agency rule in Settings. The creator reads the brief (viewed, acknowledge, decline with a reason and a confirmation, "updated" mark) and is "Confirmed" from the send. A sent brief puts ONE named entry on the creator's calendar; another agency reads it as dates only. `handoff:sweep` sends reminders and the acknowledge-overdue notices. The agency reads the wave as Confirmed, Declined and Not selected, with no Payments tab and a plain movement history, and can write to an accepted-but-not-told applicant (one quiet line; the thread is listed on the main Messages page under the wave campaign and under Direct). Record: `pl-6-2-review.md`; plants: `pl-6-2-break-reverts.md`; screens with no frame: `pl-6-2-design-differences.md`.
+
+### Rulings that stand
+
+1. **The calendar entry informs and never prevents.** Kind `campaign_work`, always a SOFT block, from the send day to the upload-by date. Discovery, apply, invite, accept and send read hard blocks only; `Pl62CalendarEntryTest` proves each.
+2. **No refusal for a missing language.** A script with no text in a market language is sent in English; the dialog says "No Slovak, Hungarian text. The creator receives English only." (a script with no text at all is refused, naming the script).
+3. **No contract tick.** Nothing in the Send dialog or on the creator's page mentions a contract, a signature or a payment.
+4. **Dates are configurable at three levels:** the agency rule in Settings (acknowledge within N working days, film by and upload by N days before go-live), the wave ("Dates for creators"), and the creator (the Send dialog and Change dates).
+5. **The agency alert is in the bell only** (a creator's decline and an overdue acknowledgement): no mail, no push to the agency.
+6. Send is **admin and manager only**; the decline reason is shown to admin and manager only. Information is blue, a warning with "send anyway" is amber, a refusal is red.
+
+### Not run / not read
+
+Full suites locally (CI runs them); the native reading of the 24 locales (machine-written); the light theme; Safari and Firefox; a real phone and the native app (so the brief page title under the sticky bar is untested there, tech-debt row 107); staging (the portal behind its real address, the production session store and mail path, the scheduler); races and plans on production-size data; branch rulesets. The B2 screenshots were taken by Playwright's Chromium on the throwaway database `pl62_e2e` (the same seeder as the walk stack), not by hand on `pl62_walk`. The walk tool's `compare` function is not unit-tested (only its id matcher is).
+
+### PROD-DATA RISK: LOW
+
+Four new tables, no column on an existing table, no backfill, no data change. Each foreign key takes a SHARE ROW EXCLUSIVE lock on the referenced table for an instant (writes wait); the measured times are in `pl-6-2-migration-rehearsal.md` (up, down, up on PostgreSQL 16 and 17, identical fingerprint; the slowest of these four was 19.7 ms on an empty database). Not measured on production-size tables. Behaviour changes for agencies once the flags are on: after the send, the client's answer on that creator and on the sent script versions is locked; a decline moves the card to Dropped; the inbox query gains one leg (only with `handoff_enabled` on and a campaign filter chosen) that lets an untold applicant's direct thread through.
+
+### PL-6.2 migrations and their locks
+
+All four set `lock_timeout` to 5 s on PostgreSQL and are reversible.
+
+| Migration                                                | What it does                                                                        | Locks on existing tables (SHARE ROW EXCLUSIVE, briefly, while each foreign key is added) |
+| -------------------------------------------------------- | ----------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| `2026_12_03_100000_create_wave_handoff_settings_table`   | per-wave dates and notes                                                            | `agencies`, `users`, `waves`                                                             |
+| `2026_12_03_100001_create_handoff_briefs_table`          | one brief per assignment (state, dates, viewed, acknowledged, declined with reason) | `agencies`, `campaign_assignments`, `creators`, `users`, `wave_creators`, `waves`        |
+| `2026_12_03_100002_create_handoff_brief_versions_tables` | the versions sent, and the scripts of each version                                  | `handoff_briefs`, `users`, `wave_script_versions`, `wave_scripts`                        |
+| `2026_12_03_100003_create_handoff_brief_reminders_table` | one claim row per reminder (so a reminder is sent once)                             | `handoff_briefs`                                                                         |
+
+### Merge checklist: added by PL-6.2
+
+- [ ] **The portal address setting (`FRONTEND_PORTAL_URL`) must be set in production.** Without it "Copy link" is disabled and client invitation mails are not sent (the panel now says why).
+- [ ] **The brand-exclusivity flag (`campaign_brand_exclusivity_enabled`) must be on** for the block and the warning at send to work; with it off a creator held by another brand can be sent a brief with no warning.
+- [ ] **The production scheduler is confirmed running** (a person has seen `schedule:run` or `schedule:work` execute). Without it no reminder and no overdue alert is ever sent; nothing in the code can tell.
+- [ ] **`handoff:sweep` is in the runbook** (one scheduled command, safe on more than one server, `--dry-run` counts only, `--now` for a test clock).
+- [ ] **The 24 locales of the new copy are machine-written:** native reading before release.
+- [ ] `walk-record.yml` re-records the Linux baselines after the merge; until then `apps/main/tools/walk/new-routes.mjs` lists `creator.assignment.brief` and must be emptied when the baseline contains it (the architecture spec fails if it is not).
+- [ ] `messages_v2_inbox_enabled` is a separate flag from the five hand-off flags: the campaign filter and "Direct" on the Messages page exist only when it is on.
+- Tech-debt rows 104 to 112 are new (104 reminders at-most-once, 105 the "Send again" limit, 106 `appIconAssets`, 107 the brief title in the native app, 108 to 112 what the browser pass showed). None blocks the merge.
