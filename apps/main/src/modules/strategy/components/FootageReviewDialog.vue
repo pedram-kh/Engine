@@ -583,7 +583,7 @@ function langName(code: string): string {
   max-height: 360px;
   border-radius: 10px;
   overflow: hidden;
-  background: #000;
+  background: black;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -602,7 +602,7 @@ function langName(code: string): string {
   height: 100%;
   border: 0;
   background: transparent;
-  color: #fff;
+  color: white;
   cursor: pointer;
 }
 .fr__cannot,

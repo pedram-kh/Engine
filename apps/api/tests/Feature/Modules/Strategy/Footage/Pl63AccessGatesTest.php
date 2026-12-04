@@ -23,9 +23,9 @@ use Tests\Support\CreatorFixtures;
 use Tests\Support\FakeFootageStorage;
 use Tests\Support\Pl61Current;
 use Tests\Support\Pl62Fixtures;
+use Tests\Support\Pl63Fixtures as F;
 use Tests\Support\PortalClient;
 use Tests\Support\PortalFixtures;
-use Tests\Support\Pl63Fixtures as F;
 use Tests\TestCase;
 
 uses(TestCase::class, RefreshDatabase::class);
