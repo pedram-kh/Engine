@@ -109,4 +109,24 @@ return [
         'title' => 'Моля, потвърдете брифа си',
         'body' => 'Крайният срок е изтекъл: :campaign_name',
     ],
+    'handoff_footage_creator' => [
+        'title' => 'Напомняне',
+        'body' => 'Отворете брифа: :campaign_name',
+    ],
+    'handoff_footage_creator_refilm' => [
+        'title' => 'Напомняне',
+        'body' => 'Отворете брифа: :campaign_name',
+    ],
+    'handoff_footage_creator_approved' => [
+        'title' => 'Напомняне',
+        'body' => 'Отворете брифа: :campaign_name',
+    ],
+    'handoff_footage_creator_film_passed' => [
+        'title' => 'Напомняне',
+        'body' => 'Отворете брифа: :campaign_name',
+    ],
+    'handoff_footage_creator_upload_passed' => [
+        'title' => 'Напомняне',
+        'body' => 'Отворете брифа: :campaign_name',
+    ],
 ];

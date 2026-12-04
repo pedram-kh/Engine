@@ -29,6 +29,13 @@ final class HandoffBriefReminder extends Model
 
     public const string AGENCY_ACK_OVERDUE = 'agency_ack_overdue';
 
+    /** PL-6.3: the film-by or upload-by date has ended and the footage is not submitted. */
+    public const string FILM_PASSED = 'film_passed';
+
+    public const string UPLOAD_PASSED = 'upload_passed';
+
+    public const string AGENCY_UPLOAD_PASSED = 'agency_upload_passed';
+
     public $timestamps = false;
 
     /** @var list<string> */

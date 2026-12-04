@@ -109,4 +109,24 @@ return [
         'title' => 'Molimo potvrdite svoj brief',
         'body' => 'Rok je istekao: :campaign_name',
     ],
+    'handoff_footage_creator' => [
+        'title' => 'Podsjetnik',
+        'body' => 'Otvorite brief: :campaign_name',
+    ],
+    'handoff_footage_creator_refilm' => [
+        'title' => 'Podsjetnik',
+        'body' => 'Otvorite brief: :campaign_name',
+    ],
+    'handoff_footage_creator_approved' => [
+        'title' => 'Podsjetnik',
+        'body' => 'Otvorite brief: :campaign_name',
+    ],
+    'handoff_footage_creator_film_passed' => [
+        'title' => 'Podsjetnik',
+        'body' => 'Otvorite brief: :campaign_name',
+    ],
+    'handoff_footage_creator_upload_passed' => [
+        'title' => 'Podsjetnik',
+        'body' => 'Otvorite brief: :campaign_name',
+    ],
 ];

@@ -109,4 +109,24 @@ return [
         'title' => 'Palun kinnita oma briif',
         'body' => 'Tähtaeg on möödas: :campaign_name',
     ],
+    'handoff_footage_creator' => [
+        'title' => 'Meeldetuletus',
+        'body' => 'Ava oma briif: :campaign_name',
+    ],
+    'handoff_footage_creator_refilm' => [
+        'title' => 'Meeldetuletus',
+        'body' => 'Ava oma briif: :campaign_name',
+    ],
+    'handoff_footage_creator_approved' => [
+        'title' => 'Meeldetuletus',
+        'body' => 'Ava oma briif: :campaign_name',
+    ],
+    'handoff_footage_creator_film_passed' => [
+        'title' => 'Meeldetuletus',
+        'body' => 'Ava oma briif: :campaign_name',
+    ],
+    'handoff_footage_creator_upload_passed' => [
+        'title' => 'Meeldetuletus',
+        'body' => 'Ava oma briif: :campaign_name',
+    ],
 ];

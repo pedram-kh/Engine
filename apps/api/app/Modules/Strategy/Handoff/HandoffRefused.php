@@ -40,6 +40,9 @@ final class HandoffRefused extends RuntimeException
 
     public const string REASON_REQUIRED = 'brief.reason_required';
 
+    /** PL-6.3: once the footage is submitted the creator can no longer decline. */
+    public const string FOOTAGE_SUBMITTED = 'brief.footage_submitted';
+
     /**
      * @param  array<string, mixed>|null  $meta
      */

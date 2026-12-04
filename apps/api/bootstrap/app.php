@@ -17,6 +17,7 @@ use App\Modules\Identity\Http\Middleware\SetLocale;
 use App\Modules\Identity\Http\Middleware\UseAdminSessionCookie;
 use App\Modules\Portal\Console\PruneSeenRecords;
 use App\Modules\Portal\Http\Middleware\UsePortalSession;
+use App\Modules\Strategy\Console\SweepFootage;
 use App\Modules\Strategy\Console\SweepHandoff;
 use App\Modules\Strategy\Console\SweepPendingConceptImages;
 use App\Modules\Strategy\Console\SweepPendingScriptImages;
@@ -83,6 +84,9 @@ return Application::configure(basePath: dirname(__DIR__))
         // PL-6.2 (H7): the hand-off reminders and the "acknowledge date passed" notices. A FOURTH scheduler entry for the merge list
         // ("production scheduler confirmed running"). Each reminder is claimed by a unique row, so a second server cannot send it twice.
         $schedule->command(SweepHandoff::class)->hourly()->withoutOverlapping();
+
+        // PL-6.3: abandoned footage uploads, stuck "finishing" clips, and the objects of replaced clips. A FIFTH scheduler entry for the merge list.
+        $schedule->command(SweepFootage::class)->everyFifteenMinutes()->withoutOverlapping();
     })
     ->withMiddleware(function (Middleware $middleware): void {
         // Sanctum SPA cookie auth. EnsureFrontendRequestsAreStateful is

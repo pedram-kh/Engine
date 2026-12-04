@@ -109,4 +109,24 @@ return [
         'title' => 'Jekk jogħġbok ikkonferma l-brief tiegħek',
         'body' => 'Id-data għaddiet: :campaign_name',
     ],
+    'handoff_footage_creator' => [
+        'title' => 'Tfakkira',
+        'body' => 'Iftaħ il-brief tiegħek: :campaign_name',
+    ],
+    'handoff_footage_creator_refilm' => [
+        'title' => 'Tfakkira',
+        'body' => 'Iftaħ il-brief tiegħek: :campaign_name',
+    ],
+    'handoff_footage_creator_approved' => [
+        'title' => 'Tfakkira',
+        'body' => 'Iftaħ il-brief tiegħek: :campaign_name',
+    ],
+    'handoff_footage_creator_film_passed' => [
+        'title' => 'Tfakkira',
+        'body' => 'Iftaħ il-brief tiegħek: :campaign_name',
+    ],
+    'handoff_footage_creator_upload_passed' => [
+        'title' => 'Tfakkira',
+        'body' => 'Iftaħ il-brief tiegħek: :campaign_name',
+    ],
 ];

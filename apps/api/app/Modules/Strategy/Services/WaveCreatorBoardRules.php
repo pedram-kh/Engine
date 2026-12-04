@@ -40,6 +40,8 @@ final class WaveCreatorBoardRules
 
     public const TRIGGER_DECLINED = 'declined';
 
+    public const TRIGGER_FOOTAGE_SUBMITTED = 'footage_submitted';
+
     public const CARD_NOT_MOVED_BEYOND_SELECTED = 'beyond_selected';
 
     /**
@@ -129,6 +131,17 @@ final class WaveCreatorBoardRules
         }
         [$assignment, $card] = $found;
         self::move($locked, $slot, $assignment, $card, 'filming', 'wave_creator.brief_sent', self::TRIGGER_BRIEF_SENT, $actor);
+    }
+
+    /** PL-6.3: the creator submitted her footage: the card goes to "Submitted / in review". It stays there; "Footage approved" is a mark, not a column. */
+    public static function toSubmitted(Wave $locked, WaveCreator $slot, ?User $actor): void
+    {
+        $found = self::cardOf($locked, $slot);
+        if ($found === null) {
+            return;
+        }
+        [$assignment, $card] = $found;
+        self::move($locked, $slot, $assignment, $card, 'submitted', 'wave_creator.footage_submitted', self::TRIGGER_FOOTAGE_SUBMITTED, $actor);
     }
 
     /** PL-6.2 Q4: a Confirmed creator declined: the card goes to Dropped (not a working stage), so Replace can be used. */

@@ -81,6 +81,7 @@ enum NotificationType: string
     case HandoffReminderSent = 'handoff.reminder_sent';
     case HandoffAckOverdue = 'handoff.ack_overdue';
     case HandoffAgencyAlert = 'handoff.agency_alert';
+    case HandoffFootageCreator = 'handoff.footage_creator';
     case AssignmentCancelled = 'assignment.cancelled';
 
     // Forward payment verbs (deferred-S10 escrow alerts — drop-in, D-5).

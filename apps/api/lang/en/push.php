@@ -109,4 +109,24 @@ return [
         'title' => 'Please acknowledge your brief',
         'body' => 'The date has passed: :campaign_name',
     ],
+    'handoff_footage_creator' => [
+        'title' => 'Your footage',
+        'body' => 'Open your brief: :campaign_name',
+    ],
+    'handoff_footage_creator_refilm' => [
+        'title' => 'Please re-film a clip',
+        'body' => 'Open your brief: :campaign_name',
+    ],
+    'handoff_footage_creator_approved' => [
+        'title' => 'Your footage is approved',
+        'body' => 'Thank you: :campaign_name',
+    ],
+    'handoff_footage_creator_film_passed' => [
+        'title' => 'The film-by date has passed',
+        'body' => 'Open your brief: :campaign_name',
+    ],
+    'handoff_footage_creator_upload_passed' => [
+        'title' => 'The upload-by date has passed',
+        'body' => 'Open your brief: :campaign_name',
+    ],
 ];

@@ -109,4 +109,24 @@ return [
         'title' => 'Potvrďte, prosím, svoj brief',
         'body' => 'Termín už uplynul: :campaign_name',
     ],
+    'handoff_footage_creator' => [
+        'title' => 'Pripomienka',
+        'body' => 'Otvorte svoj brief: :campaign_name',
+    ],
+    'handoff_footage_creator_refilm' => [
+        'title' => 'Pripomienka',
+        'body' => 'Otvorte svoj brief: :campaign_name',
+    ],
+    'handoff_footage_creator_approved' => [
+        'title' => 'Pripomienka',
+        'body' => 'Otvorte svoj brief: :campaign_name',
+    ],
+    'handoff_footage_creator_film_passed' => [
+        'title' => 'Pripomienka',
+        'body' => 'Otvorte svoj brief: :campaign_name',
+    ],
+    'handoff_footage_creator_upload_passed' => [
+        'title' => 'Pripomienka',
+        'body' => 'Otvorte svoj brief: :campaign_name',
+    ],
 ];

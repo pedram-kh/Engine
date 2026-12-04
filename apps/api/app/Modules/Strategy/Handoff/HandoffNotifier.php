@@ -56,7 +56,19 @@ final class HandoffNotifier
     }
 
     /**
-     * @param  'ack_overdue'|'declined'  $kind
+     * PL-6.3: news about the creator's footage: a re-film was asked, the footage is approved, or a film-by or upload-by date has passed.
+     * In-app and push ONLY (there is no mail argument: the rule is the absence of the code path, pinned by the source test). The data bag
+     * holds ids and the campaign name only: never a note, a file name or a link.
+     *
+     * @param  'refilm'|'approved'|'film_passed'|'upload_passed'  $kind
+     */
+    public function footageToCreator(HandoffBrief $brief, string $kind, ?User $actor = null): bool
+    {
+        return $this->toCreator($brief, NotificationType::HandoffFootageCreator, $actor, ['kind' => $kind], null);
+    }
+
+    /**
+     * @param  'ack_overdue'|'declined'|'footage_submitted'|'footage_resubmitted'|'upload_passed'  $kind
      * @return int how many people were told
      */
     public function agencyAlert(HandoffBrief $brief, string $kind): int

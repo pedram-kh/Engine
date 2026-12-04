@@ -109,4 +109,24 @@ return [
         'title' => 'Conferma il tuo brief',
         'body' => 'La data è passata: :campaign_name',
     ],
+    'handoff_footage_creator' => [
+        'title' => 'Promemoria',
+        'body' => 'Apri il tuo brief: :campaign_name',
+    ],
+    'handoff_footage_creator_refilm' => [
+        'title' => 'Promemoria',
+        'body' => 'Apri il tuo brief: :campaign_name',
+    ],
+    'handoff_footage_creator_approved' => [
+        'title' => 'Promemoria',
+        'body' => 'Apri il tuo brief: :campaign_name',
+    ],
+    'handoff_footage_creator_film_passed' => [
+        'title' => 'Promemoria',
+        'body' => 'Apri il tuo brief: :campaign_name',
+    ],
+    'handoff_footage_creator_upload_passed' => [
+        'title' => 'Promemoria',
+        'body' => 'Apri il tuo brief: :campaign_name',
+    ],
 ];

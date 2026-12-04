@@ -109,4 +109,24 @@ return [
         'title' => 'Παρακαλούμε επιβεβαιώστε το briefing',
         'body' => 'Η ημερομηνία έχει περάσει: :campaign_name',
     ],
+    'handoff_footage_creator' => [
+        'title' => 'Υπενθύμιση',
+        'body' => 'Ανοίξτε το briefing: :campaign_name',
+    ],
+    'handoff_footage_creator_refilm' => [
+        'title' => 'Υπενθύμιση',
+        'body' => 'Ανοίξτε το briefing: :campaign_name',
+    ],
+    'handoff_footage_creator_approved' => [
+        'title' => 'Υπενθύμιση',
+        'body' => 'Ανοίξτε το briefing: :campaign_name',
+    ],
+    'handoff_footage_creator_film_passed' => [
+        'title' => 'Υπενθύμιση',
+        'body' => 'Ανοίξτε το briefing: :campaign_name',
+    ],
+    'handoff_footage_creator_upload_passed' => [
+        'title' => 'Υπενθύμιση',
+        'body' => 'Ανοίξτε το briefing: :campaign_name',
+    ],
 ];

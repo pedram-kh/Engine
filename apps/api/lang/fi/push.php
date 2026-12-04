@@ -109,4 +109,24 @@ return [
         'title' => 'Vahvista briiffisi',
         'body' => 'Päivämäärä on mennyt: :campaign_name',
     ],
+    'handoff_footage_creator' => [
+        'title' => 'Muistutus',
+        'body' => 'Avaa briiffisi: :campaign_name',
+    ],
+    'handoff_footage_creator_refilm' => [
+        'title' => 'Muistutus',
+        'body' => 'Avaa briiffisi: :campaign_name',
+    ],
+    'handoff_footage_creator_approved' => [
+        'title' => 'Muistutus',
+        'body' => 'Avaa briiffisi: :campaign_name',
+    ],
+    'handoff_footage_creator_film_passed' => [
+        'title' => 'Muistutus',
+        'body' => 'Avaa briiffisi: :campaign_name',
+    ],
+    'handoff_footage_creator_upload_passed' => [
+        'title' => 'Muistutus',
+        'body' => 'Avaa briiffisi: :campaign_name',
+    ],
 ];

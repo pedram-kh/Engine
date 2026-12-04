@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Modules\Strategy\Services;
 
+use App\Modules\Strategy\Features\HandoffEnabled;
 use App\Modules\Strategy\Models\WaveCreator;
 use App\Modules\Strategy\Models\WaveScript;
 use App\Modules\Strategy\Models\WaveScriptBroll;
@@ -70,6 +71,8 @@ final class ScriptVersionContent
         }
 
         $lineTexts = WaveScriptLineText::query()->where('script_id', $script->id)->whereIn('language', $languages)->get()->groupBy('line_id');
+        // PL-6.3: a B-roll row carries a stable `ref` (its live ulid) ONLY when the hand-off is on, so content frozen with the flag off is unchanged byte for byte.
+        $withBrollRef = HandoffEnabled::active();
         $broll = WaveScriptBroll::query()->where('script_id', $script->id)->orderBy('position')->orderBy('id')->get()->groupBy('line_id');
         $lines = [];
         foreach (WaveScriptLine::query()->where('script_id', $script->id)->orderBy('position')->orderBy('id')->get() as $line) {
@@ -81,7 +84,8 @@ final class ScriptVersionContent
             }
             $rows = [];
             foreach ($broll->get($line->id, []) as $row) {
-                $rows[] = ['code' => ScriptCodes::brollCode($line->position, $row->position), 'position' => $row->position, 'shot_type' => $row->shot_type, 'description' => $row->description];
+                $rows[] = ['code' => ScriptCodes::brollCode($line->position, $row->position), 'position' => $row->position, 'shot_type' => $row->shot_type, 'description' => $row->description]
+                    + ($withBrollRef ? ['ref' => $row->ulid] : []);
             }
             $lines[] = [
                 'ref' => $line->ulid, 'position' => $line->position, 'number' => ScriptCodes::lineNumber($line->position), 'cta' => (bool) $line->cta,

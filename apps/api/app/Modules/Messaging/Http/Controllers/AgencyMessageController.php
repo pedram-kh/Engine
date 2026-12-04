@@ -19,6 +19,8 @@ use App\Modules\Messaging\Http\Requests\SendMessageRequest;
 use App\Modules\Messaging\Http\Resources\MessageResource;
 use App\Modules\Messaging\Models\Message;
 use App\Modules\Messaging\Models\MessageThread;
+use App\Modules\Messaging\Models\RelationshipMessage;
+use App\Modules\Messaging\Models\RelationshipThread;
 use App\Modules\Messaging\Services\MessageAttachmentUploadService;
 use App\Modules\Messaging\Services\MessageService;
 use App\Modules\Messaging\Services\MessageThreadService;
@@ -239,23 +241,35 @@ final class AgencyMessageController
             ->orderBy('id')
             ->get();
 
-        return $assignments->map(fn (CampaignAssignment $a): array => [
-            'id' => 'untold-'.$a->ulid,
-            'type' => 'message_thread',
-            'attributes' => [
-                'assignment_id' => $a->ulid,
-                'status' => $a->status->value,
-                'creator' => [
-                    'id' => $a->creator?->ulid,
-                    'display_name' => $a->creator?->display_name,
-                    'is_erased' => $a->creator?->isErased() ?? false,
+        // PL-6.3 (carry-over 109): what was written to her is in the DIRECT conversation; the row shows its last message, not "No messages yet".
+        // One query for all of them, the viewer's own agency only (the model is agency-scoped).
+        $direct = $assignments->isEmpty() ? collect() : RelationshipThread::query()
+            ->whereIn('creator_id', $assignments->pluck('creator_id')->unique()->all())
+            ->with('latestMessageWithTrashed')
+            ->get()->keyBy('creator_id');
+
+        return $assignments->map(function (CampaignAssignment $a) use ($direct): array {
+            $last = $direct->get($a->creator_id)?->latestMessageWithTrashed;
+            $human = $last !== null && $last->kind !== MessageKind::System ? $last : null;
+
+            return [
+                'id' => 'untold-'.$a->ulid,
+                'type' => 'message_thread',
+                'attributes' => [
+                    'assignment_id' => $a->ulid,
+                    'status' => $a->status->value,
+                    'creator' => [
+                        'id' => $a->creator?->ulid,
+                        'display_name' => $a->creator?->display_name,
+                        'is_erased' => $a->creator?->isErased() ?? false,
+                    ],
+                    'last_message_at' => $human?->created_at?->toIso8601String(),
+                    'last_message_preview' => $this->preview($human),
+                    'last_message_is_deleted' => $human?->deleted_at !== null,
+                    'unread_count' => 0,
                 ],
-                'last_message_at' => null,
-                'last_message_preview' => null,
-                'last_message_is_deleted' => false,
-                'unread_count' => 0,
-            ],
-        ])->values()->all();
+            ];
+        })->values()->all();
     }
 
     private function reviseThread(Agency $agency, Campaign $campaign, CampaignAssignment $assignment): ?MessageThread
@@ -280,7 +294,7 @@ final class AgencyMessageController
             ->value('id');
     }
 
-    private function preview(?Message $message): ?string
+    private function preview(Message|RelationshipMessage|null $message): ?string
     {
         if ($message === null || $message->deleted_at !== null) {
             return null; // a deleted last message reads as `last_message_is_deleted`, never as text

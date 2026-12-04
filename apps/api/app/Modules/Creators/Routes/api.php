@@ -13,6 +13,7 @@ use App\Modules\Creators\Http\Controllers\CreatorAssignmentDraftController;
 use App\Modules\Creators\Http\Controllers\CreatorAvailabilityController;
 use App\Modules\Creators\Http\Controllers\CreatorBriefController;
 use App\Modules\Creators\Http\Controllers\CreatorConnectionRequestController;
+use App\Modules\Creators\Http\Controllers\CreatorFootageController;
 use App\Modules\Creators\Http\Controllers\CreatorJobBoardController;
 use App\Modules\Creators\Http\Controllers\CreatorWizardController;
 use App\Modules\Creators\Http\Controllers\InvitationPreviewController;
@@ -232,6 +233,16 @@ Route::prefix('creators/me')
             Route::post('{assignment}/brief/decline', [CreatorBriefController::class, 'decline'])->name('brief.decline');
             Route::get('{assignment}/brief/images/{image}/file', [CreatorBriefController::class, 'imageFile'])->name('brief.image');
             Route::get('{assignment}/brief/images/{image}/thumbnail', [CreatorBriefController::class, 'imageThumbnail'])->name('brief.image.thumbnail');
+
+            // PL-6.3 — the footage. Flag off: 404 `not_found`. Ownership structural. The `uploads` routes carry the open upload's ulid.
+            Route::get('{assignment}/footage', [CreatorFootageController::class, 'show'])->name('footage.show');
+            Route::post('{assignment}/footage/slots/{slot}/uploads', [CreatorFootageController::class, 'start'])->middleware('throttle:footage-write')->name('footage.start');
+            Route::put('{assignment}/footage/slots/{slot}/said', [CreatorFootageController::class, 'say'])->middleware('throttle:footage-write')->name('footage.say');
+            Route::get('{assignment}/footage/uploads/{clip}', [CreatorFootageController::class, 'resume'])->name('footage.resume');
+            Route::post('{assignment}/footage/uploads/{clip}/parts', [CreatorFootageController::class, 'parts'])->middleware('throttle:footage-parts')->name('footage.parts');
+            Route::post('{assignment}/footage/uploads/{clip}/complete', [CreatorFootageController::class, 'complete'])->middleware('throttle:footage-write')->name('footage.complete');
+            Route::delete('{assignment}/footage/uploads/{clip}', [CreatorFootageController::class, 'abort'])->middleware('throttle:footage-write')->name('footage.abort');
+            Route::post('{assignment}/footage/submit', [CreatorFootageController::class, 'submit'])->middleware('throttle:footage-write')->name('footage.submit');
 
             Route::get('{assignment}', [CreatorAssignmentDraftController::class, 'show'])
                 ->name('show');

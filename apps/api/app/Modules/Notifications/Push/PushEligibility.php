@@ -44,6 +44,7 @@ final class PushEligibility
         NotificationType::HandoffBriefUpdated,
         NotificationType::HandoffReminderSent,
         NotificationType::HandoffAckOverdue,
+        NotificationType::HandoffFootageCreator,
         NotificationType::AssignmentManuallyVerified,
         NotificationType::MessageReceivedByCreator,
         NotificationType::MessageRelationshipReceivedByCreator,

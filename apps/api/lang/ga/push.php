@@ -109,4 +109,24 @@ return [
         'title' => 'Deimhnigh do bhriefing le do thoil',
         'body' => 'Tá an dáta imithe: :campaign_name',
     ],
+    'handoff_footage_creator' => [
+        'title' => 'Meabhrúchán',
+        'body' => 'Oscail do bhriefing: :campaign_name',
+    ],
+    'handoff_footage_creator_refilm' => [
+        'title' => 'Meabhrúchán',
+        'body' => 'Oscail do bhriefing: :campaign_name',
+    ],
+    'handoff_footage_creator_approved' => [
+        'title' => 'Meabhrúchán',
+        'body' => 'Oscail do bhriefing: :campaign_name',
+    ],
+    'handoff_footage_creator_film_passed' => [
+        'title' => 'Meabhrúchán',
+        'body' => 'Oscail do bhriefing: :campaign_name',
+    ],
+    'handoff_footage_creator_upload_passed' => [
+        'title' => 'Meabhrúchán',
+        'body' => 'Oscail do bhriefing: :campaign_name',
+    ],
 ];

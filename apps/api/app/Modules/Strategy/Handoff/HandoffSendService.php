@@ -16,6 +16,11 @@ use App\Modules\Campaigns\Services\BrandExclusivity;
 use App\Modules\Creators\Models\Creator;
 use App\Modules\Creators\Services\Availability\AvailabilityConflictService;
 use App\Modules\Identity\Models\User;
+use App\Modules\Strategy\Footage\FootageSlots;
+use App\Modules\Strategy\Footage\FootageStorage;
+use App\Modules\Strategy\Footage\FootageStorageFailed;
+use App\Modules\Strategy\Footage\FootageSubmissions;
+use App\Modules\Strategy\Models\FootageSubmission;
 use App\Modules\Strategy\Models\HandoffBrief;
 use App\Modules\Strategy\Models\HandoffBriefVersion;
 use App\Modules\Strategy\Models\HandoffBriefVersionScript;
@@ -56,6 +61,7 @@ final class HandoffSendService
         private readonly BrandExclusivity $exclusivity,
         private readonly AvailabilityConflictService $availability,
         private readonly HandoffNotifier $notifier,
+        private readonly FootageStorage $footageStorage,
     ) {}
 
     /**
@@ -226,8 +232,11 @@ final class HandoffSendService
     {
         StrategyGuard::assertBrandWritable($brand);
 
+        /** @var list<array{key: string, upload_id: string}> $abort */
+        $abort = [];
+        $settled = false;
         /** @var HandoffBrief $brief */
-        $brief = WaveCreatorGuard::transaction($wave, function (Wave $locked) use ($agency, $actor, $slotUlid): HandoffBrief {
+        $brief = WaveCreatorGuard::transaction($wave, function (Wave $locked) use ($agency, $actor, $slotUlid, &$abort, &$settled): HandoffBrief {
             $slot = $this->creators->lockedSlot($locked, $slotUlid);
             $brief = $this->lockedBrief($slot);
 
@@ -249,6 +258,9 @@ final class HandoffSendService
             $brief->current_version = $number;
             $brief->save();
 
+            // PL-6.3 (ruling Q2): the footage slots follow the new version; nothing is ever refused or deleted because of an update.
+            $settled = $this->reconcileFootage($brief, $actor, $abort);
+
             Audit::log(
                 action: AuditAction::HandoffBriefUpdated,
                 actor: $actor,
@@ -260,7 +272,17 @@ final class HandoffSendService
             return $brief;
         });
 
+        foreach ($abort as $one) {
+            try {
+                $this->footageStorage->abort($one['key'], $one['upload_id']);
+            } catch (FootageStorageFailed) {
+                // the footage sweeper retries (the row is aborted with `purge_after`)
+            }
+        }
         $this->notifier->briefUpdated($brief, $actor);
+        if ($settled) {
+            $this->notifier->footageToCreator($brief, 'approved', $actor);
+        }
 
         return $brief;
     }
@@ -340,6 +362,50 @@ final class HandoffSendService
             'film_due_on' => $brief->film_due_on->toDateString(),
             'upload_due_on' => $brief->upload_due_on->toDateString(),
         ];
+    }
+
+    /**
+     * Keeps the footage slots equal to the new brief version, in the update's own transaction (the brief row is locked). A creator who
+     * never opened the footage has no rows and nothing happens. New slots open empty and a submitted creator needs to submit again; a
+     * removed slot is retired with its clip kept (an upload still open on it is aborted); a changed slot keeps its clip and an approved
+     * clip on it goes back to "to review".
+     *
+     * @param  list<array{key: string, upload_id: string}>  $abort  filled with the uploads to abort once the transaction has committed
+     * @return bool true when the footage became approved by this change (the creator is told after the commit)
+     */
+    private function reconcileFootage(HandoffBrief $brief, User $actor, array &$abort): bool
+    {
+        $submission = FootageSubmissions::lockedFor($brief);
+        if ($submission === null) {
+            return false;
+        }
+        $r = FootageSlots::reconcile($brief, $submission);
+        $abort = [...$abort, ...$r['abort']];
+        $submitted = $submission->isSubmitted();
+
+        if ($submitted && $r['added'] > 0) {
+            // New places for clips: she needs to fill them and submit again. (The one state in which she may upload after submitting.)
+            $submission->state = FootageSubmission::REFILM_ASKED;
+            $submission->approved_at = null;
+            $submission->save();
+        } elseif ($submission->state === FootageSubmission::APPROVED && $r['changed'] > 0) {
+            $submission->state = FootageSubmission::SUBMITTED;
+            $submission->approved_at = null;
+            $submission->save();
+        }
+        $settled = FootageSubmissions::settle($submission, FootageSubmissions::visibleSlots($submission), $brief, $actor);
+
+        if ($r['added'] + $r['retired'] + $r['changed'] > 0) {
+            Audit::log(
+                action: AuditAction::HandoffFootageSlotsChanged,
+                actor: $actor,
+                subject: $submission,
+                metadata: ['wave_id' => $brief->wave_id, 'assignment_id' => $brief->assignment_id, 'footage_submission_id' => $submission->id, 'version' => $brief->current_version, 'slots_added' => $r['added'], 'slots_retired' => $r['retired'], 'slots_changed' => $r['changed']],
+                agencyId: $brief->agency_id,
+            );
+        }
+
+        return $settled;
     }
 
     /**

@@ -109,4 +109,24 @@ return [
         'title' => 'Prašome patvirtinti brifą',
         'body' => 'Terminas praėjo: :campaign_name',
     ],
+    'handoff_footage_creator' => [
+        'title' => 'Priminimas',
+        'body' => 'Atidarykite brifą: :campaign_name',
+    ],
+    'handoff_footage_creator_refilm' => [
+        'title' => 'Priminimas',
+        'body' => 'Atidarykite brifą: :campaign_name',
+    ],
+    'handoff_footage_creator_approved' => [
+        'title' => 'Priminimas',
+        'body' => 'Atidarykite brifą: :campaign_name',
+    ],
+    'handoff_footage_creator_film_passed' => [
+        'title' => 'Priminimas',
+        'body' => 'Atidarykite brifą: :campaign_name',
+    ],
+    'handoff_footage_creator_upload_passed' => [
+        'title' => 'Priminimas',
+        'body' => 'Atidarykite brifą: :campaign_name',
+    ],
 ];

@@ -5,12 +5,15 @@ declare(strict_types=1);
 namespace App\Modules\Strategy;
 
 use App\Modules\Campaigns\Events\AssignmentTransitioned;
+use App\Modules\Strategy\Console\SweepFootage;
 use App\Modules\Strategy\Console\SweepHandoff;
 use App\Modules\Strategy\Console\SweepPendingConceptImages;
 use App\Modules\Strategy\Console\SweepPendingScriptImages;
 use App\Modules\Strategy\Features\CreatorsScriptsEnabled;
 use App\Modules\Strategy\Features\HandoffEnabled;
 use App\Modules\Strategy\Features\StrategyEnabled;
+use App\Modules\Strategy\Footage\FootageStorage;
+use App\Modules\Strategy\Footage\S3FootageStorage;
 use App\Modules\Strategy\Listeners\ReconcileWaveTrackerOnAssignmentChange;
 use App\Modules\Strategy\Models\WaveClientAnswer;
 use App\Modules\Strategy\Models\WaveClientComment;
@@ -52,6 +55,8 @@ final class StrategyServiceProvider extends ServiceProvider
         $this->app->bind(WaveMarketGuard::class, StrategyWaveMarketGuard::class);
         // PL-2.5: what the tracker and the wave edit may ask of Strategy; inert while the flag is OFF.
         $this->app->bind(WaveStrategyState::class, StrategyWaveState::class);
+        // PL-6.3: footage goes straight to the media disk's store; tests replace this with an in-memory store.
+        $this->app->bind(FootageStorage::class, S3FootageStorage::class);
     }
 
     public function boot(): void
@@ -73,7 +78,7 @@ final class StrategyServiceProvider extends ServiceProvider
         // PL-3.1: the one listener on a path every campaign runs; six binding conditions, see the class.
         Event::listen(AssignmentTransitioned::class, [ReconcileWaveTrackerOnAssignmentChange::class, 'handle']);
         if ($this->app->runningInConsole()) {
-            $this->commands([SweepPendingConceptImages::class, SweepPendingScriptImages::class, SweepHandoff::class]);
+            $this->commands([SweepPendingConceptImages::class, SweepPendingScriptImages::class, SweepHandoff::class, SweepFootage::class]);
         }
         // PL-5.1 S10: after a commit, tell the agency (the listeners never fail the write: each is wrapped where it runs). The
         // lists are static, so a provider that boots twice in one process (tests build many apps) forgets before it registers.
@@ -83,6 +88,10 @@ final class StrategyServiceProvider extends ServiceProvider
         ClientAnswerService::afterCardNotMoved(static fn (WaveClientAnswer $a, Wave $w, string $code) => app(ClientActivityNotifier::class)->cardNotMoved($a, $w, $code));
         ClientCommentService::afterCommit(static fn (WaveClientComment $c, Wave $w) => app(ClientActivityNotifier::class)->commented($c, $w));
         // PL-5.1 S8: an agency user's comment writes, per minute.
+        // PL-6.3: footage. Signing parts is the busy one (a 2 GB video is 128 parts); a link to a clip is rare and deliberate.
+        RateLimiter::for('footage-parts', static fn (Request $r): Limit => Limit::perMinute(240)->by('footage-parts:'.($r->user()?->getAuthIdentifier() ?? $r->ip())));
+        RateLimiter::for('footage-write', static fn (Request $r): Limit => Limit::perMinute(60)->by('footage-write:'.($r->user()?->getAuthIdentifier() ?? $r->ip())));
+        RateLimiter::for('footage-link', static fn (Request $r): Limit => Limit::perMinute(30)->by('footage-link:'.($r->user()?->getAuthIdentifier() ?? $r->ip())));
         RateLimiter::for('agency-comments', static fn (Request $r): Limit => Limit::perMinute(60)->by('agency-comments:'.($r->user()?->getAuthIdentifier() ?? $r->ip())));
         $this->registerRoutes();
     }

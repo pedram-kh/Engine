@@ -109,4 +109,24 @@ return [
         'title' => 'Bekräfta din brief',
         'body' => 'Datumet har passerat: :campaign_name',
     ],
+    'handoff_footage_creator' => [
+        'title' => 'Påminnelse',
+        'body' => 'Öppna din brief: :campaign_name',
+    ],
+    'handoff_footage_creator_refilm' => [
+        'title' => 'Påminnelse',
+        'body' => 'Öppna din brief: :campaign_name',
+    ],
+    'handoff_footage_creator_approved' => [
+        'title' => 'Påminnelse',
+        'body' => 'Öppna din brief: :campaign_name',
+    ],
+    'handoff_footage_creator_film_passed' => [
+        'title' => 'Påminnelse',
+        'body' => 'Öppna din brief: :campaign_name',
+    ],
+    'handoff_footage_creator_upload_passed' => [
+        'title' => 'Påminnelse',
+        'body' => 'Öppna din brief: :campaign_name',
+    ],
 ];

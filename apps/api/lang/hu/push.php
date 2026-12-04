@@ -109,4 +109,24 @@ return [
         'title' => 'Kérjük, erősítsd meg a briefet',
         'body' => 'A határidő lejárt: :campaign_name',
     ],
+    'handoff_footage_creator' => [
+        'title' => 'Emlékeztető',
+        'body' => 'Nyisd meg a briefet: :campaign_name',
+    ],
+    'handoff_footage_creator_refilm' => [
+        'title' => 'Emlékeztető',
+        'body' => 'Nyisd meg a briefet: :campaign_name',
+    ],
+    'handoff_footage_creator_approved' => [
+        'title' => 'Emlékeztető',
+        'body' => 'Nyisd meg a briefet: :campaign_name',
+    ],
+    'handoff_footage_creator_film_passed' => [
+        'title' => 'Emlékeztető',
+        'body' => 'Nyisd meg a briefet: :campaign_name',
+    ],
+    'handoff_footage_creator_upload_passed' => [
+        'title' => 'Emlékeztető',
+        'body' => 'Nyisd meg a briefet: :campaign_name',
+    ],
 ];

@@ -109,4 +109,24 @@ return [
         'title' => 'Bekræft dit brief',
         'body' => 'Datoen er overskredet: :campaign_name',
     ],
+    'handoff_footage_creator' => [
+        'title' => 'Påmindelse',
+        'body' => 'Åbn dit brief: :campaign_name',
+    ],
+    'handoff_footage_creator_refilm' => [
+        'title' => 'Påmindelse',
+        'body' => 'Åbn dit brief: :campaign_name',
+    ],
+    'handoff_footage_creator_approved' => [
+        'title' => 'Påmindelse',
+        'body' => 'Åbn dit brief: :campaign_name',
+    ],
+    'handoff_footage_creator_film_passed' => [
+        'title' => 'Påmindelse',
+        'body' => 'Åbn dit brief: :campaign_name',
+    ],
+    'handoff_footage_creator_upload_passed' => [
+        'title' => 'Påmindelse',
+        'body' => 'Åbn dit brief: :campaign_name',
+    ],
 ];

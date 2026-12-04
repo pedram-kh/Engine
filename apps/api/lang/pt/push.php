@@ -109,4 +109,24 @@ return [
         'title' => 'Por favor, confirma o teu briefing',
         'body' => 'A data já passou: :campaign_name',
     ],
+    'handoff_footage_creator' => [
+        'title' => 'Lembrete',
+        'body' => 'Abre o teu briefing: :campaign_name',
+    ],
+    'handoff_footage_creator_refilm' => [
+        'title' => 'Lembrete',
+        'body' => 'Abre o teu briefing: :campaign_name',
+    ],
+    'handoff_footage_creator_approved' => [
+        'title' => 'Lembrete',
+        'body' => 'Abre o teu briefing: :campaign_name',
+    ],
+    'handoff_footage_creator_film_passed' => [
+        'title' => 'Lembrete',
+        'body' => 'Abre o teu briefing: :campaign_name',
+    ],
+    'handoff_footage_creator_upload_passed' => [
+        'title' => 'Lembrete',
+        'body' => 'Abre o teu briefing: :campaign_name',
+    ],
 ];

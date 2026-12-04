@@ -8,6 +8,7 @@ use App\Modules\Strategy\Http\Controllers\CompletionController;
 use App\Modules\Strategy\Http\Controllers\ConceptController;
 use App\Modules\Strategy\Http\Controllers\ConceptImageController;
 use App\Modules\Strategy\Http\Controllers\ConceptLinkController;
+use App\Modules\Strategy\Http\Controllers\FootageReviewController;
 use App\Modules\Strategy\Http\Controllers\HandoffController;
 use App\Modules\Strategy\Http\Controllers\MatrixController;
 use App\Modules\Strategy\Http\Controllers\PersonaController;
@@ -90,6 +91,12 @@ Route::middleware(['auth:web', 'tenancy.agency', 'tenancy'])
         Route::post('creators/{slot}/brief/resend', [HandoffController::class, 'resend'])->withTrashed()->name('waves.strategy.creators.brief.resend');
         Route::post('creators/{slot}/brief/update', [HandoffController::class, 'update'])->withTrashed()->name('waves.strategy.creators.brief.update');
         Route::patch('creators/{slot}/brief/dates', [HandoffController::class, 'changeDates'])->withTrashed()->name('waves.strategy.creators.brief.dates');
+        // PL-6.3 — the creator's footage, agency side. Reads and reviews: admin, manager, staff. A link is made only by the POSTs.
+        Route::get('creators/{slot}/footage', [FootageReviewController::class, 'show'])->withTrashed()->name('waves.strategy.creators.footage.show');
+        Route::post('creators/{slot}/footage/clips/{clip}/play', [FootageReviewController::class, 'play'])->middleware('throttle:footage-link')->withTrashed()->name('waves.strategy.creators.footage.play');
+        Route::post('creators/{slot}/footage/clips/{clip}/download', [FootageReviewController::class, 'download'])->middleware('throttle:footage-link')->withTrashed()->name('waves.strategy.creators.footage.download');
+        Route::post('creators/{slot}/footage/clips/{clip}/approve', [FootageReviewController::class, 'approve'])->middleware('throttle:footage-write')->withTrashed()->name('waves.strategy.creators.footage.approve');
+        Route::post('creators/{slot}/footage/clips/{clip}/refilm', [FootageReviewController::class, 'refilm'])->middleware('throttle:footage-write')->withTrashed()->name('waves.strategy.creators.footage.refilm');
         Route::delete('creators/{slot}', [WaveCreatorController::class, 'destroy'])->withTrashed()->name('waves.strategy.creators.destroy');
         Route::get('creators/{slot}/decisions', [WaveCreatorController::class, 'decisionHistory'])->withTrashed()->name('waves.strategy.creators.decisions');
         Route::post('creators/{slot}/decisions', [WaveCreatorController::class, 'decide'])->withTrashed()->name('waves.strategy.creators.decide');

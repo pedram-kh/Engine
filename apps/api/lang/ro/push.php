@@ -109,4 +109,24 @@ return [
         'title' => 'Te rugăm să confirmi briefingul',
         'body' => 'Data a trecut: :campaign_name',
     ],
+    'handoff_footage_creator' => [
+        'title' => 'Memento',
+        'body' => 'Deschide briefingul: :campaign_name',
+    ],
+    'handoff_footage_creator_refilm' => [
+        'title' => 'Memento',
+        'body' => 'Deschide briefingul: :campaign_name',
+    ],
+    'handoff_footage_creator_approved' => [
+        'title' => 'Memento',
+        'body' => 'Deschide briefingul: :campaign_name',
+    ],
+    'handoff_footage_creator_film_passed' => [
+        'title' => 'Memento',
+        'body' => 'Deschide briefingul: :campaign_name',
+    ],
+    'handoff_footage_creator_upload_passed' => [
+        'title' => 'Memento',
+        'body' => 'Deschide briefingul: :campaign_name',
+    ],
 ];

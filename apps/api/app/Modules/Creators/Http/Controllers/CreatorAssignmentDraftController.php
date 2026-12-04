@@ -215,7 +215,10 @@ final class CreatorAssignmentDraftController
 
         $creator = $this->requireCreator($request);
         // Resolve ownership (404 on a non-owned ULID) before issuing a URL.
-        $this->resolveOwnedAssignment($creator, $assignment);
+        $model = $this->resolveOwnedAssignment($creator, $assignment);
+        if ($refused = $this->refuseForWave($request, $model)) {
+            return $refused;
+        }
 
         try {
             $payload = $this->uploads->initiatePresignedUpload(
@@ -242,7 +245,10 @@ final class CreatorAssignmentDraftController
         ]);
 
         $creator = $this->requireCreator($request);
-        $this->resolveOwnedAssignment($creator, $assignment);
+        $model = $this->resolveOwnedAssignment($creator, $assignment);
+        if ($refused = $this->refuseForWave($request, $model)) {
+            return $refused;
+        }
 
         try {
             $path = $this->uploads->completePresignedUpload(
@@ -309,13 +315,8 @@ final class CreatorAssignmentDraftController
         $model = $this->resolveOwnedAssignment($creator, $assignment);
 
         // PL-6.1 ruling 12: a wave candidate is not asked for a draft. The campaign type is read before the flag.
-        if ($model->campaign !== null && WaveWording::applies($model->campaign)) {
-            return ErrorResponse::single(
-                $request,
-                422,
-                'assignment.draft_not_for_wave',
-                'This campaign does not take a draft submission.',
-            );
+        if ($refused = $this->refuseForWave($request, $model)) {
+            return $refused;
         }
 
         // Fail-closed: a draft may only be submitted from a state the machine
@@ -612,5 +613,19 @@ final class CreatorAssignmentDraftController
         }
 
         return $creator;
+    }
+
+    /**
+     * PL-6.1 ruling 12, completed in PL-6.3: a creator of a wave campaign (hand-off flag on) hands in footage through her brief, so the
+     * draft form AND its media upload routes are closed for her with one plain code. The campaign type is read before the flag: a normal
+     * campaign makes no flag read and no query here.
+     */
+    private function refuseForWave(Request $request, CampaignAssignment $model): ?JsonResponse
+    {
+        if ($model->campaign !== null && WaveWording::applies($model->campaign)) {
+            return ErrorResponse::single($request, 422, 'assignment.draft_not_for_wave', 'This campaign does not take a draft submission.');
+        }
+
+        return null;
     }
 }

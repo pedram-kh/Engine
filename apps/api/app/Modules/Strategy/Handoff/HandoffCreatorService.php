@@ -12,6 +12,10 @@ use App\Modules\Campaigns\Models\CampaignAssignment;
 use App\Modules\Campaigns\Services\CampaignAssignmentStateMachine;
 use App\Modules\Creators\Models\Creator;
 use App\Modules\Identity\Models\User;
+use App\Modules\Strategy\Footage\FootageStorage;
+use App\Modules\Strategy\Footage\FootageStorageFailed;
+use App\Modules\Strategy\Models\FootageClip;
+use App\Modules\Strategy\Models\FootageSubmission;
 use App\Modules\Strategy\Models\HandoffBrief;
 use App\Modules\Strategy\Models\HandoffBriefVersion;
 use App\Modules\Strategy\Models\HandoffBriefVersionScript;
@@ -43,6 +47,7 @@ final class HandoffCreatorService
     public function __construct(
         private readonly CampaignAssignmentStateMachine $machine,
         private readonly HandoffNotifier $notifier,
+        private readonly FootageStorage $footageStorage,
     ) {}
 
     /**
@@ -137,7 +142,7 @@ final class HandoffCreatorService
     }
 
     /**
-     * Q7: a creator can decline any time after Confirmed (in this chunk: any time after the send, as nothing is submitted yet).
+     * Q7: a creator can decline any time after Confirmed and until she submits her footage (PL-6.3: then it is refused, `brief.footage_submitted`).
      * One transaction: the assignment ends `cancelled` / `declined_after_confirmed`, the calendar entry is deleted, the exclusivity hold
      * is released (a cancelled assignment holds nothing), the card moves to Dropped so "Replace" works. The reason is kept in the brief
      * record and is never put in an audit payload, a notification or a chat line.
@@ -155,14 +160,35 @@ final class HandoffCreatorService
 
         $wave = Wave::query()->withoutGlobalScope(BelongsToAgencyScope::class)->findOrFail($found->wave_id);
 
+        /** @var list<array{key: string, upload_id: string}> $abort */
+        $abort = [];
         /** @var HandoffBrief $brief */
-        $brief = WaveCreatorGuard::transaction($wave, function (Wave $locked) use ($found, $actor, $reason): HandoffBrief {
+        $brief = WaveCreatorGuard::transaction($wave, function (Wave $locked) use ($found, $actor, $reason, &$abort): HandoffBrief {
             $slot = WaveCreator::query()->withoutGlobalScope(BelongsToAgencyScope::class)->whereKey($found->wave_creator_id)->lockForUpdate()->firstOrFail();
             $assignment = CampaignAssignment::query()->withoutGlobalScope(BelongsToAgencyScope::class)->whereKey($found->assignment_id)->lockForUpdate()->firstOrFail();
             $brief = HandoffBrief::query()->withoutGlobalScopes()->whereKey($found->id)->lockForUpdate()->firstOrFail();
 
             if ($brief->declined_at !== null) {
                 return $brief;   // idempotent
+            }
+
+            // PL-6.3: once the footage is submitted she can no longer decline. Before that, an upload still being sent is abandoned (the
+            // clips that finished are KEPT: footage is kept).
+            $footage = FootageSubmission::query()->withoutGlobalScopes()->where('brief_id', $brief->id)->lockForUpdate()->first();
+            if ($footage !== null && $footage->isSubmitted()) {
+                throw new HandoffRefused(HandoffRefused::FOOTAGE_SUBMITTED, 'You already submitted your footage, so you can no longer decline.', 409);
+            }
+            if ($footage !== null) {
+                $open = FootageClip::query()->withoutGlobalScopes()->whereIn('slot_id', fn ($q) => $q->select('id')->from('footage_slots')->where('submission_id', $footage->id))
+                    ->whereIn('status', FootageClip::OPEN)->orderBy('id')->lockForUpdate()->get();
+                foreach ($open as $clip) {
+                    if ($clip->s3_upload_id !== null) {
+                        $abort[] = ['key' => $clip->object_key, 'upload_id' => $clip->s3_upload_id];
+                    }
+                    $clip->status = FootageClip::ABORTED;
+                    $clip->purge_after = now();
+                    $clip->save();
+                }
             }
 
             $this->machine->endDeclinedAfterConfirmed($assignment, $actor, ['wave_id' => $locked->id, 'slot' => $slot->slot]);
@@ -185,6 +211,13 @@ final class HandoffCreatorService
             return $brief;
         });
 
+        foreach ($abort as $one) {
+            try {
+                $this->footageStorage->abort($one['key'], $one['upload_id']);
+            } catch (FootageStorageFailed) {
+                // the footage sweeper retries (the row is aborted with `purge_after`)
+            }
+        }
         $this->notifier->agencyAlert($brief, 'declined');
 
         return $brief;

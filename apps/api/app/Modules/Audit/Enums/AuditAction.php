@@ -335,6 +335,19 @@ enum AuditAction: string
     case HandoffReminderSent = 'handoff.reminder_sent';
     case HandoffAckOverdue = 'handoff.ack_overdue';
     case HandoffAgencyAlert = 'handoff.agency_alert';
+    case HandoffFootageCreator = 'handoff.footage_creator';
+
+    // PL-6.3 footage. Metadata: ids, counts and codes only. Never a file name, the creator's "what I said" text, a re-film note or any
+    // link to a clip. `handoff.footage_uploaded`, `.footage_submitted`, `.footage_resubmitted`, `.footage_clip_approved`,
+    // `.footage_refilm_asked`, `.footage_clip_downloaded`, `.footage_approved`, `.footage_slots_changed`.
+    case HandoffFootageUploaded = 'handoff.footage_uploaded';
+    case HandoffFootageSubmitted = 'handoff.footage_submitted';
+    case HandoffFootageResubmitted = 'handoff.footage_resubmitted';
+    case HandoffFootageClipApproved = 'handoff.footage_clip_approved';
+    case HandoffFootageRefilmAsked = 'handoff.footage_refilm_asked';
+    case HandoffFootageClipDownloaded = 'handoff.footage_clip_downloaded';
+    case HandoffFootageApproved = 'handoff.footage_approved';
+    case HandoffFootageSlotsChanged = 'handoff.footage_slots_changed';
     case AssignmentPostedByCreator = 'assignment.posted_by_creator';
     case AssignmentLiveVerified = 'assignment.live_verified';
     // Verification-resolution chunk — the agency's resolution of a FAILED

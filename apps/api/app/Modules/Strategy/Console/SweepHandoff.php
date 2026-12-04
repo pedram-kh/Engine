@@ -25,7 +25,7 @@ final class SweepHandoff extends Command
         $now = is_string($raw) && $raw !== '' ? CarbonImmutable::parse($raw) : CarbonImmutable::now();
         $result = $sweeper->run($now, (bool) $this->option('dry-run'), max(1, (int) $this->option('limit')));
 
-        $this->line(sprintf('examined %d, reminders %d, overdue %d, agency alerts %d', $result['examined'], $result['reminders'], $result['overdue'], $result['alerts']));
+        $this->line(sprintf('examined %d, reminders %d, overdue %d, passed %d, agency alerts %d', $result['examined'], $result['reminders'], $result['overdue'], $result['passed'], $result['alerts']));
 
         return self::SUCCESS;
     }

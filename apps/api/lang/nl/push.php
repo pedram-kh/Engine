@@ -109,4 +109,24 @@ return [
         'title' => 'Bevestig je briefing alsjeblieft',
         'body' => 'De datum is verstreken: :campaign_name',
     ],
+    'handoff_footage_creator' => [
+        'title' => 'Herinnering',
+        'body' => 'Open je briefing: :campaign_name',
+    ],
+    'handoff_footage_creator_refilm' => [
+        'title' => 'Herinnering',
+        'body' => 'Open je briefing: :campaign_name',
+    ],
+    'handoff_footage_creator_approved' => [
+        'title' => 'Herinnering',
+        'body' => 'Open je briefing: :campaign_name',
+    ],
+    'handoff_footage_creator_film_passed' => [
+        'title' => 'Herinnering',
+        'body' => 'Open je briefing: :campaign_name',
+    ],
+    'handoff_footage_creator_upload_passed' => [
+        'title' => 'Herinnering',
+        'body' => 'Open je briefing: :campaign_name',
+    ],
 ];

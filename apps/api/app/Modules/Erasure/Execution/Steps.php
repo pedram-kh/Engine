@@ -64,6 +64,8 @@ final class Steps
             'campaign_applications.note' => $anon,
             'assignment_not_selected_notices.note' => $anon,
             'handoff_briefs.decline_reason' => $anon,
+            'footage_slots.said_text' => $anon,
+            'footage_clips.file_name' => $anon,
             'wave_creator_decisions.free_text' => $anon,
             'wave_script_decisions.free_text' => $anon,
             'wave_client_comments.creator_text' => $anon,

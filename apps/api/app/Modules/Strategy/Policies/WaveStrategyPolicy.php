@@ -66,6 +66,15 @@ final class WaveStrategyPolicy
         return CurrentAgencyRole::canManage($user);
     }
 
+    /**
+     * PL-6.3: look at a creator's footage, approve a clip, ask to re-film. Admin, manager AND staff (staff do the daily review); sending
+     * the brief stays admin and manager. A client person has no agency role and is refused.
+     */
+    public function reviewFootage(User $user): bool
+    {
+        return CurrentAgencyRole::for($user) !== null;
+    }
+
     public function decideCreators(User $user): bool
     {
         return CurrentAgencyRole::canManage($user);

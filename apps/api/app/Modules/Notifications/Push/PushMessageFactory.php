@@ -63,6 +63,7 @@ final class PushMessageFactory
         'handoff.brief_updated' => ['assignment_ulid'],
         'handoff.reminder_sent' => ['assignment_ulid'],
         'handoff.ack_overdue' => ['assignment_ulid'],
+        'handoff.footage_creator' => ['assignment_ulid'],
         'message.received_by_creator' => ['assignment_ulid'],
         'message.relationship_received_by_creator' => ['thread_ulid'],
         'campaign_application.accepted' => ['assignment_ulid'],
@@ -77,7 +78,7 @@ final class PushMessageFactory
      * PL-6.1: the copy keys that are a VARIANT of an eligible type's copy (chosen by {@see self::copyKeyFor()}), not a type of
      * their own. The copy-file parity test expects exactly the eligible types plus these.
      */
-    public const array VARIANT_COPY_KEYS = ['assignment_invited_candidate', 'handoff_reminder_sent_ack', 'handoff_reminder_sent_film', 'handoff_reminder_sent_upload'];
+    public const array VARIANT_COPY_KEYS = ['assignment_invited_candidate', 'handoff_reminder_sent_ack', 'handoff_reminder_sent_film', 'handoff_reminder_sent_upload', 'handoff_footage_creator_refilm', 'handoff_footage_creator_approved', 'handoff_footage_creator_film_passed', 'handoff_footage_creator_upload_passed'];
 
     public const int NAME_MAX_CHARS = 60;
 
@@ -163,6 +164,11 @@ final class PushMessageFactory
 
         // PL-6.2: the reminder of one of the three dates. `kind` is an allow-listed word, never free text.
         if ($type === NotificationType::HandoffReminderSent && in_array($data['kind'] ?? null, ['ack', 'film', 'upload'], true)) {
+            return self::copyKey($type).'_'.$data['kind'];
+        }
+
+        // PL-6.3: what the footage news is. `kind` is an allow-listed word, never free text.
+        if ($type === NotificationType::HandoffFootageCreator && in_array($data['kind'] ?? null, ['refilm', 'approved', 'film_passed', 'upload_passed'], true)) {
             return self::copyKey($type).'_'.$data['kind'];
         }
 

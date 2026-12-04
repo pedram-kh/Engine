@@ -109,4 +109,24 @@ return [
         'title' => 'Por favor, confirma tu briefing',
         'body' => 'La fecha ya ha pasado: :campaign_name',
     ],
+    'handoff_footage_creator' => [
+        'title' => 'Recordatorio',
+        'body' => 'Abre tu briefing: :campaign_name',
+    ],
+    'handoff_footage_creator_refilm' => [
+        'title' => 'Recordatorio',
+        'body' => 'Abre tu briefing: :campaign_name',
+    ],
+    'handoff_footage_creator_approved' => [
+        'title' => 'Recordatorio',
+        'body' => 'Abre tu briefing: :campaign_name',
+    ],
+    'handoff_footage_creator_film_passed' => [
+        'title' => 'Recordatorio',
+        'body' => 'Abre tu briefing: :campaign_name',
+    ],
+    'handoff_footage_creator_upload_passed' => [
+        'title' => 'Recordatorio',
+        'body' => 'Abre tu briefing: :campaign_name',
+    ],
 ];

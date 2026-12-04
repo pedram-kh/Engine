@@ -7,6 +7,7 @@ namespace App\Modules\Strategy\Handoff;
 use App\Modules\Agencies\Models\Agency;
 use App\Modules\Campaigns\Models\CampaignAssignment;
 use App\Modules\Strategy\Enums\ScriptStatus;
+use App\Modules\Strategy\Footage\FootagePresenter;
 use App\Modules\Strategy\Models\HandoffBrief;
 use App\Modules\Strategy\Models\HandoffBriefVersion;
 use App\Modules\Strategy\Models\HandoffBriefVersionScript;
@@ -64,6 +65,8 @@ final class HandoffPresenter
         $windowEnd = $agency === null ? $now->addDays(60)->toDateString()
             : (HandoffSettings::of($wave, $agency)['upload_by_on'] ?? HandoffDates::fromRule($agency, $wave->go_live_on ?? $now, $now)['upload']->toDateString());
 
+        $footage = FootagePresenter::summaries($briefs->keys()->map(static fn ($id): int => (int) $id)->values()->all());
+
         $out = [];
         foreach ($slots as $slot) {
             $row = $rows[$slot->id];
@@ -114,7 +117,7 @@ final class HandoffPresenter
                 // A newer approved script is waiting: every live script approved, and the set differs from what the creator holds.
                 'update_pending' => $brief->declined_at === null && $allApproved && $currentSet !== ($sent[$brief->id] ?? []),
                 'other_work' => $otherWork,
-            ];
+            ] + (isset($footage[$brief->id]) ? ['footage' => $footage[$brief->id]] : []);
         }
 
         return $out;

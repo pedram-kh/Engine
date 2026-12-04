@@ -402,6 +402,19 @@ final class ErasureRegistry
             ]),
             'handoff_brief_version_scripts' => new TableRule(Disposition::NotApplicable, 'Ids only (PL-6.2): which frozen script version was in which brief version.'),
             'handoff_brief_reminders' => new TableRule(Disposition::NotApplicable, 'Ids, a word and a date (PL-6.2): that a reminder was sent once. No free text.'),
+            // PL-6.3 footage. KEPT when the creator is erased (Pedram, 2026-12-04): the objects and the rows stay, like scripts and reference
+            // pictures. The objects sit under the WAVE prefix (never `creators/{ulid}/`), so the file collector cannot reach them. The
+            // creator's own words (the file name and the "what I actually said" text) are scrubbed; the agency's re-film note is kept.
+            'footage_submissions' => new TableRule(Disposition::NotApplicable, 'Ids, a state word and dates (PL-6.3): where the creator is with her footage. No free text. Kept with the footage.', ['creator_id']),
+            'footage_slots' => new TableRule(null, 'One place for one clip (PL-6.3): the block of the script it belongs to, its state, and two free texts: `said_text` is the creator\'s own words ("what I actually said") and is scrubbed when she is erased (selection `footage_slots.said_text`); `refilm_note` is the agency\'s own note and is kept. The footage itself is KEPT (ruling of 2026-12-04).', ['refilm_by_user_id', 'approved_by_user_id'], [
+                ...self::anon('said_text', AnonValue::Null, 'The creator\'s own words about what she said on a take: set to NULL when the creator is erased (PL-6.3).'),
+                ...self::keep('id,ulid,agency_id,submission_id,script_id,kind,ref,code,position,spec_hash,state,current_clip_id,refilm_note,refilm_by_user_id,refilm_at,approved_by_user_id,approved_at,changed_since_upload,retired_at,created_at,updated_at', 'Structure, state, dates and the agency\'s own re-film note.'),
+            ]),
+            'footage_clips' => new TableRule(null, 'One upload attempt, and the file it made (PL-6.3). The objects are KEPT on erasure (ruling of 2026-12-04); the creator\'s own words about the file, `original_filename` and `file_last_modified`, are scrubbed (selection `footage_clips.file_name`). The object key holds ulids only.', ['uploaded_by_user_id'], [
+                ...self::anon('original_filename', AnonValue::Null, 'The name the creator\'s device gave the file: set to NULL when the creator is erased (PL-6.3).'),
+                ...self::anon('file_last_modified', AnonValue::Null, 'When the creator\'s device last changed the file (a fingerprint for resuming): set to NULL when the creator is erased (PL-6.3).'),
+                ...self::keep('id,ulid,agency_id,slot_id,status,object_key,s3_upload_id,part_size,declared_bytes,actual_bytes,container,declared_mime,uploaded_by_user_id,started_at,last_activity_at,completed_at,expires_at,purge_after,object_deleted_at,created_at,updated_at', 'Ids, sizes, the container word and dates; the object key is ulids only.'),
+            ]),
             'wave_creators' => new TableRule(null, 'Agency-authored (§3.7); the structure of a wave\'s creator slots (PL-3.1): which creator sits in which slot of which market. The creator row is anonymised in place and never deleted, so `creator_id` stays and the slot shows "Deleted creator" (Q6). No free text here.', ['creator_id', 'added_by_user_id'], [
                 ...self::keep('id,ulid,agency_id,wave_id,market_id,creator_id,persona_id,slot,slot_code,added_by_user_id,created_at,updated_at', 'Structure: the slot, its code and the creator reference; the creator row itself is anonymised (Q6).'),
             ]),

@@ -109,4 +109,24 @@ return [
         'title' => 'Bitte bestätige dein Briefing',
         'body' => 'Das Datum ist verstrichen: :campaign_name',
     ],
+    'handoff_footage_creator' => [
+        'title' => 'Erinnerung',
+        'body' => 'Briefing öffnen: :campaign_name',
+    ],
+    'handoff_footage_creator_refilm' => [
+        'title' => 'Erinnerung',
+        'body' => 'Briefing öffnen: :campaign_name',
+    ],
+    'handoff_footage_creator_approved' => [
+        'title' => 'Erinnerung',
+        'body' => 'Briefing öffnen: :campaign_name',
+    ],
+    'handoff_footage_creator_film_passed' => [
+        'title' => 'Erinnerung',
+        'body' => 'Briefing öffnen: :campaign_name',
+    ],
+    'handoff_footage_creator_upload_passed' => [
+        'title' => 'Erinnerung',
+        'body' => 'Briefing öffnen: :campaign_name',
+    ],
 ];

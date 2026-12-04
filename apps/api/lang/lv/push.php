@@ -109,4 +109,24 @@ return [
         'title' => 'Lūdzu, apstipriniet brīfu',
         'body' => 'Termiņš ir beidzies: :campaign_name',
     ],
+    'handoff_footage_creator' => [
+        'title' => 'Atgādinājums',
+        'body' => 'Atveriet brīfu: :campaign_name',
+    ],
+    'handoff_footage_creator_refilm' => [
+        'title' => 'Atgādinājums',
+        'body' => 'Atveriet brīfu: :campaign_name',
+    ],
+    'handoff_footage_creator_approved' => [
+        'title' => 'Atgādinājums',
+        'body' => 'Atveriet brīfu: :campaign_name',
+    ],
+    'handoff_footage_creator_film_passed' => [
+        'title' => 'Atgādinājums',
+        'body' => 'Atveriet brīfu: :campaign_name',
+    ],
+    'handoff_footage_creator_upload_passed' => [
+        'title' => 'Atgādinājums',
+        'body' => 'Atveriet brīfu: :campaign_name',
+    ],
 ];

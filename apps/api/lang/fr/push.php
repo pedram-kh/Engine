@@ -109,4 +109,24 @@ return [
         'title' => 'Merci de confirmer la réception de votre brief',
         'body' => 'La date est dépassée: :campaign_name',
     ],
+    'handoff_footage_creator' => [
+        'title' => 'Rappel',
+        'body' => 'Ouvrez votre brief: :campaign_name',
+    ],
+    'handoff_footage_creator_refilm' => [
+        'title' => 'Rappel',
+        'body' => 'Ouvrez votre brief: :campaign_name',
+    ],
+    'handoff_footage_creator_approved' => [
+        'title' => 'Rappel',
+        'body' => 'Ouvrez votre brief: :campaign_name',
+    ],
+    'handoff_footage_creator_film_passed' => [
+        'title' => 'Rappel',
+        'body' => 'Ouvrez votre brief: :campaign_name',
+    ],
+    'handoff_footage_creator_upload_passed' => [
+        'title' => 'Rappel',
+        'body' => 'Ouvrez votre brief: :campaign_name',
+    ],
 ];
