@@ -18,7 +18,7 @@ uses(TestCase::class, RefreshDatabase::class);
 
 function f8Brief(array $w): array
 {
-    return F::as(User::query()->findOrFail($w['creator']->user_id))->getJson("/api/v1/creators/me/assignments/{$w['assignment']->ulid}/brief")->assertOk()->json('data');
+    return F::as(User::query()->whereKey($w['creator']->user_id)->firstOrFail())->getJson("/api/v1/creators/me/assignments/{$w['assignment']->ulid}/brief")->assertOk()->json('data');
 }
 
 it('F8: a setting written on the script before the version is approved reaches the sent brief', function (): void {

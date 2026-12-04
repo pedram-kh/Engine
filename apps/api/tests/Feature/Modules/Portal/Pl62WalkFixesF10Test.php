@@ -42,7 +42,7 @@ it('F10: with no portal address the link is null, no mail goes, and a warning sa
     PortalFixtures::armed();
     config(['portal.url' => '']);
     Mail::fake();
-    Log::spy();
+    $log = Log::spy();
     $person = PortalFixtures::person($w['brand']);
     app(BrandPortalAddress::class)->ensure($w['brand']);
     $base = PortalFixtures::url($w['agency'], $w['brand']);
@@ -51,5 +51,5 @@ it('F10: with no portal address the link is null, no mail goes, and a warning sa
     $this->actingAs($w['admin'], 'web')->postJson("$base/people/{$person->ulid}/resend")->assertOk();
 
     Mail::assertNothingSent();
-    Log::shouldHaveReceived('warning')->withArgs(fn (string $m): bool => $m === 'portal.invitation.no_address')->once();
+    $log->shouldHaveReceived('warning')->withArgs(fn (string $m): bool => $m === 'portal.invitation.no_address')->once();
 });

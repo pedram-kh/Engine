@@ -105,6 +105,7 @@ final class AgencyCreatorSurfaces
             'Messaging/Http/Controllers/CreatorMessageInboxController.php' => ['creator-side', 'AH-115: the creator\'s own unified inbox and search, scoped by the signed-in creator.'],
             'Messaging/Http/Controllers/CreatorRelationshipMessageController.php' => ['creator-side', 'The creator\'s own inbox.'],
             'Messaging/Http/Controllers/MessageableContactsController.php' => ['flagged', 'The contact picker names the creator.'],
+            'Messaging/Support/UntoldApplicant.php' => ['via-relation', 'PL-6.2 A3: a yes/no for the agency\'s own direct thread (accepted on a wave, not told yet); called by the flagged relationship-thread controller for a creator the agency already holds, and emits no creator field.'],
             'Messaging/Models/RelationshipThread.php' => ['model', 'The thread model.'],
             'Messaging/Services/MessageDigestService.php' => ['scoped', 'The digest mail recipients.'],
             'Messaging/Services/CreatorMessageInboxQuery.php' => ['creator-side', 'AH-115: the creator\'s own inbox query, scoped by creator_id; no agency reads it.'],

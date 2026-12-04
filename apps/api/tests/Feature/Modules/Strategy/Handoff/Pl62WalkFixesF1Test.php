@@ -51,11 +51,13 @@ it('another agency reads neither the campaign nor the brand nor the assignment (
 
     F::allFlags();
     $json = Pl61Current::test()->actingAs($rivalAdmin)->getJson("/api/v1/agencies/{$rival->ulid}/creators/{$w['creator']->ulid}/availability".f1Window())->assertOk()->json('data');
-    $text = json_encode($json);
+    $text = (string) json_encode($json);
 
-    expect($json)->toHaveCount(1)
-        ->and($json[0]['attributes'])->not->toHaveKey('campaign')
-        ->and($text)->not->toContain($w['campaign']->name)->not->toContain($w['brand']->name)->not->toContain($w['assignment']->ulid);
+    expect($json)->toHaveCount(1);
+    expect($json[0]['attributes'])->not->toHaveKey('campaign');
+    expect($text)->not->toContain($w['campaign']->name);
+    expect($text)->not->toContain($w['brand']->name);
+    expect($text)->not->toContain($w['assignment']->ulid);
 });
 
 /*
@@ -82,7 +84,7 @@ it('F2: the preview and the card carry the dates of the creator\'s work on anoth
         ->and(json_encode($preview))->not->toContain('Secret Other Campaign');
 
     $list = '/api/v1/agencies/'.$w['agency']->ulid.'/brands/'.$w['brand']->ulid.'/waves/'.$w['wave']->ulid.'/strategy/creators';
-    $row = collect(F::as($w['admin'])->getJson($list)->assertOk()->json('data.markets'))->flatMap(fn ($m) => $m['slots'])->firstWhere('id', $w['slot']->ulid);
+    $row = F::slotRow(F::as($w['admin'])->getJson($list)->assertOk()->json('data.markets'), $w['slot']->ulid);
     expect($row['handoff']['other_work'])->toBe([['from' => $from, 'to' => $to]]);
 
     F::as($w['admin'])->postJson(F::url($w, $w['slot']), [])->assertCreated();

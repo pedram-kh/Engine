@@ -118,6 +118,8 @@ it('refuses the databases named catalyst and catalyst_demo (source pin)', functi
 
 it('F11: the walk fixes: a BLOCK, two WARNs, applied-then-invited, not selected, re-invited, a second shared wave, working client access', function (): void {
     $this->seed(Pl62WalkSeeder::class);
+    // The walk data turn the unified Messages inbox on too: the campaign filter and "Direct" (F7, A2) only exist there.
+    expect(Feature::active('messages_v2_inbox_enabled'))->toBeTrue();
     $agency = Agency::query()->where('slug', Pl32WalkSeeder::AGENCY_A_SLUG)->firstOrFail();
     $brand = Brand::query()->where('agency_id', $agency->id)->where('name', 'Bolt Food')->firstOrFail();
     $wave = Wave::query()->where('agency_id', $agency->id)->where('name', 'Scripts Wave 1')->firstOrFail();
@@ -160,10 +162,10 @@ it('A4: a creator whose brief is sent is also on the second agency\'s roster, an
     $this->seed(Pl62WalkSeeder::class);
     $agencyB = Agency::query()->where('slug', Pl32WalkSeeder::AGENCY_B_SLUG)->firstOrFail();
     $adminB = User::query()->where('email', Pl32WalkSeeder::B_ADMIN_EMAIL)->firstOrFail();
-    $oskar = DB::table('creators')->whereIn('user_id', User::query()->where('email', 'oskar'.Pl32WalkSeeder::DOMAIN)->select('id'))->first();
-    expect(DB::table('agency_creator_relations')->where('agency_id', $agencyB->id)->where('creator_id', $oskar->id)->where('relationship_status', 'roster')->exists())->toBeTrue();
+    $oskarId = DB::table('creators')->whereIn('user_id', User::query()->where('email', 'oskar'.Pl32WalkSeeder::DOMAIN)->select('id'))->value('id');
+    expect(DB::table('agency_creator_relations')->where('agency_id', $agencyB->id)->where('creator_id', $oskarId)->where('relationship_status', 'roster')->exists())->toBeTrue();
     $seen = json_encode(Pl61Current::test()->actingAs($adminB)
-        ->getJson("/api/v1/agencies/{$agencyB->ulid}/creators/".DB::table('creators')->where('id', $oskar->id)->value('ulid').'/availability?from=2026-12-01&to=2027-03-01')
+        ->getJson("/api/v1/agencies/{$agencyB->ulid}/creators/".DB::table('creators')->where('id', $oskarId)->value('ulid').'/availability?from=2026-12-01&to=2027-03-01')
         ->assertOk()->json());
     expect($seen)->toContain('campaign_work')->and($seen)->not->toContain('Bolt Scripts Campaign')->and($seen)->not->toContain('Bolt Food');
 });

@@ -19,6 +19,7 @@ use App\Modules\Creators\Features\CampaignBrandExclusivityEnabled;
 use App\Modules\Creators\Models\Creator;
 use App\Modules\Creators\Models\CreatorAvailabilityBlock;
 use App\Modules\Identity\Models\User;
+use App\Modules\Messaging\Features\MessagesV2InboxEnabled;
 use App\Modules\Portal\Enums\ShareSection;
 use App\Modules\Portal\Features\PortalEnabled;
 use App\Modules\Portal\Models\ClientPerson;
@@ -210,7 +211,7 @@ final class Pl62WalkSeeder extends Seeder
         $hold($clara, 'Snacks exclusive deal (ends in ten days)', CarbonImmutable::today()->addDays(10)->toDateString());
 
         // Dario: his own hard block across the filming-to-upload days (the default dates of the wave).
-        $film = CarbonImmutable::parse((string) $wave->fresh()->go_live_on)->subDays(15);
+        $film = CarbonImmutable::parse((string) $wave->refresh()->go_live_on)->subDays(15);
         CreatorAvailabilityBlock::query()->create([
             'creator_id' => $dario->id, 'starts_at' => $film->subDays(2)->startOfDay(), 'ends_at' => $film->addDays(30)->endOfDay(), 'is_all_day' => true,
             'kind' => Kind::Vacation, 'block_type' => BlockType::Hard, 'reason' => 'Holiday (walk data)', 'assignment_id' => null, 'is_recurring' => false,
@@ -305,7 +306,7 @@ final class Pl62WalkSeeder extends Seeder
     private function flagsOn(): void
     {
         Feature::flushCache();
-        foreach ([WavesEnabled::NAME, StrategyEnabled::NAME, CreatorsScriptsEnabled::NAME, PortalEnabled::NAME, HandoffEnabled::NAME, CampaignBrandExclusivityEnabled::NAME] as $flag) {
+        foreach ([WavesEnabled::NAME, StrategyEnabled::NAME, CreatorsScriptsEnabled::NAME, PortalEnabled::NAME, HandoffEnabled::NAME, CampaignBrandExclusivityEnabled::NAME, MessagesV2InboxEnabled::NAME] as $flag) {
             Feature::activate($flag);
         }
     }

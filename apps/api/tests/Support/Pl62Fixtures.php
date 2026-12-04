@@ -38,6 +38,40 @@ final class Pl62Fixtures
     }
 
     /**
+     * The slot row with this id from the strategy creators response (`data.markets[].slots[]`).
+     *
+     * @return array<string, mixed>
+     */
+    public static function slotRow(mixed $markets, string $id): array
+    {
+        foreach ((array) $markets as $market) {
+            foreach ((array) ($market['slots'] ?? []) as $slot) {
+                if (($slot['id'] ?? null) === $id) {
+                    return $slot;
+                }
+            }
+        }
+
+        throw new \RuntimeException("No slot {$id} in the response.");
+    }
+
+    /**
+     * The first row of a list whose value at the given dotted path equals the wanted one.
+     *
+     * @return array<string, mixed>
+     */
+    public static function rowWhere(mixed $rows, string $path, string $wanted): array
+    {
+        foreach ((array) $rows as $row) {
+            if (data_get($row, $path) === $wanted) {
+                return $row;
+            }
+        }
+
+        throw new \RuntimeException("No row with {$path} = {$wanted}.");
+    }
+
+    /**
      * The running test, signed in as the user, with the five flags armed again (the array Pennant store is flushed by every processed
      * sync job; the database store is not).
      */

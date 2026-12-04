@@ -140,9 +140,10 @@ function a2Inbox(array $w, string $query): array
     Pl61Fixtures::allFlags();
     Feature::activate(MessagesV2InboxEnabled::NAME);
 
-    return collect(Pl61Current::test()->actingAs($w['admin'])
-        ->getJson("/api/v1/agencies/{$w['agency']->ulid}/message-inbox?{$query}")->assertOk()->json('data'))
-        ->map(fn ($r) => $r['attributes']['creator']['display_name'])->all();
+    $rows = Pl61Current::test()->actingAs($w['admin'])
+        ->getJson("/api/v1/agencies/{$w['agency']->ulid}/message-inbox?{$query}")->assertOk()->json('data');
+
+    return array_map(fn ($r) => $r['attributes']['creator']['display_name'], (array) $rows);
 }
 
 function a2Untold(array $w, string $name): void
@@ -188,7 +189,7 @@ it('A2: once the creator has been told, her direct thread leaves the campaign fi
     a2Untold($w, 'Astrid');
     expect(a2Inbox($w, 'campaign[]='.$w['campaign']->ulid))->toBe(['Astrid Lopez']);
 
-    DB::table('assignment_candidate_markers')->update(['revealed_at' => now()]);
+    DB::table('assignment_candidate_markers')->update(['revealed_at' => now(), 'reveal_reason' => 'brief_sent']);
 
     expect(a2Inbox($w, 'campaign[]='.$w['campaign']->ulid))->toBe([])
         ->and(a2Inbox($w, 'direct=1'))->toBe(['Astrid Lopez']);
@@ -215,7 +216,7 @@ it('A3: the direct thread says not_told for an untold applicant, and says nothin
     expect(a3Meta($w, $astrid))->not->toHaveKey('not_told');
     Feature::activate(HandoffEnabled::NAME);
 
-    DB::table('assignment_candidate_markers')->update(['revealed_at' => now()]);
+    DB::table('assignment_candidate_markers')->update(['revealed_at' => now(), 'reveal_reason' => 'brief_sent']);
     expect(a3Meta($w, $astrid))->not->toHaveKey('not_told');
 });
 

@@ -86,7 +86,7 @@ it('the creator\'s decline reason is on the Creators step for an admin and a man
     F::as($w['creator']->user)->postJson("/api/v1/creators/me/assignments/{$w['assignment']->ulid}/brief/decline", ['reason' => 'Family trip that week.'])->assertOk();
 
     $list = '/api/v1/agencies/'.$w['agency']->ulid.'/brands/'.$w['brand']->ulid.'/waves/'.$w['wave']->ulid.'/strategy/creators';
-    $find = static fn ($response) => collect($response->json('data.markets'))->flatMap(fn ($m) => $m['slots'])->firstWhere('id', $w['slot']->ulid);
+    $find = static fn ($response) => F::slotRow($response->json('data.markets'), $w['slot']->ulid);
 
     foreach (['admin', 'manager'] as $role) {
         $row = $find(F::as($w[$role])->getJson($list)->assertOk());

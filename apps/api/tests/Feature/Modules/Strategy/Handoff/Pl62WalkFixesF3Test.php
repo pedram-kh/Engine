@@ -70,9 +70,12 @@ it('F3: a normal campaign and the flag off carry no wave_handoff key', function 
 
 it('F4: the board card and the Creators tab say the brief is sent; after a decline both say Declined and the brief is no longer "sent"', function (): void {
     $w = F::ready();
-    $board = static fn () => collect(F::as($w['admin'])->getJson(wfBase($w).'/board')->assertOk()->json('data.relationships.cards.data') ?? F::as($w['admin'])->getJson(wfBase($w).'/board')->json('data.cards'))
-        ->first(fn (array $c) => ($c['relationships']['assignment']['data']['id'] ?? null) === $w['assignment']->ulid);
-    $tab = static fn () => collect(F::as($w['admin'])->getJson(wfBase($w).'/assignments')->assertOk()->json('data'))->firstWhere('id', $w['assignment']->ulid);
+    $board = static function () use ($w): array {
+        $json = F::as($w['admin'])->getJson(wfBase($w).'/board')->assertOk()->json();
+
+        return F::rowWhere($json['data']['relationships']['cards']['data'] ?? $json['data']['cards'] ?? [], 'relationships.assignment.data.id', $w['assignment']->ulid);
+    };
+    $tab = static fn (): array => F::rowWhere(F::as($w['admin'])->getJson(wfBase($w).'/assignments')->assertOk()->json('data'), 'id', $w['assignment']->ulid);
 
     expect($board()['attributes'])->not->toHaveKey('brief_sent')->and($tab()['attributes'])->not->toHaveKey('brief_sent');
 
@@ -88,7 +91,7 @@ it('F4: the board card and the Creators tab say the brief is sent; after a decli
 
     // The wave card's own detail line: no "Cancelled" under "Declined".
     $list = '/api/v1/agencies/'.$w['agency']->ulid.'/brands/'.$w['brand']->ulid.'/waves/'.$w['wave']->ulid.'/strategy/creators';
-    $row = collect(F::as($w['admin'])->getJson($list)->assertOk()->json('data.markets'))->flatMap(fn ($m) => $m['slots'])->firstWhere('id', $w['slot']->ulid);
+    $row = F::slotRow(F::as($w['admin'])->getJson($list)->assertOk()->json('data.markets'), $w['slot']->ulid);
     expect($row['status'])->toBe('declined')->and($row['detail'])->not->toBe('cancelled');
     expect(HandoffBrief::query()->withoutGlobalScopes()->count())->toBe(1);
 });
