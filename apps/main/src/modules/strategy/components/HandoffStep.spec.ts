@@ -377,6 +377,11 @@ describe('Sending the brief (PL-6.2 walk fixes F2 and F4)', () => {
     const line = w.get(`[data-test="creator-handoff-other-work-${SLOT_ID(1)}"]`).text()
     expect(line).toContain('Working on another campaign')
     expect(w.find(`[data-test="creator-handoff-other-work-${SLOT_ID(2)}"]`).exists()).toBe(false)
+    // A1: blue information with a calendar icon, not grey text and not a warning.
+    const box = w.get(`[data-test="creator-handoff-other-work-${SLOT_ID(1)}"]`)
+    expect(box.classes()).toContain('v-alert')
+    expect(box.classes()).toContain('text-info')
+    expect(box.find('.mdi-calendar-blank').exists()).toBe(true)
   })
 
   it('F2: the send dialog says it too, and sending is still one click', async () => {
@@ -390,6 +395,12 @@ describe('Sending the brief (PL-6.2 walk fixes F2 and F4)', () => {
     expect(overlay('[data-test="handoff-other-work"]')?.textContent).toContain(
       'Working on another campaign',
     )
+    // A1: the same blue information look; no refusal and no warning appears beside it.
+    const info = overlay('[data-test="handoff-other-work"]')!
+    expect(info.classList.contains('text-info')).toBe(true)
+    expect(info.querySelector('.mdi-calendar-blank')).not.toBeNull()
+    expect(overlay('[data-test="handoff-blocked"]')).toBeNull()
+    expect(overlay('[data-test="handoff-warnings"]')).toBeNull()
     await click('[data-test="handoff-submit"]')
     expect(strategyApi.sendBrief).toHaveBeenCalledTimes(1)
   })

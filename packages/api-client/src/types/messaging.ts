@@ -224,6 +224,8 @@ export interface RelationshipThreadMeta {
   can_send: boolean
   /** Set when (and only when) `can_send` is false. */
   closed_reason: RelationshipThreadClosedReason | null
+  /** PL-6.2 A3: the agency's own read only, and only when true: the creator was accepted on a wave campaign and has not been told. */
+  not_told?: true
 }
 
 export interface RelationshipMessageFeedEnvelope {

@@ -155,3 +155,15 @@ it('F11: the walk fixes: a BLOCK, two WARNs, applied-then-invited, not selected,
     expect(DB::table('brand_portals')->where('brand_id', $brand->id)->count())->toBe(1)
         ->and(DB::table('client_people')->where('brand_id', $brand->id)->where('status', 'active')->count())->toBe(2);
 });
+
+it('A4: a creator whose brief is sent is also on the second agency\'s roster, and that agency sees dates and no campaign name', function (): void {
+    $this->seed(Pl62WalkSeeder::class);
+    $agencyB = Agency::query()->where('slug', Pl32WalkSeeder::AGENCY_B_SLUG)->firstOrFail();
+    $adminB = User::query()->where('email', Pl32WalkSeeder::B_ADMIN_EMAIL)->firstOrFail();
+    $oskar = DB::table('creators')->whereIn('user_id', User::query()->where('email', 'oskar'.Pl32WalkSeeder::DOMAIN)->select('id'))->first();
+    expect(DB::table('agency_creator_relations')->where('agency_id', $agencyB->id)->where('creator_id', $oskar->id)->where('relationship_status', 'roster')->exists())->toBeTrue();
+    $seen = json_encode(Pl61Current::test()->actingAs($adminB)
+        ->getJson("/api/v1/agencies/{$agencyB->ulid}/creators/".DB::table('creators')->where('id', $oskar->id)->value('ulid').'/availability?from=2026-12-01&to=2027-03-01')
+        ->assertOk()->json());
+    expect($seen)->toContain('campaign_work')->and($seen)->not->toContain('Bolt Scripts Campaign')->and($seen)->not->toContain('Bolt Food');
+});

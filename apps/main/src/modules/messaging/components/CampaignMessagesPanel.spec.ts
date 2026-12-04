@@ -23,7 +23,7 @@ vi.mock('@/modules/campaigns/api/campaigns.api', () => ({
 }))
 
 import { campaignsApi } from '@/modules/campaigns/api/campaigns.api'
-import { messagingApi } from '../api/messaging.api'
+import { agencyChatTransport, messagingApi } from '../api/messaging.api'
 import CampaignMessagesPanel from './CampaignMessagesPanel.vue'
 
 // VDialog teleports; render in place. ChatPanel polls a thread, which is out of scope here.
@@ -127,5 +127,69 @@ describe('CampaignMessagesPanel pinned files (AH-116)', () => {
       expect(wrapper.find('[data-test="campaign-files-chat"]').exists()).toBe(false)
       wrapper.unmount()
     }
+  })
+})
+
+describe('CampaignMessagesPanel untold applicant (PL-6.2 F7a, A5)', () => {
+  beforeEach(() => {
+    vi.clearAllMocks()
+  })
+  afterEach(() => {
+    document.body.innerHTML = ''
+  })
+
+  const UNTOLD: MessageThreadRollupRow = {
+    id: 'untold-assignment-9',
+    type: 'message_thread',
+    attributes: {
+      assignment_id: 'assignment-9',
+      status: 'accepted',
+      creator: { id: 'creator-astrid', display_name: 'Astrid Lindqvist' },
+      last_message_at: null,
+      last_message_preview: null,
+      unread_count: 0,
+    },
+  }
+
+  async function mountWith(rows: MessageThreadRollupRow[]) {
+    vi.mocked(messagingApi.agencyRollup).mockResolvedValue({ data: rows })
+    vi.mocked(campaignsApi.listAttachments).mockResolvedValue({ data: [] })
+    const i18n = createI18n({ legacy: false, locale: 'en', messages: { en: enApp } as never })
+    const vuetify = createVuetify({ components: vuetifyComponents, directives: vuetifyDirectives })
+    const wrapper = mount(CampaignMessagesPanel, {
+      props: { agencyId: 'agency-ulid', campaignUlid: 'campaign-ulid' },
+      global: {
+        plugins: [i18n, vuetify],
+        stubs: { VDialog: VDialogStub, ChatPanel: ChatPanelStub },
+      },
+      attachTo: document.createElement('div'),
+    })
+    await flushPromises()
+    return wrapper
+  }
+
+  it('lists her by name, reads "No messages yet" and carries no unread badge', async () => {
+    const wrapper = await mountWith([ROW, UNTOLD])
+
+    const row = wrapper.get('[data-test="thread-row-untold-assignment-9"]')
+    expect(row.text()).toContain('Astrid Lindqvist')
+    expect(row.text()).toContain('No messages yet')
+    expect(wrapper.find('[data-test="thread-unread-untold-assignment-9"]').exists()).toBe(false)
+    wrapper.unmount()
+  })
+
+  it('opening her row talks through the assignment route with her creator id (the direct-thread fallback)', async () => {
+    const wrapper = await mountWith([UNTOLD])
+
+    await wrapper.get('[data-test="thread-row-untold-assignment-9"]').trigger('click')
+    await flushPromises()
+
+    expect(agencyChatTransport).toHaveBeenCalledWith(
+      'agency-ulid',
+      'campaign-ulid',
+      'assignment-9',
+      'creator-astrid',
+    )
+    wrapper.unmount()
   })
 })

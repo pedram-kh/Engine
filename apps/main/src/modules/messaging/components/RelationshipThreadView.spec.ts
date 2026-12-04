@@ -581,4 +581,25 @@ describe.each([['web', false]])('RelationshipThreadView AH-119 A6 (%s)', (_label
     )
     wrapper.unmount()
   })
+
+  it('A3: the agency sees the quiet "not been told" line above the composer only when the server says so', async () => {
+    const told = await mountView(makeTransport())
+    expect(told.find('[data-test="relationship-not-told-line"]').exists()).toBe(false)
+    told.unmount()
+
+    const untold = await mountView(
+      makeTransport({
+        list: vi.fn().mockResolvedValue(feed([msg('m1')], false, { not_told: true })),
+      }),
+    )
+    const line = untold.find('[data-test="relationship-not-told-line"]')
+    expect(line.exists()).toBe(true)
+    expect(line.text()).toBe('This creator has not been told they were accepted.')
+    // Above the composer's field, inside the composer, and the composer still works.
+    expect(untold.find('[data-test="relationship-compose"]').element.contains(line.element)).toBe(
+      true,
+    )
+    expect(untold.find('[data-test="relationship-compose"]').exists()).toBe(true)
+    untold.unmount()
+  })
 })

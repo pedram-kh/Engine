@@ -498,14 +498,18 @@ const sameNameTitle = computed(() => t('app.strategy.creators.card.statusHint'))
             {{ t(`app.strategy.handoff.${reasonKey(code)}`) }}
           </li>
         </ul>
-        <p
+        <v-alert
           v-for="r in handoff?.other_work ?? []"
           :key="`${r.from}|${r.to}`"
-          class="wcc__hint"
+          type="info"
+          variant="tonal"
+          density="compact"
+          icon="mdi-calendar-blank"
+          class="wcc__info"
           :data-test="`creator-handoff-other-work-${row.id}`"
         >
           {{ t('app.strategy.handoff.otherWork', { from: dayLabel(r.from), to: dayLabel(r.to) }) }}
-        </p>
+        </v-alert>
         <p v-if="handoffDates" class="wcc__hint" :data-test="`creator-handoff-dates-${row.id}`">
           {{
             t('app.strategy.handoff.datesLine', {
@@ -934,6 +938,9 @@ const sameNameTitle = computed(() => t('app.strategy.creators.card.statusHint'))
 .wcc__detail {
   font-size: 12px;
   color: rgb(var(--v-theme-on-surface-variant));
+}
+.wcc__info {
+  margin: 4px 0;
 }
 .wcc__hint {
   margin: -4px 0 0;

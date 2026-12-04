@@ -100,6 +100,8 @@ const {
 // brief optimistic composer beats flashing a "closed" notice on every thread
 // open. The server stays authoritative either way.
 const threadOpen = computed(() => threadMeta.value?.can_send ?? true)
+// PL-6.2 A3: a zero-or-one list, not a `v-if`: a thread with the flag off (or a told creator) gains no node above the composer.
+const notToldRows = computed<number[]>(() => (threadMeta.value?.not_told === true ? [1] : []))
 
 // AH-119 Stage B — edit and delete, behind the `/me` switch. Off, none of the helpers below
 // changes what renders.
@@ -599,6 +601,14 @@ async function submit(): Promise<void> {
       data-test="relationship-compose"
       @submit.prevent="submit"
     >
+      <p
+        v-for="n in notToldRows"
+        :key="n"
+        class="rel-thread__not-told text-caption"
+        data-test="relationship-not-told-line"
+      >
+        {{ t('app.messaging.notToldYet') }}
+      </p>
       <div v-if="dragging" class="rel-thread__drop-hint" data-test="relationship-drop-hint">
         {{ t('app.messaging.attachmentDropHint') }}
       </div>
@@ -962,6 +972,11 @@ async function submit(): Promise<void> {
 .rel-thread__error {
   color: rgb(var(--v-theme-error));
   font-size: 0.85rem;
+  margin: 0;
+}
+
+.rel-thread__not-told {
+  color: rgb(var(--v-theme-on-surface-variant, var(--v-theme-on-surface)));
   margin: 0;
 }
 

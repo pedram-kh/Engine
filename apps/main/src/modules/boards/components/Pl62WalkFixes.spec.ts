@@ -166,8 +166,10 @@ describe('WaveHandoffDetail (F3)', () => {
 
   it('another campaign: an information line, no name', () => {
     const w = detail('confirmed', { other_work: [{ from: '2026-12-10', to: '2026-12-20' }] })
-    expect(w.get('[data-test="board-card-drawer-wave-other-work"]').text()).toContain(
-      'another campaign',
-    )
+    const box = w.get('[data-test="board-card-drawer-wave-other-work"]')
+    expect(box.text()).toContain('another campaign')
+    // A1: blue information with a calendar icon.
+    expect(box.classes()).toContain('text-info')
+    expect(box.find('.mdi-calendar-blank').exists()).toBe(true)
   })
 })

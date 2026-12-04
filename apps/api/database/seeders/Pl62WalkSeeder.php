@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Database\Seeders;
 
 use App\Modules\Agencies\Models\Agency;
+use App\Modules\Agencies\Models\AgencyCreatorRelation;
 use App\Modules\Boards\Services\BoardService;
 use App\Modules\Brands\Models\Brand;
 use App\Modules\Campaigns\Enums\AssignmentStatus;
@@ -13,6 +14,7 @@ use App\Modules\Campaigns\Models\Campaign;
 use App\Modules\Campaigns\Models\CampaignAssignment;
 use App\Modules\Creators\Enums\BlockType;
 use App\Modules\Creators\Enums\Kind;
+use App\Modules\Creators\Enums\RelationshipStatus;
 use App\Modules\Creators\Features\CampaignBrandExclusivityEnabled;
 use App\Modules\Creators\Models\Creator;
 use App\Modules\Creators\Models\CreatorAvailabilityBlock;
@@ -233,6 +235,16 @@ final class Pl62WalkSeeder extends Seeder
         app(WaveCreatorService::class)->add($brand, $wave, $admin, $sk, [$mira->ulid], null);
         $this->call_(User::query()->findOrFail($mira->user_id), 'POST', "/api/v1/creators/me/assignments/{$assignmentOf($mira)->ulid}/decline", ['reason' => 'Not this month (walk data).']);
         $this->call_($admin, 'POST', "/api/v1/agencies/{$agency->ulid}/campaigns/{$campaign->ulid}/assignments", ['creator_id' => $mira->ulid] + $offer);
+
+        // A4: Oskar (his brief is sent, so he is working on a campaign of Agency A) is ALSO on Agency B's roster. Agency B's admin opens
+        // him under Roster and sees "Working on another campaign" with the dates and no name in his Availability card.
+        $agencyB = Agency::query()->where('slug', Pl32WalkSeeder::AGENCY_B_SLUG)->firstOrFail();
+        $adminB = User::query()->where('email', Pl32WalkSeeder::B_ADMIN_EMAIL)->firstOrFail();
+        $oskar = Creator::query()->withoutGlobalScopes()->whereIn('user_id', User::query()->where('email', 'oskar'.Pl32WalkSeeder::DOMAIN)->select('id'))->firstOrFail();
+        AgencyCreatorRelation::factory()->create([
+            'agency_id' => $agencyB->id, 'creator_id' => $oskar->id, 'relationship_status' => RelationshipStatus::Roster,
+            'is_blacklisted' => false, 'invited_by_user_id' => $adminB->id, 'owner_user_id' => $adminB->id,
+        ]);
 
         // A SECOND wave of Bolt Food, shared with the client (Anna and Ben see it beside the first).
         $second = Wave::factory()->forBrand($agency->id, $brand->id)->withMarkets([['name' => 'Slovakia', 'code' => 'SK', 'countries' => ['SK']]])

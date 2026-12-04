@@ -56,14 +56,17 @@ const reasons = computed(() =>
         {{ t(`app.strategy.handoff.${reasonKey(code)}`) }}
       </li>
     </ul>
-    <p
+    <v-alert
       v-for="r in handoff.other_work ?? []"
       :key="`${r.from}|${r.to}`"
-      class="text-body-2 text-medium-emphasis mb-0"
+      type="info"
+      variant="tonal"
+      density="compact"
+      icon="mdi-calendar-blank"
       data-test="board-card-drawer-wave-other-work"
     >
       {{ t('app.strategy.handoff.otherWork', { from: dayLabel(r.from), to: dayLabel(r.to) }) }}
-    </p>
+    </v-alert>
     <p
       v-if="handoff.dates"
       class="text-body-2 text-medium-emphasis mb-0"

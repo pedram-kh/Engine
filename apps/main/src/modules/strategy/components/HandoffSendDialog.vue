@@ -303,16 +303,21 @@ async function submit(): Promise<void> {
             {{ preview.notes }}
           </p>
 
-          <p
+          <!-- Information only (blue, calendar icon): never a warning and never a refusal. -->
+          <v-alert
             v-for="r in otherWork"
             :key="`${r.from}|${r.to}`"
-            class="hd-other"
+            type="info"
+            variant="tonal"
+            density="compact"
+            icon="mdi-calendar-blank"
+            class="mb-3"
             data-test="handoff-other-work"
           >
             {{
               t('app.strategy.handoff.otherWork', { from: dayLabel(r.from), to: dayLabel(r.to) })
             }}
-          </p>
+          </v-alert>
 
           <v-alert
             v-if="blocked"
@@ -438,12 +443,6 @@ async function submit(): Promise<void> {
   font-weight: 600;
   letter-spacing: 0.6px;
   text-transform: uppercase;
-  color: rgb(var(--v-theme-on-surface-variant));
-}
-.hd-other {
-  margin: 0 0 12px;
-  font-size: 13px;
-  line-height: 1.4;
   color: rgb(var(--v-theme-on-surface-variant));
 }
 .hd-warnings {

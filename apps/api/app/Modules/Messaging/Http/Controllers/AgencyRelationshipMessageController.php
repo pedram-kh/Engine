@@ -19,6 +19,7 @@ use App\Modules\Messaging\Services\RelationshipMessageAttachmentUploadService;
 use App\Modules\Messaging\Services\RelationshipMessageService;
 use App\Modules\Messaging\Support\ContactMediaUrl;
 use App\Modules\Messaging\Support\RelationshipSendState;
+use App\Modules\Messaging\Support\UntoldApplicant;
 use Illuminate\Database\Eloquent\Builder as EloquentBuilder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
 use Illuminate\Http\JsonResponse;
@@ -113,6 +114,8 @@ final class AgencyRelationshipMessageController
                 'thread' => [
                     ...$this->messages->threadMeta($thread, $viewer),
                     ...RelationshipSendState::for($viewer, $creator, $agency),
+                    // PL-6.2 A3: present only when true, and only on the agency's own read.
+                    ...(UntoldApplicant::is($agency, $creator) ? ['not_told' => true] : []),
                 ],
                 'has_more' => $page['has_more'],
             ],

@@ -65,8 +65,10 @@ final class MessageInboxQuery
         $perPage = min(max((int) ($params['per_page'] ?? self::DEFAULT_PER_PAGE), 1), self::MAX_PER_PAGE);
 
         $union = $this->threads($agency, $viewer);
+        // PL-6.2 A2: under a wave campaign's filter the direct conversations with its accepted-but-not-told applicants are listed too.
+        $untold = $this->untoldCreatorIds($campaignIds);
 
-        $page = $this->filtered($union, $brandIds, $campaignIds, $unreadOnly, $mine, $viewer, $directOnly)
+        $page = $this->filtered($union, $brandIds, $campaignIds, $unreadOnly, $mine, $viewer, $directOnly, $untold)
             ->orderByDesc('last_at')->orderByDesc('type')->orderByDesc('id');
         $this->applyCursor($page, $params['cursor'] ?? null);
 
@@ -190,8 +192,9 @@ final class MessageInboxQuery
     /**
      * @param  list<int>  $brandIds
      * @param  list<int>  $campaignIds
+     * @param  list<int>  $untoldCreatorIds  creators whose direct thread is listed under the campaign filter (PL-6.2 A2)
      */
-    private function filtered(Builder $union, array $brandIds, array $campaignIds, bool $unreadOnly, bool $mine, User $viewer, bool $directOnly = false): Builder
+    private function filtered(Builder $union, array $brandIds, array $campaignIds, bool $unreadOnly, bool $mine, User $viewer, bool $directOnly = false, array $untoldCreatorIds = []): Builder
     {
         $q = clone $union;
         $q->select('inbox.*');
@@ -203,14 +206,22 @@ final class MessageInboxQuery
         }
 
         if ($brandIds !== [] || $campaignIds !== []) {
-            // Direct rows carry no brand or campaign: hidden under either filter.
-            $q->where('inbox.type', self::TYPE_ASSIGNMENT);
-        }
-        if ($brandIds !== []) {
-            $q->whereIn('inbox.brand_id', $brandIds);
-        }
-        if ($campaignIds !== []) {
-            $q->whereIn('inbox.campaign_id', $campaignIds);
+            // Direct rows carry no brand or campaign: hidden under either filter, except the direct thread of a creator the
+            // chosen wave campaign has accepted and not told yet (A2).
+            $q->where(function ($w) use ($brandIds, $campaignIds, $untoldCreatorIds, $directOnly): void {
+                $w->where(function ($a) use ($brandIds, $campaignIds): void {
+                    $a->where('inbox.type', self::TYPE_ASSIGNMENT);
+                    if ($brandIds !== []) {
+                        $a->whereIn('inbox.brand_id', $brandIds);
+                    }
+                    if ($campaignIds !== []) {
+                        $a->whereIn('inbox.campaign_id', $campaignIds);
+                    }
+                });
+                if ($untoldCreatorIds !== [] && ! $directOnly) {
+                    $w->orWhere(fn ($r) => $r->where('inbox.type', self::TYPE_RELATIONSHIP)->whereIn('inbox.creator_id', $untoldCreatorIds));
+                }
+            });
         }
         if ($unreadOnly) {
             $q->where('inbox.unread', '>', 0);
@@ -220,6 +231,28 @@ final class MessageInboxQuery
         }
 
         return $q;
+    }
+
+    /**
+     * PL-6.2 A2: the creators a chosen wave campaign has accepted and not told (a hidden, unrevealed candidate marker). Empty with the
+     * hand-off flag off, with no campaign chosen, or for a normal campaign: nothing is added and the list is what it was.
+     *
+     * @param  list<int>  $campaignIds
+     * @return list<int>
+     */
+    private function untoldCreatorIds(array $campaignIds): array
+    {
+        if ($campaignIds === [] || ! Feature::active(HandoffEnabled::NAME)) {
+            return [];
+        }
+
+        return array_values(DB::table('campaign_assignments as a')
+            ->join('campaigns as c', 'c.id', '=', 'a.campaign_id')
+            ->join('assignment_candidate_markers as m', 'm.assignment_id', '=', 'a.id')
+            ->whereIn('a.campaign_id', $campaignIds)
+            ->where('c.campaign_type', 'for_wave')
+            ->where('m.hidden', true)->whereNull('m.revealed_at')
+            ->pluck('a.creator_id')->map(fn ($id): int => (int) $id)->unique()->all());
     }
 
     private function unreadThreads(Builder $q): int
