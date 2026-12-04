@@ -871,7 +871,8 @@
             "whyRemoved": "tvůrce byl z vlny odebrán, zpět do Pozváni",
             "whyNotSelected": "tvůrce informován, že nebyl vybrán",
             "whyBriefSent": "brief odeslán tvůrci",
-            "whyDeclined": "tvůrce odmítl"
+            "whyDeclined": "tvůrce odmítl",
+            "whyFootageSubmitted": "the creator submitted her footage"
           }
         },
         "wave": {

@@ -871,7 +871,8 @@
             "whyRemoved": "veidotājs izņemts no viļņa, atpakaļ uz Uzaicināti",
             "whyNotSelected": "veidotājam paziņots, ka viņš netika izvēlēts",
             "whyBriefSent": "īss apraksts nosūtīts veidotājam",
-            "whyDeclined": "veidotājs atteicās"
+            "whyDeclined": "veidotājs atteicās",
+            "whyFootageSubmitted": "the creator submitted her footage"
           }
         },
         "wave": {

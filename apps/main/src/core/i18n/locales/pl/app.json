@@ -871,7 +871,8 @@
             "whyRemoved": "twórcę usunięto z fali, wraca do Zaproszeni",
             "whyNotSelected": "twórca poinformowany o niewybraniu",
             "whyBriefSent": "brief wysłany do twórcy",
-            "whyDeclined": "twórca odmówił"
+            "whyDeclined": "twórca odmówił",
+            "whyFootageSubmitted": "the creator submitted her footage"
           }
         },
         "wave": {

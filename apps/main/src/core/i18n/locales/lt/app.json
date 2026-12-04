@@ -871,7 +871,8 @@
             "whyRemoved": "kūrėjas pašalintas iš bangos, atgal į Pakviesti",
             "whyNotSelected": "kūrėjui pranešta, kad jis nebuvo pasirinktas",
             "whyBriefSent": "brifas išsiųstas kūrėjui",
-            "whyDeclined": "kūrėjas atsisakė"
+            "whyDeclined": "kūrėjas atsisakė",
+            "whyFootageSubmitted": "the creator submitted her footage"
           }
         },
         "wave": {

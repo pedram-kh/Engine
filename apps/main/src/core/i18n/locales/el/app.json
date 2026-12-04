@@ -871,7 +871,8 @@
             "whyRemoved": "ο δημιουργός αφαιρέθηκε από το κύμα, πίσω στους Προσκεκλημένους",
             "whyNotSelected": "ο δημιουργός ενημερώθηκε ότι δεν επιλέχθηκε",
             "whyBriefSent": "το brief στάλθηκε στον δημιουργό",
-            "whyDeclined": "ο δημιουργός αρνήθηκε"
+            "whyDeclined": "ο δημιουργός αρνήθηκε",
+            "whyFootageSubmitted": "the creator submitted her footage"
           }
         },
         "wave": {

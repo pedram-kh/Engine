@@ -871,7 +871,8 @@
             "whyRemoved": "създателят е премахнат от вълната, обратно към Поканени",
             "whyNotSelected": "създателят е уведомен, че не е избран",
             "whyBriefSent": "брифът е изпратен на създателя",
-            "whyDeclined": "създателят отказа"
+            "whyDeclined": "създателят отказа",
+            "whyFootageSubmitted": "the creator submitted her footage"
           }
         },
         "wave": {

@@ -18,6 +18,8 @@ Nothing was weakened; tests were added until each gate had teeth, or the mutatio
 | G5 normal campaign reads the flag                        | not caught                                                         | the test sent empty bodies, so the request stopped at validation before reaching the wave check; it never tested what it claimed for the three draft routes                                                      | test now sends valid bodies for init, complete and submit: caught                                             |
 | all lock removals (L1 to L6)                             | not caught, even with every `lockForUpdate` of `Footage/*` removed | the four RACE tests are not sensitive: the wave lock, the one-open-upload unique index and plain write-locking cover the window, and a race passes by luck                                                       | new HOLD proofs h1 to h5 (below). The races stay as an extra.                                                 |
 
+**A seventh finding came from CI, not from me:** the "no signed link in any log, audit row, notification or stored row" test used `->not->toContain($link, $table)`; Pest reads the second argument as another needle, so the audit, notification and row checks could never fail (the repository's own `NoVacuousNegationsTest` caught it on the first CI run). It is rewritten as one negation per value, and N1 below proves it can fail.
+
 ## Gates, after the fixes
 
 | id   | mutation                                                                                        | result                                                                              |
@@ -41,6 +43,8 @@ Nothing was weakened; tests were added until each gate had teeth, or the mutatio
 | D2   | decline allowed after the footage is submitted                                                  | CAUGHT: `decline: refused plainly once the footage is submitted`                    |
 | E1   | erasure leaves "what I actually said"                                                           | CAUGHT: `erasure KEEPS the footage rows and objects and scrubs...`                  |
 | E2   | erasure leaves the file names                                                                   | CAUGHT: same test                                                                   |
+
+| N1 | the signed link is written into the download audit row | CAUGHT: `no signed link is ever written to the log, the audit table, a notification or a stored row` |
 
 ## Carry-over row 109 (API part)
 

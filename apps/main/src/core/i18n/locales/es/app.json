@@ -871,7 +871,8 @@
             "whyRemoved": "el creador se quitó de la oleada, vuelve a Invitado",
             "whyNotSelected": "creador informado de que no fue seleccionado",
             "whyBriefSent": "briefing enviado al creador",
-            "whyDeclined": "el creador rechazó"
+            "whyDeclined": "el creador rechazó",
+            "whyFootageSubmitted": "the creator submitted her footage"
           }
         },
         "wave": {

@@ -871,7 +871,8 @@
             "whyRemoved": "the creator was taken out of the wave, back to Invited",
             "whyNotSelected": "creator told they were not selected",
             "whyBriefSent": "brief sent to the creator",
-            "whyDeclined": "the creator declined"
+            "whyDeclined": "the creator declined",
+            "whyFootageSubmitted": "the creator submitted her footage"
           }
         },
         "wave": {

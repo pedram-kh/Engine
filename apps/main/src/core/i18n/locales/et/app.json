@@ -871,7 +871,8 @@
             "whyRemoved": "looja eemaldati lainest, tagasi staatusesse Kutsutud",
             "whyNotSelected": "loojale anti teada, et teda ei valitud",
             "whyBriefSent": "briif saadeti loojale",
-            "whyDeclined": "looja keeldus"
+            "whyDeclined": "looja keeldus",
+            "whyFootageSubmitted": "the creator submitted her footage"
           }
         },
         "wave": {

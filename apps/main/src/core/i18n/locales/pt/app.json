@@ -871,7 +871,8 @@
             "whyRemoved": "o criador foi retirado da vaga, volta a Convidado",
             "whyNotSelected": "criador informado de que não foi selecionado",
             "whyBriefSent": "briefing enviado ao criador",
-            "whyDeclined": "o criador recusou"
+            "whyDeclined": "o criador recusou",
+            "whyFootageSubmitted": "the creator submitted her footage"
           }
         },
         "wave": {

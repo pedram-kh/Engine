@@ -871,7 +871,8 @@
             "whyRemoved": "tekijä poistettiin aallosta, takaisin kohtaan Kutsuttu",
             "whyNotSelected": "tekijälle kerrottiin, ettei häntä valittu",
             "whyBriefSent": "tiedote lähetetty tekijälle",
-            "whyDeclined": "tekijä kieltäytyi"
+            "whyDeclined": "tekijä kieltäytyi",
+            "whyFootageSubmitted": "the creator submitted her footage"
           }
         },
         "wave": {

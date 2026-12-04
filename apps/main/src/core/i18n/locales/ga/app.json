@@ -871,7 +871,8 @@
             "whyRemoved": "baineadh an cruthaitheoir den tonn, ar ais go Tugtha cuireadh",
             "whyNotSelected": "cuireadh in iúl don chruthaitheoir nár roghnaíodh é",
             "whyBriefSent": "seoladh an giorrachán chuig an gcruthaitheoir",
-            "whyDeclined": "dhiúltaigh an cruthaitheoir"
+            "whyDeclined": "dhiúltaigh an cruthaitheoir",
+            "whyFootageSubmitted": "the creator submitted her footage"
           }
         },
         "wave": {

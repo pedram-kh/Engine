@@ -871,7 +871,8 @@
             "whyRemoved": "il-ħallieq tneħħa mill-mewġa, lura għal Mistedna",
             "whyNotSelected": "il-kreatur ġie infurmat li ma ntgħażilx",
             "whyBriefSent": "il-brief intbagħat lill-kreatur",
-            "whyDeclined": "il-kreatur irrifjuta"
+            "whyDeclined": "il-kreatur irrifjuta",
+            "whyFootageSubmitted": "the creator submitted her footage"
           }
         },
         "wave": {

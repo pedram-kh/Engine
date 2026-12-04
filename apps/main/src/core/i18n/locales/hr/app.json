@@ -871,7 +871,8 @@
             "whyRemoved": "kreator je uklonjen iz vala, natrag na Pozvani",
             "whyNotSelected": "kreator obaviješten da nije odabran",
             "whyBriefSent": "brief poslan kreatoru",
-            "whyDeclined": "kreator je odbio"
+            "whyDeclined": "kreator je odbio",
+            "whyFootageSubmitted": "the creator submitted her footage"
           }
         },
         "wave": {

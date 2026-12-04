@@ -204,7 +204,7 @@ it('no signed link is ever written to the log, the audit table, a notification o
             continue;
         }
         $dump = json_encode(DB::table($table)->get());
-        expect($dump)->not->toContain(FakeFootageStorage::CANARY, $table)->and($dump)->not->toContain('X-Amz-Signature', $table);
+        expect($dump)->not->toContain(FakeFootageStorage::CANARY)->and($dump)->not->toContain('X-Amz-Signature');
     }
     expect(implode("\n", $logged))->not->toContain(FakeFootageStorage::CANARY)->and(implode("\n", $logged))->not->toContain('X-Amz-Signature');
 });

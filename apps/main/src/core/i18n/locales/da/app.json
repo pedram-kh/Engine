@@ -871,7 +871,8 @@
             "whyRemoved": "creatoren blev fjernet fra bølgen, tilbage til Inviteret",
             "whyNotSelected": "skaberen er informeret om, at vedkommende ikke blev valgt",
             "whyBriefSent": "briefen er sendt til skaberen",
-            "whyDeclined": "skaberen har afvist"
+            "whyDeclined": "skaberen har afvist",
+            "whyFootageSubmitted": "the creator submitted her footage"
           }
         },
         "wave": {

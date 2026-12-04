@@ -871,7 +871,8 @@
             "whyRemoved": "de creator is uit de wave gehaald, terug naar Uitgenodigd",
             "whyNotSelected": "creator verteld dat ze niet gekozen zijn",
             "whyBriefSent": "briefing naar de creator gestuurd",
-            "whyDeclined": "de creator heeft afgewezen"
+            "whyDeclined": "de creator heeft afgewezen",
+            "whyFootageSubmitted": "the creator submitted her footage"
           }
         },
         "wave": {

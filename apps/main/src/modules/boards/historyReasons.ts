@@ -12,4 +12,5 @@ export const WAVE_MOVE_REASON_KEYS: Readonly<Record<string, string>> = {
   'wave_creator.not_selected': 'app.campaigns.board.drawer.history.whyNotSelected',
   'wave_creator.brief_sent': 'app.campaigns.board.drawer.history.whyBriefSent',
   'wave_creator.declined': 'app.campaigns.board.drawer.history.whyDeclined',
+  'wave_creator.footage_submitted': 'app.campaigns.board.drawer.history.whyFootageSubmitted',
 }
