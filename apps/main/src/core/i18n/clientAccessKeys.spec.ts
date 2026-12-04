@@ -28,8 +28,8 @@ const SAME_BY_DESIGN = new Set(['de:form.name'])
 
 describe('PL-4.1 Client access strings', () => {
   const en = section('en')
-  it('has 39 English keys and 24 locales', () => {
-    expect(Object.keys(en)).toHaveLength(39)
+  it('has 40 English keys and 24 locales', () => {
+    expect(Object.keys(en)).toHaveLength(40)
     expect(UI_LOCALES).toHaveLength(24)
   })
   it.each(TARGETS)(

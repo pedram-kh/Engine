@@ -24,7 +24,7 @@ export interface ClientPersonResource {
 
 export interface ClientAccessList {
   data: ClientPersonResource[]
-  meta: { total: number; portal_url: string | null }
+  meta: { total: number; portal_url: string | null; portal_configured?: boolean }
 }
 
 function base(agencyId: string, brandId: string): string {

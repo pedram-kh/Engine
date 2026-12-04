@@ -216,4 +216,32 @@ describe('BrandClientAccessPanel', () => {
     )
     w.unmount()
   })
+
+  it('PL-6.2 F10: says why the link is off only when the server has no portal address at all', async () => {
+    vi.mocked(clientAccessApi.list).mockResolvedValue({
+      data: [],
+      meta: { total: 0, portal_url: null, portal_configured: false },
+    })
+    const off = await mountWithApp(
+      BrandClientAccessPanel,
+      { agencyId: 'ag', brandId: 'br', canManage: true, canDelete: true },
+      {},
+    )
+    await flushPromises()
+    expect(off.find('[data-test="client-access-no-address"]').text()).toContain('No portal address')
+    expect(off.find('[data-test="client-access-copy-btn"]').attributes('disabled')).toBeDefined()
+
+    // A brand with no portal YET on a server that has an address: the button is off, with no complaint.
+    vi.mocked(clientAccessApi.list).mockResolvedValue({
+      data: [],
+      meta: { total: 0, portal_url: null, portal_configured: true },
+    })
+    const fresh = await mountWithApp(
+      BrandClientAccessPanel,
+      { agencyId: 'ag', brandId: 'br', canManage: true, canDelete: true },
+      {},
+    )
+    await flushPromises()
+    expect(fresh.find('[data-test="client-access-no-address"]').exists()).toBe(false)
+  })
 })

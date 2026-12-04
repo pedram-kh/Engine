@@ -35,6 +35,11 @@ final class SendClientInvitation
             $agency = Agency::query()->find($person->agency_id);
             $portal = BrandPortal::query()->withoutGlobalScopes()->where('brand_id', $person->brand_id)->first();
             $url = $portal === null ? null : BrandPortalAddress::url($portal->public_key);
+            if ($url === null && $brand !== null && $agency !== null) {
+                // PL-6.2 F10: no portal address is configured on this server (`portal.url`, from FRONTEND_PORTAL_URL). The mail has
+                // no link to carry, so it is not sent; say so in the log, once per invitation, instead of nothing at all.
+                Log::warning('portal.invitation.no_address', ['brand_id' => $person->brand_id]);
+            }
             if ($brand === null || $brand->trashed() || $agency === null || $url === null) {
                 return;
             }

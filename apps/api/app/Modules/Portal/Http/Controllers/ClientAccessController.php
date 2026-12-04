@@ -50,6 +50,8 @@ final class ClientAccessController
             'meta' => [
                 'total' => $rows->count(),
                 'portal_url' => $portal === null ? null : BrandPortalAddress::url($portal->public_key),
+                // PL-6.2 F10: false when the server has no portal address at all (then no link and no invitation mail can exist).
+                'portal_configured' => (string) config('portal.url', '') !== '',
             ],
         ]);
     }

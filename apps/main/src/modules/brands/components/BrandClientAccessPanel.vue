@@ -36,6 +36,10 @@ const notice = ref<string | null>(null)
 const actionError = ref<string | null>(null)
 const busyId = ref<string | null>(null)
 
+// F10: false only when the server itself has no portal address (a brand with no portal YET is a different, normal case).
+const addressMissing = ref(false)
+const addressMissingItems = computed<number[]>(() => (addressMissing.value ? [1] : []))
+
 const addOpen = ref(false)
 const addName = ref('')
 const addEmail = ref('')
@@ -78,6 +82,7 @@ async function load(): Promise<void> {
     const res = await clientAccessApi.list(props.agencyId, props.brandId)
     people.value = res.data
     portalUrl.value = res.meta.portal_url
+    addressMissing.value = res.meta.portal_configured === false
   } catch {
     error.value = t('app.clientAccess.errors.loadFailed')
   } finally {
@@ -218,6 +223,17 @@ defineExpose({ load })
         {{ t('app.clientAccess.copyLink') }}
       </v-btn>
     </div>
+
+    <v-alert
+      v-for="n in addressMissingItems"
+      :key="n"
+      type="warning"
+      variant="tonal"
+      density="compact"
+      data-test="client-access-no-address"
+    >
+      {{ t('app.clientAccess.noAddress') }}
+    </v-alert>
 
     <v-alert v-if="notice" type="success" variant="tonal" data-test="client-access-notice">
       {{ notice }}
