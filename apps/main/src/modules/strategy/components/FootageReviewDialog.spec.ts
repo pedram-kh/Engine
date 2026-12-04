@@ -157,4 +157,33 @@ describe('FootageReviewDialog', () => {
     )
     expect(q('footage-download-s1')).not.toBeNull()
   })
+
+  it('a clip whose sound loads but whose picture cannot be decoded says so too (found in the walk, HEVC)', async () => {
+    vi.mocked(strategyApi.footagePlayLink).mockResolvedValue({
+      url: 'https://store.example/signed?sig=SECRET',
+      expires_in: 900,
+    })
+    await open(data([mk('s1')]))
+    q('footage-play-s1')?.click()
+    await flushPromises()
+    q('footage-video-s1')?.dispatchEvent(new Event('loadeddata')) // jsdom: videoWidth is 0
+    await flushPromises()
+    expect(q('footage-cannot-play-s1')).not.toBeNull()
+  })
+
+  it('a clip that has a picture is left playing', async () => {
+    vi.mocked(strategyApi.footagePlayLink).mockResolvedValue({
+      url: 'https://store.example/signed?sig=SECRET',
+      expires_in: 900,
+    })
+    await open(data([mk('s1')]))
+    q('footage-play-s1')?.click()
+    await flushPromises()
+    const v = q('footage-video-s1') as HTMLVideoElement
+    Object.defineProperty(v, 'videoWidth', { value: 1280 })
+    v.dispatchEvent(new Event('loadeddata'))
+    await flushPromises()
+    expect(q('footage-cannot-play-s1')).toBeNull()
+    expect(q('footage-video-s1')).not.toBeNull()
+  })
 })

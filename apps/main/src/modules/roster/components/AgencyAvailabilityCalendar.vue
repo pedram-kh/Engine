@@ -354,6 +354,16 @@ watch([year, month, zone, () => props.creatorUlid], () => void load(), { immedia
   white-space: nowrap;
 }
 
+/* The label sits in one day's cell: let it wrap (three lines at most) instead of being cut at "Working c" (found in the walk). */
+.availability-allday .availability-bar__label {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  white-space: normal;
+  line-height: 1.25;
+}
+
 .availability-more {
   position: relative;
   z-index: 1;

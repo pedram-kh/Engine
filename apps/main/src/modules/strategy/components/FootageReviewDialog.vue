@@ -108,6 +108,12 @@ function cannotPlay(slot: AgencyFootageSlot): void {
   setPlaying(slot.id, { url: null, cannotPlay: true, loading: false })
 }
 
+/** Some browsers read the sound of a clip they cannot decode (an HEVC file in a browser without that decoder) and show a black box. */
+function noPicture(slot: AgencyFootageSlot, e: Event): void {
+  const v = e.target as HTMLVideoElement | null
+  if (v !== null && v.videoWidth === 0) cannotPlay(slot)
+}
+
 async function download(slot: AgencyFootageSlot): Promise<void> {
   if (props.row === null || slot.clip === null) return
   busy.value = `dl:${slot.id}`
@@ -338,6 +344,7 @@ function langName(code: string): string {
                     playsinline
                     :data-test="`footage-video-${s.id}`"
                     @error="cannotPlay(s)"
+                    @loadeddata="noPicture(s, $event)"
                   />
                   <button
                     v-else

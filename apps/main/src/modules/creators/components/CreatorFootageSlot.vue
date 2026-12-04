@@ -31,9 +31,16 @@ const label = computed(() =>
 const sendsNow = computed(
   () => props.upload?.phase === 'uploading' || props.upload?.phase === 'finishing',
 )
+const FILE_REFUSALS = ['notVideo', 'tooLarge', 'empty']
 const failed = computed(() => props.upload?.phase === 'failed')
 const open = computed(() => props.item.editable && !props.locked && !sendsNow.value)
-const canSay = computed(() => props.item.kind !== 'broll' && props.item.state !== 'empty')
+// A box that cannot be written in (footage submitted, clip approved) and has nothing in it is not shown at all.
+const canSay = computed(
+  () =>
+    props.item.kind !== 'broll' &&
+    props.item.state !== 'empty' &&
+    ((props.item.editable && !props.locked) || (props.item.said_text ?? '').trim() !== ''),
+)
 const resumable = computed(
   () =>
     props.item.open_upload !== null &&
@@ -44,7 +51,8 @@ const resumable = computed(
 const stateKey = computed(() => {
   if (props.upload?.phase === 'uploading') return 'uploading'
   if (props.upload?.phase === 'finishing') return 'finishing'
-  if (failed.value) return 'failed'
+  // A file the page itself refused (not a video, too big, empty) was never an upload: the slot stays as it was.
+  if (failed.value && !FILE_REFUSALS.includes(String(props.upload?.error))) return 'failed'
   return props.item.state
 })
 

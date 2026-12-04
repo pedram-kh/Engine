@@ -385,6 +385,29 @@ describe('flag on', () => {
       expect(q('footage-slot-s3')?.querySelector('[data-testid="footage-slot-said"]')).toBeNull()
     })
 
+    it('a locked slot shows "what I actually said" only when something was said (found in the walk)', async () => {
+      vi.mocked(creatorBriefApi.show).mockResolvedValue({ data: brief() })
+      const clip = { id: 'c', bytes: 5, container: 'mp4', name: 'a.mp4', completed_at: null }
+      vi.mocked(creatorFootageApi.show).mockResolvedValue(
+        footage({ state: 'submitted' }, [
+          fslot('s1', { state: 'uploaded', clip, editable: false }),
+          fslot('s2', {
+            kind: 'line',
+            code: '2',
+            state: 'uploaded',
+            clip,
+            editable: false,
+            said_text: 'I said it a bit differently',
+          }),
+        ]),
+      )
+      await mountPage(true)
+      expect(q('footage-slot-s1')?.querySelector('[data-testid="footage-slot-said"]')).toBeNull()
+      expect(
+        q('footage-slot-s2')?.querySelector('[data-testid="footage-slot-said"]'),
+      ).not.toBeNull()
+    })
+
     it('Submit is shut while a hook or line is empty, and a B-roll gap asks first', async () => {
       vi.mocked(creatorBriefApi.show).mockResolvedValue({ data: brief() })
       vi.mocked(creatorFootageApi.show).mockResolvedValueOnce(footage())
@@ -477,6 +500,10 @@ describe('flag on', () => {
       expect(
         q('footage-slot-s1')?.querySelector('[data-testid="footage-slot-error"]')?.textContent,
       ).toContain('That file is not a video')
+      // The refused file was never an upload: the slot does not say "Upload failed" (found in the walk).
+      expect(
+        q('footage-slot-s1')?.querySelector('[data-testid="footage-slot-state"]')?.textContent,
+      ).not.toContain('failed')
       vi.mocked(pickFootage).mockResolvedValueOnce({
         name: 'big.mp4',
         size: 3_000_000_000,

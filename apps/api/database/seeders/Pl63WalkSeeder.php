@@ -10,6 +10,9 @@ use App\Modules\Campaigns\Models\Campaign;
 use App\Modules\Campaigns\Models\CampaignAssignment;
 use App\Modules\Creators\Models\Creator;
 use App\Modules\Identity\Models\User;
+use App\Modules\Messaging\Enums\MessageKind;
+use App\Modules\Messaging\Enums\MessageSenderRole;
+use App\Modules\Messaging\Services\RelationshipMessageService;
 use App\Modules\Strategy\Features\CreatorsScriptsEnabled;
 use App\Modules\Strategy\Features\HandoffEnabled;
 use App\Modules\Strategy\Features\StrategyEnabled;
@@ -110,6 +113,12 @@ final class Pl63WalkSeeder extends Seeder
         $this->fill($dana);
         $this->submit($dana);
         app(HandoffSendService::class)->update($brand, $wave, $agency, $admin, $dana['slot']->ulid);
+
+        // Astrid (accepted, not told): the agency has written to her in the DIRECT conversation, so the Messages list shows that last message
+        // with the "Not told yet" line under it (carry-over 109).
+        $astrid = Creator::query()->withoutGlobalScopes()->where('user_id', User::query()->where('email', 'astrid'.Pl32WalkSeeder::DOMAIN)->value('id'))->firstOrFail();
+        $direct = app(RelationshipMessageService::class);
+        $direct->sendHumanMessage($direct->provisionForPair($agency, $astrid), $admin, MessageSenderRole::AgencyUser, MessageKind::Text, 'Hi Astrid, are you free in the second half of December? We may have a job for you.');
 
         $this->say('PL-6.3 walk data: Oskar nothing uploaded; Emil half uploaded; Filip submitted; Zuzana re-film asked; Hana approved; Dana clips then a brief update (hooks marked changed). Every account uses the walk password.');
     }
