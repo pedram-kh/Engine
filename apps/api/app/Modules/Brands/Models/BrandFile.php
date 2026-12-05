@@ -28,6 +28,7 @@ use Illuminate\Support\Carbon;
  * @property int $size_bytes
  * @property BrandFileType $file_type
  * @property int|null $uploaded_by_user_id
+ * @property int|null $uploaded_by_client_person_id
  * @property Carbon $created_at
  * @property Carbon $updated_at
  * @property Carbon|null $deleted_at
@@ -56,6 +57,7 @@ final class BrandFile extends Model
         'size_bytes',
         'file_type',
         'uploaded_by_user_id',
+        'uploaded_by_client_person_id',
     ];
 
     /**

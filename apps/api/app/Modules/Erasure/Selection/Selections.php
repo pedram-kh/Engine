@@ -171,6 +171,13 @@ final class Selections
                     ->where(function (Builder $q): void {
                         $q->whereNotNull('original_filename')->orWhereNotNull('file_last_modified');
                     })),
+            // PL-6X.1: the extra files a creator added to a script are KEPT; the file name and the note (her own words) go.
+            new Selection('footage_extras.words', 'footage_extras', Disposition::Anon, '4c', 'extra files still holding the name the creator\'s device gave the file or her note about it',
+                fn (SubjectSet $s, ConnectionInterface $db): Builder => $db->table('footage_extras')
+                    ->whereIn('submission_id', fn (Builder $q) => $q->select('id')->from('footage_submissions')->where('creator_id', $s->creatorId))
+                    ->where(function (Builder $q): void {
+                        $q->whereNotNull('original_filename')->orWhereNotNull('note');
+                    })),
             new Selection('wave_creator_decisions.free_text', 'wave_creator_decisions', Disposition::Anon, '4c', 'client decisions on the creator that still hold a note or a comment',
                 fn (SubjectSet $s, ConnectionInterface $db): Builder => $db->table('wave_creator_decisions')
                     ->whereIn('wave_creator_id', fn (Builder $q) => $q->select('id')->from('wave_creators')->where('creator_id', $s->creatorId))

@@ -26,6 +26,10 @@ final class UpdateAgencySettingsRequest extends FormRequest
             'handoff_ack_working_days' => ['sometimes', 'integer', 'min:1', 'max:30'],
             'handoff_film_days_before' => ['sometimes', 'integer', 'min:0', 'max:120'],
             'handoff_upload_days_before' => ['sometimes', 'integer', 'min:0', 'max:120'],
+            // PL-6X.1 ruling 10: the agency's Meta partner ID (digits) and a design contact e-mail, both shown to the brand's people in the
+            // onboarding questionnaire and hidden there while empty. Null clears. Honoured only with the client onboarding flag on (404 otherwise).
+            'meta_partner_id' => ['sometimes', 'nullable', 'string', 'regex:/^[0-9]{5,24}$/'],
+            'design_contact_email' => ['sometimes', 'nullable', 'string', 'email:rfc', 'max:320'],
         ];
     }
 }

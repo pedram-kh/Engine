@@ -497,7 +497,34 @@ final class ErasureRegistry
                 ...self::anon('body', AnonValue::Erased, 'PL-3.3: a note on a script of the erased creator (selection `wave_strategy_notes.script_body`); every other note keeps its body (tech-debt 48).'),
                 ...self::keep('id,ulid,agency_id,wave_id,step,market_id,script_id,author_user_id,parent_note_id,edited_at,created_at,updated_at', 'Structure: where the note hangs, whose reply it is, and who wrote it (parent_note_id is the reply link, PL-5.1).'),
             ]),
-            'brand_files' => new TableRule(Disposition::NotApplicable, 'Agency-authored (§3.7); client files on a brand.', ['uploaded_by_user_id']),
+            'brand_files' => new TableRule(Disposition::NotApplicable, 'Agency-authored (§3.7); client files on a brand. PL-6X.1: a file may also be sent by a client person (`uploaded_by_client_person_id`, set null on Delete person); the file NAME is text the sender\'s machine gave it and may name a person (tech-debt 48).', ['uploaded_by_user_id'], [], null, [
+                'original_filename' => 'A file name as the sender\'s machine named it; may name a person. Tech-debt 48.',
+            ]),
+            // PL-6X.1: the onboarding questionnaire. The answers belong to the BRAND (the client's own words about their business), not to a creator.
+            // Deleting a client person keeps the answers and nulls who gave them (a FK `ON DELETE SET NULL`); the rows that carry the person's own
+            // contact details inside an answer (the three "people" questions) are scrubbed by `QuestionnairePersonScrub`, called next to `ClientPersonAuditScrub`.
+            'brand_questionnaires' => new TableRule(Disposition::NotApplicable, 'One per brand (PL-6X.1): when it was sent and submitted, by whom. Ids and dates. No free text.', ['sent_by_user_id']),
+            'brand_questionnaire_answers' => new TableRule(Disposition::NotApplicable, 'One answer per question (PL-6X.1): a JSON value, a revision and who gave it (a client person id, set null on Delete person). The value is what the brand\'s people typed about their business and may name a person; the three "people" questions hold names, roles and e-mail addresses of colleagues, which Delete person scrubs by e-mail match. RESIDUAL RISK: free text that names a person is not searched (tech-debt 48).', [], [], null, [
+                'value' => 'Free text and contact rows the brand\'s people typed; may name or address a person. Tech-debt 48; the people questions are scrubbed on Delete person.',
+            ]),
+            'brand_questionnaire_files' => new TableRule(Disposition::NotApplicable, 'Which Client file answers which question (PL-6X.1): ids only.'),
+            'brand_questionnaire_uploads' => new TableRule(Disposition::NotApplicable, 'A Client file being sent in parts (PL-6X.1): the object key (ulids), a state, a size and the name the sender\'s machine gave the file. Swept when abandoned.', [], [], null, [
+                'original_filename' => 'A file name as the sender\'s machine named it; may name a person. Tech-debt 48.',
+            ]),
+            'brand_questionnaire_comments' => new TableRule(Disposition::NotApplicable, 'A comment on one question of the questionnaire (PL-6X.1, a sibling of `wave_client_comments`): plain text by a client person or an agency user. Deleting a client person KEEPS the text and nulls the identity (the same ruling as PL-5.1, residual risk on the merge checklist); an admin can remove the text of one comment.', ['author_user_id', 'resolved_by_user_id', 'text_removed_by_user_id'], [], null, [
+                'body' => 'Free text a client person or an agency user typed; may name a person. Kept after a person is deleted; an admin can remove it. Tech-debt 48.',
+            ]),
+            'brand_questionnaire_marks' => new TableRule(Disposition::NotApplicable, 'When an agency user was last told (in-app, e-mail) about the brand\'s questionnaire (PL-6X.1): ids and dates. No text.', ['user_id']),
+            'brand_client_settings' => new TableRule(Disposition::NotApplicable, 'Per-brand settings for the brand\'s people (PL-6X.1): the booking link an agency typed. A link to the agency\'s own calendar; no person data.', ['updated_by_user_id'], [], null, [
+                'booking_url' => 'A calendar link the agency typed for the brand\'s people; may carry a person\'s name in the path. Tech-debt 48.',
+            ]),
+            // PL-6X.1: the creator's extra files per script. KEPT when the creator is erased (the same ruling as footage): the objects and rows stay;
+            // the file name and the note (the creator's own words) are scrubbed (selection `footage_extras.words`).
+            'footage_extras' => new TableRule(null, 'One extra file a creator added to a script: photo, audio or video (PL-6X.1). The objects are KEPT on erasure (the footage ruling of 2026-12-04); the creator\'s own words about the file, `original_filename` and `note`, are scrubbed (selection `footage_extras.words`). The object key holds ulids only.', ['uploaded_by_user_id'], [
+                ...self::anon('original_filename', AnonValue::Null, 'The name the creator\'s device gave the file: set to NULL when the creator is erased (PL-6X.1).'),
+                ...self::anon('note', AnonValue::Null, 'The creator\'s own note about the file: set to NULL when the creator is erased (PL-6X.1).'),
+                ...self::keep('id,ulid,agency_id,submission_id,script_id,status,kind,container,declared_mime,object_key,s3_upload_id,part_size,declared_bytes,actual_bytes,uploaded_by_user_id,started_at,last_activity_at,completed_at,expires_at,removed_at,object_deleted_at,created_at,updated_at', 'Ids, sizes, the kind and container words and dates; the object key is ulids only.'),
+            ]),
             'talent_pools' => new TableRule(Disposition::NotApplicable, 'Agency-authored; membership is talent_pool_creators (§3.7).', ['created_by_user_id'], [], null, [
                 'name' => 'A pool title.',
             ]),

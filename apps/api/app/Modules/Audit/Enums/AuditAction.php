@@ -726,6 +726,24 @@ enum AuditAction: string
     case WaveClientCommentReopened = 'wave_client_comment.reopened';
     case WaveClientCommentTextRemoved = 'wave_client_comment.text_removed';
     case WaveStrategyNoteReplied = 'wave_strategy_note.replied';
+    // PL-6X.1: the client onboarding questionnaire, its files and comments, the brand's booking link, and the creator's extra files.
+    // Ids and codes only: never an answer, a file name, a link or an e-mail address.
+    case QuestionnaireSent = 'questionnaire.sent';
+    case QuestionnaireSubmitted = 'questionnaire.submitted';
+    case QuestionnaireChangedAfterSubmit = 'questionnaire.changed_after_submit';
+    case QuestionnaireFileAdded = 'questionnaire.file_added';
+    case QuestionnaireFileRemoved = 'questionnaire.file_removed';
+    case QuestionnaireUspsUsed = 'questionnaire.usps_used';
+    case QuestionnaireCommentPosted = 'questionnaire_comment.posted';
+    case QuestionnaireCommentEdited = 'questionnaire_comment.edited';
+    case QuestionnaireCommentDeleted = 'questionnaire_comment.deleted';
+    case QuestionnaireCommentResolved = 'questionnaire_comment.resolved';
+    case QuestionnaireCommentReopened = 'questionnaire_comment.reopened';
+    case QuestionnaireCommentTextRemoved = 'questionnaire_comment.text_removed';
+    case BrandClientSettingsUpdated = 'brand_client_settings.updated';
+    case FootageExtraAdded = 'footage_extra.added';
+    case FootageExtraRemoved = 'footage_extra.removed';
+    case FootageExtraDownloaded = 'footage_extra.downloaded';
 
     /**
      * True when the action requires a non-empty reason at the service layer.

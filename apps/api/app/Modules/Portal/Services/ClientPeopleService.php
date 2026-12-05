@@ -14,6 +14,7 @@ use App\Modules\Portal\Events\ClientPersonInvited;
 use App\Modules\Portal\Models\BrandPortal;
 use App\Modules\Portal\Models\ClientLoginCode;
 use App\Modules\Portal\Models\ClientPerson;
+use App\Modules\Portal\Questionnaire\Services\QuestionnairePersonScrub;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\RateLimiter;
 use Symfony\Component\HttpFoundation\Response;
@@ -192,6 +193,7 @@ final class ClientPeopleService
 
             $this->endEverything($fresh, 'person_deleted');
             ClientPersonAuditScrub::run($fresh->id);
+            QuestionnairePersonScrub::run($fresh);   // PL-6X.1: the person's own contact row inside a questionnaire answer
 
             Audit::log(
                 action: AuditAction::ClientPersonErased,

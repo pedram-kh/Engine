@@ -55,6 +55,17 @@ final class PortalServiceProvider extends ServiceProvider
 
             return Limit::perMinute(30)->by('portal-comments:'.($person instanceof ClientPerson ? $person->id : $request->ip()));
         });
+        // PL-6X.1: one person's questionnaire writes (an autosave per field, so a higher ceiling than a comment) and file calls.
+        RateLimiter::for('portal-questionnaire', static function (Request $request): Limit {
+            $person = $request->attributes->get('client_person');
+
+            return Limit::perMinute(240)->by('portal-questionnaire:'.($person instanceof ClientPerson ? $person->id : $request->ip()));
+        });
+        RateLimiter::for('portal-questionnaire-files', static function (Request $request): Limit {
+            $person = $request->attributes->get('client_person');
+
+            return Limit::perMinute(60)->by('portal-questionnaire-files:'.($person instanceof ClientPerson ? $person->id : $request->ip()));
+        });
         $this->registerRoutes();
     }
 

@@ -118,6 +118,8 @@ final class ErasureGraph
             // PL-6.3: the subject's footage keeps its objects; only the words she wrote (what she said, her file name) are scrubbed.
             'footage_slots.said_text' => 1,
             'footage_clips.file_name' => 1,
+            // PL-6X.1: the subject's extra file holds her file name and a note (scrubbed); a twin with neither is not counted.
+            'footage_extras.words' => 1,
             'wave_creator_decisions.free_text' => 1,
             // PL-3.3: the subject's script decision holding a note and a comment, and a script note; their already-scrubbed twins are not counted.
             'wave_script_decisions.free_text' => 1,
@@ -247,6 +249,13 @@ final class ErasureGraph
             'part_size' => 16777216, 'declared_bytes' => 1000, 'actual_bytes' => 1000, 'container' => 'mp4', 'original_filename' => "my {$tag} holiday.mp4",
             'file_last_modified' => 1700000000000, 'started_at' => now(), 'last_activity_at' => now(), 'expires_at' => now()->addDays(7), 'created_at' => now(), 'updated_at' => now(),
         ]);
+        foreach ([["extra {$tag}.jpg", "note {$tag}"], [null, null]] as $i => [$extraName, $extraNote]) {
+            DB::table('footage_extras')->insert([
+                'ulid' => (string) Str::ulid(), 'agency_id' => $assignment->agency_id, 'submission_id' => $plSub, 'script_id' => $script->id, 'status' => 'ready', 'kind' => 'photo', 'container' => 'jpg',
+                'original_filename' => $extraName, 'note' => $extraNote, 'object_key' => "extra-{$tag}-{$i}", 'part_size' => 16777216, 'declared_bytes' => 1000, 'actual_bytes' => 1000,
+                'started_at' => now(), 'last_activity_at' => now(), 'expires_at' => now()->addDays(7), 'created_at' => now(), 'updated_at' => now(),
+            ]);
+        }
         $version = WaveScriptVersion::factory()->createOne(['script_id' => $script->id]);
         WaveScriptDecision::factory()->createOne(['version_id' => $version->id, 'status' => 'changes_requested', 'comment' => "redo {$tag}"]);
         WaveScriptDecision::factory()->createOne(['version_id' => $version->id, 'status' => 'approved']);

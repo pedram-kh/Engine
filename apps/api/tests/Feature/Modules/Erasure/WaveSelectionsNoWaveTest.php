@@ -39,6 +39,7 @@ function removeCreatorFromEveryWave(int $creatorId): void
     $footageSubs = DB::table('footage_submissions')->whereIn('brief_id', $briefs)->pluck('id')->all();
     $footageSlots = DB::table('footage_slots')->whereIn('submission_id', $footageSubs)->pluck('id')->all();
     DB::table('footage_slots')->whereIn('id', $footageSlots)->update(['current_clip_id' => null]);
+    DB::table('footage_extras')->whereIn('submission_id', $footageSubs)->delete();   // PL-6X.1: the extras hang on the submission
     DB::table('footage_clips')->whereIn('slot_id', $footageSlots)->delete();
     DB::table('footage_slots')->whereIn('id', $footageSlots)->delete();
     DB::table('footage_submissions')->whereIn('id', $footageSubs)->delete();

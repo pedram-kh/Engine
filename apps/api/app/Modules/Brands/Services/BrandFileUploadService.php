@@ -10,6 +10,7 @@ use App\Modules\Agencies\Models\Agency;
 use App\Modules\Agencies\Services\AgencyFileUploadService;
 use App\Modules\Brands\Models\Brand;
 use App\Modules\Brands\Models\BrandFile;
+use App\Modules\Portal\Features\ClientOnboardingEnabled;
 use Aws\S3\S3Client;
 use Illuminate\Filesystem\AwsS3V3Adapter;
 use Illuminate\Support\Facades\Storage;
@@ -35,6 +36,9 @@ final class BrandFileUploadService
 {
     public const int MAX_BYTES = 100 * 1024 * 1024;
 
+    /** PL-6X.1 ruling 6: with the client onboarding flag on, a Client file may be up to 300 MB (the portal's limit); off, it stays 100 MB. */
+    public const int MAX_BYTES_ONBOARDING = 300 * 1024 * 1024;
+
     /** @var array<string, string> mime => extension */
     public const array ALLOWED_MIME_TYPES = AttachmentMimeTypes::NON_VIDEO + [
         'application/zip' => 'zip',
@@ -42,6 +46,11 @@ final class BrandFileUploadService
     ];
 
     private const int SIGNED_URL_TTL_MINUTES = 60;
+
+    public static function maxBytes(): int
+    {
+        return ClientOnboardingEnabled::active() ? self::MAX_BYTES_ONBOARDING : self::MAX_BYTES;
+    }
 
     /**
      * @return array{upload_url: string, upload_id: string, storage_path: string, expires_at: string, max_bytes: int}
@@ -56,8 +65,9 @@ final class BrandFileUploadService
             throw new RuntimeException('Declared file size must be at least 1 byte.');
         }
 
-        if ($declaredBytes > self::MAX_BYTES) {
-            throw new RuntimeException('Declared file size exceeds 100MB.');
+        $max = self::maxBytes();
+        if ($declaredBytes > $max) {
+            throw new RuntimeException('Declared file size exceeds '.intdiv($max, 1048576).'MB.');
         }
 
         $path = sprintf(
@@ -75,7 +85,7 @@ final class BrandFileUploadService
                 'upload_id' => $path,
                 'storage_path' => $path,
                 'expires_at' => now()->addMinutes(15)->toIso8601String(),
-                'max_bytes' => self::MAX_BYTES,
+                'max_bytes' => self::maxBytes(),
             ];
         }
 
@@ -95,7 +105,7 @@ final class BrandFileUploadService
             'upload_id' => $path,
             'storage_path' => $path,
             'expires_at' => now()->addMinutes(15)->toIso8601String(),
-            'max_bytes' => self::MAX_BYTES,
+            'max_bytes' => self::maxBytes(),
         ];
     }
 
@@ -127,8 +137,8 @@ final class BrandFileUploadService
             throw new RuntimeException('Uploaded object is empty.');
         }
 
-        if ($sizeBytes > self::MAX_BYTES) {
-            throw new RuntimeException('Uploaded object exceeds the 100MB limit.');
+        if ($sizeBytes > self::maxBytes()) {
+            throw new RuntimeException('Uploaded object exceeds the size limit.');
         }
 
         return [

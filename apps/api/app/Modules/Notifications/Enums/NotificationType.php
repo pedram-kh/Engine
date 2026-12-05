@@ -188,6 +188,11 @@ enum NotificationType: string
     case WaveClientCommentPosted = 'wave_client_comment.posted';
     case WaveClientCardNotMoved = 'wave_client_answer.card_not_moved';
 
+    // PL-6X.1 ruling 4 — the brand's people submitted the onboarding questionnaire, or changed it after submitting. For every admin and
+    // manager of the agency; the data bag holds ids and codes ONLY (never an answer). Batched: at most one per recipient and brand in 30 minutes.
+    case QuestionnaireSubmitted = 'questionnaire.submitted';
+    case QuestionnaireChangedAfterSubmit = 'questionnaire.changed_after_submit';
+
     /**
      * The AuditAction this notification type mirrors. Proves the one-vocabulary
      * tie — every NotificationType value MUST be a live AuditAction value.

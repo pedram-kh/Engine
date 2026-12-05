@@ -12,6 +12,8 @@ use App\Modules\Portal\Http\Controllers\PortalImageController;
 use App\Modules\Portal\Http\Controllers\PortalWaveController;
 use App\Modules\Portal\Http\Middleware\EnsurePortalAccess;
 use App\Modules\Portal\Http\Middleware\SetPortalTenancy;
+use App\Modules\Portal\Questionnaire\Http\Controllers\AgencyQuestionnaireController;
+use App\Modules\Portal\Questionnaire\Http\Controllers\PortalQuestionnaireController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -64,6 +66,31 @@ Route::prefix('portal')->group(function (): void {
             Route::post('waves/{wave}/markets/{market}/matrix/answer', [PortalAnswerController::class, 'matrix'])->name('portal.matrix.answer');
         });
 
+        // PL-6X.1: the onboarding questionnaire of the person's own brand. Behind `client_onboarding_enabled` (the fixed 404 when off, and before
+        // "Send questionnaire"). Reads are GET; every write is POST behind a named rate limit. The brand is the person's, never a parameter.
+        Route::get('questionnaire', [PortalQuestionnaireController::class, 'show'])->name('portal.questionnaire');
+        Route::get('questionnaire/comments', [PortalQuestionnaireController::class, 'comments'])->name('portal.questionnaire.comments');
+        Route::get('questionnaire/uploads/{upload}', [PortalQuestionnaireController::class, 'resumeFile'])->name('portal.questionnaire.upload.resume');
+        Route::middleware('throttle:portal-questionnaire')->group(function (): void {
+            Route::post('questionnaire/questions/{question}/answer', [PortalQuestionnaireController::class, 'answer'])->name('portal.questionnaire.answer');
+            Route::post('questionnaire/submit', [PortalQuestionnaireController::class, 'submit'])->name('portal.questionnaire.submit');
+        });
+        Route::middleware('throttle:portal-questionnaire-files')->group(function (): void {
+            Route::post('questionnaire/questions/{question}/files', [PortalQuestionnaireController::class, 'startFile'])->name('portal.questionnaire.file.start');
+            Route::post('questionnaire/uploads/{upload}/parts', [PortalQuestionnaireController::class, 'signParts'])->name('portal.questionnaire.upload.parts');
+            Route::post('questionnaire/uploads/{upload}/complete', [PortalQuestionnaireController::class, 'completeFile'])->name('portal.questionnaire.upload.complete');
+            Route::post('questionnaire/uploads/{upload}/abort', [PortalQuestionnaireController::class, 'abortFile'])->name('portal.questionnaire.upload.abort');
+            Route::post('questionnaire/files/{file}/remove', [PortalQuestionnaireController::class, 'removeFile'])->name('portal.questionnaire.file.remove');
+            Route::get('questionnaire/files/{file}/download', [PortalQuestionnaireController::class, 'downloadFile'])->name('portal.questionnaire.file.download');
+        });
+        Route::middleware('throttle:portal-comments')->group(function (): void {
+            Route::post('questionnaire/questions/{question}/comments', [PortalQuestionnaireController::class, 'postComment'])->name('portal.questionnaire.comments.store');
+            Route::post('questionnaire/comments/{comment}/edit', [PortalQuestionnaireController::class, 'editComment'])->name('portal.questionnaire.comments.edit');
+            Route::post('questionnaire/comments/{comment}/delete', [PortalQuestionnaireController::class, 'deleteComment'])->name('portal.questionnaire.comments.delete');
+            Route::post('questionnaire/comments/{comment}/resolve', [PortalQuestionnaireController::class, 'resolveComment'])->name('portal.questionnaire.comments.resolve');
+            Route::post('questionnaire/comments/{comment}/reopen', [PortalQuestionnaireController::class, 'reopenComment'])->name('portal.questionnaire.comments.reopen');
+        });
+
         // Images: streamed on every request, the whole chain re-checked each time (ruling 13).
         $img = 'waves/{wave}/markets/{market}';
         Route::get($img.'/concepts/{concept}/images/{image}/file', [PortalImageController::class, 'conceptFile'])->name('portal.concept-image');
@@ -88,6 +115,19 @@ Route::middleware(['auth:web', 'tenancy.agency', 'tenancy'])
         Route::post('brands/{brand}/client-access/people/{person}/restore', [ClientAccessController::class, 'restore'])->withTrashed()->name('client-access.people.restore');
         Route::delete('brands/{brand}/client-access/people/{person}/access', [ClientAccessController::class, 'removeAccess'])->withTrashed()->name('client-access.people.remove-access');
         Route::delete('brands/{brand}/client-access/people/{person}', [ClientAccessController::class, 'destroy'])->withTrashed()->name('client-access.people.destroy');
+
+        // PL-6X.1: the onboarding questionnaire of a brand (agency side). Flag (404), brand (404), then the role (403).
+        Route::get('brands/{brand}/questionnaire', [AgencyQuestionnaireController::class, 'show'])->withTrashed()->name('questionnaire.show');
+        Route::post('brands/{brand}/questionnaire/send', [AgencyQuestionnaireController::class, 'send'])->withTrashed()->name('questionnaire.send');
+        Route::put('brands/{brand}/client-settings/booking-link', [AgencyQuestionnaireController::class, 'bookingLink'])->withTrashed()->name('questionnaire.booking-link');
+        Route::post('brands/{brand}/waves/{wave}/questionnaire/usps', [AgencyQuestionnaireController::class, 'useUsps'])->withTrashed()->name('questionnaire.use-usps');
+        Route::get('brands/{brand}/questionnaire/comments', [AgencyQuestionnaireController::class, 'comments'])->withTrashed()->name('questionnaire.comments');
+        Route::post('brands/{brand}/questionnaire/questions/{question}/comments', [AgencyQuestionnaireController::class, 'postComment'])->withTrashed()->name('questionnaire.comments.store');
+        Route::post('brands/{brand}/questionnaire/comments/{comment}/edit', [AgencyQuestionnaireController::class, 'editComment'])->withTrashed()->name('questionnaire.comments.edit');
+        Route::post('brands/{brand}/questionnaire/comments/{comment}/delete', [AgencyQuestionnaireController::class, 'deleteComment'])->withTrashed()->name('questionnaire.comments.delete');
+        Route::post('brands/{brand}/questionnaire/comments/{comment}/resolve', [AgencyQuestionnaireController::class, 'resolveComment'])->withTrashed()->name('questionnaire.comments.resolve');
+        Route::post('brands/{brand}/questionnaire/comments/{comment}/reopen', [AgencyQuestionnaireController::class, 'reopenComment'])->withTrashed()->name('questionnaire.comments.reopen');
+        Route::post('brands/{brand}/questionnaire/comments/{comment}/remove-text', [AgencyQuestionnaireController::class, 'removeCommentText'])->withTrashed()->name('questionnaire.comments.remove-text');
 
         // PL-4.2: what the agency shares with the brand's people, per wave (S3). Four flags (404), brand, wave, then the role.
         Route::get('brands/{brand}/waves/{wave}/client-sharing', [ClientSharingController::class, 'show'])->withTrashed()->name('client-sharing.show');
