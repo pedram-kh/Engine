@@ -24,6 +24,9 @@ final class CleanStagingOnboarding extends Command
 
     protected $description = 'Remove the staging onboarding data made by staging:seed-onboarding (and nothing else).';
 
+    /** @var list<array{0: string, 1: string, 2: string, 3: bool}> child table, column, parent table, column may be null */
+    private array $links = [];
+
     public function handle(FootageStorage $store): int
     {
         $refusal = StagingGuard::refusal((bool) $this->option('force-local'));
@@ -74,13 +77,15 @@ final class CleanStagingOnboarding extends Command
         DB::transaction(function () use ($owned, $agencyId): void {
             // Passes: a table whose rows are still pointed at by another table's rows waits for the next pass.
             $left = $owned;
+            $why = [];
             for ($pass = 0; $pass < 60 && $left !== []; $pass++) {
                 $next = [];
                 foreach ($left as $table => $ids) {
                     foreach (array_chunk($ids, 400) as $chunk) {
                         try {
                             DB::transaction(fn () => DB::table($table)->whereIn('id', $chunk)->delete());
-                        } catch (QueryException) {
+                        } catch (QueryException $e) {
+                            $why[$table] = strtok($e->getPrevious()?->getMessage() ?? 'query failed', "\n");
                             foreach ($chunk as $id) {
                                 $next[$table][] = $id;
                             }
@@ -88,12 +93,16 @@ final class CleanStagingOnboarding extends Command
                     }
                 }
                 if ($next === $left) {
-                    break;
+                    // No progress: two tables may point at each other (a slot at its current clip, a clip at its slot). Cut the nullable
+                    // links between the rows that are stuck, then try again; if there is nothing to cut, give up and say why.
+                    if ($this->cutLinks($left) === 0) {
+                        break;
+                    }
                 }
                 $left = $next;
             }
             if ($left !== []) {
-                throw new \RuntimeException('Could not remove rows of: '.implode(', ', array_keys($left)));
+                throw new \RuntimeException('Could not remove rows of: '.implode(', ', array_keys($left)).'. First refusal per table: '.json_encode($why));
             }
             DB::table('agencies')->where('id', $agencyId)->delete();
         });
@@ -101,6 +110,26 @@ final class CleanStagingOnboarding extends Command
         $this->info('Removed the staging onboarding data.');
 
         return self::SUCCESS;
+    }
+
+    /**
+     * Set to null the nullable links from stuck rows to stuck rows, so a cycle can be deleted. Returns how many values were cut.
+     *
+     * @param  array<string, list<int>>  $left
+     */
+    private function cutLinks(array $left): int
+    {
+        $cut = 0;
+        foreach ($this->links as [$child, $col, $parent, $nullable]) {
+            if (! $nullable || ! isset($left[$child], $left[$parent])) {
+                continue;
+            }
+            foreach (array_chunk($left[$child], 400) as $chunk) {
+                $cut += DB::table($child)->whereIn('id', $chunk)->whereNotNull($col)->update([$col => null]);
+            }
+        }
+
+        return $cut;
     }
 
     /**
@@ -124,10 +153,16 @@ final class CleanStagingOnboarding extends Command
             }
         }
         $fks = [];
+        $this->links = [];
         foreach ($tables as $t) {
+            $nullable = [];
+            foreach (Schema::getColumns($t) as $c) {
+                $nullable[(string) $c['name']] = (bool) $c['nullable'];
+            }
             foreach (Schema::getForeignKeys($t) as $fk) {
                 if (count($fk['columns']) === 1 && $fk['foreign_columns'] === ['id'] && in_array($fk['foreign_table'], $tables, true)) {
                     $fks[] = [$t, $fk['columns'][0], $fk['foreign_table']];
+                    $this->links[] = [$t, $fk['columns'][0], $fk['foreign_table'], $nullable[$fk['columns'][0]] ?? false];
                 }
             }
         }

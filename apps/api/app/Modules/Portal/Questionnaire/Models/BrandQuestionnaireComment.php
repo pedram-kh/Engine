@@ -35,9 +35,17 @@ final class BrandQuestionnaireComment extends Model
     use BelongsToAgency;
     use HasUlid;
 
+    /** The audit log keeps the subject's type in a 64-character column; the full class name of this model is 65. */
+    public const MORPH = 'questionnaire_comment';
+
     protected $table = 'brand_questionnaire_comments';
 
     protected $guarded = [];
+
+    public function getMorphClass(): string
+    {
+        return self::MORPH;
+    }
 
     protected function casts(): array
     {

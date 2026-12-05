@@ -114,6 +114,9 @@ it('P1: the strategy migrations run down and up again, PL-3.2b ones included (an
         '2026_12_04_100001_create_footage_slots_table',
         '2026_12_04_100002_create_footage_clips_table',
         '2026_12_04_100003_widen_handoff_brief_reminders_kind',
+        // PL-6X.1: the creator's extra files point at the footage submissions and the scripts; the widened container CHECK sits on footage_clips.
+        '2026_12_05_100007_create_footage_extras_table',
+        '2026_12_05_100008_widen_footage_clips_container',
     ];
     $new = ['wave_market_script_languages', 'wave_script_lines', 'wave_script_line_texts', 'wave_script_broll', 'wave_script_images', 'wave_script_versions', 'wave_script_version_images', 'wave_script_decisions', 'wave_copies', 'wave_copy_images'];
     foreach ($new as $table) {
