@@ -20,4 +20,25 @@ return [
         'subject' => 'Na Catalyst czeka na Ciebie nowa praca dla :brand',
         'body' => ':agency udostępnił(a) nową pracę dla :brand na Catalyst. Otwórz portal, aby ją zobaczyć.',
     ],
+    // PL-6X.1: the questionnaire invitation and the agency's activity mail. Machine-written translation.
+    'questionnaire' => [
+        'invite' => [
+            'subject' => 'Prosimy o wypełnienie ankiety dla :brand',
+            'body' => ':agency przygotowała w Catalyst krótką ankietę dla :brand, aby lepiej poznać Ciebie i Twój produkt.',
+            'step' => 'Ankieta to pierwszy krok. Możesz odpowiadać stopniowo: odpowiedzi zapisują się na bieżąco.',
+        ],
+        'activity' => [
+            'greeting' => 'Cześć, :name,',
+            'cta' => 'Otwórz markę',
+            'footer' => 'Otrzymujesz tę wiadomość z powodu swoich ustawień powiadomień w Catalyst.',
+            'submitted' => [
+                'subject' => ':brand wysłała ankietę wstępną',
+                'body' => 'Osoby z :brand wysłały swoją ankietę wstępną. Otwórz markę, aby ją przeczytać.',
+            ],
+            'changed' => [
+                'subject' => ':brand zmieniła odpowiedzi',
+                'body' => 'Osoby z :brand zmieniły swoje odpowiedzi po wysłaniu. Otwórz markę, aby zobaczyć zmiany.',
+            ],
+        ],
+    ],
 ];

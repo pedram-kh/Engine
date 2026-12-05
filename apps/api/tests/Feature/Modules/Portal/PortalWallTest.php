@@ -231,6 +231,23 @@ it('pins the portal route table: every route under api/v1/portal is known, and e
         'POST api/v1/portal/waves/{wave}/usps/answer' => true,
         'POST api/v1/portal/waves/{wave}/markets/{market}/personas/answer' => true,
         'POST api/v1/portal/waves/{wave}/markets/{market}/matrix/answer' => true,
+        // PL-6X.1: the onboarding questionnaire. Every one needs a person; each is closed (the fixed 404) while client_onboarding_enabled is off.
+        'GET api/v1/portal/questionnaire' => true,
+        'GET api/v1/portal/questionnaire/comments' => true,
+        'GET api/v1/portal/questionnaire/files/{file}/download' => true,
+        'GET api/v1/portal/questionnaire/uploads/{upload}' => true,
+        'POST api/v1/portal/questionnaire/comments/{comment}/delete' => true,
+        'POST api/v1/portal/questionnaire/comments/{comment}/edit' => true,
+        'POST api/v1/portal/questionnaire/comments/{comment}/reopen' => true,
+        'POST api/v1/portal/questionnaire/comments/{comment}/resolve' => true,
+        'POST api/v1/portal/questionnaire/files/{file}/remove' => true,
+        'POST api/v1/portal/questionnaire/questions/{question}/answer' => true,
+        'POST api/v1/portal/questionnaire/questions/{question}/comments' => true,
+        'POST api/v1/portal/questionnaire/questions/{question}/files' => true,
+        'POST api/v1/portal/questionnaire/submit' => true,
+        'POST api/v1/portal/questionnaire/uploads/{upload}/abort' => true,
+        'POST api/v1/portal/questionnaire/uploads/{upload}/complete' => true,
+        'POST api/v1/portal/questionnaire/uploads/{upload}/parts' => true,
     ];
     $actual = [];
     foreach (wallRoutes(true) as $r) {
@@ -382,7 +399,7 @@ it('B: agency, platform-admin and creator sessions get 401 on every portal route
 
 it('B: a client session of one brand cannot reach another brand or another agency: no route names an agency, brand or person, and every id resolves through the signed-in person\'s brand with ONE 404 for unshared, foreign and missing', function (): void {
     // The only parameters a portal route may take are things the agency shared. Never a way to name an agency, a brand or a person.
-    $allowed = ['wave', 'market', 'creator', 'script', 'concept', 'image', 'comment'];
+    $allowed = ['wave', 'market', 'creator', 'script', 'concept', 'image', 'comment', 'question', 'upload', 'file'];
     foreach (wallRoutes(true) as $r) {
         preg_match_all('/\{([^}?]+)\??\}/', $r['uri'], $names);
         expect(array_diff($names[1], $allowed))->toBe([], $r['key']);

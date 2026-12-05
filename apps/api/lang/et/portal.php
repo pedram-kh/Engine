@@ -20,4 +20,25 @@ return [
         'subject' => 'Catalystis ootab sind uus töö brändile :brand',
         'body' => ':agency jagas Catalystis uut tööd brändile :brand. Ava portaal, et seda vaadata.',
     ],
+    // PL-6X.1: the questionnaire invitation and the agency's activity mail. Machine-written translation.
+    'questionnaire' => [
+        'invite' => [
+            'subject' => 'Palun vastake :brand küsimustikule',
+            'body' => ':agency koostas Catalystis :brand jaoks lühikese küsimustiku, et teid ja teie toodet paremini tundma õppida.',
+            'step' => 'Küsimustik on esimene samm. Võite vastata natuke kaupa: vastused salvestatakse jooksvalt.',
+        ],
+        'activity' => [
+            'greeting' => 'Tere, :name!',
+            'cta' => 'Ava bränd',
+            'footer' => 'Saate selle e-kirja Catalysti teavitusseadete tõttu.',
+            'submitted' => [
+                'subject' => ':brand saatis sissejuhatava küsimustiku ära',
+                'body' => ':brand inimesed saatsid oma sissejuhatava küsimustiku ära. Avage bränd, et seda lugeda.',
+            ],
+            'changed' => [
+                'subject' => ':brand muutis oma vastuseid',
+                'body' => ':brand inimesed muutsid oma vastuseid pärast saatmist. Avage bränd, et muudatusi näha.',
+            ],
+        ],
+    ],
 ];

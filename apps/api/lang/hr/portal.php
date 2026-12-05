@@ -20,4 +20,25 @@ return [
         'subject' => 'Na Catalystu vas čeka novi rad za :brand',
         'body' => ':agency je podijelio novi rad za :brand na Catalystu. Otvorite portal da ga pogledate.',
     ],
+    // PL-6X.1: the questionnaire invitation and the agency's activity mail. Machine-written translation.
+    'questionnaire' => [
+        'invite' => [
+            'subject' => 'Molimo ispunite upitnik za :brand',
+            'body' => ':agency je na Catalystu pripremio kratak upitnik za :brand kako bi bolje upoznao vas i vaš proizvod.',
+            'step' => 'Upitnik je prvi korak. Možete odgovarati malo po malo: odgovori se spremaju usput.',
+        ],
+        'activity' => [
+            'greeting' => 'Pozdrav, :name,',
+            'cta' => 'Otvori brend',
+            'footer' => 'Ovu e-poruku primate zbog svojih postavki obavijesti u Catalystu.',
+            'submitted' => [
+                'subject' => ':brand je poslao uvodni upitnik',
+                'body' => 'Ljudi iz :brand poslali su svoj uvodni upitnik. Otvorite brend da ga pročitate.',
+            ],
+            'changed' => [
+                'subject' => ':brand je promijenio odgovore',
+                'body' => 'Ljudi iz :brand promijenili su svoje odgovore nakon slanja. Otvorite brend da vidite promjene.',
+            ],
+        ],
+    ],
 ];

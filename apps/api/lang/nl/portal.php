@@ -20,4 +20,25 @@ return [
         'subject' => 'Er is nieuw werk voor :brand op Catalyst',
         'body' => ':agency heeft nieuw werk voor :brand gedeeld op Catalyst. Open het portaal om het te bekijken.',
     ],
+    // PL-6X.1: the questionnaire invitation and the agency's activity mail. Machine-written translation.
+    'questionnaire' => [
+        'invite' => [
+            'subject' => 'Beantwoord de vragenlijst voor :brand',
+            'body' => ':agency heeft op Catalyst een korte vragenlijst voor :brand klaargezet, om jou en je product beter te leren kennen.',
+            'step' => 'De vragenlijst is de eerste stap. Je kunt stukje bij beetje antwoorden: je antwoorden worden onderweg bewaard.',
+        ],
+        'activity' => [
+            'greeting' => 'Hallo :name,',
+            'cta' => 'Open het merk',
+            'footer' => 'Je krijgt deze e-mail vanwege je meldingsinstellingen in Catalyst.',
+            'submitted' => [
+                'subject' => ':brand heeft de startvragenlijst ingediend',
+                'body' => 'De mensen van :brand hebben hun startvragenlijst ingediend. Open het merk om hem te lezen.',
+            ],
+            'changed' => [
+                'subject' => ':brand heeft antwoorden gewijzigd',
+                'body' => 'De mensen van :brand hebben hun antwoorden gewijzigd na het indienen. Open het merk om de wijzigingen te zien.',
+            ],
+        ],
+    ],
 ];

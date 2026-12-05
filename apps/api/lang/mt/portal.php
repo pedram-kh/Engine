@@ -20,4 +20,25 @@ return [
         'subject' => 'Hemm xogħol ġdid għal :brand fuq Catalyst',
         'body' => ':agency qasam xogħol ġdid għal :brand fuq Catalyst. Iftaħ il-portal biex tarah.',
     ],
+    // PL-6X.1: the questionnaire invitation and the agency's activity mail. Machine-written translation.
+    'questionnaire' => [
+        'invite' => [
+            'subject' => 'Jekk jogħġbok wieġeb il-kwestjonarju ta\' :brand',
+            'body' => ':agency ħejjiet kwestjonarju qasir għal :brand fuq Catalyst, biex tkun taf aħjar lilek u lill-prodott tiegħek.',
+            'step' => 'Il-kwestjonarju huwa l-ewwel pass. Tista\' twieġeb ftit ftit: it-tweġibiet tiegħek jinħażnu waqt li tkompli.',
+        ],
+        'activity' => [
+            'greeting' => 'Bonġu :name,',
+            'cta' => 'Iftaħ il-marka',
+            'footer' => 'Qed tirċievi din l-email minħabba s-settings tan-notifiki tiegħek f\'Catalyst.',
+            'submitted' => [
+                'subject' => ':brand ibgħat il-kwestjonarju tal-introduzzjoni',
+                'body' => 'In-nies ta\' :brand bagħtu l-kwestjonarju tal-introduzzjoni tagħhom. Iftaħ il-marka biex taqrah.',
+            ],
+            'changed' => [
+                'subject' => ':brand biddel it-tweġibiet tiegħu',
+                'body' => 'In-nies ta\' :brand biddlu t-tweġibiet tagħhom wara li bagħtuhom. Iftaħ il-marka biex tara l-bidliet.',
+            ],
+        ],
+    ],
 ];

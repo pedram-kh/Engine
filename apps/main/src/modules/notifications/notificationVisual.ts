@@ -63,6 +63,8 @@ const VISUALS: Partial<Record<NotificationType, NotificationVisual>> = {
   'wave_client_answer.recorded': { icon: 'mdi-check-decagram-outline', tone: 'info' },
   'wave_client_comment.posted': { icon: 'mdi-comment-text-outline', tone: 'info' },
   'wave_client_answer.card_not_moved': { icon: 'mdi-alert-outline', tone: 'neutral' },
+  'questionnaire.submitted': { icon: 'mdi-clipboard-check-outline', tone: 'info' },
+  'questionnaire.changed_after_submit': { icon: 'mdi-clipboard-edit-outline', tone: 'info' },
   'campaign_application.submitted': { icon: 'mdi-briefcase-outline', tone: 'info' },
   'campaign_application.accepted': { icon: 'mdi-check-circle-outline', tone: 'success' },
   'campaign_application.rejected': { icon: 'mdi-close-circle-outline', tone: 'danger' },

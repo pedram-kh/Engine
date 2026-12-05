@@ -65,7 +65,7 @@ final class QuestionnaireNotifier
                 recipientName: $user->name,
                 brandName: $brand->name,
                 changedAfterSubmit: $type === NotificationType::QuestionnaireChangedAfterSubmit,
-                actionUrl: rtrim((string) config('app.frontend_main_url', 'http://127.0.0.1:5173'), '/').'/brands/'.$brand->ulid.'/onboarding',
+                actionUrl: rtrim((string) config('app.frontend_main_url', 'http://127.0.0.1:5173'), '/').'/brands/'.$brand->ulid,
             ));
         }
     }

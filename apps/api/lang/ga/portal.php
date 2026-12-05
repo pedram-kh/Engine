@@ -20,4 +20,25 @@ return [
         'subject' => 'Tá obair nua do :brand ag fanacht leat ar Catalyst',
         'body' => ':agency roinnte obair nua do :brand ar Catalyst. Oscail an tairseach chun é a fheiceáil.',
     ],
+    // PL-6X.1: the questionnaire invitation and the agency's activity mail. Machine-written translation.
+    'questionnaire' => [
+        'invite' => [
+            'subject' => 'Freagair ceistneoir :brand, le do thoil',
+            'body' => 'Chuir :agency ceistneoir gearr le chéile do :brand ar Catalyst, ionas go dtiocfaidh siad aithne níos fearr a chur ort féin agus ar do tháirge.',
+            'step' => 'Is é an ceistneoir an chéad chéim. Is féidir leat freagairt de réir a chéile: sábhálfar do chuid freagraí agus tú ag dul ar aghaidh.',
+        ],
+        'activity' => [
+            'greeting' => 'Dia duit, :name,',
+            'cta' => 'Oscail an branda',
+            'footer' => 'Faigheann tú an ríomhphost seo mar gheall ar do shocruithe fógra i Catalyst.',
+            'submitted' => [
+                'subject' => 'Chuir :brand an ceistneoir ionduchtaithe isteach',
+                'body' => 'Chuir muintir :brand a gceistneoir ionduchtaithe isteach. Oscail an branda chun é a léamh.',
+            ],
+            'changed' => [
+                'subject' => 'D\'athraigh :brand a gcuid freagraí',
+                'body' => 'D\'athraigh muintir :brand a gcuid freagraí tar éis iad a chur isteach. Oscail an branda chun na hathruithe a fheiceáil.',
+            ],
+        ],
+    ],
 ];

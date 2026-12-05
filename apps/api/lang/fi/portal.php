@@ -20,4 +20,25 @@ return [
         'subject' => 'Catalystissa odottaa uutta työtä brändille :brand',
         'body' => ':agency on jakanut uutta työtä brändille :brand Catalystissa. Avaa portaali nähdäksesi sen.',
     ],
+    // PL-6X.1: the questionnaire invitation and the agency's activity mail. Machine-written translation.
+    'questionnaire' => [
+        'invite' => [
+            'subject' => 'Vastaa brändin :brand kyselyyn',
+            'body' => ':agency on tehnyt Catalystiin lyhyen kyselyn brändille :brand tutustuakseen sinuun ja tuotteeseesi.',
+            'step' => 'Kysely on ensimmäinen vaihe. Voit vastata vähän kerrallaan: vastauksesi tallentuvat sitä mukaa.',
+        ],
+        'activity' => [
+            'greeting' => 'Hei :name,',
+            'cta' => 'Avaa brändi',
+            'footer' => 'Saat tämän sähköpostin Catalystin ilmoitusasetustesi vuoksi.',
+            'submitted' => [
+                'subject' => ':brand lähetti perehdytyskyselyn',
+                'body' => 'Brändin :brand väki lähetti perehdytyskyselynsä. Avaa brändi lukeaksesi sen.',
+            ],
+            'changed' => [
+                'subject' => ':brand muutti vastauksiaan',
+                'body' => 'Brändin :brand väki muutti vastauksiaan lähettämisen jälkeen. Avaa brändi nähdäksesi muutokset.',
+            ],
+        ],
+    ],
 ];

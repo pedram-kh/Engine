@@ -167,6 +167,8 @@ it('the guarded sites are exactly the files the AH-101 guard test drives', funct
         'app/Modules/Campaigns/Services/CampaignApplicationNotifier.php',
         'app/Modules/Campaigns/Services/JobPostedFanOutService.php',
         'app/Modules/Messaging/Services/DebouncedMessageMailer.php',
+        // PL-6X.1: its preference proof is QuestionnaireNotificationsTest (email=false stops the mail, the in-app row stays).
+        'app/Modules/Portal/Questionnaire/Services/QuestionnaireNotifier.php',
         // PL-6.2: its preference proof is Pl62ReminderSweepTest (overdue) and Pl62SendTest (brief received), on the real emitters.
         'app/Modules/Strategy/Handoff/HandoffNotifier.php',
         'app/Modules/Strategy/Services/ClientActivityNotifier.php',

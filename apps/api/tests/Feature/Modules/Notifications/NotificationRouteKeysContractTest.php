@@ -41,6 +41,7 @@ use Tests\Support\NotificationRouteKeys;
 use Tests\Support\Pl61Fixtures;
 use Tests\Support\Pl62Fixtures;
 use Tests\Support\PortalWorld;
+use Tests\Support\QuestionnaireWorld;
 use Tests\TestCase;
 
 uses(TestCase::class, RefreshDatabase::class);
@@ -102,6 +103,8 @@ function rkDriverTypes(): array
         'wave_client_answer.recorded',
         'wave_client_comment.posted',
         'wave_client_answer.card_not_moved',
+        'questionnaire.submitted',
+        'questionnaire.changed_after_submit',
         'handoff.brief_sent',
         'handoff.brief_updated',
         'handoff.reminder_sent',
@@ -378,6 +381,24 @@ function rkDrivers(): array
             app(ClientActivityNotifier::class)->cardNotMoved($answer, $w['wave'], 'beyond_selected');
 
             return ['brand_ulid' => $w['brand']->ulid, 'wave_ulid' => $w['wave']->ulid];
+        },
+
+        // PL-6X.1: the real submit, and the real change after it, as a client person; the agency's admins and managers are told.
+        'questionnaire.submitted' => function (mixed $t): array {
+            $w = QuestionnaireWorld::build();
+            QuestionnaireWorld::fillRequired($w, $w['anna']);
+            $w['anna']->post('questionnaire/submit')->assertOk();
+
+            return ['brand_ulid' => $w['brand']->ulid];
+        },
+        'questionnaire.changed_after_submit' => function (mixed $t): array {
+            $w = QuestionnaireWorld::build();
+            QuestionnaireWorld::fillRequired($w, $w['anna']);
+            $w['anna']->post('questionnaire/submit')->assertOk();
+            test()->travel(31)->minutes();
+            QuestionnaireWorld::answer($w['ben'], 'pain_point', ['text' => 'A change'], 1)->assertOk();
+
+            return ['brand_ulid' => $w['brand']->ulid];
         },
 
         // PL-6.2 S8: the real send, the real change of dates, the real sweeper, and the creator's real decline.

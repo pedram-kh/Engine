@@ -20,4 +20,25 @@ return [
         'subject' => 'Te așteaptă lucru nou pentru :brand pe Catalyst',
         'body' => ':agency a partajat lucru nou pentru :brand pe Catalyst. Deschide portalul ca să îl vezi.',
     ],
+    // PL-6X.1: the questionnaire invitation and the agency's activity mail. Machine-written translation.
+    'questionnaire' => [
+        'invite' => [
+            'subject' => 'Vă rugăm să completați chestionarul pentru :brand',
+            'body' => ':agency a pregătit în Catalyst un scurt chestionar pentru :brand, pentru a vă cunoaște mai bine pe dumneavoastră și produsul dumneavoastră.',
+            'step' => 'Chestionarul este primul pas. Puteți răspunde puțin câte puțin: răspunsurile se salvează pe parcurs.',
+        ],
+        'activity' => [
+            'greeting' => 'Bună ziua, :name,',
+            'cta' => 'Deschide marca',
+            'footer' => 'Primiți acest e-mail din cauza setărilor dumneavoastră de notificări din Catalyst.',
+            'submitted' => [
+                'subject' => ':brand a trimis chestionarul de început',
+                'body' => 'Oamenii de la :brand și-au trimis chestionarul de început. Deschideți marca pentru a-l citi.',
+            ],
+            'changed' => [
+                'subject' => ':brand și-a modificat răspunsurile',
+                'body' => 'Oamenii de la :brand și-au modificat răspunsurile după trimitere. Deschideți marca pentru a vedea modificările.',
+            ],
+        ],
+    ],
 ];

@@ -20,4 +20,25 @@ return [
         'subject' => 'Catalyst jūs gaida jauns darbs zīmolam :brand',
         'body' => ':agency Catalyst ir kopīgojis jaunu darbu zīmolam :brand. Atveriet portālu, lai to redzētu.',
     ],
+    // PL-6X.1: the questionnaire invitation and the agency's activity mail. Machine-written translation.
+    'questionnaire' => [
+        'invite' => [
+            'subject' => 'Lūdzu, atbildiet uz :brand anketu',
+            'body' => ':agency platformā Catalyst sagatavoja īsu anketu zīmolam :brand, lai labāk iepazītu jūs un jūsu produktu.',
+            'step' => 'Anketa ir pirmais solis. Varat atbildēt pamazām: atbildes tiek saglabātas automātiski.',
+        ],
+        'activity' => [
+            'greeting' => 'Sveiki, :name!',
+            'cta' => 'Atvērt zīmolu',
+            'footer' => 'Jūs saņemat šo e-pastu savu Catalyst paziņojumu iestatījumu dēļ.',
+            'submitted' => [
+                'subject' => ':brand iesniedza ievada anketu',
+                'body' => ':brand cilvēki iesniedza savu ievada anketu. Atveriet zīmolu, lai to izlasītu.',
+            ],
+            'changed' => [
+                'subject' => ':brand mainīja savas atbildes',
+                'body' => ':brand cilvēki mainīja savas atbildes pēc iesniegšanas. Atveriet zīmolu, lai redzētu izmaiņas.',
+            ],
+        ],
+    ],
 ];

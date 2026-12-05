@@ -222,6 +222,12 @@ const TO_WAVE_STRATEGY: NotificationDestination = {
   name: 'strategy.index',
   params: { ulid: 'brand_ulid', waveUlid: 'wave_ulid' },
 }
+// PL-6X.1 — the brand's page, where the questionnaire is read.
+const TO_BRAND: NotificationDestination = {
+  kind: 'route',
+  name: 'brands.detail',
+  params: { ulid: 'brand_ulid' },
+}
 const campaignTab = (tab: string): NotificationDestination => ({
   kind: 'route',
   name: 'campaigns.detail',
@@ -450,6 +456,19 @@ const LIVE_TYPES: Partial<Record<NotificationType, LiveNotificationType>> = {
     recipient: 'agency',
     destination: TO_WAVE_STRATEGY,
     preference: { group: 'client_portal', channels: IN_APP_ONLY },
+  },
+  // PL-6X.1 — the brand's people submitted the onboarding questionnaire, or changed it after submitting. Agency-only. Opens the brand.
+  'questionnaire.submitted': {
+    templateKey: 'notifications.types.questionnaire_submitted',
+    recipient: 'agency',
+    destination: TO_BRAND,
+    preference: { group: 'client_portal', channels: IN_APP_AND_EMAIL },
+  },
+  'questionnaire.changed_after_submit': {
+    templateKey: 'notifications.types.questionnaire_changed_after_submit',
+    recipient: 'agency',
+    destination: TO_BRAND,
+    preference: { group: 'client_portal', channels: IN_APP_AND_EMAIL },
   },
   // PL-6.1 S7 — the agency told the creator "not selected". Creator-only, all three channels. Its preference row exists only
   // while the hand-off flags are on (`handoffOnly`), so with them off the preferences page is exactly as it was.

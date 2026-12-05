@@ -20,4 +20,25 @@ return [
         'subject' => 'Új munka vár rád a Catalysten a(z) :brand számára',
         'body' => ':agency új munkát osztott meg a(z) :brand számára a Catalysten. Nyisd meg a portált, és nézd meg.',
     ],
+    // PL-6X.1: the questionnaire invitation and the agency's activity mail. Machine-written translation.
+    'questionnaire' => [
+        'invite' => [
+            'subject' => 'Kérjük, töltse ki a(z) :brand kérdőívét',
+            'body' => 'A(z) :agency egy rövid kérdőívet készített a(z) :brand számára a Catalyston, hogy jobban megismerhesse Önt és a termékét.',
+            'step' => 'A kérdőív az első lépés. Kitöltheti apránként: a válaszok menet közben mentődnek.',
+        ],
+        'activity' => [
+            'greeting' => 'Üdvözöljük, :name!',
+            'cta' => 'Márka megnyitása',
+            'footer' => 'Ezt az e-mailt a Catalyst értesítési beállításai miatt kapja.',
+            'submitted' => [
+                'subject' => 'A(z) :brand elküldte a bevezető kérdőívet',
+                'body' => 'A(z) :brand munkatársai elküldték a bevezető kérdőívüket. Nyissa meg a márkát az elolvasásához.',
+            ],
+            'changed' => [
+                'subject' => 'A(z) :brand módosította a válaszait',
+                'body' => 'A(z) :brand munkatársai az elküldés után módosították a válaszaikat. Nyissa meg a márkát a változások megtekintéséhez.',
+            ],
+        ],
+    ],
 ];

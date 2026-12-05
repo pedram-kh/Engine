@@ -20,4 +20,25 @@ return [
         'subject' => 'Catalyst jūsų laukia nauji darbai :brand',
         'body' => ':agency Catalyst pasidalijo naujais darbais :brand. Atidarykite portalą, kad juos pamatytumėte.',
     ],
+    // PL-6X.1: the questionnaire invitation and the agency's activity mail. Machine-written translation.
+    'questionnaire' => [
+        'invite' => [
+            'subject' => 'Prašome atsakyti į :brand klausimyną',
+            'body' => ':agency „Catalyst“ sukūrė trumpą klausimyną :brand, kad geriau pažintų jus ir jūsų produktą.',
+            'step' => 'Klausimynas yra pirmasis žingsnis. Galite atsakyti po truputį: atsakymai išsaugomi automatiškai.',
+        ],
+        'activity' => [
+            'greeting' => 'Sveiki, :name,',
+            'cta' => 'Atidaryti prekės ženklą',
+            'footer' => 'Šį el. laišką gaunate dėl savo pranešimų nustatymų „Catalyst“.',
+            'submitted' => [
+                'subject' => ':brand pateikė įvadinį klausimyną',
+                'body' => ':brand žmonės pateikė savo įvadinį klausimyną. Atidarykite prekės ženklą, kad jį perskaitytumėte.',
+            ],
+            'changed' => [
+                'subject' => ':brand pakeitė savo atsakymus',
+                'body' => ':brand žmonės pakeitė savo atsakymus po pateikimo. Atidarykite prekės ženklą, kad pamatytumėte pakeitimus.',
+            ],
+        ],
+    ],
 ];

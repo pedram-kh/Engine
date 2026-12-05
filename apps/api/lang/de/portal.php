@@ -20,4 +20,25 @@ return [
         'subject' => 'Neue Arbeit für :brand wartet auf Catalyst auf dich',
         'body' => ':agency hat neue Arbeit für :brand auf Catalyst geteilt. Öffne das Portal, um sie anzusehen.',
     ],
+    // PL-6X.1: the questionnaire invitation and the agency's activity mail. Machine-written translation.
+    'questionnaire' => [
+        'invite' => [
+            'subject' => 'Bitte beantworten Sie den Fragebogen für :brand',
+            'body' => ':agency hat auf Catalyst einen kurzen Fragebogen für :brand angelegt, um Sie und Ihr Produkt besser kennenzulernen.',
+            'step' => 'Der Fragebogen ist der erste Schritt. Sie können ihn nach und nach beantworten: Ihre Antworten werden laufend gespeichert.',
+        ],
+        'activity' => [
+            'greeting' => 'Hallo :name,',
+            'cta' => 'Marke öffnen',
+            'footer' => 'Sie erhalten diese E-Mail aufgrund Ihrer Benachrichtigungseinstellungen in Catalyst.',
+            'submitted' => [
+                'subject' => ':brand hat den Fragebogen abgeschickt',
+                'body' => 'Die Mitarbeitenden von :brand haben ihren Fragebogen abgeschickt. Öffnen Sie die Marke, um ihn zu lesen.',
+            ],
+            'changed' => [
+                'subject' => ':brand hat seine Antworten geändert',
+                'body' => 'Die Mitarbeitenden von :brand haben ihre Antworten nach dem Absenden geändert. Öffnen Sie die Marke, um die Änderungen zu sehen.',
+            ],
+        ],
+    ],
 ];
