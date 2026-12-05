@@ -2961,14 +2961,16 @@
           "noteTooLong": "Ta notatka jest za długa.",
           "decided": "Ten klip został już oceniony.",
           "changed": "Twórca zastąpił ten klip. Otwórz materiał ponownie, aby zobaczyć nowy.",
-          "notSubmitted": "Twórca nie wysłał jeszcze materiału."
+          "notSubmitted": "Twórca nie wysłał jeszcze materiału.",
+          "editingStarted": "Montaż tego materiału już się rozpoczął, więc nie można tu już poprosić o ponowne nagranie."
         },
         "refilmDialog": {
           "title": "Poproś o ponowne nagranie",
           "body": "Twórca dostanie wiadomość i prześle nowe nagranie tego klipu.",
           "note": "Co należy zmienić?",
           "cancel": "Anuluj",
-          "send": "Wyślij prośbę"
+          "send": "Wyślij prośbę",
+          "approvedNote": "Ten klip jest zatwierdzony. Jeśli poprosisz o nowe ujęcie, materiał przestanie być zatwierdzony, dopóki nie zatwierdzisz go ponownie."
         },
         "label": "Materiał",
         "chip": {

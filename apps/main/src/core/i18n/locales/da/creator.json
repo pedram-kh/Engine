@@ -715,7 +715,15 @@
       "footage": {
         "title": "Dit materiale",
         "intro": "Ét klip til hver hook, linje og B-roll-optagelse. Du kan udskifte et klip når som helst, før du sender.",
-        "keepOpen": "Hold appen åben under upload",
+        "keepOpen": "Hold denne side åben, mens du uploader",
+        "keepOpenApp": "Hold appen åben under upload",
+        "closed": "Bekræft, at du har læst briefen, for at begynde at uploade.",
+        "yourClip": "Dit klip",
+        "saidStatus": {
+          "saving": "Gemmer…",
+          "saved": "Gemt",
+          "error": "Ikke gemt. Dine ord er her stadig, og vi prøver igen."
+        },
         "overall": "{done} af {total} uploadet",
         "optional": "Valgfrit",
         "slot": {
@@ -735,6 +743,7 @@
         "sent": "{done} af {total}",
         "agencyNote": "Bureauet skriver:",
         "changed": "Briefen er ændret, efter du uploadede dette klip. Tjek, at det stadig passer.",
+        "changedLocked": "Briefen er ændret, efter du uploadede dette klip. Hvis det skal filmes igen, beder bureauet dig om det.",
         "resume": "Denne upload blev ikke færdig. Vælg den samme video igen for at fortsætte.",
         "upload": "Upload klip",
         "replace": "Udskift",
@@ -770,7 +779,8 @@
           "expired": "Denne upload er udløbet. Vælg videoen igen for at starte forfra.",
           "connection": "Forbindelsen blev afbrudt. Prøv igen: uploaden fortsætter, hvor den stoppede.",
           "storage": "Videoen kunne ikke gemmes lige nu. Prøv igen.",
-          "generic": "Det virkede ikke. Prøv igen."
+          "generic": "Det virkede ikke. Prøv igen.",
+          "notAcknowledged": "Læs briefen, og bekræft den, før du tilføjer klip."
         }
       }
     },

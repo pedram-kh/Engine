@@ -2961,14 +2961,16 @@
           "noteTooLong": "Anteckningen är för lång.",
           "decided": "Det här klippet är redan avgjort.",
           "changed": "Creatorn har bytt ut klippet. Öppna materialet igen för att se det nya.",
-          "notSubmitted": "Creatorn har inte skickat in materialet än."
+          "notSubmitted": "Creatorn har inte skickat in materialet än.",
+          "editingStarted": "Redigeringen av det här materialet har börjat, så en ny inspelning kan inte längre begäras här."
         },
         "refilmDialog": {
           "title": "Be om ny inspelning",
           "body": "Creatorn får veta det och laddar upp en ny tagning av klippet.",
           "note": "Vad ska ändras?",
           "cancel": "Avbryt",
-          "send": "Skicka begäran"
+          "send": "Skicka begäran",
+          "approvedNote": "Det här klippet är godkänt. Om du ber om en ny tagning är materialet inte längre godkänt förrän du godkänner det igen."
         },
         "label": "Material",
         "chip": {

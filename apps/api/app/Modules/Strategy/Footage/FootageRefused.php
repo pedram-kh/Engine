@@ -48,6 +48,12 @@ final class FootageRefused extends RuntimeException
 
     public const string CLIP_CHANGED = 'footage.clip_changed';
 
+    /** PL-6.3 walk (A2): no clip can be started before the creator has acknowledged the brief. */
+    public const string NOT_ACKNOWLEDGED = 'footage.not_acknowledged';
+
+    /** PL-6.3 walk (A8): an approved clip goes back to re-film only until editing starts (the card is in edits or later). */
+    public const string EDITING_STARTED = 'footage.editing_started';
+
     public const string ALREADY_DECIDED = 'footage.already_decided';
 
     public const string NOTE_REQUIRED = 'footage.note_required';

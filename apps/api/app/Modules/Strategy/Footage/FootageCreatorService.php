@@ -83,6 +83,10 @@ final class FootageCreatorService
             /** @var FootageClip $clip */
             $clip = DB::transaction(function () use ($found, $slotUlid, $actor, $size, $name, $modified, $mime, &$abort, &$resume): FootageClip {
                 $brief = FootageContext::lockedBrief($found);
+                // A2: the creator reads the brief first. One tap on "I have read it" opens every slot; a later "Send update" does not close them.
+                if ($brief->acknowledged_at === null) {
+                    throw new FootageRefused(FootageRefused::NOT_ACKNOWLEDGED, 'Read the brief and confirm it before you add clips.', 409);
+                }
                 $submission = FootageSubmissions::ensureLocked($brief);
                 $slot = FootageContext::slotIn($submission, $slotUlid, lock: true);
                 FootageContext::assertMayTouch($submission, $slot);

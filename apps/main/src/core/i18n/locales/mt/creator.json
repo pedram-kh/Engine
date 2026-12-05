@@ -715,7 +715,15 @@
       "footage": {
         "title": "Il-filmati tiegħek",
         "intro": "Klip wieħed għal kull hook, linja u shot B-roll. Tista' tissostitwixxi klip fi kwalunkwe ħin qabel tibgħat.",
-        "keepOpen": "Żomm l-app miftuħa waqt l-upload",
+        "keepOpen": "Żomm din il-paġna miftuħa waqt li qed tuploudja",
+        "keepOpenApp": "Żomm l-app miftuħa waqt l-upload",
+        "closed": "Ikkonferma li qrajt il-brief biex tibda tuploudja.",
+        "yourClip": "Il-klip tiegħek",
+        "saidStatus": {
+          "saving": "Qed jinħażen…",
+          "saved": "Inħażen",
+          "error": "Ma nħażinx. Kliemek għadu hawn u se nipprovaw mill-ġdid."
+        },
         "overall": "{done} minn {total} ittellgħu",
         "optional": "Mhux obbligatorju",
         "slot": {
@@ -735,6 +743,7 @@
         "sent": "{done} minn {total}",
         "agencyNote": "L-aġenzija tgħid:",
         "changed": "Il-brief inbidel wara li tellajt dan il-klip. Iċċekkja jekk għadux jaqbel.",
+        "changedLocked": "Il-brief inbidel wara li tuploudja dan il-klip. Jekk ikun hemm bżonn terġa' tiffilmja, l-aġenzija titlob lilek.",
         "resume": "Dan l-upload ma tlestiex. Agħżel l-istess vidjo mill-ġdid biex tkompli.",
         "upload": "Tella' klip",
         "replace": "Ibdel",
@@ -770,7 +779,8 @@
           "expired": "Dan l-upload skada. Agħżel il-vidjo mill-ġdid biex tibda mill-ġdid.",
           "connection": "Il-konnessjoni twaqqfet. Erġa' pprova: l-upload ikompli minn fejn waqaf.",
           "storage": "Il-vidjo ma setax jiġi ssejvjat issa. Erġa' pprova.",
-          "generic": "Ma ħadmitx. Erġa' pprova."
+          "generic": "Ma ħadmitx. Erġa' pprova.",
+          "notAcknowledged": "Aqra l-brief u kkonfermah qabel iżżid klipps."
         }
       }
     },

@@ -715,7 +715,15 @@
       "footage": {
         "title": "Tu material",
         "intro": "Un clip para cada gancho, línea y plano de B-roll. Puedes sustituir un clip en cualquier momento antes de enviar.",
-        "keepOpen": "Mantén la app abierta mientras se sube",
+        "keepOpen": "Mantén esta página abierta mientras subes",
+        "keepOpenApp": "Mantén la app abierta mientras se sube",
+        "closed": "Confirma que has leído el briefing para empezar a subir.",
+        "yourClip": "Tu clip",
+        "saidStatus": {
+          "saving": "Guardando…",
+          "saved": "Guardado",
+          "error": "No se guardó. Tus palabras siguen aquí y lo intentaremos de nuevo."
+        },
         "overall": "{done} de {total} subidos",
         "optional": "Opcional",
         "slot": {
@@ -735,6 +743,7 @@
         "sent": "{done} de {total}",
         "agencyNote": "La agencia dice:",
         "changed": "El briefing cambió después de subir este clip. Comprueba que sigue encajando.",
+        "changedLocked": "El briefing cambió después de que subieras este clip. Si hace falta volver a grabar, la agencia te lo pedirá.",
         "resume": "Esta subida no terminó. Elige de nuevo el mismo vídeo para continuar.",
         "upload": "Subir clip",
         "replace": "Sustituir",
@@ -770,7 +779,8 @@
           "expired": "Esta subida caducó. Elige el vídeo de nuevo para empezarla otra vez.",
           "connection": "Se perdió la conexión. Inténtalo de nuevo: la subida continúa donde se detuvo.",
           "storage": "No se pudo guardar el vídeo ahora mismo. Inténtalo de nuevo.",
-          "generic": "No funcionó. Inténtalo de nuevo."
+          "generic": "No funcionó. Inténtalo de nuevo.",
+          "notAcknowledged": "Lee el briefing y confírmalo antes de añadir clips."
         }
       }
     },

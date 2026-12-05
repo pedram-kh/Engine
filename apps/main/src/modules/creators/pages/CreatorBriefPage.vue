@@ -264,21 +264,6 @@ const dateRows = computed(() => {
         <p class="cbp__notes">{{ brief.notes }}</p>
       </section>
 
-      <CreatorBriefScript
-        v-for="s in brief.scripts"
-        :key="s.number"
-        :script="s"
-        :show-updated="brief.updated"
-      />
-
-      <CreatorFootageSection
-        v-if="!declined"
-        :assignment="ulid"
-        :brief="brief"
-        @state="(st) => (footageState = st)"
-        @unknown="footageUnknown = true"
-      />
-
       <v-alert
         v-if="actionError"
         type="error"
@@ -290,7 +275,7 @@ const dateRows = computed(() => {
         {{ actionError }}
       </v-alert>
 
-      <div v-if="!declined" class="cbp__actions">
+      <div v-if="!declined" class="cbp__actions" data-testid="creator-brief-actions">
         <v-btn
           v-if="!acknowledged"
           color="primary"
@@ -321,6 +306,24 @@ const dateRows = computed(() => {
           {{ t('creator.ui.brief.decline.action') }}
         </v-btn>
       </div>
+
+      <CreatorFootageSection
+        v-if="!declined"
+        :assignment="ulid"
+        :brief="brief"
+        :acknowledged="acknowledged"
+        @state="(st) => (footageState = st)"
+        @unknown="footageUnknown = true"
+      />
+      <template v-else>
+        <CreatorBriefScript
+          v-for="(s, i) in brief.scripts"
+          :key="s.number"
+          :script="s"
+          :show-updated="brief.updated"
+          :default-open="i === 0"
+        />
+      </template>
 
       <component
         :is="isNative ? VBottomSheet : VDialog"

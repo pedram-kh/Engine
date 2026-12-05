@@ -91,6 +91,7 @@ describe('reviewRefusal', () => {
     expect(reviewRefusal(e('footage.note_required'))).toBe('noteRequired')
     expect(reviewRefusal(e('footage.already_decided'))).toBe('decided')
     expect(reviewRefusal(e('footage.clip_changed'))).toBe('changed')
+    expect(reviewRefusal(e('footage.editing_started'))).toBe('editingStarted')
     expect(reviewRefusal(new Error('boom'))).toBe('generic')
   })
 })

@@ -64,6 +64,7 @@ import RichBrief from '@/components/RichBrief.vue'
 import { campaignsApi } from '@/modules/campaigns/api/campaigns.api'
 import CampaignFilesStrip from '@/modules/campaigns/components/CampaignFilesStrip.vue'
 import { WAVE_MOVE_REASON_KEYS } from '../historyReasons'
+import FootageReviewDialog from '@/modules/strategy/components/FootageReviewDialog.vue'
 import WaveHandoffDetail from './WaveHandoffDetail.vue'
 import DraftReviewPanel from '@/modules/campaigns/components/DraftReviewPanel.vue'
 import EditOfferDialog from '@/modules/campaigns/components/EditOfferDialog.vue'
@@ -261,6 +262,27 @@ async function onOfferEdited(): Promise<void> {
 // PL-6.2 F3: zero-or-one list; without the hand-off the server sends no `wave_handoff` and the tab gains no node.
 const waveNode = computed(() => detail.value?.attributes.wave_handoff ?? null)
 const waveItems = computed<number[]>(() => (waveNode.value === null ? [] : [1]))
+// A6: a wave creator has no drafts, so the Drafts tab is not drawn for her (a zero-or-one list: a normal campaign's drawer is unchanged).
+const draftsTabItems = computed<number[]>(() => (waveNode.value === null ? [1] : []))
+// The Detail tab's list (posting due, latest draft, posted content) is drawn only when it holds a row: none on a wave.
+const detailListItems = computed<number[]>(() =>
+  waveNode.value === null || latestDraft.value !== null || postedContent.value !== null ? [1] : [],
+)
+// A6: "Review footage" opens the review of THIS creator's footage from the drawer.
+const reviewOpen = ref(false)
+const reviewItems = computed<number[]>(() => (waveNode.value?.review ? [1] : []))
+const reviewScope = computed(() => ({
+  agencyId: props.agencyId,
+  brandId: waveNode.value?.review?.brand ?? '',
+  waveId: waveNode.value?.review?.wave ?? '',
+}))
+const reviewTarget = computed(() =>
+  waveNode.value?.review ? { id: waveNode.value.review.slot, name: chatTitle.value } : null,
+)
+async function onFootageChanged(): Promise<void> {
+  await loadDrawer(false)
+  void store.refresh()
+}
 
 const deliverables = computed(() => assignmentData.value?.deliverables ?? [])
 
@@ -429,7 +451,12 @@ function onDraftReviewed(): void {
         <v-tab value="detail" data-test="board-card-drawer-tab-detail">
           {{ t('app.campaigns.board.drawer.tabs.detail') }}
         </v-tab>
-        <v-tab value="drafts" data-test="board-card-drawer-tab-drafts">
+        <v-tab
+          v-for="n in draftsTabItems"
+          :key="`drafts-${n}`"
+          value="drafts"
+          data-test="board-card-drawer-tab-drafts"
+        >
           {{ t('app.campaigns.tabs.drafts') }}
         </v-tab>
         <v-tab value="history" data-test="board-card-drawer-tab-history">
@@ -553,6 +580,15 @@ function onDraftReviewed(): void {
                 :key="n"
                 :wave-status="waveNode!.wave_status"
                 :handoff="waveNode!.handoff"
+                @review="reviewOpen = true"
+              />
+              <FootageReviewDialog
+                v-for="n in reviewItems"
+                :key="`review-${n}`"
+                v-model="reviewOpen"
+                :scope="reviewScope"
+                :target="reviewTarget"
+                @changed="onFootageChanged"
               />
 
               <!-- Offer terms: the invitation's fee / per / description /
@@ -670,7 +706,12 @@ function onDraftReviewed(): void {
                 </div>
               </template>
 
-              <v-list density="compact" class="mt-2">
+              <v-list
+                v-for="n in detailListItems"
+                :key="`list-${n}`"
+                density="compact"
+                class="mt-2"
+              >
                 <v-list-item v-if="waveNode === null">
                   <v-list-item-title>{{
                     t('app.campaigns.board.drawer.detail.postingDue')
@@ -724,7 +765,13 @@ function onDraftReviewed(): void {
           <!-- Drafts: the full review surface (preview, gallery, feedback,
                Approve/Request changes/Reject, history, posted content) — the
                SAME `DraftReviewPanel` `ReviewDraftDrawer` hosts. -->
-          <v-window-item value="drafts" eager data-test="board-card-drawer-drafts">
+          <v-window-item
+            v-for="n in draftsTabItems"
+            :key="`drafts-${n}`"
+            value="drafts"
+            eager
+            data-test="board-card-drawer-drafts"
+          >
             <DraftReviewPanel
               :agency-id="agencyId"
               :campaign-id="campaignId"

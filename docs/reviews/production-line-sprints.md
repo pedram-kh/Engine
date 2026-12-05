@@ -1385,3 +1385,51 @@ All four set `lock_timeout` to 5 s on PostgreSQL and are reversible.
 - [ ] `walk-record.yml` re-records the Linux baselines after the merge; until then `apps/main/tools/walk/new-routes.mjs` lists `creator.assignment.brief` and must be emptied when the baseline contains it (the architecture spec fails if it is not).
 - [ ] `messages_v2_inbox_enabled` is a separate flag from the five hand-off flags: the campaign filter and "Direct" on the Messages page exist only when it is on.
 - Tech-debt rows 104 to 112 are new (104 reminders at-most-once, 105 the "Send again" limit, 106 `appIconAssets`, 107 the brief title in the native app, 108 to 112 what the browser pass showed). None blocks the merge.
+
+## PL-6.3 closed locally (2026-12-05): footage upload and review
+
+### What was built
+
+Stage 1 (backend, 2026-12-04) and Stage 2 (web and app), then Pedram's walk of 2026-12-05 and its fixes. The creator uploads one clip per hook, line and B-roll shot on the brief page (resumable multipart straight to the object store, replace until Submit, "What I actually said"); the agency reviews footage (play, download, approve, ask to re-film) from the card; the board shows the footage mark; the creator and agency are told. Details: `pl-6-3-review.md`.
+
+### Rulings that stand
+
+1. **Footage is kept when the creator is erased** (Pedram, 2026-12-04); the file name and "What I actually said" are scrubbed. Retention time is open for Jordan.
+2. **No conversion and no previews.** Whatever codec the phone wrote (H.264, HEVC, HDR) goes up as it is, MP4 or MOV by bytes, up to 2 GiB.
+3. **No background upload.** The page says "Keep this page open while uploading" (web) and "Keep the app open while uploading" (app). An interrupted upload resumes from the last finished part when she picks the same file.
+4. **Review by all three roles** (admin, manager, staff); sending the brief stays admin and manager.
+5. **Acknowledgement comes before upload.** "I have read it" sits above the script groups; the slots are closed until it is pressed; the server refuses a start before it (`footage.not_acknowledged`). "Send update" does not ask again.
+6. **An approved clip can go back to "Ask to re-film" until editing starts** (required note); the footage then leaves "Footage approved". "Until editing starts" means the creator's board card is not in `in_edits`, `client_review` or `approved`; later the server answers `footage.editing_started`.
+7. One collapsible group per approved script (first open), a slot inside each hook, line and B-roll card (walk ruling A1).
+8. Another agency's view of a creator reads "Working on a campaign"; the Send dialog and the sender's own card keep "Working on another campaign" (A9).
+9. The old draft route is closed for a wave creator with the flag on (Q4 of PL-6.3).
+
+### Not run / not read
+
+Not run: a real phone and the native app; a real bucket (CORS, lifecycle, versioning, IAM: the colleague's list); the bundled Chromium playback; Safari and Firefox; the light theme; full suites locally (CI runs them). Not read: any `.env` file or value, production data, the databases `catalyst` and `catalyst_demo`, the live bucket. Not proven: native reading of the 23 machine-written languages; a 2 GB upload on a phone.
+
+### PROD-DATA RISK: LOW
+
+Three new tables and one widened CHECK on `handoff_brief_reminders` (every old value still allowed; no row can fail it). No backfill, no data change in a migration. Routes are behind the hand-off flag; a normal campaign makes no query to a footage table.
+
+### PL-6.3 migrations and their locks
+
+All set `lock_timeout` to 5 s on PostgreSQL and are reversible (rehearsal: `pl-6-3-migration-rehearsal.md`).
+
+| Migration                                              | What it does                                                    | Locks on existing tables                                                                                      |
+| ------------------------------------------------------ | --------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| `create_footage_submissions_table`                     | one submission per brief                                        | SHARE ROW EXCLUSIVE, briefly, on each referenced table while a foreign key is added                           |
+| `create_footage_slots_table`                           | one slot per thing to film                                      | the same, on `footage_submissions` and the script tables                                                      |
+| `create_footage_clips_table`                           | the uploaded file of a slot                                     | the same, on `footage_slots`, `users`                                                                         |
+| `2026_12_04_100003_widen_handoff_brief_reminders_kind` | widens the CHECK (NOT VALID, then VALIDATE, in one transaction) | **ACCESS EXCLUSIVE** on `handoff_brief_reminders` through the validate (milliseconds, a small table; row 117) |
+
+### Merge checklist: added by PL-6.3
+
+- [ ] **The colleague's storage list, C1 to C5 (not checked by me, no AWS access):** C1 CORS for the web origins (`GET`, `HEAD`, `PUT`, expose `ETag`); C2 CORS for the app origins `capacitor://localhost` and `https://localhost` (`PUT`, expose `ETag`); C3 lifecycle: abort incomplete multipart uploads after 14 days (our sweeper does it at 7); C4 IAM of the API role: `PutObject`, `AbortMultipartUpload`, `ListMultipartUploadParts`, `GetObject`, `DeleteObject`; C5 is the bucket versioned (a deleted 2 GB object stays as a hidden version; add a noncurrent-version expiry).
+- [ ] **A NEW scheduled command: `handoff:footage-sweep`** (every 15 minutes, `withoutOverlapping`, `--dry-run` exists). Without the scheduler, abandoned uploads and replaced objects pile up unseen. `handoff:sweep` (PL-6.2) also gained the footage "date passed" reminders (film-by, upload-by).
+- [ ] **The iPhone build needs the new picker plugin** (`@capawesome/capacitor-file-picker`): `pnpm install`, then `cap sync`, then a new native build. Until then the app falls back to the web input, which may let iOS transcode or shrink a clip.
+- [ ] **Footage retention period: OPEN for Jordan**, with the draft privacy line: "Videos you upload for a campaign stay with the agency that asked for them, even after you delete your account. When you delete your account we remove your name, the file names of your videos and anything you wrote about them. [How long the videos are kept: to be decided.]"
+- [ ] **What only a real phone can prove:** a 2 GB clip over mobile data; the picker not transcoding (HDR, HEVC); recording from the camera inside the app; a closed app and a resumed upload; the "Keep the app open" wording in the app; the page title under the sticky bar (row 107).
+- [ ] The 23 machine-written languages need a native reading before release.
+- [ ] `walk-record.yml` re-records the Linux baselines after the merge if a walk route list names the new screens.
+- Tech-debt rows 113 to 121 are the PL-6.3 rows; none blocks the merge, row 113 needs Jordan before real footage is collected.

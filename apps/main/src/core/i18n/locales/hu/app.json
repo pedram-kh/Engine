@@ -2961,14 +2961,16 @@
           "noteTooLong": "A megjegyzés túl hosszú.",
           "decided": "Erről a klipről már döntés született.",
           "changed": "Az alkotó lecserélte ezt a klipet. Nyisd meg újra a felvételeket az új megtekintéséhez.",
-          "notSubmitted": "Az alkotó még nem küldte be a felvételeket."
+          "notSubmitted": "Az alkotó még nem küldte be a felvételeket.",
+          "editingStarted": "Az anyag vágása megkezdődött, ezért itt már nem lehet újraforgatást kérni."
         },
         "refilmDialog": {
           "title": "Újraforgatás kérése",
           "body": "Az alkotó értesítést kap, és új felvételt tölt fel erről a klipről.",
           "note": "Mit kell megváltoztatni?",
           "cancel": "Mégse",
-          "send": "Kérés küldése"
+          "send": "Kérés küldése",
+          "approvedNote": "Ez a klip jóváhagyott. Ha új felvételt kérsz, az anyag addig nem lesz jóváhagyott, amíg újra jóvá nem hagyod."
         },
         "label": "Felvételek",
         "chip": {

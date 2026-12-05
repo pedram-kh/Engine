@@ -2961,14 +2961,16 @@
           "noteTooLong": "In-nota twila wisq.",
           "decided": "Diġà ttieħdet deċiżjoni dwar dan il-klip.",
           "changed": "Il-kreatur issostitwixxa dan il-klip. Erġa' iftaħ il-filmati biex tara l-ġdid.",
-          "notSubmitted": "Il-kreatur għad ma bgħatx il-filmati."
+          "notSubmitted": "Il-kreatur għad ma bgħatx il-filmati.",
+          "editingStarted": "L-editjar ta' dan il-materjal beda, u għalhekk hawn ma tistax tibqa' titlob filmjar mill-ġdid."
         },
         "refilmDialog": {
           "title": "Itlob filmar mill-ġdid",
           "body": "Il-kreatur jiġi infurmat u jtella' take ġdid ta' dan il-klip.",
           "note": "X'għandu jinbidel?",
           "cancel": "Ikkanċella",
-          "send": "Ibgħat it-talba"
+          "send": "Ibgħat it-talba",
+          "approvedNote": "Dan il-klip huwa approvat. Jekk titlob take ġdid, il-materjal ma jibqax approvat sakemm terġa' tapprovah."
         },
         "label": "Filmati",
         "chip": {

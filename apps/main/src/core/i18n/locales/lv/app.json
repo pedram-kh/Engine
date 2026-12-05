@@ -2961,14 +2961,16 @@
           "noteTooLong": "Piezīme ir pārāk gara.",
           "decided": "Par šo klipu jau ir lemts.",
           "changed": "Satura veidotājs aizstāja šo klipu. Atveriet materiālu vēlreiz, lai redzētu jauno.",
-          "notSubmitted": "Satura veidotājs vēl nav iesniedzis materiālu."
+          "notSubmitted": "Satura veidotājs vēl nav iesniedzis materiālu.",
+          "editingStarted": "Šī materiāla montāža ir sākusies, tāpēc šeit vairs nevar pieprasīt filmēt vēlreiz."
         },
         "refilmDialog": {
           "title": "Lūgt filmēt vēlreiz",
           "body": "Satura veidotājs tiek informēts un augšupielādē jaunu šī klipa dublu.",
           "note": "Kas jāmaina?",
           "cancel": "Atcelt",
-          "send": "Sūtīt pieprasījumu"
+          "send": "Sūtīt pieprasījumu",
+          "approvedNote": "Šis klips ir apstiprināts. Ja pieprasīsiet jaunu dublu, materiāls vairs nebūs apstiprināts, kamēr to apstiprināsiet vēlreiz."
         },
         "label": "Materiāls",
         "chip": {

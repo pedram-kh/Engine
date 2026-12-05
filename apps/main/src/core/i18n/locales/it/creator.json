@@ -715,7 +715,15 @@
       "footage": {
         "title": "Il tuo girato",
         "intro": "Una clip per ogni hook, riga e inquadratura B-roll. Puoi sostituire una clip in qualsiasi momento prima dell'invio.",
-        "keepOpen": "Tieni l'app aperta durante il caricamento",
+        "keepOpen": "Tieni aperta questa pagina durante il caricamento",
+        "keepOpenApp": "Tieni l'app aperta durante il caricamento",
+        "closed": "Conferma di aver letto il brief per iniziare a caricare.",
+        "yourClip": "Il tuo clip",
+        "saidStatus": {
+          "saving": "Salvataggio…",
+          "saved": "Salvato",
+          "error": "Non salvato. Le tue parole sono ancora qui e riproveremo."
+        },
         "overall": "{done} di {total} caricati",
         "optional": "Facoltativo",
         "slot": {
@@ -735,6 +743,7 @@
         "sent": "{done} di {total}",
         "agencyNote": "L'agenzia dice:",
         "changed": "Il brief è cambiato dopo il caricamento di questa clip. Controlla che vada ancora bene.",
+        "changedLocked": "Il brief è cambiato dopo che hai caricato questo clip. Se serve rigirarlo, l'agenzia te lo chiederà.",
         "resume": "Questo caricamento non è stato completato. Scegli di nuovo lo stesso video per continuare.",
         "upload": "Carica clip",
         "replace": "Sostituisci",
@@ -770,7 +779,8 @@
           "expired": "Questo caricamento è scaduto. Scegli di nuovo il video per riavviarlo.",
           "connection": "La connessione si è interrotta. Riprova: il caricamento riprende da dove si era fermato.",
           "storage": "Al momento non è stato possibile salvare il video. Riprova.",
-          "generic": "Non ha funzionato. Riprova."
+          "generic": "Non ha funzionato. Riprova.",
+          "notAcknowledged": "Leggi il brief e confermalo prima di aggiungere clip."
         }
       }
     },

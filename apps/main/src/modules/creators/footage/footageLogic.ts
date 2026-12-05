@@ -109,6 +109,41 @@ export function groupSlots(footage: CreatorFootage): SlotGroup[] {
     }))
 }
 
+/** "4 of 10 uploaded" for one script: every slot of the script that holds a clip counts, approved or not. */
+export function scriptProgress(footage: CreatorFootage, script: number): Overall {
+  const mine = footage.slots.filter((s) => s.script === script)
+  return { done: mine.filter((s) => s.state !== 'empty').length, total: mine.length }
+}
+
+/** The slot of one hook or line (by its id in the brief) or one B-roll shot (by its code) of one script. */
+export function slotOf(
+  footage: CreatorFootage | null,
+  script: number,
+  kind: CreatorFootageSlot['kind'],
+  key: string,
+): CreatorFootageSlot | null {
+  if (footage === null) return null
+  return (
+    footage.slots.find(
+      (s) => s.script === script && s.kind === kind && (kind === 'broll' ? s.code : s.ref) === key,
+    ) ?? null
+  )
+}
+
+/** Slots the brief page cannot place inside a script (should not happen; they are still shown, so no clip is ever hidden). */
+export function unplacedSlots(footage: CreatorFootage, brief: CreatorBrief): CreatorFootageSlot[] {
+  return footage.slots.filter((s) => {
+    const script = brief.scripts.find((x) => x.number === s.script)
+    if (script === undefined) return true
+    if (s.kind === 'hook') return !script.hooks.some((h) => h.id === s.ref)
+    if (s.kind === 'line') return !script.lines.some((l) => l.id === s.ref)
+    return !script.lines.some((l) => l.broll.some((b) => b.code === s.code))
+  })
+}
+
+/** What the "What I actually said" box shows beside it. */
+export type SaidStatus = 'saving' | 'saved' | 'error'
+
 /** The scripted words of a hook or line slot, in the first language the script carries. Plain text. */
 export function scriptedText(slot: CreatorFootageSlot, brief: CreatorBrief | null): string | null {
   const script: CreatorBriefScript | undefined = brief?.scripts.find(
@@ -135,6 +170,7 @@ export type RefusalKey =
   | 'tooLarge'
   | 'empty'
   | 'locked'
+  | 'notAcknowledged'
   | 'busy'
   | 'incomplete'
   | 'brollWarning'
@@ -177,6 +213,8 @@ export function refusalKey(err: unknown): RefusalKey {
         return 'incomplete'
       case 'footage.broll_warning_unacknowledged':
         return 'brollWarning'
+      case 'footage.not_acknowledged':
+        return 'notAcknowledged'
       case 'footage.declined':
         return 'declined'
       case 'footage.storage_unavailable':

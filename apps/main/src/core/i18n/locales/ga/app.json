@@ -2961,14 +2961,16 @@
           "noteTooLong": "Tá an nóta rófhada.",
           "decided": "Rinneadh cinneadh faoin gclip seo cheana.",
           "changed": "D'athsholáthair an cruthaitheoir an clip seo. Oscail na scannáin arís chun an ceann nua a fheiceáil.",
-          "notSubmitted": "Níor chuir an cruthaitheoir na scannáin isteach fós."
+          "notSubmitted": "Níor chuir an cruthaitheoir na scannáin isteach fós.",
+          "editingStarted": "Tá eagarthóireacht tosaithe ar an ábhar seo, mar sin ní féidir athscannánú a iarraidh anseo a thuilleadh."
         },
         "refilmDialog": {
           "title": "Iarr athscannánú",
           "body": "Cuirtear an cruthaitheoir ar an eolas agus uaslódálann sé taifead nua den chlip seo.",
           "note": "Cad atá le hathrú?",
           "cancel": "Cealaigh",
-          "send": "Seol an iarratas"
+          "send": "Seol an iarratas",
+          "approvedNote": "Tá an clip seo formheasta. Má iarrann tú tógáil nua, ní bheidh an t-ábhar formheasta a thuilleadh go bhformheasfaidh tú arís é."
         },
         "label": "Scannáin",
         "chip": {

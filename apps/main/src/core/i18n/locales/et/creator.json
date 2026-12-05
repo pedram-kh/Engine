@@ -715,7 +715,15 @@
       "footage": {
         "title": "Teie filmimaterjal",
         "intro": "Üks klipp iga hooki, repliigi ja B-roll-kaadri jaoks. Klippi saab enne esitamist igal ajal asendada.",
-        "keepOpen": "Hoidke rakendus üleslaadimise ajal avatuna",
+        "keepOpen": "Hoia see leht üleslaadimise ajal avatuna",
+        "keepOpenApp": "Hoidke rakendus üleslaadimise ajal avatuna",
+        "closed": "Kinnita, et oled briifi läbi lugenud, et alustada üleslaadimist.",
+        "yourClip": "Sinu klipp",
+        "saidStatus": {
+          "saving": "Salvestan…",
+          "saved": "Salvestatud",
+          "error": "Ei salvestatud. Sinu sõnad on alles ja proovime uuesti."
+        },
         "overall": "{done} / {total} üles laaditud",
         "optional": "Valikuline",
         "slot": {
@@ -735,6 +743,7 @@
         "sent": "{done} / {total}",
         "agencyNote": "Agentuur ütleb:",
         "changed": "Brief muutus pärast selle klipi üleslaadimist. Kontrollige, kas see sobib endiselt.",
+        "changedLocked": "Briif muutus pärast selle klipi üleslaadimist. Kui on vaja uuesti filmida, palub agentuur sul seda teha.",
         "resume": "See üleslaadimine ei lõppenud. Jätkamiseks valige sama video uuesti.",
         "upload": "Laadi klipp üles",
         "replace": "Asenda",
@@ -770,7 +779,8 @@
           "expired": "See üleslaadimine aegus. Valige video uuesti, et alustada otsast.",
           "connection": "Ühendus katkes. Proovige uuesti: üleslaadimine jätkub sealt, kus see pooleli jäi.",
           "storage": "Videot ei õnnestunud praegu salvestada. Proovige uuesti.",
-          "generic": "See ei õnnestunud. Proovige uuesti."
+          "generic": "See ei õnnestunud. Proovige uuesti.",
+          "notAcknowledged": "Loe briif läbi ja kinnita see enne klippide lisamist."
         }
       }
     },

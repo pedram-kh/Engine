@@ -715,7 +715,15 @@
       "footage": {
         "title": "Ditt material",
         "intro": "Ett klipp för varje hook, replik och B-roll-bild. Du kan byta ut ett klipp när som helst innan du skickar in.",
-        "keepOpen": "Låt appen vara öppen under uppladdningen",
+        "keepOpen": "Låt den här sidan vara öppen medan du laddar upp",
+        "keepOpenApp": "Låt appen vara öppen under uppladdningen",
+        "closed": "Bekräfta att du har läst briefen för att börja ladda upp.",
+        "yourClip": "Ditt klipp",
+        "saidStatus": {
+          "saving": "Sparar…",
+          "saved": "Sparat",
+          "error": "Inte sparat. Dina ord finns kvar och vi försöker igen."
+        },
         "overall": "{done} av {total} uppladdade",
         "optional": "Valfritt",
         "slot": {
@@ -735,6 +743,7 @@
         "sent": "{done} av {total}",
         "agencyNote": "Byrån säger:",
         "changed": "Briefen ändrades efter att du laddade upp det här klippet. Kontrollera att det fortfarande passar.",
+        "changedLocked": "Briefen ändrades efter att du laddade upp det här klippet. Om en ny inspelning behövs ber byrån dig om det.",
         "resume": "Uppladdningen blev inte klar. Välj samma video igen för att fortsätta.",
         "upload": "Ladda upp klipp",
         "replace": "Byt ut",
@@ -770,7 +779,8 @@
           "expired": "Uppladdningen har gått ut. Välj videon igen för att börja om.",
           "connection": "Anslutningen bröts. Försök igen: uppladdningen fortsätter där den slutade.",
           "storage": "Videon kunde inte sparas just nu. Försök igen.",
-          "generic": "Det fungerade inte. Försök igen."
+          "generic": "Det fungerade inte. Försök igen.",
+          "notAcknowledged": "Läs briefen och bekräfta den innan du lägger till klipp."
         }
       }
     },

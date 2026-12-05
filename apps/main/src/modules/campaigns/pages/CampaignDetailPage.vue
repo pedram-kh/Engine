@@ -351,7 +351,7 @@ const campaign = ref<CampaignResource | null>(null)
 
 // F5: a deep link to the Payments tab of a wave campaign with the hand-off on lands on the default tab, not on a tab that is not drawn.
 watch(waveHandoff, (on) => {
-  if (on && tab.value === 'payments') tab.value = DEFAULT_CAMPAIGN_TAB
+  if (on && (tab.value === 'payments' || tab.value === 'drafts')) tab.value = DEFAULT_CAMPAIGN_TAB
 })
 
 const loading = ref(false)
@@ -423,6 +423,8 @@ const listingToggleHint = computed(() => {
 // never a `v-if`: a normal campaign and the flag off draw exactly what they drew before.
 const comingSoonTabs = computed<string[]>(() => (waveHandoff.value ? [] : ['payments']))
 const paymentsTabItems = computed<number[]>(() => (waveHandoff.value ? [] : [1]))
+// A6: a wave campaign with the hand-off on has no drafts (the footage review replaces them), so its Drafts tab is not drawn either.
+const draftsTabItems = computed<number[]>(() => (waveHandoff.value ? [] : [1]))
 
 function toDateInput(iso: string | null): string | undefined {
   return iso ? iso.slice(0, 10) : undefined
@@ -870,7 +872,13 @@ const requirementRows = computed<RequirementRow[]>(() => {
           t('app.campaigns.tabs.creators')
         }}</v-tab>
         <v-tab value="board" data-test="tab-board">{{ t('app.campaigns.tabs.board') }}</v-tab>
-        <v-tab value="drafts" data-test="tab-drafts">{{ t('app.campaigns.tabs.drafts') }}</v-tab>
+        <v-tab
+          v-for="n in draftsTabItems"
+          :key="`drafts-${n}`"
+          value="drafts"
+          data-test="tab-drafts"
+          >{{ t('app.campaigns.tabs.drafts') }}</v-tab
+        >
         <v-tab value="applications" data-test="tab-applications">
           {{ t('app.campaigns.tabs.applications') }}
           <v-badge

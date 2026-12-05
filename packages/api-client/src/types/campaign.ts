@@ -834,6 +834,8 @@ export interface AgencyAssignmentDetailResource {
     wave_handoff?: {
       wave_status: 'shortlisted' | 'contacted' | 'confirmed' | 'declined'
       handoff: WaveCreatorHandoff
+      /** Where the footage review of this creator lives: the drawer's "Review footage" opens it. */
+      review?: { wave: string; brand: string; slot: string }
     }
   }
   relationships: {

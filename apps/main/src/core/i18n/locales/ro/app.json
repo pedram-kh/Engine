@@ -2961,14 +2961,16 @@
           "noteTooLong": "Nota este prea lungă.",
           "decided": "Pentru acest clip s-a decis deja.",
           "changed": "Creatorul a înlocuit acest clip. Redeschide materialul pentru a-l vedea pe cel nou.",
-          "notSubmitted": "Creatorul nu a trimis încă materialul."
+          "notSubmitted": "Creatorul nu a trimis încă materialul.",
+          "editingStarted": "Editarea acestui material a început, deci aici nu se mai poate cere o nouă filmare."
         },
         "refilmDialog": {
           "title": "Cere refilmarea",
           "body": "Creatorul este înștiințat și încarcă o nouă filmare a acestui clip.",
           "note": "Ce trebuie schimbat?",
           "cancel": "Anulează",
-          "send": "Trimite cererea"
+          "send": "Trimite cererea",
+          "approvedNote": "Acest clip este aprobat. Dacă ceri o nouă filmare, materialul nu mai este aprobat până îl aprobi din nou."
         },
         "label": "Material",
         "chip": {

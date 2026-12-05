@@ -234,6 +234,19 @@ it('Q2: a creator with nothing uploaded is not touched by an update (no footage 
     expect(kinds($w))->toBe(['hook' => 3, 'line' => 2]);
 });
 
+it('A2 (walk): "Send update" does not take the acknowledgement back; the creator is not asked again and her slots stay open', function (): void {
+    $w = F::sent(lines: 1, broll: 1);
+    $before = $w['brief']->refresh()->acknowledged_at;
+    expect($before)->not->toBeNull();
+
+    ScriptFixtures2::addLine($w, 2, 1);
+    F::as($w['admin'])->postJson(Pl62Fixtures::url($w, $w['slot'], '/update'))->assertOk();
+
+    expect($w['brief']->refresh()->acknowledged_at?->toIso8601String())->toBe($before->toIso8601String());
+    $fresh = array_values(array_filter(F::slots($w), static fn (array $s): bool => $s['state'] === 'empty' && $s['kind'] !== 'broll'));
+    F::upload($w, $fresh[0]['id']);
+});
+
 /** The one helper this file needs: add a line to the script and have the client approve it as a new version. */
 final class ScriptFixtures2
 {

@@ -715,7 +715,15 @@
       "footage": {
         "title": "Vaše záběry",
         "intro": "Jeden klip pro každý hook, větu a B-roll záběr. Klip můžete před odesláním kdykoli nahradit.",
-        "keepOpen": "Během nahrávání nechte aplikaci otevřenou",
+        "keepOpen": "Při nahrávání nechte tuto stránku otevřenou",
+        "keepOpenApp": "Během nahrávání nechte aplikaci otevřenou",
+        "closed": "Potvrďte, že jste si přečetli zadání, a můžete začít nahrávat.",
+        "yourClip": "Váš klip",
+        "saidStatus": {
+          "saving": "Ukládání…",
+          "saved": "Uloženo",
+          "error": "Neuloženo. Vaše slova tu zůstávají a zkusíme to znovu."
+        },
         "overall": "Nahráno {done} z {total}",
         "optional": "Volitelné",
         "slot": {
@@ -735,6 +743,7 @@
         "sent": "{done} z {total}",
         "agencyNote": "Agentura píše:",
         "changed": "Brief se změnil po nahrání tohoto klipu. Zkontrolujte, zda stále sedí.",
+        "changedLocked": "Zadání se změnilo po nahrání tohoto klipu. Pokud bude potřeba natáčet znovu, agentura vás o to požádá.",
         "resume": "Toto nahrávání nebylo dokončeno. Vyberte stejné video znovu a pokračujte.",
         "upload": "Nahrát klip",
         "replace": "Nahradit",
@@ -770,7 +779,8 @@
           "expired": "Platnost tohoto nahrávání vypršela. Vyberte video znovu a začněte znovu.",
           "connection": "Spojení se přerušilo. Zkuste to znovu: nahrávání naváže tam, kde skončilo.",
           "storage": "Video se teď nepodařilo uložit. Zkuste to znovu.",
-          "generic": "To se nepovedlo. Zkuste to znovu."
+          "generic": "To se nepovedlo. Zkuste to znovu.",
+          "notAcknowledged": "Před přidáním klipů si přečtěte zadání a potvrďte to."
         }
       }
     },

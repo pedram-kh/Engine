@@ -715,7 +715,15 @@
       "footage": {
         "title": "Jūsu filmētais materiāls",
         "intro": "Pa vienam klipam katram hook, rindai un B-roll kadram. Klipu var aizstāt jebkurā laikā pirms iesniegšanas.",
-        "keepOpen": "Augšupielādes laikā turiet lietotni atvērtu",
+        "keepOpen": "Augšupielādes laikā turiet šo lapu atvērtu",
+        "keepOpenApp": "Augšupielādes laikā turiet lietotni atvērtu",
+        "closed": "Apstipriniet, ka esat izlasījis(-usi) uzdevumu, lai sāktu augšupielādi.",
+        "yourClip": "Jūsu klips",
+        "saidStatus": {
+          "saving": "Saglabā…",
+          "saved": "Saglabāts",
+          "error": "Nav saglabāts. Jūsu vārdi joprojām ir šeit, un mēs mēģināsim vēlreiz."
+        },
         "overall": "Augšupielādēti {done} no {total}",
         "optional": "Pēc izvēles",
         "slot": {
@@ -735,6 +743,7 @@
         "sent": "{done} no {total}",
         "agencyNote": "Aģentūra raksta:",
         "changed": "Brīfs mainījās pēc šī klipa augšupielādes. Pārbaudiet, vai tas joprojām der.",
+        "changedLocked": "Uzdevums mainījās pēc šī klipa augšupielādes. Ja vajadzēs filmēt vēlreiz, aģentūra jums to lūgs.",
         "resume": "Šī augšupielāde netika pabeigta. Lai turpinātu, vēlreiz izvēlieties to pašu videoklipu.",
         "upload": "Augšupielādēt klipu",
         "replace": "Aizstāt",
@@ -770,7 +779,8 @@
           "expired": "Šī augšupielāde ir beigusies. Vēlreiz izvēlieties videoklipu, lai sāktu no jauna.",
           "connection": "Savienojums pārtrūka. Mēģiniet vēlreiz: augšupielāde turpinās no vietas, kur apstājās.",
           "storage": "Videoklipu pašlaik neizdevās saglabāt. Mēģiniet vēlreiz.",
-          "generic": "Neizdevās. Mēģiniet vēlreiz."
+          "generic": "Neizdevās. Mēģiniet vēlreiz.",
+          "notAcknowledged": "Pirms klipu pievienošanas izlasiet uzdevumu un apstipriniet to."
         }
       }
     },

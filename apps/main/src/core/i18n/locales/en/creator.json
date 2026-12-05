@@ -715,7 +715,15 @@
       "footage": {
         "title": "Your footage",
         "intro": "One clip for each hook, line and B-roll shot. You can replace a clip any time before you submit.",
-        "keepOpen": "Keep the app open while uploading",
+        "keepOpen": "Keep this page open while uploading",
+        "keepOpenApp": "Keep the app open while uploading",
+        "closed": "Confirm that you have read the brief to start uploading.",
+        "yourClip": "Your clip",
+        "saidStatus": {
+          "saving": "Saving…",
+          "saved": "Saved",
+          "error": "Not saved. Your words are still here and we will try again."
+        },
         "overall": "{done} of {total} uploaded",
         "optional": "Optional",
         "slot": {
@@ -735,6 +743,7 @@
         "sent": "{done} of {total}",
         "agencyNote": "The agency says:",
         "changed": "The brief changed after you uploaded this clip. Check that it still fits.",
+        "changedLocked": "The brief changed after you uploaded this clip. If a re-film is needed, the agency will ask you.",
         "resume": "This upload was not finished. Pick the same video again to carry on.",
         "upload": "Upload clip",
         "replace": "Replace",
@@ -770,7 +779,8 @@
           "expired": "This upload expired. Pick the video again to start it again.",
           "connection": "The connection dropped. Try again: the upload carries on where it stopped.",
           "storage": "The video could not be saved right now. Please try again.",
-          "generic": "That did not work. Please try again."
+          "generic": "That did not work. Please try again.",
+          "notAcknowledged": "Read the brief and confirm it before you add clips."
         }
       }
     },

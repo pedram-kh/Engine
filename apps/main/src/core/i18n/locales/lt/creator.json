@@ -715,7 +715,15 @@
       "footage": {
         "title": "Jūsų filmuota medžiaga",
         "intro": "Po vieną klipą kiekvienam hook, eilutei ir B-roll kadrui. Klipą galite pakeisti bet kada prieš pateikdami.",
-        "keepOpen": "Įkeldami laikykite programėlę atidarytą",
+        "keepOpen": "Įkeliant laikykite šį puslapį atidarytą",
+        "keepOpenApp": "Įkeldami laikykite programėlę atidarytą",
+        "closed": "Patvirtinkite, kad perskaitėte užduotį, ir galėsite pradėti įkelti.",
+        "yourClip": "Jūsų klipas",
+        "saidStatus": {
+          "saving": "Saugoma…",
+          "saved": "Išsaugota",
+          "error": "Neišsaugota. Jūsų žodžiai vis dar čia, bandysime dar kartą."
+        },
         "overall": "Įkelta {done} iš {total}",
         "optional": "Neprivaloma",
         "slot": {
@@ -735,6 +743,7 @@
         "sent": "{done} iš {total}",
         "agencyNote": "Agentūra sako:",
         "changed": "Brifas pasikeitė po to, kai įkėlėte šį klipą. Patikrinkite, ar jis vis dar tinka.",
+        "changedLocked": "Užduotis pasikeitė po to, kai įkėlėte šį klipą. Jei reikės filmuoti iš naujo, agentūra jūsų paprašys.",
         "resume": "Šis įkėlimas nebuvo baigtas. Norėdami tęsti, dar kartą pasirinkite tą patį vaizdo įrašą.",
         "upload": "Įkelti klipą",
         "replace": "Pakeisti",
@@ -770,7 +779,8 @@
           "expired": "Šis įkėlimas nebegalioja. Dar kartą pasirinkite vaizdo įrašą, kad pradėtumėte iš naujo.",
           "connection": "Ryšys nutrūko. Bandykite dar kartą: įkėlimas tęsiamas ten, kur sustojo.",
           "storage": "Vaizdo įrašo dabar išsaugoti nepavyko. Bandykite dar kartą.",
-          "generic": "Nepavyko. Bandykite dar kartą."
+          "generic": "Nepavyko. Bandykite dar kartą.",
+          "notAcknowledged": "Prieš pridėdami klipų perskaitykite užduotį ir ją patvirtinkite."
         }
       }
     },

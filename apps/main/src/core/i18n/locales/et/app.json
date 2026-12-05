@@ -2961,14 +2961,16 @@
           "noteTooLong": "Märkus on liiga pikk.",
           "decided": "Selle klipi kohta on otsus juba tehtud.",
           "changed": "Sisulooja asendas selle klipi. Avage materjal uuesti, et näha uut.",
-          "notSubmitted": "Sisulooja pole materjali veel esitanud."
+          "notSubmitted": "Sisulooja pole materjali veel esitanud.",
+          "editingStarted": "Selle materjali montaaž on alanud, seega ei saa siit enam uut filmimist küsida."
         },
         "refilmDialog": {
           "title": "Palu uuesti filmida",
           "body": "Sisulooja saab teate ja laadib üles selle klipi uue võtte.",
           "note": "Mida tuleb muuta?",
           "cancel": "Tühista",
-          "send": "Saada taotlus"
+          "send": "Saada taotlus",
+          "approvedNote": "See klipp on heaks kiidetud. Kui küsid uut võtet, ei ole materjal enam heaks kiidetud, kuni kiidad selle uuesti heaks."
         },
         "label": "Materjal",
         "chip": {

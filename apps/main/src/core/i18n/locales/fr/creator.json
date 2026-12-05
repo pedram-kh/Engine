@@ -715,7 +715,15 @@
       "footage": {
         "title": "Vos rushs",
         "intro": "Un clip pour chaque accroche, chaque réplique et chaque plan B-roll. Vous pouvez remplacer un clip à tout moment avant l'envoi.",
-        "keepOpen": "Gardez l'appli ouverte pendant le téléversement",
+        "keepOpen": "Gardez cette page ouverte pendant l'envoi",
+        "keepOpenApp": "Gardez l'appli ouverte pendant le téléversement",
+        "closed": "Confirmez que vous avez lu le brief pour commencer l'envoi.",
+        "yourClip": "Votre clip",
+        "saidStatus": {
+          "saving": "Enregistrement…",
+          "saved": "Enregistré",
+          "error": "Non enregistré. Vos mots sont toujours là et nous réessaierons."
+        },
         "overall": "{done} sur {total} téléversés",
         "optional": "Facultatif",
         "slot": {
@@ -735,6 +743,7 @@
         "sent": "{done} sur {total}",
         "agencyNote": "L'agence dit :",
         "changed": "Le brief a changé après le téléversement de ce clip. Vérifiez qu'il convient toujours.",
+        "changedLocked": "Le brief a changé après l'envoi de ce clip. Si un nouveau tournage est nécessaire, l'agence vous le demandera.",
         "resume": "Ce téléversement n'a pas été terminé. Choisissez de nouveau la même vidéo pour continuer.",
         "upload": "Téléverser un clip",
         "replace": "Remplacer",
@@ -770,7 +779,8 @@
           "expired": "Ce téléversement a expiré. Choisissez de nouveau la vidéo pour le relancer.",
           "connection": "La connexion a été coupée. Réessayez : le téléversement reprend là où il s'était arrêté.",
           "storage": "La vidéo n'a pas pu être enregistrée pour le moment. Veuillez réessayer.",
-          "generic": "Cela n'a pas fonctionné. Veuillez réessayer."
+          "generic": "Cela n'a pas fonctionné. Veuillez réessayer.",
+          "notAcknowledged": "Lisez le brief et confirmez-le avant d'ajouter des clips."
         }
       }
     },

@@ -46,12 +46,16 @@ final class Pl63Fixtures
     }
 
     /** @return array<string, mixed> a Pl62Fixtures::ready() world after Send, plus `store`, `user`, `brief` */
-    public static function sent(array $creatorAttrs = [], ?Creator $creator = null, int $lines = 0, int $broll = 0, bool $refless = false): array
+    public static function sent(array $creatorAttrs = [], ?Creator $creator = null, int $lines = 0, int $broll = 0, bool $refless = false, bool $acknowledged = true): array
     {
         $store = self::store();
         $w = $lines === 0 ? Pl62Fixtures::ready($creatorAttrs, [], $creator) : self::readyWithLines($creatorAttrs, $creator, $lines, $broll, $refless);
         Pl62Fixtures::as($w['admin'])->postJson(Pl62Fixtures::url($w, $w['slot']), [])->assertCreated();
         $brief = HandoffBrief::query()->withoutGlobalScopes()->where('wave_creator_id', $w['slot']->id)->firstOrFail();
+        if ($acknowledged) {
+            // The creator has read the brief (the server refuses a clip before that, A2).
+            $brief->forceFill(['acknowledged_at' => now()])->save();
+        }
 
         return $w + ['store' => $store, 'user' => $w['creator']->user()->firstOrFail(), 'brief' => $brief];
     }

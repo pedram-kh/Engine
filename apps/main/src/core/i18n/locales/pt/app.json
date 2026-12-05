@@ -2961,14 +2961,16 @@
           "noteTooLong": "Essa nota é demasiado longa.",
           "decided": "Este clipe já foi decidido.",
           "changed": "O criador substituiu este clipe. Abre o material de novo para ver o novo.",
-          "notSubmitted": "O criador ainda não enviou o material."
+          "notSubmitted": "O criador ainda não enviou o material.",
+          "editingStarted": "A edição deste material já começou, por isso já não é possível pedir uma nova gravação aqui."
         },
         "refilmDialog": {
           "title": "Pedir para gravar de novo",
           "body": "O criador é avisado e envia uma nova gravação deste clipe.",
           "note": "O que deve mudar?",
           "cancel": "Cancelar",
-          "send": "Enviar pedido"
+          "send": "Enviar pedido",
+          "approvedNote": "Este clipe está aprovado. Se pedir uma nova captação, o material deixa de estar aprovado até o aprovar novamente."
         },
         "label": "Material",
         "chip": {

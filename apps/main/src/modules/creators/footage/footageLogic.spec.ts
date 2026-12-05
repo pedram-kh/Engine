@@ -12,6 +12,8 @@ import {
   FOOTAGE_MAX_BYTES,
   groupSlots,
   refusalKey,
+  scriptProgress,
+  slotOf,
   submitCheck,
 } from './footageLogic'
 
@@ -120,7 +122,30 @@ describe('groupSlots', () => {
   })
 })
 
+describe('scriptProgress and slotOf (A1: one group per script, each slot inside its own card)', () => {
+  const f = footage([
+    slot('h1', { script: 1, ref: 'H1', state: 'uploaded' }),
+    slot('h2', { script: 1, ref: 'H2' }),
+    slot('b1', { script: 1, kind: 'broll', ref: null, code: '2_1', state: 'approved' }),
+    slot('h3', { script: 2, ref: 'H1', state: 'uploaded' }),
+  ])
+  it('counts the clips of one script only', () => {
+    expect(scriptProgress(f, 1)).toEqual({ done: 2, total: 3 })
+    expect(scriptProgress(f, 2)).toEqual({ done: 1, total: 1 })
+  })
+  it('finds a hook by its id and a B-roll shot by its code, inside its own script', () => {
+    expect(slotOf(f, 1, 'hook', 'H1')?.id).toBe('h1')
+    expect(slotOf(f, 2, 'hook', 'H1')?.id).toBe('h3')
+    expect(slotOf(f, 1, 'broll', '2_1')?.id).toBe('b1')
+    expect(slotOf(f, 1, 'broll', '9_9')).toBeNull()
+    expect(slotOf(null, 1, 'hook', 'H1')).toBeNull()
+  })
+})
+
 describe('refusalKey', () => {
+  it('reads the not-acknowledged refusal as its own sentence (A2)', () => {
+    expect(refusalKey(err('footage.not_acknowledged'))).toBe('notAcknowledged')
+  })
   it("turns the server's codes into the plain sentences, never its own words", () => {
     expect(refusalKey(err('footage.not_a_video'))).toBe('notVideo')
     expect(refusalKey(err('footage.type_not_allowed'))).toBe('notVideo')

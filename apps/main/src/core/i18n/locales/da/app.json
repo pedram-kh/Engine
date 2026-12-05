@@ -2961,14 +2961,16 @@
           "noteTooLong": "Noten er for lang.",
           "decided": "Der er allerede truffet beslutning om dette klip.",
           "changed": "Creatoren har udskiftet dette klip. Åbn materialet igen for at se det nye.",
-          "notSubmitted": "Creatoren har ikke sendt materialet endnu."
+          "notSubmitted": "Creatoren har ikke sendt materialet endnu.",
+          "editingStarted": "Redigeringen af dette optagelsesmateriale er begyndt, så du kan ikke længere bede om en ny optagelse her."
         },
         "refilmDialog": {
           "title": "Bed om at optage igen",
           "body": "Creatoren får besked og uploader en ny optagelse af dette klip.",
           "note": "Hvad skal ændres?",
           "cancel": "Annuller",
-          "send": "Send anmodning"
+          "send": "Send anmodning",
+          "approvedNote": "Dette klip er godkendt. Hvis du beder om en ny optagelse, er materialet ikke længere godkendt, før du godkender det igen."
         },
         "label": "Materiale",
         "chip": {

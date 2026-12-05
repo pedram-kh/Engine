@@ -106,6 +106,7 @@ export type ReviewRefusal =
   | 'decided'
   | 'changed'
   | 'notSubmitted'
+  | 'editingStarted'
   | 'generic'
 
 export function reviewRefusal(err: unknown): ReviewRefusal {
@@ -121,6 +122,8 @@ export function reviewRefusal(err: unknown): ReviewRefusal {
         return 'changed'
       case 'footage.not_submitted':
         return 'notSubmitted'
+      case 'footage.editing_started':
+        return 'editingStarted'
     }
   }
   return 'generic'

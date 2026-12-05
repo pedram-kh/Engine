@@ -2961,14 +2961,16 @@
           "noteTooLong": "Cette note est trop longue.",
           "decided": "Ce clip a déjà fait l'objet d'une décision.",
           "changed": "Le créateur a remplacé ce clip. Rouvrez les rushs pour voir le nouveau.",
-          "notSubmitted": "Le créateur n'a pas encore envoyé les rushs."
+          "notSubmitted": "Le créateur n'a pas encore envoyé les rushs.",
+          "editingStarted": "Le montage de ces images a commencé, un nouveau tournage ne peut donc plus être demandé ici."
         },
         "refilmDialog": {
           "title": "Demander un nouveau tournage",
           "body": "Le créateur est prévenu et téléverse une nouvelle prise de ce clip.",
           "note": "Que faut-il changer ?",
           "cancel": "Annuler",
-          "send": "Envoyer la demande"
+          "send": "Envoyer la demande",
+          "approvedNote": "Ce clip est approuvé. Si vous demandez une nouvelle prise, les images ne sont plus approuvées tant que vous ne les approuvez pas à nouveau."
         },
         "label": "Rushs",
         "chip": {

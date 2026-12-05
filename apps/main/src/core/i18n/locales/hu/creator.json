@@ -715,7 +715,15 @@
       "footage": {
         "title": "A felvételeid",
         "intro": "Egy klip minden hookhoz, sorhoz és B-roll felvételhez. A klipet beküldés előtt bármikor lecserélheted.",
-        "keepOpen": "Feltöltés közben tartsd nyitva az appot",
+        "keepOpen": "Tartsd nyitva ezt az oldalt a feltöltés alatt",
+        "keepOpenApp": "Feltöltés közben tartsd nyitva az appot",
+        "closed": "Erősítsd meg, hogy elolvastad a briefet, hogy elkezdhesd a feltöltést.",
+        "yourClip": "A te klipped",
+        "saidStatus": {
+          "saving": "Mentés…",
+          "saved": "Mentve",
+          "error": "Nem mentettük. A szavaid még itt vannak, és újra megpróbáljuk."
+        },
         "overall": "{done} / {total} feltöltve",
         "optional": "Opcionális",
         "slot": {
@@ -735,6 +743,7 @@
         "sent": "{done} / {total}",
         "agencyNote": "Az ügynökség üzenete:",
         "changed": "A brief megváltozott, miután feltöltötted ezt a klipet. Ellenőrizd, hogy még megfelel-e.",
+        "changedLocked": "A brief megváltozott, miután feltöltötted ezt a klipet. Ha újra kell forgatni, az ügynökség kérni fogja.",
         "resume": "Ez a feltöltés nem fejeződött be. A folytatáshoz válaszd ki újra ugyanazt a videót.",
         "upload": "Klip feltöltése",
         "replace": "Csere",
@@ -770,7 +779,8 @@
           "expired": "Ez a feltöltés lejárt. Válaszd ki újra a videót az újrakezdéshez.",
           "connection": "A kapcsolat megszakadt. Próbáld újra: a feltöltés ott folytatódik, ahol abbamaradt.",
           "storage": "A videót most nem sikerült elmenteni. Próbáld újra.",
-          "generic": "Ez nem sikerült. Próbáld újra."
+          "generic": "Ez nem sikerült. Próbáld újra.",
+          "notAcknowledged": "Olvasd el a briefet, és erősítsd meg, mielőtt klipeket adsz hozzá."
         }
       }
     },

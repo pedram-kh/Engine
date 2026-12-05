@@ -1,30 +1,40 @@
 <script setup lang="ts">
 /**
- * PL-6.3 — "Your footage" on the brief page: one slot per hook, line and B-roll shot, the overall progress, and Submit. The same
- * component runs on the web and in the app. Rendered only when the hand-off flag is on (the page itself does not exist otherwise)
- * and the brief is not declined. After a submit only the slots the agency asked again stay open.
+ * PL-6.3 — the scripts of the brief with the footage inside them. Each script is one collapsible group (the first is open); inside
+ * it every hook, line and B-roll shot carries ITS OWN upload slot, so there is no second list repeating the texts. The overall
+ * progress, the "keep open" line and Submit stay at the bottom of the page. The same component runs on the web and in the app.
+ * Rendered only when the hand-off flag is on (the page itself does not exist otherwise) and the brief is not declined. Until the
+ * creator has acknowledged the brief every slot is closed; after a submit only the slots the agency asked again stay open.
  */
-import type { CreatorBrief, FootageState } from '@catalyst/api-client'
-import { computed, onMounted, toRef, watch } from 'vue'
+import type { CreatorBrief, CreatorFootageSlot as Slot, FootageState } from '@catalyst/api-client'
+import { computed, onMounted, ref, toRef, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { VBottomSheet } from 'vuetify/components/VBottomSheet'
 import { VDialog } from 'vuetify/components/VDialog'
-import { ref } from 'vue'
 
 import { useNativeLook } from '@/composables/useNativeLook'
-import { groupSlots, overall, scriptedText } from '../footage/footageLogic'
-import { useCreatorFootage } from '../footage/useCreatorFootage'
+import { isNativePlatform } from '@/core/platform/isNativePlatform'
+import {
+  overall,
+  scriptProgress,
+  slotOf,
+  unplacedSlots,
+  type SaidStatus,
+} from '../footage/footageLogic'
+import { useCreatorFootage, type SlotUpload } from '../footage/useCreatorFootage'
+import CreatorBriefScript from './CreatorBriefScript.vue'
 import CreatorFootageSlot from './CreatorFootageSlot.vue'
 
-const props = defineProps<{ assignment: string; brief: CreatorBrief }>()
+const props = defineProps<{ assignment: string; brief: CreatorBrief; acknowledged: boolean }>()
 const emit = defineEmits<{ state: [state: FootageState]; unknown: [] }>()
 const { t } = useI18n()
 const isNative = useNativeLook()
+// A4: the wording follows the platform (the app), not the look (the creator web wears the app's look too).
+const inApp = isNativePlatform()
 
 const f = useCreatorFootage(toRef(props, 'assignment'))
 const { footage, uploads, check } = f
 
-const groups = computed(() => (footage.value === null ? [] : groupSlots(footage.value)))
 const total = computed(() => (footage.value === null ? null : overall(footage.value)))
 const percent = computed(() =>
   total.value === null || total.value.total === 0
@@ -36,6 +46,9 @@ const locked = computed(
 )
 const refilmCount = computed(
   () => footage.value?.slots.filter((s) => s.state === 'refilm_asked').length ?? 0,
+)
+const orphans = computed(() =>
+  footage.value === null ? [] : unplacedSlots(footage.value, props.brief),
 )
 
 onMounted(() => void f.load())
@@ -49,6 +62,51 @@ watch(
   },
   { immediate: true },
 )
+
+function progressOf(script: number): { done: number; total: number } | null {
+  return footage.value === null ? null : scriptProgress(footage.value, script)
+}
+
+interface SlotView {
+  props: {
+    item: Slot
+    upload: SlotUpload | undefined
+    locked: boolean
+    closed: boolean
+    saidStatus: SaidStatus | undefined
+  }
+  on: {
+    choose: (record: boolean) => void
+    retry: () => void
+    cancel: () => void
+    dismiss: () => void
+    say: (text: string) => void
+  }
+}
+
+/** The props and listeners of one slot's card. */
+function view(slot: Slot): SlotView {
+  return {
+    props: {
+      item: slot,
+      upload: uploads.value[slot.id],
+      locked: locked.value && !slot.editable,
+      closed: !props.acknowledged,
+      saidStatus: f.saidStatus.value[slot.id],
+    },
+    on: {
+      choose: (record: boolean) => void f.choose(slot.id, record),
+      retry: () => void f.retry(slot.id),
+      cancel: () => f.cancel(slot.id),
+      dismiss: () => f.dismiss(slot.id),
+      say: (text: string) => void f.say(slot.id, text),
+    },
+  }
+}
+function viewOf(script: number, kind: Slot['kind'], key: string): SlotView | null {
+  const slot = slotOf(footage.value, script, kind, key)
+  return slot === null ? null : view(slot)
+}
 
 const warnOpen = ref(false)
 async function submit(): Promise<void> {
@@ -67,9 +125,7 @@ async function submitAnyway(): Promise<void> {
 </script>
 
 <template>
-  <section class="cfsec" data-testid="creator-footage">
-    <h2 class="cfsec__title">{{ t('creator.ui.footage.title') }}</h2>
-
+  <section class="cfsec" :aria-label="t('creator.ui.footage.title')" data-testid="creator-footage">
     <v-alert
       v-if="f.loadError.value"
       type="error"
@@ -116,8 +172,53 @@ async function submitAnyway(): Promise<void> {
       >
         {{ t('creator.ui.footage.refilmNotice', refilmCount) }}
       </v-alert>
-      <p v-else class="cfsec__intro">{{ t('creator.ui.footage.intro') }}</p>
+      <p v-else-if="acknowledged" class="cfsec__intro">{{ t('creator.ui.footage.intro') }}</p>
+      <p v-else class="cfsec__intro" data-testid="creator-footage-closed">
+        {{ t('creator.ui.footage.closed') }}
+      </p>
+    </template>
 
+    <CreatorBriefScript
+      v-for="(s, i) in brief.scripts"
+      :key="s.number"
+      :script="s"
+      :show-updated="brief.updated"
+      :default-open="i === 0"
+      :progress="progressOf(s.number)"
+    >
+      <template #hook="{ hook }">
+        <CreatorFootageSlot
+          v-if="viewOf(s.number, 'hook', hook.id)"
+          v-bind="viewOf(s.number, 'hook', hook.id)!.props"
+          v-on="viewOf(s.number, 'hook', hook.id)!.on"
+        />
+      </template>
+      <template #line="{ line }">
+        <CreatorFootageSlot
+          v-if="viewOf(s.number, 'line', line.id)"
+          v-bind="viewOf(s.number, 'line', line.id)!.props"
+          v-on="viewOf(s.number, 'line', line.id)!.on"
+        />
+      </template>
+      <template #broll="{ broll }">
+        <CreatorFootageSlot
+          v-if="viewOf(s.number, 'broll', broll.code)"
+          v-bind="viewOf(s.number, 'broll', broll.code)!.props"
+          v-on="viewOf(s.number, 'broll', broll.code)!.on"
+        />
+      </template>
+    </CreatorBriefScript>
+
+    <div v-if="orphans.length > 0" class="cfsec__orphans" data-testid="creator-footage-orphans">
+      <CreatorFootageSlot
+        v-for="o in orphans"
+        :key="o.id"
+        v-bind="view(o).props"
+        v-on="view(o).on"
+      />
+    </div>
+
+    <template v-if="footage !== null">
       <div v-if="total" class="cfsec__overall" data-testid="creator-footage-overall">
         <div class="cfsec__overall-row">
           <span class="cfsec__count" data-testid="creator-footage-count">{{
@@ -133,34 +234,10 @@ async function submitAnyway(): Promise<void> {
         />
       </div>
 
-      <p v-if="!locked" class="cfsec__keep" data-testid="creator-footage-keep-open">
+      <p v-if="!locked && acknowledged" class="cfsec__keep" data-testid="creator-footage-keep-open">
         <v-icon size="16" icon="mdi-information-outline" />
-        {{ t('creator.ui.footage.keepOpen') }}
+        {{ inApp ? t('creator.ui.footage.keepOpenApp') : t('creator.ui.footage.keepOpen') }}
       </p>
-
-      <div
-        v-for="g in groups"
-        :key="g.script"
-        class="cfsec__group"
-        :data-testid="`creator-footage-script-${g.script}`"
-      >
-        <h3 class="cfsec__h">{{ t('creator.ui.brief.script', { number: g.script }) }}</h3>
-        <ul class="cfsec__list">
-          <CreatorFootageSlot
-            v-for="s in g.slots"
-            :key="s.id"
-            :item="s"
-            :scripted="scriptedText(s, brief)"
-            :upload="uploads[s.id]"
-            :locked="locked && !s.editable"
-            @choose="(rec) => f.choose(s.id, rec)"
-            @retry="f.retry(s.id)"
-            @cancel="f.cancel(s.id)"
-            @dismiss="f.dismiss(s.id)"
-            @say="(text) => f.say(s.id, text)"
-          />
-        </ul>
-      </div>
 
       <v-alert
         v-if="f.submitError.value"
@@ -185,7 +262,7 @@ async function submitAnyway(): Promise<void> {
           color="primary"
           size="large"
           block
-          :disabled="!check || !check.canSubmit"
+          :disabled="!acknowledged || !check || !check.canSubmit"
           :loading="f.submitting.value"
           data-testid="creator-footage-submit"
           @click="submit"
@@ -193,41 +270,41 @@ async function submitAnyway(): Promise<void> {
           {{ t('creator.ui.footage.submit') }}
         </v-btn>
       </div>
-
-      <component
-        :is="isNative ? VBottomSheet : VDialog"
-        v-model="warnOpen"
-        max-width="440"
-        data-testid="creator-footage-broll-warning"
-      >
-        <v-card>
-          <v-card-title class="text-h6 text-wrap pt-4 px-6">{{
-            t('creator.ui.footage.broll.title')
-          }}</v-card-title>
-          <v-card-text class="px-6">
-            <p class="text-body-2">
-              {{ t('creator.ui.footage.broll.body', check?.brollMissing ?? 0) }}
-            </p>
-          </v-card-text>
-          <v-card-actions class="px-6 pb-4">
-            <v-spacer />
-            <v-btn
-              variant="text"
-              data-testid="creator-footage-broll-back"
-              @click="warnOpen = false"
-              >{{ t('creator.ui.footage.broll.back') }}</v-btn
-            >
-            <v-btn
-              color="primary"
-              variant="flat"
-              data-testid="creator-footage-broll-confirm"
-              @click="submitAnyway"
-              >{{ t('creator.ui.footage.broll.confirm') }}</v-btn
-            >
-          </v-card-actions>
-        </v-card>
-      </component>
     </template>
+
+    <component
+      :is="isNative ? VBottomSheet : VDialog"
+      v-model="warnOpen"
+      max-width="440"
+      data-testid="creator-footage-broll-warning"
+    >
+      <v-card>
+        <v-card-title class="text-h6 text-wrap pt-4 px-6">{{
+          t('creator.ui.footage.broll.title')
+        }}</v-card-title>
+        <v-card-text class="px-6">
+          <p class="text-body-2">
+            {{ t('creator.ui.footage.broll.body', check?.brollMissing ?? 0) }}
+          </p>
+        </v-card-text>
+        <v-card-actions class="px-6 pb-4">
+          <v-spacer />
+          <v-btn
+            variant="text"
+            data-testid="creator-footage-broll-back"
+            @click="warnOpen = false"
+            >{{ t('creator.ui.footage.broll.back') }}</v-btn
+          >
+          <v-btn
+            color="primary"
+            variant="flat"
+            data-testid="creator-footage-broll-confirm"
+            @click="submitAnyway"
+            >{{ t('creator.ui.footage.broll.confirm') }}</v-btn
+          >
+        </v-card-actions>
+      </v-card>
+    </component>
   </section>
 </template>
 
@@ -237,11 +314,6 @@ async function submitAnyway(): Promise<void> {
   flex-direction: column;
   gap: 12px;
   min-width: 0;
-}
-.cfsec__title {
-  margin: 0;
-  font-size: 18px;
-  font-weight: 700;
 }
 .cfsec__intro,
 .cfsec__keep,
@@ -267,22 +339,9 @@ async function submitAnyway(): Promise<void> {
   font-size: 14px;
   font-weight: 700;
 }
-.cfsec__group {
+.cfsec__orphans {
   display: flex;
   flex-direction: column;
   gap: 8px;
-}
-.cfsec__h {
-  margin: 4px 0 0;
-  font-size: 15px;
-  font-weight: 700;
-}
-.cfsec__list {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
 }
 </style>

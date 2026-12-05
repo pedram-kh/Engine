@@ -858,6 +858,21 @@ describe('BoardCardDrawer', () => {
     wrapper.unmount()
   })
 
+  it('PL-6.3 (A6): a wave creator has no Drafts tab (she has no drafts); a normal campaign keeps it', async () => {
+    const wave = await mountDrawer(card('a1'), [], {
+      waveHandoff: {
+        wave_status: 'confirmed',
+        handoff: { ready: true, reasons: [], state: 'sent', dates: null },
+      },
+    })
+    expect(wave.find('[data-test="board-card-drawer-tab-drafts"]').exists()).toBe(false)
+    expect(wave.find('[data-test="board-card-drawer-tab-detail"]').exists()).toBe(true)
+    wave.unmount()
+    const normal = await mountDrawer(card('a1'), [])
+    expect(normal.find('[data-test="board-card-drawer-tab-drafts"]').exists()).toBe(true)
+    normal.unmount()
+  })
+
   it('PL-6.2 F3: with no `wave_handoff` the Detail tab is exactly what it was', async () => {
     const wrapper = await mountDrawer(card('a1'), [])
     expect(wrapper.find('[data-test="board-card-drawer-wave"]').exists()).toBe(false)

@@ -2961,14 +2961,16 @@
           "noteTooLong": "Die notitie is te lang.",
           "decided": "Over deze clip is al besloten.",
           "changed": "De creator heeft deze clip vervangen. Open het beeldmateriaal opnieuw om de nieuwe te zien.",
-          "notSubmitted": "De creator heeft het beeldmateriaal nog niet ingediend."
+          "notSubmitted": "De creator heeft het beeldmateriaal nog niet ingediend.",
+          "editingStarted": "De montage van dit beeldmateriaal is begonnen, dus hier kan geen nieuwe opname meer worden gevraagd."
         },
         "refilmDialog": {
           "title": "Vraag om opnieuw te filmen",
           "body": "De creator krijgt bericht en uploadt een nieuwe take van deze clip.",
           "note": "Wat moet er veranderen?",
           "cancel": "Annuleren",
-          "send": "Verzoek versturen"
+          "send": "Verzoek versturen",
+          "approvedNote": "Deze clip is goedgekeurd. Als je een nieuwe take vraagt, is het materiaal niet meer goedgekeurd totdat je het opnieuw goedkeurt."
         },
         "label": "Beeldmateriaal",
         "chip": {

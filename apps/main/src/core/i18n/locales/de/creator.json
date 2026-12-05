@@ -715,7 +715,15 @@
       "footage": {
         "title": "Dein Footage",
         "intro": "Ein Clip für jeden Hook, jede Zeile und jede B-Roll-Einstellung. Du kannst einen Clip bis zum Absenden jederzeit ersetzen.",
-        "keepOpen": "App beim Hochladen geöffnet lassen",
+        "keepOpen": "Lass diese Seite beim Hochladen geöffnet",
+        "keepOpenApp": "App beim Hochladen geöffnet lassen",
+        "closed": "Bestätige, dass du das Briefing gelesen hast, um mit dem Hochladen zu beginnen.",
+        "yourClip": "Dein Clip",
+        "saidStatus": {
+          "saving": "Speichern…",
+          "saved": "Gespeichert",
+          "error": "Nicht gespeichert. Dein Text ist noch da, wir versuchen es erneut."
+        },
         "overall": "{done} von {total} hochgeladen",
         "optional": "Optional",
         "slot": {
@@ -735,6 +743,7 @@
         "sent": "{done} von {total}",
         "agencyNote": "Die Agentur schreibt:",
         "changed": "Der Brief wurde geändert, nachdem du diesen Clip hochgeladen hast. Prüfe, ob er noch passt.",
+        "changedLocked": "Das Briefing wurde geändert, nachdem du diesen Clip hochgeladen hast. Falls ein neuer Dreh nötig ist, meldet sich die Agentur bei dir.",
         "resume": "Dieser Upload wurde nicht beendet. Wähle dasselbe Video erneut, um weiterzumachen.",
         "upload": "Clip hochladen",
         "replace": "Ersetzen",
@@ -770,7 +779,8 @@
           "expired": "Dieser Upload ist abgelaufen. Wähle das Video erneut, um ihn neu zu starten.",
           "connection": "Die Verbindung wurde unterbrochen. Versuche es erneut: Der Upload macht dort weiter, wo er stehen geblieben ist.",
           "storage": "Das Video konnte gerade nicht gespeichert werden. Bitte versuche es erneut.",
-          "generic": "Das hat nicht geklappt. Bitte versuche es erneut."
+          "generic": "Das hat nicht geklappt. Bitte versuche es erneut.",
+          "notAcknowledged": "Lies das Briefing und bestätige es, bevor du Clips hinzufügst."
         }
       }
     },

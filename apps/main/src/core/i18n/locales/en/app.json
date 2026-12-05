@@ -2961,14 +2961,16 @@
           "noteTooLong": "That note is too long.",
           "decided": "This clip was already decided.",
           "changed": "The creator replaced this clip. Reopen the footage to see the new one.",
-          "notSubmitted": "The creator has not submitted the footage yet."
+          "notSubmitted": "The creator has not submitted the footage yet.",
+          "editingStarted": "Editing has started on this footage, so a re-film can no longer be asked here."
         },
         "refilmDialog": {
           "title": "Ask to re-film",
           "body": "The creator is told and uploads a new take of this clip.",
           "note": "What should change?",
           "cancel": "Cancel",
-          "send": "Send request"
+          "send": "Send request",
+          "approvedNote": "This clip is approved. If you ask for a new take, the footage is no longer approved until you approve it again."
         },
         "label": "Footage",
         "chip": {

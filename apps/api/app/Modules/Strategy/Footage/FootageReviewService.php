@@ -13,6 +13,7 @@ use App\Modules\Strategy\Models\FootageSlot;
 use App\Modules\Strategy\Models\FootageSubmission;
 use App\Modules\Strategy\Models\HandoffBrief;
 use App\Modules\Strategy\Models\WaveCreator;
+use App\Modules\Strategy\Services\WaveCreatorBoardRules;
 use App\Modules\Waves\Models\Wave;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
@@ -31,6 +32,16 @@ use Illuminate\Support\Facades\DB;
  */
 final class FootageReviewService
 {
+    /**
+     * The locked rows of an approve or a re-film: brief, submission, slot, clip.
+     *
+     * @return array{0: HandoffBrief, 1: FootageSubmission, 2: FootageSlot, 3: FootageClip}
+     *
+     * @throws FootageRefused
+     */
+    /** The stages of the creator's card from which footage is being edited. */
+    private const array EDITING_STAGES = ['in_edits', 'client_review', 'approved'];
+
     public function __construct(
         private readonly FootageStorage $storage,
         private readonly HandoffNotifier $notifier,
@@ -146,8 +157,12 @@ final class FootageReviewService
         }
         $found = $this->briefOf($wave, $slotUlid);
         $tell = false;
-        $out = DB::transaction(function () use ($found, $actor, $clipUlid, $note, &$tell): array {
+        $out = DB::transaction(function () use ($found, $actor, $clipUlid, $note, $wave, &$tell): array {
             [$brief, $submission, $slot, $clip] = $this->lockedFor($found, $clipUlid);
+            // A8: an approved clip may still go back to re-film, until editing starts (the creator's card is in edits or later).
+            if (in_array($this->stageOf($wave, $brief), self::EDITING_STAGES, true)) {
+                throw new FootageRefused(FootageRefused::EDITING_STARTED, 'Editing has started on this footage. A re-film can no longer be asked here.', 409);
+            }
             if ($slot->state === FootageSlot::REFILM_ASKED) {
                 throw new FootageRefused(FootageRefused::ALREADY_DECIDED, 'You already asked for this clip to be re-filmed.', 409);
             }
@@ -185,13 +200,13 @@ final class FootageReviewService
         return $out;
     }
 
-    /**
-     * The locked rows of an approve or a re-film: brief, submission, slot, clip.
-     *
-     * @return array{0: HandoffBrief, 1: FootageSubmission, 2: FootageSlot, 3: FootageClip}
-     *
-     * @throws FootageRefused
-     */
+    private function stageOf(Wave $wave, HandoffBrief $brief): ?string
+    {
+        $slot = WaveCreator::query()->withoutGlobalScopes()->whereKey($brief->wave_creator_id)->first();
+
+        return $slot === null ? null : WaveCreatorBoardRules::stageOf($wave, $slot);
+    }
+
     private function lockedFor(HandoffBrief $found, string $clipUlid): array
     {
         $brief = HandoffBrief::query()->withoutGlobalScopes()->whereKey($found->id)->lockForUpdate()->firstOrFail();

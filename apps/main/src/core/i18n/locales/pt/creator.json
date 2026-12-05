@@ -715,7 +715,15 @@
       "footage": {
         "title": "O teu material",
         "intro": "Um clipe para cada gancho, linha e plano de B-roll. Podes substituir um clipe a qualquer momento antes de enviar.",
-        "keepOpen": "Mantém a app aberta durante o envio",
+        "keepOpen": "Mantenha esta página aberta durante o envio",
+        "keepOpenApp": "Mantém a app aberta durante o envio",
+        "closed": "Confirme que leu o briefing para começar a enviar.",
+        "yourClip": "O seu clipe",
+        "saidStatus": {
+          "saving": "A guardar…",
+          "saved": "Guardado",
+          "error": "Não guardado. As suas palavras continuam aqui e vamos tentar novamente."
+        },
         "overall": "{done} de {total} enviados",
         "optional": "Opcional",
         "slot": {
@@ -735,6 +743,7 @@
         "sent": "{done} de {total}",
         "agencyNote": "A agência diz:",
         "changed": "O briefing mudou depois de enviares este clipe. Confirma se ainda serve.",
+        "changedLocked": "O briefing mudou depois de enviar este clipe. Se for preciso filmar de novo, a agência pedir-lhe-á.",
         "resume": "Este envio não foi concluído. Escolhe o mesmo vídeo outra vez para continuar.",
         "upload": "Enviar clipe",
         "replace": "Substituir",
@@ -770,7 +779,8 @@
           "expired": "Este envio expirou. Escolhe o vídeo outra vez para o recomeçar.",
           "connection": "A ligação caiu. Tenta de novo: o envio continua onde parou.",
           "storage": "Não foi possível guardar o vídeo agora. Tenta de novo.",
-          "generic": "Não funcionou. Tenta de novo."
+          "generic": "Não funcionou. Tenta de novo.",
+          "notAcknowledged": "Leia o briefing e confirme-o antes de adicionar clipes."
         }
       }
     },

@@ -1489,6 +1489,22 @@ describe('CampaignDetailPage — agency restyle (AH-114, S3.2)', () => {
     )
 
     it.each([
+      ['for_wave', true, false],
+      ['for_wave', false, true],
+      ['standard', true, true],
+    ])(
+      'PL-6.3 (A6): the Drafts tab of a %s campaign with the handoff %s is drawn: %s',
+      async (type, handoff, drawn) => {
+        const harness = await mountDetail('agency_admin', [], {
+          campaign: { campaign_type: type as 'for_wave' },
+          features: { waves: true, handoff },
+        })
+        cleanup = harness.cleanup
+        expect(harness.wrapper.find('[data-test="tab-drafts"]').exists()).toBe(drawn)
+      },
+    )
+
+    it.each([
       ['for_wave', true, 'Not selected'],
       ['for_wave', false, 'Cancelled'],
       ['standard', true, 'Cancelled'],
@@ -1550,8 +1566,8 @@ describe('CampaignDetailPage — agency restyle (AH-114, S3.2)', () => {
         const w = harness.wrapper
         expect(w.find('[data-test="tab-payments"]').exists()).toBe(shown)
         expect(w.find('[data-test="panel-payments"]').exists()).toBe(shown)
-        // Drafts is not touched by the rule.
-        expect(w.find('[data-test="tab-drafts"]').exists()).toBe(true)
+        // PL-6.3 (A6): the Drafts tab follows the same rule (a wave creator has no drafts); see the next test.
+        expect(w.find('[data-test="tab-drafts"]').exists()).toBe(shown)
       },
     )
 

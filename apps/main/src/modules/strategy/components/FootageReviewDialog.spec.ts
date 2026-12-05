@@ -186,4 +186,98 @@ describe('FootageReviewDialog', () => {
     expect(q('footage-cannot-play-s1')).toBeNull()
     expect(q('footage-video-s1')).not.toBeNull()
   })
+
+  describe('walk fixes (A7, A8)', () => {
+    it('A7: no video starts by itself on open or when the filter changes; a played clip is stopped when its section leaves and stays stopped when it returns', async () => {
+      vi.mocked(strategyApi.footagePlayLink).mockResolvedValue({
+        url: 'https://store.example/signed?sig=SECRET',
+        expires_in: 900,
+      })
+      await open(
+        data([
+          mk('s1'),
+          mk('s2', { state: 'refilm_asked', refilm_note: 'again' }),
+          mk('s3', { said_text: 'x' }),
+        ]),
+      )
+      // On open: three play buttons, no <video> at all.
+      expect(document.body.querySelectorAll('video').length).toBe(0)
+      q('footage-play-s1')?.click()
+      await flushPromises()
+      expect(q('footage-video-s1')).not.toBeNull()
+      // The filter "Needs re-film" shows s2 only: s1 leaves the list, its video is gone.
+      q('footage-filter-refilm')?.click()
+      await flushPromises()
+      expect(document.body.querySelectorAll('video').length).toBe(0)
+      // Back to "All": s1 is NOT playing again by itself.
+      q('footage-filter-all')?.click()
+      await flushPromises()
+      expect(q('footage-video-s1')).toBeNull()
+      expect(q('footage-play-s1')).not.toBeNull()
+      expect(document.body.querySelectorAll('video').length).toBe(0)
+    })
+
+    it('A7: "All clips are approved" is one banner with its words inside it, at the top, before the filters and the clips', async () => {
+      await open({ ...data([mk('s1', { state: 'approved' })]), state: 'approved' })
+      const banners = document.body.querySelectorAll('[data-test="footage-review-approved"]')
+      expect(banners.length).toBe(1)
+      expect(banners[0]?.textContent).toContain('All clips are approved.')
+      const filters = q('footage-filter-all') as HTMLElement
+      const clips = q('footage-slot-s1') as HTMLElement
+      for (const later of [filters, clips]) {
+        expect(
+          (banners[0] as HTMLElement).compareDocumentPosition(later) &
+            Node.DOCUMENT_POSITION_FOLLOWING,
+        ).toBeTruthy()
+      }
+    })
+
+    it('A8: an approved clip can be changed to "Ask to re-film" (Approve stays off), and the dialog says the footage leaves "approved"', async () => {
+      vi.mocked(strategyApi.refilmFootageClip).mockResolvedValue({
+        slot: 's1',
+        state: 'refilm_asked',
+        footage_state: 'refilm_asked',
+      } as never)
+      await open({ ...data([mk('s1', { state: 'approved' })]), state: 'approved' })
+      expect(q('footage-approve-s1')?.hasAttribute('disabled')).toBe(true)
+      expect(q('footage-refilm-s1')?.hasAttribute('disabled')).toBe(false)
+      q('footage-refilm-s1')?.click()
+      await flushPromises()
+      expect(q('footage-refilm-approved-note')?.textContent).toContain('no longer approved')
+      const ta = q('footage-refilm-note')?.querySelector('textarea') as HTMLTextAreaElement
+      ta.value = 'Please film it again'
+      ta.dispatchEvent(new Event('input'))
+      await flushPromises()
+      q('footage-refilm-send')?.click()
+      await flushPromises()
+      expect(strategyApi.refilmFootageClip).toHaveBeenCalledWith(
+        scope,
+        'row1',
+        'clip-s1',
+        'Please film it again',
+      )
+    })
+
+    it('A8: once editing has started the server refuses, and the dialog says so in plain words', async () => {
+      vi.mocked(strategyApi.refilmFootageClip).mockRejectedValue(
+        new ApiError({ status: 409, code: 'footage.editing_started', message: 'x' }),
+      )
+      await open({ ...data([mk('s1', { state: 'approved' })]), state: 'approved' })
+      q('footage-refilm-s1')?.click()
+      await flushPromises()
+      const ta = q('footage-refilm-note')?.querySelector('textarea') as HTMLTextAreaElement
+      ta.value = 'Too late?'
+      ta.dispatchEvent(new Event('input'))
+      await flushPromises()
+      q('footage-refilm-send')?.click()
+      await flushPromises()
+      expect(q('footage-refilm-error')?.textContent).toContain('Editing has started')
+    })
+
+    it('A8: a clip already asked again offers neither button until the creator films it', async () => {
+      await open(data([mk('s1', { state: 'refilm_asked', refilm_note: 'again' })]))
+      expect(q('footage-approve-s1')?.hasAttribute('disabled')).toBe(true)
+      expect(q('footage-refilm-s1')?.hasAttribute('disabled')).toBe(true)
+    })
+  })
 })

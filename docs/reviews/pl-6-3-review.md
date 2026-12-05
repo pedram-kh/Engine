@@ -53,3 +53,79 @@ Q1 (no background upload; resume from the last finished part, no assumption of t
 - **Not run:** a real bucket (versioning, lifecycle, CORS) and a real browser or phone upload (Stage 2 and the colleague); the web and the app (Stage 2); the Playwright suites; the `tests/Feature/Modules/Media` folder does not exist.
 - **Not read:** any `.env` file or value; production data; the databases `catalyst` and `catalyst_demo` (never touched); the live bucket.
 - **Not proven:** timing of the 2 GB upload on a phone; transcoded-versus-original behaviour of the picker (Stage 2); the client-person session on the footage routes (above); noncurrent-version cleanup (colleague).
+
+---
+
+# PL-6.3 Stage 2 (web and app), Pedram's walk and the walk fixes
+
+Date: 2026-12-05. Branch `pl`. Machine-written copy in 23 languages (not read by a native speaker).
+
+## Stage 2 in short
+
+The creator brief page carries the upload (one slot per hook, line and B-roll shot; pick or record; resumable multipart; replace; "What I actually said"; Submit with a warning for empty B-roll). The agency has "Review footage" (a dialog: play, download, approve, ask to re-film with a note), the board mark ("Footage approved" and the like), and the notification. The app uses the same page and a new picker plugin (see the merge checklist).
+
+## What was and was not viewed in a browser BEFORE the walk
+
+- **Viewed:** the Playwright pass of Stage 2 (creator upload, resume, replace, submit at 390; the agency review dialog and board at 1600), every screenshot read.
+- **Not viewed before the walk:** a creator with TWO approved scripts; Submit with B-roll empty (the warning); an unacknowledged creator (closed slots); the review dialog under each filter; the campaign page and the card drawer of a wave campaign at 390; another agency's calendar label. The seed had no such creator. These are exactly the places where the walk found problems (A1 to A9).
+- **Not played before the walk:** a real iPhone clip. Only the three small ffmpeg clips (H.264) were uploaded.
+
+## The walk (Pedram, 2026-12-05, `pl63_walk`)
+
+The flow works end to end. His own iPhone HEVC `.MOV` (131 MB) uploaded and played in his Chrome. He found the nine items of Part A and asked for a seed that shows them (A10).
+
+## Playback results
+
+- **Real Chrome 158 on this machine (probe, `canPlayType`):** H.264 "probably", HEVC "probably", VP9 "probably"; the `video/quicktime` container string answers empty, the codec strings are what counts.
+- **Bundled Chromium:** this probe could not launch it on this machine (the executable is not in the path this shell sees), so **no bundled-Chromium result is claimed**. The Playwright specs ran in whatever Playwright resolved; none of them asserts that a clip PLAYS (they assert the player opens and that no video starts by itself).
+- **Pedram's iPhone HEVC `.MOV`, 131 MB:** plays in his Chrome (his report). Not tried by me in any browser, not tried in Safari or Firefox.
+
+## The fixes (A1 to A10)
+
+| item | what was built                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| A1   | One collapsible group per script ("Script n", summary with counts, "N of M uploaded" and the "Updated" mark); the first open, the others closed; a real button with `aria-expanded` and `aria-controls`, Enter and Space. Every hook, line and B-roll card carries its own slot. The separate "Your footage" list is gone. Overall progress, keep-open line and Submit stay at the bottom.                                                                                     |
+| A2   | "I have read it" sits under the dates and notes, above the script groups; the slots are closed until it is pressed. The server refuses a start before acknowledgement (`footage.not_acknowledged`, 409). "Send update" asks nothing again. **Decision:** it sits above the groups, not above the first group's content, because it must be above every upload control.                                                                                                         |
+| A3   | "Saving…", "Saved" and a plain error beside the box; saved on leaving the box, after a pause, and when the page is left.                                                                                                                                                                                                                                                                                                                                                       |
+| A4   | Web: "Keep this page open while uploading". Native app: "Keep the app open while uploading" (decided by `isNativePlatform()`, not by the look).                                                                                                                                                                                                                                                                                                                                |
+| A5   | A changed slot on a locked page says the agency will ask for a re-film if one is needed; an open slot keeps "Check that it still fits".                                                                                                                                                                                                                                                                                                                                        |
+| A6   | Wave campaign with hand-off on: the card drawer has "Review footage" on the Detail tab, no Drafts tab, no empty bar; the campaign page has no Drafts tab. Normal campaigns are unchanged (proven by tests).                                                                                                                                                                                                                                                                    |
+| A7   | The review dialog has one fixed size under every filter (a Vuetify scrollable dialog sizes its card by `flex: 1 1 100%`, which beat `height`; fixed with the basis), framed sections, no video starts by itself, a playing video stops when its section leaves the list, ONE "All clips are approved" banner at the top (the empty bar was Vuetify's `flex: 1 1` alert with a basis of zero; the whole shorthand is reset).                                                    |
+| A8   | An approved clip can be changed to "Ask to re-film" (note required). **Server rule:** allowed until editing starts, that is while the creator's board card is NOT in `in_edits`, `client_review` or `approved`; after that `footage.editing_started` (409). The footage leaves "Footage approved". Approve stays disabled on an approved clip. Proven by Pest (both sides of the rule) and by Playwright (the card moved to "In edits" gives the plain message in the dialog). |
+| A9   | Another agency's view of a creator reads "Working on a campaign"; the Send dialog and the sender's own card keep "Working on another campaign".                                                                                                                                                                                                                                                                                                                                |
+| A10  | `Pl63WalkSeeder`: Oskar (nothing, not acknowledged), Nora Two-Scripts (two approved scripts, the second with 2 lines and 2 B-roll shots, so the warning and the two groups show), Emil half uploaded, Filip submitted, Zuzana re-film asked, Hana approved, Dana clips and then an update; all acknowledged except Oskar.                                                                                                                                                      |
+
+## Findings of this pass (found by running, fixed)
+
+- The review dialog's height did not hold with an empty filter (172 px against 810): Vuetify's `flex` basis beat `height`. Found by the A7 spec on its first run.
+- The approved banner was 18 px high, text clipped, even with `flex-shrink: 0` (the basis was the problem). Found by the A7 spec.
+- A hard-coded `rgba(...)` in the dialog was caught by `no-hard-coded-colors.spec.ts` (replaced by the theme variable).
+- An ESLint error (`_gone` unused) and three Larastan errors in earlier PL-6.3 tests were found by the whole-project runs and fixed (no rule loosened).
+- Old PL-6.2 test "Drafts is not touched by the rule" contradicted A6 and was changed with it (the Drafts tab now follows the Payments rule).
+
+## Tests, runs and break-reverts
+
+Playwright `pl63` (19 tests, run alone, DB `pl63_e2e`): green, including the clock (film-by and upload-by "date passed", once each, nothing on a second run) and the agency screens at 390. Break-reverts for every item are in `pl-6-3-break-reverts.md` (section "Walk fixes"). The folder runs of the close-out:
+
+| Run                                                                                                                       | Result                                                                                                                                               |
+| ------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Vitest `apps/main`: strategy, creators, campaigns, boards, messaging, notifications, core/i18n, composables, architecture | 548, 573, 414, 183, 521, 446, 301, 54, 992 passed                                                                                                    |
+| Vitest `apps/admin`, `apps/portal`, `packages/api-client`                                                                 | 754, 90, 249 passed                                                                                                                                  |
+| Pest on SQLite (Strategy, Campaigns, Creators, Portal, Notifications, Boards, Audit, Erasure, tests/Unit)                 | all green (skips: 44, 4, 0, 2, 0, 0, 0, 1)                                                                                                           |
+| Pest on PostgreSQL 16 (own throwaway container, DB `pl63_pest_test`, removed after)                                       | all green, same folders                                                                                                                              |
+| Pint, Larastan (whole project), vue-tsc (main, admin, portal), ESLint (main, admin, portal)                               | clean (ESLint warnings only: `one-component-per-file`, `no-v-html` in old code)                                                                      |
+| Prettier                                                                                                                  | my files clean; `apps/admin/index.html`, `apps/main/index.html` and `i18n-never-english-new-types.spec.ts` were already unformatted and are not mine |
+
+Pest needs `php -d memory_limit=1G` for the Campaigns, Creators and Erasure folders on this machine (the 128 MB default of the CLI ends them in a fatal error before any test).
+
+## Screenshots read (B2)
+
+Each was opened and read. First visible line in brackets. Creator pages: Oskar `a2-closed-1600` ("Back, Your brief for Bolt Scripts Campaign, I have read it button under the dates"); Nora `a1-nora-1600-closed` ("Your brief ... Acknowledged, Script 1 open"), `a1-nora-1600-two-open` ("Script 1 closed, Script 2 open, 5 of 7 uploaded"), `a1-nora-1600-broll-warning` ("Some B-roll shots are empty", a bottom sheet), `a1-nora-390-closed`, `a1-nora-390-two-open`, `a1-nora-390-broll-warning` (same three at 390); `a3-saved-1600` ("Hook A, Saved"), `a3-error-1600` ("Not saved. Your words are still here"); Dana `a5-dana-1600` ("The agency sent an update", Script 1 with the Updated mark), `a5-dana-390`; earlier flow shots `upload-empty-1600`, `upload-uploaded-1600`, `upload-refused-1600`, `resume-offered-1600`, `resume-failed-1600`, `submitted-390`. Agency: `board-1600`, `a6-campaign-no-drafts-1600` ("Bolt Scripts Campaign, tabs Overview to Settings, no Drafts"), `a6-drawer-1600` ("Assignment, Detail, Review footage"), `a6-review-from-drawer-1600` ("Hana Horváthová · footage, All clips are approved."), `review-dialog-1600`, `a7-filip-all-1600`, `a7-filip-amended-1600` and `a7-filip-refilm-1600` ("No clips match this filter." in the same size), `a7-filip-unreviewed-1600`, `a7-hana-approved-1600`, `a8-refilm-on-approved-1600` ("Ask to re-film"), `a8-after-refilm-1600` ("Oskar Nagy · footage", banner gone), `a8-editing-started-1600` ("Editing has started on this footage"), `a9-other-agency-availability-1600` ("Working on a campaign" whole, not cut), and at 390 `b2-campaign-390` (side menu open beside the page, board cut off), `b2-campaign-menu-closed-390`, `b2-drawer-390`, `b2-review-hana-390`, `b2-review-hana-refilm-390`.
+
+Seen and not changed: at 1600 the Submit warning is a narrow bottom sheet, not a centred dialog (the creator area's native look; the same on every dialog there). At 390 the agency app opens with its side menu beside the page (page-level, not PL-6.3). "Invite creators" over the status chips at 390 (row 98).
+
+## Not run, not read, not proven
+
+- **Not run:** a real phone and the native app (the A4 app wording is proven by a unit test that fakes the platform, not on a device); the bundled Chromium playback; Safari and Firefox; the light theme; full suites locally (CI does).
+- **Not read:** any `.env` file or value; production data; the databases `catalyst` and `catalyst_demo` (never touched).
+- **Not proven:** native reading of the 23 machine-written languages; a re-film note in the app; timing of a 2 GB upload on a phone.

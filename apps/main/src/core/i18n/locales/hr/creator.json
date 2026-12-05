@@ -715,7 +715,15 @@
       "footage": {
         "title": "Vaš snimljeni materijal",
         "intro": "Jedan isječak za svaki hook, rečenicu i B-roll kadar. Isječak možete zamijeniti u bilo kojem trenutku prije slanja.",
-        "keepOpen": "Tijekom prijenosa držite aplikaciju otvorenom",
+        "keepOpen": "Ostavite ovu stranicu otvorenom dok šaljete",
+        "keepOpenApp": "Tijekom prijenosa držite aplikaciju otvorenom",
+        "closed": "Potvrdite da ste pročitali brief kako biste počeli slati.",
+        "yourClip": "Vaš klip",
+        "saidStatus": {
+          "saving": "Spremanje…",
+          "saved": "Spremljeno",
+          "error": "Nije spremljeno. Vaše riječi su još ovdje i pokušat ćemo ponovno."
+        },
         "overall": "Preneseno {done} od {total}",
         "optional": "Neobavezno",
         "slot": {
@@ -735,6 +743,7 @@
         "sent": "{done} od {total}",
         "agencyNote": "Agencija poručuje:",
         "changed": "Brief se promijenio nakon što ste prenijeli ovaj isječak. Provjerite odgovara li još.",
+        "changedLocked": "Brief se promijenio nakon što ste poslali ovaj klip. Ako je potrebno ponovno snimanje, agencija će vas zamoliti.",
         "resume": "Ovaj prijenos nije dovršen. Ponovno odaberite isti video da biste nastavili.",
         "upload": "Prenesi isječak",
         "replace": "Zamijeni",
@@ -770,7 +779,8 @@
           "expired": "Ovaj prijenos je istekao. Ponovno odaberite video da biste počeli iznova.",
           "connection": "Veza je prekinuta. Pokušajte ponovno: prijenos se nastavlja tamo gdje je stao.",
           "storage": "Video trenutačno nije bilo moguće spremiti. Pokušajte ponovno.",
-          "generic": "To nije uspjelo. Pokušajte ponovno."
+          "generic": "To nije uspjelo. Pokušajte ponovno.",
+          "notAcknowledged": "Pročitajte brief i potvrdite ga prije dodavanja klipova."
         }
       }
     },

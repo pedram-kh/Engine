@@ -715,7 +715,15 @@
       "footage": {
         "title": "Do scannáin",
         "intro": "Clip amháin do gach hook, líne agus seat B-roll. Is féidir leat clip a athsholáthar am ar bith sula gcuireann tú isteach é.",
-        "keepOpen": "Coinnigh an aip oscailte le linn uaslódála",
+        "keepOpen": "Coinnigh an leathanach seo oscailte agus tú ag uaslódáil",
+        "keepOpenApp": "Coinnigh an aip oscailte le linn uaslódála",
+        "closed": "Deimhnigh gur léigh tú an giorrúchán chun tosú ag uaslódáil.",
+        "yourClip": "Do chlip",
+        "saidStatus": {
+          "saving": "Ag sábháil…",
+          "saved": "Sábháilte",
+          "error": "Níor sábháladh. Tá do chuid focal anseo fós agus déanfaimid iarracht arís."
+        },
         "overall": "{done} as {total} uaslódáilte",
         "optional": "Roghnach",
         "slot": {
@@ -735,6 +743,7 @@
         "sent": "{done} as {total}",
         "agencyNote": "Deir an ghníomhaireacht:",
         "changed": "Tá an brief athraithe tar éis duit an clip seo a uaslódáil. Seiceáil an bhfuil sé fós oiriúnach.",
+        "changedLocked": "Athraíodh an giorrúchán tar éis duit an clip seo a uaslódáil. Má bhíonn athscannánú de dhíth, iarrfaidh an ghníomhaireacht ort é.",
         "resume": "Níor críochnaíodh an uaslódáil seo. Roghnaigh an físeán céanna arís chun leanúint ar aghaidh.",
         "upload": "Uaslódáil clip",
         "replace": "Athsholáthar",
@@ -770,7 +779,8 @@
           "expired": "Chuaigh an uaslódáil seo in éag. Roghnaigh an físeán arís chun tosú as an nua.",
           "connection": "Briseadh an nasc. Bain triail eile as: leanann an uaslódáil ón áit ar stop sé.",
           "storage": "Níorbh fhéidir an físeán a shábháil faoi láthair. Bain triail eile as.",
-          "generic": "Níor oibrigh sé sin. Bain triail eile as."
+          "generic": "Níor oibrigh sé sin. Bain triail eile as.",
+          "notAcknowledged": "Léigh an giorrúchán agus deimhnigh é sula gcuireann tú clipeanna leis."
         }
       }
     },

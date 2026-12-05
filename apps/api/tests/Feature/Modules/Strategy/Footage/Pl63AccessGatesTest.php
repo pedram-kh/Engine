@@ -255,6 +255,7 @@ it('G1 (row 0.2): a client person with a real portal session is refused on every
     expect($probes)->toHaveCount(13);
 
     // The signed-out answers first, from a browser that holds nothing.
+    /** @var array<int, array{0: int, 1: string}> $signedOut */
     $signedOut = [];
     foreach ($probes as $i => [$method, $url, $body]) {
         auth()->forgetGuards();
@@ -266,7 +267,7 @@ it('G1 (row 0.2): a client person with a real portal session is refused on every
     // Now a client person of the SAME brand, invited by the agency admin, who signed in through the portal: a real session,
     // proven by the portal itself accepting it.
     $this->actingAs($w['admin'], 'web')->postJson(PortalFixtures::url($w['agency'], $w['brand'], 'people'), ['name' => 'Ana Client', 'email' => 'ana@client.example.test'])->assertCreated();
-    $portal = new PortalClient($this);
+    $portal = new PortalClient(PortalFixtures::current());
     auth()->forgetGuards();
     $portal->signIn(PortalClient::keyOf($w['brand']), 'ana@client.example.test')->assertOk();
     $cookie = (string) $portal->cookie;

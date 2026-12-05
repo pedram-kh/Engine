@@ -2961,14 +2961,16 @@
           "noteTooLong": "Diese Notiz ist zu lang.",
           "decided": "Über diesen Clip wurde bereits entschieden.",
           "changed": "Der Creator hat diesen Clip ersetzt. Öffne das Footage erneut, um den neuen zu sehen.",
-          "notSubmitted": "Der Creator hat das Footage noch nicht abgesendet."
+          "notSubmitted": "Der Creator hat das Footage noch nicht abgesendet.",
+          "editingStarted": "Die Bearbeitung dieses Materials hat begonnen, deshalb kann hier kein neuer Dreh mehr angefordert werden."
         },
         "refilmDialog": {
           "title": "Neu drehen anfragen",
           "body": "Der Creator wird informiert und lädt eine neue Aufnahme dieses Clips hoch.",
           "note": "Was soll sich ändern?",
           "cancel": "Abbrechen",
-          "send": "Anfrage senden"
+          "send": "Anfrage senden",
+          "approvedNote": "Dieser Clip ist freigegeben. Wenn du einen neuen Take anforderst, gilt das Material nicht mehr als freigegeben, bis du es erneut freigibst."
         },
         "label": "Footage",
         "chip": {

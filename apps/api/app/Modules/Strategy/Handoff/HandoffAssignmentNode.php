@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Modules\Strategy\Handoff;
 
 use App\Core\Tenancy\BelongsToAgencyScope;
+use App\Modules\Brands\Models\Brand;
 use App\Modules\Campaigns\Models\CampaignAssignment;
 use App\Modules\Strategy\Features\HandoffEnabled;
 use App\Modules\Strategy\Models\WaveCreator;
@@ -22,7 +23,9 @@ use Illuminate\Support\Collection;
 final class HandoffAssignmentNode
 {
     /**
-     * @return array{wave_status: string, handoff: array<string, mixed>}|null
+     * `review` names where the footage review lives (wave, brand and slot ids, PL-6.3 walk A6): the drawer opens the review from it.
+     *
+     * @return array{wave_status: string, handoff: array<string, mixed>, review: array{wave: string, brand: string, slot: string}}|null
      */
     public static function for(CampaignAssignment $assignment, bool $canManage): ?array
     {
@@ -54,6 +57,11 @@ final class HandoffAssignmentNode
         return [
             'wave_status' => WaveCreatorStatus::derive(null, $assignment)['status'],
             'handoff' => $node,
+            'review' => [
+                'wave' => (string) $wave->ulid,
+                'brand' => (string) Brand::query()->withoutGlobalScopes()->whereKey($wave->brand_id)->value('ulid'),
+                'slot' => (string) $slot->ulid,
+            ],
         ];
     }
 }

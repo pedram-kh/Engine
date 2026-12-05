@@ -715,7 +715,15 @@
       "footage": {
         "title": "Je beeldmateriaal",
         "intro": "Eén clip voor elke hook, regel en B-roll-shot. Je kunt een clip op elk moment vervangen voordat je indient.",
-        "keepOpen": "Houd de app open tijdens het uploaden",
+        "keepOpen": "Houd deze pagina open tijdens het uploaden",
+        "keepOpenApp": "Houd de app open tijdens het uploaden",
+        "closed": "Bevestig dat je de brief hebt gelezen om te beginnen met uploaden.",
+        "yourClip": "Jouw clip",
+        "saidStatus": {
+          "saving": "Opslaan…",
+          "saved": "Opgeslagen",
+          "error": "Niet opgeslagen. Je tekst staat er nog en we proberen het opnieuw."
+        },
         "overall": "{done} van {total} geüpload",
         "optional": "Optioneel",
         "slot": {
@@ -735,6 +743,7 @@
         "sent": "{done} van {total}",
         "agencyNote": "Het bureau zegt:",
         "changed": "De brief is gewijzigd nadat je deze clip uploadde. Controleer of hij nog past.",
+        "changedLocked": "De brief is veranderd nadat je deze clip uploadde. Als opnieuw filmen nodig is, vraagt het bureau je dat.",
         "resume": "Deze upload is niet afgerond. Kies dezelfde video opnieuw om verder te gaan.",
         "upload": "Clip uploaden",
         "replace": "Vervangen",
@@ -770,7 +779,8 @@
           "expired": "Deze upload is verlopen. Kies de video opnieuw om opnieuw te beginnen.",
           "connection": "De verbinding viel weg. Probeer opnieuw: de upload gaat verder waar hij stopte.",
           "storage": "De video kon nu niet worden opgeslagen. Probeer het opnieuw.",
-          "generic": "Dat is niet gelukt. Probeer het opnieuw."
+          "generic": "Dat is niet gelukt. Probeer het opnieuw.",
+          "notAcknowledged": "Lees de brief en bevestig hem voordat je clips toevoegt."
         }
       }
     },

@@ -47,3 +47,17 @@ screenshot was read.
 | 12e        | "I amended this line slightly" switch                                                                                                                                                                | A note box is always there for a hook or line; there is no switch                                     |
 | 12d, 13    | Per-section "Approve" of an amendment                                                                                                                                                                | Approve and "Ask to re-film" apply to a clip                                                          |
 | (no frame) | Re-film note dialog, "can't play this clip, download it", resume prompt "Pick the same video", Submit with B-roll warning, "Footage uploaded" chip on the card, "Footage approved" mark on the board | Built from the rulings; there is nothing to compare with                                              |
+
+## Update 2026-12-05 (the walk fixes)
+
+**A1 moves the page closer to frame 12.** The footage is no longer one long list under the brief: each approved script is its own group with a header ("Script 2"), a summary ("3 hooks, 2 script lines, 2 B-roll shots · 5 of 7 uploaded") and the "Updated" mark, and each hook, line and B-roll card carries its own slot, as frames 12d and 12e draw the slot under the line it belongs to. The separate "Your footage" list that repeated each hook's text is gone.
+
+**Still differs from the frames:**
+
+- Still no script overview page ("9 / 19 clips" card) and no separate hook or line page with "Next: Hook B": the groups are collapsible sections on the one brief page.
+- Still no thumbnail or duration on an uploaded slot (file name and size only).
+- Still two buttons ("Upload clip", "Record") instead of one dashed tile and the 12g sheet.
+- Still 12i as an information bar, 12j as a banner plus marked slots, no progress bar split into approved and re-film.
+- The agency review is still a dialog with filter chips (frame 13 is a page with a right rail and a thumbnail grid); the player still has no poster picture. The dialog now has one fixed size, framed sections (the green approved frame stays) and one banner at the top.
+- New, no frame: an approved clip can go back to "Ask to re-film" until editing starts (ruling A8); "I have read it" sits above the script groups and opens the slots (ruling A2); the Submit warning for empty B-roll is a bottom sheet.
+- All functional differences above are unchanged.

@@ -20,11 +20,26 @@ use App\Modules\Strategy\Footage\FootageCreatorService;
 use App\Modules\Strategy\Footage\FootageReviewService;
 use App\Modules\Strategy\Footage\FootageSubmitService;
 use App\Modules\Strategy\Handoff\HandoffSendService;
+use App\Modules\Strategy\Models\HandoffBrief;
 use App\Modules\Strategy\Models\WaveCreator;
+use App\Modules\Strategy\Models\WaveScript;
+use App\Modules\Strategy\Models\WaveScriptHook;
+use App\Modules\Strategy\Models\WaveScriptLine;
+use App\Modules\Strategy\Services\ClientActor;
+use App\Modules\Strategy\Services\ClientAnswerService;
+use App\Modules\Strategy\Services\ScriptHookService;
+use App\Modules\Strategy\Services\ScriptLineService;
+use App\Modules\Strategy\Services\ScriptService;
+use App\Modules\Strategy\Services\ScriptVersionService;
+use App\Modules\Strategy\Services\WaveCreatorService;
 use App\Modules\Waves\Features\WavesEnabled;
 use App\Modules\Waves\Models\Wave;
+use App\Modules\Waves\Models\WaveMarket;
 use Closure;
+use Illuminate\Contracts\Http\Kernel;
 use Illuminate\Database\Seeder;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Laravel\Pennant\Feature;
@@ -38,7 +53,10 @@ use RuntimeException;
  * synthetic test picture and a sine tone made with ffmpeg: nothing copied from anywhere, nothing of a person); see the README there.
  *
  * What the walk finds in "Scripts Wave 1" (brand Bolt Food, agency A):
- * - Oskar: the brief was sent; NOTHING uploaded (he never opened the footage page).
+ * - Oskar: the brief was sent; NOT read ("I have read it" waits) and NOTHING uploaded.
+ * - Nora: TWO approved scripts (the second with two lines and one B-roll shot each); read; every hook and line has a clip; the B-roll is
+ *   empty and she has not submitted, so Submit shows the warning.
+ * Everybody else who uploads has read the brief first (the server refuses a clip before that).
  * - Emil: HALF uploaded (one clip of the hooks), not submitted.
  * - Filip: SUBMITTED (every hook has a clip; the agency has not looked yet).
  * - Zuzana: RE-FILM ASKED (submitted; the agency asked for the first clip again with a note; she has not re-filmed yet).
@@ -88,6 +106,18 @@ final class Pl63WalkSeeder extends Seeder
         app(HandoffSendService::class)->send($brand, $wave, $agency, $admin, $who('hana')['slot']->ulid, ['acknowledge_warnings' => true]);
         $this->flagsOn();
 
+        // The creator with TWO approved scripts (the second has lines and B-roll): all required clips in, B-roll still empty, not submitted.
+        $nora = $this->twoScripts($agency, $brand, $wave, $campaign, $admin);
+        $this->ack($nora);
+        $this->fill($nora);
+
+        $this->ack($who('emil'));
+        $this->ack($who('filip'));
+        $this->ack($who('zuzana'));
+        $this->ack($who('hana'));
+        $this->ack($who('dana'));
+        // Oskar's brief stays unacknowledged: the page shows "I have read it" and the upload slots closed.
+
         $emil = $who('emil');
         $this->upload($emil, 0, 'pl63-clip-a.mp4');
 
@@ -120,7 +150,71 @@ final class Pl63WalkSeeder extends Seeder
         $direct = app(RelationshipMessageService::class);
         $direct->sendHumanMessage($direct->provisionForPair($agency, $astrid), $admin, MessageSenderRole::AgencyUser, MessageKind::Text, 'Hi Astrid, are you free in the second half of December? We may have a job for you.');
 
-        $this->say('PL-6.3 walk data: Oskar nothing uploaded; Emil half uploaded; Filip submitted; Zuzana re-film asked; Hana approved; Dana clips then a brief update (hooks marked changed). Every account uses the walk password.');
+        $this->say('PL-6.3 walk data: Oskar nothing uploaded and not acknowledged; Nora two approved scripts (lines, B-roll empty); Emil half uploaded; Filip submitted; Zuzana re-film asked; Hana approved; Dana clips then a brief update (hooks marked changed). Every account uses the walk password.');
+    }
+
+    /** The creator has read the brief ("I have read it"). @param  array{user: User, creator: Creator, slot: WaveCreator, assignment: string}  $c */
+    private function ack(array $c): void
+    {
+        HandoffBrief::query()->withoutGlobalScopes()->where('wave_creator_id', $c['slot']->id)->whereNull('acknowledged_at')->update(['acknowledged_at' => now()]);
+    }
+
+    /**
+     * Nora: invited, accepted, approved, TWO approved scripts (the second with two lines, each with a B-roll shot), the brief sent.
+     *
+     * @return array{user: User, creator: Creator, slot: WaveCreator, assignment: string}
+     */
+    private function twoScripts(Agency $agency, Brand $brand, Wave $wave, Campaign $campaign, User $admin): array
+    {
+        $legacy = new Pl32WalkSeeder;
+        $sk = (string) WaveMarket::withoutGlobalScopes()->where('wave_id', $wave->id)->where('code', 'SK')->value('ulid');
+        $creator = $legacy->creator($agency, $admin, 'nora', 'Nora Two-Scripts', 'SK', ['lifestyle']);
+        $this->flagsOn();
+        $offer = ['agreed_fee_minor_units' => 90_000, 'agreed_fee_currency' => 'EUR'];
+        $this->call_($admin, 'POST', "/api/v1/agencies/{$agency->ulid}/campaigns/{$campaign->ulid}/assignments", ['creator_id' => $creator->ulid] + $offer);
+        app(WaveCreatorService::class)->add($brand, $wave, $admin, $sk, [$creator->ulid], null);
+        $assignment = CampaignAssignment::query()->withoutGlobalScopes()->where('campaign_id', $campaign->id)->where('creator_id', $creator->id)->firstOrFail();
+        $user = User::query()->findOrFail($creator->user_id);
+        $this->call_($user, 'POST', "/api/v1/creators/me/assignments/{$assignment->ulid}/accept");
+        $slot = WaveCreator::query()->withoutGlobalScopes()->where('wave_id', $wave->id)->where('creator_id', $creator->id)->firstOrFail();
+        app(ClientAnswerService::class)->creator($brand, $wave, $slot->ulid, 'approved', ClientActor::agency($admin, 'The client said yes by phone (walk data).'));
+
+        foreach ([1, 2] as $n) {
+            $script = app(ScriptService::class)->create($brand, $wave, $admin, $slot->ulid);
+            foreach (WaveScriptHook::withoutGlobalScopes()->where('script_id', $script->id)->orderBy('position')->get() as $hook) {
+                $texts = ['en' => "Script {$n}: lunch for the whole floor", 'sk' => "Skript {$n}: obed pre celé poschodie", 'hu' => "Szkript {$n}: ebéd az egész emeletnek"];
+                app(ScriptHookService::class)->update($brand, $wave, $admin, $script->ulid, $hook->ulid, ['texts' => ['audio' => $texts]], (int) $hook->revision);
+            }
+            if ($n === 2) {
+                $lines = app(ScriptLineService::class);
+                foreach ([1, 2] as $i) {
+                    $lines->add($brand, $wave, $admin, $script->ulid);
+                    $line = WaveScriptLine::withoutGlobalScopes()->where('script_id', $script->id)->orderByDesc('position')->firstOrFail();
+                    $lines->update($brand, $wave, $admin, $script->ulid, $line->ulid, ['texts' => ['en' => "Line {$i}: show the bag on the counter", 'sk' => "Riadok {$i}: ukážte tašku na pulte", 'hu' => "{$i}. sor: a táska a pulton"]], (int) $line->revision);
+                    $lines->brollAdd($brand, $wave, $admin, $script->ulid, WaveScriptLine::withoutGlobalScopes()->whereKey($line->id)->firstOrFail()->ulid);
+                }
+            }
+            app(ScriptService::class)->updateBrief($brand, $wave, $admin, $script->ulid, ['setting' => "A kitchen at lunchtime, daylight (script {$n})"], WaveScript::withoutGlobalScopes()->whereKey($script->id)->firstOrFail()->brief_revision);
+            $version = app(ScriptVersionService::class)->send($brand, $wave, $admin, $script->ulid);
+            app(ClientAnswerService::class)->script($brand, $wave, $script->ulid, $version->number, 'approved', ClientActor::agency($admin, 'The client said yes by phone (walk data).'));
+        }
+        app(HandoffSendService::class)->send($brand, $wave, $agency, $admin, $slot->ulid, ['acknowledge_warnings' => true]);
+        $this->flagsOn();
+
+        return ['user' => $user, 'creator' => $creator, 'slot' => $slot, 'assignment' => (string) $assignment->ulid];
+    }
+
+    /** One real request through the application kernel, as the given user. */
+    private function call_(User $user, string $method, string $uri, array $payload = []): void
+    {
+        $this->flagsOn();
+        Auth::guard('web')->setUser($user);
+        $request = Request::create($uri, $method, $payload, [], [], ['HTTP_ACCEPT' => 'application/json', 'CONTENT_TYPE' => 'application/json'], $payload === [] ? null : (string) json_encode($payload));
+        $response = app(Kernel::class)->handle($request);
+        if ($response->getStatusCode() >= 400) {
+            throw new RuntimeException("Pl63WalkSeeder: {$method} {$uri} answered {$response->getStatusCode()}: ".mb_substr((string) $response->getContent(), 0, 300));
+        }
+        $this->flagsOn();
     }
 
     /** @param  array{user: User, creator: Creator, slot: WaveCreator, assignment: string}  $c */

@@ -173,3 +173,24 @@ describe('WaveHandoffDetail (F3)', () => {
     expect(box.find('.mdi-calendar-blank').exists()).toBe(true)
   })
 })
+
+describe('WaveHandoffDetail (A6): the review action', () => {
+  it('"Review footage" is offered once the footage is submitted, and asks the drawer to open the review', async () => {
+    const w = detail('confirmed', {
+      state: 'viewed',
+      footage: { state: 'submitted', slots: 5, filled: 5, approved: 0, refilm: 0 },
+    })
+    const btn = w.get('[data-test="board-card-drawer-wave-review"]')
+    expect(btn.text()).toBe('Review footage')
+    await btn.trigger('click')
+    expect(w.emitted('review')).toHaveLength(1)
+  })
+
+  it.each(['not_started', 'in_progress'])('is not offered while the footage is %s', (state) => {
+    const w = detail('confirmed', {
+      state: 'viewed',
+      footage: { state, slots: 5, filled: 1, approved: 0, refilm: 0 },
+    })
+    expect(w.find('[data-test="board-card-drawer-wave-review"]').exists()).toBe(false)
+  })
+})

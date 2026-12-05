@@ -2961,14 +2961,16 @@
           "noteTooLong": "Opomba je predolga.",
           "decided": "O tem posnetku je že odločeno.",
           "changed": "Ustvarjalec je zamenjal ta posnetek. Znova odprite posnetke, da vidite novega.",
-          "notSubmitted": "Ustvarjalec posnetkov še ni oddal."
+          "notSubmitted": "Ustvarjalec posnetkov še ni oddal.",
+          "editingStarted": "Montaža tega posnetka se je že začela, zato tukaj ni več mogoče zahtevati novega snemanja."
         },
         "refilmDialog": {
           "title": "Zahtevaj ponovno snemanje",
           "body": "Ustvarjalec bo obveščen in naloži nov posnetek tega dela.",
           "note": "Kaj naj se spremeni?",
           "cancel": "Prekliči",
-          "send": "Pošlji zahtevo"
+          "send": "Pošlji zahtevo",
+          "approvedNote": "Ta posnetek je odobren. Če zahtevate nov posnetek, gradivo ni več odobreno, dokler ga znova ne odobrite."
         },
         "label": "Posnetki",
         "chip": {

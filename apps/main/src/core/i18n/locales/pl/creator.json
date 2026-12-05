@@ -715,7 +715,15 @@
       "footage": {
         "title": "Twój materiał",
         "intro": "Jeden klip na każdy hook, linijkę i ujęcie B-roll. Klip możesz zastąpić w dowolnej chwili przed wysłaniem.",
-        "keepOpen": "Nie zamykaj aplikacji podczas przesyłania",
+        "keepOpen": "Zostaw tę stronę otwartą podczas przesyłania",
+        "keepOpenApp": "Nie zamykaj aplikacji podczas przesyłania",
+        "closed": "Potwierdź, że przeczytałeś(-aś) brief, aby zacząć przesyłać.",
+        "yourClip": "Twój klip",
+        "saidStatus": {
+          "saving": "Zapisywanie…",
+          "saved": "Zapisano",
+          "error": "Nie zapisano. Twoje słowa są nadal tutaj i spróbujemy ponownie."
+        },
         "overall": "Przesłano {done} z {total}",
         "optional": "Opcjonalnie",
         "slot": {
@@ -735,6 +743,7 @@
         "sent": "{done} z {total}",
         "agencyNote": "Agencja pisze:",
         "changed": "Brief zmienił się po przesłaniu tego klipu. Sprawdź, czy nadal pasuje.",
+        "changedLocked": "Brief zmienił się po przesłaniu tego klipu. Jeśli potrzebne będzie ponowne nagranie, agencja Cię o to poprosi.",
         "resume": "To przesyłanie nie zostało dokończone. Wybierz ten sam film ponownie, aby kontynuować.",
         "upload": "Prześlij klip",
         "replace": "Zastąp",
@@ -770,7 +779,8 @@
           "expired": "To przesyłanie wygasło. Wybierz film ponownie, aby zacząć od nowa.",
           "connection": "Połączenie zostało przerwane. Spróbuj ponownie: przesyłanie wznowi się od miejsca przerwania.",
           "storage": "Nie udało się teraz zapisać filmu. Spróbuj ponownie.",
-          "generic": "To nie zadziałało. Spróbuj ponownie."
+          "generic": "To nie zadziałało. Spróbuj ponownie.",
+          "notAcknowledged": "Przeczytaj brief i potwierdź go, zanim dodasz klipy."
         }
       }
     },

@@ -11,7 +11,13 @@ import {
 import { computed, onBeforeUnmount, ref, type Ref } from 'vue'
 
 import { creatorFootageApi } from './footage.api'
-import { fileProblem, refusalKey, submitCheck, type RefusalKey } from './footageLogic'
+import {
+  fileProblem,
+  refusalKey,
+  submitCheck,
+  type RefusalKey,
+  type SaidStatus,
+} from './footageLogic'
 import { pickFootage } from './footagePicker'
 
 export interface SlotUpload {
@@ -30,6 +36,8 @@ export function useCreatorFootage(assignment: Ref<string>) {
   const loadError = ref(false)
   const submitting = ref(false)
   const submitError = ref<RefusalKey | null>(null)
+  // A3: what stands beside each "What I actually said" box: saving, saved, or a plain error (the words stay in the box).
+  const saidStatus = ref<Record<string, SaidStatus>>({})
   const controllers = new Map<string, AbortController>()
 
   const busy = computed(() =>
@@ -69,8 +77,7 @@ export function useCreatorFootage(assignment: Ref<string>) {
     uploads.value = { ...uploads.value, [slot]: { ...base, ...patch } }
   }
   function clearUpload(slot: string): void {
-    const { [slot]: _gone, ...rest } = uploads.value
-    uploads.value = rest
+    uploads.value = Object.fromEntries(Object.entries(uploads.value).filter(([id]) => id !== slot))
   }
 
   async function send(slot: string, source: FootageSource): Promise<void> {
@@ -149,12 +156,20 @@ export function useCreatorFootage(assignment: Ref<string>) {
   }
 
   async function say(slot: string, text: string): Promise<boolean> {
+    const next = text.trim() === '' ? null : text
+    const row = footage.value?.slots.find((x) => x.id === slot)
+    // Nothing changed since the last save: nothing to send and no "Saved" to flash.
+    if (row !== undefined && (row.said_text ?? null) === next && saidStatus.value[slot] !== 'error')
+      return true
+    saidStatus.value = { ...saidStatus.value, [slot]: 'saving' }
     try {
-      await creatorFootageApi.say(assignment.value, slot, text.trim() === '' ? null : text)
-      const row = footage.value?.slots.find((s) => s.id === slot)
-      if (row !== undefined) row.said_text = text.trim() === '' ? null : text
+      await creatorFootageApi.say(assignment.value, slot, next)
+      const again = footage.value?.slots.find((x) => x.id === slot)
+      if (again !== undefined) again.said_text = next
+      saidStatus.value = { ...saidStatus.value, [slot]: 'saved' }
       return true
     } catch {
+      saidStatus.value = { ...saidStatus.value, [slot]: 'error' }
       return false
     }
   }
@@ -184,6 +199,7 @@ export function useCreatorFootage(assignment: Ref<string>) {
     check,
     submitting,
     submitError,
+    saidStatus,
     load,
     choose,
     retry,

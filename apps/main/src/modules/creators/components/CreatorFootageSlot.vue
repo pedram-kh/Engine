@@ -5,16 +5,20 @@
  */
 import type { CreatorFootageSlot } from '@catalyst/api-client'
 import { formatFileSize } from '@catalyst/api-client'
-import { computed, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
+import type { SaidStatus } from '../footage/footageLogic'
 import type { SlotUpload } from '../footage/useCreatorFootage'
 
 const props = defineProps<{
   item: CreatorFootageSlot
-  scripted: string | null
   upload: SlotUpload | undefined
   locked: boolean
+  /** A2: the brief is not acknowledged yet, so no clip can be added. */
+  closed?: boolean
+  /** A3: the state of the last save of the "What I actually said" box. */
+  saidStatus?: SaidStatus
 }>()
 const emit = defineEmits<{
   choose: [record: boolean]
@@ -25,20 +29,21 @@ const emit = defineEmits<{
 }>()
 const { t } = useI18n()
 
-const label = computed(() =>
-  t(`creator.ui.footage.slot.${props.item.kind}`, { code: props.item.code ?? '' }),
-)
+const label = computed(() => t('creator.ui.footage.yourClip'))
 const sendsNow = computed(
   () => props.upload?.phase === 'uploading' || props.upload?.phase === 'finishing',
 )
 const FILE_REFUSALS = ['notVideo', 'tooLarge', 'empty']
 const failed = computed(() => props.upload?.phase === 'failed')
-const open = computed(() => props.item.editable && !props.locked && !sendsNow.value)
+const open = computed(
+  () => props.item.editable && !props.locked && !sendsNow.value && props.closed !== true,
+)
 // A box that cannot be written in (footage submitted, clip approved) and has nothing in it is not shown at all.
 const canSay = computed(
   () =>
     props.item.kind !== 'broll' &&
     props.item.state !== 'empty' &&
+    props.closed !== true &&
     ((props.item.editable && !props.locked) || (props.item.said_text ?? '').trim() !== ''),
 )
 const resumable = computed(
@@ -64,10 +69,29 @@ watch(
   },
 )
 const SAID_MAX = 2000
+
+// A3: nothing is lost. The words are saved when she leaves the box, a moment after she stops typing, and when she leaves the page.
+const SAVE_AFTER_MS = 800
+let timer: ReturnType<typeof setTimeout> | null = null
+function flush(): void {
+  if (timer !== null) clearTimeout(timer)
+  timer = null
+  if (said.value !== (props.item.said_text ?? '')) emit('say', said.value)
+}
+watch(said, () => {
+  if (said.value === (props.item.said_text ?? '')) return
+  if (timer !== null) clearTimeout(timer)
+  timer = setTimeout(flush, SAVE_AFTER_MS)
+})
+onMounted(() => window.addEventListener('pagehide', flush))
+onBeforeUnmount(() => {
+  window.removeEventListener('pagehide', flush)
+  flush()
+})
 </script>
 
 <template>
-  <li
+  <div
     class="cfs"
     :class="`cfs--${stateKey}`"
     :data-testid="`footage-slot-${item.id}`"
@@ -83,7 +107,9 @@ const SAID_MAX = 2000
       }}</span>
     </div>
 
-    <p v-if="scripted" class="cfs__script" data-testid="footage-slot-script">{{ scripted }}</p>
+    <p v-if="closed" class="cfs__closed" data-testid="footage-slot-closed">
+      {{ t('creator.ui.footage.closed') }}
+    </p>
 
     <p
       v-if="item.refilm_note && item.state === 'refilm_asked'"
@@ -98,7 +124,7 @@ const SAID_MAX = 2000
       class="cfs__changed"
       data-testid="footage-slot-changed"
     >
-      {{ t('creator.ui.footage.changed') }}
+      {{ open ? t('creator.ui.footage.changed') : t('creator.ui.footage.changedLocked') }}
     </p>
 
     <div v-if="sendsNow && upload" class="cfs__progress">
@@ -213,10 +239,19 @@ const SAID_MAX = 2000
         :counter="said.length > SAID_MAX * 0.8 ? SAID_MAX : undefined"
         :maxlength="SAID_MAX"
         data-testid="footage-slot-said"
-        @blur="emit('say', said)"
+        @blur="flush"
       />
+      <span
+        class="cfs__said-status"
+        :class="saidStatus ? `cfs__said-status--${saidStatus}` : ''"
+        role="status"
+        aria-live="polite"
+        data-testid="footage-slot-said-status"
+        :data-status="saidStatus ?? 'idle'"
+        >{{ saidStatus ? t(`creator.ui.footage.saidStatus.${saidStatus}`) : '' }}</span
+      >
     </div>
-  </li>
+  </div>
 </template>
 
 <style scoped>
@@ -278,7 +313,7 @@ const SAID_MAX = 2000
 .cfs--approved .cfs__state {
   color: rgb(var(--v-theme-success));
 }
-.cfs__script,
+.cfs__closed,
 .cfs__note,
 .cfs__changed,
 .cfs__err,
@@ -290,8 +325,21 @@ const SAID_MAX = 2000
   overflow-wrap: anywhere;
   white-space: pre-wrap;
 }
-.cfs__script {
+.cfs__closed {
   color: rgb(var(--v-theme-on-surface-variant));
+}
+.cfs__said-status {
+  display: block;
+  min-height: 18px;
+  margin-top: -4px;
+  font-size: 12px;
+  color: rgb(var(--v-theme-on-surface-variant));
+}
+.cfs__said-status--saved {
+  color: rgb(var(--v-theme-success));
+}
+.cfs__said-status--error {
+  color: rgb(var(--v-theme-error));
 }
 .cfs__note {
   padding: 8px 10px;

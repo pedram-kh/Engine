@@ -5,7 +5,13 @@
  * the H8 "closed with the flag off" proof for the new creator route); with it on the brief loads; Acknowledge is one tap; Decline
  * needs a reason, then a second step, and only then asks the server.
  */
-import type { CreatorBrief, CreatorFootage, CreatorFootageSlot, User } from '@catalyst/api-client'
+import type {
+  CreatorBrief,
+  CreatorBriefScript,
+  CreatorFootage,
+  CreatorFootageSlot,
+  User,
+} from '@catalyst/api-client'
 import { flushPromises, mount } from '@vue/test-utils'
 import { createPinia, setActivePinia } from 'pinia'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
@@ -47,6 +53,7 @@ import { pickFootage } from '../footage/footagePicker'
 import CreatorBriefPage from './CreatorBriefPage.vue'
 
 const ULID = '01ASSIGNMENT'
+const ACK = '2030-05-02T10:00:00+00:00'
 
 function user(handoff: boolean): User {
   return {
@@ -362,7 +369,7 @@ describe('flag on', () => {
 
   describe('PL-6.3 footage', () => {
     it('shows one slot per hook, line and B-roll shot, the overall count and the keep-open line', async () => {
-      vi.mocked(creatorBriefApi.show).mockResolvedValue({ data: brief() })
+      vi.mocked(creatorBriefApi.show).mockResolvedValue({ data: brief({ acknowledged_at: ACK }) })
       vi.mocked(creatorFootageApi.show).mockResolvedValue(
         footage({}, [
           fslot('s1', { state: 'uploaded', clip }),
@@ -375,8 +382,9 @@ describe('flag on', () => {
         document.body.querySelectorAll('[data-testid^="footage-slot-s"]').length,
       ).toBeGreaterThanOrEqual(3)
       expect(q('creator-footage-count')?.textContent).toContain('1 of 3 uploaded')
+      // A4: the web says "page", the app says "app".
       expect(q('creator-footage-keep-open')?.textContent).toContain(
-        'Keep the app open while uploading',
+        'Keep this page open while uploading',
       )
       expect(
         q('footage-slot-s1')?.querySelector('[data-testid="footage-slot-said"]'),
@@ -386,7 +394,7 @@ describe('flag on', () => {
     })
 
     it('a locked slot shows "what I actually said" only when something was said (found in the walk)', async () => {
-      vi.mocked(creatorBriefApi.show).mockResolvedValue({ data: brief() })
+      vi.mocked(creatorBriefApi.show).mockResolvedValue({ data: brief({ acknowledged_at: ACK }) })
       const clip = { id: 'c', bytes: 5, container: 'mp4', name: 'a.mp4', completed_at: null }
       vi.mocked(creatorFootageApi.show).mockResolvedValue(
         footage({ state: 'submitted' }, [
@@ -409,7 +417,7 @@ describe('flag on', () => {
     })
 
     it('Submit is shut while a hook or line is empty, and a B-roll gap asks first', async () => {
-      vi.mocked(creatorBriefApi.show).mockResolvedValue({ data: brief() })
+      vi.mocked(creatorBriefApi.show).mockResolvedValue({ data: brief({ acknowledged_at: ACK }) })
       vi.mocked(creatorFootageApi.show).mockResolvedValueOnce(footage())
       await mountPage(true)
       expect(q('creator-footage-submit')?.hasAttribute('disabled')).toBe(true)
@@ -437,7 +445,7 @@ describe('flag on', () => {
 
     it('Decline is not drawn once the footage is submitted, re-film asked or approved; it is while the footage is not', async () => {
       for (const state of ['submitted', 'refilm_asked', 'approved'] as const) {
-        vi.mocked(creatorBriefApi.show).mockResolvedValue({ data: brief() })
+        vi.mocked(creatorBriefApi.show).mockResolvedValue({ data: brief({ acknowledged_at: ACK }) })
         vi.mocked(creatorFootageApi.show).mockResolvedValue(
           footage({ state }, [fslot('s1', { state: 'uploaded', clip, editable: false })]),
         )
@@ -451,7 +459,7 @@ describe('flag on', () => {
     })
 
     it("after a submit only the re-film slot is open, and it carries the agency's note", async () => {
-      vi.mocked(creatorBriefApi.show).mockResolvedValue({ data: brief() })
+      vi.mocked(creatorBriefApi.show).mockResolvedValue({ data: brief({ acknowledged_at: ACK }) })
       vi.mocked(creatorFootageApi.show).mockResolvedValue(
         footage({ state: 'refilm_asked' }, [
           fslot('s1', { state: 'approved', clip, editable: false }),
@@ -477,7 +485,7 @@ describe('flag on', () => {
     })
 
     it('says plainly that a file is not a video, or is over 2 GB, before sending a byte', async () => {
-      vi.mocked(creatorBriefApi.show).mockResolvedValue({ data: brief() })
+      vi.mocked(creatorBriefApi.show).mockResolvedValue({ data: brief({ acknowledged_at: ACK }) })
       await mountPage(true)
       const start = vi.fn()
       vi.mocked(creatorFootageApi.uploadApi).mockReturnValue({
@@ -521,6 +529,231 @@ describe('flag on', () => {
         q('footage-slot-s1')?.querySelector('[data-testid="footage-slot-error"]')?.textContent,
       ).toContain('over 2 GB')
       expect(start).not.toHaveBeenCalled()
+    })
+
+    describe('walk fixes (A1 to A5)', () => {
+      const text = (by: Record<string, string>) => by
+      const script = (n: number, withLines: boolean): CreatorBriefScript => ({
+        changed: false,
+        number: n,
+        version: 1,
+        languages: ['en'],
+        brief: null,
+        hooks: [
+          {
+            id: `h${n}a`,
+            letter: 'A',
+            shot_type: null,
+            visual_description: null,
+            texts: { audio: text({ en: `Hook ${n}A words` }), overlay: {} },
+            images: [],
+          },
+        ],
+        lines: withLines
+          ? [
+              {
+                id: `l${n}1`,
+                number: 2,
+                cta: false,
+                shot_type: null,
+                visual_description: null,
+                texts: text({ en: `Line ${n} words` }),
+                broll: [{ code: `2_1`, position: 0, shot_type: null, description: 'The bag' }],
+                images: [],
+              },
+            ]
+          : [],
+      })
+      const two = (over: Partial<CreatorBrief> = {}) =>
+        brief({ acknowledged_at: ACK, scripts: [script(1, false), script(2, true)], ...over })
+      const slots = () => [
+        fslot('s1', { script: 1, ref: 'h1a', state: 'uploaded', clip }),
+        fslot('s2', { script: 2, ref: 'h2a' }),
+        fslot('s3', { script: 2, kind: 'line', ref: 'l21', code: '2' }),
+        fslot('s4', { script: 2, kind: 'broll', ref: null, code: '2_1', required: false }),
+      ]
+
+      it('A1: one collapsible group per script, the first open, each slot inside its own card, no second list', async () => {
+        vi.mocked(creatorBriefApi.show).mockResolvedValue({ data: two() })
+        vi.mocked(creatorFootageApi.show).mockResolvedValue(footage({}, slots()))
+        await mountPage(true)
+        const t1 = document.body.querySelector('[data-test="brief-script-toggle-1"]') as HTMLElement
+        const t2 = document.body.querySelector('[data-test="brief-script-toggle-2"]') as HTMLElement
+        // A real button, announced as expanded or collapsed, wired to its region.
+        expect(t1.tagName).toBe('BUTTON')
+        expect(t1.getAttribute('aria-expanded')).toBe('true')
+        expect(t2.getAttribute('aria-expanded')).toBe('false')
+        expect(
+          document.getElementById(t2.getAttribute('aria-controls') ?? '')?.getAttribute('role'),
+        ).toBe('region')
+        // The summary: counts, then "n of m uploaded" of THIS script.
+        expect(
+          document.body.querySelector('[data-test="brief-script-summary-1"]')?.textContent,
+        ).toBe('1 hooks · 1 of 1 uploaded')
+        expect(
+          document.body.querySelector('[data-test="brief-script-summary-2"]')?.textContent,
+        ).toBe('1 hooks, 1 script lines, 1 B-roll shots · 0 of 3 uploaded')
+        // Each slot lives inside the card of its own hook, line or B-roll shot; no list of "your footage" repeats the texts.
+        expect(
+          document.body.querySelector('[data-test="brief-hook-A"] [data-testid="footage-slot-s1"]'),
+        ).not.toBeNull()
+        expect(
+          document.body.querySelector('[data-test="brief-line-2"] [data-testid="footage-slot-s3"]'),
+        ).not.toBeNull()
+        expect(
+          document.body.querySelector(
+            '[data-test="brief-broll-2"] [data-testid="footage-slot-s4"]',
+          ),
+        ).not.toBeNull()
+        expect(document.body.querySelector('[data-testid="footage-slot-script"]')).toBeNull()
+        expect(q('creator-footage-orphans')).toBeNull()
+        // Opening and closing is one tap (Enter and Space do the same on a button).
+        t2.click()
+        await flushPromises()
+        expect(t2.getAttribute('aria-expanded')).toBe('true')
+        t1.click()
+        await flushPromises()
+        expect(t1.getAttribute('aria-expanded')).toBe('false')
+        // The overall progress and Submit stay at the bottom of the page, after the last group.
+        const last = document.body.querySelector('[data-test="brief-script-body-2"]') as HTMLElement
+        for (const id of ['creator-footage-overall', 'creator-footage-submit']) {
+          expect(
+            last.compareDocumentPosition(q(id) as HTMLElement) & Node.DOCUMENT_POSITION_FOLLOWING,
+          ).toBeTruthy()
+        }
+      })
+
+      it('A2: "I have read it" sits before the scripts; slots stay closed until it is pressed, and after "Send update" it does not come back', async () => {
+        vi.mocked(creatorBriefApi.show).mockResolvedValue({ data: two({ acknowledged_at: null }) })
+        vi.mocked(creatorFootageApi.show).mockResolvedValue(footage({}, slots()))
+        vi.mocked(creatorBriefApi.acknowledge).mockResolvedValue({ data: two() })
+        await mountPage(true)
+        const ack = q('creator-brief-acknowledge') as HTMLElement
+        const firstGroup = document.body.querySelector(
+          '[data-test="brief-script-toggle-1"]',
+        ) as HTMLElement
+        expect(
+          ack.compareDocumentPosition(firstGroup) & Node.DOCUMENT_POSITION_FOLLOWING,
+        ).toBeTruthy()
+        // Closed: no upload control, no "said" box, a plain line says why; Submit is shut.
+        expect(document.body.querySelector('[data-testid="footage-slot-choose"]')).toBeNull()
+        expect(document.body.querySelector('[data-testid="footage-slot-record"]')).toBeNull()
+        expect(document.body.querySelector('[data-testid="footage-slot-said"]')).toBeNull()
+        expect(q('creator-footage-closed')?.textContent).toContain(
+          'Confirm that you have read the brief',
+        )
+        expect(q('creator-footage-submit')?.hasAttribute('disabled')).toBe(true)
+        ack.click()
+        await flushPromises()
+        expect(document.body.querySelector('[data-testid="footage-slot-choose"]')).not.toBeNull()
+        expect(q('creator-brief-acknowledge')).toBeNull()
+      })
+
+      it('A2: after "Send update" (updated, already acknowledged) no second acknowledgement is asked', async () => {
+        vi.mocked(creatorBriefApi.show).mockResolvedValue({ data: two({ updated: true }) })
+        vi.mocked(creatorFootageApi.show).mockResolvedValue(footage({}, slots()))
+        await mountPage(true)
+        expect(q('creator-brief-updated')).not.toBeNull()
+        expect(q('creator-brief-acknowledge')).toBeNull()
+        expect(document.body.querySelector('[data-testid="footage-slot-choose"]')).not.toBeNull()
+      })
+
+      it('A3: "What I actually said" shows Saving, then Saved beside the box, and leaving the box saves; a failure says so and keeps the words', async () => {
+        vi.mocked(creatorBriefApi.show).mockResolvedValue({ data: two() })
+        vi.mocked(creatorFootageApi.show).mockResolvedValue(footage({}, slots()))
+        let release: () => void = () => undefined
+        vi.mocked(creatorFootageApi.say).mockImplementation(
+          () =>
+            new Promise<void>((resolve) => {
+              release = resolve
+            }),
+        )
+        await mountPage(true)
+        const box = (): HTMLTextAreaElement =>
+          q('footage-slot-s1')?.querySelector('textarea:not([readonly])') as HTMLTextAreaElement
+        const status = (): string | null | undefined =>
+          q('footage-slot-s1')
+            ?.querySelector('[data-testid="footage-slot-said-status"]')
+            ?.getAttribute('data-status')
+        expect(status()).toBe('idle')
+        box().value = 'I said it differently'
+        box().dispatchEvent(new Event('input'))
+        box().dispatchEvent(new Event('blur'))
+        await flushPromises()
+        expect(creatorFootageApi.say).toHaveBeenCalledWith(ULID, 's1', 'I said it differently')
+        expect(status()).toBe('saving')
+        expect(q('footage-slot-s1')?.textContent).toContain('Saving…')
+        release()
+        await flushPromises()
+        expect(status()).toBe('saved')
+        expect(q('footage-slot-s1')?.textContent).toContain('Saved')
+        // A failure is plain, and the words are still in the box.
+        vi.mocked(creatorFootageApi.say).mockRejectedValue(new Error('offline'))
+        box().value = 'Another take on the words'
+        box().dispatchEvent(new Event('input'))
+        box().dispatchEvent(new Event('blur'))
+        await flushPromises()
+        expect(status()).toBe('error')
+        expect(q('footage-slot-s1')?.textContent).toContain('Not saved')
+        expect(box().value).toBe('Another take on the words')
+      })
+
+      it('A3: leaving the page saves words that were typed but not yet saved', async () => {
+        vi.mocked(creatorBriefApi.show).mockResolvedValue({ data: two() })
+        vi.mocked(creatorFootageApi.show).mockResolvedValue(footage({}, slots()))
+        vi.mocked(creatorFootageApi.say).mockReset()
+        vi.mocked(creatorFootageApi.say).mockResolvedValue()
+        await mountPage(true)
+        const box = q('footage-slot-s1')?.querySelector(
+          'textarea:not([readonly])',
+        ) as HTMLTextAreaElement
+        box.value = 'Typed, then I left'
+        box.dispatchEvent(new Event('input'))
+        await flushPromises()
+        wrapper?.unmount()
+        wrapper = null
+        expect(creatorFootageApi.say).toHaveBeenCalledWith(ULID, 's1', 'Typed, then I left')
+      })
+
+      it('A4: the app says "Keep the app open while uploading"', async () => {
+        platform.native = true
+        vi.mocked(creatorBriefApi.show).mockResolvedValue({ data: two() })
+        vi.mocked(creatorFootageApi.show).mockResolvedValue(footage({}, slots()))
+        await mountPage(true)
+        expect(q('creator-footage-keep-open')?.textContent).toContain(
+          'Keep the app open while uploading',
+        )
+      })
+
+      it('A5: a changed slot on a submitted page says the agency will ask; an open slot keeps the invitation to check', async () => {
+        vi.mocked(creatorBriefApi.show).mockResolvedValue({ data: two({ updated: true }) })
+        vi.mocked(creatorFootageApi.show).mockResolvedValue(
+          footage({ state: 'submitted' }, [
+            fslot('s1', {
+              script: 1,
+              ref: 'h1a',
+              state: 'uploaded',
+              clip,
+              changed: true,
+              editable: false,
+            }),
+            fslot('s2', {
+              script: 2,
+              ref: 'h2a',
+              state: 'uploaded',
+              clip,
+              changed: true,
+              editable: true,
+            }),
+          ]),
+        )
+        await mountPage(true)
+        const note = (id: string): string | undefined =>
+          q(id)?.querySelector('[data-testid="footage-slot-changed"]')?.textContent?.trim()
+        expect(note('footage-slot-s1')).toContain('the agency will ask you')
+        expect(note('footage-slot-s1')).not.toContain('Check that it still fits')
+        expect(note('footage-slot-s2')).toContain('Check that it still fits')
+      })
     })
   })
 })

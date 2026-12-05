@@ -715,7 +715,15 @@
       "footage": {
         "title": "Kuvamateriaalisi",
         "intro": "Yksi klippi jokaiselle hookille, repliikille ja B-roll-kuvalle. Voit korvata klipin milloin tahansa ennen lähettämistä.",
-        "keepOpen": "Pidä sovellus auki latauksen ajan",
+        "keepOpen": "Pidä tämä sivu auki lähetyksen ajan",
+        "keepOpenApp": "Pidä sovellus auki latauksen ajan",
+        "closed": "Vahvista, että olet lukenut briefin, niin voit aloittaa lataamisen.",
+        "yourClip": "Sinun klippisi",
+        "saidStatus": {
+          "saving": "Tallennetaan…",
+          "saved": "Tallennettu",
+          "error": "Ei tallennettu. Sanasi ovat vielä tässä, ja yritämme uudelleen."
+        },
         "overall": "{done} / {total} ladattu",
         "optional": "Valinnainen",
         "slot": {
@@ -735,6 +743,7 @@
         "sent": "{done} / {total}",
         "agencyNote": "Toimisto sanoo:",
         "changed": "Brief muuttui sen jälkeen, kun latasit tämän klipin. Tarkista, sopiiko se yhä.",
+        "changedLocked": "Brief muuttui sen jälkeen, kun latasit tämän klipin. Jos uusi kuvaus tarvitaan, toimisto pyytää sinua.",
         "resume": "Tämä lataus ei valmistunut. Valitse sama video uudelleen jatkaaksesi.",
         "upload": "Lataa klippi",
         "replace": "Korvaa",
@@ -770,7 +779,8 @@
           "expired": "Lataus vanheni. Valitse video uudelleen aloittaaksesi alusta.",
           "connection": "Yhteys katkesi. Yritä uudelleen: lataus jatkuu siitä, mihin se jäi.",
           "storage": "Videota ei voitu tallentaa juuri nyt. Yritä uudelleen.",
-          "generic": "Se ei onnistunut. Yritä uudelleen."
+          "generic": "Se ei onnistunut. Yritä uudelleen.",
+          "notAcknowledged": "Lue brief ja vahvista se ennen klippien lisäämistä."
         }
       }
     },

@@ -24,7 +24,13 @@ import {
   type SlotFilter,
 } from '../footageLogic'
 
-const props = defineProps<{ modelValue: boolean; scope: WaveScope; row: WaveCreatorSlot | null }>()
+const props = defineProps<{
+  modelValue: boolean
+  scope: WaveScope
+  row?: WaveCreatorSlot | null
+  /** Opened from somewhere that holds no slot row (the board card drawer): the slot's id and the creator's name. */
+  target?: { id: string; name: string } | null
+}>()
 const emit = defineEmits<{ 'update:modelValue': [value: boolean]; changed: [] }>()
 const { t, locale } = useI18n()
 
@@ -42,9 +48,11 @@ interface Playing {
 }
 const playing = ref<Record<string, Playing>>({})
 
-const name = computed(() =>
-  props.row === null ? '' : creatorLabel(props.row.creator, t, props.row.slot_code),
-)
+const slotId = computed<string | null>(() => props.target?.id ?? props.row?.id ?? null)
+const name = computed(() => {
+  if (props.target) return props.target.name
+  return props.row == null ? '' : creatorLabel(props.row.creator, t, props.row.slot_code)
+})
 const slots = computed(() => footage.value?.slots ?? [])
 const shown = computed(() => slots.value.filter((s) => matchesFilter(s, filter.value)))
 const clipCount = computed(() => slots.value.filter((s) => s.clip !== null).length)
@@ -57,11 +65,11 @@ const counts = computed(() => ({
 const FILTERS: SlotFilter[] = ['all', 'amended', 'refilm', 'unreviewed']
 
 async function load(): Promise<void> {
-  if (props.row === null) return
+  if (slotId.value === null) return
   loading.value = true
   loadFailed.value = false
   try {
-    footage.value = await strategyApi.footage(props.scope, props.row.id)
+    footage.value = await strategyApi.footage(props.scope, slotId.value)
   } catch {
     loadFailed.value = true
   } finally {
@@ -70,7 +78,7 @@ async function load(): Promise<void> {
 }
 
 watch(
-  () => [props.modelValue, props.row?.id] as const,
+  () => [props.modelValue, slotId.value] as const,
   ([open]) => {
     if (open) {
       footage.value = null
@@ -86,6 +94,13 @@ watch(
   { immediate: true },
 )
 
+// A clip that leaves the list (another filter) stops, and does not start again by itself when it comes back.
+watch(shown, (list) => {
+  const keep = new Set(list.map((x) => x.id))
+  const next = Object.fromEntries(Object.entries(playing.value).filter(([id]) => keep.has(id)))
+  if (Object.keys(next).length !== Object.keys(playing.value).length) playing.value = next
+})
+
 function setPlaying(slot: string, patch: Partial<Playing>): void {
   playing.value = {
     ...playing.value,
@@ -94,10 +109,10 @@ function setPlaying(slot: string, patch: Partial<Playing>): void {
 }
 
 async function play(slot: AgencyFootageSlot): Promise<void> {
-  if (props.row === null || slot.clip === null) return
+  if (slotId.value === null || slot.clip === null) return
   setPlaying(slot.id, { loading: true, cannotPlay: false })
   try {
-    const link = await strategyApi.footagePlayLink(props.scope, props.row.id, slot.clip.id)
+    const link = await strategyApi.footagePlayLink(props.scope, slotId.value, slot.clip.id)
     setPlaying(slot.id, { url: link.url, loading: false })
   } catch {
     setPlaying(slot.id, { loading: false, cannotPlay: true })
@@ -115,10 +130,10 @@ function noPicture(slot: AgencyFootageSlot, e: Event): void {
 }
 
 async function download(slot: AgencyFootageSlot): Promise<void> {
-  if (props.row === null || slot.clip === null) return
+  if (slotId.value === null || slot.clip === null) return
   busy.value = `dl:${slot.id}`
   try {
-    const link = await strategyApi.footageDownloadLink(props.scope, props.row.id, slot.clip.id)
+    const link = await strategyApi.footageDownloadLink(props.scope, slotId.value, slot.clip.id)
     // A link made on the spot, followed once, and let go.
     const a = document.createElement('a')
     a.href = link.url
@@ -145,11 +160,11 @@ function fail(slot: AgencyFootageSlot, err: unknown): void {
 }
 
 async function approve(slot: AgencyFootageSlot): Promise<void> {
-  if (props.row === null || slot.clip === null || busy.value !== null) return
+  if (slotId.value === null || slot.clip === null || busy.value !== null) return
   busy.value = `ok:${slot.id}`
   actionError.value = { ...actionError.value, [slot.id]: '' }
   try {
-    await strategyApi.approveFootageClip(props.scope, props.row.id, slot.clip.id)
+    await strategyApi.approveFootageClip(props.scope, slotId.value, slot.clip.id)
     await load()
     emit('changed')
   } catch (err) {
@@ -182,12 +197,12 @@ function openRefilm(slot: AgencyFootageSlot): void {
 async function sendRefilm(): Promise<void> {
   noteTouched.value = true
   const slot = refilmFor.value
-  if (props.row === null || slot === null || slot.clip === null) return
+  if (slotId.value === null || slot === null || slot.clip === null) return
   if (note.value.trim() === '' || noteLength.value > REFILM_NOTE_MAX) return
   busy.value = `rf:${slot.id}`
   refilmError.value = null
   try {
-    await strategyApi.refilmFootageClip(props.scope, props.row.id, slot.clip.id, note.value.trim())
+    await strategyApi.refilmFootageClip(props.scope, slotId.value, slot.clip.id, note.value.trim())
     refilmOpen.value = false
     await load()
     emit('changed')
@@ -206,7 +221,7 @@ function langName(code: string): string {
 <template>
   <v-dialog
     :model-value="modelValue"
-    max-width="1280"
+    width="1280"
     scrollable
     data-test="footage-review-dialog"
     @update:model-value="(v: boolean) => emit('update:modelValue', v)"
@@ -402,9 +417,7 @@ function langName(code: string): string {
                   <v-btn
                     size="small"
                     variant="outlined"
-                    :disabled="
-                      s.state === 'approved' || s.state === 'refilm_asked' || busy !== null
-                    "
+                    :disabled="s.state === 'refilm_asked' || busy !== null"
                     :data-test="`footage-refilm-${s.id}`"
                     @click="openRefilm(s)"
                   >
@@ -437,6 +450,13 @@ function langName(code: string): string {
           }}</v-card-title>
           <v-card-text class="px-6">
             <p class="text-body-2 mb-3">{{ t('app.strategy.footage.refilmDialog.body') }}</p>
+            <p
+              v-if="refilmFor?.state === 'approved'"
+              class="text-body-2 mb-3"
+              data-test="footage-refilm-approved-note"
+            >
+              {{ t('app.strategy.footage.refilmDialog.approvedNote') }}
+            </p>
             <v-textarea
               v-model="note"
               :label="t('app.strategy.footage.refilmDialog.note')"
@@ -486,6 +506,14 @@ function langName(code: string): string {
 </template>
 
 <style scoped>
+/* One size whatever the filter: full height, the same width. The body scrolls inside it. */
+/* Vuetify's scrollable dialog sizes the card by `flex: 1 1 100%`, which beats `height` and lets it shrink to its content; the basis is set too. */
+.v-dialog--scrollable > .v-overlay__content > .fr.v-card,
+.fr {
+  height: 90vh;
+  max-height: 90vh;
+  flex: 0 0 90vh;
+}
 .fr__head {
   display: flex;
   align-items: flex-start;
@@ -507,8 +535,13 @@ function langName(code: string): string {
 .fr__body {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 20px;
   padding: 8px 24px 24px;
+}
+/* Nothing in the column may be squeezed when the dialog is shorter than its content. Vuetify's alert sets `flex: 1 1` (a basis of 0), which drew the
+   approved banner as an empty bar, so the whole shorthand is reset, not only the shrink. */
+.fr__body > * {
+  flex: 0 0 auto;
 }
 .fr__filters {
   display: flex;
@@ -533,12 +566,17 @@ function langName(code: string): string {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 20px;
-  padding: 16px;
-  border: 1px solid rgb(var(--v-theme-border-color));
+  padding: 18px;
+  border: 2px solid rgb(var(--v-theme-border-color));
   border-radius: 14px;
+  background: rgb(var(--v-theme-surface));
+  box-shadow: 0 1px 4px color-mix(in srgb, rgb(var(--v-theme-on-surface)) 12%, transparent);
 }
 .fr__slot[data-state='approved'] {
   border-color: rgb(var(--v-theme-success));
+}
+.fr__slot[data-state='refilm_asked'] {
+  border-color: rgb(var(--v-theme-warning));
 }
 .fr__script,
 .fr__clip {

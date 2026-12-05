@@ -2961,14 +2961,16 @@
           "noteTooLong": "Poznámka je príliš dlhá.",
           "decided": "O tomto klipe sa už rozhodlo.",
           "changed": "Tvorca tento klip nahradil. Otvorte zábery znova a uvidíte nový.",
-          "notSubmitted": "Tvorca zábery ešte neodoslal."
+          "notSubmitted": "Tvorca zábery ešte neodoslal.",
+          "editingStarted": "Strih tohto záznamu sa už začal, preto tu už nemožno požiadať o nové natočenie."
         },
         "refilmDialog": {
           "title": "Požiadať o opätovné natočenie",
           "body": "Tvorca sa to dozvie a nahrá nový záber tohto klipu.",
           "note": "Čo sa má zmeniť?",
           "cancel": "Zrušiť",
-          "send": "Odoslať žiadosť"
+          "send": "Odoslať žiadosť",
+          "approvedNote": "Tento klip je schválený. Ak požiadate o nový záber, záznam prestane byť schválený, kým ho znova neschválite."
         },
         "label": "Zábery",
         "chip": {

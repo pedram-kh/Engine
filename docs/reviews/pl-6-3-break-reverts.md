@@ -75,6 +75,30 @@ open clip on a retired slot, nothing deleted), not as proof of the locks. The HO
 A plain HOLD on a row also blocks the later write, so a HOLD alone cannot tell "explicit lock" from "the write waits"; h2b is built so it
 can (the holder's change must be SEEN by the child).
 
+## Walk fixes (2026-12-05)
+
+Each row: the one-line mutation, the test that must go red, and the result. After each mutation the file was put back and the same test re-run green (driver: a script that saves the file, mutates, runs, restores in a `finally`, runs again). Pest on SQLite, Vitest by file, Playwright `pl63` with `-g A7`.
+
+| id      | item | mutation                                                                           | test                                                            | result                                                            |
+| ------- | ---- | ---------------------------------------------------------------------------------- | --------------------------------------------------------------- | ----------------------------------------------------------------- |
+| R63-A2  | A2   | the start of an upload no longer refuses an unacknowledged brief                   | `Pl63WalkFixesTest` (acknowledgement)                           | CAUGHT: "Failed asserting that 201 is identical to 409"           |
+| R63-A2u | A2   | slots are never closed on the page (`closed: false`)                               | `CreatorBriefPage.spec.ts`                                      | CAUGHT: 1 failed                                                  |
+| R63-A8  | A8   | the "editing has started" check removed from the re-film                           | `Pl63WalkFixesTest` (editing)                                   | CAUGHT: "Failed asserting that 200 is identical to 409"           |
+| R63-A6s | A6   | the `review` ids dropped from the card's `wave_handoff` node                       | `Pl62WalkFixesF3Test`                                           | CAUGHT: error (the key is read), reverted green                   |
+| R63-A1  | A1   | every script group opens (`:default-open="true"`)                                  | `CreatorBriefPage.spec.ts`                                      | CAUGHT: 1 failed                                                  |
+| R63-A3  | A3   | "Saved" is never shown (status stays "Saving")                                     | `CreatorBriefPage.spec.ts`                                      | CAUGHT: 1 failed                                                  |
+| R63-A4  | A4   | the web page says "app" too                                                        | `CreatorBriefPage.spec.ts`                                      | CAUGHT: 1 failed                                                  |
+| R63-A5  | A5   | a locked changed slot shows "Check that it still fits"                             | `CreatorBriefPage.spec.ts`                                      | CAUGHT: 1 failed                                                  |
+| R63-A6a | A6   | the drawer draws the Drafts tab for a wave creator                                 | `BoardCardDrawer.spec.ts` (new test)                            | CAUGHT: 1 failed (a first pass found NO test: the test was added) |
+| R63-A6b | A6   | the campaign page draws the Drafts tab on a wave campaign                          | `CampaignDetailPage.spec.ts` (new test and an old test changed) | CAUGHT: 2 failed (a first pass found NO test: the test was added) |
+| R63-A7p | A7   | a playing clip is not stopped when its section leaves the list                     | `FootageReviewDialog.spec.ts`                                   | CAUGHT: 1 failed                                                  |
+| R63-A7s | A7   | `flex: 0 0 90vh` taken off the dialog card (size follows the content)              | Playwright A7 ("one size under every filter")                   | CAUGHT: "filter amended" (172 px against 810 px)                  |
+| R63-A7b | A7   | the dialog body's `flex: 0 0 auto` becomes `flex-shrink: 0` (banner basis of zero) | Playwright A7 (banner height)                                   | CAUGHT: banner height 18, expected more than 30                   |
+| R63-A9  | A9   | the English "campaign_work" label reads "Working on another campaign"              | `pl63WalkWording.spec.ts`                                       | CAUGHT: 1 failed                                                  |
+| R63-A10 | A10  | Dana's brief is not acknowledged in the seed                                       | `Pl63WalkSeederTest`                                            | CAUGHT: `FootageRefused` and a failed test                        |
+
+The clock (film-by and upload-by "date passed", once each) is covered by the Playwright clock test and by the existing sweeper tests of PL-6.2 and S7; it was not mutated again here.
+
 ## Not mutation-tested
 
 - The MinIO contract test (local only: no store in CI).

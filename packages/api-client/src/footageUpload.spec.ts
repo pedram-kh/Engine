@@ -39,7 +39,11 @@ function fakeWorld(size: number) {
     signParts: vi.fn(async (_clip: string, numbers: number[]) => {
       calls.sign.push(numbers)
 
-      return numbers.map((number) => ({ number, bytes: Math.min(PART, size - (number - 1) * PART), url: `${SECRET}&n=${number}&k=${linkCounter++}` }))
+      return numbers.map((number) => ({
+        number,
+        bytes: Math.min(PART, size - (number - 1) * PART),
+        url: `${SECRET}&n=${number}&k=${linkCounter++}`,
+      }))
     }),
     complete: vi.fn(async () => {
       calls.complete++
@@ -62,7 +66,10 @@ function fakeWorld(size: number) {
 
 function trackedSource(size: number): { source: FootageSource; reads: Array<[number, number]> } {
   const reads: Array<[number, number]> = []
-  const file = new File([new Uint8Array(size)], 'take1.mp4', { type: 'video/mp4', lastModified: 1700000000000 })
+  const file = new File([new Uint8Array(size)], 'take1.mp4', {
+    type: 'video/mp4',
+    lastModified: 1700000000000,
+  })
   const base = blobSource(file)
 
   return {
@@ -98,13 +105,24 @@ describe('createFootageUploader', () => {
     // Progress only moves forward and ends at the whole.
     const bytes = events.map((e) => e.bytes)
     expect([...bytes].sort((a, b) => a - b)).toEqual(bytes)
-    expect(events.at(-1)).toMatchObject({ bytes: 35, total: 35, parts: 4, partCount: 4, phase: 'done' })
+    expect(events.at(-1)).toMatchObject({
+      bytes: 35,
+      total: 35,
+      parts: 4,
+      partCount: 4,
+      phase: 'done',
+    })
   })
 
   it('asks for links ten at a time at most', async () => {
     const w = fakeWorld(PART * 25)
     const { source } = trackedSource(PART * 25)
-    await createFootageUploader({ api: w.api, putPart: w.putOk, sleep: noSleep, concurrency: 1 }).upload({ slot: 's', source })
+    await createFootageUploader({
+      api: w.api,
+      putPart: w.putOk,
+      sleep: noSleep,
+      concurrency: 1,
+    }).upload({ slot: 's', source })
     expect(Math.max(...w.calls.sign.map((n) => n.length))).toBeLessThanOrEqual(10)
     expect(w.store.size).toBe(25)
   })
@@ -121,7 +139,10 @@ describe('createFootageUploader', () => {
       await w.putOk(url, body)
     })
     const sleep = vi.fn(noSleep)
-    await createFootageUploader({ api: w.api, putPart: put, sleep, concurrency: 1 }).upload({ slot: 's', source })
+    await createFootageUploader({ api: w.api, putPart: put, sleep, concurrency: 1 }).upload({
+      slot: 's',
+      source,
+    })
     expect(sleep).toHaveBeenCalledTimes(1)
     expect(put).toHaveBeenCalledTimes(4) // one failed + three parts
     expect(w.store.size).toBe(3)
@@ -137,7 +158,13 @@ describe('createFootageUploader', () => {
       if (n >= 3) throw new FootagePutError(0)
       await w.putOk(url, body)
     })
-    const first = createFootageUploader({ api: w.api, putPart: dying, sleep: noSleep, concurrency: 1, attempts: 3 })
+    const first = createFootageUploader({
+      api: w.api,
+      putPart: dying,
+      sleep: noSleep,
+      concurrency: 1,
+      attempts: 3,
+    })
     const err = await first.upload({ slot: 's', source }).catch((e: unknown) => e)
     expect(err).toBeInstanceOf(FootageUploadError)
     expect((err as FootageUploadError).reason).toBe('storage')
@@ -148,10 +175,19 @@ describe('createFootageUploader', () => {
     const again = trackedSource(45)
     w.calls.put.length = 0
     const events: FootageProgressEvent[] = []
-    await createFootageUploader({ api: w.api, putPart: w.putOk, sleep: noSleep, concurrency: 1 }).upload({ slot: 's', source: again.source, onProgress: (e) => events.push(e) })
+    await createFootageUploader({
+      api: w.api,
+      putPart: w.putOk,
+      sleep: noSleep,
+      concurrency: 1,
+    }).upload({ slot: 's', source: again.source, onProgress: (e) => events.push(e) })
     expect(w.calls.put.sort()).toEqual([3, 4, 5])
     expect(again.reads.map(([o]) => o).sort((a, b) => a - b)).toEqual([20, 30, 40])
-    expect(events.find((e) => e.phase === 'sending')).toMatchObject({ resumed: true, bytes: 20, parts: 2 })
+    expect(events.find((e) => e.phase === 'sending')).toMatchObject({
+      resumed: true,
+      bytes: 20,
+      parts: 2,
+    })
     expect(w.calls.complete).toBe(1)
   })
 
@@ -167,7 +203,12 @@ describe('createFootageUploader', () => {
       }
       await w.putOk(url, body)
     }
-    await createFootageUploader({ api: w.api, putPart: put, sleep: noSleep, concurrency: 1 }).upload({ slot: 's', source })
+    await createFootageUploader({
+      api: w.api,
+      putPart: put,
+      sleep: noSleep,
+      concurrency: 1,
+    }).upload({ slot: 's', source })
     expect(w.calls.sign.flat().filter((n) => n === 1)).toHaveLength(2)
     expect(w.store.size).toBe(2)
   })
@@ -178,7 +219,14 @@ describe('createFootageUploader', () => {
     const put = vi.fn(async () => {
       throw new FootagePutError(400)
     })
-    const err = await createFootageUploader({ api: w.api, putPart: put, sleep: noSleep, concurrency: 1 }).upload({ slot: 's', source }).catch((e: unknown) => e)
+    const err = await createFootageUploader({
+      api: w.api,
+      putPart: put,
+      sleep: noSleep,
+      concurrency: 1,
+    })
+      .upload({ slot: 's', source })
+      .catch((e: unknown) => e)
     expect((err as FootageUploadError).reason).toBe('storage')
     expect(put).toHaveBeenCalledTimes(1)
     expect(w.calls.complete).toBe(0)
@@ -192,19 +240,28 @@ describe('createFootageUploader', () => {
       await w.putOk(url, body)
       ctl.abort()
     }
-    const err = await createFootageUploader({ api: w.api, putPart: put, sleep: noSleep, concurrency: 1 }).upload({ slot: 's', source, signal: ctl.signal }).catch((e: unknown) => e)
+    const err = await createFootageUploader({
+      api: w.api,
+      putPart: put,
+      sleep: noSleep,
+      concurrency: 1,
+    })
+      .upload({ slot: 's', source, signal: ctl.signal })
+      .catch((e: unknown) => e)
     expect((err as FootageUploadError).reason).toBe('cancelled')
     expect(w.store.size).toBe(1)
     expect(w.calls.complete).toBe(0)
   })
 
-  it('the server\'s refusal on finish reaches the caller as it is', async () => {
+  it("the server's refusal on finish reaches the caller as it is", async () => {
     const w = fakeWorld(10)
     const { source } = trackedSource(10)
     w.api.complete = vi.fn(async () => {
       throw Object.assign(new Error('not a video'), { code: 'footage.not_a_video' })
     })
-    const err = await createFootageUploader({ api: w.api, putPart: w.putOk, sleep: noSleep }).upload({ slot: 's', source }).catch((e: unknown) => e)
+    const err = await createFootageUploader({ api: w.api, putPart: w.putOk, sleep: noSleep })
+      .upload({ slot: 's', source })
+      .catch((e: unknown) => e)
     expect((err as { code: string }).code).toBe('footage.not_a_video')
   })
 
@@ -215,8 +272,20 @@ describe('createFootageUploader', () => {
     const put = async (): Promise<void> => {
       throw new FootagePutError(0)
     }
-    const err = await createFootageUploader({ api: w.api, putPart: put, sleep: noSleep, attempts: 2, concurrency: 1 }).upload({ slot: 's', source, onProgress: (e) => events.push(e) }).catch((e: unknown) => e)
-    const out = JSON.stringify({ message: (err as Error).message, stack: (err as Error).stack ?? '', events })
+    const err = await createFootageUploader({
+      api: w.api,
+      putPart: put,
+      sleep: noSleep,
+      attempts: 2,
+      concurrency: 1,
+    })
+      .upload({ slot: 's', source, onProgress: (e) => events.push(e) })
+      .catch((e: unknown) => e)
+    const out = JSON.stringify({
+      message: (err as Error).message,
+      stack: (err as Error).stack ?? '',
+      events,
+    })
     expect(out).not.toContain('SECRET123')
     expect(out).not.toContain('X-Amz')
     expect(out).not.toContain('store.example.test')
@@ -228,7 +297,9 @@ describe('createFootageUploader', () => {
       throw Object.assign(new Error('empty'), { code: 'footage.empty' })
     })
     const src = blobSource(new File([], 'x.mp4', { type: 'video/mp4' }))
-    const err = await createFootageUploader({ api: w.api, putPart: w.putOk }).upload({ slot: 's', source: src }).catch((e: unknown) => e)
+    const err = await createFootageUploader({ api: w.api, putPart: w.putOk })
+      .upload({ slot: 's', source: src })
+      .catch((e: unknown) => e)
     expect((err as { code: string }).code).toBe('footage.empty')
     expect(w.calls.put).toHaveLength(0)
   })

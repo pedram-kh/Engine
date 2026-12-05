@@ -2961,14 +2961,16 @@
           "noteTooLong": "Quella nota è troppo lunga.",
           "decided": "Su questa clip è già stata presa una decisione.",
           "changed": "Il creator ha sostituito questa clip. Riapri il girato per vedere la nuova.",
-          "notSubmitted": "Il creator non ha ancora inviato il girato."
+          "notSubmitted": "Il creator non ha ancora inviato il girato.",
+          "editingStarted": "Il montaggio di questo materiale è iniziato, quindi qui non si può più chiedere di rigirare."
         },
         "refilmDialog": {
           "title": "Chiedi di rigirare",
           "body": "Il creator viene avvisato e carica una nuova ripresa di questa clip.",
           "note": "Cosa deve cambiare?",
           "cancel": "Annulla",
-          "send": "Invia richiesta"
+          "send": "Invia richiesta",
+          "approvedNote": "Questo clip è approvato. Se chiedi una nuova ripresa, il materiale non è più approvato finché non lo approvi di nuovo."
         },
         "label": "Girato",
         "chip": {

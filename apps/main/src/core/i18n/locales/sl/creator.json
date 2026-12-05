@@ -715,7 +715,15 @@
       "footage": {
         "title": "Vaš posnetek",
         "intro": "En posnetek za vsak hook, vrstico in B-roll kader. Posnetek lahko pred oddajo kadar koli zamenjate.",
-        "keepOpen": "Med nalaganjem naj bo aplikacija odprta",
+        "keepOpen": "Med nalaganjem naj bo ta stran odprta",
+        "keepOpenApp": "Med nalaganjem naj bo aplikacija odprta",
+        "closed": "Potrdite, da ste prebrali brief, da lahko začnete nalagati.",
+        "yourClip": "Vaš posnetek",
+        "saidStatus": {
+          "saving": "Shranjevanje…",
+          "saved": "Shranjeno",
+          "error": "Ni shranjeno. Vaše besede so še tu, poskusili bomo znova."
+        },
         "overall": "Naloženo {done} od {total}",
         "optional": "Neobvezno",
         "slot": {
@@ -735,6 +743,7 @@
         "sent": "{done} od {total}",
         "agencyNote": "Agencija sporoča:",
         "changed": "Brief se je spremenil po nalaganju tega posnetka. Preverite, ali še ustreza.",
+        "changedLocked": "Brief se je spremenil, ko ste naložili ta posnetek. Če bo treba snemati znova, vas bo agencija zaprosila.",
         "resume": "To nalaganje ni bilo dokončano. Ponovno izberite isti video in nadaljujte.",
         "upload": "Naloži posnetek",
         "replace": "Zamenjaj",
@@ -770,7 +779,8 @@
           "expired": "To nalaganje je poteklo. Ponovno izberite video, da začnete znova.",
           "connection": "Povezava je bila prekinjena. Poskusite znova: nalaganje se nadaljuje tam, kjer se je ustavilo.",
           "storage": "Videa trenutno ni bilo mogoče shraniti. Poskusite znova.",
-          "generic": "Ni uspelo. Poskusite znova."
+          "generic": "Ni uspelo. Poskusite znova.",
+          "notAcknowledged": "Pred dodajanjem posnetkov preberite brief in ga potrdite."
         }
       }
     },

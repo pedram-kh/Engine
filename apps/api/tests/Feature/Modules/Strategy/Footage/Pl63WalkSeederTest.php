@@ -63,7 +63,8 @@ it('seeds every footage state: nothing, half, submitted, re-film asked, approved
         ->and(footageStateOf('dana'))->toBe('submitted');
 
     // Half: exactly one clip of the hooks. Dana's hooks carry the "changed" mark; the clips are real MP4/MOV bytes in the store.
-    $emil = DB::table('footage_submissions')->where('state', 'in_progress')->value('id');
+    $emilCreator = (int) DB::table('creators')->where('user_id', User::query()->where('email', 'emil'.Pl32WalkSeeder::DOMAIN)->value('id'))->value('id');
+    $emil = DB::table('footage_submissions')->where('creator_id', $emilCreator)->value('id');
     expect(DB::table('footage_slots')->where('submission_id', $emil)->where('state', 'uploaded')->count())->toBe(1)
         ->and(DB::table('footage_slots')->where('changed_since_upload', true)->count())->toBeGreaterThanOrEqual(1)
         ->and(DB::table('footage_clips')->where('status', 'uploaded')->pluck('container')->unique()->sort()->values()->all())->toBe(['mov', 'mp4'])
@@ -71,6 +72,34 @@ it('seeds every footage state: nothing, half, submitted, re-film asked, approved
     foreach (walkStore()->objects as $bytes) {
         expect(substr($bytes, 4, 4))->toBe('ftyp');
     }
+});
+
+it('A10: Nora has TWO approved scripts (the second with lines and B-roll), every clip but B-roll in, not submitted; only Oskar has not read his brief', function (): void {
+    $this->seed(Pl63WalkSeeder::class);
+    $user = User::query()->where('email', 'nora'.Pl32WalkSeeder::DOMAIN)->firstOrFail();
+    $creator = (int) DB::table('creators')->where('user_id', $user->id)->value('id');
+    $submissions = DB::table('footage_submissions')->where('creator_id', $creator);
+    $subId = (int) $submissions->value('id');
+
+    expect($submissions->value('state'))->toBe('in_progress');
+    $numbers = DB::table('wave_scripts')->pluck('number', 'id');
+    $slots = DB::table('footage_slots')->where('submission_id', $subId)->get()->each(function (object $row) use ($numbers): void {
+        $row->script_number = (int) $numbers[$row->script_id];
+    });
+    $by = fn (int $script, string $kind) => $slots->where('script_number', $script)->where('kind', $kind);
+    expect($slots->pluck('script_number')->unique()->sort()->values()->all())->toBe([1, 2])
+        ->and($by(1, 'hook'))->toHaveCount(3)->and($by(2, 'line'))->toHaveCount(2)->and($by(2, 'broll'))->toHaveCount(2)
+        ->and($slots->where('kind', 'broll')->where('state', 'empty'))->toHaveCount(2)
+        ->and($slots->where('kind', '!=', 'broll')->where('state', '!=', 'empty'))->toHaveCount(8);
+
+    // Every creator who uploaded read her brief first (A2); Oskar has not.
+    foreach (['nora', 'emil', 'filip', 'zuzana', 'hana', 'dana'] as $local) {
+        $c = (int) DB::table('creators')->where('user_id', User::query()->where('email', $local.Pl32WalkSeeder::DOMAIN)->value('id'))->value('id');
+        $wc = (int) DB::table('wave_creators')->where('creator_id', $c)->value('id');
+        $this->assertNotNull(DB::table('handoff_briefs')->where('wave_creator_id', $wc)->value('acknowledged_at'), $local);
+    }
+    $o = (int) DB::table('creators')->where('user_id', User::query()->where('email', 'oskar'.Pl32WalkSeeder::DOMAIN)->value('id'))->value('id');
+    expect(DB::table('handoff_briefs')->where('wave_creator_id', (int) DB::table('wave_creators')->where('creator_id', $o)->value('id'))->value('acknowledged_at'))->toBeNull();
 });
 
 it('is idempotent: a second run writes nothing', function (): void {

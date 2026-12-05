@@ -715,7 +715,15 @@
       "footage": {
         "title": "Materialul tău",
         "intro": "Câte un clip pentru fiecare hook, replică și cadru B-roll. Poți înlocui un clip oricând înainte de trimitere.",
-        "keepOpen": "Ține aplicația deschisă cât timp se încarcă",
+        "keepOpen": "Ține această pagină deschisă cât timp încarci",
+        "keepOpenApp": "Ține aplicația deschisă cât timp se încarcă",
+        "closed": "Confirmă că ai citit brieful pentru a începe încărcarea.",
+        "yourClip": "Clipul tău",
+        "saidStatus": {
+          "saving": "Se salvează…",
+          "saved": "Salvat",
+          "error": "Nesalvat. Cuvintele tale sunt încă aici și vom încerca din nou."
+        },
         "overall": "{done} din {total} încărcate",
         "optional": "Opțional",
         "slot": {
@@ -735,6 +743,7 @@
         "sent": "{done} din {total}",
         "agencyNote": "Agenția spune:",
         "changed": "Briefului i s-a schimbat conținutul după ce ai încărcat acest clip. Verifică dacă încă se potrivește.",
+        "changedLocked": "Brieful s-a schimbat după ce ai încărcat acest clip. Dacă e nevoie de o nouă filmare, agenția îți va cere.",
         "resume": "Această încărcare nu s-a terminat. Alege din nou același videoclip pentru a continua.",
         "upload": "Încarcă clip",
         "replace": "Înlocuiește",
@@ -770,7 +779,8 @@
           "expired": "Această încărcare a expirat. Alege din nou videoclipul pentru a reîncepe.",
           "connection": "Conexiunea s-a întrerupt. Încearcă din nou: încărcarea continuă de unde a rămas.",
           "storage": "Videoclipul nu a putut fi salvat acum. Încearcă din nou.",
-          "generic": "Nu a mers. Încearcă din nou."
+          "generic": "Nu a mers. Încearcă din nou.",
+          "notAcknowledged": "Citește brieful și confirmă-l înainte de a adăuga clipuri."
         }
       }
     },

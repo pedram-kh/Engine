@@ -2961,14 +2961,16 @@
           "noteTooLong": "Bilješka je predugačka.",
           "decided": "O ovom je isječku već odlučeno.",
           "changed": "Kreator je zamijenio ovaj isječak. Ponovno otvorite materijal da vidite novi.",
-          "notSubmitted": "Kreator još nije poslao materijal."
+          "notSubmitted": "Kreator još nije poslao materijal.",
+          "editingStarted": "Montaža ovog materijala je počela pa se ovdje više ne može tražiti ponovno snimanje."
         },
         "refilmDialog": {
           "title": "Zatraži ponovno snimanje",
           "body": "Kreator će biti obaviješten i prenijet će novi snimak ovog isječka.",
           "note": "Što treba promijeniti?",
           "cancel": "Odustani",
-          "send": "Pošalji zahtjev"
+          "send": "Pošalji zahtjev",
+          "approvedNote": "Ovaj je klip odobren. Ako zatražite novu snimku, materijal više nije odobren dok ga ponovno ne odobrite."
         },
         "label": "Materijal",
         "chip": {

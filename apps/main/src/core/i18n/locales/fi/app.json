@@ -2961,14 +2961,16 @@
           "noteTooLong": "Muistiinpano on liian pitkä.",
           "decided": "Tästä klipistä on jo päätetty.",
           "changed": "Tekijä korvasi tämän klipin. Avaa materiaali uudelleen nähdäksesi uuden.",
-          "notSubmitted": "Tekijä ei ole vielä lähettänyt materiaalia."
+          "notSubmitted": "Tekijä ei ole vielä lähettänyt materiaalia.",
+          "editingStarted": "Tämän kuvamateriaalin editointi on alkanut, joten uutta kuvausta ei voi enää pyytää täältä."
         },
         "refilmDialog": {
           "title": "Pyydä kuvaamaan uudelleen",
           "body": "Tekijälle ilmoitetaan, ja hän lataa uuden oton tästä klipistä.",
           "note": "Mitä pitää muuttaa?",
           "cancel": "Peruuta",
-          "send": "Lähetä pyyntö"
+          "send": "Lähetä pyyntö",
+          "approvedNote": "Tämä klippi on hyväksytty. Jos pyydät uuden oton, materiaali ei ole enää hyväksytty ennen kuin hyväksyt sen uudelleen."
         },
         "label": "Materiaali",
         "chip": {

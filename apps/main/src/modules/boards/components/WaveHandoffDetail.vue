@@ -17,6 +17,7 @@ const props = defineProps<{
   handoff: WaveCreatorHandoff
 }>()
 
+const emit = defineEmits<{ review: [] }>()
 const { t } = useI18n()
 
 const briefChip = computed(() => chipKey(props.handoff))
@@ -81,6 +82,17 @@ const reasons = computed(() =>
           }}
         </span>
       </div>
+      <v-btn
+        v-if="footageSummary && canReviewFootage(footageSummary)"
+        color="primary"
+        variant="tonal"
+        size="small"
+        class="mt-2"
+        data-test="board-card-drawer-wave-review"
+        @click="emit('review')"
+      >
+        {{ t('app.strategy.footage.review') }}
+      </v-btn>
     </div>
     <ul
       v-if="reasons.length > 0"

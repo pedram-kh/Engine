@@ -2961,14 +2961,16 @@
           "noteTooLong": "Esa nota es demasiado larga.",
           "decided": "Este clip ya tiene una decisión.",
           "changed": "El creador sustituyó este clip. Vuelve a abrir el material para ver el nuevo.",
-          "notSubmitted": "El creador aún no ha enviado el material."
+          "notSubmitted": "El creador aún no ha enviado el material.",
+          "editingStarted": "La edición de este material ya ha empezado, así que aquí ya no se puede pedir una nueva grabación."
         },
         "refilmDialog": {
           "title": "Pedir que se vuelva a grabar",
           "body": "Se avisa al creador y sube una nueva toma de este clip.",
           "note": "¿Qué debe cambiar?",
           "cancel": "Cancelar",
-          "send": "Enviar solicitud"
+          "send": "Enviar solicitud",
+          "approvedNote": "Este clip está aprobado. Si pides una nueva toma, el material deja de estar aprobado hasta que lo apruebes de nuevo."
         },
         "label": "Material",
         "chip": {

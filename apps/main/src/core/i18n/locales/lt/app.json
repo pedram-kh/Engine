@@ -2961,14 +2961,16 @@
           "noteTooLong": "Pastaba per ilga.",
           "decided": "Dėl šio klipo jau nuspręsta.",
           "changed": "Kūrėjas pakeitė šį klipą. Iš naujo atidarykite medžiagą, kad pamatytumėte naują.",
-          "notSubmitted": "Kūrėjas dar nepateikė medžiagos."
+          "notSubmitted": "Kūrėjas dar nepateikė medžiagos.",
+          "editingStarted": "Šios medžiagos montavimas prasidėjo, todėl čia nebegalima prašyti filmuoti iš naujo."
         },
         "refilmDialog": {
           "title": "Prašyti filmuoti iš naujo",
           "body": "Kūrėjas gauna pranešimą ir įkelia naują šio klipo dublį.",
           "note": "Ką reikia pakeisti?",
           "cancel": "Atšaukti",
-          "send": "Siųsti prašymą"
+          "send": "Siųsti prašymą",
+          "approvedNote": "Šis klipas patvirtintas. Jei paprašysite naujo dublio, medžiaga nebebus patvirtinta, kol patvirtinsite ją iš naujo."
         },
         "label": "Medžiaga",
         "chip": {

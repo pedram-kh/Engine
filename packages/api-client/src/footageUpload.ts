@@ -17,7 +17,15 @@ import type { FootagePartLink, FootageUploadInfo } from './types/handoff'
 
 /** The calls the uploader needs from the server. The app wires these to its own http client. */
 export interface FootageUploadApi {
-  start(slot: string, input: { size: number; filename: string | null; mime: string | null; last_modified: number | null }): Promise<FootageUploadInfo>
+  start(
+    slot: string,
+    input: {
+      size: number
+      filename: string | null
+      mime: string | null
+      last_modified: number | null
+    },
+  ): Promise<FootageUploadInfo>
   signParts(clip: string, numbers: number[]): Promise<FootagePartLink[]>
   complete(clip: string): Promise<FootageUploadInfo>
   abort(clip: string): Promise<void>
@@ -82,7 +90,11 @@ export class FootagePutError extends Error {
 const defaultSleep = (ms: number): Promise<void> => new Promise((r) => setTimeout(r, ms))
 const defaultBackoff = (attempt: number): number => Math.min(8000, 500 * 2 ** (attempt - 1))
 
-export async function putPartWithFetch(url: string, body: Blob, signal?: AbortSignal): Promise<void> {
+export async function putPartWithFetch(
+  url: string,
+  body: Blob,
+  signal?: AbortSignal,
+): Promise<void> {
   let res: Response
   try {
     res = await fetch(url, { method: 'PUT', body, signal, credentials: 'omit', cache: 'no-store' })
@@ -136,7 +148,12 @@ export function createFootageUploader(options: FootageUploaderOptions): FootageU
     emit({ clip: null, bytes: 0, total, parts: 0, partCount: 0, resumed: false, phase: 'starting' })
     if (isCancelled(signal)) throw new FootageUploadError('cancelled', 'cancelled', null)
 
-    const info = await api.start(run.slot, { size: source.size, filename: source.name, mime: source.mime, last_modified: source.lastModified })
+    const info = await api.start(run.slot, {
+      size: source.size,
+      filename: source.name,
+      mime: source.mime,
+      last_modified: source.lastModified,
+    })
     const clip = info.clip
     const partBytes = info.part_bytes
     const partCount = info.part_count
@@ -167,7 +184,8 @@ export function createFootageUploader(options: FootageUploaderOptions): FootageU
       }
       for (const l of got) links.set(l.number, l.url)
       const url = links.get(n)
-      if (url === undefined) throw new FootageUploadError('link', 'The upload link could not be fetched.', clip)
+      if (url === undefined)
+        throw new FootageUploadError('link', 'The upload link could not be fetched.', clip)
       return url
     }
 
@@ -191,10 +209,22 @@ export function createFootageUploader(options: FootageUploaderOptions): FootageU
           lastStatus = e instanceof FootagePutError ? e.status : 0
           if (lastStatus === 403 || lastStatus === 401) links.delete(n)
           // 4xx other than an expired link will not mend by trying again.
-          if (lastStatus >= 400 && lastStatus < 500 && lastStatus !== 403 && lastStatus !== 401 && lastStatus !== 408 && lastStatus !== 429) {
+          if (
+            lastStatus >= 400 &&
+            lastStatus < 500 &&
+            lastStatus !== 403 &&
+            lastStatus !== 401 &&
+            lastStatus !== 408 &&
+            lastStatus !== 429
+          ) {
             throw new FootageUploadError('storage', 'The video could not be sent.', clip)
           }
-          if (attempt === attempts) throw new FootageUploadError('storage', 'The connection dropped. Open this clip again to carry on.', clip)
+          if (attempt === attempts)
+            throw new FootageUploadError(
+              'storage',
+              'The connection dropped. Open this clip again to carry on.',
+              clip,
+            )
           await sleep(backoff(attempt))
         }
       }
@@ -219,7 +249,15 @@ export function createFootageUploader(options: FootageUploaderOptions): FootageU
     await Promise.all(Array.from({ length: Math.min(concurrency, todo.length) }, worker))
     if (failure !== null) throw failure
 
-    emit({ clip, bytes, total, parts: done.size, partCount, resumed: info.resumed, phase: 'finishing' })
+    emit({
+      clip,
+      bytes,
+      total,
+      parts: done.size,
+      partCount,
+      resumed: info.resumed,
+      phase: 'finishing',
+    })
     let finished: FootageUploadInfo
     try {
       finished = await api.complete(clip)

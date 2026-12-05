@@ -39,6 +39,13 @@ it('F3: before the send the detail carries the wave status and why the brief is 
     expect($after['handoff']['state'])->toBe('sent')->and(array_keys($after['handoff']['dates']))->toBe(['acknowledge_by', 'film_by', 'upload_by']);
 });
 
+it('A6: the detail names the wave, the brand and the slot the footage review opens from', function (): void {
+    $w = F::ready();
+    F::as($w['admin'])->postJson(F::url($w, $w['slot']), [])->assertCreated();
+    $node = F::as($w['admin'])->getJson(wfBase($w).'/assignments/'.$w['assignment']->ulid)->assertOk()->json('data.attributes.wave_handoff');
+    expect($node['review'])->toBe(['wave' => $w['wave']->ulid, 'brand' => $w['brand']->ulid, 'slot' => $w['slot']->ulid]);
+});
+
 it('F3: the decline reason is read by an admin and a manager and never by staff', function (): void {
     $w = F::ready();
     F::as($w['admin'])->postJson(F::url($w, $w['slot']), [])->assertCreated();
