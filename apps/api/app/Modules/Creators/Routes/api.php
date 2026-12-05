@@ -242,6 +242,13 @@ Route::prefix('creators/me')
             Route::post('{assignment}/footage/uploads/{clip}/parts', [CreatorFootageController::class, 'parts'])->middleware('throttle:footage-parts')->name('footage.parts');
             Route::post('{assignment}/footage/uploads/{clip}/complete', [CreatorFootageController::class, 'complete'])->middleware('throttle:footage-write')->name('footage.complete');
             Route::delete('{assignment}/footage/uploads/{clip}', [CreatorFootageController::class, 'abort'])->middleware('throttle:footage-write')->name('footage.abort');
+            // PL-6X.1 — the extra files of a script (photos, voice, video). Same flag, same ownership, same fixed 404.
+            Route::post('{assignment}/footage/scripts/{script}/extras', [CreatorFootageController::class, 'startExtra'])->middleware('throttle:footage-write')->name('footage.extras.start');
+            Route::get('{assignment}/footage/extras/{extra}', [CreatorFootageController::class, 'extraResume'])->name('footage.extras.resume');
+            Route::post('{assignment}/footage/extras/{extra}/parts', [CreatorFootageController::class, 'extraParts'])->middleware('throttle:footage-parts')->name('footage.extras.parts');
+            Route::post('{assignment}/footage/extras/{extra}/complete', [CreatorFootageController::class, 'extraComplete'])->middleware('throttle:footage-write')->name('footage.extras.complete');
+            Route::put('{assignment}/footage/extras/{extra}/note', [CreatorFootageController::class, 'extraNote'])->middleware('throttle:footage-write')->name('footage.extras.note');
+            Route::delete('{assignment}/footage/extras/{extra}', [CreatorFootageController::class, 'extraRemove'])->middleware('throttle:footage-write')->name('footage.extras.remove');
             Route::post('{assignment}/footage/submit', [CreatorFootageController::class, 'submit'])->middleware('throttle:footage-write')->name('footage.submit');
 
             Route::get('{assignment}', [CreatorAssignmentDraftController::class, 'show'])

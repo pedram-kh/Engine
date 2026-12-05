@@ -95,6 +95,7 @@ Route::middleware(['auth:web', 'tenancy.agency', 'tenancy'])
         Route::get('creators/{slot}/footage', [FootageReviewController::class, 'show'])->withTrashed()->name('waves.strategy.creators.footage.show');
         Route::post('creators/{slot}/footage/clips/{clip}/play', [FootageReviewController::class, 'play'])->middleware('throttle:footage-link')->withTrashed()->name('waves.strategy.creators.footage.play');
         Route::post('creators/{slot}/footage/clips/{clip}/download', [FootageReviewController::class, 'download'])->middleware('throttle:footage-link')->withTrashed()->name('waves.strategy.creators.footage.download');
+        Route::post('creators/{slot}/footage/extras/{extra}/download', [FootageReviewController::class, 'downloadExtra'])->middleware('throttle:footage-link')->withTrashed()->name('waves.strategy.creators.footage.extras.download');
         Route::post('creators/{slot}/footage/clips/{clip}/approve', [FootageReviewController::class, 'approve'])->middleware('throttle:footage-write')->withTrashed()->name('waves.strategy.creators.footage.approve');
         Route::post('creators/{slot}/footage/clips/{clip}/refilm', [FootageReviewController::class, 'refilm'])->middleware('throttle:footage-write')->withTrashed()->name('waves.strategy.creators.footage.refilm');
         Route::delete('creators/{slot}', [WaveCreatorController::class, 'destroy'])->withTrashed()->name('waves.strategy.creators.destroy');

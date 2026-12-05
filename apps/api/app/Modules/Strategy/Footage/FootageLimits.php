@@ -36,6 +36,11 @@ final class FootageLimits
 
     public const int SAID_MAX = 2000;
 
+    /** PL-6X.1: extra files per script, and the note that goes with one. */
+    public const int EXTRAS_PER_SCRIPT = 30;
+
+    public const int EXTRA_NOTE_MAX = 300;
+
     public const int NOTE_MAX = 1000;
 
     public const int FILENAME_MAX = 255;
@@ -45,11 +50,60 @@ final class FootageLimits
 
     public const string MOV = 'mov';
 
+    /** PL-6X.1: the audio words the bytes can give (a hook or a line only; never a B-roll shot). */
+    public const string M4A = 'm4a';
+
+    public const string MP3 = 'mp3';
+
+    public const string WAV = 'wav';
+
+    /** @var array<string, string> declared audio type => the container word it must turn out to be */
+    public const array AUDIO_MIME = [
+        'audio/mp4' => self::M4A, 'audio/x-m4a' => self::M4A, 'audio/m4a' => self::M4A,
+        'audio/mpeg' => self::MP3, 'audio/mp3' => self::MP3,
+        'audio/wav' => self::WAV, 'audio/x-wav' => self::WAV, 'audio/wave' => self::WAV, 'audio/vnd.wave' => self::WAV,
+    ];
+
+    /** @var list<string> */
+    public const array AUDIO = [self::M4A, self::MP3, self::WAV];
+
     /** @var list<string> the declared types the FIRST filter lets through; the bytes decide at the end. */
     public const array DECLARED_MIME = ['video/mp4', 'video/quicktime'];
 
     /** @var list<string> a device that declares nothing: the file extension then has to be one of these. */
     public const array BLANK_MIME = ['', 'application/octet-stream'];
+
+    /**
+     * PL-6X.1: the audio kind a file DECLARES (by its type, or by its extension when the device declares nothing). The bytes decide at the
+     * end; this only chooses which check the bytes get. Null: it declares video (or nothing we accept).
+     */
+    public static function audioKind(string $mime, ?string $name): ?string
+    {
+        $mime = strtolower(trim($mime));
+        if (isset(self::AUDIO_MIME[$mime])) {
+            return self::AUDIO_MIME[$mime];
+        }
+        $ext = $name === null ? '' : strtolower(pathinfo($name, PATHINFO_EXTENSION));
+
+        return in_array($mime, self::BLANK_MIME, true) && in_array($ext, self::AUDIO, true) ? $ext : null;
+    }
+
+    public static function isAudio(?string $container): bool
+    {
+        return $container !== null && in_array($container, self::AUDIO, true);
+    }
+
+    /** The type a link to a stored clip is served as. */
+    public static function mimeOf(?string $container): string
+    {
+        return match ($container) {
+            self::MOV => 'video/quicktime',
+            self::M4A => 'audio/mp4',
+            self::MP3 => 'audio/mpeg',
+            self::WAV => 'audio/wav',
+            default => 'video/mp4',
+        };
+    }
 
     public static function partCount(int $bytes): int
     {

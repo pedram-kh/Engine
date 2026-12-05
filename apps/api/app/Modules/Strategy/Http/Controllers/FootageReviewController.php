@@ -44,6 +44,12 @@ final class FootageReviewController
         return $this->run($request, $agency, $brand, $wave, fn ($model, User $actor): array => $this->service->download($model, $actor, $slot, $clip));
     }
 
+    /** PL-6X.1: a short link to one of the creator's extra files. */
+    public function downloadExtra(Request $request, Agency $agency, Brand $brand, string $wave, string $slot, string $extra): JsonResponse
+    {
+        return $this->run($request, $agency, $brand, $wave, fn ($model, User $actor): array => $this->service->downloadExtra($model, $actor, $slot, $extra));
+    }
+
     public function approve(Request $request, Agency $agency, Brand $brand, string $wave, string $slot, string $clip): JsonResponse
     {
         return $this->run($request, $agency, $brand, $wave, fn ($model, User $actor): array => $this->service->approve($model, $actor, $slot, $clip));

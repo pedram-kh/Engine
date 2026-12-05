@@ -74,14 +74,14 @@ final class FootageCreatorService
         $name = $name === '' ? null : $name;
         $modified = isset($input['last_modified']) ? (int) $input['last_modified'] : null;
         $mime = strtolower(trim((string) ($input['mime'] ?? '')));
-        self::assertDeclared($size, $mime, $name);
+        $family = self::assertDeclared($size, $mime, $name);
 
         $abort = null;
         $resume = null;
 
         try {
             /** @var FootageClip $clip */
-            $clip = DB::transaction(function () use ($found, $slotUlid, $actor, $size, $name, $modified, $mime, &$abort, &$resume): FootageClip {
+            $clip = DB::transaction(function () use ($found, $slotUlid, $actor, $size, $name, $modified, $mime, $family, &$abort, &$resume): FootageClip {
                 $brief = FootageContext::lockedBrief($found);
                 // A2: the creator reads the brief first. One tap on "I have read it" opens every slot; a later "Send update" does not close them.
                 if ($brief->acknowledged_at === null) {
@@ -90,6 +90,10 @@ final class FootageCreatorService
                 $submission = FootageSubmissions::ensureLocked($brief);
                 $slot = FootageContext::slotIn($submission, $slotUlid, lock: true);
                 FootageContext::assertMayTouch($submission, $slot);
+                // PL-6X.1: a voice file belongs to a hook or a line, never to a B-roll shot.
+                if ($family === 'audio' && $slot->kind === FootageSlot::BROLL) {
+                    throw new FootageRefused(FootageRefused::TYPE_NOT_ALLOWED, 'A B-roll shot takes a video. Audio is for a hook or a line.', 422);
+                }
 
                 $open = FootageClip::query()->withoutGlobalScopes()->where('slot_id', $slot->id)->whereIn('status', FootageClip::OPEN)->lockForUpdate()->first();
                 if ($open !== null) {
@@ -316,8 +320,8 @@ final class FootageCreatorService
         return FootageContext::clipIn($submission, $clipUlid);
     }
 
-    /** @throws FootageRefused */
-    private static function assertDeclared(int $size, string $mime, ?string $name): void
+    /** @return 'video'|'audio' @throws FootageRefused */
+    private static function assertDeclared(int $size, string $mime, ?string $name): string
     {
         if ($size < 1) {
             throw new FootageRefused(FootageRefused::EMPTY, 'That video is empty.', 422);
@@ -325,16 +329,25 @@ final class FootageCreatorService
         if ($size > FootageLimits::MAX_BYTES) {
             throw new FootageRefused(FootageRefused::TOO_LARGE, 'That video is over 2 GB.', 422);
         }
+        if (FootageLimits::audioKind($mime, $name) !== null) {
+            return 'audio';
+        }
         $ext = $name === null ? '' : strtolower(pathinfo($name, PATHINFO_EXTENSION));
         $ok = in_array($mime, FootageLimits::DECLARED_MIME, true)
             || (in_array($mime, FootageLimits::BLANK_MIME, true) && in_array($ext, [FootageLimits::MP4, FootageLimits::MOV], true));
         if (! $ok) {
-            throw new FootageRefused(FootageRefused::TYPE_NOT_ALLOWED, 'Only MP4 and MOV videos are accepted.', 422);
+            throw new FootageRefused(FootageRefused::TYPE_NOT_ALLOWED, 'Only MP4 and MOV videos, or M4A, MP3 and WAV audio, are accepted.', 422);
         }
+
+        return 'video';
     }
 
     private static function contentType(string $mime, ?string $name): string
     {
+        $audio = FootageLimits::audioKind($mime, $name);
+        if ($audio !== null) {
+            return FootageLimits::mimeOf($audio);
+        }
         if (in_array($mime, FootageLimits::DECLARED_MIME, true)) {
             return $mime;
         }

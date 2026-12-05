@@ -149,6 +149,8 @@ export interface UserAttributes {
     creators_scripts?: boolean
     /** PL-4.1: agency-side only; true while portal_enabled AND the three flags above are on. */
     portal?: boolean
+    /** PL-6X.1: agency-side only; true while client_onboarding_enabled AND portal are on. */
+    client_onboarding?: boolean
     /** PL-6.1: creator and agency side; true only while all five flags are on (never for a platform admin). */
     handoff?: boolean
   }

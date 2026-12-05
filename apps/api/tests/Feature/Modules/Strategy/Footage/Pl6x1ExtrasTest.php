@@ -1,0 +1,288 @@
+<?php
+
+declare(strict_types=1);
+
+use App\Modules\Audit\Models\AuditLog;
+use App\Modules\Boards\Models\BoardCard;
+use App\Modules\Boards\Models\BoardColumn;
+use App\Modules\Creators\Models\Creator;
+use App\Modules\Strategy\Models\FootageClip;
+use App\Modules\Strategy\Models\FootageExtra;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
+use Tests\Support\ByteFixtures;
+use Tests\Support\FakeFootageStorage;
+use Tests\Support\Pl61Current;
+use Tests\Support\Pl63Fixtures as F;
+use Tests\Support\Pl63Video;
+use Tests\Support\PortalClient;
+use Tests\Support\PortalFixtures;
+use Tests\TestCase;
+
+uses(TestCase::class, RefreshDatabase::class);
+
+/*
+ * PL-6X.1 part B: audio on a hook or line slot, and the "extra files" of a script. Every accepted type is checked by its BYTES.
+ * The database in every run here is the one the test harness gives (sqlite in memory, or the throwaway `_test` database on pgsql).
+ */
+
+/** @return array{0: string, 1: string} [script ulid, assignment-relative url prefix] */
+function ex_script(array $w): string
+{
+    F::slots($w);
+
+    return (string) F::as($w['user'])->getJson(F::creatorUrl($w))->assertOk()->json('data.extras.scripts.0.id');
+}
+
+/** Start, put the bytes in parts, complete. Returns the response of the completion. */
+function ex_add(array $w, string $script, string $bytes, string $name, string $mime, ?string $note = null, int $expect = 200)
+{
+    $start = F::as($w['user'])->postJson(F::creatorUrl($w, "/scripts/{$script}/extras"), ['size' => strlen($bytes), 'filename' => $name, 'mime' => $mime] + ($note === null ? [] : ['note' => $note]))->assertCreated();
+    $extra = (string) $start->json('data.extra');
+    $uploadId = $w['store']->uploadIdFor(FootageExtra::query()->withoutGlobalScopes()->where('ulid', $extra)->firstOrFail()->object_key);
+    $part = 1;
+    for ($o = 0; $o < strlen($bytes); $o += 16_777_216, $part++) {
+        $w['store']->putPart((string) $uploadId, $part, substr($bytes, $o, 16_777_216));
+    }
+
+    return [$extra, F::as($w['user'])->postJson(F::creatorUrl($w, "/extras/{$extra}/complete"))->assertStatus($expect)];
+}
+
+dataset('extra types', function (): array {
+    $f = ByteFixtures::all();
+
+    return [
+        'jpg' => [$f['jpg'], 'pic.jpg', 'image/jpeg', 'photo', 'jpg'],
+        'png' => [$f['png'], 'pic.png', 'image/png', 'photo', 'png'],
+        'heic' => [$f['heic'], 'pic.heic', 'image/heic', 'photo', 'heic'],
+        'm4a' => [$f['m4a'], 'voice.m4a', 'audio/mp4', 'audio', 'm4a'],
+        'mp3' => [$f['mp3'], 'voice.mp3', 'audio/mpeg', 'audio', 'mp3'],
+        'wav' => [$f['wav'], 'voice.wav', 'audio/wav', 'audio', 'wav'],
+        'mp4' => [Pl63Video::bytes('mp4'), 'clip.mp4', 'video/mp4', 'video', 'mp4'],
+        'mov' => [Pl63Video::bytes('mov'), 'clip.mov', 'video/quicktime', 'video', 'mov'],
+    ];
+});
+
+it('accepts each of the eight types, by its bytes, and the file is ready with its kind and container', function (string $bytes, string $name, string $mime, string $kind, string $container): void {
+    $w = F::sent();
+    $script = ex_script($w);
+    [$extra, $res] = ex_add($w, $script, $bytes, $name, $mime, 'Shot at the studio');
+    $res->assertJsonPath('data.status', 'ready');
+    $row = FootageExtra::query()->withoutGlobalScopes()->where('ulid', $extra)->firstOrFail();
+    expect($row->status)->toBe('ready')->and($row->kind)->toBe($kind)->and($row->container)->toBe($container)->and($row->actual_bytes)->toBe(strlen($bytes))
+        ->and($w['store']->objects)->toHaveCount(1);
+})->with('extra types');
+
+it('refuses a file whose bytes are not what its name and type say, whatever the name, and keeps no object', function (string $bytes, string $name, string $mime): void {
+    $w = F::sent();
+    $script = ex_script($w);
+    [$extra, $res] = ex_add($w, $script, $bytes, $name, $mime, null, 422);
+    $res->assertJsonPath('errors.0.code', 'footage.type_not_allowed');
+    expect(FootageExtra::query()->withoutGlobalScopes()->where('ulid', $extra)->value('status'))->toBe('aborted')->and($w['store']->objects)->toBe([]);
+})->with([
+    'text called jpg' => [str_repeat('hello ', 200), 'a.jpg', 'image/jpeg'],
+    'png called jpg' => [ByteFixtures::all()['png'], 'a.jpg', 'image/jpeg'],
+    'wav called mp3' => [ByteFixtures::all()['wav'], 'a.mp3', 'audio/mpeg'],
+    'mp3 called m4a' => [ByteFixtures::all()['mp3'], 'a.m4a', 'audio/mp4'],
+    'jpg called mp4' => [ByteFixtures::all()['jpg'], 'a.mp4', 'video/mp4'],
+    'pdf called heic' => [ByteFixtures::all()['pdf'], 'a.heic', 'image/heic'],
+]);
+
+it('refuses a type that is not on the list, an empty file, 2 GB plus one byte, and takes exactly 2 GB', function (): void {
+    $w = F::sent();
+    $script = ex_script($w);
+    $url = F::creatorUrl($w, "/scripts/{$script}/extras");
+    F::as($w['user'])->postJson($url, ['size' => 100, 'filename' => 'a.pdf', 'mime' => 'application/pdf'])->assertStatus(422)->assertJsonPath('errors.0.code', 'footage.type_not_allowed');
+    F::as($w['user'])->postJson($url, ['size' => 0, 'filename' => 'a.jpg', 'mime' => 'image/jpeg'])->assertStatus(422)->assertJsonPath('errors.0.code', 'footage.empty');
+    F::as($w['user'])->postJson($url, ['size' => 2_147_483_649, 'filename' => 'a.jpg', 'mime' => 'image/jpeg'])->assertStatus(422)->assertJsonPath('errors.0.code', 'footage.too_large');
+    F::as($w['user'])->postJson($url, ['size' => 2_147_483_648, 'filename' => 'a.mp4', 'mime' => 'video/mp4'])->assertCreated();
+    expect(FootageExtra::query()->withoutGlobalScopes()->count())->toBe(1);
+});
+
+it('takes 30 files per script and refuses the 31st; a removed one frees a place; another script has its own 30', function (): void {
+    $w = F::sent(lines: 1);
+    $script = ex_script($w);
+    $url = F::creatorUrl($w, "/scripts/{$script}/extras");
+    $first = null;
+    for ($i = 1; $i <= 30; $i++) {
+        $made = (string) F::as($w['user'])->postJson($url, ['size' => 100, 'filename' => "a{$i}.jpg", 'mime' => 'image/jpeg'])->assertCreated()->json('data.extra');
+        $first ??= $made;
+    }
+    F::as($w['user'])->postJson($url, ['size' => 100, 'filename' => 'a31.jpg', 'mime' => 'image/jpeg'])->assertStatus(409)->assertJsonPath('errors.0.code', 'footage.extras_limit');
+    F::as($w['user'])->deleteJson(F::creatorUrl($w, "/extras/{$first}"))->assertNoContent();
+    F::as($w['user'])->postJson($url, ['size' => 100, 'filename' => 'a32.jpg', 'mime' => 'image/jpeg'])->assertCreated();
+});
+
+it('keeps a note to 300 characters and lets the creator change it', function (): void {
+    $w = F::sent();
+    $script = ex_script($w);
+    $url = F::creatorUrl($w, "/scripts/{$script}/extras");
+    F::as($w['user'])->postJson($url, ['size' => 100, 'filename' => 'a.jpg', 'mime' => 'image/jpeg', 'note' => str_repeat('n', 301)])->assertStatus(422)->assertJsonPath('errors.0.code', 'footage.text_too_long');
+    $extra = (string) F::as($w['user'])->postJson($url, ['size' => 100, 'filename' => 'a.jpg', 'mime' => 'image/jpeg', 'note' => str_repeat('n', 300)])->assertCreated()->json('data.extra');
+    F::as($w['user'])->putJson(F::creatorUrl($w, "/extras/{$extra}/note"), ['note' => str_repeat('m', 301)])->assertStatus(422);
+    F::as($w['user'])->putJson(F::creatorUrl($w, "/extras/{$extra}/note"), ['note' => 'New note'])->assertOk()->assertJsonPath('data.note', 'New note');
+    expect(FootageExtra::query()->withoutGlobalScopes()->where('ulid', $extra)->value('note'))->toBe('New note');
+});
+
+it('allows extras after the footage is submitted and refuses them once editing has started', function (): void {
+    $w = F::sent();
+    F::fillAndSubmit($w);
+    $script = ex_script($w);
+    ex_add($w, $script, ByteFixtures::all()['jpg'], 'late.jpg', 'image/jpeg');   // after submit, before editing: allowed
+    $url = F::creatorUrl($w, "/scripts/{$script}/extras");
+    $card = BoardCard::query()->where('assignment_id', $w['assignment']->id)->firstOrFail();
+    foreach (['in_edits', 'client_review', 'approved'] as $stage) {
+        $card->update(['column_id' => BoardColumn::query()->where('board_id', $card->board_id)->where('stage_key', $stage)->firstOrFail()->id]);
+        F::as($w['user'])->postJson($url, ['size' => 100, 'filename' => 'x.jpg', 'mime' => 'image/jpeg'])->assertStatus(409)->assertJsonPath('errors.0.code', 'footage.editing_started');
+    }
+});
+
+it('shows the agency the extras with a short link, never the file name; the link is not stored', function (): void {
+    $w = F::sent();
+    $script = ex_script($w);
+    [$extra] = ex_add($w, $script, ByteFixtures::all()['jpg'], 'secret-name.jpg', 'image/jpeg', 'A note');
+    F::as($w['admin'])->postJson(F::agencyUrl($w, "/extras/{$extra}/download"))->assertStatus(409)->assertJsonPath('errors.0.code', 'footage.not_submitted');
+    F::fillAndSubmit($w);
+
+    $review = F::as($w['admin'])->getJson(F::agencyUrl($w))->assertOk();
+    $item = $review->json('data.extras.scripts.0.extras.0');
+    expect($item['id'])->toBe($extra)->and($item['note'])->toBe('A note')->and($item['kind'])->toBe('photo')->and($item)->not->toHaveKey('name')
+        ->and($review->getContent())->not->toContain('secret-name');
+
+    $link = F::as($w['admin'])->postJson(F::agencyUrl($w, "/extras/{$extra}/download"))->assertOk();
+    expect($link->json('data.url'))->toContain('SIGNED-URL-CANARY');
+    $dump = json_encode(DB::table('audit_logs')->get());
+    expect($dump)->not->toContain('SIGNED-URL-CANARY')->and($dump)->not->toContain('secret-name')->and($dump)->not->toContain('A note');
+});
+
+it('writes audit rows with ids, kind and bytes only: no name, no note, no link', function (): void {
+    $w = F::sent();
+    $script = ex_script($w);
+    [$extra] = ex_add($w, $script, ByteFixtures::all()['mp3'], 'private-voice.mp3', 'audio/mpeg', 'private note text');
+    F::fillAndSubmit($w);
+    F::as($w['admin'])->postJson(F::agencyUrl($w, "/extras/{$extra}/download"))->assertOk();
+    F::as($w['user'])->deleteJson(F::creatorUrl($w, "/extras/{$extra}"))->assertNoContent();
+
+    $rows = AuditLog::query()->withoutGlobalScopes()->whereIn('action', ['footage_extra.added', 'footage_extra.downloaded', 'footage_extra.removed'])->get();
+    expect($rows->map(fn ($r) => $r->action->value)->sort()->values()->all())->toBe(['footage_extra.added', 'footage_extra.downloaded', 'footage_extra.removed']);
+    foreach ($rows as $r) {
+        $json = json_encode($r->metadata);
+        expect($json)->not->toContain('private')->and($json)->not->toContain('.mp3')->and($json)->not->toContain('SIGNED');
+        expect(array_diff(array_keys((array) $r->metadata), ['footage_submission_id', 'script_id', 'footage_extra_id', 'extra_kind', 'extra_bytes']))->toBe([]);
+    }
+});
+
+it('keeps an extra out of reach of another creator, a client person, an agency person of another agency, and a signed-out caller', function (): void {
+    $w = F::sent();
+    $script = ex_script($w);
+    [$extra] = ex_add($w, $script, ByteFixtures::all()['jpg'], 'a.jpg', 'image/jpeg');
+    $otherCreator = Creator::factory()->approved()->create();
+    $otherUser = $otherCreator->user()->firstOrFail();
+    $mine = F::creatorUrl($w, "/extras/{$extra}");
+
+    // Another creator, through HER OWN assignment id or through mine: the same fixed 404, nothing changes.
+    F::as($otherUser)->getJson($mine)->assertNotFound();
+    F::as($otherUser)->putJson($mine.'/note', ['note' => 'mine now'])->assertNotFound();
+    F::as($otherUser)->deleteJson($mine)->assertNotFound();
+    F::as($otherUser)->postJson($mine.'/complete')->assertNotFound();
+    expect(FootageExtra::query()->withoutGlobalScopes()->where('ulid', $extra)->value('removed_at'))->toBeNull();
+
+    // A person of another agency cannot get a link to it (here: another creator's user has no agency role at all).
+    F::fillAndSubmit($w);
+    F::as($otherUser)->postJson(F::agencyUrl($w, "/extras/{$extra}/download"))->assertStatus(404);
+    // Signed out.
+    auth()->forgetGuards();
+    app('session')->flush();
+    $this->getJson($mine)->assertUnauthorized();
+    $this->postJson(F::agencyUrl($w, "/extras/{$extra}/download"))->assertUnauthorized();
+});
+
+it('puts audio on a hook and a line slot, and refuses it on a B-roll slot', function (): void {
+    $w = F::sent(lines: 1, broll: 1);
+    $slots = F::slots($w);
+    $by = fn (string $kind) => collect($slots)->firstWhere('kind', $kind);
+    expect($by('broll'))->not->toBeNull();
+    $wav = ByteFixtures::all()['wav'];
+
+    foreach (['hook', 'line'] as $kind) {
+        $slot = $by($kind);
+        $start = F::as($w['user'])->postJson(F::creatorUrl($w, "/slots/{$slot['id']}/uploads"), ['size' => strlen($wav), 'filename' => 'voice.wav', 'mime' => 'audio/wav'])->assertCreated();
+        $clip = (string) $start->json('data.clip');
+        $w['store']->putPart((string) $w['store']->uploadIdFor(F::clipRow($clip)->object_key), 1, $wav);
+        F::as($w['user'])->postJson(F::creatorUrl($w, "/uploads/{$clip}/complete"))->assertOk();
+        expect(F::clipRow($clip)->container)->toBe('wav');
+    }
+    F::as($w['user'])->postJson(F::creatorUrl($w, "/slots/{$by('broll')['id']}/uploads"), ['size' => strlen($wav), 'filename' => 'voice.wav', 'mime' => 'audio/wav'])
+        ->assertStatus(422)->assertJsonPath('errors.0.code', 'footage.type_not_allowed');
+    expect(FootageClip::query()->withoutGlobalScopes()->where('slot_id', F::slotRow($by('broll')['id'])->id)->count())->toBe(0);
+});
+
+it('checks audio on a slot by its bytes: text named .m4a is refused and nothing is kept', function (): void {
+    $w = F::sent();
+    $slot = collect(F::slots($w))->firstWhere('kind', 'hook');
+    $bytes = str_repeat('not audio ', 100);
+    $start = F::as($w['user'])->postJson(F::creatorUrl($w, "/slots/{$slot['id']}/uploads"), ['size' => strlen($bytes), 'filename' => 'v.m4a', 'mime' => 'audio/mp4'])->assertCreated();
+    $clip = (string) $start->json('data.clip');
+    $w['store']->putPart((string) $w['store']->uploadIdFor(F::clipRow($clip)->object_key), 1, $bytes);
+    F::as($w['user'])->postJson(F::creatorUrl($w, "/uploads/{$clip}/complete"))->assertStatus(422);
+    expect(F::clipRow($clip)->status)->toBe('aborted')->and($w['store']->objects)->toBe([]);
+});
+
+it('carries each B-roll shot type and description in the creator brief', function (): void {
+    $w = F::sent(lines: 1, broll: 2);
+    $brief = F::as($w['user'])->getJson("/api/v1/creators/me/assignments/{$w['assignment']->ulid}/brief")->assertOk()->json('data');
+    $broll = [];
+    $walk = function (array $node) use (&$walk, &$broll): void {
+        foreach ($node as $key => $value) {
+            if ($key === 'broll' && is_array($value)) {
+                array_push($broll, ...array_values($value));
+            } elseif (is_array($value)) {
+                $walk($value);
+            }
+        }
+    };
+    $walk($brief);
+    expect($broll)->toHaveCount(2);
+    foreach ($broll as $row) {
+        expect($row)->toHaveKeys(['code', 'position', 'shot_type', 'description'])->and(array_diff(array_keys($row), ['code', 'position', 'shot_type', 'description', 'ref']))->toBe([]);
+    }
+});
+
+it('refuses a client person with a real portal session on every extras route, creator side and agency side, with the signed-out answer and no link', function (): void {
+    $w = F::sent();
+    $script = ex_script($w);
+    [$extra] = ex_add($w, $script, ByteFixtures::all()['jpg'], 'a.jpg', 'image/jpeg');
+    F::fillAndSubmit($w);
+    $calls = $w['store']->calls;
+    $probes = [
+        ['getJson', F::creatorUrl($w), []],
+        ['postJson', F::creatorUrl($w, "/scripts/{$script}/extras"), ['size' => 100, 'filename' => 'x.jpg', 'mime' => 'image/jpeg']],
+        ['getJson', F::creatorUrl($w, "/extras/{$extra}"), []],
+        ['postJson', F::creatorUrl($w, "/extras/{$extra}/parts"), ['numbers' => [1]]],
+        ['postJson', F::creatorUrl($w, "/extras/{$extra}/complete"), []],
+        ['putJson', F::creatorUrl($w, "/extras/{$extra}/note"), ['note' => 'x']],
+        ['deleteJson', F::creatorUrl($w, "/extras/{$extra}"), []],
+        ['getJson', F::agencyUrl($w), []],
+        ['postJson', F::agencyUrl($w, "/extras/{$extra}/download"), []],
+    ];
+    $signedOut = [];
+    foreach ($probes as $i => [$method, $url, $body]) {
+        auth()->forgetGuards();
+        $r = Pl61Current::test()->{$method}($url, $body);
+        $signedOut[$i] = [$r->getStatusCode(), $r->getContent()];
+        expect($signedOut[$i][0])->toBe(401);
+    }
+    $this->actingAs($w['admin'], 'web')->postJson(PortalFixtures::url($w['agency'], $w['brand'], 'people'), ['name' => 'Ana Client', 'email' => 'ana@client.example.test'])->assertCreated();
+    $portal = new PortalClient(PortalFixtures::current());
+    auth()->forgetGuards();
+    $portal->signIn(PortalClient::keyOf($w['brand']), 'ana@client.example.test')->assertOk();
+    $cookie = (string) $portal->cookie;
+    expect($portal->get('me')->getStatusCode())->toBe(200);
+    foreach ($probes as $i => [$method, $url, $body]) {
+        auth()->forgetGuards();
+        $r = $this->withHeaders(['Origin' => PortalClient::ORIGIN])->withUnencryptedCookie('catalyst_portal_session', $cookie)->{$method}($url, $body);
+        expect($r->getStatusCode())->toBe($signedOut[$i][0], "$method $url")->and($r->getContent())->toBe($signedOut[$i][1], "$method $url")
+            ->and($r->getContent())->not->toContain(FakeFootageStorage::CANARY);
+    }
+    expect($w['store']->calls)->toBe($calls)->and(DB::table('audit_logs')->where('action', 'footage_extra.downloaded')->count())->toBe(0);
+});

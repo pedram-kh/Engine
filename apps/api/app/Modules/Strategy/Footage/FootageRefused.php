@@ -14,6 +14,9 @@ final class FootageRefused extends RuntimeException
 {
     public const string NOT_FOUND = 'footage.not_found';
 
+    /** PL-6X.1: a script already holds the most extra files it takes (30). */
+    public const string EXTRAS_LIMIT = 'footage.extras_limit';
+
     public const string SLOT_LOCKED = 'footage.slot_locked';
 
     public const string SLOT_GONE = 'footage.slot_gone';

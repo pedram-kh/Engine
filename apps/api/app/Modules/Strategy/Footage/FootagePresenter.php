@@ -46,8 +46,9 @@ final class FootagePresenter
             'resubmitted_at' => $submission->resubmitted_at?->toIso8601String(),
             'refilm_round' => $submission->refilm_round,
             'progress' => FootageSubmissions::progress($slots),
-            'limits' => ['max_bytes' => FootageLimits::MAX_BYTES, 'part_bytes' => FootageLimits::PART_BYTES, 'containers' => [FootageLimits::MP4, FootageLimits::MOV]],
+            'limits' => ['max_bytes' => FootageLimits::MAX_BYTES, 'part_bytes' => FootageLimits::PART_BYTES, 'containers' => [FootageLimits::MP4, FootageLimits::MOV], 'audio_containers' => FootageLimits::AUDIO],
             'slots' => $rows,
+            'extras' => FootageExtras::present($submission, forCreator: true),
         ];
     }
 
@@ -87,6 +88,7 @@ final class FootagePresenter
             'refilm_round' => $submission->refilm_round,
             'progress' => FootageSubmissions::progress($slots),
             'slots' => $rows,
+            'extras' => FootageExtras::present($submission, forCreator: false),
         ];
     }
 

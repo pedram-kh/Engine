@@ -24,7 +24,7 @@ uses(TestCase::class, RefreshDatabase::class);
 /** The keys of `features` at the pushed tip 15e742e3 plus `handoff` (added in Stage 1 and unchanged by Stage 2). */
 const FEATURE_KEYS_61 = [
     'account_deletion', 'campaign_region_restriction', 'campaign_brand_exclusivity', 'assignment_offer_edit', 'messages_v2_inbox',
-    'messages_v2_creator_inbox', 'waves', 'strategy', 'creators_scripts', 'portal', 'handoff', 'messages_v2_edit_search',
+    'messages_v2_creator_inbox', 'waves', 'strategy', 'creators_scripts', 'portal', 'client_onboarding', 'handoff', 'messages_v2_edit_search',
 ];
 
 it('features.handoff for an agency user is true only with all five flags; the key set of /me is the pushed one for every user', function (): void {

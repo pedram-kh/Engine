@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Modules\Strategy\Footage;
 
+use App\Core\Storage\ByteSniffer;
 use App\Modules\Audit\Enums\AuditAction;
 use App\Modules\Audit\Facades\Audit;
 use App\Modules\Identity\Models\User;
@@ -164,7 +165,19 @@ final class FootageCompleter
                 $this->fail($clip);
                 throw new FootageRefused(FootageRefused::SIZE_MISMATCH, 'The video that arrived is not the size that was announced.', 422);
             }
-            $container = FootageSniffer::container($size, fn (int $start, int $length): string => $this->storage->readRange($key, $start, $length));
+            $read = fn (int $start, int $length): string => $this->storage->readRange($key, $start, $length);
+            $audio = FootageLimits::audioKind((string) $clip->declared_mime, $clip->original_filename);
+            if ($audio !== null) {
+                // PL-6X.1: a voice file. The bytes must be that audio kind, and the slot must be a hook or a line.
+                $kind = FootageSlot::query()->withoutGlobalScopes()->whereKey($clip->slot_id)->value('kind');
+                if ($kind === FootageSlot::BROLL || ! ByteSniffer::is($audio, $size, $read)) {
+                    $this->fail($clip);
+                    throw new FootageRefused(FootageRefused::NOT_A_VIDEO, "That file doesn't look like a normal M4A, MP3 or WAV audio file.", 422);
+                }
+                $container = $audio;
+            } else {
+                $container = FootageSniffer::container($size, $read);
+            }
             if ($container === null) {
                 $this->fail($clip);
                 throw new FootageRefused(FootageRefused::NOT_A_VIDEO, "That file doesn't look like a normal MP4 or MOV video.", 422);

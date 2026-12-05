@@ -45,6 +45,7 @@ final class FootageReviewService
     public function __construct(
         private readonly FootageStorage $storage,
         private readonly HandoffNotifier $notifier,
+        private readonly FootageExtras $extras,
     ) {}
 
     /**
@@ -139,6 +140,18 @@ final class FootageReviewService
         }
 
         return $out;
+    }
+
+    /**
+     * PL-6X.1: a short link to one of the creator's extra files (a POST, so a GET never carries one).
+     *
+     * @return array{url: string, expires_in: int}
+     *
+     * @throws FootageRefused
+     */
+    public function downloadExtra(Wave $wave, User $actor, string $slotUlid, string $extraUlid): array
+    {
+        return $this->extras->downloadForAgency($wave, $actor, $this->briefOf($wave, $slotUlid), $extraUlid);
     }
 
     /**
@@ -251,7 +264,7 @@ final class FootageReviewService
     private function link(FootageClip $clip, int $minutes, ?string $disposition): array
     {
         try {
-            $url = $this->storage->presignGet($clip->object_key, $minutes, $disposition, $clip->container === FootageLimits::MOV ? 'video/quicktime' : 'video/mp4');
+            $url = $this->storage->presignGet($clip->object_key, $minutes, $disposition, FootageLimits::mimeOf($clip->container));
         } catch (FootageStorageFailed) {
             throw new FootageRefused(FootageRefused::LINK_FAILED, 'The link could not be made right now. Try again in a moment.', 502);
         }
