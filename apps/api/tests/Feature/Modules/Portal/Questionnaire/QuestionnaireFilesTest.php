@@ -114,3 +114,32 @@ it('another brand\'s person, a signed-out caller and a stranger id get the same 
     $w['anna']->post('questionnaire/uploads/01JZZZZZZZZZZZZZZZZZZZZZZZ/complete')->assertNotFound();
     expect(BrandFile::query()->withoutGlobalScopes()->where('ulid', $id)->exists())->toBeTrue();
 });
+
+it('the sweeper closes an idle upload and aborts it at the store, reopens a stuck finish, retries a failed delete, and leaves a live upload alone', function (): void {
+    $w = QuestionnaireWorld::build();
+    $start = fn () => (string) $w['anna']->post('questionnaire/questions/'.Q_FILE.'/files', ['name' => 'a.pdf', 'bytes' => strlen(QuestionnaireWorld::PDF), 'mime' => 'application/pdf'])->assertOk()->json('data.upload');
+    $row = fn (string $u) => BrandQuestionnaireUpload::query()->withoutGlobalScopes()->where('ulid', $u)->firstOrFail();
+    $live = $start();
+    $idle = $start();
+    $stuck = $start();
+    DB::table('brand_questionnaire_uploads')->where('ulid', $idle)->update(['expires_at' => now()->subHour()]);
+    DB::table('brand_questionnaire_uploads')->where('ulid', $stuck)->update(['status' => 'completing', 'last_activity_at' => now()->subMinutes(5)]);
+    expect($w['store']->openUploads())->toBe(3);
+
+    $dry = $this->artisan('onboarding:sweep-uploads', ['--dry-run' => true])->assertSuccessful();
+    expect($row($idle)->status)->toBe('uploading');
+
+    $this->artisan('onboarding:sweep-uploads')->assertSuccessful();
+    expect($row($live)->status)->toBe('uploading')->and($row($stuck)->status)->toBe('uploading')->and($row($idle)->status)->toBe('aborted')
+        ->and($row($idle)->s3_upload_id)->toBeNull()->and($w['store']->openUploads())->toBe(2);
+
+    // A store outage leaves the id in place; the next run finishes the job.
+    $again = $start();
+    DB::table('brand_questionnaire_uploads')->where('ulid', $again)->update(['expires_at' => now()->subHour()]);
+    $w['store']->down = true;
+    $this->artisan('onboarding:sweep-uploads')->assertSuccessful();
+    expect($row($again)->status)->toBe('aborted')->and($row($again)->s3_upload_id)->not->toBeNull();
+    $w['store']->down = false;
+    $this->artisan('onboarding:sweep-uploads')->assertSuccessful();
+    expect($row($again)->s3_upload_id)->toBeNull()->and($w['store']->openUploads())->toBe(2);
+});

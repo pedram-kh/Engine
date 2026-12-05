@@ -16,6 +16,7 @@ use App\Modules\Identity\Http\Middleware\EnforceImpersonation;
 use App\Modules\Identity\Http\Middleware\SetLocale;
 use App\Modules\Identity\Http\Middleware\UseAdminSessionCookie;
 use App\Modules\Portal\Console\PruneSeenRecords;
+use App\Modules\Portal\Console\SweepOnboardingUploads;
 use App\Modules\Portal\Http\Middleware\UsePortalSession;
 use App\Modules\Strategy\Console\SweepFootage;
 use App\Modules\Strategy\Console\SweepHandoff;
@@ -87,6 +88,9 @@ return Application::configure(basePath: dirname(__DIR__))
 
         // PL-6.3: abandoned footage uploads, stuck "finishing" clips, and the objects of replaced clips. A FIFTH scheduler entry for the merge list.
         $schedule->command(SweepFootage::class)->everyFifteenMinutes()->withoutOverlapping();
+
+        // PL-6X.1: abandoned client-file and creator-extra uploads. A SIXTH scheduler entry for the merge list.
+        $schedule->command(SweepOnboardingUploads::class)->everyFifteenMinutes()->withoutOverlapping();
     })
     ->withMiddleware(function (Middleware $middleware): void {
         // Sanctum SPA cookie auth. EnsureFrontendRequestsAreStateful is

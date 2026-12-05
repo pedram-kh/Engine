@@ -5,14 +5,23 @@ declare(strict_types=1);
 use App\Modules\Audit\Models\AuditLog;
 use App\Modules\Boards\Models\BoardCard;
 use App\Modules\Boards\Models\BoardColumn;
+use App\Modules\Campaigns\Enums\AssignmentStatus;
 use App\Modules\Creators\Models\Creator;
+use App\Modules\Erasure\Execution\ErasureEngine;
+use App\Modules\Erasure\Subject\SubjectSet;
+use App\Modules\Strategy\Features\HandoffEnabled;
 use App\Modules\Strategy\Models\FootageClip;
 use App\Modules\Strategy\Models\FootageExtra;
+use App\Modules\Strategy\Models\HandoffBrief;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
+use Laravel\Pennant\Feature;
 use Tests\Support\ByteFixtures;
+use Tests\Support\CreatorFixtures;
 use Tests\Support\FakeFootageStorage;
 use Tests\Support\Pl61Current;
+use Tests\Support\Pl62Fixtures;
 use Tests\Support\Pl63Fixtures as F;
 use Tests\Support\Pl63Video;
 use Tests\Support\PortalClient;
@@ -285,4 +294,111 @@ it('refuses a client person with a real portal session on every extras route, cr
             ->and($r->getContent())->not->toContain(FakeFootageStorage::CANARY);
     }
     expect($w['store']->calls)->toBe($calls)->and(DB::table('audit_logs')->where('action', 'footage_extra.downloaded')->count())->toBe(0);
+});
+
+it('the sweeper closes idle and never-started extras, reopens a stuck finish, deletes the object of a closed one, and leaves a live one alone', function (): void {
+    $w = F::sent();
+    $script = ex_script($w);
+    $url = F::creatorUrl($w, "/scripts/{$script}/extras");
+    $new = fn () => (string) F::as($w['user'])->postJson($url, ['size' => 100, 'filename' => 'a.jpg', 'mime' => 'image/jpeg'])->assertCreated()->json('data.extra');
+    $row = fn (string $u) => FootageExtra::query()->withoutGlobalScopes()->where('ulid', $u)->firstOrFail();
+    [$live, $idle, $stuck, $never] = [$new(), $new(), $new(), $new()];
+    DB::table('footage_extras')->where('ulid', $idle)->update(['expires_at' => now()->subHour()]);
+    DB::table('footage_extras')->where('ulid', $stuck)->update(['status' => 'completing', 'last_activity_at' => now()->subHour()]);
+    DB::table('footage_extras')->where('ulid', $never)->update(['s3_upload_id' => null, 'started_at' => now()->subHour()]);
+
+    $this->artisan('onboarding:sweep-uploads', ['--dry-run' => true])->assertSuccessful();
+    expect($row($idle)->status)->toBe('uploading');
+
+    $this->artisan('onboarding:sweep-uploads')->assertSuccessful();
+    expect($row($live)->status)->toBe('uploading')->and($row($stuck)->status)->toBe('uploading')->and($row($idle)->status)->toBe('aborted')->and($row($never)->status)->toBe('aborted')
+        ->and($row($idle)->object_deleted_at)->not->toBeNull()->and($w['store']->openUploads())->toBe(3);   // live, stuck, and the never-started one (its id was blanked by this test, so the fake still holds it: no real store has one)
+
+    // A closed row whose store call failed is retried; a removed file whose object was left behind too.
+    $w['store']->down = true;
+    DB::table('footage_extras')->where('ulid', $live)->update(['expires_at' => now()->subHour()]);
+    $this->artisan('onboarding:sweep-uploads')->assertSuccessful();
+    expect($row($live)->status)->toBe('aborted')->and($row($live)->object_deleted_at)->toBeNull();
+    $w['store']->down = false;
+    $this->artisan('onboarding:sweep-uploads')->assertSuccessful();
+    expect($row($live)->object_deleted_at)->not->toBeNull()->and($w['store']->openUploads())->toBe(2);
+});
+
+it('with the hand-off flag off every extras route is a 404 not_found, creator and agency, and nothing is written', function (): void {
+    $w = F::sent();
+    $script = ex_script($w);
+    [$extra] = ex_add($w, $script, ByteFixtures::all()['jpg'], 'a.jpg', 'image/jpeg');
+    F::fillAndSubmit($w);
+    $before = [DB::table('footage_extras')->count(), DB::table('audit_logs')->count(), $w['store']->calls];
+    $creator = [
+        ['postJson', F::creatorUrl($w, "/scripts/{$script}/extras")], ['getJson', F::creatorUrl($w, "/extras/{$extra}")], ['postJson', F::creatorUrl($w, "/extras/{$extra}/parts")],
+        ['postJson', F::creatorUrl($w, "/extras/{$extra}/complete")], ['putJson', F::creatorUrl($w, "/extras/{$extra}/note")], ['deleteJson', F::creatorUrl($w, "/extras/{$extra}")],
+    ];
+    foreach ($creator as [$method, $url]) {
+        Pl62Fixtures::allFlags();
+        Feature::deactivate(HandoffEnabled::NAME);
+        $r = Pl61Current::test()->actingAs($w['user'])->{$method}($url, ['size' => 1, 'numbers' => [1], 'note' => 'x']);
+        expect($r->getStatusCode())->toBe(404, "$method $url")->and($r->json('errors.0.code'))->toBe('not_found');
+    }
+    Pl62Fixtures::allFlags();
+    Feature::deactivate(HandoffEnabled::NAME);
+    $r = Pl61Current::test()->actingAs($w['admin'])->postJson(F::agencyUrl($w, "/extras/{$extra}/download"));
+    expect($r->getStatusCode())->toBe(404)->and($r->json('errors.0.code'))->toBe('not_found')
+        ->and([DB::table('footage_extras')->count(), DB::table('audit_logs')->count(), $w['store']->calls])->toBe($before);
+});
+
+it('erasure KEEPS the extra files and their objects and scrubs the file name and the note', function (): void {
+    $w = F::sent();
+    $script = ex_script($w);
+    [$extra] = ex_add($w, $script, ByteFixtures::all()['jpg'], 'Maria private holiday.jpg', 'image/jpeg', 'My home address is here');
+    $keys = array_keys($w['store']->objects);
+    expect($keys)->toHaveCount(1);
+
+    (new ErasureEngine)->run(SubjectSet::resolve($w['user']));
+
+    $row = FootageExtra::query()->withoutGlobalScopes()->where('ulid', $extra)->firstOrFail();
+    expect($row->original_filename)->toBeNull()->and($row->note)->toBeNull()->and($row->status)->toBe('ready')->and($row->object_key)->toBe($keys[0])
+        ->and(array_keys($w['store']->objects))->toBe($keys);
+});
+
+it('decides a file with no declared type by its extension, and every extension of the list works that way', function (string $kind, string $name, string $container): void {
+    $w = F::sent();
+    $script = ex_script($w);
+    [$extra, $res] = ex_add($w, $script, ByteFixtures::all()[$kind], $name, '');
+    $res->assertJsonPath('data.status', 'ready');
+    expect(FootageExtra::query()->withoutGlobalScopes()->where('ulid', $extra)->value('container'))->toBe($container);
+})->with([
+    ['jpg', 'a.JPG', 'jpg'], ['jpg', 'a.jpeg', 'jpg'], ['png', 'a.png', 'png'], ['heic', 'a.heic', 'heic'], ['heic', 'a.heif', 'heic'],
+    ['m4a', 'a.m4a', 'm4a'], ['mp3', 'a.mp3', 'mp3'], ['wav', 'a.wav', 'wav'],
+]);
+
+it('another creator with a brief and footage of her own still cannot read, change, remove or get a link to this extra, by its id', function (): void {
+    $w = F::sent();
+    $script = ex_script($w);
+    [$extra] = ex_add($w, $script, ByteFixtures::all()['jpg'], 'a.jpg', 'image/jpeg', 'mine');
+    F::fillAndSubmit($w);
+
+    // A second creator in the same wave, with a brief of her own (a copy of the first one's row) and her own footage record.
+    $second = Creator::factory()->approved()->create();
+    $assignment = CreatorFixtures::assign($w['campaign'], $second, AssignmentStatus::Contracted);
+    $slot = CreatorFixtures::slot($w, $second);
+    $copy = $w['brief']->replicate(['ulid', 'wave_creator_id', 'assignment_id', 'creator_id']);
+    $copy->forceFill(['ulid' => (string) Str::ulid(), 'wave_creator_id' => $slot->id, 'assignment_id' => $assignment->id, 'creator_id' => $second->id, 'acknowledged_at' => now()])->save();
+    $user = $second->user()->firstOrFail();
+    $base = "/api/v1/creators/me/assignments/{$assignment->ulid}/footage";
+    F::as($user)->getJson($base)->assertOk();   // her own footage record now exists
+
+    $calls = $w['store']->calls;
+    F::as($user)->getJson("{$base}/extras/{$extra}")->assertNotFound();
+    F::as($user)->postJson("{$base}/extras/{$extra}/parts", ['numbers' => [1]])->assertNotFound();
+    F::as($user)->postJson("{$base}/extras/{$extra}/complete")->assertNotFound();
+    F::as($user)->putJson("{$base}/extras/{$extra}/note", ['note' => 'hers now'])->assertNotFound();
+    F::as($user)->deleteJson("{$base}/extras/{$extra}")->assertNotFound();
+    $mine = FootageExtra::query()->withoutGlobalScopes()->where('ulid', $extra)->firstOrFail();
+    expect($mine->note)->toBe('mine')->and($mine->removed_at)->toBeNull()->and($w['store']->calls)->toBe($calls);
+    // The agency, through the OTHER creator's slot, cannot get a link to it either.
+    F::as($w['admin'])->postJson(F::agencyUrl($w, "/extras/{$extra}/download", $slot))->assertNotFound();
+    expect($w['store']->calls)->toBe($calls);
+    unset($copy);
+    expect(HandoffBrief::query()->withoutGlobalScopes()->count())->toBe(2);
 });

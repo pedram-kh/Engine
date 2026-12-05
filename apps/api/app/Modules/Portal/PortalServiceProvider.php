@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Modules\Portal;
 
 use App\Modules\Portal\Console\PruneSeenRecords;
+use App\Modules\Portal\Console\SweepOnboardingUploads;
 use App\Modules\Portal\Events\ClientCodeIssued;
 use App\Modules\Portal\Events\ClientPersonInvited;
 use App\Modules\Portal\Features\ClientOnboardingEnabled;
@@ -39,7 +40,7 @@ final class PortalServiceProvider extends ServiceProvider
         Feature::define(PortalEnabled::NAME, PortalEnabled::default());
         Feature::define(ClientOnboardingEnabled::NAME, ClientOnboardingEnabled::default());
         if ($this->app->runningInConsole()) {
-            $this->commands([PruneSeenRecords::class]);
+            $this->commands([PruneSeenRecords::class, SweepOnboardingUploads::class]);
         }
 
         Event::listen(ClientPersonInvited::class, SendClientInvitation::class);
