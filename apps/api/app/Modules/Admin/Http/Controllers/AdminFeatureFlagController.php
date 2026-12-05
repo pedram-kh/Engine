@@ -28,6 +28,7 @@ use App\Modules\Identity\Features\AccountDeletionEnabled;
 use App\Modules\Messaging\Features\MessagesV2CreatorInboxEnabled;
 use App\Modules\Messaging\Features\MessagesV2EditSearchEnabled;
 use App\Modules\Messaging\Features\MessagesV2InboxEnabled;
+use App\Modules\Portal\Features\ClientOnboardingEnabled;
 use App\Modules\Portal\Features\PortalEnabled;
 use App\Modules\Strategy\Features\CreatorsScriptsEnabled;
 use App\Modules\Strategy\Features\HandoffEnabled;
@@ -161,6 +162,10 @@ final class AdminFeatureFlagController
         PortalEnabled::NAME => [
             'label' => 'Client portal',
             'description' => 'PL-4: the brand\'s own people sign in with their email and a one-time code and look at what the agency shares; the Client access section on the Brand page. Needs the Waves, Strategy and Creators and scripts flags. Off: the agency endpoints answer 404, the portal answers as an unknown address, and the Brand page is exactly as PL-3 left it. Arm only after the portal subdomain, certificate and mail sender are confirmed.',
+        ],
+        ClientOnboardingEnabled::NAME => [
+            'label' => 'Client onboarding',
+            'description' => 'PL-6X: the onboarding questionnaire the brand\'s own people fill in in the portal (35 questions, autosave, files up to 300 MB), "Send questionnaire", the answers page, question comments and "Use as starting USPs" on the agency side; the Portal Home, Files and Team pages later. Needs the Client portal flag (and so the flags it needs). Off: every questionnaire endpoint answers 404 and the Brand page and the portal are exactly as PL-6 left them. The 300 MB limit of the agency Client files follows this flag (100 MB while off). Arm only after the portal CSP and the bucket CORS name each other.',
         ],
         HandoffEnabled::NAME => [
             'label' => 'Hand-off and footage',

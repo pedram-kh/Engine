@@ -7,8 +7,8 @@ namespace App\Modules\Portal;
 use App\Modules\Portal\Console\PruneSeenRecords;
 use App\Modules\Portal\Events\ClientCodeIssued;
 use App\Modules\Portal\Events\ClientPersonInvited;
+use App\Modules\Portal\Features\ClientOnboardingEnabled;
 use App\Modules\Portal\Features\PortalEnabled;
-use App\Modules\Portal\Listeners\BlockPortalMailOutsideProduction;
 use App\Modules\Portal\Listeners\SendClientCode;
 use App\Modules\Portal\Listeners\SendClientInvitation;
 use App\Modules\Portal\Models\ClientPerson;
@@ -19,7 +19,6 @@ use Illuminate\Auth\EloquentUserProvider;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Contracts\Foundation\CachesRoutes;
 use Illuminate\Http\Request;
-use Illuminate\Mail\Events\MessageSending;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Gate;
@@ -38,12 +37,11 @@ final class PortalServiceProvider extends ServiceProvider
         Gate::policy(ClientPerson::class, ClientAccessPolicy::class);
         Gate::policy(WaveClientShare::class, ClientSharingPolicy::class);
         Feature::define(PortalEnabled::NAME, PortalEnabled::default());
+        Feature::define(ClientOnboardingEnabled::NAME, ClientOnboardingEnabled::default());
         if ($this->app->runningInConsole()) {
             $this->commands([PruneSeenRecords::class]);
         }
 
-        // PL-4.1 ruling 10: registered first, always, in every environment (it is a no-op in production).
-        Event::listen(MessageSending::class, BlockPortalMailOutsideProduction::class);
         Event::listen(ClientPersonInvited::class, SendClientInvitation::class);
         Event::listen(ClientCodeIssued::class, SendClientCode::class);
         // PL-5.1 S6: one person's answers, per minute (a person cannot hammer a write; a retry with the same request id is free of effect).

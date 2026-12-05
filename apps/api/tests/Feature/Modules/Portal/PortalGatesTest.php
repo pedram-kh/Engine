@@ -105,11 +105,11 @@ it('G8: a copied wave carries no sharing, no tick and no seen record', function 
     $w['anna']->get("waves/{$new->ulid}")->assertNotFound();
 });
 
-it('G10: the notify mail goes through the catcher mailer only, in each of the 24 locales has its own words, and names no work', function (): void {
+it('G10: the notify mail goes through the configured mailer, in each of the 24 locales has its own words, and names no work', function (): void {
     Mail::fake();
     $w = PortalWorld::build(false);
     gatesPress($w['admin'], 'POST', "/api/v1/agencies/{$w['agency']->ulid}/brands/{$w['brand']->ulid}/waves/{$w['wave']->ulid}/client-notify")->assertOk();
-    Mail::assertSent(ClientWorkReadyMail::class, fn (ClientWorkReadyMail $m): bool => $m->portalMailer === 'portal_catcher' && $m->headers()->text[ClientWorkReadyMail::HEADER_MAILER] === 'portal_catcher');
+    Mail::assertSent(ClientWorkReadyMail::class, fn (ClientWorkReadyMail $m): bool => $m->portalMailer === config('mail.default') && $m->headers()->text[ClientWorkReadyMail::HEADER_MAILER] === config('mail.default'));
 
     $locales = array_map('basename', glob(base_path('lang/*'), GLOB_ONLYDIR) ?: []);
     expect($locales)->toHaveCount(24);

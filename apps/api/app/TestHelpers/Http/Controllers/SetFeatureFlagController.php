@@ -11,6 +11,7 @@ use App\Modules\Identity\Features\AccountDeletionEnabled;
 use App\Modules\Messaging\Features\MessagesV2CreatorInboxEnabled;
 use App\Modules\Messaging\Features\MessagesV2EditSearchEnabled;
 use App\Modules\Messaging\Features\MessagesV2InboxEnabled;
+use App\Modules\Portal\Features\ClientOnboardingEnabled;
 use App\Modules\Portal\Features\PortalEnabled;
 use App\Modules\Strategy\Features\CreatorsScriptsEnabled;
 use App\Modules\Strategy\Features\HandoffEnabled;
@@ -72,6 +73,7 @@ final class SetFeatureFlagController
         CreatorsScriptsEnabled::NAME,
         // PL-4.1 — OFF at deploy; the portal and agency Client access E2E legs drive it on, then off.
         PortalEnabled::NAME,
+        ClientOnboardingEnabled::NAME, // PL-6X.1 — OFF at deploy; the questionnaire legs arm it.
         HandoffEnabled::NAME, // PL-6.1: the hand-off E2E legs arm it (a reviewed entry).
     ];
 

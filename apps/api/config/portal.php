@@ -10,7 +10,6 @@ declare(strict_types=1);
  *   PORTAL_MAIL_FROM_ADDRESS        sender of portal mail (falls back to MAIL_FROM_ADDRESS)
  *   PORTAL_MAIL_FROM_NAME           sender name (falls back to MAIL_FROM_NAME)
  *   PORTAL_MAIL_REPLY_TO_ADDRESS    optional reply-to
- *   PORTAL_MAIL_CATCHER_HOST/PORT   the local mail catcher every non-production environment uses (default: this machine, 1025)
  *   PORTAL_SESSION_COOKIE           the portal session cookie name
  *   (browser side) the portal host in SANCTUM_STATEFUL_DOMAINS and in the CORS origins
  */
@@ -25,8 +24,6 @@ return [
         'from_address' => env('PORTAL_MAIL_FROM_ADDRESS'),
         'from_name' => env('PORTAL_MAIL_FROM_NAME'),
         'reply_to' => env('PORTAL_MAIL_REPLY_TO_ADDRESS'),
-        'catcher_host' => env('PORTAL_MAIL_CATCHER_HOST', '127.0.0.1'),
-        'catcher_port' => (int) env('PORTAL_MAIL_CATCHER_PORT', 1025),
     ],
 
     // One-time codes (PL-4.1 ruling 3). The HMAC key is optional: when it is empty a key is derived from APP_KEY.

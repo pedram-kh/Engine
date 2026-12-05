@@ -4,33 +4,21 @@ declare(strict_types=1);
 
 namespace App\Modules\Portal\Mail;
 
-use App\Modules\Portal\Listeners\BlockPortalMailOutsideProduction;
 use Illuminate\Support\Facades\Mail;
 
 /**
- * The one door for mail to a client person (PL-4.1 ruling 10).
+ * The one door for mail to a client person (PL-4.1 ruling 10, CHANGED by Pedram on 2026-12-05, PL-6X.1 ruling 12).
  *
- *  - In every environment that is not `production`, the mailer is `portal_catcher` (the local mail catcher). Nothing else.
- *  - In production, the configured default mailer. This class does not read or set any production mail setting.
- *  - {@see BlockPortalMailOutsideProduction} cancels a portal message outside production that
- *    did not come through here, so a second, careless way of sending cannot reach a real inbox.
+ * Portal mail follows the configured default mailer in EVERY environment, like every other mail type of the product. There is
+ * no catcher rule and no guard any more: a machine configured with real mail credentials sends portal mail for real. Tests,
+ * walks and CI choose a catcher or a fake mailer by configuration (`MAIL_MAILER`), see `PortalMailerConfigTest`.
  */
 final class PortalMailer
 {
-    /** The mailers a client-portal message may use outside production. `array` holds the message in memory (tests only). */
-    public const NON_PRODUCTION_MAILERS = ['portal_catcher', 'array'];
-
-    public const CATCHER = 'portal_catcher';
-
-    public static function isProduction(): bool
-    {
-        return app()->environment('production');
-    }
-
-    /** The mailer name for this environment. */
+    /** The mailer name: always the configured default. */
     public static function mailerName(): string
     {
-        return self::isProduction() ? (string) config('mail.default') : self::CATCHER;
+        return (string) config('mail.default');
     }
 
     /** Send now (the caller decides when: after commit). The address is the stored address of the person. */

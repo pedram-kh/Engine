@@ -135,6 +135,9 @@ export default defineConfig({
         // passwords use Argon2id and are unaffected. NEVER put cost 4 in
         // `.env.example`, `config/hashing.php` or any deployment manifest.
         BCRYPT_ROUNDS: '4',
+        // PL-6X.1 ruling 12: portal mail is no longer held in a catcher, so every E2E stack names its mailer. `array` keeps
+        // mail in memory: a developer's own `.env` can never make this stack reach a real provider. Do not remove.
+        MAIL_MAILER: 'array',
       },
       ignoreHTTPSErrors: true,
     },

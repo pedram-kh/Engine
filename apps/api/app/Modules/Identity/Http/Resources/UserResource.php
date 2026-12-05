@@ -13,6 +13,7 @@ use App\Modules\Identity\Models\User;
 use App\Modules\Messaging\Features\MessagesV2CreatorInboxEnabled;
 use App\Modules\Messaging\Features\MessagesV2EditSearchEnabled;
 use App\Modules\Messaging\Features\MessagesV2InboxEnabled;
+use App\Modules\Portal\Features\ClientOnboardingEnabled;
 use App\Modules\Portal\Features\PortalEnabled;
 use App\Modules\Strategy\Features\CreatorsScriptsEnabled;
 use App\Modules\Strategy\Features\HandoffEnabled;
@@ -94,6 +95,8 @@ final class UserResource extends JsonResource
                     'creators_scripts' => $this->isAgencySide($user) && CreatorsScriptsEnabled::active(),
                     // PL-4 — the client portal. Needs all four flags; agency side only. UI gate only; the API enforces the flag (404).
                     'portal' => $this->isAgencySide($user) && PortalEnabled::active(),
+                    // PL-6X.1 — client onboarding (the questionnaire). Needs the portal flags; agency side only. UI gate only; the API enforces the flag (404).
+                    'client_onboarding' => $this->isAgencySide($user) && ClientOnboardingEnabled::active(),
                     // PL-6.1 — the hand-off (candidate wording, "not selected"). Creator side and agency side (the Creators step's "Not selected"
                     // buttons); `false` without reading the flags for a platform admin. True only with all five flags. UI gate only, the API enforces the flag.
                     'handoff' => ($user->isCreator() || $this->isAgencySide($user)) && HandoffEnabled::active(),

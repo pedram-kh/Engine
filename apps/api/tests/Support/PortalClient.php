@@ -32,7 +32,7 @@ final class PortalClient
             'session.driver' => 'database',
             'portal.url' => self::ORIGIN,
             'portal.code.min_response_ms' => 0,
-            'mail.mailers.portal_catcher' => ['transport' => 'array'],
+            'mail.default' => 'array',
         ]);
         Event::listen(ClientCodeIssued::class, function (ClientCodeIssued $e): void {
             $this->codes[] = $e->code();

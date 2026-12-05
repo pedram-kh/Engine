@@ -175,6 +175,9 @@ export default defineConfig({
         // unaffected. NEVER put cost 4 in `.env.example`,
         // `config/hashing.php` or any deployment manifest.
         BCRYPT_ROUNDS: '4',
+        // PL-6X.1 ruling 12: portal mail is no longer held in a catcher, so every E2E stack names its mailer. `array` keeps
+        // mail in memory: a developer's own `.env` can never make this stack reach a real provider. Do not remove.
+        MAIL_MAILER: 'array',
         // PL-4.1: the brand's portal address (the "Copy link" button) only exists when the portal's web address is configured.
         FRONTEND_PORTAL_URL: 'http://portal.localhost:5175',
       },
