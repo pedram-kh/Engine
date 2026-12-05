@@ -7,6 +7,10 @@ use App\Modules\Brands\Services\BrandFileUploadService;
 use App\Modules\Creators\Database\Factories\CreatorFactory;
 use App\Modules\Identity\Models\User;
 use App\Modules\Portal\Features\ClientOnboardingEnabled;
+use App\Modules\Portal\Models\ClientPerson;
+use App\Modules\Portal\Questionnaire\Models\BrandQuestionnaire;
+use App\Modules\Portal\Questionnaire\QuestionnaireRefused;
+use App\Modules\Portal\Questionnaire\Services\QuestionnaireService;
 use App\Modules\Waves\Features\WavesEnabled;
 use Database\Seeders\Pl42WalkSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -213,4 +217,24 @@ it('a person whose row says removed is refused even while their session still ex
     $w['anna']->post('questionnaire/questions/pain_point/answer', ['value' => ['text' => 'late write'], 'revision' => 0])->assertStatus(401);
     $w['anna']->post('questionnaire/questions/pain_point/comments', ['body' => 'late', 'request_id' => (string) Str::uuid()])->assertStatus(401);
     expect(DB::table('brand_questionnaire_answers')->count())->toBe(0)->and(DB::table('brand_questionnaire_comments')->count())->toBe(0);
+});
+
+it('the service itself re-reads the person: a stale object of a removed person, or one carrying another brand\'s id, is refused (not only the session gate)', function (): void {
+    $w = QuestionnaireWorld::build();
+    $stale = ClientPerson::query()->withoutGlobalScopes()->where('email_normalized', Pl42WalkSeeder::ANNA)->firstOrFail();
+    $service = app(QuestionnaireService::class);
+
+    // Another brand's id on the object: the stored row says otherwise.
+    $other = Brand::factory()->create(['agency_id' => $stale->agency_id]);
+    BrandQuestionnaire::query()->create(['agency_id' => $stale->agency_id, 'brand_id' => $other->id, 'definition_version' => 1, 'sent_at' => now()]);
+    $liar = clone $stale;
+    $liar->brand_id = $other->id;
+    expect(fn () => $service->answer($liar, 'pain_point', ['text' => 'x'], 0))->toThrow(QuestionnaireRefused::class);
+    expect(DB::table('brand_questionnaire_answers')->count())->toBe(0);
+
+    // The row flips to removed after the object was loaded; the object still says active.
+    DB::table('client_people')->where('id', $stale->id)->update(['status' => 'removed']);
+    expect($stale->status)->not->toBe('removed');
+    expect(fn () => $service->answer($stale, 'pain_point', ['text' => 'x'], 0))->toThrow(QuestionnaireRefused::class);
+    expect(DB::table('brand_questionnaire_answers')->count())->toBe(0);
 });
