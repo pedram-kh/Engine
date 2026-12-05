@@ -6,7 +6,7 @@
  * of a request path; only the lock-proof tests spawn it, and it refuses a database that is not a throwaway `_test` database.
  *
  * ops: handoff_send, handoff_decline, handoff_sweep (PL-6.2), wave_link (WaveService::update with a campaign), step_add (WaveStepService::add), hook_save (ScriptHookService::update),
- *      person_add (ClientPeopleService::add), footage_start, footage_complete, footage_submit, footage_approve, handoff_update (PL-6.3; they share a file-backed store, `store_dir`).
+ *      person_add (ClientPeopleService::add), questionnaire_answer (QuestionnaireService::answer, PL-6X.1), footage_start, footage_complete, footage_submit, footage_approve, handoff_update (PL-6.3; they share a file-backed store, `store_dir`).
  */
 
 declare(strict_types=1);
@@ -17,6 +17,9 @@ use App\Modules\Brands\Models\Brand;
 use App\Modules\Creators\Models\Creator;
 use App\Modules\Identity\Models\User;
 use App\Modules\Portal\Features\PortalEnabled;
+use App\Modules\Portal\Models\ClientPerson;
+use App\Modules\Portal\Questionnaire\QuestionnaireRefused;
+use App\Modules\Portal\Questionnaire\Services\QuestionnaireService;
 use App\Modules\Portal\Services\ClientAccessViolation;
 use App\Modules\Portal\Services\ClientPeopleService;
 use App\Modules\Strategy\Features\CreatorsScriptsEnabled;
@@ -95,6 +98,10 @@ try {
         case 'person_add':
             app(ClientPeopleService::class)->add($agency, $brand, $actor, (string) $args['name'], (string) $args['email']);
             break;
+        case 'questionnaire_answer':
+            // PL-6X.1: one autosave by one client person (a revision of 0 means "I saw no answer").
+            app(QuestionnaireService::class)->answer(ClientPerson::query()->withoutGlobalScopes()->whereKey($args['person_id'])->firstOrFail(), (string) $args['key'], $args['value'], (int) $args['revision']);
+            break;
         case 'handoff_send':
             app(HandoffSendService::class)->send($brand, $wave ?? throw new RuntimeException('wave_id needed'), $agency, $actor, (string) $args['slot'], ['acknowledge_warnings' => true]);
             break;
@@ -129,6 +136,11 @@ try {
     $out['result'] = $e->errorCode;
 } catch (HandoffRefused|FootageRefused $e) {
     $out['result'] = $e->errorCode;
+} catch (QuestionnaireRefused $e) {
+    $out['result'] = $e->errorCode;
+    $theirs = $e->meta['theirs'] ?? null;
+    $out['theirs_value'] = $theirs?->value;
+    $out['theirs_by'] = $theirs?->answered_by_client_person_id;
 } catch (ClientAccessViolation $e) {
     $out['result'] = $e->errorCode;
 } catch (Throwable $e) {
