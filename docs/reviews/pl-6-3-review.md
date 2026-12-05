@@ -129,3 +129,12 @@ Seen and not changed: at 1600 the Submit warning is a narrow bottom sheet, not a
 - **Not run:** a real phone and the native app (the A4 app wording is proven by a unit test that fakes the platform, not on a device); the bundled Chromium playback; Safari and Firefox; the light theme; full suites locally (CI does).
 - **Not read:** any `.env` file or value; production data; the databases `catalyst` and `catalyst_demo` (never touched).
 - **Not proven:** native reading of the 23 machine-written languages; a re-film note in the app; timing of a 2 GB upload on a phone.
+
+## CI, first run of the push (run `47544294446`, tip `1af7e22e`)
+
+Green: Portal, Backend (hermetic Pest and SQLite), Backend (Pest on PostgreSQL, whole suite), Backend quick (Pint and Larastan), Frontend, Walks creator 146 and agency 126, E2E admin. **E2E portal was red**: the **PL-6.2 Playwright spec** failed on three assertions that my own earlier changes had made out of date, so the PL-6.3 steps after it (database, bucket in MinIO, the pl63 suite) were **skipped, not run**. The three, found by running that spec locally for the first time in this stage (18 tests, it had not been run since the walk fixes):
+
+1. "Change dates" read the date field's value as an ISO day; the date fields are now read-only text with a calendar menu (tech-debt row 112, built in Stage 2). The test now opens the calendar and picks a day.
+2. "Another agency sees Working on another campaign" and 3. "the wave campaign has a Drafts tab": both are the new rulings (A9 and A6). The tests now state the new rulings (and check that "another campaign" is NOT shown to another agency). No assertion was loosened: each now asserts the new, stricter fact.
+
+The pl62 spec is green locally (18 of 18) after these changes. What the object-store service did in CI (started, bucket made, whether pl63 uploaded there) is **not known from this run**: the steps were skipped. See the next run, below.

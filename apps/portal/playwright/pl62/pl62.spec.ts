@@ -446,12 +446,16 @@ test('Change dates: only the dates that changed are sent, and the creator sees "
   const [ctx, page] = await ctxFor(browser, admin, 1600)
   await openStep(page, oskar.market)
   await page.locator(`[data-test="creator-handoff-change-dates-${oskar.id}"]`).click()
+  // The date fields are read-only text with a calendar in a menu (PL-6.3, row 112): open it and pick another day (the 5th of the month shown).
   const upload = page.locator('[data-test="handoff-date-upload"] input')
-  const current = await upload.inputValue()
-  const next = new Date(new Date(`${current}T12:00:00Z`).getTime() + 2 * 86_400_000)
-    .toISOString()
-    .slice(0, 10)
-  await upload.fill(next)
+  await expect(upload).not.toHaveValue('')
+  const before = await upload.inputValue()
+  await upload.click()
+  await page
+    .locator('.v-date-picker-month__day:not(.v-date-picker-month__day--adjacent) button')
+    .filter({ hasText: /^5$/ })
+    .click()
+  await expect(upload).not.toHaveValue(before)
   await snap(page, 'a6-change-dates-1600.png')
   await page.locator('[data-test="handoff-submit"]').click()
   await expect(page.locator('[data-test="handoff-dialog"] .v-overlay__content')).toBeHidden()
@@ -616,7 +620,8 @@ test('F1: the creator calendar shows ONE entry for the campaign, named, and it o
     await ctx.close()
   }
 
-  // Agency B (Oskar is on its roster too): "Working on another campaign", dates, no name of the campaign or the brand.
+  // Agency B (Oskar is on its roster too): "Working on a campaign" (PL-6.3 ruling A9: not "another", the viewer is a different agency), dates,
+  // no name of the campaign or the brand.
   const b = await as('admin@pl32-walk-b.local')
   for (const width of [1600, 390]) {
     const [ctx, page] = await ctxFor(browser, b, width)
@@ -625,7 +630,8 @@ test('F1: the creator calendar shows ONE entry for the campaign, named, and it o
     await card.waitFor()
     await closeNav(page)
     await card.scrollIntoViewIfNeeded()
-    await expect(card).toContainText('Working on another campaign')
+    await expect(card).toContainText('Working on a campaign')
+    expect(await card.innerText()).not.toContain('another campaign')
     expect(await card.innerText()).not.toMatch(/Bolt|Scripts/)
     await snap(page, `f1-agency-b-roster-${width}.png`)
     await ctx.close()
@@ -641,7 +647,8 @@ test('F3-F6: the wave campaign says Confirmed, Declined, Not selected; no Paymen
     await page.locator('[data-test="campaign-tabs"]').waitFor()
     await closeNav(page)
     await expect(page.locator('[data-test="tab-payments"]')).toHaveCount(0)
-    await expect(page.locator('[data-test="tab-drafts"]')).toHaveCount(1)
+    // PL-6.3 (A6): a wave creator has no drafts, so the campaign has no Drafts tab either.
+    await expect(page.locator('[data-test="tab-drafts"]')).toHaveCount(0)
     const words = (await page.locator('[data-test^="creators-status-"]').allInnerTexts()).map((t) =>
       t.trim(),
     )
