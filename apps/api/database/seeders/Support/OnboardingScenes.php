@@ -29,6 +29,9 @@ final class OnboardingScenes
     /** Tests replace how a part reaches the store: `fn (string $url, string $bytes): void`. */
     public static ?Closure $put = null;
 
+    /** @param  ?Closure(string): string  $email  the address of the example contact in an answer (the staging seed gives the operator's pattern) */
+    public function __construct(private readonly ?Closure $email = null) {}
+
     /** The questionnaire sent, nobody has answered yet. */
     public function sent(Agency $agency, Brand $brand, User $admin): void
     {
@@ -58,7 +61,7 @@ final class OnboardingScenes
         $start = $files->start($person, $question, 'brand-guidelines.pdf', strlen($bytes), 'application/pdf');
         $parts = $files->signParts($person, $start['upload'], range(1, (int) $start['part_count']))['parts'];
         foreach ($parts as $part) {
-            $this->put($part['url'], substr($bytes, ($part['number'] - 1) * (int) $start['part_bytes'], (int) $part['bytes']));
+            $this->putPart($part['url'], substr($bytes, ($part['number'] - 1) * (int) $start['part_bytes'], (int) $part['bytes']));
         }
         $files->complete($person, $start['upload']);
     }
@@ -84,7 +87,7 @@ final class OnboardingScenes
         }
         $start = $svc->start($c['creator'], $c['user'], $c['assignment'], $slot['id'], ['size' => strlen($bytes), 'filename' => 'voice-take.wav', 'mime' => 'audio/wav']);
         foreach ($svc->signParts($c['creator'], $c['assignment'], $start['clip'], range(1, (int) $start['part_count']))['parts'] as $part) {
-            $this->put($part['url'], substr($bytes, ($part['number'] - 1) * (int) $start['part_bytes'], (int) $part['bytes']));
+            $this->putPart($part['url'], substr($bytes, ($part['number'] - 1) * (int) $start['part_bytes'], (int) $part['bytes']));
         }
         $svc->complete($c['creator'], $c['user'], $c['assignment'], $start['clip']);
     }
@@ -114,7 +117,7 @@ final class OnboardingScenes
                 'size' => strlen($bytes), 'filename' => sprintf($name, $i), 'mime' => $mime, 'note' => $i === 1 ? 'The product on the kitchen counter, morning light.' : null,
             ]);
             foreach ($extras->signParts($c['creator'], $c['assignment'], $start['extra'], range(1, (int) $start['part_count']))['parts'] as $part) {
-                $this->put($part['url'], substr($bytes, ($part['number'] - 1) * (int) $start['part_bytes'], (int) $part['bytes']));
+                $this->putPart($part['url'], substr($bytes, ($part['number'] - 1) * (int) $start['part_bytes'], (int) $part['bytes']));
             }
             $extras->complete($c['creator'], $c['user'], $c['assignment'], $start['extra']);
         }
@@ -124,7 +127,7 @@ final class OnboardingScenes
     public function valueFor(Question $q): array
     {
         return match ($q->kind) {
-            'people' => ['rows' => [['name' => 'Pat Example', 'role' => 'Marketing', 'email' => 'pat@client.example.test']]],
+            'people' => ['rows' => [['name' => 'Pat Example', 'role' => 'Marketing', 'email' => $this->email === null ? 'pat@client.example.test' : ($this->email)('answer-contact')]]],
             'single', 'multi' => ['choice' => [$q->options[0]]] + ($q->details === [] ? [] : ['detail' => $q->details[0]]),
             'number' => ['number' => 10],
             'text' => ['text' => 'Plain answer'],
@@ -132,6 +135,19 @@ final class OnboardingScenes
             'rows' => ['rows' => [array_map(static fn (string $f): string => str_starts_with($f, 'url_') ? 'https://example.test/p' : 'Item', array_combine(array_keys($q->fields), array_keys($q->fields)))]],
             default => [],
         };
+    }
+
+    public function putPart(string $url, string $bytes): void
+    {
+        if (self::$put !== null) {
+            (self::$put)($url, $bytes);
+
+            return;
+        }
+        $r = Http::withBody($bytes, 'application/octet-stream')->put($url);
+        if (! $r->successful()) {
+            throw new RuntimeException('OnboardingScenes: the store refused a part ('.$r->status().').');
+        }
     }
 
     /** What a request does: the agency's own rows are visible while the closure runs. */
@@ -173,18 +189,5 @@ final class OnboardingScenes
             }
         }
         $service->submit($person);
-    }
-
-    private function put(string $url, string $bytes): void
-    {
-        if (self::$put !== null) {
-            (self::$put)($url, $bytes);
-
-            return;
-        }
-        $r = Http::withBody($bytes, 'application/octet-stream')->put($url);
-        if (! $r->successful()) {
-            throw new RuntimeException('OnboardingScenes: the store refused a part ('.$r->status().').');
-        }
     }
 }
