@@ -799,6 +799,7 @@ PL-4.1 builds the sign-in and the empty portal for client people. Stage 1 (backe
 8. States: Invited, Active, Access removed.
 9. Flag `portal_enabled`: off by default, needs `waves_enabled`, `strategy_enabled` and `creators_scripts_enabled`. Agency routes with any flag off: 404. Portal routes with the flag off: the neutral answer of an unknown address.
 10. In every non-production environment mail to client people can only go to the local mail catcher (hard guard in code, with a test, built first).
+    - **Superseded by Pedram's decision of 2026-12-05 (PL-6X.1): there is NO mail lock.** The guard is removed. Portal mail follows the configured mailer in every environment; a development machine configured with real mail credentials sends portal mail for real. Tests, walks and CI name a catcher or fake mailer themselves (`PortalMailerConfigTest`; `PortalMailGuardTest` was deleted).
 11. PL-4.1 portal content: header (Catalyst and brand), the person's name, sign-out, "Nothing has been shared yet". Only "Home". No tabs.
 
 ### Differences from `pl-4-1-plan.md` (the plan was updated where a ruling changed it)
@@ -1433,3 +1434,13 @@ All set `lock_timeout` to 5 s on PostgreSQL and are reversible (rehearsal: `pl-6
 - [ ] The 23 machine-written languages need a native reading before release.
 - [ ] `walk-record.yml` re-records the Linux baselines after the merge if a walk route list names the new screens.
 - Tech-debt rows 113 to 121 are the PL-6.3 rows; none blocks the merge, row 113 needs Jordan before real footage is collected.
+
+### Merge checklist: added by PL-6X.1 Stage 1 (names only; no values)
+
+- [ ] **Pedram's decision of 2026-12-05: no mail lock.** Portal mail follows the configured mailer in every environment. A development machine with real mail credentials sends portal mail for real. Nothing to set; nothing replaces the old guard except test, walk and CI configurations that name a fake mailer.
+- [ ] **Flag `client_onboarding_enabled`** (off by default, needs `portal_enabled`). Stays off until Stage 2 is built. Creator extras are behind `handoff_enabled`.
+- [ ] **Ten additive migrations** `2026_12_05_100000` to `100009` (see `pl-6x-1-review.md` for locks).
+- [ ] **Storage (colleague):** the portal Content-Security-Policy `connect-src` must name the bucket host per environment; the bucket CORS must allow the portal origin (`PUT`, expose `ETag`).
+- [ ] **A SIXTH scheduler entry:** `onboarding:sweep-uploads` (every 15 minutes, `--dry-run` exists); the footage sweep also closes idle extra-file uploads. Without the scheduler abandoned uploads pile up.
+- [ ] **Staging seed:** `staging:seed-onboarding` needs Faker (a dev dependency) on the box that runs it; not proven for the real staging image. Operator gives the mailbox pattern and the password at run time.
+- [ ] 24 locales of the new strings are machine-written and need a native reading before release.

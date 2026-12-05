@@ -70,7 +70,7 @@ final class CleanStagingOnboarding extends Command
         $creatorUserIds = $creatorIds === [] ? [] : DB::table('creators')->whereIn('id', $creatorIds)->pluck('user_id')->all();
         $memberUserIds = DB::table('agency_users')->where('agency_id', $agencyId)->pluck('user_id')->all();
 
-        $owned = $this->ownedRows((int) $agencyId, ['creators' => $creatorIds, 'users' => array_values(array_unique(array_merge($creatorUserIds, $memberUserIds)))]);
+        $owned = $this->ownedRows((int) $agencyId, ['creators' => array_values(array_map('intval', $creatorIds)), 'users' => array_values(array_map('intval', array_unique(array_merge($creatorUserIds, $memberUserIds))))]);
         DB::transaction(function () use ($owned, $agencyId): void {
             // Passes: a table whose rows are still pointed at by another table's rows waits for the next pass.
             $left = $owned;

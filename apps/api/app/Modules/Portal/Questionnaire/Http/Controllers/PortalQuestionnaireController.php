@@ -62,7 +62,13 @@ final class PortalQuestionnaireController
             }
             $row = $this->questionnaires->answer($person, $question, $v['value'], (int) $v['revision']);
             $state = $this->state($person, $q->refresh());
-            $one = collect($state['questions'])->firstWhere('key', $question);
+            $one = null;
+            foreach ($state['questions'] as $item) {
+                if (($item['key'] ?? null) === $question) {
+                    $one = $item;
+                    break;
+                }
+            }
 
             return PortalResponse::data(['data' => ['question' => $one, 'progress' => $state['progress'], 'state' => $state['state']]]);
         });
@@ -103,7 +109,7 @@ final class PortalQuestionnaireController
                 return $v;
             }
 
-            return PortalResponse::data(['data' => $this->files->signParts($person, $upload, array_map('intval', $v['parts']))]);
+            return PortalResponse::data(['data' => $this->files->signParts($person, $upload, array_values(array_map('intval', $v['parts'])))]);
         });
     }
 
@@ -264,7 +270,7 @@ final class PortalQuestionnaireController
         $users = User::query()->whereIn('id', $rows->pluck('author_user_id')->filter()->unique()->all())->get(['id', 'name'])->keyBy('id');
         $parents = BrandQuestionnaireComment::query()->whereIn('id', $rows->pluck('parent_id')->filter()->unique()->all())->pluck('ulid', 'id');
 
-        return $rows->map(fn (BrandQuestionnaireComment $c): array => QuestionnairePresenter::comment($c, $people, $users, $person, null, $c->parent_id === null ? null : ($parents[$c->parent_id] ?? null)))->values()->all();
+        return array_values($rows->map(fn (BrandQuestionnaireComment $c): array => QuestionnairePresenter::comment($c, $people, $users, $person, null, $c->parent_id === null ? null : ($parents[$c->parent_id] ?? null)))->all());
     }
 
     /**

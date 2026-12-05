@@ -16,6 +16,7 @@ use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Str;
 use Laravel\Pennant\Events\FeatureRetrieved;
 use Laravel\Pennant\Feature;
+use Tests\Support\Pick;
 use Tests\Support\PortalClient;
 use Tests\Support\PortalFixtures;
 use Tests\Support\QuestionnaireWorld;
@@ -30,7 +31,7 @@ uses(TestCase::class, RefreshDatabase::class);
  * a person of ANOTHER brand of the same agency (Dora) and a person of ANOTHER agency (Ines), each with a questionnaire of their own.
  */
 
-/** @return array{0: PortalClient, 1: string} a signed-in person of another brand, and the url prefix to send that brand's questionnaire */
+/** A signed-in person of another brand (or agency) with a questionnaire of their own. */
 function qgOther(array $w, string $email, string $agencyAdminKey, string $brandName): PortalClient
 {
     $brand = Brand::query()->withoutGlobalScopes()->where('name', $brandName)->firstOrFail()
@@ -118,7 +119,7 @@ it('another brand\'s person and another agency\'s person can never read or write
     }
     // (a second portal sign-in on the same test client replaces the first session, so the check is made from the agency's side)
     $r = StrategyFixtures::call($w['admin'], 'GET', QuestionnaireWorld::url($w, 'questionnaire'))->assertOk();
-    $mine = collect($r->json('data.questions'))->firstWhere('key', 'pain_point');
+    $mine = Pick::row($r->json('data.questions'), 'key', 'pain_point');
     expect(json_encode($mine, JSON_THROW_ON_ERROR))->toContain('Anna private answer')->and(json_encode($mine, JSON_THROW_ON_ERROR))->not->toContain('Their answer');
     expect(DB::table('brand_files')->where('ulid', $file)->whereNull('deleted_at')->exists())->toBeTrue();
 });

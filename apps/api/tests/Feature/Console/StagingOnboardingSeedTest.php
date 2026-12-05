@@ -12,6 +12,7 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Laravel\Pennant\Feature;
 use Tests\Support\FakeFootageStorage;
+use Tests\Support\Pick;
 use Tests\Support\Pl63Fixtures;
 use Tests\TestCase;
 
@@ -121,11 +122,13 @@ it('builds every state with the operator mailbox pattern and password for every 
     expect(json_encode(DB::table('brand_questionnaire_answers')->pluck('value')->all()))->not->toContain('example.test/');
 
     // The states.
-    $q = fn (string $brand) => DB::table('brand_questionnaires')->join('brands', 'brands.id', '=', 'brand_questionnaires.brand_id')->where('brands.name', $brand)->first(['brand_questionnaires.id', 'brand_questionnaires.submitted_at']);
-    expect($q('Questionnaire Unsent'))->toBeNull()->and($q('Questionnaire Half')->submitted_at)->toBeNull()->and($q('Questionnaire Submitted')->submitted_at)->not->toBeNull();
-    $brief = fn (string $local) => DB::table('handoff_briefs')->join('creators', 'creators.id', '=', 'handoff_briefs.creator_id')->join('users', 'users.id', '=', 'creators.user_id')->where('users.email', str_replace('{slug}', $local, STAGING_PATTERN))->first(['handoff_briefs.acknowledged_at', 'handoff_briefs.declined_at', 'handoff_briefs.id']);
+    $q = fn (string $brand): ?array => Pick::cols(DB::table('brand_questionnaires')->join('brands', 'brands.id', '=', 'brand_questionnaires.brand_id')->where('brands.name', $brand)->first(['brand_questionnaires.id', 'brand_questionnaires.submitted_at']));
+    expect($q('Questionnaire Unsent'))->toBeNull()->and($q('Questionnaire Half'))->not->toBeNull()->and($q('Questionnaire Submitted'))->not->toBeNull()
+        ->and(($q('Questionnaire Half')['submitted_at'] ?? null))->toBeNull()->and(($q('Questionnaire Submitted')['submitted_at'] ?? null))->not->toBeNull();
+    $brief = fn (string $local): ?array => Pick::cols(DB::table('handoff_briefs')->join('creators', 'creators.id', '=', 'handoff_briefs.creator_id')->join('users', 'users.id', '=', 'creators.user_id')->where('users.email', str_replace('{slug}', $local, STAGING_PATTERN))->first(['handoff_briefs.acknowledged_at', 'handoff_briefs.declined_at', 'handoff_briefs.id']));
     $footage = fn (string $local) => DB::table('footage_submissions')->join('creators', 'creators.id', '=', 'footage_submissions.creator_id')->join('users', 'users.id', '=', 'creators.user_id')->where('users.email', str_replace('{slug}', $local, STAGING_PATTERN))->value('footage_submissions.state');
-    expect($brief('creator-not-sent'))->toBeNull()->and($brief('creator-unread')->acknowledged_at)->toBeNull()->and($brief('creator-declined')->declined_at)->not->toBeNull()
+    expect($brief('creator-not-sent'))->toBeNull()->and($brief('creator-unread'))->not->toBeNull()->and($brief('creator-declined'))->not->toBeNull()
+        ->and(($brief('creator-unread')['acknowledged_at'] ?? null))->toBeNull()->and(($brief('creator-declined')['declined_at'] ?? null))->not->toBeNull()
         ->and($footage('creator-half'))->toBe('in_progress')->and($footage('creator-submitted'))->toBe('submitted')->and($footage('creator-refilm'))->toBe('refilm_asked')->and($footage('creator-approved'))->toBe('approved')
         ->and($footage('creator-update'))->toBe('submitted');
     $extras = fn (string $local) => DB::table('footage_extras')->join('footage_submissions', 'footage_submissions.id', '=', 'footage_extras.submission_id')->join('creators', 'creators.id', '=', 'footage_submissions.creator_id')->join('users', 'users.id', '=', 'creators.user_id')->where('users.email', str_replace('{slug}', $local, STAGING_PATTERN))->where('footage_extras.status', 'ready')->count();

@@ -70,7 +70,7 @@ final class QuestionnaireWorld
     }
 
     /**
-     * @param  array<string, mixed>  $value
+     * @param  array<string, mixed>|null  $value
      * @return TestResponse<Response>
      */
     public static function answer(PortalClient $who, string $question, mixed $value, int $revision = 0)

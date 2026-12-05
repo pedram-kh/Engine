@@ -8,6 +8,7 @@ use App\Modules\Portal\Questionnaire\Models\BrandQuestionnaireUpload;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Tests\Support\FakeFootageStorage;
+use Tests\Support\Pick;
 use Tests\Support\QuestionnaireWorld;
 use Tests\TestCase;
 
@@ -29,7 +30,7 @@ it('a finished upload becomes a Client file with its type, shown under the quest
     expect($file->uploaded_by_client_person_id)->not->toBeNull()->and($file->mime_type)->toBe('application/pdf')->and($file->original_filename)->toBe('Brand book.pdf');
 
     $q = $w['ben']->get('questionnaire')->assertOk()->json('data.questions');
-    $mine = collect($q)->firstWhere('key', Q_FILE);
+    $mine = Pick::row($q, 'key', Q_FILE);
     expect($mine['files'])->toHaveCount(1)->and($mine['files'][0]['added_by']['name'])->not->toBeEmpty();
     // the audit row names ids and codes only
     $audit = AuditLog::query()->where('action', 'questionnaire.file_added')->firstOrFail();

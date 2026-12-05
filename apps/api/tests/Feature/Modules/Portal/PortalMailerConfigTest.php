@@ -71,8 +71,9 @@ it('every test, walk and CI configuration names a catcher or a fake mailer itsel
         if (! str_contains($src, 'artisan serve')) {
             continue;
         }
-        expect(preg_match("/MAIL_MAILER:\s*'(array|log|smtp)'/", $src, $m))->toBe(1, basename($file).' does not set MAIL_MAILER');
-        if ($m[1] === 'smtp') {
+        $set = preg_match("/MAIL_MAILER:\s*'(array|log|smtp)'/", $src, $m);
+        expect($set)->toBe(1, basename($file).' does not set MAIL_MAILER');
+        if (($m[1] ?? null) === 'smtp') {
             expect(str_contains($src, "MAIL_HOST: '127.0.0.1'"))->toBeTrue(basename($file).' smtp must point at 127.0.0.1');
         }
     }

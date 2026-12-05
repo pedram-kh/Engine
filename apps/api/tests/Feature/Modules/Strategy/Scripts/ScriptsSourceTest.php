@@ -31,6 +31,8 @@ it('G14: every writer of a script table is inside ScriptGuard::transaction (sour
         'WaveCopyService.php',
         // The choke point itself: `touch()` moves the script revision, and is only ever called inside its own transaction.
         'ScriptGuard.php',
+        // PL-6X.1: writes `footage_extras` rows (`$row->save()` on a creator's extra file); it only READS scripts (`WaveScript::query()->...->first()`) and never writes a script table.
+        'FootageExtras.php',
     ];
     $writers = [];
     foreach (glob(app_path('Modules/Strategy/*/*.php')) ?: [] as $file) {

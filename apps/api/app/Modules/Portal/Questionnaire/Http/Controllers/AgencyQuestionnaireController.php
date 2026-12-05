@@ -200,7 +200,7 @@ final class AgencyQuestionnaireController
         $parents = BrandQuestionnaireComment::query()->whereIn('id', $rows->pluck('parent_id')->filter()->unique()->all())->pluck('ulid', 'id');
         $me = $this->actor($request)->id;
 
-        return $rows->map(fn (BrandQuestionnaireComment $c): array => QuestionnairePresenter::comment($c, $people, $users, null, $me, $c->parent_id === null ? null : ($parents[$c->parent_id] ?? null)))->values()->all();
+        return array_values($rows->map(fn (BrandQuestionnaireComment $c): array => QuestionnairePresenter::comment($c, $people, $users, null, $me, $c->parent_id === null ? null : ($parents[$c->parent_id] ?? null)))->all());
     }
 
     private function actor(Request $request): User

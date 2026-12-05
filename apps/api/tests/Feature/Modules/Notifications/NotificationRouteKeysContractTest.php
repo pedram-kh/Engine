@@ -30,6 +30,7 @@ use App\Modules\Strategy\Models\WaveClientAnswer;
 use App\Modules\Strategy\Services\ClientActivityNotifier;
 use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
@@ -395,7 +396,7 @@ function rkDrivers(): array
             $w = QuestionnaireWorld::build();
             QuestionnaireWorld::fillRequired($w, $w['anna']);
             $w['anna']->post('questionnaire/submit')->assertOk();
-            test()->travel(31)->minutes();
+            Carbon::setTestNow(Carbon::now()->addMinutes(31));
             QuestionnaireWorld::answer($w['ben'], 'pain_point', ['text' => 'A change'], 1)->assertOk();
 
             return ['brand_ulid' => $w['brand']->ulid];

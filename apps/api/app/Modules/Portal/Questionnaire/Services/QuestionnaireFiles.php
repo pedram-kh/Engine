@@ -159,7 +159,7 @@ final class QuestionnaireFiles
             }
         }
 
-        return ['upload' => $up->ulid, 'status' => $up->status, 'parts' => array_values($parts)];
+        return ['upload' => $up->ulid, 'status' => $up->status, 'parts' => $parts];
     }
 
     /**
@@ -316,7 +316,7 @@ final class QuestionnaireFiles
      */
     public static function present(BrandFile $file, string $questionKey): array
     {
-        return ['id' => $file->ulid, 'question' => $questionKey, 'name' => $file->original_filename, 'size_bytes' => (int) $file->size_bytes, 'type' => $file->file_type->value, 'added_at' => $file->created_at?->toIso8601String()];
+        return ['id' => $file->ulid, 'question' => $questionKey, 'name' => $file->original_filename, 'size_bytes' => (int) $file->size_bytes, 'type' => $file->file_type->value, 'added_at' => $file->created_at->toIso8601String()];
     }
 
     /** Close the upload row and delete what the store holds. A failed delete is left to the sweeper (the row is `aborted`). */

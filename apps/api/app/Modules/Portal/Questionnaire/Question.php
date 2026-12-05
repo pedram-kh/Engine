@@ -25,7 +25,7 @@ final readonly class Question
      * @param  list<string>  $options
      * @param  list<string>  $details
      * @param  array<string, int>  $fields
-     * @param  list<string>  $fileTypes  the Client file type the uploaded files get (brief, research, guidelines, assets, other)
+     *                                      (`$fileType` is the Client file type the uploaded files get: brief, research, guidelines, assets, other)
      */
     public function __construct(
         public string $key,

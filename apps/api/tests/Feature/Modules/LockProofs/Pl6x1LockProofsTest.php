@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\DB;
 use Laravel\Pennant\Feature;
 use Tests\PostgresCommittedTestCase;
 use Tests\Support\LockProof as L;
+use Tests\Support\Pick;
 use Tests\Support\PortalFixtures as P;
 
 uses(PostgresCommittedTestCase::class)->group('pg');
@@ -56,12 +57,13 @@ it('HOLD: a second person saving the same question waits for the first, then is 
         lpAnswerJob($w, $w['ben'], 'Ben wrote this'),
     );
 
+    $out = $run['out'] ?? [];
     expect($run['waited'])->toBeTrue('the second save must wait for the lock the first holds')
-        ->and($run['out']['result'] ?? null)->toBe('answer_changed')
-        ->and($run['out']['theirs_value'] ?? null)->toBe(['text' => 'Anna wrote this'])
-        ->and($run['out']['theirs_by'] ?? null)->toBe($w['anna']->id);
-    $row = DB::table('brand_questionnaire_answers')->where('questionnaire_id', $w['questionnaire'])->where('question_key', 'audience_primary')->first();
-    expect(json_decode((string) $row->value, true))->toBe(['text' => 'Anna wrote this'])->and((int) $row->revision)->toBe(1)->and((int) $row->answered_by_client_person_id)->toBe($w['anna']->id);
+        ->and($out['result'] ?? null)->toBe('answer_changed')
+        ->and($out['theirs_value'] ?? null)->toBe(['text' => 'Anna wrote this'])
+        ->and($out['theirs_by'] ?? null)->toBe($w['anna']->id);
+    $row = (array) DB::table('brand_questionnaire_answers')->where('questionnaire_id', $w['questionnaire'])->where('question_key', 'audience_primary')->sole();
+    expect(json_decode((string) $row['value'], true))->toBe(['text' => 'Anna wrote this'])->and((int) $row['revision'])->toBe(1)->and((int) $row['answered_by_client_person_id'])->toBe($w['anna']->id);
 });
 
 it('RACE: two people saving the same question at the same moment: one lands, one is refused with the other\'s text, one row, revision 1', function (): void {
@@ -72,10 +74,12 @@ it('RACE: two people saving the same question at the same moment: one lands, one
     $results = array_column($out, 'result');
     sort($results);
     expect($results)->toBe(['answer_changed', 'ok']);
-    $row = DB::table('brand_questionnaire_answers')->where('questionnaire_id', $w['questionnaire'])->where('question_key', 'audience_primary')->get();
-    expect($row)->toHaveCount(1)->and((int) $row[0]->revision)->toBe(1);
-    $loser = collect($out)->firstWhere('result', 'answer_changed');
-    expect($loser['theirs_value'])->toBe(json_decode((string) $row[0]->value, true))->and($loser['theirs_by'])->toBe((int) $row[0]->answered_by_client_person_id);
+    $rows = DB::table('brand_questionnaire_answers')->where('questionnaire_id', $w['questionnaire'])->where('question_key', 'audience_primary')->get();
+    expect($rows)->toHaveCount(1);
+    $row = (array) $rows->sole();
+    expect((int) $row['revision'])->toBe(1);
+    $loser = Pick::row($out, 'result', 'answer_changed');
+    expect($loser['theirs_value'])->toBe(json_decode((string) $row['value'], true))->and($loser['theirs_by'])->toBe((int) $row['answered_by_client_person_id']);
 });
 
 it('RACE on a changed answer: both started from revision 1, one lands (revision 2), the other is refused with the winner\'s text', function (): void {
@@ -87,10 +91,10 @@ it('RACE on a changed answer: both started from revision 1, one lands (revision 
     $results = array_column($out, 'result');
     sort($results);
     expect($results)->toBe(['answer_changed', 'ok']);
-    $row = DB::table('brand_questionnaire_answers')->where('questionnaire_id', $w['questionnaire'])->first();
-    expect((int) $row->revision)->toBe(2);
-    $loser = collect($out)->firstWhere('result', 'answer_changed');
-    expect($loser['theirs_value'])->toBe(json_decode((string) $row->value, true));
+    $row = (array) DB::table('brand_questionnaire_answers')->where('questionnaire_id', $w['questionnaire'])->sole();
+    expect((int) $row['revision'])->toBe(2);
+    $loser = Pick::row($out, 'result', 'answer_changed');
+    expect($loser['theirs_value'])->toBe(json_decode((string) $row['value'], true));
 });
 
 it('PROBE: while the app saves an answer, a second connection cannot lock the questionnaire row', function (): void {

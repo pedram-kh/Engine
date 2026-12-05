@@ -21,6 +21,7 @@ final class QuestionnaireProgress
      */
     public static function compute(array $values, array $fileCounts): array
     {
+        /** @var array<string, array{key: string, answered: int, total: int, required_total: int, required_answered: int, complete: bool, skipped: list<string>}> $sections */
         $sections = [];
         foreach (QuestionnaireDefinition::SECTIONS as $s) {
             $sections[$s] = ['key' => $s, 'answered' => 0, 'total' => 0, 'required_total' => 0, 'required_answered' => 0, 'complete' => false, 'skipped' => []];

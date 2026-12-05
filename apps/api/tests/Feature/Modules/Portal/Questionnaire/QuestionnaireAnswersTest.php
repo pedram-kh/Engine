@@ -11,6 +11,7 @@ use App\Modules\Portal\Questionnaire\Models\BrandQuestionnaireAnswer;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Mail;
 use Laravel\Pennant\Feature;
+use Tests\Support\Pick;
 use Tests\Support\QuestionnaireWorld;
 use Tests\TestCase;
 
@@ -38,7 +39,7 @@ it('sends ONE portal mail per listed person, an invitation only, and again when 
     expect($sent->count())->toBeGreaterThanOrEqual(2);
     foreach ($sent as $mail) {
         $html = $mail->render();
-        expect($html)->toContain($w['key'])->not->toContain('goal_primary')->not->toContain('code=');
+        expect($html)->toContain($w['key'])->and($html)->not->toContain('goal_primary')->and($html)->not->toContain('code=');
     }
     QuestionnaireWorld::send($w)->assertOk()->assertJsonPath('data.resent', true);
     expect(BrandQuestionnaire::query()->withoutGlobalScopes()->count())->toBe(1);
@@ -66,7 +67,7 @@ it('records an answer, counts it, and lets the other person see who wrote it', f
     expect($r->json('data.question.revision'))->toBe(1)
         ->and($r->json('data.question.answered_by.mine'))->toBeTrue()
         ->and($r->json('data.progress.answered'))->toBe(1);
-    $seen = collect($w['ben']->get('questionnaire')->assertOk()->json('data.questions'))->firstWhere('key', 'goal_primary');
+    $seen = Pick::row($w['ben']->get('questionnaire')->assertOk()->json('data.questions'), 'key', 'goal_primary');
     expect($seen['value'])->toBe(['choice' => ['sales']])
         ->and($seen['answered_by']['mine'])->toBeFalse()
         ->and($seen['answered_by']['name'])->not->toBeNull();

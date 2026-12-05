@@ -7,6 +7,7 @@ use App\Modules\Strategy\Models\WaveClientComment;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
+use Tests\Support\Pick;
 use Tests\Support\QuestionnaireWorld;
 use Tests\Support\StrategyFixtures;
 use Tests\TestCase;
@@ -36,7 +37,7 @@ it('a client person posts, the other person and the agency read it, and the ques
     expect($ben)->toHaveCount(1)->and($ben[0]['body'])->toBe('What do you mean here?')->and($ben[0]['author']['mine'])->toBeFalse();
     $agency = StrategyFixtures::call($w['admin'], 'GET', QuestionnaireWorld::url($w, 'questionnaire/comments'))->assertOk()->json('data');
     expect($agency[0]['id'])->toBe($id);
-    $q = collect($w['ben']->get('questionnaire')->json('data.questions'))->firstWhere('key', 'pain_point');
+    $q = Pick::row($w['ben']->get('questionnaire')->json('data.questions'), 'key', 'pain_point');
     expect($q['open_threads'])->toBe(1);
     // the wave-comment table is untouched
     expect(WaveClientComment::query()->withoutGlobalScopes()->count())->toBe($waveComments);
@@ -60,7 +61,7 @@ it('replies, edits, resolves, reopens and deletes, each only by the right person
     $w['ben']->post("questionnaire/comments/{$id}/delete")->assertNotFound();
     $w['anna']->post("questionnaire/comments/{$id}/delete")->assertOk();
     $shown = $w['ben']->get('questionnaire/comments')->json('data');
-    expect(collect($shown)->firstWhere('id', $id)['state'])->toBe('deleted')->and(collect($shown)->firstWhere('id', $id)['body'])->toBeNull();
+    expect(Pick::row($shown, 'id', $id)['state'])->toBe('deleted')->and(Pick::row($shown, 'id', $id)['body'])->toBeNull();
 });
 
 it('"Remove text" is the admin\'s (and manager\'s) only: the text goes, the row and the thread stay', function (): void {
@@ -68,7 +69,7 @@ it('"Remove text" is the admin\'s (and manager\'s) only: the text goes, the row 
     $id = qcPost($w, 'anna', 'pain_point', 'Something that should go')->assertOk()->json('data.id');
     StrategyFixtures::call($w['staff'], 'POST', QuestionnaireWorld::url($w, "questionnaire/comments/{$id}/remove-text"))->assertForbidden();
     StrategyFixtures::call($w['admin'], 'POST', QuestionnaireWorld::url($w, "questionnaire/comments/{$id}/remove-text"))->assertOk()->assertJsonPath('data.state', 'text_removed');
-    $row = collect($w['ben']->get('questionnaire/comments')->json('data'))->firstWhere('id', $id);
+    $row = Pick::row($w['ben']->get('questionnaire/comments')->json('data'), 'id', $id);
     expect($row['body'])->toBeNull()->and($row['state'])->toBe('text_removed');
     expect(str_contains((string) DB::table('brand_questionnaire_comments')->where('ulid', $id)->value('body'), 'should go'))->toBeFalse('the text must be gone from the row');
 });
@@ -87,7 +88,7 @@ it('a deleted client person shows as "a former client contact" and a removed one
     $id = qcPost($w, 'anna', 'pain_point', 'Mine')->assertOk()->json('data.id');
     $ulid = (string) DB::table('client_people')->where('email_normalized', 'anna@client.example.test')->value('ulid');
     StrategyFixtures::call($w['admin'], 'DELETE', QuestionnaireWorld::url($w, "client-access/people/{$ulid}/access"))->assertSuccessful();
-    $row = collect($w['ben']->get('questionnaire/comments')->json('data'))->firstWhere('id', $id);
+    $row = Pick::row($w['ben']->get('questionnaire/comments')->json('data'), 'id', $id);
     expect($row['author']['former'])->toBeTrue()->and($row['author']['name'])->toBeNull();
     $w['anna']->get('questionnaire')->assertStatus(401);
     $w['anna']->post('questionnaire/questions/pain_point/answer', ['value' => ['text' => 'x'], 'revision' => 0])->assertStatus(401);

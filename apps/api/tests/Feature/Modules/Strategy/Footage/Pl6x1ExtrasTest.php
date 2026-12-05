@@ -20,6 +20,7 @@ use Laravel\Pennant\Feature;
 use Tests\Support\ByteFixtures;
 use Tests\Support\CreatorFixtures;
 use Tests\Support\FakeFootageStorage;
+use Tests\Support\Pick;
 use Tests\Support\Pl61Current;
 use Tests\Support\Pl62Fixtures;
 use Tests\Support\Pl63Fixtures as F;
@@ -35,7 +36,7 @@ uses(TestCase::class, RefreshDatabase::class);
  * The database in every run here is the one the test harness gives (sqlite in memory, or the throwaway `_test` database on pgsql).
  */
 
-/** @return array{0: string, 1: string} [script ulid, assignment-relative url prefix] */
+/** The ulid of the first script of the wave. */
 function ex_script(array $w): string
 {
     F::slots($w);
@@ -209,7 +210,7 @@ it('keeps an extra out of reach of another creator, a client person, an agency p
 it('puts audio on a hook and a line slot, and refuses it on a B-roll slot', function (): void {
     $w = F::sent(lines: 1, broll: 1);
     $slots = F::slots($w);
-    $by = fn (string $kind) => collect($slots)->firstWhere('kind', $kind);
+    $by = fn (string $kind): array => Pick::row($slots, 'kind', $kind);
     expect($by('broll'))->not->toBeNull();
     $wav = ByteFixtures::all()['wav'];
 
@@ -228,7 +229,7 @@ it('puts audio on a hook and a line slot, and refuses it on a B-roll slot', func
 
 it('checks audio on a slot by its bytes: text named .m4a is refused and nothing is kept', function (): void {
     $w = F::sent();
-    $slot = collect(F::slots($w))->firstWhere('kind', 'hook');
+    $slot = Pick::row(F::slots($w), 'kind', 'hook');
     $bytes = str_repeat('not audio ', 100);
     $start = F::as($w['user'])->postJson(F::creatorUrl($w, "/slots/{$slot['id']}/uploads"), ['size' => strlen($bytes), 'filename' => 'v.m4a', 'mime' => 'audio/mp4'])->assertCreated();
     $clip = (string) $start->json('data.clip');
@@ -274,6 +275,7 @@ it('refuses a client person with a real portal session on every extras route, cr
         ['getJson', F::agencyUrl($w), []],
         ['postJson', F::agencyUrl($w, "/extras/{$extra}/download"), []],
     ];
+    /** @var array<int, array{0: int, 1: string|false}> $signedOut */
     $signedOut = [];
     foreach ($probes as $i => [$method, $url, $body]) {
         auth()->forgetGuards();

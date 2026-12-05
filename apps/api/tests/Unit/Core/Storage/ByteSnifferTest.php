@@ -87,7 +87,9 @@ it('refuses every kind cut short by one byte or by half', function (): void {
 
 it('refuses a zip whose directory is damaged, and a docx without its content types', function (): void {
     $zip = sn_zip(['a.txt']);
-    expect(sn_is('zip', substr_replace($zip, 'XX', strpos($zip, "PK\x01\x02"), 2)))->toBeFalse();
+    $at = strpos($zip, "PK\x01\x02");
+    expect($at)->not->toBeFalse();
+    expect(sn_is('zip', substr_replace($zip, 'XX', (int) $at, 2)))->toBeFalse();
     expect(sn_is('docx', sn_zip(['word/document.xml'])))->toBeFalse();
 });
 

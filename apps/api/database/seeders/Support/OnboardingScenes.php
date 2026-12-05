@@ -150,7 +150,11 @@ final class OnboardingScenes
         }
     }
 
-    /** What a request does: the agency's own rows are visible while the closure runs. */
+    /**
+     * What a request does: the agency's own rows are visible while the closure runs.
+     *
+     * @param  Closure(): mixed  $do
+     */
     private function inAgency(Agency $agency, Closure $do): void
     {
         app(TenancyContext::class)->runAs($agency->id, $do);

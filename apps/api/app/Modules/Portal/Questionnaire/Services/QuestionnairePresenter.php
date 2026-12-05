@@ -56,7 +56,7 @@ final class QuestionnairePresenter
         $out = [];
         foreach (QuestionnaireDefinition::questions() as $question) {
             $answer = $answers->get($question->key);
-            $mine = $links->where('question_key', $question->key)->filter(static fn ($l) => $files->has($l->brand_file_id) && $files->get($l->brand_file_id)->deleted_at === null);
+            $mine = $links->where('question_key', $question->key)->filter(static fn ($l) => ($f = $files->get($l->brand_file_id)) !== null && $f->deleted_at === null);
             $values[$question->key] = $answer?->value;
             $fileCounts[$question->key] = $mine->count();
             $out[] = [
@@ -66,10 +66,10 @@ final class QuestionnairePresenter
                 'required' => $question->required,
                 'answered' => QuestionnaireProgress::isAnswered($question->kind, $question->takesFiles(), $answer?->value, $mine->count()),
                 'value' => $answer?->value,
-                'revision' => (int) ($answer?->revision ?? 0),
+                'revision' => $answer === null ? 0 : (int) $answer->revision,
                 'answered_by' => $answer?->answered_at === null ? null : self::who($answer->answered_by_client_person_id, $people, $viewer, $agencySide),
                 'answered_at' => $answer?->answered_at?->toIso8601String(),
-                'files' => $mine->map(static fn ($l): array => QuestionnaireFiles::present($files->get($l->brand_file_id), $question->key) + ['added_by' => self::who($l->added_by_client_person_id, $people, $viewer, $agencySide)])->values()->all(),
+                'files' => $mine->map(static fn ($l): array => QuestionnaireFiles::present($files->get($l->brand_file_id) ?? throw new \LogicException('filtered above'), $question->key) + ['added_by' => self::who($l->added_by_client_person_id, $people, $viewer, $agencySide)])->values()->all(),
                 'open_threads' => (int) ($threads[$question->key] ?? 0),
             ];
         }
@@ -77,7 +77,7 @@ final class QuestionnairePresenter
         return [
             'state' => $q->submitted_at === null ? 'open' : 'submitted',
             'definition_version' => (int) $q->definition_version,
-            'sent_at' => $q->sent_at?->toIso8601String(),
+            'sent_at' => $q->sent_at->toIso8601String(),
             'submitted_at' => $q->submitted_at?->toIso8601String(),
             'submitted_by' => $q->submitted_at === null ? null : self::who($q->submitted_by_client_person_id, $people, $viewer, $agencySide),
             'changed_after_submit_at' => $q->changed_after_submit_at?->toIso8601String(),
@@ -125,7 +125,7 @@ final class QuestionnairePresenter
             'question' => $c->question_key,
             'parent' => $parentUlid,
             'author' => $c->author_kind === 'agency'
-                ? ['kind' => 'agency', 'name' => $users->get($c->author_user_id)?->name, 'mine' => $isMine, 'former' => false]
+                ? ['kind' => 'agency', 'name' => $c->author_user_id === null ? null : $users->get($c->author_user_id)?->name, 'mine' => $isMine, 'former' => false]
                 : ['kind' => 'client'] + self::who($c->client_person_id, $people, $viewer, $agencySide),
             'body' => $c->deleted_at !== null || $c->text_removed_at !== null ? null : $c->body,
             'state' => $c->deleted_at !== null ? 'deleted' : ($c->text_removed_at !== null ? 'text_removed' : 'shown'),

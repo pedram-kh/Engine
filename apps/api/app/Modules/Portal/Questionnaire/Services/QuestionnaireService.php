@@ -54,7 +54,8 @@ final class QuestionnaireService
         if ($brand->trashed()) {
             throw new QuestionnaireRefused(422, 'brand_archived', 'This brand is archived.');
         }
-        $people = ClientPerson::query()->where('brand_id', $brand->id)->where('status', '!=', ClientPerson::STATUS_REMOVED)->whereNull('erased_at')->orderBy('id')->pluck('id')->all();
+        $people = ClientPerson::query()->where('brand_id', $brand->id)->where('status', '!=', ClientPerson::STATUS_REMOVED)->whereNull('erased_at')->orderBy('id')->pluck('id')->map(static fn ($id): int => (int) $id)->all();
+        $people = array_values($people);
         if ($people === []) {
             throw new QuestionnaireRefused(422, QuestionnaireRefused::NO_CLIENT_PERSON, 'Add a client person first.');
         }

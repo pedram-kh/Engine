@@ -13,6 +13,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Storage;
 use Tests\Support\FakeFootageStorage;
+use Tests\Support\Pick;
 use Tests\Support\Pl63Fixtures;
 use Tests\TestCase;
 
@@ -59,11 +60,12 @@ function pl6x1Extras(string $local): int
 it('seeds the three questionnaire states, a voice take on a hook, four extras for Filip and 30 for Nora', function (): void {
     $this->seed(Pl6x1WalkSeeder::class);
 
-    $row = fn (string $brand) => DB::table('brand_questionnaires')->join('brands', 'brands.id', '=', 'brand_questionnaires.brand_id')->where('brands.name', $brand)->first(['brand_questionnaires.id', 'brand_questionnaires.submitted_at']);
+    $row = fn (string $brand): ?array => Pick::cols(DB::table('brand_questionnaires')->join('brands', 'brands.id', '=', 'brand_questionnaires.brand_id')->where('brands.name', $brand)->first(['brand_questionnaires.id', 'brand_questionnaires.submitted_at']));
     expect($row('Bolt Snacks'))->toBeNull();                       // unsent: no questionnaire row at all
     $half = $row('Bolt Food');
-    expect($half)->not->toBeNull()->and($half->submitted_at)->toBeNull();
-    $answers = DB::table('brand_questionnaire_answers')->where('questionnaire_id', $half->id);
+    expect($half)->not->toBeNull();
+    expect($half['submitted_at'] ?? null)->toBeNull();
+    $answers = DB::table('brand_questionnaire_answers')->where('questionnaire_id', $half['id'] ?? 0);
     expect($answers->count())->toBeGreaterThan(2)->and((clone $answers)->distinct()->count('answered_by_client_person_id'))->toBe(2);
     expect(DB::table('brand_questionnaires')->whereNotNull('submitted_at')->count())->toBe(1);
     expect(DB::table('brand_files')->whereNotNull('uploaded_by_client_person_id')->count())->toBeGreaterThan(0);

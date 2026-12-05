@@ -179,7 +179,7 @@ final class QuestionnaireComments
         return DB::transaction(function () use ($q, $commentUlid, $actor): BrandQuestionnaireComment {
             $locked = $this->lock($q);
             $c = $this->find($locked, $commentUlid);
-            $c->forceFill(['body' => null, 'text_removed_at' => now(), 'text_removed_by_user_id' => $actor->user?->id])->save();
+            $c->forceFill(['body' => null, 'text_removed_at' => now(), 'text_removed_by_user_id' => $actor->user->id])->save();
             $this->audit(AuditAction::QuestionnaireCommentTextRemoved, $locked, $c, $actor);
 
             return $c;

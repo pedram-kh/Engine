@@ -90,7 +90,7 @@ final class AnswerValue
         if (is_string($n)) {
             $n = str_replace(',', '.', trim($n));
         }
-        if (! is_numeric($n) || is_bool($n)) {
+        if (! is_numeric($n)) {
             throw new QuestionnaireRefused(422, QuestionnaireRefused::ANSWER_NOT_A_NUMBER, 'That is not a number.');
         }
         $n = $n + 0;
