@@ -9,6 +9,7 @@ use App\Modules\Identity\Features\AccountDeletionEnabled;
 use App\Modules\Messaging\Features\MessagesV2CreatorInboxEnabled;
 use App\Modules\Messaging\Features\MessagesV2EditSearchEnabled;
 use App\Modules\Messaging\Features\MessagesV2InboxEnabled;
+use App\Modules\Portal\Features\ClientOnboardingEnabled;
 use App\Modules\Portal\Features\PortalEnabled;
 use App\Modules\Strategy\Features\CreatorsScriptsEnabled;
 use App\Modules\Strategy\Features\HandoffEnabled;
@@ -97,6 +98,7 @@ it('allows exactly the flags the E2E legs need (a new entry is a reviewed change
         StrategyEnabled::NAME, // PL-2.1: the Stage 2 web E2E arms it (a reviewed entry).
         CreatorsScriptsEnabled::NAME, // PL-3.1: the Stage 2 web E2E arms it (a reviewed entry).
         PortalEnabled::NAME, // PL-4.1 Stage 2: the Client access and portal E2E legs arm it (a reviewed entry).
+        ClientOnboardingEnabled::NAME, // PL-6X.1: the questionnaire E2E legs arm it (a reviewed entry; Stage 2 uses it).
         HandoffEnabled::NAME, // PL-6.1: the hand-off E2E legs arm it (a reviewed entry).
     ]);
 });

@@ -45,6 +45,14 @@ Not independently gated, said plainly:
 - The redundant per-method flag checks in the creator extras controller (`guarded()` carries the gate).
 - Creator extras 30-cap under two simultaneous starts on two connections: **not proven on two connections** (the cap is checked under the brief row lock in the same transaction as the insert; only the sequential test exists).
 
+## What CI found on the first push (tip `cc229a94`, run 47574514091)
+
+Two tests in folders I had not run locally (Waves, TestHelpers), the same two on the SQLite and the PostgreSQL job; every other job was green:
+
+1. `WaveApiTest` "B1 route table": the waves route table counts routes whose URI contains `/waves`; the new `POST .../waves/{wave}/questionnaire/usps` ("Use as starting USPs", Portal module, own flag, gate and role tests) made it 14. The filter now leaves `/questionnaire` routes out, with the reason in a comment, as it does for `/client-`.
+2. `SetFeatureFlagTest` "allows exactly the flags the E2E legs need": I had added `client_onboarding_enabled` to the test-helper allow-list for the Stage 2 E2E legs without updating the pin. The pin now names it (a reviewed entry; the helper routes exist only when the test gate is open).
+   Lesson: the folders I ran were the ones the prompt named; a new route and a new flag also touch Waves and TestHelpers. Both were run after the fix.
+
 ## Mail and walk stacks (ruling 12)
 
 - `PortalMailerConfigTest`: portal mail uses the configured default mailer in every environment; nothing cancels a message; there is no catcher mailer and no catcher key; the product default is `log`; every test, walk and CI configuration that serves the app names `array`, `log` or an `smtp` pointed at `127.0.0.1` itself (a configuration that does not fails the test). So a development machine with real mail credentials sends portal mail for real **only when somebody runs the app outside those configurations**.
