@@ -151,7 +151,7 @@ final class QuestionnairePresenter
     }
 
     /**
-     * What the agency set for the brand's people: the Meta partner ID and design contact (only when set), the booking link (only when set).
+     * What the agency set for the brand's people: the Meta partner ID and design contact and the booking link: each is null while not set (the page hides the block or hint then).
      *
      * @return array<string, mixed>
      */
