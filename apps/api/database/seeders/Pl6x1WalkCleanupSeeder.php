@@ -1,0 +1,72 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Database\Seeders;
+
+use App\Modules\Strategy\Footage\FootageStorage;
+use App\Modules\Strategy\Footage\FootageStorageFailed;
+use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
+use RuntimeException;
+
+/**
+ * Removes what {@see Pl6x1WalkSeeder} wrote, and what the walk itself wrote through the product, from the PL-6X.1 tables: every
+ * creator extra file (and its object), every questionnaire with its answers, comments, marks, files (and their objects in the store,
+ * and the Client file rows they made) and uploads, the brand client settings, and the questionnaire notifications and audit rows.
+ * Everything else of the walk stays. Local + testing only. Run it BEFORE {@see Pl63WalkCleanupSeeder} (and so before the PL-6.2 one).
+ * Safe to run twice, and safe when the seeder never ran. Objects the store no longer has are not an error.
+ *
+ *     php artisan db:seed --class='Database\Seeders\Pl6x1WalkCleanupSeeder'
+ */
+final class Pl6x1WalkCleanupSeeder extends Seeder
+{
+    public function run(): void
+    {
+        if (! app()->environment(['local', 'testing'])) {
+            throw new RuntimeException('Pl6x1WalkCleanupSeeder is only allowed in local and testing environments.');
+        }
+        if (in_array(DB::connection()->getDatabaseName(), ['catalyst', 'catalyst_demo'], true)) {
+            throw new RuntimeException('Pl6x1WalkCleanupSeeder never runs against the databases named "catalyst" or "catalyst_demo".');
+        }
+
+        $store = app(FootageStorage::class);
+        $failed = 0;
+        $objects = [
+            ...DB::table('footage_extras')->orderBy('id')->get(['object_key', 's3_upload_id'])->all(),
+            ...DB::table('brand_questionnaire_uploads')->orderBy('id')->get(['object_key', 's3_upload_id'])->all(),
+            ...DB::table('brand_questionnaire_files')->join('brand_files', 'brand_files.id', '=', 'brand_questionnaire_files.brand_file_id')->orderBy('brand_files.id')->get(['brand_files.storage_key as object_key', DB::raw('NULL as s3_upload_id')])->all(),
+        ];
+        foreach ($objects as $row) {
+            try {
+                if ($row->s3_upload_id !== null) {
+                    $store->abort($row->object_key, $row->s3_upload_id);
+                }
+                $store->delete($row->object_key);
+            } catch (FootageStorageFailed) {
+                $failed++;
+            }
+        }
+        if ($failed > 0) {
+            throw new RuntimeException("Pl6x1WalkCleanupSeeder: {$failed} object(s) could not be removed from the store; nothing was deleted from the database. Is the store running?");
+        }
+
+        DB::transaction(function (): void {
+            $fileIds = DB::table('brand_questionnaire_files')->pluck('brand_file_id')->all();
+            DB::table('footage_extras')->delete();
+            DB::table('brand_questionnaire_comments')->whereNotNull('parent_id')->delete();
+            DB::table('brand_questionnaire_comments')->delete();
+            DB::table('brand_questionnaire_marks')->delete();
+            DB::table('brand_questionnaire_files')->delete();
+            DB::table('brand_questionnaire_uploads')->delete();
+            DB::table('brand_questionnaire_answers')->delete();
+            DB::table('brand_questionnaires')->delete();
+            DB::table('brand_client_settings')->delete();
+            foreach (array_chunk($fileIds, 500) as $chunk) {
+                DB::table('brand_files')->whereIn('id', $chunk)->delete();
+            }
+            DB::table('notifications')->whereIn('type', ['questionnaire.submitted', 'questionnaire.changed_after_submit'])->delete();
+            DB::table('audit_logs')->where(static fn ($q) => $q->where('action', 'like', 'questionnaire.%')->orWhere('action', 'like', 'questionnaire_comment.%')->orWhere('action', 'like', 'footage_extra.%'))->delete();
+        });
+    }
+}
