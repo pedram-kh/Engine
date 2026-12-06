@@ -107,14 +107,10 @@ it('refuses values a question does not take, with a plain code', function (): vo
     expect(BrandQuestionnaireAnswer::query()->withoutGlobalScopes()->count())->toBe(0);
 });
 
-it('submits only when the required questions are answered, once, and tells the agency', function (): void {
+it('submits with required answers still missing (the walk), once, and tells the agency', function (): void {
     $w = QuestionnaireWorld::build();
-    $w['anna']->post('questionnaire/submit')->assertStatus(422)->assertJsonPath('errors.0.code', 'required_missing');
-    expect(BrandQuestionnaire::query()->withoutGlobalScopes()->value('submitted_at'))->toBeNull();
-
-    QuestionnaireWorld::fillRequired($w, $w['anna']);
     $r = $w['anna']->get('questionnaire')->assertOk();
-    expect($r->json('data.progress.complete'))->toBeTrue()->and($r->json('data.progress.answered'))->toBeLessThan(36);
+    expect($r->json('data.progress.complete'))->toBeFalse()->and($r->json('data.state'))->toBe('open');
 
     $w['anna']->post('questionnaire/submit')->assertOk()->assertJsonPath('data.state', 'submitted');
     expect(AuditLog::query()->where('action', 'questionnaire.submitted')->count())->toBe(1)

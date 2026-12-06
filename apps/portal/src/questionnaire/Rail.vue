@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, inject } from 'vue'
+import { computed, inject, nextTick, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import { SECTIONS, type SectionKey } from '@/questionnaire/definition'
@@ -9,7 +9,7 @@ import { QUESTIONNAIRE_KEY } from '@/questionnaire/useQuestionnaire'
  * The left list: the eight sections with their state (done, started, not started), "n of m", the people who also answered, a "Check your
  * answers" step, and "n of 35 answered" above them.
  */
-defineProps<{ active: SectionKey | 'review' | 'thanks' }>()
+const props = defineProps<{ active: SectionKey | 'review' | 'thanks' }>()
 const emit = defineEmits<{ go: [step: SectionKey | 'review'] }>()
 const { t } = useI18n()
 const qn = inject(QUESTIONNAIRE_KEY)!
@@ -22,6 +22,16 @@ const rows = computed(() =>
     return { key: s, n: i + 1, answered, total: p?.total ?? 0, state, others: qn.othersIn(s) }
   }),
 )
+/** On a phone the list is one scrolling row: the section being filled in is brought into view (found in the walk: section 8 was off screen). */
+const root = ref<HTMLElement | null>(null)
+async function showActive(): Promise<void> {
+  await nextTick()
+  const el = root.value?.querySelector('[aria-current="step"]')
+  if (el && typeof el.scrollIntoView === 'function')
+    el.scrollIntoView({ inline: 'center', block: 'nearest' })
+}
+onMounted(showActive)
+watch(() => props.active, showActive)
 const percent = computed(() =>
   progress.value && progress.value.total > 0
     ? Math.round((progress.value.answered / progress.value.total) * 100)
@@ -30,7 +40,7 @@ const percent = computed(() =>
 </script>
 
 <template>
-  <nav class="qn-rail" :aria-label="t('q.rail.label')" data-test="q-rail">
+  <nav ref="root" class="qn-rail" :aria-label="t('q.rail.label')" data-test="q-rail">
     <p class="qn-rail__count" data-test="q-count">
       {{ t('q.rail.count', { done: progress?.answered ?? 0, total: progress?.total ?? qn.total }) }}
     </p>

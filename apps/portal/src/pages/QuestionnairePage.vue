@@ -227,11 +227,13 @@ const showMore = computed(() => qn.state?.state === 'submitted' && step.value !=
 }
 @media (max-width: 900px) {
   .qn-page {
-    grid-template-columns: 1fr;
+    /* minmax(0, ...): a plain 1fr is "auto" wide at least, so the rail's one long row of sections pushed the whole page wider than the phone. */
+    grid-template-columns: minmax(0, 1fr);
     gap: 16px;
   }
   .qn-page__rail {
     position: static;
+    min-width: 0;
   }
 }
 </style>

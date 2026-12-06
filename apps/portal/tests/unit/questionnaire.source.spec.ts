@@ -19,6 +19,13 @@ const mine = [
 const src = (p: string): string => readFileSync(p, 'utf8')
 
 describe('questionnaire sources', () => {
+  it('the phone layout of the page cannot grow wider than the phone (found in the walk: 905 px page at 390)', () => {
+    const t = src(join(root, 'pages/QuestionnairePage.vue'))
+    const phone = /@media \(max-width: 900px\) \{([\s\S]*?)\n\}/.exec(t)?.[1] ?? ''
+    // A bare `1fr` track is at least as wide as its widest child (the rail is one long row); `minmax(0, 1fr)` is not.
+    expect(phone).toMatch(/grid-template-columns:\s*minmax\(0,\s*1fr\)/)
+    expect(phone).not.toMatch(/grid-template-columns:\s*1fr\s*;/)
+  })
   it('never uses v-html or innerHTML', () => {
     for (const p of mine) expect(src(p), p).not.toMatch(/v-html|innerHTML/)
   })

@@ -152,7 +152,8 @@ final class QuestionnaireService
     }
 
     /**
-     * Submit (ruling 2: the required questions must be answered). Submitting twice is a no-op. After this the brand's people can still
+     * Submit. It is allowed with required answers still missing (the brief: "it can be submitted with answers missing"; the page names the gaps
+     * and asks first). Submitting twice is a no-op. After this the brand's people can still
      * change answers; each change is told to the agency in batches ({@see self::afterSubmitChange()}).
      *
      * @throws QuestionnaireRefused
@@ -164,16 +165,6 @@ final class QuestionnaireService
             $q = BrandQuestionnaire::query()->where('brand_id', $person->brand_id)->whereNotNull('sent_at')->lockForUpdate()->first() ?? throw QuestionnaireRefused::notFound();
             if ($q->submitted_at !== null) {
                 return $q;
-            }
-            $progress = $this->progress($q);
-            if (! $progress['complete']) {
-                $missing = [];
-                foreach (QuestionnaireDefinition::questions() as $question) {
-                    if ($question->required && ! $this->isAnswered($q, $question->key)) {
-                        $missing[] = $question->key;
-                    }
-                }
-                throw new QuestionnaireRefused(422, 'required_missing', 'Some required questions are not answered.', ['questions' => $missing]);
             }
             $q->forceFill(['submitted_at' => now(), 'submitted_by_client_person_id' => $person->id])->save();
             Audit::log(
