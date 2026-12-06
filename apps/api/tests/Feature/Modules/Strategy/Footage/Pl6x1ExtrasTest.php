@@ -165,6 +165,20 @@ it('shows the agency the extras with a short link, never the file name; the link
     expect($dump)->not->toContain('SIGNED-URL-CANARY')->and($dump)->not->toContain('secret-name')->and($dump)->not->toContain('A note');
 });
 
+it('gives the agency an inline link to SHOW an extra, only after submit, only for a reviewer of that wave, and writes no audit row', function (): void {
+    $w = F::sent();
+    $script = ex_script($w);
+    [$extra] = ex_add($w, $script, ByteFixtures::all()['jpg'], 'secret-name.jpg', 'image/jpeg', null);
+    F::as($w['admin'])->postJson(F::agencyUrl($w, "/extras/{$extra}/play"))->assertStatus(409)->assertJsonPath('errors.0.code', 'footage.not_submitted');
+    F::fillAndSubmit($w);
+    $before = DB::table('audit_logs')->count();
+    $link = F::as($w['admin'])->postJson(F::agencyUrl($w, "/extras/{$extra}/play"))->assertOk();
+    expect($link->json('data.url'))->toContain('SIGNED-URL-CANARY')->and($link->json('data.expires_in'))->toBe(900)
+        ->and(DB::table('audit_logs')->count())->toBe($before)
+        ->and(json_encode(DB::table('audit_logs')->get()))->not->toContain('SIGNED-URL-CANARY');
+    F::as($w['admin'])->postJson(F::agencyUrl($w, '/extras/01NOSUCHEXTRAXXXXXXXXXXXX/play'))->assertStatus(404);
+});
+
 it('writes audit rows with ids, kind and bytes only: no name, no note, no link', function (): void {
     $w = F::sent();
     $script = ex_script($w);
@@ -274,6 +288,7 @@ it('refuses a client person with a real portal session on every extras route, cr
         ['deleteJson', F::creatorUrl($w, "/extras/{$extra}"), []],
         ['getJson', F::agencyUrl($w), []],
         ['postJson', F::agencyUrl($w, "/extras/{$extra}/download"), []],
+        ['postJson', F::agencyUrl($w, "/extras/{$extra}/play"), []],
     ];
     /** @var array<int, array{0: int, 1: string|false}> $signedOut */
     $signedOut = [];

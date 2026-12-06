@@ -308,6 +308,33 @@ final class FootageExtras
         return ['url' => $url, 'expires_in' => FootageLimits::DOWNLOAD_URL_MINUTES * 60];
     }
 
+    /**
+     * PL-6X.1: a short link to SHOW one ready extra inside the review (an image, a sound, a video). Same rules as the download link except
+     * it is inline, so the browser can show it: made only after the creator submitted, returned in a POST body, never stored or logged.
+     * Not audited (viewing is not taking a copy, as with a clip's play link).
+     *
+     * @return array{url: string, expires_in: int}
+     *
+     * @throws FootageRefused
+     */
+    public function playForAgency(HandoffBrief $brief, string $extraUlid): array
+    {
+        $submission = FootageSubmission::query()->withoutGlobalScopes()->where('brief_id', $brief->id)->first()
+            ?? throw new FootageRefused(FootageRefused::NOT_FOUND, 'No footage found.', 404);
+        $row = FootageExtra::query()->withoutGlobalScopes()->where('ulid', $extraUlid)->where('submission_id', $submission->id)->where('status', FootageExtra::READY)->whereNull('removed_at')->first()
+            ?? throw new FootageRefused(FootageRefused::NOT_FOUND, 'No footage found.', 404);
+        if (! $submission->isSubmitted()) {
+            throw new FootageRefused(FootageRefused::NOT_SUBMITTED, 'The creator has not submitted the footage yet.', 409);
+        }
+        try {
+            $url = $this->storage->presignGet($row->object_key, FootageLimits::PLAY_URL_MINUTES, null, self::mimeOfContainer((string) $row->container));
+        } catch (FootageStorageFailed) {
+            throw new FootageRefused(FootageRefused::LINK_FAILED, 'The link could not be made right now. Try again in a moment.', 502);
+        }
+
+        return ['url' => $url, 'expires_in' => FootageLimits::PLAY_URL_MINUTES * 60];
+    }
+
     // ---------------------------------------------------------------------------------------------------------------------------------------
 
     /** Steps B and C of an extra that is `completing`. */

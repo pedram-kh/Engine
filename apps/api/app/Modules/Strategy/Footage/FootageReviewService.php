@@ -155,6 +155,18 @@ final class FootageReviewService
     }
 
     /**
+     * PL-6X.1: a short inline link to show one of the creator's extra files in the review.
+     *
+     * @return array{url: string, expires_in: int}
+     *
+     * @throws FootageRefused
+     */
+    public function playExtra(Wave $wave, string $slotUlid, string $extraUlid): array
+    {
+        return $this->extras->playForAgency($this->briefOf($wave, $slotUlid), $extraUlid);
+    }
+
+    /**
      * @return array<string, mixed>
      *
      * @throws FootageRefused
