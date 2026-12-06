@@ -11,7 +11,7 @@ use App\Modules\Strategy\Footage\FootageStorageFailed;
  * PL-6.3: the footage store of the two-connection lock proofs: the parent test and a child process must see the SAME store, so the
  * state is files in a throwaway directory (never an object store, never a network). Same contract as {@see FakeFootageStorage}.
  */
-final class FileFootageStorage implements FootageStorage
+class FileFootageStorage implements FootageStorage
 {
     public function __construct(private readonly string $root)
     {

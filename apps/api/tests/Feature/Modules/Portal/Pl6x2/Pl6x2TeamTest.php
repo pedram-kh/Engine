@@ -213,7 +213,7 @@ it('the agency\'s own invitation counters are untouched by client invitations (a
     expect(RateLimiter::attempts($key))->toBe(1);
 });
 
-it('Client access: a client-added person carries added_by_client and the inviter id; an agency-added one does not; flag off shows neither key', function (): void {
+it('Client access: only a client-added person carries added_by_client and the inviter id (the row of everyone else is unchanged); flag off shows neither key', function (): void {
     $w = Pl6x2World::build();
     team($w['anna'])->assertStatus(201);
     StrategyFixtures::call($w['admin'], 'POST', listUrl($w).'/people', ['name' => 'Agency Added', 'email' => 'agency-added@client.example.test'])->assertStatus(201);
@@ -221,9 +221,8 @@ it('Client access: a client-added person carries added_by_client and the inviter
 
     $rows = collect(StrategyFixtures::call($w['staff'], 'GET', listUrl($w))->assertOk()->json('data'))->keyBy(fn ($r) => $r['attributes']['email']);
     expect($rows[NEW_ADDR]['attributes']['added_by_client'])->toBeTrue()->and($rows[NEW_ADDR]['attributes']['invited_by'])->toBe($anna->ulid)
-        ->and($rows['agency-added@client.example.test']['attributes']['added_by_client'])->toBeFalse()
-        ->and($rows['agency-added@client.example.test']['attributes'])->not->toHaveKey('invited_by')
-        ->and($rows['ben@client.example.test']['attributes']['added_by_client'])->toBeFalse();
+        ->and($rows['agency-added@client.example.test']['attributes'])->not->toHaveKey('added_by_client')->and($rows['agency-added@client.example.test']['attributes'])->not->toHaveKey('invited_by')
+        ->and($rows['ben@client.example.test']['attributes'])->not->toHaveKey('added_by_client');
 
     Feature::deactivate(ClientOnboardingEnabled::NAME);
     $off = StrategyFixtures::call($w['staff'], 'GET', listUrl($w))->assertOk()->json('data');

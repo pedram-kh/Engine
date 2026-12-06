@@ -5,7 +5,7 @@
  * the advisory lock the parent holds (the barrier), runs ONE real service call and prints the outcome as one JSON line. Never part
  * of a request path; only the lock-proof tests spawn it, and it refuses a database that is not a throwaway `_test` database.
  *
- * ops: handoff_send, handoff_decline, handoff_sweep (PL-6.2), wave_link (WaveService::update with a campaign), step_add (WaveStepService::add), hook_save (ScriptHookService::update),
+ * ops (PL-6X.2: team_invite, file_start, file_complete, person_remove, request_withdraw): handoff_send, handoff_decline, handoff_sweep (PL-6.2), wave_link (WaveService::update with a campaign), step_add (WaveStepService::add), hook_save (ScriptHookService::update),
  *      person_add (ClientPeopleService::add), questionnaire_answer (QuestionnaireService::answer, PL-6X.1), footage_start, extra_start (PL-6X.1, FootageExtras::start), footage_complete, footage_submit, footage_approve, handoff_update (PL-6.3; they share a file-backed store, `store_dir`).
  */
 
@@ -16,12 +16,17 @@ use App\Modules\Agencies\Models\Agency;
 use App\Modules\Brands\Models\Brand;
 use App\Modules\Creators\Models\Creator;
 use App\Modules\Identity\Models\User;
+use App\Modules\Portal\Features\ClientOnboardingEnabled;
 use App\Modules\Portal\Features\PortalEnabled;
 use App\Modules\Portal\Models\ClientPerson;
+use App\Modules\Portal\Models\FileRequest;
 use App\Modules\Portal\Questionnaire\QuestionnaireRefused;
 use App\Modules\Portal\Questionnaire\Services\QuestionnaireService;
 use App\Modules\Portal\Services\ClientAccessViolation;
+use App\Modules\Portal\Services\ClientFiles;
 use App\Modules\Portal\Services\ClientPeopleService;
+use App\Modules\Portal\Services\ClientTeamService;
+use App\Modules\Portal\Services\FileRequestService;
 use App\Modules\Strategy\Features\CreatorsScriptsEnabled;
 use App\Modules\Strategy\Features\HandoffEnabled;
 use App\Modules\Strategy\Features\StrategyEnabled;
@@ -65,6 +70,7 @@ Feature::activate(WavesEnabled::NAME);
 Feature::activate(StrategyEnabled::NAME);
 Feature::activate(CreatorsScriptsEnabled::NAME);
 Feature::activate(PortalEnabled::NAME);
+Feature::activate(ClientOnboardingEnabled::NAME);
 Feature::activate(HandoffEnabled::NAME);
 config(['queue.default' => 'null']);
 app(TenancyContext::class)->setAgencyId((int) $args['agency_id']);
@@ -102,6 +108,26 @@ try {
         case 'questionnaire_answer':
             // PL-6X.1: one autosave by one client person (a revision of 0 means "I saw no answer").
             app(QuestionnaireService::class)->answer(ClientPerson::query()->withoutGlobalScopes()->whereKey($args['person_id'])->firstOrFail(), (string) $args['key'], $args['value'], (int) $args['revision']);
+            break;
+        case 'team_invite':
+            // PL-6X.2: one colleague invitation by one client person (ClientTeamService::invite).
+            $r = app(ClientTeamService::class)->invite(ClientPerson::query()->withoutGlobalScopes()->whereKey($args['person_id'])->firstOrFail(), (string) $args['name'], (string) $args['email']);
+            $out['person'] = $r->id;
+            break;
+        case 'file_start':
+            $r = app(ClientFiles::class)->start(ClientPerson::query()->withoutGlobalScopes()->whereKey($args['person_id'])->firstOrFail(), (string) $args['filename'], (int) $args['bytes'], (string) $args['mime'], isset($args['request']) ? (string) $args['request'] : null);
+            $out['upload'] = $r['upload'];
+            break;
+        case 'file_complete':
+            $r = app(ClientFiles::class)->complete(ClientPerson::query()->withoutGlobalScopes()->whereKey($args['person_id'])->firstOrFail(), (string) $args['upload']);
+            $out['request_closed'] = $r['request_closed'] ?? null;
+            $out['fulfilled_request'] = $r['fulfilled_request'] ?? null;
+            break;
+        case 'person_remove':
+            app(ClientPeopleService::class)->removeAccess($agency, $brand, $actor, ClientPerson::query()->withoutGlobalScopes()->whereKey($args['person_id'])->firstOrFail());
+            break;
+        case 'request_withdraw':
+            app(FileRequestService::class)->withdraw($agency, $brand, $actor, FileRequest::query()->withoutGlobalScopes()->where('ulid', (string) $args['request'])->firstOrFail());
             break;
         case 'handoff_send':
             app(HandoffSendService::class)->send($brand, $wave ?? throw new RuntimeException('wave_id needed'), $agency, $actor, (string) $args['slot'], ['acknowledge_warnings' => true]);

@@ -34,8 +34,8 @@ final class ClientPersonResource extends JsonResource
         // "a former client contact"). With the flag off the relation is never loaded and the payload is byte-for-byte what it was.
         if ($p->relationLoaded('inviterRow')) {
             $row = $p->inviterRow;
-            $out['attributes']['added_by_client'] = $row !== null;
-            if ($row !== null) {
+            if ($row !== null) {   // only a client-added person carries the keys: for everyone else the payload stays byte-for-byte what it was, flag on or off
+                $out['attributes']['added_by_client'] = true;
                 $out['attributes']['invited_by'] = $row->relationLoaded('invitedBy') ? $row->invitedBy?->ulid : null;
             }
         }
