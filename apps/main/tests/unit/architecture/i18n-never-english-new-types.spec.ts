@@ -38,7 +38,11 @@ const LEGACY_ENGLISH = new Set<string>([
   'notifications.types.fallback',
 ])
 
-function leaves(node: unknown, prefix: string, out: Record<string, string> = {}): Record<string, string> {
+function leaves(
+  node: unknown,
+  prefix: string,
+  out: Record<string, string> = {},
+): Record<string, string> {
   if (typeof node === 'string') out[prefix] = node
   else if (node !== null && typeof node === 'object')
     for (const [k, v] of Object.entries(node)) leaves(v, prefix === '' ? k : `${prefix}.${k}`, out)
@@ -46,8 +50,7 @@ function leaves(node: unknown, prefix: string, out: Record<string, string> = {})
 }
 
 function flat(locale: string): Record<string, string> {
-  const read = (f: string): unknown =>
-    JSON.parse(readFileSync(path.join(ROOT, locale, f), 'utf8'))
+  const read = (f: string): unknown => JSON.parse(readFileSync(path.join(ROOT, locale, f), 'utf8'))
   return { ...leaves(read('notifications.json'), ''), ...leaves(read('app.json'), '') }
 }
 
@@ -101,12 +104,15 @@ describe('no English in another locale for a notification type or a history reas
     const read = (l: string): Record<string, string> =>
       leaves(JSON.parse(readFileSync(path.join(adminRoot, l, 'operations.json'), 'utf8')), '')
     const enAdmin = read('en')
-    const keys = Object.keys(enAdmin).filter((k) => /^admin\.operations\.push_deliveries\.types\.handoff_/.test(k))
+    const keys = Object.keys(enAdmin).filter((k) =>
+      /^admin\.operations\.push_deliveries\.types\.handoff_/.test(k),
+    )
     expect(keys).toContain('admin.operations.push_deliveries.types.handoff_footage_creator')
     const offenders: string[] = []
     for (const locale of others) {
       const text = read(locale)
-      for (const k of keys) if (text[k] === undefined || text[k] === enAdmin[k]) offenders.push(`${locale} ${k}`)
+      for (const k of keys)
+        if (text[k] === undefined || text[k] === enAdmin[k]) offenders.push(`${locale} ${k}`)
     }
     expect(offenders).toEqual([])
   })
