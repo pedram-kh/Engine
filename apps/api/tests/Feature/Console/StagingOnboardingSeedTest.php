@@ -124,7 +124,7 @@ it('builds every state with the operator mailbox pattern and password for every 
     // Every person it made uses the pattern, and only the pattern.
     $users = DB::table('users')->pluck('email')->all();
     $clients = DB::table('client_people')->pluck('email')->all();
-    expect($users)->not->toBeEmpty()->and($clients)->toHaveCount(8);
+    expect($users)->not->toBeEmpty()->and($clients)->toHaveCount(9);
     foreach (array_merge($users, $clients) as $address) {
         expect($address)->toMatch('/^qa\+[a-z0-9-]+@mailbox\.example\.test$/');
     }
@@ -147,6 +147,15 @@ it('builds every state with the operator mailbox pattern and password for every 
     $extras = fn (string $local) => DB::table('footage_extras')->join('footage_submissions', 'footage_submissions.id', '=', 'footage_extras.submission_id')->join('creators', 'creators.id', '=', 'footage_submissions.creator_id')->join('users', 'users.id', '=', 'creators.user_id')->where('users.email', str_replace('{slug}', $local, STAGING_PATTERN))->where('footage_extras.status', 'ready')->count();
     expect($extras('creator-extras'))->toBe(4)->and($extras('creator-extras-30'))->toBe(30)
         ->and(DB::table('footage_clips')->where('container', 'wav')->where('status', 'uploaded')->count())->toBe(1);
+
+    // PL-6X.2 (0.4): the Portal Brand has one person added by a client, two client files, one open and one fulfilled request.
+    expect(DB::table('client_person_inviters')->count())->toBe(1)
+        ->and(DB::table('client_people')->where('email', str_replace('{slug}', 'client-portal-added', STAGING_PATTERN))->value('status'))->toBe('invited')
+        ->and(DB::table('brand_client_files')->count())->toBe(2)
+        ->and(DB::table('file_requests')->where('status', 'open')->count())->toBe(1)
+        ->and(DB::table('file_requests')->where('status', 'fulfilled')->count())->toBe(1)
+        ->and(DB::table('brand_client_files')->whereNotNull('file_request_id')->count())->toBe(1);
+    expect(count(stagingStore()->objects))->toBeGreaterThanOrEqual(2);
 
     // A second run refuses; it does not add a second world.
     $this->artisan('staging:seed-onboarding', ['--mailbox' => STAGING_PATTERN, '--password' => $password, '--switch-flags-on' => true, '--no-interaction' => true])->assertFailed();

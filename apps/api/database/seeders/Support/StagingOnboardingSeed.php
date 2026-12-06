@@ -115,6 +115,10 @@ final class StagingOnboardingSeed
 
         $lines = ['agency: admin, manager, staff', 'brand Portal Brand: a portal, two client people, two shared waves'];
 
+        // PL-6X.2: Team and Files (the second person is active and invites a colleague; two client files; one open and one fulfilled request).
+        $this->scenes->clientPages($agency, $brands['portal'], $admin, $people['portal'][1], ($this->email)('client-portal-added'));
+        $lines[] = 'Portal Brand: one person added by a client, two client files, one open and one fulfilled file request';
+
         $this->scenes->half($agency, $brands['half'], $admin, $people['half'][0], $people['half'][1]);
         $this->scenes->submitted($agency, $brands['submitted'], $admin, $people['submitted'][0]);
         $lines[] = 'questionnaire: unsent (Questionnaire Unsent), sent and half answered (Questionnaire Half), submitted (Questionnaire Submitted)';

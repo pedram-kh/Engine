@@ -365,6 +365,36 @@ describe('PL-6X.1 audio takes and extra files', () => {
     }
   })
 
+  it('PL-6X.2 0.3: a voice take is a compact audio row (name, play), never inside the video-sized black frame; the video still is', async () => {
+    vi.mocked(strategyApi.footagePlayLink).mockResolvedValue({
+      url: 'https://store.test/x',
+    } as never)
+    await open(
+      data([
+        mk('s1', {
+          voice: fileOf('s1v', 'uploaded', { ...clip, id: 'clip-s1v', container: 'm4a' }),
+        }),
+      ]),
+    )
+    const row = q('footage-voice-row-s1v')
+    expect(row).not.toBeNull()
+    expect(row?.textContent).toContain('Voice')
+    expect(row?.querySelector('[data-test="footage-play-s1v"]')).not.toBeNull()
+    expect(row?.closest('.fr__player')).toBeNull()
+    expect(q('footage-play-s1v')?.closest('.fr__player')).toBeNull()
+    // The video file keeps its player frame and has no voice row.
+    expect(q('footage-voice-row-s1')).toBeNull()
+    expect(q('footage-play-s1')?.closest('.fr__player')).not.toBeNull()
+    // Still one Approve and one Ask to re-film per file.
+    for (const id of ['s1', 's1v']) {
+      expect(q(`footage-approve-${id}`)).not.toBeNull()
+      expect(q(`footage-refilm-${id}`)).not.toBeNull()
+    }
+    q('footage-play-s1v')?.click()
+    await flushPromises()
+    expect(q('footage-audio-s1v')?.closest('.fr__voice')).not.toBeNull()
+  })
+
   it('A1: Approve on the voice file sends the voice clip only; the video file stays undecided', async () => {
     vi.mocked(strategyApi.approveFootageClip).mockResolvedValue({
       slot: 's1v',

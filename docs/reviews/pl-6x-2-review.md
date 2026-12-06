@@ -64,3 +64,39 @@ Inviter deleted: the "Added by client" mark stays, no inviter. Invitee deleted: 
 
 - The team list shows colleagues' names **and e-mail addresses** to each other (ruling 5).
 - File names of client uploads are kept on erasure (ruling 13).
+
+---
+
+# Stage 2 (screens): record, written as each part is committed
+
+Date: 2026-12-07. Start state found: branch `pl`, tip `2693fc47`, clean tree (state a). Nothing pushed. Strings in the 24 locales are machine-written.
+
+## Part 0: left from Stage 1 and PL-6X.1
+
+### 0.1 Migration rehearsal and PostgreSQL 17 proofs
+
+`tests/Support/pl_migration_rehearsal.php`, on an empty database each, clean environment, `pl_migrations.txt`:
+
+| Server                                    | Database          | Result                                                                                                                                                     |
+| ----------------------------------------- | ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| PostgreSQL 16 (`pl6x1-pgtest`, port 5442) | `pl6x2reh16_test` | up, down, up all ran in their own transaction; schema fingerprint `bfc0fe5e49eb289e4fcd584d304cf45e` (2985 schema facts) after the first and the second up |
+| PostgreSQL 17 (`pl6x1-pg17`, port 5443)   | `pl6x2reh17_test` | the same; fingerprint `bfc0fe5e49eb289e4fcd584d304cf45e` (2985 schema facts), identical to 16                                                              |
+
+Time per migration, 16: up 5.6 to 10.9 ms on the first up, 5.6 to 13.7 ms on the second; down 2.7 to 3.2 ms. On 17: up 5.3 to 10.8 ms, down 2.5 to 6.4 ms. Locks held by the migration's own transaction just before it committed (relation locks of its own backend; identical on both servers):
+
+- up: ACCESS EXCLUSIVE and the lesser locks on the new table itself; SHARE ROW EXCLUSIVE (the foreign-key lock) on the parents: `100000` agencies, brands, client_people; `100001` agencies, brands, users; `100002` agencies, brands, client_people, brand_files, file_requests; `100003` agencies, brands, client_people, file_requests; `100004` brands, users. No existing table is altered.
+- down: ACCESS EXCLUSIVE on the table's foreign-key parents (the constraint is dropped with the table), a few milliseconds each. `down()` destroys the rows of its own table (stated in each docblock).
+
+`Pl6x2LockProofsTest` and the whole `tests/Feature/Modules/Portal/Pl6x2` folder on PostgreSQL 17 (`pl6x2a_test`, port 5443, serial, one run): **82 passed (1811 assertions)**, 257 s (the Pl6x2 folder 64 tests, the lock proofs 18).
+
+### 0.2 Cache store for the invitation limits
+
+Written in `production-line-sprints.md` (merge checklist, PL-6X.2 Stage 1): `CACHE_STORE` must be a shared store on staging and production; with a per-process store (`array`, or `file` on more than one server) the agency-per-day and address-per-day limits are counted by each process alone. The person and brand limits are counted from rows and hold with any store.
+
+### 0.3 Voice in the footage review
+
+`FootageReviewDialog.vue`: a voice take is now a compact audio row (microphone, the word "Voice", the length once the browser has read the start of the file, Play; after Play the audio control sits in the row). The video keeps its 16:9 frame. The dialog's fixed size, the per-file Approve and Ask to re-film are unchanged. The server stores no length for a take, so the length shows only after Play (no new string; the lane word and "Play" already existed). Test: `FootageReviewDialog.spec.ts` (22 passed). Break-revert: the voice branch forced off turned 2 tests red (the new one and the PL-6X.1 A1 one); restored, green.
+
+### 0.4 Staging seed
+
+`staging:seed-onboarding` now also builds, on "Portal Brand": one person added by a client (the second, active client person invites a colleague through the team service), two client files (one of them uploaded for a request), one open and one fulfilled file request, all through the product's own services (no Faker). `staging:clean-onboarding` now also removes the store objects of client files and open client uploads (the rows already went with the agency). Test: `StagingOnboardingSeedTest` (5 passed, SQLite): counts, the inviter row, the request states, the store empty after the clean. Break-reverts: the cleaner without the two new key sources turned the "store holds nothing" assertion red; the seed without the new call turned the new counts red.

@@ -50,6 +50,8 @@ interface Playing {
   cannotPlay: boolean
 }
 const playing = ref<Record<string, Playing>>({})
+/** The length of a voice take, known only once the browser has read the file's start (the server stores no length). */
+const voiceLength = ref<Record<string, string>>({})
 
 const slotId = computed<string | null>(() => props.target?.id ?? props.row?.id ?? null)
 const name = computed(() => {
@@ -105,6 +107,7 @@ watch(
     if (open) {
       footage.value = null
       playing.value = {}
+      voiceLength.value = {}
       actionError.value = {}
       filter.value = 'all'
       void load()
@@ -122,6 +125,16 @@ watch(shown, (list) => {
   const next = Object.fromEntries(Object.entries(playing.value).filter(([id]) => keep.has(id)))
   if (Object.keys(next).length !== Object.keys(playing.value).length) playing.value = next
 })
+
+function voiceLoaded(slot: FootageFile, e: Event): void {
+  const a = e.target as HTMLAudioElement | null
+  if (a === null || !Number.isFinite(a.duration)) return
+  const total = Math.round(a.duration)
+  voiceLength.value = {
+    ...voiceLength.value,
+    [slot.id]: `${Math.floor(total / 60)}:${String(total % 60).padStart(2, '0')}`,
+  }
+}
 
 function setPlaying(slot: string, patch: Partial<Playing>): void {
   playing.value = {
@@ -391,9 +404,22 @@ function langName(code: string): string {
                       >{{ t(`app.strategy.footage.state.${f.file.state}`) }}</span
                     >
                   </div>
-                  <div class="fr__player">
+                  <!-- PL-6X.2 0.3: a voice take is an audio row (name, length, play), not a video-sized black frame. -->
+                  <div
+                    v-if="isAudioClip(f.file)"
+                    class="fr__voice"
+                    :data-test="`footage-voice-row-${f.file.id}`"
+                  >
+                    <v-icon icon="mdi-microphone-outline" size="22" />
+                    <span class="fr__voice-name">{{ t('app.strategy.footage.lane.voice') }}</span>
+                    <span
+                      v-if="voiceLength[f.file.id]"
+                      class="fr__voice-len"
+                      :data-test="`footage-voice-length-${f.file.id}`"
+                      >{{ voiceLength[f.file.id] }}</span
+                    >
                     <audio
-                      v-if="playing[f.file.id]?.url && isAudioClip(f.file)"
+                      v-if="playing[f.file.id]?.url"
                       class="fr__audio"
                       :src="playing[f.file.id]?.url ?? undefined"
                       controls
@@ -401,9 +427,23 @@ function langName(code: string): string {
                       preload="metadata"
                       :data-test="`footage-audio-${f.file.id}`"
                       @error="cannotPlay(f.file)"
+                      @loadedmetadata="voiceLoaded(f.file, $event)"
                     />
+                    <v-btn
+                      v-else
+                      size="small"
+                      variant="tonal"
+                      prepend-icon="mdi-play"
+                      :disabled="playing[f.file.id]?.loading"
+                      :data-test="`footage-play-${f.file.id}`"
+                      @click="play(f.file)"
+                    >
+                      {{ t('app.strategy.footage.play') }}
+                    </v-btn>
+                  </div>
+                  <div v-else class="fr__player">
                     <video
-                      v-else-if="playing[f.file.id]?.url"
+                      v-if="playing[f.file.id]?.url"
                       class="fr__video"
                       :src="playing[f.file.id]?.url ?? undefined"
                       controls
@@ -587,7 +627,31 @@ function langName(code: string): string {
   padding-bottom: 12px;
 }
 .fr__audio {
-  width: 100%;
+  flex: 1 1 200px;
+  min-width: 0;
+  height: 36px;
+}
+.fr__voice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 6px 12px;
+  border: 1px solid rgb(var(--v-theme-border-color));
+  border-radius: 10px;
+  background: rgb(var(--v-theme-surface));
+}
+.fr__voice-name {
+  font-size: 14px;
+  font-weight: 600;
+}
+.fr__voice-len {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  color: rgb(var(--v-theme-on-surface-variant));
+}
+.fr__voice .v-btn {
+  margin-inline-start: auto;
 }
 .fr__head {
   display: flex;

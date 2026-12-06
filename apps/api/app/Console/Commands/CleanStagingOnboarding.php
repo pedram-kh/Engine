@@ -50,6 +50,9 @@ final class CleanStagingOnboarding extends Command
             ...DB::table('footage_clips')->where('agency_id', $agencyId)->get(['object_key', 's3_upload_id'])->all(),
             ...DB::table('footage_extras')->where('agency_id', $agencyId)->get(['object_key', 's3_upload_id'])->all(),
             ...DB::table('brand_questionnaire_uploads')->where('agency_id', $agencyId)->get(['object_key', 's3_upload_id'])->all(),
+            ...DB::table('client_file_uploads')->where('agency_id', $agencyId)->get(['object_key', 's3_upload_id'])->all(),
+            ...DB::table('brand_client_files')->join('brand_files', 'brand_files.id', '=', 'brand_client_files.brand_file_id')
+                ->where('brand_client_files.agency_id', $agencyId)->get(['brand_files.storage_key as object_key', DB::raw('NULL as s3_upload_id')])->all(),
             ...DB::table('brand_questionnaire_files')->join('brand_files', 'brand_files.id', '=', 'brand_questionnaire_files.brand_file_id')
                 ->where('brand_questionnaire_files.agency_id', $agencyId)->get(['brand_files.storage_key as object_key', DB::raw('NULL as s3_upload_id')])->all(),
         ];

@@ -14,6 +14,9 @@ use App\Modules\Portal\Questionnaire\Question;
 use App\Modules\Portal\Questionnaire\QuestionnaireDefinition;
 use App\Modules\Portal\Questionnaire\Services\QuestionnaireFiles;
 use App\Modules\Portal\Questionnaire\Services\QuestionnaireService;
+use App\Modules\Portal\Services\ClientFiles;
+use App\Modules\Portal\Services\ClientTeamService;
+use App\Modules\Portal\Services\FileRequestService;
 use App\Modules\Strategy\Footage\FootageCreatorService;
 use App\Modules\Strategy\Footage\FootageExtras;
 use Closure;
@@ -51,6 +54,24 @@ final class OnboardingScenes
     public function submitted(Agency $agency, Brand $brand, User $admin, ClientPerson $person): void
     {
         $this->inAgency($agency, fn () => $this->submittedIn($agency, $brand, $admin, $person));
+    }
+
+    /**
+     * PL-6X.2: what the Team and Files pages show, by the product's OWN services: one colleague added by `$inviter` (a client person), two
+     * client files, one open and one fulfilled file request. The fulfilled request is answered by the first file.
+     *
+     * @param  string  $colleagueEmail  the address of the colleague the client adds
+     */
+    public function clientPages(Agency $agency, Brand $brand, User $admin, ClientPerson $inviter, string $colleagueEmail): void
+    {
+        $this->inAgency($agency, function () use ($agency, $brand, $admin, $inviter, $colleagueEmail): void {
+            app(ClientTeamService::class)->invite($inviter, 'Added Colleague', $colleagueEmail);
+            $requests = app(FileRequestService::class);
+            $fulfilled = $requests->create($agency, $brand, $admin, 'Price list');
+            $requests->create($agency, $brand, $admin, 'Product photos');
+            $this->filesUpload($inviter, 'price-list.pdf', 'application/pdf', WalkBytes::pdf(), $fulfilled->ulid);
+            $this->filesUpload($inviter, 'campaign-photo.jpg', 'image/jpeg', WalkBytes::jpg());
+        });
     }
 
     /** One Client file through the real three calls. */
@@ -161,6 +182,17 @@ final class OnboardingScenes
         if (! $r->successful()) {
             throw new RuntimeException('OnboardingScenes: the store refused a part ('.$r->status().').');
         }
+    }
+
+    /** One Files-page upload through the real three calls (start, parts, complete), optionally for a request. */
+    private function filesUpload(ClientPerson $person, string $name, string $mime, string $bytes, ?string $requestUlid = null): void
+    {
+        $files = app(ClientFiles::class);
+        $start = $files->start($person, $name, strlen($bytes), $mime, $requestUlid);
+        foreach ($files->signParts($person, $start['upload'], range(1, (int) $start['part_count']))['parts'] as $part) {
+            $this->putPart($part['url'], substr($bytes, ($part['number'] - 1) * (int) $start['part_bytes'], (int) $part['bytes']));
+        }
+        $files->complete($person, $start['upload']);
     }
 
     /** @param  array{user: User, creator: Creator, assignment: string}  $c */
