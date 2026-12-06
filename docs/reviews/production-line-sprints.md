@@ -1476,3 +1476,21 @@ All set `lock_timeout` to 5 s on PostgreSQL and are reversible (rehearsal: `pl-6
 - [ ] **24 locales of the new strings are machine-written** and need a native reading before release.
 - [ ] Two further migrations, `2026_12_06_100000` and `2026_12_06_100100` (locks above); footage tables carry no production data.
 - Tech-debt rows 122 to 125 are the PL-6X.1 close-out rows; none blocks the merge.
+
+### PL-6X.2 Stage 1 (backend) built on branch `pl` (2026-12-06; not merged, not deployed; no screen)
+
+Read `pl-6x-2-review.md` and `pl-6x-2-break-reverts.md`. Behind `client_onboarding_enabled`; with it off every new route refuses and the existing payloads are byte-identical.
+
+- **New settings (names only):** `PORTAL_TEAM_MAX_PEOPLE`, `PORTAL_TEAM_INVITES_PER_PERSON_DAY`, `PORTAL_TEAM_INVITES_PER_BRAND_DAY`, `PORTAL_TEAM_INVITES_PER_AGENCY_DAY`, `PORTAL_TEAM_INVITES_PER_ADDRESS_DAY`, `PORTAL_FILES_MAX_PER_BRAND`, `PORTAL_FILES_MAX_BYTES_PER_BRAND`, `PORTAL_FILES_MAX_OPEN_UPLOADS`, `PORTAL_REQUESTS_MAX_OPEN`, `PORTAL_REQUESTS_MAX_PER_DAY`.
+- **Scheduled command:** none new. `onboarding:sweep-uploads` (every 15 minutes) now also closes abandoned Files-page uploads.
+- **New tables (5, no existing table changed):** `client_person_inviters`, `file_requests`, `brand_client_files`, `client_file_uploads`, `brand_client_activity_marks` (migrations `2026_12_07_100000` to `100004`).
+
+### Merge checklist: added by PL-6X.2 Stage 1 (names only; no values)
+
+- [ ] The five migrations above (`2026_12_07_100000` to `100004`); all new tables, schema-only, `lock_timeout` 5s; no production data is touched.
+- [ ] The ten `PORTAL_*` settings above have defaults in code; set them in the environment only to change a limit.
+- [ ] **File names of client uploads are kept on erasure (for the privacy text)**; the uploader is removed ("a former client contact"). The team list shows colleagues' names and e-mail addresses to each other (for the privacy text).
+- [ ] **Stage 2 must read `added_by_client` and `invited_by` as absent = not client-added** (the agency list adds the keys only for client-added people).
+- [ ] The agency and address invitation counters are in the cache store: they must be a shared store in production (not `array`); not proven across processes.
+- [ ] 24 locales of the new strings (three bell types, the "file requested" mail, the invitation design) are machine-written and need a native reading.
+- [ ] Objects of client files stay in the bucket when a brand is archived; the bucket lifecycle is unchanged.
