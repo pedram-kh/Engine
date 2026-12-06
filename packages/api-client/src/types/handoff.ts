@@ -270,8 +270,15 @@ export interface CreatorFootage {
   resubmitted_at: string | null
   refilm_round: number
   progress: FootageProgress
-  limits: { max_bytes: number; part_bytes: number; containers: string[] }
+  limits: {
+    max_bytes: number
+    part_bytes: number
+    containers: string[]
+    audio_containers?: string[]
+  }
   slots: CreatorFootageSlot[]
+  /** PL-6X.1: the extra files of each script. Absent from an older server. */
+  extras?: FootageExtras
 }
 
 export interface AgencyFootageSlot extends FootageSlotBase {
@@ -288,6 +295,42 @@ export interface AgencyFootage {
   refilm_round?: number
   progress: FootageProgress
   slots: AgencyFootageSlot[]
+  extras?: FootageExtras
+}
+
+/** PL-6X.1 — extra files: photos, voice and video that help the editor, up to 30 per script, each with a note of up to 300 characters. */
+export type FootageExtraKind = 'photo' | 'audio' | 'video'
+
+export interface FootageExtraItem {
+  id: string
+  status: 'uploading' | 'completing' | 'ready'
+  kind: FootageExtraKind
+  /** What the bytes turned out to be: jpg, png, heic, m4a, mp3, wav, mp4, mov. Null while it is still arriving. */
+  container: string | null
+  bytes: number | null
+  note: string | null
+  added_at: string | null
+  /** The creator's own file name: only in the creator's view, never the agency's. */
+  name?: string | null
+}
+
+export interface FootageExtraScript {
+  script: number
+  id: string
+  extras: FootageExtraItem[]
+}
+
+export interface FootageExtras {
+  /** Creator's view only: she may still add or change extras (the brief is read and editing has not started). */
+  open?: boolean
+  limits: {
+    per_script: number
+    max_bytes: number
+    part_bytes: number
+    note_max: number
+    types: string[]
+  }
+  scripts: FootageExtraScript[]
 }
 
 /** The one-line summary on a creators-list row. */

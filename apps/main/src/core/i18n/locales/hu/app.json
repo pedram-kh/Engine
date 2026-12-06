@@ -2991,7 +2991,24 @@
           "approved": "Felvételek jóváhagyva"
         },
         "review": "Felvételek átnézése",
-        "counts": "Jóváhagyva {approved} / {slots} · újraforgatás: {refilm}"
+        "counts": "Jóváhagyva {approved} / {slots} · újraforgatás: {refilm}",
+        "audioTag": "Hang",
+        "extras": {
+          "title": "Extra fájlok",
+          "forScript": "{n}. forgatókönyv: {count} fájl",
+          "afterSubmit": "Az extra fájlokat azután nyithatja meg, hogy az alkotó beküldte az anyagot.",
+          "kind": {
+            "photo": "{n}. fotó",
+            "audio": "{n}. hangjegyzet",
+            "video": "{n}. videó"
+          },
+          "show": "Megjelenítés",
+          "play": "Lejátszás",
+          "hide": "Elrejtés",
+          "heic": "A HEIC fotók nem jeleníthetők meg a böngészőben. Töltse le a fájlt a megnyitáshoz.",
+          "cannotShow": "Ez a böngésző nem tudja megjeleníteni a fájlt. Töltse le helyette.",
+          "linkFailed": "A hivatkozást most nem sikerült létrehozni. Próbálja újra."
+        }
       }
     },
     "clientAccess": {

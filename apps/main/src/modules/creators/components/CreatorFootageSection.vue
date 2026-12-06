@@ -19,10 +19,13 @@ import {
   scriptProgress,
   slotOf,
   unplacedSlots,
+  type FootageMedia,
   type SaidStatus,
 } from '../footage/footageLogic'
+import { useCreatorExtras } from '../footage/useCreatorExtras'
 import { useCreatorFootage, type SlotUpload } from '../footage/useCreatorFootage'
 import CreatorBriefScript from './CreatorBriefScript.vue'
+import CreatorFootageExtras from './CreatorFootageExtras.vue'
 import CreatorFootageSlot from './CreatorFootageSlot.vue'
 
 const props = defineProps<{ assignment: string; brief: CreatorBrief; acknowledged: boolean }>()
@@ -34,6 +37,8 @@ const inApp = isNativePlatform()
 
 const f = useCreatorFootage(toRef(props, 'assignment'))
 const { footage, uploads, check } = f
+// PL-6X.1: the extra files of each script share the page's footage state and reload it after every change.
+const ex = useCreatorExtras(toRef(props, 'assignment'), footage, f.load)
 
 const total = computed(() => (footage.value === null ? null : overall(footage.value)))
 const percent = computed(() =>
@@ -76,7 +81,7 @@ interface SlotView {
     saidStatus: SaidStatus | undefined
   }
   on: {
-    choose: (record: boolean) => void
+    choose: (record: boolean, media?: FootageMedia) => void
     retry: () => void
     cancel: () => void
     dismiss: () => void
@@ -95,7 +100,8 @@ function view(slot: Slot): SlotView {
       saidStatus: f.saidStatus.value[slot.id],
     },
     on: {
-      choose: (record: boolean) => void f.choose(slot.id, record),
+      choose: (record: boolean, media: FootageMedia = 'video') =>
+        void f.choose(slot.id, record, media),
       retry: () => void f.retry(slot.id),
       cancel: () => f.cancel(slot.id),
       dismiss: () => f.dismiss(slot.id),
@@ -185,6 +191,7 @@ async function submitAnyway(): Promise<void> {
       :show-updated="brief.updated"
       :default-open="i === 0"
       :progress="progressOf(s.number)"
+      :broll-in-slot="footage !== null"
     >
       <template #hook="{ hook }">
         <CreatorFootageSlot
@@ -204,7 +211,17 @@ async function submitAnyway(): Promise<void> {
         <CreatorFootageSlot
           v-if="viewOf(s.number, 'broll', broll.code)"
           v-bind="viewOf(s.number, 'broll', broll.code)!.props"
+          :shot-type="broll.shot_type"
+          :description="broll.description"
           v-on="viewOf(s.number, 'broll', broll.code)!.on"
+        />
+      </template>
+      <template #extras>
+        <CreatorFootageExtras
+          v-if="ex.scriptId(s.number) !== null"
+          :script-number="s.number"
+          :ex="ex"
+          :acknowledged="acknowledged"
         />
       </template>
     </CreatorBriefScript>

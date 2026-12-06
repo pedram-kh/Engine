@@ -780,7 +780,40 @@
           "connection": "Ühendus katkes. Proovige uuesti: üleslaadimine jätkub sealt, kus see pooleli jäi.",
           "storage": "Videot ei õnnestunud praegu salvestada. Proovige uuesti.",
           "generic": "See ei õnnestunud. Proovige uuesti.",
-          "notAcknowledged": "Loe briif läbi ja kinnita see enne klippide lisamist."
+          "notAcknowledged": "Loe briif läbi ja kinnita see enne klippide lisamist.",
+          "notAudio": "See fail ei ole heli. Vali M4A-, MP3- või WAV-fail.",
+          "extrasLimit": "Sellel stsenaariumil on juba suurim arv lisafaile ({max}).",
+          "editingStarted": "Montaaž on alanud, seega lisafaile enam lisada ega muuta ei saa."
+        },
+        "yourTakeLine": "Sinu võte sellest repliigist",
+        "brollOptional": "B-roll {code} · valikuline",
+        "audio": "Heli",
+        "addAudio": "Lisa heli",
+        "saidLink": "Ütlesin seda teisiti",
+        "extras": {
+          "title": "Lisafailid",
+          "count": "{n}/{max}",
+          "hint": "Fotod, häälmärkmed või video, mis aitavad montöörit. Valikuline.",
+          "empty": "Lisafaile veel pole.",
+          "add": "Lisa faile",
+          "types": "JPG, PNG, HEIC, M4A, MP3, WAV, MP4 või MOV, kuni {size} igaüks.",
+          "closedBrief": "Kinnita, et oled briifi läbi lugenud, et faile lisada.",
+          "dismiss": "Sulge",
+          "remove": "Eemalda",
+          "note": "Märkus montöörile (valikuline)",
+          "noteStatus": {
+            "saving": "Salvestan…",
+            "saved": "Salvestatud",
+            "error": "Salvestamata. Proovi uuesti."
+          },
+          "kind": {
+            "photo": "Foto",
+            "audio": "Heli",
+            "video": "Video"
+          },
+          "errors": {
+            "type": "Seda tüüpi faili ei võeta vastu. Kasuta JPG, PNG, HEIC, M4A, MP3, WAV, MP4 või MOV."
+          }
         }
       }
     },

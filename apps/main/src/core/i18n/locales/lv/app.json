@@ -2991,7 +2991,24 @@
           "approved": "Materiāls apstiprināts"
         },
         "review": "Apskatīt materiālu",
-        "counts": "Apstiprināti {approved} no {slots} · jāfilmē vēlreiz: {refilm}"
+        "counts": "Apstiprināti {approved} no {slots} · jāfilmē vēlreiz: {refilm}",
+        "audioTag": "Audio",
+        "extras": {
+          "title": "Papildu faili",
+          "forScript": "Scenārijs {n}: {count} faili",
+          "afterSubmit": "Papildu failus varēsiet atvērt, kad autors būs iesniedzis materiālu.",
+          "kind": {
+            "photo": "Foto {n}",
+            "audio": "Balss piezīme {n}",
+            "video": "Video {n}"
+          },
+          "show": "Rādīt",
+          "play": "Atskaņot",
+          "hide": "Paslēpt",
+          "heic": "HEIC fotoattēlus pārlūkā nevar parādīt. Lejupielādējiet failu, lai to atvērtu.",
+          "cannotShow": "Šis pārlūks nevar parādīt failu. Lejupielādējiet to.",
+          "linkFailed": "Saiti pašlaik neizdevās izveidot. Mēģiniet vēlreiz."
+        }
       }
     },
     "clientAccess": {

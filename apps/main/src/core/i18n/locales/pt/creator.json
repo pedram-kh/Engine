@@ -780,7 +780,40 @@
           "connection": "A ligação caiu. Tenta de novo: o envio continua onde parou.",
           "storage": "Não foi possível guardar o vídeo agora. Tenta de novo.",
           "generic": "Não funcionou. Tenta de novo.",
-          "notAcknowledged": "Leia o briefing e confirme-o antes de adicionar clipes."
+          "notAcknowledged": "Leia o briefing e confirme-o antes de adicionar clipes.",
+          "notAudio": "Esse ficheiro não é áudio. Escolhe um ficheiro M4A, MP3 ou WAV.",
+          "extrasLimit": "Este guião já tem o máximo de ficheiros extra ({max}).",
+          "editingStarted": "A edição já começou, por isso já não é possível adicionar nem alterar ficheiros extra."
+        },
+        "yourTakeLine": "A tua gravação desta fala",
+        "brollOptional": "B-roll {code} · opcional",
+        "audio": "Áudio",
+        "addAudio": "Adicionar áudio",
+        "saidLink": "Eu disse de outra forma",
+        "extras": {
+          "title": "Ficheiros extra",
+          "count": "{n} de {max}",
+          "hint": "Fotografias, notas de voz ou vídeo que ajudam o editor. Opcional.",
+          "empty": "Ainda não há ficheiros extra.",
+          "add": "Adicionar ficheiros",
+          "types": "JPG, PNG, HEIC, M4A, MP3, WAV, MP4 ou MOV, até {size} cada.",
+          "closedBrief": "Confirma que leste o briefing para adicionar ficheiros.",
+          "dismiss": "Dispensar",
+          "remove": "Remover",
+          "note": "Nota para o editor (opcional)",
+          "noteStatus": {
+            "saving": "A guardar…",
+            "saved": "Guardado",
+            "error": "Não guardado. Tenta novamente."
+          },
+          "kind": {
+            "photo": "Fotografia",
+            "audio": "Áudio",
+            "video": "Vídeo"
+          },
+          "errors": {
+            "type": "Esse tipo de ficheiro não é aceite. Usa JPG, PNG, HEIC, M4A, MP3, WAV, MP4 ou MOV."
+          }
         }
       }
     },

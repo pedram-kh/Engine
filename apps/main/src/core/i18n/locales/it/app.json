@@ -2991,7 +2991,24 @@
           "approved": "Girato approvato"
         },
         "review": "Rivedi il girato",
-        "counts": "{approved} di {slots} approvate · da rigirare: {refilm}"
+        "counts": "{approved} di {slots} approvate · da rigirare: {refilm}",
+        "audioTag": "Audio",
+        "extras": {
+          "title": "File aggiuntivi",
+          "forScript": "Script {n}: {count} file",
+          "afterSubmit": "Potrai aprire i file aggiuntivi dopo che il creator avrà consegnato il materiale.",
+          "kind": {
+            "photo": "Foto {n}",
+            "audio": "Nota vocale {n}",
+            "video": "Video {n}"
+          },
+          "show": "Mostra",
+          "play": "Riproduci",
+          "hide": "Nascondi",
+          "heic": "Le foto HEIC non possono essere mostrate nel browser. Scarica il file per aprirlo.",
+          "cannotShow": "Questo browser non può mostrare questo file. Scaricalo invece.",
+          "linkFailed": "Al momento non è stato possibile creare il link. Riprova."
+        }
       }
     },
     "clientAccess": {

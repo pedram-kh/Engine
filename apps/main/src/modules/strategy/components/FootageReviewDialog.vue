@@ -15,8 +15,10 @@ import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import { creatorLabel } from '@/core/creators/creatorLabel'
+import FootageExtrasReview from './FootageExtrasReview.vue'
 import { strategyApi, type WaveScope } from '../api/strategy.api'
 import {
+  isAudioClip,
   matchesFilter,
   REFILM_NOTE_MAX,
   reviewRefusal,
@@ -62,6 +64,20 @@ const counts = computed(() => ({
   refilm: slots.value.filter((s) => matchesFilter(s, 'refilm')).length,
   amended: slots.value.filter((s) => matchesFilter(s, 'amended')).length,
 }))
+// PL-6X.1: the creator's extra files, one group per script that has any. A zero-or-one list (no `v-if`), so a review with none gains no node.
+const extraGroups = computed(() => {
+  const groups = (footage.value?.extras?.scripts ?? []).filter((g) =>
+    g.extras.some((e) => e.status === 'ready'),
+  )
+  return groups.length === 0
+    ? []
+    : [
+        groups.map((g) => ({
+          ...g,
+          extras: g.extras.filter((e) => e.status === 'ready'),
+        })),
+      ]
+})
 const FILTERS: SlotFilter[] = ['all', 'amended', 'refilm', 'unreviewed']
 
 async function load(): Promise<void> {
@@ -319,6 +335,12 @@ function langName(code: string): string {
                 <span class="fr__tag fr__tag--state" :data-test="`footage-slot-state-${s.id}`">{{
                   t(`app.strategy.footage.state.${s.state}`)
                 }}</span>
+                <span
+                  v-if="isAudioClip(s)"
+                  class="fr__tag"
+                  :data-test="`footage-slot-audio-${s.id}`"
+                  >{{ t('app.strategy.footage.audioTag') }}</span
+                >
                 <span v-if="s.changed" class="fr__tag fr__tag--warn">{{
                   t('app.strategy.footage.changed')
                 }}</span>
@@ -349,8 +371,18 @@ function langName(code: string): string {
             <div class="fr__clip">
               <template v-if="s.clip">
                 <div class="fr__player">
+                  <audio
+                    v-if="playing[s.id]?.url && isAudioClip(s)"
+                    class="fr__audio"
+                    :src="playing[s.id]?.url ?? undefined"
+                    controls
+                    autoplay
+                    preload="metadata"
+                    :data-test="`footage-audio-${s.id}`"
+                    @error="cannotPlay(s)"
+                  />
                   <video
-                    v-if="playing[s.id]?.url"
+                    v-else-if="playing[s.id]?.url"
                     class="fr__video"
                     :src="playing[s.id]?.url ?? undefined"
                     controls
@@ -440,6 +472,15 @@ function langName(code: string): string {
               </p>
             </div>
           </section>
+
+          <FootageExtrasReview
+            v-for="(groups, i) in extraGroups"
+            :key="i"
+            :scope="scope"
+            :slot-id="slotId ?? ''"
+            :groups="groups"
+            :submitted="footage.submitted_at !== null && footage.submitted_at !== undefined"
+          />
         </template>
       </v-card-text>
 
@@ -513,6 +554,9 @@ function langName(code: string): string {
   height: 90vh;
   max-height: 90vh;
   flex: 0 0 90vh;
+}
+.fr__audio {
+  width: 100%;
 }
 .fr__head {
   display: flex;

@@ -780,7 +780,40 @@
           "connection": "Yhteys katkesi. Yritä uudelleen: lataus jatkuu siitä, mihin se jäi.",
           "storage": "Videota ei voitu tallentaa juuri nyt. Yritä uudelleen.",
           "generic": "Se ei onnistunut. Yritä uudelleen.",
-          "notAcknowledged": "Lue brief ja vahvista se ennen klippien lisäämistä."
+          "notAcknowledged": "Lue brief ja vahvista se ennen klippien lisäämistä.",
+          "notAudio": "Tiedosto ei ole ääntä. Valitse M4A-, MP3- tai WAV-tiedosto.",
+          "extrasLimit": "Tässä käsikirjoituksessa on jo enimmäismäärä lisätiedostoja ({max}).",
+          "editingStarted": "Editointi on alkanut, joten lisätiedostoja ei voi enää lisätä tai muuttaa."
+        },
+        "yourTakeLine": "Sinun otoksesi tästä repliikistä",
+        "brollOptional": "B-roll {code} · valinnainen",
+        "audio": "Ääni",
+        "addAudio": "Lisää ääni",
+        "saidLink": "Sanoin sen eri tavalla",
+        "extras": {
+          "title": "Lisätiedostot",
+          "count": "{n} / {max}",
+          "hint": "Kuvia, äänimuistioita tai videota, jotka auttavat editoijaa. Valinnainen.",
+          "empty": "Ei vielä lisätiedostoja.",
+          "add": "Lisää tiedostoja",
+          "types": "JPG, PNG, HEIC, M4A, MP3, WAV, MP4 tai MOV, enintään {size} kukin.",
+          "closedBrief": "Vahvista, että olet lukenut briefin, lisätäksesi tiedostoja.",
+          "dismiss": "Sulje",
+          "remove": "Poista",
+          "note": "Muistiinpano editoijalle (valinnainen)",
+          "noteStatus": {
+            "saving": "Tallennetaan…",
+            "saved": "Tallennettu",
+            "error": "Ei tallennettu. Yritä uudelleen."
+          },
+          "kind": {
+            "photo": "Kuva",
+            "audio": "Ääni",
+            "video": "Video"
+          },
+          "errors": {
+            "type": "Tätä tiedostotyyppiä ei hyväksytä. Käytä JPG-, PNG-, HEIC-, M4A-, MP3-, WAV-, MP4- tai MOV-tiedostoa."
+          }
         }
       }
     },

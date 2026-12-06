@@ -2991,7 +2991,24 @@
           "approved": "Footage approved"
         },
         "review": "Review footage",
-        "counts": "{approved} of {slots} approved · re-film: {refilm}"
+        "counts": "{approved} of {slots} approved · re-film: {refilm}",
+        "audioTag": "Audio",
+        "extras": {
+          "title": "Extra files",
+          "forScript": "Script {n}: {count} files",
+          "afterSubmit": "You can open the extra files once the creator has submitted the footage.",
+          "kind": {
+            "photo": "Photo {n}",
+            "audio": "Voice note {n}",
+            "video": "Video {n}"
+          },
+          "show": "Show",
+          "play": "Play",
+          "hide": "Hide",
+          "heic": "HEIC photos cannot be shown in the browser. Download the file to open it.",
+          "cannotShow": "This browser cannot show this file. Download it instead.",
+          "linkFailed": "The link could not be made right now. Try again."
+        }
       }
     },
     "clientAccess": {

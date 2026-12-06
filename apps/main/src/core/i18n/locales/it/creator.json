@@ -780,7 +780,40 @@
           "connection": "La connessione si è interrotta. Riprova: il caricamento riprende da dove si era fermato.",
           "storage": "Al momento non è stato possibile salvare il video. Riprova.",
           "generic": "Non ha funzionato. Riprova.",
-          "notAcknowledged": "Leggi il brief e confermalo prima di aggiungere clip."
+          "notAcknowledged": "Leggi il brief e confermalo prima di aggiungere clip.",
+          "notAudio": "Questo file non è un audio. Scegli un file M4A, MP3 o WAV.",
+          "extrasLimit": "Questo script ha già il massimo di file aggiuntivi ({max}).",
+          "editingStarted": "Il montaggio è iniziato, quindi i file aggiuntivi non si possono più aggiungere o modificare."
+        },
+        "yourTakeLine": "La tua ripresa di questa battuta",
+        "brollOptional": "B-roll {code} · facoltativo",
+        "audio": "Audio",
+        "addAudio": "Aggiungi audio",
+        "saidLink": "L’ho detto in modo diverso",
+        "extras": {
+          "title": "File aggiuntivi",
+          "count": "{n} di {max}",
+          "hint": "Foto, note vocali o video che aiutano il montatore. Facoltativo.",
+          "empty": "Ancora nessun file aggiuntivo.",
+          "add": "Aggiungi file",
+          "types": "JPG, PNG, HEIC, M4A, MP3, WAV, MP4 o MOV, fino a {size} ciascuno.",
+          "closedBrief": "Conferma di aver letto il brief per aggiungere file.",
+          "dismiss": "Chiudi",
+          "remove": "Rimuovi",
+          "note": "Nota per il montatore (facoltativa)",
+          "noteStatus": {
+            "saving": "Salvataggio…",
+            "saved": "Salvato",
+            "error": "Non salvato. Riprova."
+          },
+          "kind": {
+            "photo": "Foto",
+            "audio": "Audio",
+            "video": "Video"
+          },
+          "errors": {
+            "type": "Questo tipo di file non è accettato. Usa JPG, PNG, HEIC, M4A, MP3, WAV, MP4 o MOV."
+          }
         }
       }
     },

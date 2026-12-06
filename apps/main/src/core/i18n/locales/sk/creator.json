@@ -780,7 +780,40 @@
           "connection": "Spojenie sa prerušilo. Skúste to znova: nahrávanie pokračuje tam, kde skončilo.",
           "storage": "Video sa teraz nepodarilo uložiť. Skúste to znova.",
           "generic": "To sa nepodarilo. Skúste to znova.",
-          "notAcknowledged": "Pred pridaním klipov si prečítajte zadanie a potvrďte ho."
+          "notAcknowledged": "Pred pridaním klipov si prečítajte zadanie a potvrďte ho.",
+          "notAudio": "Tento súbor nie je zvuk. Vyber súbor M4A, MP3 alebo WAV.",
+          "extrasLimit": "Tento scenár už má najvyšší počet ďalších súborov ({max}).",
+          "editingStarted": "Strih sa už začal, preto už nemožno pridávať ani meniť ďalšie súbory."
+        },
+        "yourTakeLine": "Tvoj záber tejto repliky",
+        "brollOptional": "B-roll {code} · nepovinné",
+        "audio": "Zvuk",
+        "addAudio": "Pridať zvuk",
+        "saidLink": "Povedal(a) som to inak",
+        "extras": {
+          "title": "Ďalšie súbory",
+          "count": "{n} z {max}",
+          "hint": "Fotky, hlasové poznámky alebo video, ktoré pomáhajú strihačovi. Nepovinné.",
+          "empty": "Zatiaľ žiadne ďalšie súbory.",
+          "add": "Pridať súbory",
+          "types": "JPG, PNG, HEIC, M4A, MP3, WAV, MP4 alebo MOV, každý do {size}.",
+          "closedBrief": "Potvrď, že si si prečítal(a) zadanie, a môžeš pridávať súbory.",
+          "dismiss": "Zavrieť",
+          "remove": "Odstrániť",
+          "note": "Poznámka pre strihača (nepovinná)",
+          "noteStatus": {
+            "saving": "Ukladá sa…",
+            "saved": "Uložené",
+            "error": "Neuložené. Skús to znova."
+          },
+          "kind": {
+            "photo": "Fotka",
+            "audio": "Zvuk",
+            "video": "Video"
+          },
+          "errors": {
+            "type": "Tento druh súboru sa neprijíma. Použi JPG, PNG, HEIC, M4A, MP3, WAV, MP4 alebo MOV."
+          }
         }
       }
     },

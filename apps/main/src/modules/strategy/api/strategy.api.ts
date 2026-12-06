@@ -539,6 +539,28 @@ export const strategyApi = {
     ).data
   },
 
+  /** PL-6X.1: a short link to SHOW one extra file in the review (15 minutes, inline). Used at once, never kept. */
+  async footageExtraPlayLink(s: WaveScope, slotId: string, extraId: string): Promise<FootageLink> {
+    return (
+      await http.post<{ data: FootageLink }>(
+        `${base(s)}/creators/${slotId}/footage/extras/${extraId}/play`,
+      )
+    ).data
+  },
+
+  /** PL-6X.1: a link to DOWNLOAD one extra file (5 minutes; the server writes an audit row for it). */
+  async footageExtraDownloadLink(
+    s: WaveScope,
+    slotId: string,
+    extraId: string,
+  ): Promise<FootageLink> {
+    return (
+      await http.post<{ data: FootageLink }>(
+        `${base(s)}/creators/${slotId}/footage/extras/${extraId}/download`,
+      )
+    ).data
+  },
+
   async approveFootageClip(s: WaveScope, slotId: string, clipId: string): Promise<FootageDecision> {
     return (
       await http.post<{ data: FootageDecision }>(

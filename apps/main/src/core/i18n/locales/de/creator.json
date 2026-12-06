@@ -780,7 +780,40 @@
           "connection": "Die Verbindung wurde unterbrochen. Versuche es erneut: Der Upload macht dort weiter, wo er stehen geblieben ist.",
           "storage": "Das Video konnte gerade nicht gespeichert werden. Bitte versuche es erneut.",
           "generic": "Das hat nicht geklappt. Bitte versuche es erneut.",
-          "notAcknowledged": "Lies das Briefing und bestätige es, bevor du Clips hinzufügst."
+          "notAcknowledged": "Lies das Briefing und bestätige es, bevor du Clips hinzufügst.",
+          "notAudio": "Diese Datei ist keine Audiodatei. Wähle eine M4A-, MP3- oder WAV-Datei.",
+          "extrasLimit": "Dieses Skript hat bereits die höchste Zahl an Zusatzdateien ({max}).",
+          "editingStarted": "Der Schnitt hat begonnen, daher können keine Zusatzdateien mehr hinzugefügt oder geändert werden."
+        },
+        "yourTakeLine": "Deine Aufnahme dieser Zeile",
+        "brollOptional": "B-Roll {code} · optional",
+        "audio": "Audio",
+        "addAudio": "Audio hinzufügen",
+        "saidLink": "Ich habe es anders gesagt",
+        "extras": {
+          "title": "Zusatzdateien",
+          "count": "{n} von {max}",
+          "hint": "Fotos, Sprachnotizen oder Videos, die dem Editor helfen. Optional.",
+          "empty": "Noch keine Zusatzdateien.",
+          "add": "Dateien hinzufügen",
+          "types": "JPG, PNG, HEIC, M4A, MP3, WAV, MP4 oder MOV, je bis zu {size}.",
+          "closedBrief": "Bestätige, dass du das Briefing gelesen hast, um Dateien hinzuzufügen.",
+          "dismiss": "Schließen",
+          "remove": "Entfernen",
+          "note": "Notiz für den Editor (optional)",
+          "noteStatus": {
+            "saving": "Wird gespeichert…",
+            "saved": "Gespeichert",
+            "error": "Nicht gespeichert. Versuche es erneut."
+          },
+          "kind": {
+            "photo": "Foto",
+            "audio": "Audio",
+            "video": "Video"
+          },
+          "errors": {
+            "type": "Diese Dateiart wird nicht akzeptiert. Nutze JPG, PNG, HEIC, M4A, MP3, WAV, MP4 oder MOV."
+          }
         }
       }
     },

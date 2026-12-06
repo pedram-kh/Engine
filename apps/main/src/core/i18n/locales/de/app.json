@@ -2991,7 +2991,24 @@
           "approved": "Footage freigegeben"
         },
         "review": "Footage prüfen",
-        "counts": "{approved} von {slots} freigegeben · Neu drehen: {refilm}"
+        "counts": "{approved} von {slots} freigegeben · Neu drehen: {refilm}",
+        "audioTag": "Audio",
+        "extras": {
+          "title": "Zusatzdateien",
+          "forScript": "Skript {n}: {count} Dateien",
+          "afterSubmit": "Du kannst die Zusatzdateien öffnen, sobald die Creatorin oder der Creator das Material eingereicht hat.",
+          "kind": {
+            "photo": "Foto {n}",
+            "audio": "Sprachnotiz {n}",
+            "video": "Video {n}"
+          },
+          "show": "Anzeigen",
+          "play": "Abspielen",
+          "hide": "Ausblenden",
+          "heic": "HEIC-Fotos können im Browser nicht angezeigt werden. Lade die Datei herunter, um sie zu öffnen.",
+          "cannotShow": "Dieser Browser kann diese Datei nicht anzeigen. Lade sie stattdessen herunter.",
+          "linkFailed": "Der Link konnte gerade nicht erstellt werden. Versuche es erneut."
+        }
       }
     },
     "clientAccess": {

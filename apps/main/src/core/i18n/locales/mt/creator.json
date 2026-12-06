@@ -780,7 +780,40 @@
           "connection": "Il-konnessjoni twaqqfet. Erġa' pprova: l-upload ikompli minn fejn waqaf.",
           "storage": "Il-vidjo ma setax jiġi ssejvjat issa. Erġa' pprova.",
           "generic": "Ma ħadmitx. Erġa' pprova.",
-          "notAcknowledged": "Aqra l-brief u kkonfermah qabel iżżid klipps."
+          "notAcknowledged": "Aqra l-brief u kkonfermah qabel iżżid klipps.",
+          "notAudio": "Dan il-fajl mhuwiex awdjo. Agħżel fajl M4A, MP3 jew WAV.",
+          "extrasLimit": "Dan l-iskrittura diġà għandu l-akbar numru ta' fajls żejda ({max}).",
+          "editingStarted": "L-editjar beda, għalhekk il-fajls żejda ma jistgħux jiżdiedu jew jinbidlu aktar."
+        },
+        "yourTakeLine": "Ir-reġistrazzjoni tiegħek ta' din ir-replika",
+        "brollOptional": "B-roll {code} · fakultattiv",
+        "audio": "Awdjo",
+        "addAudio": "Żid awdjo",
+        "saidLink": "Għedtha b'mod differenti",
+        "extras": {
+          "title": "Fajls żejda",
+          "count": "{n} minn {max}",
+          "hint": "Ritratti, noti tal-vuċi jew vidjow li jgħinu lill-editur. Fakultattiv.",
+          "empty": "Għad m'hemm l-ebda fajl żejjed.",
+          "add": "Żid fajls",
+          "types": "JPG, PNG, HEIC, M4A, MP3, WAV, MP4 jew MOV, sa {size} kull wieħed.",
+          "closedBrief": "Ikkonferma li qrajt il-brief biex iżżid fajls.",
+          "dismiss": "Ċaħad",
+          "remove": "Neħħi",
+          "note": "Nota għall-editur (fakultattiva)",
+          "noteStatus": {
+            "saving": "Qed jiġi ssejvjat…",
+            "saved": "Issejvjat",
+            "error": "Ma ssejvjax. Erġa' pprova."
+          },
+          "kind": {
+            "photo": "Ritratt",
+            "audio": "Awdjo",
+            "video": "Vidjow"
+          },
+          "errors": {
+            "type": "Dan it-tip ta' fajl mhuwiex aċċettat. Uża JPG, PNG, HEIC, M4A, MP3, WAV, MP4 jew MOV."
+          }
         }
       }
     },

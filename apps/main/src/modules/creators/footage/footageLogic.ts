@@ -17,23 +17,64 @@ export const FOOTAGE_MAX_BYTES = 2_147_483_648
 const VIDEO_EXTENSIONS = ['mp4', 'mov', 'm4v']
 const VIDEO_MIMES = ['video/mp4', 'video/quicktime', 'video/x-m4v']
 
-export type FileProblem = 'not_video' | 'too_large' | 'empty'
+/** PL-6X.1: a hook or a line also takes a voice take (M4A, MP3, WAV); a B-roll shot never does. */
+const AUDIO_EXTENSIONS = ['m4a', 'mp3', 'wav']
+const AUDIO_MIMES = [
+  'audio/mp4',
+  'audio/x-m4a',
+  'audio/m4a',
+  'audio/mpeg',
+  'audio/mp3',
+  'audio/wav',
+  'audio/x-wav',
+  'audio/wave',
+  'audio/vnd.wave',
+]
+const PHOTO_EXTENSIONS = ['jpg', 'jpeg', 'png', 'heic', 'heif']
+const PHOTO_MIMES = ['image/jpeg', 'image/png', 'image/heic', 'image/heif']
+
+/** What a slot is being given: a video (any slot) or an audio take (a hook or a line). */
+export type FootageMedia = 'video' | 'audio'
+export type FileProblem = 'not_video' | 'not_audio' | 'too_large' | 'empty'
+
+const extOf = (name: string | null): string => (name ?? '').split('.').pop()?.toLowerCase() ?? ''
+const isBlank = (mime: string): boolean => mime === '' || mime === 'application/octet-stream'
 
 /** A file that can never be a clip, said before anything is sent. The server's own check of the bytes still has the last word. */
-export function fileProblem(file: {
+export function fileProblem(
+  file: { name: string | null; size: number; mime: string | null },
+  media: FootageMedia = 'video',
+): FileProblem | null {
+  if (file.size === 0) return 'empty'
+  const mime = (file.mime ?? '').toLowerCase()
+  const ext = extOf(file.name)
+  const mimes = media === 'audio' ? AUDIO_MIMES : VIDEO_MIMES
+  const exts = media === 'audio' ? AUDIO_EXTENSIONS : VIDEO_EXTENSIONS
+  // A phone that names no type at all is judged by the extension.
+  if (!mimes.includes(mime) && !(isBlank(mime) && exts.includes(ext)))
+    return media === 'audio' ? 'not_audio' : 'not_video'
+  if (file.size > FOOTAGE_MAX_BYTES) return 'too_large'
+  return null
+}
+
+/** The container words an audio take can have: the slot shows such a clip as audio. */
+export const AUDIO_CONTAINERS = ['m4a', 'mp3', 'wav']
+export const isAudioContainer = (c: string | null | undefined): boolean =>
+  c !== null && c !== undefined && AUDIO_CONTAINERS.includes(c)
+
+/** An extra file (photo, voice or video) that can never be accepted, said before anything is sent. */
+export function extraProblem(file: {
   name: string | null
   size: number
   mime: string | null
-}): FileProblem | null {
+}): 'type' | 'too_large' | 'empty' | null {
   if (file.size === 0) return 'empty'
   const mime = (file.mime ?? '').toLowerCase()
-  const ext = (file.name ?? '').split('.').pop()?.toLowerCase() ?? ''
-  const mimeOk = VIDEO_MIMES.includes(mime)
-  // A phone that names no type at all is judged by the extension.
-  const blankMime = mime === '' || mime === 'application/octet-stream'
-  if (!mimeOk && !(blankMime && VIDEO_EXTENSIONS.includes(ext))) return 'not_video'
-  if (file.size > FOOTAGE_MAX_BYTES) return 'too_large'
-  return null
+  const ext = extOf(file.name)
+  const known = [...VIDEO_MIMES, ...AUDIO_MIMES, ...PHOTO_MIMES].includes(mime)
+  const byExt = [...VIDEO_EXTENSIONS, ...AUDIO_EXTENSIONS, ...PHOTO_EXTENSIONS].includes(ext)
+  if (!known && !(isBlank(mime) && byExt)) return 'type'
+  return file.size > FOOTAGE_MAX_BYTES ? 'too_large' : null
 }
 
 /** The lock the creator's page works under: she may touch a slot only when the server says it is `editable`. */
@@ -167,6 +208,9 @@ export function scriptedText(slot: CreatorFootageSlot, brief: CreatorBrief | nul
 
 export type RefusalKey =
   | 'notVideo'
+  | 'notAudio'
+  | 'extrasLimit'
+  | 'editingStarted'
   | 'tooLarge'
   | 'empty'
   | 'locked'
@@ -195,6 +239,10 @@ export function refusalKey(err: unknown): RefusalKey {
       case 'footage.not_a_video':
       case 'footage.type_not_allowed':
         return 'notVideo'
+      case 'footage.extras_limit':
+        return 'extrasLimit'
+      case 'footage.editing_started':
+        return 'editingStarted'
       case 'footage.too_large':
         return 'tooLarge'
       case 'footage.empty':

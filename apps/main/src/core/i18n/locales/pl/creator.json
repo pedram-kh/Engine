@@ -780,7 +780,40 @@
           "connection": "Połączenie zostało przerwane. Spróbuj ponownie: przesyłanie wznowi się od miejsca przerwania.",
           "storage": "Nie udało się teraz zapisać filmu. Spróbuj ponownie.",
           "generic": "To nie zadziałało. Spróbuj ponownie.",
-          "notAcknowledged": "Przeczytaj brief i potwierdź go, zanim dodasz klipy."
+          "notAcknowledged": "Przeczytaj brief i potwierdź go, zanim dodasz klipy.",
+          "notAudio": "Ten plik nie jest dźwiękiem. Wybierz plik M4A, MP3 lub WAV.",
+          "extrasLimit": "Ten skrypt ma już maksymalną liczbę dodatkowych plików ({max}).",
+          "editingStarted": "Montaż się rozpoczął, więc nie można już dodawać ani zmieniać dodatkowych plików."
+        },
+        "yourTakeLine": "Twoje ujęcie tej kwestii",
+        "brollOptional": "B-roll {code} · opcjonalnie",
+        "audio": "Dźwięk",
+        "addAudio": "Dodaj dźwięk",
+        "saidLink": "Powiedziałem(-am) to inaczej",
+        "extras": {
+          "title": "Dodatkowe pliki",
+          "count": "{n} z {max}",
+          "hint": "Zdjęcia, notatki głosowe lub wideo, które pomagają montażyście. Opcjonalnie.",
+          "empty": "Jeszcze brak dodatkowych plików.",
+          "add": "Dodaj pliki",
+          "types": "JPG, PNG, HEIC, M4A, MP3, WAV, MP4 lub MOV, do {size} każdy.",
+          "closedBrief": "Potwierdź, że przeczytano brief, aby dodać pliki.",
+          "dismiss": "Zamknij",
+          "remove": "Usuń",
+          "note": "Notatka dla montażysty (opcjonalna)",
+          "noteStatus": {
+            "saving": "Zapisywanie…",
+            "saved": "Zapisano",
+            "error": "Nie zapisano. Spróbuj ponownie."
+          },
+          "kind": {
+            "photo": "Zdjęcie",
+            "audio": "Dźwięk",
+            "video": "Wideo"
+          },
+          "errors": {
+            "type": "Ten rodzaj pliku nie jest akceptowany. Użyj JPG, PNG, HEIC, M4A, MP3, WAV, MP4 lub MOV."
+          }
         }
       }
     },

@@ -2991,7 +2991,24 @@
           "approved": "Materijal odobren"
         },
         "review": "Pregledaj materijal",
-        "counts": "Odobreno {approved} od {slots} · za ponovno snimanje: {refilm}"
+        "counts": "Odobreno {approved} od {slots} · za ponovno snimanje: {refilm}",
+        "audioTag": "Zvuk",
+        "extras": {
+          "title": "Dodatne datoteke",
+          "forScript": "Scenarij {n}: {count} datoteka",
+          "afterSubmit": "Dodatne datoteke možete otvoriti kad kreator preda materijal.",
+          "kind": {
+            "photo": "Fotografija {n}",
+            "audio": "Glasovna bilješka {n}",
+            "video": "Video {n}"
+          },
+          "show": "Prikaži",
+          "play": "Reproduciraj",
+          "hide": "Sakrij",
+          "heic": "HEIC fotografije ne mogu se prikazati u pregledniku. Preuzmite datoteku da biste je otvorili.",
+          "cannotShow": "Ovaj preglednik ne može prikazati datoteku. Preuzmite je umjesto toga.",
+          "linkFailed": "Poveznicu trenutačno nije bilo moguće izraditi. Pokušajte ponovno."
+        }
       }
     },
     "clientAccess": {

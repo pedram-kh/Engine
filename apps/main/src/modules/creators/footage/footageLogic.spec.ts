@@ -158,3 +158,50 @@ describe('refusalKey', () => {
     expect(refusalKey(new TypeError('Failed to fetch'))).toBe('connection')
   })
 })
+
+describe('PL-6X.1 audio and extras', async () => {
+  const { fileProblem, extraProblem, isAudioContainer } = await import('./footageLogic')
+  const f = (name: string, mime: string | null, size = 100) => ({ name, mime, size })
+
+  it('an audio slot takes M4A, MP3 and WAV, by type or (when the phone names none) by extension', () => {
+    for (const [n, m] of [
+      ['a.m4a', 'audio/mp4'],
+      ['b.mp3', 'audio/mpeg'],
+      ['c.wav', 'audio/wav'],
+      ['d.m4a', ''],
+      ['e.mp3', null],
+    ] as const)
+      expect(fileProblem(f(n, m), 'audio'), n).toBeNull()
+  })
+
+  it('an audio slot refuses a video, a photo and a PDF; a video slot refuses audio', () => {
+    expect(fileProblem(f('a.mp4', 'video/mp4'), 'audio')).toBe('not_audio')
+    expect(fileProblem(f('a.jpg', 'image/jpeg'), 'audio')).toBe('not_audio')
+    expect(fileProblem(f('a.pdf', 'application/pdf'), 'audio')).toBe('not_audio')
+    expect(fileProblem(f('a.mp3', 'audio/mpeg'))).toBe('not_video')
+    expect(fileProblem(f('a.mp3', 'audio/mpeg', 0), 'audio')).toBe('empty')
+    expect(fileProblem(f('a.mp3', 'audio/mpeg', 3_000_000_000), 'audio')).toBe('too_large')
+  })
+
+  it('extras take photos (JPG, PNG, HEIC), audio and video; a PDF or a text file is refused before sending', () => {
+    for (const [n, m] of [
+      ['a.jpg', 'image/jpeg'],
+      ['a.png', 'image/png'],
+      ['a.heic', 'image/heic'],
+      ['a.heic', ''],
+      ['a.m4a', 'audio/mp4'],
+      ['a.mov', 'video/quicktime'],
+    ] as const)
+      expect(extraProblem(f(n, m)), n).toBeNull()
+    expect(extraProblem(f('a.pdf', 'application/pdf'))).toBe('type')
+    expect(extraProblem(f('a.txt', 'text/plain'))).toBe('type')
+    expect(extraProblem(f('a.jpg', 'image/jpeg', 0))).toBe('empty')
+    expect(extraProblem(f('a.jpg', 'image/jpeg', 3_000_000_000))).toBe('too_large')
+  })
+
+  it('knows an audio container from a video one', () => {
+    expect(['m4a', 'mp3', 'wav'].every(isAudioContainer)).toBe(true)
+    expect(isAudioContainer('mp4')).toBe(false)
+    expect(isAudioContainer(null)).toBe(false)
+  })
+})

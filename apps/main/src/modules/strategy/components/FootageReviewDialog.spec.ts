@@ -15,6 +15,8 @@ vi.mock('../api/strategy.api', () => ({
     footage: vi.fn(),
     footagePlayLink: vi.fn(),
     footageDownloadLink: vi.fn(),
+    footageExtraPlayLink: vi.fn(),
+    footageExtraDownloadLink: vi.fn(),
     approveFootageClip: vi.fn(),
     refilmFootageClip: vi.fn(),
   },
@@ -279,5 +281,127 @@ describe('FootageReviewDialog', () => {
       expect(q('footage-approve-s1')?.hasAttribute('disabled')).toBe(true)
       expect(q('footage-refilm-s1')?.hasAttribute('disabled')).toBe(true)
     })
+  })
+})
+
+describe('PL-6X.1 audio takes and extra files', () => {
+  const ex = (
+    id: string,
+    kind: 'photo' | 'audio' | 'video',
+    container: string,
+    note: string | null = null,
+  ) => ({
+    id,
+    status: 'ready' as const,
+    kind,
+    container,
+    bytes: 1000,
+    note,
+    added_at: null,
+  })
+  const withExtras = (
+    items: ReturnType<typeof ex>[],
+    over: Partial<AgencyFootage> = {},
+  ): AgencyFootage => ({
+    ...data([mk('s1')]),
+    ...over,
+    extras: {
+      limits: { per_script: 30, max_bytes: 1, part_bytes: 1, note_max: 300, types: [] },
+      scripts: [{ script: 1, id: 'sc1', extras: items }],
+    },
+  })
+
+  it('an audio take is tagged Audio and plays in an audio player, and still has Approve and Re-film', async () => {
+    vi.mocked(strategyApi.footagePlayLink).mockResolvedValue({
+      url: 'https://store.test/x',
+    } as never)
+    await open(data([mk('s1', { clip: { ...clip, id: 'clip-s1', container: 'm4a' } })]))
+    expect(q('footage-slot-audio-s1')?.textContent).toBe('Audio')
+    q('footage-play-s1')?.click()
+    await flushPromises()
+    expect(q('footage-audio-s1')?.tagName).toBe('AUDIO')
+    expect(q('footage-video-s1')).toBeNull()
+    expect(q('footage-approve-s1')).not.toBeNull()
+    expect(q('footage-refilm-s1')).not.toBeNull()
+  })
+
+  it('a video take has no Audio tag and no audio player', async () => {
+    await open(data([mk('s1')]))
+    expect(q('footage-slot-audio-s1')).toBeNull()
+    expect(q('footage-audio-s1')).toBeNull()
+  })
+
+  it('extra files: the kind, the note and Show/Play and Download; HEIC is download-only; nothing to approve or re-film', async () => {
+    await open(
+      withExtras([
+        ex('e1', 'photo', 'jpg', 'Front of the shop'),
+        ex('e2', 'photo', 'heic'),
+        ex('e3', 'audio', 'wav'),
+        ex('e4', 'video', 'mp4'),
+      ]),
+    )
+    expect(q('footage-extras')).not.toBeNull()
+    expect(
+      q('footage-extra-e1')?.querySelector('[data-test="footage-extra-note"]')?.textContent,
+    ).toContain('Front of the shop')
+    expect(q('footage-extra-e1')?.querySelector('[data-test="footage-extra-show"]')).not.toBeNull()
+    expect(q('footage-extra-e2')?.querySelector('[data-test="footage-extra-show"]')).toBeNull()
+    expect(q('footage-extra-e2')?.querySelector('[data-test="footage-extra-heic"]')).not.toBeNull()
+    for (const id of ['e1', 'e2', 'e3', 'e4']) {
+      const li = q(`footage-extra-${id}`)
+      expect(li?.querySelector('[data-test="footage-extra-download"]')).not.toBeNull()
+      expect(
+        li?.querySelector('[data-test^="footage-approve"], [data-test^="footage-refilm"]'),
+      ).toBeNull()
+    }
+  })
+
+  it('Show makes a link on request: an image for a photo, an audio player for a voice note, a video player for a clip', async () => {
+    vi.mocked(strategyApi.footageExtraPlayLink).mockResolvedValue({
+      url: 'https://store.test/e',
+    } as never)
+    await open(
+      withExtras([ex('e1', 'photo', 'png'), ex('e3', 'audio', 'mp3'), ex('e4', 'video', 'mov')]),
+    )
+    for (const id of ['e1', 'e3', 'e4']) {
+      q(`footage-extra-${id}`)
+        ?.querySelector<HTMLElement>('[data-test="footage-extra-show"]')
+        ?.click()
+      await flushPromises()
+    }
+    expect(q('footage-extra-e1')?.querySelector('[data-test="footage-extra-image"]')?.tagName).toBe(
+      'IMG',
+    )
+    expect(q('footage-extra-e3')?.querySelector('[data-test="footage-extra-audio"]')?.tagName).toBe(
+      'AUDIO',
+    )
+    expect(q('footage-extra-e4')?.querySelector('[data-test="footage-extra-video"]')?.tagName).toBe(
+      'VIDEO',
+    )
+    expect(strategyApi.footageExtraPlayLink).toHaveBeenCalledWith(scope, 'row1', 'e1')
+  })
+
+  it('a failed link says so plainly; before Submit the files wait and cannot be opened', async () => {
+    vi.mocked(strategyApi.footageExtraPlayLink).mockRejectedValue(new Error('x'))
+    await open(withExtras([ex('e1', 'photo', 'jpg')]))
+    q('footage-extra-e1')?.querySelector<HTMLElement>('[data-test="footage-extra-show"]')?.click()
+    await flushPromises()
+    expect(q('footage-extra-e1')?.querySelector('[data-test="footage-extra-error"]')).not.toBeNull()
+    wrapper?.unmount()
+    document.body.innerHTML = ''
+    await open(
+      withExtras([ex('e1', 'photo', 'jpg')], { state: 'in_progress' as never, submitted_at: null }),
+    )
+    expect(q('footage-extras-wait')).not.toBeNull()
+    expect(q('footage-extra-e1')).toBeNull()
+  })
+
+  it('no extras block, or none ready: no extras section at all', async () => {
+    await open(data([mk('s1')]))
+    expect(q('footage-extras')).toBeNull()
+    wrapper?.unmount()
+    document.body.innerHTML = ''
+    await open({ ...withExtras([{ ...ex('e1', 'photo', 'jpg'), status: 'uploading' as never }]) })
+    expect(q('footage-extras')).toBeNull()
   })
 })

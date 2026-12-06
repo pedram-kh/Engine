@@ -2991,7 +2991,24 @@
           "approved": "Material aprobat"
         },
         "review": "Revizuiește materialul",
-        "counts": "{approved} din {slots} aprobate · de refilmat: {refilm}"
+        "counts": "{approved} din {slots} aprobate · de refilmat: {refilm}",
+        "audioTag": "Audio",
+        "extras": {
+          "title": "Fișiere suplimentare",
+          "forScript": "Script {n}: {count} fișiere",
+          "afterSubmit": "Puteți deschide fișierele suplimentare după ce creatorul predă materialul.",
+          "kind": {
+            "photo": "Fotografie {n}",
+            "audio": "Notă vocală {n}",
+            "video": "Video {n}"
+          },
+          "show": "Afișează",
+          "play": "Redă",
+          "hide": "Ascunde",
+          "heic": "Fotografiile HEIC nu pot fi afișate în browser. Descărcați fișierul pentru a-l deschide.",
+          "cannotShow": "Acest browser nu poate afișa fișierul. Descărcați-l în schimb.",
+          "linkFailed": "Linkul nu a putut fi creat acum. Încercați din nou."
+        }
       }
     },
     "clientAccess": {

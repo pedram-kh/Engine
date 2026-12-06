@@ -780,7 +780,40 @@
           "connection": "De verbinding viel weg. Probeer opnieuw: de upload gaat verder waar hij stopte.",
           "storage": "De video kon nu niet worden opgeslagen. Probeer het opnieuw.",
           "generic": "Dat is niet gelukt. Probeer het opnieuw.",
-          "notAcknowledged": "Lees de brief en bevestig hem voordat je clips toevoegt."
+          "notAcknowledged": "Lees de brief en bevestig hem voordat je clips toevoegt.",
+          "notAudio": "Dat bestand is geen audio. Kies een M4A-, MP3- of WAV-bestand.",
+          "extrasLimit": "Dit script heeft al het maximum aantal extra bestanden ({max}).",
+          "editingStarted": "De montage is begonnen, dus extra bestanden kunnen niet meer worden toegevoegd of gewijzigd."
+        },
+        "yourTakeLine": "Jouw opname van deze regel",
+        "brollOptional": "B-roll {code} · optioneel",
+        "audio": "Audio",
+        "addAudio": "Audio toevoegen",
+        "saidLink": "Ik zei het anders",
+        "extras": {
+          "title": "Extra bestanden",
+          "count": "{n} van {max}",
+          "hint": "Foto's, spraaknotities of video die de editor helpen. Optioneel.",
+          "empty": "Nog geen extra bestanden.",
+          "add": "Bestanden toevoegen",
+          "types": "JPG, PNG, HEIC, M4A, MP3, WAV, MP4 of MOV, elk tot {size}.",
+          "closedBrief": "Bevestig dat je de briefing hebt gelezen om bestanden toe te voegen.",
+          "dismiss": "Sluiten",
+          "remove": "Verwijderen",
+          "note": "Notitie voor de editor (optioneel)",
+          "noteStatus": {
+            "saving": "Opslaan…",
+            "saved": "Opgeslagen",
+            "error": "Niet opgeslagen. Probeer het opnieuw."
+          },
+          "kind": {
+            "photo": "Foto",
+            "audio": "Audio",
+            "video": "Video"
+          },
+          "errors": {
+            "type": "Dat soort bestand wordt niet geaccepteerd. Gebruik JPG, PNG, HEIC, M4A, MP3, WAV, MP4 of MOV."
+          }
         }
       }
     },

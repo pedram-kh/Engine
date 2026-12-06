@@ -780,7 +780,40 @@
           "connection": "Se perdió la conexión. Inténtalo de nuevo: la subida continúa donde se detuvo.",
           "storage": "No se pudo guardar el vídeo ahora mismo. Inténtalo de nuevo.",
           "generic": "No funcionó. Inténtalo de nuevo.",
-          "notAcknowledged": "Lee el briefing y confírmalo antes de añadir clips."
+          "notAcknowledged": "Lee el briefing y confírmalo antes de añadir clips.",
+          "notAudio": "Ese archivo no es de audio. Elige un archivo M4A, MP3 o WAV.",
+          "extrasLimit": "Este guion ya tiene el máximo de archivos adicionales ({max}).",
+          "editingStarted": "La edición ha empezado, así que ya no se pueden añadir ni cambiar archivos adicionales."
+        },
+        "yourTakeLine": "Tu toma de esta línea",
+        "brollOptional": "B-roll {code} · opcional",
+        "audio": "Audio",
+        "addAudio": "Añadir audio",
+        "saidLink": "Lo dije de otra manera",
+        "extras": {
+          "title": "Archivos adicionales",
+          "count": "{n} de {max}",
+          "hint": "Fotos, notas de voz o vídeo que ayudan al editor. Opcional.",
+          "empty": "Aún no hay archivos adicionales.",
+          "add": "Añadir archivos",
+          "types": "JPG, PNG, HEIC, M4A, MP3, WAV, MP4 o MOV, de hasta {size} cada uno.",
+          "closedBrief": "Confirma que has leído el briefing para añadir archivos.",
+          "dismiss": "Descartar",
+          "remove": "Quitar",
+          "note": "Nota para el editor (opcional)",
+          "noteStatus": {
+            "saving": "Guardando…",
+            "saved": "Guardado",
+            "error": "No guardado. Inténtalo de nuevo."
+          },
+          "kind": {
+            "photo": "Foto",
+            "audio": "Audio",
+            "video": "Vídeo"
+          },
+          "errors": {
+            "type": "Ese tipo de archivo no se acepta. Usa JPG, PNG, HEIC, M4A, MP3, WAV, MP4 o MOV."
+          }
         }
       }
     },

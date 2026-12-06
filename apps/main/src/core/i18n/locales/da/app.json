@@ -2991,7 +2991,24 @@
           "approved": "Materiale godkendt"
         },
         "review": "Gennemse materiale",
-        "counts": "{approved} af {slots} godkendt · optag igen: {refilm}"
+        "counts": "{approved} af {slots} godkendt · optag igen: {refilm}",
+        "audioTag": "Lyd",
+        "extras": {
+          "title": "Ekstra filer",
+          "forScript": "Manuskript {n}: {count} filer",
+          "afterSubmit": "Du kan åbne de ekstra filer, når creatoren har afleveret materialet.",
+          "kind": {
+            "photo": "Foto {n}",
+            "audio": "Talebesked {n}",
+            "video": "Video {n}"
+          },
+          "show": "Vis",
+          "play": "Afspil",
+          "hide": "Skjul",
+          "heic": "HEIC-fotos kan ikke vises i browseren. Download filen for at åbne den.",
+          "cannotShow": "Denne browser kan ikke vise filen. Download den i stedet.",
+          "linkFailed": "Linket kunne ikke oprettes lige nu. Prøv igen."
+        }
       }
     },
     "clientAccess": {

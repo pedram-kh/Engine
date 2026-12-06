@@ -2991,7 +2991,24 @@
           "approved": "Material aprovado"
         },
         "review": "Rever material",
-        "counts": "{approved} de {slots} aprovados · gravar de novo: {refilm}"
+        "counts": "{approved} de {slots} aprovados · gravar de novo: {refilm}",
+        "audioTag": "Áudio",
+        "extras": {
+          "title": "Ficheiros extra",
+          "forScript": "Guião {n}: {count} ficheiros",
+          "afterSubmit": "Poderá abrir os ficheiros extra depois de o criador submeter o material.",
+          "kind": {
+            "photo": "Fotografia {n}",
+            "audio": "Nota de voz {n}",
+            "video": "Vídeo {n}"
+          },
+          "show": "Mostrar",
+          "play": "Reproduzir",
+          "hide": "Ocultar",
+          "heic": "As fotografias HEIC não podem ser mostradas no navegador. Transfira o ficheiro para o abrir.",
+          "cannotShow": "Este navegador não consegue mostrar este ficheiro. Transfira-o em vez disso.",
+          "linkFailed": "Não foi possível criar a ligação neste momento. Tente novamente."
+        }
       }
     },
     "clientAccess": {

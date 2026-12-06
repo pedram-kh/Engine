@@ -15,6 +15,8 @@ import { isNativePlatform } from '@/core/platform/isNativePlatform'
 export type Picked = FootageSource | null
 
 export interface PickOptions {
+  /** PL-6X.1: pick a voice take (M4A, MP3, WAV) instead of a video. */
+  audio?: boolean
   /** Open the camera (web: the `capture` attribute; the native look keeps the picker for the library and uses this for the camera). */
   record?: boolean
 }
@@ -39,12 +41,17 @@ export function rangedSource(
   }
 }
 
-function pickWithInput(record: boolean): Promise<Picked> {
+const AUDIO_ACCEPT = 'audio/mp4,audio/x-m4a,audio/mpeg,audio/wav,audio/x-wav,.m4a,.mp3,.wav'
+const EXTRA_ACCEPT =
+  'image/jpeg,image/png,image/heic,image/heif,.jpg,.jpeg,.png,.heic,.heif,' +
+  `${AUDIO_ACCEPT},video/mp4,video/quicktime,.mp4,.mov`
+
+function pickWithInput(record: boolean, audio = false): Promise<Picked> {
   return new Promise((resolve) => {
     const input = document.createElement('input')
     input.type = 'file'
-    input.accept = 'video/mp4,video/quicktime,.mp4,.mov,.m4v,video/*'
-    if (record) input.setAttribute('capture', 'environment')
+    input.accept = audio ? AUDIO_ACCEPT : 'video/mp4,video/quicktime,.mp4,.mov,.m4v,video/*'
+    if (record && !audio) input.setAttribute('capture', 'environment')
     input.addEventListener('change', () => {
       const file = input.files?.[0]
       resolve(file === undefined ? null : blobSource(file))
@@ -75,7 +82,51 @@ async function pickNative(): Promise<Picked> {
   })
 }
 
+/** The app's picker for voice takes and extra files: the original file, never copied into memory. */
+async function pickNativeFiles(types: string[], limit: number): Promise<FootageSource[]> {
+  const { FilePicker } = await import('@capawesome/capacitor-file-picker')
+  const { Capacitor } = await import('@capacitor/core')
+  let result
+  try {
+    result = await FilePicker.pickFiles({ types, limit })
+  } catch {
+    return [] // the person closed the picker
+  }
+  const out: FootageSource[] = []
+  for (const f of result.files) {
+    const url = f.webPath ?? (f.path === undefined ? undefined : Capacitor.convertFileSrc(f.path))
+    if (url === undefined) continue
+    out.push(
+      rangedSource(url, {
+        name: f.name,
+        size: f.size,
+        mime: f.mimeType === '' ? null : f.mimeType,
+        lastModified: f.modifiedAt ?? null,
+      }),
+    )
+  }
+  return out
+}
+
 export function pickFootage(options: PickOptions = {}): Promise<Picked> {
+  if (options.audio === true) {
+    if (isNativePlatform()) return pickNativeFiles(['audio/*'], 1).then((files) => files[0] ?? null)
+    return pickWithInput(false, true)
+  }
   if (isNativePlatform() && options.record !== true) return pickNative()
   return pickWithInput(options.record === true)
+}
+
+/** PL-6X.1: photos, voice and video for a script's "Extra files": one or many. */
+export function pickExtras(): Promise<FootageSource[]> {
+  if (isNativePlatform()) return pickNativeFiles(['image/*', 'audio/*', 'video/*'], 0)
+  return new Promise((resolve) => {
+    const input = document.createElement('input')
+    input.type = 'file'
+    input.multiple = true
+    input.accept = EXTRA_ACCEPT
+    input.addEventListener('change', () => resolve(Array.from(input.files ?? []).map(blobSource)))
+    input.addEventListener('cancel', () => resolve([]))
+    input.click()
+  })
 }

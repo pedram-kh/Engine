@@ -780,7 +780,40 @@
           "connection": "Veza je prekinuta. Pokušajte ponovno: prijenos se nastavlja tamo gdje je stao.",
           "storage": "Video trenutačno nije bilo moguće spremiti. Pokušajte ponovno.",
           "generic": "To nije uspjelo. Pokušajte ponovno.",
-          "notAcknowledged": "Pročitajte brief i potvrdite ga prije dodavanja klipova."
+          "notAcknowledged": "Pročitajte brief i potvrdite ga prije dodavanja klipova.",
+          "notAudio": "Ova datoteka nije zvuk. Odaberi datoteku M4A, MP3 ili WAV.",
+          "extrasLimit": "Ovaj scenarij već ima najveći broj dodatnih datoteka ({max}).",
+          "editingStarted": "Montaža je počela pa se dodatne datoteke više ne mogu dodavati ni mijenjati."
+        },
+        "yourTakeLine": "Tvoj snimak ove replike",
+        "brollOptional": "B-roll {code} · neobavezno",
+        "audio": "Zvuk",
+        "addAudio": "Dodaj zvuk",
+        "saidLink": "Rekao/rekla sam to drukčije",
+        "extras": {
+          "title": "Dodatne datoteke",
+          "count": "{n} od {max}",
+          "hint": "Fotografije, glasovne bilješke ili video koji pomažu montažeru. Neobavezno.",
+          "empty": "Još nema dodatnih datoteka.",
+          "add": "Dodaj datoteke",
+          "types": "JPG, PNG, HEIC, M4A, MP3, WAV, MP4 ili MOV, do {size} svaka.",
+          "closedBrief": "Potvrdi da si pročitao/pročitala brief kako bi dodao/dodala datoteke.",
+          "dismiss": "Odbaci",
+          "remove": "Ukloni",
+          "note": "Bilješka za montažera (neobavezno)",
+          "noteStatus": {
+            "saving": "Spremanje…",
+            "saved": "Spremljeno",
+            "error": "Nije spremljeno. Pokušaj ponovno."
+          },
+          "kind": {
+            "photo": "Fotografija",
+            "audio": "Zvuk",
+            "video": "Video"
+          },
+          "errors": {
+            "type": "Ova vrsta datoteke nije prihvaćena. Upotrijebi JPG, PNG, HEIC, M4A, MP3, WAV, MP4 ili MOV."
+          }
         }
       }
     },

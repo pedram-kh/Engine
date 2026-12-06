@@ -2991,7 +2991,24 @@
           "approved": "Material godkänt"
         },
         "review": "Granska material",
-        "counts": "{approved} av {slots} godkända · ny inspelning: {refilm}"
+        "counts": "{approved} av {slots} godkända · ny inspelning: {refilm}",
+        "audioTag": "Ljud",
+        "extras": {
+          "title": "Extrafiler",
+          "forScript": "Manus {n}: {count} filer",
+          "afterSubmit": "Du kan öppna extrafilerna när kreatören har skickat in materialet.",
+          "kind": {
+            "photo": "Foto {n}",
+            "audio": "Röstanteckning {n}",
+            "video": "Video {n}"
+          },
+          "show": "Visa",
+          "play": "Spela upp",
+          "hide": "Dölj",
+          "heic": "HEIC-foton kan inte visas i webbläsaren. Ladda ner filen för att öppna den.",
+          "cannotShow": "Den här webbläsaren kan inte visa filen. Ladda ner den i stället.",
+          "linkFailed": "Länken kunde inte skapas just nu. Försök igen."
+        }
       }
     },
     "clientAccess": {

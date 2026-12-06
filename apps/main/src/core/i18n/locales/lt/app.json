@@ -2991,7 +2991,24 @@
           "approved": "Medžiaga patvirtinta"
         },
         "review": "Peržiūrėti medžiagą",
-        "counts": "Patvirtinta {approved} iš {slots} · perfilmuoti: {refilm}"
+        "counts": "Patvirtinta {approved} iš {slots} · perfilmuoti: {refilm}",
+        "audioTag": "Garsas",
+        "extras": {
+          "title": "Papildomi failai",
+          "forScript": "Scenarijus {n}: {count} failų",
+          "afterSubmit": "Papildomus failus galėsite atidaryti, kai kūrėjas pateiks medžiagą.",
+          "kind": {
+            "photo": "Nuotrauka {n}",
+            "audio": "Balso užrašas {n}",
+            "video": "Vaizdo įrašas {n}"
+          },
+          "show": "Rodyti",
+          "play": "Groti",
+          "hide": "Slėpti",
+          "heic": "HEIC nuotraukų naršyklėje parodyti negalima. Atsisiųskite failą, kad jį atidarytumėte.",
+          "cannotShow": "Ši naršyklė negali parodyti failo. Atsisiųskite jį.",
+          "linkFailed": "Šiuo metu nepavyko sukurti nuorodos. Bandykite dar kartą."
+        }
       }
     },
     "clientAccess": {

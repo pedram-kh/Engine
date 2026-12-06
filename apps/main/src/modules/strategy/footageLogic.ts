@@ -130,3 +130,15 @@ export function reviewRefusal(err: unknown): ReviewRefusal {
 }
 
 export const REFILM_NOTE_MAX = 1000
+
+/** PL-6X.1: a clip whose bytes turned out to be M4A, MP3 or WAV is a voice take: the review plays it with an audio player. */
+export const isAudioClip = (slot: { clip: { container: string | null } | null }): boolean =>
+  ['m4a', 'mp3', 'wav'].includes(slot.clip?.container ?? '')
+
+/** What a browser can be asked to SHOW of an extra file. HEIC is download-only (most desktop browsers cannot decode it). */
+export type ExtraShow = 'image' | 'audio' | 'video' | 'download_only'
+export function extraShow(extra: { kind: string; container: string | null }): ExtraShow {
+  if (extra.kind === 'audio') return 'audio'
+  if (extra.kind === 'video') return 'video'
+  return extra.container === 'heic' ? 'download_only' : 'image'
+}

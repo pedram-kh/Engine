@@ -780,7 +780,40 @@
           "connection": "Ryšys nutrūko. Bandykite dar kartą: įkėlimas tęsiamas ten, kur sustojo.",
           "storage": "Vaizdo įrašo dabar išsaugoti nepavyko. Bandykite dar kartą.",
           "generic": "Nepavyko. Bandykite dar kartą.",
-          "notAcknowledged": "Prieš pridėdami klipų perskaitykite užduotį ir ją patvirtinkite."
+          "notAcknowledged": "Prieš pridėdami klipų perskaitykite užduotį ir ją patvirtinkite.",
+          "notAudio": "Šis failas nėra garso. Pasirink M4A, MP3 arba WAV failą.",
+          "extrasLimit": "Šis scenarijus jau turi didžiausią papildomų failų skaičių ({max}).",
+          "editingStarted": "Montavimas prasidėjo, todėl papildomų failų nebegalima pridėti ar keisti."
+        },
+        "yourTakeLine": "Tavo šios replikos įrašas",
+        "brollOptional": "B-roll {code} · neprivaloma",
+        "audio": "Garsas",
+        "addAudio": "Pridėti garso",
+        "saidLink": "Pasakiau kitaip",
+        "extras": {
+          "title": "Papildomi failai",
+          "count": "{n} iš {max}",
+          "hint": "Nuotraukos, balso užrašai ar vaizdo įrašai, padedantys montuotojui. Neprivaloma.",
+          "empty": "Papildomų failų dar nėra.",
+          "add": "Pridėti failų",
+          "types": "JPG, PNG, HEIC, M4A, MP3, WAV, MP4 arba MOV, iki {size} kiekvienas.",
+          "closedBrief": "Patvirtink, kad perskaitei brifą, kad galėtum pridėti failų.",
+          "dismiss": "Atsisakyti",
+          "remove": "Pašalinti",
+          "note": "Pastaba montuotojui (neprivaloma)",
+          "noteStatus": {
+            "saving": "Saugoma…",
+            "saved": "Išsaugota",
+            "error": "Neišsaugota. Bandyk dar kartą."
+          },
+          "kind": {
+            "photo": "Nuotrauka",
+            "audio": "Garsas",
+            "video": "Vaizdo įrašas"
+          },
+          "errors": {
+            "type": "Šio tipo failas nepriimamas. Naudok JPG, PNG, HEIC, M4A, MP3, WAV, MP4 arba MOV."
+          }
         }
       }
     },

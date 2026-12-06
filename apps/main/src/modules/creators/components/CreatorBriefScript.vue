@@ -22,8 +22,10 @@ const props = withDefaults(
     defaultOpen?: boolean
     /** "4 of 10 uploaded" for this script, when the footage is known. */
     progress?: { done: number; total: number } | null
+    /** PL-6X.1: the footage page draws a B-roll shot's code, shot type and words inside its own upload card, so the list does not repeat them. */
+    brollInSlot?: boolean
   }>(),
-  { defaultOpen: true, progress: null },
+  { defaultOpen: true, progress: null, brollInSlot: false },
 )
 const { t, te } = useI18n()
 
@@ -218,9 +220,11 @@ function texts(by: Record<string, string> | undefined): [string, string][] {
           </div>
           <ul v-if="l.broll.length > 0" class="cbs__broll" :data-test="`brief-broll-${l.number}`">
             <li v-for="b in l.broll" :key="b.code">
-              <span class="cbs__code">{{ b.code }}</span>
-              <span v-if="shot(b.shot_type)" class="cbs__shot">{{ shot(b.shot_type) }}</span>
-              <span v-if="b.description">{{ b.description }}</span>
+              <template v-if="!brollInSlot">
+                <span class="cbs__code">{{ b.code }}</span>
+                <span v-if="shot(b.shot_type)" class="cbs__shot">{{ shot(b.shot_type) }}</span>
+                <span v-if="b.description">{{ b.description }}</span>
+              </template>
               <div class="cbs__slot"><slot name="broll" :broll="b" :line="l" /></div>
             </li>
           </ul>
@@ -239,6 +243,8 @@ function texts(by: Record<string, string> | undefined): [string, string][] {
           <div class="cbs__slot"><slot name="line" :line="l" /></div>
         </div>
       </section>
+
+      <slot name="extras" />
     </div>
   </article>
 </template>

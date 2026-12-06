@@ -780,7 +780,40 @@
           "connection": "Conexiunea s-a întrerupt. Încearcă din nou: încărcarea continuă de unde a rămas.",
           "storage": "Videoclipul nu a putut fi salvat acum. Încearcă din nou.",
           "generic": "Nu a mers. Încearcă din nou.",
-          "notAcknowledged": "Citește brieful și confirmă-l înainte de a adăuga clipuri."
+          "notAcknowledged": "Citește brieful și confirmă-l înainte de a adăuga clipuri.",
+          "notAudio": "Fișierul nu este audio. Alege un fișier M4A, MP3 sau WAV.",
+          "extrasLimit": "Acest script are deja numărul maxim de fișiere suplimentare ({max}).",
+          "editingStarted": "Editarea a început, așa că fișierele suplimentare nu mai pot fi adăugate sau modificate."
+        },
+        "yourTakeLine": "Filmarea ta a acestei replici",
+        "brollOptional": "B-roll {code} · opțional",
+        "audio": "Audio",
+        "addAudio": "Adaugă audio",
+        "saidLink": "Am spus-o altfel",
+        "extras": {
+          "title": "Fișiere suplimentare",
+          "count": "{n} din {max}",
+          "hint": "Fotografii, note vocale sau video care ajută editorul. Opțional.",
+          "empty": "Încă nu există fișiere suplimentare.",
+          "add": "Adaugă fișiere",
+          "types": "JPG, PNG, HEIC, M4A, MP3, WAV, MP4 sau MOV, până la {size} fiecare.",
+          "closedBrief": "Confirmă că ai citit brieful pentru a adăuga fișiere.",
+          "dismiss": "Închide",
+          "remove": "Elimină",
+          "note": "Notă pentru editor (opțional)",
+          "noteStatus": {
+            "saving": "Se salvează…",
+            "saved": "Salvat",
+            "error": "Nesalvat. Încearcă din nou."
+          },
+          "kind": {
+            "photo": "Fotografie",
+            "audio": "Audio",
+            "video": "Video"
+          },
+          "errors": {
+            "type": "Acest tip de fișier nu este acceptat. Folosește JPG, PNG, HEIC, M4A, MP3, WAV, MP4 sau MOV."
+          }
         }
       }
     },

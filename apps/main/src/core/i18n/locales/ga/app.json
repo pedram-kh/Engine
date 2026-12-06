@@ -2991,7 +2991,24 @@
           "approved": "Scannáin formheasta"
         },
         "review": "Athbhreithnigh scannáin",
-        "counts": "{approved} as {slots} formheasta · le hathscannánú: {refilm}"
+        "counts": "{approved} as {slots} formheasta · le hathscannánú: {refilm}",
+        "audioTag": "Fuaim",
+        "extras": {
+          "title": "Comhaid bhreise",
+          "forScript": "Script {n}: {count} comhad",
+          "afterSubmit": "Is féidir leat na comhaid bhreise a oscailt tar éis don chruthaitheoir an ábhar a chur isteach.",
+          "kind": {
+            "photo": "Grianghraf {n}",
+            "audio": "Nóta gutha {n}",
+            "video": "Físeán {n}"
+          },
+          "show": "Taispeáin",
+          "play": "Seinn",
+          "hide": "Folaigh",
+          "heic": "Ní féidir grianghraif HEIC a thaispeáint sa bhrabhsálaí. Íoslódáil an comhad chun é a oscailt.",
+          "cannotShow": "Ní féidir leis an mbrabhsálaí seo an comhad a thaispeáint. Íoslódáil ina ionad é.",
+          "linkFailed": "Níorbh fhéidir an nasc a chruthú faoi láthair. Bain triail eile as."
+        }
       }
     },
     "clientAccess": {

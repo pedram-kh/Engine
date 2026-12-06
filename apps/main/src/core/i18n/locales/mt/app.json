@@ -2991,7 +2991,24 @@
           "approved": "Filmati approvati"
         },
         "review": "Irrevedi l-filmati",
-        "counts": "{approved} minn {slots} approvati · filmar mill-ġdid: {refilm}"
+        "counts": "{approved} minn {slots} approvati · filmar mill-ġdid: {refilm}",
+        "audioTag": "Awdjo",
+        "extras": {
+          "title": "Fajls żejda",
+          "forScript": "Skrittura {n}: {count} fajls",
+          "afterSubmit": "Tista' tiftaħ il-fajls żejda wara li l-kreatur jippreżenta l-materjal.",
+          "kind": {
+            "photo": "Ritratt {n}",
+            "audio": "Nota tal-vuċi {n}",
+            "video": "Vidjow {n}"
+          },
+          "show": "Uri",
+          "play": "Ħalli jilgħab",
+          "hide": "Aħbi",
+          "heic": "Ir-ritratti HEIC ma jistgħux jintwerew fil-browser. Niżżel il-fajl biex tiftaħha.",
+          "cannotShow": "Dan il-browser ma jistax juri l-fajl. Niżżlu minflok.",
+          "linkFailed": "Il-link ma setax jinħoloq bħalissa. Erġa' pprova."
+        }
       }
     },
     "clientAccess": {

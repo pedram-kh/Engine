@@ -2991,7 +2991,24 @@
           "approved": "Materiaali hyväksytty"
         },
         "review": "Tarkista materiaali",
-        "counts": "Hyväksytty {approved} / {slots} · kuvattava uudelleen: {refilm}"
+        "counts": "Hyväksytty {approved} / {slots} · kuvattava uudelleen: {refilm}",
+        "audioTag": "Ääni",
+        "extras": {
+          "title": "Lisätiedostot",
+          "forScript": "Käsikirjoitus {n}: {count} tiedostoa",
+          "afterSubmit": "Voit avata lisätiedostot, kun tekijä on lähettänyt materiaalin.",
+          "kind": {
+            "photo": "Kuva {n}",
+            "audio": "Äänimuistio {n}",
+            "video": "Video {n}"
+          },
+          "show": "Näytä",
+          "play": "Toista",
+          "hide": "Piilota",
+          "heic": "HEIC-kuvia ei voi näyttää selaimessa. Lataa tiedosto avataksesi sen.",
+          "cannotShow": "Tämä selain ei voi näyttää tiedostoa. Lataa se sen sijaan.",
+          "linkFailed": "Linkkiä ei voitu luoda juuri nyt. Yritä uudelleen."
+        }
       }
     },
     "clientAccess": {

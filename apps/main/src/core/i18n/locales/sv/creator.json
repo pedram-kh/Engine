@@ -780,7 +780,40 @@
           "connection": "Anslutningen bröts. Försök igen: uppladdningen fortsätter där den slutade.",
           "storage": "Videon kunde inte sparas just nu. Försök igen.",
           "generic": "Det fungerade inte. Försök igen.",
-          "notAcknowledged": "Läs briefen och bekräfta den innan du lägger till klipp."
+          "notAcknowledged": "Läs briefen och bekräfta den innan du lägger till klipp.",
+          "notAudio": "Filen är inte ljud. Välj en M4A-, MP3- eller WAV-fil.",
+          "extrasLimit": "Det här manuset har redan det högsta antalet extrafiler ({max}).",
+          "editingStarted": "Redigeringen har börjat, så extrafiler kan inte längre läggas till eller ändras."
+        },
+        "yourTakeLine": "Din tagning av den här repliken",
+        "brollOptional": "B-roll {code} · valfritt",
+        "audio": "Ljud",
+        "addAudio": "Lägg till ljud",
+        "saidLink": "Jag sa det på ett annat sätt",
+        "extras": {
+          "title": "Extrafiler",
+          "count": "{n} av {max}",
+          "hint": "Foton, röstanteckningar eller video som hjälper redigeraren. Valfritt.",
+          "empty": "Inga extrafiler än.",
+          "add": "Lägg till filer",
+          "types": "JPG, PNG, HEIC, M4A, MP3, WAV, MP4 eller MOV, upp till {size} vardera.",
+          "closedBrief": "Bekräfta att du har läst briefen för att lägga till filer.",
+          "dismiss": "Avfärda",
+          "remove": "Ta bort",
+          "note": "Anteckning till redigeraren (valfritt)",
+          "noteStatus": {
+            "saving": "Sparar…",
+            "saved": "Sparad",
+            "error": "Inte sparad. Försök igen."
+          },
+          "kind": {
+            "photo": "Foto",
+            "audio": "Ljud",
+            "video": "Video"
+          },
+          "errors": {
+            "type": "Den filtypen accepteras inte. Använd JPG, PNG, HEIC, M4A, MP3, WAV, MP4 eller MOV."
+          }
         }
       }
     },

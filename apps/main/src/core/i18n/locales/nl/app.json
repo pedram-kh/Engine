@@ -2991,7 +2991,24 @@
           "approved": "Beeldmateriaal goedgekeurd"
         },
         "review": "Beeldmateriaal beoordelen",
-        "counts": "{approved} van {slots} goedgekeurd · opnieuw filmen: {refilm}"
+        "counts": "{approved} van {slots} goedgekeurd · opnieuw filmen: {refilm}",
+        "audioTag": "Audio",
+        "extras": {
+          "title": "Extra bestanden",
+          "forScript": "Script {n}: {count} bestanden",
+          "afterSubmit": "Je kunt de extra bestanden openen zodra de creator het beeldmateriaal heeft ingediend.",
+          "kind": {
+            "photo": "Foto {n}",
+            "audio": "Spraaknotitie {n}",
+            "video": "Video {n}"
+          },
+          "show": "Tonen",
+          "play": "Afspelen",
+          "hide": "Verbergen",
+          "heic": "HEIC-foto's kunnen niet in de browser worden getoond. Download het bestand om het te openen.",
+          "cannotShow": "Deze browser kan dit bestand niet tonen. Download het in plaats daarvan.",
+          "linkFailed": "De link kon nu niet worden gemaakt. Probeer het opnieuw."
+        }
       }
     },
     "clientAccess": {

@@ -2991,7 +2991,24 @@
           "approved": "Zábery schválené"
         },
         "review": "Skontrolovať zábery",
-        "counts": "Schválené {approved} z {slots} · na opätovné natočenie: {refilm}"
+        "counts": "Schválené {approved} z {slots} · na opätovné natočenie: {refilm}",
+        "audioTag": "Zvuk",
+        "extras": {
+          "title": "Ďalšie súbory",
+          "forScript": "Scenár {n}: {count} súborov",
+          "afterSubmit": "Ďalšie súbory môžete otvoriť, keď tvorca materiál odovzdá.",
+          "kind": {
+            "photo": "Fotka {n}",
+            "audio": "Hlasová poznámka {n}",
+            "video": "Video {n}"
+          },
+          "show": "Zobraziť",
+          "play": "Prehrať",
+          "hide": "Skryť",
+          "heic": "Fotky HEIC sa v prehliadači nedajú zobraziť. Stiahnite súbor, aby ste ho otvorili.",
+          "cannotShow": "Tento prehliadač tento súbor nezobrazí. Stiahnite si ho.",
+          "linkFailed": "Odkaz sa teraz nepodarilo vytvoriť. Skúste to znova."
+        }
       }
     },
     "clientAccess": {

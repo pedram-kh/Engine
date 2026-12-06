@@ -2991,7 +2991,24 @@
           "approved": "Material aprobado"
         },
         "review": "Revisar material",
-        "counts": "{approved} de {slots} aprobados · volver a grabar: {refilm}"
+        "counts": "{approved} de {slots} aprobados · volver a grabar: {refilm}",
+        "audioTag": "Audio",
+        "extras": {
+          "title": "Archivos adicionales",
+          "forScript": "Guion {n}: {count} archivos",
+          "afterSubmit": "Podrás abrir los archivos adicionales cuando el creador haya entregado el material.",
+          "kind": {
+            "photo": "Foto {n}",
+            "audio": "Nota de voz {n}",
+            "video": "Vídeo {n}"
+          },
+          "show": "Mostrar",
+          "play": "Reproducir",
+          "hide": "Ocultar",
+          "heic": "Las fotos HEIC no se pueden mostrar en el navegador. Descarga el archivo para abrirlo.",
+          "cannotShow": "Este navegador no puede mostrar este archivo. Descárgalo en su lugar.",
+          "linkFailed": "No se pudo crear el enlace ahora mismo. Inténtalo de nuevo."
+        }
       }
     },
     "clientAccess": {

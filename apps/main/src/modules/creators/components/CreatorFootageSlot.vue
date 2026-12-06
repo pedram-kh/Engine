@@ -5,10 +5,10 @@
  */
 import type { CreatorFootageSlot } from '@catalyst/api-client'
 import { formatFileSize } from '@catalyst/api-client'
-import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
-import type { SaidStatus } from '../footage/footageLogic'
+import { isAudioContainer, type FootageMedia, type SaidStatus } from '../footage/footageLogic'
 import type { SlotUpload } from '../footage/useCreatorFootage'
 
 const props = defineProps<{
@@ -19,17 +19,34 @@ const props = defineProps<{
   closed?: boolean
   /** A3: the state of the last save of the "What I actually said" box. */
   saidStatus?: SaidStatus
+  /** PL-6X.1: a B-roll shot's own words (its shot type and what to film), drawn inside its card under "B-roll <code> · optional". */
+  shotType?: string | null
+  description?: string | null
 }>()
 const emit = defineEmits<{
-  choose: [record: boolean]
+  choose: [record: boolean, media?: FootageMedia]
   retry: []
   cancel: []
   dismiss: []
   say: [text: string]
 }>()
-const { t } = useI18n()
+const { t, te } = useI18n()
 
-const label = computed(() => t('creator.ui.footage.yourClip'))
+// PL-6X.1: the labels say what the card is for. A line's own card is "Your take of this line"; a B-roll shot is "B-roll <code> · optional".
+const label = computed(() =>
+  props.item.kind === 'line'
+    ? t('creator.ui.footage.yourTakeLine')
+    : props.item.kind === 'broll'
+      ? t('creator.ui.footage.brollOptional', { code: props.item.code ?? '' })
+      : t('creator.ui.footage.yourClip'),
+)
+const shotLabel = computed(() => {
+  const key = `app.strategy.scripts.shot.${props.shotType ?? ''}`
+  return props.shotType && te(key) ? t(key) : null
+})
+// A voice take (M4A, MP3, WAV) on a hook or a line: the card shows it as audio.
+const isAudio = computed(() => isAudioContainer(props.item.clip?.container))
+const mayAudio = computed(() => props.item.kind !== 'broll')
 const sendsNow = computed(
   () => props.upload?.phase === 'uploading' || props.upload?.phase === 'finishing',
 )
@@ -69,6 +86,19 @@ watch(
   },
 )
 const SAID_MAX = 2000
+// "I said it differently" is a link; it opens the box, and the box stays open once it has words in it.
+const saidOpen = ref(said.value.trim() !== '')
+watch(said, (v) => {
+  if (v.trim() !== '') saidOpen.value = true
+})
+async function openSaid(): Promise<void> {
+  saidOpen.value = true
+  await nextTick()
+  const box = document.querySelector<HTMLTextAreaElement>(
+    `[data-testid="footage-slot-${props.item.id}"] [data-testid="footage-slot-said"] textarea`,
+  )
+  box?.focus()
+}
 
 // A3: nothing is lost. The words are saved when she leaves the box, a moment after she stops typing, and when she leaves the page.
 const SAVE_AFTER_MS = 800
@@ -100,12 +130,23 @@ onBeforeUnmount(() => {
     <div class="cfs__top">
       <div class="cfs__what">
         <span class="cfs__label" data-testid="footage-slot-label">{{ label }}</span>
-        <span v-if="!item.required" class="cfs__opt">{{ t('creator.ui.footage.optional') }}</span>
+        <span v-if="isAudio" class="cfs__audio" data-testid="footage-slot-audio">{{
+          t('creator.ui.footage.audio')
+        }}</span>
       </div>
       <span class="cfs__state" data-testid="footage-slot-state">{{
         t(`creator.ui.footage.state.${stateKey}`, { percent: upload?.percent ?? 0 })
       }}</span>
     </div>
+
+    <p
+      v-if="item.kind === 'broll' && (shotLabel || description)"
+      class="cfs__shot"
+      data-testid="footage-slot-broll"
+    >
+      <strong v-if="shotLabel" data-testid="footage-slot-shot">{{ shotLabel }}</strong>
+      <span v-if="description" data-testid="footage-slot-description">{{ description }}</span>
+    </p>
 
     <p v-if="closed" class="cfs__closed" data-testid="footage-slot-closed">
       {{ t('creator.ui.footage.closed') }}
@@ -223,10 +264,29 @@ onBeforeUnmount(() => {
         >
           {{ t('creator.ui.footage.record') }}
         </v-btn>
+        <v-btn
+          v-if="mayAudio"
+          size="small"
+          variant="text"
+          prepend-icon="mdi-microphone-outline"
+          data-testid="footage-slot-audio-add"
+          @click="emit('choose', false, 'audio')"
+        >
+          {{ t('creator.ui.footage.addAudio') }}
+        </v-btn>
       </template>
     </div>
 
-    <div v-if="canSay" class="cfs__said">
+    <button
+      v-if="canSay && !saidOpen"
+      type="button"
+      class="cfs__said-link"
+      data-testid="footage-slot-said-open"
+      @click="openSaid"
+    >
+      {{ t('creator.ui.footage.saidLink') }}
+    </button>
+    <div v-else-if="canSay" class="cfs__said">
       <v-textarea
         v-model="said"
         :label="t('creator.ui.footage.said')"
@@ -255,6 +315,37 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
+.cfs__audio {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, rgb(var(--v-theme-primary)) 12%, transparent);
+}
+.cfs__shot {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.cfs__said-link {
+  align-self: flex-start;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 13px;
+  color: rgb(var(--v-theme-primary));
+  text-decoration: underline;
+  cursor: pointer;
+}
+.cfs__said-link:focus-visible {
+  outline: 2px solid rgb(var(--v-theme-primary));
+  outline-offset: 2px;
+}
 .cfs {
   display: flex;
   flex-direction: column;

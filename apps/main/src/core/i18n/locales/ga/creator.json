@@ -780,7 +780,40 @@
           "connection": "Briseadh an nasc. Bain triail eile as: leanann an uaslódáil ón áit ar stop sé.",
           "storage": "Níorbh fhéidir an físeán a shábháil faoi láthair. Bain triail eile as.",
           "generic": "Níor oibrigh sé sin. Bain triail eile as.",
-          "notAcknowledged": "Léigh an giorrúchán agus deimhnigh é sula gcuireann tú clipeanna leis."
+          "notAcknowledged": "Léigh an giorrúchán agus deimhnigh é sula gcuireann tú clipeanna leis.",
+          "notAudio": "Ní fuaim é an comhad sin. Roghnaigh comhad M4A, MP3 nó WAV.",
+          "extrasLimit": "Tá an líon uasta comhad breise ag an script seo cheana ({max}).",
+          "editingStarted": "Tá an eagarthóireacht tosaithe, mar sin ní féidir comhaid bhreise a chur leis ná a athrú a thuilleadh."
+        },
+        "yourTakeLine": "Do thóg ar an líne seo",
+        "brollOptional": "B-roll {code} · roghnach",
+        "audio": "Fuaim",
+        "addAudio": "Cuir fuaim leis",
+        "saidLink": "Dúirt mé ar bhealach eile é",
+        "extras": {
+          "title": "Comhaid bhreise",
+          "count": "{n} as {max}",
+          "hint": "Grianghraif, nótaí gutha nó físeán a chabhraíonn leis an eagarthóir. Roghnach.",
+          "empty": "Gan comhaid bhreise fós.",
+          "add": "Cuir comhaid leis",
+          "types": "JPG, PNG, HEIC, M4A, MP3, WAV, MP4 nó MOV, suas le {size} an ceann.",
+          "closedBrief": "Deimhnigh gur léigh tú an giorrúchán chun comhaid a chur leis.",
+          "dismiss": "Díbhe",
+          "remove": "Bain",
+          "note": "Nóta don eagarthóir (roghnach)",
+          "noteStatus": {
+            "saving": "Á shábháil…",
+            "saved": "Sábháilte",
+            "error": "Gan sábháil. Bain triail eile as."
+          },
+          "kind": {
+            "photo": "Grianghraf",
+            "audio": "Fuaim",
+            "video": "Físeán"
+          },
+          "errors": {
+            "type": "Ní ghlactar leis an gcineál comhaid sin. Úsáid JPG, PNG, HEIC, M4A, MP3, WAV, MP4 nó MOV."
+          }
         }
       }
     },

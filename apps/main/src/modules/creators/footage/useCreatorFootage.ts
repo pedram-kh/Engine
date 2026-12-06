@@ -13,6 +13,7 @@ import { computed, onBeforeUnmount, ref, type Ref } from 'vue'
 import { creatorFootageApi } from './footage.api'
 import {
   fileProblem,
+  type FootageMedia,
   refusalKey,
   submitCheck,
   type RefusalKey,
@@ -28,6 +29,8 @@ export interface SlotUpload {
   error: RefusalKey | null
   /** Kept only for "Try again" in this page's life; never written anywhere. */
   source: FootageSource | null
+  /** PL-6X.1: a voice take or a video, so "Try again" picks the same kind. */
+  media: FootageMedia
 }
 
 export function useCreatorFootage(assignment: Ref<string>) {
@@ -73,6 +76,7 @@ export function useCreatorFootage(assignment: Ref<string>) {
       total: 0,
       error: null,
       source: null,
+      media: 'video',
     }
     uploads.value = { ...uploads.value, [slot]: { ...base, ...patch } }
   }
@@ -80,15 +84,26 @@ export function useCreatorFootage(assignment: Ref<string>) {
     uploads.value = Object.fromEntries(Object.entries(uploads.value).filter(([id]) => id !== slot))
   }
 
-  async function send(slot: string, source: FootageSource): Promise<void> {
-    const problem = fileProblem(source)
+  async function send(
+    slot: string,
+    source: FootageSource,
+    media: FootageMedia = 'video',
+  ): Promise<void> {
+    const problem = fileProblem(source, media)
     if (problem !== null) {
       setUpload(slot, {
         phase: 'failed',
         error:
-          problem === 'not_video' ? 'notVideo' : problem === 'too_large' ? 'tooLarge' : 'empty',
+          problem === 'not_video'
+            ? 'notVideo'
+            : problem === 'not_audio'
+              ? 'notAudio'
+              : problem === 'too_large'
+                ? 'tooLarge'
+                : 'empty',
         source: null,
         percent: 0,
+        media,
       })
       return
     }
@@ -101,6 +116,7 @@ export function useCreatorFootage(assignment: Ref<string>) {
       total: source.size,
       error: null,
       source,
+      media,
     })
     const uploader = createFootageUploader({ api: creatorFootageApi.uploadApi(assignment.value) })
     try {
@@ -135,16 +151,21 @@ export function useCreatorFootage(assignment: Ref<string>) {
   }
 
   /** Choose a video (or record one) for a slot, and send it. Choosing again on a filled slot replaces the clip. */
-  async function choose(slot: string, record = false): Promise<void> {
-    const picked = await pickFootage({ record })
+  async function choose(
+    slot: string,
+    record = false,
+    media: FootageMedia = 'video',
+  ): Promise<void> {
+    const picked = await pickFootage({ record, audio: media === 'audio' })
     if (picked === null) return
-    await send(slot, picked)
+    await send(slot, picked, media)
   }
 
   async function retry(slot: string): Promise<void> {
     const source = uploads.value[slot]?.source
-    if (source === null || source === undefined) return choose(slot)
-    await send(slot, source)
+    const media = uploads.value[slot]?.media ?? 'video'
+    if (source === null || source === undefined) return choose(slot, false, media)
+    await send(slot, source, media)
   }
 
   function cancel(slot: string): void {

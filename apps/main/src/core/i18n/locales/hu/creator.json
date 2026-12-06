@@ -780,7 +780,40 @@
           "connection": "A kapcsolat megszakadt. Próbáld újra: a feltöltés ott folytatódik, ahol abbamaradt.",
           "storage": "A videót most nem sikerült elmenteni. Próbáld újra.",
           "generic": "Ez nem sikerült. Próbáld újra.",
-          "notAcknowledged": "Olvasd el a briefet, és erősítsd meg, mielőtt klipeket adsz hozzá."
+          "notAcknowledged": "Olvasd el a briefet, és erősítsd meg, mielőtt klipeket adsz hozzá.",
+          "notAudio": "Ez a fájl nem hang. Válassz M4A, MP3 vagy WAV fájlt.",
+          "extrasLimit": "Ennek a forgatókönyvnek már megvan a legtöbb extra fájlja ({max}).",
+          "editingStarted": "A vágás megkezdődött, ezért extra fájlokat már nem lehet hozzáadni vagy módosítani."
+        },
+        "yourTakeLine": "A te felvételed erről a mondatról",
+        "brollOptional": "B-roll {code} · opcionális",
+        "audio": "Hang",
+        "addAudio": "Hang hozzáadása",
+        "saidLink": "Máshogy mondtam",
+        "extras": {
+          "title": "Extra fájlok",
+          "count": "{n} / {max}",
+          "hint": "Fotók, hangjegyzetek vagy videó, amelyek segítik a vágót. Opcionális.",
+          "empty": "Még nincsenek extra fájlok.",
+          "add": "Fájlok hozzáadása",
+          "types": "JPG, PNG, HEIC, M4A, MP3, WAV, MP4 vagy MOV, fájlonként legfeljebb {size}.",
+          "closedBrief": "Erősítsd meg, hogy elolvastad a briefet, ha fájlokat szeretnél hozzáadni.",
+          "dismiss": "Elvetés",
+          "remove": "Eltávolítás",
+          "note": "Megjegyzés a vágónak (opcionális)",
+          "noteStatus": {
+            "saving": "Mentés…",
+            "saved": "Mentve",
+            "error": "Nincs mentve. Próbáld újra."
+          },
+          "kind": {
+            "photo": "Fotó",
+            "audio": "Hang",
+            "video": "Videó"
+          },
+          "errors": {
+            "type": "Ez a fájltípus nem fogadható el. Használj JPG, PNG, HEIC, M4A, MP3, WAV, MP4 vagy MOV fájlt."
+          }
         }
       }
     },

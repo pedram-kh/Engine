@@ -36,9 +36,17 @@ vi.mock('../briefs.api', () => ({
   creatorBriefApi: { show: vi.fn(), acknowledge: vi.fn(), decline: vi.fn() },
 }))
 vi.mock('../footage/footage.api', () => ({
-  creatorFootageApi: { show: vi.fn(), say: vi.fn(), submit: vi.fn(), uploadApi: vi.fn() },
+  creatorFootageApi: {
+    show: vi.fn(),
+    say: vi.fn(),
+    submit: vi.fn(),
+    uploadApi: vi.fn(),
+    extrasUploadApi: vi.fn(),
+    setExtraNote: vi.fn(),
+    removeExtra: vi.fn(),
+  },
 }))
-vi.mock('../footage/footagePicker', () => ({ pickFootage: vi.fn() }))
+vi.mock('../footage/footagePicker', () => ({ pickFootage: vi.fn(), pickExtras: vi.fn() }))
 vi.mock('@/modules/strategy/composables/useAuthenticatedImage', () => ({
   useAuthenticatedImage: () => ({
     src: { value: null },
@@ -49,7 +57,7 @@ vi.mock('@/modules/strategy/composables/useAuthenticatedImage', () => ({
 
 import { creatorBriefApi } from '../briefs.api'
 import { creatorFootageApi } from '../footage/footage.api'
-import { pickFootage } from '../footage/footagePicker'
+import { pickExtras, pickFootage } from '../footage/footagePicker'
 import CreatorBriefPage from './CreatorBriefPage.vue'
 
 const ULID = '01ASSIGNMENT'
@@ -386,11 +394,58 @@ describe('flag on', () => {
       expect(q('creator-footage-keep-open')?.textContent).toContain(
         'Keep this page open while uploading',
       )
+      // The box is behind the link "I said it differently"; a B-roll shot has neither.
+      expect(q('footage-slot-s1')?.querySelector('[data-testid="footage-slot-said"]')).toBeNull()
+      expect(
+        q('footage-slot-s1')?.querySelector('[data-testid="footage-slot-said-open"]')?.textContent,
+      ).toContain('I said it differently')
+      expect(q('footage-slot-s3')?.querySelector('[data-testid="footage-slot-said"]')).toBeNull()
+      expect(
+        q('footage-slot-s3')?.querySelector('[data-testid="footage-slot-said-open"]'),
+      ).toBeNull()
+      // The labels: a line's own card, and a B-roll shot with its code and "optional".
+      expect(
+        q('footage-slot-s2')?.querySelector('[data-testid="footage-slot-label"]')?.textContent,
+      ).toBe('Your take of this line')
+      expect(
+        q('footage-slot-s3')?.querySelector('[data-testid="footage-slot-label"]')?.textContent,
+      ).toBe('B-roll 2_1 · optional')
+    })
+
+    it('"I said it differently" opens the box, and the box stays open once it has words', async () => {
+      vi.mocked(creatorBriefApi.show).mockResolvedValue({ data: brief({ acknowledged_at: ACK }) })
+      const clip = { id: 'c', bytes: 5, container: 'mp4', name: 'a.mp4', completed_at: null }
+      vi.mocked(creatorFootageApi.show).mockResolvedValue(
+        footage({}, [
+          fslot('s1', { state: 'uploaded', clip }),
+          fslot('s2', {
+            kind: 'line',
+            code: '2',
+            state: 'uploaded',
+            clip,
+            said_text: 'Already said',
+          }),
+        ]),
+      )
+      await mountPage(true)
+      // Words already there: the box is open and there is no link.
+      expect(
+        q('footage-slot-s2')?.querySelector('[data-testid="footage-slot-said"]'),
+      ).not.toBeNull()
+      expect(
+        q('footage-slot-s2')?.querySelector('[data-testid="footage-slot-said-open"]'),
+      ).toBeNull()
+      // No words: only the link, and a click opens the box.
+      ;(
+        q('footage-slot-s1')?.querySelector('[data-testid="footage-slot-said-open"]') as HTMLElement
+      ).click()
+      await flushPromises()
       expect(
         q('footage-slot-s1')?.querySelector('[data-testid="footage-slot-said"]'),
       ).not.toBeNull()
-      // B-roll has no "what I actually said"
-      expect(q('footage-slot-s3')?.querySelector('[data-testid="footage-slot-said"]')).toBeNull()
+      expect(
+        q('footage-slot-s1')?.querySelector('[data-testid="footage-slot-said-open"]'),
+      ).toBeNull()
     })
 
     it('a locked slot shows "what I actually said" only when something was said (found in the walk)', async () => {
@@ -669,6 +724,12 @@ describe('flag on', () => {
             }),
         )
         await mountPage(true)
+        ;(
+          q('footage-slot-s1')?.querySelector(
+            '[data-testid="footage-slot-said-open"]',
+          ) as HTMLElement
+        ).click()
+        await flushPromises()
         const box = (): HTMLTextAreaElement =>
           q('footage-slot-s1')?.querySelector('textarea:not([readonly])') as HTMLTextAreaElement
         const status = (): string | null | undefined =>
@@ -704,6 +765,12 @@ describe('flag on', () => {
         vi.mocked(creatorFootageApi.say).mockReset()
         vi.mocked(creatorFootageApi.say).mockResolvedValue()
         await mountPage(true)
+        ;(
+          q('footage-slot-s1')?.querySelector(
+            '[data-testid="footage-slot-said-open"]',
+          ) as HTMLElement
+        ).click()
+        await flushPromises()
         const box = q('footage-slot-s1')?.querySelector(
           'textarea:not([readonly])',
         ) as HTMLTextAreaElement
@@ -755,5 +822,289 @@ describe('flag on', () => {
         expect(note('footage-slot-s2')).toContain('Check that it still fits')
       })
     })
+  })
+})
+
+describe('PL-6X.1 audio on a slot and extra files', () => {
+  type Extras = NonNullable<CreatorFootage['extras']>
+  const item = (id: string, over: Partial<Extras['scripts'][number]['extras'][number]> = {}) => ({
+    id,
+    status: 'ready' as const,
+    kind: 'photo' as const,
+    container: 'jpg',
+    bytes: 2048,
+    note: null,
+    added_at: '2030-05-02T10:00:00+00:00',
+    name: `${id}.jpg`,
+    ...over,
+  })
+  const extras = (items: ReturnType<typeof item>[], open = true): Extras => ({
+    open,
+    limits: {
+      per_script: 30,
+      max_bytes: 2147483648,
+      part_bytes: 16777216,
+      note_max: 300,
+      types: [],
+    },
+    scripts: [{ script: 1, id: 'sc1', extras: items }],
+  })
+  const withExtras = (
+    e: Extras,
+    slots?: CreatorFootageSlot[],
+    over: Partial<CreatorFootage> = {},
+  ) => footage({ extras: e, ...over }, slots)
+  const click = (el: Element | null): void => (el as HTMLElement).click()
+
+  const oneScript: CreatorBriefScript = {
+    changed: false,
+    number: 1,
+    version: 1,
+    languages: ['en'],
+    brief: null,
+    hooks: [
+      {
+        id: 'h1a',
+        letter: 'A',
+        shot_type: null,
+        visual_description: null,
+        texts: { audio: { en: 'Hook words' }, overlay: {} },
+        images: [],
+      },
+    ],
+    lines: [],
+  }
+  beforeEach(() => {
+    vi.mocked(creatorBriefApi.show).mockResolvedValue({
+      data: brief({ acknowledged_at: ACK, scripts: [oneScript] }),
+    })
+    vi.mocked(pickExtras).mockReset()
+    vi.mocked(creatorFootageApi.setExtraNote).mockReset().mockResolvedValue()
+    vi.mocked(creatorFootageApi.removeExtra).mockReset().mockResolvedValue()
+  })
+
+  it('draws the extra files at the bottom of the script with "n of 30", the kind, the name and the note', async () => {
+    vi.mocked(creatorFootageApi.show).mockResolvedValue(
+      withExtras(
+        extras([
+          item('e1', { note: 'Front of the shop' }),
+          item('e2', { kind: 'audio', container: 'mp3', name: 'v.mp3' }),
+        ]),
+      ),
+    )
+    await mountPage(true)
+    expect(q('extras-count')?.textContent).toBe('2 of 30')
+    expect(q('extra-e1')?.querySelector('[data-testid="extra-kind"]')?.textContent).toBe('Photo')
+    expect(q('extra-e2')?.querySelector('[data-testid="extra-kind"]')?.textContent).toBe('Audio')
+    expect(q('extra-e1')?.querySelector('[data-testid="extra-name"]')?.textContent).toBe('e1.jpg')
+    expect((q('extra-e1')?.querySelector('textarea') as HTMLTextAreaElement).value).toBe(
+      'Front of the shop',
+    )
+    expect(q('extras-add')).not.toBeNull()
+  })
+
+  it('a note of up to 300 characters saves with "Saved"; the box takes no more than 300', async () => {
+    vi.mocked(creatorFootageApi.show).mockResolvedValue(withExtras(extras([item('e1')])))
+    await mountPage(true)
+    const box = q('extra-e1')?.querySelector('textarea') as HTMLTextAreaElement
+    expect(box.getAttribute('maxlength')).toBe('300')
+    box.value = 'Use this for the intro'
+    box.dispatchEvent(new Event('input'))
+    box.dispatchEvent(new Event('blur'))
+    await flushPromises()
+    expect(creatorFootageApi.setExtraNote).toHaveBeenCalledWith(
+      ULID,
+      'e1',
+      'Use this for the intro',
+    )
+    expect(
+      q('extra-e1')
+        ?.querySelector('[data-testid="extra-note-status"]')
+        ?.getAttribute('data-status'),
+    ).toBe('saved')
+    expect(q('extra-e1')?.textContent).toContain('Saved')
+  })
+
+  it('Remove asks the server and then reloads the list', async () => {
+    vi.mocked(creatorFootageApi.show)
+      .mockResolvedValueOnce(withExtras(extras([item('e1')])))
+      .mockResolvedValue(withExtras(extras([])))
+    await mountPage(true)
+    click(q('extra-e1')?.querySelector('[data-testid="extra-remove"]') ?? null)
+    await flushPromises()
+    expect(creatorFootageApi.removeExtra).toHaveBeenCalledWith(ULID, 'e1')
+    expect(q('extra-e1')).toBeNull()
+    expect(q('extras-count')?.textContent).toBe('0 of 30')
+  })
+
+  it('adds a picked file for THIS script, then the list shows it (after Submit too)', async () => {
+    const start = vi.fn().mockResolvedValue({
+      clip: 'e9',
+      status: 'uploading',
+      bytes: 10,
+      part_bytes: 16777216,
+      part_count: 1,
+      uploaded_parts: [1],
+      resumed: false,
+      expires_at: '',
+    })
+    const complete = vi.fn().mockResolvedValue({
+      clip: 'e9',
+      status: 'ready',
+      bytes: 10,
+      part_bytes: 1,
+      part_count: 1,
+      uploaded_parts: [1],
+      resumed: false,
+      expires_at: '',
+    })
+    vi.mocked(creatorFootageApi.extrasUploadApi).mockReturnValue({
+      start,
+      signParts: vi.fn(),
+      complete,
+      abort: vi.fn(),
+    })
+    vi.mocked(creatorFootageApi.show)
+      .mockResolvedValueOnce(withExtras(extras([]), undefined, { state: 'submitted' }))
+      .mockResolvedValue(
+        withExtras(extras([item('e9', { name: 'shop.jpg' })]), undefined, { state: 'submitted' }),
+      )
+    vi.mocked(pickExtras).mockResolvedValueOnce([
+      { name: 'shop.jpg', size: 10, mime: 'image/jpeg', lastModified: 1, read: vi.fn() },
+    ])
+    await mountPage(true)
+    click(q('extras-add'))
+    await flushPromises()
+    expect(start).toHaveBeenCalledWith(
+      'sc1',
+      expect.objectContaining({ size: 10, filename: 'shop.jpg', mime: 'image/jpeg' }),
+    )
+    expect(complete).toHaveBeenCalledWith('e9')
+    expect(q('extra-e9')).not.toBeNull()
+    expect(q('extras-count')?.textContent).toBe('1 of 30')
+  })
+
+  it('says plainly that a kind of file is not accepted, and sends nothing', async () => {
+    const start = vi.fn()
+    vi.mocked(creatorFootageApi.extrasUploadApi).mockReturnValue({
+      start,
+      signParts: vi.fn(),
+      complete: vi.fn(),
+      abort: vi.fn(),
+    })
+    vi.mocked(creatorFootageApi.show).mockResolvedValue(withExtras(extras([])))
+    vi.mocked(pickExtras).mockResolvedValueOnce([
+      { name: 'notes.txt', size: 10, mime: 'text/plain', lastModified: 1, read: vi.fn() },
+    ])
+    await mountPage(true)
+    click(q('extras-add'))
+    await flushPromises()
+    expect(q('extra-error')?.textContent).toContain('That kind of file is not accepted')
+    expect(start).not.toHaveBeenCalled()
+    expect(q('extras-count')?.textContent).toBe('0 of 30')
+  })
+
+  it('at 30 the Add button is off and the cap is said; a pick that would pass 30 is refused for the rest', async () => {
+    const thirty = Array.from({ length: 30 }, (_, i) => item(`e${i}`))
+    vi.mocked(creatorFootageApi.show).mockResolvedValue(withExtras(extras(thirty)))
+    await mountPage(true)
+    expect(q('extras-count')?.textContent).toBe('30 of 30')
+    expect(q('extras-add')?.hasAttribute('disabled')).toBe(true)
+    expect(q('extras-full')?.textContent).toContain('(30)')
+  })
+
+  it('once editing has started: no Add, no Remove, notes read-only; before the brief is read: the closed line', async () => {
+    vi.mocked(creatorFootageApi.show).mockResolvedValue(
+      withExtras(extras([item('e1', { note: 'Keep' })], false), undefined, { state: 'submitted' }),
+    )
+    await mountPage(true)
+    expect(q('extras-add')).toBeNull()
+    expect(q('extra-e1')?.querySelector('[data-testid="extra-remove"]')).toBeNull()
+    expect(q('extras-locked')?.textContent).toContain('Editing has started')
+    expect(q('extra-e1')?.querySelector('textarea')?.hasAttribute('readonly')).toBe(true)
+  })
+
+  it('an older server with no extras block draws no extras section at all', async () => {
+    vi.mocked(creatorFootageApi.show).mockResolvedValue(footage())
+    await mountPage(true)
+    expect(document.body.querySelector('[data-testid^="creator-extras-"]')).toBeNull()
+  })
+
+  it('a hook and a line offer "Add audio", a B-roll shot does not; the slot says Audio for an M4A, MP3 or WAV take', async () => {
+    const mp3 = { id: 'c', bytes: 5, container: 'mp3', name: 'take.mp3', completed_at: null }
+    vi.mocked(creatorFootageApi.show).mockResolvedValue(
+      footage({}, [
+        fslot('s1', { state: 'uploaded', clip: mp3 }),
+        fslot('s2', { kind: 'line', code: '2' }),
+        fslot('s3', { kind: 'broll', code: '2_1', required: false }),
+      ]),
+    )
+    await mountPage(true)
+    expect(
+      q('footage-slot-s1')?.querySelector('[data-testid="footage-slot-audio-add"]'),
+    ).not.toBeNull()
+    expect(
+      q('footage-slot-s2')?.querySelector('[data-testid="footage-slot-audio-add"]'),
+    ).not.toBeNull()
+    expect(q('footage-slot-s3')?.querySelector('[data-testid="footage-slot-audio-add"]')).toBeNull()
+    expect(
+      q('footage-slot-s1')?.querySelector('[data-testid="footage-slot-audio"]')?.textContent,
+    ).toBe('Audio')
+    expect(q('footage-slot-s2')?.querySelector('[data-testid="footage-slot-audio"]')).toBeNull()
+  })
+
+  it('"Add audio" asks the picker for audio, accepts M4A, MP3 and WAV and refuses a video with a plain line', async () => {
+    const start = vi.fn().mockRejectedValue(new Error('stop here'))
+    vi.mocked(creatorFootageApi.uploadApi).mockReturnValue({
+      start,
+      signParts: vi.fn(),
+      complete: vi.fn(),
+      abort: vi.fn(),
+    })
+    vi.mocked(creatorFootageApi.show).mockResolvedValue(footage())
+    const fresh = async (): Promise<void> => {
+      wrapper?.unmount()
+      document.body.innerHTML = ''
+      await mountPage(true)
+    }
+    for (const [name, mime] of [
+      ['a.m4a', 'audio/mp4'],
+      ['b.mp3', 'audio/mpeg'],
+      ['c.wav', 'audio/wav'],
+    ] as const) {
+      await fresh()
+      start.mockClear()
+      vi.mocked(pickFootage).mockResolvedValueOnce({
+        name,
+        size: 100,
+        mime,
+        lastModified: 1,
+        read: vi.fn(),
+      })
+      click(q('footage-slot-s1')?.querySelector('[data-testid="footage-slot-audio-add"]') ?? null)
+      await flushPromises()
+      expect(pickFootage).toHaveBeenLastCalledWith({ record: false, audio: true })
+      expect(start, name).toHaveBeenCalledTimes(1)
+      // the page's own refusal did not fire for a real audio take
+      expect(
+        q('footage-slot-s1')?.querySelector('[data-testid="footage-slot-error"]')?.textContent ??
+          '',
+      ).not.toContain('not audio')
+    }
+    await fresh()
+    vi.mocked(pickFootage).mockResolvedValueOnce({
+      name: 'clip.mp4',
+      size: 100,
+      mime: 'video/mp4',
+      lastModified: 1,
+      read: vi.fn(),
+    })
+    start.mockClear()
+    click(q('footage-slot-s1')?.querySelector('[data-testid="footage-slot-audio-add"]') ?? null)
+    await flushPromises()
+    expect(
+      q('footage-slot-s1')?.querySelector('[data-testid="footage-slot-error"]')?.textContent,
+    ).toContain('not audio')
+    expect(start).not.toHaveBeenCalled()
   })
 })

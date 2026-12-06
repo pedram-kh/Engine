@@ -2991,7 +2991,24 @@
           "approved": "Materjal kinnitatud"
         },
         "review": "Vaata materjal üle",
-        "counts": "Kinnitatud {approved} / {slots} · uuesti filmida: {refilm}"
+        "counts": "Kinnitatud {approved} / {slots} · uuesti filmida: {refilm}",
+        "audioTag": "Heli",
+        "extras": {
+          "title": "Lisafailid",
+          "forScript": "Stsenaarium {n}: {count} faili",
+          "afterSubmit": "Lisafaile saate avada, kui looja on materjali esitanud.",
+          "kind": {
+            "photo": "Foto {n}",
+            "audio": "Häälmärge {n}",
+            "video": "Video {n}"
+          },
+          "show": "Näita",
+          "play": "Esita",
+          "hide": "Peida",
+          "heic": "HEIC-fotosid ei saa brauseris näidata. Faili avamiseks laadige see alla.",
+          "cannotShow": "See brauser ei saa faili näidata. Laadige see selle asemel alla.",
+          "linkFailed": "Linki ei saanud praegu luua. Proovige uuesti."
+        }
       }
     },
     "clientAccess": {

@@ -780,7 +780,40 @@
           "connection": "The connection dropped. Try again: the upload carries on where it stopped.",
           "storage": "The video could not be saved right now. Please try again.",
           "generic": "That did not work. Please try again.",
-          "notAcknowledged": "Read the brief and confirm it before you add clips."
+          "notAcknowledged": "Read the brief and confirm it before you add clips.",
+          "notAudio": "That file is not audio. Choose an M4A, MP3 or WAV file.",
+          "extrasLimit": "This script already has the most extra files it takes ({max}).",
+          "editingStarted": "Editing has started, so extra files can no longer be added or changed."
+        },
+        "yourTakeLine": "Your take of this line",
+        "brollOptional": "B-roll {code} · optional",
+        "audio": "Audio",
+        "addAudio": "Add audio",
+        "saidLink": "I said it differently",
+        "extras": {
+          "title": "Extra files",
+          "count": "{n} of {max}",
+          "hint": "Photos, voice notes or video that help the editor. Optional.",
+          "empty": "No extra files yet.",
+          "add": "Add files",
+          "types": "JPG, PNG, HEIC, M4A, MP3, WAV, MP4 or MOV, up to {size} each.",
+          "closedBrief": "Confirm that you have read the brief to add files.",
+          "dismiss": "Dismiss",
+          "remove": "Remove",
+          "note": "Note for the editor (optional)",
+          "noteStatus": {
+            "saving": "Saving…",
+            "saved": "Saved",
+            "error": "Not saved. Try again."
+          },
+          "kind": {
+            "photo": "Photo",
+            "audio": "Audio",
+            "video": "Video"
+          },
+          "errors": {
+            "type": "That kind of file is not accepted. Use JPG, PNG, HEIC, M4A, MP3, WAV, MP4 or MOV."
+          }
         }
       }
     },

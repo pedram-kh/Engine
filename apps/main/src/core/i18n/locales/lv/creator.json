@@ -780,7 +780,40 @@
           "connection": "Savienojums pārtrūka. Mēģiniet vēlreiz: augšupielāde turpinās no vietas, kur apstājās.",
           "storage": "Videoklipu pašlaik neizdevās saglabāt. Mēģiniet vēlreiz.",
           "generic": "Neizdevās. Mēģiniet vēlreiz.",
-          "notAcknowledged": "Pirms klipu pievienošanas izlasiet uzdevumu un apstipriniet to."
+          "notAcknowledged": "Pirms klipu pievienošanas izlasiet uzdevumu un apstipriniet to.",
+          "notAudio": "Šis fails nav audio. Izvēlies M4A, MP3 vai WAV failu.",
+          "extrasLimit": "Šim scenārijam jau ir maksimālais papildu failu skaits ({max}).",
+          "editingStarted": "Montāža ir sākusies, tāpēc papildu failus vairs nevar pievienot vai mainīt."
+        },
+        "yourTakeLine": "Tavs šīs replikas ieraksts",
+        "brollOptional": "B-roll {code} · neobligāts",
+        "audio": "Audio",
+        "addAudio": "Pievienot audio",
+        "saidLink": "Es to teicu citādi",
+        "extras": {
+          "title": "Papildu faili",
+          "count": "{n} no {max}",
+          "hint": "Fotoattēli, balss piezīmes vai video, kas palīdz montāžistam. Neobligāti.",
+          "empty": "Papildu failu vēl nav.",
+          "add": "Pievienot failus",
+          "types": "JPG, PNG, HEIC, M4A, MP3, WAV, MP4 vai MOV, līdz {size} katrs.",
+          "closedBrief": "Apstiprini, ka esi izlasījis īsto uzdevumu, lai pievienotu failus.",
+          "dismiss": "Aizvērt",
+          "remove": "Noņemt",
+          "note": "Piezīme montāžistam (neobligāta)",
+          "noteStatus": {
+            "saving": "Saglabā…",
+            "saved": "Saglabāts",
+            "error": "Nav saglabāts. Mēģini vēlreiz."
+          },
+          "kind": {
+            "photo": "Foto",
+            "audio": "Audio",
+            "video": "Video"
+          },
+          "errors": {
+            "type": "Šāda veida failu nepieņem. Izmanto JPG, PNG, HEIC, M4A, MP3, WAV, MP4 vai MOV."
+          }
         }
       }
     },

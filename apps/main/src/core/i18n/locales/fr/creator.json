@@ -780,7 +780,40 @@
           "connection": "La connexion a été coupée. Réessayez : le téléversement reprend là où il s'était arrêté.",
           "storage": "La vidéo n'a pas pu être enregistrée pour le moment. Veuillez réessayer.",
           "generic": "Cela n'a pas fonctionné. Veuillez réessayer.",
-          "notAcknowledged": "Lisez le brief et confirmez-le avant d'ajouter des clips."
+          "notAcknowledged": "Lisez le brief et confirmez-le avant d'ajouter des clips.",
+          "notAudio": "Ce fichier n’est pas un audio. Choisissez un fichier M4A, MP3 ou WAV.",
+          "extrasLimit": "Ce script a déjà le maximum de fichiers supplémentaires ({max}).",
+          "editingStarted": "Le montage a commencé : les fichiers supplémentaires ne peuvent plus être ajoutés ni modifiés."
+        },
+        "yourTakeLine": "Votre prise de cette réplique",
+        "brollOptional": "B-roll {code} · facultatif",
+        "audio": "Audio",
+        "addAudio": "Ajouter un audio",
+        "saidLink": "Je l’ai dit autrement",
+        "extras": {
+          "title": "Fichiers supplémentaires",
+          "count": "{n} sur {max}",
+          "hint": "Photos, notes vocales ou vidéos qui aident le monteur. Facultatif.",
+          "empty": "Aucun fichier supplémentaire pour l’instant.",
+          "add": "Ajouter des fichiers",
+          "types": "JPG, PNG, HEIC, M4A, MP3, WAV, MP4 ou MOV, jusqu’à {size} chacun.",
+          "closedBrief": "Confirmez que vous avez lu le brief pour ajouter des fichiers.",
+          "dismiss": "Ignorer",
+          "remove": "Supprimer",
+          "note": "Note pour le monteur (facultatif)",
+          "noteStatus": {
+            "saving": "Enregistrement…",
+            "saved": "Enregistré",
+            "error": "Non enregistré. Réessayez."
+          },
+          "kind": {
+            "photo": "Photo",
+            "audio": "Audio",
+            "video": "Vidéo"
+          },
+          "errors": {
+            "type": "Ce type de fichier n’est pas accepté. Utilisez JPG, PNG, HEIC, M4A, MP3, WAV, MP4 ou MOV."
+          }
         }
       }
     },

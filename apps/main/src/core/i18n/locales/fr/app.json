@@ -2991,7 +2991,24 @@
           "approved": "Rushs approuvés"
         },
         "review": "Examiner les rushs",
-        "counts": "{approved} sur {slots} approuvés · à retourner : {refilm}"
+        "counts": "{approved} sur {slots} approuvés · à retourner : {refilm}",
+        "audioTag": "Audio",
+        "extras": {
+          "title": "Fichiers supplémentaires",
+          "forScript": "Script {n} : {count} fichiers",
+          "afterSubmit": "Vous pourrez ouvrir les fichiers supplémentaires une fois que le créateur aura soumis les rushs.",
+          "kind": {
+            "photo": "Photo {n}",
+            "audio": "Note vocale {n}",
+            "video": "Vidéo {n}"
+          },
+          "show": "Afficher",
+          "play": "Lire",
+          "hide": "Masquer",
+          "heic": "Les photos HEIC ne peuvent pas être affichées dans le navigateur. Téléchargez le fichier pour l’ouvrir.",
+          "cannotShow": "Ce navigateur ne peut pas afficher ce fichier. Téléchargez-le à la place.",
+          "linkFailed": "Le lien n’a pas pu être créé pour le moment. Réessayez."
+        }
       }
     },
     "clientAccess": {

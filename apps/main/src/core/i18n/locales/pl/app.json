@@ -2991,7 +2991,24 @@
           "approved": "Materiał zatwierdzony"
         },
         "review": "Przejrzyj materiał",
-        "counts": "Zatwierdzono {approved} z {slots} · do ponownego nagrania: {refilm}"
+        "counts": "Zatwierdzono {approved} z {slots} · do ponownego nagrania: {refilm}",
+        "audioTag": "Dźwięk",
+        "extras": {
+          "title": "Dodatkowe pliki",
+          "forScript": "Skrypt {n}: {count} plików",
+          "afterSubmit": "Dodatkowe pliki można otworzyć po przesłaniu materiału przez twórcę.",
+          "kind": {
+            "photo": "Zdjęcie {n}",
+            "audio": "Notatka głosowa {n}",
+            "video": "Wideo {n}"
+          },
+          "show": "Pokaż",
+          "play": "Odtwórz",
+          "hide": "Ukryj",
+          "heic": "Zdjęć HEIC nie można wyświetlić w przeglądarce. Pobierz plik, aby go otworzyć.",
+          "cannotShow": "Ta przeglądarka nie może wyświetlić tego pliku. Pobierz go zamiast tego.",
+          "linkFailed": "Nie udało się teraz utworzyć linku. Spróbuj ponownie."
+        }
       }
     },
     "clientAccess": {

@@ -780,7 +780,40 @@
           "connection": "Forbindelsen blev afbrudt. Prøv igen: uploaden fortsætter, hvor den stoppede.",
           "storage": "Videoen kunne ikke gemmes lige nu. Prøv igen.",
           "generic": "Det virkede ikke. Prøv igen.",
-          "notAcknowledged": "Læs briefen, og bekræft den, før du tilføjer klip."
+          "notAcknowledged": "Læs briefen, og bekræft den, før du tilføjer klip.",
+          "notAudio": "Filen er ikke lyd. Vælg en M4A-, MP3- eller WAV-fil.",
+          "extrasLimit": "Dette manuskript har allerede det højeste antal ekstra filer ({max}).",
+          "editingStarted": "Redigeringen er startet, så ekstra filer kan ikke længere tilføjes eller ændres."
+        },
+        "yourTakeLine": "Dit optag af denne replik",
+        "brollOptional": "B-roll {code} · valgfrit",
+        "audio": "Lyd",
+        "addAudio": "Tilføj lyd",
+        "saidLink": "Jeg sagde det anderledes",
+        "extras": {
+          "title": "Ekstra filer",
+          "count": "{n} af {max}",
+          "hint": "Fotos, talebeskeder eller video, der hjælper redaktøren. Valgfrit.",
+          "empty": "Ingen ekstra filer endnu.",
+          "add": "Tilføj filer",
+          "types": "JPG, PNG, HEIC, M4A, MP3, WAV, MP4 eller MOV, op til {size} hver.",
+          "closedBrief": "Bekræft, at du har læst briefen, for at tilføje filer.",
+          "dismiss": "Afvis",
+          "remove": "Fjern",
+          "note": "Note til redaktøren (valgfri)",
+          "noteStatus": {
+            "saving": "Gemmer…",
+            "saved": "Gemt",
+            "error": "Ikke gemt. Prøv igen."
+          },
+          "kind": {
+            "photo": "Foto",
+            "audio": "Lyd",
+            "video": "Video"
+          },
+          "errors": {
+            "type": "Den filtype accepteres ikke. Brug JPG, PNG, HEIC, M4A, MP3, WAV, MP4 eller MOV."
+          }
         }
       }
     },
