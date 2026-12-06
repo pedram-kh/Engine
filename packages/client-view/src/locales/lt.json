@@ -256,5 +256,217 @@
     "newComment": "Naujas komentaras",
     "badge": "Komentarai: {part}, atvirų {count}",
     "show": "Parodyti šią dalį puslapyje"
+  },
+  "q": {
+    "section": {
+      "business": {
+        "title": "Jūsų įmonė",
+        "intro": "Su kuo dirbame jūsų įmonėje."
+      },
+      "goals": {
+        "title": "Tikslai",
+        "intro": "Ką turi pasiekti reklamos."
+      },
+      "audience": {
+        "title": "Auditorija",
+        "intro": "Kas pas jus perka ir kodėl."
+      },
+      "voice": {
+        "title": "Prekės ženklo balsas",
+        "intro": "Kaip jūsų prekės ženklas turi skambėti ir atrodyti."
+      },
+      "product": {
+        "title": "Produktas",
+        "intro": "Ką reklamuojame."
+      },
+      "history": {
+        "title": "Reklamos istorija",
+        "intro": "Ką jau išbandėte."
+      },
+      "proof": {
+        "title": "Įrodymai ir taisyklės",
+        "intro": "Ką galime teigti, o ko ne."
+      },
+      "access": {
+        "title": "Prieiga",
+        "intro": "Nuorodos ir paskyros, kurių reikia pradžiai."
+      }
+    },
+    "optional": "Neprivaloma",
+    "unit": {
+      "perOrder": "už užsakymą"
+    },
+    "comments": {
+      "whole": "Šis klausimas"
+    },
+    "question": {
+      "contact_primary": {
+        "label": "Kas yra jūsų pagrindinis kontaktas?"
+      },
+      "signoff_contacts": {
+        "label": "Kas tvirtina kūrybinę medžiagą?",
+        "hint": "Iki 5 žmonių."
+      },
+      "finance_contact": {
+        "label": "Kas tvarko sąskaitas?"
+      },
+      "goal_primary": {
+        "label": "Ko labiausiai norite iš šios kampanijos?",
+        "hint": "Pasirinkite viską, kas tinka."
+      },
+      "cpa_target": {
+        "label": "Tikslinė kaina už užsakymą"
+      },
+      "roas_target": {
+        "label": "Tikslinė reklamos išlaidų grąža (ROAS)"
+      },
+      "spend_range": {
+        "label": "Mėnesio reklamos biudžetas"
+      },
+      "audience_primary": {
+        "label": "Kas yra jūsų pagrindinė auditorija?"
+      },
+      "audience_secondary": {
+        "label": "Kas dar perka pas jus?"
+      },
+      "pain_point": {
+        "label": "Kokią problemą jie nori išspręsti?"
+      },
+      "emotional_driver": {
+        "label": "Ką jie jaučia pirkdami?"
+      },
+      "why_choose": {
+        "label": "Kodėl jie renkasi jus, o ne kitus?",
+        "hint": "Vienas sakinys."
+      },
+      "brand_feel": {
+        "label": "Kokį įspūdį turi kelti prekės ženklas?",
+        "hint": "Pasirinkite iki 3 arba pridėkite savo."
+      },
+      "provocative": {
+        "label": "Kiek provokuojančios gali būti reklamos?"
+      },
+      "red_lines": {
+        "label": "Ko reklamos niekada neturi sakyti ar rodyti?"
+      },
+      "guidelines_file": {
+        "label": "Prekės ženklo gairės"
+      },
+      "tone_file": {
+        "label": "Tono dokumentas"
+      },
+      "products": {
+        "label": "Kokius produktus reklamuojame?"
+      },
+      "core_benefit": {
+        "label": "Kokia pagrindinė nauda?"
+      },
+      "usps": {
+        "label": "Kuo esate kitokie?",
+        "hint": "Trumpi pavadinimai, iki 40 simbolių."
+      },
+      "pricing": {
+        "label": "Kaip nustatoma kaina?"
+      },
+      "offers": {
+        "label": "Ar yra pasiūlymų ar nuolaidų?"
+      },
+      "objections": {
+        "label": "Kas sulaiko žmones nuo pirkimo?",
+        "hint": "Iki 3."
+      },
+      "channels": {
+        "label": "Kur jau reklamavotės?"
+      },
+      "worked_best": {
+        "label": "Kas veikė geriausiai?"
+      },
+      "not_worked": {
+        "label": "Kas neveikė?"
+      },
+      "biggest_mistake": {
+        "label": "Kokia buvo didžiausia jūsų klaida reklamoje?"
+      },
+      "proof_claims": {
+        "label": "Kokius įrodymus galime naudoti?",
+        "hint": "Atsiliepimai, apdovanojimai, skaičiai, tyrimai. Pridėkite failų, jei turite."
+      },
+      "legal_constraints": {
+        "label": "Ar yra teisinių apribojimų teiginiams?"
+      },
+      "figma_access": {
+        "label": "Nuoroda į jūsų Figma failus"
+      },
+      "existing_ads": {
+        "label": "Nuoroda į jūsų esamas reklamas"
+      },
+      "imagery_links": {
+        "label": "Nuoroda į jūsų nuotraukas ir vaizdo įrašus"
+      },
+      "brand_assets_file": {
+        "label": "Prekės ženklo medžiaga (logotipai, šriftai, produktų nuotraukos)"
+      },
+      "meta_account_id": {
+        "label": "Meta reklamos paskyros ID"
+      },
+      "tiktok_account_id": {
+        "label": "TikTok reklamos paskyros ID"
+      }
+    },
+    "opt": {
+      "goal_primary": {
+        "sales": "Pardavimai",
+        "new_customers": "Nauji klientai",
+        "app_installs": "Programėlės įdiegimai",
+        "brand_awareness": "Prekės ženklo žinomumas"
+      },
+      "spend_range": {
+        "lt_5k": "Iki 5k",
+        "5k_15k": "Nuo 5k iki 15k",
+        "15k_50k": "Nuo 15k iki 50k",
+        "50k_150k": "Nuo 50k iki 150k",
+        "150k_500k": "Nuo 150k iki 500k",
+        "gt_500k": "Virš 500k"
+      },
+      "brand_feel": {
+        "bold": "Drąsus",
+        "playful": "Žaismingas",
+        "premium": "Premium",
+        "warm": "Šiltas",
+        "authentic": "Autentiškas",
+        "minimal": "Minimalistinis"
+      },
+      "provocative": {
+        "1": "Saugus",
+        "2": "Švelnus",
+        "3": "Tiesus",
+        "4": "Aštrus",
+        "5": "Provokuojantis"
+      },
+      "channels": {
+        "meta": "Meta",
+        "tiktok": "TikTok",
+        "youtube": "YouTube",
+        "google": "Google",
+        "snapchat": "Snapchat",
+        "influencer": "Influenceriai",
+        "other_channel": "Kita"
+      }
+    },
+    "detail": {
+      "spend_range": {
+        "current": "dabartinis",
+        "planned": "planuojamas"
+      }
+    },
+    "explain": {
+      "provocative": {
+        "1": "Nieko, kas galėtų ką nors įžeisti.",
+        "2": "Draugiškas, lengvas.",
+        "3": "Aiškus ir pasitikintis.",
+        "4": "Laužo normas ir gali skaldyti nuomones.",
+        "5": "Drąsūs teiginiai ir stiprios reakcijos laukiami."
+      }
+    }
   }
 }

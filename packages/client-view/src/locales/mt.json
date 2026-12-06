@@ -256,5 +256,217 @@
     "newComment": "Kumment ġdid",
     "badge": "Kummenti dwar {part}: {count} miftuħa",
     "show": "Uri din il-parti fuq il-paġna"
+  },
+  "q": {
+    "section": {
+      "business": {
+        "title": "Il-kumpanija tiegħek",
+        "intro": "Ma' min naħdmu fil-kumpanija tiegħek."
+      },
+      "goals": {
+        "title": "Għanijiet",
+        "intro": "X'inti trid li jilħqu r-reklami."
+      },
+      "audience": {
+        "title": "Udjenza",
+        "intro": "Min jixtri minnek u għaliex."
+      },
+      "voice": {
+        "title": "Leħen il-marka",
+        "intro": "Kif għandha tinstema' u tidher il-marka tiegħek."
+      },
+      "product": {
+        "title": "Prodott",
+        "intro": "X'qed nirreklamaw."
+      },
+      "history": {
+        "title": "Storja tar-reklamar",
+        "intro": "X'ippruvajt diġà."
+      },
+      "proof": {
+        "title": "Provi u regoli",
+        "intro": "X'nistgħu nsostnu u x'ma nistgħux."
+      },
+      "access": {
+        "title": "Aċċess",
+        "intro": "Links u kontijiet li neħtieġu biex nibdew."
+      }
+    },
+    "optional": "Mhux obbligatorju",
+    "unit": {
+      "perOrder": "għal kull ordni"
+    },
+    "comments": {
+      "whole": "Din il-mistoqsija"
+    },
+    "question": {
+      "contact_primary": {
+        "label": "Min hu l-kuntatt ewlieni tiegħek?"
+      },
+      "signoff_contacts": {
+        "label": "Min japprova l-kreattiv?",
+        "hint": "Sa 5 persuni."
+      },
+      "finance_contact": {
+        "label": "Min jieħu ħsieb il-fatturi?"
+      },
+      "goal_primary": {
+        "label": "X'trid l-iktar minn din il-kampanja?",
+        "hint": "Agħżel dak kollu li japplika."
+      },
+      "cpa_target": {
+        "label": "Spiża fil-mira għal kull ordni"
+      },
+      "roas_target": {
+        "label": "Redditu fil-mira fuq l-infiq tar-reklamar (ROAS)"
+      },
+      "spend_range": {
+        "label": "Infiq xahari fuq ir-reklamar"
+      },
+      "audience_primary": {
+        "label": "Min hi l-udjenza ewlenija tiegħek?"
+      },
+      "audience_secondary": {
+        "label": "Min iktar jixtri minnek?"
+      },
+      "pain_point": {
+        "label": "Liema problema jridu jsolvu?"
+      },
+      "emotional_driver": {
+        "label": "X'jhossu meta jixtru?"
+      },
+      "why_choose": {
+        "label": "Għaliex jagħżlu lilek minflok oħrajn?",
+        "hint": "Sentenza waħda."
+      },
+      "brand_feel": {
+        "label": "Kif għandha tħossha l-marka?",
+        "hint": "Agħżel sa 3 jew żid tiegħek."
+      },
+      "provocative": {
+        "label": "Kemm jistgħu jkunu provokattivi r-reklami?"
+      },
+      "red_lines": {
+        "label": "X'm'għandhomx jgħidu jew juru qatt ir-reklami?"
+      },
+      "guidelines_file": {
+        "label": "Linji gwida tal-marka"
+      },
+      "tone_file": {
+        "label": "Dokument dwar it-ton tal-vuċi"
+      },
+      "products": {
+        "label": "Liema prodotti qed nirreklamaw?"
+      },
+      "core_benefit": {
+        "label": "X'inhu l-benefiċċju ewlieni?"
+      },
+      "usps": {
+        "label": "X'jagħmlek differenti?",
+        "hint": "Titli qosra, sa 40 karattru."
+      },
+      "pricing": {
+        "label": "Kif huwa ipprezzat?"
+      },
+      "offers": {
+        "label": "Hemm offerti jew skontijiet?"
+      },
+      "objections": {
+        "label": "X'iżomm lin-nies milli jixtru?",
+        "hint": "Sa 3."
+      },
+      "channels": {
+        "label": "Fejn irreklamajt qabel?"
+      },
+      "worked_best": {
+        "label": "X'ħadem l-aħjar?"
+      },
+      "not_worked": {
+        "label": "X'ma ħadimx?"
+      },
+      "biggest_mistake": {
+        "label": "X'inhi l-akbar żball li għamilt bir-reklami?"
+      },
+      "proof_claims": {
+        "label": "Liema provi nistgħu nużaw?",
+        "hint": "Reviżjonijiet, premjijiet, numri, studji. Żid fajls jekk għandek."
+      },
+      "legal_constraints": {
+        "label": "Hemm limiti legali fuq is-sostnijiet?"
+      },
+      "figma_access": {
+        "label": "Link għall-fajls tiegħek tal-Figma"
+      },
+      "existing_ads": {
+        "label": "Link għar-reklami eżistenti tiegħek"
+      },
+      "imagery_links": {
+        "label": "Link għar-ritratti u l-vidjows tiegħek"
+      },
+      "brand_assets_file": {
+        "label": "Materjal tal-marka (logos, fonts, ritratti tal-prodott)"
+      },
+      "meta_account_id": {
+        "label": "ID tal-kont tar-reklami tal-Meta"
+      },
+      "tiktok_account_id": {
+        "label": "ID tal-kont tar-reklami tat-TikTok"
+      }
+    },
+    "opt": {
+      "goal_primary": {
+        "sales": "Bejgħ",
+        "new_customers": "Klijenti ġodda",
+        "app_installs": "Installazzjonijiet tal-app",
+        "brand_awareness": "Għarfien tal-marka"
+      },
+      "spend_range": {
+        "lt_5k": "Inqas minn 5k",
+        "5k_15k": "5k sa 15k",
+        "15k_50k": "15k sa 50k",
+        "50k_150k": "50k sa 150k",
+        "150k_500k": "150k sa 500k",
+        "gt_500k": "Aktar minn 500k"
+      },
+      "brand_feel": {
+        "bold": "Kuraġġuża",
+        "playful": "Ludika",
+        "premium": "Premium",
+        "warm": "Sħuna",
+        "authentic": "Awtentika",
+        "minimal": "Minimalista"
+      },
+      "provocative": {
+        "1": "Sigura",
+        "2": "Ħafifa",
+        "3": "Diretta",
+        "4": "Qarsa",
+        "5": "Provokattiva"
+      },
+      "channels": {
+        "meta": "Meta",
+        "tiktok": "TikTok",
+        "youtube": "YouTube",
+        "google": "Google",
+        "snapchat": "Snapchat",
+        "influencer": "Influwenzers",
+        "other_channel": "Oħrajn"
+      }
+    },
+    "detail": {
+      "spend_range": {
+        "current": "attwali",
+        "planned": "ippjanat"
+      }
+    },
+    "explain": {
+      "provocative": {
+        "1": "Xejn li jista' jkexkex lil xi ħadd.",
+        "2": "Ħbiberija, b'tmiss ħafif.",
+        "3": "Ċara u kunfidenti.",
+        "4": "Tmur lil hinn min-normi u tista' tifred l-opinjonijiet.",
+        "5": "Sostnijiet kuraġġużi u reazzjonijiet qawwija huma milqugħa."
+      }
+    }
   }
 }

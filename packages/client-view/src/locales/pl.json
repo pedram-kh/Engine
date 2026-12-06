@@ -256,5 +256,217 @@
     "newComment": "Nowy komentarz",
     "badge": "Komentarze do: {part}, otwartych {count}",
     "show": "Pokaż tę część na stronie"
+  },
+  "q": {
+    "section": {
+      "business": {
+        "title": "Twoja firma",
+        "intro": "Z kim współpracujemy w Twojej firmie."
+      },
+      "goals": {
+        "title": "Cele",
+        "intro": "Co mają osiągnąć reklamy."
+      },
+      "audience": {
+        "title": "Odbiorcy",
+        "intro": "Kto u Ciebie kupuje i dlaczego."
+      },
+      "voice": {
+        "title": "Głos marki",
+        "intro": "Jak ma brzmieć i wyglądać Twoja marka."
+      },
+      "product": {
+        "title": "Produkt",
+        "intro": "Co reklamujemy."
+      },
+      "history": {
+        "title": "Historia reklam",
+        "intro": "Co już próbowałeś(-aś)."
+      },
+      "proof": {
+        "title": "Dowody i zasady",
+        "intro": "Co możemy twierdzić, a czego nie."
+      },
+      "access": {
+        "title": "Dostępy",
+        "intro": "Linki i konta potrzebne na start."
+      }
+    },
+    "optional": "Opcjonalne",
+    "unit": {
+      "perOrder": "na zamówienie"
+    },
+    "comments": {
+      "whole": "To pytanie"
+    },
+    "question": {
+      "contact_primary": {
+        "label": "Kto jest Twoją główną osobą kontaktową?"
+      },
+      "signoff_contacts": {
+        "label": "Kto akceptuje materiały kreatywne?",
+        "hint": "Do 5 osób."
+      },
+      "finance_contact": {
+        "label": "Kto zajmuje się fakturami?"
+      },
+      "goal_primary": {
+        "label": "Czego najbardziej oczekujesz od tej kampanii?",
+        "hint": "Wybierz wszystko, co pasuje."
+      },
+      "cpa_target": {
+        "label": "Docelowy koszt na zamówienie"
+      },
+      "roas_target": {
+        "label": "Docelowy zwrot z wydatków reklamowych (ROAS)"
+      },
+      "spend_range": {
+        "label": "Miesięczny budżet reklamowy"
+      },
+      "audience_primary": {
+        "label": "Kim są Twoi główni odbiorcy?"
+      },
+      "audience_secondary": {
+        "label": "Kto jeszcze u Ciebie kupuje?"
+      },
+      "pain_point": {
+        "label": "Jaki problem chcą rozwiązać?"
+      },
+      "emotional_driver": {
+        "label": "Co czują, gdy kupują?"
+      },
+      "why_choose": {
+        "label": "Dlaczego wybierają Ciebie, a nie innych?",
+        "hint": "Jedno zdanie."
+      },
+      "brand_feel": {
+        "label": "Jaka ma być marka w odbiorze?",
+        "hint": "Wybierz do 3 lub dodaj własne."
+      },
+      "provocative": {
+        "label": "Jak prowokacyjne mogą być reklamy?"
+      },
+      "red_lines": {
+        "label": "Czego reklamy nie mogą nigdy mówić ani pokazywać?"
+      },
+      "guidelines_file": {
+        "label": "Wytyczne marki"
+      },
+      "tone_file": {
+        "label": "Dokument o tonie komunikacji"
+      },
+      "products": {
+        "label": "Jakie produkty reklamujemy?"
+      },
+      "core_benefit": {
+        "label": "Jaka jest główna korzyść?"
+      },
+      "usps": {
+        "label": "Co Cię wyróżnia?",
+        "hint": "Krótkie tytuły, do 40 znaków."
+      },
+      "pricing": {
+        "label": "Jaka jest cena?"
+      },
+      "offers": {
+        "label": "Czy są oferty lub rabaty?"
+      },
+      "objections": {
+        "label": "Co powstrzymuje ludzi przed zakupem?",
+        "hint": "Do 3."
+      },
+      "channels": {
+        "label": "Gdzie dotąd się reklamowałeś(-aś)?"
+      },
+      "worked_best": {
+        "label": "Co sprawdziło się najlepiej?"
+      },
+      "not_worked": {
+        "label": "Co się nie sprawdziło?"
+      },
+      "biggest_mistake": {
+        "label": "Jaki był Twój największy błąd w reklamie?"
+      },
+      "proof_claims": {
+        "label": "Jakich dowodów możemy użyć?",
+        "hint": "Opinie, nagrody, liczby, badania. Dodaj pliki, jeśli je masz."
+      },
+      "legal_constraints": {
+        "label": "Czy są prawne ograniczenia dla twierdzeń?"
+      },
+      "figma_access": {
+        "label": "Link do Twoich plików Figma"
+      },
+      "existing_ads": {
+        "label": "Link do Twoich obecnych reklam"
+      },
+      "imagery_links": {
+        "label": "Link do Twoich zdjęć i filmów"
+      },
+      "brand_assets_file": {
+        "label": "Zasoby marki (logo, czcionki, zdjęcia produktów)"
+      },
+      "meta_account_id": {
+        "label": "ID konta reklamowego Meta"
+      },
+      "tiktok_account_id": {
+        "label": "ID konta reklamowego TikTok"
+      }
+    },
+    "opt": {
+      "goal_primary": {
+        "sales": "Sprzedaż",
+        "new_customers": "Nowi klienci",
+        "app_installs": "Instalacje aplikacji",
+        "brand_awareness": "Świadomość marki"
+      },
+      "spend_range": {
+        "lt_5k": "Poniżej 5k",
+        "5k_15k": "Od 5k do 15k",
+        "15k_50k": "Od 15k do 50k",
+        "50k_150k": "Od 50k do 150k",
+        "150k_500k": "Od 150k do 500k",
+        "gt_500k": "Powyżej 500k"
+      },
+      "brand_feel": {
+        "bold": "Odważna",
+        "playful": "Zabawna",
+        "premium": "Premium",
+        "warm": "Ciepła",
+        "authentic": "Autentyczna",
+        "minimal": "Minimalistyczna"
+      },
+      "provocative": {
+        "1": "Bezpieczna",
+        "2": "Łagodna",
+        "3": "Bezpośrednia",
+        "4": "Ostra",
+        "5": "Prowokacyjna"
+      },
+      "channels": {
+        "meta": "Meta",
+        "tiktok": "TikTok",
+        "youtube": "YouTube",
+        "google": "Google",
+        "snapchat": "Snapchat",
+        "influencer": "Influencerzy",
+        "other_channel": "Inne"
+      }
+    },
+    "detail": {
+      "spend_range": {
+        "current": "obecny",
+        "planned": "planowany"
+      }
+    },
+    "explain": {
+      "provocative": {
+        "1": "Nic, co mogłoby kogokolwiek urazić.",
+        "2": "Przyjazna, z lekkim akcentem.",
+        "3": "Jasna i pewna siebie.",
+        "4": "Przełamuje normy i może dzielić opinie.",
+        "5": "Odważne twierdzenia i silne reakcje są mile widziane."
+      }
+    }
   }
 }

@@ -256,5 +256,217 @@
     "newComment": "New comment",
     "badge": "Comments on {part}: {count} open",
     "show": "Show this part on the page"
+  },
+  "q": {
+    "section": {
+      "business": {
+        "title": "Your business",
+        "intro": "Who we work with at your company."
+      },
+      "goals": {
+        "title": "Goals",
+        "intro": "What you want the ads to achieve."
+      },
+      "audience": {
+        "title": "Audience",
+        "intro": "Who buys from you and why."
+      },
+      "voice": {
+        "title": "Brand voice",
+        "intro": "How your brand should sound and look."
+      },
+      "product": {
+        "title": "Product",
+        "intro": "What we are advertising."
+      },
+      "history": {
+        "title": "Ad history",
+        "intro": "What you have already tried."
+      },
+      "proof": {
+        "title": "Proof and rules",
+        "intro": "What we can claim, and what we cannot."
+      },
+      "access": {
+        "title": "Access",
+        "intro": "Links and accounts we need to start."
+      }
+    },
+    "optional": "Optional",
+    "unit": {
+      "perOrder": "per order"
+    },
+    "comments": {
+      "whole": "This question"
+    },
+    "question": {
+      "contact_primary": {
+        "label": "Who is your main contact?"
+      },
+      "signoff_contacts": {
+        "label": "Who signs off on creative?",
+        "hint": "Up to 5 people."
+      },
+      "finance_contact": {
+        "label": "Who handles invoices?"
+      },
+      "goal_primary": {
+        "label": "What do you want most from this campaign?",
+        "hint": "Pick all that apply."
+      },
+      "cpa_target": {
+        "label": "Target cost per order"
+      },
+      "roas_target": {
+        "label": "Target return on ad spend (ROAS)"
+      },
+      "spend_range": {
+        "label": "Monthly ad spend"
+      },
+      "audience_primary": {
+        "label": "Who is your main audience?"
+      },
+      "audience_secondary": {
+        "label": "Who else buys from you?"
+      },
+      "pain_point": {
+        "label": "What problem do they want solved?"
+      },
+      "emotional_driver": {
+        "label": "What do they feel when they buy?"
+      },
+      "why_choose": {
+        "label": "Why do they choose you over others?",
+        "hint": "One sentence."
+      },
+      "brand_feel": {
+        "label": "How should the brand feel?",
+        "hint": "Pick up to 3, or add your own."
+      },
+      "provocative": {
+        "label": "How provocative can the ads be?"
+      },
+      "red_lines": {
+        "label": "What must the ads never say or show?"
+      },
+      "guidelines_file": {
+        "label": "Brand guidelines"
+      },
+      "tone_file": {
+        "label": "Tone of voice document"
+      },
+      "products": {
+        "label": "Which products are we advertising?"
+      },
+      "core_benefit": {
+        "label": "What is the main benefit?"
+      },
+      "usps": {
+        "label": "What makes you different?",
+        "hint": "Short titles, up to 40 characters."
+      },
+      "pricing": {
+        "label": "How is it priced?"
+      },
+      "offers": {
+        "label": "Any offers or discounts?"
+      },
+      "objections": {
+        "label": "What stops people from buying?",
+        "hint": "Up to 3."
+      },
+      "channels": {
+        "label": "Where have you advertised?"
+      },
+      "worked_best": {
+        "label": "What has worked best?"
+      },
+      "not_worked": {
+        "label": "What has not worked?"
+      },
+      "biggest_mistake": {
+        "label": "What is the biggest mistake you made with ads?"
+      },
+      "proof_claims": {
+        "label": "What proof can we use?",
+        "hint": "Reviews, awards, numbers, studies. Add files if you have them."
+      },
+      "legal_constraints": {
+        "label": "Any legal limits on claims?"
+      },
+      "figma_access": {
+        "label": "Link to your Figma files"
+      },
+      "existing_ads": {
+        "label": "Link to your existing ads"
+      },
+      "imagery_links": {
+        "label": "Link to your photos and videos"
+      },
+      "brand_assets_file": {
+        "label": "Brand assets (logos, fonts, product photos)"
+      },
+      "meta_account_id": {
+        "label": "Meta ad account ID"
+      },
+      "tiktok_account_id": {
+        "label": "TikTok ad account ID"
+      }
+    },
+    "opt": {
+      "goal_primary": {
+        "sales": "Sales",
+        "new_customers": "New customers",
+        "app_installs": "App installs",
+        "brand_awareness": "Brand awareness"
+      },
+      "spend_range": {
+        "lt_5k": "Under 5k",
+        "5k_15k": "5k to 15k",
+        "15k_50k": "15k to 50k",
+        "50k_150k": "50k to 150k",
+        "150k_500k": "150k to 500k",
+        "gt_500k": "Over 500k"
+      },
+      "brand_feel": {
+        "bold": "Bold",
+        "playful": "Playful",
+        "premium": "Premium",
+        "warm": "Warm",
+        "authentic": "Authentic",
+        "minimal": "Minimal"
+      },
+      "provocative": {
+        "1": "Safe",
+        "2": "Gentle",
+        "3": "Direct",
+        "4": "Edgy",
+        "5": "Provocative"
+      },
+      "channels": {
+        "meta": "Meta",
+        "tiktok": "TikTok",
+        "youtube": "YouTube",
+        "google": "Google",
+        "snapchat": "Snapchat",
+        "influencer": "Influencers",
+        "other_channel": "Other"
+      }
+    },
+    "detail": {
+      "spend_range": {
+        "current": "current",
+        "planned": "planned"
+      }
+    },
+    "explain": {
+      "provocative": {
+        "1": "Nothing that could upset anyone.",
+        "2": "Friendly, with a light touch.",
+        "3": "Clear and confident.",
+        "4": "Pushes the norm and may split opinion.",
+        "5": "Bold claims and strong reactions are welcome."
+      }
+    }
   }
 }

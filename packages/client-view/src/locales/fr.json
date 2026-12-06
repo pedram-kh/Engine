@@ -256,5 +256,217 @@
     "newComment": "Nouveau commentaire",
     "badge": "Commentaires sur {part} : {count} ouverts",
     "show": "Montrer cette partie dans la page"
+  },
+  "q": {
+    "section": {
+      "business": {
+        "title": "Votre entreprise",
+        "intro": "Les personnes avec qui nous travaillons chez vous."
+      },
+      "goals": {
+        "title": "Objectifs",
+        "intro": "Ce que vous attendez des publicités."
+      },
+      "audience": {
+        "title": "Audience",
+        "intro": "Qui achète chez vous et pourquoi."
+      },
+      "voice": {
+        "title": "Voix de la marque",
+        "intro": "Le ton et le style de votre marque."
+      },
+      "product": {
+        "title": "Produit",
+        "intro": "Ce que nous promouvons."
+      },
+      "history": {
+        "title": "Historique publicitaire",
+        "intro": "Ce que vous avez déjà essayé."
+      },
+      "proof": {
+        "title": "Preuves et règles",
+        "intro": "Ce que nous pouvons affirmer, et ce que nous ne pouvons pas."
+      },
+      "access": {
+        "title": "Accès",
+        "intro": "Les liens et comptes nécessaires pour démarrer."
+      }
+    },
+    "optional": "Facultatif",
+    "unit": {
+      "perOrder": "par commande"
+    },
+    "comments": {
+      "whole": "Cette question"
+    },
+    "question": {
+      "contact_primary": {
+        "label": "Qui est votre contact principal ?"
+      },
+      "signoff_contacts": {
+        "label": "Qui valide les créations ?",
+        "hint": "Jusqu'à 5 personnes."
+      },
+      "finance_contact": {
+        "label": "Qui s'occupe des factures ?"
+      },
+      "goal_primary": {
+        "label": "Que souhaitez-vous le plus de cette campagne ?",
+        "hint": "Choisissez tout ce qui s'applique."
+      },
+      "cpa_target": {
+        "label": "Coût cible par commande"
+      },
+      "roas_target": {
+        "label": "Retour sur investissement publicitaire visé (ROAS)"
+      },
+      "spend_range": {
+        "label": "Budget publicitaire mensuel"
+      },
+      "audience_primary": {
+        "label": "Qui est votre audience principale ?"
+      },
+      "audience_secondary": {
+        "label": "Qui d'autre achète chez vous ?"
+      },
+      "pain_point": {
+        "label": "Quel problème veulent-ils résoudre ?"
+      },
+      "emotional_driver": {
+        "label": "Que ressentent-ils en achetant ?"
+      },
+      "why_choose": {
+        "label": "Pourquoi vous choisissent-ils plutôt que les autres ?",
+        "hint": "Une phrase."
+      },
+      "brand_feel": {
+        "label": "Quelle impression la marque doit-elle donner ?",
+        "hint": "Choisissez jusqu'à 3 ou ajoutez les vôtres."
+      },
+      "provocative": {
+        "label": "Jusqu'où les publicités peuvent-elles être provocantes ?"
+      },
+      "red_lines": {
+        "label": "Que ne doivent jamais dire ou montrer les publicités ?"
+      },
+      "guidelines_file": {
+        "label": "Charte de la marque"
+      },
+      "tone_file": {
+        "label": "Document sur le ton de la marque"
+      },
+      "products": {
+        "label": "Quels produits promouvons-nous ?"
+      },
+      "core_benefit": {
+        "label": "Quel est le bénéfice principal ?"
+      },
+      "usps": {
+        "label": "Qu'est-ce qui vous distingue ?",
+        "hint": "Titres courts, 40 caractères maximum."
+      },
+      "pricing": {
+        "label": "Quel est le prix ?"
+      },
+      "offers": {
+        "label": "Y a-t-il des offres ou des remises ?"
+      },
+      "objections": {
+        "label": "Qu'est-ce qui freine l'achat ?",
+        "hint": "Jusqu'à 3."
+      },
+      "channels": {
+        "label": "Où avez-vous déjà fait de la publicité ?"
+      },
+      "worked_best": {
+        "label": "Qu'est-ce qui a le mieux fonctionné ?"
+      },
+      "not_worked": {
+        "label": "Qu'est-ce qui n'a pas fonctionné ?"
+      },
+      "biggest_mistake": {
+        "label": "Quelle est la plus grosse erreur que vous avez faite en publicité ?"
+      },
+      "proof_claims": {
+        "label": "Quelles preuves pouvons-nous utiliser ?",
+        "hint": "Avis, récompenses, chiffres, études. Ajoutez des fichiers si vous en avez."
+      },
+      "legal_constraints": {
+        "label": "Y a-t-il des limites légales aux affirmations ?"
+      },
+      "figma_access": {
+        "label": "Lien vers vos fichiers Figma"
+      },
+      "existing_ads": {
+        "label": "Lien vers vos publicités existantes"
+      },
+      "imagery_links": {
+        "label": "Lien vers vos photos et vidéos"
+      },
+      "brand_assets_file": {
+        "label": "Éléments de marque (logos, polices, photos produit)"
+      },
+      "meta_account_id": {
+        "label": "ID du compte publicitaire Meta"
+      },
+      "tiktok_account_id": {
+        "label": "ID du compte publicitaire TikTok"
+      }
+    },
+    "opt": {
+      "goal_primary": {
+        "sales": "Ventes",
+        "new_customers": "Nouveaux clients",
+        "app_installs": "Installations d'application",
+        "brand_awareness": "Notoriété de la marque"
+      },
+      "spend_range": {
+        "lt_5k": "Moins de 5k",
+        "5k_15k": "De 5k à 15k",
+        "15k_50k": "De 15k à 50k",
+        "50k_150k": "De 50k à 150k",
+        "150k_500k": "De 150k à 500k",
+        "gt_500k": "Plus de 500k"
+      },
+      "brand_feel": {
+        "bold": "Audacieuse",
+        "playful": "Ludique",
+        "premium": "Premium",
+        "warm": "Chaleureuse",
+        "authentic": "Authentique",
+        "minimal": "Minimaliste"
+      },
+      "provocative": {
+        "1": "Prudent",
+        "2": "Doux",
+        "3": "Direct",
+        "4": "Tranchant",
+        "5": "Provocateur"
+      },
+      "channels": {
+        "meta": "Meta",
+        "tiktok": "TikTok",
+        "youtube": "YouTube",
+        "google": "Google",
+        "snapchat": "Snapchat",
+        "influencer": "Influenceurs",
+        "other_channel": "Autre"
+      }
+    },
+    "detail": {
+      "spend_range": {
+        "current": "actuel",
+        "planned": "prévu"
+      }
+    },
+    "explain": {
+      "provocative": {
+        "1": "Rien qui puisse choquer qui que ce soit.",
+        "2": "Aimable, avec une touche légère.",
+        "3": "Clair et assuré.",
+        "4": "Bouscule les normes et peut diviser.",
+        "5": "Les affirmations audacieuses et les fortes réactions sont les bienvenues."
+      }
+    }
   }
 }

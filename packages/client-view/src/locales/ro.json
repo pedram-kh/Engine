@@ -256,5 +256,217 @@
     "newComment": "Comentariu nou",
     "badge": "Comentarii la {part}: {count} deschise",
     "show": "Arată această parte în pagină"
+  },
+  "q": {
+    "section": {
+      "business": {
+        "title": "Compania dumneavoastră",
+        "intro": "Cu cine lucrăm în compania dumneavoastră."
+      },
+      "goals": {
+        "title": "Obiective",
+        "intro": "Ce doriți să obțină reclamele."
+      },
+      "audience": {
+        "title": "Public",
+        "intro": "Cine cumpără de la dumneavoastră și de ce."
+      },
+      "voice": {
+        "title": "Vocea brandului",
+        "intro": "Cum trebuie să sune și să arate brandul dumneavoastră."
+      },
+      "product": {
+        "title": "Produs",
+        "intro": "Ce promovăm."
+      },
+      "history": {
+        "title": "Istoricul publicității",
+        "intro": "Ce ați încercat deja."
+      },
+      "proof": {
+        "title": "Dovezi și reguli",
+        "intro": "Ce putem afirma și ce nu."
+      },
+      "access": {
+        "title": "Acces",
+        "intro": "Linkuri și conturi de care avem nevoie pentru a începe."
+      }
+    },
+    "optional": "Opțional",
+    "unit": {
+      "perOrder": "per comandă"
+    },
+    "comments": {
+      "whole": "Această întrebare"
+    },
+    "question": {
+      "contact_primary": {
+        "label": "Cine este persoana de contact principală?"
+      },
+      "signoff_contacts": {
+        "label": "Cine aprobă materialele creative?",
+        "hint": "Până la 5 persoane."
+      },
+      "finance_contact": {
+        "label": "Cine se ocupă de facturi?"
+      },
+      "goal_primary": {
+        "label": "Ce doriți cel mai mult de la această campanie?",
+        "hint": "Alegeți tot ce se potrivește."
+      },
+      "cpa_target": {
+        "label": "Costul țintă per comandă"
+      },
+      "roas_target": {
+        "label": "Rentabilitatea țintă a cheltuielilor publicitare (ROAS)"
+      },
+      "spend_range": {
+        "label": "Cheltuieli publicitare lunare"
+      },
+      "audience_primary": {
+        "label": "Care este publicul principal?"
+      },
+      "audience_secondary": {
+        "label": "Cine altcineva cumpără de la dumneavoastră?"
+      },
+      "pain_point": {
+        "label": "Ce problemă vor să rezolve?"
+      },
+      "emotional_driver": {
+        "label": "Ce simt când cumpără?"
+      },
+      "why_choose": {
+        "label": "De ce vă aleg pe dumneavoastră și nu pe alții?",
+        "hint": "O singură propoziție."
+      },
+      "brand_feel": {
+        "label": "Ce impresie trebuie să dea brandul?",
+        "hint": "Alegeți până la 3 sau adăugați-le pe ale dumneavoastră."
+      },
+      "provocative": {
+        "label": "Cât de provocatoare pot fi reclamele?"
+      },
+      "red_lines": {
+        "label": "Ce nu trebuie să spună sau să arate niciodată reclamele?"
+      },
+      "guidelines_file": {
+        "label": "Ghidul brandului"
+      },
+      "tone_file": {
+        "label": "Document despre tonul comunicării"
+      },
+      "products": {
+        "label": "Ce produse promovăm?"
+      },
+      "core_benefit": {
+        "label": "Care este beneficiul principal?"
+      },
+      "usps": {
+        "label": "Ce vă face diferiți?",
+        "hint": "Titluri scurte, până la 40 de caractere."
+      },
+      "pricing": {
+        "label": "Cum este stabilit prețul?"
+      },
+      "offers": {
+        "label": "Există oferte sau reduceri?"
+      },
+      "objections": {
+        "label": "Ce îi oprește pe oameni să cumpere?",
+        "hint": "Până la 3."
+      },
+      "channels": {
+        "label": "Unde ați făcut publicitate până acum?"
+      },
+      "worked_best": {
+        "label": "Ce a funcționat cel mai bine?"
+      },
+      "not_worked": {
+        "label": "Ce nu a funcționat?"
+      },
+      "biggest_mistake": {
+        "label": "Care este cea mai mare greșeală făcută în publicitate?"
+      },
+      "proof_claims": {
+        "label": "Ce dovezi putem folosi?",
+        "hint": "Recenzii, premii, cifre, studii. Adăugați fișiere dacă aveți."
+      },
+      "legal_constraints": {
+        "label": "Există limite legale pentru afirmații?"
+      },
+      "figma_access": {
+        "label": "Link către fișierele dumneavoastră Figma"
+      },
+      "existing_ads": {
+        "label": "Link către reclamele existente"
+      },
+      "imagery_links": {
+        "label": "Link către fotografiile și videoclipurile dumneavoastră"
+      },
+      "brand_assets_file": {
+        "label": "Materiale de brand (sigle, fonturi, fotografii de produs)"
+      },
+      "meta_account_id": {
+        "label": "ID-ul contului de reclame Meta"
+      },
+      "tiktok_account_id": {
+        "label": "ID-ul contului de reclame TikTok"
+      }
+    },
+    "opt": {
+      "goal_primary": {
+        "sales": "Vânzări",
+        "new_customers": "Clienți noi",
+        "app_installs": "Instalări ale aplicației",
+        "brand_awareness": "Notorietatea brandului"
+      },
+      "spend_range": {
+        "lt_5k": "Sub 5k",
+        "5k_15k": "5k–15k",
+        "15k_50k": "15k–50k",
+        "50k_150k": "50k–150k",
+        "150k_500k": "150k–500k",
+        "gt_500k": "Peste 500k"
+      },
+      "brand_feel": {
+        "bold": "Îndrăzneț",
+        "playful": "Jucăuș",
+        "premium": "Premium",
+        "warm": "Cald",
+        "authentic": "Autentic",
+        "minimal": "Minimalist"
+      },
+      "provocative": {
+        "1": "Sigur",
+        "2": "Blând",
+        "3": "Direct",
+        "4": "Tăios",
+        "5": "Provocator"
+      },
+      "channels": {
+        "meta": "Meta",
+        "tiktok": "TikTok",
+        "youtube": "YouTube",
+        "google": "Google",
+        "snapchat": "Snapchat",
+        "influencer": "Influenceri",
+        "other_channel": "Altele"
+      }
+    },
+    "detail": {
+      "spend_range": {
+        "current": "curent",
+        "planned": "planificat"
+      }
+    },
+    "explain": {
+      "provocative": {
+        "1": "Nimic care ar putea supăra pe cineva.",
+        "2": "Prietenos, cu mână ușoară.",
+        "3": "Clar și încrezător.",
+        "4": "Depășește normele și poate diviza opiniile.",
+        "5": "Afirmațiile îndrăznețe și reacțiile puternice sunt binevenite."
+      }
+    }
   }
 }

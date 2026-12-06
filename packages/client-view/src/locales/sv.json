@@ -256,5 +256,217 @@
     "newComment": "Ny kommentar",
     "badge": "Kommentarer om {part}: {count} öppna",
     "show": "Visa den här delen på sidan"
+  },
+  "q": {
+    "section": {
+      "business": {
+        "title": "Ditt företag",
+        "intro": "Vilka vi arbetar med hos er."
+      },
+      "goals": {
+        "title": "Mål",
+        "intro": "Vad annonserna ska uppnå."
+      },
+      "audience": {
+        "title": "Målgrupp",
+        "intro": "Vem som köper av er och varför."
+      },
+      "voice": {
+        "title": "Varumärkets röst",
+        "intro": "Hur ert varumärke ska låta och se ut."
+      },
+      "product": {
+        "title": "Produkt",
+        "intro": "Vad vi gör reklam för."
+      },
+      "history": {
+        "title": "Annonshistorik",
+        "intro": "Vad ni redan har provat."
+      },
+      "proof": {
+        "title": "Belägg och regler",
+        "intro": "Vad vi får påstå och inte påstå."
+      },
+      "access": {
+        "title": "Åtkomst",
+        "intro": "Länkar och konton vi behöver för att komma igång."
+      }
+    },
+    "optional": "Valfritt",
+    "unit": {
+      "perOrder": "per beställning"
+    },
+    "comments": {
+      "whole": "Den här frågan"
+    },
+    "question": {
+      "contact_primary": {
+        "label": "Vem är er huvudkontakt?"
+      },
+      "signoff_contacts": {
+        "label": "Vem godkänner kreativt material?",
+        "hint": "Upp till 5 personer."
+      },
+      "finance_contact": {
+        "label": "Vem hanterar fakturor?"
+      },
+      "goal_primary": {
+        "label": "Vad vill ni helst uppnå med kampanjen?",
+        "hint": "Välj allt som stämmer."
+      },
+      "cpa_target": {
+        "label": "Målkostnad per beställning"
+      },
+      "roas_target": {
+        "label": "Målavkastning på annonsutgifter (ROAS)"
+      },
+      "spend_range": {
+        "label": "Månatlig annonsbudget"
+      },
+      "audience_primary": {
+        "label": "Vem är er huvudmålgrupp?"
+      },
+      "audience_secondary": {
+        "label": "Vem mer köper av er?"
+      },
+      "pain_point": {
+        "label": "Vilket problem vill de få löst?"
+      },
+      "emotional_driver": {
+        "label": "Vad känner de när de köper?"
+      },
+      "why_choose": {
+        "label": "Varför väljer de er framför andra?",
+        "hint": "En mening."
+      },
+      "brand_feel": {
+        "label": "Hur ska varumärket kännas?",
+        "hint": "Välj upp till 3 eller lägg till egna."
+      },
+      "provocative": {
+        "label": "Hur provocerande får annonserna vara?"
+      },
+      "red_lines": {
+        "label": "Vad får annonserna aldrig säga eller visa?"
+      },
+      "guidelines_file": {
+        "label": "Varumärkesriktlinjer"
+      },
+      "tone_file": {
+        "label": "Dokument om tonalitet"
+      },
+      "products": {
+        "label": "Vilka produkter gör vi reklam för?"
+      },
+      "core_benefit": {
+        "label": "Vad är huvudfördelen?"
+      },
+      "usps": {
+        "label": "Vad skiljer er från andra?",
+        "hint": "Korta titlar, högst 40 tecken."
+      },
+      "pricing": {
+        "label": "Hur är det prissatt?"
+      },
+      "offers": {
+        "label": "Finns det erbjudanden eller rabatter?"
+      },
+      "objections": {
+        "label": "Vad hindrar människor från att köpa?",
+        "hint": "Upp till 3."
+      },
+      "channels": {
+        "label": "Var har ni annonserat tidigare?"
+      },
+      "worked_best": {
+        "label": "Vad har fungerat bäst?"
+      },
+      "not_worked": {
+        "label": "Vad har inte fungerat?"
+      },
+      "biggest_mistake": {
+        "label": "Vilket är det största misstaget ni gjort med annonser?"
+      },
+      "proof_claims": {
+        "label": "Vilka belägg kan vi använda?",
+        "hint": "Recensioner, priser, siffror, studier. Lägg till filer om ni har."
+      },
+      "legal_constraints": {
+        "label": "Finns det juridiska gränser för påståenden?"
+      },
+      "figma_access": {
+        "label": "Länk till era Figma-filer"
+      },
+      "existing_ads": {
+        "label": "Länk till era befintliga annonser"
+      },
+      "imagery_links": {
+        "label": "Länk till era foton och videor"
+      },
+      "brand_assets_file": {
+        "label": "Varumärkesmaterial (logotyper, typsnitt, produktbilder)"
+      },
+      "meta_account_id": {
+        "label": "Meta-annonskonto-ID"
+      },
+      "tiktok_account_id": {
+        "label": "TikTok-annonskonto-ID"
+      }
+    },
+    "opt": {
+      "goal_primary": {
+        "sales": "Försäljning",
+        "new_customers": "Nya kunder",
+        "app_installs": "Appinstallationer",
+        "brand_awareness": "Varumärkeskännedom"
+      },
+      "spend_range": {
+        "lt_5k": "Under 5k",
+        "5k_15k": "5k till 15k",
+        "15k_50k": "15k till 50k",
+        "50k_150k": "50k till 150k",
+        "150k_500k": "150k till 500k",
+        "gt_500k": "Över 500k"
+      },
+      "brand_feel": {
+        "bold": "Djärv",
+        "playful": "Lekfull",
+        "premium": "Premium",
+        "warm": "Varm",
+        "authentic": "Autentisk",
+        "minimal": "Minimalistisk"
+      },
+      "provocative": {
+        "1": "Trygg",
+        "2": "Mild",
+        "3": "Rak",
+        "4": "Kantig",
+        "5": "Provokativ"
+      },
+      "channels": {
+        "meta": "Meta",
+        "tiktok": "TikTok",
+        "youtube": "YouTube",
+        "google": "Google",
+        "snapchat": "Snapchat",
+        "influencer": "Influencers",
+        "other_channel": "Annat"
+      }
+    },
+    "detail": {
+      "spend_range": {
+        "current": "nuvarande",
+        "planned": "planerad"
+      }
+    },
+    "explain": {
+      "provocative": {
+        "1": "Inget som kan stöta någon.",
+        "2": "Vänlig, med lätt hand.",
+        "3": "Tydlig och självsäker.",
+        "4": "Utmanar normer och kan dela åsikter.",
+        "5": "Djärva påståenden och starka reaktioner är välkomna."
+      }
+    }
   }
 }

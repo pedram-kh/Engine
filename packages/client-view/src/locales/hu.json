@@ -256,5 +256,217 @@
     "newComment": "Új megjegyzés",
     "badge": "Megjegyzések: {part}, {count} nyitott",
     "show": "A rész megmutatása az oldalon"
+  },
+  "q": {
+    "section": {
+      "business": {
+        "title": "Az Ön cége",
+        "intro": "Kikkel dolgozunk együtt a cégénél."
+      },
+      "goals": {
+        "title": "Célok",
+        "intro": "Mit érjenek el a hirdetések."
+      },
+      "audience": {
+        "title": "Közönség",
+        "intro": "Ki vásárol Önöknél és miért."
+      },
+      "voice": {
+        "title": "A márka hangja",
+        "intro": "Hogyan szóljon és nézzen ki a márkájuk."
+      },
+      "product": {
+        "title": "Termék",
+        "intro": "Mit hirdetünk."
+      },
+      "history": {
+        "title": "Hirdetési előzmények",
+        "intro": "Mit próbáltak már ki."
+      },
+      "proof": {
+        "title": "Bizonyítékok és szabályok",
+        "intro": "Mit állíthatunk, és mit nem."
+      },
+      "access": {
+        "title": "Hozzáférések",
+        "intro": "A kezdéshez szükséges linkek és fiókok."
+      }
+    },
+    "optional": "Nem kötelező",
+    "unit": {
+      "perOrder": "rendelésenként"
+    },
+    "comments": {
+      "whole": "Ez a kérdés"
+    },
+    "question": {
+      "contact_primary": {
+        "label": "Ki a fő kapcsolattartójuk?"
+      },
+      "signoff_contacts": {
+        "label": "Ki hagyja jóvá a kreatívokat?",
+        "hint": "Legfeljebb 5 személy."
+      },
+      "finance_contact": {
+        "label": "Ki intézi a számlákat?"
+      },
+      "goal_primary": {
+        "label": "Mit szeretnének leginkább ettől a kampánytól?",
+        "hint": "Jelölje meg az összes megfelelőt."
+      },
+      "cpa_target": {
+        "label": "Célköltség rendelésenként"
+      },
+      "roas_target": {
+        "label": "Célzott hirdetési megtérülés (ROAS)"
+      },
+      "spend_range": {
+        "label": "Havi hirdetési költés"
+      },
+      "audience_primary": {
+        "label": "Kik a fő célközönségük?"
+      },
+      "audience_secondary": {
+        "label": "Ki vásárol még Önöktől?"
+      },
+      "pain_point": {
+        "label": "Milyen problémát szeretnének megoldani?"
+      },
+      "emotional_driver": {
+        "label": "Mit éreznek vásárláskor?"
+      },
+      "why_choose": {
+        "label": "Miért Önöket választják másokkal szemben?",
+        "hint": "Egy mondat."
+      },
+      "brand_feel": {
+        "label": "Milyennek kell lennie a márka hangulatának?",
+        "hint": "Legfeljebb 3-at válasszon, vagy adjon hozzá sajátot."
+      },
+      "provocative": {
+        "label": "Mennyire lehetnek provokatívak a hirdetések?"
+      },
+      "red_lines": {
+        "label": "Mit nem mondhatnak és mutathatnak soha a hirdetések?"
+      },
+      "guidelines_file": {
+        "label": "Márkairányelvek"
+      },
+      "tone_file": {
+        "label": "Hangnemi útmutató dokumentum"
+      },
+      "products": {
+        "label": "Mely termékeket hirdetjük?"
+      },
+      "core_benefit": {
+        "label": "Mi a fő előny?"
+      },
+      "usps": {
+        "label": "Mi tesz Önöket mássá?",
+        "hint": "Rövid címek, legfeljebb 40 karakter."
+      },
+      "pricing": {
+        "label": "Hogyan árazzák?"
+      },
+      "offers": {
+        "label": "Vannak ajánlatok vagy kedvezmények?"
+      },
+      "objections": {
+        "label": "Mi tartja vissza az embereket a vásárlástól?",
+        "hint": "Legfeljebb 3."
+      },
+      "channels": {
+        "label": "Hol hirdettek eddig?"
+      },
+      "worked_best": {
+        "label": "Mi működött a legjobban?"
+      },
+      "not_worked": {
+        "label": "Mi nem működött?"
+      },
+      "biggest_mistake": {
+        "label": "Mi volt a legnagyobb hiba, amit a hirdetésekkel elkövettek?"
+      },
+      "proof_claims": {
+        "label": "Milyen bizonyítékokat használhatunk?",
+        "hint": "Vélemények, díjak, számok, tanulmányok. Csatoljon fájlokat, ha vannak."
+      },
+      "legal_constraints": {
+        "label": "Vannak jogi korlátok az állításokra?"
+      },
+      "figma_access": {
+        "label": "Link a Figma-fájlokhoz"
+      },
+      "existing_ads": {
+        "label": "Link a meglévő hirdetésekhez"
+      },
+      "imagery_links": {
+        "label": "Link a fotókhoz és videókhoz"
+      },
+      "brand_assets_file": {
+        "label": "Márkaanyagok (logók, betűtípusok, termékfotók)"
+      },
+      "meta_account_id": {
+        "label": "Meta hirdetési fiók azonosítója"
+      },
+      "tiktok_account_id": {
+        "label": "TikTok hirdetési fiók azonosítója"
+      }
+    },
+    "opt": {
+      "goal_primary": {
+        "sales": "Értékesítés",
+        "new_customers": "Új ügyfelek",
+        "app_installs": "Alkalmazástelepítések",
+        "brand_awareness": "Márkaismertség"
+      },
+      "spend_range": {
+        "lt_5k": "5k alatt",
+        "5k_15k": "5k–15k",
+        "15k_50k": "15k–50k",
+        "50k_150k": "50k–150k",
+        "150k_500k": "150k–500k",
+        "gt_500k": "500k felett"
+      },
+      "brand_feel": {
+        "bold": "Merész",
+        "playful": "Játékos",
+        "premium": "Prémium",
+        "warm": "Meleg",
+        "authentic": "Hiteles",
+        "minimal": "Minimalista"
+      },
+      "provocative": {
+        "1": "Biztonságos",
+        "2": "Szelíd",
+        "3": "Egyenes",
+        "4": "Éles",
+        "5": "Provokatív"
+      },
+      "channels": {
+        "meta": "Meta",
+        "tiktok": "TikTok",
+        "youtube": "YouTube",
+        "google": "Google",
+        "snapchat": "Snapchat",
+        "influencer": "Influenszerek",
+        "other_channel": "Egyéb"
+      }
+    },
+    "detail": {
+      "spend_range": {
+        "current": "jelenlegi",
+        "planned": "tervezett"
+      }
+    },
+    "explain": {
+      "provocative": {
+        "1": "Semmi, ami bárkit felháboríthatna.",
+        "2": "Barátságos, könnyed hangvételű.",
+        "3": "Világos és magabiztos.",
+        "4": "Feszegeti a normákat, megoszthatja a véleményeket.",
+        "5": "A merész állítások és az erős reakciók is jöhetnek."
+      }
+    }
   }
 }

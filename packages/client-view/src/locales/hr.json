@@ -256,5 +256,217 @@
     "newComment": "Novi komentar",
     "badge": "Komentari na {part}: {count} otvorenih",
     "show": "Prikaži ovaj dio na stranici"
+  },
+  "q": {
+    "section": {
+      "business": {
+        "title": "Vaša tvrtka",
+        "intro": "S kim surađujemo u vašoj tvrtki."
+      },
+      "goals": {
+        "title": "Ciljevi",
+        "intro": "Što želite postići oglasima."
+      },
+      "audience": {
+        "title": "Publika",
+        "intro": "Tko kupuje od vas i zašto."
+      },
+      "voice": {
+        "title": "Glas marke",
+        "intro": "Kako vaša marka treba zvučati i izgledati."
+      },
+      "product": {
+        "title": "Proizvod",
+        "intro": "Što oglašavamo."
+      },
+      "history": {
+        "title": "Povijest oglašavanja",
+        "intro": "Što ste već isprobali."
+      },
+      "proof": {
+        "title": "Dokazi i pravila",
+        "intro": "Što smijemo tvrditi, a što ne."
+      },
+      "access": {
+        "title": "Pristup",
+        "intro": "Poveznice i računi koji su nam potrebni za početak."
+      }
+    },
+    "optional": "Neobavezno",
+    "unit": {
+      "perOrder": "po narudžbi"
+    },
+    "comments": {
+      "whole": "Ovo pitanje"
+    },
+    "question": {
+      "contact_primary": {
+        "label": "Tko je vaš glavni kontakt?"
+      },
+      "signoff_contacts": {
+        "label": "Tko odobrava kreativu?",
+        "hint": "Do 5 osoba."
+      },
+      "finance_contact": {
+        "label": "Tko rješava račune?"
+      },
+      "goal_primary": {
+        "label": "Što najviše želite od ove kampanje?",
+        "hint": "Odaberite sve što vrijedi."
+      },
+      "cpa_target": {
+        "label": "Ciljni trošak po narudžbi"
+      },
+      "roas_target": {
+        "label": "Ciljani povrat oglašivačkih troškova (ROAS)"
+      },
+      "spend_range": {
+        "label": "Mjesečni oglašivački proračun"
+      },
+      "audience_primary": {
+        "label": "Tko je vaša glavna publika?"
+      },
+      "audience_secondary": {
+        "label": "Tko još kupuje od vas?"
+      },
+      "pain_point": {
+        "label": "Koji problem žele riješiti?"
+      },
+      "emotional_driver": {
+        "label": "Što osjećaju kad kupuju?"
+      },
+      "why_choose": {
+        "label": "Zašto biraju vas, a ne druge?",
+        "hint": "Jedna rečenica."
+      },
+      "brand_feel": {
+        "label": "Kakav dojam marka treba ostavljati?",
+        "hint": "Odaberite do 3 ili dodajte svoje."
+      },
+      "provocative": {
+        "label": "Koliko provokativni smiju biti oglasi?"
+      },
+      "red_lines": {
+        "label": "Što oglasi nikada ne smiju reći ili pokazati?"
+      },
+      "guidelines_file": {
+        "label": "Smjernice marke"
+      },
+      "tone_file": {
+        "label": "Dokument o tonu komunikacije"
+      },
+      "products": {
+        "label": "Koje proizvode oglašavamo?"
+      },
+      "core_benefit": {
+        "label": "Koja je glavna korist?"
+      },
+      "usps": {
+        "label": "Što vas čini drukčijima?",
+        "hint": "Kratki naslovi, do 40 znakova."
+      },
+      "pricing": {
+        "label": "Kako je određena cijena?"
+      },
+      "offers": {
+        "label": "Ima li ponuda ili popusta?"
+      },
+      "objections": {
+        "label": "Što ljude sprječava da kupe?",
+        "hint": "Do 3."
+      },
+      "channels": {
+        "label": "Gdje ste se dosad oglašavali?"
+      },
+      "worked_best": {
+        "label": "Što je najbolje funkcioniralo?"
+      },
+      "not_worked": {
+        "label": "Što nije funkcioniralo?"
+      },
+      "biggest_mistake": {
+        "label": "Koja je vaša najveća pogreška u oglašavanju?"
+      },
+      "proof_claims": {
+        "label": "Koje dokaze možemo koristiti?",
+        "hint": "Recenzije, nagrade, brojke, studije. Dodajte datoteke ako ih imate."
+      },
+      "legal_constraints": {
+        "label": "Postoje li pravna ograničenja za tvrdnje?"
+      },
+      "figma_access": {
+        "label": "Poveznica na vaše Figma datoteke"
+      },
+      "existing_ads": {
+        "label": "Poveznica na vaše postojeće oglase"
+      },
+      "imagery_links": {
+        "label": "Poveznica na vaše fotografije i videozapise"
+      },
+      "brand_assets_file": {
+        "label": "Materijali marke (logotipi, fontovi, fotografije proizvoda)"
+      },
+      "meta_account_id": {
+        "label": "ID oglasnog računa na Meti"
+      },
+      "tiktok_account_id": {
+        "label": "ID oglasnog računa na TikToku"
+      }
+    },
+    "opt": {
+      "goal_primary": {
+        "sales": "Prodaja",
+        "new_customers": "Novi kupci",
+        "app_installs": "Instalacije aplikacije",
+        "brand_awareness": "Prepoznatljivost marke"
+      },
+      "spend_range": {
+        "lt_5k": "Ispod 5k",
+        "5k_15k": "5k do 15k",
+        "15k_50k": "15k do 50k",
+        "50k_150k": "50k do 150k",
+        "150k_500k": "150k do 500k",
+        "gt_500k": "Iznad 500k"
+      },
+      "brand_feel": {
+        "bold": "Hrabra",
+        "playful": "Razigrana",
+        "premium": "Premium",
+        "warm": "Topla",
+        "authentic": "Autentična",
+        "minimal": "Minimalistička"
+      },
+      "provocative": {
+        "1": "Sigurna",
+        "2": "Blaga",
+        "3": "Izravna",
+        "4": "Oštra",
+        "5": "Provokativna"
+      },
+      "channels": {
+        "meta": "Meta",
+        "tiktok": "TikTok",
+        "youtube": "YouTube",
+        "google": "Google",
+        "snapchat": "Snapchat",
+        "influencer": "Influenceri",
+        "other_channel": "Ostalo"
+      }
+    },
+    "detail": {
+      "spend_range": {
+        "current": "trenutni",
+        "planned": "planirani"
+      }
+    },
+    "explain": {
+      "provocative": {
+        "1": "Ništa što bi nekoga moglo uvrijediti.",
+        "2": "Prijateljski, s laganim tonom.",
+        "3": "Jasno i samouvjereno.",
+        "4": "Pomiče granice i može podijeliti mišljenja.",
+        "5": "Hrabre tvrdnje i snažne reakcije dobrodošle su."
+      }
+    }
   }
 }

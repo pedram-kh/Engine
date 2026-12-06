@@ -256,5 +256,217 @@
     "newComment": "Novo comentário",
     "badge": "Comentários sobre {part}: {count} em aberto",
     "show": "Mostrar esta parte na página"
+  },
+  "q": {
+    "section": {
+      "business": {
+        "title": "A sua empresa",
+        "intro": "Com quem trabalhamos na sua empresa."
+      },
+      "goals": {
+        "title": "Objetivos",
+        "intro": "O que quer alcançar com os anúncios."
+      },
+      "audience": {
+        "title": "Público",
+        "intro": "Quem lhe compra e porquê."
+      },
+      "voice": {
+        "title": "Voz da marca",
+        "intro": "Como a sua marca deve soar e parecer."
+      },
+      "product": {
+        "title": "Produto",
+        "intro": "O que vamos anunciar."
+      },
+      "history": {
+        "title": "Histórico de publicidade",
+        "intro": "O que já experimentou."
+      },
+      "proof": {
+        "title": "Provas e regras",
+        "intro": "O que podemos afirmar e o que não podemos."
+      },
+      "access": {
+        "title": "Acessos",
+        "intro": "Ligações e contas de que precisamos para começar."
+      }
+    },
+    "optional": "Opcional",
+    "unit": {
+      "perOrder": "por encomenda"
+    },
+    "comments": {
+      "whole": "Esta pergunta"
+    },
+    "question": {
+      "contact_primary": {
+        "label": "Quem é o seu contacto principal?"
+      },
+      "signoff_contacts": {
+        "label": "Quem aprova o material criativo?",
+        "hint": "Até 5 pessoas."
+      },
+      "finance_contact": {
+        "label": "Quem trata das faturas?"
+      },
+      "goal_primary": {
+        "label": "O que quer sobretudo desta campanha?",
+        "hint": "Escolha tudo o que se aplica."
+      },
+      "cpa_target": {
+        "label": "Custo alvo por encomenda"
+      },
+      "roas_target": {
+        "label": "Retorno alvo do investimento publicitário (ROAS)"
+      },
+      "spend_range": {
+        "label": "Investimento publicitário mensal"
+      },
+      "audience_primary": {
+        "label": "Quem é o seu público principal?"
+      },
+      "audience_secondary": {
+        "label": "Quem mais lhe compra?"
+      },
+      "pain_point": {
+        "label": "Que problema querem resolver?"
+      },
+      "emotional_driver": {
+        "label": "O que sentem ao comprar?"
+      },
+      "why_choose": {
+        "label": "Porque o escolhem a si e não a outros?",
+        "hint": "Uma frase."
+      },
+      "brand_feel": {
+        "label": "Que sensação deve transmitir a marca?",
+        "hint": "Escolha até 3 ou acrescente as suas."
+      },
+      "provocative": {
+        "label": "Quão provocadores podem ser os anúncios?"
+      },
+      "red_lines": {
+        "label": "O que os anúncios nunca devem dizer ou mostrar?"
+      },
+      "guidelines_file": {
+        "label": "Diretrizes da marca"
+      },
+      "tone_file": {
+        "label": "Documento de tom de voz"
+      },
+      "products": {
+        "label": "Que produtos vamos anunciar?"
+      },
+      "core_benefit": {
+        "label": "Qual é o principal benefício?"
+      },
+      "usps": {
+        "label": "O que o torna diferente?",
+        "hint": "Títulos curtos, até 40 caracteres."
+      },
+      "pricing": {
+        "label": "Qual é o preço?"
+      },
+      "offers": {
+        "label": "Há ofertas ou descontos?"
+      },
+      "objections": {
+        "label": "O que impede as pessoas de comprar?",
+        "hint": "Até 3."
+      },
+      "channels": {
+        "label": "Onde já anunciou?"
+      },
+      "worked_best": {
+        "label": "O que funcionou melhor?"
+      },
+      "not_worked": {
+        "label": "O que não funcionou?"
+      },
+      "biggest_mistake": {
+        "label": "Qual foi o maior erro que cometeu com anúncios?"
+      },
+      "proof_claims": {
+        "label": "Que provas podemos usar?",
+        "hint": "Avaliações, prémios, números, estudos. Junte ficheiros, se os tiver."
+      },
+      "legal_constraints": {
+        "label": "Há limites legais para as afirmações?"
+      },
+      "figma_access": {
+        "label": "Ligação para os seus ficheiros Figma"
+      },
+      "existing_ads": {
+        "label": "Ligação para os seus anúncios atuais"
+      },
+      "imagery_links": {
+        "label": "Ligação para as suas fotos e vídeos"
+      },
+      "brand_assets_file": {
+        "label": "Materiais da marca (logótipos, tipos de letra, fotos do produto)"
+      },
+      "meta_account_id": {
+        "label": "ID da conta de anúncios Meta"
+      },
+      "tiktok_account_id": {
+        "label": "ID da conta de anúncios TikTok"
+      }
+    },
+    "opt": {
+      "goal_primary": {
+        "sales": "Vendas",
+        "new_customers": "Novos clientes",
+        "app_installs": "Instalações da app",
+        "brand_awareness": "Notoriedade da marca"
+      },
+      "spend_range": {
+        "lt_5k": "Menos de 5k",
+        "5k_15k": "5k a 15k",
+        "15k_50k": "15k a 50k",
+        "50k_150k": "50k a 150k",
+        "150k_500k": "150k a 500k",
+        "gt_500k": "Mais de 500k"
+      },
+      "brand_feel": {
+        "bold": "Ousada",
+        "playful": "Divertida",
+        "premium": "Premium",
+        "warm": "Calorosa",
+        "authentic": "Autêntica",
+        "minimal": "Minimalista"
+      },
+      "provocative": {
+        "1": "Segura",
+        "2": "Suave",
+        "3": "Direta",
+        "4": "Arrojada",
+        "5": "Provocadora"
+      },
+      "channels": {
+        "meta": "Meta",
+        "tiktok": "TikTok",
+        "youtube": "YouTube",
+        "google": "Google",
+        "snapchat": "Snapchat",
+        "influencer": "Influenciadores",
+        "other_channel": "Outro"
+      }
+    },
+    "detail": {
+      "spend_range": {
+        "current": "atual",
+        "planned": "previsto"
+      }
+    },
+    "explain": {
+      "provocative": {
+        "1": "Nada que possa incomodar alguém.",
+        "2": "Simpática, com toque leve.",
+        "3": "Clara e confiante.",
+        "4": "Quebra normas e pode dividir opiniões.",
+        "5": "Afirmações ousadas e reações fortes são bem-vindas."
+      }
+    }
   }
 }

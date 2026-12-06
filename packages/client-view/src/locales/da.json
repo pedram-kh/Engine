@@ -256,5 +256,217 @@
     "newComment": "Ny kommentar",
     "badge": "Kommentarer til {part}: {count} åbne",
     "show": "Vis denne del på siden"
+  },
+  "q": {
+    "section": {
+      "business": {
+        "title": "Din virksomhed",
+        "intro": "Hvem vi arbejder med hos jer."
+      },
+      "goals": {
+        "title": "Mål",
+        "intro": "Hvad annoncerne skal opnå."
+      },
+      "audience": {
+        "title": "Målgruppe",
+        "intro": "Hvem der køber hos jer, og hvorfor."
+      },
+      "voice": {
+        "title": "Brandets stemme",
+        "intro": "Hvordan jeres brand skal lyde og se ud."
+      },
+      "product": {
+        "title": "Produkt",
+        "intro": "Hvad vi annoncerer for."
+      },
+      "history": {
+        "title": "Annoncehistorik",
+        "intro": "Hvad I allerede har prøvet."
+      },
+      "proof": {
+        "title": "Dokumentation og regler",
+        "intro": "Hvad vi må påstå, og hvad vi ikke må."
+      },
+      "access": {
+        "title": "Adgang",
+        "intro": "Links og konti, vi skal bruge for at komme i gang."
+      }
+    },
+    "optional": "Valgfrit",
+    "unit": {
+      "perOrder": "pr. ordre"
+    },
+    "comments": {
+      "whole": "Dette spørgsmål"
+    },
+    "question": {
+      "contact_primary": {
+        "label": "Hvem er jeres hovedkontakt?"
+      },
+      "signoff_contacts": {
+        "label": "Hvem godkender det kreative?",
+        "hint": "Op til 5 personer."
+      },
+      "finance_contact": {
+        "label": "Hvem håndterer fakturaer?"
+      },
+      "goal_primary": {
+        "label": "Hvad ønsker I mest af denne kampagne?",
+        "hint": "Vælg alt, der passer."
+      },
+      "cpa_target": {
+        "label": "Målpris pr. ordre"
+      },
+      "roas_target": {
+        "label": "Målsat afkast af annonceforbrug (ROAS)"
+      },
+      "spend_range": {
+        "label": "Månedligt annoncebudget"
+      },
+      "audience_primary": {
+        "label": "Hvem er jeres hovedmålgruppe?"
+      },
+      "audience_secondary": {
+        "label": "Hvem køber ellers hos jer?"
+      },
+      "pain_point": {
+        "label": "Hvilket problem vil de have løst?"
+      },
+      "emotional_driver": {
+        "label": "Hvad føler de, når de køber?"
+      },
+      "why_choose": {
+        "label": "Hvorfor vælger de jer frem for andre?",
+        "hint": "Én sætning."
+      },
+      "brand_feel": {
+        "label": "Hvordan skal brandet føles?",
+        "hint": "Vælg op til 3, eller tilføj egne."
+      },
+      "provocative": {
+        "label": "Hvor provokerende må annoncerne være?"
+      },
+      "red_lines": {
+        "label": "Hvad må annoncerne aldrig sige eller vise?"
+      },
+      "guidelines_file": {
+        "label": "Brandretningslinjer"
+      },
+      "tone_file": {
+        "label": "Dokument om tone of voice"
+      },
+      "products": {
+        "label": "Hvilke produkter annoncerer vi for?"
+      },
+      "core_benefit": {
+        "label": "Hvad er hovedfordelen?"
+      },
+      "usps": {
+        "label": "Hvad gør jer anderledes?",
+        "hint": "Korte titler, op til 40 tegn."
+      },
+      "pricing": {
+        "label": "Hvordan er det prissat?"
+      },
+      "offers": {
+        "label": "Er der tilbud eller rabatter?"
+      },
+      "objections": {
+        "label": "Hvad afholder folk fra at købe?",
+        "hint": "Op til 3."
+      },
+      "channels": {
+        "label": "Hvor har I annonceret før?"
+      },
+      "worked_best": {
+        "label": "Hvad har virket bedst?"
+      },
+      "not_worked": {
+        "label": "Hvad har ikke virket?"
+      },
+      "biggest_mistake": {
+        "label": "Hvad er den største fejl, I har begået med annoncer?"
+      },
+      "proof_claims": {
+        "label": "Hvilken dokumentation kan vi bruge?",
+        "hint": "Anmeldelser, priser, tal, undersøgelser. Tilføj filer, hvis I har dem."
+      },
+      "legal_constraints": {
+        "label": "Er der juridiske grænser for påstande?"
+      },
+      "figma_access": {
+        "label": "Link til jeres Figma-filer"
+      },
+      "existing_ads": {
+        "label": "Link til jeres eksisterende annoncer"
+      },
+      "imagery_links": {
+        "label": "Link til jeres fotos og videoer"
+      },
+      "brand_assets_file": {
+        "label": "Brandmateriale (logoer, skrifttyper, produktfotos)"
+      },
+      "meta_account_id": {
+        "label": "Meta-annoncekonto-ID"
+      },
+      "tiktok_account_id": {
+        "label": "TikTok-annoncekonto-ID"
+      }
+    },
+    "opt": {
+      "goal_primary": {
+        "sales": "Salg",
+        "new_customers": "Nye kunder",
+        "app_installs": "App-installationer",
+        "brand_awareness": "Brandkendskab"
+      },
+      "spend_range": {
+        "lt_5k": "Under 5k",
+        "5k_15k": "5k til 15k",
+        "15k_50k": "15k til 50k",
+        "50k_150k": "50k til 150k",
+        "150k_500k": "150k til 500k",
+        "gt_500k": "Over 500k"
+      },
+      "brand_feel": {
+        "bold": "Modig",
+        "playful": "Legende",
+        "premium": "Premium",
+        "warm": "Varm",
+        "authentic": "Autentisk",
+        "minimal": "Minimalistisk"
+      },
+      "provocative": {
+        "1": "Sikker",
+        "2": "Blid",
+        "3": "Direkte",
+        "4": "Skarp",
+        "5": "Provokerende"
+      },
+      "channels": {
+        "meta": "Meta",
+        "tiktok": "TikTok",
+        "youtube": "YouTube",
+        "google": "Google",
+        "snapchat": "Snapchat",
+        "influencer": "Influencere",
+        "other_channel": "Andet"
+      }
+    },
+    "detail": {
+      "spend_range": {
+        "current": "nuværende",
+        "planned": "planlagt"
+      }
+    },
+    "explain": {
+      "provocative": {
+        "1": "Intet, der kan støde nogen.",
+        "2": "Venlig med let hånd.",
+        "3": "Klar og selvsikker.",
+        "4": "Udfordrer normer og kan splitte meninger.",
+        "5": "Modige påstande og stærke reaktioner er velkomne."
+      }
+    }
   }
 }

@@ -256,5 +256,217 @@
     "newComment": "Trácht nua",
     "badge": "Tuairimí ar {part}: {count} oscailte",
     "show": "Taispeáin an chuid seo ar an leathanach"
+  },
+  "q": {
+    "section": {
+      "business": {
+        "title": "Do ghnólacht",
+        "intro": "Cé leo a n-oibrímid i do ghnólacht."
+      },
+      "goals": {
+        "title": "Spriocanna",
+        "intro": "Cad ba mhaith leat a bhaint amach leis na fógraí."
+      },
+      "audience": {
+        "title": "Lucht féachana",
+        "intro": "Cé a cheannaíonn uait agus cén fáth."
+      },
+      "voice": {
+        "title": "Guth an bhranda",
+        "intro": "Conas ba cheart do bhranda a bheith ar chlos agus le feiceáil."
+      },
+      "product": {
+        "title": "Táirge",
+        "intro": "Cad atá á fhógairt againn."
+      },
+      "history": {
+        "title": "Stair fógraíochta",
+        "intro": "Cad atá triailte agat cheana."
+      },
+      "proof": {
+        "title": "Fianaise agus rialacha",
+        "intro": "Cad is féidir linn a éileamh agus cad nach féidir."
+      },
+      "access": {
+        "title": "Rochtain",
+        "intro": "Naisc agus cuntais atá ag teastáil uainn le tosú."
+      }
+    },
+    "optional": "Roghnach",
+    "unit": {
+      "perOrder": "in aghaidh an ordaithe"
+    },
+    "comments": {
+      "whole": "An cheist seo"
+    },
+    "question": {
+      "contact_primary": {
+        "label": "Cé hé do phríomhchumarsáid?"
+      },
+      "signoff_contacts": {
+        "label": "Cé a cheadaíonn an ábhar cruthaitheach?",
+        "hint": "Suas le 5 dhuine."
+      },
+      "finance_contact": {
+        "label": "Cé a láimhseálann sonraisc?"
+      },
+      "goal_primary": {
+        "label": "Cad ba mhaith leat is mó ón fheachtas seo?",
+        "hint": "Roghnaigh gach rud a bhaineann."
+      },
+      "cpa_target": {
+        "label": "Sprioc-chostas in aghaidh an ordaithe"
+      },
+      "roas_target": {
+        "label": "Sprioc-fhilleadh ar chaiteachas fógraíochta (ROAS)"
+      },
+      "spend_range": {
+        "label": "Caiteachas míosúil fógraíochta"
+      },
+      "audience_primary": {
+        "label": "Cé hé do phríomhlucht féachana?"
+      },
+      "audience_secondary": {
+        "label": "Cé eile a cheannaíonn uait?"
+      },
+      "pain_point": {
+        "label": "Cén fhadhb ba mhaith leo a réiteach?"
+      },
+      "emotional_driver": {
+        "label": "Cad a mhothaíonn siad nuair a cheannaíonn siad?"
+      },
+      "why_choose": {
+        "label": "Cén fáth a roghnaíonn siad thusa seachas daoine eile?",
+        "hint": "Abairt amháin."
+      },
+      "brand_feel": {
+        "label": "Conas ba cheart don bhranda mothú?",
+        "hint": "Roghnaigh suas le 3 nó cuir do cheann féin leis."
+      },
+      "provocative": {
+        "label": "Cé chomh spreagúil agus is féidir leis na fógraí a bheith?"
+      },
+      "red_lines": {
+        "label": "Cad nár cheart do na fógraí a rá nó a thaispeáint choíche?"
+      },
+      "guidelines_file": {
+        "label": "Treoirlínte brandála"
+      },
+      "tone_file": {
+        "label": "Doiciméad ar ton gutha"
+      },
+      "products": {
+        "label": "Cad iad na táirgí atá á bhfógairt againn?"
+      },
+      "core_benefit": {
+        "label": "Cad é an phríomhthairbhe?"
+      },
+      "usps": {
+        "label": "Cad a chuireann difriúil thú?",
+        "hint": "Teidil ghearra, suas le 40 carachtar."
+      },
+      "pricing": {
+        "label": "Conas a phraghsáiltear é?"
+      },
+      "offers": {
+        "label": "An bhfuil tairiscintí nó lascainí ann?"
+      },
+      "objections": {
+        "label": "Cad a choscann daoine ó cheannach?",
+        "hint": "Suas le 3."
+      },
+      "channels": {
+        "label": "Cá bhfuil fógraíocht déanta agat roimhe seo?"
+      },
+      "worked_best": {
+        "label": "Cad a d'oibrigh is fearr?"
+      },
+      "not_worked": {
+        "label": "Cad nár oibrigh?"
+      },
+      "biggest_mistake": {
+        "label": "Cad é an botún is mó a rinne tú le fógraí?"
+      },
+      "proof_claims": {
+        "label": "Cén fhianaise is féidir linn a úsáid?",
+        "hint": "Léirmheasanna, duaiseanna, uimhreacha, staidéir. Cuir comhaid leis má tá siad agat."
+      },
+      "legal_constraints": {
+        "label": "An bhfuil teorainneacha dlíthiúla ar éilimh?"
+      },
+      "figma_access": {
+        "label": "Nasc le do chomhaid Figma"
+      },
+      "existing_ads": {
+        "label": "Nasc le do chuid fógraí atá ann cheana"
+      },
+      "imagery_links": {
+        "label": "Nasc le do ghrianghraif agus físeáin"
+      },
+      "brand_assets_file": {
+        "label": "Sócmhainní brandála (lógónna, clónna, grianghraif táirge)"
+      },
+      "meta_account_id": {
+        "label": "ID chuntas fógraí Meta"
+      },
+      "tiktok_account_id": {
+        "label": "ID chuntas fógraí TikTok"
+      }
+    },
+    "opt": {
+      "goal_primary": {
+        "sales": "Díolacháin",
+        "new_customers": "Custaiméirí nua",
+        "app_installs": "Suiteálacha aipe",
+        "brand_awareness": "Feasacht branda"
+      },
+      "spend_range": {
+        "lt_5k": "Faoi bhun 5k",
+        "5k_15k": "5k go 15k",
+        "15k_50k": "15k go 50k",
+        "50k_150k": "50k go 150k",
+        "150k_500k": "150k go 500k",
+        "gt_500k": "Os cionn 500k"
+      },
+      "brand_feel": {
+        "bold": "Dána",
+        "playful": "Spraíúil",
+        "premium": "Préimhe",
+        "warm": "Te",
+        "authentic": "Barántúil",
+        "minimal": "Íostach"
+      },
+      "provocative": {
+        "1": "Sábháilte",
+        "2": "Séimh",
+        "3": "Díreach",
+        "4": "Géar",
+        "5": "Spreagúil"
+      },
+      "channels": {
+        "meta": "Meta",
+        "tiktok": "TikTok",
+        "youtube": "YouTube",
+        "google": "Google",
+        "snapchat": "Snapchat",
+        "influencer": "Tionchairí",
+        "other_channel": "Eile"
+      }
+    },
+    "detail": {
+      "spend_range": {
+        "current": "reatha",
+        "planned": "pleanáilte"
+      }
+    },
+    "explain": {
+      "provocative": {
+        "1": "Rud ar bith a d'fhéadfadh olc a chur ar aon duine.",
+        "2": "Cairdiúil, le lámh éadrom.",
+        "3": "Soiléir agus muiníneach.",
+        "4": "Brúnn sé na noirm agus féadfaidh sé tuairimí a roinnt.",
+        "5": "Tá fáilte roimh éilimh dhána agus frithghníomhartha láidre."
+      }
+    }
   }
 }

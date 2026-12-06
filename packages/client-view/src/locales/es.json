@@ -256,5 +256,217 @@
     "newComment": "Nuevo comentario",
     "badge": "Comentarios sobre {part}: {count} abiertos",
     "show": "Mostrar esta parte en la página"
+  },
+  "q": {
+    "section": {
+      "business": {
+        "title": "Tu empresa",
+        "intro": "Con quién trabajamos en tu empresa."
+      },
+      "goals": {
+        "title": "Objetivos",
+        "intro": "Qué quieres conseguir con los anuncios."
+      },
+      "audience": {
+        "title": "Audiencia",
+        "intro": "Quién te compra y por qué."
+      },
+      "voice": {
+        "title": "Voz de marca",
+        "intro": "Cómo debe sonar y verse tu marca."
+      },
+      "product": {
+        "title": "Producto",
+        "intro": "Qué vamos a anunciar."
+      },
+      "history": {
+        "title": "Historial publicitario",
+        "intro": "Lo que ya has probado."
+      },
+      "proof": {
+        "title": "Pruebas y normas",
+        "intro": "Qué podemos afirmar y qué no."
+      },
+      "access": {
+        "title": "Accesos",
+        "intro": "Enlaces y cuentas que necesitamos para empezar."
+      }
+    },
+    "optional": "Opcional",
+    "unit": {
+      "perOrder": "por pedido"
+    },
+    "comments": {
+      "whole": "Esta pregunta"
+    },
+    "question": {
+      "contact_primary": {
+        "label": "¿Quién es tu contacto principal?"
+      },
+      "signoff_contacts": {
+        "label": "¿Quién aprueba el contenido creativo?",
+        "hint": "Hasta 5 personas."
+      },
+      "finance_contact": {
+        "label": "¿Quién se encarga de las facturas?"
+      },
+      "goal_primary": {
+        "label": "¿Qué quieres conseguir sobre todo con esta campaña?",
+        "hint": "Elige todo lo que corresponda."
+      },
+      "cpa_target": {
+        "label": "Coste objetivo por pedido"
+      },
+      "roas_target": {
+        "label": "Retorno de la inversión publicitaria objetivo (ROAS)"
+      },
+      "spend_range": {
+        "label": "Inversión publicitaria mensual"
+      },
+      "audience_primary": {
+        "label": "¿Quién es tu audiencia principal?"
+      },
+      "audience_secondary": {
+        "label": "¿Quién más te compra?"
+      },
+      "pain_point": {
+        "label": "¿Qué problema quieren resolver?"
+      },
+      "emotional_driver": {
+        "label": "¿Qué sienten al comprar?"
+      },
+      "why_choose": {
+        "label": "¿Por qué te eligen a ti y no a otros?",
+        "hint": "Una frase."
+      },
+      "brand_feel": {
+        "label": "¿Qué sensación debe transmitir la marca?",
+        "hint": "Elige hasta 3 o añade las tuyas."
+      },
+      "provocative": {
+        "label": "¿Cuán provocadores pueden ser los anuncios?"
+      },
+      "red_lines": {
+        "label": "¿Qué no deben decir ni mostrar nunca los anuncios?"
+      },
+      "guidelines_file": {
+        "label": "Guía de marca"
+      },
+      "tone_file": {
+        "label": "Documento de tono de voz"
+      },
+      "products": {
+        "label": "¿Qué productos anunciamos?"
+      },
+      "core_benefit": {
+        "label": "¿Cuál es el beneficio principal?"
+      },
+      "usps": {
+        "label": "¿Qué te hace diferente?",
+        "hint": "Títulos cortos, hasta 40 caracteres."
+      },
+      "pricing": {
+        "label": "¿Cómo es el precio?"
+      },
+      "offers": {
+        "label": "¿Hay ofertas o descuentos?"
+      },
+      "objections": {
+        "label": "¿Qué frena la compra?",
+        "hint": "Hasta 3."
+      },
+      "channels": {
+        "label": "¿Dónde has anunciado antes?"
+      },
+      "worked_best": {
+        "label": "¿Qué ha funcionado mejor?"
+      },
+      "not_worked": {
+        "label": "¿Qué no ha funcionado?"
+      },
+      "biggest_mistake": {
+        "label": "¿Cuál es el mayor error que has cometido con los anuncios?"
+      },
+      "proof_claims": {
+        "label": "¿Qué pruebas podemos usar?",
+        "hint": "Opiniones, premios, cifras, estudios. Añade archivos si los tienes."
+      },
+      "legal_constraints": {
+        "label": "¿Hay límites legales para las afirmaciones?"
+      },
+      "figma_access": {
+        "label": "Enlace a tus archivos de Figma"
+      },
+      "existing_ads": {
+        "label": "Enlace a tus anuncios actuales"
+      },
+      "imagery_links": {
+        "label": "Enlace a tus fotos y vídeos"
+      },
+      "brand_assets_file": {
+        "label": "Recursos de marca (logotipos, fuentes, fotos de producto)"
+      },
+      "meta_account_id": {
+        "label": "ID de la cuenta publicitaria de Meta"
+      },
+      "tiktok_account_id": {
+        "label": "ID de la cuenta publicitaria de TikTok"
+      }
+    },
+    "opt": {
+      "goal_primary": {
+        "sales": "Ventas",
+        "new_customers": "Clientes nuevos",
+        "app_installs": "Instalaciones de la app",
+        "brand_awareness": "Notoriedad de marca"
+      },
+      "spend_range": {
+        "lt_5k": "Menos de 5k",
+        "5k_15k": "De 5k a 15k",
+        "15k_50k": "De 15k a 50k",
+        "50k_150k": "De 50k a 150k",
+        "150k_500k": "De 150k a 500k",
+        "gt_500k": "Más de 500k"
+      },
+      "brand_feel": {
+        "bold": "Atrevida",
+        "playful": "Divertida",
+        "premium": "Premium",
+        "warm": "Cercana",
+        "authentic": "Auténtica",
+        "minimal": "Minimalista"
+      },
+      "provocative": {
+        "1": "Segura",
+        "2": "Suave",
+        "3": "Directa",
+        "4": "Arriesgada",
+        "5": "Provocadora"
+      },
+      "channels": {
+        "meta": "Meta",
+        "tiktok": "TikTok",
+        "youtube": "YouTube",
+        "google": "Google",
+        "snapchat": "Snapchat",
+        "influencer": "Influencers",
+        "other_channel": "Otro"
+      }
+    },
+    "detail": {
+      "spend_range": {
+        "current": "actual",
+        "planned": "previsto"
+      }
+    },
+    "explain": {
+      "provocative": {
+        "1": "Nada que pueda molestar a nadie.",
+        "2": "Amable y con un toque ligero.",
+        "3": "Clara y segura.",
+        "4": "Rompe lo establecido y puede dividir opiniones.",
+        "5": "Se aceptan afirmaciones atrevidas y reacciones fuertes."
+      }
+    }
   }
 }

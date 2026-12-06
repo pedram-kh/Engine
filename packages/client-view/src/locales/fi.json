@@ -256,5 +256,217 @@
     "newComment": "Uusi kommentti",
     "badge": "Kommentit kohteessa {part}: {count} avointa",
     "show": "Näytä tämä osa sivulla"
+  },
+  "q": {
+    "section": {
+      "business": {
+        "title": "Yrityksesi",
+        "intro": "Keiden kanssa teemme yhteistyötä yrityksessäsi."
+      },
+      "goals": {
+        "title": "Tavoitteet",
+        "intro": "Mitä mainosten pitäisi saavuttaa."
+      },
+      "audience": {
+        "title": "Kohderyhmä",
+        "intro": "Kuka ostaa teiltä ja miksi."
+      },
+      "voice": {
+        "title": "Brändin ääni",
+        "intro": "Miltä brändinne pitäisi kuulostaa ja näyttää."
+      },
+      "product": {
+        "title": "Tuote",
+        "intro": "Mitä mainostamme."
+      },
+      "history": {
+        "title": "Mainontahistoria",
+        "intro": "Mitä olette jo kokeilleet."
+      },
+      "proof": {
+        "title": "Todisteet ja säännöt",
+        "intro": "Mitä saamme väittää ja mitä emme."
+      },
+      "access": {
+        "title": "Käyttöoikeudet",
+        "intro": "Linkit ja tilit, joita tarvitsemme aloittamiseen."
+      }
+    },
+    "optional": "Valinnainen",
+    "unit": {
+      "perOrder": "per tilaus"
+    },
+    "comments": {
+      "whole": "Tämä kysymys"
+    },
+    "question": {
+      "contact_primary": {
+        "label": "Kuka on pääyhteyshenkilönne?"
+      },
+      "signoff_contacts": {
+        "label": "Kuka hyväksyy luovan materiaalin?",
+        "hint": "Enintään 5 henkilöä."
+      },
+      "finance_contact": {
+        "label": "Kuka hoitaa laskut?"
+      },
+      "goal_primary": {
+        "label": "Mitä toivotte eniten tästä kampanjasta?",
+        "hint": "Valitse kaikki sopivat."
+      },
+      "cpa_target": {
+        "label": "Tavoitehinta per tilaus"
+      },
+      "roas_target": {
+        "label": "Mainoskulujen tavoitetuotto (ROAS)"
+      },
+      "spend_range": {
+        "label": "Kuukausittainen mainosbudjetti"
+      },
+      "audience_primary": {
+        "label": "Ketkä ovat pääkohderyhmänne?"
+      },
+      "audience_secondary": {
+        "label": "Kuka muu ostaa teiltä?"
+      },
+      "pain_point": {
+        "label": "Minkä ongelman he haluavat ratkaista?"
+      },
+      "emotional_driver": {
+        "label": "Mitä he tuntevat ostaessaan?"
+      },
+      "why_choose": {
+        "label": "Miksi he valitsevat teidät muiden sijaan?",
+        "hint": "Yksi lause."
+      },
+      "brand_feel": {
+        "label": "Miltä brändin pitäisi tuntua?",
+        "hint": "Valitse enintään 3 tai lisää omia."
+      },
+      "provocative": {
+        "label": "Kuinka provosoivia mainokset saavat olla?"
+      },
+      "red_lines": {
+        "label": "Mitä mainokset eivät saa koskaan sanoa tai näyttää?"
+      },
+      "guidelines_file": {
+        "label": "Brändiohjeet"
+      },
+      "tone_file": {
+        "label": "Ääneensävyä koskeva dokumentti"
+      },
+      "products": {
+        "label": "Mitä tuotteita mainostamme?"
+      },
+      "core_benefit": {
+        "label": "Mikä on tärkein hyöty?"
+      },
+      "usps": {
+        "label": "Mikä tekee teistä erilaisia?",
+        "hint": "Lyhyitä otsikoita, enintään 40 merkkiä."
+      },
+      "pricing": {
+        "label": "Mikä on hinnoittelu?"
+      },
+      "offers": {
+        "label": "Onko tarjouksia tai alennuksia?"
+      },
+      "objections": {
+        "label": "Mikä estää ihmisiä ostamasta?",
+        "hint": "Enintään 3."
+      },
+      "channels": {
+        "label": "Missä olette mainostaneet aiemmin?"
+      },
+      "worked_best": {
+        "label": "Mikä on toiminut parhaiten?"
+      },
+      "not_worked": {
+        "label": "Mikä ei ole toiminut?"
+      },
+      "biggest_mistake": {
+        "label": "Mikä on suurin virheenne mainonnassa?"
+      },
+      "proof_claims": {
+        "label": "Mitä todisteita voimme käyttää?",
+        "hint": "Arvostelut, palkinnot, luvut, tutkimukset. Lisää tiedostoja, jos teillä on."
+      },
+      "legal_constraints": {
+        "label": "Onko väitteille oikeudellisia rajoja?"
+      },
+      "figma_access": {
+        "label": "Linkki Figma-tiedostoihinne"
+      },
+      "existing_ads": {
+        "label": "Linkki nykyisiin mainoksiinne"
+      },
+      "imagery_links": {
+        "label": "Linkki valokuviinne ja videoihinne"
+      },
+      "brand_assets_file": {
+        "label": "Brändin aineistot (logot, fontit, tuotekuvat)"
+      },
+      "meta_account_id": {
+        "label": "Metan mainostilin tunnus"
+      },
+      "tiktok_account_id": {
+        "label": "TikTokin mainostilin tunnus"
+      }
+    },
+    "opt": {
+      "goal_primary": {
+        "sales": "Myynti",
+        "new_customers": "Uudet asiakkaat",
+        "app_installs": "Sovelluksen asennukset",
+        "brand_awareness": "Brändin tunnettuus"
+      },
+      "spend_range": {
+        "lt_5k": "Alle 5k",
+        "5k_15k": "5k–15k",
+        "15k_50k": "15k–50k",
+        "50k_150k": "50k–150k",
+        "150k_500k": "150k–500k",
+        "gt_500k": "Yli 500k"
+      },
+      "brand_feel": {
+        "bold": "Rohkea",
+        "playful": "Leikkisä",
+        "premium": "Premium",
+        "warm": "Lämmin",
+        "authentic": "Aito",
+        "minimal": "Minimalistinen"
+      },
+      "provocative": {
+        "1": "Turvallinen",
+        "2": "Lempeä",
+        "3": "Suora",
+        "4": "Terävä",
+        "5": "Provosoiva"
+      },
+      "channels": {
+        "meta": "Meta",
+        "tiktok": "TikTok",
+        "youtube": "YouTube",
+        "google": "Google",
+        "snapchat": "Snapchat",
+        "influencer": "Vaikuttajat",
+        "other_channel": "Muu"
+      }
+    },
+    "detail": {
+      "spend_range": {
+        "current": "nykyinen",
+        "planned": "suunniteltu"
+      }
+    },
+    "explain": {
+      "provocative": {
+        "1": "Ei mitään, mikä voisi loukata ketään.",
+        "2": "Ystävällinen ja kevyt.",
+        "3": "Selkeä ja varma.",
+        "4": "Rikkoo normeja ja voi jakaa mielipiteitä.",
+        "5": "Rohkeat väitteet ja vahvat reaktiot ovat tervetulleita."
+      }
+    }
   }
 }

@@ -256,5 +256,217 @@
     "newComment": "Nieuwe reactie",
     "badge": "Reacties op {part}: {count} open",
     "show": "Dit deel op de pagina tonen"
+  },
+  "q": {
+    "section": {
+      "business": {
+        "title": "Uw bedrijf",
+        "intro": "Met wie we binnen uw bedrijf werken."
+      },
+      "goals": {
+        "title": "Doelen",
+        "intro": "Wat u met de advertenties wilt bereiken."
+      },
+      "audience": {
+        "title": "Doelgroep",
+        "intro": "Wie bij u koopt en waarom."
+      },
+      "voice": {
+        "title": "Merkstem",
+        "intro": "Hoe uw merk moet klinken en eruitzien."
+      },
+      "product": {
+        "title": "Product",
+        "intro": "Waarvoor we adverteren."
+      },
+      "history": {
+        "title": "Advertentiegeschiedenis",
+        "intro": "Wat u al hebt geprobeerd."
+      },
+      "proof": {
+        "title": "Bewijs en regels",
+        "intro": "Wat we mogen beweren en wat niet."
+      },
+      "access": {
+        "title": "Toegang",
+        "intro": "Links en accounts die we nodig hebben om te starten."
+      }
+    },
+    "optional": "Optioneel",
+    "unit": {
+      "perOrder": "per bestelling"
+    },
+    "comments": {
+      "whole": "Deze vraag"
+    },
+    "question": {
+      "contact_primary": {
+        "label": "Wie is uw hoofdcontact?"
+      },
+      "signoff_contacts": {
+        "label": "Wie keurt de creatieve uitingen goed?",
+        "hint": "Maximaal 5 personen."
+      },
+      "finance_contact": {
+        "label": "Wie handelt de facturen af?"
+      },
+      "goal_primary": {
+        "label": "Wat wilt u het liefst bereiken met deze campagne?",
+        "hint": "Kies alles wat past."
+      },
+      "cpa_target": {
+        "label": "Doelkosten per bestelling"
+      },
+      "roas_target": {
+        "label": "Beoogd rendement op advertentie-uitgaven (ROAS)"
+      },
+      "spend_range": {
+        "label": "Maandelijkse advertentie-uitgaven"
+      },
+      "audience_primary": {
+        "label": "Wie is uw hoofddoelgroep?"
+      },
+      "audience_secondary": {
+        "label": "Wie koopt er nog meer bij u?"
+      },
+      "pain_point": {
+        "label": "Welk probleem willen ze opgelost zien?"
+      },
+      "emotional_driver": {
+        "label": "Wat voelen ze als ze kopen?"
+      },
+      "why_choose": {
+        "label": "Waarom kiezen ze voor u en niet voor anderen?",
+        "hint": "Eén zin."
+      },
+      "brand_feel": {
+        "label": "Hoe moet het merk aanvoelen?",
+        "hint": "Kies er maximaal 3 of voeg uw eigen toe."
+      },
+      "provocative": {
+        "label": "Hoe provocerend mogen de advertenties zijn?"
+      },
+      "red_lines": {
+        "label": "Wat mogen de advertenties nooit zeggen of tonen?"
+      },
+      "guidelines_file": {
+        "label": "Merkrichtlijnen"
+      },
+      "tone_file": {
+        "label": "Document over de tone of voice"
+      },
+      "products": {
+        "label": "Welke producten promoten we?"
+      },
+      "core_benefit": {
+        "label": "Wat is het belangrijkste voordeel?"
+      },
+      "usps": {
+        "label": "Wat maakt u anders?",
+        "hint": "Korte titels, maximaal 40 tekens."
+      },
+      "pricing": {
+        "label": "Wat is de prijs?"
+      },
+      "offers": {
+        "label": "Zijn er aanbiedingen of kortingen?"
+      },
+      "objections": {
+        "label": "Wat houdt mensen tegen om te kopen?",
+        "hint": "Maximaal 3."
+      },
+      "channels": {
+        "label": "Waar hebt u eerder geadverteerd?"
+      },
+      "worked_best": {
+        "label": "Wat werkte het best?"
+      },
+      "not_worked": {
+        "label": "Wat werkte niet?"
+      },
+      "biggest_mistake": {
+        "label": "Wat is de grootste fout die u met advertenties hebt gemaakt?"
+      },
+      "proof_claims": {
+        "label": "Welk bewijs kunnen we gebruiken?",
+        "hint": "Reviews, prijzen, cijfers, onderzoeken. Voeg bestanden toe als u die hebt."
+      },
+      "legal_constraints": {
+        "label": "Zijn er wettelijke grenzen aan beweringen?"
+      },
+      "figma_access": {
+        "label": "Link naar uw Figma-bestanden"
+      },
+      "existing_ads": {
+        "label": "Link naar uw bestaande advertenties"
+      },
+      "imagery_links": {
+        "label": "Link naar uw foto's en video's"
+      },
+      "brand_assets_file": {
+        "label": "Merkmateriaal (logo's, lettertypen, productfoto's)"
+      },
+      "meta_account_id": {
+        "label": "Meta-advertentieaccount-ID"
+      },
+      "tiktok_account_id": {
+        "label": "TikTok-advertentieaccount-ID"
+      }
+    },
+    "opt": {
+      "goal_primary": {
+        "sales": "Verkoop",
+        "new_customers": "Nieuwe klanten",
+        "app_installs": "App-installaties",
+        "brand_awareness": "Merkbekendheid"
+      },
+      "spend_range": {
+        "lt_5k": "Minder dan 5k",
+        "5k_15k": "5k tot 15k",
+        "15k_50k": "15k tot 50k",
+        "50k_150k": "50k tot 150k",
+        "150k_500k": "150k tot 500k",
+        "gt_500k": "Meer dan 500k"
+      },
+      "brand_feel": {
+        "bold": "Gedurfd",
+        "playful": "Speels",
+        "premium": "Premium",
+        "warm": "Warm",
+        "authentic": "Authentiek",
+        "minimal": "Minimalistisch"
+      },
+      "provocative": {
+        "1": "Veilig",
+        "2": "Zacht",
+        "3": "Direct",
+        "4": "Scherp",
+        "5": "Provocerend"
+      },
+      "channels": {
+        "meta": "Meta",
+        "tiktok": "TikTok",
+        "youtube": "YouTube",
+        "google": "Google",
+        "snapchat": "Snapchat",
+        "influencer": "Influencers",
+        "other_channel": "Overig"
+      }
+    },
+    "detail": {
+      "spend_range": {
+        "current": "huidig",
+        "planned": "gepland"
+      }
+    },
+    "explain": {
+      "provocative": {
+        "1": "Niets wat iemand kan kwetsen.",
+        "2": "Vriendelijk, met een lichte toets.",
+        "3": "Duidelijk en zelfverzekerd.",
+        "4": "Verlegt grenzen en kan verdelen.",
+        "5": "Gedurfde uitspraken en sterke reacties zijn welkom."
+      }
+    }
   }
 }

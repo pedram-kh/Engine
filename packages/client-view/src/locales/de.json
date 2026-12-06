@@ -256,5 +256,217 @@
     "newComment": "Neuer Kommentar",
     "badge": "Kommentare zu {part}: {count} offen",
     "show": "Diesen Teil auf der Seite zeigen"
+  },
+  "q": {
+    "section": {
+      "business": {
+        "title": "Ihr Unternehmen",
+        "intro": "Mit wem wir in Ihrem Unternehmen arbeiten."
+      },
+      "goals": {
+        "title": "Ziele",
+        "intro": "Was die Anzeigen erreichen sollen."
+      },
+      "audience": {
+        "title": "Zielgruppe",
+        "intro": "Wer bei Ihnen kauft und warum."
+      },
+      "voice": {
+        "title": "Markenstimme",
+        "intro": "Wie Ihre Marke klingen und aussehen soll."
+      },
+      "product": {
+        "title": "Produkt",
+        "intro": "Wofür wir werben."
+      },
+      "history": {
+        "title": "Werbehistorie",
+        "intro": "Was Sie schon ausprobiert haben."
+      },
+      "proof": {
+        "title": "Belege und Regeln",
+        "intro": "Was wir behaupten dürfen und was nicht."
+      },
+      "access": {
+        "title": "Zugänge",
+        "intro": "Links und Konten, die wir für den Start brauchen."
+      }
+    },
+    "optional": "Optional",
+    "unit": {
+      "perOrder": "pro Bestellung"
+    },
+    "comments": {
+      "whole": "Diese Frage"
+    },
+    "question": {
+      "contact_primary": {
+        "label": "Wer ist Ihr Hauptansprechpartner?"
+      },
+      "signoff_contacts": {
+        "label": "Wer gibt Kreatives frei?",
+        "hint": "Bis zu 5 Personen."
+      },
+      "finance_contact": {
+        "label": "Wer kümmert sich um Rechnungen?"
+      },
+      "goal_primary": {
+        "label": "Was wünschen Sie sich am meisten von dieser Kampagne?",
+        "hint": "Alles Zutreffende auswählen."
+      },
+      "cpa_target": {
+        "label": "Ziel-Kosten pro Bestellung"
+      },
+      "roas_target": {
+        "label": "Ziel für den Werbeertrag (ROAS)"
+      },
+      "spend_range": {
+        "label": "Monatliches Werbebudget"
+      },
+      "audience_primary": {
+        "label": "Wer ist Ihre Hauptzielgruppe?"
+      },
+      "audience_secondary": {
+        "label": "Wer kauft sonst noch bei Ihnen?"
+      },
+      "pain_point": {
+        "label": "Welches Problem soll für sie gelöst werden?"
+      },
+      "emotional_driver": {
+        "label": "Was fühlen sie beim Kauf?"
+      },
+      "why_choose": {
+        "label": "Warum wählen sie Sie statt andere?",
+        "hint": "Ein Satz."
+      },
+      "brand_feel": {
+        "label": "Wie soll sich die Marke anfühlen?",
+        "hint": "Bis zu 3 wählen oder eigene ergänzen."
+      },
+      "provocative": {
+        "label": "Wie provokant dürfen die Anzeigen sein?"
+      },
+      "red_lines": {
+        "label": "Was dürfen die Anzeigen nie sagen oder zeigen?"
+      },
+      "guidelines_file": {
+        "label": "Markenrichtlinien"
+      },
+      "tone_file": {
+        "label": "Dokument zur Tonalität"
+      },
+      "products": {
+        "label": "Welche Produkte bewerben wir?"
+      },
+      "core_benefit": {
+        "label": "Was ist der Hauptnutzen?"
+      },
+      "usps": {
+        "label": "Was macht Sie besonders?",
+        "hint": "Kurze Titel, bis zu 40 Zeichen."
+      },
+      "pricing": {
+        "label": "Wie ist es bepreist?"
+      },
+      "offers": {
+        "label": "Gibt es Angebote oder Rabatte?"
+      },
+      "objections": {
+        "label": "Was hält Menschen vom Kauf ab?",
+        "hint": "Bis zu 3."
+      },
+      "channels": {
+        "label": "Wo haben Sie bisher geworben?"
+      },
+      "worked_best": {
+        "label": "Was hat am besten funktioniert?"
+      },
+      "not_worked": {
+        "label": "Was hat nicht funktioniert?"
+      },
+      "biggest_mistake": {
+        "label": "Was war Ihr größter Fehler bei Werbung?"
+      },
+      "proof_claims": {
+        "label": "Welche Belege können wir nutzen?",
+        "hint": "Bewertungen, Auszeichnungen, Zahlen, Studien. Fügen Sie Dateien hinzu, falls vorhanden."
+      },
+      "legal_constraints": {
+        "label": "Gibt es rechtliche Grenzen für Aussagen?"
+      },
+      "figma_access": {
+        "label": "Link zu Ihren Figma-Dateien"
+      },
+      "existing_ads": {
+        "label": "Link zu Ihren bestehenden Anzeigen"
+      },
+      "imagery_links": {
+        "label": "Link zu Ihren Fotos und Videos"
+      },
+      "brand_assets_file": {
+        "label": "Markenmaterial (Logos, Schriften, Produktfotos)"
+      },
+      "meta_account_id": {
+        "label": "Meta-Werbekonto-ID"
+      },
+      "tiktok_account_id": {
+        "label": "TikTok-Werbekonto-ID"
+      }
+    },
+    "opt": {
+      "goal_primary": {
+        "sales": "Verkäufe",
+        "new_customers": "Neukunden",
+        "app_installs": "App-Installationen",
+        "brand_awareness": "Markenbekanntheit"
+      },
+      "spend_range": {
+        "lt_5k": "Unter 5k",
+        "5k_15k": "5k bis 15k",
+        "15k_50k": "15k bis 50k",
+        "50k_150k": "50k bis 150k",
+        "150k_500k": "150k bis 500k",
+        "gt_500k": "Über 500k"
+      },
+      "brand_feel": {
+        "bold": "Mutig",
+        "playful": "Verspielt",
+        "premium": "Hochwertig",
+        "warm": "Warm",
+        "authentic": "Authentisch",
+        "minimal": "Minimalistisch"
+      },
+      "provocative": {
+        "1": "Sicher",
+        "2": "Sanft",
+        "3": "Direkt",
+        "4": "Kantig",
+        "5": "Provokant"
+      },
+      "channels": {
+        "meta": "Meta",
+        "tiktok": "TikTok",
+        "youtube": "YouTube",
+        "google": "Google",
+        "snapchat": "Snapchat",
+        "influencer": "Influencer",
+        "other_channel": "Sonstiges"
+      }
+    },
+    "detail": {
+      "spend_range": {
+        "current": "aktuell",
+        "planned": "geplant"
+      }
+    },
+    "explain": {
+      "provocative": {
+        "1": "Nichts, was jemanden verärgern könnte.",
+        "2": "Freundlich, mit leichter Hand.",
+        "3": "Klar und selbstbewusst.",
+        "4": "Bricht Normen und kann spalten.",
+        "5": "Mutige Aussagen und starke Reaktionen sind willkommen."
+      }
+    }
   }
 }

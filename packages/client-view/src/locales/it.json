@@ -256,5 +256,217 @@
     "newComment": "Nuovo commento",
     "badge": "Commenti su {part}: {count} aperti",
     "show": "Mostra questa parte nella pagina"
+  },
+  "q": {
+    "section": {
+      "business": {
+        "title": "La tua azienda",
+        "intro": "Con chi lavoriamo nella tua azienda."
+      },
+      "goals": {
+        "title": "Obiettivi",
+        "intro": "Cosa vuoi ottenere con gli annunci."
+      },
+      "audience": {
+        "title": "Pubblico",
+        "intro": "Chi compra da te e perché."
+      },
+      "voice": {
+        "title": "Voce del marchio",
+        "intro": "Come deve suonare e apparire il tuo marchio."
+      },
+      "product": {
+        "title": "Prodotto",
+        "intro": "Cosa promuoviamo."
+      },
+      "history": {
+        "title": "Storico pubblicitario",
+        "intro": "Cosa hai già provato."
+      },
+      "proof": {
+        "title": "Prove e regole",
+        "intro": "Cosa possiamo dichiarare e cosa no."
+      },
+      "access": {
+        "title": "Accessi",
+        "intro": "Link e account che ci servono per iniziare."
+      }
+    },
+    "optional": "Facoltativo",
+    "unit": {
+      "perOrder": "per ordine"
+    },
+    "comments": {
+      "whole": "Questa domanda"
+    },
+    "question": {
+      "contact_primary": {
+        "label": "Chi è il tuo referente principale?"
+      },
+      "signoff_contacts": {
+        "label": "Chi approva i contenuti creativi?",
+        "hint": "Fino a 5 persone."
+      },
+      "finance_contact": {
+        "label": "Chi gestisce le fatture?"
+      },
+      "goal_primary": {
+        "label": "Cosa vuoi ottenere soprattutto da questa campagna?",
+        "hint": "Scegli tutto ciò che vale."
+      },
+      "cpa_target": {
+        "label": "Costo obiettivo per ordine"
+      },
+      "roas_target": {
+        "label": "Ritorno sulla spesa pubblicitaria obiettivo (ROAS)"
+      },
+      "spend_range": {
+        "label": "Spesa pubblicitaria mensile"
+      },
+      "audience_primary": {
+        "label": "Chi è il tuo pubblico principale?"
+      },
+      "audience_secondary": {
+        "label": "Chi altro compra da te?"
+      },
+      "pain_point": {
+        "label": "Quale problema vogliono risolvere?"
+      },
+      "emotional_driver": {
+        "label": "Cosa provano quando acquistano?"
+      },
+      "why_choose": {
+        "label": "Perché scelgono te e non altri?",
+        "hint": "Una frase."
+      },
+      "brand_feel": {
+        "label": "Che sensazione deve dare il marchio?",
+        "hint": "Scegline fino a 3 o aggiungi le tue."
+      },
+      "provocative": {
+        "label": "Quanto possono essere provocatori gli annunci?"
+      },
+      "red_lines": {
+        "label": "Cosa non devono mai dire o mostrare gli annunci?"
+      },
+      "guidelines_file": {
+        "label": "Linee guida del marchio"
+      },
+      "tone_file": {
+        "label": "Documento sul tono di voce"
+      },
+      "products": {
+        "label": "Quali prodotti promuoviamo?"
+      },
+      "core_benefit": {
+        "label": "Qual è il vantaggio principale?"
+      },
+      "usps": {
+        "label": "Cosa ti rende diverso?",
+        "hint": "Titoli brevi, fino a 40 caratteri."
+      },
+      "pricing": {
+        "label": "Qual è il prezzo?"
+      },
+      "offers": {
+        "label": "Ci sono offerte o sconti?"
+      },
+      "objections": {
+        "label": "Cosa frena l'acquisto?",
+        "hint": "Fino a 3."
+      },
+      "channels": {
+        "label": "Dove hai già fatto pubblicità?"
+      },
+      "worked_best": {
+        "label": "Cosa ha funzionato meglio?"
+      },
+      "not_worked": {
+        "label": "Cosa non ha funzionato?"
+      },
+      "biggest_mistake": {
+        "label": "Qual è stato il tuo errore più grande con la pubblicità?"
+      },
+      "proof_claims": {
+        "label": "Quali prove possiamo usare?",
+        "hint": "Recensioni, premi, numeri, studi. Aggiungi file se ne hai."
+      },
+      "legal_constraints": {
+        "label": "Ci sono limiti legali alle dichiarazioni?"
+      },
+      "figma_access": {
+        "label": "Link ai tuoi file Figma"
+      },
+      "existing_ads": {
+        "label": "Link ai tuoi annunci esistenti"
+      },
+      "imagery_links": {
+        "label": "Link alle tue foto e ai tuoi video"
+      },
+      "brand_assets_file": {
+        "label": "Materiali del marchio (loghi, font, foto dei prodotti)"
+      },
+      "meta_account_id": {
+        "label": "ID dell'account pubblicitario Meta"
+      },
+      "tiktok_account_id": {
+        "label": "ID dell'account pubblicitario TikTok"
+      }
+    },
+    "opt": {
+      "goal_primary": {
+        "sales": "Vendite",
+        "new_customers": "Nuovi clienti",
+        "app_installs": "Installazioni dell'app",
+        "brand_awareness": "Notorietà del marchio"
+      },
+      "spend_range": {
+        "lt_5k": "Meno di 5k",
+        "5k_15k": "Da 5k a 15k",
+        "15k_50k": "Da 15k a 50k",
+        "50k_150k": "Da 50k a 150k",
+        "150k_500k": "Da 150k a 500k",
+        "gt_500k": "Oltre 500k"
+      },
+      "brand_feel": {
+        "bold": "Audace",
+        "playful": "Giocoso",
+        "premium": "Premium",
+        "warm": "Caloroso",
+        "authentic": "Autentico",
+        "minimal": "Minimale"
+      },
+      "provocative": {
+        "1": "Sicuro",
+        "2": "Delicato",
+        "3": "Diretto",
+        "4": "Tagliente",
+        "5": "Provocatorio"
+      },
+      "channels": {
+        "meta": "Meta",
+        "tiktok": "TikTok",
+        "youtube": "YouTube",
+        "google": "Google",
+        "snapchat": "Snapchat",
+        "influencer": "Influencer",
+        "other_channel": "Altro"
+      }
+    },
+    "detail": {
+      "spend_range": {
+        "current": "attuale",
+        "planned": "previsto"
+      }
+    },
+    "explain": {
+      "provocative": {
+        "1": "Niente che possa turbare qualcuno.",
+        "2": "Amichevole, con tocco leggero.",
+        "3": "Chiaro e sicuro.",
+        "4": "Rompe le regole e può dividere.",
+        "5": "Affermazioni audaci e reazioni forti sono benvenute."
+      }
+    }
   }
 }

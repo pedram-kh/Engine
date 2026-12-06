@@ -256,5 +256,217 @@
     "newComment": "Nový komentár",
     "badge": "Komentáre k {part}: {count} otvorených",
     "show": "Ukázať túto časť na stránke"
+  },
+  "q": {
+    "section": {
+      "business": {
+        "title": "Vaša firma",
+        "intro": "S kým vo vašej firme spolupracujeme."
+      },
+      "goals": {
+        "title": "Ciele",
+        "intro": "Čo majú reklamy dosiahnuť."
+      },
+      "audience": {
+        "title": "Publikum",
+        "intro": "Kto u vás nakupuje a prečo."
+      },
+      "voice": {
+        "title": "Hlas značky",
+        "intro": "Ako má vaša značka znieť a vyzerať."
+      },
+      "product": {
+        "title": "Produkt",
+        "intro": "Čo propagujeme."
+      },
+      "history": {
+        "title": "História reklamy",
+        "intro": "Čo ste už skúšali."
+      },
+      "proof": {
+        "title": "Dôkazy a pravidlá",
+        "intro": "Čo môžeme tvrdiť a čo nie."
+      },
+      "access": {
+        "title": "Prístupy",
+        "intro": "Odkazy a účty, ktoré potrebujeme na štart."
+      }
+    },
+    "optional": "Nepovinné",
+    "unit": {
+      "perOrder": "na objednávku"
+    },
+    "comments": {
+      "whole": "Táto otázka"
+    },
+    "question": {
+      "contact_primary": {
+        "label": "Kto je váš hlavný kontakt?"
+      },
+      "signoff_contacts": {
+        "label": "Kto schvaľuje kreatívu?",
+        "hint": "Až 5 osôb."
+      },
+      "finance_contact": {
+        "label": "Kto vybavuje faktúry?"
+      },
+      "goal_primary": {
+        "label": "Čo od tejto kampane očakávate predovšetkým?",
+        "hint": "Vyberte všetko, čo platí."
+      },
+      "cpa_target": {
+        "label": "Cieľové náklady na objednávku"
+      },
+      "roas_target": {
+        "label": "Cieľová návratnosť reklamných výdavkov (ROAS)"
+      },
+      "spend_range": {
+        "label": "Mesačné výdavky na reklamu"
+      },
+      "audience_primary": {
+        "label": "Kto je vaše hlavné publikum?"
+      },
+      "audience_secondary": {
+        "label": "Kto ďalší u vás nakupuje?"
+      },
+      "pain_point": {
+        "label": "Aký problém chcú vyriešiť?"
+      },
+      "emotional_driver": {
+        "label": "Čo cítia pri nákupe?"
+      },
+      "why_choose": {
+        "label": "Prečo si vyberajú vás a nie iných?",
+        "hint": "Jedna veta."
+      },
+      "brand_feel": {
+        "label": "Ako má značka pôsobiť?",
+        "hint": "Vyberte až 3 alebo pridajte vlastné."
+      },
+      "provocative": {
+        "label": "Aké provokatívne smú reklamy byť?"
+      },
+      "red_lines": {
+        "label": "Čo reklamy nikdy nesmú hovoriť ani ukazovať?"
+      },
+      "guidelines_file": {
+        "label": "Pravidlá značky"
+      },
+      "tone_file": {
+        "label": "Dokument o tóne komunikácie"
+      },
+      "products": {
+        "label": "Aké produkty propagujeme?"
+      },
+      "core_benefit": {
+        "label": "Aký je hlavný prínos?"
+      },
+      "usps": {
+        "label": "Čím sa líšite?",
+        "hint": "Krátke názvy, najviac 40 znakov."
+      },
+      "pricing": {
+        "label": "Aká je cena?"
+      },
+      "offers": {
+        "label": "Máte nejaké ponuky alebo zľavy?"
+      },
+      "objections": {
+        "label": "Čo ľuďom bráni v nákupe?",
+        "hint": "Až 3."
+      },
+      "channels": {
+        "label": "Kde ste doteraz inzerovali?"
+      },
+      "worked_best": {
+        "label": "Čo fungovalo najlepšie?"
+      },
+      "not_worked": {
+        "label": "Čo nefungovalo?"
+      },
+      "biggest_mistake": {
+        "label": "Aká je vaša najväčšia chyba v reklame?"
+      },
+      "proof_claims": {
+        "label": "Aké dôkazy môžeme použiť?",
+        "hint": "Recenzie, ocenenia, čísla, štúdie. Pridajte súbory, ak ich máte."
+      },
+      "legal_constraints": {
+        "label": "Existujú právne limity pre tvrdenia?"
+      },
+      "figma_access": {
+        "label": "Odkaz na vaše súbory Figma"
+      },
+      "existing_ads": {
+        "label": "Odkaz na vaše existujúce reklamy"
+      },
+      "imagery_links": {
+        "label": "Odkaz na vaše fotografie a videá"
+      },
+      "brand_assets_file": {
+        "label": "Podklady značky (logá, písma, fotky produktov)"
+      },
+      "meta_account_id": {
+        "label": "ID reklamného účtu Meta"
+      },
+      "tiktok_account_id": {
+        "label": "ID reklamného účtu TikTok"
+      }
+    },
+    "opt": {
+      "goal_primary": {
+        "sales": "Predaje",
+        "new_customers": "Noví zákazníci",
+        "app_installs": "Inštalácie aplikácie",
+        "brand_awareness": "Povedomie o značke"
+      },
+      "spend_range": {
+        "lt_5k": "Menej ako 5k",
+        "5k_15k": "5k až 15k",
+        "15k_50k": "15k až 50k",
+        "50k_150k": "50k až 150k",
+        "150k_500k": "150k až 500k",
+        "gt_500k": "Viac ako 500k"
+      },
+      "brand_feel": {
+        "bold": "Odvážna",
+        "playful": "Hravá",
+        "premium": "Prémiová",
+        "warm": "Vrelá",
+        "authentic": "Autentická",
+        "minimal": "Minimalistická"
+      },
+      "provocative": {
+        "1": "Bezpečná",
+        "2": "Jemná",
+        "3": "Priama",
+        "4": "Ostrá",
+        "5": "Provokatívna"
+      },
+      "channels": {
+        "meta": "Meta",
+        "tiktok": "TikTok",
+        "youtube": "YouTube",
+        "google": "Google",
+        "snapchat": "Snapchat",
+        "influencer": "Influenceri",
+        "other_channel": "Iné"
+      }
+    },
+    "detail": {
+      "spend_range": {
+        "current": "súčasné",
+        "planned": "plánované"
+      }
+    },
+    "explain": {
+      "provocative": {
+        "1": "Nič, čo by mohlo niekoho urážať.",
+        "2": "Priateľská, s ľahkým nádychom.",
+        "3": "Jasná a sebavedomá.",
+        "4": "Posúva hranice a môže rozdeliť názory.",
+        "5": "Odvážne tvrdenia a silné reakcie sú vítané."
+      }
+    }
   }
 }

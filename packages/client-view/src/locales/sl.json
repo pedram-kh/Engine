@@ -256,5 +256,217 @@
     "newComment": "Nov komentar",
     "badge": "Komentarji na {part}: {count} odprtih",
     "show": "Pokaži ta del na strani"
+  },
+  "q": {
+    "section": {
+      "business": {
+        "title": "Vaše podjetje",
+        "intro": "S kom sodelujemo v vašem podjetju."
+      },
+      "goals": {
+        "title": "Cilji",
+        "intro": "Kaj naj dosežejo oglasi."
+      },
+      "audience": {
+        "title": "Občinstvo",
+        "intro": "Kdo pri vas kupuje in zakaj."
+      },
+      "voice": {
+        "title": "Glas znamke",
+        "intro": "Kako naj zveni in izgleda vaša znamka."
+      },
+      "product": {
+        "title": "Izdelek",
+        "intro": "Kaj oglašujemo."
+      },
+      "history": {
+        "title": "Zgodovina oglaševanja",
+        "intro": "Kaj ste že poskusili."
+      },
+      "proof": {
+        "title": "Dokazi in pravila",
+        "intro": "Kaj lahko trdimo in česa ne."
+      },
+      "access": {
+        "title": "Dostop",
+        "intro": "Povezave in računi, ki jih potrebujemo za začetek."
+      }
+    },
+    "optional": "Neobvezno",
+    "unit": {
+      "perOrder": "na naročilo"
+    },
+    "comments": {
+      "whole": "To vprašanje"
+    },
+    "question": {
+      "contact_primary": {
+        "label": "Kdo je vaša glavna kontaktna oseba?"
+      },
+      "signoff_contacts": {
+        "label": "Kdo potrjuje kreativo?",
+        "hint": "Do 5 oseb."
+      },
+      "finance_contact": {
+        "label": "Kdo ureja račune?"
+      },
+      "goal_primary": {
+        "label": "Kaj si od te kampanje najbolj želite?",
+        "hint": "Izberite vse, kar velja."
+      },
+      "cpa_target": {
+        "label": "Ciljni strošek na naročilo"
+      },
+      "roas_target": {
+        "label": "Ciljni donos oglaševalskih izdatkov (ROAS)"
+      },
+      "spend_range": {
+        "label": "Mesečni oglaševalski proračun"
+      },
+      "audience_primary": {
+        "label": "Kdo je vaše glavno občinstvo?"
+      },
+      "audience_secondary": {
+        "label": "Kdo še kupuje pri vas?"
+      },
+      "pain_point": {
+        "label": "Katero težavo želijo rešiti?"
+      },
+      "emotional_driver": {
+        "label": "Kaj čutijo, ko kupujejo?"
+      },
+      "why_choose": {
+        "label": "Zakaj izberejo vas in ne drugih?",
+        "hint": "En stavek."
+      },
+      "brand_feel": {
+        "label": "Kakšen občutek naj daje znamka?",
+        "hint": "Izberite do 3 ali dodajte svoje."
+      },
+      "provocative": {
+        "label": "Kako provokativni smejo biti oglasi?"
+      },
+      "red_lines": {
+        "label": "Česa oglasi nikoli ne smejo reči ali pokazati?"
+      },
+      "guidelines_file": {
+        "label": "Smernice znamke"
+      },
+      "tone_file": {
+        "label": "Dokument o tonu komunikacije"
+      },
+      "products": {
+        "label": "Katere izdelke oglašujemo?"
+      },
+      "core_benefit": {
+        "label": "Kaj je glavna prednost?"
+      },
+      "usps": {
+        "label": "Po čem ste drugačni?",
+        "hint": "Kratki naslovi, do 40 znakov."
+      },
+      "pricing": {
+        "label": "Kakšna je cena?"
+      },
+      "offers": {
+        "label": "Ali so na voljo ponudbe ali popusti?"
+      },
+      "objections": {
+        "label": "Kaj ljudi odvrača od nakupa?",
+        "hint": "Do 3."
+      },
+      "channels": {
+        "label": "Kje ste se doslej oglaševali?"
+      },
+      "worked_best": {
+        "label": "Kaj je delovalo najbolje?"
+      },
+      "not_worked": {
+        "label": "Kaj ni delovalo?"
+      },
+      "biggest_mistake": {
+        "label": "Katera je vaša največja napaka pri oglaševanju?"
+      },
+      "proof_claims": {
+        "label": "Katere dokaze lahko uporabimo?",
+        "hint": "Ocene, nagrade, številke, študije. Dodajte datoteke, če jih imate."
+      },
+      "legal_constraints": {
+        "label": "Ali obstajajo pravne omejitve za trditve?"
+      },
+      "figma_access": {
+        "label": "Povezava do vaših datotek Figma"
+      },
+      "existing_ads": {
+        "label": "Povezava do vaših obstoječih oglasov"
+      },
+      "imagery_links": {
+        "label": "Povezava do vaših fotografij in videoposnetkov"
+      },
+      "brand_assets_file": {
+        "label": "Gradiva znamke (logotipi, pisave, fotografije izdelkov)"
+      },
+      "meta_account_id": {
+        "label": "ID oglaševalskega računa Meta"
+      },
+      "tiktok_account_id": {
+        "label": "ID oglaševalskega računa TikTok"
+      }
+    },
+    "opt": {
+      "goal_primary": {
+        "sales": "Prodaja",
+        "new_customers": "Novi kupci",
+        "app_installs": "Namestitve aplikacije",
+        "brand_awareness": "Prepoznavnost znamke"
+      },
+      "spend_range": {
+        "lt_5k": "Pod 5k",
+        "5k_15k": "5k do 15k",
+        "15k_50k": "15k do 50k",
+        "50k_150k": "50k do 150k",
+        "150k_500k": "150k do 500k",
+        "gt_500k": "Nad 500k"
+      },
+      "brand_feel": {
+        "bold": "Drzna",
+        "playful": "Igriva",
+        "premium": "Premium",
+        "warm": "Topla",
+        "authentic": "Pristna",
+        "minimal": "Minimalistična"
+      },
+      "provocative": {
+        "1": "Varna",
+        "2": "Nežna",
+        "3": "Neposredna",
+        "4": "Ostra",
+        "5": "Provokativna"
+      },
+      "channels": {
+        "meta": "Meta",
+        "tiktok": "TikTok",
+        "youtube": "YouTube",
+        "google": "Google",
+        "snapchat": "Snapchat",
+        "influencer": "Vplivneži",
+        "other_channel": "Drugo"
+      }
+    },
+    "detail": {
+      "spend_range": {
+        "current": "trenutni",
+        "planned": "načrtovani"
+      }
+    },
+    "explain": {
+      "provocative": {
+        "1": "Nič, kar bi lahko koga užalilo.",
+        "2": "Prijazno, z lahkotnim tonom.",
+        "3": "Jasno in samozavestno.",
+        "4": "Premika meje in lahko razdeli mnenja.",
+        "5": "Drzne trditve in močni odzivi so dobrodošli."
+      }
+    }
   }
 }

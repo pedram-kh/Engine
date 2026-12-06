@@ -256,5 +256,217 @@
     "newComment": "Uus kommentaar",
     "badge": "Kommentaarid: {part}, avatud {count}",
     "show": "Näita seda osa lehel"
+  },
+  "q": {
+    "section": {
+      "business": {
+        "title": "Teie ettevõte",
+        "intro": "Kellega me teie ettevõttes koostööd teeme."
+      },
+      "goals": {
+        "title": "Eesmärgid",
+        "intro": "Mida reklaamid peaksid saavutama."
+      },
+      "audience": {
+        "title": "Sihtrühm",
+        "intro": "Kes teilt ostab ja miks."
+      },
+      "voice": {
+        "title": "Brändi hääl",
+        "intro": "Kuidas teie bränd peaks kõlama ja välja nägema."
+      },
+      "product": {
+        "title": "Toode",
+        "intro": "Mida me reklaamime."
+      },
+      "history": {
+        "title": "Reklaamiajalugu",
+        "intro": "Mida olete juba proovinud."
+      },
+      "proof": {
+        "title": "Tõendid ja reeglid",
+        "intro": "Mida me tohime väita ja mida mitte."
+      },
+      "access": {
+        "title": "Juurdepääs",
+        "intro": "Lingid ja kontod, mida alustamiseks vajame."
+      }
+    },
+    "optional": "Valikuline",
+    "unit": {
+      "perOrder": "tellimuse kohta"
+    },
+    "comments": {
+      "whole": "See küsimus"
+    },
+    "question": {
+      "contact_primary": {
+        "label": "Kes on teie peamine kontaktisik?"
+      },
+      "signoff_contacts": {
+        "label": "Kes kinnitab loomingulise materjali?",
+        "hint": "Kuni 5 inimest."
+      },
+      "finance_contact": {
+        "label": "Kes tegeleb arvetega?"
+      },
+      "goal_primary": {
+        "label": "Mida soovite sellelt kampaaniast kõige rohkem?",
+        "hint": "Valige kõik sobivad."
+      },
+      "cpa_target": {
+        "label": "Sihtkulu tellimuse kohta"
+      },
+      "roas_target": {
+        "label": "Reklaamikulutuste sihttulu (ROAS)"
+      },
+      "spend_range": {
+        "label": "Igakuine reklaamieelarve"
+      },
+      "audience_primary": {
+        "label": "Kes on teie peamine sihtrühm?"
+      },
+      "audience_secondary": {
+        "label": "Kes veel teilt ostab?"
+      },
+      "pain_point": {
+        "label": "Millist probleemi nad lahendada tahavad?"
+      },
+      "emotional_driver": {
+        "label": "Mida nad ostes tunnevad?"
+      },
+      "why_choose": {
+        "label": "Miks nad valivad teid, mitte teisi?",
+        "hint": "Üks lause."
+      },
+      "brand_feel": {
+        "label": "Milline peaks bränd tunduma?",
+        "hint": "Valige kuni 3 või lisage enda omi."
+      },
+      "provocative": {
+        "label": "Kui provokatiivsed võivad reklaamid olla?"
+      },
+      "red_lines": {
+        "label": "Mida reklaamid ei tohi kunagi öelda ega näidata?"
+      },
+      "guidelines_file": {
+        "label": "Brändijuhised"
+      },
+      "tone_file": {
+        "label": "Hääletooni dokument"
+      },
+      "products": {
+        "label": "Milliseid tooteid me reklaamime?"
+      },
+      "core_benefit": {
+        "label": "Mis on peamine kasu?"
+      },
+      "usps": {
+        "label": "Mis teid eristab?",
+        "hint": "Lühikesed pealkirjad, kuni 40 märki."
+      },
+      "pricing": {
+        "label": "Kuidas see hinnastatud on?"
+      },
+      "offers": {
+        "label": "Kas on pakkumisi või soodustusi?"
+      },
+      "objections": {
+        "label": "Mis hoiab inimesi ostmast tagasi?",
+        "hint": "Kuni 3."
+      },
+      "channels": {
+        "label": "Kus olete varem reklaaminud?"
+      },
+      "worked_best": {
+        "label": "Mis on kõige paremini toiminud?"
+      },
+      "not_worked": {
+        "label": "Mis ei ole toiminud?"
+      },
+      "biggest_mistake": {
+        "label": "Mis oli teie suurim viga reklaamiga?"
+      },
+      "proof_claims": {
+        "label": "Milliseid tõendeid me kasutada võime?",
+        "hint": "Arvustused, auhinnad, numbrid, uuringud. Lisage faile, kui neid on."
+      },
+      "legal_constraints": {
+        "label": "Kas väidetele kehtivad õiguslikud piirangud?"
+      },
+      "figma_access": {
+        "label": "Link teie Figma failidele"
+      },
+      "existing_ads": {
+        "label": "Link teie olemasolevatele reklaamidele"
+      },
+      "imagery_links": {
+        "label": "Link teie fotodele ja videotele"
+      },
+      "brand_assets_file": {
+        "label": "Brändimaterjalid (logod, fondid, tootefotod)"
+      },
+      "meta_account_id": {
+        "label": "Meta reklaamikonto ID"
+      },
+      "tiktok_account_id": {
+        "label": "TikToki reklaamikonto ID"
+      }
+    },
+    "opt": {
+      "goal_primary": {
+        "sales": "Müük",
+        "new_customers": "Uued kliendid",
+        "app_installs": "Rakenduse installimised",
+        "brand_awareness": "Brändi tuntus"
+      },
+      "spend_range": {
+        "lt_5k": "Alla 5k",
+        "5k_15k": "5k kuni 15k",
+        "15k_50k": "15k kuni 50k",
+        "50k_150k": "50k kuni 150k",
+        "150k_500k": "150k kuni 500k",
+        "gt_500k": "Üle 500k"
+      },
+      "brand_feel": {
+        "bold": "Julge",
+        "playful": "Mänguline",
+        "premium": "Premium",
+        "warm": "Soe",
+        "authentic": "Autentne",
+        "minimal": "Minimalistlik"
+      },
+      "provocative": {
+        "1": "Turvaline",
+        "2": "Leebe",
+        "3": "Otsekohene",
+        "4": "Terav",
+        "5": "Provokatiivne"
+      },
+      "channels": {
+        "meta": "Meta",
+        "tiktok": "TikTok",
+        "youtube": "YouTube",
+        "google": "Google",
+        "snapchat": "Snapchat",
+        "influencer": "Mõjutajad",
+        "other_channel": "Muu"
+      }
+    },
+    "detail": {
+      "spend_range": {
+        "current": "praegune",
+        "planned": "planeeritud"
+      }
+    },
+    "explain": {
+      "provocative": {
+        "1": "Mitte midagi, mis võiks kedagi solvata.",
+        "2": "Sõbralik ja kerge.",
+        "3": "Selge ja enesekindel.",
+        "4": "Nihutab norme ja võib arvamusi jagada.",
+        "5": "Julged väited ja tugevad reaktsioonid on teretulnud."
+      }
+    }
   }
 }

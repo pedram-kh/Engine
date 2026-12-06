@@ -256,5 +256,217 @@
     "newComment": "Jauns komentārs",
     "badge": "Komentāri: {part}, atvērti {count}",
     "show": "Parādīt šo daļu lapā"
+  },
+  "q": {
+    "section": {
+      "business": {
+        "title": "Jūsu uzņēmums",
+        "intro": "Ar ko mēs sadarbojamies jūsu uzņēmumā."
+      },
+      "goals": {
+        "title": "Mērķi",
+        "intro": "Ko reklāmām jāsasniedz."
+      },
+      "audience": {
+        "title": "Auditorija",
+        "intro": "Kas pie jums pērk un kāpēc."
+      },
+      "voice": {
+        "title": "Zīmola balss",
+        "intro": "Kā jūsu zīmolam jāskan un jāizskatās."
+      },
+      "product": {
+        "title": "Produkts",
+        "intro": "Ko mēs reklamējam."
+      },
+      "history": {
+        "title": "Reklāmas vēsture",
+        "intro": "Ko jūs jau esat izmēģinājuši."
+      },
+      "proof": {
+        "title": "Pierādījumi un noteikumi",
+        "intro": "Ko drīkstam apgalvot un ko ne."
+      },
+      "access": {
+        "title": "Piekļuve",
+        "intro": "Saites un konti, kas mums vajadzīgi sākumam."
+      }
+    },
+    "optional": "Neobligāti",
+    "unit": {
+      "perOrder": "par pasūtījumu"
+    },
+    "comments": {
+      "whole": "Šis jautājums"
+    },
+    "question": {
+      "contact_primary": {
+        "label": "Kas ir jūsu galvenā kontaktpersona?"
+      },
+      "signoff_contacts": {
+        "label": "Kas apstiprina radošo materiālu?",
+        "hint": "Līdz 5 cilvēkiem."
+      },
+      "finance_contact": {
+        "label": "Kas nodarbojas ar rēķiniem?"
+      },
+      "goal_primary": {
+        "label": "Ko jūs vēlaties no šīs kampaņas vislielākā mērā?",
+        "hint": "Atlasiet visu, kas der."
+      },
+      "cpa_target": {
+        "label": "Mērķa izmaksas par pasūtījumu"
+      },
+      "roas_target": {
+        "label": "Mērķa reklāmas izdevumu atdeve (ROAS)"
+      },
+      "spend_range": {
+        "label": "Mēneša reklāmas budžets"
+      },
+      "audience_primary": {
+        "label": "Kāda ir jūsu galvenā auditorija?"
+      },
+      "audience_secondary": {
+        "label": "Kas vēl pie jums pērk?"
+      },
+      "pain_point": {
+        "label": "Kādu problēmu viņi vēlas atrisināt?"
+      },
+      "emotional_driver": {
+        "label": "Ko viņi izjūt, pērkot?"
+      },
+      "why_choose": {
+        "label": "Kāpēc viņi izvēlas jūs, nevis citus?",
+        "hint": "Viens teikums."
+      },
+      "brand_feel": {
+        "label": "Kādai jābūt zīmola sajūtai?",
+        "hint": "Izvēlieties līdz 3 vai pievienojiet savus."
+      },
+      "provocative": {
+        "label": "Cik provokatīvas drīkst būt reklāmas?"
+      },
+      "red_lines": {
+        "label": "Ko reklāmas nekad nedrīkst teikt vai rādīt?"
+      },
+      "guidelines_file": {
+        "label": "Zīmola vadlīnijas"
+      },
+      "tone_file": {
+        "label": "Toņa dokuments"
+      },
+      "products": {
+        "label": "Kādus produktus reklamējam?"
+      },
+      "core_benefit": {
+        "label": "Kāds ir galvenais ieguvums?"
+      },
+      "usps": {
+        "label": "Ar ko jūs atšķiraties?",
+        "hint": "Īsi nosaukumi, līdz 40 rakstzīmēm."
+      },
+      "pricing": {
+        "label": "Kāda ir cena?"
+      },
+      "offers": {
+        "label": "Vai ir piedāvājumi vai atlaides?"
+      },
+      "objections": {
+        "label": "Kas attur cilvēkus no pirkuma?",
+        "hint": "Līdz 3."
+      },
+      "channels": {
+        "label": "Kur jūs līdz šim reklamējāties?"
+      },
+      "worked_best": {
+        "label": "Kas strādāja vislabāk?"
+      },
+      "not_worked": {
+        "label": "Kas nestrādāja?"
+      },
+      "biggest_mistake": {
+        "label": "Kāda ir jūsu lielākā kļūda reklāmā?"
+      },
+      "proof_claims": {
+        "label": "Kādus pierādījumus mēs varam izmantot?",
+        "hint": "Atsauksmes, balvas, skaitļi, pētījumi. Pievienojiet failus, ja tādi ir."
+      },
+      "legal_constraints": {
+        "label": "Vai apgalvojumiem ir juridiski ierobežojumi?"
+      },
+      "figma_access": {
+        "label": "Saite uz jūsu Figma failiem"
+      },
+      "existing_ads": {
+        "label": "Saite uz jūsu esošajām reklāmām"
+      },
+      "imagery_links": {
+        "label": "Saite uz jūsu fotoattēliem un video"
+      },
+      "brand_assets_file": {
+        "label": "Zīmola materiāli (logotipi, fonti, produktu fotoattēli)"
+      },
+      "meta_account_id": {
+        "label": "Meta reklāmas konta ID"
+      },
+      "tiktok_account_id": {
+        "label": "TikTok reklāmas konta ID"
+      }
+    },
+    "opt": {
+      "goal_primary": {
+        "sales": "Pārdošana",
+        "new_customers": "Jauni klienti",
+        "app_installs": "Lietotnes instalēšanas",
+        "brand_awareness": "Zīmola atpazīstamība"
+      },
+      "spend_range": {
+        "lt_5k": "Mazāk par 5k",
+        "5k_15k": "No 5k līdz 15k",
+        "15k_50k": "No 15k līdz 50k",
+        "50k_150k": "No 50k līdz 150k",
+        "150k_500k": "No 150k līdz 500k",
+        "gt_500k": "Vairāk par 500k"
+      },
+      "brand_feel": {
+        "bold": "Drosmīgs",
+        "playful": "Rotaļīgs",
+        "premium": "Premium",
+        "warm": "Silts",
+        "authentic": "Autentisks",
+        "minimal": "Minimālistisks"
+      },
+      "provocative": {
+        "1": "Drošs",
+        "2": "Maigs",
+        "3": "Tiešs",
+        "4": "Ass",
+        "5": "Provokatīvs"
+      },
+      "channels": {
+        "meta": "Meta",
+        "tiktok": "TikTok",
+        "youtube": "YouTube",
+        "google": "Google",
+        "snapchat": "Snapchat",
+        "influencer": "Ietekmētāji",
+        "other_channel": "Cits"
+      }
+    },
+    "detail": {
+      "spend_range": {
+        "current": "pašreizējais",
+        "planned": "plānotais"
+      }
+    },
+    "explain": {
+      "provocative": {
+        "1": "Nekas, kas varētu kādu aizvainot.",
+        "2": "Draudzīgs, viegls.",
+        "3": "Skaidrs un pārliecinošs.",
+        "4": "Pārkāpj normas un var sadalīt viedokļus.",
+        "5": "Drosmīgi apgalvojumi un spēcīgas reakcijas ir gaidītas."
+      }
+    }
   }
 }
