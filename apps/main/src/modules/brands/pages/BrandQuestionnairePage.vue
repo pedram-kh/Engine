@@ -195,7 +195,11 @@ watch(locale, (l) => void registerClientViewMessages(target, l))
       </template>
     </AgencyPageHeader>
 
-    <v-skeleton-loader v-if="loading" type="article" data-test="questionnaire-page-loading" />
+    <v-skeleton-loader
+      v-if="loading && state === null"
+      type="article"
+      data-test="questionnaire-page-loading"
+    />
     <v-alert v-else-if="failed" type="error" variant="tonal" data-test="questionnaire-page-error">
       {{ t('app.questionnaire.panel.errors.loadFailed') }}
     </v-alert>

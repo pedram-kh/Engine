@@ -19,6 +19,7 @@ vi.mock('@/modules/waves/api/waves.api', () => ({ wavesApi: { list: vi.fn() } })
 
 import { wavesApi } from '@/modules/waves/api/waves.api'
 import { BRAND_ULID, makeWave, mountWithApp, type Role } from '@/modules/waves/waveTestKit'
+import { CommentsBox } from '@catalyst/client-view'
 import { questionnaireApi, type QQuestion, type QuestionnaireState } from '../api/questionnaire.api'
 import BrandQuestionnairePage from './BrandQuestionnairePage.vue'
 
@@ -108,6 +109,16 @@ describe('BrandQuestionnairePage', () => {
     const w = await mountPage(state({ state: 'unsent', questions: [] }))
     expect(w.get('[data-test="questionnaire-unsent"]').text()).toContain('not been sent')
     expect(w.find('[data-test="answers-audience"]').exists()).toBe(false)
+  })
+
+  it('a comment sent from the page reloads the numbers without tearing the page down (found in the walk: the thread closed)', async () => {
+    const w = await mountPage(state())
+    const before = w.get('[data-test="answer-audience_primary"]').element
+    w.findComponent(CommentsBox).vm.$emit('changed')
+    await flushPromises()
+    expect(questionnaireApi.show).toHaveBeenCalledTimes(2)
+    expect(w.find('[data-test="questionnaire-page-loading"]').exists()).toBe(false)
+    expect(w.get('[data-test="answer-audience_primary"]').element).toBe(before)
   })
 
   it('shows the answer, who answered, the file beside it; marks skipped and missing differently', async () => {
