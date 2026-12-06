@@ -10,6 +10,7 @@ use App\Modules\Portal\Http\Controllers\PortalAnswerController;
 use App\Modules\Portal\Http\Controllers\PortalAuthController;
 use App\Modules\Portal\Http\Controllers\PortalCommentController;
 use App\Modules\Portal\Http\Controllers\PortalFilesController;
+use App\Modules\Portal\Http\Controllers\PortalHomeController;
 use App\Modules\Portal\Http\Controllers\PortalImageController;
 use App\Modules\Portal\Http\Controllers\PortalTeamController;
 use App\Modules\Portal\Http\Controllers\PortalWaveController;
@@ -95,6 +96,8 @@ Route::prefix('portal')->group(function (): void {
         });
 
         // PL-6X.2: Team. Behind `client_onboarding_enabled` (the fixed 404 when off). The brand is the person's, never a parameter.
+        // PL-6X.2: the Home read: what needs this person (questionnaire, answers to approve, file requests, the kick-off link) and the wave list.
+        Route::get('home', [PortalHomeController::class, 'index'])->name('portal.home');
         Route::get('team', [PortalTeamController::class, 'index'])->name('portal.team');
         Route::post('team/invitations', [PortalTeamController::class, 'invite'])->middleware('throttle:portal-team-write')->name('portal.team.invite');
 

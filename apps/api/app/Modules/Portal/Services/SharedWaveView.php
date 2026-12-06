@@ -97,6 +97,42 @@ final class SharedWaveView
     }
 
     /**
+     * PL-6X.2 (Home): how many shared items of this wave still wait for the client's answer. Only what the client can SEE counts: a concept the
+     * agency shared and ticked that is still `awaiting`; a visible creator and a visible script (latest sent version) with no current decision (an
+     * undo reads as no decision). "Changes requested" and "approved" are decided, so they are NOT counted, and a section the agency did not share
+     * counts for nothing. The same visibility helpers as the headers, so the two cannot disagree.
+     */
+    public function awaiting(Wave $wave): int
+    {
+        $shares = $this->shares($wave);
+        if ($shares->isEmpty()) {
+            return 0;
+        }
+        $marketIds = $shares->pluck('market_id')->filter()->unique()->all();
+        $n = 0;
+        foreach (WaveMarket::query()->where('wave_id', $wave->id)->whereIn('id', $marketIds)->get() as $market) {
+            if ($this->isShared($shares, ShareSection::Concepts, $market->id)) {
+                $ids = WaveClientConcept::query()->where('wave_id', $wave->id)->where('market_id', $market->id)->pluck('concept_id');
+                $n += WaveConcept::query()->whereIn('id', $ids)->get()->filter(static fn (WaveConcept $c): bool => $c->status->value === 'awaiting')->count();
+            }
+            if ($this->isShared($shares, ShareSection::Creators, $market->id)) {
+                foreach ($this->visibleCreators($wave, $market) as [, $slot]) {
+                    $n += $this->latestCreatorDecision($slot) === null ? 1 : 0;
+                }
+            }
+            if ($this->isShared($shares, ShareSection::Scripts, $market->id)) {
+                foreach ($this->visibleCreators($wave, $market) as [, $slot]) {
+                    foreach ($this->visibleScripts($slot) as [, $version]) {
+                        $n += $this->latestScriptDecision($version) === null ? 1 : 0;
+                    }
+                }
+            }
+        }
+
+        return $n;
+    }
+
+    /**
      * E2: the wave header: the markets that have something shared and the section states of each.
      *
      * @return array<string, mixed>|null

@@ -38,6 +38,27 @@ final class QuestionnaireService
     ) {}
 
     /** The sent questionnaire of a brand (null before "Send questionnaire"). Tenant-scoped like every agency table. */
+    /**
+     * PL-6X.2 Home: the questionnaire in four numbers and the kick-off link, for the brand of the signed-in person. Built by the presenter's allow-list.
+     *
+     * @return array{state: string, answered: int, total: int, submitted_at: string|null, booking_url: string|null}
+     */
+    public function homeSummary(ClientPerson $person): array
+    {
+        $brand = Brand::withTrashed()->findOrFail($person->brand_id);
+        $agency = Agency::query()->findOrFail($person->agency_id);
+        $q = QuestionnairePresenter::build($this->forBrand($person->brand_id), $brand, $agency, $person);
+        $url = $q['booking_url'] ?? null;
+
+        return [
+            'state' => (string) $q['state'],
+            'answered' => (int) $q['progress']['answered'],
+            'total' => (int) $q['progress']['total'],
+            'submitted_at' => $q['submitted_at'],
+            'booking_url' => is_string($url) ? $url : null,
+        ];
+    }
+
     public function forBrand(int $brandId): ?BrandQuestionnaire
     {
         return BrandQuestionnaire::query()->where('brand_id', $brandId)->whereNotNull('sent_at')->first();

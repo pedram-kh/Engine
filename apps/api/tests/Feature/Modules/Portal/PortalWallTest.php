@@ -249,6 +249,7 @@ it('pins the portal route table: every route under api/v1/portal is known, and e
         'POST api/v1/portal/questionnaire/uploads/{upload}/complete' => true,
         'POST api/v1/portal/questionnaire/uploads/{upload}/parts' => true,
         // PL-6X.2: Team (and below, as each is built: Files, Home). Every one needs a person; each is the fixed 404 while client_onboarding_enabled is off.
+        'GET api/v1/portal/home' => true,
         'GET api/v1/portal/team' => true,
         'POST api/v1/portal/team/invitations' => true,
         'GET api/v1/portal/files' => true,
