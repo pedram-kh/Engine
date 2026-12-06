@@ -57,7 +57,7 @@ final class FootageExtras
      *
      * @return array{limits: array<string, mixed>, scripts: list<array<string, mixed>>}
      */
-    public static function present(FootageSubmission $submission, bool $forCreator): array
+    public static function present(FootageSubmission $submission, bool $forCreator, ?HandoffBrief $brief = null): array
     {
         $scriptIds = DB::table('footage_slots')->where('submission_id', $submission->id)->whereNull('retired_at')->distinct()->pluck('script_id')->all();
         $scripts = WaveScript::query()->withoutGlobalScopes()->whereIn('id', $scriptIds)->orderBy('number')->get(['id', 'ulid', 'number']);
@@ -74,7 +74,10 @@ final class FootageExtras
             ];
         }
 
-        return [
+        // The creator's page asks one thing more: may she still add or change an extra? (the brief is read and editing has not started.)
+        $open = $forCreator && $brief !== null ? ['open' => $brief->acknowledged_at !== null && ! self::editingStarted($brief)] : [];
+
+        return $open + [
             'limits' => ['per_script' => FootageLimits::EXTRAS_PER_SCRIPT, 'max_bytes' => FootageLimits::MAX_BYTES, 'part_bytes' => FootageLimits::PART_BYTES, 'note_max' => FootageLimits::EXTRA_NOTE_MAX, 'types' => array_keys(self::BY_EXTENSION)],
             'scripts' => $out,
         ];
@@ -408,13 +411,19 @@ final class FootageExtras
         }
     }
 
-    /** @throws FootageRefused */
-    private function assertOpen(HandoffBrief $brief): void
+    private static function editingStarted(HandoffBrief $brief): bool
     {
         $wave = Wave::query()->withoutGlobalScopes()->find($brief->wave_id);
         $slot = WaveCreator::query()->withoutGlobalScopes()->whereKey($brief->wave_creator_id)->first();
         $stage = $wave === null || $slot === null ? null : WaveCreatorBoardRules::stageOf($wave, $slot);
-        if (in_array($stage, self::EDITING_STAGES, true)) {
+
+        return in_array($stage, self::EDITING_STAGES, true);
+    }
+
+    /** @throws FootageRefused */
+    private function assertOpen(HandoffBrief $brief): void
+    {
+        if (self::editingStarted($brief)) {
             throw new FootageRefused(FootageRefused::EDITING_STARTED, 'Editing has started on this footage. Extra files can no longer be added or changed.', 409);
         }
     }

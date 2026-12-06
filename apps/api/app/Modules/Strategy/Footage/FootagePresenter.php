@@ -48,7 +48,7 @@ final class FootagePresenter
             'progress' => FootageSubmissions::progress($slots),
             'limits' => ['max_bytes' => FootageLimits::MAX_BYTES, 'part_bytes' => FootageLimits::PART_BYTES, 'containers' => [FootageLimits::MP4, FootageLimits::MOV], 'audio_containers' => FootageLimits::AUDIO],
             'slots' => $rows,
-            'extras' => FootageExtras::present($submission, forCreator: true),
+            'extras' => FootageExtras::present($submission, forCreator: true, brief: $brief),
         ];
     }
 

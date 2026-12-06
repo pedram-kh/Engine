@@ -144,6 +144,7 @@ it('allows extras after the footage is submitted and refuses them once editing h
     foreach (['in_edits', 'client_review', 'approved'] as $stage) {
         $card->update(['column_id' => BoardColumn::query()->where('board_id', $card->board_id)->where('stage_key', $stage)->firstOrFail()->id]);
         F::as($w['user'])->postJson($url, ['size' => 100, 'filename' => 'x.jpg', 'mime' => 'image/jpeg'])->assertStatus(409)->assertJsonPath('errors.0.code', 'footage.editing_started');
+        expect(F::as($w['user'])->getJson(F::creatorUrl($w))->json('data.extras.open'))->toBeFalse();
     }
 });
 
@@ -163,6 +164,16 @@ it('shows the agency the extras with a short link, never the file name; the link
     expect($link->json('data.url'))->toContain('SIGNED-URL-CANARY');
     $dump = json_encode(DB::table('audit_logs')->get());
     expect($dump)->not->toContain('SIGNED-URL-CANARY')->and($dump)->not->toContain('secret-name')->and($dump)->not->toContain('A note');
+});
+
+it('tells the creator whether extras are still open: open before editing starts, closed once it has (never in the agency view)', function (): void {
+    $w = F::sent();
+    $script = ex_script($w);
+    ex_add($w, $script, ByteFixtures::all()['jpg'], 'a.jpg', 'image/jpeg', null);
+    expect(F::as($w['user'])->getJson(F::creatorUrl($w))->assertOk()->json('data.extras.open'))->toBeTrue();
+    expect(F::as($w['admin'])->getJson(F::agencyUrl($w))->assertOk()->json('data.extras'))->not->toHaveKey('open');
+    F::fillAndSubmit($w);
+    expect(F::as($w['user'])->getJson(F::creatorUrl($w))->json('data.extras.open'))->toBeTrue();
 });
 
 it('gives the agency an inline link to SHOW an extra, only after submit, only for a reviewer of that wave, and writes no audit row', function (): void {
