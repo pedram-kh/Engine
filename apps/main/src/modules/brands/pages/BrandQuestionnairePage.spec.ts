@@ -198,6 +198,9 @@ describe('BrandQuestionnairePage', () => {
     await w.get('[data-test="questionnaire-usps-run"]').trigger('click')
     await flushPromises()
     expect(w.get('[data-test="questionnaire-usps-result"]').text()).toBe('Added 1.')
+    // the line belongs to the USP question alone: it was drawn under EVERY answer once (found by the pl6x1 e2e run)
+    expect(w.findAll('[data-test="questionnaire-usps-result"]')).toHaveLength(1)
+    expect(w.findAll('[data-test^="answer-"]').length).toBeGreaterThan(1)
     vi.mocked(questionnaireApi.useUsps).mockRejectedValueOnce(
       new ApiError({ status: 422, code: 'questionnaire.no_usps', message: 'x' }),
     )

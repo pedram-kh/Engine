@@ -180,9 +180,16 @@ test('portal: every question kind saves by itself and is still there after a rel
   await field(page, 'q-contact_primary-0-email').blur()
   await saved(page)
   await snap(page, 'business-1600.png')
+  // close-out look (frames P04a to P04i): the rail and the section are cards, the section kicker is in capitals
+  await expect(page.locator('.qn-page__kicker')).toHaveCSS('text-transform', 'uppercase')
+  await expect(page.locator('.qn-page__rail')).toHaveCSS('border-top-width', '1px')
+  await expect(page.locator('.qn-page__main')).toHaveCSS('border-top-width', '1px')
 
   // multi, number, single
   await page.goto(`/b/${boltKey}/questionnaire/goals`)
+  await expect(t(page, 'q-back')).toHaveClass(/v-btn--variant-outlined/)
+  await expect(t(page, 'q-back').locator('.mdi-arrow-left')).toHaveCount(1)
+  await expect(t(page, 'q-next').locator('.mdi-arrow-right')).toHaveCount(1)
   await t(page, 'q-goal_primary-opt-new_customers').click()
   await field(page, 'q-cpa_target-input').fill('12')
   await t(page, 'q-spend_range-opt-5k_15k').click()
@@ -354,7 +361,7 @@ test('portal: check your answers, submit with a gap, thanks, edit after submit; 
   const [actx, agency] = await agencyContext(browser, 1600)
   await agency.goto(`${MAIN}/brands/${I.bolt}/questionnaire`)
   const art = t(agency, 'answer-pain_point')
-  await art.locator('[data-test="cv-comments-toggle"]').click()
+  await art.locator('[data-test="cv-qt-toggle"]').click()
   await expect(art).toContainText('Is this about retail or online?')
   await art.locator('[data-test="cv-composer-input"]').first().fill('Online first, thank you.')
   await art.locator('[data-test="cv-composer-send"]').first().click()
@@ -363,7 +370,7 @@ test('portal: check your answers, submit with a gap, thanks, edit after submit; 
   await expect(art.locator('[data-test="cv-composer-input"]').first()).toBeVisible()
   await snap(agency, 'answers-reply-1600.png')
   await agency.reload()
-  await art.locator('[data-test="cv-comments-toggle"]').click()
+  await art.locator('[data-test="cv-qt-toggle"]').click()
   await expect(art).toContainText('Online first, thank you.')
 
   // the agency was told: the bell has a notification that names the questionnaire (no answer text in it)
@@ -440,15 +447,29 @@ test('creator: audio on a hook slot, extra files before and after submit, the ca
   }
   const slots = emil.locator('[data-testid^="footage-slot-0"]')
   expect(await slots.count()).toBe(3)
+  const lane = (n: number, l: 'video' | 'voice') => slots.nth(n).getByTestId(`footage-lane-${l}`)
+  // A1: hook A holds a video AND a voice file, hook B a voice file only, hook C nothing; counts are blocks
+  await expect(lane(0, 'video')).toHaveAttribute('data-state', 'uploaded')
+  await expect(lane(0, 'voice')).toHaveAttribute('data-state', 'uploaded')
+  await expect(lane(1, 'video')).toHaveAttribute('data-state', 'empty')
+  await expect(lane(1, 'voice')).toHaveAttribute('data-state', 'uploaded')
+  await expect(lane(2, 'video')).toHaveAttribute('data-state', 'empty')
+  await expect(lane(2, 'voice')).toHaveAttribute('data-state', 'empty')
+  await expect(emil.getByTestId('creator-footage-overall')).toContainText(/2 of 3/)
+  // Submit is shut, with its reason, while hook C has no file at all
+  await expect(emil.getByTestId('creator-footage-submit')).toBeDisabled()
+  await expect(emil.getByTestId('creator-footage-need')).toContainText(/video or a voice file/i)
+  await snap(emil, 'creator-video-and-voice-1600.png')
   const [chooser] = await Promise.all([
     emil.waitForEvent('filechooser'),
-    slots.nth(2).getByTestId('footage-slot-audio-add').click(),
+    slots.nth(2).getByTestId('footage-lane-choose-voice').click(),
   ])
   await chooser.setFiles({ name: 'voice.wav', mimeType: 'audio/wav', buffer: WAV })
-  await expect(slots.nth(2).getByTestId('footage-slot-state')).toHaveText(/uploaded/i, {
-    timeout: 60_000,
-  })
-  await expect(slots.nth(2)).toContainText(/audio/i)
+  await expect(lane(2, 'voice')).toHaveAttribute('data-state', 'uploaded', { timeout: 60_000 })
+  await expect(lane(2, 'video')).toHaveAttribute('data-state', 'empty')
+  // a voice file alone is enough for the block: Submit opens
+  await expect(emil.getByTestId('creator-footage-submit')).toBeEnabled()
+  await expect(emil.getByTestId('creator-footage-need')).toHaveCount(0)
   await slots.nth(0).getByTestId('footage-slot-said-open').click()
   await expect(slots.nth(0).getByTestId('footage-slot-said')).toBeVisible()
   await snap(emil, 'creator-audio-1600.png')
@@ -499,6 +520,47 @@ test('creator: audio on a hook slot, extra files before and after submit, the ca
   await nctx.close()
 })
 
+test('creator: right after "I have read it" Extra files opens; a creator whose card is in editing sees them closed, with the reason', async ({
+  browser,
+}) => {
+  const open = async (name: string) => {
+    const [ctx, page] = await creatorContext(browser, name)
+    const ids = (
+      (await (await as(creatorEmail(name))).send('GET', '/creators/me/assignments')).json
+        .data as Array<{ id: string }>
+    ).map((a) => a.id)
+    // a creator can hold an assignment with no brief (a card without scripts): take the first that has one
+    for (const id of ids) {
+      await page.goto(`${MAIN}/creator/assignments/${id}/brief`)
+      const brief = page.getByText(/Your brief for/i).first()
+      const none = page.getByText(/There is no brief here/i)
+      await brief.or(none).first().waitFor({ timeout: 20_000 })
+      if (await brief.isVisible()) break
+    }
+    return [ctx, page] as const
+  }
+  // Oskar has not read the brief: the slots wait, then "I have read it" opens the extras at once
+  const [octx, oskar] = await open('oskar')
+  await oskar
+    .getByTestId('creator-footage')
+    .waitFor({ state: 'attached' })
+    .catch(() => undefined)
+  await expect(oskar.getByTestId('extras-add')).toHaveCount(0)
+  await oskar.getByRole('button', { name: /I have read it/i }).click()
+  await expect(oskar.getByTestId('extras-add').first()).toBeEnabled({ timeout: 20_000 })
+  await snap(oskar, 'creator-oskar-after-ack-1600.png')
+  await octx.close()
+  // Hana: footage approved and the card is in editing: no Add, notes read-only, the reason is written
+  const [hctx, hana] = await open('hana')
+  await hana.getByTestId('extras-locked').first().waitFor({ timeout: 30_000 })
+  await expect(hana.getByTestId('extras-add')).toHaveCount(0)
+  await expect(hana.getByTestId('extras-locked').first()).toContainText(/Editing has started/i)
+  await snap(hana, 'creator-hana-editing-1600.png')
+  await hana.setViewportSize({ width: 390, height: 844 })
+  await noSideways(hana)
+  await hctx.close()
+})
+
 test('agency review: the audio plays in a player, the extra files are listed with their kind, a photo is shown on request, an HEIC is offered as a download', async ({
   browser,
 }) => {
@@ -519,11 +581,33 @@ test('agency review: the audio plays in a player, the extra files are listed wit
       expect(await dialog.locator('[data-test="footage-extra-download"]').count()).toBeGreaterThan(
         0,
       )
-      // the third hook holds the voice take: its Play button opens an audio player (not a video one)
-      await dialog.getByRole('button', { name: 'Play' }).nth(2).click()
+      // A1: hook A holds a video and a voice file; each has its own player, its own state and its own Approve / Ask to re-film
+      const voice = dialog.locator('[data-lane="voice"]').first()
+      const video = dialog.locator('[data-lane="video"]').first()
+      await voice.getByRole('button', { name: 'Play' }).click()
       await expect(dialog.locator('audio[data-test^="footage-audio-"]')).toHaveCount(1, {
         timeout: 20_000,
       })
+      await video.getByRole('button', { name: 'Play' }).click()
+      await expect(dialog.locator('video')).toHaveCount(1, { timeout: 20_000 })
+      await expect(t(agency, 'footage-review-count')).toContainText(/0 of 3 approved/)
+      await voice.getByRole('button', { name: /^Approve$/ }).click()
+      await expect(voice.locator('[data-test^="footage-file-state-"]')).toContainText(/Approved/i, {
+        timeout: 15_000,
+      })
+      await expect(video.locator('[data-test^="footage-file-state-"]')).toContainText(/To review/i)
+      // one file approved is not a block approved: the count still says 0 of 3
+      await expect(t(agency, 'footage-review-count')).toContainText(/0 of 3 approved/)
+      await video.getByRole('button', { name: /re-film/i }).click()
+      await t(agency, 'footage-refilm-note')
+        .locator('textarea:visible')
+        .first()
+        .fill('More daylight, please.')
+      await t(agency, 'footage-refilm-send').click()
+      await expect(video.locator('[data-test^="footage-file-state-"]')).toContainText(/Re-film/i, {
+        timeout: 15_000,
+      })
+      await expect(voice.locator('[data-test^="footage-file-state-"]')).toContainText(/Approved/i)
       await snap(agency, 'review-extras-1600.png')
       break
     }
@@ -546,7 +630,9 @@ test('who sees what: a client of another brand, another creator and another agen
   expect([403, 404]).toContain(peek.status)
 
   // Dora belongs to Bolt Snacks: the Bolt Food link does not give her a code
-  const before = (await mailsTo(request, DORA)).filter((m) => /sign-in code/i.test(m)).length
+  const before = (await mailsTo(request, DORA)).filter((m) =>
+    /Your code is:\s*\d{6}/.test(m),
+  ).length
   const stranger = await browser.newContext({ baseURL: 'http://portal.localhost:5175' })
   const sp = await stranger.newPage()
   await sp.goto(`/b/${boltKey}`)
@@ -556,7 +642,7 @@ test('who sees what: a client of another brand, another creator and another agen
   await sp.locator('[data-test="code-input"]').waitFor()
   await stranger.close()
   await new Promise((r) => setTimeout(r, 1500))
-  const after = (await mailsTo(request, DORA)).filter((m) => /sign-in code/i.test(m)).length
+  const after = (await mailsTo(request, DORA)).filter((m) => /Your code is:\s*\d{6}/.test(m)).length
   // ... and no mail is sent to her for this brand
   expect(after).toBe(before)
 
@@ -565,7 +651,9 @@ test('who sees what: a client of another brand, another creator and another agen
   const home = await browser.newContext({ baseURL: 'http://portal.localhost:5175' })
   const hp = await home.newPage()
   await signInThroughPage(hp, request, snacksKey, DORA)
-  const afterOwn = (await mailsTo(request, DORA)).filter((m) => /sign-in code/i.test(m)).length
+  const afterOwn = (await mailsTo(request, DORA)).filter((m) =>
+    /Your code is:\s*\d{6}/.test(m),
+  ).length
   expect(afterOwn).toBeGreaterThan(after)
   await home.close()
 

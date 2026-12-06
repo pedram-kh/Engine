@@ -316,7 +316,7 @@ watch(locale, (l) => void registerClientViewMessages(target, l))
             >
           </div>
           <p
-            v-if="uspResult"
+            v-if="uspResult && q.key === 'usps'"
             class="text-body-2 mt-2 mb-0"
             :class="uspResult.kind === 'error' ? 'text-error' : ''"
             :role="uspResult.kind === 'error' ? 'alert' : 'status'"
