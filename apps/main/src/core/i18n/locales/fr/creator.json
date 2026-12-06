@@ -756,7 +756,7 @@
         "said": "Note pour l'agence",
         "saidHint": "Par exemple, si vous avez dit la réplique autrement.",
         "submit": "Envoyer les rushs",
-        "need": "Ajoutez un clip pour chaque accroche et chaque réplique avant d'envoyer ({count} encore vides).",
+        "need": "Ajoutez une vidéo ou un fichier voix pour chaque accroche et chaque ligne avant d’envoyer ({count} encore vides).",
         "submittedNotice": "Rushs envoyés. L'agence va les regarder.",
         "approvedNotice": "Vos rushs sont approuvés. Merci.",
         "refilmNotice": "L'agence vous demande de retourner certains clips. Ouvrez les clips signalés et téléversez une nouvelle prise.",
@@ -814,7 +814,10 @@
           "errors": {
             "type": "Ce type de fichier n’est pas accepté. Utilisez JPG, PNG, HEIC, M4A, MP3, WAV, MP4 ou MOV."
           }
-        }
+        },
+        "laneVideo": "Vidéo",
+        "laneVoice": "Voix",
+        "uploadVoice": "Téléverser la voix"
       }
     },
     "unavailable": "Ce créateur n'est plus disponible."

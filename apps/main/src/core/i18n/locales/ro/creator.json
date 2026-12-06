@@ -756,7 +756,7 @@
         "said": "Notă pentru agenție",
         "saidHint": "De exemplu, dacă ai spus replica altfel.",
         "submit": "Trimite materialul",
-        "need": "Adaugă un clip pentru fiecare hook și replică înainte de trimitere (mai lipsesc {count}).",
+        "need": "Adaugă un video sau un fișier cu vocea pentru fiecare hook și linie înainte de trimitere ({count} încă goale).",
         "submittedNotice": "Materialul a fost trimis. Agenția îl va vedea.",
         "approvedNotice": "Materialul tău a fost aprobat. Mulțumim.",
         "refilmNotice": "Agenția îți cere să refilmezi unele clipuri. Deschide clipurile marcate și încarcă o nouă filmare.",
@@ -814,7 +814,10 @@
           "errors": {
             "type": "Acest tip de fișier nu este acceptat. Folosește JPG, PNG, HEIC, M4A, MP3, WAV, MP4 sau MOV."
           }
-        }
+        },
+        "laneVideo": "Video",
+        "laneVoice": "Voce",
+        "uploadVoice": "Încarcă vocea"
       }
     },
     "unavailable": "Acest creator nu mai este disponibil."

@@ -756,7 +756,7 @@
         "said": "Huomautus toimistolle",
         "saidHint": "Esimerkiksi jos sanoit repliikin toisin.",
         "submit": "Lähetä materiaali",
-        "need": "Lisää klippi jokaiselle hookille ja repliikille ennen lähettämistä ({count} puuttuu).",
+        "need": "Lisää video tai ääni­tiedosto jokaiseen koukkuun ja riviin ennen lähettämistä ({count} vielä tyhjänä).",
         "submittedNotice": "Materiaali lähetetty. Toimisto katsoo sen.",
         "approvedNotice": "Materiaalisi on hyväksytty. Kiitos.",
         "refilmNotice": "Toimisto pyytää kuvaamaan joitakin klippejä uudelleen. Avaa merkityt klipit ja lataa uusi otto.",
@@ -814,7 +814,10 @@
           "errors": {
             "type": "Tätä tiedostotyyppiä ei hyväksytä. Käytä JPG-, PNG-, HEIC-, M4A-, MP3-, WAV-, MP4- tai MOV-tiedostoa."
           }
-        }
+        },
+        "laneVideo": "Video",
+        "laneVoice": "Ääni",
+        "uploadVoice": "Lataa ääni"
       }
     },
     "unavailable": "Tämä sisällöntuottaja ei ole enää saatavilla."

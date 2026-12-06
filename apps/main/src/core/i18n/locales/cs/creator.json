@@ -756,7 +756,7 @@
         "said": "Poznámka pro agenturu",
         "saidHint": "Například pokud jste větu řekli jinak.",
         "submit": "Odeslat záběry",
-        "need": "Před odesláním přidejte klip ke každému hooku a větě (zbývá {count}).",
+        "need": "Před odesláním přidejte video nebo hlasový soubor ke každému háčku a řádku (stále prázdných: {count}).",
         "submittedNotice": "Záběry odeslány. Agentura se na ně podívá.",
         "approvedNotice": "Vaše záběry jsou schváleny. Děkujeme.",
         "refilmNotice": "Agentura vás žádá, abyste některé klipy natočili znovu. Otevřete označené klipy a nahrajte nový záběr.",
@@ -814,7 +814,10 @@
           "errors": {
             "type": "Tento druh souboru se nepřijímá. Použij JPG, PNG, HEIC, M4A, MP3, WAV, MP4 nebo MOV."
           }
-        }
+        },
+        "laneVideo": "Video",
+        "laneVoice": "Hlas",
+        "uploadVoice": "Nahrát hlas"
       }
     },
     "unavailable": "Tento tvůrce již není k dispozici."

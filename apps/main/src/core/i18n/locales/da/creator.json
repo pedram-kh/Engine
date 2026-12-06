@@ -756,7 +756,7 @@
         "said": "Note til bureauet",
         "saidHint": "For eksempel hvis du sagde replikken anderledes.",
         "submit": "Send materiale",
-        "need": "Tilføj et klip til hver hook og linje, før du sender ({count} mangler).",
+        "need": "Tilføj en video eller en stemmefil til hver hook og linje, før du indsender ({count} er stadig tomme).",
         "submittedNotice": "Materialet er sendt. Bureauet kigger på det.",
         "approvedNotice": "Dit materiale er godkendt. Tak.",
         "refilmNotice": "Bureauet har bedt dig optage nogle klip igen. Åbn de markerede klip og upload en ny optagelse.",
@@ -814,7 +814,10 @@
           "errors": {
             "type": "Den filtype accepteres ikke. Brug JPG, PNG, HEIC, M4A, MP3, WAV, MP4 eller MOV."
           }
-        }
+        },
+        "laneVideo": "Video",
+        "laneVoice": "Stemme",
+        "uploadVoice": "Upload stemme"
       }
     },
     "unavailable": "Denne creator er ikke længere tilgængelig."

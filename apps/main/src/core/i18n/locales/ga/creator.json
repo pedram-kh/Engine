@@ -756,7 +756,7 @@
         "said": "Nóta don ghníomhaireacht",
         "saidHint": "Mar shampla, má dúirt tú an líne ar bhealach difriúil.",
         "submit": "Cuir scannáin isteach",
-        "need": "Cuir clip leis do gach hook agus líne sula gcuireann tú isteach é ({count} fós folamh).",
+        "need": "Cuir físeán nó comhad gutha le gach hook agus líne sula gcuirfidh tú isteach ({count} fós folamh).",
         "submittedNotice": "Cuireadh na scannáin isteach. Féachfaidh an ghníomhaireacht orthu.",
         "approvedNotice": "Tá do scannáin formheasta. Go raibh maith agat.",
         "refilmNotice": "Iarrann an ghníomhaireacht ort roinnt clipeanna a athscannánú. Oscail na clipeanna marcáilte agus uaslódáil taifead nua.",
@@ -814,7 +814,10 @@
           "errors": {
             "type": "Ní ghlactar leis an gcineál comhaid sin. Úsáid JPG, PNG, HEIC, M4A, MP3, WAV, MP4 nó MOV."
           }
-        }
+        },
+        "laneVideo": "Físeán",
+        "laneVoice": "Guth",
+        "uploadVoice": "Uaslódáil guth"
       }
     },
     "unavailable": "Níl an cruthaitheoir seo ar fáil a thuilleadh."

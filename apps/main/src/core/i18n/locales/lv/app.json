@@ -3009,7 +3009,12 @@
           "heic": "HEIC fotoattēlus pārlūkā nevar parādīt. Lejupielādējiet failu, lai to atvērtu.",
           "cannotShow": "Šis pārlūks nevar parādīt failu. Lejupielādējiet to.",
           "linkFailed": "Saiti pašlaik neizdevās izveidot. Mēģiniet vēlreiz."
-        }
+        },
+        "lane": {
+          "video": "Video",
+          "voice": "Balss"
+        },
+        "approvedCount": "Apstiprināti {approved} no {total}"
       }
     },
     "clientAccess": {

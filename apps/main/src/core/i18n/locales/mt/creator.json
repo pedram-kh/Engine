@@ -756,7 +756,7 @@
         "said": "Nota għall-aġenzija",
         "saidHint": "Pereżempju, jekk għedt il-linja b'mod differenti.",
         "submit": "Ibgħat il-filmati",
-        "need": "Żid klip għal kull hook u linja qabel tibgħat ({count} għadhom vojta).",
+        "need": "Żid vidjo jew fajl tal-vuċi għal kull hook u linja qabel tibgħat ({count} għadhom vojta).",
         "submittedNotice": "Il-filmati intbagħtu. L-aġenzija se tarahom.",
         "approvedNotice": "Il-filmati tiegħek ġew approvati. Grazzi.",
         "refilmNotice": "L-aġenzija titolbok terġa' tiffilma xi klipep. Iftaħ il-klipep immarkati u tella' take ġdid.",
@@ -814,7 +814,10 @@
           "errors": {
             "type": "Dan it-tip ta' fajl mhuwiex aċċettat. Uża JPG, PNG, HEIC, M4A, MP3, WAV, MP4 jew MOV."
           }
-        }
+        },
+        "laneVideo": "Vidjo",
+        "laneVoice": "Vuċi",
+        "uploadVoice": "Tella' l-vuċi"
       }
     },
     "unavailable": "Dan il-kreatur m'għadux disponibbli."

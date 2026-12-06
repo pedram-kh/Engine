@@ -756,7 +756,7 @@
         "said": "Opomba za agencijo",
         "saidHint": "Na primer, če ste repliko povedali drugače.",
         "submit": "Oddaj posnetke",
-        "need": "Pred oddajo dodajte posnetek za vsak hook in vrstico (manjka {count}).",
+        "need": "Pred oddajo dodajte video ali glasovno datoteko za vsak uvod in vrstico (še prazno: {count}).",
         "submittedNotice": "Posnetki so oddani. Agencija jih bo pogledala.",
         "approvedNotice": "Vaši posnetki so odobreni. Hvala.",
         "refilmNotice": "Agencija vas prosi, da nekaj posnetkov posnamete znova. Odprite označene posnetke in naložite nov posnetek.",
@@ -814,7 +814,10 @@
           "errors": {
             "type": "Ta vrsta datoteke ni sprejeta. Uporabi JPG, PNG, HEIC, M4A, MP3, WAV, MP4 ali MOV."
           }
-        }
+        },
+        "laneVideo": "Video",
+        "laneVoice": "Glas",
+        "uploadVoice": "Naloži glas"
       }
     },
     "unavailable": "Ta ustvarjalec ni več na voljo."

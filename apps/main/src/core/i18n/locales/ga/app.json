@@ -3009,7 +3009,12 @@
           "heic": "Ní féidir grianghraif HEIC a thaispeáint sa bhrabhsálaí. Íoslódáil an comhad chun é a oscailt.",
           "cannotShow": "Ní féidir leis an mbrabhsálaí seo an comhad a thaispeáint. Íoslódáil ina ionad é.",
           "linkFailed": "Níorbh fhéidir an nasc a chruthú faoi láthair. Bain triail eile as."
-        }
+        },
+        "lane": {
+          "video": "Físeán",
+          "voice": "Guth"
+        },
+        "approvedCount": "{approved} as {total} ceadaithe"
       }
     },
     "clientAccess": {

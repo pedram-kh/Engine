@@ -3009,7 +3009,12 @@
           "heic": "HEIC-foton kan inte visas i webbläsaren. Ladda ner filen för att öppna den.",
           "cannotShow": "Den här webbläsaren kan inte visa filen. Ladda ner den i stället.",
           "linkFailed": "Länken kunde inte skapas just nu. Försök igen."
-        }
+        },
+        "lane": {
+          "video": "Video",
+          "voice": "Röst"
+        },
+        "approvedCount": "{approved} av {total} godkända"
       }
     },
     "clientAccess": {

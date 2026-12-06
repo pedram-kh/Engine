@@ -3009,7 +3009,12 @@
           "heic": "HEIC fotografije ne mogu se prikazati u pregledniku. Preuzmite datoteku da biste je otvorili.",
           "cannotShow": "Ovaj preglednik ne može prikazati datoteku. Preuzmite je umjesto toga.",
           "linkFailed": "Poveznicu trenutačno nije bilo moguće izraditi. Pokušajte ponovno."
-        }
+        },
+        "lane": {
+          "video": "Video",
+          "voice": "Glas"
+        },
+        "approvedCount": "Odobreno {approved} od {total}"
       }
     },
     "clientAccess": {

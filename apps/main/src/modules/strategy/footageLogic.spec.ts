@@ -1,6 +1,6 @@
 /** PL-6.3 — the agency's footage helpers, and the ONE date format (row 112). */
 import { ApiError } from '@catalyst/api-client'
-import type { AgencyFootageSlot, FootageSummary } from '@catalyst/api-client'
+import type { AgencyFootageSlot, FootageFile, FootageSummary } from '@catalyst/api-client'
 import { describe, expect, it } from 'vitest'
 
 import { briefDay } from '../creators/briefLogic'
@@ -36,9 +36,19 @@ const slot = (over: Partial<AgencyFootageSlot> = {}): AgencyFootageSlot => ({
   changed: false,
   said_text: null,
   spec: null,
-  clip: { id: 'c1', bytes: 10, container: 'mp4', completed_at: null },
+  video: {
+    id: 's1',
+    state: 'uploaded',
+    changed: false,
+    refilm_note: null,
+    clip: { id: 'c1', bytes: 10, container: 'mp4', completed_at: null },
+  },
+  voice: null,
   ...over,
 })
+
+const inState = (st: FootageFile['state']): AgencyFootageSlot =>
+  slot({ state: st, video: { ...slot().video!, state: st } })
 
 describe('footageChip', () => {
   it('names each state, and Uploading carries n of m', () => {
@@ -64,12 +74,23 @@ describe('footageChip', () => {
 describe('matchesFilter', () => {
   it('filters unreviewed, re-film and amended', () => {
     expect(matchesFilter(slot(), 'unreviewed')).toBe(true)
-    expect(matchesFilter(slot({ state: 'approved' }), 'unreviewed')).toBe(false)
-    expect(matchesFilter(slot({ state: 'refilm_asked' }), 'refilm')).toBe(true)
+    expect(matchesFilter(inState('approved'), 'unreviewed')).toBe(false)
+    expect(matchesFilter(inState('refilm_asked'), 'refilm')).toBe(true)
+    // A1: a block is still to review while ONE of its files is, and needs a re-film while one file is asked again.
+    const two = (voice: FootageFile['state']): AgencyFootageSlot =>
+      slot({
+        state: 'uploaded',
+        video: { ...slot().video!, state: 'approved' },
+        voice: { ...slot().video!, id: 'v', state: voice },
+      })
+    expect(matchesFilter(two('uploaded'), 'unreviewed')).toBe(true)
+    expect(matchesFilter(two('approved'), 'unreviewed')).toBe(false)
+    expect(matchesFilter(two('refilm_asked'), 'refilm')).toBe(true)
+    expect(matchesFilter(two('approved'), 'refilm')).toBe(false)
     expect(matchesFilter(slot({ said_text: 'I said it differently' }), 'amended')).toBe(true)
     expect(matchesFilter(slot({ kind: 'broll', said_text: 'x' }), 'amended')).toBe(false)
-    expect(matchesFilter(slot({ clip: null, state: 'empty' }), 'unreviewed')).toBe(false)
-    expect(matchesFilter(slot({ clip: null, state: 'empty' }), 'all')).toBe(true)
+    expect(matchesFilter(slot({ video: null, state: 'empty' }), 'unreviewed')).toBe(false)
+    expect(matchesFilter(slot({ video: null, state: 'empty' }), 'all')).toBe(true)
   })
 })
 

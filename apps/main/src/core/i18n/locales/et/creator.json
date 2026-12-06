@@ -756,7 +756,7 @@
         "said": "Märkus agentuurile",
         "saidHint": "Näiteks kui ütlesid lause teisiti.",
         "submit": "Esita materjal",
-        "need": "Lisage enne esitamist klipp igale hookile ja repliigile (puudu {count}).",
+        "need": "Lisa enne esitamist igale konksule ja reale video või häälefail (tühje on veel {count}).",
         "submittedNotice": "Materjal esitatud. Agentuur vaatab selle üle.",
         "approvedNotice": "Teie materjal on kinnitatud. Aitäh.",
         "refilmNotice": "Agentuur palub mõned klipid uuesti filmida. Avage märgitud klipid ja laadige üles uus võte.",
@@ -814,7 +814,10 @@
           "errors": {
             "type": "Seda tüüpi faili ei võeta vastu. Kasuta JPG, PNG, HEIC, M4A, MP3, WAV, MP4 või MOV."
           }
-        }
+        },
+        "laneVideo": "Video",
+        "laneVoice": "Hääl",
+        "uploadVoice": "Laadi hääl üles"
       }
     },
     "unavailable": "See sisulooja ei ole enam saadaval."

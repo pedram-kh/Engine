@@ -3009,7 +3009,12 @@
           "heic": "HEIC-foto's kunnen niet in de browser worden getoond. Download het bestand om het te openen.",
           "cannotShow": "Deze browser kan dit bestand niet tonen. Download het in plaats daarvan.",
           "linkFailed": "De link kon nu niet worden gemaakt. Probeer het opnieuw."
-        }
+        },
+        "lane": {
+          "video": "Video",
+          "voice": "Stem"
+        },
+        "approvedCount": "{approved} van {total} goedgekeurd"
       }
     },
     "clientAccess": {

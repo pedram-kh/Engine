@@ -3009,7 +3009,12 @@
           "heic": "HEIC-fotos kan ikke vises i browseren. Download filen for at åbne den.",
           "cannotShow": "Denne browser kan ikke vise filen. Download den i stedet.",
           "linkFailed": "Linket kunne ikke oprettes lige nu. Prøv igen."
-        }
+        },
+        "lane": {
+          "video": "Video",
+          "voice": "Stemme"
+        },
+        "approvedCount": "{approved} af {total} godkendt"
       }
     },
     "clientAccess": {

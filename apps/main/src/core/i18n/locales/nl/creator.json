@@ -756,7 +756,7 @@
         "said": "Notitie voor het bureau",
         "saidHint": "Bijvoorbeeld als je de regel anders hebt gezegd.",
         "submit": "Beeldmateriaal indienen",
-        "need": "Voeg eerst een clip toe voor elke hook en regel ({count} nog leeg).",
+        "need": "Voeg voor elke hook en regel een video of een stembestand toe voordat je indient ({count} nog leeg).",
         "submittedNotice": "Beeldmateriaal ingediend. Het bureau kijkt ernaar.",
         "approvedNotice": "Je beeldmateriaal is goedgekeurd. Bedankt.",
         "refilmNotice": "Het bureau vraagt je enkele clips opnieuw te filmen. Open de gemarkeerde clips en upload een nieuwe take.",
@@ -814,7 +814,10 @@
           "errors": {
             "type": "Dat soort bestand wordt niet geaccepteerd. Gebruik JPG, PNG, HEIC, M4A, MP3, WAV, MP4 of MOV."
           }
-        }
+        },
+        "laneVideo": "Video",
+        "laneVoice": "Stem",
+        "uploadVoice": "Stem uploaden"
       }
     },
     "unavailable": "Deze creator is niet meer beschikbaar."

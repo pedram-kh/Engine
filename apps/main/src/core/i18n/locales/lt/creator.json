@@ -756,7 +756,7 @@
         "said": "Pastaba agentūrai",
         "saidHint": "Pavyzdžiui, jei repliką pasakėte kitaip.",
         "submit": "Pateikti medžiagą",
-        "need": "Prieš pateikdami pridėkite klipą kiekvienam hook ir eilutei (trūksta {count}).",
+        "need": "Prieš pateikdami pridėkite vaizdo įrašą arba balso failą prie kiekvieno įžangos ir kiekvienos eilutės ({count} dar tuščia).",
         "submittedNotice": "Medžiaga pateikta. Agentūra ją peržiūrės.",
         "approvedNotice": "Jūsų medžiaga patvirtinta. Ačiū.",
         "refilmNotice": "Agentūra prašo kai kuriuos klipus perfilmuoti. Atidarykite pažymėtus klipus ir įkelkite naują dublį.",
@@ -814,7 +814,10 @@
           "errors": {
             "type": "Šio tipo failas nepriimamas. Naudok JPG, PNG, HEIC, M4A, MP3, WAV, MP4 arba MOV."
           }
-        }
+        },
+        "laneVideo": "Vaizdo įrašas",
+        "laneVoice": "Balsas",
+        "uploadVoice": "Įkelti balsą"
       }
     },
     "unavailable": "Šis kūrėjas nebepasiekiamas."

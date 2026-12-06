@@ -3009,7 +3009,12 @@
           "heic": "Fotografiile HEIC nu pot fi afișate în browser. Descărcați fișierul pentru a-l deschide.",
           "cannotShow": "Acest browser nu poate afișa fișierul. Descărcați-l în schimb.",
           "linkFailed": "Linkul nu a putut fi creat acum. Încercați din nou."
-        }
+        },
+        "lane": {
+          "video": "Video",
+          "voice": "Voce"
+        },
+        "approvedCount": "{approved} din {total} aprobate"
       }
     },
     "clientAccess": {

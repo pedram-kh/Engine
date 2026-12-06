@@ -3009,7 +3009,12 @@
           "heic": "HEIC-Fotos können im Browser nicht angezeigt werden. Lade die Datei herunter, um sie zu öffnen.",
           "cannotShow": "Dieser Browser kann diese Datei nicht anzeigen. Lade sie stattdessen herunter.",
           "linkFailed": "Der Link konnte gerade nicht erstellt werden. Versuche es erneut."
-        }
+        },
+        "lane": {
+          "video": "Video",
+          "voice": "Stimme"
+        },
+        "approvedCount": "{approved} von {total} freigegeben"
       }
     },
     "clientAccess": {

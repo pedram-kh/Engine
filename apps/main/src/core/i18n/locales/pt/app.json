@@ -3009,7 +3009,12 @@
           "heic": "As fotografias HEIC não podem ser mostradas no navegador. Transfira o ficheiro para o abrir.",
           "cannotShow": "Este navegador não consegue mostrar este ficheiro. Transfira-o em vez disso.",
           "linkFailed": "Não foi possível criar a ligação neste momento. Tente novamente."
-        }
+        },
+        "lane": {
+          "video": "Vídeo",
+          "voice": "Voz"
+        },
+        "approvedCount": "{approved} de {total} aprovados"
       }
     },
     "clientAccess": {

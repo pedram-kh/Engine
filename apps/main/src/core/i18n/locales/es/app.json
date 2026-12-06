@@ -3009,7 +3009,12 @@
           "heic": "Las fotos HEIC no se pueden mostrar en el navegador. Descarga el archivo para abrirlo.",
           "cannotShow": "Este navegador no puede mostrar este archivo. Descárgalo en su lugar.",
           "linkFailed": "No se pudo crear el enlace ahora mismo. Inténtalo de nuevo."
-        }
+        },
+        "lane": {
+          "video": "Vídeo",
+          "voice": "Voz"
+        },
+        "approvedCount": "{approved} de {total} aprobados"
       }
     },
     "clientAccess": {

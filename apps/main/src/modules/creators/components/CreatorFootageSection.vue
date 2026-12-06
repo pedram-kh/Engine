@@ -23,7 +23,7 @@ import {
   type SaidStatus,
 } from '../footage/footageLogic'
 import { useCreatorExtras } from '../footage/useCreatorExtras'
-import { useCreatorFootage, type SlotUpload } from '../footage/useCreatorFootage'
+import { upKey, useCreatorFootage, type SlotUpload } from '../footage/useCreatorFootage'
 import CreatorBriefScript from './CreatorBriefScript.vue'
 import CreatorFootageExtras from './CreatorFootageExtras.vue'
 import CreatorFootageSlot from './CreatorFootageSlot.vue'
@@ -83,16 +83,16 @@ function progressOf(script: number): { done: number; total: number } | null {
 interface SlotView {
   props: {
     item: Slot
-    upload: SlotUpload | undefined
+    uploads: { video?: SlotUpload; voice?: SlotUpload }
     locked: boolean
     closed: boolean
     saidStatus: SaidStatus | undefined
   }
   on: {
-    choose: (record: boolean, media?: FootageMedia) => void
-    retry: () => void
-    cancel: () => void
-    dismiss: () => void
+    choose: (record: boolean, media: FootageMedia) => void
+    retry: (media: FootageMedia) => void
+    cancel: (media: FootageMedia) => void
+    dismiss: (media: FootageMedia) => void
     say: (text: string) => void
   }
 }
@@ -102,17 +102,19 @@ function view(slot: Slot): SlotView {
   return {
     props: {
       item: slot,
-      upload: uploads.value[slot.id],
+      uploads: {
+        video: uploads.value[upKey(slot.id, 'video')],
+        voice: uploads.value[upKey(slot.id, 'audio')],
+      },
       locked: locked.value && !slot.editable,
       closed: !props.acknowledged,
       saidStatus: f.saidStatus.value[slot.id],
     },
     on: {
-      choose: (record: boolean, media: FootageMedia = 'video') =>
-        void f.choose(slot.id, record, media),
-      retry: () => void f.retry(slot.id),
-      cancel: () => f.cancel(slot.id),
-      dismiss: () => f.dismiss(slot.id),
+      choose: (record: boolean, media: FootageMedia) => void f.choose(slot.id, record, media),
+      retry: (media: FootageMedia) => void f.retry(slot.id, media),
+      cancel: (media: FootageMedia) => f.cancel(slot.id, media),
+      dismiss: (media: FootageMedia) => f.dismiss(slot.id, media),
       say: (text: string) => void f.say(slot.id, text),
     },
   }

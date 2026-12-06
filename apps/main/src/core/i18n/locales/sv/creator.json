@@ -756,7 +756,7 @@
         "said": "Anteckning till byrån",
         "saidHint": "Till exempel om du sade repliken annorlunda.",
         "submit": "Skicka in material",
-        "need": "Lägg till ett klipp för varje hook och replik innan du skickar in ({count} saknas).",
+        "need": "Lägg till en video eller en röstfil för varje hook och rad innan du skickar in ({count} är fortfarande tomma).",
         "submittedNotice": "Materialet är inskickat. Byrån tittar på det.",
         "approvedNotice": "Ditt material är godkänt. Tack.",
         "refilmNotice": "Byrån har bett dig filma om några klipp. Öppna de markerade klippen och ladda upp en ny tagning.",
@@ -814,7 +814,10 @@
           "errors": {
             "type": "Den filtypen accepteras inte. Använd JPG, PNG, HEIC, M4A, MP3, WAV, MP4 eller MOV."
           }
-        }
+        },
+        "laneVideo": "Video",
+        "laneVoice": "Röst",
+        "uploadVoice": "Ladda upp röst"
       }
     },
     "unavailable": "Den här skaparen är inte längre tillgänglig."

@@ -221,6 +221,9 @@ export interface FootageProgress {
   /** B-roll still empty: allowed, with a warning. */
   broll_missing: number
   to_review: number
+  /** A1: `total`, `uploaded` and `approved` count BLOCKS (a hook, a line or a B-roll shot); these two count the files themselves. */
+  files: number
+  files_approved: number
 }
 
 export interface FootageClipInfo {
@@ -242,11 +245,23 @@ export interface FootageSlotBase {
   /** Hooks and lines are required; B-roll is not. */
   required: boolean
   state: FootageSlotState
-  /** The brief changed after this clip was uploaded. */
+  /** The brief changed after a file of this block was uploaded. */
   changed: boolean
-  /** The agency's note when it asked for this clip again. */
+  /** The agency's note when it asked for a file of this block again. */
   refilm_note?: string | null
   said_text: string | null
+}
+
+/** A1: the two files a hook or a line can hold. A B-roll shot holds a video only. */
+export type FootageLane = 'video' | 'voice'
+
+/** One FILE of a block: its own id (what Approve, Ask to re-film and a new upload address), state, note and clip. */
+export interface FootageFile {
+  id: string
+  state: FootageSlotState
+  changed: boolean
+  refilm_note: string | null
+  clip: FootageClipInfo | null
 }
 
 /** An upload still open on the slot (what a reload or a reopened app uses to carry on). */
@@ -257,10 +272,16 @@ export interface FootageOpenUpload {
   name: string | null
 }
 
+export interface CreatorFootageFile extends FootageFile {
+  editable: boolean
+  open_upload: FootageOpenUpload | null
+}
+
+/** A block (one hook, line or B-roll shot): `id` is its video file's id; `state` is derived from its files. */
 export interface CreatorFootageSlot extends FootageSlotBase {
   editable: boolean
-  clip: FootageClipInfo | null
-  open_upload: FootageOpenUpload | null
+  video: CreatorFootageFile | null
+  voice: CreatorFootageFile | null
 }
 
 export interface CreatorFootage {
@@ -284,7 +305,8 @@ export interface CreatorFootage {
 export interface AgencyFootageSlot extends FootageSlotBase {
   /** The scripted text (hook or line) or the B-roll brief, as sent. */
   spec: Record<string, unknown> | string | null
-  clip: FootageClipInfo | null
+  video: FootageFile | null
+  voice: FootageFile | null
 }
 
 export interface AgencyFootage {
@@ -371,5 +393,7 @@ export interface FootageLink {
 export interface FootageDecision {
   slot: string
   state: FootageSlotState
+  /** A1: the state of the whole block after this decision. */
+  block_state?: FootageSlotState
   footage_state: FootageState
 }

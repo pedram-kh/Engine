@@ -3009,7 +3009,12 @@
           "heic": "HEIC nuotraukų naršyklėje parodyti negalima. Atsisiųskite failą, kad jį atidarytumėte.",
           "cannotShow": "Ši naršyklė negali parodyti failo. Atsisiųskite jį.",
           "linkFailed": "Šiuo metu nepavyko sukurti nuorodos. Bandykite dar kartą."
-        }
+        },
+        "lane": {
+          "video": "Vaizdo įrašas",
+          "voice": "Balsas"
+        },
+        "approvedCount": "Patvirtinta {approved} iš {total}"
       }
     },
     "clientAccess": {

@@ -3,7 +3,12 @@
  * to review yet, what a slot's scripted text is, and which refusal of the server reads as which sentence.
  */
 import { ApiError } from '@catalyst/api-client'
-import type { AgencyFootageSlot, FootageSummary } from '@catalyst/api-client'
+import type {
+  AgencyFootageSlot,
+  FootageFile,
+  FootageLane,
+  FootageSummary,
+} from '@catalyst/api-client'
 
 import type { StatusTone } from './creatorsLogic'
 
@@ -39,13 +44,22 @@ export function canReviewFootage(f: FootageSummary | undefined): boolean {
 
 export type SlotFilter = 'all' | 'unreviewed' | 'refilm' | 'amended'
 
+/** A1: the files a block holds, video first, each with its lane. Only a file with a clip can be played or decided. */
+export function filesOf(slot: AgencyFootageSlot): { lane: FootageLane; file: FootageFile }[] {
+  const out: { lane: FootageLane; file: FootageFile }[] = []
+  if (slot.video !== null && slot.video.clip !== null) out.push({ lane: 'video', file: slot.video })
+  if (slot.voice !== null && slot.voice.clip !== null) out.push({ lane: 'voice', file: slot.voice })
+  return out
+}
+
 export function matchesFilter(slot: AgencyFootageSlot, filter: SlotFilter): boolean {
-  if (slot.clip === null) return filter === 'all'
+  const files = filesOf(slot)
+  if (files.length === 0) return filter === 'all'
   switch (filter) {
     case 'unreviewed':
-      return slot.state === 'uploaded'
+      return files.some((f) => f.file.state === 'uploaded')
     case 'refilm':
-      return slot.state === 'refilm_asked'
+      return files.some((f) => f.file.state === 'refilm_asked')
     case 'amended':
       return slot.kind !== 'broll' && (slot.said_text ?? '').trim() !== ''
     default:

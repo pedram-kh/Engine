@@ -756,7 +756,7 @@
         "said": "Notiz für die Agentur",
         "saidHint": "Zum Beispiel, wenn du den Satz anders gesagt hast.",
         "submit": "Footage absenden",
-        "need": "Füge zuerst für jeden Hook und jede Zeile einen Clip hinzu (noch {count} leer).",
+        "need": "Füge vor dem Einreichen für jeden Hook und jede Zeile ein Video oder eine Sprachdatei hinzu ({count} noch leer).",
         "submittedNotice": "Footage abgesendet. Die Agentur sieht es sich an.",
         "approvedNotice": "Dein Footage ist freigegeben. Danke.",
         "refilmNotice": "Die Agentur bittet dich, einige Clips neu zu drehen. Öffne die markierten Clips und lade eine neue Aufnahme hoch.",
@@ -814,7 +814,10 @@
           "errors": {
             "type": "Diese Dateiart wird nicht akzeptiert. Nutze JPG, PNG, HEIC, M4A, MP3, WAV, MP4 oder MOV."
           }
-        }
+        },
+        "laneVideo": "Video",
+        "laneVoice": "Stimme",
+        "uploadVoice": "Stimme hochladen"
       }
     },
     "unavailable": "Dieser Creator ist nicht mehr verfügbar."

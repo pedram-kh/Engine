@@ -756,7 +756,7 @@
         "said": "Nota para la agencia",
         "saidHint": "Por ejemplo, si dijiste la frase de otra manera.",
         "submit": "Enviar material",
-        "need": "Añade un clip para cada gancho y línea antes de enviar (faltan {count}).",
+        "need": "Añade un vídeo o un archivo de voz a cada gancho y línea antes de enviar ({count} aún vacíos).",
         "submittedNotice": "Material enviado. La agencia lo revisará.",
         "approvedNotice": "Tu material está aprobado. Gracias.",
         "refilmNotice": "La agencia te pide volver a grabar algunos clips. Abre los clips marcados y sube una nueva toma.",
@@ -814,7 +814,10 @@
           "errors": {
             "type": "Ese tipo de archivo no se acepta. Usa JPG, PNG, HEIC, M4A, MP3, WAV, MP4 o MOV."
           }
-        }
+        },
+        "laneVideo": "Vídeo",
+        "laneVoice": "Voz",
+        "uploadVoice": "Subir voz"
       }
     },
     "unavailable": "Este creador ya no está disponible."

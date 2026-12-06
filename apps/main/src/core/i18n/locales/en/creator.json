@@ -756,7 +756,7 @@
         "said": "Note for the agency",
         "saidHint": "For example, if you said the line differently.",
         "submit": "Submit footage",
-        "need": "Add a clip for every hook and line before you submit ({count} still empty).",
+        "need": "Add a video or a voice file for every hook and line before you submit ({count} still empty).",
         "submittedNotice": "Footage submitted. The agency will look at it.",
         "approvedNotice": "Your footage is approved. Thank you.",
         "refilmNotice": "The agency asked you to film some clips again. Open the marked clips and upload a new take.",
@@ -814,7 +814,10 @@
           "errors": {
             "type": "That kind of file is not accepted. Use JPG, PNG, HEIC, M4A, MP3, WAV, MP4 or MOV."
           }
-        }
+        },
+        "laneVideo": "Video",
+        "laneVoice": "Voice",
+        "uploadVoice": "Upload voice"
       }
     },
     "unavailable": "This creator is no longer available."

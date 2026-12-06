@@ -3009,7 +3009,12 @@
           "heic": "Fotky HEIC sa v prehliadači nedajú zobraziť. Stiahnite súbor, aby ste ho otvorili.",
           "cannotShow": "Tento prehliadač tento súbor nezobrazí. Stiahnite si ho.",
           "linkFailed": "Odkaz sa teraz nepodarilo vytvoriť. Skúste to znova."
-        }
+        },
+        "lane": {
+          "video": "Video",
+          "voice": "Hlas"
+        },
+        "approvedCount": "Schválené {approved} z {total}"
       }
     },
     "clientAccess": {

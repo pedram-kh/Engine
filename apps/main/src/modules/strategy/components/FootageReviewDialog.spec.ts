@@ -1,5 +1,10 @@
 /** PL-6.3 — the agency's footage review: slot by slot, play on the original, approve, ask to re-film with a note. */
-import type { AgencyFootage, AgencyFootageSlot, WaveCreatorSlot } from '@catalyst/api-client'
+import type {
+  AgencyFootage,
+  AgencyFootageSlot,
+  FootageFile,
+  WaveCreatorSlot,
+} from '@catalyst/api-client'
 import { flushPromises, mount } from '@vue/test-utils'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { createI18n } from 'vue-i18n'
@@ -27,20 +32,39 @@ import { strategyApi } from '../api/strategy.api'
 import FootageReviewDialog from './FootageReviewDialog.vue'
 
 const clip = { id: 'c', bytes: 5, container: 'mov', completed_at: null }
-const mk = (id: string, over: Partial<AgencyFootageSlot> = {}): AgencyFootageSlot => ({
+const fileOf = (
+  id: string,
+  state: FootageFile['state'],
+  c: FootageFile['clip'],
+  note: string | null = null,
+): FootageFile | null =>
+  c === null ? null : { id, state, changed: false, refilm_note: note, clip: c }
+// A1: a block's own state follows its files; `state` here sets the video file's state too, `clip: null` means no video file.
+const mk = (
+  id: string,
+  over: Partial<AgencyFootageSlot> & { clip?: FootageFile['clip'] } = {},
+): AgencyFootageSlot => {
+  const { clip: c, ...rest } = over
+  const state = rest.state ?? 'uploaded'
+  return {
+    ...base(id, state),
+    video: fileOf(id, state, c === undefined ? { ...clip, id: `clip-${id}` } : c),
+    voice: null,
+    ...rest,
+  }
+}
+const base = (id: string, state: AgencyFootageSlot['state']) => ({
   id,
   script: 1,
-  kind: 'hook',
+  kind: 'hook' as const,
   ref: null,
   code: '1',
   position: 1,
   required: true,
-  state: 'uploaded',
+  state,
   changed: false,
   said_text: null,
   spec: { texts: { audio: { sk: 'Ahoj svet' } } },
-  clip: { ...clip, id: `clip-${id}` },
-  ...over,
 })
 const data = (slots: AgencyFootageSlot[]): AgencyFootage => ({
   state: 'submitted',
@@ -53,6 +77,8 @@ const data = (slots: AgencyFootageSlot[]): AgencyFootage => ({
     required_missing: 0,
     broll_missing: 0,
     to_review: slots.length,
+    files: slots.length,
+    files_approved: 0,
   },
   slots,
 })
@@ -313,24 +339,96 @@ describe('PL-6X.1 audio takes and extra files', () => {
     },
   })
 
-  it('an audio take is tagged Audio and plays in an audio player, and still has Approve and Re-film', async () => {
+  it('A1: a block with a video and a voice file shows a video player and an audio player, each with its own Approve and Ask to re-film', async () => {
     vi.mocked(strategyApi.footagePlayLink).mockResolvedValue({
       url: 'https://store.test/x',
     } as never)
-    await open(data([mk('s1', { clip: { ...clip, id: 'clip-s1', container: 'm4a' } })]))
-    expect(q('footage-slot-audio-s1')?.textContent).toBe('Audio')
+    await open(
+      data([
+        mk('s1', {
+          voice: fileOf('s1v', 'uploaded', { ...clip, id: 'clip-s1v', container: 'm4a' }),
+        }),
+      ]),
+    )
+    expect(q('footage-file-lane-s1')?.textContent).toBe('Video')
+    expect(q('footage-file-lane-s1v')?.textContent).toBe('Voice')
     q('footage-play-s1')?.click()
+    q('footage-play-s1v')?.click()
     await flushPromises()
-    expect(q('footage-audio-s1')?.tagName).toBe('AUDIO')
-    expect(q('footage-video-s1')).toBeNull()
-    expect(q('footage-approve-s1')).not.toBeNull()
-    expect(q('footage-refilm-s1')).not.toBeNull()
+    expect(q('footage-video-s1')?.tagName).toBe('VIDEO')
+    expect(q('footage-audio-s1v')?.tagName).toBe('AUDIO')
+    expect(q('footage-video-s1v')).toBeNull()
+    expect(q('footage-audio-s1')).toBeNull()
+    for (const id of ['s1', 's1v']) {
+      expect(q(`footage-approve-${id}`)).not.toBeNull()
+      expect(q(`footage-refilm-${id}`)).not.toBeNull()
+    }
   })
 
-  it('a video take has no Audio tag and no audio player', async () => {
+  it('A1: Approve on the voice file sends the voice clip only; the video file stays undecided', async () => {
+    vi.mocked(strategyApi.approveFootageClip).mockResolvedValue({
+      slot: 's1v',
+      state: 'approved',
+      footage_state: 'submitted',
+    })
+    await open(
+      data([
+        mk('s1', {
+          voice: fileOf('s1v', 'uploaded', { ...clip, id: 'clip-s1v', container: 'wav' }),
+        }),
+      ]),
+    )
+    q('footage-approve-s1v')?.click()
+    await flushPromises()
+    expect(strategyApi.approveFootageClip).toHaveBeenCalledTimes(1)
+    expect(strategyApi.approveFootageClip).toHaveBeenCalledWith(scope, 'row1', 'clip-s1v')
+  })
+
+  it('A1: Ask to re-film on one file needs its note and names that file’s clip only', async () => {
+    vi.mocked(strategyApi.refilmFootageClip).mockResolvedValue({
+      slot: 's1v',
+      state: 'refilm_asked',
+      footage_state: 'refilm_asked',
+    })
+    await open(
+      data([
+        mk('s1', {
+          voice: fileOf('s1v', 'uploaded', { ...clip, id: 'clip-s1v', container: 'mp3' }),
+        }),
+      ]),
+    )
+    q('footage-refilm-s1v')?.click()
+    await flushPromises()
+    q('footage-refilm-send')?.click()
+    await flushPromises()
+    expect(strategyApi.refilmFootageClip).not.toHaveBeenCalled()
+    const box = q('footage-refilm-note')?.querySelector('textarea') as HTMLTextAreaElement
+    box.value = 'Slower, please.'
+    box.dispatchEvent(new Event('input'))
+    await flushPromises()
+    q('footage-refilm-send')?.click()
+    await flushPromises()
+    expect(strategyApi.refilmFootageClip).toHaveBeenCalledWith(
+      scope,
+      'row1',
+      'clip-s1v',
+      'Slower, please.',
+    )
+  })
+
+  it('A1: "n of m approved" counts blocks, from the server’s progress', async () => {
+    const d = data([mk('s1'), mk('s2')])
+    await open({
+      ...d,
+      progress: { ...d.progress, approved: 1, total: 2, files: 3, files_approved: 2 },
+    })
+    expect(q('footage-review-count')?.textContent?.trim()).toBe('1 of 2 approved')
+  })
+
+  it('a block with only a video has one file part and no voice part', async () => {
     await open(data([mk('s1')]))
-    expect(q('footage-slot-audio-s1')).toBeNull()
-    expect(q('footage-audio-s1')).toBeNull()
+    expect(q('footage-file-lane-s1')?.textContent).toBe('Video')
+    expect(document.body.querySelectorAll('[data-lane="voice"]').length).toBe(0)
   })
 
   it('extra files: the kind, the note and Show/Play and Download; HEIC is download-only; nothing to approve or re-film', async () => {

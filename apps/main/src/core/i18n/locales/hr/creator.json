@@ -756,7 +756,7 @@
         "said": "Bilješka za agenciju",
         "saidHint": "Na primjer, ako ste repliku rekli drukčije.",
         "submit": "Pošalji materijal",
-        "need": "Dodajte isječak za svaki hook i rečenicu prije slanja (još prazno: {count}).",
+        "need": "Prije slanja dodajte video ili glasovnu datoteku za svaki hook i svaki redak (još prazno: {count}).",
         "submittedNotice": "Materijal je poslan. Agencija će ga pregledati.",
         "approvedNotice": "Vaš materijal je odobren. Hvala.",
         "refilmNotice": "Agencija traži da neke isječke snimite ponovno. Otvorite označene isječke i prenesite novi snimak.",
@@ -814,7 +814,10 @@
           "errors": {
             "type": "Ova vrsta datoteke nije prihvaćena. Upotrijebi JPG, PNG, HEIC, M4A, MP3, WAV, MP4 ili MOV."
           }
-        }
+        },
+        "laneVideo": "Video",
+        "laneVoice": "Glas",
+        "uploadVoice": "Učitaj glas"
       }
     },
     "unavailable": "Ovaj kreator više nije dostupan."

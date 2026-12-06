@@ -9,6 +9,7 @@ import type {
   CreatorBrief,
   CreatorBriefScript,
   CreatorFootage,
+  CreatorFootageFile,
   CreatorFootageSlot,
   User,
 } from '@catalyst/api-client'
@@ -108,7 +109,15 @@ function brief(over: Partial<CreatorBrief> = {}): CreatorBrief {
   }
 }
 
-function fslot(id: string, over: Partial<CreatorFootageSlot> = {}): CreatorFootageSlot {
+// A1: the slot has a video file (always there, empty at first) and a voice file once one exists; `clip`, `open_upload` and `refilm_note`
+// here describe the video file.
+type SlotOver = Partial<CreatorFootageSlot> & {
+  clip?: CreatorFootageFile['clip']
+  open_upload?: CreatorFootageFile['open_upload']
+}
+function fslot(id: string, over: SlotOver = {}): CreatorFootageSlot {
+  const { clip = null, open_upload = null, ...rest } = over
+  const state = rest.state ?? 'empty'
   return {
     id,
     script: 1,
@@ -122,9 +131,17 @@ function fslot(id: string, over: Partial<CreatorFootageSlot> = {}): CreatorFoota
     refilm_note: null,
     said_text: null,
     editable: true,
-    clip: null,
-    open_upload: null,
-    ...over,
+    video: {
+      id,
+      state,
+      changed: false,
+      refilm_note: rest.refilm_note ?? null,
+      clip,
+      editable: rest.editable ?? true,
+      open_upload,
+    },
+    voice: null,
+    ...rest,
   }
 }
 
@@ -151,6 +168,8 @@ function footage(
       required_missing: slots.filter((x) => x.required && x.state === 'empty').length,
       broll_missing: slots.filter((x) => !x.required && x.state === 'empty').length,
       to_review: 0,
+      files: filled,
+      files_approved: slots.filter((x) => x.state === 'approved').length,
     },
     limits: { max_bytes: 2147483648, part_bytes: 16777216, containers: ['mp4', 'mov'] },
     slots,
@@ -475,12 +494,37 @@ describe('flag on', () => {
       ).not.toBeNull()
     })
 
+    it('A1: a block with ONLY a voice file counts as filled; Submit opens when every hook and line has one file', async () => {
+      vi.mocked(creatorBriefApi.show).mockResolvedValue({ data: brief({ acknowledged_at: ACK }) })
+      const voiceOnly = fslot('s1', { state: 'uploaded' })
+      voiceOnly.video = { ...voiceOnly.video!, state: 'empty', clip: null }
+      voiceOnly.voice = {
+        id: 's1v',
+        state: 'uploaded',
+        changed: false,
+        refilm_note: null,
+        clip: { id: 'v', bytes: 5, container: 'mp3', name: 'v.mp3', completed_at: null },
+        editable: true,
+        open_upload: null,
+      }
+      vi.mocked(creatorFootageApi.show).mockResolvedValue(
+        footage({ state: 'in_progress' }, [
+          voiceOnly,
+          fslot('s2', { kind: 'line', code: '2', state: 'uploaded', clip }),
+        ]),
+      )
+      await mountPage(true)
+      expect(q('creator-footage-submit')?.hasAttribute('disabled')).toBe(false)
+      expect(q('creator-footage-need')).toBeNull()
+    })
+
     it('Submit is shut while a hook or line is empty, and a B-roll gap asks first', async () => {
       vi.mocked(creatorBriefApi.show).mockResolvedValue({ data: brief({ acknowledged_at: ACK }) })
       vi.mocked(creatorFootageApi.show).mockResolvedValueOnce(footage())
       await mountPage(true)
       expect(q('creator-footage-submit')?.hasAttribute('disabled')).toBe(true)
       expect(q('creator-footage-need')?.textContent).toContain('2 still empty')
+      expect(q('creator-footage-need')?.textContent).toContain('a video or a voice file')
       wrapper?.unmount()
 
       vi.mocked(creatorFootageApi.show).mockResolvedValue(
@@ -532,13 +576,16 @@ describe('flag on', () => {
         ]),
       )
       await mountPage(true)
-      expect(q('footage-slot-s1')?.querySelector('[data-testid="footage-slot-choose"]')).toBeNull()
       expect(
-        q('footage-slot-s2')?.querySelector('[data-testid="footage-slot-refilm-note"]')
+        q('footage-slot-s1')?.querySelector('[data-testid="footage-lane-choose-video"]'),
+      ).toBeNull()
+      expect(
+        q('footage-slot-s2')?.querySelector('[data-testid="footage-lane-refilm-note-video"]')
           ?.textContent,
       ).toContain('Too dark, film by a window.')
       expect(
-        q('footage-slot-s2')?.querySelector('[data-testid="footage-slot-choose"]')?.textContent,
+        q('footage-slot-s2')?.querySelector('[data-testid="footage-lane-choose-video"]')
+          ?.textContent,
       ).toContain('Upload new take')
       expect(q('creator-footage-submit')).not.toBeNull()
     })
@@ -561,11 +608,14 @@ describe('flag on', () => {
         read: vi.fn(),
       })
       ;(
-        q('footage-slot-s1')?.querySelector('[data-testid="footage-slot-choose"]') as HTMLElement
+        q('footage-slot-s1')?.querySelector(
+          '[data-testid="footage-lane-choose-video"]',
+        ) as HTMLElement
       ).click()
       await flushPromises()
       expect(
-        q('footage-slot-s1')?.querySelector('[data-testid="footage-slot-error"]')?.textContent,
+        q('footage-slot-s1')?.querySelector('[data-testid="footage-lane-error-video"]')
+          ?.textContent,
       ).toContain('That file is not a video')
       // The refused file was never an upload: the slot does not say "Upload failed" (found in the walk).
       expect(
@@ -580,12 +630,13 @@ describe('flag on', () => {
       })
       ;(
         q('footage-slot-s1')?.querySelector(
-          '[data-testid="footage-slot-another"], [data-testid="footage-slot-choose"]',
+          '[data-testid="footage-lane-another-video"], [data-testid="footage-lane-choose-video"]',
         ) as HTMLElement
       ).click()
       await flushPromises()
       expect(
-        q('footage-slot-s1')?.querySelector('[data-testid="footage-slot-error"]')?.textContent,
+        q('footage-slot-s1')?.querySelector('[data-testid="footage-lane-error-video"]')
+          ?.textContent,
       ).toContain('over 2 GB')
       expect(start).not.toHaveBeenCalled()
     })
@@ -695,8 +746,8 @@ describe('flag on', () => {
           ack.compareDocumentPosition(firstGroup) & Node.DOCUMENT_POSITION_FOLLOWING,
         ).toBeTruthy()
         // Closed: no upload control, no "said" box, a plain line says why; Submit is shut.
-        expect(document.body.querySelector('[data-testid="footage-slot-choose"]')).toBeNull()
-        expect(document.body.querySelector('[data-testid="footage-slot-record"]')).toBeNull()
+        expect(document.body.querySelector('[data-testid="footage-lane-choose-video"]')).toBeNull()
+        expect(document.body.querySelector('[data-testid="footage-lane-record-video"]')).toBeNull()
         expect(document.body.querySelector('[data-testid="footage-slot-said"]')).toBeNull()
         expect(q('creator-footage-closed')?.textContent).toContain(
           'Confirm that you have read the brief',
@@ -704,7 +755,9 @@ describe('flag on', () => {
         expect(q('creator-footage-submit')?.hasAttribute('disabled')).toBe(true)
         ack.click()
         await flushPromises()
-        expect(document.body.querySelector('[data-testid="footage-slot-choose"]')).not.toBeNull()
+        expect(
+          document.body.querySelector('[data-testid="footage-lane-choose-video"]'),
+        ).not.toBeNull()
         expect(q('creator-brief-acknowledge')).toBeNull()
       })
 
@@ -714,7 +767,9 @@ describe('flag on', () => {
         await mountPage(true)
         expect(q('creator-brief-updated')).not.toBeNull()
         expect(q('creator-brief-acknowledge')).toBeNull()
-        expect(document.body.querySelector('[data-testid="footage-slot-choose"]')).not.toBeNull()
+        expect(
+          document.body.querySelector('[data-testid="footage-lane-choose-video"]'),
+        ).not.toBeNull()
       })
 
       it('A3: "What I actually said" shows Saving, then Saved beside the box, and leaving the box saves; a failure says so and keeps the words', async () => {
@@ -1053,27 +1108,50 @@ describe('PL-6X.1 audio on a slot and extra files', () => {
     expect(document.body.querySelector('[data-testid^="creator-extras-"]')).toBeNull()
   })
 
-  it('a hook and a line offer "Add audio", a B-roll shot does not; the slot says Audio for an M4A, MP3 or WAV take', async () => {
+  it('A1: a hook and a line show a Video part and a Voice part side by side, a B-roll shot shows Video only; each has its own state', async () => {
     const mp3 = { id: 'c', bytes: 5, container: 'mp3', name: 'take.mp3', completed_at: null }
+    const withVoice = fslot('s1', {
+      state: 'uploaded',
+      clip: { ...mp3, container: 'mp4', name: 'v.mp4' },
+    })
+    withVoice.voice = {
+      id: 's1v',
+      state: 'refilm_asked',
+      changed: false,
+      refilm_note: 'Slower, please.',
+      clip: mp3,
+      editable: true,
+      open_upload: null,
+    }
+    withVoice.state = 'refilm_asked'
     vi.mocked(creatorFootageApi.show).mockResolvedValue(
       footage({}, [
-        fslot('s1', { state: 'uploaded', clip: mp3 }),
+        withVoice,
         fslot('s2', { kind: 'line', code: '2' }),
         fslot('s3', { kind: 'broll', code: '2_1', required: false }),
       ]),
     )
     await mountPage(true)
+    const lane = (slot: string, l: string): HTMLElement | null =>
+      q(`footage-slot-${slot}`)?.querySelector(
+        `[data-testid="footage-lane-${l}"]`,
+      ) as HTMLElement | null
+    expect(lane('s1', 'video')?.getAttribute('data-state')).toBe('uploaded')
+    expect(lane('s1', 'voice')?.getAttribute('data-state')).toBe('refilm_asked')
+    expect(lane('s1', 'voice')?.textContent).toContain('Slower, please.')
+    expect(lane('s1', 'video')?.textContent).not.toContain('Slower, please.')
+    expect(lane('s1', 'video')?.textContent).toContain('Replace')
+    expect(lane('s1', 'voice')?.textContent).toContain('Upload new take')
+    expect(lane('s2', 'video')).not.toBeNull()
+    expect(lane('s2', 'voice')?.getAttribute('data-state')).toBe('empty')
+    expect(lane('s3', 'video')).not.toBeNull()
+    expect(lane('s3', 'voice')).toBeNull()
     expect(
-      q('footage-slot-s1')?.querySelector('[data-testid="footage-slot-audio-add"]'),
-    ).not.toBeNull()
+      q('footage-slot-s3')?.querySelector('[data-testid="footage-lane-choose-voice"]'),
+    ).toBeNull()
     expect(
-      q('footage-slot-s2')?.querySelector('[data-testid="footage-slot-audio-add"]'),
-    ).not.toBeNull()
-    expect(q('footage-slot-s3')?.querySelector('[data-testid="footage-slot-audio-add"]')).toBeNull()
-    expect(
-      q('footage-slot-s1')?.querySelector('[data-testid="footage-slot-audio"]')?.textContent,
-    ).toBe('Audio')
-    expect(q('footage-slot-s2')?.querySelector('[data-testid="footage-slot-audio"]')).toBeNull()
+      q('footage-slot-s2')?.querySelector('[data-testid="footage-lane-record-voice"]'),
+    ).toBeNull()
   })
 
   it('"Add audio" asks the picker for audio, accepts M4A, MP3 and WAV and refuses a video with a plain line', async () => {
@@ -1104,14 +1182,16 @@ describe('PL-6X.1 audio on a slot and extra files', () => {
         lastModified: 1,
         read: vi.fn(),
       })
-      click(q('footage-slot-s1')?.querySelector('[data-testid="footage-slot-audio-add"]') ?? null)
+      click(
+        q('footage-slot-s1')?.querySelector('[data-testid="footage-lane-choose-voice"]') ?? null,
+      )
       await flushPromises()
       expect(pickFootage).toHaveBeenLastCalledWith({ record: false, audio: true })
       expect(start, name).toHaveBeenCalledTimes(1)
       // the page's own refusal did not fire for a real audio take
       expect(
-        q('footage-slot-s1')?.querySelector('[data-testid="footage-slot-error"]')?.textContent ??
-          '',
+        q('footage-slot-s1')?.querySelector('[data-testid="footage-lane-error-voice"]')
+          ?.textContent ?? '',
       ).not.toContain('not audio')
     }
     await fresh()
@@ -1123,10 +1203,10 @@ describe('PL-6X.1 audio on a slot and extra files', () => {
       read: vi.fn(),
     })
     start.mockClear()
-    click(q('footage-slot-s1')?.querySelector('[data-testid="footage-slot-audio-add"]') ?? null)
+    click(q('footage-slot-s1')?.querySelector('[data-testid="footage-lane-choose-voice"]') ?? null)
     await flushPromises()
     expect(
-      q('footage-slot-s1')?.querySelector('[data-testid="footage-slot-error"]')?.textContent,
+      q('footage-slot-s1')?.querySelector('[data-testid="footage-lane-error-voice"]')?.textContent,
     ).toContain('not audio')
     expect(start).not.toHaveBeenCalled()
   })

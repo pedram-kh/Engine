@@ -3009,7 +3009,12 @@
           "heic": "Ir-ritratti HEIC ma jistgħux jintwerew fil-browser. Niżżel il-fajl biex tiftaħha.",
           "cannotShow": "Dan il-browser ma jistax juri l-fajl. Niżżlu minflok.",
           "linkFailed": "Il-link ma setax jinħoloq bħalissa. Erġa' pprova."
-        }
+        },
+        "lane": {
+          "video": "Vidjo",
+          "voice": "Vuċi"
+        },
+        "approvedCount": "{approved} minn {total} approvati"
       }
     },
     "clientAccess": {

@@ -3009,7 +3009,12 @@
           "heic": "HEIC-fotosid ei saa brauseris näidata. Faili avamiseks laadige see alla.",
           "cannotShow": "See brauser ei saa faili näidata. Laadige see selle asemel alla.",
           "linkFailed": "Linki ei saanud praegu luua. Proovige uuesti."
-        }
+        },
+        "lane": {
+          "video": "Video",
+          "voice": "Hääl"
+        },
+        "approvedCount": "{approved} / {total} kinnitatud"
       }
     },
     "clientAccess": {

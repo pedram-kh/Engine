@@ -756,7 +756,7 @@
         "said": "Piezīme aģentūrai",
         "saidHint": "Piemēram, ja jūs teicāt frāzi citādi.",
         "submit": "Iesniegt materiālu",
-        "need": "Pirms iesniegšanas pievienojiet klipu katram hook un rindai (trūkst {count}).",
+        "need": "Pirms iesniegšanas pievienojiet videoklipu vai balss failu katram āķim un rindai (vēl tukši: {count}).",
         "submittedNotice": "Materiāls iesniegts. Aģentūra to apskatīs.",
         "approvedNotice": "Jūsu materiāls ir apstiprināts. Paldies.",
         "refilmNotice": "Aģentūra lūdz dažus klipus filmēt vēlreiz. Atveriet atzīmētos klipus un augšupielādējiet jaunu dublu.",
@@ -814,7 +814,10 @@
           "errors": {
             "type": "Šāda veida failu nepieņem. Izmanto JPG, PNG, HEIC, M4A, MP3, WAV, MP4 vai MOV."
           }
-        }
+        },
+        "laneVideo": "Video",
+        "laneVoice": "Balss",
+        "uploadVoice": "Augšupielādēt balsi"
       }
     },
     "unavailable": "Šis satura veidotājs vairs nav pieejams."

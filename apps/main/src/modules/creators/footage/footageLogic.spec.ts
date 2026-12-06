@@ -16,6 +16,7 @@ import {
   slotOf,
   submitCheck,
 } from './footageLogic'
+import { upKey } from './useCreatorFootage'
 
 const slot = (id: string, over: Partial<CreatorFootageSlot> = {}): CreatorFootageSlot => ({
   id,
@@ -30,8 +31,16 @@ const slot = (id: string, over: Partial<CreatorFootageSlot> = {}): CreatorFootag
   refilm_note: null,
   said_text: null,
   editable: true,
-  clip: null,
-  open_upload: null,
+  video: {
+    id,
+    state: over.state ?? 'empty',
+    changed: false,
+    refilm_note: null,
+    clip: null,
+    editable: true,
+    open_upload: null,
+  },
+  voice: null,
   ...over,
 })
 const footage = (
@@ -51,6 +60,8 @@ const footage = (
     to_review: 0,
     required_missing: slots.filter((s) => s.required && s.state === 'empty').length,
     broll_missing: slots.filter((s) => !s.required && s.state === 'empty').length,
+    files: 0,
+    files_approved: 0,
   },
   limits: { max_bytes: FOOTAGE_MAX_BYTES, part_bytes: 1, containers: [] },
   slots,
@@ -104,6 +115,36 @@ describe('submitCheck', () => {
     expect(
       submitCheck(footage([slot('a', { state: 'uploaded' })], 'submitted'), false).canSubmit,
     ).toBe(false)
+  })
+})
+
+describe('submitCheck, A1 (video and voice on one block)', () => {
+  const file = (
+    id: string,
+    state: CreatorFootageSlot['state'],
+  ): NonNullable<CreatorFootageSlot['voice']> => ({
+    id,
+    state,
+    changed: false,
+    refilm_note: state === 'refilm_asked' ? 'again' : null,
+    clip: { id: `c${id}`, bytes: 1, container: 'mp3', name: null, completed_at: null },
+    editable: true,
+    open_upload: null,
+  })
+  it('stays shut in a re-film round while ONE file (here the voice) is still asked again, even if the video is approved', () => {
+    const blocked = slot('a', { state: 'refilm_asked' })
+    blocked.video = file('a', 'approved')
+    blocked.voice = file('av', 'refilm_asked')
+    expect(submitCheck(footage([blocked], 'refilm_asked'), false).canSubmit).toBe(false)
+    const done = slot('a', { state: 'uploaded' })
+    done.video = file('a', 'approved')
+    done.voice = file('av', 'uploaded')
+    expect(submitCheck(footage([done], 'refilm_asked'), false).canSubmit).toBe(true)
+  })
+  it('keys an upload per block AND lane, so a video and a voice file of one block never share a progress bar', () => {
+    expect(upKey('s1', 'video')).not.toBe(upKey('s1', 'audio'))
+    expect(upKey('s1', 'video')).not.toBe(upKey('s2', 'video'))
+    expect(upKey('s1', 'audio')).toBe(upKey('s1', 'audio'))
   })
 })
 

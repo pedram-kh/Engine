@@ -3009,7 +3009,12 @@
           "heic": "HEIC-kuvia ei voi näyttää selaimessa. Lataa tiedosto avataksesi sen.",
           "cannotShow": "Tämä selain ei voi näyttää tiedostoa. Lataa se sen sijaan.",
           "linkFailed": "Linkkiä ei voitu luoda juuri nyt. Yritä uudelleen."
-        }
+        },
+        "lane": {
+          "video": "Video",
+          "voice": "Ääni"
+        },
+        "approvedCount": "{approved} / {total} hyväksytty"
       }
     },
     "clientAccess": {

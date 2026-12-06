@@ -756,7 +756,7 @@
         "said": "Nota per l'agenzia",
         "saidHint": "Ad esempio, se hai detto la battuta in modo diverso.",
         "submit": "Invia il girato",
-        "need": "Aggiungi una clip per ogni hook e riga prima di inviare (ne mancano {count}).",
+        "need": "Aggiungi un video o un file vocale per ogni hook e ogni riga prima di inviare ({count} ancora vuoti).",
         "submittedNotice": "Girato inviato. L'agenzia lo guarderà.",
         "approvedNotice": "Il tuo girato è approvato. Grazie.",
         "refilmNotice": "L'agenzia ti chiede di rigirare alcune clip. Apri le clip segnalate e carica una nuova ripresa.",
@@ -814,7 +814,10 @@
           "errors": {
             "type": "Questo tipo di file non è accettato. Usa JPG, PNG, HEIC, M4A, MP3, WAV, MP4 o MOV."
           }
-        }
+        },
+        "laneVideo": "Video",
+        "laneVoice": "Voce",
+        "uploadVoice": "Carica voce"
       }
     },
     "unavailable": "Questo creator non è più disponibile."

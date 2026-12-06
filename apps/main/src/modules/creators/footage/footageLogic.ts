@@ -97,7 +97,7 @@ export interface Overall {
   total: number
 }
 
-/** "9 of 14 uploaded": every slot that holds a clip counts, approved or not. */
+/** "9 of 14 uploaded": BLOCKS (a hook, a line, a B-roll shot) with at least one file, approved or not; the server's `progress` is the only counter. */
 export function overall(footage: CreatorFootage): Overall {
   return { done: footage.progress.uploaded, total: footage.progress.total }
 }
@@ -118,7 +118,10 @@ export function submitCheck(footage: CreatorFootage, busy: boolean): SubmitCheck
     footage.state === 'not_started' ||
     footage.state === 'in_progress' ||
     footage.state === 'refilm_asked'
-  const refilmLeft = footage.slots.some((s) => s.state === 'refilm_asked')
+  // A1: a block is `refilm_asked` while any of its files is; Submit stays shut until every such file has a new take.
+  const refilmLeft = footage.slots.some(
+    (s) => s.video?.state === 'refilm_asked' || s.voice?.state === 'refilm_asked',
+  )
 
   return {
     requiredMissing,
@@ -153,6 +156,7 @@ export function groupSlots(footage: CreatorFootage): SlotGroup[] {
 /** "4 of 10 uploaded" for one script: every slot of the script that holds a clip counts, approved or not. */
 export function scriptProgress(footage: CreatorFootage, script: number): Overall {
   const mine = footage.slots.filter((s) => s.script === script)
+  // The block's own state is derived from its files by the server: a block with a file is not `empty`.
   return { done: mine.filter((s) => s.state !== 'empty').length, total: mine.length }
 }
 

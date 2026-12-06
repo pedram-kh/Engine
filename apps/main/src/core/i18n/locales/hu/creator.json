@@ -756,7 +756,7 @@
         "said": "Megjegyzés az ügynökségnek",
         "saidHint": "Például ha a szöveget másképp mondtad el.",
         "submit": "Felvételek beküldése",
-        "need": "Beküldés előtt adj hozzá klipet minden hookhoz és sorhoz (még {count} hiányzik).",
+        "need": "Beküldés előtt adj hozzá videót vagy hangfájlt minden nyitóhoz és sorhoz (még {count} üres).",
         "submittedNotice": "A felvételek beküldve. Az ügynökség megnézi őket.",
         "approvedNotice": "A felvételeid jóvá lettek hagyva. Köszönjük.",
         "refilmNotice": "Az ügynökség arra kér, hogy néhány klipet forgass újra. Nyisd meg a megjelölt klipeket, és tölts fel új felvételt.",
@@ -814,7 +814,10 @@
           "errors": {
             "type": "Ez a fájltípus nem fogadható el. Használj JPG, PNG, HEIC, M4A, MP3, WAV, MP4 vagy MOV fájlt."
           }
-        }
+        },
+        "laneVideo": "Videó",
+        "laneVoice": "Hang",
+        "uploadVoice": "Hang feltöltése"
       }
     },
     "unavailable": "Ez az alkotó már nem érhető el."

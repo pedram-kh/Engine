@@ -33,6 +33,10 @@ export interface SlotUpload {
   media: FootageMedia
 }
 
+/** A1: a block holds a video and a voice upload at the same time, so uploads are kept per block AND lane. */
+export const upKey = (slot: string, media: FootageMedia): string =>
+  `${slot}:${media === 'audio' ? 'voice' : 'video'}`
+
 export function useCreatorFootage(assignment: Ref<string>) {
   const footage = ref<CreatorFootage | null>(null)
   const uploads = ref<Record<string, SlotUpload>>({})
@@ -85,10 +89,11 @@ export function useCreatorFootage(assignment: Ref<string>) {
   }
 
   async function send(
-    slot: string,
+    block: string,
     source: FootageSource,
     media: FootageMedia = 'video',
   ): Promise<void> {
+    const slot = upKey(block, media)
     const problem = fileProblem(source, media)
     if (problem !== null) {
       setUpload(slot, {
@@ -121,7 +126,7 @@ export function useCreatorFootage(assignment: Ref<string>) {
     const uploader = createFootageUploader({ api: creatorFootageApi.uploadApi(assignment.value) })
     try {
       await uploader.upload({
-        slot,
+        slot: block,
         source,
         signal: controller.signal,
         onProgress: (e) => {
@@ -161,19 +166,18 @@ export function useCreatorFootage(assignment: Ref<string>) {
     await send(slot, picked, media)
   }
 
-  async function retry(slot: string): Promise<void> {
-    const source = uploads.value[slot]?.source
-    const media = uploads.value[slot]?.media ?? 'video'
-    if (source === null || source === undefined) return choose(slot, false, media)
-    await send(slot, source, media)
+  async function retry(block: string, media: FootageMedia = 'video'): Promise<void> {
+    const source = uploads.value[upKey(block, media)]?.source
+    if (source === null || source === undefined) return choose(block, false, media)
+    await send(block, source, media)
   }
 
-  function cancel(slot: string): void {
-    controllers.get(slot)?.abort()
+  function cancel(block: string, media: FootageMedia = 'video'): void {
+    controllers.get(upKey(block, media))?.abort()
   }
 
-  function dismiss(slot: string): void {
-    clearUpload(slot)
+  function dismiss(block: string, media: FootageMedia = 'video'): void {
+    clearUpload(upKey(block, media))
   }
 
   async function say(slot: string, text: string): Promise<boolean> {

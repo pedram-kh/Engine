@@ -3009,7 +3009,12 @@
           "heic": "Zdjęć HEIC nie można wyświetlić w przeglądarce. Pobierz plik, aby go otworzyć.",
           "cannotShow": "Ta przeglądarka nie może wyświetlić tego pliku. Pobierz go zamiast tego.",
           "linkFailed": "Nie udało się teraz utworzyć linku. Spróbuj ponownie."
-        }
+        },
+        "lane": {
+          "video": "Wideo",
+          "voice": "Głos"
+        },
+        "approvedCount": "Zatwierdzono {approved} z {total}"
       }
     },
     "clientAccess": {

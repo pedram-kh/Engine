@@ -3,17 +3,18 @@
  * PL-6.3 — one upload slot (one hook, one line or one B-roll shot), in the states of frame 12h: empty, uploading, uploaded, failed,
  * re-film requested, approved. Everything shown is plain text. The slot never holds a file or a link: the page's composable does.
  */
-import type { CreatorFootageSlot } from '@catalyst/api-client'
+import type { CreatorFootageFile, CreatorFootageSlot, FootageLane } from '@catalyst/api-client'
 import { formatFileSize } from '@catalyst/api-client'
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
-import { isAudioContainer, type FootageMedia, type SaidStatus } from '../footage/footageLogic'
+import type { FootageMedia, SaidStatus } from '../footage/footageLogic'
 import type { SlotUpload } from '../footage/useCreatorFootage'
 
 const props = defineProps<{
   item: CreatorFootageSlot
-  upload: SlotUpload | undefined
+  /** A1: the upload in flight (or failed) of each file of the block. */
+  uploads: Partial<Record<FootageLane, SlotUpload>>
   locked: boolean
   /** A2: the brief is not acknowledged yet, so no clip can be added. */
   closed?: boolean
@@ -24,10 +25,10 @@ const props = defineProps<{
   description?: string | null
 }>()
 const emit = defineEmits<{
-  choose: [record: boolean, media?: FootageMedia]
-  retry: []
-  cancel: []
-  dismiss: []
+  choose: [record: boolean, media: FootageMedia]
+  retry: [media: FootageMedia]
+  cancel: [media: FootageMedia]
+  dismiss: [media: FootageMedia]
   say: [text: string]
 }>()
 const { t, te } = useI18n()
@@ -44,18 +45,57 @@ const shotLabel = computed(() => {
   const key = `app.strategy.scripts.shot.${props.shotType ?? ''}`
   return props.shotType && te(key) ? t(key) : null
 })
-// A voice take (M4A, MP3, WAV) on a hook or a line: the card shows it as audio.
-const isAudio = computed(() => isAudioContainer(props.item.clip?.container))
-const mayAudio = computed(() => props.item.kind !== 'broll')
-const sendsNow = computed(
-  () => props.upload?.phase === 'uploading' || props.upload?.phase === 'finishing',
+const FILE_REFUSALS = ['notVideo', 'notAudio', 'tooLarge', 'empty']
+
+interface LaneView {
+  lane: FootageLane
+  media: FootageMedia
+  file: CreatorFootageFile | null
+  upload: SlotUpload | undefined
+  sendsNow: boolean
+  failed: boolean
+  open: boolean
+  resumable: boolean
+  stateKey: string
+}
+
+/** A1: a hook or a line has a Video and a Voice part, side by side; a B-roll shot has a Video part only. */
+const lanes = computed<LaneView[]>(() =>
+  (props.item.kind === 'broll' ? (['video'] as const) : (['video', 'voice'] as const)).map(
+    (lane): LaneView => {
+      const file = props.item[lane]
+      const upload = props.uploads[lane]
+      const sendsNow = upload?.phase === 'uploading' || upload?.phase === 'finishing'
+      const failed = upload?.phase === 'failed'
+      const state = file?.state ?? 'empty'
+      // A file the page itself refused (not a video, too big, empty) was never an upload: the part stays as it was.
+      const stateKey = sendsNow
+        ? upload.phase
+        : failed && !FILE_REFUSALS.includes(String(upload?.error))
+          ? 'failed'
+          : state
+      return {
+        lane,
+        media: lane === 'voice' ? 'audio' : 'video',
+        file,
+        upload,
+        sendsNow,
+        failed,
+        // A part with no file yet follows the block (a voice file may be added wherever the block is open).
+        open:
+          (file?.editable ?? props.item.editable) &&
+          !props.locked &&
+          !sendsNow &&
+          props.closed !== true,
+        resumable:
+          (file?.open_upload ?? null) !== null && upload === undefined && state !== 'uploaded',
+        stateKey,
+      }
+    },
+  ),
 )
-const FILE_REFUSALS = ['notVideo', 'tooLarge', 'empty']
-const failed = computed(() => props.upload?.phase === 'failed')
-const open = computed(
-  () => props.item.editable && !props.locked && !sendsNow.value && props.closed !== true,
-)
-// A box that cannot be written in (footage submitted, clip approved) and has nothing in it is not shown at all.
+const anySends = computed(() => lanes.value.some((l) => l.sendsNow))
+// A box that cannot be written in (footage submitted, files approved) and has nothing in it is not shown at all.
 const canSay = computed(
   () =>
     props.item.kind !== 'broll' &&
@@ -63,20 +103,14 @@ const canSay = computed(
     props.closed !== true &&
     ((props.item.editable && !props.locked) || (props.item.said_text ?? '').trim() !== ''),
 )
-const resumable = computed(
-  () =>
-    props.item.open_upload !== null &&
-    props.upload === undefined &&
-    props.item.state !== 'uploaded',
+const stateKey = computed(() =>
+  anySends.value
+    ? 'uploading'
+    : lanes.value.some((l) => l.stateKey === 'failed')
+      ? 'failed'
+      : props.item.state,
 )
-
-const stateKey = computed(() => {
-  if (props.upload?.phase === 'uploading') return 'uploading'
-  if (props.upload?.phase === 'finishing') return 'finishing'
-  // A file the page itself refused (not a video, too big, empty) was never an upload: the slot stays as it was.
-  if (failed.value && !FILE_REFUSALS.includes(String(props.upload?.error))) return 'failed'
-  return props.item.state
-})
+const fail = (l: LaneView): boolean => l.failed && !!l.upload?.error
 
 const said = ref(props.item.said_text ?? '')
 watch(
@@ -130,12 +164,9 @@ onBeforeUnmount(() => {
     <div class="cfs__top">
       <div class="cfs__what">
         <span class="cfs__label" data-testid="footage-slot-label">{{ label }}</span>
-        <span v-if="isAudio" class="cfs__audio" data-testid="footage-slot-audio">{{
-          t('creator.ui.footage.audio')
-        }}</span>
       </div>
       <span class="cfs__state" data-testid="footage-slot-state">{{
-        t(`creator.ui.footage.state.${stateKey}`, { percent: upload?.percent ?? 0 })
+        t(`creator.ui.footage.state.${stateKey}`, { percent: 0 })
       }}</span>
     </div>
 
@@ -153,128 +184,160 @@ onBeforeUnmount(() => {
     </p>
 
     <p
-      v-if="item.refilm_note && item.state === 'refilm_asked'"
-      class="cfs__note"
-      data-testid="footage-slot-refilm-note"
-    >
-      <strong>{{ t('creator.ui.footage.agencyNote') }}</strong>
-      {{ item.refilm_note }}
-    </p>
-    <p
       v-if="item.changed && item.state !== 'empty'"
       class="cfs__changed"
       data-testid="footage-slot-changed"
     >
-      {{ open ? t('creator.ui.footage.changed') : t('creator.ui.footage.changedLocked') }}
+      {{
+        lanes.some((l) => l.open)
+          ? t('creator.ui.footage.changed')
+          : t('creator.ui.footage.changedLocked')
+      }}
     </p>
 
-    <div v-if="sendsNow && upload" class="cfs__progress">
-      <v-progress-linear
-        :model-value="upload.percent"
-        :indeterminate="upload.phase === 'finishing'"
-        height="6"
-        rounded
-        color="primary"
-        :aria-label="label"
-        data-testid="footage-slot-progress"
-      />
-      <span class="cfs__bytes">{{
-        t('creator.ui.footage.sent', {
-          done: formatFileSize(upload.bytes),
-          total: formatFileSize(upload.total),
-        })
-      }}</span>
-    </div>
+    <div class="cfs__lanes">
+      <div
+        v-for="l in lanes"
+        :key="l.lane"
+        class="cfs__lane"
+        :class="`cfs__lane--${l.stateKey}`"
+        :data-testid="`footage-lane-${l.lane}`"
+        :data-state="l.stateKey"
+      >
+        <div class="cfs__lane-top">
+          <span class="cfs__lane-title" :data-testid="`footage-lane-title-${l.lane}`">{{
+            t(l.lane === 'voice' ? 'creator.ui.footage.laneVoice' : 'creator.ui.footage.laneVideo')
+          }}</span>
+          <span class="cfs__state" :data-testid="`footage-lane-state-${l.lane}`">{{
+            t(`creator.ui.footage.state.${l.stateKey}`, { percent: l.upload?.percent ?? 0 })
+          }}</span>
+        </div>
 
-    <p
-      v-if="failed && upload?.error"
-      class="cfs__err"
-      role="alert"
-      data-testid="footage-slot-error"
-    >
-      {{ t(`creator.ui.footage.errors.${upload.error}`) }}
-    </p>
-    <p v-else-if="resumable" class="cfs__resume" data-testid="footage-slot-resume">
-      {{ t('creator.ui.footage.resume') }}
-    </p>
-    <p
-      v-if="item.clip && item.state !== 'empty' && !sendsNow"
-      class="cfs__file"
-      data-testid="footage-slot-file"
-    >
-      {{ item.clip.name ?? '' }}
-      <template v-if="item.clip.bytes !== null"> · {{ formatFileSize(item.clip.bytes) }}</template>
-    </p>
+        <p
+          v-if="l.file?.refilm_note && l.file.state === 'refilm_asked'"
+          class="cfs__note"
+          :data-testid="`footage-lane-refilm-note-${l.lane}`"
+        >
+          <strong>{{ t('creator.ui.footage.agencyNote') }}</strong>
+          {{ l.file.refilm_note }}
+        </p>
 
-    <div class="cfs__actions">
-      <template v-if="sendsNow">
-        <v-btn
-          size="small"
-          variant="text"
-          data-testid="footage-slot-cancel"
-          @click="emit('cancel')"
+        <div v-if="l.sendsNow && l.upload" class="cfs__progress">
+          <v-progress-linear
+            :model-value="l.upload.percent"
+            :indeterminate="l.upload.phase === 'finishing'"
+            height="6"
+            rounded
+            color="primary"
+            :aria-label="label"
+            :data-testid="`footage-lane-progress-${l.lane}`"
+          />
+          <span class="cfs__bytes">{{
+            t('creator.ui.footage.sent', {
+              done: formatFileSize(l.upload.bytes),
+              total: formatFileSize(l.upload.total),
+            })
+          }}</span>
+        </div>
+
+        <p
+          v-if="fail(l)"
+          class="cfs__err"
+          role="alert"
+          :data-testid="`footage-lane-error-${l.lane}`"
         >
-          {{ t('creator.ui.footage.cancel') }}
-        </v-btn>
-      </template>
-      <template v-else-if="failed && upload?.source">
-        <v-btn
-          size="small"
-          color="primary"
-          variant="flat"
-          data-testid="footage-slot-retry"
-          @click="emit('retry')"
+          {{ t(`creator.ui.footage.errors.${l.upload?.error}`) }}
+        </p>
+        <p
+          v-else-if="l.resumable"
+          class="cfs__resume"
+          :data-testid="`footage-lane-resume-${l.lane}`"
         >
-          {{ t('creator.ui.footage.retry') }}
-        </v-btn>
-        <v-btn
-          size="small"
-          variant="text"
-          data-testid="footage-slot-another"
-          @click="emit('choose', false)"
+          {{ t('creator.ui.footage.resume') }}
+        </p>
+        <p
+          v-if="l.file?.clip && l.file.state !== 'empty' && !l.sendsNow"
+          class="cfs__file"
+          :data-testid="`footage-lane-file-${l.lane}`"
         >
-          {{ t('creator.ui.footage.another') }}
-        </v-btn>
-      </template>
-      <template v-else-if="open && item.state !== 'approved'">
-        <v-btn
-          size="small"
-          :color="item.state === 'empty' || item.state === 'refilm_asked' ? 'primary' : undefined"
-          :variant="item.state === 'empty' || item.state === 'refilm_asked' ? 'flat' : 'outlined'"
-          prepend-icon="mdi-upload"
-          data-testid="footage-slot-choose"
-          @click="emit('choose', false)"
-        >
-          {{
-            item.state === 'uploaded'
-              ? t('creator.ui.footage.replace')
-              : item.state === 'refilm_asked'
-                ? t('creator.ui.footage.newTake')
-                : resumable
-                  ? t('creator.ui.footage.pickSame')
-                  : t('creator.ui.footage.upload')
-          }}
-        </v-btn>
-        <v-btn
-          size="small"
-          variant="text"
-          prepend-icon="mdi-video-outline"
-          data-testid="footage-slot-record"
-          @click="emit('choose', true)"
-        >
-          {{ t('creator.ui.footage.record') }}
-        </v-btn>
-        <v-btn
-          v-if="mayAudio"
-          size="small"
-          variant="text"
-          prepend-icon="mdi-microphone-outline"
-          data-testid="footage-slot-audio-add"
-          @click="emit('choose', false, 'audio')"
-        >
-          {{ t('creator.ui.footage.addAudio') }}
-        </v-btn>
-      </template>
+          {{ l.file.clip.name ?? '' }}
+          <template v-if="l.file.clip.bytes !== null">
+            · {{ formatFileSize(l.file.clip.bytes) }}</template
+          >
+        </p>
+
+        <div class="cfs__actions">
+          <template v-if="l.sendsNow">
+            <v-btn
+              size="small"
+              variant="text"
+              :data-testid="`footage-lane-cancel-${l.lane}`"
+              @click="emit('cancel', l.media)"
+            >
+              {{ t('creator.ui.footage.cancel') }}
+            </v-btn>
+          </template>
+          <template v-else-if="l.failed && l.upload?.source">
+            <v-btn
+              size="small"
+              color="primary"
+              variant="flat"
+              :data-testid="`footage-lane-retry-${l.lane}`"
+              @click="emit('retry', l.media)"
+            >
+              {{ t('creator.ui.footage.retry') }}
+            </v-btn>
+            <v-btn
+              size="small"
+              variant="text"
+              :data-testid="`footage-lane-another-${l.lane}`"
+              @click="emit('choose', false, l.media)"
+            >
+              {{ t('creator.ui.footage.another') }}
+            </v-btn>
+          </template>
+          <template v-else-if="l.open && l.file?.state !== 'approved'">
+            <v-btn
+              size="small"
+              :color="
+                !l.file || l.file.state === 'empty' || l.file.state === 'refilm_asked'
+                  ? 'primary'
+                  : undefined
+              "
+              :variant="
+                !l.file || l.file.state === 'empty' || l.file.state === 'refilm_asked'
+                  ? 'flat'
+                  : 'outlined'
+              "
+              :prepend-icon="l.lane === 'voice' ? 'mdi-microphone-outline' : 'mdi-upload'"
+              :data-testid="`footage-lane-choose-${l.lane}`"
+              @click="emit('choose', false, l.media)"
+            >
+              {{
+                l.file?.state === 'uploaded'
+                  ? t('creator.ui.footage.replace')
+                  : l.file?.state === 'refilm_asked'
+                    ? t('creator.ui.footage.newTake')
+                    : l.resumable
+                      ? t('creator.ui.footage.pickSame')
+                      : l.lane === 'voice'
+                        ? t('creator.ui.footage.uploadVoice')
+                        : t('creator.ui.footage.upload')
+              }}
+            </v-btn>
+            <v-btn
+              v-if="l.lane === 'video'"
+              size="small"
+              variant="text"
+              prepend-icon="mdi-video-outline"
+              data-testid="footage-lane-record-video"
+              @click="emit('choose', true, 'video')"
+            >
+              {{ t('creator.ui.footage.record') }}
+            </v-btn>
+          </template>
+        </div>
+      </div>
     </div>
 
     <button
@@ -315,12 +378,44 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
-.cfs__audio {
-  font-size: 12px;
+.cfs__lanes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 8px;
+}
+@media (max-width: 599px) {
+  .cfs__lanes {
+    grid-template-columns: 1fr;
+  }
+}
+.cfs__lane {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px;
+  border: 1px solid rgb(var(--v-theme-border-color));
+  border-radius: 10px;
+  min-width: 0;
+}
+.cfs__lane--empty {
+  border-style: dashed;
+}
+.cfs__lane--approved {
+  border-color: rgb(var(--v-theme-success));
+}
+.cfs__lane--refilm_asked,
+.cfs__lane--failed {
+  border-color: rgb(var(--v-theme-error));
+}
+.cfs__lane-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.cfs__lane-title {
+  font-size: 13px;
   font-weight: 700;
-  padding: 1px 8px;
-  border-radius: 999px;
-  background: color-mix(in srgb, rgb(var(--v-theme-primary)) 12%, transparent);
 }
 .cfs__shot {
   display: flex;

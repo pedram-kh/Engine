@@ -3009,7 +3009,12 @@
           "heic": "A HEIC fotók nem jeleníthetők meg a böngészőben. Töltse le a fájlt a megnyitáshoz.",
           "cannotShow": "Ez a böngésző nem tudja megjeleníteni a fájlt. Töltse le helyette.",
           "linkFailed": "A hivatkozást most nem sikerült létrehozni. Próbálja újra."
-        }
+        },
+        "lane": {
+          "video": "Videó",
+          "voice": "Hang"
+        },
+        "approvedCount": "{approved} / {total} jóváhagyva"
       }
     },
     "clientAccess": {

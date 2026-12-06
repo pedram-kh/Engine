@@ -3009,7 +3009,12 @@
           "heic": "Fotografij HEIC v brskalniku ni mogoče prikazati. Prenesite datoteko, da jo odprete.",
           "cannotShow": "Ta brskalnik te datoteke ne more prikazati. Prenesite jo.",
           "linkFailed": "Povezave zdaj ni bilo mogoče ustvariti. Poskusite znova."
-        }
+        },
+        "lane": {
+          "video": "Video",
+          "voice": "Glas"
+        },
+        "approvedCount": "Odobreno {approved} od {total}"
       }
     },
     "clientAccess": {

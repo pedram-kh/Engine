@@ -756,7 +756,7 @@
         "said": "Notatka dla agencji",
         "saidHint": "Na przykład, jeśli powiedziałeś(-aś) tę kwestię inaczej.",
         "submit": "Wyślij materiał",
-        "need": "Dodaj klip do każdego hooka i każdej linijki przed wysłaniem (puste: {count}).",
+        "need": "Przed wysłaniem dodaj wideo lub plik z głosem do każdego haka i każdej linii (puste: {count}).",
         "submittedNotice": "Materiał wysłany. Agencja go obejrzy.",
         "approvedNotice": "Twój materiał został zatwierdzony. Dziękujemy.",
         "refilmNotice": "Agencja prosi o ponowne nagranie kilku klipów. Otwórz oznaczone klipy i prześlij nowe nagranie.",
@@ -814,7 +814,10 @@
           "errors": {
             "type": "Ten rodzaj pliku nie jest akceptowany. Użyj JPG, PNG, HEIC, M4A, MP3, WAV, MP4 lub MOV."
           }
-        }
+        },
+        "laneVideo": "Wideo",
+        "laneVoice": "Głos",
+        "uploadVoice": "Prześlij głos"
       }
     },
     "unavailable": "Ten twórca nie jest już dostępny."

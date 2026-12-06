@@ -9,7 +9,7 @@
  *
  * Not built, by ruling: browse files, take history, back-translation, accept-amendment, send or preview as client.
  */
-import type { AgencyFootage, AgencyFootageSlot, WaveCreatorSlot } from '@catalyst/api-client'
+import type { AgencyFootage, FootageFile, WaveCreatorSlot } from '@catalyst/api-client'
 import { formatDateTime } from '@catalyst/api-client'
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
@@ -18,6 +18,7 @@ import { creatorLabel } from '@/core/creators/creatorLabel'
 import FootageExtrasReview from './FootageExtrasReview.vue'
 import { strategyApi, type WaveScope } from '../api/strategy.api'
 import {
+  filesOf,
   isAudioClip,
   matchesFilter,
   REFILM_NOTE_MAX,
@@ -57,7 +58,12 @@ const name = computed(() => {
 })
 const slots = computed(() => footage.value?.slots ?? [])
 const shown = computed(() => slots.value.filter((s) => matchesFilter(s, filter.value)))
-const clipCount = computed(() => slots.value.filter((s) => s.clip !== null).length)
+// A1: "n of m approved" counts BLOCKS and comes from the server's one counting function; the line under the title counts the files.
+const clipCount = computed(() => footage.value?.progress.files ?? 0)
+const blockCount = computed(() => ({
+  approved: footage.value?.progress.approved ?? 0,
+  total: footage.value?.progress.total ?? 0,
+}))
 const counts = computed(() => ({
   all: slots.value.length,
   unreviewed: slots.value.filter((s) => matchesFilter(s, 'unreviewed')).length,
@@ -124,7 +130,7 @@ function setPlaying(slot: string, patch: Partial<Playing>): void {
   }
 }
 
-async function play(slot: AgencyFootageSlot): Promise<void> {
+async function play(slot: FootageFile): Promise<void> {
   if (slotId.value === null || slot.clip === null) return
   setPlaying(slot.id, { loading: true, cannotPlay: false })
   try {
@@ -135,17 +141,17 @@ async function play(slot: AgencyFootageSlot): Promise<void> {
   }
 }
 
-function cannotPlay(slot: AgencyFootageSlot): void {
+function cannotPlay(slot: FootageFile): void {
   setPlaying(slot.id, { url: null, cannotPlay: true, loading: false })
 }
 
 /** Some browsers read the sound of a clip they cannot decode (an HEVC file in a browser without that decoder) and show a black box. */
-function noPicture(slot: AgencyFootageSlot, e: Event): void {
+function noPicture(slot: FootageFile, e: Event): void {
   const v = e.target as HTMLVideoElement | null
   if (v !== null && v.videoWidth === 0) cannotPlay(slot)
 }
 
-async function download(slot: AgencyFootageSlot): Promise<void> {
+async function download(slot: FootageFile): Promise<void> {
   if (slotId.value === null || slot.clip === null) return
   busy.value = `dl:${slot.id}`
   try {
@@ -168,14 +174,14 @@ async function download(slot: AgencyFootageSlot): Promise<void> {
   }
 }
 
-function fail(slot: AgencyFootageSlot, err: unknown): void {
+function fail(slot: FootageFile, err: unknown): void {
   actionError.value = {
     ...actionError.value,
     [slot.id]: t(`app.strategy.footage.errors.${reviewRefusal(err)}`),
   }
 }
 
-async function approve(slot: AgencyFootageSlot): Promise<void> {
+async function approve(slot: FootageFile): Promise<void> {
   if (slotId.value === null || slot.clip === null || busy.value !== null) return
   busy.value = `ok:${slot.id}`
   actionError.value = { ...actionError.value, [slot.id]: '' }
@@ -191,7 +197,7 @@ async function approve(slot: AgencyFootageSlot): Promise<void> {
 }
 
 // Ask to re-film: a note is required.
-const refilmFor = ref<AgencyFootageSlot | null>(null)
+const refilmFor = ref<FootageFile | null>(null)
 const refilmOpen = ref(false)
 const note = ref('')
 const noteTouched = ref(false)
@@ -203,7 +209,7 @@ const noteProblem = computed(() => {
   if (noteLength.value > REFILM_NOTE_MAX) return t('app.strategy.footage.errors.noteTooLong')
   return null
 })
-function openRefilm(slot: AgencyFootageSlot): void {
+function openRefilm(slot: FootageFile): void {
   refilmFor.value = slot
   note.value = ''
   noteTouched.value = false
@@ -297,6 +303,9 @@ function langName(code: string): string {
           >
             {{ t('app.strategy.footage.allApproved') }}
           </v-alert>
+          <p class="fr__sub" data-test="footage-review-count">
+            {{ t('app.strategy.footage.approvedCount', blockCount) }}
+          </p>
           <div
             class="fr__filters"
             role="group"
@@ -335,12 +344,6 @@ function langName(code: string): string {
                 <span class="fr__tag fr__tag--state" :data-test="`footage-slot-state-${s.id}`">{{
                   t(`app.strategy.footage.state.${s.state}`)
                 }}</span>
-                <span
-                  v-if="isAudioClip(s)"
-                  class="fr__tag"
-                  :data-test="`footage-slot-audio-${s.id}`"
-                  >{{ t('app.strategy.footage.audioTag') }}</span
-                >
                 <span v-if="s.changed" class="fr__tag fr__tag--warn">{{
                   t('app.strategy.footage.changed')
                 }}</span>
@@ -369,50 +372,117 @@ function langName(code: string): string {
             </div>
 
             <div class="fr__clip">
-              <template v-if="s.clip">
-                <div class="fr__player">
-                  <audio
-                    v-if="playing[s.id]?.url && isAudioClip(s)"
-                    class="fr__audio"
-                    :src="playing[s.id]?.url ?? undefined"
-                    controls
-                    autoplay
-                    preload="metadata"
-                    :data-test="`footage-audio-${s.id}`"
-                    @error="cannotPlay(s)"
-                  />
-                  <video
-                    v-else-if="playing[s.id]?.url"
-                    class="fr__video"
-                    :src="playing[s.id]?.url ?? undefined"
-                    controls
-                    autoplay
-                    preload="metadata"
-                    playsinline
-                    :data-test="`footage-video-${s.id}`"
-                    @error="cannotPlay(s)"
-                    @loadeddata="noPicture(s, $event)"
-                  />
-                  <button
-                    v-else
-                    type="button"
-                    class="fr__play"
-                    :disabled="playing[s.id]?.loading"
-                    :data-test="`footage-play-${s.id}`"
-                    @click="play(s)"
-                  >
-                    <v-icon icon="mdi-play-circle-outline" size="40" />
-                    <span>{{ t('app.strategy.footage.play') }}</span>
-                  </button>
-                </div>
-                <p
-                  v-if="playing[s.id]?.cannotPlay"
-                  class="fr__cannot"
-                  role="status"
-                  :data-test="`footage-cannot-play-${s.id}`"
+              <template v-if="filesOf(s).length > 0">
+                <div
+                  v-for="f in filesOf(s)"
+                  :key="f.file.id"
+                  class="fr__file"
+                  :data-test="`footage-file-${f.file.id}`"
+                  :data-lane="f.lane"
+                  :data-state="f.file.state"
                 >
-                  {{ t('app.strategy.footage.cannotPlay') }}
-                </p>
+                  <div class="fr__tags">
+                    <span class="fr__tag" :data-test="`footage-file-lane-${f.file.id}`">{{
+                      t(`app.strategy.footage.lane.${f.lane}`)
+                    }}</span>
+                    <span
+                      class="fr__tag fr__tag--state"
+                      :data-test="`footage-file-state-${f.file.id}`"
+                      >{{ t(`app.strategy.footage.state.${f.file.state}`) }}</span
+                    >
+                  </div>
+                  <div class="fr__player">
+                    <audio
+                      v-if="playing[f.file.id]?.url && isAudioClip(f.file)"
+                      class="fr__audio"
+                      :src="playing[f.file.id]?.url ?? undefined"
+                      controls
+                      autoplay
+                      preload="metadata"
+                      :data-test="`footage-audio-${f.file.id}`"
+                      @error="cannotPlay(f.file)"
+                    />
+                    <video
+                      v-else-if="playing[f.file.id]?.url"
+                      class="fr__video"
+                      :src="playing[f.file.id]?.url ?? undefined"
+                      controls
+                      autoplay
+                      preload="metadata"
+                      playsinline
+                      :data-test="`footage-video-${f.file.id}`"
+                      @error="cannotPlay(f.file)"
+                      @loadeddata="noPicture(f.file, $event)"
+                    />
+                    <button
+                      v-else
+                      type="button"
+                      class="fr__play"
+                      :disabled="playing[f.file.id]?.loading"
+                      :data-test="`footage-play-${f.file.id}`"
+                      @click="play(f.file)"
+                    >
+                      <v-icon icon="mdi-play-circle-outline" size="40" />
+                      <span>{{ t('app.strategy.footage.play') }}</span>
+                    </button>
+                  </div>
+                  <p
+                    v-if="playing[f.file.id]?.cannotPlay"
+                    class="fr__cannot"
+                    role="status"
+                    :data-test="`footage-cannot-play-${f.file.id}`"
+                  >
+                    {{ t('app.strategy.footage.cannotPlay') }}
+                  </p>
+                  <p v-if="f.file.refilm_note && f.file.state === 'refilm_asked'" class="fr__note">
+                    <strong>{{ t('app.strategy.footage.yourNote') }}</strong>
+                    {{ f.file.refilm_note }}
+                  </p>
+                  <p
+                    v-if="actionError[f.file.id]"
+                    class="fr__err"
+                    role="alert"
+                    :data-test="`footage-error-${f.file.id}`"
+                  >
+                    {{ actionError[f.file.id] }}
+                  </p>
+                  <div class="fr__actions">
+                    <v-btn
+                      size="small"
+                      color="primary"
+                      variant="flat"
+                      :disabled="
+                        f.file.state === 'approved' ||
+                        f.file.state === 'refilm_asked' ||
+                        busy !== null
+                      "
+                      :loading="busy === `ok:${f.file.id}`"
+                      :data-test="`footage-approve-${f.file.id}`"
+                      @click="approve(f.file)"
+                    >
+                      {{ t('app.strategy.footage.approve') }}
+                    </v-btn>
+                    <v-btn
+                      size="small"
+                      variant="outlined"
+                      :disabled="f.file.state === 'refilm_asked' || busy !== null"
+                      :data-test="`footage-refilm-${f.file.id}`"
+                      @click="openRefilm(f.file)"
+                    >
+                      {{ t('app.strategy.footage.refilm') }}
+                    </v-btn>
+                    <v-btn
+                      size="small"
+                      variant="text"
+                      prepend-icon="mdi-download"
+                      :loading="busy === `dl:${f.file.id}`"
+                      :data-test="`footage-download-${f.file.id}`"
+                      @click="download(f.file)"
+                    >
+                      {{ t('app.strategy.footage.download') }}
+                    </v-btn>
+                  </div>
+                </div>
                 <div
                   v-if="(s.said_text ?? '') !== ''"
                   class="fr__said"
@@ -420,51 +490,6 @@ function langName(code: string): string {
                 >
                   <div class="fr__label">{{ t('app.strategy.footage.said') }}</div>
                   <p class="fr__text">{{ s.said_text }}</p>
-                </div>
-                <p v-if="s.refilm_note && s.state === 'refilm_asked'" class="fr__note">
-                  <strong>{{ t('app.strategy.footage.yourNote') }}</strong> {{ s.refilm_note }}
-                </p>
-                <p
-                  v-if="actionError[s.id]"
-                  class="fr__err"
-                  role="alert"
-                  :data-test="`footage-error-${s.id}`"
-                >
-                  {{ actionError[s.id] }}
-                </p>
-                <div class="fr__actions">
-                  <v-btn
-                    size="small"
-                    color="primary"
-                    variant="flat"
-                    :disabled="
-                      s.state === 'approved' || s.state === 'refilm_asked' || busy !== null
-                    "
-                    :loading="busy === `ok:${s.id}`"
-                    :data-test="`footage-approve-${s.id}`"
-                    @click="approve(s)"
-                  >
-                    {{ t('app.strategy.footage.approve') }}
-                  </v-btn>
-                  <v-btn
-                    size="small"
-                    variant="outlined"
-                    :disabled="s.state === 'refilm_asked' || busy !== null"
-                    :data-test="`footage-refilm-${s.id}`"
-                    @click="openRefilm(s)"
-                  >
-                    {{ t('app.strategy.footage.refilm') }}
-                  </v-btn>
-                  <v-btn
-                    size="small"
-                    variant="text"
-                    prepend-icon="mdi-download"
-                    :loading="busy === `dl:${s.id}`"
-                    :data-test="`footage-download-${s.id}`"
-                    @click="download(s)"
-                  >
-                    {{ t('app.strategy.footage.download') }}
-                  </v-btn>
                 </div>
               </template>
               <p v-else class="fr__text fr__text--muted" :data-test="`footage-noclip-${s.id}`">
@@ -554,6 +579,12 @@ function langName(code: string): string {
   height: 90vh;
   max-height: 90vh;
   flex: 0 0 90vh;
+}
+.fr__file {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-bottom: 12px;
 }
 .fr__audio {
   width: 100%;
