@@ -100,3 +100,13 @@ Written in `production-line-sprints.md` (merge checklist, PL-6X.2 Stage 1): `CAC
 ### 0.4 Staging seed
 
 `staging:seed-onboarding` now also builds, on "Portal Brand": one person added by a client (the second, active client person invites a colleague through the team service), two client files (one of them uploaded for a request), one open and one fulfilled file request, all through the product's own services (no Faker). `staging:clean-onboarding` now also removes the store objects of client files and open client uploads (the rows already went with the agency). Test: `StagingOnboardingSeedTest` (5 passed, SQLite): counts, the inviter row, the request states, the store empty after the clean. Break-reverts: the cleaner without the two new key sources turned the "store holds nothing" assertion red; the seed without the new call turned the new counts red.
+
+### Stage 2, Part 2A record (screens, first half)
+
+Built behind `client_onboarding_enabled`: portal top bar (Home, Strategy & scripts, Files, Team; flag off = today's bar), Home "what needs you" + kick-off link, Team page, questionnaire leftovers, agency "Added by client" badge with the inviter's name ("a former client contact" when the inviter is gone). The portal learns the flag from an `X-Portal-Features: onboarding` header on the existing waves read (no new request with the flag off; body byte-identical, test g2b).
+
+Break-reverts done (red, then green): g2b header gate; brand wall on Team list; agency badge gate (flag-off markup) and badge render; portal gates from earlier in the part. Checks: portal Vitest 149 passed, agency brands + i18n + architecture Vitest green after the key-count update (40 to 43), vue-tsc and ESLint 0 on portal and main, Pest `Portal/Pl6x2` 65 passed on sqlite.
+
+Not done in 2A: the invitation mail (P01) was NOT checked in the mail catcher at desktop and phone width (needs the Part 3 stack). Figma frames were NOT read; the screens follow the plan text. Not run: Pest on PG16 for this part. Strings in 24 locales are machine-written.
+
+Parts 2B, 3 and 4 were NOT started.
