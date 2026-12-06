@@ -160,12 +160,22 @@ const showMore = computed(() => qn.state?.state === 'submitted' && step.value !=
           <template v-else>
             <SectionView :key="step" :section="step" @unauthorized="signedOut" />
             <footer class="qn-page__foot">
-              <v-btn v-if="prevStep" variant="text" data-test="q-back" @click="move(prevStep)">{{
-                t('q.back')
-              }}</v-btn>
-              <v-btn color="primary" variant="flat" data-test="q-next" @click="move(nextStep)">{{
-                nextStep === 'review' ? t('q.toReview') : t('q.next')
-              }}</v-btn>
+              <v-btn
+                v-if="prevStep"
+                variant="outlined"
+                prepend-icon="mdi-arrow-left"
+                data-test="q-back"
+                @click="move(prevStep)"
+                >{{ t('q.back') }}</v-btn
+              >
+              <v-btn
+                color="primary"
+                variant="flat"
+                append-icon="mdi-arrow-right"
+                data-test="q-next"
+                @click="move(nextStep)"
+                >{{ nextStep === 'review' ? t('q.toReview') : t('q.next') }}</v-btn
+              >
             </footer>
           </template>
         </template>
@@ -191,9 +201,18 @@ const showMore = computed(() => qn.state?.state === 'submitted' && step.value !=
 .qn-page__rail {
   position: sticky;
   top: 16px;
+  /* The frames (P04a to P04i) draw the rail as a card of its own. */
+  padding: 20px 16px;
+  border: 1px solid rgb(var(--v-theme-border-color));
+  border-radius: 12px;
+  background: rgb(var(--v-theme-surface));
 }
 .qn-page__main {
-  max-width: 880px;
+  /* ... and the section as a card as wide as the page. */
+  padding: 24px;
+  border: 1px solid rgb(var(--v-theme-border-color));
+  border-radius: 12px;
+  background: rgb(var(--v-theme-surface));
 }
 .qn-page__head {
   display: flex;
@@ -203,7 +222,10 @@ const showMore = computed(() => qn.state?.state === 'submitted' && step.value !=
 }
 .qn-page__kicker {
   margin: 0 0 4px;
-  font-size: 12px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: rgb(var(--v-theme-text-tertiary));
 }
 .qn-page__title {
@@ -231,6 +253,9 @@ const showMore = computed(() => qn.state?.state === 'submitted' && step.value !=
   border-top: 1px solid rgb(var(--v-theme-border-color));
 }
 @media (max-width: 900px) {
+  .qn-page__main {
+    padding: 16px;
+  }
   .qn-page {
     /* minmax(0, ...): a plain 1fr is "auto" wide at least, so the rail's one long row of sections pushed the whole page wider than the phone. */
     grid-template-columns: minmax(0, 1fr);

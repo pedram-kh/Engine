@@ -4,7 +4,7 @@ Status: **complete for the portal screens; the agency screens have no frame**. T
 `lYy90qzKk029vjoVCPExs2`) were read with `get_design_context` (code) and `get_screenshot`. Every frame is **1600 px wide**
 (P01 1600x1000, P04a 1600x1000, P04b and P04c 1600x1100, P04d 1600x1180, P04e 1600x1360, P04f 1600x1100, P04g 1600x1000,
 P04h 1600x1300, P04i 1600x1000, P04j 1600x900); the built screens were opened in real Chrome at 1600 and 390 px against the
-walk stack and read one by one. No VISUAL difference below is fixed: they are listed for a decision.
+walk stack and read one by one. The table below is the list as found; what was fixed afterwards is in "Fixed in the close-out" at the end.
 The agency screens have no frame; they follow the PL-5 look.
 
 ## FUNCTIONAL differences (built differently from the frame, on purpose or by a ruling)
@@ -53,8 +53,26 @@ These repeat on every section screen, so they are listed once; the screen letter
 At 390 px the built portal has no horizontal scroll (checked by `scrollWidth` on every section screen after the fix of this
 window); there is no frame at 390 px to compare with.
 
-## Not yet done
+## Fixed in the close-out (2026-12-06, looked at in Chrome at 1600 and 390 before and after; CSS and icons only, no behaviour, no new string)
 
-- Nothing in the table above is fixed; a restyle to the frames (cards, heading, rail names, Back/Next, Thanks steps, mail) is a separate
-  piece of work and needs a decision.
-- Part 3 screens (audio slots, extra files, script labels) have no frame; they follow the PL-6.3 look.
+Screens read: `p-1600-03-section-business` (before), `q-1600-after-business`, `q-1600-after-voice`, `q-1600-after2-voice`, `q-390-after-voice`.
+
+- **Layout (P04a to P04i), size and borders only:** the rail is now a card of its own and the section is a card as wide as the page (it was a flat
+  column about 565 px wide; the right third of the page was empty). The framed question blocks and the compact comment icon inside are unchanged.
+- **Rail marks (P04a to P04i):** a done step is a filled green circle with a dark tick; the open step has a green outline and an amber number.
+- **Section head (P04a to P04h):** "SECTION 1 OF 8" is in small capitals with letter spacing.
+- **Back / Next (P04a to P04h):** "Back" is outlined with a left arrow, "Next section" has a right arrow.
+- At 390 px: no horizontal scroll (`scrollWidth` 390); the cards get 16 px padding and the rail stays a strip above.
+
+## Remains, with the reason
+
+- **Page heading "Tell us about Bolt Food" and its promise line:** needs two new strings in 24 locales; not added in this pass.
+- **Rail card title "Onboarding questionnaire", the big percent, and the "Shared with your team" card:** new strings and (for the card) the invite that is chunk 2.
+- **Rail names and question wording:** stay as built by ruling (simpler names).
+- **"Next: Commercial goals" (the next section's name in the button):** needs a new string with a name in it in 24 locales.
+- **"Saved 2s ago" with a tick on the right:** the saved state is its own line; moving it is a behaviour-adjacent change in `SaveStatus`.
+- **Goals tick-box cards with sub-lines and the info strip; the Thanks page with its four steps; the Check-your-answers rows with Edit buttons and info strip; the invite mail's brand mark and first-step box; the top bar tabs (Ads, Files, Team):** each is a rebuild with new content or new routes, not a style change.
+- **Slider track:** the grey track with the thumb at the first step is "nothing picked yet" on purpose; the fill turns green once picked.
+- **Text boxes (filled dark, count in the corner), "Other (please specify)" wording, upload file rows, Access partner block ticks:** not changed; the boxes are already filled dark in the build and the others need new strings or a backing question.
+- **Part 3 screens (audio slots, extra files, script labels):** no frame; they follow the PL-6.3 look.
+- **Not proven:** the new look was seen at 1600 and 390 in Chrome only, in the English locale; no test pins the styles yet (the step-6 Playwright spec adds checks).

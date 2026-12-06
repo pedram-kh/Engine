@@ -131,7 +131,7 @@ const percent = computed(() =>
   gap: 12px;
   width: 100%;
   padding: 8px 10px;
-  border: 0;
+  border: 1px solid transparent;
   border-radius: 8px;
   background: none;
   color: inherit;
@@ -143,7 +143,14 @@ const percent = computed(() =>
   outline: 2px solid rgb(var(--v-theme-primary));
 }
 .qn-rail__item--active {
-  background: rgb(var(--v-theme-surface-bright));
+  /* P04a: the open step has a green outline and an amber number. */
+  border: 1px solid rgb(var(--v-theme-primary));
+  background: rgba(var(--v-theme-primary), 0.1);
+}
+.qn-rail__item--active .qn-rail__mark:not(.qn-rail__mark--done) {
+  border-color: rgb(var(--v-theme-warning));
+  background: rgb(var(--v-theme-warning));
+  color: #1a1a1a;
 }
 .qn-rail__mark {
   display: grid;
@@ -157,9 +164,10 @@ const percent = computed(() =>
   color: rgb(var(--v-theme-on-surface-variant));
 }
 .qn-rail__mark--done {
+  /* P04b to P04i: a done step is a filled green circle with a dark tick. */
   border-color: rgb(var(--v-theme-success));
-  background: rgba(var(--v-theme-success), 0.16);
-  color: rgb(var(--v-theme-success-text));
+  background: rgb(var(--v-theme-success));
+  color: #0b0b0b;
 }
 .qn-rail__mark--started {
   border-color: rgb(var(--v-theme-primary));
