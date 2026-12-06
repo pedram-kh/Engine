@@ -110,6 +110,10 @@ const LIVE_TYPES = [
   'questionnaire.submitted',
   'questionnaire.changed_after_submit',
   'questionnaire_comment.posted',
+  // PL-6X.2 — the Team and Files news (agency-only, in the bell only). 30 → 33 templates.
+  'client_team.person_added',
+  'client_file.uploaded',
+  'file_request.fulfilled',
 ] as const
 
 /** Emit-less / forward-declared types that MUST route to the fallback. */
@@ -165,7 +169,7 @@ describe('i18n notifications.* — en/pt/it parity + only-8-templated invariant'
     }
   })
 
-  it('notifications.types holds EXACTLY the 27 live templates + fallback', async () => {
+  it('notifications.types holds EXACTLY the 33 live templates + fallback', async () => {
     const en = await loadBundle('en')
     const typeKeys = Object.keys(en.notifications.types).sort()
 
@@ -188,9 +192,12 @@ describe('i18n notifications.* — en/pt/it parity + only-8-templated invariant'
       'campaign_application_rejected',
       'campaign_application_submitted',
       'campaign_job_posted',
+      'client_file_uploaded',
+      'client_team_person_added',
       'creator_approved',
       'creator_rejected',
       'fallback',
+      'file_request_fulfilled',
       'handoff_ack_overdue',
       'handoff_agency_alert',
       'handoff_brief_sent',
@@ -331,6 +338,9 @@ describe('notifications prefs role-partition — single live-set source of truth
         'message.received_by_agency',
         'message.relationship_received_by_agency',
         // PL-5.1 S10 — what the brand's people do on a shared wave (agency-only).
+        'client_file.uploaded',
+        'client_team.person_added',
+        'file_request.fulfilled',
         'questionnaire.changed_after_submit',
         'questionnaire_comment.posted',
         'questionnaire.submitted',

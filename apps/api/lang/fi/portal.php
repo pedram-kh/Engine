@@ -10,6 +10,10 @@ return [
         'cta' => 'Avaa portaali',
         'how' => 'Kirjaudu sisään avaamalla portaali ja kirjoittamalla tämä sähköpostiosoite. Lähetämme sinulle koodin joka kerta.',
         'ignore' => 'Jos et odottanut tätä, ohita viesti. Mitään ei tapahdu, ellet avaa portaalia ja kirjaudu sisään.',
+        'subject_colleague' => 'Sinut on kutsuttu :brand-portaaliin Catalystissa',
+        'heading' => 'Sinut on kutsuttu :brand-portaaliin',
+        'body_colleague' => 'Joku yrityksestä :brand kutsui sinut :brand-portaaliin Catalystissa, jossa :agency jakaa työnsä kanssasi.',
+        'first_step' => 'Ensimmäinen askeleesi: täytä perehdytyskysely, jotta voimme aloittaa strategiasi.',
     ],
     'code' => [
         'subject' => 'Kirjautumiskoodisi: :brand',
@@ -44,5 +48,10 @@ return [
                 'body' => 'Joku :brand-brändistä kirjoitti kommentin kyselylomakkeeseen. Avaa vastaukset lukeaksesi sen.',
             ],
         ],
+    ],
+    // PL-6X.2: the colleague invitation, the first step and the "file requested" mail. Machine-written translation.
+    'file_request' => [
+        'subject' => ':brand: tiedostoa tarvitaan',
+        'body' => 'Toimistosi pyysi tiedostoa :brand-brändille. Avaa portaali nähdäksesi, mitä tarvitaan, ja lataa se.',
     ],
 ];

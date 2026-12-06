@@ -10,6 +10,10 @@ return [
         'cta' => 'Otvori portal',
         'how' => 'Za prijavu otvorite portal i upišite ovu e-adresu. Svaki put poslat ćemo vam kod.',
         'ignore' => 'Ako niste očekivali ovu poruku, zanemarite je. Ništa se neće dogoditi osim ako ne otvorite portal i prijavite se.',
+        'subject_colleague' => 'Pozvani ste na portal :brand na Catalystu',
+        'heading' => 'Pozvani ste na portal :brand',
+        'body_colleague' => 'Netko iz :brand pozvao vas je na portal :brand na Catalystu, gdje :agency dijeli svoj rad s vama.',
+        'first_step' => 'Vaš prvi korak: ispunite uvodni upitnik kako bismo mogli započeti s vašom strategijom.',
     ],
     'code' => [
         'subject' => 'Vaš kod za prijavu za :brand',
@@ -44,5 +48,10 @@ return [
                 'body' => 'Netko iz :brand napisao je komentar na upitnik. Otvorite odgovore da ga pročitate.',
             ],
         ],
+    ],
+    // PL-6X.2: the colleague invitation, the first step and the "file requested" mail. Machine-written translation.
+    'file_request' => [
+        'subject' => ':brand: potrebna je datoteka',
+        'body' => 'Vaša agencija zatražila je datoteku za :brand. Otvorite portal da vidite što je potrebno i učitajte je.',
     ],
 ];

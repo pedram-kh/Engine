@@ -130,6 +130,9 @@ final class ClientTeamService
             );
 
             DB::afterCommit(static fn () => event(new ClientPersonInvited($person->id, false, true)));
+            $brandId = $brand->id;
+            $personUlid = $person->ulid;
+            DB::afterCommit(static fn () => app(ClientTeamFilesNotifier::class)->teamPersonAdded($brandId, $personUlid));
 
             return $person;
         });

@@ -199,15 +199,15 @@ describe('NotificationPreferencesPage', () => {
     agency.unmount()
   })
 
-  it('role filter — an AGENCY user sees 11 types / 18 toggles (assignment + jobs board + messaging w/ digest + client portal)', async () => {
+  it('role filter — an AGENCY user sees 14 types / 21 toggles (assignment + jobs board + messaging w/ digest + client portal)', async () => {
     vi.mocked(notificationsApi.getPreferences).mockResolvedValue(envelope())
     const wrapper = mountPage('agency_user', ALL_FLAGS)
     await flushPromises()
 
-    expect(wrapper.findAll('[data-test^="prefs-type-"]')).toHaveLength(11)
-    // 11 in_app + 1 digest + 6 email (campaign_application.submitted, the two PL-5.1 client answer / comment types and the three
+    expect(wrapper.findAll('[data-test^="prefs-type-"]')).toHaveLength(14)
+    // 14 in_app + 1 digest + 6 email (campaign_application.submitted, the two PL-5.1 client answer / comment types and the three
     // PL-6X.1 questionnaire types — the agency types whose recipients are also mailed).
-    expect(wrapper.findAll('[data-test^="prefs-toggle-"]')).toHaveLength(18)
+    expect(wrapper.findAll('[data-test^="prefs-toggle-"]')).toHaveLength(21)
     expect(wrapper.find('[data-test="prefs-group-client_portal"]').exists()).toBe(true)
     expect(
       wrapper.find('[data-test="prefs-toggle-assignment.draft_submitted-in_app"]').exists(),

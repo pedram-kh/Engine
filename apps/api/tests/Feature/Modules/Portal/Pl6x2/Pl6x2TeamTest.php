@@ -81,7 +81,7 @@ it('invites a colleague: person invited, inviter recorded, one mail to the addre
     Mail::assertSent(ClientInvitationMail::class, 1);
     Mail::assertSent(ClientInvitationMail::class, fn ($m) => $m->hasTo(NEW_ADDR));
 
-    $audit = AuditLog::query()->where('action', 'client_team.invited')->firstOrFail();
+    $audit = AuditLog::query()->where('action', 'client_team.person_added')->firstOrFail();
     $blob = json_encode($audit->toArray(), JSON_THROW_ON_ERROR);
     expect($blob)->toContain($new->ulid)->toContain($anna->ulid)
         ->and(str_contains($blob, 'newcomer@'))->toBeFalse()

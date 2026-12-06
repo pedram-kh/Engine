@@ -75,6 +75,9 @@ export type NotificationType =
   | 'questionnaire.submitted'
   | 'questionnaire.changed_after_submit'
   | 'questionnaire_comment.posted'
+  | 'client_team.person_added'
+  | 'client_file.uploaded'
+  | 'file_request.fulfilled'
 
 /** The acting user who drove the event, when one exists (null for system-driven). */
 export interface NotificationActor {

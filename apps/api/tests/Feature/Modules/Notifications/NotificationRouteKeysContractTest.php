@@ -24,6 +24,7 @@ use App\Modules\Identity\Models\User;
 use App\Modules\Messaging\Models\RelationshipThread;
 use App\Modules\Notifications\Enums\NotificationType;
 use App\Modules\Notifications\Models\Notification;
+use App\Modules\Portal\Models\ClientFileUpload;
 use App\Modules\Strategy\Handoff\HandoffNotifier;
 use App\Modules\Strategy\Models\HandoffBrief;
 use App\Modules\Strategy\Models\WaveClientAnswer;
@@ -41,11 +42,23 @@ use Tests\Support\CreatorFixtures;
 use Tests\Support\NotificationRouteKeys;
 use Tests\Support\Pl61Fixtures;
 use Tests\Support\Pl62Fixtures;
+use Tests\Support\Pl6x2World;
 use Tests\Support\PortalWorld;
 use Tests\Support\QuestionnaireWorld;
+use Tests\Support\StrategyFixtures;
 use Tests\TestCase;
 
 uses(TestCase::class, RefreshDatabase::class);
+
+/** PL-6X.2: one finished upload by the world's Anna, against a request when given. @param array<string, mixed> $w */
+function rkUpload(array $w, ?string $request): void
+{
+    $body = ['name' => 'a.pdf', 'bytes' => strlen(QuestionnaireWorld::PDF), 'mime' => 'application/pdf'] + ($request === null ? [] : ['request' => $request]);
+    $up = (string) $w['anna']->post('files/uploads', $body)->assertOk()->json('data.upload');
+    $key = (string) ClientFileUpload::query()->withoutGlobalScopes()->where('ulid', $up)->value('object_key');
+    $w['store']->putPart((string) $w['store']->uploadIdFor($key), 1, QuestionnaireWorld::PDF);
+    $w['anna']->post("files/uploads/{$up}/complete")->assertOk();
+}
 
 /**
  * AH-103 (C1.2) — the EMIT-SITE contract: every live notification type's REAL
@@ -107,6 +120,9 @@ function rkDriverTypes(): array
         'questionnaire.submitted',
         'questionnaire.changed_after_submit',
         'questionnaire_comment.posted',
+        'client_team.person_added',
+        'client_file.uploaded',
+        'file_request.fulfilled',
         'handoff.brief_sent',
         'handoff.brief_updated',
         'handoff.reminder_sent',
@@ -405,6 +421,27 @@ function rkDrivers(): array
         'questionnaire_comment.posted' => function (mixed $t): array {
             $w = QuestionnaireWorld::build();
             $w['anna']->post('questionnaire/questions/pain_point/comments', ['body' => 'A comment', 'request_id' => (string) Str::uuid()])->assertOk();
+
+            return ['brand_ulid' => $w['brand']->ulid];
+        },
+
+        // PL-6X.2: the real invitation by a client person, the real upload, and the real upload that answers a real request.
+        'client_team.person_added' => function (mixed $t): array {
+            $w = Pl6x2World::build();
+            $w['anna']->post('team/invitations', ['name' => 'Nina Newcomer', 'email' => 'newcomer@client.example.test'])->assertStatus(201);
+
+            return ['brand_ulid' => $w['brand']->ulid];
+        },
+        'client_file.uploaded' => function (mixed $t): array {
+            $w = Pl6x2World::build();
+            rkUpload($w, null);
+
+            return ['brand_ulid' => $w['brand']->ulid];
+        },
+        'file_request.fulfilled' => function (mixed $t): array {
+            $w = Pl6x2World::build();
+            $id = StrategyFixtures::call($w['admin'], 'POST', QuestionnaireWorld::url($w, 'file-requests'), ['title' => 'Logo'])->assertStatus(201)->json('data.id');
+            rkUpload($w, $id);
 
             return ['brand_ulid' => $w['brand']->ulid];
         },

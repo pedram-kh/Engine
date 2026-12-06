@@ -71,7 +71,7 @@ it('a finished upload becomes a Client file marked as sent by its people, listed
     $agency = StrategyFixtures::call($w['admin'], 'GET', QuestionnaireWorld::url($w, 'files'))->assertOk();
     expect($agency->json('data.0.relationships.uploaded_by.data.attributes.name'))->toBe('Anna Client')->and(str_contains($agency->getContent(), 'client.example.test'))->toBeFalse();
 
-    $audit = AuditLog::query()->where('action', 'client_file.added')->firstOrFail();
+    $audit = AuditLog::query()->where('action', 'client_file.uploaded')->firstOrFail();
     $blob = json_encode($audit->toArray(), JSON_THROW_ON_ERROR);
     expect($blob)->toContain($file->ulid)->and(str_contains($blob, 'Brand book'))->toBeFalse()->and(str_contains($blob, FakeFootageStorage::CANARY))->toBeFalse();
 });

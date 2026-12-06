@@ -746,8 +746,8 @@ enum AuditAction: string
     case FootageExtraDownloaded = 'footage_extra.downloaded';
     // PL-6X.2: a client person invites a colleague; a client person adds a file; the agency asks for a file. Ids and codes only: no name, address,
     // file name, title or link.
-    case ClientTeamInvited = 'client_team.invited';
-    case ClientFileAdded = 'client_file.added';
+    case ClientTeamInvited = 'client_team.person_added';
+    case ClientFileAdded = 'client_file.uploaded';
     case ClientFileRemoved = 'client_file.removed';
     case FileRequestCreated = 'file_request.created';
     case FileRequestWithdrawn = 'file_request.withdrawn';

@@ -10,6 +10,10 @@ return [
         'cta' => 'Portál megnyitása',
         'how' => 'A bejelentkezéshez nyisd meg a portált, és írd be ezt az e-mail-címet. Minden alkalommal küldünk neked egy kódot.',
         'ignore' => 'Ha nem számítottál erre, hagyd figyelmen kívül ezt az e-mailt. Nem történik semmi, amíg meg nem nyitod a portált és be nem jelentkezel.',
+        'subject_colleague' => 'Meghívtak a(z) :brand portáljára a Catalysten',
+        'heading' => 'Meghívást kapott a(z) :brand portáljára',
+        'body_colleague' => 'A(z) :brand egyik munkatársa meghívta Önt a(z) :brand portáljára a Catalysten, ahol a(z) :agency megosztja Önnel a munkáját.',
+        'first_step' => 'Az első lépés: töltse ki a bevezető kérdőívet, hogy elkezdhessük a stratégiáján dolgozni.',
     ],
     'code' => [
         'subject' => 'Bejelentkezési kódod ehhez: :brand',
@@ -44,5 +48,10 @@ return [
                 'body' => 'A(z) :brand egyik munkatársa megjegyzést írt a kérdőívhez. Nyissa meg a válaszokat az elolvasásához.',
             ],
         ],
+    ],
+    // PL-6X.2: the colleague invitation, the first step and the "file requested" mail. Machine-written translation.
+    'file_request' => [
+        'subject' => ':brand: fájlra van szükség',
+        'body' => 'Ügynöksége fájlt kért a(z) :brand számára. Nyissa meg a portált, hogy lássa, mire van szükség, és töltse fel.',
     ],
 ];

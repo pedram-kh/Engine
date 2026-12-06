@@ -228,6 +228,12 @@ const TO_QUESTIONNAIRE: NotificationDestination = {
   name: 'brands.questionnaire',
   params: { ulid: 'brand_ulid' },
 }
+// PL-6X.2 — the brand page (Client access and Client files live there), for the Team and Files news.
+const TO_BRAND: NotificationDestination = {
+  kind: 'route',
+  name: 'brands.detail',
+  params: { ulid: 'brand_ulid' },
+}
 const campaignTab = (tab: string): NotificationDestination => ({
   kind: 'route',
   name: 'campaigns.detail',
@@ -477,6 +483,25 @@ const LIVE_TYPES: Partial<Record<NotificationType, LiveNotificationType>> = {
     recipient: 'agency',
     destination: TO_QUESTIONNAIRE,
     preference: { group: 'client_portal', channels: IN_APP_AND_EMAIL },
+  },
+  // PL-6X.2 (ruling 8) — what the brand's people do on the portal's Team and Files pages. Agency-only, in the bell ONLY: no email, no push.
+  'client_team.person_added': {
+    templateKey: 'notifications.types.client_team_person_added',
+    recipient: 'agency',
+    destination: TO_BRAND,
+    preference: { group: 'client_portal', channels: IN_APP_ONLY },
+  },
+  'client_file.uploaded': {
+    templateKey: 'notifications.types.client_file_uploaded',
+    recipient: 'agency',
+    destination: TO_BRAND,
+    preference: { group: 'client_portal', channels: IN_APP_ONLY },
+  },
+  'file_request.fulfilled': {
+    templateKey: 'notifications.types.file_request_fulfilled',
+    recipient: 'agency',
+    destination: TO_BRAND,
+    preference: { group: 'client_portal', channels: IN_APP_ONLY },
   },
   // PL-6.1 S7 — the agency told the creator "not selected". Creator-only, all three channels. Its preference row exists only
   // while the hand-off flags are on (`handoffOnly`), so with them off the preferences page is exactly as it was.

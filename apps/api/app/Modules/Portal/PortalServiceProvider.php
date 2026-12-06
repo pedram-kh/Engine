@@ -8,10 +8,12 @@ use App\Modules\Portal\Console\PruneSeenRecords;
 use App\Modules\Portal\Console\SweepOnboardingUploads;
 use App\Modules\Portal\Events\ClientCodeIssued;
 use App\Modules\Portal\Events\ClientPersonInvited;
+use App\Modules\Portal\Events\FileRequested;
 use App\Modules\Portal\Features\ClientOnboardingEnabled;
 use App\Modules\Portal\Features\PortalEnabled;
 use App\Modules\Portal\Listeners\SendClientCode;
 use App\Modules\Portal\Listeners\SendClientInvitation;
+use App\Modules\Portal\Listeners\SendFileRequestedMail;
 use App\Modules\Portal\Models\ClientPerson;
 use App\Modules\Portal\Models\WaveClientShare;
 use App\Modules\Portal\Policies\ClientAccessPolicy;
@@ -44,6 +46,7 @@ final class PortalServiceProvider extends ServiceProvider
         }
 
         Event::listen(ClientPersonInvited::class, SendClientInvitation::class);
+        Event::listen(FileRequested::class, SendFileRequestedMail::class);
         Event::listen(ClientCodeIssued::class, SendClientCode::class);
         // PL-5.1 S6: one person's answers, per minute (a person cannot hammer a write; a retry with the same request id is free of effect).
         RateLimiter::for('portal-answers', static function (Request $request): Limit {

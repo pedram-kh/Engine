@@ -254,6 +254,9 @@ describe('PL-5.1 A4: the client-activity preference rows', () => {
     'questionnaire.submitted',
     'questionnaire.changed_after_submit',
     'questionnaire_comment.posted',
+    'client_team.person_added',
+    'client_file.uploaded',
+    'file_request.fulfilled',
   ]
   const types = (options?: { clientPortal?: boolean }): string[] =>
     preferenceGroupsForRole('agency', options).flatMap((g) => g.types.map((t) => t.type))

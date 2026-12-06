@@ -10,6 +10,10 @@ return [
         'cta' => 'Apri il portale',
         'how' => 'Per accedere, apri il portale e digita questo indirizzo e-mail. Ti invieremo un codice ogni volta.',
         'ignore' => 'Se non te lo aspettavi, ignora questa e-mail. Non succede nulla finché non apri il portale e non accedi.',
+        'subject_colleague' => 'Sei stato invitato al portale di :brand su Catalyst',
+        'heading' => 'Sei invitato al portale di :brand',
+        'body_colleague' => 'Qualcuno di :brand ti ha invitato al portale di :brand su Catalyst, dove :agency condivide il suo lavoro con te.',
+        'first_step' => 'Il tuo primo passo: compila il questionario di onboarding così potremo iniziare con la tua strategia.',
     ],
     'code' => [
         'subject' => 'Il tuo codice di accesso per :brand',
@@ -44,5 +48,10 @@ return [
                 'body' => 'Qualcuno di :brand ha scritto un commento sul questionario. Apri le risposte per leggerlo.',
             ],
         ],
+    ],
+    // PL-6X.2: the colleague invitation, the first step and the "file requested" mail. Machine-written translation.
+    'file_request' => [
+        'subject' => ':brand: serve un file',
+        'body' => 'La tua agenzia ha chiesto un file per :brand. Apri il portale per vedere cosa serve e caricalo.',
     ],
 ];

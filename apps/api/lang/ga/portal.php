@@ -10,6 +10,10 @@ return [
         'cta' => 'Oscail an tairseach',
         'how' => 'Chun síniú isteach, oscail an tairseach agus clóscríobh an seoladh ríomhphoist seo. Seolfaimid cód chugat gach uair.',
         'ignore' => 'Mura raibh tú ag súil leis seo, déan neamhaird den ríomhphost seo. Ní tharlaíonn aon ní mura n-osclaíonn tú an tairseach agus mura síníonn tú isteach.',
+        'subject_colleague' => 'Tugadh cuireadh duit chuig tairseach :brand ar Catalyst',
+        'heading' => 'Tá cuireadh tugtha duit chuig tairseach :brand',
+        'body_colleague' => 'Thug duine éigin ag :brand cuireadh duit chuig tairseach :brand ar Catalyst, ina roinneann :agency a cuid oibre leat.',
+        'first_step' => 'Do chéad chéim: comhlánaigh an ceistneoir ionduchtúcháin ionas gur féidir linn tús a chur le do straitéis.',
     ],
     'code' => [
         'subject' => 'Do chód síniú isteach le haghaidh :brand',
@@ -44,5 +48,10 @@ return [
                 'body' => 'Scríobh duine ó :brand tráchtaireacht ar an gceistneoir. Oscail na freagraí chun í a léamh.',
             ],
         ],
+    ],
+    // PL-6X.2: the colleague invitation, the first step and the "file requested" mail. Machine-written translation.
+    'file_request' => [
+        'subject' => ':brand: tá comhad de dhíth',
+        'body' => 'D\'iarr do ghníomhaireacht comhad do :brand. Oscail an tairseach le feiceáil cad atá ag teastáil agus uaslódáil é.',
     ],
 ];

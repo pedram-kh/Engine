@@ -10,6 +10,10 @@ return [
         'cta' => 'Öppna portalen',
         'how' => 'Öppna portalen och skriv den här e-postadressen för att logga in. Vi skickar en kod varje gång.',
         'ignore' => 'Om du inte väntade dig detta kan du ignorera mejlet. Inget händer om du inte öppnar portalen och loggar in.',
+        'subject_colleague' => 'Du har blivit inbjuden till :brand-portalen på Catalyst',
+        'heading' => 'Du är inbjuden till :brand-portalen',
+        'body_colleague' => 'Någon på :brand har bjudit in dig till :brand-portalen på Catalyst, där :agency delar sitt arbete med dig.',
+        'first_step' => 'Ditt första steg: fyll i introduktionsenkäten så att vi kan komma igång med din strategi.',
     ],
     'code' => [
         'subject' => 'Din inloggningskod för :brand',
@@ -44,5 +48,10 @@ return [
                 'body' => 'Någon på :brand har skrivit en kommentar till frågeformuläret. Öppna svaren för att läsa den.',
             ],
         ],
+    ],
+    // PL-6X.2: the colleague invitation, the first step and the "file requested" mail. Machine-written translation.
+    'file_request' => [
+        'subject' => ':brand: en fil behövs',
+        'body' => 'Din byrå har bett om en fil för :brand. Öppna portalen för att se vad som behövs och ladda upp den.',
     ],
 ];

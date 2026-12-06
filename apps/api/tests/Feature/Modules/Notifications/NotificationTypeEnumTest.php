@@ -79,6 +79,9 @@ it('NotificationType catalogue lists exactly the curated membership', function (
         'questionnaire.submitted',
         'questionnaire.changed_after_submit',
         'questionnaire_comment.posted',
+        'client_team.person_added',
+        'client_file.uploaded',
+        'file_request.fulfilled',
     ];
 
     $actual = array_map(fn (NotificationType $case): string => $case->value, NotificationType::cases());

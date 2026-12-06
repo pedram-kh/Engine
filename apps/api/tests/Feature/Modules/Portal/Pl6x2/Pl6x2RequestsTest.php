@@ -211,7 +211,7 @@ it('the title is in no audit row, notification or event payload; the audit rows 
     Event::assertDispatched(FileRequested::class, fn (FileRequested $e): bool => ! str_contains(json_encode($e, JSON_THROW_ON_ERROR), 'Q4'));
     $up = startFor($w, $w['anna'], $id);
     $w['anna']->post("files/uploads/{$up}/complete")->assertOk();
-    $audit = json_encode(DB::table('audit_logs')->whereIn('action', ['file_request.created', 'file_request.fulfilled', 'client_file.added'])->get(), JSON_THROW_ON_ERROR);
+    $audit = json_encode(DB::table('audit_logs')->whereIn('action', ['file_request.created', 'file_request.fulfilled', 'client_file.uploaded'])->get(), JSON_THROW_ON_ERROR);
     expect($audit)->toContain($id)->and(str_contains($audit, 'Q4 launch'))->toBeFalse()
         ->and(DB::table('audit_logs')->whereIn('action', ['file_request.created', 'file_request.fulfilled'])->count())->toBe(2)
         ->and(str_contains(json_encode(DB::table('notifications')->get(), JSON_THROW_ON_ERROR), 'Q4 launch'))->toBeFalse();

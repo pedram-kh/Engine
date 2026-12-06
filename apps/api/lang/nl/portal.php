@@ -10,6 +10,10 @@ return [
         'cta' => 'Open het portaal',
         'how' => 'Om in te loggen open je het portaal en typ je dit e-mailadres. We sturen je elke keer een code.',
         'ignore' => 'Verwachtte je dit niet, negeer deze e-mail dan. Er gebeurt niets tenzij je het portaal opent en inlogt.',
+        'subject_colleague' => 'Je bent uitgenodigd voor het portaal van :brand op Catalyst',
+        'heading' => 'Je bent uitgenodigd voor het portaal van :brand',
+        'body_colleague' => 'Iemand van :brand heeft je uitgenodigd voor het portaal van :brand op Catalyst, waar :agency haar werk met je deelt.',
+        'first_step' => 'Je eerste stap: vul de onboardingvragenlijst in, zodat we aan je strategie kunnen beginnen.',
     ],
     'code' => [
         'subject' => 'Je inlogcode voor :brand',
@@ -44,5 +48,10 @@ return [
                 'body' => 'Iemand van :brand heeft een opmerking bij de vragenlijst geplaatst. Open de antwoorden om die te lezen.',
             ],
         ],
+    ],
+    // PL-6X.2: the colleague invitation, the first step and the "file requested" mail. Machine-written translation.
+    'file_request' => [
+        'subject' => ':brand: er is een bestand nodig',
+        'body' => 'Je bureau heeft een bestand gevraagd voor :brand. Open het portaal om te zien wat er nodig is en upload het.',
     ],
 ];

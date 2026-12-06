@@ -10,6 +10,10 @@ return [
         'cta' => 'Atidaryti portalą',
         'how' => 'Norėdamas prisijungti, atidaryk portalą ir įvesk šį el. pašto adresą. Kaskart atsiųsime tau kodą.',
         'ignore' => 'Jei to nesitikėjai, ignoruok šį laišką. Nieko neįvyks, kol neatidarysi portalo ir neprisijungsi.',
+        'subject_colleague' => 'Jus pakvietė į :brand portalą „Catalyst“',
+        'heading' => 'Jus pakvietė į :brand portalą',
+        'body_colleague' => 'Kažkas iš :brand pakvietė jus į :brand portalą „Catalyst“, kuriame :agency dalijasi savo darbu su jumis.',
+        'first_step' => 'Pirmas žingsnis: užpildykite įvadinį klausimyną, kad galėtume pradėti dirbti su jūsų strategija.',
     ],
     'code' => [
         'subject' => 'Tavo prisijungimo kodas: :brand',
@@ -44,5 +48,10 @@ return [
                 'body' => 'Kažkas iš :brand parašė komentarą apie klausimyną. Atidarykite atsakymus, kad jį perskaitytumėte.',
             ],
         ],
+    ],
+    // PL-6X.2: the colleague invitation, the first step and the "file requested" mail. Machine-written translation.
+    'file_request' => [
+        'subject' => ':brand: reikia failo',
+        'body' => 'Jūsų agentūra paprašė failo :brand. Atidarykite portalą, kad pamatytumėte, ko reikia, ir įkelkite jį.',
     ],
 ];

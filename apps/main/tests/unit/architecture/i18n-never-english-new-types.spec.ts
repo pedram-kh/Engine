@@ -69,6 +69,16 @@ describe('no English in another locale for a notification type or a history reas
     expect(familyKeys).toContain('notifications.types.handoff_footage_creator')
     expect(familyKeys).toContain('notifications.preferences.typeLabels.handoff_footage_creator')
     expect(familyKeys).toContain('app.campaigns.board.drawer.history.whyFootageSubmitted')
+    // PL-6X.2: the Team and Files news (agency bell). Each is in the family, so the next test holds them to a real translation in all 23 locales.
+    for (const type of [
+      'client_team_person_added',
+      'client_file_uploaded',
+      'file_request_fulfilled',
+    ]) {
+      expect(familyKeys).toContain(`notifications.types.${type}`)
+      expect(familyKeys).toContain(`notifications.preferences.typeLabels.${type}`)
+      expect(LEGACY_ENGLISH.has(`notifications.types.${type}`)).toBe(false)
+    }
     expect(familyKeys.length).toBeGreaterThan(40)
   })
 

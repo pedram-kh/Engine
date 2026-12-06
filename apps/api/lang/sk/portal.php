@@ -10,6 +10,10 @@ return [
         'cta' => 'Otvoriť portál',
         'how' => 'Na prihlásenie otvorte portál a zadajte túto e-mailovú adresu. Zakaždým vám pošleme kód.',
         'ignore' => 'Ak ste to nečakali, ignorujte tento e-mail. Nič sa nestane, kým portál neotvoríte a neprihlásite sa.',
+        'subject_colleague' => 'Boli ste pozvaný do portálu :brand v Catalyst',
+        'heading' => 'Ste pozvaný do portálu :brand',
+        'body_colleague' => 'Niekto z :brand vás pozval do portálu :brand v Catalyst, kde s vami :agency zdieľa svoju prácu.',
+        'first_step' => 'Váš prvý krok: vyplňte úvodný dotazník, aby sme mohli začať pracovať na vašej stratégii.',
     ],
     'code' => [
         'subject' => 'Váš prihlasovací kód pre :brand',
@@ -44,5 +48,10 @@ return [
                 'body' => 'Niekto z :brand napísal komentár k dotazníku. Otvorte odpovede a prečítajte si ho.',
             ],
         ],
+    ],
+    // PL-6X.2: the colleague invitation, the first step and the "file requested" mail. Machine-written translation.
+    'file_request' => [
+        'subject' => ':brand: je potrebný súbor',
+        'body' => 'Vaša agentúra požiadala o súbor pre :brand. Otvorte portál, pozrite si, čo je potrebné, a nahrajte ho.',
     ],
 ];

@@ -7,11 +7,13 @@ namespace App\Modules\Portal\Listeners;
 use App\Modules\Agencies\Models\Agency;
 use App\Modules\Brands\Models\Brand;
 use App\Modules\Portal\Events\ClientPersonInvited;
+use App\Modules\Portal\Features\ClientOnboardingEnabled;
 use App\Modules\Portal\Features\PortalEnabled;
 use App\Modules\Portal\Mail\ClientInvitationMail;
 use App\Modules\Portal\Mail\PortalMailer;
 use App\Modules\Portal\Models\BrandPortal;
 use App\Modules\Portal\Models\ClientPerson;
+use App\Modules\Portal\Questionnaire\Models\BrandQuestionnaire;
 use App\Modules\Portal\Services\BrandPortalAddress;
 use App\Modules\Portal\Services\PortalLocale;
 use Illuminate\Support\Facades\Log;
@@ -44,11 +46,15 @@ final class SendClientInvitation
                 return;
             }
 
+            // PL-6X.2: with the flag on the mail has the new design (a kind, and the first step while the questionnaire waits); with it off it is today's.
+            $designed = ClientOnboardingEnabled::active();
             PortalMailer::send($person->getAttributeValue('email'), new ClientInvitationMail(
                 agencyName: $agency->name,
                 brandName: $brand->name,
                 portalUrl: $url,
                 locale: PortalLocale::for($person, $brand),
+                kind: $designed ? ($event->byClient ? 'colleague' : 'agency') : null,
+                firstStep: $designed && BrandQuestionnaire::query()->withoutGlobalScopes()->where('brand_id', $brand->id)->whereNotNull('sent_at')->whereNull('submitted_at')->exists(),
             ));
         } catch (Throwable $e) {
             Log::warning('portal.invitation.failed', ['exception' => $e::class]);

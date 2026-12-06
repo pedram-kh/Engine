@@ -10,6 +10,10 @@ return [
         'cta' => 'Ava portaal',
         'how' => 'Sisselogimiseks ava portaal ja sisesta see e-posti aadress. Saadame sulle iga kord koodi.',
         'ignore' => 'Kui sa seda ei oodanud, ignoreeri seda e-kirja. Midagi ei juhtu, kui sa portaali ei ava ja sisse ei logi.',
+        'subject_colleague' => 'Teid kutsuti Catalysti portaali :brand',
+        'heading' => 'Teid on kutsutud portaali :brand',
+        'body_colleague' => 'Keegi ettevõttest :brand kutsus teid Catalysti portaali :brand, kus :agency jagab teiega oma tööd.',
+        'first_step' => 'Teie esimene samm: täitke sisseelamisküsimustik, et saaksime teie strateegiaga alustada.',
     ],
     'code' => [
         'subject' => 'Sinu sisselogimiskood: :brand',
@@ -44,5 +48,10 @@ return [
                 'body' => 'Keegi :brand juurest kirjutas küsimustikule kommentaari. Ava vastused, et seda lugeda.',
             ],
         ],
+    ],
+    // PL-6X.2: the colleague invitation, the first step and the "file requested" mail. Machine-written translation.
+    'file_request' => [
+        'subject' => ':brand: vaja on faili',
+        'body' => 'Teie agentuur palus faili ettevõtte :brand jaoks. Avage portaal, et näha, mida vaja on, ja laadige see üles.',
     ],
 ];

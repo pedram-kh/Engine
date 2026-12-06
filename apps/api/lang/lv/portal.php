@@ -10,6 +10,10 @@ return [
         'cta' => 'Atvērt portālu',
         'how' => 'Lai pieteiktos, atver portālu un ievadi šo e-pasta adresi. Katru reizi nosūtīsim tev kodu.',
         'ignore' => 'Ja tu to negaidīji, ignorē šo e-pastu. Nekas nenotiks, kamēr neatvērsi portālu un nepieteiksies.',
+        'subject_colleague' => 'Jūs uzaicināja uz :brand portālu Catalyst',
+        'heading' => 'Jūs uzaicināja uz :brand portālu',
+        'body_colleague' => 'Kāds no :brand uzaicināja jūs uz :brand portālu Catalyst, kurā :agency dalās ar savu darbu.',
+        'first_step' => 'Jūsu pirmais solis: aizpildiet ievada anketu, lai varam sākt darbu pie jūsu stratēģijas.',
     ],
     'code' => [
         'subject' => 'Tavs pieteikšanās kods: :brand',
@@ -44,5 +48,10 @@ return [
                 'body' => 'Kāds no :brand uzrakstīja komentāru par aptauju. Atveriet atbildes, lai to izlasītu.',
             ],
         ],
+    ],
+    // PL-6X.2: the colleague invitation, the first step and the "file requested" mail. Machine-written translation.
+    'file_request' => [
+        'subject' => ':brand: nepieciešams fails',
+        'body' => 'Jūsu aģentūra pieprasīja failu :brand vajadzībām. Atveriet portālu, lai redzētu, kas nepieciešams, un augšupielādējiet to.',
     ],
 ];

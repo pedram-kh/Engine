@@ -10,6 +10,10 @@ return [
         'cta' => 'Iftaħ il-portal',
         'how' => 'Biex tidħol, iftaħ il-portal u ikteb dan l-indirizz tal-email. Nibagħtulek kodiċi kull darba.',
         'ignore' => 'Jekk ma kontx qed tistenna dan, injora din l-email. Xejn ma jiġri sakemm ma tiftaħx il-portal u ma tidħolx.',
+        'subject_colleague' => 'Ġejt mistieden fil-portal ta\' :brand fuq Catalyst',
+        'heading' => 'Int mistieden fil-portal ta\' :brand',
+        'body_colleague' => 'Xi ħadd f\':brand stiednek fil-portal ta\' :brand fuq Catalyst, fejn :agency taqsam xogħolha miegħek.',
+        'first_step' => 'L-ewwel pass tiegħek: imla l-kwestjonarju tal-introduzzjoni biex inkunu nistgħu nibdew bl-istrateġija tiegħek.',
     ],
     'code' => [
         'subject' => 'Il-kodiċi tad-dħul tiegħek għal :brand',
@@ -44,5 +48,10 @@ return [
                 'body' => 'Xi ħadd minn :brand kiteb kummentarju fuq il-kwestjonarju. Iftaħ it-tweġibiet biex taqrah.',
             ],
         ],
+    ],
+    // PL-6X.2: the colleague invitation, the first step and the "file requested" mail. Machine-written translation.
+    'file_request' => [
+        'subject' => ':brand: meħtieġ fajl',
+        'body' => 'L-aġenzija tiegħek talbet fajl għal :brand. Iftaħ il-portal biex tara x\'inhu meħtieġ u tellgħu.',
     ],
 ];

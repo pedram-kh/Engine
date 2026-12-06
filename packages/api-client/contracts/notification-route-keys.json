@@ -44,6 +44,9 @@
     "wave_client_answer.card_not_moved": { "bag": ["brand_ulid", "wave_ulid"], "push": [] },
     "questionnaire.submitted": { "bag": ["brand_ulid"], "push": [] },
     "questionnaire.changed_after_submit": { "bag": ["brand_ulid"], "push": [] },
-    "questionnaire_comment.posted": { "bag": ["brand_ulid"], "push": [] }
+    "questionnaire_comment.posted": { "bag": ["brand_ulid"], "push": [] },
+    "client_team.person_added": { "bag": ["brand_ulid"], "push": [] },
+    "client_file.uploaded": { "bag": ["brand_ulid"], "push": [] },
+    "file_request.fulfilled": { "bag": ["brand_ulid"], "push": [] }
   }
 }

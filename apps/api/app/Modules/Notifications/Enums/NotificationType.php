@@ -195,6 +195,14 @@ enum NotificationType: string
     // A client person commented or replied on an answer. Agency-only (the client gets no automatic notice); batched with the others.
     case QuestionnaireCommentPosted = 'questionnaire_comment.posted';
 
+    // PL-6X.2 ruling 8 — what the brand's people do on the portal's Team and Files pages. For the agency's admins and managers, IN-APP ONLY (no
+    // agency mail, never push). The data bag holds ids and codes ONLY (the brand's ulid): never a name, an address, a title or a file name.
+    case ClientTeamPersonAdded = 'client_team.person_added';
+    // A client person added a file that answered no request. Batched like the questionnaire's: one row per recipient and brand in 30 minutes.
+    case ClientFileUploaded = 'client_file.uploaded';
+    // A file answered a file request: once per request, by the atomic status change.
+    case FileRequestFulfilled = 'file_request.fulfilled';
+
     /**
      * The AuditAction this notification type mirrors. Proves the one-vocabulary
      * tie — every NotificationType value MUST be a live AuditAction value.

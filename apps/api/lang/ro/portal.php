@@ -10,6 +10,10 @@ return [
         'cta' => 'Deschide portalul',
         'how' => 'Pentru a te autentifica, deschide portalul și introdu această adresă de e-mail. Îți vom trimite un cod de fiecare dată.',
         'ignore' => 'Dacă nu te așteptai la acest mesaj, ignoră-l. Nu se întâmplă nimic dacă nu deschizi portalul și nu te autentifici.',
+        'subject_colleague' => 'Ai fost invitat în portalul :brand pe Catalyst',
+        'heading' => 'Ești invitat în portalul :brand',
+        'body_colleague' => 'Cineva de la :brand te-a invitat în portalul :brand pe Catalyst, unde :agency își împărtășește munca cu tine.',
+        'first_step' => 'Primul tău pas: completează chestionarul de integrare, ca să putem începe strategia ta.',
     ],
     'code' => [
         'subject' => 'Codul tău de autentificare pentru :brand',
@@ -44,5 +48,10 @@ return [
                 'body' => 'Cineva de la :brand a scris un comentariu la chestionar. Deschide răspunsurile ca să îl citești.',
             ],
         ],
+    ],
+    // PL-6X.2: the colleague invitation, the first step and the "file requested" mail. Machine-written translation.
+    'file_request' => [
+        'subject' => ':brand: este nevoie de un fișier',
+        'body' => 'Agenția ta a cerut un fișier pentru :brand. Deschide portalul ca să vezi ce este necesar și încarcă-l.',
     ],
 ];

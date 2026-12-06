@@ -78,6 +78,10 @@ it('every NOT-eligible type is out — agency-only, live_verified, application.r
         NotificationType::QuestionnaireSubmitted,
         NotificationType::QuestionnaireChangedAfterSubmit,
         NotificationType::QuestionnaireCommentPosted,
+        // PL-6X.2: the team and files news, agency-only: in-app only, never push
+        NotificationType::ClientTeamPersonAdded,
+        NotificationType::ClientFileUploaded,
+        NotificationType::FileRequestFulfilled,
         NotificationType::MessageRelationshipReceivedByAgency,
         NotificationType::CampaignApplicationSubmitted,
         // PL-6.2: the agency alert on a decline (agency-only: in-app, no token)

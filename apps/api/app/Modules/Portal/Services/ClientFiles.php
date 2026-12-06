@@ -290,6 +290,13 @@ final class ClientFiles
                 metadata: ['file' => $file->ulid, 'brand' => $brand->ulid],
             );
 
+            // The agency's bell, after commit: the request this file answered, or (no request, or it was closed) a batched "a client added a file".
+            $brandId = $brand->id;
+            $fileUlid = $file->ulid;
+            $answeredId = $answered?->id;
+            DB::afterCommit(static fn () => $answeredId !== null
+                ? app(ClientTeamFilesNotifier::class)->requestFulfilled($answeredId, $fileUlid)
+                : app(ClientTeamFilesNotifier::class)->fileUploaded($brandId, $fileUlid));
             $out = ['file' => $this->present($file->loadMissing('uploadedByClientPerson'), $person)];
             if ($fresh->file_request_id !== null) {
                 $out['request_closed'] = $answered === null;
