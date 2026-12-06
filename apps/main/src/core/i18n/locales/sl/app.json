@@ -3145,8 +3145,8 @@
         "changed": "Odgovori spremenjeni po oddaji ({date})",
         "send": "Pošlji vprašalnik",
         "sendAgain": "Pošlji znova",
-        "sent": "Poslano {n} osebam.",
-        "sentAgain": "Znova poslano {n} osebam.",
+        "sent": "Poslano {n} osebi. | Poslano {n} osebam.",
+        "sentAgain": "Znova poslano {n} osebi. | Znova poslano {n} osebam.",
         "open": "Odpri odgovore",
         "filesLink": "Odgovori na vprašalnik",
         "errors": {

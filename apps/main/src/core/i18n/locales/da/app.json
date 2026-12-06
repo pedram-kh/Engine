@@ -3145,8 +3145,8 @@
         "changed": "Svar ændret siden indsendelsen ({date})",
         "send": "Send spørgeskemaet",
         "sendAgain": "Send igen",
-        "sent": "Sendt til {n} personer.",
-        "sentAgain": "Sendt igen til {n} personer.",
+        "sent": "Sendt til {n} person. | Sendt til {n} personer.",
+        "sentAgain": "Sendt igen til {n} person. | Sendt igen til {n} personer.",
         "open": "Åbn svarene",
         "filesLink": "Svar på spørgeskemaet",
         "errors": {

@@ -3145,8 +3145,8 @@
         "changed": "Svar ändrade efter inskickandet ({date})",
         "send": "Skicka formuläret",
         "sendAgain": "Skicka igen",
-        "sent": "Skickat till {n} personer.",
-        "sentAgain": "Skickat igen till {n} personer.",
+        "sent": "Skickat till {n} person. | Skickat till {n} personer.",
+        "sentAgain": "Skickat igen till {n} person. | Skickat igen till {n} personer.",
         "open": "Öppna svaren",
         "filesLink": "Formulärsvar",
         "errors": {

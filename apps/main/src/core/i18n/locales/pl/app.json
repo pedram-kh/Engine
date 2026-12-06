@@ -3145,8 +3145,8 @@
         "changed": "Odpowiedzi zmienione po przesłaniu ({date})",
         "send": "Wyślij kwestionariusz",
         "sendAgain": "Wyślij ponownie",
-        "sent": "Wysłano do {n} osób.",
-        "sentAgain": "Wysłano ponownie do {n} osób.",
+        "sent": "Wysłano do {n} osoby. | Wysłano do {n} osób.",
+        "sentAgain": "Wysłano ponownie do {n} osoby. | Wysłano ponownie do {n} osób.",
         "open": "Otwórz odpowiedzi",
         "filesLink": "Odpowiedzi z kwestionariusza",
         "errors": {

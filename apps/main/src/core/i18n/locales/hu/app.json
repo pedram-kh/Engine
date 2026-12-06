@@ -3145,8 +3145,8 @@
         "changed": "A válaszok a beküldés óta változtak ({date})",
         "send": "Kérdőív küldése",
         "sendAgain": "Küldés újra",
-        "sent": "Elküldve {n} embernek.",
-        "sentAgain": "Újra elküldve {n} embernek.",
+        "sent": "Elküldve {n} embernek. | Elküldve {n} embernek.",
+        "sentAgain": "Újra elküldve {n} embernek. | Újra elküldve {n} embernek.",
         "open": "Válaszok megnyitása",
         "filesLink": "A kérdőív válaszai",
         "errors": {

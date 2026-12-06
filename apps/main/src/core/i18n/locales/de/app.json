@@ -3145,8 +3145,8 @@
         "changed": "Antworten seit dem Absenden geändert ({date})",
         "send": "Fragebogen senden",
         "sendAgain": "Erneut senden",
-        "sent": "An {n} Personen gesendet.",
-        "sentAgain": "Erneut an {n} Personen gesendet.",
+        "sent": "An {n} Person gesendet. | An {n} Personen gesendet.",
+        "sentAgain": "Erneut an {n} Person gesendet. | Erneut an {n} Personen gesendet.",
         "open": "Antworten öffnen",
         "filesLink": "Antworten des Fragebogens",
         "errors": {

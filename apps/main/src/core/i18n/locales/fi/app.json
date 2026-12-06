@@ -3145,8 +3145,8 @@
         "changed": "Vastauksia muutettu lähettämisen jälkeen ({date})",
         "send": "Lähetä kysely",
         "sendAgain": "Lähetä uudelleen",
-        "sent": "Lähetetty {n} henkilölle.",
-        "sentAgain": "Lähetetty uudelleen {n} henkilölle.",
+        "sent": "Lähetetty {n} henkilölle. | Lähetetty {n} henkilölle.",
+        "sentAgain": "Lähetetty uudelleen {n} henkilölle. | Lähetetty uudelleen {n} henkilölle.",
         "open": "Avaa vastaukset",
         "filesLink": "Kyselyn vastaukset",
         "errors": {

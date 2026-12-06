@@ -3145,8 +3145,8 @@
         "changed": "Answers changed since submitting ({date})",
         "send": "Send questionnaire",
         "sendAgain": "Send again",
-        "sent": "Sent to {n} people.",
-        "sentAgain": "Sent again to {n} people.",
+        "sent": "Sent to {n} person. | Sent to {n} people.",
+        "sentAgain": "Sent again to {n} person. | Sent again to {n} people.",
         "open": "Open the answers",
         "filesLink": "Questionnaire answers",
         "errors": {

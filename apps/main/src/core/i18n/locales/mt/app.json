@@ -3145,8 +3145,8 @@
         "changed": "It-tweġibiet inbidlu wara li ġie ppreżentat ({date})",
         "send": "Ibgħat il-kwestjonarju",
         "sendAgain": "Ibgħat mill-ġdid",
-        "sent": "Intbagħat lil {n} persuni.",
-        "sentAgain": "Intbagħat mill-ġdid lil {n} persuni.",
+        "sent": "Intbagħat lil {n} persuna. | Intbagħat lil {n} persuni.",
+        "sentAgain": "Intbagħat mill-ġdid lil {n} persuna. | Intbagħat mill-ġdid lil {n} persuni.",
         "open": "Iftaħ it-tweġibiet",
         "filesLink": "Tweġibiet tal-kwestjonarju",
         "errors": {

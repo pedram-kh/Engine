@@ -3145,8 +3145,8 @@
         "changed": "Odpovědi změněny po odevzdání ({date})",
         "send": "Odeslat dotazník",
         "sendAgain": "Odeslat znovu",
-        "sent": "Odesláno {n} lidem.",
-        "sentAgain": "Znovu odesláno {n} lidem.",
+        "sent": "Odesláno {n} člověku. | Odesláno {n} lidem.",
+        "sentAgain": "Znovu odesláno {n} člověku. | Znovu odesláno {n} lidem.",
         "open": "Otevřít odpovědi",
         "filesLink": "Odpovědi z dotazníku",
         "errors": {

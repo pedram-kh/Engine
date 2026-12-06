@@ -3145,8 +3145,8 @@
         "changed": "Răspunsuri modificate după predare ({date})",
         "send": "Trimite chestionarul",
         "sendAgain": "Trimite din nou",
-        "sent": "Trimis către {n} persoane.",
-        "sentAgain": "Retrimis către {n} persoane.",
+        "sent": "Trimis către {n} persoană. | Trimis către {n} persoane.",
+        "sentAgain": "Retrimis către {n} persoană. | Retrimis către {n} persoane.",
         "open": "Deschide răspunsurile",
         "filesLink": "Răspunsurile la chestionar",
         "errors": {

@@ -3145,8 +3145,8 @@
         "changed": "Vastuseid muudeti pärast esitamist ({date})",
         "send": "Saada küsimustik",
         "sendAgain": "Saada uuesti",
-        "sent": "Saadetud {n} inimesele.",
-        "sentAgain": "Uuesti saadetud {n} inimesele.",
+        "sent": "Saadetud {n} inimesele. | Saadetud {n} inimesele.",
+        "sentAgain": "Uuesti saadetud {n} inimesele. | Uuesti saadetud {n} inimesele.",
         "open": "Ava vastused",
         "filesLink": "Küsimustiku vastused",
         "errors": {

@@ -3145,8 +3145,8 @@
         "changed": "Réponses modifiées depuis l’envoi ({date})",
         "send": "Envoyer le questionnaire",
         "sendAgain": "Renvoyer",
-        "sent": "Envoyé à {n} personnes.",
-        "sentAgain": "Renvoyé à {n} personnes.",
+        "sent": "Envoyé à {n} personne. | Envoyé à {n} personnes.",
+        "sentAgain": "Renvoyé à {n} personne. | Renvoyé à {n} personnes.",
         "open": "Ouvrir les réponses",
         "filesLink": "Réponses au questionnaire",
         "errors": {

@@ -68,9 +68,12 @@ async function send(): Promise<void> {
     state.value = r
     sendMessage.value = {
       kind: 'ok',
-      text: t(r.resent ? 'app.questionnaire.panel.sentAgain' : 'app.questionnaire.panel.sent', {
-        n: r.recipients,
-      }),
+      // singular | plural: the count picks the form (the project's CLDR plural rules decide per language)
+      text: t(
+        r.resent ? 'app.questionnaire.panel.sentAgain' : 'app.questionnaire.panel.sent',
+        { n: r.recipients },
+        r.recipients,
+      ),
     }
   } catch (e) {
     const code = e instanceof ApiError ? e.code : ''

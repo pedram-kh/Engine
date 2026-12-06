@@ -3145,8 +3145,8 @@
         "changed": "Athraíodh na freagraí ó cuireadh isteach iad ({date})",
         "send": "Seol an ceistneoir",
         "sendAgain": "Seol arís",
-        "sent": "Seolta chuig {n} duine.",
-        "sentAgain": "Seolta arís chuig {n} duine.",
+        "sent": "Seolta chuig {n} duine. | Seolta chuig {n} duine.",
+        "sentAgain": "Seolta arís chuig {n} duine. | Seolta arís chuig {n} duine.",
         "open": "Oscail na freagraí",
         "filesLink": "Freagraí an cheistneora",
         "errors": {

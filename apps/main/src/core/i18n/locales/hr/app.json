@@ -3145,8 +3145,8 @@
         "changed": "Odgovori promijenjeni nakon predaje ({date})",
         "send": "Pošalji upitnik",
         "sendAgain": "Pošalji ponovno",
-        "sent": "Poslano na {n} osoba.",
-        "sentAgain": "Ponovno poslano na {n} osoba.",
+        "sent": "Poslano na {n} osobu. | Poslano na {n} osoba.",
+        "sentAgain": "Ponovno poslano na {n} osobu. | Ponovno poslano na {n} osoba.",
         "open": "Otvori odgovore",
         "filesLink": "Odgovori na upitnik",
         "errors": {

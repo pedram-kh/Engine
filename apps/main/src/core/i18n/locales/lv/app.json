@@ -3145,8 +3145,8 @@
         "changed": "Atbildes mainītas pēc iesniegšanas ({date})",
         "send": "Nosūtīt aptauju",
         "sendAgain": "Nosūtīt vēlreiz",
-        "sent": "Nosūtīts {n} cilvēkiem.",
-        "sentAgain": "Vēlreiz nosūtīts {n} cilvēkiem.",
+        "sent": "Nosūtīts {n} cilvēkam. | Nosūtīts {n} cilvēkiem.",
+        "sentAgain": "Vēlreiz nosūtīts {n} cilvēkam. | Vēlreiz nosūtīts {n} cilvēkiem.",
         "open": "Atvērt atbildes",
         "filesLink": "Aptaujas atbildes",
         "errors": {

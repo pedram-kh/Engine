@@ -109,6 +109,26 @@ describe('BrandQuestionnairePanel', () => {
     expect(w.get('[data-test="questionnaire-send-message"]').text()).toBe('Sent again to 2 people.')
   })
 
+  it('one person is "1 person", never "1 people" (the plural form follows the count)', async () => {
+    const w = await mountPanel(qs())
+    vi.mocked(questionnaireApi.send).mockResolvedValue({
+      ...qs({ state: 'open', sent_at: '2026-11-10T10:00:00Z' }),
+      resent: false,
+      recipients: 1,
+    })
+    await w.get('[data-test="questionnaire-send"]').trigger('click')
+    await flushPromises()
+    expect(w.get('[data-test="questionnaire-send-message"]').text()).toBe('Sent to 1 person.')
+    vi.mocked(questionnaireApi.send).mockResolvedValue({
+      ...qs({ state: 'open', sent_at: '2026-11-10T10:00:00Z' }),
+      resent: true,
+      recipients: 1,
+    })
+    await w.get('[data-test="questionnaire-send"]').trigger('click')
+    await flushPromises()
+    expect(w.get('[data-test="questionnaire-send-message"]').text()).toBe('Sent again to 1 person.')
+  })
+
   it('a 429 shows the rate-limit message, not a generic failure', async () => {
     const w = await mountPanel(qs({ state: 'open', sent_at: '2026-11-10T10:00:00Z' }))
     vi.mocked(questionnaireApi.send).mockRejectedValue(apiError(429, 'too_many_invitations'))

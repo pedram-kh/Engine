@@ -3145,8 +3145,8 @@
         "changed": "Atsakymai pakeisti po pateikimo ({date})",
         "send": "Siųsti anketą",
         "sendAgain": "Siųsti dar kartą",
-        "sent": "Išsiųsta {n} žmonėms.",
-        "sentAgain": "Dar kartą išsiųsta {n} žmonėms.",
+        "sent": "Išsiųsta {n} žmogui. | Išsiųsta {n} žmonėms.",
+        "sentAgain": "Dar kartą išsiųsta {n} žmogui. | Dar kartą išsiųsta {n} žmonėms.",
         "open": "Atidaryti atsakymus",
         "filesLink": "Anketos atsakymai",
         "errors": {

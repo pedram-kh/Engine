@@ -3145,8 +3145,8 @@
         "changed": "Antwoorden gewijzigd sinds indienen ({date})",
         "send": "Vragenlijst versturen",
         "sendAgain": "Opnieuw versturen",
-        "sent": "Verstuurd naar {n} personen.",
-        "sentAgain": "Opnieuw verstuurd naar {n} personen.",
+        "sent": "Verstuurd naar {n} persoon. | Verstuurd naar {n} personen.",
+        "sentAgain": "Opnieuw verstuurd naar {n} persoon. | Opnieuw verstuurd naar {n} personen.",
         "open": "Antwoorden openen",
         "filesLink": "Antwoorden op de vragenlijst",
         "errors": {

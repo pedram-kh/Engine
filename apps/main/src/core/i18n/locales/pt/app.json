@@ -3145,8 +3145,8 @@
         "changed": "Respostas alteradas desde a submissão ({date})",
         "send": "Enviar questionário",
         "sendAgain": "Enviar novamente",
-        "sent": "Enviado a {n} pessoas.",
-        "sentAgain": "Enviado novamente a {n} pessoas.",
+        "sent": "Enviado a {n} pessoa. | Enviado a {n} pessoas.",
+        "sentAgain": "Enviado novamente a {n} pessoa. | Enviado novamente a {n} pessoas.",
         "open": "Abrir as respostas",
         "filesLink": "Respostas do questionário",
         "errors": {

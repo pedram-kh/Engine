@@ -87,4 +87,16 @@ describe('PL-6X.1 agency strings', () => {
       expect(same.length).toBeLessThan(6)
     })
   }
+
+  it('the "Sent to {n} people" lines are two forms (one | other) with {n} in each, in every locale', () => {
+    const bad: string[] = []
+    for (const locale of UI_LOCALES) {
+      for (const key of ['app.questionnaire.panel.sent', 'app.questionnaire.panel.sentAgain']) {
+        const forms = String(at(bundle(locale), key)).split('|')
+        if (forms.length !== 2 || forms.some((f) => !f.includes('{n}')))
+          bad.push(`${locale}:${key}`)
+      }
+    }
+    expect(bad).toEqual([])
+  })
 })

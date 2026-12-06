@@ -3145,8 +3145,8 @@
         "changed": "Risposte modificate dopo la consegna ({date})",
         "send": "Invia il questionario",
         "sendAgain": "Invia di nuovo",
-        "sent": "Inviato a {n} persone.",
-        "sentAgain": "Inviato di nuovo a {n} persone.",
+        "sent": "Inviato a {n} persona. | Inviato a {n} persone.",
+        "sentAgain": "Inviato di nuovo a {n} persona. | Inviato di nuovo a {n} persone.",
         "open": "Apri le risposte",
         "filesLink": "Risposte al questionario",
         "errors": {
