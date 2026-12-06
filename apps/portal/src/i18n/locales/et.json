@@ -28,7 +28,8 @@
     "brandPortal": "{name} portaal",
     "home": "Avaleht",
     "signOut": "Logi välja",
-    "strategy": "Strateegia ja stsenaariumid"
+    "strategy": "Strateegia ja stsenaariumid",
+    "team": "Meeskond"
   },
   "home": {
     "heading": "Tere tulemast, {name}",
@@ -37,7 +38,19 @@
     "waves": "Teiega jagatud",
     "open": "Ava",
     "sharedOn": "Jagatud {date}",
-    "markets": "Turud: {names}"
+    "markets": "Turud: {names}",
+    "needs": {
+      "title": "Mis vajab teie tähelepanu",
+      "qOpen": "Lõpetage sisseelamise küsimustik",
+      "qCheck": "Vaadake vastused üle ja saatke need oma agentuurile",
+      "approvals": "{count} ootab teie kinnitust",
+      "review": "Vaata üle",
+      "kickoff": "Broneerige avakõne",
+      "kickoffBody": "Valige aeg, mis sobib teile ja teie agentuurile.",
+      "kickoffOpen": "Broneeri aeg",
+      "nothing": "Praegu ei vaja miski teie tähelepanu.",
+      "nothingBody": "Kui teie agentuur vajab teilt midagi, ilmub see siia."
+    }
   },
   "unavailable": {
     "heading": "See leht pole saadaval",
@@ -152,7 +165,8 @@
       "submit": "Esita",
       "submitAnyway": "Esita puuduvate vastustega",
       "keepEditing": "Jätka muutmist",
-      "failed": "Küsimustikku ei õnnestunud esitada. Proovige uuesti."
+      "failed": "Küsimustikku ei õnnestunud esitada. Proovige uuesti.",
+      "info": "Kui saadate, saab agentuur teada. Vastuseid saab pärast ka muuta."
     },
     "thanks": {
       "title": "Aitäh",
@@ -160,7 +174,15 @@
       "submitted": "Esitatud {date}",
       "book": "Broneeri avakõne",
       "edit": "Muuda minu vastuseid",
-      "editNote": "Vastuseid saab alati muuta. Teie agentuuri teavitatakse."
+      "editNote": "Vastuseid saab alati muuta. Teie agentuuri teavitatakse.",
+      "titleName": "Aitäh, {name}, see on kõik, mida vajame",
+      "next": {
+        "title": "Mis edasi saab",
+        "step1": "Loeme teie vastused läbi.",
+        "step2": "Valmistame ette teie strateegia ja stsenaariumid.",
+        "step3": "Jagame need siin, et saaksite need kinnitada."
+      },
+      "home": "Mine portaali avalehele"
     },
     "conflict": {
       "title": "Keegi muutis seda vastust",
@@ -179,6 +201,44 @@
       "edit": "Muuda vastuseid"
     },
     "answeredByYou": "Vastanud sina",
-    "answeredByFormer": "Vastanud endine liige"
+    "answeredByFormer": "Vastanud endine liige",
+    "pageHeading": "Rääkige meile ettevõttest {brand}",
+    "promise": "See võtab umbes 20 minutit. Vastused salvestatakse jooksvalt, nii et saate pooleli jätta ja hiljem naasta.",
+    "nextNamed": "Järgmine: {name}",
+    "shared": {
+      "title": "Jagatud teie meeskonnaga",
+      "body": "Teie kolleegid saavad selle küsimustiku avada ja vastuseid lisada.",
+      "open": "Ava Meeskond"
+    },
+    "goalSub": {
+      "sales": "Müüge rohkem seda, mida juba pakute",
+      "new_customers": "Jõudke inimesteni, kes pole teilt veel ostnud",
+      "app_installs": "Viige oma rakendus rohkematesse telefonidesse",
+      "brand_awareness": "Tehke oma bränd rohkematele tuntuks"
+    }
+  },
+  "team": {
+    "title": "Meeskond",
+    "intro": "Inimesed ettevõttest {brand}, kes saavad seda portaali kasutada.",
+    "name": "Nimi",
+    "email": "E-posti aadress",
+    "you": "Teie",
+    "state": {
+      "invited": "Kutsutud",
+      "active": "Aktiivne"
+    },
+    "invite": {
+      "title": "Kutsuge kolleeg",
+      "body": "Ta saab e-kirja lingiga sellesse portaali.",
+      "send": "Saada kutse",
+      "sent": "Kutse on saadetud."
+    },
+    "err": {
+      "invalid": "Kontrollige nime ja e-posti aadressi.",
+      "full": "Teie meeskond on täis. Paluge agentuuril lisada rohkem inimesi.",
+      "limit": "Olete jõudnud tänase kutsete piirini. Proovige homme uuesti.",
+      "cannot": "Seda isikut ei saa lisada.",
+      "generic": "Kutset ei õnnestunud saata. Proovige uuesti."
+    }
   }
 }

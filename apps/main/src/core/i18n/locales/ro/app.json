@@ -3073,7 +3073,10 @@
         "actionFailed": "Nu a mers. Încearcă din nou.",
         "loadFailed": "Lista nu a putut fi încărcată."
       },
-      "noAddress": "Pe acest server nu este setată o adresă de portal, deci linkul nu poate fi copiat și invitațiile nu pot fi trimise prin e-mail. Cere-i celui care administrează serverul să o seteze."
+      "noAddress": "Pe acest server nu este setată o adresă de portal, deci linkul nu poate fi copiat și invitațiile nu pot fi trimise prin e-mail. Cere-i celui care administrează serverul să o seteze.",
+      "addedByClient": "Adăugat de client",
+      "invitedBy": "Invitat de {name}",
+      "invitedByFormer": "Invitat de un fost contact al clientului"
     },
     "clientShare": {
       "title": "Distribuie clientului",

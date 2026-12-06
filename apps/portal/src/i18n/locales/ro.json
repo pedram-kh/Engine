@@ -28,7 +28,8 @@
     "brandPortal": "Portalul {name}",
     "home": "Acasă",
     "signOut": "Deconectare",
-    "strategy": "Strategie și scenarii"
+    "strategy": "Strategie și scenarii",
+    "team": "Echipă"
   },
   "home": {
     "heading": "Bun venit, {name}",
@@ -37,7 +38,19 @@
     "waves": "Partajat cu dvs.",
     "open": "Deschide",
     "sharedOn": "Partajat pe {date}",
-    "markets": "Piețe: {names}"
+    "markets": "Piețe: {names}",
+    "needs": {
+      "title": "Ce are nevoie de atenția dvs.",
+      "qOpen": "Finalizați chestionarul de integrare",
+      "qCheck": "Verificați răspunsurile și trimiteți-le agenției",
+      "approvals": "{count} așteaptă aprobarea dvs.",
+      "review": "Revizuiește",
+      "kickoff": "Rezervați apelul de lansare",
+      "kickoffBody": "Alegeți o oră potrivită pentru dvs. și pentru agenție.",
+      "kickoffOpen": "Rezervă o oră",
+      "nothing": "Nimic nu are nevoie de atenția dvs. acum.",
+      "nothingBody": "Când agenția va avea nevoie de ceva de la dvs., va apărea aici."
+    }
   },
   "unavailable": {
     "heading": "Această pagină nu este disponibilă",
@@ -152,7 +165,8 @@
       "submit": "Trimiteți",
       "submitAnyway": "Trimiteți cu răspunsuri lipsă",
       "keepEditing": "Continuați editarea",
-      "failed": "Chestionarul nu a putut fi trimis. Încercați din nou."
+      "failed": "Chestionarul nu a putut fi trimis. Încercați din nou.",
+      "info": "La trimitere, agenția este anunțată. Puteți modifica răspunsurile și după aceea."
     },
     "thanks": {
       "title": "Mulțumim",
@@ -160,7 +174,15 @@
       "submitted": "Trimis pe {date}",
       "book": "Rezervați apelul de lansare",
       "edit": "Editați răspunsurile mele",
-      "editNote": "Puteți modifica răspunsurile oricând. Agenția dumneavoastră este informată."
+      "editNote": "Puteți modifica răspunsurile oricând. Agenția dumneavoastră este informată.",
+      "titleName": "Mulțumim, {name}, asta e tot ce ne trebuie",
+      "next": {
+        "title": "Ce urmează",
+        "step1": "Citim răspunsurile dvs.",
+        "step2": "Pregătim strategia și scripturile dvs.",
+        "step3": "Le partajăm aici pentru a le aproba."
+      },
+      "home": "Mergi la pagina de start a portalului"
     },
     "conflict": {
       "title": "Cineva a modificat acest răspuns",
@@ -179,6 +201,44 @@
       "edit": "Editați răspunsurile"
     },
     "answeredByYou": "Răspuns de tine",
-    "answeredByFormer": "Răspuns de un fost membru"
+    "answeredByFormer": "Răspuns de un fost membru",
+    "pageHeading": "Spuneți-ne despre {brand}",
+    "promise": "Durează aproximativ 20 de minute. Răspunsurile se salvează pe parcurs, deci vă puteți opri și reveni.",
+    "nextNamed": "Următorul: {name}",
+    "shared": {
+      "title": "Partajat cu echipa dvs.",
+      "body": "Colegii dvs. pot deschide acest chestionar și pot adăuga răspunsuri.",
+      "open": "Deschide Echipa"
+    },
+    "goalSub": {
+      "sales": "Vindeți mai mult din ceea ce oferiți deja",
+      "new_customers": "Ajungeți la oameni care nu au cumpărat încă de la dvs.",
+      "app_installs": "Puneți aplicația pe mai multe telefoane",
+      "brand_awareness": "Faceți brandul cunoscut de mai mulți oameni"
+    }
+  },
+  "team": {
+    "title": "Echipă",
+    "intro": "Persoane de la {brand} care pot folosi acest portal.",
+    "name": "Nume",
+    "email": "Adresă de e-mail",
+    "you": "Dvs.",
+    "state": {
+      "invited": "Invitat",
+      "active": "Activ"
+    },
+    "invite": {
+      "title": "Invitați un coleg",
+      "body": "Va primi un e-mail cu un link către acest portal.",
+      "send": "Trimite invitația",
+      "sent": "Invitația a fost trimisă."
+    },
+    "err": {
+      "invalid": "Verificați numele și adresa de e-mail.",
+      "full": "Echipa dvs. este completă. Rugați agenția să adauge mai multe persoane.",
+      "limit": "Ați atins limita de invitații de azi. Încercați din nou mâine.",
+      "cannot": "Această persoană nu poate fi adăugată.",
+      "generic": "Invitația nu a putut fi trimisă. Încercați din nou."
+    }
   }
 }

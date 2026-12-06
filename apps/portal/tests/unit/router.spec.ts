@@ -78,3 +78,23 @@ describe('router guards', () => {
     expect(router.currentRoute.value.name).toBe('sign-in')
   })
 })
+
+describe('PL-6X.2 team route', () => {
+  beforeEach(async () => {
+    vi.clearAllMocks()
+    session.person = null
+    await router.push('/')
+  })
+
+  it("the Team page is behind the same guard: no session goes to sign-in, and another brand's link goes to the person's own brand", async () => {
+    vi.mocked(portalApi.me).mockResolvedValue(null)
+    await router.push(`/b/${KEY}/team`)
+    expect(router.currentRoute.value.name).toBe('sign-in')
+    expect(router.currentRoute.value.query['ended']).toBe('1')
+
+    vi.mocked(portalApi.me).mockResolvedValue(person(KEY))
+    await router.push(`/b/${OTHER}/team`)
+    expect(router.currentRoute.value.name).toBe('home')
+    expect(router.currentRoute.value.params['key']).toBe(KEY)
+  })
+})

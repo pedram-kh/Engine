@@ -6,6 +6,7 @@
 import {
   SectionStrip,
   formatDate,
+  safeHref,
   registerClientViewMessages,
   type CvHeader,
   type CvHeaderSection,
@@ -15,7 +16,7 @@ import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
 
-import { portalViewApi } from '@/api/portalApi'
+import { homeApi, portalViewApi, type PortalHome } from '@/api/portalApi'
 import { questionnaireApi, type QState } from '@/api/questionnaireApi'
 import PortalShell from '@/components/PortalShell.vue'
 import { session } from '@/stores/session'
@@ -30,6 +31,8 @@ const person = computed(() => session.person)
 const headers = ref<Record<string, CvHeader | null>>({})
 /** The onboarding questionnaire, when the agency sent one; nothing is drawn while there is none. */
 const questionnaire = ref<QState | null>(null)
+/** PL-6X.2: "what needs you", read only when the questionnaire read above showed the brand's onboarding features are on. Null: today's page. */
+const home = ref<PortalHome | null>(null)
 let generation = 0
 
 async function load(): Promise<void> {
@@ -37,6 +40,10 @@ async function load(): Promise<void> {
   const [, qs] = await Promise.all([refreshWaves(), questionnaireApi.load().catch(() => null)])
   if (mine !== generation) return
   questionnaire.value = qs !== null && qs.state !== 'unsent' ? qs : null
+  // PL-6X.2: the waves read has just said whether the onboarding features are on (a header; see the session store). Only then is Home asked
+  // for what needs this person: with the flag off nothing more is requested and today's page is drawn.
+  home.value = session.onboarding === true ? await homeApi.load().catch(() => null) : null
+  if (mine !== generation) return
   if (waves.state === 'signedOut') {
     session.person = null
     resetWaves()
@@ -70,6 +77,45 @@ function sectionsOf(id: string): Record<SectionKey, CvHeaderSection | undefined>
   return out
 }
 
+interface Need {
+  key: string
+  title: string
+  body: string
+  action: string
+  go: () => void
+}
+const needs = computed<Need[]>(() => {
+  const h = home.value
+  if (h === null) return []
+  const out: Need[] = []
+  const q = h.questionnaire
+  if (q.state === 'open') {
+    const ready = q.total > 0 && q.answered >= q.total
+    out.push({
+      key: 'questionnaire',
+      title: ready ? t('home.needs.qCheck') : t('home.needs.qOpen'),
+      body: t('q.home.progress', { done: q.answered, total: q.total }),
+      action: t('q.home.continue'),
+      go: () => void router.push({ name: 'questionnaire', params: { key } }),
+    })
+  }
+  for (const w of h.waves) {
+    if (w.awaiting > 0)
+      out.push({
+        key: `wave-${w.id}`,
+        title: w.name,
+        body: t('home.needs.approvals', { count: w.awaiting }),
+        action: t('home.needs.review'),
+        go: () => open(w.id),
+      })
+  }
+  return out
+})
+const kickoff = computed(() => {
+  const url = home.value?.kickoff_url ?? null
+  return url !== null && url.startsWith('https://') ? safeHref(url) : null
+})
+
 const cards = computed(() => waves.list.map((w) => ({ w, sections: sectionsOf(w.id) })))
 
 function open(wave: string, patch: { section?: SectionKey; market?: string } = {}): void {
@@ -102,7 +148,56 @@ watch(locale, (l) => void registerClientViewMessages(target, l))
         {{ t('home.heading', { name: person.name }) }}
       </h1>
 
-      <section v-if="questionnaire" class="portal-wave" data-test="home-questionnaire">
+      <section v-if="home" class="home-needs" data-test="home-needs">
+        <h2 class="text-subtitle-1 font-weight-medium mb-3">{{ t('home.needs.title') }}</h2>
+        <article
+          v-for="n in needs"
+          :key="n.key"
+          class="portal-wave"
+          :data-test="`home-need-${n.key}`"
+        >
+          <header class="portal-wave__head portal-wave__head--flat">
+            <div>
+              <h3 class="portal-wave__name">{{ n.title }}</h3>
+              <p class="portal-wave__meta">{{ n.body }}</p>
+            </div>
+            <v-btn variant="flat" color="primary" data-test="home-need-open" @click="n.go">{{
+              n.action
+            }}</v-btn>
+          </header>
+        </article>
+        <article v-if="kickoff" class="portal-wave" data-test="home-kickoff">
+          <header class="portal-wave__head portal-wave__head--flat">
+            <div>
+              <h3 class="portal-wave__name">{{ t('home.needs.kickoff') }}</h3>
+              <p class="portal-wave__meta">{{ t('home.needs.kickoffBody') }}</p>
+            </div>
+            <v-btn
+              variant="flat"
+              color="primary"
+              :href="kickoff"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-test="home-kickoff-open"
+              >{{ t('home.needs.kickoffOpen') }}</v-btn
+            >
+          </header>
+        </article>
+        <section
+          v-if="needs.length === 0 && !kickoff"
+          class="portal-empty"
+          data-test="home-needs-empty"
+        >
+          <p class="text-subtitle-1 mb-1">{{ t('home.needs.nothing') }}</p>
+          <p class="text-body-2 text-medium-emphasis ma-0">{{ t('home.needs.nothingBody') }}</p>
+        </section>
+      </section>
+
+      <section
+        v-if="questionnaire && (home === null || questionnaire.state === 'submitted')"
+        class="portal-wave"
+        data-test="home-questionnaire"
+      >
         <header class="portal-wave__head">
           <div>
             <h3 class="portal-wave__name">{{ t('q.home.title') }}</h3>
@@ -201,6 +296,13 @@ watch(locale, (l) => void registerClientViewMessages(target, l))
   justify-content: space-between;
   gap: 16px;
   margin-bottom: 12px;
+}
+.portal-wave__head--flat {
+  margin-bottom: 0;
+  align-items: center;
+}
+.home-needs {
+  margin-bottom: 24px;
 }
 .portal-wave__name {
   margin: 0;

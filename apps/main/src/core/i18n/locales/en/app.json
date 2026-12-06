@@ -3073,7 +3073,10 @@
         "actionFailed": "That did not work. Try again.",
         "loadFailed": "The list could not be loaded."
       },
-      "noAddress": "No portal address is set up on this server, so the link cannot be copied and invitations cannot be e-mailed. Ask whoever runs the server to set it."
+      "noAddress": "No portal address is set up on this server, so the link cannot be copied and invitations cannot be e-mailed. Ask whoever runs the server to set it.",
+      "addedByClient": "Added by client",
+      "invitedBy": "Invited by {name}",
+      "invitedByFormer": "Invited by a former client contact"
     },
     "clientShare": {
       "title": "Share with client",

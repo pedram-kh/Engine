@@ -85,3 +85,16 @@
   outline: 2px solid rgb(var(--v-theme-primary));
   outline-offset: 2px;
 }
+
+/* PL-6X.2: the goals are cards with a sub-line (P04b), not round chips. */
+.qn-chip--card {
+  min-width: 220px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  align-items: flex-start;
+}
+@media (max-width: 900px) {
+  .qn-chip--card {
+    flex: 1 1 100%;
+  }
+}

@@ -28,7 +28,8 @@
     "brandPortal": "{name} portál",
     "home": "Kezdőlap",
     "signOut": "Kijelentkezés",
-    "strategy": "Stratégia és forgatókönyvek"
+    "strategy": "Stratégia és forgatókönyvek",
+    "team": "Csapat"
   },
   "home": {
     "heading": "Üdv, {name}",
@@ -37,7 +38,19 @@
     "waves": "Megosztva Önnel",
     "open": "Megnyitás",
     "sharedOn": "Megosztva: {date}",
-    "markets": "Piacok: {names}"
+    "markets": "Piacok: {names}",
+    "needs": {
+      "title": "Mi vár Önre",
+      "qOpen": "Fejezze be a bevezető kérdőívet",
+      "qCheck": "Nézze át a válaszait, és küldje el az ügynökségnek",
+      "approvals": "{count} vár jóváhagyásra",
+      "review": "Áttekintés",
+      "kickoff": "Foglalja le az indító hívást",
+      "kickoffBody": "Válasszon Önnek és az ügynökségnek is megfelelő időpontot.",
+      "kickoffOpen": "Időpont foglalása",
+      "nothing": "Jelenleg semmi sem vár Önre.",
+      "nothingBody": "Amikor az ügynökségnek szüksége lesz valamire Öntől, itt fog megjelenni."
+    }
   },
   "unavailable": {
     "heading": "Ez az oldal nem érhető el",
@@ -152,7 +165,8 @@
       "submit": "Elküldés",
       "submitAnyway": "Elküldés hiányzó válaszokkal",
       "keepEditing": "Szerkesztés folytatása",
-      "failed": "A kérdőívet nem sikerült elküldeni. Próbálja újra."
+      "failed": "A kérdőívet nem sikerült elküldeni. Próbálja újra.",
+      "info": "Beküldéskor az ügynökség értesítést kap. A válaszokat utána is módosíthatja."
     },
     "thanks": {
       "title": "Köszönjük",
@@ -160,7 +174,15 @@
       "submitted": "Elküldve: {date}",
       "book": "Indító hívás foglalása",
       "edit": "Válaszaim szerkesztése",
-      "editNote": "A válaszokat bármikor módosíthatja. Az ügynökség értesítést kap."
+      "editNote": "A válaszokat bármikor módosíthatja. Az ügynökség értesítést kap.",
+      "titleName": "Köszönjük, {name}, ennyi kellett",
+      "next": {
+        "title": "Mi történik ezután",
+        "step1": "Elolvassuk a válaszait.",
+        "step2": "Elkészítjük a stratégiát és a forgatókönyveket.",
+        "step3": "Itt megosztjuk Önnel jóváhagyásra."
+      },
+      "home": "Ugrás a portál kezdőlapjára"
     },
     "conflict": {
       "title": "Valaki módosította ezt a választ",
@@ -179,6 +201,44 @@
       "edit": "Válaszok szerkesztése"
     },
     "answeredByYou": "Te válaszoltál",
-    "answeredByFormer": "Egy volt tag válaszolt"
+    "answeredByFormer": "Egy volt tag válaszolt",
+    "pageHeading": "Meséljen nekünk a(z) {brand} cégről",
+    "promise": "Körülbelül 20 percet vesz igénybe. A válaszok menet közben mentődnek, így megszakíthatja, és később folytathatja.",
+    "nextNamed": "Következő: {name}",
+    "shared": {
+      "title": "Megosztva a csapatával",
+      "body": "A kollégái megnyithatják ezt a kérdőívet, és válaszokat adhatnak hozzá.",
+      "open": "Csapat megnyitása"
+    },
+    "goalSub": {
+      "sales": "Adjon el többet abból, amit már kínál",
+      "new_customers": "Érje el azokat, akik még nem vásároltak Öntől",
+      "app_installs": "Juttassa el az alkalmazását több telefonra",
+      "brand_awareness": "Ismertesse meg a márkáját többekkel"
+    }
+  },
+  "team": {
+    "title": "Csapat",
+    "intro": "A(z) {brand} munkatársai, akik használhatják ezt a portált.",
+    "name": "Név",
+    "email": "E-mail-cím",
+    "you": "Ön",
+    "state": {
+      "invited": "Meghívva",
+      "active": "Aktív"
+    },
+    "invite": {
+      "title": "Kolléga meghívása",
+      "body": "E-mailt kap egy hivatkozással erre a portálra.",
+      "send": "Meghívó küldése",
+      "sent": "A meghívó elküldve."
+    },
+    "err": {
+      "invalid": "Ellenőrizze a nevet és az e-mail-címet.",
+      "full": "A csapata megtelt. Kérje meg az ügynökséget, hogy adjon hozzá több embert.",
+      "limit": "Elérte a mai meghívási korlátot. Próbálja újra holnap.",
+      "cannot": "Ez a személy nem adható hozzá.",
+      "generic": "A meghívót nem sikerült elküldeni. Próbálja újra."
+    }
   }
 }

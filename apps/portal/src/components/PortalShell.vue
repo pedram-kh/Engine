@@ -21,6 +21,10 @@ const key = String(route.params['key'])
 const person = computed(() => session.person)
 const onWave = computed(() => route.name === 'wave')
 const onHome = computed(() => route.name === 'home')
+const onTeam = computed(() => route.name === 'team')
+const onFiles = computed(() => route.name === 'files')
+// PL-6X.2: Files and Team are drawn only when the brand's onboarding features are known to be on (see the session store).
+const onboarding = computed(() => session.onboarding === true)
 const onQuestionnaire = computed(() => route.name === 'questionnaire')
 const initials = computed(() =>
   (person.value?.name ?? '')
@@ -61,6 +65,14 @@ async function goStrategy(): Promise<void> {
   await router.push({ name: 'wave', params: { key, wave: first.id } })
 }
 
+/** Team asks the server again, like Home: a person whose access was removed meets the neutral sign-in page on this click. */
+async function goTeam(): Promise<void> {
+  const fresh = await portalApi.me().catch(() => null)
+  if (fresh === null) return endSession()
+  session.person = fresh
+  if (route.name !== 'team') await router.push({ name: 'team', params: { key } })
+}
+
 async function signOut(): Promise<void> {
   await portalApi.signOut().catch(() => undefined)
   session.person = null
@@ -89,8 +101,8 @@ async function signOut(): Promise<void> {
         <a
           href="#"
           class="portal-header__tab"
-          :class="{ 'portal-header__tab--active': !onWave }"
-          :aria-current="onWave ? undefined : 'page'"
+          :class="{ 'portal-header__tab--active': !onWave && !onTeam && !onFiles }"
+          :aria-current="onWave || onTeam || onFiles ? undefined : 'page'"
           data-test="portal-nav-home"
           @click.prevent="goHome"
           >{{ t('shell.home') }}</a
@@ -104,6 +116,17 @@ async function signOut(): Promise<void> {
           @click.prevent="goStrategy"
           >{{ t('shell.strategy') }}</a
         >
+        <template v-if="onboarding">
+          <a
+            href="#"
+            class="portal-header__tab"
+            :class="{ 'portal-header__tab--active': onTeam }"
+            :aria-current="onTeam ? 'page' : undefined"
+            data-test="portal-nav-team"
+            @click.prevent="goTeam"
+            >{{ t('shell.team') }}</a
+          >
+        </template>
       </nav>
       <div class="portal-header__user">
         <LanguageSwitch />

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Modules\Portal\Http\Controllers;
 
 use App\Modules\Portal\Enums\ShareSection;
+use App\Modules\Portal\Features\ClientOnboardingEnabled;
 use App\Modules\Portal\Http\PortalResponse;
 use App\Modules\Portal\Models\ClientPerson;
 use App\Modules\Portal\Services\SeenRecorder;
@@ -20,13 +21,22 @@ use Illuminate\Http\Request;
  */
 final class PortalWaveController
 {
+    public const FEATURES_HEADER = 'X-Portal-Features';
+
     public function __construct(private readonly SharedWaveView $view, private readonly SeenRecorder $seen) {}
 
     public function waves(Request $request): JsonResponse
     {
         $p = $this->person($request);
 
-        return PortalResponse::data($this->view->waves($p->agency_id, $p->brand_id));
+        $response = PortalResponse::data($this->view->waves($p->agency_id, $p->brand_id));
+        // PL-6X.2: the one way the portal learns the onboarding features (Team, Files, "what needs you") are on without asking for them: a header
+        // on a read it makes anyway. With the flag off the response is exactly what it was (no header, same body).
+        if (ClientOnboardingEnabled::active()) {
+            $response->headers->set(self::FEATURES_HEADER, 'onboarding');
+        }
+
+        return $response;
     }
 
     public function wave(Request $request, string $wave): JsonResponse

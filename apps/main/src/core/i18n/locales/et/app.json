@@ -3073,7 +3073,10 @@
         "actionFailed": "See ei õnnestunud. Proovi uuesti.",
         "loadFailed": "Loendit ei õnnestunud laadida."
       },
-      "noAddress": "Sellel serveril pole portaali aadressi seatud, seega ei saa linki kopeerida ega kutseid e-postiga saata. Palu serveri haldajal see seada."
+      "noAddress": "Sellel serveril pole portaali aadressi seatud, seega ei saa linki kopeerida ega kutseid e-postiga saata. Palu serveri haldajal see seada.",
+      "addedByClient": "Lisanud klient",
+      "invitedBy": "Kutsus {name}",
+      "invitedByFormer": "Kutsus kliendi endine kontakt"
     },
     "clientShare": {
       "title": "Jaga kliendiga",

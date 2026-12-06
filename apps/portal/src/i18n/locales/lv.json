@@ -28,7 +28,8 @@
     "brandPortal": "{name} portāls",
     "home": "Sākums",
     "signOut": "Izrakstīties",
-    "strategy": "Stratēģija un scenāriji"
+    "strategy": "Stratēģija un scenāriji",
+    "team": "Komanda"
   },
   "home": {
     "heading": "Laipni lūdzam, {name}",
@@ -37,7 +38,19 @@
     "waves": "Kopīgots ar jums",
     "open": "Atvērt",
     "sharedOn": "Kopīgots {date}",
-    "markets": "Tirgi: {names}"
+    "markets": "Tirgi: {names}",
+    "needs": {
+      "title": "Kas gaida jūsu uzmanību",
+      "qOpen": "Pabeidziet ievada anketu",
+      "qCheck": "Pārbaudiet atbildes un nosūtiet tās aģentūrai",
+      "approvals": "{count} gaida jūsu apstiprinājumu",
+      "review": "Pārskatīt",
+      "kickoff": "Rezervējiet sākuma zvanu",
+      "kickoffBody": "Izvēlieties laiku, kas der jums un aģentūrai.",
+      "kickoffOpen": "Rezervēt laiku",
+      "nothing": "Šobrīd nekas nav jādara.",
+      "nothingBody": "Kad aģentūrai kaut kas būs vajadzīgs no jums, tas parādīsies šeit."
+    }
   },
   "unavailable": {
     "heading": "Šī lapa nav pieejama",
@@ -152,7 +165,8 @@
       "submit": "Iesniegt",
       "submitAnyway": "Iesniegt ar trūkstošām atbildēm",
       "keepEditing": "Turpināt rediģēt",
-      "failed": "Anketu neizdevās iesniegt. Mēģiniet vēlreiz."
+      "failed": "Anketu neizdevās iesniegt. Mēģiniet vēlreiz.",
+      "info": "Kad iesniegsiet, aģentūra saņems paziņojumu. Atbildes pēc tam varēsiet mainīt."
     },
     "thanks": {
       "title": "Paldies",
@@ -160,7 +174,15 @@
       "submitted": "Iesniegts {date}",
       "book": "Rezervēt sākuma zvanu",
       "edit": "Rediģēt manas atbildes",
-      "editNote": "Atbildes varat mainīt jebkurā laikā. Jūsu aģentūra tiek informēta."
+      "editNote": "Atbildes varat mainīt jebkurā laikā. Jūsu aģentūra tiek informēta.",
+      "titleName": "Paldies, {name}, tas ir viss, kas mums vajadzīgs",
+      "next": {
+        "title": "Kas notiks tālāk",
+        "step1": "Mēs izlasām jūsu atbildes.",
+        "step2": "Mēs sagatavojam jūsu stratēģiju un scenārijus.",
+        "step3": "Mēs tos kopīgojam šeit, lai jūs tos apstiprinātu."
+      },
+      "home": "Uz portāla sākumlapu"
     },
     "conflict": {
       "title": "Kāds mainīja šo atbildi",
@@ -179,6 +201,44 @@
       "edit": "Rediģēt atbildes"
     },
     "answeredByYou": "Atbildējāt jūs",
-    "answeredByFormer": "Atbildēja bijušais dalībnieks"
+    "answeredByFormer": "Atbildēja bijušais dalībnieks",
+    "pageHeading": "Pastāstiet par {brand}",
+    "promise": "Tas aizņem apmēram 20 minūtes. Atbildes saglabājas, jums rakstot, tāpēc varat apstāties un atgriezties vēlāk.",
+    "nextNamed": "Tālāk: {name}",
+    "shared": {
+      "title": "Kopīgots ar jūsu komandu",
+      "body": "Jūsu kolēģi var atvērt šo anketu un pievienot atbildes.",
+      "open": "Atvērt Komandu"
+    },
+    "goalSub": {
+      "sales": "Pārdodiet vairāk no tā, ko jau piedāvājat",
+      "new_customers": "Sasniedziet cilvēkus, kas vēl nav pirkuši no jums",
+      "app_installs": "Nogādājiet savu lietotni vairāk tālruņos",
+      "brand_awareness": "Panākiet, lai jūsu zīmolu pazīst vairāk cilvēku"
+    }
+  },
+  "team": {
+    "title": "Komanda",
+    "intro": "{brand} cilvēki, kas var izmantot šo portālu.",
+    "name": "Vārds",
+    "email": "E-pasta adrese",
+    "you": "Jūs",
+    "state": {
+      "invited": "Uzaicināts",
+      "active": "Aktīvs"
+    },
+    "invite": {
+      "title": "Uzaiciniet kolēģi",
+      "body": "Viņš saņems e-pastu ar saiti uz šo portālu.",
+      "send": "Sūtīt uzaicinājumu",
+      "sent": "Uzaicinājums nosūtīts."
+    },
+    "err": {
+      "invalid": "Pārbaudiet vārdu un e-pasta adresi.",
+      "full": "Jūsu komanda ir pilna. Lūdziet aģentūru pievienot vairāk cilvēku.",
+      "limit": "Šodienas uzaicinājumu limits ir sasniegts. Mēģiniet rīt.",
+      "cannot": "Šo personu nevar pievienot.",
+      "generic": "Uzaicinājumu neizdevās nosūtīt. Mēģiniet vēlreiz."
+    }
   }
 }

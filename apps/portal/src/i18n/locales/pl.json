@@ -28,7 +28,8 @@
     "brandPortal": "Portal {name}",
     "home": "Start",
     "signOut": "Wyloguj się",
-    "strategy": "Strategia i scenariusze"
+    "strategy": "Strategia i scenariusze",
+    "team": "Zespół"
   },
   "home": {
     "heading": "Witaj, {name}",
@@ -37,7 +38,19 @@
     "waves": "Udostępnione Tobie",
     "open": "Otwórz",
     "sharedOn": "Udostępniono {date}",
-    "markets": "Rynki: {names}"
+    "markets": "Rynki: {names}",
+    "needs": {
+      "title": "Co wymaga Twojej uwagi",
+      "qOpen": "Dokończ kwestionariusz wdrożeniowy",
+      "qCheck": "Sprawdź odpowiedzi i wyślij je do agencji",
+      "approvals": "{count} czeka na Twoją akceptację",
+      "review": "Przejrzyj",
+      "kickoff": "Zarezerwuj rozmowę startową",
+      "kickoffBody": "Wybierz termin, który pasuje Tobie i agencji.",
+      "kickoffOpen": "Zarezerwuj termin",
+      "nothing": "Obecnie nic nie wymaga Twojej uwagi.",
+      "nothingBody": "Gdy agencja będzie czegoś od Ciebie potrzebować, pojawi się to tutaj."
+    }
   },
   "unavailable": {
     "heading": "Ta strona jest niedostępna",
@@ -152,7 +165,8 @@
       "submit": "Wyślij",
       "submitAnyway": "Wyślij z brakującymi odpowiedziami",
       "keepEditing": "Edytuj dalej",
-      "failed": "Nie udało się wysłać kwestionariusza. Spróbuj ponownie."
+      "failed": "Nie udało się wysłać kwestionariusza. Spróbuj ponownie.",
+      "info": "Po wysłaniu agencja otrzyma powiadomienie. Odpowiedzi możesz zmieniać także później."
     },
     "thanks": {
       "title": "Dziękujemy",
@@ -160,7 +174,15 @@
       "submitted": "Wysłano {date}",
       "book": "Umów rozmowę startową",
       "edit": "Edytuj moje odpowiedzi",
-      "editNote": "Odpowiedzi możesz zmieniać w każdej chwili. Twoja agencja jest o tym informowana."
+      "editNote": "Odpowiedzi możesz zmieniać w każdej chwili. Twoja agencja jest o tym informowana.",
+      "titleName": "Dziękujemy, {name}, to wszystko, czego potrzebujemy",
+      "next": {
+        "title": "Co dalej",
+        "step1": "Czytamy Twoje odpowiedzi.",
+        "step2": "Przygotowujemy Twoją strategię i scenariusze.",
+        "step3": "Udostępniamy je tutaj do Twojej akceptacji."
+      },
+      "home": "Przejdź do strony głównej portalu"
     },
     "conflict": {
       "title": "Ktoś zmienił tę odpowiedź",
@@ -179,6 +201,44 @@
       "edit": "Edytuj odpowiedzi"
     },
     "answeredByYou": "Odpowiedziałeś(-aś) Ty",
-    "answeredByFormer": "Odpowiedział były członek"
+    "answeredByFormer": "Odpowiedział były członek",
+    "pageHeading": "Opowiedz nam o {brand}",
+    "promise": "To zajmie około 20 minut. Odpowiedzi zapisują się na bieżąco, więc możesz przerwać i wrócić później.",
+    "nextNamed": "Dalej: {name}",
+    "shared": {
+      "title": "Udostępnione Twojemu zespołowi",
+      "body": "Twoi współpracownicy mogą otworzyć ten kwestionariusz i dodać odpowiedzi.",
+      "open": "Otwórz Zespół"
+    },
+    "goalSub": {
+      "sales": "Sprzedawaj więcej tego, co już oferujesz",
+      "new_customers": "Dotrzyj do osób, które jeszcze u Ciebie nie kupiły",
+      "app_installs": "Zainstaluj aplikację na większej liczbie telefonów",
+      "brand_awareness": "Spraw, by więcej osób znało Twoją markę"
+    }
+  },
+  "team": {
+    "title": "Zespół",
+    "intro": "Osoby z {brand}, które mogą korzystać z tego portalu.",
+    "name": "Imię i nazwisko",
+    "email": "Adres e-mail",
+    "you": "Ty",
+    "state": {
+      "invited": "Zaproszony",
+      "active": "Aktywny"
+    },
+    "invite": {
+      "title": "Zaproś współpracownika",
+      "body": "Otrzyma e-mail z linkiem do tego portalu.",
+      "send": "Wyślij zaproszenie",
+      "sent": "Zaproszenie wysłane."
+    },
+    "err": {
+      "invalid": "Sprawdź imię i nazwisko oraz adres e-mail.",
+      "full": "Twój zespół jest pełny. Poproś agencję o dodanie kolejnych osób.",
+      "limit": "Osiągnięto dzisiejszy limit zaproszeń. Spróbuj jutro.",
+      "cannot": "Tej osoby nie można dodać.",
+      "generic": "Nie udało się wysłać zaproszenia. Spróbuj ponownie."
+    }
   }
 }

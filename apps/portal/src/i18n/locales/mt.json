@@ -28,7 +28,8 @@
     "brandPortal": "Portal ta' {name}",
     "home": "Id-dar",
     "signOut": "Oħroġ",
-    "strategy": "Strateġija u skripts"
+    "strategy": "Strateġija u skripts",
+    "team": "Tim"
   },
   "home": {
     "heading": "Merħba, {name}",
@@ -37,7 +38,19 @@
     "waves": "Maqsum miegħek",
     "open": "Iftaħ",
     "sharedOn": "Maqsum fi {date}",
-    "markets": "Swieq: {names}"
+    "markets": "Swieq: {names}",
+    "needs": {
+      "title": "X'għandek bżonn tagħmel",
+      "qOpen": "Spiċċa l-kwestjonarju tal-introduzzjoni",
+      "qCheck": "Iċċekkja t-tweġibiet tiegħek u ibgħathom lill-aġenzija tiegħek",
+      "approvals": "{count} qed jistennew l-approvazzjoni tiegħek",
+      "review": "Irrevedi",
+      "kickoff": "Ibbukkja l-kuntatt tal-bidu",
+      "kickoffBody": "Agħżel ħin li jaqbel lilek u lill-aġenzija tiegħek.",
+      "kickoffOpen": "Ibbukkja ħin",
+      "nothing": "Bħalissa xejn ma jeħtieġ l-attenzjoni tiegħek.",
+      "nothingBody": "Meta l-aġenzija tiegħek teħtieġ xi ħaġa minnek, se tidher hawn."
+    }
   },
   "unavailable": {
     "heading": "Din il-paġna mhix disponibbli",
@@ -152,7 +165,8 @@
       "submit": "Ibgħat",
       "submitAnyway": "Ibgħat b'tweġibiet nieqsa",
       "keepEditing": "Kompli editja",
-      "failed": "Il-kwestjonarju ma setax jintbagħat. Erġa' pprova."
+      "failed": "Il-kwestjonarju ma setax jintbagħat. Erġa' pprova.",
+      "info": "Meta tibgħat, l-aġenzija tiegħek tiġi infurmata. Xorta tista' tbiddel it-tweġibiet wara."
     },
     "thanks": {
       "title": "Grazzi",
@@ -160,7 +174,15 @@
       "submitted": "Mibgħut fi {date}",
       "book": "Ibbukkja l-kiem tal-bidu",
       "edit": "Editja t-tweġibiet tiegħi",
-      "editNote": "Tista' tbiddel it-tweġibiet f'kull ħin. L-aġenzija tiegħek tiġi infurmata."
+      "editNote": "Tista' tbiddel it-tweġibiet f'kull ħin. L-aġenzija tiegħek tiġi infurmata.",
+      "titleName": "Grazzi {name}, dak kollu li neħtieġu",
+      "next": {
+        "title": "X'jiġri wara",
+        "step1": "Naqraw it-tweġibiet tiegħek.",
+        "step2": "Nipprepraw l-istrateġija u l-iskripts tiegħek.",
+        "step3": "Naqsmuhom hawn biex tapprovahom."
+      },
+      "home": "Mur fil-paġna ewlenija tal-portal"
     },
     "conflict": {
       "title": "Xi ħadd biddel din it-tweġiba",
@@ -179,6 +201,44 @@
       "edit": "Editja t-tweġibiet"
     },
     "answeredByYou": "Twieġeb minnek",
-    "answeredByFormer": "Twieġeb minn membru preċedenti"
+    "answeredByFormer": "Twieġeb minn membru preċedenti",
+    "pageHeading": "Għidilna dwar {brand}",
+    "promise": "Jieħu madwar 20 minuta. It-tweġibiet jinħażnu waqt li tkompli, allura tista' twaqqaf u terġa' lura.",
+    "nextNamed": "Li jmiss: {name}",
+    "shared": {
+      "title": "Maqsum mat-tim tiegħek",
+      "body": "Il-kollegi tiegħek jistgħu jiftħu dan il-kwestjonarju u jżidu tweġibiet.",
+      "open": "Iftaħ it-Tim"
+    },
+    "goalSub": {
+      "sales": "Ibigħ aktar minn dak li diġà toffri",
+      "new_customers": "Laħaq nies li għadhom ma xtraw minnek",
+      "app_installs": "Poġġi l-app tiegħek fuq aktar telefons",
+      "brand_awareness": "Ippermetti li aktar nies jafu l-marka tiegħek"
+    }
+  },
+  "team": {
+    "title": "Tim",
+    "intro": "In-nies f'{brand} li jistgħu jużaw dan il-portal.",
+    "name": "Isem",
+    "email": "Indirizz tal-email",
+    "you": "Int",
+    "state": {
+      "invited": "Mistieden",
+      "active": "Attiv"
+    },
+    "invite": {
+      "title": "Stieden kollega",
+      "body": "Se jirċievi email b'rabta ma' dan il-portal.",
+      "send": "Ibgħat stedina",
+      "sent": "L-istedina ntbagħtet."
+    },
+    "err": {
+      "invalid": "Iċċekkja l-isem u l-indirizz tal-email.",
+      "full": "It-tim tiegħek mimli. Itlob lill-aġenzija żżid aktar nies.",
+      "limit": "Wasalt għal-limitu tal-lum ta' stediniet. Erġa' pprova għada.",
+      "cannot": "Dik il-persuna ma tistax tiżdied.",
+      "generic": "L-istedina ma setgħetx tintbagħat. Erġa' pprova."
+    }
   }
 }

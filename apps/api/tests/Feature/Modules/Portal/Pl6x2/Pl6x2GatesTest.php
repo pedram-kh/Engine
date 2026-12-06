@@ -98,6 +98,17 @@ it('g2 a brand that uses none of this: the existing portal and agency payloads a
     expect($capture()['client-access'])->not->toBe($off['client-access']);
 });
 
+it('g2b the waves read says the onboarding features are on by one header, and only with the flag on (no other change)', function (): void {
+    $w = Pl6x2World::build(flag: false);
+    $off = $w['anna']->get('waves');
+    $off->assertOk();
+    expect($off->headers->has('X-Portal-Features'))->toBeFalse();
+    Feature::activate(ClientOnboardingEnabled::NAME);
+    $on = $w['anna']->get('waves');
+    $on->assertOk();
+    expect($on->headers->get('X-Portal-Features'))->toBe('onboarding')->and($on->getContent())->toBe($off->getContent());
+});
+
 it('g3 a brand archived: its client people are refused on every new route and nothing is lost; restored, nothing is lost; a hard delete is stopped by the database', function (): void {
     $w = Pl6x2World::build();
     $w['anna']->post('team/invitations', ['name' => 'N', 'email' => 'n@client.example.test'])->assertStatus(201);

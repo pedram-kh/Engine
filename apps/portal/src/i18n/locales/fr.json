@@ -28,7 +28,8 @@
     "brandPortal": "Portail {name}",
     "home": "Accueil",
     "signOut": "Se déconnecter",
-    "strategy": "Stratégie et scripts"
+    "strategy": "Stratégie et scripts",
+    "team": "Équipe"
   },
   "home": {
     "heading": "Bienvenue, {name}",
@@ -37,7 +38,19 @@
     "waves": "Partagé avec vous",
     "open": "Ouvrir",
     "sharedOn": "Partagé le {date}",
-    "markets": "Marchés : {names}"
+    "markets": "Marchés : {names}",
+    "needs": {
+      "title": "Ce qui a besoin de vous",
+      "qOpen": "Terminez le questionnaire d'accueil",
+      "qCheck": "Vérifiez vos réponses et envoyez-les à votre agence",
+      "approvals": "{count} en attente de votre approbation",
+      "review": "Examiner",
+      "kickoff": "Réservez votre appel de lancement",
+      "kickoffBody": "Choisissez un horaire qui convient à vous et à votre agence.",
+      "kickoffOpen": "Réserver un créneau",
+      "nothing": "Rien n'a besoin de vous pour le moment.",
+      "nothingBody": "Quand votre agence aura besoin de quelque chose, cela s'affichera ici."
+    }
   },
   "unavailable": {
     "heading": "Cette page n'est pas disponible",
@@ -152,7 +165,8 @@
       "submit": "Envoyer",
       "submitAnyway": "Envoyer avec des réponses manquantes",
       "keepEditing": "Continuer à modifier",
-      "failed": "Le questionnaire n'a pas pu être envoyé. Réessayez."
+      "failed": "Le questionnaire n'a pas pu être envoyé. Réessayez.",
+      "info": "À l'envoi, votre agence est prévenue. Vous pourrez encore modifier vos réponses ensuite."
     },
     "thanks": {
       "title": "Merci",
@@ -160,7 +174,15 @@
       "submitted": "Envoyé le {date}",
       "book": "Réserver l'appel de lancement",
       "edit": "Modifier mes réponses",
-      "editNote": "Vous pouvez modifier vos réponses à tout moment. Votre agence en est informée."
+      "editNote": "Vous pouvez modifier vos réponses à tout moment. Votre agence en est informée.",
+      "titleName": "Merci {name}, c'est tout ce qu'il nous faut",
+      "next": {
+        "title": "Et ensuite",
+        "step1": "Nous lisons vos réponses.",
+        "step2": "Nous préparons votre stratégie et vos scripts.",
+        "step3": "Nous les partageons ici pour que vous les approuviez."
+      },
+      "home": "Aller à l'accueil du portail"
     },
     "conflict": {
       "title": "Quelqu'un a modifié cette réponse",
@@ -179,6 +201,44 @@
       "edit": "Modifier les réponses"
     },
     "answeredByYou": "Répondu par vous",
-    "answeredByFormer": "Répondu par un ancien membre"
+    "answeredByFormer": "Répondu par un ancien membre",
+    "pageHeading": "Parlez-nous de {brand}",
+    "promise": "Cela prend environ 20 minutes. Vos réponses sont enregistrées au fur et à mesure : vous pouvez vous arrêter et revenir.",
+    "nextNamed": "Suivant : {name}",
+    "shared": {
+      "title": "Partagé avec votre équipe",
+      "body": "Vos collègues peuvent ouvrir ce questionnaire et ajouter des réponses.",
+      "open": "Ouvrir Équipe"
+    },
+    "goalSub": {
+      "sales": "Vendez davantage de ce que vous proposez déjà",
+      "new_customers": "Touchez des personnes qui n'ont pas encore acheté chez vous",
+      "app_installs": "Mettez votre application sur plus de téléphones",
+      "brand_awareness": "Faites connaître votre marque à plus de monde"
+    }
+  },
+  "team": {
+    "title": "Équipe",
+    "intro": "Les personnes de {brand} qui peuvent utiliser ce portail.",
+    "name": "Nom",
+    "email": "Adresse e-mail",
+    "you": "Vous",
+    "state": {
+      "invited": "Invité",
+      "active": "Actif"
+    },
+    "invite": {
+      "title": "Inviter un collègue",
+      "body": "Il reçoit un e-mail avec un lien vers ce portail.",
+      "send": "Envoyer l'invitation",
+      "sent": "Invitation envoyée."
+    },
+    "err": {
+      "invalid": "Vérifiez le nom et l'adresse e-mail.",
+      "full": "Votre équipe est complète. Demandez à votre agence d'ajouter d'autres personnes.",
+      "limit": "Vous avez atteint la limite d'invitations d'aujourd'hui. Réessayez demain.",
+      "cannot": "Cette personne ne peut pas être ajoutée.",
+      "generic": "L'invitation n'a pas pu être envoyée. Réessayez."
+    }
   }
 }

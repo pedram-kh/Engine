@@ -244,4 +244,43 @@ describe('BrandClientAccessPanel', () => {
     await flushPromises()
     expect(fresh.find('[data-test="client-access-no-address"]').exists()).toBe(false)
   })
+
+  it('PL-6X.2: a person a client added carries the badge and the inviter by name; everyone else has none, and the buttons still work on them', async () => {
+    const byClient = person('b', 'invited')
+    byClient.attributes.added_by_client = true
+    byClient.attributes.invited_by = 'a'
+    const former = person('c', 'active')
+    former.attributes.added_by_client = true
+    former.attributes.invited_by = null
+    const w = await mountPanel([person('a', 'active'), byClient, former])
+    expect(
+      w.find('[data-test="client-access-row-a"] [data-test="client-access-badge"]').exists(),
+    ).toBe(false)
+    expect(
+      w
+        .find('[data-test="client-access-row-a"] [data-test="client-access-added-by-client"]')
+        .exists(),
+    ).toBe(false)
+    expect(
+      w.get('[data-test="client-access-row-b"] [data-test="client-access-badge"]').text(),
+    ).toBe('Added by client')
+    expect(
+      w.get('[data-test="client-access-row-b"] [data-test="client-access-invited-by"]').text(),
+    ).toBe('Invited by Person a')
+    expect(
+      w.get('[data-test="client-access-row-c"] [data-test="client-access-invited-by"]').text(),
+    ).toBe('Invited by a former client contact')
+    for (const id of ['b', 'c']) {
+      expect(
+        w.find(`[data-test="client-access-row-${id}"] [data-test="client-access-remove"]`).exists(),
+      ).toBe(true)
+    }
+  })
+
+  it('PL-6X.2: with the flag off the payload has no key, and the rows have the same markup as before (no badge, no wrapper, no comment node)', async () => {
+    const w = await mountPanel([person('a', 'active'), person('b', 'invited')])
+    expect(w.find('[data-test="client-access-badge"]').exists()).toBe(false)
+    expect(w.find('.client-access__added').exists()).toBe(false)
+    expect(w.get('[data-test="client-access-row-a"]').html()).not.toContain('client-access__added')
+  })
 })

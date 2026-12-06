@@ -3073,7 +3073,10 @@
         "actionFailed": "Ma ħadmitx. Erġa' pprova.",
         "loadFailed": "Il-lista ma setgħetx titgħabba."
       },
-      "noAddress": "Ma hemm l-ebda indirizz tal-portal issettjat fuq dan is-server, għalhekk il-link ma jistax jiġi kkopjat u l-istedituri ma jistgħux jintbagħtu bl-e-mail. Itlob lil min imexxi s-server biex jissettjah."
+      "noAddress": "Ma hemm l-ebda indirizz tal-portal issettjat fuq dan is-server, għalhekk il-link ma jistax jiġi kkopjat u l-istedituri ma jistgħux jintbagħtu bl-e-mail. Itlob lil min imexxi s-server biex jissettjah.",
+      "addedByClient": "Miżjud mill-klijent",
+      "invitedBy": "Mistieden minn {name}",
+      "invitedByFormer": "Mistieden minn kuntatt preċedenti tal-klijent"
     },
     "clientShare": {
       "title": "Aqsam mal-klijent",

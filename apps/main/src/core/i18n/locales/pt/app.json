@@ -3073,7 +3073,10 @@
         "actionFailed": "Não funcionou. Tente novamente.",
         "loadFailed": "Não foi possível carregar a lista."
       },
-      "noAddress": "Este servidor não tem um endereço de portal configurado, por isso não é possível copiar a ligação nem enviar convites por e-mail. Peça a quem gere o servidor que o defina."
+      "noAddress": "Este servidor não tem um endereço de portal configurado, por isso não é possível copiar a ligação nem enviar convites por e-mail. Peça a quem gere o servidor que o defina.",
+      "addedByClient": "Adicionado pelo cliente",
+      "invitedBy": "Convidado por {name}",
+      "invitedByFormer": "Convidado por um antigo contacto do cliente"
     },
     "clientShare": {
       "title": "Partilhar com o cliente",

@@ -19,6 +19,10 @@ export interface ClientPersonResource {
     activated_at: string | null
     last_sign_in_at: string | null
     removed_at: string | null
+    /** PL-6X.2: only on a person another client person added (flag on); absent means "not added by a client". */
+    added_by_client?: true
+    /** The inviting person's id, null for "a former client contact"; only with `added_by_client`. */
+    invited_by?: string | null
   }
 }
 

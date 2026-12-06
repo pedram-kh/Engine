@@ -3073,7 +3073,10 @@
         "actionFailed": "Det virkede ikke. Prøv igen.",
         "loadFailed": "Listen kunne ikke indlæses."
       },
-      "noAddress": "Der er ikke indstillet nogen portaladresse på denne server, så linket kan ikke kopieres, og invitationer kan ikke sendes på e-mail. Bed den, der driver serveren, om at indstille den."
+      "noAddress": "Der er ikke indstillet nogen portaladresse på denne server, så linket kan ikke kopieres, og invitationer kan ikke sendes på e-mail. Bed den, der driver serveren, om at indstille den.",
+      "addedByClient": "Tilføjet af klient",
+      "invitedBy": "Inviteret af {name}",
+      "invitedByFormer": "Inviteret af en tidligere klientkontakt"
     },
     "clientShare": {
       "title": "Del med klienten",

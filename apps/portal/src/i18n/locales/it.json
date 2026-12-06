@@ -28,7 +28,8 @@
     "brandPortal": "Portale di {name}",
     "home": "Home",
     "signOut": "Esci",
-    "strategy": "Strategia e script"
+    "strategy": "Strategia e script",
+    "team": "Team"
   },
   "home": {
     "heading": "Benvenuto, {name}",
@@ -37,7 +38,19 @@
     "waves": "Condiviso con te",
     "open": "Apri",
     "sharedOn": "Condiviso il {date}",
-    "markets": "Mercati: {names}"
+    "markets": "Mercati: {names}",
+    "needs": {
+      "title": "Cosa richiede la tua attenzione",
+      "qOpen": "Completa il questionario di onboarding",
+      "qCheck": "Controlla le risposte e inviale alla tua agenzia",
+      "approvals": "{count} in attesa della tua approvazione",
+      "review": "Rivedi",
+      "kickoff": "Prenota la chiamata di avvio",
+      "kickoffBody": "Scegli un orario adatto a te e alla tua agenzia.",
+      "kickoffOpen": "Prenota un orario",
+      "nothing": "Al momento nulla richiede la tua attenzione.",
+      "nothingBody": "Quando la tua agenzia avrà bisogno di qualcosa, comparirà qui."
+    }
   },
   "unavailable": {
     "heading": "Questa pagina non è disponibile",
@@ -152,7 +165,8 @@
       "submit": "Invia",
       "submitAnyway": "Invia con risposte mancanti",
       "keepEditing": "Continua a modificare",
-      "failed": "Impossibile inviare il questionario. Riprova."
+      "failed": "Impossibile inviare il questionario. Riprova.",
+      "info": "Quando invii, la tua agenzia viene avvisata. Potrai comunque modificare le risposte dopo."
     },
     "thanks": {
       "title": "Grazie",
@@ -160,7 +174,15 @@
       "submitted": "Inviato il {date}",
       "book": "Prenota la call di avvio",
       "edit": "Modifica le mie risposte",
-      "editNote": "Puoi modificare le risposte in qualsiasi momento. La tua agenzia ne è informata."
+      "editNote": "Puoi modificare le risposte in qualsiasi momento. La tua agenzia ne è informata.",
+      "titleName": "Grazie {name}, è tutto ciò di cui abbiamo bisogno",
+      "next": {
+        "title": "Cosa succede dopo",
+        "step1": "Leggiamo le tue risposte.",
+        "step2": "Prepariamo la tua strategia e i tuoi script.",
+        "step3": "Li condividiamo qui per la tua approvazione."
+      },
+      "home": "Vai alla home del portale"
     },
     "conflict": {
       "title": "Qualcuno ha cambiato questa risposta",
@@ -179,6 +201,44 @@
       "edit": "Modifica le risposte"
     },
     "answeredByYou": "Risposto da te",
-    "answeredByFormer": "Risposto da un ex membro"
+    "answeredByFormer": "Risposto da un ex membro",
+    "pageHeading": "Raccontaci di {brand}",
+    "promise": "Richiede circa 20 minuti. Le risposte vengono salvate man mano, quindi puoi fermarti e tornare più tardi.",
+    "nextNamed": "Avanti: {name}",
+    "shared": {
+      "title": "Condiviso con il tuo team",
+      "body": "I tuoi colleghi possono aprire questo questionario e aggiungere risposte.",
+      "open": "Apri Team"
+    },
+    "goalSub": {
+      "sales": "Vendi di più di ciò che già offri",
+      "new_customers": "Raggiungi persone che non hanno ancora acquistato da te",
+      "app_installs": "Porta la tua app su più telefoni",
+      "brand_awareness": "Fai conoscere il tuo marchio a più persone"
+    }
+  },
+  "team": {
+    "title": "Team",
+    "intro": "Le persone di {brand} che possono usare questo portale.",
+    "name": "Nome",
+    "email": "Indirizzo email",
+    "you": "Tu",
+    "state": {
+      "invited": "Invitato",
+      "active": "Attivo"
+    },
+    "invite": {
+      "title": "Invita un collega",
+      "body": "Riceverà un'email con un link a questo portale.",
+      "send": "Invia invito",
+      "sent": "Invito inviato."
+    },
+    "err": {
+      "invalid": "Controlla il nome e l'indirizzo email.",
+      "full": "Il tuo team è al completo. Chiedi alla tua agenzia di aggiungere altre persone.",
+      "limit": "Hai raggiunto il limite di inviti di oggi. Riprova domani.",
+      "cannot": "Questa persona non può essere aggiunta.",
+      "generic": "Non è stato possibile inviare l'invito. Riprova."
+    }
   }
 }

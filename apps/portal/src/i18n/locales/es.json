@@ -28,7 +28,8 @@
     "brandPortal": "Portal de {name}",
     "home": "Inicio",
     "signOut": "Cerrar sesión",
-    "strategy": "Estrategia y guiones"
+    "strategy": "Estrategia y guiones",
+    "team": "Equipo"
   },
   "home": {
     "heading": "Te damos la bienvenida, {name}",
@@ -37,7 +38,19 @@
     "waves": "Compartido contigo",
     "open": "Abrir",
     "sharedOn": "Compartido el {date}",
-    "markets": "Mercados: {names}"
+    "markets": "Mercados: {names}",
+    "needs": {
+      "title": "Lo que necesita su atención",
+      "qOpen": "Termine el cuestionario de incorporación",
+      "qCheck": "Revise sus respuestas y envíelas a su agencia",
+      "approvals": "{count} esperan su aprobación",
+      "review": "Revisar",
+      "kickoff": "Reserve su llamada de inicio",
+      "kickoffBody": "Elija una hora que le venga bien a usted y a su agencia.",
+      "kickoffOpen": "Reservar hora",
+      "nothing": "Nada necesita su atención ahora mismo.",
+      "nothingBody": "Cuando su agencia necesite algo de usted, aparecerá aquí."
+    }
   },
   "unavailable": {
     "heading": "Esta página no está disponible",
@@ -152,7 +165,8 @@
       "submit": "Enviar",
       "submitAnyway": "Enviar con respuestas pendientes",
       "keepEditing": "Seguir editando",
-      "failed": "No se pudo enviar el cuestionario. Inténtalo de nuevo."
+      "failed": "No se pudo enviar el cuestionario. Inténtalo de nuevo.",
+      "info": "Al enviar, se avisa a su agencia. Podrá seguir cambiando respuestas después."
     },
     "thanks": {
       "title": "Gracias",
@@ -160,7 +174,15 @@
       "submitted": "Enviado el {date}",
       "book": "Reservar la llamada inicial",
       "edit": "Editar mis respuestas",
-      "editNote": "Puedes cambiar las respuestas en cualquier momento. Se avisa a tu agencia."
+      "editNote": "Puedes cambiar las respuestas en cualquier momento. Se avisa a tu agencia.",
+      "titleName": "Gracias, {name}, eso es todo lo que necesitamos",
+      "next": {
+        "title": "Qué pasa ahora",
+        "step1": "Leemos sus respuestas.",
+        "step2": "Preparamos su estrategia y sus guiones.",
+        "step3": "Los compartimos aquí para que los apruebe."
+      },
+      "home": "Ir al inicio del portal"
     },
     "conflict": {
       "title": "Alguien cambió esta respuesta",
@@ -179,6 +201,44 @@
       "edit": "Editar respuestas"
     },
     "answeredByYou": "Respondido por ti",
-    "answeredByFormer": "Respondido por un antiguo miembro"
+    "answeredByFormer": "Respondido por un antiguo miembro",
+    "pageHeading": "Cuéntenos sobre {brand}",
+    "promise": "Lleva unos 20 minutos. Sus respuestas se guardan sobre la marcha, así que puede parar y volver.",
+    "nextNamed": "Siguiente: {name}",
+    "shared": {
+      "title": "Compartido con su equipo",
+      "body": "Sus compañeros pueden abrir este cuestionario y añadir respuestas.",
+      "open": "Abrir Equipo"
+    },
+    "goalSub": {
+      "sales": "Venda más de lo que ya ofrece",
+      "new_customers": "Llegue a personas que aún no le han comprado",
+      "app_installs": "Lleve su app a más móviles",
+      "brand_awareness": "Haga que más gente conozca su marca"
+    }
+  },
+  "team": {
+    "title": "Equipo",
+    "intro": "Personas de {brand} que pueden usar este portal.",
+    "name": "Nombre",
+    "email": "Correo electrónico",
+    "you": "Usted",
+    "state": {
+      "invited": "Invitado",
+      "active": "Activo"
+    },
+    "invite": {
+      "title": "Invitar a un compañero",
+      "body": "Recibirá un correo con un enlace a este portal.",
+      "send": "Enviar invitación",
+      "sent": "Invitación enviada."
+    },
+    "err": {
+      "invalid": "Compruebe el nombre y el correo electrónico.",
+      "full": "Su equipo está completo. Pida a su agencia que añada más personas.",
+      "limit": "Ha alcanzado el límite de invitaciones de hoy. Inténtelo de nuevo mañana.",
+      "cannot": "Esa persona no se puede añadir.",
+      "generic": "No se pudo enviar la invitación. Inténtelo de nuevo."
+    }
   }
 }

@@ -28,7 +28,8 @@
     "brandPortal": "{name}s portal",
     "home": "Hjem",
     "signOut": "Log ud",
-    "strategy": "Strategi og manuskripter"
+    "strategy": "Strategi og manuskripter",
+    "team": "Team"
   },
   "home": {
     "heading": "Velkommen, {name}",
@@ -37,7 +38,19 @@
     "waves": "Delt med dig",
     "open": "Åbn",
     "sharedOn": "Delt {date}",
-    "markets": "Markeder: {names}"
+    "markets": "Markeder: {names}",
+    "needs": {
+      "title": "Hvad kræver din opmærksomhed",
+      "qOpen": "Færdiggør spørgeskemaet",
+      "qCheck": "Gennemgå dine svar og send dem til dit bureau",
+      "approvals": "{count} venter på din godkendelse",
+      "review": "Gennemgå",
+      "kickoff": "Book dit kick-off-opkald",
+      "kickoffBody": "Vælg et tidspunkt, der passer dig og dit bureau.",
+      "kickoffOpen": "Book et tidspunkt",
+      "nothing": "Intet kræver din opmærksomhed lige nu.",
+      "nothingBody": "Når dit bureau har brug for noget fra dig, vises det her."
+    }
   },
   "unavailable": {
     "heading": "Denne side er ikke tilgængelig",
@@ -152,7 +165,8 @@
       "submit": "Send",
       "submitAnyway": "Send med manglende svar",
       "keepEditing": "Fortsæt redigering",
-      "failed": "Spørgeskemaet kunne ikke sendes. Prøv igen."
+      "failed": "Spørgeskemaet kunne ikke sendes. Prøv igen.",
+      "info": "Når du indsender, får dit bureau besked. Du kan stadig ændre svar bagefter."
     },
     "thanks": {
       "title": "Tak",
@@ -160,7 +174,15 @@
       "submitted": "Sendt den {date}",
       "book": "Book opstartsopkald",
       "edit": "Rediger mine svar",
-      "editNote": "Du kan ændre svar når som helst. Dit bureau får besked."
+      "editNote": "Du kan ændre svar når som helst. Dit bureau får besked.",
+      "titleName": "Tak {name}, det er alt, vi har brug for",
+      "next": {
+        "title": "Hvad sker der nu",
+        "step1": "Vi læser dine svar.",
+        "step2": "Vi udarbejder din strategi og dine manuskripter.",
+        "step3": "Vi deler dem her, så du kan godkende dem."
+      },
+      "home": "Gå til portalens forside"
     },
     "conflict": {
       "title": "Nogen ændrede dette svar",
@@ -179,6 +201,44 @@
       "edit": "Rediger svar"
     },
     "answeredByYou": "Besvaret af dig",
-    "answeredByFormer": "Besvaret af et tidligere medlem"
+    "answeredByFormer": "Besvaret af et tidligere medlem",
+    "pageHeading": "Fortæl os om {brand}",
+    "promise": "Det tager cirka 20 minutter. Dine svar gemmes undervejs, så du kan stoppe og vende tilbage.",
+    "nextNamed": "Næste: {name}",
+    "shared": {
+      "title": "Delt med dit team",
+      "body": "Dine kolleger kan åbne dette spørgeskema og tilføje svar.",
+      "open": "Åbn Team"
+    },
+    "goalSub": {
+      "sales": "Sælg mere af det, du allerede tilbyder",
+      "new_customers": "Nå ud til folk, der endnu ikke har købt hos dig",
+      "app_installs": "Få din app på flere telefoner",
+      "brand_awareness": "Få flere til at kende dit brand"
+    }
+  },
+  "team": {
+    "title": "Team",
+    "intro": "Personer hos {brand}, der kan bruge denne portal.",
+    "name": "Navn",
+    "email": "E-mailadresse",
+    "you": "Dig",
+    "state": {
+      "invited": "Inviteret",
+      "active": "Aktiv"
+    },
+    "invite": {
+      "title": "Inviter en kollega",
+      "body": "De får en e-mail med et link til denne portal.",
+      "send": "Send invitation",
+      "sent": "Invitationen er sendt."
+    },
+    "err": {
+      "invalid": "Tjek navnet og e-mailadressen.",
+      "full": "Dit team er fyldt. Bed dit bureau om at tilføje flere personer.",
+      "limit": "Du har nået dagens grænse for invitationer. Prøv igen i morgen.",
+      "cannot": "Den person kan ikke tilføjes.",
+      "generic": "Invitationen kunne ikke sendes. Prøv igen."
+    }
   }
 }

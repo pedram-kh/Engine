@@ -3073,7 +3073,10 @@
         "actionFailed": "Nem sikerült. Próbáld újra.",
         "loadFailed": "A listát nem sikerült betölteni."
       },
-      "noAddress": "Ezen a szerveren nincs beállítva portálcím, ezért a hivatkozás nem másolható, és a meghívók sem küldhetők e-mailben. Kérd meg a szerver üzemeltetőjét, hogy állítsa be."
+      "noAddress": "Ezen a szerveren nincs beállítva portálcím, ezért a hivatkozás nem másolható, és a meghívók sem küldhetők e-mailben. Kérd meg a szerver üzemeltetőjét, hogy állítsa be.",
+      "addedByClient": "Az ügyfél adta hozzá",
+      "invitedBy": "Meghívta: {name}",
+      "invitedByFormer": "Meghívta az ügyfél egy korábbi kapcsolattartója"
     },
     "clientShare": {
       "title": "Megosztás az ügyféllel",

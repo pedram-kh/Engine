@@ -3073,7 +3073,10 @@
         "actionFailed": "Níor oibrigh sé sin. Bain triail eile as.",
         "loadFailed": "Níorbh fhéidir an liosta a luchtú."
       },
-      "noAddress": "Níl seoladh tairsí socraithe ar an bhfreastalaí seo, mar sin ní féidir an nasc a chóipeáil ná cuirí a sheoladh trí r-phost. Iarr ar an duine a bhainistíonn an freastalaí é a shocrú."
+      "noAddress": "Níl seoladh tairsí socraithe ar an bhfreastalaí seo, mar sin ní féidir an nasc a chóipeáil ná cuirí a sheoladh trí r-phost. Iarr ar an duine a bhainistíonn an freastalaí é a shocrú.",
+      "addedByClient": "Curtha leis ag an gcliant",
+      "invitedBy": "Tugadh cuireadh ag {name}",
+      "invitedByFormer": "Tugadh cuireadh ag iarchónasc cliaint"
     },
     "clientShare": {
       "title": "Comhroinn leis an gcliant",

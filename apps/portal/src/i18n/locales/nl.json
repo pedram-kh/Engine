@@ -28,7 +28,8 @@
     "brandPortal": "Portaal van {name}",
     "home": "Home",
     "signOut": "Uitloggen",
-    "strategy": "Strategie en scripts"
+    "strategy": "Strategie en scripts",
+    "team": "Team"
   },
   "home": {
     "heading": "Welkom, {name}",
@@ -37,7 +38,19 @@
     "waves": "Met u gedeeld",
     "open": "Openen",
     "sharedOn": "Gedeeld op {date}",
-    "markets": "Markten: {names}"
+    "markets": "Markten: {names}",
+    "needs": {
+      "title": "Wat jouw aandacht nodig heeft",
+      "qOpen": "Maak de onboardingvragenlijst af",
+      "qCheck": "Controleer je antwoorden en stuur ze naar je bureau",
+      "approvals": "{count} wachten op jouw goedkeuring",
+      "review": "Bekijken",
+      "kickoff": "Boek je kick-offgesprek",
+      "kickoffBody": "Kies een moment dat jou en je bureau past.",
+      "kickoffOpen": "Moment boeken",
+      "nothing": "Op dit moment heeft niets jouw aandacht nodig.",
+      "nothingBody": "Als je bureau iets van je nodig heeft, zie je dat hier."
+    }
   },
   "unavailable": {
     "heading": "Deze pagina is niet beschikbaar",
@@ -152,7 +165,8 @@
       "submit": "Versturen",
       "submitAnyway": "Versturen met ontbrekende antwoorden",
       "keepEditing": "Verder bewerken",
-      "failed": "De vragenlijst kon niet worden verstuurd. Probeer het opnieuw."
+      "failed": "De vragenlijst kon niet worden verstuurd. Probeer het opnieuw.",
+      "info": "Als je verstuurt, krijgt je bureau bericht. Je kunt daarna nog antwoorden wijzigen."
     },
     "thanks": {
       "title": "Bedankt",
@@ -160,7 +174,15 @@
       "submitted": "Verstuurd op {date}",
       "book": "Kick-offgesprek boeken",
       "edit": "Mijn antwoorden bewerken",
-      "editNote": "U kunt antwoorden altijd wijzigen. Uw bureau wordt op de hoogte gebracht."
+      "editNote": "U kunt antwoorden altijd wijzigen. Uw bureau wordt op de hoogte gebracht.",
+      "titleName": "Bedankt {name}, dat is alles wat we nodig hebben",
+      "next": {
+        "title": "Wat er daarna gebeurt",
+        "step1": "We lezen je antwoorden.",
+        "step2": "We bereiden je strategie en scripts voor.",
+        "step3": "We delen ze hier zodat jij ze kunt goedkeuren."
+      },
+      "home": "Naar de startpagina van de portal"
     },
     "conflict": {
       "title": "Iemand heeft dit antwoord gewijzigd",
@@ -179,6 +201,44 @@
       "edit": "Antwoorden bewerken"
     },
     "answeredByYou": "Beantwoord door jou",
-    "answeredByFormer": "Beantwoord door een voormalig lid"
+    "answeredByFormer": "Beantwoord door een voormalig lid",
+    "pageHeading": "Vertel ons over {brand}",
+    "promise": "Het duurt ongeveer 20 minuten. Je antwoorden worden onderweg opgeslagen, dus je kunt stoppen en later terugkomen.",
+    "nextNamed": "Volgende: {name}",
+    "shared": {
+      "title": "Gedeeld met je team",
+      "body": "Je collega's kunnen deze vragenlijst openen en antwoorden toevoegen.",
+      "open": "Team openen"
+    },
+    "goalSub": {
+      "sales": "Verkoop meer van wat je al aanbiedt",
+      "new_customers": "Bereik mensen die nog niet bij je hebben gekocht",
+      "app_installs": "Zet je app op meer telefoons",
+      "brand_awareness": "Laat meer mensen je merk kennen"
+    }
+  },
+  "team": {
+    "title": "Team",
+    "intro": "Mensen bij {brand} die deze portal kunnen gebruiken.",
+    "name": "Naam",
+    "email": "E-mailadres",
+    "you": "Jij",
+    "state": {
+      "invited": "Uitgenodigd",
+      "active": "Actief"
+    },
+    "invite": {
+      "title": "Nodig een collega uit",
+      "body": "Hij of zij krijgt een e-mail met een link naar deze portal.",
+      "send": "Uitnodiging versturen",
+      "sent": "Uitnodiging verstuurd."
+    },
+    "err": {
+      "invalid": "Controleer de naam en het e-mailadres.",
+      "full": "Je team zit vol. Vraag je bureau om meer mensen toe te voegen.",
+      "limit": "Je hebt de limiet voor uitnodigingen van vandaag bereikt. Probeer het morgen opnieuw.",
+      "cannot": "Die persoon kan niet worden toegevoegd.",
+      "generic": "De uitnodiging kon niet worden verstuurd. Probeer het opnieuw."
+    }
   }
 }

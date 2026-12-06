@@ -3073,7 +3073,10 @@
         "actionFailed": "Nepodarilo sa. Skúste to znova.",
         "loadFailed": "Zoznam sa nepodarilo načítať."
       },
-      "noAddress": "Na tomto serveri nie je nastavená adresa portálu, takže nemožno skopírovať odkaz ani poslať pozvánky e-mailom. Požiadajte správcu servera, aby ju nastavil."
+      "noAddress": "Na tomto serveri nie je nastavená adresa portálu, takže nemožno skopírovať odkaz ani poslať pozvánky e-mailom. Požiadajte správcu servera, aby ju nastavil.",
+      "addedByClient": "Pridaný klientom",
+      "invitedBy": "Pozval: {name}",
+      "invitedByFormer": "Pozval bývalý kontakt klienta"
     },
     "clientShare": {
       "title": "Zdieľať s klientom",

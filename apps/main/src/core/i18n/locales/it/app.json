@@ -3073,7 +3073,10 @@
         "actionFailed": "Non ha funzionato. Riprova.",
         "loadFailed": "Non è stato possibile caricare l'elenco."
       },
-      "noAddress": "Su questo server non è impostato alcun indirizzo del portale, quindi il link non può essere copiato né gli inviti inviati via e-mail. Chiedi a chi gestisce il server di impostarlo."
+      "noAddress": "Su questo server non è impostato alcun indirizzo del portale, quindi il link non può essere copiato né gli inviti inviati via e-mail. Chiedi a chi gestisce il server di impostarlo.",
+      "addedByClient": "Aggiunto dal cliente",
+      "invitedBy": "Invitato da {name}",
+      "invitedByFormer": "Invitato da un ex contatto del cliente"
     },
     "clientShare": {
       "title": "Condividi con il cliente",

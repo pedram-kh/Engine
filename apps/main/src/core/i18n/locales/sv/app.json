@@ -3073,7 +3073,10 @@
         "actionFailed": "Det fungerade inte. Försök igen.",
         "loadFailed": "Listan kunde inte laddas."
       },
-      "noAddress": "Ingen portaladress är inställd på den här servern, så länken kan inte kopieras och inbjudningar kan inte mejlas. Be den som driver servern att ställa in den."
+      "noAddress": "Ingen portaladress är inställd på den här servern, så länken kan inte kopieras och inbjudningar kan inte mejlas. Be den som driver servern att ställa in den.",
+      "addedByClient": "Tillagd av kund",
+      "invitedBy": "Inbjuden av {name}",
+      "invitedByFormer": "Inbjuden av en tidigare kundkontakt"
     },
     "clientShare": {
       "title": "Dela med kunden",

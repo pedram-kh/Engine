@@ -19,7 +19,7 @@ import SectionView from '@/questionnaire/SectionView.vue'
 import ThanksView from '@/questionnaire/ThanksView.vue'
 import { SECTIONS, type SectionKey } from '@/questionnaire/definition'
 import { QUESTIONNAIRE_KEY, useQuestionnaire } from '@/questionnaire/useQuestionnaire'
-import { session } from '@/stores/session'
+import { session, setOnboarding } from '@/stores/session'
 import { resetWaves } from '@/stores/waves'
 
 const { t, locale, mergeLocaleMessage } = useI18n()
@@ -48,8 +48,12 @@ function go(next: Step, replace = false): void {
     params: { key, section: next },
   })
 }
-async function move(next: SectionKey | 'review'): Promise<void> {
+async function move(next: SectionKey | 'review' | 'team'): Promise<void> {
   await qn.flushAll()
+  if (next === 'team') {
+    await router.push({ name: 'team', params: { key } })
+    return
+  }
   go(next)
 }
 async function signedOut(): Promise<void> {
@@ -69,6 +73,8 @@ onMounted(async () => {
   void registerClientViewMessages(target, locale.value)
   await qn.load()
   if (qn.missing) return
+  // A questionnaire the server hands out means the onboarding features are on for this brand (Team tab, "Shared with your team" card).
+  if (qn.state !== null) setOnboarding(true)
   land()
   window.addEventListener('beforeunload', onLeave)
 })
@@ -106,6 +112,9 @@ const nextStep = computed<SectionKey | 'review'>(() => SECTIONS[index.value + 1]
 const prevStep = computed<SectionKey | null>(() =>
   index.value > 0 ? SECTIONS[index.value - 1]! : null,
 )
+const nextName = computed(() =>
+  nextStep.value === 'review' ? '' : t(`cv.q.section.${nextStep.value}.title`),
+)
 const showMore = computed(() => qn.state?.state === 'submitted' && step.value !== 'thanks')
 </script>
 
@@ -127,12 +136,36 @@ const showMore = computed(() => qn.state?.state === 'submitted' && step.value !=
         t('cv.state.retry')
       }}</v-btn>
     </section>
-    <div v-else-if="qn.state && step" class="qn-page" data-test="q-page">
-      <aside class="qn-page__rail">
-        <Rail :active="step" @go="move" />
+    <div
+      v-else-if="qn.state && step"
+      class="qn-page"
+      :class="{ 'qn-page--thanks': step === 'thanks' }"
+      data-test="q-page"
+    >
+      <header v-if="step !== 'thanks'" class="qn-page__top" data-test="q-top">
+        <h1 class="qn-page__heading" data-test="q-heading">
+          {{ t('q.pageHeading', { brand: session.person?.brandName ?? '' }) }}
+        </h1>
+        <p class="qn-page__promise" data-test="q-promise">{{ t('q.promise') }}</p>
+      </header>
+      <aside v-if="step !== 'thanks'" class="qn-page__side">
+        <div class="qn-page__rail">
+          <Rail :active="step" @go="move" />
+        </div>
+        <div class="qn-page__shared" data-test="q-shared">
+          <p class="qn-page__shared-title">{{ t('q.shared.title') }}</p>
+          <p class="qn-page__shared-body">{{ t('q.shared.body') }}</p>
+          <v-btn variant="outlined" size="small" data-test="q-shared-open" @click="move('team')">{{
+            t('q.shared.open')
+          }}</v-btn>
+        </div>
       </aside>
       <div class="qn-page__main">
-        <ThanksView v-if="step === 'thanks'" @edit="go('business')" />
+        <ThanksView
+          v-if="step === 'thanks'"
+          @edit="go('business')"
+          @home="router.push({ name: 'home', params: { key } })"
+        />
         <template v-else>
           <header class="qn-page__head">
             <div>
@@ -174,7 +207,9 @@ const showMore = computed(() => qn.state?.state === 'submitted' && step.value !=
                 append-icon="mdi-arrow-right"
                 data-test="q-next"
                 @click="move(nextStep)"
-                >{{ nextStep === 'review' ? t('q.toReview') : t('q.next') }}</v-btn
+                >{{
+                  nextStep === 'review' ? t('q.toReview') : t('q.nextNamed', { name: nextName })
+                }}</v-btn
               >
             </footer>
           </template>
@@ -198,9 +233,44 @@ const showMore = computed(() => qn.state?.state === 'submitted' && step.value !=
   gap: 48px;
   align-items: start;
 }
-.qn-page__rail {
+.qn-page__top {
+  grid-column: 1 / -1;
+}
+.qn-page__heading {
+  margin: 0;
+  font-size: 28px;
+  line-height: 36px;
+}
+.qn-page__promise {
+  margin: 4px 0 0;
+  color: rgb(var(--v-theme-on-surface-variant));
+}
+.qn-page--thanks {
+  grid-template-columns: minmax(0, 1fr);
+}
+.qn-page__side {
   position: sticky;
   top: 16px;
+  display: grid;
+  gap: 16px;
+}
+.qn-page__shared {
+  padding: 16px;
+  border: 1px solid rgb(var(--v-theme-border-color));
+  border-radius: 12px;
+  background: rgb(var(--v-theme-surface));
+}
+.qn-page__shared-title {
+  margin: 0 0 4px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.qn-page__shared-body {
+  margin: 0 0 12px;
+  font-size: 13px;
+  color: rgb(var(--v-theme-on-surface-variant));
+}
+.qn-page__rail {
   /* The frames (P04a to P04i) draw the rail as a card of its own. */
   padding: 20px 16px;
   border: 1px solid rgb(var(--v-theme-border-color));
@@ -261,8 +331,11 @@ const showMore = computed(() => qn.state?.state === 'submitted' && step.value !=
     grid-template-columns: minmax(0, 1fr);
     gap: 16px;
   }
-  .qn-page__rail {
+  .qn-page__side {
     position: static;
+    min-width: 0;
+  }
+  .qn-page__rail {
     min-width: 0;
   }
 }

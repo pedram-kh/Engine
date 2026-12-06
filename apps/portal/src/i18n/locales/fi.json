@@ -28,7 +28,8 @@
     "brandPortal": "{name} -portaali",
     "home": "Etusivu",
     "signOut": "Kirjaudu ulos",
-    "strategy": "Strategia ja käsikirjoitukset"
+    "strategy": "Strategia ja käsikirjoitukset",
+    "team": "Tiimi"
   },
   "home": {
     "heading": "Tervetuloa, {name}",
@@ -37,7 +38,19 @@
     "waves": "Jaettu kanssasi",
     "open": "Avaa",
     "sharedOn": "Jaettu {date}",
-    "markets": "Markkinat: {names}"
+    "markets": "Markkinat: {names}",
+    "needs": {
+      "title": "Mitä sinulta odotetaan",
+      "qOpen": "Täytä perehdytyskysely loppuun",
+      "qCheck": "Tarkista vastauksesi ja lähetä ne toimistollesi",
+      "approvals": "{count} odottaa hyväksyntääsi",
+      "review": "Tarkista",
+      "kickoff": "Varaa aloituspuhelu",
+      "kickoffBody": "Valitse aika, joka sopii sinulle ja toimistollesi.",
+      "kickoffOpen": "Varaa aika",
+      "nothing": "Mikään ei odota sinua juuri nyt.",
+      "nothingBody": "Kun toimistosi tarvitsee jotain sinulta, se näkyy tässä."
+    }
   },
   "unavailable": {
     "heading": "Tämä sivu ei ole saatavilla",
@@ -152,7 +165,8 @@
       "submit": "Lähetä",
       "submitAnyway": "Lähetä puuttuvin vastauksin",
       "keepEditing": "Jatka muokkausta",
-      "failed": "Kyselyä ei voitu lähettää. Yritä uudelleen."
+      "failed": "Kyselyä ei voitu lähettää. Yritä uudelleen.",
+      "info": "Kun lähetät, toimistosi saa tiedon. Voit muuttaa vastauksia vielä jälkeenpäin."
     },
     "thanks": {
       "title": "Kiitos",
@@ -160,7 +174,15 @@
       "submitted": "Lähetetty {date}",
       "book": "Varaa aloituspuhelu",
       "edit": "Muokkaa vastauksiani",
-      "editNote": "Voit muuttaa vastauksia milloin tahansa. Toimistollesi ilmoitetaan."
+      "editNote": "Voit muuttaa vastauksia milloin tahansa. Toimistollesi ilmoitetaan.",
+      "titleName": "Kiitos {name}, tässä on kaikki mitä tarvitsemme",
+      "next": {
+        "title": "Mitä seuraavaksi tapahtuu",
+        "step1": "Luemme vastauksesi.",
+        "step2": "Valmistelemme strategiasi ja käsikirjoituksesi.",
+        "step3": "Jaamme ne täällä hyväksyttäväksesi."
+      },
+      "home": "Siirry portaalin etusivulle"
     },
     "conflict": {
       "title": "Joku muutti tätä vastausta",
@@ -179,6 +201,44 @@
       "edit": "Muokkaa vastauksia"
     },
     "answeredByYou": "Vastannut sinä",
-    "answeredByFormer": "Vastannut entinen jäsen"
+    "answeredByFormer": "Vastannut entinen jäsen",
+    "pageHeading": "Kerro meille yrityksestä {brand}",
+    "promise": "Tähän menee noin 20 minuuttia. Vastaukset tallentuvat sitä mukaa, joten voit lopettaa ja palata myöhemmin.",
+    "nextNamed": "Seuraava: {name}",
+    "shared": {
+      "title": "Jaettu tiimisi kanssa",
+      "body": "Kollegasi voivat avata tämän kyselyn ja lisätä vastauksia.",
+      "open": "Avaa Tiimi"
+    },
+    "goalSub": {
+      "sales": "Myy enemmän sitä, mitä jo tarjoat",
+      "new_customers": "Tavoita ihmiset, jotka eivät ole vielä ostaneet sinulta",
+      "app_installs": "Saa sovelluksesi useammalle puhelimelle",
+      "brand_awareness": "Tee brändisi tunnetuksi useammille"
+    }
+  },
+  "team": {
+    "title": "Tiimi",
+    "intro": "Yrityksen {brand} henkilöt, jotka voivat käyttää tätä portaalia.",
+    "name": "Nimi",
+    "email": "Sähköpostiosoite",
+    "you": "Sinä",
+    "state": {
+      "invited": "Kutsuttu",
+      "active": "Aktiivinen"
+    },
+    "invite": {
+      "title": "Kutsu kollega",
+      "body": "Hän saa sähköpostin, jossa on linkki tähän portaaliin.",
+      "send": "Lähetä kutsu",
+      "sent": "Kutsu lähetetty."
+    },
+    "err": {
+      "invalid": "Tarkista nimi ja sähköpostiosoite.",
+      "full": "Tiimisi on täynnä. Pyydä toimistoasi lisäämään lisää ihmisiä.",
+      "limit": "Olet saavuttanut päivän kutsuraja. Yritä huomenna uudelleen.",
+      "cannot": "Tätä henkilöä ei voi lisätä.",
+      "generic": "Kutsua ei voitu lähettää. Yritä uudelleen."
+    }
   }
 }

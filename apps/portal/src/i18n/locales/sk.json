@@ -28,7 +28,8 @@
     "brandPortal": "Portál {name}",
     "home": "Domov",
     "signOut": "Odhlásiť sa",
-    "strategy": "Stratégia a scenáre"
+    "strategy": "Stratégia a scenáre",
+    "team": "Tím"
   },
   "home": {
     "heading": "Vitajte, {name}",
@@ -37,7 +38,19 @@
     "waves": "Zdieľané s vami",
     "open": "Otvoriť",
     "sharedOn": "Zdieľané {date}",
-    "markets": "Trhy: {names}"
+    "markets": "Trhy: {names}",
+    "needs": {
+      "title": "Čo vyžaduje vašu pozornosť",
+      "qOpen": "Dokončite úvodný dotazník",
+      "qCheck": "Skontrolujte odpovede a pošlite ich agentúre",
+      "approvals": "Čaká na schválenie: {count}",
+      "review": "Skontrolovať",
+      "kickoff": "Rezervujte si úvodný hovor",
+      "kickoffBody": "Vyberte čas, ktorý vyhovuje vám aj agentúre.",
+      "kickoffOpen": "Rezervovať termín",
+      "nothing": "Momentálne nič nevyžaduje vašu pozornosť.",
+      "nothingBody": "Keď bude agentúra od vás niečo potrebovať, zobrazí sa to tu."
+    }
   },
   "unavailable": {
     "heading": "Táto stránka nie je dostupná",
@@ -152,7 +165,8 @@
       "submit": "Odoslať",
       "submitAnyway": "Odoslať s chýbajúcimi odpoveďami",
       "keepEditing": "Pokračovať v úpravách",
-      "failed": "Dotazník sa nepodarilo odoslať. Skúste to znova."
+      "failed": "Dotazník sa nepodarilo odoslať. Skúste to znova.",
+      "info": "Po odoslaní sa to agentúra dozvie. Odpovede môžete neskôr ďalej upravovať."
     },
     "thanks": {
       "title": "Ďakujeme",
@@ -160,7 +174,15 @@
       "submitted": "Odoslané {date}",
       "book": "Rezervovať úvodný hovor",
       "edit": "Upraviť moje odpovede",
-      "editNote": "Odpovede môžete meniť kedykoľvek. Vaša agentúra o tom vie."
+      "editNote": "Odpovede môžete meniť kedykoľvek. Vaša agentúra o tom vie.",
+      "titleName": "Ďakujeme, {name}, to je všetko, čo potrebujeme",
+      "next": {
+        "title": "Čo bude ďalej",
+        "step1": "Prečítame si vaše odpovede.",
+        "step2": "Pripravíme vašu stratégiu a scenáre.",
+        "step3": "Zdieľame ich tu, aby ste ich mohli schváliť."
+      },
+      "home": "Prejsť na úvodnú stránku portálu"
     },
     "conflict": {
       "title": "Niekto túto odpoveď zmenil",
@@ -179,6 +201,44 @@
       "edit": "Upraviť odpovede"
     },
     "answeredByYou": "Odpovedali ste vy",
-    "answeredByFormer": "Odpovedal bývalý člen"
+    "answeredByFormer": "Odpovedal bývalý člen",
+    "pageHeading": "Povedzte nám o {brand}",
+    "promise": "Zaberie to asi 20 minút. Odpovede sa ukladajú priebežne, takže môžete prestať a vrátiť sa neskôr.",
+    "nextNamed": "Ďalej: {name}",
+    "shared": {
+      "title": "Zdieľané s vaším tímom",
+      "body": "Vaši kolegovia môžu tento dotazník otvoriť a pridať odpovede.",
+      "open": "Otvoriť Tím"
+    },
+    "goalSub": {
+      "sales": "Predávajte viac z toho, čo už ponúkate",
+      "new_customers": "Oslovte ľudí, ktorí u vás ešte nenakúpili",
+      "app_installs": "Dostaňte svoju aplikáciu na viac telefónov",
+      "brand_awareness": "Zabezpečte, aby vašu značku poznalo viac ľudí"
+    }
+  },
+  "team": {
+    "title": "Tím",
+    "intro": "Ľudia z {brand}, ktorí môžu používať tento portál.",
+    "name": "Meno",
+    "email": "E-mailová adresa",
+    "you": "Vy",
+    "state": {
+      "invited": "Pozvaný",
+      "active": "Aktívny"
+    },
+    "invite": {
+      "title": "Pozvať kolegu",
+      "body": "Dostane e-mail s odkazom na tento portál.",
+      "send": "Odoslať pozvánku",
+      "sent": "Pozvánka bola odoslaná."
+    },
+    "err": {
+      "invalid": "Skontrolujte meno a e-mailovú adresu.",
+      "full": "Váš tím je plný. Požiadajte agentúru, aby pridala ďalších ľudí.",
+      "limit": "Dosiahli ste dnešný limit pozvánok. Skúste to zajtra.",
+      "cannot": "Túto osobu nemožno pridať.",
+      "generic": "Pozvánku sa nepodarilo odoslať. Skúste to znova."
+    }
   }
 }

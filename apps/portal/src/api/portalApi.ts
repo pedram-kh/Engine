@@ -20,6 +20,8 @@ import {
   type CvUsps,
 } from '@catalyst/client-view'
 
+import { setOnboarding } from '@/stores/session'
+
 /**
  * The portal's whole API surface (PL-4.1 sign-in, PL-4.2 reading): calls under `/api/v1/portal`. Same origin as the page, so the session cookie is a
  * host-only cookie of the portal's own host. Plain `fetch`: no third-party script, no shared HTTP client with the agency apps.
@@ -280,6 +282,8 @@ export async function loadWaves(): Promise<PortalWaveCard[]> {
   const res = await send('GET', 'waves')
   if (res.status === 401) throw new PortalHttpError(401)
   if (!res.ok) throw new PortalHttpError(res.status)
+  // PL-6X.2: the server names the onboarding features in a header of this read, only when they are on (no extra request is made to find out).
+  setOnboarding(res.headers.get('X-Portal-Features') === 'onboarding')
   const rows = ((await res.json()) as { data: Record<string, unknown>[] }).data
   return rows.map((r) => ({
     id: String(r['id']),
@@ -291,4 +295,93 @@ export async function loadWaves(): Promise<PortalWaveCard[]> {
       name: String(m['name'] ?? ''),
     })),
   }))
+}
+
+// ---------------------------------------------------------------------------------------------------------------------------------------
+// PL-6X.2: Home's "what needs you" read and the Team page. Only called when the brand's onboarding features are known to be on (see the session
+// store), except Team and Files pages, which a person opens by address: a 404 there is "not available".
+
+export interface HomeRequest {
+  id: string
+  title: string
+  requested_at: string
+}
+export interface HomeWave extends Record<string, unknown> {
+  id: string
+  name: string
+  awaiting: number
+}
+export interface PortalHome {
+  questionnaire: {
+    state: 'unsent' | 'open' | 'submitted'
+    answered: number
+    total: number
+    submitted_at: string | null
+  }
+  waves: HomeWave[]
+  awaiting_total: number
+  requests: HomeRequest[]
+  kickoff_url: string | null
+}
+export interface TeamPerson {
+  id: string
+  name: string
+  email: string
+  status: 'invited' | 'active'
+  you: boolean
+  added_by_client: boolean
+}
+export interface PortalTeam {
+  people: TeamPerson[]
+  max_people: number
+}
+
+/** A refused or failed call of Home, Team or Files: the HTTP status and the server's own code. */
+export class OnboardingHttpError extends Error {
+  constructor(
+    readonly status: number,
+    readonly code: string | null = null,
+  ) {
+    super(`portal request failed with ${status}`)
+  }
+}
+
+export async function failureOf(res: Response): Promise<OnboardingHttpError> {
+  let code: string | null = null
+  try {
+    const e = ((await res.json()) as { errors?: Array<{ code?: string }> }).errors?.[0]
+    code = typeof e?.code === 'string' ? e.code : null
+  } catch {
+    // no body: the status is all there is
+  }
+  return new OnboardingHttpError(res.status, code)
+}
+
+async function readData<T>(path: string): Promise<T> {
+  let res: Response
+  try {
+    res = await send('GET', path)
+  } catch {
+    throw new OnboardingHttpError(0)
+  }
+  if (!res.ok) throw await failureOf(res)
+  return ((await res.json()) as { data: T }).data
+}
+
+export const homeApi = {
+  load: (): Promise<PortalHome> => readData<PortalHome>('home'),
+}
+
+export const teamApi = {
+  load: (): Promise<PortalTeam> => readData<PortalTeam>('team'),
+  async invite(name: string, email: string): Promise<PortalTeam['people']> {
+    let res: Response
+    try {
+      res = await send('POST', 'team/invitations', { name, email })
+    } catch {
+      throw new OnboardingHttpError(0)
+    }
+    if (!res.ok) throw await failureOf(res)
+    return ((await res.json()) as { data: { team: PortalTeam['people'] } }).data.team
+  },
 }

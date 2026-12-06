@@ -3073,7 +3073,10 @@
         "actionFailed": "To ni uspelo. Poskusite znova.",
         "loadFailed": "Seznama ni bilo mogoče naložiti."
       },
-      "noAddress": "Na tem strežniku ni nastavljen naslov portala, zato povezave ni mogoče kopirati in povabil ni mogoče poslati po e-pošti. Prosite skrbnika strežnika, naj ga nastavi."
+      "noAddress": "Na tem strežniku ni nastavljen naslov portala, zato povezave ni mogoče kopirati in povabil ni mogoče poslati po e-pošti. Prosite skrbnika strežnika, naj ga nastavi.",
+      "addedByClient": "Dodal stranka",
+      "invitedBy": "Povabil: {name}",
+      "invitedByFormer": "Povabil nekdanji stik stranke"
     },
     "clientShare": {
       "title": "Deli s stranko",

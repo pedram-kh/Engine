@@ -28,7 +28,8 @@
     "brandPortal": "Portal {name}",
     "home": "Domov",
     "signOut": "Odjava",
-    "strategy": "Strategija in scenariji"
+    "strategy": "Strategija in scenariji",
+    "team": "Ekipa"
   },
   "home": {
     "heading": "Dobrodošli, {name}",
@@ -37,7 +38,19 @@
     "waves": "Deljeno z vami",
     "open": "Odpri",
     "sharedOn": "Deljeno {date}",
-    "markets": "Trgi: {names}"
+    "markets": "Trgi: {names}",
+    "needs": {
+      "title": "Kaj potrebuje vašo pozornost",
+      "qOpen": "Dokončajte uvodni vprašalnik",
+      "qCheck": "Preglejte odgovore in jih pošljite agenciji",
+      "approvals": "Čaka na vašo potrditev: {count}",
+      "review": "Preglej",
+      "kickoff": "Rezervirajte uvodni klic",
+      "kickoffBody": "Izberite čas, ki ustreza vam in agenciji.",
+      "kickoffOpen": "Rezerviraj termin",
+      "nothing": "Trenutno nič ne potrebuje vaše pozornosti.",
+      "nothingBody": "Ko bo agencija od vas kaj potrebovala, se bo to prikazalo tukaj."
+    }
   },
   "unavailable": {
     "heading": "Ta stran ni na voljo",
@@ -152,7 +165,8 @@
       "submit": "Oddaj",
       "submitAnyway": "Oddaj z manjkajočimi odgovori",
       "keepEditing": "Nadaljuj z urejanjem",
-      "failed": "Vprašalnika ni bilo mogoče oddati. Poskusite znova."
+      "failed": "Vprašalnika ni bilo mogoče oddati. Poskusite znova.",
+      "info": "Ko oddate, agencija prejme obvestilo. Odgovore lahko pozneje še spremenite."
     },
     "thanks": {
       "title": "Hvala",
@@ -160,7 +174,15 @@
       "submitted": "Oddano {date}",
       "book": "Rezerviraj uvodni klic",
       "edit": "Uredi moje odgovore",
-      "editNote": "Odgovore lahko spremenite kadar koli. Vaša agencija je obveščena."
+      "editNote": "Odgovore lahko spremenite kadar koli. Vaša agencija je obveščena.",
+      "titleName": "Hvala, {name}, to je vse, kar potrebujemo",
+      "next": {
+        "title": "Kaj sledi",
+        "step1": "Preberemo vaše odgovore.",
+        "step2": "Pripravimo vašo strategijo in scenarije.",
+        "step3": "Delimo jih tukaj, da jih potrdite."
+      },
+      "home": "Pojdi na začetno stran portala"
     },
     "conflict": {
       "title": "Nekdo je spremenil ta odgovor",
@@ -179,6 +201,44 @@
       "edit": "Uredi odgovore"
     },
     "answeredByYou": "Odgovorili ste vi",
-    "answeredByFormer": "Odgovoril nekdanji član"
+    "answeredByFormer": "Odgovoril nekdanji član",
+    "pageHeading": "Povejte nam o podjetju {brand}",
+    "promise": "Traja približno 20 minut. Odgovori se shranjujejo sproti, zato lahko prekinete in se vrnete pozneje.",
+    "nextNamed": "Naprej: {name}",
+    "shared": {
+      "title": "Deljeno z vašo ekipo",
+      "body": "Vaši sodelavci lahko odprejo ta vprašalnik in dodajo odgovore.",
+      "open": "Odpri Ekipo"
+    },
+    "goalSub": {
+      "sales": "Prodajte več tistega, kar že ponujate",
+      "new_customers": "Dosezite ljudi, ki pri vas še niso kupovali",
+      "app_installs": "Spravite svojo aplikacijo na več telefonov",
+      "brand_awareness": "Poskrbite, da vašo znamko pozna več ljudi"
+    }
+  },
+  "team": {
+    "title": "Ekipa",
+    "intro": "Osebe iz podjetja {brand}, ki lahko uporabljajo ta portal.",
+    "name": "Ime",
+    "email": "E-poštni naslov",
+    "you": "Vi",
+    "state": {
+      "invited": "Povabljen",
+      "active": "Aktiven"
+    },
+    "invite": {
+      "title": "Povabite sodelavca",
+      "body": "Prejel bo e-pošto s povezavo do tega portala.",
+      "send": "Pošlji povabilo",
+      "sent": "Povabilo je poslano."
+    },
+    "err": {
+      "invalid": "Preverite ime in e-poštni naslov.",
+      "full": "Vaša ekipa je polna. Prosite agencijo, naj doda več oseb.",
+      "limit": "Dosegli ste današnjo omejitev povabil. Poskusite jutri.",
+      "cannot": "Te osebe ni mogoče dodati.",
+      "generic": "Povabila ni bilo mogoče poslati. Poskusite znova."
+    }
   }
 }

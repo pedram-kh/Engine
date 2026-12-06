@@ -3073,7 +3073,10 @@
         "actionFailed": "To nije uspjelo. Pokušajte ponovno.",
         "loadFailed": "Popis se nije mogao učitati."
       },
-      "noAddress": "Na ovom poslužitelju nije postavljena adresa portala pa se poveznica ne može kopirati niti se pozivnice mogu slati e-poštom. Zamolite osobu koja upravlja poslužiteljem da je postavi."
+      "noAddress": "Na ovom poslužitelju nije postavljena adresa portala pa se poveznica ne može kopirati niti se pozivnice mogu slati e-poštom. Zamolite osobu koja upravlja poslužiteljem da je postavi.",
+      "addedByClient": "Dodao klijent",
+      "invitedBy": "Pozvao: {name}",
+      "invitedByFormer": "Pozvao bivši kontakt klijenta"
     },
     "clientShare": {
       "title": "Podijeli s klijentom",

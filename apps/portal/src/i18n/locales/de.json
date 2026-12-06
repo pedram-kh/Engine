@@ -28,7 +28,8 @@
     "brandPortal": "Portal von {name}",
     "home": "Start",
     "signOut": "Abmelden",
-    "strategy": "Strategie & Skripte"
+    "strategy": "Strategie & Skripte",
+    "team": "Team"
   },
   "home": {
     "heading": "Willkommen, {name}",
@@ -37,7 +38,19 @@
     "waves": "Mit Ihnen geteilt",
     "open": "Öffnen",
     "sharedOn": "Geteilt am {date}",
-    "markets": "Märkte: {names}"
+    "markets": "Märkte: {names}",
+    "needs": {
+      "title": "Was von Ihnen gebraucht wird",
+      "qOpen": "Den Onboarding-Fragebogen abschließen",
+      "qCheck": "Antworten prüfen und an Ihre Agentur senden",
+      "approvals": "{count} warten auf Ihre Freigabe",
+      "review": "Ansehen",
+      "kickoff": "Termin für das Kick-off-Gespräch buchen",
+      "kickoffBody": "Wählen Sie eine Zeit, die Ihnen und Ihrer Agentur passt.",
+      "kickoffOpen": "Termin buchen",
+      "nothing": "Im Moment wird nichts von Ihnen gebraucht.",
+      "nothingBody": "Wenn Ihre Agentur etwas von Ihnen braucht, erscheint es hier."
+    }
   },
   "unavailable": {
     "heading": "Diese Seite ist nicht verfügbar",
@@ -152,7 +165,8 @@
       "submit": "Absenden",
       "submitAnyway": "Mit fehlenden Antworten absenden",
       "keepEditing": "Weiter bearbeiten",
-      "failed": "Der Fragebogen konnte nicht abgesendet werden. Versuchen Sie es erneut."
+      "failed": "Der Fragebogen konnte nicht abgesendet werden. Versuchen Sie es erneut.",
+      "info": "Mit dem Absenden wird Ihre Agentur informiert. Sie können Antworten danach weiter ändern."
     },
     "thanks": {
       "title": "Danke",
@@ -160,7 +174,15 @@
       "submitted": "Abgesendet am {date}",
       "book": "Kick-off-Gespräch buchen",
       "edit": "Meine Antworten bearbeiten",
-      "editNote": "Sie können Antworten jederzeit ändern. Ihre Agentur wird informiert."
+      "editNote": "Sie können Antworten jederzeit ändern. Ihre Agentur wird informiert.",
+      "titleName": "Danke {name}, das ist alles, was wir brauchen",
+      "next": {
+        "title": "Wie es weitergeht",
+        "step1": "Wir lesen Ihre Antworten.",
+        "step2": "Wir bereiten Ihre Strategie und Skripte vor.",
+        "step3": "Wir teilen sie hier, damit Sie sie freigeben können."
+      },
+      "home": "Zur Startseite des Portals"
     },
     "conflict": {
       "title": "Jemand hat diese Antwort geändert",
@@ -179,6 +201,44 @@
       "edit": "Antworten bearbeiten"
     },
     "answeredByYou": "Von dir beantwortet",
-    "answeredByFormer": "Von einem ehemaligen Mitglied beantwortet"
+    "answeredByFormer": "Von einem ehemaligen Mitglied beantwortet",
+    "pageHeading": "Erzählen Sie uns von {brand}",
+    "promise": "Das dauert etwa 20 Minuten. Ihre Antworten werden laufend gespeichert, Sie können also jederzeit aufhören und später weitermachen.",
+    "nextNamed": "Weiter: {name}",
+    "shared": {
+      "title": "Mit Ihrem Team geteilt",
+      "body": "Ihre Kolleginnen und Kollegen können diesen Fragebogen öffnen und Antworten ergänzen.",
+      "open": "Team öffnen"
+    },
+    "goalSub": {
+      "sales": "Verkaufen Sie mehr von dem, was Sie schon anbieten",
+      "new_customers": "Erreichen Sie Menschen, die noch nicht bei Ihnen gekauft haben",
+      "app_installs": "Bringen Sie Ihre App auf mehr Handys",
+      "brand_awareness": "Machen Sie Ihre Marke bekannter"
+    }
+  },
+  "team": {
+    "title": "Team",
+    "intro": "Personen bei {brand}, die dieses Portal nutzen können.",
+    "name": "Name",
+    "email": "E-Mail-Adresse",
+    "you": "Sie",
+    "state": {
+      "invited": "Eingeladen",
+      "active": "Aktiv"
+    },
+    "invite": {
+      "title": "Kollegen einladen",
+      "body": "Sie erhalten eine E-Mail mit einem Link zu diesem Portal.",
+      "send": "Einladung senden",
+      "sent": "Einladung gesendet."
+    },
+    "err": {
+      "invalid": "Prüfen Sie Name und E-Mail-Adresse.",
+      "full": "Ihr Team ist voll. Bitten Sie Ihre Agentur, weitere Personen hinzuzufügen.",
+      "limit": "Sie haben das heutige Limit für Einladungen erreicht. Versuchen Sie es morgen erneut.",
+      "cannot": "Diese Person kann nicht hinzugefügt werden.",
+      "generic": "Die Einladung konnte nicht gesendet werden. Versuchen Sie es erneut."
+    }
   }
 }

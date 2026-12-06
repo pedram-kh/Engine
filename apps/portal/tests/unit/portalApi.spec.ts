@@ -67,3 +67,26 @@ describe('portalApi', () => {
     await expect(portalApi.signOut()).resolves.toBeUndefined()
   })
 })
+
+describe('PL-6X.2 the waves read tells whether the onboarding features are on', () => {
+  const reply = (header: string | null): Response =>
+    new Response(JSON.stringify({ data: [] }), {
+      status: 200,
+      headers: header === null ? {} : { 'X-Portal-Features': header },
+    })
+
+  it('the header sets the flag; no header clears it; no other request is made', async () => {
+    const { loadWaves } = await import('@/api/portalApi')
+    const { session } = await import('@/stores/session')
+    const fetchMock = vi.fn()
+    vi.stubGlobal('fetch', fetchMock)
+    fetchMock.mockResolvedValueOnce(reply('onboarding'))
+    await loadWaves()
+    expect(session.onboarding).toBe(true)
+    fetchMock.mockResolvedValueOnce(reply(null))
+    await loadWaves()
+    expect(session.onboarding).toBe(false)
+    expect(fetchMock).toHaveBeenCalledTimes(2)
+    vi.unstubAllGlobals()
+  })
+})

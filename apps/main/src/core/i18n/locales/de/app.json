@@ -3073,7 +3073,10 @@
         "actionFailed": "Das hat nicht geklappt. Versuche es erneut.",
         "loadFailed": "Die Liste konnte nicht geladen werden."
       },
-      "noAddress": "Auf diesem Server ist keine Portal-Adresse eingerichtet, daher kann der Link nicht kopiert und keine Einladung per E-Mail gesendet werden. Bitte die Person, die den Server betreibt, die Adresse einzurichten."
+      "noAddress": "Auf diesem Server ist keine Portal-Adresse eingerichtet, daher kann der Link nicht kopiert und keine Einladung per E-Mail gesendet werden. Bitte die Person, die den Server betreibt, die Adresse einzurichten.",
+      "addedByClient": "Vom Kunden hinzugefügt",
+      "invitedBy": "Eingeladen von {name}",
+      "invitedByFormer": "Eingeladen von einem früheren Kundenkontakt"
     },
     "clientShare": {
       "title": "Mit dem Kunden teilen",

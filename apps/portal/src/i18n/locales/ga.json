@@ -28,7 +28,8 @@
     "brandPortal": "Tairseach {name}",
     "home": "Baile",
     "signOut": "Sínigh amach",
-    "strategy": "Straitéis agus scripteanna"
+    "strategy": "Straitéis agus scripteanna",
+    "team": "Foireann"
   },
   "home": {
     "heading": "Fáilte, {name}",
@@ -37,7 +38,19 @@
     "waves": "Roinnte leat",
     "open": "Oscail",
     "sharedOn": "Roinnte ar {date}",
-    "markets": "Margaí: {names}"
+    "markets": "Margaí: {names}",
+    "needs": {
+      "title": "Cad atá uait uait",
+      "qOpen": "Críochnaigh an ceistiúchán ionduchtúcháin",
+      "qCheck": "Seiceáil do chuid freagraí agus seol chuig d'ghníomhaireacht iad",
+      "approvals": "{count} ag fanacht le do cheadú",
+      "review": "Athbhreithnigh",
+      "kickoff": "Cuir áit in áirithe don ghlao tosaithe",
+      "kickoffBody": "Roghnaigh am a oireann duit féin agus do d'ghníomhaireacht.",
+      "kickoffOpen": "Cuir am in áirithe",
+      "nothing": "Níl aon rud uait faoi láthair.",
+      "nothingBody": "Nuair a bheidh rud éigin uait ó do ghníomhaireacht, taispeánfar anseo é."
+    }
   },
   "unavailable": {
     "heading": "Níl an leathanach seo ar fáil",
@@ -152,7 +165,8 @@
       "submit": "Seol",
       "submitAnyway": "Seol le freagraí ar iarraidh",
       "keepEditing": "Lean ort ag cur in eagar",
-      "failed": "Níorbh fhéidir an ceistneoir a sheoladh. Bain triail eile as."
+      "failed": "Níorbh fhéidir an ceistneoir a sheoladh. Bain triail eile as.",
+      "info": "Nuair a chuireann tú isteach, cuirtear do ghníomhaireacht ar an eolas. Is féidir leat freagraí a athrú ina dhiaidh sin."
     },
     "thanks": {
       "title": "Go raibh maith agat",
@@ -160,7 +174,15 @@
       "submitted": "Seolta ar {date}",
       "book": "Cuir glao tosaigh in áirithe",
       "edit": "Cuir mo fhreagraí in eagar",
-      "editNote": "Is féidir leat freagraí a athrú am ar bith. Cuirtear do ghníomhaireacht ar an eolas."
+      "editNote": "Is féidir leat freagraí a athrú am ar bith. Cuirtear do ghníomhaireacht ar an eolas.",
+      "titleName": "Go raibh maith agat {name}, sin gach rud atá uainn",
+      "next": {
+        "title": "Cad a tharlóidh ansin",
+        "step1": "Léimid do chuid freagraí.",
+        "step2": "Ullmhaímid do straitéis agus do script.",
+        "step3": "Roinnimid anseo iad le go gceadóidh tú iad."
+      },
+      "home": "Téigh go leathanach baile na tairsí"
     },
     "conflict": {
       "title": "D'athraigh duine éigin an freagra seo",
@@ -179,6 +201,44 @@
       "edit": "Cuir freagraí in eagar"
     },
     "answeredByYou": "Tú a d'fhreagair",
-    "answeredByFormer": "Fhreagair iar-chomhalta"
+    "answeredByFormer": "Fhreagair iar-chomhalta",
+    "pageHeading": "Inis dúinn faoi {brand}",
+    "promise": "Tógann sé thart ar 20 nóiméad. Sábhálfar do chuid freagraí de réir a chéile, mar sin is féidir leat stopadh agus teacht ar ais.",
+    "nextNamed": "Ar aghaidh: {name}",
+    "shared": {
+      "title": "Roinnte le do fhoireann",
+      "body": "Is féidir le do chomhghleacaithe an ceistiúchán seo a oscailt agus freagraí a chur leis.",
+      "open": "Oscail Foireann"
+    },
+    "goalSub": {
+      "sales": "Díol níos mó den rud a thairgeann tú cheana",
+      "new_customers": "Bain amach daoine nár cheannaigh uait go fóill",
+      "app_installs": "Faigh d'aip ar níos mó fón",
+      "brand_awareness": "Cuir níos mó daoine ag aithint do bhranda"
+    }
+  },
+  "team": {
+    "title": "Foireann",
+    "intro": "Daoine ag {brand} atá in ann an tairseach seo a úsáid.",
+    "name": "Ainm",
+    "email": "Seoladh ríomhphoist",
+    "you": "Tusa",
+    "state": {
+      "invited": "Tugtha cuireadh",
+      "active": "Gníomhach"
+    },
+    "invite": {
+      "title": "Tabhair cuireadh do chomhghleacaí",
+      "body": "Gheobhaidh sé ríomhphost le nasc chuig an tairseach seo.",
+      "send": "Seol cuireadh",
+      "sent": "Cuireadh seolta."
+    },
+    "err": {
+      "invalid": "Seiceáil an t-ainm agus an seoladh ríomhphoist.",
+      "full": "Tá do fhoireann lán. Iarr ar d'ghníomhaireacht níos mó daoine a chur leis.",
+      "limit": "Tá teorainn na gcuiridh inniu bainte amach agat. Bain triail eile as amárach.",
+      "cannot": "Ní féidir an duine sin a chur leis.",
+      "generic": "Níorbh fhéidir an cuireadh a sheoladh. Bain triail eile as."
+    }
   }
 }

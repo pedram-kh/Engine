@@ -3073,7 +3073,10 @@
         "actionFailed": "Se ei onnistunut. Yritä uudelleen.",
         "loadFailed": "Luetteloa ei voitu ladata."
       },
-      "noAddress": "Tälle palvelimelle ei ole asetettu portaalin osoitetta, joten linkkiä ei voi kopioida eikä kutsuja lähettää sähköpostilla. Pyydä palvelimen ylläpitäjää asettamaan se."
+      "noAddress": "Tälle palvelimelle ei ole asetettu portaalin osoitetta, joten linkkiä ei voi kopioida eikä kutsuja lähettää sähköpostilla. Pyydä palvelimen ylläpitäjää asettamaan se.",
+      "addedByClient": "Asiakkaan lisäämä",
+      "invitedBy": "Kutsunut {name}",
+      "invitedByFormer": "Kutsunut asiakkaan entinen yhteyshenkilö"
     },
     "clientShare": {
       "title": "Jaa asiakkaalle",

@@ -3073,7 +3073,10 @@
         "actionFailed": "To się nie udało. Spróbuj ponownie.",
         "loadFailed": "Nie udało się wczytać listy."
       },
-      "noAddress": "Na tym serwerze nie ustawiono adresu portalu, więc nie można skopiować linku ani wysłać zaproszeń e-mailem. Poproś osobę zarządzającą serwerem o jego ustawienie."
+      "noAddress": "Na tym serwerze nie ustawiono adresu portalu, więc nie można skopiować linku ani wysłać zaproszeń e-mailem. Poproś osobę zarządzającą serwerem o jego ustawienie.",
+      "addedByClient": "Dodany przez klienta",
+      "invitedBy": "Zaprosił(a): {name}",
+      "invitedByFormer": "Zaprosił były kontakt klienta"
     },
     "clientShare": {
       "title": "Udostępnij klientowi",

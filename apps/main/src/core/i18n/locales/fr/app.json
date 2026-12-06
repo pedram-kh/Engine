@@ -3073,7 +3073,10 @@
         "actionFailed": "Cela n'a pas fonctionné. Réessayez.",
         "loadFailed": "La liste n'a pas pu être chargée."
       },
-      "noAddress": "Aucune adresse de portail n’est configurée sur ce serveur : le lien ne peut pas être copié ni les invitations envoyées par e-mail. Demandez à la personne qui gère le serveur de la définir."
+      "noAddress": "Aucune adresse de portail n’est configurée sur ce serveur : le lien ne peut pas être copié ni les invitations envoyées par e-mail. Demandez à la personne qui gère le serveur de la définir.",
+      "addedByClient": "Ajouté par le client",
+      "invitedBy": "Invité par {name}",
+      "invitedByFormer": "Invité par un ancien contact du client"
     },
     "clientShare": {
       "title": "Partager avec le client",

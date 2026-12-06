@@ -3073,7 +3073,10 @@
         "actionFailed": "Nepavyko. Bandykite dar kartą.",
         "loadFailed": "Nepavyko įkelti sąrašo."
       },
-      "noAddress": "Šiame serveryje nenustatytas portalo adresas, todėl nuorodos nukopijuoti ir kvietimų el. paštu išsiųsti negalima. Paprašykite serverio administratoriaus jį nustatyti."
+      "noAddress": "Šiame serveryje nenustatytas portalo adresas, todėl nuorodos nukopijuoti ir kvietimų el. paštu išsiųsti negalima. Paprašykite serverio administratoriaus jį nustatyti.",
+      "addedByClient": "Pridėjo klientas",
+      "invitedBy": "Pakvietė {name}",
+      "invitedByFormer": "Pakvietė buvęs kliento kontaktas"
     },
     "clientShare": {
       "title": "Dalytis su klientu",

@@ -28,7 +28,8 @@
     "brandPortal": "{name} portalas",
     "home": "Pradžia",
     "signOut": "Atsijungti",
-    "strategy": "Strategija ir scenarijai"
+    "strategy": "Strategija ir scenarijai",
+    "team": "Komanda"
   },
   "home": {
     "heading": "Sveiki, {name}",
@@ -37,7 +38,19 @@
     "waves": "Pasidalinta su jumis",
     "open": "Atidaryti",
     "sharedOn": "Pasidalinta {date}",
-    "markets": "Rinkos: {names}"
+    "markets": "Rinkos: {names}",
+    "needs": {
+      "title": "Kas laukia jūsų",
+      "qOpen": "Užbaikite įvadinę anketą",
+      "qCheck": "Peržiūrėkite atsakymus ir išsiųskite juos agentūrai",
+      "approvals": "{count} laukia jūsų patvirtinimo",
+      "review": "Peržiūrėti",
+      "kickoff": "Užsisakykite pradžios skambutį",
+      "kickoffBody": "Pasirinkite laiką, tinkantį jums ir agentūrai.",
+      "kickoffOpen": "Rezervuoti laiką",
+      "nothing": "Šiuo metu jūsų niekas nelaukia.",
+      "nothingBody": "Kai agentūrai ko nors prireiks, tai bus rodoma čia."
+    }
   },
   "unavailable": {
     "heading": "Šis puslapis nepasiekiamas",
@@ -152,7 +165,8 @@
       "submit": "Pateikti",
       "submitAnyway": "Pateikti su trūkstamais atsakymais",
       "keepEditing": "Tęsti redagavimą",
-      "failed": "Anketos nepavyko pateikti. Bandykite dar kartą."
+      "failed": "Anketos nepavyko pateikti. Bandykite dar kartą.",
+      "info": "Kai pateiksite, agentūra gaus pranešimą. Atsakymus vėliau vis tiek galėsite keisti."
     },
     "thanks": {
       "title": "Ačiū",
@@ -160,7 +174,15 @@
       "submitted": "Pateikta {date}",
       "book": "Rezervuoti pradžios skambutį",
       "edit": "Redaguoti mano atsakymus",
-      "editNote": "Atsakymus galite keisti bet kada. Jūsų agentūra informuojama."
+      "editNote": "Atsakymus galite keisti bet kada. Jūsų agentūra informuojama.",
+      "titleName": "Ačiū, {name}, to ir reikėjo",
+      "next": {
+        "title": "Kas bus toliau",
+        "step1": "Perskaitysime jūsų atsakymus.",
+        "step2": "Parengsime jūsų strategiją ir scenarijus.",
+        "step3": "Pasidalinsime jais čia, kad galėtumėte patvirtinti."
+      },
+      "home": "Eiti į portalo pradžią"
     },
     "conflict": {
       "title": "Kažkas pakeitė šį atsakymą",
@@ -179,6 +201,44 @@
       "edit": "Redaguoti atsakymus"
     },
     "answeredByYou": "Atsakėte jūs",
-    "answeredByFormer": "Atsakė buvęs narys"
+    "answeredByFormer": "Atsakė buvęs narys",
+    "pageHeading": "Papasakokite apie {brand}",
+    "promise": "Tai užtrunka apie 20 minučių. Atsakymai įrašomi jums rašant, todėl galite sustoti ir grįžti vėliau.",
+    "nextNamed": "Toliau: {name}",
+    "shared": {
+      "title": "Bendrinama su jūsų komanda",
+      "body": "Jūsų kolegos gali atidaryti šią anketą ir pridėti atsakymų.",
+      "open": "Atidaryti Komandą"
+    },
+    "goalSub": {
+      "sales": "Parduokite daugiau to, ką jau siūlote",
+      "new_customers": "Pasiekite žmones, kurie dar nieko iš jūsų nepirko",
+      "app_installs": "Pasiekite daugiau telefonų su savo programėle",
+      "brand_awareness": "Padarykite, kad jūsų prekės ženklą pažintų daugiau žmonių"
+    }
+  },
+  "team": {
+    "title": "Komanda",
+    "intro": "{brand} žmonės, galintys naudotis šiuo portalu.",
+    "name": "Vardas",
+    "email": "El. pašto adresas",
+    "you": "Jūs",
+    "state": {
+      "invited": "Pakviestas",
+      "active": "Aktyvus"
+    },
+    "invite": {
+      "title": "Pakvieskite kolegą",
+      "body": "Jis gaus el. laišką su nuoroda į šį portalą.",
+      "send": "Siųsti kvietimą",
+      "sent": "Kvietimas išsiųstas."
+    },
+    "err": {
+      "invalid": "Patikrinkite vardą ir el. pašto adresą.",
+      "full": "Jūsų komanda pilna. Paprašykite agentūros pridėti daugiau žmonių.",
+      "limit": "Pasiekėte šiandienos kvietimų limitą. Bandykite rytoj.",
+      "cannot": "Šio asmens pridėti negalima.",
+      "generic": "Nepavyko išsiųsti kvietimo. Bandykite dar kartą."
+    }
   }
 }

@@ -3073,7 +3073,10 @@
         "actionFailed": "Neizdevās. Mēģiniet vēlreiz.",
         "loadFailed": "Sarakstu neizdevās ielādēt."
       },
-      "noAddress": "Šajā serverī nav iestatīta portāla adrese, tāpēc saiti nevar nokopēt un ielūgumus nevar nosūtīt pa e-pastu. Lūdziet servera pārvaldniekam to iestatīt."
+      "noAddress": "Šajā serverī nav iestatīta portāla adrese, tāpēc saiti nevar nokopēt un ielūgumus nevar nosūtīt pa e-pastu. Lūdziet servera pārvaldniekam to iestatīt.",
+      "addedByClient": "Pievienoja klients",
+      "invitedBy": "Uzaicināja {name}",
+      "invitedByFormer": "Uzaicināja bijušais klienta kontakts"
     },
     "clientShare": {
       "title": "Kopīgot ar klientu",

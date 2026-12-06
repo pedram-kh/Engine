@@ -28,7 +28,8 @@
     "brandPortal": "{name}s portal",
     "home": "Hem",
     "signOut": "Logga ut",
-    "strategy": "Strategi och manus"
+    "strategy": "Strategi och manus",
+    "team": "Team"
   },
   "home": {
     "heading": "Välkommen, {name}",
@@ -37,7 +38,19 @@
     "waves": "Delat med dig",
     "open": "Öppna",
     "sharedOn": "Delat {date}",
-    "markets": "Marknader: {names}"
+    "markets": "Marknader: {names}",
+    "needs": {
+      "title": "Vad som behöver dig",
+      "qOpen": "Slutför introduktionsformuläret",
+      "qCheck": "Granska dina svar och skicka dem till din byrå",
+      "approvals": "{count} väntar på ditt godkännande",
+      "review": "Granska",
+      "kickoff": "Boka ditt startsamtal",
+      "kickoffBody": "Välj en tid som passar dig och din byrå.",
+      "kickoffOpen": "Boka en tid",
+      "nothing": "Inget behöver dig just nu.",
+      "nothingBody": "När din byrå behöver något av dig visas det här."
+    }
   },
   "unavailable": {
     "heading": "Den här sidan är inte tillgänglig",
@@ -152,7 +165,8 @@
       "submit": "Skicka in",
       "submitAnyway": "Skicka in med svar som saknas",
       "keepEditing": "Fortsätt redigera",
-      "failed": "Formuläret kunde inte skickas in. Försök igen."
+      "failed": "Formuläret kunde inte skickas in. Försök igen.",
+      "info": "När du skickar in får din byrå besked. Du kan fortfarande ändra svar efteråt."
     },
     "thanks": {
       "title": "Tack",
@@ -160,7 +174,15 @@
       "submitted": "Inskickat {date}",
       "book": "Boka startsamtal",
       "edit": "Redigera mina svar",
-      "editNote": "Du kan ändra svar när som helst. Din byrå meddelas."
+      "editNote": "Du kan ändra svar när som helst. Din byrå meddelas.",
+      "titleName": "Tack {name}, det är allt vi behöver",
+      "next": {
+        "title": "Vad händer sedan",
+        "step1": "Vi läser dina svar.",
+        "step2": "Vi förbereder din strategi och dina manus.",
+        "step3": "Vi delar dem här så att du kan godkänna dem."
+      },
+      "home": "Gå till portalens startsida"
     },
     "conflict": {
       "title": "Någon ändrade det här svaret",
@@ -179,6 +201,44 @@
       "edit": "Redigera svar"
     },
     "answeredByYou": "Besvarat av dig",
-    "answeredByFormer": "Besvarat av en tidigare medlem"
+    "answeredByFormer": "Besvarat av en tidigare medlem",
+    "pageHeading": "Berätta om {brand}",
+    "promise": "Det tar cirka 20 minuter. Dina svar sparas hela tiden, så du kan avbryta och komma tillbaka.",
+    "nextNamed": "Nästa: {name}",
+    "shared": {
+      "title": "Delat med ditt team",
+      "body": "Dina kollegor kan öppna det här formuläret och lägga till svar.",
+      "open": "Öppna Team"
+    },
+    "goalSub": {
+      "sales": "Sälj mer av det du redan erbjuder",
+      "new_customers": "Nå människor som ännu inte har köpt av dig",
+      "app_installs": "Få din app på fler telefoner",
+      "brand_awareness": "Få fler att känna till ditt varumärke"
+    }
+  },
+  "team": {
+    "title": "Team",
+    "intro": "Personer på {brand} som kan använda den här portalen.",
+    "name": "Namn",
+    "email": "E-postadress",
+    "you": "Du",
+    "state": {
+      "invited": "Inbjuden",
+      "active": "Aktiv"
+    },
+    "invite": {
+      "title": "Bjud in en kollega",
+      "body": "De får ett e-postmeddelande med en länk till den här portalen.",
+      "send": "Skicka inbjudan",
+      "sent": "Inbjudan skickad."
+    },
+    "err": {
+      "invalid": "Kontrollera namnet och e-postadressen.",
+      "full": "Ditt team är fullt. Be din byrå lägga till fler personer.",
+      "limit": "Du har nått dagens gräns för inbjudningar. Försök igen i morgon.",
+      "cannot": "Den personen kan inte läggas till.",
+      "generic": "Inbjudan kunde inte skickas. Försök igen."
+    }
   }
 }

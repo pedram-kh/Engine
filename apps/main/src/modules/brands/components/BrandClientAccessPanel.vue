@@ -29,6 +29,15 @@ const props = defineProps<{
 const { t, locale } = useI18n()
 
 const people = ref<ClientPersonResource[]>([])
+
+/** PL-6X.2: `[]` for everyone the agency added; one entry for a person a client added, with the inviter's name from the same list, or "former". */
+function addedBy(p: ClientPersonResource): { name: string; former: boolean }[] {
+  if (p.attributes.added_by_client !== true) return []
+  const by = people.value.find((x) => x.id === p.attributes.invited_by)
+  return [
+    by === undefined ? { name: '', former: true } : { name: by.attributes.name, former: false },
+  ]
+}
 const portalUrl = ref<string | null>(null)
 const loading = ref(true)
 const error = ref<string | null>(null)
@@ -263,6 +272,22 @@ defineExpose({ load })
           </div>
           <div class="text-caption text-medium-emphasis client-access__email">
             {{ p.attributes.email }}
+          </div>
+          <!-- PL-6X.2: a zero-or-one list (no `v-if`), so with the flag off (no key in the payload) the row gains no node, not even a comment. -->
+          <div
+            v-for="by in addedBy(p)"
+            :key="by.name"
+            class="client-access__added"
+            data-test="client-access-added-by-client"
+          >
+            <span class="client-access__badge" data-test="client-access-badge">{{
+              t('app.clientAccess.addedByClient')
+            }}</span>
+            <span class="text-caption text-medium-emphasis" data-test="client-access-invited-by">{{
+              by.former
+                ? t('app.clientAccess.invitedByFormer')
+                : t('app.clientAccess.invitedBy', { name: by.name })
+            }}</span>
           </div>
         </div>
         <AgencyStatusPill
@@ -527,5 +552,20 @@ defineExpose({ load })
     justify-content: start;
     justify-items: start;
   }
+}
+.client-access__added {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  margin-top: 4px;
+}
+.client-access__badge {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, rgb(var(--v-theme-info)) 16%, transparent);
+  color: rgb(var(--v-theme-info));
+  font-size: 12px;
+  font-weight: 600;
 }
 </style>

@@ -28,7 +28,8 @@
     "brandPortal": "{name} portal",
     "home": "Home",
     "signOut": "Sign out",
-    "strategy": "Strategy & scripts"
+    "strategy": "Strategy & scripts",
+    "team": "Team"
   },
   "home": {
     "heading": "Welcome, {name}",
@@ -37,7 +38,19 @@
     "waves": "Shared with you",
     "open": "Open",
     "sharedOn": "Shared {date}",
-    "markets": "Markets: {names}"
+    "markets": "Markets: {names}",
+    "needs": {
+      "title": "What needs you",
+      "qOpen": "Finish the onboarding questionnaire",
+      "qCheck": "Check your answers and send them to your agency",
+      "approvals": "{count} waiting for your approval",
+      "review": "Review",
+      "kickoff": "Book your kick-off call",
+      "kickoffBody": "Pick a time that suits you and your agency.",
+      "kickoffOpen": "Book a time",
+      "nothing": "Nothing needs you right now.",
+      "nothingBody": "When your agency needs something from you, it will show here."
+    }
   },
   "unavailable": {
     "heading": "This page is not available",
@@ -152,7 +165,8 @@
       "submit": "Submit",
       "submitAnyway": "Submit with answers missing",
       "keepEditing": "Keep editing",
-      "failed": "The questionnaire could not be submitted. Try again."
+      "failed": "The questionnaire could not be submitted. Try again.",
+      "info": "When you submit, your agency is told. You can still change answers afterwards."
     },
     "thanks": {
       "title": "Thanks",
@@ -160,7 +174,15 @@
       "submitted": "Submitted on {date}",
       "book": "Book kick-off call",
       "edit": "Edit my answers",
-      "editNote": "You can change answers at any time. Your agency is told when you do."
+      "editNote": "You can change answers at any time. Your agency is told when you do.",
+      "titleName": "Thanks {name}, that's everything we need",
+      "next": {
+        "title": "What happens next",
+        "step1": "We read your answers.",
+        "step2": "We prepare your strategy and scripts.",
+        "step3": "We share them here for you to approve."
+      },
+      "home": "Go to portal home"
     },
     "conflict": {
       "title": "Someone changed this answer",
@@ -179,6 +201,44 @@
       "edit": "Edit answers"
     },
     "answeredByYou": "Answered by you",
-    "answeredByFormer": "Answered by a former member"
+    "answeredByFormer": "Answered by a former member",
+    "pageHeading": "Tell us about {brand}",
+    "promise": "It takes about 20 minutes. Your answers save as you go, so you can stop and come back.",
+    "nextNamed": "Next: {name}",
+    "shared": {
+      "title": "Shared with your team",
+      "body": "Your colleagues can open this questionnaire and add answers.",
+      "open": "Open Team"
+    },
+    "goalSub": {
+      "sales": "Sell more of what you already offer",
+      "new_customers": "Reach people who have not bought from you yet",
+      "app_installs": "Get your app on more phones",
+      "brand_awareness": "Get more people to know your brand"
+    }
+  },
+  "team": {
+    "title": "Team",
+    "intro": "People at {brand} who can use this portal.",
+    "name": "Name",
+    "email": "Email address",
+    "you": "You",
+    "state": {
+      "invited": "Invited",
+      "active": "Active"
+    },
+    "invite": {
+      "title": "Invite a colleague",
+      "body": "They get an email with a link to this portal.",
+      "send": "Send invitation",
+      "sent": "Invitation sent."
+    },
+    "err": {
+      "invalid": "Check the name and the email address.",
+      "full": "Your team is full. Ask your agency to add more people.",
+      "limit": "You have reached today's limit for invitations. Try again tomorrow.",
+      "cannot": "That person cannot be added.",
+      "generic": "The invitation could not be sent. Try again."
+    }
   }
 }

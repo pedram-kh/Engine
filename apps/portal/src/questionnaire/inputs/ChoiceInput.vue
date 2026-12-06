@@ -70,14 +70,25 @@ function setOther(e: Event): void {
         :key="o"
         type="button"
         class="qn-chip"
-        :class="{ 'qn-chip--on': value.choice.includes(o) }"
+        :class="{
+          'qn-chip--on': value.choice.includes(o),
+          'qn-chip--card': def.key === 'goal_primary',
+        }"
         :aria-pressed="value.choice.includes(o) ? 'true' : 'false'"
         :disabled="multi && full && !value.choice.includes(o)"
         :data-test="`q-${def.key}-opt-${o}`"
         @click="toggle(o)"
       >
         <span v-if="value.choice.includes(o)" class="mdi mdi-check" aria-hidden="true" />
-        {{ t(`cv.q.opt.${def.key}.${o}`) }}
+        <span class="qn-chip__text">
+          {{ t(`cv.q.opt.${def.key}.${o}`) }}
+          <span
+            v-if="def.key === 'goal_primary'"
+            class="qn-chip__sub"
+            :data-test="`q-${def.key}-sub-${o}`"
+            >{{ t(`q.goalSub.${o}`) }}</span
+          >
+        </span>
       </button>
       <span v-if="limited" class="qn-choice__count" :data-test="`q-${def.key}-count`">{{
         t('q.selected', { n: picked, max: def.max })
@@ -121,6 +132,15 @@ function setOther(e: Event): void {
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
+}
+.qn-chip__text {
+  display: grid;
+  text-align: start;
+}
+.qn-chip__sub {
+  font-size: 12px;
+  font-weight: 400;
+  color: rgb(var(--v-theme-on-surface-variant));
 }
 .qn-choice__count {
   margin-left: auto;

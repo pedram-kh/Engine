@@ -3073,7 +3073,10 @@
         "actionFailed": "Dat is niet gelukt. Probeer het opnieuw.",
         "loadFailed": "De lijst kon niet worden geladen."
       },
-      "noAddress": "Er is geen portaaladres ingesteld op deze server, dus de link kan niet worden gekopieerd en uitnodigingen kunnen niet worden gemaild. Vraag wie de server beheert om het in te stellen."
+      "noAddress": "Er is geen portaaladres ingesteld op deze server, dus de link kan niet worden gekopieerd en uitnodigingen kunnen niet worden gemaild. Vraag wie de server beheert om het in te stellen.",
+      "addedByClient": "Toegevoegd door klant",
+      "invitedBy": "Uitgenodigd door {name}",
+      "invitedByFormer": "Uitgenodigd door een voormalig klantcontact"
     },
     "clientShare": {
       "title": "Delen met de klant",
