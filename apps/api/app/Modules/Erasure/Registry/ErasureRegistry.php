@@ -511,6 +511,16 @@ final class ErasureRegistry
             'brand_questionnaire_uploads' => new TableRule(Disposition::NotApplicable, 'A Client file being sent in parts (PL-6X.1): the object key (ulids), a state, a size and the name the sender\'s machine gave the file. Swept when abandoned.', [], [], null, [
                 'original_filename' => 'A file name as the sender\'s machine named it; may name a person. Tech-debt 48.',
             ]),
+            // PL-6X.2: Home, Files and Team for the brand's people. No client-person data of its own: ids, states and dates (plus one agency-typed title).
+            'client_person_inviters' => new TableRule(Disposition::NotApplicable, 'Who invited whom (PL-6X.2): a row exists only for a person another client person added (the "Added by client" mark). The invitee\'s row goes with the invitee (ON DELETE CASCADE); the inviter column is set null when the inviter is deleted. Ids and a date.'),
+            'file_requests' => new TableRule(Disposition::NotApplicable, 'A file the agency asks the brand\'s people for (PL-6X.2): a short title an agency user typed, a state and dates. No client-person data. Kept after a person is deleted.', ['requested_by_user_id', 'withdrawn_by_user_id'], [], null, [
+                'title' => 'A short text an agency user typed about what is needed; may name a person. Tech-debt 48. Never in a mail, an audit row or a notification.',
+            ]),
+            'brand_client_files' => new TableRule(Disposition::NotApplicable, 'This Client file was sent by the brand\'s own people, and the request it answers (PL-6X.2): ids only. The uploader is set null on Delete person ("a former client contact"); the file and its name stay (the file belongs to the brand, ruling 13).'),
+            'client_file_uploads' => new TableRule(Disposition::NotApplicable, 'A Files-page upload in parts (PL-6X.2): the object key (ulids), a state, a size and the name the sender\'s machine gave the file. Swept when abandoned.', [], [], null, [
+                'original_filename' => 'A file name as the sender\'s machine named it; may name a person. Tech-debt 48.',
+            ]),
+            'brand_client_activity_marks' => new TableRule(Disposition::NotApplicable, 'When an agency user was last told in the bell about a brand\'s client file uploads (PL-6X.2): ids and dates. No text.', ['user_id']),
             'brand_questionnaire_comments' => new TableRule(Disposition::NotApplicable, 'A comment on one question of the questionnaire (PL-6X.1, a sibling of `wave_client_comments`): plain text by a client person or an agency user. Deleting a client person KEEPS the text and nulls the identity (the same ruling as PL-5.1, residual risk on the merge checklist); an admin can remove the text of one comment.', ['author_user_id', 'resolved_by_user_id', 'text_removed_by_user_id'], [], null, [
                 'body' => 'Free text a client person or an agency user typed; may name a person. Kept after a person is deleted; an admin can remove it. Tech-debt 48.',
             ]),
