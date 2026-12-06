@@ -137,11 +137,27 @@ export function testAddress(prefix: string): string {
   return `${prefix}.${tag()}@example.test`
 }
 
+/** The same, for a Mailpit catcher (a developer's machine may run that instead of MailHog): its search answers newest first too. */
+async function mailpitMailsTo(request: APIRequestContext, address: string): Promise<string[]> {
+  const found = await request.get(
+    `${MAIL_API}/api/v1/search?query=${encodeURIComponent(`to:${address}`)}&limit=50`,
+  )
+  const list = (await found.json()) as { messages: Array<{ ID: string }> }
+  const out: string[] = []
+  for (const m of list.messages) {
+    const one = await request.get(`${MAIL_API}/api/v1/message/${m.ID}`)
+    // Mailpit's text part draws the code as a heading ("# 123456"); the specs read it as MailHog's flattened body: "Your code is: 123456".
+    out.push(((await one.json()) as { Text: string }).Text.replace(/^#+\s*/gm, ''))
+  }
+  return out
+}
+
 /** All e-mails sent to one address, newest first, as plain text with the quoted-printable wrapping undone. */
 export async function mailsTo(request: APIRequestContext, address: string): Promise<string[]> {
   const res = await request.get(
     `${MAIL_API}/api/v2/search?kind=to&query=${encodeURIComponent(address)}&limit=50`,
   )
+  if (res.status() === 404) return mailpitMailsTo(request, address)
   const json = (await res.json()) as { items: Array<{ Content: { Body: string } }> }
   return json.items.map((m) =>
     m.Content.Body.replace(/=\r?\n/g, '')

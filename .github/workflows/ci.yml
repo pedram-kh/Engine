@@ -1010,6 +1010,28 @@ jobs:
           AWS_USE_PATH_STYLE_ENDPOINT: 'true'
         run: pnpm exec playwright test --config playwright.pl63.config.ts
 
+      # PL-6X.1: the client questionnaire, the agency answers page, the creator's audio and extra files. Its own throwaway database
+      # `pl6x1_e2e` (migrated fresh and seeded by the spec's global setup), the same MinIO bucket, run alone.
+      - name: Create the throwaway database for the PL-6X.1 suite
+        env:
+          PGPASSWORD: catalyst
+        run: psql -h 127.0.0.1 -U catalyst -d catalyst -c "CREATE DATABASE pl6x1_e2e"
+
+      - name: Migrate the PL-6X.1 throwaway database
+        working-directory: apps/api
+        env:
+          DB_DATABASE: pl6x1_e2e
+        run: php artisan migrate --force
+
+      - name: Run Playwright tests (PL-6X.1 questionnaire)
+        working-directory: apps/portal
+        env:
+          DB_DATABASE: pl6x1_e2e
+          CATALYST_PORTAL_API_PORT: '8000'
+          AWS_ENDPOINT_URL: http://127.0.0.1:9000
+          AWS_USE_PATH_STYLE_ENDPOINT: 'true'
+        run: pnpm exec playwright test --config playwright.pl6x1.config.ts
+
       - name: Upload Playwright report
         if: always()
         uses: actions/upload-artifact@v4
