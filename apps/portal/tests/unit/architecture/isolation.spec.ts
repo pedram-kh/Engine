@@ -4,6 +4,8 @@ import path from 'node:path'
 
 import { describe, expect, it } from 'vitest'
 
+import { portalHeaders, STORAGE_ORIGIN_VARIABLE } from '../../../build/portalHeaders'
+
 const ROOT = path.resolve(__dirname, '../../../../..')
 const PORTAL = path.join(ROOT, 'apps/portal')
 
@@ -59,21 +61,20 @@ describe('isolation', () => {
   })
 
   it('no third-party address in the portal source, index.html or headers (only its own origin)', () => {
-    const files = [
-      ...sources(path.join(PORTAL, 'src')),
-      path.join(PORTAL, 'index.html'),
-      path.join(PORTAL, 'public/_headers'),
-    ]
+    const files = [...sources(path.join(PORTAL, 'src')), path.join(PORTAL, 'index.html')]
     const offenders = files.flatMap((f) =>
       [...read(f).matchAll(/https?:\/\/[^\s'"`)]+/g)].map(
         (m) => `${path.relative(ROOT, f)}: ${m[0]}`,
       ),
     )
+    // The headers file is generated (PL-6X.1 Part 0.5): with no storage origin set it names no address at all.
+    const generated = [...portalHeaders('').matchAll(/https?:\/\/[^\s'"`)]+/g)].map((m) => m[0])
     expect(offenders).toEqual([])
+    expect(generated).toEqual([])
   })
 
   it('the headers file sets a CSP with only self, no framing, referrer only to its own site, no sniffing', () => {
-    const h = read(path.join(PORTAL, 'public/_headers'))
+    const h = portalHeaders('')
     expect(h).toMatch(/Content-Security-Policy: default-src 'self'; script-src 'self';/)
     expect(h).toContain("connect-src 'self'")
     // PL-4.2: the pictures are read through the portal's own routes and shown from a `blob:` URL of this page (no address of anyone else).
@@ -85,6 +86,44 @@ describe('isolation', () => {
     expect(h).toContain('Referrer-Policy: same-origin')
     expect(h).toContain('X-Content-Type-Options: nosniff')
     expect(h).not.toMatch(/script-src[^;]*(unsafe-inline|unsafe-eval|https?:)/)
+  })
+
+  // PL-6X.1 Part 0.5: the one thing that differs per environment is the object-store origin the upload parts are sent to.
+  describe(`the storage origin (${STORAGE_ORIGIN_VARIABLE})`, () => {
+    const connect = (h: string): string => /connect-src ([^;]*);/.exec(h)?.[1] ?? ''
+
+    it("empty or unset: connect-src is 'self' only, as before PL-6X.1", () => {
+      expect(connect(portalHeaders(undefined))).toBe("'self'")
+      expect(connect(portalHeaders(''))).toBe("'self'")
+      expect(connect(portalHeaders('   '))).toBe("'self'")
+    })
+
+    it("an origin: connect-src is 'self' plus that one origin, and nothing else in the policy changes", () => {
+      const withOrigin = portalHeaders('https://bucket.example.test/')
+      expect(connect(withOrigin)).toBe("'self' https://bucket.example.test")
+      const strip = (h: string): string =>
+        h.replace(/connect-src [^;]*;/, '').replace(/^#.*$/gm, '')
+      expect(strip(withOrigin)).toBe(strip(portalHeaders('')))
+      // the script, style and frame sources stay 'self' / none
+      expect(withOrigin).toMatch(/script-src 'self';/)
+      expect(withOrigin).toContain("frame-ancestors 'none'")
+    })
+
+    it('a local walk may use plain http on localhost; nothing else may', () => {
+      expect(connect(portalHeaders('http://127.0.0.1:9100'))).toBe("'self' http://127.0.0.1:9100")
+      expect(connect(portalHeaders('http://localhost:9100'))).toBe("'self' http://localhost:9100")
+    })
+
+    it.each([
+      'http://bucket.example.test',
+      'https://bucket.example.test/some/path',
+      'https://*.example.test',
+      'https://user:pw@bucket.example.test',
+      'bucket.example.test',
+      '*',
+    ])('refuses %s rather than loosening the policy', (bad) => {
+      expect(() => portalHeaders(bad)).toThrow(STORAGE_ORIGIN_VARIABLE)
+    })
   })
 
   it('no v-html, no eval, no inline script in the portal', () => {
