@@ -45,5 +45,138 @@
   },
   "language": {
     "label": "Język"
+  },
+  "q": {
+    "title": "Kwestionariusz wdrożeniowy",
+    "unavailable": "Obecnie nie ma dla Ciebie kwestionariusza.",
+    "backHome": "Wróć do strony głównej",
+    "step": "Sekcja {n} z {total}",
+    "also": "Odpowiedział(a) też {names}",
+    "answeredBy": "Odpowiedział(a) {name}",
+    "back": "Wstecz",
+    "next": "Następna sekcja",
+    "toReview": "Sprawdź odpowiedzi",
+    "afterSubmit": "Kwestionariusz został już wysłany. Zmiany zapisują się, a Twoja agencja jest o nich informowana.",
+    "selected": "Wybrano {n} z {max}",
+    "sliderUnset": "Przesuń suwak, aby wybrać",
+    "thisIsOur": "To nasz",
+    "otherLabel": "Inne",
+    "otherPlaceholder": "Coś innego",
+    "figmaHint": "Udostępnij plik Figma adresowi {email}.",
+    "link": {
+      "placeholder": "https://"
+    },
+    "heading": {
+      "upload": "Prześlij",
+      "share": "Udostępnij",
+      "performance": "Dostęp do wyników"
+    },
+    "partner": {
+      "title": "Dodaj Catalyst jako partnera",
+      "body": "W ustawieniach Meta Business dodaj ten identyfikator partnera.",
+      "copy": "Kopiuj",
+      "copied": "Skopiowano"
+    },
+    "people": {
+      "name": "Imię i nazwisko",
+      "role": "Stanowisko",
+      "email": "E-mail",
+      "add": "Dodaj kolejną osobę",
+      "remove": "Usuń tę osobę"
+    },
+    "rows": {
+      "add": {
+        "products": "Dodaj produkt",
+        "usps": "Dodaj USP"
+      },
+      "field": {
+        "products": {
+          "name": "Nazwa produktu",
+          "url_link": "Link do produktu"
+        },
+        "usps": {
+          "title": "USP"
+        }
+      },
+      "objection": "Zastrzeżenie {n}"
+    },
+    "files": {
+      "upload": "Prześlij: {what}",
+      "types": "PDF, Word, Excel, obrazy lub ZIP, do {mb} MB każdy",
+      "uploaded": "Przesłano",
+      "remove": "Usuń {name}",
+      "sending": "Przesyłanie: {name}",
+      "cancel": "Anuluj",
+      "resume": "Przesyłanie pliku {name} nie zostało zakończone. Wybierz ten sam plik ponownie, aby kontynuować.",
+      "discard": "Odrzuć",
+      "refusal": {
+        "tooLarge": "Ten plik jest większy niż {mb} MB.",
+        "empty": "Ten plik jest pusty.",
+        "type": "Ten rodzaj pliku nie jest akceptowany.",
+        "limit": "Możesz tu dodać do {max} plików.",
+        "storage": "Nie udało się wysłać pliku. Sprawdź połączenie i spróbuj ponownie.",
+        "failed": "Coś poszło nie tak. Spróbuj ponownie."
+      }
+    },
+    "error": {
+      "answer_too_long": "Ta odpowiedź jest zbyt długa.",
+      "answer_not_a_choice": "Wybierz jedną z opcji.",
+      "answer_not_a_number": "Wpisz liczbę z dozwolonego zakresu.",
+      "answer_not_a_link": "Wpisz link zaczynający się od https://",
+      "answer_too_many_rows": "Wpisów jest zbyt wiele.",
+      "answer_invalid": "Nie można zapisać tej odpowiedzi. Sprawdź ją i spróbuj ponownie."
+    },
+    "status": {
+      "saving": "Zapisywanie…",
+      "savedSeconds": "Zapisano {n} s temu",
+      "savedMinutes": "Zapisano {n} min temu",
+      "error": "Jeszcze nie zapisano. Spróbujemy ponownie."
+    },
+    "rail": {
+      "label": "Sekcje kwestionariusza",
+      "count": "Odpowiedzi: {done} z {total}",
+      "of": "{done} z {total}",
+      "also": "{names} też odpowiedział(a)",
+      "review": "Sprawdź odpowiedzi"
+    },
+    "review": {
+      "title": "Sprawdź odpowiedzi",
+      "intro": "Przejrzyj wszystko, a potem wyślij. Odpowiedzi można zmienić także później.",
+      "edit": "Edytuj",
+      "complete": "Kompletne",
+      "needs": "Brak odpowiedzi",
+      "skipped": "Pominięte (opcjonalne)",
+      "files": "Pliki: {n}",
+      "missing": "Pytania obowiązkowe bez odpowiedzi: {n}. Możesz wysłać mimo to i uzupełnić je później.",
+      "missingConfirm": "Pytania obowiązkowe wciąż puste: {n}. Wysłać mimo to?",
+      "submit": "Wyślij",
+      "submitAnyway": "Wyślij z brakującymi odpowiedziami",
+      "keepEditing": "Edytuj dalej",
+      "failed": "Nie udało się wysłać kwestionariusza. Spróbuj ponownie."
+    },
+    "thanks": {
+      "title": "Dziękujemy",
+      "body": "Twoja agencja ma Twoje odpowiedzi i się z Tobą skontaktuje.",
+      "submitted": "Wysłano {date}",
+      "book": "Umów rozmowę startową",
+      "edit": "Edytuj moje odpowiedzi",
+      "editNote": "Odpowiedzi możesz zmieniać w każdej chwili. Twoja agencja jest o tym informowana."
+    },
+    "conflict": {
+      "title": "Ktoś zmienił tę odpowiedź",
+      "body": "{name} zmienił(a) tę odpowiedź, gdy pisałeś(-aś). Którą wersję zachować?",
+      "someone": "Ktoś z Twojego zespołu",
+      "you": "Twoja wersja",
+      "empty": "(puste)",
+      "keepMine": "Zachowaj moją",
+      "useTheirs": "Użyj jego/jej"
+    },
+    "home": {
+      "title": "Kwestionariusz wdrożeniowy",
+      "progress": "Odpowiedzi: {done} z {total}",
+      "submitted": "Wysłano",
+      "continue": "Kontynuuj",
+      "edit": "Edytuj odpowiedzi"
+    }
   }
 }

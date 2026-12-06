@@ -45,5 +45,138 @@
   },
   "language": {
     "label": "Taal"
+  },
+  "q": {
+    "title": "Onboardingvragenlijst",
+    "unavailable": "Er is nu geen vragenlijst voor u.",
+    "backHome": "Terug naar Home",
+    "step": "Onderdeel {n} van {total}",
+    "also": "Ook beantwoord door {names}",
+    "answeredBy": "Beantwoord door {name}",
+    "back": "Terug",
+    "next": "Volgend onderdeel",
+    "toReview": "Controleer uw antwoorden",
+    "afterSubmit": "U hebt al verstuurd. Wijzigingen die u nu maakt worden opgeslagen en uw bureau wordt op de hoogte gebracht.",
+    "selected": "{n} van {max} geselecteerd",
+    "sliderUnset": "Verschuif de schuifregelaar om te kiezen",
+    "thisIsOur": "Dit is ons",
+    "otherLabel": "Overig",
+    "otherPlaceholder": "Iets anders",
+    "figmaHint": "Deel het Figma-bestand met {email}.",
+    "link": {
+      "placeholder": "https://"
+    },
+    "heading": {
+      "upload": "Upload alstublieft",
+      "share": "Deel alstublieft",
+      "performance": "Toegang tot prestaties"
+    },
+    "partner": {
+      "title": "Voeg Catalyst toe als partner",
+      "body": "Voeg in uw Meta Business-instellingen dit partner-ID toe.",
+      "copy": "Kopiëren",
+      "copied": "Gekopieerd"
+    },
+    "people": {
+      "name": "Naam",
+      "role": "Functie",
+      "email": "E-mail",
+      "add": "Nog een persoon toevoegen",
+      "remove": "Deze persoon verwijderen"
+    },
+    "rows": {
+      "add": {
+        "products": "Product toevoegen",
+        "usps": "USP toevoegen"
+      },
+      "field": {
+        "products": {
+          "name": "Productnaam",
+          "url_link": "Link naar het product"
+        },
+        "usps": {
+          "title": "USP"
+        }
+      },
+      "objection": "Bezwaar {n}"
+    },
+    "files": {
+      "upload": "{what} uploaden",
+      "types": "PDF, Word, Excel, afbeeldingen of ZIP, elk tot {mb} MB",
+      "uploaded": "Geüpload",
+      "remove": "{name} verwijderen",
+      "sending": "{name} wordt geüpload",
+      "cancel": "Annuleren",
+      "resume": "Het uploaden van {name} is niet afgerond. Kies hetzelfde bestand opnieuw om verder te gaan.",
+      "discard": "Verwerpen",
+      "refusal": {
+        "tooLarge": "Dat bestand is groter dan {mb} MB.",
+        "empty": "Dat bestand is leeg.",
+        "type": "Dit soort bestand wordt niet geaccepteerd.",
+        "limit": "U kunt hier maximaal {max} bestanden toevoegen.",
+        "storage": "Het bestand kon niet worden verzonden. Controleer uw verbinding en probeer het opnieuw.",
+        "failed": "Er ging iets mis. Probeer het opnieuw."
+      }
+    },
+    "error": {
+      "answer_too_long": "Dit antwoord is te lang.",
+      "answer_not_a_choice": "Kies een van de opties.",
+      "answer_not_a_number": "Voer een getal binnen het bereik in.",
+      "answer_not_a_link": "Voer een link in die met https:// begint.",
+      "answer_too_many_rows": "Er zijn te veel items.",
+      "answer_invalid": "Dit antwoord kan niet worden opgeslagen. Controleer het en probeer het opnieuw."
+    },
+    "status": {
+      "saving": "Opslaan…",
+      "savedSeconds": "{n} s geleden opgeslagen",
+      "savedMinutes": "{n} min geleden opgeslagen",
+      "error": "Nog niet opgeslagen. We proberen het opnieuw."
+    },
+    "rail": {
+      "label": "Onderdelen van de vragenlijst",
+      "count": "{done} van {total} beantwoord",
+      "of": "{done} van {total}",
+      "also": "{names} heeft ook geantwoord",
+      "review": "Controleer uw antwoorden"
+    },
+    "review": {
+      "title": "Controleer uw antwoorden",
+      "intro": "Loop alles door en verstuur dan. U kunt antwoorden daarna nog wijzigen.",
+      "edit": "Bewerken",
+      "complete": "Compleet",
+      "needs": "Antwoord nodig",
+      "skipped": "Overgeslagen (optioneel)",
+      "files": "{n} bestanden",
+      "missing": "{n} verplichte vragen hebben nog geen antwoord. U kunt toch versturen en ze later aanvullen.",
+      "missingConfirm": "{n} verplichte vragen zijn nog leeg. Toch versturen?",
+      "submit": "Versturen",
+      "submitAnyway": "Versturen met ontbrekende antwoorden",
+      "keepEditing": "Verder bewerken",
+      "failed": "De vragenlijst kon niet worden verstuurd. Probeer het opnieuw."
+    },
+    "thanks": {
+      "title": "Bedankt",
+      "body": "Uw bureau heeft uw antwoorden en neemt contact met u op.",
+      "submitted": "Verstuurd op {date}",
+      "book": "Kick-offgesprek boeken",
+      "edit": "Mijn antwoorden bewerken",
+      "editNote": "U kunt antwoorden altijd wijzigen. Uw bureau wordt op de hoogte gebracht."
+    },
+    "conflict": {
+      "title": "Iemand heeft dit antwoord gewijzigd",
+      "body": "{name} heeft dit antwoord gewijzigd terwijl u typte. Welke wilt u houden?",
+      "someone": "Iemand uit uw team",
+      "you": "Uw versie",
+      "empty": "(leeg)",
+      "keepMine": "De mijne houden",
+      "useTheirs": "De hunne gebruiken"
+    },
+    "home": {
+      "title": "Onboardingvragenlijst",
+      "progress": "{done} van {total} beantwoord",
+      "submitted": "Verstuurd",
+      "continue": "Doorgaan",
+      "edit": "Antwoorden bewerken"
+    }
   }
 }

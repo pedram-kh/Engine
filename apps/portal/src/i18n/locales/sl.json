@@ -45,5 +45,138 @@
   },
   "language": {
     "label": "Jezik"
+  },
+  "q": {
+    "title": "Uvodni vprašalnik",
+    "unavailable": "Trenutno za vas ni vprašalnika.",
+    "backHome": "Nazaj na domov",
+    "step": "Razdelek {n} od {total}",
+    "also": "Odgovoril(-a) je tudi {names}",
+    "answeredBy": "Odgovoril(-a) {name}",
+    "back": "Nazaj",
+    "next": "Naslednji razdelek",
+    "toReview": "Preverite odgovore",
+    "afterSubmit": "Že ste oddali. Spremembe, ki jih naredite zdaj, se shranijo, vaša agencija pa je obveščena.",
+    "selected": "Izbrano {n} od {max}",
+    "sliderUnset": "Premaknite drsnik za izbiro",
+    "thisIsOur": "To je naš",
+    "otherLabel": "Drugo",
+    "otherPlaceholder": "Nekaj drugega",
+    "figmaHint": "Delite datoteko Figma z naslovom {email}.",
+    "link": {
+      "placeholder": "https://"
+    },
+    "heading": {
+      "upload": "Naložite",
+      "share": "Delite",
+      "performance": "Dostop do rezultatov"
+    },
+    "partner": {
+      "title": "Dodajte Catalyst kot partnerja",
+      "body": "V nastavitvah Meta Business dodajte ta ID partnerja.",
+      "copy": "Kopiraj",
+      "copied": "Kopirano"
+    },
+    "people": {
+      "name": "Ime",
+      "role": "Vloga",
+      "email": "E-pošta",
+      "add": "Dodaj še eno osebo",
+      "remove": "Odstrani to osebo"
+    },
+    "rows": {
+      "add": {
+        "products": "Dodaj izdelek",
+        "usps": "Dodaj USP"
+      },
+      "field": {
+        "products": {
+          "name": "Ime izdelka",
+          "url_link": "Povezava do izdelka"
+        },
+        "usps": {
+          "title": "USP"
+        }
+      },
+      "objection": "Ugovor {n}"
+    },
+    "files": {
+      "upload": "Naloži: {what}",
+      "types": "PDF, Word, Excel, slike ali ZIP, do {mb} MB vsaka",
+      "uploaded": "Naloženo",
+      "remove": "Odstrani {name}",
+      "sending": "Nalaganje: {name}",
+      "cancel": "Prekliči",
+      "resume": "Nalaganje datoteke {name} ni bilo končano. Znova izberite isto datoteko za nadaljevanje.",
+      "discard": "Zavrzi",
+      "refusal": {
+        "tooLarge": "Ta datoteka je večja od {mb} MB.",
+        "empty": "Ta datoteka je prazna.",
+        "type": "Ta vrsta datoteke ni sprejeta.",
+        "limit": "Tu lahko dodate do {max} datotek.",
+        "storage": "Datoteke ni bilo mogoče poslati. Preverite povezavo in poskusite znova.",
+        "failed": "Nekaj je šlo narobe. Poskusite znova."
+      }
+    },
+    "error": {
+      "answer_too_long": "Ta odgovor je predolg.",
+      "answer_not_a_choice": "Izberite eno od možnosti.",
+      "answer_not_a_number": "Vnesite število znotraj območja.",
+      "answer_not_a_link": "Vnesite povezavo, ki se začne s https://",
+      "answer_too_many_rows": "Vnosov je preveč.",
+      "answer_invalid": "Tega odgovora ni mogoče shraniti. Preverite ga in poskusite znova."
+    },
+    "status": {
+      "saving": "Shranjevanje…",
+      "savedSeconds": "Shranjeno pred {n} s",
+      "savedMinutes": "Shranjeno pred {n} min",
+      "error": "Še ni shranjeno. Poskusili bomo znova."
+    },
+    "rail": {
+      "label": "Razdelki vprašalnika",
+      "count": "Odgovorjeno {done} od {total}",
+      "of": "{done} od {total}",
+      "also": "Odgovoril(-a) je tudi {names}",
+      "review": "Preverite odgovore"
+    },
+    "review": {
+      "title": "Preverite odgovore",
+      "intro": "Preglejte vse in nato oddajte. Odgovore lahko pozneje še spremenite.",
+      "edit": "Uredi",
+      "complete": "Dokončano",
+      "needs": "Potreben odgovor",
+      "skipped": "Preskočeno (neobvezno)",
+      "files": "Datotek: {n}",
+      "missing": "Obveznih vprašanj brez odgovora: {n}. Lahko vseeno oddate in jih dodate pozneje.",
+      "missingConfirm": "Obveznih vprašanj še vedno praznih: {n}. Oddati vseeno?",
+      "submit": "Oddaj",
+      "submitAnyway": "Oddaj z manjkajočimi odgovori",
+      "keepEditing": "Nadaljuj z urejanjem",
+      "failed": "Vprašalnika ni bilo mogoče oddati. Poskusite znova."
+    },
+    "thanks": {
+      "title": "Hvala",
+      "body": "Vaša agencija ima vaše odgovore in vas bo kontaktirala.",
+      "submitted": "Oddano {date}",
+      "book": "Rezerviraj uvodni klic",
+      "edit": "Uredi moje odgovore",
+      "editNote": "Odgovore lahko spremenite kadar koli. Vaša agencija je obveščena."
+    },
+    "conflict": {
+      "title": "Nekdo je spremenil ta odgovor",
+      "body": "{name} je spremenil(-a) ta odgovor, medtem ko ste tipkali. Katerega želite obdržati?",
+      "someone": "Nekdo iz vaše ekipe",
+      "you": "Vaša različica",
+      "empty": "(prazno)",
+      "keepMine": "Obdrži mojega",
+      "useTheirs": "Uporabi njihovega"
+    },
+    "home": {
+      "title": "Uvodni vprašalnik",
+      "progress": "Odgovorjeno {done} od {total}",
+      "submitted": "Oddano",
+      "continue": "Nadaljuj",
+      "edit": "Uredi odgovore"
+    }
   }
 }

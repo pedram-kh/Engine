@@ -45,5 +45,138 @@
   },
   "language": {
     "label": "Sprache"
+  },
+  "q": {
+    "title": "Onboarding-Fragebogen",
+    "unavailable": "Für Sie gibt es derzeit keinen Fragebogen.",
+    "backHome": "Zurück zur Startseite",
+    "step": "Abschnitt {n} von {total}",
+    "also": "Auch beantwortet von {names}",
+    "answeredBy": "Beantwortet von {name}",
+    "back": "Zurück",
+    "next": "Nächster Abschnitt",
+    "toReview": "Antworten prüfen",
+    "afterSubmit": "Sie haben bereits abgesendet. Änderungen werden jetzt gespeichert und Ihre Agentur wird informiert.",
+    "selected": "{n} von {max} ausgewählt",
+    "sliderUnset": "Schieberegler bewegen, um zu wählen",
+    "thisIsOur": "Das ist unser",
+    "otherLabel": "Sonstiges",
+    "otherPlaceholder": "Etwas anderes",
+    "figmaHint": "Teilen Sie die Figma-Datei mit {email}.",
+    "link": {
+      "placeholder": "https://"
+    },
+    "heading": {
+      "upload": "Bitte hochladen",
+      "share": "Bitte teilen",
+      "performance": "Zugriff auf Leistungsdaten"
+    },
+    "partner": {
+      "title": "Catalyst als Partner hinzufügen",
+      "body": "Fügen Sie in Ihren Meta-Business-Einstellungen diese Partner-ID hinzu.",
+      "copy": "Kopieren",
+      "copied": "Kopiert"
+    },
+    "people": {
+      "name": "Name",
+      "role": "Rolle",
+      "email": "E-Mail",
+      "add": "Weitere Person hinzufügen",
+      "remove": "Diese Person entfernen"
+    },
+    "rows": {
+      "add": {
+        "products": "Produkt hinzufügen",
+        "usps": "USP hinzufügen"
+      },
+      "field": {
+        "products": {
+          "name": "Produktname",
+          "url_link": "Link zum Produkt"
+        },
+        "usps": {
+          "title": "USP"
+        }
+      },
+      "objection": "Einwand {n}"
+    },
+    "files": {
+      "upload": "{what} hochladen",
+      "types": "PDF, Word, Excel, Bilder oder ZIP, jeweils bis {mb} MB",
+      "uploaded": "Hochgeladen",
+      "remove": "{name} entfernen",
+      "sending": "{name} wird hochgeladen",
+      "cancel": "Abbrechen",
+      "resume": "Der Upload von {name} wurde nicht abgeschlossen. Wählen Sie dieselbe Datei erneut, um fortzufahren.",
+      "discard": "Verwerfen",
+      "refusal": {
+        "tooLarge": "Diese Datei ist größer als {mb} MB.",
+        "empty": "Diese Datei ist leer.",
+        "type": "Diese Dateiart wird nicht akzeptiert.",
+        "limit": "Sie können hier bis zu {max} Dateien hinzufügen.",
+        "storage": "Die Datei konnte nicht gesendet werden. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
+        "failed": "Etwas ist schiefgelaufen. Versuchen Sie es erneut."
+      }
+    },
+    "error": {
+      "answer_too_long": "Diese Antwort ist zu lang.",
+      "answer_not_a_choice": "Wählen Sie eine der Optionen.",
+      "answer_not_a_number": "Geben Sie eine Zahl im zulässigen Bereich ein.",
+      "answer_not_a_link": "Geben Sie einen Link ein, der mit https:// beginnt.",
+      "answer_too_many_rows": "Es gibt zu viele Einträge.",
+      "answer_invalid": "Diese Antwort kann nicht gespeichert werden. Prüfen Sie sie und versuchen Sie es erneut."
+    },
+    "status": {
+      "saving": "Speichern…",
+      "savedSeconds": "Gespeichert vor {n} s",
+      "savedMinutes": "Gespeichert vor {n} Min.",
+      "error": "Noch nicht gespeichert. Wir versuchen es erneut."
+    },
+    "rail": {
+      "label": "Abschnitte des Fragebogens",
+      "count": "{done} von {total} beantwortet",
+      "of": "{done} von {total}",
+      "also": "{names} hat auch geantwortet",
+      "review": "Antworten prüfen"
+    },
+    "review": {
+      "title": "Antworten prüfen",
+      "intro": "Sehen Sie alles durch und senden Sie dann ab. Antworten können Sie danach noch ändern.",
+      "edit": "Bearbeiten",
+      "complete": "Vollständig",
+      "needs": "Antwort fehlt",
+      "skipped": "Übersprungen (optional)",
+      "files": "{n} Dateien",
+      "missing": "{n} Pflichtfragen sind noch unbeantwortet. Sie können trotzdem absenden und sie später ergänzen.",
+      "missingConfirm": "{n} Pflichtfragen sind noch leer. Trotzdem absenden?",
+      "submit": "Absenden",
+      "submitAnyway": "Mit fehlenden Antworten absenden",
+      "keepEditing": "Weiter bearbeiten",
+      "failed": "Der Fragebogen konnte nicht abgesendet werden. Versuchen Sie es erneut."
+    },
+    "thanks": {
+      "title": "Danke",
+      "body": "Ihre Agentur hat Ihre Antworten und meldet sich bei Ihnen.",
+      "submitted": "Abgesendet am {date}",
+      "book": "Kick-off-Gespräch buchen",
+      "edit": "Meine Antworten bearbeiten",
+      "editNote": "Sie können Antworten jederzeit ändern. Ihre Agentur wird informiert."
+    },
+    "conflict": {
+      "title": "Jemand hat diese Antwort geändert",
+      "body": "{name} hat diese Antwort geändert, während Sie getippt haben. Welche möchten Sie behalten?",
+      "someone": "Jemand aus Ihrem Team",
+      "you": "Ihre Version",
+      "empty": "(leer)",
+      "keepMine": "Meine behalten",
+      "useTheirs": "Deren verwenden"
+    },
+    "home": {
+      "title": "Onboarding-Fragebogen",
+      "progress": "{done} von {total} beantwortet",
+      "submitted": "Abgesendet",
+      "continue": "Fortsetzen",
+      "edit": "Antworten bearbeiten"
+    }
   }
 }

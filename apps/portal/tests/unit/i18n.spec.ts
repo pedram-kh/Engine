@@ -16,7 +16,12 @@ const flat = (n: unknown, p = ''): Record<string, string> =>
     return a
   }, {})
 const tokens = (s: string) => [...new Set([...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1]))].sort()
-const SAME_BY_DESIGN = new Set(['nl:shell.home', 'it:shell.home']) // "Home" is the same word on purpose
+/** Words that are the same as English in that language on purpose (checked by hand): "Home", brand names, "https://", "USP". */
+const SAME_BY_DESIGN = new Set<string>([
+  'nl:shell.home',
+  'it:shell.home',
+  ...(JSON.parse(readFileSync(path.join(__dirname, 'same-by-design.json'), 'utf8')) as string[]),
+])
 
 describe('portal strings', () => {
   const en = flat(load('en'))

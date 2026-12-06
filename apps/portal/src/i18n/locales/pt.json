@@ -45,5 +45,138 @@
   },
   "language": {
     "label": "Idioma"
+  },
+  "q": {
+    "title": "Questionário de integração",
+    "unavailable": "Neste momento não há nenhum questionário para si.",
+    "backHome": "Voltar ao início",
+    "step": "Secção {n} de {total}",
+    "also": "Também respondeu {names}",
+    "answeredBy": "Respondido por {name}",
+    "back": "Voltar",
+    "next": "Secção seguinte",
+    "toReview": "Reveja as suas respostas",
+    "afterSubmit": "Já enviou. As alterações que fizer agora são guardadas e a sua agência é avisada.",
+    "selected": "{n} de {max} selecionados",
+    "sliderUnset": "Mova o controlo para escolher",
+    "thisIsOur": "Este é o nosso",
+    "otherLabel": "Outro",
+    "otherPlaceholder": "Outra coisa",
+    "figmaHint": "Partilhe o ficheiro Figma com {email}.",
+    "link": {
+      "placeholder": "https://"
+    },
+    "heading": {
+      "upload": "Por favor, carregue",
+      "share": "Por favor, partilhe",
+      "performance": "Acesso ao desempenho"
+    },
+    "partner": {
+      "title": "Adicione a Catalyst como parceiro",
+      "body": "Nas definições do Meta Business, adicione este ID de parceiro.",
+      "copy": "Copiar",
+      "copied": "Copiado"
+    },
+    "people": {
+      "name": "Nome",
+      "role": "Função",
+      "email": "E-mail",
+      "add": "Adicionar outra pessoa",
+      "remove": "Remover esta pessoa"
+    },
+    "rows": {
+      "add": {
+        "products": "Adicionar produto",
+        "usps": "Adicionar USP"
+      },
+      "field": {
+        "products": {
+          "name": "Nome do produto",
+          "url_link": "Ligação para o produto"
+        },
+        "usps": {
+          "title": "USP"
+        }
+      },
+      "objection": "Objeção {n}"
+    },
+    "files": {
+      "upload": "Carregar {what}",
+      "types": "PDF, Word, Excel, imagens ou ZIP, até {mb} MB cada",
+      "uploaded": "Carregado",
+      "remove": "Remover {name}",
+      "sending": "A carregar {name}",
+      "cancel": "Cancelar",
+      "resume": "O carregamento de {name} não foi concluído. Escolha o mesmo ficheiro outra vez para continuar.",
+      "discard": "Descartar",
+      "refusal": {
+        "tooLarge": "Esse ficheiro excede {mb} MB.",
+        "empty": "Esse ficheiro está vazio.",
+        "type": "Esse tipo de ficheiro não é aceite.",
+        "limit": "Pode adicionar até {max} ficheiros aqui.",
+        "storage": "Não foi possível enviar o ficheiro. Verifique a ligação e tente novamente.",
+        "failed": "Algo correu mal. Tente novamente."
+      }
+    },
+    "error": {
+      "answer_too_long": "Esta resposta é demasiado longa.",
+      "answer_not_a_choice": "Escolha uma das opções.",
+      "answer_not_a_number": "Introduza um número dentro do intervalo.",
+      "answer_not_a_link": "Introduza uma ligação que comece por https://",
+      "answer_too_many_rows": "Há demasiadas entradas.",
+      "answer_invalid": "Não é possível guardar esta resposta. Verifique-a e tente novamente."
+    },
+    "status": {
+      "saving": "A guardar…",
+      "savedSeconds": "Guardado há {n} s",
+      "savedMinutes": "Guardado há {n} min",
+      "error": "Ainda não guardado. Vamos tentar de novo."
+    },
+    "rail": {
+      "label": "Secções do questionário",
+      "count": "{done} de {total} respondidas",
+      "of": "{done} de {total}",
+      "also": "{names} também respondeu",
+      "review": "Reveja as suas respostas"
+    },
+    "review": {
+      "title": "Reveja as suas respostas",
+      "intro": "Veja tudo e depois envie. Depois ainda poderá alterar as respostas.",
+      "edit": "Editar",
+      "complete": "Completa",
+      "needs": "Falta resposta",
+      "skipped": "Ignorada (opcional)",
+      "files": "{n} ficheiros",
+      "missing": "{n} perguntas obrigatórias ainda não têm resposta. Pode enviar na mesma e acrescentá-las depois.",
+      "missingConfirm": "{n} perguntas obrigatórias ainda estão vazias. Enviar mesmo assim?",
+      "submit": "Enviar",
+      "submitAnyway": "Enviar com respostas em falta",
+      "keepEditing": "Continuar a editar",
+      "failed": "Não foi possível enviar o questionário. Tente novamente."
+    },
+    "thanks": {
+      "title": "Obrigado",
+      "body": "A sua agência tem as suas respostas e entrará em contacto.",
+      "submitted": "Enviado em {date}",
+      "book": "Marcar a chamada inicial",
+      "edit": "Editar as minhas respostas",
+      "editNote": "Pode alterar as respostas a qualquer momento. A sua agência é avisada."
+    },
+    "conflict": {
+      "title": "Alguém alterou esta resposta",
+      "body": "{name} alterou esta resposta enquanto escrevia. Qual quer manter?",
+      "someone": "Alguém da sua equipa",
+      "you": "A sua versão",
+      "empty": "(vazio)",
+      "keepMine": "Manter a minha",
+      "useTheirs": "Usar a dele"
+    },
+    "home": {
+      "title": "Questionário de integração",
+      "progress": "{done} de {total} respondidas",
+      "submitted": "Enviado",
+      "continue": "Continuar",
+      "edit": "Editar respostas"
+    }
   }
 }

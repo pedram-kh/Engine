@@ -45,5 +45,138 @@
   },
   "language": {
     "label": "Kalba"
+  },
+  "q": {
+    "title": "Įvadinė anketa",
+    "unavailable": "Šiuo metu jums anketos nėra.",
+    "backHome": "Atgal į pradžią",
+    "step": "{n} skyrius iš {total}",
+    "also": "Atsakė ir {names}",
+    "answeredBy": "Atsakė {name}",
+    "back": "Atgal",
+    "next": "Kitas skyrius",
+    "toReview": "Peržiūrėkite atsakymus",
+    "afterSubmit": "Jau pateikėte. Dabar atlikti pakeitimai išsaugomi, o jūsų agentūra informuojama.",
+    "selected": "Pasirinkta {n} iš {max}",
+    "sliderUnset": "Pasirinkimui perkelkite slankiklį",
+    "thisIsOur": "Tai mūsų",
+    "otherLabel": "Kita",
+    "otherPlaceholder": "Kažkas kita",
+    "figmaHint": "Bendrinkite Figma failą su {email}.",
+    "link": {
+      "placeholder": "https://"
+    },
+    "heading": {
+      "upload": "Įkelkite",
+      "share": "Bendrinkite",
+      "performance": "Prieiga prie rezultatų"
+    },
+    "partner": {
+      "title": "Pridėkite Catalyst kaip partnerį",
+      "body": "Meta Business nustatymuose pridėkite šį partnerio ID.",
+      "copy": "Kopijuoti",
+      "copied": "Nukopijuota"
+    },
+    "people": {
+      "name": "Vardas",
+      "role": "Pareigos",
+      "email": "El. paštas",
+      "add": "Pridėti dar vieną asmenį",
+      "remove": "Pašalinti šį asmenį"
+    },
+    "rows": {
+      "add": {
+        "products": "Pridėti produktą",
+        "usps": "Pridėti USP"
+      },
+      "field": {
+        "products": {
+          "name": "Produkto pavadinimas",
+          "url_link": "Nuoroda į produktą"
+        },
+        "usps": {
+          "title": "USP"
+        }
+      },
+      "objection": "{n} prieštaravimas"
+    },
+    "files": {
+      "upload": "Įkelti: {what}",
+      "types": "PDF, Word, Excel, paveikslėliai arba ZIP, iki {mb} MB kiekvienas",
+      "uploaded": "Įkelta",
+      "remove": "Pašalinti {name}",
+      "sending": "Įkeliama: {name}",
+      "cancel": "Atšaukti",
+      "resume": "Failo {name} įkėlimas nebuvo baigtas. Norėdami tęsti, dar kartą pasirinkite tą patį failą.",
+      "discard": "Atmesti",
+      "refusal": {
+        "tooLarge": "Šis failas didesnis nei {mb} MB.",
+        "empty": "Šis failas tuščias.",
+        "type": "Šio tipo failas nepriimamas.",
+        "limit": "Čia galite pridėti iki {max} failų.",
+        "storage": "Failo nepavyko išsiųsti. Patikrinkite ryšį ir bandykite dar kartą.",
+        "failed": "Kažkas nepavyko. Bandykite dar kartą."
+      }
+    },
+    "error": {
+      "answer_too_long": "Šis atsakymas per ilgas.",
+      "answer_not_a_choice": "Pasirinkite vieną iš parinkčių.",
+      "answer_not_a_number": "Įveskite skaičių leidžiamame intervale.",
+      "answer_not_a_link": "Įveskite nuorodą, prasidedančią https://",
+      "answer_too_many_rows": "Per daug įrašų.",
+      "answer_invalid": "Šio atsakymo išsaugoti negalima. Patikrinkite jį ir bandykite dar kartą."
+    },
+    "status": {
+      "saving": "Saugoma…",
+      "savedSeconds": "Išsaugota prieš {n} s",
+      "savedMinutes": "Išsaugota prieš {n} min.",
+      "error": "Dar neišsaugota. Bandysime dar kartą."
+    },
+    "rail": {
+      "label": "Anketos skyriai",
+      "count": "Atsakyta {done} iš {total}",
+      "of": "{done} iš {total}",
+      "also": "Atsakė ir {names}",
+      "review": "Peržiūrėkite atsakymus"
+    },
+    "review": {
+      "title": "Peržiūrėkite atsakymus",
+      "intro": "Peržiūrėkite viską ir pateikite. Atsakymus vėliau vis tiek galėsite keisti.",
+      "edit": "Redaguoti",
+      "complete": "Užpildyta",
+      "needs": "Reikia atsakymo",
+      "skipped": "Praleista (neprivaloma)",
+      "files": "Failų: {n}",
+      "missing": "Privalomų klausimų be atsakymo: {n}. Vis tiek galite pateikti ir pridėti juos vėliau.",
+      "missingConfirm": "Privalomų klausimų vis dar tuščių: {n}. Vis tiek pateikti?",
+      "submit": "Pateikti",
+      "submitAnyway": "Pateikti su trūkstamais atsakymais",
+      "keepEditing": "Tęsti redagavimą",
+      "failed": "Anketos nepavyko pateikti. Bandykite dar kartą."
+    },
+    "thanks": {
+      "title": "Ačiū",
+      "body": "Jūsų agentūra turi jūsų atsakymus ir susisieks.",
+      "submitted": "Pateikta {date}",
+      "book": "Rezervuoti pradžios skambutį",
+      "edit": "Redaguoti mano atsakymus",
+      "editNote": "Atsakymus galite keisti bet kada. Jūsų agentūra informuojama."
+    },
+    "conflict": {
+      "title": "Kažkas pakeitė šį atsakymą",
+      "body": "{name} pakeitė šį atsakymą jums rašant. Kurį norite palikti?",
+      "someone": "Kažkas iš jūsų komandos",
+      "you": "Jūsų versija",
+      "empty": "(tuščia)",
+      "keepMine": "Palikti mano",
+      "useTheirs": "Naudoti jų"
+    },
+    "home": {
+      "title": "Įvadinė anketa",
+      "progress": "Atsakyta {done} iš {total}",
+      "submitted": "Pateikta",
+      "continue": "Tęsti",
+      "edit": "Redaguoti atsakymus"
+    }
   }
 }

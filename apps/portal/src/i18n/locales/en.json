@@ -45,5 +45,138 @@
   },
   "language": {
     "label": "Language"
+  },
+  "q": {
+    "title": "Onboarding questionnaire",
+    "unavailable": "There is no questionnaire for you right now.",
+    "backHome": "Back to Home",
+    "step": "Section {n} of {total}",
+    "also": "Also answered by {names}",
+    "answeredBy": "Answered by {name}",
+    "back": "Back",
+    "next": "Next section",
+    "toReview": "Check your answers",
+    "afterSubmit": "You have already submitted. Changes you make now are saved and your agency is told.",
+    "selected": "{n} of {max} selected",
+    "sliderUnset": "Move the slider to choose",
+    "thisIsOur": "This is our",
+    "otherLabel": "Other",
+    "otherPlaceholder": "Something else",
+    "figmaHint": "Share the Figma file with {email}.",
+    "link": {
+      "placeholder": "https://"
+    },
+    "heading": {
+      "upload": "Please upload",
+      "share": "Please share",
+      "performance": "Performance access"
+    },
+    "partner": {
+      "title": "Add Catalyst as a partner",
+      "body": "In your Meta Business settings, add this partner ID.",
+      "copy": "Copy",
+      "copied": "Copied"
+    },
+    "people": {
+      "name": "Name",
+      "role": "Role",
+      "email": "Email",
+      "add": "Add another person",
+      "remove": "Remove this person"
+    },
+    "rows": {
+      "add": {
+        "products": "Add product",
+        "usps": "Add USP"
+      },
+      "field": {
+        "products": {
+          "name": "Product name",
+          "url_link": "Link to the product"
+        },
+        "usps": {
+          "title": "USP"
+        }
+      },
+      "objection": "Objection {n}"
+    },
+    "files": {
+      "upload": "Upload {what}",
+      "types": "PDF, Word, Excel, images or ZIP, up to {mb} MB each",
+      "uploaded": "Uploaded",
+      "remove": "Remove {name}",
+      "sending": "Uploading {name}",
+      "cancel": "Cancel",
+      "resume": "An upload of {name} was not finished. Choose the same file again to continue it.",
+      "discard": "Discard",
+      "refusal": {
+        "tooLarge": "That file is bigger than {mb} MB.",
+        "empty": "That file is empty.",
+        "type": "That kind of file is not accepted.",
+        "limit": "You can add up to {max} files here.",
+        "storage": "The file could not be sent. Check your connection and try again.",
+        "failed": "Something went wrong. Try again."
+      }
+    },
+    "error": {
+      "answer_too_long": "This answer is too long.",
+      "answer_not_a_choice": "Choose one of the options.",
+      "answer_not_a_number": "Enter a number in range.",
+      "answer_not_a_link": "Enter a link that starts with https://",
+      "answer_too_many_rows": "There are too many entries.",
+      "answer_invalid": "This answer cannot be saved. Check it and try again."
+    },
+    "status": {
+      "saving": "Saving…",
+      "savedSeconds": "Saved {n}s ago",
+      "savedMinutes": "Saved {n} min ago",
+      "error": "Not saved yet. We will try again."
+    },
+    "rail": {
+      "label": "Questionnaire sections",
+      "count": "{done} of {total} answered",
+      "of": "{done} of {total}",
+      "also": "{names} also answered",
+      "review": "Check your answers"
+    },
+    "review": {
+      "title": "Check your answers",
+      "intro": "Look through everything, then submit. You can still change answers afterwards.",
+      "edit": "Edit",
+      "complete": "Complete",
+      "needs": "Needs answer",
+      "skipped": "Skipped (optional)",
+      "files": "{n} files",
+      "missing": "{n} required questions have no answer yet. You can submit anyway and add them later.",
+      "missingConfirm": "{n} required questions are still empty. Submit anyway?",
+      "submit": "Submit",
+      "submitAnyway": "Submit with answers missing",
+      "keepEditing": "Keep editing",
+      "failed": "The questionnaire could not be submitted. Try again."
+    },
+    "thanks": {
+      "title": "Thanks",
+      "body": "Your agency has your answers and will be in touch.",
+      "submitted": "Submitted on {date}",
+      "book": "Book kick-off call",
+      "edit": "Edit my answers",
+      "editNote": "You can change answers at any time. Your agency is told when you do."
+    },
+    "conflict": {
+      "title": "Someone changed this answer",
+      "body": "{name} changed this answer while you were typing. Which one do you want to keep?",
+      "someone": "Someone from your team",
+      "you": "Your version",
+      "empty": "(empty)",
+      "keepMine": "Keep mine",
+      "useTheirs": "Use theirs"
+    },
+    "home": {
+      "title": "Onboarding questionnaire",
+      "progress": "{done} of {total} answered",
+      "submitted": "Submitted",
+      "continue": "Continue",
+      "edit": "Edit answers"
+    }
   }
 }

@@ -11,6 +11,11 @@ export const router = createRouter({
     { path: '/b/:key', name: 'sign-in', component: () => import('@/pages/SignInPage.vue') },
     { path: '/b/:key/code', name: 'code', component: () => import('@/pages/CodePage.vue') },
     { path: '/b/:key/home', name: 'home', component: () => import('@/pages/HomePage.vue') },
+    {
+      path: '/b/:key/questionnaire/:section?',
+      name: 'questionnaire',
+      component: () => import('@/pages/QuestionnairePage.vue'),
+    },
     { path: '/b/:key/w/:wave', name: 'wave', component: () => import('@/pages/WavePage.vue') },
     {
       path: '/:pathMatch(.*)*',
@@ -27,7 +32,7 @@ router.beforeEach(async (to) => {
   if (!KEY_PATTERN.test(key))
     return { name: 'unavailable', params: { pathMatch: [''] }, replace: true }
 
-  if (to.name === 'home' || to.name === 'wave') {
+  if (to.name === 'home' || to.name === 'wave' || to.name === 'questionnaire') {
     const person = await portalApi.me().catch(() => null)
     if (person === null) {
       session.person = null

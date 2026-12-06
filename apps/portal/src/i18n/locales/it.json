@@ -45,5 +45,138 @@
   },
   "language": {
     "label": "Lingua"
+  },
+  "q": {
+    "title": "Questionario di avvio",
+    "unavailable": "Al momento non c'è nessun questionario per te.",
+    "backHome": "Torna alla Home",
+    "step": "Sezione {n} di {total}",
+    "also": "Ha risposto anche {names}",
+    "answeredBy": "Risposta di {name}",
+    "back": "Indietro",
+    "next": "Sezione successiva",
+    "toReview": "Controlla le risposte",
+    "afterSubmit": "Hai già inviato. Le modifiche che fai ora vengono salvate e la tua agenzia ne è informata.",
+    "selected": "{n} di {max} selezionati",
+    "sliderUnset": "Sposta il cursore per scegliere",
+    "thisIsOur": "Questo è il nostro",
+    "otherLabel": "Altro",
+    "otherPlaceholder": "Qualcos'altro",
+    "figmaHint": "Condividi il file Figma con {email}.",
+    "link": {
+      "placeholder": "https://"
+    },
+    "heading": {
+      "upload": "Da caricare",
+      "share": "Da condividere",
+      "performance": "Accesso alle prestazioni"
+    },
+    "partner": {
+      "title": "Aggiungi Catalyst come partner",
+      "body": "Nelle impostazioni di Meta Business, aggiungi questo ID partner.",
+      "copy": "Copia",
+      "copied": "Copiato"
+    },
+    "people": {
+      "name": "Nome",
+      "role": "Ruolo",
+      "email": "E-mail",
+      "add": "Aggiungi un'altra persona",
+      "remove": "Rimuovi questa persona"
+    },
+    "rows": {
+      "add": {
+        "products": "Aggiungi prodotto",
+        "usps": "Aggiungi USP"
+      },
+      "field": {
+        "products": {
+          "name": "Nome del prodotto",
+          "url_link": "Link al prodotto"
+        },
+        "usps": {
+          "title": "USP"
+        }
+      },
+      "objection": "Obiezione {n}"
+    },
+    "files": {
+      "upload": "Carica {what}",
+      "types": "PDF, Word, Excel, immagini o ZIP, fino a {mb} MB ciascuno",
+      "uploaded": "Caricato",
+      "remove": "Rimuovi {name}",
+      "sending": "Caricamento di {name}",
+      "cancel": "Annulla",
+      "resume": "Il caricamento di {name} non è stato completato. Scegli di nuovo lo stesso file per continuare.",
+      "discard": "Scarta",
+      "refusal": {
+        "tooLarge": "Quel file supera {mb} MB.",
+        "empty": "Quel file è vuoto.",
+        "type": "Questo tipo di file non è accettato.",
+        "limit": "Qui puoi aggiungere fino a {max} file.",
+        "storage": "Impossibile inviare il file. Controlla la connessione e riprova.",
+        "failed": "Qualcosa è andato storto. Riprova."
+      }
+    },
+    "error": {
+      "answer_too_long": "Questa risposta è troppo lunga.",
+      "answer_not_a_choice": "Scegli una delle opzioni.",
+      "answer_not_a_number": "Inserisci un numero nell'intervallo.",
+      "answer_not_a_link": "Inserisci un link che inizia con https://",
+      "answer_too_many_rows": "Ci sono troppe voci.",
+      "answer_invalid": "Impossibile salvare questa risposta. Controllala e riprova."
+    },
+    "status": {
+      "saving": "Salvataggio…",
+      "savedSeconds": "Salvato {n} s fa",
+      "savedMinutes": "Salvato {n} min fa",
+      "error": "Non ancora salvato. Riproveremo."
+    },
+    "rail": {
+      "label": "Sezioni del questionario",
+      "count": "{done} di {total} risposte",
+      "of": "{done} di {total}",
+      "also": "Ha risposto anche {names}",
+      "review": "Controlla le risposte"
+    },
+    "review": {
+      "title": "Controlla le risposte",
+      "intro": "Guarda tutto, poi invia. Potrai comunque modificare le risposte dopo.",
+      "edit": "Modifica",
+      "complete": "Completa",
+      "needs": "Risposta mancante",
+      "skipped": "Saltata (facoltativa)",
+      "files": "{n} file",
+      "missing": "{n} domande obbligatorie non hanno ancora risposta. Puoi inviare comunque e aggiungerle dopo.",
+      "missingConfirm": "{n} domande obbligatorie sono ancora vuote. Inviare comunque?",
+      "submit": "Invia",
+      "submitAnyway": "Invia con risposte mancanti",
+      "keepEditing": "Continua a modificare",
+      "failed": "Impossibile inviare il questionario. Riprova."
+    },
+    "thanks": {
+      "title": "Grazie",
+      "body": "La tua agenzia ha le tue risposte e ti contatterà.",
+      "submitted": "Inviato il {date}",
+      "book": "Prenota la call di avvio",
+      "edit": "Modifica le mie risposte",
+      "editNote": "Puoi modificare le risposte in qualsiasi momento. La tua agenzia ne è informata."
+    },
+    "conflict": {
+      "title": "Qualcuno ha cambiato questa risposta",
+      "body": "{name} ha cambiato questa risposta mentre scrivevi. Quale vuoi tenere?",
+      "someone": "Qualcuno del tuo team",
+      "you": "La tua versione",
+      "empty": "(vuoto)",
+      "keepMine": "Tieni la mia",
+      "useTheirs": "Usa la sua"
+    },
+    "home": {
+      "title": "Questionario di avvio",
+      "progress": "{done} di {total} risposte",
+      "submitted": "Inviato",
+      "continue": "Continua",
+      "edit": "Modifica le risposte"
+    }
   }
 }

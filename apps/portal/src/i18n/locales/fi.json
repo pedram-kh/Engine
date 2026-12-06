@@ -45,5 +45,138 @@
   },
   "language": {
     "label": "Kieli"
+  },
+  "q": {
+    "title": "Perehdytyskysely",
+    "unavailable": "Sinulle ei ole nyt kyselyä.",
+    "backHome": "Takaisin etusivulle",
+    "step": "Osio {n}/{total}",
+    "also": "Vastannut myös {names}",
+    "answeredBy": "Vastannut {name}",
+    "back": "Takaisin",
+    "next": "Seuraava osio",
+    "toReview": "Tarkista vastauksesi",
+    "afterSubmit": "Olet jo lähettänyt kyselyn. Nyt tekemäsi muutokset tallentuvat ja toimistollesi ilmoitetaan.",
+    "selected": "{n}/{max} valittu",
+    "sliderUnset": "Valitse siirtämällä liukusäädintä",
+    "thisIsOur": "Tämä on meidän",
+    "otherLabel": "Muu",
+    "otherPlaceholder": "Jokin muu",
+    "figmaHint": "Jaa Figma-tiedosto osoitteeseen {email}.",
+    "link": {
+      "placeholder": "https://"
+    },
+    "heading": {
+      "upload": "Lataa",
+      "share": "Jaa",
+      "performance": "Suorituskykytiedot"
+    },
+    "partner": {
+      "title": "Lisää Catalyst kumppaniksi",
+      "body": "Lisää tämä kumppanitunnus Meta Business -asetuksissa.",
+      "copy": "Kopioi",
+      "copied": "Kopioitu"
+    },
+    "people": {
+      "name": "Nimi",
+      "role": "Rooli",
+      "email": "Sähköposti",
+      "add": "Lisää toinen henkilö",
+      "remove": "Poista tämä henkilö"
+    },
+    "rows": {
+      "add": {
+        "products": "Lisää tuote",
+        "usps": "Lisää USP"
+      },
+      "field": {
+        "products": {
+          "name": "Tuotteen nimi",
+          "url_link": "Linkki tuotteeseen"
+        },
+        "usps": {
+          "title": "USP"
+        }
+      },
+      "objection": "Vastaväite {n}"
+    },
+    "files": {
+      "upload": "Lataa {what}",
+      "types": "PDF, Word, Excel, kuvat tai ZIP, enintään {mb} Mt kukin",
+      "uploaded": "Ladattu",
+      "remove": "Poista {name}",
+      "sending": "Ladataan: {name}",
+      "cancel": "Peruuta",
+      "resume": "Tiedoston {name} lataus jäi kesken. Valitse sama tiedosto uudelleen jatkaaksesi.",
+      "discard": "Hylkää",
+      "refusal": {
+        "tooLarge": "Tiedosto on suurempi kuin {mb} Mt.",
+        "empty": "Tiedosto on tyhjä.",
+        "type": "Tämän tyyppistä tiedostoa ei hyväksytä.",
+        "limit": "Voit lisätä tähän enintään {max} tiedostoa.",
+        "storage": "Tiedostoa ei voitu lähettää. Tarkista yhteys ja yritä uudelleen.",
+        "failed": "Jokin meni pieleen. Yritä uudelleen."
+      }
+    },
+    "error": {
+      "answer_too_long": "Vastaus on liian pitkä.",
+      "answer_not_a_choice": "Valitse jokin vaihtoehdoista.",
+      "answer_not_a_number": "Anna luku sallitulla alueella.",
+      "answer_not_a_link": "Anna linkki, joka alkaa https://",
+      "answer_too_many_rows": "Merkintöjä on liian paljon.",
+      "answer_invalid": "Tätä vastausta ei voi tallentaa. Tarkista se ja yritä uudelleen."
+    },
+    "status": {
+      "saving": "Tallennetaan…",
+      "savedSeconds": "Tallennettu {n} s sitten",
+      "savedMinutes": "Tallennettu {n} min sitten",
+      "error": "Ei vielä tallennettu. Yritämme uudelleen."
+    },
+    "rail": {
+      "label": "Kyselyn osiot",
+      "count": "{done}/{total} vastattu",
+      "of": "{done}/{total}",
+      "also": "{names} vastasi myös",
+      "review": "Tarkista vastauksesi"
+    },
+    "review": {
+      "title": "Tarkista vastauksesi",
+      "intro": "Käy kaikki läpi ja lähetä sitten. Voit vielä muuttaa vastauksia jälkeenpäin.",
+      "edit": "Muokkaa",
+      "complete": "Valmis",
+      "needs": "Vastaus puuttuu",
+      "skipped": "Ohitettu (valinnainen)",
+      "files": "{n} tiedostoa",
+      "missing": "{n} pakollista kysymystä on vielä ilman vastausta. Voit lähettää silti ja lisätä ne myöhemmin.",
+      "missingConfirm": "{n} pakollista kysymystä on vielä tyhjänä. Lähetetäänkö silti?",
+      "submit": "Lähetä",
+      "submitAnyway": "Lähetä puuttuvin vastauksin",
+      "keepEditing": "Jatka muokkausta",
+      "failed": "Kyselyä ei voitu lähettää. Yritä uudelleen."
+    },
+    "thanks": {
+      "title": "Kiitos",
+      "body": "Toimistollasi on vastauksesi ja se ottaa yhteyttä.",
+      "submitted": "Lähetetty {date}",
+      "book": "Varaa aloituspuhelu",
+      "edit": "Muokkaa vastauksiani",
+      "editNote": "Voit muuttaa vastauksia milloin tahansa. Toimistollesi ilmoitetaan."
+    },
+    "conflict": {
+      "title": "Joku muutti tätä vastausta",
+      "body": "{name} muutti tätä vastausta kirjoittaessasi. Kumman haluat säilyttää?",
+      "someone": "Joku tiimistäsi",
+      "you": "Sinun versiosi",
+      "empty": "(tyhjä)",
+      "keepMine": "Säilytä omani",
+      "useTheirs": "Käytä heidän"
+    },
+    "home": {
+      "title": "Perehdytyskysely",
+      "progress": "{done}/{total} vastattu",
+      "submitted": "Lähetetty",
+      "continue": "Jatka",
+      "edit": "Muokkaa vastauksia"
+    }
   }
 }

@@ -1,0 +1,87 @@
+/*
+ * PL-6X.1: the questionnaire's own controls (frames P04a to P04j): fields on the canvas fill with a 1px strong border, chips, the slider, the
+ * drop zones. Drawn from the portal theme's colours only (no literal colour); the frame is dark.
+ */
+.qn-field,
+.qn-textarea {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border: 1px solid rgb(var(--v-theme-outline));
+  border-radius: 8px;
+  background: rgb(var(--v-theme-background));
+  color: rgb(var(--v-theme-on-surface));
+  font: inherit;
+  font-size: 14px;
+  line-height: 20px;
+}
+.qn-textarea {
+  min-height: 84px;
+  resize: vertical;
+}
+.qn-field::placeholder,
+.qn-textarea::placeholder {
+  color: rgb(var(--v-theme-text-tertiary));
+}
+.qn-field:focus,
+.qn-textarea:focus {
+  outline: none;
+  border-color: rgb(var(--v-theme-primary));
+}
+.qn-field[aria-invalid='true'],
+.qn-textarea[aria-invalid='true'] {
+  border-color: rgb(var(--v-theme-error));
+}
+.qn-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border: 1px solid rgb(var(--v-theme-outline));
+  border-radius: 999px;
+  background: rgb(var(--v-theme-background));
+  color: rgb(var(--v-theme-on-surface));
+  font: inherit;
+  font-size: 13px;
+  line-height: 18px;
+  cursor: pointer;
+}
+.qn-chip:focus-visible {
+  outline: 2px solid rgb(var(--v-theme-primary));
+  outline-offset: 2px;
+}
+.qn-chip--on {
+  border-color: rgb(var(--v-theme-primary));
+  background: rgba(var(--v-theme-primary), 0.16);
+  color: rgb(var(--v-theme-primary-text));
+}
+.qn-chip:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.qn-hint {
+  margin: 2px 0 0;
+  font-size: 12px;
+  line-height: 16px;
+  color: rgb(var(--v-theme-text-tertiary));
+}
+.qn-error {
+  margin: 6px 0 0;
+  font-size: 12px;
+  line-height: 16px;
+  color: rgb(var(--v-theme-error-text));
+}
+.qn-link-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: rgb(var(--v-theme-primary-text));
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.qn-link-button:focus-visible {
+  outline: 2px solid rgb(var(--v-theme-primary));
+  outline-offset: 2px;
+}

@@ -67,7 +67,11 @@ async function ensureCsrf(): Promise<void> {
   csrfReady = true
 }
 
-async function send(method: 'GET' | 'POST', path: string, body?: unknown): Promise<Response> {
+export async function send(
+  method: 'GET' | 'POST',
+  path: string,
+  body?: unknown,
+): Promise<Response> {
   if (method === 'POST') await ensureCsrf()
   const headers: Record<string, string> = {
     Accept: 'application/json',

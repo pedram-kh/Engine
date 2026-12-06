@@ -45,5 +45,138 @@
   },
   "language": {
     "label": "Språk"
+  },
+  "q": {
+    "title": "Introduktionsformulär",
+    "unavailable": "Det finns inget formulär för dig just nu.",
+    "backHome": "Tillbaka till Hem",
+    "step": "Avsnitt {n} av {total}",
+    "also": "Besvarat även av {names}",
+    "answeredBy": "Besvarat av {name}",
+    "back": "Tillbaka",
+    "next": "Nästa avsnitt",
+    "toReview": "Kontrollera dina svar",
+    "afterSubmit": "Du har redan skickat in. Ändringar du gör nu sparas och din byrå meddelas.",
+    "selected": "{n} av {max} valda",
+    "sliderUnset": "Flytta reglaget för att välja",
+    "thisIsOur": "Detta är vår",
+    "otherLabel": "Annat",
+    "otherPlaceholder": "Något annat",
+    "figmaHint": "Dela Figma-filen med {email}.",
+    "link": {
+      "placeholder": "https://"
+    },
+    "heading": {
+      "upload": "Ladda upp",
+      "share": "Dela",
+      "performance": "Åtkomst till prestanda"
+    },
+    "partner": {
+      "title": "Lägg till Catalyst som partner",
+      "body": "Lägg till detta partner-ID i dina Meta Business-inställningar.",
+      "copy": "Kopiera",
+      "copied": "Kopierat"
+    },
+    "people": {
+      "name": "Namn",
+      "role": "Roll",
+      "email": "E-post",
+      "add": "Lägg till en person till",
+      "remove": "Ta bort den här personen"
+    },
+    "rows": {
+      "add": {
+        "products": "Lägg till produkt",
+        "usps": "Lägg till USP"
+      },
+      "field": {
+        "products": {
+          "name": "Produktnamn",
+          "url_link": "Länk till produkten"
+        },
+        "usps": {
+          "title": "USP"
+        }
+      },
+      "objection": "Invändning {n}"
+    },
+    "files": {
+      "upload": "Ladda upp {what}",
+      "types": "PDF, Word, Excel, bilder eller ZIP, upp till {mb} MB per fil",
+      "uploaded": "Uppladdad",
+      "remove": "Ta bort {name}",
+      "sending": "Laddar upp {name}",
+      "cancel": "Avbryt",
+      "resume": "Uppladdningen av {name} slutfördes inte. Välj samma fil igen för att fortsätta.",
+      "discard": "Släng",
+      "refusal": {
+        "tooLarge": "Filen är större än {mb} MB.",
+        "empty": "Filen är tom.",
+        "type": "Den här filtypen accepteras inte.",
+        "limit": "Du kan lägga till upp till {max} filer här.",
+        "storage": "Filen kunde inte skickas. Kontrollera anslutningen och försök igen.",
+        "failed": "Något gick fel. Försök igen."
+      }
+    },
+    "error": {
+      "answer_too_long": "Svaret är för långt.",
+      "answer_not_a_choice": "Välj ett av alternativen.",
+      "answer_not_a_number": "Ange ett tal inom intervallet.",
+      "answer_not_a_link": "Ange en länk som börjar med https://",
+      "answer_too_many_rows": "Det finns för många poster.",
+      "answer_invalid": "Svaret kan inte sparas. Kontrollera det och försök igen."
+    },
+    "status": {
+      "saving": "Sparar…",
+      "savedSeconds": "Sparades för {n} s sedan",
+      "savedMinutes": "Sparades för {n} min sedan",
+      "error": "Inte sparat än. Vi försöker igen."
+    },
+    "rail": {
+      "label": "Formulärets avsnitt",
+      "count": "{done} av {total} besvarade",
+      "of": "{done} av {total}",
+      "also": "{names} har också svarat",
+      "review": "Kontrollera dina svar"
+    },
+    "review": {
+      "title": "Kontrollera dina svar",
+      "intro": "Gå igenom allt och skicka sedan in. Du kan fortfarande ändra svar efteråt.",
+      "edit": "Redigera",
+      "complete": "Klar",
+      "needs": "Svar saknas",
+      "skipped": "Hoppades över (valfritt)",
+      "files": "{n} filer",
+      "missing": "{n} obligatoriska frågor saknar svar. Du kan skicka in ändå och lägga till dem senare.",
+      "missingConfirm": "{n} obligatoriska frågor är fortfarande tomma. Skicka in ändå?",
+      "submit": "Skicka in",
+      "submitAnyway": "Skicka in med svar som saknas",
+      "keepEditing": "Fortsätt redigera",
+      "failed": "Formuläret kunde inte skickas in. Försök igen."
+    },
+    "thanks": {
+      "title": "Tack",
+      "body": "Din byrå har dina svar och hör av sig.",
+      "submitted": "Inskickat {date}",
+      "book": "Boka startsamtal",
+      "edit": "Redigera mina svar",
+      "editNote": "Du kan ändra svar när som helst. Din byrå meddelas."
+    },
+    "conflict": {
+      "title": "Någon ändrade det här svaret",
+      "body": "{name} ändrade det här svaret medan du skrev. Vilket vill du behålla?",
+      "someone": "Någon i ditt team",
+      "you": "Din version",
+      "empty": "(tomt)",
+      "keepMine": "Behåll mitt",
+      "useTheirs": "Använd deras"
+    },
+    "home": {
+      "title": "Introduktionsformulär",
+      "progress": "{done} av {total} besvarade",
+      "submitted": "Inskickat",
+      "continue": "Fortsätt",
+      "edit": "Redigera svar"
+    }
   }
 }

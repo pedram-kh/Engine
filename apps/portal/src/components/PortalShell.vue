@@ -21,6 +21,7 @@ const key = String(route.params['key'])
 const person = computed(() => session.person)
 const onWave = computed(() => route.name === 'wave')
 const onHome = computed(() => route.name === 'home')
+const onQuestionnaire = computed(() => route.name === 'questionnaire')
 const initials = computed(() =>
   (person.value?.name ?? '')
     .split(/\s+/)
@@ -113,7 +114,10 @@ async function signOut(): Promise<void> {
         }}</v-btn>
       </div>
     </header>
-    <main class="portal-main" :class="{ 'portal-main--wide': onWave, 'portal-main--home': onHome }">
+    <main
+      class="portal-main"
+      :class="{ 'portal-main--wide': onWave || onQuestionnaire, 'portal-main--home': onHome }"
+    >
       <slot />
     </main>
   </div>

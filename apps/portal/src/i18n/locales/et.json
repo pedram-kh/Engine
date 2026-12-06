@@ -45,5 +45,138 @@
   },
   "language": {
     "label": "Keel"
+  },
+  "q": {
+    "title": "Sisseelamisküsimustik",
+    "unavailable": "Teile ei ole praegu küsimustikku.",
+    "backHome": "Tagasi avalehele",
+    "step": "Jaotis {n} / {total}",
+    "also": "Vastas ka {names}",
+    "answeredBy": "Vastas {name}",
+    "back": "Tagasi",
+    "next": "Järgmine jaotis",
+    "toReview": "Kontrollige vastuseid",
+    "afterSubmit": "Olete juba esitanud. Nüüd tehtud muudatused salvestatakse ja teie agentuuri teavitatakse.",
+    "selected": "Valitud {n} / {max}",
+    "sliderUnset": "Valimiseks liigutage liugurit",
+    "thisIsOur": "See on meie",
+    "otherLabel": "Muu",
+    "otherPlaceholder": "Midagi muud",
+    "figmaHint": "Jagage Figma faili aadressiga {email}.",
+    "link": {
+      "placeholder": "https://"
+    },
+    "heading": {
+      "upload": "Laadige üles",
+      "share": "Jagage",
+      "performance": "Tulemuste ligipääs"
+    },
+    "partner": {
+      "title": "Lisage Catalyst partneriks",
+      "body": "Lisage Meta Businessi seadetes see partneri ID.",
+      "copy": "Kopeeri",
+      "copied": "Kopeeritud"
+    },
+    "people": {
+      "name": "Nimi",
+      "role": "Roll",
+      "email": "E-post",
+      "add": "Lisa veel üks inimene",
+      "remove": "Eemalda see inimene"
+    },
+    "rows": {
+      "add": {
+        "products": "Lisa toode",
+        "usps": "Lisa USP"
+      },
+      "field": {
+        "products": {
+          "name": "Toote nimi",
+          "url_link": "Link tootele"
+        },
+        "usps": {
+          "title": "USP"
+        }
+      },
+      "objection": "Vastuväide {n}"
+    },
+    "files": {
+      "upload": "Laadi üles: {what}",
+      "types": "PDF, Word, Excel, pildid või ZIP, kuni {mb} MB igaüks",
+      "uploaded": "Üles laaditud",
+      "remove": "Eemalda {name}",
+      "sending": "Üleslaadimine: {name}",
+      "cancel": "Tühista",
+      "resume": "Faili {name} üleslaadimine jäi pooleli. Jätkamiseks valige sama fail uuesti.",
+      "discard": "Loobu",
+      "refusal": {
+        "tooLarge": "See fail on suurem kui {mb} MB.",
+        "empty": "See fail on tühi.",
+        "type": "Seda tüüpi faili ei võeta vastu.",
+        "limit": "Siia saab lisada kuni {max} faili.",
+        "storage": "Faili ei õnnestunud saata. Kontrollige ühendust ja proovige uuesti.",
+        "failed": "Midagi läks valesti. Proovige uuesti."
+      }
+    },
+    "error": {
+      "answer_too_long": "See vastus on liiga pikk.",
+      "answer_not_a_choice": "Valige üks valikutest.",
+      "answer_not_a_number": "Sisestage arv lubatud vahemikus.",
+      "answer_not_a_link": "Sisestage link, mis algab https://",
+      "answer_too_many_rows": "Kirjeid on liiga palju.",
+      "answer_invalid": "Seda vastust ei saa salvestada. Kontrollige seda ja proovige uuesti."
+    },
+    "status": {
+      "saving": "Salvestamine…",
+      "savedSeconds": "Salvestatud {n} s tagasi",
+      "savedMinutes": "Salvestatud {n} min tagasi",
+      "error": "Pole veel salvestatud. Proovime uuesti."
+    },
+    "rail": {
+      "label": "Küsimustiku jaotised",
+      "count": "Vastatud {done} / {total}",
+      "of": "{done} / {total}",
+      "also": "{names} vastas ka",
+      "review": "Kontrollige vastuseid"
+    },
+    "review": {
+      "title": "Kontrollige vastuseid",
+      "intro": "Vaadake kõik üle ja esitage siis. Vastuseid saab hiljem ikka muuta.",
+      "edit": "Muuda",
+      "complete": "Täielik",
+      "needs": "Vastus puudub",
+      "skipped": "Vahele jäetud (valikuline)",
+      "files": "Faile: {n}",
+      "missing": "Kohustuslikke küsimusi ilma vastuseta: {n}. Võite ikkagi esitada ja need hiljem lisada.",
+      "missingConfirm": "Kohustuslikke küsimusi on veel tühjana: {n}. Esitada ikkagi?",
+      "submit": "Esita",
+      "submitAnyway": "Esita puuduvate vastustega",
+      "keepEditing": "Jätka muutmist",
+      "failed": "Küsimustikku ei õnnestunud esitada. Proovige uuesti."
+    },
+    "thanks": {
+      "title": "Aitäh",
+      "body": "Teie agentuuril on teie vastused olemas ja ta võtab teiega ühendust.",
+      "submitted": "Esitatud {date}",
+      "book": "Broneeri avakõne",
+      "edit": "Muuda minu vastuseid",
+      "editNote": "Vastuseid saab alati muuta. Teie agentuuri teavitatakse."
+    },
+    "conflict": {
+      "title": "Keegi muutis seda vastust",
+      "body": "{name} muutis seda vastust, kui te kirjutasite. Kumba soovite jätta?",
+      "someone": "Keegi teie meeskonnast",
+      "you": "Teie versioon",
+      "empty": "(tühi)",
+      "keepMine": "Jäta minu oma",
+      "useTheirs": "Kasuta tema oma"
+    },
+    "home": {
+      "title": "Sisseelamisküsimustik",
+      "progress": "Vastatud {done} / {total}",
+      "submitted": "Esitatud",
+      "continue": "Jätka",
+      "edit": "Muuda vastuseid"
+    }
   }
 }

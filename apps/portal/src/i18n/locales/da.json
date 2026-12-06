@@ -45,5 +45,138 @@
   },
   "language": {
     "label": "Sprog"
+  },
+  "q": {
+    "title": "Onboarding-spørgeskema",
+    "unavailable": "Der er intet spørgeskema til dig lige nu.",
+    "backHome": "Tilbage til Hjem",
+    "step": "Afsnit {n} af {total}",
+    "also": "Besvaret også af {names}",
+    "answeredBy": "Besvaret af {name}",
+    "back": "Tilbage",
+    "next": "Næste afsnit",
+    "toReview": "Tjek dine svar",
+    "afterSubmit": "Du har allerede sendt. Ændringer, du laver nu, bliver gemt, og dit bureau får besked.",
+    "selected": "{n} af {max} valgt",
+    "sliderUnset": "Flyt skyderen for at vælge",
+    "thisIsOur": "Dette er vores",
+    "otherLabel": "Andet",
+    "otherPlaceholder": "Noget andet",
+    "figmaHint": "Del Figma-filen med {email}.",
+    "link": {
+      "placeholder": "https://"
+    },
+    "heading": {
+      "upload": "Upload venligst",
+      "share": "Del venligst",
+      "performance": "Adgang til performance"
+    },
+    "partner": {
+      "title": "Tilføj Catalyst som partner",
+      "body": "Tilføj dette partner-ID i dine Meta Business-indstillinger.",
+      "copy": "Kopiér",
+      "copied": "Kopieret"
+    },
+    "people": {
+      "name": "Navn",
+      "role": "Rolle",
+      "email": "E-mail",
+      "add": "Tilføj endnu en person",
+      "remove": "Fjern denne person"
+    },
+    "rows": {
+      "add": {
+        "products": "Tilføj produkt",
+        "usps": "Tilføj USP"
+      },
+      "field": {
+        "products": {
+          "name": "Produktnavn",
+          "url_link": "Link til produktet"
+        },
+        "usps": {
+          "title": "USP"
+        }
+      },
+      "objection": "Indvending {n}"
+    },
+    "files": {
+      "upload": "Upload {what}",
+      "types": "PDF, Word, Excel, billeder eller ZIP, op til {mb} MB hver",
+      "uploaded": "Uploadet",
+      "remove": "Fjern {name}",
+      "sending": "Uploader {name}",
+      "cancel": "Annuller",
+      "resume": "Upload af {name} blev ikke afsluttet. Vælg den samme fil igen for at fortsætte.",
+      "discard": "Kassér",
+      "refusal": {
+        "tooLarge": "Filen er større end {mb} MB.",
+        "empty": "Filen er tom.",
+        "type": "Denne filtype accepteres ikke.",
+        "limit": "Du kan tilføje op til {max} filer her.",
+        "storage": "Filen kunne ikke sendes. Tjek din forbindelse, og prøv igen.",
+        "failed": "Noget gik galt. Prøv igen."
+      }
+    },
+    "error": {
+      "answer_too_long": "Dette svar er for langt.",
+      "answer_not_a_choice": "Vælg en af mulighederne.",
+      "answer_not_a_number": "Indtast et tal inden for intervallet.",
+      "answer_not_a_link": "Indtast et link, der starter med https://",
+      "answer_too_many_rows": "Der er for mange poster.",
+      "answer_invalid": "Dette svar kan ikke gemmes. Tjek det, og prøv igen."
+    },
+    "status": {
+      "saving": "Gemmer…",
+      "savedSeconds": "Gemt for {n} s siden",
+      "savedMinutes": "Gemt for {n} min. siden",
+      "error": "Endnu ikke gemt. Vi prøver igen."
+    },
+    "rail": {
+      "label": "Spørgeskemaets afsnit",
+      "count": "{done} af {total} besvaret",
+      "of": "{done} af {total}",
+      "also": "{names} har også svaret",
+      "review": "Tjek dine svar"
+    },
+    "review": {
+      "title": "Tjek dine svar",
+      "intro": "Gå det hele igennem, og send derefter. Du kan stadig ændre svar bagefter.",
+      "edit": "Rediger",
+      "complete": "Udfyldt",
+      "needs": "Mangler svar",
+      "skipped": "Sprunget over (valgfrit)",
+      "files": "{n} filer",
+      "missing": "{n} obligatoriske spørgsmål har endnu intet svar. Du kan sende alligevel og tilføje dem senere.",
+      "missingConfirm": "{n} obligatoriske spørgsmål er stadig tomme. Send alligevel?",
+      "submit": "Send",
+      "submitAnyway": "Send med manglende svar",
+      "keepEditing": "Fortsæt redigering",
+      "failed": "Spørgeskemaet kunne ikke sendes. Prøv igen."
+    },
+    "thanks": {
+      "title": "Tak",
+      "body": "Dit bureau har dine svar og vender tilbage.",
+      "submitted": "Sendt den {date}",
+      "book": "Book opstartsopkald",
+      "edit": "Rediger mine svar",
+      "editNote": "Du kan ændre svar når som helst. Dit bureau får besked."
+    },
+    "conflict": {
+      "title": "Nogen ændrede dette svar",
+      "body": "{name} ændrede dette svar, mens du skrev. Hvilket vil du beholde?",
+      "someone": "Nogen fra dit team",
+      "you": "Din version",
+      "empty": "(tom)",
+      "keepMine": "Behold mit",
+      "useTheirs": "Brug deres"
+    },
+    "home": {
+      "title": "Onboarding-spørgeskema",
+      "progress": "{done} af {total} besvaret",
+      "submitted": "Sendt",
+      "continue": "Fortsæt",
+      "edit": "Rediger svar"
+    }
   }
 }

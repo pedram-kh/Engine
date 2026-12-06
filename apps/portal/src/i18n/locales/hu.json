@@ -45,5 +45,138 @@
   },
   "language": {
     "label": "Nyelv"
+  },
+  "q": {
+    "title": "Bevezető kérdőív",
+    "unavailable": "Jelenleg nincs Önnek kérdőív.",
+    "backHome": "Vissza a főoldalra",
+    "step": "{n}. szakasz / {total}",
+    "also": "Válaszolt még: {names}",
+    "answeredBy": "Válaszolt: {name}",
+    "back": "Vissza",
+    "next": "Következő szakasz",
+    "toReview": "Válaszok ellenőrzése",
+    "afterSubmit": "Már elküldte. A mostani módosítások mentésre kerülnek, és az ügynökség értesítést kap.",
+    "selected": "{n} / {max} kiválasztva",
+    "sliderUnset": "Mozgassa a csúszkát a választáshoz",
+    "thisIsOur": "Ez a mi",
+    "otherLabel": "Egyéb",
+    "otherPlaceholder": "Valami más",
+    "figmaHint": "Ossza meg a Figma-fájlt ezzel: {email}.",
+    "link": {
+      "placeholder": "https://"
+    },
+    "heading": {
+      "upload": "Kérjük, töltse fel",
+      "share": "Kérjük, ossza meg",
+      "performance": "Teljesítményhozzáférés"
+    },
+    "partner": {
+      "title": "Adja hozzá a Catalystet partnerként",
+      "body": "A Meta Business beállításaiban adja hozzá ezt a partnerazonosítót.",
+      "copy": "Másolás",
+      "copied": "Másolva"
+    },
+    "people": {
+      "name": "Név",
+      "role": "Beosztás",
+      "email": "E-mail",
+      "add": "Újabb személy hozzáadása",
+      "remove": "Személy eltávolítása"
+    },
+    "rows": {
+      "add": {
+        "products": "Termék hozzáadása",
+        "usps": "USP hozzáadása"
+      },
+      "field": {
+        "products": {
+          "name": "Termék neve",
+          "url_link": "Link a termékhez"
+        },
+        "usps": {
+          "title": "USP"
+        }
+      },
+      "objection": "{n}. ellenvetés"
+    },
+    "files": {
+      "upload": "{what} feltöltése",
+      "types": "PDF, Word, Excel, képek vagy ZIP, fájlonként legfeljebb {mb} MB",
+      "uploaded": "Feltöltve",
+      "remove": "{name} eltávolítása",
+      "sending": "{name} feltöltése",
+      "cancel": "Mégse",
+      "resume": "A(z) {name} feltöltése nem fejeződött be. A folytatáshoz válassza ki újra ugyanazt a fájlt.",
+      "discard": "Elvetés",
+      "refusal": {
+        "tooLarge": "Ez a fájl nagyobb, mint {mb} MB.",
+        "empty": "Ez a fájl üres.",
+        "type": "Ez a fájltípus nem fogadható el.",
+        "limit": "Itt legfeljebb {max} fájlt adhat hozzá.",
+        "storage": "A fájlt nem sikerült elküldeni. Ellenőrizze a kapcsolatot, és próbálja újra.",
+        "failed": "Hiba történt. Próbálja újra."
+      }
+    },
+    "error": {
+      "answer_too_long": "Ez a válasz túl hosszú.",
+      "answer_not_a_choice": "Válasszon a lehetőségek közül.",
+      "answer_not_a_number": "Adjon meg egy számot a megengedett tartományban.",
+      "answer_not_a_link": "Adjon meg olyan linket, amely https-sel kezdődik.",
+      "answer_too_many_rows": "Túl sok bejegyzés van.",
+      "answer_invalid": "Ezt a választ nem lehet menteni. Ellenőrizze, és próbálja újra."
+    },
+    "status": {
+      "saving": "Mentés…",
+      "savedSeconds": "Mentve {n} mp-cel ezelőtt",
+      "savedMinutes": "Mentve {n} perccel ezelőtt",
+      "error": "Még nincs mentve. Újra megpróbáljuk."
+    },
+    "rail": {
+      "label": "A kérdőív szakaszai",
+      "count": "{done} / {total} megválaszolva",
+      "of": "{done} / {total}",
+      "also": "{names} is válaszolt",
+      "review": "Válaszok ellenőrzése"
+    },
+    "review": {
+      "title": "Válaszok ellenőrzése",
+      "intro": "Nézze át az egészet, majd küldje el. A válaszokat utána is módosíthatja.",
+      "edit": "Szerkesztés",
+      "complete": "Kitöltve",
+      "needs": "Választ igényel",
+      "skipped": "Kihagyva (nem kötelező)",
+      "files": "{n} fájl",
+      "missing": "{n} kötelező kérdésre még nincs válasz. Elküldheti így is, és később pótolhatja.",
+      "missingConfirm": "{n} kötelező kérdés még üres. Elküldi így is?",
+      "submit": "Elküldés",
+      "submitAnyway": "Elküldés hiányzó válaszokkal",
+      "keepEditing": "Szerkesztés folytatása",
+      "failed": "A kérdőívet nem sikerült elküldeni. Próbálja újra."
+    },
+    "thanks": {
+      "title": "Köszönjük",
+      "body": "Az ügynökség megkapta a válaszokat, és jelentkezni fog.",
+      "submitted": "Elküldve: {date}",
+      "book": "Indító hívás foglalása",
+      "edit": "Válaszaim szerkesztése",
+      "editNote": "A válaszokat bármikor módosíthatja. Az ügynökség értesítést kap."
+    },
+    "conflict": {
+      "title": "Valaki módosította ezt a választ",
+      "body": "{name} módosította ezt a választ, miközben Ön gépelt. Melyiket tartsa meg?",
+      "someone": "Valaki a csapatából",
+      "you": "Az Ön verziója",
+      "empty": "(üres)",
+      "keepMine": "Az enyém marad",
+      "useTheirs": "Az övé legyen"
+    },
+    "home": {
+      "title": "Bevezető kérdőív",
+      "progress": "{done} / {total} megválaszolva",
+      "submitted": "Elküldve",
+      "continue": "Folytatás",
+      "edit": "Válaszok szerkesztése"
+    }
   }
 }

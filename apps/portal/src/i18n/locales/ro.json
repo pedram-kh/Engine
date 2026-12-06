@@ -45,5 +45,138 @@
   },
   "language": {
     "label": "Limbă"
+  },
+  "q": {
+    "title": "Chestionar de integrare",
+    "unavailable": "Momentan nu există niciun chestionar pentru dumneavoastră.",
+    "backHome": "Înapoi la Acasă",
+    "step": "Secțiunea {n} din {total}",
+    "also": "A răspuns și {names}",
+    "answeredBy": "Răspuns de {name}",
+    "back": "Înapoi",
+    "next": "Secțiunea următoare",
+    "toReview": "Verificați răspunsurile",
+    "afterSubmit": "Ați trimis deja. Modificările făcute acum se salvează, iar agenția dumneavoastră este informată.",
+    "selected": "{n} din {max} selectate",
+    "sliderUnset": "Mutați cursorul pentru a alege",
+    "thisIsOur": "Acesta este",
+    "otherLabel": "Altele",
+    "otherPlaceholder": "Altceva",
+    "figmaHint": "Partajați fișierul Figma cu {email}.",
+    "link": {
+      "placeholder": "https://"
+    },
+    "heading": {
+      "upload": "Încărcați",
+      "share": "Partajați",
+      "performance": "Acces la performanță"
+    },
+    "partner": {
+      "title": "Adăugați Catalyst ca partener",
+      "body": "În setările Meta Business, adăugați acest ID de partener.",
+      "copy": "Copiați",
+      "copied": "Copiat"
+    },
+    "people": {
+      "name": "Nume",
+      "role": "Rol",
+      "email": "E-mail",
+      "add": "Adăugați încă o persoană",
+      "remove": "Eliminați această persoană"
+    },
+    "rows": {
+      "add": {
+        "products": "Adăugați produs",
+        "usps": "Adăugați USP"
+      },
+      "field": {
+        "products": {
+          "name": "Numele produsului",
+          "url_link": "Link către produs"
+        },
+        "usps": {
+          "title": "USP"
+        }
+      },
+      "objection": "Obiecția {n}"
+    },
+    "files": {
+      "upload": "Încărcați {what}",
+      "types": "PDF, Word, Excel, imagini sau ZIP, până la {mb} MB fiecare",
+      "uploaded": "Încărcat",
+      "remove": "Eliminați {name}",
+      "sending": "Se încarcă {name}",
+      "cancel": "Anulați",
+      "resume": "Încărcarea fișierului {name} nu a fost finalizată. Alegeți din nou același fișier pentru a continua.",
+      "discard": "Renunțați",
+      "refusal": {
+        "tooLarge": "Fișierul depășește {mb} MB.",
+        "empty": "Fișierul este gol.",
+        "type": "Acest tip de fișier nu este acceptat.",
+        "limit": "Puteți adăuga aici până la {max} fișiere.",
+        "storage": "Fișierul nu a putut fi trimis. Verificați conexiunea și încercați din nou.",
+        "failed": "Ceva nu a mers bine. Încercați din nou."
+      }
+    },
+    "error": {
+      "answer_too_long": "Acest răspuns este prea lung.",
+      "answer_not_a_choice": "Alegeți una dintre opțiuni.",
+      "answer_not_a_number": "Introduceți un număr în interval.",
+      "answer_not_a_link": "Introduceți un link care începe cu https://",
+      "answer_too_many_rows": "Sunt prea multe intrări.",
+      "answer_invalid": "Acest răspuns nu poate fi salvat. Verificați-l și încercați din nou."
+    },
+    "status": {
+      "saving": "Se salvează…",
+      "savedSeconds": "Salvat acum {n} s",
+      "savedMinutes": "Salvat acum {n} min",
+      "error": "Încă nesalvat. Vom încerca din nou."
+    },
+    "rail": {
+      "label": "Secțiunile chestionarului",
+      "count": "{done} din {total} completate",
+      "of": "{done} din {total}",
+      "also": "A răspuns și {names}",
+      "review": "Verificați răspunsurile"
+    },
+    "review": {
+      "title": "Verificați răspunsurile",
+      "intro": "Parcurgeți totul, apoi trimiteți. Puteți modifica răspunsurile și după aceea.",
+      "edit": "Editați",
+      "complete": "Complet",
+      "needs": "Răspuns necesar",
+      "skipped": "Omis (opțional)",
+      "files": "{n} fișiere",
+      "missing": "{n} întrebări obligatorii nu au încă răspuns. Puteți trimite oricum și le puteți adăuga mai târziu.",
+      "missingConfirm": "{n} întrebări obligatorii sunt încă goale. Trimiteți oricum?",
+      "submit": "Trimiteți",
+      "submitAnyway": "Trimiteți cu răspunsuri lipsă",
+      "keepEditing": "Continuați editarea",
+      "failed": "Chestionarul nu a putut fi trimis. Încercați din nou."
+    },
+    "thanks": {
+      "title": "Mulțumim",
+      "body": "Agenția dumneavoastră are răspunsurile și vă va contacta.",
+      "submitted": "Trimis pe {date}",
+      "book": "Rezervați apelul de lansare",
+      "edit": "Editați răspunsurile mele",
+      "editNote": "Puteți modifica răspunsurile oricând. Agenția dumneavoastră este informată."
+    },
+    "conflict": {
+      "title": "Cineva a modificat acest răspuns",
+      "body": "{name} a modificat acest răspuns cât timp scriați. Pe care îl păstrați?",
+      "someone": "Cineva din echipa dumneavoastră",
+      "you": "Versiunea dumneavoastră",
+      "empty": "(gol)",
+      "keepMine": "Păstrați-l pe al meu",
+      "useTheirs": "Folosiți-l pe al lor"
+    },
+    "home": {
+      "title": "Chestionar de integrare",
+      "progress": "{done} din {total} completate",
+      "submitted": "Trimis",
+      "continue": "Continuați",
+      "edit": "Editați răspunsurile"
+    }
   }
 }

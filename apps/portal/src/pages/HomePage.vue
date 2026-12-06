@@ -16,6 +16,7 @@ import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
 
 import { portalViewApi } from '@/api/portalApi'
+import { questionnaireApi, type QState } from '@/api/questionnaireApi'
 import PortalShell from '@/components/PortalShell.vue'
 import { session } from '@/stores/session'
 import { refreshWaves, resetWaves, waves } from '@/stores/waves'
@@ -27,12 +28,15 @@ const key = String(route.params['key'])
 const person = computed(() => session.person)
 
 const headers = ref<Record<string, CvHeader | null>>({})
+/** The onboarding questionnaire, when the agency sent one; nothing is drawn while there is none. */
+const questionnaire = ref<QState | null>(null)
 let generation = 0
 
 async function load(): Promise<void> {
   const mine = ++generation
-  await refreshWaves()
+  const [, qs] = await Promise.all([refreshWaves(), questionnaireApi.load().catch(() => null)])
   if (mine !== generation) return
+  questionnaire.value = qs !== null && qs.state !== 'unsent' ? qs : null
   if (waves.state === 'signedOut') {
     session.person = null
     resetWaves()
@@ -97,6 +101,33 @@ watch(locale, (l) => void registerClientViewMessages(target, l))
       <h1 class="text-h5 mb-2" data-test="home-heading">
         {{ t('home.heading', { name: person.name }) }}
       </h1>
+
+      <section v-if="questionnaire" class="portal-wave" data-test="home-questionnaire">
+        <header class="portal-wave__head">
+          <div>
+            <h3 class="portal-wave__name">{{ t('q.home.title') }}</h3>
+            <p class="portal-wave__meta" data-test="home-questionnaire-state">
+              {{
+                questionnaire.state === 'submitted'
+                  ? t('q.home.submitted')
+                  : t('q.home.progress', {
+                      done: questionnaire.progress.answered,
+                      total: questionnaire.progress.total,
+                    })
+              }}
+            </p>
+          </div>
+          <v-btn
+            variant="flat"
+            color="primary"
+            data-test="home-questionnaire-open"
+            @click="router.push({ name: 'questionnaire', params: { key } })"
+            >{{
+              questionnaire.state === 'submitted' ? t('q.home.edit') : t('q.home.continue')
+            }}</v-btn
+          >
+        </header>
+      </section>
 
       <v-skeleton-loader
         v-if="waves.state === 'loading' || waves.state === 'idle'"

@@ -45,5 +45,138 @@
   },
   "language": {
     "label": "Teanga"
+  },
+  "q": {
+    "title": "Ceistneoir ionduchtaithe",
+    "unavailable": "Níl aon cheistneoir duit faoi láthair.",
+    "backHome": "Ar ais go dtí an Baile",
+    "step": "Roinn {n} de {total}",
+    "also": "D'fhreagair {names} freisin",
+    "answeredBy": "D'fhreagair {name}",
+    "back": "Ar ais",
+    "next": "An chéad roinn eile",
+    "toReview": "Seiceáil do fhreagraí",
+    "afterSubmit": "Tá sé curtha isteach agat cheana. Sábhálfar na hathruithe a dhéanann tú anois agus cuirfear do ghníomhaireacht ar an eolas.",
+    "selected": "{n} as {max} roghnaithe",
+    "sliderUnset": "Bog an sleamhnán chun roghnú",
+    "thisIsOur": "Is é seo ár",
+    "otherLabel": "Eile",
+    "otherPlaceholder": "Rud éigin eile",
+    "figmaHint": "Roinn an comhad Figma le {email}.",
+    "link": {
+      "placeholder": "https://"
+    },
+    "heading": {
+      "upload": "Uaslódáil le do thoil",
+      "share": "Roinn le do thoil",
+      "performance": "Rochtain ar fheidhmíocht"
+    },
+    "partner": {
+      "title": "Cuir Catalyst leis mar chomhpháirtí",
+      "body": "I socruithe Meta Business, cuir an ID comhpháirtí seo leis.",
+      "copy": "Cóipeáil",
+      "copied": "Cóipeáilte"
+    },
+    "people": {
+      "name": "Ainm",
+      "role": "Ról",
+      "email": "Ríomhphost",
+      "add": "Cuir duine eile leis",
+      "remove": "Bain an duine seo"
+    },
+    "rows": {
+      "add": {
+        "products": "Cuir táirge leis",
+        "usps": "Cuir USP leis"
+      },
+      "field": {
+        "products": {
+          "name": "Ainm an táirge",
+          "url_link": "Nasc leis an táirge"
+        },
+        "usps": {
+          "title": "USP"
+        }
+      },
+      "objection": "Agóid {n}"
+    },
+    "files": {
+      "upload": "Uaslódáil {what}",
+      "types": "PDF, Word, Excel, íomhánna nó ZIP, suas le {mb} MB an ceann",
+      "uploaded": "Uaslódáilte",
+      "remove": "Bain {name}",
+      "sending": "{name} á uaslódáil",
+      "cancel": "Cealaigh",
+      "resume": "Níor críochnaíodh uaslódáil {name}. Roghnaigh an comhad céanna arís chun leanúint ar aghaidh.",
+      "discard": "Caith amach",
+      "refusal": {
+        "tooLarge": "Tá an comhad sin níos mó ná {mb} MB.",
+        "empty": "Tá an comhad sin folamh.",
+        "type": "Ní ghlactar leis an gcineál comhaid sin.",
+        "limit": "Is féidir leat suas le {max} comhad a chur leis anseo.",
+        "storage": "Níorbh fhéidir an comhad a sheoladh. Seiceáil do cheangal agus bain triail eile as.",
+        "failed": "Chuaigh rud éigin mícheart. Bain triail eile as."
+      }
+    },
+    "error": {
+      "answer_too_long": "Tá an freagra seo rófhada.",
+      "answer_not_a_choice": "Roghnaigh ceann de na roghanna.",
+      "answer_not_a_number": "Cuir isteach uimhir laistigh den raon.",
+      "answer_not_a_link": "Cuir isteach nasc a thosaíonn le https://",
+      "answer_too_many_rows": "Tá an iomarca iontrálacha ann.",
+      "answer_invalid": "Ní féidir an freagra seo a shábháil. Seiceáil é agus bain triail eile as."
+    },
+    "status": {
+      "saving": "Á shábháil…",
+      "savedSeconds": "Sábháilte {n} soicind ó shin",
+      "savedMinutes": "Sábháilte {n} nóim. ó shin",
+      "error": "Níl sé sábháilte fós. Déanfaimid iarracht arís."
+    },
+    "rail": {
+      "label": "Rannáin an cheistneora",
+      "count": "{done} as {total} freagraithe",
+      "of": "{done} as {total}",
+      "also": "D'fhreagair {names} freisin",
+      "review": "Seiceáil do fhreagraí"
+    },
+    "review": {
+      "title": "Seiceáil do fhreagraí",
+      "intro": "Féach tríd gach rud agus ansin seol. Is féidir leat freagraí a athrú ina dhiaidh sin fós.",
+      "edit": "Cuir in eagar",
+      "complete": "Críochnaithe",
+      "needs": "Teastaíonn freagra",
+      "skipped": "Scipeáilte (roghnach)",
+      "files": "{n} comhad",
+      "missing": "Níl freagra fós ar {n} cheist éigeantach. Is féidir leat seoladh mar sin féin agus iad a chur leis níos déanaí.",
+      "missingConfirm": "Tá {n} cheist éigeantach fós folamh. Seol mar sin féin?",
+      "submit": "Seol",
+      "submitAnyway": "Seol le freagraí ar iarraidh",
+      "keepEditing": "Lean ort ag cur in eagar",
+      "failed": "Níorbh fhéidir an ceistneoir a sheoladh. Bain triail eile as."
+    },
+    "thanks": {
+      "title": "Go raibh maith agat",
+      "body": "Tá do fhreagraí ag do ghníomhaireacht agus beidh sí i dteagmháil leat.",
+      "submitted": "Seolta ar {date}",
+      "book": "Cuir glao tosaigh in áirithe",
+      "edit": "Cuir mo fhreagraí in eagar",
+      "editNote": "Is féidir leat freagraí a athrú am ar bith. Cuirtear do ghníomhaireacht ar an eolas."
+    },
+    "conflict": {
+      "title": "D'athraigh duine éigin an freagra seo",
+      "body": "D'athraigh {name} an freagra seo agus tú ag clóscríobh. Cé acu ba mhaith leat a choinneáil?",
+      "someone": "Duine éigin as do fhoireann",
+      "you": "Do leagan",
+      "empty": "(folamh)",
+      "keepMine": "Coinnigh mo cheann",
+      "useTheirs": "Úsáid a gceann"
+    },
+    "home": {
+      "title": "Ceistneoir ionduchtaithe",
+      "progress": "{done} as {total} freagraithe",
+      "submitted": "Seolta",
+      "continue": "Lean ar aghaidh",
+      "edit": "Cuir freagraí in eagar"
+    }
   }
 }

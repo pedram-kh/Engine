@@ -45,5 +45,138 @@
   },
   "language": {
     "label": "Valoda"
+  },
+  "q": {
+    "title": "Ievada anketa",
+    "unavailable": "Pašlaik jums nav anketas.",
+    "backHome": "Atpakaļ uz sākumu",
+    "step": "{n}. sadaļa no {total}",
+    "also": "Atbildēja arī {names}",
+    "answeredBy": "Atbildēja {name}",
+    "back": "Atpakaļ",
+    "next": "Nākamā sadaļa",
+    "toReview": "Pārbaudiet atbildes",
+    "afterSubmit": "Jūs jau esat iesnieguši. Tagad veiktās izmaiņas tiek saglabātas, un jūsu aģentūra tiek informēta.",
+    "selected": "Atlasīts {n} no {max}",
+    "sliderUnset": "Pārvietojiet slīdni, lai izvēlētos",
+    "thisIsOur": "Šis ir mūsu",
+    "otherLabel": "Cits",
+    "otherPlaceholder": "Kaut kas cits",
+    "figmaHint": "Kopīgojiet Figma failu ar {email}.",
+    "link": {
+      "placeholder": "https://"
+    },
+    "heading": {
+      "upload": "Augšupielādējiet",
+      "share": "Kopīgojiet",
+      "performance": "Piekļuve rezultātiem"
+    },
+    "partner": {
+      "title": "Pievienojiet Catalyst kā partneri",
+      "body": "Meta Business iestatījumos pievienojiet šo partnera ID.",
+      "copy": "Kopēt",
+      "copied": "Nokopēts"
+    },
+    "people": {
+      "name": "Vārds",
+      "role": "Loma",
+      "email": "E-pasts",
+      "add": "Pievienot vēl vienu personu",
+      "remove": "Noņemt šo personu"
+    },
+    "rows": {
+      "add": {
+        "products": "Pievienot produktu",
+        "usps": "Pievienot USP"
+      },
+      "field": {
+        "products": {
+          "name": "Produkta nosaukums",
+          "url_link": "Saite uz produktu"
+        },
+        "usps": {
+          "title": "USP"
+        }
+      },
+      "objection": "{n}. iebildums"
+    },
+    "files": {
+      "upload": "Augšupielādēt: {what}",
+      "types": "PDF, Word, Excel, attēli vai ZIP, līdz {mb} MB katrs",
+      "uploaded": "Augšupielādēts",
+      "remove": "Noņemt {name}",
+      "sending": "Augšupielādē: {name}",
+      "cancel": "Atcelt",
+      "resume": "Faila {name} augšupielāde netika pabeigta. Lai turpinātu, vēlreiz izvēlieties to pašu failu.",
+      "discard": "Atmest",
+      "refusal": {
+        "tooLarge": "Šis fails ir lielāks par {mb} MB.",
+        "empty": "Šis fails ir tukšs.",
+        "type": "Šāda veida fails netiek pieņemts.",
+        "limit": "Šeit varat pievienot līdz {max} failiem.",
+        "storage": "Failu neizdevās nosūtīt. Pārbaudiet savienojumu un mēģiniet vēlreiz.",
+        "failed": "Kaut kas nogāja greizi. Mēģiniet vēlreiz."
+      }
+    },
+    "error": {
+      "answer_too_long": "Šī atbilde ir pārāk gara.",
+      "answer_not_a_choice": "Izvēlieties vienu no opcijām.",
+      "answer_not_a_number": "Ievadiet skaitli pieļaujamajā diapazonā.",
+      "answer_not_a_link": "Ievadiet saiti, kas sākas ar https://",
+      "answer_too_many_rows": "Ierakstu ir pārāk daudz.",
+      "answer_invalid": "Šo atbildi nevar saglabāt. Pārbaudiet to un mēģiniet vēlreiz."
+    },
+    "status": {
+      "saving": "Saglabā…",
+      "savedSeconds": "Saglabāts pirms {n} s",
+      "savedMinutes": "Saglabāts pirms {n} min",
+      "error": "Vēl nav saglabāts. Mēģināsim vēlreiz."
+    },
+    "rail": {
+      "label": "Anketas sadaļas",
+      "count": "Atbildēts {done} no {total}",
+      "of": "{done} no {total}",
+      "also": "Atbildēja arī {names}",
+      "review": "Pārbaudiet atbildes"
+    },
+    "review": {
+      "title": "Pārbaudiet atbildes",
+      "intro": "Pārskatiet visu un pēc tam iesniedziet. Atbildes varēsiet mainīt arī vēlāk.",
+      "edit": "Rediģēt",
+      "complete": "Pabeigts",
+      "needs": "Nepieciešama atbilde",
+      "skipped": "Izlaists (neobligāti)",
+      "files": "Faili: {n}",
+      "missing": "Obligāto jautājumu bez atbildes: {n}. Varat tik un tā iesniegt un pievienot tos vēlāk.",
+      "missingConfirm": "Obligāto jautājumu joprojām tukšu: {n}. Iesniegt tik un tā?",
+      "submit": "Iesniegt",
+      "submitAnyway": "Iesniegt ar trūkstošām atbildēm",
+      "keepEditing": "Turpināt rediģēt",
+      "failed": "Anketu neizdevās iesniegt. Mēģiniet vēlreiz."
+    },
+    "thanks": {
+      "title": "Paldies",
+      "body": "Jūsu aģentūrai ir jūsu atbildes, un tā sazināsies ar jums.",
+      "submitted": "Iesniegts {date}",
+      "book": "Rezervēt sākuma zvanu",
+      "edit": "Rediģēt manas atbildes",
+      "editNote": "Atbildes varat mainīt jebkurā laikā. Jūsu aģentūra tiek informēta."
+    },
+    "conflict": {
+      "title": "Kāds mainīja šo atbildi",
+      "body": "{name} mainīja šo atbildi, kamēr jūs rakstījāt. Kuru vēlaties paturēt?",
+      "someone": "Kāds no jūsu komandas",
+      "you": "Jūsu versija",
+      "empty": "(tukšs)",
+      "keepMine": "Paturēt manējo",
+      "useTheirs": "Izmantot viņu"
+    },
+    "home": {
+      "title": "Ievada anketa",
+      "progress": "Atbildēts {done} no {total}",
+      "submitted": "Iesniegts",
+      "continue": "Turpināt",
+      "edit": "Rediģēt atbildes"
+    }
   }
 }

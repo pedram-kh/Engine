@@ -45,5 +45,138 @@
   },
   "language": {
     "label": "Jazyk"
+  },
+  "q": {
+    "title": "Úvodní dotazník",
+    "unavailable": "Teď pro vás není žádný dotazník.",
+    "backHome": "Zpět na úvod",
+    "step": "Část {n} z {total}",
+    "also": "Odpověděl(a) také {names}",
+    "answeredBy": "Odpověděl(a) {name}",
+    "back": "Zpět",
+    "next": "Další část",
+    "toReview": "Zkontrolujte odpovědi",
+    "afterSubmit": "Už jste odeslali. Změny, které nyní uděláte, se uloží a vaše agentura o nich ví.",
+    "selected": "Vybráno {n} z {max}",
+    "sliderUnset": "Posunutím posuvníku vyberte",
+    "thisIsOur": "Toto je naše",
+    "otherLabel": "Jiné",
+    "otherPlaceholder": "Něco jiného",
+    "figmaHint": "Sdílejte soubor Figma s {email}.",
+    "link": {
+      "placeholder": "https://"
+    },
+    "heading": {
+      "upload": "Nahrajte prosím",
+      "share": "Sdílejte prosím",
+      "performance": "Přístup k výkonu"
+    },
+    "partner": {
+      "title": "Přidejte Catalyst jako partnera",
+      "body": "V nastavení Meta Business přidejte toto ID partnera.",
+      "copy": "Kopírovat",
+      "copied": "Zkopírováno"
+    },
+    "people": {
+      "name": "Jméno",
+      "role": "Role",
+      "email": "E-mail",
+      "add": "Přidat další osobu",
+      "remove": "Odebrat tuto osobu"
+    },
+    "rows": {
+      "add": {
+        "products": "Přidat produkt",
+        "usps": "Přidat USP"
+      },
+      "field": {
+        "products": {
+          "name": "Název produktu",
+          "url_link": "Odkaz na produkt"
+        },
+        "usps": {
+          "title": "USP"
+        }
+      },
+      "objection": "Námitka {n}"
+    },
+    "files": {
+      "upload": "Nahrát: {what}",
+      "types": "PDF, Word, Excel, obrázky nebo ZIP, každý do {mb} MB",
+      "uploaded": "Nahráno",
+      "remove": "Odebrat {name}",
+      "sending": "Nahrávání: {name}",
+      "cancel": "Zrušit",
+      "resume": "Nahrávání souboru {name} nebylo dokončeno. Vyberte stejný soubor znovu a pokračujte.",
+      "discard": "Zahodit",
+      "refusal": {
+        "tooLarge": "Tento soubor je větší než {mb} MB.",
+        "empty": "Tento soubor je prázdný.",
+        "type": "Tento typ souboru není přijímán.",
+        "limit": "Zde můžete přidat až {max} souborů.",
+        "storage": "Soubor se nepodařilo odeslat. Zkontrolujte připojení a zkuste to znovu.",
+        "failed": "Něco se nepovedlo. Zkuste to znovu."
+      }
+    },
+    "error": {
+      "answer_too_long": "Tato odpověď je příliš dlouhá.",
+      "answer_not_a_choice": "Vyberte jednu z možností.",
+      "answer_not_a_number": "Zadejte číslo v povoleném rozsahu.",
+      "answer_not_a_link": "Zadejte odkaz začínající https://",
+      "answer_too_many_rows": "Položek je příliš mnoho.",
+      "answer_invalid": "Tuto odpověď nelze uložit. Zkontrolujte ji a zkuste to znovu."
+    },
+    "status": {
+      "saving": "Ukládání…",
+      "savedSeconds": "Uloženo před {n} s",
+      "savedMinutes": "Uloženo před {n} min",
+      "error": "Zatím neuloženo. Zkusíme to znovu."
+    },
+    "rail": {
+      "label": "Části dotazníku",
+      "count": "Zodpovězeno {done} z {total}",
+      "of": "{done} z {total}",
+      "also": "{names} také odpověděl(a)",
+      "review": "Zkontrolujte odpovědi"
+    },
+    "review": {
+      "title": "Zkontrolujte odpovědi",
+      "intro": "Projděte vše a pak odešlete. Odpovědi můžete změnit i později.",
+      "edit": "Upravit",
+      "complete": "Hotovo",
+      "needs": "Chybí odpověď",
+      "skipped": "Přeskočeno (nepovinné)",
+      "files": "Souborů: {n}",
+      "missing": "Povinných otázek bez odpovědi: {n}. Můžete přesto odeslat a doplnit je později.",
+      "missingConfirm": "Povinných otázek stále prázdných: {n}. Odeslat přesto?",
+      "submit": "Odeslat",
+      "submitAnyway": "Odeslat s chybějícími odpověďmi",
+      "keepEditing": "Pokračovat v úpravách",
+      "failed": "Dotazník se nepodařilo odeslat. Zkuste to znovu."
+    },
+    "thanks": {
+      "title": "Děkujeme",
+      "body": "Vaše agentura má vaše odpovědi a ozve se vám.",
+      "submitted": "Odesláno {date}",
+      "book": "Rezervovat úvodní hovor",
+      "edit": "Upravit moje odpovědi",
+      "editNote": "Odpovědi můžete měnit kdykoli. Vaše agentura o tom ví."
+    },
+    "conflict": {
+      "title": "Někdo tuto odpověď změnil",
+      "body": "{name} změnil(a) tuto odpověď, zatímco jste psali. Kterou chcete ponechat?",
+      "someone": "Někdo z vašeho týmu",
+      "you": "Vaše verze",
+      "empty": "(prázdné)",
+      "keepMine": "Ponechat moji",
+      "useTheirs": "Použít jeho/její"
+    },
+    "home": {
+      "title": "Úvodní dotazník",
+      "progress": "Zodpovězeno {done} z {total}",
+      "submitted": "Odesláno",
+      "continue": "Pokračovat",
+      "edit": "Upravit odpovědi"
+    }
   }
 }

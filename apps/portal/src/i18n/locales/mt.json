@@ -45,5 +45,138 @@
   },
   "language": {
     "label": "Lingwa"
+  },
+  "q": {
+    "title": "Kwestjonarju tal-introduzzjoni",
+    "unavailable": "Bħalissa m'hemm l-ebda kwestjonarju għalik.",
+    "backHome": "Lura għall-Home",
+    "step": "Taqsima {n} minn {total}",
+    "also": "Wieġeb ukoll {names}",
+    "answeredBy": "Wieġeb {name}",
+    "back": "Lura",
+    "next": "It-taqsima li jmiss",
+    "toReview": "Iċċekkja t-tweġibiet tiegħek",
+    "afterSubmit": "Diġà bgħatt. L-bidliet li tagħmel issa jiġu ssejvjati u l-aġenzija tiegħek tiġi infurmata.",
+    "selected": "{n} minn {max} magħżula",
+    "sliderUnset": "Mexxi s-slider biex tagħżel",
+    "thisIsOur": "Dan huwa tagħna",
+    "otherLabel": "Oħrajn",
+    "otherPlaceholder": "Xi ħaġa oħra",
+    "figmaHint": "Aqsam il-fajl tal-Figma ma' {email}.",
+    "link": {
+      "placeholder": "https://"
+    },
+    "heading": {
+      "upload": "Tella' jekk jogħġbok",
+      "share": "Aqsam jekk jogħġbok",
+      "performance": "Aċċess għall-prestazzjoni"
+    },
+    "partner": {
+      "title": "Żid lil Catalyst bħala sieħeb",
+      "body": "Fis-settings ta' Meta Business, żid dan l-ID tas-sieħeb.",
+      "copy": "Ikkopja",
+      "copied": "Ikkopjat"
+    },
+    "people": {
+      "name": "Isem",
+      "role": "Rwol",
+      "email": "Email",
+      "add": "Żid persuna oħra",
+      "remove": "Neħħi din il-persuna"
+    },
+    "rows": {
+      "add": {
+        "products": "Żid prodott",
+        "usps": "Żid USP"
+      },
+      "field": {
+        "products": {
+          "name": "Isem il-prodott",
+          "url_link": "Link għall-prodott"
+        },
+        "usps": {
+          "title": "USP"
+        }
+      },
+      "objection": "Oġġezzjoni {n}"
+    },
+    "files": {
+      "upload": "Tella' {what}",
+      "types": "PDF, Word, Excel, immaġini jew ZIP, sa {mb} MB kull wieħed",
+      "uploaded": "Mtella'",
+      "remove": "Neħħi {name}",
+      "sending": "Qed jitella' {name}",
+      "cancel": "Ikkanċella",
+      "resume": "It-tlugħ ta' {name} ma tlestiex. Agħżel l-istess fajl mill-ġdid biex tkompli.",
+      "discard": "Armi",
+      "refusal": {
+        "tooLarge": "Dak il-fajl huwa akbar minn {mb} MB.",
+        "empty": "Dak il-fajl huwa vojt.",
+        "type": "Dak it-tip ta' fajl mhuwiex aċċettat.",
+        "limit": "Tista' żżid sa {max} fajls hawn.",
+        "storage": "Il-fajl ma setax jintbagħat. Iċċekkja l-konnessjoni u erġa' pprova.",
+        "failed": "Xi ħaġa marret ħażin. Erġa' pprova."
+      }
+    },
+    "error": {
+      "answer_too_long": "Din it-tweġiba hija twila wisq.",
+      "answer_not_a_choice": "Agħżel waħda mill-għażliet.",
+      "answer_not_a_number": "Daħħal numru fil-medda.",
+      "answer_not_a_link": "Daħħal link li jibda b'https://",
+      "answer_too_many_rows": "Hemm wisq entrati.",
+      "answer_invalid": "Din it-tweġiba ma tistax tiġi ssejvjata. Iċċekkjaha u erġa' pprova."
+    },
+    "status": {
+      "saving": "Qed jiġi ssejvjat…",
+      "savedSeconds": "Issejvjat {n} s ilu",
+      "savedMinutes": "Issejvjat {n} min ilu",
+      "error": "Għadu ma ġiex issejvjat. Se nerġgħu nippruvaw."
+    },
+    "rail": {
+      "label": "It-taqsimiet tal-kwestjonarju",
+      "count": "{done} minn {total} mwieġba",
+      "of": "{done} minn {total}",
+      "also": "Wieġeb ukoll {names}",
+      "review": "Iċċekkja t-tweġibiet tiegħek"
+    },
+    "review": {
+      "title": "Iċċekkja t-tweġibiet tiegħek",
+      "intro": "Għaddi minn kollox imbagħad ibgħat. Tista' xorta tbiddel it-tweġibiet wara.",
+      "edit": "Editja",
+      "complete": "Komplut",
+      "needs": "Teħtieġ tweġiba",
+      "skipped": "Maqbuż (mhux obbligatorju)",
+      "files": "{n} fajls",
+      "missing": "{n} mistoqsijiet obbligatorji għad m'għandhomx tweġiba. Tista' tibgħat xorta u żżidhom iktar tard.",
+      "missingConfirm": "{n} mistoqsijiet obbligatorji għadhom vojta. Tibgħat xorta?",
+      "submit": "Ibgħat",
+      "submitAnyway": "Ibgħat b'tweġibiet nieqsa",
+      "keepEditing": "Kompli editja",
+      "failed": "Il-kwestjonarju ma setax jintbagħat. Erġa' pprova."
+    },
+    "thanks": {
+      "title": "Grazzi",
+      "body": "L-aġenzija tiegħek għandha t-tweġibiet tiegħek u se tkellmek.",
+      "submitted": "Mibgħut fi {date}",
+      "book": "Ibbukkja l-kiem tal-bidu",
+      "edit": "Editja t-tweġibiet tiegħi",
+      "editNote": "Tista' tbiddel it-tweġibiet f'kull ħin. L-aġenzija tiegħek tiġi infurmata."
+    },
+    "conflict": {
+      "title": "Xi ħadd biddel din it-tweġiba",
+      "body": "{name} biddel/biddlet din it-tweġiba waqt li kont qed tikteb. Liema trid iżżomm?",
+      "someone": "Xi ħadd mit-tim tiegħek",
+      "you": "Il-verżjoni tiegħek",
+      "empty": "(vojt)",
+      "keepMine": "Żomm tiegħi",
+      "useTheirs": "Uża tagħhom"
+    },
+    "home": {
+      "title": "Kwestjonarju tal-introduzzjoni",
+      "progress": "{done} minn {total} mwieġba",
+      "submitted": "Mibgħut",
+      "continue": "Kompli",
+      "edit": "Editja t-tweġibiet"
+    }
   }
 }
