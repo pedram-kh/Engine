@@ -1851,6 +1851,7 @@
         "title": "USPs",
         "subtitle": "4–6 pro Welle, für alle Märkte gemeinsam.",
         "counter": "{count} von {max} USPs",
+        "import": "Aus dem Fragebogen importieren",
         "counterMax": "{count} von {max} USPs · Maximum erreicht",
         "add": "USP hinzufügen",
         "maxReason": "Eine Welle hat höchstens {max} USPs.",

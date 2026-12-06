@@ -1851,6 +1851,7 @@
         "title": "USP",
         "subtitle": "4–6 għal kull mewġa, maqsuma bejn is-swieq kollha.",
         "counter": "{count} minn {max} USP",
+        "import": "Importa mill-kwestjonarju",
         "counterMax": "{count} minn {max} USP · intlaħaq il-massimu",
         "add": "Żid USP",
         "maxReason": "Mewġa jista' jkollha l-aktar {max} USP.",

@@ -255,7 +255,9 @@
     },
     "newComment": "Ny kommentar",
     "badge": "Kommentarer til {part}: {count} åbne",
-    "show": "Vis denne del på siden"
+    "show": "Vis denne del på siden",
+    "write": "Skriv en kommentar",
+    "questionToggle": "Kommentarer til dette spørgsmål"
   },
   "q": {
     "section": {

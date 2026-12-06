@@ -1851,6 +1851,7 @@
         "title": "USP:t",
         "subtitle": "4–6 aaltoa kohden, yhteiset kaikille markkinoille.",
         "counter": "{count} / {max} USP:tä",
+        "import": "Tuo kyselylomakkeesta",
         "counterMax": "{count} / {max} USP:tä · enimmäismäärä saavutettu",
         "add": "Lisää USP",
         "maxReason": "Aallolla on enintään {max} USP:tä.",

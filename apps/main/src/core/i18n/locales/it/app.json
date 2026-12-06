@@ -1851,6 +1851,7 @@
         "title": "USP",
         "subtitle": "Da 4 a 6 per ondata, condivise da tutti i mercati.",
         "counter": "{count} di {max} USP",
+        "import": "Importa dal questionario",
         "counterMax": "{count} di {max} USP · massimo raggiunto",
         "add": "Aggiungi USP",
         "maxReason": "Un'ondata ha al massimo {max} USP.",

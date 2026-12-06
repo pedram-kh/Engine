@@ -255,7 +255,9 @@
     },
     "newComment": "Nieuwe reactie",
     "badge": "Reacties op {part}: {count} open",
-    "show": "Dit deel op de pagina tonen"
+    "show": "Dit deel op de pagina tonen",
+    "write": "Schrijf een reactie",
+    "questionToggle": "Opmerkingen bij deze vraag"
   },
   "q": {
     "section": {

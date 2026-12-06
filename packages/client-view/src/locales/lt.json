@@ -255,7 +255,9 @@
     },
     "newComment": "Naujas komentaras",
     "badge": "Komentarai: {part}, atvirų {count}",
-    "show": "Parodyti šią dalį puslapyje"
+    "show": "Parodyti šią dalį puslapyje",
+    "write": "Parašykite komentarą",
+    "questionToggle": "Komentarai apie šį klausimą"
   },
   "q": {
     "section": {

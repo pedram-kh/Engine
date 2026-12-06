@@ -177,6 +177,8 @@
       "submitted": "Seolta",
       "continue": "Lean ar aghaidh",
       "edit": "Cuir freagraí in eagar"
-    }
+    },
+    "answeredByYou": "Tú a d'fhreagair",
+    "answeredByFormer": "Fhreagair iar-chomhalta"
   }
 }

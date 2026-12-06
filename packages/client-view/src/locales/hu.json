@@ -255,7 +255,9 @@
     },
     "newComment": "Új megjegyzés",
     "badge": "Megjegyzések: {part}, {count} nyitott",
-    "show": "A rész megmutatása az oldalon"
+    "show": "A rész megmutatása az oldalon",
+    "write": "Írjon megjegyzést",
+    "questionToggle": "Megjegyzések ehhez a kérdéshez"
   },
   "q": {
     "section": {

@@ -1851,6 +1851,7 @@
         "title": "USPanna",
         "subtitle": "4–6 in aghaidh an toinn, roinnte ar gach margadh.",
         "counter": "{count} as {max} USP",
+        "import": "Iompórtáil ón gceistneoir",
         "counterMax": "{count} as {max} USP · sroichte an uasmhéid",
         "add": "Cuir USP leis",
         "maxReason": "Níl níos mó ná {max} USP i dtonn.",

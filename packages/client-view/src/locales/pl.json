@@ -255,7 +255,9 @@
     },
     "newComment": "Nowy komentarz",
     "badge": "Komentarze do: {part}, otwartych {count}",
-    "show": "Pokaż tę część na stronie"
+    "show": "Pokaż tę część na stronie",
+    "write": "Napisz komentarz",
+    "questionToggle": "Komentarze do tego pytania"
   },
   "q": {
     "section": {

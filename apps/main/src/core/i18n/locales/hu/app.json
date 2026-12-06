@@ -1851,6 +1851,7 @@
         "title": "USP-k",
         "subtitle": "Hullámonként 4–6, minden piacon közös.",
         "counter": "{count} / {max} USP",
+        "import": "Importálás a kérdőívből",
         "counterMax": "{count} / {max} USP · elérted a maximumot",
         "add": "USP hozzáadása",
         "maxReason": "Egy hullámnak legfeljebb {max} USP-je lehet.",

@@ -1851,6 +1851,7 @@
         "title": "USP:er",
         "subtitle": "4–6 per våg, gemensamma för alla marknader.",
         "counter": "{count} av {max} USP:er",
+        "import": "Importera från frågeformuläret",
         "counterMax": "{count} av {max} USP:er · maxgräns nådd",
         "add": "Lägg till USP",
         "maxReason": "En våg har högst {max} USP:er.",

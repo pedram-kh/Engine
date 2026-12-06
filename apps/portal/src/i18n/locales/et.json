@@ -177,6 +177,8 @@
       "submitted": "Esitatud",
       "continue": "Jätka",
       "edit": "Muuda vastuseid"
-    }
+    },
+    "answeredByYou": "Vastanud sina",
+    "answeredByFormer": "Vastanud endine liige"
   }
 }

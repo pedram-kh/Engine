@@ -177,6 +177,8 @@
       "submitted": "Pateikta",
       "continue": "Tęsti",
       "edit": "Redaguoti atsakymus"
-    }
+    },
+    "answeredByYou": "Atsakėte jūs",
+    "answeredByFormer": "Atsakė buvęs narys"
   }
 }

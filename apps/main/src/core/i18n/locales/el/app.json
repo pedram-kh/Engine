@@ -1851,6 +1851,7 @@
         "title": "USP",
         "subtitle": "4–6 ανά κύμα, κοινά για όλες τις αγορές.",
         "counter": "{count} από {max} USP",
+        "import": "Εισαγωγή από το ερωτηματολόγιο",
         "counterMax": "{count} από {max} USP · συμπληρώθηκε το μέγιστο",
         "add": "Προσθήκη USP",
         "maxReason": "Ένα κύμα έχει το πολύ {max} USP.",

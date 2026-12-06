@@ -1851,6 +1851,7 @@
         "title": "USP",
         "subtitle": "4–6 vienam vilnim, kopīgi visiem tirgiem.",
         "counter": "{count} no {max} USP",
+        "import": "Importēt no aptaujas",
         "counterMax": "{count} no {max} USP · sasniegts maksimums",
         "add": "Pievienot USP",
         "maxReason": "Vilnim ir ne vairāk kā {max} USP.",

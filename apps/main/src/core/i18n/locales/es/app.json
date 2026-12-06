@@ -1851,6 +1851,7 @@
         "title": "USP",
         "subtitle": "De 4 a 6 por oleada, comunes a todos los mercados.",
         "counter": "{count} de {max} USP",
+        "import": "Importar del cuestionario",
         "counterMax": "{count} de {max} USP · máximo alcanzado",
         "add": "Añadir USP",
         "maxReason": "Una oleada tiene como máximo {max} USP.",

@@ -7,7 +7,7 @@
 import { ApiError, formatDateTime } from '@catalyst/api-client'
 import {
   answerLines,
-  CommentsBox,
+  QuestionThread,
   questionActions,
   questionAnchor,
   registerClientViewMessages,
@@ -126,9 +126,6 @@ const waves = ref<WaveResource[]>([])
 const wave = ref<string | null>(null)
 const adding = ref(false)
 const uspResult = ref<{ kind: 'ok' | 'error'; text: string } | null>(null)
-const hasUsps = computed(
-  () => state.value?.questions.some((q) => q.key === 'usps' && q.answered) === true,
-)
 async function loadWaves(): Promise<void> {
   try {
     waves.value = (await wavesApi.list(agencyId.value, brandId, { per_page: 25 })).data
@@ -236,52 +233,15 @@ watch(locale, (l) => void registerClientViewMessages(target, l))
             t('app.questionnaire.answers.changed', { date: date(state.changed_after_submit_at) })
           }}
         </p>
-
-        <div
-          v-if="canUseUsps && hasUsps"
-          class="d-flex flex-wrap align-center ga-3 mt-4"
-          data-test="questionnaire-usps"
-        >
-          <v-select
-            v-model="wave"
-            :items="waves.map((w) => ({ title: w.attributes.name, value: w.id }))"
-            :label="t('app.questionnaire.usps.wave')"
-            :placeholder="
-              waves.length ? t('app.questionnaire.usps.pick') : t('app.questionnaire.usps.noWaves')
-            "
-            :disabled="waves.length === 0"
-            density="compact"
-            hide-details
-            style="max-width: 320px"
-            data-test="questionnaire-usps-wave"
-          />
-          <v-btn
-            variant="outlined"
-            :disabled="wave === null"
-            :loading="adding"
-            data-test="questionnaire-usps-run"
-            @click="addUsps"
-            >{{ t('app.questionnaire.usps.run') }}</v-btn
-          >
-        </div>
-        <p
-          v-if="uspResult"
-          class="text-body-2 mt-2 mb-0"
-          :class="uspResult.kind === 'error' ? 'text-error' : ''"
-          :role="uspResult.kind === 'error' ? 'alert' : 'status'"
-          data-test="questionnaire-usps-result"
-        >
-          {{ uspResult.text }}
-        </p>
       </section>
 
       <section
         v-for="s in bySection"
         :key="s.key"
-        class="agency-card"
+        class="agency-card qa-section"
         :data-test="`answers-${s.key}`"
       >
-        <h2 class="agency-card__title">{{ t(`cv.q.section.${s.key}.title`) }}</h2>
+        <h2 class="agency-card__title qa-section__title">{{ t(`cv.q.section.${s.key}.title`) }}</h2>
         <article
           v-for="q in s.questions"
           :key="q.key"
@@ -324,12 +284,51 @@ watch(locale, (l) => void registerClientViewMessages(target, l))
               }}</span>
             </li>
           </ul>
-          <CommentsBox
+          <div
+            v-if="canUseUsps && q.key === 'usps' && q.answered"
+            class="qa__usps d-flex flex-wrap align-center ga-3"
+            data-test="questionnaire-usps"
+          >
+            <v-select
+              v-model="wave"
+              :items="waves.map((w) => ({ title: w.attributes.name, value: w.id }))"
+              :label="t('app.questionnaire.usps.wave')"
+              :placeholder="
+                waves.length
+                  ? t('app.questionnaire.usps.pick')
+                  : t('app.questionnaire.usps.noWaves')
+              "
+              :disabled="waves.length === 0"
+              density="compact"
+              hide-details
+              style="max-width: 320px"
+              data-test="questionnaire-usps-wave"
+            />
+            <v-btn
+              color="primary"
+              variant="flat"
+              prepend-icon="mdi-playlist-plus"
+              :disabled="wave === null"
+              :loading="adding"
+              data-test="questionnaire-usps-run"
+              @click="addUsps"
+              >{{ t('app.questionnaire.usps.run') }}</v-btn
+            >
+          </div>
+          <p
+            v-if="uspResult"
+            class="text-body-2 mt-2 mb-0"
+            :class="uspResult.kind === 'error' ? 'text-error' : ''"
+            :role="uspResult.kind === 'error' ? 'alert' : 'status'"
+            data-test="questionnaire-usps-result"
+          >
+            {{ uspResult.text }}
+          </p>
+          <QuestionThread
             variant="agency"
             :api="commentsApi"
             :anchor="questionAnchor(q.key)"
             :counts="{ open: q.open_threads, resolved: 0 }"
-            :whole-label="t('cv.q.comments.whole')"
             @changed="load"
           />
         </article>
@@ -339,9 +338,25 @@ watch(locale, (l) => void registerClientViewMessages(target, l))
 </template>
 
 <style scoped>
+.qa-section__title {
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid rgb(var(--v-theme-border-color));
+  font-size: 18px;
+}
+.qa-section {
+  margin-bottom: 32px;
+}
+/* A6: each question is ONE framed block: question, answer, who answered, and the small comment icon (its thread opens inside this frame). */
 .qa {
-  padding: 14px 0;
-  border-top: 1px solid rgb(var(--v-theme-border-color));
+  margin-bottom: 12px;
+  padding: 14px 16px;
+  border: 1px solid rgb(var(--v-theme-border-color));
+  border-radius: 10px;
+  background: rgb(var(--v-theme-surface));
+}
+.qa__usps {
+  margin-top: 12px;
 }
 .qa__head {
   display: flex;

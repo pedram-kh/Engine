@@ -177,6 +177,8 @@
       "submitted": "Inviato",
       "continue": "Continua",
       "edit": "Modifica le risposte"
-    }
+    },
+    "answeredByYou": "Risposto da te",
+    "answeredByFormer": "Risposto da un ex membro"
   }
 }

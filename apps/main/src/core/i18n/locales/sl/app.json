@@ -1851,6 +1851,7 @@
         "title": "USP",
         "subtitle": "4–6 na val, skupni vsem trgom.",
         "counter": "{count} od {max} USP",
+        "import": "Uvozi iz vprašalnika",
         "counterMax": "{count} od {max} USP · doseženo največje število",
         "add": "Dodaj USP",
         "maxReason": "Val ima največ {max} USP.",

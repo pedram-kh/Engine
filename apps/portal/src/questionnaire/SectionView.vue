@@ -66,10 +66,11 @@ async function copy(): Promise<void> {
 .qn-section__row--two {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0 32px;
+  gap: 0 16px;
+  align-items: start;
 }
 .qn-section__heading {
-  margin: 24px 0 0;
+  margin: 40px 0 16px;
   padding-top: 16px;
   border-top: 1px solid rgb(var(--v-theme-border-color));
   font-size: 12px;

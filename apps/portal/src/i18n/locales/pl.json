@@ -177,6 +177,8 @@
       "submitted": "Wysłano",
       "continue": "Kontynuuj",
       "edit": "Edytuj odpowiedzi"
-    }
+    },
+    "answeredByYou": "Odpowiedziałeś(-aś) Ty",
+    "answeredByFormer": "Odpowiedział były członek"
   }
 }

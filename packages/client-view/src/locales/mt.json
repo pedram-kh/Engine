@@ -255,7 +255,9 @@
     },
     "newComment": "Kumment ġdid",
     "badge": "Kummenti dwar {part}: {count} miftuħa",
-    "show": "Uri din il-parti fuq il-paġna"
+    "show": "Uri din il-parti fuq il-paġna",
+    "write": "Ikteb kumment",
+    "questionToggle": "Kummenti dwar din il-mistoqsija"
   },
   "q": {
     "section": {

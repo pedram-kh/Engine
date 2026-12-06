@@ -20,6 +20,11 @@ vi.mock('../api/strategy.api', () => ({
   },
 }))
 
+vi.mock('@/modules/brands/api/questionnaire.api', () => ({
+  questionnaireApi: { show: vi.fn(), useUsps: vi.fn() },
+}))
+
+import { questionnaireApi } from '@/modules/brands/api/questionnaire.api'
 import { strategyApi } from '../api/strategy.api'
 import {
   AGENCY_ULID,
@@ -69,6 +74,61 @@ async function click(selector: string): Promise<void> {
   el.click()
   await flushPromises()
 }
+
+describe('UspsStep: A7 "Import from questionnaire"', () => {
+  beforeEach(() => {
+    vi.clearAllMocks()
+    vi.mocked(strategyApi.listConcepts).mockResolvedValue({ data: [], meta: { market: null } })
+  })
+  afterEach(() => {
+    document.body.innerHTML = ''
+  })
+
+  async function mountImport(
+    answered: boolean,
+    role: 'agency_admin' | 'agency_staff' = 'agency_admin',
+    flag = true,
+  ) {
+    vi.mocked(questionnaireApi.show).mockResolvedValue({
+      state: 'submitted',
+      questions: [{ key: 'usps', answered }],
+    } as never)
+    vi.mocked(strategyApi.listUsps).mockResolvedValue({ data: makeUsps(2) })
+    const w = await mountStrategy(
+      UspsStep,
+      { summary: makeSummary({ usp_count: 2 }) },
+      { role, clientOnboarding: flag },
+    )
+    await flushPromises()
+    return w
+  }
+
+  it('shows only when the brand has key-USP answers (and the role and flag allow it)', async () => {
+    expect((await mountImport(true)).find('[data-test="usps-import"]').exists()).toBe(true)
+    expect((await mountImport(false)).find('[data-test="usps-import"]').exists()).toBe(false)
+    expect(
+      (await mountImport(true, 'agency_staff')).find('[data-test="usps-import"]').exists(),
+    ).toBe(false)
+    expect(
+      (await mountImport(true, 'agency_admin', false)).find('[data-test="usps-import"]').exists(),
+    ).toBe(false)
+  })
+
+  it('appends, says which were added and why not, and reloads the grid', async () => {
+    const w = await mountImport(true)
+    vi.mocked(questionnaireApi.useUsps).mockResolvedValue({
+      added: [{ row: 1, usp: 'a' }],
+      skipped: [{ row: 2, reason: 'cap' }],
+    })
+    await w.get('[data-test="usps-import"]').trigger('click')
+    await flushPromises()
+    expect(questionnaireApi.useUsps).toHaveBeenCalledWith(AGENCY_ULID, BRAND_ULID, WAVE_ULID)
+    expect(w.get('[data-test="usps-import-result"]').text()).toBe(
+      'Added 1, not added 1: the wave already has 6.',
+    )
+    expect(strategyApi.listUsps).toHaveBeenCalledTimes(2)
+  })
+})
 
 describe('UspsStep (PL-2.1)', () => {
   beforeEach(() => {

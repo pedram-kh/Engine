@@ -1851,6 +1851,7 @@
         "title": "USP-uri",
         "subtitle": "4–6 pe val, comune tuturor piețelor.",
         "counter": "{count} din {max} USP-uri",
+        "import": "Importă din chestionar",
         "counterMax": "{count} din {max} USP-uri · maximum atins",
         "add": "Adaugă USP",
         "maxReason": "Un val are cel mult {max} USP-uri.",

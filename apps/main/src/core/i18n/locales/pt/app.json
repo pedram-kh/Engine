@@ -1851,6 +1851,7 @@
         "title": "USP",
         "subtitle": "4 a 6 por onda, partilhadas por todos os mercados.",
         "counter": "{count} de {max} USP",
+        "import": "Importar do questionário",
         "counterMax": "{count} de {max} USP · máximo atingido",
         "add": "Adicionar USP",
         "maxReason": "Uma onda tem no máximo {max} USP.",

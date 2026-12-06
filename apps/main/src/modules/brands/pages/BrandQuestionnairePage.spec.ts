@@ -19,7 +19,7 @@ vi.mock('@/modules/waves/api/waves.api', () => ({ wavesApi: { list: vi.fn() } })
 
 import { wavesApi } from '@/modules/waves/api/waves.api'
 import { BRAND_ULID, makeWave, mountWithApp, type Role } from '@/modules/waves/waveTestKit'
-import { CommentsBox } from '@catalyst/client-view'
+import { QuestionThread } from '@catalyst/client-view'
 import { questionnaireApi, type QQuestion, type QuestionnaireState } from '../api/questionnaire.api'
 import BrandQuestionnairePage from './BrandQuestionnairePage.vue'
 
@@ -114,7 +114,7 @@ describe('BrandQuestionnairePage', () => {
   it('a comment sent from the page reloads the numbers without tearing the page down (found in the walk: the thread closed)', async () => {
     const w = await mountPage(state())
     const before = w.get('[data-test="answer-audience_primary"]').element
-    w.findComponent(CommentsBox).vm.$emit('changed')
+    w.findComponent(QuestionThread).vm.$emit('changed')
     await flushPromises()
     expect(questionnaireApi.show).toHaveBeenCalledTimes(2)
     expect(w.find('[data-test="questionnaire-page-loading"]').exists()).toBe(false)
@@ -133,6 +133,25 @@ describe('BrandQuestionnairePage', () => {
     expect(w.get('[data-test="answer-pain_point-status"]').text()).toBe('Not answered')
     expect(w.get('[data-test="questionnaire-progress"]').text()).toBe('2 of 35 answered')
     expect(w.get('[data-test="questionnaire-submitted"]').text()).toContain('Submitted on')
+  })
+
+  it('A7: "Use as starting USPs" sits inside the key-USPs answer block, not in the summary, and only there', async () => {
+    const w = await mountPage(state())
+    expect(w.get('[data-test="answer-usps"] [data-test="questionnaire-usps-run"]').text()).toBe(
+      'Use as starting USPs',
+    )
+    expect(w.findAll('[data-test="questionnaire-usps-run"]')).toHaveLength(1)
+    expect(
+      w.find('[data-test="answer-audience_primary"] [data-test="questionnaire-usps"]').exists(),
+    ).toBe(false)
+  })
+
+  it('A5/A6: every answered question names who answered, and each question is one block with a single comment icon and no comment bar', async () => {
+    const w = await mountPage(state())
+    expect(w.get('[data-test="answer-usps-by"]').text()).toBe('Answered by Dana Client')
+    const block = w.get('[data-test="answer-audience_primary"]')
+    expect(block.findAll('[data-test="cv-qt-toggle"]')).toHaveLength(1)
+    expect(block.text()).not.toMatch(/This question/)
   })
 
   it('staff can read but has no "Use as starting USPs"', async () => {

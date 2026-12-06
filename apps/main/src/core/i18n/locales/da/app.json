@@ -1851,6 +1851,7 @@
         "title": "USP'er",
         "subtitle": "4–6 pr. bølge, fælles for alle markeder.",
         "counter": "{count} af {max} USP'er",
+        "import": "Importér fra spørgeskemaet",
         "counterMax": "{count} af {max} USP'er · maksimum nået",
         "add": "Tilføj USP",
         "maxReason": "En bølge har højst {max} USP'er.",

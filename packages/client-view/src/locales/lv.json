@@ -255,7 +255,9 @@
     },
     "newComment": "Jauns komentārs",
     "badge": "Komentāri: {part}, atvērti {count}",
-    "show": "Parādīt šo daļu lapā"
+    "show": "Parādīt šo daļu lapā",
+    "write": "Uzrakstiet komentāru",
+    "questionToggle": "Komentāri par šo jautājumu"
   },
   "q": {
     "section": {

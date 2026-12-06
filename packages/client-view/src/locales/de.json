@@ -255,7 +255,9 @@
     },
     "newComment": "Neuer Kommentar",
     "badge": "Kommentare zu {part}: {count} offen",
-    "show": "Diesen Teil auf der Seite zeigen"
+    "show": "Diesen Teil auf der Seite zeigen",
+    "write": "Kommentar schreiben",
+    "questionToggle": "Kommentare zu dieser Frage"
   },
   "q": {
     "section": {

@@ -255,7 +255,9 @@
     },
     "newComment": "Novo comentário",
     "badge": "Comentários sobre {part}: {count} em aberto",
-    "show": "Mostrar esta parte na página"
+    "show": "Mostrar esta parte na página",
+    "write": "Escreva um comentário",
+    "questionToggle": "Comentários sobre esta pergunta"
   },
   "q": {
     "section": {

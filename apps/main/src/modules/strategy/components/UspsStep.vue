@@ -13,6 +13,9 @@ import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import draggable from 'vuedraggable'
 
+import { useAgencyStore } from '@/core/stores/useAgencyStore'
+import { useAuthStore } from '@/modules/auth/stores/useAuthStore'
+import { questionnaireApi, type UspsResult } from '@/modules/brands/api/questionnaire.api'
 import { strategyApi } from '../api/strategy.api'
 import { provideMarkets } from '../useMarkets'
 import { useStrategyContext } from '../composables/useStrategyContext'
@@ -33,6 +36,58 @@ const emit = defineEmits<{
 
 const { t } = useI18n()
 const { scope, canDeleteInUse } = useStrategyContext()
+const authStore = useAuthStore()
+const agencyStore = useAgencyStore()
+
+/**
+ * PL-6X.1 (A7): "Import from questionnaire", shown only when the brand's client has answered the key-USPs question. It appends up to 6, never
+ * replaces, and says which were added and which not and why (the same words as the answers page).
+ */
+const importable = ref(false)
+const importing = ref(false)
+const importResult = ref<{ kind: 'ok' | 'error'; text: string } | null>(null)
+const mayImport = computed(
+  () =>
+    authStore.user?.attributes.features?.client_onboarding === true &&
+    (agencyStore.currentRole === 'agency_admin' || agencyStore.currentRole === 'agency_manager'),
+)
+async function checkImportable(): Promise<void> {
+  const s = scope.value
+  if (s === null || !mayImport.value) return
+  try {
+    const st = await questionnaireApi.show(s.agencyId, s.brandId)
+    importable.value = st.questions.some((q) => q.key === 'usps' && q.answered)
+  } catch {
+    importable.value = false
+  }
+}
+function importText(r: UspsResult): string {
+  if (r.skipped.length === 0) return t('app.questionnaire.usps.added', { n: r.added.length })
+  const why = [...new Set(r.skipped.map((x) => x.reason))]
+    .map((x) => t(`app.questionnaire.usps.reason.${x}`, { max: limits.value.usp_max }))
+    .join('; ')
+  return t('app.questionnaire.usps.addedSkipped', {
+    added: r.added.length,
+    skipped: r.skipped.length,
+    why,
+  })
+}
+async function importFromQuestionnaire(): Promise<void> {
+  const s = scope.value
+  if (s === null) return
+  importing.value = true
+  importResult.value = null
+  try {
+    const r = await questionnaireApi.useUsps(s.agencyId, s.brandId, s.waveId)
+    importResult.value = { kind: 'ok', text: importText(r) }
+    await load()
+    emit('changed')
+  } catch {
+    importResult.value = { kind: 'error', text: t('app.questionnaire.usps.failed') }
+  } finally {
+    importing.value = false
+  }
+}
 
 const limits = computed(() => props.summary.attributes.limits)
 const audienceTitle = computed(() => props.summary.attributes.audience_title)
@@ -67,7 +122,10 @@ async function load(): Promise<void> {
   }
 }
 
-onMounted(load)
+onMounted(() => {
+  void load()
+  void checkImportable()
+})
 
 function openAdd(): void {
   editing.value = null
@@ -164,6 +222,19 @@ function move(usp: WaveUspResource, by: -1 | 1): void {
               : t('app.strategy.usp.counter', { count, max: limits.usp_max })
           }}
         </span>
+        <v-btn
+          v-if="importable"
+          variant="outlined"
+          size="small"
+          class="step-btn"
+          prepend-icon="mdi-clipboard-arrow-down-outline"
+          :loading="importing"
+          :disabled="loading || failed"
+          data-test="usps-import"
+          @click="importFromQuestionnaire"
+        >
+          {{ t('app.strategy.usp.import') }}
+        </v-btn>
         <v-tooltip :disabled="!atMax" location="bottom">
           <template #activator="{ props: tip }">
             <span v-bind="tip">
@@ -194,6 +265,15 @@ function move(usp: WaveUspResource, by: -1 | 1): void {
     >
       {{ t('app.strategy.usp.warning', { min: limits.usp_warn_below }) }}
     </v-alert>
+    <p
+      v-if="importResult"
+      class="text-body-2 ma-0"
+      :class="importResult.kind === 'error' ? 'text-error' : ''"
+      :role="importResult.kind === 'error' ? 'alert' : 'status'"
+      data-test="usps-import-result"
+    >
+      {{ importResult.text }}
+    </p>
     <v-alert
       v-if="notice"
       type="error"

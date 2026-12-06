@@ -1851,6 +1851,7 @@
         "title": "USPs",
         "subtitle": "4–6 per wave, shared across all markets.",
         "counter": "{count} of {max} USPs",
+        "import": "Import from questionnaire",
         "counterMax": "{count} of {max} USPs · maximum reached",
         "add": "Add USP",
         "maxReason": "A wave has at most {max} USPs.",

@@ -1851,6 +1851,7 @@
         "title": "USP-ovi",
         "subtitle": "4–6 po valu, zajednički za sva tržišta.",
         "counter": "{count} od {max} USP-ova",
+        "import": "Uvezi iz upitnika",
         "counterMax": "{count} od {max} USP-ova · dosegnut maksimum",
         "add": "Dodaj USP",
         "maxReason": "Val ima najviše {max} USP-ova.",

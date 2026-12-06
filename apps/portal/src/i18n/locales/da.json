@@ -177,6 +177,8 @@
       "submitted": "Sendt",
       "continue": "Fortsæt",
       "edit": "Rediger svar"
-    }
+    },
+    "answeredByYou": "Besvaret af dig",
+    "answeredByFormer": "Besvaret af et tidligere medlem"
   }
 }

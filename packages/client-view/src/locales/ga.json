@@ -255,7 +255,9 @@
     },
     "newComment": "Trácht nua",
     "badge": "Tuairimí ar {part}: {count} oscailte",
-    "show": "Taispeáin an chuid seo ar an leathanach"
+    "show": "Taispeáin an chuid seo ar an leathanach",
+    "write": "Scríobh tuairim",
+    "questionToggle": "Tuairimí ar an gceist seo"
   },
   "q": {
     "section": {

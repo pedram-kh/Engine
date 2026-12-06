@@ -1851,6 +1851,7 @@
         "title": "USP",
         "subtitle": "4–6 na vlnu, společná pro všechny trhy.",
         "counter": "{count} z {max} USP",
+        "import": "Importovat z dotazníku",
         "counterMax": "{count} z {max} USP · dosaženo maxima",
         "add": "Přidat USP",
         "maxReason": "Vlna má nejvýše {max} USP.",

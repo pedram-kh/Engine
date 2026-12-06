@@ -3,6 +3,8 @@ import { answerLines } from '@catalyst/client-view'
 import { computed, inject, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
+import { answeredByText } from '@/questionnaire/answeredBy'
+import QuestionComments from '@/questionnaire/QuestionComments.vue'
 import { inSection, SECTIONS, type SectionKey } from '@/questionnaire/definition'
 import { QUESTIONNAIRE_KEY } from '@/questionnaire/useQuestionnaire'
 
@@ -10,7 +12,7 @@ import { QUESTIONNAIRE_KEY } from '@/questionnaire/useQuestionnaire'
  * "Check your answers": every section with each question marked Complete, Needs answer or Skipped (optional), the answer in plain text, and an
  * Edit that goes back to the section. Submitting with answers missing is allowed and says so first; nothing is held back.
  */
-const emit = defineEmits<{ edit: [section: SectionKey]; submitted: [] }>()
+const emit = defineEmits<{ edit: [section: SectionKey]; submitted: []; unauthorized: [] }>()
 const { t } = useI18n()
 const qn = inject(QUESTIONNAIRE_KEY)!
 
@@ -31,6 +33,8 @@ const sections = computed(() =>
         state: status(d.key, d.required),
         lines: answerLines(d.key, d.kind, q?.value, (k, n) => t(k, n ?? {})),
         files: q?.files.length ?? 0,
+        by: answeredByText(q?.answered === true, q?.answered_by, t),
+        open: q?.open_threads ?? 0,
       }
     }),
   })),
@@ -80,6 +84,15 @@ async function submit(): Promise<void> {
           </div>
           <p v-for="(l, i) in q.lines" :key="i" class="qn-review__answer">{{ l }}</p>
           <p v-if="q.files" class="qn-hint">{{ t('q.review.files', { n: q.files }) }}</p>
+          <p v-if="q.by" class="qn-hint qn-review__by" :data-test="`review-by-${q.key}`">
+            {{ q.by }}
+          </p>
+          <QuestionComments
+            :question-key="q.key"
+            :open="q.open"
+            @changed="qn.filesChanged()"
+            @unauthorized="emit('unauthorized')"
+          />
         </li>
       </ul>
     </section>
@@ -116,18 +129,19 @@ async function submit(): Promise<void> {
 
 <style scoped>
 .qn-review__section {
-  margin-bottom: 24px;
+  margin-bottom: 40px;
 }
 .qn-review__head {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  margin-bottom: 12px;
   padding-bottom: 8px;
-  border-bottom: 1px solid rgb(var(--v-theme-border-color));
+  border-bottom: 2px solid rgb(var(--v-theme-border-color));
 }
 .qn-review__title {
   margin: 0;
-  font-size: 15px;
+  font-size: 17px;
   font-weight: 600;
 }
 .qn-review__list {
@@ -136,8 +150,14 @@ async function submit(): Promise<void> {
   list-style: none;
 }
 .qn-review__q {
-  padding: 10px 0;
-  border-bottom: 1px solid rgb(var(--v-theme-border-color));
+  margin-bottom: 12px;
+  padding: 14px 16px;
+  border: 1px solid rgb(var(--v-theme-border-color));
+  border-radius: 10px;
+  background: rgb(var(--v-theme-surface));
+}
+.qn-review__by {
+  margin: 8px 0 0;
 }
 .qn-review__label {
   display: flex;

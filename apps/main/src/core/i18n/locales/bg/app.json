@@ -1851,6 +1851,7 @@
         "title": "USP",
         "subtitle": "4–6 на вълна, общи за всички пазари.",
         "counter": "{count} от {max} USP",
+        "import": "Импортиране от въпросника",
         "counterMax": "{count} от {max} USP · достигнат максимум",
         "add": "Добави USP",
         "maxReason": "Вълната има най-много {max} USP.",

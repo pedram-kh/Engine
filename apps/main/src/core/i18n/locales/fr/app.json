@@ -1851,6 +1851,7 @@
         "title": "USP",
         "subtitle": "4 à 6 par vague, communes à tous les marchés.",
         "counter": "{count} sur {max} USP",
+        "import": "Importer depuis le questionnaire",
         "counterMax": "{count} sur {max} USP · maximum atteint",
         "add": "Ajouter une USP",
         "maxReason": "Une vague compte au plus {max} USP.",

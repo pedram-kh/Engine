@@ -177,6 +177,8 @@
       "submitted": "Inskickat",
       "continue": "Fortsätt",
       "edit": "Redigera svar"
-    }
+    },
+    "answeredByYou": "Besvarat av dig",
+    "answeredByFormer": "Besvarat av en tidigare medlem"
   }
 }

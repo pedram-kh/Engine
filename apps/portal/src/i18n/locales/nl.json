@@ -177,6 +177,8 @@
       "submitted": "Verstuurd",
       "continue": "Doorgaan",
       "edit": "Antwoorden bewerken"
-    }
+    },
+    "answeredByYou": "Beantwoord door jou",
+    "answeredByFormer": "Beantwoord door een voormalig lid"
   }
 }

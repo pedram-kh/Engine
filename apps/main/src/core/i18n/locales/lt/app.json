@@ -1851,6 +1851,7 @@
         "title": "USP",
         "subtitle": "4–6 vienai bangai, bendri visoms rinkoms.",
         "counter": "{count} iš {max} USP",
+        "import": "Importuoti iš klausimyno",
         "counterMax": "{count} iš {max} USP · pasiektas maksimumas",
         "add": "Pridėti USP",
         "maxReason": "Banga gali turėti daugiausia {max} USP.",

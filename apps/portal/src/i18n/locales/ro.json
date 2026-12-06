@@ -177,6 +177,8 @@
       "submitted": "Trimis",
       "continue": "Continuați",
       "edit": "Editați răspunsurile"
-    }
+    },
+    "answeredByYou": "Răspuns de tine",
+    "answeredByFormer": "Răspuns de un fost membru"
   }
 }

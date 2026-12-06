@@ -255,7 +255,9 @@
     },
     "newComment": "Comentariu nou",
     "badge": "Comentarii la {part}: {count} deschise",
-    "show": "Arată această parte în pagină"
+    "show": "Arată această parte în pagină",
+    "write": "Scrieți un comentariu",
+    "questionToggle": "Comentarii la această întrebare"
   },
   "q": {
     "section": {

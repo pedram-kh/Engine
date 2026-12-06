@@ -1851,6 +1851,7 @@
         "title": "USP's",
         "subtitle": "4–6 per golf, gedeeld door alle markten.",
         "counter": "{count} van {max} USP's",
+        "import": "Importeren uit de vragenlijst",
         "counterMax": "{count} van {max} USP's · maximum bereikt",
         "add": "USP toevoegen",
         "maxReason": "Een golf heeft hoogstens {max} USP's.",

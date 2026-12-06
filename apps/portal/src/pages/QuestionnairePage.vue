@@ -151,7 +151,12 @@ const showMore = computed(() => qn.state?.state === 'submitted' && step.value !=
             {{ t('q.afterSubmit') }}
           </p>
 
-          <ReviewView v-if="step === 'review'" @edit="move" @submitted="go('thanks')" />
+          <ReviewView
+            v-if="step === 'review'"
+            @edit="move"
+            @submitted="go('thanks')"
+            @unauthorized="signedOut"
+          />
           <template v-else>
             <SectionView :key="step" :section="step" @unauthorized="signedOut" />
             <footer class="qn-page__foot">

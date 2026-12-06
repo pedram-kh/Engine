@@ -177,6 +177,8 @@
       "submitted": "Elküldve",
       "continue": "Folytatás",
       "edit": "Válaszok szerkesztése"
-    }
+    },
+    "answeredByYou": "Te válaszoltál",
+    "answeredByFormer": "Egy volt tag válaszolt"
   }
 }

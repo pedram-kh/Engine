@@ -1851,6 +1851,7 @@
         "title": "USP-d",
         "subtitle": "4–6 laine kohta, ühised kõigile turgudele.",
         "counter": "{count} / {max} USP-d",
+        "import": "Impordi küsimustikust",
         "counterMax": "{count} / {max} USP-d · maksimum täis",
         "add": "Lisa USP",
         "maxReason": "Lainel on kuni {max} USP-d.",

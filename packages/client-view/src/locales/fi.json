@@ -255,7 +255,9 @@
     },
     "newComment": "Uusi kommentti",
     "badge": "Kommentit kohteessa {part}: {count} avointa",
-    "show": "Näytä tämä osa sivulla"
+    "show": "Näytä tämä osa sivulla",
+    "write": "Kirjoita kommentti",
+    "questionToggle": "Tämän kysymyksen kommentit"
   },
   "q": {
     "section": {

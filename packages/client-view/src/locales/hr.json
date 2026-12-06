@@ -255,7 +255,9 @@
     },
     "newComment": "Novi komentar",
     "badge": "Komentari na {part}: {count} otvorenih",
-    "show": "Prikaži ovaj dio na stranici"
+    "show": "Prikaži ovaj dio na stranici",
+    "write": "Napišite komentar",
+    "questionToggle": "Komentari na ovo pitanje"
   },
   "q": {
     "section": {

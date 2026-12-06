@@ -177,6 +177,8 @@
       "submitted": "Odesláno",
       "continue": "Pokračovat",
       "edit": "Upravit odpovědi"
-    }
+    },
+    "answeredByYou": "Odpověděli jste vy",
+    "answeredByFormer": "Odpověděl bývalý člen"
   }
 }

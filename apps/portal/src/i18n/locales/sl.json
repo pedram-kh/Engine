@@ -177,6 +177,8 @@
       "submitted": "Oddano",
       "continue": "Nadaljuj",
       "edit": "Uredi odgovore"
-    }
+    },
+    "answeredByYou": "Odgovorili ste vi",
+    "answeredByFormer": "Odgovoril nekdanji član"
   }
 }

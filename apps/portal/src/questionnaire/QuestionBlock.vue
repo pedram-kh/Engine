@@ -11,6 +11,7 @@ import RowsInput from '@/questionnaire/inputs/RowsInput.vue'
 import SliderInput from '@/questionnaire/inputs/SliderInput.vue'
 import TextInput from '@/questionnaire/inputs/TextInput.vue'
 import QuestionComments from '@/questionnaire/QuestionComments.vue'
+import { answeredByText } from '@/questionnaire/answeredBy'
 import { QUESTIONNAIRE_KEY } from '@/questionnaire/useQuestionnaire'
 import { BY_KEY } from '@/questionnaire/definition'
 import { session } from '@/stores/session'
@@ -31,10 +32,8 @@ const error = computed(() => qn.fieldErrors[props.questionKey])
 const errorText = computed(() =>
   te(`q.error.${error.value}`) ? t(`q.error.${error.value}`) : t('q.error.answer_invalid'),
 )
-const by = computed(() => {
-  const w = q.value?.answered_by
-  return w !== null && w !== undefined && !w.mine && !w.former && w.name !== null ? w.name : null
-})
+// A5: on every answered question, the viewer's own included.
+const by = computed(() => answeredByText(q.value?.answered === true, q.value?.answered_by, t))
 const value = computed({
   get: () => qn.drafts[props.questionKey] ?? null,
   set: (v: unknown) => qn.set(props.questionKey, v),
@@ -134,8 +133,8 @@ const commit = (): void => void qn.flush(props.questionKey)
     <p v-if="error" class="qn-error" role="alert" :data-test="`q-${questionKey}-error`">
       {{ errorText }}
     </p>
-    <p v-if="by" class="qn-hint" :data-test="`q-${questionKey}-by`">
-      {{ t('q.answeredBy', { name: by }) }}
+    <p v-if="by" class="qn-hint qn-q__by" :data-test="`q-${questionKey}-by`">
+      {{ by }}
     </p>
     <QuestionComments
       :question-key="questionKey"
@@ -147,13 +146,13 @@ const commit = (): void => void qn.flush(props.questionKey)
 </template>
 
 <style scoped>
+/* A6: each question is ONE framed block: the question, its hint, the answer, who answered it and the small comment icon. */
 .qn-q {
-  padding: 20px 0;
-  border-top: 1px solid rgb(var(--v-theme-border-color));
-}
-.qn-q:first-of-type {
-  border-top: 0;
-  padding-top: 0;
+  margin: 0 0 16px;
+  padding: 16px 18px;
+  border: 1px solid rgb(var(--v-theme-border-color));
+  border-radius: 10px;
+  background: rgb(var(--v-theme-surface));
 }
 .qn-q__head {
   display: flex;
@@ -173,5 +172,8 @@ const commit = (): void => void qn.flush(props.questionKey)
 }
 .qn-q__hint {
   margin: 0 0 8px;
+}
+.qn-q__by {
+  margin: 10px 0 0;
 }
 </style>

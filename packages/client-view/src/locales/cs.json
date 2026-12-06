@@ -255,7 +255,9 @@
     },
     "newComment": "Nový komentář",
     "badge": "Komentáře k {part}: {count} otevřených",
-    "show": "Ukázat tuto část na stránce"
+    "show": "Ukázat tuto část na stránce",
+    "write": "Napište komentář",
+    "questionToggle": "Komentáře k této otázce"
   },
   "q": {
     "section": {

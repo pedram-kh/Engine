@@ -177,6 +177,8 @@
       "submitted": "Lähetetty",
       "continue": "Jatka",
       "edit": "Muokkaa vastauksia"
-    }
+    },
+    "answeredByYou": "Vastannut sinä",
+    "answeredByFormer": "Vastannut entinen jäsen"
   }
 }

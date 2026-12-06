@@ -255,7 +255,9 @@
     },
     "newComment": "Uus kommentaar",
     "badge": "Kommentaarid: {part}, avatud {count}",
-    "show": "Näita seda osa lehel"
+    "show": "Näita seda osa lehel",
+    "write": "Kirjutage kommentaar",
+    "questionToggle": "Selle küsimuse kommentaarid"
   },
   "q": {
     "section": {
