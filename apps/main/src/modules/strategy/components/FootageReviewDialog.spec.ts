@@ -95,6 +95,8 @@ describe('FootageReviewDialog', () => {
     await open(data([mk('s1', { said_text: 'Hallo welt' })]))
     expect(q('footage-slot-s1')?.textContent).toContain('Ahoj svet')
     expect(q('footage-said-s1')?.textContent).toContain('Hallo welt')
+    // A2: the agency sees it as the creator's note
+    expect(q('footage-said-s1')?.textContent).toContain("Creator's note")
     expect(q('footage-filter-amended')?.textContent).toContain('1')
   })
 

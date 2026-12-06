@@ -394,11 +394,11 @@ describe('flag on', () => {
       expect(q('creator-footage-keep-open')?.textContent).toContain(
         'Keep this page open while uploading',
       )
-      // The box is behind the link "I said it differently"; a B-roll shot has neither.
+      // The box is behind the link "Add a note"; a B-roll shot has neither.
       expect(q('footage-slot-s1')?.querySelector('[data-testid="footage-slot-said"]')).toBeNull()
       expect(
         q('footage-slot-s1')?.querySelector('[data-testid="footage-slot-said-open"]')?.textContent,
-      ).toContain('I said it differently')
+      ).toContain('Add a note')
       expect(q('footage-slot-s3')?.querySelector('[data-testid="footage-slot-said"]')).toBeNull()
       expect(
         q('footage-slot-s3')?.querySelector('[data-testid="footage-slot-said-open"]'),
@@ -412,7 +412,7 @@ describe('flag on', () => {
       ).toBe('B-roll 2_1 · optional')
     })
 
-    it('"I said it differently" opens the box, and the box stays open once it has words', async () => {
+    it('"Add a note" opens the box, and the box stays open once it has words', async () => {
       vi.mocked(creatorBriefApi.show).mockResolvedValue({ data: brief({ acknowledged_at: ACK }) })
       const clip = { id: 'c', bytes: 5, container: 'mp4', name: 'a.mp4', completed_at: null }
       vi.mocked(creatorFootageApi.show).mockResolvedValue(
@@ -446,6 +446,10 @@ describe('flag on', () => {
       expect(
         q('footage-slot-s1')?.querySelector('[data-testid="footage-slot-said-open"]'),
       ).toBeNull()
+      // A2: the box is the "Note for the agency", with the example hint
+      const box = q('footage-slot-s1')?.textContent ?? ''
+      expect(box).toContain('Note for the agency')
+      expect(box).toContain('For example, if you said the line differently.')
     })
 
     it('a locked slot shows "what I actually said" only when something was said (found in the walk)', async () => {
