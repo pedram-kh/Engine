@@ -29,15 +29,19 @@ return [
         ],
         'activity' => [
             'greeting' => 'Hallo :name,',
-            'cta' => 'Marke öffnen',
+            'cta' => 'Antworten öffnen',
             'footer' => 'Sie erhalten diese E-Mail aufgrund Ihrer Benachrichtigungseinstellungen in Catalyst.',
             'submitted' => [
                 'subject' => ':brand hat den Fragebogen abgeschickt',
-                'body' => 'Die Mitarbeitenden von :brand haben ihren Fragebogen abgeschickt. Öffnen Sie die Marke, um ihn zu lesen.',
+                'body' => 'Die Mitarbeitenden von :brand haben ihren Fragebogen abgeschickt. Öffnen Sie die Antworten, um ihn zu lesen.',
             ],
             'changed' => [
                 'subject' => ':brand hat seine Antworten geändert',
-                'body' => 'Die Mitarbeitenden von :brand haben ihre Antworten nach dem Absenden geändert. Öffnen Sie die Marke, um die Änderungen zu sehen.',
+                'body' => 'Die Mitarbeitenden von :brand haben ihre Antworten nach dem Absenden geändert. Öffnen Sie die Antworten, um die Änderungen zu sehen.',
+            ],
+            'comment' => [
+                'subject' => ':brand hat den Fragebogen kommentiert',
+                'body' => 'Jemand bei :brand hat einen Kommentar zum Fragebogen geschrieben. Öffnen Sie die Antworten, um ihn zu lesen.',
             ],
         ],
     ],

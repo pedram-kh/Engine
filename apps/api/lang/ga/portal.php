@@ -29,15 +29,19 @@ return [
         ],
         'activity' => [
             'greeting' => 'Dia duit, :name,',
-            'cta' => 'Oscail an branda',
+            'cta' => 'Oscail na freagraí',
             'footer' => 'Faigheann tú an ríomhphost seo mar gheall ar do shocruithe fógra i Catalyst.',
             'submitted' => [
                 'subject' => 'Chuir :brand an ceistneoir ionduchtaithe isteach',
-                'body' => 'Chuir muintir :brand a gceistneoir ionduchtaithe isteach. Oscail an branda chun é a léamh.',
+                'body' => 'Chuir muintir :brand a gceistneoir isteach. Oscail na freagraí chun é a léamh.',
             ],
             'changed' => [
                 'subject' => 'D\'athraigh :brand a gcuid freagraí',
-                'body' => 'D\'athraigh muintir :brand a gcuid freagraí tar éis iad a chur isteach. Oscail an branda chun na hathruithe a fheiceáil.',
+                'body' => 'D\'athraigh muintir :brand a bhfreagraí tar éis iad a chur isteach. Oscail na freagraí chun na hathruithe a fheiceáil.',
+            ],
+            'comment' => [
+                'subject' => 'Rinne :brand trácht ar an gceistneoir',
+                'body' => 'Scríobh duine ó :brand tráchtaireacht ar an gceistneoir. Oscail na freagraí chun í a léamh.',
             ],
         ],
     ],

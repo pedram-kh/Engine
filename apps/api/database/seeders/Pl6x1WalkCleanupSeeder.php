@@ -65,7 +65,7 @@ final class Pl6x1WalkCleanupSeeder extends Seeder
             foreach (array_chunk($fileIds, 500) as $chunk) {
                 DB::table('brand_files')->whereIn('id', $chunk)->delete();
             }
-            DB::table('notifications')->whereIn('type', ['questionnaire.submitted', 'questionnaire.changed_after_submit'])->delete();
+            DB::table('notifications')->whereIn('type', ['questionnaire.submitted', 'questionnaire.changed_after_submit', 'questionnaire_comment.posted'])->delete();
             DB::table('audit_logs')->where(static fn ($q) => $q->where('action', 'like', 'questionnaire.%')->orWhere('action', 'like', 'questionnaire_comment.%')->orWhere('action', 'like', 'footage_extra.%'))->delete();
         });
     }

@@ -29,15 +29,19 @@ return [
         ],
         'activity' => [
             'greeting' => 'Hallo :name,',
-            'cta' => 'Open het merk',
+            'cta' => 'Antwoorden openen',
             'footer' => 'Je krijgt deze e-mail vanwege je meldingsinstellingen in Catalyst.',
             'submitted' => [
                 'subject' => ':brand heeft de startvragenlijst ingediend',
-                'body' => 'De mensen van :brand hebben hun startvragenlijst ingediend. Open het merk om hem te lezen.',
+                'body' => 'De mensen van :brand hebben hun vragenlijst verstuurd. Open de antwoorden om hem te lezen.',
             ],
             'changed' => [
                 'subject' => ':brand heeft antwoorden gewijzigd',
-                'body' => 'De mensen van :brand hebben hun antwoorden gewijzigd na het indienen. Open het merk om de wijzigingen te zien.',
+                'body' => 'De mensen van :brand hebben hun antwoorden na het versturen gewijzigd. Open de antwoorden om de wijzigingen te zien.',
+            ],
+            'comment' => [
+                'subject' => ':brand heeft op de vragenlijst gereageerd',
+                'body' => 'Iemand van :brand heeft een opmerking bij de vragenlijst geplaatst. Open de antwoorden om die te lezen.',
             ],
         ],
     ],

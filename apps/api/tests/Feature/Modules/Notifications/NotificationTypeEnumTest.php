@@ -78,6 +78,7 @@ it('NotificationType catalogue lists exactly the curated membership', function (
         'wave_client_answer.card_not_moved',
         'questionnaire.submitted',
         'questionnaire.changed_after_submit',
+        'questionnaire_comment.posted',
     ];
 
     $actual = array_map(fn (NotificationType $case): string => $case->value, NotificationType::cases());

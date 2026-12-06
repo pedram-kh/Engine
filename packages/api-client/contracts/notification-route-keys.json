@@ -43,6 +43,7 @@
     "wave_client_comment.posted": { "bag": ["brand_ulid", "wave_ulid"], "push": [] },
     "wave_client_answer.card_not_moved": { "bag": ["brand_ulid", "wave_ulid"], "push": [] },
     "questionnaire.submitted": { "bag": ["brand_ulid"], "push": [] },
-    "questionnaire.changed_after_submit": { "bag": ["brand_ulid"], "push": [] }
+    "questionnaire.changed_after_submit": { "bag": ["brand_ulid"], "push": [] },
+    "questionnaire_comment.posted": { "bag": ["brand_ulid"], "push": [] }
   }
 }

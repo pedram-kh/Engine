@@ -315,6 +315,13 @@ export const appRoutes: RouteRecordRaw[] = [
     component: () => import('@/modules/brands/pages/BrandDetailPage.vue'),
     meta: { layout: 'agency', guards: ['requireAuth', 'requireAgencyUser'] },
   },
+  // PL-6X.1 — the client's onboarding answers (Client files). The questionnaire e-mails and notifications lead here.
+  {
+    path: '/brands/:ulid/questionnaire',
+    name: 'brands.questionnaire',
+    component: () => import('@/modules/brands/pages/BrandQuestionnairePage.vue'),
+    meta: { layout: 'agency', guards: ['requireAuth', 'requireAgencyUser'] },
+  },
   {
     path: '/brands/:ulid/edit',
     name: 'brands.edit',

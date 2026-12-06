@@ -106,6 +106,7 @@ function rkDriverTypes(): array
         'wave_client_answer.card_not_moved',
         'questionnaire.submitted',
         'questionnaire.changed_after_submit',
+        'questionnaire_comment.posted',
         'handoff.brief_sent',
         'handoff.brief_updated',
         'handoff.reminder_sent',
@@ -398,6 +399,12 @@ function rkDrivers(): array
             $w['anna']->post('questionnaire/submit')->assertOk();
             Carbon::setTestNow(Carbon::now()->addMinutes(31));
             QuestionnaireWorld::answer($w['ben'], 'pain_point', ['text' => 'A change'], 1)->assertOk();
+
+            return ['brand_ulid' => $w['brand']->ulid];
+        },
+        'questionnaire_comment.posted' => function (mixed $t): array {
+            $w = QuestionnaireWorld::build();
+            $w['anna']->post('questionnaire/questions/pain_point/comments', ['body' => 'A comment', 'request_id' => (string) Str::uuid()])->assertOk();
 
             return ['brand_ulid' => $w['brand']->ulid];
         },

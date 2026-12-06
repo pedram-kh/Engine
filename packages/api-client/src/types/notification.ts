@@ -74,6 +74,7 @@ export type NotificationType =
   | 'wave_client_answer.card_not_moved'
   | 'questionnaire.submitted'
   | 'questionnaire.changed_after_submit'
+  | 'questionnaire_comment.posted'
 
 /** The acting user who drove the event, when one exists (null for system-driven). */
 export interface NotificationActor {

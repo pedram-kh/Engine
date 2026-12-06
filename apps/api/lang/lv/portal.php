@@ -29,15 +29,19 @@ return [
         ],
         'activity' => [
             'greeting' => 'Sveiki, :name!',
-            'cta' => 'Atvērt zīmolu',
+            'cta' => 'Atvērt atbildes',
             'footer' => 'Jūs saņemat šo e-pastu savu Catalyst paziņojumu iestatījumu dēļ.',
             'submitted' => [
                 'subject' => ':brand iesniedza ievada anketu',
-                'body' => ':brand cilvēki iesniedza savu ievada anketu. Atveriet zīmolu, lai to izlasītu.',
+                'body' => ':brand cilvēki iesniedza savu aptauju. Atveriet atbildes, lai to izlasītu.',
             ],
             'changed' => [
                 'subject' => ':brand mainīja savas atbildes',
-                'body' => ':brand cilvēki mainīja savas atbildes pēc iesniegšanas. Atveriet zīmolu, lai redzētu izmaiņas.',
+                'body' => ':brand cilvēki mainīja savas atbildes pēc iesniegšanas. Atveriet atbildes, lai redzētu izmaiņas.',
+            ],
+            'comment' => [
+                'subject' => ':brand komentēja aptauju',
+                'body' => 'Kāds no :brand uzrakstīja komentāru par aptauju. Atveriet atbildes, lai to izlasītu.',
             ],
         ],
     ],

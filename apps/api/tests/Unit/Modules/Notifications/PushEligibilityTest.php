@@ -77,6 +77,7 @@ it('every NOT-eligible type is out — agency-only, live_verified, application.r
         // PL-6X.1: the questionnaire, agency-only: in-app and email, never push
         NotificationType::QuestionnaireSubmitted,
         NotificationType::QuestionnaireChangedAfterSubmit,
+        NotificationType::QuestionnaireCommentPosted,
         NotificationType::MessageRelationshipReceivedByAgency,
         NotificationType::CampaignApplicationSubmitted,
         // PL-6.2: the agency alert on a decline (agency-only: in-app, no token)

@@ -29,15 +29,19 @@ return [
         ],
         'activity' => [
             'greeting' => 'Olá, :name,',
-            'cta' => 'Abrir a marca',
+            'cta' => 'Abrir as respostas',
             'footer' => 'Recebe este e-mail devido às suas definições de notificações no Catalyst.',
             'submitted' => [
                 'subject' => ':brand enviou o questionário inicial',
-                'body' => 'A equipa de :brand enviou o seu questionário inicial. Abra a marca para o ler.',
+                'body' => 'As pessoas da :brand enviaram o seu questionário. Abra as respostas para o ler.',
             ],
             'changed' => [
                 'subject' => ':brand alterou as suas respostas',
-                'body' => 'A equipa de :brand alterou as respostas depois de as enviar. Abra a marca para ver as alterações.',
+                'body' => 'As pessoas da :brand alteraram as suas respostas depois de enviarem. Abra as respostas para ver as alterações.',
+            ],
+            'comment' => [
+                'subject' => 'A :brand comentou o questionário',
+                'body' => 'Alguém da :brand escreveu um comentário no questionário. Abra as respostas para o ler.',
             ],
         ],
     ],

@@ -8,6 +8,7 @@ use App\Core\Tenancy\CurrentAgencyRole;
 use App\Modules\Agencies\Enums\AgencyRole;
 use App\Modules\Audit\Enums\AuditAction;
 use App\Modules\Audit\Facades\Audit;
+use App\Modules\Portal\Models\ClientPerson;
 use App\Modules\Portal\Questionnaire\Models\BrandQuestionnaire;
 use App\Modules\Portal\Questionnaire\Models\BrandQuestionnaireComment;
 use App\Modules\Portal\Questionnaire\QuestionnaireDefinition;
@@ -23,13 +24,16 @@ use Illuminate\Support\Facades\DB;
  * (author, only while nothing replied), delete (a delete with replies leaves "Comment removed"), and the admin's "Remove text".
  * A person deleted by the agency leaves the comment with no person: the page says "a former client contact".
  * Plain text, 1 to 1000 characters ({@see CommentText}). A request id makes a post safe to retry. Audit: ids and words only, never text.
- * Nobody is mailed for a comment (ruling 4 names only the submit and the changes after it).
+ * The AGENCY is told when a client person posts (batched, see {@see QuestionnaireNotifier::commented()}); the client gets no automatic
+ * notice of an agency comment (PL-5 ruling): the agency uses "Notify client".
  */
 final class QuestionnaireComments
 {
     public const int THREADS_PER_QUESTION = 100;
 
     public const int REPLIES_PER_THREAD = 50;
+
+    public function __construct(private readonly QuestionnaireNotifier $notifier) {}
 
     /** @return Collection<int, BrandQuestionnaireComment> */
     public function list(BrandQuestionnaire $q, ?string $questionKey = null): Collection
@@ -86,6 +90,10 @@ final class QuestionnaireComments
                 $this->clearResolved($parent);
             }
             $this->audit(AuditAction::QuestionnaireCommentPosted, $locked, $row, $actor, $parent?->ulid);
+            if ($actor->isClient()) {
+                $person = ClientPerson::query()->whereKey($actor->personId)->value('ulid');
+                DB::afterCommit(fn () => $this->notifier->commented($locked, is_string($person) ? $person : null, $questionKey));
+            }
 
             return $row;
         });

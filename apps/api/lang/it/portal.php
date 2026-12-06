@@ -29,15 +29,19 @@ return [
         ],
         'activity' => [
             'greeting' => 'Ciao :name,',
-            'cta' => 'Apri il marchio',
+            'cta' => 'Apri le risposte',
             'footer' => 'Ricevi questa e-mail a causa delle tue impostazioni di notifica in Catalyst.',
             'submitted' => [
                 'subject' => ':brand ha inviato il questionario iniziale',
-                'body' => 'Il team di :brand ha inviato il proprio questionario iniziale. Apri il marchio per leggerlo.',
+                'body' => 'Le persone di :brand hanno inviato il loro questionario. Apri le risposte per leggerlo.',
             ],
             'changed' => [
                 'subject' => ':brand ha modificato le sue risposte',
-                'body' => 'Il team di :brand ha modificato le risposte dopo l\'invio. Apri il marchio per vedere le modifiche.',
+                'body' => 'Le persone di :brand hanno modificato le loro risposte dopo l\'invio. Apri le risposte per vedere le modifiche.',
+            ],
+            'comment' => [
+                'subject' => ':brand ha commentato il questionario',
+                'body' => 'Qualcuno di :brand ha scritto un commento sul questionario. Apri le risposte per leggerlo.',
             ],
         ],
     ],

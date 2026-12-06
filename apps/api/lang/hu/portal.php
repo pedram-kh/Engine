@@ -29,15 +29,19 @@ return [
         ],
         'activity' => [
             'greeting' => 'Üdvözöljük, :name!',
-            'cta' => 'Márka megnyitása',
+            'cta' => 'Válaszok megnyitása',
             'footer' => 'Ezt az e-mailt a Catalyst értesítési beállításai miatt kapja.',
             'submitted' => [
                 'subject' => 'A(z) :brand elküldte a bevezető kérdőívet',
-                'body' => 'A(z) :brand munkatársai elküldték a bevezető kérdőívüket. Nyissa meg a márkát az elolvasásához.',
+                'body' => 'A(z) :brand munkatársai elküldték a kérdőívüket. Nyissa meg a válaszokat az elolvasásához.',
             ],
             'changed' => [
                 'subject' => 'A(z) :brand módosította a válaszait',
-                'body' => 'A(z) :brand munkatársai az elküldés után módosították a válaszaikat. Nyissa meg a márkát a változások megtekintéséhez.',
+                'body' => 'A(z) :brand munkatársai a beküldés után módosították a válaszaikat. Nyissa meg a válaszokat a változások megtekintéséhez.',
+            ],
+            'comment' => [
+                'subject' => 'A(z) :brand megjegyzést fűzött a kérdőívhez',
+                'body' => 'A(z) :brand egyik munkatársa megjegyzést írt a kérdőívhez. Nyissa meg a válaszokat az elolvasásához.',
             ],
         ],
     ],

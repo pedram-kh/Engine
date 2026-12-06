@@ -29,15 +29,19 @@ return [
         ],
         'activity' => [
             'greeting' => 'Tere, :name!',
-            'cta' => 'Ava bränd',
+            'cta' => 'Ava vastused',
             'footer' => 'Saate selle e-kirja Catalysti teavitusseadete tõttu.',
             'submitted' => [
                 'subject' => ':brand saatis sissejuhatava küsimustiku ära',
-                'body' => ':brand inimesed saatsid oma sissejuhatava küsimustiku ära. Avage bränd, et seda lugeda.',
+                'body' => ':brand inimesed saatsid oma küsimustiku ära. Ava vastused, et seda lugeda.',
             ],
             'changed' => [
                 'subject' => ':brand muutis oma vastuseid',
-                'body' => ':brand inimesed muutsid oma vastuseid pärast saatmist. Avage bränd, et muudatusi näha.',
+                'body' => ':brand inimesed muutsid oma vastuseid pärast saatmist. Ava vastused, et muudatusi näha.',
+            ],
+            'comment' => [
+                'subject' => ':brand kommenteeris küsimustikku',
+                'body' => 'Keegi :brand juurest kirjutas küsimustikule kommentaari. Ava vastused, et seda lugeda.',
             ],
         ],
     ],

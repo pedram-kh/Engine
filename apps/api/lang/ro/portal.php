@@ -29,15 +29,19 @@ return [
         ],
         'activity' => [
             'greeting' => 'Bună ziua, :name,',
-            'cta' => 'Deschide marca',
+            'cta' => 'Deschide răspunsurile',
             'footer' => 'Primiți acest e-mail din cauza setărilor dumneavoastră de notificări din Catalyst.',
             'submitted' => [
                 'subject' => ':brand a trimis chestionarul de început',
-                'body' => 'Oamenii de la :brand și-au trimis chestionarul de început. Deschideți marca pentru a-l citi.',
+                'body' => 'Oamenii de la :brand și-au trimis chestionarul. Deschide răspunsurile ca să îl citești.',
             ],
             'changed' => [
                 'subject' => ':brand și-a modificat răspunsurile',
-                'body' => 'Oamenii de la :brand și-au modificat răspunsurile după trimitere. Deschideți marca pentru a vedea modificările.',
+                'body' => 'Oamenii de la :brand și-au schimbat răspunsurile după trimitere. Deschide răspunsurile ca să vezi modificările.',
+            ],
+            'comment' => [
+                'subject' => ':brand a comentat chestionarul',
+                'body' => 'Cineva de la :brand a scris un comentariu la chestionar. Deschide răspunsurile ca să îl citești.',
             ],
         ],
     ],

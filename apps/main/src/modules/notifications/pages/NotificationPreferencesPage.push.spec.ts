@@ -186,7 +186,7 @@ describe('push column — native (push available)', () => {
     await flushPromises()
 
     expect(wrapper.findAll('[data-test$="-push"]')).toHaveLength(0)
-    expect(wrapper.findAll('[data-test^="prefs-toggle-"]')).toHaveLength(16)
+    expect(wrapper.findAll('[data-test^="prefs-toggle-"]')).toHaveLength(18)
     wrapper.unmount()
   })
 

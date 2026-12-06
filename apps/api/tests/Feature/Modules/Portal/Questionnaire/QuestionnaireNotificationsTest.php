@@ -10,7 +10,9 @@ use App\Modules\Notifications\Models\NotificationPreference;
 use App\Modules\Portal\Questionnaire\Mail\QuestionnaireActivityMail;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Str;
 use Tests\Support\QuestionnaireWorld;
+use Tests\Support\StrategyFixtures;
 use Tests\TestCase;
 
 uses(TestCase::class, RefreshDatabase::class);
@@ -31,7 +33,7 @@ it('tells every admin and manager, in-app and by e-mail, and never staff or anot
     expect($told)->toContain($w['admin']->id)->and($told)->toContain($w['manager']->id)
         ->and($told)->not->toContain($w['staff']->id)->and($told)->not->toContain($w['otherAdmin']->id);
     Mail::assertQueued(QuestionnaireActivityMail::class, 2);
-    Mail::assertQueued(QuestionnaireActivityMail::class, static fn (QuestionnaireActivityMail $m): bool => ! $m->changedAfterSubmit);
+    Mail::assertQueued(QuestionnaireActivityMail::class, static fn (QuestionnaireActivityMail $m): bool => $m->kind === 'submitted');
 });
 
 it('an email=false row stops that person\'s mail, keeps their in-app row, and leaves the other person\'s mail', function (): void {
@@ -67,4 +69,82 @@ it('carries no answer, no file name and no address in the notification, the mail
 
         return ! str_contains($body, 'SECRET-NAME') && ! str_contains($body, 'Plain answer') && ! str_contains($body, 'pat@client.example.test');
     });
+});
+
+/*
+ * PL-6X.1 Part 0.2: a client person's comment or reply tells the AGENCY (admins and managers, in-app and by e-mail by preference, batched
+ * as PL-5). The client gets no automatic notice of an agency comment (the agency uses "Notify client"). The mail links to the answers
+ * page (Part 0.4), never to /brands/{ulid}.
+ */
+function qnNotifyPost(array $w, string $who, string $text, ?string $parent = null)
+{
+    $p = ['body' => $text, 'request_id' => (string) Str::uuid()] + ($parent === null ? [] : ['parent' => $parent]);
+
+    return $who === 'admin'
+        ? StrategyFixtures::call($w['admin'], 'POST', QuestionnaireWorld::url($w, 'questionnaire/questions/pain_point/comments'), $p)
+        : $w[$who]->post('questionnaire/questions/pain_point/comments', $p);
+}
+
+it('a client comment tells every admin and manager, in-app and by e-mail, never staff, another agency or the client', function (): void {
+    Mail::fake();
+    $w = QuestionnaireWorld::build();
+    qnNotifyPost($w, 'anna', 'CommentSecret one')->assertOk();
+
+    $type = NotificationType::QuestionnaireCommentPosted->value;
+    $told = Notification::query()->where('type', $type)->pluck('recipient_user_id')->all();
+    expect($told)->toContain($w['admin']->id)->and($told)->toContain($w['manager']->id)
+        ->and($told)->not->toContain($w['staff']->id)->and($told)->not->toContain($w['otherAdmin']->id)->and(count($told))->toBe(2);
+    Mail::assertQueued(QuestionnaireActivityMail::class, 2);
+    Mail::assertQueued(QuestionnaireActivityMail::class, static fn (QuestionnaireActivityMail $m): bool => $m->kind === 'comment'
+        && str_ends_with($m->actionUrl, '/brands/'.$w['brand']->ulid.'/questionnaire'));
+});
+
+it('a reply by the other client person tells the agency too, once per batch, and a new batch after the window', function (): void {
+    Mail::fake();
+    $w = QuestionnaireWorld::build();
+    $root = qnNotifyPost($w, 'anna', 'Root')->assertOk()->json('data.id');
+    qnNotifyPost($w, 'ben', 'Reply', $root)->assertOk();
+    $type = NotificationType::QuestionnaireCommentPosted->value;
+    expect(Notification::query()->where('type', $type)->count())->toBe(2);
+    Mail::assertQueued(QuestionnaireActivityMail::class, 2);
+
+    Carbon\Carbon::setTestNow(Carbon\Carbon::now()->addMinutes(31));
+    qnNotifyPost($w, 'ben', 'Later', $root)->assertOk();
+    expect(Notification::query()->where('type', $type)->count())->toBe(4);
+    Mail::assertQueued(QuestionnaireActivityMail::class, 4);
+    Carbon\Carbon::setTestNow();
+});
+
+it('an agency comment notifies nobody automatically: the client gets nothing, and neither does the agency', function (): void {
+    Mail::fake();
+    $w = QuestionnaireWorld::build();
+    $before = Notification::query()->count();
+    qnNotifyPost($w, 'admin', 'From the agency')->assertSuccessful();
+
+    expect(Notification::query()->count())->toBe($before);
+    Mail::assertNotQueued(QuestionnaireActivityMail::class);
+});
+
+it('a retried comment (same request id) does not tell the agency twice, and the e-mail preference is honoured', function (): void {
+    Mail::fake();
+    $w = QuestionnaireWorld::build();
+    NotificationPreference::factory()->ofType(NotificationType::QuestionnaireCommentPosted)->channel(NotificationChannel::Email)->disabled()
+        ->createOne(['user_id' => $w['admin']->id]);
+    $p = ['body' => 'Once', 'request_id' => (string) Str::uuid()];
+    $w['anna']->post('questionnaire/questions/pain_point/comments', $p)->assertOk();
+    $w['anna']->post('questionnaire/questions/pain_point/comments', $p)->assertOk();
+
+    expect(Notification::query()->where('type', NotificationType::QuestionnaireCommentPosted->value)->count())->toBe(2);
+    Mail::assertQueued(QuestionnaireActivityMail::class, 1);
+    Mail::assertNotQueued(QuestionnaireActivityMail::class, static fn (QuestionnaireActivityMail $m): bool => $m->hasTo($w['admin']->email));
+});
+
+it('carries no comment text, no name and no address in the comment notification or its mail', function (): void {
+    Mail::fake();
+    $w = QuestionnaireWorld::build();
+    qnNotifyPost($w, 'anna', 'CommentSecret two')->assertOk();
+
+    $rows = json_encode(Notification::query()->where('type', NotificationType::QuestionnaireCommentPosted->value)->get()->map(static fn ($n): array => $n->data)->all(), JSON_THROW_ON_ERROR);
+    expect(str_contains($rows, 'CommentSecret'))->toBeFalse()->and(str_contains($rows, '@client.example.test'))->toBeFalse()->and($rows)->toContain('pain_point');
+    Mail::assertQueued(QuestionnaireActivityMail::class, static fn (QuestionnaireActivityMail $m): bool => ! str_contains($m->render(), 'CommentSecret') && ! str_contains($m->render(), '@client.example.test'));
 });

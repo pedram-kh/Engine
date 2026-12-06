@@ -106,9 +106,10 @@ const LIVE_TYPES = [
   'wave_client_answer.recorded',
   'wave_client_comment.posted',
   'wave_client_answer.card_not_moved',
-  // PL-6X.1 — the questionnaire: submitted, and changed after submitting. 27 → 29 templates.
+  // PL-6X.1 — the questionnaire: submitted, and changed after submitting. 27 → 30 templates.
   'questionnaire.submitted',
   'questionnaire.changed_after_submit',
+  'questionnaire_comment.posted',
 ] as const
 
 /** Emit-less / forward-declared types that MUST route to the fallback. */
@@ -201,6 +202,7 @@ describe('i18n notifications.* — en/pt/it parity + only-8-templated invariant'
       'message_relationship_received_by_agency',
       'message_relationship_received_by_creator',
       'questionnaire_changed_after_submit',
+      'questionnaire_comment_posted',
       'questionnaire_submitted',
       'wave_client_answer_card_not_moved',
       'wave_client_answer_recorded',
@@ -330,6 +332,7 @@ describe('notifications prefs role-partition — single live-set source of truth
         'message.relationship_received_by_agency',
         // PL-5.1 S10 — what the brand's people do on a shared wave (agency-only).
         'questionnaire.changed_after_submit',
+        'questionnaire_comment.posted',
         'questionnaire.submitted',
         'wave_client_answer.card_not_moved',
         'wave_client_answer.recorded',
@@ -367,8 +370,8 @@ describe('notifications prefs role-partition — single live-set source of truth
 
     const withEmail = rows.filter((r) => r.channels.includes('email')).map((r) => r.type)
     // PL-5.1 S10: the answer and the comment get the batched e-mail; the card-not-moved warning is in-app only.
-    // PL-6X.1: the questionnaire submit and change get the batched e-mail too.
-    expect(withEmail).toHaveLength(18)
+    // PL-6X.1: the questionnaire submit, change and comment get the batched e-mail too.
+    expect(withEmail).toHaveLength(19)
     // The agency-inviter mails and the account-lifecycle mails never get a switch.
     for (const type of [
       'assignment.draft_submitted',

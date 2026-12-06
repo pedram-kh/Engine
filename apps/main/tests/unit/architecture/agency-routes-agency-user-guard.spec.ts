@@ -80,6 +80,8 @@ describe('agency-shell routes — requireAgencyUser guard registration (Sprint 6
       'brands.detail',
       'brands.edit',
       'brands.list',
+      // PL-6X.1 — the client's questionnaire answers (Client files).
+      'brands.questionnaire',
       // Sprint 8 Chunk 1 — campaigns (list / create / detail with tabs).
       'campaigns.create',
       'campaigns.detail',

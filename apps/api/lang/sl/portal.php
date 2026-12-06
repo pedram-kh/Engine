@@ -29,15 +29,19 @@ return [
         ],
         'activity' => [
             'greeting' => 'Pozdravljeni, :name,',
-            'cta' => 'Odpri blagovno znamko',
+            'cta' => 'Odpri odgovore',
             'footer' => 'To e-pošto prejemate zaradi svojih nastavitev obvestil v Catalystu.',
             'submitted' => [
                 'subject' => ':brand je oddala uvodni vprašalnik',
-                'body' => 'Ljudje iz :brand so oddali svoj uvodni vprašalnik. Odprite blagovno znamko, da ga preberete.',
+                'body' => 'Ljudje iz :brand so poslali svoj vprašalnik. Odprite odgovore, da ga preberete.',
             ],
             'changed' => [
                 'subject' => ':brand je spremenila odgovore',
-                'body' => 'Ljudje iz :brand so po oddaji spremenili svoje odgovore. Odprite blagovno znamko, da vidite spremembe.',
+                'body' => 'Ljudje iz :brand so po pošiljanju spremenili svoje odgovore. Odprite odgovore, da vidite spremembe.',
+            ],
+            'comment' => [
+                'subject' => ':brand je komentiral vprašalnik',
+                'body' => 'Nekdo iz :brand je napisal komentar k vprašalniku. Odprite odgovore, da ga preberete.',
             ],
         ],
     ],

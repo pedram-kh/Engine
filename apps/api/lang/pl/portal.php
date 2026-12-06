@@ -29,15 +29,19 @@ return [
         ],
         'activity' => [
             'greeting' => 'Cześć, :name,',
-            'cta' => 'Otwórz markę',
+            'cta' => 'Otwórz odpowiedzi',
             'footer' => 'Otrzymujesz tę wiadomość z powodu swoich ustawień powiadomień w Catalyst.',
             'submitted' => [
                 'subject' => ':brand wysłała ankietę wstępną',
-                'body' => 'Osoby z :brand wysłały swoją ankietę wstępną. Otwórz markę, aby ją przeczytać.',
+                'body' => 'Osoby z :brand wysłały swoją ankietę. Otwórz odpowiedzi, aby ją przeczytać.',
             ],
             'changed' => [
                 'subject' => ':brand zmieniła odpowiedzi',
-                'body' => 'Osoby z :brand zmieniły swoje odpowiedzi po wysłaniu. Otwórz markę, aby zobaczyć zmiany.',
+                'body' => 'Osoby z :brand zmieniły swoje odpowiedzi po wysłaniu. Otwórz odpowiedzi, aby zobaczyć zmiany.',
+            ],
+            'comment' => [
+                'subject' => ':brand skomentowała ankietę',
+                'body' => 'Ktoś z :brand napisał komentarz do ankiety. Otwórz odpowiedzi, aby go przeczytać.',
             ],
         ],
     ],

@@ -29,15 +29,19 @@ return [
         ],
         'activity' => [
             'greeting' => 'Bonġu :name,',
-            'cta' => 'Iftaħ il-marka',
+            'cta' => 'Iftaħ it-tweġibiet',
             'footer' => 'Qed tirċievi din l-email minħabba s-settings tan-notifiki tiegħek f\'Catalyst.',
             'submitted' => [
                 'subject' => ':brand ibgħat il-kwestjonarju tal-introduzzjoni',
-                'body' => 'In-nies ta\' :brand bagħtu l-kwestjonarju tal-introduzzjoni tagħhom. Iftaħ il-marka biex taqrah.',
+                'body' => 'In-nies ta\' :brand bagħtu l-kwestjonarju tagħhom. Iftaħ it-tweġibiet biex taqrah.',
             ],
             'changed' => [
                 'subject' => ':brand biddel it-tweġibiet tiegħu',
-                'body' => 'In-nies ta\' :brand biddlu t-tweġibiet tagħhom wara li bagħtuhom. Iftaħ il-marka biex tara l-bidliet.',
+                'body' => 'In-nies ta\' :brand biddlu t-tweġibiet tagħhom wara li bagħtuhom. Iftaħ it-tweġibiet biex tara l-bidliet.',
+            ],
+            'comment' => [
+                'subject' => ':brand ikkummenta fuq il-kwestjonarju',
+                'body' => 'Xi ħadd minn :brand kiteb kummentarju fuq il-kwestjonarju. Iftaħ it-tweġibiet biex taqrah.',
             ],
         ],
     ],

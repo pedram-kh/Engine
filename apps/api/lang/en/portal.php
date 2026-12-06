@@ -29,15 +29,19 @@ return [
         ],
         'activity' => [
             'greeting' => 'Hello :name,',
-            'cta' => 'Open the brand',
+            'cta' => 'Open the answers',
             'footer' => 'You are getting this email because of your notification settings in Catalyst.',
             'submitted' => [
                 'subject' => ':brand submitted the onboarding questionnaire',
-                'body' => 'The people at :brand have submitted their onboarding questionnaire. Open the brand to read it.',
+                'body' => 'The people at :brand have submitted their onboarding questionnaire. Open the answers to read it.',
             ],
             'changed' => [
                 'subject' => ':brand changed their onboarding answers',
-                'body' => 'The people at :brand changed their onboarding answers after submitting. Open the brand to read the changes.',
+                'body' => 'The people at :brand changed their onboarding answers after submitting. Open the answers to read the changes.',
+            ],
+            'comment' => [
+                'subject' => ':brand commented on the onboarding questionnaire',
+                'body' => 'Someone at :brand wrote a comment on the onboarding questionnaire. Open the answers to read it.',
             ],
         ],
     ],

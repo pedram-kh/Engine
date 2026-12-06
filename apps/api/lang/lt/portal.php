@@ -29,15 +29,19 @@ return [
         ],
         'activity' => [
             'greeting' => 'Sveiki, :name,',
-            'cta' => 'Atidaryti prekės ženklą',
+            'cta' => 'Atidaryti atsakymus',
             'footer' => 'Šį el. laišką gaunate dėl savo pranešimų nustatymų „Catalyst“.',
             'submitted' => [
                 'subject' => ':brand pateikė įvadinį klausimyną',
-                'body' => ':brand žmonės pateikė savo įvadinį klausimyną. Atidarykite prekės ženklą, kad jį perskaitytumėte.',
+                'body' => ':brand žmonės išsiuntė savo klausimyną. Atidarykite atsakymus, kad jį perskaitytumėte.',
             ],
             'changed' => [
                 'subject' => ':brand pakeitė savo atsakymus',
-                'body' => ':brand žmonės pakeitė savo atsakymus po pateikimo. Atidarykite prekės ženklą, kad pamatytumėte pakeitimus.',
+                'body' => ':brand žmonės pakeitė savo atsakymus po išsiuntimo. Atidarykite atsakymus, kad pamatytumėte pakeitimus.',
+            ],
+            'comment' => [
+                'subject' => ':brand pakomentavo klausimyną',
+                'body' => 'Kažkas iš :brand parašė komentarą apie klausimyną. Atidarykite atsakymus, kad jį perskaitytumėte.',
             ],
         ],
     ],

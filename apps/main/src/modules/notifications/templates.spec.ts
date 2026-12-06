@@ -253,6 +253,7 @@ describe('PL-5.1 A4: the client-activity preference rows', () => {
     'wave_client_answer.card_not_moved',
     'questionnaire.submitted',
     'questionnaire.changed_after_submit',
+    'questionnaire_comment.posted',
   ]
   const types = (options?: { clientPortal?: boolean }): string[] =>
     preferenceGroupsForRole('agency', options).flatMap((g) => g.types.map((t) => t.type))
@@ -306,6 +307,7 @@ describe('AH-101 preference matrix registry', () => {
     'wave_client_comment.posted',
     'questionnaire.submitted',
     'questionnaire.changed_after_submit',
+    'questionnaire_comment.posted',
   ]
 
   it('offers an email switch for exactly the guarded types', () => {

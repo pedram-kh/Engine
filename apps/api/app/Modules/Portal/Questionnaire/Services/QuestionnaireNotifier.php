@@ -20,8 +20,8 @@ use Illuminate\Support\Facades\Mail;
  * WHO: every admin and manager of the agency (`Agency::notifiableMembers()`), in-app and by e-mail by their OWN preferences
  * ({@see NotificationService::notify()} honours `in_app`; {@see NotificationService::isEmailEnabled()} the e-mail).
  * WHAT: a data bag of ids and codes only (brand, questionnaire, a person's ulid): never an answer, a file name or an address. The e-mail
- * names the brand and links to the brand page.
- * WHEN: a SUBMIT always tells everyone (it happens once). A CHANGE after submit is batched as in PL-5: one in-app row and one e-mail per
+ * names the brand and links to the answers page.
+ * WHEN: a SUBMIT always tells everyone (it happens once). A CHANGE after submit, or a client's COMMENT, is batched as in PL-5: one in-app row and one e-mail per
  * recipient and brand in {@see self::WINDOW_MINUTES} minutes, decided by an atomic conditional update on `brand_questionnaire_marks`.
  * A submit also sets the mark, so a change a minute later does not tell them again.
  */
@@ -41,7 +41,19 @@ final class QuestionnaireNotifier
         $this->deliver($questionnaire, NotificationType::QuestionnaireChangedAfterSubmit, $personUlid, always: false);
     }
 
-    private function deliver(BrandQuestionnaire $q, NotificationType $type, ?string $personUlid, bool $always): void
+    /** A client person commented or replied on an answer: the agency is told, batched like a change after submit. The question key is a code. */
+    public function commented(BrandQuestionnaire $questionnaire, ?string $personUlid, string $questionKey): void
+    {
+        $this->deliver($questionnaire, NotificationType::QuestionnaireCommentPosted, $personUlid, always: false, questionKey: $questionKey);
+    }
+
+    /** Where every questionnaire mail and notification leads: the brand's answers page in Client files (never `/brands/{ulid}`). */
+    public static function answersUrl(string $brandUlid): string
+    {
+        return rtrim((string) config('app.frontend_main_url', 'http://127.0.0.1:5173'), '/').'/brands/'.$brandUlid.'/questionnaire';
+    }
+
+    private function deliver(BrandQuestionnaire $q, NotificationType $type, ?string $personUlid, bool $always, ?string $questionKey = null): void
     {
         $brand = Brand::withTrashed()->whereKey($q->brand_id)->first();
         $agency = Agency::query()->whereKey($q->agency_id)->first();
@@ -56,7 +68,7 @@ final class QuestionnaireNotifier
                 recipient: $user,
                 type: $type,
                 subject: $q,
-                data: ['brand_ulid' => $brand->ulid, 'questionnaire_ulid' => $q->ulid, 'person' => $personUlid],
+                data: ['brand_ulid' => $brand->ulid, 'questionnaire_ulid' => $q->ulid, 'person' => $personUlid] + ($questionKey === null ? [] : ['question' => $questionKey]),
             );
             if ($user->email === '' || ! $this->notifications->isEmailEnabled($user, $type)) {
                 continue;
@@ -64,8 +76,12 @@ final class QuestionnaireNotifier
             Mail::to($user->email)->locale($user->mailLocale())->queue(new QuestionnaireActivityMail(
                 recipientName: $user->name,
                 brandName: $brand->name,
-                changedAfterSubmit: $type === NotificationType::QuestionnaireChangedAfterSubmit,
-                actionUrl: rtrim((string) config('app.frontend_main_url', 'http://127.0.0.1:5173'), '/').'/brands/'.$brand->ulid,
+                kind: match ($type) {
+                    NotificationType::QuestionnaireChangedAfterSubmit => 'changed',
+                    NotificationType::QuestionnaireCommentPosted => 'comment',
+                    default => 'submitted',
+                },
+                actionUrl: self::answersUrl($brand->ulid),
             ));
         }
     }

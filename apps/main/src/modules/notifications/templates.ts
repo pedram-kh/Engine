@@ -222,10 +222,10 @@ const TO_WAVE_STRATEGY: NotificationDestination = {
   name: 'strategy.index',
   params: { ulid: 'brand_ulid', waveUlid: 'wave_ulid' },
 }
-// PL-6X.1 — the brand's page, where the questionnaire is read.
-const TO_BRAND: NotificationDestination = {
+// PL-6X.1 — the brand's questionnaire answers page (Client files), where the answers and their comments are read.
+const TO_QUESTIONNAIRE: NotificationDestination = {
   kind: 'route',
-  name: 'brands.detail',
+  name: 'brands.questionnaire',
   params: { ulid: 'brand_ulid' },
 }
 const campaignTab = (tab: string): NotificationDestination => ({
@@ -457,17 +457,25 @@ const LIVE_TYPES: Partial<Record<NotificationType, LiveNotificationType>> = {
     destination: TO_WAVE_STRATEGY,
     preference: { group: 'client_portal', channels: IN_APP_ONLY },
   },
-  // PL-6X.1 — the brand's people submitted the onboarding questionnaire, or changed it after submitting. Agency-only. Opens the brand.
+  // PL-6X.1 — the brand's people submitted the onboarding questionnaire, or changed it after submitting. Agency-only. Opens the answers page.
   'questionnaire.submitted': {
     templateKey: 'notifications.types.questionnaire_submitted',
     recipient: 'agency',
-    destination: TO_BRAND,
+    destination: TO_QUESTIONNAIRE,
     preference: { group: 'client_portal', channels: IN_APP_AND_EMAIL },
   },
   'questionnaire.changed_after_submit': {
     templateKey: 'notifications.types.questionnaire_changed_after_submit',
     recipient: 'agency',
-    destination: TO_BRAND,
+    destination: TO_QUESTIONNAIRE,
+    preference: { group: 'client_portal', channels: IN_APP_AND_EMAIL },
+  },
+  // PL-6X.1 — a client person commented or replied on an answer. Agency-only: the client gets no automatic notice (the agency uses
+  // "Notify client").
+  'questionnaire_comment.posted': {
+    templateKey: 'notifications.types.questionnaire_comment_posted',
+    recipient: 'agency',
+    destination: TO_QUESTIONNAIRE,
     preference: { group: 'client_portal', channels: IN_APP_AND_EMAIL },
   },
   // PL-6.1 S7 — the agency told the creator "not selected". Creator-only, all three channels. Its preference row exists only

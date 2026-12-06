@@ -192,6 +192,8 @@ enum NotificationType: string
     // manager of the agency; the data bag holds ids and codes ONLY (never an answer). Batched: at most one per recipient and brand in 30 minutes.
     case QuestionnaireSubmitted = 'questionnaire.submitted';
     case QuestionnaireChangedAfterSubmit = 'questionnaire.changed_after_submit';
+    // A client person commented or replied on an answer. Agency-only (the client gets no automatic notice); batched with the others.
+    case QuestionnaireCommentPosted = 'questionnaire_comment.posted';
 
     /**
      * The AuditAction this notification type mirrors. Proves the one-vocabulary

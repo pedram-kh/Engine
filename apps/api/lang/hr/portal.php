@@ -29,15 +29,19 @@ return [
         ],
         'activity' => [
             'greeting' => 'Pozdrav, :name,',
-            'cta' => 'Otvori brend',
+            'cta' => 'Otvori odgovore',
             'footer' => 'Ovu e-poruku primate zbog svojih postavki obavijesti u Catalystu.',
             'submitted' => [
                 'subject' => ':brand je poslao uvodni upitnik',
-                'body' => 'Ljudi iz :brand poslali su svoj uvodni upitnik. Otvorite brend da ga pročitate.',
+                'body' => 'Ljudi iz :brand poslali su svoj upitnik. Otvorite odgovore da ga pročitate.',
             ],
             'changed' => [
                 'subject' => ':brand je promijenio odgovore',
-                'body' => 'Ljudi iz :brand promijenili su svoje odgovore nakon slanja. Otvorite brend da vidite promjene.',
+                'body' => 'Ljudi iz :brand promijenili su svoje odgovore nakon slanja. Otvorite odgovore da vidite promjene.',
+            ],
+            'comment' => [
+                'subject' => ':brand je komentirao upitnik',
+                'body' => 'Netko iz :brand napisao je komentar na upitnik. Otvorite odgovore da ga pročitate.',
             ],
         ],
     ],

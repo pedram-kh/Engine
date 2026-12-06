@@ -29,15 +29,19 @@ return [
         ],
         'activity' => [
             'greeting' => 'Hej :name,',
-            'cta' => 'Åbn brandet',
+            'cta' => 'Åbn svarene',
             'footer' => 'Du får denne e-mail på grund af dine indstillinger for notifikationer i Catalyst.',
             'submitted' => [
                 'subject' => ':brand har indsendt spørgeskemaet',
-                'body' => 'Folkene hos :brand har indsendt deres spørgeskema. Åbn brandet for at læse det.',
+                'body' => 'Folkene hos :brand har sendt deres spørgeskema. Åbn svarene for at læse det.',
             ],
             'changed' => [
                 'subject' => ':brand har ændret sine svar',
-                'body' => 'Folkene hos :brand har ændret deres svar efter indsendelsen. Åbn brandet for at se ændringerne.',
+                'body' => 'Folkene hos :brand har ændret deres svar efter indsendelsen. Åbn svarene for at se ændringerne.',
+            ],
+            'comment' => [
+                'subject' => ':brand har kommenteret spørgeskemaet',
+                'body' => 'Én hos :brand har skrevet en kommentar til spørgeskemaet. Åbn svarene for at læse den.',
             ],
         ],
     ],

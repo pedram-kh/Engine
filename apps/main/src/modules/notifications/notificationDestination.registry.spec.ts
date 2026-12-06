@@ -120,6 +120,7 @@ describe('recipient parity — a notification never opens the other app', () => 
     'messages.inbox',
     'strategy.index',
     'brands.detail',
+    'brands.questionnaire',
   ])
 
   it.each(CONTRACT_TYPES)('%s: the destination belongs to the recipient', (type) => {

@@ -29,15 +29,19 @@ return [
         ],
         'activity' => [
             'greeting' => 'Dobrý deň, :name,',
-            'cta' => 'Otvoriť značku',
+            'cta' => 'Otvoriť odpovede',
             'footer' => 'Tento e-mail dostávate kvôli svojim nastaveniam oznámení v Catalyst.',
             'submitted' => [
                 'subject' => ':brand odoslala úvodný dotazník',
-                'body' => 'Ľudia z :brand odoslali svoj úvodný dotazník. Otvorte značku a prečítajte si ho.',
+                'body' => 'Ľudia z :brand odoslali svoj dotazník. Otvorte odpovede a prečítajte si ich.',
             ],
             'changed' => [
                 'subject' => ':brand zmenila odpovede',
-                'body' => 'Ľudia z :brand zmenili svoje odpovede po odoslaní. Otvorte značku a pozrite si zmeny.',
+                'body' => 'Ľudia z :brand zmenili svoje odpovede po odoslaní. Otvorte odpovede a pozrite si zmeny.',
+            ],
+            'comment' => [
+                'subject' => ':brand okomentoval dotazník',
+                'body' => 'Niekto z :brand napísal komentár k dotazníku. Otvorte odpovede a prečítajte si ho.',
             ],
         ],
     ],

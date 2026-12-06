@@ -29,15 +29,19 @@ return [
         ],
         'activity' => [
             'greeting' => 'Hej :name,',
-            'cta' => 'Öppna varumärket',
+            'cta' => 'Öppna svaren',
             'footer' => 'Du får det här e-postmeddelandet på grund av dina aviseringsinställningar i Catalyst.',
             'submitted' => [
                 'subject' => ':brand har skickat in introduktionsformuläret',
-                'body' => 'Personerna på :brand har skickat in sitt introduktionsformulär. Öppna varumärket för att läsa det.',
+                'body' => 'Personerna på :brand har skickat in sitt frågeformulär. Öppna svaren för att läsa det.',
             ],
             'changed' => [
                 'subject' => ':brand har ändrat sina svar',
-                'body' => 'Personerna på :brand har ändrat sina svar efter inskickandet. Öppna varumärket för att se ändringarna.',
+                'body' => 'Personerna på :brand har ändrat sina svar efter att de skickats in. Öppna svaren för att se ändringarna.',
+            ],
+            'comment' => [
+                'subject' => ':brand har kommenterat frågeformuläret',
+                'body' => 'Någon på :brand har skrivit en kommentar till frågeformuläret. Öppna svaren för att läsa den.',
             ],
         ],
     ],

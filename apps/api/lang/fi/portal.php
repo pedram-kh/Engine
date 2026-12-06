@@ -29,15 +29,19 @@ return [
         ],
         'activity' => [
             'greeting' => 'Hei :name,',
-            'cta' => 'Avaa brändi',
+            'cta' => 'Avaa vastaukset',
             'footer' => 'Saat tämän sähköpostin Catalystin ilmoitusasetustesi vuoksi.',
             'submitted' => [
                 'subject' => ':brand lähetti perehdytyskyselyn',
-                'body' => 'Brändin :brand väki lähetti perehdytyskyselynsä. Avaa brändi lukeaksesi sen.',
+                'body' => ':brand-brändin väki lähetti kyselylomakkeensa. Avaa vastaukset lukeaksesi sen.',
             ],
             'changed' => [
                 'subject' => ':brand muutti vastauksiaan',
-                'body' => 'Brändin :brand väki muutti vastauksiaan lähettämisen jälkeen. Avaa brändi nähdäksesi muutokset.',
+                'body' => ':brand-brändin väki muutti vastauksiaan lähettämisen jälkeen. Avaa vastaukset nähdäksesi muutokset.',
+            ],
+            'comment' => [
+                'subject' => ':brand kommentoi kyselylomaketta',
+                'body' => 'Joku :brand-brändistä kirjoitti kommentin kyselylomakkeeseen. Avaa vastaukset lukeaksesi sen.',
             ],
         ],
     ],
