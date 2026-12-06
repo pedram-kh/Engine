@@ -312,7 +312,17 @@ final class StagingOnboardingSeed
      */
     private function uploaded(array $slots): array
     {
-        return array_values(array_filter($slots, static fn (array $s): bool => $s['clip'] !== null && $s['state'] === 'uploaded'));
+        // A1: one entry per FILE (a block holds a video and maybe a voice file), each with its own `clip` and `state`.
+        $files = [];
+        foreach ($slots as $block) {
+            foreach (['video', 'voice'] as $lane) {
+                if (($block[$lane]['clip'] ?? null) !== null && $block[$lane]['state'] === 'uploaded') {
+                    $files[] = $block[$lane];
+                }
+            }
+        }
+
+        return $files;
     }
 
     /** One real request through the application kernel, as the given user. @param  array<string, mixed>  $payload */

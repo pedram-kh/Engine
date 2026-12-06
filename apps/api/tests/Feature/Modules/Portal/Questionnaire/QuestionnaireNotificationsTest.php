@@ -99,6 +99,28 @@ it('a client comment tells every admin and manager, in-app and by e-mail, never 
         && str_ends_with($m->actionUrl, '/brands/'.$w['brand']->ulid.'/questionnaire'));
 });
 
+it('0.4: the RENDERED mail of every kind carries the link to the answers page, and not the bare brand page', function (): void {
+    Mail::fake();
+    $w = QuestionnaireWorld::build();
+    qnNotifyPost($w, 'anna', 'CommentSecret link')->assertOk();
+    QuestionnaireWorld::fillRequired($w, $w['anna']);
+    $w['anna']->post('questionnaire/submit')->assertOk();
+    $answers = rtrim((string) config('app.frontend_main_url', 'http://127.0.0.1:5173'), '/').'/brands/'.$w['brand']->ulid.'/questionnaire';
+    $kinds = [];
+    Mail::assertQueued(QuestionnaireActivityMail::class, static function (QuestionnaireActivityMail $m) use ($answers, &$kinds): bool {
+        $kinds[$m->kind] = true;
+        $body = $m->render();
+        // The answers link is in the body; the same link with the last segment cut off (the brand page) is never the link itself.
+        $bare = substr($answers, 0, -strlen('/questionnaire'));
+
+        return str_contains($body, $answers) && ! str_contains($body, 'href="'.$bare.'"');
+    });
+    expect(array_keys($kinds))->toContain('comment')->and(array_keys($kinds))->toContain('submitted');
+    // Positive control: a mail whose link is the bare brand page does NOT pass the same check.
+    $wrong = new QuestionnaireActivityMail('A', 'B', 'comment', substr($answers, 0, -strlen('/questionnaire')));
+    expect(str_contains($wrong->render(), $answers))->toBeFalse();
+});
+
 it('a reply by the other client person tells the agency too, once per batch, and a new batch after the window', function (): void {
     Mail::fake();
     $w = QuestionnaireWorld::build();
