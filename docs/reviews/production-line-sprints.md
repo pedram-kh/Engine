@@ -619,6 +619,28 @@ A sprint of its own, **after PL-6 and before PL-7**. Nothing is renumbered: PL-7
 3. **Tracker and Home parts that need PL-7 and PL-8.** Home's eight-segment bar and "Needs you" list include Filming, Editing, Ads review and Live (PL-6 to PL-8) and "review ads" (PL-8): those parts cannot show real state until those sprints exist. The brief says what Home shows before then.
 4. **The strategy PDF export.** P08 "From Catalyst" lists the wave strategy and concepts as a PDF export. No PDF is built anywhere; whether it is in this sprint is open.
 
+### PL-6X.1 closed on branch `pl` (2026-12-06; not merged, not deployed)
+
+Rulings of Pedram that shaped it (details and checks in `pl-6x-1-review.md`):
+
+- **No mail lock** (ruling 12): portal mail follows the configured mailer in every environment.
+- **300 MB** per client file in the questionnaire and in the agency's Client files (100 MB stays 100 MB with the flag off).
+- **35 questions**, with simpler section names and question wording than the frames; framed question blocks with a compact comment icon.
+- **Video and voice on one block (A1):** a hook or line holds one video and one voice file, either or both; B-roll is video only; the agency approves or asks to re-film each file; Submit needs at least one file per hook and line.
+- **A note for the agency:** "I said it differently" became "Add a note", shown to the agency as the creator's note.
+- **Partner ID and design e-mail per brand,** with the agency's values as the default.
+- "Use as starting USPs" from the answers page and "Import from questionnaire" in the wave's USP step.
+
+**PROD-DATA RISK.** Three existing tables change: `brand_files` (one nullable column and a foreign key to `client_people`), `footage_clips` (container CHECK widened), and `footage_slots` (new `lane` column NOT NULL default `'video'`; the unique key now includes it). `footage_slots` and `footage_clips` were created on branch `pl` and hold no production or staging data. Not measured on a table with production-sized data.
+
+**Migrations with locks** (PostgreSQL 16 and 17, up, down, up, empty databases; all set `SET LOCAL lock_timeout = '5s'`, are schema-only and write no data):
+
+| migration                                                                    | lock                                                                                                                                                                    |
+| ---------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ten `2026_12_05_100000` to `100009`                                          | see `pl-6x-1-review.md` (ACCESS EXCLUSIVE on the new tables; on `brand_files` and `footage_clips` for the statement)                                                    |
+| `2026_12_06_100000_add_partner_id_and_design_email_to_brand_client_settings` | ACCESS EXCLUSIVE on `brand_client_settings` (about 3 ms)                                                                                                                |
+| `2026_12_06_100100_add_lane_to_footage_slots`                                | ACCESS EXCLUSIVE and SHARE on `footage_slots` (the index build); 5.6 ms up on 16, 5.1 ms on 17; schema fingerprint after the first and second up identical on 16 and 17 |
+
 ## PL-3 close-out (local), 2026-11-29
 
 **Not merged. Not deployed. No deploy-log entry (`deploy-log.md` not touched).** `main` is at `09169b5a`. Pushed is not deployed. PL-3 has **four chunks, all built, walked and closed**; PL-3.4 was ruled out of the sprint (above). The close-out commit and its CI run are named in the push report (a commit cannot hold its own hash). Local rules of `WORKING-PROCESS.md` section 4.1 followed: no full suite run on this Mac (CI runs them), the database printed before every database command, `catalyst` never touched, flags written only in the throwaway database.
@@ -1444,3 +1466,13 @@ All set `lock_timeout` to 5 s on PostgreSQL and are reversible (rehearsal: `pl-6
 - [ ] **A SIXTH scheduler entry:** `onboarding:sweep-uploads` (every 15 minutes, `--dry-run` exists); the footage sweep also closes idle extra-file uploads. Without the scheduler abandoned uploads pile up.
 - [ ] **Staging seed:** `staging:seed-onboarding` needs Faker (a dev dependency) on the box that runs it; not proven for the real staging image. Operator gives the mailbox pattern and the password at run time.
 - [ ] 24 locales of the new strings are machine-written and need a native reading before release.
+
+### Merge checklist: added by PL-6X.1 Stage 2 (names only; no values)
+
+- [ ] **`CATALYST_PORTAL_STORAGE_ORIGIN` in the portal build** (the bucket origin that goes into the portal's `connect-src`; the headers file is generated at build time), and **the bucket CORS must allow the portal origin** (`PUT`, expose `ETag`). Without both, uploads from the portal fail in the browser.
+- [ ] **A new scheduled command: `onboarding:sweep-uploads`** (every 15 minutes; `--dry-run` exists). Without the scheduler abandoned uploads pile up.
+- [ ] **The staging seed command (`staging:seed-onboarding`) no longer needs a dev dependency** (Faker is not used; commit `24058ceb`). It reads video and voice files (`3c6331a2`).
+- [ ] **Personal data typed into questionnaire answers cannot be found by "Delete person"** (tech-debt row 125).
+- [ ] **24 locales of the new strings are machine-written** and need a native reading before release.
+- [ ] Two further migrations, `2026_12_06_100000` and `2026_12_06_100100` (locks above); footage tables carry no production data.
+- Tech-debt rows 122 to 125 are the PL-6X.1 close-out rows; none blocks the merge.
