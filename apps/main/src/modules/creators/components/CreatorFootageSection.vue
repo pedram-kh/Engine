@@ -57,6 +57,14 @@ const orphans = computed(() =>
 )
 
 onMounted(() => void f.load())
+// A3: the page loaded the footage while the brief was still unread, so the server said "not open yet" for the extra files. The moment she
+// confirms she has read it, ask again: "Add files" must be there without a first clip upload (which used to be what reloaded the page).
+watch(
+  () => props.acknowledged,
+  (now, was) => {
+    if (now && !was) void f.load()
+  },
+)
 watch(f.loadError, (bad) => {
   if (bad) emit('unknown')
 })

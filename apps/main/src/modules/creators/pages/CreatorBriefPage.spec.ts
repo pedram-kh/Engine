@@ -887,6 +887,25 @@ describe('PL-6X.1 audio on a slot and extra files', () => {
     vi.mocked(creatorFootageApi.removeExtra).mockReset().mockResolvedValue()
   })
 
+  it('A3: "Add files" is there as soon as she has read the brief, with no clip uploaded first', async () => {
+    vi.mocked(creatorBriefApi.show).mockResolvedValue({
+      data: brief({ acknowledged_at: null, scripts: [oneScript] }),
+    })
+    vi.mocked(creatorFootageApi.show).mockReset()
+    vi.mocked(creatorFootageApi.show).mockResolvedValueOnce(withExtras(extras([], false)))
+    vi.mocked(creatorFootageApi.show).mockResolvedValue(withExtras(extras([], true)))
+    vi.mocked(creatorBriefApi.acknowledge).mockResolvedValue({
+      data: brief({ acknowledged_at: ACK, scripts: [oneScript] }),
+    })
+    await mountPage(true)
+    expect(q('extras-add')).toBeNull()
+    click(q('creator-brief-acknowledge'))
+    await flushPromises()
+    expect(q('extras-add')).not.toBeNull()
+    expect(q('extras-locked')).toBeNull()
+    expect(creatorFootageApi.show).toHaveBeenCalledTimes(2)
+  })
+
   it('draws the extra files at the bottom of the script with "n of 30", the kind, the name and the note', async () => {
     vi.mocked(creatorFootageApi.show).mockResolvedValue(
       withExtras(
