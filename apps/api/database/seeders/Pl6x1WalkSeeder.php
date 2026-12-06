@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace Database\Seeders;
 
 use App\Modules\Agencies\Models\Agency;
+use App\Modules\Boards\Models\BoardCard;
+use App\Modules\Boards\Models\BoardColumn;
 use App\Modules\Brands\Models\Brand;
 use App\Modules\Campaigns\Models\CampaignAssignment;
 use App\Modules\Creators\Models\Creator;
@@ -24,7 +26,7 @@ use RuntimeException;
  * What the walk finds:
  * - Questionnaire, three states, one per brand: UNSENT (Bolt Snacks, Dora), SENT AND HALF ANSWERED (Bolt Food: Anna answered most
  *   of the required questions, Ben two of them, so the two can meet in an autosave conflict) and SUBMITTED (the other agency's brand, Ines).
- * - Creators: EMIL has a voice take (WAV) on a hook slot; FILIP (submitted) has four extra files on his first script; NORA has 30 extra
+ * - Creators: EMIL has a voice take (WAV) on a hook slot and another beside his video on his first block (both files on one block); HANA's card is in editing ("In edits"), so her extras and notes are closed; FILIP (submitted) has four extra files on his first script; NORA has 30 extra
  *   files on her first script (the most a script takes: the next one is refused).
  * Undo with {@see Pl6x1WalkCleanupSeeder} (BEFORE the PL-6.3 clean-up).
  */
@@ -65,8 +67,14 @@ final class Pl6x1WalkSeeder extends Seeder
         $scenes->audioOnSlot($this->creator('emil'));
         $scenes->extras($this->creator('filip'), 4);
         $scenes->extras($this->creator('nora'), 30);
+        // A1: Emil's FIRST block (the hook with the video from the PL-6.3 walk) gets a voice take too: one block, two files.
+        $scenes->voiceBesideVideo($this->creator('emil'));
+        // Hana (footage approved) gets two extra files, then her card moves to "In edits": editing has started, so her extras and notes are closed.
+        $hana = $this->creator('hana');
+        $scenes->extras($hana, 2);
+        $this->startEditing($hana['assignment']);
 
-        $this->say('PL-6X.1 walk data: questionnaire UNSENT (Bolt Snacks), SENT AND HALF ANSWERED (Bolt Food, Anna and Ben), SUBMITTED (the other agency, Ines); Emil a voice take on a hook; Filip four extra files; Nora 30 extra files. Every account uses the walk password.');
+        $this->say('PL-6X.1 walk data: questionnaire UNSENT (Bolt Snacks), SENT AND HALF ANSWERED (Bolt Food, Anna and Ben), SUBMITTED (the other agency, Ines); Emil a voice take on a hook AND one beside his video on his first block; Hana in editing (extras and notes closed); Filip four extra files; Nora 30 extra files. Every account uses the walk password.');
     }
 
     private function person(Brand $brand, string $email): ClientPerson
@@ -79,9 +87,17 @@ final class Pl6x1WalkSeeder extends Seeder
     {
         $user = User::query()->where('email', $local.Pl32WalkSeeder::DOMAIN)->firstOrFail();
         $creator = Creator::query()->withoutGlobalScopes()->where('user_id', $user->id)->firstOrFail();
-        $assignment = CampaignAssignment::query()->withoutGlobalScopes()->where('creator_id', $creator->id)->orderByDesc('id')->firstOrFail();
+        $assignment = CampaignAssignment::query()->withoutGlobalScopes()->where('creator_id', $creator->id)->whereIn('id', DB::table('handoff_briefs')->select('assignment_id'))->orderByDesc('id')->firstOrFail();
 
         return ['user' => $user, 'creator' => $creator, 'assignment' => (string) $assignment->ulid];
+    }
+
+    /** The card moves to the "In edits" column (the board's own column row, as the PL-6X.1 extras test does): extras and notes close. */
+    private function startEditing(string $assignmentUlid): void
+    {
+        $card = BoardCard::query()->whereHas('assignment', fn ($q) => $q->withoutGlobalScopes()->where('ulid', $assignmentUlid))->firstOrFail();
+        $column = BoardColumn::query()->where('board_id', $card->board_id)->where('stage_key', 'in_edits')->firstOrFail();
+        $card->update(['column_id' => $column->id]);
     }
 
     private function say(string $message): void

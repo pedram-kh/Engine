@@ -74,7 +74,6 @@ final class OnboardingScenes
     public function audioOnSlot(array $c): void
     {
         $svc = app(FootageCreatorService::class);
-        $bytes = WalkBytes::wav();
         $slot = null;
         foreach ($svc->view($c['creator'], $c['assignment'])['slots'] as $s) {
             if (($s['kind'] ?? null) !== 'broll' && $s['state'] === 'empty') {
@@ -85,11 +84,25 @@ final class OnboardingScenes
         if ($slot === null) {
             throw new RuntimeException('OnboardingScenes: no empty hook or line slot for the voice take.');
         }
-        $start = $svc->start($c['creator'], $c['user'], $c['assignment'], $slot['id'], ['size' => strlen($bytes), 'filename' => 'voice-take.wav', 'mime' => 'audio/wav']);
-        foreach ($svc->signParts($c['creator'], $c['assignment'], $start['clip'], range(1, (int) $start['part_count']))['parts'] as $part) {
-            $this->putPart($part['url'], substr($bytes, ($part['number'] - 1) * (int) $start['part_bytes'], (int) $part['bytes']));
+        $this->voiceTake($c, $slot['id']);
+    }
+
+    /**
+     * A1: a voice take (WAV) on a block that ALREADY has a video: the first hook or line with a video and no voice file yet, so the
+     * block holds both files side by side.
+     *
+     * @param  array{user: User, creator: Creator, assignment: string}  $c
+     */
+    public function voiceBesideVideo(array $c): void
+    {
+        foreach (app(FootageCreatorService::class)->view($c['creator'], $c['assignment'])['slots'] as $s) {
+            if (($s['kind'] ?? null) !== 'broll' && ($s['video']['state'] ?? 'empty') !== 'empty' && ($s['voice'] ?? null) === null) {
+                $this->voiceTake($c, $s['id']);
+
+                return;
+            }
         }
-        $svc->complete($c['creator'], $c['user'], $c['assignment'], $start['clip']);
+        throw new RuntimeException('OnboardingScenes: no hook or line with a video and no voice file yet.');
     }
 
     /**
@@ -148,6 +161,18 @@ final class OnboardingScenes
         if (! $r->successful()) {
             throw new RuntimeException('OnboardingScenes: the store refused a part ('.$r->status().').');
         }
+    }
+
+    /** @param  array{user: User, creator: Creator, assignment: string}  $c */
+    private function voiceTake(array $c, string $block): void
+    {
+        $svc = app(FootageCreatorService::class);
+        $bytes = WalkBytes::wav();
+        $start = $svc->start($c['creator'], $c['user'], $c['assignment'], $block, ['size' => strlen($bytes), 'filename' => 'voice-take.wav', 'mime' => 'audio/wav']);
+        foreach ($svc->signParts($c['creator'], $c['assignment'], $start['clip'], range(1, (int) $start['part_count']))['parts'] as $part) {
+            $this->putPart($part['url'], substr($bytes, ($part['number'] - 1) * (int) $start['part_bytes'], (int) $part['bytes']));
+        }
+        $svc->complete($c['creator'], $c['user'], $c['assignment'], $start['clip']);
     }
 
     /**

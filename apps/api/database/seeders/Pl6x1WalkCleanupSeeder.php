@@ -52,6 +52,12 @@ final class Pl6x1WalkCleanupSeeder extends Seeder
         }
 
         DB::transaction(function (): void {
+            // Hana's card went to "In edits" in the walk (extras closed): back to "Submitted", where the PL-6.3 walk left it.
+            $hana = (int) DB::table('creators')->where('user_id', DB::table('users')->where('email', 'like', 'hana@%')->value('id'))->value('id');
+            foreach (DB::table('board_cards')->join('board_columns', 'board_columns.id', '=', 'board_cards.column_id')->join('campaign_assignments', 'campaign_assignments.id', '=', 'board_cards.assignment_id')
+                ->where('campaign_assignments.creator_id', $hana)->where('board_columns.stage_key', 'in_edits')->get(['board_cards.id as card', 'board_cards.board_id']) as $row) {
+                DB::table('board_cards')->where('id', $row->card)->update(['column_id' => DB::table('board_columns')->where('board_id', $row->board_id)->where('stage_key', 'submitted')->value('id')]);
+            }
             $fileIds = DB::table('brand_questionnaire_files')->pluck('brand_file_id')->all();
             DB::table('footage_extras')->delete();
             DB::table('brand_questionnaire_comments')->whereNotNull('parent_id')->delete();
