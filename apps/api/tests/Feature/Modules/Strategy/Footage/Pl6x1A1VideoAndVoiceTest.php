@@ -2,7 +2,11 @@
 
 declare(strict_types=1);
 
+use App\Modules\Campaigns\Enums\AssignmentStatus;
+use App\Modules\Campaigns\Models\Campaign;
+use App\Modules\Campaigns\Models\CampaignAssignment;
 use App\Modules\Creators\Models\Creator;
+use App\Modules\Identity\Models\User;
 use App\Modules\Strategy\Features\HandoffEnabled;
 use App\Modules\Strategy\Footage\FootagePresenter;
 use App\Modules\Strategy\Footage\FootageSlots;
@@ -13,10 +17,14 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Laravel\Pennant\Feature;
 use Tests\Support\ByteFixtures;
+use Tests\Support\CreatorFixtures;
+use Tests\Support\FakeFootageStorage;
 use Tests\Support\Pl61Current;
 use Tests\Support\Pl62Fixtures;
 use Tests\Support\Pl63Fixtures as F;
 use Tests\Support\Pl63Video;
+use Tests\Support\PortalClient;
+use Tests\Support\PortalFixtures;
 use Tests\TestCase;
 
 uses(TestCase::class, RefreshDatabase::class);
@@ -226,6 +234,12 @@ it('A1: bytes decide the lane: a video named .m4a, audio sent as a video and a v
     // A voice file on a B-roll block: refused up front, no row made.
     F::as($w['user'])->postJson(F::creatorUrl($w, "/slots/{$broll}/uploads"), ['size' => strlen($wav), 'filename' => 'v.wav', 'mime' => 'audio/wav'])->assertStatus(422);
     expect(FootageSlot::query()->withoutGlobalScopes()->where('ref', F::slotRow($broll)->ref)->count())->toBe(1);
+
+    // Positive control: the same WAV bytes declared as audio on the hook are accepted, and held as the block's VOICE file next to its empty video.
+    $ok = a1_put($w, $hook, $wav, 'v.wav', 'audio/wav');
+    $row = FootageSlot::query()->withoutGlobalScopes()->whereKey(F::clipRow($ok['clip'])->slot_id)->firstOrFail();
+    expect($row->lane)->toBe('voice')->and($row->state)->toBe('uploaded')->and(F::clipRow($ok['clip'])->container)->toBe('wav')
+        ->and(F::slotRow($hook)->state)->toBe('empty');
 });
 
 /** @param  array<int|string, array<string, mixed>>  $slots */
@@ -257,4 +271,112 @@ it('A1 gates: another creator, a signed-out caller and the flag off reach nothin
     Pl62Fixtures::allFlags();
 
     expect(FootageSlot::query()->withoutGlobalScopes()->count())->toBe($before)->and(FootageClip::query()->withoutGlobalScopes()->count())->toBe(0);
+
+    // Positive control: the owner's identical call is accepted and makes exactly one voice row.
+    F::as($w['user'])->postJson(F::creatorUrl($w, "/slots/{$block}/uploads"), $body)->assertCreated();
+    expect(FootageSlot::query()->withoutGlobalScopes()->count())->toBe($before + 1)->and(FootageSlot::query()->withoutGlobalScopes()->where('lane', 'voice')->count())->toBe(1);
+});
+
+/** A submitted world whose first block holds a video and a voice file. @return array<string, mixed> */
+function a1_twoFileWorld(): array
+{
+    $w = F::sent();
+    $slots = F::slots($w);
+    F::upload($w, $slots[0]['id']);
+    a1_voice($w, $slots[0]['id']);
+    F::upload($w, $slots[1]['id']);
+    F::upload($w, $slots[2]['id']);
+    F::as($w['user'])->postJson(F::creatorUrl($w, '/submit'), [])->assertOk();
+    $files = F::reviewFiles($w);
+    $in = array_values(array_filter($files, static fn (array $f): bool => $f['block'] === $slots[0]['id']));
+
+    return $w + ['block' => $slots[0]['id'], 'videoClip' => $in[0]['clip']['id'], 'voiceClip' => $in[1]['clip']['id']];
+}
+
+it('A1 gates: another agency cannot read, approve, ask to re-film, play or download either file of a block; the owner can (positive control)', function (): void {
+    $w = a1_twoFileWorld();
+    $calls = $w['store']->calls;
+    $probes = [];
+    foreach (['videoClip', 'voiceClip'] as $which) {
+        $probes[] = ['postJson', F::agencyUrl($w, "/clips/{$w[$which]}/approve"), []];
+        $probes[] = ['postJson', F::agencyUrl($w, "/clips/{$w[$which]}/refilm"), ['note' => 'x']];
+        $probes[] = ['postJson', F::agencyUrl($w, "/clips/{$w[$which]}/play"), []];
+        $probes[] = ['postJson', F::agencyUrl($w, "/clips/{$w[$which]}/download"), []];
+    }
+    $probes[] = ['getJson', F::agencyUrl($w), []];
+    foreach ($probes as [$method, $url, $body]) {
+        $r = F::as($w['otherAdmin'])->{$method}($url, $body);
+        expect($r->getStatusCode())->toBeIn([403, 404], "$method $url")
+            ->and($r->getContent())->not->toContain($w['videoClip'])->and($r->getContent())->not->toContain($w['voiceClip'])
+            ->and($r->getContent())->not->toContain(FakeFootageStorage::CANARY);
+    }
+    expect($w['store']->calls)->toBe($calls)
+        ->and(FootageSlot::query()->withoutGlobalScopes()->where('state', 'approved')->count())->toBe(0)
+        ->and(FootageSlot::query()->withoutGlobalScopes()->where('state', 'refilm_asked')->count())->toBe(0);
+
+    // Positive control: the owning agency reaches both files, with a link for each and a decision for each.
+    $read = F::as($w['admin'])->getJson(F::agencyUrl($w))->assertOk();
+    expect($read->getContent())->toContain($w['videoClip'])->and($read->getContent())->toContain($w['voiceClip']);
+    F::as($w['admin'])->postJson(F::agencyUrl($w, "/clips/{$w['voiceClip']}/play"))->assertOk();
+    F::as($w['admin'])->postJson(F::agencyUrl($w, "/clips/{$w['voiceClip']}/approve"))->assertOk();
+    F::as($w['admin'])->postJson(F::agencyUrl($w, "/clips/{$w['videoClip']}/refilm"), ['note' => 'Again.'])->assertOk();
+});
+
+it('A1 gates: a client person sees neither file nor the counts of a block, exactly as a signed-out caller; the agency does (positive control)', function (): void {
+    $w = a1_twoFileWorld();
+    $url = F::agencyUrl($w);
+    auth()->forgetGuards();
+    $signedOut = Pl61Current::test()->getJson($url);
+    expect($signedOut->getStatusCode())->toBe(401);
+
+    $this->actingAs($w['admin'], 'web')->postJson(PortalFixtures::url($w['agency'], $w['brand'], 'people'), ['name' => 'Ana Client', 'email' => 'ana@client.example.test'])->assertCreated();
+    $portal = new PortalClient(PortalFixtures::current());
+    auth()->forgetGuards();
+    $portal->signIn(PortalClient::keyOf($w['brand']), 'ana@client.example.test')->assertOk();
+    $cookie = (string) $portal->cookie;
+    expect($cookie)->not->toBe('');
+    auth()->forgetGuards();
+    $r = $this->withHeaders(['Origin' => PortalClient::ORIGIN])->withUnencryptedCookie('catalyst_portal_session', $cookie)->getJson($url);
+    expect($r->getStatusCode())->toBe(401)->and($r->getContent())->toBe($signedOut->getContent())
+        ->and($r->getContent())->not->toContain($w['videoClip'])->and($r->getContent())->not->toContain($w['voiceClip'])
+        ->and($r->getContent())->not->toContain('files_approved')->and($r->getContent())->not->toContain('"progress"');
+
+    $agency = F::as($w['admin'])->getJson($url)->assertOk();
+    expect($agency->json('data.progress.files'))->toBe(4)->and($agency->json('data.progress.total'))->toBe(3);
+});
+
+it('A1 gates: a normal (non-wave) campaign makes no query to a footage table and its payload is the same with the flag on or off; a wave creator does query them (positive control)', function (): void {
+    $w = F::sent();
+    $normal = Campaign::factory()->create(['agency_id' => $w['agency']->id, 'brand_id' => $w['brand']->id]);
+    $creator = CreatorFixtures::invitee($normal, AssignmentStatus::Contracted);
+    $assignment = CampaignAssignment::query()->withoutGlobalScopes()->where('campaign_id', $normal->id)->firstOrFail();
+    $user = User::query()->findOrFail($creator->user_id);
+    $sql = new ArrayObject;
+    DB::listen(static function ($q) use ($sql): void {
+        $sql->append($q->sql);
+    });
+    $touch = static fn (): array => array_values(array_filter($sql->getArrayCopy(), static fn (string $s): bool => preg_match('/(from|into|update|join) "footage_\w+"/', $s) === 1));
+    $urls = ['/api/v1/creators/me/assignments', "/api/v1/creators/me/assignments/{$assignment->ulid}"];
+
+    $on = [];
+    foreach ($urls as $u) {
+        Pl62Fixtures::allFlags();
+        $sql->exchangeArray([]);
+        $on[$u] = Pl61Current::test()->actingAs($user)->getJson($u)->assertOk()->getContent();
+        expect($touch())->toBe([], $u);
+    }
+    foreach ($urls as $u) {
+        Pl62Fixtures::allFlags();
+        Feature::deactivate(HandoffEnabled::NAME);
+        expect(Pl61Current::test()->actingAs($user)->getJson($u)->assertOk()->getContent())->toBe($on[$u], $u);
+    }
+    // The same footage routes on this normal assignment find nothing.
+    Pl62Fixtures::allFlags();
+    expect(Pl61Current::test()->actingAs($user)->getJson("/api/v1/creators/me/assignments/{$assignment->ulid}/footage")->getStatusCode())->toBe(404);
+
+    // Positive control: the listener sees a footage table when a wave creator opens her footage.
+    Pl62Fixtures::allFlags();
+    $sql->exchangeArray([]);
+    F::as($w['user'])->getJson(F::creatorUrl($w))->assertOk();
+    expect($touch())->not->toBe([]);
 });
