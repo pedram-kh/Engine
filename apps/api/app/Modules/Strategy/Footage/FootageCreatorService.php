@@ -88,12 +88,14 @@ final class FootageCreatorService
                     throw new FootageRefused(FootageRefused::NOT_ACKNOWLEDGED, 'Read the brief and confirm it before you add clips.', 409);
                 }
                 $submission = FootageSubmissions::ensureLocked($brief);
-                $slot = FootageContext::slotIn($submission, $slotUlid, lock: true);
-                FootageContext::assertMayTouch($submission, $slot);
-                // PL-6X.1: a voice file belongs to a hook or a line, never to a B-roll shot.
-                if ($family === 'audio' && $slot->kind === FootageSlot::BROLL) {
+                // PL-6X.1 A1: the id names the BLOCK (any of its rows); the declared family picks the file: a video row or a voice row.
+                $any = FootageContext::slotIn($submission, $slotUlid, lock: true);
+                // A voice file belongs to a hook or a line, never to a B-roll shot.
+                if ($family === 'audio' && $any->kind === FootageSlot::BROLL) {
                     throw new FootageRefused(FootageRefused::TYPE_NOT_ALLOWED, 'A B-roll shot takes a video. Audio is for a hook or a line.', 422);
                 }
+                $slot = FootageSlots::rowFor($any, $family === 'audio' ? FootageSlot::VOICE : FootageSlot::VIDEO);
+                FootageContext::assertMayTouch($submission, $slot);
 
                 $open = FootageClip::query()->withoutGlobalScopes()->where('slot_id', $slot->id)->whereIn('status', FootageClip::OPEN)->lockForUpdate()->first();
                 if ($open !== null) {
@@ -302,6 +304,8 @@ final class FootageCreatorService
             if ($slot->kind === FootageSlot::BROLL) {
                 throw new FootageRefused(FootageRefused::SLOT_LOCKED, 'Only a hook or a line takes a note about what you said.', 409);
             }
+            // The words belong to the block and live on its video row, whichever row the id names.
+            $slot = $slot->lane === FootageSlot::VIDEO ? $slot : FootageSlots::rowFor($slot, FootageSlot::VIDEO);
             FootageContext::assertMayTouch($submission, $slot);
             $slot->said_text = $text;
             $slot->save();

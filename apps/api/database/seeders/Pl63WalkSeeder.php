@@ -279,7 +279,16 @@ final class Pl63WalkSeeder extends Seeder
     {
         $view = app(FootageReviewService::class)->view($wave, $c['slot']->ulid);
 
-        return array_values(array_filter($view['slots'], static fn (array $s): bool => $s['clip'] !== null && $s['state'] === 'uploaded'));
+        $files = [];
+        foreach ($view['slots'] as $block) {
+            foreach (['video', 'voice'] as $lane) {
+                if (($block[$lane]['clip'] ?? null) !== null && $block[$lane]['state'] === 'uploaded') {
+                    $files[] = $block[$lane];
+                }
+            }
+        }
+
+        return $files;
     }
 
     private function flagsOn(): void

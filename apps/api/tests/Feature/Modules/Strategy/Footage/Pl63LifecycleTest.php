@@ -84,15 +84,15 @@ it('review: before she submits the agency sees a count and no clip; afterwards t
 
     F::fillAndSubmit($w);
     $after = F::as($w['admin'])->getJson(F::agencyUrl($w))->assertOk();
-    expect($after->json('data.slots.0.clip.id'))->not->toBeNull()->and($after->getContent())->not->toContain('my-secret-holiday-name');
-    $play = F::as($w['admin'])->postJson(F::agencyUrl($w, '/clips/'.$after->json('data.slots.0.clip.id').'/play'))->assertOk();
+    expect($after->json('data.slots.0.video.clip.id'))->not->toBeNull()->and($after->getContent())->not->toContain('my-secret-holiday-name');
+    $play = F::as($w['admin'])->postJson(F::agencyUrl($w, '/clips/'.$after->json('data.slots.0.video.clip.id').'/play'))->assertOk();
     expect($play->json('data.url'))->toContain(FakeFootageStorage::CANARY.'-GET');
 });
 
 it('review: approve all clips and the footage is approved, the creator is told once; the audit rows hold ids only', function (): void {
     $w = F::sent();
     F::fillAndSubmit($w);
-    foreach (F::as($w['manager'])->getJson(F::agencyUrl($w))->json('data.slots') as $s) {
+    foreach (F::reviewFiles($w, 'manager') as $s) {
         F::as($w['manager'])->postJson(F::agencyUrl($w, "/clips/{$s['clip']['id']}/approve"))->assertOk();
     }
     expect(F::submission($w)->state)->toBe('approved')->and(pl63Told('handoff.footage_creator'))->toBe(1);
@@ -110,7 +110,7 @@ it('review: approve all clips and the footage is approved, the creator is told o
 it('review: ask to re-film needs a note; the creator is told ONCE even for several clips; she re-films only those; resubmit goes back to review', function (): void {
     $w = F::sent();
     F::fillAndSubmit($w);
-    $slots = F::as($w['admin'])->getJson(F::agencyUrl($w))->json('data.slots');
+    $slots = F::reviewFiles($w);
 
     F::as($w['admin'])->postJson(F::agencyUrl($w, "/clips/{$slots[0]['clip']['id']}/refilm"), ['note' => ''])->assertStatus(422)->assertJsonPath('errors.0.code', 'footage.note_required');
     F::as($w['admin'])->postJson(F::agencyUrl($w, "/clips/{$slots[0]['clip']['id']}/refilm"), ['note' => str_repeat('n', 1001)])->assertStatus(422)->assertJsonPath('errors.0.code', 'footage.note_too_long');
@@ -139,7 +139,7 @@ it('review: ask to re-film needs a note; the creator is told ONCE even for sever
 it('review: a second decision on the same clip is refused plainly (already decided) and an old clip id after a replace is refused (clip changed)', function (): void {
     $w = F::sent();
     F::fillAndSubmit($w);
-    $slots = F::as($w['admin'])->getJson(F::agencyUrl($w))->json('data.slots');
+    $slots = F::reviewFiles($w);
     $clip = $slots[0]['clip']['id'];
     F::as($w['admin'])->postJson(F::agencyUrl($w, "/clips/{$clip}/approve"))->assertOk();
     F::as($w['admin'])->postJson(F::agencyUrl($w, "/clips/{$clip}/approve"))->assertStatus(409)->assertJsonPath('errors.0.code', 'footage.already_decided');
@@ -197,7 +197,7 @@ it('Q2: Send update with clips present: a NEW slot opens and needs a new submit;
 it('Q2: a REMOVED slot is hidden and its clip kept; a CHANGED slot keeps its clip and an approved clip on it goes back to "to review"', function (): void {
     $w = F::sent(lines: 2, broll: 1);
     F::fillAndSubmit($w);
-    foreach (F::as($w['admin'])->getJson(F::agencyUrl($w))->json('data.slots') as $s) {
+    foreach (F::reviewFiles($w) as $s) {
         if ($s['required']) {
             F::as($w['admin'])->postJson(F::agencyUrl($w, "/clips/{$s['clip']['id']}/approve"))->assertOk();
         }

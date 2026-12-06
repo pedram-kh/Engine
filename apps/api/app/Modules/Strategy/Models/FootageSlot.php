@@ -23,6 +23,7 @@ use Illuminate\Support\Carbon;
  * @property int $script_id
  * @property string $kind
  * @property string $ref
+ * @property string $lane
  * @property string|null $code
  * @property int $position
  * @property string $spec_hash
@@ -48,6 +49,11 @@ final class FootageSlot extends Model
 
     public const string BROLL = 'broll';
 
+    /** PL-6X.1 A1: a hook or a line block holds one `video` row and one `voice` row; B-roll holds only `video`. */
+    public const string VIDEO = 'video';
+
+    public const string VOICE = 'voice';
+
     public const string EMPTY = 'empty';
 
     public const string UPLOADED = 'uploaded';
@@ -58,7 +64,7 @@ final class FootageSlot extends Model
 
     /** @var list<string> */
     protected $fillable = [
-        'agency_id', 'submission_id', 'script_id', 'kind', 'ref', 'code', 'position', 'spec_hash', 'state', 'current_clip_id', 'said_text',
+        'agency_id', 'submission_id', 'script_id', 'kind', 'ref', 'lane', 'code', 'position', 'spec_hash', 'state', 'current_clip_id', 'said_text',
         'refilm_note', 'refilm_by_user_id', 'refilm_at', 'approved_by_user_id', 'approved_at', 'changed_since_upload', 'retired_at',
     ];
 
@@ -66,6 +72,12 @@ final class FootageSlot extends Model
     public function isRequired(): bool
     {
         return $this->kind !== self::BROLL;
+    }
+
+    /** The block this row belongs to (the same for its video and its voice row). */
+    public function blockKey(): string
+    {
+        return $this->script_id.'|'.$this->kind.'|'.$this->ref;
     }
 
     /** @return BelongsTo<FootageSubmission, $this> */

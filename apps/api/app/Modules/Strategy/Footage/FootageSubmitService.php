@@ -65,8 +65,14 @@ final class FootageSubmitService
                 throw new FootageRefused(FootageRefused::REFILM_PENDING, 'Some clips the agency asked you to re-film are still missing.', 422, ['slots' => $pending]);
             }
             if ($p['required_missing'] > 0) {
-                $missing = $slots->filter(static fn (FootageSlot $s): bool => $s->state === FootageSlot::EMPTY && $s->isRequired())->pluck('ulid')->values()->all();
-                throw new FootageRefused(FootageRefused::INCOMPLETE, 'Every hook and every line needs a clip.', 422, ['slots' => $missing]);
+                // A hook or a line needs at least ONE file, a video or a voice file; the block is named by its video row.
+                $missing = [];
+                foreach (FootageSlots::blocks($slots) as $block) {
+                    if ($block['video']->isRequired() && FootageSubmissions::blockState($block['rows']) === FootageSlot::EMPTY) {
+                        $missing[] = $block['video']->ulid;
+                    }
+                }
+                throw new FootageRefused(FootageRefused::INCOMPLETE, 'Every hook and every line needs a video or a voice file.', 422, ['slots' => $missing]);
             }
             if ($p['broll_missing'] > 0 && ! $brollAcknowledged) {
                 throw new FootageRefused(FootageRefused::BROLL_WARNING, 'Some B-roll shots have no clip. Confirm that you want to submit anyway.', 422, ['missing' => $p['broll_missing']]);
@@ -103,7 +109,7 @@ final class FootageSubmitService
                 actor: $actor,
                 subject: $submission,
                 // Literal keys: ids and counts. Never a file name or the creator's text.
-                metadata: ['wave_id' => $locked->id, 'assignment_id' => $brief->assignment_id, 'footage_submission_id' => $submission->id, 'clip_count' => $p['uploaded'], 'slot_count' => $p['total'], 'refilm_round' => $submission->refilm_round],
+                metadata: ['wave_id' => $locked->id, 'assignment_id' => $brief->assignment_id, 'footage_submission_id' => $submission->id, 'clip_count' => $p['files'], 'slot_count' => $p['total'], 'refilm_round' => $submission->refilm_round],
                 agencyId: $locked->agency_id,
             );
 

@@ -169,14 +169,18 @@ final class FootageCompleter
             $audio = FootageLimits::audioKind((string) $clip->declared_mime, $clip->original_filename);
             if ($audio !== null) {
                 // PL-6X.1: a voice file. The bytes must be that audio kind, and the slot must be a hook or a line.
-                $kind = FootageSlot::query()->withoutGlobalScopes()->whereKey($clip->slot_id)->value('kind');
-                if ($kind === FootageSlot::BROLL || ! ByteSniffer::is($audio, $size, $read)) {
+                $row = FootageSlot::query()->withoutGlobalScopes()->whereKey($clip->slot_id)->first(['kind', 'lane']);
+                if ($row === null || $row->kind === FootageSlot::BROLL || $row->lane !== FootageSlot::VOICE || ! ByteSniffer::is($audio, $size, $read)) {
                     $this->fail($clip);
                     throw new FootageRefused(FootageRefused::NOT_A_VIDEO, "That file doesn't look like a normal M4A, MP3 or WAV audio file.", 422);
                 }
                 $container = $audio;
             } else {
                 $container = FootageSniffer::container($size, $read);
+            }
+            if ($audio === null && $container !== null && FootageSlot::query()->withoutGlobalScopes()->whereKey($clip->slot_id)->value('lane') !== FootageSlot::VIDEO) {
+                // Bytes decide: a video container on a voice row is never kept.
+                $container = null;
             }
             if ($container === null) {
                 $this->fail($clip);

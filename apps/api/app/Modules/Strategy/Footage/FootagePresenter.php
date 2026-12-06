@@ -28,14 +28,22 @@ final class FootagePresenter
         $numbers = WaveScript::query()->withoutGlobalScopes()->whereIn('id', $slots->pluck('script_id')->unique()->all())->pluck('number', 'id');
 
         $rows = [];
-        foreach ($slots as $slot) {
-            $clip = $slot->current_clip_id === null ? null : ($clips[$slot->current_clip_id] ?? null);
-            $openClip = $open->get($slot->id);
-            $rows[] = self::slot($slot, (int) ($numbers[$slot->script_id] ?? 0)) + [
-                'said_text' => $slot->said_text,
-                'editable' => FootageContext::mayTouch($submission, $slot),
-                'clip' => $clip === null ? null : ['id' => $clip->ulid, 'bytes' => $clip->actual_bytes, 'container' => $clip->container, 'name' => $clip->original_filename, 'completed_at' => $clip->completed_at?->toIso8601String()],
-                'open_upload' => $openClip === null ? null : ['id' => $openClip->ulid, 'status' => $openClip->status, 'bytes' => $openClip->declared_bytes, 'name' => $openClip->original_filename],
+        foreach (FootageSlots::blocks($slots) as $block) {
+            $editable = false;
+            $files = [];
+            foreach ([FootageSlot::VIDEO => $block['video'], FootageSlot::VOICE => $block['voice']] as $lane => $row) {
+                // A hook or a line may still be given the file of a lane that has no row yet; a B-roll has no voice lane.
+                $spare = new FootageSlot(['state' => FootageSlot::EMPTY]);
+                $spare->retired_at = null;
+                $may = $row !== null ? FootageContext::mayTouch($submission, $row) : ($block['video']->kind !== FootageSlot::BROLL && FootageContext::mayTouch($submission, $spare));
+                $editable = $editable || $may;
+                $files[$lane] = $row === null ? null : self::file($row, $may, $clips, $open->get($row->id));
+            }
+            $rows[] = self::block($block, (int) ($numbers[$block['video']->script_id] ?? 0)) + [
+                'said_text' => $block['video']->said_text,
+                'editable' => $editable,
+                'video' => $files[FootageSlot::VIDEO],
+                'voice' => $files[FootageSlot::VOICE],
             ];
         }
 
@@ -71,12 +79,13 @@ final class FootagePresenter
         }
 
         $rows = [];
-        foreach ($slots as $slot) {
-            $clip = $slot->current_clip_id === null ? null : ($clips[$slot->current_clip_id] ?? null);
-            $rows[] = self::slot($slot, (int) ($numbers[$slot->script_id] ?? 0)) + [
-                'spec' => $specs[FootageSlots::key((int) $slot->script_id, $slot->kind, $slot->ref)] ?? null,
-                'said_text' => $slot->said_text,
-                'clip' => $clip === null ? null : ['id' => $clip->ulid, 'bytes' => $clip->actual_bytes, 'container' => $clip->container, 'completed_at' => $clip->completed_at?->toIso8601String()],
+        foreach (FootageSlots::blocks($slots) as $block) {
+            $video = $block['video'];
+            $rows[] = self::block($block, (int) ($numbers[$video->script_id] ?? 0)) + [
+                'spec' => $specs[FootageSlots::key((int) $video->script_id, $video->kind, $video->ref)] ?? null,
+                'said_text' => $video->said_text,
+                'video' => self::file($video, false, $clips, null, forAgency: true),
+                'voice' => $block['voice'] === null ? null : self::file($block['voice'], false, $clips, null, forAgency: true),
             ];
         }
 
@@ -129,29 +138,65 @@ final class FootagePresenter
             return [];
         }
         $slots = FootageSlot::query()->withoutGlobalScopes()->whereIn('submission_id', $subs->pluck('id')->all())->whereNull('retired_at')
-            ->get(['submission_id', 'state'])->groupBy('submission_id');
+            ->get(['id', 'submission_id', 'script_id', 'kind', 'ref', 'lane', 'state'])->groupBy('submission_id');
         $out = [];
         foreach ($subs as $s) {
-            $rows = $slots[$s->id] ?? collect();
-            $out[(int) $s->brief_id] = [
-                'state' => $s->state,
-                'slots' => $rows->count(),
-                'filled' => $rows->where('state', '!=', 'empty')->count(),
-                'approved' => $rows->where('state', 'approved')->count(),
-                'refilm' => $rows->where('state', 'refilm_asked')->count(),
-            ];
+            // The same function as everywhere: blocks, not files.
+            $p = FootageSubmissions::progress($slots[$s->id] ?? collect());
+            $out[(int) $s->brief_id] = ['state' => $s->state, 'slots' => $p['total'], 'filled' => $p['uploaded'], 'approved' => $p['approved'], 'refilm' => $p['refilm_asked']];
         }
 
         return $out;
     }
 
-    /** @return array<string, mixed> */
-    private static function slot(FootageSlot $slot, int $scriptNumber): array
+    /**
+     * One block: `id` is its video row's ulid; `state` and `changed` are derived from its files.
+     *
+     * @param  array{key: string, video: FootageSlot, voice: FootageSlot|null, rows: list<FootageSlot>}  $block
+     * @return array<string, mixed>
+     */
+    private static function block(array $block, int $scriptNumber): array
     {
+        $v = $block['video'];
+        $note = null;
+        foreach ($block['rows'] as $r) {
+            if ($r->state === FootageSlot::REFILM_ASKED || $r->refilm_at !== null) {
+                $note ??= $r->refilm_note;
+            }
+        }
+
         return [
-            'id' => $slot->ulid, 'script' => $scriptNumber, 'kind' => $slot->kind, 'ref' => $slot->ref, 'code' => $slot->code, 'position' => $slot->position,
-            'required' => $slot->isRequired(), 'state' => $slot->state, 'changed' => $slot->changed_since_upload,
-            'refilm_note' => $slot->state === FootageSlot::REFILM_ASKED || $slot->refilm_at !== null ? $slot->refilm_note : null,
+            'id' => $v->ulid, 'script' => $scriptNumber, 'kind' => $v->kind, 'ref' => $v->ref, 'code' => $v->code, 'position' => $v->position,
+            'required' => $v->isRequired(), 'state' => FootageSubmissions::blockState($block['rows']),
+            'changed' => count(array_filter($block['rows'], static fn (FootageSlot $r): bool => $r->changed_since_upload)) > 0,
+            'refilm_note' => $note,
+        ];
+    }
+
+    /**
+     * One FILE of a block: its own row ulid (what Approve, Ask to re-film and a new upload address), state, note, clip and open upload.
+     *
+     * @param  array<int, FootageClip>  $clips
+     * @return array<string, mixed>
+     */
+    private static function file(FootageSlot $row, bool $editable, array $clips, ?FootageClip $openClip, bool $forAgency = false): array
+    {
+        $clip = $row->current_clip_id === null ? null : ($clips[$row->current_clip_id] ?? null);
+        $out = [
+            'id' => $row->ulid, 'state' => $row->state, 'changed' => $row->changed_since_upload,
+            'refilm_note' => $row->state === FootageSlot::REFILM_ASKED || $row->refilm_at !== null ? $row->refilm_note : null,
+            'clip' => $clip === null ? null : ['id' => $clip->ulid, 'bytes' => $clip->actual_bytes, 'container' => $clip->container, 'completed_at' => $clip->completed_at?->toIso8601String()],
+        ];
+        if ($forAgency) {
+            return $out;
+        }
+        if ($clip !== null) {
+            $out['clip']['name'] = $clip->original_filename;
+        }
+
+        return $out + [
+            'editable' => $editable,
+            'open_upload' => $openClip === null ? null : ['id' => $openClip->ulid, 'status' => $openClip->status, 'bytes' => $openClip->declared_bytes, 'name' => $openClip->original_filename],
         ];
     }
 

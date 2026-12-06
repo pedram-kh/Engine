@@ -36,7 +36,7 @@ it('the board card has no footage key until the creator starts; then it follows 
     expect($submitted['attributes']['footage']['state'])->toBe('submitted')
         ->and($submitted['attributes']['footage']['filled'])->toBeGreaterThan(0);
 
-    $review = F::as($w['admin'])->getJson(F::agencyUrl($w))->assertOk()->json('data.slots');
+    $review = F::reviewFiles($w);
     $first = $review[0];
     F::as($w['admin'])->postJson(F::agencyUrl($w, "/clips/{$first['clip']['id']}/refilm"), ['note' => 'Too dark.'])->assertOk();
     expect(pl63Card($w)['attributes']['footage']['state'])->toBe('refilm_asked');
@@ -46,7 +46,7 @@ it('every clip approved: the card says approved and stays in the column it was m
     $w = F::sent();
     F::fillAndSubmit($w);
     $columnBefore = pl63Card($w)['relationships']['column']['data']['id'];
-    foreach (F::as($w['admin'])->getJson(F::agencyUrl($w))->assertOk()->json('data.slots') as $slot) {
+    foreach (F::reviewFiles($w) as $slot) {
         if ($slot['clip'] !== null) {
             F::as($w['admin'])->postJson(F::agencyUrl($w, "/clips/{$slot['clip']['id']}/approve"))->assertOk();
         }

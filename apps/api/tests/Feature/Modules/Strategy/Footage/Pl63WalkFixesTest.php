@@ -32,7 +32,7 @@ it('A2: a clip cannot be started before the brief is acknowledged, and nothing i
 it('A8: an approved clip can go back to "Ask to re-film" (a note is required); the footage then leaves "approved"', function (): void {
     $w = F::sent();
     F::fillAndSubmit($w);
-    $slots = F::as($w['admin'])->getJson(F::agencyUrl($w))->json('data.slots');
+    $slots = F::reviewFiles($w);
     foreach ($slots as $s) {
         F::as($w['admin'])->postJson(F::agencyUrl($w, "/clips/{$s['clip']['id']}/approve"))->assertOk();
     }
@@ -53,7 +53,7 @@ it('A8: an approved clip can go back to "Ask to re-film" (a note is required); t
 it('A8: once editing has started (the card is in edits or later) a re-film can no longer be asked, in a plain code, and nothing changes', function (): void {
     $w = F::sent();
     F::fillAndSubmit($w);
-    $slots = F::as($w['admin'])->getJson(F::agencyUrl($w))->json('data.slots');
+    $slots = F::reviewFiles($w);
     foreach ($slots as $s) {
         F::as($w['admin'])->postJson(F::agencyUrl($w, "/clips/{$s['clip']['id']}/approve"))->assertOk();
     }

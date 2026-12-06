@@ -132,7 +132,7 @@ final class FootageReviewService
             );
             $settled = FootageSubmissions::settle($submission, FootageSubmissions::visibleSlots($submission, lock: true), $brief, $actor);
 
-            return ['slot' => $slot->ulid, 'state' => $slot->state, 'footage_state' => $submission->state];
+            return ['slot' => $slot->ulid, 'state' => $slot->state, 'block_state' => $this->blockStateOf($slot), 'footage_state' => $submission->state];
         });
 
         if ($settled) {
@@ -215,7 +215,7 @@ final class FootageReviewService
                 agencyId: $brief->agency_id,
             );
 
-            return ['slot' => $slot->ulid, 'state' => $slot->state, 'footage_state' => $submission->state];
+            return ['slot' => $slot->ulid, 'state' => $slot->state, 'block_state' => $this->blockStateOf($slot), 'footage_state' => $submission->state];
         });
 
         if ($tell) {
@@ -223,6 +223,15 @@ final class FootageReviewService
         }
 
         return $out;
+    }
+
+    /** The state of the whole block this file belongs to, from all its files. */
+    private function blockStateOf(FootageSlot $slot): string
+    {
+        $rows = FootageSlot::query()->withoutGlobalScopes()->where('submission_id', $slot->submission_id)->where('script_id', $slot->script_id)
+            ->where('kind', $slot->kind)->where('ref', $slot->ref)->get()->all();
+
+        return FootageSubmissions::blockState($rows);
     }
 
     private function stageOf(Wave $wave, HandoffBrief $brief): ?string

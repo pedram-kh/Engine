@@ -110,6 +110,26 @@ final class Pl63Fixtures
     }
 
     /** @return list<array<string, mixed>> the slots the creator sees (`data.slots`) */
+    /**
+     * A1: the agency's review as one entry per FILE (a block's video, then its voice), each carrying its block's kind, code and spec.
+     * `$w`'s agency GET answers one entry per BLOCK with its two files.
+     *
+     * @return list<array<string, mixed>>
+     */
+    public static function reviewFiles(array $w, string $as = 'admin'): array
+    {
+        $out = [];
+        foreach (self::as($w[$as])->getJson(self::agencyUrl($w))->assertOk()->json('data.slots') as $block) {
+            foreach (['video', 'voice'] as $lane) {
+                if ($block[$lane] !== null) {
+                    $out[] = array_merge(array_diff_key($block, ['video' => 1, 'voice' => 1]), $block[$lane], ['lane' => $lane, 'block' => $block['id'], 'block_state' => $block['state']]);
+                }
+            }
+        }
+
+        return $out;
+    }
+
     public static function slots(array $w): array
     {
         return self::as($w['user'])->getJson(self::creatorUrl($w))->assertOk()->json('data.slots');

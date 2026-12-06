@@ -92,11 +92,11 @@ it('f2 RACE: submit while the last clip is being finished: it is never submitted
 it('f3 RACE: approve while the creator replaces the clip: the approved clip is always the current one, and an approved slot is never replaced', function (): void {
     $w = lp63World();
     F::fillAndSubmit($w);
-    $slots = F::as($w['admin'])->getJson(F::agencyUrl($w))->json('data.slots');
+    $slots = F::reviewFiles($w);
     $target = $slots[0];
     F::as($w['admin'])->postJson(F::agencyUrl($w, "/clips/{$target['clip']['id']}/refilm"), ['note' => 'Again please.'])->assertOk();
     F::upload($w, $target['id'], Pl63Video::bytes('mp4', 300));   // her re-film: the slot is "uploaded" again with refilm_at set
-    $current = F::as($w['admin'])->getJson(F::agencyUrl($w))->json('data.slots.0.clip.id');
+    $current = F::reviewFiles($w)[0]['clip']['id'];
     $replacement = lp63Pending($w, $target['id'], Pl63Video::bytes('mp4', 400));
 
     $approve = lp63Job($w, 'footage_approve', ['slot' => $w['slot']->ulid, 'clip' => $current, 'user_id' => $w['admin']->id]);
@@ -175,7 +175,7 @@ it('h2 HOLD: while another transaction holds the brief row, finishing an upload 
 it('h2b HOLD: another transaction approves the slot and has not committed yet: the finish waits, then SEES the approval and refuses (it never replaces an approved clip)', function (): void {
     $w = lp63World();
     F::fillAndSubmit($w);
-    $target = F::as($w['admin'])->getJson(F::agencyUrl($w))->json('data.slots.0');
+    $target = F::reviewFiles($w)[0];
     F::as($w['admin'])->postJson(F::agencyUrl($w, "/clips/{$target['clip']['id']}/refilm"), ['note' => 'Again please.'])->assertOk();
     $replacement = lp63Pending($w, $target['id'], Pl63Video::bytes('mp4', 400));
     $slotId = FootageSlot::query()->withoutGlobalScopes()->where('ulid', $target['id'])->firstOrFail()->id;
@@ -204,7 +204,7 @@ it('h3 HOLD: while another transaction holds the slot of the creator, submitting
 it('h4 HOLD: while another transaction holds the brief row, approving a clip waits for it, then goes through', function (): void {
     $w = lp63World();
     F::fillAndSubmit($w);
-    $first = F::as($w['admin'])->getJson(F::agencyUrl($w))->json('data.slots.0.clip.id');
+    $first = F::reviewFiles($w)[0]['clip']['id'];
     $run = L::holdAndRun(
         fn () => DB::select('select id from handoff_briefs where id = ? for update', [F::submission($w)->brief_id]),
         lp63Job($w, 'footage_approve', ['slot' => $w['slot']->ulid, 'clip' => $first, 'user_id' => $w['admin']->id]),

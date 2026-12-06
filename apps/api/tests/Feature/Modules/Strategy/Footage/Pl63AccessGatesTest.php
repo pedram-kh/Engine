@@ -40,7 +40,7 @@ function submittedWorld(): array
 {
     $w = F::sent();
     F::fillAndSubmit($w);
-    $slot = F::as($w['admin'])->getJson(F::agencyUrl($w))->assertOk()->json('data.slots.0');
+    $slot = F::reviewFiles($w)[0];
 
     return $w + ['firstSlot' => $slot['id'], 'firstClip' => $slot['clip']['id']];
 }

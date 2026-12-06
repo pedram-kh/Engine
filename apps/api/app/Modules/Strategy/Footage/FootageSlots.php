@@ -39,9 +39,10 @@ final class FootageSlots
     {
         $wanted = self::wanted($brief);
         $existing = FootageSlot::query()->withoutGlobalScopes()->where('submission_id', $submission->id)->orderBy('id')->lockForUpdate()->get();
+        /** @var array<string, array<string, FootageSlot>> $byKey the rows of each block, by lane */
         $byKey = [];
         foreach ($existing as $slot) {
-            $byKey[self::key((int) $slot->script_id, $slot->kind, $slot->ref)] = $slot;
+            $byKey[self::key((int) $slot->script_id, $slot->kind, $slot->ref)][$slot->lane] = $slot;
         }
 
         $out = ['added' => 0, 'retired' => 0, 'changed' => 0, 'abort' => []];
@@ -49,47 +50,50 @@ final class FootageSlots
 
         foreach ($wanted as $w) {
             $key = self::key($w['script_id'], $w['kind'], $w['ref']);
-            $slot = $byKey[$key] ?? null;
+            $rows = $byKey[$key] ?? [];
             // Adoption: a B-roll slot keyed by position code takes the real ref of the shot now at that line and code.
-            if ($slot === null && $w['kind'] === FootageSlot::BROLL && $w['fallback'] !== null) {
-                $old = $byKey[self::key($w['script_id'], FootageSlot::BROLL, $w['fallback'])] ?? null;
+            if ($rows === [] && $w['kind'] === FootageSlot::BROLL && $w['fallback'] !== null) {
+                $old = $byKey[self::key($w['script_id'], FootageSlot::BROLL, $w['fallback'])][FootageSlot::VIDEO] ?? null;
                 if ($old !== null && ! isset($kept[$old->id])) {
                     $old->ref = $w['ref'];
-                    $slot = $old;
+                    $rows = [FootageSlot::VIDEO => $old];
                 }
             }
 
-            if ($slot === null) {
+            if ($rows === []) {
+                // The voice row is made lazily, when the first voice file starts ({@see self::voiceRowFor()}).
                 FootageSlot::query()->withoutGlobalScopes()->create([
                     'agency_id' => $submission->agency_id, 'submission_id' => $submission->id, 'script_id' => $w['script_id'], 'kind' => $w['kind'],
-                    'ref' => $w['ref'], 'code' => $w['code'], 'position' => $w['position'], 'spec_hash' => $w['hash'], 'state' => FootageSlot::EMPTY,
+                    'ref' => $w['ref'], 'lane' => FootageSlot::VIDEO, 'code' => $w['code'], 'position' => $w['position'], 'spec_hash' => $w['hash'], 'state' => FootageSlot::EMPTY,
                 ]);
                 $out['added']++;
 
                 continue;
             }
 
-            $kept[$slot->id] = true;
-            if ($slot->retired_at !== null) {
-                $slot->retired_at = null;   // the block came back: its clip is still there
-            }
-            if ($slot->spec_hash !== $w['hash']) {
-                if ($slot->state !== FootageSlot::EMPTY) {
-                    $slot->changed_since_upload = true;
-                    if ($slot->state === FootageSlot::APPROVED) {
-                        // "an approved clip on a changed slot goes back to to-review"
-                        $slot->state = FootageSlot::UPLOADED;
-                        $slot->approved_by_user_id = null;
-                        $slot->approved_at = null;
-                    }
-                    $out['changed']++;
+            foreach ($rows as $slot) {
+                $kept[$slot->id] = true;
+                if ($slot->retired_at !== null) {
+                    $slot->retired_at = null;   // the block came back: its clip is still there
                 }
-                $slot->spec_hash = $w['hash'];
-            }
-            $slot->code = $w['code'];
-            $slot->position = $w['position'];
-            if ($slot->isDirty()) {
-                $slot->save();
+                if ($slot->spec_hash !== $w['hash']) {
+                    if ($slot->state !== FootageSlot::EMPTY) {
+                        $slot->changed_since_upload = true;
+                        if ($slot->state === FootageSlot::APPROVED) {
+                            // "an approved file on a changed block goes back to to-review"
+                            $slot->state = FootageSlot::UPLOADED;
+                            $slot->approved_by_user_id = null;
+                            $slot->approved_at = null;
+                        }
+                        $out['changed']++;
+                    }
+                    $slot->spec_hash = $w['hash'];
+                }
+                $slot->code = $w['code'];
+                $slot->position = $w['position'];
+                if ($slot->isDirty()) {
+                    $slot->save();
+                }
             }
         }
 
@@ -157,6 +161,53 @@ final class FootageSlots
                     ];
                 }
             }
+        }
+
+        return $out;
+    }
+
+    /**
+     * The row of a block that holds the given lane, made when it does not exist yet (only a hook or a line has a voice row). The caller
+     * holds the brief lock and the row it started from; a second maker is caught by the unique key `(…, lane)`.
+     */
+    public static function rowFor(FootageSlot $any, string $lane): FootageSlot
+    {
+        $base = FootageSlot::query()->withoutGlobalScopes()->where('submission_id', $any->submission_id)->where('script_id', $any->script_id)
+            ->where('kind', $any->kind)->where('ref', $any->ref);
+        $row = (clone $base)->where('lane', $lane)->lockForUpdate()->first();
+        if ($row !== null) {
+            return $row;
+        }
+        $video = (clone $base)->where('lane', FootageSlot::VIDEO)->firstOrFail();
+
+        return FootageSlot::query()->withoutGlobalScopes()->create([
+            'agency_id' => $video->agency_id, 'submission_id' => $video->submission_id, 'script_id' => $video->script_id, 'kind' => $video->kind,
+            'ref' => $video->ref, 'lane' => $lane, 'code' => $video->code, 'position' => $video->position, 'spec_hash' => $video->spec_hash,
+            'state' => FootageSlot::EMPTY, 'retired_at' => $video->retired_at,
+        ])->refresh();
+    }
+
+    /**
+     * The rows of each block, in the order of the brief: `video` and `voice` (null when that row does not exist). The block is
+     * addressed by its `video` row (its `id` in a payload); every file has its own row ulid.
+     *
+     * @param  iterable<FootageSlot>  $slots
+     * @return list<array{key: string, video: FootageSlot, voice: FootageSlot|null, rows: list<FootageSlot>}>
+     */
+    public static function blocks(iterable $slots): array
+    {
+        $by = [];
+        foreach ($slots as $s) {
+            $by[$s->blockKey()][$s->lane] = $s;
+        }
+        $out = [];
+        foreach ($by as $key => $lanes) {
+            $video = $lanes[FootageSlot::VIDEO] ?? null;
+            if ($video === null) {
+                continue;   // never made: reconcile always makes the video row first
+            }
+            $voice = $lanes[FootageSlot::VOICE] ?? null;
+            $out[] = ['key' => (string) $key, 'video' => $video, 'voice' => $voice, 'rows' => $voice === null ? [$video] : [$video, $voice]];
         }
 
         return $out;

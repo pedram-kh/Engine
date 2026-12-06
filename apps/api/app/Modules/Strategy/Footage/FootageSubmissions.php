@@ -63,29 +63,56 @@ final class FootageSubmissions
     }
 
     /**
-     * @param  Collection<int, FootageSlot>  $slots  the visible slots
-     * @return array{total: int, uploaded: int, approved: int, refilm_asked: int, required_missing: int, broll_missing: int, to_review: int}
+     * THE one place that counts. A hook, a line or a B-roll shot is one BLOCK of up to two files (a video and a voice file; B-roll only a
+     * video), and every "n of m" in the product counts blocks: `total` blocks, `uploaded` blocks with at least one file, `approved` blocks
+     * whose every file is approved, `refilm_asked` blocks with a file the agency asked to re-film, `to_review` the rest of those with a file.
+     * `required_missing` is a hook or line with no file at all. `files` and `files_approved` count the files themselves.
+     *
+     * @param  Collection<int, FootageSlot>  $slots  the visible rows (one per file)
+     * @return array{total: int, uploaded: int, approved: int, refilm_asked: int, required_missing: int, broll_missing: int, to_review: int, files: int, files_approved: int}
      */
     public static function progress(Collection $slots): array
     {
-        $p = ['total' => $slots->count(), 'uploaded' => 0, 'approved' => 0, 'refilm_asked' => 0, 'required_missing' => 0, 'broll_missing' => 0, 'to_review' => 0];
-        foreach ($slots as $s) {
-            if ($s->state === FootageSlot::EMPTY) {
-                $s->isRequired() ? $p['required_missing']++ : $p['broll_missing']++;
-
-                continue;
-            }
-            $p['uploaded']++;
-            if ($s->state === FootageSlot::APPROVED) {
-                $p['approved']++;
-            } elseif ($s->state === FootageSlot::REFILM_ASKED) {
-                $p['refilm_asked']++;
-            } else {
-                $p['to_review']++;
+        $blocks = FootageSlots::blocks($slots);
+        $c = ['required_missing' => 0, 'broll_missing' => 0, 'refilm_asked' => 0, 'approved' => 0, 'to_review' => 0];
+        $uploaded = 0;
+        $files = 0;
+        $filesApproved = 0;
+        foreach ($blocks as $b) {
+            $states = self::fileStates($b['rows']);
+            $files += count($states);
+            $filesApproved += count(array_filter($states, static fn (string $st): bool => $st === FootageSlot::APPROVED));
+            $c[self::blockCounter($b['video']->isRequired(), $states)]++;
+            if ($states !== []) {
+                $uploaded++;
             }
         }
 
-        return $p;
+        return [
+            'total' => count($blocks), 'uploaded' => $uploaded, 'approved' => $c['approved'], 'refilm_asked' => $c['refilm_asked'], 'required_missing' => $c['required_missing'],
+            'broll_missing' => $c['broll_missing'], 'to_review' => $c['to_review'], 'files' => $files, 'files_approved' => $filesApproved,
+        ];
+    }
+
+    /**
+     * The state of one block, derived from its files: `empty`, `uploaded` (to review), `approved` (every file approved) or `refilm_asked`.
+     *
+     * @param  array<int, FootageSlot>  $rows
+     */
+    public static function blockState(array $rows): string
+    {
+        $states = self::fileStates($rows);
+        if ($states === []) {
+            return FootageSlot::EMPTY;
+        }
+        if (in_array(FootageSlot::REFILM_ASKED, $states, true)) {
+            return FootageSlot::REFILM_ASKED;
+        }
+        if (count(array_filter($states, static fn (string $st): bool => $st !== FootageSlot::APPROVED)) === 0) {
+            return FootageSlot::APPROVED;
+        }
+
+        return FootageSlot::UPLOADED;
     }
 
     /**
@@ -132,5 +159,37 @@ final class FootageSubmissions
         );
 
         return true;
+    }
+
+    /**
+     * @param  array<int, FootageSlot>  $rows
+     * @return list<string> the state of every row that holds a file
+     */
+    private static function fileStates(array $rows): array
+    {
+        $out = [];
+        foreach ($rows as $r) {
+            if ($r->state !== FootageSlot::EMPTY) {
+                $out[] = $r->state;
+            }
+        }
+
+        return $out;
+    }
+
+    /** @param  list<string>  $states */
+    private static function blockCounter(bool $required, array $states): string
+    {
+        if ($states === []) {
+            return $required ? 'required_missing' : 'broll_missing';
+        }
+        if (in_array(FootageSlot::REFILM_ASKED, $states, true)) {
+            return 'refilm_asked';
+        }
+        if (count(array_filter($states, static fn (string $st): bool => $st !== FootageSlot::APPROVED)) === 0) {
+            return 'approved';
+        }
+
+        return 'to_review';
     }
 }

@@ -28,7 +28,7 @@ it('goes from nothing to approved: upload, submit, review, approve', function ()
 
     $review = F::as($w['admin'])->getJson(F::agencyUrl($w))->assertOk()->json('data');
     expect($review['state'])->toBe('submitted');
-    foreach ($review['slots'] as $slot) {
+    foreach (F::reviewFiles($w) as $slot) {
         if ($slot['clip'] !== null && $slot['state'] === 'uploaded') {
             F::as($w['admin'])->postJson(F::agencyUrl($w, "/clips/{$slot['clip']['id']}/approve"))->assertOk();
         }
