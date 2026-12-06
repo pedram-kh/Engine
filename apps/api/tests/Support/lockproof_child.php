@@ -6,7 +6,7 @@
  * of a request path; only the lock-proof tests spawn it, and it refuses a database that is not a throwaway `_test` database.
  *
  * ops: handoff_send, handoff_decline, handoff_sweep (PL-6.2), wave_link (WaveService::update with a campaign), step_add (WaveStepService::add), hook_save (ScriptHookService::update),
- *      person_add (ClientPeopleService::add), questionnaire_answer (QuestionnaireService::answer, PL-6X.1), footage_start, footage_complete, footage_submit, footage_approve, handoff_update (PL-6.3; they share a file-backed store, `store_dir`).
+ *      person_add (ClientPeopleService::add), questionnaire_answer (QuestionnaireService::answer, PL-6X.1), footage_start, extra_start (PL-6X.1, FootageExtras::start), footage_complete, footage_submit, footage_approve, handoff_update (PL-6.3; they share a file-backed store, `store_dir`).
  */
 
 declare(strict_types=1);
@@ -26,6 +26,7 @@ use App\Modules\Strategy\Features\CreatorsScriptsEnabled;
 use App\Modules\Strategy\Features\HandoffEnabled;
 use App\Modules\Strategy\Features\StrategyEnabled;
 use App\Modules\Strategy\Footage\FootageCreatorService;
+use App\Modules\Strategy\Footage\FootageExtras;
 use App\Modules\Strategy\Footage\FootageRefused;
 use App\Modules\Strategy\Footage\FootageReviewService;
 use App\Modules\Strategy\Footage\FootageStorage;
@@ -116,6 +117,10 @@ try {
             $r = app(FootageCreatorService::class)->start(Creator::query()->whereKey($args['creator_id'])->firstOrFail(), $actor, (string) $args['assignment'], (string) $args['footage_slot'], ['size' => (int) $args['input']['size'], 'filename' => isset($args['input']['filename']) ? (string) $args['input']['filename'] : null, 'mime' => isset($args['input']['mime']) ? (string) $args['input']['mime'] : null, 'last_modified' => null]);
             $out['clip'] = $r['clip'];
             break;
+        case 'extra_start':
+            // PL-6X.1: one "extra file" started on a script (the 30-a-script cap is decided inside this call).
+            app(FootageExtras::class)->start(Creator::query()->whereKey($args['creator_id'])->firstOrFail(), $actor, (string) $args['assignment'], (string) $args['script'], ['size' => (int) $args['input']['size'], 'filename' => (string) $args['input']['filename'], 'mime' => (string) $args['input']['mime']]);
+            break;
         case 'footage_complete':
             app(FootageCreatorService::class)->complete(Creator::query()->whereKey($args['creator_id'])->firstOrFail(), $actor, (string) $args['assignment'], (string) $args['clip']);
             break;
@@ -145,5 +150,6 @@ try {
     $out['result'] = $e->errorCode;
 } catch (Throwable $e) {
     $out['result'] = 'exception:'.get_class($e);
+    $out['why'] = substr($e->getMessage(), 0, 200);
 }
 fwrite(STDOUT, (string) json_encode($out));
