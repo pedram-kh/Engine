@@ -5,6 +5,7 @@ declare(strict_types=1);
 use App\Core\Enums\Locale;
 use App\Modules\Agencies\Enums\AgencyRole;
 use App\Modules\Agencies\Models\AgencyMembership;
+use App\Modules\Identity\Models\User;
 use App\Modules\Notifications\Models\Notification;
 use App\Modules\Portal\Events\ClientPersonInvited;
 use App\Modules\Portal\Events\FileRequested;
@@ -17,6 +18,7 @@ use App\Modules\Portal\Models\FileRequest;
 use App\Modules\Portal\Questionnaire\Models\BrandQuestionnaire;
 use App\Modules\Portal\Services\ClientTeamFilesNotifier;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Mail;
@@ -40,14 +42,14 @@ const NEWS_FILE = 'Private strategy.pdf';
 const NEWS_ADDR = 'newcomer@client.example.test';
 
 /** @return list<string> the bell rows of one user, by type */
-function bell(object $user, ?string $type = null): array
+function bell(User $user, ?string $type = null): array
 {
     $q = Notification::query()->where('recipient_user_id', $user->id);
     if ($type !== null) {
         $q->where('type', $type);
     }
 
-    return $q->orderBy('id')->get()->map(fn ($n) => $n->type->value)->all();
+    return array_values($q->orderBy('id')->get()->map(fn (Notification $n): string => $n->type->value)->all());
 }
 
 /** One finished upload by a person (no request unless given). @param array<string, mixed> $w */
@@ -68,7 +70,8 @@ it('a colleague added: every admin and manager gets one bell row, staff none; th
     expect(bell($w['admin'], 'client_team.person_added'))->toHaveCount(1)->and(bell($w['manager'], 'client_team.person_added'))->toHaveCount(1)
         ->and(bell($w['staff']))->toBe([])->and(bell($w['otherAdmin']))->toBe([]);
     $row = Notification::query()->where('recipient_user_id', $w['admin']->id)->firstOrFail();
-    expect(array_keys($row->data))->toEqualCanonicalizing(['brand_ulid', 'person'])->and($row->data['brand_ulid'])->toBe($w['brand']->ulid);
+    $data = $row->data ?? [];
+    expect(array_keys($data))->toEqualCanonicalizing(['brand_ulid', 'person'])->and(Arr::get($data, 'brand_ulid'))->toBe($w['brand']->ulid);
     $blob = json_encode(Notification::query()->get()->toArray(), JSON_THROW_ON_ERROR);
     foreach ([NEWS_ADDR, 'Nina', 'Anna Client', 'anna@client'] as $needle) {
         expect(str_contains($blob, $needle))->toBeFalse("the bell row leaked {$needle}");
@@ -95,8 +98,8 @@ it('a file with no request: one batched bell row per recipient and brand per 30 
 
     newsUpload($w, $w['cora'], null, 'cora.pdf');                                                         // another brand, same minute
     expect(bell($w['admin'], 'client_file.uploaded'))->toHaveCount(3);
-    $row = Notification::query()->where('recipient_user_id', $w['admin']->id)->where('type', 'client_file.uploaded')->orderBy('id')->first();
-    expect(array_keys($row->data))->toEqualCanonicalizing(['brand_ulid', 'file']);
+    $row = Notification::query()->where('recipient_user_id', $w['admin']->id)->where('type', 'client_file.uploaded')->orderBy('id')->firstOrFail();
+    expect(array_keys($row->data ?? []))->toEqualCanonicalizing(['brand_ulid', 'file']);
     $blob = json_encode(Notification::query()->get()->toArray(), JSON_THROW_ON_ERROR);
     expect(str_contains($blob, '.pdf'))->toBeFalse();
     Carbon::setTestNow();
@@ -109,7 +112,8 @@ it('a file that answers a request tells the one who asked (not everyone) with no
     expect(bell($w['admin'], 'file_request.fulfilled'))->toHaveCount(1)->and(bell($w['manager'], 'file_request.fulfilled'))->toBe([])
         ->and(bell($w['admin'], 'client_file.uploaded'))->toBe([])->and(bell($w['manager'], 'client_file.uploaded'))->toBe([]);
     $row = Notification::query()->where('type', 'file_request.fulfilled')->firstOrFail();
-    expect(array_keys($row->data))->toEqualCanonicalizing(['brand_ulid', 'file_request', 'file'])->and($row->data['file_request'])->toBe($a);
+    $data = $row->data ?? [];
+    expect(array_keys($data))->toEqualCanonicalizing(['brand_ulid', 'file_request', 'file'])->and(Arr::get($data, 'file_request'))->toBe($a);
 
     // The asker leaves the admin/manager roles: the news goes to everyone who can act.
     $b = StrategyFixtures::call($w['admin'], 'POST', QuestionnaireWorld::url($w, 'file-requests'), ['title' => 'Second'])->assertStatus(201)->json('data.id');

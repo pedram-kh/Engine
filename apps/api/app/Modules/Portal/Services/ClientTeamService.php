@@ -52,7 +52,7 @@ final class ClientTeamService
     /** @return list<int> ids of the people in the list that were added by a client person */
     public function addedByClient(ClientPerson $person): array
     {
-        return ClientPersonInviter::query()->withoutGlobalScopes()->where('brand_id', $person->brand_id)->pluck('client_person_id')->map(static fn ($id): int => (int) $id)->all();
+        return array_values(ClientPersonInviter::query()->withoutGlobalScopes()->where('brand_id', $person->brand_id)->pluck('client_person_id')->map(static fn ($id): int => (int) $id)->all());
     }
 
     /** @throws ClientAccessViolation */

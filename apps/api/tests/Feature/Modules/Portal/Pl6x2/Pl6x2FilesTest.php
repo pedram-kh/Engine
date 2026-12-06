@@ -69,7 +69,7 @@ it('a finished upload becomes a Client file marked as sent by its people, listed
 
     // the agency sees it in Client files with the sender's name, never the address
     $agency = StrategyFixtures::call($w['admin'], 'GET', QuestionnaireWorld::url($w, 'files'))->assertOk();
-    expect($agency->json('data.0.relationships.uploaded_by.data.attributes.name'))->toBe('Anna Client')->and(str_contains($agency->getContent(), 'client.example.test'))->toBeFalse();
+    expect($agency->json('data.0.relationships.uploaded_by.data.attributes.name'))->toBe('Anna Client')->and($agency->getContent())->not->toContain('client.example.test');
 
     $audit = AuditLog::query()->where('action', 'client_file.uploaded')->firstOrFail();
     $blob = json_encode($audit->toArray(), JSON_THROW_ON_ERROR);
@@ -85,10 +85,11 @@ it('shows ONLY files the brand\'s people sent: an agency-uploaded file is never 
 
     $list = $w['ben']->get('files')->assertOk();
     $names = array_column($list->json('data.files'), 'name');
-    expect($names)->toContain('Mine.pdf')->toContain('Guidelines.pdf')->not->toContain('AGENCY-ONLY-SECRET.pdf')
-        ->and(str_contains($list->getContent(), 'AGENCY-ONLY-SECRET'))->toBeFalse();
+    expect($names)->toContain('Mine.pdf')->toContain('Guidelines.pdf')
+        ->and(in_array('AGENCY-ONLY-SECRET.pdf', $names, true))->toBeFalse()
+        ->and($list->getContent())->not->toContain('AGENCY-ONLY-SECRET');
     $fixed = $w['ben']->get('files/'.$agencyFile->ulid.'/download')->assertStatus(404)->getContent();
-    $mine = collect($list->json('data.files'))->firstWhere('name', 'Mine.pdf');
+    $mine = array_values(array_filter(Pl6x2World::rows($list, 'data.files'), fn ($f) => $f['name'] === 'Mine.pdf'))[0];
     $w['ben']->get('files/'.$mine['id'].'/download')->assertOk();       // positive control
     expect($w['ben']->get('files/01ARZ3NDEKTSV4RRFFQ69G5FAV/download')->assertStatus(404)->getContent())->toBe($fixed);
 });
@@ -233,7 +234,7 @@ it('erasure: deleting the uploader keeps the file and its name and reads "a form
     $list = $w['ben']->get('files')->assertOk()->json('data.files');
     expect($list)->toHaveCount(1)->and($list[0]['name'])->toBe('Kept name.pdf')->and($list[0]['uploaded_by'])->toBeNull()->and($list[0]['former_contact'])->toBeTrue()->and($list[0]['can_remove'])->toBeFalse();
     expect(DB::table('brand_client_files')->count())->toBe(1)->and(DB::table('brand_client_files')->value('uploaded_by_client_person_id'))->toBeNull()
-        ->and(BrandFile::query()->withoutGlobalScopes()->first()->uploaded_by_client_person_id)->toBeNull();
+        ->and(BrandFile::query()->withoutGlobalScopes()->firstOrFail()->uploaded_by_client_person_id)->toBeNull();
     $w['ben']->get('files/'.$list[0]['id'].'/download')->assertOk();     // the file is still there to download
 });
 

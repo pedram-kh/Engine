@@ -99,9 +99,8 @@ it('the team list shows name, e-mail address and state to people of that brand o
 
     $list = $w['ben']->get('team')->assertOk()->json('data');
     $emails = array_column($list['people'], 'email');
-    expect($emails)->toContain('anna@client.example.test')->toContain('ben@client.example.test')->toContain(NEW_ADDR)
-        ->not->toContain('zed@client.example.test')
-        ->not->toContain(Pl6x2World::CORA)->not->toContain(Pl6x2World::DEV);
+    expect($emails)->toContain('anna@client.example.test')->toContain('ben@client.example.test')->toContain(NEW_ADDR);
+    expect(array_intersect($emails, ['zed@client.example.test', Pl6x2World::CORA, Pl6x2World::DEV]))->toBe([]);
     $bens = array_values(array_filter($list['people'], fn ($p) => $p['email'] === 'ben@client.example.test'))[0];
     expect($bens['you'])->toBeTrue()->and($bens['status'])->toBeIn(['invited', 'active'])->and($list['max_people'])->toBe(25);
     expect(array_keys($bens))->toEqualCanonicalizing(['id', 'name', 'email', 'status', 'you', 'added_by_client']);
@@ -219,7 +218,10 @@ it('Client access: only a client-added person carries added_by_client and the in
     StrategyFixtures::call($w['admin'], 'POST', listUrl($w).'/people', ['name' => 'Agency Added', 'email' => 'agency-added@client.example.test'])->assertStatus(201);
     $anna = Pl6x2World::person($w, 'anna@client.example.test');
 
-    $rows = collect(StrategyFixtures::call($w['staff'], 'GET', listUrl($w))->assertOk()->json('data'))->keyBy(fn ($r) => $r['attributes']['email']);
+    $rows = [];
+    foreach (Pl6x2World::rows(StrategyFixtures::call($w['staff'], 'GET', listUrl($w))->assertOk(), 'data') as $r) {
+        $rows[$r['attributes']['email']] = $r;
+    }
     expect($rows[NEW_ADDR]['attributes']['added_by_client'])->toBeTrue()->and($rows[NEW_ADDR]['attributes']['invited_by'])->toBe($anna->ulid)
         ->and($rows['agency-added@client.example.test']['attributes'])->not->toHaveKey('added_by_client')->and($rows['agency-added@client.example.test']['attributes'])->not->toHaveKey('invited_by')
         ->and($rows['ben@client.example.test']['attributes'])->not->toHaveKey('added_by_client');
@@ -252,7 +254,7 @@ it('the agency can remove and delete a client-added person; deleting the inviter
     $anna = Pl6x2World::person($w, 'anna@client.example.test');
     app(ClientPeopleService::class)->removeAccess($w['agency'], $w['brand'], $w['admin'], $anna);
     StrategyFixtures::call($w['admin'], 'DELETE', listUrl($w).'/people/'.$anna->ulid)->assertStatus(204);
-    $row = collect(StrategyFixtures::call($w['admin'], 'GET', listUrl($w))->json('data'))->first(fn ($r) => $r['attributes']['email'] === 'm@client.example.test');
+    $row = array_values(array_filter(Pl6x2World::rows(StrategyFixtures::call($w['admin'], 'GET', listUrl($w)), 'data'), fn ($r) => $r['attributes']['email'] === 'm@client.example.test'))[0];
     expect($row['attributes']['added_by_client'])->toBeTrue()->and($row['attributes']['invited_by'])->toBeNull()
         ->and(ClientPersonInviter::query()->withoutGlobalScopes()->where('client_person_id', $m->id)->value('invited_by_client_person_id'))->toBeNull();
     expect($base->status())->toBe(200);

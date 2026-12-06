@@ -49,7 +49,11 @@ final class ClientFiles
         private readonly FileRequestService $requests,
     ) {}
 
-    /** The files a client person may see, newest first. */
+    /**
+     * The files a client person may see, newest first.
+     *
+     * @return Collection<int, BrandFile>
+     */
     public function list(ClientPerson $person): Collection
     {
         return $this->visible($person->brand_id)->with('uploadedByClientPerson')->orderByDesc('id')->get();

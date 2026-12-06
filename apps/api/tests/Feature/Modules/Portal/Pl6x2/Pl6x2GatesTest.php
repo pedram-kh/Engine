@@ -115,7 +115,7 @@ it('g3 a brand archived: its client people are refused on every new route and no
     foreach ($tables as $t => $n) {
         expect(DB::table($t)->where('brand_id', $w['brand']->id)->count())->toBe($n);
     }
-    expect(fn () => $w['brand']->forceDelete())->toThrow(QueryException::class);
+    expect(fn () => DB::transaction(fn () => $w['brand']->forceDelete()))->toThrow(QueryException::class);
 
     $w['brand']->restore();   // the rows are all still there (people sign in again; the session of an archived brand ends)
     expect($w['brand']->refresh()->trashed())->toBeFalse();

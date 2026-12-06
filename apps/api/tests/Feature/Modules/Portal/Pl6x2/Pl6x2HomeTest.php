@@ -26,7 +26,6 @@ uses(TestCase::class, RefreshDatabase::class);
  * PL-6X.2 Home read (`GET portal/home`): one payload with what needs the signed-in person. Every "cannot" has a positive control next to it.
  */
 
-/** @param array<string, mixed> $w */
 function homeOf($who): array
 {
     return $who->get('home')->assertOk()->json('data');
@@ -53,7 +52,7 @@ it('questionnaire state: unsent for a brand that was not sent, open with the ans
     $open = homeOf($w['anna'])['questionnaire'];
     expect($open['state'])->toBe('open')->and($open['answered'])->toBe(0)->and($open['total'])->toBeGreaterThan(0);
 
-    $q = collect(QuestionnaireDefinition::questions())->first(fn ($x) => $x->required && $x->kind !== 'file');
+    $q = array_values(array_filter(QuestionnaireDefinition::questions(), fn ($x) => $x->required && $x->kind !== 'file'))[0];
     QuestionnaireWorld::answer($w['anna'], $q->key, QuestionnaireWorld::valueFor($q))->assertOk();
     expect(homeOf($w['ben'])['questionnaire']['answered'])->toBe(1);   // a colleague sees the shared count
 

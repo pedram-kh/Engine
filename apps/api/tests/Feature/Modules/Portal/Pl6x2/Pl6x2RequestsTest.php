@@ -224,11 +224,11 @@ it('a brand of ANOTHER agency under my agency URL is 404 for reading, asking and
     StrategyFixtures::call($w['admin'], 'GET', $base)->assertStatus(404);
     StrategyFixtures::call($w['admin'], 'POST', $base, ['title' => 'Sneaky'])->assertStatus(404);
     StrategyFixtures::call($w['admin'], 'POST', "{$base}/{$foreign->ulid}/withdraw")->assertStatus(404);
-    expect(FileRequest::query()->withoutGlobalScopes()->where('title', 'Sneaky')->exists())->toBeFalse()->and($foreign->fresh()->status)->toBe('open');
+    expect(FileRequest::query()->withoutGlobalScopes()->where('title', 'Sneaky')->exists())->toBeFalse()->and(FileRequest::query()->withoutGlobalScopes()->whereKey($foreign->id)->value('status'))->toBe('open');
 
     // A foreign request ulid on my own brand is the fixed 404 too, and the foreign request stays open.
     StrategyFixtures::call($w['admin'], 'POST', reqUrl($w, "{$foreign->ulid}/withdraw"))->assertStatus(404);
-    expect($foreign->fresh()->status)->toBe('open');
+    expect(FileRequest::query()->withoutGlobalScopes()->whereKey($foreign->id)->value('status'))->toBe('open');
     $mine = ask($w)->json('data.id');
     StrategyFixtures::call($w['admin'], 'POST', reqUrl($w, "{$mine}/withdraw"))->assertOk();
 });

@@ -48,6 +48,19 @@ final class Pl6x2World
         return $w + ['otherBrand' => $otherBrand, 'cora' => $cora, 'coraPerson' => $coraPerson, 'otherAgencyBrand' => $foreignBrand, 'dev' => $dev];
     }
 
+    /**
+     * The JSON list at a path of a response, as a real array ([] when there is none), so a test can walk it with types.
+     *
+     * @param  TestResponse<Response>  $res
+     * @return array<array-key, mixed>
+     */
+    public static function rows(TestResponse $res, string $path): array
+    {
+        $v = $res->json($path);
+
+        return is_array($v) ? $v : [];
+    }
+
     public static function person(array $w, string $email): ClientPerson
     {
         return ClientPerson::query()->withoutGlobalScopes()->where('brand_id', $w['brand']->id)->where('email_normalized', strtolower($email))->firstOrFail();

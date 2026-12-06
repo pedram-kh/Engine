@@ -76,7 +76,7 @@ final class PortalTeamController
         $byClient = array_flip($this->team->addedByClient($me));
 
         return [
-            'people' => $this->team->list($me)->map(static fn (ClientPerson $p): array => self::row($p, $me, isset($byClient[$p->id])))->values()->all(),
+            'people' => array_values($this->team->list($me)->map(static fn (ClientPerson $p): array => self::row($p, $me, isset($byClient[$p->id])))->all()),
             'max_people' => (int) config('portal.team.max_people'),
         ];
     }
