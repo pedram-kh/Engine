@@ -73,6 +73,11 @@ final class PortalServiceProvider extends ServiceProvider
 
             return Limit::perMinute(10)->by('portal-team-write:'.($person instanceof ClientPerson ? $person->id : $request->ip()));
         });
+        RateLimiter::for('portal-files', static function (Request $request): Limit {
+            $person = $request->attributes->get('client_person');
+
+            return Limit::perMinute(60)->by('portal-files:'.($person instanceof ClientPerson ? $person->id : $request->ip()));
+        });
         $this->registerRoutes();
     }
 

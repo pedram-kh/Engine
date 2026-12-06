@@ -27,6 +27,9 @@ final class FakeFootageStorage implements FootageStorage
 
     public bool $down = false;
 
+    /** A test hook run each time the size of an object is read (the moment between "parts assembled" and "file created"); null by default. */
+    public ?\Closure $onSize = null;
+
     private int $next = 1;
 
     public function createMultipart(string $key, string $contentType): string
@@ -95,6 +98,9 @@ final class FakeFootageStorage implements FootageStorage
     public function size(string $key): ?int
     {
         $this->guard('size', $key);
+        if ($this->onSize !== null) {
+            ($this->onSize)($key);
+        }
 
         return isset($this->objects[$key]) ? strlen($this->objects[$key]) : null;
     }

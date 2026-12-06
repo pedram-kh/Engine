@@ -8,6 +8,7 @@ use App\Modules\Portal\Http\Controllers\ClientSharingController;
 use App\Modules\Portal\Http\Controllers\PortalAnswerController;
 use App\Modules\Portal\Http\Controllers\PortalAuthController;
 use App\Modules\Portal\Http\Controllers\PortalCommentController;
+use App\Modules\Portal\Http\Controllers\PortalFilesController;
 use App\Modules\Portal\Http\Controllers\PortalImageController;
 use App\Modules\Portal\Http\Controllers\PortalTeamController;
 use App\Modules\Portal\Http\Controllers\PortalWaveController;
@@ -95,6 +96,18 @@ Route::prefix('portal')->group(function (): void {
         // PL-6X.2: Team. Behind `client_onboarding_enabled` (the fixed 404 when off). The brand is the person's, never a parameter.
         Route::get('team', [PortalTeamController::class, 'index'])->name('portal.team');
         Route::post('team/invitations', [PortalTeamController::class, 'invite'])->middleware('throttle:portal-team-write')->name('portal.team.invite');
+
+        // PL-6X.2: Files. Reads are GET; every write is POST behind a named rate limit. The brand is the person's, never a parameter.
+        Route::get('files', [PortalFilesController::class, 'index'])->name('portal.files');
+        Route::get('files/uploads/{upload}', [PortalFilesController::class, 'resume'])->name('portal.files.upload.resume');
+        Route::middleware('throttle:portal-files')->group(function (): void {
+            Route::post('files/uploads', [PortalFilesController::class, 'start'])->name('portal.files.upload.start');
+            Route::post('files/uploads/{upload}/parts', [PortalFilesController::class, 'signParts'])->name('portal.files.upload.parts');
+            Route::post('files/uploads/{upload}/complete', [PortalFilesController::class, 'complete'])->name('portal.files.upload.complete');
+            Route::post('files/uploads/{upload}/abort', [PortalFilesController::class, 'abort'])->name('portal.files.upload.abort');
+            Route::post('files/{file}/remove', [PortalFilesController::class, 'remove'])->name('portal.files.remove');
+            Route::get('files/{file}/download', [PortalFilesController::class, 'download'])->name('portal.files.download');
+        });
 
         // Images: streamed on every request, the whole chain re-checked each time (ruling 13).
         $img = 'waves/{wave}/markets/{market}';

@@ -6,10 +6,13 @@ namespace Tests\Support;
 
 use App\Modules\Agencies\Models\Agency;
 use App\Modules\Brands\Models\Brand;
+use App\Modules\Portal\Models\ClientFileUpload;
 use App\Modules\Portal\Models\ClientPerson;
 use App\Modules\Portal\Services\BrandPortalAddress;
 use Database\Seeders\Pl32WalkSeeder;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Testing\TestResponse;
+use Symfony\Component\HttpFoundation\Response;
 
 /**
  * PL-6X.2: the questionnaire world (Anna and Ben signed in on one brand, the flag on, an in-memory store) plus a person signed in on ANOTHER brand
@@ -48,5 +51,24 @@ final class Pl6x2World
     public static function person(array $w, string $email): ClientPerson
     {
         return ClientPerson::query()->withoutGlobalScopes()->where('brand_id', $w['brand']->id)->where('email_normalized', strtolower($email))->firstOrFail();
+    }
+
+    /**
+     * A Files-page upload through the REAL flow: start, the device's one part, complete. Returns the last response (the start refusal if it refused).
+     *
+     * @param  array<string, mixed>  $w
+     * @return TestResponse<Response>
+     */
+    public static function upload(array $w, PortalClient $who, string $bytes = QuestionnaireWorld::PDF, string $name = 'brief.pdf', ?string $mime = 'application/pdf')
+    {
+        $start = $who->post('files/uploads', ['name' => $name, 'bytes' => strlen($bytes), 'mime' => $mime]);
+        if ($start->status() !== 200) {
+            return $start;
+        }
+        $upload = (string) $start->json('data.upload');
+        $key = (string) ClientFileUpload::query()->withoutGlobalScopes()->where('ulid', $upload)->value('object_key');
+        $w['store']->putPart((string) $w['store']->uploadIdFor($key), 1, $bytes);
+
+        return $who->post("files/uploads/{$upload}/complete");
     }
 }
