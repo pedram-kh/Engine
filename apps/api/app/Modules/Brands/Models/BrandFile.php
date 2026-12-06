@@ -9,6 +9,7 @@ use App\Core\Tenancy\BelongsToAgency;
 use App\Modules\Brands\Database\Factories\BrandFileFactory;
 use App\Modules\Brands\Enums\BrandFileType;
 use App\Modules\Identity\Models\User;
+use App\Modules\Portal\Models\ClientPerson;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -74,6 +75,16 @@ final class BrandFile extends Model
     public function uploadedBy(): BelongsTo
     {
         return $this->belongsTo(User::class, 'uploaded_by_user_id');
+    }
+
+    /**
+     * The client person who sent the file through the portal questionnaire (null for a file an agency user uploaded).
+     *
+     * @return BelongsTo<ClientPerson, $this>
+     */
+    public function uploadedByClientPerson(): BelongsTo
+    {
+        return $this->belongsTo(ClientPerson::class, 'uploaded_by_client_person_id')->withoutGlobalScopes();
     }
 
     /**

@@ -1778,12 +1778,12 @@
         "assets": "Material",
         "other": "Övrigt"
       },
-      "dropZone": "Dra filer hit för att ladda upp. PDF, Office, text, bilder eller ZIP, upp till 100 MB vardera.",
+      "dropZone": "Dra filer hit för att ladda upp. PDF, Office, text, bilder eller ZIP, upp till {mb} MB vardera.",
       "empty": "Inga kundfiler ännu.",
       "actions": "Filåtgärder",
       "uploadDialog": {
         "title": "Ladda upp kundfiler",
-        "body": "PDF, Word, Excel, text, CSV, bilder eller ZIP, upp till 100 MB vardera.",
+        "body": "PDF, Word, Excel, text, CSV, bilder eller ZIP, upp till {mb} MB vardera.",
         "typeLabel": "Filtyp",
         "choose": "Välj filer",
         "done": "Klart",

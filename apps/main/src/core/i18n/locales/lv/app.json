@@ -1778,12 +1778,12 @@
         "assets": "Materiāli",
         "other": "Cits"
       },
-      "dropZone": "Velciet failus šeit, lai tos augšupielādētu. PDF, Office, teksts, attēli vai ZIP, katrs līdz 100 MB.",
+      "dropZone": "Velciet failus šeit, lai tos augšupielādētu. PDF, Office, teksts, attēli vai ZIP, katrs līdz {mb} MB.",
       "empty": "Klienta failu vēl nav.",
       "actions": "Darbības ar failu",
       "uploadDialog": {
         "title": "Augšupielādēt klienta failus",
-        "body": "PDF, Word, Excel, teksts, CSV, attēli vai ZIP, katrs līdz 100 MB.",
+        "body": "PDF, Word, Excel, teksts, CSV, attēli vai ZIP, katrs līdz {mb} MB.",
         "typeLabel": "Faila veids",
         "choose": "Izvēlēties failus",
         "done": "Gatavs",

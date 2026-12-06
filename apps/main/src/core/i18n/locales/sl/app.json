@@ -1778,12 +1778,12 @@
         "assets": "Gradivo",
         "other": "Drugo"
       },
-      "dropZone": "Povlecite datoteke sem za nalaganje. PDF, Office, besedilo, slike ali ZIP, vsaka do 100 MB.",
+      "dropZone": "Povlecite datoteke sem za nalaganje. PDF, Office, besedilo, slike ali ZIP, vsaka do {mb} MB.",
       "empty": "Datotek stranke še ni.",
       "actions": "Dejanja z datoteko",
       "uploadDialog": {
         "title": "Naloži datoteke stranke",
-        "body": "PDF, Word, Excel, besedilo, CSV, slike ali ZIP, vsaka do 100 MB.",
+        "body": "PDF, Word, Excel, besedilo, CSV, slike ali ZIP, vsaka do {mb} MB.",
         "typeLabel": "Vrsta datoteke",
         "choose": "Izberi datoteke",
         "done": "Končano",

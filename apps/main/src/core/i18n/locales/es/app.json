@@ -1778,12 +1778,12 @@
         "assets": "Recursos",
         "other": "Otro"
       },
-      "dropZone": "Arrastra archivos aquí para subirlos. PDF, Office, texto, imágenes o ZIP, hasta 100 MB cada uno.",
+      "dropZone": "Arrastra archivos aquí para subirlos. PDF, Office, texto, imágenes o ZIP, hasta {mb} MB cada uno.",
       "empty": "Aún no hay archivos del cliente.",
       "actions": "Acciones del archivo",
       "uploadDialog": {
         "title": "Subir archivos del cliente",
-        "body": "PDF, Word, Excel, texto, CSV, imágenes o ZIP, hasta 100 MB cada uno.",
+        "body": "PDF, Word, Excel, texto, CSV, imágenes o ZIP, hasta {mb} MB cada uno.",
         "typeLabel": "Tipo de archivo",
         "choose": "Elegir archivos",
         "done": "Listo",

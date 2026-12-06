@@ -1778,12 +1778,12 @@
         "assets": "Sócmhainní",
         "other": "Eile"
       },
-      "dropZone": "Tarraing comhaid anseo chun iad a uaslódáil. PDF, Office, téacs, íomhánna nó ZIP, suas le 100 MB an ceann.",
+      "dropZone": "Tarraing comhaid anseo chun iad a uaslódáil. PDF, Office, téacs, íomhánna nó ZIP, suas le {mb} MB an ceann.",
       "empty": "Níl aon chomhad cliaint ann fós.",
       "actions": "Gníomhartha comhaid",
       "uploadDialog": {
         "title": "Uaslódáil comhaid chliaint",
-        "body": "PDF, Word, Excel, téacs, CSV, íomhánna nó ZIP, suas le 100 MB an ceann.",
+        "body": "PDF, Word, Excel, téacs, CSV, íomhánna nó ZIP, suas le {mb} MB an ceann.",
         "typeLabel": "Cineál comhaid",
         "choose": "Roghnaigh comhaid",
         "done": "Déanta",

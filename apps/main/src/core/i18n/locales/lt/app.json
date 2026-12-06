@@ -1778,12 +1778,12 @@
         "assets": "Medžiaga",
         "other": "Kita"
       },
-      "dropZone": "Vilkite failus čia, kad juos įkeltumėte. PDF, Office, tekstas, vaizdai arba ZIP, kiekvienas iki 100 MB.",
+      "dropZone": "Vilkite failus čia, kad juos įkeltumėte. PDF, Office, tekstas, vaizdai arba ZIP, kiekvienas iki {mb} MB.",
       "empty": "Kliento failų dar nėra.",
       "actions": "Veiksmai su failu",
       "uploadDialog": {
         "title": "Įkelti kliento failus",
-        "body": "PDF, Word, Excel, tekstas, CSV, vaizdai arba ZIP, kiekvienas iki 100 MB.",
+        "body": "PDF, Word, Excel, tekstas, CSV, vaizdai arba ZIP, kiekvienas iki {mb} MB.",
         "typeLabel": "Failo rūšis",
         "choose": "Pasirinkti failus",
         "done": "Baigta",

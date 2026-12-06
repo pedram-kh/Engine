@@ -1778,12 +1778,12 @@
         "assets": "Materialer",
         "other": "Andet"
       },
-      "dropZone": "Træk filer hertil for at uploade. PDF, Office, tekst, billeder eller ZIP, op til 100 MB hver.",
+      "dropZone": "Træk filer hertil for at uploade. PDF, Office, tekst, billeder eller ZIP, op til {mb} MB hver.",
       "empty": "Ingen kundefiler endnu.",
       "actions": "Filhandlinger",
       "uploadDialog": {
         "title": "Upload kundefiler",
-        "body": "PDF, Word, Excel, tekst, CSV, billeder eller ZIP, op til 100 MB hver.",
+        "body": "PDF, Word, Excel, tekst, CSV, billeder eller ZIP, op til {mb} MB hver.",
         "typeLabel": "Filens art",
         "choose": "Vælg filer",
         "done": "Færdig",

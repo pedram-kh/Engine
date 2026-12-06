@@ -10,6 +10,7 @@ use Illuminate\Support\Facades\DB;
 use Tests\Support\FakeFootageStorage;
 use Tests\Support\Pick;
 use Tests\Support\QuestionnaireWorld;
+use Tests\Support\StrategyFixtures;
 use Tests\TestCase;
 
 uses(TestCase::class, RefreshDatabase::class);
@@ -35,6 +36,16 @@ it('a finished upload becomes a Client file with its type, shown under the quest
     // the audit row names ids and codes only
     $audit = AuditLog::query()->where('action', 'questionnaire.file_added')->firstOrFail();
     expect(str_contains(json_encode($audit->toArray(), JSON_THROW_ON_ERROR), 'Brand book'))->toBeFalse();
+});
+
+it('the agency\'s Client files name the client person who sent a file, never the e-mail address (found in the walk: "Unknown")', function (): void {
+    $w = QuestionnaireWorld::build();
+    QuestionnaireWorld::upload($w, $w['anna'], Q_FILE, QuestionnaireWorld::PDF, 'Brand book.pdf')->assertOk();
+
+    $list = StrategyFixtures::call($w['admin'], 'GET', QuestionnaireWorld::url($w, 'files'))->assertOk();
+    $by = $list->json('data.0.relationships.uploaded_by.data');
+    expect($by['attributes']['name'])->toBe('Anna Client')->and($by['type'])->toBe('client_people')
+        ->and(str_contains(json_encode($list->json(), JSON_THROW_ON_ERROR), 'client.example.test'))->toBeFalse();
 });
 
 it('refuses 300 MB + 1 byte at the start, and takes exactly 300 MB to start', function (): void {

@@ -1778,12 +1778,12 @@
         "assets": "Podklady",
         "other": "Jiné"
       },
-      "dropZone": "Přetáhněte sem soubory k nahrání. PDF, Office, text, obrázky nebo ZIP, každý do 100 MB.",
+      "dropZone": "Přetáhněte sem soubory k nahrání. PDF, Office, text, obrázky nebo ZIP, každý do {mb} MB.",
       "empty": "Zatím žádné soubory klienta.",
       "actions": "Akce se souborem",
       "uploadDialog": {
         "title": "Nahrát soubory klienta",
-        "body": "PDF, Word, Excel, text, CSV, obrázky nebo ZIP, každý do 100 MB.",
+        "body": "PDF, Word, Excel, text, CSV, obrázky nebo ZIP, každý do {mb} MB.",
         "typeLabel": "Typ souboru",
         "choose": "Vybrat soubory",
         "done": "Hotovo",

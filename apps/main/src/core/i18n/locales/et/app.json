@@ -1778,12 +1778,12 @@
         "assets": "Materjalid",
         "other": "Muu"
       },
-      "dropZone": "Lohistage failid siia üleslaadimiseks. PDF, Office, tekst, pildid või ZIP, igaüks kuni 100 MB.",
+      "dropZone": "Lohistage failid siia üleslaadimiseks. PDF, Office, tekst, pildid või ZIP, igaüks kuni {mb} MB.",
       "empty": "Kliendi faile veel pole.",
       "actions": "Faili toimingud",
       "uploadDialog": {
         "title": "Laadi kliendi failid üles",
-        "body": "PDF, Word, Excel, tekst, CSV, pildid või ZIP, igaüks kuni 100 MB.",
+        "body": "PDF, Word, Excel, tekst, CSV, pildid või ZIP, igaüks kuni {mb} MB.",
         "typeLabel": "Faili liik",
         "choose": "Vali failid",
         "done": "Valmis",

@@ -59,7 +59,7 @@ final class BrandFileController
         $paginator = BrandFile::query()
             ->where('agency_id', $agency->id)
             ->where('brand_id', $brand->id)
-            ->with('uploadedBy:id,ulid,name')
+            ->with(['uploadedBy:id,ulid,name', 'uploadedByClientPerson'])
             ->orderByDesc('created_at')
             ->orderByDesc('id')
             ->paginate($perPage)
@@ -167,7 +167,7 @@ final class BrandFileController
             ],
         );
 
-        return (new BrandFileResource($file->load('uploadedBy')))->response()->setStatusCode(Response::HTTP_CREATED);
+        return (new BrandFileResource($file->load(['uploadedBy', 'uploadedByClientPerson'])))->response()->setStatusCode(Response::HTTP_CREATED);
     }
 
     public function show(Request $request, Agency $agency, Brand $brand, string $file): JsonResponse
@@ -179,7 +179,7 @@ final class BrandFileController
         $model = $this->findFile($file, $agency, $brand);
         Gate::authorize('view', $model);
 
-        return (new BrandFileResource($model))->response();
+        return (new BrandFileResource($model->loadMissing(['uploadedBy', 'uploadedByClientPerson'])))->response();
     }
 
     public function destroy(Request $request, Agency $agency, Brand $brand, string $file): JsonResponse
@@ -256,7 +256,7 @@ final class BrandFileController
             ->where('ulid', $ulid)
             ->where('agency_id', $agency->id)
             ->where('brand_id', $brand->id)
-            ->with('uploadedBy:id,ulid,name')
+            ->with(['uploadedBy:id,ulid,name', 'uploadedByClientPerson'])
             ->firstOrFail();
     }
 }

@@ -1778,12 +1778,12 @@
         "assets": "Assets",
         "other": "Other"
       },
-      "dropZone": "Drag files here to upload. PDF, Office, text, images or ZIP, up to 100 MB each.",
+      "dropZone": "Drag files here to upload. PDF, Office, text, images or ZIP, up to {mb} MB each.",
       "empty": "No client files yet.",
       "actions": "File actions",
       "uploadDialog": {
         "title": "Upload client files",
-        "body": "PDF, Word, Excel, text, CSV, images or ZIP, up to 100 MB each.",
+        "body": "PDF, Word, Excel, text, CSV, images or ZIP, up to {mb} MB each.",
         "typeLabel": "File type",
         "choose": "Choose files",
         "done": "Done",

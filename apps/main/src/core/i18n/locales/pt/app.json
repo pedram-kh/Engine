@@ -1778,12 +1778,12 @@
         "assets": "Materiais",
         "other": "Outro"
       },
-      "dropZone": "Arraste ficheiros para aqui para os carregar. PDF, Office, texto, imagens ou ZIP, até 100 MB cada.",
+      "dropZone": "Arraste ficheiros para aqui para os carregar. PDF, Office, texto, imagens ou ZIP, até {mb} MB cada.",
       "empty": "Ainda não há ficheiros do cliente.",
       "actions": "Ações do ficheiro",
       "uploadDialog": {
         "title": "Carregar ficheiros do cliente",
-        "body": "PDF, Word, Excel, texto, CSV, imagens ou ZIP, até 100 MB cada.",
+        "body": "PDF, Word, Excel, texto, CSV, imagens ou ZIP, até {mb} MB cada.",
         "typeLabel": "Tipo de ficheiro",
         "choose": "Escolher ficheiros",
         "done": "Concluído",

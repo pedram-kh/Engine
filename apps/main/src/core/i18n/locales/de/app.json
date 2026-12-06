@@ -1778,12 +1778,12 @@
         "assets": "Materialien",
         "other": "Sonstiges"
       },
-      "dropZone": "Dateien zum Hochladen hierher ziehen. PDF, Office, Text, Bilder oder ZIP, je bis 100 MB.",
+      "dropZone": "Dateien zum Hochladen hierher ziehen. PDF, Office, Text, Bilder oder ZIP, je bis {mb} MB.",
       "empty": "Noch keine Kundendateien.",
       "actions": "Dateiaktionen",
       "uploadDialog": {
         "title": "Kundendateien hochladen",
-        "body": "PDF, Word, Excel, Text, CSV, Bilder oder ZIP, je bis 100 MB.",
+        "body": "PDF, Word, Excel, Text, CSV, Bilder oder ZIP, je bis {mb} MB.",
         "typeLabel": "Dateityp",
         "choose": "Dateien auswählen",
         "done": "Fertig",

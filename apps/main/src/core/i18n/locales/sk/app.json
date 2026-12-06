@@ -1778,12 +1778,12 @@
         "assets": "Podklady",
         "other": "Iné"
       },
-      "dropZone": "Presuňte sem súbory na nahratie. PDF, Office, text, obrázky alebo ZIP, každý do 100 MB.",
+      "dropZone": "Presuňte sem súbory na nahratie. PDF, Office, text, obrázky alebo ZIP, každý do {mb} MB.",
       "empty": "Zatiaľ žiadne súbory klienta.",
       "actions": "Akcie so súborom",
       "uploadDialog": {
         "title": "Nahrať súbory klienta",
-        "body": "PDF, Word, Excel, text, CSV, obrázky alebo ZIP, každý do 100 MB.",
+        "body": "PDF, Word, Excel, text, CSV, obrázky alebo ZIP, každý do {mb} MB.",
         "typeLabel": "Druh súboru",
         "choose": "Vybrať súbory",
         "done": "Hotovo",

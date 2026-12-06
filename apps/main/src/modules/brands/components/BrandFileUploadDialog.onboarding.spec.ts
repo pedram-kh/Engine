@@ -18,6 +18,7 @@ vi.mock('@catalyst/api-client', async (importActual) => {
 
 import { AGENCY_ULID, BRAND_ULID, makeFile, mountWithApp } from '@/modules/waves/waveTestKit'
 import { brandFilesApi } from '../api/brandFiles.api'
+import BrandClientFilesPanel from './BrandClientFilesPanel.vue'
 import BrandFileUploadDialog from './BrandFileUploadDialog.vue'
 
 const MB = 1024 * 1024
@@ -83,4 +84,30 @@ describe('BrandFileUploadDialog upload limit (PL-6X.1)', () => {
     ).toContain('100 MB')
     w.unmount()
   })
+
+  it.each([
+    [true, '300 MB'],
+    [false, '100 MB'],
+    [undefined, '100 MB'],
+  ])(
+    'flag %s: the dialog and the drop zone name %s (found in the walk: both said 100 MB)',
+    async (flag, named) => {
+      vi.mocked(brandFilesApi.list).mockResolvedValue({ data: [], meta: { total: 0 } } as never)
+      const d = await mountWithApp(
+        BrandFileUploadDialog,
+        { modelValue: true, agencyId: AGENCY_ULID, brandId: BRAND_ULID },
+        { clientOnboarding: flag },
+      )
+      expect(document.body.textContent).toContain(`up to ${named} each`)
+      d.unmount()
+      const p = await mountWithApp(
+        BrandClientFilesPanel,
+        { agencyId: AGENCY_ULID, brandId: BRAND_ULID, canWrite: true },
+        { clientOnboarding: flag },
+      )
+      await flushPromises()
+      expect(p.get('[data-test="brand-files-dropzone"]').text()).toContain(`up to ${named} each`)
+      p.unmount()
+    },
+  )
 })

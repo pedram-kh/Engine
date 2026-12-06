@@ -37,13 +37,12 @@ final class BrandFileResource extends JsonResource
                 'created_at' => $file->created_at->toIso8601String(),
             ],
             'relationships' => [
-                'uploaded_by' => $file->uploadedBy === null ? null : [
-                    'data' => [
-                        'id' => $file->uploadedBy->ulid,
-                        'type' => 'users',
-                        'attributes' => ['name' => $file->uploadedBy->name],
-                    ],
-                ],
+                'uploaded_by' => $file->uploadedBy !== null
+                    ? ['data' => ['id' => $file->uploadedBy->ulid, 'type' => 'users', 'attributes' => ['name' => $file->uploadedBy->name]]]
+                    // A file the client sent through the portal questionnaire: the person's name (never the e-mail address).
+                    : ($file->uploadedByClientPerson === null ? null : [
+                        'data' => ['id' => $file->uploadedByClientPerson->ulid, 'type' => 'client_people', 'attributes' => ['name' => $file->uploadedByClientPerson->name]],
+                    ]),
             ],
         ];
     }

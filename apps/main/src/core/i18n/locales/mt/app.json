@@ -1778,12 +1778,12 @@
         "assets": "Materjal",
         "other": "Oħrajn"
       },
-      "dropZone": "Iġbed il-fajls hawn biex tittrasferixxi. PDF, Office, test, stampi jew ZIP, sa 100 MB kull wieħed.",
+      "dropZone": "Iġbed il-fajls hawn biex tittrasferixxi. PDF, Office, test, stampi jew ZIP, sa {mb} MB kull wieħed.",
       "empty": "Għad m'hemm l-ebda fajl tal-klijent.",
       "actions": "Azzjonijiet tal-fajl",
       "uploadDialog": {
         "title": "Ittrasferixxi fajls tal-klijent",
-        "body": "PDF, Word, Excel, test, CSV, stampi jew ZIP, sa 100 MB kull wieħed.",
+        "body": "PDF, Word, Excel, test, CSV, stampi jew ZIP, sa {mb} MB kull wieħed.",
         "typeLabel": "Tip ta' fajl",
         "choose": "Agħżel fajls",
         "done": "Lest",

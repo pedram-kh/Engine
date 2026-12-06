@@ -1778,12 +1778,12 @@
         "assets": "Materijali",
         "other": "Ostalo"
       },
-      "dropZone": "Povucite datoteke ovdje za prijenos. PDF, Office, tekst, slike ili ZIP, do 100 MB svaka.",
+      "dropZone": "Povucite datoteke ovdje za prijenos. PDF, Office, tekst, slike ili ZIP, do {mb} MB svaka.",
       "empty": "Još nema datoteka klijenta.",
       "actions": "Radnje s datotekom",
       "uploadDialog": {
         "title": "Prenesi datoteke klijenta",
-        "body": "PDF, Word, Excel, tekst, CSV, slike ili ZIP, do 100 MB svaka.",
+        "body": "PDF, Word, Excel, tekst, CSV, slike ili ZIP, do {mb} MB svaka.",
         "typeLabel": "Vrsta datoteke",
         "choose": "Odaberi datoteke",
         "done": "Gotovo",

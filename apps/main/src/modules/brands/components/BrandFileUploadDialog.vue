@@ -189,7 +189,7 @@ defineExpose({ uploadFiles })
       }}</v-card-title>
       <v-card-text class="d-flex flex-column ga-3 px-6">
         <p class="text-body-2 text-medium-emphasis ma-0">
-          {{ t('app.brandFiles.uploadDialog.body') }}
+          {{ t('app.brandFiles.uploadDialog.body', { mb: maxBytes / 1024 / 1024 }) }}
         </p>
         <v-select
           v-model="fileType"

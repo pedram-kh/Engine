@@ -1778,12 +1778,12 @@
         "assets": "Materiały",
         "other": "Inne"
       },
-      "dropZone": "Przeciągnij pliki tutaj, aby je przesłać. PDF, Office, tekst, obrazy lub ZIP, do 100 MB każdy.",
+      "dropZone": "Przeciągnij pliki tutaj, aby je przesłać. PDF, Office, tekst, obrazy lub ZIP, do {mb} MB każdy.",
       "empty": "Brak plików klienta.",
       "actions": "Akcje na pliku",
       "uploadDialog": {
         "title": "Prześlij pliki klienta",
-        "body": "PDF, Word, Excel, tekst, CSV, obrazy lub ZIP, do 100 MB każdy.",
+        "body": "PDF, Word, Excel, tekst, CSV, obrazy lub ZIP, do {mb} MB każdy.",
         "typeLabel": "Rodzaj pliku",
         "choose": "Wybierz pliki",
         "done": "Gotowe",

@@ -21,6 +21,10 @@ import BrandFileUploadDialog from './BrandFileUploadDialog.vue'
 // PL-6X.1: with client onboarding on, the questionnaire's answers (and the files the client sent with them) are one click from here.
 // A zero-or-one list: with the flag off nothing is added, not even a comment node.
 const authStore = useAuthStore()
+// The limit the page names: 300 MB with client onboarding on, else 100 (the dialog refuses by the same number).
+const maxMb = computed(() =>
+  authStore.user?.attributes.features?.client_onboarding === true ? 300 : 100,
+)
 const answersLink = computed<number[]>(() => {
   const f = authStore.user?.attributes.features
   return f?.client_onboarding === true &&
@@ -153,7 +157,7 @@ defineExpose({ load })
       @dragleave="dragging = false"
       @drop.prevent="onDrop"
     >
-      {{ t('app.brandFiles.dropZone') }}
+      {{ t('app.brandFiles.dropZone', { mb: maxMb }) }}
     </div>
 
     <v-alert v-if="actionError" type="error" variant="tonal" data-test="brand-files-action-error">

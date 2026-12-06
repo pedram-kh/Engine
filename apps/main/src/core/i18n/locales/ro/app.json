@@ -1778,12 +1778,12 @@
         "assets": "Materiale",
         "other": "Altele"
       },
-      "dropZone": "Trageți fișierele aici pentru a le încărca. PDF, Office, text, imagini sau ZIP, până la 100 MB fiecare.",
+      "dropZone": "Trageți fișierele aici pentru a le încărca. PDF, Office, text, imagini sau ZIP, până la {mb} MB fiecare.",
       "empty": "Încă nu există fișiere ale clientului.",
       "actions": "Acțiuni pentru fișier",
       "uploadDialog": {
         "title": "Încărcați fișierele clientului",
-        "body": "PDF, Word, Excel, text, CSV, imagini sau ZIP, până la 100 MB fiecare.",
+        "body": "PDF, Word, Excel, text, CSV, imagini sau ZIP, până la {mb} MB fiecare.",
         "typeLabel": "Tipul fișierului",
         "choose": "Alegeți fișiere",
         "done": "Gata",

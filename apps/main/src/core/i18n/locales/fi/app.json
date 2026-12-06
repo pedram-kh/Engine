@@ -1778,12 +1778,12 @@
         "assets": "Aineistot",
         "other": "Muu"
       },
-      "dropZone": "Vedä tiedostot tähän lähettääksesi. PDF, Office, teksti, kuvat tai ZIP, enintään 100 Mt kukin.",
+      "dropZone": "Vedä tiedostot tähän lähettääksesi. PDF, Office, teksti, kuvat tai ZIP, enintään {mb} Mt kukin.",
       "empty": "Ei vielä asiakkaan tiedostoja.",
       "actions": "Tiedoston toiminnot",
       "uploadDialog": {
         "title": "Lähetä asiakkaan tiedostoja",
-        "body": "PDF, Word, Excel, teksti, CSV, kuvat tai ZIP, enintään 100 Mt kukin.",
+        "body": "PDF, Word, Excel, teksti, CSV, kuvat tai ZIP, enintään {mb} Mt kukin.",
         "typeLabel": "Tiedostotyyppi",
         "choose": "Valitse tiedostot",
         "done": "Valmis",

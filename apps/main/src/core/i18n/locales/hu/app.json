@@ -1778,12 +1778,12 @@
         "assets": "Anyagok",
         "other": "Egyéb"
       },
-      "dropZone": "Húzza ide a feltöltendő fájlokat. PDF, Office, szöveg, képek vagy ZIP, egyenként legfeljebb 100 MB.",
+      "dropZone": "Húzza ide a feltöltendő fájlokat. PDF, Office, szöveg, képek vagy ZIP, egyenként legfeljebb {mb} MB.",
       "empty": "Még nincsenek ügyfélfájlok.",
       "actions": "Fájlműveletek",
       "uploadDialog": {
         "title": "Ügyfélfájlok feltöltése",
-        "body": "PDF, Word, Excel, szöveg, CSV, képek vagy ZIP, egyenként legfeljebb 100 MB.",
+        "body": "PDF, Word, Excel, szöveg, CSV, képek vagy ZIP, egyenként legfeljebb {mb} MB.",
         "typeLabel": "Fájl fajtája",
         "choose": "Fájlok kiválasztása",
         "done": "Kész",

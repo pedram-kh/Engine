@@ -1778,12 +1778,12 @@
         "assets": "Materiaal",
         "other": "Overig"
       },
-      "dropZone": "Sleep bestanden hierheen om te uploaden. PDF, Office, tekst, afbeeldingen of ZIP, elk maximaal 100 MB.",
+      "dropZone": "Sleep bestanden hierheen om te uploaden. PDF, Office, tekst, afbeeldingen of ZIP, elk maximaal {mb} MB.",
       "empty": "Nog geen klantbestanden.",
       "actions": "Bestandsacties",
       "uploadDialog": {
         "title": "Klantbestanden uploaden",
-        "body": "PDF, Word, Excel, tekst, CSV, afbeeldingen of ZIP, elk maximaal 100 MB.",
+        "body": "PDF, Word, Excel, tekst, CSV, afbeeldingen of ZIP, elk maximaal {mb} MB.",
         "typeLabel": "Bestandstype",
         "choose": "Bestanden kiezen",
         "done": "Klaar",

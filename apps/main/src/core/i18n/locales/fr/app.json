@@ -1778,12 +1778,12 @@
         "assets": "Ressources",
         "other": "Autre"
       },
-      "dropZone": "Glissez des fichiers ici pour les téléverser. PDF, Office, texte, images ou ZIP, 100 Mo maximum chacun.",
+      "dropZone": "Glissez des fichiers ici pour les téléverser. PDF, Office, texte, images ou ZIP, {mb} Mo maximum chacun.",
       "empty": "Aucun fichier du client pour l'instant.",
       "actions": "Actions sur le fichier",
       "uploadDialog": {
         "title": "Téléverser des fichiers du client",
-        "body": "PDF, Word, Excel, texte, CSV, images ou ZIP, 100 Mo maximum chacun.",
+        "body": "PDF, Word, Excel, texte, CSV, images ou ZIP, {mb} Mo maximum chacun.",
         "typeLabel": "Nature du fichier",
         "choose": "Choisir des fichiers",
         "done": "Terminé",
