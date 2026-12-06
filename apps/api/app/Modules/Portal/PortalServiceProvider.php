@@ -67,6 +67,12 @@ final class PortalServiceProvider extends ServiceProvider
 
             return Limit::perMinute(60)->by('portal-questionnaire-files:'.($person instanceof ClientPerson ? $person->id : $request->ip()));
         });
+        // PL-6X.2: one person's Team and Files writes. 10 writes a minute is the burst limit; the day limits are counted in the services.
+        RateLimiter::for('portal-team-write', static function (Request $request): Limit {
+            $person = $request->attributes->get('client_person');
+
+            return Limit::perMinute(10)->by('portal-team-write:'.($person instanceof ClientPerson ? $person->id : $request->ip()));
+        });
         $this->registerRoutes();
     }
 

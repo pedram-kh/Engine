@@ -744,6 +744,14 @@ enum AuditAction: string
     case FootageExtraAdded = 'footage_extra.added';
     case FootageExtraRemoved = 'footage_extra.removed';
     case FootageExtraDownloaded = 'footage_extra.downloaded';
+    // PL-6X.2: a client person invites a colleague; a client person adds a file; the agency asks for a file. Ids and codes only: no name, address,
+    // file name, title or link.
+    case ClientTeamInvited = 'client_team.invited';
+    case ClientFileAdded = 'client_file.added';
+    case ClientFileRemoved = 'client_file.removed';
+    case FileRequestCreated = 'file_request.created';
+    case FileRequestWithdrawn = 'file_request.withdrawn';
+    case FileRequestFulfilled = 'file_request.fulfilled';
 
     /**
      * True when the action requires a non-empty reason at the service layer.

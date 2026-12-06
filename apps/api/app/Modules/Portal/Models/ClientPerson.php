@@ -11,6 +11,7 @@ use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Support\Carbon;
 
 /**
@@ -59,6 +60,12 @@ final class ClientPerson extends Model implements Authenticatable
     public function brand(): BelongsTo
     {
         return $this->belongsTo(Brand::class);
+    }
+
+    /** @return HasOne<ClientPersonInviter, $this> PL-6X.2: present only for a person another client person added ("Added by client") */
+    public function inviterRow(): HasOne
+    {
+        return $this->hasOne(ClientPersonInviter::class, 'client_person_id');
     }
 
     /** @return HasMany<ClientDevice, $this> */

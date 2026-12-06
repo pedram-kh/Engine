@@ -13,5 +13,7 @@ final class ClientPersonInvited
     public function __construct(
         public readonly int $clientPersonId,
         public readonly bool $reinvite,
+        /** PL-6X.2: true when a client person (not the agency) added this colleague. */
+        public readonly bool $byClient = false,
     ) {}
 }

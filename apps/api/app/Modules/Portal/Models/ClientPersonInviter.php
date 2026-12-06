@@ -6,6 +6,7 @@ namespace App\Modules\Portal\Models;
 
 use App\Core\Tenancy\BelongsToAgency;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
  * @property int $id
@@ -26,4 +27,10 @@ final class ClientPersonInviter extends Model
     protected $table = 'client_person_inviters';
 
     protected $guarded = [];
+
+    /** @return BelongsTo<ClientPerson, $this> null (the inviter was deleted) reads as "a former client contact" */
+    public function invitedBy(): BelongsTo
+    {
+        return $this->belongsTo(ClientPerson::class, 'invited_by_client_person_id');
+    }
 }

@@ -17,7 +17,7 @@ final class ClientPersonResource extends JsonResource
         /** @var ClientPerson $p */
         $p = $this->resource;
 
-        return [
+        $out = [
             'id' => $p->ulid,
             'type' => 'client_people',
             'attributes' => [
@@ -30,5 +30,16 @@ final class ClientPersonResource extends JsonResource
                 'removed_at' => $p->removed_at?->toIso8601String(),
             ],
         ];
+        // PL-6X.2: only when the controller loaded the relation (flag on): a person another client person added, and who (an id only; null =
+        // "a former client contact"). With the flag off the relation is never loaded and the payload is byte-for-byte what it was.
+        if ($p->relationLoaded('inviterRow')) {
+            $row = $p->inviterRow;
+            $out['attributes']['added_by_client'] = $row !== null;
+            if ($row !== null) {
+                $out['attributes']['invited_by'] = $row->relationLoaded('invitedBy') ? $row->invitedBy?->ulid : null;
+            }
+        }
+
+        return $out;
     }
 }

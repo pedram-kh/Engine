@@ -12,6 +12,18 @@ declare(strict_types=1);
  *   PORTAL_MAIL_REPLY_TO_ADDRESS    optional reply-to
  *   PORTAL_SESSION_COOKIE           the portal session cookie name
  *   (browser side) the portal host in SANCTUM_STATEFUL_DOMAINS and in the CORS origins
+ *
+ * PL-6X.2 (every value below can be overridden by one variable; the default is the number Pedram ruled on 2026-12-06):
+ *   PORTAL_TEAM_MAX_PEOPLE                25 invited or active client people per brand, for invitations sent by a client person
+ *   PORTAL_TEAM_INVITES_PER_PERSON_DAY    10 invitations a client person may send in 24 hours
+ *   PORTAL_TEAM_INVITES_PER_BRAND_DAY     20 client-sent invitations per brand in 24 hours
+ *   PORTAL_TEAM_INVITES_PER_AGENCY_DAY    100 client-sent invitations per agency in 24 hours
+ *   PORTAL_TEAM_INVITES_PER_ADDRESS_DAY   3 client-sent invitations to one address, across all brands, in 24 hours
+ *   PORTAL_FILES_MAX_PER_BRAND            200 live client files per brand
+ *   PORTAL_FILES_MAX_BYTES_PER_BRAND      20 GB of live client files per brand
+ *   PORTAL_FILES_MAX_OPEN_UPLOADS         3 open uploads per client person
+ *   PORTAL_REQUESTS_MAX_OPEN              10 open file requests per brand
+ *   PORTAL_REQUESTS_MAX_PER_DAY           10 new file requests per brand in 24 hours
  */
 return [
     'url' => env('FRONTEND_PORTAL_URL'),
@@ -47,4 +59,22 @@ return [
 
     // How long a signed-in browser is remembered (ruling 4): fixed from sign-in, checked on every request.
     'device_days' => 30,
+
+    // PL-6X.2 (rulings 2 and 3 of 2026-12-06): Team, Files and file requests of the brand's people.
+    'team' => [
+        'max_people' => (int) env('PORTAL_TEAM_MAX_PEOPLE', 25),
+        'invites_per_person_day' => (int) env('PORTAL_TEAM_INVITES_PER_PERSON_DAY', 10),
+        'invites_per_brand_day' => (int) env('PORTAL_TEAM_INVITES_PER_BRAND_DAY', 20),
+        'invites_per_agency_day' => (int) env('PORTAL_TEAM_INVITES_PER_AGENCY_DAY', 100),
+        'invites_per_address_day' => (int) env('PORTAL_TEAM_INVITES_PER_ADDRESS_DAY', 3),
+    ],
+    'files' => [
+        'max_per_brand' => (int) env('PORTAL_FILES_MAX_PER_BRAND', 200),
+        'max_bytes_per_brand' => (int) env('PORTAL_FILES_MAX_BYTES_PER_BRAND', 21_474_836_480),
+        'max_open_uploads' => (int) env('PORTAL_FILES_MAX_OPEN_UPLOADS', 3),
+    ],
+    'requests' => [
+        'max_open' => (int) env('PORTAL_REQUESTS_MAX_OPEN', 10),
+        'max_per_day' => (int) env('PORTAL_REQUESTS_MAX_PER_DAY', 10),
+    ],
 ];

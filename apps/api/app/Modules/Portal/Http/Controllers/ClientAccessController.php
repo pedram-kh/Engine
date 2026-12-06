@@ -8,6 +8,7 @@ use App\Core\Errors\ErrorResponse;
 use App\Modules\Agencies\Models\Agency;
 use App\Modules\Brands\Models\Brand;
 use App\Modules\Identity\Models\User;
+use App\Modules\Portal\Features\ClientOnboardingEnabled;
 use App\Modules\Portal\Features\PortalEnabled;
 use App\Modules\Portal\Http\Resources\ClientPersonResource;
 use App\Modules\Portal\Models\ClientPerson;
@@ -42,6 +43,7 @@ final class ClientAccessController
             ->where('brand_id', $brand->id)
             ->orderByRaw("CASE status WHEN 'removed' THEN 1 ELSE 0 END")
             ->orderBy('id')
+            ->when(ClientOnboardingEnabled::active(), static fn ($q) => $q->with('inviterRow.invitedBy'))
             ->get();
         $portal = ClientPeopleService::portalOf($brand);
 
@@ -115,7 +117,13 @@ final class ClientAccessController
         $model = $this->find($person, $agency, $brand);
         Gate::authorize($ability, ClientPerson::class);
 
-        return $this->run($request, fn () => (new ClientPersonResource($do($model)))->response());
+        return $this->run($request, fn () => (new ClientPersonResource($this->withInviter($do($model))))->response());
+    }
+
+    /** PL-6X.2: with the flag on, the answer also says whether the person was added by a client person (the list does the same). */
+    private function withInviter(ClientPerson $person): ClientPerson
+    {
+        return ClientOnboardingEnabled::active() ? $person->load('inviterRow.invitedBy') : $person;
     }
 
     private function run(Request $request, callable $do): JsonResponse
