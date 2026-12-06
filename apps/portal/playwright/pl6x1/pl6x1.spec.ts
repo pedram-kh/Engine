@@ -142,8 +142,10 @@ test.beforeAll(async ({ request }) => {
   console.log('[pl6x1 e2e] database: pl6x1_e2e')
   await allFlags(request, true)
   const admin = await as(ADMIN)
-  boltKey = await portalKey(admin, I, I.bolt)
-  snacksKey = await portalKey(admin, I, I.snacks)
+  // portalKey only reads the agency id; the two wave ids of the PL-5.1 shape are not part of this seed
+  const shape = { ...I, snacksWave: '', otherWave: '' }
+  boltKey = await portalKey(admin, shape, I.bolt)
+  snacksKey = await portalKey(admin, shape, I.snacks)
   expect(boltKey).not.toBe('')
   expect(snacksKey).not.toBe('')
 })
