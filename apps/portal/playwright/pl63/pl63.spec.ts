@@ -86,11 +86,18 @@ async function assignmentOf(who: Agent): Promise<string> {
   return row.id
 }
 
-interface FootageSlot {
+interface FootageFileRow {
   id: string
   state: string
   clip: { id: string; name: string } | null
 }
+/** One BLOCK (A1): a hook, line or B-roll shot, with its video file and, on a hook or line, its voice file (each null until it has a row). */
+interface FootageSlot {
+  id: string
+  video: FootageFileRow | null
+  voice: FootageFileRow | null
+}
+const vstate = (s: FootageSlot): string => s.video?.state ?? 'empty'
 const footage = (who: Agent, assignment: string) =>
   who.send('GET', `/creators/me/assignments/${assignment}/footage`)
 const slotsOf = async (who: Agent, a: string): Promise<FootageSlot[]> =>
@@ -102,11 +109,11 @@ const card = (page: Page, id: string): Locator => page.getByTestId(`footage-slot
 async function choose(page: Page, id: string, file: string): Promise<void> {
   const [chooser] = await Promise.all([
     page.waitForEvent('filechooser'),
-    card(page, id).getByTestId('footage-slot-choose').first().click(),
+    card(page, id).getByTestId('footage-lane-choose-video').click(),
   ])
   await chooser.setFiles(file)
 }
-const stateOf = (page: Page, id: string) => card(page, id).getByTestId('footage-slot-state')
+const stateOf = (page: Page, id: string) => card(page, id).getByTestId('footage-lane-state-video')
 
 /** The agency slot (wave creator row) of a creator, by first name. */
 async function agencySlot(first: string): Promise<string> {
@@ -142,7 +149,7 @@ test('upload: a small MP4 goes to the store and the slot says Uploaded; a file t
   browser,
 }) => {
   const slots = await slotsOf(oskar, oskarAssignment)
-  expect(slots.every((s) => s.state === 'empty')).toBe(true)
+  expect(slots.every((s) => vstate(s) === 'empty')).toBe(true)
   const [ctx, page] = await ctxFor(browser, oskar, 1600)
   await page.goto(briefUrl(oskarAssignment))
   await page.getByTestId('creator-footage').waitFor()
@@ -150,8 +157,8 @@ test('upload: a small MP4 goes to the store and the slot says Uploaded; a file t
   const ack = page.getByTestId('creator-brief-acknowledge')
   await expect(ack).toBeVisible()
   await expect(page.getByTestId('creator-footage-closed')).toBeVisible()
-  expect(await page.getByTestId('footage-slot-choose').count()).toBe(0)
-  expect(await page.getByTestId('footage-slot-record').count()).toBe(0)
+  expect(await page.getByTestId('footage-lane-choose-video').count()).toBe(0)
+  expect(await page.getByTestId('footage-lane-record-video').count()).toBe(0)
   const above = await ack.evaluate(
     (el) =>
       !!(
@@ -170,7 +177,7 @@ test('upload: a small MP4 goes to the store and the slot says Uploaded; a file t
   await snap(page, 'a2-closed-1600.png')
   await ack.click()
   await expect(page.getByTestId('creator-brief-acknowledged')).toBeVisible()
-  await expect(page.getByTestId('footage-slot-choose').first()).toBeVisible()
+  await expect(page.getByTestId('footage-lane-choose-video').first()).toBeVisible()
   await expect(page.getByTestId('creator-footage-keep-open')).toHaveText(
     /Keep this page open while uploading/,
   )
@@ -182,7 +189,7 @@ test('upload: a small MP4 goes to the store and the slot says Uploaded; a file t
   await expect(card(page, slots[1]!.id)).toContainText(/video/i)
   await expect(stateOf(page, slots[1]!.id)).not.toHaveText(/failed/i)
   await snap(page, 'upload-refused-1600.png')
-  expect((await slotsOf(oskar, oskarAssignment))[1]!.state).toBe('empty')
+  expect(vstate((await slotsOf(oskar, oskarAssignment))[1]!)).toBe('empty')
   await ctx.close()
 })
 
@@ -215,7 +222,7 @@ test('an interrupted upload resumes: cut after the first part, page reloaded, sa
   sent.length = 0
   await page.reload()
   await page.getByTestId('creator-footage').waitFor()
-  await expect(card(page, target).getByTestId('footage-slot-resume')).toBeVisible()
+  await expect(card(page, target).getByTestId('footage-lane-resume-video')).toBeVisible()
   await snap(page, 'resume-offered-1600.png')
   await choose(page, target, BIG)
   await expect(stateOf(page, target)).toHaveText(/uploaded/i, { timeout: 120_000 })
@@ -227,15 +234,15 @@ test('an interrupted upload resumes: cut after the first part, page reloaded, sa
 test('replace: a new file in a filled slot takes its place', async ({ browser }) => {
   const slots = await slotsOf(oskar, oskarAssignment)
   const target = slots[0]!.id
-  const before = slots[0]!.clip?.id
+  const before = slots[0]!.video?.clip?.id
   const [ctx, page] = await ctxFor(browser, oskar, 1600)
   await page.goto(briefUrl(oskarAssignment))
   await page.getByTestId('creator-footage').waitFor()
   await choose(page, target, CLIP_C)
   await expect(card(page, target)).toContainText('pl63-clip-c.mov', { timeout: 60_000 })
   const after = (await slotsOf(oskar, oskarAssignment))[0]!
-  expect(after.clip?.id).not.toBe(before)
-  expect(after.state).toBe('uploaded')
+  expect(after.video?.clip?.id).not.toBe(before)
+  expect(vstate(after)).toBe('uploaded')
   await ctx.close()
 })
 
@@ -281,13 +288,13 @@ test('review: the agency approves one clip and asks for one again with a note; t
   )
   await ctx.close()
 
-  expect((await slotsOf(oskar, oskarAssignment))[1]!.state).toBe('refilm_asked')
+  expect(vstate((await slotsOf(oskar, oskarAssignment))[1]!)).toBe('refilm_asked')
   const [cctx, cpage] = await ctxFor(browser, oskar, 1600)
   await cpage.goto(briefUrl(oskarAssignment))
   await cpage.getByTestId('creator-footage').waitFor()
-  await expect(card(cpage, mine[1]!.id).getByTestId('footage-slot-refilm-note')).toContainText(
-    'brighter light',
-  )
+  await expect(
+    card(cpage, mine[1]!.id).getByTestId('footage-lane-refilm-note-video'),
+  ).toContainText('brighter light')
   await choose(cpage, mine[1]!.id, CLIP_C) // re-upload
   await expect(stateOf(cpage, mine[1]!.id)).toHaveText(/uploaded/i, { timeout: 60_000 })
   await cpage.getByTestId('creator-footage-submit').click()
@@ -296,10 +303,10 @@ test('review: the agency approves one clip and asks for one again with a note; t
 
   // approve all that is left: the overall state becomes approved
   for (const s of await slotsOf(oskar, oskarAssignment)) {
-    if (s.state === 'uploaded') {
+    if (vstate(s) === 'uploaded') {
       const r = await admin.send(
         'POST',
-        `${strategyBase(I)}/creators/${slot}/footage/clips/${s.clip!.id}/approve`,
+        `${strategyBase(I)}/creators/${slot}/footage/clips/${s.video!.clip!.id}/approve`,
       )
       expect(r.status).toBe(200)
     }
@@ -420,11 +427,20 @@ test('A3: "What I actually said" shows Saving and Saved, survives a reload, and 
   await page.getByTestId('creator-footage').waitFor()
   const box = (id: string) => card(page, id).locator('textarea:not([readonly])')
   const status = (id: string) => card(page, id).getByTestId('footage-slot-said-status')
+  // "Add a note" (it was "I said it differently"): the box is opened by its link while it is empty
+  const open = async (id: string): Promise<void> => {
+    const link = card(page, id).getByTestId('footage-slot-said-open')
+    const field = card(page, id).locator('textarea')
+    await link.or(field).first().waitFor()
+    if (await link.isVisible()) await link.click()
+  }
+  await open(slots[0]!.id)
   await box(slots[0]!.id).fill('I said: lunch for the whole floor, in ten minutes')
   await box(slots[0]!.id).blur()
   await expect(status(slots[0]!.id)).toHaveText('Saved', { timeout: 10_000 })
   await snap(page, 'a3-saved-1600.png')
   // typed and then left at once (no blur, no wait): the page leaves, the words are still saved
+  await open(slots[1]!.id)
   await box(slots[1]!.id).fill('Typed then I left the page')
   await page.getByTestId('creator-brief-back').click()
   await expect
@@ -442,6 +458,7 @@ test('A3: "What I actually said" shows Saving and Saved, survives a reload, and 
   await expect(box(slots[1]!.id)).toHaveValue('Typed then I left the page')
   // a failed save is plain and keeps the words
   await page.route(/\/footage\/slots\/[^/]+\/said/, (route) => route.abort('connectionreset'))
+  await open(slots[2]!.id)
   await box(slots[2]!.id).fill('This one cannot be saved')
   await box(slots[2]!.id).blur()
   await expect(status(slots[2]!.id)).toContainText('Not saved', { timeout: 10_000 })
@@ -651,7 +668,7 @@ test('who may look: staff can review; another creator and a client person cannot
   ).toBe(200)
   const play = await staff.send(
     'POST',
-    `${strategyBase(I)}/creators/${slotOfFilip}/footage/clips/${filipSlots[0]!.clip!.id}/play`,
+    `${strategyBase(I)}/creators/${slotOfFilip}/footage/clips/${filipSlots[0]!.video!.clip!.id}/play`,
   )
   expect(play.status).toBe(200)
 
@@ -811,23 +828,39 @@ echo 'OUT='.$n.PHP_EOL;`),
   const start = count()
   expect(start.reminders).toEqual({})
 
-  // After the film-by date (1 January 2027), before the upload-by date (3 January): only "film date passed".
-  console.log(`[pl63 e2e clock] ${sweep('2027-01-02T12:00:00Z')}`)
+  // The due dates are set when the brief is sent (some days after the seed ran), so the clock is read from them, not written as a
+  // calendar date: this test once failed the day after its seed day (the dates had moved one day).
+  const due = JSON.parse(
+    tinker(`
+$d = ['film' => \\Illuminate\\Support\\Facades\\DB::table('handoff_briefs')->max('film_due_on'), 'upload' => \\Illuminate\\Support\\Facades\\DB::table('handoff_briefs')->max('upload_due_on')];
+echo 'OUT='.json_encode($d).PHP_EOL;`),
+  ) as { film: string; upload: string }
+  const dayAfter = (day: string): string => {
+    const d = new Date(`${day.slice(0, 10)}T12:00:00Z`)
+    d.setUTCDate(d.getUTCDate() + 1)
+    return d.toISOString().replace('.000Z', 'Z')
+  }
+  const afterFilmDate = dayAfter(due.film)
+  const afterUploadDate = dayAfter(due.upload)
+  expect(due.film < due.upload).toBe(true)
+
+  // After the film-by date, before the upload-by date: only "film date passed".
+  console.log(`[pl63 e2e clock] ${sweep(afterFilmDate)}`)
   const afterFilm = count()
   expect(afterFilm.reminders['film_passed']).toBe(unsubmitted)
   expect(afterFilm.reminders['upload_passed'] ?? 0).toBe(0)
   expect(afterFilm.notices - start.notices).toBe(unsubmitted)
   // The same run again: nothing.
-  console.log(`[pl63 e2e clock] ${sweep('2027-01-02T12:00:00Z')}`)
+  console.log(`[pl63 e2e clock] ${sweep(afterFilmDate)}`)
   expect(count()).toEqual(afterFilm)
 
   // After the upload-by date: "upload date passed" (and the agency is told); "film date passed" is not said again.
-  console.log(`[pl63 e2e clock] ${sweep('2027-01-04T12:00:00Z')}`)
+  console.log(`[pl63 e2e clock] ${sweep(afterUploadDate)}`)
   const afterUpload = count()
   expect(afterUpload.reminders['film_passed']).toBe(unsubmitted)
   expect(afterUpload.reminders['upload_passed']).toBe(unsubmitted)
   expect(afterUpload.reminders['agency_upload_passed']).toBe(unsubmitted)
   expect(afterUpload.notices - afterFilm.notices).toBe(unsubmitted)
-  console.log(`[pl63 e2e clock] ${sweep('2027-01-04T12:00:00Z')}`)
+  console.log(`[pl63 e2e clock] ${sweep(afterUploadDate)}`)
   expect(count()).toEqual(afterUpload)
 })
