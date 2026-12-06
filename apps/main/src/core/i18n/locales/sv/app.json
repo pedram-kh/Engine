@@ -1430,6 +1430,16 @@
         "upload": "Ladda upp senast",
         "workingDays": "arbetsdagar",
         "daysBefore": "dagar före publicering"
+      },
+      "client": {
+        "title": "Kundportal",
+        "hint": "Visas för dina kunder i introduktionsformuläret.",
+        "metaPartner": "Meta-partner-ID",
+        "metaPartnerHint": "5 till 24 siffror.",
+        "designContact": "E-post till designkontakten",
+        "designContactHint": "Kunder ombeds dela Figma-filer med den här adressen.",
+        "invalidPartner": "Använd 5 till 24 siffror.",
+        "invalidEmail": "Ange en giltig e-postadress."
       }
     },
     "files": {
@@ -1781,7 +1791,7 @@
         "success": "{name} har laddats upp."
       },
       "errors": {
-        "tooLarge": "{name} är större än 100 MB.",
+        "tooLarge": "{name} är större än {mb} MB.",
         "unsupported": "{name} är inte en filtyp som stöds.",
         "uploadFailed": "{name} kunde inte laddas upp. Försök igen.",
         "loadFailed": "Kundfilerna kunde inte läsas in.",
@@ -3105,6 +3115,73 @@
         "button": "Förhandsgranska som kund",
         "back": "Tillbaka till strategin",
         "banner": "Det här är en förhandsvisning av vad varumärkets personer ser. Inget du gör här registreras."
+      }
+    },
+    "questionnaire": {
+      "panel": {
+        "title": "Introduktionsformulär",
+        "state": {
+          "unsent": "Inte skickat än",
+          "open": "Skickat {date} · {done} av {total} besvarade",
+          "submitted": "Inskickat {date}"
+        },
+        "changed": "Svar ändrade efter inskickandet ({date})",
+        "send": "Skicka formuläret",
+        "sendAgain": "Skicka igen",
+        "sent": "Skickat till {n} personer.",
+        "sentAgain": "Skickat igen till {n} personer.",
+        "open": "Öppna svaren",
+        "filesLink": "Formulärsvar",
+        "errors": {
+          "noPerson": "Lägg först till en kundkontakt.",
+          "tooMany": "För många inbjudningar just nu. Försök igen senare.",
+          "failed": "Formuläret kunde inte skickas. Försök igen.",
+          "failedAgain": "Det kunde inte skickas igen. Försök igen.",
+          "loadFailed": "Formuläret kunde inte läsas in."
+        },
+        "booking": {
+          "label": "Bokningslänk för startsamtalet",
+          "hint": "Visas för kunden efter inskickandet. Börjar med https://",
+          "save": "Spara länk",
+          "saved": "Sparad",
+          "invalid": "Ange en länk som börjar med https://",
+          "failed": "Länken kunde inte sparas."
+        }
+      },
+      "answers": {
+        "title": "Formulärsvar",
+        "back": "Tillbaka till varumärket",
+        "unsent": "Formuläret har inte skickats än.",
+        "of": "{done} av {total} besvarade",
+        "submitted": "Inskickat {date}",
+        "submittedBy": "Inskickat {date} av {name}",
+        "changed": "Svar ändrade efter inskickandet ({date})",
+        "answeredBy": "Besvarad av {name}",
+        "former": "En tidigare kundkontakt",
+        "status": {
+          "answered": "Besvarad",
+          "skipped": "Hoppades över (valfri)",
+          "missing": "Obesvarad"
+        },
+        "download": "Ladda ner",
+        "downloadFailed": "Filen kunde inte laddas ner."
+      },
+      "usps": {
+        "wave": "Våg",
+        "pick": "Välj en våg",
+        "noWaves": "Det här varumärket har inga vågor än.",
+        "run": "Använd som start-USP:er",
+        "added": "{n} tillagda.",
+        "addedSkipped": "{added} tillagda, {skipped} inte tillagda: {why}.",
+        "none": "Formuläret har inga USP:er än.",
+        "failed": "USP:erna kunde inte läggas till.",
+        "reason": {
+          "cap": "vågen har redan {max}",
+          "already_there": "finns redan i vågen",
+          "no_title": "ingen titel",
+          "title_too_long": "titeln är för lång",
+          "explainer_too_long": "förklaringen är för lång"
+        }
       }
     }
   },

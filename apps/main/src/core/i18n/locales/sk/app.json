@@ -1430,6 +1430,16 @@
         "upload": "Nahrať do",
         "workingDays": "pracovných dní",
         "daysBefore": "dní pred spustením"
+      },
+      "client": {
+        "title": "Klientsky portál",
+        "hint": "Zobrazuje sa vašim klientom v úvodnom dotazníku.",
+        "metaPartner": "ID partnera Meta",
+        "metaPartnerHint": "5 až 24 číslic.",
+        "designContact": "E-mail kontaktu pre dizajn",
+        "designContactHint": "Klienti sú požiadaní, aby súbory Figma zdieľali na túto adresu.",
+        "invalidPartner": "Použite 5 až 24 číslic.",
+        "invalidEmail": "Zadajte platnú e-mailovú adresu."
       }
     },
     "files": {
@@ -1781,7 +1791,7 @@
         "success": "Súbor {name} bol nahraný."
       },
       "errors": {
-        "tooLarge": "Súbor {name} je väčší ako 100 MB.",
+        "tooLarge": "Súbor {name} je väčší ako {mb} MB.",
         "unsupported": "Súbor {name} nie je podporovaného typu.",
         "uploadFailed": "Súbor {name} sa nepodarilo nahrať. Skúste to znova.",
         "loadFailed": "Súbory klienta sa nepodarilo načítať.",
@@ -3105,6 +3115,73 @@
         "button": "Náhľad ako klient",
         "back": "Späť na stratégiu",
         "banner": "Toto je náhľad toho, čo vidia ľudia značky. Nič z toho, čo tu urobíte, sa nezaznamenáva."
+      }
+    },
+    "questionnaire": {
+      "panel": {
+        "title": "Úvodný dotazník",
+        "state": {
+          "unsent": "Zatiaľ neodoslané",
+          "open": "Odoslané {date} · zodpovedané {done} z {total}",
+          "submitted": "Odovzdané {date}"
+        },
+        "changed": "Odpovede zmenené po odovzdaní ({date})",
+        "send": "Odoslať dotazník",
+        "sendAgain": "Odoslať znova",
+        "sent": "Odoslané {n} ľuďom.",
+        "sentAgain": "Znova odoslané {n} ľuďom.",
+        "open": "Otvoriť odpovede",
+        "filesLink": "Odpovede z dotazníka",
+        "errors": {
+          "noPerson": "Najprv pridajte osobu na strane klienta.",
+          "tooMany": "Práve teraz príliš veľa pozvánok. Skúste to neskôr.",
+          "failed": "Dotazník sa nepodarilo odoslať. Skúste to znova.",
+          "failedAgain": "Znova sa ho nepodarilo odoslať. Skúste to znova.",
+          "loadFailed": "Dotazník sa nepodarilo načítať."
+        },
+        "booking": {
+          "label": "Odkaz na rezerváciu úvodného hovoru",
+          "hint": "Zobrazí sa klientovi po odovzdaní. Začína na https://",
+          "save": "Uložiť odkaz",
+          "saved": "Uložené",
+          "invalid": "Zadajte odkaz začínajúci na https://",
+          "failed": "Odkaz sa nepodarilo uložiť."
+        }
+      },
+      "answers": {
+        "title": "Odpovede z dotazníka",
+        "back": "Späť na značku",
+        "unsent": "Dotazník ešte nebol odoslaný.",
+        "of": "zodpovedané {done} z {total}",
+        "submitted": "Odovzdané {date}",
+        "submittedBy": "Odovzdané {date}, odovzdal(a) {name}",
+        "changed": "Odpovede zmenené po odovzdaní ({date})",
+        "answeredBy": "Odpovedal(a): {name}",
+        "former": "Bývalý kontakt klienta",
+        "status": {
+          "answered": "Zodpovedané",
+          "skipped": "Preskočené (nepovinné)",
+          "missing": "Nezodpovedané"
+        },
+        "download": "Stiahnuť",
+        "downloadFailed": "Súbor sa nepodarilo stiahnuť."
+      },
+      "usps": {
+        "wave": "Vlna",
+        "pick": "Vyberte vlnu",
+        "noWaves": "Táto značka zatiaľ nemá žiadne vlny.",
+        "run": "Použiť ako štartovacie USP",
+        "added": "Pridané: {n}.",
+        "addedSkipped": "Pridané: {added}, nepridané: {skipped} – {why}.",
+        "none": "Dotazník zatiaľ neobsahuje žiadne USP.",
+        "failed": "USP sa nepodarilo pridať.",
+        "reason": {
+          "cap": "vlna ich už má {max}",
+          "already_there": "už vo vlne je",
+          "no_title": "chýba názov",
+          "title_too_long": "názov je príliš dlhý",
+          "explainer_too_long": "vysvetlenie je príliš dlhé"
+        }
       }
     }
   },

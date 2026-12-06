@@ -1,0 +1,214 @@
+<script setup lang="ts">
+/**
+ * PL-6X.1 — the onboarding questionnaire on the brand page: its state (not sent, sent with "n of 35", submitted on a date, "changed since"),
+ * "Send questionnaire" / "Send again" (admin and manager), a link to the answers, and the booking link the client sees after submitting
+ * (https only). Rendered only while `features.client_onboarding` is on.
+ */
+import { ApiError, formatDateTime } from '@catalyst/api-client'
+import { computed, onMounted, ref } from 'vue'
+import { useI18n } from 'vue-i18n'
+import { RouterLink } from 'vue-router'
+
+import { questionnaireApi, type QuestionnaireState } from '../api/questionnaire.api'
+
+const props = defineProps<{ agencyId: string; brandId: string; canManage: boolean }>()
+const { t, locale } = useI18n()
+
+const state = ref<QuestionnaireState | null>(null)
+const loading = ref(true)
+const loadFailed = ref(false)
+const sending = ref(false)
+const sendMessage = ref<{ kind: 'ok' | 'error'; text: string } | null>(null)
+const booking = ref('')
+const savedBooking = ref<string | null>(null)
+const bookingMessage = ref<{ kind: 'ok' | 'error'; text: string } | null>(null)
+const savingBooking = ref(false)
+
+const date = (iso: string | null): string =>
+  iso === null ? '' : formatDateTime(iso, locale.value, { dateStyle: 'medium' })
+const unsent = computed(() => state.value?.state === 'unsent')
+const stateText = computed(() => {
+  const s = state.value
+  if (s === null) return ''
+  if (s.state === 'unsent') return t('app.questionnaire.panel.state.unsent')
+  if (s.state === 'submitted')
+    return t('app.questionnaire.panel.state.submitted', { date: date(s.submitted_at) })
+  return t('app.questionnaire.panel.state.open', {
+    date: date(s.sent_at),
+    done: s.progress.answered,
+    total: s.progress.total,
+  })
+})
+const changed = computed(() =>
+  state.value?.state === 'submitted' && state.value.changed_after_submit_at !== null
+    ? t('app.questionnaire.panel.changed', { date: date(state.value.changed_after_submit_at) })
+    : null,
+)
+
+async function load(): Promise<void> {
+  loading.value = true
+  loadFailed.value = false
+  try {
+    state.value = await questionnaireApi.show(props.agencyId, props.brandId)
+    booking.value = state.value.booking_url ?? ''
+    savedBooking.value = state.value.booking_url
+  } catch {
+    loadFailed.value = true
+  } finally {
+    loading.value = false
+  }
+}
+
+async function send(): Promise<void> {
+  sending.value = true
+  sendMessage.value = null
+  const again = !unsent.value
+  try {
+    const r = await questionnaireApi.send(props.agencyId, props.brandId)
+    state.value = r
+    sendMessage.value = {
+      kind: 'ok',
+      text: t(r.resent ? 'app.questionnaire.panel.sentAgain' : 'app.questionnaire.panel.sent', {
+        n: r.recipients,
+      }),
+    }
+  } catch (e) {
+    const code = e instanceof ApiError ? e.code : ''
+    sendMessage.value = {
+      kind: 'error',
+      text:
+        e instanceof ApiError && e.status === 429
+          ? t('app.questionnaire.panel.errors.tooMany')
+          : code.includes('no_client_person')
+            ? t('app.questionnaire.panel.errors.noPerson')
+            : t(
+                again
+                  ? 'app.questionnaire.panel.errors.failedAgain'
+                  : 'app.questionnaire.panel.errors.failed',
+              ),
+    }
+  } finally {
+    sending.value = false
+  }
+}
+
+const bookingChanged = computed(() => booking.value.trim() !== (savedBooking.value ?? ''))
+async function saveBooking(): Promise<void> {
+  const v = booking.value.trim()
+  bookingMessage.value = null
+  if (v !== '' && !v.startsWith('https://')) {
+    bookingMessage.value = { kind: 'error', text: t('app.questionnaire.panel.booking.invalid') }
+    return
+  }
+  savingBooking.value = true
+  try {
+    savedBooking.value = await questionnaireApi.setBookingUrl(
+      props.agencyId,
+      props.brandId,
+      v === '' ? null : v,
+    )
+    booking.value = savedBooking.value ?? ''
+    bookingMessage.value = { kind: 'ok', text: t('app.questionnaire.panel.booking.saved') }
+  } catch (e) {
+    bookingMessage.value = {
+      kind: 'error',
+      text:
+        e instanceof ApiError && e.status === 422
+          ? t('app.questionnaire.panel.booking.invalid')
+          : t('app.questionnaire.panel.booking.failed'),
+    }
+  } finally {
+    savingBooking.value = false
+  }
+}
+
+onMounted(load)
+</script>
+
+<template>
+  <section class="agency-card" data-test="brand-questionnaire-panel">
+    <div class="agency-panel__head">
+      <div>
+        <h2 class="agency-card__title">{{ t('app.questionnaire.panel.title') }}</h2>
+        <p v-if="state" class="agency-panel__subtitle" data-test="questionnaire-state">
+          {{ stateText }}
+        </p>
+        <p v-if="changed" class="agency-panel__subtitle" data-test="questionnaire-changed">
+          {{ changed }}
+        </p>
+      </div>
+      <v-btn
+        v-if="canManage && state"
+        :variant="unsent ? 'flat' : 'outlined'"
+        color="primary"
+        size="small"
+        :loading="sending"
+        data-test="questionnaire-send"
+        @click="send"
+      >
+        {{ unsent ? t('app.questionnaire.panel.send') : t('app.questionnaire.panel.sendAgain') }}
+      </v-btn>
+    </div>
+
+    <v-skeleton-loader v-if="loading" type="list-item-two-line" data-test="questionnaire-loading" />
+    <v-alert v-else-if="loadFailed" type="error" variant="tonal" data-test="questionnaire-error">
+      {{ t('app.questionnaire.panel.errors.loadFailed') }}
+    </v-alert>
+    <template v-else>
+      <p
+        v-if="sendMessage"
+        class="text-body-2"
+        :class="sendMessage.kind === 'error' ? 'text-error' : 'text-success'"
+        :role="sendMessage.kind === 'error' ? 'alert' : 'status'"
+        data-test="questionnaire-send-message"
+      >
+        {{ sendMessage.text }}
+      </p>
+      <RouterLink
+        v-if="!unsent"
+        :to="{ name: 'brands.questionnaire', params: { ulid: brandId } }"
+        class="text-body-2"
+        data-test="questionnaire-open"
+        >{{ t('app.questionnaire.panel.open') }}</RouterLink
+      >
+
+      <form
+        v-if="canManage"
+        class="mt-4"
+        novalidate
+        data-test="questionnaire-booking"
+        @submit.prevent="saveBooking"
+      >
+        <v-text-field
+          v-model="booking"
+          type="url"
+          density="compact"
+          :label="t('app.questionnaire.panel.booking.label')"
+          :hint="t('app.questionnaire.panel.booking.hint')"
+          persistent-hint
+          maxlength="2048"
+          data-test="questionnaire-booking-input"
+        />
+        <div class="d-flex align-center ga-3 mt-2">
+          <v-btn
+            type="submit"
+            size="small"
+            variant="outlined"
+            :loading="savingBooking"
+            :disabled="!bookingChanged"
+            data-test="questionnaire-booking-save"
+            >{{ t('app.questionnaire.panel.booking.save') }}</v-btn
+          >
+          <span
+            v-if="bookingMessage"
+            class="text-body-2"
+            :class="bookingMessage.kind === 'error' ? 'text-error' : 'text-success'"
+            :role="bookingMessage.kind === 'error' ? 'alert' : 'status'"
+            data-test="questionnaire-booking-message"
+            >{{ bookingMessage.text }}</span
+          >
+        </div>
+      </form>
+    </template>
+  </section>
+</template>

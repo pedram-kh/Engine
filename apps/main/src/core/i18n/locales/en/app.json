@@ -1468,6 +1468,16 @@
         "upload": "Upload by",
         "workingDays": "working days",
         "daysBefore": "days before go-live"
+      },
+      "client": {
+        "title": "Client portal",
+        "hint": "Shown to your clients in the onboarding questionnaire.",
+        "metaPartner": "Meta partner ID",
+        "metaPartnerHint": "5 to 24 digits.",
+        "designContact": "Design contact email",
+        "designContactHint": "Clients are asked to share Figma files with this address.",
+        "invalidPartner": "Use 5 to 24 digits.",
+        "invalidEmail": "Enter a valid email address."
       }
     },
     "creatorErased": "Deleted creator",
@@ -1781,7 +1791,7 @@
         "success": "Uploaded {name}."
       },
       "errors": {
-        "tooLarge": "{name} is larger than 100 MB.",
+        "tooLarge": "{name} is larger than {mb} MB.",
         "unsupported": "{name} is not a supported file type.",
         "uploadFailed": "{name} could not be uploaded. Try again.",
         "loadFailed": "Failed to load client files.",
@@ -3105,6 +3115,73 @@
         "button": "Preview as client",
         "back": "Back to strategy",
         "banner": "This is a preview of what the brand's people see. Nothing you do here is recorded."
+      }
+    },
+    "questionnaire": {
+      "panel": {
+        "title": "Onboarding questionnaire",
+        "state": {
+          "unsent": "Not sent yet",
+          "open": "Sent {date} · {done} of {total} answered",
+          "submitted": "Submitted {date}"
+        },
+        "changed": "Answers changed since submitting ({date})",
+        "send": "Send questionnaire",
+        "sendAgain": "Send again",
+        "sent": "Sent to {n} people.",
+        "sentAgain": "Sent again to {n} people.",
+        "open": "Open the answers",
+        "filesLink": "Questionnaire answers",
+        "errors": {
+          "noPerson": "Add a client person first.",
+          "tooMany": "Too many invitations just now. Try again later.",
+          "failed": "The questionnaire could not be sent. Try again.",
+          "failedAgain": "It could not be sent again. Try again.",
+          "loadFailed": "The questionnaire could not be loaded."
+        },
+        "booking": {
+          "label": "Booking link for the kick-off call",
+          "hint": "Shown to the client after they submit. Starts with https://",
+          "save": "Save link",
+          "saved": "Saved",
+          "invalid": "Enter a link that starts with https://",
+          "failed": "The link could not be saved."
+        }
+      },
+      "answers": {
+        "title": "Questionnaire answers",
+        "back": "Back to the brand",
+        "unsent": "The questionnaire has not been sent yet.",
+        "of": "{done} of {total} answered",
+        "submitted": "Submitted on {date}",
+        "submittedBy": "Submitted on {date} by {name}",
+        "changed": "Answers changed since submitting ({date})",
+        "answeredBy": "Answered by {name}",
+        "former": "A former client contact",
+        "status": {
+          "answered": "Answered",
+          "skipped": "Skipped (optional)",
+          "missing": "Not answered"
+        },
+        "download": "Download",
+        "downloadFailed": "The file could not be downloaded."
+      },
+      "usps": {
+        "wave": "Wave",
+        "pick": "Choose a wave",
+        "noWaves": "This brand has no waves yet.",
+        "run": "Use as starting USPs",
+        "added": "Added {n}.",
+        "addedSkipped": "Added {added}, not added {skipped}: {why}.",
+        "none": "The questionnaire has no USPs yet.",
+        "failed": "The USPs could not be added.",
+        "reason": {
+          "cap": "the wave already has {max}",
+          "already_there": "already in the wave",
+          "no_title": "no title",
+          "title_too_long": "title too long",
+          "explainer_too_long": "explanation too long"
+        }
       }
     }
   },

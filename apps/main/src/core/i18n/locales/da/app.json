@@ -1430,6 +1430,16 @@
         "upload": "Upload senest",
         "workingDays": "hverdage",
         "daysBefore": "dage før lancering"
+      },
+      "client": {
+        "title": "Kundeportal",
+        "hint": "Vises for dine kunder i onboarding-spørgeskemaet.",
+        "metaPartner": "Meta-partner-ID",
+        "metaPartnerHint": "5 til 24 cifre.",
+        "designContact": "E-mail til designkontakten",
+        "designContactHint": "Kunder bliver bedt om at dele Figma-filer med denne adresse.",
+        "invalidPartner": "Brug 5 til 24 cifre.",
+        "invalidEmail": "Angiv en gyldig e-mailadresse."
       }
     },
     "files": {
@@ -1781,7 +1791,7 @@
         "success": "{name} er uploadet."
       },
       "errors": {
-        "tooLarge": "{name} er større end 100 MB.",
+        "tooLarge": "{name} er større end {mb} MB.",
         "unsupported": "{name} er ikke en understøttet filtype.",
         "uploadFailed": "{name} kunne ikke uploades. Prøv igen.",
         "loadFailed": "Kundens filer kunne ikke indlæses.",
@@ -3105,6 +3115,73 @@
         "button": "Vis som klient",
         "back": "Tilbage til strategien",
         "banner": "Dette er en forhåndsvisning af, hvad brandets personer ser. Intet, du gør her, registreres."
+      }
+    },
+    "questionnaire": {
+      "panel": {
+        "title": "Onboarding-spørgeskema",
+        "state": {
+          "unsent": "Endnu ikke sendt",
+          "open": "Sendt {date} · {done} af {total} besvaret",
+          "submitted": "Indsendt {date}"
+        },
+        "changed": "Svar ændret siden indsendelsen ({date})",
+        "send": "Send spørgeskemaet",
+        "sendAgain": "Send igen",
+        "sent": "Sendt til {n} personer.",
+        "sentAgain": "Sendt igen til {n} personer.",
+        "open": "Åbn svarene",
+        "filesLink": "Svar på spørgeskemaet",
+        "errors": {
+          "noPerson": "Tilføj først en kundekontakt.",
+          "tooMany": "For mange invitationer lige nu. Prøv igen senere.",
+          "failed": "Spørgeskemaet kunne ikke sendes. Prøv igen.",
+          "failedAgain": "Det kunne ikke sendes igen. Prøv igen.",
+          "loadFailed": "Spørgeskemaet kunne ikke indlæses."
+        },
+        "booking": {
+          "label": "Bookinglink til startopkaldet",
+          "hint": "Vises for kunden efter indsendelsen. Starter med https://",
+          "save": "Gem link",
+          "saved": "Gemt",
+          "invalid": "Angiv et link, der starter med https://",
+          "failed": "Linket kunne ikke gemmes."
+        }
+      },
+      "answers": {
+        "title": "Svar på spørgeskemaet",
+        "back": "Tilbage til brandet",
+        "unsent": "Spørgeskemaet er ikke sendt endnu.",
+        "of": "{done} af {total} besvaret",
+        "submitted": "Indsendt {date}",
+        "submittedBy": "Indsendt {date} af {name}",
+        "changed": "Svar ændret siden indsendelsen ({date})",
+        "answeredBy": "Besvaret af {name}",
+        "former": "En tidligere kundekontakt",
+        "status": {
+          "answered": "Besvaret",
+          "skipped": "Sprunget over (valgfrit)",
+          "missing": "Ikke besvaret"
+        },
+        "download": "Download",
+        "downloadFailed": "Filen kunne ikke downloades."
+      },
+      "usps": {
+        "wave": "Bølge",
+        "pick": "Vælg en bølge",
+        "noWaves": "Dette brand har ingen bølger endnu.",
+        "run": "Brug som start-USP'er",
+        "added": "{n} tilføjet.",
+        "addedSkipped": "{added} tilføjet, {skipped} ikke tilføjet: {why}.",
+        "none": "Spørgeskemaet har ingen USP'er endnu.",
+        "failed": "USP'erne kunne ikke tilføjes.",
+        "reason": {
+          "cap": "bølgen har allerede {max}",
+          "already_there": "allerede i bølgen",
+          "no_title": "ingen titel",
+          "title_too_long": "titlen er for lang",
+          "explainer_too_long": "forklaringen er for lang"
+        }
       }
     }
   },

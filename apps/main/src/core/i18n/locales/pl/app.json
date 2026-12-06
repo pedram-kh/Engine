@@ -1430,6 +1430,16 @@
         "upload": "Prześlij do",
         "workingDays": "dni roboczych",
         "daysBefore": "dni przed publikacją"
+      },
+      "client": {
+        "title": "Portal klienta",
+        "hint": "Pokazywane Twoim klientom w kwestionariuszu wdrożeniowym.",
+        "metaPartner": "Identyfikator partnera Meta",
+        "metaPartnerHint": "Od 5 do 24 cyfr.",
+        "designContact": "E-mail kontaktu ds. projektowania",
+        "designContactHint": "Klienci są proszeni o udostępnianie plików Figma na ten adres.",
+        "invalidPartner": "Użyj od 5 do 24 cyfr.",
+        "invalidEmail": "Podaj prawidłowy adres e-mail."
       }
     },
     "files": {
@@ -1781,7 +1791,7 @@
         "success": "Przesłano plik {name}."
       },
       "errors": {
-        "tooLarge": "Plik {name} jest większy niż 100 MB.",
+        "tooLarge": "Plik {name} jest większy niż {mb} MB.",
         "unsupported": "Plik {name} ma nieobsługiwany typ.",
         "uploadFailed": "Nie udało się przesłać pliku {name}. Spróbuj ponownie.",
         "loadFailed": "Nie udało się wczytać plików klienta.",
@@ -3105,6 +3115,73 @@
         "button": "Podgląd jako klient",
         "back": "Wróć do strategii",
         "banner": "To podgląd tego, co widzą osoby marki. Nic, co tu zrobisz, nie jest zapisywane."
+      }
+    },
+    "questionnaire": {
+      "panel": {
+        "title": "Kwestionariusz wdrożeniowy",
+        "state": {
+          "unsent": "Jeszcze nie wysłano",
+          "open": "Wysłano {date} · udzielono {done} z {total} odpowiedzi",
+          "submitted": "Przesłano {date}"
+        },
+        "changed": "Odpowiedzi zmienione po przesłaniu ({date})",
+        "send": "Wyślij kwestionariusz",
+        "sendAgain": "Wyślij ponownie",
+        "sent": "Wysłano do {n} osób.",
+        "sentAgain": "Wysłano ponownie do {n} osób.",
+        "open": "Otwórz odpowiedzi",
+        "filesLink": "Odpowiedzi z kwestionariusza",
+        "errors": {
+          "noPerson": "Najpierw dodaj osobę po stronie klienta.",
+          "tooMany": "Za dużo zaproszeń w tej chwili. Spróbuj później.",
+          "failed": "Nie udało się wysłać kwestionariusza. Spróbuj ponownie.",
+          "failedAgain": "Nie udało się wysłać ponownie. Spróbuj ponownie.",
+          "loadFailed": "Nie udało się wczytać kwestionariusza."
+        },
+        "booking": {
+          "label": "Link do rezerwacji rozmowy startowej",
+          "hint": "Pokazywany klientowi po przesłaniu. Zaczyna się od https://",
+          "save": "Zapisz link",
+          "saved": "Zapisano",
+          "invalid": "Podaj link zaczynający się od https://",
+          "failed": "Nie udało się zapisać linku."
+        }
+      },
+      "answers": {
+        "title": "Odpowiedzi z kwestionariusza",
+        "back": "Wróć do marki",
+        "unsent": "Kwestionariusz nie został jeszcze wysłany.",
+        "of": "udzielono {done} z {total} odpowiedzi",
+        "submitted": "Przesłano {date}",
+        "submittedBy": "Przesłano {date}, przez {name}",
+        "changed": "Odpowiedzi zmienione po przesłaniu ({date})",
+        "answeredBy": "Odpowiedział(a): {name}",
+        "former": "Były kontakt klienta",
+        "status": {
+          "answered": "Odpowiedziano",
+          "skipped": "Pominięto (opcjonalne)",
+          "missing": "Bez odpowiedzi"
+        },
+        "download": "Pobierz",
+        "downloadFailed": "Nie udało się pobrać pliku."
+      },
+      "usps": {
+        "wave": "Fala",
+        "pick": "Wybierz falę",
+        "noWaves": "Ta marka nie ma jeszcze fal.",
+        "run": "Użyj jako startowych USP",
+        "added": "Dodano: {n}.",
+        "addedSkipped": "Dodano: {added}, nie dodano: {skipped} — {why}.",
+        "none": "Kwestionariusz nie zawiera jeszcze USP.",
+        "failed": "Nie udało się dodać USP.",
+        "reason": {
+          "cap": "fala ma już {max}",
+          "already_there": "już jest w fali",
+          "no_title": "brak tytułu",
+          "title_too_long": "tytuł za długi",
+          "explainer_too_long": "objaśnienie za długie"
+        }
       }
     }
   },

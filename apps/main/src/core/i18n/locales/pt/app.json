@@ -1430,6 +1430,16 @@
         "upload": "Carregar até",
         "workingDays": "dias úteis",
         "daysBefore": "dias antes da publicação"
+      },
+      "client": {
+        "title": "Portal do cliente",
+        "hint": "Mostrado aos seus clientes no questionário de integração.",
+        "metaPartner": "ID de parceiro Meta",
+        "metaPartnerHint": "De 5 a 24 dígitos.",
+        "designContact": "E-mail do contacto de design",
+        "designContactHint": "Pede-se aos clientes que partilhem ficheiros Figma com este endereço.",
+        "invalidPartner": "Use de 5 a 24 dígitos.",
+        "invalidEmail": "Introduza um endereço de e-mail válido."
       }
     },
     "files": {
@@ -1781,7 +1791,7 @@
         "success": "{name} foi carregado."
       },
       "errors": {
-        "tooLarge": "{name} excede os 100 MB.",
+        "tooLarge": "{name} excede os {mb} MB.",
         "unsupported": "{name} não é um tipo de ficheiro suportado.",
         "uploadFailed": "Não foi possível carregar {name}. Tente novamente.",
         "loadFailed": "Não foi possível carregar os ficheiros do cliente.",
@@ -3105,6 +3115,73 @@
         "button": "Pré-visualizar como cliente",
         "back": "Voltar à estratégia",
         "banner": "Esta é uma pré-visualização do que as pessoas da marca veem. Nada do que fizer aqui é registado."
+      }
+    },
+    "questionnaire": {
+      "panel": {
+        "title": "Questionário de integração",
+        "state": {
+          "unsent": "Ainda não enviado",
+          "open": "Enviado em {date} · {done} de {total} respondidas",
+          "submitted": "Submetido em {date}"
+        },
+        "changed": "Respostas alteradas desde a submissão ({date})",
+        "send": "Enviar questionário",
+        "sendAgain": "Enviar novamente",
+        "sent": "Enviado a {n} pessoas.",
+        "sentAgain": "Enviado novamente a {n} pessoas.",
+        "open": "Abrir as respostas",
+        "filesLink": "Respostas do questionário",
+        "errors": {
+          "noPerson": "Adicione primeiro uma pessoa do cliente.",
+          "tooMany": "Demasiados convites neste momento. Tente mais tarde.",
+          "failed": "Não foi possível enviar o questionário. Tente novamente.",
+          "failedAgain": "Não foi possível enviar novamente. Tente novamente.",
+          "loadFailed": "Não foi possível carregar o questionário."
+        },
+        "booking": {
+          "label": "Link de marcação para a chamada inicial",
+          "hint": "Mostrado ao cliente após a submissão. Começa por https://",
+          "save": "Guardar link",
+          "saved": "Guardado",
+          "invalid": "Introduza um link que comece por https://",
+          "failed": "Não foi possível guardar o link."
+        }
+      },
+      "answers": {
+        "title": "Respostas do questionário",
+        "back": "Voltar à marca",
+        "unsent": "O questionário ainda não foi enviado.",
+        "of": "{done} de {total} respondidas",
+        "submitted": "Submetido em {date}",
+        "submittedBy": "Submetido em {date} por {name}",
+        "changed": "Respostas alteradas desde a submissão ({date})",
+        "answeredBy": "Respondido por {name}",
+        "former": "Um antigo contacto do cliente",
+        "status": {
+          "answered": "Respondida",
+          "skipped": "Ignorada (opcional)",
+          "missing": "Sem resposta"
+        },
+        "download": "Transferir",
+        "downloadFailed": "Não foi possível transferir o ficheiro."
+      },
+      "usps": {
+        "wave": "Vaga",
+        "pick": "Escolha uma vaga",
+        "noWaves": "Esta marca ainda não tem vagas.",
+        "run": "Usar como USP iniciais",
+        "added": "{n} adicionadas.",
+        "addedSkipped": "{added} adicionadas, {skipped} não adicionadas: {why}.",
+        "none": "O questionário ainda não tem USP.",
+        "failed": "Não foi possível adicionar as USP.",
+        "reason": {
+          "cap": "a vaga já tem {max}",
+          "already_there": "já está na vaga",
+          "no_title": "sem título",
+          "title_too_long": "título demasiado longo",
+          "explainer_too_long": "explicação demasiado longa"
+        }
       }
     }
   },

@@ -1430,6 +1430,16 @@
         "upload": "Učitaj do",
         "workingDays": "radnih dana",
         "daysBefore": "dana prije objave"
+      },
+      "client": {
+        "title": "Portal za klijente",
+        "hint": "Prikazuje se vašim klijentima u uvodnom upitniku.",
+        "metaPartner": "Meta ID partnera",
+        "metaPartnerHint": "Od 5 do 24 znamenke.",
+        "designContact": "E-pošta kontakta za dizajn",
+        "designContactHint": "Klijente se traži da datoteke Figma dijele na ovu adresu.",
+        "invalidPartner": "Upotrijebite od 5 do 24 znamenke.",
+        "invalidEmail": "Unesite ispravnu adresu e-pošte."
       }
     },
     "files": {
@@ -1781,7 +1791,7 @@
         "success": "Datoteka {name} je prenesena."
       },
       "errors": {
-        "tooLarge": "Datoteka {name} veća je od 100 MB.",
+        "tooLarge": "Datoteka {name} veća je od {mb} MB.",
         "unsupported": "Datoteka {name} nije podržane vrste.",
         "uploadFailed": "Datoteku {name} nije moguće prenijeti. Pokušajte ponovno.",
         "loadFailed": "Datoteke klijenta nije moguće učitati.",
@@ -3105,6 +3115,73 @@
         "button": "Pregled kao klijent",
         "back": "Natrag na strategiju",
         "banner": "Ovo je pregled onoga što vide osobe brenda. Ništa što ovdje učinite ne bilježi se."
+      }
+    },
+    "questionnaire": {
+      "panel": {
+        "title": "Uvodni upitnik",
+        "state": {
+          "unsent": "Još nije poslano",
+          "open": "Poslano {date} · odgovoreno {done} od {total}",
+          "submitted": "Predano {date}"
+        },
+        "changed": "Odgovori promijenjeni nakon predaje ({date})",
+        "send": "Pošalji upitnik",
+        "sendAgain": "Pošalji ponovno",
+        "sent": "Poslano na {n} osoba.",
+        "sentAgain": "Ponovno poslano na {n} osoba.",
+        "open": "Otvori odgovore",
+        "filesLink": "Odgovori na upitnik",
+        "errors": {
+          "noPerson": "Najprije dodajte osobu na strani klijenta.",
+          "tooMany": "Trenutačno je previše pozivnica. Pokušajte kasnije.",
+          "failed": "Upitnik nije bilo moguće poslati. Pokušajte ponovno.",
+          "failedAgain": "Nije ga bilo moguće ponovno poslati. Pokušajte ponovno.",
+          "loadFailed": "Upitnik nije bilo moguće učitati."
+        },
+        "booking": {
+          "label": "Poveznica za rezervaciju uvodnog poziva",
+          "hint": "Prikazuje se klijentu nakon predaje. Počinje s https://",
+          "save": "Spremi poveznicu",
+          "saved": "Spremljeno",
+          "invalid": "Unesite poveznicu koja počinje s https://",
+          "failed": "Poveznicu nije bilo moguće spremiti."
+        }
+      },
+      "answers": {
+        "title": "Odgovori na upitnik",
+        "back": "Natrag na brend",
+        "unsent": "Upitnik još nije poslan.",
+        "of": "odgovoreno {done} od {total}",
+        "submitted": "Predano {date}",
+        "submittedBy": "Predano {date}, predao/la {name}",
+        "changed": "Odgovori promijenjeni nakon predaje ({date})",
+        "answeredBy": "Odgovorio/la: {name}",
+        "former": "Bivši kontakt klijenta",
+        "status": {
+          "answered": "Odgovoreno",
+          "skipped": "Preskočeno (neobavezno)",
+          "missing": "Bez odgovora"
+        },
+        "download": "Preuzmi",
+        "downloadFailed": "Datoteku nije bilo moguće preuzeti."
+      },
+      "usps": {
+        "wave": "Val",
+        "pick": "Odaberite val",
+        "noWaves": "Ovaj brend još nema valova.",
+        "run": "Upotrijebi kao početne USP-ove",
+        "added": "Dodano: {n}.",
+        "addedSkipped": "Dodano: {added}, nije dodano: {skipped} – {why}.",
+        "none": "Upitnik još nema USP-ova.",
+        "failed": "USP-ove nije bilo moguće dodati.",
+        "reason": {
+          "cap": "val ih već ima {max}",
+          "already_there": "već je u valu",
+          "no_title": "nema naslova",
+          "title_too_long": "naslov je predug",
+          "explainer_too_long": "objašnjenje je predugo"
+        }
       }
     }
   },

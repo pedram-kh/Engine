@@ -15,6 +15,7 @@ import type { BrandFileResource, BrandFileType } from '@catalyst/api-client'
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
+import { useAuthStore } from '@/modules/auth/stores/useAuthStore'
 import { brandFilesApi } from '../api/brandFiles.api'
 
 /** Mirrors `BrandFileUploadService`: non-video documents and images, plus ZIP. */
@@ -32,8 +33,17 @@ const ACCEPTED_MIME_TYPES = [
   'text/csv',
   'application/zip',
 ]
-const MAX_BYTES = 100 * 1024 * 1024
+const MAX_BYTES_DEFAULT = 100 * 1024 * 1024
+// PL-6X.1: with the client onboarding flag on the API takes up to 300 MB (the questionnaire's own files); the server decides again on init.
+const MAX_BYTES_ONBOARDING = 300 * 1024 * 1024
 const FILE_TYPES: BrandFileType[] = ['brief', 'research', 'guidelines', 'assets', 'other']
+
+const authStore = useAuthStore()
+const maxBytes = computed(() =>
+  authStore.user?.attributes.features?.client_onboarding === true
+    ? MAX_BYTES_ONBOARDING
+    : MAX_BYTES_DEFAULT,
+)
 
 const props = defineProps<{
   modelValue: boolean
@@ -80,7 +90,11 @@ watch(
 )
 
 function refusal(file: File): string | null {
-  if (file.size > MAX_BYTES) return t('app.brandFiles.errors.tooLarge', { name: file.name })
+  if (file.size > maxBytes.value)
+    return t('app.brandFiles.errors.tooLarge', {
+      name: file.name,
+      mb: Math.round(maxBytes.value / 1024 / 1024),
+    })
   if (!ACCEPTED_MIME_TYPES.includes(file.type)) {
     return t('app.brandFiles.errors.unsupported', { name: file.name })
   }

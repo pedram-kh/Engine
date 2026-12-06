@@ -110,7 +110,15 @@ function buildEnBundle(): unknown {
     >
     merged = deepMerge(merged, data)
   }
-  return merged
+  // The shared client-view package's strings (`cv.*`) are registered at run time under that root (`registerClientViewMessages`), so
+  // they resolve here from the package's own English file, never from a copy.
+  const cv = JSON.parse(
+    readFileSync(
+      path.resolve(EN_LOCALE_ROOT, '../../../../../../../packages/client-view/src/locales/en.json'),
+      'utf8',
+    ),
+  ) as Record<string, unknown>
+  return deepMerge(merged, { cv })
 }
 
 function isPlainObject(value: unknown): value is Record<string, unknown> {

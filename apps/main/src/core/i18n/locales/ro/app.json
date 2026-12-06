@@ -1430,6 +1430,16 @@
         "upload": "Încarcă până la",
         "workingDays": "zile lucrătoare",
         "daysBefore": "zile înainte de lansare"
+      },
+      "client": {
+        "title": "Portal client",
+        "hint": "Afișat clienților dumneavoastră în chestionarul de integrare.",
+        "metaPartner": "ID partener Meta",
+        "metaPartnerHint": "De la 5 la 24 de cifre.",
+        "designContact": "E-mail contact design",
+        "designContactHint": "Clienții sunt rugați să partajeze fișierele Figma la această adresă.",
+        "invalidPartner": "Folosiți de la 5 la 24 de cifre.",
+        "invalidEmail": "Introduceți o adresă de e-mail validă."
       }
     },
     "files": {
@@ -1781,7 +1791,7 @@
         "success": "{name} a fost încărcat."
       },
       "errors": {
-        "tooLarge": "{name} depășește 100 MB.",
+        "tooLarge": "{name} depășește {mb} MB.",
         "unsupported": "{name} nu este un tip de fișier acceptat.",
         "uploadFailed": "{name} nu a putut fi încărcat. Încercați din nou.",
         "loadFailed": "Fișierele clientului nu au putut fi încărcate.",
@@ -3105,6 +3115,73 @@
         "button": "Previzualizare ca client",
         "back": "Înapoi la strategie",
         "banner": "Aceasta este o previzualizare a ceea ce văd oamenii brandului. Nimic din ce faci aici nu este înregistrat."
+      }
+    },
+    "questionnaire": {
+      "panel": {
+        "title": "Chestionar de integrare",
+        "state": {
+          "unsent": "Încă netrimis",
+          "open": "Trimis la {date} · {done} din {total} răspunsuri",
+          "submitted": "Predat la {date}"
+        },
+        "changed": "Răspunsuri modificate după predare ({date})",
+        "send": "Trimite chestionarul",
+        "sendAgain": "Trimite din nou",
+        "sent": "Trimis către {n} persoane.",
+        "sentAgain": "Retrimis către {n} persoane.",
+        "open": "Deschide răspunsurile",
+        "filesLink": "Răspunsurile la chestionar",
+        "errors": {
+          "noPerson": "Adăugați mai întâi o persoană din partea clientului.",
+          "tooMany": "Prea multe invitații în acest moment. Încercați mai târziu.",
+          "failed": "Chestionarul nu a putut fi trimis. Încercați din nou.",
+          "failedAgain": "Nu a putut fi retrimis. Încercați din nou.",
+          "loadFailed": "Chestionarul nu a putut fi încărcat."
+        },
+        "booking": {
+          "label": "Link de programare pentru apelul de lansare",
+          "hint": "Afișat clientului după predare. Începe cu https://",
+          "save": "Salvează linkul",
+          "saved": "Salvat",
+          "invalid": "Introduceți un link care începe cu https://",
+          "failed": "Linkul nu a putut fi salvat."
+        }
+      },
+      "answers": {
+        "title": "Răspunsurile la chestionar",
+        "back": "Înapoi la brand",
+        "unsent": "Chestionarul nu a fost trimis încă.",
+        "of": "{done} din {total} răspunsuri",
+        "submitted": "Predat la {date}",
+        "submittedBy": "Predat la {date} de {name}",
+        "changed": "Răspunsuri modificate după predare ({date})",
+        "answeredBy": "Răspuns de {name}",
+        "former": "Un fost contact al clientului",
+        "status": {
+          "answered": "Răspuns dat",
+          "skipped": "Omis (opțional)",
+          "missing": "Fără răspuns"
+        },
+        "download": "Descarcă",
+        "downloadFailed": "Fișierul nu a putut fi descărcat."
+      },
+      "usps": {
+        "wave": "Val",
+        "pick": "Alegeți un val",
+        "noWaves": "Acest brand nu are încă valuri.",
+        "run": "Folosește ca USP-uri de pornire",
+        "added": "{n} adăugate.",
+        "addedSkipped": "{added} adăugate, {skipped} neadăugate: {why}.",
+        "none": "Chestionarul nu are încă USP-uri.",
+        "failed": "USP-urile nu au putut fi adăugate.",
+        "reason": {
+          "cap": "valul are deja {max}",
+          "already_there": "este deja în val",
+          "no_title": "fără titlu",
+          "title_too_long": "titlu prea lung",
+          "explainer_too_long": "explicație prea lungă"
+        }
       }
     }
   },

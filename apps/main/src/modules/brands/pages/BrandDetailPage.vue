@@ -12,6 +12,7 @@ import { useAuthStore } from '@/modules/auth/stores/useAuthStore'
 import { brandsApi } from '../api/brands.api'
 import BrandClientAccessPanel from '../components/BrandClientAccessPanel.vue'
 import BrandClientFilesPanel from '../components/BrandClientFilesPanel.vue'
+import BrandQuestionnairePanel from '../components/BrandQuestionnairePanel.vue'
 import BrandWavesPanel from '../components/BrandWavesPanel.vue'
 
 const { t, locale } = useI18n()
@@ -46,6 +47,13 @@ const portalPanels = computed(() => {
     ? ['portal']
     : []
 })
+// PL-6X.1: the onboarding questionnaire card, only while `features.client_onboarding` is on (the API sends it only with the portal flags on
+// too). Again a zero-or-one list: with the flag off nothing is added, not even a comment node.
+const questionnairePanels = computed(() =>
+  portalPanels.value.length > 0 && authStore.user?.attributes.features?.client_onboarding === true
+    ? ['questionnaire']
+    : [],
+)
 const canDeletePeople = computed(() => agencyStore.currentRole === 'agency_admin')
 
 const brand = ref<BrandResource | null>(null)
@@ -239,6 +247,13 @@ onMounted(loadBrand)
           :brand-id="ulid"
           :brand-name="brand.attributes.name"
           :can-write="canWriteWaves"
+        />
+        <BrandQuestionnairePanel
+          v-for="p in questionnairePanels"
+          :key="p"
+          :agency-id="agencyStore.currentAgencyId ?? ''"
+          :brand-id="ulid"
+          :can-manage="canWriteWaves"
         />
         <BrandClientAccessPanel
           v-for="p in portalPanels"

@@ -1430,6 +1430,16 @@
         "upload": "Uaslódáil faoi",
         "workingDays": "lá oibre",
         "daysBefore": "lá roimh an seoladh beo"
+      },
+      "client": {
+        "title": "Tairseach chliaint",
+        "hint": "Léirítear do do chliaint sa cheistneoir ionduchtúcháin é.",
+        "metaPartner": "ID páirtnéara Meta",
+        "metaPartnerHint": "5 go 24 dhigit.",
+        "designContact": "Ríomhphost an teagmhálaí dearaidh",
+        "designContactHint": "Iarrtar ar chliaint comhaid Figma a roinnt leis an seoladh seo.",
+        "invalidPartner": "Úsáid 5 go 24 dhigit.",
+        "invalidEmail": "Cuir isteach seoladh ríomhphoist bailí."
       }
     },
     "files": {
@@ -1781,7 +1791,7 @@
         "success": "Uaslódáladh {name}."
       },
       "errors": {
-        "tooLarge": "Tá {name} níos mó ná 100 MB.",
+        "tooLarge": "Tá {name} níos mó ná {mb} MB.",
         "unsupported": "Ní cineál comhaid tacaithe é {name}.",
         "uploadFailed": "Níorbh fhéidir {name} a uaslódáil. Bain triail eile as.",
         "loadFailed": "Níorbh fhéidir na comhaid chliaint a luchtú.",
@@ -3105,6 +3115,73 @@
         "button": "Réamhamharc mar chliant",
         "back": "Ar ais chuig an straitéis",
         "banner": "Réamhamharc é seo ar a bhfeiceann daoine an bhranda. Ní thaifeadtar aon rud a dhéanann tú anseo."
+      }
+    },
+    "questionnaire": {
+      "panel": {
+        "title": "Ceistneoir ionduchtúcháin",
+        "state": {
+          "unsent": "Gan seoladh fós",
+          "open": "Seolta {date} · {done} as {total} freagartha",
+          "submitted": "Curtha isteach {date}"
+        },
+        "changed": "Athraíodh na freagraí ó cuireadh isteach iad ({date})",
+        "send": "Seol an ceistneoir",
+        "sendAgain": "Seol arís",
+        "sent": "Seolta chuig {n} duine.",
+        "sentAgain": "Seolta arís chuig {n} duine.",
+        "open": "Oscail na freagraí",
+        "filesLink": "Freagraí an cheistneora",
+        "errors": {
+          "noPerson": "Cuir duine cliaint leis ar dtús.",
+          "tooMany": "An iomarca cuirí faoi láthair. Bain triail eile as níos déanaí.",
+          "failed": "Níorbh fhéidir an ceistneoir a sheoladh. Bain triail eile as.",
+          "failedAgain": "Níorbh fhéidir é a sheoladh arís. Bain triail eile as.",
+          "loadFailed": "Níorbh fhéidir an ceistneoir a luchtú."
+        },
+        "booking": {
+          "label": "Nasc áirithinte don chéad ghlao",
+          "hint": "Léirítear don chliant é tar éis é a chur isteach. Tosaíonn sé le https://",
+          "save": "Sábháil an nasc",
+          "saved": "Sábháilte",
+          "invalid": "Cuir isteach nasc a thosaíonn le https://",
+          "failed": "Níorbh fhéidir an nasc a shábháil."
+        }
+      },
+      "answers": {
+        "title": "Freagraí an cheistneora",
+        "back": "Ar ais chuig an mbranda",
+        "unsent": "Níor seoladh an ceistneoir fós.",
+        "of": "{done} as {total} freagartha",
+        "submitted": "Curtha isteach {date}",
+        "submittedBy": "Curtha isteach {date} ag {name}",
+        "changed": "Athraíodh na freagraí ó cuireadh isteach iad ({date})",
+        "answeredBy": "Freagartha ag {name}",
+        "former": "Iarchónaí cliaint",
+        "status": {
+          "answered": "Freagartha",
+          "skipped": "Scipeáilte (roghnach)",
+          "missing": "Gan freagra"
+        },
+        "download": "Íoslódáil",
+        "downloadFailed": "Níorbh fhéidir an comhad a íoslódáil."
+      },
+      "usps": {
+        "wave": "Tonn",
+        "pick": "Roghnaigh tonn",
+        "noWaves": "Níl aon tonn ag an mbranda seo fós.",
+        "run": "Úsáid mar USPanna tosaigh",
+        "added": "{n} curtha leis.",
+        "addedSkipped": "{added} curtha leis, {skipped} gan cur leis: {why}.",
+        "none": "Níl aon USP sa cheistneoir fós.",
+        "failed": "Níorbh fhéidir na USPanna a chur leis.",
+        "reason": {
+          "cap": "tá {max} ag an tonn cheana",
+          "already_there": "ar an tonn cheana",
+          "no_title": "gan teideal",
+          "title_too_long": "teideal rófhada",
+          "explainer_too_long": "míniú rófhada"
+        }
       }
     }
   },

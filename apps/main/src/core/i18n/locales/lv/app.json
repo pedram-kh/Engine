@@ -1430,6 +1430,16 @@
         "upload": "Augšupielādēt līdz",
         "workingDays": "darbadienas",
         "daysBefore": "dienas pirms publicēšanas"
+      },
+      "client": {
+        "title": "Klientu portāls",
+        "hint": "Tiek rādīts jūsu klientiem ievadaptaujā.",
+        "metaPartner": "Meta partnera ID",
+        "metaPartnerHint": "No 5 līdz 24 cipariem.",
+        "designContact": "Dizaina kontaktpersonas e-pasts",
+        "designContactHint": "Klientiem lūdz kopīgot Figma failus uz šo adresi.",
+        "invalidPartner": "Izmantojiet no 5 līdz 24 cipariem.",
+        "invalidEmail": "Ievadiet derīgu e-pasta adresi."
       }
     },
     "files": {
@@ -1781,7 +1791,7 @@
         "success": "{name} augšupielādēts."
       },
       "errors": {
-        "tooLarge": "{name} ir lielāks par 100 MB.",
+        "tooLarge": "{name} ir lielāks par {mb} MB.",
         "unsupported": "{name} nav atbalstīts faila veids.",
         "uploadFailed": "Neizdevās augšupielādēt {name}. Mēģiniet vēlreiz.",
         "loadFailed": "Neizdevās ielādēt klienta failus.",
@@ -3105,6 +3115,73 @@
         "button": "Priekšskatījums kā klients",
         "back": "Atpakaļ uz stratēģiju",
         "banner": "Šis ir priekšskatījums tam, ko redz zīmola cilvēki. Nekas, ko šeit darāt, netiek ierakstīts."
+      }
+    },
+    "questionnaire": {
+      "panel": {
+        "title": "Ievadaptauja",
+        "state": {
+          "unsent": "Vēl nav nosūtīta",
+          "open": "Nosūtīta {date} · atbildēts {done} no {total}",
+          "submitted": "Iesniegta {date}"
+        },
+        "changed": "Atbildes mainītas pēc iesniegšanas ({date})",
+        "send": "Nosūtīt aptauju",
+        "sendAgain": "Nosūtīt vēlreiz",
+        "sent": "Nosūtīts {n} cilvēkiem.",
+        "sentAgain": "Vēlreiz nosūtīts {n} cilvēkiem.",
+        "open": "Atvērt atbildes",
+        "filesLink": "Aptaujas atbildes",
+        "errors": {
+          "noPerson": "Vispirms pievienojiet klienta kontaktpersonu.",
+          "tooMany": "Pašlaik pārāk daudz ielūgumu. Mēģiniet vēlāk.",
+          "failed": "Aptauju neizdevās nosūtīt. Mēģiniet vēlreiz.",
+          "failedAgain": "Neizdevās nosūtīt vēlreiz. Mēģiniet vēlreiz.",
+          "loadFailed": "Aptauju neizdevās ielādēt."
+        },
+        "booking": {
+          "label": "Rezervēšanas saite sākuma zvanam",
+          "hint": "Klientam rāda pēc iesniegšanas. Sākas ar https://",
+          "save": "Saglabāt saiti",
+          "saved": "Saglabāts",
+          "invalid": "Ievadiet saiti, kas sākas ar https://",
+          "failed": "Saiti neizdevās saglabāt."
+        }
+      },
+      "answers": {
+        "title": "Aptaujas atbildes",
+        "back": "Atpakaļ uz zīmolu",
+        "unsent": "Aptauja vēl nav nosūtīta.",
+        "of": "atbildēts {done} no {total}",
+        "submitted": "Iesniegta {date}",
+        "submittedBy": "Iesniegta {date}, iesniedzējs: {name}",
+        "changed": "Atbildes mainītas pēc iesniegšanas ({date})",
+        "answeredBy": "Atbildēja: {name}",
+        "former": "Bijusī klienta kontaktpersona",
+        "status": {
+          "answered": "Atbildēts",
+          "skipped": "Izlaists (neobligāts)",
+          "missing": "Bez atbildes"
+        },
+        "download": "Lejupielādēt",
+        "downloadFailed": "Failu neizdevās lejupielādēt."
+      },
+      "usps": {
+        "wave": "Vilnis",
+        "pick": "Izvēlieties vilni",
+        "noWaves": "Šim zīmolam vēl nav vilņu.",
+        "run": "Izmantot kā sākuma USP",
+        "added": "Pievienoti: {n}.",
+        "addedSkipped": "Pievienoti: {added}, nepievienoti: {skipped} – {why}.",
+        "none": "Aptaujā vēl nav USP.",
+        "failed": "USP neizdevās pievienot.",
+        "reason": {
+          "cap": "vilnī jau ir {max}",
+          "already_there": "jau ir vilnī",
+          "no_title": "nav nosaukuma",
+          "title_too_long": "nosaukums ir pārāk garš",
+          "explainer_too_long": "paskaidrojums ir pārāk garš"
+        }
       }
     }
   },

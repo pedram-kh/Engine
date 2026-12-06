@@ -1430,6 +1430,16 @@
         "upload": "Uploaden vóór",
         "workingDays": "werkdagen",
         "daysBefore": "dagen voor livegang"
+      },
+      "client": {
+        "title": "Klantportaal",
+        "hint": "Wordt aan je klanten getoond in de onboardingvragenlijst.",
+        "metaPartner": "Meta-partner-ID",
+        "metaPartnerHint": "5 tot 24 cijfers.",
+        "designContact": "E-mailadres van de designcontactpersoon",
+        "designContactHint": "Klanten wordt gevraagd Figma-bestanden met dit adres te delen.",
+        "invalidPartner": "Gebruik 5 tot 24 cijfers.",
+        "invalidEmail": "Voer een geldig e-mailadres in."
       }
     },
     "files": {
@@ -1781,7 +1791,7 @@
         "success": "{name} is geüpload."
       },
       "errors": {
-        "tooLarge": "{name} is groter dan 100 MB.",
+        "tooLarge": "{name} is groter dan {mb} MB.",
         "unsupported": "{name} is geen ondersteund bestandstype.",
         "uploadFailed": "{name} kon niet worden geüpload. Probeer het opnieuw.",
         "loadFailed": "De klantbestanden konden niet worden geladen.",
@@ -3105,6 +3115,73 @@
         "button": "Voorbeeld als klant",
         "back": "Terug naar de strategie",
         "banner": "Dit is een voorbeeld van wat de mensen van het merk zien. Niets van wat je hier doet wordt vastgelegd."
+      }
+    },
+    "questionnaire": {
+      "panel": {
+        "title": "Onboardingvragenlijst",
+        "state": {
+          "unsent": "Nog niet verstuurd",
+          "open": "Verstuurd op {date} · {done} van {total} beantwoord",
+          "submitted": "Ingediend op {date}"
+        },
+        "changed": "Antwoorden gewijzigd sinds indienen ({date})",
+        "send": "Vragenlijst versturen",
+        "sendAgain": "Opnieuw versturen",
+        "sent": "Verstuurd naar {n} personen.",
+        "sentAgain": "Opnieuw verstuurd naar {n} personen.",
+        "open": "Antwoorden openen",
+        "filesLink": "Antwoorden op de vragenlijst",
+        "errors": {
+          "noPerson": "Voeg eerst een klantpersoon toe.",
+          "tooMany": "Op dit moment te veel uitnodigingen. Probeer het later opnieuw.",
+          "failed": "De vragenlijst kon niet worden verstuurd. Probeer het opnieuw.",
+          "failedAgain": "Opnieuw versturen is niet gelukt. Probeer het opnieuw.",
+          "loadFailed": "De vragenlijst kon niet worden geladen."
+        },
+        "booking": {
+          "label": "Boekingslink voor het kennismakingsgesprek",
+          "hint": "Wordt na indienen aan de klant getoond. Begint met https://",
+          "save": "Link opslaan",
+          "saved": "Opgeslagen",
+          "invalid": "Voer een link in die met https:// begint.",
+          "failed": "De link kon niet worden opgeslagen."
+        }
+      },
+      "answers": {
+        "title": "Antwoorden op de vragenlijst",
+        "back": "Terug naar het merk",
+        "unsent": "De vragenlijst is nog niet verstuurd.",
+        "of": "{done} van {total} beantwoord",
+        "submitted": "Ingediend op {date}",
+        "submittedBy": "Ingediend op {date} door {name}",
+        "changed": "Antwoorden gewijzigd sinds indienen ({date})",
+        "answeredBy": "Beantwoord door {name}",
+        "former": "Een voormalig klantcontact",
+        "status": {
+          "answered": "Beantwoord",
+          "skipped": "Overgeslagen (optioneel)",
+          "missing": "Niet beantwoord"
+        },
+        "download": "Downloaden",
+        "downloadFailed": "Het bestand kon niet worden gedownload."
+      },
+      "usps": {
+        "wave": "Golf",
+        "pick": "Kies een golf",
+        "noWaves": "Dit merk heeft nog geen golven.",
+        "run": "Gebruiken als start-USP's",
+        "added": "{n} toegevoegd.",
+        "addedSkipped": "{added} toegevoegd, {skipped} niet toegevoegd: {why}.",
+        "none": "De vragenlijst bevat nog geen USP's.",
+        "failed": "De USP's konden niet worden toegevoegd.",
+        "reason": {
+          "cap": "de golf heeft er al {max}",
+          "already_there": "staat al in de golf",
+          "no_title": "geen titel",
+          "title_too_long": "titel te lang",
+          "explainer_too_long": "uitleg te lang"
+        }
       }
     }
   },

@@ -1430,6 +1430,16 @@
         "upload": "Tella’ sa",
         "workingDays": "jiem tax-xogħol",
         "daysBefore": "jiem qabel it-tnedija"
+      },
+      "client": {
+        "title": "Portal tal-klijenti",
+        "hint": "Jintwera lill-klijenti tiegħek fil-kwestjonarju tal-introduzzjoni.",
+        "metaPartner": "ID tas-sieħeb ta' Meta",
+        "metaPartnerHint": "Minn 5 sa 24 ċifra.",
+        "designContact": "Email tal-kuntatt tad-disinn",
+        "designContactHint": "Il-klijenti jintalbu jaqsmu l-fajls ta' Figma ma' dan l-indirizz.",
+        "invalidPartner": "Uża minn 5 sa 24 ċifra.",
+        "invalidEmail": "Daħħal indirizz tal-email validu."
       }
     },
     "files": {
@@ -1781,7 +1791,7 @@
         "success": "{name} ġie ttrasferit."
       },
       "errors": {
-        "tooLarge": "{name} huwa akbar minn 100 MB.",
+        "tooLarge": "{name} huwa akbar minn {mb} MB.",
         "unsupported": "{name} mhuwiex tip ta' fajl appoġġjat.",
         "uploadFailed": "{name} ma setax jiġi ttrasferit. Erġa' pprova.",
         "loadFailed": "Il-fajls tal-klijent ma setgħux jitgħabbew.",
@@ -3105,6 +3115,73 @@
         "button": "Previżjoni bħala klijent",
         "back": "Lura għall-istrateġija",
         "banner": "Din hi previżjoni ta' dak li jaraw in-nies tal-brand. Xejn minn dak li tagħmel hawn ma jiġi rreġistrat."
+      }
+    },
+    "questionnaire": {
+      "panel": {
+        "title": "Kwestjonarju tal-introduzzjoni",
+        "state": {
+          "unsent": "Għadu ma nbagħatx",
+          "open": "Intbagħat fl-{date} · wieġbu {done} minn {total}",
+          "submitted": "Ippreżentat fl-{date}"
+        },
+        "changed": "It-tweġibiet inbidlu wara li ġie ppreżentat ({date})",
+        "send": "Ibgħat il-kwestjonarju",
+        "sendAgain": "Ibgħat mill-ġdid",
+        "sent": "Intbagħat lil {n} persuni.",
+        "sentAgain": "Intbagħat mill-ġdid lil {n} persuni.",
+        "open": "Iftaħ it-tweġibiet",
+        "filesLink": "Tweġibiet tal-kwestjonarju",
+        "errors": {
+          "noPerson": "Żid persuna tal-klijent l-ewwel.",
+          "tooMany": "Wisq stediniet bħalissa. Erġa' pprova aktar tard.",
+          "failed": "Il-kwestjonarju ma setax jinbagħat. Erġa' pprova.",
+          "failedAgain": "Ma setax jerġa' jinbagħat. Erġa' pprova.",
+          "loadFailed": "Il-kwestjonarju ma setax jitgħabba."
+        },
+        "booking": {
+          "label": "Link tal-ibbukkjar għas-sejħa tal-bidu",
+          "hint": "Jintwera lill-klijent wara li jippreżenta. Jibda b'https://",
+          "save": "Issejvja l-link",
+          "saved": "Issejvjat",
+          "invalid": "Daħħal link li jibda b'https://",
+          "failed": "Il-link ma setax jiġi ssejvjat."
+        }
+      },
+      "answers": {
+        "title": "Tweġibiet tal-kwestjonarju",
+        "back": "Lura għall-marka",
+        "unsent": "Il-kwestjonarju għadu ma nbagħatx.",
+        "of": "wieġbu {done} minn {total}",
+        "submitted": "Ippreżentat fl-{date}",
+        "submittedBy": "Ippreżentat fl-{date} minn {name}",
+        "changed": "It-tweġibiet inbidlu wara li ġie ppreżentat ({date})",
+        "answeredBy": "Wieġeb {name}",
+        "former": "Kuntatt preċedenti tal-klijent",
+        "status": {
+          "answered": "Mwieġeb",
+          "skipped": "Maqbuż (fakultattiv)",
+          "missing": "Bla tweġiba"
+        },
+        "download": "Niżżel",
+        "downloadFailed": "Il-fajl ma setax jitniżżel."
+      },
+      "usps": {
+        "wave": "Mewġa",
+        "pick": "Agħżel mewġa",
+        "noWaves": "Din il-marka għad m'għandha l-ebda mewġa.",
+        "run": "Uża bħala USPs tal-bidu",
+        "added": "Żdiedu {n}.",
+        "addedSkipped": "Żdiedu {added}, ma żdiedux {skipped}: {why}.",
+        "none": "Il-kwestjonarju għad m'għandu l-ebda USP.",
+        "failed": "L-USPs ma setgħux jiżdiedu.",
+        "reason": {
+          "cap": "il-mewġa diġà għandha {max}",
+          "already_there": "diġà fil-mewġa",
+          "no_title": "ebda titlu",
+          "title_too_long": "titlu twil wisq",
+          "explainer_too_long": "spjegazzjoni twila wisq"
+        }
       }
     }
   },

@@ -1430,6 +1430,16 @@
         "upload": "Caricare entro",
         "workingDays": "giorni lavorativi",
         "daysBefore": "giorni prima della pubblicazione"
+      },
+      "client": {
+        "title": "Portale cliente",
+        "hint": "Mostrato ai tuoi clienti nel questionario di onboarding.",
+        "metaPartner": "ID partner Meta",
+        "metaPartnerHint": "Da 5 a 24 cifre.",
+        "designContact": "E-mail del referente design",
+        "designContactHint": "Ai clienti viene chiesto di condividere i file Figma con questo indirizzo.",
+        "invalidPartner": "Usa da 5 a 24 cifre.",
+        "invalidEmail": "Inserisci un indirizzo e-mail valido."
       }
     },
     "files": {
@@ -1781,7 +1791,7 @@
         "success": "{name} è stato caricato."
       },
       "errors": {
-        "tooLarge": "{name} supera i 100 MB.",
+        "tooLarge": "{name} supera i {mb} MB.",
         "unsupported": "{name} non è un tipo di file supportato.",
         "uploadFailed": "Impossibile caricare {name}. Riprova.",
         "loadFailed": "Impossibile caricare i file del cliente.",
@@ -3105,6 +3115,73 @@
         "button": "Anteprima come cliente",
         "back": "Torna alla strategia",
         "banner": "Questa è un'anteprima di ciò che vedono le persone del brand. Nulla di ciò che fai qui viene registrato."
+      }
+    },
+    "questionnaire": {
+      "panel": {
+        "title": "Questionario di onboarding",
+        "state": {
+          "unsent": "Non ancora inviato",
+          "open": "Inviato il {date} · {done} di {total} risposte",
+          "submitted": "Consegnato il {date}"
+        },
+        "changed": "Risposte modificate dopo la consegna ({date})",
+        "send": "Invia il questionario",
+        "sendAgain": "Invia di nuovo",
+        "sent": "Inviato a {n} persone.",
+        "sentAgain": "Inviato di nuovo a {n} persone.",
+        "open": "Apri le risposte",
+        "filesLink": "Risposte al questionario",
+        "errors": {
+          "noPerson": "Aggiungi prima una persona del cliente.",
+          "tooMany": "Troppi inviti in questo momento. Riprova più tardi.",
+          "failed": "Impossibile inviare il questionario. Riprova.",
+          "failedAgain": "Impossibile inviarlo di nuovo. Riprova.",
+          "loadFailed": "Impossibile caricare il questionario."
+        },
+        "booking": {
+          "label": "Link di prenotazione per la chiamata di avvio",
+          "hint": "Mostrato al cliente dopo la consegna. Inizia con https://",
+          "save": "Salva il link",
+          "saved": "Salvato",
+          "invalid": "Inserisci un link che inizia con https://",
+          "failed": "Impossibile salvare il link."
+        }
+      },
+      "answers": {
+        "title": "Risposte al questionario",
+        "back": "Torna al brand",
+        "unsent": "Il questionario non è ancora stato inviato.",
+        "of": "{done} di {total} risposte",
+        "submitted": "Consegnato il {date}",
+        "submittedBy": "Consegnato il {date} da {name}",
+        "changed": "Risposte modificate dopo la consegna ({date})",
+        "answeredBy": "Risposto da {name}",
+        "former": "Un ex contatto del cliente",
+        "status": {
+          "answered": "Risposta data",
+          "skipped": "Saltata (facoltativa)",
+          "missing": "Senza risposta"
+        },
+        "download": "Scarica",
+        "downloadFailed": "Impossibile scaricare il file."
+      },
+      "usps": {
+        "wave": "Ondata",
+        "pick": "Scegli un'ondata",
+        "noWaves": "Questo brand non ha ancora ondate.",
+        "run": "Usa come USP iniziali",
+        "added": "{n} aggiunte.",
+        "addedSkipped": "{added} aggiunte, {skipped} non aggiunte: {why}.",
+        "none": "Il questionario non contiene ancora USP.",
+        "failed": "Impossibile aggiungere le USP.",
+        "reason": {
+          "cap": "l'ondata ne ha già {max}",
+          "already_there": "già nell'ondata",
+          "no_title": "nessun titolo",
+          "title_too_long": "titolo troppo lungo",
+          "explainer_too_long": "spiegazione troppo lunga"
+        }
       }
     }
   },

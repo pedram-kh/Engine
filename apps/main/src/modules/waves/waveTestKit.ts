@@ -111,6 +111,8 @@ export interface MountKitOptions {
   portal?: boolean
   /** PL-6.1: `features.handoff`. Left out the key is absent. */
   handoff?: boolean
+  /** PL-6X.1: `features.client_onboarding`. Left out the key is absent. */
+  clientOnboarding?: boolean
   route?: string
 }
 
@@ -141,6 +143,9 @@ export async function mountWithApp(
                 : { creators_scripts: options.creatorsScripts }),
               ...(options.portal === undefined ? {} : { portal: options.portal }),
               ...(options.handoff === undefined ? {} : { handoff: options.handoff }),
+              ...(options.clientOnboarding === undefined
+                ? {}
+                : { client_onboarding: options.clientOnboarding }),
             },
     },
   } as never
@@ -152,6 +157,7 @@ export async function mountWithApp(
       { path: '/brands', name: 'brands.list', component: page },
       { path: '/brands/:ulid', name: 'brands.detail', component: page },
       { path: '/brands/:ulid/edit', name: 'brands.edit', component: page },
+      { path: '/brands/:ulid/questionnaire', name: 'brands.questionnaire', component: page },
       { path: '/brands/:ulid/waves/:waveUlid', name: 'waves.detail', component: page },
       { path: '/campaigns/:ulid', name: 'campaigns.detail', component: page },
       { path: '/brands/:ulid/waves/:waveUlid/strategy', name: 'strategy.index', component: page },

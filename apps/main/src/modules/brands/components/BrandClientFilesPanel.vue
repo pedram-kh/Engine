@@ -9,11 +9,28 @@
  */
 import { formatDateTime, formatFileSize } from '@catalyst/api-client'
 import type { BrandFileResource } from '@catalyst/api-client'
-import { onMounted, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { RouterLink } from 'vue-router'
+
+import { useAuthStore } from '@/modules/auth/stores/useAuthStore'
 
 import { brandFilesApi } from '../api/brandFiles.api'
 import BrandFileUploadDialog from './BrandFileUploadDialog.vue'
+
+// PL-6X.1: with client onboarding on, the questionnaire's answers (and the files the client sent with them) are one click from here.
+// A zero-or-one list: with the flag off nothing is added, not even a comment node.
+const authStore = useAuthStore()
+const answersLink = computed<number[]>(() => {
+  const f = authStore.user?.attributes.features
+  return f?.client_onboarding === true &&
+    f.portal === true &&
+    f.waves === true &&
+    f.strategy === true &&
+    f.creators_scripts === true
+    ? [1]
+    : []
+})
 
 const props = defineProps<{
   agencyId: string
@@ -115,6 +132,17 @@ defineExpose({ load })
         {{ t('app.brandFiles.upload') }}
       </v-btn>
     </div>
+
+    <p
+      v-for="n in answersLink"
+      :key="n"
+      class="text-body-2 mb-3"
+      data-test="brand-files-answers-link"
+    >
+      <RouterLink :to="{ name: 'brands.questionnaire', params: { ulid: brandId } }">{{
+        t('app.questionnaire.panel.filesLink')
+      }}</RouterLink>
+    </p>
 
     <div
       v-if="canWrite"

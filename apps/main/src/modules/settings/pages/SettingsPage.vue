@@ -27,6 +27,22 @@ const blacklistNotificationPolicy = ref<boolean>(false)
 // their absence is the flag: with it off the form has no extra node (a zero-or-one list, not a `v-if`).
 const handoffRule = ref<{ ack: number; film: number; upload: number } | null>(null)
 const ruleItems = computed<number[]>(() => (handoffRule.value === null ? [] : [1]))
+// PL-6X.1: the client-facing details the questionnaire shows (Meta partner ID, design contact). The server sends both keys only with client
+// onboarding on, so their absence is the flag: a zero-or-one list, never a `v-if`, leaves the form untouched with the flag off.
+const clientDetails = ref<{ partner: string; design: string } | null>(null)
+const clientItems = computed<number[]>(() => (clientDetails.value === null ? [] : [1]))
+const partnerInvalid = computed(
+  () =>
+    clientDetails.value !== null &&
+    clientDetails.value.partner.trim() !== '' &&
+    !/^[0-9]{5,24}$/.test(clientDetails.value.partner.trim()),
+)
+const designInvalid = computed(
+  () =>
+    clientDetails.value !== null &&
+    clientDetails.value.design.trim() !== '' &&
+    !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(clientDetails.value.design.trim()),
+)
 const loading = ref(true)
 const saving = ref(false)
 const loadError = ref<string | null>(null)
@@ -58,6 +74,10 @@ async function loadSettings(): Promise<void> {
     defaultLanguage.value = res.data.attributes.default_language
     blacklistNotificationPolicy.value = res.data.attributes.blacklist_notification_policy
     const a = res.data.attributes
+    clientDetails.value =
+      a.meta_partner_id === undefined && a.design_contact_email === undefined
+        ? null
+        : { partner: a.meta_partner_id ?? '', design: a.design_contact_email ?? '' }
     handoffRule.value =
       a.handoff_ack_working_days === undefined ||
       a.handoff_film_days_before === undefined ||
@@ -78,6 +98,7 @@ async function loadSettings(): Promise<void> {
 async function onSave(): Promise<void> {
   const agencyId = currentAgencyId.value
   if (agencyId === null || !isAdmin.value) return
+  if (partnerInvalid.value || designInvalid.value) return
 
   saving.value = true
   saveError.value = null
@@ -87,6 +108,14 @@ async function onSave(): Promise<void> {
       default_currency: defaultCurrency.value,
       default_language: defaultLanguage.value,
       blacklist_notification_policy: blacklistNotificationPolicy.value,
+      ...(clientDetails.value === null
+        ? {}
+        : {
+            meta_partner_id:
+              clientDetails.value.partner.trim() === '' ? null : clientDetails.value.partner.trim(),
+            design_contact_email:
+              clientDetails.value.design.trim() === '' ? null : clientDetails.value.design.trim(),
+          }),
       ...(handoffRule.value === null
         ? {}
         : {
@@ -220,6 +249,39 @@ onMounted(loadSettings)
               hide-details
               class="flex-1-1"
               data-test="settings-handoff-upload"
+            />
+          </div>
+        </section>
+
+        <section v-for="n in clientItems" :key="n" class="mb-4" data-test="settings-client">
+          <h3 class="text-subtitle-2 mb-1">{{ t('app.settings.client.title') }}</h3>
+          <p class="agency-field__text mb-3">{{ t('app.settings.client.hint') }}</p>
+          <div v-if="clientDetails" class="d-flex flex-wrap ga-3">
+            <v-text-field
+              v-model="clientDetails.partner"
+              inputmode="numeric"
+              maxlength="24"
+              :label="t('app.settings.client.metaPartner')"
+              :hint="t('app.settings.client.metaPartnerHint')"
+              persistent-hint
+              :error-messages="partnerInvalid ? [t('app.settings.client.invalidPartner')] : []"
+              :readonly="!isAdmin"
+              :disabled="!isAdmin"
+              class="flex-1-1"
+              data-test="settings-meta-partner"
+            />
+            <v-text-field
+              v-model="clientDetails.design"
+              type="email"
+              maxlength="320"
+              :label="t('app.settings.client.designContact')"
+              :hint="t('app.settings.client.designContactHint')"
+              persistent-hint
+              :error-messages="designInvalid ? [t('app.settings.client.invalidEmail')] : []"
+              :readonly="!isAdmin"
+              :disabled="!isAdmin"
+              class="flex-1-1"
+              data-test="settings-design-contact"
             />
           </div>
         </section>

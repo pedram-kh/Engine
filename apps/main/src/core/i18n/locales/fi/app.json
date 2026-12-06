@@ -1430,6 +1430,16 @@
         "upload": "Lataa viimeistään",
         "workingDays": "työpäivää",
         "daysBefore": "päivää ennen julkaisua"
+      },
+      "client": {
+        "title": "Asiakasportaali",
+        "hint": "Näytetään asiakkaillesi perehdytyskyselyssä.",
+        "metaPartner": "Metan kumppanitunnus",
+        "metaPartnerHint": "5–24 numeroa.",
+        "designContact": "Suunnitteluyhteyshenkilön sähköposti",
+        "designContactHint": "Asiakkaita pyydetään jakamaan Figma-tiedostot tähän osoitteeseen.",
+        "invalidPartner": "Käytä 5–24 numeroa.",
+        "invalidEmail": "Anna kelvollinen sähköpostiosoite."
       }
     },
     "files": {
@@ -1781,7 +1791,7 @@
         "success": "{name} lähetetty."
       },
       "errors": {
-        "tooLarge": "{name} on suurempi kuin 100 Mt.",
+        "tooLarge": "{name} on suurempi kuin {mb} Mt.",
         "unsupported": "{name} ei ole tuettu tiedostotyyppi.",
         "uploadFailed": "Tiedoston {name} lähettäminen epäonnistui. Yritä uudelleen.",
         "loadFailed": "Asiakkaan tiedostojen lataaminen epäonnistui.",
@@ -3105,6 +3115,73 @@
         "button": "Esikatsele asiakkaana",
         "back": "Takaisin strategiaan",
         "banner": "Tämä on esikatselu siitä, mitä brändin ihmiset näkevät. Mitään, mitä teet täällä, ei tallenneta."
+      }
+    },
+    "questionnaire": {
+      "panel": {
+        "title": "Perehdytyskysely",
+        "state": {
+          "unsent": "Ei vielä lähetetty",
+          "open": "Lähetetty {date} · {done}/{total} vastattu",
+          "submitted": "Lähetetty takaisin {date}"
+        },
+        "changed": "Vastauksia muutettu lähettämisen jälkeen ({date})",
+        "send": "Lähetä kysely",
+        "sendAgain": "Lähetä uudelleen",
+        "sent": "Lähetetty {n} henkilölle.",
+        "sentAgain": "Lähetetty uudelleen {n} henkilölle.",
+        "open": "Avaa vastaukset",
+        "filesLink": "Kyselyn vastaukset",
+        "errors": {
+          "noPerson": "Lisää ensin asiakkaan yhteyshenkilö.",
+          "tooMany": "Liian monta kutsua juuri nyt. Yritä myöhemmin uudelleen.",
+          "failed": "Kyselyä ei voitu lähettää. Yritä uudelleen.",
+          "failedAgain": "Uudelleenlähetys ei onnistunut. Yritä uudelleen.",
+          "loadFailed": "Kyselyä ei voitu ladata."
+        },
+        "booking": {
+          "label": "Varauslinkki aloituspuheluun",
+          "hint": "Näytetään asiakkaalle lähettämisen jälkeen. Alkaa merkeillä https://",
+          "save": "Tallenna linkki",
+          "saved": "Tallennettu",
+          "invalid": "Anna linkki, joka alkaa merkeillä https://",
+          "failed": "Linkkiä ei voitu tallentaa."
+        }
+      },
+      "answers": {
+        "title": "Kyselyn vastaukset",
+        "back": "Takaisin brändiin",
+        "unsent": "Kyselyä ei ole vielä lähetetty.",
+        "of": "{done}/{total} vastattu",
+        "submitted": "Lähetetty takaisin {date}",
+        "submittedBy": "Lähetetty takaisin {date}, lähettäjä {name}",
+        "changed": "Vastauksia muutettu lähettämisen jälkeen ({date})",
+        "answeredBy": "Vastannut {name}",
+        "former": "Entinen asiakkaan yhteyshenkilö",
+        "status": {
+          "answered": "Vastattu",
+          "skipped": "Ohitettu (valinnainen)",
+          "missing": "Vastaamatta"
+        },
+        "download": "Lataa",
+        "downloadFailed": "Tiedostoa ei voitu ladata."
+      },
+      "usps": {
+        "wave": "Aalto",
+        "pick": "Valitse aalto",
+        "noWaves": "Tällä brändillä ei ole vielä aaltoja.",
+        "run": "Käytä aloitus-USP:inä",
+        "added": "{n} lisätty.",
+        "addedSkipped": "{added} lisätty, {skipped} ei lisätty: {why}.",
+        "none": "Kyselyssä ei ole vielä USP:itä.",
+        "failed": "USP:itä ei voitu lisätä.",
+        "reason": {
+          "cap": "aallossa on jo {max}",
+          "already_there": "on jo aallossa",
+          "no_title": "ei otsikkoa",
+          "title_too_long": "otsikko liian pitkä",
+          "explainer_too_long": "selitys liian pitkä"
+        }
       }
     }
   },

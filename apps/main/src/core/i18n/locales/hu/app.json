@@ -1430,6 +1430,16 @@
         "upload": "Feltöltés eddig",
         "workingDays": "munkanap",
         "daysBefore": "nappal az indulás előtt"
+      },
+      "client": {
+        "title": "Ügyfélportál",
+        "hint": "Az ügyfelei látják a bevezető kérdőívben.",
+        "metaPartner": "Meta-partnerazonosító",
+        "metaPartnerHint": "5–24 számjegy.",
+        "designContact": "A design kapcsolattartó e-mail-címe",
+        "designContactHint": "Az ügyfelektől azt kérjük, hogy erre a címre osszák meg a Figma-fájlokat.",
+        "invalidPartner": "Használjon 5–24 számjegyet.",
+        "invalidEmail": "Adjon meg érvényes e-mail-címet."
       }
     },
     "files": {
@@ -1781,7 +1791,7 @@
         "success": "A(z) {name} feltöltve."
       },
       "errors": {
-        "tooLarge": "A(z) {name} nagyobb 100 MB-nál.",
+        "tooLarge": "A(z) {name} nagyobb {mb} MB-nál.",
         "unsupported": "A(z) {name} nem támogatott fájltípus.",
         "uploadFailed": "A(z) {name} feltöltése nem sikerült. Próbálja újra.",
         "loadFailed": "Az ügyfélfájlok betöltése nem sikerült.",
@@ -3105,6 +3115,73 @@
         "button": "Előnézet ügyfélként",
         "back": "Vissza a stratégiához",
         "banner": "Ez annak az előnézete, amit a márka emberei látnak. Semmit sem rögzítünk abból, amit itt csinálsz."
+      }
+    },
+    "questionnaire": {
+      "panel": {
+        "title": "Bevezető kérdőív",
+        "state": {
+          "unsent": "Még nincs elküldve",
+          "open": "Elküldve: {date} · {done}/{total} megválaszolva",
+          "submitted": "Beküldve: {date}"
+        },
+        "changed": "A válaszok a beküldés óta változtak ({date})",
+        "send": "Kérdőív küldése",
+        "sendAgain": "Küldés újra",
+        "sent": "Elküldve {n} embernek.",
+        "sentAgain": "Újra elküldve {n} embernek.",
+        "open": "Válaszok megnyitása",
+        "filesLink": "A kérdőív válaszai",
+        "errors": {
+          "noPerson": "Előbb adjon hozzá egy ügyfélszemélyt.",
+          "tooMany": "Jelenleg túl sok a meghívó. Próbálja később.",
+          "failed": "A kérdőívet nem sikerült elküldeni. Próbálja újra.",
+          "failedAgain": "Az újraküldés nem sikerült. Próbálja újra.",
+          "loadFailed": "A kérdőívet nem sikerült betölteni."
+        },
+        "booking": {
+          "label": "Foglalási link az indító beszélgetéshez",
+          "hint": "A beküldés után jelenik meg az ügyfélnek. Ezzel kezdődik: https://",
+          "save": "Link mentése",
+          "saved": "Mentve",
+          "invalid": "Adjon meg olyan linket, amely https-sel kezdődik.",
+          "failed": "A linket nem sikerült menteni."
+        }
+      },
+      "answers": {
+        "title": "A kérdőív válaszai",
+        "back": "Vissza a márkához",
+        "unsent": "A kérdőívet még nem küldték el.",
+        "of": "{done}/{total} megválaszolva",
+        "submitted": "Beküldve: {date}",
+        "submittedBy": "Beküldve: {date}, beküldte: {name}",
+        "changed": "A válaszok a beküldés óta változtak ({date})",
+        "answeredBy": "Válaszolt: {name}",
+        "former": "Egykori ügyfélkapcsolat",
+        "status": {
+          "answered": "Megválaszolva",
+          "skipped": "Kihagyva (nem kötelező)",
+          "missing": "Megválaszolatlan"
+        },
+        "download": "Letöltés",
+        "downloadFailed": "A fájlt nem sikerült letölteni."
+      },
+      "usps": {
+        "wave": "Hullám",
+        "pick": "Válasszon hullámot",
+        "noWaves": "Ennek a márkának még nincs hulláma.",
+        "run": "Használat kezdő USP-ként",
+        "added": "{n} hozzáadva.",
+        "addedSkipped": "{added} hozzáadva, {skipped} nem lett hozzáadva: {why}.",
+        "none": "A kérdőívben még nincs USP.",
+        "failed": "Az USP-ket nem sikerült hozzáadni.",
+        "reason": {
+          "cap": "a hullámban már {max} van",
+          "already_there": "már a hullámban van",
+          "no_title": "nincs cím",
+          "title_too_long": "a cím túl hosszú",
+          "explainer_too_long": "a magyarázat túl hosszú"
+        }
       }
     }
   },

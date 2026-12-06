@@ -1430,6 +1430,16 @@
         "upload": "Naloži do",
         "workingDays": "delovnih dni",
         "daysBefore": "dni pred objavo"
+      },
+      "client": {
+        "title": "Portal za stranke",
+        "hint": "Prikazano vašim strankam v uvodnem vprašalniku.",
+        "metaPartner": "ID partnerja Meta",
+        "metaPartnerHint": "Od 5 do 24 številk.",
+        "designContact": "E-pošta stika za oblikovanje",
+        "designContactHint": "Stranke prosimo, naj datoteke Figma delijo na ta naslov.",
+        "invalidPartner": "Uporabite od 5 do 24 številk.",
+        "invalidEmail": "Vnesite veljaven e-poštni naslov."
       }
     },
     "files": {
@@ -1781,7 +1791,7 @@
         "success": "Datoteka {name} je naložena."
       },
       "errors": {
-        "tooLarge": "Datoteka {name} je večja od 100 MB.",
+        "tooLarge": "Datoteka {name} je večja od {mb} MB.",
         "unsupported": "Datoteka {name} ni podprte vrste.",
         "uploadFailed": "Datoteke {name} ni bilo mogoče naložiti. Poskusite znova.",
         "loadFailed": "Datotek stranke ni bilo mogoče naložiti.",
@@ -3105,6 +3115,73 @@
         "button": "Predogled kot stranka",
         "back": "Nazaj na strategijo",
         "banner": "To je predogled tega, kar vidijo osebe blagovne znamke. Nič, kar tu narediš, se ne beleži."
+      }
+    },
+    "questionnaire": {
+      "panel": {
+        "title": "Uvodni vprašalnik",
+        "state": {
+          "unsent": "Še ni poslano",
+          "open": "Poslano {date} · odgovorjeno {done} od {total}",
+          "submitted": "Oddano {date}"
+        },
+        "changed": "Odgovori spremenjeni po oddaji ({date})",
+        "send": "Pošlji vprašalnik",
+        "sendAgain": "Pošlji znova",
+        "sent": "Poslano {n} osebam.",
+        "sentAgain": "Znova poslano {n} osebam.",
+        "open": "Odpri odgovore",
+        "filesLink": "Odgovori na vprašalnik",
+        "errors": {
+          "noPerson": "Najprej dodajte osebo na strani stranke.",
+          "tooMany": "Trenutno je preveč vabil. Poskusite pozneje.",
+          "failed": "Vprašalnika ni bilo mogoče poslati. Poskusite znova.",
+          "failedAgain": "Znova ga ni bilo mogoče poslati. Poskusite znova.",
+          "loadFailed": "Vprašalnika ni bilo mogoče naložiti."
+        },
+        "booking": {
+          "label": "Povezava za rezervacijo uvodnega klica",
+          "hint": "Stranki se prikaže po oddaji. Se začne s https://",
+          "save": "Shrani povezavo",
+          "saved": "Shranjeno",
+          "invalid": "Vnesite povezavo, ki se začne s https://",
+          "failed": "Povezave ni bilo mogoče shraniti."
+        }
+      },
+      "answers": {
+        "title": "Odgovori na vprašalnik",
+        "back": "Nazaj na blagovno znamko",
+        "unsent": "Vprašalnik še ni bil poslan.",
+        "of": "odgovorjeno {done} od {total}",
+        "submitted": "Oddano {date}",
+        "submittedBy": "Oddano {date}, oddal(a) {name}",
+        "changed": "Odgovori spremenjeni po oddaji ({date})",
+        "answeredBy": "Odgovoril(a): {name}",
+        "former": "Nekdanji stik stranke",
+        "status": {
+          "answered": "Odgovorjeno",
+          "skipped": "Preskočeno (neobvezno)",
+          "missing": "Brez odgovora"
+        },
+        "download": "Prenesi",
+        "downloadFailed": "Datoteke ni bilo mogoče prenesti."
+      },
+      "usps": {
+        "wave": "Val",
+        "pick": "Izberite val",
+        "noWaves": "Ta blagovna znamka še nima valov.",
+        "run": "Uporabi kot začetne USP",
+        "added": "Dodano: {n}.",
+        "addedSkipped": "Dodano: {added}, ni dodano: {skipped} – {why}.",
+        "none": "Vprašalnik še nima USP.",
+        "failed": "USP ni bilo mogoče dodati.",
+        "reason": {
+          "cap": "val jih že ima {max}",
+          "already_there": "je že v valu",
+          "no_title": "ni naslova",
+          "title_too_long": "naslov je predolg",
+          "explainer_too_long": "razlaga je predolga"
+        }
       }
     }
   },

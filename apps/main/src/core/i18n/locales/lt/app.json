@@ -1430,6 +1430,16 @@
         "upload": "Įkelti iki",
         "workingDays": "darbo dienas",
         "daysBefore": "dienas prieš paleidimą"
+      },
+      "client": {
+        "title": "Klientų portalas",
+        "hint": "Rodoma jūsų klientams pradinėje anketoje.",
+        "metaPartner": "Meta partnerio ID",
+        "metaPartnerHint": "Nuo 5 iki 24 skaitmenų.",
+        "designContact": "Dizaino kontakto el. paštas",
+        "designContactHint": "Klientų prašoma dalytis Figma failais šiuo adresu.",
+        "invalidPartner": "Naudokite nuo 5 iki 24 skaitmenų.",
+        "invalidEmail": "Įveskite galiojantį el. pašto adresą."
       }
     },
     "files": {
@@ -1781,7 +1791,7 @@
         "success": "{name} įkeltas."
       },
       "errors": {
-        "tooLarge": "{name} didesnis nei 100 MB.",
+        "tooLarge": "{name} didesnis nei {mb} MB.",
         "unsupported": "{name} nėra palaikomo tipo failas.",
         "uploadFailed": "Nepavyko įkelti {name}. Bandykite dar kartą.",
         "loadFailed": "Nepavyko įkelti kliento failų.",
@@ -3105,6 +3115,73 @@
         "button": "Peržiūra kaip klientas",
         "back": "Atgal į strategiją",
         "banner": "Tai peržiūra, ką mato prekės ženklo žmonės. Nieko, ką čia darote, neįrašoma."
+      }
+    },
+    "questionnaire": {
+      "panel": {
+        "title": "Pradinė anketa",
+        "state": {
+          "unsent": "Dar neišsiųsta",
+          "open": "Išsiųsta {date} · atsakyta į {done} iš {total}",
+          "submitted": "Pateikta {date}"
+        },
+        "changed": "Atsakymai pakeisti po pateikimo ({date})",
+        "send": "Siųsti anketą",
+        "sendAgain": "Siųsti dar kartą",
+        "sent": "Išsiųsta {n} žmonėms.",
+        "sentAgain": "Dar kartą išsiųsta {n} žmonėms.",
+        "open": "Atidaryti atsakymus",
+        "filesLink": "Anketos atsakymai",
+        "errors": {
+          "noPerson": "Pirmiausia pridėkite kliento kontaktą.",
+          "tooMany": "Šiuo metu per daug kvietimų. Bandykite vėliau.",
+          "failed": "Anketos nepavyko išsiųsti. Bandykite dar kartą.",
+          "failedAgain": "Dar kartą išsiųsti nepavyko. Bandykite dar kartą.",
+          "loadFailed": "Anketos nepavyko įkelti."
+        },
+        "booking": {
+          "label": "Rezervacijos nuoroda pradiniam pokalbiui",
+          "hint": "Rodoma klientui po pateikimo. Prasideda https://",
+          "save": "Išsaugoti nuorodą",
+          "saved": "Išsaugota",
+          "invalid": "Įveskite nuorodą, prasidedančią https://",
+          "failed": "Nuorodos nepavyko išsaugoti."
+        }
+      },
+      "answers": {
+        "title": "Anketos atsakymai",
+        "back": "Atgal į prekės ženklą",
+        "unsent": "Anketa dar neišsiųsta.",
+        "of": "atsakyta į {done} iš {total}",
+        "submitted": "Pateikta {date}",
+        "submittedBy": "Pateikta {date}, pateikė {name}",
+        "changed": "Atsakymai pakeisti po pateikimo ({date})",
+        "answeredBy": "Atsakė: {name}",
+        "former": "Buvęs kliento kontaktas",
+        "status": {
+          "answered": "Atsakyta",
+          "skipped": "Praleista (neprivaloma)",
+          "missing": "Neatsakyta"
+        },
+        "download": "Atsisiųsti",
+        "downloadFailed": "Failo nepavyko atsisiųsti."
+      },
+      "usps": {
+        "wave": "Banga",
+        "pick": "Pasirinkite bangą",
+        "noWaves": "Šis prekės ženklas dar neturi bangų.",
+        "run": "Naudoti kaip pradinius USP",
+        "added": "Pridėta: {n}.",
+        "addedSkipped": "Pridėta: {added}, nepridėta: {skipped} – {why}.",
+        "none": "Anketoje dar nėra USP.",
+        "failed": "USP nepavyko pridėti.",
+        "reason": {
+          "cap": "bangoje jau yra {max}",
+          "already_there": "jau yra bangoje",
+          "no_title": "nėra pavadinimo",
+          "title_too_long": "pavadinimas per ilgas",
+          "explainer_too_long": "paaiškinimas per ilgas"
+        }
       }
     }
   },

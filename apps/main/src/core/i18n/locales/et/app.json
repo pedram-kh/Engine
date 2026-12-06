@@ -1430,6 +1430,16 @@
         "upload": "Lae üles hiljemalt",
         "workingDays": "tööpäeva",
         "daysBefore": "päeva enne avaldamist"
+      },
+      "client": {
+        "title": "Kliendiportaal",
+        "hint": "Kuvatakse teie klientidele sisseastumisküsimustikus.",
+        "metaPartner": "Meta partneri ID",
+        "metaPartnerHint": "5 kuni 24 numbrit.",
+        "designContact": "Disainikontakti e-post",
+        "designContactHint": "Kliente palutakse jagada Figma faile sellele aadressile.",
+        "invalidPartner": "Kasuta 5 kuni 24 numbrit.",
+        "invalidEmail": "Sisesta kehtiv e-posti aadress."
       }
     },
     "files": {
@@ -1781,7 +1791,7 @@
         "success": "Fail {name} on üles laaditud."
       },
       "errors": {
-        "tooLarge": "Fail {name} on suurem kui 100 MB.",
+        "tooLarge": "Fail {name} on suurem kui {mb} MB.",
         "unsupported": "Fail {name} ei ole toetatud failitüüp.",
         "uploadFailed": "Faili {name} ei õnnestunud üles laadida. Proovige uuesti.",
         "loadFailed": "Kliendi failide laadimine ebaõnnestus.",
@@ -3105,6 +3115,73 @@
         "button": "Eelvaade kliendina",
         "back": "Tagasi strateegiasse",
         "banner": "See on eelvaade sellest, mida kaubamärgi inimesed näevad. Midagi, mida siin teed, ei salvestata."
+      }
+    },
+    "questionnaire": {
+      "panel": {
+        "title": "Sisseastumisküsimustik",
+        "state": {
+          "unsent": "Veel saatmata",
+          "open": "Saadetud {date} · vastatud {done}/{total}",
+          "submitted": "Esitatud {date}"
+        },
+        "changed": "Vastuseid muudeti pärast esitamist ({date})",
+        "send": "Saada küsimustik",
+        "sendAgain": "Saada uuesti",
+        "sent": "Saadetud {n} inimesele.",
+        "sentAgain": "Uuesti saadetud {n} inimesele.",
+        "open": "Ava vastused",
+        "filesLink": "Küsimustiku vastused",
+        "errors": {
+          "noPerson": "Lisa kõigepealt kliendi kontaktisik.",
+          "tooMany": "Praegu on liiga palju kutseid. Proovi hiljem uuesti.",
+          "failed": "Küsimustikku ei saanud saata. Proovi uuesti.",
+          "failedAgain": "Uuesti saatmine ebaõnnestus. Proovi uuesti.",
+          "loadFailed": "Küsimustikku ei saanud laadida."
+        },
+        "booking": {
+          "label": "Broneerimislink käivituskõnele",
+          "hint": "Kuvatakse kliendile pärast esitamist. Algab https://",
+          "save": "Salvesta link",
+          "saved": "Salvestatud",
+          "invalid": "Sisesta link, mis algab https://",
+          "failed": "Linki ei saanud salvestada."
+        }
+      },
+      "answers": {
+        "title": "Küsimustiku vastused",
+        "back": "Tagasi brändi juurde",
+        "unsent": "Küsimustikku pole veel saadetud.",
+        "of": "vastatud {done}/{total}",
+        "submitted": "Esitatud {date}",
+        "submittedBy": "Esitatud {date}, esitaja {name}",
+        "changed": "Vastuseid muudeti pärast esitamist ({date})",
+        "answeredBy": "Vastaja: {name}",
+        "former": "Endine kliendikontakt",
+        "status": {
+          "answered": "Vastatud",
+          "skipped": "Vahele jäetud (valikuline)",
+          "missing": "Vastamata"
+        },
+        "download": "Laadi alla",
+        "downloadFailed": "Faili ei saanud alla laadida."
+      },
+      "usps": {
+        "wave": "Laine",
+        "pick": "Vali laine",
+        "noWaves": "Sellel brändil pole veel laineid.",
+        "run": "Kasuta algsete USP-dena",
+        "added": "Lisatud: {n}.",
+        "addedSkipped": "Lisatud: {added}, lisamata: {skipped} – {why}.",
+        "none": "Küsimustikus pole veel USP-sid.",
+        "failed": "USP-sid ei saanud lisada.",
+        "reason": {
+          "cap": "lainel on juba {max}",
+          "already_there": "on juba lainel",
+          "no_title": "pealkiri puudub",
+          "title_too_long": "pealkiri on liiga pikk",
+          "explainer_too_long": "selgitus on liiga pikk"
+        }
       }
     }
   },

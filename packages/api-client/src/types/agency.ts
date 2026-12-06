@@ -979,6 +979,9 @@ export interface AgencySettingsAttributes {
   handoff_ack_working_days?: number
   handoff_film_days_before?: number
   handoff_upload_days_before?: number
+  /** PL-6X.1: present only with client onboarding on (all its flags); `null` when not set. */
+  meta_partner_id?: string | null
+  design_contact_email?: string | null
 }
 
 export interface AgencySettingsResource {
@@ -998,6 +1001,8 @@ export interface UpdateAgencySettingsPayload {
   handoff_ack_working_days?: number
   handoff_film_days_before?: number
   handoff_upload_days_before?: number
+  meta_partner_id?: string | null
+  design_contact_email?: string | null
 }
 
 // ---------------------------------------------------------------------------

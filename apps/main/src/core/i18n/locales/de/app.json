@@ -1430,6 +1430,16 @@
         "upload": "Hochladen bis",
         "workingDays": "Werktagen",
         "daysBefore": "Tage vor dem Start"
+      },
+      "client": {
+        "title": "Kundenportal",
+        "hint": "Wird Ihren Kunden im Onboarding-Fragebogen angezeigt.",
+        "metaPartner": "Meta-Partner-ID",
+        "metaPartnerHint": "5 bis 24 Ziffern.",
+        "designContact": "E-Mail des Design-Kontakts",
+        "designContactHint": "Kunden sollen Figma-Dateien mit dieser Adresse teilen.",
+        "invalidPartner": "Verwenden Sie 5 bis 24 Ziffern.",
+        "invalidEmail": "Geben Sie eine gültige E-Mail-Adresse ein."
       }
     },
     "files": {
@@ -1781,7 +1791,7 @@
         "success": "{name} wurde hochgeladen."
       },
       "errors": {
-        "tooLarge": "{name} ist größer als 100 MB.",
+        "tooLarge": "{name} ist größer als {mb} MB.",
         "unsupported": "{name} ist kein unterstützter Dateityp.",
         "uploadFailed": "{name} konnte nicht hochgeladen werden. Versuchen Sie es erneut.",
         "loadFailed": "Die Kundendateien konnten nicht geladen werden.",
@@ -3105,6 +3115,73 @@
         "button": "Als Kunde ansehen",
         "back": "Zurück zur Strategie",
         "banner": "Das ist eine Vorschau darauf, was die Personen der Marke sehen. Nichts, was du hier tust, wird aufgezeichnet."
+      }
+    },
+    "questionnaire": {
+      "panel": {
+        "title": "Onboarding-Fragebogen",
+        "state": {
+          "unsent": "Noch nicht gesendet",
+          "open": "Gesendet am {date} · {done} von {total} beantwortet",
+          "submitted": "Abgesendet am {date}"
+        },
+        "changed": "Antworten seit dem Absenden geändert ({date})",
+        "send": "Fragebogen senden",
+        "sendAgain": "Erneut senden",
+        "sent": "An {n} Personen gesendet.",
+        "sentAgain": "Erneut an {n} Personen gesendet.",
+        "open": "Antworten öffnen",
+        "filesLink": "Antworten des Fragebogens",
+        "errors": {
+          "noPerson": "Fügen Sie zuerst eine Kundenperson hinzu.",
+          "tooMany": "Gerade zu viele Einladungen. Versuchen Sie es später erneut.",
+          "failed": "Der Fragebogen konnte nicht gesendet werden. Versuchen Sie es erneut.",
+          "failedAgain": "Er konnte nicht erneut gesendet werden. Versuchen Sie es erneut.",
+          "loadFailed": "Der Fragebogen konnte nicht geladen werden."
+        },
+        "booking": {
+          "label": "Buchungslink für das Kick-off-Gespräch",
+          "hint": "Wird dem Kunden nach dem Absenden angezeigt. Beginnt mit https://",
+          "save": "Link speichern",
+          "saved": "Gespeichert",
+          "invalid": "Geben Sie einen Link ein, der mit https:// beginnt.",
+          "failed": "Der Link konnte nicht gespeichert werden."
+        }
+      },
+      "answers": {
+        "title": "Antworten des Fragebogens",
+        "back": "Zurück zur Marke",
+        "unsent": "Der Fragebogen wurde noch nicht gesendet.",
+        "of": "{done} von {total} beantwortet",
+        "submitted": "Abgesendet am {date}",
+        "submittedBy": "Abgesendet am {date} von {name}",
+        "changed": "Antworten seit dem Absenden geändert ({date})",
+        "answeredBy": "Beantwortet von {name}",
+        "former": "Ein früherer Kundenkontakt",
+        "status": {
+          "answered": "Beantwortet",
+          "skipped": "Übersprungen (optional)",
+          "missing": "Nicht beantwortet"
+        },
+        "download": "Herunterladen",
+        "downloadFailed": "Die Datei konnte nicht heruntergeladen werden."
+      },
+      "usps": {
+        "wave": "Welle",
+        "pick": "Welle wählen",
+        "noWaves": "Diese Marke hat noch keine Wellen.",
+        "run": "Als Start-USPs verwenden",
+        "added": "{n} hinzugefügt.",
+        "addedSkipped": "{added} hinzugefügt, {skipped} nicht hinzugefügt: {why}.",
+        "none": "Der Fragebogen enthält noch keine USPs.",
+        "failed": "Die USPs konnten nicht hinzugefügt werden.",
+        "reason": {
+          "cap": "die Welle hat bereits {max}",
+          "already_there": "schon in der Welle",
+          "no_title": "kein Titel",
+          "title_too_long": "Titel zu lang",
+          "explainer_too_long": "Erklärung zu lang"
+        }
       }
     }
   },
