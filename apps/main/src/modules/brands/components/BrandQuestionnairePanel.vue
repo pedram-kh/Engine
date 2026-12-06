@@ -9,7 +9,11 @@ import { computed, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { RouterLink } from 'vue-router'
 
-import { questionnaireApi, type QuestionnaireState } from '../api/questionnaire.api'
+import {
+  questionnaireApi,
+  type BrandContacts,
+  type QuestionnaireState,
+} from '../api/questionnaire.api'
 
 const props = defineProps<{ agencyId: string; brandId: string; canManage: boolean }>()
 const emit = defineEmits<{ state: [state: QuestionnaireState['state']] }>()
@@ -61,6 +65,7 @@ async function load(): Promise<void> {
     state.value = await questionnaireApi.show(props.agencyId, props.brandId)
     booking.value = state.value.booking_url ?? ''
     savedBooking.value = state.value.booking_url
+    syncContacts()
   } catch {
     loadFailed.value = true
   } finally {
@@ -101,6 +106,67 @@ async function send(): Promise<void> {
     }
   } finally {
     sending.value = false
+  }
+}
+
+// A8: the brand's own Meta partner ID and design contact e-mail; empty falls back to the agency's (named under the field).
+const partnerId = ref('')
+const designEmail = ref('')
+const savedContacts = ref<BrandContacts>({ meta_partner_id: null, design_contact_email: null })
+const contactsMessage = ref<{ kind: 'ok' | 'error'; text: string } | null>(null)
+const savingContacts = ref(false)
+function syncContacts(): void {
+  const s = state.value
+  savedContacts.value = {
+    meta_partner_id: s?.brand_meta_partner_id ?? null,
+    design_contact_email: s?.brand_design_contact_email ?? null,
+  }
+  partnerId.value = savedContacts.value.meta_partner_id ?? ''
+  designEmail.value = savedContacts.value.design_contact_email ?? ''
+}
+const contactsChanged = computed(
+  () =>
+    partnerId.value.trim() !== (savedContacts.value.meta_partner_id ?? '') ||
+    designEmail.value.trim() !== (savedContacts.value.design_contact_email ?? ''),
+)
+const partnerOk = computed(
+  () => /^[0-9]{5,24}$/.test(partnerId.value.trim()) || partnerId.value.trim() === '',
+)
+const emailOk = computed(
+  () =>
+    /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(designEmail.value.trim()) || designEmail.value.trim() === '',
+)
+/** What an empty field falls back to, said under it: the agency's value, or "nothing is shown". */
+function fallbackText(agencyValue: string | null | undefined): string {
+  return agencyValue
+    ? t('app.questionnaire.panel.contacts.usingAgency', { value: agencyValue })
+    : t('app.questionnaire.panel.contacts.usingNone')
+}
+async function saveContacts(): Promise<void> {
+  contactsMessage.value = null
+  if (!partnerOk.value) {
+    contactsMessage.value = { kind: 'error', text: t('app.settings.client.invalidPartner') }
+    return
+  }
+  if (!emailOk.value) {
+    contactsMessage.value = { kind: 'error', text: t('app.settings.client.invalidEmail') }
+    return
+  }
+  savingContacts.value = true
+  try {
+    savedContacts.value = await questionnaireApi.setContacts(props.agencyId, props.brandId, {
+      meta_partner_id: partnerId.value.trim() === '' ? null : partnerId.value.trim(),
+      design_contact_email: designEmail.value.trim() === '' ? null : designEmail.value.trim(),
+    })
+    partnerId.value = savedContacts.value.meta_partner_id ?? ''
+    designEmail.value = savedContacts.value.design_contact_email ?? ''
+    contactsMessage.value = { kind: 'ok', text: t('app.questionnaire.panel.contacts.saved') }
+    // the line under each field names what an empty value falls back to: load again so it is current
+    state.value = await questionnaireApi.show(props.agencyId, props.brandId)
+  } catch {
+    contactsMessage.value = { kind: 'error', text: t('app.questionnaire.panel.contacts.failed') }
+  } finally {
+    savingContacts.value = false
   }
 }
 
@@ -218,6 +284,55 @@ onMounted(load)
             :role="bookingMessage.kind === 'error' ? 'alert' : 'status'"
             data-test="questionnaire-booking-message"
             >{{ bookingMessage.text }}</span
+          >
+        </div>
+      </form>
+
+      <form
+        v-if="canManage"
+        class="mt-4"
+        novalidate
+        data-test="questionnaire-contacts"
+        @submit.prevent="saveContacts"
+      >
+        <v-text-field
+          v-model="partnerId"
+          density="compact"
+          inputmode="numeric"
+          :label="t('app.settings.client.metaPartner')"
+          :hint="`${t('app.settings.client.metaPartnerHint')} ${fallbackText(state?.agency_meta_partner_id)}`"
+          persistent-hint
+          maxlength="24"
+          data-test="questionnaire-partner-input"
+        />
+        <v-text-field
+          v-model="designEmail"
+          type="email"
+          density="compact"
+          class="mt-2"
+          :label="t('app.settings.client.designContact')"
+          :hint="`${t('app.settings.client.designContactHint')} ${fallbackText(state?.agency_design_contact_email)}`"
+          persistent-hint
+          maxlength="320"
+          data-test="questionnaire-design-input"
+        />
+        <div class="d-flex align-center ga-3 mt-2">
+          <v-btn
+            type="submit"
+            size="small"
+            variant="outlined"
+            :loading="savingContacts"
+            :disabled="!contactsChanged"
+            data-test="questionnaire-contacts-save"
+            >{{ t('app.questionnaire.panel.contacts.save') }}</v-btn
+          >
+          <span
+            v-if="contactsMessage"
+            class="text-body-2"
+            :class="contactsMessage.kind === 'error' ? 'text-error' : 'text-success'"
+            :role="contactsMessage.kind === 'error' ? 'alert' : 'status'"
+            data-test="questionnaire-contacts-message"
+            >{{ contactsMessage.text }}</span
           >
         </div>
       </form>

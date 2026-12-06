@@ -3156,6 +3156,13 @@
           "failedAgain": "Uuesti saatmine ebaõnnestus. Proovi uuesti.",
           "loadFailed": "Küsimustikku ei saanud laadida."
         },
+        "contacts": {
+          "usingAgency": "Tühjana kasutatakse agentuuri väärtust: {value}",
+          "usingNone": "Tühi: klient ei näe midagi.",
+          "save": "Salvesta",
+          "saved": "Salvestatud",
+          "failed": "Salvestamine ebaõnnestus."
+        },
         "booking": {
           "label": "Broneerimislink käivituskõnele",
           "hint": "Kuvatakse kliendile pärast esitamist. Algab https://",

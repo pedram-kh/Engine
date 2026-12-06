@@ -3156,6 +3156,13 @@
           "failedAgain": "Neizdevās nosūtīt vēlreiz. Mēģiniet vēlreiz.",
           "loadFailed": "Aptauju neizdevās ielādēt."
         },
+        "contacts": {
+          "usingAgency": "Ja tukšs, tiek izmantota aģentūras vērtība: {value}",
+          "usingNone": "Tukšs: klients neko neredz.",
+          "save": "Saglabāt",
+          "saved": "Saglabāts",
+          "failed": "Neizdevās saglabāt."
+        },
         "booking": {
           "label": "Rezervēšanas saite sākuma zvanam",
           "hint": "Klientam rāda pēc iesniegšanas. Sākas ar https://",

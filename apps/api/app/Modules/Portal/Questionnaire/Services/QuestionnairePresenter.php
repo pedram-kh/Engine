@@ -34,7 +34,7 @@ final class QuestionnairePresenter
     public static function build(?BrandQuestionnaire $q, Brand $brand, Agency $agency, ?ClientPerson $viewer): array
     {
         $agencySide = $viewer === null;
-        $settings = self::settings($brand, $agency);
+        $settings = self::settings($brand, $agency, $agencySide);
         if ($q === null) {
             return ['state' => 'unsent', 'definition_version' => QuestionnaireDefinition::VERSION, 'questions' => [], 'progress' => QuestionnaireProgress::compute([], []), 'sent_at' => null, 'submitted_at' => null, 'changed_after_submit_at' => null] + $settings;
         }
@@ -155,17 +155,34 @@ final class QuestionnairePresenter
      *
      * @return array<string, mixed>
      */
-    private static function settings(Brand $brand, Agency $agency): array
+    private static function settings(Brand $brand, Agency $agency, bool $agencySide = false): array
     {
         $s = is_array($agency->settings) ? $agency->settings : [];
-        $partner = $s['meta_partner_id'] ?? null;
-        $design = $s['design_contact_email'] ?? null;
-        $booking = BrandClientSetting::query()->where('brand_id', $brand->id)->value('booking_url');
+        $agencyPartner = self::text($s['meta_partner_id'] ?? null);
+        $agencyDesign = self::text($s['design_contact_email'] ?? null);
+        $row = BrandClientSetting::query()->where('brand_id', $brand->id)->first(['booking_url', 'meta_partner_id', 'design_contact_email']);
+        $ownPartner = self::text($row?->meta_partner_id);
+        $ownDesign = self::text($row?->design_contact_email);
 
-        return [
-            'meta_partner_id' => is_string($partner) && $partner !== '' ? $partner : null,
-            'design_contact_email' => is_string($design) && $design !== '' ? $design : null,
-            'booking_url' => is_string($booking) && $booking !== '' ? $booking : null,
+        // PL-6X.1 ruling A8: the brand's own value wins, an empty one falls back to the agency's, both empty is null (the page hides the block or the hint).
+        $out = [
+            'meta_partner_id' => $ownPartner ?? $agencyPartner,
+            'design_contact_email' => $ownDesign ?? $agencyDesign,
+            'booking_url' => self::text($row?->booking_url),
         ];
+        if ($agencySide) {
+            // The agency's own page also needs to know which part is the brand's and which is the agency's default.
+            $out['brand_meta_partner_id'] = $ownPartner;
+            $out['brand_design_contact_email'] = $ownDesign;
+            $out['agency_meta_partner_id'] = $agencyPartner;
+            $out['agency_design_contact_email'] = $agencyDesign;
+        }
+
+        return $out;
+    }
+
+    private static function text(mixed $v): ?string
+    {
+        return is_string($v) && $v !== '' ? $v : null;
     }
 }

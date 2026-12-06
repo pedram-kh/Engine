@@ -3156,6 +3156,13 @@
           "failedAgain": "It could not be sent again. Try again.",
           "loadFailed": "The questionnaire could not be loaded."
         },
+        "contacts": {
+          "usingAgency": "Empty uses the agency's value: {value}",
+          "usingNone": "Empty: nothing is shown to the client.",
+          "save": "Save",
+          "saved": "Saved",
+          "failed": "Could not be saved."
+        },
         "booking": {
           "label": "Booking link for the kick-off call",
           "hint": "Shown to the client after they submit. Starts with https://",

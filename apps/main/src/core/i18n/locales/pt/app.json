@@ -3156,6 +3156,13 @@
           "failedAgain": "Não foi possível enviar novamente. Tente novamente.",
           "loadFailed": "Não foi possível carregar o questionário."
         },
+        "contacts": {
+          "usingAgency": "Se estiver vazio, usa-se o valor da agência: {value}",
+          "usingNone": "Vazio: o cliente não vê nada.",
+          "save": "Guardar",
+          "saved": "Guardado",
+          "failed": "Não foi possível guardar."
+        },
         "booking": {
           "label": "Link de marcação para a chamada inicial",
           "hint": "Mostrado ao cliente após a submissão. Começa por https://",

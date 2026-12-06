@@ -3156,6 +3156,13 @@
           "failedAgain": "Il n’a pas pu être renvoyé. Réessayez.",
           "loadFailed": "Le questionnaire n’a pas pu être chargé."
         },
+        "contacts": {
+          "usingAgency": "Si le champ est vide, la valeur de l'agence est utilisée : {value}",
+          "usingNone": "Vide : le client ne voit rien.",
+          "save": "Enregistrer",
+          "saved": "Enregistré",
+          "failed": "Enregistrement impossible."
+        },
         "booking": {
           "label": "Lien de réservation pour l’appel de lancement",
           "hint": "Affiché au client après l’envoi. Commence par https://",

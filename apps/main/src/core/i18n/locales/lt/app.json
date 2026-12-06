@@ -3156,6 +3156,13 @@
           "failedAgain": "Dar kartą išsiųsti nepavyko. Bandykite dar kartą.",
           "loadFailed": "Anketos nepavyko įkelti."
         },
+        "contacts": {
+          "usingAgency": "Jei tuščia, naudojama agentūros reikšmė: {value}",
+          "usingNone": "Tuščia: klientas nieko nemato.",
+          "save": "Išsaugoti",
+          "saved": "Išsaugota",
+          "failed": "Nepavyko išsaugoti."
+        },
         "booking": {
           "label": "Rezervacijos nuoroda pradiniam pokalbiui",
           "hint": "Rodoma klientui po pateikimo. Prasideda https://",

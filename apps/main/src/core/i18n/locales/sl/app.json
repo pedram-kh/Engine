@@ -3156,6 +3156,13 @@
           "failedAgain": "Znova ga ni bilo mogoče poslati. Poskusite znova.",
           "loadFailed": "Vprašalnika ni bilo mogoče naložiti."
         },
+        "contacts": {
+          "usingAgency": "Če je prazno, se uporabi vrednost agencije: {value}",
+          "usingNone": "Prazno: stranka ne vidi ničesar.",
+          "save": "Shrani",
+          "saved": "Shranjeno",
+          "failed": "Shranjevanje ni uspelo."
+        },
         "booking": {
           "label": "Povezava za rezervacijo uvodnega klica",
           "hint": "Stranki se prikaže po oddaji. Se začne s https://",

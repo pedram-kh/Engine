@@ -3156,6 +3156,13 @@
           "failedAgain": "Znova sa ho nepodarilo odoslať. Skúste to znova.",
           "loadFailed": "Dotazník sa nepodarilo načítať."
         },
+        "contacts": {
+          "usingAgency": "Ak je prázdne, použije sa hodnota agentúry: {value}",
+          "usingNone": "Prázdne: klient nič nevidí.",
+          "save": "Uložiť",
+          "saved": "Uložené",
+          "failed": "Nepodarilo sa uložiť."
+        },
         "booking": {
           "label": "Odkaz na rezerváciu úvodného hovoru",
           "hint": "Zobrazí sa klientovi po odovzdaní. Začína na https://",

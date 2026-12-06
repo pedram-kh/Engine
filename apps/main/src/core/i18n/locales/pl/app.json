@@ -3156,6 +3156,13 @@
           "failedAgain": "Nie udało się wysłać ponownie. Spróbuj ponownie.",
           "loadFailed": "Nie udało się wczytać kwestionariusza."
         },
+        "contacts": {
+          "usingAgency": "Jeśli puste, używana jest wartość agencji: {value}",
+          "usingNone": "Puste: klient nic nie widzi.",
+          "save": "Zapisz",
+          "saved": "Zapisano",
+          "failed": "Nie udało się zapisać."
+        },
         "booking": {
           "label": "Link do rezerwacji rozmowy startowej",
           "hint": "Pokazywany klientowi po przesłaniu. Zaczyna się od https://",

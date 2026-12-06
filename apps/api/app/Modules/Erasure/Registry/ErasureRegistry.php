@@ -515,8 +515,10 @@ final class ErasureRegistry
                 'body' => 'Free text a client person or an agency user typed; may name a person. Kept after a person is deleted; an admin can remove it. Tech-debt 48.',
             ]),
             'brand_questionnaire_marks' => new TableRule(Disposition::NotApplicable, 'When an agency user was last told (in-app, e-mail) about the brand\'s questionnaire (PL-6X.1): ids and dates. No text.', ['user_id']),
-            'brand_client_settings' => new TableRule(Disposition::NotApplicable, 'Per-brand settings for the brand\'s people (PL-6X.1): the booking link an agency typed. A link to the agency\'s own calendar; no person data.', ['updated_by_user_id'], [], null, [
+            'brand_client_settings' => new TableRule(Disposition::NotApplicable, 'Per-brand settings for the brand\'s people (PL-6X.1): the booking link, the Meta partner ID and the design contact e-mail an agency typed. No client-person data.', ['updated_by_user_id'], [], null, [
                 'booking_url' => 'A calendar link the agency typed for the brand\'s people; may carry a person\'s name in the path. Tech-debt 48.',
+                'meta_partner_id' => 'The agency\'s Meta partner ID for this brand (digits): a business id, no person. Listed so the column is classified.',
+                'design_contact_email' => 'The e-mail address of the agency\'s design contact for this brand, typed by an agency user; may name a person. Tech-debt 48.',
             ]),
             // PL-6X.1: the creator's extra files per script. KEPT when the creator is erased (the same ruling as footage): the objects and rows stay;
             // the file name and the note (the creator's own words) are scrubbed (selection `footage_extras.words`).

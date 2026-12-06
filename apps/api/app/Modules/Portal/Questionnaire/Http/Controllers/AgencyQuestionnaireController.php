@@ -77,6 +77,22 @@ final class AgencyQuestionnaireController
         });
     }
 
+    /** A8: this brand's own Meta partner ID and design contact e-mail (the agency's values are the default behind them). */
+    public function contacts(Request $request, Agency $agency, Brand $brand): JsonResponse
+    {
+        return $this->guard($request, $agency, $brand, 'manage', ClientPerson::class, function () use ($request, $brand) {
+            $v = Validator::make($request->all(), [
+                'meta_partner_id' => ['sometimes', 'nullable', 'string', 'regex:/^[0-9]{5,24}$/'],
+                'design_contact_email' => ['sometimes', 'nullable', 'string', 'email:rfc', 'max:320'],
+            ]);
+            if ($v->fails()) {
+                return ErrorResponse::single($request, 422, 'validation_failed', 'The request is not valid.', meta: ['fields' => array_keys($v->errors()->messages())]);
+            }
+
+            return response()->json(['data' => $this->settings->setContacts($brand, $this->actor($request), $v->validated())]);
+        });
+    }
+
     /** "Use as starting USPs": appends the questionnaire's USP rows to a wave, up to the cap, never replacing a card. */
     public function useUsps(Request $request, Agency $agency, Brand $brand, string $wave): JsonResponse
     {

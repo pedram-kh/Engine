@@ -560,6 +560,15 @@ test('who sees what: a client of another brand, another creator and another agen
   // ... and no mail is sent to her for this brand
   expect(after).toBe(before)
 
+  // POSITIVE CONTROL: the same request through HER brand's link does send a code mail to the same address, so the line above is not
+  // true just because mail never arrives
+  const home = await browser.newContext({ baseURL: 'http://portal.localhost:5175' })
+  const hp = await home.newPage()
+  await signInThroughPage(hp, request, snacksKey, DORA)
+  const afterOwn = (await mailsTo(request, DORA)).filter((m) => /sign-in code/i.test(m)).length
+  expect(afterOwn).toBeGreaterThan(after)
+  await home.close()
+
   // another agency's admin: the questionnaire of this brand is not there for them
   const other = await as('admin@pl32-walk-b.local')
   const r = await other.send('GET', `/agencies/${I.agency}/brands/${I.bolt}/questionnaire`)

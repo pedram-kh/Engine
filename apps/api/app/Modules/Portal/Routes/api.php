@@ -120,6 +120,7 @@ Route::middleware(['auth:web', 'tenancy.agency', 'tenancy'])
         Route::get('brands/{brand}/questionnaire', [AgencyQuestionnaireController::class, 'show'])->withTrashed()->name('questionnaire.show');
         Route::post('brands/{brand}/questionnaire/send', [AgencyQuestionnaireController::class, 'send'])->withTrashed()->name('questionnaire.send');
         Route::put('brands/{brand}/client-settings/booking-link', [AgencyQuestionnaireController::class, 'bookingLink'])->withTrashed()->name('questionnaire.booking-link');
+        Route::put('brands/{brand}/client-settings/contacts', [AgencyQuestionnaireController::class, 'contacts'])->withTrashed()->name('questionnaire.contacts');
         Route::post('brands/{brand}/waves/{wave}/questionnaire/usps', [AgencyQuestionnaireController::class, 'useUsps'])->withTrashed()->name('questionnaire.use-usps');
         Route::get('brands/{brand}/questionnaire/comments', [AgencyQuestionnaireController::class, 'comments'])->withTrashed()->name('questionnaire.comments');
         Route::post('brands/{brand}/questionnaire/questions/{question}/comments', [AgencyQuestionnaireController::class, 'postComment'])->withTrashed()->name('questionnaire.comments.store');

@@ -3156,6 +3156,13 @@
           "failedAgain": "Az újraküldés nem sikerült. Próbálja újra.",
           "loadFailed": "A kérdőívet nem sikerült betölteni."
         },
+        "contacts": {
+          "usingAgency": "Ha üres, az ügynökség értéke érvényes: {value}",
+          "usingNone": "Üres: az ügyfél semmit sem lát.",
+          "save": "Mentés",
+          "saved": "Mentve",
+          "failed": "Nem sikerült menteni."
+        },
         "booking": {
           "label": "Foglalási link az indító beszélgetéshez",
           "hint": "A beküldés után jelenik meg az ügyfélnek. Ezzel kezdődik: https://",

@@ -3156,6 +3156,13 @@
           "failedAgain": "Níorbh fhéidir é a sheoladh arís. Bain triail eile as.",
           "loadFailed": "Níorbh fhéidir an ceistneoir a luchtú."
         },
+        "contacts": {
+          "usingAgency": "Mura bhfuil sé líonta, úsáidtear luach na gníomhaireachta: {value}",
+          "usingNone": "Folamh: ní fheiceann an cliant aon rud.",
+          "save": "Sábháil",
+          "saved": "Sábháilte",
+          "failed": "Níorbh fhéidir é a shábháil."
+        },
         "booking": {
           "label": "Nasc áirithinte don chéad ghlao",
           "hint": "Léirítear don chliant é tar éis é a chur isteach. Tosaíonn sé le https://",

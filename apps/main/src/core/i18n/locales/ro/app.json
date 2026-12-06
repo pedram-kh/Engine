@@ -3156,6 +3156,13 @@
           "failedAgain": "Nu a putut fi retrimis. Încercați din nou.",
           "loadFailed": "Chestionarul nu a putut fi încărcat."
         },
+        "contacts": {
+          "usingAgency": "Dacă este gol, se folosește valoarea agenției: {value}",
+          "usingNone": "Gol: clientul nu vede nimic.",
+          "save": "Salvează",
+          "saved": "Salvat",
+          "failed": "Nu s-a putut salva."
+        },
         "booking": {
           "label": "Link de programare pentru apelul de lansare",
           "hint": "Afișat clientului după predare. Începe cu https://",

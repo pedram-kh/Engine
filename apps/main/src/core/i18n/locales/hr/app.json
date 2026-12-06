@@ -3156,6 +3156,13 @@
           "failedAgain": "Nije ga bilo moguće ponovno poslati. Pokušajte ponovno.",
           "loadFailed": "Upitnik nije bilo moguće učitati."
         },
+        "contacts": {
+          "usingAgency": "Ako je prazno, koristi se vrijednost agencije: {value}",
+          "usingNone": "Prazno: klijent ne vidi ništa.",
+          "save": "Spremi",
+          "saved": "Spremljeno",
+          "failed": "Nije moguće spremiti."
+        },
         "booking": {
           "label": "Poveznica za rezervaciju uvodnog poziva",
           "hint": "Prikazuje se klijentu nakon predaje. Počinje s https://",

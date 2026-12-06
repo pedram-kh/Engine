@@ -3156,6 +3156,13 @@
           "failedAgain": "Det kunde inte skickas igen. Försök igen.",
           "loadFailed": "Formuläret kunde inte läsas in."
         },
+        "contacts": {
+          "usingAgency": "Om tomt används byråns värde: {value}",
+          "usingNone": "Tomt: kunden ser ingenting.",
+          "save": "Spara",
+          "saved": "Sparat",
+          "failed": "Det gick inte att spara."
+        },
         "booking": {
           "label": "Bokningslänk för startsamtalet",
           "hint": "Visas för kunden efter inskickandet. Börjar med https://",

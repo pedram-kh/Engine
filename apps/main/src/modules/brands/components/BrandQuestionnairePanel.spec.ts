@@ -4,7 +4,13 @@ import { flushPromises } from '@vue/test-utils'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 vi.mock('../api/questionnaire.api', () => ({
-  questionnaireApi: { show: vi.fn(), send: vi.fn(), setBookingUrl: vi.fn(), useUsps: vi.fn() },
+  questionnaireApi: {
+    show: vi.fn(),
+    send: vi.fn(),
+    setBookingUrl: vi.fn(),
+    setContacts: vi.fn(),
+    useUsps: vi.fn(),
+  },
 }))
 
 import { mountWithApp } from '@/modules/waves/waveTestKit'
@@ -127,6 +133,52 @@ describe('BrandQuestionnairePanel', () => {
     await w.get('[data-test="questionnaire-send"]').trigger('click')
     await flushPromises()
     expect(w.get('[data-test="questionnaire-send-message"]').text()).toBe('Sent again to 1 person.')
+  })
+
+  it("A8: the brand's own partner ID and design e-mail: the agency's value is named under each field, saving sends what was typed, empty clears", async () => {
+    const w = await mountPanel(
+      qs({
+        state: 'open',
+        sent_at: '2026-11-10T10:00:00Z',
+        brand_meta_partner_id: null,
+        brand_design_contact_email: 'own@brand.example.test',
+        agency_meta_partner_id: '123456789',
+        agency_design_contact_email: null,
+      }),
+    )
+    const partner = w.get('[data-test="questionnaire-partner-input"] input')
+    const mail = w.get('[data-test="questionnaire-design-input"] input')
+    expect((mail.element as HTMLInputElement).value).toBe('own@brand.example.test')
+    // an empty partner ID says the agency's value is used; an empty-and-no-default e-mail would say nothing is shown
+    expect(w.text()).toContain("Empty uses the agency's value: 123456789")
+    expect(w.text()).toContain('Empty: nothing is shown to the client.')
+    expect(w.get('[data-test="questionnaire-contacts-save"]').attributes('disabled')).toBeDefined()
+
+    // an invalid ID is refused on the page: no call
+    await partner.setValue('12ab')
+    await w.get('[data-test="questionnaire-contacts"]').trigger('submit')
+    await flushPromises()
+    expect(questionnaireApi.setContacts).not.toHaveBeenCalled()
+    expect(w.get('[data-test="questionnaire-contacts-message"]').text()).toBe('Use 5 to 24 digits.')
+
+    vi.mocked(questionnaireApi.setContacts).mockResolvedValue({
+      meta_partner_id: '555666777',
+      design_contact_email: null,
+    })
+    await partner.setValue('555666777')
+    await mail.setValue('')
+    await w.get('[data-test="questionnaire-contacts"]').trigger('submit')
+    await flushPromises()
+    expect(questionnaireApi.setContacts).toHaveBeenCalledWith('ag', 'br', {
+      meta_partner_id: '555666777',
+      design_contact_email: null,
+    })
+    expect(w.get('[data-test="questionnaire-contacts-message"]').text()).toBe('Saved')
+  })
+
+  it('A8: staff do not see the contact fields', async () => {
+    const w = await mountPanel(qs({ state: 'open', sent_at: '2026-11-10T10:00:00Z' }), false)
+    expect(w.find('[data-test="questionnaire-contacts"]').exists()).toBe(false)
   })
 
   it('a 429 shows the rate-limit message, not a generic failure', async () => {

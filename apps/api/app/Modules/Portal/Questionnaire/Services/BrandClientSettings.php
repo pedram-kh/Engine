@@ -52,4 +52,42 @@ final class BrandClientSettings
             return $clean;
         });
     }
+
+    /**
+     * PL-6X.1 ruling A8: this brand's own Meta partner ID and design contact e-mail. A key that is given is replaced (null or empty clears it,
+     * and the agency's value shows again); a key that is not given is left as it is. Nothing typed goes into the audit row, only two booleans.
+     *
+     * @param  array{meta_partner_id?: string|null, design_contact_email?: string|null}  $in
+     * @return array{meta_partner_id: string|null, design_contact_email: string|null}
+     */
+    public function setContacts(Brand $brand, User $actor, array $in): array
+    {
+        $changes = [];
+        if (array_key_exists('meta_partner_id', $in)) {
+            $changes['meta_partner_id'] = StrategyText::clean($in['meta_partner_id']);
+        }
+        if (array_key_exists('design_contact_email', $in)) {
+            $mail = StrategyText::clean($in['design_contact_email']);
+            $changes['design_contact_email'] = $mail === null ? null : mb_strtolower($mail);
+        }
+
+        return DB::transaction(function () use ($brand, $actor, $changes): array {
+            Brand::withTrashed()->whereKey($brand->id)->lockForUpdate()->first();
+            $row = BrandClientSetting::query()->where('brand_id', $brand->id)->lockForUpdate()->first();
+            if ($row === null) {
+                $row = BrandClientSetting::query()->create(['agency_id' => $brand->agency_id, 'brand_id' => $brand->id, 'updated_by_user_id' => $actor->id] + $changes);
+            } else {
+                $row->forceFill($changes + ['updated_by_user_id' => $actor->id])->save();
+            }
+            Audit::log(
+                action: AuditAction::BrandClientSettingsUpdated,
+                actor: $actor,
+                subject: $row,
+                agencyId: $brand->agency_id,
+                metadata: ['brand' => $brand->ulid, 'meta_partner_id_set' => $row->meta_partner_id !== null, 'design_contact_set' => $row->design_contact_email !== null],
+            );
+
+            return ['meta_partner_id' => $row->meta_partner_id, 'design_contact_email' => $row->design_contact_email];
+        });
+    }
 }

@@ -88,7 +88,7 @@ it('with the flag off every portal questionnaire route is the SAME fixed 404 as 
 
 it('with the flag off the agency routes are closed too, and the portal flag alone is not enough', function (): void {
     $w = QuestionnaireWorld::build(send: false, flag: false);
-    foreach ([['GET', 'questionnaire'], ['POST', 'questionnaire/send'], ['PUT', 'client-settings/booking-link'], ['GET', 'questionnaire/comments']] as [$m, $s]) {
+    foreach ([['GET', 'questionnaire'], ['POST', 'questionnaire/send'], ['PUT', 'client-settings/booking-link'], ['PUT', 'client-settings/contacts'], ['GET', 'questionnaire/comments']] as [$m, $s]) {
         StrategyFixtures::call($w['admin'], $m, QuestionnaireWorld::url($w, $s), ['booking_url' => null])->assertNotFound();
     }
     $w['anna']->get('questionnaire')->assertNotFound();
@@ -131,7 +131,7 @@ it('another brand\'s person and another agency\'s person can never read or write
 it('another agency, a creator, staff on a write, and a signed-out caller cannot reach the agency questionnaire routes', function (): void {
     $w = QuestionnaireWorld::build();
     $reads = [['GET', 'questionnaire'], ['GET', 'questionnaire/comments']];
-    $writes = [['POST', 'questionnaire/send'], ['PUT', 'client-settings/booking-link']];
+    $writes = [['POST', 'questionnaire/send'], ['PUT', 'client-settings/booking-link'], ['PUT', 'client-settings/contacts']];
 
     // another agency's admin: the brand is not theirs, so the same 404 as a missing one
     $other = $w;

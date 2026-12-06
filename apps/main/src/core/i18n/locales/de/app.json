@@ -3156,6 +3156,13 @@
           "failedAgain": "Er konnte nicht erneut gesendet werden. Versuchen Sie es erneut.",
           "loadFailed": "Der Fragebogen konnte nicht geladen werden."
         },
+        "contacts": {
+          "usingAgency": "Leer: Es gilt der Wert der Agentur: {value}",
+          "usingNone": "Leer: Der Kunde sieht nichts.",
+          "save": "Speichern",
+          "saved": "Gespeichert",
+          "failed": "Konnte nicht gespeichert werden."
+        },
         "booking": {
           "label": "Buchungslink für das Kick-off-Gespräch",
           "hint": "Wird dem Kunden nach dem Absenden angezeigt. Beginnt mit https://",

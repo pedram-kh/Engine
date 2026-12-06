@@ -61,6 +61,18 @@ export interface QuestionnaireState {
   progress: QProgress
   questions: QQuestion[]
   booking_url: string | null
+  /** The value the client sees: the brand's own, else the agency's (null: nothing is shown). */
+  meta_partner_id?: string | null
+  design_contact_email?: string | null
+  /** The agency page also learns which part is the brand's own and which is the agency's default. */
+  brand_meta_partner_id?: string | null
+  brand_design_contact_email?: string | null
+  agency_meta_partner_id?: string | null
+  agency_design_contact_email?: string | null
+}
+export interface BrandContacts {
+  meta_partner_id: string | null
+  design_contact_email: string | null
 }
 export interface SentQuestionnaire extends QuestionnaireState {
   resent: boolean
@@ -87,6 +99,14 @@ export const questionnaireApi = {
       { booking_url: url },
     )
     return r.data.booking_url
+  },
+  async setContacts(agency: string, brand: string, body: BrandContacts): Promise<BrandContacts> {
+    return (
+      await http.put<{ data: BrandContacts }>(
+        `/agencies/${agency}/brands/${brand}/client-settings/contacts`,
+        body,
+      )
+    ).data
   },
   async useUsps(agency: string, brand: string, wave: string): Promise<UspsResult> {
     return (

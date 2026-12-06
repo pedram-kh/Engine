@@ -3156,6 +3156,13 @@
           "failedAgain": "Uudelleenlähetys ei onnistunut. Yritä uudelleen.",
           "loadFailed": "Kyselyä ei voitu ladata."
         },
+        "contacts": {
+          "usingAgency": "Jos tyhjä, käytetään toimiston arvoa: {value}",
+          "usingNone": "Tyhjä: asiakas ei näe mitään.",
+          "save": "Tallenna",
+          "saved": "Tallennettu",
+          "failed": "Tallennus epäonnistui."
+        },
         "booking": {
           "label": "Varauslinkki aloituspuheluun",
           "hint": "Näytetään asiakkaalle lähettämisen jälkeen. Alkaa merkeillä https://",

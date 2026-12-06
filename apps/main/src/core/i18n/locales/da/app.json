@@ -3156,6 +3156,13 @@
           "failedAgain": "Det kunne ikke sendes igen. Prøv igen.",
           "loadFailed": "Spørgeskemaet kunne ikke indlæses."
         },
+        "contacts": {
+          "usingAgency": "Hvis tomt, bruges bureauets værdi: {value}",
+          "usingNone": "Tomt: klienten ser ingenting.",
+          "save": "Gem",
+          "saved": "Gemt",
+          "failed": "Kunne ikke gemmes."
+        },
         "booking": {
           "label": "Bookinglink til startopkaldet",
           "hint": "Vises for kunden efter indsendelsen. Starter med https://",

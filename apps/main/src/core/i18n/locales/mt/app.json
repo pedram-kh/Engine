@@ -3156,6 +3156,13 @@
           "failedAgain": "Ma setax jerġa' jinbagħat. Erġa' pprova.",
           "loadFailed": "Il-kwestjonarju ma setax jitgħabba."
         },
+        "contacts": {
+          "usingAgency": "Jekk ikun vojt, jintuża l-valur tal-aġenzija: {value}",
+          "usingNone": "Vojt: il-klijent ma jara xejn.",
+          "save": "Issejvja",
+          "saved": "Issejvjat",
+          "failed": "Ma setax jiġi ssejvjat."
+        },
         "booking": {
           "label": "Link tal-ibbukkjar għas-sejħa tal-bidu",
           "hint": "Jintwera lill-klijent wara li jippreżenta. Jibda b'https://",

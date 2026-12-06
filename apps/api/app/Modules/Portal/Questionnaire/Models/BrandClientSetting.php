@@ -12,6 +12,8 @@ use Illuminate\Database\Eloquent\Model;
  * @property int $agency_id
  * @property int $brand_id
  * @property string|null $booking_url
+ * @property string|null $meta_partner_id
+ * @property string|null $design_contact_email
  * @property int|null $updated_by_user_id
  *
  * PL-6X.1: per-brand settings of the client side (the booking link). Not on `brands`.

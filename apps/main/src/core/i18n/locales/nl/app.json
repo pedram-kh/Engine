@@ -3156,6 +3156,13 @@
           "failedAgain": "Opnieuw versturen is niet gelukt. Probeer het opnieuw.",
           "loadFailed": "De vragenlijst kon niet worden geladen."
         },
+        "contacts": {
+          "usingAgency": "Leeg: de waarde van het bureau wordt gebruikt: {value}",
+          "usingNone": "Leeg: de klant ziet niets.",
+          "save": "Opslaan",
+          "saved": "Opgeslagen",
+          "failed": "Opslaan is mislukt."
+        },
         "booking": {
           "label": "Boekingslink voor het kennismakingsgesprek",
           "hint": "Wordt na indienen aan de klant getoond. Begint met https://",
