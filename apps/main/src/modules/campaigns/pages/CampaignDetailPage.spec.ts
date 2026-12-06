@@ -15,7 +15,7 @@ import type {
 import { ApiError } from '@catalyst/api-client'
 import { flushPromises, mount } from '@vue/test-utils'
 import { createPinia, setActivePinia } from 'pinia'
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 import { createMemoryHistory, createRouter } from 'vue-router'
 import { createVuetify } from 'vuetify'
 import * as vuetifyComponents from 'vuetify/components'
@@ -79,6 +79,12 @@ vi.mock('@/modules/brands/api/brands.api', () => ({
       ],
     }),
   },
+}))
+
+// The Messages tab loads its roll-up through the real client; without this mock it made a real network call (jsdom printed an AggregateError).
+vi.mock('@/modules/messaging/api/messaging.api', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@/modules/messaging/api/messaging.api')>()),
+  messagingApi: { agencyRollup: vi.fn().mockResolvedValue({ data: [] }) },
 }))
 
 // Sprint 12 Chunk 2: the Board tab now mounts the live BoardView (no longer
@@ -217,6 +223,20 @@ function makeAssignment(
     },
   }
 }
+
+// No test in this file may reach the network: every request a page makes must be a mocked API call.
+const realRequests: string[] = []
+const realOpen = XMLHttpRequest.prototype.open
+beforeAll(() => {
+  XMLHttpRequest.prototype.open = function (this: XMLHttpRequest, ...a: unknown[]) {
+    realRequests.push(`${String(a[0])} ${String(a[1])}`)
+    return (realOpen as (...x: unknown[]) => void).apply(this, a)
+  } as typeof XMLHttpRequest.prototype.open
+})
+afterAll(() => {
+  XMLHttpRequest.prototype.open = realOpen
+  expect(realRequests).toEqual([])
+})
 
 async function mountDetail(
   role: 'agency_admin' | 'agency_manager' | 'agency_staff' = 'agency_admin',
