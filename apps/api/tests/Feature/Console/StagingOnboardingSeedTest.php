@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use Database\Seeders\Support\OnboardingScenes;
+use Faker\Generator;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
@@ -45,6 +46,11 @@ function stagingCounts(): array
 }
 
 beforeEach(function (): void {
+    // PL-6X.1 Stage 2 (0.1): the staging server has no development packages, so no Faker. Every run in this file makes the generator throw:
+    // a factory, `fake()` or anything else that asks for Faker fails the test (proof that the command does not need it).
+    app()->bind(Generator::class, static function (): never {
+        throw new LogicException('Faker was asked for: the staging seed must not need it.');
+    });
     Mail::fake();
     Storage::fake('media');
     stagingStore(Pl63Fixtures::store());
@@ -58,6 +64,13 @@ beforeEach(function (): void {
 
 afterEach(function (): void {
     OnboardingScenes::$put = null;
+});
+
+it('the staging commands and their row maker name no factory, no Faker and no fake() call (a server built without development packages)', function (): void {
+    foreach (['app/Console/Commands/SeedStagingOnboarding.php', 'app/Console/Commands/CleanStagingOnboarding.php', 'app/Console/Commands/StagingGuard.php', 'database/seeders/Support/StagingOnboardingSeed.php', 'database/seeders/Support/StagingRows.php', 'database/seeders/Support/OnboardingScenes.php'] as $file) {
+        $src = (string) file_get_contents(base_path($file));
+        expect($src)->not->toContain('::factory(')->and($src)->not->toContain('Factory::new')->and($src)->not->toContain('Faker\\')->and($src)->not->toMatch('/\bfake\(/');
+    }
 });
 
 const STAGING_PATTERN = 'qa+{slug}@mailbox.example.test';

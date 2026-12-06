@@ -33,12 +33,6 @@ final class SeedStagingOnboarding extends Command
 
             return self::FAILURE;
         }
-        if (! StagingOnboardingSeed::available()) {
-            $this->error('The model factories need Faker, which is not installed here (a production-style install leaves it out). Install the development packages on this machine for this command.');
-
-            return self::FAILURE;
-        }
-
         $pattern = trim((string) ($this->option('mailbox') ?? ''));
         if ($pattern === '' && $this->input->isInteractive()) {
             $pattern = trim((string) $this->ask('Mailbox pattern (with {slug} in it, e.g. team+{slug}@your-domain.example)'));

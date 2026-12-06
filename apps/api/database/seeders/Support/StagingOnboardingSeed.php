@@ -5,14 +5,13 @@ declare(strict_types=1);
 namespace Database\Seeders\Support;
 
 use App\Core\Tenancy\TenancyContext;
-use App\Modules\Agencies\Database\Factories\AgencyFactory;
+use App\Modules\Agencies\Enums\AgencyRole;
 use App\Modules\Agencies\Models\Agency;
-use App\Modules\Agencies\Models\AgencyCreatorRelation;
 use App\Modules\Brands\Models\Brand;
 use App\Modules\Campaigns\Models\Campaign;
 use App\Modules\Campaigns\Models\CampaignAssignment;
-use App\Modules\Creators\Enums\RelationshipStatus;
 use App\Modules\Creators\Models\Creator;
+use App\Modules\Identity\Enums\UserType;
 use App\Modules\Identity\Models\User;
 use App\Modules\Portal\Enums\ShareSection;
 use App\Modules\Portal\Features\ClientOnboardingEnabled;
@@ -32,7 +31,6 @@ use App\Modules\Strategy\Models\HandoffBrief;
 use App\Modules\Strategy\Models\WaveCreator;
 use App\Modules\Strategy\Models\WaveScript;
 use App\Modules\Strategy\Models\WaveScriptHook;
-use App\Modules\Strategy\Models\WaveUsp;
 use App\Modules\Strategy\Services\ClientActor;
 use App\Modules\Strategy\Services\ClientAnswerService;
 use App\Modules\Strategy\Services\ScriptHookService;
@@ -43,7 +41,6 @@ use App\Modules\Waves\Features\WavesEnabled;
 use App\Modules\Waves\Models\Wave;
 use App\Modules\Waves\Models\WaveMarket;
 use Closure;
-use Faker\Factory;
 use Illuminate\Contracts\Http\Kernel;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -63,7 +60,8 @@ use RuntimeException;
  * - Creators in every PL-6 brief and footage state: brief not sent, sent and unread, declined, half uploaded, submitted, re-film asked,
  *   approved, brief updated after clips, a voice take on a hook, four extra files, and 30 extra files.
  *
- * It needs the model factories (Faker): they are what the walk seeders use too. {@see self::available()} says whether they are there.
+ * It does NOT use the model factories (they need Faker, a development dependency): the rows come from {@see StagingRows}, so it runs on a
+ * server built without development dependencies.
  */
 final class StagingOnboardingSeed
 {
@@ -83,11 +81,6 @@ final class StagingOnboardingSeed
         $this->scenes = new OnboardingScenes($email);
     }
 
-    public static function available(): bool
-    {
-        return class_exists(Factory::class);
-    }
-
     /** @return list<string> one line per thing built (no address, no password) */
     public function run(): array
     {
@@ -96,14 +89,14 @@ final class StagingOnboardingSeed
         }
         $this->flagsOn();
 
-        $agency = AgencyFactory::new()->createOne(['name' => 'Onboarding Staging Agency', 'slug' => self::AGENCY_SLUG, 'country_code' => 'SK']);
-        $admin = User::factory()->agencyAdmin($agency)->create(['email' => ($this->email)('agency-admin'), 'name' => 'Staging Admin', 'password' => $this->password]);
-        User::factory()->agencyManager($agency)->create(['email' => ($this->email)('agency-manager'), 'name' => 'Staging Manager', 'password' => $this->password]);
-        User::factory()->agencyStaff($agency)->create(['email' => ($this->email)('agency-staff'), 'name' => 'Staging Staff', 'password' => $this->password]);
+        $agency = StagingRows::agency('Onboarding Staging Agency', self::AGENCY_SLUG);
+        $admin = StagingRows::user(($this->email)('agency-admin'), 'Staging Admin', $this->password, UserType::AgencyUser, $agency, AgencyRole::AgencyAdmin);
+        StagingRows::user(($this->email)('agency-manager'), 'Staging Manager', $this->password, UserType::AgencyUser, $agency, AgencyRole::AgencyManager);
+        StagingRows::user(($this->email)('agency-staff'), 'Staging Staff', $this->password, UserType::AgencyUser, $agency, AgencyRole::AgencyStaff);
 
         $brands = [];
         foreach (['portal' => 'Portal Brand', 'unsent' => 'Questionnaire Unsent', 'half' => 'Questionnaire Half', 'submitted' => 'Questionnaire Submitted'] as $key => $name) {
-            $brands[$key] = Brand::factory()->forAgency($agency->id)->create(['name' => $name, 'slug' => 'onboarding-staging-'.$key, 'color' => 'green']);
+            $brands[$key] = StagingRows::brand($agency, $name, 'onboarding-staging-'.$key);
         }
 
         $people = [];
@@ -157,14 +150,9 @@ final class StagingOnboardingSeed
     /** @return array{user: User, creator: Creator, slot: ?WaveCreator, assignment: ?string} */
     private function creator(Agency $agency, User $admin, string $slug, string $name): array
     {
-        $user = User::factory()->creator()->create(['email' => ($this->email)($slug), 'name' => $name, 'password' => $this->password]);
-        $creator = Creator::factory()->approved()->kycVerified()->withContact()->create([
-            'user_id' => $user->id, 'display_name' => $name, 'country_code' => 'SK', 'primary_language' => 'sk', 'categories' => ['lifestyle', 'food'], 'is_discoverable' => true,
-        ]);
-        AgencyCreatorRelation::factory()->create([
-            'agency_id' => $agency->id, 'creator_id' => $creator->id, 'relationship_status' => RelationshipStatus::Roster,
-            'is_blacklisted' => false, 'invited_by_user_id' => $admin->id, 'owner_user_id' => $admin->id,
-        ]);
+        $user = StagingRows::user(($this->email)($slug), $name, $this->password, UserType::Creator);
+        $creator = StagingRows::creator($user, $name);
+        StagingRows::roster($agency, $creator, $admin);
 
         return ['user' => $user, 'creator' => $creator, 'slot' => null, 'assignment' => null];
     }
@@ -268,13 +256,10 @@ final class StagingOnboardingSeed
     /** @return array{0: Wave, 1: Campaign} */
     private function wave(Agency $agency, Brand $brand, User $admin, string $name): array
     {
-        $campaign = Campaign::factory()->forWave()->active()->listed()->create([
-            'agency_id' => $agency->id, 'brand_id' => $brand->id, 'created_by_user_id' => $admin->id, 'name' => $name.' Campaign', 'budget_minor_units' => 1_500_000,
-        ]);
-        $wave = Wave::factory()->forBrand($agency->id, $brand->id)->withMarkets([['name' => 'Slovakia', 'code' => 'SK', 'countries' => ['SK']]])
-            ->create(['name' => $name, 'go_live_on' => now()->addDays(60)->toDateString(), 'created_by_user_id' => $admin->id, 'campaign_id' => $campaign->id]);
+        $campaign = StagingRows::campaign($agency, $brand, $admin, $name.' Campaign');
+        $wave = StagingRows::wave($agency, $brand, $campaign, $admin, $name);
         foreach (['Affordability', 'Selection'] as $title) {
-            WaveUsp::factory()->create(['wave_id' => $wave->id, 'agency_id' => $agency->id, 'title' => $title]);
+            StagingRows::usp($wave, $title);
         }
 
         return [$wave, $campaign];
