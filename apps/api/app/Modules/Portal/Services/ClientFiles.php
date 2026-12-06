@@ -14,6 +14,7 @@ use App\Modules\Brands\Services\BrandFileUploadService;
 use App\Modules\Portal\Models\BrandClientFile;
 use App\Modules\Portal\Models\ClientFileUpload;
 use App\Modules\Portal\Models\ClientPerson;
+use App\Modules\Portal\Models\FileRequest;
 use App\Modules\Portal\Questionnaire\ClientFileLimits;
 use App\Modules\Portal\Questionnaire\QuestionnaireRefused;
 use App\Modules\Portal\Questionnaire\Services\QuestionnaireFiles;
@@ -45,6 +46,7 @@ final class ClientFiles
     public function __construct(
         private readonly FootageStorage $storage,
         private readonly QuestionnaireService $questionnaires,
+        private readonly FileRequestService $requests,
     ) {}
 
     /** The files a client person may see, newest first. */
@@ -92,7 +94,7 @@ final class ClientFiles
      *
      * @throws QuestionnaireRefused
      */
-    public function start(ClientPerson $person, string $filename, int $bytes, ?string $mime): array
+    public function start(ClientPerson $person, string $filename, int $bytes, ?string $mime, ?string $requestUlid = null): array
     {
         if ($bytes < 1) {
             throw new QuestionnaireRefused(422, QuestionnaireRefused::FILE_EMPTY, 'That file is empty.');
@@ -108,10 +110,19 @@ final class ClientFiles
             throw new QuestionnaireRefused(422, QuestionnaireRefused::FILE_TYPE_NOT_ALLOWED, 'That kind of file is not accepted.');
         }
 
-        return DB::transaction(function () use ($person, $name, $ext, $type, $declared, $bytes): array {
+        return DB::transaction(function () use ($person, $name, $ext, $type, $declared, $bytes, $requestUlid): array {
             $brand = $this->lockedBrand($person);
             $this->questionnaires->livePerson($person);
             $this->assertCaps($person, $brand, $bytes);
+            $requestId = null;
+            if ($requestUlid !== null) {
+                // A request of THIS brand (anything else is the fixed 404) that is still open (else `request_closed`).
+                $request = FileRequest::query()->withoutGlobalScopes()->where('ulid', $requestUlid)->where('brand_id', $brand->id)->first() ?? throw QuestionnaireRefused::notFound();
+                if ($request->status !== FileRequest::OPEN) {
+                    throw new QuestionnaireRefused(422, 'request_closed', 'That request is no longer open.');
+                }
+                $requestId = $request->id;
+            }
 
             $agency = $brand->agency;
             $key = BrandFileUploadService::prefix($agency, $brand).Str::ulid().'.'.$ext;
@@ -124,6 +135,7 @@ final class ClientFiles
                 'agency_id' => $brand->agency_id,
                 'brand_id' => $brand->id,
                 'client_person_id' => $person->id,
+                'file_request_id' => $requestId,
                 'status' => ClientFileUpload::UPLOADING,
                 'kind' => $type[0],
                 'declared_mime' => $declared === '' ? null : $declared,
@@ -198,7 +210,7 @@ final class ClientFiles
     /**
      * Finish the upload: assemble, check size and BYTES, then make it a Client file of the brand, marked as sent by its people. Safe to repeat.
      *
-     * @return array{file: array<string, mixed>}
+     * @return array{file: array<string, mixed>, request_closed?: bool, fulfilled_request?: string|null}
      */
     public function complete(ClientPerson $person, string $uploadUlid): array
     {
@@ -254,12 +266,20 @@ final class ClientFiles
                 'uploaded_by_user_id' => null,
                 'uploaded_by_client_person_id' => $person->id,
             ]);
-            BrandClientFile::query()->create([
+            $mark = BrandClientFile::query()->create([
                 'agency_id' => $brand->agency_id,
                 'brand_id' => $brand->id,
                 'brand_file_id' => $file->id,
                 'uploaded_by_client_person_id' => $person->id,
             ]);
+            // The request this upload was started for: closed and linked only if it is STILL open (request row locked); else the file is kept, unlinked.
+            $answered = null;
+            if ($fresh->file_request_id !== null) {
+                $answered = $this->requests->fulfil($fresh->file_request_id, $brand->id, $person, $file->ulid, $brand->ulid);
+                if ($answered !== null) {
+                    $mark->forceFill(['file_request_id' => $answered->id])->save();
+                }
+            }
             $fresh->forceFill(['status' => ClientFileUpload::DONE, 'last_activity_at' => Carbon::now(), 's3_upload_id' => null])->save();
             Audit::log(
                 action: AuditAction::ClientFileAdded,
@@ -270,7 +290,13 @@ final class ClientFiles
                 metadata: ['file' => $file->ulid, 'brand' => $brand->ulid],
             );
 
-            return ['file' => $this->present($file->loadMissing('uploadedByClientPerson'), $person)];
+            $out = ['file' => $this->present($file->loadMissing('uploadedByClientPerson'), $person)];
+            if ($fresh->file_request_id !== null) {
+                $out['request_closed'] = $answered === null;
+                $out['fulfilled_request'] = $answered?->ulid;
+            }
+
+            return $out;
         });
         if ($done === null) {
             $this->discard($up);

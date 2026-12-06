@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Modules\Portal\Http\Controllers\AgencyFileRequestController;
 use App\Modules\Portal\Http\Controllers\ClientAccessController;
 use App\Modules\Portal\Http\Controllers\ClientPreviewController;
 use App\Modules\Portal\Http\Controllers\ClientSharingController;
@@ -133,6 +134,11 @@ Route::middleware(['auth:web', 'tenancy.agency', 'tenancy'])
         Route::post('brands/{brand}/client-access/people/{person}/restore', [ClientAccessController::class, 'restore'])->withTrashed()->name('client-access.people.restore');
         Route::delete('brands/{brand}/client-access/people/{person}/access', [ClientAccessController::class, 'removeAccess'])->withTrashed()->name('client-access.people.remove-access');
         Route::delete('brands/{brand}/client-access/people/{person}', [ClientAccessController::class, 'destroy'])->withTrashed()->name('client-access.people.destroy');
+
+        // PL-6X.2: file requests on a brand. The flag (404), the brand of this agency (404), then the role (403): any role reads; admin and manager ask and withdraw.
+        Route::get('brands/{brand}/file-requests', [AgencyFileRequestController::class, 'index'])->withTrashed()->name('file-requests.index');
+        Route::post('brands/{brand}/file-requests', [AgencyFileRequestController::class, 'store'])->withTrashed()->name('file-requests.store');
+        Route::post('brands/{brand}/file-requests/{fileRequest}/withdraw', [AgencyFileRequestController::class, 'withdraw'])->withTrashed()->name('file-requests.withdraw');
 
         // PL-6X.1: the onboarding questionnaire of a brand (agency side). Flag (404), brand (404), then the role (403).
         Route::get('brands/{brand}/questionnaire', [AgencyQuestionnaireController::class, 'show'])->withTrashed()->name('questionnaire.show');

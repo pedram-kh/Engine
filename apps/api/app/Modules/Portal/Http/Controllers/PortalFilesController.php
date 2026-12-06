@@ -11,6 +11,7 @@ use App\Modules\Portal\Questionnaire\ClientFileLimits;
 use App\Modules\Portal\Questionnaire\Http\RespondsToQuestionnaire;
 use App\Modules\Portal\Questionnaire\QuestionnaireRefused;
 use App\Modules\Portal\Services\ClientFiles;
+use App\Modules\Portal\Services\FileRequestService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
@@ -24,12 +25,13 @@ final class PortalFilesController
 {
     use RespondsToQuestionnaire;
 
-    public function __construct(private readonly ClientFiles $files) {}
+    public function __construct(private readonly ClientFiles $files, private readonly FileRequestService $requests) {}
 
     public function index(Request $request): JsonResponse
     {
         return $this->run($request, fn (ClientPerson $person) => PortalResponse::data(['data' => [
             'files' => $this->files->list($person)->map(fn ($f): array => $this->files->present($f, $person))->values()->all(),
+            'requests' => $this->requests->openFor($person->brand_id)->map(static fn ($r): array => FileRequestService::presentForClient($r))->values()->all(),
             'max_bytes' => ClientFileLimits::MAX_BYTES,
         ]]));
     }
@@ -37,9 +39,9 @@ final class PortalFilesController
     public function start(Request $request): JsonResponse
     {
         return $this->run($request, function (ClientPerson $person) use ($request) {
-            $v = Validator::make($request->all(), ['name' => ['required', 'string', 'min:1', 'max:1000'], 'bytes' => ['required', 'integer', 'min:0'], 'mime' => ['sometimes', 'nullable', 'string', 'max:200']])->validate();
+            $v = Validator::make($request->all(), ['name' => ['required', 'string', 'min:1', 'max:1000'], 'bytes' => ['required', 'integer', 'min:0'], 'mime' => ['sometimes', 'nullable', 'string', 'max:200'], 'request' => ['sometimes', 'nullable', 'string', 'size:26']])->validate();
 
-            return PortalResponse::data(['data' => $this->files->start($person, (string) $v['name'], (int) $v['bytes'], $v['mime'] ?? null)]);
+            return PortalResponse::data(['data' => $this->files->start($person, (string) $v['name'], (int) $v['bytes'], $v['mime'] ?? null, $v['request'] ?? null)]);
         });
     }
 
