@@ -28,6 +28,9 @@ const wavesOn = computed(() => authStore.user?.attributes.features?.waves === tr
 // `waves_enabled` off the page must be identical to the one before PL-1.1 (the agency walk's DOM hash saw it).
 // An empty `v-for` leaves nothing.
 const sideColumns = computed(() => (wavesOn.value && agencyStore.currentAgencyId ? ['side'] : []))
+/** A9: set by the questionnaire card; the Client files button to the answers shows only once it is true. */
+const questionnaireSent = ref(false)
+
 const canWriteWaves = computed(
   () =>
     (agencyStore.currentRole === 'agency_admin' || agencyStore.currentRole === 'agency_manager') &&
@@ -241,6 +244,7 @@ onMounted(loadBrand)
           :agency-id="agencyStore.currentAgencyId ?? ''"
           :brand-id="ulid"
           :can-write="canWriteWaves"
+          :questionnaire-sent="questionnaireSent"
         />
         <BrandWavesPanel
           :agency-id="agencyStore.currentAgencyId ?? ''"
@@ -254,6 +258,7 @@ onMounted(loadBrand)
           :agency-id="agencyStore.currentAgencyId ?? ''"
           :brand-id="ulid"
           :can-manage="canWriteWaves"
+          @state="(s) => (questionnaireSent = s !== 'unsent')"
         />
         <BrandClientAccessPanel
           v-for="p in portalPanels"

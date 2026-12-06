@@ -11,7 +11,6 @@ import { formatDateTime, formatFileSize } from '@catalyst/api-client'
 import type { BrandFileResource } from '@catalyst/api-client'
 import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { RouterLink } from 'vue-router'
 
 import { useAuthStore } from '@/modules/auth/stores/useAuthStore'
 
@@ -27,7 +26,9 @@ const maxMb = computed(() =>
 )
 const answersLink = computed<number[]>(() => {
   const f = authStore.user?.attributes.features
-  return f?.client_onboarding === true &&
+  // A9: only once the questionnaire has been sent (before that there is nothing to open)
+  return props.questionnaireSent &&
+    f?.client_onboarding === true &&
     f.portal === true &&
     f.waves === true &&
     f.strategy === true &&
@@ -41,6 +42,8 @@ const props = defineProps<{
   brandId: string
   /** Admin or manager, and the brand is active. */
   canWrite: boolean
+  /** PL-6X.1: the questionnaire of this brand has been sent (the page learns it from the questionnaire card). */
+  questionnaireSent?: boolean
 }>()
 
 const { t, locale } = useI18n()
@@ -137,16 +140,16 @@ defineExpose({ load })
       </v-btn>
     </div>
 
-    <p
-      v-for="n in answersLink"
-      :key="n"
-      class="text-body-2 mb-3"
-      data-test="brand-files-answers-link"
-    >
-      <RouterLink :to="{ name: 'brands.questionnaire', params: { ulid: brandId } }">{{
-        t('app.questionnaire.panel.filesLink')
-      }}</RouterLink>
-    </p>
+    <div v-for="n in answersLink" :key="n" class="mb-3">
+      <v-btn
+        :to="{ name: 'brands.questionnaire', params: { ulid: brandId } }"
+        variant="outlined"
+        size="small"
+        prepend-icon="mdi-clipboard-text-outline"
+        data-test="brand-files-answers-link"
+        >{{ t('app.questionnaire.panel.filesLink') }}</v-btn
+      >
+    </div>
 
     <div
       v-if="canWrite"

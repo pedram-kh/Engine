@@ -52,6 +52,8 @@ async function mountPage(flags: {
   creators: boolean
   portal: boolean
   onboarding: boolean | undefined
+  /** The state of the questionnaire the API reports (default: sent, so the answers button is there). */
+  questionnaire?: 'unsent' | 'open' | 'submitted'
 }) {
   vi.mocked(brandsApi.show).mockResolvedValue({
     data: {
@@ -82,7 +84,7 @@ async function mountPage(flags: {
     meta: { total: 0, portal_url: 'https://portal.example.test/p/abc' },
   })
   vi.mocked(questionnaireApi.show).mockResolvedValue({
-    state: 'unsent',
+    state: flags.questionnaire ?? 'open',
     sent_at: null,
     submitted_at: null,
     changed_after_submit_at: null,
@@ -137,6 +139,20 @@ describe('BrandDetailPage behind features.client_onboarding (PL-6X.1)', () => {
     expect(w.find('[data-test="brand-files-answers-link"]').exists()).toBe(expected)
     if (!expected) expect(w.html()).not.toContain('questionnaire')
     w.unmount()
+  })
+
+  it('A9: "Questionnaire answers" is a button, and only once the questionnaire has been sent', async () => {
+    const all = { strategy: true, creators: true, portal: true, onboarding: true }
+    const unsent = await mountPage({ ...all, questionnaire: 'unsent' })
+    expect(unsent.find('[data-test="brand-files-answers-link"]').exists()).toBe(false)
+    unsent.unmount()
+    for (const state of ['open', 'submitted'] as const) {
+      const w = await mountPage({ ...all, questionnaire: state })
+      const link = w.get('[data-test="brand-files-answers-link"]')
+      expect(link.classes()).toContain('v-btn')
+      expect(link.text()).toBe('Questionnaire answers')
+      w.unmount()
+    }
   })
 
   it('flag absent (not false): the side column is what it was, no comment node', async () => {

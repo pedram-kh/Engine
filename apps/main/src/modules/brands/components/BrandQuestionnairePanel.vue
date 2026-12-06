@@ -5,13 +5,14 @@
  * (https only). Rendered only while `features.client_onboarding` is on.
  */
 import { ApiError, formatDateTime } from '@catalyst/api-client'
-import { computed, onMounted, ref } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { RouterLink } from 'vue-router'
 
 import { questionnaireApi, type QuestionnaireState } from '../api/questionnaire.api'
 
 const props = defineProps<{ agencyId: string; brandId: string; canManage: boolean }>()
+const emit = defineEmits<{ state: [state: QuestionnaireState['state']] }>()
 const { t, locale } = useI18n()
 
 const state = ref<QuestionnaireState | null>(null)
@@ -26,6 +27,14 @@ const savingBooking = ref(false)
 
 const date = (iso: string | null): string =>
   iso === null ? '' : formatDateTime(iso, locale.value, { dateStyle: 'medium' })
+// The brand page's other cards (Client files) show their link to the answers only once this one has been sent.
+watch(
+  () => state.value?.state,
+  (s) => {
+    if (s !== undefined) emit('state', s)
+  },
+  { immediate: true },
+)
 const unsent = computed(() => state.value?.state === 'unsent')
 const stateText = computed(() => {
   const s = state.value
