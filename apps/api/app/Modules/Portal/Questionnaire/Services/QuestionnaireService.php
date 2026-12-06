@@ -250,14 +250,6 @@ final class QuestionnaireService
         DB::afterCommit(fn () => $this->notifier->changedAfterSubmit($q, $ulid));
     }
 
-    private function isAnswered(BrandQuestionnaire $q, string $key): bool
-    {
-        [$values, $files] = $this->loadState($q->id);
-        $question = QuestionnaireDefinition::find($key);
-
-        return $question !== null && QuestionnaireProgress::isAnswered($question->kind, $question->takesFiles(), $values[$key] ?? null, $files[$key] ?? 0);
-    }
-
     /**
      * The 409: carries the other person's stored row (the controller turns it into the allow-listed body: value, revision and who wrote it
      * as a name, never an internal id).

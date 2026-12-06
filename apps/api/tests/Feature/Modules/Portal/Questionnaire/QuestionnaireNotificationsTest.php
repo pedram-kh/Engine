@@ -144,7 +144,7 @@ it('carries no comment text, no name and no address in the comment notification 
     $w = QuestionnaireWorld::build();
     qnNotifyPost($w, 'anna', 'CommentSecret two')->assertOk();
 
-    $rows = json_encode(Notification::query()->where('type', NotificationType::QuestionnaireCommentPosted->value)->get()->map(static fn ($n): array => $n->data)->all(), JSON_THROW_ON_ERROR);
+    $rows = json_encode(Notification::query()->where('type', NotificationType::QuestionnaireCommentPosted->value)->get()->map(static fn ($n): array => $n->data ?? [])->all(), JSON_THROW_ON_ERROR);
     expect(str_contains($rows, 'CommentSecret'))->toBeFalse()->and(str_contains($rows, '@client.example.test'))->toBeFalse()->and($rows)->toContain('pain_point');
     Mail::assertQueued(QuestionnaireActivityMail::class, static fn (QuestionnaireActivityMail $m): bool => ! str_contains($m->render(), 'CommentSecret') && ! str_contains($m->render(), '@client.example.test'));
 });

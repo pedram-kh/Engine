@@ -63,7 +63,7 @@ it('x1 RACE: with 29 live extras, two starts at the same moment: exactly one is 
 
     $results = array_column($out, 'result');
     sort($results);
-    expect($results)->toBe(['footage.extras_limit', 'ok'], json_encode($out))->and(lpxLive($w))->toBe(FootageLimits::EXTRAS_PER_SCRIPT);
+    expect($results)->toBe(['footage.extras_limit', 'ok'], json_encode($out, JSON_THROW_ON_ERROR))->and(lpxLive($w))->toBe(FootageLimits::EXTRAS_PER_SCRIPT);
 });
 
 it('x2 HOLD: while another transaction holds the brief row, starting an extra waits for it, then goes through', function (): void {
