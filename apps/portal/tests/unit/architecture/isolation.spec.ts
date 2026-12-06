@@ -4,7 +4,7 @@ import path from 'node:path'
 
 import { describe, expect, it } from 'vitest'
 
-import { portalHeaders, STORAGE_ORIGIN_VARIABLE } from '../../../build/portalHeaders'
+import { portalHeaders, STORAGE_ORIGIN_VARIABLE } from '../../../tooling/portalHeaders'
 
 const ROOT = path.resolve(__dirname, '../../../../..')
 const PORTAL = path.join(ROOT, 'apps/portal')

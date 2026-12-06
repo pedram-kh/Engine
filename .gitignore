@@ -33,7 +33,7 @@ apps/main/.env.native-production
 # with it, so it must always be tracked.
 !apps/main/public/_headers
 
-# The portal's headers file is generated at build time (apps/portal/build/portalHeaders.ts); never commit it.
+# The portal's headers file is generated at build time (apps/portal/tooling/portalHeaders.ts); never commit it.
 apps/portal/public/_headers
 
 # Editor / OS

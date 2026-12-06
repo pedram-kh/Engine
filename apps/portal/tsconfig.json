@@ -22,7 +22,7 @@
     "src/**/*.vue",
     "tests/**/*",
     "playwright/**/*",
-    "build/**/*",
+    "tooling/**/*",
     "env.d.ts",
     "vite.config.ts",
     "vitest.config.ts",

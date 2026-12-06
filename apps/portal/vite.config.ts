@@ -4,7 +4,7 @@ import vue from '@vitejs/plugin-vue'
 import { defineConfig } from 'vite'
 import vuetify from 'vite-plugin-vuetify'
 
-import { portalHeadersPlugin } from './build/portalHeaders'
+import { portalHeadersPlugin } from './tooling/portalHeaders'
 
 /** The portal's own dev server. `/api` and `/sanctum` go to Laravel; the portal is same-origin to the browser, so cookies are host-only. */
 const proxyTarget = process.env.CATALYST_PORTAL_API_PROXY_TARGET ?? 'http://127.0.0.1:8000'
