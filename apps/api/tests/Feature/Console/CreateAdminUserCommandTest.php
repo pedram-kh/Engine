@@ -80,6 +80,21 @@ it('accepts an explicit agency role', function (): void {
     expect($membership->role)->toBe(AgencyRole::AgencyManager);
 });
 
+it('refuses the agency_editor role (PL-7.1: an editor is only ever invited) and creates no account', function (): void {
+    Agency::factory()->createOne(['slug' => 'catalyst']);
+
+    $this->artisan('admin:create', [
+        'email' => 'editor@example.com',
+        '--first-name' => 'Eda',
+        '--last-name' => 'Editor',
+        '--agency' => 'catalyst',
+        '--role' => 'agency_editor',
+    ])->assertFailed();
+
+    expect(User::query()->where('email', 'editor@example.com')->exists())->toBeFalse();
+    // Positive control: the same call with a workspace role succeeds (the test above, `agency_manager`).
+});
+
 it('refuses to touch an existing email (never updates or escalates)', function (): void {
     User::factory()->createOne(['email' => 'taken@example.com']);
     $before = User::query()->count();
