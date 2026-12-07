@@ -1,0 +1,3 @@
+# Single-page-app fallback (Netlify). Shipped from the build so every environment gets it.
+# No "!" force flag: a request that matches a real file (assets, .well-known/apple-app-site-association, favicon) is served as that file; only paths with no file get index.html.
+/*  /index.html  200

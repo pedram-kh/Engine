@@ -1538,5 +1538,6 @@ New tables: the ten of PL-6X.1 (`2026_12_05_100000` to `100009`; see `pl-6x-1-re
 - [ ] Staging runs PostgreSQL 18.4; production 17.9. Before the merge, either staging moves to 17 or the PL migrations are rehearsed on 18 and the difference is accepted in writing.
 - [ ] Machine-written strings in 24 locales need a native reading.
 - [ ] `walk-record.yml` re-records the Linux baselines after the merge if a route list names the new screens.
+- [ ] The SPA fallback now ships in the build (`_redirects` in `apps/main`, `apps/admin` and `apps/portal`); a hand-made rule on the Netlify sites may stay or be removed after confirming.
 
 **What is NOT proven anywhere yet:** a real phone (uploads, the picker, camera, a closed and resumed app); a real mailbox (invitation and request mails were read in a mail catcher only); a real bucket (CORS, presigned uploads were run against MinIO only); Safari and Firefox (Chromium only); a native reading of the 24 locales (machine-written). Also: the agency app at 390 px (navigation drawer, row 130), the closing flag switch of the walk seeder, and a walk of the agency footage review at 390 px.
