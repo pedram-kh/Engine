@@ -57,9 +57,10 @@ it('seeds two people on Bolt Snacks (one added by the other), nobody on Quiet Br
     $brand = fn (string $n): int => (int) DB::table('brands')->where('name', $n)->value('id');
     $people = fn (string $n): int => DB::table('client_people')->where('brand_id', $brand($n))->count();
     expect($people('Bolt Snacks'))->toBe(2)->and($people('Quiet Brand'))->toBe(0)->and(DB::table('client_person_inviters')->count())->toBe(1);
-    $added = DB::table('client_person_inviters')->first();
-    expect(DB::table('client_people')->where('id', $added->client_person_id)->value('brand_id'))->toBe($brand('Bolt Snacks'))
-        ->and(DB::table('client_people')->where('id', $added->invited_by_client_person_id)->value('email_normalized'))->toBe(Pl42WalkSeeder::DORA);
+    $addedId = DB::table('client_person_inviters')->value('client_person_id');
+    $inviterId = DB::table('client_person_inviters')->value('invited_by_client_person_id');
+    expect(DB::table('client_people')->where('id', $addedId)->value('brand_id'))->toBe($brand('Bolt Snacks'))
+        ->and(DB::table('client_people')->where('id', $inviterId)->value('email_normalized'))->toBe(Pl42WalkSeeder::DORA);
     expect(DB::table('brand_portals')->where('brand_id', $brand('Quiet Brand'))->exists())->toBeTrue();
 
     expect(DB::table('brand_client_files')->where('brand_id', $brand('Bolt Food'))->count())->toBe(2)
