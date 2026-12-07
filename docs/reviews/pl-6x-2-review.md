@@ -166,6 +166,64 @@ The Strategy folder on sqlite was not run again whole after the one-line fix to 
 
 Static: Pint whole project passed; Larastan whole project: first run 2 errors in the new seeder test (`property.nonObject`), fixed by reading the two columns with `value()` instead of an object, then **No errors**; vue-tsc main, admin and portal exit 0; ESLint (`pnpm lint:frontend`: main, admin, packages) exit 0 with 14 existing warnings (`vue/one-component-per-file`) and portal ESLint exit 0; Prettier `--check .` exit 0.
 
-Walks, run alone and unsandboxed on this machine: agency **126 of 126 identical**; creator **150 targets identical** to its baseline (the count in the baseline file is 150, not the 146 of the old note; both compare identical, with the same mock-API 503 messages the baseline records).
+Walks, run alone and unsandboxed on this machine: agency **126 of 126 identical**; creator **150 targets identical** to its baseline. **Corrected on 2026-12-07 (B1):** the baseline file `walk-linux-baselines/creator.json` holds **146** targets; the run counts **150** because it also records the 4 targets of `creator.assignment.brief` (dark and light, desktop and mobile), which are listed in `new-routes.mjs` and skipped by the compare. The earlier sentence "the count in the baseline file is 150" was wrong: 150 was the count of the run's own output file. See B1 below.
 
 Not run: full suites in one go (rule 4.1); anything on CI (not pushed); Playwright specs of earlier chunks (pl6x1 and before) were not re-run in this stage; the migration rehearsal was done in Part 0.
+
+# Stage 3: walk fixes, close-out (2026-12-07)
+
+Start state: branch `pl`, tip `9494da73` after the Stage 2 records; nothing pushed. Strings are machine-written in all 24 locales (said once, here).
+
+## The walk of 2026-12-07
+
+Pedram walked the stack (23 steps); all 23 passed. He gave four rulings and asked for six fixes. Nothing was pushed before this stage's end.
+
+## Pedram's rulings
+
+- **A1** Home wave task: "Approve <n> items in <wave name>" (singular and plural), no sub-line, button "Review". Seen in a browser at 1600 and 390 px. Break-revert: 2 red.
+- **A2** Files titles: "Requested by your agency" (with "Your agency is waiting for these files."), "Send other files" (with "Anything else you want your agency to have."), "Sent files"; no open request, no request box. Seen at 1600 and 390 px. Break-revert: 1 red.
+- **A3** Optional note "Add a note for your agency": 500 characters, counted, trimmed, plain text; one note stored on each file when several are chosen; shown on the portal Files list and in the agency Client files beside the uploader; one nullable column (`brand_client_files.note`); the note stays on uploader erasure; never in a mail, a bell text, an audit row or a log. Break-reverts (Pest, component): 8 red in total, each restored green. **Found by the matrix, not by a new test:** it broke two older gates (the portal controller named an input `note`, which `PortalGatesTest` G3 forbids; the agency list read the onboarding flag on a normal route, which `QuestionnaireGatesTest` forbids). Fixed in `4fa15823` (input `client_note`; the note is looked up only for files sent by a client person, and the flag is read only then). **Known property:** with the flag switched off after clients used it, the agency does not see notes of existing files (the flag check stays); a brand with no client files makes no query and reads no flag.
+- **A4** Several files per request: fulfilled on the first kept file, one bell notification; a fulfilled request still takes "Add another file" for 14 days unless withdrawn; a withdrawn request takes nothing, and a file completing after the withdrawal is kept unlinked; the agency row lists all files. Two-connection proofs on PostgreSQL 16 (`Pl6x2LockProofsTest`, 22 passed). Break-reverts: 9 red on sqlite and PostgreSQL, restored green.
+
+## Fixes B1 to B6
+
+- **B1 (146 or 150).** The baseline file holds **146** targets (`meta.targets` 146, platform linux; one commit, `753e9467`, recorded from `main` at `09169b5a`). A run on the `pl` tip gives **150**: the same 146 ids plus the 4 ids of `creator.assignment.brief`, a route added by PL-6.2 (`d988287e`) and listed in `apps/main/tools/walk/new-routes.mjs`; `compare()` skips listed ids and prints the run's count. CI run `47710832367`, job "Walks (creator 146, Linux)", printed "creator: 150 targets" and "COMPARE OK: 150 targets identical to creator.json". So the records were right to say 146 for the baseline, and the Stage 2 sentence "150 in the baseline file" was wrong (corrected above). No baseline changed.
+- **B2 (row 127 closed).** Filip, who submits, now has a voice take beside his first video before the submit (submitted footage refuses new clips). One block, lanes video and voice, both "uploaded". Seen in a browser at 1600 px (review dialog: Hook A shows Video and Voice, each with Approve / Ask to re-film / Download; "0 of 3 approved"); at 390 px only the top of the dialog was in the picture, the voice row there is from page text. Break-revert: 3 red.
+- **B3 (row 128 closed).** `Pl6x2WalkSeeder` switches the flags off before the chain and on at the end, so it runs with the flags already on (`Pl6x2WalkSeederTest`, database Pennant store). Break-revert: removing the switch-off gives red ("Invite this creator again from the campaign first"). **Not proven:** the closing switch-on; removing it stays green because earlier seeders leave the flags on.
+- **B4.** `walk:seed-pl6x2 --addresses=` writes the sign-in table from the database: every walk person with role and type, every client person with the brand's portal link (Ines included), brands with a portal and nobody ("(nobody yet) Quiet Brand"); no password. Break-reverts: 2 red.
+- **B5.** Opened in a real browser: the comment thread on a question (client at 1600 and 390; agency side, Anna's comment, the agency reply, the client sees "Ada Admin"), "Check your answers" (all 8 sections at 1600 and 390) and the agency answers page (8 sections at 1600, scrolled; 390 scrolled too). At 1600 the agency answers section 03 and the last questions of "Brand voice" were only partly in the pictures. **Finding:** at 390 in a fresh browser the agency app's navigation drawer is open and the content is about 100 px wide; it scrolls sideways. It also does this on the untouched Brand page: shell behaviour from before this sprint (tech-debt row 130).
+- **B6.** The staging seed adds a file with a note (`logo-notes.pdf`) and a request "Brand photos" answered by two files; `staging:clean-onboarding` removes them. Test expects 5 client files, 1 open and 2 fulfilled requests, 3 linked files, 1 note. Break-revert: 1 red.
+
+## Runs (clean shell each; database named)
+
+Playwright `pl6x2`, run alone, database `pl6x2_e2e` (PostgreSQL 16, 5441; MinIO bucket `pl6x2-media`; mail catcher 8125): **13 passed** (46 s), run again after the `client_note` change. The new tests cover the task title, section titles, a note stored and shown on both sides with the 500-character limit, two files for one request, and "Add another file" on a fulfilled request. The spec's own break-revert was not run; the component and Pest break-reverts cover the same code. In the spec's picture `files-add-another-1600` only the top of the page shows, so the added file there was asserted by the test, not seen.
+
+Vitest (2 workers, by folder), all green: main brands 13 files / 137 tests; strategy 47 / 560; creators 33 / 592; notifications 21 / 479; settings 1 / 4; core/i18n 19 / 375; composables 6 / 54; architecture 79 / 992; admin 70 / 754; api-client 11 / 249; client-view 5 / 72; portal 17 / 198.
+
+Pest, one folder at a time, `php -d memory_limit=1G`:
+
+| Folder        | sqlite (`:memory:`)          | PostgreSQL 16 (`pl6x2a_test`, 5442) |
+| ------------- | ---------------------------- | ----------------------------------- |
+| Portal        | 365 passed, 2 skipped        | 367 passed                          |
+| Brands        | 93 passed                    | 93 passed                           |
+| Agencies      | 335 passed, 1 skipped        | 336 passed                          |
+| Notifications | 378 passed                   | 378 passed                          |
+| Strategy      | 848 passed, 44 skipped       | 890 passed, 2 skipped               |
+| Console       | 94 passed                    | 94 passed                           |
+| TestHelpers   | 146 passed                   | 146 passed                          |
+| Erasure       | 341 passed, 1 skipped        | 342 passed                          |
+| LockProofs    | 58 skipped (PostgreSQL only) | 58 passed                           |
+| tests/Unit    | 223 passed                   | 223 passed                          |
+
+PostgreSQL 17 (`pl6x2reh17_test`, 5443): the `Pl6x2` folder 85 passed (2089 assertions); `Pl6x2LockProofsTest` 22 passed. Note: the sqlite Agencies and Notifications runs came before `4fa15823` and were not repeated on sqlite; both passed on PostgreSQL 16 after it.
+
+Static: Pint whole project passed. Larastan whole project: first run found 15 errors (a read of `note` on an untyped row in `ClientFiles.php`, and untyped rows and `getContent()` in three of this stage's tests); fixed with types and casts in `6c7f38cf`, then **No errors**; the touched tests re-ran green (7, 10 and 5 passed). vue-tsc main, admin and portal exit 0. ESLint (`pnpm lint`, whole project) exit 0 and portal ESLint exit 0. Prettier `--check .` exit 0.
+
+Migration rehearsal (the two new ones, `2026_12_08_100000` and `100001`; whole list up, down, up; clean env): PostgreSQL 16 (`pl6x2reh16_test`): fingerprint `52b7d38f4a07775be69e038b2e128287` (2985 facts) after both ups; 100000: up 2.6 ms, down 2.7 ms, ACCESS EXCLUSIVE on `brand_client_files` only; 100001: up 3.3 ms, down 4.3 ms, ACCESS EXCLUSIVE and SHARE on `brand_client_files`. PostgreSQL 17 (`pl6x2reh17_test`): same fingerprint; 100000 up 2.6 / down 2.5 ms; 100001 up 3.2 / down 3.6 ms; same locks.
+
+## Not run / not read / not proven
+
+- No full suite was run in one go; no Playwright spec of earlier chunks was re-run.
+- Walks (agency and creator) were not re-recorded in this stage; with the flag off no page gains a node, which the flag-off tests cover.
+- Not seen in a browser: the agency drawer at 390 (seen, broken, pre-existing), the footage dialog's voice row at 390, the agency answers page section 03 at 1600 in full, the file added by "Add another file" (asserted only). `/dashboard` at 390 gave a blank shot; not investigated.
+- Not proven: the closing flag switch in the walk seeder; a real phone, a real mailbox, a real bucket, Safari and Firefox; native reading of the 24 locales.

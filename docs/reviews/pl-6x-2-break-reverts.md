@@ -90,3 +90,22 @@ Date: 2026-12-06. Branch `pl`. For every gate and proof of the PL-6X.2 backend: 
 - BR-7.10 gate g1: Home flag check off | PortalHomeController.php | Tests: 1 failed, 2 passed (50 assertions) | red: FAILED Tests\Feature\Modules\Portal\Pl6x2\Pl6x2GatesTest > it g1 every r…
 - BR-7.11 gate g3 (archive and hard delete): NOT break-reverted: it asserts the database's restrict and the existing archive rules, which this chunk did not write; its positive controls are the row counts before and after.
 - Note on the two PostgreSQL proofs that were first weak: the first versions of `BR-7.5` (the person re-read at completion) and `BR-7.7` (the row lock in withdraw) stayed GREEN, because the earlier proofs ran into another lock first (the completion already waits at its first look at the person; the withdraw proof held the withdraw itself). Two proofs were added (`t3 BETWEEN`: the removal lands between the size check and the keeping; `t4 HOLD (other way)`: a fulfilment held, a withdraw must wait) and the breaks `BR-7.5b` and `BR-7.7b` above went red. The two green lines were deleted from this log on purpose; this note is the record of them.
+
+## Stage 3 (walk fixes, 2026-12-07)
+
+Each line: the break, what went red, restored green. Databases: sqlite `:memory:` unless named; PostgreSQL 16 `pl6x2a_test`.
+
+- BR-A1: wave title forced back to the wave name: 2 red (screens spec: home needs, A1 singular/plural); restored: 18 green.
+- BR-A2: request box drawn always (v-if true): 1 red (A2 test: no open request -> not drawn); restored green.
+- BR-A3 (Pl6x2NotesTest, sqlite): note planted in the audit metadata -> 1 red (never-in-audit); note planted in the bell data -> see run; `max:500` rule removed -> 1 red (501 refused); flag gate removed from the agency note read -> 1 red (flag off carries no key). Each restored -> 10 green.
+- BR-A3 UI: portal complete() without the note -> 1 red; note not trimmed -> 1 red; agency note line `v-if` forced false -> 1 red; each restored green.
+- BR-A4 (sqlite, Pl6x2RequestsTest): fulfilled request answered null (one file per request again) -> 3 red; second file re-announcing the fulfilment -> 2 red; no 14-day limit -> 1 red; withdrawn request accepting files -> 3 red. Restored: 18 green.
+- BR-A4 (PostgreSQL 16, Pl6x2LockProofsTest --filter A4, 4 tests): fulfilled answered null -> 2 red; `lockForUpdate` removed from the request lookup -> 1 red. Restored: 22 green (whole file).
+- BR-A4 UI: fulfilled group v-if forced true -> 2 red; "Add another file" button choosing no request -> 1 red; agency panel showing only the first file -> 1 red. Restored green.
+- B2 br: voice call removed -> 3 red (Pl63 B2 test, Pl6x2 seeder test wav count, one more); restored; Pl63WalkSeederTest 7 passed sqlite
+- B3 br: flagsOff removed -> 1 red (Invite this creator again from the campaign first). Final flagsOn removed -> stays green (earlier seeders leave the flags on), so the closing switch-on is NOT proven by a red test.
+- B4 br: client link blanked -> 1 red; creators dropped from table -> 1 red
+- B6 br: staging call removed -> 1 red
+- C2 finds: A3 had broken two older gates (PortalGatesTest G3 red: portal controller named an input 'note'; QuestionnaireGatesTest red: agency files list read the onboarding flag on a normal route). Fixes: input renamed client_note; notes looked up only for files sent by a client person, flag read after that. Both red before the fix = break-revert evidence; green after.
+
+**Honest limits:** the closing `flagsOn()` of the walk seeder (B3) is not proven by any red test. The Playwright spec was not break-reverted itself.
