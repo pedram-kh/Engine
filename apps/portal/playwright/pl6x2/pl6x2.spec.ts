@@ -1,4 +1,4 @@
-import { mkdirSync } from 'node:fs'
+import { copyFileSync, mkdirSync } from 'node:fs'
 
 import {
   expect,
@@ -154,6 +154,11 @@ test('Home: the questionnaire, the file asked for, the scripts and the kick-off 
   await expect(needs).toContainText(/questionnaire/i)
   await expect(needs).toContainText(/asked for/i)
   await expect(t(page, 'home-kickoff')).toBeVisible()
+  // A1: the wave is a task: "Approve <n> items in <wave>", no sub-line, a button "Review"
+  const wave = page.locator('[data-test^="home-need-wave-"]').first()
+  await expect(wave.locator('h3')).toHaveText(/^Approve \d+ items? in Scripts Wave 1$/)
+  await expect(wave.locator('p')).toHaveCount(0)
+  await expect(wave.locator('[data-test="home-need-open"]')).toHaveText('Review')
   await snap(page, 'home-1600.png')
   // the file item leads to the Files page with that request chosen
   await needs.locator('[data-test="home-need-open"]').nth(1).click()
@@ -289,6 +294,134 @@ test('request: the agency withdraws one; the client no longer sees it', async ({
   await expect(t(page, 'files-list')).toBeVisible()
   await expect(t(page, `files-request-${id}`)).toHaveCount(0)
   await ctx.close()
+})
+
+const EXTRA = '/tmp/pl6x2/e2e-extra.pdf'
+let twoFilesRequest = ''
+
+test('Files: the three boxes and the list carry the rulings A2 titles; no request, no request box', async ({
+  browser,
+  request,
+}) => {
+  const [ctx, page] = await clientContext(browser, request, boltKey, ANNA)
+  await page.goto(`/b/${boltKey}/files`)
+  await expect(t(page, 'files-list')).toBeVisible()
+  await expect(t(page, 'files-requests-title')).toHaveText('Requested by your agency')
+  await expect(t(page, 'files-requests-line')).toHaveText('Your agency is waiting for these files.')
+  await expect(t(page, 'files-uploader-title')).toHaveText('Send other files')
+  await expect(t(page, 'files-uploader-line')).toHaveText(
+    'Anything else you want your agency to have.',
+  )
+  await expect(t(page, 'files-list-title')).toHaveText('Sent files')
+  await snap(page, 'files-sections-1600.png')
+  await ctx.close()
+
+  // Dora's brand has no open request: there is no request box at all
+  const [dora, doraPage] = await clientContext(browser, request, snacksKey, DORA)
+  await doraPage.goto(`/b/${snacksKey}/files`)
+  await expect(t(doraPage, 'files-uploader-title')).toBeVisible()
+  await expect(t(doraPage, 'files-requests')).toHaveCount(0)
+  await dora.close()
+})
+
+test('note: a note typed with a file is stored, shown on the Files list and beside the uploader in the agency panel; 500 characters is the limit', async ({
+  browser,
+  request,
+}) => {
+  const note = 'This is the current price list, valid from January.'
+  const [ctx, page] = await clientContext(browser, request, boltKey, ANNA)
+  await page.goto(`/b/${boltKey}/files`)
+  await expect(t(page, 'files-list')).toBeVisible()
+  await field(page, 'files-note-other').fill(`  ${note}  `)
+  await expect(t(page, 'files-note-other-count')).toContainText('/ 500')
+  await t(page, 'files-input').setInputFiles(PDF)
+  await expect(fileRow(page, 'e2e-price-list.pdf')).toBeVisible({ timeout: 30_000 })
+  await expect(
+    fileRow(page, 'e2e-price-list.pdf').locator('[data-test^="files-file-note-"]'),
+  ).toHaveText(note)
+  await snap(page, 'files-note-1600.png')
+  // the box accepts no more than 500 characters
+  await field(page, 'files-note-other').fill('')
+  await field(page, 'files-note-other').focus()
+  await page.keyboard.insertText('x'.repeat(600))
+  expect(await field(page, 'files-note-other').inputValue()).toHaveLength(500)
+  await ctx.close()
+
+  const [agency, agencyPage] = await agencyContext(browser, 1600)
+  await agencyPage.goto(`${MAIN}/brands/${I.bolt}`)
+  const shown = agencyPage.locator('[data-test^="brand-file-note-"]').filter({ hasText: note })
+  await expect(shown).toHaveCount(1)
+  await agencyPage.locator('[data-test^="brand-file-note-"]').first().scrollIntoViewIfNeeded()
+  await agencyPage.screenshot({ path: `${SHOTS}/agency-note-1600.png` })
+  await agency.close()
+
+  // another brand's client sees none of it
+  const [dora, doraPage] = await clientContext(browser, request, snacksKey, DORA)
+  await doraPage.goto(`/b/${snacksKey}/files`)
+  await expect(t(doraPage, 'files-uploader-title')).toBeVisible()
+  await expect(doraPage.locator('body')).not.toContainText(note)
+  await dora.close()
+})
+
+test('request: two files for one request are both kept and listed, the request is fulfilled once; the agency row lists both', async ({
+  browser,
+  request,
+}) => {
+  const admin = await as(ADMIN)
+  const made = await admin.send('POST', `${base}/file-requests`, { title: 'Two files please' })
+  expect(made.status).toBe(201)
+  twoFilesRequest = made.json.data.id as string
+
+  const [ctx, page] = await clientContext(browser, request, boltKey, ANNA)
+  await page.goto(`/b/${boltKey}/files`)
+  await expect(t(page, `files-request-${twoFilesRequest}`)).toBeVisible()
+  // earlier tests left a copy of each file in the list: count before and after
+  const pdfBefore = await fileRow(page, 'e2e-price-list.pdf').count()
+  const pngBefore = await fileRow(page, 'e2e-logo.png').count()
+  const chooser = page.waitForEvent('filechooser')
+  await t(page, `files-request-upload-${twoFilesRequest}`).click()
+  await (await chooser).setFiles([PDF, PNG])
+  await expect(t(page, `files-request-${twoFilesRequest}`)).toHaveCount(0, { timeout: 30_000 })
+  await expect(t(page, `files-fulfilled-${twoFilesRequest}`)).toBeVisible()
+  await expect(fileRow(page, 'e2e-price-list.pdf')).toHaveCount(pdfBefore + 1, { timeout: 30_000 })
+  await expect(fileRow(page, 'e2e-logo.png')).toHaveCount(pngBefore + 1, { timeout: 30_000 })
+  await snap(page, 'files-two-1600.png')
+  await ctx.close()
+
+  const [agency, agencyPage] = await agencyContext(browser, 1600)
+  await agencyPage.goto(`${MAIN}/brands/${I.bolt}`)
+  await expect(t(agencyPage, `brand-request-status-${twoFilesRequest}`)).toContainText(/fulfilled/i)
+  await expect(
+    agencyPage.locator(`[data-test^="brand-request-file-${twoFilesRequest}-"]`),
+  ).toHaveCount(2)
+  await agencyPage.screenshot({ path: `${SHOTS}/agency-two-files-1600.png` })
+  await agency.close()
+})
+
+test('request: a fulfilled request still takes "Add another file"; the agency row then lists three', async ({
+  browser,
+  request,
+}) => {
+  copyFileSync(PDF, EXTRA)
+  const [ctx, page] = await clientContext(browser, request, boltKey, ANNA)
+  await page.goto(`/b/${boltKey}/files`)
+  await expect(t(page, 'files-fulfilled-title')).toHaveText('Fulfilled')
+  const chooser = page.waitForEvent('filechooser')
+  await t(page, `files-fulfilled-add-${twoFilesRequest}`).click()
+  await (await chooser).setFiles(EXTRA)
+  await expect(fileRow(page, 'e2e-extra.pdf')).toBeVisible({ timeout: 30_000 })
+  // it stays a fulfilled request (it does not come back as open)
+  await expect(t(page, `files-request-${twoFilesRequest}`)).toHaveCount(0)
+  await expect(t(page, `files-fulfilled-${twoFilesRequest}`)).toBeVisible()
+  await snap(page, 'files-add-another-1600.png')
+  await ctx.close()
+
+  const [agency, agencyPage] = await agencyContext(browser, 1600)
+  await agencyPage.goto(`${MAIN}/brands/${I.bolt}`)
+  await expect(
+    agencyPage.locator(`[data-test^="brand-request-file-${twoFilesRequest}-"]`),
+  ).toHaveCount(3)
+  await agency.close()
 })
 
 test('another brand: Dora reaches nothing of Bolt Food', async ({ browser, request }) => {

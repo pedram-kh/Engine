@@ -78,7 +78,7 @@ final class SeedWalkPl6x2 extends Command
             $role = match (true) {
                 $kind === 'creator' => 'creator',
                 $kind === 'platform_admin' => 'platform admin',
-                default => 'agency '.($u->role ?? $kind).($isB ? ' (the other agency)' : ''),
+                default => 'agency '.str_replace('agency_', '', (string) ($u->role ?? $kind)).($isB ? ' (the other agency)' : ''),
             };
             $app = match ($kind) {
                 'platform_admin' => 'admin app',
