@@ -72,7 +72,7 @@ it('seeds the three questionnaire states, a voice take on a hook, four extras fo
 
     expect(pl6x1Extras('filip'))->toBe(4)->and(pl6x1Extras('nora'))->toBe(30)->and(pl6x1Extras('emil'))->toBe(0)->and(pl6x1Extras('hana'))->toBe(2);
     // Emil: a voice take on one block of its own, and one beside his video on his first block (two files on one block).
-    expect(DB::table('footage_clips')->where('container', 'wav')->where('status', 'uploaded')->count())->toBe(2);
+    expect(DB::table('footage_clips')->where('container', 'wav')->where('status', 'uploaded')->count())->toBe(3);
     $emilSubmission = (int) DB::table('footage_submissions')->where('creator_id', (int) DB::table('creators')->where('user_id', User::query()->where('email', 'emil'.Pl32WalkSeeder::DOMAIN)->value('id'))->value('id'))->value('id');
     $lanes = DB::table('footage_slots')->where('submission_id', $emilSubmission)->whereNotNull('current_clip_id')->orderBy('id')->get(['script_id', 'kind', 'ref', 'lane'])
         ->groupBy(fn (object $r): string => $r->script_id.'|'.$r->kind.'|'.$r->ref)->map(fn ($g): array => $g->pluck('lane')->sort()->values()->all());

@@ -36,6 +36,7 @@ use App\Modules\Waves\Features\WavesEnabled;
 use App\Modules\Waves\Models\Wave;
 use App\Modules\Waves\Models\WaveMarket;
 use Closure;
+use Database\Seeders\Support\WalkBytes;
 use Illuminate\Contracts\Http\Kernel;
 use Illuminate\Database\Seeder;
 use Illuminate\Http\Request;
@@ -58,7 +59,7 @@ use RuntimeException;
  *   empty and she has not submitted, so Submit shows the warning.
  * Everybody else who uploads has read the brief first (the server refuses a clip before that).
  * - Emil: HALF uploaded (one clip of the hooks), not submitted.
- * - Filip: SUBMITTED (every hook has a clip; the agency has not looked yet).
+ * - Filip: SUBMITTED (every hook has a clip, and a voice take beside the first video: one block, two files; the agency has not looked yet).
  * - Zuzana: RE-FILM ASKED (submitted; the agency asked for the first clip again with a note; she has not re-filmed yet).
  * - Hana: APPROVED (brief sent now, footage submitted, every clip approved by the agency).
  * - Dana: a BRIEF UPDATE AFTER CLIPS (she submitted; then "Send update" went out with new words: her hooks are marked "changed").
@@ -123,6 +124,7 @@ final class Pl63WalkSeeder extends Seeder
 
         $filip = $who('filip');
         $this->fill($filip);
+        $this->voiceBesideFirstVideo($filip);
         $this->submit($filip);
 
         $zuzana = $who('zuzana');
@@ -245,6 +247,33 @@ final class Pl63WalkSeeder extends Seeder
         foreach ($parts as $part) {
             $slice = substr($bytes, ($part['number'] - 1) * (int) $start['part_bytes'], (int) $part['bytes']);
             $this->put($part['url'], $slice);
+        }
+        $svc->complete($c['creator'], $c['user'], $c['assignment'], $start['clip']);
+    }
+
+    /**
+     * PL-6X.2 B2: a voice take (WAV) on the first hook or line that has a video, before the creator submits, so the agency's review
+     * dialog shows TWO files of ONE block (each with its own Approve and Ask to re-film). The same calls the app makes.
+     *
+     * @param  array{user: User, creator: Creator, slot: WaveCreator, assignment: string}  $c
+     */
+    private function voiceBesideFirstVideo(array $c): void
+    {
+        $svc = app(FootageCreatorService::class);
+        $block = null;
+        foreach ($svc->view($c['creator'], $c['assignment'])['slots'] as $s) {
+            if (($s['kind'] ?? null) !== 'broll' && ($s['video']['state'] ?? 'empty') !== 'empty' && ($s['voice'] ?? null) === null) {
+                $block = $s['id'];
+                break;
+            }
+        }
+        if ($block === null) {
+            throw new RuntimeException('Pl63WalkSeeder: no hook or line with a video and no voice file yet.');
+        }
+        $bytes = WalkBytes::wav();
+        $start = $svc->start($c['creator'], $c['user'], $c['assignment'], $block, ['size' => strlen($bytes), 'filename' => 'voice-take.wav', 'mime' => 'audio/wav']);
+        foreach ($svc->signParts($c['creator'], $c['assignment'], $start['clip'], range(1, (int) $start['part_count']))['parts'] as $part) {
+            $this->put($part['url'], substr($bytes, ($part['number'] - 1) * (int) $start['part_bytes'], (int) $part['bytes']));
         }
         $svc->complete($c['creator'], $c['user'], $c['assignment'], $start['clip']);
     }

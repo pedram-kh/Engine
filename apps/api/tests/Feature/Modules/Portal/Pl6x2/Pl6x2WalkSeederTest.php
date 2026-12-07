@@ -70,7 +70,7 @@ it('seeds two people on Bolt Snacks (one added by the other), nobody on Quiet Br
         ->and(DB::table('brand_client_settings')->where('brand_id', $brand('Bolt Snacks'))->value('booking_url'))->toBeNull();
     // The PL-6X.1 world is still there: half answered, submitted, Emil's two voice takes, Hana in editing.
     expect(DB::table('brand_questionnaires')->count())->toBe(2)->and(DB::table('brand_questionnaires')->whereNotNull('submitted_at')->count())->toBe(1);
-    expect(DB::table('footage_clips')->where('container', 'wav')->where('status', 'uploaded')->count())->toBe(2);
+    expect(DB::table('footage_clips')->where('container', 'wav')->where('status', 'uploaded')->count())->toBe(3);
     // Running it again changes nothing.
     $this->seed(Pl6x2WalkSeeder::class);
     expect(DB::table('file_requests')->count())->toBe(2)->and(DB::table('client_person_inviters')->count())->toBe(1);

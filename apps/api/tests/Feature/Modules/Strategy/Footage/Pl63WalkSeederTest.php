@@ -3,7 +3,10 @@
 declare(strict_types=1);
 
 use App\Modules\Identity\Models\User;
+use App\Modules\Strategy\Footage\FootageReviewService;
 use App\Modules\Strategy\Footage\FootageSniffer;
+use App\Modules\Strategy\Models\WaveCreator;
+use App\Modules\Waves\Models\Wave;
 use Database\Seeders\Pl32WalkSeeder;
 use Database\Seeders\Pl63WalkCleanupSeeder;
 use Database\Seeders\Pl63WalkSeeder;
@@ -67,11 +70,28 @@ it('seeds every footage state: nothing, half, submitted, re-film asked, approved
     $emil = DB::table('footage_submissions')->where('creator_id', $emilCreator)->value('id');
     expect(DB::table('footage_slots')->where('submission_id', $emil)->where('state', 'uploaded')->count())->toBe(1)
         ->and(DB::table('footage_slots')->where('changed_since_upload', true)->count())->toBeGreaterThanOrEqual(1)
-        ->and(DB::table('footage_clips')->where('status', 'uploaded')->pluck('container')->unique()->sort()->values()->all())->toBe(['mov', 'mp4'])
+        ->and(DB::table('footage_clips')->where('status', 'uploaded')->pluck('container')->unique()->sort()->values()->all())->toBe(['mov', 'mp4', 'wav'])
         ->and(walkStore()->objects)->not->toBeEmpty();
     foreach (walkStore()->objects as $bytes) {
-        expect(substr($bytes, 4, 4))->toBe('ftyp');
+        // The videos are real MP4/MOV (an "ftyp" box); the one voice take (PL-6X.2 B2) is a real WAV (RIFF ... WAVE).
+        expect(substr($bytes, 4, 4) === 'ftyp' || (substr($bytes, 0, 4) === 'RIFF' && substr($bytes, 8, 4) === 'WAVE'))->toBeTrue();
     }
+});
+
+it('PL-6X.2 B2: Filip SUBMITTED his footage with a video and a voice file on one block (the review dialog shows both)', function (): void {
+    $this->seed(Pl63WalkSeeder::class);
+    $user = User::query()->where('email', 'filip'.Pl32WalkSeeder::DOMAIN)->firstOrFail();
+    $submission = DB::table('footage_submissions')->where('creator_id', (int) DB::table('creators')->where('user_id', $user->id)->value('id'))->first();
+    expect($submission->state)->toBe('submitted');
+    $lanes = DB::table('footage_slots')->where('submission_id', $submission->id)->whereNotNull('current_clip_id')->get(['script_id', 'kind', 'ref', 'lane'])
+        ->groupBy(fn (object $r): string => $r->script_id.'|'.$r->kind.'|'.$r->ref)->map(fn ($g): array => $g->pluck('lane')->sort()->values()->all());
+    expect($lanes->filter(fn (array $l): bool => $l === ['video', 'voice'])->count())->toBe(1);
+    // Both files are in the agency's review of this creator, each with its own state (so each can be approved or re-filmed on its own).
+    $wave = Wave::query()->withoutGlobalScopes()->where('name', 'Scripts Wave 1')->firstOrFail();
+    $slot = WaveCreator::query()->withoutGlobalScopes()->where('wave_id', $wave->id)->where('creator_id', (int) $submission->creator_id)->firstOrFail();
+    $both = collect(app(FootageReviewService::class)->view($wave, $slot->ulid)['slots'])
+        ->filter(fn (array $b): bool => ($b['video']['clip'] ?? null) !== null && ($b['voice']['clip'] ?? null) !== null);
+    expect($both)->toHaveCount(1)->and($both->first()['video']['state'])->toBe('uploaded')->and($both->first()['voice']['state'])->toBe('uploaded');
 });
 
 it('A10: Nora has TWO approved scripts (the second with lines and B-roll), every clip but B-roll in, not submitted; only Oskar has not read his brief', function (): void {
