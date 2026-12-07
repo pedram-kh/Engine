@@ -64,13 +64,25 @@ final class OnboardingScenes
      */
     public function clientPages(Agency $agency, Brand $brand, User $admin, ClientPerson $inviter, string $colleagueEmail): void
     {
-        $this->inAgency($agency, function () use ($agency, $brand, $admin, $inviter, $colleagueEmail): void {
-            app(ClientTeamService::class)->invite($inviter, 'Added Colleague', $colleagueEmail);
+        $this->team($agency, $inviter, $colleagueEmail);
+        $this->filesAndRequests($agency, $brand, $admin, $inviter);
+    }
+
+    /** PL-6X.2: `$inviter` (a client person) adds one colleague, by the team service. */
+    public function team(Agency $agency, ClientPerson $inviter, string $colleagueEmail): void
+    {
+        $this->inAgency($agency, fn () => app(ClientTeamService::class)->invite($inviter, 'Added Colleague', $colleagueEmail));
+    }
+
+    /** PL-6X.2: two Client files sent by `$uploader` and two file requests, one open and one answered by the first file. */
+    public function filesAndRequests(Agency $agency, Brand $brand, User $admin, ClientPerson $uploader): void
+    {
+        $this->inAgency($agency, function () use ($agency, $brand, $admin, $uploader): void {
             $requests = app(FileRequestService::class);
             $fulfilled = $requests->create($agency, $brand, $admin, 'Price list');
             $requests->create($agency, $brand, $admin, 'Product photos');
-            $this->filesUpload($inviter, 'price-list.pdf', 'application/pdf', WalkBytes::pdf(), $fulfilled->ulid);
-            $this->filesUpload($inviter, 'campaign-photo.jpg', 'image/jpeg', WalkBytes::jpg());
+            $this->filesUpload($uploader, 'price-list.pdf', 'application/pdf', WalkBytes::pdf(), $fulfilled->ulid);
+            $this->filesUpload($uploader, 'campaign-photo.jpg', 'image/jpeg', WalkBytes::jpg());
         });
     }
 
