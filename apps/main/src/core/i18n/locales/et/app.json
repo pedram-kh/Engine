@@ -1798,7 +1798,8 @@
         "deleteFailed": "Faili kustutamine ebaõnnestus. Proovige uuesti.",
         "downloadFailed": "Allalaadimist ei õnnestunud alustada.",
         "brandArchived": "See bränd on arhiveeritud. Taastage see, et selle faile muuta."
-      }
+      },
+      "clientNote": "Kliendi märkus"
     },
     "strategy": {
       "title": "Strateegia ja skriptid",

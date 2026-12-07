@@ -1798,7 +1798,8 @@
         "deleteFailed": "Filen kunde inte tas bort. Försök igen.",
         "downloadFailed": "Nedladdningen kunde inte startas.",
         "brandArchived": "Det här varumärket är arkiverat. Återställ det för att ändra dess filer."
-      }
+      },
+      "clientNote": "Anteckning från kunden"
     },
     "strategy": {
       "title": "Strategi och manus",

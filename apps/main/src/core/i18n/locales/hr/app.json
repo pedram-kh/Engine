@@ -1798,7 +1798,8 @@
         "deleteFailed": "Datoteku nije moguće izbrisati. Pokušajte ponovno.",
         "downloadFailed": "Preuzimanje nije moguće pokrenuti.",
         "brandArchived": "Ovaj brend je arhiviran. Vratite ga da biste mijenjali njegove datoteke."
-      }
+      },
+      "clientNote": "Bilješka klijenta"
     },
     "strategy": {
       "title": "Strategija i skripte",

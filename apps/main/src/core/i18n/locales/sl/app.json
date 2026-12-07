@@ -1798,7 +1798,8 @@
         "deleteFailed": "Datoteke ni bilo mogoče izbrisati. Poskusite znova.",
         "downloadFailed": "Prenosa ni bilo mogoče začeti.",
         "brandArchived": "Ta znamka je arhivirana. Obnovite jo, da boste lahko spreminjali njene datoteke."
-      }
+      },
+      "clientNote": "Opomba stranke"
     },
     "strategy": {
       "title": "Strategija in scenariji",

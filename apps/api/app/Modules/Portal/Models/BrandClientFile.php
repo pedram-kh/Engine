@@ -14,6 +14,7 @@ use Illuminate\Database\Eloquent\Model;
  * @property int $brand_file_id
  * @property int|null $uploaded_by_client_person_id
  * @property int|null $file_request_id
+ * @property string|null $note
  *
  * PL-6X.2: this Client file was sent by the brand's own people (and which request it answers). Survives Delete person, which nulls the uploader.
  */

@@ -1798,7 +1798,8 @@
         "deleteFailed": "Nie udało się usunąć pliku. Spróbuj ponownie.",
         "downloadFailed": "Nie udało się rozpocząć pobierania.",
         "brandArchived": "Ta marka jest zarchiwizowana. Przywróć ją, aby zmieniać jej pliki."
-      }
+      },
+      "clientNote": "Notatka od klienta"
     },
     "strategy": {
       "title": "Strategia i skrypty",

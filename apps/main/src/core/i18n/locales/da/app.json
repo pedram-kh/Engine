@@ -1798,7 +1798,8 @@
         "deleteFailed": "Filen kunne ikke slettes. Prøv igen.",
         "downloadFailed": "Download kunne ikke startes.",
         "brandArchived": "Dette brand er arkiveret. Gendan det for at ændre dets filer."
-      }
+      },
+      "clientNote": "Note fra kunden"
     },
     "strategy": {
       "title": "Strategi og scripts",

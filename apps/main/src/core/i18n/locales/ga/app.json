@@ -1798,7 +1798,8 @@
         "deleteFailed": "Níorbh fhéidir an comhad a scriosadh. Bain triail eile as.",
         "downloadFailed": "Níorbh fhéidir an íoslódáil a thosú.",
         "brandArchived": "Tá an branda seo cartlannaithe. Athchóirigh é chun a chomhaid a athrú."
-      }
+      },
+      "clientNote": "Nóta ón gcliant"
     },
     "strategy": {
       "title": "Straitéis agus scripteanna",

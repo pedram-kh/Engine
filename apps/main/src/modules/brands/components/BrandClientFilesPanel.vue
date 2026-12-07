@@ -211,6 +211,14 @@ defineExpose({ load })
             {{
               f.relationships.uploaded_by?.data.attributes.name ?? t('app.files.unknownUploader')
             }}
+            <div
+              v-if="f.attributes.client_note"
+              class="brand-files-note text-caption"
+              :data-test="`brand-file-note-${f.id}`"
+            >
+              <span class="text-medium-emphasis">{{ t('app.brandFiles.clientNote') }}:</span>
+              {{ f.attributes.client_note }}
+            </div>
           </td>
           <td>{{ formatDateTime(f.attributes.created_at, locale, { dateStyle: 'medium' }) }}</td>
           <td class="text-right">
@@ -290,6 +298,12 @@ defineExpose({ load })
 <style scoped>
 .brand-files-dropzone {
   border: 1px dashed rgb(var(--v-theme-border-color));
+}
+
+.brand-files-note {
+  margin-top: 2px;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
 }
 
 .brand-files-dropzone--over {

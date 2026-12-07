@@ -1798,7 +1798,8 @@
         "deleteFailed": "Il-fajl ma setax jitħassar. Erġa' pprova.",
         "downloadFailed": "It-tniżżil ma setax jibda.",
         "brandArchived": "Din il-marka hija arkivjata. Irkuprah biex tbiddel il-fajls tagħha."
-      }
+      },
+      "clientNote": "Nota mill-klijent"
     },
     "strategy": {
       "title": "Strateġija u skripts",

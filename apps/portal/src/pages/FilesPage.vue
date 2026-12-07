@@ -39,6 +39,8 @@ interface UploadRow {
   name: string
   size: number
   request: string | null
+  /** The note typed for this upload (trimmed; empty when none), sent when the file is finished. */
+  note: string
   progress: number
   status: 'sending' | 'failed' | 'done'
   refusal: string | null
@@ -48,6 +50,10 @@ interface UploadRow {
   controller: AbortController | null
 }
 const rows = reactive<UploadRow[]>([])
+/** A3: the optional note for the agency, typed before the files are chosen; one note for every file chosen in one go. One box per kind of upload. */
+const NOTE_MAX = 500
+const noteOther = ref('')
+const noteRequest = ref('')
 const note = ref<string | null>(null)
 const removing = ref<string | null>(null)
 const failure = ref<string | null>(null)
@@ -128,7 +134,7 @@ async function run(row: UploadRow): Promise<void> {
         start: (f) => filesApi.start(f.name, f.size, f.type || null, row.request),
         resume: (u) => filesApi.resume(u),
         signParts: (u, parts) => filesApi.signParts(u, parts),
-        complete: (u) => filesApi.complete(u),
+        complete: (u) => filesApi.complete(u, row.note === '' ? null : row.note),
       },
       row.file,
       (f) => {
@@ -157,12 +163,17 @@ async function run(row: UploadRow): Promise<void> {
 
 function add(files: FileList | null, request: string | null): void {
   note.value = null
-  for (const file of Array.from(files ?? [])) {
+  const box = request === null ? noteOther : noteRequest
+  const text = box.value.trim().slice(0, NOTE_MAX)
+  const chosenFiles = Array.from(files ?? [])
+  if (chosenFiles.length > 0) box.value = ''
+  for (const file of chosenFiles) {
     const row = reactive<UploadRow>({
       id: ++seq,
       name: file.name,
       size: file.size,
       request,
+      note: text,
       progress: 0,
       status: 'sending',
       refusal: null,
@@ -255,6 +266,19 @@ onBeforeUnmount(() => {
         >
           <h2 class="files__h2" data-test="files-requests-title">{{ t('files.requested') }}</h2>
           <p class="files__line" data-test="files-requests-line">{{ t('files.requestedLine') }}</p>
+          <label class="files__field">
+            <span>{{ t('files.noteLabel') }}</span>
+            <textarea
+              v-model="noteRequest"
+              class="files__textarea"
+              rows="2"
+              :maxlength="NOTE_MAX"
+              data-test="files-note-request"
+            ></textarea>
+            <span class="files__count" data-test="files-note-request-count"
+              >{{ noteRequest.length }} / {{ NOTE_MAX }}</span
+            >
+          </label>
           <ul class="files__list">
             <li
               v-for="r in data.requests"
@@ -282,6 +306,19 @@ onBeforeUnmount(() => {
         <section class="files__box" data-test="files-uploader">
           <h2 class="files__h2" data-test="files-uploader-title">{{ t('files.otherTitle') }}</h2>
           <p class="files__line" data-test="files-uploader-line">{{ t('files.otherLine') }}</p>
+          <label class="files__field">
+            <span>{{ t('files.noteLabel') }}</span>
+            <textarea
+              v-model="noteOther"
+              class="files__textarea"
+              rows="2"
+              :maxlength="NOTE_MAX"
+              data-test="files-note-other"
+            ></textarea>
+            <span class="files__count" data-test="files-note-other-count"
+              >{{ noteOther.length }} / {{ NOTE_MAX }}</span
+            >
+          </label>
           <div class="files__bar">
             <div>
               <v-btn
@@ -377,6 +414,12 @@ onBeforeUnmount(() => {
                   }}
                   · {{ when(f.added_at) }} · {{ sizeWords(f.size_bytes) }}
                 </span>
+                <span
+                  v-if="f.note"
+                  class="files__filenote"
+                  :data-test="`files-file-note-${f.id}`"
+                  >{{ f.note }}</span
+                >
               </span>
               <v-btn
                 variant="outlined"
@@ -442,6 +485,36 @@ onBeforeUnmount(() => {
   margin: 0 0 12px;
   font-size: 14px;
   color: rgb(var(--v-theme-on-surface-variant));
+}
+.files__field {
+  display: grid;
+  gap: 4px;
+  margin-bottom: 12px;
+  font-size: 13px;
+}
+.files__textarea {
+  min-height: 56px;
+  padding: 8px 12px;
+  border: 1px solid rgb(var(--v-theme-outline));
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+  resize: vertical;
+}
+.files__textarea:focus-visible {
+  outline: 2px solid rgb(var(--v-theme-primary));
+}
+.files__count {
+  justify-self: end;
+  color: rgb(var(--v-theme-on-surface-variant));
+}
+.files__filenote {
+  margin-top: 2px;
+  font-size: 13px;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
 }
 .files__bar {
   display: flex;

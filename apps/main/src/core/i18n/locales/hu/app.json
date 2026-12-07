@@ -1798,7 +1798,8 @@
         "deleteFailed": "A fájl törlése nem sikerült. Próbálja újra.",
         "downloadFailed": "A letöltést nem sikerült elindítani.",
         "brandArchived": "Ez a márka archivált. Állítsa vissza, hogy módosíthassa a fájljait."
-      }
+      },
+      "clientNote": "Az ügyfél megjegyzése"
     },
     "strategy": {
       "title": "Stratégia és forgatókönyvek",

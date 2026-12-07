@@ -1798,7 +1798,8 @@
         "deleteFailed": "Het bestand kon niet worden verwijderd. Probeer het opnieuw.",
         "downloadFailed": "De download kon niet worden gestart.",
         "brandArchived": "Dit merk is gearchiveerd. Herstel het om de bestanden te wijzigen."
-      }
+      },
+      "clientNote": "Notitie van de klant"
     },
     "strategy": {
       "title": "Strategie en scripts",

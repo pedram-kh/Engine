@@ -1798,7 +1798,8 @@
         "deleteFailed": "Die Datei konnte nicht gelöscht werden. Versuchen Sie es erneut.",
         "downloadFailed": "Der Download konnte nicht gestartet werden.",
         "brandArchived": "Diese Marke ist archiviert. Stellen Sie sie wieder her, um ihre Dateien zu ändern."
-      }
+      },
+      "clientNote": "Notiz vom Kunden"
     },
     "strategy": {
       "title": "Strategie & Skripte",

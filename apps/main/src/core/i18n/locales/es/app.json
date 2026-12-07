@@ -1798,7 +1798,8 @@
         "deleteFailed": "No se pudo eliminar el archivo. Inténtalo de nuevo.",
         "downloadFailed": "No se pudo iniciar la descarga.",
         "brandArchived": "Esta marca está archivada. Restáurala para cambiar sus archivos."
-      }
+      },
+      "clientNote": "Nota del cliente"
     },
     "strategy": {
       "title": "Estrategia y guiones",

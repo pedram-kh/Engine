@@ -65,7 +65,7 @@ it('a finished upload becomes a Client file marked as sent by its people, listed
     // the other person of the brand sees it, with who sent it
     $list = $w['ben']->get('files')->assertOk()->json('data.files');
     expect($list)->toHaveCount(1)->and($list[0]['uploaded_by'])->toBe('Anna Client')->and($list[0]['you'])->toBeFalse()->and($list[0]['can_remove'])->toBeFalse()->and($list[0]['former_contact'])->toBeFalse();
-    expect(array_keys($list[0]))->toEqualCanonicalizing(['id', 'name', 'size_bytes', 'type', 'uploaded_by', 'former_contact', 'you', 'can_remove', 'added_at']);
+    expect(array_keys($list[0]))->toEqualCanonicalizing(['id', 'name', 'size_bytes', 'type', 'uploaded_by', 'former_contact', 'you', 'can_remove', 'note', 'added_at']);
 
     // the agency sees it in Client files with the sender's name, never the address
     $agency = StrategyFixtures::call($w['admin'], 'GET', QuestionnaireWorld::url($w, 'files'))->assertOk();

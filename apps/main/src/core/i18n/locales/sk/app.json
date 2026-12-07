@@ -1798,7 +1798,8 @@
         "deleteFailed": "Súbor sa nepodarilo odstrániť. Skúste to znova.",
         "downloadFailed": "Sťahovanie sa nepodarilo spustiť.",
         "brandArchived": "Táto značka je archivovaná. Obnovte ju, aby ste mohli meniť jej súbory."
-      }
+      },
+      "clientNote": "Poznámka od klienta"
     },
     "strategy": {
       "title": "Stratégia a skripty",

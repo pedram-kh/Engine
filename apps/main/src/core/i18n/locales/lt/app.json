@@ -1798,7 +1798,8 @@
         "deleteFailed": "Nepavyko ištrinti failo. Bandykite dar kartą.",
         "downloadFailed": "Nepavyko pradėti atsisiuntimo.",
         "brandArchived": "Šis prekių ženklas suarchyvuotas. Atkurkite jį, kad galėtumėte keisti jo failus."
-      }
+      },
+      "clientNote": "Kliento pastaba"
     },
     "strategy": {
       "title": "Strategija ir scenarijai",

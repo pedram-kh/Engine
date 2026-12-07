@@ -57,6 +57,7 @@ const file = (over: Partial<ClientFile> = {}): ClientFile => ({
   former_contact: false,
   you: true,
   can_remove: true,
+  note: null,
   added_at: '2026-12-01T10:00:00+00:00',
   ...over,
 })
@@ -187,6 +188,61 @@ describe('PL-6X.2 Files page', () => {
     expect(none.w.text()).not.toContain('Requested by your agency')
     expect(none.w.get('[data-test="files-uploader-title"]').text()).toBe('Send other files')
     none.w.unmount()
+  })
+
+  it('A3: the optional note is counted, trimmed, limited to 500, and goes with every file chosen in one go; the other box has its own note', async () => {
+    vi.mocked(filesApi.load).mockResolvedValue(
+      data({ requests: [{ id: 'r1', title: 'Guidelines', requested_at: '2026-12-02T10:00:00Z' }] }),
+    )
+    vi.mocked(uploadWith).mockImplementation(async (_m, backend) => {
+      await backend.complete('u')
+      return { file: file() }
+    })
+    vi.mocked(filesApi.complete).mockResolvedValue({ file: file() })
+    const { w } = await mountFiles()
+    const other = w.get('[data-test="files-note-other"]')
+    expect(w.get('label:has([data-test="files-note-other"]) span').text()).toBe(
+      'Add a note for your agency',
+    )
+    expect(other.attributes('maxlength')).toBe('500')
+    await other.setValue('  Use the blue logo.  ')
+    expect(w.get('[data-test="files-note-other-count"]').text()).toBe('22 / 500')
+    await pick(w, [new File(['x'], 'a.pdf'), new File(['y'], 'b.pdf')])
+    await flushPromises()
+    // the one note is stored on each file, trimmed; the box is empty again
+    expect(filesApi.complete).toHaveBeenCalledTimes(2)
+    expect(vi.mocked(filesApi.complete).mock.calls.map((c) => c[1])).toEqual([
+      'Use the blue logo.',
+      'Use the blue logo.',
+    ])
+    expect((other.element as HTMLTextAreaElement).value).toBe('')
+    // the request box keeps its own note and does not borrow the other one
+    const input = w.get('[data-test="files-input"]').element as HTMLInputElement
+    vi.spyOn(input, 'click').mockImplementation(() => undefined)
+    await w.get('[data-test="files-note-request"]').setValue('For the launch')
+    await w.get('[data-test="files-request-upload-r1"]').trigger('click')
+    await pick(w, [new File(['z'], 'c.pdf')])
+    await flushPromises()
+    expect(vi.mocked(filesApi.complete).mock.calls[2]?.[1]).toBe('For the launch')
+    // no note typed: none is sent
+    await pick(w, [new File(['q'], 'd.pdf')])
+    await flushPromises()
+    expect(vi.mocked(filesApi.complete).mock.calls[3]?.[1]).toBeNull()
+    w.unmount()
+  })
+
+  it('A3: the note shows under the file as plain text (never as markup)', async () => {
+    vi.mocked(filesApi.load).mockResolvedValue(
+      data({
+        files: [file({ id: 'f1', note: '<b>bold</b> use the blue logo' }), file({ id: 'f2' })],
+      }),
+    )
+    const { w } = await mountFiles()
+    const note = w.get('[data-test="files-file-note-f1"]')
+    expect(note.text()).toBe('<b>bold</b> use the blue logo')
+    expect(note.find('b').exists()).toBe(false)
+    expect(w.find('[data-test="files-file-note-f2"]').exists()).toBe(false)
+    w.unmount()
   })
 
   it('an upload for a request sends the request id; one from the main button sends none', async () => {

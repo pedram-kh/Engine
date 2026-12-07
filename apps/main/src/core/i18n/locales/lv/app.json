@@ -1798,7 +1798,8 @@
         "deleteFailed": "Neizdevās izdzēst failu. Mēģiniet vēlreiz.",
         "downloadFailed": "Neizdevās sākt lejupielādi.",
         "brandArchived": "Šī preču zīme ir arhivēta. Atjaunojiet to, lai mainītu tās failus."
-      }
+      },
+      "clientNote": "Klienta piezīme"
     },
     "strategy": {
       "title": "Stratēģija un scenāriji",

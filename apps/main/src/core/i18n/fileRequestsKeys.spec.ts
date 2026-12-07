@@ -48,3 +48,16 @@ describe('PL-6X.2 file-request strings', () => {
     },
   )
 })
+
+describe('PL-6X.2 A3: the note label on the agency Client files list', () => {
+  it.each(UI_LOCALES.filter((l) => l !== 'en'))(
+    '%s: "Note from the client" is a real translation',
+    (l) => {
+      const v = flatten((load(l)['app'] as Bundle)['brandFiles'])['clientNote']
+      const en = flatten((load('en')['app'] as Bundle)['brandFiles'])['clientNote']
+      expect(en).toBe('Note from the client')
+      expect(v).toBeTruthy()
+      expect(v).not.toBe(en)
+    },
+  )
+})

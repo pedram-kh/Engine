@@ -61,7 +61,14 @@ final class PortalFilesController
 
     public function complete(Request $request, string $upload): JsonResponse
     {
-        return $this->run($request, fn (ClientPerson $person) => PortalResponse::data(['data' => $this->files->complete($person, $upload)]));
+        return $this->run($request, function (ClientPerson $person) use ($request, $upload) {
+            // The optional note for the agency (A3): text only, cleaned first, then at most 500 characters of what is kept.
+            $raw = $request->input('note');
+            $request->merge(['note' => is_string($raw) ? ClientFiles::cleanNote($raw) : $raw]);
+            $v = Validator::make($request->all(), ['note' => ['sometimes', 'nullable', 'string', 'max:'.ClientFileLimits::NOTE_MAX]])->validate();
+
+            return PortalResponse::data(['data' => $this->files->complete($person, $upload, $v['note'] ?? null)]);
+        });
     }
 
     public function abort(Request $request, string $upload): JsonResponse

@@ -1798,7 +1798,8 @@
         "deleteFailed": "Impossible de supprimer le fichier. Réessayez.",
         "downloadFailed": "Impossible de démarrer le téléchargement.",
         "brandArchived": "Cette marque est archivée. Restaurez-la pour modifier ses fichiers."
-      }
+      },
+      "clientNote": "Note du client"
     },
     "strategy": {
       "title": "Stratégie et scripts",

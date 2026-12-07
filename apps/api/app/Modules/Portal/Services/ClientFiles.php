@@ -78,7 +78,8 @@ final class ClientFiles
     public function present(BrandFile $file, ClientPerson $viewer): array
     {
         $by = $file->uploadedByClientPerson;
-        $sentFromFiles = DB::table('brand_client_files')->where('brand_file_id', $file->id)->exists();
+        $mark = DB::table('brand_client_files')->where('brand_file_id', $file->id)->first(['id', 'note']);
+        $sentFromFiles = $mark !== null;
 
         return [
             'id' => $file->ulid,
@@ -89,6 +90,8 @@ final class ClientFiles
             'former_contact' => $by === null,
             'you' => $by !== null && $by->id === $viewer->id,
             'can_remove' => $sentFromFiles && $by !== null && $by->id === $viewer->id,
+            // The note the sender typed for the agency (A3): shown to the brand's own people only, never in a mail, a bell text, an audit row or a log.
+            'note' => $mark?->note,
             'added_at' => $file->created_at->toIso8601String(),
         ];
     }
@@ -216,8 +219,9 @@ final class ClientFiles
      *
      * @return array{file: array<string, mixed>, request_closed?: bool, fulfilled_request?: string|null}
      */
-    public function complete(ClientPerson $person, string $uploadUlid): array
+    public function complete(ClientPerson $person, string $uploadUlid, ?string $note = null): array
     {
+        $note = self::cleanNote($note);
         $up = DB::transaction(function () use ($person, $uploadUlid): ?ClientFileUpload {
             $this->questionnaires->livePerson($person);
             $this->own($person, $uploadUlid);
@@ -244,7 +248,7 @@ final class ClientFiles
 
         $size = $this->verify($up);
 
-        $done = DB::transaction(function () use ($person, $up, $size): ?array {
+        $done = DB::transaction(function () use ($person, $up, $size, $note): ?array {
             $brand = $this->lockedBrand($person);
             try {
                 $this->questionnaires->livePerson($person);
@@ -275,6 +279,7 @@ final class ClientFiles
                 'brand_id' => $brand->id,
                 'brand_file_id' => $file->id,
                 'uploaded_by_client_person_id' => $person->id,
+                'note' => $note,
             ]);
             // The request this upload was started for: closed and linked only if it is STILL open (request row locked); else the file is kept, unlinked.
             $answered = null;
@@ -375,6 +380,21 @@ final class ClientFiles
         } catch (FootageStorageFailed) {
             throw new QuestionnaireRefused(502, QuestionnaireRefused::STORAGE_UNAVAILABLE, 'The file could not be read right now. Try again in a moment.');
         }
+    }
+
+    /**
+     * The note a client typed for the agency, as it is stored: plain text, control characters out (a line break stays), the ends trimmed;
+     * empty becomes null. The length (500 characters) is checked by the caller on THIS result, so what is counted is what is kept.
+     */
+    public static function cleanNote(?string $note): ?string
+    {
+        if ($note === null) {
+            return null;
+        }
+        $note = (string) preg_replace(['/\r\n?/', '/[^\P{C}\n]+/u'], ["\n", ' '], $note);
+        $note = trim($note);
+
+        return $note === '' ? null : $note;
     }
 
     /** Close the upload row and delete what the store holds. A failed delete is left to the sweeper (the row is `aborted`). */

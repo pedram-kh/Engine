@@ -1798,7 +1798,8 @@
         "deleteFailed": "Fișierul nu a putut fi șters. Încercați din nou.",
         "downloadFailed": "Descărcarea nu a putut fi pornită.",
         "brandArchived": "Acest brand este arhivat. Restaurați-l pentru a-i modifica fișierele."
-      }
+      },
+      "clientNote": "Notă de la client"
     },
     "strategy": {
       "title": "Strategie și scripturi",

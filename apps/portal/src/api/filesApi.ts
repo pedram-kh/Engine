@@ -14,6 +14,8 @@ export interface ClientFile {
   former_contact: boolean
   you: boolean
   can_remove: boolean
+  /** The note the sender typed for the agency, or null. */
+  note: string | null
   added_at: string
 }
 export interface FileRequestItem {
@@ -47,8 +49,11 @@ export const filesApi = {
     portalCall('GET', `files/uploads/${enc(upload)}`),
   signParts: (upload: string, parts: number[]): Promise<{ parts: SignedPart[] }> =>
     portalCall('POST', `files/uploads/${enc(upload)}/parts`, { parts }),
-  complete: (upload: string): Promise<{ file: ClientFile; request_closed?: boolean }> =>
-    portalCall('POST', `files/uploads/${enc(upload)}/complete`, {}),
+  complete: (
+    upload: string,
+    note: string | null = null,
+  ): Promise<{ file: ClientFile; request_closed?: boolean }> =>
+    portalCall('POST', `files/uploads/${enc(upload)}/complete`, note ? { note } : {}),
   abort: (upload: string): Promise<unknown> =>
     portalCall('POST', `files/uploads/${enc(upload)}/abort`, {}),
   remove: (file: string): Promise<unknown> => portalCall('POST', `files/${enc(file)}/remove`, {}),

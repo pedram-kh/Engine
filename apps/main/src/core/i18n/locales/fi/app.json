@@ -1798,7 +1798,8 @@
         "deleteFailed": "Tiedoston poistaminen epäonnistui. Yritä uudelleen.",
         "downloadFailed": "Latausta ei voitu aloittaa.",
         "brandArchived": "Tämä brändi on arkistoitu. Palauta se muuttaaksesi sen tiedostoja."
-      }
+      },
+      "clientNote": "Asiakkaan viesti"
     },
     "strategy": {
       "title": "Strategia ja käsikirjoitukset",

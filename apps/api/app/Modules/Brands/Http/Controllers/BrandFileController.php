@@ -16,6 +16,7 @@ use App\Modules\Brands\Models\Brand;
 use App\Modules\Brands\Models\BrandFile;
 use App\Modules\Brands\Services\BrandFileUploadService;
 use App\Modules\Identity\Models\User;
+use App\Modules\Portal\Features\ClientOnboardingEnabled;
 use App\Modules\Waves\Features\WavesEnabled;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Http\JsonResponse;
@@ -64,6 +65,7 @@ final class BrandFileController
             ->orderByDesc('id')
             ->paginate($perPage)
             ->withQueryString();
+        $this->withClientNotes($paginator->items());
 
         return response()->json([
             'data' => BrandFileResource::collection($paginator->items()),
@@ -178,6 +180,7 @@ final class BrandFileController
         $this->assertBrand($brand, $agency);
         $model = $this->findFile($file, $agency, $brand);
         Gate::authorize('view', $model);
+        $this->withClientNotes([$model]);
 
         return (new BrandFileResource($model->loadMissing(['uploadedBy', 'uploadedByClientPerson'])))->response();
     }
@@ -217,6 +220,32 @@ final class BrandFileController
         );
 
         return response()->json(null, Response::HTTP_NO_CONTENT);
+    }
+
+    /**
+     * PL-6X.2 A3: the note a client typed for the agency when it sent a file from the portal Files page, one query for the whole page. Only with
+     * the onboarding flag on; with it off no file carries the key (the agency page is as it was).
+     *
+     * @param  iterable<BrandFile>  $files
+     */
+    private function withClientNotes(iterable $files): void
+    {
+        if (! ClientOnboardingEnabled::active()) {
+            return;
+        }
+        $ids = [];
+        foreach ($files as $file) {
+            $ids[] = $file->id;
+        }
+        if ($ids === []) {
+            return;
+        }
+        $notes = DB::table('brand_client_files')->whereIn('brand_file_id', $ids)->whereNotNull('note')->pluck('note', 'brand_file_id');
+        foreach ($files as $file) {
+            if ($notes->has($file->id)) {
+                $file->setAttribute('client_note', (string) $notes->get($file->id));
+            }
+        }
     }
 
     private function flagOff(Request $request): ?JsonResponse

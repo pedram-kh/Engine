@@ -1798,7 +1798,8 @@
         "deleteFailed": "Soubor se nepodařilo smazat. Zkuste to znovu.",
         "downloadFailed": "Stahování se nepodařilo spustit.",
         "brandArchived": "Tato značka je archivovaná. Obnovte ji, abyste mohli měnit její soubory."
-      }
+      },
+      "clientNote": "Poznámka od klienta"
     },
     "strategy": {
       "title": "Strategie a skripty",

@@ -1798,7 +1798,8 @@
         "deleteFailed": "Failed to delete the file. Try again.",
         "downloadFailed": "The download could not be started.",
         "brandArchived": "This brand is archived. Restore it to change its files."
-      }
+      },
+      "clientNote": "Note from the client"
     },
     "strategy": {
       "title": "Strategy & Scripts",

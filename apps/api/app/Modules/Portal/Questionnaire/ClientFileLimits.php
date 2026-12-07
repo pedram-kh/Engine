@@ -24,6 +24,9 @@ final class ClientFileLimits
 
     public const int FILENAME_MAX = 255;
 
+    /** The note a client may add to an upload for the agency (A3), in characters. */
+    public const int NOTE_MAX = 500;
+
     /**
      * extension => [kind the bytes must be, mime to store, mimes a device may declare]
      *

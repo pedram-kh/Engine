@@ -72,9 +72,9 @@ final class Pl6x2World
      * @param  array<string, mixed>  $w
      * @return TestResponse<Response>
      */
-    public static function upload(array $w, PortalClient $who, string $bytes = QuestionnaireWorld::PDF, string $name = 'brief.pdf', ?string $mime = 'application/pdf')
+    public static function upload(array $w, PortalClient $who, string $bytes = QuestionnaireWorld::PDF, string $name = 'brief.pdf', ?string $mime = 'application/pdf', ?string $request = null, mixed $note = null)
     {
-        $start = $who->post('files/uploads', ['name' => $name, 'bytes' => strlen($bytes), 'mime' => $mime]);
+        $start = $who->post('files/uploads', ['name' => $name, 'bytes' => strlen($bytes), 'mime' => $mime] + ($request === null ? [] : ['request' => $request]));
         if ($start->status() !== 200) {
             return $start;
         }
@@ -82,6 +82,6 @@ final class Pl6x2World
         $key = (string) ClientFileUpload::query()->withoutGlobalScopes()->where('ulid', $upload)->value('object_key');
         $w['store']->putPart((string) $w['store']->uploadIdFor($key), 1, $bytes);
 
-        return $who->post("files/uploads/{$upload}/complete");
+        return $who->post("files/uploads/{$upload}/complete", $note === null ? [] : ['note' => $note]);
     }
 }

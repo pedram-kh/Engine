@@ -16,6 +16,8 @@ export interface BrandFileResource {
     /** Null on a non-S3 disk (local dev without object storage). */
     download_url: string | null
     created_at: string
+    /** PL-6X.2: the note the client typed for the agency when it sent this file (only with client onboarding on, and only when there is one). */
+    client_note?: string
   }
   relationships: {
     /** Null when the uploader account was later deleted. */

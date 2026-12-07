@@ -1798,7 +1798,8 @@
         "deleteFailed": "Não foi possível eliminar o ficheiro. Tente novamente.",
         "downloadFailed": "Não foi possível iniciar a transferência.",
         "brandArchived": "Esta marca está arquivada. Restaure-a para alterar os seus ficheiros."
-      }
+      },
+      "clientNote": "Nota do cliente"
     },
     "strategy": {
       "title": "Estratégia e guiões",

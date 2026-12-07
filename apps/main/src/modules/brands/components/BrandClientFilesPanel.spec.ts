@@ -66,6 +66,21 @@ afterEach(() => {
 })
 
 describe('BrandClientFilesPanel (PL-1.1 W5)', () => {
+  it('A3: a note the client typed shows beside the uploader as plain text; a file without one has no note line', async () => {
+    list([
+      makeFile('01FILEULIDXXXXXXXXXXXXXXXX', { client_note: '<b>Use</b> the blue logo' }),
+      makeFile('01FILE2ULIDXXXXXXXXXXXXXX', { original_filename: 'plain.pdf' }),
+    ])
+    const w = await mountWithApp(BrandClientFilesPanel, props(true), { route })
+    await flushPromises()
+    const note = w.get('[data-test="brand-file-note-01FILEULIDXXXXXXXXXXXXXXXX"]')
+    expect(note.text()).toContain('Note from the client')
+    expect(note.text()).toContain('<b>Use</b> the blue logo')
+    expect(note.find('b').exists()).toBe(false)
+    expect(w.find('[data-test="brand-file-note-01FILE2ULIDXXXXXXXXXXXXXX"]').exists()).toBe(false)
+    w.unmount()
+  })
+
   it('lists files with name, size, type, uploader and date', async () => {
     list()
     const w = await mountWithApp(BrandClientFilesPanel, props(true), { route })

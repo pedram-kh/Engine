@@ -516,7 +516,9 @@ final class ErasureRegistry
             'file_requests' => new TableRule(Disposition::NotApplicable, 'A file the agency asks the brand\'s people for (PL-6X.2): a short title an agency user typed, a state and dates. No client-person data. Kept after a person is deleted.', ['requested_by_user_id', 'withdrawn_by_user_id'], [], null, [
                 'title' => 'A short text an agency user typed about what is needed; may name a person. Tech-debt 48. Never in a mail, an audit row or a notification.',
             ]),
-            'brand_client_files' => new TableRule(Disposition::NotApplicable, 'This Client file was sent by the brand\'s own people, and the request it answers (PL-6X.2): ids only. The uploader is set null on Delete person ("a former client contact"); the file and its name stay (the file belongs to the brand, ruling 13).'),
+            'brand_client_files' => new TableRule(Disposition::NotApplicable, 'This Client file was sent by the brand\'s own people, and the request it answers (PL-6X.2): ids only. The uploader is set null on Delete person ("a former client contact"); the file, its name and the note the sender typed for the agency stay (the file belongs to the brand, ruling 13; walk ruling A3).', [], [], null, [
+                'note' => 'A free-text note the sender typed for the agency when sending the file (PL-6X.2, up to 500 characters); may name a person. KEPT on erasure with the file, like the file name (ruling 13). Tech-debt 48. Never in a mail, a bell text, an audit row or a log.',
+            ]),
             'client_file_uploads' => new TableRule(Disposition::NotApplicable, 'A Files-page upload in parts (PL-6X.2): the object key (ulids), a state, a size and the name the sender\'s machine gave the file. Swept when abandoned.', [], [], null, [
                 'original_filename' => 'A file name as the sender\'s machine named it; may name a person. Tech-debt 48.',
             ]),
