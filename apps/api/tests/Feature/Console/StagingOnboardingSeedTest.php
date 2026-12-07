@@ -158,6 +158,7 @@ it('builds every state with the operator mailbox pattern and password for every 
     // PL-6X.2 B6: one file carries a note, and one request holds TWO files (kept, linked, the request fulfilled once).
     expect(DB::table('brand_client_files')->whereNotNull('note')->count())->toBe(1)
         ->and((string) DB::table('brand_client_files')->whereNotNull('note')->value('note'))->toContain('logo on a white background');
+    /** @var object{id: int, status: string} $two */
     $two = DB::table('file_requests')->where('title', 'Brand photos')->first();
     expect(DB::table('brand_client_files')->where('file_request_id', $two->id)->count())->toBe(2)->and($two->status)->toBe('fulfilled');
     expect(count(stagingStore()->objects))->toBeGreaterThanOrEqual(2);

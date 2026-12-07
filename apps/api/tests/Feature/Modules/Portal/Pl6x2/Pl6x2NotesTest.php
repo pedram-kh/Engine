@@ -70,9 +70,9 @@ it('flag off: the agency list carries no note key, even for a row that has one (
     Pl6x2World::upload($w, $w['anna'], note: NOTE)->assertOk();
     Feature::deactivate(ClientOnboardingEnabled::NAME);
     $res = StrategyFixtures::call($w['admin'], 'GET', QuestionnaireWorld::url($w, 'files'))->assertOk();
-    expect(str_contains($res->getContent(), 'client_note'))->toBeFalse()->and(str_contains($res->getContent(), 'blue logo'))->toBeFalse();
+    expect(str_contains((string) $res->getContent(), 'client_note'))->toBeFalse()->and(str_contains((string) $res->getContent(), 'blue logo'))->toBeFalse();
     Feature::activate(ClientOnboardingEnabled::NAME);
-    expect(str_contains(StrategyFixtures::call($w['admin'], 'GET', QuestionnaireWorld::url($w, 'files'))->getContent(), 'blue logo'))->toBeTrue();   // positive control
+    expect(str_contains((string) StrategyFixtures::call($w['admin'], 'GET', QuestionnaireWorld::url($w, 'files'))->getContent(), 'blue logo'))->toBeTrue();   // positive control
 });
 
 it('another brand and another agency never see the note, on the portal or in Client files', function (): void {
@@ -80,14 +80,14 @@ it('another brand and another agency never see the note, on the portal or in Cli
     Pl6x2World::upload($w, $w['anna'], note: NOTE_CANARY)->assertOk();
     foreach (['cora', 'dev'] as $stranger) {
         $res = $w[$stranger]->get('files')->assertOk();
-        expect($res->json('data.files'))->toBe([])->and(str_contains($res->getContent(), NOTE_CANARY))->toBeFalse();
+        expect($res->json('data.files'))->toBe([])->and(str_contains((string) $res->getContent(), NOTE_CANARY))->toBeFalse();
     }
     // the other agency's admin cannot read this brand's Client files at all
     $other = StrategyFixtures::call($w['otherAdmin'], 'GET', QuestionnaireWorld::url($w, 'files'));
-    expect($other->status())->toBeIn([403, 404])->and(str_contains($other->getContent(), NOTE_CANARY))->toBeFalse();
+    expect($other->status())->toBeIn([403, 404])->and(str_contains((string) $other->getContent(), NOTE_CANARY))->toBeFalse();
     // positive control: this brand's own colleague and this agency's admin do see it
-    expect(str_contains($w['ben']->get('files')->getContent(), NOTE_CANARY))->toBeTrue()
-        ->and(str_contains(StrategyFixtures::call($w['admin'], 'GET', QuestionnaireWorld::url($w, 'files'))->getContent(), NOTE_CANARY))->toBeTrue();
+    expect(str_contains((string) $w['ben']->get('files')->getContent(), NOTE_CANARY))->toBeTrue()
+        ->and(str_contains((string) StrategyFixtures::call($w['admin'], 'GET', QuestionnaireWorld::url($w, 'files'))->getContent(), NOTE_CANARY))->toBeTrue();
 });
 
 it('500 characters are taken (counted as characters, not bytes); 501 are refused and the upload can still be finished', function (): void {

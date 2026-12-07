@@ -78,6 +78,7 @@ final class ClientFiles
     public function present(BrandFile $file, ClientPerson $viewer): array
     {
         $by = $file->uploadedByClientPerson;
+        /** @var object{id: int, note: string|null}|null $mark */
         $mark = DB::table('brand_client_files')->where('brand_file_id', $file->id)->first(['id', 'note']);
         $sentFromFiles = $mark !== null;
 

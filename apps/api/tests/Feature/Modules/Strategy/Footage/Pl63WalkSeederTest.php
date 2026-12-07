@@ -81,6 +81,7 @@ it('seeds every footage state: nothing, half, submitted, re-film asked, approved
 it('PL-6X.2 B2: Filip SUBMITTED his footage with a video and a voice file on one block (the review dialog shows both)', function (): void {
     $this->seed(Pl63WalkSeeder::class);
     $user = User::query()->where('email', 'filip'.Pl32WalkSeeder::DOMAIN)->firstOrFail();
+    /** @var object{id: int, state: string, creator_id: int} $submission */
     $submission = DB::table('footage_submissions')->where('creator_id', (int) DB::table('creators')->where('user_id', $user->id)->value('id'))->first();
     expect($submission->state)->toBe('submitted');
     $lanes = DB::table('footage_slots')->where('submission_id', $submission->id)->whereNotNull('current_clip_id')->get(['script_id', 'kind', 'ref', 'lane'])
@@ -89,9 +90,12 @@ it('PL-6X.2 B2: Filip SUBMITTED his footage with a video and a voice file on one
     // Both files are in the agency's review of this creator, each with its own state (so each can be approved or re-filmed on its own).
     $wave = Wave::query()->withoutGlobalScopes()->where('name', 'Scripts Wave 1')->firstOrFail();
     $slot = WaveCreator::query()->withoutGlobalScopes()->where('wave_id', $wave->id)->where('creator_id', (int) $submission->creator_id)->firstOrFail();
-    $both = collect(app(FootageReviewService::class)->view($wave, $slot->ulid)['slots'])
+    /** @var list<array<string, mixed>> $blocks */
+    $blocks = app(FootageReviewService::class)->view($wave, $slot->ulid)['slots'];
+    $both = collect($blocks)
         ->filter(fn (array $b): bool => ($b['video']['clip'] ?? null) !== null && ($b['voice']['clip'] ?? null) !== null);
-    expect($both)->toHaveCount(1)->and($both->first()['video']['state'])->toBe('uploaded')->and($both->first()['voice']['state'])->toBe('uploaded');
+    $first = (array) $both->first();
+    expect($both)->toHaveCount(1)->and(data_get($first, 'video.state'))->toBe('uploaded')->and(data_get($first, 'voice.state'))->toBe('uploaded');
 });
 
 it('A10: Nora has TWO approved scripts (the second with lines and B-roll), every clip but B-roll in, not submitted; only Oskar has not read his brief', function (): void {
