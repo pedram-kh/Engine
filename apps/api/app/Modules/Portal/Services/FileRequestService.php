@@ -12,14 +12,16 @@ use App\Modules\Identity\Models\User;
 use App\Modules\Portal\Events\FileRequested;
 use App\Modules\Portal\Models\ClientPerson;
 use App\Modules\Portal\Models\FileRequest;
+use App\Modules\Portal\Questionnaire\ClientFileLimits;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
  * PL-6X.2 file requests (rulings 3, 10, 11 of 2026-12-06): an agency user (admin or manager) asks the brand's people for a file with a short title.
- * The request is shown to them until a file is uploaded against it (it becomes `fulfilled`, once, under the request's row lock) or the agency
- * withdraws it. A request NEVER reopens: not when its file is deleted, not when it is withdrawn; the agency makes a new one.
+ * The request is shown to them until a file is uploaded against it (it becomes `fulfilled` when the FIRST file is kept, once, under the request's row
+ * lock) or the agency withdraws it. A fulfilled request still takes more files for 14 days (walk ruling A4); a withdrawn one takes nothing. A request
+ * NEVER reopens: not when its file is deleted, not when it is withdrawn; the agency makes a new one.
  *
  * Creating takes the brand row lock (so the open and the per-day caps are exact); withdrawing and fulfilling take the REQUEST row lock, so a
  * withdraw and an upload that races it have exactly one winner. The title is typed by the agency: it goes in no mail, audit row or notification.
@@ -96,14 +98,21 @@ final class FileRequestService
     }
 
     /**
-     * Inside the caller's transaction: if the request is still open, close it as fulfilled by this file (the request row is locked first, so a
-     * withdraw racing it has exactly one winner). Returns the request when this file answered it, null when it was no longer open.
+     * Inside the caller's transaction: a file has just been kept for this request (the request row is locked first, so a withdraw racing it has
+     * exactly one winner for the state). Open: it becomes fulfilled by THIS file, once (`first` is true for the one call that did it). Fulfilled:
+     * the file is simply one more for the request (`first` false: the fulfilment is not told again). Withdrawn or not of this brand: nothing is
+     * linked, null (the file is kept unlinked by the caller).
+     *
+     * @return array{request: FileRequest, first: bool}|null
      */
-    public function fulfil(int $requestId, int $brandId, ClientPerson $person, string $fileUlid, string $brandUlid): ?FileRequest
+    public function answer(int $requestId, int $brandId, ClientPerson $person, string $fileUlid, string $brandUlid): ?array
     {
         $request = FileRequest::query()->withoutGlobalScopes()->whereKey($requestId)->where('brand_id', $brandId)->lockForUpdate()->first();
-        if ($request === null || $request->status !== FileRequest::OPEN) {
+        if ($request === null || ! in_array($request->status, [FileRequest::OPEN, FileRequest::FULFILLED], true)) {
             return null;
+        }
+        if ($request->status === FileRequest::FULFILLED) {
+            return ['request' => $request, 'first' => false];
         }
         $request->forceFill(['status' => FileRequest::FULFILLED, 'fulfilled_at' => now()])->save();
         Audit::log(
@@ -115,7 +124,21 @@ final class FileRequestService
             metadata: ['file_request' => $request->ulid, 'file' => $fileUlid, 'brand' => $brandUlid],
         );
 
-        return $request;
+        return ['request' => $request, 'first' => true];
+    }
+
+    /** Whether a client person may still add a file to this request (it is open, or was fulfilled within the last {@see ClientFileLimits::FULFILLED_DAYS} days). */
+    public static function acceptsFiles(FileRequest $request): bool
+    {
+        return $request->status === FileRequest::OPEN
+            || ($request->status === FileRequest::FULFILLED && $request->fulfilled_at !== null && $request->fulfilled_at->greaterThan(now()->subDays(ClientFileLimits::FULFILLED_DAYS)));
+    }
+
+    /** @return Collection<int, FileRequest> requests fulfilled within the last 14 days, newest fulfilment first: each still takes "Add another file" */
+    public function fulfilledFor(int $brandId): Collection
+    {
+        return FileRequest::query()->withoutGlobalScopes()->where('brand_id', $brandId)->where('status', FileRequest::FULFILLED)
+            ->where('fulfilled_at', '>', now()->subDays(ClientFileLimits::FULFILLED_DAYS))->orderByDesc('fulfilled_at')->get();
     }
 
     /** @return Collection<int, FileRequest> the requests a client person sees: the open ones of their own brand, oldest first */
@@ -124,9 +147,15 @@ final class FileRequestService
         return FileRequest::query()->withoutGlobalScopes()->where('brand_id', $brandId)->where('status', FileRequest::OPEN)->orderBy('id')->get();
     }
 
-    /** What a client person sees of a request: its ulid, title and date. No agency user, no state other than open. @return array<string, mixed> */
+    /** What a client person sees of an open request: its ulid, title and date. No agency user, no state. @return array<string, mixed> */
     public static function presentForClient(FileRequest $r): array
     {
         return ['id' => $r->ulid, 'title' => $r->title, 'requested_at' => $r->created_at->toIso8601String()];
+    }
+
+    /** What the Files page's "Fulfilled" group shows of a request: the open shape plus when it was fulfilled. @return array<string, mixed> */
+    public static function presentFulfilledForClient(FileRequest $r): array
+    {
+        return self::presentForClient($r) + ['fulfilled_at' => $r->fulfilled_at?->toIso8601String()];
     }
 }

@@ -54,6 +54,7 @@ const rows = reactive<UploadRow[]>([])
 const NOTE_MAX = 500
 const noteOther = ref('')
 const noteRequest = ref('')
+const noteFulfilled = ref('')
 const note = ref<string | null>(null)
 const removing = ref<string | null>(null)
 const failure = ref<string | null>(null)
@@ -163,7 +164,8 @@ async function run(row: UploadRow): Promise<void> {
 
 function add(files: FileList | null, request: string | null): void {
   note.value = null
-  const box = request === null ? noteOther : noteRequest
+  const answered = request !== null && (data.value?.fulfilled ?? []).some((r) => r.id === request)
+  const box = request === null ? noteOther : answered ? noteFulfilled : noteRequest
   const text = box.value.trim().slice(0, NOTE_MAX)
   const chosenFiles = Array.from(files ?? [])
   if (chosenFiles.length > 0) box.value = ''
@@ -298,6 +300,47 @@ onBeforeUnmount(() => {
                 :data-test="`files-request-upload-${r.id}`"
                 @click="choose(r.id)"
                 >{{ t('files.uploadFor') }}</v-btn
+              >
+            </li>
+          </ul>
+        </section>
+
+        <section v-if="data.fulfilled.length > 0" class="files__box" data-test="files-fulfilled">
+          <h2 class="files__h2" data-test="files-fulfilled-title">
+            {{ t('files.fulfilledTitle') }}
+          </h2>
+          <label class="files__field">
+            <span>{{ t('files.noteLabel') }}</span>
+            <textarea
+              v-model="noteFulfilled"
+              class="files__textarea"
+              rows="2"
+              :maxlength="NOTE_MAX"
+              data-test="files-note-fulfilled"
+            ></textarea>
+            <span class="files__count" data-test="files-note-fulfilled-count"
+              >{{ noteFulfilled.length }} / {{ NOTE_MAX }}</span
+            >
+          </label>
+          <ul class="files__list">
+            <li
+              v-for="r in data.fulfilled"
+              :key="r.id"
+              class="files__row"
+              :data-test="`files-fulfilled-${r.id}`"
+            >
+              <span class="files__main">
+                <span class="files__name">{{ r.title }}</span>
+                <span v-if="r.fulfilled_at" class="files__meta">{{
+                  t('files.fulfilledOn', { date: when(r.fulfilled_at) })
+                }}</span>
+              </span>
+              <v-btn
+                variant="outlined"
+                size="small"
+                :data-test="`files-fulfilled-add-${r.id}`"
+                @click="choose(r.id)"
+                >{{ t('files.addAnother') }}</v-btn
               >
             </li>
           </ul>

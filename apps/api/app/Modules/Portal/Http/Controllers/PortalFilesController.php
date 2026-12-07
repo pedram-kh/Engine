@@ -32,6 +32,8 @@ final class PortalFilesController
         return $this->run($request, fn (ClientPerson $person) => PortalResponse::data(['data' => [
             'files' => $this->files->list($person)->map(fn ($f): array => $this->files->present($f, $person))->values()->all(),
             'requests' => $this->requests->openFor($person->brand_id)->map(static fn ($r): array => FileRequestService::presentForClient($r))->values()->all(),
+            // A4: requests answered within the last 14 days; each still takes "Add another file".
+            'fulfilled' => $this->requests->fulfilledFor($person->brand_id)->map(static fn ($r): array => FileRequestService::presentFulfilledForClient($r))->values()->all(),
             'max_bytes' => ClientFileLimits::MAX_BYTES,
         ]]));
     }

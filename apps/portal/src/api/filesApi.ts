@@ -22,10 +22,14 @@ export interface FileRequestItem {
   id: string
   title: string
   requested_at: string
+  /** Only on a fulfilled request (the "Fulfilled" group). */
+  fulfilled_at?: string
 }
 export interface PortalFiles {
   files: ClientFile[]
   requests: FileRequestItem[]
+  /** Requests answered within the last 14 days; each still takes "Add another file". */
+  fulfilled: FileRequestItem[]
   max_bytes: number
 }
 

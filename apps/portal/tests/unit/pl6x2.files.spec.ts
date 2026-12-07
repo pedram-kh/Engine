@@ -64,6 +64,7 @@ const file = (over: Partial<ClientFile> = {}): ClientFile => ({
 const data = (over: Partial<PortalFiles> = {}): PortalFiles => ({
   files: [],
   requests: [],
+  fulfilled: [],
   max_bytes: 314572800,
   ...over,
 })
@@ -159,7 +160,7 @@ describe('PL-6X.2 Files page', () => {
     expect(w.get('[data-test="files-request-r1"]').classes()).toContain('files__row--chosen')
     // The requests card sits above the uploader and the list.
     const order = w.findAll('section').map((s) => s.attributes('data-test'))
-    expect(order).toEqual(['files-requests', 'files-uploader', 'files-list'])
+    expect(order).toEqual(['files-requests', 'files-uploader', 'files-list']) // no fulfilled group when nothing was answered
     w.unmount()
   })
 
@@ -243,6 +244,86 @@ describe('PL-6X.2 Files page', () => {
     expect(note.find('b').exists()).toBe(false)
     expect(w.find('[data-test="files-file-note-f2"]').exists()).toBe(false)
     w.unmount()
+  })
+
+  it('A4: "Upload for this request" takes several files at once, every one for the request, and the page offers the multiple picker', async () => {
+    vi.mocked(filesApi.load).mockResolvedValue(
+      data({ requests: [{ id: 'r1', title: 'Guidelines', requested_at: '2026-12-02T10:00:00Z' }] }),
+    )
+    vi.mocked(filesApi.start).mockResolvedValue({
+      upload: 'u1',
+      part_bytes: 16,
+      part_count: 1,
+      max_bytes: 1,
+    })
+    vi.mocked(uploadWith).mockImplementation(async (_m, backend, f) => {
+      await backend.start(f)
+      return { file: file() }
+    })
+    const { w } = await mountFiles()
+    expect(w.get('[data-test="files-input"]').attributes('multiple')).toBeDefined()
+    const input = w.get('[data-test="files-input"]').element as HTMLInputElement
+    vi.spyOn(input, 'click').mockImplementation(() => undefined)
+    await w.get('[data-test="files-request-upload-r1"]').trigger('click')
+    await pick(w, [
+      new File(['a'], 'a.pdf', { type: 'application/pdf' }),
+      new File(['bb'], 'b.pdf', { type: 'application/pdf' }),
+      new File(['ccc'], 'c.pdf', { type: 'application/pdf' }),
+    ])
+    await flushPromises()
+    expect(vi.mocked(filesApi.start).mock.calls.map((c) => [c[0], c[3]])).toEqual([
+      ['a.pdf', 'r1'],
+      ['b.pdf', 'r1'],
+      ['c.pdf', 'r1'],
+    ])
+    w.unmount()
+  })
+
+  it('A4: a fulfilled request sits in a "Fulfilled" group with "Add another file" (its own note box); with none fulfilled the group is not drawn', async () => {
+    vi.mocked(filesApi.load).mockResolvedValue(
+      data({
+        fulfilled: [
+          {
+            id: 'r9',
+            title: 'Brand guidelines',
+            requested_at: '2026-12-01T10:00:00Z',
+            fulfilled_at: '2026-12-03T10:00:00Z',
+          },
+        ],
+      }),
+    )
+    vi.mocked(filesApi.start).mockResolvedValue({
+      upload: 'u1',
+      part_bytes: 16,
+      part_count: 1,
+      max_bytes: 1,
+    })
+    vi.mocked(uploadWith).mockImplementation(async (_m, backend, f) => {
+      await backend.start(f)
+      await backend.complete('u1')
+      return { file: file() }
+    })
+    vi.mocked(filesApi.complete).mockResolvedValue({ file: file() })
+    const { w } = await mountFiles()
+    expect(w.find('[data-test="files-requests"]').exists()).toBe(false)
+    const group = w.get('[data-test="files-fulfilled"]')
+    expect(group.get('[data-test="files-fulfilled-title"]').text()).toBe('Fulfilled')
+    expect(group.get('[data-test="files-fulfilled-r9"]').text()).toContain('Brand guidelines')
+    expect(group.get('[data-test="files-fulfilled-r9"]').text()).toContain('Fulfilled on')
+    expect(group.get('[data-test="files-fulfilled-add-r9"]').text()).toBe('Add another file')
+    const input = w.get('[data-test="files-input"]').element as HTMLInputElement
+    vi.spyOn(input, 'click').mockImplementation(() => undefined)
+    await group.get('[data-test="files-note-fulfilled"]').setValue('One more')
+    await group.get('[data-test="files-fulfilled-add-r9"]').trigger('click')
+    await pick(w, [new File(['x'], 'more.pdf', { type: 'application/pdf' })])
+    await flushPromises()
+    expect(filesApi.start).toHaveBeenLastCalledWith('more.pdf', 1, 'application/pdf', 'r9')
+    expect(vi.mocked(filesApi.complete).mock.calls[0]?.[1]).toBe('One more')
+    w.unmount()
+    vi.mocked(filesApi.load).mockResolvedValue(data())
+    const none = await mountFiles()
+    expect(none.w.find('[data-test="files-fulfilled"]').exists()).toBe(false)
+    none.w.unmount()
   })
 
   it('an upload for a request sends the request id; one from the main button sends none', async () => {

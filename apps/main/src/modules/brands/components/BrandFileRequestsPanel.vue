@@ -174,14 +174,15 @@ defineExpose({ load })
             }}
           </div>
           <div
-            v-if="r.status === 'fulfilled' && r.file"
+            v-for="f in r.files"
+            :key="f.id"
             class="text-caption"
-            :data-test="`brand-request-file-${r.id}`"
+            :data-test="`brand-request-file-${r.id}-${f.id}`"
           >
             {{
               t('app.fileRequests.answeredWith', {
-                file: r.file.name,
-                person: r.file.uploaded_by ?? t('app.files.unknownUploader'),
+                file: f.name,
+                person: f.uploaded_by ?? t('app.files.unknownUploader'),
               })
             }}
           </div>

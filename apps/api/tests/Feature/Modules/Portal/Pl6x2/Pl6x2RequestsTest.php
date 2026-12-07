@@ -117,7 +117,7 @@ it('an upload answers a request: it is fulfilled once, linked to the file, gone 
     expect($row->status)->toBe('fulfilled')->and($row->fulfilled_at)->not->toBeNull()->and($w['ben']->get('files')->json('data.requests'))->toBe([]);
 
     $list = StrategyFixtures::call($w['staff'], 'GET', reqUrl($w))->assertOk()->json('data');
-    expect($list[0]['status'])->toBe('fulfilled')->and($list[0]['file']['name'])->toBe('Launch plan.pdf')->and($list[0]['file']['uploaded_by'])->toBe('Anna Client')->and($list[0]['file']['deleted'])->toBeFalse();
+    expect($list[0]['status'])->toBe('fulfilled')->and($list[0]['files'])->toHaveCount(1)->and($list[0]['files'][0]['name'])->toBe('Launch plan.pdf')->and($list[0]['files'][0]['uploaded_by'])->toBe('Anna Client')->and($list[0]['files'][0]['deleted'])->toBeFalse();
     expect($link->brand_file_id)->not->toBeNull();
 });
 
@@ -163,15 +163,82 @@ it('an upload started BEFORE a withdraw completes AFTER it: the file is kept, un
         ->and($w['ben']->get('files')->json('data.files'))->toHaveCount(1);
 });
 
-it('two uploads against one open request: one answers it, the other is kept unlinked; both files exist', function (): void {
+it('A4: two uploads for the same OPEN request: both files are kept and linked, the request is fulfilled exactly once, one fulfilment news row', function (): void {
     $w = Pl6x2World::build();
     $id = ask($w)->json('data.id');
     $a = startFor($w, $w['anna'], $id, 'a.pdf');
     $b = startFor($w, $w['ben'], $id, 'b.pdf');
     $first = $w['anna']->post("files/uploads/{$a}/complete")->assertOk();
     $second = $w['ben']->post("files/uploads/{$b}/complete")->assertOk();
-    expect($first->json('data.request_closed'))->toBeFalse()->and($second->json('data.request_closed'))->toBeTrue()
-        ->and(BrandClientFile::query()->withoutGlobalScopes()->whereNotNull('file_request_id')->count())->toBe(1)->and(BrandClientFile::query()->withoutGlobalScopes()->count())->toBe(2);
+    $row = FileRequest::query()->withoutGlobalScopes()->where('ulid', $id)->firstOrFail();
+    expect($first->json('data.request_closed'))->toBeFalse()->and($second->json('data.request_closed'))->toBeFalse()
+        ->and($first->json('data.fulfilled_request'))->toBe($id)->and($second->json('data.fulfilled_request'))->toBe($id)
+        ->and(BrandClientFile::query()->withoutGlobalScopes()->where('file_request_id', $row->id)->count())->toBe(2)
+        ->and(BrandClientFile::query()->withoutGlobalScopes()->count())->toBe(2)
+        ->and($row->status)->toBe('fulfilled')
+        ->and(DB::table('audit_logs')->where('action', 'file_request.fulfilled')->count())->toBe(1)
+        ->and(DB::table('notifications')->where('type', 'file_request.fulfilled')->count())->toBe(1);
+    // the agency's request row lists BOTH files, with who sent each
+    $files = StrategyFixtures::call($w['admin'], 'GET', reqUrl($w))->assertOk()->json('data.0.files');
+    expect(array_column($files, 'name'))->toBe(['a.pdf', 'b.pdf'])->and(array_column($files, 'uploaded_by'))->toBe(['Anna Client', 'Ben Client']);
+});
+
+it('A4: a fulfilled request still takes more files for 14 days: linked, no second fulfilment, told through the batched upload news only', function (): void {
+    $w = Pl6x2World::build();
+    $id = ask($w)->json('data.id');
+    $w['anna']->post('files/uploads/'.startFor($w, $w['anna'], $id, 'one.pdf').'/complete')->assertOk();
+    expect(DB::table('notifications')->where('type', 'file_request.fulfilled')->count())->toBe(1)->and(DB::table('notifications')->where('type', 'client_file.uploaded')->count())->toBe(0);
+
+    // the Files page shows it in the Fulfilled group (and no longer among the open ones)
+    $page = $w['ben']->get('files')->assertOk();
+    expect($page->json('data.requests'))->toBe([])->and(array_column(Pl6x2World::rows($page, 'data.fulfilled'), 'id'))->toBe([$id])->and($page->json('data.fulfilled.0.fulfilled_at'))->not->toBeNull();
+
+    $more = $w['ben']->post('files/uploads/'.startFor($w, $w['ben'], $id, 'two.pdf').'/complete')->assertOk();
+    $row = FileRequest::query()->withoutGlobalScopes()->where('ulid', $id)->firstOrFail();
+    expect($more->json('data.request_closed'))->toBeFalse()->and($more->json('data.fulfilled_request'))->toBe($id)
+        ->and(BrandClientFile::query()->withoutGlobalScopes()->where('file_request_id', $row->id)->count())->toBe(2)
+        ->and($row->status)->toBe('fulfilled')
+        ->and(DB::table('audit_logs')->where('action', 'file_request.fulfilled')->count())->toBe(1)
+        ->and(DB::table('notifications')->where('type', 'file_request.fulfilled')->count())->toBe(1)       // not told again as a fulfilment
+        ->and(DB::table('notifications')->where('type', 'client_file.uploaded')->count())->toBeGreaterThan(0);   // told as an upload
+});
+
+it('A4: after 14 days a fulfilled request takes no more files and leaves the Fulfilled group (request_closed); at 13 days it still does', function (): void {
+    $w = Pl6x2World::build();
+    $id = ask($w)->json('data.id');
+    $w['anna']->post('files/uploads/'.startFor($w, $w['anna'], $id).'/complete')->assertOk();
+    DB::table('file_requests')->where('ulid', $id)->update(['fulfilled_at' => now()->subDays(13)]);
+    expect(Pl6x2World::rows($w['ben']->get('files'), 'data.fulfilled'))->toHaveCount(1);
+    $w['ben']->post('files/uploads', ['name' => 'late.pdf', 'bytes' => 100, 'mime' => 'application/pdf', 'request' => $id])->assertOk();   // positive control
+
+    DB::table('file_requests')->where('ulid', $id)->update(['fulfilled_at' => now()->subDays(15)]);
+    expect(Pl6x2World::rows($w['ben']->get('files'), 'data.fulfilled'))->toBe([]);
+    $w['ben']->post('files/uploads', ['name' => 'later.pdf', 'bytes' => 100, 'mime' => 'application/pdf', 'request' => $id])->assertStatus(422)->assertJsonPath('errors.0.code', 'request_closed');
+});
+
+it('A4: a withdrawn request takes nothing: no upload starts for it, and one that was started before is kept unlinked', function (): void {
+    $w = Pl6x2World::build();
+    $id = ask($w)->json('data.id');
+    $started = startFor($w, $w['anna'], $id, 'early.pdf');
+    StrategyFixtures::call($w['admin'], 'POST', reqUrl($w, "{$id}/withdraw"))->assertOk();
+    $w['ben']->post('files/uploads', ['name' => 'x.pdf', 'bytes' => 100, 'mime' => 'application/pdf', 'request' => $id])->assertStatus(422)->assertJsonPath('errors.0.code', 'request_closed');
+    $done = $w['anna']->post("files/uploads/{$started}/complete")->assertOk();
+    expect($done->json('data.request_closed'))->toBeTrue()->and(BrandClientFile::query()->withoutGlobalScopes()->value('file_request_id'))->toBeNull()
+        ->and(FileRequest::query()->withoutGlobalScopes()->where('ulid', $id)->value('status'))->toBe('withdrawn')
+        ->and(Pl6x2World::rows($w['ben']->get('files'), 'data.fulfilled'))->toBe([]);
+});
+
+it('A4: several files for one request, chosen together: every one is linked; the three-open-uploads cap holds for request uploads too', function (): void {
+    $w = Pl6x2World::build();
+    $id = ask($w)->json('data.id');
+    $ups = [startFor($w, $w['anna'], $id, 'a.pdf'), startFor($w, $w['anna'], $id, 'b.pdf'), startFor($w, $w['anna'], $id, 'c.pdf')];
+    $w['anna']->post('files/uploads', ['name' => 'd.pdf', 'bytes' => 100, 'mime' => 'application/pdf', 'request' => $id])->assertStatus(422)->assertJsonPath('errors.0.code', 'too_many_open_uploads');
+    foreach ($ups as $up) {
+        $w['anna']->post("files/uploads/{$up}/complete")->assertOk();
+    }
+    $row = FileRequest::query()->withoutGlobalScopes()->where('ulid', $id)->firstOrFail();
+    expect(BrandClientFile::query()->withoutGlobalScopes()->where('file_request_id', $row->id)->count())->toBe(3)->and($row->status)->toBe('fulfilled');
+    $w['anna']->post('files/uploads', ['name' => 'd.pdf', 'bytes' => 100, 'mime' => 'application/pdf', 'request' => $id])->assertOk();   // the cap is open uploads, so room again
 });
 
 it('ruling 11: deleting the file that answered a request does NOT reopen it', function (): void {
@@ -183,7 +250,7 @@ it('ruling 11: deleting the file that answered a request does NOT reopen it', fu
 
     expect($w['ben']->get('files')->json('data.requests'))->toBe([])->and($w['ben']->get('files')->json('data.files'))->toBe([]);
     $row = StrategyFixtures::call($w['admin'], 'GET', reqUrl($w))->json('data.0');
-    expect($row['status'])->toBe('fulfilled')->and($row['file']['deleted'])->toBeTrue();
+    expect($row['status'])->toBe('fulfilled')->and($row['files'][0]['deleted'])->toBeTrue();
     expect(FileRequest::query()->withoutGlobalScopes()->where('ulid', $id)->value('status'))->toBe('fulfilled');
 });
 

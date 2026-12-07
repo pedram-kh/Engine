@@ -61,13 +61,16 @@ final class AgencyFileRequestController
     /** @return array<string, mixed> */
     private function present(FileRequest $r): array
     {
-        $file = null;
+        // A4: every file linked to this request, oldest first (a fulfilled request can have several).
+        $files = [];
         if ($r->status === FileRequest::FULFILLED) {
-            $mark = BrandClientFile::query()->withoutGlobalScopes()->where('file_request_id', $r->id)->first();
-            $brandFile = $mark === null ? null : BrandFile::withTrashed()->withoutGlobalScopes()->with('uploadedByClientPerson')->find($mark->brand_file_id);
-            if ($brandFile !== null) {
-                $by = $brandFile->uploadedByClientPerson;
-                $file = ['id' => $brandFile->ulid, 'name' => $brandFile->original_filename, 'uploaded_by' => $by?->getAttributeValue('name'), 'deleted' => $brandFile->trashed()];
+            $marks = BrandClientFile::query()->withoutGlobalScopes()->where('file_request_id', $r->id)->orderBy('id')->get();
+            foreach ($marks as $mark) {
+                $brandFile = BrandFile::withTrashed()->withoutGlobalScopes()->with('uploadedByClientPerson')->find($mark->brand_file_id);
+                if ($brandFile !== null) {
+                    $by = $brandFile->uploadedByClientPerson;
+                    $files[] = ['id' => $brandFile->ulid, 'name' => $brandFile->original_filename, 'uploaded_by' => $by?->getAttributeValue('name'), 'deleted' => $brandFile->trashed()];
+                }
             }
         }
         $by = $r->requested_by_user_id === null ? null : User::query()->whereKey($r->requested_by_user_id)->value('name');
@@ -80,7 +83,7 @@ final class AgencyFileRequestController
             'requested_at' => $r->created_at->toIso8601String(),
             'fulfilled_at' => $r->fulfilled_at?->toIso8601String(),
             'withdrawn_at' => $r->withdrawn_at?->toIso8601String(),
-            'file' => $file,
+            'files' => $files,
         ];
     }
 

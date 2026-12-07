@@ -32,7 +32,7 @@ const req = (id: string, over: Partial<FileRequestResource> = {}): FileRequestRe
   requested_at: '2026-12-02T10:00:00+00:00',
   fulfilled_at: null,
   withdrawn_at: null,
-  file: null,
+  files: [],
   ...over,
 })
 const mountPanel = async (list: FileRequestResource[], canManage: boolean) => {
@@ -59,7 +59,10 @@ describe('BrandFileRequestsPanel', () => {
         req('f', {
           status: 'fulfilled',
           fulfilled_at: '2026-12-03T10:00:00+00:00',
-          file: { id: 'x', name: 'guidelines.pdf', uploaded_by: 'Ana Client', deleted: false },
+          files: [
+            { id: 'x', name: 'guidelines.pdf', uploaded_by: 'Ana Client', deleted: false },
+            { id: 'y', name: 'logo.png', uploaded_by: null, deleted: false },
+          ],
         }),
         req('w', { status: 'withdrawn', withdrawn_at: '2026-12-03T10:00:00+00:00' }),
       ],
@@ -68,9 +71,12 @@ describe('BrandFileRequestsPanel', () => {
     expect(w.get('[data-test="brand-request-status-o"]').text()).toBe('Open')
     expect(w.get('[data-test="brand-request-status-f"]').text()).toBe('Fulfilled')
     expect(w.get('[data-test="brand-request-status-w"]').text()).toBe('Withdrawn')
-    expect(w.get('[data-test="brand-request-file-f"]').text()).toBe(
+    // A4: ALL the files of the request are listed, each with who sent it
+    expect(w.get('[data-test="brand-request-file-f-x"]').text()).toBe(
       'Answered with guidelines.pdf, sent by Ana Client',
     )
+    expect(w.get('[data-test="brand-request-file-f-y"]').text()).toContain('logo.png')
+    expect(w.find('[data-test="brand-request-file-o-x"]').exists()).toBe(false)
     expect(w.find('[data-test="brand-request-withdraw-o"]').exists()).toBe(true)
     expect(w.find('[data-test="brand-request-withdraw-f"]').exists()).toBe(false)
     expect(w.find('[data-test="brand-request-withdraw-w"]').exists()).toBe(false)

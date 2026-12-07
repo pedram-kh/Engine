@@ -24,6 +24,9 @@ final class ClientFileLimits
 
     public const int FILENAME_MAX = 255;
 
+    /** A fulfilled request still takes "Add another file" for this many days after its fulfilment (A4). */
+    public const int FULFILLED_DAYS = 14;
+
     /** The note a client may add to an upload for the agency (A3), in characters. */
     public const int NOTE_MAX = 500;
 

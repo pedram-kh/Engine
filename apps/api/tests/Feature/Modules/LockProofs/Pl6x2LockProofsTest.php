@@ -32,6 +32,7 @@ uses(PostgresCommittedTestCase::class)->group('pg');
  *   t2  the 25-person cap under two invitations        RACE at 24 people: one lands, one `team_full`; 25 people (control: at 23, both land)
  *   t3  removing a person while their upload completes HOLD: the completion waits for the removal, then keeps nothing; RACE: the file exists exactly when the completion said ok
  *   t4  withdrawing a request while a file answers it  HOLD: the completion waits on the request row, then keeps the file unlinked; RACE: fulfilled xor withdrawn, never both
+ *       A4 (several files per request): two files for one OPEN request: both linked, fulfilled exactly once, one fulfilment news row; a second file waits for the first's fulfilment and is linked without a second one; a withdraw against two completions has one winner
  *   t5  the file caps under two uploads                RACE: with room for one, one start lands and the other is refused (files, then bytes); (control: room for two)
  *   t6  the invitation day limits under two requests   RACE: per brand and per person, one lands and one is refused (control: the limit allows both)
  *   t7  PROBE: the brand row is locked while an invitation is written
@@ -230,6 +231,72 @@ it('t4 RACE: a withdraw and a completion at the same moment: the request is fulf
         ->and($withdraw['result'])->toBe($status === 'withdrawn' ? 'ok' : 'request_not_open');
 });
 
+it('t4 A4 RACE: two uploads for the same OPEN request complete at the same moment: both files are kept and linked, the request is fulfilled exactly once, ONE fulfilment audit row and ONE fulfilment news row', function (): void {
+    $w = lp2World();
+    $request = lp2Request($w);
+    $a = lp2Upload($w, $w['anna'], $request->ulid, 'a.pdf');
+    $b = lp2Upload($w, $w['ben'], $request->ulid, 'b.pdf');
+    $out = L::race([lp2Job($w, 'file_complete', ['person_id' => $w['anna']->id, 'upload' => $a]), lp2Job($w, 'file_complete', ['person_id' => $w['ben']->id, 'upload' => $b])]);
+
+    expect(lp2Results($out))->toBe(['ok', 'ok'])->and($out[0]['request_closed'])->toBeFalse()->and($out[1]['request_closed'])->toBeFalse()
+        ->and(BrandClientFile::query()->withoutGlobalScopes()->where('file_request_id', $request->id)->count())->toBe(2)
+        ->and(DB::table('brand_files')->where('brand_id', $w['brand']->id)->count())->toBe(2)
+        ->and(FileRequest::query()->withoutGlobalScopes()->whereKey($request->id)->value('status'))->toBe('fulfilled')
+        ->and(DB::table('audit_logs')->where('action', 'file_request.fulfilled')->count())->toBe(1)
+        ->and(DB::table('notifications')->where('type', 'file_request.fulfilled')->count())->toBe(1);
+});
+
+it('t4 A4 control: ONE upload for the open request gives the same single fulfilment (so the race above counts what it says)', function (): void {
+    $w = lp2World();
+    $request = lp2Request($w);
+    $a = lp2Upload($w, $w['anna'], $request->ulid, 'a.pdf');
+    L::race([lp2Job($w, 'file_complete', ['person_id' => $w['anna']->id, 'upload' => $a])]);
+    expect(DB::table('audit_logs')->where('action', 'file_request.fulfilled')->count())->toBe(1)->and(DB::table('notifications')->where('type', 'file_request.fulfilled')->count())->toBe(1)
+        ->and(BrandClientFile::query()->withoutGlobalScopes()->where('file_request_id', $request->id)->count())->toBe(1);
+});
+
+it('t4 A4 HOLD: while the FIRST file\'s fulfilment is uncommitted, a second file for the same request waits on the request row, then is linked WITHOUT a second fulfilment', function (): void {
+    $w = lp2World();
+    $request = lp2Request($w);
+    $up = lp2Upload($w, $w['ben'], $request->ulid, 'second.pdf');
+
+    $run = L::holdAndRun(
+        fn () => app(FileRequestService::class)->answer($request->id, $w['brand']->id, $w['anna'], 'FIRSTFILEULID', $w['brand']->ulid),
+        lp2Job($w, 'file_complete', ['person_id' => $w['ben']->id, 'upload' => $up]),
+    );
+
+    expect($run['waited'])->toBeTrue('the second file must wait for the request row')->and($run['out']['result'] ?? null)->toBe('ok')->and($run['out']['request_closed'] ?? null)->toBeFalse()
+        ->and(FileRequest::query()->withoutGlobalScopes()->whereKey($request->id)->value('status'))->toBe('fulfilled')
+        ->and(BrandClientFile::query()->withoutGlobalScopes()->where('file_request_id', $request->id)->count())->toBe(1)
+        ->and(DB::table('audit_logs')->where('action', 'file_request.fulfilled')->count())->toBe(1);   // the held one's, not the second file's
+});
+
+it('t4 A4 RACE: a withdraw and TWO completions for the same open request at the same moment: the state has exactly one winner; both files exist; both linked when fulfilled, neither when withdrawn', function (): void {
+    $w = lp2World();
+    $request = lp2Request($w);
+    $a = lp2Upload($w, $w['anna'], $request->ulid, 'a.pdf');
+    $b = lp2Upload($w, $w['ben'], $request->ulid, 'b.pdf');
+    $out = L::race([
+        lp2Job($w, 'file_complete', ['person_id' => $w['anna']->id, 'upload' => $a]),
+        lp2Job($w, 'file_complete', ['person_id' => $w['ben']->id, 'upload' => $b]),
+        lp2Job($w, 'request_withdraw', ['request' => $request->ulid]),
+    ]);
+
+    [$one, $two, $withdraw] = $out;
+    $status = FileRequest::query()->withoutGlobalScopes()->whereKey($request->id)->value('status');
+    $linked = BrandClientFile::query()->withoutGlobalScopes()->where('file_request_id', $request->id)->count();
+    expect($one['result'])->toBe('ok')->and($two['result'])->toBe('ok')->and(DB::table('brand_files')->where('brand_id', $w['brand']->id)->count())->toBe(2)
+        ->and($status)->toBeIn(['fulfilled', 'withdrawn'])
+        ->and($withdraw['result'])->toBe($status === 'withdrawn' ? 'ok' : 'request_not_open');
+    if ($status === 'withdrawn') {
+        // the withdraw won before any file: neither is linked, both said the request closed
+        expect($linked)->toBe(0)->and($one['request_closed'])->toBeTrue()->and($two['request_closed'])->toBeTrue()->and(DB::table('audit_logs')->where('action', 'file_request.fulfilled')->count())->toBe(0);
+    } else {
+        // a file won first: it fulfilled, the withdraw was refused; the other file is linked too (a fulfilled request still takes files)
+        expect($linked)->toBe(2)->and($one['request_closed'])->toBeFalse()->and($two['request_closed'])->toBeFalse()->and(DB::table('audit_logs')->where('action', 'file_request.fulfilled')->count())->toBe(1);
+    }
+});
+
 it('t5 RACE (files): with room for one file, two starts at the same moment: one lands, the other is refused, one open upload', function (): void {
     $w = lp2World();
     $jobs = fn () => [lp2Job($w, 'file_start', ['person_id' => $w['anna']->id, 'filename' => 'a.pdf', 'bytes' => 1000, 'mime' => 'application/pdf']), lp2Job($w, 'file_start', ['person_id' => $w['ben']->id, 'filename' => 'b.pdf', 'bytes' => 1000, 'mime' => 'application/pdf'])];
@@ -324,7 +391,7 @@ it('t4 HOLD (other way): while a completion that fulfils the request is uncommit
     $request = lp2Request($w);
 
     $run = L::holdAndRun(
-        fn () => app(FileRequestService::class)->fulfil($request->id, $w['brand']->id, $w['anna'], 'FILEULID', $w['brand']->ulid),
+        fn () => app(FileRequestService::class)->answer($request->id, $w['brand']->id, $w['anna'], 'FILEULID', $w['brand']->ulid),
         lp2Job($w, 'request_withdraw', ['request' => $request->ulid]),
     );
 

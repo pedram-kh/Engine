@@ -16,8 +16,8 @@ export interface FileRequestResource {
   requested_at: string
   fulfilled_at: string | null
   withdrawn_at: string | null
-  /** The file that answered a fulfilled request: its name, the uploader's name (null: a former client contact) and whether it was deleted since. */
-  file: { id: string; name: string; uploaded_by: string | null; deleted: boolean } | null
+  /** Every file sent for a fulfilled request, oldest first: its name, the uploader's name (null: a former client contact) and whether it was deleted since. A fulfilled request can have several. */
+  files: { id: string; name: string; uploaded_by: string | null; deleted: boolean }[]
 }
 
 function base(agencyId: string, brandId: string): string {

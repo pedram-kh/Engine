@@ -125,7 +125,7 @@ final class ClientFiles
             if ($requestUlid !== null) {
                 // A request of THIS brand (anything else is the fixed 404) that is still open (else `request_closed`).
                 $request = FileRequest::query()->withoutGlobalScopes()->where('ulid', $requestUlid)->where('brand_id', $brand->id)->first() ?? throw QuestionnaireRefused::notFound();
-                if ($request->status !== FileRequest::OPEN) {
+                if (! FileRequestService::acceptsFiles($request)) {
                     throw new QuestionnaireRefused(422, 'request_closed', 'That request is no longer open.');
                 }
                 $requestId = $request->id;
@@ -281,11 +281,15 @@ final class ClientFiles
                 'uploaded_by_client_person_id' => $person->id,
                 'note' => $note,
             ]);
-            // The request this upload was started for: closed and linked only if it is STILL open (request row locked); else the file is kept, unlinked.
+            // The request this upload was started for (request row locked): open, this FIRST file fulfils it; already fulfilled, the file is one more
+            // for it (no second fulfilment); withdrawn, the file is kept unlinked.
             $answered = null;
+            $first = false;
             if ($fresh->file_request_id !== null) {
-                $answered = $this->requests->fulfil($fresh->file_request_id, $brand->id, $person, $file->ulid, $brand->ulid);
-                if ($answered !== null) {
+                $result = $this->requests->answer($fresh->file_request_id, $brand->id, $person, $file->ulid, $brand->ulid);
+                if ($result !== null) {
+                    $answered = $result['request'];
+                    $first = $result['first'];
                     $mark->forceFill(['file_request_id' => $answered->id])->save();
                 }
             }
@@ -299,10 +303,11 @@ final class ClientFiles
                 metadata: ['file' => $file->ulid, 'brand' => $brand->ulid],
             );
 
-            // The agency's bell, after commit: the request this file answered, or (no request, or it was closed) a batched "a client added a file".
+            // The agency's bell, after commit: the FIRST file of a request tells "request fulfilled" (once); every other file (no request, a closed one,
+            // or a later file of a fulfilled one) is told by the batched "a client added a file".
             $brandId = $brand->id;
             $fileUlid = $file->ulid;
-            $answeredId = $answered?->id;
+            $answeredId = $first ? $answered?->id : null;
             DB::afterCommit(static fn () => $answeredId !== null
                 ? app(ClientTeamFilesNotifier::class)->requestFulfilled($answeredId, $fileUlid)
                 : app(ClientTeamFilesNotifier::class)->fileUploaded($brandId, $fileUlid));
