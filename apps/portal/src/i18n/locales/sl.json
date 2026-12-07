@@ -29,7 +29,8 @@
     "home": "Domov",
     "signOut": "Odjava",
     "strategy": "Strategija in scenariji",
-    "team": "Ekipa"
+    "team": "Ekipa",
+    "files": "Datoteke"
   },
   "home": {
     "heading": "Dobrodošli, {name}",
@@ -49,7 +50,10 @@
       "kickoffBody": "Izberite čas, ki ustreza vam in agenciji.",
       "kickoffOpen": "Rezerviraj termin",
       "nothing": "Trenutno nič ne potrebuje vaše pozornosti.",
-      "nothingBody": "Ko bo agencija od vas kaj potrebovala, se bo to prikazalo tukaj."
+      "nothingBody": "Ko bo agencija od vas kaj potrebovala, se bo to prikazalo tukaj.",
+      "request": "Vaša agencija prosi za: {title}",
+      "requestBody": "Pošljite datoteko, ko jo imate.",
+      "upload": "Naloži datoteko"
     }
   },
   "unavailable": {
@@ -239,6 +243,27 @@
       "limit": "Dosegli ste današnjo omejitev povabil. Poskusite jutri.",
       "cannot": "Te osebe ni mogoče dodati.",
       "generic": "Povabila ni bilo mogoče poslati. Poskusite znova."
+    }
+  },
+  "files": {
+    "title": "Datoteke",
+    "intro": "Datoteke, ki ste jih vi in vaši sodelavci poslali svoji agenciji.",
+    "upload": "Naloži datoteke",
+    "keepOpen": "Med nalaganjem naj bo ta stran odprta.",
+    "requested": "Zahtevala vaša agencija",
+    "uploadFor": "Naloži za to zahtevo",
+    "empty": "Datotek še ni.",
+    "former": "nekdanji kontakt stranke",
+    "uploadedBy": "Naložil(a): {name}",
+    "download": "Prenesi",
+    "remove": "Odstrani",
+    "removeAsk": "Odstranim to datoteko za vse?",
+    "removeYes": "Odstrani",
+    "keptNote": "Ta zahteva je bila že zaprta, vendar je vaša datoteka ohranjena.",
+    "refusal": {
+      "limit": "Ta blagovna znamka je dosegla največje število datotek. Vprašajte svojo agencijo.",
+      "tooMany": "Dokončajte ali prekličite nalaganje, preden začnete novo.",
+      "closed": "Ta zahteva ni več odprta."
     }
   }
 }

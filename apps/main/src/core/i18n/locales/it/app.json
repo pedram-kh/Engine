@@ -3216,6 +3216,33 @@
           "explainer_too_long": "spiegazione troppo lunga"
         }
       }
+    },
+    "fileRequests": {
+      "title": "Richieste di file",
+      "request": "Richiedi un file",
+      "empty": "Ancora nessuna richiesta di file.",
+      "label": "Di cosa hai bisogno?",
+      "hint": "Un titolo breve. Il cliente lo vede nelle pagine Home e File.",
+      "send": "Invia richiesta",
+      "cancel": "Annulla",
+      "withdraw": "Ritira",
+      "askedBy": "Richiesto da {name} il {date}",
+      "answeredWith": "Soddisfatta con {file}, inviato da {person}",
+      "status": {
+        "open": "Aperta",
+        "fulfilled": "Soddisfatta",
+        "withdrawn": "Ritirata"
+      },
+      "errors": {
+        "invalid": "Dai al file un titolo breve (fino a 120 caratteri).",
+        "tooManyOpen": "Ci sono già tante richieste aperte quante ne può avere questo brand. Ritirane prima una.",
+        "tooManyToday": "Troppe richieste oggi. Riprova domani.",
+        "noPerson": "Nessuno di questo brand ha ancora accesso. Aggiungi prima una persona.",
+        "notOpen": "Quella richiesta non è più aperta.",
+        "archived": "Questo brand è archiviato.",
+        "generic": "Non ha funzionato. Riprova.",
+        "load": "Non è stato possibile caricare le richieste."
+      }
     }
   },
   "validation": {

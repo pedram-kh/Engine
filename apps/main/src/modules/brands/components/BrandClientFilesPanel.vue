@@ -15,6 +15,7 @@ import { useI18n } from 'vue-i18n'
 import { useAuthStore } from '@/modules/auth/stores/useAuthStore'
 
 import { brandFilesApi } from '../api/brandFiles.api'
+import BrandFileRequestsPanel from './BrandFileRequestsPanel.vue'
 import BrandFileUploadDialog from './BrandFileUploadDialog.vue'
 
 // PL-6X.1: with client onboarding on, the questionnaire's answers (and the files the client sent with them) are one click from here.
@@ -36,6 +37,11 @@ const answersLink = computed<number[]>(() => {
     ? [1]
     : []
 })
+
+// PL-6X.2: "Request a file" and the requests list, a zero-or-one list on the same flag: with it off no node is added, not even a comment.
+const requestsPanel = computed<number[]>(() =>
+  authStore.user?.attributes.features?.client_onboarding === true ? [1] : [],
+)
 
 const props = defineProps<{
   agencyId: string
@@ -139,6 +145,14 @@ defineExpose({ load })
         {{ t('app.brandFiles.upload') }}
       </v-btn>
     </div>
+
+    <BrandFileRequestsPanel
+      v-for="n in requestsPanel"
+      :key="n"
+      :agency-id="agencyId"
+      :brand-id="brandId"
+      :can-manage="canWrite"
+    />
 
     <div v-for="n in answersLink" :key="n" class="mb-3">
       <v-btn

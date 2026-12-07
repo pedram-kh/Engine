@@ -29,7 +29,8 @@
     "home": "Etusivu",
     "signOut": "Kirjaudu ulos",
     "strategy": "Strategia ja käsikirjoitukset",
-    "team": "Tiimi"
+    "team": "Tiimi",
+    "files": "Tiedostot"
   },
   "home": {
     "heading": "Tervetuloa, {name}",
@@ -49,7 +50,10 @@
       "kickoffBody": "Valitse aika, joka sopii sinulle ja toimistollesi.",
       "kickoffOpen": "Varaa aika",
       "nothing": "Mikään ei odota sinua juuri nyt.",
-      "nothingBody": "Kun toimistosi tarvitsee jotain sinulta, se näkyy tässä."
+      "nothingBody": "Kun toimistosi tarvitsee jotain sinulta, se näkyy tässä.",
+      "request": "Toimistosi pyytää: {title}",
+      "requestBody": "Lähetä tiedosto, kun se on valmis.",
+      "upload": "Lataa tiedosto"
     }
   },
   "unavailable": {
@@ -239,6 +243,27 @@
       "limit": "Olet saavuttanut päivän kutsuraja. Yritä huomenna uudelleen.",
       "cannot": "Tätä henkilöä ei voi lisätä.",
       "generic": "Kutsua ei voitu lähettää. Yritä uudelleen."
+    }
+  },
+  "files": {
+    "title": "Tiedostot",
+    "intro": "Tiedostot, jotka sinä ja kollegasi olette lähettäneet toimistollenne.",
+    "upload": "Lataa tiedostoja",
+    "keepOpen": "Pidä tämä sivu auki latauksen ajan.",
+    "requested": "Toimistosi pyytämät",
+    "uploadFor": "Lataa tätä pyyntöä varten",
+    "empty": "Ei vielä tiedostoja.",
+    "former": "entinen asiakasyhteyshenkilö",
+    "uploadedBy": "Lataaja: {name}",
+    "download": "Lataa",
+    "remove": "Poista",
+    "removeAsk": "Poistetaanko tämä tiedosto kaikilta?",
+    "removeYes": "Poista",
+    "keptNote": "Pyyntö oli jo suljettu, mutta tiedostosi säilytettiin.",
+    "refusal": {
+      "limit": "Tämä brändi on saavuttanut suurimman sallitun tiedostomäärän. Kysy toimistoltasi.",
+      "tooMany": "Viimeistele tai peruuta lataus ennen kuin aloitat uuden.",
+      "closed": "Tämä pyyntö ei ole enää avoinna."
     }
   }
 }

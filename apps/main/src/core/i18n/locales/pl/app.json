@@ -3216,6 +3216,33 @@
           "explainer_too_long": "objaśnienie za długie"
         }
       }
+    },
+    "fileRequests": {
+      "title": "Prośby o pliki",
+      "request": "Poproś o plik",
+      "empty": "Nie ma jeszcze próśb o pliki.",
+      "label": "Czego potrzebujesz?",
+      "hint": "Krótki tytuł. Klient widzi go na stronach Start i Pliki.",
+      "send": "Wyślij prośbę",
+      "cancel": "Anuluj",
+      "withdraw": "Wycofaj",
+      "askedBy": "Poprosił(a) {name}, {date}",
+      "answeredWith": "Odpowiedź: {file}, wysłał(a) {person}",
+      "status": {
+        "open": "Otwarta",
+        "fulfilled": "Spełniona",
+        "withdrawn": "Wycofana"
+      },
+      "errors": {
+        "invalid": "Nadaj plikowi krótki tytuł (do 120 znaków).",
+        "tooManyOpen": "Jest już tyle otwartych próśb, ile może mieć ta marka. Najpierw wycofaj jedną.",
+        "tooManyToday": "Dziś zbyt wiele próśb. Spróbuj jutro.",
+        "noPerson": "Nikt przy tej marce nie ma jeszcze dostępu. Najpierw dodaj osobę.",
+        "notOpen": "Ta prośba nie jest już otwarta.",
+        "archived": "Ta marka jest zarchiwizowana.",
+        "generic": "To się nie udało. Spróbuj ponownie.",
+        "load": "Nie udało się wczytać próśb."
+      }
     }
   },
   "validation": {

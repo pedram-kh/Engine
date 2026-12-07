@@ -3216,6 +3216,33 @@
           "explainer_too_long": "vysvetlenie je príliš dlhé"
         }
       }
+    },
+    "fileRequests": {
+      "title": "Požiadavky na súbory",
+      "request": "Vyžiadať súbor",
+      "empty": "Zatiaľ žiadne požiadavky na súbory.",
+      "label": "Čo potrebujete?",
+      "hint": "Krátky názov. Klient ho vidí na stránkach Domov a Súbory.",
+      "send": "Odoslať požiadavku",
+      "cancel": "Zrušiť",
+      "withdraw": "Stiahnuť späť",
+      "askedBy": "Požiadal(a) {name} dňa {date}",
+      "answeredWith": "Splnené súborom {file}, poslal(a) {person}",
+      "status": {
+        "open": "Otvorená",
+        "fulfilled": "Splnená",
+        "withdrawn": "Stiahnutá späť"
+      },
+      "errors": {
+        "invalid": "Dajte súboru krátky názov (najviac 120 znakov).",
+        "tooManyOpen": "Už je otvorených toľko požiadaviek, koľko môže mať táto značka. Najprv jednu stiahnite späť.",
+        "tooManyToday": "Dnes je príliš veľa požiadaviek. Skúste to zajtra.",
+        "noPerson": "Nikto pri tejto značke zatiaľ nemá prístup. Najprv pridajte osobu.",
+        "notOpen": "Táto požiadavka už nie je otvorená.",
+        "archived": "Táto značka je archivovaná.",
+        "generic": "Nepodarilo sa. Skúste to znova.",
+        "load": "Požiadavky sa nepodarilo načítať."
+      }
     }
   },
   "validation": {

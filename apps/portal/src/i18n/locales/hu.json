@@ -29,7 +29,8 @@
     "home": "Kezdőlap",
     "signOut": "Kijelentkezés",
     "strategy": "Stratégia és forgatókönyvek",
-    "team": "Csapat"
+    "team": "Csapat",
+    "files": "Fájlok"
   },
   "home": {
     "heading": "Üdv, {name}",
@@ -49,7 +50,10 @@
       "kickoffBody": "Válasszon Önnek és az ügynökségnek is megfelelő időpontot.",
       "kickoffOpen": "Időpont foglalása",
       "nothing": "Jelenleg semmi sem vár Önre.",
-      "nothingBody": "Amikor az ügynökségnek szüksége lesz valamire Öntől, itt fog megjelenni."
+      "nothingBody": "Amikor az ügynökségnek szüksége lesz valamire Öntől, itt fog megjelenni.",
+      "request": "Az ügynökség ezt kéri: {title}",
+      "requestBody": "Küldje el a fájlt, ha megvan.",
+      "upload": "Fájl feltöltése"
     }
   },
   "unavailable": {
@@ -239,6 +243,27 @@
       "limit": "Elérte a mai meghívási korlátot. Próbálja újra holnap.",
       "cannot": "Ez a személy nem adható hozzá.",
       "generic": "A meghívót nem sikerült elküldeni. Próbálja újra."
+    }
+  },
+  "files": {
+    "title": "Fájlok",
+    "intro": "Az Ön és munkatársai által az ügynökségnek küldött fájlok.",
+    "upload": "Fájlok feltöltése",
+    "keepOpen": "Feltöltés közben tartsa nyitva ezt az oldalt.",
+    "requested": "Az ügynökség kérte",
+    "uploadFor": "Feltöltés ehhez a kéréshez",
+    "empty": "Még nincs fájl.",
+    "former": "egykori ügyfélkapcsolat",
+    "uploadedBy": "Feltöltötte: {name}",
+    "download": "Letöltés",
+    "remove": "Eltávolítás",
+    "removeAsk": "Eltávolítja ezt a fájlt mindenki számára?",
+    "removeYes": "Eltávolítás",
+    "keptNote": "Ez a kérés már le volt zárva, de a fájlját megtartottuk.",
+    "refusal": {
+      "limit": "Ez a márka elérte a legtöbb tárolható fájl számát. Kérdezze az ügynökségét.",
+      "tooMany": "Fejezzen be vagy szakítson meg egy feltöltést, mielőtt újat kezd.",
+      "closed": "Ez a kérés már nem nyitott."
     }
   }
 }

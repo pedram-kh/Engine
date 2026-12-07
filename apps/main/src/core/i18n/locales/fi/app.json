@@ -3216,6 +3216,33 @@
           "explainer_too_long": "selitys liian pitkä"
         }
       }
+    },
+    "fileRequests": {
+      "title": "Tiedostopyynnöt",
+      "request": "Pyydä tiedostoa",
+      "empty": "Ei vielä tiedostopyyntöjä.",
+      "label": "Mitä tarvitset?",
+      "hint": "Lyhyt otsikko. Asiakas näkee sen Etusivu- ja Tiedostot-sivuilla.",
+      "send": "Lähetä pyyntö",
+      "cancel": "Peruuta",
+      "withdraw": "Peruuta pyyntö",
+      "askedBy": "Pyytäjä {name}, {date}",
+      "answeredWith": "Vastattu tiedostolla {file}, lähettäjä {person}",
+      "status": {
+        "open": "Avoin",
+        "fulfilled": "Täytetty",
+        "withdrawn": "Peruttu"
+      },
+      "errors": {
+        "invalid": "Anna tiedostolle lyhyt otsikko (enintään 120 merkkiä).",
+        "tooManyOpen": "Avoimia pyyntöjä on jo niin monta kuin tällä brändillä voi olla. Peruuta ensin yksi.",
+        "tooManyToday": "Liian monta pyyntöä tänään. Yritä huomenna uudelleen.",
+        "noPerson": "Kenelläkään tämän brändin parissa ei ole vielä pääsyä. Lisää ensin henkilö.",
+        "notOpen": "Tämä pyyntö ei ole enää avoin.",
+        "archived": "Tämä brändi on arkistoitu.",
+        "generic": "Se ei onnistunut. Yritä uudelleen.",
+        "load": "Pyyntöjä ei voitu ladata."
+      }
     }
   },
   "validation": {

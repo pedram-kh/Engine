@@ -3216,6 +3216,33 @@
           "explainer_too_long": "forklaringen er for lang"
         }
       }
+    },
+    "fileRequests": {
+      "title": "Filanmodninger",
+      "request": "Bed om en fil",
+      "empty": "Ingen filanmodninger endnu.",
+      "label": "Hvad har du brug for?",
+      "hint": "En kort titel. Klienten ser den på siderne Hjem og Filer.",
+      "send": "Send anmodning",
+      "cancel": "Annuller",
+      "withdraw": "Træk tilbage",
+      "askedBy": "Bedt af {name} den {date}",
+      "answeredWith": "Besvaret med {file}, sendt af {person}",
+      "status": {
+        "open": "Åben",
+        "fulfilled": "Opfyldt",
+        "withdrawn": "Trukket tilbage"
+      },
+      "errors": {
+        "invalid": "Giv filen en kort titel (op til 120 tegn).",
+        "tooManyOpen": "Der er allerede lige så mange åbne anmodninger, som dette brand kan have. Træk først en tilbage.",
+        "tooManyToday": "For mange anmodninger i dag. Prøv igen i morgen.",
+        "noPerson": "Ingen ved dette brand har adgang endnu. Tilføj først en person.",
+        "notOpen": "Den anmodning er ikke åben længere.",
+        "archived": "Dette brand er arkiveret.",
+        "generic": "Det virkede ikke. Prøv igen.",
+        "load": "Anmodningerne kunne ikke indlæses."
+      }
     }
   },
   "validation": {

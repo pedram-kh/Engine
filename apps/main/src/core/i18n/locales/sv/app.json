@@ -3216,6 +3216,33 @@
           "explainer_too_long": "förklaringen är för lång"
         }
       }
+    },
+    "fileRequests": {
+      "title": "Filförfrågningar",
+      "request": "Be om en fil",
+      "empty": "Inga filförfrågningar ännu.",
+      "label": "Vad behöver du?",
+      "hint": "En kort titel. Kunden ser den på sidorna Hem och Filer.",
+      "send": "Skicka förfrågan",
+      "cancel": "Avbryt",
+      "withdraw": "Dra tillbaka",
+      "askedBy": "Begärd av {name} den {date}",
+      "answeredWith": "Besvarad med {file}, skickad av {person}",
+      "status": {
+        "open": "Öppen",
+        "fulfilled": "Uppfylld",
+        "withdrawn": "Tillbakadragen"
+      },
+      "errors": {
+        "invalid": "Ge filen en kort titel (högst 120 tecken).",
+        "tooManyOpen": "Det finns redan lika många öppna förfrågningar som det här varumärket kan ha. Dra först tillbaka en.",
+        "tooManyToday": "För många förfrågningar i dag. Försök igen i morgon.",
+        "noPerson": "Ingen vid det här varumärket har åtkomst ännu. Lägg först till en person.",
+        "notOpen": "Den förfrågan är inte öppen längre.",
+        "archived": "Det här varumärket är arkiverat.",
+        "generic": "Det gick inte. Försök igen.",
+        "load": "Förfrågningarna kunde inte läsas in."
+      }
     }
   },
   "validation": {

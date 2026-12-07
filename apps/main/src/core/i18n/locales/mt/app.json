@@ -3216,6 +3216,33 @@
           "explainer_too_long": "spjegazzjoni twila wisq"
         }
       }
+    },
+    "fileRequests": {
+      "title": "Talbiet għal fajls",
+      "request": "Itlob fajl",
+      "empty": "Għad m’hemm ebda talba għal fajl.",
+      "label": "Xi għandek bżonn?",
+      "hint": "Titlu qasir. Il-klijent jarah fuq il-paġni Dar u Fajls.",
+      "send": "Ibgħat it-talba",
+      "cancel": "Ikkanċella",
+      "withdraw": "Irtira",
+      "askedBy": "Mitlub minn {name} fl-{date}",
+      "answeredWith": "Mwieġeb b’{file}, mibgħut minn {person}",
+      "status": {
+        "open": "Miftuħa",
+        "fulfilled": "Sodisfatta",
+        "withdrawn": "Irtirata"
+      },
+      "errors": {
+        "invalid": "Agħti titlu qasir lill-fajl (sa 120 karattru).",
+        "tooManyOpen": "Diġà hemm daqs it-talbiet miftuħa li jista’ jkollu dan il-marka. Irtira waħda l-ewwel.",
+        "tooManyToday": "Wisq talbiet illum. Erġa’ pprova għada.",
+        "noPerson": "L-ebda persuna f’dan il-marka m’għandha aċċess għadu. Żid persuna l-ewwel.",
+        "notOpen": "Dik it-talba m’għadhiex miftuħa.",
+        "archived": "Dan il-marka huwa arkivjat.",
+        "generic": "Dan ma ħadimx. Erġa’ pprova.",
+        "load": "It-talbiet ma setgħux jitgħabbew."
+      }
     }
   },
   "validation": {

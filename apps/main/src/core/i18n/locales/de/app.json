@@ -3216,6 +3216,33 @@
           "explainer_too_long": "Erklärung zu lang"
         }
       }
+    },
+    "fileRequests": {
+      "title": "Dateianfragen",
+      "request": "Datei anfordern",
+      "empty": "Noch keine Dateianfragen.",
+      "label": "Was brauchen Sie?",
+      "hint": "Ein kurzer Titel. Der Kunde sieht ihn auf den Seiten Start und Dateien.",
+      "send": "Anfrage senden",
+      "cancel": "Abbrechen",
+      "withdraw": "Zurückziehen",
+      "askedBy": "Angefragt von {name} am {date}",
+      "answeredWith": "Beantwortet mit {file}, gesendet von {person}",
+      "status": {
+        "open": "Offen",
+        "fulfilled": "Erfüllt",
+        "withdrawn": "Zurückgezogen"
+      },
+      "errors": {
+        "invalid": "Geben Sie der Datei einen kurzen Titel (bis 120 Zeichen).",
+        "tooManyOpen": "Es gibt schon so viele offene Anfragen, wie diese Marke haben kann. Ziehen Sie zuerst eine zurück.",
+        "tooManyToday": "Heute zu viele Anfragen. Versuchen Sie es morgen wieder.",
+        "noPerson": "Bei dieser Marke hat noch niemand Zugang. Fügen Sie zuerst eine Person hinzu.",
+        "notOpen": "Diese Anfrage ist nicht mehr offen.",
+        "archived": "Diese Marke ist archiviert.",
+        "generic": "Das hat nicht geklappt. Versuchen Sie es erneut.",
+        "load": "Die Anfragen konnten nicht geladen werden."
+      }
     }
   },
   "validation": {

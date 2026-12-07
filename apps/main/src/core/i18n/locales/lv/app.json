@@ -3216,6 +3216,33 @@
           "explainer_too_long": "paskaidrojums ir pārāk garš"
         }
       }
+    },
+    "fileRequests": {
+      "title": "Failu pieprasījumi",
+      "request": "Pieprasīt failu",
+      "empty": "Failu pieprasījumu vēl nav.",
+      "label": "Kas jums vajadzīgs?",
+      "hint": "Īss nosaukums. Klients to redz lapās Sākums un Faili.",
+      "send": "Sūtīt pieprasījumu",
+      "cancel": "Atcelt",
+      "withdraw": "Atsaukt",
+      "askedBy": "Pieprasīja {name}, {date}",
+      "answeredWith": "Atbildēts ar failu {file}, nosūtīja {person}",
+      "status": {
+        "open": "Atvērts",
+        "fulfilled": "Izpildīts",
+        "withdrawn": "Atsaukts"
+      },
+      "errors": {
+        "invalid": "Dodiet failam īsu nosaukumu (līdz 120 rakstzīmēm).",
+        "tooManyOpen": "Atvērto pieprasījumu jau ir tik, cik šim zīmolam var būt. Vispirms atsauciet vienu.",
+        "tooManyToday": "Šodien pārāk daudz pieprasījumu. Mēģiniet rīt.",
+        "noPerson": "Pie šī zīmola vēl nevienam nav piekļuves. Vispirms pievienojiet personu.",
+        "notOpen": "Šis pieprasījums vairs nav atvērts.",
+        "archived": "Šis zīmols ir arhivēts.",
+        "generic": "Tas neizdevās. Mēģiniet vēlreiz.",
+        "load": "Pieprasījumus neizdevās ielādēt."
+      }
     }
   },
   "validation": {

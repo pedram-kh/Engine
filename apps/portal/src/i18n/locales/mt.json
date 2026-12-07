@@ -29,7 +29,8 @@
     "home": "Id-dar",
     "signOut": "Oħroġ",
     "strategy": "Strateġija u skripts",
-    "team": "Tim"
+    "team": "Tim",
+    "files": "Fajls"
   },
   "home": {
     "heading": "Merħba, {name}",
@@ -49,7 +50,10 @@
       "kickoffBody": "Agħżel ħin li jaqbel lilek u lill-aġenzija tiegħek.",
       "kickoffOpen": "Ibbukkja ħin",
       "nothing": "Bħalissa xejn ma jeħtieġ l-attenzjoni tiegħek.",
-      "nothingBody": "Meta l-aġenzija tiegħek teħtieġ xi ħaġa minnek, se tidher hawn."
+      "nothingBody": "Meta l-aġenzija tiegħek teħtieġ xi ħaġa minnek, se tidher hawn.",
+      "request": "L-aġenzija tiegħek talbet: {title}",
+      "requestBody": "Ibgħat il-fajl meta jkollok.",
+      "upload": "Tella’ fajl"
     }
   },
   "unavailable": {
@@ -239,6 +243,27 @@
       "limit": "Wasalt għal-limitu tal-lum ta' stediniet. Erġa' pprova għada.",
       "cannot": "Dik il-persuna ma tistax tiżdied.",
       "generic": "L-istedina ma setgħetx tintbagħat. Erġa' pprova."
+    }
+  },
+  "files": {
+    "title": "Fajls",
+    "intro": "Fajls li inti u l-kollegi tiegħek bgħattu lill-aġenzija tiegħek.",
+    "upload": "Tella’ fajls",
+    "keepOpen": "Żomm din il-paġna miftuħa waqt it-tlugħ.",
+    "requested": "Mitluba mill-aġenzija tiegħek",
+    "uploadFor": "Tella’ għal din it-talba",
+    "empty": "Għad m’hemm ebda fajl.",
+    "former": "eks kuntatt tal-klijent",
+    "uploadedBy": "Mtella’ minn {name}",
+    "download": "Niżżel",
+    "remove": "Neħħi",
+    "removeAsk": "Tneħħi dan il-fajl għal kulħadd?",
+    "removeYes": "Neħħi",
+    "keptNote": "Dik it-talba kienet diġà magħluqa, imma l-fajl tiegħek inżamm.",
+    "refusal": {
+      "limit": "Dan il-marka laħaq l-akbar numru ta’ fajls. Staqsi lill-aġenzija tiegħek.",
+      "tooMany": "Spiċċa jew ikkanċella tlugħ qabel tibda ieħor.",
+      "closed": "Dik it-talba m’għadhiex miftuħa."
     }
   }
 }

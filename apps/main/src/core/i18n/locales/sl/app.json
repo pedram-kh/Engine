@@ -3216,6 +3216,33 @@
           "explainer_too_long": "razlaga je predolga"
         }
       }
+    },
+    "fileRequests": {
+      "title": "Zahteve za datoteke",
+      "request": "Zahtevaj datoteko",
+      "empty": "Zahtev za datoteke še ni.",
+      "label": "Kaj potrebujete?",
+      "hint": "Kratek naslov. Stranka ga vidi na straneh Domov in Datoteke.",
+      "send": "Pošlji zahtevo",
+      "cancel": "Prekliči",
+      "withdraw": "Umakni",
+      "askedBy": "Zahteval(a) {name}, {date}",
+      "answeredWith": "Odgovorjeno z datoteko {file}, poslal(a) {person}",
+      "status": {
+        "open": "Odprta",
+        "fulfilled": "Izpolnjena",
+        "withdrawn": "Umaknjena"
+      },
+      "errors": {
+        "invalid": "Datoteki dajte kratek naslov (do 120 znakov).",
+        "tooManyOpen": "Odprtih zahtev je že toliko, kot jih ta blagovna znamka lahko ima. Najprej eno umaknite.",
+        "tooManyToday": "Danes je preveč zahtev. Poskusite jutri.",
+        "noPerson": "Pri tej blagovni znamki še nihče nima dostopa. Najprej dodajte osebo.",
+        "notOpen": "Ta zahteva ni več odprta.",
+        "archived": "Ta blagovna znamka je arhivirana.",
+        "generic": "To ni uspelo. Poskusite znova.",
+        "load": "Zahtev ni bilo mogoče naložiti."
+      }
     }
   },
   "validation": {

@@ -3216,6 +3216,33 @@
           "explainer_too_long": "explicação demasiado longa"
         }
       }
+    },
+    "fileRequests": {
+      "title": "Pedidos de ficheiros",
+      "request": "Pedir um ficheiro",
+      "empty": "Ainda não há pedidos de ficheiros.",
+      "label": "De que precisa?",
+      "hint": "Um título curto. O cliente vê-o nas páginas Início e Ficheiros.",
+      "send": "Enviar pedido",
+      "cancel": "Cancelar",
+      "withdraw": "Retirar",
+      "askedBy": "Pedido por {name} em {date}",
+      "answeredWith": "Respondido com {file}, enviado por {person}",
+      "status": {
+        "open": "Aberto",
+        "fulfilled": "Cumprido",
+        "withdrawn": "Retirado"
+      },
+      "errors": {
+        "invalid": "Dê ao ficheiro um título curto (até 120 caracteres).",
+        "tooManyOpen": "Já existem tantos pedidos abertos quantos esta marca pode ter. Retire um primeiro.",
+        "tooManyToday": "Demasiados pedidos hoje. Tente amanhã.",
+        "noPerson": "Ninguém desta marca tem acesso ainda. Adicione primeiro uma pessoa.",
+        "notOpen": "Esse pedido já não está aberto.",
+        "archived": "Esta marca está arquivada.",
+        "generic": "Não funcionou. Tente novamente.",
+        "load": "Não foi possível carregar os pedidos."
+      }
     }
   },
   "validation": {

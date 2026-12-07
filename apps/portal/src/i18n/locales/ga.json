@@ -29,7 +29,8 @@
     "home": "Baile",
     "signOut": "Sínigh amach",
     "strategy": "Straitéis agus scripteanna",
-    "team": "Foireann"
+    "team": "Foireann",
+    "files": "Comhaid"
   },
   "home": {
     "heading": "Fáilte, {name}",
@@ -49,7 +50,10 @@
       "kickoffBody": "Roghnaigh am a oireann duit féin agus do d'ghníomhaireacht.",
       "kickoffOpen": "Cuir am in áirithe",
       "nothing": "Níl aon rud uait faoi láthair.",
-      "nothingBody": "Nuair a bheidh rud éigin uait ó do ghníomhaireacht, taispeánfar anseo é."
+      "nothingBody": "Nuair a bheidh rud éigin uait ó do ghníomhaireacht, taispeánfar anseo é.",
+      "request": "D’iarr do ghníomhaireacht: {title}",
+      "requestBody": "Seol an comhad nuair a bheidh sé agat.",
+      "upload": "Uaslódáil comhad"
     }
   },
   "unavailable": {
@@ -239,6 +243,27 @@
       "limit": "Tá teorainn na gcuiridh inniu bainte amach agat. Bain triail eile as amárach.",
       "cannot": "Ní féidir an duine sin a chur leis.",
       "generic": "Níorbh fhéidir an cuireadh a sheoladh. Bain triail eile as."
+    }
+  },
+  "files": {
+    "title": "Comhaid",
+    "intro": "Comhaid a sheol tú féin agus do chomhghleacaithe chuig d’ghníomhaireacht.",
+    "upload": "Uaslódáil comhaid",
+    "keepOpen": "Coinnigh an leathanach seo ar oscailt le linn na huaslódála.",
+    "requested": "Iarrtha ag do ghníomhaireacht",
+    "uploadFor": "Uaslódáil don iarratas seo",
+    "empty": "Níl aon chomhad ann fós.",
+    "former": "iarchaidreamh de chuid an chliaint",
+    "uploadedBy": "Uaslódáilte ag {name}",
+    "download": "Íoslódáil",
+    "remove": "Bain",
+    "removeAsk": "An mbainfear an comhad seo do gach duine?",
+    "removeYes": "Bain",
+    "keptNote": "Bhí an t-iarratas sin dúnta cheana, ach coinníodh do chomhad.",
+    "refusal": {
+      "limit": "Tá an líon comhad is mó a cheadaítear bainte amach ag an mbranda seo. Fiafraigh de do ghníomhaireacht.",
+      "tooMany": "Críochnaigh nó cealaigh uaslódáil sula dtosaíonn tú ceann eile.",
+      "closed": "Níl an t-iarratas sin oscailte a thuilleadh."
     }
   }
 }

@@ -29,7 +29,8 @@
     "home": "Avaleht",
     "signOut": "Logi välja",
     "strategy": "Strateegia ja stsenaariumid",
-    "team": "Meeskond"
+    "team": "Meeskond",
+    "files": "Failid"
   },
   "home": {
     "heading": "Tere tulemast, {name}",
@@ -49,7 +50,10 @@
       "kickoffBody": "Valige aeg, mis sobib teile ja teie agentuurile.",
       "kickoffOpen": "Broneeri aeg",
       "nothing": "Praegu ei vaja miski teie tähelepanu.",
-      "nothingBody": "Kui teie agentuur vajab teilt midagi, ilmub see siia."
+      "nothingBody": "Kui teie agentuur vajab teilt midagi, ilmub see siia.",
+      "request": "Teie agentuur palub: {title}",
+      "requestBody": "Saatke fail, kui see teil olemas on.",
+      "upload": "Laadi fail üles"
     }
   },
   "unavailable": {
@@ -239,6 +243,27 @@
       "limit": "Olete jõudnud tänase kutsete piirini. Proovige homme uuesti.",
       "cannot": "Seda isikut ei saa lisada.",
       "generic": "Kutset ei õnnestunud saata. Proovige uuesti."
+    }
+  },
+  "files": {
+    "title": "Failid",
+    "intro": "Failid, mille teie ja teie kolleegid oma agentuurile saatsite.",
+    "upload": "Laadi failid üles",
+    "keepOpen": "Hoidke see leht üleslaadimise ajal avatuna.",
+    "requested": "Teie agentuuri palutud",
+    "uploadFor": "Laadi üles selle palve jaoks",
+    "empty": "Faile veel pole.",
+    "former": "endine kliendi kontakt",
+    "uploadedBy": "Üles laadis {name}",
+    "download": "Laadi alla",
+    "remove": "Eemalda",
+    "removeAsk": "Kas eemaldada see fail kõigi jaoks?",
+    "removeYes": "Eemalda",
+    "keptNote": "See palve oli juba suletud, aga teie fail jäi alles.",
+    "refusal": {
+      "limit": "See bränd on saavutanud suurima failide arvu. Küsige oma agentuurilt.",
+      "tooMany": "Lõpetage või katkestage üleslaadimine enne uue alustamist.",
+      "closed": "See palve pole enam avatud."
     }
   }
 }

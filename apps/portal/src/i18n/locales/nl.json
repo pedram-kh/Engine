@@ -29,7 +29,8 @@
     "home": "Home",
     "signOut": "Uitloggen",
     "strategy": "Strategie en scripts",
-    "team": "Team"
+    "team": "Team",
+    "files": "Bestanden"
   },
   "home": {
     "heading": "Welkom, {name}",
@@ -49,7 +50,10 @@
       "kickoffBody": "Kies een moment dat jou en je bureau past.",
       "kickoffOpen": "Moment boeken",
       "nothing": "Op dit moment heeft niets jouw aandacht nodig.",
-      "nothingBody": "Als je bureau iets van je nodig heeft, zie je dat hier."
+      "nothingBody": "Als je bureau iets van je nodig heeft, zie je dat hier.",
+      "request": "Je bureau vraagt om: {title}",
+      "requestBody": "Stuur het bestand als je het hebt.",
+      "upload": "Een bestand uploaden"
     }
   },
   "unavailable": {
@@ -239,6 +243,27 @@
       "limit": "Je hebt de limiet voor uitnodigingen van vandaag bereikt. Probeer het morgen opnieuw.",
       "cannot": "Die persoon kan niet worden toegevoegd.",
       "generic": "De uitnodiging kon niet worden verstuurd. Probeer het opnieuw."
+    }
+  },
+  "files": {
+    "title": "Bestanden",
+    "intro": "Bestanden die jij en je collega’s naar je bureau hebben gestuurd.",
+    "upload": "Bestanden uploaden",
+    "keepOpen": "Laat deze pagina open tijdens het uploaden.",
+    "requested": "Gevraagd door je bureau",
+    "uploadFor": "Uploaden voor dit verzoek",
+    "empty": "Nog geen bestanden.",
+    "former": "een voormalig klantcontact",
+    "uploadedBy": "Geüpload door {name}",
+    "download": "Downloaden",
+    "remove": "Verwijderen",
+    "removeAsk": "Dit bestand voor iedereen verwijderen?",
+    "removeYes": "Verwijderen",
+    "keptNote": "Dat verzoek was al gesloten, maar je bestand is bewaard.",
+    "refusal": {
+      "limit": "Dit merk heeft het maximale aantal bestanden bereikt. Vraag het aan je bureau.",
+      "tooMany": "Rond een upload af of annuleer hem voordat je een nieuwe start.",
+      "closed": "Dat verzoek staat niet meer open."
     }
   }
 }

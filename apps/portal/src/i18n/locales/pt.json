@@ -29,7 +29,8 @@
     "home": "Início",
     "signOut": "Terminar sessão",
     "strategy": "Estratégia e guiões",
-    "team": "Equipa"
+    "team": "Equipa",
+    "files": "Ficheiros"
   },
   "home": {
     "heading": "Bem-vindo, {name}",
@@ -49,7 +50,10 @@
       "kickoffBody": "Escolha uma hora que sirva a si e à sua agência.",
       "kickoffOpen": "Marcar hora",
       "nothing": "Nada precisa da sua atenção neste momento.",
-      "nothingBody": "Quando a sua agência precisar de algo, aparecerá aqui."
+      "nothingBody": "Quando a sua agência precisar de algo, aparecerá aqui.",
+      "request": "A sua agência pediu: {title}",
+      "requestBody": "Envie o ficheiro quando o tiver.",
+      "upload": "Carregar um ficheiro"
     }
   },
   "unavailable": {
@@ -239,6 +243,27 @@
       "limit": "Atingiu o limite de convites de hoje. Tente novamente amanhã.",
       "cannot": "Essa pessoa não pode ser adicionada.",
       "generic": "Não foi possível enviar o convite. Tente novamente."
+    }
+  },
+  "files": {
+    "title": "Ficheiros",
+    "intro": "Ficheiros que você e os seus colegas enviaram à sua agência.",
+    "upload": "Carregar ficheiros",
+    "keepOpen": "Mantenha esta página aberta durante o carregamento.",
+    "requested": "Pedidos pela sua agência",
+    "uploadFor": "Carregar para este pedido",
+    "empty": "Ainda não há ficheiros.",
+    "former": "um antigo contacto do cliente",
+    "uploadedBy": "Carregado por {name}",
+    "download": "Transferir",
+    "remove": "Remover",
+    "removeAsk": "Remover este ficheiro para todos?",
+    "removeYes": "Remover",
+    "keptNote": "Esse pedido já estava fechado, mas o seu ficheiro foi guardado.",
+    "refusal": {
+      "limit": "Esta marca atingiu o número máximo de ficheiros. Pergunte à sua agência.",
+      "tooMany": "Conclua ou cancele um carregamento antes de iniciar outro.",
+      "closed": "Esse pedido já não está aberto."
     }
   }
 }

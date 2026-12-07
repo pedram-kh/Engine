@@ -29,7 +29,8 @@
     "home": "Sākums",
     "signOut": "Izrakstīties",
     "strategy": "Stratēģija un scenāriji",
-    "team": "Komanda"
+    "team": "Komanda",
+    "files": "Faili"
   },
   "home": {
     "heading": "Laipni lūdzam, {name}",
@@ -49,7 +50,10 @@
       "kickoffBody": "Izvēlieties laiku, kas der jums un aģentūrai.",
       "kickoffOpen": "Rezervēt laiku",
       "nothing": "Šobrīd nekas nav jādara.",
-      "nothingBody": "Kad aģentūrai kaut kas būs vajadzīgs no jums, tas parādīsies šeit."
+      "nothingBody": "Kad aģentūrai kaut kas būs vajadzīgs no jums, tas parādīsies šeit.",
+      "request": "Jūsu aģentūra lūdz: {title}",
+      "requestBody": "Nosūtiet failu, kad tas būs gatavs.",
+      "upload": "Augšupielādēt failu"
     }
   },
   "unavailable": {
@@ -239,6 +243,27 @@
       "limit": "Šodienas uzaicinājumu limits ir sasniegts. Mēģiniet rīt.",
       "cannot": "Šo personu nevar pievienot.",
       "generic": "Uzaicinājumu neizdevās nosūtīt. Mēģiniet vēlreiz."
+    }
+  },
+  "files": {
+    "title": "Faili",
+    "intro": "Faili, ko jūs un jūsu kolēģi nosūtījāt savai aģentūrai.",
+    "upload": "Augšupielādēt failus",
+    "keepOpen": "Augšupielādes laikā turiet šo lapu atvērtu.",
+    "requested": "Pieprasījusi jūsu aģentūra",
+    "uploadFor": "Augšupielādēt šim pieprasījumam",
+    "empty": "Failu vēl nav.",
+    "former": "bijusī klienta kontaktpersona",
+    "uploadedBy": "Augšupielādēja {name}",
+    "download": "Lejupielādēt",
+    "remove": "Noņemt",
+    "removeAsk": "Vai noņemt šo failu visiem?",
+    "removeYes": "Noņemt",
+    "keptNote": "Šis pieprasījums jau bija slēgts, bet jūsu fails ir saglabāts.",
+    "refusal": {
+      "limit": "Šis zīmols ir sasniedzis lielāko failu skaitu. Jautājiet savai aģentūrai.",
+      "tooMany": "Pabeidziet vai atceliet augšupielādi, pirms sākat citu.",
+      "closed": "Šis pieprasījums vairs nav atvērts."
     }
   }
 }

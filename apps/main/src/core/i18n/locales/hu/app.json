@@ -3216,6 +3216,33 @@
           "explainer_too_long": "a magyarázat túl hosszú"
         }
       }
+    },
+    "fileRequests": {
+      "title": "Fájlkérések",
+      "request": "Fájl kérése",
+      "empty": "Még nincs fájlkérés.",
+      "label": "Mire van szüksége?",
+      "hint": "Rövid cím. Az ügyfél a Kezdőlapon és a Fájlok oldalon látja.",
+      "send": "Kérés elküldése",
+      "cancel": "Mégse",
+      "withdraw": "Visszavonás",
+      "askedBy": "Kérte: {name}, {date}",
+      "answeredWith": "Megválaszolva ezzel: {file}, küldte: {person}",
+      "status": {
+        "open": "Nyitott",
+        "fulfilled": "Teljesítve",
+        "withdrawn": "Visszavonva"
+      },
+      "errors": {
+        "invalid": "Adjon a fájlnak rövid címet (legfeljebb 120 karakter).",
+        "tooManyOpen": "Már annyi nyitott kérés van, amennyi ennek a márkának lehet. Először vonjon vissza egyet.",
+        "tooManyToday": "Ma túl sok a kérés. Próbálja újra holnap.",
+        "noPerson": "Ennél a márkánál még senkinek nincs hozzáférése. Előbb adjon hozzá egy személyt.",
+        "notOpen": "Ez a kérés már nem nyitott.",
+        "archived": "Ez a márka archivált.",
+        "generic": "Ez nem sikerült. Próbálja újra.",
+        "load": "A kéréseket nem sikerült betölteni."
+      }
     }
   },
   "validation": {

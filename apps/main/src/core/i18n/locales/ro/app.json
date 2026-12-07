@@ -3216,6 +3216,33 @@
           "explainer_too_long": "explicație prea lungă"
         }
       }
+    },
+    "fileRequests": {
+      "title": "Cereri de fișiere",
+      "request": "Cere un fișier",
+      "empty": "Încă nu există cereri de fișiere.",
+      "label": "De ce aveți nevoie?",
+      "hint": "Un titlu scurt. Clientul îl vede în paginile Acasă și Fișiere.",
+      "send": "Trimite cererea",
+      "cancel": "Anulează",
+      "withdraw": "Retrage",
+      "askedBy": "Cerut de {name} pe {date}",
+      "answeredWith": "Răspuns cu {file}, trimis de {person}",
+      "status": {
+        "open": "Deschisă",
+        "fulfilled": "Îndeplinită",
+        "withdrawn": "Retrasă"
+      },
+      "errors": {
+        "invalid": "Dați fișierului un titlu scurt (cel mult 120 de caractere).",
+        "tooManyOpen": "Există deja atâtea cereri deschise câte poate avea această marcă. Retrageți mai întâi una.",
+        "tooManyToday": "Prea multe cereri astăzi. Încercați mâine.",
+        "noPerson": "Nimeni de la această marcă nu are încă acces. Adăugați mai întâi o persoană.",
+        "notOpen": "Cererea nu mai este deschisă.",
+        "archived": "Această marcă este arhivată.",
+        "generic": "Nu a mers. Încercați din nou.",
+        "load": "Cererile nu au putut fi încărcate."
+      }
     }
   },
   "validation": {

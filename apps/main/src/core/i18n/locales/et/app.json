@@ -3216,6 +3216,33 @@
           "explainer_too_long": "selgitus on liiga pikk"
         }
       }
+    },
+    "fileRequests": {
+      "title": "Failitaotlused",
+      "request": "Taotle faili",
+      "empty": "Failitaotlusi veel pole.",
+      "label": "Mida vajate?",
+      "hint": "Lühike pealkiri. Klient näeb seda lehtedel Avaleht ja Failid.",
+      "send": "Saada taotlus",
+      "cancel": "Tühista",
+      "withdraw": "Võta tagasi",
+      "askedBy": "Taotles {name}, {date}",
+      "answeredWith": "Vastatud failiga {file}, saatis {person}",
+      "status": {
+        "open": "Avatud",
+        "fulfilled": "Täidetud",
+        "withdrawn": "Tagasi võetud"
+      },
+      "errors": {
+        "invalid": "Andke failile lühike pealkiri (kuni 120 tähemärki).",
+        "tooManyOpen": "Avatud taotlusi on juba nii palju, kui sellel brändil olla võib. Võtke enne üks tagasi.",
+        "tooManyToday": "Täna liiga palju taotlusi. Proovige homme uuesti.",
+        "noPerson": "Selle brändi juures pole kellelgi veel ligipääsu. Lisage kõigepealt inimene.",
+        "notOpen": "See taotlus pole enam avatud.",
+        "archived": "See bränd on arhiveeritud.",
+        "generic": "See ei õnnestunud. Proovige uuesti.",
+        "load": "Taotlusi ei õnnestunud laadida."
+      }
     }
   },
   "validation": {

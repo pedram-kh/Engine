@@ -99,6 +99,15 @@ const needs = computed<Need[]>(() => {
       go: () => void router.push({ name: 'questionnaire', params: { key } }),
     })
   }
+  for (const r of h.requests) {
+    out.push({
+      key: `request-${r.id}`,
+      title: t('home.needs.request', { title: r.title }),
+      body: t('home.needs.requestBody'),
+      action: t('home.needs.upload'),
+      go: () => void router.push({ name: 'files', params: { key }, query: { request: r.id } }),
+    })
+  }
   for (const w of h.waves) {
     if (w.awaiting > 0)
       out.push({

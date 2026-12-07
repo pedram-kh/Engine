@@ -3216,6 +3216,33 @@
           "explainer_too_long": "objašnjenje je predugo"
         }
       }
+    },
+    "fileRequests": {
+      "title": "Zahtjevi za datoteke",
+      "request": "Zatraži datoteku",
+      "empty": "Još nema zahtjeva za datoteke.",
+      "label": "Što trebate?",
+      "hint": "Kratak naslov. Klijent ga vidi na stranicama Početna i Datoteke.",
+      "send": "Pošalji zahtjev",
+      "cancel": "Odustani",
+      "withdraw": "Povuci",
+      "askedBy": "Zatražio/zatražila {name}, {date}",
+      "answeredWith": "Odgovoreno datotekom {file}, poslao/poslala {person}",
+      "status": {
+        "open": "Otvoren",
+        "fulfilled": "Ispunjen",
+        "withdrawn": "Povučen"
+      },
+      "errors": {
+        "invalid": "Dajte datoteci kratak naslov (do 120 znakova).",
+        "tooManyOpen": "Već ima onoliko otvorenih zahtjeva koliko ovaj brend može imati. Prvo povucite jedan.",
+        "tooManyToday": "Danas je previše zahtjeva. Pokušajte sutra.",
+        "noPerson": "Nitko kod ovog brenda još nema pristup. Prvo dodajte osobu.",
+        "notOpen": "Taj zahtjev više nije otvoren.",
+        "archived": "Ovaj je brend arhiviran.",
+        "generic": "To nije uspjelo. Pokušajte ponovno.",
+        "load": "Zahtjeve nije bilo moguće učitati."
+      }
     }
   },
   "validation": {

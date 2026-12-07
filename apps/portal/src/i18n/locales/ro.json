@@ -29,7 +29,8 @@
     "home": "Acasă",
     "signOut": "Deconectare",
     "strategy": "Strategie și scenarii",
-    "team": "Echipă"
+    "team": "Echipă",
+    "files": "Fișiere"
   },
   "home": {
     "heading": "Bun venit, {name}",
@@ -49,7 +50,10 @@
       "kickoffBody": "Alegeți o oră potrivită pentru dvs. și pentru agenție.",
       "kickoffOpen": "Rezervă o oră",
       "nothing": "Nimic nu are nevoie de atenția dvs. acum.",
-      "nothingBody": "Când agenția va avea nevoie de ceva de la dvs., va apărea aici."
+      "nothingBody": "Când agenția va avea nevoie de ceva de la dvs., va apărea aici.",
+      "request": "Agenția dumneavoastră a cerut: {title}",
+      "requestBody": "Trimiteți fișierul când îl aveți.",
+      "upload": "Încarcă un fișier"
     }
   },
   "unavailable": {
@@ -239,6 +243,27 @@
       "limit": "Ați atins limita de invitații de azi. Încercați din nou mâine.",
       "cannot": "Această persoană nu poate fi adăugată.",
       "generic": "Invitația nu a putut fi trimisă. Încercați din nou."
+    }
+  },
+  "files": {
+    "title": "Fișiere",
+    "intro": "Fișierele pe care dumneavoastră și colegii ați trimis agenției.",
+    "upload": "Încarcă fișiere",
+    "keepOpen": "Țineți această pagină deschisă cât timp se încarcă.",
+    "requested": "Cerute de agenția dumneavoastră",
+    "uploadFor": "Încarcă pentru această cerere",
+    "empty": "Încă nu există fișiere.",
+    "former": "un fost contact al clientului",
+    "uploadedBy": "Încărcat de {name}",
+    "download": "Descarcă",
+    "remove": "Elimină",
+    "removeAsk": "Eliminați acest fișier pentru toți?",
+    "removeYes": "Elimină",
+    "keptNote": "Cererea era deja închisă, dar fișierul dumneavoastră a fost păstrat.",
+    "refusal": {
+      "limit": "Această marcă a atins numărul maxim de fișiere. Întrebați agenția.",
+      "tooMany": "Terminați sau anulați o încărcare înainte să începeți alta.",
+      "closed": "Cererea nu mai este deschisă."
     }
   }
 }

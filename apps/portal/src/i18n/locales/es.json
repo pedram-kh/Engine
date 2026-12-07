@@ -29,7 +29,8 @@
     "home": "Inicio",
     "signOut": "Cerrar sesión",
     "strategy": "Estrategia y guiones",
-    "team": "Equipo"
+    "team": "Equipo",
+    "files": "Archivos"
   },
   "home": {
     "heading": "Te damos la bienvenida, {name}",
@@ -49,7 +50,10 @@
       "kickoffBody": "Elija una hora que le venga bien a usted y a su agencia.",
       "kickoffOpen": "Reservar hora",
       "nothing": "Nada necesita su atención ahora mismo.",
-      "nothingBody": "Cuando su agencia necesite algo de usted, aparecerá aquí."
+      "nothingBody": "Cuando su agencia necesite algo de usted, aparecerá aquí.",
+      "request": "Su agencia ha pedido: {title}",
+      "requestBody": "Envíe el archivo cuando lo tenga.",
+      "upload": "Subir un archivo"
     }
   },
   "unavailable": {
@@ -239,6 +243,27 @@
       "limit": "Ha alcanzado el límite de invitaciones de hoy. Inténtelo de nuevo mañana.",
       "cannot": "Esa persona no se puede añadir.",
       "generic": "No se pudo enviar la invitación. Inténtelo de nuevo."
+    }
+  },
+  "files": {
+    "title": "Archivos",
+    "intro": "Archivos que usted y sus compañeros han enviado a su agencia.",
+    "upload": "Subir archivos",
+    "keepOpen": "Mantenga esta página abierta mientras se sube.",
+    "requested": "Solicitados por su agencia",
+    "uploadFor": "Subir para esta solicitud",
+    "empty": "Aún no hay archivos.",
+    "former": "un antiguo contacto del cliente",
+    "uploadedBy": "Subido por {name}",
+    "download": "Descargar",
+    "remove": "Quitar",
+    "removeAsk": "¿Quitar este archivo para todos?",
+    "removeYes": "Quitar",
+    "keptNote": "Esa solicitud ya estaba cerrada, pero su archivo se ha conservado.",
+    "refusal": {
+      "limit": "Esta marca ha alcanzado el máximo de archivos que puede guardar. Consulte a su agencia.",
+      "tooMany": "Termine o cancele una subida antes de empezar otra.",
+      "closed": "Esa solicitud ya no está abierta."
     }
   }
 }

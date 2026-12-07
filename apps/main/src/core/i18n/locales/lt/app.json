@@ -3216,6 +3216,33 @@
           "explainer_too_long": "paaiškinimas per ilgas"
         }
       }
+    },
+    "fileRequests": {
+      "title": "Failų prašymai",
+      "request": "Paprašyti failo",
+      "empty": "Failų prašymų dar nėra.",
+      "label": "Ko jums reikia?",
+      "hint": "Trumpas pavadinimas. Klientas jį mato puslapiuose Pradžia ir Failai.",
+      "send": "Siųsti prašymą",
+      "cancel": "Atšaukti",
+      "withdraw": "Atsiimti",
+      "askedBy": "Paprašė {name}, {date}",
+      "answeredWith": "Atsakyta failu {file}, atsiuntė {person}",
+      "status": {
+        "open": "Atviras",
+        "fulfilled": "Įvykdytas",
+        "withdrawn": "Atsiimtas"
+      },
+      "errors": {
+        "invalid": "Suteikite failui trumpą pavadinimą (iki 120 ženklų).",
+        "tooManyOpen": "Atvirų prašymų jau tiek, kiek gali turėti šis prekių ženklas. Pirmiausia atsiimkite vieną.",
+        "tooManyToday": "Šiandien per daug prašymų. Bandykite rytoj.",
+        "noPerson": "Prie šio prekių ženklo dar niekas neturi prieigos. Pirmiausia pridėkite asmenį.",
+        "notOpen": "Šis prašymas nebėra atviras.",
+        "archived": "Šis prekių ženklas suarchyvuotas.",
+        "generic": "Nepavyko. Bandykite dar kartą.",
+        "load": "Nepavyko įkelti prašymų."
+      }
     }
   },
   "validation": {

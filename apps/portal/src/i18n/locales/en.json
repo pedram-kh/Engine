@@ -29,7 +29,8 @@
     "home": "Home",
     "signOut": "Sign out",
     "strategy": "Strategy & scripts",
-    "team": "Team"
+    "team": "Team",
+    "files": "Files"
   },
   "home": {
     "heading": "Welcome, {name}",
@@ -49,7 +50,10 @@
       "kickoffBody": "Pick a time that suits you and your agency.",
       "kickoffOpen": "Book a time",
       "nothing": "Nothing needs you right now.",
-      "nothingBody": "When your agency needs something from you, it will show here."
+      "nothingBody": "When your agency needs something from you, it will show here.",
+      "request": "Your agency asked for: {title}",
+      "requestBody": "Send the file when you have it.",
+      "upload": "Upload a file"
     }
   },
   "unavailable": {
@@ -239,6 +243,27 @@
       "limit": "You have reached today's limit for invitations. Try again tomorrow.",
       "cannot": "That person cannot be added.",
       "generic": "The invitation could not be sent. Try again."
+    }
+  },
+  "files": {
+    "title": "Files",
+    "intro": "Files you and your colleagues have sent to your agency.",
+    "upload": "Upload files",
+    "keepOpen": "Keep this page open while uploading.",
+    "requested": "Requested by your agency",
+    "uploadFor": "Upload for this request",
+    "empty": "No files yet.",
+    "former": "a former client contact",
+    "uploadedBy": "Uploaded by {name}",
+    "download": "Download",
+    "remove": "Remove",
+    "removeAsk": "Remove this file for everyone?",
+    "removeYes": "Remove",
+    "keptNote": "That request was already closed, but your file was kept.",
+    "refusal": {
+      "limit": "This brand has reached the most files it can hold. Ask your agency.",
+      "tooMany": "Finish or cancel an upload before you start another.",
+      "closed": "That request is no longer open."
     }
   }
 }

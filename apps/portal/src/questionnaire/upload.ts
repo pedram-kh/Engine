@@ -1,4 +1,10 @@
-import { questionnaireApi, QuestionnaireError, type QFile } from '@/api/questionnaireApi'
+import {
+  questionnaireApi,
+  QuestionnaireError,
+  type QFile,
+  type SignedPart,
+  type StartedUpload,
+} from '@/api/questionnaireApi'
 import { FILE_EXTENSIONS, MAX_FILE_BYTES } from '@/questionnaire/definition'
 
 /**
@@ -9,7 +15,15 @@ import { FILE_EXTENSIONS, MAX_FILE_BYTES } from '@/questionnaire/definition'
  * A refusal is a CODE, never a sentence from the server: `tooLarge`, `empty`, `type`, `limit`, `storage` (the store was not reachable or
  * said no), `failed`.
  */
-export type UploadRefusal = 'tooLarge' | 'empty' | 'type' | 'limit' | 'storage' | 'failed'
+export type UploadRefusal =
+  | 'tooLarge'
+  | 'empty'
+  | 'type'
+  | 'limit'
+  | 'storage'
+  | 'failed'
+  | 'tooMany'
+  | 'closed'
 
 export class UploadRefused extends Error {
   constructor(readonly reason: UploadRefusal) {
@@ -91,6 +105,8 @@ function mapError(e: unknown): UploadRefused {
     if (e.code === 'file_limit_reached') return new UploadRefused('limit')
     if (e.code === 'storage_unavailable' || e.code === 'file_not_stored')
       return new UploadRefused('storage')
+    if (e.code === 'too_many_open_uploads') return new UploadRefused('tooMany')
+    if (e.code === 'request_closed') return new UploadRefused('closed')
   }
   return new UploadRefused('failed')
 }
@@ -115,27 +131,36 @@ export function putPart(
   })
 }
 
+/** The four calls an upload makes. The questionnaire and the Files page each supply their own; the part-by-part sending below is shared. */
+export interface UploadBackend<T> {
+  start(file: File): Promise<StartedUpload>
+  resume(upload: string): Promise<{ upload: string; status: string; parts: number[] }>
+  signParts(upload: string, parts: number[]): Promise<{ parts: SignedPart[] }>
+  complete(upload: string): Promise<T>
+}
+
 /**
- * Sends the file. `resumeFrom` is a remembered upload of the same name and size: its open parts are asked first. Calls `onProgress` with 0..1.
- * Throws {@link UploadRefused}. Aborts quietly (rejects with an AbortError) when the signal fires.
+ * Sends the file. A remembered upload of the same name and size under `memory` is asked first (its open parts are skipped). Calls `onProgress`
+ * with 0..1. Throws {@link UploadRefused}. Aborts quietly (rejects with an AbortError) when the signal fires.
  */
-export async function uploadQuestionFile(
-  question: string,
+export async function uploadWith<T>(
+  memory: string,
+  backend: UploadBackend<T>,
   file: File,
   onProgress: (fraction: number) => void,
   signal: AbortSignal,
   put: typeof putPart = putPart,
-): Promise<QFile> {
+): Promise<T> {
   const refusal = precheck(file)
   if (refusal !== null) throw new UploadRefused(refusal)
 
   try {
     let pending: PendingUpload | null = null
     let have = new Set<number>()
-    const kept = rememberedUpload(question)
+    const kept = rememberedUpload(memory)
     if (kept !== null && kept.name === file.name && kept.size === file.size) {
       try {
-        const r = await questionnaireApi.resumeFile(kept.upload)
+        const r = await backend.resume(kept.upload)
         if (r.status === 'uploading') {
           pending = kept
           have = new Set(r.parts)
@@ -145,8 +170,8 @@ export async function uploadQuestionFile(
       }
     }
     if (pending === null) {
-      forgetUpload(question)
-      const s = await questionnaireApi.startFile(question, file.name, file.size, file.type || null)
+      forgetUpload(memory)
+      const s = await backend.start(file)
       pending = {
         upload: s.upload,
         name: file.name,
@@ -154,7 +179,7 @@ export async function uploadQuestionFile(
         partBytes: s.part_bytes,
         partCount: s.part_count,
       }
-      remember(question, pending)
+      remember(memory, pending)
     }
     await sendParts(
       pending.upload,
@@ -165,15 +190,39 @@ export async function uploadQuestionFile(
       onProgress,
       signal,
       put,
+      backend.signParts,
     )
-    const done = await questionnaireApi.completeFile(pending.upload)
-    forgetUpload(question)
+    const done = await backend.complete(pending.upload)
+    forgetUpload(memory)
     onProgress(1)
     return done
   } catch (e) {
     if (e instanceof DOMException && e.name === 'AbortError') throw e
     throw mapError(e)
   }
+}
+
+/** The questionnaire's upload of one file to one question. */
+export function uploadQuestionFile(
+  question: string,
+  file: File,
+  onProgress: (fraction: number) => void,
+  signal: AbortSignal,
+  put: typeof putPart = putPart,
+): Promise<QFile> {
+  return uploadWith(
+    question,
+    {
+      start: (f) => questionnaireApi.startFile(question, f.name, f.size, f.type || null),
+      resume: (u) => questionnaireApi.resumeFile(u),
+      signParts: (u, parts) => questionnaireApi.signParts(u, parts),
+      complete: (u) => questionnaireApi.completeFile(u),
+    },
+    file,
+    onProgress,
+    signal,
+    put,
+  )
 }
 
 async function sendParts(
@@ -185,6 +234,7 @@ async function sendParts(
   onProgress: (f: number) => void,
   signal: AbortSignal,
   put: typeof putPart,
+  sign: UploadBackend<unknown>['signParts'],
 ): Promise<void> {
   const sent = new Map<number, number>()
   const lengthOf = (n: number): number => Math.min(partBytes, file.size - (n - 1) * partBytes)
@@ -201,7 +251,7 @@ async function sendParts(
 
   for (let i = 0; i < todo.length; i += SIGN_BATCH) {
     const batch = todo.slice(i, i + SIGN_BATCH)
-    const signed = await questionnaireApi.signParts(upload, batch)
+    const signed = await sign(upload, batch)
     let next = 0
     const worker = async (): Promise<void> => {
       for (;;) {

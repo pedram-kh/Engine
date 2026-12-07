@@ -95,9 +95,18 @@ async function failure(res: Response): Promise<QuestionnaireError> {
 }
 
 async function call<T>(method: 'GET' | 'POST', path: string, body?: unknown): Promise<T> {
+  return portalCall<T>(method, `questionnaire${path}`, body)
+}
+
+/** A portal call under any path; a refusal is a {@link QuestionnaireError} with the server's code (the Files page shares the upload code). */
+export async function portalCall<T>(
+  method: 'GET' | 'POST',
+  path: string,
+  body?: unknown,
+): Promise<T> {
   let res: Response
   try {
-    res = await send(method, `questionnaire${path}`, body)
+    res = await send(method, path, body)
   } catch {
     throw new QuestionnaireError(0)
   }

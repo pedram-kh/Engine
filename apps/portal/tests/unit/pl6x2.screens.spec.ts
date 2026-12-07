@@ -47,6 +47,7 @@ async function mountAt(component: object, name: string) {
       { path: '/b/:key', name: 'sign-in', component: page },
       { path: '/b/:key/home', name: 'home', component: page },
       { path: '/b/:key/team', name: 'team', component: page },
+      { path: '/b/:key/files', name: 'files', component: page },
       { path: '/b/:key/questionnaire/:section?', name: 'questionnaire', component: page },
       { path: '/b/:key/w/:wave', name: 'wave', component: page },
       { path: '/:pathMatch(.*)*', name: 'unavailable', component: page },
@@ -90,18 +91,40 @@ describe('PL-6X.2 top bar', () => {
     w.unmount()
   })
 
-  it('flag on: Home, Strategy & scripts and Team, in that order, and nothing else (no Ads, no bell, no message icon)', async () => {
+  it('flag on: Home, Strategy & scripts, Files and Team, in that order, and nothing else (no Ads, no bell, no message icon)', async () => {
     session.onboarding = true
     vi.mocked(homeApi.load).mockResolvedValue(home())
     const { w } = await mountAt(HomePage, 'home')
     const tabs = w.findAll('.portal-header__tab').map((t) => t.attributes('data-test'))
-    expect(tabs).toEqual(['portal-nav-home', 'portal-nav-strategy', 'portal-nav-team'])
+    expect(tabs).toEqual([
+      'portal-nav-home',
+      'portal-nav-strategy',
+      'portal-nav-files',
+      'portal-nav-team',
+    ])
     expect(w.html()).not.toMatch(/mdi-bell|mdi-message|Ads/)
     w.unmount()
   })
 })
 
 describe('PL-6X.2 Home: what needs you', () => {
+  it('an open file request is an item ("Your agency asked for: <title>") with Upload a file, which opens Files with that request chosen', async () => {
+    session.onboarding = true
+    vi.mocked(homeApi.load).mockResolvedValue(
+      home({
+        requests: [{ id: 'r1', title: 'Brand guidelines', requested_at: '2026-12-02T10:00:00Z' }],
+      }),
+    )
+    const { w, router } = await mountAt(HomePage, 'home')
+    const item = w.get('[data-test="home-need-request-r1"]')
+    expect(item.text()).toContain('Your agency asked for: Brand guidelines')
+    expect(w.find('[data-test="home-needs-empty"]').exists()).toBe(false)
+    await item.get('[data-test="home-need-open"]').trigger('click')
+    await vi.waitFor(() => expect(router.currentRoute.value.name).toBe('files'))
+    expect(router.currentRoute.value.query['request']).toBe('r1')
+    w.unmount()
+  })
+
   it('lists the questionnaire to finish, the answers waiting per wave, the kick-off link, and nothing the client does not need', async () => {
     session.onboarding = true
     vi.mocked(homeApi.load).mockResolvedValue(

@@ -29,7 +29,8 @@
     "home": "Hjem",
     "signOut": "Log ud",
     "strategy": "Strategi og manuskripter",
-    "team": "Team"
+    "team": "Team",
+    "files": "Filer"
   },
   "home": {
     "heading": "Velkommen, {name}",
@@ -49,7 +50,10 @@
       "kickoffBody": "Vælg et tidspunkt, der passer dig og dit bureau.",
       "kickoffOpen": "Book et tidspunkt",
       "nothing": "Intet kræver din opmærksomhed lige nu.",
-      "nothingBody": "Når dit bureau har brug for noget fra dig, vises det her."
+      "nothingBody": "Når dit bureau har brug for noget fra dig, vises det her.",
+      "request": "Dit bureau har bedt om: {title}",
+      "requestBody": "Send filen, når du har den.",
+      "upload": "Upload en fil"
     }
   },
   "unavailable": {
@@ -239,6 +243,27 @@
       "limit": "Du har nået dagens grænse for invitationer. Prøv igen i morgen.",
       "cannot": "Den person kan ikke tilføjes.",
       "generic": "Invitationen kunne ikke sendes. Prøv igen."
+    }
+  },
+  "files": {
+    "title": "Filer",
+    "intro": "Filer, som du og dine kolleger har sendt til dit bureau.",
+    "upload": "Upload filer",
+    "keepOpen": "Hold siden åben, mens du uploader.",
+    "requested": "Bedt om af dit bureau",
+    "uploadFor": "Upload til denne anmodning",
+    "empty": "Ingen filer endnu.",
+    "former": "en tidligere klientkontakt",
+    "uploadedBy": "Uploadet af {name}",
+    "download": "Hent",
+    "remove": "Fjern",
+    "removeAsk": "Vil du fjerne denne fil for alle?",
+    "removeYes": "Fjern",
+    "keptNote": "Anmodningen var allerede lukket, men din fil er gemt.",
+    "refusal": {
+      "limit": "Dette brand har nået det største antal filer, det kan rumme. Spørg dit bureau.",
+      "tooMany": "Afslut eller annuller en upload, før du starter en ny.",
+      "closed": "Anmodningen er ikke længere åben."
     }
   }
 }

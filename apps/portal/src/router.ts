@@ -12,6 +12,7 @@ export const router = createRouter({
     { path: '/b/:key/code', name: 'code', component: () => import('@/pages/CodePage.vue') },
     { path: '/b/:key/home', name: 'home', component: () => import('@/pages/HomePage.vue') },
     { path: '/b/:key/team', name: 'team', component: () => import('@/pages/TeamPage.vue') },
+    { path: '/b/:key/files', name: 'files', component: () => import('@/pages/FilesPage.vue') },
     {
       path: '/b/:key/questionnaire/:section?',
       name: 'questionnaire',
@@ -37,7 +38,8 @@ router.beforeEach(async (to) => {
     to.name === 'home' ||
     to.name === 'wave' ||
     to.name === 'questionnaire' ||
-    to.name === 'team'
+    to.name === 'team' ||
+    to.name === 'files'
   ) {
     const person = await portalApi.me().catch(() => null)
     if (person === null) {

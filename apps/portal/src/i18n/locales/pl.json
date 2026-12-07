@@ -29,7 +29,8 @@
     "home": "Start",
     "signOut": "Wyloguj się",
     "strategy": "Strategia i scenariusze",
-    "team": "Zespół"
+    "team": "Zespół",
+    "files": "Pliki"
   },
   "home": {
     "heading": "Witaj, {name}",
@@ -49,7 +50,10 @@
       "kickoffBody": "Wybierz termin, który pasuje Tobie i agencji.",
       "kickoffOpen": "Zarezerwuj termin",
       "nothing": "Obecnie nic nie wymaga Twojej uwagi.",
-      "nothingBody": "Gdy agencja będzie czegoś od Ciebie potrzebować, pojawi się to tutaj."
+      "nothingBody": "Gdy agencja będzie czegoś od Ciebie potrzebować, pojawi się to tutaj.",
+      "request": "Twoja agencja prosi o: {title}",
+      "requestBody": "Wyślij plik, gdy go będziesz mieć.",
+      "upload": "Prześlij plik"
     }
   },
   "unavailable": {
@@ -239,6 +243,27 @@
       "limit": "Osiągnięto dzisiejszy limit zaproszeń. Spróbuj jutro.",
       "cannot": "Tej osoby nie można dodać.",
       "generic": "Nie udało się wysłać zaproszenia. Spróbuj ponownie."
+    }
+  },
+  "files": {
+    "title": "Pliki",
+    "intro": "Pliki, które Ty i Twoi współpracownicy wysłaliście swojej agencji.",
+    "upload": "Prześlij pliki",
+    "keepOpen": "Podczas przesyłania nie zamykaj tej strony.",
+    "requested": "Poproszone przez Twoją agencję",
+    "uploadFor": "Prześlij do tej prośby",
+    "empty": "Nie ma jeszcze plików.",
+    "former": "dawna osoba kontaktowa klienta",
+    "uploadedBy": "Przesłał(a): {name}",
+    "download": "Pobierz",
+    "remove": "Usuń",
+    "removeAsk": "Usunąć ten plik dla wszystkich?",
+    "removeYes": "Usuń",
+    "keptNote": "Ta prośba była już zamknięta, ale Twój plik został zachowany.",
+    "refusal": {
+      "limit": "Ta marka osiągnęła największą liczbę plików. Zapytaj swoją agencję.",
+      "tooMany": "Zakończ lub anuluj jedno przesyłanie, zanim zaczniesz kolejne.",
+      "closed": "Ta prośba nie jest już otwarta."
     }
   }
 }

@@ -3216,6 +3216,33 @@
           "explainer_too_long": "míniú rófhada"
         }
       }
+    },
+    "fileRequests": {
+      "title": "Iarratais ar chomhaid",
+      "request": "Iarr comhad",
+      "empty": "Níl aon iarratas ar chomhad ann fós.",
+      "label": "Cad atá uait?",
+      "hint": "Teideal gearr. Feiceann an cliant é ar na leathanaigh Baile agus Comhaid.",
+      "send": "Seol an t-iarratas",
+      "cancel": "Cealaigh",
+      "withdraw": "Tarraing siar",
+      "askedBy": "Iarrtha ag {name} ar {date}",
+      "answeredWith": "Freagartha le {file}, seolta ag {person}",
+      "status": {
+        "open": "Oscailte",
+        "fulfilled": "Comhlíonta",
+        "withdrawn": "Tarraingthe siar"
+      },
+      "errors": {
+        "invalid": "Tabhair teideal gearr don chomhad (suas le 120 carachtar).",
+        "tooManyOpen": "Tá an oiread iarratas oscailte ann is féidir leis an mbranda seo a bheith aige. Tarraing ceann siar ar dtús.",
+        "tooManyToday": "An iomarca iarratas inniu. Bain triail eile as amárach.",
+        "noPerson": "Níl rochtain ag aon duine ag an mbranda seo fós. Cuir duine leis ar dtús.",
+        "notOpen": "Níl an t-iarratas sin oscailte a thuilleadh.",
+        "archived": "Tá an branda seo cartlannaithe.",
+        "generic": "Níor oibrigh sé sin. Bain triail eile as.",
+        "load": "Níorbh fhéidir na hiarratais a luchtú."
+      }
     }
   },
   "validation": {

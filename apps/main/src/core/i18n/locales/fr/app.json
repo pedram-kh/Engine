@@ -3216,6 +3216,33 @@
           "explainer_too_long": "explication trop longue"
         }
       }
+    },
+    "fileRequests": {
+      "title": "Demandes de fichiers",
+      "request": "Demander un fichier",
+      "empty": "Aucune demande de fichier pour l’instant.",
+      "label": "De quoi avez-vous besoin ?",
+      "hint": "Un titre court. Le client le voit sur ses pages Accueil et Fichiers.",
+      "send": "Envoyer la demande",
+      "cancel": "Annuler",
+      "withdraw": "Retirer",
+      "askedBy": "Demandé par {name} le {date}",
+      "answeredWith": "Satisfaite avec {file}, envoyé par {person}",
+      "status": {
+        "open": "Ouverte",
+        "fulfilled": "Satisfaite",
+        "withdrawn": "Retirée"
+      },
+      "errors": {
+        "invalid": "Donnez au fichier un titre court (120 caractères au plus).",
+        "tooManyOpen": "Il y a déjà autant de demandes ouvertes que cette marque peut en avoir. Retirez-en une d’abord.",
+        "tooManyToday": "Trop de demandes aujourd’hui. Réessayez demain.",
+        "noPerson": "Personne n’a encore accès à cette marque. Ajoutez d’abord une personne.",
+        "notOpen": "Cette demande n’est plus ouverte.",
+        "archived": "Cette marque est archivée.",
+        "generic": "Cela n’a pas fonctionné. Réessayez.",
+        "load": "Les demandes n’ont pas pu être chargées."
+      }
     }
   },
   "validation": {

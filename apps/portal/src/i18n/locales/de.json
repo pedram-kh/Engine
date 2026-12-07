@@ -29,7 +29,8 @@
     "home": "Start",
     "signOut": "Abmelden",
     "strategy": "Strategie & Skripte",
-    "team": "Team"
+    "team": "Team",
+    "files": "Dateien"
   },
   "home": {
     "heading": "Willkommen, {name}",
@@ -49,7 +50,10 @@
       "kickoffBody": "Wählen Sie eine Zeit, die Ihnen und Ihrer Agentur passt.",
       "kickoffOpen": "Termin buchen",
       "nothing": "Im Moment wird nichts von Ihnen gebraucht.",
-      "nothingBody": "Wenn Ihre Agentur etwas von Ihnen braucht, erscheint es hier."
+      "nothingBody": "Wenn Ihre Agentur etwas von Ihnen braucht, erscheint es hier.",
+      "request": "Ihre Agentur bittet um: {title}",
+      "requestBody": "Schicken Sie die Datei, sobald Sie sie haben.",
+      "upload": "Datei hochladen"
     }
   },
   "unavailable": {
@@ -239,6 +243,27 @@
       "limit": "Sie haben das heutige Limit für Einladungen erreicht. Versuchen Sie es morgen erneut.",
       "cannot": "Diese Person kann nicht hinzugefügt werden.",
       "generic": "Die Einladung konnte nicht gesendet werden. Versuchen Sie es erneut."
+    }
+  },
+  "files": {
+    "title": "Dateien",
+    "intro": "Dateien, die Sie und Ihre Kolleginnen und Kollegen an Ihre Agentur geschickt haben.",
+    "upload": "Dateien hochladen",
+    "keepOpen": "Lassen Sie diese Seite beim Hochladen geöffnet.",
+    "requested": "Von Ihrer Agentur angefordert",
+    "uploadFor": "Für diese Anfrage hochladen",
+    "empty": "Noch keine Dateien.",
+    "former": "ein früherer Kundenkontakt",
+    "uploadedBy": "Hochgeladen von {name}",
+    "download": "Herunterladen",
+    "remove": "Entfernen",
+    "removeAsk": "Diese Datei für alle entfernen?",
+    "removeYes": "Entfernen",
+    "keptNote": "Diese Anfrage war schon geschlossen, Ihre Datei wurde aber behalten.",
+    "refusal": {
+      "limit": "Diese Marke hat die Höchstzahl an Dateien erreicht. Fragen Sie Ihre Agentur.",
+      "tooMany": "Beenden oder brechen Sie einen Upload ab, bevor Sie einen neuen starten.",
+      "closed": "Diese Anfrage ist nicht mehr offen."
     }
   }
 }

@@ -29,7 +29,8 @@
     "home": "Hem",
     "signOut": "Logga ut",
     "strategy": "Strategi och manus",
-    "team": "Team"
+    "team": "Team",
+    "files": "Filer"
   },
   "home": {
     "heading": "Välkommen, {name}",
@@ -49,7 +50,10 @@
       "kickoffBody": "Välj en tid som passar dig och din byrå.",
       "kickoffOpen": "Boka en tid",
       "nothing": "Inget behöver dig just nu.",
-      "nothingBody": "När din byrå behöver något av dig visas det här."
+      "nothingBody": "När din byrå behöver något av dig visas det här.",
+      "request": "Din byrå har bett om: {title}",
+      "requestBody": "Skicka filen när du har den.",
+      "upload": "Ladda upp en fil"
     }
   },
   "unavailable": {
@@ -239,6 +243,27 @@
       "limit": "Du har nått dagens gräns för inbjudningar. Försök igen i morgon.",
       "cannot": "Den personen kan inte läggas till.",
       "generic": "Inbjudan kunde inte skickas. Försök igen."
+    }
+  },
+  "files": {
+    "title": "Filer",
+    "intro": "Filer som du och dina kollegor har skickat till din byrå.",
+    "upload": "Ladda upp filer",
+    "keepOpen": "Låt den här sidan vara öppen medan du laddar upp.",
+    "requested": "Begärda av din byrå",
+    "uploadFor": "Ladda upp för den här begäran",
+    "empty": "Inga filer ännu.",
+    "former": "en tidigare kundkontakt",
+    "uploadedBy": "Uppladdad av {name}",
+    "download": "Ladda ned",
+    "remove": "Ta bort",
+    "removeAsk": "Ta bort filen för alla?",
+    "removeYes": "Ta bort",
+    "keptNote": "Begäran var redan stängd, men din fil sparades.",
+    "refusal": {
+      "limit": "Det här varumärket har nått det största antalet filer. Fråga din byrå.",
+      "tooMany": "Slutför eller avbryt en uppladdning innan du startar en ny.",
+      "closed": "Begäran är inte längre öppen."
     }
   }
 }

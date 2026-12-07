@@ -29,7 +29,8 @@
     "home": "Pradžia",
     "signOut": "Atsijungti",
     "strategy": "Strategija ir scenarijai",
-    "team": "Komanda"
+    "team": "Komanda",
+    "files": "Failai"
   },
   "home": {
     "heading": "Sveiki, {name}",
@@ -49,7 +50,10 @@
       "kickoffBody": "Pasirinkite laiką, tinkantį jums ir agentūrai.",
       "kickoffOpen": "Rezervuoti laiką",
       "nothing": "Šiuo metu jūsų niekas nelaukia.",
-      "nothingBody": "Kai agentūrai ko nors prireiks, tai bus rodoma čia."
+      "nothingBody": "Kai agentūrai ko nors prireiks, tai bus rodoma čia.",
+      "request": "Jūsų agentūra prašo: {title}",
+      "requestBody": "Atsiųskite failą, kai jį turėsite.",
+      "upload": "Įkelti failą"
     }
   },
   "unavailable": {
@@ -239,6 +243,27 @@
       "limit": "Pasiekėte šiandienos kvietimų limitą. Bandykite rytoj.",
       "cannot": "Šio asmens pridėti negalima.",
       "generic": "Nepavyko išsiųsti kvietimo. Bandykite dar kartą."
+    }
+  },
+  "files": {
+    "title": "Failai",
+    "intro": "Failai, kuriuos jūs ir jūsų kolegos išsiuntėte savo agentūrai.",
+    "upload": "Įkelti failus",
+    "keepOpen": "Įkeldami palikite šį puslapį atvirą.",
+    "requested": "Paprašė jūsų agentūra",
+    "uploadFor": "Įkelti šiam prašymui",
+    "empty": "Failų dar nėra.",
+    "former": "buvęs kliento kontaktas",
+    "uploadedBy": "Įkėlė {name}",
+    "download": "Atsisiųsti",
+    "remove": "Pašalinti",
+    "removeAsk": "Pašalinti šį failą visiems?",
+    "removeYes": "Pašalinti",
+    "keptNote": "Tas prašymas jau buvo uždarytas, bet jūsų failas išsaugotas.",
+    "refusal": {
+      "limit": "Šis prekių ženklas pasiekė didžiausią failų skaičių. Paklauskite savo agentūros.",
+      "tooMany": "Baikite arba atšaukite įkėlimą, prieš pradėdami kitą.",
+      "closed": "Tas prašymas nebėra atviras."
     }
   }
 }

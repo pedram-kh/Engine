@@ -29,7 +29,8 @@
     "home": "Accueil",
     "signOut": "Se déconnecter",
     "strategy": "Stratégie et scripts",
-    "team": "Équipe"
+    "team": "Équipe",
+    "files": "Fichiers"
   },
   "home": {
     "heading": "Bienvenue, {name}",
@@ -49,7 +50,10 @@
       "kickoffBody": "Choisissez un horaire qui convient à vous et à votre agence.",
       "kickoffOpen": "Réserver un créneau",
       "nothing": "Rien n'a besoin de vous pour le moment.",
-      "nothingBody": "Quand votre agence aura besoin de quelque chose, cela s'affichera ici."
+      "nothingBody": "Quand votre agence aura besoin de quelque chose, cela s'affichera ici.",
+      "request": "Votre agence demande : {title}",
+      "requestBody": "Envoyez le fichier quand vous l’aurez.",
+      "upload": "Téléverser un fichier"
     }
   },
   "unavailable": {
@@ -239,6 +243,27 @@
       "limit": "Vous avez atteint la limite d'invitations d'aujourd'hui. Réessayez demain.",
       "cannot": "Cette personne ne peut pas être ajoutée.",
       "generic": "L'invitation n'a pas pu être envoyée. Réessayez."
+    }
+  },
+  "files": {
+    "title": "Fichiers",
+    "intro": "Les fichiers que vous et vos collègues avez envoyés à votre agence.",
+    "upload": "Téléverser des fichiers",
+    "keepOpen": "Gardez cette page ouverte pendant le téléversement.",
+    "requested": "Demandés par votre agence",
+    "uploadFor": "Téléverser pour cette demande",
+    "empty": "Aucun fichier pour l’instant.",
+    "former": "un ancien contact du client",
+    "uploadedBy": "Téléversé par {name}",
+    "download": "Télécharger",
+    "remove": "Retirer",
+    "removeAsk": "Retirer ce fichier pour tout le monde ?",
+    "removeYes": "Retirer",
+    "keptNote": "Cette demande était déjà close, mais votre fichier a été conservé.",
+    "refusal": {
+      "limit": "Cette marque a atteint le nombre maximal de fichiers. Demandez à votre agence.",
+      "tooMany": "Terminez ou annulez un téléversement avant d’en commencer un autre.",
+      "closed": "Cette demande n’est plus ouverte."
     }
   }
 }

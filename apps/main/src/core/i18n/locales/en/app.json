@@ -3216,6 +3216,33 @@
           "explainer_too_long": "explanation too long"
         }
       }
+    },
+    "fileRequests": {
+      "title": "File requests",
+      "request": "Request a file",
+      "empty": "No file requests yet.",
+      "label": "What do you need?",
+      "hint": "A short title. The client sees it on their Home and Files pages.",
+      "send": "Send request",
+      "cancel": "Cancel",
+      "withdraw": "Withdraw",
+      "askedBy": "Asked by {name} on {date}",
+      "answeredWith": "Answered with {file}, sent by {person}",
+      "status": {
+        "open": "Open",
+        "fulfilled": "Fulfilled",
+        "withdrawn": "Withdrawn"
+      },
+      "errors": {
+        "invalid": "Give the file a short title (up to 120 characters).",
+        "tooManyOpen": "There are already as many open requests as this brand can have. Withdraw one first.",
+        "tooManyToday": "Too many requests today. Try again tomorrow.",
+        "noPerson": "Nobody at this brand has access yet. Add a person first.",
+        "notOpen": "That request is not open any more.",
+        "archived": "This brand is archived.",
+        "generic": "That did not work. Try again.",
+        "load": "The requests could not be loaded."
+      }
     }
   },
   "validation": {

@@ -65,6 +65,14 @@ async function goStrategy(): Promise<void> {
   await router.push({ name: 'wave', params: { key, wave: first.id } })
 }
 
+/** Files asks the server again, like Home and Team. */
+async function goFiles(): Promise<void> {
+  const fresh = await portalApi.me().catch(() => null)
+  if (fresh === null) return endSession()
+  session.person = fresh
+  if (route.name !== 'files') await router.push({ name: 'files', params: { key } })
+}
+
 /** Team asks the server again, like Home: a person whose access was removed meets the neutral sign-in page on this click. */
 async function goTeam(): Promise<void> {
   const fresh = await portalApi.me().catch(() => null)
@@ -117,6 +125,15 @@ async function signOut(): Promise<void> {
           >{{ t('shell.strategy') }}</a
         >
         <template v-if="onboarding">
+          <a
+            href="#"
+            class="portal-header__tab"
+            :class="{ 'portal-header__tab--active': onFiles }"
+            :aria-current="onFiles ? 'page' : undefined"
+            data-test="portal-nav-files"
+            @click.prevent="goFiles"
+            >{{ t('shell.files') }}</a
+          >
           <a
             href="#"
             class="portal-header__tab"

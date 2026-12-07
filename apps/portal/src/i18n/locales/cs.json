@@ -29,7 +29,8 @@
     "home": "Domů",
     "signOut": "Odhlásit se",
     "strategy": "Strategie a scénáře",
-    "team": "Tým"
+    "team": "Tým",
+    "files": "Soubory"
   },
   "home": {
     "heading": "Vítejte, {name}",
@@ -49,7 +50,10 @@
       "kickoffBody": "Vyberte čas, který vyhovuje vám i agentuře.",
       "kickoffOpen": "Rezervovat termín",
       "nothing": "Nic právě nevyžaduje vaši pozornost.",
-      "nothingBody": "Když bude agentura od vás něco potřebovat, objeví se to tady."
+      "nothingBody": "Když bude agentura od vás něco potřebovat, objeví se to tady.",
+      "request": "Vaše agentura žádá: {title}",
+      "requestBody": "Pošlete soubor, až ho budete mít.",
+      "upload": "Nahrát soubor"
     }
   },
   "unavailable": {
@@ -239,6 +243,27 @@
       "limit": "Dosáhli jste dnešního limitu pozvánek. Zkuste to zítra.",
       "cannot": "Tuto osobu nelze přidat.",
       "generic": "Pozvánku se nepodařilo odeslat. Zkuste to znovu."
+    }
+  },
+  "files": {
+    "title": "Soubory",
+    "intro": "Soubory, které jste vy a vaši kolegové poslali své agentuře.",
+    "upload": "Nahrát soubory",
+    "keepOpen": "Během nahrávání nechte tuto stránku otevřenou.",
+    "requested": "Vyžádáno vaší agenturou",
+    "uploadFor": "Nahrát k tomuto požadavku",
+    "empty": "Zatím žádné soubory.",
+    "former": "bývalý klientský kontakt",
+    "uploadedBy": "Nahrál(a): {name}",
+    "download": "Stáhnout",
+    "remove": "Odstranit",
+    "removeAsk": "Odstranit tento soubor pro všechny?",
+    "removeYes": "Odstranit",
+    "keptNote": "Ten požadavek už byl uzavřen, ale váš soubor jsme zachovali.",
+    "refusal": {
+      "limit": "Tato značka dosáhla největšího počtu souborů, který může obsahovat. Obraťte se na svou agenturu.",
+      "tooMany": "Dokončete nebo zrušte nahrávání, než začnete další.",
+      "closed": "Ten požadavek už není otevřený."
     }
   }
 }

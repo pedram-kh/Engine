@@ -3216,6 +3216,33 @@
           "explainer_too_long": "uitleg te lang"
         }
       }
+    },
+    "fileRequests": {
+      "title": "Bestandsverzoeken",
+      "request": "Een bestand vragen",
+      "empty": "Nog geen bestandsverzoeken.",
+      "label": "Wat heb je nodig?",
+      "hint": "Een korte titel. De klant ziet hem op de pagina’s Home en Bestanden.",
+      "send": "Verzoek versturen",
+      "cancel": "Annuleren",
+      "withdraw": "Intrekken",
+      "askedBy": "Gevraagd door {name} op {date}",
+      "answeredWith": "Beantwoord met {file}, gestuurd door {person}",
+      "status": {
+        "open": "Open",
+        "fulfilled": "Vervuld",
+        "withdrawn": "Ingetrokken"
+      },
+      "errors": {
+        "invalid": "Geef het bestand een korte titel (maximaal 120 tekens).",
+        "tooManyOpen": "Er zijn al zoveel open verzoeken als dit merk kan hebben. Trek er eerst een in.",
+        "tooManyToday": "Vandaag te veel verzoeken. Probeer het morgen opnieuw.",
+        "noPerson": "Niemand bij dit merk heeft al toegang. Voeg eerst een persoon toe.",
+        "notOpen": "Dat verzoek staat niet meer open.",
+        "archived": "Dit merk is gearchiveerd.",
+        "generic": "Dat is niet gelukt. Probeer het opnieuw.",
+        "load": "De verzoeken konden niet worden geladen."
+      }
     }
   },
   "validation": {

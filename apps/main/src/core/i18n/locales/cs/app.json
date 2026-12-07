@@ -3216,6 +3216,33 @@
           "explainer_too_long": "vysvětlení je příliš dlouhé"
         }
       }
+    },
+    "fileRequests": {
+      "title": "Požadavky na soubory",
+      "request": "Vyžádat soubor",
+      "empty": "Zatím žádné požadavky na soubory.",
+      "label": "Co potřebujete?",
+      "hint": "Krátký název. Klient ho uvidí na stránkách Domů a Soubory.",
+      "send": "Odeslat požadavek",
+      "cancel": "Zrušit",
+      "withdraw": "Stáhnout zpět",
+      "askedBy": "Požádal(a) {name} dne {date}",
+      "answeredWith": "Splněno souborem {file}, poslal(a) {person}",
+      "status": {
+        "open": "Otevřený",
+        "fulfilled": "Splněný",
+        "withdrawn": "Stažený zpět"
+      },
+      "errors": {
+        "invalid": "Dejte souboru krátký název (nejvýše 120 znaků).",
+        "tooManyOpen": "Už je otevřeno tolik požadavků, kolik může tato značka mít. Nejdřív jeden stáhněte zpět.",
+        "tooManyToday": "Dnes je požadavků příliš mnoho. Zkuste to zítra.",
+        "noPerson": "Nikdo u této značky zatím nemá přístup. Nejdřív přidejte osobu.",
+        "notOpen": "Tento požadavek už není otevřený.",
+        "archived": "Tato značka je archivována.",
+        "generic": "Nepovedlo se. Zkuste to znovu.",
+        "load": "Požadavky se nepodařilo načíst."
+      }
     }
   },
   "validation": {
