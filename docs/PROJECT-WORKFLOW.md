@@ -1,6 +1,6 @@
 # Project Workflow
 
-This is the operating manual for how Catalyst Engine is built. It captures the patterns, conventions, and review workflow that have evolved through Sprints 0 and 1. Every Cursor session and every Claude review session should be aligned to this document.
+This is the operating manual for how Catalyst Engine is built. It captures the patterns, conventions, and review workflow that have evolved through Sprints 0 and 1. Every implementing-agent session (Claude Code from 2026-12-07; Cursor before) and every Claude review session should be aligned to this document. "Claude" in this document means the reviewer in its separate chat, not the implementing agent.
 
 If something here conflicts with another doc, this document wins for **process**; the architectural docs (`00-MASTER-ARCHITECTURE.md`, `02-CONVENTIONS.md`, etc.) win for **technical decisions**. If the two seem to conflict on a real point, raise it as a question rather than guessing.
 
@@ -9,10 +9,12 @@ If something here conflicts with another doc, this document wins for **process**
 ## 1. Roles
 
 - **Pedram (you)** — Solo developer, project owner, integration tester, the human-in-the-loop for all decisions.
-- **Cursor** — Implementing AI agent. Reads specs and prior reviews, writes code, writes tests, runs tests, fixes bugs, drafts review summaries.
+- **The implementing agent (Claude Code from 2026-12-07; Cursor before)** — Implementing AI agent. Reads specs and prior reviews, writes code, writes tests, runs tests, fixes bugs, drafts review summaries. Where this document says "Cursor" in a rule for the future, read "the implementing agent"; where it records what was done, Cursor did it.
 - **Claude** — Independent reviewer (in claude.ai chat). Reads completed work, runs spot-checks, produces merged final review files. Architectural and security counsel. Cannot read the local filesystem; reviews via uploaded files, repo links, or pasted snippets.
 
-These three roles are durable across chat sessions on either side. A fresh Claude or fresh Cursor session inherits the role from this document, not from any specific conversation.
+These three roles are durable across chat sessions on either side. A fresh reviewer session or a fresh implementing-agent session inherits the role from this document, not from any specific conversation.
+
+**2026-12-07: the implementing agent changed from Cursor to Claude Code. Roles, process and rules are unchanged.** Its entry point is `CLAUDE.md` in the repository root.
 
 ---
 

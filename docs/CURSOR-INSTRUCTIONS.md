@@ -1,5 +1,7 @@
 # Cursor Instructions — Catalyst Engine
 
+> **From 2026-12-07 the implementing agent is Claude Code; this file applies to it unchanged. `CLAUDE.md` in the repository root is the short entry point.** The file keeps its name because other documents link to it. "You" below means the implementing agent, whichever tool it is.
+
 > **Read this file first, before any other file in `/docs`. Re-read it at the start of every new session.**
 
 You are working on **Catalyst Engine** — an enterprise-grade two-sided platform for influencer marketing, built across four planned phases. This file tells you how to work on this codebase. The other files in `/docs` tell you what to build.

@@ -4,7 +4,7 @@
 > non-negotiables. If this file and `PROJECT-WORKFLOW.md` §5 disagree, the repo
 > wins — but flag the divergence and reconcile it.
 >
-> **Last updated:** 2026-07-16 (post-AH-048); §8 two-branch flow added 2026-11-17.
+> **Last updated:** 2026-07-16 (post-AH-048); §8 two-branch flow added 2026-11-17; implementing agent changed to Claude Code 2026-12-07 (§1).
 
 ---
 
@@ -21,11 +21,13 @@ and convenience — always.
 
 ## 1. The three parties and what each owns
 
-| Party      | Role                                              | Owns                                                                                                                                        |
-| ---------- | ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Pedram** | Founder, solo developer, sole decision-maker      | Product calls, final overrides, eyes-on QA, relaying between Claude and Cursor, deploys, the push trigger                                   |
-| **Cursor** | Implementing agent (has repo access)              | Read-only inventories with `path:line` citations, builds, tests, draft review files, draft log entries — from what actually shipped         |
-| **Claude** | Independent reviewer & architect (NO repo access) | Pre-kickoff inventory prompts, kickoffs with locked decisions, plan audits, spot-checks, Cursor prompts Pedram forwards, the push clearance |
+| Party                  | Role                                                                                 | Owns                                                                                                                                        |
+| ---------------------- | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Pedram**             | Founder, solo developer, sole decision-maker                                         | Product calls, final overrides, eyes-on QA, relaying between Claude and Cursor, deploys, the push trigger                                   |
+| **Implementing agent** | The implementing agent (Claude Code from 2026-12-07; Cursor before); has repo access | Read-only inventories with `path:line` citations, builds, tests, draft review files, draft log entries — from what actually shipped         |
+| **Claude**             | Independent reviewer & architect (NO repo access)                                    | Pre-kickoff inventory prompts, kickoffs with locked decisions, plan audits, spot-checks, Cursor prompts Pedram forwards, the push clearance |
+
+**2026-12-07: the implementing agent changed from Cursor to Claude Code. Roles, process and rules are unchanged.** In this file "Cursor" in a rule for the future means the implementing agent; in a record of the past it means Cursor. "Claude" in this table is the reviewer (a separate chat), not the implementing agent. Entry point for the implementing agent: `CLAUDE.md` in the repository root.
 
 Standing obligations for Claude: surface disagreements as explicit decisions
 (never concede scope silently), reframe asks to expose hidden security/scope
