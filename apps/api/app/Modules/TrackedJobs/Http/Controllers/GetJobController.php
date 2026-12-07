@@ -6,6 +6,7 @@ namespace App\Modules\TrackedJobs\Http\Controllers;
 
 use App\Core\Errors\ErrorResponse;
 use App\Core\Tenancy\BelongsToAgencyScope;
+use App\Modules\Agencies\Enums\AgencyRole;
 use App\Modules\Agencies\Models\AgencyMembership;
 use App\Modules\Identity\Models\User;
 use App\Modules\TrackedJobs\Http\Resources\TrackedJobResource;
@@ -66,6 +67,8 @@ final class GetJobController
             ->where('user_id', $user->id)
             ->whereNotNull('accepted_at')
             ->whereNull('deleted_at')
+            // PL-7.1: an editor reads only the jobs they started themselves (the first branch above), never a colleague's.
+            ->where('role', '!=', AgencyRole::AgencyEditor->value)
             ->exists();
     }
 }

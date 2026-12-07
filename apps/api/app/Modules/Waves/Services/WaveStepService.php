@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Modules\Waves\Services;
 
+use App\Modules\Agencies\Enums\AgencyRole;
 use App\Modules\Agencies\Models\AgencyMembership;
 use App\Modules\Audit\Enums\AuditAction;
 use App\Modules\Audit\Facades\Audit;
@@ -462,6 +463,8 @@ final class WaveStepService
             ->where('user_id', $userId)
             ->whereNotNull('accepted_at')
             ->whereNull('deleted_at')
+            // PL-7.1: an editor is never an owner of agency work (the wall's second layer).
+            ->where('role', '!=', AgencyRole::AgencyEditor->value)
             ->exists();
 
         if (! $isActiveMember) {

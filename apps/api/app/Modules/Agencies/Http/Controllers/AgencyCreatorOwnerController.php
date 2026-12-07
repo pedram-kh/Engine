@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Modules\Agencies\Http\Controllers;
 
 use App\Core\Errors\ErrorResponse;
+use App\Modules\Agencies\Enums\AgencyRole;
 use App\Modules\Agencies\Models\Agency;
 use App\Modules\Agencies\Models\AgencyCreatorRelation;
 use App\Modules\Agencies\Models\AgencyMembership;
@@ -50,6 +51,8 @@ final class AgencyCreatorOwnerController
             ->where('user_id', $newOwnerId)
             ->whereNotNull('accepted_at')
             ->whereNull('deleted_at')
+            // PL-7.1: an editor is never an owner of agency work (the wall's second layer).
+            ->where('role', '!=', AgencyRole::AgencyEditor->value)
             ->exists();
 
         if (! $isActiveMember) {

@@ -117,6 +117,8 @@ final class CampaignPolicy
             ->where('user_id', $user->id)
             ->whereNotNull('accepted_at')
             ->whereNull('deleted_at')
+            // PL-7.1, the wall's second layer: an editor is never a member to this policy.
+            ->where('role', '!=', AgencyRole::AgencyEditor->value)
             ->first();
     }
 

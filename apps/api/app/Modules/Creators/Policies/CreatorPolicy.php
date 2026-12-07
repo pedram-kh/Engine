@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Modules\Creators\Policies;
 
 use App\Core\Tenancy\BelongsToAgencyScope;
+use App\Modules\Agencies\Enums\AgencyRole;
 use App\Modules\Agencies\Models\Agency;
 use App\Modules\Agencies\Models\AgencyCreatorRelation;
 use App\Modules\Agencies\Models\AgencyMembership;
@@ -320,6 +321,8 @@ final class CreatorPolicy
             ->where('user_id', $user->id)
             ->whereNotNull('accepted_at')
             ->whereNull('deleted_at')
+            // PL-7.1, the wall's second layer: an editor's membership gives no access to creators.
+            ->where('role', '!=', AgencyRole::AgencyEditor->value)
             ->pluck('agency_id')
             ->map(fn ($id): int => (int) $id)
             ->all();

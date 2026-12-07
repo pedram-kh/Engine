@@ -22,6 +22,7 @@ use App\Modules\Creators\Features\PlatformAutomationsEnabled;
 use App\Modules\Creators\Features\PostVerifiedMailEnabled;
 use App\Modules\Creators\Features\PushNotificationsEnabled;
 use App\Modules\Creators\Features\SocialVerificationEnabled;
+use App\Modules\Editing\Features\EditingEnabled;
 use App\Modules\Erasure\Features\AccountErasureExecuteEnabled;
 use App\Modules\Identity\Enums\UserType;
 use App\Modules\Identity\Features\AccountDeletionEnabled;
@@ -170,6 +171,10 @@ final class AdminFeatureFlagController
         HandoffEnabled::NAME => [
             'label' => 'Hand-off and footage',
             'description' => 'PL-6: what creators are told on a for-a-wave campaign (candidate wording, silent application acceptance, "not selected", no draft form), and later the brief and footage. Needs the Waves, Strategy, Creators and scripts and Client portal flags. Off: every wave endpoint answers 404 and creators and agencies see exactly what PL-5 left. Arm only after a creator app build that contains PL-6.1 is out.',
+        ],
+        EditingEnabled::NAME => [
+            'label' => 'Video editing',
+            'description' => 'PL-7: the Editor role (an agency member who sees only editing work), editing jobs made when a creator\'s footage is approved, assignment and the open pool, the editing spec and brand kit, and later final ads and the review player. Needs the Hand-off and footage flag (and so the flags it needs). Off: no editor can be invited or accept, every editing endpoint answers 404 and the agency pages are exactly as PL-6 left them. An editor who already exists stays walled off either way. Arm after the web deploy.',
         ],
         AccountErasureExecuteEnabled::NAME => [
             'label' => 'Account erasure (admin Erase button)',

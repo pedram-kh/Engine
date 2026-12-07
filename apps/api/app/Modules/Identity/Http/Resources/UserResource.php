@@ -8,6 +8,7 @@ use App\Modules\Agencies\Models\AgencyMembership;
 use App\Modules\Creators\Features\AssignmentOfferEditEnabled;
 use App\Modules\Creators\Features\CampaignBrandExclusivityEnabled;
 use App\Modules\Creators\Features\CampaignRegionRestrictionEnabled;
+use App\Modules\Editing\Features\EditingEnabled;
 use App\Modules\Identity\Features\AccountDeletionEnabled;
 use App\Modules\Identity\Models\User;
 use App\Modules\Messaging\Features\MessagesV2CreatorInboxEnabled;
@@ -101,6 +102,9 @@ final class UserResource extends JsonResource
                     // buttons); `false` without reading the flags for a platform admin. True only with all five flags. UI gate only, the API enforces the flag.
                     'handoff' => ($user->isCreator() || $this->isAgencySide($user)) && HandoffEnabled::active(),
                     'messages_v2_edit_search' => ! $user->isPlatformAdmin() && Feature::active(MessagesV2EditSearchEnabled::NAME),
+                    // PL-7.1 — video editing. Agency side only (an editor is an agency user); `false` without reading the flags for a
+                    // creator or a platform admin. UI gate only: the API enforces the flag on every editing route (404).
+                    'editing' => $this->isAgencySide($user) && EditingEnabled::active(),
                 ],
             ],
             'relationships' => [

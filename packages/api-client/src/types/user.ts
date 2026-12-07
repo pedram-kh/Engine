@@ -153,6 +153,8 @@ export interface UserAttributes {
     client_onboarding?: boolean
     /** PL-6.1: creator and agency side; true only while all five flags are on (never for a platform admin). */
     handoff?: boolean
+    /** PL-7.1: agency side only (admin, manager, staff, editor); true while editing_enabled AND handoff (and its flags) are on. */
+    editing?: boolean
   }
 }
 

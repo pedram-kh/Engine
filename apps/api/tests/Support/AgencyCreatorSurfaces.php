@@ -53,6 +53,7 @@ final class AgencyCreatorSurfaces
             'Agencies/Http/Controllers/AgencyCreatorDetailController.php' => ['unchanged', 'The detail of a rostered creator: history. The resource carries is_erased.'],
             'Agencies/Http/Controllers/AgencyCreatorDiscoveryController.php' => ['scoped', 'The discovery pool and the public profile.'],
             'Agencies/Http/Controllers/CreatorBlacklistController.php' => ['unchanged', 'A safety action on a creator the agency already holds a relation with; it must stay possible.'],
+            'Agencies/Services/EditorInvitationRules.php' => ['model', 'PL-7.1: asks only whether an e-mail address already has a creator row (to refuse an editor invitation); reads no creator field and shows nothing.'],
             'Agencies/Http/Controllers/DashboardSummaryController.php' => ['unchanged', 'Counts of application statuses; emits no creator field.'],
             'Agencies/Http/Resources/AgencyCreatorDetailResource.php' => ['resource', 'The roster detail.'],
             'Agencies/Http/Resources/CreatorDiscoveryResource.php' => ['resource', 'The discovery card.'],

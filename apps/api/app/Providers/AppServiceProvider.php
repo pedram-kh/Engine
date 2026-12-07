@@ -7,6 +7,7 @@ namespace App\Providers;
 use App\Core\Impersonation\ImpersonationContext;
 use App\Core\Observability\SentryUserContext;
 use App\Core\Storage\BracketSafeFilesystem;
+use App\Core\Tenancy\EditorWall;
 use App\Core\Tenancy\TenancyContext;
 use Illuminate\Support\ServiceProvider;
 
@@ -29,6 +30,8 @@ class AppServiceProvider extends ServiceProvider
         // ship). Singleton means same instance for the lifetime of one
         // request / job / artisan invocation.
         $this->app->singleton(TenancyContext::class);
+        // PL-7.1: the editor wall's allow-list (one instance, so a test can add a throwaway name).
+        $this->app->singleton(EditorWall::class);
 
         // Per-request impersonation context (Sprint 13, D-9). Mirror of
         // TenancyContext: written by the impersonation enforcement

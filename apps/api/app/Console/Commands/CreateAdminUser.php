@@ -154,10 +154,16 @@ final class CreateAdminUser extends Command
         }
 
         $role = AgencyRole::tryFrom((string) ($this->option('role') ?? AgencyRole::AgencyAdmin->value));
+        if ($role === AgencyRole::AgencyEditor) {
+            // PL-7.1: an editor is only ever made by an admin's invitation (the flag and the one-agency rule are checked there).
+            $this->error('Editors are invited by an agency admin from the Users page; this command does not create them.');
+
+            return self::FAILURE;
+        }
         if ($role === null) {
             $this->error(sprintf(
                 'Invalid agency role. Valid roles: %s',
-                implode(', ', array_column(AgencyRole::cases(), 'value')),
+                implode(', ', array_column(array_filter(AgencyRole::cases(), static fn (AgencyRole $r): bool => $r->isWorkspaceRole()), 'value')),
             ));
 
             return self::FAILURE;

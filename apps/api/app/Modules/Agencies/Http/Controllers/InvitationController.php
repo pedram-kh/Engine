@@ -16,6 +16,7 @@ use App\Modules\Agencies\Models\Agency;
 use App\Modules\Agencies\Models\AgencyMembership;
 use App\Modules\Agencies\Models\AgencyUserInvitation;
 use App\Modules\Agencies\Services\AgencyInvitationService;
+use App\Modules\Agencies\Services\EditorInvitationRules;
 use App\Modules\Audit\Enums\AuditAction;
 use App\Modules\Audit\Facades\Audit;
 use App\Modules\Identity\Http\Resources\UserResource;
@@ -105,12 +106,23 @@ final class InvitationController
 
         /** @var User $inviter */
         $inviter = $request->user();
+        $role = AgencyRole::from($request->string('role')->value());
+        $email = $request->string('email')->lower()->value();
+
+        // PL-7.1: the editor role exists only with `editing_enabled` on, and only for an address unknown as a creator or member.
+        $editorRules = app(EditorInvitationRules::class);
+        if (! $editorRules->roleAvailable($role)) {
+            return ErrorResponse::single($request, 422, EditorInvitationRules::CODE_NOT_AVAILABLE, EditorInvitationRules::TITLE_NOT_AVAILABLE, source: ['pointer' => '/data/attributes/role']);
+        }
+        if (! $editorRules->addressMayBeInvited($email, $role)) {
+            return ErrorResponse::single($request, 422, EditorInvitationRules::CODE_MUST_BE_NEW, EditorInvitationRules::TITLE_MUST_BE_NEW, source: ['pointer' => '/data/attributes/email']);
+        }
 
         $invitation = $this->invitationService->invite(
             agency: $agency,
             inviter: $inviter,
-            email: $request->string('email')->lower()->value(),
-            role: AgencyRole::from($request->string('role')->value()),
+            email: $email,
+            role: $role,
         );
 
         return (new AgencyInvitationResource($invitation))
@@ -209,6 +221,16 @@ final class InvitationController
             );
         }
 
+        // PL-7.1: an editor invitation needs the flag and an account that is neither a creator nor a member anywhere; an editor's
+        // account cannot join a second agency.
+        $editorRules = app(EditorInvitationRules::class);
+        if (! $editorRules->roleAvailable($invitation->role)) {
+            return ErrorResponse::single($request, 422, EditorInvitationRules::CODE_NOT_AVAILABLE, EditorInvitationRules::TITLE_NOT_AVAILABLE);
+        }
+        if (! $editorRules->accountMayAccept($user, $invitation->role, $agency->id)) {
+            return ErrorResponse::single($request, 409, EditorInvitationRules::CODE_MUST_BE_NEW, EditorInvitationRules::TITLE_MUST_BE_NEW);
+        }
+
         $this->invitationService->accept($invitation, $user);
 
         return (new AgencyInvitationResource($invitation->fresh() ?? $invitation))
@@ -277,6 +299,12 @@ final class InvitationController
                 'invitation.already_accepted',
                 'This invitation has already been accepted.',
             );
+        }
+
+        // PL-7.1: an editor invitation is refused while `editing_enabled` is off (a new account is always "new", so the one-agency rule
+        // holds by itself here).
+        if (! app(EditorInvitationRules::class)->roleAvailable($invitation->role)) {
+            return ErrorResponse::single($request, 422, EditorInvitationRules::CODE_NOT_AVAILABLE, EditorInvitationRules::TITLE_NOT_AVAILABLE);
         }
 
         // AH-095 D3 collision-race, layer 1: the cheap pre-check before

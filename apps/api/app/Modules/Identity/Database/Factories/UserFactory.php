@@ -163,6 +163,12 @@ final class UserFactory extends Factory
         return $this->agencyMember($agency, AgencyRole::AgencyStaff);
     }
 
+    /** PL-7.1: an accepted editor of the agency (tests only; in the product an editor is only ever invited). */
+    public function agencyEditor(?Agency $agency = null): static
+    {
+        return $this->agencyMember($agency, AgencyRole::AgencyEditor);
+    }
+
     /**
      * Platform admin (Catalyst Engine ops staff). MFA mandatory by spec.
      * Creates the satellite admin_profiles row in the same call.
