@@ -253,7 +253,8 @@ onBeforeUnmount(() => {
           class="files__box files__box--ask"
           data-test="files-requests"
         >
-          <h2 class="files__h2">{{ t('files.requested') }}</h2>
+          <h2 class="files__h2" data-test="files-requests-title">{{ t('files.requested') }}</h2>
+          <p class="files__line" data-test="files-requests-line">{{ t('files.requestedLine') }}</p>
           <ul class="files__list">
             <li
               v-for="r in data.requests"
@@ -279,6 +280,8 @@ onBeforeUnmount(() => {
         </section>
 
         <section class="files__box" data-test="files-uploader">
+          <h2 class="files__h2" data-test="files-uploader-title">{{ t('files.otherTitle') }}</h2>
+          <p class="files__line" data-test="files-uploader-line">{{ t('files.otherLine') }}</p>
           <div class="files__bar">
             <div>
               <v-btn
@@ -350,6 +353,7 @@ onBeforeUnmount(() => {
         </section>
 
         <section class="files__box" data-test="files-list">
+          <h2 class="files__h2" data-test="files-list-title">{{ t('files.sentTitle') }}</h2>
           <p v-if="failure" class="files__refusal" role="alert" data-test="files-failure">
             {{ failure }}
           </p>
@@ -433,6 +437,11 @@ onBeforeUnmount(() => {
   margin: 0 0 8px;
   font-size: 17px;
   font-weight: 600;
+}
+.files__line {
+  margin: 0 0 12px;
+  font-size: 14px;
+  color: rgb(var(--v-theme-on-surface-variant));
 }
 .files__bar {
   display: flex;

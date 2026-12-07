@@ -162,6 +162,33 @@ describe('PL-6X.2 Files page', () => {
     w.unmount()
   })
 
+  it('A2: three clearly named sections; with no open request the request box is not drawn', async () => {
+    vi.mocked(filesApi.load).mockResolvedValue(
+      data({ requests: [{ id: 'r1', title: 'Guidelines', requested_at: '2026-12-02T10:00:00Z' }] }),
+    )
+    const first = await mountFiles()
+    expect(first.w.get('[data-test="files-requests-title"]').text()).toBe(
+      'Requested by your agency',
+    )
+    expect(first.w.get('[data-test="files-requests-line"]').text()).toBe(
+      'Your agency is waiting for these files.',
+    )
+    expect(first.w.get('[data-test="files-uploader-title"]').text()).toBe('Send other files')
+    expect(first.w.get('[data-test="files-uploader-line"]').text()).toBe(
+      'Anything else you want your agency to have.',
+    )
+    // the types and the size text follow, as before
+    expect(first.w.get('[data-test="files-uploader"]').text()).toContain('300 MB')
+    expect(first.w.get('[data-test="files-list-title"]').text()).toBe('Sent files')
+    first.w.unmount()
+    vi.mocked(filesApi.load).mockResolvedValue(data())
+    const none = await mountFiles()
+    expect(none.w.find('[data-test="files-requests"]').exists()).toBe(false)
+    expect(none.w.text()).not.toContain('Requested by your agency')
+    expect(none.w.get('[data-test="files-uploader-title"]').text()).toBe('Send other files')
+    none.w.unmount()
+  })
+
   it('an upload for a request sends the request id; one from the main button sends none', async () => {
     vi.mocked(filesApi.load).mockResolvedValue(
       data({ requests: [{ id: 'r1', title: 'Guidelines', requested_at: '2026-12-02T10:00:00Z' }] }),
