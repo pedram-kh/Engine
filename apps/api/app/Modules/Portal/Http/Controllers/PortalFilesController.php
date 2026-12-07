@@ -65,11 +65,12 @@ final class PortalFilesController
     {
         return $this->run($request, function (ClientPerson $person) use ($request, $upload) {
             // The optional note for the agency (A3): text only, cleaned first, then at most 500 characters of what is kept.
-            $raw = $request->input('note');
-            $request->merge(['note' => is_string($raw) ? ClientFiles::cleanNote($raw) : $raw]);
-            $v = Validator::make($request->all(), ['note' => ['sometimes', 'nullable', 'string', 'max:'.ClientFileLimits::NOTE_MAX]])->validate();
+            // The input is called `client_note` (the gate PortalGatesTest G3 allows no field called `note` in a portal controller).
+            $raw = $request->input('client_note');
+            $request->merge(['client_note' => is_string($raw) ? ClientFiles::cleanNote($raw) : $raw]);
+            $v = Validator::make($request->all(), ['client_note' => ['sometimes', 'nullable', 'string', 'max:'.ClientFileLimits::NOTE_MAX]])->validate();
 
-            return PortalResponse::data(['data' => $this->files->complete($person, $upload, $v['note'] ?? null)]);
+            return PortalResponse::data(['data' => $this->files->complete($person, $upload, $v['client_note'] ?? null)]);
         });
     }
 

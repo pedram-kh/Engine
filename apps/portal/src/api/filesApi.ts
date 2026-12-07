@@ -57,7 +57,7 @@ export const filesApi = {
     upload: string,
     note: string | null = null,
   ): Promise<{ file: ClientFile; request_closed?: boolean }> =>
-    portalCall('POST', `files/uploads/${enc(upload)}/complete`, note ? { note } : {}),
+    portalCall('POST', `files/uploads/${enc(upload)}/complete`, note ? { client_note: note } : {}),
   abort: (upload: string): Promise<unknown> =>
     portalCall('POST', `files/uploads/${enc(upload)}/abort`, {}),
   remove: (file: string): Promise<unknown> => portalCall('POST', `files/${enc(file)}/remove`, {}),

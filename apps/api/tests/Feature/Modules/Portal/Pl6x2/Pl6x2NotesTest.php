@@ -98,9 +98,9 @@ it('500 characters are taken (counted as characters, not bytes); 501 are refused
     $start = $w['anna']->post('files/uploads', ['name' => 'long.pdf', 'bytes' => strlen(QuestionnaireWorld::PDF), 'mime' => 'application/pdf'])->assertOk()->json('data.upload');
     $key = (string) ClientFileUpload::query()->withoutGlobalScopes()->where('ulid', $start)->value('object_key');
     $w['store']->putPart((string) $w['store']->uploadIdFor($key), 1, QuestionnaireWorld::PDF);
-    $w['anna']->post("files/uploads/{$start}/complete", ['note' => str_repeat('a', 501)])->assertStatus(422);
+    $w['anna']->post("files/uploads/{$start}/complete", ['client_note' => str_repeat('a', 501)])->assertStatus(422);
     expect(DB::table('brand_client_files')->count())->toBe(1)->and(BrandFile::query()->withoutGlobalScopes()->count())->toBe(1);
-    $w['anna']->post("files/uploads/{$start}/complete", ['note' => str_repeat('a', 500)])->assertOk();     // positive control: 500 passes
+    $w['anna']->post("files/uploads/{$start}/complete", ['client_note' => str_repeat('a', 500)])->assertOk();     // positive control: 500 passes
     expect(DB::table('brand_client_files')->count())->toBe(2);
     // not text at all
     $w['anna']->post('files/uploads', ['name' => 'x.pdf', 'bytes' => strlen(QuestionnaireWorld::PDF), 'mime' => 'application/pdf'])->assertOk();

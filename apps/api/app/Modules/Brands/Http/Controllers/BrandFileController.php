@@ -230,14 +230,14 @@ final class BrandFileController
      */
     private function withClientNotes(iterable $files): void
     {
-        if (! ClientOnboardingEnabled::active()) {
-            return;
-        }
+        // Only files a client person sent can carry a note; a brand that never used the portal makes no query here and reads no flag.
         $ids = [];
         foreach ($files as $file) {
-            $ids[] = $file->id;
+            if ($file->uploaded_by_client_person_id !== null) {
+                $ids[] = $file->id;
+            }
         }
-        if ($ids === []) {
+        if ($ids === [] || ! ClientOnboardingEnabled::active()) {
             return;
         }
         $notes = DB::table('brand_client_files')->whereIn('brand_file_id', $ids)->whereNotNull('note')->pluck('note', 'brand_file_id');

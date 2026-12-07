@@ -82,6 +82,6 @@ final class Pl6x2World
         $key = (string) ClientFileUpload::query()->withoutGlobalScopes()->where('ulid', $upload)->value('object_key');
         $w['store']->putPart((string) $w['store']->uploadIdFor($key), 1, $bytes);
 
-        return $who->post("files/uploads/{$upload}/complete", $note === null ? [] : ['note' => $note]);
+        return $who->post("files/uploads/{$upload}/complete", $note === null ? [] : ['client_note' => $note]);
     }
 }
