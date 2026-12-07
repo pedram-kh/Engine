@@ -1535,6 +1535,7 @@ New tables: the ten of PL-6X.1 (`2026_12_05_100000` to `100009`; see `pl-6x-1-re
 - [ ] Flags: `client_onboarding_enabled` (needs `portal_enabled`; creator extras behind `handoff_enabled`), off by default, switched on per environment by the operator.
 - [ ] Migrations: the 17 listed above, in order.
 - [ ] Privacy-text lines: file names AND notes of client uploads are kept on erasure of the uploader; colleagues of a brand see each other's e-mail addresses; personal data typed into answers cannot be found by "Delete person" (row 125); footage is kept on creator erasure (needs Jordan, row 113).
+- [ ] Staging runs PostgreSQL 18.4; production 17.9. Before the merge, either staging moves to 17 or the PL migrations are rehearsed on 18 and the difference is accepted in writing.
 - [ ] Machine-written strings in 24 locales need a native reading.
 - [ ] `walk-record.yml` re-records the Linux baselines after the merge if a route list names the new screens.
 

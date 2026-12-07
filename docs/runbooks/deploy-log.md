@@ -1,3 +1,57 @@
+# WHERE WE ARE
+
+| Branch or server  | Commit                                                                                       | Since        | Source of this fact                                                                                                                                                                                                                                                                        |
+| ----------------- | -------------------------------------------------------------------------------------------- | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| branch `main`     | `09169b5a04a68269c86698069d0fa17b24e9725f`                                                   | not recorded | `git rev-parse origin/main` after `git fetch origin`, 2026-12-07                                                                                                                                                                                                                           |
+| branch `pl`       | `eb58f8896af272aab5debc8d2ad38e560a58e7e0` (before this commit)                              | 2026-12-07   | `git rev-parse origin/pl` after `git fetch origin`, 2026-12-07                                                                                                                                                                                                                             |
+| server PRODUCTION | `4ff906eb000e38d469762f50142fb2c5a294c456` (the mirror's commit, equal to GitHub `35385695`) | 2026-11-15   | The last production entry in this file (AH-121 and AH-122, deployed 2026-11-15, reported by Pedram). **It differs from `origin/main` (`09169b5a`):** nothing newer is recorded here, so either later commits are not deployed or a deploy is not recorded. Neither fact is corrected here. |
+| server STAGING    | `eb58f8896af272aab5debc8d2ad38e560a58e7e0` (branch `pl`)                                     | 2026-12-07   | Colleague's statement of 2026-12-07, not verified by us                                                                                                                                                                                                                                    |
+
+Pushed is not deployed.
+
+PRODUCTION runs `main` only. Nothing from branch `pl` (sprints PL-1 to PL-6X) is on production.
+
+STAGING runs branch `pl`.
+
+Every change to a server adds an entry below AND updates this table in the same commit.
+
+---
+
+# STAGING
+
+## 2026-12-07 · First staging deployment, branch `pl` (the PL-6X close-out tip) — RECORDED FROM THE COLLEAGUE'S REPORT
+
+Every fact below is (colleague's statement, not verified by us) unless marked "checked by us".
+
+- **Addresses:** https://api-stage.engine-c.com (API), https://platform-stage.engine-c.com (agency and creator web), https://admin-stage.engine-c.com (admin), https://portal-stage.engine-c.com (client portal) (colleague's statement, not verified by us).
+- **Checked by us on 2026-12-07:** the API root answers with status "ok"; the portal site loads. Nothing else was checked by us.
+- **Commit deployed:** `eb58f8896af272aab5debc8d2ad38e560a58e7e0`, branch `pl` (the PL-6X close-out tip) (colleague's statement, not verified by us).
+- **Migrations:** "all ran" is **NOT CONFIRMED**.
+- **Database:** PostgreSQL 18.4 (colleague's statement, not verified by us). **KNOWN DIFFERENCE:** production runs PostgreSQL 17.9, and the migration rehearsals and lock proofs were run on 16 and 17 only, never on 18. "Separate database with no copy of production" is **NOT CONFIRMED** in words.
+- **Storage:** its own bucket with a rule that removes unfinished multipart uploads: yes (colleague's statement, not verified by us).
+- **Mail:** real sending is on: yes (colleague's statement, not verified by us). The "from" address: not confirmed.
+- **Push:** FCM_PROJECT_ID is `catalyst-staging-2eba3` and the staging service-account key is set: yes (colleague's statement, not verified by us). The staging Firebase project was created by Pedram on 2026-12-07 with the iOS app `com.catalystgrowth.platform` and the APNs auth key on both the development and production rows. The production Firebase key is never used on staging.
+- **Sentry:** the same four projects, environment name "staging": yes (colleague's statement, not verified by us).
+- **Queue worker and scheduler running:** yes (colleague's statement, not verified by us).
+- **CACHE_STORE is database or redis:** yes (colleague's statement, not verified by us).
+- **CATALYST_PORTAL_STORAGE_ORIGIN in the portal build and the bucket CORS for the portal and platform origins:** not confirmed.
+- **FRONTEND_EXTRA_ORIGINS containing the phone app's origin (as on production):** not confirmed.
+- **Platform admin account for Pedram:** not confirmed.
+- **staging:seed-onboarding:** not confirmed as run.
+- **Feature flags:** state not confirmed. On staging they are switched by Pedram in the staging admin panel, or by the seed command's `--switch-flags-on`.
+- **iPhone app for staging:** built locally by Pedram from the same commit with a local, uncommitted API address and the staging `GoogleService-Info.plist`. The repository keeps the production plist; the staging one is never committed.
+
+# RULES FOR STAGING
+
+- Staging deploys come from branch `pl`. API first, then the web apps.
+- The commands `staging:seed-onboarding` and `staging:clean-onboarding` are for staging only; walk seeders never run on staging or production.
+- Staging keys never on production; production keys never on staging.
+- Staging holds no copy of production data.
+- Staging sends real mail to any address (Pedram's ruling: no allow-list, no mail lock).
+- All production rules are unchanged (snapshot before migrate, flags off at deploy, only Pedram flips flags, read-only production reads).
+
+---
+
 # Deploy log — what production runs, and when
 
 **This file is the authoritative record of what is deployed to production.** One entry per

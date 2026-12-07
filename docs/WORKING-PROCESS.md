@@ -85,6 +85,8 @@ in a fresh thread; no per-item kickoff. Rules:
   updates `docs/runbooks/deploy-log.md` — stack onto the open `PENDING` entry
   if one exists, else open one — before the push. A push with no deploy-log
   disposition is incomplete, same standing as the CI-green rule (§5.41).
+  The deploy log records deploy state for **staging too**, not only production, and the
+  "WHERE WE ARE" table at the top of `deploy-log.md` is updated with every deploy to either server.
 - Close-out (always): Claude-written **inventory prompt** → evidence-based
   scope verification → **spot-checks** on anything that crossed the stop-gate
   → fixes → docs pass → verbatim read → push clearance.
