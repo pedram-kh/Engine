@@ -1,5 +1,40 @@
 # PL-7 plan: video editing
 
+## RULINGS OF PEDRAM, 2026-12-07 (PL-7.1 Stage 1 prompt). These close §11; where they differ from the text below, they win.
+
+- **R1.** All 28 recommendations of §11 are accepted as written, with the changes R2 to R7.
+- **R2.** Nothing goes to Jordan. Comments, messages and decisions written by a person who is later erased are **kept**, the author
+  shown as **"a former team member"**. Finished ads are kept with **no time limit** for now. Ad file names are wiped when a creator is
+  erased. These four are lines for the privacy text in the PL-7 merge checklist (`production-line-sprints.md`, PL-7 section).
+- **R3.** Thumbnails: at upload of a final ad the **browser** captures one frame and stores it as a small image; a plain placeholder
+  when it cannot. No server processing. This is **PL-7.2** (§1.2 gains the thumbnail object; the tech-debt row "no thumbnails on ad
+  tiles" in §10 is dropped).
+- **R4.** The agency screens with no frame are approved: an "Editing" tab on the wave (jobs, assign, spec, due dates) and "Review ads"
+  from the board card, in the existing agency style (Q22).
+- **R5.** PL-7.1's backend is pushed in two parts: **step A** the editor role and its wall, **step B** jobs. One walk by Pedram at the end
+  of the chunk, after the screens stage (Q27: no split into 7.1a and 7.1b walks).
+- **R6.** Three chunks stand. The flag is `editing_enabled` (requires `handoff_enabled`). With the flag off nothing changes anywhere.
+- **R7.** Staging runs PostgreSQL 18. Every PL-7 migration is rehearsed up, down, up on PostgreSQL **16, 17 and 18**, and the lock proofs
+  of each chunk run on **18 as well as 16**, in a throwaway PostgreSQL 18 container.
+
+**Change carried by the PL-7.1 Stage 1 prompt (not one of R1 to R7; flagged in the report).** Step B(e) of the prompt puts the **brand
+kit's backend into PL-7.1** (§1.2 and §10 had it in PL-7.2) and asks for **the existing resumable upload code with its own small
+finishing step** (§1.2 had one presigned PUT). PL-7.1 is built to the prompt; the kit's screens stay with PL-7.2's screens unless ruled
+otherwise.
+
+**The open questions in §11 are closed** by R1 to R7. Q22 by R4, Q24 by R2, Q27 by R5; every other question by its recommendation.
+
+**PROD-DATA RISK for PL-7.1: ⚠ rows in existing tables, no schema change to an existing table.** With `editing_enabled` **on**,
+PL-7.1 writes into these EXISTING tables: `agency_user_invitations` (new rows whose `role` is the new value `agency_editor`),
+`users` (the account an invited editor creates on accepting, the existing accept flow), `agency_users` (the editor's membership, `role`
+= `agency_editor`), `board_cards` (a wave creator's existing card changes its column to In edits when an editor starts a job),
+`board_card_movements` (one row per such move), `notifications` (bell rows; one queued mail per assignment), `audit_logs` (ids and
+codes only). The flag's own row is written by Pedram in the admin app (the existing feature table). No existing row is updated except the
+card's column. Every other write goes to the new PL-7.1 tables (§1.1, and the kit table moved from §1.2). With the flag **off**: no row,
+no query in any of them (proved in step B(j)). The wall (§3) writes nothing.
+
+---
+
 Date: 2026-12-07. Branch `pl`, tip `bdfe21a2`. Status: **PLAN ONLY, nothing built.** Read with `pl-7-inventory.md` (what exists,
 `path:line`). Rulings R1 to R5 are Pedram's. Proposals P1 to P13 are the reviewer's and are **not ruled**: this plan is written to them,
 and §11 lists each one with my recommendation, including where I would change it. Where a recommendation differs from a proposal, the

@@ -1543,3 +1543,15 @@ New tables: the ten of PL-6X.1 (`2026_12_05_100000` to `100009`; see `pl-6x-1-re
 - [ ] The SPA fallback now ships in the build (`_redirects` in `apps/main`, `apps/admin` and `apps/portal`); a hand-made rule on the Netlify sites may stay or be removed after confirming.
 
 **What is NOT proven anywhere yet:** a real phone (uploads, the picker, camera, a closed and resumed app); a real mailbox (invitation and request mails were read in a mail catcher only); a real bucket (CORS, presigned uploads were run against MinIO only); Safari and Firefox (Chromium only); a native reading of the 24 locales (machine-written). Also: the agency app at 390 px (navigation drawer, row 130), the closing flag switch of the walk seeder, and a walk of the agency footage review at 390 px.
+
+## PL-7 Video editing (branch `pl`; plan `pl-7-plan.md`, rulings R1 to R7 of 2026-12-07 at its top)
+
+### Merge checklist for PL-7 (names only; filled per chunk)
+
+- [ ] Privacy text (R2): comments, messages and decisions written by a person who is later erased are **kept**, the author shown as
+      "a former team member".
+- [ ] Privacy text (R2): finished ads are kept with **no time limit** (no retention set, like footage).
+- [ ] Privacy text (R2): ad file names are **wiped** when a creator is erased.
+- [ ] Privacy text (R2): nothing about PL-7 was put to Jordan; the rulings above are Pedram's.
+- [ ] Flag `editing_enabled` (needs `handoff_enabled`), off by default, switched on per environment by Pedram.
+- [ ] Every PL-7 migration rehearsed up, down, up on PostgreSQL 16, 17 and 18 (R7); lock proofs on 16 and 18.
