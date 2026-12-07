@@ -14,13 +14,16 @@ use App\Modules\Identity\Models\User;
 use App\Modules\Messaging\Features\MessagesV2InboxEnabled;
 use App\Modules\TalentPools\Models\TalentPool;
 use App\Modules\TrackedJobs\Models\TrackedJob;
+use App\Modules\Waves\Steps\WaveStepKey;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Testing\TestResponse;
 use Laravel\Pennant\Feature;
 use Symfony\Component\HttpFoundation\Response;
 use Tests\Support\CreatorFixtures;
 use Tests\Support\Pl61Current;
 use Tests\Support\Pl62Fixtures;
+use Tests\Support\TrackerFixtures;
 use Tests\TestCase;
 
 uses(TestCase::class, RefreshDatabase::class);
@@ -261,4 +264,22 @@ it('CurrentAgencyRole: null for an editor (never a member to a policy), the role
     expect(CurrentAgencyRole::for($w['admin']))->toBe(AgencyRole::AgencyAdmin);
     expect(CurrentAgencyRole::canManage($w['editor']))->toBeFalse();
     app(TenancyContext::class)->forget();
+});
+
+it('the second layer in CreatorPolicy: an editor\'s membership gives no access to the agency\'s creators; staff\'s does', function (): void {
+    $w = pl71Requests();
+    AgencyCreatorRelation::factory()->create(['agency_id' => $w['agency']->id, 'creator_id' => $w['creatorRow']->id]);
+
+    expect(Gate::forUser($w['staff'])->allows('view', $w['creatorRow']))->toBeTrue();
+    expect(Gate::forUser($w['editor'])->allows('view', $w['creatorRow']))->toBeFalse();
+});
+
+it('refuses an editor as the owner of a wave step; a staff member can be (positive control)', function (): void {
+    $w = TrackerFixtures::world();
+    $editor = User::factory()->agencyEditor($w['agency'])->createOne();
+    $step = TrackerFixtures::step($w['wave'], WaveStepKey::STATICS_DESIGN_V1);
+    $url = TrackerFixtures::url($w['agency'], $w['brand'], $w['wave'], 'steps/'.$step->ulid);
+
+    TrackerFixtures::call($w['admin'], 'PATCH', $url, ['owner' => $editor->ulid])->assertStatus(422)->assertJsonPath('errors.0.code', 'step.owner_not_a_member');
+    TrackerFixtures::call($w['admin'], 'PATCH', $url, ['owner' => $w['member']->ulid])->assertOk();
 });
