@@ -86,6 +86,20 @@ final class OnboardingScenes
         });
     }
 
+    /**
+     * PL-6X.2 (staging, B6): one file WITH a note (the Files page's "Add a note for your agency"), and one request answered by TWO files
+     * (the first fulfils it, the second is "Add another file"). Real calls, as the client person.
+     */
+    public function noteAndTwoFiles(Agency $agency, Brand $brand, User $admin, ClientPerson $uploader): void
+    {
+        $this->inAgency($agency, function () use ($agency, $brand, $admin, $uploader): void {
+            $request = app(FileRequestService::class)->create($agency, $brand, $admin, 'Brand photos');
+            $this->filesUpload($uploader, 'brand-photo-1.jpg', 'image/jpeg', WalkBytes::jpg(), $request->ulid);
+            $this->filesUpload($uploader, 'brand-photo-2.jpg', 'image/jpeg', WalkBytes::jpg(), $request->ulid);
+            $this->filesUpload($uploader, 'logo-notes.pdf', 'application/pdf', WalkBytes::pdf(), null, 'This is the logo on a white background; the dark one follows next week.');
+        });
+    }
+
     /** One Client file through the real three calls. */
     public function clientFile(ClientPerson $person, string $question): void
     {
@@ -197,14 +211,14 @@ final class OnboardingScenes
     }
 
     /** One Files-page upload through the real three calls (start, parts, complete), optionally for a request. */
-    private function filesUpload(ClientPerson $person, string $name, string $mime, string $bytes, ?string $requestUlid = null): void
+    private function filesUpload(ClientPerson $person, string $name, string $mime, string $bytes, ?string $requestUlid = null, ?string $note = null): void
     {
         $files = app(ClientFiles::class);
         $start = $files->start($person, $name, strlen($bytes), $mime, $requestUlid);
         foreach ($files->signParts($person, $start['upload'], range(1, (int) $start['part_count']))['parts'] as $part) {
             $this->putPart($part['url'], substr($bytes, ($part['number'] - 1) * (int) $start['part_bytes'], (int) $part['bytes']));
         }
-        $files->complete($person, $start['upload']);
+        $files->complete($person, $start['upload'], $note);
     }
 
     /** @param  array{user: User, creator: Creator, assignment: string}  $c */

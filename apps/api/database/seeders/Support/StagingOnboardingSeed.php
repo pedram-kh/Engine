@@ -117,7 +117,8 @@ final class StagingOnboardingSeed
 
         // PL-6X.2: Team and Files (the second person is active and invites a colleague; two client files; one open and one fulfilled request).
         $this->scenes->clientPages($agency, $brands['portal'], $admin, $people['portal'][1], ($this->email)('client-portal-added'));
-        $lines[] = 'Portal Brand: one person added by a client, two client files, one open and one fulfilled file request';
+        $this->scenes->noteAndTwoFiles($agency, $brands['portal'], $admin, $people['portal'][1]);
+        $lines[] = 'Portal Brand: one person added by a client, three more client files (one with a note), one open and two fulfilled file requests (one answered by two files)';
 
         $this->scenes->half($agency, $brands['half'], $admin, $people['half'][0], $people['half'][1]);
         $this->scenes->submitted($agency, $brands['submitted'], $admin, $people['submitted'][0]);

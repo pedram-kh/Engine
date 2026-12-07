@@ -148,13 +148,18 @@ it('builds every state with the operator mailbox pattern and password for every 
     expect($extras('creator-extras'))->toBe(4)->and($extras('creator-extras-30'))->toBe(30)
         ->and(DB::table('footage_clips')->where('container', 'wav')->where('status', 'uploaded')->count())->toBe(1);
 
-    // PL-6X.2 (0.4): the Portal Brand has one person added by a client, two client files, one open and one fulfilled request.
+    // PL-6X.2 (0.4): the Portal Brand has one person added by a client, five client files (one with a note), one open and two fulfilled requests (one with two files).
     expect(DB::table('client_person_inviters')->count())->toBe(1)
         ->and(DB::table('client_people')->where('email', str_replace('{slug}', 'client-portal-added', STAGING_PATTERN))->value('status'))->toBe('invited')
-        ->and(DB::table('brand_client_files')->count())->toBe(2)
+        ->and(DB::table('brand_client_files')->count())->toBe(5)
         ->and(DB::table('file_requests')->where('status', 'open')->count())->toBe(1)
-        ->and(DB::table('file_requests')->where('status', 'fulfilled')->count())->toBe(1)
-        ->and(DB::table('brand_client_files')->whereNotNull('file_request_id')->count())->toBe(1);
+        ->and(DB::table('file_requests')->where('status', 'fulfilled')->count())->toBe(2)
+        ->and(DB::table('brand_client_files')->whereNotNull('file_request_id')->count())->toBe(3);
+    // PL-6X.2 B6: one file carries a note, and one request holds TWO files (kept, linked, the request fulfilled once).
+    expect(DB::table('brand_client_files')->whereNotNull('note')->count())->toBe(1)
+        ->and((string) DB::table('brand_client_files')->whereNotNull('note')->value('note'))->toContain('logo on a white background');
+    $two = DB::table('file_requests')->where('title', 'Brand photos')->first();
+    expect(DB::table('brand_client_files')->where('file_request_id', $two->id)->count())->toBe(2)->and($two->status)->toBe('fulfilled');
     expect(count(stagingStore()->objects))->toBeGreaterThanOrEqual(2);
 
     // A second run refuses; it does not add a second world.
