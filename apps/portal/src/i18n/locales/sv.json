@@ -44,7 +44,6 @@
       "title": "Vad som behöver dig",
       "qOpen": "Slutför introduktionsformuläret",
       "qCheck": "Granska dina svar och skicka dem till din byrå",
-      "approvals": "{count} väntar på ditt godkännande",
       "review": "Granska",
       "kickoff": "Boka ditt startsamtal",
       "kickoffBody": "Välj en tid som passar dig och din byrå.",
@@ -53,7 +52,8 @@
       "nothingBody": "När din byrå behöver något av dig visas det här.",
       "request": "Din byrå har bett om: {title}",
       "requestBody": "Skicka filen när du har den.",
-      "upload": "Ladda upp en fil"
+      "upload": "Ladda upp en fil",
+      "wave": "Godkänn {count} post i {wave} | Godkänn {count} poster i {wave}"
     }
   },
   "unavailable": {
@@ -249,8 +249,16 @@
     "title": "Filer",
     "intro": "Filer som du och dina kollegor har skickat till din byrå.",
     "upload": "Ladda upp filer",
+    "otherTitle": "Skicka andra filer",
+    "otherLine": "Allt annat du vill att din byrå ska ha.",
+    "sentTitle": "Skickade filer",
+    "noteLabel": "Lägg till en anteckning till din byrå",
+    "fulfilledTitle": "Uppfyllda",
+    "addAnother": "Lägg till en fil till",
+    "fulfilledOn": "Uppfylld {date}",
     "keepOpen": "Låt den här sidan vara öppen medan du laddar upp.",
     "requested": "Begärda av din byrå",
+    "requestedLine": "Din byrå väntar på de här filerna.",
     "uploadFor": "Ladda upp för den här begäran",
     "empty": "Inga filer ännu.",
     "former": "en tidigare kundkontakt",

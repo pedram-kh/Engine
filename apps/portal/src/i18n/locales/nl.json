@@ -44,7 +44,6 @@
       "title": "Wat jouw aandacht nodig heeft",
       "qOpen": "Maak de onboardingvragenlijst af",
       "qCheck": "Controleer je antwoorden en stuur ze naar je bureau",
-      "approvals": "{count} wachten op jouw goedkeuring",
       "review": "Bekijken",
       "kickoff": "Boek je kick-offgesprek",
       "kickoffBody": "Kies een moment dat jou en je bureau past.",
@@ -53,7 +52,8 @@
       "nothingBody": "Als je bureau iets van je nodig heeft, zie je dat hier.",
       "request": "Je bureau vraagt om: {title}",
       "requestBody": "Stuur het bestand als je het hebt.",
-      "upload": "Een bestand uploaden"
+      "upload": "Een bestand uploaden",
+      "wave": "Keur {count} item goed in {wave} | Keur {count} items goed in {wave}"
     }
   },
   "unavailable": {
@@ -249,8 +249,16 @@
     "title": "Bestanden",
     "intro": "Bestanden die jij en je collega’s naar je bureau hebben gestuurd.",
     "upload": "Bestanden uploaden",
+    "otherTitle": "Andere bestanden sturen",
+    "otherLine": "Alles wat je verder aan je bureau wilt geven.",
+    "sentTitle": "Verstuurde bestanden",
+    "noteLabel": "Voeg een notitie toe voor je bureau",
+    "fulfilledTitle": "Afgehandeld",
+    "addAnother": "Nog een bestand toevoegen",
+    "fulfilledOn": "Afgehandeld op {date}",
     "keepOpen": "Laat deze pagina open tijdens het uploaden.",
     "requested": "Gevraagd door je bureau",
+    "requestedLine": "Je bureau wacht op deze bestanden.",
     "uploadFor": "Uploaden voor dit verzoek",
     "empty": "Nog geen bestanden.",
     "former": "een voormalig klantcontact",

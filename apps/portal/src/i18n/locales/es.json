@@ -44,7 +44,6 @@
       "title": "Lo que necesita su atención",
       "qOpen": "Termine el cuestionario de incorporación",
       "qCheck": "Revise sus respuestas y envíelas a su agencia",
-      "approvals": "{count} esperan su aprobación",
       "review": "Revisar",
       "kickoff": "Reserve su llamada de inicio",
       "kickoffBody": "Elija una hora que le venga bien a usted y a su agencia.",
@@ -53,7 +52,8 @@
       "nothingBody": "Cuando su agencia necesite algo de usted, aparecerá aquí.",
       "request": "Su agencia ha pedido: {title}",
       "requestBody": "Envíe el archivo cuando lo tenga.",
-      "upload": "Subir un archivo"
+      "upload": "Subir un archivo",
+      "wave": "Aprobar {count} elemento en {wave} | Aprobar {count} elementos en {wave}"
     }
   },
   "unavailable": {
@@ -249,8 +249,16 @@
     "title": "Archivos",
     "intro": "Archivos que usted y sus compañeros han enviado a su agencia.",
     "upload": "Subir archivos",
+    "otherTitle": "Enviar otros archivos",
+    "otherLine": "Cualquier otra cosa que quiera que su agencia tenga.",
+    "sentTitle": "Archivos enviados",
+    "noteLabel": "Añadir una nota para su agencia",
+    "fulfilledTitle": "Cumplidas",
+    "addAnother": "Añadir otro archivo",
+    "fulfilledOn": "Cumplida el {date}",
     "keepOpen": "Mantenga esta página abierta mientras se sube.",
     "requested": "Solicitados por su agencia",
+    "requestedLine": "Su agencia está esperando estos archivos.",
     "uploadFor": "Subir para esta solicitud",
     "empty": "Aún no hay archivos.",
     "former": "un antiguo contacto del cliente",

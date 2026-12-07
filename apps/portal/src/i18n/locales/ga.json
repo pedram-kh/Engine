@@ -44,7 +44,6 @@
       "title": "Cad atá uait uait",
       "qOpen": "Críochnaigh an ceistiúchán ionduchtúcháin",
       "qCheck": "Seiceáil do chuid freagraí agus seol chuig d'ghníomhaireacht iad",
-      "approvals": "{count} ag fanacht le do cheadú",
       "review": "Athbhreithnigh",
       "kickoff": "Cuir áit in áirithe don ghlao tosaithe",
       "kickoffBody": "Roghnaigh am a oireann duit féin agus do d'ghníomhaireacht.",
@@ -53,7 +52,8 @@
       "nothingBody": "Nuair a bheidh rud éigin uait ó do ghníomhaireacht, taispeánfar anseo é.",
       "request": "D’iarr do ghníomhaireacht: {title}",
       "requestBody": "Seol an comhad nuair a bheidh sé agat.",
-      "upload": "Uaslódáil comhad"
+      "upload": "Uaslódáil comhad",
+      "wave": "Ceadaigh {count} mír i {wave} | Ceadaigh {count} míreanna i {wave}"
     }
   },
   "unavailable": {
@@ -249,8 +249,16 @@
     "title": "Comhaid",
     "intro": "Comhaid a sheol tú féin agus do chomhghleacaithe chuig d’ghníomhaireacht.",
     "upload": "Uaslódáil comhaid",
+    "otherTitle": "Seol comhaid eile",
+    "otherLine": "Aon rud eile ba mhaith leat a bheith ag do ghníomhaireacht.",
+    "sentTitle": "Comhaid seolta",
+    "noteLabel": "Cuir nóta leis do do ghníomhaireacht",
+    "fulfilledTitle": "Comhlíonta",
+    "addAnother": "Cuir comhad eile leis",
+    "fulfilledOn": "Comhlíonta ar {date}",
     "keepOpen": "Coinnigh an leathanach seo ar oscailt le linn na huaslódála.",
     "requested": "Iarrtha ag do ghníomhaireacht",
+    "requestedLine": "Tá do ghníomhaireacht ag fanacht leis na comhaid seo.",
     "uploadFor": "Uaslódáil don iarratas seo",
     "empty": "Níl aon chomhad ann fós.",
     "former": "iarchaidreamh de chuid an chliaint",

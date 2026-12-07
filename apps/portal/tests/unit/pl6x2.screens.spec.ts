@@ -143,8 +143,12 @@ describe('PL-6X.2 Home: what needs you', () => {
       'Finish the onboarding questionnaire',
     )
     expect(w.get('[data-test="home-need-questionnaire"]').text()).toContain('12 of 35')
-    expect(w.get('[data-test="home-need-wave-w1"]').text()).toContain('Spring wave')
-    expect(w.get('[data-test="home-need-wave-w1"]').text()).toContain('3 waiting for your approval')
+    // A1: the wave is a TASK: "Approve <n> items in <wave>", no sub-line repeating the count, the button "Review".
+    const task = w.get('[data-test="home-need-wave-w1"]')
+    expect(task.get('h3').text()).toBe('Approve 3 items in Spring wave')
+    expect(task.find('p').exists()).toBe(false)
+    expect(task.text()).not.toContain('waiting for your approval')
+    expect(task.get('[data-test="home-need-open"]').text()).toBe('Review')
     expect(w.find('[data-test="home-need-wave-w2"]').exists()).toBe(false)
     const link = w.get('[data-test="home-kickoff-open"]')
     expect(link.attributes('href')).toBe('https://cal.example.test/book')
@@ -153,6 +157,25 @@ describe('PL-6X.2 Home: what needs you', () => {
     expect(w.html()).not.toContain('v-html')
     await w.get('[data-test="home-need-wave-w1"] [data-test="home-need-open"]').trigger('click')
     await vi.waitFor(() => expect(router.currentRoute.value.name).toBe('wave'))
+    w.unmount()
+  })
+
+  it('A1: the wave task title is singular for one item and plural for several, in the chosen language', async () => {
+    session.onboarding = true
+    vi.mocked(homeApi.load).mockResolvedValue(
+      home({
+        waves: [
+          { id: 'w1', name: 'Spring wave', awaiting: 1 },
+          { id: 'w2', name: 'Autumn wave', awaiting: 4 },
+        ],
+        awaiting_total: 5,
+      }),
+    )
+    const { w } = await mountAt(HomePage, 'home')
+    expect(w.get('[data-test="home-need-wave-w1"] h3').text()).toBe('Approve 1 item in Spring wave')
+    expect(w.get('[data-test="home-need-wave-w2"] h3').text()).toBe(
+      'Approve 4 items in Autumn wave',
+    )
     w.unmount()
   })
 

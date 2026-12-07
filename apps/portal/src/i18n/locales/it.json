@@ -44,7 +44,6 @@
       "title": "Cosa richiede la tua attenzione",
       "qOpen": "Completa il questionario di onboarding",
       "qCheck": "Controlla le risposte e inviale alla tua agenzia",
-      "approvals": "{count} in attesa della tua approvazione",
       "review": "Rivedi",
       "kickoff": "Prenota la chiamata di avvio",
       "kickoffBody": "Scegli un orario adatto a te e alla tua agenzia.",
@@ -53,7 +52,8 @@
       "nothingBody": "Quando la tua agenzia avrà bisogno di qualcosa, comparirà qui.",
       "request": "La tua agenzia ha chiesto: {title}",
       "requestBody": "Invia il file quando ce l’hai.",
-      "upload": "Carica un file"
+      "upload": "Carica un file",
+      "wave": "Approva {count} elemento in {wave} | Approva {count} elementi in {wave}"
     }
   },
   "unavailable": {
@@ -249,8 +249,16 @@
     "title": "File",
     "intro": "I file che tu e i tuoi colleghi avete inviato alla tua agenzia.",
     "upload": "Carica file",
+    "otherTitle": "Invia altri file",
+    "otherLine": "Qualsiasi altra cosa tu voglia far avere alla tua agenzia.",
+    "sentTitle": "File inviati",
+    "noteLabel": "Aggiungi una nota per la tua agenzia",
+    "fulfilledTitle": "Completate",
+    "addAnother": "Aggiungi un altro file",
+    "fulfilledOn": "Completata il {date}",
     "keepOpen": "Tieni aperta questa pagina durante il caricamento.",
     "requested": "Richiesti dalla tua agenzia",
+    "requestedLine": "La tua agenzia sta aspettando questi file.",
     "uploadFor": "Carica per questa richiesta",
     "empty": "Ancora nessun file.",
     "former": "un ex contatto del cliente",

@@ -44,7 +44,6 @@
       "title": "X'għandek bżonn tagħmel",
       "qOpen": "Spiċċa l-kwestjonarju tal-introduzzjoni",
       "qCheck": "Iċċekkja t-tweġibiet tiegħek u ibgħathom lill-aġenzija tiegħek",
-      "approvals": "{count} qed jistennew l-approvazzjoni tiegħek",
       "review": "Irrevedi",
       "kickoff": "Ibbukkja l-kuntatt tal-bidu",
       "kickoffBody": "Agħżel ħin li jaqbel lilek u lill-aġenzija tiegħek.",
@@ -53,7 +52,8 @@
       "nothingBody": "Meta l-aġenzija tiegħek teħtieġ xi ħaġa minnek, se tidher hawn.",
       "request": "L-aġenzija tiegħek talbet: {title}",
       "requestBody": "Ibgħat il-fajl meta jkollok.",
-      "upload": "Tella’ fajl"
+      "upload": "Tella’ fajl",
+      "wave": "Approva {count} oġġett f’{wave} | Approva {count} oġġetti f’{wave}"
     }
   },
   "unavailable": {
@@ -249,8 +249,16 @@
     "title": "Fajls",
     "intro": "Fajls li inti u l-kollegi tiegħek bgħattu lill-aġenzija tiegħek.",
     "upload": "Tella’ fajls",
+    "otherTitle": "Ibgħat fajls oħra",
+    "otherLine": "Kull ħaġa oħra li tixtieq li l-aġenzija tiegħek ikollha.",
+    "sentTitle": "Fajls mibgħuta",
+    "noteLabel": "Żid nota għall-aġenzija tiegħek",
+    "fulfilledTitle": "Imwettqa",
+    "addAnother": "Żid fajl ieħor",
+    "fulfilledOn": "Imwettaq fi {date}",
     "keepOpen": "Żomm din il-paġna miftuħa waqt it-tlugħ.",
     "requested": "Mitluba mill-aġenzija tiegħek",
+    "requestedLine": "L-aġenzija tiegħek qed tistenna dawn il-fajls.",
     "uploadFor": "Tella’ għal din it-talba",
     "empty": "Għad m’hemm ebda fajl.",
     "former": "eks kuntatt tal-klijent",

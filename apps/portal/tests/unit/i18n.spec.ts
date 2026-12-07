@@ -57,3 +57,15 @@ describe('language follows the browser', () => {
     expect(resolveLocale('zz', ['ja'])).toBe('en')
   })
 })
+
+describe('A1: the wave task title has a singular and a plural form in every locale', () => {
+  const en = flat(load('en'))
+  it.each(UI_LOCALES)('%s: two forms, {count} and {wave} in each', (l) => {
+    const forms = (flat(load(l))['home.needs.wave'] ?? '').split(' | ')
+    expect(forms).toHaveLength(2)
+    for (const f of forms) expect(tokens(f)).toEqual(['count', 'wave'])
+    // English and the languages whose number word changes the noun differ between the two forms
+    if (['en', 'de', 'nl', 'fr', 'it', 'es', 'pt'].includes(l)) expect(forms[0]).not.toBe(forms[1])
+    expect(en['home.needs.wave']).toContain('item in')
+  })
+})

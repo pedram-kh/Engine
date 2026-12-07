@@ -44,7 +44,6 @@
       "title": "Mi vár Önre",
       "qOpen": "Fejezze be a bevezető kérdőívet",
       "qCheck": "Nézze át a válaszait, és küldje el az ügynökségnek",
-      "approvals": "{count} vár jóváhagyásra",
       "review": "Áttekintés",
       "kickoff": "Foglalja le az indító hívást",
       "kickoffBody": "Válasszon Önnek és az ügynökségnek is megfelelő időpontot.",
@@ -53,7 +52,8 @@
       "nothingBody": "Amikor az ügynökségnek szüksége lesz valamire Öntől, itt fog megjelenni.",
       "request": "Az ügynökség ezt kéri: {title}",
       "requestBody": "Küldje el a fájlt, ha megvan.",
-      "upload": "Fájl feltöltése"
+      "upload": "Fájl feltöltése",
+      "wave": "Hagyjon jóvá {count} elemet itt: {wave} | Hagyjon jóvá {count} elemet itt: {wave}"
     }
   },
   "unavailable": {
@@ -249,8 +249,16 @@
     "title": "Fájlok",
     "intro": "Az Ön és munkatársai által az ügynökségnek küldött fájlok.",
     "upload": "Fájlok feltöltése",
+    "otherTitle": "Egyéb fájlok küldése",
+    "otherLine": "Bármi más, amit az ügynökségnek szeretne átadni.",
+    "sentTitle": "Elküldött fájlok",
+    "noteLabel": "Megjegyzés hozzáadása az ügynökségnek",
+    "fulfilledTitle": "Teljesítve",
+    "addAnother": "Újabb fájl hozzáadása",
+    "fulfilledOn": "Teljesítve: {date}",
     "keepOpen": "Feltöltés közben tartsa nyitva ezt az oldalt.",
     "requested": "Az ügynökség kérte",
+    "requestedLine": "Az ügynökség ezekre a fájlokra vár.",
     "uploadFor": "Feltöltés ehhez a kéréshez",
     "empty": "Még nincs fájl.",
     "former": "egykori ügyfélkapcsolat",

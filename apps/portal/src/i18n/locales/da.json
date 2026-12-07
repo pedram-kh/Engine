@@ -44,7 +44,6 @@
       "title": "Hvad kræver din opmærksomhed",
       "qOpen": "Færdiggør spørgeskemaet",
       "qCheck": "Gennemgå dine svar og send dem til dit bureau",
-      "approvals": "{count} venter på din godkendelse",
       "review": "Gennemgå",
       "kickoff": "Book dit kick-off-opkald",
       "kickoffBody": "Vælg et tidspunkt, der passer dig og dit bureau.",
@@ -53,7 +52,8 @@
       "nothingBody": "Når dit bureau har brug for noget fra dig, vises det her.",
       "request": "Dit bureau har bedt om: {title}",
       "requestBody": "Send filen, når du har den.",
-      "upload": "Upload en fil"
+      "upload": "Upload en fil",
+      "wave": "Godkend {count} element i {wave} | Godkend {count} elementer i {wave}"
     }
   },
   "unavailable": {
@@ -249,8 +249,16 @@
     "title": "Filer",
     "intro": "Filer, som du og dine kolleger har sendt til dit bureau.",
     "upload": "Upload filer",
+    "otherTitle": "Send andre filer",
+    "otherLine": "Alt andet, du vil have dit bureau skal have.",
+    "sentTitle": "Sendte filer",
+    "noteLabel": "Tilføj en note til dit bureau",
+    "fulfilledTitle": "Opfyldt",
+    "addAnother": "Tilføj en fil mere",
+    "fulfilledOn": "Opfyldt den {date}",
     "keepOpen": "Hold siden åben, mens du uploader.",
     "requested": "Bedt om af dit bureau",
+    "requestedLine": "Dit bureau venter på disse filer.",
     "uploadFor": "Upload til denne anmodning",
     "empty": "Ingen filer endnu.",
     "former": "en tidligere klientkontakt",

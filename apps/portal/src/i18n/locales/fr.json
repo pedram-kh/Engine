@@ -44,7 +44,6 @@
       "title": "Ce qui a besoin de vous",
       "qOpen": "Terminez le questionnaire d'accueil",
       "qCheck": "Vérifiez vos réponses et envoyez-les à votre agence",
-      "approvals": "{count} en attente de votre approbation",
       "review": "Examiner",
       "kickoff": "Réservez votre appel de lancement",
       "kickoffBody": "Choisissez un horaire qui convient à vous et à votre agence.",
@@ -53,7 +52,8 @@
       "nothingBody": "Quand votre agence aura besoin de quelque chose, cela s'affichera ici.",
       "request": "Votre agence demande : {title}",
       "requestBody": "Envoyez le fichier quand vous l’aurez.",
-      "upload": "Téléverser un fichier"
+      "upload": "Téléverser un fichier",
+      "wave": "Approuver {count} élément dans {wave} | Approuver {count} éléments dans {wave}"
     }
   },
   "unavailable": {
@@ -249,8 +249,16 @@
     "title": "Fichiers",
     "intro": "Les fichiers que vous et vos collègues avez envoyés à votre agence.",
     "upload": "Téléverser des fichiers",
+    "otherTitle": "Envoyer d’autres fichiers",
+    "otherLine": "Tout ce que vous voulez que votre agence ait.",
+    "sentTitle": "Fichiers envoyés",
+    "noteLabel": "Ajouter une note pour votre agence",
+    "fulfilledTitle": "Fournies",
+    "addAnother": "Ajouter un autre fichier",
+    "fulfilledOn": "Fournie le {date}",
     "keepOpen": "Gardez cette page ouverte pendant le téléversement.",
     "requested": "Demandés par votre agence",
+    "requestedLine": "Votre agence attend ces fichiers.",
     "uploadFor": "Téléverser pour cette demande",
     "empty": "Aucun fichier pour l’instant.",
     "former": "un ancien contact du client",

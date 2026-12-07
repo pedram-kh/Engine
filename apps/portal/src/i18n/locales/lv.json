@@ -44,7 +44,6 @@
       "title": "Kas gaida jūsu uzmanību",
       "qOpen": "Pabeidziet ievada anketu",
       "qCheck": "Pārbaudiet atbildes un nosūtiet tās aģentūrai",
-      "approvals": "{count} gaida jūsu apstiprinājumu",
       "review": "Pārskatīt",
       "kickoff": "Rezervējiet sākuma zvanu",
       "kickoffBody": "Izvēlieties laiku, kas der jums un aģentūrai.",
@@ -53,7 +52,8 @@
       "nothingBody": "Kad aģentūrai kaut kas būs vajadzīgs no jums, tas parādīsies šeit.",
       "request": "Jūsu aģentūra lūdz: {title}",
       "requestBody": "Nosūtiet failu, kad tas būs gatavs.",
-      "upload": "Augšupielādēt failu"
+      "upload": "Augšupielādēt failu",
+      "wave": "Apstipriniet {count} vienumu: {wave} | Apstipriniet {count} vienumus: {wave}"
     }
   },
   "unavailable": {
@@ -249,8 +249,16 @@
     "title": "Faili",
     "intro": "Faili, ko jūs un jūsu kolēģi nosūtījāt savai aģentūrai.",
     "upload": "Augšupielādēt failus",
+    "otherTitle": "Sūtiet citus failus",
+    "otherLine": "Viss pārējais, ko vēlaties nodot aģentūrai.",
+    "sentTitle": "Nosūtītie faili",
+    "noteLabel": "Pievienojiet piezīmi savai aģentūrai",
+    "fulfilledTitle": "Izpildīti",
+    "addAnother": "Pievienot vēl vienu failu",
+    "fulfilledOn": "Izpildīts {date}",
     "keepOpen": "Augšupielādes laikā turiet šo lapu atvērtu.",
     "requested": "Pieprasījusi jūsu aģentūra",
+    "requestedLine": "Jūsu aģentūra gaida šos failus.",
     "uploadFor": "Augšupielādēt šim pieprasījumam",
     "empty": "Failu vēl nav.",
     "former": "bijusī klienta kontaktpersona",

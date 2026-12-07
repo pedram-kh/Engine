@@ -44,7 +44,6 @@
       "title": "Mitä sinulta odotetaan",
       "qOpen": "Täytä perehdytyskysely loppuun",
       "qCheck": "Tarkista vastauksesi ja lähetä ne toimistollesi",
-      "approvals": "{count} odottaa hyväksyntääsi",
       "review": "Tarkista",
       "kickoff": "Varaa aloituspuhelu",
       "kickoffBody": "Valitse aika, joka sopii sinulle ja toimistollesi.",
@@ -53,7 +52,8 @@
       "nothingBody": "Kun toimistosi tarvitsee jotain sinulta, se näkyy tässä.",
       "request": "Toimistosi pyytää: {title}",
       "requestBody": "Lähetä tiedosto, kun se on valmis.",
-      "upload": "Lataa tiedosto"
+      "upload": "Lataa tiedosto",
+      "wave": "Hyväksy {count} kohde: {wave} | Hyväksy {count} kohdetta: {wave}"
     }
   },
   "unavailable": {
@@ -249,8 +249,16 @@
     "title": "Tiedostot",
     "intro": "Tiedostot, jotka sinä ja kollegasi olette lähettäneet toimistollenne.",
     "upload": "Lataa tiedostoja",
+    "otherTitle": "Lähetä muita tiedostoja",
+    "otherLine": "Kaikki muu, minkä haluat toimistosi saavan.",
+    "sentTitle": "Lähetetyt tiedostot",
+    "noteLabel": "Lisää viesti toimistollesi",
+    "fulfilledTitle": "Toimitetut",
+    "addAnother": "Lisää toinen tiedosto",
+    "fulfilledOn": "Toimitettu {date}",
     "keepOpen": "Pidä tämä sivu auki latauksen ajan.",
     "requested": "Toimistosi pyytämät",
+    "requestedLine": "Toimistosi odottaa näitä tiedostoja.",
     "uploadFor": "Lataa tätä pyyntöä varten",
     "empty": "Ei vielä tiedostoja.",
     "former": "entinen asiakasyhteyshenkilö",

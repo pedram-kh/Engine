@@ -44,7 +44,6 @@
       "title": "Mis vajab teie tähelepanu",
       "qOpen": "Lõpetage sisseelamise küsimustik",
       "qCheck": "Vaadake vastused üle ja saatke need oma agentuurile",
-      "approvals": "{count} ootab teie kinnitust",
       "review": "Vaata üle",
       "kickoff": "Broneerige avakõne",
       "kickoffBody": "Valige aeg, mis sobib teile ja teie agentuurile.",
@@ -53,7 +52,8 @@
       "nothingBody": "Kui teie agentuur vajab teilt midagi, ilmub see siia.",
       "request": "Teie agentuur palub: {title}",
       "requestBody": "Saatke fail, kui see teil olemas on.",
-      "upload": "Laadi fail üles"
+      "upload": "Laadi fail üles",
+      "wave": "Kinnitage {count} üksus kohas {wave} | Kinnitage {count} üksust kohas {wave}"
     }
   },
   "unavailable": {
@@ -249,8 +249,16 @@
     "title": "Failid",
     "intro": "Failid, mille teie ja teie kolleegid oma agentuurile saatsite.",
     "upload": "Laadi failid üles",
+    "otherTitle": "Saatke muid faile",
+    "otherLine": "Kõik muu, mida soovite agentuurile anda.",
+    "sentTitle": "Saadetud failid",
+    "noteLabel": "Lisage agentuurile märkus",
+    "fulfilledTitle": "Täidetud",
+    "addAnother": "Lisa veel üks fail",
+    "fulfilledOn": "Täidetud {date}",
     "keepOpen": "Hoidke see leht üleslaadimise ajal avatuna.",
     "requested": "Teie agentuuri palutud",
+    "requestedLine": "Teie agentuur ootab neid faile.",
     "uploadFor": "Laadi üles selle palve jaoks",
     "empty": "Faile veel pole.",
     "former": "endine kliendi kontakt",

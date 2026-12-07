@@ -44,7 +44,6 @@
       "title": "Kas laukia jūsų",
       "qOpen": "Užbaikite įvadinę anketą",
       "qCheck": "Peržiūrėkite atsakymus ir išsiųskite juos agentūrai",
-      "approvals": "{count} laukia jūsų patvirtinimo",
       "review": "Peržiūrėti",
       "kickoff": "Užsisakykite pradžios skambutį",
       "kickoffBody": "Pasirinkite laiką, tinkantį jums ir agentūrai.",
@@ -53,7 +52,8 @@
       "nothingBody": "Kai agentūrai ko nors prireiks, tai bus rodoma čia.",
       "request": "Jūsų agentūra prašo: {title}",
       "requestBody": "Atsiųskite failą, kai jį turėsite.",
-      "upload": "Įkelti failą"
+      "upload": "Įkelti failą",
+      "wave": "Patvirtinkite {count} elementą: {wave} | Patvirtinkite {count} elementus: {wave}"
     }
   },
   "unavailable": {
@@ -249,8 +249,16 @@
     "title": "Failai",
     "intro": "Failai, kuriuos jūs ir jūsų kolegos išsiuntėte savo agentūrai.",
     "upload": "Įkelti failus",
+    "otherTitle": "Siųskite kitus failus",
+    "otherLine": "Bet kas kita, ką norite perduoti agentūrai.",
+    "sentTitle": "Išsiųsti failai",
+    "noteLabel": "Pridėkite pastabą savo agentūrai",
+    "fulfilledTitle": "Įvykdyta",
+    "addAnother": "Pridėti dar vieną failą",
+    "fulfilledOn": "Įvykdyta {date}",
     "keepOpen": "Įkeldami palikite šį puslapį atvirą.",
     "requested": "Paprašė jūsų agentūra",
+    "requestedLine": "Jūsų agentūra laukia šių failų.",
     "uploadFor": "Įkelti šiam prašymui",
     "empty": "Failų dar nėra.",
     "former": "buvęs kliento kontaktas",

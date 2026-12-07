@@ -44,7 +44,6 @@
       "title": "Co wymaga Twojej uwagi",
       "qOpen": "Dokończ kwestionariusz wdrożeniowy",
       "qCheck": "Sprawdź odpowiedzi i wyślij je do agencji",
-      "approvals": "{count} czeka na Twoją akceptację",
       "review": "Przejrzyj",
       "kickoff": "Zarezerwuj rozmowę startową",
       "kickoffBody": "Wybierz termin, który pasuje Tobie i agencji.",
@@ -53,7 +52,8 @@
       "nothingBody": "Gdy agencja będzie czegoś od Ciebie potrzebować, pojawi się to tutaj.",
       "request": "Twoja agencja prosi o: {title}",
       "requestBody": "Wyślij plik, gdy go będziesz mieć.",
-      "upload": "Prześlij plik"
+      "upload": "Prześlij plik",
+      "wave": "Zatwierdź {count} element w {wave} | Zatwierdź {count} elementów w {wave}"
     }
   },
   "unavailable": {
@@ -249,8 +249,16 @@
     "title": "Pliki",
     "intro": "Pliki, które Ty i Twoi współpracownicy wysłaliście swojej agencji.",
     "upload": "Prześlij pliki",
+    "otherTitle": "Wyślij inne pliki",
+    "otherLine": "Wszystko inne, co chcesz przekazać agencji.",
+    "sentTitle": "Wysłane pliki",
+    "noteLabel": "Dodaj notatkę dla agencji",
+    "fulfilledTitle": "Zrealizowane",
+    "addAnother": "Dodaj kolejny plik",
+    "fulfilledOn": "Zrealizowano {date}",
     "keepOpen": "Podczas przesyłania nie zamykaj tej strony.",
     "requested": "Poproszone przez Twoją agencję",
+    "requestedLine": "Twoja agencja czeka na te pliki.",
     "uploadFor": "Prześlij do tej prośby",
     "empty": "Nie ma jeszcze plików.",
     "former": "dawna osoba kontaktowa klienta",

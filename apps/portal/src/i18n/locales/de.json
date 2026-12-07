@@ -44,7 +44,6 @@
       "title": "Was von Ihnen gebraucht wird",
       "qOpen": "Den Onboarding-Fragebogen abschließen",
       "qCheck": "Antworten prüfen und an Ihre Agentur senden",
-      "approvals": "{count} warten auf Ihre Freigabe",
       "review": "Ansehen",
       "kickoff": "Termin für das Kick-off-Gespräch buchen",
       "kickoffBody": "Wählen Sie eine Zeit, die Ihnen und Ihrer Agentur passt.",
@@ -53,7 +52,8 @@
       "nothingBody": "Wenn Ihre Agentur etwas von Ihnen braucht, erscheint es hier.",
       "request": "Ihre Agentur bittet um: {title}",
       "requestBody": "Schicken Sie die Datei, sobald Sie sie haben.",
-      "upload": "Datei hochladen"
+      "upload": "Datei hochladen",
+      "wave": "{count} Element in {wave} freigeben | {count} Elemente in {wave} freigeben"
     }
   },
   "unavailable": {
@@ -249,8 +249,16 @@
     "title": "Dateien",
     "intro": "Dateien, die Sie und Ihre Kolleginnen und Kollegen an Ihre Agentur geschickt haben.",
     "upload": "Dateien hochladen",
+    "otherTitle": "Weitere Dateien senden",
+    "otherLine": "Alles andere, was Ihre Agentur haben soll.",
+    "sentTitle": "Gesendete Dateien",
+    "noteLabel": "Notiz für Ihre Agentur hinzufügen",
+    "fulfilledTitle": "Erledigt",
+    "addAnother": "Weitere Datei hinzufügen",
+    "fulfilledOn": "Erledigt am {date}",
     "keepOpen": "Lassen Sie diese Seite beim Hochladen geöffnet.",
     "requested": "Von Ihrer Agentur angefordert",
+    "requestedLine": "Ihre Agentur wartet auf diese Dateien.",
     "uploadFor": "Für diese Anfrage hochladen",
     "empty": "Noch keine Dateien.",
     "former": "ein früherer Kundenkontakt",

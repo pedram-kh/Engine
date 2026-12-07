@@ -80,7 +80,8 @@ function sectionsOf(id: string): Record<SectionKey, CvHeaderSection | undefined>
 interface Need {
   key: string
   title: string
-  body: string
+  /** The sub-line; none for a task whose title already says it all (the wave task). */
+  body: string | null
   action: string
   go: () => void
 }
@@ -112,8 +113,9 @@ const needs = computed<Need[]>(() => {
     if (w.awaiting > 0)
       out.push({
         key: `wave-${w.id}`,
-        title: w.name,
-        body: t('home.needs.approvals', { count: w.awaiting }),
+        // A task, and it reads as one: "Approve 3 items in <wave>" (the wave's own card stays in "Shared with you").
+        title: t('home.needs.wave', { count: w.awaiting, wave: w.name }, w.awaiting),
+        body: null,
         action: t('home.needs.review'),
         go: () => open(w.id),
       })
@@ -168,7 +170,7 @@ watch(locale, (l) => void registerClientViewMessages(target, l))
           <header class="portal-wave__head portal-wave__head--flat">
             <div>
               <h3 class="portal-wave__name">{{ n.title }}</h3>
-              <p class="portal-wave__meta">{{ n.body }}</p>
+              <p v-if="n.body !== null" class="portal-wave__meta">{{ n.body }}</p>
             </div>
             <v-btn variant="flat" color="primary" data-test="home-need-open" @click="n.go">{{
               n.action

@@ -44,7 +44,6 @@
       "title": "Ce are nevoie de atenția dvs.",
       "qOpen": "Finalizați chestionarul de integrare",
       "qCheck": "Verificați răspunsurile și trimiteți-le agenției",
-      "approvals": "{count} așteaptă aprobarea dvs.",
       "review": "Revizuiește",
       "kickoff": "Rezervați apelul de lansare",
       "kickoffBody": "Alegeți o oră potrivită pentru dvs. și pentru agenție.",
@@ -53,7 +52,8 @@
       "nothingBody": "Când agenția va avea nevoie de ceva de la dvs., va apărea aici.",
       "request": "Agenția dumneavoastră a cerut: {title}",
       "requestBody": "Trimiteți fișierul când îl aveți.",
-      "upload": "Încarcă un fișier"
+      "upload": "Încarcă un fișier",
+      "wave": "Aprobați {count} element în {wave} | Aprobați {count} elemente în {wave}"
     }
   },
   "unavailable": {
@@ -249,8 +249,16 @@
     "title": "Fișiere",
     "intro": "Fișierele pe care dumneavoastră și colegii ați trimis agenției.",
     "upload": "Încarcă fișiere",
+    "otherTitle": "Trimiteți alte fișiere",
+    "otherLine": "Orice altceva doriți să aibă agenția dumneavoastră.",
+    "sentTitle": "Fișiere trimise",
+    "noteLabel": "Adăugați o notă pentru agenția dumneavoastră",
+    "fulfilledTitle": "Îndeplinite",
+    "addAnother": "Adăugați încă un fișier",
+    "fulfilledOn": "Îndeplinită la {date}",
     "keepOpen": "Țineți această pagină deschisă cât timp se încarcă.",
     "requested": "Cerute de agenția dumneavoastră",
+    "requestedLine": "Agenția dumneavoastră așteaptă aceste fișiere.",
     "uploadFor": "Încarcă pentru această cerere",
     "empty": "Încă nu există fișiere.",
     "former": "un fost contact al clientului",

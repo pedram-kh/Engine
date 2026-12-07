@@ -44,7 +44,6 @@
       "title": "O que precisa da sua atenção",
       "qOpen": "Conclua o questionário de integração",
       "qCheck": "Reveja as suas respostas e envie-as à sua agência",
-      "approvals": "{count} à espera da sua aprovação",
       "review": "Rever",
       "kickoff": "Marque a sua chamada de arranque",
       "kickoffBody": "Escolha uma hora que sirva a si e à sua agência.",
@@ -53,7 +52,8 @@
       "nothingBody": "Quando a sua agência precisar de algo, aparecerá aqui.",
       "request": "A sua agência pediu: {title}",
       "requestBody": "Envie o ficheiro quando o tiver.",
-      "upload": "Carregar um ficheiro"
+      "upload": "Carregar um ficheiro",
+      "wave": "Aprovar {count} item em {wave} | Aprovar {count} itens em {wave}"
     }
   },
   "unavailable": {
@@ -249,8 +249,16 @@
     "title": "Ficheiros",
     "intro": "Ficheiros que você e os seus colegas enviaram à sua agência.",
     "upload": "Carregar ficheiros",
+    "otherTitle": "Enviar outros ficheiros",
+    "otherLine": "Qualquer outra coisa que queira que a sua agência tenha.",
+    "sentTitle": "Ficheiros enviados",
+    "noteLabel": "Adicionar uma nota para a sua agência",
+    "fulfilledTitle": "Cumpridos",
+    "addAnother": "Adicionar outro ficheiro",
+    "fulfilledOn": "Cumprido em {date}",
     "keepOpen": "Mantenha esta página aberta durante o carregamento.",
     "requested": "Pedidos pela sua agência",
+    "requestedLine": "A sua agência está à espera destes ficheiros.",
     "uploadFor": "Carregar para este pedido",
     "empty": "Ainda não há ficheiros.",
     "former": "um antigo contacto do cliente",

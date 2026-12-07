@@ -44,7 +44,6 @@
       "title": "Co vyžaduje vaši pozornost",
       "qOpen": "Dokončete úvodní dotazník",
       "qCheck": "Zkontrolujte své odpovědi a pošlete je agentuře",
-      "approvals": "Čeká na schválení: {count}",
       "review": "Zkontrolovat",
       "kickoff": "Rezervujte si úvodní hovor",
       "kickoffBody": "Vyberte čas, který vyhovuje vám i agentuře.",
@@ -53,7 +52,8 @@
       "nothingBody": "Když bude agentura od vás něco potřebovat, objeví se to tady.",
       "request": "Vaše agentura žádá: {title}",
       "requestBody": "Pošlete soubor, až ho budete mít.",
-      "upload": "Nahrát soubor"
+      "upload": "Nahrát soubor",
+      "wave": "Schválit {count} položku v {wave} | Schválit {count} položek v {wave}"
     }
   },
   "unavailable": {
@@ -249,8 +249,16 @@
     "title": "Soubory",
     "intro": "Soubory, které jste vy a vaši kolegové poslali své agentuře.",
     "upload": "Nahrát soubory",
+    "otherTitle": "Poslat další soubory",
+    "otherLine": "Cokoli dalšího, co chcete předat agentuře.",
+    "sentTitle": "Odeslané soubory",
+    "noteLabel": "Přidat poznámku pro agenturu",
+    "fulfilledTitle": "Splněno",
+    "addAnother": "Přidat další soubor",
+    "fulfilledOn": "Splněno {date}",
     "keepOpen": "Během nahrávání nechte tuto stránku otevřenou.",
     "requested": "Vyžádáno vaší agenturou",
+    "requestedLine": "Vaše agentura čeká na tyto soubory.",
     "uploadFor": "Nahrát k tomuto požadavku",
     "empty": "Zatím žádné soubory.",
     "former": "bývalý klientský kontakt",

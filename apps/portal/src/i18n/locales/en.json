@@ -44,7 +44,6 @@
       "title": "What needs you",
       "qOpen": "Finish the onboarding questionnaire",
       "qCheck": "Check your answers and send them to your agency",
-      "approvals": "{count} waiting for your approval",
       "review": "Review",
       "kickoff": "Book your kick-off call",
       "kickoffBody": "Pick a time that suits you and your agency.",
@@ -53,7 +52,8 @@
       "nothingBody": "When your agency needs something from you, it will show here.",
       "request": "Your agency asked for: {title}",
       "requestBody": "Send the file when you have it.",
-      "upload": "Upload a file"
+      "upload": "Upload a file",
+      "wave": "Approve {count} item in {wave} | Approve {count} items in {wave}"
     }
   },
   "unavailable": {
@@ -249,8 +249,16 @@
     "title": "Files",
     "intro": "Files you and your colleagues have sent to your agency.",
     "upload": "Upload files",
+    "otherTitle": "Send other files",
+    "otherLine": "Anything else you want your agency to have.",
+    "sentTitle": "Sent files",
+    "noteLabel": "Add a note for your agency",
+    "fulfilledTitle": "Fulfilled",
+    "addAnother": "Add another file",
+    "fulfilledOn": "Fulfilled on {date}",
     "keepOpen": "Keep this page open while uploading.",
     "requested": "Requested by your agency",
+    "requestedLine": "Your agency is waiting for these files.",
     "uploadFor": "Upload for this request",
     "empty": "No files yet.",
     "former": "a former client contact",

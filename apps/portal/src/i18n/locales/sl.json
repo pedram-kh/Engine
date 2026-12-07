@@ -44,7 +44,6 @@
       "title": "Kaj potrebuje vašo pozornost",
       "qOpen": "Dokončajte uvodni vprašalnik",
       "qCheck": "Preglejte odgovore in jih pošljite agenciji",
-      "approvals": "Čaka na vašo potrditev: {count}",
       "review": "Preglej",
       "kickoff": "Rezervirajte uvodni klic",
       "kickoffBody": "Izberite čas, ki ustreza vam in agenciji.",
@@ -53,7 +52,8 @@
       "nothingBody": "Ko bo agencija od vas kaj potrebovala, se bo to prikazalo tukaj.",
       "request": "Vaša agencija prosi za: {title}",
       "requestBody": "Pošljite datoteko, ko jo imate.",
-      "upload": "Naloži datoteko"
+      "upload": "Naloži datoteko",
+      "wave": "Odobri {count} element v {wave} | Odobri {count} elementov v {wave}"
     }
   },
   "unavailable": {
@@ -249,8 +249,16 @@
     "title": "Datoteke",
     "intro": "Datoteke, ki ste jih vi in vaši sodelavci poslali svoji agenciji.",
     "upload": "Naloži datoteke",
+    "otherTitle": "Pošljite druge datoteke",
+    "otherLine": "Vse drugo, kar želite, da ima vaša agencija.",
+    "sentTitle": "Poslane datoteke",
+    "noteLabel": "Dodajte opombo za svojo agencijo",
+    "fulfilledTitle": "Izpolnjeno",
+    "addAnother": "Dodaj še eno datoteko",
+    "fulfilledOn": "Izpolnjeno {date}",
     "keepOpen": "Med nalaganjem naj bo ta stran odprta.",
     "requested": "Zahtevala vaša agencija",
+    "requestedLine": "Vaša agencija čaka na te datoteke.",
     "uploadFor": "Naloži za to zahtevo",
     "empty": "Datotek še ni.",
     "former": "nekdanji kontakt stranke",
