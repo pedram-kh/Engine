@@ -126,6 +126,29 @@ it('the clean-up removes every row and object of this chunk and leaves the PL-6X
     expect(DB::table('brand_questionnaires')->count())->toBe(0);
 });
 
+it('B4: the sign-in table names EVERY person (agency, platform, creators, clients) with the portal link of each client brand, and no password', function (): void {
+    $file = sys_get_temp_dir().'/pl6x2-addresses-'.bin2hex(random_bytes(4)).'.txt';
+    $password = 'typed-by-the-operator-1';
+    $this->artisan('walk:seed-pl6x2', ['password' => $password, '--addresses' => $file])->assertSuccessful();
+    $text = (string) file_get_contents($file);
+    @unlink($file);
+
+    // every user of the walk domains and every client person is in the file, by e-mail address
+    $emails = DB::table('users')->where(fn ($q) => $q->where('email', 'like', '%@pl32-walk.local')->orWhere('email', 'like', '%@pl32-walk-b.local'))->pluck('email')
+        ->merge(DB::table('client_people')->pluck('email'));
+    expect($emails->count())->toBeGreaterThan(15);
+    foreach ($emails as $email) {
+        expect($text)->toContain((string) $email);
+    }
+    // Ines, with the portal link of HER brand (the other agency's)
+    $key = (string) DB::table('brand_portals')->where('brand_id', (int) DB::table('client_people')->where('email_normalized', Pl42WalkSeeder::INES)->value('brand_id'))->value('public_key');
+    $ines = collect(explode("\n", $text))->first(fn (string $l): bool => str_contains($l, Pl42WalkSeeder::INES));
+    expect($ines)->toContain('Ines Client')->and($ines)->toContain('/b/'.$key);
+    // the brand nobody is invited to has its link too; the password is nowhere
+    expect($text)->toContain('Quiet Brand')->and($text)->toContain('DATABASE: ');
+    expect(str_contains($text, $password))->toBeFalse()->and(str_contains($text, Pl32WalkSeeder::PASSWORD))->toBeFalse();
+});
+
 it('refuses the databases named catalyst and catalyst_demo', function (): void {
     $source = (string) file_get_contents(base_path('database/seeders/Pl6x2WalkSeeder.php')).(string) file_get_contents(base_path('database/seeders/Pl6x2WalkCleanupSeeder.php')).(string) file_get_contents(base_path('app/Console/Commands/SeedWalkPl6x2.php'));
     expect(substr_count($source, "['catalyst', 'catalyst_demo']"))->toBe(3);
