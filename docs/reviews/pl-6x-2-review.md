@@ -162,7 +162,7 @@ Pest, one folder at a time, foreground, clean environment, PHP memory 1 GB. Labe
 | LockProofs                     | 54 skipped (PostgreSQL only)                                                                                                                                                                                                       | 54 passed             |
 | tests/Unit                     | 223 passed                                                                                                                                                                                                                         | 223 passed            |
 
-The Strategy sqlite folder was not run again whole after the one-line fix (only the test file, 6 passed); the PostgreSQL Strategy run already included the fixed file? No: the PostgreSQL run came after the fix and passed. The failure was found by the first sqlite run, the fix is the test's list, the red was seen before the fix and green after.
+The Strategy folder on sqlite was not run again whole after the one-line fix to the test's list: only that test file was run again (6 passed). The PostgreSQL 16 Strategy run came after the fix and passed whole. The red was seen before the fix and the green after it.
 
 Static: Pint whole project passed; Larastan whole project: first run 2 errors in the new seeder test (`property.nonObject`), fixed by reading the two columns with `value()` instead of an object, then **No errors**; vue-tsc main, admin and portal exit 0; ESLint (`pnpm lint:frontend`: main, admin, packages) exit 0 with 14 existing warnings (`vue/one-component-per-file`) and portal ESLint exit 0; Prettier `--check .` exit 0.
 
