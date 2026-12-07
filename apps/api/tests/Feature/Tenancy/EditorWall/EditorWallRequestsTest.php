@@ -217,8 +217,15 @@ it('refuses an editor as the owner of agency work (a creator relationship); staf
 
 it('the second layer: a route put on the allow-list by mistake still refuses an editor in its policy; staff passes', function (string $module, string $name): void {
     $w = pl71Requests();
+    AgencyCreatorRelation::factory()->create(['agency_id' => $w['agency']->id, 'creator_id' => $w['creatorRow']->id]);
     app(EditorWall::class)->withExtra($name);
-    $url = $w['urls'][$module];
+    $a = "/api/v1/agencies/{$w['agency']->ulid}";
+    $url = match ($module) {
+        'AgencyFiles' => "{$a}/files/{$w['file']->ulid}",
+        'CreatorRelations' => "{$a}/creators",
+        'CreatorDetail' => "{$a}/creators/{$w['creatorRow']->ulid}",
+        default => $w['urls'][$module],
+    };
 
     expect(pl71Get($w['staff'], $url)->status())->toBe(200);
     $asEditor = pl71Get($w['editor'], $url);
@@ -230,6 +237,9 @@ it('the second layer: a route put on the allow-list by mistake still refuses an 
     ['Waves', 'waves.show'],
     ['Strategy', 'waves.strategy.show'],
     ['Portal', 'client-access.index'],
+    ['AgencyFiles', 'agencies.files.show'],
+    ['CreatorRelations', 'agencies.creators.index'],
+    ['CreatorDetail', 'agencies.creators.show'],
 ]);
 
 it('the allow-list lets a listed route through the wall (the mechanism\'s positive control): the members list becomes reachable', function (): void {
