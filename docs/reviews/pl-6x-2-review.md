@@ -110,3 +110,21 @@ Break-reverts done (red, then green): g2b header gate; brand wall on Team list; 
 Not done in 2A: the invitation mail (P01) was NOT checked in the mail catcher at desktop and phone width (needs the Part 3 stack). Figma frames were NOT read; the screens follow the plan text. Not run: Pest on PG16 for this part. Strings in 24 locales are machine-written.
 
 Parts 2B, 3 and 4 were NOT started.
+
+### Stage 2, Part 2B record (Files and file requests; commit `5d9b8081`)
+
+Built behind `client_onboarding_enabled`. Portal: a `Files` tab (after Strategy & scripts, before Team), `FilesPage.vue` (open requests on top with "Upload for this request"; "Upload files" with the types, 300 MB and "Keep this page open while uploading"; progress per upload, Retry, Cancel; the list with name, size, uploader or "a former client contact", date; Download in the same tab; Remove for the uploader, asked first), Home shows each open request as an item that opens Files with that request chosen. **One uploader, not three:** `upload.ts` now has `uploadWith(memory, backend, file, ...)`; the questionnaire and the Files page each hand it their four calls (`filesApi.ts` for Files). Resume works as before (a remembered upload of the same name and size is asked which parts the store holds). Agency: `BrandFileRequestsPanel.vue` inside the Client files card (zero-or-one `v-for` on `features.client_onboarding`): "Request a file" (short title, 120 characters) for admin and manager, the list with Open / Fulfilled (with the file name and who sent it) / Withdrawn, Withdraw on open ones; staff see the list only. The three agency bell rows already go to the brand page (`brand_ulid` is in each row): pinned by `clientTeamFilesDestination.spec.ts`.
+
+Strings: 21 portal keys and 21 agency keys in 24 locales, **machine-written** (no native reader yet); a new `fileRequestsKeys.spec.ts` pins keys, placeholders, no plural pipes and no English copy (Dutch "Open" is the same word, listed by hand).
+
+Checks (clean shell): Vitest `apps/portal` unit 168 passed (17 files; 2 workers); `apps/main` brands 136, notifications 479, core/i18n 352 passed; vue-tsc and ESLint 0 on portal and main; Prettier clean on portal. Pest, SQLite in memory: `Pl6x2RequestsTest` + `Pl6x2FilesTest` 30 passed.
+
+Break-reverts (red, then restored and green):
+
+- Role gate on Request a file: UI `v-if="canManage"` made `true` (2 places): `role gate` test red. API: `ClientAccessPolicy::manage` made `return true`: `Pl6x2RequestsTest` "roles" red (staff got 201 instead of 403).
+- Brand wall on Files: the brand condition removed from the visible-files query (outer `where('brand_id')` AND the one in the sent-by-the-brand sub-query): "another brand's person sees none of it" red. **Honest note:** removing only the outer `where('brand_id')` stayed green, because the sub-queries already carry the brand; the wall has two layers.
+- Upload refusals: the 300 MB check removed from `precheck` and the `too_many_open_uploads` mapping removed: both new tests red. Flag-off node on the agency page (`[1]` instead of `[]`): red.
+
+### Stage 2, Part 2A remainder record
+
+Break-reverts of 2A (red, then green): `Next: <name>` replaced by the generic label (red: heading/Next test); Thanks "Go to portal home" wired to the wrong event (red: Thanks test); the Edit button on Check your answers made a no-op (red: Check your answers test). The brand wall on Home: removing the brand from `openFor` (open requests) turned `Pl6x2HomeTest` "open file requests of THEIR brand only" red. **Not red:** removing the brand condition from the wave lookup in `PortalHomeController` alone stayed green (the wave list already comes brand-scoped from the view; that line is a second layer, not the only one). Pest on **PostgreSQL 16** (`pl6x2a_test`, port 5442, serial, clean shell): `tests/Feature/Modules/Portal` (includes `Pl6x2`) **347 passed (9156 assertions)**, 691 s; `tests/Feature/Modules/Brands` **93 passed (402 assertions)**.
