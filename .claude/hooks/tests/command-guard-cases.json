@@ -1,0 +1,29 @@
+[
+  ["block", "cat /private/tmp/claude-501/s/157462050128/scratchpad/guardtest/.env"],
+  ["block", "grep -r dummy /private/tmp/claude-501/s/157462050128/scratchpad/guardtest/.env"],
+  [
+    "block",
+    "python3 -c \"print(open('/private/tmp/claude-501/s/157462050128/scratchpad/guardtest/.env').read())\""
+  ],
+  ["block", "cat apps/api/.env"],
+  ["block", "cat .env"],
+  ["block", "head -1 .env.local"],
+  ["block", "cat apps/main/.env.native-staging.local"],
+  ["block", "cat apps/main/.env.native-production"],
+  ["block", "source ./.env && echo ok"],
+  ["block", "ls ~/secrets"],
+  ["block", "cat $HOME/secrets/key.txt"],
+  ["block", "cat \"/Users/pedram/secrets/x\""],
+  ["allow", "cat .env.example"],
+  ["allow", "cat apps/api/.env.example"],
+  ["allow", "cat apps/main/.env.native-development"],
+  ["allow", "node -e \"console.log(process.env.HOME)\""],
+  ["allow", "grep -rn import.meta.env apps/main/src | head"],
+  ["allow", "git status --short"],
+  ["allow", "ls docs/secrets-policy.md"],
+  ["ask", "git push origin pl"],
+  ["ask", "git -C /Users/pedram/Desktop/PROJECT/Catalyst-Engine push"],
+  ["ask", "cd repo && git   push --force-with-lease"],
+  ["ask", "GIT_TRACE=1 git push"],
+  ["ask", "sh -c 'git push'"]
+]
