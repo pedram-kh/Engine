@@ -131,6 +131,7 @@ Full text: `docs/PROJECT-WORKFLOW.md` §3, `docs/WORKING-PROCESS.md` §2, `docs/
 
 ## 6. Where the current state lives
 
+- `docs/PROJECT-WORKFLOW.md` §13 "Work streams, branches and servers": AH work on `main` and production; PL work on `pl` and staging.
 - `docs/runbooks/deploy-log.md`, "WHERE WE ARE": what each branch and server runs.
 - `docs/reviews/production-line-sprints.md`: what each PL sprint built, rulings, merge checklist.
 - `docs/reviews/RESUMPTION-TEMPLATE.md` Part 2: a pointer summary, refreshed at session close.

@@ -244,7 +244,7 @@ public $withinTransaction = false;
 2. **Migrations are idempotent.** Running twice doesn't break.
 3. **No destructive change in a single migration with its replacement.** No "drop column X, add column Y" in one file.
 4. **Long-running migrations are queued.** Not blocking deploys.
-5. **No `truncate`, no `dropIfExists`, no `delete from` in production migrations.** Data destruction goes through dedicated scripts with explicit approvals.
+5. **No `truncate` and no `delete from` in any migration. `dropIfExists` is allowed only in a migration's `down()` step** (the inverse of a `create` in `up()`), never in `up()`. Data destruction goes through dedicated scripts with explicit approvals. (ruled 2026-12-07, replaces the earlier text)
 6. **Foreign keys use explicit `ON DELETE` behavior.** `cascadeOnDelete()`, `restrictOnDelete()`, `nullOnDelete()`. Default behavior is forbidden.
 7. **Migrations are reviewed before merge** even on solo workflow — they get a separate self-review pass.
 8. **Migration file names are descriptive.** `2026_05_01_120000_add_priority_to_campaigns_table.php`, not `2026_05_01_120000_update_campaigns.php`.
@@ -284,9 +284,10 @@ When in doubt, choose the multi-deploy path.
 
 ### 5.2 Staging
 
-- CI runs migrations against staging on every deploy to staging.
-- Migrations are tested against a recent snapshot of production data, not just empty staging tables.
-- Failure on staging blocks production deploy.
+- Staging holds **no copy of production data** (deploy log, "RULES FOR STAGING"). (ruled 2026-12-07, replaces the earlier text)
+- Migrations of the Production Line (PL) are rehearsed **up, down, up on throwaway PostgreSQL 16 and 17** databases before they are pushed, with the locks recorded (`tests/Support/pl_migration_rehearsal.php`, listed in `tests/Support/pl_migrations.txt`), instead of a test against a production snapshot.
+- Staging runs the migrations when branch `pl` is deployed there; failure on staging blocks any later production deploy.
+- The earlier text said migrations were tested on staging against a recent snapshot of production data; that is not done and is not allowed.
 
 ### 5.3 Production
 

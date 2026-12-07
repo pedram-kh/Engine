@@ -670,10 +670,10 @@ Test file structure mirrors source: `tests/Feature/Modules/Campaigns/CreateCampa
 
 ### 5.1 Branching
 
-- Trunk-based with short-lived feature branches.
-- `main` is always deployable.
-- Feature branches: `feat/<short-description>`. Bug fixes: `fix/<short-description>`. Chores: `chore/...`.
-- Merge to `main` via PR. Squash merge by default. Linear history.
+- **Two long-lived branches: `main` (production, ad-hoc work) and `pl` (the Production Line sprints, staging).** See `PROJECT-WORKFLOW.md` §12 and "Work streams, branches and servers". (ruled 2026-12-07, replaces the earlier text)
+- Work is committed on the branch it belongs to and **pushed directly, only on Pedram's word**. No feature branches and no pull requests are in use.
+- `main` is merged into `pl` regularly; `pl` is merged into `main` only on Pedram's decision.
+- The earlier text (trunk-based with short-lived feature branches, merge to `main` via a squash-merged PR) is replaced.
 
 ### 5.2 Commits
 
@@ -693,6 +693,8 @@ Types: `feat`, `fix`, `chore`, `docs`, `test`, `refactor`, `perf`, `style`, `bui
 Scope is the module name when applicable.
 
 ### 5.3 Pull requests
+
+**Not in use (ruled 2026-12-07):** work is pushed directly to `main` or `pl` on Pedram's word (§5.1). The text below is kept for the day pull requests are used again.
 
 Every PR:
 

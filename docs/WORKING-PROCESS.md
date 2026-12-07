@@ -127,14 +127,12 @@ Every batch close-out demands **evidence, not assertion**:
   nothing; this has caught real false-greens.
 - **§5.34 negative cases:** every gate gets its disjoint-and-complete negative
   set (each case eligible in every respect except one).
-- **Full-suite gates before every push** — full backend Pest (serial,
-  `-d memory_limit=2G`), full Vitest on touched SPAs, api-client, vue-tsc,
-  ESLint, Pint `--all`, PHPStan, locale parity. Scoped runs are for sub-step
-  green only; the full board has caught what scoped runs missed (PHPStan
-  cross-module, stale fixtures).
-- **Full Playwright E2E before every push that touches an E2E-traversed
-  surface** — dev stack down, isolated E2E DB, restart + health-check after.
-  The "surely it still passes" presumption has been proven wrong twice.
+- **Full suites are never run locally; CI is the full run.** Locally: targeted
+  files and folders, one at a time, and the folders named in §4.1 before a
+  push. See §4.1 for the rules. (ruled 2026-12-07, replaces the earlier text)
+  The earlier text required full backend Pest, full Vitest and full Playwright
+  locally before every push; full-board runs froze the machine twice, and §4.1
+  replaced that.
 - **Real-rendering mailable tests (§5.3)** for every mailable — subject + body
   per locale, plus the queued-locale assertion. Pin emitted URL shapes so
   links can't silently drift.
@@ -336,7 +334,7 @@ violation Pedram can call out.
   `<branch>` = `main` or `pl`).
 - **Two branches (`PROJECT-WORKFLOW.md` §12).** `main` is production: fixes to
   the live product and AH work go there. `pl` holds the Production Line
-  sprints (PL-1 to PL-9); chunks are `PL-<sprint>.<n>`. Check `git branch
+  sprints (PL-1 to PL-10 plus PL-6X; (ruled 2026-12-07, replaces the earlier text)); chunks are `PL-<sprint>.<n>`. Check `git branch
 --show-current` before every commit and every push; the HEAD SHA you state at
   the start of a thread is the SHA of the branch you are on, with the branch
   named. `main` is merged into `pl` at least weekly; `pl` goes into `main` only

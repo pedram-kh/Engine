@@ -483,9 +483,10 @@ Every endpoint has tests for:
 
 PR fails on any failure or coverage drop.
 
-### 9.2 On merge to main
+### 9.2 On push to `main` and `pl`; staging
 
-Same as PR + deploy to staging.
+CI (all jobs) runs on every push to `main` and to `pl`. **Staging runs branch `pl`, not `main`**; it is deployed by the colleague from the runbook, not by CI, and recorded in `docs/runbooks/deploy-log.md`. Production runs `main`. (ruled 2026-12-07, replaces the earlier text)
+The earlier text said "Same as PR + deploy to staging" on merge to `main`.
 
 ### 9.3 On staging deploy
 

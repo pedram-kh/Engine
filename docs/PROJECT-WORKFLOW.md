@@ -102,10 +102,12 @@ The merged review file:
 - Has a provenance line at the bottom recording dual authorship
 - Lists deferred items with explicit triggers (which sprint will pick them up)
 
-### Step 9 — Pedram drops the merged review into the repo and commits
+### Step 9 — The implementing agent commits the review file
+
+**The implementing agent writes and commits the review files** (review, break-reverts, rehearsal, design differences) in the chunk's close-out commit, and pushes only on Pedram's word. (ruled 2026-12-07, replaces the earlier text) The earlier text had Pedram drop the merged review into the repository and commit it.
 
 ```bash
-# Drop the file into docs/reviews/, then:
+# The implementing agent, in the close-out:
 git add docs/reviews/sprint-{N}-chunk-{M}-review.md
 git commit -m "docs(reviews): close sprint {N} chunk {M} review (final merged version)"
 git push origin <branch>   # `main` for work on the live product, `pl` for Production Line chunks (§12)
@@ -621,8 +623,25 @@ This document is the glue between all of those.
 Since 2026-11-17 there are two long-lived branches. The full rulings are in `docs/reviews/production-line-sprints.md`; the short form:
 
 - **`main` is production.** Fixes and ad-hoc work on the live product (AH numbers) go on `main`, as before, with every rule in this document unchanged.
-- **`pl` holds the Production Line work** (sprints PL-1 to PL-9: Strategy & scripts, Video editing, Client portal). Chunks are named `PL-<sprint>.<n>`.
+- **`pl` holds the Production Line work** (sprints PL-1 to PL-10 plus PL-6X: Strategy & scripts, Video editing, Client portal, AI, translation and app releases; (ruled 2026-12-07, replaces the earlier text)). Chunks are named `PL-<sprint>.<n>`.
 - **`main` is merged into `pl` at least weekly**, so live fixes never drift away from the new work.
 - **`pl` is merged into `main` only at a sprint boundary, on Pedram's word,** after one or more complete sprints, with every new feature flag OFF.
 - **CI runs on every push to `main` and to `pl`, all four jobs.** The CI-green rule (§5.41) applies to both.
 - **"Every push is to `main`" no longer holds.** Wherever a process document says "push", read "push to the branch the work belongs to". Nothing pushes without Pedram's word on either branch.
+
+---
+
+## 13. Work streams, branches and servers
+
+_Added 2026-12-07 (Pedram's ruling)._ There are two kinds of work, two long-lived branches and two servers.
+
+- **Ad-hoc changes (AH-…):** fixes and improvements to the live product. Built on `main`, deployed to **PRODUCTION**. Indexed in
+  `docs/reviews/adhoc-changes-log.md`. This kind of work continues whenever the live product needs it.
+- **Production-line sprints (PL-1 to PL-10, plus PL-6X):** the new product line. Built on `pl`, deployed to **STAGING** for testing.
+  Recorded in `docs/reviews/production-line-sprints.md`. This is the current work.
+- **PRODUCTION runs `main`. STAGING runs `pl`.**
+- **`main` is merged into `pl` regularly** (at least weekly when `main` has new commits), so `pl` always holds every live fix.
+- **`pl` is merged into `main` only on Pedram's decision;** that merge plus a production deploy from the runbook is how the production
+  line goes live. The merge checklists in `production-line-sprints.md` are its preparation.
+- **`docs/runbooks/deploy-log.md` is the one record** for production deploys, staging deploys and merges; "WHERE WE ARE" at its top shows
+  each branch and each server.
