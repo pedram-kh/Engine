@@ -446,14 +446,15 @@ test('Change dates: only the dates that changed are sent, and the creator sees "
   const [ctx, page] = await ctxFor(browser, admin, 1600)
   await openStep(page, oskar.market)
   await page.locator(`[data-test="creator-handoff-change-dates-${oskar.id}"]`).click()
-  // The date fields are read-only text with a calendar in a menu (PL-6.3, row 112): open it and pick another day (the 5th of the month shown).
+  // The date fields are read-only text with a calendar in a menu (PL-6.3, row 112): open it and pick another day: the 5th of the month shown, or the 6th when the seeded date already falls on the 5th (the seeded date moves with the day the run starts, so a fixed pick can equal it).
   const upload = page.locator('[data-test="handoff-date-upload"] input')
   await expect(upload).not.toHaveValue('')
   const before = await upload.inputValue()
+  const pick = /\b5,/.test(before) ? '6' : '5'
   await upload.click()
   await page
     .locator('.v-date-picker-month__day:not(.v-date-picker-month__day--adjacent) button')
-    .filter({ hasText: /^5$/ })
+    .filter({ hasText: new RegExp(`^${pick}$`) })
     .click()
   await expect(upload).not.toHaveValue(before)
   await snap(page, 'a6-change-dates-1600.png')
