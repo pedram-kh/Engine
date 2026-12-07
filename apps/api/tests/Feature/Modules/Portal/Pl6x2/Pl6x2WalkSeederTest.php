@@ -15,6 +15,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Storage;
+use Laravel\Pennant\Feature;
 use Tests\Support\FakeFootageStorage;
 use Tests\Support\Pl63Fixtures;
 use Tests\TestCase;
@@ -74,6 +75,22 @@ it('seeds two people on Bolt Snacks (one added by the other), nobody on Quiet Br
     // Running it again changes nothing.
     $this->seed(Pl6x2WalkSeeder::class);
     expect(DB::table('file_requests')->count())->toBe(2)->and(DB::table('client_person_inviters')->count())->toBe(1);
+});
+
+it('B3: it seeds with the walk flags ALREADY on (it switches them off to seed, and leaves them on)', function (): void {
+    // The flags live in the database store here (the array store used by the other tests forgets a value when the cache is flushed).
+    config(['pennant.default' => 'database']);
+    Feature::purge();
+    foreach (Pl6x2WalkSeeder::FLAGS as $flag) {
+        Feature::activate($flag);
+    }
+    $this->seed(Pl6x2WalkSeeder::class);
+
+    expect(DB::table('file_requests')->count())->toBe(2)->and(DB::table('brand_questionnaires')->count())->toBe(2);
+    Feature::flushCache();
+    foreach (Pl6x2WalkSeeder::FLAGS as $flag) {
+        expect(Feature::active($flag))->toBeTrue($flag);
+    }
 });
 
 it('sets the typed password on the walk accounts and nothing else; with none given the walk password stays', function (): void {
