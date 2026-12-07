@@ -205,7 +205,7 @@ it('the invitation mail: flag on it has the new design (brand heading, one butto
     expect(BrandQuestionnaire::query()->withoutGlobalScopes()->where('brand_id', $w['brand']->id)->whereNull('submitted_at')->exists())->toBeTrue();
     Mail::fake();
     $w['anna']->post('team/invitations', ['name' => 'Olga Other', 'email' => 'olga@client.example.test'])->assertStatus(201);
-    Mail::assertSent(ClientInvitationMail::class, fn (ClientInvitationMail $m): bool => $m->firstStep === true && str_contains($m->render(), 'Your first step') && ! str_contains($m->render(), 'Olga'));
+    Mail::assertSent(ClientInvitationMail::class, fn (ClientInvitationMail $m): bool => $m->firstStep === true && str_contains($m->render(), 'Your first step') && str_contains($m->render(), 'class="panel"') && ! str_contains($m->render(), 'Olga'));
 
     // The agency adds a person: kind `agency`.
     Mail::fake();

@@ -20,7 +20,10 @@ const router = useRouter()
 const key = String(route.params['key'])
 const person = computed(() => session.person)
 const onWave = computed(() => route.name === 'wave')
-const onHome = computed(() => route.name === 'home')
+// Home, Files and Team share one page width, so the page does not jump when the tabs are switched (the frames P05, P08 and P09 do the same).
+const onHome = computed(
+  () => route.name === 'home' || route.name === 'files' || route.name === 'team',
+)
 const onTeam = computed(() => route.name === 'team')
 const onFiles = computed(() => route.name === 'files')
 // PL-6X.2: Files and Team are drawn only when the brand's onboarding features are known to be on (see the session store).
