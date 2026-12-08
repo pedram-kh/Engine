@@ -270,6 +270,8 @@ onMounted(load)
   display: flex;
   flex-direction: column;
   gap: 24px;
+  /* PL-7.2 walk fix B4: the table and the rail are laid out by the page's own width (the side menu already taken off). */
+  container-type: inline-size;
 }
 .editor-jobs__head {
   display: flex;
@@ -332,9 +334,11 @@ onMounted(load)
 .editor-jobs__search {
   width: 220px;
 }
+/* Frame 01 (209:6824) columns: Market 70, Stage 160, Due 144 and the 18px chevron; the Job column takes the rest (the frame gives
+   it 300 of 870, the name on one line). Walk fix B4: never less than that room: see the container rule below. */
 .editor-jobs__row {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 80px 170px 150px 18px;
+  grid-template-columns: minmax(0, 1fr) 70px 160px 144px 18px;
   align-items: center;
   gap: 12px;
   min-height: 68px;
@@ -372,10 +376,16 @@ onMounted(load)
 .editor-jobs__chev {
   color: rgb(var(--v-theme-text-tertiary));
 }
-@media (max-width: 1100px) {
+/* Walk fix B4 (Pedram's walk, a 1400 px window): beside the 340px rail the Job column shrank to ~130px of text and "Hana
+   Horváthová — Script 1" broke into four lines. Below 1200px of page the rail goes under the table, so the Job column keeps at
+   least the frame's room (at 1600 the page is wider and the rail stays beside it, as in the frame). */
+@container (max-width: 1199px) {
   .editor-jobs__body {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+.editor-jobs__name {
+  overflow-wrap: anywhere;
 }
 @media (max-width: 700px) {
   .editor-jobs__kpis {
