@@ -12,9 +12,17 @@ import { defineConfig, devices } from '@playwright/test'
  * The database is a throwaway: `global-setup.ts` refuses the databases named `catalyst` and `catalyst_demo`, prints the name it works
  * in, runs `migrate:fresh` and seeds the PL-7.1 walk there only. The job page's file links and the brand kit need a REAL object store
  * (MinIO): locally the walk's own MinIO, in CI the job's MinIO service. Drop the database afterwards (`DROP DATABASE pl71_e2e`).
+ * Mail stays in memory unless PL71_MAIL_SMTP_PORT is set (the mails spec: locally the walk's Mailpit, in CI the job's Mailpit).
  */
 const TOKEN = process.env.TEST_HELPERS_TOKEN ?? 'local-dev-test-helpers-token-replace-me'
 const DB = process.env.DB_DATABASE ?? 'pl71_e2e'
+// Walk fix A2: with PL71_MAIL_SMTP_PORT set the API sends its mail to a real catcher on that port (Mailpit; `pl71-mails.spec.ts`
+// reads it); without it the mail stays in memory, as before.
+const MAIL_SMTP_PORT = process.env.PL71_MAIL_SMTP_PORT ?? ''
+const MAIL: Record<string, string> =
+  MAIL_SMTP_PORT === ''
+    ? { MAIL_MAILER: 'array' }
+    : { MAIL_MAILER: 'smtp', MAIL_HOST: '127.0.0.1', MAIL_PORT: MAIL_SMTP_PORT }
 
 export default defineConfig({
   testDir: './playwright/pl71',
@@ -53,7 +61,7 @@ export default defineConfig({
         DB_DATABASE: DB,
         BCRYPT_ROUNDS: '4',
         MEDIA_DISK_DRIVER: 's3',
-        MAIL_MAILER: 'array',
+        ...MAIL,
         // The API tells the admin app's requests by their origin: pinned here so the caller's shell cannot point it elsewhere.
         FRONTEND_MAIN_URL: 'http://127.0.0.1:5173',
         FRONTEND_ADMIN_URL: 'http://127.0.0.1:5174',

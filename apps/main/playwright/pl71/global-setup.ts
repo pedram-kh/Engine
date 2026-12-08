@@ -55,13 +55,23 @@ $job = function (string $email) {
         ->join('creators', 'creators.id', '=', 'wave_creators.creator_id')
         ->where('creators.user_id', $u->id)->orderBy('editing_jobs.id')->value('editing_jobs.ulid');
 };
+$hanaJob = $job('hana@pl32-walk.local');
+$wave = \\Illuminate\\Support\\Facades\\DB::table('waves')
+    ->where('id', \\Illuminate\\Support\\Facades\\DB::table('editing_jobs')->where('ulid', $hanaJob)->value('wave_id'))
+    ->first(['ulid', 'brand_id', 'campaign_id']);
 echo 'IDS='.json_encode([
     'agencyA' => $agency('pl32-walk-agency-a'),
     'agencyB' => $agency('pl32-walk-agency-b'),
     'edna' => $user('edna@pl71-walk.example.test'),
+    'eli' => $user('eli@pl71-walk.example.test'),
+    'manager' => $user('manager@pl32-walk.local'),
+    'staff' => $user('staff@pl32-walk.local'),
     'bea' => $user('admin@pl32-walk-b.local'),
     'filipJob' => $job('filip@pl32-walk.local'),
-    'hanaJob' => $job('hana@pl32-walk.local'),
+    'hanaJob' => $hanaJob,
+    'brand' => \\Illuminate\\Support\\Facades\\DB::table('brands')->where('id', $wave->brand_id)->value('ulid'),
+    'wave' => $wave->ulid,
+    'campaign' => \\Illuminate\\Support\\Facades\\DB::table('campaigns')->where('id', $wave->campaign_id)->value('ulid'),
 ]).PHP_EOL;
 `,
   )

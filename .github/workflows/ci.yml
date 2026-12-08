@@ -334,6 +334,13 @@ jobs:
           --health-interval 5s
           --health-timeout 3s
           --health-retries 10
+      # PL-7.1 walk fix A2: a real mail catcher for the two-mails check (the removal mail and the invitation). Mailpit, the same
+      # image the walk stack uses; only the PL-7.1 mails step sends to it, every other step keeps its in-memory mail.
+      mailpit:
+        image: axllent/mailpit:v1.33.1
+        ports:
+          - 1025:1025
+          - 8025:8025
     env:
       # Laravel runtime configuration. CACHE_STORE=database is the
       # chunk-6.8 hermeticity contract — see playwright.config.ts
@@ -488,6 +495,35 @@ jobs:
           AWS_ENDPOINT_URL: http://127.0.0.1:9000
           AWS_USE_PATH_STYLE_ENDPOINT: 'true'
         run: pnpm exec playwright test --config playwright.pl71.config.ts playwright/pl71/pl71-admin.spec.ts
+
+      # PL-7.1 walk fixes: A1 (a removed editor, manager and staff member get the no-workspace page on every address, and no request
+      # reaches an agency), A4, A5 and A7 (questions, downloads, the board card back from In edits), and A2 (the two mails reach a
+      # real catcher). Each alone, each on a fresh seed.
+      - name: Run Playwright tests (PL-7.1 no workspace)
+        working-directory: apps/main
+        env:
+          DB_DATABASE: pl71_e2e
+          AWS_ENDPOINT_URL: http://127.0.0.1:9000
+          AWS_USE_PATH_STYLE_ENDPOINT: 'true'
+        run: pnpm exec playwright test --config playwright.pl71.config.ts playwright/pl71/pl71-noworkspace.spec.ts
+
+      - name: Run Playwright tests (PL-7.1 walk fixes)
+        working-directory: apps/main
+        env:
+          DB_DATABASE: pl71_e2e
+          AWS_ENDPOINT_URL: http://127.0.0.1:9000
+          AWS_USE_PATH_STYLE_ENDPOINT: 'true'
+        run: pnpm exec playwright test --config playwright.pl71.config.ts playwright/pl71/pl71-walkfixes.spec.ts
+
+      - name: Run Playwright tests (PL-7.1 mails)
+        working-directory: apps/main
+        env:
+          DB_DATABASE: pl71_e2e
+          AWS_ENDPOINT_URL: http://127.0.0.1:9000
+          AWS_USE_PATH_STYLE_ENDPOINT: 'true'
+          PL71_MAIL_SMTP_PORT: '1025'
+          PL71_MAIL_API: http://127.0.0.1:8025
+        run: pnpm exec playwright test --config playwright.pl71.config.ts playwright/pl71/pl71-mails.spec.ts
 
       - name: Upload Playwright report
         # `always()` (instead of `failure()`) so traces from
