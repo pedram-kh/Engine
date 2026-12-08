@@ -856,3 +856,32 @@ assign, reassign, set the due day and change the wave's editing settings. The A6
 settings and stays true. Nothing in the product changes: it already behaves this way (`EditingJobReader::show`, `can.message` and
 `can.edit_notes` for every team member). `pl71-walkfixes.spec.ts` (A4) checks it in the browser. `WaveEditingPage.spec.ts` and
 `EditingQuestions.spec.ts` hide the box only when a job's `can.message` is false; they do not test staff as a role.
+
+## Addendum, 2026-12-08: a removed admin in the browser, and the no-workspace pictures (Pedram's rulings)
+
+**A removed admin (ruling 3).** The walk seeder now adds Ava, a second admin of agency A (`ava@pl71-walk.example.test`, a reserved
+example domain). The earlier line "Not proven: a removed agency admin in the browser" is now proven. `pl71-noworkspace.spec.ts`
+runs a removed admin the same way as the editor, the manager and the staff member:
+
+- before the removal, Ava opens the agency's pages (the control);
+- after it, all 44 addresses show the no-workspace page;
+- no request goes to an agency's or the editing module's addresses.
+
+Run alone: 4 passed. The other PL-7.1 specs that share this world ran after it, each alone: admin 2, editor 3, walk fixes 3 and
+mails 1, all passed. `Pl71WalkSeederTest`: 5 passed on SQLite and on PostgreSQL 16 (not run on 17 or 18). Break-reverts AVA-1 and
+E-AVA are in the break-reverts file.
+
+**The no-workspace pictures (ruling 1): STOPPED, not recorded.** The ruling says to record pictures for that page only, and to stop
+if the record workflow cannot add one page without re-recording others. It cannot:
+
+- `.github/workflows/walk-record.yml` runs `walk.mjs --set agency` and `walk.mjs --set creator`, which are whole sets;
+- it has no option for a single page;
+- it starts only when a change to that file arrives on `pl`.
+
+Nothing was recorded, and the 146 recorded targets are unchanged. The seven editor pages are on the "new since the recorded
+pictures" list (`bfff31cd`). `workspace.none` is not on that list and has no pictures, so the creator walk in CI stays red on its
+four comparisons (dark and light, desktop and mobile) until it is recorded.
+
+**Local note.** The Mac restarted during this work. The PL-7.1 databases live in memory, so they were empty afterwards and were made
+again: `pl71_walk` and `pl71_e2e` on `pl71-pg18`, and `pl71_e2e` migrated once. With an empty database, Playwright's API start
+check fails, because the API starts before the global setup has made any tables.
