@@ -1705,3 +1705,62 @@ Review: `pl-7-2-review.md`; break-reverts: `pl-7-2-break-reverts.md`. Everything
       file times of those ads are wiped. Audit entries for uploads and downloads hold ids, numbers, sizes and codes, never a file name.
 - [ ] **Storage:** final ads go under `agencies/<agency>/brands/<brand>/waves/<wave>/ads/<job>/<version>` in the footage bucket, a
       thumbnail beside its version with `-thumb`. Up to 2 GB a version, every version kept: budget the bucket.
+
+### PL-7.2 closed: Stage 2 screens built, walked by Pedram, walk fixes B1 to B5 built (2026-12-08; on branch `pl`; not merged, not deployed)
+
+Review: `pl-7-2-review.md` (Stage 1, Stage 2, walk fixes); break-reverts: `pl-7-2-break-reverts.md`; design differences:
+`pl-7-2-design-differences.md`.
+
+**In plain words, what PL-7.2 delivers.** An editor uploads the finished ads of a job: one ad per hook of the script, a new version
+(V1, V2, …) whenever they upload again, each with a small picture taken from the video in the browser. When every ad has a file they
+submit the job for review; the agency gets a bell. The agency's wave has a Deliverables page: every ad of the wave, grouped by
+creator, with play and download, and an honest "not ready for the client yet" count (approving ads is a later sprint). An editor sees
+the same page for a wave where they hold a job, but only their own jobs, with the wave's totals as numbers. The job's questions now
+look and behave like the strategy steps' amber Notes panel, with a tall side panel. Everything is behind `editing_enabled` (off).
+
+**Rulings in force:**
+
+- Stage 1 and 2: R1 to R7 of 2026-12-07 at the top of `pl-7-plan.md`, and the rulings recorded in `pl-7-2-review.md`.
+- Pedram's walk (2026-12-08), ruled in the prompt "PL-7.2 WALK FIXES, CLOSE-OUT AND PUSH":
+  - **B1:** the job's questions use the strategy steps' Notes panel: title with icon, a chip, the list, the input and its button, an
+    expand control that opens a tall side panel; on the editor's job page and on the agency side. The chip says "Shared with the
+    editor" or "Shared with the agency", never "Internal". The thread's behaviour is unchanged.
+  - **B2:** a job given back moves the creator's card back out of In edits; the cause (the walk seeder wrote the card's column
+    directly, so there was no move to undo) is fixed in the seeder. The product rule (A7) is unchanged.
+  - **B3:** an editor's deliverables show only their own jobs; the "This wave" card keeps the wave's totals by state, numbers only;
+    the fix is in the API; the agency's page is unchanged. Recorded at the top of `pl-7-plan.md`.
+  - **B4:** My jobs takes the frame's room; no sideways scroll at 1280; stacked at 390. Visual only.
+  - **B5:** the walk's typed password opens every walk account; no seeder prints a password. Walk tooling only.
+
+**PROD-DATA RISK: NONE.** The two migrations make two new, empty tables. No data command. No existing row is changed by deploying
+this. The walk fixes add no migration; B3 narrows one read answer for editors. The walk seeders and commands refuse every environment
+but `local` and `testing` and the databases `catalyst` and `catalyst_demo`.
+
+**Migrations (Stage 1, unchanged since):**
+
+- `2026_12_08_100300_create_editing_ads_table`: a new table; its foreign keys take short SHARE ROW EXCLUSIVE locks on `agencies` and
+  `editing_jobs` for the migration's transaction.
+- `2026_12_08_100301_create_editing_ad_versions_table`: a new table, and one foreign key added to the new (empty) `editing_ads`; short
+  locks on `agencies`, `editing_jobs`, `editing_ads`, `users`.
+- Both: `SET LOCAL lock_timeout = '5s'` first, schema only, rehearsed up, down, up on PostgreSQL 16, 17 and 18. No existing table is
+  altered.
+
+### Merge checklist: added by PL-7.2 close (names only; no values)
+
+- [ ] **Flag `editing_enabled`** stays off at deploy (no new flag in PL-7.2). Only Pedram switches it on, per environment.
+- [ ] **The scheduler entry `editing:uploads-sweep`** (every 15 minutes, `withoutOverlapping`, `--dry-run` counts only) runs on every
+      environment that runs the scheduler.
+- [ ] **Thumbnail limits:** one JPEG per version, at most 256 KiB, each side 16 to 640 px, checked by its bytes on the server, shown
+      by a 15-minute link. Ads themselves: MP4 or MOV up to 2 GB a version, every version kept.
+- [ ] **The three whole-suite Pest runs need `memory_limit=2G`:** the hermetic run and `composer test` (job `backend`) and
+      `composer test:pg` (job `backend-pg`). Each prints a `[peak-memory]` line; cite all three at every push.
+- [ ] **Privacy lines** (for the privacy text):
+  - a creator's erasure keeps the editors' final ads and their objects; the ads' file names and file times are wiped;
+  - an editor sees only their own jobs' ads on a wave's deliverables, plus the wave's totals as numbers (B3);
+  - the job's questions are shared between the agency and the editor, as the chip says (B1);
+  - audit entries for uploads and downloads hold ids, numbers, sizes and codes, never a file name.
+- [ ] **New strings** (deliverables, upload page, the questions panel) in 24 locales, all but English machine-written: a native
+      reading is needed.
+- [ ] **CI `e2e-main`:** the `pl72` Playwright suite (`pl72-ads.spec.ts`: upload, deliverables, and the walk-fix steps B1, B2 with
+      two sessions, B3) alone on a fresh `pl72_e2e`, with the MinIO service.
+- [ ] **Open product question:** a card dragged by hand into In edits stays there after a give-back (tech-debt 155).

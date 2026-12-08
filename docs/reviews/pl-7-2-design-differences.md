@@ -41,6 +41,32 @@ width measured 390 (nothing wider than the screen).
 At 390 px the agency menu is open on arrival (the agency layout starts with its drawer open; unchanged and frozen). With it closed
 the page fits: scroll width 390. With it open the PL-7.1 pictures already showed wider pages on phones (673 to 773 px); not new.
 
+## Walk fixes (2026-12-08)
+
+### B1 — Questions panel against a strategy step's Notes panel
+
+There is no frame for the questions panel; the ruling is "look and behave like the strategy steps' amber Notes panel". Compared in a
+real browser against the Notes panel of the USP step (`/brands/…/waves/…/strategy/usps`), at 1600 and 390, by reading computed styles.
+
+| #   | Strategy Notes panel                               | Questions panel (editor job page and agency Manage dialog)                        | Why                                              |
+| --- | -------------------------------------------------- | --------------------------------------------------------------------------------- | ------------------------------------------------ |
+| 1   | Amber border 35 %, fill 7 %, radius 10, padding 18 | The same (the same `NotesPanel` component)                                        | —                                                |
+| 2   | Title 15 px amber with the notes icon              | The same, title "Questions"; no count in the title                                | A count made the title wrap beside the long chip |
+| 3   | Chip "Internal"                                    | "Shared with the editor" (agency) or "Shared with the agency" (editor)            | The ruling                                       |
+| 4   | Expand control opens a tall side panel             | The same; the side panel is 720 wide, full window height, above the Manage dialog | The ruling                                       |
+| 5   | Chip fits on one line                              | At 390 the longer chip shortens with "…" (its full text on hover)                 | The chip is longer than "Internal"               |
+
+At 390 nothing on either page is wider than the screen (measured, agency menu closed).
+
+### B4 — My jobs columns against frame 01 (node 209:6824)
+
+| #   | Frame 01                                                                   | Built                                                         | Why                               |
+| --- | -------------------------------------------------------------------------- | ------------------------------------------------------------- | --------------------------------- |
+| 1   | Columns Job 300, Market 70, Deliverables 130, Stage 160, Due 162; rail 340 | Job, Market, Stage, Due in the same proportions; rail 340     | The frame's room (the ruling)     |
+| 2   | Deliverables column                                                        | Not built                                                     | Not in PL-7.1's or PL-7.2's scope |
+| 3   | —                                                                          | No sideways scroll at 1280 (measured); names stay on one line | The ruling                        |
+| 4   | —                                                                          | At 390 each job stacks as a card                              | The ruling                        |
+
 ## Not compared
 
 - The PL-7.1 job page's new Upload step and the "can no longer be given back" line have no frame of their own (frame 03 starts at

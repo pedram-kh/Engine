@@ -68,3 +68,23 @@ that file), and the editing folder run again: **134 passed** after the three. Co
 | S1  | Submit only when every ad has a version | `adView.ts` `submitBlock`: the missing list counted only above 999 ads | `adView.spec.ts`, `EditorUploadPage.spec.ts` | 2: the missing-ads rule; "Submit: disabled with the reason"                      |
 | S2  | The upload lock after submit            | `EditorUploadPage.vue`: `:can-upload="true"` on every card             | `EditorUploadPage.spec.ts`                   | 3: submit then read only; in review is locked; a job that is not yours is locked |
 | S3  | The thumbnail fallback                  | `AdThumb.vue`: `@error="broken = false"`                               | `WaveDeliverablesPage.spec.ts`               | 1: a thumbnail that fails to load falls back to the placeholder                  |
+
+# Walk fixes B1 to B5 (2026-12-08)
+
+Each gate was broken in the working tree, the named test run, the result read, the file restored, `git status` read (clean), and the
+test run again green. SQLite in memory for Pest; the `pl72` browser suite on a fresh `pl72_e2e`.
+
+| #   | Gate broken                                               | How                                                              | Test                                                              | What went red                                                                | Restored, green       |
+| --- | --------------------------------------------------------- | ---------------------------------------------------------------- | ----------------------------------------------------------------- | ---------------------------------------------------------------------------- | --------------------- |
+| W1  | B1: the chip says who shares the thread, never "Internal" | `NotesPanel.vue`: the chip text always "Internal"                | `EditingQuestions.spec.ts` with `src/modules/strategy/components` | 1 of 410: "the chip says who shares the thread … never Internal"             | 410 passed            |
+| W2  | B1: Escape closes the side panel only                     | `EditingQuestions.vue`: `stopImmediatePropagation()` removed     | `EditingQuestions.spec.ts`                                        | 1 of 14: the outer listener (the dialog) saw the key                         | 14 passed             |
+| W3  | B2: the walk card reaches In edits by the product's move  | `Pl6x1WalkSeeder.php`: the old direct write of the card's column | `Pl72WalkSeederTest.php`, `Pl6x1WalkSeederTest.php`               | 2: "walk fix B2" (the give-back leaves the card in In edits); the move check | 11 passed             |
+| W4  | B2 in the browser, two sessions                           | the same seeder break                                            | `pl72-ads.spec.ts -g B2`                                          | 1: after the give-back the card never reached "Submitted / in review" (45 s) | 6 passed (whole spec) |
+| W5  | B3: an editor gets only their own jobs (API)              | `EditingAdReader.php`: `$jobs = $all`                            | `EditingAdReadsTest.php`, `EditingAdThumbnailLinksTest.php`       | 2: "walk fix B3" and the editor's thumbnail-links test                       | 24 passed             |
+| W6  | B3: the This wave card shows the wave's creators          | `DeliverablesView.vue`: `creatorCount` from the listed groups    | `src/modules/editing`                                             | 1 of 138: "walk fix B3 … the wave's totals, not the list's"                  | 138 passed            |
+| W7  | B5: the typed password on every account                   | `SeedWalkPl72.php`: the "every account" update removed           | `Pl72WalkSeederTest.php -filter B5`                               | 1: the factory-made account "does not open with the typed password"          | 7 passed (file)       |
+| W8  | B5: no seeder prints a password                           | `Pl32WalkSeeder.php`: the printed default put back               | `Pl72WalkSeederTest.php -filter B5`                               | 1: `Output "password-12chars" was printed.`                                  | 7 passed (file)       |
+
+**Not break-reverted:** B4 (CSS only; the browser check measures the columns, the one-line names and the page width) and the B1 side
+panel's Teleport (the browser check and the `pl72` B1 step measure its height; not broken on purpose). W3 and W4 overlapped in time
+with a PostgreSQL 16 Strategy batch on `pl72_test` (no Strategy test uses the walk seeders; see the review's house-rules section).

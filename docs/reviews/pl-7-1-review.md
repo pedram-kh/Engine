@@ -906,3 +906,18 @@ only place the list's rule was written down. WORKING-PROCESS does not describe t
 
 **Tests:** both files and the guard tests, 141 passed. Break-revert NR-1 is in the break-reverts file. Tech-debt row 147 records
 that the page has no picture. The recorded pictures are unchanged.
+
+## Addendum, 2026-12-08: Pedram's re-check of the PL-7.1 walk fixes (made during the PL-7.2 walk)
+
+Pedram re-checked the PL-7.1 walk fixes on the PL-7.2 walk stack. **6 of the 8 re-checks passed.** The other two were not right and
+were fixed in PL-7.2 as walk fixes (record: `pl-7-2-review.md`, "PL-7.2 walk fixes B1 to B5"):
+
+- **A4, the job's questions panel** → **B1**: it did not look or behave like the strategy steps' amber Notes panel. The questions now
+  use that panel (title, chip, list, input, expand control, tall side panel), on the editor's job page and on the agency side; the
+  chip says who shares the thread, never "Internal".
+- **A7, the card back from In edits after a give-back** → **B2**: Hana's card did not move back. The cause was the PL-6X.1 walk
+  seeder, which put her card into In edits by writing its column directly, so there was no move to undo; the product rule was right.
+  A7's own check passed because it used Filip, whose card reached In edits by a real claim, and it reloaded the board. The seeder now
+  uses the product's own move. A hand-dragged card has the same gap (tech-debt 155, not ruled).
+
+This section corrects nothing above; it records the re-check's outcome.
