@@ -799,3 +799,44 @@ Database `pl71_e2e` on `pl71-pg18`, a fresh seed per run, each spec run alone wi
   answers". The browser check follows the product and ruling f. `WaveEditingPage.spec.ts` "staff: no composer" is a test of a
   job whose `can.message` is false, not of staff as a role. **For Pedram:** confirm that staff may answer questions; if not, it
   is a server change and a new ruling.
+
+### Part C — the runs at the close-out (tip `a9737fbc` and the records after it; each run alone, one at a time)
+
+- **Vitest, by folder**
+  - main: `src/core` 732, `src/composables` 54, `src/modules/agency-users` 34, `src/modules/agency` 72, `src/modules/auth` 518,
+    `src/modules/boards` 185, `src/modules/brands` 140, `src/modules/editing` 79, `src/modules/waves` 131,
+    `tests/unit/architecture` 1006, `tests/unit/core` 311;
+  - `apps/admin` 762, `apps/portal` 200, `packages/api-client` 253, `packages/client-view` 78.
+  - All passed.
+- **Pest on SQLite** (in memory):
+  - Editing 59 (1 skipped: a PostgreSQL-only CHECK test), Agencies 382 (1 skipped), Tenancy 41, Admin 358, Notifications 378;
+  - Strategy 848 (44 skipped), Audit 50, Erasure 341 (1 skipped), Console 119, `tests/Unit` 223;
+  - LockProofs 78 skipped (PostgreSQL only).
+  - All passed.
+- **Pest on PostgreSQL 16** (`pl71-pg16`, `pl71_test`, `memory_limit=2G`):
+  - Editing 60, Agencies 383, Tenancy 41, Admin 358, Notifications 378;
+  - Strategy 890 (2 skipped), Audit 50, Erasure 342, Console 119, `tests/Unit` 223;
+  - LockProofs 78 (363 s).
+  - All passed.
+- **The PL-7.1 lock proofs on PostgreSQL 17 and 18** (`pl71_test`): `Pl71LockProofsTest` 6, `Pl71RemovalLockProofsTest` 8,
+  `Pl71BackToPoolLockProofsTest` 6, on each. All passed.
+- **Static checks:**
+  - Pint `--test` passed; Larastan, whole project, no errors;
+  - vue-tsc main, admin and portal exit 0;
+  - ESLint exit 0: the root `lint:frontend` (main, admin, packages; 14 warnings, all in files this work did not touch), and the
+    portal on its own;
+  - Prettier `--check .` clean.
+- **Playwright PL-7.1** (Part B): editor 3, member removal 2, no workspace 3, walk fixes 3, mails 1. All passed, each alone.
+
+### Not run, not read, not proven (walk fixes and close-out)
+
+- **Not run here:**
+  - the agency and creator walk baselines: they are recorded and compared on Linux only; CI at the push;
+  - the full suites (CI is the full run).
+- **Not read:** the pictures listed in Part B and under A2.
+- **Not proven:**
+  - a removed agency admin in the browser (agency A's only admin cannot be removed; the guards do not look at the old role);
+  - "Download clips: n" for 2 or more clips in the browser (tech-debt 146; proven in the unit test);
+  - which outcome each two-connection race took (the proofs accept either and check that the board and the job agree).
+- **Throwaway databases kept for the next session:** `pl71_test` on `pl71-pg16`, `pl71-pg17`, `pl71-pg18`, and `pl71_e2e` on
+  `pl71-pg18`, all created in this sprint. `pl71_walk` stays for Pedram's re-check.
