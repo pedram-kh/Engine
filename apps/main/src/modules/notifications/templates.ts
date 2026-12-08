@@ -575,6 +575,51 @@ const LIVE_TYPES: Partial<Record<NotificationType, LiveNotificationType>> = {
     destination: { kind: 'route', name: 'creator.jobs' },
     preference: { group: 'jobs_board', channels: IN_APP_AND_EMAIL },
   },
+  // PL-7.1 — video editing (agency side: the editors and the team), in the bell. No tap target and no preferences row yet: the
+  // editing screens arrive with the screens stage, which gives each its destination and row. Behind `editing_enabled`, so with the
+  // flag off none is ever written.
+  'editing.job_assigned': {
+    templateKey: 'notifications.types.editing_job_assigned',
+    recipient: 'agency',
+    destination: { kind: 'list' },
+    preference: null,
+  },
+  'editing.job_unassigned': {
+    templateKey: 'notifications.types.editing_job_unassigned',
+    recipient: 'agency',
+    destination: { kind: 'list' },
+    preference: null,
+  },
+  'editing.job_claimed': {
+    templateKey: 'notifications.types.editing_job_claimed',
+    recipient: 'agency',
+    destination: { kind: 'list' },
+    preference: null,
+  },
+  'editing.question_posted': {
+    templateKey: 'notifications.types.editing_question_posted',
+    recipient: 'agency',
+    destination: { kind: 'list' },
+    preference: null,
+  },
+  'editing.answer_posted': {
+    templateKey: 'notifications.types.editing_answer_posted',
+    recipient: 'agency',
+    destination: { kind: 'list' },
+    preference: null,
+  },
+  'editing.pool_grew': {
+    templateKey: 'notifications.types.editing_pool_grew',
+    recipient: 'agency',
+    destination: { kind: 'list' },
+    preference: null,
+  },
+  'editing.script_changed': {
+    templateKey: 'notifications.types.editing_script_changed',
+    recipient: 'agency',
+    destination: { kind: 'list' },
+    preference: null,
+  },
 }
 
 /**

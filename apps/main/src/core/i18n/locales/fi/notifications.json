@@ -59,7 +59,14 @@
       "handoff_reminder_sent": "Kampanjan {campaign_name} määräaika on huomenna.",
       "handoff_ack_overdue": "Vahvista briiffisi kampanjaan {campaign_name}: päivämäärä on mennyt.",
       "handoff_agency_alert": "Briiffi tarvitsee huomiotasi.",
-      "handoff_footage_creator": "Kuvamateriaalisi kampanjaan {campaign_name} tarvitsee huomiotasi."
+      "handoff_footage_creator": "Kuvamateriaalisi kampanjaan {campaign_name} tarvitsee huomiotasi.",
+      "editing_job_assigned": "Sinulle annettiin editointityö.",
+      "editing_job_unassigned": "Editointityö otettiin sinulta pois.",
+      "editing_job_claimed": "Editoija otti työn yhteisestä jonosta.",
+      "editing_question_posted": "Editoija esitti kysymyksen työstä.",
+      "editing_answer_posted": "Toimistosi vastasi työhön liittyen.",
+      "editing_pool_grew": "Uusia editointitöitä on otettavissa.",
+      "editing_script_changed": "Erään työsi käsikirjoitus muuttui."
     },
     "preferences": {
       "title": "Eitification settings",

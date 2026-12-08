@@ -873,7 +873,8 @@
             "whyNotSelected": "criador informado de que não foi selecionado",
             "whyBriefSent": "briefing enviado ao criador",
             "whyDeclined": "o criador recusou",
-            "whyFootageSubmitted": "o criador enviou o material"
+            "whyFootageSubmitted": "o criador enviou o material",
+            "whyEditingStarted": "um editor começou a trabalhar nas gravações"
           }
         },
         "wave": {

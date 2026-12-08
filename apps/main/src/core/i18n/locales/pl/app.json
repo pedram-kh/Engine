@@ -873,7 +873,8 @@
             "whyNotSelected": "twórca poinformowany o niewybraniu",
             "whyBriefSent": "brief wysłany do twórcy",
             "whyDeclined": "twórca odmówił",
-            "whyFootageSubmitted": "twórca przesłał materiał"
+            "whyFootageSubmitted": "twórca przesłał materiał",
+            "whyEditingStarted": "montażysta zaczął pracę nad materiałem"
           }
         },
         "wave": {

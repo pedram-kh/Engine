@@ -873,7 +873,8 @@
             "whyNotSelected": "veidotājam paziņots, ka viņš netika izvēlēts",
             "whyBriefSent": "īss apraksts nosūtīts veidotājam",
             "whyDeclined": "veidotājs atteicās",
-            "whyFootageSubmitted": "veidotājs iesniedza materiālu"
+            "whyFootageSubmitted": "veidotājs iesniedza materiālu",
+            "whyEditingStarted": "montētājs sāka darbu ar materiālu"
           }
         },
         "wave": {

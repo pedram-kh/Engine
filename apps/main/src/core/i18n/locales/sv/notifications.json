@@ -59,7 +59,14 @@
       "handoff_reminder_sent": "Ett datum för {campaign_name} är imorgon.",
       "handoff_ack_overdue": "Bekräfta din brief för {campaign_name}: datumet har passerat.",
       "handoff_agency_alert": "En brief behöver din uppmärksamhet.",
-      "handoff_footage_creator": "Ditt material för {campaign_name} behöver din uppmärksamhet."
+      "handoff_footage_creator": "Ditt material för {campaign_name} behöver din uppmärksamhet.",
+      "editing_job_assigned": "Du har fått ett redigeringsjobb.",
+      "editing_job_unassigned": "Ett redigeringsjobb togs ifrån dig.",
+      "editing_job_claimed": "En klippare tog ett jobb från poolen.",
+      "editing_question_posted": "En klippare ställde en fråga om ett jobb.",
+      "editing_answer_posted": "Din byrå svarade på ett jobb.",
+      "editing_pool_grew": "Nya redigeringsjobb är redo att tas.",
+      "editing_script_changed": "Manuset till ett av dina jobb har ändrats."
     },
     "preferences": {
       "title": "Aviseringsinställningar",

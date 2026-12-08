@@ -78,6 +78,13 @@ export type NotificationType =
   | 'client_team.person_added'
   | 'client_file.uploaded'
   | 'file_request.fulfilled'
+  | 'editing.job_assigned'
+  | 'editing.job_unassigned'
+  | 'editing.job_claimed'
+  | 'editing.question_posted'
+  | 'editing.answer_posted'
+  | 'editing.pool_grew'
+  | 'editing.script_changed'
 
 /** The acting user who drove the event, when one exists (null for system-driven). */
 export interface NotificationActor {

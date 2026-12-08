@@ -59,7 +59,14 @@
       "handoff_reminder_sent": "En dato for {campaign_name} er i morgen.",
       "handoff_ack_overdue": "Bekræft dit brief til {campaign_name}: datoen er overskredet.",
       "handoff_agency_alert": "Et brief har brug for din opmærksomhed.",
-      "handoff_footage_creator": "Dit materiale til {campaign_name} kræver din opmærksomhed."
+      "handoff_footage_creator": "Dit materiale til {campaign_name} kræver din opmærksomhed.",
+      "editing_job_assigned": "Du har fået en redigeringsopgave.",
+      "editing_job_unassigned": "En redigeringsopgave blev taget fra dig.",
+      "editing_job_claimed": "En klipper tog en opgave fra puljen.",
+      "editing_question_posted": "En klipper stillede et spørgsmål til en opgave.",
+      "editing_answer_posted": "Dit bureau svarede på en opgave.",
+      "editing_pool_grew": "Nye redigeringsopgaver er klar til at blive taget.",
+      "editing_script_changed": "Manuskriptet til en af dine opgaver er ændret."
     },
     "preferences": {
       "title": "Notifikationsindstillinger",

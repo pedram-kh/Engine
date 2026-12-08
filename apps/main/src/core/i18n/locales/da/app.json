@@ -873,7 +873,8 @@
             "whyNotSelected": "skaberen er informeret om, at vedkommende ikke blev valgt",
             "whyBriefSent": "briefen er sendt til skaberen",
             "whyDeclined": "skaberen har afvist",
-            "whyFootageSubmitted": "skaberen har indsendt materialet"
+            "whyFootageSubmitted": "skaberen har indsendt materialet",
+            "whyEditingStarted": "en klipper begyndte at arbejde på optagelserne"
           }
         },
         "wave": {

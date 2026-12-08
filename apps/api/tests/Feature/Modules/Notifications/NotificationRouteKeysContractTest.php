@@ -88,6 +88,14 @@ function rkNoKeyTypes(): array
         'creator.rejected',
         'agency_creator_relation.admin_connected',
         'agency_creator_relation.disconnected',
+        // PL-7.1: the editing bells carry {job, wave, brand} ulids and no route key yet; the screens stage gives them destinations.
+        'editing.job_assigned',
+        'editing.job_unassigned',
+        'editing.job_claimed',
+        'editing.question_posted',
+        'editing.answer_posted',
+        'editing.pool_grew',
+        'editing.script_changed',
     ];
 }
 

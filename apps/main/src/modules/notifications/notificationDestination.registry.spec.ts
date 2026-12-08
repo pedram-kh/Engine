@@ -123,12 +123,27 @@ describe('recipient parity — a notification never opens the other app', () => 
     'brands.questionnaire',
   ])
 
+  const PL71_EDITING_NO_SCREEN_YET = new Set([
+    'editing.job_assigned',
+    'editing.job_unassigned',
+    'editing.job_claimed',
+    'editing.question_posted',
+    'editing.answer_posted',
+    'editing.pool_grew',
+    'editing.script_changed',
+  ])
+
   it.each(CONTRACT_TYPES)('%s: the destination belongs to the recipient', (type) => {
     const recipient = notificationRecipient(type)
     const destination = notificationDestination(type)!
 
     if (destination.kind === 'list') {
-      expect(recipient).toBe('both') // the only deliberately destination-less type reaches both sides
+      if (PL71_EDITING_NO_SCREEN_YET.has(type)) {
+        // PL-7.1: agency-side editing bells with no screen to open until the screens stage; they stay on the list, named here one by one.
+        expect(recipient).toBe('agency')
+        return
+      }
+      expect(recipient).toBe('both') // the only other deliberately destination-less type reaches both sides
       return
     }
 

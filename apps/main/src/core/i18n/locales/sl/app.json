@@ -873,7 +873,8 @@
             "whyNotSelected": "ustvarjalec obveščen, da ni bil izbran",
             "whyBriefSent": "povzetek poslan ustvarjalcu",
             "whyDeclined": "ustvarjalec je zavrnil",
-            "whyFootageSubmitted": "ustvarjalec je oddal posnetke"
+            "whyFootageSubmitted": "ustvarjalec je oddal posnetke",
+            "whyEditingStarted": "montažer je začel delati na posnetkih"
           }
         },
         "wave": {

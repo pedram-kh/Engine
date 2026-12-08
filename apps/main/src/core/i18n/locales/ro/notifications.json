@@ -59,7 +59,14 @@
       "handoff_reminder_sent": "O dată pentru {campaign_name} este mâine.",
       "handoff_ack_overdue": "Confirmă briefingul pentru {campaign_name}: data a trecut.",
       "handoff_agency_alert": "Un briefing necesită atenția ta.",
-      "handoff_footage_creator": "Materialul tău pentru {campaign_name} necesită atenția ta."
+      "handoff_footage_creator": "Materialul tău pentru {campaign_name} necesită atenția ta.",
+      "editing_job_assigned": "Ți s-a dat o lucrare de montaj.",
+      "editing_job_unassigned": "O lucrare de montaj ți-a fost luată.",
+      "editing_job_claimed": "Un editor a preluat o lucrare din listă.",
+      "editing_question_posted": "Un editor a pus o întrebare la o lucrare.",
+      "editing_answer_posted": "Agenția ta a răspuns la o lucrare.",
+      "editing_pool_grew": "Lucrări noi de montaj așteaptă să fie preluate.",
+      "editing_script_changed": "Scenariul uneia dintre lucrările tale s-a schimbat."
     },
     "preferences": {
       "title": "Setări notificări",

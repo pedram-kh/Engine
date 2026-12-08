@@ -86,6 +86,14 @@ it('every NOT-eligible type is out — agency-only, live_verified, application.r
         NotificationType::CampaignApplicationSubmitted,
         // PL-6.2: the agency alert on a decline (agency-only: in-app, no token)
         NotificationType::HandoffAgencyAlert,
+        // PL-7.1: video editing, agency side (editors and the team): the bell, and mail for "job assigned" only; never push
+        NotificationType::EditingJobAssigned,
+        NotificationType::EditingJobUnassigned,
+        NotificationType::EditingJobClaimed,
+        NotificationType::EditingQuestionPosted,
+        NotificationType::EditingAnswerPosted,
+        NotificationType::EditingPoolGrew,
+        NotificationType::EditingScriptChanged,
         // not live
         NotificationType::AssignmentDeclined,
         NotificationType::AssignmentCountered,

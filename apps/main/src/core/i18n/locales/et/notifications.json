@@ -59,7 +59,14 @@
       "handoff_reminder_sent": "Kampaania {campaign_name} tähtaeg on homme.",
       "handoff_ack_overdue": "Palun kinnita briif kampaaniale {campaign_name}: tähtaeg on möödas.",
       "handoff_agency_alert": "Üks briif vajab sinu tähelepanu.",
-      "handoff_footage_creator": "Teie filmimaterjal kampaania {campaign_name} jaoks vajab teie tähelepanu."
+      "handoff_footage_creator": "Teie filmimaterjal kampaania {campaign_name} jaoks vajab teie tähelepanu.",
+      "editing_job_assigned": "Sulle anti montaažitöö.",
+      "editing_job_unassigned": "Montaažitöö võeti sinult ära.",
+      "editing_job_claimed": "Monteerija võttis töö üldnimekirjast.",
+      "editing_question_posted": "Monteerija esitas töö kohta küsimuse.",
+      "editing_answer_posted": "Sinu agentuur vastas töö juures.",
+      "editing_pool_grew": "Uued montaažitööd ootavad võtmist.",
+      "editing_script_changed": "Ühe sinu töö stsenaarium muutus."
     },
     "preferences": {
       "title": "Eitification settings",

@@ -873,7 +873,8 @@
             "whyNotSelected": "loojale anti teada, et teda ei valitud",
             "whyBriefSent": "briif saadeti loojale",
             "whyDeclined": "looja keeldus",
-            "whyFootageSubmitted": "looja esitas filmimaterjali"
+            "whyFootageSubmitted": "looja esitas filmimaterjali",
+            "whyEditingStarted": "monteerija alustas materjaliga tööd"
           }
         },
         "wave": {

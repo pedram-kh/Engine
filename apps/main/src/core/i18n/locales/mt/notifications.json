@@ -59,7 +59,14 @@
       "handoff_reminder_sent": "Data għal {campaign_name} hija għada.",
       "handoff_ack_overdue": "Jekk jogħġbok ikkonferma l-brief tiegħek għal {campaign_name}: id-data għaddiet.",
       "handoff_agency_alert": "Brief jeħtieġ l-attenzjoni tiegħek.",
-      "handoff_footage_creator": "Il-filmati tiegħek għal {campaign_name} jeħtieġu l-attenzjoni tiegħek."
+      "handoff_footage_creator": "Il-filmati tiegħek għal {campaign_name} jeħtieġu l-attenzjoni tiegħek.",
+      "editing_job_assigned": "Ingħatajt xogħol ta’ editjar.",
+      "editing_job_unassigned": "Xogħol ta’ editjar tneħħa mingħandek.",
+      "editing_job_claimed": "Editur ħa xogħol mill-ġabra.",
+      "editing_question_posted": "Editur staqsa mistoqsija fuq xogħol.",
+      "editing_answer_posted": "L-aġenzija tiegħek wieġbet fuq xogħol.",
+      "editing_pool_grew": "Xogħlijiet ġodda ta’ editjar lesti biex jittieħdu.",
+      "editing_script_changed": "L-iskript ta’ wieħed mix-xogħlijiet tiegħek inbidel."
     },
     "preferences": {
       "title": "Letification settings",

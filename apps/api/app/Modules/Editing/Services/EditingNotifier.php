@@ -1,0 +1,172 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Modules\Editing\Services;
+
+use App\Core\Tenancy\BelongsToAgencyScope;
+use App\Modules\Agencies\Enums\AgencyRole;
+use App\Modules\Agencies\Models\Agency;
+use App\Modules\Agencies\Models\AgencyMembership;
+use App\Modules\Brands\Models\Brand;
+use App\Modules\Editing\Mail\EditingJobAssignedMail;
+use App\Modules\Editing\Models\EditingJob;
+use App\Modules\Identity\Models\User;
+use App\Modules\Notifications\Enums\NotificationType;
+use App\Modules\Notifications\Models\Notification;
+use App\Modules\Notifications\Services\NotificationService;
+use App\Modules\Waves\Models\Wave;
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Mail;
+
+/**
+ * PL-7.1 (plan §7): every message of video editing, in one place. The bell for everyone; MAIL only for "job assigned" to the editor (Q25;
+ * there is no other mail call in this file, by rule). The agency side is bell only (PL-6X.2 ruling 8). Every data bag holds ulids only
+ * (job, wave, brand): never a name, a note, a message, a file name or a link. Called after commit.
+ */
+final class EditingNotifier
+{
+    public function __construct(private readonly NotificationService $notifications) {}
+
+    /** A job was assigned (or reassigned) to an editor: bell and mail. */
+    public function assigned(int $jobId, int $editorId, ?int $actorId): void
+    {
+        [$job, $editor] = [$this->job($jobId), $this->liveEditor($jobId, $editorId)];
+        if ($job === null || $editor === null) {
+            return;
+        }
+        if ($editor->email !== '' && $this->notifications->isEmailEnabled($editor, NotificationType::EditingJobAssigned)) {
+            Mail::to($editor->email)->locale($editor->mailLocale())->queue(new EditingJobAssignedMail($editor->name, $job->ulid));
+        }
+        $this->bell($editor, NotificationType::EditingJobAssigned, $job, $actorId);
+    }
+
+    /** A job was taken off an editor (reassigned to another or put back in the pool by the agency). Bell only. */
+    public function unassigned(int $jobId, int $previousEditorId, ?int $actorId): void
+    {
+        $job = $this->job($jobId);
+        $editor = $this->liveEditor($jobId, $previousEditorId);
+        if ($job !== null && $editor !== null) {
+            $this->bell($editor, NotificationType::EditingJobUnassigned, $job, $actorId);
+        }
+    }
+
+    /** An editor claimed a job from the pool: the agency's admins and managers. Bell only. */
+    public function claimed(int $jobId, int $editorId): void
+    {
+        $job = $this->job($jobId);
+        if ($job === null) {
+            return;
+        }
+        foreach ($this->managers($job->agency_id) as $user) {
+            $this->bell($user, NotificationType::EditingJobClaimed, $job, $editorId);
+        }
+    }
+
+    /** New jobs in the pool of a wave: every editor of the agency, at most one notice per wave per day. Bell only. */
+    public function poolGrew(int $waveId): void
+    {
+        $wave = Wave::query()->withoutGlobalScopes()->whereKey($waveId)->first();
+        if ($wave === null) {
+            return;
+        }
+        $job = EditingJob::query()->withoutGlobalScopes()->where('wave_id', $waveId)->orderByDesc('id')->first();
+        if ($job === null) {
+            return;
+        }
+        $editorIds = AgencyMembership::query()->withoutGlobalScope(BelongsToAgencyScope::class)->where('agency_id', $wave->agency_id)
+            ->where('role', AgencyRole::AgencyEditor->value)->whereNotNull('accepted_at')->whereNull('deleted_at')->pluck('user_id')->all();
+        foreach (User::query()->whereIn('id', $editorIds)->get() as $editor) {
+            $already = Notification::query()->where('recipient_user_id', $editor->id)->where('type', NotificationType::EditingPoolGrew->value)
+                ->where('created_at', '>=', Carbon::now()->startOfDay())->get()
+                ->contains(static fn (Notification $n): bool => ($n->data['wave'] ?? null) === $wave->ulid);
+            if (! $already) {
+                $this->bell($editor, NotificationType::EditingPoolGrew, $job, null);
+            }
+        }
+    }
+
+    /**
+     * A message in a job's thread. From the editor: the agency's admins and managers, and the person who assigned the job when that is a
+     * staff member still in the agency. From the agency: the job's editor.
+     */
+    public function messagePosted(int $jobId, int $authorId, bool $byEditor): void
+    {
+        $job = $this->job($jobId);
+        if ($job === null) {
+            return;
+        }
+        if (! $byEditor) {
+            $editor = $job->editor_user_id === null ? null : $this->liveEditor($jobId, $job->editor_user_id);
+            if ($editor !== null) {
+                $this->bell($editor, NotificationType::EditingAnswerPosted, $job, $authorId);
+            }
+
+            return;
+        }
+        $recipients = $this->managers($job->agency_id);
+        if ($job->assigned_by_user_id !== null && ! $recipients->contains('id', $job->assigned_by_user_id)) {
+            $staff = AgencyMembership::query()->withoutGlobalScope(BelongsToAgencyScope::class)->where('agency_id', $job->agency_id)
+                ->where('user_id', $job->assigned_by_user_id)->where('role', AgencyRole::AgencyStaff->value)->whereNotNull('accepted_at')->whereNull('deleted_at')->exists();
+            $user = $staff ? User::query()->find($job->assigned_by_user_id) : null;
+            if ($user !== null) {
+                $recipients->push($user);
+            }
+        }
+        foreach ($recipients as $user) {
+            if ($user->id !== $authorId) {
+                $this->bell($user, NotificationType::EditingQuestionPosted, $job, $authorId);
+            }
+        }
+    }
+
+    /** The script changed under a job that has an editor (Send update, plan §1.4). Bell only. */
+    public function scriptChanged(int $jobId): void
+    {
+        $job = $this->job($jobId);
+        $editor = $job?->editor_user_id === null ? null : $this->liveEditor($jobId, (int) $job->editor_user_id);
+        if ($job !== null && $editor !== null) {
+            $this->bell($editor, NotificationType::EditingScriptChanged, $job, null);
+        }
+    }
+
+    private function bell(User $recipient, NotificationType $type, EditingJob $job, ?int $actorId): void
+    {
+        $wave = Wave::query()->withoutGlobalScopes()->whereKey($job->wave_id)->first(['id', 'ulid', 'brand_id']);
+        $brandUlid = $wave === null ? null : Brand::withTrashed()->withoutGlobalScopes()->whereKey($wave->brand_id)->value('ulid');
+        $this->notifications->notify(
+            recipient: $recipient,
+            type: $type,
+            subject: $job,
+            actor: $actorId === null ? null : User::query()->find($actorId),
+            data: ['job' => $job->ulid, 'wave' => $wave?->ulid, 'brand' => $brandUlid],
+        );
+    }
+
+    private function job(int $jobId): ?EditingJob
+    {
+        return EditingJob::query()->withoutGlobalScopes()->whereKey($jobId)->first();
+    }
+
+    /** The user, only while they are an accepted, live editor of the job's agency. */
+    private function liveEditor(int $jobId, int $userId): ?User
+    {
+        $job = $this->job($jobId);
+        if ($job === null) {
+            return null;
+        }
+        $live = AgencyMembership::query()->withoutGlobalScope(BelongsToAgencyScope::class)->where('agency_id', $job->agency_id)->where('user_id', $userId)
+            ->where('role', AgencyRole::AgencyEditor->value)->whereNotNull('accepted_at')->whereNull('deleted_at')->exists();
+
+        return $live ? User::query()->find($userId) : null;
+    }
+
+    /** @return Collection<int, User> */
+    private function managers(int $agencyId): Collection
+    {
+        $agency = Agency::query()->find($agencyId);
+
+        return $agency === null ? collect() : $agency->notifiableMembers();
+    }
+}

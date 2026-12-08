@@ -873,7 +873,8 @@
             "whyNotSelected": "créateur informé de sa non-sélection",
             "whyBriefSent": "brief envoyé au créateur",
             "whyDeclined": "le créateur a refusé",
-            "whyFootageSubmitted": "le créateur a envoyé les rushs"
+            "whyFootageSubmitted": "le créateur a envoyé les rushs",
+            "whyEditingStarted": "un monteur a commencé à travailler sur les images"
           }
         },
         "wave": {

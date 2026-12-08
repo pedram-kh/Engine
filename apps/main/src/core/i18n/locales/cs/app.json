@@ -873,7 +873,8 @@
             "whyNotSelected": "tvůrce informován, že nebyl vybrán",
             "whyBriefSent": "brief odeslán tvůrci",
             "whyDeclined": "tvůrce odmítl",
-            "whyFootageSubmitted": "tvůrce odevzdal záběry"
+            "whyFootageSubmitted": "tvůrce odevzdal záběry",
+            "whyEditingStarted": "střihač začal pracovat na záběrech"
           }
         },
         "wave": {

@@ -59,7 +59,14 @@
       "handoff_reminder_sent": "Uma data de {campaign_name} é amanhã.",
       "handoff_ack_overdue": "Por favor, confirma o teu briefing de {campaign_name}: a data já passou.",
       "handoff_agency_alert": "Um briefing precisa da tua atenção.",
-      "handoff_footage_creator": "O teu material de {campaign_name} precisa da tua atenção."
+      "handoff_footage_creator": "O teu material de {campaign_name} precisa da tua atenção.",
+      "editing_job_assigned": "Foi-lhe atribuído um trabalho de edição.",
+      "editing_job_unassigned": "Um trabalho de edição foi-lhe retirado.",
+      "editing_job_claimed": "Um editor pegou num trabalho da reserva.",
+      "editing_question_posted": "Um editor fez uma pergunta sobre um trabalho.",
+      "editing_answer_posted": "A sua agência respondeu num trabalho.",
+      "editing_pool_grew": "Há novos trabalhos de edição prontos a pegar.",
+      "editing_script_changed": "O guião de um dos seus trabalhos mudou."
     },
     "preferences": {
       "title": "Definições de notificações",

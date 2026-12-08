@@ -166,6 +166,8 @@ it('the guarded sites are exactly the files the AH-101 guard test drives', funct
         'app/Modules/Campaigns/Services/AssignmentOfferEditedNotifier.php',
         'app/Modules/Campaigns/Services/CampaignApplicationNotifier.php',
         'app/Modules/Campaigns/Services/JobPostedFanOutService.php',
+        // PL-7.1: its preference proof is EditingNotificationsTest (email=false stops the "job assigned" mail, the bell stays).
+        'app/Modules/Editing/Services/EditingNotifier.php',
         'app/Modules/Messaging/Services/DebouncedMessageMailer.php',
         // PL-6X.1: its preference proof is QuestionnaireNotificationsTest (email=false stops the mail, the in-app row stays).
         'app/Modules/Portal/Questionnaire/Services/QuestionnaireNotifier.php',

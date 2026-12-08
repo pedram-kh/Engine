@@ -873,7 +873,8 @@
             "whyNotSelected": "tekijälle kerrottiin, ettei häntä valittu",
             "whyBriefSent": "tiedote lähetetty tekijälle",
             "whyDeclined": "tekijä kieltäytyi",
-            "whyFootageSubmitted": "tekijä lähetti kuvamateriaalin"
+            "whyFootageSubmitted": "tekijä lähetti kuvamateriaalin",
+            "whyEditingStarted": "editoija aloitti materiaalin työstämisen"
           }
         },
         "wave": {

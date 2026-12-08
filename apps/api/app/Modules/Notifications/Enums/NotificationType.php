@@ -203,6 +203,17 @@ enum NotificationType: string
     // A file answered a file request: once per request, by the atomic status change.
     case FileRequestFulfilled = 'file_request.fulfilled';
 
+    // PL-7.1 (plan §7) — video editing. In-app (the bell) for everyone; MAIL only for "job assigned" to the editor (Q25); never push (the
+    // editor and the agency have no app token). The data bag holds ids and codes ONLY (job, wave and brand ulids): never a name, a note,
+    // a message, a file name or a link.
+    case EditingJobAssigned = 'editing.job_assigned';
+    case EditingJobUnassigned = 'editing.job_unassigned';
+    case EditingJobClaimed = 'editing.job_claimed';
+    case EditingQuestionPosted = 'editing.question_posted';
+    case EditingAnswerPosted = 'editing.answer_posted';
+    case EditingPoolGrew = 'editing.pool_grew';
+    case EditingScriptChanged = 'editing.script_changed';
+
     /**
      * The AuditAction this notification type mirrors. Proves the one-vocabulary
      * tie — every NotificationType value MUST be a live AuditAction value.

@@ -873,7 +873,8 @@
             "whyNotSelected": "създателят е уведомен, че не е избран",
             "whyBriefSent": "брифът е изпратен на създателя",
             "whyDeclined": "създателят отказа",
-            "whyFootageSubmitted": "създателят подаде кадрите си"
+            "whyFootageSubmitted": "създателят подаде кадрите си",
+            "whyEditingStarted": "монтажист започна работа по материала"
           }
         },
         "wave": {

@@ -59,7 +59,14 @@
       "handoff_reminder_sent": "Μια ημερομηνία για την καμπάνια {campaign_name} είναι αύριο.",
       "handoff_ack_overdue": "Παρακαλούμε επιβεβαιώστε το briefing για την καμπάνια {campaign_name}: η ημερομηνία έχει περάσει.",
       "handoff_agency_alert": "Ένα briefing χρειάζεται την προσοχή σας.",
-      "handoff_footage_creator": "Το υλικό σας για το {campaign_name} χρειάζεται την προσοχή σας."
+      "handoff_footage_creator": "Το υλικό σας για το {campaign_name} χρειάζεται την προσοχή σας.",
+      "editing_job_assigned": "Σας ανατέθηκε μια εργασία μοντάζ.",
+      "editing_job_unassigned": "Μια εργασία μοντάζ αφαιρέθηκε από εσάς.",
+      "editing_job_claimed": "Ένας μοντέρ ανέλαβε μια εργασία από τη δεξαμενή.",
+      "editing_question_posted": "Ένας μοντέρ έκανε μια ερώτηση για μια εργασία.",
+      "editing_answer_posted": "Το πρακτορείο σας απάντησε σε μια εργασία.",
+      "editing_pool_grew": "Νέες εργασίες μοντάζ είναι έτοιμες για ανάληψη.",
+      "editing_script_changed": "Το σενάριο μιας από τις εργασίες σας άλλαξε."
     },
     "preferences": {
       "title": "Όχιtification settings",

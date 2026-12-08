@@ -59,7 +59,14 @@
       "handoff_reminder_sent": "Une date pour {campaign_name} est demain.",
       "handoff_ack_overdue": "Merci de confirmer la réception de votre brief pour {campaign_name} : la date est dépassée.",
       "handoff_agency_alert": "Un brief demande votre attention.",
-      "handoff_footage_creator": "Vos rushs pour {campaign_name} demandent votre attention."
+      "handoff_footage_creator": "Vos rushs pour {campaign_name} demandent votre attention.",
+      "editing_job_assigned": "Un travail de montage vous a été confié.",
+      "editing_job_unassigned": "Un travail de montage vous a été retiré.",
+      "editing_job_claimed": "Un monteur a pris un travail dans la réserve.",
+      "editing_question_posted": "Un monteur a posé une question sur un travail.",
+      "editing_answer_posted": "Votre agence a répondu sur un travail.",
+      "editing_pool_grew": "De nouveaux travaux de montage sont prêts à être pris.",
+      "editing_script_changed": "Le script de l’un de vos travaux a changé."
     },
     "preferences": {
       "title": "Paramètres de notification",

@@ -873,7 +873,8 @@
             "whyNotSelected": "kreator obaviješten da nije odabran",
             "whyBriefSent": "brief poslan kreatoru",
             "whyDeclined": "kreator je odbio",
-            "whyFootageSubmitted": "kreator je predao snimljeni materijal"
+            "whyFootageSubmitted": "kreator je predao snimljeni materijal",
+            "whyEditingStarted": "montažer je počeo raditi na snimkama"
           }
         },
         "wave": {

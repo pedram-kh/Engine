@@ -873,7 +873,8 @@
             "whyNotSelected": "il-kreatur ġie infurmat li ma ntgħażilx",
             "whyBriefSent": "il-brief intbagħat lill-kreatur",
             "whyDeclined": "il-kreatur irrifjuta",
-            "whyFootageSubmitted": "il-kreatur ressaq il-filmati"
+            "whyFootageSubmitted": "il-kreatur ressaq il-filmati",
+            "whyEditingStarted": "editur beda jaħdem fuq il-filmati"
           }
         },
         "wave": {

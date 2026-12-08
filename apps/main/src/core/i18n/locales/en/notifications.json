@@ -59,7 +59,14 @@
       "handoff_reminder_sent": "A date for {campaign_name} is tomorrow.",
       "handoff_ack_overdue": "Please acknowledge your brief for {campaign_name}: the date has passed.",
       "handoff_agency_alert": "A brief needs your attention.",
-      "handoff_footage_creator": "Your footage for {campaign_name} needs your attention."
+      "handoff_footage_creator": "Your footage for {campaign_name} needs your attention.",
+      "editing_job_assigned": "You were given an editing job.",
+      "editing_job_unassigned": "An editing job was taken off you.",
+      "editing_job_claimed": "An editor took a job from the pool.",
+      "editing_question_posted": "An editor asked a question on a job.",
+      "editing_answer_posted": "Your agency replied on a job.",
+      "editing_pool_grew": "New editing jobs are ready to take.",
+      "editing_script_changed": "The script of one of your jobs changed."
     },
     "preferences": {
       "title": "Notification settings",

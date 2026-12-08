@@ -873,7 +873,8 @@
             "whyNotSelected": "ο δημιουργός ενημερώθηκε ότι δεν επιλέχθηκε",
             "whyBriefSent": "το brief στάλθηκε στον δημιουργό",
             "whyDeclined": "ο δημιουργός αρνήθηκε",
-            "whyFootageSubmitted": "ο δημιουργός υπέβαλε το υλικό του"
+            "whyFootageSubmitted": "ο δημιουργός υπέβαλε το υλικό του",
+            "whyEditingStarted": "ένας μοντέρ ξεκίνησε να δουλεύει το υλικό"
           }
         },
         "wave": {

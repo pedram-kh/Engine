@@ -873,7 +873,8 @@
             "whyNotSelected": "Creator über die Nichtauswahl informiert",
             "whyBriefSent": "Briefing an den Creator gesendet",
             "whyDeclined": "der Creator hat abgelehnt",
-            "whyFootageSubmitted": "der Creator hat das Footage eingereicht"
+            "whyFootageSubmitted": "der Creator hat das Footage eingereicht",
+            "whyEditingStarted": "ein Cutter hat mit dem Material begonnen"
           }
         },
         "wave": {

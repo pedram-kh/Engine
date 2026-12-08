@@ -59,7 +59,14 @@
       "handoff_reminder_sent": "Kampanijos {campaign_name} terminas – rytoj.",
       "handoff_ack_overdue": "Prašome patvirtinti brifą kampanijai {campaign_name}: terminas praėjo.",
       "handoff_agency_alert": "Vienam brifui reikia jūsų dėmesio.",
-      "handoff_footage_creator": "Jūsų medžiagai kampanijai {campaign_name} reikia jūsų dėmesio."
+      "handoff_footage_creator": "Jūsų medžiagai kampanijai {campaign_name} reikia jūsų dėmesio.",
+      "editing_job_assigned": "Jums paskirtas montavimo darbas.",
+      "editing_job_unassigned": "Montavimo darbas jums buvo atimtas.",
+      "editing_job_claimed": "Montuotojas paėmė darbą iš bendro sąrašo.",
+      "editing_question_posted": "Montuotojas uždavė klausimą apie darbą.",
+      "editing_answer_posted": "Jūsų agentūra atsakė dėl darbo.",
+      "editing_pool_grew": "Nauji montavimo darbai laukia, kol bus paimti.",
+      "editing_script_changed": "Vieno iš jūsų darbų scenarijus pasikeitė."
     },
     "preferences": {
       "title": "Netification settings",

@@ -59,7 +59,14 @@
       "handoff_reminder_sent": "Een datum voor {campaign_name} is morgen.",
       "handoff_ack_overdue": "Bevestig je briefing voor {campaign_name}: de datum is verstreken.",
       "handoff_agency_alert": "Een briefing heeft je aandacht nodig.",
-      "handoff_footage_creator": "Je beeldmateriaal voor {campaign_name} heeft je aandacht nodig."
+      "handoff_footage_creator": "Je beeldmateriaal voor {campaign_name} heeft je aandacht nodig.",
+      "editing_job_assigned": "Je hebt een montageopdracht gekregen.",
+      "editing_job_unassigned": "Een montageopdracht is bij je weggehaald.",
+      "editing_job_claimed": "Een editor heeft een opdracht uit de pool genomen.",
+      "editing_question_posted": "Een editor heeft een vraag gesteld bij een opdracht.",
+      "editing_answer_posted": "Je bureau heeft gereageerd bij een opdracht.",
+      "editing_pool_grew": "Er staan nieuwe montageopdrachten klaar.",
+      "editing_script_changed": "Het script van een van je opdrachten is gewijzigd."
     },
     "preferences": {
       "title": "Meldingsinstellingen",

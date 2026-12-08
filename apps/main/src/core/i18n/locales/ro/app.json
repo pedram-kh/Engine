@@ -873,7 +873,8 @@
             "whyNotSelected": "creatorul a fost informat că nu a fost selectat",
             "whyBriefSent": "briefing trimis creatorului",
             "whyDeclined": "creatorul a refuzat",
-            "whyFootageSubmitted": "creatorul a trimis materialul"
+            "whyFootageSubmitted": "creatorul a trimis materialul",
+            "whyEditingStarted": "un editor a început lucrul la filmări"
           }
         },
         "wave": {

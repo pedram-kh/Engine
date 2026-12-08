@@ -59,7 +59,14 @@
       "handoff_reminder_sent": "Kampaņas {campaign_name} termiņš ir rīt.",
       "handoff_ack_overdue": "Lūdzu, apstipriniet brīfu kampaņai {campaign_name}: termiņš ir beidzies.",
       "handoff_agency_alert": "Kādam brīfam nepieciešama jūsu uzmanība.",
-      "handoff_footage_creator": "Jūsu materiālam kampaņai {campaign_name} nepieciešama jūsu uzmanība."
+      "handoff_footage_creator": "Jūsu materiālam kampaņai {campaign_name} nepieciešama jūsu uzmanība.",
+      "editing_job_assigned": "Jums ir piešķirts montāžas darbs.",
+      "editing_job_unassigned": "Montāžas darbs jums tika atņemts.",
+      "editing_job_claimed": "Montētājs paņēma darbu no kopējā saraksta.",
+      "editing_question_posted": "Montētājs uzdeva jautājumu par darbu.",
+      "editing_answer_posted": "Jūsu aģentūra atbildēja par darbu.",
+      "editing_pool_grew": "Jauni montāžas darbi gaida, kad tos paņems.",
+      "editing_script_changed": "Viena no jūsu darbiem scenārijs ir mainījies."
     },
     "preferences": {
       "title": "Nētification settings",

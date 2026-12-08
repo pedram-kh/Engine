@@ -59,7 +59,14 @@
       "handoff_reminder_sent": "Termín pre kampaň {campaign_name} je zajtra.",
       "handoff_ack_overdue": "Potvrďte brief ku kampani {campaign_name}: termín už uplynul.",
       "handoff_agency_alert": "Brief vyžaduje vašu pozornosť.",
-      "handoff_footage_creator": "Vaše zábery pre {campaign_name} vyžadujú vašu pozornosť."
+      "handoff_footage_creator": "Vaše zábery pre {campaign_name} vyžadujú vašu pozornosť.",
+      "editing_job_assigned": "Dostali ste zákazku na strih.",
+      "editing_job_unassigned": "Zákazka na strih vám bola odobratá.",
+      "editing_job_claimed": "Strihač si vzal zákazku zo spoločného zoznamu.",
+      "editing_question_posted": "Strihač položil otázku k zákazke.",
+      "editing_answer_posted": "Vaša agentúra odpovedala pri zákazke.",
+      "editing_pool_grew": "Nové zákazky na strih čakajú na prevzatie.",
+      "editing_script_changed": "Scenár jednej z vašich zákaziek sa zmenil."
     },
     "preferences": {
       "title": "Nastavenia oznámenia",

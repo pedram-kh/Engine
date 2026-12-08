@@ -59,7 +59,14 @@
       "handoff_reminder_sent": "Tá dáta do {campaign_name} amárach.",
       "handoff_ack_overdue": "Deimhnigh do bhriefing do {campaign_name}: tá an dáta imithe.",
       "handoff_agency_alert": "Tá briefing ag teastáil d'aird.",
-      "handoff_footage_creator": "Teastaíonn d'aird ar do scannáin le haghaidh {campaign_name}."
+      "handoff_footage_creator": "Teastaíonn d'aird ar do scannáin le haghaidh {campaign_name}.",
+      "editing_job_assigned": "Tugadh jab eagarthóireachta duit.",
+      "editing_job_unassigned": "Baineadh jab eagarthóireachta díot.",
+      "editing_job_claimed": "Thóg eagarthóir jab ón gcomhthiomsú.",
+      "editing_question_posted": "Chuir eagarthóir ceist faoi jab.",
+      "editing_answer_posted": "D’fhreagair do ghníomhaireacht ar jab.",
+      "editing_pool_grew": "Tá jabanna nua eagarthóireachta réidh le tógáil.",
+      "editing_script_changed": "Athraíodh script de cheann de do jabanna."
     },
     "preferences": {
       "title": "Níltification settings",

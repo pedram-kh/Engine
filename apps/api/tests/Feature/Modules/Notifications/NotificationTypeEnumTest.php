@@ -82,6 +82,14 @@ it('NotificationType catalogue lists exactly the curated membership', function (
         'client_team.person_added',
         'client_file.uploaded',
         'file_request.fulfilled',
+        // PL-7.1: video editing.
+        'editing.job_assigned',
+        'editing.job_unassigned',
+        'editing.job_claimed',
+        'editing.question_posted',
+        'editing.answer_posted',
+        'editing.pool_grew',
+        'editing.script_changed',
     ];
 
     $actual = array_map(fn (NotificationType $case): string => $case->value, NotificationType::cases());

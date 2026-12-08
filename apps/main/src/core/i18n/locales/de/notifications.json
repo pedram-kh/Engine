@@ -59,7 +59,14 @@
       "handoff_reminder_sent": "Ein Termin für {campaign_name} ist morgen.",
       "handoff_ack_overdue": "Bitte bestätige dein Briefing für {campaign_name}: Das Datum ist verstrichen.",
       "handoff_agency_alert": "Ein Briefing braucht deine Aufmerksamkeit.",
-      "handoff_footage_creator": "Dein Footage für {campaign_name} braucht deine Aufmerksamkeit."
+      "handoff_footage_creator": "Dein Footage für {campaign_name} braucht deine Aufmerksamkeit.",
+      "editing_job_assigned": "Dir wurde ein Schnittauftrag zugewiesen.",
+      "editing_job_unassigned": "Ein Schnittauftrag wurde dir abgenommen.",
+      "editing_job_claimed": "Ein Cutter hat einen Auftrag aus dem Pool übernommen.",
+      "editing_question_posted": "Ein Cutter hat eine Frage zu einem Auftrag gestellt.",
+      "editing_answer_posted": "Deine Agentur hat zu einem Auftrag geantwortet.",
+      "editing_pool_grew": "Neue Schnittaufträge können übernommen werden.",
+      "editing_script_changed": "Das Skript eines deiner Aufträge hat sich geändert."
     },
     "preferences": {
       "title": "Benachrichtigungseinstellungen",

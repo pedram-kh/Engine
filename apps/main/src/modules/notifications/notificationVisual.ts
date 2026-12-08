@@ -72,6 +72,14 @@ const VISUALS: Partial<Record<NotificationType, NotificationVisual>> = {
   'campaign_application.submitted': { icon: 'mdi-briefcase-outline', tone: 'info' },
   'campaign_application.accepted': { icon: 'mdi-check-circle-outline', tone: 'success' },
   'campaign_application.rejected': { icon: 'mdi-close-circle-outline', tone: 'danger' },
+  // PL-7.1: video editing.
+  'editing.job_assigned': { icon: 'mdi-movie-open-outline', tone: 'accent' },
+  'editing.job_unassigned': { icon: 'mdi-movie-off-outline', tone: 'neutral' },
+  'editing.job_claimed': { icon: 'mdi-movie-open-check-outline', tone: 'info' },
+  'editing.question_posted': { icon: 'mdi-comment-question-outline', tone: 'info' },
+  'editing.answer_posted': { icon: 'mdi-comment-text-outline', tone: 'info' },
+  'editing.pool_grew': { icon: 'mdi-movie-open-plus-outline', tone: 'info' },
+  'editing.script_changed': { icon: 'mdi-script-text-outline', tone: 'neutral' },
 }
 
 /** The icon + tone for a type; an unknown type (the wire may send one) is a neutral bell. */

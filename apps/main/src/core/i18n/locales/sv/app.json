@@ -873,7 +873,8 @@
             "whyNotSelected": "skaparen har fått besked om att hen inte valdes",
             "whyBriefSent": "briefen skickades till skaparen",
             "whyDeclined": "skaparen tackade nej",
-            "whyFootageSubmitted": "skaparen skickade in sitt material"
+            "whyFootageSubmitted": "skaparen skickade in sitt material",
+            "whyEditingStarted": "en klippare började arbeta med materialet"
           }
         },
         "wave": {

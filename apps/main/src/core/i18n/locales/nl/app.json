@@ -873,7 +873,8 @@
             "whyNotSelected": "creator verteld dat ze niet gekozen zijn",
             "whyBriefSent": "briefing naar de creator gestuurd",
             "whyDeclined": "de creator heeft afgewezen",
-            "whyFootageSubmitted": "de creator heeft het beeldmateriaal ingediend"
+            "whyFootageSubmitted": "de creator heeft het beeldmateriaal ingediend",
+            "whyEditingStarted": "een editor is met het beeldmateriaal begonnen"
           }
         },
         "wave": {

@@ -873,7 +873,8 @@
             "whyNotSelected": "kūrėjui pranešta, kad jis nebuvo pasirinktas",
             "whyBriefSent": "brifas išsiųstas kūrėjui",
             "whyDeclined": "kūrėjas atsisakė",
-            "whyFootageSubmitted": "kūrėjas pateikė medžiagą"
+            "whyFootageSubmitted": "kūrėjas pateikė medžiagą",
+            "whyEditingStarted": "montuotojas pradėjo dirbti su medžiaga"
           }
         },
         "wave": {

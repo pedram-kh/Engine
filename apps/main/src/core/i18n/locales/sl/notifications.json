@@ -59,7 +59,14 @@
       "handoff_reminder_sent": "Rok za {campaign_name} je jutri.",
       "handoff_ack_overdue": "Prosimo, potrdite brief za {campaign_name}: rok je potekel.",
       "handoff_agency_alert": "Brief potrebuje vašo pozornost.",
-      "handoff_footage_creator": "Vaš posnetek za {campaign_name} potrebuje vašo pozornost."
+      "handoff_footage_creator": "Vaš posnetek za {campaign_name} potrebuje vašo pozornost.",
+      "editing_job_assigned": "Dodeljeno vam je delo montaže.",
+      "editing_job_unassigned": "Delo montaže vam je bilo odvzeto.",
+      "editing_job_claimed": "Montažer je prevzel delo iz skupnega seznama.",
+      "editing_question_posted": "Montažer je zastavil vprašanje pri delu.",
+      "editing_answer_posted": "Vaša agencija je odgovorila pri delu.",
+      "editing_pool_grew": "Nova dela montaže čakajo na prevzem.",
+      "editing_script_changed": "Scenarij enega od vaših del se je spremenil."
     },
     "preferences": {
       "title": "Nastanjeitve oznámení",

@@ -59,7 +59,14 @@
       "handoff_reminder_sent": "Una data per {campaign_name} è domani.",
       "handoff_ack_overdue": "Conferma il tuo brief per {campaign_name}: la data è passata.",
       "handoff_agency_alert": "Un brief richiede la tua attenzione.",
-      "handoff_footage_creator": "Il tuo girato per {campaign_name} richiede la tua attenzione."
+      "handoff_footage_creator": "Il tuo girato per {campaign_name} richiede la tua attenzione.",
+      "editing_job_assigned": "Ti è stato assegnato un lavoro di montaggio.",
+      "editing_job_unassigned": "Ti è stato tolto un lavoro di montaggio.",
+      "editing_job_claimed": "Un montatore ha preso un lavoro dalla bacheca.",
+      "editing_question_posted": "Un montatore ha fatto una domanda su un lavoro.",
+      "editing_answer_posted": "La tua agenzia ha risposto su un lavoro.",
+      "editing_pool_grew": "Nuovi lavori di montaggio sono pronti da prendere.",
+      "editing_script_changed": "Il copione di uno dei tuoi lavori è cambiato."
     },
     "preferences": {
       "title": "Impostazioni notifiche",

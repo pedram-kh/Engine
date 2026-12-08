@@ -873,7 +873,8 @@
             "whyNotSelected": "az alkotó értesítést kapott, hogy nem őt választották",
             "whyBriefSent": "a brief elküldve az alkotónak",
             "whyDeclined": "az alkotó elutasította",
-            "whyFootageSubmitted": "az alkotó beküldte a felvételeket"
+            "whyFootageSubmitted": "az alkotó beküldte a felvételeket",
+            "whyEditingStarted": "egy vágó elkezdett dolgozni a felvételeken"
           }
         },
         "wave": {

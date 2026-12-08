@@ -59,7 +59,14 @@
       "handoff_reminder_sent": "A(z) {campaign_name} egyik határideje holnap van.",
       "handoff_ack_overdue": "Kérjük, erősítsd meg a(z) {campaign_name} briefjét: a határidő lejárt.",
       "handoff_agency_alert": "Egy brief a figyelmedet igényli.",
-      "handoff_footage_creator": "A(z) {campaign_name} felvételeid figyelmet igényelnek."
+      "handoff_footage_creator": "A(z) {campaign_name} felvételeid figyelmet igényelnek.",
+      "editing_job_assigned": "Vágási feladatot kaptál.",
+      "editing_job_unassigned": "Egy vágási feladatot elvettek tőled.",
+      "editing_job_claimed": "Egy vágó átvett egy feladatot a közös listáról.",
+      "editing_question_posted": "Egy vágó kérdést tett fel egy feladatnál.",
+      "editing_answer_posted": "Az ügynökséged válaszolt egy feladatnál.",
+      "editing_pool_grew": "Új vágási feladatok várnak átvételre.",
+      "editing_script_changed": "Az egyik feladatod forgatókönyve megváltozott."
     },
     "preferences": {
       "title": "Nemtification settings",
