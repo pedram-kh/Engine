@@ -16,3 +16,20 @@ Made with ffmpeg 6.1 inside a throwaway container (`jrottenberg/ffmpeg:6.1-alpin
 A walk that wants to try a bigger file (the 2 GB limit, a slow connection) uses its own file; these stay small on purpose.
 
 Checked afterwards by reading the file boxes (no ffprobe on the machine): all three are 2.0 s, 320x568, H.264 (`avc1`, written by libx264 through ffmpeg 6.1); the two MP4 files also carry an AAC track (`mp4a`); the MOV has the `qt` brand and no audio track.
+
+## Final ads (PL-7.2)
+
+Two more, for the PL-7.2 walk (`Pl72WalkSeeder`): one file that matches the walk wave's editing spec (9:16, 15 to 30 seconds) and one
+that does not, so the information-only spec line shows both answers.
+
+| file                       | container         | what it is                                                                    |
+| -------------------------- | ----------------- | ----------------------------------------------------------------------------- |
+| `pl72-ad-portrait-18s.mp4` | MP4 (H.264 + AAC) | 18 s, 180x320 (9:16), ffmpeg `testsrc2` at 8 fps and a 520 Hz sine tone       |
+| `pl72-ad-landscape-8s.mp4` | MP4 (H.264)       | 8 s, 320x180 (16:9), ffmpeg `mandelbrot` at 8 fps, no sound: outside the spec |
+
+Made on 2026-12-08 with the same image (`jrottenberg/ffmpeg:6.1-alpine`, run with no network), for example:
+
+    ffmpeg -f lavfi -i "testsrc2=size=180x320:rate=8:duration=18" -f lavfi -i "sine=frequency=520:duration=18" \
+      -c:v libx264 -preset veryfast -crf 38 -pix_fmt yuv420p -c:a aac -b:a 24k -shortest -movflags +faststart pl72-ad-portrait-18s.mp4
+
+Checked with that image's ffprobe: 180x320 and 18.0 s; 320x180 and 8.0 s.
