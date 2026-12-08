@@ -13,7 +13,7 @@ import { editingApi } from '@/modules/editing/api/editing.api'
 import { editingErrorCode, editingErrorKey } from '@/modules/editing/editingErrors'
 import { formatDay, jobStateKey } from '@/modules/editing/jobView'
 import EditingJobPill from '@/modules/editing/components/EditingJobPill.vue'
-import EditingThread from '@/modules/editing/components/EditingThread.vue'
+import EditingQuestions from '@/modules/editing/components/EditingQuestions.vue'
 
 const props = defineProps<{
   agencyId: string
@@ -225,8 +225,9 @@ onMounted(load)
           {{ job.notes ?? t('app.editing.agency.noNotes') }}
         </p>
 
-        <h3 class="text-subtitle-2 mt-5 mb-2">{{ t('app.editing.thread.title') }}</h3>
-        <EditingThread :job-id="job.id" :can-post="job.can.message" :read-only="!job.can.message" />
+        <div class="mt-5">
+          <EditingQuestions :job-id="job.id" :read-only="!job.can.message" @gone="load" />
+        </div>
       </template>
     </v-card-text>
   </v-card>

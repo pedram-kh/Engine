@@ -15,6 +15,10 @@ const props = defineProps<{
   store: CommentStore
   thread: CvThread
   copyWord?: 'copy' | 'version'
+  /** PL-7.1 A4: a message in a flat list (an editing job's questions): no Reply. Off by default. */
+  flat?: boolean
+  /** The host's words for a deleted message; the comments' own string otherwise. */
+  deletedText?: string
 }>()
 const { t, locale } = useI18n()
 const MAX = 4000
@@ -130,7 +134,7 @@ async function strip(c: CvComment): Promise<void> {
         </p>
         <p v-else class="cv-comment__gone" data-test="cv-comment-deleted">
           <span class="mdi mdi-delete-outline" aria-hidden="true"></span
-          >{{ t('cv.comments.deleted') }}
+          >{{ deletedText ?? t('cv.comments.deleted') }}
         </p>
 
         <form v-if="editing === c.id" class="cv-comment__form" @submit.prevent="saveEdit(c)">
@@ -241,8 +245,14 @@ async function strip(c: CvComment): Promise<void> {
       </li>
     </ul>
 
-    <div class="cv-thread__actions">
-      <button type="button" class="cv-link-btn" data-test="cv-thread-reply" @click="startReply">
+    <div v-if="flat !== true || thread.can_resolve" class="cv-thread__actions">
+      <button
+        v-if="flat !== true"
+        type="button"
+        class="cv-link-btn"
+        data-test="cv-thread-reply"
+        @click="startReply"
+      >
         <span class="mdi mdi-reply-outline" aria-hidden="true"></span>{{ t('cv.comments.reply') }}
       </button>
       <button

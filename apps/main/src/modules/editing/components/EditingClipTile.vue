@@ -131,8 +131,9 @@ function failed(): void {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: rgba(11, 11, 12, 0.55);
-  color: #ffffff;
+  /* Frame 02's play disc: the page's own background at 55 % over the clip, the icon in the surface's text colour. */
+  background: rgba(var(--v-theme-background), 0.55);
+  color: rgb(var(--v-theme-on-surface));
 }
 .clip__video {
   width: 100%;

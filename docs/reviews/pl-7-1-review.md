@@ -542,3 +542,49 @@ Pest (serial, `-d memory_limit=1G`), each folder alone:
   - scratch files in the session scratchpad.
 - The walk password and the platform admin's two-step secret for the browser pass were kept only in mode-600 files in the session
   scratchpad, never printed, and are deleted at the end of the session.
+
+## Walk fixes (2026-12-08): after Pedram's walk
+
+Pedram's walk findings, his rulings, the causes of A1 and A2 and the full runs are written in Part C of this close-out. Each item's
+own record is added here as it is committed.
+
+### A4 — questions in the comments panel
+
+- **The component:** `CommentsBox` from `@catalyst/client-view` (`packages/client-view/src/components/CommentsBox.vue`, with its
+  `CommentThread.vue` and `createCommentStore`). It is the panel the strategy sections (`SectionClientStrip`) and the script step
+  (`ScriptClientPanel`) use for their comments: one button with a count that opens and closes the panel, which grows with the thread.
+- **Where:** the editor's job page (`EditorJobPage.vue`, the questions card) and the agency's Editing page (`EditingJobPanel.vue`),
+  through one wrapper, `apps/main/src/modules/editing/components/EditingQuestions.vue`. `EditingThread.vue` and its spec are removed.
+- **What the panel needed, all opt-in, so every existing use is unchanged** (pinned by
+  `packages/client-view/tests/unit/commentsBoxOptions.spec.ts`):
+  - `variant="team"`: the agency's look without the "Visible to the client" label;
+  - `flat`: one count instead of the Open and Resolved pills, no group heading, no Reply;
+  - `readOnly`: no composer (staff);
+  - `max`: the limit (the questions' API allows 2000; the comments' 4000 stays the default);
+  - `texts`: the host's words ("Questions", "No questions yet.", "Message removed").
+  - In `write.ts` the anchor gains a `host` kind, used only by the editing adapter. The portal's query builder narrows it out
+    (`apps/portal/src/api/portalApi.ts`); the portal never makes one.
+- **The calls are the job's own** (`apps/main/src/modules/editing/questionsApi.ts`):
+  - `messages`, `postMessage` with its request id, and `removeMessage`;
+  - each message becomes a thread of one comment;
+  - a request id is kept on a network failure, a 429 or a 5xx, so a retry cannot make a second message;
+  - a 403 (the job is no longer this person's) asks the page to read the job again;
+  - answer, reply, edit, resolve and reopen are not offered.
+- **No new behaviour:** the same messages, order, "A former team member", removed messages kept without text, delete only on one's
+  own live message, read-only for staff.
+- **Differences from the old thread, said plainly:**
+  - the time shows as the panel shows it for comments;
+  - a refused send shows the panel's own error sentence, not the editing module's wording.
+- **Tests:**
+  - `EditingQuestions.spec.ts` (11);
+  - `WaveEditingPage.spec.ts` (staff: no composer, with the manager as the positive control);
+  - `EditorJobPage.spec.ts` (the panel is on my own job; no questions on a pool preview);
+  - `commentsBoxOptions.spec.ts` (6).
+- **Break-reverts** (each restored, `git diff` checked):
+  - `flat` no longer hiding Reply → red in `commentsBoxOptions.spec.ts`. The first run stayed green because the actions row hides
+    itself when nothing can be resolved, so a resolvable thread case was added; with it, red.
+  - `readOnly` no longer hiding the composer → red in `commentsBoxOptions.spec.ts`, `EditingQuestions.spec.ts` and
+    `WaveEditingPage.spec.ts`.
+- **Found while checking:** the architecture gate `no-hard-coded-colors` was red from A3 (`9d8b2d56`): the clip tile's play disc used
+  a literal colour. It now uses the theme's background at 55 % and the surface's text colour. The gate is green again.
+- **Not yet done for A4:** the browser check on the walk stack. It is in Part B.

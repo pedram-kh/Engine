@@ -7,6 +7,11 @@
  * the item that has comments (the whole item, a picture, a hook, a line): a heading that says what the group is on (click it to scroll to
  * that part), the open threads (one card each, replies indented), the resolved threads folded under "Resolved n", and a separate
  * "New comment" composer with its own Send button at the end of the group. Plain text only.
+ *
+ * PL-7.1 walk fix A4: the same panel holds an editing job's questions (the agency app, no client). Optional props, all off by default
+ * so every existing use is unchanged: `variant: 'team'` (the agency's theme in a quiet frame, no "Visible to the client" label), `flat`
+ * (one list of messages: one count pill, no group heading, no Reply, no resolved fold), `readOnly` (no composer), `max` (the host's
+ * length limit) and `texts` (the host's own words for the toggle, the empty line, the composer and a deleted message).
  */
 import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
@@ -27,8 +32,25 @@ import CommentThread from './CommentThread.vue'
 const props = defineProps<{
   api: CommentsApi
   anchor: CommentAnchor
-  /** `agency`: the agency's own panel: a blue frame and the label "Visible to the client", never mistaken for the internal notes. */
-  variant?: 'agency'
+  /**
+   * `agency`: the agency's own panel: a blue frame and the label "Visible to the client", never mistaken for the internal notes.
+   * `team`: a thread inside the agency's own team (no client): the agency's theme in a quiet frame, with no client label.
+   */
+  variant?: 'agency' | 'team'
+  /** One plain list of messages (no parts, no replies, nothing to resolve). */
+  flat?: boolean
+  /** Show the messages without the composer. */
+  readOnly?: boolean
+  /** The longest message the host accepts (default 4000). */
+  max?: number
+  /** The host's own words; each falls back to the comments' own string. */
+  texts?: {
+    title?: string
+    none?: string
+    newComment?: string
+    placeholder?: string
+    deleted?: string
+  }
   /** The item's total before the threads are read (the payload's own count). */
   counts?: CvCounts
   /** The other parts of the item a comment can hang on (hooks, lines, pictures), in order. The item itself is always the first group. */
@@ -48,8 +70,8 @@ const props = defineProps<{
 const emit = defineEmits<{ changed: []; gone: []; unauthorized: [] }>()
 
 const { t } = useI18n()
-const MAX = 4000
-const NEAR = 3500
+const MAX = props.max ?? 4000
+const NEAR = Math.floor(MAX * 0.875)
 
 const store: CommentStore =
   props.store ??
@@ -58,7 +80,7 @@ const store: CommentStore =
     () => props.anchor,
     () => props.parts ?? [],
     {
-      variant: props.variant,
+      variant: props.variant === undefined ? undefined : 'agency',
       onChanged: () => emit('changed'),
       onGone: () => emit('gone'),
       onUnauthorized: () => emit('unauthorized'),
@@ -140,6 +162,12 @@ const groups = computed<Group[]>(() => {
 const total = computed<CvCounts>(() =>
   store.loaded.value ? store.total.value : (props.counts ?? { open: 0, resolved: 0 }),
 )
+/** A flat list counts its messages that still have their text. */
+const flatCount = computed(() =>
+  store.loaded.value
+    ? store.threads.value.filter((th) => th.comments.some((c) => c.state === 'ok')).length
+    : (props.counts?.open ?? 0),
+)
 const hasNew = computed(() =>
   store.threads.value.some((th) => th.comments.some((c) => c.new === true)),
 )
@@ -190,7 +218,8 @@ async function send(p: CommentPart): Promise<void> {
   <section
     class="cv-comments"
     :class="{
-      'cv-comments--agency': variant === 'agency',
+      'cv-comments--agency': variant === 'agency' || variant === 'team',
+      'cv-comments--team': variant === 'team',
       'cv-comments--only': only !== undefined,
     }"
     :data-variant="variant ?? 'client'"
@@ -205,13 +234,16 @@ async function send(p: CommentPart): Promise<void> {
       @click="toggle"
     >
       <span class="mdi mdi-comment-outline" aria-hidden="true"></span>
-      <span>{{ t('cv.comments.title') }}</span>
-      <span class="cv-pill cv-pill--amber" data-test="cv-comments-open">{{
-        t('cv.comments.open', { count: total.open })
-      }}</span>
-      <span class="cv-pill" data-test="cv-comments-resolved">{{
-        t('cv.comments.resolved', { count: total.resolved })
-      }}</span>
+      <span>{{ texts?.title ?? t('cv.comments.title') }}</span>
+      <span v-if="flat" class="cv-pill" data-test="cv-comments-count">{{ flatCount }}</span>
+      <template v-else>
+        <span class="cv-pill cv-pill--amber" data-test="cv-comments-open">{{
+          t('cv.comments.open', { count: total.open })
+        }}</span>
+        <span class="cv-pill" data-test="cv-comments-resolved">{{
+          t('cv.comments.resolved', { count: total.resolved })
+        }}</span>
+      </template>
       <span v-if="hasNew" class="cv-pill cv-pill--new" data-test="cv-comments-new">{{
         t('cv.comments.new')
       }}</span>
@@ -238,7 +270,7 @@ async function send(p: CommentPart): Promise<void> {
           data-test="cv-group"
           :data-part="g.part.key"
         >
-          <header class="cv-cgroup__head">
+          <header v-if="!flat" class="cv-cgroup__head">
             <button
               v-if="only === undefined && !g.other"
               type="button"
@@ -262,7 +294,7 @@ async function send(p: CommentPart): Promise<void> {
             class="cv-muted"
             data-test="cv-comments-none"
           >
-            {{ t('cv.comments.none') }}
+            {{ texts?.none ?? t('cv.comments.none') }}
           </p>
           <ul v-if="g.open.length > 0" class="cv-threads">
             <CommentThread
@@ -271,6 +303,8 @@ async function send(p: CommentPart): Promise<void> {
               :store="store"
               :thread="th"
               :copy-word="copyWord"
+              :flat="flat"
+              :deleted-text="texts?.deleted"
             />
           </ul>
           <div v-if="g.resolved.length > 0" class="cv-cgroup__resolved">
@@ -300,13 +334,13 @@ async function send(p: CommentPart): Promise<void> {
           </div>
 
           <form
-            v-if="!g.other"
+            v-if="!g.other && readOnly !== true"
             class="cv-composer"
             data-test="cv-composer"
             @submit.prevent="send(g.part)"
           >
             <label class="cv-composer__label" :for="`${store.uid}-${g.part.key}`">{{
-              t('cv.comments.newComment')
+              texts?.newComment ?? t('cv.comments.newComment')
             }}</label>
             <textarea
               :id="`${store.uid}-${g.part.key}`"
@@ -316,7 +350,7 @@ async function send(p: CommentPart): Promise<void> {
               :maxlength="MAX"
               :value="draftOfPart(g.part)"
               :disabled="preview"
-              :placeholder="t('cv.comments.placeholder')"
+              :placeholder="texts?.placeholder ?? t('cv.comments.placeholder')"
               @input="onDraft(g.part, ($event.target as HTMLTextAreaElement).value)"
             ></textarea>
             <div class="cv-answer__row">

@@ -56,6 +56,11 @@ export type CommentAnchor =
       pictureKind: 'concept' | 'script'
       pictureRef: string
     }
+  /**
+   * PL-7.1 A4: a thread the host keeps itself (an editing job's questions in the agency app). It names the host's own record so each
+   * thread keeps its own draft; the host's adapter reads it, never the client API.
+   */
+  | { kind: 'host'; thread: string }
 
 export interface CvComment {
   id: string
@@ -131,6 +136,10 @@ export interface ClientViewActions {
 /** The query/body fields that name a comment anchor, as the server reads them (snake_case). */
 export function commentAnchorFields(a: CommentAnchor): Record<string, string> {
   const q: Record<string, string> = { kind: a.kind }
+  if (a.kind === 'host') {
+    q['thread'] = a.thread
+    return q
+  }
   if (a.kind === 'section') {
     q['section'] = a.section
     if (a.market !== null) q['market'] = a.market

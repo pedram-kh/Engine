@@ -59,6 +59,14 @@ describe('EditorJobPage', () => {
     vi.restoreAllMocks()
   })
 
+  it('my own job shows its questions in the comments panel and reads them (walk fix A4)', async () => {
+    const { wrapper } = await mountEditing(EditorJobPage, { path: PATH })
+    const box = wrapper.find('[data-test="editor-job-questions"] [data-test="cv-comments-toggle"]')
+    expect(box.exists()).toBe(true)
+    expect(box.text()).toContain('Questions')
+    expect(editingApi.messages).toHaveBeenCalledWith('AGENCY', '01JOB00000000000000000000A')
+  })
+
   it(`shows the title, the spec and the strategist's notes`, async () => {
     const { wrapper } = await mountEditing(EditorJobPage, { path: PATH })
     expect(editingApi.job).toHaveBeenCalledWith('AGENCY', '01JOB00000000000000000000A')
@@ -171,7 +179,7 @@ describe('EditorJobPage', () => {
     expect(wrapper.find('[data-test="editor-job-download-all"]').exists()).toBe(false)
     expect(wrapper.find('[data-test="editing-clip-download-CLIP1"]').exists()).toBe(false)
     expect(wrapper.find('[data-test="editing-clip-play-CLIP1"]').exists()).toBe(false)
-    expect(wrapper.find('[data-test="editing-thread"]').exists()).toBe(false)
+    expect(wrapper.find('[data-test="editing-questions"]').exists()).toBe(false)
     expect(editingApi.messages).not.toHaveBeenCalled()
   })
 

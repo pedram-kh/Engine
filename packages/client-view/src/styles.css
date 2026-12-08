@@ -1477,6 +1477,15 @@
 .cv-comments--agency .cv-comments__toggle {
   color: #1f4fb8;
 }
+/* PL-7.1 A4: a thread inside the agency's own team (an editing job's questions): the agency's theme, a quiet frame, no client blue. */
+.cv-comments--agency.cv-comments--team {
+  border-top: 0;
+  padding: 0;
+  background: transparent;
+}
+.cv-comments--agency.cv-comments--team .cv-comments__toggle {
+  color: rgb(var(--v-theme-on-surface));
+}
 .cv-comments__visible {
   display: flex;
   align-items: center;

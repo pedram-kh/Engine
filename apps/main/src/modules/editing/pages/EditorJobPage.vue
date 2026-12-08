@@ -22,7 +22,7 @@ import {
 import { useAgencyStore } from '@/core/stores/useAgencyStore'
 import EditingClipTile from '@/modules/editing/components/EditingClipTile.vue'
 import EditingJobPill from '@/modules/editing/components/EditingJobPill.vue'
-import EditingThread from '@/modules/editing/components/EditingThread.vue'
+import EditingQuestions from '@/modules/editing/components/EditingQuestions.vue'
 import { editingApi } from '@/modules/editing/api/editing.api'
 import { editingErrorCode, editingErrorKey } from '@/modules/editing/editingErrors'
 import { useEditorCounts } from '@/modules/editing/composables/useEditorCounts'
@@ -696,12 +696,18 @@ onMounted(load)
           </v-card>
 
           <v-card variant="flat" class="job__card editing-surface" data-test="editor-job-questions">
-            <h2 class="job__h2 mb-1">{{ t('app.editing.thread.title') }}</h2>
-            <p class="text-caption text-medium-emphasis">{{ t('app.editing.thread.hint') }}</p>
-            <EditingThread v-if="job.can.message" :job-id="job.id" :can-post="job.can.message" />
-            <p v-else class="text-caption text-medium-emphasis mb-0">
-              {{ t('app.editing.thread.claimFirst') }}
-            </p>
+            <template v-if="job.can.message">
+              <EditingQuestions :job-id="job.id" @gone="reloadQuietly" />
+              <p class="text-caption editing-text-tertiary mt-2 mb-0">
+                {{ t('app.editing.thread.hint') }}
+              </p>
+            </template>
+            <template v-else>
+              <h2 class="job__h2 mb-1">{{ t('app.editing.thread.title') }}</h2>
+              <p class="text-caption editing-text-secondary mb-0">
+                {{ t('app.editing.thread.claimFirst') }}
+              </p>
+            </template>
           </v-card>
         </aside>
       </div>

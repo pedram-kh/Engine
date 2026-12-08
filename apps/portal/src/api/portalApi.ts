@@ -217,6 +217,9 @@ function portalActions(wave: string): ClientViewActions {
       if (a.market !== null) q['market'] = a.market
       return q
     }
+    // A `host` anchor belongs to a host's own thread (the editing job's questions in the main app, PL-7.1 walk fix A4); the portal
+    // never makes one, and its API has no such kind, so the kind alone goes and the server refuses it.
+    if (a.kind === 'host') return q
     q['market'] = a.market
     if ('concept' in a && a.concept !== undefined) q['concept'] = a.concept
     if ('creator' in a && a.creator !== undefined) q['creator'] = a.creator
