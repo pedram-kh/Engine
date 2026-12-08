@@ -1,0 +1,46 @@
+/*
+ * PL-7.1 walk fix A3 (Pedram's ruling 2026-12-08: purely visual) — the editor screens' surfaces as frames 01 (`209:6824`) and 02
+ * (`209:7208`) draw them. Vuetify's outlined card draws its border in the text colour, which made every card a bright white frame;
+ * the frames use a quiet 1px border (#2e2e33, `border-color`) on the surface (#1b1b1d, `surface`) with a 12px radius. No behaviour.
+ */
+
+/* Card: frame "Container" with bg/surface, border/default, radius/2xl. */
+.editing-surface {
+  border: 1px solid rgb(var(--v-theme-border-color)) !important;
+  border-radius: 12px !important;
+  background-color: rgb(var(--v-theme-surface)) !important;
+  color: rgb(var(--v-theme-on-surface));
+}
+
+/* A sunken card (the frame's script blocks and the step bar): bg/sidebar. */
+.editing-surface--sunken {
+  background-color: rgb(var(--v-theme-sidebar)) !important;
+}
+
+/* Secondary button (frame "Browse open pool", "Download footage"): bg/sidebar, border/strong, radius 8, 38px. */
+.editing-btn-quiet.v-btn {
+  background-color: rgb(var(--v-theme-sidebar));
+  /* #ededed at 18% over #151516 is about #3a3a3c, the frame's border/strong (#3a3a40); the theme has no slot for it. */
+  border: 1px solid rgba(var(--v-theme-on-surface), 0.18);
+  border-radius: 8px;
+  height: 38px;
+  letter-spacing: normal;
+}
+
+/* Column and field labels: 11px, semibold, 0.6px tracking, upper case, tertiary text. */
+.editing-label {
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 14px;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: rgb(var(--v-theme-text-tertiary));
+}
+
+/* Secondary and tertiary text lines. */
+.editing-text-secondary {
+  color: rgb(var(--v-theme-on-surface-variant));
+}
+.editing-text-tertiary {
+  color: rgb(var(--v-theme-text-tertiary));
+}

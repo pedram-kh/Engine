@@ -85,3 +85,70 @@ touched (the agency walk baseline stays as it is).
 
 Nothing in either table is a defect against a ruling. The noticeable ones that were not changed (counter second lines, the
 Deliverables column, clip thumbnails) are left for Pedram's walk to decide.
+
+## Addendum 2026-12-08 — walk fix A3, the design pass (Pedram's ruling: purely visual)
+
+The two tables above are the state Pedram walked. This section is the pass made after his walk.
+
+**How the frames were read this time.**
+
+- Frame 01 (`209:6824`): `get_design_context` in full, code and picture.
+- Frame 02 (`209:7208`): `get_design_context` again; its code came back cut off after the "Files for this job" rows, without the
+  picture. The rest was read with `get_metadata` on the frame and `get_design_context` on its last four parts:
+  - `209:7686` (the rail's Download everything);
+  - `209:7692` (the Premiere line);
+  - `209:7694` (Creator);
+  - `209:7706` (Questions).
+    The whole frame is read, as code. The cut-off was reported to Figma (`send_feedback`).
+- The `figma-design-to-code` guidance the tool asks for is not available in this session; not loaded.
+
+**Compared** at 1600 on the walk stack as Eli (an editor):
+
+- before: `before-a3-jobs-1600`, `before-a3-job-1600`, both read;
+- after: `after-a3-jobs-1600`, `after-a3-job-1600`, and a pool job with four clips, `after-a3-pooljob-1600`; all three read.
+
+Sizes and colours come from the frame code; the result was compared by eye, **not by pixel**.
+
+**No change to behaviour, routes, requests or data.** Every change is in a template's classes and text order, or in styles. One
+shared stylesheet, `apps/main/src/modules/editing/editing.css`, holds the frame's card, quiet button and label styles.
+
+### What changed
+
+| Frame (value from the code)                                                                                                               | Before                                                     | After                                                                                                                   |
+| ----------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| Cards: bg/surface #1b1b1d, 1px border/default #2e2e33, radius 12                                                                          | Vuetify outlined cards: a bright border in the text colour | the theme's `surface` and `border-color`, radius 12 (jobs table, pool card, every job card)                             |
+| Script blocks and the step bar: bg/sidebar #151516                                                                                        | same as other cards                                        | `sidebar` background                                                                                                    |
+| Secondary buttons ("Browse open pool", the header download): bg/sidebar, border/strong, 38px, radius 8                                    | outlined, bright border                                    | `sidebar` background, a quiet border, 38px                                                                              |
+| Type: greeting and job title 26/32 medium; card titles 15/20 semibold; table title and script heading 18/24 semibold                      | Vuetify heading classes (about 24 and 16–20)               | the frame's sizes                                                                                                       |
+| Table head: 40px band bg/topbar, labels 11px semibold, 0.6px tracking, tertiary                                                           | light band, labels in full white                           | `topbar` band, tertiary labels                                                                                          |
+| Job row: name 14 medium, due 13/19, "Assigned by…" line tertiary; market chip on bg/sidebar with border/strong                            | heavier name, secondary line                               | as the frame                                                                                                            |
+| Breadcrumb: 12px secondary, chevrons 12, ends with the job in 12 medium primary                                                           | underlined first link, no job at the end                   | as the frame (the job's own name added as the last crumb; it is not a link)                                             |
+| Step bar: 6px inside; a step 10/16 padding, 24px dot; done dot accent/primary; current step bg/topbar, border primary, warning sub-line   | faded unfinished steps, success-green dots, 22px dots      | as the frame; later steps keep full-strength titles with a tertiary dot                                                 |
+| Spec labels 11px tertiary capitals, values 13/19                                                                                          | Vuetify overline in white, values 14                       | as the frame                                                                                                            |
+| Notes panel: warning 40% border on a 6% warning wash, title in warning                                                                    | 50% border, title in white                                 | as the frame                                                                                                            |
+| Script block: head 16/20, body 14/20/18, rows with a 96px label column (14px icon, 12px secondary label), text 13/19, Visual in secondary | 110px column, 14px text, faded labels                      | as the frame                                                                                                            |
+| "Ad n" chip: accent/primary-subtle with primary text                                                                                      | primary at 16%                                             | `primary-container` with `primary-text`                                                                                 |
+| Clip tile 104 × 150, a 30px dark play disc with a 14px icon, name 12, detail 12 tertiary                                                  | 112 wide at 9:16 (about 200 tall), a 40px play icon        | 104 × 150 with the disc: the hook cards' **large empty band** is gone; a card with clips is about 260 tall (frame: 274) |
+| Files rows: a 30px tile (bg raised, radius 8) with a 16px icon for the kind, name 13 medium, detail 12 secondary, a line above each row   | text only, line below                                      | as the frame; icons by kind (music, logo or photo, font, end card or video, other)                                      |
+| Rail 360 wide; 20 between cards                                                                                                           | 336; 16                                                    | 360; 20                                                                                                                 |
+
+### What the frames show and we do not have (each listed once; stays out)
+
+- **Thumbnails and clip length.** The tile is a plain surface with the play disc; no picture or duration is stored.
+- **Creator photo and filming details.** The coloured photo tile, the city and channel, "Filmed … iPhone 15 · 4K 30fps".
+- **Deliverables column.** "3 ads · 9:16" on My jobs (ads arrive in PL-7.2).
+- **Adobe.** "Open in Adobe" and the Premiere Pro project line.
+- **PDF.** The "Brief & script · PDF" file row.
+
+### Still different, not in that list (each small)
+
+- **Counters.** No second line ("2 due this week"). The shared `AgencyKpiCard` is used unchanged (it already has the quiet border).
+  Its number is the card's own size, a little smaller than the frame's 28.
+- **Stage filter.** Shown as the shared `AgencyFilterPill` chip ("STAGE"), not a button with a funnel icon. The chip is shared with
+  the agency pages and was not changed.
+- **Pool count.** "Open: 2", not "2 open". The string is a translated sentence; wording was not in scope.
+- **Language choice.** SK / HU / EN buttons, not one chip with "Showing Slovak + English" (ruled in Stage 2).
+- **Collapsed sections.** Every block is shown in full; there is no collapsed "4 more sections" row.
+- **Download buttons.** These are A5's subject; see the review.
+
+At 390 there is no frame; the pictures for 390 are taken in Part B and listed in the review.

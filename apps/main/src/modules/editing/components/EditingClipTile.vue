@@ -69,8 +69,10 @@ function failed(): void {
         :data-test="`editing-clip-play-${file.id}`"
         @click="play"
       >
-        <v-progress-circular v-if="loading" indeterminate size="24" />
-        <v-icon v-else icon="mdi-play-circle" size="40" />
+        <span class="clip__disc">
+          <v-progress-circular v-if="loading" indeterminate size="16" width="2" />
+          <v-icon v-else icon="mdi-play" size="16" />
+        </span>
       </button>
       <div v-else class="clip__locked">
         <v-icon icon="mdi-movie-outline" size="28" />
@@ -104,19 +106,33 @@ function failed(): void {
 </template>
 
 <style scoped>
+/*
+ * PL-7.1 walk fix A3: frame 02's clip tile is 104 x 150 with a 30px dark play disc (it was 112 wide at 9:16, about 200 tall, which
+ * left a large empty band beside the script text). Thumbnails and clip length are not stored, so the tile stays a plain surface.
+ */
 .clip {
-  width: 112px;
+  width: 104px;
   flex-shrink: 0;
 }
 .clip__frame {
-  width: 112px;
-  aspect-ratio: 9 / 16;
+  width: 104px;
+  height: 150px;
   border-radius: 8px;
   overflow: hidden;
-  background: rgba(var(--v-theme-on-surface), 0.08);
+  background: rgb(var(--v-theme-surface-bright));
   display: flex;
   align-items: center;
   justify-content: center;
+}
+.clip__disc {
+  width: 30px;
+  height: 30px;
+  border-radius: 15px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(11, 11, 12, 0.55);
+  color: #ffffff;
 }
 .clip__video {
   width: 100%;
@@ -144,9 +160,9 @@ function failed(): void {
 }
 .clip__meta {
   margin: 2px 0 0;
-  font-size: 11px;
-  line-height: 14px;
-  opacity: 0.6;
+  font-size: 12px;
+  line-height: 16px;
+  color: rgb(var(--v-theme-text-tertiary));
 }
 .clip__cannot {
   margin: 4px 0 0;

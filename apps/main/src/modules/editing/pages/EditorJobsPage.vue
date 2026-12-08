@@ -20,6 +20,7 @@ import EditingPoolCard from '@/modules/editing/components/EditingPoolCard.vue'
 import { editingApi } from '@/modules/editing/api/editing.api'
 import { useEditorCounts } from '@/modules/editing/composables/useEditorCounts'
 import { JOB_STATES, formatDay, matchesSearch } from '@/modules/editing/jobView'
+import '@/modules/editing/editing.css'
 
 const { t, locale } = useI18n()
 const agencyStore = useAgencyStore()
@@ -78,18 +79,18 @@ onMounted(load)
   <div class="editor-jobs" data-test="editor-jobs-page">
     <header class="editor-jobs__head">
       <div>
-        <h1 class="text-h5 mb-1" data-test="editor-jobs-title">
+        <h1 class="editor-jobs__title" data-test="editor-jobs-title">
           {{ t(`app.editing.jobs.greeting.${greetingKey}`, { name: firstName }) }}
         </h1>
-        <p class="text-body-2 text-medium-emphasis mb-0">
+        <p class="editor-jobs__sub editing-text-secondary">
           {{ t('app.editing.jobs.inProgress', { count: inProgress }) }}
         </p>
       </div>
       <v-btn
         :to="{ name: 'editor.pool' }"
-        variant="outlined"
+        variant="flat"
         prepend-icon="mdi-inbox-outline"
-        class="text-none"
+        class="text-none editing-btn-quiet"
         data-test="editor-browse-pool"
       >
         {{ t('app.editing.jobs.browsePool') }}
@@ -125,11 +126,15 @@ onMounted(load)
     </div>
 
     <div class="editor-jobs__body">
-      <v-card class="editor-jobs__table" variant="outlined" data-test="editor-jobs-list">
+      <v-card
+        class="editor-jobs__table editing-surface"
+        variant="flat"
+        data-test="editor-jobs-list"
+      >
         <div class="editor-jobs__tablehead">
           <div>
-            <h2 class="text-h6">{{ t('app.editing.jobs.title') }}</h2>
-            <p class="text-caption text-medium-emphasis mb-0">
+            <h2 class="editor-jobs__h2">{{ t('app.editing.jobs.title') }}</h2>
+            <p class="text-caption editing-text-secondary mb-0">
               {{ t('app.editing.jobs.subtitle') }}
             </p>
           </div>
@@ -185,16 +190,16 @@ onMounted(load)
         </p>
         <div v-else role="table" :aria-label="t('app.editing.jobs.title')">
           <div class="editor-jobs__row editor-jobs__row--head" role="row">
-            <span role="columnheader" class="text-overline">{{
+            <span role="columnheader" class="editing-label">{{
               t('app.editing.jobs.col.job')
             }}</span>
-            <span role="columnheader" class="text-overline">{{
+            <span role="columnheader" class="editing-label">{{
               t('app.editing.jobs.col.market')
             }}</span>
-            <span role="columnheader" class="text-overline">{{
+            <span role="columnheader" class="editing-label">{{
               t('app.editing.jobs.col.stage')
             }}</span>
-            <span role="columnheader" class="text-overline">{{
+            <span role="columnheader" class="editing-label">{{
               t('app.editing.jobs.col.due')
             }}</span>
           </div>
@@ -209,7 +214,7 @@ onMounted(load)
             <span role="cell" class="editor-jobs__job">
               <EditingBrandTile :name="j.brand?.name ?? null" :seed="j.brand?.id ?? j.id" />
               <span>
-                <span class="d-block text-subtitle-2">
+                <span class="d-block editor-jobs__name">
                   {{
                     t('app.editing.jobs.jobName', {
                       creator: j.creator.name ?? t('app.editing.creatorGone'),
@@ -217,7 +222,7 @@ onMounted(load)
                     })
                   }}
                 </span>
-                <span class="d-block text-caption text-medium-emphasis">
+                <span class="d-block text-caption editing-text-secondary">
                   {{ [j.brand?.name, j.wave?.name].filter(Boolean).join(' · ') }}
                 </span>
               </span>
@@ -229,8 +234,8 @@ onMounted(load)
             </span>
             <span role="cell"><EditingJobPill :job="j" /></span>
             <span role="cell" class="editor-jobs__due">
-              <span class="d-block text-body-2">{{ formatDay(j.due_on, locale) ?? '—' }}</span>
-              <span class="d-block text-caption text-medium-emphasis">{{ t(sourceKey(j)) }}</span>
+              <span class="d-block editor-jobs__day">{{ formatDay(j.due_on, locale) ?? '—' }}</span>
+              <span class="d-block text-caption editing-text-tertiary">{{ t(sourceKey(j)) }}</span>
             </span>
             <v-icon icon="mdi-chevron-right" size="18" class="editor-jobs__chev" />
           </router-link>
@@ -256,6 +261,33 @@ onMounted(load)
   justify-content: space-between;
   gap: 16px;
   flex-wrap: wrap;
+}
+/* Frame 01 type: greeting 26/32 medium, line 14/20 secondary, card title 18/24 semibold, job 14/20 medium, due 13/19. */
+.editor-jobs__title {
+  margin: 0 0 4px;
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 32px;
+}
+.editor-jobs__sub {
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+}
+.editor-jobs__h2 {
+  margin: 0 0 4px;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 24px;
+}
+.editor-jobs__name {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+}
+.editor-jobs__day {
+  font-size: 13px;
+  line-height: 19px;
 }
 .editor-jobs__kpis {
   display: grid;
@@ -291,15 +323,16 @@ onMounted(load)
   gap: 12px;
   min-height: 68px;
   padding: 12px 24px;
-  border-top: 1px solid rgba(var(--v-border-color), var(--v-border-opacity));
+  border-top: 1px solid rgb(var(--v-theme-border-color));
   color: inherit;
   text-decoration: none;
 }
+/* Frame 01 header band: bg/topbar, 40px, border above and below. */
 .editor-jobs__row--head {
   min-height: 40px;
   padding-top: 0;
   padding-bottom: 0;
-  background: rgba(var(--v-theme-on-surface), 0.03);
+  background: rgb(var(--v-theme-topbar));
 }
 .editor-jobs__row:not(.editor-jobs__row--head):hover {
   background: rgba(var(--v-theme-on-surface), 0.04);
@@ -317,7 +350,11 @@ onMounted(load)
   line-height: 20px;
   padding: 0 7px;
   border-radius: 5px;
-  border: 1px solid rgba(var(--v-border-color), 0.4);
+  background: rgb(var(--v-theme-sidebar));
+  border: 1px solid rgba(var(--v-theme-on-surface), 0.18);
+}
+.editor-jobs__chev {
+  color: rgb(var(--v-theme-text-tertiary));
 }
 @media (max-width: 1100px) {
   .editor-jobs__body {

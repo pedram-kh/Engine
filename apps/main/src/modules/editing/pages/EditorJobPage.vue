@@ -36,8 +36,23 @@ import {
   totalBytes,
   type ScriptBlockView,
 } from '@/modules/editing/jobView'
+import '@/modules/editing/editing.css'
 
 const { t, locale } = useI18n()
+
+/** Frame 02 file rows: a 30px tile with an icon for what the file is (display only). */
+const FILE_ICONS: Record<string, string> = {
+  music: 'mdi-music-note-outline',
+  audio: 'mdi-music-note-outline',
+  logo: 'mdi-image-outline',
+  photo: 'mdi-image-outline',
+  font: 'mdi-format-font',
+  end_card: 'mdi-filmstrip',
+  video: 'mdi-filmstrip',
+}
+function fileIcon(kind: string): string {
+  return FILE_ICONS[kind] ?? 'mdi-file-outline'
+}
 const route = useRoute()
 const router = useRouter()
 const agencyStore = useAgencyStore()
@@ -265,12 +280,19 @@ onMounted(load)
     </div>
 
     <template v-else-if="job">
-      <nav class="job__crumbs text-caption" :aria-label="t('app.editing.job.breadcrumb')">
+      <nav class="job__crumbs" :aria-label="t('app.editing.job.breadcrumb')">
         <router-link :to="{ name: 'editor.jobs' }">{{ t('app.editing.nav.jobs') }}</router-link>
-        <v-icon icon="mdi-chevron-right" size="14" />
+        <v-icon icon="mdi-chevron-right" size="12" />
         <span>{{ job.brand?.name }}</span>
-        <v-icon icon="mdi-chevron-right" size="14" />
+        <v-icon icon="mdi-chevron-right" size="12" />
         <span>{{ job.wave?.name }}</span>
+        <v-icon icon="mdi-chevron-right" size="12" />
+        <span class="job__crumbhere" aria-current="page">{{
+          t('app.editing.jobs.jobName', {
+            creator: job.creator.name ?? t('app.editing.creatorGone'),
+            number: job.script_number,
+          })
+        }}</span>
       </nav>
 
       <header class="job__head">
@@ -282,7 +304,7 @@ onMounted(load)
             :to="{ name: isPoolPreview ? 'editor.pool' : 'editor.jobs' }"
             :aria-label="t('app.editing.job.back')"
           />
-          <h1 class="text-h5" data-test="editor-job-title">
+          <h1 class="job__h1" data-test="editor-job-title">
             {{
               t('app.editing.jobs.jobName', {
                 creator: job.creator.name ?? t('app.editing.creatorGone'),
@@ -306,9 +328,9 @@ onMounted(load)
           </v-btn>
           <v-btn
             v-if="job.can.download && fileCount > 0"
-            variant="outlined"
+            variant="flat"
             prepend-icon="mdi-download"
-            class="text-none"
+            class="text-none editing-btn-quiet"
             :loading="busy === 'all'"
             :disabled="busy !== null"
             data-test="editor-job-download-all"
@@ -372,7 +394,10 @@ onMounted(load)
         {{ t('app.editing.job.preview') }}
       </p>
 
-      <ol class="job__steps" :aria-label="t('app.editing.job.steps')">
+      <ol
+        class="job__steps editing-surface editing-surface--sunken"
+        :aria-label="t('app.editing.job.steps')"
+      >
         <li
           v-for="(s, i) in steps"
           :key="s.key"
@@ -384,11 +409,11 @@ onMounted(load)
             <template v-else>{{ i + 1 }}</template>
           </span>
           <span>
-            <span class="d-block text-body-2">{{ t(`app.editing.step.${s.key}`) }}</span>
-            <span v-if="s.key === 'footage'" class="d-block text-caption text-medium-emphasis">
+            <span class="d-block job__steptitle">{{ t(`app.editing.step.${s.key}`) }}</span>
+            <span v-if="s.key === 'footage'" class="d-block job__stepsub">
               {{ t('app.editing.job.clips', { count: clipCount }) }}
             </span>
-            <span v-else-if="s.key === 'edit'" class="d-block text-caption text-medium-emphasis">
+            <span v-else-if="s.key === 'edit'" class="d-block job__stepsub">
               {{ t('app.editing.job.adsToDeliver', { count: hookCount }) }}
             </span>
           </span>
@@ -397,15 +422,15 @@ onMounted(load)
 
       <div class="job__grid">
         <div class="job__main">
-          <v-card variant="outlined" class="job__card" data-test="editor-job-spec">
-            <h2 class="text-subtitle-1 mb-3">{{ t('app.editing.spec.title') }}</h2>
+          <v-card variant="flat" class="job__card editing-surface" data-test="editor-job-spec">
+            <h2 class="job__h2 mb-4">{{ t('app.editing.spec.title') }}</h2>
             <dl class="job__spec">
               <div>
-                <dt class="text-overline">{{ t('app.editing.spec.ads') }}</dt>
+                <dt class="editing-label">{{ t('app.editing.spec.ads') }}</dt>
                 <dd>{{ t('app.editing.spec.adsValue', { count: hookCount }) }}</dd>
               </div>
               <div>
-                <dt class="text-overline">{{ t('app.editing.spec.format') }}</dt>
+                <dt class="editing-label">{{ t('app.editing.spec.format') }}</dt>
                 <dd>
                   {{
                     [job.spec.aspect_ratios.join(' + '), t('app.editing.spec.formatDefault')].join(
@@ -415,34 +440,34 @@ onMounted(load)
                 </dd>
               </div>
               <div>
-                <dt class="text-overline">{{ t('app.editing.spec.length') }}</dt>
+                <dt class="editing-label">{{ t('app.editing.spec.length') }}</dt>
                 <dd>{{ specLength ?? '—' }}</dd>
               </div>
               <div>
-                <dt class="text-overline">{{ t('app.editing.spec.subtitles') }}</dt>
+                <dt class="editing-label">{{ t('app.editing.spec.subtitles') }}</dt>
                 <dd>{{ job.spec.subtitles ?? '—' }}</dd>
               </div>
               <div>
-                <dt class="text-overline">{{ t('app.editing.spec.placement') }}</dt>
+                <dt class="editing-label">{{ t('app.editing.spec.placement') }}</dt>
                 <dd>{{ job.spec.placement ?? '—' }}</dd>
               </div>
               <div>
-                <dt class="text-overline">{{ t('app.editing.spec.endCard') }}</dt>
+                <dt class="editing-label">{{ t('app.editing.spec.endCard') }}</dt>
                 <dd>{{ job.spec.end_card ?? '—' }}</dd>
               </div>
             </dl>
-            <p class="text-caption text-medium-emphasis mb-0 mt-2">
+            <p class="text-caption editing-text-secondary mb-0 mt-3">
               {{ t('app.editing.spec.due', { date: formatDay(job.due_on, locale) ?? '—' }) }}
             </p>
           </v-card>
 
           <v-card
             v-if="job.notes"
-            variant="outlined"
-            class="job__card job__notes"
+            variant="flat"
+            class="job__card editing-surface job__notes"
             data-test="editor-job-notes"
           >
-            <h2 class="text-subtitle-1 mb-2">
+            <h2 class="job__h2 job__notestitle mb-2">
               <v-icon icon="mdi-pencil-outline" size="18" class="mr-1" />{{
                 t('app.editing.notes.title')
               }}
@@ -453,8 +478,8 @@ onMounted(load)
           <section data-test="editor-job-script">
             <div class="job__scripthead">
               <div>
-                <h2 class="text-h6">{{ t('app.editing.job.scriptTitle') }}</h2>
-                <p class="text-caption text-medium-emphasis mb-0">
+                <h2 class="job__h2 job__h2--lg">{{ t('app.editing.job.scriptTitle') }}</h2>
+                <p class="text-caption editing-text-secondary mb-0">
                   {{ t('app.editing.job.scriptSubtitle', { version: job.script.version }) }}
                 </p>
               </div>
@@ -481,12 +506,12 @@ onMounted(load)
             <v-card
               v-for="b in blocks"
               :key="b.key"
-              variant="outlined"
-              class="job__card job__block"
+              variant="flat"
+              class="job__block editing-surface editing-surface--sunken"
               :data-test="`editor-block-${b.kind}-${b.code}`"
             >
               <div class="job__blockhead">
-                <h3 class="text-subtitle-1">
+                <h3 class="job__h2">
                   {{ blockTitle(b) }}
                   <span class="job__tag">{{
                     b.adNumber !== null
@@ -499,7 +524,7 @@ onMounted(load)
                   size="small"
                   variant="text"
                   prepend-icon="mdi-download"
-                  class="text-none"
+                  class="text-none editing-text-secondary"
                   :disabled="busy !== null"
                   :data-test="`editor-block-download-${b.code}`"
                   @click="downloadBlock(b)"
@@ -532,7 +557,7 @@ onMounted(load)
                       <v-icon icon="mdi-video-outline" size="14" />
                       {{ t('app.editing.job.visual') }}
                     </dt>
-                    <dd>{{ b.visual }}</dd>
+                    <dd class="editing-text-secondary">{{ b.visual }}</dd>
                   </template>
                   <template v-if="textIn(b.overlay, lang) || textIn(b.overlay, 'en')">
                     <dt>
@@ -568,7 +593,7 @@ onMounted(load)
                     @download="downloadFile"
                   />
                 </div>
-                <p v-else class="text-caption text-medium-emphasis job__noclip">
+                <p v-else class="text-caption editing-text-tertiary job__noclip">
                   {{ t('app.editing.job.noClip') }}
                 </p>
               </div>
@@ -577,23 +602,26 @@ onMounted(load)
         </div>
 
         <aside class="job__rail">
-          <v-card variant="outlined" class="job__card" data-test="editor-job-files">
-            <h2 class="text-subtitle-1 mb-2">{{ t('app.editing.files.title') }}</h2>
-            <p v-if="!job.can.download" class="text-caption text-medium-emphasis">
+          <v-card variant="flat" class="job__card editing-surface" data-test="editor-job-files">
+            <h2 class="job__h2 mb-3">{{ t('app.editing.files.title') }}</h2>
+            <p v-if="!job.can.download" class="text-caption editing-text-secondary">
               {{ t('app.editing.files.claimFirst') }}
             </p>
             <template v-else>
-              <h3 class="text-overline mt-1">{{ t('app.editing.files.extras') }}</h3>
-              <p v-if="job.extras.length === 0" class="text-caption text-medium-emphasis">
+              <h3 class="editing-label job__fileshead">{{ t('app.editing.files.extras') }}</h3>
+              <p v-if="job.extras.length === 0" class="text-caption editing-text-secondary mb-2">
                 {{ t('app.editing.files.noExtras') }}
               </p>
               <ul class="job__files">
                 <li v-for="e in job.extras" :key="e.id" :data-test="`editor-extra-${e.id}`">
-                  <span>
-                    <span class="d-block text-body-2">{{
+                  <span class="job__fileicon" aria-hidden="true">
+                    <v-icon :icon="fileIcon(e.kind)" size="16" />
+                  </span>
+                  <span class="job__filename">
+                    <span class="d-block job__filetitle">{{
                       t(`app.editing.files.extraKind.${e.kind}`)
                     }}</span>
-                    <span class="d-block text-caption text-medium-emphasis">
+                    <span class="d-block text-caption editing-text-secondary">
                       {{ (e.container ?? '').toUpperCase()
                       }}<template v-if="e.bytes !== null">
                         · {{ formatFileSize(e.bytes) }}</template
@@ -610,15 +638,18 @@ onMounted(load)
                   />
                 </li>
               </ul>
-              <h3 class="text-overline mt-3">{{ t('app.editing.files.kit') }}</h3>
-              <p v-if="job.kit.length === 0" class="text-caption text-medium-emphasis">
+              <h3 class="editing-label job__fileshead mt-3">{{ t('app.editing.files.kit') }}</h3>
+              <p v-if="job.kit.length === 0" class="text-caption editing-text-secondary mb-2">
                 {{ t('app.editing.files.noKit') }}
               </p>
               <ul class="job__files">
                 <li v-for="k in job.kit" :key="k.id" :data-test="`editor-kit-${k.id}`">
+                  <span class="job__fileicon" aria-hidden="true">
+                    <v-icon :icon="fileIcon(k.kind)" size="16" />
+                  </span>
                   <span class="job__filename">
-                    <span class="d-block text-body-2">{{ k.name }}</span>
-                    <span class="d-block text-caption text-medium-emphasis">
+                    <span class="d-block job__filetitle">{{ k.name }}</span>
+                    <span class="d-block text-caption editing-text-secondary">
                       {{ t(`app.editing.kit.kind.${k.kind}`)
                       }}<template v-if="k.bytes !== null">
                         · {{ formatFileSize(k.bytes) }}</template
@@ -654,16 +685,18 @@ onMounted(load)
             </template>
           </v-card>
 
-          <v-card variant="outlined" class="job__card" data-test="editor-job-creator">
-            <h2 class="text-subtitle-1 mb-2">{{ t('app.editing.creator.title') }}</h2>
-            <p class="text-body-2 mb-0">{{ job.creator.name ?? t('app.editing.creatorGone') }}</p>
-            <p v-if="job.creator.market" class="text-caption text-medium-emphasis mb-0">
+          <v-card variant="flat" class="job__card editing-surface" data-test="editor-job-creator">
+            <h2 class="job__h2 mb-3">{{ t('app.editing.creator.title') }}</h2>
+            <p class="job__filetitle mb-0">
+              {{ job.creator.name ?? t('app.editing.creatorGone') }}
+            </p>
+            <p v-if="job.creator.market" class="text-caption editing-text-secondary mb-0">
               {{ job.creator.market.name }} · {{ job.creator.market.code }}
             </p>
           </v-card>
 
-          <v-card variant="outlined" class="job__card" data-test="editor-job-questions">
-            <h2 class="text-subtitle-1 mb-1">{{ t('app.editing.thread.title') }}</h2>
+          <v-card variant="flat" class="job__card editing-surface" data-test="editor-job-questions">
+            <h2 class="job__h2 mb-1">{{ t('app.editing.thread.title') }}</h2>
             <p class="text-caption text-medium-emphasis">{{ t('app.editing.thread.hint') }}</p>
             <EditingThread v-if="job.can.message" :job-id="job.id" :can-post="job.can.message" />
             <p v-else class="text-caption text-medium-emphasis mb-0">
@@ -687,15 +720,44 @@ onMounted(load)
   margin: 48px auto;
   text-align: center;
 }
+/* Frame 02 breadcrumb: 12/20 secondary, chevrons 12, the job itself 12 medium primary. */
 .job__crumbs {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   flex-wrap: wrap;
-  opacity: 0.8;
+  font-size: 12px;
+  line-height: 20px;
+  color: rgb(var(--v-theme-on-surface-variant));
 }
 .job__crumbs a {
   color: inherit;
+  text-decoration: none;
+}
+.job__crumbs a:hover {
+  text-decoration: underline;
+}
+.job__crumbhere {
+  font-weight: 500;
+  color: rgb(var(--v-theme-on-surface));
+}
+/* Frame 02 type: title 26/32 medium; card titles 15/20 semibold; the script heading 18/24 semibold. */
+.job__h1 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 32px;
+}
+.job__h2 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 20px;
+}
+.job__h2--lg {
+  margin-bottom: 4px;
+  font-size: 18px;
+  line-height: 24px;
 }
 .job__head {
   display: flex;
@@ -732,54 +794,66 @@ onMounted(load)
 .job__alert--hold {
   background: rgba(var(--v-theme-on-surface), 0.1);
 }
+/* Frame 02 step bar: bg/sidebar, 6px inside; each step 10/16 with a 24px dot; the current step bg/topbar with a primary border. */
 .job__steps {
   list-style: none;
   margin: 0;
-  padding: 8px;
+  padding: 6px;
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 4px;
-  border: 1px solid rgba(var(--v-border-color), var(--v-border-opacity));
-  border-radius: 12px;
+  gap: 0;
 }
 .job__step {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 10px 12px;
+  gap: 12px;
+  min-height: 57px;
+  padding: 10px 16px;
   border-radius: 8px;
   border: 1px solid transparent;
-  opacity: 0.65;
-}
-.job__step--done,
-.job__step--current {
-  opacity: 1;
 }
 .job__step--current {
   border-color: rgb(var(--v-theme-primary));
+  background: rgb(var(--v-theme-topbar));
+}
+.job__steptitle {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 19px;
+}
+.job__stepsub {
+  font-size: 12px;
+  line-height: 16px;
+  color: rgb(var(--v-theme-on-surface-variant));
+}
+.job__step--current .job__stepsub {
+  color: rgb(var(--v-theme-warning-text));
 }
 .job__stepdot {
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  border-radius: 12px;
   flex-shrink: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   font-size: 11px;
-  background: rgba(var(--v-theme-on-surface), 0.12);
+  font-weight: 700;
+  background: rgb(var(--v-theme-surface-bright));
+  color: rgb(var(--v-theme-text-tertiary));
 }
 .job__step--done .job__stepdot {
-  background: rgb(var(--v-theme-success));
-  color: rgb(var(--v-theme-on-success));
+  background: rgb(var(--v-theme-primary));
+  color: rgb(var(--v-theme-on-primary));
 }
 .job__step--current .job__stepdot {
   background: rgb(var(--v-theme-warning));
   color: rgb(var(--v-theme-on-warning));
 }
+/* Frame 02: main column and a 360px rail, 24 apart; 20 between the cards. */
 .job__grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 336px;
+  grid-template-columns: minmax(0, 1fr) 360px;
   gap: 24px;
   align-items: start;
 }
@@ -787,25 +861,29 @@ onMounted(load)
 .job__rail {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 20px;
   min-width: 0;
 }
 .job__card {
-  padding: 20px 22px;
+  padding: 20px 24px;
 }
 .job__spec {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px 20px;
+  gap: 18px 20px;
   margin: 0;
 }
 .job__spec dd {
-  margin: 2px 0 0;
-  font-size: 14px;
+  margin: 4px 0 0;
+  font-size: 13px;
+  line-height: 19px;
 }
 .job__notes {
-  border-color: rgba(var(--v-theme-warning), 0.5);
-  background: rgba(var(--v-theme-warning), 0.06);
+  border-color: rgba(var(--v-theme-warning), 0.4) !important;
+  background: rgba(var(--v-theme-warning), 0.06) !important;
+}
+.job__notestitle {
+  color: rgb(var(--v-theme-warning-text));
 }
 .job__pre {
   white-space: pre-wrap;
@@ -819,6 +897,7 @@ onMounted(load)
   flex-wrap: wrap;
   margin-bottom: 12px;
 }
+/* Frame 02 script block: bg/sidebar card; head 16 above, 20 at the sides; body 14 above, 18 below; 12 between blocks. */
 .job__block {
   margin-bottom: 12px;
 }
@@ -827,34 +906,43 @@ onMounted(load)
   justify-content: space-between;
   align-items: center;
   gap: 8px;
-  margin-bottom: 12px;
+  padding: 16px 20px 0;
 }
 .job__tag {
   font-size: 12px;
   font-weight: 500;
-  margin-left: 8px;
-  padding: 2px 8px;
+  line-height: 16px;
+  margin-left: 10px;
+  padding: 3px 9px;
   border-radius: 999px;
-  background: rgba(var(--v-theme-primary), 0.16);
-  color: rgb(var(--v-theme-primary));
+  background: rgb(var(--v-theme-primary-container));
+  color: rgb(var(--v-theme-primary-text));
 }
 .job__blockbody {
   display: flex;
-  gap: 20px;
+  gap: 24px;
   align-items: flex-start;
+  padding: 14px 20px 18px;
 }
+/* Rows: a 96px label column (14px icon, 12px secondary label), 12 apart; text 13/19. */
 .job__lines {
   flex: 1;
   min-width: 0;
   display: grid;
-  grid-template-columns: 110px minmax(0, 1fr);
-  gap: 10px 12px;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 12px;
   margin: 0;
-  font-size: 14px;
+  font-size: 13px;
+  line-height: 19px;
 }
 .job__lines dt {
-  font-size: 13px;
-  opacity: 0.7;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  align-self: start;
+  font-size: 12px;
+  line-height: 16px;
+  color: rgb(var(--v-theme-on-surface-variant));
 }
 .job__lines dd {
   margin: 0;
@@ -865,10 +953,15 @@ onMounted(load)
   gap: 10px;
   flex-wrap: wrap;
   justify-content: flex-end;
-  max-width: 480px;
+  max-width: 456px;
 }
 .job__noclip {
   max-width: 160px;
+  margin: 0;
+}
+/* Frame 02 file rows: 30px tile (bg raised, radius 8, icon 16), name 13 medium, detail 12 secondary, a line above each. */
+.job__fileshead {
+  margin: 4px 0 6px;
 }
 .job__files {
   list-style: none;
@@ -878,14 +971,30 @@ onMounted(load)
 .job__files li {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 8px 0;
-  border-bottom: 1px solid rgba(var(--v-border-color), var(--v-border-opacity));
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid rgb(var(--v-theme-border-color));
+}
+.job__fileicon {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgb(var(--v-theme-surface-bright));
+  color: rgb(var(--v-theme-on-surface-variant));
 }
 .job__filename {
+  flex: 1;
   min-width: 0;
   overflow-wrap: anywhere;
+}
+.job__filetitle {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 19px;
 }
 @media (max-width: 1200px) {
   .job__grid {

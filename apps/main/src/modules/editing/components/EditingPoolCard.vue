@@ -15,6 +15,7 @@ import { editingErrorCode, editingErrorKey } from '@/modules/editing/editingErro
 import { useEditorCounts } from '@/modules/editing/composables/useEditorCounts'
 import { formatDay } from '@/modules/editing/jobView'
 import EditingBrandTile from './EditingBrandTile.vue'
+import '@/modules/editing/editing.css'
 
 const props = withDefaults(defineProps<{ limit?: number | null; openAfterClaim?: boolean }>(), {
   limit: null,
@@ -93,11 +94,11 @@ defineExpose({ load })
 </script>
 
 <template>
-  <v-card variant="outlined" class="pool" data-test="editing-pool">
+  <v-card variant="flat" class="pool editing-surface" data-test="editing-pool">
     <div class="pool__head">
       <div>
-        <h2 class="text-subtitle-1">{{ t('app.editing.pool.title') }}</h2>
-        <p class="text-caption text-medium-emphasis mb-0">{{ t('app.editing.pool.subtitle') }}</p>
+        <h2 class="pool__title">{{ t('app.editing.pool.title') }}</h2>
+        <p class="text-caption editing-text-secondary mb-0">{{ t('app.editing.pool.subtitle') }}</p>
       </div>
       <span v-if="state === 'ready'" class="pool__count" data-test="editing-pool-count">
         {{ t('app.editing.pool.open', { count: jobs.length }) }}
@@ -186,6 +187,13 @@ defineExpose({ load })
   align-items: center;
   gap: 8px;
   padding-bottom: 14px;
+}
+/* Frame 01 rail card title: 15/20 semibold. */
+.pool__title {
+  margin: 0 0 4px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 20px;
 }
 .pool__count {
   font-size: 12px;
