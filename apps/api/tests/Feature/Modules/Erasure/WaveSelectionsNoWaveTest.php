@@ -43,6 +43,12 @@ function removeCreatorFromEveryWave(int $creatorId): void
     DB::table('footage_clips')->whereIn('slot_id', $footageSlots)->delete();
     DB::table('footage_slots')->whereIn('id', $footageSlots)->delete();
     DB::table('footage_submissions')->whereIn('id', $footageSubs)->delete();
+    // PL-7.2: the editing job (and its ads and versions) hangs on the brief and the script version.
+    $jobs = DB::table('editing_jobs')->whereIn('brief_id', $briefs)->pluck('id')->all();
+    DB::table('editing_ads')->whereIn('job_id', $jobs)->update(['current_version_id' => null]);
+    DB::table('editing_ad_versions')->whereIn('job_id', $jobs)->delete();
+    DB::table('editing_ads')->whereIn('job_id', $jobs)->delete();
+    DB::table('editing_jobs')->whereIn('id', $jobs)->delete();
     DB::table('handoff_briefs')->whereIn('id', $briefs)->delete();
 
     DB::table('wave_script_decisions')->whereIn('version_id', $versions)->delete();

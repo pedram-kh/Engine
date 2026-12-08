@@ -56,6 +56,10 @@ final class Pl71WalkCleanupSeeder extends Seeder
             // The editors and Ava (the second admin): every account the PL-7.1 seeder made.
             $editors = DB::table('users')->whereIn('email', Pl71WalkSeeder::PEOPLE)->pluck('id')->all();
             DB::table('brand_editing_kit_files')->delete();
+            // PL-7.2: the ads point at the jobs (and the ad at its current version): unlink, then versions, then ads.
+            DB::table('editing_ads')->update(['current_version_id' => null]);
+            DB::table('editing_ad_versions')->delete();
+            DB::table('editing_ads')->delete();
             DB::table('editing_job_messages')->delete();
             DB::table('editing_jobs')->delete();
             DB::table('wave_editing_settings')->delete();

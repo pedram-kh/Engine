@@ -120,6 +120,8 @@ final class ErasureGraph
             'footage_clips.file_name' => 1,
             // PL-6X.1: the subject's extra file holds her file name and a note (scrubbed); a twin with neither is not counted.
             'footage_extras.words' => 1,
+            // PL-7.2: the ad version of the subject's editing job that holds a file name; its twin without one is not counted.
+            'editing_ad_versions.file_name' => 1,
             'wave_creator_decisions.free_text' => 1,
             // PL-3.3: the subject's script decision holding a note and a comment, and a script note; their already-scrubbed twins are not counted.
             'wave_script_decisions.free_text' => 1,
@@ -257,6 +259,24 @@ final class ErasureGraph
             ]);
         }
         $version = WaveScriptVersion::factory()->createOne(['script_id' => $script->id]);
+        // PL-7.2: the subject's editing job with one ad and two versions: one holding the file name the editor's machine gave it (scrubbed),
+        // one already without (not counted).
+        $plJob = DB::table('editing_jobs')->insertGetId([
+            'ulid' => (string) Str::ulid(), 'agency_id' => $assignment->agency_id, 'wave_id' => $slot->wave_id, 'brief_id' => $plBriefId, 'script_id' => $script->id,
+            'script_version_id' => $version->id, 'creator_id' => $creator->id, 'state' => 'editing', 'revision' => 0, 'created_at' => now(), 'updated_at' => now(),
+        ]);
+        $plAd = DB::table('editing_ads')->insertGetId([
+            'ulid' => (string) Str::ulid(), 'agency_id' => $assignment->agency_id, 'job_id' => $plJob, 'hook_key' => 'hook', 'position' => 1, 'spec_hash' => str_repeat('b', 40),
+            'state' => 'uploaded', 'created_at' => now(), 'updated_at' => now(),
+        ]);
+        foreach ([["{$tag} ad v1.mp4", now()], [null, null]] as $i => [$adName, $adModified]) {
+            DB::table('editing_ad_versions')->insert([
+                'ulid' => (string) Str::ulid(), 'agency_id' => $assignment->agency_id, 'job_id' => $plJob, 'ad_id' => $plAd, 'number' => $i + 1, 'status' => 'uploaded',
+                'object_key' => "ad-{$tag}-{$i}", 'part_size' => 16777216, 'declared_bytes' => 1000, 'actual_bytes' => 1000, 'container' => 'mp4',
+                'original_filename' => $adName, 'file_last_modified' => $adModified, 'started_at' => now(), 'last_activity_at' => now(), 'completed_at' => now(),
+                'expires_at' => now()->addDays(7), 'created_at' => now(), 'updated_at' => now(),
+            ]);
+        }
         WaveScriptDecision::factory()->createOne(['version_id' => $version->id, 'status' => 'changes_requested', 'comment' => "redo {$tag}"]);
         WaveScriptDecision::factory()->createOne(['version_id' => $version->id, 'status' => 'approved']);
         WaveStrategyNote::factory()->createOne(['wave_id' => $script->wave_id, 'step' => 'scripts', 'market_id' => $script->market_id, 'script_id' => $script->id, 'body' => "about the script {$tag}"]);

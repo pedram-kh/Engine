@@ -171,6 +171,13 @@ final class Selections
                     ->where(function (Builder $q): void {
                         $q->whereNotNull('original_filename')->orWhereNotNull('file_last_modified');
                     })),
+            // PL-7.2: the finished ads of her jobs are KEPT; the file names the editor's machine gave them (they hold her name) go.
+            new Selection('editing_ad_versions.file_name', 'editing_ad_versions', Disposition::Anon, '4c', 'ad versions of the creator\'s editing jobs still holding the name or the modified time the editor\'s machine gave the file',
+                fn (SubjectSet $s, ConnectionInterface $db): Builder => $db->table('editing_ad_versions')
+                    ->whereIn('job_id', fn (Builder $q) => $q->select('id')->from('editing_jobs')->where('creator_id', $s->creatorId))
+                    ->where(function (Builder $q): void {
+                        $q->whereNotNull('original_filename')->orWhereNotNull('file_last_modified');
+                    })),
             // PL-6X.1: the extra files a creator added to a script are KEPT; the file name and the note (her own words) go.
             new Selection('footage_extras.words', 'footage_extras', Disposition::Anon, '4c', 'extra files still holding the name the creator\'s device gave the file or her note about it',
                 fn (SubjectSet $s, ConnectionInterface $db): Builder => $db->table('footage_extras')
