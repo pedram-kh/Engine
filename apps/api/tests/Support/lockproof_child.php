@@ -7,6 +7,8 @@
  *
  * ops (PL-6X.2: team_invite, file_start, file_complete, person_remove, request_withdraw): handoff_send, handoff_decline, handoff_sweep (PL-6.2), wave_link (WaveService::update with a campaign), step_add (WaveStepService::add), hook_save (ScriptHookService::update),
  *      person_add (ClientPeopleService::add), questionnaire_answer (QuestionnaireService::answer, PL-6X.1), footage_start, extra_start (PL-6X.1, FootageExtras::start), footage_complete, footage_submit, footage_approve, handoff_update (PL-6.3; they share a file-backed store, `store_dir`).
+ *      PL-7.1: editing_claim, editing_assign (EditingAssignments), footage_refilm (FootageReviewService::refilm). `editing: true` turns
+ *      `editing_enabled` on for this child only when a proof asks for it, so the earlier proofs run exactly as before.
  */
 
 declare(strict_types=1);
@@ -15,6 +17,9 @@ use App\Core\Tenancy\TenancyContext;
 use App\Modules\Agencies\Models\Agency;
 use App\Modules\Brands\Models\Brand;
 use App\Modules\Creators\Models\Creator;
+use App\Modules\Editing\Features\EditingEnabled;
+use App\Modules\Editing\Services\EditingAssignments;
+use App\Modules\Editing\Services\EditingRefused;
 use App\Modules\Identity\Models\User;
 use App\Modules\Portal\Features\ClientOnboardingEnabled;
 use App\Modules\Portal\Features\PortalEnabled;
@@ -72,6 +77,9 @@ Feature::activate(CreatorsScriptsEnabled::NAME);
 Feature::activate(PortalEnabled::NAME);
 Feature::activate(ClientOnboardingEnabled::NAME);
 Feature::activate(HandoffEnabled::NAME);
+if (($args['editing'] ?? false) === true) {
+    Feature::activate(EditingEnabled::NAME);
+}
 config(['queue.default' => 'null']);
 app(TenancyContext::class)->setAgencyId((int) $args['agency_id']);
 
@@ -159,13 +167,22 @@ try {
         case 'handoff_update':
             app(HandoffSendService::class)->update($brand, $wave ?? throw new RuntimeException('wave_id needed'), $agency, $actor, (string) $args['slot']);
             break;
+        case 'editing_claim':
+            app(EditingAssignments::class)->claim($agency, $actor, (string) $args['job']);
+            break;
+        case 'editing_assign':
+            app(EditingAssignments::class)->assign($agency, $actor, (string) $args['job'], (string) $args['editor'], (int) $args['revision']);
+            break;
+        case 'footage_refilm':
+            app(FootageReviewService::class)->refilm($wave ?? throw new RuntimeException('wave_id needed'), $actor, (string) $args['slot'], (string) $args['clip'], 'Again please.');
+            break;
         default:
             throw new RuntimeException('unknown op');
     }
     $out['result'] = 'ok';
 } catch (WaveRuleViolation|StrategyRuleViolation $e) {
     $out['result'] = $e->errorCode;
-} catch (HandoffRefused|FootageRefused $e) {
+} catch (HandoffRefused|FootageRefused|EditingRefused $e) {
     $out['result'] = $e->errorCode;
 } catch (QuestionnaireRefused $e) {
     $out['result'] = $e->errorCode;
