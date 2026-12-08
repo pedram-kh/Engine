@@ -5,6 +5,13 @@
  * `walk.mjs --compare` would report each of these as "not in baseline". A route may be listed here only with a reason and the spec that
  * proves it is CLOSED with its feature flag off. `tests/unit/architecture/walk-new-routes.spec.ts` checks that every entry names a real
  * route, has a reason, points at a spec that still holds the flag-off proof, and is removed once a baseline contains it.
+ *
+ * Extended 2026-12-08 (Pedram's ruling): a page may be listed with EITHER proof.
+ *   - closedWithFlagOff + flagOffTest: the spec that proves the page is closed with its feature flag off (as before).
+ *   - noReach + noReachTest, only for a page that has no flag: the spec that proves no person the recorded walks open pages as can
+ *     reach it. Every such person (each one the agency and creator walks sign in as, and a signed-out visitor) who opens the page's
+ *     address is sent away to their own home or to sign-in, never shown the page.
+ * An entry has exactly one of the two. A single-page record option for walk-record.yml was considered and not built (tech-debt).
  */
 export const NEW_ROUTES = {
   'creator.assignment.brief': {
@@ -43,6 +50,14 @@ export const NEW_ROUTES = {
       },
     ]),
   ),
+  // PL-7.1 walk fix A1 (Pedram's ruling 2026-12-08): the plain page for a signed-in person with no workspace. It has no flag; no
+  // recorded walk person reaches it, so it has no picture until the pictures are re-recorded for another reason (tech-debt).
+  'workspace.none': {
+    reason:
+      'PL-7.1: the no-workspace page, new since the baselines and with no flag (ruling of 2026-12-08). The agency admin, the creator and the signed-out visitor the walks use are each sent away from it.',
+    noReach: 'tests/unit/architecture/walk-no-reach.spec.ts',
+    noReachTest: 'is sent to their home or to sign-in, never shown the page',
+  },
 }
 
 /** A walk target id is `<route name>.<theme>.<viewport>`. */

@@ -24,9 +24,25 @@ function names(list: ReadonlyArray<{ name?: unknown; children?: unknown }>): str
   ])
 }
 
-const entries = Object.entries(NEW_ROUTES) as Array<
-  [string, { reason: string; closedWithFlagOff: string; flagOffTest: string }]
->
+interface Entry {
+  reason: string
+  closedWithFlagOff?: string
+  flagOffTest?: string
+  noReach?: string
+  noReachTest?: string
+}
+
+const entries = Object.entries(NEW_ROUTES) as Array<[string, Entry]>
+
+/** The entry's one proof (ruling 2026-12-08): the flag-off spec, or for a page with no flag the "no walk person reaches it" spec. */
+function proof(e: Entry): { file: string; test: string } {
+  const flagOff = e.closedWithFlagOff !== undefined || e.flagOffTest !== undefined
+  const noReach = e.noReach !== undefined || e.noReachTest !== undefined
+  expect(flagOff !== noReach, 'exactly one proof: flag off, or no reach').toBe(true)
+  return flagOff
+    ? { file: e.closedWithFlagOff ?? '', test: e.flagOffTest ?? '' }
+    : { file: e.noReach ?? '', test: e.noReachTest ?? '' }
+}
 
 describe('walk: routes new since the baselines (H8)', () => {
   it('lists at least the PL-6.2 creator brief route (the check is not vacuous)', () => {
@@ -41,10 +57,37 @@ describe('walk: routes new since the baselines (H8)', () => {
     expect(e.reason.length).toBeGreaterThan(40)
   })
 
-  it.each(entries)('%s has its flag-off proof in a spec that is not skipped', (_name, e) => {
-    const src = readFileSync(path.resolve(APP, e.closedWithFlagOff), 'utf8')
-    expect(src).toContain(e.flagOffTest)
-    expect(src).not.toMatch(/describe\.skip|it\.skip|test\.skip/)
+  it.each(entries)(
+    '%s has its one proof (flag off, or no reach) in a spec that is not skipped',
+    (_name, e) => {
+      const { file, test } = proof(e)
+      expect(test.length).toBeGreaterThan(20)
+      const src = readFileSync(path.resolve(APP, file), 'utf8')
+      expect(src).toContain(test)
+      expect(src).not.toMatch(/describe\.skip|it\.skip|test\.skip|\.only\(/)
+    },
+  )
+
+  it('lists the no-workspace page with the no-reach proof, and the editor pages with a flag-off proof (control)', () => {
+    const byName = Object.fromEntries(entries)
+    expect(byName['workspace.none']?.noReach).toBe('tests/unit/architecture/walk-no-reach.spec.ts')
+    expect(byName['workspace.none']?.closedWithFlagOff).toBeUndefined()
+    expect(byName['editor.jobs']?.closedWithFlagOff).toBeDefined()
+    expect(isAllowedNew('workspace.none.dark.mobile')).toBe(true)
+  })
+
+  it('an entry with both proofs, or with none, is refused', () => {
+    expect(() =>
+      proof({
+        reason: 'x',
+        closedWithFlagOff: 'a',
+        flagOffTest: 'b',
+        noReach: 'c',
+        noReachTest: 'd',
+      }),
+    ).toThrow()
+    expect(() => proof({ reason: 'x' })).toThrow()
+    expect(() => proof({ reason: 'x', noReach: 'c', noReachTest: 'd' })).not.toThrow()
   })
 
   it.each(entries)('%s is not in a recorded baseline (else it leaves the list)', (name) => {
