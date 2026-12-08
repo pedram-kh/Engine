@@ -85,9 +85,10 @@ defineExpose({ focusExpand })
       <span
         class="notes-panel__pill"
         :data-test="chip === undefined ? 'notes-internal' : 'notes-chip'"
+        :title="chip"
       >
         <v-icon :icon="chipIcon ?? 'mdi-lock-outline'" size="12" aria-hidden="true" />
-        {{ chip ?? t('app.strategy.notes.internal') }}
+        <span class="notes-panel__pilltext">{{ chip ?? t('app.strategy.notes.internal') }}</span>
       </span>
       <v-btn
         ref="expandBtn"
@@ -180,5 +181,14 @@ defineExpose({ focusExpand })
   line-height: normal;
   color: rgb(var(--v-theme-on-surface-variant));
   white-space: nowrap;
+  /* PL-7.2 Part B: a longer chip ("Shared with the agency") in a narrow panel (the Manage dialog at 390) shortens with an
+     ellipsis instead of pushing the expand control out of the panel; its full text is its title. */
+  min-width: 0;
+  flex: 0 1 auto;
+}
+.notes-panel__pilltext {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 </style>
