@@ -3245,6 +3245,198 @@
         "generic": "See ei õnnestunud. Proovige uuesti.",
         "load": "Taotlusi ei õnnestunud laadida."
       }
+    },
+    "editing": {
+      "tryAgain": "Proovi uuesti",
+      "creatorGone": "Endine looja",
+      "shell": {
+        "tag": "Monteerija",
+        "menu": "Menüü",
+        "offTitle": "Videotöötlus pole sinu agentuuris sisse lülitatud",
+        "offBody": "Sinu agentuur pole videotöötlust veel sisse lülitanud. Saad siiski muuta oma seadeid või välja logida."
+      },
+      "nav": {
+        "jobs": "Minu tööd",
+        "pool": "Avatud tööd",
+        "settings": "Seaded"
+      },
+      "notAvailable": {
+        "title": "See leht pole saadaval",
+        "body": "Sinu monteerija konto avab ainult sinu tööd ja avatud tööd.",
+        "back": "Mine minu töödesse"
+      },
+      "counts": {
+        "assigned": "Mulle määratud",
+        "ready": "Valmis monteerimiseks",
+        "changes": "Muudatused palutud",
+        "dueWeek": "Tähtaeg sel nädalal"
+      },
+      "jobs": {
+        "greeting": {
+          "morning": "Tere hommikust, {name}",
+          "afternoon": "Tere päevast, {name}",
+          "evening": "Tere õhtust, {name}"
+        },
+        "inProgress": "Pooleli olevad tööd: {count}",
+        "browsePool": "Sirvi avatud töid",
+        "title": "Mulle määratud",
+        "subtitle": "Tööd luuakse, kui looja materjal on kinnitatud, koos lõpliku stsenaariumiga",
+        "search": "Otsi töid",
+        "stage": "Etapp",
+        "col": {
+          "job": "Töö",
+          "market": "Turg",
+          "stage": "Etapp",
+          "due": "Tähtaeg"
+        },
+        "jobName": "{creator} — stsenaarium {number}",
+        "assigned": "Sulle määratud",
+        "claimed": "Võetud avatud töödest",
+        "empty": "Töid veel pole. Tööd ilmuvad siia, kui looja materjal on kinnitatud.",
+        "noMatch": "Ükski töö ei vasta otsingule."
+      },
+      "state": {
+        "ready": "Valmis monteerimiseks",
+        "editing": "Monteerimisel",
+        "in_review": "Ülevaatusel",
+        "changes_requested": "Muudatused palutud",
+        "approved": "Kinnitatud",
+        "on_hold": "Ootel",
+        "script_removed": "Stsenaarium eemaldatud"
+      },
+      "pool": {
+        "title": "Avatud tööd",
+        "subtitle": "Määramata tööd, mida iga monteerija saab võtta",
+        "pageTitle": "Avatud tööd",
+        "pageSubtitle": "Võta töö, et seda monteerima hakata. Siis liigub see sinu töödesse.",
+        "open": "Avatud: {count}",
+        "claim": "Võta",
+        "due": "Tähtaeg {date}",
+        "empty": "Avatud töid pole. Uued tööd ilmuvad siia, kui materjal on kinnitatud.",
+        "viewAll": "Vaata kõiki avatud töid"
+      },
+      "step": {
+        "brief": "Lähteülesanne saadud",
+        "footage": "Materjal kinnitatud",
+        "edit": "Monteerimine",
+        "upload": "Üleslaadimine",
+        "review": "Ülevaatus"
+      },
+      "job": {
+        "breadcrumb": "Kus sa oled",
+        "back": "Tagasi",
+        "steps": "Selle töö sammud",
+        "start": "Alusta monteerimist",
+        "giveBack": "Anna tagasi",
+        "downloadAll": "Laadi kõik alla · {size}",
+        "download": "Laadi alla",
+        "downloadClips": "Laadi klipid alla: {count}",
+        "play": "Esita {name}",
+        "cannotPlay": "See brauser ei saa seda klippi esitada. Laadi see vaatamiseks alla.",
+        "queueProgress": "Alla laaditud {done} / {total}",
+        "queueHint": "Failid laaditakse alla üksteise järel. Brauser võib korra küsida luba mitme faili allalaadimiseks.",
+        "queueStopped": "Allalaadimine peatus pärast {done} / {total}. Proovi uuesti.",
+        "scriptChanged": "Stsenaarium muutus {date}. Siin näed uut versiooni.",
+        "onHold": "Ootel: ootab, et looja materjal uuesti kinnitataks.",
+        "scriptRemoved": "See stsenaarium eemaldati looja lähteülesandest. Töö on ootel.",
+        "preview": "Vaatad avatud töödes olevat tööd. Alusta monteerimist, et selle failid alla laadida.",
+        "clips": "Klipid: {count}",
+        "adsToDeliver": "Tarnitavad reklaamid: {count}",
+        "scriptTitle": "Stsenaarium ja kinnitatud materjal",
+        "scriptSubtitle": "Kinnitatud stsenaarium (versioon {version}) koos materjali ülevaatusel kinnitatud klippidega",
+        "language": "Stsenaariumi keel",
+        "noScript": "Sellel stsenaariumil pole plokke.",
+        "hook": "Hook {letter}",
+        "line": "Rida {number}",
+        "lineCta": "Rida {number} · üleskutse tegevusele",
+        "broll": "B-roll {code}",
+        "ad": "Reklaam {number}",
+        "allAds": "Kõik reklaamid",
+        "audio": "Heli",
+        "visual": "Pilt",
+        "onScreen": "Ekraanil",
+        "said": "Mida ma tegelikult ütlesin",
+        "noClip": "Selle osa jaoks pole kinnitatud klippi.",
+        "missingTitle": "See töö pole saadaval",
+        "missingBody": "See võidi anda teisele monteerijale või pole see enam avatud tööde hulgas."
+      },
+      "spec": {
+        "title": "Mida tarnida",
+        "ads": "Tarnitavad reklaamid",
+        "adsValue": "{count}, üks iga hooki kohta, ühise põhiosaga",
+        "format": "Formaat",
+        "formatDefault": "MP4 · H.264",
+        "length": "Pikkus",
+        "lengthRange": "{min}–{max} s igaüks",
+        "lengthMax": "Kuni {max} s igaüks",
+        "lengthMin": "Vähemalt {min} s igaüks",
+        "subtitles": "Subtiitrid",
+        "placement": "Paigutus",
+        "endCard": "Lõpukaart",
+        "due": "Monteeringute tähtaeg: {date}"
+      },
+      "notes": {
+        "title": "Strateegi monteerimismärkmed"
+      },
+      "files": {
+        "title": "Selle töö failid",
+        "claimFirst": "Alusta selle töö monteerimist, et selle failid alla laadida.",
+        "extras": "Looja lisafailid",
+        "noExtras": "Lisafaile pole.",
+        "kit": "Brändikomplekt",
+        "noKit": "Brändikomplekt on tühi.",
+        "extraKind": {
+          "photo": "Foto",
+          "audio": "Heli",
+          "video": "Video"
+        }
+      },
+      "kit": {
+        "kind": {
+          "music": "Muusika",
+          "logo": "Logo",
+          "font": "Font",
+          "end_card": "Lõpukaart",
+          "other": "Muu"
+        }
+      },
+      "creator": {
+        "title": "Looja"
+      },
+      "thread": {
+        "title": "Küsimused",
+        "hint": "Küsi agentuurilt selle töö kohta. Nad vastavad siin.",
+        "empty": "Küsimusi veel pole.",
+        "former": "Endine meeskonnaliige",
+        "removed": "Sõnum eemaldatud",
+        "remove": "Eemalda",
+        "label": "Sinu küsimus",
+        "send": "Saada",
+        "claimFirst": "Alusta selle töö monteerimist, et küsimus esitada."
+      },
+      "settings": {
+        "title": "Seaded",
+        "subtitle": "Sinu enda seaded. Agentuuri seadeid haldavad selle administraatorid.",
+        "account": "Sinu konto",
+        "display": "Keel ja välimus",
+        "more": "Teavitused ja turvalisus",
+        "twoFactorOn": "Kaheastmeline sisselogimine on sees",
+        "twoFactorOff": "Lülita sisse kaheastmeline sisselogimine"
+      },
+      "errors": {
+        "alreadyTaken": "Teine monteerija võttis selle töö just enne sind.",
+        "onHold": "See töö on ootel, seega ei saa seda praegu võtta.",
+        "notAnEditor": "See inimene pole selle agentuuri monteerija.",
+        "stale": "See töö on pärast avamist muutunud. Laadi leht uuesti ja proovi uuesti.",
+        "notYourJob": "See töö pole enam sinu oma.",
+        "limitReached": "Selle töö sõnumite piir on täis.",
+        "storage": "Failiteenus ei vasta praegu. Proovi hetke pärast uuesti.",
+        "tooLarge": "See fail on liiga suur.",
+        "notFound": "See pole enam saadaval.",
+        "tooFast": "Liiga palju päringuid lühikese aja jooksul. Oota hetk ja proovi uuesti.",
+        "generic": "Midagi läks valesti. Proovi uuesti.",
+        "load": "Seda ei õnnestunud laadida."
+      }
     }
   },
   "validation": {

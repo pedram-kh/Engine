@@ -3245,6 +3245,198 @@
         "generic": "Níor oibrigh sé sin. Bain triail eile as.",
         "load": "Níorbh fhéidir na hiarratais a luchtú."
       }
+    },
+    "editing": {
+      "tryAgain": "Bain triail eile as",
+      "creatorGone": "Iarchruthaitheoir",
+      "shell": {
+        "tag": "Eagarthóir",
+        "menu": "Roghchlár",
+        "offTitle": "Níl eagarthóireacht físe casta air do do ghníomhaireacht",
+        "offBody": "Níor chas do ghníomhaireacht eagarthóireacht físe air fós. Is féidir leat do shocruithe féin a athrú nó síniú amach fós."
+      },
+      "nav": {
+        "jobs": "Mo jabanna",
+        "pool": "Jabanna oscailte",
+        "settings": "Socruithe"
+      },
+      "notAvailable": {
+        "title": "Níl an leathanach seo ar fáil",
+        "body": "Ní osclaíonn do chuntas eagarthóra ach do jabanna féin agus na jabanna oscailte.",
+        "back": "Téigh go Mo jabanna"
+      },
+      "counts": {
+        "assigned": "Sannta dom",
+        "ready": "Réidh le heagarthóireacht",
+        "changes": "Athruithe iarrtha",
+        "dueWeek": "Le déanamh an tseachtain seo"
+      },
+      "jobs": {
+        "greeting": {
+          "morning": "Maidin mhaith, {name}",
+          "afternoon": "Tráthnóna maith, {name}",
+          "evening": "Oíche mhaith, {name}"
+        },
+        "inProgress": "Jabanna ar siúl: {count}",
+        "browsePool": "Brabhsáil na jabanna oscailte",
+        "title": "Sannta dom",
+        "subtitle": "Cruthaítear jabanna nuair a cheadaítear píosaí scannáin cruthaitheora, leis an script deiridh",
+        "search": "Cuardaigh jabanna",
+        "stage": "Céim",
+        "col": {
+          "job": "Jab",
+          "market": "Margadh",
+          "stage": "Céim",
+          "due": "Spriocdháta"
+        },
+        "jobName": "{creator} — Script {number}",
+        "assigned": "Sannta duit",
+        "claimed": "Tógtha ó na jabanna oscailte",
+        "empty": "Níl aon jab ann fós. Taispeántar jabanna anseo nuair a cheadaítear píosaí scannáin cruthaitheora.",
+        "noMatch": "Níl aon jab a mheaitseálann an cuardach seo."
+      },
+      "state": {
+        "ready": "Réidh le heagarthóireacht",
+        "editing": "Á chur in eagar",
+        "in_review": "Á athbhreithniú",
+        "changes_requested": "Athruithe iarrtha",
+        "approved": "Ceadaithe",
+        "on_hold": "Ar fionraí",
+        "script_removed": "Script bainte"
+      },
+      "pool": {
+        "title": "Jabanna oscailte",
+        "subtitle": "Jabanna gan sannadh ar féidir le haon eagarthóir iad a thógáil",
+        "pageTitle": "Jabanna oscailte",
+        "pageSubtitle": "Tóg jab chun tosú á chur in eagar. Bogann sé ansin go Mo jabanna.",
+        "open": "Oscailte: {count}",
+        "claim": "Tóg",
+        "due": "Spriocdháta {date}",
+        "empty": "Níl aon jab oscailte. Taispeántar jabanna nua anseo nuair a cheadaítear píosaí scannáin.",
+        "viewAll": "Féach ar gach jab oscailte"
+      },
+      "step": {
+        "brief": "Treoir faighte",
+        "footage": "Píosaí scannáin ceadaithe",
+        "edit": "Eagarthóireacht",
+        "upload": "Uaslódáil",
+        "review": "Athbhreithniú"
+      },
+      "job": {
+        "breadcrumb": "Cá bhfuil tú",
+        "back": "Siar",
+        "steps": "Céimeanna an jab seo",
+        "start": "Tosaigh ag eagarthóireacht",
+        "giveBack": "Tabhair ar ais",
+        "downloadAll": "Íoslódáil gach rud · {size}",
+        "download": "Íoslódáil",
+        "downloadClips": "Íoslódáil gearrthóga: {count}",
+        "play": "Seinn {name}",
+        "cannotPlay": "Ní féidir leis an mbrabhsálaí seo an ghearrthóg seo a sheinm. Íoslódáil í chun féachaint uirthi.",
+        "queueProgress": "{done} as {total} íoslódáilte",
+        "queueHint": "Íoslódáiltear na comhaid ceann i ndiaidh a chéile. D'fhéadfadh do bhrabhsálaí iarraidh uair amháin cead a thabhairt d'íoslódálacha iomadúla.",
+        "queueStopped": "Stop na híoslódálacha tar éis {done} as {total}. Bain triail eile as.",
+        "scriptChanged": "Athraíodh an script ar {date}. Is é an leagan nua atá le feiceáil anseo.",
+        "onHold": "Ar fionraí: ag fanacht go gceadófar píosaí scannáin an chruthaitheora arís.",
+        "scriptRemoved": "Baineadh an script seo as treoir an chruthaitheora. Tá an jab ar fionraí.",
+        "preview": "Tá tú ag féachaint ar jab sna jabanna oscailte. Tosaigh ag eagarthóireacht chun a chomhaid a íoslódáil.",
+        "clips": "Gearrthóga: {count}",
+        "adsToDeliver": "Fógraí le seachadadh: {count}",
+        "scriptTitle": "Script agus píosaí scannáin ceadaithe",
+        "scriptSubtitle": "An script cheadaithe (leagan {version}) leis na gearrthóga a ceadaíodh in athbhreithniú na bpíosaí scannáin",
+        "language": "Teanga na scripte",
+        "noScript": "Níl aon bhloc sa script seo.",
+        "hook": "Hook {letter}",
+        "line": "Líne {number}",
+        "lineCta": "Líne {number} · glao chun gnímh",
+        "broll": "B-roll {code}",
+        "ad": "Fógra {number}",
+        "allAds": "Gach fógra",
+        "audio": "Fuaim",
+        "visual": "Físeach",
+        "onScreen": "Ar an scáileán",
+        "said": "Cad a dúirt mé i ndáiríre",
+        "noClip": "Níl aon ghearrthóg cheadaithe don chuid seo.",
+        "missingTitle": "Níl an jab seo ar fáil",
+        "missingBody": "B'fhéidir gur tugadh d'eagarthóir eile é, nó níl sé sna jabanna oscailte a thuilleadh."
+      },
+      "spec": {
+        "title": "Cad le seachadadh",
+        "ads": "Fógraí le seachadadh",
+        "adsValue": "{count}, ceann in aghaidh an hook, leis an gcorp comhroinnte",
+        "format": "Formáid",
+        "formatDefault": "MP4 · H.264",
+        "length": "Fad",
+        "lengthRange": "{min}–{max} s an ceann",
+        "lengthMax": "Suas le {max} s an ceann",
+        "lengthMin": "{min} s ar a laghad an ceann",
+        "subtitles": "Fotheidil",
+        "placement": "Suíomh",
+        "endCard": "Cárta deiridh",
+        "due": "Spriocdháta na n-eagar: {date}"
+      },
+      "notes": {
+        "title": "Nótaí eagarthóireachta ón straitéisí"
+      },
+      "files": {
+        "title": "Comhaid don jab seo",
+        "claimFirst": "Tosaigh ag eagarthóireacht an jab seo chun a chomhaid a íoslódáil.",
+        "extras": "Comhaid bhreise an chruthaitheora",
+        "noExtras": "Níl aon chomhaid bhreise.",
+        "kit": "Trealamh branda",
+        "noKit": "Tá an trealamh branda folamh.",
+        "extraKind": {
+          "photo": "Grianghraf",
+          "audio": "Fuaim",
+          "video": "Físeán"
+        }
+      },
+      "kit": {
+        "kind": {
+          "music": "Ceol",
+          "logo": "Lógó",
+          "font": "Cló",
+          "end_card": "Cárta deiridh",
+          "other": "Eile"
+        }
+      },
+      "creator": {
+        "title": "Cruthaitheoir"
+      },
+      "thread": {
+        "title": "Ceisteanna",
+        "hint": "Cuir ceist ar an ngníomhaireacht faoin jab seo. Freagraíonn siad anseo.",
+        "empty": "Níl aon cheist ann fós.",
+        "former": "Iarbhall foirne",
+        "removed": "Teachtaireacht bainte",
+        "remove": "Bain",
+        "label": "Do cheist",
+        "send": "Seol",
+        "claimFirst": "Tosaigh ag eagarthóireacht an jab seo chun ceist a chur."
+      },
+      "settings": {
+        "title": "Socruithe",
+        "subtitle": "Do shocruithe féin. Is iad riarthóirí na gníomhaireachta a bhainistíonn a socruithe.",
+        "account": "Do chuntas",
+        "display": "Teanga agus cuma",
+        "more": "Fógraí agus slándáil",
+        "twoFactorOn": "Tá síniú isteach dhá chéim casta air",
+        "twoFactorOff": "Cas air síniú isteach dhá chéim"
+      },
+      "errors": {
+        "alreadyTaken": "Thóg eagarthóir eile an jab seo nóiméad ó shin.",
+        "onHold": "Tá an jab seo ar fionraí, mar sin ní féidir é a thógáil faoi láthair.",
+        "notAnEditor": "Ní eagarthóir de chuid na gníomhaireachta seo é an duine sin.",
+        "stale": "D'athraigh an jab seo ó d'oscail tú é. Athlódáil agus bain triail eile as.",
+        "notYourJob": "Ní leatsa an jab seo a thuilleadh.",
+        "limitReached": "Tá teorainn teachtaireachtaí an jab seo bainte amach.",
+        "storage": "Níl an tseirbhís comhad ag freagairt faoi láthair. Bain triail eile as i gceann nóiméid.",
+        "tooLarge": "Tá an comhad seo rómhór.",
+        "notFound": "Níl sé seo ar fáil a thuilleadh.",
+        "tooFast": "An iomarca iarratas i mbeagán ama. Fan nóiméad agus bain triail eile as.",
+        "generic": "Chuaigh rud éigin mícheart. Bain triail eile as.",
+        "load": "Níorbh fhéidir é seo a lódáil."
+      }
     }
   },
   "validation": {

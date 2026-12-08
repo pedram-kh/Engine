@@ -3245,6 +3245,198 @@
         "generic": "Dat is niet gelukt. Probeer het opnieuw.",
         "load": "De verzoeken konden niet worden geladen."
       }
+    },
+    "editing": {
+      "tryAgain": "Opnieuw proberen",
+      "creatorGone": "Voormalige creator",
+      "shell": {
+        "tag": "Editor",
+        "menu": "Menu",
+        "offTitle": "Videobewerking staat niet aan voor je bureau",
+        "offBody": "Je bureau heeft videobewerking nog niet aangezet. Je kunt wel je eigen instellingen wijzigen of uitloggen."
+      },
+      "nav": {
+        "jobs": "Mijn opdrachten",
+        "pool": "Open pool",
+        "settings": "Instellingen"
+      },
+      "notAvailable": {
+        "title": "Deze pagina is niet beschikbaar",
+        "body": "Je editoraccount opent alleen je opdrachten en de open pool.",
+        "back": "Naar Mijn opdrachten"
+      },
+      "counts": {
+        "assigned": "Aan mij toegewezen",
+        "ready": "Klaar om te bewerken",
+        "changes": "Wijzigingen gevraagd",
+        "dueWeek": "Deze week klaar"
+      },
+      "jobs": {
+        "greeting": {
+          "morning": "Goedemorgen, {name}",
+          "afternoon": "Goedemiddag, {name}",
+          "evening": "Goedenavond, {name}"
+        },
+        "inProgress": "Opdrachten bezig: {count}",
+        "browsePool": "Open pool bekijken",
+        "title": "Aan mij toegewezen",
+        "subtitle": "Opdrachten ontstaan wanneer het beeldmateriaal van een creator is goedgekeurd, met het definitieve script",
+        "search": "Opdrachten zoeken",
+        "stage": "Fase",
+        "col": {
+          "job": "Opdracht",
+          "market": "Markt",
+          "stage": "Fase",
+          "due": "Deadline"
+        },
+        "jobName": "{creator} — Script {number}",
+        "assigned": "Aan jou toegewezen",
+        "claimed": "Uit de pool gehaald",
+        "empty": "Nog geen opdrachten. Opdrachten verschijnen hier zodra het beeldmateriaal van een creator is goedgekeurd.",
+        "noMatch": "Geen opdracht past bij deze zoekopdracht."
+      },
+      "state": {
+        "ready": "Klaar om te bewerken",
+        "editing": "Wordt bewerkt",
+        "in_review": "In beoordeling",
+        "changes_requested": "Wijzigingen gevraagd",
+        "approved": "Goedgekeurd",
+        "on_hold": "In de wacht",
+        "script_removed": "Script verwijderd"
+      },
+      "pool": {
+        "title": "Open pool",
+        "subtitle": "Niet-toegewezen opdrachten die elke editor kan oppakken",
+        "pageTitle": "Open pool",
+        "pageSubtitle": "Claim een opdracht om ermee te beginnen. Daarna staat hij bij Mijn opdrachten.",
+        "open": "Open: {count}",
+        "claim": "Claimen",
+        "due": "Deadline {date}",
+        "empty": "De pool is leeg. Nieuwe opdrachten verschijnen hier zodra beeldmateriaal is goedgekeurd.",
+        "viewAll": "Alle open opdrachten bekijken"
+      },
+      "step": {
+        "brief": "Briefing ontvangen",
+        "footage": "Beeldmateriaal goedgekeurd",
+        "edit": "Bewerken",
+        "upload": "Uploaden",
+        "review": "Beoordeling"
+      },
+      "job": {
+        "breadcrumb": "Waar je bent",
+        "back": "Terug",
+        "steps": "Stappen van deze opdracht",
+        "start": "Beginnen met bewerken",
+        "giveBack": "Teruggeven",
+        "downloadAll": "Alles downloaden · {size}",
+        "download": "Downloaden",
+        "downloadClips": "Clips downloaden: {count}",
+        "play": "{name} afspelen",
+        "cannotPlay": "Deze browser kan deze clip niet afspelen. Download hem om te bekijken.",
+        "queueProgress": "{done} van {total} gedownload",
+        "queueHint": "Bestanden worden na elkaar gedownload. Je browser vraagt misschien één keer om meerdere downloads toe te staan.",
+        "queueStopped": "De downloads stopten na {done} van {total}. Probeer het opnieuw.",
+        "scriptChanged": "Het script is gewijzigd op {date}. Wat je hier ziet is de nieuwe versie.",
+        "onHold": "In de wacht: het beeldmateriaal van de creator moet opnieuw worden goedgekeurd.",
+        "scriptRemoved": "Dit script is uit de briefing van de creator gehaald. De opdracht staat in de wacht.",
+        "preview": "Je bekijkt een opdracht in de open pool. Begin met bewerken om de bestanden te downloaden.",
+        "clips": "Clips: {count}",
+        "adsToDeliver": "Te leveren advertenties: {count}",
+        "scriptTitle": "Script en goedgekeurd beeldmateriaal",
+        "scriptSubtitle": "Het goedgekeurde script (versie {version}) met de clips die bij de beoordeling van het beeldmateriaal zijn goedgekeurd",
+        "language": "Taal van het script",
+        "noScript": "Dit script heeft geen blokken.",
+        "hook": "Hook {letter}",
+        "line": "Regel {number}",
+        "lineCta": "Regel {number} · call-to-action",
+        "broll": "B-roll {code}",
+        "ad": "Advertentie {number}",
+        "allAds": "Alle advertenties",
+        "audio": "Audio",
+        "visual": "Beeld",
+        "onScreen": "In beeld",
+        "said": "Wat ik echt zei",
+        "noClip": "Geen goedgekeurde clip voor dit deel.",
+        "missingTitle": "Deze opdracht is niet beschikbaar",
+        "missingBody": "Hij is misschien aan een andere editor gegeven, of staat niet meer in de pool."
+      },
+      "spec": {
+        "title": "Wat je levert",
+        "ads": "Te leveren advertenties",
+        "adsValue": "{count}, één per hook, met de gedeelde body",
+        "format": "Formaat",
+        "formatDefault": "MP4 · H.264",
+        "length": "Lengte",
+        "lengthRange": "{min}–{max} s per stuk",
+        "lengthMax": "Maximaal {max} s per stuk",
+        "lengthMin": "Minimaal {min} s per stuk",
+        "subtitles": "Ondertiteling",
+        "placement": "Plaatsing",
+        "endCard": "Eindkaart",
+        "due": "Edits klaar op: {date}"
+      },
+      "notes": {
+        "title": "Bewerkingsnotities van de strateeg"
+      },
+      "files": {
+        "title": "Bestanden voor deze opdracht",
+        "claimFirst": "Begin met het bewerken van deze opdracht om de bestanden te downloaden.",
+        "extras": "Extra bestanden van de creator",
+        "noExtras": "Geen extra bestanden.",
+        "kit": "Brandkit",
+        "noKit": "De brandkit is leeg.",
+        "extraKind": {
+          "photo": "Foto",
+          "audio": "Audio",
+          "video": "Video"
+        }
+      },
+      "kit": {
+        "kind": {
+          "music": "Muziek",
+          "logo": "Logo",
+          "font": "Lettertype",
+          "end_card": "Eindkaart",
+          "other": "Overig"
+        }
+      },
+      "creator": {
+        "title": "Creator"
+      },
+      "thread": {
+        "title": "Vragen",
+        "hint": "Stel het bureau een vraag over deze opdracht. Ze antwoorden hier.",
+        "empty": "Nog geen vragen.",
+        "former": "Een voormalig teamlid",
+        "removed": "Bericht verwijderd",
+        "remove": "Verwijderen",
+        "label": "Je vraag",
+        "send": "Versturen",
+        "claimFirst": "Begin met het bewerken van deze opdracht om een vraag te stellen."
+      },
+      "settings": {
+        "title": "Instellingen",
+        "subtitle": "Je eigen instellingen. De instellingen van het bureau worden beheerd door de beheerders.",
+        "account": "Je account",
+        "display": "Taal en weergave",
+        "more": "Meldingen en beveiliging",
+        "twoFactorOn": "Inloggen in twee stappen staat aan",
+        "twoFactorOff": "Inloggen in twee stappen aanzetten"
+      },
+      "errors": {
+        "alreadyTaken": "Een andere editor heeft deze opdracht net gepakt.",
+        "onHold": "Deze opdracht staat in de wacht en kan nu niet worden opgepakt.",
+        "notAnEditor": "Die persoon is geen editor van dit bureau.",
+        "stale": "Deze opdracht is gewijzigd sinds je hem opende. Laad opnieuw en probeer het nog eens.",
+        "notYourJob": "Deze opdracht is niet meer van jou.",
+        "limitReached": "Deze opdracht heeft het maximale aantal berichten bereikt.",
+        "storage": "De bestandsdienst reageert nu niet. Probeer het zo opnieuw.",
+        "tooLarge": "Dit bestand is te groot.",
+        "notFound": "Dit is niet meer beschikbaar.",
+        "tooFast": "Te veel verzoeken in korte tijd. Wacht even en probeer het opnieuw.",
+        "generic": "Er ging iets mis. Probeer het opnieuw.",
+        "load": "Dit kon niet worden geladen."
+      }
     }
   },
   "validation": {

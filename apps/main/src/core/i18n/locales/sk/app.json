@@ -3245,6 +3245,198 @@
         "generic": "Nepodarilo sa. Skúste to znova.",
         "load": "Požiadavky sa nepodarilo načítať."
       }
+    },
+    "editing": {
+      "tryAgain": "Skúsiť znova",
+      "creatorGone": "Bývalý tvorca",
+      "shell": {
+        "tag": "Editor",
+        "menu": "Ponuka",
+        "offTitle": "Strih videa nie je pre vašu agentúru zapnutý",
+        "offBody": "Vaša agentúra ešte nezapla strih videa. Stále môžete zmeniť svoje nastavenia alebo sa odhlásiť."
+      },
+      "nav": {
+        "jobs": "Moje úlohy",
+        "pool": "Otvorené úlohy",
+        "settings": "Nastavenia"
+      },
+      "notAvailable": {
+        "title": "Táto stránka nie je dostupná",
+        "body": "Váš účet editora otvára iba vaše úlohy a otvorené úlohy.",
+        "back": "Prejsť na Moje úlohy"
+      },
+      "counts": {
+        "assigned": "Priradené mne",
+        "ready": "Pripravené na strih",
+        "changes": "Požadované zmeny",
+        "dueWeek": "Termín tento týždeň"
+      },
+      "jobs": {
+        "greeting": {
+          "morning": "Dobré ráno, {name}",
+          "afternoon": "Dobrý deň, {name}",
+          "evening": "Dobrý večer, {name}"
+        },
+        "inProgress": "Rozpracované úlohy: {count}",
+        "browsePool": "Prezrieť otvorené úlohy",
+        "title": "Priradené mne",
+        "subtitle": "Úlohy vznikajú, keď sa schváli záznam tvorcu, spolu s finálnym scenárom",
+        "search": "Hľadať úlohy",
+        "stage": "Fáza",
+        "col": {
+          "job": "Úloha",
+          "market": "Trh",
+          "stage": "Fáza",
+          "due": "Termín"
+        },
+        "jobName": "{creator} — Scenár {number}",
+        "assigned": "Priradené vám",
+        "claimed": "Prevzaté z otvorených úloh",
+        "empty": "Zatiaľ žiadne úlohy. Objavia sa tu, keď sa schváli záznam tvorcu.",
+        "noMatch": "Tomuto hľadaniu nezodpovedá žiadna úloha."
+      },
+      "state": {
+        "ready": "Pripravené na strih",
+        "editing": "Strihá sa",
+        "in_review": "V kontrole",
+        "changes_requested": "Požadované zmeny",
+        "approved": "Schválené",
+        "on_hold": "Pozastavené",
+        "script_removed": "Scenár odstránený"
+      },
+      "pool": {
+        "title": "Otvorené úlohy",
+        "subtitle": "Nepriradené úlohy, ktoré môže prevziať ktorýkoľvek editor",
+        "pageTitle": "Otvorené úlohy",
+        "pageSubtitle": "Prevezmite úlohu a začnite ju strihať. Potom sa presunie do Moje úlohy.",
+        "open": "Otvorené: {count}",
+        "claim": "Prevziať",
+        "due": "Termín {date}",
+        "empty": "Žiadne otvorené úlohy. Nové úlohy sa tu objavia, keď sa schváli záznam.",
+        "viewAll": "Zobraziť všetky otvorené úlohy"
+      },
+      "step": {
+        "brief": "Brief prijatý",
+        "footage": "Záznam schválený",
+        "edit": "Strih",
+        "upload": "Nahratie",
+        "review": "Kontrola"
+      },
+      "job": {
+        "breadcrumb": "Kde sa nachádzate",
+        "back": "Späť",
+        "steps": "Kroky tejto úlohy",
+        "start": "Začať strihať",
+        "giveBack": "Vrátiť",
+        "downloadAll": "Stiahnuť všetko · {size}",
+        "download": "Stiahnuť",
+        "downloadClips": "Stiahnuť klipy: {count}",
+        "play": "Prehrať {name}",
+        "cannotPlay": "Tento prehliadač nevie prehrať tento klip. Stiahnite si ho a pozrite.",
+        "queueProgress": "Stiahnuté {done} z {total}",
+        "queueHint": "Súbory sa sťahujú jeden po druhom. Prehliadač sa môže raz opýtať, či povoliť viac sťahovaní.",
+        "queueStopped": "Sťahovanie sa zastavilo po {done} z {total}. Skúste znova.",
+        "scriptChanged": "Scenár sa zmenil {date}. Tu vidíte novú verziu.",
+        "onHold": "Pozastavené: čaká sa na opätovné schválenie záznamu tvorcu.",
+        "scriptRemoved": "Tento scenár bol odstránený z briefu tvorcu. Úloha je pozastavená.",
+        "preview": "Prezeráte si otvorenú úlohu. Začnite strihať, aby ste mohli stiahnuť jej súbory.",
+        "clips": "Klipy: {count}",
+        "adsToDeliver": "Reklamy na dodanie: {count}",
+        "scriptTitle": "Scenár a schválený záznam",
+        "scriptSubtitle": "Schválený scenár (verzia {version}) s klipmi schválenými pri kontrole záznamu",
+        "language": "Jazyk scenára",
+        "noScript": "Tento scenár nemá žiadne bloky.",
+        "hook": "Hook {letter}",
+        "line": "Riadok {number}",
+        "lineCta": "Riadok {number} · výzva na akciu",
+        "broll": "B-roll {code}",
+        "ad": "Reklama {number}",
+        "allAds": "Všetky reklamy",
+        "audio": "Zvuk",
+        "visual": "Obraz",
+        "onScreen": "Na obrazovke",
+        "said": "Čo som naozaj povedal",
+        "noClip": "Pre túto časť nie je schválený žiadny klip.",
+        "missingTitle": "Táto úloha nie je dostupná",
+        "missingBody": "Možno ju dostal iný editor alebo už nie je medzi otvorenými úlohami."
+      },
+      "spec": {
+        "title": "Čo dodať",
+        "ads": "Reklamy na dodanie",
+        "adsValue": "{count}, jedna na každý hook, so spoločným telom",
+        "format": "Formát",
+        "formatDefault": "MP4 · H.264",
+        "length": "Dĺžka",
+        "lengthRange": "{min}–{max} s každá",
+        "lengthMax": "Najviac {max} s každá",
+        "lengthMin": "Aspoň {min} s každá",
+        "subtitles": "Titulky",
+        "placement": "Umiestnenie",
+        "endCard": "Záverečná karta",
+        "due": "Termín strihu: {date}"
+      },
+      "notes": {
+        "title": "Poznámky k strihu od stratéga"
+      },
+      "files": {
+        "title": "Súbory k tejto úlohe",
+        "claimFirst": "Začnite strihať túto úlohu, aby ste mohli stiahnuť jej súbory.",
+        "extras": "Ďalšie súbory od tvorcu",
+        "noExtras": "Žiadne ďalšie súbory.",
+        "kit": "Brand kit",
+        "noKit": "Brand kit je prázdny.",
+        "extraKind": {
+          "photo": "Fotka",
+          "audio": "Zvuk",
+          "video": "Video"
+        }
+      },
+      "kit": {
+        "kind": {
+          "music": "Hudba",
+          "logo": "Logo",
+          "font": "Písmo",
+          "end_card": "Záverečná karta",
+          "other": "Iné"
+        }
+      },
+      "creator": {
+        "title": "Tvorca"
+      },
+      "thread": {
+        "title": "Otázky",
+        "hint": "Opýtajte sa agentúry na túto úlohu. Odpovie tu.",
+        "empty": "Zatiaľ žiadne otázky.",
+        "former": "Bývalý člen tímu",
+        "removed": "Správa odstránená",
+        "remove": "Odstrániť",
+        "label": "Vaša otázka",
+        "send": "Odoslať",
+        "claimFirst": "Začnite strihať túto úlohu, aby ste mohli položiť otázku."
+      },
+      "settings": {
+        "title": "Nastavenia",
+        "subtitle": "Vaše vlastné nastavenia. Nastavenia agentúry spravujú jej administrátori.",
+        "account": "Váš účet",
+        "display": "Jazyk a vzhľad",
+        "more": "Upozornenia a zabezpečenie",
+        "twoFactorOn": "Dvojstupňové prihlásenie je zapnuté",
+        "twoFactorOff": "Zapnúť dvojstupňové prihlásenie"
+      },
+      "errors": {
+        "alreadyTaken": "Túto úlohu práve prevzal iný editor.",
+        "onHold": "Táto úloha je pozastavená, preto ju teraz nemožno prevziať.",
+        "notAnEditor": "Táto osoba nie je editorom tejto agentúry.",
+        "stale": "Úloha sa zmenila, odkedy ste ju otvorili. Obnovte stránku a skúste znova.",
+        "notYourJob": "Táto úloha už nie je vaša.",
+        "limitReached": "Táto úloha dosiahla limit správ.",
+        "storage": "Služba súborov momentálne neodpovedá. Skúste to znova o chvíľu.",
+        "tooLarge": "Tento súbor je príliš veľký.",
+        "notFound": "Toto už nie je dostupné.",
+        "tooFast": "Príliš veľa požiadaviek v krátkom čase. Chvíľu počkajte a skúste znova.",
+        "generic": "Niečo sa pokazilo. Skúste znova.",
+        "load": "Nepodarilo sa to načítať."
+      }
     }
   },
   "validation": {

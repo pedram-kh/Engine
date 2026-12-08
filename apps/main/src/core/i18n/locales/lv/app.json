@@ -3245,6 +3245,198 @@
         "generic": "Tas neizdevās. Mēģiniet vēlreiz.",
         "load": "Pieprasījumus neizdevās ielādēt."
       }
+    },
+    "editing": {
+      "tryAgain": "Mēģināt vēlreiz",
+      "creatorGone": "Bijušais satura veidotājs",
+      "shell": {
+        "tag": "Montētājs",
+        "menu": "Izvēlne",
+        "offTitle": "Video montāža jūsu aģentūrai nav ieslēgta",
+        "offBody": "Jūsu aģentūra vēl nav ieslēgusi video montāžu. Jūs joprojām varat mainīt savus iestatījumus vai izrakstīties."
+      },
+      "nav": {
+        "jobs": "Mani darbi",
+        "pool": "Atvērtais kopums",
+        "settings": "Iestatījumi"
+      },
+      "notAvailable": {
+        "title": "Šī lapa nav pieejama",
+        "body": "Jūsu montētāja konts atver tikai jūsu darbus un atvērto kopumu.",
+        "back": "Doties uz Mani darbi"
+      },
+      "counts": {
+        "assigned": "Piešķirti man",
+        "ready": "Gatavi montāžai",
+        "changes": "Pieprasītas izmaiņas",
+        "dueWeek": "Termiņš šonedēļ"
+      },
+      "jobs": {
+        "greeting": {
+          "morning": "Labrīt, {name}",
+          "afternoon": "Labdien, {name}",
+          "evening": "Labvakar, {name}"
+        },
+        "inProgress": "Darbi procesā: {count}",
+        "browsePool": "Pārlūkot atvērto kopumu",
+        "title": "Piešķirti man",
+        "subtitle": "Darbi tiek izveidoti, kad satura veidotāja materiāls ir apstiprināts, ar galīgo scenāriju",
+        "search": "Meklēt darbus",
+        "stage": "Posms",
+        "col": {
+          "job": "Darbs",
+          "market": "Tirgus",
+          "stage": "Posms",
+          "due": "Termiņš"
+        },
+        "jobName": "{creator} — Scenārijs {number}",
+        "assigned": "Piešķirts jums",
+        "claimed": "Paņemts no kopuma",
+        "empty": "Vēl nav darbu. Darbi parādās šeit, kad satura veidotāja materiāls ir apstiprināts.",
+        "noMatch": "Neviens darbs neatbilst šim meklējumam."
+      },
+      "state": {
+        "ready": "Gatavs montāžai",
+        "editing": "Tiek montēts",
+        "in_review": "Pārskatīšanā",
+        "changes_requested": "Pieprasītas izmaiņas",
+        "approved": "Apstiprināts",
+        "on_hold": "Aizturēts",
+        "script_removed": "Scenārijs noņemts"
+      },
+      "pool": {
+        "title": "Atvērtais kopums",
+        "subtitle": "Nepiešķirti darbi, ko var paņemt jebkurš montētājs",
+        "pageTitle": "Atvērtais kopums",
+        "pageSubtitle": "Paņemiet darbu, lai sāktu to montēt. Pēc tam tas pāriet uz Mani darbi.",
+        "open": "Atvērti: {count}",
+        "claim": "Paņemt",
+        "due": "Termiņš {date}",
+        "empty": "Kopums ir tukšs. Jauni darbi parādās šeit, kad materiāls ir apstiprināts.",
+        "viewAll": "Skatīt visus atvērtos darbus"
+      },
+      "step": {
+        "brief": "Uzdevums saņemts",
+        "footage": "Materiāls apstiprināts",
+        "edit": "Montāža",
+        "upload": "Augšupielāde",
+        "review": "Pārskatīšana"
+      },
+      "job": {
+        "breadcrumb": "Kur jūs atrodaties",
+        "back": "Atpakaļ",
+        "steps": "Šī darba posmi",
+        "start": "Sākt montāžu",
+        "giveBack": "Atdot atpakaļ",
+        "downloadAll": "Lejupielādēt visu · {size}",
+        "download": "Lejupielādēt",
+        "downloadClips": "Lejupielādēt klipus: {count}",
+        "play": "Atskaņot {name}",
+        "cannotPlay": "Šis pārlūks nevar atskaņot šo klipu. Lejupielādējiet to, lai noskatītos.",
+        "queueProgress": "Lejupielādēti {done} no {total}",
+        "queueHint": "Faili tiek lejupielādēti viens pēc otra. Pārlūks var vienreiz lūgt atļaut vairākas lejupielādes.",
+        "queueStopped": "Lejupielādes apstājās pēc {done} no {total}. Mēģiniet vēlreiz.",
+        "scriptChanged": "Scenārijs mainījās {date}. Šeit redzat jauno versiju.",
+        "onHold": "Aizturēts: gaida, kamēr satura veidotāja materiāls tiks atkārtoti apstiprināts.",
+        "scriptRemoved": "Šis scenārijs tika izņemts no satura veidotāja uzdevuma. Darbs ir aizturēts.",
+        "preview": "Jūs skatāt darbu no atvērtā kopuma. Sāciet montāžu, lai lejupielādētu tā failus.",
+        "clips": "Klipi: {count}",
+        "adsToDeliver": "Piegādājamās reklāmas: {count}",
+        "scriptTitle": "Scenārijs un apstiprinātais materiāls",
+        "scriptSubtitle": "Apstiprinātais scenārijs (versija {version}) ar materiāla pārskatīšanā apstiprinātajiem klipiem",
+        "language": "Scenārija valoda",
+        "noScript": "Šim scenārijam nav bloku.",
+        "hook": "Āķis {letter}",
+        "line": "Rinda {number}",
+        "lineCta": "Rinda {number} · aicinājums uz darbību",
+        "broll": "B-roll {code}",
+        "ad": "Reklāma {number}",
+        "allAds": "Visas reklāmas",
+        "audio": "Audio",
+        "visual": "Attēls",
+        "onScreen": "Ekrānā",
+        "said": "Ko es patiesībā teicu",
+        "noClip": "Šai daļai nav apstiprināta klipa.",
+        "missingTitle": "Šis darbs nav pieejams",
+        "missingBody": "Iespējams, tas ir nodots citam montētājam vai vairs nav kopumā."
+      },
+      "spec": {
+        "title": "Ko piegādāt",
+        "ads": "Piegādājamās reklāmas",
+        "adsValue": "{count}, pa vienai katram āķim, ar kopīgo pamatdaļu",
+        "format": "Formāts",
+        "formatDefault": "MP4 · H.264",
+        "length": "Garums",
+        "lengthRange": "{min}–{max} s katrai",
+        "lengthMax": "Līdz {max} s katrai",
+        "lengthMin": "Vismaz {min} s katrai",
+        "subtitles": "Subtitri",
+        "placement": "Izvietojums",
+        "endCard": "Noslēguma kartīte",
+        "due": "Montāžas termiņš: {date}"
+      },
+      "notes": {
+        "title": "Stratēģa montāžas piezīmes"
+      },
+      "files": {
+        "title": "Šī darba faili",
+        "claimFirst": "Sāciet šī darba montāžu, lai lejupielādētu tā failus.",
+        "extras": "Satura veidotāja papildu faili",
+        "noExtras": "Nav papildu failu.",
+        "kit": "Zīmola komplekts",
+        "noKit": "Zīmola komplekts ir tukšs.",
+        "extraKind": {
+          "photo": "Foto",
+          "audio": "Audio",
+          "video": "Video"
+        }
+      },
+      "kit": {
+        "kind": {
+          "music": "Mūzika",
+          "logo": "Logotips",
+          "font": "Fonts",
+          "end_card": "Noslēguma kartīte",
+          "other": "Cits"
+        }
+      },
+      "creator": {
+        "title": "Satura veidotājs"
+      },
+      "thread": {
+        "title": "Jautājumi",
+        "hint": "Jautājiet aģentūrai par šo darbu. Tā atbildēs šeit.",
+        "empty": "Vēl nav jautājumu.",
+        "former": "Bijušais komandas loceklis",
+        "removed": "Ziņa noņemta",
+        "remove": "Noņemt",
+        "label": "Jūsu jautājums",
+        "send": "Sūtīt",
+        "claimFirst": "Sāciet šī darba montāžu, lai uzdotu jautājumu."
+      },
+      "settings": {
+        "title": "Iestatījumi",
+        "subtitle": "Jūsu personīgie iestatījumi. Aģentūras iestatījumus pārvalda tās administratori.",
+        "account": "Jūsu konts",
+        "display": "Valoda un izskats",
+        "more": "Paziņojumi un drošība",
+        "twoFactorOn": "Divpakāpju pierakstīšanās ir ieslēgta",
+        "twoFactorOff": "Ieslēgt divpakāpju pierakstīšanos"
+      },
+      "errors": {
+        "alreadyTaken": "Cits montētājs tikko paņēma šo darbu.",
+        "onHold": "Šis darbs ir aizturēts, tāpēc to pašlaik nevar paņemt.",
+        "notAnEditor": "Šī persona nav šīs aģentūras montētājs.",
+        "stale": "Šis darbs ir mainījies kopš jūs to atvērāt. Pārlādējiet un mēģiniet vēlreiz.",
+        "notYourJob": "Šis darbs vairs nav jūsu.",
+        "limitReached": "Šis darbs ir sasniedzis ziņu limitu.",
+        "storage": "Failu pakalpojums pašlaik neatbild. Mēģiniet pēc brīža.",
+        "tooLarge": "Šis fails ir pārāk liels.",
+        "notFound": "Tas vairs nav pieejams.",
+        "tooFast": "Pārāk daudz pieprasījumu īsā laikā. Uzgaidiet brīdi un mēģiniet vēlreiz.",
+        "generic": "Kaut kas nogāja greizi. Mēģiniet vēlreiz.",
+        "load": "To nevarēja ielādēt."
+      }
     }
   },
   "validation": {

@@ -3245,6 +3245,198 @@
         "generic": "Das hat nicht geklappt. Versuchen Sie es erneut.",
         "load": "Die Anfragen konnten nicht geladen werden."
       }
+    },
+    "editing": {
+      "tryAgain": "Erneut versuchen",
+      "creatorGone": "Ehemaliger Creator",
+      "shell": {
+        "tag": "Editor",
+        "menu": "Menü",
+        "offTitle": "Videobearbeitung ist für deine Agentur nicht aktiviert",
+        "offBody": "Deine Agentur hat die Videobearbeitung noch nicht aktiviert. Du kannst trotzdem deine eigenen Einstellungen ändern oder dich abmelden."
+      },
+      "nav": {
+        "jobs": "Meine Aufträge",
+        "pool": "Offener Pool",
+        "settings": "Einstellungen"
+      },
+      "notAvailable": {
+        "title": "Diese Seite ist nicht verfügbar",
+        "body": "Dein Editor-Konto öffnet nur deine Aufträge und den offenen Pool.",
+        "back": "Zu Meine Aufträge"
+      },
+      "counts": {
+        "assigned": "Mir zugewiesen",
+        "ready": "Bereit zur Bearbeitung",
+        "changes": "Änderungen angefordert",
+        "dueWeek": "Diese Woche fällig"
+      },
+      "jobs": {
+        "greeting": {
+          "morning": "Guten Morgen, {name}",
+          "afternoon": "Guten Tag, {name}",
+          "evening": "Guten Abend, {name}"
+        },
+        "inProgress": "Aufträge in Arbeit: {count}",
+        "browsePool": "Offenen Pool ansehen",
+        "title": "Mir zugewiesen",
+        "subtitle": "Aufträge entstehen, wenn das Material eines Creators freigegeben ist, mit dem finalen Skript",
+        "search": "Aufträge durchsuchen",
+        "stage": "Phase",
+        "col": {
+          "job": "Auftrag",
+          "market": "Markt",
+          "stage": "Phase",
+          "due": "Fällig"
+        },
+        "jobName": "{creator} — Skript {number}",
+        "assigned": "Dir zugewiesen",
+        "claimed": "Aus dem Pool übernommen",
+        "empty": "Noch keine Aufträge. Aufträge erscheinen hier, sobald das Material eines Creators freigegeben ist.",
+        "noMatch": "Kein Auftrag passt zu dieser Suche."
+      },
+      "state": {
+        "ready": "Bereit zur Bearbeitung",
+        "editing": "In Bearbeitung",
+        "in_review": "In Prüfung",
+        "changes_requested": "Änderungen angefordert",
+        "approved": "Freigegeben",
+        "on_hold": "Pausiert",
+        "script_removed": "Skript entfernt"
+      },
+      "pool": {
+        "title": "Offener Pool",
+        "subtitle": "Nicht zugewiesene Aufträge, die jeder Editor übernehmen kann",
+        "pageTitle": "Offener Pool",
+        "pageSubtitle": "Übernimm einen Auftrag, um mit der Bearbeitung zu beginnen. Er wandert dann zu Meine Aufträge.",
+        "open": "Offen: {count}",
+        "claim": "Übernehmen",
+        "due": "Fällig am {date}",
+        "empty": "Der Pool ist leer. Neue Aufträge erscheinen hier, sobald Material freigegeben ist.",
+        "viewAll": "Alle offenen Aufträge ansehen"
+      },
+      "step": {
+        "brief": "Briefing erhalten",
+        "footage": "Material freigegeben",
+        "edit": "Bearbeiten",
+        "upload": "Hochladen",
+        "review": "Prüfung"
+      },
+      "job": {
+        "breadcrumb": "Du bist hier",
+        "back": "Zurück",
+        "steps": "Schritte dieses Auftrags",
+        "start": "Bearbeitung starten",
+        "giveBack": "Zurückgeben",
+        "downloadAll": "Alles herunterladen · {size}",
+        "download": "Herunterladen",
+        "downloadClips": "Clips herunterladen: {count}",
+        "play": "{name} abspielen",
+        "cannotPlay": "Dieser Browser kann diesen Clip nicht abspielen. Lade ihn herunter, um ihn anzusehen.",
+        "queueProgress": "{done} von {total} heruntergeladen",
+        "queueHint": "Die Dateien werden nacheinander heruntergeladen. Dein Browser fragt eventuell einmal, ob mehrere Downloads erlaubt sind.",
+        "queueStopped": "Die Downloads wurden nach {done} von {total} gestoppt. Versuch es erneut.",
+        "scriptChanged": "Das Skript wurde am {date} geändert. Du siehst hier die neue Version.",
+        "onHold": "Pausiert: Das Material des Creators muss erneut freigegeben werden.",
+        "scriptRemoved": "Dieses Skript wurde aus dem Briefing des Creators entfernt. Der Auftrag ist pausiert.",
+        "preview": "Du siehst einen Auftrag aus dem offenen Pool. Starte die Bearbeitung, um seine Dateien herunterzuladen.",
+        "clips": "Clips: {count}",
+        "adsToDeliver": "Zu liefernde Anzeigen: {count}",
+        "scriptTitle": "Skript und freigegebenes Material",
+        "scriptSubtitle": "Das freigegebene Skript (Version {version}) mit den im Material-Review freigegebenen Clips",
+        "language": "Sprache des Skripts",
+        "noScript": "Dieses Skript hat keine Blöcke.",
+        "hook": "Hook {letter}",
+        "line": "Zeile {number}",
+        "lineCta": "Zeile {number} · Call to Action",
+        "broll": "B-Roll {code}",
+        "ad": "Anzeige {number}",
+        "allAds": "Alle Anzeigen",
+        "audio": "Audio",
+        "visual": "Bild",
+        "onScreen": "Auf dem Bildschirm",
+        "said": "Was ich tatsächlich gesagt habe",
+        "noClip": "Kein freigegebener Clip für diesen Teil.",
+        "missingTitle": "Dieser Auftrag ist nicht verfügbar",
+        "missingBody": "Er wurde vielleicht einem anderen Editor gegeben oder ist nicht mehr im Pool."
+      },
+      "spec": {
+        "title": "Was zu liefern ist",
+        "ads": "Zu liefernde Anzeigen",
+        "adsValue": "{count}, eine pro Hook, mit gemeinsamem Hauptteil",
+        "format": "Format",
+        "formatDefault": "MP4 · H.264",
+        "length": "Länge",
+        "lengthRange": "Je {min}–{max} s",
+        "lengthMax": "Je bis zu {max} s",
+        "lengthMin": "Je mindestens {min} s",
+        "subtitles": "Untertitel",
+        "placement": "Platzierung",
+        "endCard": "Endkarte",
+        "due": "Schnitt fällig: {date}"
+      },
+      "notes": {
+        "title": "Schnitthinweise vom Strategen"
+      },
+      "files": {
+        "title": "Dateien für diesen Auftrag",
+        "claimFirst": "Starte die Bearbeitung dieses Auftrags, um seine Dateien herunterzuladen.",
+        "extras": "Zusätzliche Dateien des Creators",
+        "noExtras": "Keine zusätzlichen Dateien.",
+        "kit": "Brand Kit",
+        "noKit": "Das Brand Kit ist leer.",
+        "extraKind": {
+          "photo": "Foto",
+          "audio": "Audio",
+          "video": "Video"
+        }
+      },
+      "kit": {
+        "kind": {
+          "music": "Musik",
+          "logo": "Logo",
+          "font": "Schrift",
+          "end_card": "Endkarte",
+          "other": "Sonstiges"
+        }
+      },
+      "creator": {
+        "title": "Creator"
+      },
+      "thread": {
+        "title": "Fragen",
+        "hint": "Frag die Agentur zu diesem Auftrag. Sie antwortet hier.",
+        "empty": "Noch keine Fragen.",
+        "former": "Ein ehemaliges Teammitglied",
+        "removed": "Nachricht entfernt",
+        "remove": "Entfernen",
+        "label": "Deine Frage",
+        "send": "Senden",
+        "claimFirst": "Starte die Bearbeitung dieses Auftrags, um eine Frage zu stellen."
+      },
+      "settings": {
+        "title": "Einstellungen",
+        "subtitle": "Deine eigenen Einstellungen. Die Einstellungen der Agentur verwalten ihre Admins.",
+        "account": "Dein Konto",
+        "display": "Sprache und Darstellung",
+        "more": "Benachrichtigungen und Sicherheit",
+        "twoFactorOn": "Zwei-Schritt-Anmeldung ist aktiv",
+        "twoFactorOff": "Zwei-Schritt-Anmeldung aktivieren"
+      },
+      "errors": {
+        "alreadyTaken": "Ein anderer Editor hat diesen Auftrag gerade übernommen.",
+        "onHold": "Dieser Auftrag ist pausiert und kann gerade nicht übernommen werden.",
+        "notAnEditor": "Diese Person ist kein Editor dieser Agentur.",
+        "stale": "Dieser Auftrag hat sich geändert, seit du ihn geöffnet hast. Lade neu und versuch es erneut.",
+        "notYourJob": "Dieser Auftrag gehört nicht mehr dir.",
+        "limitReached": "Dieser Auftrag hat sein Nachrichtenlimit erreicht.",
+        "storage": "Der Dateidienst antwortet gerade nicht. Versuch es gleich noch einmal.",
+        "tooLarge": "Diese Datei ist zu groß.",
+        "notFound": "Das ist nicht mehr verfügbar.",
+        "tooFast": "Zu viele Anfragen in kurzer Zeit. Warte kurz und versuch es erneut.",
+        "generic": "Etwas ist schiefgelaufen. Versuch es erneut.",
+        "load": "Das konnte nicht geladen werden."
+      }
     }
   },
   "validation": {

@@ -3245,6 +3245,198 @@
         "generic": "Ez nem sikerült. Próbálja újra.",
         "load": "A kéréseket nem sikerült betölteni."
       }
+    },
+    "editing": {
+      "tryAgain": "Próbáld újra",
+      "creatorGone": "Korábbi alkotó",
+      "shell": {
+        "tag": "Vágó",
+        "menu": "Menü",
+        "offTitle": "A videóvágás nincs bekapcsolva az ügynökségednél",
+        "offBody": "Az ügynökséged még nem kapcsolta be a videóvágást. A saját beállításaidat így is módosíthatod, vagy kijelentkezhetsz."
+      },
+      "nav": {
+        "jobs": "Munkáim",
+        "pool": "Nyitott munkák",
+        "settings": "Beállítások"
+      },
+      "notAvailable": {
+        "title": "Ez az oldal nem érhető el",
+        "body": "A vágói fiókod csak a saját munkáidat és a nyitott munkákat nyitja meg.",
+        "back": "Ugrás a Munkáimhoz"
+      },
+      "counts": {
+        "assigned": "Hozzám rendelve",
+        "ready": "Vágásra kész",
+        "changes": "Módosítás kérve",
+        "dueWeek": "Határidő ezen a héten"
+      },
+      "jobs": {
+        "greeting": {
+          "morning": "Jó reggelt, {name}",
+          "afternoon": "Jó napot, {name}",
+          "evening": "Jó estét, {name}"
+        },
+        "inProgress": "Folyamatban lévő munkák: {count}",
+        "browsePool": "Nyitott munkák böngészése",
+        "title": "Hozzám rendelve",
+        "subtitle": "A munkák akkor jönnek létre, amikor egy alkotó felvételeit jóváhagyják, a végleges forgatókönyvvel",
+        "search": "Munkák keresése",
+        "stage": "Szakasz",
+        "col": {
+          "job": "Munka",
+          "market": "Piac",
+          "stage": "Szakasz",
+          "due": "Határidő"
+        },
+        "jobName": "{creator} — {number}. forgatókönyv",
+        "assigned": "Hozzád rendelve",
+        "claimed": "A nyitott munkák közül vállalva",
+        "empty": "Még nincsenek munkák. A munkák itt jelennek meg, amikor egy alkotó felvételeit jóváhagyják.",
+        "noMatch": "Egyetlen munka sem felel meg a keresésnek."
+      },
+      "state": {
+        "ready": "Vágásra kész",
+        "editing": "Vágás alatt",
+        "in_review": "Ellenőrzés alatt",
+        "changes_requested": "Módosítás kérve",
+        "approved": "Jóváhagyva",
+        "on_hold": "Felfüggesztve",
+        "script_removed": "Forgatókönyv eltávolítva"
+      },
+      "pool": {
+        "title": "Nyitott munkák",
+        "subtitle": "Kiosztatlan munkák, amelyeket bármelyik vágó elvállalhat",
+        "pageTitle": "Nyitott munkák",
+        "pageSubtitle": "Vállalj el egy munkát, hogy elkezdd vágni. Ezután átkerül a Munkáim közé.",
+        "open": "Nyitott: {count}",
+        "claim": "Elvállalom",
+        "due": "Határidő: {date}",
+        "empty": "Nincs nyitott munka. Az új munkák itt jelennek meg, amikor felvételeket hagynak jóvá.",
+        "viewAll": "Összes nyitott munka megtekintése"
+      },
+      "step": {
+        "brief": "Brief megérkezett",
+        "footage": "Felvételek jóváhagyva",
+        "edit": "Vágás",
+        "upload": "Feltöltés",
+        "review": "Ellenőrzés"
+      },
+      "job": {
+        "breadcrumb": "Hol vagy",
+        "back": "Vissza",
+        "steps": "A munka lépései",
+        "start": "Vágás indítása",
+        "giveBack": "Visszaadás",
+        "downloadAll": "Minden letöltése · {size}",
+        "download": "Letöltés",
+        "downloadClips": "Klipek letöltése: {count}",
+        "play": "{name} lejátszása",
+        "cannotPlay": "Ez a böngésző nem tudja lejátszani ezt a klipet. Töltsd le, hogy megnézd.",
+        "queueProgress": "Letöltve: {done}/{total}",
+        "queueHint": "A fájlok egymás után töltődnek le. A böngésződ egyszer engedélyt kérhet több fájl letöltéséhez.",
+        "queueStopped": "A letöltés leállt {done}/{total} után. Próbáld újra.",
+        "scriptChanged": "A forgatókönyv megváltozott: {date}. Itt az új verziót látod.",
+        "onHold": "Felfüggesztve: az alkotó felvételeinek újbóli jóváhagyására vár.",
+        "scriptRemoved": "Ezt a forgatókönyvet kivették az alkotó briefjéből. A munka fel van függesztve.",
+        "preview": "Egy nyitott munkát nézel. Kezdd el a vágást, hogy letölthesd a fájljait.",
+        "clips": "Klipek: {count}",
+        "adsToDeliver": "Leszállítandó hirdetések: {count}",
+        "scriptTitle": "Forgatókönyv és jóváhagyott felvételek",
+        "scriptSubtitle": "A jóváhagyott forgatókönyv ({version}. verzió) a felvétel-ellenőrzésen jóváhagyott klipekkel",
+        "language": "A forgatókönyv nyelve",
+        "noScript": "Ebben a forgatókönyvben nincsenek blokkok.",
+        "hook": "Hook {letter}",
+        "line": "{number}. sor",
+        "lineCta": "{number}. sor · cselekvésre ösztönzés",
+        "broll": "B-roll {code}",
+        "ad": "{number}. hirdetés",
+        "allAds": "Összes hirdetés",
+        "audio": "Hang",
+        "visual": "Kép",
+        "onScreen": "A képernyőn",
+        "said": "Amit valójában mondtam",
+        "noClip": "Ehhez a részhez nincs jóváhagyott klip.",
+        "missingTitle": "Ez a munka nem érhető el",
+        "missingBody": "Lehet, hogy egy másik vágó kapta meg, vagy már nincs a nyitott munkák között."
+      },
+      "spec": {
+        "title": "Mit kell leszállítani",
+        "ads": "Leszállítandó hirdetések",
+        "adsValue": "{count}, hookonként egy, a közös törzsrésszel",
+        "format": "Formátum",
+        "formatDefault": "MP4 · H.264",
+        "length": "Hossz",
+        "lengthRange": "Egyenként {min}–{max} mp",
+        "lengthMax": "Egyenként legfeljebb {max} mp",
+        "lengthMin": "Egyenként legalább {min} mp",
+        "subtitles": "Feliratok",
+        "placement": "Elhelyezés",
+        "endCard": "Zárókártya",
+        "due": "A vágások határideje: {date}"
+      },
+      "notes": {
+        "title": "A stratéga vágási jegyzetei"
+      },
+      "files": {
+        "title": "A munka fájljai",
+        "claimFirst": "Kezdd el a munka vágását, hogy letölthesd a fájljait.",
+        "extras": "Az alkotó további fájljai",
+        "noExtras": "Nincsenek további fájlok.",
+        "kit": "Márkacsomag",
+        "noKit": "A márkacsomag üres.",
+        "extraKind": {
+          "photo": "Fotó",
+          "audio": "Hang",
+          "video": "Videó"
+        }
+      },
+      "kit": {
+        "kind": {
+          "music": "Zene",
+          "logo": "Logó",
+          "font": "Betűtípus",
+          "end_card": "Zárókártya",
+          "other": "Egyéb"
+        }
+      },
+      "creator": {
+        "title": "Alkotó"
+      },
+      "thread": {
+        "title": "Kérdések",
+        "hint": "Kérdezd az ügynökséget erről a munkáról. Itt válaszolnak.",
+        "empty": "Még nincsenek kérdések.",
+        "former": "Egy korábbi csapattag",
+        "removed": "Üzenet eltávolítva",
+        "remove": "Eltávolítás",
+        "label": "A kérdésed",
+        "send": "Küldés",
+        "claimFirst": "Kezdd el a munka vágását, hogy kérdést tehess fel."
+      },
+      "settings": {
+        "title": "Beállítások",
+        "subtitle": "A saját beállításaid. Az ügynökség beállításait annak adminisztrátorai kezelik.",
+        "account": "A fiókod",
+        "display": "Nyelv és megjelenés",
+        "more": "Értesítések és biztonság",
+        "twoFactorOn": "A kétlépcsős bejelentkezés be van kapcsolva",
+        "twoFactorOff": "Kétlépcsős bejelentkezés bekapcsolása"
+      },
+      "errors": {
+        "alreadyTaken": "Egy másik vágó az előbb vállalta el ezt a munkát.",
+        "onHold": "Ez a munka fel van függesztve, ezért most nem vállalható el.",
+        "notAnEditor": "Ez a személy nem vágó ennél az ügynökségnél.",
+        "stale": "Ez a munka megváltozott, mióta megnyitottad. Töltsd újra az oldalt, és próbáld újra.",
+        "notYourJob": "Ez a munka már nem a tiéd.",
+        "limitReached": "Ez a munka elérte az üzenetek korlátját.",
+        "storage": "A fájlszolgáltatás most nem válaszol. Próbáld újra egy kicsit később.",
+        "tooLarge": "Ez a fájl túl nagy.",
+        "notFound": "Ez már nem érhető el.",
+        "tooFast": "Túl sok kérés rövid idő alatt. Várj egy kicsit, és próbáld újra.",
+        "generic": "Valami hiba történt. Próbáld újra.",
+        "load": "Ezt nem sikerült betölteni."
+      }
     }
   },
   "validation": {

@@ -1,0 +1,256 @@
+/**
+ * PL-7.1 — the job page (frame 02): spec, notes, the script in the local language and English with the approved clips and "what I
+ * actually said", downloads (one link each, made at that moment; "Download everything" one after another), the script-changed banner,
+ * on hold, Start (a pool job: the claim) and Give back, the pool preview without downloads, and the not-found state.
+ */
+import { flushPromises } from '@vue/test-utils'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+
+vi.mock('@/modules/editing/api/editing.api', () => ({
+  editingApi: {
+    job: vi.fn(),
+    claim: vi.fn(),
+    unassign: vi.fn(),
+    footageLinks: vi.fn(),
+    kitLink: vi.fn(),
+    counts: vi.fn(),
+    messages: vi.fn(),
+    postMessage: vi.fn(),
+  },
+}))
+
+import { editingApi } from '@/modules/editing/api/editing.api'
+import { apiError, jobPage, mountEditing } from '@/modules/editing/editingTestKit'
+import EditorJobPage from './EditorJobPage.vue'
+
+const PATH = '/editor/jobs/01JOB00000000000000000000A'
+
+describe('EditorJobPage', () => {
+  let clicked: string[] = []
+
+  beforeEach(() => {
+    vi.clearAllMocks()
+    vi.useRealTimers()
+    clicked = []
+    vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(function (
+      this: HTMLAnchorElement,
+    ) {
+      clicked.push(this.href)
+    })
+    vi.mocked(editingApi.job).mockResolvedValue(jobPage())
+    vi.mocked(editingApi.messages).mockResolvedValue([])
+    vi.mocked(editingApi.counts).mockResolvedValue({
+      assigned_to_me: 1,
+      due_this_week: 0,
+      ready_to_edit: 0,
+      changes_requested: 0,
+    })
+    vi.mocked(editingApi.footageLinks).mockImplementation(async (_a, _j, ids) =>
+      ids.map((id) => ({ id, url: `https://files.test/${id}`, expires_in: 300 })),
+    )
+    vi.mocked(editingApi.kitLink).mockImplementation(async (_a, id) => ({
+      id,
+      url: `https://files.test/kit/${id}`,
+      expires_in: 300,
+    }))
+  })
+
+  afterEach(() => {
+    vi.restoreAllMocks()
+  })
+
+  it(`shows the title, the spec and the strategist's notes`, async () => {
+    const { wrapper } = await mountEditing(EditorJobPage, { path: PATH })
+    expect(editingApi.job).toHaveBeenCalledWith('AGENCY', '01JOB00000000000000000000A')
+    expect(wrapper.find('[data-test="editor-job-title"]').text()).toBe(
+      'Lucia Horváthová — Script 1',
+    )
+    const spec = wrapper.find('[data-test="editor-job-spec"]').text()
+    expect(spec).toContain('9:16')
+    expect(spec).toContain('15–25 s each')
+    expect(spec).toContain('Burned-in, Slovak')
+    expect(spec).toContain('Meta Reels')
+    expect(spec).toContain('Logo, 2 s')
+    expect(wrapper.find('[data-test="editor-job-notes"]').text()).toContain('Keep it fast.')
+  })
+
+  it(`shows the script in the local language with the English beneath, and the creator's own words`, async () => {
+    const { wrapper } = await mountEditing(EditorJobPage, { path: PATH })
+    const hook = wrapper.find('[data-test="editor-block-hook-A"]')
+    expect(hook.text()).toContain('Stretnutie o dvanástej')
+    expect(hook.text()).toContain('EN · Meeting at twelve')
+    expect(hook.text()).toContain('Ad 1')
+    expect(wrapper.find('[data-test="editor-block-said-A"]').text()).toContain('osem ľudí')
+    expect(wrapper.find('[data-test="editor-block-line-2"]').text()).toContain('All ads')
+  })
+
+  it('puts each approved clip beside its block', async () => {
+    const { wrapper } = await mountEditing(EditorJobPage, { path: PATH })
+    expect(
+      wrapper.find('[data-test="editor-block-hook-A"] [data-test="editing-clip-CLIP1"]').exists(),
+    ).toBe(true)
+    expect(
+      wrapper.find('[data-test="editor-block-line-2"] [data-test="editing-clip-CLIP2"]').exists(),
+    ).toBe(true)
+  })
+
+  it('one download asks for its own link at that moment and follows it once', async () => {
+    const { wrapper } = await mountEditing(EditorJobPage, { path: PATH })
+    expect(editingApi.footageLinks).not.toHaveBeenCalled()
+    await wrapper.find('[data-test="editing-clip-download-CLIP1"]').trigger('click')
+    await flushPromises()
+    expect(editingApi.footageLinks).toHaveBeenCalledWith('AGENCY', '01JOB00000000000000000000A', [
+      'CLIP1',
+    ])
+    expect(clicked).toEqual(['https://files.test/CLIP1'])
+  })
+
+  it('"Download everything" fetches one link per file, one after another: clips, extras, then the kit', async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true })
+    const { wrapper } = await mountEditing(EditorJobPage, { path: PATH })
+    await wrapper.find('[data-test="editor-job-download-all"]').trigger('click')
+    await vi.runAllTimersAsync()
+    await flushPromises()
+    expect(vi.mocked(editingApi.footageLinks).mock.calls.map((c) => c[2])).toEqual([
+      ['CLIP1'],
+      ['CLIP2'],
+      ['EXTRA1'],
+    ])
+    expect(editingApi.kitLink).toHaveBeenCalledWith('AGENCY', 'KIT1')
+    expect(clicked).toEqual([
+      'https://files.test/CLIP1',
+      'https://files.test/CLIP2',
+      'https://files.test/EXTRA1',
+      'https://files.test/kit/KIT1',
+    ])
+  })
+
+  it('shows the banner when the script changed under the editor', async () => {
+    vi.mocked(editingApi.job).mockResolvedValue(
+      jobPage({ script_changed_at: '2026-10-20T10:00:00Z' }),
+    )
+    const { wrapper } = await mountEditing(EditorJobPage, { path: PATH })
+    expect(wrapper.find('[data-test="editor-job-script-changed"]').text()).toContain(
+      'The script changed on',
+    )
+  })
+
+  it('has no script-changed banner when the script did not change (control)', async () => {
+    const { wrapper } = await mountEditing(EditorJobPage, { path: PATH })
+    expect(wrapper.find('[data-test="editor-job-script-changed"]').exists()).toBe(false)
+    expect(wrapper.find('[data-test="editor-job-on-hold"]').exists()).toBe(false)
+  })
+
+  it('shows the on-hold state', async () => {
+    vi.mocked(editingApi.job).mockResolvedValue(jobPage({ state: 'on_hold' }))
+    const { wrapper } = await mountEditing(EditorJobPage, { path: PATH })
+    expect(wrapper.find('[data-test="editor-job-on-hold"]').text()).toContain('On hold')
+  })
+
+  it('a pool job is a preview: Start editing, no downloads, no thread', async () => {
+    vi.mocked(editingApi.job).mockResolvedValue(
+      jobPage({
+        editor: null,
+        state: 'ready',
+        in_pool: true,
+        kit: [],
+        can: {
+          download: false,
+          claim: true,
+          release: false,
+          assign: false,
+          edit_notes: false,
+          edit_due: false,
+          message: false,
+        },
+      }),
+    )
+    const { wrapper } = await mountEditing(EditorJobPage, { path: PATH })
+    expect(wrapper.find('[data-test="editor-job-start"]').exists()).toBe(true)
+    expect(wrapper.find('[data-test="editor-job-preview"]').exists()).toBe(true)
+    expect(wrapper.find('[data-test="editor-job-download-all"]').exists()).toBe(false)
+    expect(wrapper.find('[data-test="editing-clip-download-CLIP1"]').exists()).toBe(false)
+    expect(wrapper.find('[data-test="editing-clip-play-CLIP1"]').exists()).toBe(false)
+    expect(wrapper.find('[data-test="editing-thread"]').exists()).toBe(false)
+    expect(editingApi.messages).not.toHaveBeenCalled()
+  })
+
+  it(`Start editing claims the job and shows it as the editor's`, async () => {
+    vi.mocked(editingApi.job).mockResolvedValue(
+      jobPage({
+        editor: null,
+        state: 'ready',
+        in_pool: true,
+        can: {
+          download: false,
+          claim: true,
+          release: false,
+          assign: false,
+          edit_notes: false,
+          edit_due: false,
+          message: false,
+        },
+      }),
+    )
+    vi.mocked(editingApi.claim).mockResolvedValue(jobPage())
+    const { wrapper } = await mountEditing(EditorJobPage, { path: PATH })
+    await wrapper.find('[data-test="editor-job-start"]').trigger('click')
+    await flushPromises()
+    expect(editingApi.claim).toHaveBeenCalledWith('AGENCY', '01JOB00000000000000000000A')
+    expect(wrapper.find('[data-test="editor-job-start"]').exists()).toBe(false)
+    expect(wrapper.find('[data-test="editor-job-download-all"]').exists()).toBe(true)
+  })
+
+  it('Start editing when someone else was faster says so in plain words', async () => {
+    vi.mocked(editingApi.job).mockResolvedValue(
+      jobPage({
+        editor: null,
+        state: 'ready',
+        in_pool: true,
+        can: {
+          download: false,
+          claim: true,
+          release: false,
+          assign: false,
+          edit_notes: false,
+          edit_due: false,
+          message: false,
+        },
+      }),
+    )
+    vi.mocked(editingApi.claim).mockRejectedValue(apiError('editing.already_taken'))
+    const { wrapper } = await mountEditing(EditorJobPage, { path: PATH })
+    await wrapper.find('[data-test="editor-job-start"]').trigger('click')
+    await flushPromises()
+    expect(wrapper.find('[data-test="editor-job-action-error"]').text()).toBe(
+      'Another editor took this job a moment ago.',
+    )
+  })
+
+  it('Give back returns the job with the revision it was read at and goes to My jobs', async () => {
+    vi.mocked(editingApi.unassign).mockResolvedValue(jobPage())
+    const { wrapper, router } = await mountEditing(EditorJobPage, { path: PATH })
+    await wrapper.find('[data-test="editor-job-release"]').trigger('click')
+    await flushPromises()
+    expect(editingApi.unassign).toHaveBeenCalledWith('AGENCY', '01JOB00000000000000000000A', 3)
+    expect(router.currentRoute.value.name).toBe('editor.jobs')
+  })
+
+  it(`a job that is not there (or not the editor's) is a plain "not available"`, async () => {
+    vi.mocked(editingApi.job).mockRejectedValue(apiError('not_found', 404))
+    const { wrapper } = await mountEditing(EditorJobPage, { path: PATH })
+    expect(wrapper.find('[data-test="editor-job-missing"]').exists()).toBe(true)
+  })
+
+  it(`a clip the browser cannot decode gets the footage rule's sentence`, async () => {
+    const { wrapper } = await mountEditing(EditorJobPage, { path: PATH })
+    await wrapper.find('[data-test="editing-clip-play-CLIP1"]').trigger('click')
+    await flushPromises()
+    const video = wrapper.find('[data-test="editing-clip-video-CLIP1"]')
+    expect(video.exists()).toBe(true)
+    await video.trigger('error')
+    expect(wrapper.find('[data-test="editing-clip-cannot-CLIP1"]').text()).toBe(
+      "This browser can't play this clip. Download it to watch.",
+    )
+  })
+})

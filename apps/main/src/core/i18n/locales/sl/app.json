@@ -3245,6 +3245,198 @@
         "generic": "To ni uspelo. Poskusite znova.",
         "load": "Zahtev ni bilo mogoče naložiti."
       }
+    },
+    "editing": {
+      "tryAgain": "Poskusi znova",
+      "creatorGone": "Nekdanji ustvarjalec",
+      "shell": {
+        "tag": "Urejevalnik",
+        "menu": "Meni",
+        "offTitle": "Urejanje videa za vašo agencijo ni vklopljeno",
+        "offBody": "Vaša agencija še ni vklopila urejanja videa. Še vedno lahko spremenite svoje nastavitve ali se odjavite."
+      },
+      "nav": {
+        "jobs": "Moja opravila",
+        "pool": "Odprta opravila",
+        "settings": "Nastavitve"
+      },
+      "notAvailable": {
+        "title": "Ta stran ni na voljo",
+        "body": "Vaš račun urejevalca odpre samo vaša opravila in odprta opravila.",
+        "back": "Pojdi na Moja opravila"
+      },
+      "counts": {
+        "assigned": "Dodeljeno meni",
+        "ready": "Pripravljeno za urejanje",
+        "changes": "Zahtevane spremembe",
+        "dueWeek": "Rok ta teden"
+      },
+      "jobs": {
+        "greeting": {
+          "morning": "Dobro jutro, {name}",
+          "afternoon": "Dober dan, {name}",
+          "evening": "Dober večer, {name}"
+        },
+        "inProgress": "Opravila v teku: {count}",
+        "browsePool": "Prebrskaj odprta opravila",
+        "title": "Dodeljeno meni",
+        "subtitle": "Opravila nastanejo, ko je posnetek ustvarjalca odobren, skupaj s končnim scenarijem",
+        "search": "Išči opravila",
+        "stage": "Faza",
+        "col": {
+          "job": "Opravilo",
+          "market": "Trg",
+          "stage": "Faza",
+          "due": "Rok"
+        },
+        "jobName": "{creator} — Scenarij {number}",
+        "assigned": "Dodeljeno vam",
+        "claimed": "Prevzeto iz odprtih opravil",
+        "empty": "Še ni opravil. Opravila se pojavijo tukaj, ko je posnetek ustvarjalca odobren.",
+        "noMatch": "Nobeno opravilo se ne ujema z iskanjem."
+      },
+      "state": {
+        "ready": "Pripravljeno za urejanje",
+        "editing": "V urejanju",
+        "in_review": "V pregledu",
+        "changes_requested": "Zahtevane spremembe",
+        "approved": "Odobreno",
+        "on_hold": "Na čakanju",
+        "script_removed": "Scenarij odstranjen"
+      },
+      "pool": {
+        "title": "Odprta opravila",
+        "subtitle": "Nedodeljena opravila, ki jih lahko prevzame kateri koli urejevalec",
+        "pageTitle": "Odprta opravila",
+        "pageSubtitle": "Prevzemite opravilo, da ga začnete urejati. Nato se premakne med Moja opravila.",
+        "open": "Odprta: {count}",
+        "claim": "Prevzemi",
+        "due": "Rok {date}",
+        "empty": "Ni odprtih opravil. Nova opravila se pojavijo tukaj, ko je posnetek odobren.",
+        "viewAll": "Prikaži vsa odprta opravila"
+      },
+      "step": {
+        "brief": "Brief prejet",
+        "footage": "Posnetek odobren",
+        "edit": "Urejanje",
+        "upload": "Nalaganje",
+        "review": "Pregled"
+      },
+      "job": {
+        "breadcrumb": "Kje ste",
+        "back": "Nazaj",
+        "steps": "Koraki tega opravila",
+        "start": "Začni urejati",
+        "giveBack": "Vrni",
+        "downloadAll": "Prenesi vse · {size}",
+        "download": "Prenesi",
+        "downloadClips": "Prenesi posnetke: {count}",
+        "play": "Predvajaj {name}",
+        "cannotPlay": "Ta brskalnik ne more predvajati tega posnetka. Prenesite ga za ogled.",
+        "queueProgress": "Preneseno {done} od {total}",
+        "queueHint": "Datoteke se prenašajo ena za drugo. Brskalnik vas lahko enkrat vpraša, ali dovolite več prenosov.",
+        "queueStopped": "Prenosi so se ustavili po {done} od {total}. Poskusite znova.",
+        "scriptChanged": "Scenarij se je spremenil {date}. Tukaj vidite novo različico.",
+        "onHold": "Na čakanju: čaka se na ponovno odobritev posnetka ustvarjalca.",
+        "scriptRemoved": "Ta scenarij je bil odstranjen iz briefa ustvarjalca. Opravilo je na čakanju.",
+        "preview": "Gledate opravilo med odprtimi opravili. Začnite urejati, da prenesete njegove datoteke.",
+        "clips": "Posnetki: {count}",
+        "adsToDeliver": "Oglasi za oddajo: {count}",
+        "scriptTitle": "Scenarij in odobreni posnetki",
+        "scriptSubtitle": "Odobreni scenarij (različica {version}) s posnetki, odobrenimi v pregledu posnetkov",
+        "language": "Jezik scenarija",
+        "noScript": "Ta scenarij nima blokov.",
+        "hook": "Hook {letter}",
+        "line": "Vrstica {number}",
+        "lineCta": "Vrstica {number} · poziv k dejanju",
+        "broll": "B-roll {code}",
+        "ad": "Oglas {number}",
+        "allAds": "Vsi oglasi",
+        "audio": "Zvok",
+        "visual": "Slika",
+        "onScreen": "Na zaslonu",
+        "said": "Kaj sem dejansko rekel",
+        "noClip": "Za ta del ni odobrenega posnetka.",
+        "missingTitle": "To opravilo ni na voljo",
+        "missingBody": "Morda je bilo dodeljeno drugemu urejevalcu ali pa ni več med odprtimi opravili."
+      },
+      "spec": {
+        "title": "Kaj oddati",
+        "ads": "Oglasi za oddajo",
+        "adsValue": "{count}, en na hook, s skupnim osrednjim delom",
+        "format": "Oblika",
+        "formatDefault": "MP4 · H.264",
+        "length": "Dolžina",
+        "lengthRange": "{min}–{max} s vsak",
+        "lengthMax": "Največ {max} s vsak",
+        "lengthMin": "Najmanj {min} s vsak",
+        "subtitles": "Podnapisi",
+        "placement": "Umestitev",
+        "endCard": "Zaključna kartica",
+        "due": "Rok za urejanje: {date}"
+      },
+      "notes": {
+        "title": "Opombe za urejanje od stratega"
+      },
+      "files": {
+        "title": "Datoteke za to opravilo",
+        "claimFirst": "Začnite urejati to opravilo, da prenesete njegove datoteke.",
+        "extras": "Dodatne datoteke ustvarjalca",
+        "noExtras": "Ni dodatnih datotek.",
+        "kit": "Komplet blagovne znamke",
+        "noKit": "Komplet blagovne znamke je prazen.",
+        "extraKind": {
+          "photo": "Fotografija",
+          "audio": "Zvok",
+          "video": "Video"
+        }
+      },
+      "kit": {
+        "kind": {
+          "music": "Glasba",
+          "logo": "Logotip",
+          "font": "Pisava",
+          "end_card": "Zaključna kartica",
+          "other": "Drugo"
+        }
+      },
+      "creator": {
+        "title": "Ustvarjalec"
+      },
+      "thread": {
+        "title": "Vprašanja",
+        "hint": "Vprašajte agencijo o tem opravilu. Odgovorijo tukaj.",
+        "empty": "Še ni vprašanj.",
+        "former": "Nekdanji član ekipe",
+        "removed": "Sporočilo odstranjeno",
+        "remove": "Odstrani",
+        "label": "Vaše vprašanje",
+        "send": "Pošlji",
+        "claimFirst": "Začnite urejati to opravilo, da lahko postavite vprašanje."
+      },
+      "settings": {
+        "title": "Nastavitve",
+        "subtitle": "Vaše lastne nastavitve. Nastavitve agencije upravljajo njeni skrbniki.",
+        "account": "Vaš račun",
+        "display": "Jezik in videz",
+        "more": "Obvestila in varnost",
+        "twoFactorOn": "Prijava v dveh korakih je vklopljena",
+        "twoFactorOff": "Vklopi prijavo v dveh korakih"
+      },
+      "errors": {
+        "alreadyTaken": "To opravilo je pravkar prevzel drug urejevalec.",
+        "onHold": "To opravilo je na čakanju, zato ga zdaj ni mogoče prevzeti.",
+        "notAnEditor": "Ta oseba ni urejevalec te agencije.",
+        "stale": "Opravilo se je spremenilo, odkar ste ga odprli. Osvežite in poskusite znova.",
+        "notYourJob": "To opravilo ni več vaše.",
+        "limitReached": "To opravilo je doseglo omejitev sporočil.",
+        "storage": "Storitev za datoteke trenutno ne odgovarja. Poskusite znova čez trenutek.",
+        "tooLarge": "Ta datoteka je prevelika.",
+        "notFound": "To ni več na voljo.",
+        "tooFast": "Preveč zahtev v kratkem času. Počakajte trenutek in poskusite znova.",
+        "generic": "Nekaj je šlo narobe. Poskusite znova.",
+        "load": "Tega ni bilo mogoče naložiti."
+      }
     }
   },
   "validation": {

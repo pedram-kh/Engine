@@ -43,7 +43,9 @@ interface RouteShape {
 async function parseRoutes(): Promise<RouteShape[]> {
   const source = await fs.readFile(ROUTES_PATH, 'utf8')
   const records: RouteShape[] = []
-  const routeBlockPattern = /name:\s*'([a-zA-Z0-9._-]+)'[^]*?(?=(?:name:|\n\s*\]))/g
+  // The block ends at the next `name:` or at a route table's own closing `]` (column 0). PL-7.1: a guard list that Prettier
+  // wraps over several lines ends with an indented `]`, which must not end the block.
+  const routeBlockPattern = /name:\s*'([a-zA-Z0-9._-]+)'[^]*?(?=(?:name:|\n\]))/g
 
   for (const match of source.matchAll(routeBlockPattern)) {
     const name = match[1] ?? ''
@@ -120,6 +122,63 @@ describe('agency-shell routes — requireAgencyUser guard registration (Sprint 6
       // PL-1.1 — a wave of a brand.
       'waves.detail',
     ])
+  })
+
+  it('PL-7.1: every agency-shell route carries requireNotEditor, after requireAgencyUser', async () => {
+    const routes = await parseRoutes()
+    const agencyShell = routes.filter((r) => r.layout === 'agency')
+    expect(agencyShell.length).toBe(35)
+
+    for (const r of agencyShell) {
+      const agencyUserIdx = r.guards.indexOf('requireAgencyUser')
+      const notEditorIdx = r.guards.indexOf('requireNotEditor')
+      expect(
+        notEditorIdx,
+        `agency-shell route ${r.name} is missing requireNotEditor`,
+      ).toBeGreaterThan(-1)
+      expect(
+        agencyUserIdx,
+        `route ${r.name} declares requireNotEditor before requireAgencyUser`,
+      ).toBeLessThan(notEditorIdx)
+      expect(r.guards, `agency-shell route ${r.name} must not carry requireEditor`).not.toContain(
+        'requireEditor',
+      )
+    }
+  })
+
+  it('PL-7.1: pins the editor workspace (layout: editor) and every route carries requireEditor after requireAuth', async () => {
+    const routes = await parseRoutes()
+    const editor = routes.filter((r) => r.layout === 'editor')
+    expect(editor.map((r) => r.name).sort()).toEqual([
+      'editor.job',
+      'editor.jobs',
+      'editor.not-available',
+      'editor.notifications',
+      'editor.notifications.preferences',
+      'editor.pool',
+      'editor.settings',
+    ])
+
+    for (const r of editor) {
+      const authIdx = r.guards.indexOf('requireAuth')
+      const editorIdx = r.guards.indexOf('requireEditor')
+      expect(editorIdx, `editor route ${r.name} is missing requireEditor`).toBeGreaterThan(-1)
+      expect(authIdx, `editor route ${r.name} is missing requireAuth`).toBeGreaterThan(-1)
+      expect(authIdx, `route ${r.name} declares requireEditor before requireAuth`).toBeLessThan(
+        editorIdx,
+      )
+      expect(r.guards, `editor route ${r.name} must not carry requireNotEditor`).not.toContain(
+        'requireNotEditor',
+      )
+    }
+  })
+
+  it('PL-7.1: no route outside the two shells carries either editor guard', async () => {
+    const routes = await parseRoutes()
+    for (const r of routes.filter((x) => x.layout !== 'agency' && x.layout !== 'editor')) {
+      expect(r.guards, `${r.name} carries requireNotEditor`).not.toContain('requireNotEditor')
+      expect(r.guards, `${r.name} carries requireEditor`).not.toContain('requireEditor')
+    }
   })
 
   it('every agency-shell route carries requireAgencyUser, ordered after requireAuth', async () => {

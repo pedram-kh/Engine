@@ -71,3 +71,16 @@ The `git status` counts in the log (48, 110, 2, 1 entries) are the uncommitted w
 | B-k2  | The editing GET is really answered in that test (control)      | the editing flag turned off in its world                                   | GetsNeverWriteTest: 1 (answered 404, not 200)                                                                                                                                                                                            |
 | B-k3  | The waves route pin leaves out `editing.*`                     | the exclusion removed                                                      | WaveApiTest: 1 (B1 counts 15, not 13)                                                                                                                                                                                                    |
 | B-k4  | The schema rollback takes the editing tables down first (PG16) | `create_editing_jobs_table` left out of the list                           | StrategySchemaTest on PG16: 1 (`handoff_briefs` cannot be dropped)                                                                                                                                                                       |
+
+## Stage 2, Part 1 — the editor screens (2026-12-08)
+
+Each break was made by hand in the working tree, the named Vitest file run alone (`VITEST_MAX_WORKERS=2`), the file restored from a
+copy and compared byte for byte with it (`diff -q`), then the folders run again green (127 of 127).
+
+| Id  | Gate                                                    | Break                                                              | Red                                                                                  |
+| --- | ------------------------------------------------------- | ------------------------------------------------------------------ | ------------------------------------------------------------------------------------ |
+| W-1 | `requireNotEditor`: an editor never sees an agency page | the guard returns "go on" for every role                           | guards.spec.ts: 2 (any agency address → "not available"; "/" → My jobs)              |
+| W-2 | `requireEditor`: the editor pages are for editors only  | the guard returns "go on" for every role                           | guards.spec.ts: 4 (admin, manager, staff, a creator each sent to the agency home)    |
+| W-3 | Every agency-shell route carries `requireNotEditor`     | the guard taken off `brands.list` in `routes.ts`                   | agency-routes-agency-user-guard.spec.ts: 1                                           |
+| C-1 | "Someone else was faster" is said in plain words (pool) | `editing.already_taken` left out of the pool card's "taken" branch | EditingPoolCard.spec.ts: 1                                                           |
+| C-2 | The `editing.already_taken` code has its own sentence   | the code's entry removed from `EDITING_ERROR_KEYS`                 | EditingPoolCard.spec.ts: 1; EditorJobPage.spec.ts: 1 (Start editing on the job page) |

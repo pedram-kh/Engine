@@ -3245,6 +3245,198 @@
         "generic": "Nepovedlo se. Zkuste to znovu.",
         "load": "Požadavky se nepodařilo načíst."
       }
+    },
+    "editing": {
+      "tryAgain": "Zkusit znovu",
+      "creatorGone": "Bývalý tvůrce",
+      "shell": {
+        "tag": "Střih",
+        "menu": "Nabídka",
+        "offTitle": "Úprava videa není pro vaši agenturu zapnutá",
+        "offBody": "Vaše agentura zatím úpravu videa nezapnula. Stále můžete měnit vlastní nastavení nebo se odhlásit."
+      },
+      "nav": {
+        "jobs": "Moje zakázky",
+        "pool": "Otevřený pool",
+        "settings": "Nastavení"
+      },
+      "notAvailable": {
+        "title": "Tato stránka není dostupná",
+        "body": "Váš účet střihače otevírá jen vaše zakázky a otevřený pool.",
+        "back": "Přejít na Moje zakázky"
+      },
+      "counts": {
+        "assigned": "Přiřazeno mně",
+        "ready": "Připraveno ke střihu",
+        "changes": "Požadované změny",
+        "dueWeek": "Termín tento týden"
+      },
+      "jobs": {
+        "greeting": {
+          "morning": "Dobré ráno, {name}",
+          "afternoon": "Dobré odpoledne, {name}",
+          "evening": "Dobrý večer, {name}"
+        },
+        "inProgress": "Rozpracované zakázky: {count}",
+        "browsePool": "Procházet otevřený pool",
+        "title": "Přiřazeno mně",
+        "subtitle": "Zakázky vznikají po schválení záběrů tvůrce, s finálním scénářem",
+        "search": "Hledat zakázky",
+        "stage": "Fáze",
+        "col": {
+          "job": "Zakázka",
+          "market": "Trh",
+          "stage": "Fáze",
+          "due": "Termín"
+        },
+        "jobName": "{creator} — Scénář {number}",
+        "assigned": "Přiřazeno vám",
+        "claimed": "Převzato z poolu",
+        "empty": "Zatím žádné zakázky. Objeví se tu, jakmile budou schváleny záběry tvůrce.",
+        "noMatch": "Tomuto hledání neodpovídá žádná zakázka."
+      },
+      "state": {
+        "ready": "Připraveno ke střihu",
+        "editing": "Ve střihu",
+        "in_review": "V kontrole",
+        "changes_requested": "Požadované změny",
+        "approved": "Schváleno",
+        "on_hold": "Pozastaveno",
+        "script_removed": "Scénář odebrán"
+      },
+      "pool": {
+        "title": "Otevřený pool",
+        "subtitle": "Nepřiřazené zakázky, které může převzít kterýkoli střihač",
+        "pageTitle": "Otevřený pool",
+        "pageSubtitle": "Převezměte zakázku a začněte ji stříhat. Pak se přesune do Moje zakázky.",
+        "open": "Otevřené: {count}",
+        "claim": "Převzít",
+        "due": "Termín {date}",
+        "empty": "Pool je prázdný. Nové zakázky se tu objeví po schválení záběrů.",
+        "viewAll": "Zobrazit všechny otevřené zakázky"
+      },
+      "step": {
+        "brief": "Brief přijat",
+        "footage": "Záběry schváleny",
+        "edit": "Střih",
+        "upload": "Nahrání",
+        "review": "Kontrola"
+      },
+      "job": {
+        "breadcrumb": "Kde jste",
+        "back": "Zpět",
+        "steps": "Kroky této zakázky",
+        "start": "Začít stříhat",
+        "giveBack": "Vrátit",
+        "downloadAll": "Stáhnout vše · {size}",
+        "download": "Stáhnout",
+        "downloadClips": "Stáhnout klipy: {count}",
+        "play": "Přehrát {name}",
+        "cannotPlay": "Tento prohlížeč neumí klip přehrát. Stáhněte si ho a podívejte se.",
+        "queueProgress": "Staženo {done} z {total}",
+        "queueHint": "Soubory se stahují jeden po druhém. Prohlížeč se vás může jednou zeptat, zda povolit více stahování.",
+        "queueStopped": "Stahování se zastavilo po {done} z {total}. Zkuste to znovu.",
+        "scriptChanged": "Scénář se změnil {date}. Zde vidíte novou verzi.",
+        "onHold": "Pozastaveno: čeká se na opětovné schválení záběrů tvůrce.",
+        "scriptRemoved": "Tento scénář byl odebrán z briefu tvůrce. Zakázka je pozastavena.",
+        "preview": "Prohlížíte zakázku v otevřeném poolu. Začněte stříhat, abyste mohli stáhnout její soubory.",
+        "clips": "Klipy: {count}",
+        "adsToDeliver": "Reklamy k dodání: {count}",
+        "scriptTitle": "Scénář a schválené záběry",
+        "scriptSubtitle": "Schválený scénář (verze {version}) s klipy schválenými při kontrole záběrů",
+        "language": "Jazyk scénáře",
+        "noScript": "Tento scénář nemá žádné bloky.",
+        "hook": "Hook {letter}",
+        "line": "Řádek {number}",
+        "lineCta": "Řádek {number} · výzva k akci",
+        "broll": "B-roll {code}",
+        "ad": "Reklama {number}",
+        "allAds": "Všechny reklamy",
+        "audio": "Zvuk",
+        "visual": "Obraz",
+        "onScreen": "Na obrazovce",
+        "said": "Co jsem skutečně řekl(a)",
+        "noClip": "Pro tuto část není žádný schválený klip.",
+        "missingTitle": "Tato zakázka není dostupná",
+        "missingBody": "Možná byla přidělena jinému střihači, nebo už není v poolu."
+      },
+      "spec": {
+        "title": "Co dodat",
+        "ads": "Reklamy k dodání",
+        "adsValue": "{count}, jedna na každý hook, se společným tělem",
+        "format": "Formát",
+        "formatDefault": "MP4 · H.264",
+        "length": "Délka",
+        "lengthRange": "Každá {min}–{max} s",
+        "lengthMax": "Každá nejvýše {max} s",
+        "lengthMin": "Každá alespoň {min} s",
+        "subtitles": "Titulky",
+        "placement": "Umístění",
+        "endCard": "Závěrečná karta",
+        "due": "Termín střihu: {date}"
+      },
+      "notes": {
+        "title": "Poznámky ke střihu od stratéga"
+      },
+      "files": {
+        "title": "Soubory k této zakázce",
+        "claimFirst": "Začněte stříhat tuto zakázku, abyste mohli stáhnout její soubory.",
+        "extras": "Další soubory tvůrce",
+        "noExtras": "Žádné další soubory.",
+        "kit": "Brand kit",
+        "noKit": "Brand kit je prázdný.",
+        "extraKind": {
+          "photo": "Fotka",
+          "audio": "Zvuk",
+          "video": "Video"
+        }
+      },
+      "kit": {
+        "kind": {
+          "music": "Hudba",
+          "logo": "Logo",
+          "font": "Písmo",
+          "end_card": "Závěrečná karta",
+          "other": "Jiné"
+        }
+      },
+      "creator": {
+        "title": "Tvůrce"
+      },
+      "thread": {
+        "title": "Dotazy",
+        "hint": "Zeptejte se agentury na tuto zakázku. Odpoví vám zde.",
+        "empty": "Zatím žádné dotazy.",
+        "former": "Bývalý člen týmu",
+        "removed": "Zpráva odebrána",
+        "remove": "Odebrat",
+        "label": "Váš dotaz",
+        "send": "Odeslat",
+        "claimFirst": "Začněte stříhat tuto zakázku, abyste mohli položit dotaz."
+      },
+      "settings": {
+        "title": "Nastavení",
+        "subtitle": "Vaše vlastní nastavení. Nastavení agentury spravují její administrátoři.",
+        "account": "Váš účet",
+        "display": "Jazyk a vzhled",
+        "more": "Oznámení a zabezpečení",
+        "twoFactorOn": "Dvoufázové přihlášení je zapnuté",
+        "twoFactorOff": "Zapnout dvoufázové přihlášení"
+      },
+      "errors": {
+        "alreadyTaken": "Tuto zakázku před chvílí převzal jiný střihač.",
+        "onHold": "Tato zakázka je pozastavena, takže ji teď nelze převzít.",
+        "notAnEditor": "Tato osoba není střihačem této agentury.",
+        "stale": "Zakázka se od otevření změnila. Načtěte stránku znovu a zkuste to znovu.",
+        "notYourJob": "Tato zakázka už není vaše.",
+        "limitReached": "Tato zakázka dosáhla limitu zpráv.",
+        "storage": "Souborová služba teď neodpovídá. Zkuste to za chvíli znovu.",
+        "tooLarge": "Tento soubor je příliš velký.",
+        "notFound": "Toto už není dostupné.",
+        "tooFast": "Příliš mnoho požadavků v krátké době. Chvíli počkejte a zkuste to znovu.",
+        "generic": "Něco se pokazilo. Zkuste to znovu.",
+        "load": "Nepodařilo se načíst."
+      }
     }
   },
   "validation": {

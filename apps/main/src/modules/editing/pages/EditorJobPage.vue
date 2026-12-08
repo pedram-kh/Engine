@@ -1,0 +1,917 @@
+<script setup lang="ts">
+/**
+ * PL-7.1 — the job page (frame 02). What to deliver (the wave's editing spec), the strategist's notes, the approved script in the
+ * local language and English with the approved clips beside each hook and line (played in the page where the browser can; the
+ * footage rule otherwise) and the creator's "what I actually said" note, the creator's extra files, the brand kit, one link per
+ * download made at that moment, "Download everything" one file after another, the "script changed" banner and the "on hold" state,
+ * Start (a pool job: the claim, which moves the board card to In edits) and Give back, and the questions thread.
+ *
+ * Left out by ruling (Q8, Q1): Open in Adobe, the Premiere project, the brief PDF, the "Filmed … iPhone" line, the creator's city,
+ * Files and Messages pages. The step bar shows the PL-7 steps; Upload and Review arrive with PL-7.2 and PL-7.3.
+ */
+import { computed, onMounted, ref, watch } from 'vue'
+import { useI18n } from 'vue-i18n'
+import { useRoute, useRouter } from 'vue-router'
+import {
+  formatDate,
+  formatFileSize,
+  type EditingJob,
+  type EditingKitFile,
+} from '@catalyst/api-client'
+
+import { useAgencyStore } from '@/core/stores/useAgencyStore'
+import EditingClipTile from '@/modules/editing/components/EditingClipTile.vue'
+import EditingJobPill from '@/modules/editing/components/EditingJobPill.vue'
+import EditingThread from '@/modules/editing/components/EditingThread.vue'
+import { editingApi } from '@/modules/editing/api/editing.api'
+import { editingErrorCode, editingErrorKey } from '@/modules/editing/editingErrors'
+import { useEditorCounts } from '@/modules/editing/composables/useEditorCounts'
+import {
+  allFileIds,
+  downloadOneByOne,
+  followLink,
+  formatDay,
+  scriptBlocks,
+  scriptLanguages,
+  totalBytes,
+  type ScriptBlockView,
+} from '@/modules/editing/jobView'
+
+const { t, locale } = useI18n()
+const route = useRoute()
+const router = useRouter()
+const agencyStore = useAgencyStore()
+const { load: loadCounts } = useEditorCounts()
+
+const job = ref<EditingJob | null>(null)
+const state = ref<'loading' | 'ready' | 'error' | 'missing'>('loading')
+const busy = ref<'claim' | 'release' | 'all' | null>(null)
+const actionError = ref<string | null>(null)
+const progress = ref<{ done: number; total: number } | null>(null)
+const lang = ref<string>('en')
+
+const jobId = computed(() => String(route.params.jobUlid ?? ''))
+
+const blocks = computed<ScriptBlockView[]>(() =>
+  job.value === null ? [] : scriptBlocks(job.value.script.content, job.value.footage),
+)
+const languages = computed(() =>
+  job.value === null ? ['en'] : scriptLanguages(job.value.script.content),
+)
+const localLang = computed(() => languages.value.find((l) => l !== 'en') ?? null)
+
+const clipCount = computed(() => job.value?.footage.reduce((n, b) => n + b.files.length, 0) ?? 0)
+const fileCount = computed(() =>
+  job.value === null ? 0 : allFileIds(job.value).length + job.value.kit.length,
+)
+const allBytes = computed(() => (job.value === null ? 0 : totalBytes(job.value)))
+const isPoolPreview = computed(() => job.value !== null && job.value.can.claim)
+const onHold = computed(
+  () => job.value !== null && (job.value.state === 'on_hold' || job.value.script_removed),
+)
+const hookCount = computed(() => blocks.value.filter((b) => b.kind === 'hook').length)
+
+const specLength = computed(() => {
+  const s = job.value?.spec
+  if (s === undefined) return null
+  if (s.min_seconds !== null && s.max_seconds !== null)
+    return t('app.editing.spec.lengthRange', { min: s.min_seconds, max: s.max_seconds })
+  if (s.max_seconds !== null) return t('app.editing.spec.lengthMax', { max: s.max_seconds })
+  if (s.min_seconds !== null) return t('app.editing.spec.lengthMin', { min: s.min_seconds })
+  return null
+})
+
+async function load(): Promise<void> {
+  const agencyId = agencyStore.currentAgencyId
+  if (agencyId === null || jobId.value === '') return
+  state.value = 'loading'
+  try {
+    job.value = await editingApi.job(agencyId, jobId.value)
+    lang.value = localLang.value ?? 'en'
+    state.value = 'ready'
+  } catch (e) {
+    state.value = editingErrorCode(e) === 'not_found' ? 'missing' : 'error'
+  }
+}
+
+async function claim(): Promise<void> {
+  const agencyId = agencyStore.currentAgencyId
+  if (agencyId === null || job.value === null) return
+  busy.value = 'claim'
+  actionError.value = null
+  try {
+    job.value = await editingApi.claim(agencyId, job.value.id)
+    void loadCounts()
+  } catch (e) {
+    actionError.value = t(editingErrorKey(e))
+    if (editingErrorCode(e) === 'editing.already_taken') void reloadQuietly()
+  } finally {
+    busy.value = null
+  }
+}
+
+async function release(): Promise<void> {
+  const agencyId = agencyStore.currentAgencyId
+  if (agencyId === null || job.value === null) return
+  busy.value = 'release'
+  actionError.value = null
+  try {
+    await editingApi.unassign(agencyId, job.value.id, job.value.revision)
+    void loadCounts()
+    await router.push({ name: 'editor.jobs' })
+  } catch (e) {
+    actionError.value = t(editingErrorKey(e))
+  } finally {
+    busy.value = null
+  }
+}
+
+async function reloadQuietly(): Promise<void> {
+  const agencyId = agencyStore.currentAgencyId
+  if (agencyId === null) return
+  try {
+    job.value = await editingApi.job(agencyId, jobId.value)
+  } catch {
+    state.value = 'missing'
+  }
+}
+
+async function fileLink(fileId: string): Promise<string> {
+  const agencyId = agencyStore.currentAgencyId
+  if (agencyId === null || job.value === null) throw new Error('no agency')
+  const [link] = await editingApi.footageLinks(agencyId, job.value.id, [fileId])
+  if (link === undefined) throw new Error('no link')
+  return link.url
+}
+
+async function kitLink(fileId: string): Promise<string> {
+  const agencyId = agencyStore.currentAgencyId
+  if (agencyId === null) throw new Error('no agency')
+  return (await editingApi.kitLink(agencyId, fileId)).url
+}
+
+async function downloadFile(fileId: string): Promise<void> {
+  actionError.value = null
+  try {
+    followLink(await fileLink(fileId))
+  } catch (e) {
+    actionError.value = t(editingErrorKey(e))
+  }
+}
+
+async function downloadKit(file: EditingKitFile): Promise<void> {
+  actionError.value = null
+  try {
+    followLink(await kitLink(file.id))
+  } catch (e) {
+    actionError.value = t(editingErrorKey(e))
+  }
+}
+
+async function downloadBlock(block: ScriptBlockView): Promise<void> {
+  await runQueue(block.files.map((f) => ({ id: f.id, kit: false })))
+}
+
+async function downloadAll(): Promise<void> {
+  if (job.value === null) return
+  await runQueue([
+    ...allFileIds(job.value).map((id) => ({ id, kit: false })),
+    ...job.value.kit.map((k) => ({ id: k.id, kit: true })),
+  ])
+}
+
+async function runQueue(items: Array<{ id: string; kit: boolean }>): Promise<void> {
+  if (items.length === 0 || busy.value !== null) return
+  busy.value = 'all'
+  actionError.value = null
+  progress.value = { done: 0, total: items.length }
+  const result = await downloadOneByOne(
+    items,
+    (item) => (item.kit ? kitLink(item.id) : fileLink(item.id)),
+    (done) => (progress.value = { done, total: items.length }),
+  )
+  if (result.failed)
+    actionError.value = t('app.editing.job.queueStopped', {
+      done: result.done,
+      total: items.length,
+    })
+  busy.value = null
+  if (!result.failed) setTimeout(() => (progress.value = null), 4000)
+}
+
+function blockTitle(b: ScriptBlockView): string {
+  if (b.kind === 'hook') return t('app.editing.job.hook', { letter: b.code })
+  if (b.kind === 'broll') return t('app.editing.job.broll', { code: b.code })
+  return b.cta
+    ? t('app.editing.job.lineCta', { number: b.code })
+    : t('app.editing.job.line', { number: b.code })
+}
+
+function clipLabel(b: ScriptBlockView, index: number): string {
+  const base = b.kind === 'hook' ? `Hook${b.code}` : b.kind === 'broll' ? b.code : `Line${b.code}`
+  return b.files.length > 1 ? `${base}_${index + 1}` : base
+}
+
+function textIn(texts: Record<string, string>, l: string): string | null {
+  const v = texts[l]
+  return typeof v === 'string' && v.trim() !== '' ? v : null
+}
+
+const steps = computed(() => {
+  const j = job.value
+  const editing = j !== null && j.editor !== null
+  return [
+    { key: 'brief', done: true },
+    { key: 'footage', done: j !== null && j.state !== 'on_hold' },
+    { key: 'edit', done: false, current: editing || isPoolPreview.value },
+    { key: 'upload', done: false },
+    { key: 'review', done: false },
+  ]
+})
+
+watch(jobId, load)
+onMounted(load)
+</script>
+
+<template>
+  <div class="job" data-test="editor-job-page">
+    <div v-if="state === 'loading'" data-test="editor-job-loading">
+      <v-skeleton-loader type="heading, paragraph" class="mb-4" />
+      <v-skeleton-loader type="card" class="mb-4" />
+      <v-skeleton-loader type="card" />
+    </div>
+    <div
+      v-else-if="state === 'missing'"
+      class="job__missing"
+      role="status"
+      data-test="editor-job-missing"
+    >
+      <p class="text-h6 mb-1">{{ t('app.editing.job.missingTitle') }}</p>
+      <p class="text-body-2 text-medium-emphasis">{{ t('app.editing.job.missingBody') }}</p>
+      <v-btn :to="{ name: 'editor.jobs' }" variant="outlined" class="text-none">{{
+        t('app.editing.notAvailable.back')
+      }}</v-btn>
+    </div>
+    <div
+      v-else-if="state === 'error'"
+      class="job__missing"
+      role="alert"
+      data-test="editor-job-error"
+    >
+      <p class="text-body-2">{{ t('app.editing.errors.load') }}</p>
+      <v-btn variant="outlined" class="text-none" @click="load">{{
+        t('app.editing.tryAgain')
+      }}</v-btn>
+    </div>
+
+    <template v-else-if="job">
+      <nav class="job__crumbs text-caption" :aria-label="t('app.editing.job.breadcrumb')">
+        <router-link :to="{ name: 'editor.jobs' }">{{ t('app.editing.nav.jobs') }}</router-link>
+        <v-icon icon="mdi-chevron-right" size="14" />
+        <span>{{ job.brand?.name }}</span>
+        <v-icon icon="mdi-chevron-right" size="14" />
+        <span>{{ job.wave?.name }}</span>
+      </nav>
+
+      <header class="job__head">
+        <div class="job__title">
+          <v-btn
+            icon="mdi-arrow-left"
+            variant="text"
+            size="small"
+            :to="{ name: isPoolPreview ? 'editor.pool' : 'editor.jobs' }"
+            :aria-label="t('app.editing.job.back')"
+          />
+          <h1 class="text-h5" data-test="editor-job-title">
+            {{
+              t('app.editing.jobs.jobName', {
+                creator: job.creator.name ?? t('app.editing.creatorGone'),
+                number: job.script_number,
+              })
+            }}
+          </h1>
+          <EditingJobPill :job="job" />
+        </div>
+        <div class="job__actions">
+          <v-btn
+            v-if="job.can.release && !isPoolPreview"
+            variant="text"
+            class="text-none"
+            :loading="busy === 'release'"
+            :disabled="busy !== null"
+            data-test="editor-job-release"
+            @click="release"
+          >
+            {{ t('app.editing.job.giveBack') }}
+          </v-btn>
+          <v-btn
+            v-if="job.can.download && fileCount > 0"
+            variant="outlined"
+            prepend-icon="mdi-download"
+            class="text-none"
+            :loading="busy === 'all'"
+            :disabled="busy !== null"
+            data-test="editor-job-download-all"
+            @click="downloadAll"
+          >
+            {{ t('app.editing.job.downloadAll', { size: formatFileSize(allBytes) }) }}
+          </v-btn>
+          <v-btn
+            v-if="job.can.claim"
+            color="primary"
+            prepend-icon="mdi-play"
+            class="text-none"
+            :loading="busy === 'claim'"
+            :disabled="busy !== null"
+            data-test="editor-job-start"
+            @click="claim"
+          >
+            {{ t('app.editing.job.start') }}
+          </v-btn>
+        </div>
+      </header>
+
+      <p
+        v-if="actionError"
+        class="job__alert job__alert--error"
+        role="alert"
+        data-test="editor-job-action-error"
+      >
+        {{ actionError }}
+      </p>
+      <p v-if="progress" class="job__alert" role="status" data-test="editor-job-progress">
+        {{ t('app.editing.job.queueProgress', { done: progress.done, total: progress.total }) }}
+        <span
+          v-if="progress.done < progress.total"
+          class="d-block text-caption text-medium-emphasis"
+        >
+          {{ t('app.editing.job.queueHint') }}
+        </span>
+      </p>
+      <p
+        v-if="job.script_changed_at && !job.script_removed"
+        class="job__alert job__alert--warn"
+        role="status"
+        data-test="editor-job-script-changed"
+      >
+        <v-icon icon="mdi-file-document-edit-outline" size="18" class="mr-1" />
+        {{
+          t('app.editing.job.scriptChanged', { date: formatDate(job.script_changed_at, locale) })
+        }}
+      </p>
+      <p
+        v-if="onHold"
+        class="job__alert job__alert--hold"
+        role="status"
+        data-test="editor-job-on-hold"
+      >
+        <v-icon icon="mdi-pause-circle-outline" size="18" class="mr-1" />
+        {{ job.script_removed ? t('app.editing.job.scriptRemoved') : t('app.editing.job.onHold') }}
+      </p>
+      <p v-if="isPoolPreview" class="job__alert" role="status" data-test="editor-job-preview">
+        {{ t('app.editing.job.preview') }}
+      </p>
+
+      <ol class="job__steps" :aria-label="t('app.editing.job.steps')">
+        <li
+          v-for="(s, i) in steps"
+          :key="s.key"
+          :class="['job__step', { 'job__step--done': s.done, 'job__step--current': s.current }]"
+          :aria-current="s.current ? 'step' : undefined"
+        >
+          <span class="job__stepdot">
+            <v-icon v-if="s.done" icon="mdi-check" size="14" />
+            <template v-else>{{ i + 1 }}</template>
+          </span>
+          <span>
+            <span class="d-block text-body-2">{{ t(`app.editing.step.${s.key}`) }}</span>
+            <span v-if="s.key === 'footage'" class="d-block text-caption text-medium-emphasis">
+              {{ t('app.editing.job.clips', { count: clipCount }) }}
+            </span>
+            <span v-else-if="s.key === 'edit'" class="d-block text-caption text-medium-emphasis">
+              {{ t('app.editing.job.adsToDeliver', { count: hookCount }) }}
+            </span>
+          </span>
+        </li>
+      </ol>
+
+      <div class="job__grid">
+        <div class="job__main">
+          <v-card variant="outlined" class="job__card" data-test="editor-job-spec">
+            <h2 class="text-subtitle-1 mb-3">{{ t('app.editing.spec.title') }}</h2>
+            <dl class="job__spec">
+              <div>
+                <dt class="text-overline">{{ t('app.editing.spec.ads') }}</dt>
+                <dd>{{ t('app.editing.spec.adsValue', { count: hookCount }) }}</dd>
+              </div>
+              <div>
+                <dt class="text-overline">{{ t('app.editing.spec.format') }}</dt>
+                <dd>
+                  {{
+                    [job.spec.aspect_ratios.join(' + '), t('app.editing.spec.formatDefault')].join(
+                      ' · ',
+                    )
+                  }}
+                </dd>
+              </div>
+              <div>
+                <dt class="text-overline">{{ t('app.editing.spec.length') }}</dt>
+                <dd>{{ specLength ?? '—' }}</dd>
+              </div>
+              <div>
+                <dt class="text-overline">{{ t('app.editing.spec.subtitles') }}</dt>
+                <dd>{{ job.spec.subtitles ?? '—' }}</dd>
+              </div>
+              <div>
+                <dt class="text-overline">{{ t('app.editing.spec.placement') }}</dt>
+                <dd>{{ job.spec.placement ?? '—' }}</dd>
+              </div>
+              <div>
+                <dt class="text-overline">{{ t('app.editing.spec.endCard') }}</dt>
+                <dd>{{ job.spec.end_card ?? '—' }}</dd>
+              </div>
+            </dl>
+            <p class="text-caption text-medium-emphasis mb-0 mt-2">
+              {{ t('app.editing.spec.due', { date: formatDay(job.due_on, locale) ?? '—' }) }}
+            </p>
+          </v-card>
+
+          <v-card
+            v-if="job.notes"
+            variant="outlined"
+            class="job__card job__notes"
+            data-test="editor-job-notes"
+          >
+            <h2 class="text-subtitle-1 mb-2">
+              <v-icon icon="mdi-pencil-outline" size="18" class="mr-1" />{{
+                t('app.editing.notes.title')
+              }}
+            </h2>
+            <p class="text-body-2 mb-0 job__pre">{{ job.notes }}</p>
+          </v-card>
+
+          <section data-test="editor-job-script">
+            <div class="job__scripthead">
+              <div>
+                <h2 class="text-h6">{{ t('app.editing.job.scriptTitle') }}</h2>
+                <p class="text-caption text-medium-emphasis mb-0">
+                  {{ t('app.editing.job.scriptSubtitle', { version: job.script.version }) }}
+                </p>
+              </div>
+              <v-btn-toggle
+                v-if="languages.length > 1"
+                v-model="lang"
+                mandatory
+                density="compact"
+                variant="outlined"
+                divided
+                :aria-label="t('app.editing.job.language')"
+                data-test="editor-job-language"
+              >
+                <v-btn v-for="l in languages" :key="l" :value="l" size="small" class="text-none">{{
+                  l.toUpperCase()
+                }}</v-btn>
+              </v-btn-toggle>
+            </div>
+
+            <p v-if="blocks.length === 0" class="text-body-2 text-medium-emphasis">
+              {{ t('app.editing.job.noScript') }}
+            </p>
+
+            <v-card
+              v-for="b in blocks"
+              :key="b.key"
+              variant="outlined"
+              class="job__card job__block"
+              :data-test="`editor-block-${b.kind}-${b.code}`"
+            >
+              <div class="job__blockhead">
+                <h3 class="text-subtitle-1">
+                  {{ blockTitle(b) }}
+                  <span class="job__tag">{{
+                    b.adNumber !== null
+                      ? t('app.editing.job.ad', { number: b.adNumber })
+                      : t('app.editing.job.allAds')
+                  }}</span>
+                </h3>
+                <v-btn
+                  v-if="job.can.download && b.files.length > 0"
+                  size="small"
+                  variant="text"
+                  prepend-icon="mdi-download"
+                  class="text-none"
+                  :disabled="busy !== null"
+                  :data-test="`editor-block-download-${b.code}`"
+                  @click="downloadBlock(b)"
+                >
+                  {{ t('app.editing.job.downloadClips', { count: b.files.length }) }}
+                </v-btn>
+              </div>
+              <div class="job__blockbody">
+                <dl class="job__lines">
+                  <template v-if="b.kind !== 'broll'">
+                    <dt>
+                      <v-icon icon="mdi-microphone-outline" size="14" />
+                      {{ t('app.editing.job.audio') }}
+                    </dt>
+                    <dd>
+                      <span v-if="textIn(b.texts, lang)" class="d-block"
+                        >“{{ textIn(b.texts, lang) }}”</span
+                      >
+                      <span v-else class="d-block text-medium-emphasis">—</span>
+                      <span
+                        v-if="lang !== 'en' && textIn(b.texts, 'en')"
+                        class="d-block text-caption text-medium-emphasis"
+                      >
+                        EN · {{ textIn(b.texts, 'en') }}
+                      </span>
+                    </dd>
+                  </template>
+                  <template v-if="b.visual">
+                    <dt>
+                      <v-icon icon="mdi-video-outline" size="14" />
+                      {{ t('app.editing.job.visual') }}
+                    </dt>
+                    <dd>{{ b.visual }}</dd>
+                  </template>
+                  <template v-if="textIn(b.overlay, lang) || textIn(b.overlay, 'en')">
+                    <dt>
+                      <v-icon icon="mdi-format-text" size="14" />
+                      {{ t('app.editing.job.onScreen') }}
+                    </dt>
+                    <dd>
+                      {{ textIn(b.overlay, lang) ?? textIn(b.overlay, 'en') }}
+                      <span
+                        v-if="lang !== 'en' && textIn(b.overlay, 'en')"
+                        class="d-block text-caption text-medium-emphasis"
+                      >
+                        EN · {{ textIn(b.overlay, 'en') }}
+                      </span>
+                    </dd>
+                  </template>
+                  <template v-if="b.saidText">
+                    <dt>
+                      <v-icon icon="mdi-comment-quote-outline" size="14" />
+                      {{ t('app.editing.job.said') }}
+                    </dt>
+                    <dd :data-test="`editor-block-said-${b.code}`">“{{ b.saidText }}”</dd>
+                  </template>
+                </dl>
+                <div v-if="b.files.length > 0" class="job__clips">
+                  <EditingClipTile
+                    v-for="(f, i) in b.files"
+                    :key="f.id"
+                    :file="f"
+                    :label="clipLabel(b, i)"
+                    :can-download="job.can.download"
+                    :fetch-link="fileLink"
+                    @download="downloadFile"
+                  />
+                </div>
+                <p v-else class="text-caption text-medium-emphasis job__noclip">
+                  {{ t('app.editing.job.noClip') }}
+                </p>
+              </div>
+            </v-card>
+          </section>
+        </div>
+
+        <aside class="job__rail">
+          <v-card variant="outlined" class="job__card" data-test="editor-job-files">
+            <h2 class="text-subtitle-1 mb-2">{{ t('app.editing.files.title') }}</h2>
+            <p v-if="!job.can.download" class="text-caption text-medium-emphasis">
+              {{ t('app.editing.files.claimFirst') }}
+            </p>
+            <template v-else>
+              <h3 class="text-overline mt-1">{{ t('app.editing.files.extras') }}</h3>
+              <p v-if="job.extras.length === 0" class="text-caption text-medium-emphasis">
+                {{ t('app.editing.files.noExtras') }}
+              </p>
+              <ul class="job__files">
+                <li v-for="e in job.extras" :key="e.id" :data-test="`editor-extra-${e.id}`">
+                  <span>
+                    <span class="d-block text-body-2">{{
+                      t(`app.editing.files.extraKind.${e.kind}`)
+                    }}</span>
+                    <span class="d-block text-caption text-medium-emphasis">
+                      {{ (e.container ?? '').toUpperCase()
+                      }}<template v-if="e.bytes !== null">
+                        · {{ formatFileSize(e.bytes) }}</template
+                      >
+                    </span>
+                    <span v-if="e.note" class="d-block text-caption">“{{ e.note }}”</span>
+                  </span>
+                  <v-btn
+                    icon="mdi-download"
+                    size="small"
+                    variant="text"
+                    :aria-label="t('app.editing.job.download')"
+                    @click="downloadFile(e.id)"
+                  />
+                </li>
+              </ul>
+              <h3 class="text-overline mt-3">{{ t('app.editing.files.kit') }}</h3>
+              <p v-if="job.kit.length === 0" class="text-caption text-medium-emphasis">
+                {{ t('app.editing.files.noKit') }}
+              </p>
+              <ul class="job__files">
+                <li v-for="k in job.kit" :key="k.id" :data-test="`editor-kit-${k.id}`">
+                  <span class="job__filename">
+                    <span class="d-block text-body-2">{{ k.name }}</span>
+                    <span class="d-block text-caption text-medium-emphasis">
+                      {{ t(`app.editing.kit.kind.${k.kind}`)
+                      }}<template v-if="k.bytes !== null">
+                        · {{ formatFileSize(k.bytes) }}</template
+                      >
+                    </span>
+                  </span>
+                  <v-btn
+                    icon="mdi-download"
+                    size="small"
+                    variant="text"
+                    :aria-label="t('app.editing.job.download')"
+                    :data-test="`editor-kit-download-${k.id}`"
+                    @click="downloadKit(k)"
+                  />
+                </li>
+              </ul>
+              <v-btn
+                v-if="fileCount > 0"
+                block
+                color="primary"
+                prepend-icon="mdi-download"
+                class="text-none mt-3"
+                :loading="busy === 'all'"
+                :disabled="busy !== null"
+                data-test="editor-job-download-all-rail"
+                @click="downloadAll"
+              >
+                {{ t('app.editing.job.downloadAll', { size: formatFileSize(allBytes) }) }}
+              </v-btn>
+              <p class="text-caption text-medium-emphasis mt-2 mb-0">
+                {{ t('app.editing.job.queueHint') }}
+              </p>
+            </template>
+          </v-card>
+
+          <v-card variant="outlined" class="job__card" data-test="editor-job-creator">
+            <h2 class="text-subtitle-1 mb-2">{{ t('app.editing.creator.title') }}</h2>
+            <p class="text-body-2 mb-0">{{ job.creator.name ?? t('app.editing.creatorGone') }}</p>
+            <p v-if="job.creator.market" class="text-caption text-medium-emphasis mb-0">
+              {{ job.creator.market.name }} · {{ job.creator.market.code }}
+            </p>
+          </v-card>
+
+          <v-card variant="outlined" class="job__card" data-test="editor-job-questions">
+            <h2 class="text-subtitle-1 mb-1">{{ t('app.editing.thread.title') }}</h2>
+            <p class="text-caption text-medium-emphasis">{{ t('app.editing.thread.hint') }}</p>
+            <EditingThread v-if="job.can.message" :job-id="job.id" :can-post="job.can.message" />
+            <p v-else class="text-caption text-medium-emphasis mb-0">
+              {{ t('app.editing.thread.claimFirst') }}
+            </p>
+          </v-card>
+        </aside>
+      </div>
+    </template>
+  </div>
+</template>
+
+<style scoped>
+.job {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.job__missing {
+  max-width: 480px;
+  margin: 48px auto;
+  text-align: center;
+}
+.job__crumbs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  opacity: 0.8;
+}
+.job__crumbs a {
+  color: inherit;
+}
+.job__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.job__title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.job__actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.job__alert {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: rgba(var(--v-theme-on-surface), 0.06);
+  font-size: 14px;
+}
+.job__alert--error {
+  background: rgba(var(--v-theme-error), 0.14);
+}
+.job__alert--warn {
+  background: rgba(var(--v-theme-warning), 0.14);
+}
+.job__alert--hold {
+  background: rgba(var(--v-theme-on-surface), 0.1);
+}
+.job__steps {
+  list-style: none;
+  margin: 0;
+  padding: 8px;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 4px;
+  border: 1px solid rgba(var(--v-border-color), var(--v-border-opacity));
+  border-radius: 12px;
+}
+.job__step {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  opacity: 0.65;
+}
+.job__step--done,
+.job__step--current {
+  opacity: 1;
+}
+.job__step--current {
+  border-color: rgb(var(--v-theme-primary));
+}
+.job__stepdot {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  background: rgba(var(--v-theme-on-surface), 0.12);
+}
+.job__step--done .job__stepdot {
+  background: rgb(var(--v-theme-success));
+  color: rgb(var(--v-theme-on-success));
+}
+.job__step--current .job__stepdot {
+  background: rgb(var(--v-theme-warning));
+  color: rgb(var(--v-theme-on-warning));
+}
+.job__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 336px;
+  gap: 24px;
+  align-items: start;
+}
+.job__main,
+.job__rail {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+.job__card {
+  padding: 20px 22px;
+}
+.job__spec {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px 20px;
+  margin: 0;
+}
+.job__spec dd {
+  margin: 2px 0 0;
+  font-size: 14px;
+}
+.job__notes {
+  border-color: rgba(var(--v-theme-warning), 0.5);
+  background: rgba(var(--v-theme-warning), 0.06);
+}
+.job__pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.job__scripthead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.job__block {
+  margin-bottom: 12px;
+}
+.job__blockhead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.job__tag {
+  font-size: 12px;
+  font-weight: 500;
+  margin-left: 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(var(--v-theme-primary), 0.16);
+  color: rgb(var(--v-theme-primary));
+}
+.job__blockbody {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+.job__lines {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr);
+  gap: 10px 12px;
+  margin: 0;
+  font-size: 14px;
+}
+.job__lines dt {
+  font-size: 13px;
+  opacity: 0.7;
+}
+.job__lines dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.job__clips {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  max-width: 480px;
+}
+.job__noclip {
+  max-width: 160px;
+}
+.job__files {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.job__files li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(var(--v-border-color), var(--v-border-opacity));
+}
+.job__filename {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 1200px) {
+  .job__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 760px) {
+  .job__steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .job__spec {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .job__blockbody {
+    flex-direction: column;
+  }
+  .job__clips {
+    justify-content: flex-start;
+    max-width: none;
+  }
+  .job__lines {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+  .job__lines dd {
+    margin-bottom: 8px;
+  }
+}
+</style>

@@ -3245,6 +3245,198 @@
         "generic": "Det virkede ikke. Prøv igen.",
         "load": "Anmodningerne kunne ikke indlæses."
       }
+    },
+    "editing": {
+      "tryAgain": "Prøv igen",
+      "creatorGone": "Tidligere creator",
+      "shell": {
+        "tag": "Redigering",
+        "menu": "Menu",
+        "offTitle": "Videoredigering er ikke slået til for dit bureau",
+        "offBody": "Dit bureau har endnu ikke slået videoredigering til. Du kan stadig ændre dine egne indstillinger eller logge ud."
+      },
+      "nav": {
+        "jobs": "Mine opgaver",
+        "pool": "Åben pulje",
+        "settings": "Indstillinger"
+      },
+      "notAvailable": {
+        "title": "Denne side er ikke tilgængelig",
+        "body": "Din redigeringskonto åbner kun dine opgaver og den åbne pulje.",
+        "back": "Gå til Mine opgaver"
+      },
+      "counts": {
+        "assigned": "Tildelt mig",
+        "ready": "Klar til redigering",
+        "changes": "Ændringer ønsket",
+        "dueWeek": "Frist i denne uge"
+      },
+      "jobs": {
+        "greeting": {
+          "morning": "Godmorgen, {name}",
+          "afternoon": "God eftermiddag, {name}",
+          "evening": "Godaften, {name}"
+        },
+        "inProgress": "Opgaver i gang: {count}",
+        "browsePool": "Se den åbne pulje",
+        "title": "Tildelt mig",
+        "subtitle": "Opgaver oprettes, når en creators optagelser er godkendt, med det endelige manuskript",
+        "search": "Søg i opgaver",
+        "stage": "Fase",
+        "col": {
+          "job": "Opgave",
+          "market": "Marked",
+          "stage": "Fase",
+          "due": "Frist"
+        },
+        "jobName": "{creator} — Manuskript {number}",
+        "assigned": "Tildelt dig",
+        "claimed": "Taget fra puljen",
+        "empty": "Ingen opgaver endnu. Opgaver vises her, når en creators optagelser er godkendt.",
+        "noMatch": "Ingen opgave matcher denne søgning."
+      },
+      "state": {
+        "ready": "Klar til redigering",
+        "editing": "Redigeres",
+        "in_review": "Til gennemsyn",
+        "changes_requested": "Ændringer ønsket",
+        "approved": "Godkendt",
+        "on_hold": "På pause",
+        "script_removed": "Manuskript fjernet"
+      },
+      "pool": {
+        "title": "Åben pulje",
+        "subtitle": "Ikke-tildelte opgaver, som enhver redigerer kan tage",
+        "pageTitle": "Åben pulje",
+        "pageSubtitle": "Tag en opgave for at begynde at redigere den. Den flytter derefter til Mine opgaver.",
+        "open": "Åbne: {count}",
+        "claim": "Tag",
+        "due": "Frist {date}",
+        "empty": "Puljen er tom. Nye opgaver vises her, når optagelser er godkendt.",
+        "viewAll": "Se alle åbne opgaver"
+      },
+      "step": {
+        "brief": "Brief modtaget",
+        "footage": "Optagelser godkendt",
+        "edit": "Redigering",
+        "upload": "Upload",
+        "review": "Gennemsyn"
+      },
+      "job": {
+        "breadcrumb": "Her er du",
+        "back": "Tilbage",
+        "steps": "Trin i denne opgave",
+        "start": "Begynd at redigere",
+        "giveBack": "Giv tilbage",
+        "downloadAll": "Download alt · {size}",
+        "download": "Download",
+        "downloadClips": "Download klip: {count}",
+        "play": "Afspil {name}",
+        "cannotPlay": "Denne browser kan ikke afspille dette klip. Download det for at se det.",
+        "queueProgress": "Downloadet {done} af {total}",
+        "queueHint": "Filerne downloades én ad gangen. Din browser spørger måske én gang, om flere downloads må tillades.",
+        "queueStopped": "Downloadene stoppede efter {done} af {total}. Prøv igen.",
+        "scriptChanged": "Manuskriptet blev ændret den {date}. Det, du ser her, er den nye version.",
+        "onHold": "På pause: venter på, at creatorens optagelser bliver godkendt igen.",
+        "scriptRemoved": "Dette manuskript blev taget ud af creatorens brief. Opgaven er på pause.",
+        "preview": "Du ser en opgave i den åbne pulje. Begynd at redigere for at downloade dens filer.",
+        "clips": "Klip: {count}",
+        "adsToDeliver": "Annoncer der skal leveres: {count}",
+        "scriptTitle": "Manuskript og godkendte optagelser",
+        "scriptSubtitle": "Det godkendte manuskript (version {version}) med klippene godkendt i gennemsynet af optagelser",
+        "language": "Manuskriptets sprog",
+        "noScript": "Dette manuskript har ingen blokke.",
+        "hook": "Hook {letter}",
+        "line": "Linje {number}",
+        "lineCta": "Linje {number} · call to action",
+        "broll": "B-roll {code}",
+        "ad": "Annonce {number}",
+        "allAds": "Alle annoncer",
+        "audio": "Lyd",
+        "visual": "Billede",
+        "onScreen": "På skærmen",
+        "said": "Det, jeg faktisk sagde",
+        "noClip": "Intet godkendt klip til denne del.",
+        "missingTitle": "Denne opgave er ikke tilgængelig",
+        "missingBody": "Den er måske givet til en anden redigerer, eller den er ikke længere i puljen."
+      },
+      "spec": {
+        "title": "Hvad der skal leveres",
+        "ads": "Annoncer der skal leveres",
+        "adsValue": "{count}, én pr. hook, med den fælles hoveddel",
+        "format": "Format",
+        "formatDefault": "MP4 · H.264",
+        "length": "Længde",
+        "lengthRange": "{min}–{max} s hver",
+        "lengthMax": "Op til {max} s hver",
+        "lengthMin": "Mindst {min} s hver",
+        "subtitles": "Undertekster",
+        "placement": "Placering",
+        "endCard": "Slutkort",
+        "due": "Frist for redigering: {date}"
+      },
+      "notes": {
+        "title": "Redigeringsnoter fra strategen"
+      },
+      "files": {
+        "title": "Filer til denne opgave",
+        "claimFirst": "Begynd at redigere denne opgave for at downloade dens filer.",
+        "extras": "Creatorens ekstra filer",
+        "noExtras": "Ingen ekstra filer.",
+        "kit": "Brandkit",
+        "noKit": "Brandkittet er tomt.",
+        "extraKind": {
+          "photo": "Foto",
+          "audio": "Lyd",
+          "video": "Video"
+        }
+      },
+      "kit": {
+        "kind": {
+          "music": "Musik",
+          "logo": "Logo",
+          "font": "Skrifttype",
+          "end_card": "Slutkort",
+          "other": "Andet"
+        }
+      },
+      "creator": {
+        "title": "Creator"
+      },
+      "thread": {
+        "title": "Spørgsmål",
+        "hint": "Spørg bureauet om denne opgave. De svarer her.",
+        "empty": "Ingen spørgsmål endnu.",
+        "former": "Et tidligere teammedlem",
+        "removed": "Besked fjernet",
+        "remove": "Fjern",
+        "label": "Dit spørgsmål",
+        "send": "Send",
+        "claimFirst": "Begynd at redigere denne opgave for at stille et spørgsmål."
+      },
+      "settings": {
+        "title": "Indstillinger",
+        "subtitle": "Dine egne indstillinger. Bureauets indstillinger styres af dets administratorer.",
+        "account": "Din konto",
+        "display": "Sprog og udseende",
+        "more": "Notifikationer og sikkerhed",
+        "twoFactorOn": "Totrinslogin er slået til",
+        "twoFactorOff": "Slå totrinslogin til"
+      },
+      "errors": {
+        "alreadyTaken": "En anden redigerer tog denne opgave for et øjeblik siden.",
+        "onHold": "Denne opgave er på pause, så den kan ikke tages lige nu.",
+        "notAnEditor": "Den person er ikke redigerer i dette bureau.",
+        "stale": "Denne opgave er ændret, siden du åbnede den. Genindlæs og prøv igen.",
+        "notYourJob": "Denne opgave er ikke længere din.",
+        "limitReached": "Denne opgave har nået sin grænse for beskeder.",
+        "storage": "Filtjenesten svarer ikke lige nu. Prøv igen om et øjeblik.",
+        "tooLarge": "Denne fil er for stor.",
+        "notFound": "Dette er ikke længere tilgængeligt.",
+        "tooFast": "For mange forespørgsler på kort tid. Vent et øjeblik og prøv igen.",
+        "generic": "Noget gik galt. Prøv igen.",
+        "load": "Dette kunne ikke indlæses."
+      }
     }
   },
   "validation": {

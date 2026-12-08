@@ -3245,6 +3245,198 @@
         "generic": "That did not work. Try again.",
         "load": "The requests could not be loaded."
       }
+    },
+    "editing": {
+      "tryAgain": "Try again",
+      "creatorGone": "Former creator",
+      "shell": {
+        "tag": "Editor",
+        "menu": "Menu",
+        "offTitle": "Video editing is not switched on for your agency",
+        "offBody": "Your agency has not turned on video editing yet. You can still change your own settings or sign out."
+      },
+      "nav": {
+        "jobs": "My jobs",
+        "pool": "Open pool",
+        "settings": "Settings"
+      },
+      "notAvailable": {
+        "title": "This page is not available",
+        "body": "Your editor account only opens your jobs and the open pool.",
+        "back": "Go to My jobs"
+      },
+      "counts": {
+        "assigned": "Assigned to me",
+        "ready": "Ready to edit",
+        "changes": "Changes requested",
+        "dueWeek": "Due this week"
+      },
+      "jobs": {
+        "greeting": {
+          "morning": "Good morning, {name}",
+          "afternoon": "Good afternoon, {name}",
+          "evening": "Good evening, {name}"
+        },
+        "inProgress": "Jobs in progress: {count}",
+        "browsePool": "Browse open pool",
+        "title": "Assigned to me",
+        "subtitle": "Jobs are made when a creator's footage is approved, with the final script",
+        "search": "Search jobs",
+        "stage": "Stage",
+        "col": {
+          "job": "Job",
+          "market": "Market",
+          "stage": "Stage",
+          "due": "Due"
+        },
+        "jobName": "{creator} — Script {number}",
+        "assigned": "Assigned to you",
+        "claimed": "Claimed from the pool",
+        "empty": "No jobs yet. Jobs appear here when a creator's footage is approved.",
+        "noMatch": "No job matches this search."
+      },
+      "state": {
+        "ready": "Ready to edit",
+        "editing": "Editing",
+        "in_review": "In review",
+        "changes_requested": "Changes requested",
+        "approved": "Approved",
+        "on_hold": "On hold",
+        "script_removed": "Script removed"
+      },
+      "pool": {
+        "title": "Open pool",
+        "subtitle": "Unassigned jobs any editor can pick up",
+        "pageTitle": "Open pool",
+        "pageSubtitle": "Claim a job to start editing it. It then moves to My jobs.",
+        "open": "Open: {count}",
+        "claim": "Claim",
+        "due": "Due {date}",
+        "empty": "The pool is empty. New jobs appear here when footage is approved.",
+        "viewAll": "View all open jobs"
+      },
+      "step": {
+        "brief": "Brief received",
+        "footage": "Footage approved",
+        "edit": "Edit",
+        "upload": "Upload",
+        "review": "Review"
+      },
+      "job": {
+        "breadcrumb": "Where you are",
+        "back": "Back",
+        "steps": "Steps of this job",
+        "start": "Start editing",
+        "giveBack": "Give back",
+        "downloadAll": "Download everything · {size}",
+        "download": "Download",
+        "downloadClips": "Download clips: {count}",
+        "play": "Play {name}",
+        "cannotPlay": "This browser can't play this clip. Download it to watch.",
+        "queueProgress": "Downloaded {done} of {total}",
+        "queueHint": "Files download one after another. Your browser may ask once to allow several downloads.",
+        "queueStopped": "The downloads stopped after {done} of {total}. Try again.",
+        "scriptChanged": "The script changed on {date}. What you see here is the new version.",
+        "onHold": "On hold: waiting for the creator's footage to be approved again.",
+        "scriptRemoved": "This script was taken out of the creator's brief. The job is on hold.",
+        "preview": "You are looking at a job in the open pool. Start editing to download its files.",
+        "clips": "Clips: {count}",
+        "adsToDeliver": "Ads to deliver: {count}",
+        "scriptTitle": "Script and approved footage",
+        "scriptSubtitle": "The approved script (version {version}) with the clips approved in footage review",
+        "language": "Script language",
+        "noScript": "This script has no blocks.",
+        "hook": "Hook {letter}",
+        "line": "Line {number}",
+        "lineCta": "Line {number} · call to action",
+        "broll": "B-roll {code}",
+        "ad": "Ad {number}",
+        "allAds": "All ads",
+        "audio": "Audio",
+        "visual": "Visual",
+        "onScreen": "On screen",
+        "said": "What I actually said",
+        "noClip": "No approved clip for this part.",
+        "missingTitle": "This job is not available",
+        "missingBody": "It may have been given to another editor, or it is no longer in the pool."
+      },
+      "spec": {
+        "title": "What to deliver",
+        "ads": "Ads to deliver",
+        "adsValue": "{count}, one per hook, with the shared body",
+        "format": "Format",
+        "formatDefault": "MP4 · H.264",
+        "length": "Length",
+        "lengthRange": "{min}–{max} s each",
+        "lengthMax": "Up to {max} s each",
+        "lengthMin": "At least {min} s each",
+        "subtitles": "Subtitles",
+        "placement": "Placement",
+        "endCard": "End card",
+        "due": "Edits due: {date}"
+      },
+      "notes": {
+        "title": "Editing notes from the strategist"
+      },
+      "files": {
+        "title": "Files for this job",
+        "claimFirst": "Start editing this job to download its files.",
+        "extras": "Creator's extra files",
+        "noExtras": "No extra files.",
+        "kit": "Brand kit",
+        "noKit": "The brand kit is empty.",
+        "extraKind": {
+          "photo": "Photo",
+          "audio": "Audio",
+          "video": "Video"
+        }
+      },
+      "kit": {
+        "kind": {
+          "music": "Music",
+          "logo": "Logo",
+          "font": "Font",
+          "end_card": "End card",
+          "other": "Other"
+        }
+      },
+      "creator": {
+        "title": "Creator"
+      },
+      "thread": {
+        "title": "Questions",
+        "hint": "Ask the agency about this job. They answer here.",
+        "empty": "No questions yet.",
+        "former": "A former team member",
+        "removed": "Message removed",
+        "remove": "Remove",
+        "label": "Your question",
+        "send": "Send",
+        "claimFirst": "Start editing this job to ask a question."
+      },
+      "settings": {
+        "title": "Settings",
+        "subtitle": "Your own settings. The agency's settings are managed by its admins.",
+        "account": "Your account",
+        "display": "Language and look",
+        "more": "Notifications and security",
+        "twoFactorOn": "Two-step sign-in is on",
+        "twoFactorOff": "Turn on two-step sign-in"
+      },
+      "errors": {
+        "alreadyTaken": "Another editor took this job a moment ago.",
+        "onHold": "This job is on hold, so it can't be taken right now.",
+        "notAnEditor": "That person is not an editor of this agency.",
+        "stale": "This job changed since you opened it. Reload and try again.",
+        "notYourJob": "This job is no longer yours.",
+        "limitReached": "This job has reached its limit of messages.",
+        "storage": "The file service is not answering right now. Try again in a moment.",
+        "tooLarge": "This file is too large.",
+        "notFound": "This is no longer available.",
+        "tooFast": "Too many requests in a short time. Wait a moment and try again.",
+        "generic": "Something went wrong. Try again.",
+        "load": "This could not be loaded."
+      }
     }
   },
   "validation": {

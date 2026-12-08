@@ -165,7 +165,7 @@ export interface UserAttributes {
 export interface AgencyMembershipData {
   agency_id: string
   agency_name: string
-  role: 'agency_admin' | 'agency_manager' | 'agency_staff'
+  role: 'agency_admin' | 'agency_manager' | 'agency_staff' | 'agency_editor'
 }
 
 /**

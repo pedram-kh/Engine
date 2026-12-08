@@ -3245,6 +3245,198 @@
         "generic": "To się nie udało. Spróbuj ponownie.",
         "load": "Nie udało się wczytać próśb."
       }
+    },
+    "editing": {
+      "tryAgain": "Spróbuj ponownie",
+      "creatorGone": "Były twórca",
+      "shell": {
+        "tag": "Montażysta",
+        "menu": "Menu",
+        "offTitle": "Montaż wideo nie jest włączony dla Twojej agencji",
+        "offBody": "Twoja agencja nie włączyła jeszcze montażu wideo. Nadal możesz zmienić swoje ustawienia lub się wylogować."
+      },
+      "nav": {
+        "jobs": "Moje zlecenia",
+        "pool": "Otwarta pula",
+        "settings": "Ustawienia"
+      },
+      "notAvailable": {
+        "title": "Ta strona jest niedostępna",
+        "body": "Twoje konto montażysty otwiera tylko Twoje zlecenia i otwartą pulę.",
+        "back": "Przejdź do Moich zleceń"
+      },
+      "counts": {
+        "assigned": "Przypisane do mnie",
+        "ready": "Gotowe do montażu",
+        "changes": "Poproszono o zmiany",
+        "dueWeek": "Termin w tym tygodniu"
+      },
+      "jobs": {
+        "greeting": {
+          "morning": "Dzień dobry, {name}",
+          "afternoon": "Dzień dobry, {name}",
+          "evening": "Dobry wieczór, {name}"
+        },
+        "inProgress": "Zlecenia w toku: {count}",
+        "browsePool": "Przeglądaj otwartą pulę",
+        "title": "Przypisane do mnie",
+        "subtitle": "Zlecenia powstają, gdy materiał twórcy zostanie zatwierdzony, wraz z ostatecznym scenariuszem",
+        "search": "Szukaj zleceń",
+        "stage": "Etap",
+        "col": {
+          "job": "Zlecenie",
+          "market": "Rynek",
+          "stage": "Etap",
+          "due": "Termin"
+        },
+        "jobName": "{creator} — Scenariusz {number}",
+        "assigned": "Przypisane do Ciebie",
+        "claimed": "Wzięte z puli",
+        "empty": "Nie ma jeszcze zleceń. Zlecenia pojawiają się tutaj, gdy materiał twórcy zostanie zatwierdzony.",
+        "noMatch": "Żadne zlecenie nie pasuje do tego wyszukiwania."
+      },
+      "state": {
+        "ready": "Gotowe do montażu",
+        "editing": "W montażu",
+        "in_review": "W recenzji",
+        "changes_requested": "Poproszono o zmiany",
+        "approved": "Zatwierdzone",
+        "on_hold": "Wstrzymane",
+        "script_removed": "Scenariusz usunięty"
+      },
+      "pool": {
+        "title": "Otwarta pula",
+        "subtitle": "Nieprzypisane zlecenia, które może wziąć każdy montażysta",
+        "pageTitle": "Otwarta pula",
+        "pageSubtitle": "Weź zlecenie, aby zacząć je montować. Potem przejdzie do Moich zleceń.",
+        "open": "Otwarte: {count}",
+        "claim": "Weź",
+        "due": "Termin {date}",
+        "empty": "Pula jest pusta. Nowe zlecenia pojawiają się tutaj, gdy materiał zostanie zatwierdzony.",
+        "viewAll": "Zobacz wszystkie otwarte zlecenia"
+      },
+      "step": {
+        "brief": "Brief otrzymany",
+        "footage": "Materiał zatwierdzony",
+        "edit": "Montaż",
+        "upload": "Przesyłanie",
+        "review": "Recenzja"
+      },
+      "job": {
+        "breadcrumb": "Gdzie jesteś",
+        "back": "Wstecz",
+        "steps": "Etapy tego zlecenia",
+        "start": "Zacznij montaż",
+        "giveBack": "Oddaj",
+        "downloadAll": "Pobierz wszystko · {size}",
+        "download": "Pobierz",
+        "downloadClips": "Pobierz klipy: {count}",
+        "play": "Odtwórz {name}",
+        "cannotPlay": "Ta przeglądarka nie może odtworzyć tego klipu. Pobierz go, aby obejrzeć.",
+        "queueProgress": "Pobrano {done} z {total}",
+        "queueHint": "Pliki pobierają się jeden po drugim. Przeglądarka może raz zapytać o zgodę na wiele pobrań.",
+        "queueStopped": "Pobieranie zatrzymało się po {done} z {total}. Spróbuj ponownie.",
+        "scriptChanged": "Scenariusz zmienił się {date}. Widzisz tutaj nową wersję.",
+        "onHold": "Wstrzymane: czekamy na ponowne zatwierdzenie materiału twórcy.",
+        "scriptRemoved": "Ten scenariusz został usunięty z briefu twórcy. Zlecenie jest wstrzymane.",
+        "preview": "Oglądasz zlecenie z otwartej puli. Zacznij montaż, aby pobrać jego pliki.",
+        "clips": "Klipy: {count}",
+        "adsToDeliver": "Reklamy do dostarczenia: {count}",
+        "scriptTitle": "Scenariusz i zatwierdzony materiał",
+        "scriptSubtitle": "Zatwierdzony scenariusz (wersja {version}) z klipami zatwierdzonymi w recenzji materiału",
+        "language": "Język scenariusza",
+        "noScript": "Ten scenariusz nie ma bloków.",
+        "hook": "Hook {letter}",
+        "line": "Kwestia {number}",
+        "lineCta": "Kwestia {number} · wezwanie do działania",
+        "broll": "B-roll {code}",
+        "ad": "Reklama {number}",
+        "allAds": "Wszystkie reklamy",
+        "audio": "Dźwięk",
+        "visual": "Obraz",
+        "onScreen": "Na ekranie",
+        "said": "Co naprawdę powiedziałem",
+        "noClip": "Brak zatwierdzonego klipu dla tej części.",
+        "missingTitle": "To zlecenie jest niedostępne",
+        "missingBody": "Mogło zostać przekazane innemu montażyście albo nie ma go już w puli."
+      },
+      "spec": {
+        "title": "Co dostarczyć",
+        "ads": "Reklamy do dostarczenia",
+        "adsValue": "{count}, po jednej na hook, ze wspólną częścią główną",
+        "format": "Format",
+        "formatDefault": "MP4 · H.264",
+        "length": "Długość",
+        "lengthRange": "{min}–{max} s każda",
+        "lengthMax": "Do {max} s każda",
+        "lengthMin": "Co najmniej {min} s każda",
+        "subtitles": "Napisy",
+        "placement": "Umiejscowienie",
+        "endCard": "Plansza końcowa",
+        "due": "Termin montażu: {date}"
+      },
+      "notes": {
+        "title": "Uwagi do montażu od stratega"
+      },
+      "files": {
+        "title": "Pliki do tego zlecenia",
+        "claimFirst": "Zacznij montaż tego zlecenia, aby pobrać jego pliki.",
+        "extras": "Dodatkowe pliki twórcy",
+        "noExtras": "Brak dodatkowych plików.",
+        "kit": "Brand kit",
+        "noKit": "Brand kit jest pusty.",
+        "extraKind": {
+          "photo": "Zdjęcie",
+          "audio": "Dźwięk",
+          "video": "Wideo"
+        }
+      },
+      "kit": {
+        "kind": {
+          "music": "Muzyka",
+          "logo": "Logo",
+          "font": "Czcionka",
+          "end_card": "Plansza końcowa",
+          "other": "Inne"
+        }
+      },
+      "creator": {
+        "title": "Twórca"
+      },
+      "thread": {
+        "title": "Pytania",
+        "hint": "Zapytaj agencję o to zlecenie. Odpowie tutaj.",
+        "empty": "Nie ma jeszcze pytań.",
+        "former": "Były członek zespołu",
+        "removed": "Wiadomość usunięta",
+        "remove": "Usuń",
+        "label": "Twoje pytanie",
+        "send": "Wyślij",
+        "claimFirst": "Zacznij montaż tego zlecenia, aby zadać pytanie."
+      },
+      "settings": {
+        "title": "Ustawienia",
+        "subtitle": "Twoje własne ustawienia. Ustawieniami agencji zarządzają jej administratorzy.",
+        "account": "Twoje konto",
+        "display": "Język i wygląd",
+        "more": "Powiadomienia i bezpieczeństwo",
+        "twoFactorOn": "Logowanie dwuetapowe jest włączone",
+        "twoFactorOff": "Włącz logowanie dwuetapowe"
+      },
+      "errors": {
+        "alreadyTaken": "Inny montażysta wziął to zlecenie przed chwilą.",
+        "onHold": "To zlecenie jest wstrzymane, więc nie można go teraz wziąć.",
+        "notAnEditor": "Ta osoba nie jest montażystą tej agencji.",
+        "stale": "To zlecenie zmieniło się, odkąd je otworzyłeś. Odśwież i spróbuj ponownie.",
+        "notYourJob": "To zlecenie nie jest już Twoje.",
+        "limitReached": "To zlecenie osiągnęło limit wiadomości.",
+        "storage": "Usługa plików nie odpowiada w tej chwili. Spróbuj ponownie za chwilę.",
+        "tooLarge": "Ten plik jest za duży.",
+        "notFound": "To nie jest już dostępne.",
+        "tooFast": "Zbyt wiele żądań w krótkim czasie. Poczekaj chwilę i spróbuj ponownie.",
+        "generic": "Coś poszło nie tak. Spróbuj ponownie.",
+        "load": "Nie udało się tego wczytać."
+      }
     }
   },
   "validation": {

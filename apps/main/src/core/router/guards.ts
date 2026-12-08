@@ -351,6 +351,45 @@ export async function requireAccountDeletionEnabled(ctx: GuardContext): Promise<
   return { name: 'creator.dashboard' }
 }
 
+/**
+ * PL-7.1 (plan §3 "Web") — the editor wall on the web side. An `agency_editor` belongs to one agency and works only in the editor
+ * workspace (`layout: 'editor'`); every agency-shell route carries this guard, after `requireAuth` and `requireAgencyUser`.
+ *
+ *   - An editor at `/` (the agency home) lands on My jobs: that is the editor's home, after sign-in too (sign-in goes to `/`).
+ *   - An editor at any other agency address sees the plain "not available" page. Nothing of the agency page is fetched or drawn:
+ *     the guard runs before the page component loads.
+ *   - Everyone else falls through unchanged (admin, manager, staff, a creator with a membership).
+ *
+ * The API refuses an editor on every agency route on its own (`EditorWall`, the route sweep); this guard keeps the agency chrome
+ * from ever rendering for an editor. Pinned onto every agency-shell route by `agency-routes-agency-user-guard.spec.ts`.
+ */
+export async function requireNotEditor(ctx: GuardContext): Promise<GuardResult> {
+  const agencyStore = useAgencyStore()
+  if (agencyStore.currentRole !== 'agency_editor') {
+    return null
+  }
+  if (ctx.to.name === 'app.dashboard') {
+    return { name: 'editor.jobs' }
+  }
+  return { name: 'editor.not-available' }
+}
+
+/**
+ * PL-7.1 — the editor workspace is for editors only. Anyone else (admin, manager, staff, a creator) goes to the agency home, which
+ * sends a creator on to their own home through `requireAgencyUser`. Pinned onto every `layout: 'editor'` route by the architecture
+ * test, after `requireAuth`.
+ */
+export async function requireEditor(ctx: GuardContext): Promise<GuardResult> {
+  if (ctx.store.user === null) {
+    return { name: 'auth.sign-in' }
+  }
+  const agencyStore = useAgencyStore()
+  if (agencyStore.currentRole === 'agency_editor') {
+    return null
+  }
+  return { name: 'app.dashboard' }
+}
+
 export const guards: Record<
   | 'requireAuth'
   | 'requireGuest'
@@ -359,7 +398,9 @@ export const guards: Record<
   | 'requireAgencyAdmin'
   | 'requireOnboardingAccess'
   | 'requireAgencyUser'
-  | 'requireAccountDeletionEnabled',
+  | 'requireAccountDeletionEnabled'
+  | 'requireNotEditor'
+  | 'requireEditor',
   (ctx: GuardContext) => Promise<GuardResult>
 > = {
   requireAuth,
@@ -370,4 +411,6 @@ export const guards: Record<
   requireOnboardingAccess,
   requireAgencyUser,
   requireAccountDeletionEnabled,
+  requireNotEditor,
+  requireEditor,
 }

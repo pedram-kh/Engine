@@ -3245,6 +3245,198 @@
         "generic": "To nije uspjelo. Pokušajte ponovno.",
         "load": "Zahtjeve nije bilo moguće učitati."
       }
+    },
+    "editing": {
+      "tryAgain": "Pokušaj ponovno",
+      "creatorGone": "Bivši kreator",
+      "shell": {
+        "tag": "Montažer",
+        "menu": "Izbornik",
+        "offTitle": "Montaža videa nije uključena za tvoju agenciju",
+        "offBody": "Tvoja agencija još nije uključila montažu videa. I dalje možeš mijenjati svoje postavke ili se odjaviti."
+      },
+      "nav": {
+        "jobs": "Moji poslovi",
+        "pool": "Otvoreni poslovi",
+        "settings": "Postavke"
+      },
+      "notAvailable": {
+        "title": "Ova stranica nije dostupna",
+        "body": "Tvoj montažerski račun otvara samo tvoje poslove i otvorene poslove.",
+        "back": "Idi na Moje poslove"
+      },
+      "counts": {
+        "assigned": "Dodijeljeno meni",
+        "ready": "Spremno za montažu",
+        "changes": "Zatražene izmjene",
+        "dueWeek": "Rok ovaj tjedan"
+      },
+      "jobs": {
+        "greeting": {
+          "morning": "Dobro jutro, {name}",
+          "afternoon": "Dobar dan, {name}",
+          "evening": "Dobra večer, {name}"
+        },
+        "inProgress": "Poslovi u tijeku: {count}",
+        "browsePool": "Pregledaj otvorene poslove",
+        "title": "Dodijeljeno meni",
+        "subtitle": "Poslovi nastaju kad se odobri snimljeni materijal kreatora, s konačnom skriptom",
+        "search": "Pretraži poslove",
+        "stage": "Faza",
+        "col": {
+          "job": "Posao",
+          "market": "Tržište",
+          "stage": "Faza",
+          "due": "Rok"
+        },
+        "jobName": "{creator} — Skripta {number}",
+        "assigned": "Dodijeljeno tebi",
+        "claimed": "Preuzeto iz otvorenih poslova",
+        "empty": "Još nema poslova. Poslovi se pojavljuju ovdje kad se odobri materijal kreatora.",
+        "noMatch": "Nijedan posao ne odgovara ovoj pretrazi."
+      },
+      "state": {
+        "ready": "Spremno za montažu",
+        "editing": "U montaži",
+        "in_review": "Na pregledu",
+        "changes_requested": "Zatražene izmjene",
+        "approved": "Odobreno",
+        "on_hold": "Na čekanju",
+        "script_removed": "Skripta uklonjena"
+      },
+      "pool": {
+        "title": "Otvoreni poslovi",
+        "subtitle": "Nedodijeljeni poslovi koje može preuzeti bilo koji montažer",
+        "pageTitle": "Otvoreni poslovi",
+        "pageSubtitle": "Preuzmi posao da ga počneš montirati. Tada prelazi u Moje poslove.",
+        "open": "Otvoreno: {count}",
+        "claim": "Preuzmi",
+        "due": "Rok {date}",
+        "empty": "Nema otvorenih poslova. Novi poslovi pojavljuju se ovdje kad se odobri materijal.",
+        "viewAll": "Prikaži sve otvorene poslove"
+      },
+      "step": {
+        "brief": "Brief primljen",
+        "footage": "Materijal odobren",
+        "edit": "Montaža",
+        "upload": "Prijenos",
+        "review": "Pregled"
+      },
+      "job": {
+        "breadcrumb": "Gdje se nalaziš",
+        "back": "Natrag",
+        "steps": "Koraci ovog posla",
+        "start": "Počni montažu",
+        "giveBack": "Vrati",
+        "downloadAll": "Preuzmi sve · {size}",
+        "download": "Preuzmi",
+        "downloadClips": "Preuzmi isječke: {count}",
+        "play": "Reproduciraj {name}",
+        "cannotPlay": "Ovaj preglednik ne može reproducirati ovaj isječak. Preuzmi ga da ga pogledaš.",
+        "queueProgress": "Preuzeto {done} od {total}",
+        "queueHint": "Datoteke se preuzimaju jedna za drugom. Preglednik bi mogao jednom zatražiti dopuštenje za više preuzimanja.",
+        "queueStopped": "Preuzimanje je stalo nakon {done} od {total}. Pokušaj ponovno.",
+        "scriptChanged": "Skripta je promijenjena {date}. Ovdje vidiš novu verziju.",
+        "onHold": "Na čekanju: čeka se ponovno odobrenje materijala kreatora.",
+        "scriptRemoved": "Ova skripta uklonjena je iz briefa kreatora. Posao je na čekanju.",
+        "preview": "Gledaš posao iz otvorenih poslova. Počni montažu da preuzmeš njegove datoteke.",
+        "clips": "Isječci: {count}",
+        "adsToDeliver": "Oglasi za isporuku: {count}",
+        "scriptTitle": "Skripta i odobreni materijal",
+        "scriptSubtitle": "Odobrena skripta (verzija {version}) s isječcima odobrenima u pregledu materijala",
+        "language": "Jezik skripte",
+        "noScript": "Ova skripta nema blokova.",
+        "hook": "Hook {letter}",
+        "line": "Redak {number}",
+        "lineCta": "Redak {number} · poziv na radnju",
+        "broll": "B-roll {code}",
+        "ad": "Oglas {number}",
+        "allAds": "Svi oglasi",
+        "audio": "Zvuk",
+        "visual": "Slika",
+        "onScreen": "Na ekranu",
+        "said": "Što sam zapravo rekao",
+        "noClip": "Za ovaj dio nema odobrenog isječka.",
+        "missingTitle": "Ovaj posao nije dostupan",
+        "missingBody": "Možda je dodijeljen drugom montažeru ili više nije među otvorenim poslovima."
+      },
+      "spec": {
+        "title": "Što isporučiti",
+        "ads": "Oglasi za isporuku",
+        "adsValue": "{count}, jedan po hooku, sa zajedničkim glavnim dijelom",
+        "format": "Format",
+        "formatDefault": "MP4 · H.264",
+        "length": "Trajanje",
+        "lengthRange": "{min}–{max} s svaki",
+        "lengthMax": "Do {max} s svaki",
+        "lengthMin": "Najmanje {min} s svaki",
+        "subtitles": "Titlovi",
+        "placement": "Plasman",
+        "endCard": "Završna kartica",
+        "due": "Rok za montažu: {date}"
+      },
+      "notes": {
+        "title": "Bilješke za montažu od stratega"
+      },
+      "files": {
+        "title": "Datoteke za ovaj posao",
+        "claimFirst": "Počni montažu ovog posla da preuzmeš njegove datoteke.",
+        "extras": "Dodatne datoteke kreatora",
+        "noExtras": "Nema dodatnih datoteka.",
+        "kit": "Paket brenda",
+        "noKit": "Paket brenda je prazan.",
+        "extraKind": {
+          "photo": "Fotografija",
+          "audio": "Zvuk",
+          "video": "Video"
+        }
+      },
+      "kit": {
+        "kind": {
+          "music": "Glazba",
+          "logo": "Logotip",
+          "font": "Font",
+          "end_card": "Završna kartica",
+          "other": "Ostalo"
+        }
+      },
+      "creator": {
+        "title": "Kreator"
+      },
+      "thread": {
+        "title": "Pitanja",
+        "hint": "Pitaj agenciju o ovom poslu. Odgovaraju ovdje.",
+        "empty": "Još nema pitanja.",
+        "former": "Bivši član tima",
+        "removed": "Poruka uklonjena",
+        "remove": "Ukloni",
+        "label": "Tvoje pitanje",
+        "send": "Pošalji",
+        "claimFirst": "Počni montažu ovog posla da postaviš pitanje."
+      },
+      "settings": {
+        "title": "Postavke",
+        "subtitle": "Tvoje osobne postavke. Postavkama agencije upravljaju njezini administratori.",
+        "account": "Tvoj račun",
+        "display": "Jezik i izgled",
+        "more": "Obavijesti i sigurnost",
+        "twoFactorOn": "Prijava u dva koraka je uključena",
+        "twoFactorOff": "Uključi prijavu u dva koraka"
+      },
+      "errors": {
+        "alreadyTaken": "Drugi montažer upravo je preuzeo ovaj posao.",
+        "onHold": "Ovaj posao je na čekanju, pa ga trenutačno nije moguće preuzeti.",
+        "notAnEditor": "Ta osoba nije montažer ove agencije.",
+        "stale": "Ovaj posao promijenio se otkad si ga otvorio. Ponovno učitaj i pokušaj ponovno.",
+        "notYourJob": "Ovaj posao više nije tvoj.",
+        "limitReached": "Ovaj posao dosegnuo je ograničenje poruka.",
+        "storage": "Usluga za datoteke trenutačno ne odgovara. Pokušaj ponovno za trenutak.",
+        "tooLarge": "Ova datoteka je prevelika.",
+        "notFound": "Ovo više nije dostupno.",
+        "tooFast": "Previše zahtjeva u kratkom vremenu. Pričekaj trenutak i pokušaj ponovno.",
+        "generic": "Nešto je pošlo po zlu. Pokušaj ponovno.",
+        "load": "Ovo se nije moglo učitati."
+      }
     }
   },
   "validation": {

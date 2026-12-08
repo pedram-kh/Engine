@@ -3245,6 +3245,198 @@
         "generic": "Nepavyko. Bandykite dar kartą.",
         "load": "Nepavyko įkelti prašymų."
       }
+    },
+    "editing": {
+      "tryAgain": "Bandyti dar kartą",
+      "creatorGone": "Buvęs kūrėjas",
+      "shell": {
+        "tag": "Montuotojas",
+        "menu": "Meniu",
+        "offTitle": "Vaizdo montavimas jūsų agentūrai neįjungtas",
+        "offBody": "Jūsų agentūra dar neįjungė vaizdo montavimo. Vis tiek galite keisti savo nustatymus arba atsijungti."
+      },
+      "nav": {
+        "jobs": "Mano darbai",
+        "pool": "Atviras telkinys",
+        "settings": "Nustatymai"
+      },
+      "notAvailable": {
+        "title": "Šis puslapis nepasiekiamas",
+        "body": "Jūsų montuotojo paskyra atveria tik jūsų darbus ir atvirą telkinį.",
+        "back": "Eiti į Mano darbai"
+      },
+      "counts": {
+        "assigned": "Priskirta man",
+        "ready": "Paruošta montuoti",
+        "changes": "Prašoma pakeitimų",
+        "dueWeek": "Terminas šią savaitę"
+      },
+      "jobs": {
+        "greeting": {
+          "morning": "Labas rytas, {name}",
+          "afternoon": "Laba diena, {name}",
+          "evening": "Labas vakaras, {name}"
+        },
+        "inProgress": "Vykdomi darbai: {count}",
+        "browsePool": "Naršyti atvirą telkinį",
+        "title": "Priskirta man",
+        "subtitle": "Darbai sukuriami, kai patvirtinama kūrėjo filmuota medžiaga, su galutiniu scenarijumi",
+        "search": "Ieškoti darbų",
+        "stage": "Etapas",
+        "col": {
+          "job": "Darbas",
+          "market": "Rinka",
+          "stage": "Etapas",
+          "due": "Terminas"
+        },
+        "jobName": "{creator} — Scenarijus {number}",
+        "assigned": "Priskirta jums",
+        "claimed": "Paimta iš telkinio",
+        "empty": "Darbų dar nėra. Darbai atsiranda čia, kai patvirtinama kūrėjo filmuota medžiaga.",
+        "noMatch": "Pagal šią paiešką darbų nerasta."
+      },
+      "state": {
+        "ready": "Paruošta montuoti",
+        "editing": "Montuojama",
+        "in_review": "Peržiūrima",
+        "changes_requested": "Prašoma pakeitimų",
+        "approved": "Patvirtinta",
+        "on_hold": "Sustabdyta",
+        "script_removed": "Scenarijus pašalintas"
+      },
+      "pool": {
+        "title": "Atviras telkinys",
+        "subtitle": "Nepriskirti darbai, kuriuos gali paimti bet kuris montuotojas",
+        "pageTitle": "Atviras telkinys",
+        "pageSubtitle": "Paimkite darbą, kad pradėtumėte jį montuoti. Tada jis pereis į Mano darbai.",
+        "open": "Atvirų: {count}",
+        "claim": "Paimti",
+        "due": "Terminas {date}",
+        "empty": "Telkinys tuščias. Nauji darbai atsiranda čia, kai patvirtinama filmuota medžiaga.",
+        "viewAll": "Žiūrėti visus atvirus darbus"
+      },
+      "step": {
+        "brief": "Užduotis gauta",
+        "footage": "Medžiaga patvirtinta",
+        "edit": "Montavimas",
+        "upload": "Įkėlimas",
+        "review": "Peržiūra"
+      },
+      "job": {
+        "breadcrumb": "Kur esate",
+        "back": "Atgal",
+        "steps": "Šio darbo etapai",
+        "start": "Pradėti montuoti",
+        "giveBack": "Grąžinti",
+        "downloadAll": "Atsisiųsti viską · {size}",
+        "download": "Atsisiųsti",
+        "downloadClips": "Atsisiųsti klipus: {count}",
+        "play": "Leisti {name}",
+        "cannotPlay": "Ši naršyklė negali paleisti šio klipo. Atsisiųskite jį, kad peržiūrėtumėte.",
+        "queueProgress": "Atsisiųsta {done} iš {total}",
+        "queueHint": "Failai atsisiunčiami vienas po kito. Naršyklė gali vieną kartą paprašyti leisti kelis atsisiuntimus.",
+        "queueStopped": "Atsisiuntimai sustojo po {done} iš {total}. Bandykite dar kartą.",
+        "scriptChanged": "Scenarijus pakeistas {date}. Čia matote naują versiją.",
+        "onHold": "Sustabdyta: laukiama, kol kūrėjo filmuota medžiaga vėl bus patvirtinta.",
+        "scriptRemoved": "Šis scenarijus išimtas iš kūrėjo užduoties. Darbas sustabdytas.",
+        "preview": "Žiūrite darbą iš atviro telkinio. Pradėkite montuoti, kad atsisiųstumėte jo failus.",
+        "clips": "Klipai: {count}",
+        "adsToDeliver": "Pateiktinos reklamos: {count}",
+        "scriptTitle": "Scenarijus ir patvirtinta medžiaga",
+        "scriptSubtitle": "Patvirtintas scenarijus (versija {version}) su medžiagos peržiūroje patvirtintais klipais",
+        "language": "Scenarijaus kalba",
+        "noScript": "Šiame scenarijuje nėra blokų.",
+        "hook": "Kabliukas {letter}",
+        "line": "Eilutė {number}",
+        "lineCta": "Eilutė {number} · raginimas veikti",
+        "broll": "B-roll {code}",
+        "ad": "Reklama {number}",
+        "allAds": "Visos reklamos",
+        "audio": "Garsas",
+        "visual": "Vaizdas",
+        "onScreen": "Ekrane",
+        "said": "Ką iš tikrųjų pasakiau",
+        "noClip": "Šiai daliai nėra patvirtinto klipo.",
+        "missingTitle": "Šis darbas nepasiekiamas",
+        "missingBody": "Galbūt jis atiduotas kitam montuotojui arba jo nebėra telkinyje."
+      },
+      "spec": {
+        "title": "Ką pateikti",
+        "ads": "Pateiktinos reklamos",
+        "adsValue": "{count}, po vieną kiekvienam kabliukui, su bendra pagrindine dalimi",
+        "format": "Formatas",
+        "formatDefault": "MP4 · H.264",
+        "length": "Trukmė",
+        "lengthRange": "{min}–{max} s kiekviena",
+        "lengthMax": "Iki {max} s kiekviena",
+        "lengthMin": "Bent {min} s kiekviena",
+        "subtitles": "Subtitrai",
+        "placement": "Išdėstymas",
+        "endCard": "Pabaigos kortelė",
+        "due": "Montažų terminas: {date}"
+      },
+      "notes": {
+        "title": "Stratego montavimo pastabos"
+      },
+      "files": {
+        "title": "Šio darbo failai",
+        "claimFirst": "Pradėkite montuoti šį darbą, kad atsisiųstumėte jo failus.",
+        "extras": "Papildomi kūrėjo failai",
+        "noExtras": "Papildomų failų nėra.",
+        "kit": "Prekės ženklo rinkinys",
+        "noKit": "Prekės ženklo rinkinys tuščias.",
+        "extraKind": {
+          "photo": "Nuotrauka",
+          "audio": "Garsas",
+          "video": "Vaizdo įrašas"
+        }
+      },
+      "kit": {
+        "kind": {
+          "music": "Muzika",
+          "logo": "Logotipas",
+          "font": "Šriftas",
+          "end_card": "Pabaigos kortelė",
+          "other": "Kita"
+        }
+      },
+      "creator": {
+        "title": "Kūrėjas"
+      },
+      "thread": {
+        "title": "Klausimai",
+        "hint": "Klauskite agentūros apie šį darbą. Ji atsakys čia.",
+        "empty": "Klausimų dar nėra.",
+        "former": "Buvęs komandos narys",
+        "removed": "Žinutė pašalinta",
+        "remove": "Pašalinti",
+        "label": "Jūsų klausimas",
+        "send": "Siųsti",
+        "claimFirst": "Pradėkite montuoti šį darbą, kad galėtumėte užduoti klausimą."
+      },
+      "settings": {
+        "title": "Nustatymai",
+        "subtitle": "Jūsų asmeniniai nustatymai. Agentūros nustatymus tvarko jos administratoriai.",
+        "account": "Jūsų paskyra",
+        "display": "Kalba ir išvaizda",
+        "more": "Pranešimai ir sauga",
+        "twoFactorOn": "Dviejų žingsnių prisijungimas įjungtas",
+        "twoFactorOff": "Įjungti dviejų žingsnių prisijungimą"
+      },
+      "errors": {
+        "alreadyTaken": "Kitas montuotojas ką tik paėmė šį darbą.",
+        "onHold": "Šis darbas sustabdytas, todėl dabar jo paimti negalima.",
+        "notAnEditor": "Šis asmuo nėra šios agentūros montuotojas.",
+        "stale": "Šis darbas pasikeitė nuo tada, kai jį atidarėte. Įkelkite iš naujo ir bandykite dar kartą.",
+        "notYourJob": "Šis darbas nebėra jūsų.",
+        "limitReached": "Šis darbas pasiekė žinučių ribą.",
+        "storage": "Failų paslauga šiuo metu neatsako. Pabandykite po akimirkos.",
+        "tooLarge": "Šis failas per didelis.",
+        "notFound": "Tai nebepasiekiama.",
+        "tooFast": "Per daug užklausų per trumpą laiką. Palaukite akimirką ir bandykite dar kartą.",
+        "generic": "Kažkas nepavyko. Bandykite dar kartą.",
+        "load": "Nepavyko įkelti."
+      }
     }
   },
   "validation": {

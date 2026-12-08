@@ -3245,6 +3245,198 @@
         "generic": "Dan ma ħadimx. Erġa’ pprova.",
         "load": "It-talbiet ma setgħux jitgħabbew."
       }
+    },
+    "editing": {
+      "tryAgain": "Erġa' pprova",
+      "creatorGone": "Kreatur preċedenti",
+      "shell": {
+        "tag": "Editur",
+        "menu": "Menu",
+        "offTitle": "L-editjar tal-vidjo mhuwiex mixgħul għall-aġenzija tiegħek",
+        "offBody": "L-aġenzija tiegħek għadha ma xegħlitx l-editjar tal-vidjo. Xorta tista' tibdel is-settings tiegħek jew toħroġ."
+      },
+      "nav": {
+        "jobs": "Ix-xogħlijiet tiegħi",
+        "pool": "Pool miftuħ",
+        "settings": "Settings"
+      },
+      "notAvailable": {
+        "title": "Din il-paġna mhix disponibbli",
+        "body": "Il-kont tal-editur tiegħek jiftaħ biss ix-xogħlijiet tiegħek u l-pool miftuħ.",
+        "back": "Mur għal Ix-xogħlijiet tiegħi"
+      },
+      "counts": {
+        "assigned": "Assenjati lili",
+        "ready": "Lesti għall-editjar",
+        "changes": "Bidliet mitluba",
+        "dueWeek": "Dovuti din il-ġimgħa"
+      },
+      "jobs": {
+        "greeting": {
+          "morning": "Bonġu, {name}",
+          "afternoon": "Wara nofsinhar it-tajjeb, {name}",
+          "evening": "Bonswa, {name}"
+        },
+        "inProgress": "Xogħlijiet għaddejjin: {count}",
+        "browsePool": "Ara l-pool miftuħ",
+        "title": "Assenjati lili",
+        "subtitle": "Ix-xogħlijiet isiru meta l-footage ta' kreatur jiġi approvat, bl-iskript finali",
+        "search": "Fittex xogħlijiet",
+        "stage": "Stadju",
+        "col": {
+          "job": "Xogħol",
+          "market": "Suq",
+          "stage": "Stadju",
+          "due": "Skadenza"
+        },
+        "jobName": "{creator} — Skript {number}",
+        "assigned": "Assenjat lilek",
+        "claimed": "Meħud mill-pool",
+        "empty": "Għad m'hemm l-ebda xogħol. Ix-xogħlijiet jidhru hawn meta l-footage ta' kreatur jiġi approvat.",
+        "noMatch": "L-ebda xogħol ma jaqbel ma' din it-tfittxija."
+      },
+      "state": {
+        "ready": "Lest għall-editjar",
+        "editing": "Qed jiġi editjat",
+        "in_review": "Taħt reviżjoni",
+        "changes_requested": "Bidliet mitluba",
+        "approved": "Approvat",
+        "on_hold": "Sospiż",
+        "script_removed": "Skript imneħħi"
+      },
+      "pool": {
+        "title": "Pool miftuħ",
+        "subtitle": "Xogħlijiet mhux assenjati li kwalunkwe editur jista' jieħu",
+        "pageTitle": "Pool miftuħ",
+        "pageSubtitle": "Ħu xogħol biex tibda teditjah. Imbagħad jgħaddi għal Ix-xogħlijiet tiegħi.",
+        "open": "Miftuħa: {count}",
+        "claim": "Ħu",
+        "due": "Skadenza {date}",
+        "empty": "Il-pool huwa vojt. Xogħlijiet ġodda jidhru hawn meta l-footage jiġi approvat.",
+        "viewAll": "Ara x-xogħlijiet miftuħa kollha"
+      },
+      "step": {
+        "brief": "Brief riċevut",
+        "footage": "Footage approvat",
+        "edit": "Editjar",
+        "upload": "Tellgħa",
+        "review": "Reviżjoni"
+      },
+      "job": {
+        "breadcrumb": "Fejn tinsab",
+        "back": "Lura",
+        "steps": "Il-passi ta' dan ix-xogħol",
+        "start": "Ibda editja",
+        "giveBack": "Irritorna",
+        "downloadAll": "Niżżel kollox · {size}",
+        "download": "Niżżel",
+        "downloadClips": "Niżżel il-clips: {count}",
+        "play": "Ħaddem {name}",
+        "cannotPlay": "Dan il-browser ma jistax iħaddem din il-clip. Niżżilha biex tarha.",
+        "queueProgress": "Imniżżla {done} minn {total}",
+        "queueHint": "Il-fajls jitniżżlu wieħed wara l-ieħor. Il-browser tiegħek jista' jitolbok darba biex tippermetti bosta downloads.",
+        "queueStopped": "Id-downloads waqfu wara {done} minn {total}. Erġa' pprova.",
+        "scriptChanged": "L-iskript inbidel fil-{date}. Dak li qed tara hawn huwa l-verżjoni l-ġdida.",
+        "onHold": "Sospiż: qed nistennew li l-footage tal-kreatur jerġa' jiġi approvat.",
+        "scriptRemoved": "Dan l-iskript tneħħa mill-brief tal-kreatur. Ix-xogħol huwa sospiż.",
+        "preview": "Qed tħares lejn xogħol fil-pool miftuħ. Ibda editja biex tniżżel il-fajls tiegħu.",
+        "clips": "Clips: {count}",
+        "adsToDeliver": "Reklami li għandhom jitwasslu: {count}",
+        "scriptTitle": "Skript u footage approvat",
+        "scriptSubtitle": "L-iskript approvat (verżjoni {version}) bil-clips approvati fir-reviżjoni tal-footage",
+        "language": "Lingwa tal-iskript",
+        "noScript": "Dan l-iskript m'għandux blokki.",
+        "hook": "Hook {letter}",
+        "line": "Linja {number}",
+        "lineCta": "Linja {number} · sejħa għall-azzjoni",
+        "broll": "B-roll {code}",
+        "ad": "Reklam {number}",
+        "allAds": "Ir-reklami kollha",
+        "audio": "Awdjo",
+        "visual": "Viżiv",
+        "onScreen": "Fuq l-iskrin",
+        "said": "Dak li fil-fatt għidt",
+        "noClip": "M'hemm l-ebda clip approvata għal din il-parti.",
+        "missingTitle": "Dan ix-xogħol mhuwiex disponibbli",
+        "missingBody": "Seta' ngħata lil editur ieħor, jew m'għadux fil-pool."
+      },
+      "spec": {
+        "title": "X'għandek twassal",
+        "ads": "Reklami li għandhom jitwasslu",
+        "adsValue": "{count}, wieħed għal kull hook, bil-korp komuni",
+        "format": "Format",
+        "formatDefault": "MP4 · H.264",
+        "length": "Tul",
+        "lengthRange": "{min}–{max} s kull wieħed",
+        "lengthMax": "Sa {max} s kull wieħed",
+        "lengthMin": "Mill-inqas {min} s kull wieħed",
+        "subtitles": "Sottotitoli",
+        "placement": "Pożizzjonament",
+        "endCard": "Kard tat-tmiem",
+        "due": "Edits dovuti: {date}"
+      },
+      "notes": {
+        "title": "Noti tal-editjar mill-istrateġista"
+      },
+      "files": {
+        "title": "Fajls għal dan ix-xogħol",
+        "claimFirst": "Ibda editja dan ix-xogħol biex tniżżel il-fajls tiegħu.",
+        "extras": "Fajls żejda tal-kreatur",
+        "noExtras": "L-ebda fajl żejjed.",
+        "kit": "Brand kit",
+        "noKit": "Il-brand kit huwa vojt.",
+        "extraKind": {
+          "photo": "Ritratt",
+          "audio": "Awdjo",
+          "video": "Vidjo"
+        }
+      },
+      "kit": {
+        "kind": {
+          "music": "Mużika",
+          "logo": "Logo",
+          "font": "Font",
+          "end_card": "Kard tat-tmiem",
+          "other": "Oħrajn"
+        }
+      },
+      "creator": {
+        "title": "Kreatur"
+      },
+      "thread": {
+        "title": "Mistoqsijiet",
+        "hint": "Staqsi lill-aġenzija dwar dan ix-xogħol. Huma jwieġbu hawn.",
+        "empty": "Għad m'hemm l-ebda mistoqsija.",
+        "former": "Membru preċedenti tat-tim",
+        "removed": "Messaġġ imneħħi",
+        "remove": "Neħħi",
+        "label": "Il-mistoqsija tiegħek",
+        "send": "Ibgħat",
+        "claimFirst": "Ibda editja dan ix-xogħol biex tagħmel mistoqsija."
+      },
+      "settings": {
+        "title": "Settings",
+        "subtitle": "Is-settings tiegħek. Is-settings tal-aġenzija huma ġestiti mill-amministraturi tagħha.",
+        "account": "Il-kont tiegħek",
+        "display": "Lingwa u dehra",
+        "more": "Notifiki u sigurtà",
+        "twoFactorOn": "Id-dħul f'żewġ passi huwa mixgħul",
+        "twoFactorOff": "Ixgħel id-dħul f'żewġ passi"
+      },
+      "errors": {
+        "alreadyTaken": "Editur ieħor ħa dan ix-xogħol ftit ilu.",
+        "onHold": "Dan ix-xogħol huwa sospiż, għalhekk ma jistax jittieħed bħalissa.",
+        "notAnEditor": "Dik il-persuna mhijiex editur ta' din l-aġenzija.",
+        "stale": "Dan ix-xogħol inbidel minn meta ftaħtu. Erġa' tella' l-paġna u pprova mill-ġdid.",
+        "notYourJob": "Dan ix-xogħol m'għadux tiegħek.",
+        "limitReached": "Dan ix-xogħol laħaq il-limitu ta' messaġġi tiegħu.",
+        "storage": "Is-servizz tal-fajls mhux qed iwieġeb bħalissa. Erġa' pprova ftit wara.",
+        "tooLarge": "Dan il-fajl huwa kbir wisq.",
+        "notFound": "Dan m'għadux disponibbli.",
+        "tooFast": "Wisq talbiet fi żmien qasir. Stenna ftit u erġa' pprova.",
+        "generic": "Xi ħaġa marret ħażin. Erġa' pprova.",
+        "load": "Dan ma setax jintella'."
+      }
     }
   },
   "validation": {

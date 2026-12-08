@@ -12,6 +12,8 @@
  *   - 'creator'         → CreatorDashboardLayout (creator post-submit
  *                         shell — top bar + user menu, no sidebar);
  *                         Sprint 3 Chunk 3 sub-step 2.
+ *   - 'editor'          → EditorLayout (the video editor's own workspace,
+ *                         PL-7.1; walled off from the agency shell)
  *   - default ('app')   → bare v-app (catch-all for Sprint 0 stubs)
  *
  * Chunk 2: AgencyLayout added. ThemeToggle removed from the bare v-app
@@ -28,6 +30,7 @@ import { computed, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
 
 import AgencyLayout from '@/modules/agency/layouts/AgencyLayout.vue'
+import EditorLayout from '@/modules/agency/layouts/EditorLayout.vue'
 import AuthLayout from '@/modules/auth/layouts/AuthLayout.vue'
 import CreatorDashboardLayout from '@/modules/creators/layouts/CreatorDashboardLayout.vue'
 import ImpersonationBanner from '@/modules/impersonation/components/ImpersonationBanner.vue'
@@ -44,7 +47,7 @@ onMounted(() => {
   void impersonationStore.hydrate()
 })
 
-const layout = computed<'auth' | 'agency' | 'onboarding' | 'creator' | 'error' | 'app'>(
+const layout = computed<'auth' | 'agency' | 'onboarding' | 'creator' | 'error' | 'app' | 'editor'>(
   () => route.meta.layout ?? 'app',
 )
 </script>
@@ -60,6 +63,9 @@ const layout = computed<'auth' | 'agency' | 'onboarding' | 'creator' | 'error' |
   <AgencyLayout v-else-if="layout === 'agency'">
     <router-view />
   </AgencyLayout>
+  <EditorLayout v-else-if="layout === 'editor'">
+    <router-view />
+  </EditorLayout>
   <OnboardingLayout v-else-if="layout === 'onboarding'">
     <router-view />
   </OnboardingLayout>

@@ -3245,6 +3245,198 @@
         "generic": "Non ha funzionato. Riprova.",
         "load": "Non è stato possibile caricare le richieste."
       }
+    },
+    "editing": {
+      "tryAgain": "Riprova",
+      "creatorGone": "Ex creator",
+      "shell": {
+        "tag": "Editor",
+        "menu": "Menu",
+        "offTitle": "Il montaggio video non è attivo per la tua agenzia",
+        "offBody": "La tua agenzia non ha ancora attivato il montaggio video. Puoi comunque modificare le tue impostazioni o uscire."
+      },
+      "nav": {
+        "jobs": "I miei lavori",
+        "pool": "Pool aperto",
+        "settings": "Impostazioni"
+      },
+      "notAvailable": {
+        "title": "Questa pagina non è disponibile",
+        "body": "Il tuo account editor apre solo i tuoi lavori e il pool aperto.",
+        "back": "Vai a I miei lavori"
+      },
+      "counts": {
+        "assigned": "Assegnati a me",
+        "ready": "Pronti da montare",
+        "changes": "Modifiche richieste",
+        "dueWeek": "In scadenza questa settimana"
+      },
+      "jobs": {
+        "greeting": {
+          "morning": "Buongiorno, {name}",
+          "afternoon": "Buon pomeriggio, {name}",
+          "evening": "Buonasera, {name}"
+        },
+        "inProgress": "Lavori in corso: {count}",
+        "browsePool": "Sfoglia il pool aperto",
+        "title": "Assegnati a me",
+        "subtitle": "I lavori vengono creati quando il girato di un creator è approvato, con lo script finale",
+        "search": "Cerca lavori",
+        "stage": "Fase",
+        "col": {
+          "job": "Lavoro",
+          "market": "Mercato",
+          "stage": "Fase",
+          "due": "Scadenza"
+        },
+        "jobName": "{creator} — Script {number}",
+        "assigned": "Assegnato a te",
+        "claimed": "Preso dal pool",
+        "empty": "Ancora nessun lavoro. I lavori compaiono qui quando il girato di un creator viene approvato.",
+        "noMatch": "Nessun lavoro corrisponde a questa ricerca."
+      },
+      "state": {
+        "ready": "Pronto da montare",
+        "editing": "In montaggio",
+        "in_review": "In revisione",
+        "changes_requested": "Modifiche richieste",
+        "approved": "Approvato",
+        "on_hold": "In attesa",
+        "script_removed": "Script rimosso"
+      },
+      "pool": {
+        "title": "Pool aperto",
+        "subtitle": "Lavori non assegnati che qualsiasi editor può prendere",
+        "pageTitle": "Pool aperto",
+        "pageSubtitle": "Prendi un lavoro per iniziare a montarlo. Poi passa in I miei lavori.",
+        "open": "Aperti: {count}",
+        "claim": "Prendi",
+        "due": "Scadenza {date}",
+        "empty": "Il pool è vuoto. I nuovi lavori compaiono qui quando il girato viene approvato.",
+        "viewAll": "Vedi tutti i lavori aperti"
+      },
+      "step": {
+        "brief": "Brief ricevuto",
+        "footage": "Girato approvato",
+        "edit": "Montaggio",
+        "upload": "Caricamento",
+        "review": "Revisione"
+      },
+      "job": {
+        "breadcrumb": "Dove ti trovi",
+        "back": "Indietro",
+        "steps": "Fasi di questo lavoro",
+        "start": "Inizia il montaggio",
+        "giveBack": "Restituisci",
+        "downloadAll": "Scarica tutto · {size}",
+        "download": "Scarica",
+        "downloadClips": "Scarica clip: {count}",
+        "play": "Riproduci {name}",
+        "cannotPlay": "Questo browser non può riprodurre questa clip. Scaricala per guardarla.",
+        "queueProgress": "Scaricati {done} di {total}",
+        "queueHint": "I file si scaricano uno dopo l'altro. Il browser potrebbe chiederti una volta di consentire più download.",
+        "queueStopped": "I download si sono fermati dopo {done} di {total}. Riprova.",
+        "scriptChanged": "Lo script è cambiato il {date}. Quella che vedi qui è la nuova versione.",
+        "onHold": "In attesa: si aspetta che il girato del creator venga approvato di nuovo.",
+        "scriptRemoved": "Questo script è stato tolto dal brief del creator. Il lavoro è in attesa.",
+        "preview": "Stai guardando un lavoro del pool aperto. Inizia il montaggio per scaricarne i file.",
+        "clips": "Clip: {count}",
+        "adsToDeliver": "Annunci da consegnare: {count}",
+        "scriptTitle": "Script e girato approvato",
+        "scriptSubtitle": "Lo script approvato (versione {version}) con le clip approvate nella revisione del girato",
+        "language": "Lingua dello script",
+        "noScript": "Questo script non ha blocchi.",
+        "hook": "Hook {letter}",
+        "line": "Riga {number}",
+        "lineCta": "Riga {number} · invito all'azione",
+        "broll": "B-roll {code}",
+        "ad": "Annuncio {number}",
+        "allAds": "Tutti gli annunci",
+        "audio": "Audio",
+        "visual": "Video",
+        "onScreen": "A schermo",
+        "said": "Cosa ho detto davvero",
+        "noClip": "Nessuna clip approvata per questa parte.",
+        "missingTitle": "Questo lavoro non è disponibile",
+        "missingBody": "Potrebbe essere stato dato a un altro editor, oppure non è più nel pool."
+      },
+      "spec": {
+        "title": "Cosa consegnare",
+        "ads": "Annunci da consegnare",
+        "adsValue": "{count}, uno per hook, con il corpo comune",
+        "format": "Formato",
+        "formatDefault": "MP4 · H.264",
+        "length": "Durata",
+        "lengthRange": "{min}–{max} s ciascuno",
+        "lengthMax": "Fino a {max} s ciascuno",
+        "lengthMin": "Almeno {min} s ciascuno",
+        "subtitles": "Sottotitoli",
+        "placement": "Posizionamento",
+        "endCard": "Schermata finale",
+        "due": "Montaggi entro: {date}"
+      },
+      "notes": {
+        "title": "Note di montaggio dello stratega"
+      },
+      "files": {
+        "title": "File di questo lavoro",
+        "claimFirst": "Inizia il montaggio di questo lavoro per scaricarne i file.",
+        "extras": "File extra del creator",
+        "noExtras": "Nessun file extra.",
+        "kit": "Brand kit",
+        "noKit": "Il brand kit è vuoto.",
+        "extraKind": {
+          "photo": "Foto",
+          "audio": "Audio",
+          "video": "Video"
+        }
+      },
+      "kit": {
+        "kind": {
+          "music": "Musica",
+          "logo": "Logo",
+          "font": "Font",
+          "end_card": "Schermata finale",
+          "other": "Altro"
+        }
+      },
+      "creator": {
+        "title": "Creator"
+      },
+      "thread": {
+        "title": "Domande",
+        "hint": "Fai domande all'agenzia su questo lavoro. Risponderà qui.",
+        "empty": "Ancora nessuna domanda.",
+        "former": "Un ex membro del team",
+        "removed": "Messaggio rimosso",
+        "remove": "Rimuovi",
+        "label": "La tua domanda",
+        "send": "Invia",
+        "claimFirst": "Inizia il montaggio di questo lavoro per fare una domanda."
+      },
+      "settings": {
+        "title": "Impostazioni",
+        "subtitle": "Le tue impostazioni personali. Quelle dell'agenzia sono gestite dai suoi amministratori.",
+        "account": "Il tuo account",
+        "display": "Lingua e aspetto",
+        "more": "Notifiche e sicurezza",
+        "twoFactorOn": "L'accesso in due passaggi è attivo",
+        "twoFactorOff": "Attiva l'accesso in due passaggi"
+      },
+      "errors": {
+        "alreadyTaken": "Un altro editor ha preso questo lavoro un attimo fa.",
+        "onHold": "Questo lavoro è in attesa, quindi non può essere preso ora.",
+        "notAnEditor": "Questa persona non è un editor di questa agenzia.",
+        "stale": "Questo lavoro è cambiato da quando l'hai aperto. Ricarica e riprova.",
+        "notYourJob": "Questo lavoro non è più tuo.",
+        "limitReached": "Questo lavoro ha raggiunto il limite di messaggi.",
+        "storage": "Il servizio file non risponde al momento. Riprova tra poco.",
+        "tooLarge": "Questo file è troppo grande.",
+        "notFound": "Non è più disponibile.",
+        "tooFast": "Troppe richieste in poco tempo. Attendi un momento e riprova.",
+        "generic": "Qualcosa è andato storto. Riprova.",
+        "load": "Impossibile caricare questo contenuto."
+      }
     }
   },
   "validation": {

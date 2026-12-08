@@ -3245,6 +3245,198 @@
         "generic": "Det gick inte. Försök igen.",
         "load": "Förfrågningarna kunde inte läsas in."
       }
+    },
+    "editing": {
+      "tryAgain": "Försök igen",
+      "creatorGone": "Tidigare kreatör",
+      "shell": {
+        "tag": "Redigerare",
+        "menu": "Meny",
+        "offTitle": "Videoredigering är inte aktiverat för din byrå",
+        "offBody": "Din byrå har inte aktiverat videoredigering ännu. Du kan fortfarande ändra dina egna inställningar eller logga ut."
+      },
+      "nav": {
+        "jobs": "Mina jobb",
+        "pool": "Öppen pool",
+        "settings": "Inställningar"
+      },
+      "notAvailable": {
+        "title": "Den här sidan är inte tillgänglig",
+        "body": "Ditt redigerarkonto öppnar bara dina jobb och den öppna poolen.",
+        "back": "Gå till Mina jobb"
+      },
+      "counts": {
+        "assigned": "Tilldelade mig",
+        "ready": "Redo att redigera",
+        "changes": "Ändringar begärda",
+        "dueWeek": "Klart denna vecka"
+      },
+      "jobs": {
+        "greeting": {
+          "morning": "God morgon, {name}",
+          "afternoon": "God eftermiddag, {name}",
+          "evening": "God kväll, {name}"
+        },
+        "inProgress": "Pågående jobb: {count}",
+        "browsePool": "Bläddra i öppen pool",
+        "title": "Tilldelade mig",
+        "subtitle": "Jobb skapas när en kreatörs material godkänns, med det slutliga manuset",
+        "search": "Sök jobb",
+        "stage": "Steg",
+        "col": {
+          "job": "Jobb",
+          "market": "Marknad",
+          "stage": "Steg",
+          "due": "Deadline"
+        },
+        "jobName": "{creator} — Manus {number}",
+        "assigned": "Tilldelat dig",
+        "claimed": "Taget från poolen",
+        "empty": "Inga jobb ännu. Jobb visas här när en kreatörs material godkänns.",
+        "noMatch": "Inget jobb matchar sökningen."
+      },
+      "state": {
+        "ready": "Redo att redigera",
+        "editing": "Redigeras",
+        "in_review": "Granskas",
+        "changes_requested": "Ändringar begärda",
+        "approved": "Godkänt",
+        "on_hold": "Pausat",
+        "script_removed": "Manus borttaget"
+      },
+      "pool": {
+        "title": "Öppen pool",
+        "subtitle": "Otilldelade jobb som vilken redigerare som helst kan ta",
+        "pageTitle": "Öppen pool",
+        "pageSubtitle": "Ta ett jobb för att börja redigera det. Det flyttas sedan till Mina jobb.",
+        "open": "Öppna: {count}",
+        "claim": "Ta jobbet",
+        "due": "Deadline {date}",
+        "empty": "Poolen är tom. Nya jobb visas här när material godkänns.",
+        "viewAll": "Visa alla öppna jobb"
+      },
+      "step": {
+        "brief": "Brief mottagen",
+        "footage": "Material godkänt",
+        "edit": "Redigering",
+        "upload": "Uppladdning",
+        "review": "Granskning"
+      },
+      "job": {
+        "breadcrumb": "Var du är",
+        "back": "Tillbaka",
+        "steps": "Steg i det här jobbet",
+        "start": "Börja redigera",
+        "giveBack": "Lämna tillbaka",
+        "downloadAll": "Ladda ner allt · {size}",
+        "download": "Ladda ner",
+        "downloadClips": "Ladda ner klipp: {count}",
+        "play": "Spela upp {name}",
+        "cannotPlay": "Den här webbläsaren kan inte spela upp klippet. Ladda ner det för att titta.",
+        "queueProgress": "Nedladdat {done} av {total}",
+        "queueHint": "Filerna laddas ner en i taget. Webbläsaren kan fråga en gång om att tillåta flera nedladdningar.",
+        "queueStopped": "Nedladdningarna stoppade efter {done} av {total}. Försök igen.",
+        "scriptChanged": "Manuset ändrades {date}. Det du ser här är den nya versionen.",
+        "onHold": "Pausat: väntar på att kreatörens material godkänns igen.",
+        "scriptRemoved": "Det här manuset togs bort från kreatörens brief. Jobbet är pausat.",
+        "preview": "Du tittar på ett jobb i den öppna poolen. Börja redigera för att ladda ner filerna.",
+        "clips": "Klipp: {count}",
+        "adsToDeliver": "Annonser att leverera: {count}",
+        "scriptTitle": "Manus och godkänt material",
+        "scriptSubtitle": "Det godkända manuset (version {version}) med klippen som godkändes i materialgranskningen",
+        "language": "Manusets språk",
+        "noScript": "Det här manuset har inga block.",
+        "hook": "Hook {letter}",
+        "line": "Replik {number}",
+        "lineCta": "Replik {number} · uppmaning till handling",
+        "broll": "B-roll {code}",
+        "ad": "Annons {number}",
+        "allAds": "Alla annonser",
+        "audio": "Ljud",
+        "visual": "Bild",
+        "onScreen": "På skärmen",
+        "said": "Det jag faktiskt sa",
+        "noClip": "Inget godkänt klipp för den här delen.",
+        "missingTitle": "Det här jobbet är inte tillgängligt",
+        "missingBody": "Det kan ha getts till en annan redigerare, eller så finns det inte längre i poolen."
+      },
+      "spec": {
+        "title": "Vad som ska levereras",
+        "ads": "Annonser att leverera",
+        "adsValue": "{count}, en per hook, med den gemensamma delen",
+        "format": "Format",
+        "formatDefault": "MP4 · H.264",
+        "length": "Längd",
+        "lengthRange": "{min}–{max} s vardera",
+        "lengthMax": "Upp till {max} s vardera",
+        "lengthMin": "Minst {min} s vardera",
+        "subtitles": "Undertexter",
+        "placement": "Placering",
+        "endCard": "Slutskylt",
+        "due": "Redigering klar senast: {date}"
+      },
+      "notes": {
+        "title": "Redigeringsanteckningar från strategen"
+      },
+      "files": {
+        "title": "Filer för det här jobbet",
+        "claimFirst": "Börja redigera jobbet för att ladda ner filerna.",
+        "extras": "Kreatörens extrafiler",
+        "noExtras": "Inga extrafiler.",
+        "kit": "Varumärkeskit",
+        "noKit": "Varumärkeskitet är tomt.",
+        "extraKind": {
+          "photo": "Foto",
+          "audio": "Ljud",
+          "video": "Video"
+        }
+      },
+      "kit": {
+        "kind": {
+          "music": "Musik",
+          "logo": "Logotyp",
+          "font": "Typsnitt",
+          "end_card": "Slutskylt",
+          "other": "Övrigt"
+        }
+      },
+      "creator": {
+        "title": "Kreatör"
+      },
+      "thread": {
+        "title": "Frågor",
+        "hint": "Fråga byrån om det här jobbet. De svarar här.",
+        "empty": "Inga frågor ännu.",
+        "former": "En tidigare teammedlem",
+        "removed": "Meddelandet togs bort",
+        "remove": "Ta bort",
+        "label": "Din fråga",
+        "send": "Skicka",
+        "claimFirst": "Börja redigera jobbet för att ställa en fråga."
+      },
+      "settings": {
+        "title": "Inställningar",
+        "subtitle": "Dina egna inställningar. Byråns inställningar hanteras av dess administratörer.",
+        "account": "Ditt konto",
+        "display": "Språk och utseende",
+        "more": "Aviseringar och säkerhet",
+        "twoFactorOn": "Tvåstegsinloggning är på",
+        "twoFactorOff": "Slå på tvåstegsinloggning"
+      },
+      "errors": {
+        "alreadyTaken": "En annan redigerare tog det här jobbet för en stund sedan.",
+        "onHold": "Jobbet är pausat och kan inte tas just nu.",
+        "notAnEditor": "Den personen är inte redigerare på den här byrån.",
+        "stale": "Jobbet har ändrats sedan du öppnade det. Ladda om och försök igen.",
+        "notYourJob": "Det här jobbet är inte längre ditt.",
+        "limitReached": "Jobbet har nått sin gräns för meddelanden.",
+        "storage": "Filtjänsten svarar inte just nu. Försök igen om en stund.",
+        "tooLarge": "Filen är för stor.",
+        "notFound": "Det här är inte längre tillgängligt.",
+        "tooFast": "För många förfrågningar på kort tid. Vänta en stund och försök igen.",
+        "generic": "Något gick fel. Försök igen.",
+        "load": "Det gick inte att läsa in."
+      }
     }
   },
   "validation": {

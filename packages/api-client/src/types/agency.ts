@@ -855,7 +855,8 @@ export interface AgencyAvailabilityListResponse {
 // Agency invitations
 // ---------------------------------------------------------------------------
 
-export type AgencyRole = 'agency_admin' | 'agency_manager' | 'agency_staff'
+/** PL-7.1: `agency_editor` is the walled-off video editor (one agency per account, editing routes only). */
+export type AgencyRole = 'agency_admin' | 'agency_manager' | 'agency_staff' | 'agency_editor'
 
 export type AgencyInvitationStatus = 'pending' | 'accepted' | 'expired'
 

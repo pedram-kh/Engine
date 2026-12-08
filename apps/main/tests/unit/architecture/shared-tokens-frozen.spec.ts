@@ -194,7 +194,9 @@ const FROZEN_FILES: ReadonlyArray<readonly [string, string]> = [
     'apps/main/src/plugins/vuetify.ts',
     '0e8eaf666812909c49427a6b0ee2a5f28d0362044912bc9e658160dd4a52cc94',
   ],
-  ['apps/main/src/App.vue', '8fc4e1731b11b8a481d65d087d9710f2b3330b6ac3d1892dbb72a4e859f7611e'],
+  // Re-pinned in PL-7.1 (2026-12-08): App.vue gains the 'editor' layout branch (EditorLayout, the video editor's own shell).
+  // No token, theme or style change; the other branches are byte-identical.
+  ['apps/main/src/App.vue', 'bd264576e73eb94a92ce1595f0fc619be12576a2422b4a5fbab57bde447d2fa6'],
   [
     'apps/main/src/composables/useTheme.ts',
     '54135e7a10ebe3cb1eb772a85be9ccfb941287895b3505d1dbc14b15cb36ec39',

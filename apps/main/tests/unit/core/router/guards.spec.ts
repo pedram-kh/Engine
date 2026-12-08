@@ -46,6 +46,8 @@ import {
   requireOnboardingAccess,
   requireAgencyUser,
   requireAccountDeletionEnabled,
+  requireNotEditor,
+  requireEditor,
   guards,
   type AuthStore,
   type GuardContext,
@@ -516,6 +518,100 @@ describe('requireAccountDeletionEnabled (AH-104b-del B4)', () => {
 
   it('is registered in the guards registry', () => {
     expect(guards.requireAccountDeletionEnabled).toBe(requireAccountDeletionEnabled)
+  })
+})
+
+// PL-7.1 (plan §3 "Web") — the editor wall on the web side. One value per case; each "refused" case has its positive control.
+describe('requireNotEditor', () => {
+  function asRole(role: string | null): void {
+    vi.mocked(useAgencyStore).mockReturnValue({
+      isAdmin: role === 'agency_admin',
+      currentRole: role,
+      memberships: role === null ? [] : [{ agency_id: '01HQ', agency_name: 'Acme', role }],
+    } as unknown as ReturnType<typeof useAgencyStore>)
+  }
+
+  it('sends an editor at any agency address to the plain "not available" page', async () => {
+    asRole('agency_editor')
+    const store = makeStore({ user: makeUser({ user_type: 'agency_user' }) })
+    const result = await requireNotEditor(makeCtx(store, makeRoute('brands.list', '/brands')))
+    expect(result).toEqual({ name: 'editor.not-available' })
+  })
+
+  it('sends an editor at "/" (the agency home, where sign-in lands) to My jobs', async () => {
+    asRole('agency_editor')
+    const store = makeStore({ user: makeUser({ user_type: 'agency_user' }) })
+    const result = await requireNotEditor(makeCtx(store, makeRoute('app.dashboard', '/')))
+    expect(result).toEqual({ name: 'editor.jobs' })
+  })
+
+  it.each(['agency_admin', 'agency_manager', 'agency_staff'])(
+    'lets a %s through (positive control)',
+    async (role) => {
+      asRole(role)
+      const store = makeStore({ user: makeUser({ user_type: 'agency_user' }) })
+      expect(await requireNotEditor(makeCtx(store, makeRoute('brands.list', '/brands')))).toBeNull()
+      expect(await requireNotEditor(makeCtx(store, makeRoute('app.dashboard', '/')))).toBeNull()
+    },
+  )
+
+  it('lets a user with no membership through (requireAgencyUser decides for them)', async () => {
+    asRole(null)
+    const store = makeStore({ user: makeUser({ user_type: 'agency_user' }) })
+    expect(await requireNotEditor(makeCtx(store, makeRoute('brands.list', '/brands')))).toBeNull()
+  })
+
+  it('is registered in the guards registry', () => {
+    expect(guards.requireNotEditor).toBe(requireNotEditor)
+  })
+})
+
+describe('requireEditor', () => {
+  function asRole(role: string | null): void {
+    vi.mocked(useAgencyStore).mockReturnValue({
+      isAdmin: role === 'agency_admin',
+      currentRole: role,
+      memberships: role === null ? [] : [{ agency_id: '01HQ', agency_name: 'Acme', role }],
+    } as unknown as ReturnType<typeof useAgencyStore>)
+  }
+
+  it('lets an editor in', async () => {
+    asRole('agency_editor')
+    const store = makeStore({ user: makeUser({ user_type: 'agency_user' }) })
+    expect(await requireEditor(makeCtx(store, makeRoute('editor.jobs', '/editor/jobs')))).toBeNull()
+  })
+
+  it.each(['agency_admin', 'agency_manager', 'agency_staff'])(
+    'sends a %s to the agency home',
+    async (role) => {
+      asRole(role)
+      const store = makeStore({ user: makeUser({ user_type: 'agency_user' }) })
+      expect(await requireEditor(makeCtx(store, makeRoute('editor.jobs', '/editor/jobs')))).toEqual(
+        {
+          name: 'app.dashboard',
+        },
+      )
+    },
+  )
+
+  it('sends a creator with no membership to the agency home (which sends them on to their own)', async () => {
+    asRole(null)
+    const store = makeStore({ user: makeUser({ user_type: 'creator' }) })
+    expect(await requireEditor(makeCtx(store, makeRoute('editor.jobs', '/editor/jobs')))).toEqual({
+      name: 'app.dashboard',
+    })
+  })
+
+  it('falls through to sign-in when no user is signed in (defensive)', async () => {
+    asRole('agency_editor')
+    const store = makeStore({ user: null })
+    expect(await requireEditor(makeCtx(store, makeRoute('editor.jobs', '/editor/jobs')))).toEqual({
+      name: 'auth.sign-in',
+    })
+  })
+
+  it('is registered in the guards registry', () => {
+    expect(guards.requireEditor).toBe(requireEditor)
   })
 })
 

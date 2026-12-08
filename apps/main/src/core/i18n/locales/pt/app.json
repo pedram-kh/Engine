@@ -3245,6 +3245,198 @@
         "generic": "Não funcionou. Tente novamente.",
         "load": "Não foi possível carregar os pedidos."
       }
+    },
+    "editing": {
+      "tryAgain": "Tentar novamente",
+      "creatorGone": "Antigo criador",
+      "shell": {
+        "tag": "Editor",
+        "menu": "Menu",
+        "offTitle": "A edição de vídeo não está ativada para a sua agência",
+        "offBody": "A sua agência ainda não ativou a edição de vídeo. Pode alterar as suas definições ou terminar sessão."
+      },
+      "nav": {
+        "jobs": "Os meus trabalhos",
+        "pool": "Bolsa aberta",
+        "settings": "Definições"
+      },
+      "notAvailable": {
+        "title": "Esta página não está disponível",
+        "body": "A sua conta de editor só abre os seus trabalhos e a bolsa aberta.",
+        "back": "Ir para Os meus trabalhos"
+      },
+      "counts": {
+        "assigned": "Atribuídos a mim",
+        "ready": "Prontos para editar",
+        "changes": "Alterações pedidas",
+        "dueWeek": "Prazo esta semana"
+      },
+      "jobs": {
+        "greeting": {
+          "morning": "Bom dia, {name}",
+          "afternoon": "Boa tarde, {name}",
+          "evening": "Boa noite, {name}"
+        },
+        "inProgress": "Trabalhos em curso: {count}",
+        "browsePool": "Ver bolsa aberta",
+        "title": "Atribuídos a mim",
+        "subtitle": "Os trabalhos são criados quando as filmagens de um criador são aprovadas, com o guião final",
+        "search": "Pesquisar trabalhos",
+        "stage": "Fase",
+        "col": {
+          "job": "Trabalho",
+          "market": "Mercado",
+          "stage": "Fase",
+          "due": "Prazo"
+        },
+        "jobName": "{creator} — Guião {number}",
+        "assigned": "Atribuído a si",
+        "claimed": "Retirado da bolsa",
+        "empty": "Ainda não há trabalhos. Aparecem aqui quando as filmagens de um criador são aprovadas.",
+        "noMatch": "Nenhum trabalho corresponde a esta pesquisa."
+      },
+      "state": {
+        "ready": "Pronto para editar",
+        "editing": "Em edição",
+        "in_review": "Em revisão",
+        "changes_requested": "Alterações pedidas",
+        "approved": "Aprovado",
+        "on_hold": "Em pausa",
+        "script_removed": "Guião removido"
+      },
+      "pool": {
+        "title": "Bolsa aberta",
+        "subtitle": "Trabalhos sem atribuição que qualquer editor pode assumir",
+        "pageTitle": "Bolsa aberta",
+        "pageSubtitle": "Assuma um trabalho para começar a editá-lo. Depois passa para Os meus trabalhos.",
+        "open": "Abertos: {count}",
+        "claim": "Assumir",
+        "due": "Prazo {date}",
+        "empty": "A bolsa está vazia. Novos trabalhos aparecem aqui quando as filmagens são aprovadas.",
+        "viewAll": "Ver todos os trabalhos abertos"
+      },
+      "step": {
+        "brief": "Briefing recebido",
+        "footage": "Filmagens aprovadas",
+        "edit": "Edição",
+        "upload": "Carregamento",
+        "review": "Revisão"
+      },
+      "job": {
+        "breadcrumb": "Onde está",
+        "back": "Voltar",
+        "steps": "Etapas deste trabalho",
+        "start": "Começar a editar",
+        "giveBack": "Devolver",
+        "downloadAll": "Descarregar tudo · {size}",
+        "download": "Descarregar",
+        "downloadClips": "Descarregar clipes: {count}",
+        "play": "Reproduzir {name}",
+        "cannotPlay": "Este navegador não consegue reproduzir este clipe. Descarregue-o para o ver.",
+        "queueProgress": "Descarregados {done} de {total}",
+        "queueHint": "Os ficheiros são descarregados um a seguir ao outro. O navegador pode pedir uma vez para permitir várias transferências.",
+        "queueStopped": "As transferências pararam após {done} de {total}. Tente novamente.",
+        "scriptChanged": "O guião mudou em {date}. O que vê aqui é a nova versão.",
+        "onHold": "Em pausa: a aguardar que as filmagens do criador sejam aprovadas de novo.",
+        "scriptRemoved": "Este guião foi retirado do briefing do criador. O trabalho está em pausa.",
+        "preview": "Está a ver um trabalho da bolsa aberta. Comece a editar para descarregar os ficheiros.",
+        "clips": "Clipes: {count}",
+        "adsToDeliver": "Anúncios a entregar: {count}",
+        "scriptTitle": "Guião e filmagens aprovadas",
+        "scriptSubtitle": "O guião aprovado (versão {version}) com os clipes aprovados na revisão de filmagens",
+        "language": "Idioma do guião",
+        "noScript": "Este guião não tem blocos.",
+        "hook": "Hook {letter}",
+        "line": "Linha {number}",
+        "lineCta": "Linha {number} · chamada à ação",
+        "broll": "B-roll {code}",
+        "ad": "Anúncio {number}",
+        "allAds": "Todos os anúncios",
+        "audio": "Áudio",
+        "visual": "Visual",
+        "onScreen": "No ecrã",
+        "said": "O que eu disse realmente",
+        "noClip": "Não há clipe aprovado para esta parte.",
+        "missingTitle": "Este trabalho não está disponível",
+        "missingBody": "Pode ter sido entregue a outro editor ou já não está na bolsa."
+      },
+      "spec": {
+        "title": "O que entregar",
+        "ads": "Anúncios a entregar",
+        "adsValue": "{count}, um por hook, com o corpo comum",
+        "format": "Formato",
+        "formatDefault": "MP4 · H.264",
+        "length": "Duração",
+        "lengthRange": "{min}–{max} s cada",
+        "lengthMax": "Até {max} s cada",
+        "lengthMin": "Pelo menos {min} s cada",
+        "subtitles": "Legendas",
+        "placement": "Posicionamento",
+        "endCard": "Cartão final",
+        "due": "Prazo da edição: {date}"
+      },
+      "notes": {
+        "title": "Notas de edição do estratega"
+      },
+      "files": {
+        "title": "Ficheiros deste trabalho",
+        "claimFirst": "Comece a editar este trabalho para descarregar os ficheiros.",
+        "extras": "Ficheiros extra do criador",
+        "noExtras": "Sem ficheiros extra.",
+        "kit": "Kit da marca",
+        "noKit": "O kit da marca está vazio.",
+        "extraKind": {
+          "photo": "Foto",
+          "audio": "Áudio",
+          "video": "Vídeo"
+        }
+      },
+      "kit": {
+        "kind": {
+          "music": "Música",
+          "logo": "Logótipo",
+          "font": "Tipo de letra",
+          "end_card": "Cartão final",
+          "other": "Outro"
+        }
+      },
+      "creator": {
+        "title": "Criador"
+      },
+      "thread": {
+        "title": "Perguntas",
+        "hint": "Pergunte à agência sobre este trabalho. A resposta aparece aqui.",
+        "empty": "Ainda não há perguntas.",
+        "former": "Um antigo membro da equipa",
+        "removed": "Mensagem removida",
+        "remove": "Remover",
+        "label": "A sua pergunta",
+        "send": "Enviar",
+        "claimFirst": "Comece a editar este trabalho para fazer uma pergunta."
+      },
+      "settings": {
+        "title": "Definições",
+        "subtitle": "As suas definições. As definições da agência são geridas pelos administradores.",
+        "account": "A sua conta",
+        "display": "Idioma e aspeto",
+        "more": "Notificações e segurança",
+        "twoFactorOn": "O início de sessão em dois passos está ativado",
+        "twoFactorOff": "Ativar o início de sessão em dois passos"
+      },
+      "errors": {
+        "alreadyTaken": "Outro editor assumiu este trabalho há instantes.",
+        "onHold": "Este trabalho está em pausa e não pode ser assumido agora.",
+        "notAnEditor": "Essa pessoa não é editor desta agência.",
+        "stale": "Este trabalho mudou desde que o abriu. Recarregue e tente novamente.",
+        "notYourJob": "Este trabalho já não é seu.",
+        "limitReached": "Este trabalho atingiu o limite de mensagens.",
+        "storage": "O serviço de ficheiros não está a responder. Tente novamente daqui a pouco.",
+        "tooLarge": "Este ficheiro é demasiado grande.",
+        "notFound": "Isto já não está disponível.",
+        "tooFast": "Demasiados pedidos em pouco tempo. Aguarde um momento e tente novamente.",
+        "generic": "Algo correu mal. Tente novamente.",
+        "load": "Não foi possível carregar isto."
+      }
     }
   },
   "validation": {

@@ -1,0 +1,351 @@
+<script setup lang="ts">
+/**
+ * PL-7.1 — My jobs (frame 01). The four counters (Assigned to me, Ready to edit, Changes requested, Due this week; the frame's "Agent
+ * flags" and "Client revisions" are not built: no agent, no client in PL-7), the editor's jobs (creator and script, brand and wave,
+ * market, stage, due date), search and a Stage filter, and the Open pool card with Claim. Left out by ruling: the "Deliverables"
+ * column (ads arrive in PL-7.2) and the Monthly deliverables card (PL-7.2).
+ */
+import { computed, onMounted, ref } from 'vue'
+import { useI18n } from 'vue-i18n'
+import { storeToRefs } from 'pinia'
+import type { EditingJobRow } from '@catalyst/api-client'
+
+import AgencyKpiCard from '@/modules/agency/components/AgencyKpiCard.vue'
+import AgencyFilterPill from '@/modules/agency/components/AgencyFilterPill.vue'
+import { useAgencyStore } from '@/core/stores/useAgencyStore'
+import { useAuthStore } from '@/modules/auth/stores/useAuthStore'
+import EditingBrandTile from '@/modules/editing/components/EditingBrandTile.vue'
+import EditingJobPill from '@/modules/editing/components/EditingJobPill.vue'
+import EditingPoolCard from '@/modules/editing/components/EditingPoolCard.vue'
+import { editingApi } from '@/modules/editing/api/editing.api'
+import { useEditorCounts } from '@/modules/editing/composables/useEditorCounts'
+import { JOB_STATES, formatDay, matchesSearch } from '@/modules/editing/jobView'
+
+const { t, locale } = useI18n()
+const agencyStore = useAgencyStore()
+const { user } = storeToRefs(useAuthStore())
+const { counts, load: loadCounts } = useEditorCounts()
+
+const jobs = ref<EditingJobRow[]>([])
+const state = ref<'loading' | 'ready' | 'error'>('loading')
+const search = ref('')
+const stage = ref<string | null>(null)
+
+const stageItems = computed(() =>
+  JOB_STATES.map((s) => ({ value: s, title: t(`app.editing.state.${s}`) })),
+)
+
+const visible = computed(() =>
+  jobs.value.filter(
+    (j) => matchesSearch(j, search.value) && (stage.value === null || j.state === stage.value),
+  ),
+)
+
+const inProgress = computed(
+  () => jobs.value.filter((j) => j.state !== 'approved' && !j.script_removed).length,
+)
+
+const greetingKey = computed(() => {
+  const h = new Date().getHours()
+  return h < 12 ? 'morning' : h < 18 ? 'afternoon' : 'evening'
+})
+
+const firstName = computed(() => (user.value?.attributes.name ?? '').split(/\s+/)[0] ?? '')
+
+async function load(): Promise<void> {
+  const agencyId = agencyStore.currentAgencyId
+  if (agencyId === null) return
+  state.value = 'loading'
+  try {
+    const [mine] = await Promise.all([editingApi.jobs(agencyId, 'mine'), loadCounts()])
+    jobs.value = mine
+    state.value = 'ready'
+  } catch {
+    state.value = 'error'
+  }
+}
+
+function sourceKey(j: EditingJobRow): string {
+  return j.assignment_source === 'claimed'
+    ? 'app.editing.jobs.claimed'
+    : 'app.editing.jobs.assigned'
+}
+
+onMounted(load)
+</script>
+
+<template>
+  <div class="editor-jobs" data-test="editor-jobs-page">
+    <header class="editor-jobs__head">
+      <div>
+        <h1 class="text-h5 mb-1" data-test="editor-jobs-title">
+          {{ t(`app.editing.jobs.greeting.${greetingKey}`, { name: firstName }) }}
+        </h1>
+        <p class="text-body-2 text-medium-emphasis mb-0">
+          {{ t('app.editing.jobs.inProgress', { count: inProgress }) }}
+        </p>
+      </div>
+      <v-btn
+        :to="{ name: 'editor.pool' }"
+        variant="outlined"
+        prepend-icon="mdi-inbox-outline"
+        class="text-none"
+        data-test="editor-browse-pool"
+      >
+        {{ t('app.editing.jobs.browsePool') }}
+      </v-btn>
+    </header>
+
+    <div class="editor-jobs__kpis">
+      <AgencyKpiCard
+        :label="t('app.editing.counts.assigned')"
+        :value="counts?.assigned_to_me ?? null"
+        :loading="counts === null && state === 'loading'"
+        data-test="editor-count-assigned"
+      />
+      <AgencyKpiCard
+        :label="t('app.editing.counts.ready')"
+        :value="counts?.ready_to_edit ?? null"
+        :loading="counts === null && state === 'loading'"
+        :to="{ name: 'editor.pool' }"
+        data-test="editor-count-ready"
+      />
+      <AgencyKpiCard
+        :label="t('app.editing.counts.changes')"
+        :value="counts?.changes_requested ?? null"
+        :loading="counts === null && state === 'loading'"
+        data-test="editor-count-changes"
+      />
+      <AgencyKpiCard
+        :label="t('app.editing.counts.dueWeek')"
+        :value="counts?.due_this_week ?? null"
+        :loading="counts === null && state === 'loading'"
+        data-test="editor-count-due"
+      />
+    </div>
+
+    <div class="editor-jobs__body">
+      <v-card class="editor-jobs__table" variant="outlined" data-test="editor-jobs-list">
+        <div class="editor-jobs__tablehead">
+          <div>
+            <h2 class="text-h6">{{ t('app.editing.jobs.title') }}</h2>
+            <p class="text-caption text-medium-emphasis mb-0">
+              {{ t('app.editing.jobs.subtitle') }}
+            </p>
+          </div>
+          <div class="editor-jobs__tools">
+            <v-text-field
+              v-model="search"
+              :placeholder="t('app.editing.jobs.search')"
+              :aria-label="t('app.editing.jobs.search')"
+              prepend-inner-icon="mdi-magnify"
+              density="compact"
+              variant="outlined"
+              hide-details
+              clearable
+              class="editor-jobs__search"
+              data-test="editor-jobs-search"
+            />
+            <AgencyFilterPill
+              v-model="stage"
+              :label="t('app.editing.jobs.stage')"
+              :items="stageItems"
+              data-test="editor-jobs-stage"
+            />
+          </div>
+        </div>
+
+        <div v-if="state === 'loading'" class="pa-4" data-test="editor-jobs-loading">
+          <v-skeleton-loader v-for="n in 3" :key="n" type="list-item-two-line" />
+        </div>
+        <div
+          v-else-if="state === 'error'"
+          class="pa-6 text-body-2"
+          role="alert"
+          data-test="editor-jobs-error"
+        >
+          {{ t('app.editing.errors.load') }}
+          <v-btn variant="text" size="small" class="text-none" @click="load">
+            {{ t('app.editing.tryAgain') }}
+          </v-btn>
+        </div>
+        <p
+          v-else-if="jobs.length === 0"
+          class="pa-6 text-body-2 text-medium-emphasis mb-0"
+          data-test="editor-jobs-empty"
+        >
+          {{ t('app.editing.jobs.empty') }}
+        </p>
+        <p
+          v-else-if="visible.length === 0"
+          class="pa-6 text-body-2 text-medium-emphasis mb-0"
+          data-test="editor-jobs-nomatch"
+        >
+          {{ t('app.editing.jobs.noMatch') }}
+        </p>
+        <div v-else role="table" :aria-label="t('app.editing.jobs.title')">
+          <div class="editor-jobs__row editor-jobs__row--head" role="row">
+            <span role="columnheader" class="text-overline">{{
+              t('app.editing.jobs.col.job')
+            }}</span>
+            <span role="columnheader" class="text-overline">{{
+              t('app.editing.jobs.col.market')
+            }}</span>
+            <span role="columnheader" class="text-overline">{{
+              t('app.editing.jobs.col.stage')
+            }}</span>
+            <span role="columnheader" class="text-overline">{{
+              t('app.editing.jobs.col.due')
+            }}</span>
+          </div>
+          <router-link
+            v-for="j in visible"
+            :key="j.id"
+            :to="{ name: 'editor.job', params: { jobUlid: j.id } }"
+            class="editor-jobs__row"
+            role="row"
+            :data-test="`editor-job-row-${j.id}`"
+          >
+            <span role="cell" class="editor-jobs__job">
+              <EditingBrandTile :name="j.brand?.name ?? null" :seed="j.brand?.id ?? j.id" />
+              <span>
+                <span class="d-block text-subtitle-2">
+                  {{
+                    t('app.editing.jobs.jobName', {
+                      creator: j.creator.name ?? t('app.editing.creatorGone'),
+                      number: j.script_number,
+                    })
+                  }}
+                </span>
+                <span class="d-block text-caption text-medium-emphasis">
+                  {{ [j.brand?.name, j.wave?.name].filter(Boolean).join(' · ') }}
+                </span>
+              </span>
+            </span>
+            <span role="cell">
+              <span v-if="j.creator.market" class="editor-jobs__market">{{
+                j.creator.market.code
+              }}</span>
+            </span>
+            <span role="cell"><EditingJobPill :job="j" /></span>
+            <span role="cell" class="editor-jobs__due">
+              <span class="d-block text-body-2">{{ formatDay(j.due_on, locale) ?? '—' }}</span>
+              <span class="d-block text-caption text-medium-emphasis">{{ t(sourceKey(j)) }}</span>
+            </span>
+            <v-icon icon="mdi-chevron-right" size="18" class="editor-jobs__chev" />
+          </router-link>
+        </div>
+      </v-card>
+
+      <aside class="editor-jobs__rail">
+        <EditingPoolCard :limit="3" @claimed="load" />
+      </aside>
+    </div>
+  </div>
+</template>
+
+<style scoped>
+.editor-jobs {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.editor-jobs__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.editor-jobs__kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+.editor-jobs__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 24px;
+  align-items: start;
+}
+.editor-jobs__tablehead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 20px 24px;
+}
+.editor-jobs__tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.editor-jobs__search {
+  width: 220px;
+}
+.editor-jobs__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 80px 170px 150px 18px;
+  align-items: center;
+  gap: 12px;
+  min-height: 68px;
+  padding: 12px 24px;
+  border-top: 1px solid rgba(var(--v-border-color), var(--v-border-opacity));
+  color: inherit;
+  text-decoration: none;
+}
+.editor-jobs__row--head {
+  min-height: 40px;
+  padding-top: 0;
+  padding-bottom: 0;
+  background: rgba(var(--v-theme-on-surface), 0.03);
+}
+.editor-jobs__row:not(.editor-jobs__row--head):hover {
+  background: rgba(var(--v-theme-on-surface), 0.04);
+}
+.editor-jobs__job {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+.editor-jobs__market {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 20px;
+  padding: 0 7px;
+  border-radius: 5px;
+  border: 1px solid rgba(var(--v-border-color), 0.4);
+}
+@media (max-width: 1100px) {
+  .editor-jobs__body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 700px) {
+  .editor-jobs__kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .editor-jobs__search {
+    width: 100%;
+  }
+  .editor-jobs__tools {
+    width: 100%;
+  }
+  .editor-jobs__row--head {
+    display: none;
+  }
+  .editor-jobs__row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding: 12px 16px;
+  }
+  .editor-jobs__job {
+    grid-column: 1 / -1;
+  }
+  .editor-jobs__chev {
+    display: none;
+  }
+}
+</style>

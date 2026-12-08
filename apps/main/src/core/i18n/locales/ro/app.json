@@ -3245,6 +3245,198 @@
         "generic": "Nu a mers. Încercați din nou.",
         "load": "Cererile nu au putut fi încărcate."
       }
+    },
+    "editing": {
+      "tryAgain": "Încearcă din nou",
+      "creatorGone": "Fost creator",
+      "shell": {
+        "tag": "Editor",
+        "menu": "Meniu",
+        "offTitle": "Editarea video nu este activată pentru agenția ta",
+        "offBody": "Agenția ta nu a activat încă editarea video. Poți totuși să-ți schimbi setările sau să te deconectezi."
+      },
+      "nav": {
+        "jobs": "Lucrările mele",
+        "pool": "Lucrări disponibile",
+        "settings": "Setări"
+      },
+      "notAvailable": {
+        "title": "Această pagină nu este disponibilă",
+        "body": "Contul tău de editor deschide doar lucrările tale și lucrările disponibile.",
+        "back": "Mergi la Lucrările mele"
+      },
+      "counts": {
+        "assigned": "Atribuite mie",
+        "ready": "Gata de editat",
+        "changes": "Modificări cerute",
+        "dueWeek": "Termen săptămâna aceasta"
+      },
+      "jobs": {
+        "greeting": {
+          "morning": "Bună dimineața, {name}",
+          "afternoon": "Bună ziua, {name}",
+          "evening": "Bună seara, {name}"
+        },
+        "inProgress": "Lucrări în curs: {count}",
+        "browsePool": "Vezi lucrările disponibile",
+        "title": "Atribuite mie",
+        "subtitle": "Lucrările se creează când filmările unui creator sunt aprobate, cu scenariul final",
+        "search": "Caută lucrări",
+        "stage": "Etapă",
+        "col": {
+          "job": "Lucrare",
+          "market": "Piață",
+          "stage": "Etapă",
+          "due": "Termen"
+        },
+        "jobName": "{creator} — Scenariul {number}",
+        "assigned": "Atribuită ție",
+        "claimed": "Preluată din lucrările disponibile",
+        "empty": "Nicio lucrare încă. Lucrările apar aici când filmările unui creator sunt aprobate.",
+        "noMatch": "Nicio lucrare nu corespunde căutării."
+      },
+      "state": {
+        "ready": "Gata de editat",
+        "editing": "În editare",
+        "in_review": "În revizuire",
+        "changes_requested": "Modificări cerute",
+        "approved": "Aprobată",
+        "on_hold": "În așteptare",
+        "script_removed": "Scenariu eliminat"
+      },
+      "pool": {
+        "title": "Lucrări disponibile",
+        "subtitle": "Lucrări neatribuite pe care le poate prelua orice editor",
+        "pageTitle": "Lucrări disponibile",
+        "pageSubtitle": "Preia o lucrare ca să începi editarea. Apoi trece la Lucrările mele.",
+        "open": "Disponibile: {count}",
+        "claim": "Preia",
+        "due": "Termen {date}",
+        "empty": "Nu există lucrări disponibile. Lucrările noi apar aici când filmările sunt aprobate.",
+        "viewAll": "Vezi toate lucrările disponibile"
+      },
+      "step": {
+        "brief": "Brief primit",
+        "footage": "Filmări aprobate",
+        "edit": "Editare",
+        "upload": "Încărcare",
+        "review": "Revizuire"
+      },
+      "job": {
+        "breadcrumb": "Unde te afli",
+        "back": "Înapoi",
+        "steps": "Pașii acestei lucrări",
+        "start": "Începe editarea",
+        "giveBack": "Renunță",
+        "downloadAll": "Descarcă tot · {size}",
+        "download": "Descarcă",
+        "downloadClips": "Descarcă clipurile: {count}",
+        "play": "Redă {name}",
+        "cannotPlay": "Acest browser nu poate reda clipul. Descarcă-l ca să-l vezi.",
+        "queueProgress": "Descărcate {done} din {total}",
+        "queueHint": "Fișierele se descarcă unul după altul. Browserul poate cere o dată permisiunea pentru mai multe descărcări.",
+        "queueStopped": "Descărcările s-au oprit după {done} din {total}. Încearcă din nou.",
+        "scriptChanged": "Scenariul s-a schimbat pe {date}. Ce vezi aici este versiunea nouă.",
+        "onHold": "În așteptare: se așteaptă o nouă aprobare a filmărilor creatorului.",
+        "scriptRemoved": "Acest scenariu a fost scos din brieful creatorului. Lucrarea este în așteptare.",
+        "preview": "Te uiți la o lucrare disponibilă. Începe editarea ca să-i descarci fișierele.",
+        "clips": "Clipuri: {count}",
+        "adsToDeliver": "Reclame de livrat: {count}",
+        "scriptTitle": "Scenariu și filmări aprobate",
+        "scriptSubtitle": "Scenariul aprobat (versiunea {version}) cu clipurile aprobate la revizuirea filmărilor",
+        "language": "Limba scenariului",
+        "noScript": "Acest scenariu nu are blocuri.",
+        "hook": "Hook {letter}",
+        "line": "Replica {number}",
+        "lineCta": "Replica {number} · îndemn la acțiune",
+        "broll": "B-roll {code}",
+        "ad": "Reclama {number}",
+        "allAds": "Toate reclamele",
+        "audio": "Audio",
+        "visual": "Vizual",
+        "onScreen": "Pe ecran",
+        "said": "Ce am spus de fapt",
+        "noClip": "Niciun clip aprobat pentru această parte.",
+        "missingTitle": "Această lucrare nu este disponibilă",
+        "missingBody": "Poate a fost dată altui editor sau nu mai este printre lucrările disponibile."
+      },
+      "spec": {
+        "title": "Ce trebuie livrat",
+        "ads": "Reclame de livrat",
+        "adsValue": "{count}, una pentru fiecare hook, cu corpul comun",
+        "format": "Format",
+        "formatDefault": "MP4 · H.264",
+        "length": "Durată",
+        "lengthRange": "{min}–{max} s fiecare",
+        "lengthMax": "Până la {max} s fiecare",
+        "lengthMin": "Cel puțin {min} s fiecare",
+        "subtitles": "Subtitrări",
+        "placement": "Plasare",
+        "endCard": "Card final",
+        "due": "Termen editare: {date}"
+      },
+      "notes": {
+        "title": "Note de editare de la strateg"
+      },
+      "files": {
+        "title": "Fișierele acestei lucrări",
+        "claimFirst": "Începe editarea acestei lucrări ca să-i descarci fișierele.",
+        "extras": "Fișiere suplimentare de la creator",
+        "noExtras": "Niciun fișier suplimentar.",
+        "kit": "Kit de brand",
+        "noKit": "Kitul de brand este gol.",
+        "extraKind": {
+          "photo": "Fotografie",
+          "audio": "Audio",
+          "video": "Video"
+        }
+      },
+      "kit": {
+        "kind": {
+          "music": "Muzică",
+          "logo": "Logo",
+          "font": "Font",
+          "end_card": "Card final",
+          "other": "Altele"
+        }
+      },
+      "creator": {
+        "title": "Creator"
+      },
+      "thread": {
+        "title": "Întrebări",
+        "hint": "Întreabă agenția despre această lucrare. Răspunsul apare aici.",
+        "empty": "Nicio întrebare încă.",
+        "former": "Un fost membru al echipei",
+        "removed": "Mesaj eliminat",
+        "remove": "Elimină",
+        "label": "Întrebarea ta",
+        "send": "Trimite",
+        "claimFirst": "Începe editarea acestei lucrări ca să pui o întrebare."
+      },
+      "settings": {
+        "title": "Setări",
+        "subtitle": "Setările tale. Setările agenției sunt gestionate de administratorii ei.",
+        "account": "Contul tău",
+        "display": "Limbă și aspect",
+        "more": "Notificări și securitate",
+        "twoFactorOn": "Autentificarea în doi pași este activată",
+        "twoFactorOff": "Activează autentificarea în doi pași"
+      },
+      "errors": {
+        "alreadyTaken": "Alt editor a preluat această lucrare chiar acum.",
+        "onHold": "Această lucrare este în așteptare, deci nu poate fi preluată acum.",
+        "notAnEditor": "Persoana respectivă nu este editor în această agenție.",
+        "stale": "Lucrarea s-a schimbat de când ai deschis-o. Reîncarcă și încearcă din nou.",
+        "notYourJob": "Această lucrare nu mai este a ta.",
+        "limitReached": "Această lucrare a atins limita de mesaje.",
+        "storage": "Serviciul de fișiere nu răspunde acum. Încearcă din nou peste câteva momente.",
+        "tooLarge": "Fișierul este prea mare.",
+        "notFound": "Nu mai este disponibil.",
+        "tooFast": "Prea multe cereri într-un timp scurt. Așteaptă puțin și încearcă din nou.",
+        "generic": "Ceva nu a mers bine. Încearcă din nou.",
+        "load": "Nu s-a putut încărca."
+      }
     }
   },
   "validation": {

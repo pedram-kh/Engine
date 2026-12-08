@@ -70,7 +70,8 @@ interface RouteShape {
 async function parseRoutes(): Promise<RouteShape[]> {
   const source = await fs.readFile(ROUTES_PATH, 'utf8')
   const records: RouteShape[] = []
-  const routeBlockPattern = /name:\s*'([a-zA-Z0-9._-]+)'[^]*?(?=(?:name:|\n\s*\]))/g
+  // Ends at the next `name:` or a route table's own closing `]` (column 0); PL-7.1: a wrapped guard list ends with an indented `]`.
+  const routeBlockPattern = /name:\s*'([a-zA-Z0-9._-]+)'[^]*?(?=(?:name:|\n\]))/g
 
   for (const match of source.matchAll(routeBlockPattern)) {
     const name = match[1] ?? ''
@@ -92,16 +93,18 @@ describe('agency routes — MFA guard registration (Sprint 3 Chunk 4 sub-step 5)
     expect(target, 'agency-users.list route record not found in routes.ts').toBeDefined()
   })
 
-  it('chains requireAuth → requireAgencyUser → requireMfaUnlessExempt → requireAgencyAdmin in that exact order', async () => {
+  it('chains requireAuth → requireAgencyUser → requireNotEditor → requireMfaUnlessExempt → requireAgencyAdmin in that exact order', async () => {
     const routes = await parseRoutes()
     const target = routes.find((r) => r.name === 'agency-users.list')
     // Sprint 6 Chunk 1 (D-7) inserted `requireAgencyUser` second — after auth
     // resolves a user, a creator is bounced before the MFA/admin checks can
     // leak anything about the page. The MFA → admin tail order is unchanged;
-    // AH-087 only swapped which MFA guard occupies that slot.
+    // AH-087 only swapped which MFA guard occupies that slot. PL-7.1 inserted `requireNotEditor` third: a video editor is sent to
+    // "not available" before any MFA prompt for a page that is never theirs.
     expect(target?.guards).toEqual([
       'requireAuth',
       'requireAgencyUser',
+      'requireNotEditor',
       'requireMfaUnlessExempt',
       'requireAgencyAdmin',
     ])

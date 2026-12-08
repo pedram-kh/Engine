@@ -3245,6 +3245,198 @@
         "generic": "Cela n’a pas fonctionné. Réessayez.",
         "load": "Les demandes n’ont pas pu être chargées."
       }
+    },
+    "editing": {
+      "tryAgain": "Réessayer",
+      "creatorGone": "Ancien créateur",
+      "shell": {
+        "tag": "Monteur",
+        "menu": "Menu",
+        "offTitle": "Le montage vidéo n'est pas activé pour ton agence",
+        "offBody": "Ton agence n'a pas encore activé le montage vidéo. Tu peux quand même modifier tes propres paramètres ou te déconnecter."
+      },
+      "nav": {
+        "jobs": "Mes missions",
+        "pool": "Missions ouvertes",
+        "settings": "Paramètres"
+      },
+      "notAvailable": {
+        "title": "Cette page n'est pas disponible",
+        "body": "Ton compte monteur donne accès uniquement à tes missions et aux missions ouvertes.",
+        "back": "Aller à Mes missions"
+      },
+      "counts": {
+        "assigned": "Qui me sont attribuées",
+        "ready": "Prêtes à monter",
+        "changes": "Modifications demandées",
+        "dueWeek": "À rendre cette semaine"
+      },
+      "jobs": {
+        "greeting": {
+          "morning": "Bonjour, {name}",
+          "afternoon": "Bon après-midi, {name}",
+          "evening": "Bonsoir, {name}"
+        },
+        "inProgress": "Missions en cours : {count}",
+        "browsePool": "Voir les missions ouvertes",
+        "title": "Qui me sont attribuées",
+        "subtitle": "Les missions sont créées quand les rushs d'un créateur sont validés, avec le script final",
+        "search": "Rechercher des missions",
+        "stage": "Étape",
+        "col": {
+          "job": "Mission",
+          "market": "Marché",
+          "stage": "Étape",
+          "due": "Échéance"
+        },
+        "jobName": "{creator} — Script {number}",
+        "assigned": "Attribuée à toi",
+        "claimed": "Prise dans les missions ouvertes",
+        "empty": "Aucune mission pour l'instant. Elles apparaissent ici quand les rushs d'un créateur sont validés.",
+        "noMatch": "Aucune mission ne correspond à cette recherche."
+      },
+      "state": {
+        "ready": "Prête à monter",
+        "editing": "En montage",
+        "in_review": "En relecture",
+        "changes_requested": "Modifications demandées",
+        "approved": "Validée",
+        "on_hold": "En pause",
+        "script_removed": "Script retiré"
+      },
+      "pool": {
+        "title": "Missions ouvertes",
+        "subtitle": "Missions non attribuées que tout monteur peut prendre",
+        "pageTitle": "Missions ouvertes",
+        "pageSubtitle": "Prends une mission pour commencer son montage. Elle passe alors dans Mes missions.",
+        "open": "Ouvertes : {count}",
+        "claim": "Prendre",
+        "due": "Échéance {date}",
+        "empty": "Aucune mission ouverte. Les nouvelles missions apparaissent ici quand des rushs sont validés.",
+        "viewAll": "Voir toutes les missions ouvertes"
+      },
+      "step": {
+        "brief": "Brief reçu",
+        "footage": "Rushs validés",
+        "edit": "Montage",
+        "upload": "Envoi",
+        "review": "Relecture"
+      },
+      "job": {
+        "breadcrumb": "Où tu es",
+        "back": "Retour",
+        "steps": "Étapes de cette mission",
+        "start": "Commencer le montage",
+        "giveBack": "Rendre",
+        "downloadAll": "Tout télécharger · {size}",
+        "download": "Télécharger",
+        "downloadClips": "Télécharger les clips : {count}",
+        "play": "Lire {name}",
+        "cannotPlay": "Ce navigateur ne peut pas lire ce clip. Télécharge-le pour le regarder.",
+        "queueProgress": "{done} sur {total} téléchargés",
+        "queueHint": "Les fichiers se téléchargent l'un après l'autre. Ton navigateur peut demander une fois d'autoriser plusieurs téléchargements.",
+        "queueStopped": "Les téléchargements se sont arrêtés après {done} sur {total}. Réessaie.",
+        "scriptChanged": "Le script a changé le {date}. Tu vois ici la nouvelle version.",
+        "onHold": "En pause : en attente d'une nouvelle validation des rushs du créateur.",
+        "scriptRemoved": "Ce script a été retiré du brief du créateur. La mission est en pause.",
+        "preview": "Tu consultes une mission ouverte. Commence le montage pour télécharger ses fichiers.",
+        "clips": "Clips : {count}",
+        "adsToDeliver": "Publicités à livrer : {count}",
+        "scriptTitle": "Script et rushs validés",
+        "scriptSubtitle": "Le script validé (version {version}) avec les clips validés lors de la relecture des rushs",
+        "language": "Langue du script",
+        "noScript": "Ce script ne contient aucun bloc.",
+        "hook": "Hook {letter}",
+        "line": "Ligne {number}",
+        "lineCta": "Ligne {number} · appel à l'action",
+        "broll": "B-roll {code}",
+        "ad": "Publicité {number}",
+        "allAds": "Toutes les publicités",
+        "audio": "Audio",
+        "visual": "Visuel",
+        "onScreen": "À l'écran",
+        "said": "Ce que j'ai vraiment dit",
+        "noClip": "Aucun clip validé pour cette partie.",
+        "missingTitle": "Cette mission n'est pas disponible",
+        "missingBody": "Elle a peut-être été confiée à un autre monteur, ou elle n'est plus dans les missions ouvertes."
+      },
+      "spec": {
+        "title": "À livrer",
+        "ads": "Publicités à livrer",
+        "adsValue": "{count}, une par hook, avec le corps commun",
+        "format": "Format",
+        "formatDefault": "MP4 · H.264",
+        "length": "Durée",
+        "lengthRange": "{min}–{max} s chacune",
+        "lengthMax": "Jusqu'à {max} s chacune",
+        "lengthMin": "Au moins {min} s chacune",
+        "subtitles": "Sous-titres",
+        "placement": "Emplacement",
+        "endCard": "Carton de fin",
+        "due": "Montages à rendre : {date}"
+      },
+      "notes": {
+        "title": "Notes de montage du stratège"
+      },
+      "files": {
+        "title": "Fichiers de cette mission",
+        "claimFirst": "Commence le montage de cette mission pour télécharger ses fichiers.",
+        "extras": "Fichiers supplémentaires du créateur",
+        "noExtras": "Aucun fichier supplémentaire.",
+        "kit": "Kit de marque",
+        "noKit": "Le kit de marque est vide.",
+        "extraKind": {
+          "photo": "Photo",
+          "audio": "Audio",
+          "video": "Vidéo"
+        }
+      },
+      "kit": {
+        "kind": {
+          "music": "Musique",
+          "logo": "Logo",
+          "font": "Police",
+          "end_card": "Carton de fin",
+          "other": "Autre"
+        }
+      },
+      "creator": {
+        "title": "Créateur"
+      },
+      "thread": {
+        "title": "Questions",
+        "hint": "Pose tes questions à l'agence sur cette mission. Elle répond ici.",
+        "empty": "Aucune question pour l'instant.",
+        "former": "Un ancien membre de l'équipe",
+        "removed": "Message supprimé",
+        "remove": "Supprimer",
+        "label": "Ta question",
+        "send": "Envoyer",
+        "claimFirst": "Commence le montage de cette mission pour poser une question."
+      },
+      "settings": {
+        "title": "Paramètres",
+        "subtitle": "Tes propres paramètres. Ceux de l'agence sont gérés par ses administrateurs.",
+        "account": "Ton compte",
+        "display": "Langue et apparence",
+        "more": "Notifications et sécurité",
+        "twoFactorOn": "La connexion en deux étapes est activée",
+        "twoFactorOff": "Activer la connexion en deux étapes"
+      },
+      "errors": {
+        "alreadyTaken": "Un autre monteur vient de prendre cette mission.",
+        "onHold": "Cette mission est en pause, elle ne peut donc pas être prise pour l'instant.",
+        "notAnEditor": "Cette personne n'est pas monteur dans cette agence.",
+        "stale": "Cette mission a changé depuis que tu l'as ouverte. Recharge la page et réessaie.",
+        "notYourJob": "Cette mission n'est plus la tienne.",
+        "limitReached": "Cette mission a atteint sa limite de messages.",
+        "storage": "Le service de fichiers ne répond pas pour le moment. Réessaie dans un instant.",
+        "tooLarge": "Ce fichier est trop volumineux.",
+        "notFound": "Ce contenu n'est plus disponible.",
+        "tooFast": "Trop de requêtes en peu de temps. Patiente un instant et réessaie.",
+        "generic": "Une erreur s'est produite. Réessaie.",
+        "load": "Impossible de charger ce contenu."
+      }
     }
   },
   "validation": {

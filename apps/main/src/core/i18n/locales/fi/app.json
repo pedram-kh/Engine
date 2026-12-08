@@ -3245,6 +3245,198 @@
         "generic": "Se ei onnistunut. Yritä uudelleen.",
         "load": "Pyyntöjä ei voitu ladata."
       }
+    },
+    "editing": {
+      "tryAgain": "Yritä uudelleen",
+      "creatorGone": "Entinen sisällöntuottaja",
+      "shell": {
+        "tag": "Editoija",
+        "menu": "Valikko",
+        "offTitle": "Videoeditointi ei ole käytössä toimistollasi",
+        "offBody": "Toimistosi ei ole vielä ottanut videoeditointia käyttöön. Voit silti muuttaa omia asetuksiasi tai kirjautua ulos."
+      },
+      "nav": {
+        "jobs": "Omat työt",
+        "pool": "Avoimet työt",
+        "settings": "Asetukset"
+      },
+      "notAvailable": {
+        "title": "Tämä sivu ei ole saatavilla",
+        "body": "Editoijan tilisi avaa vain omat työsi ja avoimet työt.",
+        "back": "Siirry omiin töihin"
+      },
+      "counts": {
+        "assigned": "Minulle osoitetut",
+        "ready": "Valmiina editoitavaksi",
+        "changes": "Muutoksia pyydetty",
+        "dueWeek": "Erääntyy tällä viikolla"
+      },
+      "jobs": {
+        "greeting": {
+          "morning": "Hyvää huomenta, {name}",
+          "afternoon": "Hyvää iltapäivää, {name}",
+          "evening": "Hyvää iltaa, {name}"
+        },
+        "inProgress": "Keskeneräiset työt: {count}",
+        "browsePool": "Selaa avoimia töitä",
+        "title": "Minulle osoitetut",
+        "subtitle": "Työt syntyvät, kun sisällöntuottajan materiaali hyväksytään, ja niissä on lopullinen käsikirjoitus",
+        "search": "Hae töitä",
+        "stage": "Vaihe",
+        "col": {
+          "job": "Työ",
+          "market": "Markkina",
+          "stage": "Vaihe",
+          "due": "Määräaika"
+        },
+        "jobName": "{creator} — käsikirjoitus {number}",
+        "assigned": "Osoitettu sinulle",
+        "claimed": "Otettu avoimista töistä",
+        "empty": "Ei vielä töitä. Työt näkyvät täällä, kun sisällöntuottajan materiaali hyväksytään.",
+        "noMatch": "Mikään työ ei vastaa hakua."
+      },
+      "state": {
+        "ready": "Valmiina editoitavaksi",
+        "editing": "Editoinnissa",
+        "in_review": "Tarkastettavana",
+        "changes_requested": "Muutoksia pyydetty",
+        "approved": "Hyväksytty",
+        "on_hold": "Odottaa",
+        "script_removed": "Käsikirjoitus poistettu"
+      },
+      "pool": {
+        "title": "Avoimet työt",
+        "subtitle": "Osoittamattomat työt, jotka kuka tahansa editoija voi ottaa",
+        "pageTitle": "Avoimet työt",
+        "pageSubtitle": "Ota työ aloittaaksesi sen editoinnin. Se siirtyy sitten omiin töihisi.",
+        "open": "Avoinna: {count}",
+        "claim": "Ota",
+        "due": "Määräaika {date}",
+        "empty": "Avoimia töitä ei ole. Uudet työt näkyvät täällä, kun materiaali hyväksytään.",
+        "viewAll": "Näytä kaikki avoimet työt"
+      },
+      "step": {
+        "brief": "Brief vastaanotettu",
+        "footage": "Materiaali hyväksytty",
+        "edit": "Editointi",
+        "upload": "Lataus",
+        "review": "Tarkastus"
+      },
+      "job": {
+        "breadcrumb": "Missä olet",
+        "back": "Takaisin",
+        "steps": "Tämän työn vaiheet",
+        "start": "Aloita editointi",
+        "giveBack": "Palauta",
+        "downloadAll": "Lataa kaikki · {size}",
+        "download": "Lataa",
+        "downloadClips": "Lataa klipit: {count}",
+        "play": "Toista {name}",
+        "cannotPlay": "Tämä selain ei voi toistaa tätä klippiä. Lataa se katsoaksesi.",
+        "queueProgress": "Ladattu {done}/{total}",
+        "queueHint": "Tiedostot latautuvat yksi kerrallaan. Selaimesi voi kysyä kerran luvan useaan lataukseen.",
+        "queueStopped": "Lataukset pysähtyivät, kun {done}/{total} oli ladattu. Yritä uudelleen.",
+        "scriptChanged": "Käsikirjoitus muuttui {date}. Näet tässä uuden version.",
+        "onHold": "Odottaa: sisällöntuottajan materiaali on hyväksyttävä uudelleen.",
+        "scriptRemoved": "Tämä käsikirjoitus poistettiin sisällöntuottajan briefistä. Työ odottaa.",
+        "preview": "Katselet avoimissa töissä olevaa työtä. Aloita editointi ladataksesi sen tiedostot.",
+        "clips": "Klipit: {count}",
+        "adsToDeliver": "Toimitettavat mainokset: {count}",
+        "scriptTitle": "Käsikirjoitus ja hyväksytty materiaali",
+        "scriptSubtitle": "Hyväksytty käsikirjoitus (versio {version}) ja materiaalin tarkastuksessa hyväksytyt klipit",
+        "language": "Käsikirjoituksen kieli",
+        "noScript": "Tässä käsikirjoituksessa ei ole lohkoja.",
+        "hook": "Hook {letter}",
+        "line": "Rivi {number}",
+        "lineCta": "Rivi {number} · toimintakehotus",
+        "broll": "B-roll {code}",
+        "ad": "Mainos {number}",
+        "allAds": "Kaikki mainokset",
+        "audio": "Ääni",
+        "visual": "Kuva",
+        "onScreen": "Ruudulla",
+        "said": "Mitä oikeasti sanoin",
+        "noClip": "Tälle osalle ei ole hyväksyttyä klippiä.",
+        "missingTitle": "Tämä työ ei ole saatavilla",
+        "missingBody": "Se on ehkä annettu toiselle editoijalle, tai se ei ole enää avoimissa töissä."
+      },
+      "spec": {
+        "title": "Mitä toimitetaan",
+        "ads": "Toimitettavat mainokset",
+        "adsValue": "{count}, yksi kutakin hookia kohden, yhteisellä runko-osalla",
+        "format": "Muoto",
+        "formatDefault": "MP4 · H.264",
+        "length": "Pituus",
+        "lengthRange": "{min}–{max} s kukin",
+        "lengthMax": "Enintään {max} s kukin",
+        "lengthMin": "Vähintään {min} s kukin",
+        "subtitles": "Tekstitys",
+        "placement": "Sijoittelu",
+        "endCard": "Loppukortti",
+        "due": "Editoinnin määräaika: {date}"
+      },
+      "notes": {
+        "title": "Strategin editointihuomiot"
+      },
+      "files": {
+        "title": "Tämän työn tiedostot",
+        "claimFirst": "Aloita tämän työn editointi ladataksesi sen tiedostot.",
+        "extras": "Sisällöntuottajan lisätiedostot",
+        "noExtras": "Ei lisätiedostoja.",
+        "kit": "Brändipaketti",
+        "noKit": "Brändipaketti on tyhjä.",
+        "extraKind": {
+          "photo": "Kuva",
+          "audio": "Ääni",
+          "video": "Video"
+        }
+      },
+      "kit": {
+        "kind": {
+          "music": "Musiikki",
+          "logo": "Logo",
+          "font": "Fontti",
+          "end_card": "Loppukortti",
+          "other": "Muu"
+        }
+      },
+      "creator": {
+        "title": "Sisällöntuottaja"
+      },
+      "thread": {
+        "title": "Kysymykset",
+        "hint": "Kysy toimistolta tästä työstä. He vastaavat täällä.",
+        "empty": "Ei vielä kysymyksiä.",
+        "former": "Entinen tiimin jäsen",
+        "removed": "Viesti poistettu",
+        "remove": "Poista",
+        "label": "Kysymyksesi",
+        "send": "Lähetä",
+        "claimFirst": "Aloita tämän työn editointi esittääksesi kysymyksen."
+      },
+      "settings": {
+        "title": "Asetukset",
+        "subtitle": "Omat asetuksesi. Toimiston asetuksia hallitsevat sen ylläpitäjät.",
+        "account": "Oma tili",
+        "display": "Kieli ja ulkoasu",
+        "more": "Ilmoitukset ja tietoturva",
+        "twoFactorOn": "Kaksivaiheinen kirjautuminen on käytössä",
+        "twoFactorOff": "Ota kaksivaiheinen kirjautuminen käyttöön"
+      },
+      "errors": {
+        "alreadyTaken": "Toinen editoija otti tämän työn juuri äsken.",
+        "onHold": "Tämä työ odottaa, joten sitä ei voi ottaa juuri nyt.",
+        "notAnEditor": "Tämä henkilö ei ole tämän toimiston editoija.",
+        "stale": "Tämä työ on muuttunut avaamisesi jälkeen. Lataa sivu uudelleen ja yritä uudelleen.",
+        "notYourJob": "Tämä työ ei ole enää sinun.",
+        "limitReached": "Tämän työn viestiraja on täynnä.",
+        "storage": "Tiedostopalvelu ei vastaa juuri nyt. Yritä hetken päästä uudelleen.",
+        "tooLarge": "Tämä tiedosto on liian suuri.",
+        "notFound": "Tämä ei ole enää saatavilla.",
+        "tooFast": "Liian monta pyyntöä lyhyessä ajassa. Odota hetki ja yritä uudelleen.",
+        "generic": "Jokin meni vikaan. Yritä uudelleen.",
+        "load": "Tätä ei voitu ladata."
+      }
     }
   },
   "validation": {

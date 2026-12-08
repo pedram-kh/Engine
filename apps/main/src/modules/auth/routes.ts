@@ -44,6 +44,8 @@ export type GuardName =
   | 'requireOnboardingAccess'
   | 'requireAgencyUser'
   | 'requireAccountDeletionEnabled'
+  | 'requireNotEditor'
+  | 'requireEditor'
 
 declare module 'vue-router' {
   interface RouteMeta {
@@ -58,8 +60,9 @@ declare module 'vue-router' {
      *                 post-submit creator shell. Sprint 3 Chunk 3 sub-step 8.
      * `'app'` routes use the bare v-app catch-all.
      * `'error'` is the terminal error layout.
+     * `'editor'` routes use `EditorLayout.vue` — the walled-off video editor's workspace (PL-7.1).
      */
-    layout?: 'auth' | 'agency' | 'onboarding' | 'creator' | 'app' | 'error'
+    layout?: 'auth' | 'agency' | 'onboarding' | 'creator' | 'app' | 'error' | 'editor'
     /**
      * AH-013 — when true, the layout drops its centered reading-width column and
      * renders the page full-width (the messaging two-pane / WhatsApp Web shell).
@@ -217,7 +220,7 @@ export const appRoutes: RouteRecordRaw[] = [
     path: '/',
     name: 'app.dashboard',
     component: () => import('@/modules/dashboard/pages/DashboardPage.vue'),
-    meta: { layout: 'agency', guards: ['requireAuth', 'requireAgencyUser'] },
+    meta: { layout: 'agency', guards: ['requireAuth', 'requireAgencyUser', 'requireNotEditor'] },
   },
 
   // ── Creator roster ("my creators") ─────────────────────────────────────────
@@ -228,7 +231,7 @@ export const appRoutes: RouteRecordRaw[] = [
     path: '/roster',
     name: 'roster.list',
     component: () => import('@/modules/roster/pages/CreatorRosterPage.vue'),
-    meta: { layout: 'agency', guards: ['requireAuth', 'requireAgencyUser'] },
+    meta: { layout: 'agency', guards: ['requireAuth', 'requireAgencyUser', 'requireNotEditor'] },
   },
 
   // Per-creator detail view (Sprint 6 Chunk 2a, D-2a-6 — the D-c5-4 reversal:
@@ -239,7 +242,7 @@ export const appRoutes: RouteRecordRaw[] = [
     path: '/roster/:ulid',
     name: 'roster.detail',
     component: () => import('@/modules/roster/pages/CreatorDetailPage.vue'),
-    meta: { layout: 'agency', guards: ['requireAuth', 'requireAgencyUser'] },
+    meta: { layout: 'agency', guards: ['requireAuth', 'requireAgencyUser', 'requireNotEditor'] },
   },
 
   // ── Relationship messaging (AH-010b; AH-013 two-pane) ──────────────────────
@@ -256,13 +259,16 @@ export const appRoutes: RouteRecordRaw[] = [
     path: '/messages',
     name: 'messages.inbox',
     component: () => import('@/modules/messaging/pages/AgencyMessagesPage.vue'),
-    meta: { layout: 'agency', guards: ['requireAuth', 'requireAgencyUser'] },
+    meta: { layout: 'agency', guards: ['requireAuth', 'requireAgencyUser', 'requireNotEditor'] },
     children: [
       {
         path: ':creatorUlid',
         name: 'messages.thread',
         component: () => import('@/modules/messaging/pages/AgencyRelationshipThreadPage.vue'),
-        meta: { layout: 'agency', guards: ['requireAuth', 'requireAgencyUser'] },
+        meta: {
+          layout: 'agency',
+          guards: ['requireAuth', 'requireAgencyUser', 'requireNotEditor'],
+        },
       },
       // AH-119: a campaign (assignment) conversation opened inside the unified inbox. Same shell,
       // same guard chain; it only ever resolves while `messages_v2_inbox` is on (the inbox row
@@ -271,7 +277,10 @@ export const appRoutes: RouteRecordRaw[] = [
         path: 'c/:campaignUlid/:assignmentUlid',
         name: 'messages.assignment-thread',
         component: () => import('@/modules/messaging/pages/AgencyAssignmentThreadPage.vue'),
-        meta: { layout: 'agency', guards: ['requireAuth', 'requireAgencyUser'] },
+        meta: {
+          layout: 'agency',
+          guards: ['requireAuth', 'requireAgencyUser', 'requireNotEditor'],
+        },
       },
     ],
   },
@@ -286,14 +295,14 @@ export const appRoutes: RouteRecordRaw[] = [
     path: '/discover',
     name: 'discover.list',
     component: () => import('@/modules/discover/pages/DiscoverPage.vue'),
-    meta: { layout: 'agency', guards: ['requireAuth', 'requireAgencyUser'] },
+    meta: { layout: 'agency', guards: ['requireAuth', 'requireAgencyUser', 'requireNotEditor'] },
   },
   // `:ulid` is the CREATOR ULID (a discovery card carries it as its `id`).
   {
     path: '/discover/:ulid',
     name: 'discover.detail',
     component: () => import('@/modules/discover/pages/DiscoverProfilePage.vue'),
-    meta: { layout: 'agency', guards: ['requireAuth', 'requireAgencyUser'] },
+    meta: { layout: 'agency', guards: ['requireAuth', 'requireAgencyUser', 'requireNotEditor'] },
   },
 
   // ── Brands ───────────────────────────────────────────────────────────────
@@ -301,39 +310,39 @@ export const appRoutes: RouteRecordRaw[] = [
     path: '/brands',
     name: 'brands.list',
     component: () => import('@/modules/brands/pages/BrandListPage.vue'),
-    meta: { layout: 'agency', guards: ['requireAuth', 'requireAgencyUser'] },
+    meta: { layout: 'agency', guards: ['requireAuth', 'requireAgencyUser', 'requireNotEditor'] },
   },
   {
     path: '/brands/new',
     name: 'brands.create',
     component: () => import('@/modules/brands/pages/BrandCreatePage.vue'),
-    meta: { layout: 'agency', guards: ['requireAuth', 'requireAgencyUser'] },
+    meta: { layout: 'agency', guards: ['requireAuth', 'requireAgencyUser', 'requireNotEditor'] },
   },
   {
     path: '/brands/:ulid',
     name: 'brands.detail',
     component: () => import('@/modules/brands/pages/BrandDetailPage.vue'),
-    meta: { layout: 'agency', guards: ['requireAuth', 'requireAgencyUser'] },
+    meta: { layout: 'agency', guards: ['requireAuth', 'requireAgencyUser', 'requireNotEditor'] },
   },
   // PL-6X.1 — the client's onboarding answers (Client files). The questionnaire e-mails and notifications lead here.
   {
     path: '/brands/:ulid/questionnaire',
     name: 'brands.questionnaire',
     component: () => import('@/modules/brands/pages/BrandQuestionnairePage.vue'),
-    meta: { layout: 'agency', guards: ['requireAuth', 'requireAgencyUser'] },
+    meta: { layout: 'agency', guards: ['requireAuth', 'requireAgencyUser', 'requireNotEditor'] },
   },
   {
     path: '/brands/:ulid/edit',
     name: 'brands.edit',
     component: () => import('@/modules/brands/pages/BrandEditPage.vue'),
-    meta: { layout: 'agency', guards: ['requireAuth', 'requireAgencyUser'] },
+    meta: { layout: 'agency', guards: ['requireAuth', 'requireAgencyUser', 'requireNotEditor'] },
   },
   // PL-1.1 — a wave of a brand. The page redirects to the brand while `features.waves` is off.
   {
     path: '/brands/:ulid/waves/:waveUlid',
     name: 'waves.detail',
     component: () => import('@/modules/waves/pages/WaveDetailPage.vue'),
-    meta: { layout: 'agency', guards: ['requireAuth', 'requireAgencyUser'] },
+    meta: { layout: 'agency', guards: ['requireAuth', 'requireAgencyUser', 'requireNotEditor'] },
   },
   // PL-2.1 — the Strategy & Scripts workspace of a wave. The page leaves for the wave (or the brand) unless
   // `features.strategy` is true, which needs `waves_enabled` AND `strategy_enabled`.
@@ -342,47 +351,47 @@ export const appRoutes: RouteRecordRaw[] = [
     name: 'strategy.index',
     // PL-2.5: opens the first step not done (and its first market not done); a direct address to a step is unchanged.
     component: () => import('@/modules/strategy/pages/StrategyEntryPage.vue'),
-    meta: { layout: 'agency', guards: ['requireAuth', 'requireAgencyUser'] },
+    meta: { layout: 'agency', guards: ['requireAuth', 'requireAgencyUser', 'requireNotEditor'] },
   },
   {
     path: '/brands/:ulid/waves/:waveUlid/strategy/usps',
     name: 'strategy.usps',
     component: () => import('@/modules/strategy/pages/StrategyPage.vue'),
-    meta: { layout: 'agency', guards: ['requireAuth', 'requireAgencyUser'] },
+    meta: { layout: 'agency', guards: ['requireAuth', 'requireAgencyUser', 'requireNotEditor'] },
   },
   {
     path: '/brands/:ulid/waves/:waveUlid/strategy/personas',
     name: 'strategy.personas',
     component: () => import('@/modules/strategy/pages/StrategyPage.vue'),
-    meta: { layout: 'agency', guards: ['requireAuth', 'requireAgencyUser'] },
+    meta: { layout: 'agency', guards: ['requireAuth', 'requireAgencyUser', 'requireNotEditor'] },
   },
   // PL-2.2 — step 3, the messaging matrix. Same page and same flag rule as the two steps above.
   {
     path: '/brands/:ulid/waves/:waveUlid/strategy/matrix',
     name: 'strategy.matrix',
     component: () => import('@/modules/strategy/pages/StrategyPage.vue'),
-    meta: { layout: 'agency', guards: ['requireAuth', 'requireAgencyUser'] },
+    meta: { layout: 'agency', guards: ['requireAuth', 'requireAgencyUser', 'requireNotEditor'] },
   },
   // PL-2.3 — step 4, the concepts. Same page and same flag rule as the steps above.
   {
     path: '/brands/:ulid/waves/:waveUlid/strategy/concepts',
     name: 'strategy.concepts',
     component: () => import('@/modules/strategy/pages/StrategyPage.vue'),
-    meta: { layout: 'agency', guards: ['requireAuth', 'requireAgencyUser'] },
+    meta: { layout: 'agency', guards: ['requireAuth', 'requireAgencyUser', 'requireNotEditor'] },
   },
   // PL-3.1 — step 5, the creators. Same page; it leaves for the wave unless `features.creators_scripts` is true.
   {
     path: '/brands/:ulid/waves/:waveUlid/strategy/creators',
     name: 'strategy.creators',
     component: () => import('@/modules/strategy/pages/StrategyPage.vue'),
-    meta: { layout: 'agency', guards: ['requireAuth', 'requireAgencyUser'] },
+    meta: { layout: 'agency', guards: ['requireAuth', 'requireAgencyUser', 'requireNotEditor'] },
   },
   // PL-3.2a — step 6, the scripts. Same page and the same flag rule as step 5.
   {
     path: '/brands/:ulid/waves/:waveUlid/strategy/scripts',
     name: 'strategy.scripts',
     component: () => import('@/modules/strategy/pages/StrategyPage.vue'),
-    meta: { layout: 'agency', guards: ['requireAuth', 'requireAgencyUser'] },
+    meta: { layout: 'agency', guards: ['requireAuth', 'requireAgencyUser', 'requireNotEditor'] },
   },
   // PL-4.2 — "Preview as client": the portal's own read-only views, fed from the preview routes. Any agency role. It leaves for the
   // wave unless all four flags are on.
@@ -390,7 +399,7 @@ export const appRoutes: RouteRecordRaw[] = [
     path: '/brands/:ulid/waves/:waveUlid/strategy/preview',
     name: 'strategy.preview',
     component: () => import('@/modules/strategy/pages/ClientPreviewPage.vue'),
-    meta: { layout: 'agency', guards: ['requireAuth', 'requireAgencyUser'] },
+    meta: { layout: 'agency', guards: ['requireAuth', 'requireAgencyUser', 'requireNotEditor'] },
   },
 
   // ── Campaigns ──────────────────────────────────────────────────────────────
@@ -402,19 +411,19 @@ export const appRoutes: RouteRecordRaw[] = [
     path: '/campaigns',
     name: 'campaigns.list',
     component: () => import('@/modules/campaigns/pages/CampaignListPage.vue'),
-    meta: { layout: 'agency', guards: ['requireAuth', 'requireAgencyUser'] },
+    meta: { layout: 'agency', guards: ['requireAuth', 'requireAgencyUser', 'requireNotEditor'] },
   },
   {
     path: '/campaigns/new',
     name: 'campaigns.create',
     component: () => import('@/modules/campaigns/pages/CampaignCreatePage.vue'),
-    meta: { layout: 'agency', guards: ['requireAuth', 'requireAgencyUser'] },
+    meta: { layout: 'agency', guards: ['requireAuth', 'requireAgencyUser', 'requireNotEditor'] },
   },
   {
     path: '/campaigns/:ulid',
     name: 'campaigns.detail',
     component: () => import('@/modules/campaigns/pages/CampaignDetailPage.vue'),
-    meta: { layout: 'agency', guards: ['requireAuth', 'requireAgencyUser'] },
+    meta: { layout: 'agency', guards: ['requireAuth', 'requireAgencyUser', 'requireNotEditor'] },
   },
 
   // ── Talent pools ───────────────────────────────────────────────────────────
@@ -425,25 +434,25 @@ export const appRoutes: RouteRecordRaw[] = [
     path: '/talent-pools',
     name: 'pools.list',
     component: () => import('@/modules/pools/pages/PoolListPage.vue'),
-    meta: { layout: 'agency', guards: ['requireAuth', 'requireAgencyUser'] },
+    meta: { layout: 'agency', guards: ['requireAuth', 'requireAgencyUser', 'requireNotEditor'] },
   },
   {
     path: '/talent-pools/new',
     name: 'pools.create',
     component: () => import('@/modules/pools/pages/PoolCreatePage.vue'),
-    meta: { layout: 'agency', guards: ['requireAuth', 'requireAgencyUser'] },
+    meta: { layout: 'agency', guards: ['requireAuth', 'requireAgencyUser', 'requireNotEditor'] },
   },
   {
     path: '/talent-pools/:ulid',
     name: 'pools.detail',
     component: () => import('@/modules/pools/pages/PoolDetailPage.vue'),
-    meta: { layout: 'agency', guards: ['requireAuth', 'requireAgencyUser'] },
+    meta: { layout: 'agency', guards: ['requireAuth', 'requireAgencyUser', 'requireNotEditor'] },
   },
   {
     path: '/talent-pools/:ulid/edit',
     name: 'pools.edit',
     component: () => import('@/modules/pools/pages/PoolEditPage.vue'),
-    meta: { layout: 'agency', guards: ['requireAuth', 'requireAgencyUser'] },
+    meta: { layout: 'agency', guards: ['requireAuth', 'requireAgencyUser', 'requireNotEditor'] },
   },
 
   // ── Agency Files library (AH-091, chunk A) ─────────────────────────────────
@@ -456,7 +465,7 @@ export const appRoutes: RouteRecordRaw[] = [
     path: '/files',
     name: 'files.list',
     component: () => import('@/modules/files/pages/AgencyFilesPage.vue'),
-    meta: { layout: 'agency', guards: ['requireAuth', 'requireAgencyUser'] },
+    meta: { layout: 'agency', guards: ['requireAuth', 'requireAgencyUser', 'requireNotEditor'] },
   },
 
   // ── Agency users / invitations ────────────────────────────────────────────
@@ -483,7 +492,13 @@ export const appRoutes: RouteRecordRaw[] = [
     component: () => import('@/modules/agency-users/pages/AgencyUsersPage.vue'),
     meta: {
       layout: 'agency',
-      guards: ['requireAuth', 'requireAgencyUser', 'requireMfaUnlessExempt', 'requireAgencyAdmin'],
+      guards: [
+        'requireAuth',
+        'requireAgencyUser',
+        'requireNotEditor',
+        'requireMfaUnlessExempt',
+        'requireAgencyAdmin',
+      ],
     },
   },
 
@@ -499,7 +514,13 @@ export const appRoutes: RouteRecordRaw[] = [
     component: () => import('@/modules/creator-invitations/pages/BulkInvitePage.vue'),
     meta: {
       layout: 'agency',
-      guards: ['requireAuth', 'requireAgencyUser', 'requireMfaUnlessExempt', 'requireAgencyAdmin'],
+      guards: [
+        'requireAuth',
+        'requireAgencyUser',
+        'requireNotEditor',
+        'requireMfaUnlessExempt',
+        'requireAgencyAdmin',
+      ],
     },
   },
 
@@ -509,7 +530,7 @@ export const appRoutes: RouteRecordRaw[] = [
     path: '/settings',
     name: 'settings',
     component: () => import('@/modules/settings/pages/SettingsPage.vue'),
-    meta: { layout: 'agency', guards: ['requireAuth', 'requireAgencyUser'] },
+    meta: { layout: 'agency', guards: ['requireAuth', 'requireAgencyUser', 'requireNotEditor'] },
   },
 
   // ── Notifications archive ───────────────────────────────────────────────────
@@ -523,7 +544,7 @@ export const appRoutes: RouteRecordRaw[] = [
     path: '/notifications',
     name: 'notifications',
     component: () => import('@/modules/notifications/pages/NotificationsPage.vue'),
-    meta: { layout: 'agency', guards: ['requireAuth', 'requireAgencyUser'] },
+    meta: { layout: 'agency', guards: ['requireAuth', 'requireAgencyUser', 'requireNotEditor'] },
   },
 
   // ── Notification preferences (S11.0 Ch3b) ───────────────────────────────────
@@ -535,7 +556,7 @@ export const appRoutes: RouteRecordRaw[] = [
     path: '/notifications/preferences',
     name: 'notifications.preferences',
     component: () => import('@/modules/notifications/pages/NotificationPreferencesPage.vue'),
-    meta: { layout: 'agency', guards: ['requireAuth', 'requireAgencyUser'] },
+    meta: { layout: 'agency', guards: ['requireAuth', 'requireAgencyUser', 'requireNotEditor'] },
   },
 
   // ── Accept invitation ─────────────────────────────────────────────────────
@@ -553,6 +574,61 @@ export const appRoutes: RouteRecordRaw[] = [
     name: 'accept-invitation',
     component: () => import('@/modules/agency-users/pages/AcceptInvitationPage.vue'),
     meta: { layout: 'auth' },
+  },
+]
+
+/**
+ * PL-7.1 (plan §3 "Web") — the video editor's workspace. Every route has `layout: 'editor'` and the chain
+ * `requireAuth → requireEditor`; the architecture test pins both. An editor reaches nothing of the agency shell
+ * (`requireNotEditor` there); everyone else is sent from here to the agency home. The job address `/editor/jobs/:jobUlid`
+ * is the one the "job assigned" mail links to.
+ */
+export const editorRoutes: RouteRecordRaw[] = [
+  {
+    path: '/editor',
+    redirect: '/editor/jobs',
+  },
+  {
+    path: '/editor/jobs',
+    name: 'editor.jobs',
+    component: () => import('@/modules/editing/pages/EditorJobsPage.vue'),
+    meta: { layout: 'editor', guards: ['requireAuth', 'requireEditor'] },
+  },
+  {
+    path: '/editor/pool',
+    name: 'editor.pool',
+    component: () => import('@/modules/editing/pages/EditorPoolPage.vue'),
+    meta: { layout: 'editor', guards: ['requireAuth', 'requireEditor'] },
+  },
+  {
+    path: '/editor/jobs/:jobUlid',
+    name: 'editor.job',
+    component: () => import('@/modules/editing/pages/EditorJobPage.vue'),
+    meta: { layout: 'editor', guards: ['requireAuth', 'requireEditor'] },
+  },
+  {
+    path: '/editor/settings',
+    name: 'editor.settings',
+    component: () => import('@/modules/editing/pages/EditorSettingsPage.vue'),
+    meta: { layout: 'editor', guards: ['requireAuth', 'requireEditor'] },
+  },
+  {
+    path: '/editor/notifications',
+    name: 'editor.notifications',
+    component: () => import('@/modules/notifications/pages/NotificationsPage.vue'),
+    meta: { layout: 'editor', guards: ['requireAuth', 'requireEditor'] },
+  },
+  {
+    path: '/editor/notifications/preferences',
+    name: 'editor.notifications.preferences',
+    component: () => import('@/modules/notifications/pages/NotificationPreferencesPage.vue'),
+    meta: { layout: 'editor', guards: ['requireAuth', 'requireEditor'] },
+  },
+  {
+    path: '/editor/not-available',
+    name: 'editor.not-available',
+    component: () => import('@/modules/editing/pages/EditorNotAvailablePage.vue'),
+    meta: { layout: 'editor', guards: ['requireAuth', 'requireEditor'] },
   },
 ]
 
@@ -577,6 +653,7 @@ export const errorRoutes: RouteRecordRaw[] = [
 export const routes: RouteRecordRaw[] = [
   ...authRoutes,
   ...appRoutes,
+  ...editorRoutes,
   ...onboardingRoutes,
   ...creatorsRoutes,
   ...impersonationRoutes,
