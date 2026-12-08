@@ -165,3 +165,17 @@ Pedram's ruling, not the frame, decides here. Frame 02 has a header "Download fo
   - with one file, only that file's Download (on its tile);
   - with 2 or more files, "Download clips: n".
 - **During a download,** the progress line no longer repeats the hint, which now sits under the button.
+
+## Addendum 2026-12-08 — the browser pass at 390 (Part B of the walk fixes)
+
+No frame exists for the agency's Editing tab or for phone width (ruling R4). What was seen at 390 px on the walk stack:
+
+- **The wave's Editing tab:**
+  - the jobs table pushed the whole page sideways; it now scrolls inside its card (commit `5fae536f`);
+  - the editing settings read in rows, two numbers to a row, the texts full width (A6).
+- **The agency shell keeps its menu pinned beside the page at 390,** so every agency page is squeezed. That is the shell, not
+  this work, and it is unchanged: tech-debt 143. With the menu closed, the tab reads as above.
+- **The editor's job page at 390** (`pb-edna-jobq-390`, read): one column; one "Download everything" with its hint at the top;
+  the questions panel open at the end with its box and counter. The top bar shows part-way down that picture: a full-page capture
+  of a bar that stays at the top, not checked further by hand.
+- Pictures taken and not read are listed in `pl-7-1-review.md`, Part B.
