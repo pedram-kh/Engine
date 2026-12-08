@@ -752,6 +752,28 @@ enum AuditAction: string
     case FileRequestCreated = 'file_request.created';
     case FileRequestWithdrawn = 'file_request.withdrawn';
     case FileRequestFulfilled = 'file_request.fulfilled';
+    // PL-7.1: video editing. Ids and codes only: never the editing notes, a message, a file name, an address or a link. Some values are also
+    // notification types (the one-vocabulary tie): `job_assigned`, `job_unassigned`, `job_claimed`, `question_posted`, `answer_posted`,
+    // `pool_grew` and `script_changed`; the last two are the bell's words for what `job_created` and `job_changed` record.
+    case EditingJobCreated = 'editing.job_created';
+    case EditingJobChanged = 'editing.job_changed';
+    case EditingJobAssigned = 'editing.job_assigned';
+    case EditingJobUnassigned = 'editing.job_unassigned';
+    case EditingJobClaimed = 'editing.job_claimed';
+    case EditingJobReleased = 'editing.job_released';
+    case EditingJobNotesSaved = 'editing.job_notes_saved';
+    case EditingJobDueChanged = 'editing.job_due_changed';
+    case EditingWaveSettingsSaved = 'editing.wave_settings_saved';
+    case EditingFootageDownloaded = 'editing.footage_downloaded';
+    case EditingQuestionPosted = 'editing.question_posted';
+    case EditingAnswerPosted = 'editing.answer_posted';
+    case EditingMessageEdited = 'editing.job_message_edited';
+    case EditingMessageRemoved = 'editing.job_message_removed';
+    case EditingPoolGrew = 'editing.pool_grew';
+    case EditingScriptChanged = 'editing.script_changed';
+    case EditingKitFileAdded = 'editing.kit_file_added';
+    case EditingKitFileRemoved = 'editing.kit_file_removed';
+    case EditingKitFileDownloaded = 'editing.kit_file_downloaded';
 
     /**
      * True when the action requires a non-empty reason at the service layer.
