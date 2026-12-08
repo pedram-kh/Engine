@@ -200,6 +200,11 @@ locally" instruction in chunk prompts):
    `AuditPayloadKeysGuardTest`, the erasure registry, the tenancy allowlist).
    Missing one of them has reached CI red three times: Erasure payload keys in
    PL-1.1 and PL-1.2, the audit catalogue in PL-1.3.
+10. **A new feature flag: the Strategy folder too, before the push (added 2026-12-08, Pedram).** A chunk that
+    adds a feature flag, or a key to the `features` list of `/me`, also runs `tests/Feature/Modules/Strategy`
+    locally on SQLite (and on PostgreSQL by file, rule 5) before the push. That folder holds
+    `Handoff/Pl61AgencySignalsTest.php`, which pins the exact keys of `/me`'s feature list. PL-7.1 step A added
+    `editing` without running this folder, and CI run 47946895194 went red on that one test.
 
 **Feature flags and throwaway databases (standing rule, Pedram, 2026-11-19, after the PL-2.1 tinker incident).** A `tinker` call meant for a throwaway database wrote to the walk database and switched `strategy_enabled` on (corrected within a minute, disclosed). From now on:
 

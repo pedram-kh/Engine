@@ -78,6 +78,7 @@ Databases and test runs
   detached test runs; stop only processes you started, by recorded pid, never by name or port. (WORKING-PROCESS §4.1 item 3)
 - No full suites locally: targeted files and folders, one at a time; CI is the full run. (WORKING-PROCESS §4.1 items 1, 2, 4)
 - Before a push: the Audit, Erasure and Tenancy folders, on SQLite and on PostgreSQL by file. (WORKING-PROCESS §4.1 items 7 to 9)
+- A chunk that adds a feature flag also runs the Strategy folder before a push (it pins `/me`'s feature keys). (WORKING-PROCESS §4.1 item 10)
 - Never write a feature flag in a database Pedram uses; only Pedram flips flags. (WORKING-PROCESS §4.1, "Feature flags")
 
 Production data

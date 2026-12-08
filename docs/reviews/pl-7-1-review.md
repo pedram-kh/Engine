@@ -294,3 +294,32 @@ Break-reverts: see `docs/reviews/pl-7-1-break-reverts.md`, step B. There are 30 
 | `pl71-pg18` | PostgreSQL 18, 127.0.0.1:55418 | `pl71_test` (lock proofs), `pl71_mig_test`           | as above                                                           |
 
 All three containers were created in this session. `catalyst`, `catalyst_demo` and the `catalyst-*` containers were not touched.
+
+## Addendum, 2026-12-08: push B's CI, the memory limit and push C
+
+### What happened
+
+- **Push A** (tip `468ab092`, CI run 47946895194) was red on one test: `Pl61AgencySignalsTest` pins the keys of `/me`'s feature list, and step A added `editing`. Its folder, `tests/Feature/Modules/Strategy`, was **not run locally** before push A, because step A's checks did not include it. The fix, `c48e1d4a`, went out in push B.
+- **Push B** (tip `cff5c045`, CI run 47962765672):
+  - 9 of 10 jobs were green.
+  - The PostgreSQL Pest job was red with **no test failing**: 599 files passed and none failed. Then PHP hit `memory_limit=1G` while Pest wrote its result cache, and the process stopped with exit code 255 before printing a summary.
+  - The whole-suite PostgreSQL run is therefore **not proven complete** for push B.
+
+### Pedram's word (2026-12-08) and what was done
+
+Pedram gave his word for a third push, under five conditions:
+
+1. **Memory to 2G for the PostgreSQL Pest run only.** The run's limit lives in `apps/api/composer.json` (`test:pg`), now `-d memory_limit=2G`. `.github/workflows/ci.yml` was **not changed**: its PostgreSQL step only calls `composer test:pg`, and the one `1G` in that file (line 139) belongs to the SQLite hermeticity run, which stays as it was. **Difference from the word:** the word named both files; only `composer.json` holds the PostgreSQL limit. No test was skipped, split or weakened.
+2. **Peak memory printed at the end.** `test:pg` now loads `apps/api/tests/Support/peak_memory.php` (`-d auto_prepend_file=`). When the process ends it prints `[peak-memory] <MB> peak of memory_limit <limit>`, including after a fatal error.
+   - Checked locally on PG16, `pl71_test`, with `EditingFlagOffTest.php`. At 2G it printed `78.5 MB peak` and the file passed (2 tests).
+   - At a forced `40M` the process died on the memory limit, as CI did, and the line still printed (`38.5 MB peak`).
+   - Pint and Larastan are clean on the new file.
+3. **Tech-debt row 138:** the editing tests use about 0.88 MB per test against 0.36 MB for the Waves folder. The row says how this was measured. A leak is neither shown nor ruled out.
+4. **The rule:** `docs/WORKING-PROCESS.md` §4.1 gains item 10, and `CLAUDE.md` §4 gains one line pointing to it. A chunk that adds a feature flag, or a `/me` feature key, also runs `tests/Feature/Modules/Strategy` before the push.
+5. **Push C:** pushed without waiting for CI, as ruled.
+
+**Push C CI: started, result not yet known.** The tip and the run id are in the final report of this session. The next session checks the result first thing. If it is green, it cites the `[peak-memory]` line from the PostgreSQL job and closes the chunk.
+
+### Containers and databases (state at push C)
+
+`pl71-pg16`, `pl71-pg17` and `pl71-pg18`, each holding `pl71_test`, are **kept** for the screens stage, as ruled. `pl71_mig_test` was dropped on all three after the rehearsals.
