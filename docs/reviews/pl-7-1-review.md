@@ -682,3 +682,39 @@ own record is added here as it is committed.
     `pb-ada-board-390`, `pb-ada-after-board-390`, `pb-ada-closed2-editing-390`;
   - Eli: `pb-eli-claimed-1600`, `pb-eli-givenback-1600`.
 - The picture actions changed the walk world (two give-backs, one claim), so it is reseeded before Pedram's re-check.
+
+### Part B — the Playwright checks (commit `d128fa6f`)
+
+Database `pl71_e2e` on `pl71-pg18`, a fresh seed per run, each spec run alone with the walk stack stopped (its pids, by
+`stop.sh`). The object store is the walk's MinIO.
+
+- **`pl71-noworkspace.spec.ts` (A1), 3 of 3.** An editor (Eli), the manager and a staff member, each removed from agency A by
+  the platform admin.
+  - The control: before the removal each opens their own workspace, and the request recorder sees the agency's requests.
+  - After the removal, signed in again: the root, every agency address and every editor address (44 in all) show the
+    no-workspace page at `/no-workspace`, with neither shell. Sign out works.
+  - **The request list, the same for all three roles:** `POST /api/v1/auth/login`, `GET /sanctum/csrf-cookie`, `GET /api/v1/me`,
+    `GET /api/v1/auth/impersonation/status`. **Nothing leaked:** no request reached an agency's or the editing module's
+    addresses.
+- **`pl71-walkfixes.spec.ts` (A4, A5, A7), 3 of 3.**
+  - A4: Edna asks a question on her job; the manager and a staff member read it in the wave's Editing job panel, and both
+    have the box to answer. On a pool preview the card says "claim first" and has no questions panel (the control).
+  - A5: one "Download everything" with its hint; none in the files card; on each block, "Download clips: n" exactly when
+    it has 2 or more clips. **Not proven in the browser:** the seeded job has one clip per hook (hooks A, B and C, 1 each), so
+    only the "one clip, no button" side ran here. The two-clip side is proven by `EditorJobPage.spec.ts`.
+  - A7: the manager's board shows Filip in "Submitted / in review"; Edna claims his job and the card is in "In edits"; she
+    gives it back and it is in "Submitted / in review" again.
+- **`pl71-mails.spec.ts` (A2), 1 of 1**, run with `PL71_MAIL_SMTP_PORT=1126` and `PL71_MAIL_API` = the walk's catcher
+  (`http://127.0.0.1:8125`). The platform admin removes Edna; Ada (agency admin, two-step set up on the way) invites her again
+  as an editor. Both messages arrived for Edna in that catcher: "Your access to PL-3.2 Walk Agency A has ended." and "You've
+  been invited to join PL-3.2 Walk Agency A on Catalyst Engine". Only messages made during the run count; the catcher is read,
+  never emptied. In CI the job has its own Mailpit (same image).
+- **`pl71-admin.spec.ts` 2 of 2 and `pl71-editor.spec.ts` 3 of 3** again after the shared sign-in helpers moved to `kit.ts`.
+- **Break-revert E2E-A7:** the card return taken out of give-back → A7 red at the last check (Filip not in "Submitted / in
+  review"), A4 and A5 green; restored, `git status` clean.
+- **A difference between the records and the product, found here, not changed:** the Stage 2 records say staff only read
+  on the wave's Editing page. The product lets staff answer questions (`can.message` is true for every team member,
+  `EditingJobReader::show`) and write notes (`EditingAssignmentsTest`), which matches ruling f, "the editor asks and the team
+  answers". The browser check follows the product and ruling f. `WaveEditingPage.spec.ts` "staff: no composer" is a test of a
+  job whose `can.message` is false, not of staff as a role. **For Pedram:** confirm that staff may answer questions; if not, it
+  is a server change and a new ruling.
