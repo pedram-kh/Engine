@@ -1666,3 +1666,42 @@ down, up on PostgreSQL 16, 17 and 18. Nothing existing is altered, so no lock on
       (editor, member removal, no workspace, walk fixes, mails), each spec alone on a fresh `pl71_e2e`.
 - [ ] **Staff and questions:** Pedram confirms that staff may answer an editor's questions (see above).
 - [ ] The Stage 2 items "Decide before merge: tech-debt 140" and "tech-debt 142" are resolved by A7 and A1.
+
+### PL-7.2 Stage 1 (backend for final ads and deliverables) built on branch `pl` (2026-12-08; not merged, not deployed; no screen)
+
+Review: `pl-7-2-review.md`; break-reverts: `pl-7-2-break-reverts.md`. Everything is behind `editing_enabled` (no new flag).
+
+- **Final ads.** One ad per hook of the job's brief, made once on the first read of the job's upload page (lazy, under the job
+  lock, the unique key `(job_id, hook_key)` as backstop). A hook whose words change keeps its ad and marks it "changed since upload";
+  a hook that leaves retires its ad (its versions are kept); a new hook gets a new ad.
+- **Upload.** The editor uploads MP4 or MOV up to 2 GB per version, resumable, with the footage uploader's parts and limits and a
+  finishing step of its own (the footage code is not changed). The bytes decide the type. No conversion; length, width and height
+  come from the browser as information only. Versions are numbered V1, V2, … at finish; old versions are kept.
+- **Thumbnail.** Captured by the browser: one JPEG per version, at most 256 KiB, each side 16 to 640 px, checked by its bytes on
+  the server; shown by a 15-minute link. Without one, the screens show a placeholder (screens not built yet).
+- **Submit for review**, per job: needs a finished version on every ad and no open upload. The job and its ads become "in review";
+  nothing in PL-7.2 moves them further. After a cut exists the editor cannot give the job back and its creator cannot be asked to
+  re-film; the card stays In edits.
+- **Deliverables** per wave, grouped by creator, read only: each job's ads with their latest version. "Ready for the client" needs
+  every ad approved, which nothing in PL-7.2 can do, so the honest count shows. Editors read them only for waves where they hold a job.
+- **Bell** `editing.job_submitted` to the agency side (admins, managers, and the staff member who assigned the job), in 24 locales,
+  23 machine-written. No mail.
+- **Erasure:** a creator's erasure wipes the file names and file times of her jobs' ad versions; the ads stay.
+- **Scheduled command** (new): `editing:uploads-sweep`, every fifteen minutes, without overlap. It aborts ad uploads idle for seven
+  days, finishes ad uploads stuck in finishing for 30 minutes, retries object removals that failed, clears unfinished thumbnails
+  (24 hours) and aborts abandoned brand-kit uploads (closes tech-debt 137). `--dry-run` counts only.
+- **Settings by name:** none new. Ads use the existing footage storage (bucket and part settings) and the existing throttles
+  `editing-write`, `footage-parts` and `footage-link`.
+- **Routes:** 13 new, all classified in the editor-wall test (310 agency routes, 36 allowed for editors).
+
+### Merge checklist: added by PL-7.2 Stage 1 (names only; no values)
+
+- [ ] **Two new tables** `editing_ads`, `editing_ad_versions` (schema only, additive; rehearsed up, down, up on PG 16, 17 and 18).
+- [ ] **The scheduler gains a seventh entry**, `editing:uploads-sweep` (every 15 minutes, `withoutOverlapping`). Every environment that
+      runs the scheduler runs it; it needs the footage storage.
+- [ ] **The bell string `editing_job_submitted`** in 24 locales, all but English machine-written: a native reading is needed
+      (tech-debt 148).
+- [ ] **Privacy line** (for the privacy text): a creator's erasure keeps the editors' final ads and their objects; the file names and
+      file times of those ads are wiped. Audit entries for uploads and downloads hold ids, numbers, sizes and codes, never a file name.
+- [ ] **Storage:** final ads go under `agencies/<agency>/brands/<brand>/waves/<wave>/ads/<job>/<version>` in the footage bucket, a
+      thumbnail beside its version with `-thumb`. Up to 2 GB a version, every version kept: budget the bucket.

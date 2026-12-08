@@ -66,11 +66,16 @@ Throwaway containers made in this session: `pl72-pg16` (PostgreSQL 16.15, 127.0.
 `pl72-pg18` (18.7, :55528), trust login bound to 127.0.0.1 (no password exists). Database `pl72_mig_test` on each, made for the
 rehearsal and dropped after it. Tool: `tests/Support/pl_migration_rehearsal.php` with `tests/Support/pl_migrations.txt`.
 
+Final run (after the `spec_hash` column was added to `editing_ad_versions` in step b; see "Changes from the plan"):
+
 | Server | Result                                                                                                     |
 | ------ | ---------------------------------------------------------------------------------------------------------- |
-| PG 16  | every migration up; the PL ones down, then up; fingerprint before = after `5f222efd…` (3199 facts); exit 0 |
-| PG 17  | same; `5f222efd…` (3199 facts)                                                                             |
-| PG 18  | same; `a1a4a5e4…` (4162 facts; PG18's catalogue lists more facts)                                          |
+| PG 16  | every migration up; the PL ones down, then up; fingerprint before = after `40e7e6e0…` (3200 facts); exit 0 |
+| PG 17  | same; `40e7e6e0…` (3200 facts); exit 0                                                                     |
+| PG 18  | same; `e5542554…` (4163 facts; PG18's catalogue lists more facts); exit 0                                  |
+
+The earlier run (before that column) gave `5f222efd…` (3199 facts) on PG 16 and 17 and `a1a4a5e4…` (4162) on PG 18, also equal
+before and after. Each of the two migrations takes 8 to 20 ms; on the way up the only AccessExclusive lock is on the new table itself.
 
 Each of the two migrations ran in one transaction, 7 to 21 ms. Locks on the way up: ShareRowExclusive (and weaker) on `agencies`,
 `editing_jobs` and `users` while the foreign keys are made; AccessExclusive only on the two new tables. On the way down they take
@@ -79,3 +84,179 @@ AccessExclusive on the referenced tables (a dropped table with foreign keys), as
 The first rehearsal used a named foreign key for `editing_ads.current_version_id`. SQLite cannot drop a key by name, so
 `StrategySchemaTest` (the rollback) went red; the key now has Laravel's default name, and the rehearsal above was run again on all three
 servers with the final file.
+
+## Step b — lazy slots, made once; the script-change behaviour (plan §1.4)
+
+- `EditingAds::ensure` makes the job's ads (one per hook of the job's brief version) on the first read of the job's upload page,
+  under the job lock; the unique key `(job_id, hook_key)` and a catch of its violation are the backstop. `EditingAds::view` reads
+  only and is what the deliverables and the wave rows use.
+- `EditingAds::sync` (under the job lock, at start, finish and submit) follows the brief: a hook whose words changed keeps its ad
+  and its versions and the ad is marked `changed_since_upload`; a hook that left retires its ad (`retired_at`, versions kept); a new
+  hook gets a new ad.
+- A hook changed **while** a file is being sent: the version stores the hook's `spec_hash` at start; at finish, if the hook's hash
+  is now different, the file is kept and the ad is marked (commit `bf5336c4`; gate G13).
+
+## Step c — the upload protocol and the sweeper
+
+- 13 new routes in `app/Modules/Editing/Routes/api.php` (lines 51 to 63), controller `EditingAdsController`, every action starts with
+  the flag check: the upload page, submit, start, parts, resume, finish, abort, thumbnail start, finish and link, play, download,
+  deliverables.
+- Start: MP4 or MOV, up to 2 GB (`FootageLimits::MAX_BYTES`), the footage part size; one open upload per ad (partial unique index
+  and a check under the ad lock). An open upload left by the job's previous editor is taken over by the new editor.
+- Finish in three steps, as the footage completer: A under job → ad → version locks (the row goes `completing`); B without locks
+  (parts, size, `FootageSniffer` on the first bytes: the bytes decide); C under the job lock (sync, ad, version): the number is
+  max + 1, the ad points to it, audited `editing.ad_version_uploaded` with ids, number, size and container.
+- The footage code is not changed: the ads use the `FootageStorage` seam and `FootageLimits`, read only.
+- Sweeper: a new command `editing:uploads-sweep` (`app/Modules/Editing/Console/SweepEditingUploads.php`), scheduled every fifteen
+  minutes, `withoutOverlapping` (`bootstrap/app.php`), the seventh scheduler entry. It aborts ad uploads idle seven days, finishes
+  uploads stuck in finishing for 30 minutes, retries failed object removals, clears thumbnails left unfinished for 24 hours, and aborts
+  brand-kit uploads whose two days passed (closes tech-debt 137). `--dry-run` counts only. With nothing to do it runs two `exists`
+  queries.
+
+### The thumbnail (ruling R3): format and limits
+
+- **JPEG only**, at most **262144 bytes (256 KiB)**, each side **16 to 640 px**.
+- Checked by its bytes on the server after upload: the JPEG start marker, a frame header read for width and height, and the end
+  marker `FFD9`. A file that fails is deleted and refused (gate G12).
+- Uploaded in one part to the key `{version object key}-thumb`; the stored size must equal the declared size.
+- Shown by a **15-minute** inline link. One per version, never replaced once ready.
+- An unfinished thumbnail is cleared after **24 hours** by the sweeper; the version stays.
+- When the browser cannot make one, the version has none and the screens show a placeholder (the placeholder is screen work, not
+  built in this stage).
+
+## Step d — reads and links
+
+- The upload page (`editing.jobs.ads.index`): the job's ads, each with its versions, the open upload and its thumbnail state; for the
+  job's editor and the agency team only (`EditingAccess::worksOn`; gate G9).
+- Play, download and thumbnail links: short-lived signed links, never printed or stored. Download is audited
+  `editing.ad_downloaded` (ids only).
+- A version whose uploader's account is gone shows no uploader: "a former team member" on the screens.
+- The wave rows of PL-7.1 (`EditingJobReader::rows`) gain an `ads` count per job (read only).
+
+## Step e — submit, locks, the board card
+
+- Submit (`editing.jobs.submit`), per job, by its editor: under job → ads locks, then sync; refused when an ad has no version (it
+  names the ads) or an upload is open. The job and its ads go `in_review`, the job's revision grows, audited
+  `editing.job_submitted`. After it: no upload, no second submit, no give-back.
+- A cut exists (a version uploaded): the editor cannot give the job back; the job counts as "in work", so the creator cannot be asked
+  to re-film. A manager can still unassign: the job returns to the pool with its ads and versions (each attributed to its uploader).
+- **The board card is not changed**: it stays In edits (plan Q23). Its "ready" mark needs approval, which PL-7.2 cannot give.
+
+## Step f — deliverables
+
+`editing.waves.deliverables`: grouped by creator within the wave, each job's live ads with their latest version, the counts
+(ads, with a version, approved), and `ready_for_client` = every ad approved (false in every case PL-7.2 can make; the counts are the
+honest figure). Read only (gate G18). Agency team: any wave of the agency. Editors: read only, only waves where they hold a job;
+another editor gets 404 (gate G10).
+
+## Step g — the bell
+
+`editing.job_submitted` (`NotificationType::EditingJobSubmitted`) to the agency side: the agency's admins and managers, and the live
+staff member who assigned the job, never the editor. No mail, no push. 24 locale strings `editing_job_submitted`; English "An editor
+sent a job for review."; the other 23 are **machine-written** (tech-debt 148). Contract files, types, templates, visual and the
+registry and parity specs in `packages/api-client` and `apps/main` know it.
+
+## Step h — audit and erasure
+
+- Audit actions `editing.ad_version_uploaded`, `editing.ad_downloaded`, `editing.job_submitted`: ids, numbers, sizes and codes,
+  never a file name (gate G16).
+- Erasure: see step a. A creator's erasure wipes `original_filename` and `file_last_modified` of her jobs' ad versions; the ads,
+  versions and objects stay (gate G15). Editors and agency people are not erasable by the engine (unchanged; tested).
+
+## Step i — races, refusals, flag off
+
+- Lock proofs `tests/Feature/Modules/LockProofs/Pl72AdsLockProofsTest.php`, A1 to A11 (two first reads; start against start; finish
+  against reassignment, give-back, Send update and submit, both orders). **PG 16: 11 passed (205 assertions). PG 18: 11 passed (205
+  assertions).** Database `pl72_test` on each.
+- Refusals with positive controls in the five new test files (each "cannot" test has the allowed case beside it).
+- Flag off: the 13 routes answer 404 for every role, with no row and no query in the two new tables (`EditingFlagOffTest`,
+  `EditingAdAccessTest`).
+- Every new route classified in the editor-wall test: 310 agency routes, 36 allowed for editors (`EditorWallSweepTest`); the member
+  removal sweep counts 310; `GetsNeverWriteTest` gains the wave deliverables GET (its control now reads four 200s).
+- Break-reverts: `pl-7-2-break-reverts.md` (G1 to G21 on SQLite, all red when broken; P1 to P3b on PG 16 and 18).
+
+## Step j — runs
+
+All Pest runs with `php -d memory_limit=1G`, one at a time, each in a fresh process.
+
+**SQLite** (in memory, `phpunit.xml`), by folder, at `60efd2ab`:
+
+| Folder        | Passed | Skipped              |
+| ------------- | ------ | -------------------- |
+| Editing       | 120    | 1                    |
+| Strategy      | 848    | 44                   |
+| Agencies      | 382    | 1                    |
+| Tenancy       | 41     | 0                    |
+| Notifications | 378    | 0                    |
+| Waves         | 205    | 3                    |
+| Audit         | 50     | 0                    |
+| Erasure       | 341    | 1                    |
+| LockProofs    | 0      | 89 (PostgreSQL only) |
+| Console       | 119    | 0                    |
+| TestHelpers   | 146    | 0                    |
+| tests/Unit    | 223    | 0                    |
+
+**PostgreSQL 16**, database `pl72_test` on `pl72-pg16` (127.0.0.1:55526), **file by file**, 296 files, **0 red**:
+
+| Folder        | Files | Passed | Skipped |
+| ------------- | ----- | ------ | ------- |
+| Editing       | 15    | 121    | 0       |
+| Strategy      | 105   | 890    | 2       |
+| Agencies      | 28    | 383    | 0       |
+| Tenancy       | 6     | 41     | 0       |
+| Notifications | 18    | 378    | 0       |
+| Waves         | 18    | 208    | 0       |
+| Audit         | 8     | 50     | 0       |
+| Erasure       | 29    | 342    | 0       |
+| LockProofs    | 11    | 89     | 0       |
+| Console       | 13    | 119    | 0       |
+| TestHelpers   | 17    | 146    | 0       |
+| tests/Unit    | 28    | 223    | 0       |
+
+The PG 16 log was last written at 15:53 on 2026-12-08, after the last code commit (`60efd2ab`, 15:12); which files ran before that
+commit was made is not recorded per file (the bell code was in the working tree before it was committed). So the files the last
+commit touches were run again on PG 16 by file at `60efd2ab`, same database: `tests/Feature/Modules/Editing` (15 files, 121 passed),
+`tests/Feature/Modules/Notifications` (18) and `tests/Unit/Modules/Notifications` (4): 37 files, 516 passed, 0 red. Other checks: Pint passed; Larastan 0 errors (`--memory-limit=2G`); `packages/api-client` typecheck clean and 253 tests
+passed; `apps/main` architecture 1045, notifications 519 and composables 49 passed (`VITEST_MAX_WORKERS=2`); `vue-tsc` exit 0.
+
+## Changes from the plan, and why
+
+- **Extra columns** beyond plan §1.2: `code`, `spec_hash` (ads and versions), `changed_since_upload`, `job_id` on versions, the
+  `thumb_*` columns (see step a for each reason).
+- **`spec_hash` on versions was added after commit `90a03405`**, in `bf5336c4`: without it a hook changed during an upload was not
+  marked. The migration is not frozen (it has run nowhere but local and CI); the rehearsal was run again.
+- **A new sweeper command** `editing:uploads-sweep` instead of changing the footage sweeper (frozen); it also closes tech-debt 137.
+- **An open upload left by a previous editor is taken over** by the new editor (ruling "the file is kept, attributed to its uploader"
+  needs the upload not to block the new editor).
+- **A manager may unassign after a cut**; the card stays In edits and the job returns to the pool. The ruling bars only the editor's
+  give-back.
+- **The board card is unchanged**; the wave rows gain `ads` counts instead.
+- **House rule broken:** early in the chunk some file edits were made with shell and Python here-documents, against "edit files
+  with file tools". From the middle of the chunk on, only the file tools were used. The results were checked by the tests and
+  Pint; the rule was not followed for those edits.
+
+## Not run, not read, not proven
+
+- **Not run:** the lock proofs on PG 17 (the prompt asked for PG 16 and 18); the whole PostgreSQL suite (CI runs it); the MinIO
+  contract test for the ads (the tests use a file store, `Pl63Fixtures::fileStore()`); the full Pest suite (house rule).
+- **Not built:** every screen, the thumbnail capture and its placeholder (Stage 2).
+- **Not proven:** each single lock of submit and of the first read alone (P2, P2b, P3 stay green because the other layers hold; only
+  the layers together go red); the C-step "ad locked" guard (practically unreachable: the A step already refuses); the browser's
+  reported length, width and height (information only, never checked against the file).
+- **Pre-existing, found:** the ConceptImage schedule test fails when run alone (tech-debt 149).
+- **Open for PL-7.3:** a script change can add an empty ad to a job in review (tech-debt 150).
+
+## Throwaway containers and databases
+
+| What                                                          | Made by me | Still exists at the time of writing |
+| ------------------------------------------------------------- | ---------- | ----------------------------------- |
+| container `pl72-pg16` (127.0.0.1:55526)                       | yes        | yes                                 |
+| container `pl72-pg17` (127.0.0.1:55527)                       | yes        | yes                                 |
+| container `pl72-pg18` (127.0.0.1:55528)                       | yes        | yes                                 |
+| database `pl72_boot` on each (the container's first database) | yes        | yes                                 |
+| database `pl72_test` on each                                  | yes        | yes                                 |
+| database `pl72_mig_test` on each                              | yes        | no (dropped after each rehearsal)   |
+
+The image `postgres:17-alpine` was pulled from Docker Hub for `pl72-pg17`. Not mine and not touched: the `pl71-*` containers, a
+`php artisan serve` and a `queue:work` process already running. The databases `catalyst` and `catalyst_demo` and the `catalyst-*`
+containers were not touched.
