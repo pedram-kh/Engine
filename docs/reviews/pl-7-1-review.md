@@ -588,3 +588,21 @@ own record is added here as it is committed.
 - **Found while checking:** the architecture gate `no-hard-coded-colors` was red from A3 (`9d8b2d56`): the clip tile's play disc used
   a literal colour. It now uses the theme's background at 55 % and the surface's text colour. The gate is green again.
 - **Not yet done for A4:** the browser check on the walk stack. It is in Part B.
+
+### A5 — downloads
+
+- **What changed** (`EditorJobPage.vue`):
+  - one "Download everything", top right, with the queue's hint under it;
+  - the files card's own "Download everything" and its hint are removed;
+  - the progress line no longer repeats the hint;
+  - on a hook or line, "Download clips: n" shows only for 2 or more files; one file has only its tile's Download.
+- **Behaviour unchanged:** the same queue, one link per file, made at that moment.
+- **Tests** (`EditorJobPage.spec.ts`):
+  - one button, in the header, with the hint, and none in the files card (positive control: the card's own kit download);
+  - one file: only the tile's Download;
+  - two files: "Download clips: 2", fetching both in turn.
+- **The Playwright claim test** now clicks a clip's own Download (`pl71-editor.spec.ts`). A block's button may no longer be there
+  when each block has one clip.
+- **Break-revert:** the block button's condition put back to "1 or more" → red in "a hook with one file …"; restored, `git diff`
+  checked.
+- **Not yet done:** the browser check (Part B).

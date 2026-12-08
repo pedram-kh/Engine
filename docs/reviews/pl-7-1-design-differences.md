@@ -152,3 +152,16 @@ shared stylesheet, `apps/main/src/modules/editing/editing.css`, holds the frame'
 - **Download buttons.** These are A5's subject; see the review.
 
 At 390 there is no frame; the pictures for 390 are taken in Part B and listed in the review.
+
+## Addendum 2026-12-08 — walk fix A5, the downloads
+
+Pedram's ruling, not the frame, decides here. Frame 02 has a header "Download footage" and a rail "Download everything"
+(`209:7686`). The page now has only one, top right, as ruled:
+
+- **Top right:** "Download everything · size", with the hint under it: "Files download one after another. Your browser may ask
+  once to allow several downloads."
+- **The files card:** no "Download everything" and no hint. Each extra and each kit file keeps its own download.
+- **A hook or line:**
+  - with one file, only that file's Download (on its tile);
+  - with 2 or more files, "Download clips: n".
+- **During a download,** the progress line no longer repeats the hint, which now sits under the button.

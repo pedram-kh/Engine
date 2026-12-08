@@ -326,18 +326,23 @@ onMounted(load)
           >
             {{ t('app.editing.job.giveBack') }}
           </v-btn>
-          <v-btn
-            v-if="job.can.download && fileCount > 0"
-            variant="flat"
-            prepend-icon="mdi-download"
-            class="text-none editing-btn-quiet"
-            :loading="busy === 'all'"
-            :disabled="busy !== null"
-            data-test="editor-job-download-all"
-            @click="downloadAll"
-          >
-            {{ t('app.editing.job.downloadAll', { size: formatFileSize(allBytes) }) }}
-          </v-btn>
+          <!-- Walk fix A5: the page's one "Download everything", with the queue's hint under it. -->
+          <div v-if="job.can.download && fileCount > 0" class="job__downloadall">
+            <v-btn
+              variant="flat"
+              prepend-icon="mdi-download"
+              class="text-none editing-btn-quiet"
+              :loading="busy === 'all'"
+              :disabled="busy !== null"
+              data-test="editor-job-download-all"
+              @click="downloadAll"
+            >
+              {{ t('app.editing.job.downloadAll', { size: formatFileSize(allBytes) }) }}
+            </v-btn>
+            <p class="job__downloadhint editing-text-tertiary" data-test="editor-job-download-hint">
+              {{ t('app.editing.job.queueHint') }}
+            </p>
+          </div>
           <v-btn
             v-if="job.can.claim"
             color="primary"
@@ -363,12 +368,6 @@ onMounted(load)
       </p>
       <p v-if="progress" class="job__alert" role="status" data-test="editor-job-progress">
         {{ t('app.editing.job.queueProgress', { done: progress.done, total: progress.total }) }}
-        <span
-          v-if="progress.done < progress.total"
-          class="d-block text-caption text-medium-emphasis"
-        >
-          {{ t('app.editing.job.queueHint') }}
-        </span>
       </p>
       <p
         v-if="job.script_changed_at && !job.script_removed"
@@ -519,8 +518,9 @@ onMounted(load)
                       : t('app.editing.job.allAds')
                   }}</span>
                 </h3>
+                <!-- Walk fix A5: one file has only its own Download (on its tile); this is for 2 or more. -->
                 <v-btn
-                  v-if="job.can.download && b.files.length > 0"
+                  v-if="job.can.download && b.files.length > 1"
                   size="small"
                   variant="text"
                   prepend-icon="mdi-download"
@@ -666,22 +666,6 @@ onMounted(load)
                   />
                 </li>
               </ul>
-              <v-btn
-                v-if="fileCount > 0"
-                block
-                color="primary"
-                prepend-icon="mdi-download"
-                class="text-none mt-3"
-                :loading="busy === 'all'"
-                :disabled="busy !== null"
-                data-test="editor-job-download-all-rail"
-                @click="downloadAll"
-              >
-                {{ t('app.editing.job.downloadAll', { size: formatFileSize(allBytes) }) }}
-              </v-btn>
-              <p class="text-caption text-medium-emphasis mt-2 mb-0">
-                {{ t('app.editing.job.queueHint') }}
-              </p>
             </template>
           </v-card>
 
@@ -781,8 +765,31 @@ onMounted(load)
 }
 .job__actions {
   display: flex;
+  align-items: flex-start;
   gap: 8px;
   flex-wrap: wrap;
+}
+.job__downloadall {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  max-width: 300px;
+}
+.job__downloadhint {
+  margin: 0;
+  font-size: 12px;
+  line-height: 16px;
+  text-align: right;
+}
+@media (max-width: 599px) {
+  .job__downloadall {
+    align-items: flex-start;
+    max-width: none;
+  }
+  .job__downloadhint {
+    text-align: left;
+  }
 }
 .job__alert {
   margin: 0;

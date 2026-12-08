@@ -82,7 +82,8 @@ test('claim: the first editor gets the job and a file link; the second loses the
       r.url().includes(`/editing/jobs/${filipJob}/footage/links`) &&
       r.request().method() === 'POST',
   )
-  await page.locator('[data-test^="editor-block-download-"]').first().click()
+  // A clip's own Download is on every clip (walk fix A5: "Download clips: n" is only for 2 or more).
+  await page.locator('[data-test^="editing-clip-download-"]').first().click()
   const answer = await link
   expect(answer.status()).toBe(200)
   const body = (await answer.json()) as { data: { url: string }[] }

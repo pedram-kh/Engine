@@ -133,6 +133,54 @@ describe('EditorJobPage', () => {
     ])
   })
 
+  it('one "Download everything", top right, with the queue hint under it; none in the files card (walk fix A5)', async () => {
+    const { wrapper } = await mountEditing(EditorJobPage, { path: PATH })
+    expect(wrapper.findAll('[data-test="editor-job-download-all"]')).toHaveLength(1)
+    expect(wrapper.find('.job__head [data-test="editor-job-download-all"]').exists()).toBe(true)
+    expect(wrapper.find('.job__head [data-test="editor-job-download-hint"]').text()).toBe(
+      'Files download one after another. Your browser may ask once to allow several downloads.',
+    )
+    const files = wrapper.find('[data-test="editor-job-files"]')
+    // Positive control: the files card is drawn, with its own per-file downloads.
+    expect(files.find('[data-test="editor-kit-download-KIT1"]').exists()).toBe(true)
+    expect(files.text()).not.toContain('Download everything')
+    expect(files.text()).not.toContain('Files download one after another')
+  })
+
+  it('a hook with one file has only that file’s Download, no "Download clips" (walk fix A5)', async () => {
+    const { wrapper } = await mountEditing(EditorJobPage, { path: PATH })
+    const hook = wrapper.find('[data-test="editor-block-hook-A"]')
+    expect(hook.find('[data-test="editing-clip-download-CLIP1"]').exists()).toBe(true)
+    expect(hook.find('[data-test="editor-block-download-A"]').exists()).toBe(false)
+  })
+
+  it('a hook with two files has "Download clips: 2", which fetches both in turn (walk fix A5)', async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true })
+    const base = jobPage()
+    vi.mocked(editingApi.job).mockResolvedValue(
+      jobPage({
+        footage: base.footage.map((f) =>
+          f.code === 'A'
+            ? {
+                ...f,
+                files: [...f.files, { id: 'CLIP3', lane: 'video', container: 'mp4', bytes: 10 }],
+              }
+            : f,
+        ),
+      }),
+    )
+    const { wrapper } = await mountEditing(EditorJobPage, { path: PATH })
+    const button = wrapper.find('[data-test="editor-block-download-A"]')
+    expect(button.text()).toBe('Download clips: 2')
+    await button.trigger('click')
+    await vi.runAllTimersAsync()
+    await flushPromises()
+    expect(vi.mocked(editingApi.footageLinks).mock.calls.map((c) => c[2])).toEqual([
+      ['CLIP1'],
+      ['CLIP3'],
+    ])
+  })
+
   it('shows the banner when the script changed under the editor', async () => {
     vi.mocked(editingApi.job).mockResolvedValue(
       jobPage({ script_changed_at: '2026-10-20T10:00:00Z' }),
