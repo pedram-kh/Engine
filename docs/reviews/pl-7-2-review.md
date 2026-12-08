@@ -292,3 +292,60 @@ the line `[peak-memory] 24.0 MB peak of memory_limit 2G` printed. `composer vali
 checks the result first, including the two new `[peak-memory]` lines.
 
 The `pl72-*` containers and their databases (`pl72_boot`, `pl72_test`) are left in place for the screens stage.
+
+# Stage 2 (2026-12-08): screens for final ads and deliverables
+
+Prompt: "PL-7.2 STAGE 2: SCREENS FOR FINAL ADS AND DELIVERABLES. NO PUSH." Start tip `5a6bbd1d49dd7ff3b0fd255e0bdf39d0ee9b2eed` on
+`pl` (= `origin/pl`, `0 0`, clean; a descendant of `ea543909`; it is the commit that raised the memory limit of the hermetic and SQLite
+runs). No earlier session of this prompt had left commits or uncommitted work.
+
+## Part 0 — what Stage 1 left open
+
+### 0.1 CI at the start tip
+
+Run **48103391025** on `5a6bbd1d`. At the start: Backend quick and Portal green, the other jobs running. The final state of every job
+and the three peak-memory figures are written below in "0.1, read again".
+
+### 0.2 Lock proofs on PostgreSQL 17, and the ad storage test against MinIO
+
+- `tests/Feature/Modules/LockProofs/Pl72AdsLockProofsTest.php` on **PostgreSQL 17.12** (`pl72-pg17`, 127.0.0.1:55527, database
+  `pl72_test`, `DB_*` set for that one command): **11 passed, 205 assertions**, 71.7 s. With Stage 1's PG 16 and PG 18 runs, the
+  proofs have now run on all three servers.
+- **The ad storage test did not exist** (Stage 1's ad tests use the in-memory or file store). Written in this part:
+  `tests/Feature/Modules/Editing/Pl72AdsMinioContractTest.php`, local only like `Pl63MinioContractTest` (skipped unless the three
+  `PL63_MINIO_*` variables are set; group `minio`). It goes through the API routes the browser calls, with the real
+  `S3FootageStorage`:
+  - an ad upload of two parts (16 MiB + 4 KiB) is cut after the first part, resumed from what the store lists (`parts: [1]`), refused
+    at finish while part 2 is missing, then finished as V1; the object's size and its `ftyp` box are read back; the play link answers a
+    range request with 206 and `video/mp4`; the download link carries `attachment; filename="S…-ad-a-v1-…"`;
+  - a 180 × 320 JPEG thumbnail is sent in one part, finished (width and height read from its bytes), and served inline as
+    `image/jpeg` with the same bytes; PNG-like bytes sent as a thumbnail are refused (`editing.thumbnail_invalid`), the object is gone
+    from the store, and the version has no thumbnail link (404).
+- **Run against my own MinIO, `pl72-minio`** (made in this part: `bitnamilegacy/minio:2025.7.23-debian-12-r5`, 127.0.0.1:9212,
+  credentials generated into a mode-600 file `/Users/pedram/pl72-walk/.minio.env`, never printed; bucket `pl72-ads` made by the
+  test). Not the pl71 one. Database: SQLite in memory. **2 passed, 80 assertions.**
+- Not break-reverted (it is a contract test of the store, not a gate).
+
+### 0.3 The two locks Stage 1 called "not proven alone"
+
+Stage 1's break-reverts P2/P2b and P3 stayed green: removing submit's job lock, or the first read's job lock, did not make a test go
+red, because another safeguard held in the race that was tested. Neither lock is code that does nothing. In plain words:
+
+- **Submit's lock on the job** (`EditingAdReader::submit`). Submit reads the job (whose editor, which state), checks the ads, and then
+  writes the job "in review". The lock makes every other writer of the job wait until submit has finished, and makes submit wait for
+  them. The writers that touch only the job row, and never an ad row, are: the editor's give-back, a manager's reassign or unassign,
+  the editor's removal from the agency, "Send update" (which can put the job on hold), and a second submit. Without the lock, any of
+  them can commit between submit's checks and submit's write, and submit then writes from what it read before: a job given back or
+  reassigned a moment ago would still go "in review" for the old editor; a job put on hold would go "in review"; two submits would both
+  write, giving two audit rows and two bells. **The ad locks do not cover this**, because those writers do not lock ads. The test A7
+  races submit against the finish of an upload, which does lock the ad, so it stays green without the job lock. Recorded: the missing
+  proof is tech-debt **151**. No code changed.
+- **The first read's lock on the job** (`EditingAds::ensure`). On the first look at a job's upload page, the server makes (or retires,
+  or marks as changed) the job's ads to match the job's script version. The lock makes this wait for anyone changing the job at that
+  moment and then work from the job as it is after them. The unique key on `(job, hook)` already stops a second ad being made for the
+  same hook, which is why A1 (two first reads) stays green. **What the unique key does not cover:** a "Send update" that changes the
+  job's script version while the read runs. Without the lock, the read can work from the old version: it can bring back an ad whose hook
+  just left, or retire one that just arrived, for as long as it takes the next locked write (an upload's finish or submit) to put it
+  right; in that time the deliverables page could show the wrong set of ads. That is small and short, but real, and no other safeguard
+  stops it. Also tech-debt **151**. No code changed.
+- So the honest answer is **not "nothing"** for either lock, and no removal is proposed.
