@@ -138,6 +138,21 @@ describe('AgencyMembersCard — Remove from agency (PL-7.1 Part R)', () => {
     expect(document.body.textContent).toContain('without your reason')
   })
 
+  it('the role filter offers Editor beside Staff (control), and choosing it asks the members index for editors', async () => {
+    const h = await mountCard(true)
+    teardown = h.unmount
+    expect(
+      h.wrapper.find('[data-testid="admin-agency-members-role-filter-agency_staff"]').exists(),
+    ).toBe(true)
+    const chip = h.wrapper.find('[data-testid="admin-agency-members-role-filter-agency_editor"]')
+    expect(chip.text()).toBe('Editor')
+    await chip.trigger('click')
+    await flushPromises()
+    expect(vi.mocked(adminAgenciesApi.members).mock.calls.at(-1)?.[1]).toMatchObject({
+      role: 'agency_editor',
+    })
+  })
+
   it('an editor row reads "Editor" in the role column', async () => {
     const h = await mountCard(true)
     teardown = h.unmount

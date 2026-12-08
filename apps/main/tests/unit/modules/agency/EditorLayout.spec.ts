@@ -43,7 +43,7 @@ import EditorLayout from '@/modules/agency/layouts/EditorLayout.vue'
 
 let wrapper: VueWrapper | undefined
 
-async function mountEditor(editing: boolean, at = '/editor/jobs'): Promise<void> {
+async function mountEditor(editing: boolean, at = '/editor/jobs', phone = false): Promise<void> {
   window.localStorage.clear()
   __resetThemePreferenceForTests()
   const pinia = createPinia()
@@ -97,6 +97,8 @@ async function mountEditor(editing: boolean, at = '/editor/jobs'): Promise<void>
   })
   const vuetify = createVuetify({
     ...buildVuetifyOptions(false),
+    // jsdom is 1024 wide, which Vuetify counts as a phone by default: say the width class explicitly either way.
+    display: { mobileBreakpoint: phone ? 5000 : 0 },
     components: vuetifyComponents,
     directives: vuetifyDirectives,
   })
@@ -137,6 +139,15 @@ describe('EditorLayout', () => {
     expect(q('[data-test="page"]')).not.toBeNull()
     expect(q('[data-test="editor-flag-off"]')).toBeNull()
     expect(editingApi.counts).toHaveBeenCalledTimes(1)
+  })
+
+  it('a phone: the menu starts closed (it would cover the page); a wide screen: open (control)', async () => {
+    await mountEditor(true, '/editor/jobs', true)
+    expect(q('.v-navigation-drawer')?.classList.contains('v-navigation-drawer--active')).toBe(false)
+    wrapper?.unmount()
+    document.body.innerHTML = ''
+    await mountEditor(true)
+    expect(q('.v-navigation-drawer')?.classList.contains('v-navigation-drawer--active')).toBe(true)
   })
 
   it('has none of the agency shell menu', async () => {

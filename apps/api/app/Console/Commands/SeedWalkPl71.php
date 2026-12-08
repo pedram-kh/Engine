@@ -1,0 +1,66 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Console\Commands;
+
+use Database\Seeders\Pl71WalkSeeder;
+use Illuminate\Console\Command;
+use Illuminate\Support\Facades\DB;
+
+/**
+ * PL-7.1 walk: builds {@see Pl71WalkSeeder} (on top of the PL-6X.2 walk) on a throwaway local database and prints who signs in how.
+ * The password is an argument for this one run and is never written anywhere; the addresses file has no password in it.
+ */
+final class SeedWalkPl71 extends Command
+{
+    protected $signature = 'walk:seed-pl71 {password : The password for every walk agency, editor and creator account (at least 12 characters)} {--addresses= : Write the table of sign-ins (no password) to this file}';
+
+    protected $description = 'Build the PL-7.1 walk data on a throwaway local database and print who signs in how.';
+
+    public function handle(): int
+    {
+        if (! app()->environment(['local', 'testing'])) {
+            $this->error('Only in the local and testing environments.');
+
+            return self::FAILURE;
+        }
+        $db = DB::connection()->getDatabaseName();
+        if (in_array($db, ['catalyst', 'catalyst_demo'], true)) {
+            $this->error('Never on the databases named "catalyst" or "catalyst_demo".');
+
+            return self::FAILURE;
+        }
+        $password = (string) $this->argument('password');
+        if (mb_strlen($password) < 12) {
+            $this->error('The password needs at least 12 characters.');
+
+            return self::FAILURE;
+        }
+        $this->line("Database: {$db}");
+        Pl71WalkSeeder::$password = $password;
+        try {
+            $this->call('db:seed', ['--class' => Pl71WalkSeeder::class, '--force' => true]);
+        } finally {
+            Pl71WalkSeeder::$password = null;
+        }
+        $rows = SeedWalkPl6x2::rows();
+        // The three editors are on reserved example domains, outside the PL-6X.2 table's domains: listed here, before the client people.
+        $editors = DB::table('users')->join('agency_users', 'agency_users.user_id', '=', 'users.id')->join('agencies', 'agencies.id', '=', 'agency_users.agency_id')
+            ->whereIn('users.email', Pl71WalkSeeder::EDITORS)->orderBy('users.id')->get(['users.name', 'users.email', 'agencies.name as agency']);
+        $at = count(array_filter($rows, static fn (array $r): bool => $r['app'] !== 'portal' && $r['app'] !== 'agency Client access'));
+        $extra = [];
+        foreach ($editors as $e) {
+            $extra[] = ['who' => (string) $e->name, 'role' => 'agency editor, '.$e->agency, 'app' => 'main app', 'how' => $e->email.' and the password you gave', 'link' => ''];
+        }
+        array_splice($rows, $at, 0, $extra);
+        $this->table(['Who', 'Role', 'Signs in at', 'How'], array_map(static fn (array $r): array => [$r['who'], $r['role'], $r['app'], $r['how']], $rows));
+        $path = (string) $this->option('addresses');
+        if ($path !== '') {
+            file_put_contents($path, SeedWalkPl6x2::addressesText($db, $rows));
+            $this->line('Written: '.$path.' (no password in it).');
+        }
+
+        return self::SUCCESS;
+    }
+}

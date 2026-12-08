@@ -43,6 +43,7 @@ function emailGuardAllowlist(): array
         'app/Modules/Identity/Listeners/SendAccountDeletionRequestedMail.php' => 'Account-lifecycle security notice (AH-104b-del): the confirmation that deletion was requested, with the date and what to do if it was not them. Must always arrive; no NotificationType, so no preference exists.',
         'app/Modules/Agencies/Services/AgencyInvitationService.php' => 'Invites a person who may have no account (and so no preferences) to join an agency.',
         'app/Modules/Admin/Http/Controllers/AdminAgencyMemberController.php' => 'Admin-initiated agency-member invite/reset. Account lifecycle, no type.',
+        'app/Modules/Agencies/Services/MemberRemoval.php' => 'PL-7.1 Part R (ruling R-5): the one "your access to <agency> has ended" mail when a platform admin removes a member. Account lifecycle, always on, no type; no reason in it.',
         'app/Modules/Creators/Services/BulkInviteService.php' => 'Admin bulk invite of people who may have no account. No type.',
         'app/Modules/Creators/Services/IncompleteCreatorNudgeService.php' => 'Onboarding nudge with its own kill-switch flag and its own once-only ledger; no NotificationType. A preference surface for it is a separate decision.',
         'app/Modules/Agencies/Http/Controllers/CreatorBlacklistController.php' => 'Account-level blacklist notice. No type.',

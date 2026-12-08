@@ -320,6 +320,20 @@ jobs:
           --health-interval 5s
           --health-timeout 3s
           --health-retries 10
+      # PL-7.1: a real object store for the editor checks (the brand kit's files and the job page's file links). Used only by the
+      # PL-7.1 steps at the end of this job; the main suite above keeps its local media disk.
+      minio:
+        image: bitnamilegacy/minio:latest
+        env:
+          MINIO_ROOT_USER: minioadmin
+          MINIO_ROOT_PASSWORD: minioadmin
+        ports:
+          - 9000:9000
+        options: >-
+          --health-cmd "curl -fsS http://127.0.0.1:9000/minio/health/live"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
     env:
       # Laravel runtime configuration. CACHE_STORE=database is the
       # chunk-6.8 hermeticity contract — see playwright.config.ts
@@ -438,6 +452,42 @@ jobs:
         # Playwright's `playwright.config.ts` reads it both for the
         # `extraHTTPHeaders` block and the API webServer env block.
         run: pnpm --filter @catalyst/main test:e2e
+
+      # PL-7.1: the video editor's side (sign-in lands on My jobs, the web wall on every agency address with a staff control, claim,
+      # a file link, the lost claim) and the platform admin's member removal (removal with a reason, refused at once, the job back in
+      # the pool, the last admin). Its own throwaway database `pl71_e2e` (migrated, then migrated fresh and seeded by the config's global
+      # setup before each run), the MinIO service above, each spec run alone.
+      - name: Create the throwaway database for the PL-7.1 suites
+        env:
+          PGPASSWORD: catalyst
+        run: psql -h 127.0.0.1 -U catalyst -d catalyst -c "CREATE DATABASE pl71_e2e"
+
+      - name: Migrate the PL-7.1 throwaway database
+        working-directory: apps/api
+        env:
+          DB_DATABASE: pl71_e2e
+        run: php artisan migrate --force
+
+      - name: Create the media bucket in MinIO (PL-7.1)
+        env:
+          AWS_ENDPOINT_URL: http://127.0.0.1:9000
+        run: aws s3 mb s3://catalyst-engine-media
+
+      - name: Run Playwright tests (PL-7.1 editor)
+        working-directory: apps/main
+        env:
+          DB_DATABASE: pl71_e2e
+          AWS_ENDPOINT_URL: http://127.0.0.1:9000
+          AWS_USE_PATH_STYLE_ENDPOINT: 'true'
+        run: pnpm exec playwright test --config playwright.pl71.config.ts playwright/pl71/pl71-editor.spec.ts
+
+      - name: Run Playwright tests (PL-7.1 member removal)
+        working-directory: apps/main
+        env:
+          DB_DATABASE: pl71_e2e
+          AWS_ENDPOINT_URL: http://127.0.0.1:9000
+          AWS_USE_PATH_STYLE_ENDPOINT: 'true'
+        run: pnpm exec playwright test --config playwright.pl71.config.ts playwright/pl71/pl71-admin.spec.ts
 
       - name: Upload Playwright report
         # `always()` (instead of `failure()`) so traces from

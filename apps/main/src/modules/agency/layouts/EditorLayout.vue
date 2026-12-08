@@ -17,6 +17,7 @@ import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
 import { storeToRefs } from 'pinia'
+import { useDisplay } from 'vuetify'
 
 import ImpersonationBanner from '@/modules/impersonation/components/ImpersonationBanner.vue'
 import AgencyNotificationBell from '@/modules/agency/components/AgencyNotificationBell.vue'
@@ -36,7 +37,10 @@ const route = useRoute()
 const authStore = useAuthStore()
 const { user, isLoggingOut } = storeToRefs(authStore)
 
-const drawer = ref(true)
+// Open beside the page on a wide screen; closed on a phone, where it would cover the page until the menu button is pressed
+// (found in the PL-7.1 browser pass at 390).
+const { mobile } = useDisplay()
+const drawer = ref(!mobile.value)
 const userMenuOpen = ref(false)
 
 const editingOn = computed(() => user.value?.attributes.features?.editing === true)

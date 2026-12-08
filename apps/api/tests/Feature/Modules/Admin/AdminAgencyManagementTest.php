@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Modules\Agencies\Database\Factories\AgencyFactory;
 use App\Modules\Agencies\Database\Factories\AgencyMembershipFactory;
+use App\Modules\Agencies\Enums\AgencyRole;
 use App\Modules\Audit\Enums\AuditAction;
 use App\Modules\Audit\Models\AuditLog;
 use App\Modules\Identity\Enums\UserType;
@@ -83,6 +84,19 @@ it('returns the agency detail with member count', function (): void {
     expect($response->status())->toBe(200);
     expect($response->json('data.attributes.member_count'))->toBe(2);
     expect($response->json('data.attributes.is_suspended'))->toBeFalse();
+});
+
+it('PL-7.1: the member count includes an editor, and still leaves out a pending invitation (control)', function (): void {
+    $admin = makeAgencyMgmtAdmin();
+    $agency = AgencyFactory::new()->createOne();
+    AgencyMembershipFactory::new()->forAgency($agency)->admin()->createOne();
+    AgencyMembershipFactory::new()->forAgency($agency)->createOne(['role' => AgencyRole::AgencyEditor]);
+    AgencyMembershipFactory::new()->forAgency($agency)->pendingInvitation()->createOne();
+
+    $response = $this->actingAs($admin, 'web_admin')->getJson("/api/v1/admin/agencies/{$agency->ulid}");
+
+    expect($response->status())->toBe(200);
+    expect($response->json('data.attributes.member_count'))->toBe(2);
 });
 
 // ─── Suspend ────────────────────────────────────────────────────────────

@@ -115,7 +115,8 @@ const FROZEN_AGENCY_FILES: ReadonlyArray<readonly [string, string]> = [
     // Pinned in PL-7.1 (2026-12-08): the video editor's own shell. It lives in this module only because the agency theme may be
     // imported from here alone; it is a new file, so AgencyLayout and the agency baseline walk are untouched.
     'apps/main/src/modules/agency/layouts/EditorLayout.vue',
-    'ac46f0b6f133f306717b15aa2d3ac6d839c46cf1b8410f085dbdd31a91472448',
+    // Re-pinned the same day: the menu starts closed on a phone (browser pass at 390).
+    'c5de5b0b2ab94ed87b356ffc2ed57cd0d86aa3691f6a770a1a42dc5f121ebfe2',
   ],
   [
     'apps/main/src/modules/agency/status/agencyBrandTone.ts',

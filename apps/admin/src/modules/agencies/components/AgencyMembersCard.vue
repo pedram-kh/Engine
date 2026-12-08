@@ -55,11 +55,12 @@ const emit = defineEmits<{
   (e: 'acted', payload: { messageKey: string; color: string }): void
 }>()
 
-// The three role options reuse the same `roles.*` strings the table cell
+// The role options reuse the same `roles.*` strings the table cell
 // renders, so a role reads identically in the filter and in the row.
+// PL-7.1: Editor added (the table lists editors; found in the walk pass).
 const roleFilterItems = [
   { label: t('admin.agencies.members.filters.all'), value: 'all' },
-  ...(['agency_admin', 'agency_manager', 'agency_staff'] as const).map((role) => ({
+  ...(['agency_admin', 'agency_manager', 'agency_staff', 'agency_editor'] as const).map((role) => ({
     label: t(`admin.agencies.members.roles.${role}`),
     value: role,
   })),

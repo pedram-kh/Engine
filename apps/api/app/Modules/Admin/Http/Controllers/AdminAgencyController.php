@@ -249,6 +249,8 @@ final class AdminAgencyController
                 AgencyRole::AgencyAdmin->value,
                 AgencyRole::AgencyManager->value,
                 AgencyRole::AgencyStaff->value,
+                // PL-7.1: editors are members too (the Members table lists them); found in the walk pass, the count had left them out.
+                AgencyRole::AgencyEditor->value,
             ])
             ->selectRaw('agency_id, count(*) as aggregate')
             ->groupBy('agency_id')

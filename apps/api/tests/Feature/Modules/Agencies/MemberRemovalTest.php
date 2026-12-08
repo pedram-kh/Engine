@@ -247,7 +247,7 @@ it('one audit entry: who removed whom, from which agency, the role, the reason i
 
     $rows = AuditLog::query()->where('action', 'agency.member_removed')->get();
     expect($rows)->toHaveCount(1);
-    $row = $rows[0];
+    $row = $rows->firstOrFail();
     expect($row->actor_id)->toBe($platform->id)
         ->and($row->subject_id)->toBe($staff->id)
         ->and($row->reason)->toBe(PR_REASON)
@@ -271,9 +271,10 @@ it('an editor\'s claimed job goes back to the pool in the same step (one editing
         ->and($job->assignment_source)->toBeNull()
         ->and(EditingJobs::inPool($job))->toBeTrue();
     $unassigned = AuditLog::query()->where('action', 'editing.job_unassigned')->get();
+    $first = $unassigned->firstOrFail();
     expect($unassigned)->toHaveCount(1)
-        ->and($unassigned[0]->actor_id)->toBe($platform->id)
-        ->and(F::meta($unassigned[0]))->toMatchArray(['job_id' => $job->id, 'previous_editor_user_id' => $w['editor']->id]);
+        ->and($first->actor_id)->toBe($platform->id)
+        ->and(F::meta($first))->toMatchArray(['job_id' => $job->id, 'previous_editor_user_id' => $w['editor']->id]);
     expect(F::meta(AuditLog::query()->where('action', 'agency.member_removed')->firstOrFail())['jobs_returned'])->toBe(1);
     // The job is claimable again by another editor.
     F::claim($w, $job, $w['editor2'])->assertOk();
@@ -364,13 +365,13 @@ it('ruling 1: a new invitation, accepted, re-activates the same row with the NEW
         ->and($back->role)->toBe(AgencyRole::AgencyManager)
         ->and($back->invited_by_user_id)->toBe($admin->id)
         ->and($back->invited_at?->equalTo($invitation->created_at))->toBeTrue()
-        ->and($back->accepted_at?->greaterThanOrEqualTo($row->accepted_at))->toBeTrue()
+        ->and($row->accepted_at !== null && $back->accepted_at?->greaterThanOrEqualTo($row->accepted_at))->toBeTrue()
         ->and(AgencyMembership::query()->withTrashed()->where('agency_id', $agency->id)->where('user_id', $staff->id)->count())->toBe(1);
     prAgencyGet($agency, $staff)->assertOk();
 
     $returned = AuditLog::query()->where('action', 'agency.member_returned')->get();
     expect($returned)->toHaveCount(1)
-        ->and($returned[0]->metadata)->toBe(['agency_id' => $agency->id, 'membership_id' => $row->id, 'role' => 'agency_manager'])
+        ->and($returned->firstOrFail()->metadata)->toBe(['agency_id' => $agency->id, 'membership_id' => $row->id, 'role' => 'agency_manager'])
         ->and(AuditLog::query()->where('action', 'agency.member_removed')->count())->toBe(1);
 });
 

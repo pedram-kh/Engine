@@ -1,0 +1,98 @@
+import { expect, test } from '../fixtures/test'
+import { neutralizeThrottle, restoreThrottle } from '../fixtures/test-helpers'
+
+import { EDNA, ELI, STAFF, agencyAddresses, ids, signInMain } from './kit'
+
+/**
+ * PL-7.1 — the video editor's side in a real browser, against the real API and the seeded walk world (database `pl71_e2e`):
+ *   - an editor signs in and lands on My jobs;
+ *   - every agency address, typed by hand, shows "This page is not available" (the root "/" opens My jobs instead); a staff member
+ *     opens the same kind of address (control);
+ *   - two editors see the same pool job; the first claims it and lands on the job page, where a file link is made at that moment;
+ *     the second, a moment later, is told another editor took it.
+ * Run ALONE: `pnpm exec playwright test --config playwright.pl71.config.ts playwright/pl71/pl71-editor.spec.ts`.
+ */
+
+test.describe.configure({ mode: 'serial' })
+
+test.beforeEach(async ({ request }) => {
+  await neutralizeThrottle(request, 'auth-ip')
+  await neutralizeThrottle(request, 'auth-login-email')
+})
+test.afterEach(async ({ request }) => {
+  await restoreThrottle(request, 'auth-ip')
+  await restoreThrottle(request, 'auth-login-email')
+})
+
+test('an editor signs in and lands on My jobs', async ({ page }) => {
+  await signInMain(page, EDNA)
+  await expect(page).toHaveURL(/\/editor\/jobs$/)
+  await expect(page.locator('[data-test="editor-jobs-page"]')).toBeVisible()
+  await expect(page.locator('[data-test="editor-layout"]')).toBeVisible()
+})
+
+test('every agency address shows "not available" to an editor (the root opens My jobs); staff open them (control)', async ({
+  page,
+  browser,
+}) => {
+  const addresses = agencyAddresses()
+  expect(addresses.length).toBeGreaterThanOrEqual(35)
+
+  await signInMain(page, EDNA)
+  for (const address of addresses) {
+    await page.goto(address)
+    if (address === '/') {
+      // The one exception, as built: an editor at the root lands on My jobs.
+      await expect(page, address).toHaveURL(/\/editor\/jobs$/)
+      continue
+    }
+    await expect(page.locator('[data-test="editor-not-available"]'), address).toBeVisible()
+    await expect(page.locator('[data-test="agency-layout"]'), address).toHaveCount(0)
+  }
+
+  const staff = await (await browser.newContext()).newPage()
+  await signInMain(staff, STAFF)
+  for (const address of ['/', '/brands', '/campaigns']) {
+    await staff.goto(address)
+    await expect(staff.locator('[data-test="agency-layout"]'), address).toBeVisible()
+    await expect(staff.locator('[data-test="editor-not-available"]'), address).toHaveCount(0)
+  }
+  await staff.context().close()
+})
+
+test('claim: the first editor gets the job and a file link; the second loses the claim', async ({
+  page,
+  browser,
+}) => {
+  const { filipJob } = ids()
+  const eli = await (await browser.newContext()).newPage()
+  await signInMain(page, EDNA)
+  await signInMain(eli, ELI)
+  await page.goto('/editor/pool')
+  await eli.goto('/editor/pool')
+  await expect(page.locator(`[data-test="editing-claim-${filipJob}"]`)).toBeVisible()
+  await expect(eli.locator(`[data-test="editing-claim-${filipJob}"]`)).toBeVisible()
+
+  await page.locator(`[data-test="editing-claim-${filipJob}"]`).click()
+  await expect(page).toHaveURL(new RegExp(`/editor/jobs/${filipJob}$`))
+  await expect(page.locator('[data-test="editor-job-title"]')).toContainText('Filip Urban')
+
+  const link = page.waitForResponse(
+    (r) =>
+      r.url().includes(`/editing/jobs/${filipJob}/footage/links`) &&
+      r.request().method() === 'POST',
+  )
+  await page.locator('[data-test^="editor-block-download-"]').first().click()
+  const answer = await link
+  expect(answer.status()).toBe(200)
+  const body = (await answer.json()) as { data: { url: string }[] }
+  expect(body.data.length).toBeGreaterThan(0)
+  expect(body.data[0]?.url).toMatch(/^https?:\/\//)
+
+  await eli.locator(`[data-test="editing-claim-${filipJob}"]`).click()
+  await expect(eli.locator('[data-test="editing-pool-taken"]')).toContainText(
+    'Another editor took this job a moment ago.',
+  )
+  await expect(eli.locator(`[data-test="editing-claim-${filipJob}"]`)).toHaveCount(0)
+  await eli.context().close()
+})

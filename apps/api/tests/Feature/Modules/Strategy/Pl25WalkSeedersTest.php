@@ -89,7 +89,7 @@ it('N5: the cleanup removes the walk rows, notes and completions, and nothing el
 it('N6: every earlier walk cleanup seeder deletes the notes and the completions BEFORE the markets (L2)', function (): void {
     // PL-6.2: a clean-up that removes ONLY its own rows from tables that nothing in the wave depends on, and touches no agency, wave or
     // market, has no order to keep. It is named here with the reason, and the exemption is checked (it must not mention any of them).
-    $onlyOwnRows = ['Pl62WalkCleanupSeeder.php' => 'hand-off rows only', 'Pl63WalkCleanupSeeder.php' => 'footage rows only', 'Pl6x1WalkCleanupSeeder.php' => 'questionnaire and extra-file rows only', 'Pl6x2WalkCleanupSeeder.php' => 'client team, client file and file request rows only'];
+    $onlyOwnRows = ['Pl62WalkCleanupSeeder.php' => 'hand-off rows only', 'Pl63WalkCleanupSeeder.php' => 'footage rows only', 'Pl6x1WalkCleanupSeeder.php' => 'questionnaire and extra-file rows only', 'Pl6x2WalkCleanupSeeder.php' => 'client team, client file and file request rows only', 'Pl71WalkCleanupSeeder.php' => 'editing jobs, spec, brand kit rows and the three walk editors only'];
     foreach (glob(database_path('seeders/Pl*WalkCleanupSeeder.php')) ?: [] as $file) {
         $code = (string) file_get_contents($file);
         if (isset($onlyOwnRows[basename($file)])) {
