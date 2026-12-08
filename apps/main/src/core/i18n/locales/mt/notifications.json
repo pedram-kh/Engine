@@ -66,7 +66,8 @@
       "editing_question_posted": "Editur staqsa mistoqsija fuq xogħol.",
       "editing_answer_posted": "L-aġenzija tiegħek wieġbet fuq xogħol.",
       "editing_pool_grew": "Xogħlijiet ġodda ta’ editjar lesti biex jittieħdu.",
-      "editing_script_changed": "L-iskript ta’ wieħed mix-xogħlijiet tiegħek inbidel."
+      "editing_script_changed": "L-iskript ta’ wieħed mix-xogħlijiet tiegħek inbidel.",
+      "editing_job_submitted": "Editur bagħat xogħol għar-reviżjoni."
     },
     "preferences": {
       "title": "Letification settings",

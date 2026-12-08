@@ -66,7 +66,8 @@
       "editing_question_posted": "Ένας μοντέρ έκανε μια ερώτηση για μια εργασία.",
       "editing_answer_posted": "Το πρακτορείο σας απάντησε σε μια εργασία.",
       "editing_pool_grew": "Νέες εργασίες μοντάζ είναι έτοιμες για ανάληψη.",
-      "editing_script_changed": "Το σενάριο μιας από τις εργασίες σας άλλαξε."
+      "editing_script_changed": "Το σενάριο μιας από τις εργασίες σας άλλαξε.",
+      "editing_job_submitted": "Ένας μοντέρ έστειλε μια εργασία για έλεγχο."
     },
     "preferences": {
       "title": "Όχιtification settings",

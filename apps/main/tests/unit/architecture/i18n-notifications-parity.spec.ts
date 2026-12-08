@@ -196,10 +196,11 @@ describe('i18n notifications.* — en/pt/it parity + only-8-templated invariant'
       'client_team_person_added',
       'creator_approved',
       'creator_rejected',
-      // PL-7.1: the seven video-editing bells (agency side).
+      // PL-7.1: the seven video-editing bells (agency side); PL-7.2: job submitted.
       'editing_answer_posted',
       'editing_job_assigned',
       'editing_job_claimed',
+      'editing_job_submitted',
       'editing_job_unassigned',
       'editing_pool_grew',
       'editing_question_posted',

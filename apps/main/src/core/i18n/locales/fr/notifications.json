@@ -66,7 +66,8 @@
       "editing_question_posted": "Un monteur a posé une question sur un travail.",
       "editing_answer_posted": "Votre agence a répondu sur un travail.",
       "editing_pool_grew": "De nouveaux travaux de montage sont prêts à être pris.",
-      "editing_script_changed": "Le script de l’un de vos travaux a changé."
+      "editing_script_changed": "Le script de l’un de vos travaux a changé.",
+      "editing_job_submitted": "Un monteur a envoyé une mission pour relecture."
     },
     "preferences": {
       "title": "Paramètres de notification",

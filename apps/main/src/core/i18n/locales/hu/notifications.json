@@ -66,7 +66,8 @@
       "editing_question_posted": "Egy vágó kérdést tett fel egy feladatnál.",
       "editing_answer_posted": "Az ügynökséged válaszolt egy feladatnál.",
       "editing_pool_grew": "Új vágási feladatok várnak átvételre.",
-      "editing_script_changed": "Az egyik feladatod forgatókönyve megváltozott."
+      "editing_script_changed": "Az egyik feladatod forgatókönyve megváltozott.",
+      "editing_job_submitted": "Egy vágó ellenőrzésre küldött egy munkát."
     },
     "preferences": {
       "title": "Nemtification settings",

@@ -620,6 +620,13 @@ const LIVE_TYPES: Partial<Record<NotificationType, LiveNotificationType>> = {
     destination: { kind: 'list' },
     preference: null,
   },
+  // PL-7.2: an editor sent a job's final ads for review (the agency's admins and managers). Bell only; destination with the screens stage.
+  'editing.job_submitted': {
+    templateKey: 'notifications.types.editing_job_submitted',
+    recipient: 'agency',
+    destination: { kind: 'list' },
+    preference: null,
+  },
 }
 
 /**

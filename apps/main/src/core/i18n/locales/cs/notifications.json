@@ -66,7 +66,8 @@
       "editing_question_posted": "Střihač položil otázku k zakázce.",
       "editing_answer_posted": "Vaše agentura odpověděla k zakázce.",
       "editing_pool_grew": "Nové zakázky na střih čekají na převzetí.",
-      "editing_script_changed": "Scénář jedné z vašich zakázek se změnil."
+      "editing_script_changed": "Scénář jedné z vašich zakázek se změnil.",
+      "editing_job_submitted": "Střihač odeslal zakázku ke kontrole."
     },
     "preferences": {
       "title": "Nastavení oznámení",

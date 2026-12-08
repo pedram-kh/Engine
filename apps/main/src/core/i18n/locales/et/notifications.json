@@ -66,7 +66,8 @@
       "editing_question_posted": "Monteerija esitas töö kohta küsimuse.",
       "editing_answer_posted": "Sinu agentuur vastas töö juures.",
       "editing_pool_grew": "Uued montaažitööd ootavad võtmist.",
-      "editing_script_changed": "Ühe sinu töö stsenaarium muutus."
+      "editing_script_changed": "Ühe sinu töö stsenaarium muutus.",
+      "editing_job_submitted": "Monteerija saatis töö ülevaatamiseks."
     },
     "preferences": {
       "title": "Eitification settings",

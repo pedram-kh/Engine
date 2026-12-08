@@ -66,7 +66,8 @@
       "editing_question_posted": "Ein Cutter hat eine Frage zu einem Auftrag gestellt.",
       "editing_answer_posted": "Deine Agentur hat zu einem Auftrag geantwortet.",
       "editing_pool_grew": "Neue Schnittaufträge können übernommen werden.",
-      "editing_script_changed": "Das Skript eines deiner Aufträge hat sich geändert."
+      "editing_script_changed": "Das Skript eines deiner Aufträge hat sich geändert.",
+      "editing_job_submitted": "Ein Editor hat einen Auftrag zur Prüfung eingereicht."
     },
     "preferences": {
       "title": "Benachrichtigungseinstellungen",

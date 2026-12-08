@@ -66,7 +66,8 @@
       "editing_question_posted": "Un montatore ha fatto una domanda su un lavoro.",
       "editing_answer_posted": "La tua agenzia ha risposto su un lavoro.",
       "editing_pool_grew": "Nuovi lavori di montaggio sono pronti da prendere.",
-      "editing_script_changed": "Il copione di uno dei tuoi lavori è cambiato."
+      "editing_script_changed": "Il copione di uno dei tuoi lavori è cambiato.",
+      "editing_job_submitted": "Un montatore ha inviato un lavoro per la revisione."
     },
     "preferences": {
       "title": "Impostazioni notifiche",

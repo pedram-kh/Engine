@@ -66,7 +66,8 @@
       "editing_question_posted": "Montażysta zadał pytanie do zlecenia.",
       "editing_answer_posted": "Twoja agencja odpowiedziała przy zleceniu.",
       "editing_pool_grew": "Nowe zlecenia montażu czekają na przyjęcie.",
-      "editing_script_changed": "Scenariusz jednego z twoich zleceń się zmienił."
+      "editing_script_changed": "Scenariusz jednego z twoich zleceń się zmienił.",
+      "editing_job_submitted": "Montażysta wysłał zlecenie do przeglądu."
     },
     "preferences": {
       "title": "Ustawienia powiadomień",

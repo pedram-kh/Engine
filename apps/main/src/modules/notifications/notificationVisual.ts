@@ -80,6 +80,7 @@ const VISUALS: Partial<Record<NotificationType, NotificationVisual>> = {
   'editing.answer_posted': { icon: 'mdi-comment-text-outline', tone: 'info' },
   'editing.pool_grew': { icon: 'mdi-movie-open-plus-outline', tone: 'info' },
   'editing.script_changed': { icon: 'mdi-script-text-outline', tone: 'neutral' },
+  'editing.job_submitted': { icon: 'mdi-movie-check-outline', tone: 'info' },
 }
 
 /** The icon + tone for a type; an unknown type (the wire may send one) is a neutral bell. */

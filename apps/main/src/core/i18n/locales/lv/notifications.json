@@ -66,7 +66,8 @@
       "editing_question_posted": "Montētājs uzdeva jautājumu par darbu.",
       "editing_answer_posted": "Jūsu aģentūra atbildēja par darbu.",
       "editing_pool_grew": "Jauni montāžas darbi gaida, kad tos paņems.",
-      "editing_script_changed": "Viena no jūsu darbiem scenārijs ir mainījies."
+      "editing_script_changed": "Viena no jūsu darbiem scenārijs ir mainījies.",
+      "editing_job_submitted": "Montētājs nosūtīja darbu pārskatīšanai."
     },
     "preferences": {
       "title": "Nētification settings",
