@@ -527,3 +527,55 @@ describe('AcceptInvitationPage — the stranger (no-account) path (AH-095 S6)', 
     expect(link.exists()).toBe(true)
   })
 })
+
+describe('AcceptInvitationPage — an editor invitation this account cannot take (PL-7.1)', () => {
+  let teardown: (() => void) | null = null
+
+  beforeEach(() => {
+    vi.clearAllMocks()
+  })
+
+  afterEach(() => {
+    teardown?.()
+    teardown = null
+  })
+
+  for (const code of ['invitation.editor_must_be_new', 'invitation.role_not_available']) {
+    it(`${code}: one plain sentence that names no other agency and no creator`, async () => {
+      vi.mocked(authApi.me).mockResolvedValue(AUTHENTICATED_USER)
+      vi.mocked(invitationsApi.preview).mockResolvedValue({
+        data: makePreview({ role: 'agency_editor', account_exists: true }),
+      })
+      vi.mocked(invitationsApi.accept).mockRejectedValue(
+        new ApiError({ status: 409, code, message: 'refused' }),
+      )
+      const h = await mountAuthPage(AcceptInvitationPage, { initialRoute: ROUTE })
+      teardown = h.unmount
+      await flushPromises()
+      await h.wrapper.find('[data-test="accept-invitation-btn"]').trigger('click')
+      await flushPromises()
+
+      const card = h.wrapper.find('[data-test="accept-invitation-unavailable"]')
+      expect(card.exists()).toBe(true)
+      expect(card.text()).toContain("This invitation can't be accepted with this account.")
+      expect(h.wrapper.find('[data-test="accept-invitation-error"]').exists()).toBe(false)
+    })
+  }
+
+  it('another refusal still shows the generic error (control)', async () => {
+    vi.mocked(authApi.me).mockResolvedValue(AUTHENTICATED_USER)
+    vi.mocked(invitationsApi.preview).mockResolvedValue({
+      data: makePreview({ role: 'agency_editor' }),
+    })
+    vi.mocked(invitationsApi.accept).mockRejectedValue(
+      new ApiError({ status: 500, code: 'http.unknown_error', message: 'boom' }),
+    )
+    const h = await mountAuthPage(AcceptInvitationPage, { initialRoute: ROUTE })
+    teardown = h.unmount
+    await flushPromises()
+    await h.wrapper.find('[data-test="accept-invitation-btn"]').trigger('click')
+    await flushPromises()
+    expect(h.wrapper.find('[data-test="accept-invitation-unavailable"]').exists()).toBe(false)
+    expect(h.wrapper.find('[data-test="accept-invitation-error"]').exists()).toBe(true)
+  })
+})

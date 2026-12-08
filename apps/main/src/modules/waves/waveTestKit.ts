@@ -113,6 +113,8 @@ export interface MountKitOptions {
   handoff?: boolean
   /** PL-6X.1: `features.client_onboarding`. Left out the key is absent. */
   clientOnboarding?: boolean
+  /** PL-7.1: `features.editing`. Left out the key is absent. */
+  editing?: boolean
   route?: string
 }
 
@@ -146,6 +148,7 @@ export async function mountWithApp(
               ...(options.clientOnboarding === undefined
                 ? {}
                 : { client_onboarding: options.clientOnboarding }),
+              ...(options.editing === undefined ? {} : { editing: options.editing }),
             },
     },
   } as never
@@ -159,6 +162,7 @@ export async function mountWithApp(
       { path: '/brands/:ulid/edit', name: 'brands.edit', component: page },
       { path: '/brands/:ulid/questionnaire', name: 'brands.questionnaire', component: page },
       { path: '/brands/:ulid/waves/:waveUlid', name: 'waves.detail', component: page },
+      { path: '/brands/:ulid/waves/:waveUlid/editing', name: 'waves.editing', component: page },
       { path: '/campaigns/:ulid', name: 'campaigns.detail', component: page },
       { path: '/brands/:ulid/waves/:waveUlid/strategy', name: 'strategy.index', component: page },
       {

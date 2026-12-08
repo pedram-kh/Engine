@@ -18,6 +18,7 @@ import enApp from '@/core/i18n/locales/en/app.json'
 import enAuth from '@/core/i18n/locales/en/auth.json'
 import enNotifications from '@/core/i18n/locales/en/notifications.json'
 import { useAgencyStore } from '@/core/stores/useAgencyStore'
+import { useAuthStore } from '@/modules/auth/stores/useAuthStore'
 
 export type Role = 'agency_admin' | 'agency_manager' | 'agency_staff' | 'agency_editor'
 
@@ -33,6 +34,7 @@ export const EDITING_TEST_ROUTES = [
   'editor.not-available:/editor/not-available',
   'app.dashboard:/',
   'waves.detail:/brands/:ulid/waves/:waveUlid',
+  'waves.editing:/brands/:ulid/waves/:waveUlid/editing',
   'brands.detail:/brands/:ulid',
   'auth.sign-in:/sign-in',
   'auth.2fa.enable:/auth/2fa/enable',
@@ -48,10 +50,22 @@ export async function mountEditing(
     role?: Role
     path?: string
     props?: Record<string, unknown>
+    /** `/me` feature flags of the signed-in user (default: editing on). */
+    features?: Record<string, boolean>
   } = {},
 ): Promise<{ wrapper: ReturnType<typeof mount>; router: Router }> {
   const pinia = createPinia()
   setActivePinia(pinia)
+  useAuthStore().user = {
+    id: '01USER00000000000000000000',
+    type: 'users',
+    attributes: {
+      email: 'person@example.com',
+      name: 'Pat Person',
+      user_type: 'agency_user',
+      features: options.features ?? { editing: true },
+    },
+  } as never
   useAgencyStore().initFromUser([
     { agency_id: 'AGENCY', agency_name: 'Test Agency', role: options.role ?? 'agency_editor' },
   ])

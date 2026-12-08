@@ -1256,7 +1256,8 @@
       "roles": {
         "agency_admin": "Administrateur",
         "agency_manager": "Responsable",
-        "agency_staff": "Personnel"
+        "agency_staff": "Personnel",
+        "agency_editor": "Monteur"
       },
       "status": {
         "active": "Actif",
@@ -1298,7 +1299,9 @@
         "submitting": "Envoi…",
         "success": "Invitation envoyée à {email}.",
         "errors": {
-          "failed": "Échec de l'envoi de l'invitation."
+          "failed": "Échec de l'envoi de l'invitation.",
+          "editorMustBeNew": "Cette adresse ne peut pas être utilisée pour un monteur. Un monteur a besoin d'une adresse qui n'est pas encore utilisée sur Catalyst.",
+          "roleNotAvailable": "Ce rôle n'est pas disponible."
         }
       },
       "empty": {
@@ -1403,6 +1406,10 @@
         },
         "errors": {
           "failed": "Échec de l'acceptation de l'invitation."
+        },
+        "unavailable": {
+          "heading": "Cette invitation ne peut pas être utilisée",
+          "body": "Cette invitation ne peut pas être acceptée avec ce compte. Demandez à l'agence qui vous a invité."
         }
       }
     },
@@ -3398,7 +3405,18 @@
           "font": "Police",
           "end_card": "Carton de fin",
           "other": "Autre"
-        }
+        },
+        "title": "Kit de montage",
+        "subtitle": "Les fichiers que les monteurs reçoivent avec chaque tâche de cette marque : musique, logo, polices, carte de fin.",
+        "upload": "Téléverser",
+        "kindLabel": "Type de fichier",
+        "limit": "Tout type de fichier, jusqu'à 500 MB.",
+        "tooLarge": "Ce fichier dépasse 500 MB.",
+        "cancel": "Annuler",
+        "remove": "Retirer",
+        "removeTitle": "Retirer ce fichier ?",
+        "removeBody": "{name} ne sera plus remis aux monteurs.",
+        "notReady": "Téléversement en cours"
       },
       "creator": {
         "title": "Créateur"
@@ -3436,6 +3454,36 @@
         "tooFast": "Trop de requêtes en peu de temps. Patiente un instant et réessaie.",
         "generic": "Une erreur s'est produite. Réessaie.",
         "load": "Impossible de charger ce contenu."
+      },
+      "agency": {
+        "title": "Montage",
+        "backToWave": "Retour à la vague",
+        "jobsTitle": "Tâches",
+        "jobsSubtitle": "Une tâche est créée lorsque les images d'un créateur sont approuvées.",
+        "noJobs": "Aucune tâche pour le moment. Une tâche est créée lorsque les images d'un créateur sont approuvées.",
+        "editor": "Monteur",
+        "inPool": "Dans le pool ouvert",
+        "noEditor": "Aucun monteur",
+        "manage": "Gérer",
+        "view": "Voir",
+        "close": "Fermer",
+        "chooseEditor": "Choisir un monteur",
+        "noEditors": "Cette agence n'a pas encore de monteurs. Invitez-en un depuis Équipe.",
+        "assign": "Assigner",
+        "reassign": "Réassigner",
+        "dueDay": "Date limite",
+        "noDue": "Aucune date limite",
+        "notesLabel": "Notes pour le monteur",
+        "noNotes": "Aucune note.",
+        "save": "Enregistrer",
+        "saved": "Enregistré.",
+        "spec": {
+          "title": "Paramètres de montage",
+          "subtitle": "Ce que les monteurs livrent pour cette vague, et quand les montages sont attendus.",
+          "minSeconds": "Durée minimale (secondes)",
+          "maxSeconds": "Durée maximale (secondes)",
+          "dueDays": "Montages attendus (jours avant la mise en ligne)"
+        }
       }
     }
   },

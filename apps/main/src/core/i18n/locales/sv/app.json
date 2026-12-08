@@ -1256,7 +1256,8 @@
       "roles": {
         "agency_admin": "Administratör",
         "agency_manager": "Chef",
-        "agency_staff": "Personal"
+        "agency_staff": "Personal",
+        "agency_editor": "Redigerare"
       },
       "status": {
         "active": "Aktiv",
@@ -1298,7 +1299,9 @@
         "submitting": "Skickar…",
         "success": "Inbjudan skickad till {email}.",
         "errors": {
-          "failed": "Kunde inte skicka inbjudan."
+          "failed": "Kunde inte skicka inbjudan.",
+          "editorMustBeNew": "Den här adressen kan inte användas för en redigerare. Redigerare behöver en adress som inte redan används på Catalyst.",
+          "roleNotAvailable": "Den här rollen är inte tillgänglig."
         }
       },
       "empty": {
@@ -1403,6 +1406,10 @@
         },
         "errors": {
           "failed": "Kunde inte acceptera inbjudan."
+        },
+        "unavailable": {
+          "heading": "Den här inbjudan kan inte användas",
+          "body": "Den här inbjudan kan inte accepteras med det här kontot. Fråga byrån som bjöd in dig."
         }
       }
     },
@@ -3398,7 +3405,18 @@
           "font": "Typsnitt",
           "end_card": "Slutskylt",
           "other": "Övrigt"
-        }
+        },
+        "title": "Redigeringskit",
+        "subtitle": "Filer som redigerarna får med varje jobb för det här varumärket: musik, logotyp, typsnitt, slutkort.",
+        "upload": "Ladda upp",
+        "kindLabel": "Filtyp",
+        "limit": "Valfri filtyp, upp till 500 MB.",
+        "tooLarge": "Den här filen är större än 500 MB.",
+        "cancel": "Avbryt",
+        "remove": "Ta bort",
+        "removeTitle": "Ta bort den här filen?",
+        "removeBody": "{name} kommer inte längre att ges till redigerarna.",
+        "notReady": "Laddar upp"
       },
       "creator": {
         "title": "Kreatör"
@@ -3436,6 +3454,36 @@
         "tooFast": "För många förfrågningar på kort tid. Vänta en stund och försök igen.",
         "generic": "Något gick fel. Försök igen.",
         "load": "Det gick inte att läsa in."
+      },
+      "agency": {
+        "title": "Redigering",
+        "backToWave": "Tillbaka till vågen",
+        "jobsTitle": "Jobb",
+        "jobsSubtitle": "Ett jobb skapas när en kreatörs material godkänns.",
+        "noJobs": "Inga jobb ännu. Ett jobb skapas när en kreatörs material godkänns.",
+        "editor": "Redigerare",
+        "inPool": "I den öppna poolen",
+        "noEditor": "Ingen redigerare",
+        "manage": "Hantera",
+        "view": "Visa",
+        "close": "Stäng",
+        "chooseEditor": "Välj en redigerare",
+        "noEditors": "Den här byrån har inga redigerare ännu. Bjud in en från Team.",
+        "assign": "Tilldela",
+        "reassign": "Tilldela om",
+        "dueDay": "Leveransdag",
+        "noDue": "Ingen leveransdag",
+        "notesLabel": "Anteckningar till redigeraren",
+        "noNotes": "Inga anteckningar.",
+        "save": "Spara",
+        "saved": "Sparat.",
+        "spec": {
+          "title": "Redigeringsinställningar",
+          "subtitle": "Vad redigerarna levererar för den här vågen och när redigeringarna ska vara klara.",
+          "minSeconds": "Kortaste längd (sekunder)",
+          "maxSeconds": "Längsta längd (sekunder)",
+          "dueDays": "Redigeringar klara (dagar före publicering)"
+        }
       }
     }
   },

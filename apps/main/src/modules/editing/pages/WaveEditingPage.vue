@@ -1,0 +1,221 @@
+<script setup lang="ts">
+/**
+ * PL-7.1 (R4, Q22) — the wave's "Editing" tab: no frame, in the existing agency style. The wave's jobs (creator and script, stage,
+ * editor, due day), each opening a panel with Assign / Reassign, the due day, the strategist's notes and the questions thread; and the
+ * wave's editing settings (the fixed "What to deliver" fields and the edits-due rule).
+ *
+ * Admin and manager change things; staff read (each job's `can` says what the viewer may do). With `features.editing` off the page
+ * leaves for the wave before any `editing/*` request.
+ */
+import { computed, onMounted, ref } from 'vue'
+import { useI18n } from 'vue-i18n'
+import { useRoute, useRouter } from 'vue-router'
+import type { EditingJobRow } from '@catalyst/api-client'
+
+import { useAgencyStore } from '@/core/stores/useAgencyStore'
+import AgencyPageHeader from '@/modules/agency/components/AgencyPageHeader.vue'
+import { useAuthStore } from '@/modules/auth/stores/useAuthStore'
+import { membersApi } from '@/modules/agency-users/api/members.api'
+import { wavesApi } from '@/modules/waves/api/waves.api'
+import { editingApi } from '@/modules/editing/api/editing.api'
+import { formatDay } from '@/modules/editing/jobView'
+import EditingJobPill from '@/modules/editing/components/EditingJobPill.vue'
+import EditingJobPanel from '@/modules/editing/components/EditingJobPanel.vue'
+import WaveEditingSpecCard from '@/modules/editing/components/WaveEditingSpecCard.vue'
+
+const { t, locale } = useI18n()
+const route = useRoute()
+const router = useRouter()
+const agencyStore = useAgencyStore()
+const authStore = useAuthStore()
+
+const brandUlid = route.params.ulid as string
+const waveUlid = route.params.waveUlid as string
+
+const editingOn = computed(() => authStore.user?.attributes.features?.editing === true)
+const canManage = computed(
+  () => agencyStore.currentRole === 'agency_admin' || agencyStore.currentRole === 'agency_manager',
+)
+
+const waveName = ref<string | null>(null)
+const jobs = ref<EditingJobRow[]>([])
+const state = ref<'loading' | 'ready' | 'error'>('loading')
+const editors = ref<Array<{ id: string; name: string }>>([])
+const openJob = ref<string | null>(null)
+
+async function load(): Promise<void> {
+  const agencyId = agencyStore.currentAgencyId
+  if (agencyId === null) return
+  state.value = 'loading'
+  try {
+    jobs.value = await editingApi.jobs(agencyId, 'all', waveUlid)
+    state.value = 'ready'
+  } catch {
+    state.value = 'error'
+  }
+}
+
+async function loadEditors(): Promise<void> {
+  const agencyId = agencyStore.currentAgencyId
+  if (agencyId === null || !canManage.value) return
+  try {
+    const page = await membersApi.list(agencyId, {
+      role: 'agency_editor',
+      per_page: 100,
+      sort: 'name',
+    })
+    editors.value = page.data
+      .filter((m) => m.attributes.status === 'active')
+      .map((m) => ({ id: m.id, name: m.attributes.name }))
+  } catch {
+    editors.value = []
+  }
+}
+
+async function loadWave(): Promise<void> {
+  const agencyId = agencyStore.currentAgencyId
+  if (agencyId === null) return
+  try {
+    waveName.value = (await wavesApi.show(agencyId, brandUlid, waveUlid)).data.attributes.name
+  } catch {
+    waveName.value = null
+  }
+}
+
+function changed(next: EditingJobRow): void {
+  jobs.value = jobs.value.map((j) => (j.id === next.id ? { ...j, ...next } : j))
+}
+
+function jobName(j: EditingJobRow): string {
+  return t('app.editing.jobs.jobName', {
+    creator: j.creator.name ?? t('app.editing.creatorGone'),
+    number: j.script_number,
+  })
+}
+
+onMounted(async () => {
+  if (!editingOn.value) {
+    await router.replace({ name: 'waves.detail', params: { ulid: brandUlid, waveUlid } })
+    return
+  }
+  await Promise.all([load(), loadEditors(), loadWave()])
+})
+</script>
+
+<template>
+  <div
+    v-if="editingOn"
+    class="agency-page agency-page--snug wave-editing"
+    data-test="wave-editing-page"
+  >
+    <AgencyPageHeader
+      :title="t('app.editing.agency.title')"
+      :subtitle="waveName ?? undefined"
+      title-test="wave-editing-heading"
+    >
+      <template #leading>
+        <v-btn
+          icon="mdi-arrow-left"
+          variant="text"
+          :to="{ name: 'waves.detail', params: { ulid: brandUlid, waveUlid } }"
+          class="agency-icon-square"
+          :aria-label="t('app.editing.agency.backToWave')"
+          data-test="wave-editing-back"
+        />
+      </template>
+    </AgencyPageHeader>
+
+    <section class="agency-card mt-6" data-test="wave-editing-jobs">
+      <div class="agency-panel__head">
+        <div>
+          <h2 class="agency-card__title">{{ t('app.editing.agency.jobsTitle') }}</h2>
+          <p class="agency-panel__subtitle">{{ t('app.editing.agency.jobsSubtitle') }}</p>
+        </div>
+      </div>
+      <v-skeleton-loader v-if="state === 'loading'" type="table-row@3" />
+      <div
+        v-else-if="state === 'error'"
+        class="text-body-2"
+        role="alert"
+        data-test="wave-editing-jobs-error"
+      >
+        {{ t('app.editing.errors.load') }}
+        <v-btn variant="text" size="small" class="text-none" @click="load">
+          {{ t('app.editing.tryAgain') }}
+        </v-btn>
+      </div>
+      <p
+        v-else-if="jobs.length === 0"
+        class="agency-panel__empty"
+        data-test="wave-editing-jobs-empty"
+      >
+        {{ t('app.editing.agency.noJobs') }}
+      </p>
+      <table v-else class="agency-panel__table" data-test="wave-editing-jobs-table">
+        <thead>
+          <tr>
+            <th>{{ t('app.editing.jobs.col.job') }}</th>
+            <th>{{ t('app.editing.jobs.col.stage') }}</th>
+            <th>{{ t('app.editing.agency.editor') }}</th>
+            <th>{{ t('app.editing.jobs.col.due') }}</th>
+            <th />
+          </tr>
+        </thead>
+        <tbody>
+          <tr v-for="j in jobs" :key="j.id" :data-test="`wave-editing-job-${j.id}`">
+            <td>
+              <div class="font-weight-medium">{{ jobName(j) }}</div>
+              <div class="text-caption text-medium-emphasis">
+                {{ j.creator.market?.name ?? '' }}
+              </div>
+            </td>
+            <td><EditingJobPill :job="j" /></td>
+            <td :data-test="`wave-editing-job-editor-${j.id}`">
+              {{
+                j.editor?.name ??
+                (j.in_pool ? t('app.editing.agency.inPool') : t('app.editing.agency.noEditor'))
+              }}
+            </td>
+            <td>{{ formatDay(j.due_on, locale) ?? '—' }}</td>
+            <td class="text-right">
+              <v-btn
+                size="small"
+                variant="outlined"
+                class="text-none"
+                :data-test="`wave-editing-open-${j.id}`"
+                @click="openJob = j.id"
+              >
+                {{ canManage ? t('app.editing.agency.manage') : t('app.editing.agency.view') }}
+              </v-btn>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <WaveEditingSpecCard
+      v-if="agencyStore.currentAgencyId"
+      class="mt-6"
+      :agency-id="agencyStore.currentAgencyId"
+      :wave-id="waveUlid"
+      :can-manage="canManage"
+    />
+
+    <v-dialog
+      :model-value="openJob !== null"
+      max-width="640"
+      scrollable
+      @update:model-value="(v: boolean) => (v ? null : (openJob = null))"
+    >
+      <EditingJobPanel
+        v-if="openJob && agencyStore.currentAgencyId"
+        :key="openJob"
+        :agency-id="agencyStore.currentAgencyId"
+        :job-id="openJob"
+        :editors="editors"
+        @changed="changed"
+        @close="openJob = null"
+      />
+    </v-dialog>
+  </div>
+</template>

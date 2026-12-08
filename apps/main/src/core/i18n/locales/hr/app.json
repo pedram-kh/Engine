@@ -1256,7 +1256,8 @@
       "roles": {
         "agency_admin": "Administrator",
         "agency_manager": "Vodja",
-        "agency_staff": "Uslužbenec"
+        "agency_staff": "Uslužbenec",
+        "agency_editor": "Montažer"
       },
       "status": {
         "active": "Aktiven",
@@ -1298,7 +1299,9 @@
         "submitting": "Pošiljanje…",
         "success": "Poziv odeslána na {email}.",
         "errors": {
-          "failed": "Ni uspelo odeslat pozvánku."
+          "failed": "Ni uspelo odeslat pozvánku.",
+          "editorMustBeNew": "Ova adresa ne može se koristiti za montažera. Montažeru je potrebna adresa koja se još ne koristi na Catalystu.",
+          "roleNotAvailable": "Ova uloga nije dostupna."
         }
       },
       "empty": {
@@ -1403,6 +1406,10 @@
         },
         "errors": {
           "failed": "Ni uspelo přijmout pozvánku."
+        },
+        "unavailable": {
+          "heading": "Ovaj poziv se ne može koristiti",
+          "body": "Ovaj poziv se ne može prihvatiti s ovim računom. Obratite se agenciji koja vas je pozvala."
         }
       }
     },
@@ -3398,7 +3405,18 @@
           "font": "Font",
           "end_card": "Završna kartica",
           "other": "Ostalo"
-        }
+        },
+        "title": "Komplet za montažu",
+        "subtitle": "Datoteke koje montažeri dobivaju uz svaki posao ovog brenda: glazba, logotip, fontovi, završna kartica.",
+        "upload": "Prenesi",
+        "kindLabel": "Vrsta datoteke",
+        "limit": "Bilo koja vrsta datoteke, do 500 MB.",
+        "tooLarge": "Ova datoteka je veća od 500 MB.",
+        "cancel": "Odustani",
+        "remove": "Ukloni",
+        "removeTitle": "Ukloniti ovu datoteku?",
+        "removeBody": "{name} se više neće davati montažerima.",
+        "notReady": "Prijenos u tijeku"
       },
       "creator": {
         "title": "Kreator"
@@ -3436,6 +3454,36 @@
         "tooFast": "Previše zahtjeva u kratkom vremenu. Pričekaj trenutak i pokušaj ponovno.",
         "generic": "Nešto je pošlo po zlu. Pokušaj ponovno.",
         "load": "Ovo se nije moglo učitati."
+      },
+      "agency": {
+        "title": "Montaža",
+        "backToWave": "Natrag na val",
+        "jobsTitle": "Poslovi",
+        "jobsSubtitle": "Posao se stvara kad se snimke kreatora odobre.",
+        "noJobs": "Još nema poslova. Posao se stvara kad se snimke kreatora odobre.",
+        "editor": "Montažer",
+        "inPool": "U otvorenom bazenu",
+        "noEditor": "Nema montažera",
+        "manage": "Upravljaj",
+        "view": "Prikaži",
+        "close": "Zatvori",
+        "chooseEditor": "Odaberite montažera",
+        "noEditors": "Ova agencija još nema montažera. Pozovite jednog u odjeljku Tim.",
+        "assign": "Dodijeli",
+        "reassign": "Dodijeli ponovno",
+        "dueDay": "Rok",
+        "noDue": "Nema roka",
+        "notesLabel": "Bilješke za montažera",
+        "noNotes": "Nema bilješki.",
+        "save": "Spremi",
+        "saved": "Spremljeno.",
+        "spec": {
+          "title": "Postavke montaže",
+          "subtitle": "Što montažeri isporučuju za ovaj val i kada su montaže na redu.",
+          "minSeconds": "Najkraće trajanje (sekunde)",
+          "maxSeconds": "Najduže trajanje (sekunde)",
+          "dueDays": "Rok za montaže (dana prije objave)"
+        }
       }
     }
   },

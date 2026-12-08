@@ -1256,7 +1256,8 @@
       "roles": {
         "agency_admin": "Skrbnik",
         "agency_manager": "Vodja",
-        "agency_staff": "Uslužbenec"
+        "agency_staff": "Uslužbenec",
+        "agency_editor": "Urejevalec"
       },
       "status": {
         "active": "Aktiven",
@@ -1298,7 +1299,9 @@
         "submitting": "Pošiljanje…",
         "success": "Povabilo odeslána na {email}.",
         "errors": {
-          "failed": "Ni uspelo odeslat pozvánku."
+          "failed": "Ni uspelo odeslat pozvánku.",
+          "editorMustBeNew": "Tega naslova ni mogoče uporabiti za urejevalca. Urejevalci potrebujejo naslov, ki se v Catalyst še ne uporablja.",
+          "roleNotAvailable": "Ta vloga ni na voljo."
         }
       },
       "empty": {
@@ -1403,6 +1406,10 @@
         },
         "errors": {
           "failed": "Ni uspelo přijmout pozvánku."
+        },
+        "unavailable": {
+          "heading": "Tega povabila ni mogoče uporabiti",
+          "body": "Tega povabila ni mogoče sprejeti s tem računom. Vprašajte agencijo, ki vas je povabila."
         }
       }
     },
@@ -3398,7 +3405,18 @@
           "font": "Pisava",
           "end_card": "Zaključna kartica",
           "other": "Drugo"
-        }
+        },
+        "title": "Komplet za urejanje",
+        "subtitle": "Datoteke, ki jih urejevalci dobijo ob vsakem opravilu te blagovne znamke: glasba, logotip, pisave, končni zaslon.",
+        "upload": "Naloži",
+        "kindLabel": "Vrsta datoteke",
+        "limit": "Katera koli vrsta datoteke, do 500 MB.",
+        "tooLarge": "Ta datoteka je večja od 500 MB.",
+        "cancel": "Prekliči",
+        "remove": "Odstrani",
+        "removeTitle": "Odstranim to datoteko?",
+        "removeBody": "{name} urejevalci ne bodo več prejemali.",
+        "notReady": "Nalaganje"
       },
       "creator": {
         "title": "Ustvarjalec"
@@ -3436,6 +3454,36 @@
         "tooFast": "Preveč zahtev v kratkem času. Počakajte trenutek in poskusite znova.",
         "generic": "Nekaj je šlo narobe. Poskusite znova.",
         "load": "Tega ni bilo mogoče naložiti."
+      },
+      "agency": {
+        "title": "Urejanje",
+        "backToWave": "Nazaj na val",
+        "jobsTitle": "Opravila",
+        "jobsSubtitle": "Opravilo nastane, ko je posnetek ustvarjalca odobren.",
+        "noJobs": "Še ni opravil. Opravilo nastane, ko je posnetek ustvarjalca odobren.",
+        "editor": "Urejevalec",
+        "inPool": "V odprtih opravilih",
+        "noEditor": "Brez urejevalca",
+        "manage": "Upravljaj",
+        "view": "Poglej",
+        "close": "Zapri",
+        "chooseEditor": "Izberite urejevalca",
+        "noEditors": "Ta agencija še nima urejevalcev. Povabite enega prek Ekipe.",
+        "assign": "Dodeli",
+        "reassign": "Dodeli drugemu",
+        "dueDay": "Dan oddaje",
+        "noDue": "Brez dneva oddaje",
+        "notesLabel": "Opombe za urejevalca",
+        "noNotes": "Ni opomb.",
+        "save": "Shrani",
+        "saved": "Shranjeno.",
+        "spec": {
+          "title": "Nastavitve urejanja",
+          "subtitle": "Kaj urejevalci oddajo za ta val in kdaj so roki za urejanje.",
+          "minSeconds": "Najkrajša dolžina (sekunde)",
+          "maxSeconds": "Najdaljša dolžina (sekunde)",
+          "dueDays": "Urejanja so na vrsti (dni pred objavo)"
+        }
       }
     }
   },

@@ -1256,7 +1256,8 @@
       "roles": {
         "agency_admin": "Správce",
         "agency_manager": "Manažer",
-        "agency_staff": "Zaměstnanec"
+        "agency_staff": "Zaměstnanec",
+        "agency_editor": "Editor"
       },
       "status": {
         "active": "Aktívny",
@@ -1298,7 +1299,9 @@
         "submitting": "Odosielanie…",
         "success": "Pozvánka odoslaná na {email}.",
         "errors": {
-          "failed": "Nepodařilo sa odoslať pozvánku."
+          "failed": "Nepodařilo sa odoslať pozvánku.",
+          "editorMustBeNew": "Túto adresu nemožno použiť pre editora. Editori potrebujú adresu, ktorá sa v Catalyst ešte nepoužíva.",
+          "roleNotAvailable": "Táto rola nie je dostupná."
         }
       },
       "empty": {
@@ -1403,6 +1406,10 @@
         },
         "errors": {
           "failed": "Nepodařilo sa prijať pozvánku."
+        },
+        "unavailable": {
+          "heading": "Túto pozvánku nemožno použiť",
+          "body": "Túto pozvánku nemožno prijať s týmto účtom. Opýtajte sa agentúry, ktorá vás pozvala."
         }
       }
     },
@@ -3398,7 +3405,18 @@
           "font": "Písmo",
           "end_card": "Záverečná karta",
           "other": "Iné"
-        }
+        },
+        "title": "Súprava na strih",
+        "subtitle": "Súbory, ktoré editori dostanú ku každej úlohe tejto značky: hudba, logo, písma, záverečná obrazovka.",
+        "upload": "Nahrať",
+        "kindLabel": "Typ súboru",
+        "limit": "Akýkoľvek typ súboru, až do 500 MB.",
+        "tooLarge": "Tento súbor je väčší ako 500 MB.",
+        "cancel": "Zrušiť",
+        "remove": "Odstrániť",
+        "removeTitle": "Odstrániť tento súbor?",
+        "removeBody": "{name} sa editorom už nebude poskytovať.",
+        "notReady": "Nahráva sa"
       },
       "creator": {
         "title": "Tvorca"
@@ -3436,6 +3454,36 @@
         "tooFast": "Príliš veľa požiadaviek v krátkom čase. Chvíľu počkajte a skúste znova.",
         "generic": "Niečo sa pokazilo. Skúste znova.",
         "load": "Nepodarilo sa to načítať."
+      },
+      "agency": {
+        "title": "Strih",
+        "backToWave": "Späť na vlnu",
+        "jobsTitle": "Úlohy",
+        "jobsSubtitle": "Úloha vznikne, keď sa schváli záznam tvorcu.",
+        "noJobs": "Zatiaľ žiadne úlohy. Úloha vznikne, keď sa schváli záznam tvorcu.",
+        "editor": "Editor",
+        "inPool": "V otvorených úlohách",
+        "noEditor": "Bez editora",
+        "manage": "Spravovať",
+        "view": "Zobraziť",
+        "close": "Zavrieť",
+        "chooseEditor": "Vybrať editora",
+        "noEditors": "Táto agentúra zatiaľ nemá editorov. Pozvite jedného cez Tím.",
+        "assign": "Priradiť",
+        "reassign": "Priradiť inému",
+        "dueDay": "Deň odovzdania",
+        "noDue": "Bez dňa odovzdania",
+        "notesLabel": "Poznámky pre editora",
+        "noNotes": "Žiadne poznámky.",
+        "save": "Uložiť",
+        "saved": "Uložené.",
+        "spec": {
+          "title": "Nastavenia strihu",
+          "subtitle": "Čo editori pre túto vlnu odovzdávajú a kedy sú strihy splatné.",
+          "minSeconds": "Najkratšia dĺžka (sekundy)",
+          "maxSeconds": "Najdlhšia dĺžka (sekundy)",
+          "dueDays": "Strihy splatné (dni pred zverejnením)"
+        }
       }
     }
   },

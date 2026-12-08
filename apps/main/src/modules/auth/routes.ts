@@ -344,6 +344,14 @@ export const appRoutes: RouteRecordRaw[] = [
     component: () => import('@/modules/waves/pages/WaveDetailPage.vue'),
     meta: { layout: 'agency', guards: ['requireAuth', 'requireAgencyUser', 'requireNotEditor'] },
   },
+  // PL-7.1 (R4) — the wave's Editing tab: its jobs (assign, due day, notes, questions) and its editing settings. The page leaves for the
+  // wave unless `features.editing` is true.
+  {
+    path: '/brands/:ulid/waves/:waveUlid/editing',
+    name: 'waves.editing',
+    component: () => import('@/modules/editing/pages/WaveEditingPage.vue'),
+    meta: { layout: 'agency', guards: ['requireAuth', 'requireAgencyUser', 'requireNotEditor'] },
+  },
   // PL-2.1 — the Strategy & Scripts workspace of a wave. The page leaves for the wave (or the brand) unless
   // `features.strategy` is true, which needs `waves_enabled` AND `strategy_enabled`.
   {

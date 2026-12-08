@@ -44,6 +44,7 @@ import { useI18n } from 'vue-i18n'
 import { CEmptyState } from '@catalyst/ui'
 
 import { useAgencyStore } from '@/core/stores/useAgencyStore'
+import { useAuthStore } from '@/modules/auth/stores/useAuthStore'
 import { invitationsApi } from '../api/invitations.api'
 import { membersApi } from '../api/members.api'
 import InviteUserModal from '../components/InviteUserModal.vue'
@@ -52,6 +53,7 @@ import AgencyPageHeader from '@/modules/agency/components/AgencyPageHeader.vue'
 import AgencyStatusPill from '@/modules/agency/components/AgencyStatusPill.vue'
 const { t, locale } = useI18n()
 const agencyStore = useAgencyStore()
+const authStore = useAuthStore()
 
 // ---------------------------------------------------------------------------
 // Members table state
@@ -79,6 +81,10 @@ const memberRoleFilterItems: { label: string; value: RoleFilter }[] = [
   { label: t('app.agencyUsers.roles.agency_admin'), value: 'agency_admin' },
   { label: t('app.agencyUsers.roles.agency_manager'), value: 'agency_manager' },
   { label: t('app.agencyUsers.roles.agency_staff'), value: 'agency_staff' },
+  // PL-7.1: Editor joins the filter only while `features.editing` is on (nothing is added with it off).
+  ...(authStore.user?.attributes.features?.editing === true
+    ? [{ label: t('app.agencyUsers.roles.agency_editor'), value: 'agency_editor' as const }]
+    : []),
 ]
 
 async function loadMembers(): Promise<void> {

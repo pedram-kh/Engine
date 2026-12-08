@@ -1256,7 +1256,8 @@
       "roles": {
         "agency_admin": "Správce",
         "agency_manager": "Manažer",
-        "agency_staff": "Zaměstnanec"
+        "agency_staff": "Zaměstnanec",
+        "agency_editor": "Střihač"
       },
       "status": {
         "active": "Aktivní",
@@ -1298,7 +1299,9 @@
         "submitting": "Odesílání…",
         "success": "Pozvánka odeslána na {email}.",
         "errors": {
-          "failed": "Nepodařilo se odeslat pozvánku."
+          "failed": "Nepodařilo se odeslat pozvánku.",
+          "editorMustBeNew": "Tuto adresu nelze použít pro střihače. Střihači potřebují adresu, která se v Catalystu ještě nepoužívá.",
+          "roleNotAvailable": "Tato role není dostupná."
         }
       },
       "empty": {
@@ -1403,6 +1406,10 @@
         },
         "errors": {
           "failed": "Nepodařilo se přijmout pozvánku."
+        },
+        "unavailable": {
+          "heading": "Tuto pozvánku nelze použít",
+          "body": "Tuto pozvánku nelze přijmout s tímto účtem. Zeptejte se agentury, která vás pozvala."
         }
       }
     },
@@ -3398,7 +3405,18 @@
           "font": "Písmo",
           "end_card": "Závěrečná karta",
           "other": "Jiné"
-        }
+        },
+        "title": "Střihová sada",
+        "subtitle": "Soubory, které střihači dostanou ke každé zakázce této značky: hudba, logo, fonty, závěrečná obrazovka.",
+        "upload": "Nahrát",
+        "kindLabel": "Druh souboru",
+        "limit": "Libovolný typ souboru, až 500 MB.",
+        "tooLarge": "Tento soubor je větší než 500 MB.",
+        "cancel": "Zrušit",
+        "remove": "Odebrat",
+        "removeTitle": "Odebrat tento soubor?",
+        "removeBody": "{name} už nebude předáván střihačům.",
+        "notReady": "Nahrává se"
       },
       "creator": {
         "title": "Tvůrce"
@@ -3436,6 +3454,36 @@
         "tooFast": "Příliš mnoho požadavků v krátké době. Chvíli počkejte a zkuste to znovu.",
         "generic": "Něco se pokazilo. Zkuste to znovu.",
         "load": "Nepodařilo se načíst."
+      },
+      "agency": {
+        "title": "Střih",
+        "backToWave": "Zpět na vlnu",
+        "jobsTitle": "Zakázky",
+        "jobsSubtitle": "Zakázka vznikne, když jsou schváleny záběry tvůrce.",
+        "noJobs": "Zatím žádné zakázky. Zakázka vznikne, když jsou schváleny záběry tvůrce.",
+        "editor": "Střihač",
+        "inPool": "V otevřeném poolu",
+        "noEditor": "Žádný střihač",
+        "manage": "Spravovat",
+        "view": "Zobrazit",
+        "close": "Zavřít",
+        "chooseEditor": "Vyberte střihače",
+        "noEditors": "Tato agentura zatím nemá žádné střihače. Pozvěte jednoho v sekci Tým.",
+        "assign": "Přiřadit",
+        "reassign": "Přiřadit jinému",
+        "dueDay": "Termín",
+        "noDue": "Bez termínu",
+        "notesLabel": "Poznámky pro střihače",
+        "noNotes": "Žádné poznámky.",
+        "save": "Uložit",
+        "saved": "Uloženo.",
+        "spec": {
+          "title": "Nastavení střihu",
+          "subtitle": "Co střihači pro tuto vlnu dodávají a kdy jsou střihy hotové.",
+          "minSeconds": "Nejkratší délka (sekundy)",
+          "maxSeconds": "Nejdelší délka (sekundy)",
+          "dueDays": "Střihy hotové (dny před spuštěním)"
+        }
       }
     }
   },

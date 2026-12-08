@@ -1256,7 +1256,8 @@
       "roles": {
         "agency_admin": "Riarthóir",
         "agency_manager": "Bainisteoir",
-        "agency_staff": "Foireann"
+        "agency_staff": "Foireann",
+        "agency_editor": "Eagarthóir"
       },
       "status": {
         "active": "Gníomhach",
@@ -1298,7 +1299,9 @@
         "submitting": "Seoling…",
         "success": "Cuireadh sent to {email}.",
         "errors": {
-          "failed": "Failed to send invitation."
+          "failed": "Failed to send invitation.",
+          "editorMustBeNew": "Ní féidir an seoladh seo a úsáid d'eagarthóir. Teastaíonn seoladh ó eagarthóirí nach bhfuil in úsáid ar Catalyst fós.",
+          "roleNotAvailable": "Níl an ról seo ar fáil."
         }
       },
       "empty": {
@@ -1403,6 +1406,10 @@
         },
         "errors": {
           "failed": "Failed to accept invitation."
+        },
+        "unavailable": {
+          "heading": "Ní féidir an cuireadh seo a úsáid",
+          "body": "Ní féidir an cuireadh seo a ghlacadh leis an gcuntas seo. Fiafraigh den ghníomhaireacht a thug cuireadh duit."
         }
       }
     },
@@ -3398,7 +3405,18 @@
           "font": "Cló",
           "end_card": "Cárta deiridh",
           "other": "Eile"
-        }
+        },
+        "title": "Trealamh eagarthóireachta",
+        "subtitle": "Na comhaid a gheobhaidh na heagarthóirí le gach jab den bhranda seo: ceol, lógó, clófhoirne, cárta deiridh.",
+        "upload": "Uaslódáil",
+        "kindLabel": "Cineál comhaid",
+        "limit": "Aon chineál comhaid, suas le 500 MB.",
+        "tooLarge": "Tá an comhad seo níos mó ná 500 MB.",
+        "cancel": "Cealaigh",
+        "remove": "Bain",
+        "removeTitle": "An mbainfear an comhad seo?",
+        "removeBody": "Ní thabharfar {name} d'eagarthóirí a thuilleadh.",
+        "notReady": "Á uaslódáil"
       },
       "creator": {
         "title": "Cruthaitheoir"
@@ -3436,6 +3454,36 @@
         "tooFast": "An iomarca iarratas i mbeagán ama. Fan nóiméad agus bain triail eile as.",
         "generic": "Chuaigh rud éigin mícheart. Bain triail eile as.",
         "load": "Níorbh fhéidir é seo a lódáil."
+      },
+      "agency": {
+        "title": "Eagarthóireacht",
+        "backToWave": "Ar ais chuig an tonn",
+        "jobsTitle": "Jabanna",
+        "jobsSubtitle": "Cruthaítear jab nuair a cheadaítear ábhar scannáin cruthaitheora.",
+        "noJobs": "Níl aon jab ann fós. Cruthaítear jab nuair a cheadaítear ábhar scannáin cruthaitheora.",
+        "editor": "Eagarthóir",
+        "inPool": "Sa chomhthiomsú oscailte",
+        "noEditor": "Gan eagarthóir",
+        "manage": "Bainistigh",
+        "view": "Féach",
+        "close": "Dún",
+        "chooseEditor": "Roghnaigh eagarthóir",
+        "noEditors": "Níl aon eagarthóir ag an ngníomhaireacht seo fós. Tabhair cuireadh d'eagarthóir ón gcuid Foireann.",
+        "assign": "Sann",
+        "reassign": "Athsann",
+        "dueDay": "Lá dlite",
+        "noDue": "Gan lá dlite",
+        "notesLabel": "Nótaí don eagarthóir",
+        "noNotes": "Gan nótaí.",
+        "save": "Sábháil",
+        "saved": "Sábháilte.",
+        "spec": {
+          "title": "Socruithe eagarthóireachta",
+          "subtitle": "An rud a sheachadann na heagarthóirí don tonn seo, agus cathain a bhíonn na heagráin dlite.",
+          "minSeconds": "An fad is giorra (soicindí)",
+          "maxSeconds": "An fad is faide (soicindí)",
+          "dueDays": "Eagráin dlite (laethanta roimh an dul beo)"
+        }
       }
     }
   },

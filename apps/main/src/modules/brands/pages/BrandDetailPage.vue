@@ -14,6 +14,7 @@ import BrandClientAccessPanel from '../components/BrandClientAccessPanel.vue'
 import BrandClientFilesPanel from '../components/BrandClientFilesPanel.vue'
 import BrandQuestionnairePanel from '../components/BrandQuestionnairePanel.vue'
 import BrandWavesPanel from '../components/BrandWavesPanel.vue'
+import BrandEditingKit from '@/modules/editing/components/BrandEditingKit.vue'
 
 const { t, locale } = useI18n()
 const route = useRoute()
@@ -56,6 +57,11 @@ const questionnairePanels = computed(() =>
   portalPanels.value.length > 0 && authStore.user?.attributes.features?.client_onboarding === true
     ? ['questionnaire']
     : [],
+)
+// PL-7.1: the Editing kit card, only while `features.editing` is on. A zero-or-one list: with the flag off nothing is added (not even a
+// comment node) and no `editing/*` request is made.
+const editingKitPanels = computed(() =>
+  authStore.user?.attributes.features?.editing === true ? ['editing-kit'] : [],
 )
 const canDeletePeople = computed(() => agencyStore.currentRole === 'agency_admin')
 
@@ -267,6 +273,13 @@ onMounted(loadBrand)
           :brand-id="ulid"
           :can-manage="canWriteWaves"
           :can-delete="canDeletePeople"
+        />
+        <BrandEditingKit
+          v-for="p in editingKitPanels"
+          :key="p"
+          :agency-id="agencyStore.currentAgencyId ?? ''"
+          :brand-id="ulid"
+          :can-manage="canWriteWaves"
         />
       </div>
     </div>

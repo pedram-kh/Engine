@@ -1256,7 +1256,8 @@
       "roles": {
         "agency_admin": "Administratorius",
         "agency_manager": "Vadybininkas",
-        "agency_staff": "Darbuotojai"
+        "agency_staff": "Darbuotojai",
+        "agency_editor": "Montuotojas"
       },
       "status": {
         "active": "Aktyvus",
@@ -1298,7 +1299,9 @@
         "submitting": "Siųstiing…",
         "success": "Kvietimas sent to {email}.",
         "errors": {
-          "failed": "Failed to send invitation."
+          "failed": "Failed to send invitation.",
+          "editorMustBeNew": "Šio adreso negalima naudoti montuotojui. Montuotojams reikia adreso, kuris dar nenaudojamas Catalyst.",
+          "roleNotAvailable": "Šis vaidmuo nepasiekiamas."
         }
       },
       "empty": {
@@ -1403,6 +1406,10 @@
         },
         "errors": {
           "failed": "Failed to accept invitation."
+        },
+        "unavailable": {
+          "heading": "Šio kvietimo negalima naudoti",
+          "body": "Šio kvietimo negalima priimti su šia paskyra. Kreipkitės į agentūrą, kuri jus pakvietė."
         }
       }
     },
@@ -3398,7 +3405,18 @@
           "font": "Šriftas",
           "end_card": "Pabaigos kortelė",
           "other": "Kita"
-        }
+        },
+        "title": "Montavimo rinkinys",
+        "subtitle": "Failai, kuriuos montuotojai gauna su kiekvienu šio prekių ženklo darbu: muzika, logotipas, šriftai, baigiamasis kadras.",
+        "upload": "Įkelti",
+        "kindLabel": "Failo tipas",
+        "limit": "Bet kokio tipo failas, iki 500 MB.",
+        "tooLarge": "Šis failas didesnis nei 500 MB.",
+        "cancel": "Atšaukti",
+        "remove": "Pašalinti",
+        "removeTitle": "Pašalinti šį failą?",
+        "removeBody": "{name} montuotojams nebebus duodamas.",
+        "notReady": "Įkeliama"
       },
       "creator": {
         "title": "Kūrėjas"
@@ -3436,6 +3454,36 @@
         "tooFast": "Per daug užklausų per trumpą laiką. Palaukite akimirką ir bandykite dar kartą.",
         "generic": "Kažkas nepavyko. Bandykite dar kartą.",
         "load": "Nepavyko įkelti."
+      },
+      "agency": {
+        "title": "Montavimas",
+        "backToWave": "Atgal į bangą",
+        "jobsTitle": "Darbai",
+        "jobsSubtitle": "Darbai sukuriami, kai patvirtinama kūrėjo filmuota medžiaga.",
+        "noJobs": "Darbų dar nėra. Darbai sukuriami, kai patvirtinama kūrėjo filmuota medžiaga.",
+        "editor": "Montuotojas",
+        "inPool": "Atvirame telkinyje",
+        "noEditor": "Nėra montuotojo",
+        "manage": "Tvarkyti",
+        "view": "Peržiūrėti",
+        "close": "Uždaryti",
+        "chooseEditor": "Pasirinkite montuotoją",
+        "noEditors": "Ši agentūra dar neturi montuotojų. Pakvieskite vieną skiltyje Team.",
+        "assign": "Priskirti",
+        "reassign": "Priskirti iš naujo",
+        "dueDay": "Termino diena",
+        "noDue": "Termino dienos nėra",
+        "notesLabel": "Pastabos montuotojui",
+        "noNotes": "Pastabų nėra.",
+        "save": "Išsaugoti",
+        "saved": "Išsaugota.",
+        "spec": {
+          "title": "Montavimo nustatymai",
+          "subtitle": "Ką montuotojai pateikia šiai bangai ir kada reikia pateikti montažus.",
+          "minSeconds": "Trumpiausia trukmė (sekundėmis)",
+          "maxSeconds": "Ilgiausia trukmė (sekundėmis)",
+          "dueDays": "Montažų terminas (dienomis iki paskelbimo)"
+        }
       }
     }
   },

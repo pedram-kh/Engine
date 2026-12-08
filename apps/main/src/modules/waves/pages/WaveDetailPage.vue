@@ -43,6 +43,10 @@ const creatorsOn = computed(
   () => strategyOn.value && authStore.user?.attributes.features?.creators_scripts === true,
 )
 const strategyEntry = computed(() => (strategyOn.value ? ['strategy'] : []))
+// PL-7.1 (R4): the Editing tab's entry, a zero-or-one list for the same reason: with `features.editing` off nothing is added.
+const editingEntry = computed(() =>
+  authStore.user?.attributes.features?.editing === true ? ['editing'] : [],
+)
 // PL-3.3: "Copied from <wave>", zero-or-one list (not a `v-if`) so a wave that was not copied, or strategy off, adds no node.
 const copiedFromItems = computed(() =>
   strategyOn.value && wave.value?.attributes.created_from ? [1] : [],
@@ -134,6 +138,16 @@ onMounted(async () => {
           data-test="wave-strategy-btn"
         >
           {{ t('app.strategy.entry') }}
+        </v-btn>
+        <v-btn
+          v-for="entry in editingEntry"
+          :key="entry"
+          variant="outlined"
+          prepend-icon="mdi-movie-open-edit-outline"
+          :to="{ name: 'waves.editing', params: { ulid: brandUlid, waveUlid: waveUlid } }"
+          data-test="wave-editing-btn"
+        >
+          {{ t('app.editing.agency.title') }}
         </v-btn>
         <v-btn
           v-if="canManage"

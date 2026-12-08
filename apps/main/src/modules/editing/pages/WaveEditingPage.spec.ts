@@ -1,0 +1,269 @@
+/**
+ * PL-7.1 (R4) — the wave's Editing tab: the jobs (stage, editor, due), the editing settings, and one job's panel (Assign / Reassign,
+ * due day, notes, questions). Admin and manager change things; staff read only. With `features.editing` off the page leaves for the
+ * wave and makes no `editing/*` request.
+ */
+import { flushPromises } from '@vue/test-utils'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
+
+vi.mock('@/modules/editing/api/editing.api', () => ({
+  editingApi: {
+    jobs: vi.fn(),
+    job: vi.fn(),
+    assign: vi.fn(),
+    saveDue: vi.fn(),
+    saveNotes: vi.fn(),
+    spec: vi.fn(),
+    saveSpec: vi.fn(),
+    messages: vi.fn(),
+  },
+}))
+vi.mock('@/modules/agency-users/api/members.api', () => ({ membersApi: { list: vi.fn() } }))
+vi.mock('@/modules/waves/api/waves.api', () => ({ wavesApi: { show: vi.fn() } }))
+
+import { editingApi } from '@/modules/editing/api/editing.api'
+import { membersApi } from '@/modules/agency-users/api/members.api'
+import { wavesApi } from '@/modules/waves/api/waves.api'
+import { apiError, jobPage, jobRow, mountEditing } from '@/modules/editing/editingTestKit'
+import WaveEditingPage from './WaveEditingPage.vue'
+
+const PATH = '/brands/01BRAND000000000000000000A/waves/01WAVE0000000000000000000A/editing'
+const SPEC = {
+  aspect_ratios: ['9:16' as const],
+  min_seconds: 15,
+  max_seconds: 25,
+  subtitles: null,
+  placement: null,
+  end_card: null,
+  edits_due_days_before_go_live: 10,
+  revision: 2,
+  choices: { aspect_ratios: ['9:16' as const, '4:5' as const, '1:1' as const, '16:9' as const] },
+}
+const MANAGE = {
+  download: true,
+  claim: false,
+  release: false,
+  assign: true,
+  edit_notes: true,
+  edit_due: true,
+  message: true,
+}
+const READ = {
+  download: true,
+  claim: false,
+  release: false,
+  assign: false,
+  edit_notes: false,
+  edit_due: false,
+  message: false,
+}
+
+describe('WaveEditingPage', () => {
+  beforeEach(() => {
+    vi.clearAllMocks()
+    vi.mocked(editingApi.jobs).mockResolvedValue([
+      jobRow(),
+      jobRow({
+        id: 'POOLJOB',
+        editor: null,
+        in_pool: true,
+        state: 'ready',
+        creator: { name: 'Ana', market: null },
+      }),
+    ])
+    vi.mocked(editingApi.spec).mockResolvedValue(SPEC)
+    vi.mocked(editingApi.messages).mockResolvedValue([])
+    vi.mocked(editingApi.job).mockResolvedValue(jobPage({ can: MANAGE }))
+    vi.mocked(wavesApi.show).mockResolvedValue({
+      data: { attributes: { name: 'Wave 7' } },
+    } as never)
+    vi.mocked(membersApi.list).mockResolvedValue({
+      data: [
+        {
+          id: 'ED1',
+          type: 'agency_memberships',
+          attributes: { name: 'Marco Silva', status: 'active' },
+        },
+        {
+          id: 'ED2',
+          type: 'agency_memberships',
+          attributes: { name: 'Nina Pending', status: 'pending' },
+        },
+        {
+          id: 'ED3',
+          type: 'agency_memberships',
+          attributes: { name: 'Zoe Cut', status: 'active' },
+        },
+      ],
+    } as never)
+  })
+
+  it('lists the wave jobs with stage, editor (or the pool) and due day', async () => {
+    const { wrapper } = await mountEditing(WaveEditingPage, { role: 'agency_manager', path: PATH })
+    expect(editingApi.jobs).toHaveBeenCalledWith('AGENCY', 'all', '01WAVE0000000000000000000A')
+    expect(
+      wrapper.find('[data-test="wave-editing-job-editor-01JOB00000000000000000000A"]').text(),
+    ).toBe('Marco Silva')
+    expect(wrapper.find('[data-test="wave-editing-job-editor-POOLJOB"]').text()).toBe(
+      'In the open pool',
+    )
+    expect(wrapper.find('[data-test="wave-editing-spec"]').exists()).toBe(true)
+  })
+
+  it('asks for the active editors only, for admin and manager', async () => {
+    await mountEditing(WaveEditingPage, { role: 'agency_admin', path: PATH })
+    expect(membersApi.list).toHaveBeenCalledWith(
+      'AGENCY',
+      expect.objectContaining({ role: 'agency_editor' }),
+    )
+  })
+
+  it('staff read: no editor list is asked for, and the button says View', async () => {
+    const { wrapper } = await mountEditing(WaveEditingPage, { role: 'agency_staff', path: PATH })
+    expect(membersApi.list).not.toHaveBeenCalled()
+    expect(wrapper.find('[data-test="wave-editing-open-POOLJOB"]').text()).toBe('View')
+    expect(wrapper.find('[data-test="wave-editing-spec-save"]').exists()).toBe(false)
+  })
+
+  it('manager sees Save on the settings (control for staff)', async () => {
+    const { wrapper } = await mountEditing(WaveEditingPage, { role: 'agency_manager', path: PATH })
+    expect(wrapper.find('[data-test="wave-editing-spec-save"]').exists()).toBe(true)
+  })
+
+  it('flag off: leaves for the wave and makes no editing request', async () => {
+    const { router, wrapper } = await mountEditing(WaveEditingPage, {
+      role: 'agency_admin',
+      path: PATH,
+      features: { editing: false },
+    })
+    await flushPromises()
+    // The replace resolves after the first flush (memory history).
+    await new Promise((r) => setTimeout(r, 0))
+    expect(editingApi.jobs).not.toHaveBeenCalled()
+    expect(router.currentRoute.value.name).toBe('waves.detail')
+    expect(editingApi.spec).not.toHaveBeenCalled()
+    expect(membersApi.list).not.toHaveBeenCalled()
+    expect(wrapper.find('[data-test="wave-editing-page"]').exists()).toBe(false)
+  })
+
+  it('settings save sends the fixed fields with the revision it read', async () => {
+    vi.mocked(editingApi.saveSpec).mockResolvedValue({ ...SPEC, revision: 3 })
+    const { wrapper } = await mountEditing(WaveEditingPage, { role: 'agency_manager', path: PATH })
+    await wrapper.find('[data-test="wave-editing-subtitles"] input').setValue('Burned-in')
+    await wrapper.find('form.spec').trigger('submit')
+    await flushPromises()
+    expect(editingApi.saveSpec).toHaveBeenCalledWith(
+      'AGENCY',
+      '01WAVE0000000000000000000A',
+      expect.objectContaining({
+        aspect_ratios: ['9:16'],
+        subtitles: 'Burned-in',
+        min_seconds: 15,
+        revision: 2,
+      }),
+    )
+    expect(wrapper.find('[data-test="wave-editing-spec-saved"]').exists()).toBe(true)
+  })
+
+  it('a stale settings save is refused in plain words', async () => {
+    vi.mocked(editingApi.saveSpec).mockRejectedValue(apiError('editing.stale'))
+    const { wrapper } = await mountEditing(WaveEditingPage, { role: 'agency_manager', path: PATH })
+    await wrapper.find('form.spec').trigger('submit')
+    await flushPromises()
+    expect(wrapper.find('[data-test="wave-editing-spec-error"]').text()).toBe(
+      'This job changed since you opened it. Reload and try again.',
+    )
+  })
+})
+
+describe('EditingJobPanel (from the Editing tab)', () => {
+  beforeEach(() => {
+    // The panel is a dialog drawn into document.body: start each test from an empty page.
+    document.body.innerHTML = ''
+    vi.clearAllMocks()
+    vi.mocked(editingApi.jobs).mockResolvedValue([jobRow()])
+    vi.mocked(editingApi.spec).mockResolvedValue(SPEC)
+    vi.mocked(editingApi.messages).mockResolvedValue([])
+    vi.mocked(wavesApi.show).mockResolvedValue({
+      data: { attributes: { name: 'Wave 7' } },
+    } as never)
+    vi.mocked(membersApi.list).mockResolvedValue({
+      data: [
+        {
+          id: 'ED',
+          type: 'agency_memberships',
+          attributes: { name: 'Marco Silva', status: 'active' },
+        },
+        {
+          id: 'ED3',
+          type: 'agency_memberships',
+          attributes: { name: 'Zoe Cut', status: 'active' },
+        },
+      ],
+    } as never)
+  })
+
+  async function openPanel(role: 'agency_manager' | 'agency_staff', can: typeof MANAGE) {
+    vi.mocked(editingApi.job).mockResolvedValue(jobPage({ can }))
+    const mounted = await mountEditing(WaveEditingPage, { role, path: PATH })
+    await mounted.wrapper
+      .find('[data-test="wave-editing-open-01JOB00000000000000000000A"]')
+      .trigger('click')
+    await flushPromises()
+    return mounted
+  }
+
+  const q = (s: string): Element | null => document.querySelector(s)
+
+  it('manager reassigns with the revision it read; the row then shows the new editor', async () => {
+    vi.mocked(editingApi.assign).mockResolvedValue(
+      jobPage({ editor: { id: 'ED3', name: 'Zoe Cut' }, revision: 4 }),
+    )
+    const { wrapper } = await openPanel('agency_manager', MANAGE)
+    expect(q('[data-test="editing-job-panel-assign"]')).not.toBeNull()
+    const panel = wrapper.findComponent({ name: 'EditingJobPanel' })
+    ;(panel.vm as unknown as { editorChoice: string }).editorChoice = 'ED3'
+    await flushPromises()
+    ;(q('[data-test="editing-job-panel-assign-btn"]') as HTMLButtonElement).click()
+    await flushPromises()
+    expect(editingApi.assign).toHaveBeenCalledWith('AGENCY', '01JOB00000000000000000000A', 'ED3', 3)
+    expect(
+      wrapper.find('[data-test="wave-editing-job-editor-01JOB00000000000000000000A"]').text(),
+    ).toBe('Zoe Cut')
+  })
+
+  it('staff get no Assign, no due field, no notes field, no question form', async () => {
+    await openPanel('agency_staff', READ)
+    expect(q('[data-test="editing-job-panel"]')).not.toBeNull()
+    expect(q('[data-test="editing-job-panel-assign"]')).toBeNull()
+    expect(q('[data-test="editing-job-panel-due"]')).toBeNull()
+    expect(q('[data-test="editing-job-panel-notes"]')).toBeNull()
+    expect(q('[data-test="editing-thread-input"]')).toBeNull()
+    expect(q('[data-test="editing-job-panel-editor-name"]')?.textContent).toContain('Marco Silva')
+  })
+
+  it('manager saves notes with the revision it read', async () => {
+    vi.mocked(editingApi.saveNotes).mockResolvedValue(jobPage({ notes: 'Fast cuts', revision: 4 }))
+    await openPanel('agency_manager', MANAGE)
+    ;(q('[data-test="editing-job-panel-notes-save"]') as HTMLButtonElement).click()
+    await flushPromises()
+    expect(editingApi.saveNotes).toHaveBeenCalledWith(
+      'AGENCY',
+      '01JOB00000000000000000000A',
+      'Keep it fast.',
+      3,
+    )
+  })
+
+  it('a stale save says so in plain words and reads the job again', async () => {
+    vi.mocked(editingApi.saveDue).mockRejectedValue(apiError('editing.stale'))
+    await openPanel('agency_manager', MANAGE)
+    const before = vi.mocked(editingApi.job).mock.calls.length
+    ;(q('[data-test="editing-job-panel-due-save"]') as HTMLButtonElement).click()
+    await flushPromises()
+    expect(q('[data-test="editing-job-panel-error"]')?.textContent).toContain(
+      'This job changed since you opened it.',
+    )
+    expect(vi.mocked(editingApi.job).mock.calls.length).toBe(before + 1)
+  })
+})

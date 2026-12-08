@@ -1256,7 +1256,8 @@
       "roles": {
         "agency_admin": "Adminisztrátor",
         "agency_manager": "Vezető",
-        "agency_staff": "Személyzet"
+        "agency_staff": "Személyzet",
+        "agency_editor": "Vágó"
       },
       "status": {
         "active": "Aktív",
@@ -1298,7 +1299,9 @@
         "submitting": "Küldésing…",
         "success": "Meghívó sent to {email}.",
         "errors": {
-          "failed": "Failed to send invitation."
+          "failed": "Failed to send invitation.",
+          "editorMustBeNew": "Ez a cím nem használható vágóhoz. A vágónak olyan címre van szüksége, amelyet a Catalyst még nem használ.",
+          "roleNotAvailable": "Ez a szerepkör nem érhető el."
         }
       },
       "empty": {
@@ -1403,6 +1406,10 @@
         },
         "errors": {
           "failed": "Failed to accept invitation."
+        },
+        "unavailable": {
+          "heading": "Ez a meghívó nem használható",
+          "body": "Ez a meghívó nem fogadható el ezzel a fiókkal. Kérdezze meg a meghívó ügynökséget."
         }
       }
     },
@@ -3398,7 +3405,18 @@
           "font": "Betűtípus",
           "end_card": "Zárókártya",
           "other": "Egyéb"
-        }
+        },
+        "title": "Vágócsomag",
+        "subtitle": "A fájlok, amelyeket a vágók ennek a márkának minden munkájához megkapnak: zene, logó, betűtípusok, zárókép.",
+        "upload": "Feltöltés",
+        "kindLabel": "Fájl típusa",
+        "limit": "Bármilyen fájltípus, legfeljebb 500 MB.",
+        "tooLarge": "Ez a fájl nagyobb, mint 500 MB.",
+        "cancel": "Mégse",
+        "remove": "Eltávolítás",
+        "removeTitle": "Eltávolítja ezt a fájlt?",
+        "removeBody": "A(z) {name} fájlt a vágók többé nem kapják meg.",
+        "notReady": "Feltöltés"
       },
       "creator": {
         "title": "Alkotó"
@@ -3436,6 +3454,36 @@
         "tooFast": "Túl sok kérés rövid idő alatt. Várj egy kicsit, és próbáld újra.",
         "generic": "Valami hiba történt. Próbáld újra.",
         "load": "Ezt nem sikerült betölteni."
+      },
+      "agency": {
+        "title": "Vágás",
+        "backToWave": "Vissza a hullámhoz",
+        "jobsTitle": "Munkák",
+        "jobsSubtitle": "Munka akkor jön létre, amikor egy alkotó felvételeit jóváhagyják.",
+        "noJobs": "Még nincs munka. Munka akkor jön létre, amikor egy alkotó felvételeit jóváhagyják.",
+        "editor": "Vágó",
+        "inPool": "A nyitott körben",
+        "noEditor": "Nincs vágó",
+        "manage": "Kezelés",
+        "view": "Megtekintés",
+        "close": "Bezárás",
+        "chooseEditor": "Válasszon vágót",
+        "noEditors": "Ennek az ügynökségnek még nincs vágója. Hívjon meg egyet a Csapat menüből.",
+        "assign": "Kijelölés",
+        "reassign": "Újrakijelölés",
+        "dueDay": "Határnap",
+        "noDue": "Nincs határnap",
+        "notesLabel": "Megjegyzések a vágónak",
+        "noNotes": "Nincs megjegyzés.",
+        "save": "Mentés",
+        "saved": "Mentve.",
+        "spec": {
+          "title": "Vágási beállítások",
+          "subtitle": "Mit adnak le a vágók ehhez a hullámhoz, és mikor esedékesek a vágások.",
+          "minSeconds": "Legrövidebb hossz (másodperc)",
+          "maxSeconds": "Leghosszabb hossz (másodperc)",
+          "dueDays": "Vágások határideje (nappal az indulás előtt)"
+        }
       }
     }
   },

@@ -1256,7 +1256,8 @@
       "roles": {
         "agency_admin": "Admin",
         "agency_manager": "Manager",
-        "agency_staff": "Collaboratore"
+        "agency_staff": "Collaboratore",
+        "agency_editor": "Editor"
       },
       "status": {
         "active": "Attivo",
@@ -1298,7 +1299,9 @@
         "submitting": "Invio…",
         "success": "Invito inviato a {email}.",
         "errors": {
-          "failed": "Invio invito fallito."
+          "failed": "Invio invito fallito.",
+          "editorMustBeNew": "Questo indirizzo non può essere usato per un editor. Gli editor hanno bisogno di un indirizzo non ancora usato su Catalyst.",
+          "roleNotAvailable": "Questo ruolo non è disponibile."
         }
       },
       "empty": {
@@ -1403,6 +1406,10 @@
         },
         "errors": {
           "failed": "Accettazione invito fallita."
+        },
+        "unavailable": {
+          "heading": "Questo invito non può essere usato",
+          "body": "Questo invito non può essere accettato con questo account. Chiedi all'agenzia che ti ha invitato."
         }
       }
     },
@@ -3398,7 +3405,18 @@
           "font": "Font",
           "end_card": "Schermata finale",
           "other": "Altro"
-        }
+        },
+        "title": "Kit di montaggio",
+        "subtitle": "I file che gli editor ricevono con ogni lavoro di questo brand: musica, logo, font, schermata finale.",
+        "upload": "Carica",
+        "kindLabel": "Tipo di file",
+        "limit": "Qualsiasi tipo di file, fino a 500 MB.",
+        "tooLarge": "Questo file supera i 500 MB.",
+        "cancel": "Annulla",
+        "remove": "Rimuovi",
+        "removeTitle": "Rimuovere questo file?",
+        "removeBody": "{name} non verrà più dato agli editor.",
+        "notReady": "Caricamento"
       },
       "creator": {
         "title": "Creator"
@@ -3436,6 +3454,36 @@
         "tooFast": "Troppe richieste in poco tempo. Attendi un momento e riprova.",
         "generic": "Qualcosa è andato storto. Riprova.",
         "load": "Impossibile caricare questo contenuto."
+      },
+      "agency": {
+        "title": "Montaggio",
+        "backToWave": "Torna alla wave",
+        "jobsTitle": "Lavori",
+        "jobsSubtitle": "I lavori vengono creati quando il girato di un creator è approvato.",
+        "noJobs": "Ancora nessun lavoro. I lavori vengono creati quando il girato di un creator è approvato.",
+        "editor": "Editor",
+        "inPool": "Nel pool aperto",
+        "noEditor": "Nessun editor",
+        "manage": "Gestisci",
+        "view": "Vedi",
+        "close": "Chiudi",
+        "chooseEditor": "Scegli un editor",
+        "noEditors": "Questa agenzia non ha ancora editor. Inviti uno da Team.",
+        "assign": "Assegna",
+        "reassign": "Riassegna",
+        "dueDay": "Giorno di scadenza",
+        "noDue": "Nessun giorno di scadenza",
+        "notesLabel": "Note per l'editor",
+        "noNotes": "Nessuna nota.",
+        "save": "Salva",
+        "saved": "Salvato.",
+        "spec": {
+          "title": "Impostazioni di montaggio",
+          "subtitle": "Cosa consegnano gli editor per questa wave e quando scadono i montaggi.",
+          "minSeconds": "Durata minima (secondi)",
+          "maxSeconds": "Durata massima (secondi)",
+          "dueDays": "Montaggi in scadenza (giorni prima della pubblicazione)"
+        }
       }
     }
   },

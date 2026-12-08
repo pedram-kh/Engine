@@ -1256,7 +1256,8 @@
       "roles": {
         "agency_admin": "Admin",
         "agency_manager": "Gerente",
-        "agency_staff": "Colaborador"
+        "agency_staff": "Colaborador",
+        "agency_editor": "Editor"
       },
       "status": {
         "active": "Ativo",
@@ -1298,7 +1299,9 @@
         "submitting": "Enviando…",
         "success": "Convite enviado para {email}.",
         "errors": {
-          "failed": "Falha ao enviar convite."
+          "failed": "Falha ao enviar convite.",
+          "editorMustBeNew": "Este endereço não pode ser usado para um editor. Os editores precisam de um endereço que ainda não seja usado no Catalyst.",
+          "roleNotAvailable": "Esta função não está disponível."
         }
       },
       "empty": {
@@ -1403,6 +1406,10 @@
         },
         "errors": {
           "failed": "Falha ao aceitar convite."
+        },
+        "unavailable": {
+          "heading": "Este convite não pode ser usado",
+          "body": "Este convite não pode ser aceite com esta conta. Fale com a agência que o convidou."
         }
       }
     },
@@ -3398,7 +3405,18 @@
           "font": "Tipo de letra",
           "end_card": "Cartão final",
           "other": "Outro"
-        }
+        },
+        "title": "Kit de edição",
+        "subtitle": "Ficheiros que os editores recebem em cada trabalho desta marca: música, logótipo, tipos de letra, ecrã final.",
+        "upload": "Carregar",
+        "kindLabel": "Tipo de ficheiro",
+        "limit": "Qualquer tipo de ficheiro, até 500 MB.",
+        "tooLarge": "Este ficheiro é maior do que 500 MB.",
+        "cancel": "Cancelar",
+        "remove": "Remover",
+        "removeTitle": "Remover este ficheiro?",
+        "removeBody": "{name} deixará de ser entregue aos editores.",
+        "notReady": "A carregar"
       },
       "creator": {
         "title": "Criador"
@@ -3436,6 +3454,36 @@
         "tooFast": "Demasiados pedidos em pouco tempo. Aguarde um momento e tente novamente.",
         "generic": "Algo correu mal. Tente novamente.",
         "load": "Não foi possível carregar isto."
+      },
+      "agency": {
+        "title": "Edição",
+        "backToWave": "Voltar à onda",
+        "jobsTitle": "Trabalhos",
+        "jobsSubtitle": "Um trabalho é criado quando as filmagens de um criador são aprovadas.",
+        "noJobs": "Ainda não há trabalhos. Um trabalho é criado quando as filmagens de um criador são aprovadas.",
+        "editor": "Editor",
+        "inPool": "Na bolsa aberta",
+        "noEditor": "Sem editor",
+        "manage": "Gerir",
+        "view": "Ver",
+        "close": "Fechar",
+        "chooseEditor": "Escolher um editor",
+        "noEditors": "Esta agência ainda não tem editores. Convide um a partir de Equipe.",
+        "assign": "Atribuir",
+        "reassign": "Reatribuir",
+        "dueDay": "Dia de entrega",
+        "noDue": "Sem dia de entrega",
+        "notesLabel": "Notas para o editor",
+        "noNotes": "Sem notas.",
+        "save": "Guardar",
+        "saved": "Guardado.",
+        "spec": {
+          "title": "Definições de edição",
+          "subtitle": "O que os editores entregam nesta onda e quando as edições são devidas.",
+          "minSeconds": "Duração mínima (segundos)",
+          "maxSeconds": "Duração máxima (segundos)",
+          "dueDays": "Edições devidas (dias antes da publicação)"
+        }
       }
     }
   },

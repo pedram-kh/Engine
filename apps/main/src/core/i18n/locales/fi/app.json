@@ -1256,7 +1256,8 @@
       "roles": {
         "agency_admin": "Ylläpitäjä",
         "agency_manager": "Esimies",
-        "agency_staff": "Henkilöstö"
+        "agency_staff": "Henkilöstö",
+        "agency_editor": "Editoija"
       },
       "status": {
         "active": "Aktiivinen",
@@ -1298,7 +1299,9 @@
         "submitting": "Lähetäing…",
         "success": "Kutsu sent to {email}.",
         "errors": {
-          "failed": "Failed to send invitation."
+          "failed": "Failed to send invitation.",
+          "editorMustBeNew": "Tätä osoitetta ei voi käyttää editoijalle. Editoijalla tulee olla osoite, jota ei vielä käytetä Catalystissa.",
+          "roleNotAvailable": "Tämä rooli ei ole käytettävissä."
         }
       },
       "empty": {
@@ -1403,6 +1406,10 @@
         },
         "errors": {
           "failed": "Failed to accept invitation."
+        },
+        "unavailable": {
+          "heading": "Tätä kutsua ei voi käyttää",
+          "body": "Tätä kutsua ei voi hyväksyä tällä tilillä. Kysy asiaa virastolta, joka kutsui sinut."
         }
       }
     },
@@ -3398,7 +3405,18 @@
           "font": "Fontti",
           "end_card": "Loppukortti",
           "other": "Muu"
-        }
+        },
+        "title": "Editointipaketti",
+        "subtitle": "Tiedostot, jotka editoijat saavat jokaisen tämän brändin työn mukana: musiikki, logo, fontit, loppukuva.",
+        "upload": "Lataa",
+        "kindLabel": "Tiedoston tyyppi",
+        "limit": "Mikä tahansa tiedostotyyppi, enintään 500 MB.",
+        "tooLarge": "Tämä tiedosto on suurempi kuin 500 MB.",
+        "cancel": "Peruuta",
+        "remove": "Poista",
+        "removeTitle": "Poistetaanko tämä tiedosto?",
+        "removeBody": "{name} ei enää anneta editoijille.",
+        "notReady": "Ladataan"
       },
       "creator": {
         "title": "Sisällöntuottaja"
@@ -3436,6 +3454,36 @@
         "tooFast": "Liian monta pyyntöä lyhyessä ajassa. Odota hetki ja yritä uudelleen.",
         "generic": "Jokin meni vikaan. Yritä uudelleen.",
         "load": "Tätä ei voitu ladata."
+      },
+      "agency": {
+        "title": "Editointi",
+        "backToWave": "Takaisin aaltoon",
+        "jobsTitle": "Työt",
+        "jobsSubtitle": "Työ syntyy, kun tekijän kuvamateriaali hyväksytään.",
+        "noJobs": "Ei vielä töitä. Työ syntyy, kun tekijän kuvamateriaali hyväksytään.",
+        "editor": "Editoija",
+        "inPool": "Avoimessa poolissa",
+        "noEditor": "Ei editoijaa",
+        "manage": "Hallitse",
+        "view": "Näytä",
+        "close": "Sulje",
+        "chooseEditor": "Valitse editoija",
+        "noEditors": "Tällä virastolla ei ole vielä editoijia. Kutsu yksi Tiimi-sivulta.",
+        "assign": "Määritä",
+        "reassign": "Määritä uudelleen",
+        "dueDay": "Määräpäivä",
+        "noDue": "Ei määräpäivää",
+        "notesLabel": "Muistiinpanot editoijalle",
+        "noNotes": "Ei muistiinpanoja.",
+        "save": "Tallenna",
+        "saved": "Tallennettu.",
+        "spec": {
+          "title": "Editointiasetukset",
+          "subtitle": "Mitä editoijat toimittavat tälle aallolle ja milloin editoinnit erääntyvät.",
+          "minSeconds": "Lyhin kesto (sekuntia)",
+          "maxSeconds": "Pisin kesto (sekuntia)",
+          "dueDays": "Editoinnit erääntyvät (päivää ennen julkaisua)"
+        }
       }
     }
   },

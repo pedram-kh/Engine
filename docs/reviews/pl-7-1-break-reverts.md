@@ -84,3 +84,22 @@ copy and compared byte for byte with it (`diff -q`), then the folders run again 
 | W-3 | Every agency-shell route carries `requireNotEditor`     | the guard taken off `brands.list` in `routes.ts`                   | agency-routes-agency-user-guard.spec.ts: 1                                           |
 | C-1 | "Someone else was faster" is said in plain words (pool) | `editing.already_taken` left out of the pool card's "taken" branch | EditingPoolCard.spec.ts: 1                                                           |
 | C-2 | The `editing.already_taken` code has its own sentence   | the code's entry removed from `EDITING_ERROR_KEYS`                 | EditingPoolCard.spec.ts: 1; EditorJobPage.spec.ts: 1 (Start editing on the job page) |
+
+## Stage 2, Part 2 — the agency editing screens (2026-12-08)
+
+Same method as Part 1: the break made by hand, the named Vitest file run alone, the file restored from a copy and compared with it
+(`diff -q`), then the touched folders run again green (155 files, 2135 tests).
+
+| Id  | Gate                                                                | Break                                                | Red                                                                                  |
+| --- | ------------------------------------------------------------------- | ---------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| E-1 | The wave's Editing tab: only admin and manager change things        | every role treated as a manager on `WaveEditingPage` | WaveEditingPage.spec.ts: 1 (staff: no editor list asked for, "View")                 |
+| E-2 | A job's panel follows the job's own `can` (server), not the role    | the Assign row drawn whatever `can.assign` says      | WaveEditingPage.spec.ts: 1 (staff: no Assign, due, notes or question form)           |
+| E-3 | The Editing kit: only admin and manager upload                      | the upload row drawn for every role                  | BrandEditingKit.spec.ts: 1                                                           |
+| F-1 | The invite dialog offers Editor only with `features.editing` on     | Editor offered whatever the flag                     | InviteUserModal.spec.ts: 1 (flag off: the three roles)                               |
+| F-2 | The brand page's kit card only with the flag on                     | the card drawn whatever the flag                     | BrandDetailPage.editing.spec.ts: 2 (flag false; flag absent)                         |
+| F-3 | The wave page's Editing entry only with the flag on                 | the entry drawn whatever the flag                    | WaveDetailPage.spec.ts: 1                                                            |
+| F-4 | The Editing page draws nothing (and asks nothing) with the flag off | the page's `v-if="editingOn"` removed                | WaveEditingPage.spec.ts: 1 (the settings card asked `editing/*` before the redirect) |
+| C-3 | "Must be new" is said in plain words, under the address             | the code's entry renamed in the dialog's map         | InviteUserModal.spec.ts: 1                                                           |
+
+F-4 is the guard for a defect this stage found and fixed before commit: the first build of `WaveEditingPage` drew the settings card
+(and so asked for the wave's editing settings) in the moment before its flag-off redirect.

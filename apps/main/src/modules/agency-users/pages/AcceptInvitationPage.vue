@@ -65,6 +65,7 @@ type PageState =
   | 'not-found'
   | 'success'
   | 'error'
+  | 'unavailable'
 
 const state = ref<PageState>('loading')
 const preview = ref<InvitationPreview | null>(null)
@@ -164,6 +165,12 @@ async function acceptInvitation(): Promise<void> {
         state.value = 'email-mismatch'
       } else if (err.code === 'invitation.already_member') {
         state.value = 'already-member'
+      } else if (
+        err.code === 'invitation.editor_must_be_new' ||
+        err.code === 'invitation.role_not_available'
+      ) {
+        // PL-7.1: the editor refusals, one plain sentence that never says where the address is known.
+        state.value = 'unavailable'
       } else if (err.status === 404) {
         state.value = 'not-found'
       } else {
@@ -226,6 +233,13 @@ async function createAccountAndAccept(): Promise<void> {
       }
       if (err.code === 'invitation.already_accepted') {
         state.value = 'already-accepted'
+        return
+      }
+      if (
+        err.code === 'invitation.editor_must_be_new' ||
+        err.code === 'invitation.role_not_available'
+      ) {
+        state.value = 'unavailable'
         return
       }
       if (err.status === 404) {
@@ -479,6 +493,20 @@ onMounted(loadPreview)
       <h2 class="text-h5 mb-2">{{ t('app.invitation.accept.alreadyMember.heading') }}</h2>
       <p class="text-body-2 text-medium-emphasis">
         {{ t('app.invitation.accept.alreadyMember.body') }}
+      </p>
+    </v-card>
+
+    <!-- PL-7.1: an editor invitation this account cannot take (or the role is switched off) -->
+    <v-card
+      v-else-if="state === 'unavailable'"
+      class="pa-8 text-center"
+      max-width="480"
+      data-test="accept-invitation-unavailable"
+    >
+      <v-icon icon="mdi-account-cancel-outline" size="64" color="error" class="mb-4" />
+      <h2 class="text-h5 mb-2">{{ t('app.invitation.accept.unavailable.heading') }}</h2>
+      <p class="text-body-2 text-medium-emphasis">
+        {{ t('app.invitation.accept.unavailable.body') }}
       </p>
     </v-card>
 

@@ -1256,7 +1256,8 @@
       "roles": {
         "agency_admin": "Administraator",
         "agency_manager": "Haldur",
-        "agency_staff": "Personal"
+        "agency_staff": "Personal",
+        "agency_editor": "Monteerija"
       },
       "status": {
         "active": "Aktiivne",
@@ -1298,7 +1299,9 @@
         "submitting": "Saadaing…",
         "success": "Kutse sent to {email}.",
         "errors": {
-          "failed": "Failed to send invitation."
+          "failed": "Failed to send invitation.",
+          "editorMustBeNew": "Seda aadressi ei saa monteerija jaoks kasutada. Monteerija vajab aadressi, mida Catalystis veel ei kasutata.",
+          "roleNotAvailable": "See roll ei ole saadaval."
         }
       },
       "empty": {
@@ -1403,6 +1406,10 @@
         },
         "errors": {
           "failed": "Failed to accept invitation."
+        },
+        "unavailable": {
+          "heading": "Seda kutset ei saa kasutada",
+          "body": "Seda kutset ei saa selle kontoga vastu võtta. Küsi nõu agentuurilt, kes sind kutsus."
         }
       }
     },
@@ -3398,7 +3405,18 @@
           "font": "Font",
           "end_card": "Lõpukaart",
           "other": "Muu"
-        }
+        },
+        "title": "Monteerimiskomplekt",
+        "subtitle": "Failid, mis monteerijad saavad selle brändi iga töö juurde: muusika, logo, fondid, lõpukaader.",
+        "upload": "Laadi üles",
+        "kindLabel": "Faili liik",
+        "limit": "Mis tahes failitüüp, kuni 500 MB.",
+        "tooLarge": "See fail on suurem kui 500 MB.",
+        "cancel": "Tühista",
+        "remove": "Eemalda",
+        "removeTitle": "Kas eemaldada see fail?",
+        "removeBody": "{name} ei anta monteerijatele enam.",
+        "notReady": "Üleslaadimine"
       },
       "creator": {
         "title": "Looja"
@@ -3436,6 +3454,36 @@
         "tooFast": "Liiga palju päringuid lühikese aja jooksul. Oota hetk ja proovi uuesti.",
         "generic": "Midagi läks valesti. Proovi uuesti.",
         "load": "Seda ei õnnestunud laadida."
+      },
+      "agency": {
+        "title": "Monteerimine",
+        "backToWave": "Tagasi laine juurde",
+        "jobsTitle": "Tööd",
+        "jobsSubtitle": "Töö luuakse, kui sisuloojate materjal on heaks kiidetud.",
+        "noJobs": "Töid veel pole. Töö luuakse, kui sisuloojate materjal on heaks kiidetud.",
+        "editor": "Monteerija",
+        "inPool": "Avatud kogumis",
+        "noEditor": "Monteerijat pole",
+        "manage": "Halda",
+        "view": "Vaata",
+        "close": "Sulge",
+        "chooseEditor": "Vali monteerija",
+        "noEditors": "Sellel agentuuril pole veel monteerijaid. Kutsu keegi jaotisest Meeskond.",
+        "assign": "Määra",
+        "reassign": "Määra uuesti",
+        "dueDay": "Tähtpäev",
+        "noDue": "Tähtpäeva pole",
+        "notesLabel": "Märkmed monteerijale",
+        "noNotes": "Märkmeid pole.",
+        "save": "Salvesta",
+        "saved": "Salvestatud.",
+        "spec": {
+          "title": "Monteerimise seaded",
+          "subtitle": "Mida monteerijad selle laine jaoks esitavad ja millal monteeringud tähtajaks peavad olema.",
+          "minSeconds": "Lühim kestus (sekundites)",
+          "maxSeconds": "Pikim kestus (sekundites)",
+          "dueDays": "Monteeringute tähtaeg (päeva enne avaldamist)"
+        }
       }
     }
   },

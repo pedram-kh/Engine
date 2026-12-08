@@ -1256,7 +1256,8 @@
       "roles": {
         "agency_admin": "Administrators",
         "agency_manager": "Vadītājs",
-        "agency_staff": "Darbinieki"
+        "agency_staff": "Darbinieki",
+        "agency_editor": "Montētājs"
       },
       "status": {
         "active": "Aktīvs",
@@ -1298,7 +1299,9 @@
         "submitting": "Nēsūtīting…",
         "success": "Uzaicinājums sent to {email}.",
         "errors": {
-          "failed": "Failed to send invitation."
+          "failed": "Failed to send invitation.",
+          "editorMustBeNew": "Šo adresi nevar izmantot montētājam. Montētājiem vajadzīga adrese, kas vēl netiek izmantota Catalyst.",
+          "roleNotAvailable": "Šī loma nav pieejama."
         }
       },
       "empty": {
@@ -1403,6 +1406,10 @@
         },
         "errors": {
           "failed": "Failed to accept invitation."
+        },
+        "unavailable": {
+          "heading": "Šo uzaicinājumu nevar izmantot",
+          "body": "Šo uzaicinājumu nevar pieņemt ar šo kontu. Jautājiet aģentūrai, kas jūs uzaicināja."
         }
       }
     },
@@ -3398,7 +3405,18 @@
           "font": "Fonts",
           "end_card": "Noslēguma kartīte",
           "other": "Cits"
-        }
+        },
+        "title": "Montāžas komplekts",
+        "subtitle": "Faili, ko montētāji saņem ar katru šī zīmola darbu: mūzika, logotips, fonti, noslēguma kadrs.",
+        "upload": "Augšupielādēt",
+        "kindLabel": "Faila veids",
+        "limit": "Jebkura veida fails, līdz 500 MB.",
+        "tooLarge": "Šis fails ir lielāks par 500 MB.",
+        "cancel": "Atcelt",
+        "remove": "Noņemt",
+        "removeTitle": "Noņemt šo failu?",
+        "removeBody": "{name} montētājiem vairs netiks dots.",
+        "notReady": "Augšupielādē"
       },
       "creator": {
         "title": "Satura veidotājs"
@@ -3436,6 +3454,36 @@
         "tooFast": "Pārāk daudz pieprasījumu īsā laikā. Uzgaidiet brīdi un mēģiniet vēlreiz.",
         "generic": "Kaut kas nogāja greizi. Mēģiniet vēlreiz.",
         "load": "To nevarēja ielādēt."
+      },
+      "agency": {
+        "title": "Montāža",
+        "backToWave": "Atpakaļ uz vilni",
+        "jobsTitle": "Darbi",
+        "jobsSubtitle": "Darbi tiek izveidoti, kad satura veidotāja materiāls ir apstiprināts.",
+        "noJobs": "Vēl nav darbu. Darbi tiek izveidoti, kad satura veidotāja materiāls ir apstiprināts.",
+        "editor": "Montētājs",
+        "inPool": "Atvērtajā kopumā",
+        "noEditor": "Nav montētāja",
+        "manage": "Pārvaldīt",
+        "view": "Skatīt",
+        "close": "Aizvērt",
+        "chooseEditor": "Izvēlieties montētāju",
+        "noEditors": "Šai aģentūrai vēl nav montētāju. Uzaiciniet kādu sadaļā Team.",
+        "assign": "Piešķirt",
+        "reassign": "Piešķirt citam",
+        "dueDay": "Termiņa diena",
+        "noDue": "Nav termiņa dienas",
+        "notesLabel": "Piezīmes montētājam",
+        "noNotes": "Nav piezīmju.",
+        "save": "Saglabāt",
+        "saved": "Saglabāts.",
+        "spec": {
+          "title": "Montāžas iestatījumi",
+          "subtitle": "Ko montētāji piegādā šim vilnim un kad jāiesniedz montāžas.",
+          "minSeconds": "Īsākais garums (sekundēs)",
+          "maxSeconds": "Garākais garums (sekundēs)",
+          "dueDays": "Montāžu termiņš (dienas pirms publicēšanas)"
+        }
       }
     }
   },

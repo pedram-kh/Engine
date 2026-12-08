@@ -6,10 +6,11 @@
  */
 
 import { ApiError, extractFieldErrors, type AgencyRole } from '@catalyst/api-client'
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import { useAgencyStore } from '@/core/stores/useAgencyStore'
+import { useAuthStore } from '@/modules/auth/stores/useAuthStore'
 import { invitationsApi } from '../api/invitations.api'
 
 defineProps<{
@@ -43,11 +44,35 @@ const error = ref<string | null>(null)
 type InvitationField = 'email' | 'role'
 const fieldErrors = ref<Partial<Record<InvitationField, readonly string[]>>>({})
 
-const roleOptions: { title: string; value: AgencyRole }[] = [
+const authStore = useAuthStore()
+
+/**
+ * PL-7.1: the Editor role is offered only while `features.editing` is on (the server refuses it otherwise with
+ * `invitation.role_not_available`). With the flag off the list is the three roles it always was.
+ */
+const roleOptions = computed<{ title: string; value: AgencyRole }[]>(() => [
   { title: t('app.agencyUsers.roles.agency_admin'), value: 'agency_admin' },
   { title: t('app.agencyUsers.roles.agency_manager'), value: 'agency_manager' },
   { title: t('app.agencyUsers.roles.agency_staff'), value: 'agency_staff' },
-]
+  ...(authStore.user?.attributes.features?.editing === true
+    ? [{ title: t('app.agencyUsers.roles.agency_editor'), value: 'agency_editor' as const }]
+    : []),
+])
+
+/**
+ * PL-7.1: the two editor refusals, in plain words. The "must be new" sentence is the same whatever the address is (a creator, a member
+ * of this or another agency): it never says where the address is known.
+ */
+const PLAIN_CODES: Record<string, { field: InvitationField; key: string }> = {
+  'invitation.editor_must_be_new': {
+    field: 'email',
+    key: 'app.agencyUsers.invite.errors.editorMustBeNew',
+  },
+  'invitation.role_not_available': {
+    field: 'role',
+    key: 'app.agencyUsers.invite.errors.roleNotAvailable',
+  },
+}
 
 function close(): void {
   emit('update:modelValue', false)
@@ -71,7 +96,10 @@ async function onSubmit(): Promise<void> {
     close()
     emit('invited', invitedEmail)
   } catch (err) {
-    if (err instanceof ApiError) {
+    const plain = err instanceof ApiError ? PLAIN_CODES[err.code] : undefined
+    if (plain !== undefined) {
+      fieldErrors.value = { [plain.field]: [t(plain.key)] }
+    } else if (err instanceof ApiError) {
       fieldErrors.value = extractFieldErrors<InvitationField>(err)
     }
     if (Object.keys(fieldErrors.value).length === 0) {

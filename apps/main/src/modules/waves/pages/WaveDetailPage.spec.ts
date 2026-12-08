@@ -56,6 +56,24 @@ describe('WaveDetailPage (PL-1.1 W6)', () => {
     unlinked.unmount()
   })
 
+  it('PL-7.1: the Editing entry shows only with features.editing on; off or absent adds no node', async () => {
+    vi.mocked(wavesApi.show).mockResolvedValue({ data: makeWave() })
+    const on = await mountWithApp(WaveDetailPage, {}, { strategy: true, editing: true })
+    await flushPromises()
+    expect(on.get('[data-test="wave-editing-btn"]').attributes('href')).toBe(
+      `/brands/${BRAND_ULID}/waves/${WAVE_ULID}/editing`,
+    )
+    on.unmount()
+
+    for (const editing of [false, undefined]) {
+      const off = await mountWithApp(WaveDetailPage, {}, { strategy: true, editing })
+      await flushPromises()
+      expect(off.find('[data-test="wave-editing-btn"]').exists()).toBe(false)
+      expect(off.html()).not.toContain('wave-editing')
+      off.unmount()
+    }
+  })
+
   it('PL-3.3: "Copied from <wave>" shows only with strategy on and a source; otherwise no field', async () => {
     const copied = makeWave({ created_from: { id: 'src', name: 'Wave 7' } })
     vi.mocked(wavesApi.show).mockResolvedValue({ data: copied })

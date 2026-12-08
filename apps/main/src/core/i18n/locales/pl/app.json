@@ -1256,7 +1256,8 @@
       "roles": {
         "agency_admin": "Administrator",
         "agency_manager": "Menedżer",
-        "agency_staff": "Pracownik"
+        "agency_staff": "Pracownik",
+        "agency_editor": "Montażysta"
       },
       "status": {
         "active": "Aktywny",
@@ -1298,7 +1299,9 @@
         "submitting": "Wysyłanie…",
         "success": "Zaproszenie wysłane do {email}.",
         "errors": {
-          "failed": "Nie udało się wysłać zaproszenia."
+          "failed": "Nie udało się wysłać zaproszenia.",
+          "editorMustBeNew": "Tego adresu nie można użyć dla montażysty. Montażyści potrzebują adresu, który nie jest jeszcze używany w Catalyst.",
+          "roleNotAvailable": "Ta rola jest niedostępna."
         }
       },
       "empty": {
@@ -1403,6 +1406,10 @@
         },
         "errors": {
           "failed": "Nie udało się zaakceptować zaproszenia."
+        },
+        "unavailable": {
+          "heading": "Tego zaproszenia nie można użyć",
+          "body": "Tego zaproszenia nie można przyjąć na tym koncie. Zapytaj agencję, która Cię zaprosiła."
         }
       }
     },
@@ -3398,7 +3405,18 @@
           "font": "Czcionka",
           "end_card": "Plansza końcowa",
           "other": "Inne"
-        }
+        },
+        "title": "Zestaw do montażu",
+        "subtitle": "Pliki, które montażyści dostają przy każdym zleceniu tej marki: muzyka, logo, czcionki, plansza końcowa.",
+        "upload": "Prześlij",
+        "kindLabel": "Rodzaj pliku",
+        "limit": "Dowolny typ pliku, do 500 MB.",
+        "tooLarge": "Ten plik jest większy niż 500 MB.",
+        "cancel": "Anuluj",
+        "remove": "Usuń",
+        "removeTitle": "Usunąć ten plik?",
+        "removeBody": "{name} nie będzie już przekazywany montażystom.",
+        "notReady": "Przesyłanie"
       },
       "creator": {
         "title": "Twórca"
@@ -3436,6 +3454,36 @@
         "tooFast": "Zbyt wiele żądań w krótkim czasie. Poczekaj chwilę i spróbuj ponownie.",
         "generic": "Coś poszło nie tak. Spróbuj ponownie.",
         "load": "Nie udało się tego wczytać."
+      },
+      "agency": {
+        "title": "Montaż",
+        "backToWave": "Wróć do fali",
+        "jobsTitle": "Zlecenia",
+        "jobsSubtitle": "Zlecenia powstają, gdy materiał twórcy zostanie zatwierdzony.",
+        "noJobs": "Nie ma jeszcze zleceń. Zlecenia powstają, gdy materiał twórcy zostanie zatwierdzony.",
+        "editor": "Montażysta",
+        "inPool": "W otwartej puli",
+        "noEditor": "Brak montażysty",
+        "manage": "Zarządzaj",
+        "view": "Zobacz",
+        "close": "Zamknij",
+        "chooseEditor": "Wybierz montażystę",
+        "noEditors": "Ta agencja nie ma jeszcze montażystów. Zaproś jednego w sekcji Zespół.",
+        "assign": "Przypisz",
+        "reassign": "Przypisz ponownie",
+        "dueDay": "Dzień terminu",
+        "noDue": "Brak dnia terminu",
+        "notesLabel": "Notatki dla montażysty",
+        "noNotes": "Brak notatek.",
+        "save": "Zapisz",
+        "saved": "Zapisano.",
+        "spec": {
+          "title": "Ustawienia montażu",
+          "subtitle": "Co montażyści dostarczają dla tej fali i kiedy montaże mają być gotowe.",
+          "minSeconds": "Najkrótsza długość (sekundy)",
+          "maxSeconds": "Najdłuższa długość (sekundy)",
+          "dueDays": "Termin montaży (dni przed publikacją)"
+        }
       }
     }
   },

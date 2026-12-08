@@ -1256,7 +1256,8 @@
       "roles": {
         "agency_admin": "Administrator",
         "agency_manager": "Manager",
-        "agency_staff": "Personal"
+        "agency_staff": "Personal",
+        "agency_editor": "Editor"
       },
       "status": {
         "active": "Activ",
@@ -1298,7 +1299,9 @@
         "submitting": "Trimitețiing…",
         "success": "Invitație sent to {email}.",
         "errors": {
-          "failed": "Failed to send invitation."
+          "failed": "Failed to send invitation.",
+          "editorMustBeNew": "Această adresă nu poate fi folosită pentru un editor. Editorii au nevoie de o adresă care nu este încă folosită în Catalyst.",
+          "roleNotAvailable": "Acest rol nu este disponibil."
         }
       },
       "empty": {
@@ -1403,6 +1406,10 @@
         },
         "errors": {
           "failed": "Failed to accept invitation."
+        },
+        "unavailable": {
+          "heading": "Această invitație nu poate fi folosită",
+          "body": "Această invitație nu poate fi acceptată cu acest cont. Întreabă agenția care te-a invitat."
         }
       }
     },
@@ -3398,7 +3405,18 @@
           "font": "Font",
           "end_card": "Card final",
           "other": "Altele"
-        }
+        },
+        "title": "Kit de editare",
+        "subtitle": "Fișierele pe care editorii le primesc la fiecare lucrare a acestui brand: muzică, logo, fonturi, ecran final.",
+        "upload": "Încarcă",
+        "kindLabel": "Tipul fișierului",
+        "limit": "Orice tip de fișier, până la 500 MB.",
+        "tooLarge": "Acest fișier este mai mare de 500 MB.",
+        "cancel": "Anulează",
+        "remove": "Elimină",
+        "removeTitle": "Elimini acest fișier?",
+        "removeBody": "{name} nu va mai fi oferit editorilor.",
+        "notReady": "Se încarcă"
       },
       "creator": {
         "title": "Creator"
@@ -3436,6 +3454,36 @@
         "tooFast": "Prea multe cereri într-un timp scurt. Așteaptă puțin și încearcă din nou.",
         "generic": "Ceva nu a mers bine. Încearcă din nou.",
         "load": "Nu s-a putut încărca."
+      },
+      "agency": {
+        "title": "Editare",
+        "backToWave": "Înapoi la val",
+        "jobsTitle": "Lucrări",
+        "jobsSubtitle": "O lucrare se creează când filmările unui creator sunt aprobate.",
+        "noJobs": "Nicio lucrare încă. O lucrare se creează când filmările unui creator sunt aprobate.",
+        "editor": "Editor",
+        "inPool": "În lucrările disponibile",
+        "noEditor": "Fără editor",
+        "manage": "Gestionează",
+        "view": "Vezi",
+        "close": "Închide",
+        "chooseEditor": "Alege un editor",
+        "noEditors": "Această agenție nu are încă editori. Invită unul din Echipă.",
+        "assign": "Atribuie",
+        "reassign": "Reatribuie",
+        "dueDay": "Data limită",
+        "noDue": "Fără dată limită",
+        "notesLabel": "Note pentru editor",
+        "noNotes": "Fără note.",
+        "save": "Salvează",
+        "saved": "Salvat.",
+        "spec": {
+          "title": "Setări de editare",
+          "subtitle": "Ce livrează editorii pentru acest val și când sunt termenele editărilor.",
+          "minSeconds": "Durata minimă (secunde)",
+          "maxSeconds": "Durata maximă (secunde)",
+          "dueDays": "Editări scadente (zile înainte de publicare)"
+        }
       }
     }
   },

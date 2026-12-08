@@ -1256,7 +1256,8 @@
       "roles": {
         "agency_admin": "Amministratur",
         "agency_manager": "Maniġer",
-        "agency_staff": "Staff"
+        "agency_staff": "Staff",
+        "agency_editor": "Editur"
       },
       "status": {
         "active": "Attiv",
@@ -1298,7 +1299,9 @@
         "submitting": "Ibgħating…",
         "success": "Stedina sent to {email}.",
         "errors": {
-          "failed": "Failed to send invitation."
+          "failed": "Failed to send invitation.",
+          "editorMustBeNew": "Dan l-indirizz ma jistax jintuża għal editur. L-edituri jeħtieġu indirizz li għadu ma jintużax fuq Catalyst.",
+          "roleNotAvailable": "Dan ir-rwol mhuwiex disponibbli."
         }
       },
       "empty": {
@@ -1403,6 +1406,10 @@
         },
         "errors": {
           "failed": "Failed to accept invitation."
+        },
+        "unavailable": {
+          "heading": "Din l-istedina ma tistax tintuża",
+          "body": "Din l-istedina ma tistax tiġi aċċettata b'dan il-kont. Staqsi lill-aġenzija li stiednitek."
         }
       }
     },
@@ -3398,7 +3405,18 @@
           "font": "Font",
           "end_card": "Kard tat-tmiem",
           "other": "Oħrajn"
-        }
+        },
+        "title": "Kit tal-editjar",
+        "subtitle": "Fajls li l-edituri jirċievu ma' kull xogħol ta' dan il-brand: mużika, logo, fonts, end card.",
+        "upload": "Tella'",
+        "kindLabel": "Tip ta' fajl",
+        "limit": "Kwalunkwe tip ta' fajl, sa 500 MB.",
+        "tooLarge": "Dan il-fajl huwa akbar minn 500 MB.",
+        "cancel": "Ikkanċella",
+        "remove": "Neħħi",
+        "removeTitle": "Tneħħi dan il-fajl?",
+        "removeBody": "{name} ma jibqax jingħata lill-edituri.",
+        "notReady": "Qed jitella'"
       },
       "creator": {
         "title": "Kreatur"
@@ -3436,6 +3454,36 @@
         "tooFast": "Wisq talbiet fi żmien qasir. Stenna ftit u erġa' pprova.",
         "generic": "Xi ħaġa marret ħażin. Erġa' pprova.",
         "load": "Dan ma setax jintella'."
+      },
+      "agency": {
+        "title": "Editjar",
+        "backToWave": "Lura għall-wave",
+        "jobsTitle": "Xogħlijiet",
+        "jobsSubtitle": "Ix-xogħlijiet isiru meta l-footage ta' kreatur jiġi approvat.",
+        "noJobs": "Għad m'hemm l-ebda xogħol. Ix-xogħlijiet isiru meta l-footage ta' kreatur jiġi approvat.",
+        "editor": "Editur",
+        "inPool": "Fil-pool miftuħ",
+        "noEditor": "Ebda editur",
+        "manage": "Immaniġġja",
+        "view": "Ara",
+        "close": "Agħlaq",
+        "chooseEditor": "Agħżel editur",
+        "noEditors": "Din l-aġenzija għad m'għandha l-ebda editur. Stieden wieħed minn Team.",
+        "assign": "Assenja",
+        "reassign": "Erġa' assenja",
+        "dueDay": "Jum tal-iskadenza",
+        "noDue": "Ebda jum tal-iskadenza",
+        "notesLabel": "Noti għall-editur",
+        "noNotes": "Ebda noti.",
+        "save": "Issejvja",
+        "saved": "Issejvjat.",
+        "spec": {
+          "title": "Settings tal-editjar",
+          "subtitle": "Dak li l-edituri jikkunsinjaw għal dan il-wave, u meta jkunu dovuti l-edits.",
+          "minSeconds": "L-iqsar tul (sekondi)",
+          "maxSeconds": "L-itwal tul (sekondi)",
+          "dueDays": "Edits dovuti (jiem qabel il-go-live)"
+        }
       }
     }
   },

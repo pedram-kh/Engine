@@ -1294,7 +1294,8 @@
       "roles": {
         "agency_admin": "Admin",
         "agency_manager": "Manager",
-        "agency_staff": "Staff"
+        "agency_staff": "Staff",
+        "agency_editor": "Editor"
       },
       "status": {
         "active": "Active",
@@ -1336,7 +1337,9 @@
         "submitting": "Sending…",
         "success": "Invitation sent to {email}.",
         "errors": {
-          "failed": "Failed to send invitation."
+          "failed": "Failed to send invitation.",
+          "editorMustBeNew": "This address can't be used for an editor. Editors need an address that isn't used on Catalyst yet.",
+          "roleNotAvailable": "This role is not available."
         }
       },
       "empty": {
@@ -1441,6 +1444,10 @@
         },
         "errors": {
           "failed": "Failed to accept invitation."
+        },
+        "unavailable": {
+          "heading": "This invitation can't be used",
+          "body": "This invitation can't be accepted with this account. Ask the agency that invited you."
         }
       }
     },
@@ -3398,7 +3405,18 @@
           "font": "Font",
           "end_card": "End card",
           "other": "Other"
-        }
+        },
+        "title": "Editing kit",
+        "subtitle": "Files the editors get with every job of this brand: music, logo, fonts, end card.",
+        "upload": "Upload",
+        "kindLabel": "Kind of file",
+        "limit": "Any file type, up to 500 MB.",
+        "tooLarge": "This file is larger than 500 MB.",
+        "cancel": "Cancel",
+        "remove": "Remove",
+        "removeTitle": "Remove this file?",
+        "removeBody": "{name} will no longer be given to editors.",
+        "notReady": "Uploading"
       },
       "creator": {
         "title": "Creator"
@@ -3436,6 +3454,36 @@
         "tooFast": "Too many requests in a short time. Wait a moment and try again.",
         "generic": "Something went wrong. Try again.",
         "load": "This could not be loaded."
+      },
+      "agency": {
+        "title": "Editing",
+        "backToWave": "Back to the wave",
+        "jobsTitle": "Jobs",
+        "jobsSubtitle": "A job is made when a creator's footage is approved.",
+        "noJobs": "No jobs yet. A job is made when a creator's footage is approved.",
+        "editor": "Editor",
+        "inPool": "In the open pool",
+        "noEditor": "No editor",
+        "manage": "Manage",
+        "view": "View",
+        "close": "Close",
+        "chooseEditor": "Choose an editor",
+        "noEditors": "This agency has no editors yet. Invite one from Team.",
+        "assign": "Assign",
+        "reassign": "Reassign",
+        "dueDay": "Due day",
+        "noDue": "No due day",
+        "notesLabel": "Notes for the editor",
+        "noNotes": "No notes.",
+        "save": "Save",
+        "saved": "Saved.",
+        "spec": {
+          "title": "Editing settings",
+          "subtitle": "What the editors deliver for this wave, and when edits are due.",
+          "minSeconds": "Shortest length (seconds)",
+          "maxSeconds": "Longest length (seconds)",
+          "dueDays": "Edits due (days before go-live)"
+        }
       }
     }
   },

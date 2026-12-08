@@ -1256,7 +1256,8 @@
       "roles": {
         "agency_admin": "Administrator",
         "agency_manager": "Manager",
-        "agency_staff": "Mitarbeiter"
+        "agency_staff": "Mitarbeiter",
+        "agency_editor": "Editor"
       },
       "status": {
         "active": "Aktiv",
@@ -1298,7 +1299,9 @@
         "submitting": "Wird gesendet…",
         "success": "Einladung an {email} gesendet.",
         "errors": {
-          "failed": "Einladung konnte nicht gesendet werden."
+          "failed": "Einladung konnte nicht gesendet werden.",
+          "editorMustBeNew": "Diese Adresse kann nicht für einen Editor verwendet werden. Editoren benötigen eine Adresse, die bei Catalyst noch nicht verwendet wird.",
+          "roleNotAvailable": "Diese Rolle ist nicht verfügbar."
         }
       },
       "empty": {
@@ -1403,6 +1406,10 @@
         },
         "errors": {
           "failed": "Einladung konnte nicht angenommen werden."
+        },
+        "unavailable": {
+          "heading": "Diese Einladung kann nicht verwendet werden",
+          "body": "Diese Einladung kann mit diesem Konto nicht angenommen werden. Fragen Sie die Agentur, die Sie eingeladen hat."
         }
       }
     },
@@ -3398,7 +3405,18 @@
           "font": "Schrift",
           "end_card": "Endkarte",
           "other": "Sonstiges"
-        }
+        },
+        "title": "Editing-Kit",
+        "subtitle": "Dateien, die die Editoren zu jedem Auftrag dieser Marke erhalten: Musik, Logo, Schriften, Endkarte.",
+        "upload": "Hochladen",
+        "kindLabel": "Dateityp",
+        "limit": "Jeder Dateityp, bis zu 500 MB.",
+        "tooLarge": "Diese Datei ist größer als 500 MB.",
+        "cancel": "Abbrechen",
+        "remove": "Entfernen",
+        "removeTitle": "Diese Datei entfernen?",
+        "removeBody": "{name} wird nicht mehr an Editoren weitergegeben.",
+        "notReady": "Wird hochgeladen"
       },
       "creator": {
         "title": "Creator"
@@ -3436,6 +3454,36 @@
         "tooFast": "Zu viele Anfragen in kurzer Zeit. Warte kurz und versuch es erneut.",
         "generic": "Etwas ist schiefgelaufen. Versuch es erneut.",
         "load": "Das konnte nicht geladen werden."
+      },
+      "agency": {
+        "title": "Bearbeitung",
+        "backToWave": "Zurück zur Welle",
+        "jobsTitle": "Aufträge",
+        "jobsSubtitle": "Ein Auftrag entsteht, wenn das Material eines Creators freigegeben wird.",
+        "noJobs": "Noch keine Aufträge. Ein Auftrag entsteht, wenn das Material eines Creators freigegeben wird.",
+        "editor": "Editor",
+        "inPool": "Im offenen Pool",
+        "noEditor": "Kein Editor",
+        "manage": "Verwalten",
+        "view": "Ansehen",
+        "close": "Schließen",
+        "chooseEditor": "Editor auswählen",
+        "noEditors": "Diese Agentur hat noch keine Editoren. Laden Sie unter Team einen ein.",
+        "assign": "Zuweisen",
+        "reassign": "Neu zuweisen",
+        "dueDay": "Fälligkeitstag",
+        "noDue": "Kein Fälligkeitstag",
+        "notesLabel": "Hinweise für den Editor",
+        "noNotes": "Keine Hinweise.",
+        "save": "Speichern",
+        "saved": "Gespeichert.",
+        "spec": {
+          "title": "Bearbeitungseinstellungen",
+          "subtitle": "Was die Editoren für diese Welle liefern und wann die Schnitte fällig sind.",
+          "minSeconds": "Kürzeste Länge (Sekunden)",
+          "maxSeconds": "Längste Länge (Sekunden)",
+          "dueDays": "Schnitte fällig (Tage vor Veröffentlichung)"
+        }
       }
     }
   },

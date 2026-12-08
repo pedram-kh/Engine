@@ -1256,7 +1256,8 @@
       "roles": {
         "agency_admin": "Administrator",
         "agency_manager": "Manager",
-        "agency_staff": "Medarbejder"
+        "agency_staff": "Medarbejder",
+        "agency_editor": "Redigerer"
       },
       "status": {
         "active": "Aktiv",
@@ -1298,7 +1299,9 @@
         "submitting": "Sender…",
         "success": "Invitation sendt til {email}.",
         "errors": {
-          "failed": "Invitation kunne ikke sendes."
+          "failed": "Invitation kunne ikke sendes.",
+          "editorMustBeNew": "Denne adresse kan ikke bruges til en redigerer. Redigerere skal have en adresse, der endnu ikke bruges på Catalyst.",
+          "roleNotAvailable": "Denne rolle er ikke tilgængelig."
         }
       },
       "empty": {
@@ -1403,6 +1406,10 @@
         },
         "errors": {
           "failed": "Invitation kunne ikke accepteres."
+        },
+        "unavailable": {
+          "heading": "Denne invitation kan ikke bruges",
+          "body": "Denne invitation kan ikke accepteres med denne konto. Spørg det bureau, der inviterede dig."
         }
       }
     },
@@ -3398,7 +3405,18 @@
           "font": "Skrifttype",
           "end_card": "Slutkort",
           "other": "Andet"
-        }
+        },
+        "title": "Redigeringskit",
+        "subtitle": "Filer, som redigererne får med hver opgave for dette brand: musik, logo, skrifttyper, slutskærm.",
+        "upload": "Upload",
+        "kindLabel": "Filtype",
+        "limit": "Alle filtyper, op til 500 MB.",
+        "tooLarge": "Denne fil er større end 500 MB.",
+        "cancel": "Annuller",
+        "remove": "Fjern",
+        "removeTitle": "Fjern denne fil?",
+        "removeBody": "{name} bliver ikke længere givet til redigererne.",
+        "notReady": "Uploader"
       },
       "creator": {
         "title": "Creator"
@@ -3436,6 +3454,36 @@
         "tooFast": "For mange forespørgsler på kort tid. Vent et øjeblik og prøv igen.",
         "generic": "Noget gik galt. Prøv igen.",
         "load": "Dette kunne ikke indlæses."
+      },
+      "agency": {
+        "title": "Redigering",
+        "backToWave": "Tilbage til bølgen",
+        "jobsTitle": "Opgaver",
+        "jobsSubtitle": "En opgave oprettes, når en creators optagelser er godkendt.",
+        "noJobs": "Ingen opgaver endnu. En opgave oprettes, når en creators optagelser er godkendt.",
+        "editor": "Redigerer",
+        "inPool": "I den åbne pulje",
+        "noEditor": "Ingen redigerer",
+        "manage": "Administrer",
+        "view": "Se",
+        "close": "Luk",
+        "chooseEditor": "Vælg en redigerer",
+        "noEditors": "Dette bureau har ingen redigerere endnu. Invitér en fra Team.",
+        "assign": "Tildel",
+        "reassign": "Tildel igen",
+        "dueDay": "Frist",
+        "noDue": "Ingen frist",
+        "notesLabel": "Noter til redigereren",
+        "noNotes": "Ingen noter.",
+        "save": "Gem",
+        "saved": "Gemt.",
+        "spec": {
+          "title": "Redigeringsindstillinger",
+          "subtitle": "Hvad redigererne leverer for denne bølge, og hvornår redigeringerne skal være klar.",
+          "minSeconds": "Korteste længde (sekunder)",
+          "maxSeconds": "Længste længde (sekunder)",
+          "dueDays": "Redigeringer klar (dage før go-live)"
+        }
       }
     }
   },

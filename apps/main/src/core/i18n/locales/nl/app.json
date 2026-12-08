@@ -1256,7 +1256,8 @@
       "roles": {
         "agency_admin": "Beheerder",
         "agency_manager": "Manager",
-        "agency_staff": "Medewerker"
+        "agency_staff": "Medewerker",
+        "agency_editor": "Editor"
       },
       "status": {
         "active": "Actief",
@@ -1298,7 +1299,9 @@
         "submitting": "Versturen…",
         "success": "Uitnodiging verstuurd naar {email}.",
         "errors": {
-          "failed": "Uitnodiging kon niet worden verstuurd."
+          "failed": "Uitnodiging kon niet worden verstuurd.",
+          "editorMustBeNew": "Dit adres kan niet voor een editor worden gebruikt. Editors hebben een adres nodig dat nog niet op Catalyst wordt gebruikt.",
+          "roleNotAvailable": "Deze rol is niet beschikbaar."
         }
       },
       "empty": {
@@ -1403,6 +1406,10 @@
         },
         "errors": {
           "failed": "Uitnodiging kon niet worden geaccepteerd."
+        },
+        "unavailable": {
+          "heading": "Deze uitnodiging kan niet worden gebruikt",
+          "body": "Deze uitnodiging kan niet met dit account worden geaccepteerd. Vraag het aan het bureau dat je heeft uitgenodigd."
         }
       }
     },
@@ -3398,7 +3405,18 @@
           "font": "Lettertype",
           "end_card": "Eindkaart",
           "other": "Overig"
-        }
+        },
+        "title": "Bewerkingskit",
+        "subtitle": "Bestanden die de editors bij elke opdracht van dit merk krijgen: muziek, logo, lettertypen, eindscherm.",
+        "upload": "Uploaden",
+        "kindLabel": "Soort bestand",
+        "limit": "Elk bestandstype, tot 500 MB.",
+        "tooLarge": "Dit bestand is groter dan 500 MB.",
+        "cancel": "Annuleren",
+        "remove": "Verwijderen",
+        "removeTitle": "Dit bestand verwijderen?",
+        "removeBody": "{name} wordt niet meer aan editors gegeven.",
+        "notReady": "Uploaden"
       },
       "creator": {
         "title": "Creator"
@@ -3436,6 +3454,36 @@
         "tooFast": "Te veel verzoeken in korte tijd. Wacht even en probeer het opnieuw.",
         "generic": "Er ging iets mis. Probeer het opnieuw.",
         "load": "Dit kon niet worden geladen."
+      },
+      "agency": {
+        "title": "Bewerking",
+        "backToWave": "Terug naar de wave",
+        "jobsTitle": "Opdrachten",
+        "jobsSubtitle": "Een opdracht ontstaat wanneer het beeldmateriaal van een creator is goedgekeurd.",
+        "noJobs": "Nog geen opdrachten. Een opdracht ontstaat wanneer het beeldmateriaal van een creator is goedgekeurd.",
+        "editor": "Editor",
+        "inPool": "In de open pool",
+        "noEditor": "Geen editor",
+        "manage": "Beheren",
+        "view": "Bekijken",
+        "close": "Sluiten",
+        "chooseEditor": "Kies een editor",
+        "noEditors": "Dit bureau heeft nog geen editors. Nodig er een uit via Team.",
+        "assign": "Toewijzen",
+        "reassign": "Opnieuw toewijzen",
+        "dueDay": "Deadlinedag",
+        "noDue": "Geen deadlinedag",
+        "notesLabel": "Notities voor de editor",
+        "noNotes": "Geen notities.",
+        "save": "Opslaan",
+        "saved": "Opgeslagen.",
+        "spec": {
+          "title": "Bewerkingsinstellingen",
+          "subtitle": "Wat de editors voor deze wave opleveren en wanneer de bewerkingen klaar moeten zijn.",
+          "minSeconds": "Kortste lengte (seconden)",
+          "maxSeconds": "Langste lengte (seconden)",
+          "dueDays": "Bewerkingen klaar (dagen voor livegang)"
+        }
       }
     }
   },
