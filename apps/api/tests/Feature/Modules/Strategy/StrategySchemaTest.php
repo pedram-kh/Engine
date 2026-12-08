@@ -117,6 +117,12 @@ it('P1: the strategy migrations run down and up again, PL-3.2b ones included (an
         // PL-6X.1: the creator's extra files point at the footage submissions and the scripts; the widened container CHECK sits on footage_clips.
         '2026_12_05_100007_create_footage_extras_table',
         '2026_12_05_100008_widen_footage_clips_container',
+        // PL-7.1: the editing jobs point at the briefs, the footage submissions and the script versions; the messages at the jobs; the settings at
+        // the waves; the kit files at the brands. They go down first and come up last.
+        '2026_12_08_100200_create_wave_editing_settings_table',
+        '2026_12_08_100201_create_editing_jobs_table',
+        '2026_12_08_100202_create_editing_job_messages_table',
+        '2026_12_08_100203_create_brand_editing_kit_files_table',
     ];
     $new = ['wave_market_script_languages', 'wave_script_lines', 'wave_script_line_texts', 'wave_script_broll', 'wave_script_images', 'wave_script_versions', 'wave_script_version_images', 'wave_script_decisions', 'wave_copies', 'wave_copy_images'];
     foreach ($new as $table) {
