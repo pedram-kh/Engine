@@ -6,6 +6,7 @@ namespace App\Modules\Strategy\Footage;
 
 use App\Modules\Audit\Enums\AuditAction;
 use App\Modules\Audit\Facades\Audit;
+use App\Modules\Editing\Services\EditingJobs;
 use App\Modules\Identity\Models\User;
 use App\Modules\Strategy\Handoff\HandoffNotifier;
 use App\Modules\Strategy\Models\FootageClip;
@@ -205,6 +206,9 @@ final class FootageReviewService
                 $submission->save();
                 $tell = true;   // the creator hears once, when the footage turns to "re-film asked"
             }
+            // PL-7.1: under the job locks, an editor on any job of this brief refuses the re-film (a claim that committed first wins);
+            // otherwise the brief's jobs wait (`on_hold`). No query with `editing_enabled` off.
+            EditingJobs::follow($brief, $submission, EditingJobs::CAUSE_REFILM, $actor);
 
             Audit::log(
                 action: AuditAction::HandoffFootageRefilmAsked,

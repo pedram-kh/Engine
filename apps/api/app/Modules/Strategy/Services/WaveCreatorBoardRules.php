@@ -42,7 +42,13 @@ final class WaveCreatorBoardRules
 
     public const TRIGGER_FOOTAGE_SUBMITTED = 'footage_submitted';
 
+    /** PL-7.1 (plan Q4, Q23): an editor started on one of the creator's jobs (assigned or claimed). */
+    public const TRIGGER_EDITING_STARTED = 'editing_started';
+
     public const CARD_NOT_MOVED_BEYOND_SELECTED = 'beyond_selected';
+
+    /** PL-7.1: the stages a card leaves for In edits; from In edits on (or a manual move past it, or Dropped) the rule never moves it back. */
+    private const array BEFORE_EDITS = ['selected', 'filming', 'submitted'];
 
     /**
      * Rows 2 to 14 of the plan's table. Returns what the caller should tell the person.
@@ -142,6 +148,24 @@ final class WaveCreatorBoardRules
         }
         [$assignment, $card] = $found;
         self::move($locked, $slot, $assignment, $card, 'submitted', 'wave_creator.footage_submitted', self::TRIGGER_FOOTAGE_SUBMITTED, $actor);
+    }
+
+    /**
+     * PL-7.1 (plan Q4, Q23): the first editor is on a job of this creator: the card goes to "In edits" and stays there through PL-7. From
+     * then on the agency's "Ask to re-film" is refused (`footage.editing_started`, PL-6.3 A8). Only from Selected, Filming or Submitted:
+     * a card already in edits, moved further by hand, or dropped is left where it is.
+     */
+    public static function toInEdits(Wave $locked, WaveCreator $slot, ?User $actor): void
+    {
+        $found = self::cardOf($locked, $slot);
+        if ($found === null) {
+            return;
+        }
+        [$assignment, $card] = $found;
+        if (! in_array($card->column?->stage_key, self::BEFORE_EDITS, true)) {
+            return;
+        }
+        self::move($locked, $slot, $assignment, $card, 'in_edits', 'wave_creator.editing_started', self::TRIGGER_EDITING_STARTED, $actor);
     }
 
     /** PL-6.2 Q4: a Confirmed creator declined: the card goes to Dropped (not a working stage), so Replace can be used. */

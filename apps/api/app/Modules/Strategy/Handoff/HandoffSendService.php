@@ -15,6 +15,7 @@ use App\Modules\Campaigns\Models\CampaignAssignment;
 use App\Modules\Campaigns\Services\BrandExclusivity;
 use App\Modules\Creators\Models\Creator;
 use App\Modules\Creators\Services\Availability\AvailabilityConflictService;
+use App\Modules\Editing\Services\EditingJobs;
 use App\Modules\Identity\Models\User;
 use App\Modules\Strategy\Footage\FootageSlots;
 use App\Modules\Strategy\Footage\FootageStorage;
@@ -394,6 +395,8 @@ final class HandoffSendService
             $submission->save();
         }
         $settled = FootageSubmissions::settle($submission, FootageSubmissions::visibleSlots($submission), $brief, $actor);
+        // PL-7.1 (plan §1.4): the editing jobs follow the new version (on hold, script changed, script removed). No query with the flag off.
+        EditingJobs::follow($brief, $submission, EditingJobs::CAUSE_UPDATE, $actor);
 
         if ($r['added'] + $r['retired'] + $r['changed'] > 0) {
             Audit::log(

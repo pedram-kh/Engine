@@ -6,6 +6,7 @@ namespace App\Modules\Strategy\Footage;
 
 use App\Modules\Audit\Enums\AuditAction;
 use App\Modules\Audit\Facades\Audit;
+use App\Modules\Editing\Services\EditingJobs;
 use App\Modules\Identity\Models\User;
 use App\Modules\Strategy\Models\FootageSlot;
 use App\Modules\Strategy\Models\FootageSubmission;
@@ -157,6 +158,8 @@ final class FootageSubmissions
             metadata: ['wave_id' => $brief->wave_id, 'assignment_id' => $brief->assignment_id, 'footage_submission_id' => $submission->id, 'clip_count' => $slots->whereNotNull('current_clip_id')->count(), 'refilm_round' => $submission->refilm_round],
             agencyId: $brief->agency_id,
         );
+        // PL-7.1: the jobs of this brief are made (or woken) here, in the same transaction and locks. No query with `editing_enabled` off.
+        EditingJobs::follow($brief, $submission, EditingJobs::CAUSE_APPROVED, $actor);
 
         return true;
     }
