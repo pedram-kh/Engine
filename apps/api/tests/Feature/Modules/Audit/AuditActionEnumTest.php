@@ -384,6 +384,9 @@ it('AuditAction catalogue lists every Sprint 1-6 auth + user + mfa + brand + inv
         'editing.kit_file_added',
         'editing.kit_file_removed',
         'editing.kit_file_downloaded',
+        'editing.ad_version_uploaded',
+        'editing.ad_downloaded',
+        'editing.job_submitted',
         // PL-7.1 Part R — a platform admin removed a member (reason required); a removed member came back by a new invitation.
         'agency.member_removed',
         'agency.member_returned',

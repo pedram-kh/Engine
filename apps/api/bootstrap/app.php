@@ -12,6 +12,7 @@ use App\Core\Tenancy\EnsureTenancyContext;
 use App\Core\Tenancy\SetTenancyContext;
 use App\Core\Tenancy\SetTenancyFromAgencyRoute;
 use App\Modules\Audit\Http\Middleware\RequireActionReason;
+use App\Modules\Editing\Console\SweepEditingUploads;
 use App\Modules\Identity\Http\Middleware\EnforceImpersonation;
 use App\Modules\Identity\Http\Middleware\SetLocale;
 use App\Modules\Identity\Http\Middleware\UseAdminSessionCookie;
@@ -91,6 +92,9 @@ return Application::configure(basePath: dirname(__DIR__))
 
         // PL-6X.1: abandoned client-file and creator-extra uploads. A SIXTH scheduler entry for the merge list.
         $schedule->command(SweepOnboardingUploads::class)->everyFifteenMinutes()->withoutOverlapping();
+
+        // PL-7.2: abandoned and stuck final-ad uploads, unfinished thumbnails, abandoned brand-kit uploads. A SEVENTH scheduler entry for the merge list.
+        $schedule->command(SweepEditingUploads::class)->everyFifteenMinutes()->withoutOverlapping();
     })
     ->withMiddleware(function (Middleware $middleware): void {
         // Sanctum SPA cookie auth. EnsureFrontendRequestsAreStateful is

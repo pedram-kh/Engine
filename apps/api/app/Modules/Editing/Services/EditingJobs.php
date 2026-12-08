@@ -160,7 +160,17 @@ final class EditingJobs
     /** A job someone works on: an editor is on it, or a cut of it is uploaded (whoever, if anyone, is on it now). */
     public static function inWork(EditingJob $job): bool
     {
-        return $job->editor_user_id !== null || in_array($job->state, self::CUT_STATES, true);
+        return $job->editor_user_id !== null || self::cutExists($job);
+    }
+
+    /**
+     * PL-7.2: a final ad of this job is uploaded (a version of any of its ads, by anyone), or the job is past editing. From then on its
+     * editor cannot give it back to the pool and its creator cannot be asked to re-film (the rule PL-7.1 left open in walk fix A7). Read
+     * under the job lock by the callers that decide on it; the finishing step of an upload takes the same lock.
+     */
+    public static function cutExists(EditingJob $job): bool
+    {
+        return in_array($job->state, self::CUT_STATES, true) || EditingAds::hasCut($job->id);
     }
 
     /**

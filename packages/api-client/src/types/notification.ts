@@ -85,6 +85,7 @@ export type NotificationType =
   | 'editing.answer_posted'
   | 'editing.pool_grew'
   | 'editing.script_changed'
+  | 'editing.job_submitted'
 
 /** The acting user who drove the event, when one exists (null for system-driven). */
 export interface NotificationActor {

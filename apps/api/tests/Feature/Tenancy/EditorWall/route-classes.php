@@ -602,4 +602,18 @@ return [
     'PUT api/v1/agencies/{agency}/editing/jobs/{job}/due' => 'agency_editor_allowed',
     'PUT api/v1/agencies/{agency}/editing/jobs/{job}/notes' => 'agency_editor_allowed',
     'PUT api/v1/agencies/{agency}/editing/waves/{waveUlid}/settings' => 'agency_editor_allowed',
+    // PL-7.2: the final-ad routes, every one on EditorWall::ALLOWED.
+    'GET|HEAD api/v1/agencies/{agency}/editing/jobs/{job}/ads' => 'agency_editor_allowed',
+    'POST api/v1/agencies/{agency}/editing/jobs/{job}/submit' => 'agency_editor_allowed',
+    'POST api/v1/agencies/{agency}/editing/ads/{ad}/uploads' => 'agency_editor_allowed',
+    'POST api/v1/agencies/{agency}/editing/ad-uploads/{upload}/parts' => 'agency_editor_allowed',
+    'GET|HEAD api/v1/agencies/{agency}/editing/ad-uploads/{upload}' => 'agency_editor_allowed',
+    'POST api/v1/agencies/{agency}/editing/ad-uploads/{upload}/complete' => 'agency_editor_allowed',
+    'DELETE api/v1/agencies/{agency}/editing/ad-uploads/{upload}' => 'agency_editor_allowed',
+    'POST api/v1/agencies/{agency}/editing/versions/{version}/thumbnail' => 'agency_editor_allowed',
+    'POST api/v1/agencies/{agency}/editing/versions/{version}/thumbnail/complete' => 'agency_editor_allowed',
+    'POST api/v1/agencies/{agency}/editing/versions/{version}/thumbnail/link' => 'agency_editor_allowed',
+    'POST api/v1/agencies/{agency}/editing/versions/{version}/play' => 'agency_editor_allowed',
+    'POST api/v1/agencies/{agency}/editing/versions/{version}/download' => 'agency_editor_allowed',
+    'GET|HEAD api/v1/agencies/{agency}/editing/waves/{waveUlid}/deliverables' => 'agency_editor_allowed',
 ];

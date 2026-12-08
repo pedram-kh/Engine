@@ -105,18 +105,23 @@ final class EditingNotifier
 
             return;
         }
-        $recipients = $this->managers($job->agency_id);
-        if ($job->assigned_by_user_id !== null && ! $recipients->contains('id', $job->assigned_by_user_id)) {
-            $staff = AgencyMembership::query()->withoutGlobalScope(BelongsToAgencyScope::class)->where('agency_id', $job->agency_id)
-                ->where('user_id', $job->assigned_by_user_id)->where('role', AgencyRole::AgencyStaff->value)->whereNotNull('accepted_at')->whereNull('deleted_at')->exists();
-            $user = $staff ? User::query()->find($job->assigned_by_user_id) : null;
-            if ($user !== null) {
-                $recipients->push($user);
-            }
-        }
-        foreach ($recipients as $user) {
+        foreach ($this->agencySide($job) as $user) {
             if ($user->id !== $authorId) {
                 $this->bell($user, NotificationType::EditingQuestionPosted, $job, $authorId);
+            }
+        }
+    }
+
+    /** PL-7.2: the editor sent the job's final ads for review: the same people as an editor's question. Bell only, no mail. */
+    public function submitted(int $jobId, int $editorId): void
+    {
+        $job = $this->job($jobId);
+        if ($job === null) {
+            return;
+        }
+        foreach ($this->agencySide($job) as $user) {
+            if ($user->id !== $editorId) {
+                $this->bell($user, NotificationType::EditingJobSubmitted, $job, $editorId);
             }
         }
     }
@@ -129,6 +134,26 @@ final class EditingNotifier
         if ($job !== null && $editor !== null) {
             $this->bell($editor, NotificationType::EditingScriptChanged, $job, null);
         }
+    }
+
+    /**
+     * The agency's admins and managers, and the person who assigned the job when that is a staff member still in the agency.
+     *
+     * @return Collection<int, User>
+     */
+    private function agencySide(EditingJob $job): Collection
+    {
+        $recipients = $this->managers($job->agency_id);
+        if ($job->assigned_by_user_id !== null && ! $recipients->contains('id', $job->assigned_by_user_id)) {
+            $staff = AgencyMembership::query()->withoutGlobalScope(BelongsToAgencyScope::class)->where('agency_id', $job->agency_id)
+                ->where('user_id', $job->assigned_by_user_id)->where('role', AgencyRole::AgencyStaff->value)->whereNotNull('accepted_at')->whereNull('deleted_at')->exists();
+            $user = $staff ? User::query()->find($job->assigned_by_user_id) : null;
+            if ($user !== null) {
+                $recipients->push($user);
+            }
+        }
+
+        return $recipients;
     }
 
     private function bell(User $recipient, NotificationType $type, EditingJob $job, ?int $actorId): void

@@ -77,7 +77,7 @@ final class EditingAdVersion extends Model
 
     /** @var list<string> */
     protected $fillable = [
-        'agency_id', 'job_id', 'ad_id', 'number', 'status', 'object_key', 's3_upload_id', 'part_size', 'declared_bytes', 'actual_bytes', 'container',
+        'ulid', 'agency_id', 'job_id', 'ad_id', 'number', 'status', 'object_key', 's3_upload_id', 'part_size', 'declared_bytes', 'actual_bytes', 'container',
         'declared_mime', 'original_filename', 'file_last_modified', 'reported_width', 'reported_height', 'reported_duration_ms', 'uploaded_by_user_id',
         'started_at', 'last_activity_at', 'completed_at', 'expires_at', 'purge_after', 'object_deleted_at', 'thumb_status', 'thumb_object_key',
         'thumb_s3_upload_id', 'thumb_declared_bytes', 'thumb_bytes', 'thumb_width', 'thumb_height', 'thumb_completed_at',

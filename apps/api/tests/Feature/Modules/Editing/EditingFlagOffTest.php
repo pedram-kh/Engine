@@ -31,7 +31,8 @@ uses(TestCase::class, RefreshDatabase::class);
  */
 function pl71AllRoutes(array $w, string $message, string $upload, string $file): array
 {
-    $ids = ['agency' => $w['agency']->ulid, 'job' => $w['job']->ulid, 'message' => $message, 'waveUlid' => $w['wave']->ulid, 'brandUlid' => $w['brand']->ulid, 'upload' => $upload, 'file' => $file];
+    // PL-7.2 adds `ad` and `version` (any ulid: with the flag off nothing is looked up; its own test uses real ad and version ids).
+    $ids = ['agency' => $w['agency']->ulid, 'job' => $w['job']->ulid, 'message' => $message, 'waveUlid' => $w['wave']->ulid, 'brandUlid' => $w['brand']->ulid, 'upload' => $upload, 'file' => $file, 'ad' => $w['job']->ulid, 'version' => $w['job']->ulid];
     $out = [];
     /** @var RoutingRoute $route */
     foreach (Route::getRoutes()->getRoutes() as $route) {
@@ -47,13 +48,13 @@ function pl71AllRoutes(array $w, string $message, string $upload, string $file):
     return $out;
 }
 
-it('with the flag off every one of the 23 editing routes is 404 not_found for every role, writes nothing and reads no editing table', function (): void {
+it('with the flag off every one of the 36 editing routes (23 of PL-7.1, 13 of PL-7.2) is 404 not_found for every role, writes nothing and reads no editing table', function (): void {
     $w = F::approved();
     F::claim($w, $w['job'])->assertOk();
     $message = (string) F::as($w['editor'])->postJson(F::jobUrl($w, $w['job'], '/messages'), ['body' => 'q', 'request_id' => 'req-off-0000'])->assertOk()->json('data.id');
     $upload = (string) F::as($w['manager'])->postJson(F::url($w, "/brands/{$w['brand']->ulid}/kit/uploads"), ['filename' => 'a.mp3', 'size' => 10, 'mime' => null, 'kind' => 'music'])->assertCreated()->json('data.upload');
     $routes = pl71AllRoutes($w, $message, $upload, $upload);
-    expect($routes)->toHaveCount(23);
+    expect($routes)->toHaveCount(36);
     $before = [DB::table('editing_jobs')->get()->toJson(), EditingJobMessage::query()->withoutGlobalScopes()->get()->toJson(), BrandEditingKitFile::query()->withoutGlobalScopes()->get()->toJson()];
 
     Feature::deactivate(EditingEnabled::NAME);
@@ -66,7 +67,7 @@ it('with the flag off every one of the 23 editing routes is 404 not_found for ev
             Pl61Current::test()->actingAs($w[$who])->json($method, $uri, $body)->assertNotFound()->assertJsonPath('errors.0.code', 'not_found');
         }
     }
-    expect(array_values(array_filter($sql, static fn (string $s): bool => (bool) preg_match('/editing_job|wave_editing|brand_editing/', $s))))->toBe([])
+    expect(array_values(array_filter($sql, static fn (string $s): bool => (bool) preg_match('/editing_job|editing_ad|wave_editing|brand_editing/', $s))))->toBe([])
         ->and([DB::table('editing_jobs')->get()->toJson(), EditingJobMessage::query()->withoutGlobalScopes()->get()->toJson(), BrandEditingKitFile::query()->withoutGlobalScopes()->get()->toJson()])->toBe($before);
 
     // Control: flag on, the reads go through for the right roles.

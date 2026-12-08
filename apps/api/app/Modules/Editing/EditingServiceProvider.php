@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Modules\Editing;
 
+use App\Modules\Editing\Console\SweepEditingUploads;
 use App\Modules\Editing\Features\EditingEnabled;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Contracts\Foundation\CachesRoutes;
@@ -30,6 +31,10 @@ final class EditingServiceProvider extends ServiceProvider
         ]);
         RateLimiter::for('editing-write', static fn (Request $r): Limit => Limit::perMinute(60)->by('editing-write:'.($r->user()?->getAuthIdentifier() ?? $r->ip())));
         RateLimiter::for('editing-kit', static fn (Request $r): Limit => Limit::perHour(20)->by('editing-kit:'.($r->user()?->getAuthIdentifier() ?? $r->ip())));
+
+        if ($this->app->runningInConsole()) {
+            $this->commands([SweepEditingUploads::class]);   // PL-7.2
+        }
 
         if ($this->app instanceof CachesRoutes && $this->app->routesAreCached()) {
             return;

@@ -88,8 +88,8 @@ final class EditingAssignments
     }
 
     /**
-     * Back to the pool: the agency (admin, manager) at any time; the job's own editor before their first upload (PL-7.1 has no uploads
-     * yet: the ad versions of PL-7.2 add that check here).
+     * Back to the pool: the agency (admin, manager) at any time; the job's own editor only before a final ad of the job is uploaded
+     * (PL-7.2, `editing.release_after_upload`).
      *
      * @throws EditingRefused
      */
@@ -108,6 +108,11 @@ final class EditingAssignments
             }
             if (! $byManager && $job->editor_user_id !== $actor->id) {
                 throw new EditingRefused(EditingRefused::NOT_YOUR_JOB, 'This job is no longer yours.', 409);
+            }
+            // PL-7.2: once a final ad is uploaded the editor cannot give the job back (read under the job lock, which the finishing step of
+            // an upload also takes). The agency still can.
+            if (! $byManager && EditingJobs::cutExists($job)) {
+                throw new EditingRefused(EditingRefused::RELEASE_AFTER_UPLOAD, 'A final ad of this job is uploaded, so it cannot go back to the pool. Ask the agency.', 409);
             }
             $previous = (int) $job->editor_user_id;
             $job->editor_user_id = null;

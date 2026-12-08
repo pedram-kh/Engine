@@ -91,6 +91,6 @@ it('R7: no GET under the waves routes writes, on an unprovisioned wave and on an
             expect($writes)->toBe([], "GET {$route->uri()} wrote on wave {$wave->ulid}");
         }
     }
-    // Control: the editing GET was really answered (200) on both waves, not refused by a flag.
-    expect($answered)->toBe([200, 200]);
+    // Control: the editing GETs (PL-7.1 settings, PL-7.2 deliverables) were really answered (200) on both waves, not refused by a flag.
+    expect($answered)->toBe([200, 200, 200, 200]);
 });

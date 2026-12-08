@@ -774,6 +774,10 @@ enum AuditAction: string
     case EditingKitFileAdded = 'editing.kit_file_added';
     case EditingKitFileRemoved = 'editing.kit_file_removed';
     case EditingKitFileDownloaded = 'editing.kit_file_downloaded';
+    // PL-7.2: final ads. Ids, numbers and the container word only: never a file name or a link. `job_submitted` is also the bell's word.
+    case EditingAdVersionUploaded = 'editing.ad_version_uploaded';
+    case EditingAdDownloaded = 'editing.ad_downloaded';
+    case EditingJobSubmitted = 'editing.job_submitted';
 
     // PL-7.1 Part R (rulings R-6 and 1, 2026-12-08): a platform admin removed a member from an agency (reason required, kept in this
     // entry only); a removed member came back by accepting a new invitation (the same `agency_users` row, re-activated). Ids and codes.

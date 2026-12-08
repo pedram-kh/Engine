@@ -213,6 +213,8 @@ enum NotificationType: string
     case EditingAnswerPosted = 'editing.answer_posted';
     case EditingPoolGrew = 'editing.pool_grew';
     case EditingScriptChanged = 'editing.script_changed';
+    // PL-7.2: an editor sent a job's final ads for review (the agency's admins and managers, and the staff member who assigned it).
+    case EditingJobSubmitted = 'editing.job_submitted';
 
     /**
      * The AuditAction this notification type mirrors. Proves the one-vocabulary

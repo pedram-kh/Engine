@@ -52,6 +52,26 @@ final class EditingRefused extends RuntimeException
 
     public const string TOO_MANY_OPEN_UPLOADS = 'editing.too_many_open_uploads';
 
+    /** PL-7.2: the ad (or its job) is in review or approved: no upload until the agency asks for changes. */
+    public const string AD_LOCKED = 'editing.ad_locked';
+
+    /** PL-7.2: an upload to this ad (or to an ad of this job, at submit) is open. */
+    public const string UPLOAD_IN_PROGRESS = 'editing.upload_in_progress';
+
+    public const string NOT_A_VIDEO = 'editing.not_a_video';
+
+    /** PL-7.2: the hook of this ad left the job's script version. */
+    public const string AD_RETIRED = 'editing.ad_retired';
+
+    /** PL-7.2: submit needs an uploaded version on every ad of the job. */
+    public const string ADS_MISSING = 'editing.ads_missing';
+
+    public const string ALREADY_SUBMITTED = 'editing.already_submitted';
+
+    public const string THUMBNAIL_INVALID = 'editing.thumbnail_invalid';
+
+    public const string THUMBNAIL_EXISTS = 'editing.thumbnail_exists';
+
     /** @param  array<string, mixed>  $meta */
     public function __construct(public readonly string $errorCode, string $message, public readonly int $status = 409, public readonly array $meta = [])
     {

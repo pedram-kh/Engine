@@ -94,6 +94,7 @@ it('every NOT-eligible type is out — agency-only, live_verified, application.r
         NotificationType::EditingAnswerPosted,
         NotificationType::EditingPoolGrew,
         NotificationType::EditingScriptChanged,
+        NotificationType::EditingJobSubmitted,
         // not live
         NotificationType::AssignmentDeclined,
         NotificationType::AssignmentCountered,

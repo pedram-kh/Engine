@@ -51,6 +51,20 @@ final class EditorWall
         'editing.kit.uploads.abort',
         'editing.kit.destroy',
         'editing.kit.link',
+        // PL-7.2: final ads (inside each, the service decides who may do what: only the job's editor uploads and submits).
+        'editing.jobs.ads.index',
+        'editing.jobs.submit',
+        'editing.ads.uploads.start',
+        'editing.ads.uploads.parts',
+        'editing.ads.uploads.show',
+        'editing.ads.uploads.complete',
+        'editing.ads.uploads.abort',
+        'editing.versions.thumbnail.start',
+        'editing.versions.thumbnail.complete',
+        'editing.versions.thumbnail.link',
+        'editing.versions.play',
+        'editing.versions.download',
+        'editing.waves.deliverables',
     ];
 
     /** @var list<string> */

@@ -11,6 +11,8 @@
  *      `editing_enabled` on for this child only when a proof asks for it, so the earlier proofs run exactly as before.
  *      PL-7.1 Part R: member_remove (MemberRemoval::remove, `member_id`), invitation_accept (AgencyInvitationService::accept,
  *      `invitation_id`), kit_complete (BrandKit::complete, `upload`).
+ *      PL-7.2: ad_start (EditingAdUploads::start, `ad`, `size`), ad_complete (EditingAdUploads::complete, `upload`), ad_submit
+ *      (EditingAdReader::submit, `job`), ads_read (EditingAdReader::page, `job`: the lazy slots), editing_unassign as above.
  */
 
 declare(strict_types=1);
@@ -26,6 +28,8 @@ use App\Modules\Brands\Models\Brand;
 use App\Modules\Creators\Models\Creator;
 use App\Modules\Editing\Features\EditingEnabled;
 use App\Modules\Editing\Services\BrandKit;
+use App\Modules\Editing\Services\EditingAdReader;
+use App\Modules\Editing\Services\EditingAdUploads;
 use App\Modules\Editing\Services\EditingAssignments;
 use App\Modules\Editing\Services\EditingRefused;
 use App\Modules\Identity\Models\User;
@@ -195,6 +199,21 @@ try {
             break;
         case 'kit_complete':
             app(BrandKit::class)->complete($agency, $actor, (string) $args['upload']);
+            break;
+        case 'ad_start':
+            $r = app(EditingAdUploads::class)->start($agency, $actor, (string) $args['ad'], (int) $args['size'], 'cut.mp4', 'video/mp4', null);
+            $out['upload'] = $r['upload'];
+            break;
+        case 'ad_complete':
+            $r = app(EditingAdUploads::class)->complete($agency, $actor, (string) $args['upload'], ['width' => null, 'height' => null, 'duration_ms' => null]);
+            $out['number'] = $r['number'] ?? null;
+            break;
+        case 'ad_submit':
+            app(EditingAdReader::class)->submit($agency, $actor, (string) $args['job']);
+            break;
+        case 'ads_read':
+            $r = app(EditingAdReader::class)->page($agency, $actor, (string) $args['job']);
+            $out['ads'] = array_map(static fn (array $a): string => (string) $a['id'], $r['ads']);
             break;
         default:
             throw new RuntimeException('unknown op');

@@ -90,6 +90,7 @@ it('NotificationType catalogue lists exactly the curated membership', function (
         'editing.answer_posted',
         'editing.pool_grew',
         'editing.script_changed',
+        'editing.job_submitted',
     ];
 
     $actual = array_map(fn (NotificationType $case): string => $case->value, NotificationType::cases());

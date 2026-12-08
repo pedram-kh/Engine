@@ -54,6 +54,7 @@
     "editing.question_posted": { "bag": [], "push": [] },
     "editing.answer_posted": { "bag": [], "push": [] },
     "editing.pool_grew": { "bag": [], "push": [] },
-    "editing.script_changed": { "bag": [], "push": [] }
+    "editing.script_changed": { "bag": [], "push": [] },
+    "editing.job_submitted": { "bag": [], "push": [] }
   }
 }

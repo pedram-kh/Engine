@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Modules\Editing\Http\Controllers\EditingAdsController;
 use App\Modules\Editing\Http\Controllers\EditingController;
 use Illuminate\Support\Facades\Route;
 
@@ -45,4 +46,19 @@ Route::middleware(['auth:web', 'tenancy.agency', 'tenancy'])
         Route::delete('kit/uploads/{upload}', [EditingController::class, 'kitAbort'])->middleware('throttle:editing-write')->name('editing.kit.uploads.abort');
         Route::delete('kit/{file}', [EditingController::class, 'kitRemove'])->middleware('throttle:editing-write')->name('editing.kit.destroy');
         Route::post('kit/{file}/link', [EditingController::class, 'kitLink'])->middleware('throttle:footage-link')->name('editing.kit.link');
+
+        // PL-7.2: final ads (the job's upload page, the resumable upload of a version and its thumbnail, links, submit, deliverables).
+        Route::get('jobs/{job}/ads', [EditingAdsController::class, 'page'])->name('editing.jobs.ads.index');
+        Route::post('jobs/{job}/submit', [EditingAdsController::class, 'submit'])->middleware('throttle:editing-write')->name('editing.jobs.submit');
+        Route::post('ads/{ad}/uploads', [EditingAdsController::class, 'start'])->middleware('throttle:editing-write')->name('editing.ads.uploads.start');
+        Route::post('ad-uploads/{upload}/parts', [EditingAdsController::class, 'parts'])->middleware('throttle:footage-parts')->name('editing.ads.uploads.parts');
+        Route::get('ad-uploads/{upload}', [EditingAdsController::class, 'resume'])->name('editing.ads.uploads.show');
+        Route::post('ad-uploads/{upload}/complete', [EditingAdsController::class, 'complete'])->middleware('throttle:editing-write')->name('editing.ads.uploads.complete');
+        Route::delete('ad-uploads/{upload}', [EditingAdsController::class, 'abort'])->middleware('throttle:editing-write')->name('editing.ads.uploads.abort');
+        Route::post('versions/{version}/thumbnail', [EditingAdsController::class, 'thumbnailStart'])->middleware('throttle:editing-write')->name('editing.versions.thumbnail.start');
+        Route::post('versions/{version}/thumbnail/complete', [EditingAdsController::class, 'thumbnailComplete'])->middleware('throttle:editing-write')->name('editing.versions.thumbnail.complete');
+        Route::post('versions/{version}/thumbnail/link', [EditingAdsController::class, 'thumbnailLink'])->middleware('throttle:footage-link')->name('editing.versions.thumbnail.link');
+        Route::post('versions/{version}/play', [EditingAdsController::class, 'play'])->middleware('throttle:footage-link')->name('editing.versions.play');
+        Route::post('versions/{version}/download', [EditingAdsController::class, 'download'])->middleware('throttle:footage-link')->name('editing.versions.download');
+        Route::get('waves/{waveUlid}/deliverables', [EditingAdsController::class, 'deliverables'])->name('editing.waves.deliverables');
     });

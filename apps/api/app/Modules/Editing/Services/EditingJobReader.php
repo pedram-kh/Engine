@@ -115,7 +115,7 @@ final class EditingJobReader
             'can' => [
                 'download' => $works,
                 'claim' => EditingAccess::isEditor($user) && EditingJobs::inPool($job),
-                'release' => $job->editor_user_id !== null && (EditingAccess::canManage($user) || $job->editor_user_id === $user->id),
+                'release' => $job->editor_user_id !== null && (EditingAccess::canManage($user) || ($job->editor_user_id === $user->id && ! EditingJobs::cutExists($job))),
                 'assign' => EditingAccess::canManage($user) && $job->state !== EditingJob::ON_HOLD && $job->script_removed_at === null,
                 'edit_notes' => EditingAccess::isTeam($user),
                 'edit_due' => EditingAccess::canManage($user),
@@ -217,6 +217,8 @@ final class EditingJobReader
         $markets = WaveMarket::query()->withoutGlobalScopes()->whereIn('id', $slots->pluck('market_id')->unique()->all())->get(['id', 'ulid', 'name', 'code'])->keyBy('id');
         $numbers = WaveScript::query()->withoutGlobalScopes()->whereIn('id', $jobs->pluck('script_id')->unique()->all())->pluck('number', 'id');
         $editors = User::query()->whereIn('id', $jobs->pluck('editor_user_id')->filter()->unique()->all())->get(['id', 'ulid', 'name'])->keyBy('id');
+        // PL-7.2: the ads of each job, counted per state (read only: slots not yet made count as empty).
+        $ads = EditingAds::view($jobs);
 
         $out = [];
         foreach ($jobs as $job) {
@@ -244,6 +246,7 @@ final class EditingJobReader
                 'started_at' => $job->started_at?->toIso8601String(),
                 'due_on' => $job->due_on?->toDateString(),
                 'revision' => $job->revision,
+                'ads' => EditingAds::counts($ads[$job->id] ?? []),
             ];
         }
 
