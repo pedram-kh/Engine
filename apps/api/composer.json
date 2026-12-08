@@ -68,7 +68,7 @@
       "@php -d memory_limit=1G vendor/bin/pest --colors=always"
     ],
     "test:pg": [
-      "@php -d memory_limit=1G vendor/bin/pest --colors=always --configuration=phpunit.pgsql.xml"
+      "@php -d memory_limit=2G -d auto_prepend_file=tests/Support/peak_memory.php vendor/bin/pest --colors=always --configuration=phpunit.pgsql.xml"
     ],
     "test:coverage": [
       "@php -d memory_limit=512M vendor/bin/pest --coverage --min=80"
