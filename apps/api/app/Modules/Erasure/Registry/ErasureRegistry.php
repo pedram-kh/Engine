@@ -415,6 +415,23 @@ final class ErasureRegistry
                 ...self::anon('file_last_modified', AnonValue::Null, 'When the creator\'s device last changed the file (a fingerprint for resuming): set to NULL when the creator is erased (PL-6.3).'),
                 ...self::keep('id,ulid,agency_id,slot_id,status,object_key,s3_upload_id,part_size,declared_bytes,actual_bytes,container,declared_mime,uploaded_by_user_id,started_at,last_activity_at,completed_at,expires_at,purge_after,object_deleted_at,created_at,updated_at', 'Ids, sizes, the container word and dates; the object key is ulids only.'),
             ]),
+            // PL-7.1: video editing. Jobs, the spec, the questions thread and the brand kit are the agency's work and are KEPT when a creator,
+            // an editor or another agency person is erased (ruling R2 of 2026-12-07): user references become NULL ("a former team member").
+            'editing_jobs' => new TableRule(Disposition::NotApplicable, 'One editing job: one creator\'s one script of a wave (PL-7.1): ids, a state word, dates and the strategist\'s editing notes. The creator row is anonymised in place and never deleted, so `creator_id` stays; the job is kept (the ads belong to the brand, ruling R2). A deleted editor or strategist becomes NULL.', ['creator_id', 'editor_user_id', 'assigned_by_user_id', 'notes_updated_by_user_id'], [], null, [
+                'notes' => 'The strategist\'s editing notes for the editor (PL-7.1, up to 4000 characters): agency free text; may name a person. KEPT. Tech-debt 48. Never in a mail, a bell text, an audit row or a log.',
+            ]),
+            'editing_job_messages' => new TableRule(Disposition::NotApplicable, 'The questions thread of an editing job (PL-7.1): plain text between the editor and the agency. KEPT when its author is erased, the author shown as "a former team member" (ruling R2 of 2026-12-07); the author can remove a message (`body` NULL).', ['author_user_id'], [], null, [
+                'body' => 'Free text an editor or an agency person typed (PL-7.1, up to 2000 characters); may name a person. Kept after its author is deleted (ruling R2). Tech-debt 48.',
+                'request_id' => 'A client-made idempotency key (a random id), not personal data.',
+            ]),
+            'wave_editing_settings' => new TableRule(Disposition::NotApplicable, 'Agency-authored (PL-7.1): the editing spec of a wave: formats, a length range, three short texts and a number of days. No creator reference.', ['updated_by_user_id'], [], null, [
+                'subtitles' => 'A short spec text the agency typed (e.g. "burned-in, Slovak"). Not about a person.',
+                'placement' => 'A short spec text the agency typed (e.g. "Meta Reels, keep safe zones"). Not about a person.',
+                'end_card' => 'A short spec text the agency typed (e.g. "logo and Order now, 2 s"). Not about a person.',
+            ]),
+            'brand_editing_kit_files' => new TableRule(Disposition::NotApplicable, 'A file of a brand\'s editing kit (PL-7.1): music, a logo, a font, an end card or a project file the agency uploaded for its editors. The agency\'s own files; never opened by us. The object key holds ulids only. A deleted uploader becomes NULL.', ['uploaded_by_user_id'], [], null, [
+                'original_filename' => 'The name the agency\'s machine gave the file; may name a person. Tech-debt 48.',
+            ]),
             'wave_creators' => new TableRule(null, 'Agency-authored (§3.7); the structure of a wave\'s creator slots (PL-3.1): which creator sits in which slot of which market. The creator row is anonymised in place and never deleted, so `creator_id` stays and the slot shows "Deleted creator" (Q6). No free text here.', ['creator_id', 'added_by_user_id'], [
                 ...self::keep('id,ulid,agency_id,wave_id,market_id,creator_id,persona_id,slot,slot_code,added_by_user_id,created_at,updated_at', 'Structure: the slot, its code and the creator reference; the creator row itself is anonymised (Q6).'),
             ]),
