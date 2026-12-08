@@ -3,12 +3,16 @@
 declare(strict_types=1);
 
 use App\Modules\Audit\Models\AuditLog;
+use App\Modules\Creators\Models\Creator;
 use App\Modules\Editing\Models\EditingAd;
+use App\Modules\Editing\Models\EditingJob;
 use App\Modules\Editing\Models\WaveEditingSettings;
 use App\Modules\Editing\Services\AdThumbnail;
 use App\Modules\Editing\Services\EditingAdReader;
+use App\Modules\Strategy\Models\WaveScript;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 use Tests\Support\FakeFootageStorage;
 use Tests\Support\Pl71Fixtures as F;
 use Tests\Support\Pl72Fixtures as A;
@@ -154,6 +158,69 @@ it('(f) deliverables: an editor reads them read-only for a wave where they hold 
     A::deliverables($w, $w['editor2'])->assertNotFound();
     A::deliverables($w, $w['manager'])->assertOk()->assertJsonPath('data.read_only', false);
     A::deliverables($w, $w['staff'])->assertOk()->assertJsonPath('data.read_only', false);
+});
+
+/**
+ * A second job in the same wave for ANOTHER creator, held by `editor2` (walk fix B3). Its creator's name is one no other row holds.
+ *
+ * @param  array<string, mixed>  $w
+ */
+function pl72OtherCreatorJob(array $w, string $creatorName): EditingJob
+{
+    $creator = Creator::factory()->create(['display_name' => $creatorName]);
+    $script = WaveScript::query()->withoutGlobalScopes()->whereKey($w['job']->script_id)->firstOrFail();
+    $copy = $script->replicate();
+    $copy->forceFill(['ulid' => (string) Str::ulid(), 'number' => (int) WaveScript::query()->withoutGlobalScopes()->max('number') + 1])->save();
+    $job = $w['job']->replicate();
+    $job->forceFill(['ulid' => (string) Str::ulid(), 'script_id' => $copy->id, 'creator_id' => $creator->id, 'editor_user_id' => $w['editor2']->id, 'state' => EditingJob::EDITING, 'revision' => 0])->save();
+
+    return $job;
+}
+
+it('walk fix B3: an editor’s deliverables hold ONLY their own jobs; the wave’s totals stay; the agency sees every job (control)', function (): void {
+    $w = A::claimed();
+    A::uploadAll($w);
+    $n = count(A::ads($w));
+    // An editor with no job in the wave gets nothing of it (before the second job exists).
+    A::deliverables($w, $w['editor2'])->assertNotFound();
+
+    $other = pl72OtherCreatorJob($w, 'Zora Unseen-Creator');
+    $otherEditor = (string) $w['editor2']->name;
+
+    // The editor: exactly their own job, nothing of the other one.
+    $mine = A::deliverables($w, $w['editor'])->assertOk();
+    $d = $mine->json('data');
+    $ids = [];
+    foreach ($d['creators'] as $group) {
+        foreach ($group['jobs'] as $job) {
+            $ids[] = $job['id'];
+        }
+    }
+    expect($ids)->toBe([$w['job']->ulid])
+        ->and($d['creators'])->toHaveCount(1);
+    $raw = (string) $mine->getContent();
+    expect($raw)->not->toContain('Zora Unseen-Creator');
+    expect($raw)->not->toContain($other->ulid);
+    expect($raw)->not->toContain($otherEditor);
+    // The "This wave" card keeps the wave's numbers: both jobs, every ad of both.
+    expect($d['counts']['jobs'])->toBe(2)
+        ->and($d['counts']['creators'])->toBe(2)
+        ->and($d['counts']['total'])->toBe(2 * $n)
+        ->and($d['counts']['uploaded'] + $d['counts']['in_review'])->toBe($n)
+        ->and($d['counts']['empty'])->toBe($n);
+
+    // The other editor: their own job only (and so now 200).
+    $theirs = A::deliverables($w, $w['editor2'])->assertOk();
+    expect(array_column(array_merge(...array_column($theirs->json('data.creators'), 'jobs')), 'id'))->toBe([$other->ulid]);
+    expect((string) $theirs->getContent())->not->toContain($w['job']->ulid);
+
+    // Positive control: the agency's answer holds both jobs, the other creator's and the other editor's names.
+    $team = A::deliverables($w, $w['manager'])->assertOk();
+    $teamIds = array_column(array_merge(...array_column($team->json('data.creators'), 'jobs')), 'id');
+    expect($teamIds)->toContain($w['job']->ulid)->toContain($other->ulid)
+        ->and((string) $team->getContent())->toContain('Zora Unseen-Creator')
+        ->and((string) $team->getContent())->toContain($otherEditor)
+        ->and($team->json('data.counts.jobs'))->toBe(2);
 });
 
 it('(f) the wave Editing page rows carry the ad counts of each job', function (): void {

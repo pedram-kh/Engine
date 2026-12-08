@@ -3578,7 +3578,7 @@
       },
       "deliverables": {
         "title": "Leadandók",
-        "editorSub": "Azoknak a hullámoknak a hirdetései, amelyeken dolgozol. Csak olvasható.",
+        "editorSub": "A saját munkáid hirdetései, minden hullám összesített számaival. Csak olvasható.",
         "agencySub": "A hullám minden hirdetése alkotók szerint csoportosítva. Csak olvasható.",
         "wave": "Hullám",
         "noWaves": "Még nincs munkád egyetlen hullámban sem.",

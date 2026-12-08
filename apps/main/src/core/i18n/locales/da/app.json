@@ -3578,7 +3578,7 @@
       },
       "deliverables": {
         "title": "Leverancer",
-        "editorSub": "Annoncerne fra de bølger, du arbejder på. Skrivebeskyttet.",
+        "editorSub": "Annoncerne fra dine egne opgaver, med hver bølges samlede tal. Skrivebeskyttet.",
         "agencySub": "Alle annoncer i denne bølge, grupperet efter creator. Skrivebeskyttet.",
         "wave": "Bølge",
         "noWaves": "Du har endnu ingen jobs i nogen bølge.",

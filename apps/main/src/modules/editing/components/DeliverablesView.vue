@@ -35,10 +35,16 @@ const { t } = useI18n()
 const STATES = ['empty', 'uploaded', 'in_review', 'changes_requested', 'approved'] as const
 
 const tally = computed(() => uploadedOfTotal(props.data.counts))
-const creatorCount = computed(() => props.data.creators.length)
-/** One segment per ad, coloured by its state, in creator order (frame 05's bar). */
+/** The wave's creators (the server's total: an editor's list holds only their own jobs, walk fix B3). */
+const creatorCount = computed(() => props.data.counts.creators)
+/**
+ * One segment per ad, coloured by its state (frame 05's bar). The team: in creator order, from the list. An editor (walk fix B3):
+ * the list holds only their own jobs, so the bar is drawn from the wave's totals, state by state.
+ */
 const segments = computed(() =>
-  props.data.creators.flatMap((g) => g.jobs.flatMap((j) => j.ads.map((a) => a.state))),
+  props.data.read_only
+    ? STATES.flatMap((s) => Array.from({ length: props.data.counts[s] }, () => s))
+    : props.data.creators.flatMap((g) => g.jobs.flatMap((j) => j.ads.map((a) => a.state))),
 )
 
 const playing = ref<{ url: string; label: string } | null>(null)

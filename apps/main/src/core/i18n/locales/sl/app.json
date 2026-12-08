@@ -3578,7 +3578,7 @@
       },
       "deliverables": {
         "title": "Izdelki",
-        "editorSub": "Oglasi valov, pri katerih delate. Samo za branje.",
+        "editorSub": "Oglasi vaših lastnih nalog s skupnimi številkami vsakega vala. Samo za branje.",
         "agencySub": "Vsi oglasi tega vala, združeni po ustvarjalcih. Samo za branje.",
         "wave": "Val",
         "noWaves": "Nimate še nalog v nobenem valu.",

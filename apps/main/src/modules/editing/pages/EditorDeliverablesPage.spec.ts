@@ -1,6 +1,6 @@
 /**
- * PL-7.2 (Q21) — the editor's "Deliverables": the waves of the editor's own jobs, and the chosen wave's deliverables, read only. Another
- * editor's job in the same wave shows the placeholder and no Play or Download.
+ * PL-7.2 (Q21) — the editor's "Deliverables": the waves of the editor's own jobs, and the chosen wave's deliverables, read only. Walk
+ * fix B3: the server's answer holds only the editor's own jobs; the "This wave" card shows the wave's totals.
  */
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
@@ -32,12 +32,38 @@ describe('EditorDeliverablesPage', () => {
     expect(wrapper.find('[data-test="deliverables-read-only"]').exists()).toBe(true)
   })
 
-  it("the editor's own job: Play and Download; another editor's: the placeholder and neither", async () => {
+  it("walk fix B3: the editor's own job with Play and Download; the This wave card shows the wave's totals, not the list's", async () => {
+    // The server's answer for an editor holds only their own job (B3); the wave has 5 creators, 6 jobs and 18 ads.
+    const mine = deliverables({ read_only: true })
+    mine.creators = mine.creators.slice(0, 1)
+    mine.counts = {
+      ...mine.counts,
+      total: 18,
+      empty: 11,
+      uploaded: 4,
+      in_review: 3,
+      jobs: 6,
+      jobs_in_review: 1,
+      creators: 5,
+    }
+    vi.mocked(editingApi.deliverables).mockResolvedValue(mine)
     const { wrapper } = await mountEditing(EditorDeliverablesPage, { path: '/editor/deliverables' })
     expect(wrapper.find('[data-test="deliverables-play-VA1"]').exists()).toBe(true)
-    const other = wrapper.find('[data-test="deliverables-ad-JOBB-1"]')
-    expect(other.find('[data-test="ad-thumb-placeholder"]').exists()).toBe(true)
-    expect(other.find('button').exists()).toBe(false)
+    expect(wrapper.find('[data-test="deliverables-ad-JOBB-1"]').exists()).toBe(false)
+    const card = wrapper.find('[data-test="deliverables-counts"]')
+    expect(card.text()).toContain('of 18 ads uploaded · 5 creators')
+    expect(card.findAll('.dlv__seg')).toHaveLength(18)
+    expect(wrapper.find('[data-test="deliverables-count-jobs-in-review"]').text()).toContain(
+      '1 / 6',
+    )
+  })
+
+  it("the agency's bar stays one segment per listed ad, in creator order (unchanged)", async () => {
+    vi.mocked(editingApi.deliverables).mockResolvedValue(deliverables({ read_only: false }))
+    const { wrapper } = await mountEditing(EditorDeliverablesPage, { path: '/editor/deliverables' })
+    const segs = wrapper.findAll('[data-test="deliverables-counts"] .dlv__seg')
+    expect(segs).toHaveLength(4)
+    expect(segs[0]?.classes().join(' ')).toContain('dlv__seg--')
   })
 
   it('the wave in the address is the one opened', async () => {

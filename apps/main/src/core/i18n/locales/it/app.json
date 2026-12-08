@@ -3578,7 +3578,7 @@
       },
       "deliverables": {
         "title": "Consegne",
-        "editorSub": "Gli annunci delle wave su cui lavori. Sola lettura.",
+        "editorSub": "Gli annunci dei tuoi lavori, con i totali di ogni wave. Sola lettura.",
         "agencySub": "Tutti gli annunci di questa wave, raggruppati per creator. Sola lettura.",
         "wave": "Wave",
         "noWaves": "Non hai ancora lavori in nessuna wave.",

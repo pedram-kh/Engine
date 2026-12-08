@@ -3578,7 +3578,7 @@
       },
       "deliverables": {
         "title": "Livrables",
-        "editorSub": "Les publicités des vagues sur lesquelles vous travaillez. Lecture seule.",
+        "editorSub": "Les publicités de vos propres missions, avec les totaux de chaque vague. Lecture seule.",
         "agencySub": "Toutes les publicités de cette vague, groupées par créateur. Lecture seule.",
         "wave": "Vague",
         "noWaves": "Vous n'avez encore aucune mission dans aucune vague.",

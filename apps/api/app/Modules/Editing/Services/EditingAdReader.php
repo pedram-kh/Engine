@@ -227,8 +227,12 @@ final class EditingAdReader
                 throw EditingRefused::notFound();
             }
         }
-        $jobs = EditingJob::query()->withoutGlobalScopes()->where('wave_id', $wave->id)->orderBy('creator_id')->orderBy('id')->get();
-        $view = EditingAds::view($jobs);
+        $all = EditingJob::query()->withoutGlobalScopes()->where('wave_id', $wave->id)->orderBy('creator_id')->orderBy('id')->get();
+        // PL-7.2 walk fix B3 (Pedram's ruling 2026-12-08, replacing "every job of a wave where they hold a job"): an editor's answer holds
+        // ONLY the jobs that editor holds. Every other job of the wave is in the wave's totals as numbers and in nothing else: no
+        // creator's or editor's name, no job id, no ad, thumbnail or state. The team sees every job.
+        $jobs = $isTeam ? $all : $all->filter(static fn (EditingJob $j): bool => $j->editor_user_id !== null && (int) $j->editor_user_id === (int) $user->id)->values();
+        $view = EditingAds::view($all);
         $versionIds = [];
         foreach ($view as $rows) {
             foreach ($rows as $r) {
@@ -239,7 +243,7 @@ final class EditingAdReader
         }
         $versions = EditingAdVersion::query()->withoutGlobalScopes()->whereIn('id', $versionIds)->get(['id', 'ulid', 'number', 'thumb_status', 'completed_at', 'job_id'])->keyBy('id');
         // Stage 2: a thumbnail link only where this person may open the version (the link route's own rule): the team everywhere, an
-        // editor only on their own jobs. Another editor's ads in the same wave show the placeholder.
+        // editor only on their own jobs (since B3 the only jobs in an editor's answer).
         $opens = $jobs->filter(static fn (EditingJob $j): bool => EditingAccess::worksOn($user, $j))->pluck('id')->all();
         $thumbs = AdThumbnailLinks::forVersions(array_values(array_map('intval', $versions->filter(static fn (EditingAdVersion $v): bool => in_array($v->job_id, $opens, true))->keys()->all())));
         $creators = Creator::query()->withoutGlobalScopes()->whereIn('id', $jobs->pluck('creator_id')->unique()->all())->get(['id', 'display_name'])->keyBy('id');
@@ -249,14 +253,17 @@ final class EditingAdReader
         $numbers = WaveScript::query()->withoutGlobalScopes()->whereIn('id', $jobs->pluck('script_id')->unique()->all())->pluck('number', 'id');
         $editors = User::query()->whereIn('id', $jobs->pluck('editor_user_id')->filter()->unique()->all())->get(['id', 'ulid', 'name'])->keyBy('id');
 
+        // The "This wave" card: the wave's totals by state over EVERY job (numbers only).
         $totals = EditingAds::counts([]);
+        foreach ($all as $job) {
+            foreach (EditingAds::counts(array_map(static fn (array $r): array => ['state' => $r['state']], $view[$job->id] ?? [])) as $k => $n) {
+                $totals[$k] += $n;
+            }
+        }
         $groups = [];
         foreach ($jobs as $job) {
             $rows = $view[$job->id] ?? [];
             $counts = EditingAds::counts(array_map(static fn (array $r): array => ['state' => $r['state']], $rows));
-            foreach ($counts as $k => $n) {
-                $totals[$k] += $n;
-            }
             $brief = $briefs->get($job->brief_id);
             $slot = $brief === null ? null : $slots->get($brief->wave_creator_id);
             $market = $slot === null ? null : $markets->get($slot->market_id);
@@ -288,7 +295,7 @@ final class EditingAdReader
             'wave' => ['id' => $wave->ulid, 'name' => $wave->name],
             'read_only' => ! $isTeam,
             'creators' => array_values($groups),
-            'counts' => $totals + ['jobs' => $jobs->count(), 'jobs_in_review' => $jobs->where('state', EditingJob::IN_REVIEW)->count()],
+            'counts' => $totals + ['jobs' => $all->count(), 'jobs_in_review' => $all->where('state', EditingJob::IN_REVIEW)->count(), 'creators' => $all->pluck('creator_id')->unique()->count()],
             'ready_for_client' => $ready,
             // The honest reason, as a code and the two numbers it is made of: "0 of 12 ads approved".
             'not_ready_reason' => $ready ? null : ($totals['total'] === 0 ? 'no_ads' : 'not_all_approved'),

@@ -3578,7 +3578,7 @@
       },
       "deliverables": {
         "title": "Oplevering",
-        "editorSub": "De ads van de waves waaraan je werkt. Alleen-lezen.",
+        "editorSub": "De ads van je eigen jobs, met de totalen van elke wave. Alleen-lezen.",
         "agencySub": "Elke ad van deze wave, gegroepeerd per creator. Alleen-lezen.",
         "wave": "Wave",
         "noWaves": "Je hebt nog geen opdrachten in een wave.",

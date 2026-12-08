@@ -93,7 +93,7 @@ it('the job rows carry the first thumbnail of the job for its editor and the tea
     expect(F::as($w['manager'])->getJson(F::url($w, '/jobs?scope=all'))->assertOk()->json('data.0.thumbnail_url'))->toBeString();
 });
 
-it('deliverables: the team and the job\'s own editor get the link; another editor of the same wave sees that job without links', function (): void {
+it('deliverables: the team and the job\'s own editor get the link; another editor of the same wave does not get that job at all (B3)', function (): void {
     $w = A::claimed();
     pl72ThumbOn($w);
     $second = pl72SecondJob($w);
@@ -102,12 +102,12 @@ it('deliverables: the team and the job\'s own editor get the link; another edito
     $first = pl72Job($mine, $w['job']->ulid);
     expect($first['can_open'])->toBeTrue()->and($first['ads'][0]['current_version']['thumbnail_url'])->toBeString();
 
-    $theirs = A::deliverables($w, $w['editor2'])->assertOk()->json('data.creators.0.jobs');
-    $seen = pl72Job($theirs, $w['job']->ulid);
-    $own = pl72Job($theirs, $second->ulid);
-    expect($seen['can_open'])->toBeFalse()->and($seen['ads'][0]['current_version']['thumbnail'])->toBeTrue()
-        ->and($seen['ads'][0]['current_version']['thumbnail_url'])->toBeNull()
-        ->and($own['can_open'])->toBeTrue();
+    // Walk fix B3 (Pedram's ruling 2026-12-08): the other editor's answer holds only their own job, so no link to this one either.
+    $theirs = A::deliverables($w, $w['editor2'])->assertOk();
+    $own = pl72Job($theirs->json('data.creators.0.jobs'), $second->ulid);
+    expect($own['can_open'])->toBeTrue()
+        ->and($theirs->json('data.creators.0.jobs'))->toHaveCount(1);
+    expect((string) $theirs->getContent())->not->toContain($w['job']->ulid);
 
     $team = pl72Job(A::deliverables($w, $w['staff'])->assertOk()->json('data.creators.0.jobs'), $w['job']->ulid);
     expect($team['can_open'])->toBeTrue()->and($team['ads'][0]['current_version']['thumbnail_url'])->toBeString();

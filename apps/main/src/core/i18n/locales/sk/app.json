@@ -3578,7 +3578,7 @@
       },
       "deliverables": {
         "title": "Výstupy",
-        "editorSub": "Reklamy vĺn, na ktorých pracujete. Len na čítanie.",
+        "editorSub": "Reklamy vašich vlastných zákaziek s celkovými číslami každej vlny. Len na čítanie.",
         "agencySub": "Každá reklama tejto vlny, zoskupená podľa tvorcov. Len na čítanie.",
         "wave": "Vlna",
         "noWaves": "Zatiaľ nemáte úlohy v žiadnej vlne.",

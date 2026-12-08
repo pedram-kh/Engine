@@ -3578,7 +3578,7 @@
       },
       "deliverables": {
         "title": "Entregables",
-        "editorSub": "Los anuncios de las oleadas en las que trabajas. Solo lectura.",
+        "editorSub": "Los anuncios de tus propios trabajos, con los totales de cada oleada. Solo lectura.",
         "agencySub": "Todos los anuncios de esta oleada, agrupados por creador. Solo lectura.",
         "wave": "Oleada",
         "noWaves": "Aún no tienes trabajos en ninguna oleada.",

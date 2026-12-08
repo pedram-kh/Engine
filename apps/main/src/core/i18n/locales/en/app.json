@@ -3578,7 +3578,7 @@
       },
       "deliverables": {
         "title": "Deliverables",
-        "editorSub": "The ads of the waves you work on. Read only.",
+        "editorSub": "The ads of your own jobs, with each wave's totals. Read only.",
         "agencySub": "Every ad of this wave, grouped by creator. Read only.",
         "wave": "Wave",
         "noWaves": "You have no jobs in any wave yet.",

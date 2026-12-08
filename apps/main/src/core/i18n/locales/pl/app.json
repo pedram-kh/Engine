@@ -3578,7 +3578,7 @@
       },
       "deliverables": {
         "title": "Materiały do oddania",
-        "editorSub": "Reklamy z fal, nad którymi pracujesz. Tylko do odczytu.",
+        "editorSub": "Reklamy z twoich własnych zleceń, z łącznymi liczbami każdej fali. Tylko do odczytu.",
         "agencySub": "Wszystkie reklamy tej fali, pogrupowane według twórców. Tylko do odczytu.",
         "wave": "Fala",
         "noWaves": "Nie masz jeszcze zleceń w żadnej fali.",

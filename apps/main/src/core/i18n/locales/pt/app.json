@@ -3578,7 +3578,7 @@
       },
       "deliverables": {
         "title": "Entregáveis",
-        "editorSub": "Os anúncios das vagas em que trabalha. Só de leitura.",
+        "editorSub": "Os anúncios dos seus próprios trabalhos, com os totais de cada vaga. Só de leitura.",
         "agencySub": "Todos os anúncios desta vaga, agrupados por criador. Só de leitura.",
         "wave": "Vaga",
         "noWaves": "Ainda não tem trabalhos em nenhuma vaga.",

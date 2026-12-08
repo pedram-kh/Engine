@@ -3578,7 +3578,7 @@
       },
       "deliverables": {
         "title": "Leveranser",
-        "editorSub": "Annonserna i de vågor du arbetar med. Skrivskyddat.",
+        "editorSub": "Annonserna i dina egna uppdrag, med varje vågs totalsiffror. Skrivskyddat.",
         "agencySub": "Varje annons i den här vågen, grupperad per kreatör. Skrivskyddat.",
         "wave": "Våg",
         "noWaves": "Du har inga uppdrag i någon våg än.",

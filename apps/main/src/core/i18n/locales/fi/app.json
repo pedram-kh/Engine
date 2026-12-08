@@ -3578,7 +3578,7 @@
       },
       "deliverables": {
         "title": "Toimitukset",
-        "editorSub": "Niiden aaltojen mainokset, joissa työskentelet. Vain luku.",
+        "editorSub": "Omien töidesi mainokset ja kunkin aallon kokonaismäärät. Vain luku.",
         "agencySub": "Tämän aallon kaikki mainokset tekijöittäin ryhmiteltyinä. Vain luku.",
         "wave": "Aalto",
         "noWaves": "Sinulla ei ole vielä töitä missään aallossa.",

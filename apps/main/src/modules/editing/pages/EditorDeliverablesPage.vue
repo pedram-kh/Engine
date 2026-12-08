@@ -2,7 +2,8 @@
 /**
  * PL-7.2 (Q21) — the editor's "Deliverables": the waves the editor holds a job in, and the chosen wave's deliverables, read only
  * (frame 05 where it applies, through `DeliverablesView`). The waves come from the editor's own jobs; the server refuses a wave the
- * editor holds no job in. Another editor's ads in the same wave show the placeholder and no Play or Download.
+ * editor holds no job in. Walk fix B3 (Pedram's ruling 2026-12-08): the answer holds only the editor's own jobs; the "This wave" card
+ * shows the wave's totals by state (numbers only).
  */
 import { computed, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'

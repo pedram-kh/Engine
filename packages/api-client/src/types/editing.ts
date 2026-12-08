@@ -334,11 +334,13 @@ export interface EditingDeliverableJob {
 export interface EditingDeliverables {
   wave: { id: string; name: string }
   read_only: boolean
+  /** The team: every job of the wave. An editor: only the jobs they hold (PL-7.2 walk fix B3). */
   creators: Array<{
     creator: { name: string | null; market: { id: string; name: string; code: string } | null }
     jobs: EditingDeliverableJob[]
   }>
-  counts: EditingAdCounts & { jobs: number; jobs_in_review: number }
+  /** The wave's totals over EVERY job, for the team and an editor alike (numbers only); `creators` counts the wave's creators. */
+  counts: EditingAdCounts & { jobs: number; jobs_in_review: number; creators: number }
   ready_for_client: boolean
   not_ready_reason: 'no_ads' | 'not_all_approved' | null
   approved_of_total: { approved: number; total: number }

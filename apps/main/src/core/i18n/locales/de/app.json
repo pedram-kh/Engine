@@ -3578,7 +3578,7 @@
       },
       "deliverables": {
         "title": "Lieferungen",
-        "editorSub": "Die Anzeigen der Wellen, an denen du arbeitest. Nur Lesezugriff.",
+        "editorSub": "Die Anzeigen deiner eigenen Aufträge, mit den Gesamtzahlen jeder Welle. Nur Lesezugriff.",
         "agencySub": "Jede Anzeige dieser Welle, nach Creator gruppiert. Nur Lesezugriff.",
         "wave": "Welle",
         "noWaves": "Du hast noch keine Aufträge in einer Welle.",

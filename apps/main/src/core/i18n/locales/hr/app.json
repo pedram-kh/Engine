@@ -3578,7 +3578,7 @@
       },
       "deliverables": {
         "title": "Isporuke",
-        "editorSub": "Oglasi valova na kojima radiš. Samo za čitanje.",
+        "editorSub": "Oglasi tvojih vlastitih poslova, s ukupnim brojevima svakog vala. Samo za čitanje.",
         "agencySub": "Svi oglasi ovog vala, grupirani po kreatoru. Samo za čitanje.",
         "wave": "Val",
         "noWaves": "Još nemaš poslova ni u jednom valu.",

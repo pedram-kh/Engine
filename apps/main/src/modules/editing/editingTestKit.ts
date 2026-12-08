@@ -356,6 +356,7 @@ export function deliverables(overrides: Partial<EditingDeliverables> = {}): Edit
       in_review: 1,
       jobs: 2,
       jobs_in_review: 1,
+      creators: 2,
     },
     ready_for_client: false,
     not_ready_reason: 'not_all_approved',
