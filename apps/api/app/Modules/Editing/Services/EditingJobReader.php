@@ -71,7 +71,7 @@ final class EditingJobReader
         }
         $jobs = $q->orderBy('due_on')->orderBy('id')->limit(500)->get();
 
-        return $this->rows($jobs);
+        return $this->rows($jobs, $user);
     }
 
     /** @return array{assigned_to_me: int, due_this_week: int, ready_to_edit: int, changes_requested: int} */
@@ -98,7 +98,7 @@ final class EditingJobReader
     public function show(Agency $agency, User $user, string $jobUlid): array
     {
         $job = $this->visibleJob($agency, $user, $jobUlid);
-        $row = $this->rows(collect([$job]))[0];
+        $row = $this->rows(collect([$job]), $user)[0];
         $brief = HandoffBrief::query()->withoutGlobalScopes()->whereKey($job->brief_id)->firstOrFail();
         $version = WaveScriptVersion::query()->withoutGlobalScopes()->whereKey($job->script_version_id)->firstOrFail();
         $wave = Wave::query()->withoutGlobalScopes()->whereKey($job->wave_id)->firstOrFail();
@@ -204,7 +204,7 @@ final class EditingJobReader
      * @param  Collection<int, EditingJob>  $jobs
      * @return list<array<string, mixed>>
      */
-    private function rows(Collection $jobs): array
+    private function rows(Collection $jobs, User $viewer): array
     {
         if ($jobs->isEmpty()) {
             return [];
@@ -219,6 +219,20 @@ final class EditingJobReader
         $editors = User::query()->whereIn('id', $jobs->pluck('editor_user_id')->filter()->unique()->all())->get(['id', 'ulid', 'name'])->keyBy('id');
         // PL-7.2: the ads of each job, counted per state (read only: slots not yet made count as empty).
         $ads = EditingAds::view($jobs);
+        // Stage 2: one thumbnail per row, the first ad (in order) whose current version has one, only on a job this person works on
+        // (the link route's rule): a pool preview never shows another editor's cut.
+        $firstVersion = [];
+        foreach ($jobs as $job) {
+            if (! EditingAccess::worksOn($viewer, $job)) {
+                continue;
+            }
+            foreach ($ads[$job->id] ?? [] as $r) {
+                if ($r['ad']?->current_version_id !== null) {
+                    $firstVersion[$job->id][] = (int) $r['ad']->current_version_id;
+                }
+            }
+        }
+        $thumbs = AdThumbnailLinks::forVersions(array_values(array_merge([], ...array_values($firstVersion))));
 
         $out = [];
         foreach ($jobs as $job) {
@@ -247,10 +261,26 @@ final class EditingJobReader
                 'due_on' => $job->due_on?->toDateString(),
                 'revision' => $job->revision,
                 'ads' => EditingAds::counts($ads[$job->id] ?? []),
+                'thumbnail_url' => self::firstThumb($firstVersion[$job->id] ?? [], $thumbs),
             ];
         }
 
         return $out;
+    }
+
+    /**
+     * @param  list<int>  $versionIds  the job's current versions, in ad order
+     * @param  array<int, string>  $thumbs
+     */
+    private static function firstThumb(array $versionIds, array $thumbs): ?string
+    {
+        foreach ($versionIds as $id) {
+            if (isset($thumbs[$id])) {
+                return $thumbs[$id];
+            }
+        }
+
+        return null;
     }
 
     /** @return list<array<string, mixed>> one entry per block (hook, line, B-roll) of this script, with its approved files */

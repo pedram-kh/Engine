@@ -7,7 +7,8 @@
  * Start (a pool job: the claim, which moves the board card to In edits) and Give back, and the questions thread.
  *
  * Left out by ruling (Q8, Q1): Open in Adobe, the Premiere project, the brief PDF, the "Filmed … iPhone" line, the creator's city,
- * Files and Messages pages. The step bar shows the PL-7 steps; Upload and Review arrive with PL-7.2 and PL-7.3.
+ * Files and Messages pages. The step bar shows the PL-7 steps. PL-7.2: the Upload step and "Upload final ads" lead to the upload page;
+ * once a final ad exists, Give back gives way to the sentence saying why.
  */
 import { computed, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
@@ -36,6 +37,7 @@ import {
   totalBytes,
   type ScriptBlockView,
 } from '@/modules/editing/jobView'
+import { hasCut, uploadedOfTotal } from '@/modules/editing/adView'
 import '@/modules/editing/editing.css'
 
 const { t, locale } = useI18n()
@@ -232,15 +234,30 @@ function textIn(texts: Record<string, string>, l: string): string | null {
   return typeof v === 'string' && v.trim() !== '' ? v : null
 }
 
+/** PL-7.2: the job's own editor goes on to the upload page (the page itself says why when uploads are closed). */
+const canGoUpload = computed(
+  () => job.value !== null && !isPoolPreview.value && job.value.editor !== null && !onHold.value,
+)
+/** PL-7.2 (Q6): a final ad exists, so the job can no longer be given back; the page says so where the button was. */
+const giveBackGone = computed(
+  () =>
+    job.value !== null && !isPoolPreview.value && !job.value.can.release && hasCut(job.value.ads),
+)
+const adTally = computed(() =>
+  job.value?.ads === undefined ? null : uploadedOfTotal(job.value.ads),
+)
+
 const steps = computed(() => {
   const j = job.value
   const editing = j !== null && j.editor !== null
+  const cut = hasCut(j?.ads)
+  const submitted = j !== null && (j.state === 'in_review' || j.state === 'approved')
   return [
     { key: 'brief', done: true },
     { key: 'footage', done: j !== null && j.state !== 'on_hold' },
-    { key: 'edit', done: false, current: editing || isPoolPreview.value },
-    { key: 'upload', done: false },
-    { key: 'review', done: false },
+    { key: 'edit', done: cut, current: !cut && (editing || isPoolPreview.value) },
+    { key: 'upload', done: submitted, current: cut && !submitted },
+    { key: 'review', done: j?.state === 'approved', current: j?.state === 'in_review' },
   ]
 })
 
@@ -326,6 +343,23 @@ onMounted(load)
           >
             {{ t('app.editing.job.giveBack') }}
           </v-btn>
+          <p
+            v-else-if="giveBackGone"
+            class="job__downloadhint editing-text-tertiary"
+            data-test="editor-job-release-gone"
+          >
+            {{ t('app.editing.job.giveBackGone') }}
+          </p>
+          <v-btn
+            v-if="canGoUpload"
+            color="primary"
+            prepend-icon="mdi-upload"
+            class="text-none"
+            :to="{ name: 'editor.job.upload', params: { jobUlid: job.id } }"
+            data-test="editor-job-upload"
+          >
+            {{ t('app.editing.job.uploadAds') }}
+          </v-btn>
           <!-- Walk fix A5: the page's one "Download everything", with the queue's hint under it. -->
           <div v-if="job.can.download && fileCount > 0" class="job__downloadall">
             <v-btn
@@ -408,12 +442,22 @@ onMounted(load)
             <template v-else>{{ i + 1 }}</template>
           </span>
           <span>
-            <span class="d-block job__steptitle">{{ t(`app.editing.step.${s.key}`) }}</span>
+            <router-link
+              v-if="s.key === 'upload' && canGoUpload"
+              :to="{ name: 'editor.job.upload', params: { jobUlid: job.id } }"
+              class="d-block job__steptitle job__steplink"
+              data-test="editor-job-step-upload"
+              >{{ t(`app.editing.step.${s.key}`) }}</router-link
+            >
+            <span v-else class="d-block job__steptitle">{{ t(`app.editing.step.${s.key}`) }}</span>
             <span v-if="s.key === 'footage'" class="d-block job__stepsub">
               {{ t('app.editing.job.clips', { count: clipCount }) }}
             </span>
             <span v-else-if="s.key === 'edit'" class="d-block job__stepsub">
               {{ t('app.editing.job.adsToDeliver', { count: hookCount }) }}
+            </span>
+            <span v-else-if="s.key === 'upload' && adTally" class="d-block job__stepsub">
+              {{ t('app.editing.job.adsUploaded', adTally) }}
             </span>
           </span>
         </li>
@@ -833,6 +877,11 @@ onMounted(load)
   font-size: 13px;
   font-weight: 500;
   line-height: 19px;
+}
+.job__steplink {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .job__stepsub {
   font-size: 12px;

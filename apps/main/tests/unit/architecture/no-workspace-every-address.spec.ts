@@ -82,8 +82,9 @@ beforeEach(() => {
 
 describe('no workspace: every signed-in address (walk fix A1)', () => {
   it('walks a real, non-trivial route table', () => {
-    expect(SHELLS.filter((r) => r.meta?.layout === 'agency').length).toBe(36)
-    expect(SHELLS.filter((r) => r.meta?.layout === 'editor').length).toBe(7)
+    // PL-7.2: 37 agency routes (waves.deliverables) and 9 editor routes (editor.job.upload, editor.deliverables).
+    expect(SHELLS.filter((r) => r.meta?.layout === 'agency').length).toBe(37)
+    expect(SHELLS.filter((r) => r.meta?.layout === 'editor').length).toBe(9)
     expect(SIGNED_IN.length).toBeGreaterThan(SHELLS.length)
   })
 

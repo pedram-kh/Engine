@@ -71,6 +71,8 @@ async function mountEditor(editing: boolean, at = '/editor/jobs', phone = false)
     routes: [
       ['editor.jobs', '/editor/jobs'],
       ['editor.pool', '/editor/pool'],
+      ['editor.job.upload', '/editor/jobs/:jobUlid/upload'],
+      ['editor.deliverables', '/editor/deliverables'],
       ['editor.settings', '/editor/settings'],
       ['editor.notifications', '/editor/notifications'],
       ['editor.notifications.preferences', '/editor/notifications/preferences'],
@@ -166,9 +168,39 @@ describe('EditorLayout', () => {
     expect(q('[data-test="page"]')).toBeNull()
     expect(q('[data-test="editor-nav-jobs"]')).toBeNull()
     expect(q('[data-test="editor-nav-pool"]')).toBeNull()
+    expect(q('[data-test="editor-nav-deliverables"]')).toBeNull()
     expect(q('[data-test="editor-nav-settings"]')).not.toBeNull()
     expect(editingApi.counts).not.toHaveBeenCalled()
   })
+
+  it('PL-7.2: flag on, the menu gains Deliverables (between Open pool and Settings)', async () => {
+    await mountEditor(true)
+    const deliverables = q('[data-test="editor-nav-deliverables"]')
+    expect(deliverables?.textContent).toContain('Deliverables')
+    const keys = [...document.querySelectorAll('[data-test^="editor-nav-"]')]
+      .map((e) => e.getAttribute('data-test'))
+      .filter((k) => !k?.endsWith('-count'))
+    expect(keys).toEqual([
+      'editor-nav-jobs',
+      'editor-nav-pool',
+      'editor-nav-deliverables',
+      'editor-nav-settings',
+    ])
+  })
+
+  it.each(['/editor/deliverables', '/editor/jobs/01JOB/upload'])(
+    'PL-7.2: flag off at %s: one sentence instead of the page, no editing request; flag on: the page (control)',
+    async (at) => {
+      await mountEditor(false, at)
+      expect(q('[data-test="page"]')).toBeNull()
+      expect(q('[data-test="editor-flag-off"]')).not.toBeNull()
+      expect(editingApi.counts).not.toHaveBeenCalled()
+      wrapper?.unmount()
+      document.body.innerHTML = ''
+      await mountEditor(true, at)
+      expect(q('[data-test="page"]')).not.toBeNull()
+    },
+  )
 
   it('flag off: personal settings still render', async () => {
     await mountEditor(false, '/editor/settings')

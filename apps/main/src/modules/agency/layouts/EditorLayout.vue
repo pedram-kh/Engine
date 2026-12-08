@@ -4,7 +4,7 @@
  *
  * A separate shell, not the agency shell with items hidden: an `agency_editor` never renders `AgencyLayout` (every agency-shell
  * route carries `requireNotEditor`). Menu, as frame 01 without Files, Messages and the agent counter (ruling Q1): My jobs, Open
- * pool, and personal Settings. Deliverables and Revisions arrive with PL-7.2 and PL-7.3 and are not shown yet.
+ * pool, and personal Settings; PL-7.2 adds Deliverables (flag on only). Revisions arrives with PL-7.3 and is not shown yet.
  *
  * With `editing_enabled` off (`/me` `features.editing` false) the shell shows one sentence, "Video editing is not switched on for
  * your agency", and keeps only Settings and sign-out: no job page renders and no `editing/*` request is made.
@@ -77,6 +77,13 @@ const navItems = computed(() => {
       icon: 'mdi-inbox-outline',
       routeName: 'editor.pool',
       badge: counts.counts.value?.ready_to_edit ?? null,
+    })
+    // PL-7.2 (Q21): the deliverables of the editor's own waves, read only (frame 05's "Monthly deliverables").
+    items.push({
+      key: 'deliverables',
+      icon: 'mdi-calendar-blank-outline',
+      routeName: 'editor.deliverables',
+      badge: null,
     })
   }
   return items

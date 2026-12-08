@@ -6,6 +6,11 @@
  */
 
 import type {
+  EditingAdsPage,
+  EditingAdUploadResume,
+  EditingAdUploadStart,
+  EditingAdVersionDone,
+  EditingDeliverables,
   EditingJob,
   EditingJobCounts,
   EditingJobRow,
@@ -175,5 +180,111 @@ export const editingApi = {
 
   kitLink(agencyId: string, fileId: string): Promise<EditingLink> {
     return data(http.post<Data<EditingLink>>(`${base(agencyId)}/kit/${fileId}/link`, {}))
+  },
+
+  // PL-7.2 — final ads.
+
+  /** The job's upload page (the ads are made on the first read). */
+  ads(agencyId: string, jobId: string): Promise<EditingAdsPage> {
+    return data(http.get<Data<EditingAdsPage>>(`${base(agencyId)}/jobs/${jobId}/ads`))
+  },
+
+  adStart(
+    agencyId: string,
+    adId: string,
+    payload: {
+      size: number
+      filename: string | null
+      mime: string | null
+      last_modified: number | null
+    },
+  ): Promise<EditingAdUploadStart> {
+    return data(
+      http.post<Data<EditingAdUploadStart>>(`${base(agencyId)}/ads/${adId}/uploads`, payload),
+    )
+  },
+
+  adParts(
+    agencyId: string,
+    uploadId: string,
+    parts: number[],
+  ): Promise<{ parts: Array<{ number: number; bytes: number; url: string }>; expires_in: number }> {
+    return data(
+      http.post<
+        Data<{ parts: Array<{ number: number; bytes: number; url: string }>; expires_in: number }>
+      >(`${base(agencyId)}/ad-uploads/${uploadId}/parts`, { parts }),
+    )
+  },
+
+  adResume(agencyId: string, uploadId: string): Promise<EditingAdUploadResume> {
+    return data(http.get<Data<EditingAdUploadResume>>(`${base(agencyId)}/ad-uploads/${uploadId}`))
+  },
+
+  adComplete(
+    agencyId: string,
+    uploadId: string,
+    reported: {
+      reported_width: number | null
+      reported_height: number | null
+      reported_duration_ms: number | null
+    },
+  ): Promise<EditingAdVersionDone> {
+    return data(
+      http.post<Data<EditingAdVersionDone>>(
+        `${base(agencyId)}/ad-uploads/${uploadId}/complete`,
+        reported,
+      ),
+    )
+  },
+
+  adAbort(agencyId: string, uploadId: string): Promise<unknown> {
+    return http.delete(`${base(agencyId)}/ad-uploads/${uploadId}`)
+  },
+
+  thumbnailStart(
+    agencyId: string,
+    versionId: string,
+    size: number,
+  ): Promise<{ thumbnail: string; url: string; bytes: number; expires_in: number }> {
+    return data(
+      http.post<Data<{ thumbnail: string; url: string; bytes: number; expires_in: number }>>(
+        `${base(agencyId)}/versions/${versionId}/thumbnail`,
+        { size },
+      ),
+    )
+  },
+
+  thumbnailComplete(agencyId: string, versionId: string): Promise<unknown> {
+    return http.post(`${base(agencyId)}/versions/${versionId}/thumbnail/complete`, {})
+  },
+
+  /** An inline link to play a version in the page (15 minutes). */
+  play(agencyId: string, versionId: string): Promise<{ url: string; expires_in: number }> {
+    return data(
+      http.post<Data<{ url: string; expires_in: number }>>(
+        `${base(agencyId)}/versions/${versionId}/play`,
+        {},
+      ),
+    )
+  },
+
+  /** A download link (attachment, 5 minutes; the server records the download). */
+  download(agencyId: string, versionId: string): Promise<{ url: string; expires_in: number }> {
+    return data(
+      http.post<Data<{ url: string; expires_in: number }>>(
+        `${base(agencyId)}/versions/${versionId}/download`,
+        {},
+      ),
+    )
+  },
+
+  submit(agencyId: string, jobId: string): Promise<EditingAdsPage> {
+    return data(http.post<Data<EditingAdsPage>>(`${base(agencyId)}/jobs/${jobId}/submit`, {}))
+  },
+
+  deliverables(agencyId: string, waveId: string): Promise<EditingDeliverables> {
+    return data(
+      http.get<Data<EditingDeliverables>>(`${base(agencyId)}/waves/${waveId}/deliverables`),
+    )
   },
 }

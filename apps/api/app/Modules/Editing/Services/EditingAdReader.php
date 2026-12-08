@@ -65,7 +65,13 @@ final class EditingAdReader
         $ads = EditingAd::query()->withoutGlobalScopes()->where('job_id', $job->id)->where('state', '!=', EditingAd::RETIRED)->orderBy('position')->orderBy('id')->get();
         $versions = EditingAdVersion::query()->withoutGlobalScopes()->whereIn('ad_id', $ads->pluck('id')->all())
             ->whereIn('status', [EditingAdVersion::UPLOADED, EditingAdVersion::UPLOADING, EditingAdVersion::COMPLETING])->orderByDesc('number')->orderByDesc('id')->get()->groupBy('ad_id');
-        $users = User::query()->whereIn('id', $versions->flatten()->pluck('uploaded_by_user_id')->filter()->unique()->all())->get(['id', 'ulid', 'name'])->keyBy('id');
+        // Stage 2: the job's retired ads (their hook left the script), shown plainly with their versions kept; never counted, never submitted.
+        $retiredAds = EditingAd::query()->withoutGlobalScopes()->where('job_id', $job->id)->where('state', EditingAd::RETIRED)->orderBy('position')->orderBy('id')->get();
+        $retiredVersions = EditingAdVersion::query()->withoutGlobalScopes()->whereIn('ad_id', $retiredAds->pluck('id')->all())
+            ->where('status', EditingAdVersion::UPLOADED)->orderByDesc('number')->orderByDesc('id')->get()->groupBy('ad_id');
+        $users = User::query()->whereIn('id', $versions->flatten()->merge($retiredVersions->flatten())->pluck('uploaded_by_user_id')->filter()->unique()->all())->get(['id', 'ulid', 'name'])->keyBy('id');
+        $thumbs = AdThumbnailLinks::forVersions(array_values(array_map('intval', $versions->flatten()->merge($retiredVersions->flatten())
+            ->where('status', EditingAdVersion::UPLOADED)->pluck('id')->all())));
 
         $out = [];
         $openAny = false;
@@ -84,7 +90,7 @@ final class EditingAdReader
                 'state' => $ad->state,
                 'changed_since_upload' => $ad->changed_since_upload,
                 'current_version' => $current?->ulid,
-                'versions' => array_values($mine->where('status', EditingAdVersion::UPLOADED)->map(fn (EditingAdVersion $v): array => $this->presentVersion($v, $spec, $users))->all()),
+                'versions' => array_values($mine->where('status', EditingAdVersion::UPLOADED)->map(fn (EditingAdVersion $v): array => $this->presentVersion($v, $spec, $users, $thumbs))->all()),
                 'open_upload' => $open === null ? null : [
                     'id' => $open->ulid, 'status' => $open->status, 'bytes' => $open->declared_bytes, 'started_at' => $open->started_at->toIso8601String(),
                     'mine' => $open->uploaded_by_user_id === $user->id,
@@ -97,6 +103,10 @@ final class EditingAdReader
             'job' => ['id' => $job->ulid, 'state' => $job->state, 'revision' => $job->revision, 'script_changed_at' => $job->script_changed_at?->toIso8601String()],
             'spec' => $spec,
             'ads' => $out,
+            'retired_ads' => array_values($retiredAds->map(fn (EditingAd $ad): array => [
+                'id' => $ad->ulid, 'position' => $ad->position, 'code' => $ad->code, 'retired_at' => $ad->retired_at?->toIso8601String(),
+                'versions' => array_values(($retiredVersions->get($ad->id) ?? collect())->map(fn (EditingAdVersion $v): array => $this->presentVersion($v, $spec, $users, $thumbs))->all()),
+            ])->all()),
             'counts' => EditingAds::counts(array_map(static fn (array $a): array => ['state' => $a['state']], $out)),
             'limits' => ['max_bytes' => FootageLimits::MAX_BYTES, 'part_bytes' => FootageLimits::PART_BYTES, 'containers' => [FootageLimits::MP4, FootageLimits::MOV],
                 'thumbnail' => ['mime' => AdThumbnail::MIME, 'max_bytes' => AdThumbnail::MAX_BYTES, 'min_side' => AdThumbnail::MIN_SIDE, 'max_side' => AdThumbnail::MAX_SIDE]],
@@ -227,7 +237,11 @@ final class EditingAdReader
                 }
             }
         }
-        $versions = EditingAdVersion::query()->withoutGlobalScopes()->whereIn('id', $versionIds)->get(['id', 'ulid', 'number', 'thumb_status', 'completed_at'])->keyBy('id');
+        $versions = EditingAdVersion::query()->withoutGlobalScopes()->whereIn('id', $versionIds)->get(['id', 'ulid', 'number', 'thumb_status', 'completed_at', 'job_id'])->keyBy('id');
+        // Stage 2: a thumbnail link only where this person may open the version (the link route's own rule): the team everywhere, an
+        // editor only on their own jobs. Another editor's ads in the same wave show the placeholder.
+        $opens = $jobs->filter(static fn (EditingJob $j): bool => EditingAccess::worksOn($user, $j))->pluck('id')->all();
+        $thumbs = AdThumbnailLinks::forVersions(array_values(array_map('intval', $versions->filter(static fn (EditingAdVersion $v): bool => in_array($v->job_id, $opens, true))->keys()->all())));
         $creators = Creator::query()->withoutGlobalScopes()->whereIn('id', $jobs->pluck('creator_id')->unique()->all())->get(['id', 'display_name'])->keyBy('id');
         $briefs = HandoffBrief::query()->withoutGlobalScopes()->whereIn('id', $jobs->pluck('brief_id')->unique()->all())->get(['id', 'wave_creator_id'])->keyBy('id');
         $slots = WaveCreator::query()->withoutGlobalScopes()->whereIn('id', $briefs->pluck('wave_creator_id')->all())->get(['id', 'market_id'])->keyBy('id');
@@ -256,12 +270,14 @@ final class EditingAdReader
                 'script_removed' => $job->script_removed_at !== null,
                 'editor' => $editor === null ? null : ['id' => $editor->ulid, 'name' => $editor->name],
                 'counts' => $counts,
-                'ads' => array_map(static function (array $r) use ($versions): array {
+                'can_open' => in_array($job->id, $opens, true),
+                'ads' => array_map(static function (array $r) use ($versions, $thumbs): array {
                     $v = $r['ad']?->current_version_id === null ? null : $versions->get($r['ad']->current_version_id);
 
                     return [
                         'id' => $r['ad']?->ulid, 'position' => $r['position'], 'code' => $r['code'], 'state' => $r['state'],
-                        'current_version' => $v === null ? null : ['id' => $v->ulid, 'number' => $v->number, 'thumbnail' => $v->thumb_status === EditingAdVersion::THUMB_READY],
+                        'current_version' => $v === null ? null : ['id' => $v->ulid, 'number' => $v->number, 'thumbnail' => $v->thumb_status === EditingAdVersion::THUMB_READY,
+                            'thumbnail_url' => $thumbs[$v->id] ?? null],
                     ];
                 }, $rows),
             ];
@@ -312,9 +328,10 @@ final class EditingAdReader
     /**
      * @param  array<string, mixed>  $spec
      * @param  Collection<int, User>  $users
+     * @param  array<int, string>  $thumbs  version id => thumbnail link ({@see AdThumbnailLinks})
      * @return array<string, mixed>
      */
-    private function presentVersion(EditingAdVersion $v, array $spec, Collection $users): array
+    private function presentVersion(EditingAdVersion $v, array $spec, Collection $users, array $thumbs): array
     {
         $by = $v->uploaded_by_user_id === null ? null : $users->get($v->uploaded_by_user_id);
 
@@ -330,6 +347,7 @@ final class EditingAdReader
             'uploaded_by' => $by === null ? null : ['id' => $by->ulid, 'name' => $by->name],
             'uploaded_at' => $v->completed_at?->toIso8601String(),
             'thumbnail' => $v->thumb_status === EditingAdVersion::THUMB_READY,
+            'thumbnail_url' => $thumbs[$v->id] ?? null,
         ];
     }
 }

@@ -12,7 +12,15 @@ import { createVuetify } from 'vuetify'
 import * as vuetifyComponents from 'vuetify/components'
 import * as vuetifyDirectives from 'vuetify/directives'
 import { createI18n } from 'vue-i18n'
-import { ApiError, type EditingJob, type EditingJobRow } from '@catalyst/api-client'
+import {
+  ApiError,
+  type EditingAd,
+  type EditingAdsPage,
+  type EditingAdVersion,
+  type EditingDeliverables,
+  type EditingJob,
+  type EditingJobRow,
+} from '@catalyst/api-client'
 
 import enApp from '@/core/i18n/locales/en/app.json'
 import enAuth from '@/core/i18n/locales/en/auth.json'
@@ -28,6 +36,8 @@ export const EDITING_TEST_ROUTES = [
   'editor.jobs:/editor/jobs',
   'editor.pool:/editor/pool',
   'editor.job:/editor/jobs/:jobUlid',
+  'editor.job.upload:/editor/jobs/:jobUlid/upload',
+  'editor.deliverables:/editor/deliverables',
   'editor.settings:/editor/settings',
   'editor.notifications:/editor/notifications',
   'editor.notifications.preferences:/editor/notifications/preferences',
@@ -35,6 +45,7 @@ export const EDITING_TEST_ROUTES = [
   'app.dashboard:/',
   'waves.detail:/brands/:ulid/waves/:waveUlid',
   'waves.editing:/brands/:ulid/waves/:waveUlid/editing',
+  'waves.deliverables:/brands/:ulid/waves/:waveUlid/deliverables',
   'brands.detail:/brands/:ulid',
   'auth.sign-in:/sign-in',
   'auth.2fa.enable:/auth/2fa/enable',
@@ -189,6 +200,166 @@ export function jobPage(overrides: Partial<EditingJob> = {}): EditingJob {
       edit_due: false,
       message: true,
     },
+    ...overrides,
+  }
+}
+
+const COUNTS0 = { total: 0, empty: 0, uploaded: 0, in_review: 0, changes_requested: 0, approved: 0 }
+
+/** PL-7.2 — one uploaded version of an ad. */
+export function adVersion(overrides: Partial<EditingAdVersion> = {}): EditingAdVersion {
+  return {
+    id: 'V1',
+    number: 1,
+    bytes: 1_000_000,
+    container: 'mp4',
+    file_name: 'LUCIA_SK_HOOK-A_V1.mp4',
+    reported: { width: 1080, height: 1920, duration_ms: 19_000 },
+    spec_check: { format: 'matches', length: 'matches' },
+    uploaded_by: { id: 'ED', name: 'Marco Silva' },
+    uploaded_at: '2026-10-15T09:00:00Z',
+    thumbnail: true,
+    thumbnail_url: 'https://media.example.test/t.jpg',
+    ...overrides,
+  }
+}
+
+/** PL-7.2 — one ad; with no `versions` given it has none (state empty). */
+export function adRow(overrides: Partial<EditingAd> = {}): EditingAd {
+  const versions = overrides.versions ?? []
+  return {
+    id: 'AD1',
+    position: 1,
+    code: 'A',
+    state: versions.length > 0 ? 'uploaded' : 'empty',
+    changed_since_upload: false,
+    current_version: versions.at(-1)?.id ?? null,
+    open_upload: null,
+    ...overrides,
+    versions,
+  }
+}
+
+/** PL-7.2 — the upload page of a job in editing: three ads, ad 1 with V1, ads 2 and 3 empty, the editor may upload. */
+export function adsPage(overrides: Partial<EditingAdsPage> = {}): EditingAdsPage {
+  const ads = overrides.ads ?? [
+    adRow({ id: 'AD1', position: 1, code: 'A', versions: [adVersion()] }),
+    adRow({ id: 'AD2', position: 2, code: 'B' }),
+    adRow({ id: 'AD3', position: 3, code: 'C' }),
+  ]
+  const uploaded = ads.filter((a) => a.current_version !== null).length
+  return {
+    job: {
+      id: '01JOB00000000000000000000A',
+      state: 'editing',
+      revision: 3,
+      script_changed_at: null,
+    },
+    spec: {
+      aspect_ratios: ['9:16'],
+      min_seconds: 15,
+      max_seconds: 25,
+      subtitles: null,
+      placement: null,
+      end_card: null,
+      edits_due_days_before_go_live: 10,
+      revision: 1,
+    },
+    counts: { ...COUNTS0, total: ads.length, empty: ads.length - uploaded, uploaded },
+    limits: {
+      max_bytes: 2 * 1024 ** 3,
+      part_bytes: 16 * 1024 ** 2,
+      containers: ['mp4', 'mov'],
+      thumbnail: { mime: 'image/jpeg', max_bytes: 262_144, min_side: 16, max_side: 640 },
+    },
+    can: { upload: true, submit: uploaded === ads.length && ads.length > 0, release: false },
+    retired_ads: [],
+    ...overrides,
+    ads,
+  }
+}
+
+/**
+ * PL-7.2 — a wave's deliverables: Lucia (SK) with job A (her own editor's: 3 ads, V2 on ad 1 with a thumbnail link, V1 on ad 2
+ * without, ad 3 empty) and Martin with job B (another editor's: 1 ad, V1, no link and `can_open` false for an editor).
+ */
+export function deliverables(overrides: Partial<EditingDeliverables> = {}): EditingDeliverables {
+  return {
+    wave: { id: '01WAVE0000000000000000000A', name: 'Wave 7' },
+    read_only: false,
+    creators: [
+      {
+        creator: { name: 'Lucia Horváthová', market: { id: 'M', name: 'Slovakia', code: 'SK' } },
+        jobs: [
+          {
+            id: 'JOBA',
+            state: 'editing',
+            script_number: 1,
+            script_removed: false,
+            editor: { id: 'ED', name: 'Marco Silva' },
+            counts: { ...COUNTS0, total: 3, empty: 1, uploaded: 2 },
+            can_open: true,
+            ads: [
+              {
+                id: 'ADA1',
+                position: 1,
+                code: 'A',
+                state: 'uploaded',
+                current_version: {
+                  id: 'VA1',
+                  number: 2,
+                  thumbnail: true,
+                  thumbnail_url: 'https://media.example.test/t1.jpg',
+                },
+              },
+              {
+                id: 'ADA2',
+                position: 2,
+                code: 'B',
+                state: 'uploaded',
+                current_version: { id: 'VA2', number: 1, thumbnail: false, thumbnail_url: null },
+              },
+              { id: 'ADA3', position: 3, code: 'C', state: 'empty', current_version: null },
+            ],
+          },
+        ],
+      },
+      {
+        creator: { name: 'Martin Kováč', market: null },
+        jobs: [
+          {
+            id: 'JOBB',
+            state: 'in_review',
+            script_number: 2,
+            script_removed: false,
+            editor: { id: 'ED2', name: 'Sara Ionescu' },
+            counts: { ...COUNTS0, total: 1, in_review: 1 },
+            can_open: false,
+            ads: [
+              {
+                id: 'ADB1',
+                position: 1,
+                code: 'A',
+                state: 'in_review',
+                current_version: { id: 'VB1', number: 1, thumbnail: true, thumbnail_url: null },
+              },
+            ],
+          },
+        ],
+      },
+    ],
+    counts: {
+      ...COUNTS0,
+      total: 4,
+      empty: 1,
+      uploaded: 2,
+      in_review: 1,
+      jobs: 2,
+      jobs_in_review: 1,
+    },
+    ready_for_client: false,
+    not_ready_reason: 'not_all_approved',
+    approved_of_total: { approved: 0, total: 4 },
     ...overrides,
   }
 }

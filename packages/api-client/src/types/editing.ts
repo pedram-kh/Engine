@@ -36,6 +36,13 @@ export interface EditingJobRow {
   started_at: string | null
   due_on: string | null
   revision: number
+  /** PL-7.2: the job's ads counted per state (slots not yet made count as empty). */
+  ads?: EditingAdCounts
+  /**
+   * PL-7.2 Stage 2: a 15-minute inline link to the first ad thumbnail of the job, only for a job the reader works on; null otherwise
+   * (the screens draw the placeholder). Never stored.
+   */
+  thumbnail_url?: string | null
 }
 
 export interface EditingJobCounts {
@@ -186,4 +193,153 @@ export interface EditingKitUploadStart {
   part_bytes: number
   part_count: number
   max_bytes: number
+}
+
+/*
+ * PL-7.2 — final ads. Shapes mirror `EditingAdReader` (the upload page, the deliverables) and `EditingAdUploads` (the upload protocol
+ * of one version and its thumbnail) on the API.
+ */
+
+export type EditingAdState =
+  | 'empty'
+  | 'uploaded'
+  | 'in_review'
+  | 'changes_requested'
+  | 'approved'
+  | 'retired'
+
+export interface EditingAdCounts {
+  total: number
+  empty: number
+  uploaded: number
+  in_review: number
+  changes_requested: number
+  approved: number
+}
+
+/** The reported numbers against the wave's spec: information only, never a decision. */
+export type EditingSpecMatch = 'matches' | 'outside' | 'unknown'
+
+export interface EditingAdVersion {
+  id: string
+  number: number
+  bytes: number | null
+  container: 'mp4' | 'mov' | null
+  /** The editor's own file name; NULL after the creator's erasure. */
+  file_name: string | null
+  reported: { width: number | null; height: number | null; duration_ms: number | null }
+  spec_check: { format: EditingSpecMatch; length: EditingSpecMatch }
+  /** NULL when the uploader's account is gone ("a former team member"). */
+  uploaded_by: { id: string; name: string } | null
+  uploaded_at: string | null
+  thumbnail: boolean
+  thumbnail_url?: string | null
+}
+
+export interface EditingAdOpenUpload {
+  id: string
+  status: 'uploading' | 'completing'
+  bytes: number
+  started_at: string
+  mine: boolean
+}
+
+export interface EditingAd {
+  id: string
+  position: number
+  /** The hook's letter ("A"). */
+  code: string | null
+  state: EditingAdState
+  /** The hook's words changed after a version was uploaded (marked by the server). */
+  changed_since_upload: boolean
+  current_version: string | null
+  versions: EditingAdVersion[]
+  open_upload: EditingAdOpenUpload | null
+}
+
+export interface EditingRetiredAd {
+  id: string
+  position: number
+  code: string | null
+  retired_at: string | null
+  versions: EditingAdVersion[]
+}
+
+export interface EditingAdsPage {
+  job: { id: string; state: EditingJobState; revision: number; script_changed_at: string | null }
+  spec: EditingSpec
+  ads: EditingAd[]
+  retired_ads?: EditingRetiredAd[]
+  counts: EditingAdCounts
+  limits: {
+    max_bytes: number
+    part_bytes: number
+    containers: string[]
+    thumbnail: { mime: string; max_bytes: number; min_side: number; max_side: number }
+  }
+  can: { upload: boolean; submit: boolean; release: boolean }
+}
+
+export interface EditingAdUploadStart {
+  upload: string
+  part_bytes: number
+  part_count: number
+  max_bytes: number
+}
+
+export interface EditingAdUploadResume {
+  upload: string
+  ad: string
+  status: 'uploading' | 'completing' | 'uploaded' | 'aborted'
+  bytes: number
+  part_bytes: number
+  part_count: number
+  parts: number[]
+}
+
+export interface EditingAdVersionDone {
+  id: string
+  ad: string
+  status: string
+  number: number | null
+  bytes: number | null
+  container: string | null
+}
+
+export interface EditingDeliverableAd {
+  id: string | null
+  position: number
+  code: string | null
+  state: EditingAdState
+  current_version: {
+    id: string
+    number: number
+    thumbnail: boolean
+    thumbnail_url?: string | null
+  } | null
+}
+
+export interface EditingDeliverableJob {
+  id: string
+  state: EditingJobState
+  script_number: number
+  script_removed: boolean
+  editor: { id: string; name: string } | null
+  counts: EditingAdCounts
+  /** May this reader play and download this job's versions (the team; an editor on their own job). */
+  can_open?: boolean
+  ads: EditingDeliverableAd[]
+}
+
+export interface EditingDeliverables {
+  wave: { id: string; name: string }
+  read_only: boolean
+  creators: Array<{
+    creator: { name: string | null; market: { id: string; name: string; code: string } | null }
+    jobs: EditingDeliverableJob[]
+  }>
+  counts: EditingAdCounts & { jobs: number; jobs_in_review: number }
+  ready_for_client: boolean
+  not_ready_reason: 'no_ads' | 'not_all_approved' | null
+  approved_of_total: { approved: number; total: number }
 }

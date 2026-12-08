@@ -119,6 +119,8 @@ describe('agency-shell routes — requireAgencyUser guard registration (Sprint 6
       'strategy.preview',
       'strategy.scripts',
       'strategy.usps',
+      // PL-7.2 — the wave's deliverables.
+      'waves.deliverables',
       // PL-1.1 — a wave of a brand.
       'waves.detail',
       // PL-7.1 (R4): the wave's Editing tab.
@@ -129,8 +131,8 @@ describe('agency-shell routes — requireAgencyUser guard registration (Sprint 6
   it('PL-7.1: every agency-shell route carries requireAgencyMember, after requireAgencyUser', async () => {
     const routes = await parseRoutes()
     const agencyShell = routes.filter((r) => r.layout === 'agency')
-    // 35 at Part 1; 36 with the wave's Editing tab (`waves.editing`, Part 2).
-    expect(agencyShell.length).toBe(36)
+    // 35 at Part 1; 36 with the wave's Editing tab (`waves.editing`, Part 2); 37 with its deliverables (PL-7.2).
+    expect(agencyShell.length).toBe(37)
 
     for (const r of agencyShell) {
       const agencyUserIdx = r.guards.indexOf('requireAgencyUser')
@@ -153,7 +155,9 @@ describe('agency-shell routes — requireAgencyUser guard registration (Sprint 6
     const routes = await parseRoutes()
     const editor = routes.filter((r) => r.layout === 'editor')
     expect(editor.map((r) => r.name).sort()).toEqual([
+      'editor.deliverables',
       'editor.job',
+      'editor.job.upload',
       'editor.jobs',
       'editor.not-available',
       'editor.notifications',

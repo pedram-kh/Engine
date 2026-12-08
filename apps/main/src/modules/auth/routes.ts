@@ -353,6 +353,13 @@ export const appRoutes: RouteRecordRaw[] = [
     component: () => import('@/modules/editing/pages/WaveEditingPage.vue'),
     meta: { layout: 'agency', guards: ['requireAuth', 'requireAgencyUser', 'requireAgencyMember'] },
   },
+  // PL-7.2 — the wave's deliverables (frame 05 where it applies), read only for every agency role.
+  {
+    path: '/brands/:ulid/waves/:waveUlid/deliverables',
+    name: 'waves.deliverables',
+    component: () => import('@/modules/editing/pages/WaveDeliverablesPage.vue'),
+    meta: { layout: 'agency', guards: ['requireAuth', 'requireAgencyUser', 'requireAgencyMember'] },
+  },
   // PL-2.1 — the Strategy & Scripts workspace of a wave. The page leaves for the wave (or the brand) unless
   // `features.strategy` is true, which needs `waves_enabled` AND `strategy_enabled`.
   {
@@ -613,6 +620,19 @@ export const editorRoutes: RouteRecordRaw[] = [
     path: '/editor/jobs/:jobUlid',
     name: 'editor.job',
     component: () => import('@/modules/editing/pages/EditorJobPage.vue'),
+    meta: { layout: 'editor', guards: ['requireAuth', 'requireEditor'] },
+  },
+  // PL-7.2 — the job's upload page (frame 03), and the deliverables of the editor's own waves, read only (Q21).
+  {
+    path: '/editor/jobs/:jobUlid/upload',
+    name: 'editor.job.upload',
+    component: () => import('@/modules/editing/pages/EditorUploadPage.vue'),
+    meta: { layout: 'editor', guards: ['requireAuth', 'requireEditor'] },
+  },
+  {
+    path: '/editor/deliverables',
+    name: 'editor.deliverables',
+    component: () => import('@/modules/editing/pages/EditorDeliverablesPage.vue'),
     meta: { layout: 'editor', guards: ['requireAuth', 'requireEditor'] },
   },
   {

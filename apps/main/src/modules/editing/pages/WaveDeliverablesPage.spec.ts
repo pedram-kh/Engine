@@ -1,0 +1,202 @@
+/**
+ * PL-7.2 — the wave's deliverables for the agency (frame 05 where it applies): ads grouped by creator with thumbnail (or the
+ * placeholder), state and current version; the counts; "Ready for the client" as not yet with the reason; Play and Download where the
+ * reader may open the job. Read only for admin, manager and staff alike. With `features.editing` off the page leaves for the wave and
+ * makes no `editing/*` request.
+ */
+import { flushPromises } from '@vue/test-utils'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
+
+vi.mock('@/modules/editing/api/editing.api', () => ({
+  editingApi: { deliverables: vi.fn(), play: vi.fn(), download: vi.fn() },
+}))
+vi.mock('@/modules/editing/jobView', async (orig) => ({
+  ...(await orig<typeof import('@/modules/editing/jobView')>()),
+  followLink: vi.fn(),
+}))
+
+import { editingApi } from '@/modules/editing/api/editing.api'
+import { followLink } from '@/modules/editing/jobView'
+import { deliverables, mountEditing } from '@/modules/editing/editingTestKit'
+import WaveDeliverablesPage from './WaveDeliverablesPage.vue'
+
+const PATH = '/brands/01BRAND000000000000000000A/waves/01WAVE0000000000000000000A/deliverables'
+
+describe('WaveDeliverablesPage', () => {
+  beforeEach(() => {
+    vi.clearAllMocks()
+    vi.mocked(editingApi.deliverables).mockResolvedValue(deliverables())
+  })
+
+  it('groups the ads by creator, with the current version, the state and the job count', async () => {
+    const { wrapper } = await mountEditing(WaveDeliverablesPage, {
+      role: 'agency_admin',
+      path: PATH,
+    })
+    expect(editingApi.deliverables).toHaveBeenCalledWith('AGENCY', '01WAVE0000000000000000000A')
+    expect(wrapper.find('[data-test="wave-deliverables-heading"]').text()).toBe(
+      'Wave 7 — deliverables',
+    )
+    const lucia = wrapper.find('[data-test="deliverables-creator-0"]')
+    expect(lucia.text()).toContain('Lucia Horváthová')
+    expect(lucia.text()).toContain('SK')
+    expect(lucia.text()).toContain('Edited by Marco Silva')
+    expect(wrapper.find('[data-test="deliverables-job-count-JOBA"]').text()).toBe('2/3 uploaded')
+    const ad1 = wrapper.find('[data-test="deliverables-ad-JOBA-1"]')
+    expect(ad1.text()).toContain('Hook A')
+    expect(ad1.text()).toContain('Current: V2')
+    expect(ad1.text()).toContain('Uploaded')
+    expect(wrapper.find('[data-test="deliverables-ad-JOBA-3"]').text()).toContain('No file yet')
+    expect(wrapper.find('[data-test="deliverables-creator-1"]').text()).toContain('Martin Kováč')
+  })
+
+  it('a thumbnail where the answer carries a link, the placeholder where it does not', async () => {
+    const { wrapper } = await mountEditing(WaveDeliverablesPage, {
+      role: 'agency_admin',
+      path: PATH,
+    })
+    const img = wrapper.find(
+      '[data-test="deliverables-ad-JOBA-1"] [data-test="ad-thumb-image"] img',
+    )
+    expect(img.attributes('src')).toBe('https://media.example.test/t1.jpg')
+    for (const ad of ['JOBA-2', 'JOBA-3', 'JOBB-1']) {
+      const cell = wrapper.find(`[data-test="deliverables-ad-${ad}"]`)
+      expect(cell.find('[data-test="ad-thumb-placeholder"]').exists(), ad).toBe(true)
+      expect(cell.find('img').exists(), ad).toBe(false)
+    }
+  })
+
+  it('a thumbnail that fails to load falls back to the placeholder', async () => {
+    const { wrapper } = await mountEditing(WaveDeliverablesPage, {
+      role: 'agency_admin',
+      path: PATH,
+    })
+    const cell = wrapper.find('[data-test="deliverables-ad-JOBA-1"]')
+    await cell.find('img').trigger('error')
+    expect(cell.find('[data-test="ad-thumb-placeholder"]').exists()).toBe(true)
+    expect(cell.find('img').exists()).toBe(false)
+  })
+
+  it('the counts and "Ready for the client: Not yet" with the honest reason', async () => {
+    const { wrapper } = await mountEditing(WaveDeliverablesPage, {
+      role: 'agency_manager',
+      path: PATH,
+    })
+    expect(wrapper.find('[data-test="deliverables-counts"]').text()).toContain('3')
+    expect(wrapper.find('[data-test="deliverables-count-empty"]').text()).toContain('1')
+    expect(wrapper.find('[data-test="deliverables-count-in_review"]').text()).toContain('1')
+    expect(wrapper.find('[data-test="deliverables-count-jobs-in-review"]').text()).toContain(
+      '1 / 2',
+    )
+    expect(wrapper.find('[data-test="deliverables-ready"]').text()).toContain('Not yet')
+    const notice = wrapper.find('[data-test="deliverables-not-ready"]').text()
+    expect(notice).toContain('0 of 4 ads approved.')
+    expect(notice).toContain('come in a later update')
+  })
+
+  it('no ads at all: the other reason', async () => {
+    vi.mocked(editingApi.deliverables).mockResolvedValue(
+      deliverables({
+        creators: [],
+        not_ready_reason: 'no_ads',
+        approved_of_total: { approved: 0, total: 0 },
+      }),
+    )
+    const { wrapper } = await mountEditing(WaveDeliverablesPage, {
+      role: 'agency_staff',
+      path: PATH,
+    })
+    expect(wrapper.find('[data-test="deliverables-not-ready"]').text()).toContain(
+      'No ads have been made for this wave yet.',
+    )
+    expect(wrapper.find('[data-test="deliverables-empty"]').exists()).toBe(true)
+  })
+
+  it('ready for the client: no notice, and "Yes" (positive control for the not-yet line)', async () => {
+    vi.mocked(editingApi.deliverables).mockResolvedValue(
+      deliverables({ ready_for_client: true, not_ready_reason: null }),
+    )
+    const { wrapper } = await mountEditing(WaveDeliverablesPage, {
+      role: 'agency_admin',
+      path: PATH,
+    })
+    expect(wrapper.find('[data-test="deliverables-not-ready"]').exists()).toBe(false)
+    expect(wrapper.find('[data-test="deliverables-ready"]').text()).toContain('Yes')
+  })
+
+  it('Play opens the player; Download follows the link (where the job may be opened)', async () => {
+    vi.mocked(editingApi.play).mockResolvedValue({
+      url: 'https://media.example.test/v.mp4',
+      expires_in: 900,
+    })
+    vi.mocked(editingApi.download).mockResolvedValue({
+      url: 'https://media.example.test/d.mp4',
+      expires_in: 300,
+    })
+    const { wrapper } = await mountEditing(WaveDeliverablesPage, {
+      role: 'agency_staff',
+      path: PATH,
+    })
+    await wrapper.find('[data-test="deliverables-play-VA1"]').trigger('click')
+    await flushPromises()
+    expect(editingApi.play).toHaveBeenCalledWith('AGENCY', 'VA1')
+    expect(
+      document.querySelector('[data-test="deliverables-player"] video')?.getAttribute('src'),
+    ).toBe('https://media.example.test/v.mp4')
+    await wrapper.find('[data-test="deliverables-download-VA2"]').trigger('click')
+    await flushPromises()
+    expect(editingApi.download).toHaveBeenCalledWith('AGENCY', 'VA2')
+    expect(followLink).toHaveBeenCalledWith('https://media.example.test/d.mp4')
+  })
+
+  it('no Play or Download on a job the reader may not open, nor on an ad with no version', async () => {
+    const { wrapper } = await mountEditing(WaveDeliverablesPage, {
+      role: 'agency_admin',
+      path: PATH,
+    })
+    expect(wrapper.find('[data-test="deliverables-play-VA1"]').exists()).toBe(true)
+    expect(wrapper.find('[data-test="deliverables-play-VB1"]').exists()).toBe(false)
+    expect(wrapper.find('[data-test="deliverables-download-VB1"]').exists()).toBe(false)
+    expect(wrapper.find('[data-test="deliverables-ad-JOBA-3"] button').exists()).toBe(false)
+  })
+
+  it.each(['agency_admin', 'agency_manager', 'agency_staff'] as const)(
+    '%s: read only, the only buttons are back, Play and Download',
+    async (role) => {
+      const { wrapper } = await mountEditing(WaveDeliverablesPage, { role, path: PATH })
+      const tests = wrapper
+        .findAll('button, a')
+        .map((b) => b.attributes('data-test') ?? '')
+        .filter((t) => t !== '')
+      expect(tests.length).toBeGreaterThan(0)
+      for (const t of tests) {
+        expect(t, role).toMatch(
+          /^(wave-deliverables-back|deliverables-play-|deliverables-download-)/,
+        )
+      }
+    },
+  )
+
+  it('flag off: leaves for the wave before any editing request and draws nothing', async () => {
+    const { router, wrapper } = await mountEditing(WaveDeliverablesPage, {
+      role: 'agency_admin',
+      path: PATH,
+      features: { editing: false },
+    })
+    await flushPromises()
+    await new Promise((r) => setTimeout(r, 0))
+    expect(editingApi.deliverables).not.toHaveBeenCalled()
+    expect(router.currentRoute.value.name).toBe('waves.detail')
+    expect(wrapper.find('[data-test="wave-deliverables-page"]').exists()).toBe(false)
+  })
+
+  it('flag on: the page and its one request (control for the flag-off test)', async () => {
+    const { router, wrapper } = await mountEditing(WaveDeliverablesPage, {
+      role: 'agency_admin',
+      path: PATH,
+    })
+    expect(editingApi.deliverables).toHaveBeenCalledTimes(1)
+    expect(router.currentRoute.value.name).toBe('waves.deliverables')
+    expect(wrapper.find('[data-test="wave-deliverables-page"]').exists()).toBe(true)
+  })
+})

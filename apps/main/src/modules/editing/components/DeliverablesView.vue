@@ -1,0 +1,529 @@
+<script setup lang="ts">
+/**
+ * PL-7.2 — the deliverables of one wave (frame 05 where it applies), shared by the agency's wave page and the editor's read-only
+ * "Deliverables" page. Ads grouped by creator, each with its thumbnail (or the placeholder), its state and its current version; the
+ * counts; "Ready for the client" shown as not yet, with the honest reason; Play and Download where this reader may open the job's
+ * versions (`can_open`: the team everywhere, an editor on their own job). Nothing here changes anything: there is no button that writes.
+ *
+ * Left out of frame 05 (later sprints): the agent's line and flags (PL-9), "Send batch to client" and "Preview as client" (PL-8),
+ * "Download all" and "Go to open items".
+ */
+import { computed, ref } from 'vue'
+import { useI18n } from 'vue-i18n'
+import type {
+  EditingDeliverableAd,
+  EditingDeliverableJob,
+  EditingDeliverables,
+} from '@catalyst/api-client'
+
+import AgencyStatusPill from '@/modules/agency/components/AgencyStatusPill.vue'
+import AdThumb from '@/modules/editing/components/AdThumb.vue'
+import EditingJobPill from '@/modules/editing/components/EditingJobPill.vue'
+import { editingApi } from '@/modules/editing/api/editing.api'
+import { editingErrorKey } from '@/modules/editing/editingErrors'
+import { AD_STATE_TONES, uploadedOfTotal } from '@/modules/editing/adView'
+import { followLink } from '@/modules/editing/jobView'
+import '@/modules/editing/editing.css'
+
+const props = defineProps<{
+  agencyId: string
+  data: EditingDeliverables
+}>()
+
+const { t } = useI18n()
+
+const STATES = ['empty', 'uploaded', 'in_review', 'changes_requested', 'approved'] as const
+
+const tally = computed(() => uploadedOfTotal(props.data.counts))
+const creatorCount = computed(() => props.data.creators.length)
+/** One segment per ad, coloured by its state, in creator order (frame 05's bar). */
+const segments = computed(() =>
+  props.data.creators.flatMap((g) => g.jobs.flatMap((j) => j.ads.map((a) => a.state))),
+)
+
+const playing = ref<{ url: string; label: string } | null>(null)
+const cannotPlay = ref(false)
+const busy = ref<string | null>(null)
+const failure = ref<string | null>(null)
+
+function adLabel(ad: EditingDeliverableAd): string {
+  return t('app.editing.ads.hookCode', { code: ad.code ?? ad.position })
+}
+
+function canOpen(job: EditingDeliverableJob, ad: EditingDeliverableAd): boolean {
+  return job.can_open === true && ad.current_version !== null
+}
+
+async function play(ad: EditingDeliverableAd): Promise<void> {
+  const v = ad.current_version
+  if (v === null) return
+  busy.value = `play-${v.id}`
+  failure.value = null
+  cannotPlay.value = false
+  try {
+    const url = (await editingApi.play(props.agencyId, v.id)).url
+    playing.value = { url, label: `${adLabel(ad)} · V${v.number}` }
+  } catch (e) {
+    failure.value = t(editingErrorKey(e))
+  } finally {
+    busy.value = null
+  }
+}
+
+async function download(ad: EditingDeliverableAd): Promise<void> {
+  const v = ad.current_version
+  if (v === null) return
+  busy.value = `dl-${v.id}`
+  failure.value = null
+  try {
+    followLink((await editingApi.download(props.agencyId, v.id)).url)
+  } catch (e) {
+    failure.value = t(editingErrorKey(e))
+  } finally {
+    busy.value = null
+  }
+}
+
+function noPicture(e: Event): void {
+  const v = e.target as HTMLVideoElement | null
+  if (v !== null && v.videoWidth === 0) playFailed()
+}
+
+function playFailed(): void {
+  cannotPlay.value = true
+}
+
+function closePlayer(): void {
+  playing.value = null
+  cannotPlay.value = false
+}
+</script>
+
+<template>
+  <div class="dlv" data-test="deliverables-view">
+    <div
+      v-if="!data.ready_for_client"
+      class="dlv__notice"
+      role="status"
+      data-test="deliverables-not-ready"
+    >
+      <v-icon icon="mdi-lock-outline" size="18" class="dlv__notice-icon" />
+      <div>
+        <p class="dlv__notice-title">{{ t('app.editing.deliverables.notReadyTitle') }}</p>
+        <p class="dlv__notice-body editing-text-secondary">
+          {{
+            data.not_ready_reason === 'no_ads'
+              ? t('app.editing.deliverables.reasonNoAds')
+              : t('app.editing.deliverables.reasonNotApproved', data.approved_of_total)
+          }}
+          {{ t('app.editing.deliverables.reasonLater') }}
+        </p>
+      </div>
+    </div>
+
+    <p
+      v-if="data.read_only"
+      class="dlv__ro editing-text-secondary"
+      data-test="deliverables-read-only"
+    >
+      <v-icon icon="mdi-eye-outline" size="16" class="mr-1" />{{
+        t('app.editing.deliverables.readOnly')
+      }}
+    </p>
+
+    <p v-if="failure" class="dlv__error" role="alert" data-test="deliverables-error">
+      {{ failure }}
+    </p>
+
+    <div class="dlv__body">
+      <div class="dlv__groups">
+        <p
+          v-if="data.creators.length === 0"
+          class="pa-6 text-body-2 text-medium-emphasis editing-surface mb-0"
+          data-test="deliverables-empty"
+        >
+          {{ t('app.editing.deliverables.empty') }}
+        </p>
+        <section
+          v-for="(g, gi) in data.creators"
+          :key="gi"
+          class="dlv__group editing-surface"
+          :data-test="`deliverables-creator-${gi}`"
+        >
+          <template v-for="job in g.jobs" :key="job.id">
+            <header class="dlv__ghead">
+              <div class="dlv__who">
+                <span class="dlv__creator">{{
+                  g.creator.name ?? t('app.editing.creatorGone')
+                }}</span>
+                <span v-if="g.creator.market" class="dlv__market">{{ g.creator.market.code }}</span>
+                <span class="d-block w-100 text-caption editing-text-secondary">
+                  {{ t('app.editing.deliverables.script', { n: job.script_number }) }} ·
+                  {{
+                    job.editor
+                      ? t('app.editing.deliverables.editedBy', { name: job.editor.name })
+                      : t('app.editing.deliverables.noEditor')
+                  }}
+                </span>
+              </div>
+              <div class="dlv__jobside">
+                <EditingJobPill :job="job" />
+                <span class="dlv__count" :data-test="`deliverables-job-count-${job.id}`">
+                  <strong>{{ uploadedOfTotal(job.counts).uploaded }}</strong
+                  ><span class="editing-text-tertiary">{{
+                    t('app.editing.deliverables.ofUploaded', { total: job.counts.total })
+                  }}</span>
+                </span>
+              </div>
+            </header>
+            <div class="dlv__ads">
+              <div
+                v-for="ad in job.ads"
+                :key="`${job.id}-${ad.position}`"
+                class="dlv__ad editing-surface--sunken"
+                :data-test="`deliverables-ad-${job.id}-${ad.position}`"
+              >
+                <AdThumb
+                  :url="ad.current_version?.thumbnail_url ?? null"
+                  :label="t('app.editing.ads.thumbLabel', { n: ad.position })"
+                  :width="54"
+                  :height="96"
+                />
+                <div class="dlv__adtext">
+                  <span class="dlv__adname">{{ adLabel(ad) }}</span>
+                  <span class="text-caption editing-text-tertiary">
+                    {{
+                      ad.current_version
+                        ? t('app.editing.deliverables.current', { v: ad.current_version.number })
+                        : t('app.editing.ads.noFile')
+                    }}
+                  </span>
+                  <AgencyStatusPill
+                    :tone="AD_STATE_TONES[ad.state] ?? 'neutral'"
+                    :label="t(`app.editing.ads.state.${ad.state}`)"
+                  />
+                  <span v-if="canOpen(job, ad)" class="dlv__actions">
+                    <v-btn
+                      size="x-small"
+                      variant="text"
+                      icon="mdi-play"
+                      :aria-label="
+                        t('app.editing.ads.play', { n: ad.position, v: ad.current_version?.number })
+                      "
+                      :loading="busy === `play-${ad.current_version?.id}`"
+                      :data-test="`deliverables-play-${ad.current_version?.id}`"
+                      @click="play(ad)"
+                    />
+                    <v-btn
+                      size="x-small"
+                      variant="text"
+                      icon="mdi-download"
+                      :aria-label="
+                        t('app.editing.ads.download', {
+                          n: ad.position,
+                          v: ad.current_version?.number,
+                        })
+                      "
+                      :loading="busy === `dl-${ad.current_version?.id}`"
+                      :data-test="`deliverables-download-${ad.current_version?.id}`"
+                      @click="download(ad)"
+                    />
+                  </span>
+                </div>
+              </div>
+            </div>
+          </template>
+        </section>
+      </div>
+
+      <aside class="dlv__rail">
+        <div class="dlv__card editing-surface" data-test="deliverables-counts">
+          <h2 class="dlv__h2">{{ t('app.editing.deliverables.batch') }}</h2>
+          <p class="dlv__big">
+            <span class="dlv__bignum">{{ tally.uploaded }}</span>
+            <span class="editing-text-secondary">{{
+              t('app.editing.deliverables.ofAds', { total: tally.total, creators: creatorCount })
+            }}</span>
+          </p>
+          <div v-if="segments.length > 0" class="dlv__bar" aria-hidden="true">
+            <span
+              v-for="(s, i) in segments"
+              :key="i"
+              class="dlv__seg"
+              :class="`dlv__seg--${AD_STATE_TONES[s] ?? 'neutral'}`"
+            />
+          </div>
+          <ul class="dlv__states">
+            <li v-for="s in STATES" :key="s" :data-test="`deliverables-count-${s}`">
+              <AgencyStatusPill
+                :tone="AD_STATE_TONES[s] ?? 'neutral'"
+                :label="t(`app.editing.ads.state.${s}`)"
+              />
+              <span>{{ data.counts[s] }}</span>
+            </li>
+            <li data-test="deliverables-count-jobs-in-review">
+              <span class="editing-text-secondary">{{
+                t('app.editing.deliverables.jobsInReview')
+              }}</span>
+              <span>{{ data.counts.jobs_in_review }} / {{ data.counts.jobs }}</span>
+            </li>
+          </ul>
+          <v-divider class="my-2" />
+          <div class="dlv__ready" data-test="deliverables-ready">
+            <v-icon icon="mdi-lock-outline" size="16" />
+            <span>{{ t('app.editing.deliverables.readyLabel') }}</span>
+            <strong>{{
+              data.ready_for_client
+                ? t('app.editing.deliverables.readyYes')
+                : t('app.editing.deliverables.readyNo')
+            }}</strong>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <v-dialog :model-value="playing !== null" max-width="520" @update:model-value="closePlayer">
+      <v-card v-if="playing" class="pa-4" data-test="deliverables-player">
+        <div class="d-flex align-center mb-3">
+          <span class="dlv__adname">{{ playing.label }}</span>
+          <v-spacer />
+          <v-btn
+            icon="mdi-close"
+            size="small"
+            variant="text"
+            :aria-label="t('app.editing.deliverables.close')"
+            @click="closePlayer"
+          />
+        </div>
+        <p v-if="cannotPlay" class="text-body-2" role="status" data-test="deliverables-cannot-play">
+          {{ t('app.editing.job.cannotPlay') }}
+        </p>
+        <video
+          v-else
+          :src="playing.url"
+          controls
+          autoplay
+          playsinline
+          class="dlv__video"
+          @loadedmetadata="noPicture"
+          @error="playFailed"
+        />
+      </v-card>
+    </v-dialog>
+  </div>
+</template>
+
+<style scoped>
+.dlv {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+/* Frame 05 notice: warning tint, 10px radius, 13/19 semibold title, 12/16 line. */
+.dlv__notice {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: rgba(var(--v-theme-warning), 0.08);
+  border: 1px solid rgba(var(--v-theme-warning), 0.4);
+}
+.dlv__notice-icon {
+  color: rgb(var(--v-theme-warning));
+}
+.dlv__notice-title {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 19px;
+  color: rgb(var(--v-theme-warning));
+}
+.dlv__notice-body {
+  margin: 0;
+  font-size: 12px;
+  line-height: 16px;
+}
+.dlv__ro {
+  margin: 0;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+}
+.dlv__error {
+  margin: 0;
+  color: rgb(var(--v-theme-error));
+  font-size: 13px;
+}
+.dlv__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 24px;
+  align-items: start;
+}
+.dlv__groups {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+.dlv__group {
+  padding-bottom: 18px;
+}
+.dlv__ghead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 16px 20px;
+}
+.dlv__who {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.dlv__creator {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 20px;
+}
+.dlv__market {
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 14px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  color: rgb(var(--v-theme-primary));
+  background: rgba(var(--v-theme-primary), 0.16);
+}
+.dlv__jobside {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.dlv__count {
+  font-size: 13px;
+  line-height: 19px;
+}
+.dlv__ads {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 12px;
+  padding: 0 20px;
+}
+.dlv__ad {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 12px;
+  border-radius: 10px;
+}
+.dlv__adtext {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  min-width: 0;
+}
+.dlv__adname {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 19px;
+}
+.dlv__actions {
+  display: flex;
+  gap: 2px;
+}
+.dlv__card {
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.dlv__h2 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 20px;
+}
+.dlv__big {
+  margin: 0;
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  font-size: 14px;
+}
+.dlv__bignum {
+  font-size: 36px;
+  font-weight: 500;
+  line-height: 40px;
+}
+.dlv__bar {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.dlv__seg {
+  width: 12px;
+  height: 5px;
+  border-radius: 999px;
+  background: rgb(var(--v-theme-border-color));
+}
+.dlv__seg--success {
+  background: rgb(var(--v-theme-success));
+}
+.dlv__seg--info {
+  background: rgb(var(--v-theme-info));
+}
+.dlv__seg--danger {
+  background: rgb(var(--v-theme-error));
+}
+.dlv__seg--warning {
+  background: rgb(var(--v-theme-warning));
+}
+.dlv__states {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.dlv__states li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 0;
+  font-size: 13px;
+}
+.dlv__ready {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: rgb(var(--v-theme-text-tertiary));
+}
+.dlv__ready strong {
+  margin-left: auto;
+}
+.dlv__video {
+  width: 100%;
+  max-height: 70vh;
+  background: rgb(var(--v-theme-background));
+  border-radius: 8px;
+}
+@media (max-width: 1100px) {
+  .dlv__body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 600px) {
+  .dlv__ads {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0 12px;
+  }
+  .dlv__ghead {
+    padding: 12px;
+  }
+}
+</style>

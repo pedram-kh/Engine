@@ -4,6 +4,9 @@
  * editor, due day), each opening a panel with Assign / Reassign, the due day, the strategist's notes and the questions thread; and the
  * wave's editing settings (the fixed "What to deliver" fields and the edits-due rule).
  *
+ * PL-7.2: each job's ads (its first thumbnail and "n of m ads uploaded"; the stage pill reads "In review" after submit) and a link
+ * to the wave's deliverables.
+ *
  * Admin and manager change things; staff write notes and answer questions (each job's `can` says what the viewer may do). With `features.editing` off the page
  * leaves for the wave before any `editing/*` request.
  */
@@ -22,6 +25,8 @@ import { formatDay } from '@/modules/editing/jobView'
 import EditingJobPill from '@/modules/editing/components/EditingJobPill.vue'
 import EditingJobPanel from '@/modules/editing/components/EditingJobPanel.vue'
 import WaveEditingSpecCard from '@/modules/editing/components/WaveEditingSpecCard.vue'
+import AdThumb from '@/modules/editing/components/AdThumb.vue'
+import { uploadedOfTotal } from '@/modules/editing/adView'
 
 const { t, locale } = useI18n()
 const route = useRoute()
@@ -123,6 +128,17 @@ onMounted(async () => {
           data-test="wave-editing-back"
         />
       </template>
+      <template #actions>
+        <v-btn
+          variant="outlined"
+          prepend-icon="mdi-movie-open-outline"
+          class="text-none"
+          :to="{ name: 'waves.deliverables', params: { ulid: brandUlid, waveUlid } }"
+          data-test="wave-editing-deliverables"
+        >
+          {{ t('app.editing.deliverables.link') }}
+        </v-btn>
+      </template>
     </AgencyPageHeader>
 
     <section class="agency-card mt-6" data-test="wave-editing-jobs">
@@ -158,6 +174,7 @@ onMounted(async () => {
             <tr>
               <th>{{ t('app.editing.jobs.col.job') }}</th>
               <th>{{ t('app.editing.jobs.col.stage') }}</th>
+              <th>{{ t('app.editing.deliverables.link') }}</th>
               <th>{{ t('app.editing.agency.editor') }}</th>
               <th>{{ t('app.editing.jobs.col.due') }}</th>
               <th />
@@ -172,6 +189,19 @@ onMounted(async () => {
                 </div>
               </td>
               <td><EditingJobPill :job="j" /></td>
+              <td :data-test="`wave-editing-job-ads-${j.id}`">
+                <span class="wave-editing__ads">
+                  <AdThumb
+                    :url="j.thumbnail_url ?? null"
+                    :label="t('app.editing.jobs.thumbLabel')"
+                    :width="27"
+                    :height="48"
+                  />
+                  <span class="text-caption">
+                    {{ j.ads ? t('app.editing.job.adsUploaded', uploadedOfTotal(j.ads)) : '—' }}
+                  </span>
+                </span>
+              </td>
               <td :data-test="`wave-editing-job-editor-${j.id}`">
                 {{
                   j.editor?.name ??
@@ -224,6 +254,12 @@ onMounted(async () => {
 </template>
 
 <style scoped>
+.wave-editing__ads {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
 .wave-editing__tablewrap {
   overflow-x: auto;
   max-width: 100%;

@@ -109,6 +109,30 @@ describe('WaveEditingPage', () => {
     } as never)
   })
 
+  it('PL-7.2: each job\'s ads (uploaded of total, thumbnail), "In review" after submit, and the deliverables link', async () => {
+    vi.mocked(editingApi.jobs).mockResolvedValue([
+      jobRow({
+        state: 'in_review',
+        thumbnail_url: 'https://media.example.test/t.jpg',
+        ads: { total: 3, empty: 0, uploaded: 0, in_review: 3, changes_requested: 0, approved: 0 },
+      }),
+      jobRow({ id: 'NOADS', thumbnail_url: null }),
+    ])
+    const { wrapper } = await mountEditing(WaveEditingPage, { role: 'agency_staff', path: PATH })
+    const ads = wrapper.find('[data-test="wave-editing-job-ads-01JOB00000000000000000000A"]')
+    expect(ads.text()).toBe('3 of 3 ads uploaded')
+    expect(ads.find('[data-test="ad-thumb-image"]').exists()).toBe(true)
+    expect(
+      wrapper.find('[data-test="wave-editing-job-01JOB00000000000000000000A"]').text(),
+    ).toContain('In review')
+    const none = wrapper.find('[data-test="wave-editing-job-ads-NOADS"]')
+    expect(none.text()).toBe('—')
+    expect(none.find('[data-test="ad-thumb-placeholder"]').exists()).toBe(true)
+    expect(wrapper.find('[data-test="wave-editing-deliverables"]').attributes('href')).toBe(
+      '/brands/01BRAND000000000000000000A/waves/01WAVE0000000000000000000A/deliverables',
+    )
+  })
+
   it('lists the wave jobs with stage, editor (or the pool) and due day', async () => {
     const { wrapper } = await mountEditing(WaveEditingPage, { role: 'agency_manager', path: PATH })
     expect(editingApi.jobs).toHaveBeenCalledWith('AGENCY', 'all', '01WAVE0000000000000000000A')

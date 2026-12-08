@@ -3,7 +3,8 @@
  * PL-7.1 — My jobs (frame 01). The four counters (Assigned to me, Ready to edit, Changes requested, Due this week; the frame's "Agent
  * flags" and "Client revisions" are not built: no agent, no client in PL-7), the editor's jobs (creator and script, brand and wave,
  * market, stage, due date), search and a Stage filter, and the Open pool card with Claim. Left out by ruling: the "Deliverables"
- * column (ads arrive in PL-7.2) and the Monthly deliverables card (PL-7.2).
+ * column and the Monthly deliverables card. PL-7.2: each row shows the job's first ad thumbnail (or the placeholder) and "n of m ads
+ * uploaded".
  */
 import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
@@ -20,6 +21,8 @@ import EditingPoolCard from '@/modules/editing/components/EditingPoolCard.vue'
 import { editingApi } from '@/modules/editing/api/editing.api'
 import { useEditorCounts } from '@/modules/editing/composables/useEditorCounts'
 import { JOB_STATES, formatDay, matchesSearch } from '@/modules/editing/jobView'
+import { uploadedOfTotal } from '@/modules/editing/adView'
+import AdThumb from '@/modules/editing/components/AdThumb.vue'
 import '@/modules/editing/editing.css'
 
 const { t, locale } = useI18n()
@@ -212,6 +215,12 @@ onMounted(load)
             :data-test="`editor-job-row-${j.id}`"
           >
             <span role="cell" class="editor-jobs__job">
+              <AdThumb
+                :url="j.thumbnail_url ?? null"
+                :label="t('app.editing.jobs.thumbLabel')"
+                :width="32"
+                :height="56"
+              />
               <EditingBrandTile :name="j.brand?.name ?? null" :seed="j.brand?.id ?? j.id" />
               <span>
                 <span class="d-block editor-jobs__name">
@@ -224,6 +233,13 @@ onMounted(load)
                 </span>
                 <span class="d-block text-caption editing-text-secondary">
                   {{ [j.brand?.name, j.wave?.name].filter(Boolean).join(' · ') }}
+                </span>
+                <span
+                  v-if="j.ads && j.ads.total > 0"
+                  class="d-block text-caption editing-text-tertiary"
+                  :data-test="`editor-job-ads-${j.id}`"
+                >
+                  {{ t('app.editing.job.adsUploaded', uploadedOfTotal(j.ads)) }}
                 </span>
               </span>
             </span>

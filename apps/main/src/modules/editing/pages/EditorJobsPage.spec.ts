@@ -106,6 +106,38 @@ describe('EditorJobsPage', () => {
     )
   })
 
+  it('PL-7.2: a row shows its first ad thumbnail and "n of m ads uploaded"; no link gives the placeholder', async () => {
+    vi.mocked(editingApi.jobs).mockImplementation(async (_a, scope) =>
+      scope === 'mine'
+        ? [
+            jobRow({
+              thumbnail_url: 'https://media.example.test/t.jpg',
+              ads: {
+                total: 3,
+                empty: 2,
+                uploaded: 1,
+                in_review: 0,
+                changes_requested: 0,
+                approved: 0,
+              },
+            }),
+            { ...MINE[1]!, thumbnail_url: null },
+          ]
+        : [],
+    )
+    const { wrapper } = await mountEditing(EditorJobsPage)
+    const first = wrapper.find('[data-test="editor-job-row-01JOB00000000000000000000A"]')
+    expect(first.find('[data-test="ad-thumb-image"] img').attributes('src')).toBe(
+      'https://media.example.test/t.jpg',
+    )
+    expect(wrapper.find('[data-test="editor-job-ads-01JOB00000000000000000000A"]').text()).toBe(
+      '1 of 3 ads uploaded',
+    )
+    const second = wrapper.find('[data-test="editor-job-row-01JOB0000000000000000000B2"]')
+    expect(second.find('[data-test="ad-thumb-placeholder"]').exists()).toBe(true)
+    expect(second.find('img').exists()).toBe(false)
+  })
+
   it('shows the loading skeleton while the list is on its way', async () => {
     vi.mocked(editingApi.jobs).mockReturnValue(new Promise(() => undefined))
     const { wrapper } = await mountEditing(EditorJobsPage)

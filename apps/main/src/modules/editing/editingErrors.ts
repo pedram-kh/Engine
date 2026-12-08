@@ -14,6 +14,20 @@ export const EDITING_ERROR_KEYS: Readonly<Record<string, string>> = {
   'editing.limit_reached': 'app.editing.errors.limitReached',
   'editing.storage_unavailable': 'app.editing.errors.storage',
   'editing.too_large': 'app.editing.errors.tooLarge',
+  // PL-7.2 — final ads.
+  'editing.not_a_video': 'app.editing.errors.notAVideo',
+  'editing.empty': 'app.editing.errors.emptyFile',
+  'editing.ad_locked': 'app.editing.errors.adLocked',
+  'editing.ad_retired': 'app.editing.errors.adRetired',
+  'editing.upload_in_progress': 'app.editing.errors.uploadInProgress',
+  'editing.upload_completing': 'app.editing.errors.uploadInProgress',
+  'editing.parts_missing': 'app.editing.errors.partsMissing',
+  'editing.size_mismatch': 'app.editing.errors.partsMissing',
+  'editing.upload_not_open': 'app.editing.errors.uploadNotOpen',
+  'editing.upload_expired': 'app.editing.errors.uploadNotOpen',
+  'editing.too_many_open_uploads': 'app.editing.errors.tooManyUploads',
+  'editing.ads_missing': 'app.editing.errors.adsMissing',
+  'editing.already_submitted': 'app.editing.errors.alreadySubmitted',
   not_found: 'app.editing.errors.notFound',
 }
 

@@ -298,6 +298,65 @@ describe('EditorJobPage', () => {
     expect(wrapper.find('[data-test="editor-job-missing"]').exists()).toBe(true)
   })
 
+  describe('PL-7.2: the Upload step', () => {
+    const ADS = { total: 3, empty: 3, uploaded: 0, in_review: 0, changes_requested: 0, approved: 0 }
+
+    it('the job\'s editor: "Upload final ads" and the Upload step lead to the upload page', async () => {
+      vi.mocked(editingApi.job).mockResolvedValue(jobPage({ ads: ADS }))
+      const { wrapper } = await mountEditing(EditorJobPage, { path: PATH })
+      expect(wrapper.find('[data-test="editor-job-upload"]').attributes('href')).toBe(
+        `${PATH}/upload`,
+      )
+      expect(wrapper.find('[data-test="editor-job-step-upload"]').attributes('href')).toBe(
+        `${PATH}/upload`,
+      )
+      expect(wrapper.text()).toContain('0 of 3 ads uploaded')
+      expect(wrapper.find('[data-test="editor-job-release"]').exists()).toBe(true)
+      expect(wrapper.find('[data-test="editor-job-release-gone"]').exists()).toBe(false)
+    })
+
+    it('a pool preview: no upload button and no link on the step', async () => {
+      vi.mocked(editingApi.job).mockResolvedValue(
+        jobPage({
+          editor: null,
+          in_pool: true,
+          state: 'ready',
+          can: { ...jobPage().can, claim: true, release: false },
+        }),
+      )
+      const { wrapper } = await mountEditing(EditorJobPage, { path: PATH })
+      expect(wrapper.find('[data-test="editor-job-upload"]').exists()).toBe(false)
+      expect(wrapper.find('[data-test="editor-job-step-upload"]').exists()).toBe(false)
+    })
+
+    it('a final ad exists: Give back gives way to the reason', async () => {
+      vi.mocked(editingApi.job).mockResolvedValue(
+        jobPage({
+          ads: { ...ADS, empty: 2, uploaded: 1 },
+          can: { ...jobPage().can, release: false },
+        }),
+      )
+      const { wrapper } = await mountEditing(EditorJobPage, { path: PATH })
+      expect(wrapper.find('[data-test="editor-job-release"]').exists()).toBe(false)
+      expect(wrapper.find('[data-test="editor-job-release-gone"]').text()).toContain(
+        'can no longer be given back',
+      )
+      expect(wrapper.find('.job__step--current').text()).toContain('Upload')
+    })
+
+    it('in review: the Review step is the current one', async () => {
+      vi.mocked(editingApi.job).mockResolvedValue(
+        jobPage({
+          state: 'in_review',
+          ads: { ...ADS, empty: 0, in_review: 3 },
+          can: { ...jobPage().can, release: false },
+        }),
+      )
+      const { wrapper } = await mountEditing(EditorJobPage, { path: PATH })
+      expect(wrapper.find('.job__step--current').text()).toContain('Review')
+    })
+  })
+
   it(`a clip the browser cannot decode gets the footage rule's sentence`, async () => {
     const { wrapper } = await mountEditing(EditorJobPage, { path: PATH })
     await wrapper.find('[data-test="editing-clip-play-CLIP1"]').trigger('click')

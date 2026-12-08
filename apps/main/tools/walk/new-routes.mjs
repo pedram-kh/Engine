@@ -24,15 +24,18 @@ export const NEW_ROUTES = {
   // flag off. The personal pages stay open for an editor who already exists (by design, EditorLayout `PERSONAL`); with the flag off
   // nobody can be made an editor, which is their proof.
   ...Object.fromEntries(
-    ['editor.jobs', 'editor.pool', 'editor.job'].map((name) => [
-      name,
-      {
-        reason:
-          'PL-7.1: an editor job page, new since the baselines (ruling of 2026-12-08, option b). With the flag off the editor shell shows one sentence instead of the page and makes no editing request.',
-        closedWithFlagOff: 'tests/unit/modules/agency/EditorLayout.spec.ts',
-        flagOffTest: 'flag off: one sentence instead of the page, no job menu, no editing request',
-      },
-    ]),
+    ['editor.jobs', 'editor.pool', 'editor.job', 'editor.job.upload', 'editor.deliverables'].map(
+      (name) => [
+        name,
+        {
+          reason:
+            'PL-7.1: an editor job page, new since the baselines (ruling of 2026-12-08, option b). With the flag off the editor shell shows one sentence instead of the page and makes no editing request.',
+          closedWithFlagOff: 'tests/unit/modules/agency/EditorLayout.spec.ts',
+          flagOffTest:
+            'flag off: one sentence instead of the page, no job menu, no editing request',
+        },
+      ],
+    ),
   ),
   ...Object.fromEntries(
     [
@@ -50,6 +53,14 @@ export const NEW_ROUTES = {
       },
     ]),
   ),
+  // PL-7.2: the wave's deliverables for the agency. Behind `editing_enabled`; with the flag off the page leaves for the wave before
+  // any editing request and draws nothing. Not in the fixed AGENCY_ROUTES list the agency walk opens, so it has no picture yet.
+  'waves.deliverables': {
+    reason:
+      "PL-7.2: the wave's deliverables page for the agency, new since the baselines. With the flag off it leaves for the wave, draws nothing and makes no editing request.",
+    closedWithFlagOff: 'src/modules/editing/pages/WaveDeliverablesPage.spec.ts',
+    flagOffTest: 'flag off: leaves for the wave before any editing request and draws nothing',
+  },
   // PL-7.1 walk fix A1 (Pedram's ruling 2026-12-08): the plain page for a signed-in person with no workspace. It has no flag; no
   // recorded walk person reaches it, so it has no picture until the pictures are re-recorded for another reason (tech-debt).
   'workspace.none': {
