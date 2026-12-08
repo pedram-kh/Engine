@@ -2,7 +2,8 @@
 /**
  * PL-7.1 (R4) — one job, opened from the wave's Editing tab: who edits it (Assign / Reassign, admin and manager), its due day, the
  * strategist's notes for the editor, and the questions thread. What the viewer may do comes from the job's own `can` (the server's
- * answer), never from the role here: staff get every part read-only. Each save sends the revision it read; a stale one is refused in
+ * answer), never from the role here: staff write notes and answer questions, but do not assign or set the due day (ruling of
+ * 2026-12-08). Each save sends the revision it read; a stale one is refused in
  * plain words and the job is read again.
  */
 import { computed, onMounted, ref } from 'vue'

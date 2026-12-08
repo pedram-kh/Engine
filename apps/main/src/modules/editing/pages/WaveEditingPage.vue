@@ -4,7 +4,7 @@
  * editor, due day), each opening a panel with Assign / Reassign, the due day, the strategist's notes and the questions thread; and the
  * wave's editing settings (the fixed "What to deliver" fields and the edits-due rule).
  *
- * Admin and manager change things; staff read (each job's `can` says what the viewer may do). With `features.editing` off the page
+ * Admin and manager change things; staff write notes and answer questions (each job's `can` says what the viewer may do). With `features.editing` off the page
  * leaves for the wave before any `editing/*` request.
  */
 import { computed, onMounted, ref } from 'vue'

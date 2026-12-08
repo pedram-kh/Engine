@@ -175,3 +175,10 @@ literal colour and was fixed under A4. Each break above was restored and checked
 
 B3 and B5 stayed green under A7-4: a claim moves the card to In edits whatever the give-back did, so they prove the order of the
 claim, not the return. B1 and B6 cover the return.
+
+## Addendum, 2026-12-08: Pedram's rulings after the first push
+
+| Id   | Gate                                                            | Break                                                      | Red                                          | Restored  |
+| ---- | --------------------------------------------------------------- | ---------------------------------------------------------- | -------------------------------------------- | --------- |
+| S-1  | Staff get the notes field and the question form (ruling)        | `EditingJobPanel`: the notes field also needs `can.assign` | WaveEditingPage.spec.ts: 1 failed, 14 passed | 15 passed |
+| W-N1 | Every "new since the pictures" entry names a real flag-off test | one editor entry's `flagOffTest` text changed              | walk-new-routes.spec.ts: 4 failed, 30 passed | 34 passed |

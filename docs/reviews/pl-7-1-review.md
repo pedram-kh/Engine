@@ -840,3 +840,19 @@ Database `pl71_e2e` on `pl71-pg18`, a fresh seed per run, each spec run alone wi
   - which outcome each two-connection race took (the proofs accept either and check that the board and the job agree).
 - **Throwaway databases kept for the next session:** `pl71_test` on `pl71-pg16`, `pl71-pg17`, `pl71-pg18`, and `pl71_e2e` on
   `pl71-pg18`, all created in this sprint. `pl71_walk` stays for Pedram's re-check.
+
+## Addendum, 2026-12-08: staff answer questions and write job notes (Pedram's ruling)
+
+**Ruling:** staff may answer an editor's questions and write job notes; the team answers.
+
+**What it corrects in this file:** three lines say staff only read, and are wrong for questions and notes:
+
+- Stage 2, Part 2: "What a viewer may do comes from each job's `can`; staff read only."
+- A4: "`readOnly`: no composer (staff)"
+- A4: "…read-only for staff."
+
+**As built and ruled:** on the wave's Editing page staff read and answer the questions and write the notes. Only admins and managers
+assign, reassign, set the due day and change the wave's editing settings. The A6 line "the same read-only for staff" is about those
+settings and stays true. Nothing in the product changes: it already behaves this way (`EditingJobReader::show`, `can.message` and
+`can.edit_notes` for every team member). `pl71-walkfixes.spec.ts` (A4) checks it in the browser. `WaveEditingPage.spec.ts` and
+`EditingQuestions.spec.ts` hide the box only when a job's `can.message` is false; they do not test staff as a role.

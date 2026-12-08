@@ -1,6 +1,6 @@
 /**
  * PL-7.1 (R4) — the wave's Editing tab: the jobs (stage, editor, due), the editing settings, and one job's panel (Assign / Reassign,
- * due day, notes, questions). Admin and manager change things; staff read only. With `features.editing` off the page leaves for the
+ * due day, notes, questions). Admin and manager change things; staff answer questions and write notes. With `features.editing` off the page leaves for the
  * wave and makes no `editing/*` request.
  */
 import { flushPromises } from '@vue/test-utils'
@@ -48,6 +48,17 @@ const MANAGE = {
   edit_due: true,
   message: true,
 }
+/** What the server gives staff (`EditingJobReader::show`): the team answers and writes notes (ruling 2026-12-08); no assign, no due. */
+const STAFF = {
+  download: true,
+  claim: false,
+  release: false,
+  assign: false,
+  edit_notes: true,
+  edit_due: false,
+  message: true,
+}
+/** A job whose `can` allows nothing (the panel's read-only drawing, driven by `can`, not by the role). */
 const READ = {
   download: true,
   claim: false,
@@ -272,7 +283,16 @@ describe('EditingJobPanel (from the Editing tab)', () => {
     await flushPromises()
   }
 
-  it('staff get no Assign, no due field, no notes field, no question form', async () => {
+  it('staff (ruling 2026-12-08): no Assign and no due field, but the notes field and the question form', async () => {
+    await openPanel('agency_staff', STAFF)
+    expect(q('[data-test="editing-job-panel-assign"]')).toBeNull()
+    expect(q('[data-test="editing-job-panel-due"]')).toBeNull()
+    expect(q('[data-test="editing-job-panel-notes"]')).not.toBeNull()
+    await openQuestions()
+    expect(q('[data-test="editing-job-panel"] [data-test="cv-composer-input"]')).not.toBeNull()
+  })
+
+  it('a job whose `can` allows nothing: no Assign, no due field, no notes field, no question form', async () => {
     await openPanel('agency_staff', READ)
     expect(q('[data-test="editing-job-panel"]')).not.toBeNull()
     expect(q('[data-test="editing-job-panel-assign"]')).toBeNull()
@@ -285,7 +305,7 @@ describe('EditingJobPanel (from the Editing tab)', () => {
     expect(q('[data-test="editing-job-panel-editor-name"]')?.textContent).toContain('Marco Silva')
   })
 
-  it('a manager gets the question form in the same panel (positive control for staff)', async () => {
+  it('a manager gets the question form in the same panel (positive control for the read-only job)', async () => {
     await openPanel('agency_manager', MANAGE)
     await openQuestions()
     expect(q('[data-test="editing-job-panel"] [data-test="cv-composer-input"]')).not.toBeNull()
