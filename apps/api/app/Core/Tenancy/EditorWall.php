@@ -20,11 +20,38 @@ use App\Modules\Agencies\Enums\AgencyRole;
 final class EditorWall
 {
     /**
-     * Route names an editor may call. Step A of PL-7.1 lists none: the editing routes arrive with step B.
+     * Route names an editor may call: the editing routes of PL-7.1 (App\Modules\Editing\Routes\api.php), named one by one, never by a
+     * pattern, so a new route is refused to an editor until it is added here (and to the route classification). Each route still checks
+     * the role itself: an editor reaching `editing.jobs.assign` is refused there (admin and manager only); the wall only decides which
+     * routes an editor may knock on.
      *
      * @var list<string>
      */
-    public const ALLOWED = [];
+    public const ALLOWED = [
+        'editing.jobs.index',
+        'editing.jobs.counts',
+        'editing.jobs.show',
+        'editing.jobs.claim',
+        'editing.jobs.assign',
+        'editing.jobs.unassign',
+        'editing.jobs.notes',
+        'editing.jobs.due',
+        'editing.jobs.footage-links',
+        'editing.jobs.messages.index',
+        'editing.jobs.messages.store',
+        'editing.jobs.messages.update',
+        'editing.jobs.messages.destroy',
+        'editing.waves.settings.show',
+        'editing.waves.settings.update',
+        'editing.kit.index',
+        'editing.kit.uploads.start',
+        'editing.kit.uploads.parts',
+        'editing.kit.uploads.show',
+        'editing.kit.uploads.complete',
+        'editing.kit.uploads.abort',
+        'editing.kit.destroy',
+        'editing.kit.link',
+    ];
 
     /** @var list<string> */
     private array $extra = [];

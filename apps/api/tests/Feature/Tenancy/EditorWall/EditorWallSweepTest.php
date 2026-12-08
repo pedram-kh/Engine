@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Core\Tenancy\EditorRouteRefused;
+use App\Core\Tenancy\EditorWall;
 use App\Core\Tenancy\EnsureTenancyContext;
 use App\Core\Tenancy\TenancyContext;
 use App\Modules\Agencies\Models\AgencyFile;
@@ -143,7 +144,7 @@ it('every agency route has the tenancy step right after the wall (so the probe s
     }
 });
 
-it('refuses an editor AT THE WALL on every agency route, and lets an admin of the same agency past it (real ids)', function (bool $flagOn): void {
+it('refuses an editor AT THE WALL on every agency route not on the allow-list, lets them past it on every listed one, and lets an admin of the same agency past it everywhere (real ids)', function (bool $flagOn): void {
     $rows = pl71World();
     $w = $rows['w'];
     $editor = User::factory()->agencyEditor($w['agency'])->createOne();
@@ -162,17 +163,22 @@ it('refuses an editor AT THE WALL on every agency route, and lets an admin of th
 
     $wrong = [];
     $count = 0;
+    $allowed = 0;
     foreach (pl71AgencyRoutes() as $route) {
         $url = pl71Url($route, $rows);
         $count++;
+        // PL-7.1 step B: a route NAMED on the allow-list lets the editor through the wall (the route then checks the role itself).
+        $listed = in_array($route->getName(), EditorWall::allowedNames(), true);
+        $allowed += $listed ? 1 : 0;
         $asEditor = pl71Hit($editor, $route, $url);
         $asAdmin = pl71Hit($w['admin'], $route, $url);
-        if ($asEditor !== EditorRouteRefused::class || $asAdmin !== Pl71PassedWall::class) {
+        if ($asEditor !== ($listed ? Pl71PassedWall::class : EditorRouteRefused::class) || $asAdmin !== Pl71PassedWall::class) {
             $wrong[] = implode('|', $route->methods()).' '.$route->uri()." editor={$asEditor} admin={$asAdmin}";
         }
     }
 
-    fwrite(STDERR, "\n[pl71-sweep] flag ".($flagOn ? 'on' : 'off')." routes={$count} wrong=".count($wrong)."\n");
+    fwrite(STDERR, "\n[pl71-sweep] flag ".($flagOn ? 'on' : 'off')." routes={$count} allowed={$allowed} wrong=".count($wrong)."\n");
     expect($wrong)->toBe([]);
-    expect($count)->toBe(274);
+    expect($count)->toBe(297);
+    expect($allowed)->toBe(23);
 })->with('pl71 flag');

@@ -1,0 +1,48 @@
+<?php
+
+declare(strict_types=1);
+
+use App\Modules\Editing\Http\Controllers\EditingController;
+use Illuminate\Support\Facades\Route;
+
+/*
+|--------------------------------------------------------------------------
+| Editing module routes (PL-7.1, pl-7-plan.md §2)
+|--------------------------------------------------------------------------
+|
+| Standard tenant stack (auth:web + tenancy.agency + tenancy). Every route NAME here is on the editor wall's allow-list
+| (App\Core\Tenancy\EditorWall::ALLOWED, one by one), so an editor reaches these and nothing else of the agency. Every action starts
+| with the flag check (`editing_enabled` and everything it needs: 404 `not_found`, nothing read or written), then the role and the
+| job, file or wave, looked up by ulid INSIDE the agency (anything else is the same 404). Parameters are plain ulids (no model binding).
+|
+*/
+
+Route::middleware(['auth:web', 'tenancy.agency', 'tenancy'])
+    ->prefix('agencies/{agency}/editing')
+    ->group(function (): void {
+        Route::get('jobs', [EditingController::class, 'index'])->name('editing.jobs.index');
+        Route::get('jobs/counts', [EditingController::class, 'counts'])->name('editing.jobs.counts');
+        Route::get('jobs/{job}', [EditingController::class, 'show'])->name('editing.jobs.show');
+        Route::post('jobs/{job}/claim', [EditingController::class, 'claim'])->middleware('throttle:editing-write')->name('editing.jobs.claim');
+        Route::post('jobs/{job}/assign', [EditingController::class, 'assign'])->middleware('throttle:editing-write')->name('editing.jobs.assign');
+        Route::post('jobs/{job}/unassign', [EditingController::class, 'unassign'])->middleware('throttle:editing-write')->name('editing.jobs.unassign');
+        Route::put('jobs/{job}/notes', [EditingController::class, 'notes'])->middleware('throttle:editing-write')->name('editing.jobs.notes');
+        Route::put('jobs/{job}/due', [EditingController::class, 'due'])->middleware('throttle:editing-write')->name('editing.jobs.due');
+        Route::post('jobs/{job}/footage/links', [EditingController::class, 'footageLinks'])->middleware('throttle:footage-link')->name('editing.jobs.footage-links');
+        Route::get('jobs/{job}/messages', [EditingController::class, 'messages'])->name('editing.jobs.messages.index');
+        Route::post('jobs/{job}/messages', [EditingController::class, 'postMessage'])->middleware('throttle:editing-comments')->name('editing.jobs.messages.store');
+        Route::patch('jobs/{job}/messages/{message}', [EditingController::class, 'editMessage'])->middleware('throttle:editing-comments')->name('editing.jobs.messages.update');
+        Route::delete('jobs/{job}/messages/{message}', [EditingController::class, 'removeMessage'])->middleware('throttle:editing-write')->name('editing.jobs.messages.destroy');
+
+        Route::get('waves/{waveUlid}/settings', [EditingController::class, 'settings'])->name('editing.waves.settings.show');
+        Route::put('waves/{waveUlid}/settings', [EditingController::class, 'saveSettings'])->middleware('throttle:editing-write')->name('editing.waves.settings.update');
+
+        Route::get('brands/{brandUlid}/kit', [EditingController::class, 'kit'])->name('editing.kit.index');
+        Route::post('brands/{brandUlid}/kit/uploads', [EditingController::class, 'kitStart'])->middleware('throttle:editing-kit')->name('editing.kit.uploads.start');
+        Route::post('kit/uploads/{upload}/parts', [EditingController::class, 'kitParts'])->middleware('throttle:footage-parts')->name('editing.kit.uploads.parts');
+        Route::get('kit/uploads/{upload}', [EditingController::class, 'kitResume'])->name('editing.kit.uploads.show');
+        Route::post('kit/uploads/{upload}/complete', [EditingController::class, 'kitComplete'])->middleware('throttle:editing-write')->name('editing.kit.uploads.complete');
+        Route::delete('kit/uploads/{upload}', [EditingController::class, 'kitAbort'])->middleware('throttle:editing-write')->name('editing.kit.uploads.abort');
+        Route::delete('kit/{file}', [EditingController::class, 'kitRemove'])->middleware('throttle:editing-write')->name('editing.kit.destroy');
+        Route::post('kit/{file}/link', [EditingController::class, 'kitLink'])->middleware('throttle:footage-link')->name('editing.kit.link');
+    });
