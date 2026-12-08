@@ -3484,6 +3484,11 @@
           "maxSeconds": "Najdlhšia dĺžka (sekundy)",
           "dueDays": "Strihy splatné (dni pred zverejnením)"
         }
+      },
+      "noWorkspace": {
+        "title": "Už nemáte prístup k žiadnemu pracovnému priestoru",
+        "body": "Váš prístup k agentúre skončil. Ak si myslíte, že ide o omyl, požiadajte agentúru, aby vás znova pozvala.",
+        "signOut": "Odhlásiť sa"
       }
     }
   },

@@ -3,6 +3,8 @@ import { createAuthApi, createHttpClient } from '@catalyst/api-client'
 import { nativeTokenStore } from '@/core/auth/tokenStore'
 import { isNativePlatform } from '@/core/platform/isNativePlatform'
 
+import { createMembershipLossPolicy } from './membershipLossPolicy'
+
 /**
  * Singleton HTTP client wired to the Laravel backend. Every API call
  * across the main SPA goes through this instance so Sanctum SPA cookie
@@ -274,6 +276,21 @@ const productionPolicy = isNative
       }),
     })
   : createUnauthorizedPolicy(policyDeps)
+
+// PL-7.1 walk fix (A1): a 404 under the current agency asks `/me` once, so a member removed while a page is open lands on the
+// plain "no workspace" page instead of staying in the agency or editor layout. `authApi` is read when the policy runs, not here.
+const membershipLossPolicy = createMembershipLossPolicy({
+  getAgencyStore: async () => {
+    const mod = await import('@/core/stores/useAgencyStore')
+    return mod.useAgencyStore()
+  },
+  getAuthStore: loadAuthStore,
+  getRouter: async () => {
+    const mod = await import('@/core/router')
+    return mod.router
+  },
+  me: () => authApi.me(),
+})
 /* c8 ignore stop */
 
 export const http = createHttpClient({
@@ -285,6 +302,10 @@ export const http = createHttpClient({
   /* c8 ignore next 3 -- @preserve: forwards to productionPolicy; the policy factories are what the unit test exercises. */
   onUnauthorized: (path) => {
     void productionPolicy(path)
+  },
+  /* c8 ignore next 3 -- @preserve: forwards to membershipLossPolicy; its factory is what `membershipLossPolicy.spec.ts` exercises. */
+  onNotFound: (path) => {
+    void membershipLossPolicy(path)
   },
 })
 

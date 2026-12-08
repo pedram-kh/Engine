@@ -3484,6 +3484,11 @@
           "maxSeconds": "Ilgiausia trukmė (sekundėmis)",
           "dueDays": "Montažų terminas (dienomis iki paskelbimo)"
         }
+      },
+      "noWorkspace": {
+        "title": "Nebeturite prieigos prie darbo erdvės",
+        "body": "Jūsų prieiga prie agentūros baigėsi. Jei manote, kad tai klaida, paprašykite agentūros pakviesti jus dar kartą.",
+        "signOut": "Atsijungti"
       }
     }
   },

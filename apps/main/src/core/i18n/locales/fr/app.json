@@ -3484,6 +3484,11 @@
           "maxSeconds": "Durée maximale (secondes)",
           "dueDays": "Montages attendus (jours avant la mise en ligne)"
         }
+      },
+      "noWorkspace": {
+        "title": "Vous n’avez plus accès à un espace de travail",
+        "body": "Votre accès à l’agence a pris fin. Si vous pensez qu’il s’agit d’une erreur, demandez à l’agence de vous inviter à nouveau.",
+        "signOut": "Se déconnecter"
       }
     }
   },

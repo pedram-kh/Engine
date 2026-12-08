@@ -46,8 +46,10 @@ import {
   requireOnboardingAccess,
   requireAgencyUser,
   requireAccountDeletionEnabled,
-  requireNotEditor,
+  requireAgencyMember,
   requireEditor,
+  requireNoWorkspace,
+  hasNoWorkspace,
   guards,
   type AuthStore,
   type GuardContext,
@@ -173,6 +175,109 @@ describe('requireAuth', () => {
   })
 })
 
+// PL-7.1 walk fix (A1, Pedram's ruling 2026-12-08): a signed-in person with no workspace gets the plain page on every signed-in
+// address. One value per case; the member and the creator are the positive controls.
+describe('requireAuth — no workspace', () => {
+  function withMemberships(roles: string[]): void {
+    vi.mocked(useAgencyStore).mockReturnValue({
+      isAdmin: false,
+      currentRole: roles[0] ?? null,
+      memberships: roles.map((role) => ({ agency_id: '01HQ', agency_name: 'Acme', role })),
+    } as unknown as ReturnType<typeof useAgencyStore>)
+  }
+
+  it.each([
+    ['app.dashboard', '/'],
+    ['brands.list', '/brands'],
+    ['agency-users.list', '/team'],
+    ['settings', '/settings'],
+    ['editor.jobs', '/editor/jobs'],
+    ['auth.2fa.enable', '/auth/2fa/enable'],
+  ])(
+    'an agency user with no membership at %s goes to the no-workspace page',
+    async (name, path) => {
+      withMemberships([])
+      const store = makeStore({ user: makeUser({ user_type: 'agency_user' }) })
+      expect(await requireAuth(makeCtx(store, makeRoute(name, path)))).toEqual({
+        name: 'workspace.none',
+      })
+    },
+  )
+
+  it('does not redirect the no-workspace page to itself', async () => {
+    withMemberships([])
+    const store = makeStore({ user: makeUser({ user_type: 'agency_user' }) })
+    expect(
+      await requireAuth(makeCtx(store, makeRoute('workspace.none', '/no-workspace'))),
+    ).toBeNull()
+  })
+
+  it.each(['agency_admin', 'agency_manager', 'agency_staff', 'agency_editor'])(
+    'a %s with an active membership passes (positive control)',
+    async (role) => {
+      withMemberships([role])
+      const store = makeStore({ user: makeUser({ user_type: 'agency_user' }) })
+      expect(await requireAuth(makeCtx(store, makeRoute('brands.list', '/brands')))).toBeNull()
+    },
+  )
+
+  it('a creator with no membership passes (their home is their own dashboard)', async () => {
+    withMemberships([])
+    const store = makeStore({ user: makeUser({ user_type: 'creator' }) })
+    expect(await requireAuth(makeCtx(store, makeRoute('brands.list', '/brands')))).toBeNull()
+  })
+
+  it('hasNoWorkspace is false when nobody is signed in', () => {
+    withMemberships([])
+    expect(hasNoWorkspace(makeStore({ user: null }))).toBe(false)
+  })
+})
+
+describe('requireNoWorkspace', () => {
+  function withMemberships(roles: string[]): void {
+    vi.mocked(useAgencyStore).mockReturnValue({
+      isAdmin: false,
+      currentRole: roles[0] ?? null,
+      memberships: roles.map((role) => ({ agency_id: '01HQ', agency_name: 'Acme', role })),
+    } as unknown as ReturnType<typeof useAgencyStore>)
+  }
+
+  it('lets a person with no workspace see the page', async () => {
+    withMemberships([])
+    const store = makeStore({ user: makeUser({ user_type: 'agency_user' }) })
+    expect(
+      await requireNoWorkspace(makeCtx(store, makeRoute('workspace.none', '/no-workspace'))),
+    ).toBeNull()
+  })
+
+  it('sends a member (access back after a new invitation) to the agency home', async () => {
+    withMemberships(['agency_editor'])
+    const store = makeStore({ user: makeUser({ user_type: 'agency_user' }) })
+    expect(
+      await requireNoWorkspace(makeCtx(store, makeRoute('workspace.none', '/no-workspace'))),
+    ).toEqual({ name: 'app.dashboard' })
+  })
+
+  it('sends a creator to their own home', async () => {
+    withMemberships([])
+    const store = makeStore({ user: makeUser({ user_type: 'creator' }) })
+    expect(
+      await requireNoWorkspace(makeCtx(store, makeRoute('workspace.none', '/no-workspace'))),
+    ).toEqual({ name: 'onboarding.welcome-back' })
+  })
+
+  it('falls through to sign-in when no user is signed in (defensive)', async () => {
+    const store = makeStore({ user: null })
+    expect(
+      await requireNoWorkspace(makeCtx(store, makeRoute('workspace.none', '/no-workspace'))),
+    ).toEqual({ name: 'auth.sign-in' })
+  })
+
+  it('is registered in the guards registry', () => {
+    expect(guards.requireNoWorkspace).toBe(requireNoWorkspace)
+  })
+})
+
 describe('requireGuest', () => {
   it('returns null when no user is signed in', async () => {
     const store = makeStore({ user: null })
@@ -191,6 +296,49 @@ describe('requireGuest', () => {
     const store = makeStore({ user: null, bootstrap })
     await requireGuest(makeCtx(store, makeRoute('auth.sign-in', '/sign-in')))
     expect(bootstrap).not.toHaveBeenCalled()
+  })
+
+  // PL-7.1 walk fix (A2): the invitation link opened while signed in goes on to the invitation page, values unchanged.
+  describe('a signed-in person opening the team-invitation link', () => {
+    function invitationRoute(query: Record<string, string>, name = 'auth.agency-sign-in') {
+      const route = makeRoute(name, '/agency/sign-in')
+      return { ...route, query } as unknown as RouteLocationNormalized
+    }
+
+    it('goes on to the invitation page with the token and agency forwarded unchanged', async () => {
+      const store = makeStore({ user: makeUser({ user_type: 'agency_user' }) })
+      const to = invitationRoute({ token: 'tok-123', agency: '01AG' })
+      expect(await requireGuest(makeCtx(store, to))).toEqual({
+        name: 'accept-invitation',
+        query: { token: 'tok-123', agency: '01AG' },
+      })
+    })
+
+    it('without a token goes home (one missing value per case)', async () => {
+      const store = makeStore({ user: makeUser({ user_type: 'agency_user' }) })
+      expect(await requireGuest(makeCtx(store, invitationRoute({ agency: '01AG' })))).toEqual({
+        name: 'app.dashboard',
+      })
+    })
+
+    it('without an agency goes home', async () => {
+      const store = makeStore({ user: makeUser({ user_type: 'agency_user' }) })
+      expect(await requireGuest(makeCtx(store, invitationRoute({ token: 'tok-123' })))).toEqual({
+        name: 'app.dashboard',
+      })
+    })
+
+    it('on the ordinary sign-in page goes home, even with the two values', async () => {
+      const store = makeStore({ user: makeUser({ user_type: 'agency_user' }) })
+      const to = invitationRoute({ token: 'tok-123', agency: '01AG' }, 'auth.sign-in')
+      expect(await requireGuest(makeCtx(store, to))).toEqual({ name: 'app.dashboard' })
+    })
+
+    it('signed out: the sign-in page opens (the page forwards after the sign-in)', async () => {
+      const store = makeStore({ user: null })
+      const to = invitationRoute({ token: 'tok-123', agency: '01AG' })
+      expect(await requireGuest(makeCtx(store, to))).toBeNull()
+    })
   })
 })
 
@@ -521,8 +669,9 @@ describe('requireAccountDeletionEnabled (AH-104b-del B4)', () => {
   })
 })
 
-// PL-7.1 (plan §3 "Web") — the editor wall on the web side. One value per case; each "refused" case has its positive control.
-describe('requireNotEditor', () => {
+// PL-7.1 (plan §3 "Web") — the agency-shell gate: an ACTIVE membership whose role is not editor (walk fix A1). One value per case;
+// each "refused" case has its positive control.
+describe('requireAgencyMember', () => {
   function asRole(role: string | null): void {
     vi.mocked(useAgencyStore).mockReturnValue({
       isAdmin: role === 'agency_admin',
@@ -534,14 +683,14 @@ describe('requireNotEditor', () => {
   it('sends an editor at any agency address to the plain "not available" page', async () => {
     asRole('agency_editor')
     const store = makeStore({ user: makeUser({ user_type: 'agency_user' }) })
-    const result = await requireNotEditor(makeCtx(store, makeRoute('brands.list', '/brands')))
+    const result = await requireAgencyMember(makeCtx(store, makeRoute('brands.list', '/brands')))
     expect(result).toEqual({ name: 'editor.not-available' })
   })
 
   it('sends an editor at "/" (the agency home, where sign-in lands) to My jobs', async () => {
     asRole('agency_editor')
     const store = makeStore({ user: makeUser({ user_type: 'agency_user' }) })
-    const result = await requireNotEditor(makeCtx(store, makeRoute('app.dashboard', '/')))
+    const result = await requireAgencyMember(makeCtx(store, makeRoute('app.dashboard', '/')))
     expect(result).toEqual({ name: 'editor.jobs' })
   })
 
@@ -550,19 +699,35 @@ describe('requireNotEditor', () => {
     async (role) => {
       asRole(role)
       const store = makeStore({ user: makeUser({ user_type: 'agency_user' }) })
-      expect(await requireNotEditor(makeCtx(store, makeRoute('brands.list', '/brands')))).toBeNull()
-      expect(await requireNotEditor(makeCtx(store, makeRoute('app.dashboard', '/')))).toBeNull()
+      expect(
+        await requireAgencyMember(makeCtx(store, makeRoute('brands.list', '/brands'))),
+      ).toBeNull()
+      expect(await requireAgencyMember(makeCtx(store, makeRoute('app.dashboard', '/')))).toBeNull()
     },
   )
 
-  it('lets a user with no membership through (requireAgencyUser decides for them)', async () => {
+  // Walk fix A1: before the fix this case passed (null), and a removed member saw the agency shell.
+  it.each(['brands.list', 'app.dashboard', 'agency-users.list', 'settings'])(
+    'sends an agency user with NO membership at %s to the no-workspace page',
+    async (name) => {
+      asRole(null)
+      const store = makeStore({ user: makeUser({ user_type: 'agency_user' }) })
+      expect(await requireAgencyMember(makeCtx(store, makeRoute(name, `/${name}`)))).toEqual({
+        name: 'workspace.none',
+      })
+    },
+  )
+
+  it('sends a creator with no membership to their own home (defensive; requireAgencyUser comes first)', async () => {
     asRole(null)
-    const store = makeStore({ user: makeUser({ user_type: 'agency_user' }) })
-    expect(await requireNotEditor(makeCtx(store, makeRoute('brands.list', '/brands')))).toBeNull()
+    const store = makeStore({ user: makeUser({ user_type: 'creator' }) })
+    expect(await requireAgencyMember(makeCtx(store, makeRoute('brands.list', '/brands')))).toEqual({
+      name: 'onboarding.welcome-back',
+    })
   })
 
   it('is registered in the guards registry', () => {
-    expect(guards.requireNotEditor).toBe(requireNotEditor)
+    expect(guards.requireAgencyMember).toBe(requireAgencyMember)
   })
 })
 
@@ -599,6 +764,15 @@ describe('requireEditor', () => {
     const store = makeStore({ user: makeUser({ user_type: 'creator' }) })
     expect(await requireEditor(makeCtx(store, makeRoute('editor.jobs', '/editor/jobs')))).toEqual({
       name: 'app.dashboard',
+    })
+  })
+
+  // Walk fix A1: an editor whose membership was removed has no role; the editor workspace sends them to the no-workspace page.
+  it('sends an agency user with NO membership to the no-workspace page', async () => {
+    asRole(null)
+    const store = makeStore({ user: makeUser({ user_type: 'agency_user' }) })
+    expect(await requireEditor(makeCtx(store, makeRoute('editor.jobs', '/editor/jobs')))).toEqual({
+      name: 'workspace.none',
     })
   })
 

@@ -3484,6 +3484,11 @@
           "maxSeconds": "An fad is faide (soicindí)",
           "dueDays": "Eagráin dlite (laethanta roimh an dul beo)"
         }
+      },
+      "noWorkspace": {
+        "title": "Níl rochtain agat ar spás oibre a thuilleadh",
+        "body": "Tá deireadh le do rochtain ar an ngníomhaireacht. Má cheapann tú gur botún é seo, iarr ar an ngníomhaireacht cuireadh a thabhairt duit arís.",
+        "signOut": "Sínigh amach"
       }
     }
   },

@@ -3484,6 +3484,11 @@
           "maxSeconds": "Leghosszabb hossz (másodperc)",
           "dueDays": "Vágások határideje (nappal az indulás előtt)"
         }
+      },
+      "noWorkspace": {
+        "title": "Már nincs hozzáférése munkaterülethez",
+        "body": "Az ügynökséghez való hozzáférése megszűnt. Ha úgy gondolja, hogy ez tévedés, kérje meg az ügynökséget, hogy hívja meg újra.",
+        "signOut": "Kijelentkezés"
       }
     }
   },

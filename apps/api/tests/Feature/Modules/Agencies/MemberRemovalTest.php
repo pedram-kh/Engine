@@ -206,6 +206,33 @@ it('refused on the agency from the next request; the account and their membershi
         ->and(AgencyMembership::query()->withTrashed()->where('agency_id', $agency->id)->where('user_id', $manager->id)->first()?->trashed())->toBeTrue();
 });
 
+// PL-7.1 walk fix A1 (b): what `/me` says about a person whose ONLY agency removed them. One state per role; before the removal the
+// same `/me` names the agency and the role (the positive control), after it names neither, so the web app has nothing to draw a
+// workspace from and shows the plain no-workspace page.
+it('/me after the only membership is removed names no agency and no role (each role; control before)', function (string $role): void {
+    $agency = Agency::factory()->createOne();
+    User::factory()->agencyAdmin($agency)->createOne();
+    $member = match ($role) {
+        'agency_admin' => User::factory()->agencyAdmin($agency)->createOne(),
+        'agency_manager' => User::factory()->agencyManager($agency)->createOne(),
+        'agency_staff' => User::factory()->agencyStaff($agency)->createOne(),
+        default => User::factory()->agencyEditor($agency)->createOne(),
+    };
+
+    $before = Pl61Current::test()->actingAs($member)->getJson('/api/v1/me')->assertOk();
+    $before->assertJsonPath('data.relationships.agency_memberships.data.0.agency_id', $agency->ulid);
+    $before->assertJsonPath('data.relationships.agency_memberships.data.0.role', $role);
+
+    prRemove($agency, $member)->assertOk();
+
+    $after = Pl61Current::test()->actingAs($member)->getJson('/api/v1/me')->assertOk();
+    $after->assertJsonPath('data.relationships.agency_memberships.data', []);
+    $body = (string) $after->getContent();
+    expect($body)->not->toContain($agency->ulid);
+    expect($body)->not->toContain($agency->name);
+    expect($body)->not->toContain($role);
+})->with(['agency_admin', 'agency_manager', 'agency_staff', 'agency_editor']);
+
 // ── R-5 the mail; R-6 the audit entry ────────────────────────────────────
 
 it('one mail "Your access to <agency> has ended." in the member\'s language, never the reason', function (): void {

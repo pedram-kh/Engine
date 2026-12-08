@@ -3484,6 +3484,11 @@
           "maxSeconds": "Nejdelší délka (sekundy)",
           "dueDays": "Střihy hotové (dny před spuštěním)"
         }
+      },
+      "noWorkspace": {
+        "title": "Již nemáte přístup k žádnému pracovnímu prostoru",
+        "body": "Váš přístup k agentuře skončil. Pokud si myslíte, že jde o omyl, požádejte agenturu, aby vás znovu pozvala.",
+        "signOut": "Odhlásit se"
       }
     }
   },

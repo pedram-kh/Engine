@@ -3484,6 +3484,11 @@
           "maxSeconds": "Længste længde (sekunder)",
           "dueDays": "Redigeringer klar (dage før go-live)"
         }
+      },
+      "noWorkspace": {
+        "title": "Du har ikke længere adgang til et arbejdsområde",
+        "body": "Din adgang til bureauet er ophørt. Hvis du mener, at det er en fejl, så bed bureauet om at invitere dig igen.",
+        "signOut": "Log ud"
       }
     }
   },

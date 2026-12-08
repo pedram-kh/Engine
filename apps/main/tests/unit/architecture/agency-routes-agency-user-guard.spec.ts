@@ -126,7 +126,7 @@ describe('agency-shell routes — requireAgencyUser guard registration (Sprint 6
     ])
   })
 
-  it('PL-7.1: every agency-shell route carries requireNotEditor, after requireAgencyUser', async () => {
+  it('PL-7.1: every agency-shell route carries requireAgencyMember, after requireAgencyUser', async () => {
     const routes = await parseRoutes()
     const agencyShell = routes.filter((r) => r.layout === 'agency')
     // 35 at Part 1; 36 with the wave's Editing tab (`waves.editing`, Part 2).
@@ -134,14 +134,14 @@ describe('agency-shell routes — requireAgencyUser guard registration (Sprint 6
 
     for (const r of agencyShell) {
       const agencyUserIdx = r.guards.indexOf('requireAgencyUser')
-      const notEditorIdx = r.guards.indexOf('requireNotEditor')
+      const notEditorIdx = r.guards.indexOf('requireAgencyMember')
       expect(
         notEditorIdx,
-        `agency-shell route ${r.name} is missing requireNotEditor`,
+        `agency-shell route ${r.name} is missing requireAgencyMember`,
       ).toBeGreaterThan(-1)
       expect(
         agencyUserIdx,
-        `route ${r.name} declares requireNotEditor before requireAgencyUser`,
+        `route ${r.name} declares requireAgencyMember before requireAgencyUser`,
       ).toBeLessThan(notEditorIdx)
       expect(r.guards, `agency-shell route ${r.name} must not carry requireEditor`).not.toContain(
         'requireEditor',
@@ -170,8 +170,8 @@ describe('agency-shell routes — requireAgencyUser guard registration (Sprint 6
       expect(authIdx, `route ${r.name} declares requireEditor before requireAuth`).toBeLessThan(
         editorIdx,
       )
-      expect(r.guards, `editor route ${r.name} must not carry requireNotEditor`).not.toContain(
-        'requireNotEditor',
+      expect(r.guards, `editor route ${r.name} must not carry requireAgencyMember`).not.toContain(
+        'requireAgencyMember',
       )
     }
   })
@@ -179,7 +179,7 @@ describe('agency-shell routes — requireAgencyUser guard registration (Sprint 6
   it('PL-7.1: no route outside the two shells carries either editor guard', async () => {
     const routes = await parseRoutes()
     for (const r of routes.filter((x) => x.layout !== 'agency' && x.layout !== 'editor')) {
-      expect(r.guards, `${r.name} carries requireNotEditor`).not.toContain('requireNotEditor')
+      expect(r.guards, `${r.name} carries requireAgencyMember`).not.toContain('requireAgencyMember')
       expect(r.guards, `${r.name} carries requireEditor`).not.toContain('requireEditor')
     }
   })

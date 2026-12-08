@@ -3484,6 +3484,11 @@
           "maxSeconds": "L-itwal tul (sekondi)",
           "dueDays": "Edits dovuti (jiem qabel il-go-live)"
         }
+      },
+      "noWorkspace": {
+        "title": "M’għadx għandek aċċess għal spazju tax-xogħol",
+        "body": "L-aċċess tiegħek għall-aġenzija spiċċa. Jekk taħseb li dan huwa żball, itlob lill-aġenzija biex terġa’ tistiednek.",
+        "signOut": "Oħroġ"
       }
     }
   },

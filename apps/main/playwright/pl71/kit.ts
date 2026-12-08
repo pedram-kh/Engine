@@ -34,10 +34,20 @@ export async function signInMain(page: Page, email: string): Promise<void> {
 const DUMMY = '01HZZZZZZZZZZZZZZZZZZZZZZZ'
 
 /**
- * Every address of the agency shell (each route whose guards carry `requireNotEditor`), read from the router file itself so a new
- * agency route is covered without editing this spec. A child path is joined to its parent; every `:param` becomes a made-up ULID.
+ * Every address of the agency shell (each route whose guards carry `requireAgencyMember`, named `requireNotEditor` before the walk
+ * fix A1), read from the router file itself so a new agency route is covered without editing this spec. A child path is joined to
+ * its parent; every `:param` becomes a made-up ULID.
  */
 export function agencyAddresses(): string[] {
+  return addressesCarrying('requireAgencyMember')
+}
+
+/** Every address of the editor workspace (each route whose guards carry `requireEditor`). */
+export function editorAddresses(): string[] {
+  return addressesCarrying('requireEditor')
+}
+
+function addressesCarrying(guard: string): string[] {
   const source = readFileSync(
     fileURLToPath(new URL('../../src/modules/auth/routes.ts', import.meta.url)),
     'utf8',
@@ -51,7 +61,7 @@ export function agencyAddresses(): string[] {
     if (path.startsWith('/')) parent = path
     const end = hits[i + 1]?.index ?? source.length
     const block = source.slice(m.index ?? 0, end)
-    if (!block.includes("'requireNotEditor'")) return
+    if (!block.includes(`'${guard}'`)) return
     const full = path.startsWith('/') ? path : `${parent}/${path}`
     out.push(full.replace(/:[A-Za-z]+/g, DUMMY))
   })

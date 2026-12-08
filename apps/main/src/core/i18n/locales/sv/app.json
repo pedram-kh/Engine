@@ -3484,6 +3484,11 @@
           "maxSeconds": "Längsta längd (sekunder)",
           "dueDays": "Redigeringar klara (dagar före publicering)"
         }
+      },
+      "noWorkspace": {
+        "title": "Du har inte längre åtkomst till någon arbetsyta",
+        "body": "Din åtkomst till byrån har upphört. Om du tror att detta är ett misstag kan du be byrån att bjuda in dig igen.",
+        "signOut": "Logga ut"
       }
     }
   },

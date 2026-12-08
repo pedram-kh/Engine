@@ -102,6 +102,13 @@ export interface CreateHttpClientOptions {
    */
   onUnauthorized?: (path: string) => void
   /**
+   * PL-7.1 walk fix (A1). Optional policy hook for a refused request: called with the request path whenever a request answers
+   * 404. The main SPA uses it to notice that a person was removed from their agency while a page was open (every agency route
+   * answers a plain 404 to a non-member) and to re-check `/me`. Same contract as `onUnauthorized`: the thrown {@link ApiError} is
+   * unchanged and an exception from the hook is swallowed.
+   */
+  onNotFound?: (path: string) => void
+  /**
    * Authentication mode. Omitted (or `{ mode: 'cookie' }`) means Sanctum
    * SPA cookie auth — what both web SPAs use. `{ mode: 'bearer' }` is the
    * creator app's token auth (AH-100): `getToken` is awaited before every
@@ -230,6 +237,13 @@ export function createHttpClient(options: CreateHttpClientOptions): HttpClient {
           // Swallow callback failures: the original 401 remains the
           // surface the caller sees. A misbehaving policy hook must
           // never replace the typed ApiError with a different error.
+        }
+      }
+      if (normalized.status === 404 && options.onNotFound !== undefined) {
+        try {
+          options.onNotFound(path)
+        } catch {
+          // Swallowed, as for onUnauthorized: the 404 stays the surface the caller sees.
         }
       }
       throw normalized

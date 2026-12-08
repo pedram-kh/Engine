@@ -3484,6 +3484,11 @@
           "maxSeconds": "Pikim kestus (sekundites)",
           "dueDays": "Monteeringute tähtaeg (päeva enne avaldamist)"
         }
+      },
+      "noWorkspace": {
+        "title": "Teil ei ole enam ligipääsu ühelegi tööruumile",
+        "body": "Teie ligipääs agentuurile on lõppenud. Kui arvate, et see on viga, paluge agentuuril teid uuesti kutsuda.",
+        "signOut": "Logi välja"
       }
     }
   },

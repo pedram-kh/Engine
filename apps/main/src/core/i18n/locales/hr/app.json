@@ -3484,6 +3484,11 @@
           "maxSeconds": "Najduže trajanje (sekunde)",
           "dueDays": "Rok za montaže (dana prije objave)"
         }
+      },
+      "noWorkspace": {
+        "title": "Više nemate pristup radnom prostoru",
+        "body": "Vaš pristup agenciji je završio. Ako mislite da je riječ o pogrešci, zamolite agenciju da vas ponovno pozove.",
+        "signOut": "Odjava"
       }
     }
   },

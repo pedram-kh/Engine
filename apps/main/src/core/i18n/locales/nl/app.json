@@ -3484,6 +3484,11 @@
           "maxSeconds": "Langste lengte (seconden)",
           "dueDays": "Bewerkingen klaar (dagen voor livegang)"
         }
+      },
+      "noWorkspace": {
+        "title": "Je hebt geen toegang meer tot een werkruimte",
+        "body": "Je toegang tot het bureau is beëindigd. Denk je dat dit een vergissing is, vraag het bureau dan om je opnieuw uit te nodigen.",
+        "signOut": "Afmelden"
       }
     }
   },

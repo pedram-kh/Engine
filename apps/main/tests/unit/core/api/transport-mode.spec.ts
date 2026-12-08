@@ -55,12 +55,13 @@ afterEach(() => {
 })
 
 describe('core/api transport selection', () => {
-  it('web: passes only baseUrl + onUnauthorized (cookie mode) and never builds a token store', async () => {
+  // PL-7.1 walk fix (A1) added `onNotFound` (the membership-loss check); still no `auth` option, so the transport stays cookie mode.
+  it('web: passes only baseUrl + onUnauthorized + onNotFound (cookie mode) and never builds a token store', async () => {
     await loadCoreApi(false)
 
     expect(createHttpClient).toHaveBeenCalledTimes(1)
     const options = createHttpClient.mock.calls[0]?.[0] as Record<string, unknown>
-    expect(Object.keys(options).sort()).toEqual(['baseUrl', 'onUnauthorized'])
+    expect(Object.keys(options).sort()).toEqual(['baseUrl', 'onNotFound', 'onUnauthorized'])
     expect(nativeTokenStore).not.toHaveBeenCalled()
   })
 

@@ -3484,6 +3484,11 @@
           "maxSeconds": "Garākais garums (sekundēs)",
           "dueDays": "Montāžu termiņš (dienas pirms publicēšanas)"
         }
+      },
+      "noWorkspace": {
+        "title": "Jums vairs nav piekļuves darba telpai",
+        "body": "Jūsu piekļuve aģentūrai ir beigusies. Ja domājat, ka tā ir kļūda, lūdziet aģentūrai jūs uzaicināt vēlreiz.",
+        "signOut": "Izrakstīties"
       }
     }
   },

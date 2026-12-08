@@ -80,7 +80,29 @@ export async function requireAuth(ctx: GuardContext): Promise<GuardResult> {
     }
   }
 
+  // PL-7.1 walk fix (A1, Pedram's ruling 2026-12-08): a signed-in person with no workspace (no live agency membership, not a
+  // creator) gets the one plain "no workspace" page on every address that needs a sign-in, before any other guard can draw a
+  // layout or fetch anything (the agency shell, the editor shell, the two-step set-up of the agency pages).
+  if (to.name !== 'workspace.none' && hasNoWorkspace(store)) {
+    return { name: 'workspace.none' }
+  }
+
   return null
+}
+
+/**
+ * PL-7.1 walk fix (A1). True for a signed-in person who has no workspace: no live agency membership (`/me` lists accepted,
+ * not-removed memberships only, `UserResource::agencyMembershipsData`) and no creator account (a creator's home is their own
+ * dashboard, reached through `requireAgencyUser`). A member whose last membership was removed is exactly this person.
+ */
+export function hasNoWorkspace(store: AuthStore): boolean {
+  if (store.user === null) {
+    return false
+  }
+  if (store.user.attributes.user_type === 'creator') {
+    return false
+  }
+  return useAgencyStore().memberships.length === 0
 }
 
 /**
@@ -96,9 +118,24 @@ export async function requireAuth(ctx: GuardContext): Promise<GuardResult> {
  * "not signed in" and let the page render.
  */
 export async function requireGuest(ctx: GuardContext): Promise<GuardResult> {
-  const { store } = ctx
+  const { store, to } = ctx
 
   if (store.user !== null) {
+    // PL-7.1 walk fix (A2): the team-invitation mail links to `/agency/sign-in?token=&agency=` (AH-086b). A person who is already
+    // signed in (for example a removed member on the no-workspace page, invited again) was sent home here and the invitation never
+    // opened. They now go on to the invitation page with both values forwarded unchanged, the same hand-over the sign-in page makes
+    // after a sign-in (`SignInPage.vue`, AH-086b); the page itself checks the token and the e-mail address.
+    const token = to.query.token
+    const agency = to.query.agency
+    if (
+      to.name === 'auth.agency-sign-in' &&
+      typeof token === 'string' &&
+      token !== '' &&
+      typeof agency === 'string' &&
+      agency !== ''
+    ) {
+      return { name: 'accept-invitation', query: { token, agency } }
+    }
     return { name: 'app.dashboard' }
   }
 
@@ -352,20 +389,29 @@ export async function requireAccountDeletionEnabled(ctx: GuardContext): Promise<
 }
 
 /**
- * PL-7.1 (plan §3 "Web") — the editor wall on the web side. An `agency_editor` belongs to one agency and works only in the editor
- * workspace (`layout: 'editor'`); every agency-shell route carries this guard, after `requireAuth` and `requireAgencyUser`.
+ * PL-7.1 — the agency-shell gate, on every `layout: 'agency'` route after `requireAuth` and `requireAgencyUser`. It lets a person in
+ * only with an ACTIVE agency membership whose role is not editor (walk fix A1, Pedram's ruling 2026-12-08: the gate requires a
+ * membership, it is not "not an editor"; before the fix a person with no membership at all passed it and saw the agency shell).
  *
- *   - An editor at `/` (the agency home) lands on My jobs: that is the editor's home, after sign-in too (sign-in goes to `/`).
- *   - An editor at any other agency address sees the plain "not available" page. Nothing of the agency page is fetched or drawn:
- *     the guard runs before the page component loads.
- *   - Everyone else falls through unchanged (admin, manager, staff, a creator with a membership).
+ *   - No active membership: the plain "no workspace" page (a creator with none goes to their own home instead).
+ *   - An editor at `/` (the agency home, where sign-in lands) goes to My jobs; at any other agency address, the plain
+ *     "not available" page. Nothing of the agency page is fetched or drawn: the guard runs before the page component loads.
+ *   - Admin, manager and staff (and a creator with a membership) pass unchanged.
  *
- * The API refuses an editor on every agency route on its own (`EditorWall`, the route sweep); this guard keeps the agency chrome
- * from ever rendering for an editor. Pinned onto every agency-shell route by `agency-routes-agency-user-guard.spec.ts`.
+ * The API refuses on its own (`tenancy.agency` reads the live membership on every request; `EditorWall`); this guard keeps the
+ * agency chrome from ever rendering for someone it does not belong to. Pinned onto every agency-shell route by
+ * `agency-routes-agency-user-guard.spec.ts`.
  */
-export async function requireNotEditor(ctx: GuardContext): Promise<GuardResult> {
+export async function requireAgencyMember(ctx: GuardContext): Promise<GuardResult> {
   const agencyStore = useAgencyStore()
-  if (agencyStore.currentRole !== 'agency_editor') {
+  const role = agencyStore.currentRole
+  if (role === null) {
+    if (ctx.store.user?.attributes.user_type === 'creator') {
+      return { name: 'onboarding.welcome-back' }
+    }
+    return { name: 'workspace.none' }
+  }
+  if (role !== 'agency_editor') {
     return null
   }
   if (ctx.to.name === 'app.dashboard') {
@@ -375,9 +421,9 @@ export async function requireNotEditor(ctx: GuardContext): Promise<GuardResult> 
 }
 
 /**
- * PL-7.1 — the editor workspace is for editors only. Anyone else (admin, manager, staff, a creator) goes to the agency home, which
- * sends a creator on to their own home through `requireAgencyUser`. Pinned onto every `layout: 'editor'` route by the architecture
- * test, after `requireAuth`.
+ * PL-7.1 — the editor workspace needs an ACTIVE editor membership (walk fix A1). A person with no workspace gets the plain
+ * "no workspace" page; anyone else (admin, manager, staff, a creator) goes to the agency home, which sends a creator on to their
+ * own home through `requireAgencyUser`. Pinned onto every `layout: 'editor'` route by the architecture test, after `requireAuth`.
  */
 export async function requireEditor(ctx: GuardContext): Promise<GuardResult> {
   if (ctx.store.user === null) {
@@ -386,6 +432,26 @@ export async function requireEditor(ctx: GuardContext): Promise<GuardResult> {
   const agencyStore = useAgencyStore()
   if (agencyStore.currentRole === 'agency_editor') {
     return null
+  }
+  if (hasNoWorkspace(ctx.store)) {
+    return { name: 'workspace.none' }
+  }
+  return { name: 'app.dashboard' }
+}
+
+/**
+ * PL-7.1 walk fix (A1) — the "no workspace" page is only for a person with no workspace. Anyone who has one (a member again after
+ * a new invitation, a creator) is sent to their home, so the page never sticks after access returns.
+ */
+export async function requireNoWorkspace(ctx: GuardContext): Promise<GuardResult> {
+  if (ctx.store.user === null) {
+    return { name: 'auth.sign-in' }
+  }
+  if (hasNoWorkspace(ctx.store)) {
+    return null
+  }
+  if (ctx.store.user.attributes.user_type === 'creator') {
+    return { name: 'onboarding.welcome-back' }
   }
   return { name: 'app.dashboard' }
 }
@@ -399,8 +465,9 @@ export const guards: Record<
   | 'requireOnboardingAccess'
   | 'requireAgencyUser'
   | 'requireAccountDeletionEnabled'
-  | 'requireNotEditor'
-  | 'requireEditor',
+  | 'requireAgencyMember'
+  | 'requireEditor'
+  | 'requireNoWorkspace',
   (ctx: GuardContext) => Promise<GuardResult>
 > = {
   requireAuth,
@@ -411,6 +478,7 @@ export const guards: Record<
   requireOnboardingAccess,
   requireAgencyUser,
   requireAccountDeletionEnabled,
-  requireNotEditor,
+  requireAgencyMember,
   requireEditor,
+  requireNoWorkspace,
 }

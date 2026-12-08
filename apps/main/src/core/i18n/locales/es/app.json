@@ -3484,6 +3484,11 @@
           "maxSeconds": "Duración máxima (segundos)",
           "dueDays": "Ediciones a entregar (días antes del lanzamiento)"
         }
+      },
+      "noWorkspace": {
+        "title": "Ya no tienes acceso a ningún espacio de trabajo",
+        "body": "Tu acceso a la agencia ha finalizado. Si crees que es un error, pide a la agencia que te invite de nuevo.",
+        "signOut": "Cerrar sesión"
       }
     }
   },

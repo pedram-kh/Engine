@@ -93,18 +93,19 @@ describe('agency routes — MFA guard registration (Sprint 3 Chunk 4 sub-step 5)
     expect(target, 'agency-users.list route record not found in routes.ts').toBeDefined()
   })
 
-  it('chains requireAuth → requireAgencyUser → requireNotEditor → requireMfaUnlessExempt → requireAgencyAdmin in that exact order', async () => {
+  it('chains requireAuth → requireAgencyUser → requireAgencyMember → requireMfaUnlessExempt → requireAgencyAdmin in that exact order', async () => {
     const routes = await parseRoutes()
     const target = routes.find((r) => r.name === 'agency-users.list')
     // Sprint 6 Chunk 1 (D-7) inserted `requireAgencyUser` second — after auth
     // resolves a user, a creator is bounced before the MFA/admin checks can
     // leak anything about the page. The MFA → admin tail order is unchanged;
-    // AH-087 only swapped which MFA guard occupies that slot. PL-7.1 inserted `requireNotEditor` third: a video editor is sent to
-    // "not available" before any MFA prompt for a page that is never theirs.
+    // AH-087 only swapped which MFA guard occupies that slot. PL-7.1 inserted the agency-member gate third (named
+    // `requireNotEditor` until the walk fix A1 renamed it `requireAgencyMember`): a video editor is sent to "not available", and a
+    // person with no membership to the no-workspace page, before any MFA prompt for a page that is never theirs.
     expect(target?.guards).toEqual([
       'requireAuth',
       'requireAgencyUser',
-      'requireNotEditor',
+      'requireAgencyMember',
       'requireMfaUnlessExempt',
       'requireAgencyAdmin',
     ])

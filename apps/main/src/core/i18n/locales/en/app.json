@@ -3484,6 +3484,11 @@
           "maxSeconds": "Longest length (seconds)",
           "dueDays": "Edits due (days before go-live)"
         }
+      },
+      "noWorkspace": {
+        "title": "You no longer have access to a workspace",
+        "body": "Your access to the agency has ended. If you think this is a mistake, ask the agency to invite you again.",
+        "signOut": "Sign out"
       }
     }
   },

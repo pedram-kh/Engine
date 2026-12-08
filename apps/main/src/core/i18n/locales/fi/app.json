@@ -3484,6 +3484,11 @@
           "maxSeconds": "Pisin kesto (sekuntia)",
           "dueDays": "Editoinnit erääntyvät (päivää ennen julkaisua)"
         }
+      },
+      "noWorkspace": {
+        "title": "Sinulla ei ole enää pääsyä työtilaan",
+        "body": "Pääsysi toimistoon on päättynyt. Jos uskot tämän olevan virhe, pyydä toimistoa kutsumaan sinut uudelleen.",
+        "signOut": "Kirjaudu ulos"
       }
     }
   },

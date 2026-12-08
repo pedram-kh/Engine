@@ -3484,6 +3484,11 @@
           "maxSeconds": "Längste Länge (Sekunden)",
           "dueDays": "Schnitte fällig (Tage vor Veröffentlichung)"
         }
+      },
+      "noWorkspace": {
+        "title": "Sie haben keinen Zugang mehr zu einem Arbeitsbereich",
+        "body": "Ihr Zugang zur Agentur wurde beendet. Wenn Sie glauben, dass dies ein Fehler ist, bitten Sie die Agentur, Sie erneut einzuladen.",
+        "signOut": "Abmelden"
       }
     }
   },

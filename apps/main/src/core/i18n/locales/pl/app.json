@@ -3484,6 +3484,11 @@
           "maxSeconds": "Najdłuższa długość (sekundy)",
           "dueDays": "Termin montaży (dni przed publikacją)"
         }
+      },
+      "noWorkspace": {
+        "title": "Nie masz już dostępu do żadnego obszaru roboczego",
+        "body": "Twój dostęp do agencji wygasł. Jeśli uważasz, że to pomyłka, poproś agencję o ponowne zaproszenie.",
+        "signOut": "Wyloguj się"
       }
     }
   },

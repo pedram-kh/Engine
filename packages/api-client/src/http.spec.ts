@@ -413,6 +413,83 @@ describe('createHttpClient', () => {
     })
   })
 
+  // PL-7.1 walk fix (A1): the 404 hook the main SPA uses to notice a removal while a page is open.
+  describe('onNotFound callback', () => {
+    it('fires on a 404 response with the original request path, and the ApiError still reaches the caller', async () => {
+      const seen: string[] = []
+      const instance = axios.create({ withCredentials: true })
+      const mock = new MockAdapter(instance)
+      const http = createHttpClient({
+        baseUrl: BASE_URL,
+        axiosInstance: instance,
+        onNotFound: (p) => seen.push(p),
+      })
+      mock.onGet(`${BASE_URL}/agencies/01HQ/brands`).reply(404, {
+        errors: [{ status: '404', code: 'not_found' }],
+      })
+
+      await expect(http.get('/agencies/01HQ/brands')).rejects.toMatchObject({ status: 404 })
+      expect(seen).toEqual(['/agencies/01HQ/brands'])
+
+      mock.restore()
+    })
+
+    it('does not fire on a 403 (one status per case; the 404 case above is the positive control)', async () => {
+      const seen: string[] = []
+      const instance = axios.create({ withCredentials: true })
+      const mock = new MockAdapter(instance)
+      const http = createHttpClient({
+        baseUrl: BASE_URL,
+        axiosInstance: instance,
+        onNotFound: (p) => seen.push(p),
+      })
+      mock.onGet(`${BASE_URL}/agencies/01HQ/brands`).reply(403, {
+        errors: [{ status: '403', code: 'forbidden' }],
+      })
+
+      await expect(http.get('/agencies/01HQ/brands')).rejects.toMatchObject({ status: 403 })
+      expect(seen).toHaveLength(0)
+
+      mock.restore()
+    })
+
+    it('does not fire on a success', async () => {
+      const seen: string[] = []
+      const instance = axios.create({ withCredentials: true })
+      const mock = new MockAdapter(instance)
+      const http = createHttpClient({
+        baseUrl: BASE_URL,
+        axiosInstance: instance,
+        onNotFound: (p) => seen.push(p),
+      })
+      mock.onGet(`${BASE_URL}/agencies/01HQ/brands`).reply(200, { data: [] })
+
+      await expect(http.get('/agencies/01HQ/brands')).resolves.toEqual({ data: [] })
+      expect(seen).toHaveLength(0)
+
+      mock.restore()
+    })
+
+    it('still throws the ApiError when the callback itself throws', async () => {
+      const instance = axios.create({ withCredentials: true })
+      const mock = new MockAdapter(instance)
+      const http = createHttpClient({
+        baseUrl: BASE_URL,
+        axiosInstance: instance,
+        onNotFound: () => {
+          throw new Error('policy hook exploded')
+        },
+      })
+      mock.onGet(`${BASE_URL}/agencies/01HQ/brands`).reply(404, {
+        errors: [{ status: '404', code: 'not_found' }],
+      })
+
+      await expect(http.get('/agencies/01HQ/brands')).rejects.toBeInstanceOf(ApiError)
+
+      mock.restore()
+    })
+  })
+
   describe('onUnauthorized callback', () => {
     it('fires on a 401 response with the original request path', async () => {
       const seen: string[] = []

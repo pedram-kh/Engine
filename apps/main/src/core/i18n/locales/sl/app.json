@@ -3484,6 +3484,11 @@
           "maxSeconds": "Najdaljša dolžina (sekunde)",
           "dueDays": "Urejanja so na vrsti (dni pred objavo)"
         }
+      },
+      "noWorkspace": {
+        "title": "Nimate več dostopa do delovnega prostora",
+        "body": "Vaš dostop do agencije je potekel. Če mislite, da gre za napako, prosite agencijo, naj vas ponovno povabi.",
+        "signOut": "Odjava"
       }
     }
   },

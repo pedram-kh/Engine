@@ -3484,6 +3484,11 @@
           "maxSeconds": "Durata maximă (secunde)",
           "dueDays": "Editări scadente (zile înainte de publicare)"
         }
+      },
+      "noWorkspace": {
+        "title": "Nu mai aveți acces la un spațiu de lucru",
+        "body": "Accesul dvs. la agenție s-a încheiat. Dacă credeți că este o greșeală, cereți agenției să vă invite din nou.",
+        "signOut": "Deconectare"
       }
     }
   },

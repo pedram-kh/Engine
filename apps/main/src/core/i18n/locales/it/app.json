@@ -3484,6 +3484,11 @@
           "maxSeconds": "Durata massima (secondi)",
           "dueDays": "Montaggi in scadenza (giorni prima della pubblicazione)"
         }
+      },
+      "noWorkspace": {
+        "title": "Non hai più accesso a uno spazio di lavoro",
+        "body": "Il tuo accesso all’agenzia è terminato. Se pensi che si tratti di un errore, chiedi all’agenzia di invitarti di nuovo.",
+        "signOut": "Esci"
       }
     }
   },
