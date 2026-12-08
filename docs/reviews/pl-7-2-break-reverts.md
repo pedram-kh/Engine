@@ -57,3 +57,14 @@ make a second first read harmless even without the lock. Each layer alone is not
 P3b). This is defence in depth, not a gate without a test, and is recorded as "not proven" in the review.
 
 After every gate: the file restored, `git diff --quiet` clean, the test green again (P1: 11 passed, 205 assertions on each server).
+
+# Stage 2 (2026-12-08): screen gates
+
+Each gate was broken in the working tree, the named Vitest file run, the result read, the file restored, `git status` read (clean on
+that file), and the editing folder run again: **134 passed** after the three. Code at the working tree that became `c5a2486e`.
+
+| #   | Gate broken                             | How                                                                    | Test file                                    | What went red                                                                    |
+| --- | --------------------------------------- | ---------------------------------------------------------------------- | -------------------------------------------- | -------------------------------------------------------------------------------- |
+| S1  | Submit only when every ad has a version | `adView.ts` `submitBlock`: the missing list counted only above 999 ads | `adView.spec.ts`, `EditorUploadPage.spec.ts` | 2: the missing-ads rule; "Submit: disabled with the reason"                      |
+| S2  | The upload lock after submit            | `EditorUploadPage.vue`: `:can-upload="true"` on every card             | `EditorUploadPage.spec.ts`                   | 3: submit then read only; in review is locked; a job that is not yours is locked |
+| S3  | The thumbnail fallback                  | `AdThumb.vue`: `@error="broken = false"`                               | `WaveDeliverablesPage.spec.ts`               | 1: a thumbnail that fails to load falls back to the placeholder                  |
