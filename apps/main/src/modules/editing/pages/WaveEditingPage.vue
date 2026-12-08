@@ -151,46 +151,49 @@ onMounted(async () => {
       >
         {{ t('app.editing.agency.noJobs') }}
       </p>
-      <table v-else class="agency-panel__table" data-test="wave-editing-jobs-table">
-        <thead>
-          <tr>
-            <th>{{ t('app.editing.jobs.col.job') }}</th>
-            <th>{{ t('app.editing.jobs.col.stage') }}</th>
-            <th>{{ t('app.editing.agency.editor') }}</th>
-            <th>{{ t('app.editing.jobs.col.due') }}</th>
-            <th />
-          </tr>
-        </thead>
-        <tbody>
-          <tr v-for="j in jobs" :key="j.id" :data-test="`wave-editing-job-${j.id}`">
-            <td>
-              <div class="font-weight-medium">{{ jobName(j) }}</div>
-              <div class="text-caption text-medium-emphasis">
-                {{ j.creator.market?.name ?? '' }}
-              </div>
-            </td>
-            <td><EditingJobPill :job="j" /></td>
-            <td :data-test="`wave-editing-job-editor-${j.id}`">
-              {{
-                j.editor?.name ??
-                (j.in_pool ? t('app.editing.agency.inPool') : t('app.editing.agency.noEditor'))
-              }}
-            </td>
-            <td>{{ formatDay(j.due_on, locale) ?? '—' }}</td>
-            <td class="text-right">
-              <v-btn
-                size="small"
-                variant="outlined"
-                class="text-none"
-                :data-test="`wave-editing-open-${j.id}`"
-                @click="openJob = j.id"
-              >
-                {{ canManage ? t('app.editing.agency.manage') : t('app.editing.agency.view') }}
-              </v-btn>
-            </td>
-          </tr>
-        </tbody>
-      </table>
+      <!-- Part B (390): the table scrolls inside its card instead of pushing the page sideways. -->
+      <div v-else class="wave-editing__tablewrap" data-test="wave-editing-jobs-scroll">
+        <table class="agency-panel__table" data-test="wave-editing-jobs-table">
+          <thead>
+            <tr>
+              <th>{{ t('app.editing.jobs.col.job') }}</th>
+              <th>{{ t('app.editing.jobs.col.stage') }}</th>
+              <th>{{ t('app.editing.agency.editor') }}</th>
+              <th>{{ t('app.editing.jobs.col.due') }}</th>
+              <th />
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="j in jobs" :key="j.id" :data-test="`wave-editing-job-${j.id}`">
+              <td>
+                <div class="font-weight-medium">{{ jobName(j) }}</div>
+                <div class="text-caption text-medium-emphasis">
+                  {{ j.creator.market?.name ?? '' }}
+                </div>
+              </td>
+              <td><EditingJobPill :job="j" /></td>
+              <td :data-test="`wave-editing-job-editor-${j.id}`">
+                {{
+                  j.editor?.name ??
+                  (j.in_pool ? t('app.editing.agency.inPool') : t('app.editing.agency.noEditor'))
+                }}
+              </td>
+              <td>{{ formatDay(j.due_on, locale) ?? '—' }}</td>
+              <td class="text-right">
+                <v-btn
+                  size="small"
+                  variant="outlined"
+                  class="text-none"
+                  :data-test="`wave-editing-open-${j.id}`"
+                  @click="openJob = j.id"
+                >
+                  {{ canManage ? t('app.editing.agency.manage') : t('app.editing.agency.view') }}
+                </v-btn>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </section>
 
     <WaveEditingSpecCard
@@ -219,3 +222,10 @@ onMounted(async () => {
     </v-dialog>
   </div>
 </template>
+
+<style scoped>
+.wave-editing__tablewrap {
+  overflow-x: auto;
+  max-width: 100%;
+}
+</style>

@@ -110,6 +110,15 @@ describe('WaveEditingPage', () => {
     expect(wrapper.find('[data-test="wave-editing-spec"]').exists()).toBe(true)
   })
 
+  it('the jobs table scrolls inside its card, so a phone page is not pushed sideways (Part B, 390)', async () => {
+    const { wrapper } = await mountEditing(WaveEditingPage, { role: 'agency_manager', path: PATH })
+    expect(
+      wrapper
+        .find('[data-test="wave-editing-jobs-scroll"] [data-test="wave-editing-jobs-table"]')
+        .exists(),
+    ).toBe(true)
+  })
+
   it('asks for the active editors only, for admin and manager', async () => {
     await mountEditing(WaveEditingPage, { role: 'agency_admin', path: PATH })
     expect(membersApi.list).toHaveBeenCalledWith(
