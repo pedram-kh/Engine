@@ -885,3 +885,24 @@ four comparisons (dark and light, desktop and mobile) until it is recorded.
 **Local note.** The Mac restarted during this work. The PL-7.1 databases live in memory, so they were empty afterwards and were made
 again: `pl71_walk` and `pl71_e2e` on `pl71-pg18`, and `pl71_e2e` migrated once. With an empty database, Playwright's API start
 check fails, because the API starts before the global setup has made any tables.
+
+## Addendum, 2026-12-08: the no-workspace page on the walk list (Pedram's ruling)
+
+**Ruling:** no single-page record option. A page on the "new since the recorded pictures" list needs either its flag-off proof
+or, for a page with no flag, a proof that no person the recorded walks use can reach it.
+
+**Where the rule is written:** the header of `apps/main/tools/walk/new-routes.mjs`, dated, as Pedram's ruling. That header is the
+only place the list's rule was written down. WORKING-PROCESS does not describe the list.
+
+**What was built:**
+
+- `workspace.none` is on the list with the "no reach" proof, `tests/unit/architecture/walk-no-reach.spec.ts`.
+- The proof reads the walk tool and checks that it opens pages only as an agency admin, a creator or nobody signed in. The admin and
+  the creator are built the way the walk harness builds them.
+- For each of the three, the real guard chain sends them away from `/no-workspace`: the admin to the dashboard, the creator to their
+  own home, the signed-out visitor to sign-in.
+- The positive control: a person with no workspace is shown the page.
+- `walk-new-routes.spec.ts` now requires exactly one proof per entry, and refuses an entry with both or with none.
+
+**Tests:** both files and the guard tests, 141 passed. Break-revert NR-1 is in the break-reverts file. Tech-debt row 147 records
+that the page has no picture. The recorded pictures are unchanged.

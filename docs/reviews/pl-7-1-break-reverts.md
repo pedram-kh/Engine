@@ -184,3 +184,4 @@ claim, not the return. B1 and B6 cover the return.
 | W-N1  | Every "new since the pictures" entry names a real flag-off test | one editor entry's `flagOffTest` text changed              | walk-new-routes.spec.ts: 4 failed, 30 passed                            | 34 passed |
 | AVA-1 | The walk has a second admin in agency A (ruling 3)              | `Pl71WalkSeeder`: Ava's account is not made                | Pl71WalkSeederTest.php: 3 failed, 2 passed                              | 5 passed  |
 | E-AVA | A removed admin sees the no-workspace page (ruling 3)           | the spec skips Ava's removal                               | pl71-noworkspace.spec.ts (admin): 1 failed, no-workspace page not found | 1 passed  |
+| NR-1  | No recorded walk person reaches the no-workspace page (ruling)  | `requireNoWorkspace`: a creator stays on the page          | walk-no-reach.spec.ts: 1 failed (creator), 4 passed                     | 5 passed  |
