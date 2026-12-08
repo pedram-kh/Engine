@@ -62,6 +62,8 @@ echo 'IDS='.json_encode([
     'filipJob' => $job('filip@pl32-walk.local'),
     'brand' => \\Illuminate\\Support\\Facades\\DB::table('brands')->where('id', $wave->brand_id)->value('ulid'),
     'wave' => $wave->ulid,
+    'campaign' => \\Illuminate\\Support\\Facades\\DB::table('campaigns')
+        ->where('id', \\Illuminate\\Support\\Facades\\DB::table('waves')->where('ulid', $wave->ulid)->value('campaign_id'))->value('ulid'),
 ]).PHP_EOL;
 `,
   )

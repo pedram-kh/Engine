@@ -1,11 +1,11 @@
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 
-import type { Page, Route } from '@playwright/test'
+import type { Locator, Page, Route } from '@playwright/test'
 
 import { expect, test } from '../fixtures/test'
 import { neutralizeThrottle, restoreThrottle } from '../fixtures/test-helpers'
-import { EDNA, ELI, MANAGER, signInAgency, signInMain } from '../pl71/kit'
+import { ADA, EDNA, ELI, MANAGER, signInAgency, signInMain } from '../pl71/kit'
 
 /**
  * PL-7.2 — final ads in a real browser, against the real API, a real object store (MinIO) and the seeded walk world (`pl72_e2e`):
@@ -15,6 +15,12 @@ import { EDNA, ELI, MANAGER, signInAgency, signInMain } from '../pl71/kit'
  *   - the agency (Max, manager) sees the wave's deliverables with Hana's 3/3 and nothing to change; the editor's deliverables say
  *     read only;
  *   - Eli (editor of another job) is refused Hana's upload page, and opens his own job's page (control).
+ * Walk fixes:
+ *   - B2: two sessions. Ada's board stays open (no reload) while Edna gives back Hana's job: the card leaves In edits by the
+ *     board's own refresh; Edna claims it again and the card comes back to In edits, again without a reload;
+ *   - B1: the questions panel opens its tall side panel and closes it, on the editor's job page and in the agency's Manage
+ *     dialog, and both sides show the same thread;
+ *   - B3: the editor's deliverables answer holds only the editor's own jobs, with the wave's totals; the agency's holds all (control).
  * Run ALONE: `pnpm exec playwright test --config playwright.pl72.config.ts playwright/pl72/pl72-ads.spec.ts`.
  */
 
@@ -24,6 +30,7 @@ interface Ids {
   filipJob: string
   brand: string
   wave: string
+  campaign: string
 }
 const ids = (): Ids => JSON.parse(readFileSync('/tmp/pl72/ids.json', 'utf8')) as Ids
 const MEDIA = fileURLToPath(new URL('../../../api/database/seeders/walk-media/', import.meta.url))
@@ -57,6 +64,52 @@ async function uploaded(page: Page, adId: string, versions: number): Promise<voi
   await expect(card.locator(T0('ad-version-play-'))).toHaveCount(versions, { timeout: 90_000 })
   await expect(page.locator(T(`ad-progress-${adId}`))).toHaveCount(0, { timeout: 90_000 })
 }
+
+/** The board's column with this name (exact), on the campaign page's Board tab. */
+function column(page: Page, name: string): Locator {
+  return page.locator('.board-column').filter({
+    has: page.locator('[data-test^="board-column-name-"]', {
+      hasText: new RegExp(`^\\s*${name.replace(/[/]/g, '\\/')}\\s*$`),
+    }),
+  })
+}
+
+test('walk fix B2: with the board open, a give-back and a claim move Hana’s card without a reload', async ({
+  page,
+  browser,
+}) => {
+  test.setTimeout(180_000)
+  const { hanaJob, campaign } = ids()
+  const board = await (await browser.newContext()).newPage()
+  await signInAgency(board, ADA)
+  await board.goto(`/campaigns/${campaign}`)
+  await board.locator(T('tab-board')).click()
+  await expect(board.locator(T('board-view'))).toBeVisible()
+  const hanaIn = (name: string): Locator =>
+    column(board, name).locator(T0('board-card-name-'), { hasText: 'Hana Horváthová' })
+  await expect(hanaIn('In edits')).toHaveCount(1, { timeout: 30_000 })
+  // the board is never reloaded from here on: a navigation would make this check meaningless
+  let navigations = 0
+  board.on('framenavigated', (f) => {
+    if (f === board.mainFrame()) navigations++
+  })
+
+  await signInMain(page, EDNA)
+  await page.goto(`/editor/jobs/${hanaJob}`)
+  await page.locator(T('editor-job-release')).click()
+  await expect(page).toHaveURL(/\/editor\/jobs$/)
+  // the board's own refresh (every 30 s) brings the move
+  await expect(hanaIn('Submitted / in review')).toHaveCount(1, { timeout: 45_000 })
+  await expect(hanaIn('In edits')).toHaveCount(0)
+
+  await page.goto('/editor/pool')
+  await page.locator(T(`editing-claim-${hanaJob}`)).click()
+  await expect(page).toHaveURL(new RegExp(`/editor/jobs/${hanaJob}$`))
+  await expect(hanaIn('In edits')).toHaveCount(1, { timeout: 45_000 })
+  await expect(hanaIn('Submitted / in review')).toHaveCount(0)
+  expect(navigations).toBe(0)
+  await board.context().close()
+})
 
 test('an editor uploads with a dropped connection and Resume, gets a thumbnail, a second version, and submits; then it is locked', async ({
   page,
@@ -156,4 +209,89 @@ test('an editor of another job is refused the upload page; his own job opens (co
   await page.goto(`/editor/jobs/${hanaJob}/upload`)
   await expect(page.locator(T('editor-upload-missing'))).toBeVisible({ timeout: 30_000 })
   await expect(page.locator(T0('ad-card-'))).toHaveCount(0)
+})
+
+test('walk fix B1: the questions panel opens and closes its side panel on both sides, with the same thread', async ({
+  page,
+  browser,
+}) => {
+  const { filipJob, brand, wave } = ids()
+  const text = `B1 e2e ${Date.now()}`
+  await signInMain(page, EDNA)
+  await page.goto(`/editor/jobs/${filipJob}`)
+  const panel = page.locator(T('questions-panel'))
+  await expect(panel.locator(T('notes-chip'))).toHaveText('Shared with the agency', {
+    timeout: 30_000,
+  })
+  await panel.locator('textarea').first().fill(text)
+  await panel.locator(T('editing-thread-send')).click()
+  await expect(panel.getByText(text)).toBeVisible()
+  await panel.locator(T('notes-expand')).click()
+  const sheet = page.locator(T('questions-sheet'))
+  await expect(sheet.getByText(text)).toBeVisible()
+  await sheet.locator(T('notes-sheet-toggle')).click()
+  await expect(sheet).toHaveCount(0)
+  await expect(panel.getByText(text)).toBeVisible()
+
+  const agency = await (await browser.newContext()).newPage()
+  await signInAgency(agency, ADA)
+  await agency.goto(`/brands/${brand}/waves/${wave}/editing`)
+  await agency.locator(T(`wave-editing-open-${filipJob}`)).click()
+  const dialogPanel = agency.locator(`${T('editing-job-panel')} ${T('questions-panel')}`)
+  await expect(dialogPanel.locator(T('notes-chip'))).toHaveText('Shared with the editor', {
+    timeout: 30_000,
+  })
+  await expect(dialogPanel.getByText(text)).toBeVisible()
+  await dialogPanel.locator(T('notes-expand')).click()
+  const agencySheet = agency.locator(T('questions-sheet'))
+  await expect(agencySheet.getByText(text)).toBeVisible()
+  // the side panel is the window's height, not held inside the dialog
+  const box = await agencySheet.boundingBox()
+  const winH = await agency.evaluate(() => window.innerHeight)
+  expect(box?.height ?? 0).toBeGreaterThanOrEqual(winH - 70)
+  await agency.keyboard.press('Escape')
+  await expect(agencySheet).toHaveCount(0)
+  await expect(agency.locator(T('editing-job-panel'))).toBeVisible()
+  await agency.context().close()
+})
+
+test('walk fix B3: an editor’s deliverables answer holds only their own jobs; the agency’s holds every job (control)', async ({
+  page,
+  browser,
+}) => {
+  const { brand, wave } = ids()
+  type Answer = {
+    data: {
+      creators: { creator: { name: string }; jobs: { editor: { name: string } | null }[] }[]
+      counts: { jobs: number; creators: number }
+    }
+  }
+  const editorsIn = (a: Answer): string[] => [
+    ...new Set(a.data.creators.flatMap((g) => g.jobs.map((j) => j.editor?.name ?? 'none'))),
+  ]
+  const deliverables = (p: Page): Promise<Answer> =>
+    p
+      .waitForResponse((r) =>
+        /\/editing\/waves\/[^/]+\/deliverables$/.test(new URL(r.url()).pathname),
+      )
+      .then((r) => r.json() as Promise<Answer>)
+
+  await signInMain(page, EDNA)
+  const mine = deliverables(page)
+  await page.goto('/editor/deliverables')
+  const edna = await mine
+  expect(editorsIn(edna)).toEqual(['Edna Editor'])
+  const ednaJobs = edna.data.creators.reduce((n, g) => n + g.jobs.length, 0)
+  // the wave's totals stay whole (numbers only)
+  expect(edna.data.counts.jobs).toBeGreaterThan(ednaJobs)
+  expect(edna.data.counts.creators).toBeGreaterThan(edna.data.creators.length)
+
+  const agency = await (await browser.newContext()).newPage()
+  await signInAgency(agency, ADA)
+  const all = deliverables(agency)
+  await agency.goto(`/brands/${brand}/waves/${wave}/deliverables`)
+  const every = await all
+  expect(editorsIn(every)).toEqual(expect.arrayContaining(['Edna Editor', 'Eli Editor']))
+  expect(every.data.creators.reduce((n, g) => n + g.jobs.length, 0)).toBe(every.data.counts.jobs)
+  await agency.context().close()
 })
