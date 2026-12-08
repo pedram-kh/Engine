@@ -3436,7 +3436,10 @@
         "remove": "Verwijderen",
         "label": "Je vraag",
         "send": "Versturen",
-        "claimFirst": "Begin met het bewerken van deze opdracht om een vraag te stellen."
+        "claimFirst": "Begin met het bewerken van deze opdracht om een vraag te stellen.",
+        "titleCount": "Vragen ({count})",
+        "sharedWithEditor": "Gedeeld met de editor",
+        "sharedWithAgency": "Gedeeld met het bureau"
       },
       "settings": {
         "title": "Instellingen",

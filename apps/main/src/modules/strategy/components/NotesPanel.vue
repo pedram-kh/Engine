@@ -11,9 +11,17 @@ import type { NoteStep } from '../api/strategy.api'
 import NotesThread from './NotesThread.vue'
 
 const props = defineProps<{
-  step: NoteStep
-  market: string | null
+  /** The strategy step and market whose notes the panel shows; left out when a host fills the panel through its slot. */
+  step?: NoteStep
+  market?: string | null
   expanded?: boolean
+  /**
+   * PL-7.2 walk fix B1: another thread in this same panel (an editing job's questions). The host gives the chip's words and
+   * icon (who shares the thread) and the thread itself through the default slot; without them the panel is the strategy's.
+   */
+  chip?: string
+  chipIcon?: string
+  testId?: string
   /** A script's own thread (PL-3.3): the same panel, for the open script. */
   script?: string | null
   /** A shorter heading than "Notes", when there are two panels on one page. */
@@ -67,16 +75,19 @@ defineExpose({ focusExpand })
     :class="{ 'notes-panel--stacked': stacked === true }"
     :style="maxHeight !== null ? { maxHeight } : undefined"
     :aria-label="title ?? t('app.strategy.notes.title')"
-    :data-test="script ? 'script-notes-panel' : 'notes-panel'"
+    :data-test="testId ?? (script ? 'script-notes-panel' : 'notes-panel')"
   >
     <header class="notes-panel__head">
       <h3 class="notes-panel__title">
         <v-icon icon="mdi-note-text-outline" size="16" aria-hidden="true" />
         {{ title ?? t('app.strategy.notes.title') }}
       </h3>
-      <span class="notes-panel__pill" data-test="notes-internal">
-        <v-icon icon="mdi-lock-outline" size="12" aria-hidden="true" />
-        {{ t('app.strategy.notes.internal') }}
+      <span
+        class="notes-panel__pill"
+        :data-test="chip === undefined ? 'notes-internal' : 'notes-chip'"
+      >
+        <v-icon :icon="chipIcon ?? 'mdi-lock-outline'" size="12" aria-hidden="true" />
+        {{ chip ?? t('app.strategy.notes.internal') }}
       </span>
       <v-btn
         ref="expandBtn"
@@ -91,11 +102,14 @@ defineExpose({ focusExpand })
       />
     </header>
     <!-- While the expanded view is open the thread lives there (one composer, one draft); this panel keeps its header. -->
+    <template v-if="$slots.default">
+      <slot v-if="expanded !== true" />
+    </template>
     <NotesThread
-      v-if="expanded !== true"
+      v-else-if="expanded !== true && step !== undefined"
       v-model:draft="draft"
       :step="step"
-      :market="market"
+      :market="market ?? null"
       :script="script ?? null"
       @changed="emit('changed')"
     />

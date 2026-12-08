@@ -3436,7 +3436,10 @@
         "remove": "Odstrani",
         "label": "Vaše vprašanje",
         "send": "Pošlji",
-        "claimFirst": "Začnite urejati to opravilo, da lahko postavite vprašanje."
+        "claimFirst": "Začnite urejati to opravilo, da lahko postavite vprašanje.",
+        "titleCount": "Vprašanja ({count})",
+        "sharedWithEditor": "V skupni rabi z urejevalcem",
+        "sharedWithAgency": "V skupni rabi z agencijo"
       },
       "settings": {
         "title": "Nastavitve",

@@ -723,19 +723,23 @@ onMounted(load)
             </p>
           </v-card>
 
-          <v-card variant="flat" class="job__card editing-surface" data-test="editor-job-questions">
-            <template v-if="job.can.message">
-              <EditingQuestions :job-id="job.id" @gone="reloadQuietly" />
-              <p class="text-caption editing-text-tertiary mt-2 mb-0">
-                {{ t('app.editing.thread.hint') }}
-              </p>
-            </template>
-            <template v-else>
-              <h2 class="job__h2 mb-1">{{ t('app.editing.thread.title') }}</h2>
-              <p class="text-caption editing-text-secondary mb-0">
-                {{ t('app.editing.thread.claimFirst') }}
-              </p>
-            </template>
+          <!-- PL-7.2 walk fix B1: the questions in the strategy steps' amber Notes panel (it is its own card). -->
+          <div v-if="job.can.message" data-test="editor-job-questions">
+            <EditingQuestions :job-id="job.id" side="editor" @gone="reloadQuietly" />
+            <p class="text-caption editing-text-tertiary mt-2 mb-0">
+              {{ t('app.editing.thread.hint') }}
+            </p>
+          </div>
+          <v-card
+            v-else
+            variant="flat"
+            class="job__card editing-surface"
+            data-test="editor-job-questions"
+          >
+            <h2 class="job__h2 mb-1">{{ t('app.editing.thread.title') }}</h2>
+            <p class="text-caption editing-text-secondary mb-0">
+              {{ t('app.editing.thread.claimFirst') }}
+            </p>
           </v-card>
         </aside>
       </div>

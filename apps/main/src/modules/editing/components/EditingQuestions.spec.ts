@@ -1,11 +1,15 @@
 /**
- * PL-7.1 walk fix A4 — the job's questions in the strategy and script steps' own comments panel (`CommentsBox`). The cases of the old
- * `EditingThread` spec, carried over: oldest first, a gone author reads "A former team member", a removed message keeps its place with
- * no text, only my own live message can be removed, a failed send keeps the request id (no second message), a success takes a new one,
- * read-only shows the messages and no composer. And the panel's own: closed it is one button with the number of questions; it opens and
- * closes; no Reply, nothing to resolve, no "Visible to the client"; the composer holds the API's 2000.
+ * PL-7.2 walk fix B1 — the job's questions in the strategy steps' amber Notes panel (`NotesPanel`) and its expanded view
+ * (`NotesSheet`). The panel's look: the title with the count, the chip that says who shares the thread (never "Internal"), the
+ * list, the input and its button, the expand control that opens the same thread in the tall side panel and closes it again.
+ * The thread's behaviour, carried over unchanged from the PL-7.1 thread and A4: oldest first, a gone author reads "A former team
+ * member", a removed message keeps its place with no text, only my own live message can be removed, a failed send keeps the
+ * request id (no second message), a success takes a new one, read-only shows the messages and no composer, the API's 2000,
+ * a 403 asks the host to read the job again.
  */
 import { flushPromises } from '@vue/test-utils'
+import { defineComponent, h } from 'vue'
+import { VLayout } from 'vuetify/components'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import type { EditingMessage } from '@catalyst/api-client'
 
@@ -30,43 +34,108 @@ function msg(over: Partial<EditingMessage> = {}): EditingMessage {
   }
 }
 
-type Wrapper = Awaited<ReturnType<typeof mountEditing>>['wrapper']
+/** The expanded view is a navigation drawer: it needs a layout around it, as on the real pages. */
+function host(props: Record<string, unknown>) {
+  return defineComponent({
+    emits: ['gone'],
+    setup(_, { emit }) {
+      return () =>
+        h(VLayout, null, () =>
+          h(EditingQuestions as never, { side: 'editor', ...props, onGone: () => emit('gone') }),
+        )
+    },
+  })
+}
+async function mountQ(props: Record<string, unknown> = {}) {
+  const { wrapper } = await mountEditing(host({ jobId: 'JOB', ...props }))
+  return wrapper
+}
+type Wrapper = Awaited<ReturnType<typeof mountQ>>
 
-async function open(wrapper: Wrapper): Promise<void> {
-  await wrapper.find('[data-test="cv-comments-toggle"]').trigger('click')
+const panel = '[data-test="questions-panel"]'
+const sheet = '[data-test="questions-sheet"]'
+async function type(wrapper: Wrapper, text: string, where = panel): Promise<void> {
+  await wrapper.find(`${where} [data-test="editing-thread-input"] textarea`).setValue(text)
+}
+async function send(wrapper: Wrapper, where = panel): Promise<void> {
+  await wrapper.find(`${where} form`).trigger('submit')
   await flushPromises()
 }
-function threadText(wrapper: Wrapper, id: string): string {
-  return wrapper.find(`[data-thread="${id}"]`).text()
-}
-async function type(wrapper: Wrapper, text: string): Promise<void> {
-  await wrapper.find('[data-test="cv-composer-input"]').setValue(text)
-}
 
-describe('EditingQuestions (the comments panel)', () => {
+describe('EditingQuestions (the strategy Notes panel)', () => {
   beforeEach(() => {
-    vi.clearAllMocks()
+    // reset, not clear: a one-time answer one test did not use must not reach the next test.
+    vi.resetAllMocks()
     vi.mocked(editingApi.messages).mockResolvedValue([])
   })
 
-  it('closed: one button with the number of questions; it opens and closes', async () => {
+  it('is the amber Notes panel: the title with the count, the note icon, the expand control and the thread inside', async () => {
     vi.mocked(editingApi.messages).mockResolvedValue([msg({ id: 'M1' }), msg({ id: 'M2' })])
-    const { wrapper } = await mountEditing(EditingQuestions, { props: { jobId: 'JOB' } })
-    expect(wrapper.find('[data-test="cv-comments-toggle"]').text()).toContain('Questions')
-    expect(wrapper.find('[data-test="cv-comments-count"]').text()).toBe('2')
-    expect(wrapper.find('[data-test="cv-comments-body"]').exists()).toBe(false)
-    await open(wrapper)
-    expect(wrapper.find('[data-test="cv-comments-body"]').exists()).toBe(true)
-    await open(wrapper)
-    expect(wrapper.find('[data-test="cv-comments-body"]').exists()).toBe(false)
+    const w = await mountQ()
+    const p = w.find(panel)
+    expect(p.exists()).toBe(true)
+    expect(p.classes()).toContain('notes-panel')
+    expect(p.find('.notes-panel__title').text()).toBe('Questions (2)')
+    expect(p.find('.notes-panel__title .mdi-note-text-outline').exists()).toBe(true)
+    expect(p.find('[data-test="notes-expand"]').exists()).toBe(true)
+    expect(p.find('[data-test="editing-message-M1"]').exists()).toBe(true)
+    expect(p.find('[data-test="editing-thread-input"]').exists()).toBe(true)
+    expect(p.find('[data-test="editing-thread-send"]').text()).toBe('Send')
+  })
+
+  it('the chip says who shares the thread: the agency on the editor’s side, the editor on the agency’s side, never "Internal"', async () => {
+    const editor = await mountQ({ side: 'editor' })
+    expect(editor.find(`${panel} [data-test="notes-chip"]`).text()).toBe('Shared with the agency')
+    expect(editor.find(`${panel} [data-test="notes-internal"]`).exists()).toBe(false)
+    expect(editor.find(panel).text()).not.toContain('Internal')
+    const agency = await mountQ({ side: 'agency' })
+    expect(agency.find(`${panel} [data-test="notes-chip"]`).text()).toBe('Shared with the editor')
+    expect(agency.find(panel).text()).not.toContain('Internal')
+  })
+
+  it('the expand control opens the same thread in the tall side panel, with the same chip and draft; its control closes it', async () => {
+    vi.mocked(editingApi.messages).mockResolvedValue([msg({ id: 'M1' })])
+    const w = await mountQ({ side: 'agency' })
+    await type(w, 'half typed')
+    expect(w.find(sheet).exists()).toBe(false)
+    await w.find('[data-test="notes-expand"]').trigger('click')
+    await flushPromises()
+    expect(w.find(sheet).exists()).toBe(true)
+    expect(w.find('[data-test="notes-sheet-chip"]').text()).toBe('Shared with the editor')
+    expect(w.find('[data-test="notes-sheet-title"]').text()).toBe('Questions (1)')
+    expect(w.find(`${sheet} [data-test="editing-message-M1"]`).exists()).toBe(true)
+    // One thread at a time: while the side panel is open the small panel keeps only its header.
+    expect(w.find(`${panel} [data-test="editing-questions-thread"]`).exists()).toBe(false)
+    const input = w.find(`${sheet} [data-test="editing-thread-input"] textarea`)
+      .element as HTMLTextAreaElement
+    expect(input.value).toBe('half typed')
+    await w.find('[data-test="notes-sheet-toggle"]').trigger('click')
+    await flushPromises()
+    expect(w.find(sheet).exists()).toBe(false)
+    expect(w.find(`${panel} [data-test="editing-questions-thread"]`).exists()).toBe(true)
+  })
+
+  it('a message sent in the side panel is in the panel after it closes (the same thread)', async () => {
+    vi.mocked(editingApi.postMessage).mockResolvedValueOnce(
+      msg({ id: 'NEW', body: 'From the sheet' }),
+    )
+    const w = await mountQ()
+    await w.find('[data-test="notes-expand"]').trigger('click')
+    await flushPromises()
+    await type(w, 'From the sheet', sheet)
+    await send(w, sheet)
+    expect(w.find('[data-test="notes-sheet-title"]').text()).toBe('Questions (1)')
+    vi.mocked(editingApi.messages).mockResolvedValue([msg({ id: 'NEW', body: 'From the sheet' })])
+    await w.find('[data-test="notes-sheet-toggle"]').trigger('click')
+    await flushPromises()
+    expect(w.find(`${panel} [data-test="editing-message-NEW"]`).text()).toContain('From the sheet')
   })
 
   it('shows the empty sentence and the composer', async () => {
-    const { wrapper } = await mountEditing(EditingQuestions, { props: { jobId: 'JOB' } })
-    expect(wrapper.find('[data-test="cv-comments-count"]').text()).toBe('0')
-    await open(wrapper)
-    expect(wrapper.find('[data-test="cv-comments-none"]').text()).toBe('No questions yet.')
-    expect(wrapper.find('[data-test="cv-composer-input"]').exists()).toBe(true)
+    const w = await mountQ()
+    expect(w.find('[data-test="questions-empty"]').text()).toBe('No questions yet.')
+    expect(w.find('.notes-panel__title').text()).toBe('Questions (0)')
+    expect(w.find('[data-test="editing-thread-input"]').exists()).toBe(true)
   })
 
   it('names a gone author "A former team member" and keeps a removed message without its text, oldest first', async () => {
@@ -80,77 +149,59 @@ describe('EditingQuestions (the comments panel)', () => {
         body: 'The dark one.',
       }),
     ])
-    const { wrapper } = await mountEditing(EditingQuestions, { props: { jobId: 'JOB' } })
-    await open(wrapper)
-    expect(threadText(wrapper, 'M1')).toContain('A former team member')
-    expect(threadText(wrapper, 'M2')).toContain('Message removed')
-    expect(threadText(wrapper, 'M2')).not.toContain('Which logo?')
-    expect(threadText(wrapper, 'M3')).toContain('Ada Agent')
-    expect(threadText(wrapper, 'M3')).toContain('The dark one.')
-    const order = wrapper.findAll('[data-test="cv-thread"]').map((n) => n.attributes('data-thread'))
-    expect(order).toEqual(['M1', 'M2', 'M3'])
-    // The count leaves the removed message out.
-    expect(wrapper.find('[data-test="cv-comments-count"]').text()).toBe('2')
+    const w = await mountQ()
+    expect(w.find('[data-test="editing-message-M1"]').text()).toContain('A former team member')
+    expect(w.find('[data-test="editing-message-M2"]').text()).toContain('Message removed')
+    expect(w.find('[data-test="editing-message-M2"]').text()).not.toContain('Which logo?')
+    expect(w.find('[data-test="editing-message-M3"]').text()).toContain('Ada Agent')
+    expect(w.find('[data-test="editing-message-M3"]').text()).toContain('The dark one.')
+    const order = w
+      .findAll('[data-test^="editing-message-M"]')
+      .map((n) => n.attributes('data-test'))
+    expect(order).toEqual(['editing-message-M1', 'editing-message-M2', 'editing-message-M3'])
   })
 
-  it('no Reply, nothing to resolve, no edit and no "Visible to the client" label (a team thread)', async () => {
-    vi.mocked(editingApi.messages).mockResolvedValue([msg({ id: 'M1' })])
-    const { wrapper } = await mountEditing(EditingQuestions, { props: { jobId: 'JOB' } })
-    await open(wrapper)
-    // Positive control: the thread is drawn.
-    expect(wrapper.find('[data-thread="M1"]').exists()).toBe(true)
-    expect(wrapper.find('[data-test="cv-thread-reply"]').exists()).toBe(false)
-    expect(wrapper.find('[data-test="cv-thread-resolve"]').exists()).toBe(false)
-    expect(wrapper.find('[data-test="cv-comment-edit"]').exists()).toBe(false)
-    expect(wrapper.find('[data-test="cv-comments-visible"]').exists()).toBe(false)
-  })
-
-  it('only my own live message has Delete, and it uses the job’s own remove call', async () => {
+  it('only my own live message has Remove, and it uses the job’s own remove call', async () => {
     vi.mocked(editingApi.messages).mockResolvedValue([
       msg({ id: 'M1' }),
       msg({ id: 'M2', mine: false }),
+      msg({ id: 'M3', removed: true, body: null }),
     ])
     vi.mocked(editingApi.removeMessage).mockResolvedValue(undefined)
-    const { wrapper } = await mountEditing(EditingQuestions, { props: { jobId: 'JOB' } })
-    await open(wrapper)
-    expect(wrapper.find('[data-thread="M1"] [data-test="cv-comment-delete"]').exists()).toBe(true)
-    expect(wrapper.find('[data-thread="M2"] [data-test="cv-comment-delete"]').exists()).toBe(false)
-    await wrapper.find('[data-thread="M1"] [data-test="cv-comment-delete"]').trigger('click')
-    await wrapper.find('[data-thread="M1"] [data-test="cv-delete-yes"]').trigger('click')
+    const w = await mountQ()
+    expect(w.find('[data-test="editing-message-remove-M1"]').exists()).toBe(true)
+    expect(w.find('[data-test="editing-message-remove-M2"]').exists()).toBe(false)
+    expect(w.find('[data-test="editing-message-remove-M3"]').exists()).toBe(false)
+    await w.find('[data-test="editing-message-remove-M1"]').trigger('click')
     await flushPromises()
     expect(editingApi.removeMessage).toHaveBeenCalledWith('AGENCY', 'JOB', 'M1')
+    expect(w.find('[data-test="editing-message-M1"]').text()).toContain('Message removed')
   })
 
   it('a failed send keeps the request id, so the retry cannot make a second message', async () => {
     vi.mocked(editingApi.postMessage)
       .mockRejectedValueOnce(apiError('http.unknown_error', 500))
       .mockResolvedValueOnce(msg({ id: 'NEW', body: 'Hello' }))
-    const { wrapper } = await mountEditing(EditingQuestions, { props: { jobId: 'JOB' } })
-    await open(wrapper)
-    await type(wrapper, 'Hello')
-    await wrapper.find('[data-test="cv-composer"]').trigger('submit')
-    await flushPromises()
-    expect(wrapper.find('[data-test="cv-comments-error"]').exists()).toBe(true)
-    await wrapper.find('[data-test="cv-composer"]').trigger('submit')
-    await flushPromises()
+    const w = await mountQ()
+    await type(w, 'Hello')
+    await send(w)
+    expect(w.find('[data-test="editing-thread-input"]').text()).toContain('Something went wrong')
+    await send(w)
     const calls = vi.mocked(editingApi.postMessage).mock.calls
     expect(calls).toHaveLength(2)
     expect(calls[0]?.[3]).toBe(calls[1]?.[3])
-    expect(wrapper.find('[data-thread="NEW"]').exists()).toBe(true)
-    expect(wrapper.find('[data-test="cv-comments-count"]').text()).toBe('1')
+    expect(w.find('[data-test="editing-message-NEW"]').exists()).toBe(true)
+    expect(w.find('.notes-panel__title').text()).toBe('Questions (1)')
   })
 
   it('a send that never got an answer (the network) also keeps the request id', async () => {
     vi.mocked(editingApi.postMessage)
       .mockRejectedValueOnce(new TypeError('Failed to fetch'))
       .mockResolvedValueOnce(msg({ id: 'NEW', body: 'Hello' }))
-    const { wrapper } = await mountEditing(EditingQuestions, { props: { jobId: 'JOB' } })
-    await open(wrapper)
-    await type(wrapper, 'Hello')
-    await wrapper.find('[data-test="cv-composer"]').trigger('submit')
-    await flushPromises()
-    await wrapper.find('[data-test="cv-composer"]').trigger('submit')
-    await flushPromises()
+    const w = await mountQ()
+    await type(w, 'Hello')
+    await send(w)
+    await send(w)
     const calls = vi.mocked(editingApi.postMessage).mock.calls
     expect(calls).toHaveLength(2)
     expect(calls[0]?.[3]).toBe(calls[1]?.[3])
@@ -160,44 +211,37 @@ describe('EditingQuestions (the comments panel)', () => {
     vi.mocked(editingApi.postMessage)
       .mockResolvedValueOnce(msg({ id: 'A1', body: 'one' }))
       .mockResolvedValueOnce(msg({ id: 'A2', body: 'two' }))
-    const { wrapper } = await mountEditing(EditingQuestions, { props: { jobId: 'JOB' } })
-    await open(wrapper)
-    await type(wrapper, 'one')
-    await wrapper.find('[data-test="cv-composer"]').trigger('submit')
-    await flushPromises()
-    await type(wrapper, 'two')
-    await wrapper.find('[data-test="cv-composer"]').trigger('submit')
-    await flushPromises()
+    const w = await mountQ()
+    await type(w, 'one')
+    await send(w)
+    await type(w, 'two')
+    await send(w)
     const calls = vi.mocked(editingApi.postMessage).mock.calls
     expect(calls).toHaveLength(2)
     expect(calls[0]?.[3]).not.toBe(calls[1]?.[3])
   })
 
-  it('the composer holds the API’s limit of 2000, not the comments’ 4000', async () => {
-    const { wrapper } = await mountEditing(EditingQuestions, { props: { jobId: 'JOB' } })
-    await open(wrapper)
-    expect(wrapper.find('[data-test="cv-composer-input"]').attributes('maxlength')).toBe('2000')
-    expect(wrapper.find('[data-test="cv-composer-counter"]').text()).toBe('0 / 2000')
+  it('the composer holds the API’s limit of 2000', async () => {
+    const w = await mountQ()
+    expect(w.find('[data-test="editing-thread-input"] textarea').attributes('maxlength')).toBe(
+      '2000',
+    )
+    expect(w.find('[data-test="editing-thread-input"]').text()).toContain('0 / 2000')
   })
 
-  it('read-only shows the messages and no composer and no Delete (staff)', async () => {
+  it('read-only shows the messages and no composer and no Remove (a job the viewer may not write on)', async () => {
     vi.mocked(editingApi.messages).mockResolvedValue([msg()])
-    const { wrapper } = await mountEditing(EditingQuestions, {
-      props: { jobId: 'JOB', readOnly: true },
-    })
-    await open(wrapper)
-    expect(wrapper.find('[data-thread="M1"]').exists()).toBe(true)
-    expect(wrapper.find('[data-test="cv-composer-input"]').exists()).toBe(false)
-    expect(wrapper.find('[data-test="cv-comment-delete"]').exists()).toBe(false)
+    const w = await mountQ({ readOnly: true, side: 'agency' })
+    expect(w.find('[data-test="editing-message-M1"]').exists()).toBe(true)
+    expect(w.find('[data-test="editing-thread-input"]').exists()).toBe(false)
+    expect(w.find('[data-test="editing-message-remove-M1"]').exists()).toBe(false)
   })
 
   it('a refusal that the job is no longer this person’s (403) tells the host to read the job again', async () => {
     vi.mocked(editingApi.postMessage).mockRejectedValueOnce(apiError('editing.not_your_job', 403))
-    const { wrapper } = await mountEditing(EditingQuestions, { props: { jobId: 'JOB' } })
-    await open(wrapper)
-    await type(wrapper, 'Hello')
-    await wrapper.find('[data-test="cv-composer"]').trigger('submit')
-    await flushPromises()
-    expect(wrapper.emitted('gone')).toHaveLength(1)
+    const w = await mountQ()
+    await type(w, 'Hello')
+    await send(w)
+    expect(w.emitted('gone')).toHaveLength(1)
   })
 })

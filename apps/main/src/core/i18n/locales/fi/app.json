@@ -3436,7 +3436,10 @@
         "remove": "Poista",
         "label": "Kysymyksesi",
         "send": "Lähetä",
-        "claimFirst": "Aloita tämän työn editointi esittääksesi kysymyksen."
+        "claimFirst": "Aloita tämän työn editointi esittääksesi kysymyksen.",
+        "titleCount": "Kysymykset ({count})",
+        "sharedWithEditor": "Jaettu editoijan kanssa",
+        "sharedWithAgency": "Jaettu toimiston kanssa"
       },
       "settings": {
         "title": "Asetukset",

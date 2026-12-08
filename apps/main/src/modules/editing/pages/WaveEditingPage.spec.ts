@@ -299,12 +299,17 @@ describe('EditingJobPanel (from the Editing tab)', () => {
     ).toBe('Zoe Cut')
   })
 
-  /** Opens the job's questions (walk fix A4: the comments panel, closed at first). */
+  /**
+   * The job's questions (walk fix B1: the strategy Notes panel, always open in the job panel, shared with the editor). Checks the
+   * panel is there with its chip, and waits for its thread.
+   */
   async function openQuestions(): Promise<void> {
-    ;(
-      q('[data-test="editing-job-panel"] [data-test="cv-comments-toggle"]') as HTMLButtonElement
-    ).click()
     await flushPromises()
+    const panel = q('[data-test="editing-job-panel"] [data-test="questions-panel"]')
+    expect(panel).not.toBeNull()
+    expect(panel?.querySelector('[data-test="notes-chip"]')?.textContent?.trim()).toBe(
+      'Shared with the editor',
+    )
   }
 
   it('staff (ruling 2026-12-08): no Assign and no due field, but the notes field and the question form', async () => {
@@ -313,7 +318,7 @@ describe('EditingJobPanel (from the Editing tab)', () => {
     expect(q('[data-test="editing-job-panel-due"]')).toBeNull()
     expect(q('[data-test="editing-job-panel-notes"]')).not.toBeNull()
     await openQuestions()
-    expect(q('[data-test="editing-job-panel"] [data-test="cv-composer-input"]')).not.toBeNull()
+    expect(q('[data-test="editing-job-panel"] [data-test="editing-thread-input"]')).not.toBeNull()
   })
 
   it('a job whose `can` allows nothing: no Assign, no due field, no notes field, no question form', async () => {
@@ -324,15 +329,17 @@ describe('EditingJobPanel (from the Editing tab)', () => {
     expect(q('[data-test="editing-job-panel-notes"]')).toBeNull()
     await openQuestions()
     // The questions panel is open (its body is drawn) and has no composer.
-    expect(q('[data-test="editing-job-panel"] [data-test="cv-comments-body"]')).not.toBeNull()
-    expect(q('[data-test="editing-job-panel"] [data-test="cv-composer-input"]')).toBeNull()
+    expect(
+      q('[data-test="editing-job-panel"] [data-test="editing-questions-thread"]'),
+    ).not.toBeNull()
+    expect(q('[data-test="editing-job-panel"] [data-test="editing-thread-input"]')).toBeNull()
     expect(q('[data-test="editing-job-panel-editor-name"]')?.textContent).toContain('Marco Silva')
   })
 
   it('a manager gets the question form in the same panel (positive control for the read-only job)', async () => {
     await openPanel('agency_manager', MANAGE)
     await openQuestions()
-    expect(q('[data-test="editing-job-panel"] [data-test="cv-composer-input"]')).not.toBeNull()
+    expect(q('[data-test="editing-job-panel"] [data-test="editing-thread-input"]')).not.toBeNull()
   })
 
   it('manager saves notes with the revision it read', async () => {

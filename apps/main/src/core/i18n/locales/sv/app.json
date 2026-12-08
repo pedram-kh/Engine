@@ -3436,7 +3436,10 @@
         "remove": "Ta bort",
         "label": "Din fråga",
         "send": "Skicka",
-        "claimFirst": "Börja redigera jobbet för att ställa en fråga."
+        "claimFirst": "Börja redigera jobbet för att ställa en fråga.",
+        "titleCount": "Frågor ({count})",
+        "sharedWithEditor": "Delas med redigeraren",
+        "sharedWithAgency": "Delas med byrån"
       },
       "settings": {
         "title": "Inställningar",

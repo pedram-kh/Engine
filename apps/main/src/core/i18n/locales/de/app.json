@@ -3436,7 +3436,10 @@
         "remove": "Entfernen",
         "label": "Deine Frage",
         "send": "Senden",
-        "claimFirst": "Starte die Bearbeitung dieses Auftrags, um eine Frage zu stellen."
+        "claimFirst": "Starte die Bearbeitung dieses Auftrags, um eine Frage zu stellen.",
+        "titleCount": "Fragen ({count})",
+        "sharedWithEditor": "Mit dem Editor geteilt",
+        "sharedWithAgency": "Mit der Agentur geteilt"
       },
       "settings": {
         "title": "Einstellungen",

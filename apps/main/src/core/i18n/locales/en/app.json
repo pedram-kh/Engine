@@ -3436,7 +3436,10 @@
         "remove": "Remove",
         "label": "Your question",
         "send": "Send",
-        "claimFirst": "Start editing this job to ask a question."
+        "claimFirst": "Start editing this job to ask a question.",
+        "titleCount": "Questions ({count})",
+        "sharedWithEditor": "Shared with the editor",
+        "sharedWithAgency": "Shared with the agency"
       },
       "settings": {
         "title": "Settings",

@@ -3436,7 +3436,10 @@
         "remove": "Fjern",
         "label": "Dit spørgsmål",
         "send": "Send",
-        "claimFirst": "Begynd at redigere denne opgave for at stille et spørgsmål."
+        "claimFirst": "Begynd at redigere denne opgave for at stille et spørgsmål.",
+        "titleCount": "Spørgsmål ({count})",
+        "sharedWithEditor": "Delt med redigereren",
+        "sharedWithAgency": "Delt med bureauet"
       },
       "settings": {
         "title": "Indstillinger",

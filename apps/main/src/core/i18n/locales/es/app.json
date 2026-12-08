@@ -3436,7 +3436,10 @@
         "remove": "Eliminar",
         "label": "Tu pregunta",
         "send": "Enviar",
-        "claimFirst": "Empieza a editar este trabajo para hacer una pregunta."
+        "claimFirst": "Empieza a editar este trabajo para hacer una pregunta.",
+        "titleCount": "Preguntas ({count})",
+        "sharedWithEditor": "Compartido con el editor",
+        "sharedWithAgency": "Compartido con la agencia"
       },
       "settings": {
         "title": "Ajustes",

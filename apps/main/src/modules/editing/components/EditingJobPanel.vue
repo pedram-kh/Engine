@@ -227,7 +227,12 @@ onMounted(load)
         </p>
 
         <div class="mt-5">
-          <EditingQuestions :job-id="job.id" :read-only="!job.can.message" @gone="load" />
+          <EditingQuestions
+            :job-id="job.id"
+            side="agency"
+            :read-only="!job.can.message"
+            @gone="load"
+          />
         </div>
       </template>
     </v-card-text>

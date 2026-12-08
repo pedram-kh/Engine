@@ -3436,7 +3436,10 @@
         "remove": "Pašalinti",
         "label": "Jūsų klausimas",
         "send": "Siųsti",
-        "claimFirst": "Pradėkite montuoti šį darbą, kad galėtumėte užduoti klausimą."
+        "claimFirst": "Pradėkite montuoti šį darbą, kad galėtumėte užduoti klausimą.",
+        "titleCount": "Klausimai ({count})",
+        "sharedWithEditor": "Bendrinama su montuotoju",
+        "sharedWithAgency": "Bendrinama su agentūra"
       },
       "settings": {
         "title": "Nustatymai",

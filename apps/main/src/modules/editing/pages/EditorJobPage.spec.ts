@@ -59,11 +59,14 @@ describe('EditorJobPage', () => {
     vi.restoreAllMocks()
   })
 
-  it('my own job shows its questions in the comments panel and reads them (walk fix A4)', async () => {
+  it('my own job shows its questions in the strategy Notes panel, shared with the agency, and reads them (walk fix B1)', async () => {
     const { wrapper } = await mountEditing(EditorJobPage, { path: PATH })
-    const box = wrapper.find('[data-test="editor-job-questions"] [data-test="cv-comments-toggle"]')
+    const box = wrapper.find('[data-test="editor-job-questions"] [data-test="questions-panel"]')
     expect(box.exists()).toBe(true)
-    expect(box.text()).toContain('Questions')
+    expect(box.classes()).toContain('notes-panel')
+    expect(box.find('.notes-panel__title').text()).toContain('Questions')
+    expect(box.find('[data-test="notes-chip"]').text()).toBe('Shared with the agency')
+    expect(box.find('[data-test="editing-thread-input"]').exists()).toBe(true)
     expect(editingApi.messages).toHaveBeenCalledWith('AGENCY', '01JOB00000000000000000000A')
   })
 

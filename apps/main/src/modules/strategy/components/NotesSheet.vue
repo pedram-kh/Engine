@@ -13,9 +13,14 @@ import NotesThread from './NotesThread.vue'
 
 const props = defineProps<{
   modelValue: boolean
-  step: NoteStep
-  market: string | null
-  marketName: string
+  /** Left out when a host fills the sheet through its slot (PL-7.2 walk fix B1: an editing job's questions). */
+  step?: NoteStep
+  market?: string | null
+  marketName?: string
+  /** The host's chip (who shares the thread) instead of "Internal", and the sheet's test id. */
+  chip?: string
+  chipIcon?: string
+  testId?: string
   /** Opened from the notes panel's expand control: starts large, and its button brings it back (closes it). */
   fromPanel?: boolean
   /** A script's own thread (PL-3.3) and the heading that says so. */
@@ -65,7 +70,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKey))
     temporary
     :width="width"
     class="notes-sheet"
-    :data-test="script ? 'script-notes-sheet' : 'notes-sheet'"
+    :data-test="testId ?? (script ? 'script-notes-sheet' : 'notes-sheet')"
     @update:model-value="(v: boolean) => emit('update:modelValue', v)"
   >
     <div class="notes-sheet__body">
@@ -75,14 +80,14 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKey))
           {{
             title !== undefined
               ? title
-              : marketName === ''
+              : (marketName ?? '') === ''
                 ? t('app.strategy.notes.title')
                 : t('app.strategy.notes.sheetTitle', { market: marketName })
           }}
         </h3>
-        <span class="notes-sheet__pill">
-          <v-icon icon="mdi-lock-outline" size="12" aria-hidden="true" />
-          {{ t('app.strategy.notes.internal') }}
+        <span class="notes-sheet__pill" data-test="notes-sheet-chip">
+          <v-icon :icon="chipIcon ?? 'mdi-lock-outline'" size="12" aria-hidden="true" />
+          {{ chip ?? t('app.strategy.notes.internal') }}
         </span>
         <v-btn
           :icon="wide ? 'mdi-arrow-collapse-all' : 'mdi-arrow-expand-all'"
@@ -103,12 +108,15 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKey))
           @click="emit('update:modelValue', false)"
         />
       </header>
+      <div v-if="modelValue && $slots.default" class="notes-sheet__thread notes-sheet__slot">
+        <slot />
+      </div>
       <NotesThread
-        v-if="modelValue"
+        v-else-if="modelValue && step !== undefined"
         v-model:draft="draft"
         class="notes-sheet__thread"
         :step="step"
-        :market="market"
+        :market="market ?? null"
         :script="script ?? null"
         @changed="emit('changed')"
       />
@@ -136,6 +144,12 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKey))
 }
 .notes-sheet__thread {
   flex: 1 1 auto;
+}
+/* A host's thread (PL-7.2 walk fix B1) fills the sheet the same way: its list scrolls, its composer stays at the bottom. */
+.notes-sheet__slot {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
 }
 .notes-sheet__thread :deep(.notes-scroll) {
   flex: 1 1 0;

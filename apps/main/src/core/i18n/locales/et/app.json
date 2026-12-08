@@ -3436,7 +3436,10 @@
         "remove": "Eemalda",
         "label": "Sinu küsimus",
         "send": "Saada",
-        "claimFirst": "Alusta selle töö monteerimist, et küsimus esitada."
+        "claimFirst": "Alusta selle töö monteerimist, et küsimus esitada.",
+        "titleCount": "Küsimused ({count})",
+        "sharedWithEditor": "Jagatud monteerijaga",
+        "sharedWithAgency": "Jagatud agentuuriga"
       },
       "settings": {
         "title": "Seaded",

@@ -3436,7 +3436,10 @@
         "remove": "Remover",
         "label": "A sua pergunta",
         "send": "Enviar",
-        "claimFirst": "Comece a editar este trabalho para fazer uma pergunta."
+        "claimFirst": "Comece a editar este trabalho para fazer uma pergunta.",
+        "titleCount": "Perguntas ({count})",
+        "sharedWithEditor": "Partilhado com o editor",
+        "sharedWithAgency": "Partilhado com a agência"
       },
       "settings": {
         "title": "Definições",

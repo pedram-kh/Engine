@@ -3436,7 +3436,10 @@
         "remove": "Usuń",
         "label": "Twoje pytanie",
         "send": "Wyślij",
-        "claimFirst": "Zacznij montaż tego zlecenia, aby zadać pytanie."
+        "claimFirst": "Zacznij montaż tego zlecenia, aby zadać pytanie.",
+        "titleCount": "Pytania ({count})",
+        "sharedWithEditor": "Udostępnione montażyście",
+        "sharedWithAgency": "Udostępnione agencji"
       },
       "settings": {
         "title": "Ustawienia",
