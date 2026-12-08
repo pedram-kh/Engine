@@ -260,3 +260,35 @@ passed; `apps/main` architecture 1045, notifications 519 and composables 49 pass
 The image `postgres:17-alpine` was pulled from Docker Hub for `pl72-pg17`. Not mine and not touched: the `pl71-*` containers, a
 `php artisan serve` and a `queue:work` process already running. The databases `catalyst` and `catalyst_demo` and the `catalyst-*`
 containers were not touched.
+
+## Addendum 2026-12-08 — the first push's CI, and the memory limit of the SQLite job
+
+**The push.** Tip `ea5439094e478eefa6c8026d9f0340e1ffed8d78`, `origin/pl...HEAD` `0 0`. CI run **48089195939**: 9 of 10 jobs green
+(Backend quick, Backend PostgreSQL whole suite with `[peak-memory] 1020.0 MB peak of memory_limit 2G`, Frontend, Portal, Walks agency
+126, Walks creator 146, E2E main, E2E admin, E2E portal). **Red:** "Backend (hermetic Pest + Pest on SQLite)". Its hermetic run
+(no `.env`, `php -d memory_limit=1G`) died on the 1 GB limit while loading the routes; no test had failed. The SQLite run after it
+did not run. Cause: the whole suite now needs more than 1 GB in one process (tech-debt 138).
+
+**Pedram's word (2026-12-08)** for one further push, on conditions: both whole-suite runs of that job to 2G, each printing its peak;
+nothing else in CI changed; no test skipped, split or weakened; tech-debt 138 updated with the rule.
+
+**What changed:**
+
+- `.github/workflows/ci.yml`, step "Prove hermeticity — Pest with NO apps/api/.env present (AH-070)":
+  `php -d memory_limit=2G -d auto_prepend_file=tests/Support/peak_memory.php vendor/bin/pest --colors=always` (was `1G`, no peak).
+- `apps/api/composer.json`, script `test` (the SQLite run is the CI step "Pest (tests)", `composer test`; its limit is set here):
+  the same flags (was `1G`, no peak). This also changes a local `composer test`; the house rule for local runs (by folder or file,
+  `-d memory_limit=1G`) is unchanged.
+- `apps/api/tests/Support/peak_memory.php`: its comment now names the three runs; the code is unchanged.
+- `docs/tech-debt.md` row 138: the three peaks of run 48089195939 (PostgreSQL 1020.0 MB; hermetic over 1024 MB, exact peak unknown;
+  SQLite not measured, not run) and the rule: **if any peak passes 1.5 GB, the cause is investigated before any limit is raised
+  again.**
+
+**Checked locally:** the new command shape on one file (`tests/Unit/PhpunitConfigParityTest.php`, SQLite in memory): 2 passed, and
+the line `[peak-memory] 24.0 MB peak of memory_limit 2G` printed. `composer validate` passed. The whole suite was not run locally
+(house rule).
+
+**CI: started, result not yet known.** The run id is in the session report (a commit cannot name the run it starts). The next session
+checks the result first, including the two new `[peak-memory]` lines.
+
+The `pl72-*` containers and their databases (`pl72_boot`, `pl72_test`) are left in place for the screens stage.

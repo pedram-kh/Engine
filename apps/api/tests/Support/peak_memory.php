@@ -3,8 +3,9 @@
 declare(strict_types=1);
 
 /*
- * Loaded before the PostgreSQL Pest run (`composer test:pg`, `-d auto_prepend_file=`). When the process ends, normally or on a fatal
- * error, it prints the peak memory and the limit, so the headroom of the whole-suite run is known (PL-7.1 addendum, 2026-12-08).
+ * Loaded before the three whole-suite Pest runs (`-d auto_prepend_file=`): the PostgreSQL run (`composer test:pg`, PL-7.1 addendum),
+ * and, since the PL-7.2 addendum of 2026-12-08, the hermetic run in `.github/workflows/ci.yml` and the SQLite run (`composer test`).
+ * When the process ends, normally or on a fatal error, it prints the peak memory and the limit, so the headroom of each run is known.
  * It prints a number only; it reads and changes nothing else.
  */
 register_shutdown_function(static function (): void {
