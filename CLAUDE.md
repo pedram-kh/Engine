@@ -79,6 +79,7 @@ Databases and test runs
 - No full suites locally: targeted files and folders, one at a time; CI is the full run. (WORKING-PROCESS §4.1 items 1, 2, 4)
 - Before a push: the Audit, Erasure and Tenancy folders, on SQLite and on PostgreSQL by file. (WORKING-PROCESS §4.1 items 7 to 9)
 - A chunk that adds a feature flag also runs the Strategy folder before a push (it pins `/me`'s feature keys). (WORKING-PROCESS §4.1 item 10)
+- Before any push that changes a screen: every browser spec of the current sprint (all its chunks), each alone. (WORKING-PROCESS §4.1 item 11, 2026-12-09)
 - Never write a feature flag in a database Pedram uses; only Pedram flips flags. (WORKING-PROCESS §4.1, "Feature flags")
 
 Production data

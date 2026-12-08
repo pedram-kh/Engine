@@ -205,6 +205,11 @@ locally" instruction in chunk prompts):
     locally on SQLite (and on PostgreSQL by file, rule 5) before the push. That folder holds
     `Handoff/Pl61AgencySignalsTest.php`, which pins the exact keys of `/me`'s feature list. PL-7.1 step A added
     `editing` without running this folder, and CI run 47946895194 went red on that one test.
+11. **A push that changes a screen: every browser spec of the current sprint, each alone (added 2026-12-09, Pedram).**
+    Before any push that changes a screen, run EVERY Playwright spec of the current sprint, from all its chunks (for PL-7:
+    every spec under `playwright/pl71/` and `playwright/pl72/`), each spec alone on its own fresh throwaway database, not
+    only the current chunk's. PL-7.2's walk-fix push (`4ddee2c6`, CI run 48178800206) went red because B1 changed the
+    questions panel that a PL-7.1 spec (`pl71-walkfixes.spec.ts`, A4) reads, and the PL-7.1 specs were not re-run.
 
 **Feature flags and throwaway databases (standing rule, Pedram, 2026-11-19, after the PL-2.1 tinker incident).** A `tinker` call meant for a throwaway database wrote to the walk database and switched `strategy_enabled` on (corrected within a minute, disclosed). From now on:
 

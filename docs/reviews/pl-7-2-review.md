@@ -795,6 +795,27 @@ reads the question and has the input; staff read it and have the input (ruling f
 selectors change (the panel is always open, so "open" waits for the thread to load instead of clicking a toggle). No test is
 weakened. The red at CI run `48178800206` is the break side of this check; green locally after the fix.
 
+**A4, each step before (`4ddee2c6`) and now (`c7995c68`), side by side** (Pedram's condition 1 for the fix push):
+
+| #   | Step                                   | Before: what it did or asserted                                                                  | Now: what it does or asserts                                                                                                                                  | Change                                                   |
+| --- | -------------------------------------- | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
+| 1   | Open the panel (Edna, manager, staff)  | click `cv-comments-toggle`; assert `cv-comments-body` visible                                    | no click (the panel is always open); assert `editing-questions-thread` visible inside `questions-panel` (30 s), and assert `questions-loading` gone (count 0) | the way it finds the panel; one assertion added (loaded) |
+| 2   | Edna writes the question               | fill `cv-composer-input`                                                                         | fill the textarea of `editing-thread-input`                                                                                                                   | selector only                                            |
+| 3   | Edna sends it                          | click `cv-composer-send`                                                                         | click `editing-thread-send`                                                                                                                                   | selector only                                            |
+| 4   | Edna sees her question                 | assert `cv-comment-body` contains the question                                                   | assert `message-body` contains the question                                                                                                                   | selector only                                            |
+| 5   | The manager reads it in the wave panel | assert `cv-comment-body` contains the question                                                   | assert `message-body` contains the question                                                                                                                   | selector only                                            |
+| 6   | The manager can answer                 | assert `cv-composer-input` visible                                                               | assert `editing-thread-input` visible                                                                                                                         | selector only                                            |
+| 7   | Staff read it in the wave panel        | assert `cv-comment-body` contains the question                                                   | assert `message-body` contains the question                                                                                                                   | selector only                                            |
+| 8   | Staff can answer (ruling f)            | assert `cv-composer-input` visible                                                               | assert `editing-thread-input` visible                                                                                                                         | selector only                                            |
+| 9   | Control: a pool preview has no panel   | assert `editor-job-preview` visible; `editor-job-questions` visible; `editing-questions` count 0 | unchanged (`editing-questions` is still the root of the questions component, so the control still means "the panel is absent")                                | none                                                     |
+
+Nine steps before, nine now; every assertion kept with the same expected value; one assertion added (the thread has finished
+loading). No timeout raised on an assertion that existed before (the 30 s is on the new "thread visible" wait; the test's 90 s limit
+is unchanged).
+
+**The fix push (Pedram's word for one further push):** CI: started, result not yet known. The run id and the tip are in the session
+report; the next session checks the result first.
+
 **Runs, each alone, the walk stack stopped by its recorded pids first and restarted after:**
 
 - `pl71-walkfixes.spec.ts` on a fresh `pl71_e2e` (on `pl72-pg17`): 3 passed;
