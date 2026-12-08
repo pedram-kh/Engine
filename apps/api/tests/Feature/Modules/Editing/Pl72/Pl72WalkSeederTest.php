@@ -105,15 +105,15 @@ it('seeds the final-ad states: no upload, 1 of 3 with a changed hook, every ad w
 /** Hana's card in the walk: its column's stage and the event keys of its moves, oldest first. @return array{stage: string, moves: list<string>} */
 function pl72wHanaCard(): array
 {
-    $card = DB::table('board_cards')->join('board_columns', 'board_columns.id', '=', 'board_cards.column_id')
+    $card = (array) DB::table('board_cards')->join('board_columns', 'board_columns.id', '=', 'board_cards.column_id')
         ->join('campaign_assignments', 'campaign_assignments.id', '=', 'board_cards.assignment_id')
         ->join('creators', 'creators.id', '=', 'campaign_assignments.creator_id')
         ->where('creators.user_id', User::query()->where('email', 'hana'.Pl32WalkSeeder::DOMAIN)->value('id'))
-        ->first(['board_cards.id', 'board_columns.stage_key']);
+        ->sole(['board_cards.id', 'board_columns.stage_key']);
 
     return [
-        'stage' => (string) $card->stage_key,
-        'moves' => DB::table('board_card_movements')->where('card_id', $card->id)->orderBy('id')->pluck('triggered_event_key')->map(static fn ($k): string => (string) $k)->all(),
+        'stage' => (string) $card['stage_key'],
+        'moves' => DB::table('board_card_movements')->where('card_id', $card['id'])->orderBy('id')->pluck('triggered_event_key')->map(static fn ($k): string => (string) $k)->all(),
     ];
 }
 
@@ -124,19 +124,20 @@ it('walk fix B2: Pedram’s steps on the walk world — Edna gives back Hana’s
 
     $agency = (string) DB::table('agencies')->where('slug', Pl32WalkSeeder::AGENCY_A_SLUG)->value('ulid');
     $edna = User::query()->where('email', Pl71WalkSeeder::EDNA)->firstOrFail();
-    $hanaJob = DB::table('editing_jobs')->join('handoff_briefs', 'handoff_briefs.id', '=', 'editing_jobs.brief_id')
+    $hanaJob = (array) DB::table('editing_jobs')->join('handoff_briefs', 'handoff_briefs.id', '=', 'editing_jobs.brief_id')
         ->join('wave_creators', 'wave_creators.id', '=', 'handoff_briefs.wave_creator_id')->join('creators', 'creators.id', '=', 'wave_creators.creator_id')
         ->where('creators.user_id', User::query()->where('email', 'hana'.Pl32WalkSeeder::DOMAIN)->value('id'))
-        ->first(['editing_jobs.ulid', 'editing_jobs.revision', 'editing_jobs.editor_user_id']);
-    expect((int) $hanaJob->editor_user_id)->toBe($edna->id)
+        ->sole(['editing_jobs.ulid', 'editing_jobs.revision', 'editing_jobs.editor_user_id']);
+    $hanaUlid = (string) $hanaJob['ulid'];
+    expect((int) $hanaJob['editor_user_id'])->toBe($edna->id)
         ->and(DB::table('editing_ad_versions')->join('editing_ads', 'editing_ads.id', '=', 'editing_ad_versions.ad_id')
-            ->where('editing_ads.job_id', DB::table('editing_jobs')->where('ulid', $hanaJob->ulid)->value('id'))->count())->toBe(0);
+            ->where('editing_ads.job_id', DB::table('editing_jobs')->where('ulid', $hanaUlid)->value('id'))->count())->toBe(0);
 
-    $this->actingAs($edna)->postJson("/api/v1/agencies/{$agency}/editing/jobs/{$hanaJob->ulid}/unassign", ['revision' => (int) $hanaJob->revision])->assertOk();
+    $this->actingAs($edna)->postJson("/api/v1/agencies/{$agency}/editing/jobs/{$hanaUlid}/unassign", ['revision' => (int) $hanaJob['revision']])->assertOk();
     expect(pl72wHanaCard()['stage'])->toBe('submitted')
         ->and(pl72wHanaCard()['moves'])->toContain('wave_creator.editing_returned');
 
-    $this->actingAs($edna)->postJson("/api/v1/agencies/{$agency}/editing/jobs/{$hanaJob->ulid}/claim")->assertOk();
+    $this->actingAs($edna)->postJson("/api/v1/agencies/{$agency}/editing/jobs/{$hanaUlid}/claim")->assertOk();
     expect(pl72wHanaCard()['stage'])->toBe('in_edits');
 });
 
