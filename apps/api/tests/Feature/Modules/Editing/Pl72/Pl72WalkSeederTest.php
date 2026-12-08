@@ -177,6 +177,23 @@ it('the sign-in table lists the editors and the second admin and no password', f
         ->and(str_contains($text, 'typed-by-the-operator-7'))->toBeFalse();
 });
 
+it('walk fix B5: the typed password opens EVERY account, a factory-made one included, and no password is printed', function (): void {
+    // An account a factory makes on its own (no e-mail given) carries the factory's built-in password.
+    $stray = User::factory()->creator()->create();
+    expect(Hash::check('password-12chars', $stray->password))->toBeTrue(); // control: it opens with the built-in one before
+    $this->artisan('walk:seed-pl72', ['password' => 'typed-by-the-operator-7'])
+        ->doesntExpectOutputToContain('typed-by-the-operator-7')
+        ->doesntExpectOutputToContain('password-12chars')
+        ->expectsOutputToContain('The password you gave is set on all')
+        ->assertSuccessful();
+    $users = DB::table('users')->get(['email', 'password']);
+    expect($users->count())->toBeGreaterThan(10);
+    foreach ($users as $u) {
+        expect(Hash::check('typed-by-the-operator-7', (string) $u->password))->toBeTrue("{$u->email} does not open with the typed password");
+        expect(Hash::check('password-12chars', (string) $u->password))->toBeFalse("{$u->email} still opens with the built-in password");
+    }
+});
+
 it('refuses a short password, and the databases named catalyst and catalyst_demo', function (): void {
     $this->artisan('walk:seed-pl72', ['password' => 'short'])->assertFailed();
     expect(DB::table('editing_ads')->count())->toBe(0);

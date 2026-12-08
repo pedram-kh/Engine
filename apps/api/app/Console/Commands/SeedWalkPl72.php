@@ -9,6 +9,7 @@ use Database\Seeders\Pl71WalkSeeder;
 use Database\Seeders\Pl72WalkSeeder;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
 
 /**
  * PL-7.2 walk: builds {@see Pl72WalkSeeder} (on top of the PL-7.1 walk) on a throwaway local database and prints who signs in how.
@@ -46,6 +47,10 @@ final class SeedWalkPl72 extends Command
         } finally {
             Pl72WalkSeeder::$password = null;
         }
+        // Walk fix B5: the typed password goes on EVERY account of this throwaway database, including an account a factory made
+        // on its own (which kept the factory's built-in password). Only the count is printed, never the password.
+        $all = DB::table('users')->update(['password' => Hash::make($password)]);
+        $this->line("The password you gave is set on all {$all} accounts of {$db}.");
         $rows = SeedWalkPl6x2::rows();
         $people = DB::table('users')->join('agency_users', 'agency_users.user_id', '=', 'users.id')->join('agencies', 'agencies.id', '=', 'agency_users.agency_id')
             ->whereIn('users.email', Pl71WalkSeeder::PEOPLE)->orderBy('users.id')->get(['users.name', 'users.email', 'agencies.name as agency', 'agency_users.role']);

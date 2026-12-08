@@ -337,7 +337,7 @@ final class Pl23WalkSeeder extends Seeder
         if ($agency === null) {
             return;
         }
-        $this->say('line', "Agency A: {$agency->ulid}  (password for every account: ".self::PASSWORD.')');
+        $this->say('line', "Agency A: {$agency->ulid}");
         $bolt = Brand::query()->where('agency_id', $agency->id)->where('name', 'Bolt Food')->first();
         if ($bolt !== null) {
             $this->say('line', "Bolt Food: brand {$bolt->ulid}");
