@@ -548,6 +548,87 @@ Pest (serial, `-d memory_limit=1G`), each folder alone:
 Pedram's walk findings, his rulings, the causes of A1 and A2 and the full runs are written in Part C of this close-out. Each item's
 own record is added here as it is committed.
 
+**Pedram's walk (2026-12-07 to 08) and his rulings, in short:**
+
+- **A1 (serious):** after Pat removed Edna, her open tab showed the agency layout with its whole menu; Settings loaded for ever;
+  Team asked for two-step sign-in. Ruling: a signed-in person with no active agency membership and no creator profile gets one
+  plain page, "You no longer have access to a workspace", with Sign out, on every address. No agency layout, no editor layout, no
+  menu item, no agency request. The agency pages need an active membership whose role is not editor; the editor pages an active
+  editor membership.
+- **A2:** the removal mail and the new invitation did not appear in the catcher at `http://127.0.0.1:8125`. Find the cause, fix it,
+  prove both arrive through the real screens.
+- **A3:** purely visual: make My jobs (frame 01) and the job page (frame 02) match their frames. No change to behaviour.
+- **A4:** questions in the shared comments panel of the strategy and script steps.
+- **A5:** one "Download everything", top right, with its hint; "Download clips" only for 2 or more clips.
+- **A6:** the wave's editing settings in rows, the texts full width.
+- **A7 (ruling 2):** a job back in the pool returns the creator's card from In edits; re-film possible again (tech-debt 140).
+
+### A1 — no workspace, no agency shell (commit `e0b794e5`)
+
+- **The cause, on the web side:** the agency pages' guard let through anyone who was not an editor. A removed member has no role,
+  which is "not an editor", so the agency layout and its menu were drawn, and each page then asked the API, which refused.
+  Settings waited for an answer that never came; Team's own guard asked for two-step set-up before any role check.
+- **The fix** (`apps/main/src/core/router/guards.ts`):
+  - a signed-in person with no workspace (no live agency membership, not a creator) goes to `/no-workspace` before any other
+    guard runs, on every address that needs a sign-in. So no layout, no menu, no request and no two-step prompt can come first;
+  - the agency guard needs an active membership whose role is not editor; the editor guard an active editor membership;
+  - while a page is open, a 404 under the current agency asks `/me` once, and the tab moves to the no-workspace page
+    (`apps/main/src/core/api/membershipLossPolicy.ts`).
+  - The page: `NoWorkspacePage.vue`, the sentence and Sign out; new strings in 24 locales, machine-written except English.
+  - Tech-debt row 142 closed.
+- **What `/me` returns for such a person:** the user with no agency membership and no role. In the browser run below, no API
+  answer after the removal named agency A (`/me` included). No server change was needed.
+- **The open tab, in a real browser on the walk stack** (`/Users/pedram/pl71-walk/a1-a2.mjs`, log
+  `/Users/pedram/pl71-walk/logs/a1-a2-1600.log`), for Edna (editor), the manager and Sam (staff), each removed by Pat while their
+  tab was open:
+  - before the removal: their own layout, no no-workspace page;
+  - the next click (the next navigation and request): `/no-workspace`, no menu, no two-step prompt; the same after a reload;
+  - every address (44): the no-workspace page, no menu, no two-step prompt;
+  - **every agency request the tab made after the removal was refused:** Edna 1 (`GET …/editing/jobs` → 404), the manager 3
+    and Sam 3 (`GET …/brands` → 404). The other API requests were `GET /api/v1/me` (200) and
+    `GET /api/v1/auth/impersonation/status` (200, then 429 from its own limit as the run opened 44 addresses in a row).
+  - **No answer after the removal named agency A: 0.** Nothing leaked.
+  - Each 404 body was 22,779 bytes: the walk stack runs with debug on, so the error carries its trace. Its text did not name agency
+    A. In production debug is off and the body is the short `not_found`.
+- **A removed admin:** not run in a browser. Agency A has one admin, and the only admin cannot be removed (that refusal is
+  `pl71-admin.spec.ts`). The guards look only at whether a live role exists, so the role removed does not matter. The unit tests
+  cover a person with no membership at the agency pages, the editor pages and the Team page.
+- **Tests:**
+  - `guards.spec.ts`, `no-workspace-every-address.spec.ts` (every route that needs a sign-in, read from the router),
+    `membershipLossPolicy.spec.ts`, `NoWorkspacePage.spec.ts`;
+  - `MemberRemovalTest` (`/me` after a removal);
+  - the browser checks in Part B (`pl71-noworkspace.spec.ts`).
+- **Break-reverts:** A1-1 to A1-3 in `pl-7-1-break-reverts.md`, one of them in the browser.
+
+### A2 — the two mails (the walk stack; product part in commit `e0b794e5`)
+
+- **The cause:** the walk stack's queue worker died during `migrate:fresh` in `reseed.sh` (its database went away under it) and
+  was not started again. Both mails are queued, so they waited in the jobs table and never reached the catcher. The catcher
+  address in the walk notes was right (`http://127.0.0.1:8125`, SMTP 1126), and the product sent nothing wrong.
+- **The fix, outside the repository** (`/Users/pedram/pl71-walk/`): `reseed.sh` stops the worker before the rebuild and starts it
+  after; `worker.sh` starts the worker again if it ever stops.
+- **Found on the way, a product bug, fixed with a test:** a signed-in person who opened the invitation link (for example a
+  removed member on the no-workspace page, invited again) was sent home and the invitation never opened. Such a person now goes
+  on to the invitation page with the token and agency forwarded unchanged (`requireGuest`, `guards.spec.ts`; break-revert A2-1).
+- **Proved:**
+  - on the walk stack (same log as A1): "Your access to PL-3.2 Walk Agency A has ended." reached the catcher for Edna, the manager
+    and Sam; Ada's new invitation to Edna reached it as "You've been invited to join PL-3.2 Walk Agency A on Catalyst Engine".
+    The script stopped after that, at reading the link out of the mail (a fault in the script, not the product); the accept step
+    was done by `a2-accept.mjs`. Its pictures, both read: `a2-edna-accept-1600` (the invitation page, "You're being invited to
+    join PL-3.2 Walk Agency A as Editor") and `a2-edna-back-1600` (after accepting, Edna on My jobs with the editor menu).
+    Not read: `a1-*-after-click-1600`, `a1-*-reload-1600`, `a1-editor-no-workspace-1600`, `a2-ada-team-1600`,
+    `a2-ada-invite-1600` (their state is in the log).
+  - in Playwright, `pl71-mails.spec.ts` (Part B): both messages arrive in that catcher through the real screens; in CI the job
+    has its own Mailpit.
+
+### A3 — the design pass (commit `9d8b2d56`)
+
+- Purely visual, on My jobs and the job page: quiet card borders on the surface colour, the frames' type sizes, the table head
+  band, the step bar, the spec labels, file rows with a kind tile, and 104 by 150 clip tiles that close the empty band in the
+  hook cards. No change to behaviour, routes, requests or data.
+- What changed and what still differs is in `pl-7-1-design-differences.md` (the dated addenda for A3 and A5).
+- No gate of its own. The colour gate it tripped is fixed under A4.
+
 ### A4 — questions in the comments panel
 
 - **The component:** `CommentsBox` from `@catalyst/client-view` (`packages/client-view/src/components/CommentsBox.vue`, with its

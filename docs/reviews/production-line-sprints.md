@@ -1598,3 +1598,71 @@ and the platform admin's "Remove from agency" with the return by a new invitatio
       is not ruled.
 - [ ] `editing_enabled` may only be switched on after Pedram's walk of the editor screens.
 - [ ] CI: the `e2e-main` job gains a MinIO service and the two PL-7.1 Playwright steps (`pl71_e2e`, each spec run alone).
+
+### PL-7.1 closed: walked by Pedram, walk fixes A1 to A7 built (2026-12-08; on branch `pl`; not merged, not deployed)
+
+**In plain words, what PL-7.1 delivers.** Agencies can have video editors. An agency admin invites an editor; the editor has their own
+small workspace (My jobs, Open pool, the job page, Settings) and never sees the agency's pages. When a creator's footage is approved,
+an editing job is made for each script. Admins and managers assign jobs, or editors claim them from the open pool. On the job page
+the editor reads the frozen script, downloads the approved clips, the creator's extra files and the brand's editing kit, and asks
+the team questions. The agency's wave has an Editing tab (the jobs, who edits each, the due day, notes, questions, and the wave's
+editing settings). A platform admin can remove a member from an agency, with a reason; the person gets one mail and can come back
+only by a new invitation. Everything is behind two flags, both off.
+
+**Rulings in force** (the full text is in `pl-7-1-review.md` and `pl-7-1-member-removal.md`):
+
+- Stage 1 and 2: the rulings recorded above and in the review (R1 to R4, Q-numbers, R-1 to R-7, rulings 1 to 3 of 2026-12-08).
+- Pedram's walk (2026-12-07 to 08):
+  - **A1:** a signed-in person with no active agency membership and no creator profile gets one plain page, "You no longer have
+    access to a workspace", with Sign out, on every address; never a layout, a menu or an agency request. The agency pages need an
+    active membership whose role is not editor; the editor pages an active editor membership.
+  - **A2:** both mails (removal, new invitation) must reach the catcher Pedram is given, proven through the real screens.
+  - **A3:** My jobs and the job page match frames 01 and 02, visual only.
+  - **A4:** the job's questions use the comments panel of the strategy and script steps.
+  - **A5:** one "Download everything", top right, with its hint; "Download clips" only for 2 or more clips.
+  - **A6:** the wave's editing settings in rows; the texts full width, multi-line, with their limit.
+  - **A7 (ruling 2):** a job back in the pool returns the creator's card from In edits to where it came from, and re-film is
+    possible again, unless an editor or a cut is on any of the creator's jobs in that wave. Tech-debt 140 closed.
+- **Found in the close-out, for Pedram to confirm:** staff can answer questions and write notes on the wave's Editing page (the
+  product, and ruling f "the team answers"); one line of the Stage 2 record says staff only read. Nothing was changed.
+
+**What the walk fixes changed:** A1 `e0b794e5` (tech-debt 142 closed), A2 the walk stack's queue worker (outside the repository)
+plus the invitation link for a signed-in person (`e0b794e5`), A3 `9d8b2d56`, A4 `cccf79cd`, A5 `0c4f77bc`, A6 `2c1bc374`, A7
+`056a44be`, the phone fix found in the browser pass `5fae536f`, the browser checks `d128fa6f`.
+
+**PROD-DATA RISK: NONE.** No migration in the walk fixes. No data command. No existing row is changed by deploying this: the code
+that moves a board card runs only when a job goes back to the pool, which needs `editing_enabled` on. With both flags off, nothing
+new runs.
+
+**Migrations (all from Stage 1, unchanged since):** `2026_12_08_100200` to `100203`, four new tables (`wave_editing_settings`,
+`editing_jobs`, `editing_job_messages`, `brand_editing_kit_files`). Schema-only, `SET LOCAL lock_timeout = '5s'`, rehearsed up,
+down, up on PostgreSQL 16, 17 and 18. Nothing existing is altered, so no lock on a live table.
+
+### Merge checklist: added by PL-7.1 close (names only; no values)
+
+- [ ] **Flag `editing_enabled`**, off by default; needs `handoff_enabled`. Switched on only by Pedram, per environment, after his
+      walk of the editor screens.
+- [ ] **Flag `member_removal_enabled`**, off by default, independent. Off: no Remove item in the admin app, the route answers 404.
+- [ ] **The mails:**
+  - "Your access to <agency> has ended." on a removal: one mail, no reason in it, always sent (an account notice);
+  - the team invitation, now also for an editor (existing mail);
+  - "job assigned" to an editor, under the editor's e-mail preference.
+  - Each in 24 locales, all but English machine-written: a native reading is needed (tech-debt 136 and 141).
+  - Queued mails need a running queue worker on every environment. That is what failed on the walk stack (A2).
+- [ ] **Removal is platform-admin only**, in the admin app, with a required reason. The agency's Team page has no removal. The last
+      admin of an agency can never be removed.
+- [ ] **A removed person** keeps their account and can sign in. With no other workspace they see only the no-workspace page with
+      Sign out (A1). They come back only by a new invitation, which re-activates the old membership with the new role.
+- [ ] **Privacy lines** (for the privacy text, R2):
+  - a creator's erasure keeps the editing job, its thread, its notes and the approved clips; her name and her "what I said" text
+    leave the editor's page;
+  - agency people, editors included, are not erasable by the engine (unchanged);
+  - audit payloads hold ids and codes only: no message text, no file name;
+  - the removal reason (10 to 2000 characters, written by the platform admin) is stored once, in the audit entry's own `reason`
+    column (R-6), and is not in the mail (R-5).
+- [ ] **The PostgreSQL Pest run needs `memory_limit=2G`** (`composer test:pg`, tech-debt 138). It prints its peak with the
+      `[peak-memory]` line; cite it at every push.
+- [ ] **CI `e2e-main`:** a MinIO service, a Mailpit service (same image as the walk stack), and five PL-7.1 Playwright steps
+      (editor, member removal, no workspace, walk fixes, mails), each spec alone on a fresh `pl71_e2e`.
+- [ ] **Staff and questions:** Pedram confirms that staff may answer an editor's questions (see above).
+- [ ] The Stage 2 items "Decide before merge: tech-debt 140" and "tech-debt 142" are resolved by A7 and A1.
