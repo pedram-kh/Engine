@@ -323,3 +323,97 @@ Pedram gave his word for a third push, under five conditions:
 ### Containers and databases (state at push C)
 
 `pl71-pg16`, `pl71-pg17` and `pl71-pg18`, each holding `pl71_test`, are **kept** for the screens stage, as ruled. `pl71_mig_test` was dropped on all three after the rehearsals.
+
+## Stage 2 (2026-12-08): editor screens, agency editing screens, member removal
+
+Prompt: "PL-7.1 STAGE 2: EDITOR SCREENS, AGENCY EDITING SCREENS, AND MEMBER REMOVAL. NO PUSH." Start tip `85394685` (= origin/pl,
+`0 0`, clean).
+
+### Part 0 — CI at the start tip
+
+Run 47973139255 on `85394685`: all ten jobs green (Walks agency 126, Walks creator 146, Backend hermetic + SQLite, Backend quick,
+Backend PostgreSQL whole suite, Frontend, Portal, E2E main, E2E portal, E2E admin). The PostgreSQL job printed
+`[peak-memory] 994.0 MB peak of memory_limit 2G`. The job was still running at the start; it was read again after Part 1.
+
+### What was read for Stage 2
+
+In full: `docs/reviews/pl-7-plan.md`, this file, `docs/WORKING-PROCESS.md` §4.0 to §4.2. Figma file `lYy90qzKk029vjoVCPExs2`: frame 01
+read with `get_design_context` in full; frame 02's code came back cut off after the "Files for this job" rail, so its Creator and
+Questions cards were read from the frame's screenshot only (recorded in `pl-7-1-design-differences.md`).
+
+### Part 1 — the editor's side (commit `1fadf4f4`)
+
+- The web wall: `requireNotEditor` on all 35 agency-shell routes (after `requireAgencyUser`, before any MFA gate); `requireEditor` on the
+  seven editor routes; an editor at "/" lands on My jobs, at any other agency address on a plain "not available" page. The
+  architecture tests pin both sets (the route parser was taught that a wrapped guard list ends with an indented `]`).
+- `EditorLayout` (its own shell, not the agency shell with items hidden): My jobs, Open pool (with the open count), Settings. With
+  `editing_enabled` off it shows one sentence and keeps only Settings and sign-out, with no `editing/*` request. It lives in
+  `modules/agency/layouts/` because only that module may import the agency theme; pinned on purpose in `agency-frozen.spec.ts`.
+  `App.vue` gains the `editor` layout branch and is re-pinned on purpose in `shared-tokens-frozen.spec.ts` (no token or style change).
+- My jobs (frame 01), Open pool (Claim; "Another editor took this job a moment ago." when someone was faster), the job page (frame 02:
+  spec, notes, script in the local language with English, the approved clips beside each block with play in page and the footage
+  rule's sentence when the browser cannot play, "what I actually said", extras, brand kit, one link per file asked for at that
+  moment, "Download everything" one after another, script-changed banner, on hold, Start and Give back, questions thread), personal
+  Settings (language, look, notification preferences, two-step sign-in).
+- Strings: 148 keys under `app.editing`, in `en` and the 23 other locales (machine-written, not checked by a native speaker).
+
+### Part 2 — the agency side (commit `488d9b22`)
+
+- Team page: the invite dialog offers Editor only with `features.editing` on; the two editor refusals are plain sentences
+  (`invitation.editor_must_be_new` under the address, the same words whatever the address is; `invitation.role_not_available` under
+  the role). The accept page shows one plain card for either. The Team filter gains Editor with the flag on.
+- The wave's Editing tab (no frame, ruling R4): `waves.editing`, reached from an "Editing" button on the wave page. Jobs with stage,
+  editor (or "In the open pool"), due day; a job panel with Assign / Reassign (active editors from the members list), due day, notes and
+  the questions thread; the wave's editing settings (the fixed fields and "edits due N days before go-live"). What a viewer may do
+  comes from each job's `can`; staff read only.
+- The brand page's Editing kit: list, download (a link at that moment), upload with the existing footage uploader (adapter
+  `kitUpload.ts`, the uploader itself unchanged), the 500 MB cap refused before any request, remove after a confirm.
+- The board: nothing new was needed. The card moves to In edits when an editor is on the job (step B, `EditingAssignments::putOn`),
+  the move's history line reads "an editor started work on the footage", and the agency's re-film is refused with "Editing has started
+  on this footage, so a re-film can no longer be asked here." (PL-6.3 `FootageReviewDialog`). Proven by the existing step-B Pest tests
+  and `footageLogic.spec.ts`; not walked yet.
+- Flag off: no Editing button, no kit card, no Editor in the invite or the filter, no node and no `editing/*` request (specs for each,
+  break-reverted F-1 to F-4).
+- A defect found and fixed before commit: the first build of the Editing page drew its settings card, and so asked for the settings,
+  in the moment before the flag-off redirect. The page now draws nothing with the flag off (break-revert F-4).
+- Strings: 42 more keys (`app.editing.kit`, `app.editing.agency`, the Editor role, the invite and accept refusals), all 24 locales,
+  machine-written.
+
+### Questions for Pedram from Parts 1 and 2
+
+1. "Start" in the prompt: the backend has no separate start. The card moves to In edits when an editor is on the job (claimed or
+   assigned, plan Q4). On the job page "Start editing" on a pool job is the claim. An assigned job is already "started" in that sense,
+   so the walk world's "one assigned, one started" are the same state on the board. Recorded, not changed.
+2. The plan's line "the card drawer shows In edits · <editor>" needs the editor's name in the board payload, which it does not carry.
+   Not built in Stage 2; the Editing tab shows the editor.
+
+### Part R — stopped before building
+
+The read the prompt asks for first is in `pl-7-1-member-removal.md`. R-4 (re-invite gives a new membership) cannot be built without
+changing the existing `agency_users` unique index, so Part R stopped there, as the prompt says. No removal code, flag, migration, mail
+or admin screen was written. Parts 3 and 4 were not started: the walk world, the admin E2E spec and the merge checklist all include
+removal, and building them before the ruling would mean doing them twice.
+
+### Runs in Stage 2 (Parts 1 and 2)
+
+- Vitest by folder, `VITEST_MAX_WORKERS=2`, apps/main: `src/modules/editing`, `src/modules/agency-users`, `src/modules/brands`,
+  `src/modules/waves`, `src/core/i18n`, `tests/unit/architecture`, `tests/unit/modules/agency`, `tests/unit/core/router`: 155 files,
+  2135 tests, all passed (after Part 2, before its commit).
+- `packages/api-client`: `tsc --noEmit` clean; Vitest 11 files, 249 tests passed.
+- vue-tsc: apps/main, apps/admin, apps/portal clean (admin and portal after Part 1, since `AgencyRole` widened; main after each part).
+- ESLint: apps/main whole project exit 0 after Part 1 (14 warnings, none in touched files); touched folders exit 0 after Part 2.
+- Prettier: every touched file written; the locale files checked clean.
+- Break-reverts: W-1 to W-3, C-1, C-2 (Part 1); E-1 to E-3, F-1 to F-4, C-3 (Part 2). See `pl-7-1-break-reverts.md`.
+
+### Not run, not read, not proven
+
+- No Pest run: Stage 2 changed no backend file. Not run: `src/composables`, apps/admin unit tests (admin source unchanged; its type
+  check was run), the walk baselines, any Playwright spec, any real-browser check, the frame comparison in a browser.
+- The board's In edits and re-film refusal: proven by the earlier tests only, not walked.
+- The 23 non-English translations: machine-written, checked for keys and placeholders only.
+- Not proven in a browser: playing a clip in the page, the one-after-another downloads, the kit upload against a real object store.
+
+### Throwaway databases, containers and files (Stage 2)
+
+None created: no database, no container, no server started. Scratch files only, in the session scratchpad (translations and copies
+used for the break-reverts).
