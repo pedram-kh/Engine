@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
 use Laravel\Pennant\Feature;
 use Tests\Support\ConceptFixtures;
+use Tests\Support\Pl71Fixtures;
 use Tests\Support\ScriptFixtures as SC;
 use Tests\Support\StrategyFixtures as S;
 use Tests\TestCase;
@@ -49,12 +50,17 @@ it('R7: no GET under the waves routes writes, on an unprovisioned wave and on an
     ConceptFixtures::usp($w, 'B');
     Feature::activate(StrategyEnabled::NAME);
 
+    // PL-7.1: every later flag on too (handoff, footage, editing), so the editing GET is answered, not refused.
+    Pl71Fixtures::allFlags();
+
     $bare = Wave::factory()->forBrand($w['agency']->id, $w['brand']->id)->unprovisioned()->create();
 
     $params = static fn (Wave $wave): array => [
         'agency' => $w['agency']->ulid, 'brand' => $w['brand']->ulid, 'wave' => $wave->ulid,
         'concept' => $concept, 'script' => $script->ulid, 'slot' => $slot->ulid, 'market' => $w['mk']['SK'],
         'image' => '01HZZZZZZZZZZZZZZZZZZZZZZZ', 'number' => 1, 'creator' => $slot->ulid,
+        // PL-7.1: the wave editing spec (`GET .../editing/waves/{waveUlid}/settings`).
+        'waveUlid' => $wave->ulid,
     ];
 
     $gets = collect(Route::getRoutes()->getRoutes())
@@ -64,6 +70,7 @@ it('R7: no GET under the waves routes writes, on an unprovisioned wave and on an
     // rule, tested in SeenRecordTest (the only write a portal GET may make is the seen row, never from the header, an image or the preview).
     expect($gets->count())->toBeGreaterThan(15);
 
+    $answered = [];
     foreach ([$w['wave'], $bare] as $wave) {
         $map = $params($wave);
         foreach ($gets as $route) {
@@ -74,8 +81,16 @@ it('R7: no GET under the waves routes writes, on an unprovisioned wave and on an
                 }
                 $url = str_replace('{'.$name.'}', (string) $map[$name], $url);
             }
-            $writes = getWrites(fn () => S::call($w['admin'], 'GET', $url));
+            $status = 0;
+            $writes = getWrites(function () use ($w, $url, &$status): void {
+                $status = S::call($w['admin'], 'GET', $url)->getStatusCode();
+            });
+            if (str_contains($route->uri(), '/editing/')) {
+                $answered[] = $status;
+            }
             expect($writes)->toBe([], "GET {$route->uri()} wrote on wave {$wave->ulid}");
         }
     }
+    // Control: the editing GET was really answered (200) on both waves, not refused by a flag.
+    expect($answered)->toBe([200, 200]);
 });
