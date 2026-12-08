@@ -121,6 +121,176 @@ Break-reverts: `docs/reviews/pl-7-1-break-reverts.md`, step A, 23 breaks (rows 1
 - Docker Desktop was started this session (`open -a Docker`); it auto-started containers that already existed
   (`catalyst-*`, `redis`, `global_postgres`). None of them was used or touched.
 
+## Step A — CI, and the chunk reopened
+
+Push A (tip `468ab092`) ran CI as run **47946895194**. Eight jobs were green: the two walks, the frontend, the portal, the quick backend job and the three E2E jobs. **Both backend suites were red** on one test each, the same one: `Pl61AgencySignalsTest` pins the keys of `/me`'s feature list, and step A added `editing` to it. The PostgreSQL job reported 6513 passed, 1 failed and 2 skipped; the SQLite job reported 61 passed and 1 failed.
+
+Step A's local checks did not include the Strategy folder, where that pin lives. That was the gap. Under PROJECT-WORKFLOW §5.41 the red CI reopened the chunk. The fix is commit `c48e1d4a` (the pin gains `editing`). It goes out in push B, and push B's CI is cited below.
+
 ## Step B
 
-Recorded below when step B runs.
+PROD-DATA RISK: **NONE.** Four new tables, all empty at deploy. The migrations are schema-only, and no command writes a row of production data. Every new write path is behind `editing_enabled`, which is off at deploy. With the flag off, no editing job is born; the job-birth test proves this with a positive control.
+
+Commits, all on `pl`, oldest first:
+
+- `c48e1d4a` test(strategy): pin the editing key in the /me feature list (the step A CI fix)
+- `29fb2db5` (a) the four tables, their models and erasure entries
+- `1195a20e` (b)(g) jobs are made when a creator's whole footage is approved; the card moves to "In edits"; a re-film is blocked after that
+- `6e847720` (c) claim, assign, give back, due dates and notes
+- `049d6c79` (d) the editor's job page and short download links
+- `9a796617` (e) the wave editing spec and the brand kit uploads
+- `3d994f8a` (f) the questions thread of a job
+- `7db6881c` (h) bells, and the job-assigned mail in 24 locales
+- `689ded71` (i) audit actions and erasure decisions
+- `75dcf41f` (j) the 23 editing routes behind the flag and the editor wall
+- `10c89538` (j) the races on PostgreSQL
+- `9a390628` (k) the editing spec GET joins the no-write map; the waves pin leaves out `editing.*`
+- `badb001d` (k) the four editing migrations join the strategy schema rollback list
+- this file, the break-reverts file, the sprint record, tech-debt rows 135 and 136, and the deploy log (docs commit)
+
+The intermediate commits were tested as a whole at the tip, not one by one.
+
+### Each lettered part
+
+| Part                               | Result                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| a. Migrations and models           | 4 tables: `wave_editing_settings`, `editing_jobs` (one per brief and script, unique), `editing_job_messages`, `brand_editing_kit_files`. Each has `SET LOCAL lock_timeout = '5s'` first and is schema only. Rehearsed up, down, up on PG 16, 17 and 18 (below). The CHECK constraints are proven on PG16 by name; that test is skipped on SQLite.                                                                                                                                                                                                                                                                                                                       |
+| b. Job birth and races             | A job is made once, when the whole footage of a brief is approved, one per script. It does nothing with the flag off. A re-film asked before anyone edits puts the job on hold. "Send update" moves a job with no editor to the new version. Under an editor, the job keeps its editor and is marked `script_changed`. A script that left the brief holds its job for good. Races E1, E2, E7, E8 and E10 are proven with two real connections on PG16 and PG18.                                                                                                                                                                                                         |
+| c. Assignment and the pool         | Only an editor claims. Admin and manager assign and reassign, checking the revision they saw (409 `editing.stale`). The target must be an editor of the agency. The editor gives back their own job only. The lists: an editor sees "mine" and "pool"; the team sees all.                                                                                                                                                                                                                                                                                                                                                                                               |
+| d. The editor's payload            | The script is the frozen version the brief carries. The clips are the current approved ones, with the creator's "what I said" text and her extra files. Of the creator, only the name and the market. Links: at most 5 per batch, 5 minutes, as attachments, named from codes. They go only to the job's editor and the team; a pool preview gets no kit, no download right and no link. A replaced clip, another agency's clip or a made-up id is 404.                                                                                                                                                                                                                 |
+| e. Editing spec and brand kit      | Admin and manager write the spec, with a revision. The team reads it, and so does an editor who holds a job of the wave. Kit files are any type up to 500 MB, uploaded in resumable parts with a finishing step (start, parts, complete; abort; remove). Download only. The audit row holds ids, the kind and the size, never the file name.                                                                                                                                                                                                                                                                                                                            |
+| f. The thread                      | The editor asks and the team answers; a pool editor and another agency's editor get 404. A double post is one row (`request_id`). Only the author edits or removes; a removed message keeps its place with no text. Plain text, 1 to 2000 characters; at most 500 messages per job; the 31st message in a minute is 429. The audit row holds the length, never the text.                                                                                                                                                                                                                                                                                                |
+| g. "In edits", and re-film blocked | A claim moves the card to "In edits" (event key `wave_creator.editing_started`). After that, a re-film is refused, by the board and by the job itself (break B-b3).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| h. Bells and mail                  | 7 bell types: `editing.job_assigned`, `job_unassigned`, `job_claimed`, `question_posted`, `answer_posted`, `pool_grew` and `script_changed`. Who they ring: an assignment rings the editor (bell and mail, in their language); a reassignment rings the old editor (bell only). A claim rings admins and managers (not staff, not the editor). A question also rings the staff member recorded as the one who assigned the job. New pool jobs ring every editor of the agency, once per wave per day. Only "job assigned" sends mail, and it follows the editor's e-mail preference (the bell still rings). All 24 locales are **machine-written** (tech-debt row 136). |
+| i. Audit and erasure               | 19 new audit actions. Their payloads hold ids and codes only; the key guard has a PL-7.1 group of 17 non-personal keys. A creator's erasure keeps the job, its thread, its notes and the approved clips (R2). Her name and her own "what I said" text disappear from the editor's page, and the editor can still download the clips. Editors and agency people are refused by the erasure engine, and no editing row changes (see change 6). Ad file names (R2) arrive with the ads in PL-7.2; nothing in PL-7.1 stores one.                                                                                                                                            |
+| j. Proofs and gates                | Every route is classified (counts below). With the flag off, all 23 editing routes answer 404 `not_found` for admin, manager, staff and editor. They read the body of no request, run no query on an editing table and write nothing. The control: the same calls go through with the flag on. The footage review, the board and the wave's creators answer **byte-identically** with the flag on and off while a job exists. The race proofs are in `Pl71LockProofsTest`. Break-reverts are listed in the break-reverts file.                                                                                                                                          |
+| k. Checks                          | Below.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+
+### Route counts (printed `[pl71-route-counts]` by the classification test)
+
+584 routes in all, 23 more than step A's 561. All 23 new routes are editing routes, and every one is on `EditorWall::ALLOWED`.
+
+| Class                 | Count                                                                            |
+| --------------------- | -------------------------------------------------------------------------------- |
+| agency_editor_refused | 275 (unchanged)                                                                  |
+| agency_editor_allowed | 23 (the `editing.*` routes; inside each one the service decides who may do what) |
+| creator               | 85                                                                               |
+| admin_panel           | 76                                                                               |
+| client_portal         | 58                                                                               |
+| public                | 47                                                                               |
+| personal              | 20                                                                               |
+
+What the wall tests prove now:
+
+- **Sweep:** on all 274 routes behind the wall (the 275th refused route, bulk invite, is admin-checked inline), an editor is stopped by the wall and an admin of the same agency passes, with the flag on and off.
+- **Classification:** "allowed" in the class file must agree with `EditorWall::ALLOWED`.
+- **Allowed routes:** on the 23 allowed routes the wall lets the editor through. What the editor may then do is decided by the editing services and proven in the Editing tests (for example, claim but not assign; read a job of the pool but not download from it).
+- **Break B-j2:** dropping the claim route from the allow-list turned the sweep red, and 6 assignment tests too.
+
+### Migration rehearsals (R7)
+
+| Server                                       | Database        | Result                                                                                                                                                                                     |
+| -------------------------------------------- | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| PostgreSQL 16 (`pl71-pg16`, 127.0.0.1:55416) | `pl71_mig_test` | All PL migrations up; down to 0 PL tables; up again. Schema fingerprint before = after (`3b7afa98…`, 3114 facts). The four editing migrations each ran in one transaction, in under 20 ms. |
+| PostgreSQL 17 (`pl71-pg17`, 127.0.0.1:55417) | `pl71_mig_test` | Same; fingerprint before = after (`3b7afa98…`, 3114 facts).                                                                                                                                |
+| PostgreSQL 18 (`pl71-pg18`, 127.0.0.1:55418) | `pl71_mig_test` | Same; fingerprint before = after (`5fea91cc…`, 4056 facts; PG18's catalogue lists more facts, e.g. NOT NULL constraints).                                                                  |
+
+The locks each migration takes are logged per migration. The editing tables take ShareRowExclusive on their parent tables while the foreign keys are made: agencies, users, waves, brands, creators, handoff_briefs, wave_scripts, wave_script_versions and editing_jobs. They never take AccessExclusive on a table that already exists.
+
+### Runs (step B, at tip `badb001d` unless said)
+
+SQLite (in memory), by folder:
+
+| Folder                                                                                                                                                                                                                 | Result                                                                                                                                                        |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Editing                                                                                                                                                                                                                | 48 passed, 1 skipped (the PG-only CHECK test)                                                                                                                 |
+| Agencies                                                                                                                                                                                                               | 357 passed, 1 skipped                                                                                                                                         |
+| Tenancy                                                                                                                                                                                                                | 39 passed                                                                                                                                                     |
+| Audit                                                                                                                                                                                                                  | 50 passed                                                                                                                                                     |
+| Erasure                                                                                                                                                                                                                | 341 passed, 1 skipped                                                                                                                                         |
+| Unit                                                                                                                                                                                                                   | 223 passed                                                                                                                                                    |
+| Strategy                                                                                                                                                                                                               | **first run: 1 failed** (`GetsNeverWriteTest`: the new editing GET had a parameter the test could not fill). Fixed in `9a390628`; then 848 passed, 44 skipped |
+| Waves                                                                                                                                                                                                                  | **first run: 1 failed** (`WaveApiTest` B1: the route pin counted the two editing-spec routes). Fixed in `9a390628`; then 205 passed, 3 skipped                |
+| Notifications                                                                                                                                                                                                          | 378 passed                                                                                                                                                    |
+| Console                                                                                                                                                                                                                | 119 passed                                                                                                                                                    |
+| LockProofs                                                                                                                                                                                                             | 64 skipped (PostgreSQL only)                                                                                                                                  |
+| TestHelpers                                                                                                                                                                                                            | 146 passed                                                                                                                                                    |
+| Database                                                                                                                                                                                                               | 35 passed                                                                                                                                                     |
+| The 10 other files that read the route table (Portal gates, wall and tenancy; Questionnaire gates; PL-6X.2 gates; Identity sign-up rate limit, account deletion and guard swap; Creators invariants and verified gate) | 101 passed                                                                                                                                                    |
+
+PostgreSQL 16.15, container `pl71-pg16`, database `pl71_test`, one file at a time (292 files, 293 runs: one file ran twice, red and then green):
+
+| Folder        | Files | Result                                                                                                                                                                                                                                        |
+| ------------- | ----- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Editing       | 8     | 49 passed                                                                                                                                                                                                                                     |
+| Agencies      | 27    | 358 passed                                                                                                                                                                                                                                    |
+| Tenancy       | 5     | 39 passed                                                                                                                                                                                                                                     |
+| Audit         | 8     | 50 passed                                                                                                                                                                                                                                     |
+| Erasure       | 29    | 342 passed                                                                                                                                                                                                                                    |
+| Unit          | 28    | 223 passed                                                                                                                                                                                                                                    |
+| Strategy      | 105   | **first run: 1 failed** (`StrategySchemaTest`: the rollback could not drop `handoff_briefs`, because `editing_jobs` points at it; SQLite did not show this). Fixed in `badb001d`; that file then passed 10 of 10. All the other files passed. |
+| Waves         | 18    | 208 passed                                                                                                                                                                                                                                    |
+| Notifications | 18    | 378 passed                                                                                                                                                                                                                                    |
+| Console       | 13    | 119 passed                                                                                                                                                                                                                                    |
+| LockProofs    | 8     | 64 passed (PL-7.1: 6)                                                                                                                                                                                                                         |
+| TestHelpers   | 17    | 146 passed                                                                                                                                                                                                                                    |
+| Database      | 8     | 35 passed                                                                                                                                                                                                                                     |
+
+PostgreSQL 18, container `pl71-pg18`, database `pl71_test`: all 8 LockProofs files, 64 passed (PL-7.1: 6; PL-6.3: 10).
+
+Other checks:
+
+- Pint `--test` passed on the whole API.
+- Larastan on the whole project: no errors (39 typing errors in the new tests were fixed before this).
+- Main SPA: notification, board and architecture specs, 1690 passed (targeted, not the full suite).
+- Typecheck clean for `packages/api-client`, `apps/main`, `apps/admin` and `apps/portal`.
+- ESLint clean on the changed main files.
+
+Walk baselines: no page changed in this stage. The frontend change is limited to:
+
+- notification registry entries;
+- bell icons;
+- one history line;
+- locale strings, which appear only when an editing bell or event exists, and none can exist with the flag off.
+
+The walk baselines were **not run locally**. CI's two walk jobs on push B are the proof, cited in the deploy log.
+
+Break-reverts: see `docs/reviews/pl-7-1-break-reverts.md`, step B. There are 30 gates in 32 runs, each restored byte-identical. Two first runs stayed green and the tests were fixed; both are named there.
+
+### Changes from the plan, and why
+
+1. **The brand kit is in PL-7.1** (the prompt's B(e)). The plan had it in PL-7.2, uploaded with a single presigned PUT. It uses the resumable upload instead, because a 500 MB file needs parts.
+2. **E9 (an editor removed while holding a job) does not apply.** There is no member-removal path in the product today. When one is built, it must release the editor's jobs.
+3. **"Give back only before the first upload"** comes in PL-7.2, which is where uploads are built. Today an editor can give back their own job at any time.
+4. **Bell texts and registry entries were added now**, although the screens come later. CI's registry and parity specs require every notification type to have a template, an icon, a destination and 24 locale strings. They are registered with destination `list`, no preference row and recipient `agency`. The registry spec has a narrow, named exemption, `PL71_EDITING_NO_SCREEN_YET`, which allows `list` for these 7 types until the editor screens exist.
+5. **The board event key was renamed** from the plan's wording to `wave_creator.editing_started`. The board history translates only keys of the form `wave_creator.*`; any other key would have shown raw.
+6. **Erasure covers creators only.** `ErasureEngine` and `SubjectSet` resolve creator accounts only: an agency user, editors included, throws `SubjectNotErasable`. An agency user's row also cannot be deleted, because its foreign keys restrict it. So "a former team member" (R2) is shown only when an author's account row is gone and the foreign key is set to null. **No product path does that today.** The read side is built and tested by nulling the column directly.
+7. **No normal-campaign test.** Editing jobs are born from footage, and footage needs a hand-off brief, so a campaign without a brief has no path to a job.
+8. **A job's due date is always set.** `go_live_on` is NOT NULL on the wave, so the "no due date" branch the plan described cannot be reached. It was dropped, not tested.
+9. **Two proofs were dropped as impossible in a test.** A LogicException ("called outside a transaction") cannot be reached under `RefreshDatabase`, which always holds a transaction. It is **not proven**.
+10. **PL-6.3's lock-proof helper ignores a user override.** Found while building `lp71Job`; recorded as tech-debt row 135. Not changed in the closed PL-6.3 test.
+11. **Two existing pins gained the editing routes** (`9a390628`). `GetsNeverWriteTest` now fills `waveUlid` and runs with every flag on. Its new control proves the editing GET answered 200 on both waves, so the "no write" check is real for it. `WaveApiTest` B1 leaves out `editing.*` routes, which have their own pin. A third pin, `StrategySchemaTest`, gained the four editing migrations in `badb001d`.
+
+### Not run, not read, not proven
+
+- **Not run:** the full suite locally (CI is the full run). The walks locally. The main SPA full vitest suite (targeted specs only). PG17 test runs (R7 asks PG17 for rehearsals only).
+- **Not proven:**
+  - "A former team member" through a real product path (none exists; see change 6).
+  - The LogicException guard (change 9).
+  - The PL-6.3 lock proofs as the admin (tech-debt row 135).
+  - The 24 locales' wording (machine-written, row 136).
+  - Each intermediate commit on its own (only the tip was tested).
+- **Not built:** a sweep for abandoned brand-kit uploads (tech-debt row 137).
+- **Know before the flag goes on:** the "job assigned" mail links to `/editor/jobs/<job>` in the agency app, and that page is built in Stage 2. The flag must stay off until the editor screens exist.
+- **Not read:** the documents outside the prompt's reading list (as step A).
+- **Machine-written:** every new string in the 24 locales.
+
+### Throwaway databases and containers (state at the end of step B)
+
+| Container   | Server                         | Databases                                            | State                                                              |
+| ----------- | ------------------------------ | ---------------------------------------------------- | ------------------------------------------------------------------ |
+| `pl71-pg16` | PostgreSQL 16, 127.0.0.1:55416 | `pl71_test` (test runs), `pl71_mig_test` (rehearsal) | see the deploy log entry and the final report for what was dropped |
+| `pl71-pg17` | PostgreSQL 17, 127.0.0.1:55417 | `pl71_mig_test`                                      | as above                                                           |
+| `pl71-pg18` | PostgreSQL 18, 127.0.0.1:55418 | `pl71_test` (lock proofs), `pl71_mig_test`           | as above                                                           |
+
+All three containers were created in this session. `catalyst`, `catalyst_demo` and the `catalyst-*` containers were not touched.

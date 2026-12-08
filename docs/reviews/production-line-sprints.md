@@ -1555,3 +1555,22 @@ New tables: the ten of PL-6X.1 (`2026_12_05_100000` to `100009`; see `pl-6x-1-re
 - [ ] Privacy text (R2): nothing about PL-7 was put to Jordan; the rulings above are Pedram's.
 - [ ] Flag `editing_enabled` (needs `handoff_enabled`), off by default, switched on per environment by Pedram.
 - [ ] Every PL-7 migration rehearsed up, down, up on PostgreSQL 16, 17 and 18 (R7); lock proofs on 16 and 18.
+
+### PL-7.1 Stage 1 (rulings and backend) built on branch `pl` (2026-12-08; not merged, not deployed; no screen)
+
+Read `pl-7-1-review.md` and `pl-7-1-break-reverts.md`. It went out in two pushes. Step A is the `agency_editor` role, the flag and the editor wall. Step B is editing jobs, assignment and the pool, the editor's job page, the wave editing spec, the brand kit, the questions thread, bells, audit and erasure.
+
+Everything is behind `editing_enabled`, which needs `handoff_enabled`. With the flag off, the 23 editing routes refuse with 404, no job is born, and the footage review, the board and the wave's creators answer byte-identically.
+
+- **New settings:** none.
+- **Scheduled command:** none new.
+- **New tables (4, no existing table changed):** `wave_editing_settings`, `editing_jobs`, `editing_job_messages`, `brand_editing_kit_files` (migrations `2026_12_08_100200` to `100203`). Each was rehearsed up, down, up on PostgreSQL 16, 17 and 18.
+- **Routes:** 584 in all; 23 on the editor allow-list, all of them `editing.*`.
+
+### Merge checklist: added by PL-7.1 Stage 1 (names only; no values)
+
+- [ ] The four migrations above (`2026_12_08_100200` to `100203`). All are new tables, schema-only, with `lock_timeout` 5s. No production data is touched.
+- [ ] **`editing_enabled` stays off until the editor screens exist.** The "job assigned" mail links to `/editor/jobs/<job>` in the agency app, which Stage 2 builds.
+- [ ] Erasure (for the privacy text, R2): a creator's erasure keeps the editing job, its thread, its notes and the approved clips. Her name and her "what I said" text are removed from the editor's page. Agency people, editors included, are not erasable by the engine (unchanged).
+- [ ] 24 locales of the new strings are machine-written and need a native reading: 7 bell types, the "job assigned" mail, and the board history line `wave_creator.editing_started`.
+- [ ] Brand-kit objects stay in the bucket when a brand is archived. Abandoned kit uploads are not swept (tech-debt row 137).
