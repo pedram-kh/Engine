@@ -13,6 +13,8 @@ export const ELI = 'eli@pl71-walk.example.test'
 export const STAFF = 'staff@pl32-walk.local'
 export const MANAGER = 'manager@pl32-walk.local'
 export const ADA = 'admin@pl32-walk.local'
+/** Agency A's second admin (Pedram's ruling of 2026-12-08), so a removed admin can be tested. */
+export const AVA = 'ava@pl71-walk.example.test'
 
 export const ADMIN = 'http://127.0.0.1:5174'
 export const API = 'http://127.0.0.1:8000'
@@ -23,6 +25,7 @@ export interface Ids {
   agencyB: string
   edna: string
   eli: string
+  ava: string
   manager: string
   staff: string
   bea: string

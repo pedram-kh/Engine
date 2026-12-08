@@ -93,7 +93,11 @@ it('seeds the editing world: one job in the pool, one assigned, one started with
     // agency B has exactly one admin (the walk's "the last admin cannot be removed"); agency A has more than one (control)
     $admins = fn (string $slug): int => DB::table('agency_users')->join('agencies', 'agencies.id', '=', 'agency_users.agency_id')
         ->where('agencies.slug', $slug)->where('agency_users.role', AgencyRole::AgencyAdmin->value)->whereNull('agency_users.deleted_at')->count();
-    expect($admins('pl32-walk-agency-b'))->toBe(1);
+    expect($admins('pl32-walk-agency-b'))->toBe(1)
+        ->and($admins('pl32-walk-agency-a'))->toBe(2);
+    // the second admin of agency A (ruling 2026-12-08): Ava, on a reserved example domain, an admin
+    expect(Pl71WalkSeeder::AVA)->toEndWith('.example.test')
+        ->and(DB::table('agency_users')->join('users', 'users.id', '=', 'agency_users.user_id')->where('users.email', Pl71WalkSeeder::AVA)->value('agency_users.role'))->toBe(AgencyRole::AgencyAdmin->value);
     // the three editors are on reserved example domains
     foreach (Pl71WalkSeeder::EDITORS as $email) {
         expect($email)->toEndWith('.example.test')
@@ -105,6 +109,7 @@ it('sets the typed password on the editors too, and the password is in no seeder
     Pl71WalkSeeder::$password = 'typed-by-the-operator-7';
     $this->seed(Pl71WalkSeeder::class);
     expect(Hash::check('typed-by-the-operator-7', User::query()->where('email', Pl71WalkSeeder::EDNA)->firstOrFail()->password))->toBeTrue()
+        ->and(Hash::check('typed-by-the-operator-7', User::query()->where('email', Pl71WalkSeeder::AVA)->firstOrFail()->password))->toBeTrue()
         ->and(Hash::check('typed-by-the-operator-7', User::query()->where('email', Pl32WalkSeeder::ADMIN_EMAIL)->firstOrFail()->password))->toBeTrue();
     foreach ([...glob(base_path('database/seeders/Pl71*.php')) ?: [], base_path('app/Console/Commands/SeedWalkPl71.php')] as $file) {
         expect(file_get_contents($file))->not->toContain('typed-by-the-operator');
@@ -119,7 +124,7 @@ it('the clean-up removes the editing rows, the kit objects and the editors, and 
     foreach (['editing_jobs', 'editing_job_messages', 'wave_editing_settings', 'brand_editing_kit_files'] as $table) {
         expect(DB::table($table)->count())->toBe(0);
     }
-    expect(DB::table('users')->whereIn('email', Pl71WalkSeeder::EDITORS)->count())->toBe(0)
+    expect(DB::table('users')->whereIn('email', Pl71WalkSeeder::PEOPLE)->count())->toBe(0)
         ->and(count(pl71Store()->objects))->toBe($before - 2)
         ->and(DB::table('users')->where('email', Pl32WalkSeeder::ADMIN_EMAIL)->exists())->toBeTrue();
     $this->seed(Pl71WalkCleanupSeeder::class);
@@ -131,7 +136,7 @@ it('the sign-in table lists the three editors and no password', function (): voi
     $this->artisan('walk:seed-pl71', ['password' => 'typed-by-the-operator-7', '--addresses' => $file])->assertSuccessful();
     $text = (string) file_get_contents($file);
     @unlink($file);
-    foreach (Pl71WalkSeeder::EDITORS as $email) {
+    foreach (Pl71WalkSeeder::PEOPLE as $email) {
         expect($text)->toContain($email);
     }
     expect($text)->toContain(Pl32WalkSeeder::ADMIN_EMAIL)

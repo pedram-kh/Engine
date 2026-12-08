@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Console\Commands;
 
+use App\Modules\Agencies\Enums\AgencyRole;
 use Database\Seeders\Pl71WalkSeeder;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
@@ -45,13 +46,14 @@ final class SeedWalkPl71 extends Command
             Pl71WalkSeeder::$password = null;
         }
         $rows = SeedWalkPl6x2::rows();
-        // The three editors are on reserved example domains, outside the PL-6X.2 table's domains: listed here, before the client people.
+        // The three editors and Ava (the second admin of agency A) are on reserved example domains, outside the PL-6X.2 table's domains: listed here, before the client people.
         $editors = DB::table('users')->join('agency_users', 'agency_users.user_id', '=', 'users.id')->join('agencies', 'agencies.id', '=', 'agency_users.agency_id')
-            ->whereIn('users.email', Pl71WalkSeeder::EDITORS)->orderBy('users.id')->get(['users.name', 'users.email', 'agencies.name as agency']);
+            ->whereIn('users.email', Pl71WalkSeeder::PEOPLE)->orderBy('users.id')->get(['users.name', 'users.email', 'agencies.name as agency', 'agency_users.role']);
         $at = count(array_filter($rows, static fn (array $r): bool => $r['app'] !== 'portal' && $r['app'] !== 'agency Client access'));
         $extra = [];
         foreach ($editors as $e) {
-            $extra[] = ['who' => (string) $e->name, 'role' => 'agency editor, '.$e->agency, 'app' => 'main app', 'how' => $e->email.' and the password you gave', 'link' => ''];
+            $role = $e->role === AgencyRole::AgencyAdmin->value ? 'agency admin (the second one)' : 'agency editor';
+            $extra[] = ['who' => (string) $e->name, 'role' => $role.', '.$e->agency, 'app' => 'main app', 'how' => $e->email.' and the password you gave', 'link' => ''];
         }
         array_splice($rows, $at, 0, $extra);
         $this->table(['Who', 'Role', 'Signs in at', 'How'], array_map(static fn (array $r): array => [$r['who'], $r['role'], $r['app'], $r['how']], $rows));

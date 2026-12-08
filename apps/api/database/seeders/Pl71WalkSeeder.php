@@ -48,6 +48,7 @@ use RuntimeException;
  *
  * What the walk finds (agency A, brand Bolt Food, "Scripts Wave 1"):
  * - EDITORS: Edna and Eli in agency A, Erik in agency B (accounts used nowhere else, as an editor needs).
+ * - A SECOND ADMIN in agency A, Ava (ruling 2026-12-08), so removing an admin can be walked; agency A then has two admins.
  * - JOBS: Filip's job is IN THE POOL; Hana's job was ASSIGNED to Edna by Max (manager); Dana's job was CLAIMED (started) by Eli and
  *   then her script changed under him ("Send update" with new words: the job says the script changed); Nora's two jobs are ON HOLD
  *   (a re-film was asked after her footage was approved, before anyone took the jobs).
@@ -69,6 +70,12 @@ final class Pl71WalkSeeder extends Seeder
     public const string ERIK = 'erik@pl71-walk-b.example.test';
 
     public const array EDITORS = [self::EDNA, self::ELI, self::ERIK];
+
+    /** Pedram's ruling of 2026-12-08: a second admin in agency A, so a removed ADMIN can be walked and tested like the other roles. */
+    public const string AVA = 'ava@pl71-walk.example.test';
+
+    /** Every account this seeder makes (passwords, the sign-in table and the clean-up go by this list). */
+    public const array PEOPLE = [...self::EDITORS, self::AVA];
 
     /** Set by the command for one run; never stored. */
     public static ?string $password = null;
@@ -108,6 +115,9 @@ final class Pl71WalkSeeder extends Seeder
         $edna = $this->editor($agencyA, self::EDNA, 'Edna Editor');
         $eli = $this->editor($agencyA, self::ELI, 'Eli Editor');
         $this->editor($agencyB, self::ERIK, 'Erik Editor');
+        if (! User::query()->where('email', self::AVA)->exists()) {
+            StagingRows::user(self::AVA, 'Ava Admin', Hash::make(Str::random(40)), UserType::AgencyUser, $agencyA, AgencyRole::AgencyAdmin);
+        }
 
         $base = "/api/v1/agencies/{$agencyA->ulid}/editing";
 
@@ -273,7 +283,7 @@ final class Pl71WalkSeeder extends Seeder
         if (self::$password === null || self::$password === '') {
             return;
         }
-        DB::table('users')->where(static fn ($q) => $q->where('email', 'like', '%'.Pl32WalkSeeder::DOMAIN)->orWhere('email', 'like', '%'.Pl32WalkSeeder::DOMAIN_B)->orWhereIn('email', self::EDITORS))
+        DB::table('users')->where(static fn ($q) => $q->where('email', 'like', '%'.Pl32WalkSeeder::DOMAIN)->orWhere('email', 'like', '%'.Pl32WalkSeeder::DOMAIN_B)->orWhereIn('email', self::PEOPLE))
             ->update(['password' => Hash::make(self::$password)]);
     }
 

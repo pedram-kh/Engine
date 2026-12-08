@@ -64,6 +64,7 @@ echo 'IDS='.json_encode([
     'agencyB' => $agency('pl32-walk-agency-b'),
     'edna' => $user('edna@pl71-walk.example.test'),
     'eli' => $user('eli@pl71-walk.example.test'),
+    'ava' => $user('ava@pl71-walk.example.test'),
     'manager' => $user('manager@pl32-walk.local'),
     'staff' => $user('staff@pl32-walk.local'),
     'bea' => $user('admin@pl32-walk-b.local'),

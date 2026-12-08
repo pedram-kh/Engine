@@ -4,11 +4,13 @@ import { expect, test } from '../fixtures/test'
 import { neutralizeThrottle, restoreThrottle } from '../fixtures/test-helpers'
 
 import {
+  AVA,
   ELI,
   MANAGER,
   STAFF,
   agencyAddresses,
   editorAddresses,
+  gotoAgency,
   ids,
   removeMember,
   signInAdmin,
@@ -17,7 +19,8 @@ import {
 } from './kit'
 
 /**
- * PL-7.1 walk fix A1 in a real browser: a person removed from their only agency, by role (editor, manager, staff). Before the removal
+ * PL-7.1 walk fix A1 in a real browser: a person removed from their only agency, by role (editor, manager, staff, and an admin: Ava,
+ * agency A's second admin, Pedram's ruling of 2026-12-08; the only admin can never be removed). Before the removal
  * each opens their own workspace (the control). After it, signed in again, every agency address, every editor address and the root
  * show the one plain "no workspace" page, with no agency or editor shell. Every API request the browser makes is recorded; none may
  * go to an agency's or the editing module's addresses. Sign out from the page works.
@@ -35,9 +38,10 @@ test.afterEach(async ({ request }) => {
   await restoreThrottle(request, 'auth-login-email')
 })
 
-type Role = 'editor' | 'manager' | 'staff'
+type Role = 'editor' | 'admin' | 'manager' | 'staff'
 const PEOPLE: Record<Role, { email: string; id: () => string; shell: string; home: string }> = {
   editor: { email: ELI, id: () => ids().eli, shell: 'editor-layout', home: '/editor/jobs' },
+  admin: { email: AVA, id: () => ids().ava, shell: 'agency-layout', home: '/brands' },
   manager: { email: MANAGER, id: () => ids().manager, shell: 'agency-layout', home: '/brands' },
   staff: { email: STAFF, id: () => ids().staff, shell: 'agency-layout', home: '/brands' },
 }
@@ -53,7 +57,7 @@ function recordRequests(page: Page): string[] {
   return seen
 }
 
-for (const role of ['editor', 'manager', 'staff'] as const) {
+for (const role of ['editor', 'admin', 'manager', 'staff'] as const) {
   test(`A1 (${role}): removed from the only agency, every address shows the no-workspace page`, async ({
     page,
     browser,
@@ -66,7 +70,9 @@ for (const role of ['editor', 'manager', 'staff'] as const) {
     const before = await (await browser.newContext()).newPage()
     const beforeRequests = recordRequests(before)
     await signIn(before, person.email)
-    await before.goto(person.home)
+    // An admin's pages may ask for two-step set-up first; gotoAgency finishes it and opens the page again.
+    if (role === 'editor') await before.goto(person.home)
+    else await gotoAgency(before, person.home, person.shell)
     await expect(before.locator(`[data-test="${person.shell}"]`)).toBeVisible()
     await expect(before.locator('[data-test="no-workspace-page"]')).toHaveCount(0)
     await before.waitForLoadState('networkidle')
@@ -79,7 +85,8 @@ for (const role of ['editor', 'manager', 'staff'] as const) {
 
     const after = await (await browser.newContext()).newPage()
     const requests = recordRequests(after)
-    await signInMain(after, person.email)
+    // Signed in again the same way (a person with two-step set up is asked for a code).
+    await signIn(after, person.email)
     const addresses = ['/', ...agencyAddresses(), ...editorAddresses()]
     expect(addresses.length).toBeGreaterThanOrEqual(40)
     for (const address of addresses) {
