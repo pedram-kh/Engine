@@ -1,6 +1,6 @@
 /**
  * PL-7.2 walk fix B1 — the job's questions in the strategy steps' amber Notes panel (`NotesPanel`) and its expanded view
- * (`NotesSheet`). The panel's look: the title with the count, the chip that says who shares the thread (never "Internal"), the
+ * (`NotesSheet`). The panel's look: the title (no count, as "Notes"), the chip that says who shares the thread (never "Internal"), the
  * list, the input and its button, the expand control that opens the same thread in the tall side panel and closes it again.
  * The thread's behaviour, carried over unchanged from the PL-7.1 thread and A4: oldest first, a gone author reads "A former team
  * member", a removed message keeps its place with no text, only my own live message can be removed, a failed send keeps the
@@ -47,7 +47,10 @@ function host(props: Record<string, unknown>) {
   })
 }
 async function mountQ(props: Record<string, unknown> = {}) {
-  const { wrapper } = await mountEditing(host({ jobId: 'JOB', ...props }))
+  // The side panel is teleported to the app's root; the stub keeps it in the wrapper (the browser check covers the real place).
+  const { wrapper } = await mountEditing(host({ jobId: 'JOB', ...props }), {
+    stubs: { teleport: true },
+  })
   return wrapper
 }
 type Wrapper = Awaited<ReturnType<typeof mountQ>>
@@ -69,13 +72,13 @@ describe('EditingQuestions (the strategy Notes panel)', () => {
     vi.mocked(editingApi.messages).mockResolvedValue([])
   })
 
-  it('is the amber Notes panel: the title with the count, the note icon, the expand control and the thread inside', async () => {
+  it('is the amber Notes panel: the title (no count, as "Notes"), the note icon, the expand control and the thread inside', async () => {
     vi.mocked(editingApi.messages).mockResolvedValue([msg({ id: 'M1' }), msg({ id: 'M2' })])
     const w = await mountQ()
     const p = w.find(panel)
     expect(p.exists()).toBe(true)
     expect(p.classes()).toContain('notes-panel')
-    expect(p.find('.notes-panel__title').text()).toBe('Questions (2)')
+    expect(p.find('.notes-panel__title').text()).toBe('Questions')
     expect(p.find('.notes-panel__title .mdi-note-text-outline').exists()).toBe(true)
     expect(p.find('[data-test="notes-expand"]').exists()).toBe(true)
     expect(p.find('[data-test="editing-message-M1"]').exists()).toBe(true)
@@ -102,7 +105,7 @@ describe('EditingQuestions (the strategy Notes panel)', () => {
     await flushPromises()
     expect(w.find(sheet).exists()).toBe(true)
     expect(w.find('[data-test="notes-sheet-chip"]').text()).toBe('Shared with the editor')
-    expect(w.find('[data-test="notes-sheet-title"]').text()).toBe('Questions (1)')
+    expect(w.find('[data-test="notes-sheet-title"]').text()).toBe('Questions')
     expect(w.find(`${sheet} [data-test="editing-message-M1"]`).exists()).toBe(true)
     // One thread at a time: while the side panel is open the small panel keeps only its header.
     expect(w.find(`${panel} [data-test="editing-questions-thread"]`).exists()).toBe(false)
@@ -115,6 +118,26 @@ describe('EditingQuestions (the strategy Notes panel)', () => {
     expect(w.find(`${panel} [data-test="editing-questions-thread"]`).exists()).toBe(true)
   })
 
+  it('Escape closes the side panel only: a listener further out (the Manage dialog) never sees the key', async () => {
+    const outer = vi.fn()
+    window.addEventListener('keydown', outer)
+    try {
+      const w = await mountQ({ side: 'agency' })
+      await w.find('[data-test="notes-expand"]').trigger('click')
+      await flushPromises()
+      expect(w.find(sheet).exists()).toBe(true)
+      window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', cancelable: true }))
+      await flushPromises()
+      expect(w.find(sheet).exists()).toBe(false)
+      expect(outer).not.toHaveBeenCalled()
+      // control: with the side panel closed, Escape is no longer taken and reaches the dialog
+      window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', cancelable: true }))
+      expect(outer).toHaveBeenCalledTimes(1)
+    } finally {
+      window.removeEventListener('keydown', outer)
+    }
+  })
+
   it('a message sent in the side panel is in the panel after it closes (the same thread)', async () => {
     vi.mocked(editingApi.postMessage).mockResolvedValueOnce(
       msg({ id: 'NEW', body: 'From the sheet' }),
@@ -124,7 +147,7 @@ describe('EditingQuestions (the strategy Notes panel)', () => {
     await flushPromises()
     await type(w, 'From the sheet', sheet)
     await send(w, sheet)
-    expect(w.find('[data-test="notes-sheet-title"]').text()).toBe('Questions (1)')
+    expect(w.find(`${sheet} [data-test="editing-message-NEW"]`).text()).toContain('From the sheet')
     vi.mocked(editingApi.messages).mockResolvedValue([msg({ id: 'NEW', body: 'From the sheet' })])
     await w.find('[data-test="notes-sheet-toggle"]').trigger('click')
     await flushPromises()
@@ -134,7 +157,7 @@ describe('EditingQuestions (the strategy Notes panel)', () => {
   it('shows the empty sentence and the composer', async () => {
     const w = await mountQ()
     expect(w.find('[data-test="questions-empty"]').text()).toBe('No questions yet.')
-    expect(w.find('.notes-panel__title').text()).toBe('Questions (0)')
+    expect(w.find('.notes-panel__title').text()).toBe('Questions')
     expect(w.find('[data-test="editing-thread-input"]').exists()).toBe(true)
   })
 
@@ -190,8 +213,7 @@ describe('EditingQuestions (the strategy Notes panel)', () => {
     const calls = vi.mocked(editingApi.postMessage).mock.calls
     expect(calls).toHaveLength(2)
     expect(calls[0]?.[3]).toBe(calls[1]?.[3])
-    expect(w.find('[data-test="editing-message-NEW"]').exists()).toBe(true)
-    expect(w.find('.notes-panel__title').text()).toBe('Questions (1)')
+    expect(w.findAll('[data-test="editing-message-NEW"]')).toHaveLength(1)
   })
 
   it('a send that never got an answer (the network) also keeps the request id', async () => {

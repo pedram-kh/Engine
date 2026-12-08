@@ -3437,7 +3437,6 @@
         "label": "Ta question",
         "send": "Envoyer",
         "claimFirst": "Commence le montage de cette mission pour poser une question.",
-        "titleCount": "Questions ({count})",
         "sharedWithEditor": "Partagé avec le monteur",
         "sharedWithAgency": "Partagé avec l'agence"
       },

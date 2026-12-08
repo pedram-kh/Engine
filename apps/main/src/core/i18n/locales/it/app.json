@@ -3437,7 +3437,6 @@
         "label": "La tua domanda",
         "send": "Invia",
         "claimFirst": "Inizia il montaggio di questo lavoro per fare una domanda.",
-        "titleCount": "Domande ({count})",
         "sharedWithEditor": "Condiviso con l'editor",
         "sharedWithAgency": "Condiviso con l'agenzia"
       },

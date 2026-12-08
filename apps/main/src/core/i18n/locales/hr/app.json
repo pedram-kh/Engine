@@ -3437,7 +3437,6 @@
         "label": "Tvoje pitanje",
         "send": "Pošalji",
         "claimFirst": "Počni montažu ovog posla da postaviš pitanje.",
-        "titleCount": "Pitanja ({count})",
         "sharedWithEditor": "Podijeljeno s montažerom",
         "sharedWithAgency": "Podijeljeno s agencijom"
       },

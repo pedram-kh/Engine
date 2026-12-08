@@ -3437,7 +3437,6 @@
         "label": "Váš dotaz",
         "send": "Odeslat",
         "claimFirst": "Začněte stříhat tuto zakázku, abyste mohli položit dotaz.",
-        "titleCount": "Dotazy ({count})",
         "sharedWithEditor": "Sdíleno se střihačem",
         "sharedWithAgency": "Sdíleno s agenturou"
       },

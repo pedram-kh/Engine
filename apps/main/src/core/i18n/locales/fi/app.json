@@ -3437,7 +3437,6 @@
         "label": "Kysymyksesi",
         "send": "Lähetä",
         "claimFirst": "Aloita tämän työn editointi esittääksesi kysymyksen.",
-        "titleCount": "Kysymykset ({count})",
         "sharedWithEditor": "Jaettu editoijan kanssa",
         "sharedWithAgency": "Jaettu toimiston kanssa"
       },

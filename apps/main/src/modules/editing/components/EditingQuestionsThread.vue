@@ -25,7 +25,7 @@ import { newRequestId } from '@/modules/editing/jobView'
 const MAX = 2000
 
 const props = defineProps<{ jobId: string; readOnly?: boolean }>()
-const emit = defineEmits<{ gone: []; count: [n: number] }>()
+const emit = defineEmits<{ gone: [] }>()
 /** The draft lives with the host, so it survives the panel and the expanded view swapping places. */
 const draft = defineModel<string>('draft', { default: '' })
 
@@ -62,7 +62,6 @@ async function load(): Promise<void> {
     const list = await editingApi.messages(agencyId, props.jobId)
     if (!alive) return
     messages.value = list
-    emit('count', list.length)
   } catch (e) {
     if (!alive) return
     if (isGone(e)) emit('gone')
@@ -96,7 +95,6 @@ async function send(): Promise<void> {
     requestId = null
     if (!alive) return
     if (!messages.value.some((x) => x.id === m.id)) messages.value = [...messages.value, m]
-    emit('count', messages.value.length)
     draft.value = ''
     void toBottom()
   } catch (e) {

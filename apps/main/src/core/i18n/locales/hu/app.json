@@ -3437,7 +3437,6 @@
         "label": "A kérdésed",
         "send": "Küldés",
         "claimFirst": "Kezdd el a munka vágását, hogy kérdést tehess fel.",
-        "titleCount": "Kérdések ({count})",
         "sharedWithEditor": "Megosztva a vágóval",
         "sharedWithAgency": "Megosztva az ügynökséggel"
       },

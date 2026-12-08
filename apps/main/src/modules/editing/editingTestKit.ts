@@ -63,6 +63,8 @@ export async function mountEditing(
     props?: Record<string, unknown>
     /** `/me` feature flags of the signed-in user (default: editing on). */
     features?: Record<string, boolean>
+    /** Component stubs, e.g. `{ teleport: true }` to keep teleported content inside the wrapper. */
+    stubs?: Record<string, boolean>
   } = {},
 ): Promise<{ wrapper: ReturnType<typeof mount>; router: Router }> {
   const pinia = createPinia()
@@ -97,7 +99,7 @@ export async function mountEditing(
 
   const wrapper = mount(component, {
     props: options.props ?? {},
-    global: { plugins: [pinia, router, i18n, vuetify] },
+    global: { plugins: [pinia, router, i18n, vuetify], stubs: options.stubs ?? {} },
     attachTo: document.createElement('div'),
   })
   await flushPromises()

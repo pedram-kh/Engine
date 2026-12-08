@@ -3437,7 +3437,6 @@
         "label": "Do cheist",
         "send": "Seol",
         "claimFirst": "Tosaigh ag eagarthóireacht an jab seo chun ceist a chur.",
-        "titleCount": "Ceisteanna ({count})",
         "sharedWithEditor": "Roinnte leis an eagarthóir",
         "sharedWithAgency": "Roinnte leis an ngníomhaireacht"
       },
