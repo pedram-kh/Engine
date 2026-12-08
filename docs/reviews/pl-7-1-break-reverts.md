@@ -163,6 +163,7 @@ Each break was made once, seen red, restored, and checked with `git diff`. Pest 
 | A7-3 | Another job of the creator in work keeps the card     | `cardBackIfIdle()` reads only the job itself                           | EditingBackToPoolTest: 1 failed, 5 passed                                                                                      | 6 passed                  |
 | A7-4 | A give-back returns the card                          | the `cardBackIfIdle()` call taken out of `unassign()`                  | EditingBackToPoolTest: 4 failed, 2 passed; PostgreSQL 16, Pl71BackToPoolLockProofsTest: B1 and B6 failed, 4 passed             | 6 passed; 6 passed (PG16) |
 | A7-5 | A removal returns the card                            | the `cardBackIfIdle()` call taken out of `MemberRemoval::returnJobs()` | EditingBackToPoolTest: 1 failed; MemberRemovalTest: 1 failed, 24 passed; PostgreSQL 16: B2 and B4 failed, 4 passed             | 6; 25; 6 passed (PG16)    |
+| B-1  | The wave's jobs table scrolls inside its card (390)   | the wrapper's class and test id renamed                                | WaveEditingPage.spec.ts: 1 failed, 13 passed                                                                                   | 14 passed                 |
 
 B3 and B5 stayed green under A7-4: a claim moves the card to In edits whatever the give-back did, so they prove the order of the
 claim, not the return. B1 and B6 cover the return.

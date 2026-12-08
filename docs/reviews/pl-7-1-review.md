@@ -659,3 +659,26 @@ own record is added here as it is committed.
   - the browser check of the board card after a give-back (Part B);
   - the Playwright case (Part B);
   - PG17 for the new proofs (Part C).
+
+### Part B — the walk world and the browser pass
+
+- **The walk world** (`pl71_walk` on `pl71-pg18`) was rebuilt with the seeders, then pictures were taken with a headless Chromium
+  (`/Users/pedram/pl71-walk/shoot.mjs`) at 1600 and 390, signed in as Edna (editor), Eli (editor) and Ada (agency admin).
+- **One fix came from it** (commit `5fae536f`): at 390 the wave's jobs table pushed the whole page sideways (its Manage column).
+  The table now scrolls inside its card (`WaveEditingPage.vue`). Test in `WaveEditingPage.spec.ts`; break-revert B-1.
+- **A7 on real screens, with Filip's job:** Eli claimed it; the board history read Submitted → In edits ("editing started"). Eli
+  gave it back; the card read In edits → Submitted ("editing returned"), and the job was ready with no editor. The board's In edits
+  columns are off-screen to the right at 1600, so the card's column was read with a read-only database query (ids and keys only).
+- **Hana's card stays In edits after her job is given back.** That is the rule working: the PL-6X.1 walk seeder put her card in
+  In edits by hand (a direct column update, no "editing started" move), and a card put there by hand stays.
+- **At 390 the agency shell's side menu is fixed open** (`AgencyLayout.vue`); it is not new, it is tech-debt 143, and it is not
+  changed here (the agency walk baselines stay unchanged). With the menu closed, A6 reads in rows at 390.
+- **Pictures read:** `pb-edna-job-1600`, `pb-edna-jobq-1600`, `pb-edna-jobq-390`, `pb-ada-editing-390`,
+  `pb-ada-closed-editing-390`, `pb-ada-panelq-1600`, `pb-ada-after-board-1600`, `pb-ada-after-boardtab-1600`.
+- **Pictures taken and not read:**
+  - Edna: `pb-edna-jobs-1600`, `pb-edna-jobs-390`, `pb-edna-job-390`, `pb-edna-pool-1600`, `pb-edna-pool-390`,
+    `pb-edna-giveback-given-1600`;
+  - Ada: `pb-ada-editing-1600`, `pb-ada-panel-1600`, `pb-ada-panel-390`, `pb-ada-panelq-390`, `pb-ada-board-1600`,
+    `pb-ada-board-390`, `pb-ada-after-board-390`, `pb-ada-closed2-editing-390`;
+  - Eli: `pb-eli-claimed-1600`, `pb-eli-givenback-1600`.
+- The picture actions changed the walk world (two give-backs, one claim), so it is reseeded before Pedram's re-check.
