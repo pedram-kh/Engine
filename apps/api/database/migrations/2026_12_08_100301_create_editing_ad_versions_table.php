@@ -44,6 +44,9 @@ return new class extends Migration
             $table->unsignedInteger('reported_width')->nullable();
             $table->unsignedInteger('reported_height')->nullable();
             $table->unsignedInteger('reported_duration_ms')->nullable();
+            // The hash of the hook when the upload STARTED: the finishing step compares it with the ad's hash then, so a file cut for
+            // an older hook is marked "the script changed since this upload" even when the change came while it was being sent.
+            $table->string('spec_hash', 40)->nullable();
             $table->unsignedBigInteger('uploaded_by_user_id')->nullable();
             $table->foreign('uploaded_by_user_id')->references('id')->on('users')->nullOnDelete();
             $table->timestamp('started_at');

@@ -109,7 +109,7 @@ final class EditingAdUploads
                         'status' => EditingAdVersion::UPLOADING, 'object_key' => $key, 's3_upload_id' => $uploadId, 'part_size' => FootageLimits::PART_BYTES,
                         'declared_bytes' => $bytes, 'declared_mime' => self::cleanMime($mime), 'original_filename' => $filename === null ? null : BrandKit::cleanName($filename),
                         'file_last_modified' => $lastModifiedMs === null || $lastModifiedMs <= 0 ? null : Carbon::createFromTimestampMs($lastModifiedMs),
-                        'uploaded_by_user_id' => $user->id, 'started_at' => $now, 'last_activity_at' => $now, 'expires_at' => $now->copy()->addDays(self::IDLE_DAYS),
+                        'spec_hash' => $lockedAd->spec_hash, 'uploaded_by_user_id' => $user->id, 'started_at' => $now, 'last_activity_at' => $now, 'expires_at' => $now->copy()->addDays(self::IDLE_DAYS),
                     ]));
                 } catch (UniqueConstraintViolationException) {
                     // the partial unique index (one open upload per ad) is the backstop of the lock above
@@ -570,7 +570,9 @@ final class EditingAdUploads
             if ($ad->state !== EditingAd::RETIRED) {
                 $ad->state = EditingAd::UPLOADED;   // a retired ad keeps its file, hidden (plan §1.4: uploaded files are never lost)
             }
-            $ad->changed_since_upload = false;
+            // The hook changed while this file was being sent (a Send update between start and finish): the file was cut for the older
+            // hook, so the ad says so, exactly as if the change had come after the upload (plan §1.4).
+            $ad->changed_since_upload = $fresh->spec_hash !== null && $fresh->spec_hash !== $ad->spec_hash;
             $ad->save();
 
             Audit::log(

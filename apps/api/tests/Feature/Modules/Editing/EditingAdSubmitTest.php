@@ -17,6 +17,7 @@ use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
 use Tests\Support\Pl62Fixtures;
 use Tests\Support\Pl63Fixtures;
+use Tests\Support\Pl63Video;
 use Tests\Support\Pl71Fixtures as F;
 use Tests\Support\Pl72Fixtures as A;
 use Tests\TestCase;
@@ -223,4 +224,19 @@ it('(e) reassigned: the file stays, attributed to its uploader; the new editor s
     // the open upload the first editor left on the second ad is taken over by the new editor
     A::start($w, (string) A::ads($w, $w['editor2'])[1]['id'], 5000, [], $w['editor2'])->assertCreated();
     expect(A::version($open)->status)->toBe('aborted');
+});
+
+it('(b) the hook changes WHILE a file is being sent: the file is kept as the new version and the ad says the script changed since it', function (): void {
+    $w = A::claimed();
+    [$one, $two] = array_column(A::ads($w), 'id');
+    $bytes = Pl63Video::bytes();
+    $before = (string) A::start($w, (string) $one, strlen($bytes))->assertCreated()->json('data.upload');
+    A::putAll($before, $bytes);
+    Pl62Fixtures::newApprovedVersion($w, $w['script'], 'A better hook');
+    F::as($w['admin'])->postJson(Pl62Fixtures::url($w, $w['slot'], '/update'))->assertOk();
+    A::complete($w, $before)->assertOk()->assertJsonPath('data.number', 1);
+    expect(A::ad((string) $one)->changed_since_upload)->toBeTrue()->and(A::ad((string) $one)->current_version_id)->toBe(A::version($before)->id);
+    // Control: a file STARTED after the change is cut for the new hook: no mark.
+    A::upload($w, (string) $two)->assertOk();
+    expect(A::ad((string) $two)->changed_since_upload)->toBeFalse();
 });
