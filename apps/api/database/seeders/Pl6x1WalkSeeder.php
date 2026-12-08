@@ -6,13 +6,15 @@ namespace Database\Seeders;
 
 use App\Modules\Agencies\Models\Agency;
 use App\Modules\Boards\Models\BoardCard;
-use App\Modules\Boards\Models\BoardColumn;
 use App\Modules\Brands\Models\Brand;
 use App\Modules\Campaigns\Models\CampaignAssignment;
 use App\Modules\Creators\Models\Creator;
 use App\Modules\Identity\Models\User;
 use App\Modules\Portal\Features\ClientOnboardingEnabled;
 use App\Modules\Portal\Models\ClientPerson;
+use App\Modules\Strategy\Models\WaveCreator;
+use App\Modules\Strategy\Services\WaveCreatorBoardRules;
+use App\Modules\Waves\Models\Wave;
 use Database\Seeders\Support\OnboardingScenes;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
@@ -92,12 +94,25 @@ final class Pl6x1WalkSeeder extends Seeder
         return ['user' => $user, 'creator' => $creator, 'assignment' => (string) $assignment->ulid];
     }
 
-    /** The card moves to the "In edits" column (the board's own column row, as the PL-6X.1 extras test does): extras and notes close. */
+    /**
+     * The card moves to the "In edits" column, so extras and notes close. PL-7.2 walk fix B2: by the product's own move for "editing
+     * started" ({@see WaveCreatorBoardRules::toInEdits()}, under the wave lock, as a claim or an assignment does it), which records
+     * the move and the column it came from. It was a direct write of the card's column, with no move recorded: a state the product
+     * never makes, and the reason a give-back left this card in In edits on Pedram's walk (the return reads that move).
+     */
     private function startEditing(string $assignmentUlid): void
     {
-        $card = BoardCard::query()->whereHas('assignment', fn ($q) => $q->withoutGlobalScopes()->where('ulid', $assignmentUlid))->firstOrFail();
-        $column = BoardColumn::query()->where('board_id', $card->board_id)->where('stage_key', 'in_edits')->firstOrFail();
-        $card->update(['column_id' => $column->id]);
+        $assignment = CampaignAssignment::query()->withoutGlobalScopes()->where('ulid', $assignmentUlid)->firstOrFail();
+        $slotId = DB::table('handoff_briefs')->where('assignment_id', $assignment->id)->orderByDesc('id')->value('wave_creator_id');
+        $slot = WaveCreator::query()->withoutGlobalScopes()->whereKey($slotId)->firstOrFail();
+        DB::transaction(function () use ($slot): void {
+            $wave = Wave::query()->withoutGlobalScopes()->whereKey($slot->wave_id)->lockForUpdate()->firstOrFail();
+            WaveCreatorBoardRules::toInEdits($wave, $slot, null);
+        });
+        $card = BoardCard::query()->withoutGlobalScopes()->with('column')->where('assignment_id', $assignment->id)->firstOrFail();
+        if ($card->column?->stage_key !== 'in_edits') {
+            throw new RuntimeException('Pl6x1WalkSeeder: the card did not reach "In edits".');
+        }
     }
 
     private function say(string $message): void

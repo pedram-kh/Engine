@@ -102,6 +102,44 @@ it('seeds the final-ad states: no upload, 1 of 3 with a changed hook, every ad w
     expect(DB::table('editing_ad_versions')->count())->toBe(8);
 });
 
+/** Hana's card in the walk: its column's stage and the event keys of its moves, oldest first. @return array{stage: string, moves: list<string>} */
+function pl72wHanaCard(): array
+{
+    $card = DB::table('board_cards')->join('board_columns', 'board_columns.id', '=', 'board_cards.column_id')
+        ->join('campaign_assignments', 'campaign_assignments.id', '=', 'board_cards.assignment_id')
+        ->join('creators', 'creators.id', '=', 'campaign_assignments.creator_id')
+        ->where('creators.user_id', User::query()->where('email', 'hana'.Pl32WalkSeeder::DOMAIN)->value('id'))
+        ->first(['board_cards.id', 'board_columns.stage_key']);
+
+    return [
+        'stage' => (string) $card->stage_key,
+        'moves' => DB::table('board_card_movements')->where('card_id', $card->id)->orderBy('id')->pluck('triggered_event_key')->map(static fn ($k): string => (string) $k)->all(),
+    ];
+}
+
+it('walk fix B2: Pedram’s steps on the walk world — Edna gives back Hana’s job (no ad uploaded): her card returns to Submitted; a new claim moves it to In edits', function (): void {
+    $this->seed(Pl72WalkSeeder::class);
+    // The walk world reaches In edits by the product's own "editing started" move (not a direct write of the column).
+    expect(pl72wHanaCard())->toBe(['stage' => 'in_edits', 'moves' => ['wave_creator.selected', 'wave_creator.brief_sent', 'wave_creator.footage_submitted', 'wave_creator.editing_started']]);
+
+    $agency = (string) DB::table('agencies')->where('slug', Pl32WalkSeeder::AGENCY_A_SLUG)->value('ulid');
+    $edna = User::query()->where('email', Pl71WalkSeeder::EDNA)->firstOrFail();
+    $hanaJob = DB::table('editing_jobs')->join('handoff_briefs', 'handoff_briefs.id', '=', 'editing_jobs.brief_id')
+        ->join('wave_creators', 'wave_creators.id', '=', 'handoff_briefs.wave_creator_id')->join('creators', 'creators.id', '=', 'wave_creators.creator_id')
+        ->where('creators.user_id', User::query()->where('email', 'hana'.Pl32WalkSeeder::DOMAIN)->value('id'))
+        ->first(['editing_jobs.ulid', 'editing_jobs.revision', 'editing_jobs.editor_user_id']);
+    expect((int) $hanaJob->editor_user_id)->toBe($edna->id)
+        ->and(DB::table('editing_ad_versions')->join('editing_ads', 'editing_ads.id', '=', 'editing_ad_versions.ad_id')
+            ->where('editing_ads.job_id', DB::table('editing_jobs')->where('ulid', $hanaJob->ulid)->value('id'))->count())->toBe(0);
+
+    $this->actingAs($edna)->postJson("/api/v1/agencies/{$agency}/editing/jobs/{$hanaJob->ulid}/unassign", ['revision' => (int) $hanaJob->revision])->assertOk();
+    expect(pl72wHanaCard()['stage'])->toBe('submitted')
+        ->and(pl72wHanaCard()['moves'])->toContain('wave_creator.editing_returned');
+
+    $this->actingAs($edna)->postJson("/api/v1/agencies/{$agency}/editing/jobs/{$hanaJob->ulid}/claim")->assertOk();
+    expect(pl72wHanaCard()['stage'])->toBe('in_edits');
+});
+
 it('sets the typed password, and the password is in no seeder file', function (): void {
     Pl72WalkSeeder::$password = 'typed-by-the-operator-7';
     $this->seed(Pl72WalkSeeder::class);

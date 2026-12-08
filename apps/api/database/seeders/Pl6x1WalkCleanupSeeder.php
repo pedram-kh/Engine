@@ -57,6 +57,10 @@ final class Pl6x1WalkCleanupSeeder extends Seeder
             foreach (DB::table('board_cards')->join('board_columns', 'board_columns.id', '=', 'board_cards.column_id')->join('campaign_assignments', 'campaign_assignments.id', '=', 'board_cards.assignment_id')
                 ->where('campaign_assignments.creator_id', $hana)->where('board_columns.stage_key', 'in_edits')->get(['board_cards.id as card', 'board_cards.board_id']) as $row) {
                 DB::table('board_cards')->where('id', $row->card)->update(['column_id' => DB::table('board_columns')->where('board_id', $row->board_id)->where('stage_key', 'submitted')->value('id')]);
+                // PL-7.2 walk fix B2: the seeder moves the card by the product's "editing started" move, which records the move and an
+                // audit entry (ids only); both go with it.
+                DB::table('board_card_movements')->where('card_id', $row->card)->where('triggered_event_key', 'wave_creator.editing_started')->delete();
+                DB::table('audit_logs')->where('action', 'wave_creator.card_moved')->where('subject_id', $row->card)->where('metadata->trigger', 'editing_started')->delete();
             }
             $fileIds = DB::table('brand_questionnaire_files')->pluck('brand_file_id')->all();
             DB::table('footage_extras')->delete();

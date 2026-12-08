@@ -83,6 +83,11 @@ it('seeds the three questionnaire states, a voice take on a hook, four extras fo
         ->join('creators', 'creators.id', '=', 'campaign_assignments.creator_id')
         ->where('creators.user_id', User::query()->where('email', 'hana'.Pl32WalkSeeder::DOMAIN)->value('id'))->pluck('board_columns.stage_key')->all();
     expect($hanaCard)->toBe(['in_edits']);
+    // PL-7.2 walk fix B2: by the product's own "editing started" move, from Submitted (recorded, so a give-back can bring it back).
+    $move = DB::table('board_card_movements')->join('board_columns', 'board_columns.id', '=', 'board_card_movements.from_column_id')
+        ->where('board_card_movements.triggered_event_key', 'wave_creator.editing_started')->get(['board_columns.stage_key']);
+    expect($move->pluck('stage_key')->all())->toBe(['submitted'])
+        ->and(DB::table('audit_logs')->where('action', 'wave_creator.card_moved')->where('metadata->trigger', 'editing_started')->count())->toBe(1);
     foreach (pl6x1Store()->objects as $bytes) {
         expect($bytes)->not->toBe('');
     }
@@ -112,7 +117,9 @@ it('the clean-up removes the questionnaires, the extras, their objects and their
         ->and(DB::table('notifications')->whereIn('type', ['questionnaire.submitted', 'questionnaire.changed_after_submit'])->count())->toBe(0)
         ->and(DB::table('footage_clips')->count())->toBe($footage);   // the PL-6.3 footage stays
     // Hana's card is back where the PL-6.3 walk left it.
-    expect(DB::table('board_cards')->join('board_columns', 'board_columns.id', '=', 'board_cards.column_id')->where('board_columns.stage_key', 'in_edits')->count())->toBe(0);
+    expect(DB::table('board_cards')->join('board_columns', 'board_columns.id', '=', 'board_cards.column_id')->where('board_columns.stage_key', 'in_edits')->count())->toBe(0)
+        ->and(DB::table('board_card_movements')->where('triggered_event_key', 'wave_creator.editing_started')->count())->toBe(0)
+        ->and(DB::table('audit_logs')->where('action', 'wave_creator.card_moved')->where('metadata->trigger', 'editing_started')->count())->toBe(0);
     // Only the objects of the PL-6.3 clips are left in the store.
     expect(count(pl6x1Store()->objects))->toBe(DB::table('footage_clips')->where('status', 'uploaded')->count());
     $this->seed(Pl6x1WalkCleanupSeeder::class);   // twice
