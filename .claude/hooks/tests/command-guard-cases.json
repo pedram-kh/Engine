@@ -25,5 +25,18 @@
   ["ask", "git -C /Users/pedram/Desktop/PROJECT/Catalyst-Engine push"],
   ["ask", "cd repo && git   push --force-with-lease"],
   ["ask", "GIT_TRACE=1 git push"],
-  ["ask", "sh -c 'git push'"]
+  ["ask", "sh -c 'git push'"],
+  ["ask", "git -C . push"],
+  ["ask", "cd x && git push"],
+  ["ask", "git -c core.sshCommand=ssh push origin pl"],
+  ["ask", "/usr/bin/git push"],
+  ["ask", "git status; git push origin pl"],
+  ["ask", "bash <<'EOF'\ngit push origin pl\nEOF"],
+  ["ask", "git commit -m 'unclosed quote push"],
+  ["allow", "python3 - <<'EOF'\nrouter.push({ name: 'x' })\nprint('digit')\nEOF"],
+  ["allow", "git commit -m 'before the push'"],
+  ["allow", "git commit -m \"fix: git push docs\" && git log --oneline -1"],
+  ["allow", "grep -n \"router.push\" apps/main/src/x.ts"],
+  ["allow", "git log --oneline -3 # no push here"],
+  ["allow", "echo git push"]
 ]
