@@ -82,7 +82,8 @@
         "roles": {
           "agency_admin": "Adminisztrátor",
           "agency_manager": "Menedzser",
-          "agency_staff": "Munkatárs"
+          "agency_staff": "Munkatárs",
+          "agency_editor": "Vágó"
         },
         "status_labels": {
           "active": "Aktív",
@@ -102,7 +103,9 @@
           "nothing_to_reset": "Ennek a tagnak nincs visszaállítható kétfaktoros beállítása.",
           "already_exempt": "Ez a tag már fel van mentve.",
           "not_exempt": "Ez a tag nincs felmentve.",
-          "platform_admin_not_exemptable": "A platform adminisztrátorai soha nem menthetők fel a kétfaktoros hitelesítés alól."
+          "platform_admin_not_exemptable": "A platform adminisztrátorai soha nem menthetők fel a kétfaktoros hitelesítés alól.",
+          "last_admin": "Ő az ügynökség egyetlen adminisztrátora, ezért nem távolítható el. Előbb tegyen meg valaki mást adminisztrátornak.",
+          "not_found": "Ez a személy már nem tagja az ügynökségnek. Töltse újra a listát."
         },
         "actions": {
           "menu_label": "Tagműveletek",
@@ -130,6 +133,14 @@
             "description": "Ez helyreállítja a kétfaktoros kötelezettséget. A tagnak a következő védett oldal megnyitásakor be kell állítania, ha még nem tette meg. A tag e-mailt kap, az indok pedig bekerül az auditnaplóba.",
             "confirm": "Kötelezettség helyreállítása",
             "success": "A kétfaktoros kötelezettség helyreállítva. A tag e-mailt kapott."
+          },
+          "remove_member": {
+            "menu": "Eltávolítás az ügynökségből",
+            "title": "{name} eltávolítása ebből az ügynökségből",
+            "description": "Azonnal elveszíti a hozzáférését az ügynökséghez: a következő oldalát vagy kérését elutasítjuk. A fiókja nem törlődik, és minden, amit tett, a nevén marad. A vágó befejezetlen munkái visszakerülnek a közös listába. Egy e-mailt kap arról, hogy a hozzáférése megszűnt, az Ön indoklása nélkül. Az indoklás csak a naplóban marad meg.",
+            "confirm": "Tag eltávolítása",
+            "success": "A tagot eltávolítottuk, e-mailt kapott.",
+            "failed": "Nem sikerült eltávolítani a tagot. Próbálja újra."
           }
         }
       }

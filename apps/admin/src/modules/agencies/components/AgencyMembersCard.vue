@@ -48,6 +48,8 @@ const dialogOperation = ref<MemberMfaOperation>('reset')
 const dialogMember = ref<AdminAgencyMember | null>(null)
 const actionPending = ref(false)
 const actionErrorKey = ref<string | null>(null)
+// PL-7.1 Part R: the server announces the Remove action (`meta.member_removal`) only while its flag is on.
+const removalOn = ref(false)
 
 const emit = defineEmits<{
   (e: 'acted', payload: { messageKey: string; color: string }): void
@@ -109,6 +111,7 @@ async function load(): Promise<void> {
     const res = await adminAgenciesApi.members(props.agencyUlid, params)
     items.value = res.data
     totalItems.value = res.meta.total
+    removalOn.value = res.meta.member_removal === true
   } catch (error) {
     errorKey.value = error instanceof ApiError ? error.code : 'admin.agencies.members.load_failed'
   } finally {
@@ -155,6 +158,17 @@ async function onConfirm(payload: { reason: string }): Promise<void> {
   const operation = dialogOperation.value
 
   try {
+    if (operation === 'remove_member') {
+      await adminAgenciesApi.removeMember(props.agencyUlid, member.id, payload.reason)
+      items.value = items.value.filter((row) => row.id !== member.id)
+      totalItems.value = Math.max(0, totalItems.value - 1)
+      dialogOpen.value = false
+      emit('acted', {
+        messageKey: 'admin.agencies.members.actions.remove_member.success',
+        color: 'success',
+      })
+      return
+    }
     const res = await runOperation(member.id, operation, payload.reason)
     replaceRow(res.data)
     dialogOpen.value = false
@@ -173,7 +187,11 @@ async function onConfirm(payload: { reason: string }): Promise<void> {
   }
 }
 
-function runOperation(userUlid: string, operation: MemberMfaOperation, reason: string) {
+function runOperation(
+  userUlid: string,
+  operation: Exclude<MemberMfaOperation, 'remove_member'>,
+  reason: string,
+) {
   if (operation === 'reset') {
     return adminAgenciesApi.resetMemberTwoFactor(props.agencyUlid, userUlid, reason)
   }
@@ -188,11 +206,14 @@ const KNOWN_ERROR_CODES = new Set([
   'mfa.already_exempt',
   'mfa.not_exempt',
   'mfa.platform_admin_not_exemptable',
+  // PL-7.1 Part R: the agency's only admin; a person who is no longer a member.
+  'member.last_admin',
+  'member.not_found',
 ])
 
 function resolveErrorKey(error: unknown, operation: MemberMfaOperation): string {
   if (error instanceof ApiError && KNOWN_ERROR_CODES.has(error.code)) {
-    return `admin.agencies.members.errors.${error.code.replace('mfa.', '')}`
+    return `admin.agencies.members.errors.${error.code.replace(/^(mfa|member)\./, '')}`
   }
   return `admin.agencies.members.actions.${operation}.failed`
 }
@@ -379,6 +400,14 @@ function formatTimestamp(iso: string | null): string {
                 :title="t('admin.agencies.members.actions.remove_exemption.menu')"
                 :data-testid="`admin-agency-members-remove-exemption-${item.id}`"
                 @click="openDialog(item, 'remove_exemption')"
+              />
+              <v-list-item
+                v-if="removalOn"
+                prepend-icon="mdi-account-remove-outline"
+                base-color="error"
+                :title="t('admin.agencies.members.actions.remove_member.menu')"
+                :data-testid="`admin-agency-members-remove-${item.id}`"
+                @click="openDialog(item, 'remove_member')"
               />
             </v-list>
           </v-menu>

@@ -82,7 +82,8 @@
         "roles": {
           "agency_admin": "Riarthóir",
           "agency_manager": "Bainisteoir",
-          "agency_staff": "Foireann"
+          "agency_staff": "Foireann",
+          "agency_editor": "Eagarthóir"
         },
         "status_labels": {
           "active": "Gníomhach",
@@ -102,7 +103,9 @@
           "nothing_to_reset": "Níl aon socrú dhá fhachtóir ag an mball seo is féidir a athshocrú.",
           "already_exempt": "Tá an ball seo díolmhaithe cheana féin.",
           "not_exempt": "Níl an ball seo díolmhaithe.",
-          "platform_admin_not_exemptable": "Ní féidir riarthóirí an ardáin a dhíolmhú ón bhfíordheimhniú dhá fhachtóir choíche."
+          "platform_admin_not_exemptable": "Ní féidir riarthóirí an ardáin a dhíolmhú ón bhfíordheimhniú dhá fhachtóir choíche.",
+          "last_admin": "Is é seo an t-aon riarthóir sa ghníomhaireacht, mar sin ní féidir é a bhaint. Déan riarthóir de dhuine eile ar dtús.",
+          "not_found": "Níl an duine seo ina bhall den ghníomhaireacht a thuilleadh. Athlódáil an liosta."
         },
         "actions": {
           "menu_label": "Gníomhartha baill",
@@ -130,6 +133,14 @@
             "description": "Cuireann sé seo an dualgas dhá fhachtóir ar ais. Iarrfar an socrú an chéad uair a bhainfidh sé leathanach cosanta amach, mura bhfuil sé déanta cheana. Seoltar ríomhphost chuig an mball agus taifeadtar do chúis sa loga iniúchta.",
             "confirm": "Cuir an dualgas ar ais",
             "success": "Cuireadh dualgas an dhá fhachtóir ar ais. Seoladh ríomhphost chuig an mball."
+          },
+          "remove_member": {
+            "menu": "Bain den ghníomhaireacht",
+            "title": "Bain {name} den ghníomhaireacht seo",
+            "description": "Cailleann siad rochtain ar an ngníomhaireacht láithreach: diúltaítear dá gcéad leathanach nó iarratas eile. Ní scriostar a gcuntas, agus fanann gach a rinne siad lena n-ainm. Téann jabanna neamhchríochnaithe eagarthóra ar ais sa linn. Faigheann siad ríomhphost amháin go bhfuil deireadh lena rochtain, gan do chúis. Ní choinnítear an chúis ach sa loga iniúchta.",
+            "confirm": "Bain an ball",
+            "success": "Baineadh an ball. Seoladh ríomhphost chucu.",
+            "failed": "Níorbh fhéidir an ball a bhaint. Bain triail eile as."
           }
         }
       }

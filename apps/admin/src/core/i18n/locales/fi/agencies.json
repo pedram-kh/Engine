@@ -82,7 +82,8 @@
         "roles": {
           "agency_admin": "Ylläpitäjä",
           "agency_manager": "Päällikkö",
-          "agency_staff": "Työntekijä"
+          "agency_staff": "Työntekijä",
+          "agency_editor": "Leikkaaja"
         },
         "status_labels": {
           "active": "Aktiivinen",
@@ -102,7 +103,9 @@
           "nothing_to_reset": "Tällä jäsenellä ei ole kaksivaiheista vahvistusta, jonka voisi nollata.",
           "already_exempt": "Tämä jäsen on jo vapautettu.",
           "not_exempt": "Tätä jäsentä ei ole vapautettu.",
-          "platform_admin_not_exemptable": "Alustan ylläpitäjiä ei voi koskaan vapauttaa kaksivaiheisesta vahvistuksesta."
+          "platform_admin_not_exemptable": "Alustan ylläpitäjiä ei voi koskaan vapauttaa kaksivaiheisesta vahvistuksesta.",
+          "last_admin": "Tämä on toimiston ainoa ylläpitäjä, eikä häntä voi poistaa. Tee ensin joku muu ylläpitäjäksi.",
+          "not_found": "Tämä henkilö ei ole enää toimiston jäsen. Lataa luettelo uudelleen."
         },
         "actions": {
           "menu_label": "Jäsentoiminnot",
@@ -130,6 +133,14 @@
             "description": "Tämä palauttaa kaksivaiheisen vahvistuksen vaatimuksen. Jäsentä pyydetään ottamaan se käyttöön seuraavalla suojatulla sivulla, jos hän ei ole jo tehnyt sitä. Jäsen saa sähköpostin, ja syysi kirjataan tarkastuslokiin.",
             "confirm": "Palauta vaatimus",
             "success": "Kaksivaiheisen vahvistuksen vaatimus palautettu. Jäsenelle lähetettiin sähköposti."
+          },
+          "remove_member": {
+            "menu": "Poista toimistosta",
+            "title": "Poista {name} tästä toimistosta",
+            "description": "Hän menettää pääsyn toimistoon heti: hänen seuraava sivunsa tai pyyntönsä hylätään. Tiliä ei poisteta, ja kaikki hänen tekemänsä säilyy hänen nimellään. Leikkaajan keskeneräiset työt palaavat yhteiseen jonoon. Hän saa yhden sähköpostin siitä, että pääsy on päättynyt, ilman perusteluasi. Perustelu tallennetaan vain auditointilokiin.",
+            "confirm": "Poista jäsen",
+            "success": "Jäsen poistettu. Hänelle lähetettiin sähköposti.",
+            "failed": "Jäsentä ei voitu poistaa. Yritä uudelleen."
           }
         }
       }

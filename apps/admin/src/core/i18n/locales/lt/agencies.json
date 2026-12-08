@@ -82,7 +82,8 @@
         "roles": {
           "agency_admin": "Administratorius",
           "agency_manager": "Vadovas",
-          "agency_staff": "Darbuotojas"
+          "agency_staff": "Darbuotojas",
+          "agency_editor": "Montuotojas"
         },
         "status_labels": {
           "active": "Aktyvus",
@@ -102,7 +103,9 @@
           "nothing_to_reset": "Šis narys neturi dviejų veiksnių tikrinimo, kurį būtų galima atkurti.",
           "already_exempt": "Šiam nariui išimtis jau pritaikyta.",
           "not_exempt": "Šiam nariui išimtis nepritaikyta.",
-          "platform_admin_not_exemptable": "Platformos administratoriams niekada negali būti taikoma dviejų veiksnių tikrinimo išimtis."
+          "platform_admin_not_exemptable": "Platformos administratoriams niekada negali būti taikoma dviejų veiksnių tikrinimo išimtis.",
+          "last_admin": "Tai vienintelis agentūros administratorius, todėl jo pašalinti negalima. Pirmiausia paskirkite kitą administratorių.",
+          "not_found": "Šis asmuo nebėra agentūros narys. Įkelkite sąrašą iš naujo."
         },
         "actions": {
           "menu_label": "Nario veiksmai",
@@ -130,6 +133,14 @@
             "description": "Tai grąžina dviejų veiksnių tikrinimo pareigą. Nustatymo bus paprašyta kitą kartą atidarius apsaugotą puslapį, jei jis dar neatliktas. Narys gauna el. laišką, o jūsų priežastis įrašoma į audito žurnalą.",
             "confirm": "Grąžinti reikalavimą",
             "success": "Dviejų veiksnių reikalavimas grąžintas. Nariui išsiųstas el. laiškas."
+          },
+          "remove_member": {
+            "menu": "Pašalinti iš agentūros",
+            "title": "Pašalinti {name} iš šios agentūros",
+            "description": "Asmuo iš karto netenka prieigos prie agentūros: kitas jo puslapis ar užklausa atmetami. Paskyra neištrinama, o viskas, ką jis padarė, lieka jo vardu. Nebaigti montuotojo darbai grįžta į bendrą sąrašą. Jis gauna vieną el. laišką, kad prieiga baigėsi, be jūsų priežasties. Priežastis saugoma tik audito žurnale.",
+            "confirm": "Pašalinti narį",
+            "success": "Narys pašalintas. Jam išsiųstas el. laiškas.",
+            "failed": "Nepavyko pašalinti nario. Bandykite dar kartą."
           }
         }
       }

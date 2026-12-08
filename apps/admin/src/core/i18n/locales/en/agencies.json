@@ -82,7 +82,8 @@
         "roles": {
           "agency_admin": "Admin",
           "agency_manager": "Manager",
-          "agency_staff": "Staff"
+          "agency_staff": "Staff",
+          "agency_editor": "Editor"
         },
         "status_labels": {
           "active": "Active",
@@ -102,7 +103,9 @@
           "nothing_to_reset": "This member has no two-factor enrollment to reset.",
           "already_exempt": "This member is already exempt.",
           "not_exempt": "This member is not exempt.",
-          "platform_admin_not_exemptable": "Platform administrators can never be exempted from two-factor authentication."
+          "platform_admin_not_exemptable": "Platform administrators can never be exempted from two-factor authentication.",
+          "last_admin": "This is the agency's only admin, so they can't be removed. Make someone else an admin first.",
+          "not_found": "This person is no longer a member of this agency. Reload the list."
         },
         "actions": {
           "menu_label": "Member actions",
@@ -130,6 +133,14 @@
             "description": "This restores the two-factor requirement. They are asked to set it up the next time they reach a protected page, if they haven't already. They are emailed, and your reason is recorded in the audit log.",
             "confirm": "Restore requirement",
             "success": "Two-factor requirement restored. The member has been emailed."
+          },
+          "remove_member": {
+            "menu": "Remove from agency",
+            "title": "Remove {name} from this agency",
+            "description": "They lose access to this agency at once: their next page or request is refused. Their account is not deleted, and everything they did stays with their name. An editor's unfinished jobs go back to the pool. They get one email saying their access has ended, without your reason. Your reason is kept only in the audit log.",
+            "confirm": "Remove member",
+            "success": "Member removed. They have been emailed.",
+            "failed": "We couldn't remove this member. Please try again."
           }
         }
       }

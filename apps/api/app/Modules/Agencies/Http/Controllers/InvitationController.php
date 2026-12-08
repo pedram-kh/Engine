@@ -7,6 +7,7 @@ namespace App\Modules\Agencies\Http\Controllers;
 use App\Core\Errors\ErrorResponse;
 use App\Core\Tenancy\BelongsToAgencyScope;
 use App\Modules\Agencies\Enums\AgencyRole;
+use App\Modules\Agencies\Exceptions\InvitationAcceptRefusedException;
 use App\Modules\Agencies\Exceptions\InvitationAccountExistsException;
 use App\Modules\Agencies\Http\Requests\AcceptInvitationRequest;
 use App\Modules\Agencies\Http\Requests\CreateAccountAndAcceptInvitationRequest;
@@ -231,7 +232,12 @@ final class InvitationController
             return ErrorResponse::single($request, 409, EditorInvitationRules::CODE_MUST_BE_NEW, EditorInvitationRules::TITLE_MUST_BE_NEW);
         }
 
-        $this->invitationService->accept($invitation, $user);
+        try {
+            $this->invitationService->accept($invitation, $user);
+        } catch (InvitationAcceptRefusedException $refused) {
+            // PL-7.1 Part R: the same two answers as the pre-checks above, when a second acceptance raced this one.
+            return ErrorResponse::single($request, 409, $refused->refusal, $refused->getMessage());
+        }
 
         return (new AgencyInvitationResource($invitation->fresh() ?? $invitation))
             ->response()

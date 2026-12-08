@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Modules\Admin\Http\Controllers;
 
 use App\Modules\Admin\Http\Requests\ToggleFeatureFlagRequest;
+use App\Modules\Agencies\Features\MemberRemovalEnabled;
 use App\Modules\Audit\Enums\AuditAction;
 use App\Modules\Audit\Facades\Audit;
 use App\Modules\Creators\Features\ApplicationNotificationsEnabled;
@@ -175,6 +176,10 @@ final class AdminFeatureFlagController
         EditingEnabled::NAME => [
             'label' => 'Video editing',
             'description' => 'PL-7: the Editor role (an agency member who sees only editing work), editing jobs made when a creator\'s footage is approved, assignment and the open pool, the editing spec and brand kit, and later final ads and the review player. Needs the Hand-off and footage flag (and so the flags it needs). Off: no editor can be invited or accept, every editing endpoint answers 404 and the agency pages are exactly as PL-6 left them. An editor who already exists stays walled off either way. Arm after the web deploy.',
+        ],
+        MemberRemovalEnabled::NAME => [
+            'label' => 'Member removal',
+            'description' => 'PL-7.1: a platform admin removes a member from an agency on the agency page here, with a reason (kept only in the audit log). The member is refused on that agency from their next request, gets one mail without the reason, and an editor\'s unfinished jobs go back to the pool; their account and their work stay. The last admin of an agency can never be removed. Needs no other flag. Off: no Remove action and the endpoint answers 404; anyone already removed stays removed.',
         ],
         AccountErasureExecuteEnabled::NAME => [
             'label' => 'Account erasure (admin Erase button)',

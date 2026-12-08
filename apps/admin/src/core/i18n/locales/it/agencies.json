@@ -82,7 +82,8 @@
         "roles": {
           "agency_admin": "Amministratore",
           "agency_manager": "Manager",
-          "agency_staff": "Staff"
+          "agency_staff": "Staff",
+          "agency_editor": "Montatore"
         },
         "status_labels": {
           "active": "Attivo",
@@ -102,7 +103,9 @@
           "nothing_to_reset": "Questo membro non ha alcuna configurazione a due fattori da reimpostare.",
           "already_exempt": "Questo membro è già esentato.",
           "not_exempt": "Questo membro non è esentato.",
-          "platform_admin_not_exemptable": "Gli amministratori della piattaforma non possono mai essere esentati dall'autenticazione a due fattori."
+          "platform_admin_not_exemptable": "Gli amministratori della piattaforma non possono mai essere esentati dall'autenticazione a due fattori.",
+          "last_admin": "È l'unico amministratore dell'agenzia e non può essere rimosso. Nomina prima un altro amministratore.",
+          "not_found": "Questa persona non è più membro dell'agenzia. Ricarica l'elenco."
         },
         "actions": {
           "menu_label": "Azioni sul membro",
@@ -130,6 +133,14 @@
             "description": "Questo ripristina l'obbligo dei due fattori. Gli verrà chiesto di configurarli al prossimo accesso a una pagina protetta, se non lo ha già fatto. Il membro riceve un'e-mail e il tuo motivo viene registrato nel log di audit.",
             "confirm": "Ripristina l'obbligo",
             "success": "Obbligo dei due fattori ripristinato. Al membro è stata inviata un'e-mail."
+          },
+          "remove_member": {
+            "menu": "Rimuovi dall'agenzia",
+            "title": "Rimuovi {name} da questa agenzia",
+            "description": "Perde subito l'accesso a questa agenzia: la sua prossima pagina o richiesta viene rifiutata. Il suo account non viene eliminato e tutto ciò che ha fatto resta a suo nome. I lavori non finiti di un montatore tornano nel gruppo comune. Riceve un'email che il suo accesso è terminato, senza il tuo motivo. Il motivo resta solo nel registro di audit.",
+            "confirm": "Rimuovi membro",
+            "success": "Membro rimosso. Gli è stata inviata un'email.",
+            "failed": "Non è stato possibile rimuovere il membro. Riprova."
           }
         }
       }

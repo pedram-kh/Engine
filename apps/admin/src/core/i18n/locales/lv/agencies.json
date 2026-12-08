@@ -82,7 +82,8 @@
         "roles": {
           "agency_admin": "Administrators",
           "agency_manager": "Vadītājs",
-          "agency_staff": "Darbinieks"
+          "agency_staff": "Darbinieks",
+          "agency_editor": "Montāžists"
         },
         "status_labels": {
           "active": "Aktīvs",
@@ -102,7 +103,9 @@
           "nothing_to_reset": "Šim dalībniekam nav divpakāpju autentifikācijas, ko atiestatīt.",
           "already_exempt": "Šis dalībnieks jau ir atbrīvots.",
           "not_exempt": "Šis dalībnieks nav atbrīvots.",
-          "platform_admin_not_exemptable": "Platformas administratorus nekad nevar atbrīvot no divpakāpju autentifikācijas."
+          "platform_admin_not_exemptable": "Platformas administratorus nekad nevar atbrīvot no divpakāpju autentifikācijas.",
+          "last_admin": "Šis ir vienīgais aģentūras administrators, tāpēc to nevar noņemt. Vispirms padariet par administratoru kādu citu.",
+          "not_found": "Šī persona vairs nav aģentūras dalībnieks. Ielādējiet sarakstu no jauna."
         },
         "actions": {
           "menu_label": "Dalībnieka darbības",
@@ -130,6 +133,14 @@
             "description": "Tas atjauno divpakāpju autentifikācijas pienākumu. Iestatīšana tiks prasīta, nākamreiz atverot aizsargātu lapu, ja tā vēl nav veikta. Dalībnieks saņem e-pastu, un jūsu iemesls tiek reģistrēts audita žurnālā.",
             "confirm": "Atjaunot pienākumu",
             "success": "Divpakāpju autentifikācijas pienākums atjaunots. Dalībniekam nosūtīts e-pasts."
+          },
+          "remove_member": {
+            "menu": "Noņemt no aģentūras",
+            "title": "Noņemt {name} no šīs aģentūras",
+            "description": "Persona uzreiz zaudē piekļuvi aģentūrai: nākamā lapa vai pieprasījums tiek noraidīts. Konts netiek dzēsts, un viss, ko persona izdarīja, paliek ar tās vārdu. Montāžista nepabeigtie darbi atgriežas kopējā sarakstā. Persona saņem vienu e-pastu, ka piekļuve ir beigusies, bez jūsu iemesla. Iemesls tiek glabāts tikai audita žurnālā.",
+            "confirm": "Noņemt dalībnieku",
+            "success": "Dalībnieks noņemts. Viņam nosūtīts e-pasts.",
+            "failed": "Neizdevās noņemt dalībnieku. Mēģiniet vēlreiz."
           }
         }
       }

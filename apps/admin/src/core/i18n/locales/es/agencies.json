@@ -82,7 +82,8 @@
         "roles": {
           "agency_admin": "Administrador",
           "agency_manager": "Gestor",
-          "agency_staff": "Personal"
+          "agency_staff": "Personal",
+          "agency_editor": "Editor"
         },
         "status_labels": {
           "active": "Activo",
@@ -102,7 +103,9 @@
           "nothing_to_reset": "Este miembro no tiene ninguna configuración de dos factores que restablecer.",
           "already_exempt": "Este miembro ya está exento.",
           "not_exempt": "Este miembro no está exento.",
-          "platform_admin_not_exemptable": "Los administradores de la plataforma nunca pueden quedar exentos de la verificación en dos pasos."
+          "platform_admin_not_exemptable": "Los administradores de la plataforma nunca pueden quedar exentos de la verificación en dos pasos.",
+          "last_admin": "Es el único administrador de la agencia y no se puede quitar. Haz administrador a otra persona primero.",
+          "not_found": "Esta persona ya no es miembro de la agencia. Vuelve a cargar la lista."
         },
         "actions": {
           "menu_label": "Acciones del miembro",
@@ -130,6 +133,14 @@
             "description": "Esto restaura la obligación de dos factores. Se le pedirá configurarla la próxima vez que acceda a una página protegida, si aún no lo ha hecho. Se le envía un correo y tu motivo queda en el registro de auditoría.",
             "confirm": "Restaurar la obligación",
             "success": "Obligación de dos factores restaurada. Se ha enviado un correo al miembro."
+          },
+          "remove_member": {
+            "menu": "Quitar de la agencia",
+            "title": "Quitar a {name} de esta agencia",
+            "description": "Pierde el acceso a esta agencia de inmediato: su siguiente página o solicitud se rechaza. Su cuenta no se elimina y todo lo que hizo sigue con su nombre. Los trabajos sin terminar de un editor vuelven al grupo. Recibe un correo diciendo que su acceso ha terminado, sin tu motivo. El motivo solo se guarda en el registro de auditoría.",
+            "confirm": "Quitar miembro",
+            "success": "Miembro quitado. Se le ha enviado un correo.",
+            "failed": "No pudimos quitar a este miembro. Inténtalo de nuevo."
           }
         }
       }

@@ -82,7 +82,8 @@
         "roles": {
           "agency_admin": "Administratör",
           "agency_manager": "Manager",
-          "agency_staff": "Personal"
+          "agency_staff": "Personal",
+          "agency_editor": "Redigerare"
         },
         "status_labels": {
           "active": "Aktiv",
@@ -102,7 +103,9 @@
           "nothing_to_reset": "Den här medlemmen har ingen tvåfaktorinställning att återställa.",
           "already_exempt": "Den här medlemmen är redan undantagen.",
           "not_exempt": "Den här medlemmen är inte undantagen.",
-          "platform_admin_not_exemptable": "Plattformsadministratörer kan aldrig undantas från tvåfaktorsautentisering."
+          "platform_admin_not_exemptable": "Plattformsadministratörer kan aldrig undantas från tvåfaktorsautentisering.",
+          "last_admin": "Det här är byråns enda administratör och kan inte tas bort. Gör först någon annan till administratör.",
+          "not_found": "Den här personen är inte längre medlem i byrån. Läs in listan igen."
         },
         "actions": {
           "menu_label": "Medlemsåtgärder",
@@ -130,6 +133,14 @@
             "description": "Detta återinför kravet på tvåfaktor. Medlemmen ombeds ställa in det nästa gång en skyddad sida öppnas, om det inte redan är gjort. Medlemmen får ett e-postmeddelande och ditt skäl registreras i granskningsloggen.",
             "confirm": "Återinför kravet",
             "success": "Kravet på tvåfaktor har återinförts. Medlemmen har fått ett e-postmeddelande."
+          },
+          "remove_member": {
+            "menu": "Ta bort från byrån",
+            "title": "Ta bort {name} från den här byrån",
+            "description": "Personen förlorar åtkomsten till byrån direkt: nästa sida eller förfrågan nekas. Kontot raderas inte och allt personen gjort finns kvar med sitt namn. En redigerares ofärdiga jobb går tillbaka till poolen. Personen får ett mejl om att åtkomsten har upphört, utan ditt skäl. Skälet sparas bara i granskningsloggen.",
+            "confirm": "Ta bort medlem",
+            "success": "Medlemmen har tagits bort och fått ett mejl.",
+            "failed": "Vi kunde inte ta bort medlemmen. Försök igen."
           }
         }
       }

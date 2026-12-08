@@ -82,7 +82,8 @@
         "roles": {
           "agency_admin": "Administraator",
           "agency_manager": "Juht",
-          "agency_staff": "Töötaja"
+          "agency_staff": "Töötaja",
+          "agency_editor": "Monteerija"
         },
         "status_labels": {
           "active": "Aktiivne",
@@ -102,7 +103,9 @@
           "nothing_to_reset": "Sellel liikmel pole kaheastmelist kinnitamist, mida lähtestada.",
           "already_exempt": "See liige on juba vabastatud.",
           "not_exempt": "See liige ei ole vabastatud.",
-          "platform_admin_not_exemptable": "Platvormi administraatoreid ei saa kunagi kaheastmelisest kinnitamisest vabastada."
+          "platform_admin_not_exemptable": "Platvormi administraatoreid ei saa kunagi kaheastmelisest kinnitamisest vabastada.",
+          "last_admin": "See on agentuuri ainus administraator ja teda ei saa eemaldada. Määrake esmalt keegi teine administraatoriks.",
+          "not_found": "See isik ei ole enam agentuuri liige. Laadige nimekiri uuesti."
         },
         "actions": {
           "menu_label": "Liikme toimingud",
@@ -130,6 +133,14 @@
             "description": "See taastab kaheastmelise kinnitamise kohustuse. Seadistust küsitakse järgmisel kaitstud lehe avamisel, kui seda veel pole. Liige saab e-kirja ja teie põhjus salvestatakse auditilogisse.",
             "confirm": "Taasta kohustus",
             "success": "Kaheastmelise kinnitamise kohustus taastatud. Liikmele saadeti e-kiri."
+          },
+          "remove_member": {
+            "menu": "Eemalda agentuurist",
+            "title": "Eemalda {name} sellest agentuurist",
+            "description": "Isik kaotab kohe juurdepääsu sellele agentuurile: tema järgmine leht või päring lükatakse tagasi. Tema kontot ei kustutata ja kõik, mida ta tegi, jääb tema nimele. Monteerija lõpetamata tööd lähevad tagasi ühisesse nimekirja. Ta saab ühe e-kirja, et tema juurdepääs on lõppenud, ilma teie põhjuseta. Põhjus säilitatakse ainult auditilogis.",
+            "confirm": "Eemalda liige",
+            "success": "Liige eemaldati. Talle saadeti e-kiri.",
+            "failed": "Liiget ei õnnestunud eemaldada. Proovige uuesti."
           }
         }
       }

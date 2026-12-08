@@ -82,7 +82,8 @@
         "roles": {
           "agency_admin": "Skrbnik",
           "agency_manager": "Vodja",
-          "agency_staff": "Sodelavec"
+          "agency_staff": "Sodelavec",
+          "agency_editor": "Montažer"
         },
         "status_labels": {
           "active": "Aktiven",
@@ -102,7 +103,9 @@
           "nothing_to_reset": "Ta član nima nastavljenega dvostopenjskega preverjanja za ponastavitev.",
           "already_exempt": "Ta član je že izvzet.",
           "not_exempt": "Ta član ni izvzet.",
-          "platform_admin_not_exemptable": "Skrbniki platforme nikoli ne morejo biti izvzeti iz dvostopenjskega preverjanja."
+          "platform_admin_not_exemptable": "Skrbniki platforme nikoli ne morejo biti izvzeti iz dvostopenjskega preverjanja.",
+          "last_admin": "To je edini skrbnik agencije, zato ga ni mogoče odstraniti. Najprej za skrbnika določite nekoga drugega.",
+          "not_found": "Ta oseba ni več član agencije. Znova naložite seznam."
         },
         "actions": {
           "menu_label": "Dejanja za člana",
@@ -130,6 +133,14 @@
             "description": "S tem se obnovi obveznost dvostopenjskega preverjanja. Nastavitev bo zahtevana ob naslednjem obisku zaščitene strani, če je še ni. Član prejme e-pošto, vaš razlog pa se zabeleži v revizijski dnevnik.",
             "confirm": "Obnovi obveznost",
             "success": "Obveznost dvostopenjskega preverjanja obnovljena. Član je prejel e-pošto."
+          },
+          "remove_member": {
+            "menu": "Odstrani iz agencije",
+            "title": "Odstrani {name} iz te agencije",
+            "description": "Takoj izgubi dostop do agencije: njena naslednja stran ali zahteva bo zavrnjena. Račun se ne izbriše in vse, kar je naredila, ostane pod njenim imenom. Nedokončana dela montažerja se vrnejo v skupni seznam. Prejme eno e-sporočilo, da je dostop prenehal, brez vašega razloga. Razlog se hrani samo v revizijskem dnevniku.",
+            "confirm": "Odstrani člana",
+            "success": "Član je odstranjen. Poslano mu je e-sporočilo.",
+            "failed": "Člana ni bilo mogoče odstraniti. Poskusite znova."
           }
         }
       }

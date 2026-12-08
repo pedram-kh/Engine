@@ -82,7 +82,8 @@
         "roles": {
           "agency_admin": "Amministratur",
           "agency_manager": "Manager",
-          "agency_staff": "Staff"
+          "agency_staff": "Staff",
+          "agency_editor": "Editur"
         },
         "status_labels": {
           "active": "Attiv",
@@ -102,7 +103,9 @@
           "nothing_to_reset": "Dan il-membru ma għandu ebda konfigurazzjoni b'żewġ fatturi biex tiġi rrisettjata.",
           "already_exempt": "Dan il-membru huwa diġà eżentat.",
           "not_exempt": "Dan il-membru mhuwiex eżentat.",
-          "platform_admin_not_exemptable": "L-amministraturi tal-pjattaforma qatt ma jistgħu jiġu eżentati mill-awtentikazzjoni b'żewġ fatturi."
+          "platform_admin_not_exemptable": "L-amministraturi tal-pjattaforma qatt ma jistgħu jiġu eżentati mill-awtentikazzjoni b'żewġ fatturi.",
+          "last_admin": "Dan huwa l-uniku amministratur tal-aġenzija, għalhekk ma jistax jitneħħa. L-ewwel agħmel lil xi ħadd ieħor amministratur.",
+          "not_found": "Din il-persuna m'għadhiex membru tal-aġenzija. Erġa' tella' l-lista."
         },
         "actions": {
           "menu_label": "Azzjonijiet tal-membru",
@@ -130,6 +133,14 @@
             "description": "Dan jerġa' jdaħħal l-obbligu taż-żewġ fatturi. Il-konfigurazzjoni tintalab id-darba li jmiss li jasal fuq paġna protetta, jekk għadu ma għamilhiex. Il-membru jirċievi email u r-raġuni tiegħek tiġi rreġistrata fil-log tal-verifika.",
             "confirm": "Erġa' daħħal l-obbligu",
             "success": "L-obbligu taż-żewġ fatturi reġa' daħal. Intbagħat email lill-membru."
+          },
+          "remove_member": {
+            "menu": "Neħħi mill-aġenzija",
+            "title": "Neħħi lil {name} minn din l-aġenzija",
+            "description": "Jitilfu l-aċċess għal din l-aġenzija mill-ewwel: il-paġna jew it-talba li jmiss tiġi rrifjutata. Il-kont tagħhom ma jitħassarx, u dak kollu li għamlu jibqa' b'isimhom. Ix-xogħlijiet mhux lesti ta' editur jerġgħu lura fil-ġabra. Jirċievu email waħda li l-aċċess tagħhom intemm, mingħajr ir-raġuni tiegħek. Ir-raġuni tinżamm biss fir-reġistru tal-verifika.",
+            "confirm": "Neħħi l-membru",
+            "success": "Il-membru tneħħa. Intbagħtet email.",
+            "failed": "Ma stajniex inneħħu dan il-membru. Erġa' pprova."
           }
         }
       }

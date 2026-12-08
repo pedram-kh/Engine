@@ -82,7 +82,8 @@
         "roles": {
           "agency_admin": "Administrator",
           "agency_manager": "Menedżer",
-          "agency_staff": "Pracownik"
+          "agency_staff": "Pracownik",
+          "agency_editor": "Montażysta"
         },
         "status_labels": {
           "active": "Aktywny",
@@ -102,7 +103,9 @@
           "nothing_to_reset": "Ten członek nie ma konfiguracji dwuskładnikowej do zresetowania.",
           "already_exempt": "Ten członek jest już zwolniony.",
           "not_exempt": "Ten członek nie jest zwolniony.",
-          "platform_admin_not_exemptable": "Administratorzy platformy nigdy nie mogą zostać zwolnieni z uwierzytelniania dwuskładnikowego."
+          "platform_admin_not_exemptable": "Administratorzy platformy nigdy nie mogą zostać zwolnieni z uwierzytelniania dwuskładnikowego.",
+          "last_admin": "To jedyny administrator agencji, więc nie można go usunąć. Najpierw nadaj komuś innemu rolę administratora.",
+          "not_found": "Ta osoba nie jest już członkiem agencji. Odśwież listę."
         },
         "actions": {
           "menu_label": "Działania na członku",
@@ -130,6 +133,14 @@
             "description": "To przywraca obowiązek dwuskładnikowego. Konfiguracja będzie wymagana przy następnym wejściu na chronioną stronę, jeśli jeszcze jej nie ma. Członek otrzyma e-mail, a Twój powód zostanie zapisany w dzienniku audytu.",
             "confirm": "Przywróć obowiązek",
             "success": "Obowiązek dwuskładnikowego przywrócony. Członek został powiadomiony e-mailem."
+          },
+          "remove_member": {
+            "menu": "Usuń z agencji",
+            "title": "Usuń {name} z tej agencji",
+            "description": "Osoba od razu traci dostęp do agencji: jej następna strona lub żądanie zostanie odrzucone. Konto nie jest usuwane, a wszystko, co zrobiła, zostaje pod jej nazwiskiem. Niedokończone zlecenia montażysty wracają do puli. Otrzymuje jednego e-maila, że jej dostęp się zakończył, bez Twojego powodu. Powód jest przechowywany tylko w dzienniku audytu.",
+            "confirm": "Usuń członka",
+            "success": "Członek usunięty. Wysłano do niego e-mail.",
+            "failed": "Nie udało się usunąć członka. Spróbuj ponownie."
           }
         }
       }

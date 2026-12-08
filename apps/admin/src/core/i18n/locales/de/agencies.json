@@ -82,7 +82,8 @@
         "roles": {
           "agency_admin": "Admin",
           "agency_manager": "Manager",
-          "agency_staff": "Mitarbeiter"
+          "agency_staff": "Mitarbeiter",
+          "agency_editor": "Editor"
         },
         "status_labels": {
           "active": "Aktiv",
@@ -102,7 +103,9 @@
           "nothing_to_reset": "Für dieses Mitglied gibt es keine Zwei-Faktor-Einrichtung zum Zurücksetzen.",
           "already_exempt": "Dieses Mitglied ist bereits ausgenommen.",
           "not_exempt": "Dieses Mitglied ist nicht ausgenommen.",
-          "platform_admin_not_exemptable": "Plattform-Administratoren können niemals von der Zwei-Faktor-Authentifizierung ausgenommen werden."
+          "platform_admin_not_exemptable": "Plattform-Administratoren können niemals von der Zwei-Faktor-Authentifizierung ausgenommen werden.",
+          "last_admin": "Dies ist der einzige Admin der Agentur und kann nicht entfernt werden. Mache zuerst jemand anderen zum Admin.",
+          "not_found": "Diese Person ist kein Mitglied dieser Agentur mehr. Lade die Liste neu."
         },
         "actions": {
           "menu_label": "Mitgliedsaktionen",
@@ -130,6 +133,14 @@
             "description": "Dies stellt die Zwei-Faktor-Pflicht wieder her. Beim nächsten Zugriff auf eine geschützte Seite wird die Einrichtung verlangt, falls sie noch nicht erfolgt ist. Das Mitglied wird per E-Mail informiert und dein Grund wird im Auditprotokoll erfasst.",
             "confirm": "Pflicht wiederherstellen",
             "success": "Zwei-Faktor-Pflicht wiederhergestellt. Das Mitglied wurde per E-Mail informiert."
+          },
+          "remove_member": {
+            "menu": "Aus der Agentur entfernen",
+            "title": "{name} aus dieser Agentur entfernen",
+            "description": "Die Person verliert sofort den Zugang zu dieser Agentur: Ihre nächste Seite oder Anfrage wird abgelehnt. Ihr Konto wird nicht gelöscht, und alles, was sie getan hat, bleibt unter ihrem Namen. Unfertige Aufträge eines Editors gehen zurück in den Pool. Sie erhält eine E-Mail, dass ihr Zugang beendet wurde, ohne deine Begründung. Die Begründung steht nur im Audit-Protokoll.",
+            "confirm": "Mitglied entfernen",
+            "success": "Mitglied entfernt. Es wurde per E-Mail informiert.",
+            "failed": "Das Mitglied konnte nicht entfernt werden. Bitte versuche es erneut."
           }
         }
       }

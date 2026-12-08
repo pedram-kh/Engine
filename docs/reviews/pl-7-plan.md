@@ -17,6 +17,19 @@
 - **R7.** Staging runs PostgreSQL 18. Every PL-7 migration is rehearsed up, down, up on PostgreSQL **16, 17 and 18**, and the lock proofs
   of each chunk run on **18 as well as 16**, in a throwaway PostgreSQL 18 container.
 
+## RULINGS OF PEDRAM, 2026-12-08 (PL-7.1 Stage 2). These win over the text below where they differ.
+
+- **Ruling 1 (member removal, rejoining).** Option B, no schema change: a new invitation to a removed member, once accepted, re-activates
+  the existing `agency_users` row with the new role, the new inviter and new invited/accepted times. Old access never returns by itself.
+  The audit log carries the history (one entry for the removal, with the reason; one for the return). Option A (one row per period, an
+  index change on a live table) was considered and left for later (tech-debt row 139). Built in PL-7.1 Part R
+  (`docs/reviews/pl-7-1-member-removal.md`).
+- **Ruling 2 ("Start").** "Start" is the same as taking the job: claimed from the pool, or assigned by the agency. Expected when a job goes
+  BACK to the pool (given back, or its editor removed): the card returns to where it was and re-film is possible again, unless a final ad
+  has been uploaded. **As built, the code does something else** (reported, not changed): the card stays In edits and re-film stays
+  refused (tech-debt row 140; pinned by `MemberRemovalTest`, "ruling 2, AS BUILT").
+- **Ruling 3.** The editor's name is not shown on the board card; it shows on the wave's Editing page.
+
 **Change carried by the PL-7.1 Stage 1 prompt (not one of R1 to R7; flagged in the report).** Step B(e) of the prompt puts the **brand
 kit's backend into PL-7.1** (§1.2 and §10 had it in PL-7.2) and asks for **the existing resumable upload code with its own small
 finishing step** (§1.2 had one presigned PUT). PL-7.1 is built to the prompt; the kit's screens stay with PL-7.2's screens unless ruled

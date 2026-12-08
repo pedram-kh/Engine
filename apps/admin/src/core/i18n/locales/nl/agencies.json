@@ -82,7 +82,8 @@
         "roles": {
           "agency_admin": "Beheerder",
           "agency_manager": "Manager",
-          "agency_staff": "Medewerker"
+          "agency_staff": "Medewerker",
+          "agency_editor": "Editor"
         },
         "status_labels": {
           "active": "Actief",
@@ -102,7 +103,9 @@
           "nothing_to_reset": "Dit lid heeft geen tweefactorinstelling om te resetten.",
           "already_exempt": "Dit lid is al vrijgesteld.",
           "not_exempt": "Dit lid is niet vrijgesteld.",
-          "platform_admin_not_exemptable": "Platformbeheerders kunnen nooit worden vrijgesteld van tweefactorauthenticatie."
+          "platform_admin_not_exemptable": "Platformbeheerders kunnen nooit worden vrijgesteld van tweefactorauthenticatie.",
+          "last_admin": "Dit is de enige beheerder van het bureau en kan niet worden verwijderd. Maak eerst iemand anders beheerder.",
+          "not_found": "Deze persoon is geen lid meer van het bureau. Laad de lijst opnieuw."
         },
         "actions": {
           "menu_label": "Ledenacties",
@@ -130,6 +133,14 @@
             "description": "Dit herstelt de tweefactorverplichting. Bij het volgende bezoek aan een beveiligde pagina moet het worden ingesteld, als dat nog niet is gebeurd. Het lid krijgt een e-mail en je reden wordt vastgelegd in het auditlogboek.",
             "confirm": "Verplichting herstellen",
             "success": "Tweefactorverplichting herstelt. Het lid heeft een e-mail ontvangen."
+          },
+          "remove_member": {
+            "menu": "Uit bureau verwijderen",
+            "title": "{name} uit dit bureau verwijderen",
+            "description": "De persoon verliest direct de toegang tot dit bureau: de volgende pagina of aanvraag wordt geweigerd. Het account wordt niet verwijderd en alles wat de persoon deed blijft op diens naam. Onafgemaakte opdrachten van een editor gaan terug naar de pool. De persoon krijgt één e-mail dat de toegang is beëindigd, zonder jouw reden. De reden staat alleen in het auditlogboek.",
+            "confirm": "Lid verwijderen",
+            "success": "Lid verwijderd. Er is een e-mail gestuurd.",
+            "failed": "Het lid kon niet worden verwijderd. Probeer het opnieuw."
           }
         }
       }

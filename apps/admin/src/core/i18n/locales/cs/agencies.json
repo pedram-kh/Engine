@@ -82,7 +82,8 @@
         "roles": {
           "agency_admin": "Administrátor",
           "agency_manager": "Manažer",
-          "agency_staff": "Zaměstnanec"
+          "agency_staff": "Zaměstnanec",
+          "agency_editor": "Střihač"
         },
         "status_labels": {
           "active": "Aktivní",
@@ -102,7 +103,9 @@
           "nothing_to_reset": "Tento člen nemá žádné nastavení dvoufázového ověření k resetu.",
           "already_exempt": "Tento člen už má výjimku.",
           "not_exempt": "Tento člen výjimku nemá.",
-          "platform_admin_not_exemptable": "Administrátoři platformy nikdy nemohou získat výjimku z dvoufázového ověření."
+          "platform_admin_not_exemptable": "Administrátoři platformy nikdy nemohou získat výjimku z dvoufázového ověření.",
+          "last_admin": "Toto je jediný správce agentury, nelze jej odebrat. Nejprve udělejte správcem někoho jiného.",
+          "not_found": "Tato osoba už není členem agentury. Načtěte seznam znovu."
         },
         "actions": {
           "menu_label": "Akce se členem",
@@ -130,6 +133,14 @@
             "description": "Tím se obnoví povinnost dvoufázového ověření. Při dalším otevření chráněné stránky bude vyžadováno nastavení, pokud ještě neexistuje. Člen dostane e-mail a váš důvod se zaznamená do auditního logu.",
             "confirm": "Obnovit povinnost",
             "success": "Povinnost dvoufázového ověření obnovena. Členovi byl odeslán e-mail."
+          },
+          "remove_member": {
+            "menu": "Odebrat z agentury",
+            "title": "Odebrat {name} z této agentury",
+            "description": "Ihned ztratí přístup k této agentuře: jejich další stránka nebo požadavek bude odmítnut. Jejich účet se nesmaže a vše, co udělali, zůstane pod jejich jménem. Nedokončené úkoly střihače se vrátí do společného seznamu. Dostanou jeden e-mail, že jejich přístup skončil, bez vašeho důvodu. Důvod se uchovává jen v auditním záznamu.",
+            "confirm": "Odebrat člena",
+            "success": "Člen byl odebrán. Byl mu odeslán e-mail.",
+            "failed": "Člena se nepodařilo odebrat. Zkuste to znovu."
           }
         }
       }

@@ -14,5 +14,6 @@ return [
         'agency_admin' => 'Администратор',
         'agency_manager' => 'Мениджър',
         'agency_staff' => 'Служител',
+        'agency_editor' => 'Монтажист',
     ],
 ];

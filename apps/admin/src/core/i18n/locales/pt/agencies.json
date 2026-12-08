@@ -82,7 +82,8 @@
         "roles": {
           "agency_admin": "Administrador",
           "agency_manager": "Gestor",
-          "agency_staff": "Equipa"
+          "agency_staff": "Equipa",
+          "agency_editor": "Editor"
         },
         "status_labels": {
           "active": "Ativo",
@@ -102,7 +103,9 @@
           "nothing_to_reset": "Este membro não tem nenhuma configuração de dois fatores para reiniciar.",
           "already_exempt": "Este membro já está isento.",
           "not_exempt": "Este membro não está isento.",
-          "platform_admin_not_exemptable": "Os administradores da plataforma nunca podem ser isentos da autenticação de dois fatores."
+          "platform_admin_not_exemptable": "Os administradores da plataforma nunca podem ser isentos da autenticação de dois fatores.",
+          "last_admin": "É o único administrador da agência e não pode ser removido. Torne primeiro outra pessoa administradora.",
+          "not_found": "Esta pessoa já não é membro da agência. Recarregue a lista."
         },
         "actions": {
           "menu_label": "Ações do membro",
@@ -130,6 +133,14 @@
             "description": "Isto restaura a obrigação de dois fatores. Será pedida a configuração no próximo acesso a uma página protegida, caso ainda não exista. O membro é avisado por e-mail e o seu motivo fica no registo de auditoria.",
             "confirm": "Restaurar a obrigação",
             "success": "Obrigação de dois fatores restaurada. O membro foi avisado por e-mail."
+          },
+          "remove_member": {
+            "menu": "Remover da agência",
+            "title": "Remover {name} desta agência",
+            "description": "Perde o acesso a esta agência de imediato: a próxima página ou pedido é recusado. A conta não é eliminada e tudo o que fez fica com o seu nome. Os trabalhos inacabados de um editor voltam ao grupo. Recebe um email a dizer que o acesso terminou, sem o seu motivo. O motivo fica apenas no registo de auditoria.",
+            "confirm": "Remover membro",
+            "success": "Membro removido. Foi-lhe enviado um email.",
+            "failed": "Não foi possível remover o membro. Tente novamente."
           }
         }
       }

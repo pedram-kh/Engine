@@ -82,7 +82,8 @@
         "roles": {
           "agency_admin": "Administrator",
           "agency_manager": "Manager",
-          "agency_staff": "Medarbejder"
+          "agency_staff": "Medarbejder",
+          "agency_editor": "Klipper"
         },
         "status_labels": {
           "active": "Aktiv",
@@ -102,7 +103,9 @@
           "nothing_to_reset": "Dette medlem har ingen tofaktoropsætning at nulstille.",
           "already_exempt": "Dette medlem er allerede undtaget.",
           "not_exempt": "Dette medlem er ikke undtaget.",
-          "platform_admin_not_exemptable": "Platformsadministratorer kan aldrig undtages fra tofaktorgodkendelse."
+          "platform_admin_not_exemptable": "Platformsadministratorer kan aldrig undtages fra tofaktorgodkendelse.",
+          "last_admin": "Dette er bureauets eneste administrator og kan ikke fjernes. Gør først en anden til administrator.",
+          "not_found": "Denne person er ikke længere medlem af bureauet. Genindlæs listen."
         },
         "actions": {
           "menu_label": "Medlemshandlinger",
@@ -130,6 +133,14 @@
             "description": "Dette gendanner kravet om tofaktor. Medlemmet bliver bedt om at opsætte det næste gang det åbner en beskyttet side, hvis det ikke allerede er sket. Medlemmet får en e-mail, og din årsag registreres i revisionsloggen.",
             "confirm": "Gendan kravet",
             "success": "Kravet om tofaktor er gendannet. Medlemmet har fået en e-mail."
+          },
+          "remove_member": {
+            "menu": "Fjern fra bureauet",
+            "title": "Fjern {name} fra dette bureau",
+            "description": "De mister adgangen til bureauet med det samme: deres næste side eller forespørgsel afvises. Deres konto slettes ikke, og alt, hvad de har lavet, forbliver med deres navn. En klippers ufærdige opgaver går tilbage til puljen. De får én e-mail om, at deres adgang er ophørt, uden din begrundelse. Begrundelsen gemmes kun i revisionsloggen.",
+            "confirm": "Fjern medlem",
+            "success": "Medlemmet er fjernet og har fået en e-mail.",
+            "failed": "Vi kunne ikke fjerne medlemmet. Prøv igen."
           }
         }
       }

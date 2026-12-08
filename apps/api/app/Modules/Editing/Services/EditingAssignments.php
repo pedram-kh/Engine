@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace App\Modules\Editing\Services;
 
+use App\Modules\Agencies\Enums\AgencyRole;
 use App\Modules\Agencies\Models\Agency;
+use App\Modules\Agencies\Models\AgencyMembership;
 use App\Modules\Audit\Enums\AuditAction;
 use App\Modules\Audit\Facades\Audit;
 use App\Modules\Editing\Models\EditingJob;
@@ -21,7 +23,7 @@ use Illuminate\Support\Facades\DB;
  * PL-7.1 (plan §2, §4): who edits a job. Claim from the pool (an editor), assign and reassign (admin, manager), give back (the agency, or
  * the editor before their first upload), the due date (admin, manager) and the strategist's notes (admin, manager, staff).
  *
- * LOCKS, in the plan's order: wave, then job (the card moves under the wave lock; `moveByRule` asserts the transaction). The footage code
+ * LOCKS, in the plan's order: (claim and assign: the editor's live membership FOR SHARE, PL-7.1 Part R), wave, then job (the card moves under the wave lock; `moveByRule` asserts the transaction). The footage code
  * locks brief, submission, slots, then jobs and never the wave after a job, so the orders cannot cross. Every write that changes who
  * edits or what the job says carries the `revision` the person saw: an older one is `editing.stale` (E2: an assign that read the job
  * before a claim committed is refused; a claim needs none: the pool check under the lock decides).
@@ -47,7 +49,7 @@ final class EditingAssignments
             DB::afterCommit(static fn () => app(EditingNotifier::class)->claimed($id, $editorId));
 
             return $job;
-        });
+        }, $editor->id);
     }
 
     /** @throws EditingRefused */
@@ -82,7 +84,7 @@ final class EditingAssignments
             });
 
             return $job;
-        });
+        }, $target->id, new EditingRefused(EditingRefused::NOT_AN_EDITOR, 'Choose an editor of your agency.', 422));
     }
 
     /**
@@ -200,13 +202,32 @@ final class EditingAssignments
      * @param  callable(EditingJob, Wave): T  $change
      * @return T
      */
-    private function underWave(EditingJob $found, callable $change): mixed
+    private function underWave(EditingJob $found, callable $change, ?int $editorId = null, ?EditingRefused $gone = null): mixed
     {
-        return DB::transaction(function () use ($found, $change): mixed {
+        return DB::transaction(function () use ($found, $change, $editorId, $gone): mixed {
+            // PL-7.1 Part R: the editor's live membership FOR SHARE first (before the wave), so a removal of that editor and this
+            // write run one after the other: waiting behind a removal, the row is read again and is gone (refused); first, the
+            // removal waits and then returns the job it finds.
+            if ($editorId !== null && ! $this->lockLiveEditor($editorId, $found->agency_id)) {
+                throw $gone ?? EditingRefused::notFound();
+            }
             $wave = StrategyGuard::lockWave(Wave::query()->withoutGlobalScopes()->findOrFail($found->wave_id));
 
             return $change($this->locked($found), $wave);
         });
+    }
+
+    /** The editor's accepted, live membership of this agency, locked FOR SHARE; false when there is none (removed). */
+    private function lockLiveEditor(int $userId, int $agencyId): bool
+    {
+        return AgencyMembership::query()
+            ->where('agency_id', $agencyId)
+            ->where('user_id', $userId)
+            ->where('role', AgencyRole::AgencyEditor->value)
+            ->whereNotNull('accepted_at')
+            ->whereNull('deleted_at')
+            ->sharedLock()
+            ->first() !== null;
     }
 
     private function locked(EditingJob $found): EditingJob

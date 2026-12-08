@@ -82,7 +82,8 @@
         "roles": {
           "agency_admin": "Admin",
           "agency_manager": "Manager",
-          "agency_staff": "Personnel"
+          "agency_staff": "Personnel",
+          "agency_editor": "Monteur"
         },
         "status_labels": {
           "active": "Actif",
@@ -102,7 +103,9 @@
           "nothing_to_reset": "Ce membre n'a aucune configuration de double authentification à réinitialiser.",
           "already_exempt": "Ce membre est déjà exempté.",
           "not_exempt": "Ce membre n'est pas exempté.",
-          "platform_admin_not_exemptable": "Les administrateurs de la plateforme ne peuvent jamais être exemptés de la double authentification."
+          "platform_admin_not_exemptable": "Les administrateurs de la plateforme ne peuvent jamais être exemptés de la double authentification.",
+          "last_admin": "C'est le seul administrateur de l'agence : il ne peut pas être retiré. Nommez d'abord quelqu'un d'autre administrateur.",
+          "not_found": "Cette personne n'est plus membre de l'agence. Rechargez la liste."
         },
         "actions": {
           "menu_label": "Actions sur le membre",
@@ -130,6 +133,14 @@
             "description": "Cela rétablit l'obligation de double authentification. La configuration sera demandée au prochain accès à une page protégée, si elle n'est pas déjà faite. Le membre est prévenu par e-mail et votre motif est enregistré dans le journal d'audit.",
             "confirm": "Rétablir l'obligation",
             "success": "Obligation de double authentification rétablie. Le membre a été prévenu par e-mail."
+          },
+          "remove_member": {
+            "menu": "Retirer de l'agence",
+            "title": "Retirer {name} de cette agence",
+            "description": "La personne perd immédiatement l'accès à cette agence : sa prochaine page ou requête est refusée. Son compte n'est pas supprimé et tout ce qu'elle a fait reste à son nom. Les travaux inachevés d'un monteur retournent dans le vivier. Elle reçoit un e-mail indiquant que son accès a pris fin, sans votre motif. Le motif n'est conservé que dans le journal d'audit.",
+            "confirm": "Retirer le membre",
+            "success": "Membre retiré. Un e-mail lui a été envoyé.",
+            "failed": "Impossible de retirer ce membre. Veuillez réessayer."
           }
         }
       }

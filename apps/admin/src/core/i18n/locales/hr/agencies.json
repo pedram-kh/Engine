@@ -82,7 +82,8 @@
         "roles": {
           "agency_admin": "Administrator",
           "agency_manager": "Menadžer",
-          "agency_staff": "Osoblje"
+          "agency_staff": "Osoblje",
+          "agency_editor": "Montažer"
         },
         "status_labels": {
           "active": "Aktivan",
@@ -102,7 +103,9 @@
           "nothing_to_reset": "Ovaj član nema postavljenu dvofaktorsku provjeru za poništavanje.",
           "already_exempt": "Ovaj član već je izuzet.",
           "not_exempt": "Ovaj član nije izuzet.",
-          "platform_admin_not_exemptable": "Administratori platforme nikada ne mogu biti izuzeti od dvofaktorske provjere."
+          "platform_admin_not_exemptable": "Administratori platforme nikada ne mogu biti izuzeti od dvofaktorske provjere.",
+          "last_admin": "Ovo je jedini administrator agencije i ne može se ukloniti. Prvo postavite nekog drugog za administratora.",
+          "not_found": "Ta osoba više nije član agencije. Ponovno učitajte popis."
         },
         "actions": {
           "menu_label": "Radnje nad članom",
@@ -130,6 +133,14 @@
             "description": "Time se vraća obveza dvofaktorske provjere. Postavljanje će se tražiti pri sljedećem otvaranju zaštićene stranice, ako već nije postavljeno. Član dobiva e-poštu, a vaš se razlog bilježi u zapisnik nadzora.",
             "confirm": "Vrati obvezu",
             "success": "Obveza dvofaktorske provjere vraćena. Članu je poslana e-pošta."
+          },
+          "remove_member": {
+            "menu": "Ukloni iz agencije",
+            "title": "Ukloni {name} iz ove agencije",
+            "description": "Odmah gube pristup ovoj agenciji: njihova sljedeća stranica ili zahtjev se odbija. Račun im se ne briše i sve što su napravili ostaje pod njihovim imenom. Nedovršeni poslovi montažera vraćaju se u zajednički popis. Dobivaju jednu e-poruku da im je pristup prestao, bez vašeg razloga. Razlog se čuva samo u revizijskom zapisniku.",
+            "confirm": "Ukloni člana",
+            "success": "Član je uklonjen. Poslana mu je e-poruka.",
+            "failed": "Člana nije bilo moguće ukloniti. Pokušajte ponovno."
           }
         }
       }

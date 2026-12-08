@@ -193,6 +193,7 @@ The following actions REQUIRE a non-empty `reason` field:
 - Any tenant-scoped data export by admin
 - Any role elevation (granting admin role)
 - Any feature flag change in production
+- Removing a member from an agency (`agency.member_removed`, PL-7.1 Part R: platform admin only; the reason is stored once, in the audit entry, and shown only in the admin panel; the member's own mail never carries it). Their return by a new invitation (`agency.member_returned`) needs none.
 
 The application enforces this at the service layer. Attempting these actions without a reason raises an exception. The HTTP layer enforces it via `X-Action-Reason` header (see `04-API-DESIGN.md` § 26).
 

@@ -323,6 +323,7 @@ return [
     'POST api/v1/_test/users/admin' => 'public',
     'POST api/v1/admin/agencies/{agency}/members/{user}/exempt-2fa' => 'admin_panel',
     'POST api/v1/admin/agencies/{agency}/members/{user}/remove-2fa-exemption' => 'admin_panel',
+    'POST api/v1/admin/agencies/{agency}/members/{user}/remove' => 'admin_panel',
     'POST api/v1/admin/agencies/{agency}/members/{user}/reset-2fa' => 'admin_panel',
     'POST api/v1/admin/agencies/{agency}/reactivate' => 'admin_panel',
     'POST api/v1/admin/agencies/{agency}/suspend' => 'admin_panel',

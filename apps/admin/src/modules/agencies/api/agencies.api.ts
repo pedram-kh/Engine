@@ -86,7 +86,14 @@ export interface AdminAgencyMemberListResponse {
     page: number
     per_page: number
     last_page: number
+    /** PL-7.1 Part R: present (true) only while `member_removal_enabled` is on; the Remove action is drawn only then. */
+    member_removal?: true
   }
+}
+
+/** PL-7.1 Part R: the answer to a removal (never the reason). */
+export interface AdminAgencyMemberRemoved {
+  data: { id: string; removed: true; role: string }
 }
 
 export interface AdminAgencyMemberEnvelope {
@@ -172,6 +179,17 @@ export const adminAgenciesApi = {
     return http.post<AdminAgencyMemberEnvelope>(
       `/admin/agencies/${ulid}/members/${userUlid}/exempt-2fa`,
       { reason },
+    )
+  },
+
+  // PL-7.1 Part R: end one member's access to this agency (platform admin, reason min 10). 409 `member.last_admin` for the
+  // agency's only admin; 404 while `member_removal_enabled` is off.
+  removeMember(ulid: string, userUlid: string, reason: string): Promise<AdminAgencyMemberRemoved> {
+    return http.post<AdminAgencyMemberRemoved>(
+      `/admin/agencies/${ulid}/members/${userUlid}/remove`,
+      {
+        reason,
+      },
     )
   },
 

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Modules\Agencies;
 
+use App\Modules\Agencies\Features\MemberRemovalEnabled;
 use App\Modules\Agencies\Models\Agency;
 use App\Modules\Agencies\Models\AgencyCreatorRelation;
 use App\Modules\Agencies\Models\AgencyFile;
@@ -15,6 +16,7 @@ use Illuminate\Contracts\Foundation\CachesRoutes;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider;
+use Laravel\Pennant\Feature;
 
 final class AgenciesServiceProvider extends ServiceProvider
 {
@@ -25,6 +27,7 @@ final class AgenciesServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
+        Feature::define(MemberRemovalEnabled::NAME, MemberRemovalEnabled::default());
         $this->registerPolicies();
         $this->registerRoutes();
     }

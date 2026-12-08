@@ -1,17 +1,80 @@
-# PL-7.1 — member removal (Pedram's ruling 2026-12-08): what a removed membership does TODAY
+# PL-7.1 — member removal (Pedram's ruling 2026-12-08)
 
-Written before any removal code, as the Stage 2 prompt asks. Read-only; every line cites the code. Paths under `apps/api/` unless
-they start with `apps/admin/`. Nothing in this file was run against a database.
+The section "How a soft-deleted `agency_users` row is treated today" was written before any removal code, as the Stage 2 prompt asks
+(read-only; every line cites the code as it was then). Paths under `apps/api/` unless
+they start with `apps/admin/`. That section was read from the code, not run against a database.
 
-## STATUS: STOPPED before building (2026-12-08)
+## STATUS: BUILT, not pushed (2026-12-08), after Pedram's ruling 1 (option B)
 
-The ruling R-4 says a removed member can be invited again and gets a **new** membership. Today that cannot be done without changing an
-existing table: `agency_users` has a plain unique index on `(agency_id, user_id)` that a soft-deleted row still holds. The prompt says
-"If any EXISTING table must change shape, STOP and report." No removal code, migration, flag or screen was written. The decision is
-Pedram's (options at the end).
+The first pass STOPPED before building (the text kept below, "The stop"): rule R-4 as first written needed a change to an existing
+table. Pedram ruled option B the same day; Part R was then built to the rules below. Nothing in this file was run against a database
+Pedram uses; every test ran in a throwaway database (SQLite in memory; `pl71_test` on the containers `pl71-pg16` and `pl71-pg18`).
 
-PROD-DATA RISK for what WAS done in Stage 2 (Parts 1 and 2, web screens only): NONE — no migration, no data command, no backend
-change.
+**PROD-DATA RISK for Part R: ⚠ runtime row changes in existing tables, behind a flag that is off; no migration, no data command.**
+With `member_removal_enabled` **on**, a removal by a platform admin writes: `agency_users` (the member's row gets `deleted_at`, the
+existing soft delete), `editing_jobs` (each unfinished job of a removed editor: `editor_user_id`, `assigned_by_user_id`,
+`assignment_source`, `assigned_at` set to NULL, `editing` → `ready`, `revision` + 1), `audit_logs` (one `agency.member_removed` row
+with the reason; one `editing.job_unassigned` row per job returned) and one queued mail. With the flag **off** the endpoint answers 404
+before anything is read and nothing is written. **Whatever the flag**, accepting a new invitation by a person whose row was removed now
+updates that row (`deleted_at` NULL, new `role`, `invited_by_user_id`, `invited_at`, `accepted_at`) and writes one
+`agency.member_returned` audit row (ruling 1). Before Part R that case answered 500 and wrote nothing; no such row exists in production
+today, because no removal path existed (no `delete()` on `AgencyMembership` anywhere in `app/` before Part R).
+
+### The rules as built (Pedram's R-1 to R-7, R-4 updated by ruling 1)
+
+- **R-1** Platform admin only, in `apps/admin`, with a required plain-text reason (10 to 2000 characters, trimmed).
+  `POST /api/v1/admin/agencies/{agency}/members/{user}/remove` (`AdminAgencyMemberController::remove`), policy
+  `AgencyPolicy::removeMember` (platform admin), behind the admin stack (`auth:web_admin`, 2FA). The agency's own Team page gains nothing.
+- **R-2** The last live, accepted admin of an agency can never be removed: 409 `member.last_admin`, shown in plain words in the dialog.
+  Removals of one agency run one at a time (the agency row is locked), so two admins cannot remove each other at once.
+- **R-3** Removal is the existing soft delete (`MemberRemoval::remove`). Every agency route reads the membership again on every
+  request (`tenancy.agency`), so the member is refused from their next request. Proven over all 297 agency routes for a removed admin,
+  manager, staff and editor, with the active admin passing every route (`tests/Feature/Tenancy/MemberRemoval/MemberRemovalSweepTest.php`).
+  Finding 4 below is settled: no route carries `tenancy` without `tenancy.agency` (pinned by the same file), so a removed member never
+  meets the fail-closed 500.
+- **R-4 (updated by ruling 1)** Everything they did stays with their name. An editor's unfinished jobs (every job of theirs not
+  approved) go back to the pool in the same transaction, exactly as "give back" does (one `editing.job_unassigned` entry per job, actor =
+  the platform admin). The account is not deleted. **Rejoining:** a new invitation, once accepted, re-activates the SAME `agency_users`
+  row with the new role, the new inviter and new invited/accepted times (`AgencyInvitationService::accept`). Old access never returns by
+  itself: the old, accepted invitation answers 409 `invitation.already_accepted`, and the member stays refused everywhere until a new
+  invitation is accepted. Two acceptances at the same moment end with one live row and a plain 409 (`invitation.already_member` or
+  `invitation.already_accepted`), never a 500. **Option A** (one row per membership period, a partial unique index on a live table) was
+  considered and left for later: tech-debt row 139.
+- **R-5** One mail, "Your access to <agency> has ended.", queued after the commit in the member's mail language, without the reason
+  (`AccessEndedMail`, `lang/*/membership.php`, 24 locales, machine-written except English).
+- **R-6** One audit entry `agency.member_removed` (reason required by the enum): actor = the platform admin, subject = the member, the
+  reason in the entry's own `reason` column only, payload `agency_id` (ulid), `membership_id`, `role`, `jobs_returned`. The return writes
+  `agency.member_returned` (payload `agency_id`, `membership_id`, `role`). Ids and codes only; no name or e-mail address.
+- **R-7** Own flag `member_removal_enabled`, off by default, independent of `editing_enabled`. Off: the members index does not announce
+  the action, so the admin panel draws no Remove item, and the route answers 404 before anything is read or validated.
+
+### Races (two real PostgreSQL connections, PG16 and PG18)
+
+Lock order: removal takes agency → membership → each wave of the member's open jobs (id order) → those jobs. Claim and assign now take
+the editor's live membership FOR SHARE first, then wave → job (`EditingAssignments`). Both start at the membership row, so they run one
+after the other. `tests/Feature/Modules/LockProofs/Pl71RemovalLockProofsTest.php`, 8 passed on PG16 and 8 on PG18:
+
+| Id  | What                                                           | Result                                                                                     |
+| --- | -------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| E9a | removal of the editor held; their claim                        | the claim waits, then is refused (`not_found`); the job stays in the pool                  |
+| E9b | a claim held; the removal of that editor                       | the removal waits, then returns the claimed job to the pool (one `editing.job_unassigned`) |
+| E9c | removal of the editor held; an assignment to them              | the assignment waits, then is refused (`editing.not_an_editor`); nobody is on the job      |
+| E9d | removal of a manager held; that manager's kit upload finishing | no wait, no error: the upload is kept (what they did stays); their next one is refused     |
+| R1a | two invitations of a removed member accepted at once           | one live row, the old one; the other 409 `invitation.already_member`; one return entry     |
+| R1b | two invitations of a new person accepted at once               | one row; the other 409 `invitation.already_member` (the unique index caught, not a 500)    |
+| R1c | one invitation accepted twice at once                          | one acceptance; the other 409 `invitation.already_accepted`                                |
+
+**E9's upload leg:** PL-7.1 has no editor uploads (final ads are PL-7.2), so the upload-complete race is proven with the brand-kit
+upload of a removed manager. The editor-upload leg comes with PL-7.2's ad versions.
+
+### Ruling 2, checked against the code (reported, not changed)
+
+When a job goes back to the pool (given back, or its editor removed), the ruling expects the card to return to where it was and re-film
+to be possible again. **The code does not do this:** the card stays In edits and "Ask to re-film" stays refused
+(`footage.editing_started`), because the card is moved once when an editor first takes the job and the re-film check reads the card's
+stage. Pinned as built by `MemberRemovalTest` ("ruling 2, AS BUILT"); tech-debt row 140 says what a fix would be. Pedram to rule.
+
+## The stop (2026-12-08, resolved by ruling 1): the text as first written
 
 ## How a soft-deleted `agency_users` row is treated today
 
@@ -62,7 +125,7 @@ change.
 14. **Mail** pattern to copy: `MfaResetByAdminMail` (`app/Modules/Identity/Mail/MfaResetByAdminMail.php:35-61`), queued in the user's
     `mailLocale()`, strings in `lang/<24 locales>/auth.php`.
 
-## The decision for Pedram (R-4 as ruled needs a schema change)
+## The decision that was put to Pedram (ruled: B)
 
 - **A. Change the index** (recommended if R-4 stands as written): one migration on `agency_users` that drops the full unique index
   and creates `UNIQUE (agency_id, user_id) WHERE deleted_at IS NULL` (PostgreSQL; the repository already does this for blacklists and

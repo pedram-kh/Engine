@@ -83,6 +83,9 @@ Route::prefix('admin')
                 ->name('members.exempt-2fa');
             Route::post('{agency}/members/{user}/remove-2fa-exemption', [AdminAgencyMemberController::class, 'removeExemption'])
                 ->name('members.remove-2fa-exemption');
+            // PL-7.1 Part R: remove a member (platform admin, reason required; `member_removal_enabled`, off → 404).
+            Route::post('{agency}/members/{user}/remove', [AdminAgencyMemberController::class, 'remove'])
+                ->name('members.remove');
         });
 
         // ─── Audit-log viewer (D-5) ──────────────────────────────────

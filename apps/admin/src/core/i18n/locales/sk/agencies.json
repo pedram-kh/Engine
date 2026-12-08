@@ -82,7 +82,8 @@
         "roles": {
           "agency_admin": "Administrátor",
           "agency_manager": "Manažér",
-          "agency_staff": "Zamestnanec"
+          "agency_staff": "Zamestnanec",
+          "agency_editor": "Strihač"
         },
         "status_labels": {
           "active": "Aktívny",
@@ -102,7 +103,9 @@
           "nothing_to_reset": "Tento člen nemá žiadne nastavenie dvojfaktorového overenia na resetovanie.",
           "already_exempt": "Tento člen už má výnimku.",
           "not_exempt": "Tento člen výnimku nemá.",
-          "platform_admin_not_exemptable": "Administrátori platformy nikdy nemôžu získať výnimku z dvojfaktorového overenia."
+          "platform_admin_not_exemptable": "Administrátori platformy nikdy nemôžu získať výnimku z dvojfaktorového overenia.",
+          "last_admin": "Toto je jediný správca agentúry, preto ho nemožno odstrániť. Najprv urobte správcom niekoho iného.",
+          "not_found": "Táto osoba už nie je členom agentúry. Načítajte zoznam znova."
         },
         "actions": {
           "menu_label": "Akcie so členom",
@@ -130,6 +133,14 @@
             "description": "Tým sa obnoví povinnosť dvojfaktorového overenia. Pri ďalšom otvorení chránenej stránky bude nastavenie vyžadované, ak ešte neexistuje. Člen dostane e-mail a váš dôvod sa zaznamená do auditného logu.",
             "confirm": "Obnoviť povinnosť",
             "success": "Povinnosť dvojfaktorového overenia obnovená. Členovi bol odoslaný e-mail."
+          },
+          "remove_member": {
+            "menu": "Odstrániť z agentúry",
+            "title": "Odstrániť {name} z tejto agentúry",
+            "description": "Okamžite stratí prístup k agentúre: jej ďalšia stránka alebo požiadavka bude odmietnutá. Účet sa neodstráni a všetko, čo urobila, zostane pod jej menom. Nedokončené úlohy strihača sa vrátia do spoločného zoznamu. Dostane jeden e-mail, že jej prístup skončil, bez vášho dôvodu. Dôvod sa uchováva len v audítorskom zázname.",
+            "confirm": "Odstrániť člena",
+            "success": "Člen bol odstránený. Bol mu poslaný e-mail.",
+            "failed": "Člena sa nepodarilo odstrániť. Skúste to znova."
           }
         }
       }

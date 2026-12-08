@@ -14,5 +14,6 @@ return [
         'agency_admin' => 'Riarthóir',
         'agency_manager' => 'Bainisteoir',
         'agency_staff' => 'Ball foirne',
+        'agency_editor' => 'Eagarthóir',
     ],
 ];

@@ -775,6 +775,11 @@ enum AuditAction: string
     case EditingKitFileRemoved = 'editing.kit_file_removed';
     case EditingKitFileDownloaded = 'editing.kit_file_downloaded';
 
+    // PL-7.1 Part R (rulings R-6 and 1, 2026-12-08): a platform admin removed a member from an agency (reason required, kept in this
+    // entry only); a removed member came back by accepting a new invitation (the same `agency_users` row, re-activated). Ids and codes.
+    case AgencyMemberRemoved = 'agency.member_removed';
+    case AgencyMemberReturned = 'agency.member_returned';
+
     /**
      * True when the action requires a non-empty reason at the service layer.
      *
@@ -834,7 +839,9 @@ enum AuditAction: string
             // wipes credential material still gets a paper trail.
             self::UserMfaReset,
             self::UserMfaExempted,
-            self::UserMfaExemptionRemoved => true,
+            self::UserMfaExemptionRemoved,
+            // PL-7.1 R-6: removing a member from an agency (platform admin) says why; the reason lives only here.
+            self::AgencyMemberRemoved => true,
             // AH-090 — all four automation-rule config verbs, both toggle
             // directions included. Same reasoning as feature_flag.toggled, which
             // is reason-gated in both directions: an operator arming a rule that

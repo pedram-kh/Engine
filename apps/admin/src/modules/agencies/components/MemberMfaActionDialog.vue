@@ -1,9 +1,11 @@
 <script lang="ts">
 /**
- * The three operations this dialog serves. Declared in a plain script block
- * because `<script setup>` cannot carry named exports.
+ * The operations this dialog serves. Declared in a plain script block
+ * because `<script setup>` cannot carry named exports. PL-7.1 Part R adds
+ * `remove_member` (end the person's access to the agency): the same
+ * confirm-with-reason shape, so the same dialog with its own copy.
  */
-export type MemberMfaOperation = 'reset' | 'exempt' | 'remove_exemption'
+export type MemberMfaOperation = 'reset' | 'exempt' | 'remove_exemption' | 'remove_member'
 </script>
 
 <script setup lang="ts">
@@ -69,7 +71,7 @@ const canConfirm = computed<boolean>(() => {
 const copyKey = computed(() => `admin.agencies.members.actions.${props.operation}`)
 
 const confirmColor = computed(() => {
-  if (props.operation === 'exempt') return 'error'
+  if (props.operation === 'exempt' || props.operation === 'remove_member') return 'error'
   if (props.operation === 'remove_exemption') return 'success'
   return 'warning'
 })

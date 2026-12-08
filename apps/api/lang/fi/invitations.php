@@ -14,5 +14,6 @@ return [
         'agency_admin' => 'Ylläpitäjä',
         'agency_manager' => 'Esimies',
         'agency_staff' => 'Työntekijä',
+        'agency_editor' => 'Leikkaaja',
     ],
 ];

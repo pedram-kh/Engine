@@ -6,8 +6,11 @@ namespace App\Modules\Admin\Http\Controllers;
 
 use App\Modules\Admin\Http\Requests\MemberMfaActionRequest;
 use App\Modules\Agencies\Enums\AgencyRole;
+use App\Modules\Agencies\Features\MemberRemovalEnabled;
 use App\Modules\Agencies\Models\Agency;
 use App\Modules\Agencies\Models\AgencyMembership;
+use App\Modules\Agencies\Services\MemberRemoval;
+use App\Modules\Agencies\Services\MemberRemovalRefused;
 use App\Modules\Audit\Enums\AuditAction;
 use App\Modules\Audit\Facades\Audit;
 use App\Modules\Identity\Mail\MfaExemptionGrantedMail;
@@ -31,6 +34,7 @@ use Illuminate\Support\Facades\DB;
  *   POST /api/v1/admin/agencies/{agency}/members/{user}/reset-2fa
  *   POST /api/v1/admin/agencies/{agency}/members/{user}/exempt-2fa
  *   POST /api/v1/admin/agencies/{agency}/members/{user}/remove-2fa-exemption
+ *   POST /api/v1/admin/agencies/{agency}/members/{user}/remove   (PL-7.1 Part R, behind `member_removal_enabled`)
  *
  * Sibling of {@see AdminAgencyController} (its own class because members are a
  * distinct resource with three write verbs of their own). Same posture: flat
@@ -125,8 +129,36 @@ final class AdminAgencyMemberController
                 'page' => $paginator->currentPage(),
                 'per_page' => $paginator->perPage(),
                 'last_page' => $paginator->lastPage(),
-            ],
+            ] + (MemberRemovalEnabled::active() ? ['member_removal' => true] : []),
         ]);
+    }
+
+    /**
+     * POST .../members/{user}/remove — PL-7.1 Part R (Pedram's rulings R-1 to R-7): end one member's access to this agency.
+     *
+     * Order: the flag (off → 404, before anything is read or validated), the platform-admin policy (403), the reason (422, plain text,
+     * 10 to 2000 characters), then {@see MemberRemoval} (404 not a live member; 409 `member.last_admin`). The answer carries no reason.
+     */
+    public function remove(Request $request, Agency $agency, User $user, MemberRemoval $removal): JsonResponse
+    {
+        if (! MemberRemovalEnabled::active()) {
+            abort(Response::HTTP_NOT_FOUND);
+        }
+        $this->authorize($request, 'removeMember', $agency);
+        $request->validate(['reason' => ['required', 'string', 'min:10', 'max:2000']]);
+        // Plain text: stored as typed (the global TrimStrings middleware has already trimmed it, so padding cannot reach 10).
+        $reason = trim($request->string('reason')->value());
+
+        /** @var User $admin */
+        $admin = $request->user();
+
+        try {
+            $membership = $removal->remove($agency, $admin, $user, $reason);
+        } catch (MemberRemovalRefused $refused) {
+            return $this->error($refused->status, $refused->refusal, $refused->getMessage());
+        }
+
+        return response()->json(['data' => ['id' => $user->ulid, 'removed' => true, 'role' => $membership->role->value]]);
     }
 
     /**

@@ -9,15 +9,23 @@
  *      person_add (ClientPeopleService::add), questionnaire_answer (QuestionnaireService::answer, PL-6X.1), footage_start, extra_start (PL-6X.1, FootageExtras::start), footage_complete, footage_submit, footage_approve, handoff_update (PL-6.3; they share a file-backed store, `store_dir`).
  *      PL-7.1: editing_claim, editing_assign (EditingAssignments), footage_refilm (FootageReviewService::refilm). `editing: true` turns
  *      `editing_enabled` on for this child only when a proof asks for it, so the earlier proofs run exactly as before.
+ *      PL-7.1 Part R: member_remove (MemberRemoval::remove, `member_id`), invitation_accept (AgencyInvitationService::accept,
+ *      `invitation_id`), kit_complete (BrandKit::complete, `upload`).
  */
 
 declare(strict_types=1);
 
 use App\Core\Tenancy\TenancyContext;
+use App\Modules\Agencies\Exceptions\InvitationAcceptRefusedException;
 use App\Modules\Agencies\Models\Agency;
+use App\Modules\Agencies\Models\AgencyUserInvitation;
+use App\Modules\Agencies\Services\AgencyInvitationService;
+use App\Modules\Agencies\Services\MemberRemoval;
+use App\Modules\Agencies\Services\MemberRemovalRefused;
 use App\Modules\Brands\Models\Brand;
 use App\Modules\Creators\Models\Creator;
 use App\Modules\Editing\Features\EditingEnabled;
+use App\Modules\Editing\Services\BrandKit;
 use App\Modules\Editing\Services\EditingAssignments;
 use App\Modules\Editing\Services\EditingRefused;
 use App\Modules\Identity\Models\User;
@@ -176,6 +184,15 @@ try {
         case 'footage_refilm':
             app(FootageReviewService::class)->refilm($wave ?? throw new RuntimeException('wave_id needed'), $actor, (string) $args['slot'], (string) $args['clip'], 'Again please.');
             break;
+        case 'member_remove':
+            app(MemberRemoval::class)->remove($agency, $actor, User::query()->whereKey($args['member_id'])->firstOrFail(), 'Removed in a lock proof.');
+            break;
+        case 'invitation_accept':
+            app(AgencyInvitationService::class)->accept(AgencyUserInvitation::query()->withoutGlobalScopes()->whereKey($args['invitation_id'])->firstOrFail(), $actor);
+            break;
+        case 'kit_complete':
+            app(BrandKit::class)->complete($agency, $actor, (string) $args['upload']);
+            break;
         default:
             throw new RuntimeException('unknown op');
     }
@@ -184,6 +201,10 @@ try {
     $out['result'] = $e->errorCode;
 } catch (HandoffRefused|FootageRefused|EditingRefused $e) {
     $out['result'] = $e->errorCode;
+} catch (MemberRemovalRefused $e) {
+    $out['result'] = $e->refusal;
+} catch (InvitationAcceptRefusedException $e) {
+    $out['result'] = $e->refusal;
 } catch (QuestionnaireRefused $e) {
     $out['result'] = $e->errorCode;
     $theirs = $e->meta['theirs'] ?? null;

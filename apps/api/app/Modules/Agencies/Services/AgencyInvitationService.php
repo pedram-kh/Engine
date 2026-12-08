@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Modules\Agencies\Services;
 
 use App\Modules\Agencies\Enums\AgencyRole;
+use App\Modules\Agencies\Exceptions\InvitationAcceptRefusedException;
 use App\Modules\Agencies\Exceptions\InvitationAccountExistsException;
 use App\Modules\Agencies\Http\Requests\CreateAccountAndAcceptInvitationRequest;
 use App\Modules\Agencies\Mail\InviteAgencyUserMail;
@@ -20,6 +21,7 @@ use App\Modules\Identity\Services\AuthService;
 use App\Modules\Identity\Services\ImpersonationService;
 use Illuminate\Contracts\Auth\Factory as AuthFactory;
 use Illuminate\Database\QueryException;
+use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
@@ -119,21 +121,64 @@ final class AgencyInvitationService
         User $acceptingUser,
     ): AgencyMembership {
         return DB::transaction(function () use ($invitation, $acceptingUser): AgencyMembership {
+            // PL-7.1 Part R (ruling 1): under locks, so two acceptances at the same moment end with one live row and a plain 409.
+            // Lock order: the invitation, then the (agency, user) membership row, deleted or not.
+            $locked = AgencyUserInvitation::query()->withoutGlobalScopes()->whereKey($invitation->id)->lockForUpdate()->firstOrFail();
+            if ($locked->accepted_at !== null) {
+                throw new InvitationAcceptRefusedException(InvitationAcceptRefusedException::ALREADY_ACCEPTED);
+            }
+            $existing = AgencyMembership::query()->withTrashed()
+                ->where('agency_id', $invitation->agency_id)
+                ->where('user_id', $acceptingUser->id)
+                ->lockForUpdate()
+                ->first();
+            if ($existing !== null && ! $existing->trashed()) {
+                throw new InvitationAcceptRefusedException(InvitationAcceptRefusedException::ALREADY_MEMBER);
+            }
+
             // Stamp accepted_at + record who accepted.
             $invitation->update([
                 'accepted_at' => now(),
                 'accepted_by_user_id' => $acceptingUser->id,
             ]);
 
-            // Create the agency membership.
-            $membership = AgencyMembership::query()->create([
-                'agency_id' => $invitation->agency_id,
-                'user_id' => $acceptingUser->id,
-                'role' => $invitation->role,
-                'invited_by_user_id' => $invitation->invited_by_user_id,
-                'invited_at' => $invitation->created_at,
-                'accepted_at' => now(),
-            ]);
+            if ($existing !== null) {
+                // Ruling 1 (option B): a removed member comes back on THEIR OLD ROW (one row per agency and person: the unique index),
+                // with the NEW role, the new inviter and new invited/accepted times. Only an accepted new invitation does this.
+                $existing->forceFill([
+                    'deleted_at' => null,
+                    'role' => $invitation->role,
+                    'invited_by_user_id' => $invitation->invited_by_user_id,
+                    'invited_at' => $invitation->created_at,
+                    'accepted_at' => now(),
+                ])->save();
+                $membership = $existing;
+                Audit::log(
+                    action: AuditAction::AgencyMemberReturned,
+                    actor: $acceptingUser,
+                    subject: $acceptingUser,
+                    metadata: [
+                        'agency_id' => $invitation->agency_id,
+                        'membership_id' => $existing->id,
+                        'role' => $invitation->role->value,
+                    ],
+                    agencyId: $invitation->agency_id,
+                );
+            } else {
+                try {
+                    $membership = AgencyMembership::query()->create([
+                        'agency_id' => $invitation->agency_id,
+                        'user_id' => $acceptingUser->id,
+                        'role' => $invitation->role,
+                        'invited_by_user_id' => $invitation->invited_by_user_id,
+                        'invited_at' => $invitation->created_at,
+                        'accepted_at' => now(),
+                    ]);
+                } catch (UniqueConstraintViolationException) {
+                    // A second invitation of the same person was accepted at the same moment and inserted first: one row stands.
+                    throw new InvitationAcceptRefusedException(InvitationAcceptRefusedException::ALREADY_MEMBER);
+                }
+            }
 
             Audit::log(
                 action: AuditAction::InvitationAccepted,

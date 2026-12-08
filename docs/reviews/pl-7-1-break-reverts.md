@@ -103,3 +103,27 @@ Same method as Part 1: the break made by hand, the named Vitest file run alone, 
 
 F-4 is the guard for a defect this stage found and fixed before commit: the first build of `WaveEditingPage` drew the settings card
 (and so asked for the wave's editing settings) in the moment before its flag-off redirect.
+
+## Stage 2, Part R — member removal (2026-12-08)
+
+Each break made by a script that replaces one exact text in one file, runs the named test, and writes the file back byte for byte
+(it compares the restored text with the copy it read and printed `restored=True` every time); `git status` checked after. Pest on SQLite
+in memory unless the row says PG16 (`pl71_test` on `pl71-pg16`); Vitest with `VITEST_MAX_WORKERS=2`.
+
+| Id  | Gate                                                              | Break                                                             | Red                                                                                            |
+| --- | ----------------------------------------------------------------- | ----------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| R-1 | Removal is platform-admin only                                    | `AgencyPolicy::removeMember` returns true                         | MemberRemovalTest: 1 (an agency admin with 2FA removes a colleague)                            |
+| R-2 | The last admin can never be removed                               | the "another admin" check in `MemberRemoval` always passes        | MemberRemovalTest: 3 (last admin; manager and staff are not admins; no mail on refusal)        |
+| R-3 | Flag off: the route refuses before anything else                  | the flag check taken out of `AdminAgencyMemberController::remove` | MemberRemovalTest: 1 (flag off)                                                                |
+| R-4 | Tenancy after removal: a removed member is refused on every route | `tenancy.agency` reads the membership `withTrashed()`             | MemberRemovalSweepTest: 1 (297 routes × 4 removed members)                                     |
+| R-5 | An editor's unfinished jobs go back to the pool                   | `MemberRemoval` returns no job                                    | MemberRemovalTest: 1                                                                           |
+| R-6 | Ruling 1: a new invitation re-activates the old row               | `accept()` never takes the re-activation branch                   | MemberRemovalTest: 2 (staff back as manager; editor back as editor)                            |
+| R-7 | Claim and assign wait behind a removal (PG16)                     | the membership FOR SHARE check in `EditingAssignments` taken out  | Pl71RemovalLockProofsTest: 2 (E9a the claim succeeds for a removed editor; E9c the assign too) |
+| U-1 | The admin panel draws Remove only while the server announces it   | the Remove item drawn whatever `meta.member_removal` says         | AgencyMembersCard.remove.spec.ts: 1 (flag off)                                                 |
+
+Two first attempts did not go red and were corrected before the rows above were recorded:
+
+- **R-1, first try:** the test's agency admin had no 2FA, so the admin routes' 2FA step refused them (403) before the policy ran, and
+  the policy break stayed green. The test now gives that admin 2FA, so the policy is what refuses; the break then went red.
+- **R-4, first try:** removing `whereNull('deleted_at')` from `tenancy.agency` changed nothing, because the model's soft-delete scope
+  already hides removed rows. The break that matters is reading deleted rows (`withTrashed()`); that went red.

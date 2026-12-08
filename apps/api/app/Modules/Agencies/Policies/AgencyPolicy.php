@@ -77,4 +77,12 @@ final class AgencyPolicy
     {
         return $user->type === UserType::PlatformAdmin;
     }
+
+    /**
+     * PL-7.1 Part R (ruling R-1): remove a member from an agency. Platform admin only; the agency's own admins have no such action.
+     */
+    public function removeMember(User $user, Agency $agency): bool
+    {
+        return $user->type === UserType::PlatformAdmin;
+    }
 }

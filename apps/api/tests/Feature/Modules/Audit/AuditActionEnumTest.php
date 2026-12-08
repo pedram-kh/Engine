@@ -384,6 +384,9 @@ it('AuditAction catalogue lists every Sprint 1-6 auth + user + mfa + brand + inv
         'editing.kit_file_added',
         'editing.kit_file_removed',
         'editing.kit_file_downloaded',
+        // PL-7.1 Part R — a platform admin removed a member (reason required); a removed member came back by a new invitation.
+        'agency.member_removed',
+        'agency.member_returned',
         'wave_strategy_note.replied',
         'wave_client_concept.withdrawn',
         'client.notified',
@@ -459,6 +462,8 @@ it('reason-mandatory actions match docs/05-SECURITY-COMPLIANCE.md §3.3', functi
         'automation_rule.updated',
         'automation_rule.deleted',
         'automation_rule.toggled',
+        // PL-7.1 R-6 — removing a member from an agency says why (the reason lives only in this entry). The return does not.
+        'agency.member_removed',
     ]);
 });
 

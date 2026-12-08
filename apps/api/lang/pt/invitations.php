@@ -14,5 +14,6 @@ return [
         'agency_admin' => 'Administrador',
         'agency_manager' => 'Gerente',
         'agency_staff' => 'Colaborador',
+        'agency_editor' => 'Editor',
     ],
 ];

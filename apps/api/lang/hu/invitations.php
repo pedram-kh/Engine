@@ -14,5 +14,6 @@ return [
         'agency_admin' => 'Adminisztrátor',
         'agency_manager' => 'Vezető',
         'agency_staff' => 'Alkalmazott',
+        'agency_editor' => 'Vágó',
     ],
 ];
