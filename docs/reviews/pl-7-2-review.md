@@ -779,3 +779,28 @@ Used, not made: `pl72-pg16` (`pl72_test`), `pl72-pg17` (`pl72_walk`, reseeded; `
 **dropped**), `pl72-minio`, `pl71-mail`. Walk tooling added outside the repository: `checks.mjs` (flows b1, notes, b3, b4),
 `signins.mjs`, `wide.mjs`, `sheetprobe.mjs`; `reseed.sh` changed (every account checked). My throwaway walk password file in the
 session's scratchpad is deleted at the close.
+
+## Addendum, 2026-12-09: the push's CI was red in `e2e-main` (PL-7.1 walk fixes, A4)
+
+The push of `4ddee2c6` (CI run `48178800206`) was green in every job but **E2E — main SPA**. Its step "PL-7.1 walk fixes" failed:
+A4 waited 90 s for the old comments panel's toggle (`cv-comments-toggle`), which B1 replaced with the Notes panel. The two steps
+after it (PL-7.1 mails, PL-7.2 final ads) were skipped. The three `[peak-memory]` lines: hermetic 1038.0 MB, SQLite 1026.0 MB,
+PostgreSQL 1024.0 MB, each of `memory_limit` 2G.
+
+**Cause:** my miss. B1 changed the panel that PL-7.1's A4 browser step reads, and I ran only the `pl72` suite locally, not the
+`pl71` suites.
+
+**Fix:** A4 reads the new panel. Its checks are unchanged in number and meaning: Edna asks in her job's questions panel; the manager
+reads the question and has the input; staff read it and have the input (ruling f); a pool preview has no questions panel. Only the
+selectors change (the panel is always open, so "open" waits for the thread to load instead of clicking a toggle). No test is
+weakened. The red at CI run `48178800206` is the break side of this check; green locally after the fix.
+
+**Runs, each alone, the walk stack stopped by its recorded pids first and restarted after:**
+
+- `pl71-walkfixes.spec.ts` on a fresh `pl71_e2e` (on `pl72-pg17`): 3 passed;
+- `pl71-mails.spec.ts` (the walk's Mailpit), the step CI skipped: 1 passed; `pl71_e2e` dropped;
+- `pl72-ads.spec.ts` on a fresh `pl72_e2e`, the step CI skipped: 6 passed; `pl72_e2e` dropped;
+- ESLint and Prettier on the changed spec: clean.
+
+**Not pushed.** The prompt allows one push; a further push waits for Pedram's word. The deploy log's `pl` row still describes
+`origin/pl` correctly (`4ddee2c6`).

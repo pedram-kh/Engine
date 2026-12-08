@@ -7,7 +7,7 @@ import { EDNA, MANAGER, STAFF, ids, signInAgency, signInMain } from './kit'
 
 /**
  * PL-7.1 walk fixes A4, A5 and A7 in a real browser, against the real API and the seeded walk world (database `pl71_e2e`):
- *   - A4: Edna asks a question on her job in the shared comments panel; the manager and staff read it in the wave's Editing job
+ *   - A4: Edna asks a question on her job in the questions panel (the Notes panel since PL-7.2 walk fix B1); the manager and staff read it in the wave's Editing job
  *     panel and can answer (ruling f: the team answers); a pool preview has no questions panel;
  *   - A5: the job page has one "Download everything", top right, with the queue's hint; none in the files card; a hook or line has
  *     "Download clips: n" only when it has 2 or more clips;
@@ -29,9 +29,14 @@ test.afterEach(async ({ request }) => {
 
 const QUESTION = 'Is the end card the same for every ad? (E2E)'
 
-async function openQuestions(scope: Locator): Promise<void> {
-  await scope.locator('[data-test="cv-comments-toggle"]').click()
-  await expect(scope.locator('[data-test="cv-comments-body"]')).toBeVisible()
+// PL-7.2 walk fix B1: the questions are the strategy steps' Notes panel, always open (no toggle); "open" waits for its thread.
+async function openQuestions(scope: Locator): Promise<Locator> {
+  const panel = scope.locator('[data-test="questions-panel"]')
+  await expect(panel.locator('[data-test="editing-questions-thread"]')).toBeVisible({
+    timeout: 30_000,
+  })
+  await expect(panel.locator('[data-test="questions-loading"]')).toHaveCount(0)
+  return panel
 }
 
 async function openWaveJob(page: Page, job: string): Promise<Locator> {
@@ -51,26 +56,26 @@ test('A4: a question on the job reaches the wave Editing panel for the manager a
   await signInMain(page, EDNA)
   await page.goto(`/editor/jobs/${hanaJob}`)
   const mine = page.locator('[data-test="editor-job-questions"]')
-  await openQuestions(mine)
-  await mine.locator('[data-test="cv-composer-input"]').fill(QUESTION)
-  await mine.locator('[data-test="cv-composer-send"]').click()
-  await expect(mine.locator('[data-test="cv-comment-body"]')).toContainText(QUESTION)
+  const asked = await openQuestions(mine)
+  await asked.locator('[data-test="editing-thread-input"] textarea').first().fill(QUESTION)
+  await asked.locator('[data-test="editing-thread-send"]').click()
+  await expect(asked.locator('[data-test="message-body"]')).toContainText(QUESTION)
 
   const manager = await (await browser.newContext()).newPage()
   await signInAgency(manager, MANAGER)
   const panel = await openWaveJob(manager, hanaJob)
-  await openQuestions(panel)
-  await expect(panel.locator('[data-test="cv-comment-body"]')).toContainText(QUESTION)
-  await expect(panel.locator('[data-test="cv-composer-input"]')).toBeVisible()
+  const managerQs = await openQuestions(panel)
+  await expect(managerQs.locator('[data-test="message-body"]')).toContainText(QUESTION)
+  await expect(managerQs.locator('[data-test="editing-thread-input"]')).toBeVisible()
   await manager.context().close()
 
   const staff = await (await browser.newContext()).newPage()
   await signInAgency(staff, STAFF)
   const read = await openWaveJob(staff, hanaJob)
-  await openQuestions(read)
-  await expect(read.locator('[data-test="cv-comment-body"]')).toContainText(QUESTION)
+  const staffQs = await openQuestions(read)
+  await expect(staffQs.locator('[data-test="message-body"]')).toContainText(QUESTION)
   // PL-7.1 ruling f: "the editor asks and the team answers"; staff are team, and the server's `can.message` says so.
-  await expect(read.locator('[data-test="cv-composer-input"]')).toBeVisible()
+  await expect(staffQs.locator('[data-test="editing-thread-input"]')).toBeVisible()
   await staff.context().close()
 
   // The control the other way: on a pool job (a preview, not hers) the card says "claim first" and has no questions panel.
