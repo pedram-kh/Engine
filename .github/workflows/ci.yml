@@ -525,6 +525,28 @@ jobs:
           PL71_MAIL_API: http://127.0.0.1:8025
         run: pnpm exec playwright test --config playwright.pl71.config.ts playwright/pl71/pl71-mails.spec.ts
 
+      # PL-7.2: final ads (upload with a dropped connection and Resume, the thumbnail, a second version, submit and the lock after it,
+      # the deliverables for the agency and read only for the editor, an editor of another job refused). Its own throwaway database
+      # `pl72_e2e` (migrated, then migrated fresh and seeded by the config's global setup), the MinIO service and bucket above, alone.
+      - name: Create the throwaway database for the PL-7.2 suite
+        env:
+          PGPASSWORD: catalyst
+        run: psql -h 127.0.0.1 -U catalyst -d catalyst -c "CREATE DATABASE pl72_e2e"
+
+      - name: Migrate the PL-7.2 throwaway database
+        working-directory: apps/api
+        env:
+          DB_DATABASE: pl72_e2e
+        run: php artisan migrate --force
+
+      - name: Run Playwright tests (PL-7.2 final ads)
+        working-directory: apps/main
+        env:
+          DB_DATABASE: pl72_e2e
+          AWS_ENDPOINT_URL: http://127.0.0.1:9000
+          AWS_USE_PATH_STYLE_ENDPOINT: 'true'
+        run: pnpm exec playwright test --config playwright.pl72.config.ts playwright/pl72/pl72-ads.spec.ts
+
       - name: Upload Playwright report
         # `always()` (instead of `failure()`) so traces from
         # flaky-but-retry-passed attempts are still uploaded — the
