@@ -35,6 +35,14 @@ const form = ref({
   edits_due_days_before_go_live: '10',
 })
 
+/** The stored limit of subtitles, placement and end card (`wave_editing_settings`, varchar 300; the API's `max:300`). */
+const TEXT_MAX = 300
+const TEXT_FIELDS = [
+  { key: 'subtitles', label: 'app.editing.spec.subtitles', test: 'wave-editing-subtitles' },
+  { key: 'placement', label: 'app.editing.spec.placement', test: 'wave-editing-placement' },
+  { key: 'end_card', label: 'app.editing.spec.endCard', test: 'wave-editing-end-card' },
+] as const
+
 const ratios = computed(() => spec.value?.choices?.aspect_ratios ?? EDITING_ASPECT_RATIOS)
 
 function fill(s: EditingSpec): void {
@@ -124,7 +132,9 @@ onMounted(load)
           :data-test="`wave-editing-ratio-${r}`"
         />
       </fieldset>
-      <div class="spec__grid">
+      <!-- Walk fix A6: the form reads in rows. The numbers stay compact, side by side; each text is a full-width multi-line field
+           with a counter at the stored limit. -->
+      <div class="spec__numbers" data-test="wave-editing-numbers">
         <v-text-field
           v-model="form.min_seconds"
           type="number"
@@ -150,36 +160,6 @@ onMounted(load)
           data-test="wave-editing-max"
         />
         <v-text-field
-          v-model="form.subtitles"
-          :label="t('app.editing.spec.subtitles')"
-          :readonly="!canManage"
-          maxlength="300"
-          density="compact"
-          variant="outlined"
-          hide-details
-          data-test="wave-editing-subtitles"
-        />
-        <v-text-field
-          v-model="form.placement"
-          :label="t('app.editing.spec.placement')"
-          :readonly="!canManage"
-          maxlength="300"
-          density="compact"
-          variant="outlined"
-          hide-details
-          data-test="wave-editing-placement"
-        />
-        <v-text-field
-          v-model="form.end_card"
-          :label="t('app.editing.spec.endCard')"
-          :readonly="!canManage"
-          maxlength="300"
-          density="compact"
-          variant="outlined"
-          hide-details
-          data-test="wave-editing-end-card"
-        />
-        <v-text-field
           v-model="form.edits_due_days_before_go_live"
           type="number"
           min="0"
@@ -190,6 +170,23 @@ onMounted(load)
           variant="outlined"
           hide-details
           data-test="wave-editing-due-days"
+        />
+      </div>
+      <div class="spec__texts">
+        <v-textarea
+          v-for="f in TEXT_FIELDS"
+          :key="f.key"
+          v-model="form[f.key]"
+          :label="t(f.label)"
+          :readonly="!canManage"
+          :maxlength="TEXT_MAX"
+          :counter="TEXT_MAX"
+          persistent-counter
+          rows="2"
+          auto-grow
+          density="compact"
+          variant="outlined"
+          :data-test="f.test"
         />
       </div>
       <p
@@ -235,9 +232,20 @@ onMounted(load)
 .spec__ratios legend {
   width: 100%;
 }
-.spec__grid {
+.spec__numbers {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 180px));
   gap: 12px;
+  margin-bottom: 16px;
+}
+.spec__texts {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+@media (max-width: 599px) {
+  .spec__numbers {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 </style>

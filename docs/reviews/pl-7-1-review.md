@@ -606,3 +606,18 @@ own record is added here as it is committed.
 - **Break-revert:** the block button's condition put back to "1 or more" → red in "a hook with one file …"; restored, `git diff`
   checked.
 - **Not yet done:** the browser check (Part B).
+
+### A6 — editing settings on the wave's Editing page
+
+- **What changed** (`WaveEditingSpecCard.vue`). The form reads in rows:
+  1. the formats;
+  2. the three numbers (shortest, longest, days before go-live), compact and side by side (two to a row at 390);
+  3. Subtitles, Placement and End card, each full width, multi-line, growing with its text, with a counter "n / 300".
+- **The limit is the stored one:** `wave_editing_settings` stores each as varchar 300, and the API checks `max:300`.
+- **Behaviour unchanged:** the same fields, the same save with the revision, the same read-only for staff.
+- **Tests** (`WaveEditingPage.spec.ts`):
+  - the numbers are number inputs in one row, each without a text area;
+  - each text is a text area, outside that row, with maxlength 300 and its counter ("0 / 300", "10 / 300");
+  - the save test now types into the text area.
+- **Break-revert:** the limit set to 299 → red; restored, `git diff` checked.
+- **Not yet done:** the browser check (Part B).

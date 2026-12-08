@@ -130,6 +130,29 @@ describe('WaveEditingPage', () => {
     expect(wrapper.find('[data-test="wave-editing-spec-save"]').exists()).toBe(true)
   })
 
+  it('settings read in rows: the numbers compact together, each text a multi-line field with a counter of 300 (walk fix A6)', async () => {
+    vi.mocked(editingApi.spec).mockResolvedValue({ ...SPEC, placement: 'Meta Reels' })
+    const { wrapper } = await mountEditing(WaveEditingPage, { role: 'agency_manager', path: PATH })
+    const numbers = wrapper.find('[data-test="wave-editing-numbers"]')
+    for (const test of ['wave-editing-min', 'wave-editing-max', 'wave-editing-due-days']) {
+      const field = numbers.find(`[data-test="${test}"]`)
+      expect(field.find('input[type="number"]').exists()).toBe(true)
+      expect(field.find('textarea').exists()).toBe(false)
+    }
+    for (const test of [
+      'wave-editing-subtitles',
+      'wave-editing-placement',
+      'wave-editing-end-card',
+    ]) {
+      const field = wrapper.find(`[data-test="${test}"]`)
+      expect(numbers.find(`[data-test="${test}"]`).exists()).toBe(false)
+      expect(field.find('textarea').attributes('maxlength')).toBe('300')
+      expect(field.find('input').exists()).toBe(false)
+    }
+    expect(wrapper.find('[data-test="wave-editing-subtitles"] .v-counter').text()).toBe('0 / 300')
+    expect(wrapper.find('[data-test="wave-editing-placement"] .v-counter').text()).toBe('10 / 300')
+  })
+
   it('flag off: leaves for the wave and makes no editing request', async () => {
     const { router, wrapper } = await mountEditing(WaveEditingPage, {
       role: 'agency_admin',
@@ -149,7 +172,7 @@ describe('WaveEditingPage', () => {
   it('settings save sends the fixed fields with the revision it read', async () => {
     vi.mocked(editingApi.saveSpec).mockResolvedValue({ ...SPEC, revision: 3 })
     const { wrapper } = await mountEditing(WaveEditingPage, { role: 'agency_manager', path: PATH })
-    await wrapper.find('[data-test="wave-editing-subtitles"] input').setValue('Burned-in')
+    await wrapper.find('[data-test="wave-editing-subtitles"] textarea').setValue('Burned-in')
     await wrapper.find('form.spec').trigger('submit')
     await flushPromises()
     expect(editingApi.saveSpec).toHaveBeenCalledWith(
