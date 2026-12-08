@@ -874,7 +874,8 @@
             "whyBriefSent": "brief envoyé au créateur",
             "whyDeclined": "le créateur a refusé",
             "whyFootageSubmitted": "le créateur a envoyé les rushs",
-            "whyEditingStarted": "un monteur a commencé à travailler sur les images"
+            "whyEditingStarted": "un monteur a commencé à travailler sur les images",
+            "whyEditingReturned": "les images sont retournées dans le vivier de montage"
           }
         },
         "wave": {

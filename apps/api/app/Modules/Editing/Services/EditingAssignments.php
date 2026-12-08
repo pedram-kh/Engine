@@ -101,7 +101,7 @@ final class EditingAssignments
             throw EditingRefused::notFound();
         }
 
-        return $this->underWave($found, function (EditingJob $job) use ($actor, $revision, $byManager): EditingJob {
+        return $this->underWave($found, function (EditingJob $job, Wave $wave) use ($actor, $revision, $byManager): EditingJob {
             $this->assertRevision($job, $revision);
             if ($job->editor_user_id === null) {
                 throw new EditingRefused(EditingRefused::NOT_ASSIGNED, 'Nobody is on this job.', 409);
@@ -126,6 +126,8 @@ final class EditingAssignments
                 metadata: ['job_id' => $job->id, 'wave_id' => $job->wave_id, 'previous_editor_user_id' => $previous],
                 agencyId: $job->agency_id,
             );
+            // Walk fix A7 (ruling 2): the last job in work of this creator went back: the card returns from In edits.
+            EditingJobs::cardBackIfIdle($job, $wave, $actor);
             if ($byManager && $previous !== $actor->id) {
                 $id = $job->id;
                 $actorId = $actor->id;

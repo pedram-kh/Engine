@@ -874,7 +874,8 @@
             "whyBriefSent": "Briefing an den Creator gesendet",
             "whyDeclined": "der Creator hat abgelehnt",
             "whyFootageSubmitted": "der Creator hat das Footage eingereicht",
-            "whyEditingStarted": "ein Cutter hat mit dem Material begonnen"
+            "whyEditingStarted": "ein Cutter hat mit dem Material begonnen",
+            "whyEditingReturned": "das Material ging zurück in den Schnitt-Pool"
           }
         },
         "wave": {

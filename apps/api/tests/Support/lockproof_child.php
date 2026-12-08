@@ -181,6 +181,9 @@ try {
         case 'editing_assign':
             app(EditingAssignments::class)->assign($agency, $actor, (string) $args['job'], (string) $args['editor'], (int) $args['revision']);
             break;
+        case 'editing_unassign':
+            app(EditingAssignments::class)->unassign($agency, $actor, (string) $args['job'], (int) $args['revision']);
+            break;
         case 'footage_refilm':
             app(FootageReviewService::class)->refilm($wave ?? throw new RuntimeException('wave_id needed'), $actor, (string) $args['slot'], (string) $args['clip'], 'Again please.');
             break;

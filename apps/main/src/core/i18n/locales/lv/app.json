@@ -874,7 +874,8 @@
             "whyBriefSent": "īss apraksts nosūtīts veidotājam",
             "whyDeclined": "veidotājs atteicās",
             "whyFootageSubmitted": "veidotājs iesniedza materiālu",
-            "whyEditingStarted": "montētājs sāka darbu ar materiālu"
+            "whyEditingStarted": "montētājs sāka darbu ar materiālu",
+            "whyEditingReturned": "materiāls atgriezās brīvo montāžas darbu sarakstā"
           }
         },
         "wave": {

@@ -874,7 +874,8 @@
             "whyBriefSent": "brief odoslaný tvorcovi",
             "whyDeclined": "tvorca odmietol",
             "whyFootageSubmitted": "tvorca odovzdal zábery",
-            "whyEditingStarted": "strihač začal pracovať na záberoch"
+            "whyEditingStarted": "strihač začal pracovať na záberoch",
+            "whyEditingReturned": "zábery sa vrátili do ponuky na strih"
           }
         },
         "wave": {

@@ -621,3 +621,41 @@ own record is added here as it is committed.
   - the save test now types into the text area.
 - **Break-revert:** the limit set to 299 → red; restored, `git diff` checked.
 - **Not yet done:** the browser check (Part B).
+
+### A7 — a job back in the pool (ruling 2, tech-debt 140)
+
+- **The rule** (`EditingJobs::cardBackIfIdle`, `WaveCreatorBoardRules::backFromEdits`). After a give-back (by the editor or the
+  agency) or a removal of the editor, the creator's card goes back from In edits when:
+  - none of the creator's jobs in that wave is in work. In work means an editor is on it, or a cut is uploaded: the states in
+    review, changes requested and approved, which only PL-7.2 reaches;
+  - the card is still In edits. A card moved on by hand stays.
+- **Where it goes:** the column its own "editing started" move came from, read from `board_card_movements.from_column_id`. That
+  is Submitted in the normal flow, and Filming when it was there.
+- **History and audit:**
+  - one history line, `wave_creator.editing_returned` ("the footage went back to the editing pool", new in all 24 locales,
+    machine-written);
+  - one `wave_creator.card_moved` audit entry with trigger `editing_returned` (ids only).
+- **Re-film works again** once the card is back. The job check (`EditingJobs::follow`) now refuses a re-film while any job of the
+  brief is in work, a cut included, so "unless a final ad has been uploaded" holds in PL-7.2 without a change.
+- **A new claim** moves the card to In edits again (the existing rule), and re-film is refused again.
+- **Locks:** nothing new is locked.
+  - The card moves under the wave lock that give-back and removal already hold.
+  - Every write that puts an editor on a job (claim, assign) takes that wave lock first, so the "no job in work" read cannot change
+    before the commit.
+- **Tests on SQLite:**
+  - `EditingBackToPoolTest` (6): give-back, take-off and removal; the column it came from; a new claim after the return; another
+    job in work; a cut uploaded; a card moved by hand. Each "stays" has its "moves" control.
+  - `MemberRemovalTest` "ruling 2 (walk fix A7)" replaces the AS BUILT test.
+- **Two-connection proofs** (`Pl71BackToPoolLockProofsTest`, PostgreSQL 16 and 18, 6 of 6 on each):
+  - B1, B2: a give-back or a removal against a re-film;
+  - B3, B4: a give-back or a removal against a new claim of the same job;
+  - B5: a held give-back makes a claim wait, then it wins;
+  - B6: a held give-back; the re-film reads the committed card and is refused at once, and after the commit it goes through.
+  - Which outcome each race took was not recorded. The assertions accept either outcome and check that the board and the job
+    agree.
+- **The existing PL-7.1 proofs still pass on PostgreSQL 16:** `Pl71LockProofsTest` 6 of 6, `Pl71RemovalLockProofsTest` 8 of 8.
+- **Break-reverts:** A7-1 to A7-5 in `pl-7-1-break-reverts.md`.
+- **Not yet done:**
+  - the browser check of the board card after a give-back (Part B);
+  - the Playwright case (Part B);
+  - PG17 for the new proofs (Part C).

@@ -874,7 +874,8 @@
             "whyBriefSent": "brifas išsiųstas kūrėjui",
             "whyDeclined": "kūrėjas atsisakė",
             "whyFootageSubmitted": "kūrėjas pateikė medžiagą",
-            "whyEditingStarted": "montuotojas pradėjo dirbti su medžiaga"
+            "whyEditingStarted": "montuotojas pradėjo dirbti su medžiaga",
+            "whyEditingReturned": "medžiaga grįžo į laisvų montažo darbų sąrašą"
           }
         },
         "wave": {

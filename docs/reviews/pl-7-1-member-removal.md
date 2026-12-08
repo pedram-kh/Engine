@@ -74,6 +74,20 @@ to be possible again. **The code does not do this:** the card stays In edits and
 (`footage.editing_started`), because the card is moved once when an editor first takes the job and the re-film check reads the card's
 stage. Pinned as built by `MemberRemovalTest` ("ruling 2, AS BUILT"); tech-debt row 140 says what a fix would be. Pedram to rule.
 
+**Addendum 2026-12-08 (walk fix A7): ruling 2 is now built.**
+
+- **When the card goes back.** After a give-back and after a removal, under the wave lock already held, the creator's card returns
+  from In edits to the column its own "editing started" move came from. This happens only when none of the creator's jobs in that
+  wave is in work: no editor, no cut uploaded.
+- **What keeps it in place.** A card moved on by hand stays where it was put. One job still in work keeps the card.
+- **Re-film** works again once the card is back. The job check refuses it while a job is in work, a cut included. That is the
+  "unless a final ad has been uploaded" rule PL-7.2 keeps.
+- **Where it is built:** `EditingJobs::cardBackIfIdle`, `WaveCreatorBoardRules::backFromEdits`, and the call in
+  `MemberRemoval::returnJobs`.
+- **The test**, now "ruling 2 (walk fix A7)", pins the new behaviour. The full cases are in `EditingBackToPoolTest`, and the
+  two-connection proofs B1 to B6 are in `Pl71BackToPoolLockProofsTest`.
+- **Records:** tech-debt 140 is closed. The review has the A7 section.
+
 ## The stop (2026-12-08, resolved by ruling 1): the text as first written
 
 ## How a soft-deleted `agency_users` row is treated today

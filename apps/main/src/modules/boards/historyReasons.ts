@@ -14,4 +14,6 @@ export const WAVE_MOVE_REASON_KEYS: Readonly<Record<string, string>> = {
   'wave_creator.declined': 'app.campaigns.board.drawer.history.whyDeclined',
   'wave_creator.footage_submitted': 'app.campaigns.board.drawer.history.whyFootageSubmitted',
   'wave_creator.editing_started': 'app.campaigns.board.drawer.history.whyEditingStarted',
+  // PL-7.1 walk fix A7: the job(s) went back to the pool and the card returned to the column it came from.
+  'wave_creator.editing_returned': 'app.campaigns.board.drawer.history.whyEditingReturned',
 }

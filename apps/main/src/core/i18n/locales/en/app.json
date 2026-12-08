@@ -874,7 +874,8 @@
             "whyBriefSent": "brief sent to the creator",
             "whyDeclined": "the creator declined",
             "whyFootageSubmitted": "the creator submitted her footage",
-            "whyEditingStarted": "an editor started work on the footage"
+            "whyEditingStarted": "an editor started work on the footage",
+            "whyEditingReturned": "the footage went back to the editing pool"
           }
         },
         "wave": {

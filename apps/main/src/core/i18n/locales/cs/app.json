@@ -874,7 +874,8 @@
             "whyBriefSent": "brief odeslán tvůrci",
             "whyDeclined": "tvůrce odmítl",
             "whyFootageSubmitted": "tvůrce odevzdal záběry",
-            "whyEditingStarted": "střihač začal pracovat na záběrech"
+            "whyEditingStarted": "střihač začal pracovat na záběrech",
+            "whyEditingReturned": "záběry se vrátily do nabídky pro střih"
           }
         },
         "wave": {

@@ -874,7 +874,8 @@
             "whyBriefSent": "briefen skickades till skaparen",
             "whyDeclined": "skaparen tackade nej",
             "whyFootageSubmitted": "skaparen skickade in sitt material",
-            "whyEditingStarted": "en klippare började arbeta med materialet"
+            "whyEditingStarted": "en klippare började arbeta med materialet",
+            "whyEditingReturned": "materialet gick tillbaka till poolen för klippning"
           }
         },
         "wave": {

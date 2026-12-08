@@ -874,7 +874,8 @@
             "whyBriefSent": "briefing enviado ao criador",
             "whyDeclined": "o criador recusou",
             "whyFootageSubmitted": "o criador enviou o material",
-            "whyEditingStarted": "um editor começou a trabalhar nas gravações"
+            "whyEditingStarted": "um editor começou a trabalhar nas gravações",
+            "whyEditingReturned": "as gravações voltaram para a lista de edições livres"
           }
         },
         "wave": {

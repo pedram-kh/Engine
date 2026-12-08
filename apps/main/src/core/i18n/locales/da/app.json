@@ -874,7 +874,8 @@
             "whyBriefSent": "briefen er sendt til skaberen",
             "whyDeclined": "skaberen har afvist",
             "whyFootageSubmitted": "skaberen har indsendt materialet",
-            "whyEditingStarted": "en klipper begyndte at arbejde på optagelserne"
+            "whyEditingStarted": "en klipper begyndte at arbejde på optagelserne",
+            "whyEditingReturned": "optagelserne gik tilbage til puljen til klipning"
           }
         },
         "wave": {

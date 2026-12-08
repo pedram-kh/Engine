@@ -8,9 +8,11 @@ use App\Core\Tenancy\BelongsToAgencyScope;
 use App\Modules\Audit\Enums\AuditAction;
 use App\Modules\Audit\Facades\Audit;
 use App\Modules\Boards\Models\BoardCard;
+use App\Modules\Boards\Models\BoardCardMovement;
 use App\Modules\Boards\Models\BoardColumn;
 use App\Modules\Boards\Services\BoardCardMoveService;
 use App\Modules\Campaigns\Models\CampaignAssignment;
+use App\Modules\Editing\Services\EditingJobs;
 use App\Modules\Identity\Models\User;
 use App\Modules\Strategy\Enums\CreatorDecisionStatus;
 use App\Modules\Strategy\Models\WaveCreator;
@@ -44,6 +46,9 @@ final class WaveCreatorBoardRules
 
     /** PL-7.1 (plan Q4, Q23): an editor started on one of the creator's jobs (assigned or claimed). */
     public const TRIGGER_EDITING_STARTED = 'editing_started';
+
+    /** PL-7.1 walk fix A7 (ruling 2): no editor is on any of the creator's jobs any more: the card goes back from In edits. */
+    public const TRIGGER_EDITING_RETURNED = 'editing_returned';
 
     public const CARD_NOT_MOVED_BEYOND_SELECTED = 'beyond_selected';
 
@@ -166,6 +171,41 @@ final class WaveCreatorBoardRules
             return;
         }
         self::move($locked, $slot, $assignment, $card, 'in_edits', 'wave_creator.editing_started', self::TRIGGER_EDITING_STARTED, $actor);
+    }
+
+    /**
+     * PL-7.1 walk fix A7 (Pedram's ruling 2, tech-debt 140): the creator's jobs are all back in the pool (given back, or the editor removed)
+     * and none has a cut uploaded: the card returns to the column it came from, which its own "editing started" move recorded
+     * (`board_card_movements.from_column_id`). The caller decides that the jobs allow it ({@see EditingJobs::cardBackIfIdle()})
+     * and holds the WAVE LOCK. Only a card still in In edits moves: one the agency moved by hand, or that a rule moved on, stays. The
+     * column it goes back to must still be on the board and be one of the columns a card leaves for In edits; otherwise it stays.
+     */
+    public static function backFromEdits(Wave $locked, WaveCreator $slot, ?User $actor): bool
+    {
+        $found = self::cardOf($locked, $slot);
+        if ($found === null) {
+            return false;
+        }
+        [$assignment, $card] = $found;
+        if ($card->column?->stage_key !== 'in_edits') {
+            return false;
+        }
+        $from = BoardCardMovement::query()
+            ->where('card_id', $card->id)
+            ->where('to_column_id', $card->column_id)
+            ->where('triggered_event_key', 'wave_creator.editing_started')
+            ->orderByDesc('id')
+            ->value('from_column_id');
+        if ($from === null) {
+            return false;
+        }
+        $target = BoardColumn::query()->withoutGlobalScope(BelongsToAgencyScope::class)
+            ->where('board_id', $card->board_id)->whereKey($from)->first();
+        if ($target === null || ! in_array($target->stage_key, self::BEFORE_EDITS, true)) {
+            return false;
+        }
+
+        return self::move($locked, $slot, $assignment, $card, (string) $target->stage_key, 'wave_creator.editing_returned', self::TRIGGER_EDITING_RETURNED, $actor)['moved'];
     }
 
     /** PL-6.2 Q4: a Confirmed creator declined: the card goes to Dropped (not a working stage), so Replace can be used. */

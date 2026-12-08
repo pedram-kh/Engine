@@ -874,7 +874,8 @@
             "whyBriefSent": "il-brief intbagħat lill-kreatur",
             "whyDeclined": "il-kreatur irrifjuta",
             "whyFootageSubmitted": "il-kreatur ressaq il-filmati",
-            "whyEditingStarted": "editur beda jaħdem fuq il-filmati"
+            "whyEditingStarted": "editur beda jaħdem fuq il-filmati",
+            "whyEditingReturned": "il-filmati marru lura fil-ġabra tal-editjar"
           }
         },
         "wave": {

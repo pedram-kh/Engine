@@ -874,7 +874,8 @@
             "whyBriefSent": "briif saadeti loojale",
             "whyDeclined": "looja keeldus",
             "whyFootageSubmitted": "looja esitas filmimaterjali",
-            "whyEditingStarted": "monteerija alustas materjaliga tööd"
+            "whyEditingStarted": "monteerija alustas materjaliga tööd",
+            "whyEditingReturned": "materjal läks tagasi vabade montaažitööde hulka"
           }
         },
         "wave": {

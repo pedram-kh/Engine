@@ -874,7 +874,8 @@
             "whyBriefSent": "a brief elküldve az alkotónak",
             "whyDeclined": "az alkotó elutasította",
             "whyFootageSubmitted": "az alkotó beküldte a felvételeket",
-            "whyEditingStarted": "egy vágó elkezdett dolgozni a felvételeken"
+            "whyEditingStarted": "egy vágó elkezdett dolgozni a felvételeken",
+            "whyEditingReturned": "a felvételek visszakerültek a szabad vágási munkák közé"
           }
         },
         "wave": {

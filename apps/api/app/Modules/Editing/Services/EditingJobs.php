@@ -14,6 +14,8 @@ use App\Modules\Strategy\Footage\FootageRefused;
 use App\Modules\Strategy\Handoff\ApprovedScriptSet;
 use App\Modules\Strategy\Models\FootageSubmission;
 use App\Modules\Strategy\Models\HandoffBrief;
+use App\Modules\Strategy\Models\WaveCreator;
+use App\Modules\Strategy\Services\WaveCreatorBoardRules;
 use App\Modules\Waves\Models\Wave;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\UniqueConstraintViolationException;
@@ -44,6 +46,14 @@ final class EditingJobs
     public const string CAUSE_REFILM = 'refilm';
 
     /**
+     * The states a job reaches once a cut of it is uploaded (PL-7.2's ad versions). None is reached in PL-7.1; the rules below already
+     * read them, so PL-7.2 keeps "unless a final ad has been uploaded" without a change here.
+     *
+     * @var list<string>
+     */
+    public const array CUT_STATES = [EditingJob::IN_REVIEW, EditingJob::CHANGES_REQUESTED, EditingJob::APPROVED];
+
+    /**
      * @param  self::CAUSE_*  $cause
      *
      * @throws FootageRefused on a re-film once an editor is on a job of the brief
@@ -60,7 +70,8 @@ final class EditingJobs
         $jobs = EditingJob::query()->withoutGlobalScopes()->where('brief_id', $brief->id)->orderBy('id')->lockForUpdate()->get()->keyBy('script_id');
         if ($cause === self::CAUSE_REFILM) {
             foreach ($jobs as $job) {
-                if ($job->editor_user_id !== null && $job->script_removed_at === null) {
+                // Walk fix A7: an editor on the job, or a cut already uploaded (a job past editing, PL-7.2), refuses the re-film.
+                if (self::inWork($job) && $job->script_removed_at === null) {
                     throw new FootageRefused(FootageRefused::EDITING_STARTED, 'Editing has started on this footage. A re-film can no longer be asked here.', 409);
                 }
             }
@@ -144,6 +155,37 @@ final class EditingJobs
             $waveId = $brief->wave_id;
             DB::afterCommit(static fn () => app(EditingNotifier::class)->poolGrew($waveId));
         }
+    }
+
+    /** A job someone works on: an editor is on it, or a cut of it is uploaded (whoever, if anyone, is on it now). */
+    public static function inWork(EditingJob $job): bool
+    {
+        return $job->editor_user_id !== null || in_array($job->state, self::CUT_STATES, true);
+    }
+
+    /**
+     * PL-7.1 walk fix A7 (Pedram's ruling 2, tech-debt 140): a job just went back to the pool (given back, or its editor removed). When
+     * none of the creator's jobs in this wave is in work any more ({@see inWork()}: no editor, no cut uploaded), the creator's board card
+     * goes back from In edits to the column it came from, and with it "Ask to re-film" is possible again (the footage check reads the
+     * card's stage; the re-film check above reads the jobs). One job still in work keeps the card where it is.
+     *
+     * Called with the WAVE LOCK held, after the job was saved. Every write that puts an editor on a job (claim, assign) takes the same
+     * wave lock first, so what is read here cannot change before the commit. Returns whether the card moved.
+     */
+    public static function cardBackIfIdle(EditingJob $job, Wave $lockedWave, ?User $actor): bool
+    {
+        $siblings = EditingJob::query()->withoutGlobalScopes()
+            ->where('wave_id', $job->wave_id)->where('creator_id', $job->creator_id)
+            ->get(['id', 'editor_user_id', 'state']);
+        foreach ($siblings as $sibling) {
+            if (self::inWork($sibling)) {
+                return false;
+            }
+        }
+        $brief = HandoffBrief::query()->withoutGlobalScopes()->whereKey($job->brief_id)->first();
+        $slot = $brief === null ? null : WaveCreator::query()->withoutGlobalScopes()->whereKey($brief->wave_creator_id)->first();
+
+        return $slot !== null && WaveCreatorBoardRules::backFromEdits($lockedWave, $slot, $actor);
     }
 
     /**

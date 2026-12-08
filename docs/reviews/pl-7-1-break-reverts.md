@@ -146,3 +146,23 @@ Not break-reverted: the two Playwright specs (`pl71-editor`, `pl71-admin`). The 
 Parts 1, 2 and R (W-1 to W-3, R-1 to R-7, U-1); the specs were run green, each alone, and not run against a broken build.
 Also seen red before its fix, not as a deliberate break: `Pl71WalkSeederTest` "the clean-up removes…" failed on a foreign key
 (the board history line an editor's start wrote) until the clean-up removed those lines.
+
+## Walk fixes (2026-12-08)
+
+Each break was made once, seen red, restored, and checked with `git diff`. Pest on SQLite in memory unless a row says PostgreSQL
+16 (`pl71-pg16`, database `pl71_test`). A1 to A3 are added at the close-out (Part C).
+
+| Id   | Gate                                                  | Break                                                                  | Red                                                                                                                            | Restored                  |
+| ---- | ----------------------------------------------------- | ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ | ------------------------- |
+| A4-1 | `flat` hides Reply on a thread that can be resolved   | `CommentThread`: the Reply button's `v-if` set to `true`               | commentsBoxOptions.spec.ts: 1 failed, 5 passed (the first run, without a resolvable thread, stayed green; that case was added) | 6 passed                  |
+| A4-2 | `readOnly` hides the composer                         | `CommentsBox`: `readOnly` taken out of the composer's `v-if`           | commentsBoxOptions.spec.ts: 1 failed; EditingQuestions.spec.ts and WaveEditingPage.spec.ts: 2 failed, 21 passed                | 6 passed; 23 passed       |
+| A5-1 | "Download clips: n" only for 2 or more files          | the condition back to "1 or more"                                      | EditorJobPage.spec.ts: 1 failed, 17 passed                                                                                     | 18 passed                 |
+| A6-1 | Subtitles, placement and end card hold the stored 300 | `TEXT_MAX = 299`                                                       | WaveEditingPage.spec.ts: 1 failed, 12 passed                                                                                   | 13 passed                 |
+| A7-1 | A job with a cut uploaded counts as in work           | `inWork()` reads only the editor                                       | EditingBackToPoolTest: 1 failed, 5 passed                                                                                      | 6 passed                  |
+| A7-2 | A card moved on by hand stays where it was put        | `backFromEdits()` without the "still In edits" check                   | EditingBackToPoolTest: 1 failed, 5 passed                                                                                      | 6 passed                  |
+| A7-3 | Another job of the creator in work keeps the card     | `cardBackIfIdle()` reads only the job itself                           | EditingBackToPoolTest: 1 failed, 5 passed                                                                                      | 6 passed                  |
+| A7-4 | A give-back returns the card                          | the `cardBackIfIdle()` call taken out of `unassign()`                  | EditingBackToPoolTest: 4 failed, 2 passed; PostgreSQL 16, Pl71BackToPoolLockProofsTest: B1 and B6 failed, 4 passed             | 6 passed; 6 passed (PG16) |
+| A7-5 | A removal returns the card                            | the `cardBackIfIdle()` call taken out of `MemberRemoval::returnJobs()` | EditingBackToPoolTest: 1 failed; MemberRemovalTest: 1 failed, 24 passed; PostgreSQL 16: B2 and B4 failed, 4 passed             | 6; 25; 6 passed (PG16)    |
+
+B3 and B5 stayed green under A7-4: a claim moves the card to In edits whatever the give-back did, so they prove the order of the
+claim, not the return. B1 and B6 cover the return.

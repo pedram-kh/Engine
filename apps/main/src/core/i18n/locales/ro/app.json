@@ -874,7 +874,8 @@
             "whyBriefSent": "briefing trimis creatorului",
             "whyDeclined": "creatorul a refuzat",
             "whyFootageSubmitted": "creatorul a trimis materialul",
-            "whyEditingStarted": "un editor a început lucrul la filmări"
+            "whyEditingStarted": "un editor a început lucrul la filmări",
+            "whyEditingReturned": "filmările s-au întors în lista de montaje libere"
           }
         },
         "wave": {

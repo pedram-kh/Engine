@@ -344,9 +344,10 @@ it('a removed editor cannot be assigned (NOT_AN_EDITOR); an active one can (cont
     F::as($w['admin'])->postJson(F::jobUrl($w, $w['job'], '/assign'), ['editor' => $w['editor2']->ulid, 'revision' => $revision])->assertOk();
 });
 
-// ── Ruling 2: the board card and re-film when a job goes BACK to the pool (the code as it is) ──
+// ── Ruling 2: the board card and re-film when a job goes BACK to the pool (built in walk fix A7; the full cases are in
+//    tests/Feature/Modules/Editing/EditingBackToPoolTest.php) ──
 
-it('ruling 2, AS BUILT: after a give-back and after a removal the card stays "In edits" and a re-film stays refused (differs from the ruling; reported, not changed)', function (): void {
+it('ruling 2 (walk fix A7): after a give-back and after a removal the card returns from "In edits" to Submitted and a re-film works again', function (): void {
     foreach (['give back', 'removal'] as $how) {
         $w = F::approved();
         F::claim($w, $w['job'])->assertOk();
@@ -359,13 +360,13 @@ it('ruling 2, AS BUILT: after a give-back and after a removal the card stays "In
         }
         expect(F::fresh($w['job'])->editor_user_id)->toBeNull($how);
 
-        // The card does NOT go back: it stays where the first editor put it.
-        expect(prCardStage($w))->toBe('in_edits', $how);
-        // Re-film is still refused: the footage check refuses on the card's stage (In edits and later), whoever edits.
+        // The card goes back to the column it came from (Submitted, where the footage was when the job was claimed).
+        expect(prCardStage($w))->toBe('submitted', $how);
+        // Re-film works again: no editor, no cut, and the card is out of In edits.
         $first = Pl63Fixtures::reviewFiles($w)[0];
         F::as($w['admin'])->postJson(Pl63Fixtures::agencyUrl($w, "/clips/{$first['clip']['id']}/refilm"), ['note' => 'Too dark.'])
-            ->assertStatus(409)->assertJsonPath('errors.0.code', 'footage.editing_started');
-        expect(Pl63Fixtures::submission($w)->refresh()->state)->toBe(FootageSubmission::APPROVED, $how);
+            ->assertOk();
+        expect(Pl63Fixtures::submission($w)->refresh()->state)->toBe(FootageSubmission::REFILM_ASKED, $how);
     }
 });
 

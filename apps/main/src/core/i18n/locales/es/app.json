@@ -874,7 +874,8 @@
             "whyBriefSent": "briefing enviado al creador",
             "whyDeclined": "el creador rechazó",
             "whyFootageSubmitted": "el creador envió su material",
-            "whyEditingStarted": "un editor empezó a trabajar con el material"
+            "whyEditingStarted": "un editor empezó a trabajar con el material",
+            "whyEditingReturned": "el material volvió a la bolsa de edición"
           }
         },
         "wave": {

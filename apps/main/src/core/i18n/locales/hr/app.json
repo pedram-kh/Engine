@@ -874,7 +874,8 @@
             "whyBriefSent": "brief poslan kreatoru",
             "whyDeclined": "kreator je odbio",
             "whyFootageSubmitted": "kreator je predao snimljeni materijal",
-            "whyEditingStarted": "montažer je počeo raditi na snimkama"
+            "whyEditingStarted": "montažer je počeo raditi na snimkama",
+            "whyEditingReturned": "snimke su se vratile među slobodne poslove montaže"
           }
         },
         "wave": {

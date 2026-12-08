@@ -11,6 +11,7 @@ use App\Modules\Agencies\Models\AgencyMembership;
 use App\Modules\Audit\Enums\AuditAction;
 use App\Modules\Audit\Facades\Audit;
 use App\Modules\Editing\Models\EditingJob;
+use App\Modules\Editing\Services\EditingJobs;
 use App\Modules\Identity\Models\User;
 use App\Modules\Strategy\Services\StrategyGuard;
 use App\Modules\Waves\Models\Wave;
@@ -119,7 +120,7 @@ final class MemberRemoval
 
         $count = 0;
         foreach ($waveIds as $waveId) {
-            StrategyGuard::lockWave(Wave::query()->withoutGlobalScopes()->findOrFail($waveId));
+            $wave = StrategyGuard::lockWave(Wave::query()->withoutGlobalScopes()->findOrFail($waveId));
             $jobs = EditingJob::query()->withoutGlobalScopes()
                 ->where('wave_id', $waveId)
                 ->where('editor_user_id', $member->id)
@@ -145,6 +146,11 @@ final class MemberRemoval
                     agencyId: $job->agency_id,
                 );
                 $count++;
+            }
+            // Walk fix A7 (ruling 2): after every job of this wave is back, each creator with no job left in work gets the card back
+            // from In edits (still under this wave's lock). Once per creator.
+            foreach ($jobs->unique('creator_id') as $job) {
+                EditingJobs::cardBackIfIdle($job, $wave, $admin);
             }
         }
 

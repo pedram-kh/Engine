@@ -874,7 +874,8 @@
             "whyBriefSent": "tiedote lähetetty tekijälle",
             "whyDeclined": "tekijä kieltäytyi",
             "whyFootageSubmitted": "tekijä lähetti kuvamateriaalin",
-            "whyEditingStarted": "editoija aloitti materiaalin työstämisen"
+            "whyEditingStarted": "editoija aloitti materiaalin työstämisen",
+            "whyEditingReturned": "materiaali palasi vapaisiin editointitöihin"
           }
         },
         "wave": {

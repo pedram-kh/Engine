@@ -874,7 +874,8 @@
             "whyBriefSent": "brief inviato al creator",
             "whyDeclined": "il creator ha rifiutato",
             "whyFootageSubmitted": "il creator ha inviato il girato",
-            "whyEditingStarted": "un montatore ha iniziato a lavorare sul girato"
+            "whyEditingStarted": "un montatore ha iniziato a lavorare sul girato",
+            "whyEditingReturned": "il girato è tornato tra i lavori di montaggio liberi"
           }
         },
         "wave": {
