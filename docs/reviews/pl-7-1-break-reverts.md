@@ -127,3 +127,22 @@ Two first attempts did not go red and were corrected before the rows above were 
   the policy break stayed green. The test now gives that admin 2FA, so the policy is what refuses; the break then went red.
 - **R-4, first try:** removing `whereNull('deleted_at')` from `tenancy.agency` changed nothing, because the model's soft-delete scope
   already hides removed rows. The break that matters is reading deleted rows (`withTrashed()`); that went red.
+
+## Stage 2, Parts 3 and 4 — fixes from the walk pass and the folder runs (2026-12-08)
+
+Same method as Part R (one exact text replaced, the named test run, the file written back byte for byte, `restored=True` printed each
+time, `git status` checked after). Pest on SQLite in memory; Vitest with `VITEST_MAX_WORKERS=2`.
+
+| Id  | Gate                                                                              | Break                                                          | Red                                                      | Restored                |
+| --- | --------------------------------------------------------------------------------- | -------------------------------------------------------------- | -------------------------------------------------------- | ----------------------- |
+| P-1 | The editor's menu starts closed on a phone (it covered the page at 390)           | `EditorLayout`: `drawer = ref(true)` again                     | EditorLayout.spec.ts: 1 failed, 4 passed                 | 5 passed                |
+| P-2 | The admin agency's member count includes editors                                  | the editor role taken out of `memberCountsFor`                 | AdminAgencyManagementTest: 1 failed, 11 passed           | 12 passed               |
+| P-3 | The admin Members filter offers Editor                                            | the Editor option taken out of `roleFilterItems`               | AgencyMembersCard.remove.spec.ts: 1 failed, 6 passed     | 7 passed                |
+| P-4 | Every mail sender is guarded or allowlisted with a reason (the access-ended mail) | the `MemberRemoval.php` allowlist entry commented out          | EmailPreferenceGuardArchitectureTest: 1 failed, 3 passed | 223 passed (tests/Unit) |
+| P-5 | The PL-7.1 walk clean-up touches no agency, wave or market                        | a `DB::table('waves')` delete added to `Pl71WalkCleanupSeeder` | Pl25WalkSeedersTest: 1 failed, 5 passed                  | 6 passed                |
+| P-6 | The three walk editors are on reserved example domains                            | Erik's address back on `@pl32-walk-b.local`                    | Pl71WalkSeederTest: 1 failed, 4 passed                   | 5 passed                |
+
+Not break-reverted: the two Playwright specs (`pl71-editor`, `pl71-admin`). The gates they walk are the ones broken above and in
+Parts 1, 2 and R (W-1 to W-3, R-1 to R-7, U-1); the specs were run green, each alone, and not run against a broken build.
+Also seen red before its fix, not as a deliberate break: `Pl71WalkSeederTest` "the clean-up removes…" failed on a foreign key
+(the board history line an editor's start wrote) until the clean-up removed those lines.

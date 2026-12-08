@@ -1574,3 +1574,27 @@ Everything is behind `editing_enabled`, which needs `handoff_enabled`. With the 
 - [ ] Erasure (for the privacy text, R2): a creator's erasure keeps the editing job, its thread, its notes and the approved clips. Her name and her "what I said" text are removed from the editor's page. Agency people, editors included, are not erasable by the engine (unchanged).
 - [ ] 24 locales of the new strings are machine-written and need a native reading: 7 bell types, the "job assigned" mail, and the board history line `wave_creator.editing_started`.
 - [ ] Brand-kit objects stay in the bucket when a brand is archived. Abandoned kit uploads are not swept (tech-debt row 137).
+
+### PL-7.1 Stage 2 (screens and member removal) built on branch `pl` (2026-12-08; not merged, not deployed; not yet walked)
+
+Read `pl-7-1-review.md` (Stage 2), `pl-7-1-member-removal.md`, `pl-7-1-design-differences.md` and `pl-7-1-break-reverts.md`. The
+editor's screens (My jobs, Open pool, the job page, Settings, the web wall), the agency's Editing tab, Editing kit and Editor invite,
+and the platform admin's "Remove from agency" with the return by a new invitation (Pedram's rulings R-1 to R-7 and 1 to 3 of
+2026-12-08). No new migration.
+
+### Merge checklist: added by PL-7.1 Stage 2 (names only; no values)
+
+- [ ] **Flag `member_removal_enabled`**, off by default, independent of every other flag; switched on per environment by Pedram. Off:
+      the admin panel draws no Remove item and the route refuses (404).
+- [ ] **Removal is platform-admin only** (R-1): the admin app's agency page, with a required reason. The agency's own Team page has
+      no removal. The last admin of an agency can never be removed (R-2).
+- [ ] **The mail** "Your access to <agency> has ended." (R-5): one mail, no reason in it, 24 locales (23 machine-written, need a
+      native reading, tech-debt 141). It is an account notice, always sent, not under the person's e-mail preferences (allowlisted in
+      `EmailPreferenceGuardArchitectureTest` with that reason).
+- [ ] **Rejoining** re-activates the old membership row with the new role (ruling 1, option B); option A left for later (tech-debt 139).
+- [ ] **Decide before merge:** when a job goes back to the pool, the board card stays In edits and re-film stays refused, which differs
+      from ruling 2 (tech-debt 140; reported, not changed).
+- [ ] A person removed from their only agency can still sign in and sees an empty agency shell (tech-debt 142); what they should see
+      is not ruled.
+- [ ] `editing_enabled` may only be switched on after Pedram's walk of the editor screens.
+- [ ] CI: the `e2e-main` job gains a MinIO service and the two PL-7.1 Playwright steps (`pl71_e2e`, each spec run alone).

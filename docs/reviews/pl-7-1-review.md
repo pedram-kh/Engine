@@ -417,3 +417,128 @@ removal, and building them before the ruling would mean doing them twice.
 
 None created: no database, no container, no server started. Scratch files only, in the session scratchpad (translations and copies
 used for the break-reverts).
+
+## Stage 2, continued (2026-12-08): Part R built (with ruling 1), Part 3, Part 4
+
+The section "Part R — stopped before building" above is kept as written. Pedram's rulings of 2026-12-08 (1: option B, re-activate the
+old row; 2: "Start" is taking the job; 3: no editor name on the board card) are in `pl-7-plan.md`, and Part R was built with them.
+
+### Part R — member removal (commit `ea0213f5`)
+
+What was built, the rules as built, the races and the ruling-2 finding are in `pl-7-1-member-removal.md` (STATUS BUILT). In short:
+the platform admin's "Remove from agency" in the admin app (reason required, 10 to 2000 characters, kept only in the audit log); the
+last admin refused; the existing soft delete; an editor's unfinished jobs back in the pool in the same transaction; one mail; audit
+`agency.member_removed` (with the reason) and `agency.member_returned`; flag `member_removal_enabled`, off by default. Lock proofs
+E9a to E9d, R1a to R1c and a control: 8 passed on PostgreSQL 16 and on 18. Break-reverts R-1 to R-7 and U-1.
+
+Ruling 2 (as built, reported, not changed): when a job goes back to the pool the board card stays In edits and re-film stays refused
+(tech-debt 140; the test "ruling 2, AS BUILT" pins today's behaviour).
+
+### Part 3 — the walk world, the browser pass, the specs
+
+- **Walk seeder** `Pl71WalkSeeder` on top of the PL-6X.2 walk:
+  - two editors in agency A (Edna, Eli) and one in agency B (Erik), on reserved example domains (`@pl71-walk.example.test`,
+    `@pl71-walk-b.example.test`);
+  - Filip's job in the pool, Hana's assigned to Edna, Dana's started (claimed) by Eli with the script changed after;
+  - Nora's two jobs on hold; the wave's editing spec; the brand kit with two files;
+  - agency B with exactly one admin.
+  - Command `walk:seed-pl71 {password} {--addresses=}`; the password is the argument for that run only and is in no file.
+  - `Pl71WalkCleanupSeeder` removes its own rows and objects only.
+  - Test `Pl71WalkSeederTest` (5 tests).
+- **Fixed in this part** (each with a test and a break-revert, P-1 to P-6):
+  - the editor's menu covered the page at 390;
+  - the admin member count left editors out, and the admin Members filter had no Editor choice;
+  - the editors were not on a reserved domain;
+  - the clean-up failed on the board history line an editor's start wrote.
+- **Walk stack** `/Users/pedram/pl71-walk`:
+  - database `pl71_walk` on `pl71-pg18`; object store `pl71-minio`; mail catcher `pl71-mail` (web 8125);
+  - API 8000, main 5173, admin `localhost:5174`, portal 5175;
+  - started by `start.sh` with the pids in `logs/pids.txt`, stopped only by `stop.sh` (those pids);
+  - `media:check-store` printed "The object store takes uploads.";
+  - `addresses.txt` has no password.
+  - The PL-6X.2 stack's recorded pids were not running, so nothing was stopped there.
+- **Browser pass and frames:** `pl-7-1-design-differences.md` (what was read, what was not, the two difference tables).
+- **Playwright** (`apps/main/playwright.pl71.config.ts`, specs in `apps/main/playwright/pl71/`, database `pl71_e2e`, each run alone):
+  - `pl71-editor.spec.ts`, 3 passed:
+    - sign-in lands on My jobs;
+    - every agency address from the router file shows "not available" (the root opens My jobs), with a staff control;
+    - claim and a file link made at that moment, and the second editor told the job was taken.
+  - `pl71-admin.spec.ts`, 2 passed:
+    - removal with a reason;
+    - the editor refused at once (200 before, 404 after);
+    - the job back in the pool;
+    - the last admin refused.
+  - Both run in CI's `e2e-main` job (new MinIO service and two steps).
+- **The walk database's state:** the browser pass removed Edna in `pl71_walk` and enrolled the platform admin's two-step sign-in. The
+  walk is therefore rebuilt from fresh before Pedram's walk (see the report).
+
+### Part 4 — runs
+
+Pest (serial, `-d memory_limit=1G`), each folder alone:
+
+| Folder                                | SQLite (memory)                                                     | PostgreSQL 16 (`pl71_test`) |
+| ------------------------------------- | ------------------------------------------------------------------- | --------------------------- |
+| `tests/Feature/Modules/Editing`       | 48 passed, 1 skipped (before the walk test); the walk test 5 passed | 54 passed                   |
+| `tests/Feature/Modules/Agencies`      | 378 passed, 1 skipped                                               | 379 passed                  |
+| `tests/Feature/Tenancy`               | 41 passed                                                           | 41 passed                   |
+| `tests/Feature/Modules/Admin`         | 358 passed                                                          | 358 passed                  |
+| `tests/Feature/Modules/Notifications` | 378 passed                                                          | 378 passed                  |
+| `tests/Feature/Modules/Strategy`      | 848 passed, 44 skipped (after the fix below)                        | 890 passed, 2 skipped       |
+| `tests/Feature/Modules/Audit`         | 50 passed                                                           | 50 passed                   |
+| `tests/Feature/Modules/Erasure`       | 341 passed, 1 skipped                                               | 342 passed                  |
+| `tests/Feature/Modules/LockProofs`    | 72 skipped (PostgreSQL only)                                        | 72 passed                   |
+| `tests/Feature/Console`               | 119 passed                                                          | 119 passed                  |
+| `tests/Unit`                          | 223 passed (after the fix below)                                    | 223 passed                  |
+
+- PostgreSQL 18: `Pl71LockProofsTest` 6 passed (the claim path changed in Part R), `Pl71RemovalLockProofsTest` 8 passed.
+- Two failures found and fixed:
+  - `tests/Unit` failed once: the access-ended mail was not on the mail-guard allowlist. It is now listed as an account notice
+    (P-4).
+  - `Strategy` failed once: the PL-7.1 clean-up was not named in the walk clean-up rule. It is now named as own-rows-only (P-5).
+- Vitest by folder:
+  - apps/main: `src/modules/editing` 67, `src/modules/agency` 72, `src/modules/agency-users` 34, `src/modules/brands` 140,
+    `src/modules/waves` 131, `src/modules/auth` 516, `tests/unit/modules/agency` 295, `src/core/i18n` 402, `src/composables` 54,
+    `tests/unit/architecture` 996;
+  - apps/admin: `src` 478, `tests/unit` 284;
+  - `packages/api-client` 249.
+  - All passed.
+- Pint: passed.
+- Larastan, whole project: 0 errors. It found 9 in `MemberRemovalTest` (nullable lookups, committed in `ea0213f5`), now fixed.
+- vue-tsc: main, admin and portal exit 0.
+- ESLint:
+  - whole project for apps/main, apps/admin, apps/portal and the four packages: exit 0 each;
+  - the PL-7.1 Playwright files: exit 0, and `tsc --noEmit --strict` clean.
+- Prettier: every touched file.
+
+### Not run, not read, not proven (Parts R, 3 and 4)
+
+- **Not run:**
+  - the full suites (CI runs them);
+  - PostgreSQL 17 for anything in Stage 2;
+  - the agency and creator walk baselines;
+  - the e2e-main job's new steps in CI (CI has not run them; they ran locally only, against the walk's MinIO).
+- **Not break-reverted:** the two Playwright specs (their gates were broken at unit level).
+- **Not read:** the pictures named in `pl-7-1-design-differences.md` as not read.
+- **Not reached in a browser:** the Team page's Editor invite (Ada was sent to two-step set-up first), and the board card In edits.
+- **Not proven:**
+  - the 23 machine-written translations;
+  - that the mail arrives in a real inbox (seen in the local catcher only: "Your access to PL-3.2 Walk Agency A has ended.");
+  - what a removed person with no agency should see (tech-debt 142; seen in the browser: the empty agency shell).
+- `npx --yes prettier@3 --version` was run once by mistake earlier in Part R. It may have fetched the package into the npx cache; the
+  repository's own Prettier was used for every check.
+
+### Throwaway databases, containers and files (end of Stage 2)
+
+- **Containers:**
+  - `pl71-pg16`, `pl71-pg17`, `pl71-pg18` (from Stage 1);
+  - `pl71-minio` (127.0.0.1:9211, bucket `pl71-media`) and `pl71-mail` (SMTP 1126, web 8125), new in Part 3.
+- **Databases:**
+  - `pl71_test` on pg16, pg17 and pg18 (tests);
+  - `pl71_walk` and `pl71_e2e` on pg18.
+- **Files:**
+  - `/Users/pedram/pl71-walk` (env.sh and `.minio.env` mode 600, scripts, logs, shots, `addresses.txt`);
+  - `/tmp/pl71/` (ids for the specs);
+  - `apps/main/test-results/` (Playwright output, not committed);
+  - scratch files in the session scratchpad.
+- The walk password and the platform admin's two-step secret for the browser pass were kept only in mode-600 files in the session
+  scratchpad, never printed, and are deleted at the end of the session.
