@@ -3796,6 +3796,14 @@
         "approvedLocked": "Approved. This ad is locked: no new version.",
         "noteFrom": "Note from {name}",
         "replyClosed": "Replies close once a new version is uploaded."
+      },
+      "board": {
+        "chip": {
+          "in_review": "Ads: in review",
+          "changes_requested": "Ads: changes requested",
+          "partly": "Ads: {approved} of {total} approved",
+          "approved": "Ads: approved"
+        }
       }
     }
   },

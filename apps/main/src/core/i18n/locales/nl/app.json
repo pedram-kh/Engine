@@ -3796,6 +3796,14 @@
         "approvedLocked": "Goedgekeurd. Deze ad is vergrendeld: geen nieuwe versie.",
         "noteFrom": "Notitie van {name}",
         "replyClosed": "Antwoorden sluiten zodra een nieuwe versie is geüpload."
+      },
+      "board": {
+        "chip": {
+          "in_review": "Ads: in beoordeling",
+          "changes_requested": "Ads: wijzigingen gevraagd",
+          "partly": "Ads: {approved} van {total} goedgekeurd",
+          "approved": "Ads: goedgekeurd"
+        }
       }
     }
   },

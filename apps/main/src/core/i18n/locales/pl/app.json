@@ -3796,6 +3796,14 @@
         "approvedLocked": "Zatwierdzona. Ta reklama jest zablokowana: bez nowej wersji.",
         "noteFrom": "Notatka od {name}",
         "replyClosed": "Odpowiedzi zamykają się po przesłaniu nowej wersji."
+      },
+      "board": {
+        "chip": {
+          "in_review": "Reklamy: w przeglądzie",
+          "changes_requested": "Reklamy: poproszono o zmiany",
+          "partly": "Reklamy: zatwierdzone {approved} z {total}",
+          "approved": "Reklamy: zatwierdzone"
+        }
       }
     }
   },

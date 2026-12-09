@@ -3796,6 +3796,14 @@
         "approvedLocked": "Approvat. Dan ir-reklam huwa msakkar: l-ebda verżjoni ġdida.",
         "noteFrom": "Nota minn {name}",
         "replyClosed": "It-tweġibiet jingħalqu ladarba titella’ verżjoni ġdida."
+      },
+      "board": {
+        "chip": {
+          "in_review": "Reklami: qed jiġu riveduti",
+          "changes_requested": "Reklami: mitluba bidliet",
+          "partly": "Reklami: {approved} minn {total} approvati",
+          "approved": "Reklami: approvati"
+        }
       }
     }
   },

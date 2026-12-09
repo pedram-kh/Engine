@@ -3796,6 +3796,14 @@
         "approvedLocked": "Godkendt. Denne annonce er låst: ingen ny version.",
         "noteFrom": "Note fra {name}",
         "replyClosed": "Svar lukkes, når en ny version er uploadet."
+      },
+      "board": {
+        "chip": {
+          "in_review": "Annoncer: til gennemsyn",
+          "changes_requested": "Annoncer: ændringer ønsket",
+          "partly": "Annoncer: {approved} af {total} godkendt",
+          "approved": "Annoncer: godkendt"
+        }
       }
     }
   },

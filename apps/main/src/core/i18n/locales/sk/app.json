@@ -3796,6 +3796,14 @@
         "approvedLocked": "Schválené. Táto reklama je uzamknutá: žiadna nová verzia.",
         "noteFrom": "Poznámka od {name}",
         "replyClosed": "Odpovede sa uzavrú po nahraní novej verzie."
+      },
+      "board": {
+        "chip": {
+          "in_review": "Reklamy: v kontrole",
+          "changes_requested": "Reklamy: požadované zmeny",
+          "partly": "Reklamy: schválené {approved} z {total}",
+          "approved": "Reklamy: schválené"
+        }
       }
     }
   },

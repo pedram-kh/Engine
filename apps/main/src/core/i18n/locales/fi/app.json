@@ -3796,6 +3796,14 @@
         "approvedLocked": "Hyväksytty. Tämä mainos on lukittu: ei uutta versiota.",
         "noteFrom": "Huomautus: {name}",
         "replyClosed": "Vastaukset sulkeutuvat, kun uusi versio on ladattu."
+      },
+      "board": {
+        "chip": {
+          "in_review": "Mainokset: tarkistettavana",
+          "changes_requested": "Mainokset: muutoksia pyydetty",
+          "partly": "Mainokset: hyväksytty {approved}/{total}",
+          "approved": "Mainokset: hyväksytty"
+        }
       }
     }
   },

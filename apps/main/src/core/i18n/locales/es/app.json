@@ -3796,6 +3796,14 @@
         "approvedLocked": "Aprobado. Este anuncio está bloqueado: sin nueva versión.",
         "noteFrom": "Nota de {name}",
         "replyClosed": "Las respuestas se cierran cuando se sube una nueva versión."
+      },
+      "board": {
+        "chip": {
+          "in_review": "Anuncios: en revisión",
+          "changes_requested": "Anuncios: cambios pedidos",
+          "partly": "Anuncios: {approved} de {total} aprobados",
+          "approved": "Anuncios: aprobados"
+        }
       }
     }
   },

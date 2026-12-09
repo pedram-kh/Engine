@@ -68,6 +68,24 @@ function isoInDays(days: number): string {
 }
 
 describe('BoardCard', () => {
+  it.each([
+    [{ state: 'in_review', approved: 0, total: 3 }, 'Ads: in review'],
+    [{ state: 'changes_requested', approved: 1, total: 3 }, 'Ads: changes requested'],
+    [{ state: 'partly', approved: 2, total: 3 }, 'Ads: 2 of 3 approved'],
+    [{ state: 'approved', approved: 3, total: 3 }, 'Ads: approved'],
+  ] as const)('PL-7.3 walk C5: the ads line %o reads "%s"', (ads, label) => {
+    const c = card(assignmentData())
+    c.attributes.ads = { ...ads }
+    const wrapper = mountCard(c)
+    expect(wrapper.find('[data-test="board-card-ads-k1"]').text()).toBe(label)
+  })
+
+  it('PL-7.3 walk C5: no ads line (flag off, normal board, no job in review): no chip node (control of the above)', () => {
+    const wrapper = mountCard(card(assignmentData()))
+    expect(wrapper.find('[data-test="board-card-ads-k1"]').exists()).toBe(false)
+    expect(wrapper.text()).not.toContain('Ads:')
+  })
+
   it('renders the creator name + status badge + aurora accent', () => {
     const wrapper = mountCard(card(assignmentData()))
     expect(wrapper.find('[data-test="board-card-name-k1"]').text()).toBe('Jane Q')

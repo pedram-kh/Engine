@@ -3796,6 +3796,14 @@
         "approvedLocked": "Godkänd. Den här annonsen är låst: ingen ny version.",
         "noteFrom": "Anteckning från {name}",
         "replyClosed": "Svar stängs när en ny version har laddats upp."
+      },
+      "board": {
+        "chip": {
+          "in_review": "Annonser: granskas",
+          "changes_requested": "Annonser: ändringar begärda",
+          "partly": "Annonser: {approved} av {total} godkända",
+          "approved": "Annonser: godkända"
+        }
       }
     }
   },

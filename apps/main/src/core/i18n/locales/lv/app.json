@@ -3796,6 +3796,14 @@
         "approvedLocked": "Apstiprināta. Šī reklāma ir bloķēta: jaunas versijas nav.",
         "noteFrom": "Piezīme no {name}",
         "replyClosed": "Atbildes tiek slēgtas, kad augšupielādēta jauna versija."
+      },
+      "board": {
+        "chip": {
+          "in_review": "Reklāmas: pārskatā",
+          "changes_requested": "Reklāmas: lūgtas izmaiņas",
+          "partly": "Reklāmas: apstiprinātas {approved} no {total}",
+          "approved": "Reklāmas: apstiprinātas"
+        }
       }
     }
   },

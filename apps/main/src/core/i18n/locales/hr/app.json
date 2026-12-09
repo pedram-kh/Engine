@@ -3796,6 +3796,14 @@
         "approvedLocked": "Odobreno. Ovaj oglas je zaključan: nema nove verzije.",
         "noteFrom": "Bilješka od {name}",
         "replyClosed": "Odgovori se zatvaraju kad se učita nova verzija."
+      },
+      "board": {
+        "chip": {
+          "in_review": "Oglasi: na pregledu",
+          "changes_requested": "Oglasi: zatražene izmjene",
+          "partly": "Oglasi: odobreno {approved} od {total}",
+          "approved": "Oglasi: odobreni"
+        }
       }
     }
   },

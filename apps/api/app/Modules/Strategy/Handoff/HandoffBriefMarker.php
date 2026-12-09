@@ -32,6 +32,15 @@ final class HandoffBriefMarker
         $request->attributes->set(self::WATCHED, $watched);
     }
 
+    /** PL-7.3 walk C5: whether a caller opted this campaign in (a wave board); other markers reuse the opt-in, never widen it. */
+    public static function watching(Request $request, int $campaignId): bool
+    {
+        /** @var array<int, true> $watched */
+        $watched = $request->attributes->get(self::WATCHED, []);
+
+        return isset($watched[$campaignId]);
+    }
+
     public static function sent(Request $request, int $campaignId, ?int $assignmentId): bool
     {
         /** @var array<int, true> $watched */

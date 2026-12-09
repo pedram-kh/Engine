@@ -3796,6 +3796,14 @@
         "approvedLocked": "Ceadaithe. Tá an fógra seo faoi ghlas: gan leagan nua.",
         "noteFrom": "Nóta ó {name}",
         "replyClosed": "Dúntar freagraí nuair a uaslódáiltear leagan nua."
+      },
+      "board": {
+        "chip": {
+          "in_review": "Fógraí: á n-athbhreithniú",
+          "changes_requested": "Fógraí: athruithe iarrtha",
+          "partly": "Fógraí: {approved} as {total} ceadaithe",
+          "approved": "Fógraí: ceadaithe"
+        }
       }
     }
   },

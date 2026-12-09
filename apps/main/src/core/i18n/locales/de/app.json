@@ -3796,6 +3796,14 @@
         "approvedLocked": "Freigegeben. Diese Ad ist gesperrt: keine neue Version.",
         "noteFrom": "Notiz von {name}",
         "replyClosed": "Antworten schließen, sobald eine neue Version hochgeladen ist."
+      },
+      "board": {
+        "chip": {
+          "in_review": "Ads: in Prüfung",
+          "changes_requested": "Ads: Änderungen angefordert",
+          "partly": "Ads: {approved} von {total} freigegeben",
+          "approved": "Ads: freigegeben"
+        }
       }
     }
   },

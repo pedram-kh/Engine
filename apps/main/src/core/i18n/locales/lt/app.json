@@ -3796,6 +3796,14 @@
         "approvedLocked": "Patvirtinta. Ši reklama užrakinta: naujos versijos nebus.",
         "noteFrom": "Pastaba nuo {name}",
         "replyClosed": "Atsakymai uždaromi įkėlus naują versiją."
+      },
+      "board": {
+        "chip": {
+          "in_review": "Reklamos: peržiūrimos",
+          "changes_requested": "Reklamos: paprašyta pakeitimų",
+          "partly": "Reklamos: patvirtinta {approved} iš {total}",
+          "approved": "Reklamos: patvirtintos"
+        }
       }
     }
   },

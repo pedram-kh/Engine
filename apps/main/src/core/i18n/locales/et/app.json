@@ -3796,6 +3796,14 @@
         "approvedLocked": "Kinnitatud. See reklaam on lukus: uut versiooni ei saa.",
         "noteFrom": "Märkus: {name}",
         "replyClosed": "Vastused suletakse, kui uus versioon on üles laaditud."
+      },
+      "board": {
+        "chip": {
+          "in_review": "Reklaamid: ülevaatusel",
+          "changes_requested": "Reklaamid: muudatusi palutud",
+          "partly": "Reklaamid: kinnitatud {approved}/{total}",
+          "approved": "Reklaamid: kinnitatud"
+        }
       }
     }
   },

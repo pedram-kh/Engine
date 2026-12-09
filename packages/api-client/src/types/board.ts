@@ -125,6 +125,15 @@ export interface BoardCardResource {
     brief_sent?: true
     /** PL-6.3: the footage line, present once the creator has begun uploading (hand-off flag on, wave campaign only). */
     footage?: FootageSummary
+    /**
+     * PL-7.3 walk C5: the "Ads: …" chip, present only on a wave board with the editing flag on, once a job of this creator was sent
+     * for review (one grouped read in the board's own request).
+     */
+    ads?: {
+      state: 'in_review' | 'changes_requested' | 'partly' | 'approved'
+      approved: number
+      total: number
+    }
   }
   relationships: {
     column: {

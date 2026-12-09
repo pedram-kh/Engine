@@ -3796,6 +3796,14 @@
         "approvedLocked": "Approuvée. Cette pub est verrouillée : pas de nouvelle version.",
         "noteFrom": "Note de {name}",
         "replyClosed": "Les réponses se ferment dès qu’une nouvelle version est envoyée."
+      },
+      "board": {
+        "chip": {
+          "in_review": "Pubs : en revue",
+          "changes_requested": "Pubs : modifications demandées",
+          "partly": "Pubs : {approved} sur {total} approuvées",
+          "approved": "Pubs : approuvées"
+        }
       }
     }
   },

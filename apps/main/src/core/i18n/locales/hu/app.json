@@ -3796,6 +3796,14 @@
         "approvedLocked": "Jóváhagyva. Ez a hirdetés zárolva: nincs új verzió.",
         "noteFrom": "Megjegyzés tőle: {name}",
         "replyClosed": "A válaszok lezárulnak, amint új verzió kerül feltöltésre."
+      },
+      "board": {
+        "chip": {
+          "in_review": "Hirdetések: ellenőrzés alatt",
+          "changes_requested": "Hirdetések: módosítást kértek",
+          "partly": "Hirdetések: jóváhagyva {approved}/{total}",
+          "approved": "Hirdetések: jóváhagyva"
+        }
       }
     }
   },

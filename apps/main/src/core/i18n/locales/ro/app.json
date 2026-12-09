@@ -3796,6 +3796,14 @@
         "approvedLocked": "Aprobată. Această reclamă este blocată: fără versiune nouă.",
         "noteFrom": "Notă de la {name}",
         "replyClosed": "Răspunsurile se închid după ce se încarcă o versiune nouă."
+      },
+      "board": {
+        "chip": {
+          "in_review": "Reclame: în verificare",
+          "changes_requested": "Reclame: modificări cerute",
+          "partly": "Reclame: aprobate {approved} din {total}",
+          "approved": "Reclame: aprobate"
+        }
       }
     }
   },
