@@ -1764,3 +1764,33 @@ but `local` and `testing` and the databases `catalyst` and `catalyst_demo`.
 - [ ] **CI `e2e-main`:** the `pl72` Playwright suite (`pl72-ads.spec.ts`: upload, deliverables, and the walk-fix steps B1, B2 with
       two sessions, B3) alone on a fresh `pl72_e2e`, with the MinIO service.
 - [ ] **Open product question:** a card dragged by hand into In edits stays there after a give-back (tech-debt 155).
+
+### PL-7.3 Stage 1 (backend for the review player and revision rounds) built on branch `pl` (2026-12-09; not merged, not deployed; no screen)
+
+Review: `pl-7-3-review.md`; break-reverts: `pl-7-3-break-reverts.md`. Everything is behind `editing_enabled` (no new flag).
+
+- **Comments** pinned to a version at a time in ms, plain text up to 2000 characters, an optional drawing of up to 20 shapes (pen,
+  arrow, rectangle, ellipse; five colours; positions 0 to 1 of the picture). Reviewers (agency admin, manager, staff) and the job's
+  editor write; only the editor ticks done (not needed to resubmit). 1000 per version; 30 a minute and 500 a day per person.
+- **Decisions** per ad (approve, or ask for changes with an optional note; the ask needs the note or a comment), naming the version
+  seen; refused if a newer version exists or the ad was already decided.
+- **Rounds:** one open per job; the first ask opens it. The editor resubmits the job with a new version of every ad sent back;
+  approved ads stay approved and locked. All ads approved → job approved; the wave is ready for the client when every job is.
+- **Tables:** `editing_rounds`, `editing_ad_decisions`, `editing_comments`; author or decider is an agency user or (PL-8) a client
+  person. Erasure keeps comments and decisions, the author shown as a former team member.
+- **Board card** stays In edits; PL-8 moves it on.
+- **Bells:** changes requested, job resubmitted, job approved; one mail to the editor per round (changes requested). 24 locales, 23
+  machine-written.
+- **Tech-debt 150 settled:** a hook added after submit opens a `script_changed` round; a changed approved ad goes back to review
+  (put to Pedram).
+- **Routes:** 11 new, all classified in the editor-wall test (321 agency routes, 47 allowed for editors).
+
+### Merge checklist: added by PL-7.3 Stage 1 (names only; no values)
+
+- [ ] **Three new tables** `editing_rounds`, `editing_ad_decisions`, `editing_comments` (schema only, additive; rehearsed up, down,
+      up on PG 16, 17 and 18).
+- [ ] **The mail `editing.changes_requested`** and the bells `editing_ad_changes_requested`, `editing_job_resubmitted`,
+      `editing_job_approved` in 24 locales, all but English machine-written: a native reading is needed.
+- [ ] **Privacy line:** comments and decisions of an erased person are kept, the author shown as "a former team member"; audit
+      entries hold ids, times, lengths and counts, never comment or note text.
+- [ ] **Product question:** an approved ad whose hook words change goes back to review (ruling needed; `pl-7-3-review.md`).
