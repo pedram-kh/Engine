@@ -5,7 +5,6 @@ declare(strict_types=1);
 use App\Modules\Audit\Enums\AuditAction;
 use App\Modules\Audit\Models\AuditLog;
 use App\Modules\Editing\Models\EditingComment;
-use App\Modules\Editing\Services\EditingComments;
 use App\Modules\Editing\Services\EditingDrawing;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\RateLimiter;
@@ -20,6 +19,8 @@ uses(TestCase::class, RefreshDatabase::class);
  * PL-7.3 step b: time-coded comments on one version, with an optional drawing. Who may write (the reviewers and the job's editor), the
  * time bounds against the version's reported length, the text limits, every drawing refusal, the double-click guard, the cap per version
  * and the rate limit, the editor's done tick, edit and remove by the author, the comments of each version in time order.
+ * The limits are written out as numbers (20 shapes, 500 pen points, 1000 comments, one second past the end), not read from the
+ * constants, so a changed constant turns this file red (break-revert G1).
  */
 
 /** A valid one-shape drawing, with this shape changed. @return array<string, mixed> */
@@ -58,11 +59,11 @@ it('the time is from 0 to the reported length plus one second; outside is editin
     $w = R::inReview();
     $v = $w['versions'][0];
     R::comment($w, $v, -1)->assertStatus(422)->assertJsonPath('errors.0.code', 'editing.time_outside');
-    R::comment($w, $v, R::LENGTH_MS + EditingComments::END_SLACK_MS + 1)->assertStatus(422)->assertJsonPath('errors.0.code', 'editing.time_outside')
-        ->assertJsonPath('errors.0.meta.max_ms', R::LENGTH_MS + EditingComments::END_SLACK_MS);
+    R::comment($w, $v, R::LENGTH_MS + 1000 + 1)->assertStatus(422)->assertJsonPath('errors.0.code', 'editing.time_outside')
+        ->assertJsonPath('errors.0.meta.max_ms', R::LENGTH_MS + 1000);
     // the bounds themselves are allowed
     R::comment($w, $v, 0)->assertCreated();
-    R::comment($w, $v, R::LENGTH_MS + EditingComments::END_SLACK_MS)->assertCreated();
+    R::comment($w, $v, R::LENGTH_MS + 1000)->assertCreated();
 });
 
 it('the text is 1 to 2000 characters, control characters out; anything else is refused', function (): void {
@@ -98,9 +99,9 @@ it('every drawing refusal has its reason; a valid drawing of each shape and colo
     'a text coordinate' => [pl73Drawing(['points' => [['0.1', 0.1], [0.2, 0.2]]]), 'points'],
     'x below 0' => [pl73Drawing(['points' => [[-0.01, 0.1], [0.2, 0.2]]]), 'point_outside'],
     'y above 1' => [pl73Drawing(['points' => [[0.1, 1.01], [0.2, 0.2]]]), 'point_outside'],
-    'too many shapes' => [['v' => 1, 'shapes' => array_fill(0, EditingDrawing::MAX_SHAPES + 1, pl73Drawing()['shapes'][0])], 'too_many_shapes'],
-    'a pen of too many points' => [pl73Drawing(['type' => 'pen', 'points' => array_fill(0, EditingDrawing::MAX_PEN_POINTS + 1, [0.5, 0.5])]), 'too_many_points'],
-    'too large' => [['v' => 1, 'shapes' => array_fill(0, 3, ['type' => 'pen', 'color' => 'red', 'width' => 1, 'points' => array_fill(0, EditingDrawing::MAX_PEN_POINTS, [0.123456, 0.654321])])], 'too_large'],
+    'too many shapes' => [['v' => 1, 'shapes' => array_fill(0, 21, pl73Drawing()['shapes'][0])], 'too_many_shapes'],
+    'a pen of too many points' => [pl73Drawing(['type' => 'pen', 'points' => array_fill(0, 501, [0.5, 0.5])]), 'too_many_points'],
+    'too large' => [['v' => 1, 'shapes' => array_fill(0, 3, ['type' => 'pen', 'color' => 'red', 'width' => 1, 'points' => array_fill(0, 500, [0.123456, 0.654321])])], 'too_large'],
 ]);
 
 it('a drawing at the limits is kept: 20 shapes, a pen of 500 points, every shape and colour, positions 0 and 1', function (): void {
@@ -109,9 +110,9 @@ it('a drawing at the limits is kept: 20 shapes, a pen of 500 points, every shape
     foreach (EditingDrawing::TYPES as $i => $type) {
         $shapes[] = ['type' => $type, 'color' => EditingDrawing::COLORS[$i], 'width' => 1 + ($i % 3), 'points' => [[0, 0], [1, 1]]];
     }
-    $shapes[] = ['type' => 'pen', 'color' => 'white', 'width' => 3, 'points' => array_fill(0, EditingDrawing::MAX_PEN_POINTS, [0.5, 0.5])];
+    $shapes[] = ['type' => 'pen', 'color' => 'white', 'width' => 3, 'points' => array_fill(0, 500, [0.5, 0.5])];
     R::comment($w, $w['versions'][0], 10, 'x', null, ['drawing' => ['v' => 1, 'shapes' => $shapes]])->assertCreated();
-    R::comment($w, $w['versions'][0], 10, 'y', null, ['drawing' => ['v' => 1, 'shapes' => array_fill(0, EditingDrawing::MAX_SHAPES, $shapes[0])]])->assertCreated();
+    R::comment($w, $w['versions'][0], 10, 'y', null, ['drawing' => ['v' => 1, 'shapes' => array_fill(0, 20, $shapes[0])]])->assertCreated();
     expect(EditingDrawing::shapeCount(EditingComment::query()->withoutGlobalScopes()->orderBy('id')->firstOrFail()->drawing))->toBe(5);
 });
 
@@ -133,7 +134,7 @@ it('a version holds at most 1000 comments (editing.limit_reached); another versi
     $v = R::ad($w['ads'][0])->current_version_id;
     $job = R::job($w);
     $rows = [];
-    for ($i = 0; $i < EditingComments::MAX_PER_VERSION; $i++) {
+    for ($i = 0; $i < 1000; $i++) {
         $rows[] = ['ulid' => (string) Str::ulid(), 'agency_id' => $job->agency_id, 'job_id' => $job->id, 'ad_id' => R::ad($w['ads'][0])->id, 'ad_version_id' => $v,
             'author_kind' => 'agency', 'author_user_id' => $w['manager']->id, 'at_ms' => $i, 'body' => 'x', 'request_id' => "req-cap-{$i}", 'created_at' => now(), 'updated_at' => now()];
     }
