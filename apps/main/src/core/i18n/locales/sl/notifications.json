@@ -67,7 +67,10 @@
       "editing_answer_posted": "Vaša agencija je odgovorila pri delu.",
       "editing_pool_grew": "Nova dela montaže čakajo na prevzem.",
       "editing_script_changed": "Scenarij enega od vaših del se je spremenil.",
-      "editing_job_submitted": "Montažer je poslal nalogo v pregled."
+      "editing_job_submitted": "Montažer je poslal nalogo v pregled.",
+      "editing_ad_changes_requested": "Pri enem od vaših del so bile zahtevane spremembe.",
+      "editing_job_resubmitted": "Montažer je delo znova oddal v pregled.",
+      "editing_job_approved": "Vsi oglasi enega dela so odobreni."
     },
     "preferences": {
       "title": "Nastanjeitve oznámení",

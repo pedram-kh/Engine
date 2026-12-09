@@ -67,7 +67,10 @@
       "editing_answer_posted": "L-aġenzija tiegħek wieġbet fuq xogħol.",
       "editing_pool_grew": "Xogħlijiet ġodda ta’ editjar lesti biex jittieħdu.",
       "editing_script_changed": "L-iskript ta’ wieħed mix-xogħlijiet tiegħek inbidel.",
-      "editing_job_submitted": "Editur bagħat xogħol għar-reviżjoni."
+      "editing_job_submitted": "Editur bagħat xogħol għar-reviżjoni.",
+      "editing_ad_changes_requested": "Intalbu bidliet f’wieħed mix-xogħlijiet tiegħek.",
+      "editing_job_resubmitted": "Editur reġa’ bagħat xogħol għar-reviżjoni.",
+      "editing_job_approved": "Ir-reklami kollha ta’ xogħol huma approvati."
     },
     "preferences": {
       "title": "Letification settings",

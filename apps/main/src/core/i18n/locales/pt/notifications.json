@@ -67,7 +67,10 @@
       "editing_answer_posted": "A sua agência respondeu num trabalho.",
       "editing_pool_grew": "Há novos trabalhos de edição prontos a pegar.",
       "editing_script_changed": "O guião de um dos seus trabalhos mudou.",
-      "editing_job_submitted": "Um editor enviou um trabalho para revisão."
+      "editing_job_submitted": "Um editor enviou um trabalho para revisão.",
+      "editing_ad_changes_requested": "Foram pedidas alterações a um dos seus trabalhos.",
+      "editing_job_resubmitted": "Um editor voltou a enviar um trabalho para revisão.",
+      "editing_job_approved": "Todos os anúncios de um trabalho estão aprovados."
     },
     "preferences": {
       "title": "Definições de notificações",

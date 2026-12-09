@@ -627,6 +627,26 @@ const LIVE_TYPES: Partial<Record<NotificationType, LiveNotificationType>> = {
     destination: { kind: 'list' },
     preference: null,
   },
+  // PL-7.3: the review round. Changes requested (the job's editor), resubmitted (the team), every ad approved (the editor and the
+  // managers). Bell only (the one mail, changes requested, is sent by the API); destinations with the PL-7.3 screens stage.
+  'editing.ad_changes_requested': {
+    templateKey: 'notifications.types.editing_ad_changes_requested',
+    recipient: 'agency',
+    destination: { kind: 'list' },
+    preference: null,
+  },
+  'editing.job_resubmitted': {
+    templateKey: 'notifications.types.editing_job_resubmitted',
+    recipient: 'agency',
+    destination: { kind: 'list' },
+    preference: null,
+  },
+  'editing.job_approved': {
+    templateKey: 'notifications.types.editing_job_approved',
+    recipient: 'agency',
+    destination: { kind: 'list' },
+    preference: null,
+  },
 }
 
 /**

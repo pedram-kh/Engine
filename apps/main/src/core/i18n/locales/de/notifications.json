@@ -67,7 +67,10 @@
       "editing_answer_posted": "Deine Agentur hat zu einem Auftrag geantwortet.",
       "editing_pool_grew": "Neue Schnittaufträge können übernommen werden.",
       "editing_script_changed": "Das Skript eines deiner Aufträge hat sich geändert.",
-      "editing_job_submitted": "Ein Editor hat einen Auftrag zur Prüfung eingereicht."
+      "editing_job_submitted": "Ein Editor hat einen Auftrag zur Prüfung eingereicht.",
+      "editing_ad_changes_requested": "Für einen deiner Aufträge wurden Änderungen angefordert.",
+      "editing_job_resubmitted": "Ein Editor hat einen Auftrag erneut zur Prüfung eingereicht.",
+      "editing_job_approved": "Alle Anzeigen eines Auftrags sind freigegeben."
     },
     "preferences": {
       "title": "Benachrichtigungseinstellungen",

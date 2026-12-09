@@ -67,7 +67,10 @@
       "editing_answer_posted": "Tu agencia respondió en un trabajo.",
       "editing_pool_grew": "Hay nuevos trabajos de edición listos para tomar.",
       "editing_script_changed": "El guion de uno de tus trabajos ha cambiado.",
-      "editing_job_submitted": "Un editor envió un trabajo para revisión."
+      "editing_job_submitted": "Un editor envió un trabajo para revisión.",
+      "editing_ad_changes_requested": "Se han pedido cambios en uno de tus trabajos.",
+      "editing_job_resubmitted": "Un editor ha vuelto a enviar un trabajo para revisión.",
+      "editing_job_approved": "Todos los anuncios de un trabajo están aprobados."
     },
     "preferences": {
       "title": "Configuración de notificaciones",

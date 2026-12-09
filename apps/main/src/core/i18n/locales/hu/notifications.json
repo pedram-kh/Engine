@@ -67,7 +67,10 @@
       "editing_answer_posted": "Az ügynökséged válaszolt egy feladatnál.",
       "editing_pool_grew": "Új vágási feladatok várnak átvételre.",
       "editing_script_changed": "Az egyik feladatod forgatókönyve megváltozott.",
-      "editing_job_submitted": "Egy vágó ellenőrzésre küldött egy munkát."
+      "editing_job_submitted": "Egy vágó ellenőrzésre küldött egy munkát.",
+      "editing_ad_changes_requested": "Módosításokat kértek az egyik feladatodon.",
+      "editing_job_resubmitted": "Egy vágó újra beküldte a feladatot ellenőrzésre.",
+      "editing_job_approved": "Egy feladat minden hirdetése jóvá van hagyva."
     },
     "preferences": {
       "title": "Nemtification settings",

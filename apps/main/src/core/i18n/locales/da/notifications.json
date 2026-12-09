@@ -67,7 +67,10 @@
       "editing_answer_posted": "Dit bureau svarede på en opgave.",
       "editing_pool_grew": "Nye redigeringsopgaver er klar til at blive taget.",
       "editing_script_changed": "Manuskriptet til en af dine opgaver er ændret.",
-      "editing_job_submitted": "En klipper har sendt et job til gennemsyn."
+      "editing_job_submitted": "En klipper har sendt et job til gennemsyn.",
+      "editing_ad_changes_requested": "Der er bedt om ændringer i en af dine opgaver.",
+      "editing_job_resubmitted": "En klipper har sendt en opgave til gennemsyn igen.",
+      "editing_job_approved": "Alle annoncer i en opgave er godkendt."
     },
     "preferences": {
       "title": "Notifikationsindstillinger",

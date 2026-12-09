@@ -67,7 +67,10 @@
       "editing_answer_posted": "Vaša agentúra odpovedala pri zákazke.",
       "editing_pool_grew": "Nové zákazky na strih čakajú na prevzatie.",
       "editing_script_changed": "Scenár jednej z vašich zákaziek sa zmenil.",
-      "editing_job_submitted": "Strihač odoslal zákazku na kontrolu."
+      "editing_job_submitted": "Strihač odoslal zákazku na kontrolu.",
+      "editing_ad_changes_requested": "V jednej z vašich úloh boli vyžiadané zmeny.",
+      "editing_job_resubmitted": "Strihač znova odoslal úlohu na kontrolu.",
+      "editing_job_approved": "Všetky reklamy jednej úlohy sú schválené."
     },
     "preferences": {
       "title": "Nastavenia oznámenia",

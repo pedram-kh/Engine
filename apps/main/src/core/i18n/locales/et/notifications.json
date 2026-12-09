@@ -67,7 +67,10 @@
       "editing_answer_posted": "Sinu agentuur vastas töö juures.",
       "editing_pool_grew": "Uued montaažitööd ootavad võtmist.",
       "editing_script_changed": "Ühe sinu töö stsenaarium muutus.",
-      "editing_job_submitted": "Monteerija saatis töö ülevaatamiseks."
+      "editing_job_submitted": "Monteerija saatis töö ülevaatamiseks.",
+      "editing_ad_changes_requested": "Ühes sinu töös paluti muudatusi.",
+      "editing_job_resubmitted": "Monteerija saatis töö uuesti ülevaatamiseks.",
+      "editing_job_approved": "Kõik ühe töö reklaamid on kinnitatud."
     },
     "preferences": {
       "title": "Eitification settings",

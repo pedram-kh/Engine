@@ -36,6 +36,8 @@ export interface EditingJobRow {
   started_at: string | null
   due_on: string | null
   revision: number
+  /** PL-7.3: the revision round (0 before any). */
+  round?: number
   /** PL-7.2: the job's ads counted per state (slots not yet made count as empty). */
   ads?: EditingAdCounts
   /**
@@ -322,6 +324,8 @@ export interface EditingDeliverableAd {
 export interface EditingDeliverableJob {
   id: string
   state: EditingJobState
+  /** PL-7.3: the revision round (0 before any). */
+  round: number
   script_number: number
   script_removed: boolean
   editor: { id: string; name: string } | null
@@ -340,8 +344,203 @@ export interface EditingDeliverables {
     jobs: EditingDeliverableJob[]
   }>
   /** The wave's totals over EVERY job, for the team and an editor alike (numbers only); `creators` counts the wave's creators. */
-  counts: EditingAdCounts & { jobs: number; jobs_in_review: number; creators: number }
+  counts: EditingAdCounts & {
+    jobs: number
+    jobs_in_review: number
+    /** PL-7.3 */
+    jobs_changes_requested: number
+    /** PL-7.3 */
+    jobs_approved: number
+    creators: number
+  }
   ready_for_client: boolean
   not_ready_reason: 'no_ads' | 'not_all_approved' | null
   approved_of_total: { approved: number; total: number }
+}
+
+/*
+ * PL-7.3 — the review player and the revision round. Shapes mirror `EditingReviewReader` (`GET jobs/{job}/review`,
+ * `GET jobs/{job}/revisions`), `EditingComments` (`GET|POST versions/{v}/comments`, `PATCH|DELETE comments/{c}`,
+ * `POST|DELETE comments/{c}/done`) and `EditingReview` (`POST ads/{ad}/approve`, `POST ads/{ad}/changes`, `POST jobs/{job}/resubmit`).
+ * Play and download links are not in these payloads: the player asks `versions/{v}/play` and `versions/{v}/download` (PL-7.2) when
+ * it needs them. A person whose account is gone is `null` ("a former team member").
+ */
+
+/** The shapes of a drawing; the same words as `EditingDrawing::TYPES` (a parity test pins them). */
+export type EditingDrawingType = 'pen' | 'arrow' | 'rect' | 'ellipse'
+
+export const EDITING_DRAWING_TYPES: readonly EditingDrawingType[] = [
+  'pen',
+  'arrow',
+  'rect',
+  'ellipse',
+]
+
+/** The five colours, as words (the screen maps each to a token); `EditingDrawing::COLORS`. */
+export type EditingDrawingColor = 'red' | 'yellow' | 'green' | 'blue' | 'white'
+
+export const EDITING_DRAWING_COLORS: readonly EditingDrawingColor[] = [
+  'red',
+  'yellow',
+  'green',
+  'blue',
+  'white',
+]
+
+/** What the API accepts; anything past these is refused with `editing.drawing_invalid` and a `meta.reason`. */
+export const EDITING_DRAWING_LIMITS = {
+  shapes: 20,
+  penPoints: 500,
+  bytes: 16384,
+  minWidth: 1,
+  maxWidth: 3,
+} as const
+
+export const EDITING_COMMENT_LIMITS = {
+  /** Characters of a comment (and of a reviewer's note). */
+  length: 2000,
+  perVersion: 1000,
+  /** A comment may sit this far past the version's reported end. */
+  endSlackMs: 1000,
+} as const
+
+/** One shape; every point is [x, y] between 0 and 1, relative to the video picture (arrow, rect, ellipse: exactly two points). */
+export interface EditingDrawingShape {
+  type: EditingDrawingType
+  color: EditingDrawingColor
+  width: number
+  points: Array<[number, number]>
+}
+
+export interface EditingDrawing {
+  v: 1
+  shapes: EditingDrawingShape[]
+}
+
+export interface EditingComment {
+  id: string
+  at_ms: number
+  /** NULL once removed (the comment keeps its place). */
+  body: string | null
+  drawing: EditingDrawing | null
+  removed: boolean
+  author_kind: 'agency' | 'client'
+  author: { id: string; name: string; is_editor: boolean } | null
+  mine: boolean
+  done: boolean
+  /** The round the comment was made in (0 before any round). */
+  round: number
+  edited_at: string | null
+  created_at: string
+  can: { edit: boolean; remove: boolean; tick: boolean }
+}
+
+/** POST versions/{v}/comments: the comment, and whether this request made it (false: the same request id was seen before). */
+export type EditingCommentCreated = EditingComment & { created: boolean }
+
+export interface EditingVersionComments {
+  version: { id: string; number: number; current: boolean; duration_ms: number | null }
+  comments: EditingComment[]
+}
+
+export type EditingDecisionWord = 'approved' | 'changes_requested'
+
+export interface EditingAdDecision {
+  id: string
+  decision: EditingDecisionWord
+  version: string | null
+  version_number: number | null
+  note: string | null
+  decided_by_kind: 'agency' | 'client'
+  decided_by: { id: string; name: string } | null
+  round: number
+  created_at: string
+}
+
+export interface EditingRound {
+  number: number
+  state: 'open' | 'resubmitted'
+  reason: 'changes_requested' | 'script_changed'
+  opened_at: string
+  opened_by: { id: string; name: string } | null
+  resubmitted_at: string | null
+}
+
+export interface EditingReviewJob {
+  id: string
+  state: EditingJobState
+  round: number
+  revision: number
+  script_number: number
+  creator: { name: string | null }
+  editor: { id: string; name: string } | null
+  script_changed_at: string | null
+}
+
+export interface EditingReviewVersion {
+  id: string
+  number: number
+  current: boolean
+  uploaded_at: string | null
+  uploaded_by: { id: string; name: string } | null
+  duration_ms: number | null
+  width: number | null
+  height: number | null
+  container: string | null
+  comment_count: number
+  thumbnail_url: string | null
+}
+
+export interface EditingReviewAd {
+  id: string
+  position: number
+  code: string | null
+  state: EditingAdState
+  changed_since_upload: boolean
+  current_version: string | null
+  /** Newest first. */
+  versions: EditingReviewVersion[]
+  /** Newest first. */
+  decisions: EditingAdDecision[]
+  /** The version whose comments are below: the current one, or the one asked for with `?version=`. */
+  shown_version: string | null
+  comments: EditingComment[]
+  can: { decide: boolean; comment: boolean }
+}
+
+export interface EditingReview {
+  job: EditingReviewJob
+  round: EditingRound | null
+  ads: EditingReviewAd[]
+  counts: EditingAdCounts
+  /** Every ad of the job approved (PL-8 starts there; nothing is sent to the client in PL-7). */
+  ready_for_client: boolean
+  can: { decide: boolean }
+}
+
+export interface EditingRevisionAd {
+  id: string
+  position: number
+  code: string | null
+  state: EditingAdState
+  /** Sent back in the latest round (or, while it is open, an ad the script added). */
+  in_round: boolean
+  /** A newer version than the one sent back is there. */
+  fixed: boolean
+  current_version: { id: string; number: number } | null
+  sent_back_version: { id: string; number: number } | null
+  note: string | null
+  decided_by: { id: string; name: string } | null
+  decided_at: string | null
+  /** The comments of the version that was sent back, with the editor's ticks. */
+  comments: EditingComment[]
+}
+
+export interface EditingRevisions {
+  job: EditingReviewJob
+  round: EditingRound | null
+  ads: EditingRevisionAd[]
+  /** "n of m fixed": ads with a new version, never ticks. */
+  fixed: { fixed: number; of: number }
+  can: { upload: boolean; resubmit: boolean }
 }

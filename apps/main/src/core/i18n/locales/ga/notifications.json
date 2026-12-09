@@ -67,7 +67,10 @@
       "editing_answer_posted": "D’fhreagair do ghníomhaireacht ar jab.",
       "editing_pool_grew": "Tá jabanna nua eagarthóireachta réidh le tógáil.",
       "editing_script_changed": "Athraíodh script de cheann de do jabanna.",
-      "editing_job_submitted": "Sheol eagarthóir post le hathbhreithniú."
+      "editing_job_submitted": "Sheol eagarthóir post le hathbhreithniú.",
+      "editing_ad_changes_requested": "Iarradh athruithe ar cheann de do jabanna.",
+      "editing_job_resubmitted": "Sheol eagarthóir jab ar ais lena athbhreithniú.",
+      "editing_job_approved": "Tá gach fógra de jab ceadaithe."
     },
     "preferences": {
       "title": "Níltification settings",

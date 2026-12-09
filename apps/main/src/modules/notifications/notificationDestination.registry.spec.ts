@@ -133,6 +133,10 @@ describe('recipient parity — a notification never opens the other app', () => 
     'editing.script_changed',
     // PL-7.2: the agency's deliverables screen arrives with the PL-7.2 screens stage.
     'editing.job_submitted',
+    // PL-7.3: the review player and the revision page arrive with the PL-7.3 screens stage.
+    'editing.ad_changes_requested',
+    'editing.job_resubmitted',
+    'editing.job_approved',
   ])
 
   it.each(CONTRACT_TYPES)('%s: the destination belongs to the recipient', (type) => {

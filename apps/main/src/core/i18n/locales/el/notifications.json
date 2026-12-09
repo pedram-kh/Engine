@@ -67,7 +67,10 @@
       "editing_answer_posted": "Το πρακτορείο σας απάντησε σε μια εργασία.",
       "editing_pool_grew": "Νέες εργασίες μοντάζ είναι έτοιμες για ανάληψη.",
       "editing_script_changed": "Το σενάριο μιας από τις εργασίες σας άλλαξε.",
-      "editing_job_submitted": "Ένας μοντέρ έστειλε μια εργασία για έλεγχο."
+      "editing_job_submitted": "Ένας μοντέρ έστειλε μια εργασία για έλεγχο.",
+      "editing_ad_changes_requested": "Ζητήθηκαν αλλαγές σε μία από τις εργασίες σας.",
+      "editing_job_resubmitted": "Ένας μοντέρ υπέβαλε ξανά μια εργασία για έλεγχο.",
+      "editing_job_approved": "Όλες οι διαφημίσεις μιας εργασίας εγκρίθηκαν."
     },
     "preferences": {
       "title": "Όχιtification settings",

@@ -296,6 +296,7 @@ export function deliverables(overrides: Partial<EditingDeliverables> = {}): Edit
           {
             id: 'JOBA',
             state: 'editing',
+            round: 0,
             script_number: 1,
             script_removed: false,
             editor: { id: 'ED', name: 'Marco Silva' },
@@ -332,6 +333,7 @@ export function deliverables(overrides: Partial<EditingDeliverables> = {}): Edit
           {
             id: 'JOBB',
             state: 'in_review',
+            round: 0,
             script_number: 2,
             script_removed: false,
             editor: { id: 'ED2', name: 'Sara Ionescu' },
@@ -358,6 +360,8 @@ export function deliverables(overrides: Partial<EditingDeliverables> = {}): Edit
       in_review: 1,
       jobs: 2,
       jobs_in_review: 1,
+      jobs_changes_requested: 0,
+      jobs_approved: 0,
       creators: 2,
     },
     ready_for_client: false,

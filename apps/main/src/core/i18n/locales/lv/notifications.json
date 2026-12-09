@@ -67,7 +67,10 @@
       "editing_answer_posted": "Jūsu aģentūra atbildēja par darbu.",
       "editing_pool_grew": "Jauni montāžas darbi gaida, kad tos paņems.",
       "editing_script_changed": "Viena no jūsu darbiem scenārijs ir mainījies.",
-      "editing_job_submitted": "Montētājs nosūtīja darbu pārskatīšanai."
+      "editing_job_submitted": "Montētājs nosūtīja darbu pārskatīšanai.",
+      "editing_ad_changes_requested": "Vienā no jūsu darbiem lūgtas izmaiņas.",
+      "editing_job_resubmitted": "Montētājs atkārtoti iesniedza darbu pārskatīšanai.",
+      "editing_job_approved": "Visas darba reklāmas ir apstiprinātas."
     },
     "preferences": {
       "title": "Nētification settings",

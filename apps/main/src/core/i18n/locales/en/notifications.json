@@ -67,7 +67,10 @@
       "editing_answer_posted": "Your agency replied on a job.",
       "editing_pool_grew": "New editing jobs are ready to take.",
       "editing_script_changed": "The script of one of your jobs changed.",
-      "editing_job_submitted": "An editor sent a job for review."
+      "editing_job_submitted": "An editor sent a job for review.",
+      "editing_ad_changes_requested": "Changes were asked for on one of your jobs.",
+      "editing_job_resubmitted": "An editor sent a job back for review.",
+      "editing_job_approved": "Every ad of a job is approved."
     },
     "preferences": {
       "title": "Notification settings",

@@ -67,7 +67,10 @@
       "editing_answer_posted": "Din byrå svarade på ett jobb.",
       "editing_pool_grew": "Nya redigeringsjobb är redo att tas.",
       "editing_script_changed": "Manuset till ett av dina jobb har ändrats.",
-      "editing_job_submitted": "En redigerare skickade ett jobb för granskning."
+      "editing_job_submitted": "En redigerare skickade ett jobb för granskning.",
+      "editing_ad_changes_requested": "Ändringar har begärts i ett av dina jobb.",
+      "editing_job_resubmitted": "En redigerare skickade in ett jobb för granskning igen.",
+      "editing_job_approved": "Alla annonser i ett jobb är godkända."
     },
     "preferences": {
       "title": "Aviseringsinställningar",

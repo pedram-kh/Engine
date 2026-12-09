@@ -67,7 +67,10 @@
       "editing_answer_posted": "Agenția ta a răspuns la o lucrare.",
       "editing_pool_grew": "Lucrări noi de montaj așteaptă să fie preluate.",
       "editing_script_changed": "Scenariul uneia dintre lucrările tale s-a schimbat.",
-      "editing_job_submitted": "Un editor a trimis o lucrare spre revizuire."
+      "editing_job_submitted": "Un editor a trimis o lucrare spre revizuire.",
+      "editing_ad_changes_requested": "S-au cerut modificări la una dintre lucrările tale.",
+      "editing_job_resubmitted": "Un editor a retrimis o lucrare spre revizuire.",
+      "editing_job_approved": "Toate reclamele unei lucrări sunt aprobate."
     },
     "preferences": {
       "title": "Setări notificări",

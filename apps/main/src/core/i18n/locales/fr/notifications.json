@@ -67,7 +67,10 @@
       "editing_answer_posted": "Votre agence a répondu sur un travail.",
       "editing_pool_grew": "De nouveaux travaux de montage sont prêts à être pris.",
       "editing_script_changed": "Le script de l’un de vos travaux a changé.",
-      "editing_job_submitted": "Un monteur a envoyé une mission pour relecture."
+      "editing_job_submitted": "Un monteur a envoyé une mission pour relecture.",
+      "editing_ad_changes_requested": "Des modifications ont été demandées sur l’un de vos travaux.",
+      "editing_job_resubmitted": "Un monteur a renvoyé un travail en révision.",
+      "editing_job_approved": "Toutes les publicités d’un travail sont approuvées."
     },
     "preferences": {
       "title": "Paramètres de notification",

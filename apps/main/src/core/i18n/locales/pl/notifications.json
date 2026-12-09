@@ -67,7 +67,10 @@
       "editing_answer_posted": "Twoja agencja odpowiedziała przy zleceniu.",
       "editing_pool_grew": "Nowe zlecenia montażu czekają na przyjęcie.",
       "editing_script_changed": "Scenariusz jednego z twoich zleceń się zmienił.",
-      "editing_job_submitted": "Montażysta wysłał zlecenie do przeglądu."
+      "editing_job_submitted": "Montażysta wysłał zlecenie do przeglądu.",
+      "editing_ad_changes_requested": "Poproszono o zmiany w jednym z Twoich zleceń.",
+      "editing_job_resubmitted": "Montażysta ponownie przesłał zlecenie do sprawdzenia.",
+      "editing_job_approved": "Wszystkie reklamy zlecenia są zatwierdzone."
     },
     "preferences": {
       "title": "Ustawienia powiadomień",

@@ -67,7 +67,10 @@
       "editing_answer_posted": "Вашата агенция отговори по задача.",
       "editing_pool_grew": "Нови задачи за монтаж чакат да бъдат поети.",
       "editing_script_changed": "Сценарият на една от вашите задачи се промени.",
-      "editing_job_submitted": "Монтажист изпрати задача за преглед."
+      "editing_job_submitted": "Монтажист изпрати задача за преглед.",
+      "editing_ad_changes_requested": "Поискани са промени по една от вашите задачи.",
+      "editing_job_resubmitted": "Монтажист изпрати задача отново за преглед.",
+      "editing_job_approved": "Всички реклами на една задача са одобрени."
     },
     "preferences": {
       "title": "Неtification settings",

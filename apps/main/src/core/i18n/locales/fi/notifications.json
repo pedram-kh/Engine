@@ -67,7 +67,10 @@
       "editing_answer_posted": "Toimistosi vastasi työhön liittyen.",
       "editing_pool_grew": "Uusia editointitöitä on otettavissa.",
       "editing_script_changed": "Erään työsi käsikirjoitus muuttui.",
-      "editing_job_submitted": "Leikkaaja lähetti työn tarkistettavaksi."
+      "editing_job_submitted": "Leikkaaja lähetti työn tarkistettavaksi.",
+      "editing_ad_changes_requested": "Yhteen töistäsi pyydettiin muutoksia.",
+      "editing_job_resubmitted": "Editoija lähetti työn uudelleen tarkastettavaksi.",
+      "editing_job_approved": "Kaikki työn mainokset on hyväksytty."
     },
     "preferences": {
       "title": "Eitification settings",

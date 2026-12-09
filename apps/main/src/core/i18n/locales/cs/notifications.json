@@ -67,7 +67,10 @@
       "editing_answer_posted": "Vaše agentura odpověděla k zakázce.",
       "editing_pool_grew": "Nové zakázky na střih čekají na převzetí.",
       "editing_script_changed": "Scénář jedné z vašich zakázek se změnil.",
-      "editing_job_submitted": "Střihač odeslal zakázku ke kontrole."
+      "editing_job_submitted": "Střihač odeslal zakázku ke kontrole.",
+      "editing_ad_changes_requested": "U jedné z vašich úloh byly vyžádány změny.",
+      "editing_job_resubmitted": "Střihač znovu odeslal úlohu ke kontrole.",
+      "editing_job_approved": "Všechny reklamy jedné úlohy jsou schváleny."
     },
     "preferences": {
       "title": "Nastavení oznámení",

@@ -67,7 +67,10 @@
       "editing_answer_posted": "Jūsų agentūra atsakė dėl darbo.",
       "editing_pool_grew": "Nauji montavimo darbai laukia, kol bus paimti.",
       "editing_script_changed": "Vieno iš jūsų darbų scenarijus pasikeitė.",
-      "editing_job_submitted": "Montuotojas pateikė darbą peržiūrai."
+      "editing_job_submitted": "Montuotojas pateikė darbą peržiūrai.",
+      "editing_ad_changes_requested": "Viename iš jūsų darbų paprašyta pakeitimų.",
+      "editing_job_resubmitted": "Montuotojas vėl pateikė darbą peržiūrai.",
+      "editing_job_approved": "Visos darbo reklamos patvirtintos."
     },
     "preferences": {
       "title": "Netification settings",
