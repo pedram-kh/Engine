@@ -133,6 +133,24 @@ describe('WaveEditingPage', () => {
     )
   })
 
+  it('PL-7.3: "Review ads" on a job sent for review (every role); none on a job in editing', async () => {
+    vi.mocked(editingApi.jobs).mockResolvedValue([
+      jobRow({ state: 'in_review' }),
+      jobRow({ id: 'EDITING', state: 'editing' }),
+      jobRow({ id: 'CHANGES', state: 'changes_requested' }),
+      jobRow({ id: 'DONE', state: 'approved' }),
+    ])
+    const { wrapper } = await mountEditing(WaveEditingPage, { role: 'agency_staff', path: PATH })
+    const link = wrapper.find('[data-test="wave-editing-review-01JOB00000000000000000000A"]')
+    expect(link.text()).toBe('Review ads')
+    expect(link.attributes('href')).toBe(
+      '/brands/01BRAND000000000000000000A/waves/01WAVE0000000000000000000A/editing/jobs/01JOB00000000000000000000A/review',
+    )
+    expect(wrapper.find('[data-test="wave-editing-review-CHANGES"]').exists()).toBe(true)
+    expect(wrapper.find('[data-test="wave-editing-review-DONE"]').exists()).toBe(true)
+    expect(wrapper.find('[data-test="wave-editing-review-EDITING"]').exists()).toBe(false)
+  })
+
   it('lists the wave jobs with stage, editor (or the pool) and due day', async () => {
     const { wrapper } = await mountEditing(WaveEditingPage, { role: 'agency_manager', path: PATH })
     expect(editingApi.jobs).toHaveBeenCalledWith('AGENCY', 'all', '01WAVE0000000000000000000A')

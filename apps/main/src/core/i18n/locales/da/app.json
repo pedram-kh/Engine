@@ -3471,7 +3471,18 @@
         "uploadNotOpen": "Denne upload er afsluttet. Start den igen.",
         "tooManyUploads": "For mange uploads er åbne på én gang. Afslut eller annullér en først.",
         "adsMissing": "Hver annonce skal have en version, før jobbet kan sendes til gennemgang.",
-        "alreadySubmitted": "Dette job er allerede sendt til gennemgang."
+        "alreadySubmitted": "Dette job er allerede sendt til gennemgang.",
+        "versionChanged": "Imens kom en nyere version. Se den, før du beslutter.",
+        "versionNotCurrent": "Dette er ikke den aktuelle version, så den tager ikke imod nye kommentarer eller beslutninger.",
+        "roundClosed": "Denne revisionsrunde er lukket.",
+        "alreadyDecided": "Der er allerede besluttet om denne annonce.",
+        "changesNeedComment": "Skriv en note, eller efterlad først mindst én kommentar til denne version.",
+        "drawingInvalid": "Denne tegning kan ikke gemmes. Gør den enklere og prøv igen.",
+        "timeOutside": "Det øjeblik ligger uden for videoen.",
+        "adsNotFixed": "Hver annonce, der er sendt tilbage, skal have en ny version, før du indsender igen.",
+        "noOpenRound": "Denne opgave har ingen åben revisionsrunde.",
+        "notInReview": "Denne opgave er ikke til gennemgang.",
+        "invalid": "Noget i anmodningen blev ikke accepteret. Tjek det og prøv igen."
       },
       "agency": {
         "title": "Redigering",
@@ -3601,7 +3612,144 @@
         "close": "Luk",
         "link": "Leverancer",
         "pageTitle": "{wave} — leverancer",
-        "back": "Tilbage til bølgens redigering"
+        "back": "Tilbage til bølgens redigering",
+        "reviewCounts": "{approved} godkendt · {changes} sendt tilbage"
+      },
+      "review": {
+        "title": "Gennemgå annoncer",
+        "back": "Tilbage til bølgens redigering",
+        "approvedOf": "{approved} af {total} annoncer godkendt",
+        "allApproved": "Alle annoncer i denne opgave er godkendt. Afsendelse til kunden kommer i en senere opdatering.",
+        "ads": "Annoncer i denne opgave",
+        "adLabel": "Annonce {n} · Hook {code}",
+        "noAds": "Denne opgave har ingen annoncer endnu.",
+        "open": "Gennemgå annoncer",
+        "openScript": "Gennemgå annoncer · Manuskript {n}",
+        "versions": {
+          "label": "Versioner",
+          "current": "Aktuel",
+          "notCurrent": "Du ser V{v}, som ikke er den aktuelle version. V{current} er aktuel: nye kommentarer og beslutninger hører til der.",
+          "toCurrent": "Vis V{v}"
+        },
+        "player": {
+          "download": "Download",
+          "noVersion": "Der er endnu ikke uploadet en version af denne annonce.",
+          "marker": "Kommentar ved {time}",
+          "scrub": "Position i videoen",
+          "play": "Afspil",
+          "pause": "Pause",
+          "back": "Lidt tilbage",
+          "forward": "Lidt frem",
+          "speed": "Hastighed {speed}×",
+          "fullscreen": "Fuld skærm"
+        },
+        "draw": {
+          "tools": "Tegneværktøjer",
+          "tool": {
+            "pen": "Pen",
+            "arrow": "Pil",
+            "rect": "Rektangel",
+            "ellipse": "Ellipse"
+          },
+          "color": {
+            "red": "Rød",
+            "yellow": "Gul",
+            "green": "Grøn",
+            "blue": "Blå",
+            "white": "Hvid"
+          },
+          "width": "Stregbredde {n}",
+          "undo": "Fortryd",
+          "clear": "Ryd",
+          "count": "{n} af {max} former",
+          "full": "Tegningen er fuld.",
+          "phone": "At tegne på billedet virker på en computer. Her kan du se, kommentere og beslutte."
+        },
+        "composer": {
+          "pinned": "Din kommentar er fæstnet til dette øjeblik.",
+          "pauseFirst": "Sæt videoen på pause for at kommentere et øjeblik.",
+          "label": "Din kommentar",
+          "draw": "Tegn",
+          "drawingCount": "Tegning: {n} former",
+          "send": "Kommentér"
+        },
+        "comments": {
+          "all": "Kommentarer",
+          "filter": "Vis kommentarer",
+          "filters": {
+            "all": "Alle {n}",
+            "open": "Åbne {n}",
+            "done": "Færdige {n}"
+          },
+          "none": "Ingen kommentarer til denne version endnu.",
+          "noneHere": "Ingen kommentarer passer til filteret.",
+          "tick": "Markér kommentaren ved {time} som færdig",
+          "doneByEditor": "Markeret som færdig af redigereren",
+          "jump": "Gå til {time}",
+          "editorTag": "Redigerer",
+          "drawing": "Tegning",
+          "removed": "Kommentar fjernet",
+          "editLabel": "Redigér din kommentar",
+          "save": "Gem",
+          "cancel": "Annullér",
+          "edited": "(redigeret)",
+          "edit": "Redigér",
+          "remove": "Fjern",
+          "removeAsk": "Fjern denne kommentar?",
+          "removeYes": "Fjern"
+        },
+        "decision": {
+          "title": "Din beslutning om denne annonce",
+          "versionChanged": "En nyere version kom, mens du kiggede. Den vises nu: beslut om den.",
+          "approvedBy": "V{v} godkendt af {name} den {day}. Annoncen er låst.",
+          "approved": "Godkendt. Annoncen er låst.",
+          "hookChanged": "Tilbage til gennemgang: hookets tekst blev ændret efter godkendelsen. Tjek at klippet stadig passer.",
+          "changesBy": "Ændringer bedt om på V{v} af {name} den {day}.",
+          "approve": "Godkend",
+          "askChanges": "Bed om ændringer",
+          "onlyCurrent": "Der besluttes om den aktuelle version.",
+          "waitingEditor": "Venter på redigererens næste version.",
+          "notNow": "Der kan ikke besluttes om denne annonce lige nu.",
+          "dialogTitle": "Bed om ændringer",
+          "noteLabel": "Note til redigereren",
+          "noteOptional": "Noten må være tom: denne version har {n} kommentarer til redigereren.",
+          "noteNeeded": "Skriv en note: denne version har ingen kommentarer, så redigereren skal vide, hvad der skal ændres.",
+          "send": "Send til redigereren"
+        },
+        "tabs": {
+          "comments": "Kommentarer {n}",
+          "script": "Manuskript",
+          "details": "Detaljer"
+        },
+        "script": {
+          "language": "Sprog",
+          "both": "Begge",
+          "none": "Manuskriptet er ikke tilgængeligt.",
+          "hook": "Hook {code}",
+          "line": "Linje {n}",
+          "cta": "Linje {n} · opfordring til handling",
+          "missing": "Ingen tekst på dette sprog."
+        },
+        "details": {
+          "ad": "Annonce",
+          "version": "Version",
+          "uploaded": "Uploadet",
+          "file": "Fil",
+          "format": "Format",
+          "length": "Længde",
+          "size": "Størrelse",
+          "creative": "Kreativ",
+          "creator": "Creator",
+          "market": "Marked",
+          "hook": "Hook",
+          "versions": "Versioner",
+          "comments": "{n} kommentarer",
+          "decisions": "Beslutninger",
+          "decision": {
+            "approved": "V{v} godkendt af {name}",
+            "changes_requested": "Ændringer bedt om på V{v} af {name}"
+          }
+        }
       }
     }
   },

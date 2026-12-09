@@ -6,14 +6,15 @@
  */
 import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { useRoute, useRouter } from 'vue-router'
-import type { EditingDeliverables } from '@catalyst/api-client'
+import { useRoute, useRouter, type RouteLocationRaw } from 'vue-router'
+import type { EditingDeliverableJob, EditingDeliverables } from '@catalyst/api-client'
 
 import { useAgencyStore } from '@/core/stores/useAgencyStore'
 import AgencyPageHeader from '@/modules/agency/components/AgencyPageHeader.vue'
 import { useAuthStore } from '@/modules/auth/stores/useAuthStore'
 import DeliverablesView from '@/modules/editing/components/DeliverablesView.vue'
 import { editingApi } from '@/modules/editing/api/editing.api'
+import { reviewable } from '@/modules/editing/jobView'
 
 const { t } = useI18n()
 const route = useRoute()
@@ -37,6 +38,18 @@ async function load(): Promise<void> {
     state.value = 'ready'
   } catch {
     state.value = 'error'
+  }
+}
+
+/** PL-7.3: "Review ads" for a job that was sent for review. */
+function reviewLink(job: EditingDeliverableJob): { to: RouteLocationRaw; label: string } | null {
+  if (!reviewable(job.state)) return null
+  return {
+    to: {
+      name: 'waves.editing.review',
+      params: { ulid: brandUlid, waveUlid, jobUlid: job.id },
+    },
+    label: t('app.editing.review.open'),
   }
 }
 
@@ -89,6 +102,7 @@ onMounted(async () => {
         v-else-if="data && agencyStore.currentAgencyId"
         :agency-id="agencyStore.currentAgencyId"
         :data="data"
+        :job-link="reviewLink"
       />
     </div>
   </div>

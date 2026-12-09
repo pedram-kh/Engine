@@ -28,6 +28,18 @@ export const EDITING_ERROR_KEYS: Readonly<Record<string, string>> = {
   'editing.too_many_open_uploads': 'app.editing.errors.tooManyUploads',
   'editing.ads_missing': 'app.editing.errors.adsMissing',
   'editing.already_submitted': 'app.editing.errors.alreadySubmitted',
+  // PL-7.3 — the review player and the revision round.
+  'editing.version_changed': 'app.editing.errors.versionChanged',
+  'editing.version_not_current': 'app.editing.errors.versionNotCurrent',
+  'editing.round_closed': 'app.editing.errors.roundClosed',
+  'editing.already_decided': 'app.editing.errors.alreadyDecided',
+  'editing.changes_need_comment': 'app.editing.errors.changesNeedComment',
+  'editing.drawing_invalid': 'app.editing.errors.drawingInvalid',
+  'editing.time_outside': 'app.editing.errors.timeOutside',
+  'editing.ads_not_fixed': 'app.editing.errors.adsNotFixed',
+  'editing.no_open_round': 'app.editing.errors.noOpenRound',
+  'editing.not_in_review': 'app.editing.errors.notInReview',
+  'editing.invalid': 'app.editing.errors.invalid',
   not_found: 'app.editing.errors.notFound',
 }
 

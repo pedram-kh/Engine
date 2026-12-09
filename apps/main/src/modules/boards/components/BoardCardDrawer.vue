@@ -66,6 +66,8 @@ import CampaignFilesStrip from '@/modules/campaigns/components/CampaignFilesStri
 import { WAVE_MOVE_REASON_KEYS } from '../historyReasons'
 import FootageReviewDialog from '@/modules/strategy/components/FootageReviewDialog.vue'
 import WaveHandoffDetail from './WaveHandoffDetail.vue'
+import BoardReviewAdsLink from '@/modules/editing/components/BoardReviewAdsLink.vue'
+import { useAuthStore } from '@/modules/auth/stores/useAuthStore'
 import DraftReviewPanel from '@/modules/campaigns/components/DraftReviewPanel.vue'
 import EditOfferDialog from '@/modules/campaigns/components/EditOfferDialog.vue'
 import { useCampaignFiles } from '@/modules/campaigns/composables/useCampaignFiles'
@@ -278,6 +280,13 @@ const reviewScope = computed(() => ({
 }))
 const reviewTarget = computed(() =>
   waveNode.value?.review ? { id: waveNode.value.review.slot, name: chatTitle.value } : null,
+)
+// PL-7.3: "Review ads" for this creator's editing jobs, only with `features.editing` (zero-or-one list: off, no node and no request).
+const authStore = useAuthStore()
+const reviewAdsItems = computed(() =>
+  waveNode.value?.review && authStore.user?.attributes.features?.editing === true
+    ? [waveNode.value.review]
+    : [],
 )
 async function onFootageChanged(): Promise<void> {
   await loadDrawer(false)
@@ -581,6 +590,14 @@ function onDraftReviewed(): void {
                 :wave-status="waveNode!.wave_status"
                 :handoff="waveNode!.handoff"
                 @review="reviewOpen = true"
+              />
+              <BoardReviewAdsLink
+                v-for="r in reviewAdsItems"
+                :key="`review-ads-${r.slot}`"
+                :agency-id="agencyId"
+                :brand-id="r.brand"
+                :wave-id="r.wave"
+                :creator-slot="r.slot"
               />
               <FootageReviewDialog
                 v-for="n in reviewItems"

@@ -3471,7 +3471,18 @@
         "uploadNotOpen": "Ez a feltöltés véget ért. Indítsd újra.",
         "tooManyUploads": "Túl sok feltöltés van egyszerre nyitva. Előbb fejezz be vagy szakíts meg egyet.",
         "adsMissing": "Minden hirdetéshez kell egy verzió, mielőtt a munka elküldhető ellenőrzésre.",
-        "alreadySubmitted": "Ezt a munkát már elküldték ellenőrzésre."
+        "alreadySubmitted": "Ezt a munkát már elküldték ellenőrzésre.",
+        "versionChanged": "Közben újabb verzió érkezett. Nézd meg, mielőtt döntesz.",
+        "versionNotCurrent": "Ez nem az aktuális verzió, ezért nem fogad új megjegyzést vagy döntést.",
+        "roundClosed": "Ez a javítási kör lezárult.",
+        "alreadyDecided": "Erről a hirdetésről már döntöttek.",
+        "changesNeedComment": "Írj megjegyzést a vágónak, vagy előbb hagyj legalább egy megjegyzést ennél a verziónál.",
+        "drawingInvalid": "Ez a rajz nem menthető. Egyszerűsítsd, és próbáld újra.",
+        "timeOutside": "Ez a pillanat a videón kívül esik.",
+        "adsNotFixed": "Minden visszaküldött hirdetéshez új verzió kell, mielőtt újra beküldöd.",
+        "noOpenRound": "Ennek a munkának nincs nyitott javítási köre.",
+        "notInReview": "Ez a munka nincs ellenőrzés alatt.",
+        "invalid": "A kérés valamelyik része nem lett elfogadva. Ellenőrizd, és próbáld újra."
       },
       "agency": {
         "title": "Vágás",
@@ -3601,7 +3612,144 @@
         "close": "Bezárás",
         "link": "Leadandók",
         "pageTitle": "{wave} — leadandók",
-        "back": "Vissza a hullám vágásához"
+        "back": "Vissza a hullám vágásához",
+        "reviewCounts": "{approved} jóváhagyva · {changes} visszaküldve"
+      },
+      "review": {
+        "title": "Hirdetések ellenőrzése",
+        "back": "Vissza a hullám vágásához",
+        "approvedOf": "{approved} / {total} hirdetés jóváhagyva",
+        "allApproved": "A munka minden hirdetése jóvá van hagyva. Az ügyfélnek küldés egy későbbi frissítésben érkezik.",
+        "ads": "A munka hirdetései",
+        "adLabel": "{n}. hirdetés · Kezdő hívószöveg: {code}",
+        "noAds": "Ennek a munkának még nincsenek hirdetései.",
+        "open": "Hirdetések ellenőrzése",
+        "openScript": "Hirdetések ellenőrzése · {n}. forgatókönyv",
+        "versions": {
+          "label": "Verziók",
+          "current": "Aktuális",
+          "notCurrent": "A V{v} verziót nézed, ez nem az aktuális. Az aktuális a V{current}: az új megjegyzések és döntések oda kerülnek.",
+          "toCurrent": "V{v} megjelenítése"
+        },
+        "player": {
+          "download": "Letöltés",
+          "noVersion": "Ehhez a hirdetéshez még nem töltöttek fel verziót.",
+          "marker": "Megjegyzés itt: {time}",
+          "scrub": "Pozíció a videóban",
+          "play": "Lejátszás",
+          "pause": "Szünet",
+          "back": "Kicsit vissza",
+          "forward": "Kicsit előre",
+          "speed": "Sebesség {speed}×",
+          "fullscreen": "Teljes képernyő"
+        },
+        "draw": {
+          "tools": "Rajzeszközök",
+          "tool": {
+            "pen": "Toll",
+            "arrow": "Nyíl",
+            "rect": "Téglalap",
+            "ellipse": "Ellipszis"
+          },
+          "color": {
+            "red": "Piros",
+            "yellow": "Sárga",
+            "green": "Zöld",
+            "blue": "Kék",
+            "white": "Fehér"
+          },
+          "width": "Vonalvastagság {n}",
+          "undo": "Visszavonás",
+          "clear": "Törlés",
+          "count": "{n} / {max} alakzat",
+          "full": "A rajz megtelt.",
+          "phone": "A képre rajzolás számítógépen működik. Itt nézhetsz, megjegyzést írhatsz és dönthetsz."
+        },
+        "composer": {
+          "pinned": "A megjegyzésed ehhez a pillanathoz van rögzítve.",
+          "pauseFirst": "Állítsd meg a videót, hogy egy pillanathoz megjegyzést írj.",
+          "label": "A megjegyzésed",
+          "draw": "Rajzolás",
+          "drawingCount": "Rajz: {n} alakzat",
+          "send": "Megjegyzés"
+        },
+        "comments": {
+          "all": "Megjegyzések",
+          "filter": "Megjegyzések megjelenítése",
+          "filters": {
+            "all": "Mind {n}",
+            "open": "Nyitott {n}",
+            "done": "Kész {n}"
+          },
+          "none": "Ehhez a verzióhoz még nincs megjegyzés.",
+          "noneHere": "Egy megjegyzés sem felel meg a szűrőnek.",
+          "tick": "A(z) {time} megjegyzés megjelölése késznek",
+          "doneByEditor": "A vágó késznek jelölte",
+          "jump": "Ugrás ide: {time}",
+          "editorTag": "Vágó",
+          "drawing": "Rajz",
+          "removed": "Megjegyzés eltávolítva",
+          "editLabel": "Megjegyzés szerkesztése",
+          "save": "Mentés",
+          "cancel": "Mégse",
+          "edited": "(szerkesztve)",
+          "edit": "Szerkesztés",
+          "remove": "Eltávolítás",
+          "removeAsk": "Eltávolítod ezt a megjegyzést?",
+          "removeYes": "Eltávolítás"
+        },
+        "decision": {
+          "title": "A döntésed erről a hirdetésről",
+          "versionChanged": "Amíg nézted, újabb verzió érkezett. Most ez látszik: erről dönts.",
+          "approvedBy": "V{v} jóváhagyva, jóváhagyó: {name}, {day}. A hirdetés zárolva.",
+          "approved": "Jóváhagyva. A hirdetés zárolva.",
+          "hookChanged": "Ismét ellenőrzés alatt: a kezdő hívószöveg szövege a jóváhagyás után megváltozott. Nézd meg, hogy a vágás még illik-e.",
+          "changesBy": "Módosítást kért a V{v} verzióhoz: {name}, {day}.",
+          "approve": "Jóváhagyás",
+          "askChanges": "Módosítás kérése",
+          "onlyCurrent": "A döntés az aktuális verzióról szól.",
+          "waitingEditor": "A vágó következő verziójára vár.",
+          "notNow": "Erről a hirdetésről most nem lehet dönteni.",
+          "dialogTitle": "Módosítás kérése",
+          "noteLabel": "Megjegyzés a vágónak",
+          "noteOptional": "A megjegyzés üresen maradhat: ennek a verziónak {n} megjegyzése van a vágónak.",
+          "noteNeeded": "Írj megjegyzést: ennek a verziónak nincs megjegyzése, így a vágónak tudnia kell, mit módosítson.",
+          "send": "Küldés a vágónak"
+        },
+        "tabs": {
+          "comments": "Megjegyzések {n}",
+          "script": "Forgatókönyv",
+          "details": "Részletek"
+        },
+        "script": {
+          "language": "Nyelv",
+          "both": "Mindkettő",
+          "none": "A forgatókönyv nem érhető el.",
+          "hook": "Kezdő hívószöveg: {code}",
+          "line": "{n}. sor",
+          "cta": "{n}. sor · cselekvésre ösztönzés",
+          "missing": "Ezen a nyelven nincs szöveg."
+        },
+        "details": {
+          "ad": "Hirdetés",
+          "version": "Verzió",
+          "uploaded": "Feltöltve",
+          "file": "Fájl",
+          "format": "Formátum",
+          "length": "Hossz",
+          "size": "Méret",
+          "creative": "Kreatív",
+          "creator": "Alkotó",
+          "market": "Piac",
+          "hook": "Kezdő hívószöveg",
+          "versions": "Verziók",
+          "comments": "{n} megjegyzés",
+          "decisions": "Döntések",
+          "decision": {
+            "approved": "V{v} jóváhagyva, jóváhagyó: {name}",
+            "changes_requested": "Módosítást kért a V{v} verzióhoz: {name}"
+          }
+        }
       }
     }
   },

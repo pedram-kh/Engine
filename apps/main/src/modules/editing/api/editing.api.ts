@@ -10,7 +10,10 @@ import type {
   EditingAdUploadResume,
   EditingAdUploadStart,
   EditingAdVersionDone,
+  EditingComment,
+  EditingCommentCreated,
   EditingDeliverables,
+  EditingDrawing,
   EditingJob,
   EditingJobCounts,
   EditingJobRow,
@@ -18,8 +21,11 @@ import type {
   EditingKitUploadStart,
   EditingLink,
   EditingMessage,
+  EditingReview,
+  EditingRevisions,
   EditingSpec,
   EditingSpecPayload,
+  EditingVersionComments,
 } from '@catalyst/api-client'
 import { http } from '@/core/api'
 
@@ -285,6 +291,84 @@ export const editingApi = {
   deliverables(agencyId: string, waveId: string): Promise<EditingDeliverables> {
     return data(
       http.get<Data<EditingDeliverables>>(`${base(agencyId)}/waves/${waveId}/deliverables`),
+    )
+  },
+
+  // PL-7.3 — the review player and the revision round.
+
+  /** The job's ads with their versions, decisions and the comments of the current version (or of `version`, for its ad). */
+  review(agencyId: string, jobId: string, version?: string): Promise<EditingReview> {
+    const q = version === undefined ? '' : `?version=${encodeURIComponent(version)}`
+    return data(http.get<Data<EditingReview>>(`${base(agencyId)}/jobs/${jobId}/review${q}`))
+  },
+
+  revisions(agencyId: string, jobId: string): Promise<EditingRevisions> {
+    return data(http.get<Data<EditingRevisions>>(`${base(agencyId)}/jobs/${jobId}/revisions`))
+  },
+
+  resubmit(agencyId: string, jobId: string): Promise<EditingRevisions> {
+    return data(http.post<Data<EditingRevisions>>(`${base(agencyId)}/jobs/${jobId}/resubmit`, {}))
+  },
+
+  versionComments(agencyId: string, versionId: string): Promise<EditingVersionComments> {
+    return data(
+      http.get<Data<EditingVersionComments>>(`${base(agencyId)}/versions/${versionId}/comments`),
+    )
+  },
+
+  addComment(
+    agencyId: string,
+    versionId: string,
+    payload: { at_ms: number; body: string; drawing: EditingDrawing | null; request_id: string },
+  ): Promise<EditingCommentCreated> {
+    return data(
+      http.post<Data<EditingCommentCreated>>(
+        `${base(agencyId)}/versions/${versionId}/comments`,
+        payload,
+      ),
+    )
+  },
+
+  editComment(
+    agencyId: string,
+    commentId: string,
+    payload: { body: string; drawing: EditingDrawing | null },
+  ): Promise<EditingComment> {
+    return data(
+      http.patch<Data<EditingComment>>(`${base(agencyId)}/comments/${commentId}`, payload),
+    )
+  },
+
+  removeComment(agencyId: string, commentId: string): Promise<unknown> {
+    return http.delete(`${base(agencyId)}/comments/${commentId}`)
+  },
+
+  tick(agencyId: string, commentId: string, done: boolean): Promise<EditingComment> {
+    const url = `${base(agencyId)}/comments/${commentId}/done`
+    return data(
+      done ? http.post<Data<EditingComment>>(url, {}) : http.delete<Data<EditingComment>>(url),
+    )
+  },
+
+  approve(agencyId: string, adId: string, versionId: string): Promise<EditingReview> {
+    return data(
+      http.post<Data<EditingReview>>(`${base(agencyId)}/ads/${adId}/approve`, {
+        version: versionId,
+      }),
+    )
+  },
+
+  askForChanges(
+    agencyId: string,
+    adId: string,
+    versionId: string,
+    note: string | null,
+  ): Promise<EditingReview> {
+    return data(
+      http.post<Data<EditingReview>>(`${base(agencyId)}/ads/${adId}/changes`, {
+        version: versionId,
+        note,
+      }),
     )
   },
 }

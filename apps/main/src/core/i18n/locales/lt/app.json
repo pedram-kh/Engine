@@ -3471,7 +3471,18 @@
         "uploadNotOpen": "Šis įkėlimas baigėsi. Pradėkite jį iš naujo.",
         "tooManyUploads": "Vienu metu atidaryta per daug įkėlimų. Pirmiausia užbaikite arba atšaukite vieną iš jų.",
         "adsMissing": "Prieš siunčiant užduotį peržiūrai, kiekviena reklama turi turėti versiją.",
-        "alreadySubmitted": "Ši užduotis jau išsiųsta peržiūrai."
+        "alreadySubmitted": "Ši užduotis jau išsiųsta peržiūrai.",
+        "versionChanged": "Tuo metu atėjo naujesnė versija. Peržiūrėkite ją prieš spręsdami.",
+        "versionNotCurrent": "Tai nėra dabartinė versija, todėl ji nepriima naujų komentarų ar sprendimų.",
+        "roundClosed": "Šis taisymų ratas uždarytas.",
+        "alreadyDecided": "Dėl šios reklamos jau nuspręsta.",
+        "changesNeedComment": "Parašykite pastabą arba pirmiausia palikite bent vieną komentarą šiai versijai.",
+        "drawingInvalid": "Šio piešinio išsaugoti negalima. Supaprastinkite jį ir bandykite dar kartą.",
+        "timeOutside": "Ta akimirka yra už vaizdo įrašo ribų.",
+        "adsNotFixed": "Kiekvienai grąžintai reklamai reikia naujos versijos, prieš pateikiant iš naujo.",
+        "noOpenRound": "Šis darbas neturi atviro taisymų rato.",
+        "notInReview": "Šis darbas nėra peržiūrimas.",
+        "invalid": "Kažkas šioje užklausoje nebuvo priimta. Patikrinkite ir bandykite dar kartą."
       },
       "agency": {
         "title": "Montavimas",
@@ -3601,7 +3612,144 @@
         "close": "Uždaryti",
         "link": "Pateikiami darbai",
         "pageTitle": "{wave} — pateikiami darbai",
-        "back": "Atgal į bangos montavimą"
+        "back": "Atgal į bangos montavimą",
+        "reviewCounts": "{approved} patvirtinta · {changes} grąžinta"
+      },
+      "review": {
+        "title": "Peržiūrėti reklamas",
+        "back": "Atgal į bangos montavimą",
+        "approvedOf": "Patvirtinta {approved} iš {total} reklamų",
+        "allApproved": "Visos šio darbo reklamos patvirtintos. Siuntimas klientui bus vėlesniame atnaujinime.",
+        "ads": "Šio darbo reklamos",
+        "adLabel": "Reklama {n} · Hook {code}",
+        "noAds": "Šis darbas dar neturi reklamų.",
+        "open": "Peržiūrėti reklamas",
+        "openScript": "Peržiūrėti reklamas · Scenarijus {n}",
+        "versions": {
+          "label": "Versijos",
+          "current": "Dabartinė",
+          "notCurrent": "Žiūrite V{v}, kuri nėra dabartinė versija. Dabartinė yra V{current}: nauji komentarai ir sprendimai pateikiami ten.",
+          "toCurrent": "Rodyti V{v}"
+        },
+        "player": {
+          "download": "Atsisiųsti",
+          "noVersion": "Šiai reklamai dar neįkelta jokia versija.",
+          "marker": "Komentaras ties {time}",
+          "scrub": "Vieta vaizdo įraše",
+          "play": "Leisti",
+          "pause": "Pristabdyti",
+          "back": "Šiek tiek atgal",
+          "forward": "Šiek tiek pirmyn",
+          "speed": "Greitis {speed}×",
+          "fullscreen": "Visas ekranas"
+        },
+        "draw": {
+          "tools": "Piešimo įrankiai",
+          "tool": {
+            "pen": "Rašiklis",
+            "arrow": "Rodyklė",
+            "rect": "Stačiakampis",
+            "ellipse": "Elipsė"
+          },
+          "color": {
+            "red": "Raudona",
+            "yellow": "Geltona",
+            "green": "Žalia",
+            "blue": "Mėlyna",
+            "white": "Balta"
+          },
+          "width": "Linijos storis {n}",
+          "undo": "Anuliuoti",
+          "clear": "Išvalyti",
+          "count": "{n} iš {max} figūrų",
+          "full": "Piešinys pilnas.",
+          "phone": "Piešti ant vaizdo galima kompiuteryje. Čia galite žiūrėti, komentuoti ir spręsti."
+        },
+        "composer": {
+          "pinned": "Jūsų komentaras prisegtas prie šios akimirkos.",
+          "pauseFirst": "Pristabdykite vaizdo įrašą, kad pakomentuotumėte akimirką.",
+          "label": "Jūsų komentaras",
+          "draw": "Piešti",
+          "drawingCount": "Piešinys: {n} figūros",
+          "send": "Komentuoti"
+        },
+        "comments": {
+          "all": "Komentarai",
+          "filter": "Rodyti komentarus",
+          "filters": {
+            "all": "Visi {n}",
+            "open": "Atviri {n}",
+            "done": "Atlikti {n}"
+          },
+          "none": "Šiai versijai dar nėra komentarų.",
+          "noneHere": "Šiam filtrui neatitinka joks komentaras.",
+          "tick": "Pažymėti komentarą ties {time} kaip atliktą",
+          "doneByEditor": "Montuotojas pažymėjo kaip atliktą",
+          "jump": "Eiti į {time}",
+          "editorTag": "Montuotojas",
+          "drawing": "Piešinys",
+          "removed": "Komentaras pašalintas",
+          "editLabel": "Redaguoti savo komentarą",
+          "save": "Išsaugoti",
+          "cancel": "Atšaukti",
+          "edited": "(redaguota)",
+          "edit": "Redaguoti",
+          "remove": "Pašalinti",
+          "removeAsk": "Pašalinti šį komentarą?",
+          "removeYes": "Pašalinti"
+        },
+        "decision": {
+          "title": "Jūsų sprendimas dėl šios reklamos",
+          "versionChanged": "Kol žiūrėjote, atėjo naujesnė versija. Ji dabar rodoma: spręskite dėl jos.",
+          "approvedBy": "V{v} patvirtino {name} {day}. Reklama užrakinta.",
+          "approved": "Patvirtinta. Reklama užrakinta.",
+          "hookChanged": "Vėl peržiūrima: hook tekstas pasikeitė po patvirtinimo. Patikrinkite, ar montažas vis dar atitinka.",
+          "changesBy": "Pakeitimų V{v} paprašė {name} {day}.",
+          "approve": "Patvirtinti",
+          "askChanges": "Prašyti pakeitimų",
+          "onlyCurrent": "Sprendžiama dėl dabartinės versijos.",
+          "waitingEditor": "Laukiama kitos montuotojo versijos.",
+          "notNow": "Dėl šios reklamos dabar negalima priimti sprendimo.",
+          "dialogTitle": "Prašyti pakeitimų",
+          "noteLabel": "Pastaba montuotojui",
+          "noteOptional": "Pastaba gali likti tuščia: ši versija turi {n} komentarų montuotojui.",
+          "noteNeeded": "Parašykite pastabą: ši versija neturi komentarų, todėl montuotojas turi žinoti, ką keisti.",
+          "send": "Siųsti montuotojui"
+        },
+        "tabs": {
+          "comments": "Komentarai {n}",
+          "script": "Scenarijus",
+          "details": "Išsami informacija"
+        },
+        "script": {
+          "language": "Kalba",
+          "both": "Abi",
+          "none": "Scenarijus nepasiekiamas.",
+          "hook": "Hook {code}",
+          "line": "Eilutė {n}",
+          "cta": "Eilutė {n} · raginimas veikti",
+          "missing": "Šia kalba teksto nėra."
+        },
+        "details": {
+          "ad": "Reklama",
+          "version": "Versija",
+          "uploaded": "Įkelta",
+          "file": "Failas",
+          "format": "Formatas",
+          "length": "Trukmė",
+          "size": "Dydis",
+          "creative": "Kūrybinis turinys",
+          "creator": "Kūrėjas",
+          "market": "Rinka",
+          "hook": "Hook",
+          "versions": "Versijos",
+          "comments": "Komentarų: {n}",
+          "decisions": "Sprendimai",
+          "decision": {
+            "approved": "V{v} patvirtino {name}",
+            "changes_requested": "Pakeitimų V{v} paprašė {name}"
+          }
+        }
       }
     }
   },

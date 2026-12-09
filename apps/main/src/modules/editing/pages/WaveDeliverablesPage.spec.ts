@@ -161,7 +161,8 @@ describe('WaveDeliverablesPage', () => {
   })
 
   it.each(['agency_admin', 'agency_manager', 'agency_staff'] as const)(
-    '%s: read only, the only buttons are back, Play and Download',
+    // PL-7.3: plus the link to a job's review page (a link: it writes nothing).
+    '%s: read only, the only buttons are back, Play, Download and Review ads',
     async (role) => {
       const { wrapper } = await mountEditing(WaveDeliverablesPage, { role, path: PATH })
       const tests = wrapper
@@ -171,11 +172,24 @@ describe('WaveDeliverablesPage', () => {
       expect(tests.length).toBeGreaterThan(0)
       for (const t of tests) {
         expect(t, role).toMatch(
-          /^(wave-deliverables-back|deliverables-play-|deliverables-download-)/,
+          /^(wave-deliverables-back|deliverables-play-|deliverables-download-|deliverables-job-link-)/,
         )
       }
     },
   )
+
+  it('PL-7.3: "Review ads" on a job sent for review; none on a job still in editing', async () => {
+    const { wrapper } = await mountEditing(WaveDeliverablesPage, {
+      role: 'agency_staff',
+      path: PATH,
+    })
+    const link = wrapper.find('[data-test="deliverables-job-link-JOBB"]')
+    expect(link.text()).toBe('Review ads')
+    expect(link.attributes('href')).toBe(
+      '/brands/01BRAND000000000000000000A/waves/01WAVE0000000000000000000A/editing/jobs/JOBB/review',
+    )
+    expect(wrapper.find('[data-test="deliverables-job-link-JOBA"]').exists()).toBe(false)
+  })
 
   it('flag off: leaves for the wave before any editing request and draws nothing', async () => {
     const { router, wrapper } = await mountEditing(WaveDeliverablesPage, {

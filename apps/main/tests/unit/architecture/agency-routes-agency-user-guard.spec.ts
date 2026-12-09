@@ -125,14 +125,17 @@ describe('agency-shell routes — requireAgencyUser guard registration (Sprint 6
       'waves.detail',
       // PL-7.1 (R4): the wave's Editing tab.
       'waves.editing',
+      // PL-7.3: the review of one job.
+      'waves.editing.review',
     ])
   })
 
   it('PL-7.1: every agency-shell route carries requireAgencyMember, after requireAgencyUser', async () => {
     const routes = await parseRoutes()
     const agencyShell = routes.filter((r) => r.layout === 'agency')
-    // 35 at Part 1; 36 with the wave's Editing tab (`waves.editing`, Part 2); 37 with its deliverables (PL-7.2).
-    expect(agencyShell.length).toBe(37)
+    // 35 at Part 1; 36 with the wave's Editing tab (`waves.editing`, Part 2); 37 with its deliverables (PL-7.2);
+    // 38 with the review of one job (PL-7.3, `waves.editing.review`).
+    expect(agencyShell.length).toBe(38)
 
     for (const r of agencyShell) {
       const agencyUserIdx = r.guards.indexOf('requireAgencyUser')

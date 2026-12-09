@@ -3471,7 +3471,18 @@
         "uploadNotOpen": "See üleslaadimine on lõppenud. Alusta uuesti.",
         "tooManyUploads": "Korraga on avatud liiga palju üleslaadimisi. Lõpeta või tühista esmalt mõni.",
         "adsMissing": "Iga reklaam vajab versiooni, enne kui töö saab ülevaatusele saata.",
-        "alreadySubmitted": "See töö on juba ülevaatusele saadetud."
+        "alreadySubmitted": "See töö on juba ülevaatusele saadetud.",
+        "versionChanged": "Vahepeal saabus uuem versioon. Vaata see enne otsustamist üle.",
+        "versionNotCurrent": "See pole praegune versioon, seega ei võta see vastu uusi kommentaare ega otsuseid.",
+        "roundClosed": "See parandusvoor on suletud.",
+        "alreadyDecided": "Selle reklaami kohta on juba otsustatud.",
+        "changesNeedComment": "Kirjuta märkus või jäta enne vähemalt üks kommentaar selle versiooni kohta.",
+        "drawingInvalid": "Seda joonistust ei saa salvestada. Tee see lihtsamaks ja proovi uuesti.",
+        "timeOutside": "See hetk on väljaspool videot.",
+        "adsNotFixed": "Iga tagasi saadetud reklaam vajab enne uuesti esitamist uut versiooni.",
+        "noOpenRound": "Sellel tööl pole avatud parandusvooru.",
+        "notInReview": "See töö pole ülevaatusel.",
+        "invalid": "Midagi selles päringus ei aktsepteeritud. Kontrolli ja proovi uuesti."
       },
       "agency": {
         "title": "Monteerimine",
@@ -3601,7 +3612,144 @@
         "close": "Sulge",
         "link": "Üleantavad tööd",
         "pageTitle": "{wave} — üleantavad tööd",
-        "back": "Tagasi laine montaaži juurde"
+        "back": "Tagasi laine montaaži juurde",
+        "reviewCounts": "{approved} kinnitatud · {changes} tagasi saadetud"
+      },
+      "review": {
+        "title": "Vaata reklaamid üle",
+        "back": "Tagasi laine monteerimisse",
+        "approvedOf": "Kinnitatud {approved} reklaami {total}-st",
+        "allApproved": "Kõik selle töö reklaamid on kinnitatud. Kliendile saatmine tuleb hilisemas uuenduses.",
+        "ads": "Selle töö reklaamid",
+        "adLabel": "Reklaam {n} · Haakelause {code}",
+        "noAds": "Sellel tööl pole veel reklaame.",
+        "open": "Vaata reklaamid üle",
+        "openScript": "Vaata reklaamid üle · Stsenaarium {n}",
+        "versions": {
+          "label": "Versioonid",
+          "current": "Praegune",
+          "notCurrent": "Sa vaatad V{v}, mis pole praegune versioon. Praegune on V{current}: uued kommentaarid ja otsused käivad sinna.",
+          "toCurrent": "Näita V{v}"
+        },
+        "player": {
+          "download": "Laadi alla",
+          "noVersion": "Selle reklaami jaoks pole veel ühtegi versiooni üles laaditud.",
+          "marker": "Kommentaar kohal {time}",
+          "scrub": "Asukoht videos",
+          "play": "Esita",
+          "pause": "Paus",
+          "back": "Natuke tagasi",
+          "forward": "Natuke edasi",
+          "speed": "Kiirus {speed}×",
+          "fullscreen": "Täisekraan"
+        },
+        "draw": {
+          "tools": "Joonistustööriistad",
+          "tool": {
+            "pen": "Pliiats",
+            "arrow": "Nool",
+            "rect": "Ristkülik",
+            "ellipse": "Ellips"
+          },
+          "color": {
+            "red": "Punane",
+            "yellow": "Kollane",
+            "green": "Roheline",
+            "blue": "Sinine",
+            "white": "Valge"
+          },
+          "width": "Joone laius {n}",
+          "undo": "Võta tagasi",
+          "clear": "Tühjenda",
+          "count": "{n} kujundit {max}-st",
+          "full": "Joonistus on täis.",
+          "phone": "Pildile joonistamine töötab arvutis. Siin saad vaadata, kommenteerida ja otsustada."
+        },
+        "composer": {
+          "pinned": "Sinu kommentaar on kinnitatud sellele hetkele.",
+          "pauseFirst": "Peata video, et hetke kommenteerida.",
+          "label": "Sinu kommentaar",
+          "draw": "Joonista",
+          "drawingCount": "Joonistus: {n} kujundit",
+          "send": "Kommenteeri"
+        },
+        "comments": {
+          "all": "Kommentaarid",
+          "filter": "Näita kommentaare",
+          "filters": {
+            "all": "Kõik {n}",
+            "open": "Avatud {n}",
+            "done": "Tehtud {n}"
+          },
+          "none": "Selle versiooni kohta pole veel kommentaare.",
+          "noneHere": "Ükski kommentaar ei vasta filtrile.",
+          "tick": "Märgi kommentaar kohal {time} tehtuks",
+          "doneByEditor": "Monteerija märkis tehtuks",
+          "jump": "Mine kohale {time}",
+          "editorTag": "Monteerija",
+          "drawing": "Joonistus",
+          "removed": "Kommentaar eemaldatud",
+          "editLabel": "Muuda oma kommentaari",
+          "save": "Salvesta",
+          "cancel": "Tühista",
+          "edited": "(muudetud)",
+          "edit": "Muuda",
+          "remove": "Eemalda",
+          "removeAsk": "Kas eemaldada see kommentaar?",
+          "removeYes": "Eemalda"
+        },
+        "decision": {
+          "title": "Sinu otsus selle reklaami kohta",
+          "versionChanged": "Vaatamise ajal saabus uuem versioon. See on nüüd näha: otsusta selle üle.",
+          "approvedBy": "V{v} kinnitas {name} {day}. Reklaam on lukus.",
+          "approved": "Kinnitatud. Reklaam on lukus.",
+          "hookChanged": "Taas ülevaatusel: haakelause tekst muutus pärast kinnitamist. Kontrolli, kas montaaž ikka sobib.",
+          "changesBy": "Muudatusi küsis V{v} kohta {name} {day}.",
+          "approve": "Kinnita",
+          "askChanges": "Küsi muudatusi",
+          "onlyCurrent": "Otsused tehakse praeguse versiooni kohta.",
+          "waitingEditor": "Ootab monteerija järgmist versiooni.",
+          "notNow": "Selle reklaami kohta ei saa praegu otsust teha.",
+          "dialogTitle": "Küsi muudatusi",
+          "noteLabel": "Märkus monteerijale",
+          "noteOptional": "Märkus võib jääda tühjaks: selles versioonis on monteerijale {n} kommentaari.",
+          "noteNeeded": "Kirjuta märkus: selles versioonis pole kommentaare, nii et monteerija peab teadma, mida muuta.",
+          "send": "Saada monteerijale"
+        },
+        "tabs": {
+          "comments": "Kommentaarid {n}",
+          "script": "Stsenaarium",
+          "details": "Üksikasjad"
+        },
+        "script": {
+          "language": "Keel",
+          "both": "Mõlemad",
+          "none": "Stsenaarium pole saadaval.",
+          "hook": "Haakelause {code}",
+          "line": "Rida {n}",
+          "cta": "Rida {n} · üleskutse",
+          "missing": "Selles keeles pole teksti."
+        },
+        "details": {
+          "ad": "Reklaam",
+          "version": "Versioon",
+          "uploaded": "Üles laaditud",
+          "file": "Fail",
+          "format": "Formaat",
+          "length": "Pikkus",
+          "size": "Suurus",
+          "creative": "Loovlahendus",
+          "creator": "Looja",
+          "market": "Turg",
+          "hook": "Haakelause",
+          "versions": "Versioonid",
+          "comments": "Kommentaare: {n}",
+          "decisions": "Otsused",
+          "decision": {
+            "approved": "V{v} kinnitas {name}",
+            "changes_requested": "Muudatusi küsis V{v} kohta {name}"
+          }
+        }
       }
     }
   },

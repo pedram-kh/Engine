@@ -3471,7 +3471,18 @@
         "uploadNotOpen": "To nalaganje se je končalo. Začnite znova.",
         "tooManyUploads": "Hkrati je odprtih preveč nalaganj. Najprej eno dokončajte ali prekličite.",
         "adsMissing": "Vsak oglas potrebuje različico, preden lahko nalogo pošljete v pregled.",
-        "alreadySubmitted": "Ta naloga je že poslana v pregled."
+        "alreadySubmitted": "Ta naloga je že poslana v pregled.",
+        "versionChanged": "Medtem je prišla novejša različica. Oglejte si jo pred odločitvijo.",
+        "versionNotCurrent": "To ni trenutna različica, zato ne sprejema novih komentarjev ali odločitev.",
+        "roundClosed": "Ta krog popravkov je zaprt.",
+        "alreadyDecided": "O tem oglasu je že odločeno.",
+        "changesNeedComment": "Napišite opombo ali najprej pustite vsaj en komentar pri tej različici.",
+        "drawingInvalid": "Te risbe ni mogoče shraniti. Poenostavite jo in poskusite znova.",
+        "timeOutside": "Ta trenutek je zunaj videa.",
+        "adsNotFixed": "Vsak vrnjen oglas potrebuje novo različico, preden znova oddate.",
+        "noOpenRound": "To opravilo nima odprtega kroga popravkov.",
+        "notInReview": "To opravilo ni v pregledu.",
+        "invalid": "Nekaj v tej zahtevi ni bilo sprejeto. Preverite in poskusite znova."
       },
       "agency": {
         "title": "Urejanje",
@@ -3601,7 +3612,144 @@
         "close": "Zapri",
         "link": "Izdelki",
         "pageTitle": "{wave} — izdelki",
-        "back": "Nazaj na montažo vala"
+        "back": "Nazaj na montažo vala",
+        "reviewCounts": "{approved} odobrenih · {changes} vrnjenih"
+      },
+      "review": {
+        "title": "Preglej oglase",
+        "back": "Nazaj na urejanje vala",
+        "approvedOf": "Odobrenih {approved} od {total} oglasov",
+        "allApproved": "Vsi oglasi tega opravila so odobreni. Pošiljanje stranki pride v poznejši posodobitvi.",
+        "ads": "Oglasi tega opravila",
+        "adLabel": "Oglas {n} · Hook {code}",
+        "noAds": "To opravilo še nima oglasov.",
+        "open": "Preglej oglase",
+        "openScript": "Preglej oglase · Scenarij {n}",
+        "versions": {
+          "label": "Različice",
+          "current": "Trenutna",
+          "notCurrent": "Gledate V{v}, ki ni trenutna različica. Trenutna je V{current}: novi komentarji in odločitve gredo tja.",
+          "toCurrent": "Prikaži V{v}"
+        },
+        "player": {
+          "download": "Prenesi",
+          "noVersion": "Za ta oglas še ni naložena nobena različica.",
+          "marker": "Komentar pri {time}",
+          "scrub": "Položaj v videu",
+          "play": "Predvajaj",
+          "pause": "Premor",
+          "back": "Malo nazaj",
+          "forward": "Malo naprej",
+          "speed": "Hitrost {speed}×",
+          "fullscreen": "Celozaslonski način"
+        },
+        "draw": {
+          "tools": "Orodja za risanje",
+          "tool": {
+            "pen": "Pero",
+            "arrow": "Puščica",
+            "rect": "Pravokotnik",
+            "ellipse": "Elipsa"
+          },
+          "color": {
+            "red": "Rdeča",
+            "yellow": "Rumena",
+            "green": "Zelena",
+            "blue": "Modra",
+            "white": "Bela"
+          },
+          "width": "Debelina črte {n}",
+          "undo": "Razveljavi",
+          "clear": "Počisti",
+          "count": "{n} od {max} oblik",
+          "full": "Risba je polna.",
+          "phone": "Risanje po sliki deluje na računalniku. Tukaj lahko gledate, komentirate in odločate."
+        },
+        "composer": {
+          "pinned": "Vaš komentar je pripet na ta trenutek.",
+          "pauseFirst": "Ustavite video, da komentirate trenutek.",
+          "label": "Vaš komentar",
+          "draw": "Riši",
+          "drawingCount": "Risba: {n} oblik",
+          "send": "Komentiraj"
+        },
+        "comments": {
+          "all": "Komentarji",
+          "filter": "Prikaži komentarje",
+          "filters": {
+            "all": "Vsi {n}",
+            "open": "Odprti {n}",
+            "done": "Opravljeni {n}"
+          },
+          "none": "Pri tej različici še ni komentarjev.",
+          "noneHere": "Noben komentar ne ustreza temu filtru.",
+          "tick": "Označi komentar pri {time} kot opravljen",
+          "doneByEditor": "Urejevalec je označil kot opravljeno",
+          "jump": "Pojdi na {time}",
+          "editorTag": "Urejevalec",
+          "drawing": "Risba",
+          "removed": "Komentar odstranjen",
+          "editLabel": "Uredi svoj komentar",
+          "save": "Shrani",
+          "cancel": "Prekliči",
+          "edited": "(urejeno)",
+          "edit": "Uredi",
+          "remove": "Odstrani",
+          "removeAsk": "Odstranim ta komentar?",
+          "removeYes": "Odstrani"
+        },
+        "decision": {
+          "title": "Vaša odločitev o tem oglasu",
+          "versionChanged": "Medtem ko ste gledali, je prišla novejša različica. Zdaj je prikazana: odločite o njej.",
+          "approvedBy": "V{v} je odobril/a {name} dne {day}. Oglas je zaklenjen.",
+          "approved": "Odobreno. Oglas je zaklenjen.",
+          "hookChanged": "Spet v pregledu: besedilo hooka se je po odobritvi spremenilo. Preverite, ali montaža še ustreza.",
+          "changesBy": "Spremembe za V{v} je zahteval/a {name} dne {day}.",
+          "approve": "Odobri",
+          "askChanges": "Zahtevaj spremembe",
+          "onlyCurrent": "Odloča se o trenutni različici.",
+          "waitingEditor": "Čaka na naslednjo različico urejevalca.",
+          "notNow": "O tem oglasu trenutno ni mogoče odločiti.",
+          "dialogTitle": "Zahtevaj spremembe",
+          "noteLabel": "Opomba za urejevalca",
+          "noteOptional": "Opomba lahko ostane prazna: ta različica ima {n} komentarjev za urejevalca.",
+          "noteNeeded": "Napišite opombo: ta različica nima komentarjev, zato mora urejevalec vedeti, kaj spremeniti.",
+          "send": "Pošlji urejevalcu"
+        },
+        "tabs": {
+          "comments": "Komentarji {n}",
+          "script": "Scenarij",
+          "details": "Podrobnosti"
+        },
+        "script": {
+          "language": "Jezik",
+          "both": "Oba",
+          "none": "Scenarij ni na voljo.",
+          "hook": "Hook {code}",
+          "line": "Vrstica {n}",
+          "cta": "Vrstica {n} · poziv k dejanju",
+          "missing": "V tem jeziku ni besedila."
+        },
+        "details": {
+          "ad": "Oglas",
+          "version": "Različica",
+          "uploaded": "Naloženo",
+          "file": "Datoteka",
+          "format": "Format",
+          "length": "Dolžina",
+          "size": "Velikost",
+          "creative": "Kreativa",
+          "creator": "Ustvarjalec",
+          "market": "Trg",
+          "hook": "Hook",
+          "versions": "Različice",
+          "comments": "Komentarji: {n}",
+          "decisions": "Odločitve",
+          "decision": {
+            "approved": "V{v} je odobril/a {name}",
+            "changes_requested": "Spremembe za V{v} je zahteval/a {name}"
+          }
+        }
       }
     }
   },

@@ -3471,7 +3471,18 @@
         "uploadNotOpen": "This upload has ended. Start it again.",
         "tooManyUploads": "Too many uploads are open at once. Finish or cancel one first.",
         "adsMissing": "Every ad needs a version before the job can be sent for review.",
-        "alreadySubmitted": "This job has already been sent for review."
+        "alreadySubmitted": "This job has already been sent for review.",
+        "versionChanged": "A newer version arrived meanwhile. Look at it before deciding.",
+        "versionNotCurrent": "This is not the current version, so it takes no new comment or decision.",
+        "roundClosed": "This revision round is closed.",
+        "alreadyDecided": "This ad has already been decided.",
+        "changesNeedComment": "Write a note, or leave at least one comment on this version first.",
+        "drawingInvalid": "This drawing can't be saved. Make it simpler and try again.",
+        "timeOutside": "That moment is outside the video.",
+        "adsNotFixed": "Every ad sent back needs a new version before you resubmit.",
+        "noOpenRound": "There is no open revision round on this job.",
+        "notInReview": "This job is not in review.",
+        "invalid": "Something in this request was not accepted. Check it and try again."
       },
       "agency": {
         "title": "Editing",
@@ -3601,7 +3612,144 @@
         "close": "Close",
         "link": "Deliverables",
         "pageTitle": "{wave} — deliverables",
-        "back": "Back to the wave's editing"
+        "back": "Back to the wave's editing",
+        "reviewCounts": "{approved} approved · {changes} sent back"
+      },
+      "review": {
+        "title": "Review ads",
+        "back": "Back to the wave's editing",
+        "approvedOf": "{approved} of {total} ads approved",
+        "allApproved": "Every ad of this job is approved. Sending ads to the client comes in a later update.",
+        "ads": "Ads of this job",
+        "adLabel": "Ad {n} · Hook {code}",
+        "noAds": "This job has no ads yet.",
+        "open": "Review ads",
+        "versions": {
+          "label": "Versions",
+          "current": "Current",
+          "notCurrent": "You are looking at V{v}, which is not the current version. V{current} is current: new comments and decisions go there.",
+          "toCurrent": "Show V{v}"
+        },
+        "player": {
+          "download": "Download",
+          "noVersion": "No version has been uploaded for this ad yet.",
+          "marker": "Comment at {time}",
+          "scrub": "Position in the video",
+          "play": "Play",
+          "pause": "Pause",
+          "back": "Back a little",
+          "forward": "Forward a little",
+          "speed": "Speed {speed}×",
+          "fullscreen": "Full screen"
+        },
+        "draw": {
+          "tools": "Drawing tools",
+          "tool": {
+            "pen": "Pen",
+            "arrow": "Arrow",
+            "rect": "Rectangle",
+            "ellipse": "Ellipse"
+          },
+          "color": {
+            "red": "Red",
+            "yellow": "Yellow",
+            "green": "Green",
+            "blue": "Blue",
+            "white": "White"
+          },
+          "width": "Line width {n}",
+          "undo": "Undo",
+          "clear": "Clear",
+          "count": "{n} of {max} shapes",
+          "full": "The drawing is full.",
+          "phone": "Drawing on the picture works on a computer. Here you can watch, comment and decide."
+        },
+        "composer": {
+          "pinned": "Your comment is pinned to this moment.",
+          "pauseFirst": "Pause the video to comment on a moment.",
+          "label": "Your comment",
+          "draw": "Draw",
+          "drawingCount": "Drawing: {n} shapes",
+          "send": "Comment"
+        },
+        "comments": {
+          "all": "Comments",
+          "filter": "Show comments",
+          "filters": {
+            "all": "All {n}",
+            "open": "Open {n}",
+            "done": "Done {n}"
+          },
+          "none": "No comments on this version yet.",
+          "noneHere": "No comments match this filter.",
+          "tick": "Mark the comment at {time} as done",
+          "doneByEditor": "Marked done by the editor",
+          "jump": "Go to {time}",
+          "editorTag": "Editor",
+          "drawing": "Drawing",
+          "removed": "Comment removed",
+          "editLabel": "Edit your comment",
+          "save": "Save",
+          "cancel": "Cancel",
+          "edited": "(edited)",
+          "edit": "Edit",
+          "remove": "Remove",
+          "removeAsk": "Remove this comment?",
+          "removeYes": "Remove"
+        },
+        "decision": {
+          "title": "Your decision on this ad",
+          "versionChanged": "A newer version arrived while you were looking. It is shown now: decide on that one.",
+          "approvedBy": "V{v} approved by {name} on {day}. The ad is locked.",
+          "approved": "Approved. The ad is locked.",
+          "hookChanged": "Back in review: the hook's words changed after this ad was approved. Check that the cut still matches.",
+          "changesBy": "Changes asked on V{v} by {name} on {day}.",
+          "approve": "Approve",
+          "askChanges": "Ask for changes",
+          "onlyCurrent": "Decisions are made on the current version.",
+          "waitingEditor": "Waiting for the editor's next version.",
+          "notNow": "No decision can be made on this ad right now.",
+          "dialogTitle": "Ask for changes",
+          "noteLabel": "Note for the editor",
+          "noteOptional": "The note may stay empty: this version has {n} comments for the editor.",
+          "noteNeeded": "Write a note: this version has no comments, so the editor needs to know what to change.",
+          "send": "Send to the editor"
+        },
+        "tabs": {
+          "comments": "Comments {n}",
+          "script": "Script",
+          "details": "Details"
+        },
+        "script": {
+          "language": "Language",
+          "both": "Both",
+          "none": "The script is not available.",
+          "hook": "Hook {code}",
+          "line": "Line {n}",
+          "cta": "Line {n} · call to action",
+          "missing": "No text in this language."
+        },
+        "details": {
+          "ad": "Ad",
+          "version": "Version",
+          "uploaded": "Uploaded",
+          "file": "File",
+          "format": "Format",
+          "length": "Length",
+          "size": "Size",
+          "creative": "Creative",
+          "creator": "Creator",
+          "market": "Market",
+          "hook": "Hook",
+          "versions": "Versions",
+          "comments": "{n} comments",
+          "decisions": "Decisions",
+          "decision": {
+            "approved": "V{v} approved by {name}",
+            "changes_requested": "Changes asked on V{v} by {name}"
+          }
+        },
+        "openScript": "Review ads · Script {n}"
       }
     }
   },

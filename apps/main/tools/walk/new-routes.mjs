@@ -61,6 +61,14 @@ export const NEW_ROUTES = {
     closedWithFlagOff: 'src/modules/editing/pages/WaveDeliverablesPage.spec.ts',
     flagOffTest: 'flag off: leaves for the wave before any editing request and draws nothing',
   },
+  // PL-7.3: the agency's review of one job. Behind `editing_enabled`; with the flag off the page leaves for the wave before any
+  // editing request and draws nothing.
+  'waves.editing.review': {
+    reason:
+      "PL-7.3: the agency's review page of one editing job, new since the baselines. With the flag off it leaves for the wave, draws nothing and makes no editing request.",
+    closedWithFlagOff: 'src/modules/editing/pages/AgencyReviewPage.spec.ts',
+    flagOffTest: 'flag off: leaves for the wave before any editing request and draws nothing',
+  },
   // PL-7.1 walk fix A1 (Pedram's ruling 2026-12-08): the plain page for a signed-in person with no workspace. It has no flag; no
   // recorded walk person reaches it, so it has no picture until the pictures are re-recorded for another reason (tech-debt).
   'workspace.none': {

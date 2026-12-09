@@ -33,6 +33,11 @@ export const JOB_STATES: readonly EditingJobState[] = [
   'on_hold',
 ]
 
+/** PL-7.3: a job the agency can open in the review player (it was sent for review at least once). */
+export function reviewable(state: EditingJobState): boolean {
+  return state === 'in_review' || state === 'changes_requested' || state === 'approved'
+}
+
 /** The state word's key. A job whose script left the brief reads "Script removed" whatever its state. */
 export function jobStateKey(job: Pick<EditingJobRow, 'state' | 'script_removed'>): string {
   return job.script_removed ? 'app.editing.state.script_removed' : `app.editing.state.${job.state}`

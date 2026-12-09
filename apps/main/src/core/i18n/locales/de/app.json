@@ -3471,7 +3471,18 @@
         "uploadNotOpen": "Dieser Upload ist beendet. Starte ihn erneut.",
         "tooManyUploads": "Zu viele Uploads sind gleichzeitig offen. Schließe zuerst einen ab oder brich ihn ab.",
         "adsMissing": "Jede Anzeige braucht eine Version, bevor der Auftrag zur Prüfung gesendet werden kann.",
-        "alreadySubmitted": "Dieser Auftrag wurde bereits zur Prüfung gesendet."
+        "alreadySubmitted": "Dieser Auftrag wurde bereits zur Prüfung gesendet.",
+        "versionChanged": "Inzwischen kam eine neuere Version. Sieh sie dir an, bevor du entscheidest.",
+        "versionNotCurrent": "Das ist nicht die aktuelle Version, sie nimmt keine neuen Kommentare oder Entscheidungen an.",
+        "roundClosed": "Diese Überarbeitungsrunde ist abgeschlossen.",
+        "alreadyDecided": "Über diese Ad wurde schon entschieden.",
+        "changesNeedComment": "Schreib eine Notiz oder hinterlasse zuerst mindestens einen Kommentar zu dieser Version.",
+        "drawingInvalid": "Diese Zeichnung kann nicht gespeichert werden. Mach sie einfacher und versuch es erneut.",
+        "timeOutside": "Dieser Moment liegt außerhalb des Videos.",
+        "adsNotFixed": "Jede zurückgeschickte Ad braucht eine neue Version, bevor du erneut einreichst.",
+        "noOpenRound": "Dieser Auftrag hat keine offene Überarbeitungsrunde.",
+        "notInReview": "Dieser Auftrag ist nicht in Prüfung.",
+        "invalid": "Etwas in dieser Anfrage wurde nicht angenommen. Prüfe es und versuch es erneut."
       },
       "agency": {
         "title": "Bearbeitung",
@@ -3601,7 +3612,144 @@
         "close": "Schließen",
         "link": "Lieferungen",
         "pageTitle": "{wave} — Lieferungen",
-        "back": "Zurück zum Schnitt der Welle"
+        "back": "Zurück zum Schnitt der Welle",
+        "reviewCounts": "{approved} freigegeben · {changes} zurückgeschickt"
+      },
+      "review": {
+        "title": "Ads prüfen",
+        "back": "Zurück zum Schnitt der Welle",
+        "approvedOf": "{approved} von {total} Ads freigegeben",
+        "allApproved": "Alle Ads dieses Auftrags sind freigegeben. Das Senden an den Kunden kommt in einem späteren Update.",
+        "ads": "Ads dieses Auftrags",
+        "adLabel": "Ad {n} · Hook {code}",
+        "noAds": "Dieser Auftrag hat noch keine Ads.",
+        "open": "Ads prüfen",
+        "openScript": "Ads prüfen · Skript {n}",
+        "versions": {
+          "label": "Versionen",
+          "current": "Aktuell",
+          "notCurrent": "Du siehst V{v}, das ist nicht die aktuelle Version. Aktuell ist V{current}: Neue Kommentare und Entscheidungen gehören dorthin.",
+          "toCurrent": "V{v} zeigen"
+        },
+        "player": {
+          "download": "Herunterladen",
+          "noVersion": "Für diese Ad wurde noch keine Version hochgeladen.",
+          "marker": "Kommentar bei {time}",
+          "scrub": "Position im Video",
+          "play": "Abspielen",
+          "pause": "Pause",
+          "back": "Ein Stück zurück",
+          "forward": "Ein Stück vor",
+          "speed": "Tempo {speed}×",
+          "fullscreen": "Vollbild"
+        },
+        "draw": {
+          "tools": "Zeichenwerkzeuge",
+          "tool": {
+            "pen": "Stift",
+            "arrow": "Pfeil",
+            "rect": "Rechteck",
+            "ellipse": "Ellipse"
+          },
+          "color": {
+            "red": "Rot",
+            "yellow": "Gelb",
+            "green": "Grün",
+            "blue": "Blau",
+            "white": "Weiß"
+          },
+          "width": "Linienstärke {n}",
+          "undo": "Rückgängig",
+          "clear": "Leeren",
+          "count": "{n} von {max} Formen",
+          "full": "Die Zeichnung ist voll.",
+          "phone": "Auf dem Bild zeichnen geht am Computer. Hier kannst du ansehen, kommentieren und entscheiden."
+        },
+        "composer": {
+          "pinned": "Dein Kommentar ist an diesen Moment geheftet.",
+          "pauseFirst": "Halte das Video an, um einen Moment zu kommentieren.",
+          "label": "Dein Kommentar",
+          "draw": "Zeichnen",
+          "drawingCount": "Zeichnung: {n} Formen",
+          "send": "Kommentieren"
+        },
+        "comments": {
+          "all": "Kommentare",
+          "filter": "Kommentare zeigen",
+          "filters": {
+            "all": "Alle {n}",
+            "open": "Offen {n}",
+            "done": "Erledigt {n}"
+          },
+          "none": "Noch keine Kommentare zu dieser Version.",
+          "noneHere": "Keine Kommentare für diesen Filter.",
+          "tick": "Kommentar bei {time} als erledigt markieren",
+          "doneByEditor": "Vom Editor als erledigt markiert",
+          "jump": "Zu {time} springen",
+          "editorTag": "Editor",
+          "drawing": "Zeichnung",
+          "removed": "Kommentar entfernt",
+          "editLabel": "Deinen Kommentar bearbeiten",
+          "save": "Speichern",
+          "cancel": "Abbrechen",
+          "edited": "(bearbeitet)",
+          "edit": "Bearbeiten",
+          "remove": "Entfernen",
+          "removeAsk": "Diesen Kommentar entfernen?",
+          "removeYes": "Entfernen"
+        },
+        "decision": {
+          "title": "Deine Entscheidung zu dieser Ad",
+          "versionChanged": "Während du geschaut hast, kam eine neuere Version. Sie wird jetzt gezeigt: Entscheide über diese.",
+          "approvedBy": "V{v} freigegeben von {name} am {day}. Die Ad ist gesperrt.",
+          "approved": "Freigegeben. Die Ad ist gesperrt.",
+          "hookChanged": "Wieder in Prüfung: Der Text des Hooks wurde nach der Freigabe geändert. Prüfe, ob der Schnitt noch passt.",
+          "changesBy": "Änderungen zu V{v} angefragt von {name} am {day}.",
+          "approve": "Freigeben",
+          "askChanges": "Änderungen anfragen",
+          "onlyCurrent": "Entschieden wird über die aktuelle Version.",
+          "waitingEditor": "Wartet auf die nächste Version des Editors.",
+          "notNow": "Zu dieser Ad kann gerade nicht entschieden werden.",
+          "dialogTitle": "Änderungen anfragen",
+          "noteLabel": "Notiz für den Editor",
+          "noteOptional": "Die Notiz darf leer bleiben: Diese Version hat {n} Kommentare für den Editor.",
+          "noteNeeded": "Schreib eine Notiz: Diese Version hat keine Kommentare, der Editor muss wissen, was er ändern soll.",
+          "send": "An den Editor senden"
+        },
+        "tabs": {
+          "comments": "Kommentare {n}",
+          "script": "Skript",
+          "details": "Details"
+        },
+        "script": {
+          "language": "Sprache",
+          "both": "Beide",
+          "none": "Das Skript ist nicht verfügbar.",
+          "hook": "Hook {code}",
+          "line": "Zeile {n}",
+          "cta": "Zeile {n} · Call to Action",
+          "missing": "Kein Text in dieser Sprache."
+        },
+        "details": {
+          "ad": "Ad",
+          "version": "Version",
+          "uploaded": "Hochgeladen",
+          "file": "Datei",
+          "format": "Format",
+          "length": "Länge",
+          "size": "Größe",
+          "creative": "Kreation",
+          "creator": "Creator",
+          "market": "Markt",
+          "hook": "Hook",
+          "versions": "Versionen",
+          "comments": "{n} Kommentare",
+          "decisions": "Entscheidungen",
+          "decision": {
+            "approved": "V{v} freigegeben von {name}",
+            "changes_requested": "Änderungen zu V{v} angefragt von {name}"
+          }
+        }
       }
     }
   },

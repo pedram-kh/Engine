@@ -3471,7 +3471,18 @@
         "uploadNotOpen": "Tá an uaslódáil seo críochnaithe. Tosaigh arís í.",
         "tooManyUploads": "Tá an iomarca uaslódálacha oscailte ag an am céanna. Críochnaigh nó cealaigh ceann acu ar dtús.",
         "adsMissing": "Teastaíonn leagan ó gach fógra sula bhféadfar an tasc a sheoladh lena athbhreithniú.",
-        "alreadySubmitted": "Seoladh an tasc seo lena athbhreithniú cheana féin."
+        "alreadySubmitted": "Seoladh an tasc seo lena athbhreithniú cheana féin.",
+        "versionChanged": "Idir an dá linn tháinig leagan níos nuaí. Féach air sula ndéanann tú cinneadh.",
+        "versionNotCurrent": "Ní hé seo an leagan reatha, mar sin ní ghlacann sé le tuairimí ná cinntí nua.",
+        "roundClosed": "Tá an babhta athbhreithnithe seo dúnta.",
+        "alreadyDecided": "Rinneadh cinneadh ar an bhfógra seo cheana.",
+        "changesNeedComment": "Scríobh nóta, nó fág tuairim amháin ar a laghad ar an leagan seo ar dtús.",
+        "drawingInvalid": "Ní féidir an líníocht seo a shábháil. Simpligh í agus bain triail eile as.",
+        "timeOutside": "Tá an nóiméad sin taobh amuigh den fhíseán.",
+        "adsNotFixed": "Teastaíonn leagan nua ó gach fógra a seoladh ar ais sula gcuireann tú isteach arís.",
+        "noOpenRound": "Níl aon bhabhta athbhreithnithe oscailte ar an jab seo.",
+        "notInReview": "Níl an jab seo á athbhreithniú.",
+        "invalid": "Níor glacadh le rud éigin san iarratas seo. Seiceáil é agus bain triail eile as."
       },
       "agency": {
         "title": "Eagarthóireacht",
@@ -3601,7 +3612,144 @@
         "close": "Dún",
         "link": "Seachadtaí",
         "pageTitle": "{wave} — seachadtaí",
-        "back": "Ar ais chuig eagarthóireacht an toinn"
+        "back": "Ar ais chuig eagarthóireacht an toinn",
+        "reviewCounts": "{approved} ceadaithe · {changes} seolta ar ais"
+      },
+      "review": {
+        "title": "Athbhreithnigh na fógraí",
+        "back": "Ar ais chuig eagarthóireacht na toinne",
+        "approvedOf": "{approved} as {total} fógra ceadaithe",
+        "allApproved": "Tá gach fógra den jab seo ceadaithe. Tiocfaidh seoladh chuig an gcliant i nuashonrú níos déanaí.",
+        "ads": "Fógraí an jab seo",
+        "adLabel": "Fógra {n} · Duán {code}",
+        "noAds": "Níl aon fhógraí ag an jab seo fós.",
+        "open": "Athbhreithnigh na fógraí",
+        "openScript": "Athbhreithnigh na fógraí · Script {n}",
+        "versions": {
+          "label": "Leaganacha",
+          "current": "Reatha",
+          "notCurrent": "Tá tú ag féachaint ar V{v}, nach é an leagan reatha. Is é V{current} an leagan reatha: téann tuairimí agus cinntí nua ansin.",
+          "toCurrent": "Taispeáin V{v}"
+        },
+        "player": {
+          "download": "Íoslódáil",
+          "noVersion": "Níor uaslódáladh aon leagan den fhógra seo fós.",
+          "marker": "Tuairim ag {time}",
+          "scrub": "Áit san fhíseán",
+          "play": "Seinn",
+          "pause": "Sos",
+          "back": "Beagán siar",
+          "forward": "Beagán ar aghaidh",
+          "speed": "Luas {speed}×",
+          "fullscreen": "Lánscáileán"
+        },
+        "draw": {
+          "tools": "Uirlisí líníochta",
+          "tool": {
+            "pen": "Peann",
+            "arrow": "Saighead",
+            "rect": "Dronuilleog",
+            "ellipse": "Éilips"
+          },
+          "color": {
+            "red": "Dearg",
+            "yellow": "Buí",
+            "green": "Glas",
+            "blue": "Gorm",
+            "white": "Bán"
+          },
+          "width": "Leithead na líne {n}",
+          "undo": "Cealaigh",
+          "clear": "Glan",
+          "count": "{n} as {max} cruth",
+          "full": "Tá an líníocht lán.",
+          "phone": "Oibríonn líníocht ar an bpictiúr ar ríomhaire. Anseo is féidir leat féachaint, tuairim a thabhairt agus cinneadh a dhéanamh."
+        },
+        "composer": {
+          "pinned": "Tá do thuairim ceangailte leis an nóiméad seo.",
+          "pauseFirst": "Cuir an físeán ar sos chun tuairim a thabhairt ar nóiméad.",
+          "label": "Do thuairim",
+          "draw": "Líníocht",
+          "drawingCount": "Líníocht: {n} cruth",
+          "send": "Tabhair tuairim"
+        },
+        "comments": {
+          "all": "Tuairimí",
+          "filter": "Taispeáin tuairimí",
+          "filters": {
+            "all": "Gach ceann {n}",
+            "open": "Oscailte {n}",
+            "done": "Déanta {n}"
+          },
+          "none": "Níl aon tuairimí ar an leagan seo fós.",
+          "noneHere": "Níl aon tuairim ag teacht leis an scagaire seo.",
+          "tick": "Marcáil an tuairim ag {time} mar déanta",
+          "doneByEditor": "Marcáilte mar déanta ag an eagarthóir",
+          "jump": "Téigh go {time}",
+          "editorTag": "Eagarthóir",
+          "drawing": "Líníocht",
+          "removed": "Baineadh an tuairim",
+          "editLabel": "Cuir do thuairim in eagar",
+          "save": "Sábháil",
+          "cancel": "Cealaigh",
+          "edited": "(curtha in eagar)",
+          "edit": "Cuir in eagar",
+          "remove": "Bain",
+          "removeAsk": "An bhfuil tú chun an tuairim seo a bhaint?",
+          "removeYes": "Bain"
+        },
+        "decision": {
+          "title": "Do chinneadh ar an bhfógra seo",
+          "versionChanged": "Tháinig leagan níos nuaí fad a bhí tú ag féachaint. Tá sé á thaispeáint anois: déan cinneadh air sin.",
+          "approvedBy": "V{v} ceadaithe ag {name} ar {day}. Tá an fógra faoi ghlas.",
+          "approved": "Ceadaithe. Tá an fógra faoi ghlas.",
+          "hookChanged": "Ar ais le hathbhreithniú: d'athraigh focail an duáin tar éis an cheadaithe. Seiceáil go bhfuil an gearradh fós ag teacht leis.",
+          "changesBy": "Athruithe iarrtha ar V{v} ag {name} ar {day}.",
+          "approve": "Ceadaigh",
+          "askChanges": "Iarr athruithe",
+          "onlyCurrent": "Déantar cinntí ar an leagan reatha.",
+          "waitingEditor": "Ag fanacht ar an gcéad leagan eile ón eagarthóir.",
+          "notNow": "Ní féidir cinneadh a dhéanamh ar an bhfógra seo faoi láthair.",
+          "dialogTitle": "Iarr athruithe",
+          "noteLabel": "Nóta don eagarthóir",
+          "noteOptional": "Féadfaidh an nóta fanacht folamh: tá {n} tuairim ag an leagan seo don eagarthóir.",
+          "noteNeeded": "Scríobh nóta: níl aon tuairimí ag an leagan seo, mar sin caithfidh a fhios a bheith ag an eagarthóir cad atá le hathrú.",
+          "send": "Seol chuig an eagarthóir"
+        },
+        "tabs": {
+          "comments": "Tuairimí {n}",
+          "script": "Script",
+          "details": "Sonraí"
+        },
+        "script": {
+          "language": "Teanga",
+          "both": "An dá cheann",
+          "none": "Níl an script ar fáil.",
+          "hook": "Duán {code}",
+          "line": "Líne {n}",
+          "cta": "Líne {n} · glao chun gnímh",
+          "missing": "Níl aon téacs sa teanga seo."
+        },
+        "details": {
+          "ad": "Fógra",
+          "version": "Leagan",
+          "uploaded": "Uaslódáilte",
+          "file": "Comhad",
+          "format": "Formáid",
+          "length": "Fad",
+          "size": "Méid",
+          "creative": "Cruthaitheach",
+          "creator": "Cruthaitheoir",
+          "market": "Margadh",
+          "hook": "Duán",
+          "versions": "Leaganacha",
+          "comments": "Tuairimí: {n}",
+          "decisions": "Cinntí",
+          "decision": {
+            "approved": "V{v} ceadaithe ag {name}",
+            "changes_requested": "Athruithe iarrtha ar V{v} ag {name}"
+          }
+        }
       }
     }
   },

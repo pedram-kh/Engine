@@ -3471,7 +3471,18 @@
         "uploadNotOpen": "Šī augšupielāde ir beigusies. Sāciet to vēlreiz.",
         "tooManyUploads": "Vienlaikus ir atvērts pārāk daudz augšupielāžu. Vispirms pabeidziet vai atceliet vienu no tām.",
         "adsMissing": "Pirms darbu var nosūtīt pārskatīšanai, katrai reklāmai ir vajadzīga versija.",
-        "alreadySubmitted": "Šis darbs jau ir nosūtīts pārskatīšanai."
+        "alreadySubmitted": "Šis darbs jau ir nosūtīts pārskatīšanai.",
+        "versionChanged": "Pa to laiku pienāca jaunāka versija. Apskatiet to pirms lēmuma.",
+        "versionNotCurrent": "Šī nav pašreizējā versija, tāpēc tā nepieņem jaunus komentārus vai lēmumus.",
+        "roundClosed": "Šī labojumu kārta ir slēgta.",
+        "alreadyDecided": "Par šo reklāmu jau ir pieņemts lēmums.",
+        "changesNeedComment": "Uzrakstiet piezīmi vai vispirms atstājiet vismaz vienu komentāru šai versijai.",
+        "drawingInvalid": "Šo zīmējumu nevar saglabāt. Vienkāršojiet to un mēģiniet vēlreiz.",
+        "timeOutside": "Šis brīdis ir ārpus video.",
+        "adsNotFixed": "Katrai atgrieztajai reklāmai vajag jaunu versiju, pirms iesniedzat vēlreiz.",
+        "noOpenRound": "Šim darbam nav atvērtas labojumu kārtas.",
+        "notInReview": "Šis darbs nav pārskatīšanā.",
+        "invalid": "Kaut kas šajā pieprasījumā netika pieņemts. Pārbaudiet un mēģiniet vēlreiz."
       },
       "agency": {
         "title": "Montāža",
@@ -3601,7 +3612,144 @@
         "close": "Aizvērt",
         "link": "Nododamie materiāli",
         "pageTitle": "{wave} — nododamie materiāli",
-        "back": "Atpakaļ uz viļņa montāžu"
+        "back": "Atpakaļ uz viļņa montāžu",
+        "reviewCounts": "{approved} apstiprinātas · {changes} atgrieztas"
+      },
+      "review": {
+        "title": "Pārskatīt reklāmas",
+        "back": "Atpakaļ uz viļņa montāžu",
+        "approvedOf": "Apstiprinātas {approved} no {total} reklāmām",
+        "allApproved": "Visas šī darba reklāmas ir apstiprinātas. Nosūtīšana klientam būs vēlākā atjauninājumā.",
+        "ads": "Šī darba reklāmas",
+        "adLabel": "Reklāma {n} · Hook {code}",
+        "noAds": "Šim darbam vēl nav reklāmu.",
+        "open": "Pārskatīt reklāmas",
+        "openScript": "Pārskatīt reklāmas · Scenārijs {n}",
+        "versions": {
+          "label": "Versijas",
+          "current": "Pašreizējā",
+          "notCurrent": "Jūs skatāties V{v}, kas nav pašreizējā versija. Pašreizējā ir V{current}: jauni komentāri un lēmumi tiek pievienoti tur.",
+          "toCurrent": "Rādīt V{v}"
+        },
+        "player": {
+          "download": "Lejupielādēt",
+          "noVersion": "Šai reklāmai vēl nav augšupielādēta neviena versija.",
+          "marker": "Komentārs pie {time}",
+          "scrub": "Pozīcija video",
+          "play": "Atskaņot",
+          "pause": "Pauze",
+          "back": "Nedaudz atpakaļ",
+          "forward": "Nedaudz uz priekšu",
+          "speed": "Ātrums {speed}×",
+          "fullscreen": "Pilnekrāns"
+        },
+        "draw": {
+          "tools": "Zīmēšanas rīki",
+          "tool": {
+            "pen": "Pildspalva",
+            "arrow": "Bulta",
+            "rect": "Taisnstūris",
+            "ellipse": "Elipse"
+          },
+          "color": {
+            "red": "Sarkana",
+            "yellow": "Dzeltena",
+            "green": "Zaļa",
+            "blue": "Zila",
+            "white": "Balta"
+          },
+          "width": "Līnijas biezums {n}",
+          "undo": "Atsaukt",
+          "clear": "Notīrīt",
+          "count": "{n} no {max} formām",
+          "full": "Zīmējums ir pilns.",
+          "phone": "Zīmēšana uz attēla darbojas datorā. Šeit varat skatīties, komentēt un lemt."
+        },
+        "composer": {
+          "pinned": "Jūsu komentārs ir piesaistīts šim brīdim.",
+          "pauseFirst": "Apturiet video, lai komentētu brīdi.",
+          "label": "Jūsu komentārs",
+          "draw": "Zīmēt",
+          "drawingCount": "Zīmējums: {n} formas",
+          "send": "Komentēt"
+        },
+        "comments": {
+          "all": "Komentāri",
+          "filter": "Rādīt komentārus",
+          "filters": {
+            "all": "Visi {n}",
+            "open": "Atvērti {n}",
+            "done": "Paveikti {n}"
+          },
+          "none": "Šai versijai vēl nav komentāru.",
+          "noneHere": "Šim filtram neatbilst neviens komentārs.",
+          "tick": "Atzīmēt komentāru pie {time} kā paveiktu",
+          "doneByEditor": "Montētājs atzīmēja kā paveiktu",
+          "jump": "Pāriet uz {time}",
+          "editorTag": "Montētājs",
+          "drawing": "Zīmējums",
+          "removed": "Komentārs noņemts",
+          "editLabel": "Rediģēt savu komentāru",
+          "save": "Saglabāt",
+          "cancel": "Atcelt",
+          "edited": "(rediģēts)",
+          "edit": "Rediģēt",
+          "remove": "Noņemt",
+          "removeAsk": "Noņemt šo komentāru?",
+          "removeYes": "Noņemt"
+        },
+        "decision": {
+          "title": "Jūsu lēmums par šo reklāmu",
+          "versionChanged": "Kamēr skatījāties, pienāca jaunāka versija. Tā tagad ir redzama: lemiet par to.",
+          "approvedBy": "V{v} apstiprināja {name} {day}. Reklāma ir bloķēta.",
+          "approved": "Apstiprināta. Reklāma ir bloķēta.",
+          "hookChanged": "Atkal pārskatīšanā: hook teksts mainījās pēc apstiprināšanas. Pārbaudiet, vai montāža joprojām atbilst.",
+          "changesBy": "Izmaiņas V{v} pieprasīja {name} {day}.",
+          "approve": "Apstiprināt",
+          "askChanges": "Pieprasīt izmaiņas",
+          "onlyCurrent": "Lēmumi tiek pieņemti par pašreizējo versiju.",
+          "waitingEditor": "Gaida nākamo versiju no montētāja.",
+          "notNow": "Par šo reklāmu pašlaik nevar pieņemt lēmumu.",
+          "dialogTitle": "Pieprasīt izmaiņas",
+          "noteLabel": "Piezīme montētājam",
+          "noteOptional": "Piezīme var palikt tukša: šai versijai ir {n} komentāri montētājam.",
+          "noteNeeded": "Uzrakstiet piezīmi: šai versijai nav komentāru, tāpēc montētājam jāzina, ko mainīt.",
+          "send": "Nosūtīt montētājam"
+        },
+        "tabs": {
+          "comments": "Komentāri {n}",
+          "script": "Scenārijs",
+          "details": "Informācija"
+        },
+        "script": {
+          "language": "Valoda",
+          "both": "Abas",
+          "none": "Scenārijs nav pieejams.",
+          "hook": "Hook {code}",
+          "line": "Rinda {n}",
+          "cta": "Rinda {n} · aicinājums uz darbību",
+          "missing": "Šajā valodā nav teksta."
+        },
+        "details": {
+          "ad": "Reklāma",
+          "version": "Versija",
+          "uploaded": "Augšupielādēts",
+          "file": "Fails",
+          "format": "Formāts",
+          "length": "Garums",
+          "size": "Izmērs",
+          "creative": "Radošais materiāls",
+          "creator": "Satura veidotājs",
+          "market": "Tirgus",
+          "hook": "Hook",
+          "versions": "Versijas",
+          "comments": "Komentāri: {n}",
+          "decisions": "Lēmumi",
+          "decision": {
+            "approved": "V{v} apstiprināja {name}",
+            "changes_requested": "Izmaiņas V{v} pieprasīja {name}"
+          }
+        }
       }
     }
   },

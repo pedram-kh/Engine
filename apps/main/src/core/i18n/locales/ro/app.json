@@ -3471,7 +3471,18 @@
         "uploadNotOpen": "Această încărcare s-a încheiat. Pornește-o din nou.",
         "tooManyUploads": "Sunt prea multe încărcări deschise simultan. Termină sau anulează una mai întâi.",
         "adsMissing": "Fiecare reclamă are nevoie de o versiune înainte ca lucrarea să poată fi trimisă spre revizuire.",
-        "alreadySubmitted": "Această lucrare a fost deja trimisă spre revizuire."
+        "alreadySubmitted": "Această lucrare a fost deja trimisă spre revizuire.",
+        "versionChanged": "Între timp a sosit o versiune mai nouă. Uită-te la ea înainte să decizi.",
+        "versionNotCurrent": "Aceasta nu este versiunea curentă, așa că nu primește comentarii sau decizii noi.",
+        "roundClosed": "Această rundă de revizii este închisă.",
+        "alreadyDecided": "S-a decis deja asupra acestei reclame.",
+        "changesNeedComment": "Scrie o notă sau lasă mai întâi cel puțin un comentariu la această versiune.",
+        "drawingInvalid": "Acest desen nu poate fi salvat. Simplifică-l și încearcă din nou.",
+        "timeOutside": "Momentul acela este în afara video-ului.",
+        "adsNotFixed": "Fiecare reclamă trimisă înapoi are nevoie de o versiune nouă înainte să retrimiți.",
+        "noOpenRound": "Această lucrare nu are o rundă de revizii deschisă.",
+        "notInReview": "Această lucrare nu este în revizuire.",
+        "invalid": "Ceva din această cerere nu a fost acceptat. Verifică și încearcă din nou."
       },
       "agency": {
         "title": "Editare",
@@ -3601,7 +3612,144 @@
         "close": "Închide",
         "link": "Livrabile",
         "pageTitle": "{wave} — livrabile",
-        "back": "Înapoi la editarea valului"
+        "back": "Înapoi la editarea valului",
+        "reviewCounts": "{approved} aprobate · {changes} trimise înapoi"
+      },
+      "review": {
+        "title": "Revizuiește reclamele",
+        "back": "Înapoi la editarea valului",
+        "approvedOf": "{approved} din {total} reclame aprobate",
+        "allApproved": "Toate reclamele acestei lucrări sunt aprobate. Trimiterea către client vine într-o actualizare ulterioară.",
+        "ads": "Reclamele acestei lucrări",
+        "adLabel": "Reclama {n} · Hook {code}",
+        "noAds": "Această lucrare nu are încă reclame.",
+        "open": "Revizuiește reclamele",
+        "openScript": "Revizuiește reclamele · Scenariul {n}",
+        "versions": {
+          "label": "Versiuni",
+          "current": "Curentă",
+          "notCurrent": "Te uiți la V{v}, care nu este versiunea curentă. Curentă este V{current}: comentariile și deciziile noi merg acolo.",
+          "toCurrent": "Arată V{v}"
+        },
+        "player": {
+          "download": "Descarcă",
+          "noVersion": "Pentru această reclamă nu a fost încărcată încă nicio versiune.",
+          "marker": "Comentariu la {time}",
+          "scrub": "Poziția în video",
+          "play": "Redă",
+          "pause": "Pauză",
+          "back": "Puțin înapoi",
+          "forward": "Puțin înainte",
+          "speed": "Viteză {speed}×",
+          "fullscreen": "Ecran complet"
+        },
+        "draw": {
+          "tools": "Instrumente de desen",
+          "tool": {
+            "pen": "Creion",
+            "arrow": "Săgeată",
+            "rect": "Dreptunghi",
+            "ellipse": "Elipsă"
+          },
+          "color": {
+            "red": "Roșu",
+            "yellow": "Galben",
+            "green": "Verde",
+            "blue": "Albastru",
+            "white": "Alb"
+          },
+          "width": "Grosimea liniei {n}",
+          "undo": "Anulează",
+          "clear": "Șterge",
+          "count": "{n} din {max} forme",
+          "full": "Desenul este plin.",
+          "phone": "Desenul pe imagine funcționează pe un computer. Aici poți urmări, comenta și decide."
+        },
+        "composer": {
+          "pinned": "Comentariul tău este fixat la acest moment.",
+          "pauseFirst": "Pune video pe pauză ca să comentezi un moment.",
+          "label": "Comentariul tău",
+          "draw": "Desenează",
+          "drawingCount": "Desen: {n} forme",
+          "send": "Comentează"
+        },
+        "comments": {
+          "all": "Comentarii",
+          "filter": "Arată comentariile",
+          "filters": {
+            "all": "Toate {n}",
+            "open": "Deschise {n}",
+            "done": "Rezolvate {n}"
+          },
+          "none": "Nu există încă niciun comentariu la această versiune.",
+          "noneHere": "Niciun comentariu nu corespunde filtrului.",
+          "tick": "Marchează comentariul de la {time} ca rezolvat",
+          "doneByEditor": "Marcat ca rezolvat de editor",
+          "jump": "Mergi la {time}",
+          "editorTag": "Editor",
+          "drawing": "Desen",
+          "removed": "Comentariu eliminat",
+          "editLabel": "Editează comentariul",
+          "save": "Salvează",
+          "cancel": "Renunță",
+          "edited": "(editat)",
+          "edit": "Editează",
+          "remove": "Elimină",
+          "removeAsk": "Elimini acest comentariu?",
+          "removeYes": "Elimină"
+        },
+        "decision": {
+          "title": "Decizia ta despre această reclamă",
+          "versionChanged": "A sosit o versiune mai nouă cât te uitai. Acum este afișată: decide asupra ei.",
+          "approvedBy": "V{v} aprobată de {name} pe {day}. Reclama este blocată.",
+          "approved": "Aprobată. Reclama este blocată.",
+          "hookChanged": "Din nou în revizuire: textul hook-ului s-a schimbat după aprobare. Verifică dacă montajul încă se potrivește.",
+          "changesBy": "Modificări cerute la V{v} de {name} pe {day}.",
+          "approve": "Aprobă",
+          "askChanges": "Cere modificări",
+          "onlyCurrent": "Deciziile se iau pe versiunea curentă.",
+          "waitingEditor": "Se așteaptă următoarea versiune a editorului.",
+          "notNow": "Momentan nu se poate decide asupra acestei reclame.",
+          "dialogTitle": "Cere modificări",
+          "noteLabel": "Notă pentru editor",
+          "noteOptional": "Nota poate rămâne goală: această versiune are {n} comentarii pentru editor.",
+          "noteNeeded": "Scrie o notă: această versiune nu are comentarii, deci editorul trebuie să știe ce să schimbe.",
+          "send": "Trimite editorului"
+        },
+        "tabs": {
+          "comments": "Comentarii {n}",
+          "script": "Scenariu",
+          "details": "Detalii"
+        },
+        "script": {
+          "language": "Limbă",
+          "both": "Ambele",
+          "none": "Scenariul nu este disponibil.",
+          "hook": "Hook {code}",
+          "line": "Rândul {n}",
+          "cta": "Rândul {n} · îndemn la acțiune",
+          "missing": "Nu există text în această limbă."
+        },
+        "details": {
+          "ad": "Reclamă",
+          "version": "Versiune",
+          "uploaded": "Încărcată",
+          "file": "Fișier",
+          "format": "Format",
+          "length": "Durată",
+          "size": "Dimensiune",
+          "creative": "Creativ",
+          "creator": "Creator",
+          "market": "Piață",
+          "hook": "Hook",
+          "versions": "Versiuni",
+          "comments": "{n} comentarii",
+          "decisions": "Decizii",
+          "decision": {
+            "approved": "V{v} aprobată de {name}",
+            "changes_requested": "Modificări cerute la V{v} de {name}"
+          }
+        }
       }
     }
   },

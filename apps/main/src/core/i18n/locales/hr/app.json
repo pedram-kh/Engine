@@ -3471,7 +3471,18 @@
         "uploadNotOpen": "Ovo je učitavanje završeno. Pokreni ga ponovno.",
         "tooManyUploads": "Previše je učitavanja otvoreno istodobno. Prvo završi ili otkaži jedno.",
         "adsMissing": "Svaki oglas mora imati verziju prije slanja posla na pregled.",
-        "alreadySubmitted": "Ovaj je posao već poslan na pregled."
+        "alreadySubmitted": "Ovaj je posao već poslan na pregled.",
+        "versionChanged": "U međuvremenu je stigla novija verzija. Pogledajte je prije odluke.",
+        "versionNotCurrent": "Ovo nije trenutna verzija, pa ne prima nove komentare ni odluke.",
+        "roundClosed": "Ovaj krug izmjena je zatvoren.",
+        "alreadyDecided": "O ovom oglasu već je odlučeno.",
+        "changesNeedComment": "Napišite napomenu ili najprije ostavite barem jedan komentar na ovoj verziji.",
+        "drawingInvalid": "Ovaj crtež nije moguće spremiti. Pojednostavite ga i pokušajte ponovno.",
+        "timeOutside": "Taj je trenutak izvan videa.",
+        "adsNotFixed": "Svaki vraćeni oglas treba novu verziju prije ponovnog slanja.",
+        "noOpenRound": "Ovaj posao nema otvoren krug izmjena.",
+        "notInReview": "Ovaj posao nije na pregledu.",
+        "invalid": "Nešto u ovom zahtjevu nije prihvaćeno. Provjerite i pokušajte ponovno."
       },
       "agency": {
         "title": "Montaža",
@@ -3601,7 +3612,144 @@
         "close": "Zatvori",
         "link": "Isporuke",
         "pageTitle": "{wave} — isporuke",
-        "back": "Natrag na montažu vala"
+        "back": "Natrag na montažu vala",
+        "reviewCounts": "{approved} odobreno · {changes} vraćeno"
+      },
+      "review": {
+        "title": "Pregledaj oglase",
+        "back": "Natrag na montažu vala",
+        "approvedOf": "Odobreno {approved} od {total} oglasa",
+        "allApproved": "Svi oglasi ovog posla su odobreni. Slanje klijentu dolazi u kasnijem ažuriranju.",
+        "ads": "Oglasi ovog posla",
+        "adLabel": "Oglas {n} · Udica {code}",
+        "noAds": "Ovaj posao još nema oglasa.",
+        "open": "Pregledaj oglase",
+        "openScript": "Pregledaj oglase · Scenarij {n}",
+        "versions": {
+          "label": "Verzije",
+          "current": "Trenutna",
+          "notCurrent": "Gledate V{v}, koja nije trenutna verzija. Trenutna je V{current}: novi komentari i odluke idu tamo.",
+          "toCurrent": "Prikaži V{v}"
+        },
+        "player": {
+          "download": "Preuzmi",
+          "noVersion": "Za ovaj oglas još nije učitana nijedna verzija.",
+          "marker": "Komentar na {time}",
+          "scrub": "Položaj u videu",
+          "play": "Reproduciraj",
+          "pause": "Pauza",
+          "back": "Malo natrag",
+          "forward": "Malo naprijed",
+          "speed": "Brzina {speed}×",
+          "fullscreen": "Cijeli zaslon"
+        },
+        "draw": {
+          "tools": "Alati za crtanje",
+          "tool": {
+            "pen": "Olovka",
+            "arrow": "Strelica",
+            "rect": "Pravokutnik",
+            "ellipse": "Elipsa"
+          },
+          "color": {
+            "red": "Crvena",
+            "yellow": "Žuta",
+            "green": "Zelena",
+            "blue": "Plava",
+            "white": "Bijela"
+          },
+          "width": "Debljina linije {n}",
+          "undo": "Poništi",
+          "clear": "Očisti",
+          "count": "{n} od {max} oblika",
+          "full": "Crtež je pun.",
+          "phone": "Crtanje po slici radi na računalu. Ovdje možete gledati, komentirati i odlučivati."
+        },
+        "composer": {
+          "pinned": "Vaš komentar je prikvačen uz ovaj trenutak.",
+          "pauseFirst": "Pauzirajte video da biste komentirali trenutak.",
+          "label": "Vaš komentar",
+          "draw": "Crtaj",
+          "drawingCount": "Crtež: {n} oblika",
+          "send": "Komentiraj"
+        },
+        "comments": {
+          "all": "Komentari",
+          "filter": "Prikaži komentare",
+          "filters": {
+            "all": "Svi {n}",
+            "open": "Otvoreni {n}",
+            "done": "Gotovi {n}"
+          },
+          "none": "Još nema komentara na ovoj verziji.",
+          "noneHere": "Nijedan komentar ne odgovara ovom filtru.",
+          "tick": "Označi komentar na {time} kao gotov",
+          "doneByEditor": "Montažer je označio kao gotovo",
+          "jump": "Idi na {time}",
+          "editorTag": "Montažer",
+          "drawing": "Crtež",
+          "removed": "Komentar uklonjen",
+          "editLabel": "Uredi svoj komentar",
+          "save": "Spremi",
+          "cancel": "Odustani",
+          "edited": "(uređeno)",
+          "edit": "Uredi",
+          "remove": "Ukloni",
+          "removeAsk": "Ukloniti ovaj komentar?",
+          "removeYes": "Ukloni"
+        },
+        "decision": {
+          "title": "Vaša odluka o ovom oglasu",
+          "versionChanged": "Dok ste gledali, stigla je novija verzija. Sada je prikazana: odlučite o njoj.",
+          "approvedBy": "V{v} odobrio/la {name} dana {day}. Oglas je zaključan.",
+          "approved": "Odobreno. Oglas je zaključan.",
+          "hookChanged": "Ponovno na pregledu: tekst udice promijenio se nakon odobrenja. Provjerite odgovara li montaža i dalje.",
+          "changesBy": "Izmjene za V{v} zatražio/la {name} dana {day}.",
+          "approve": "Odobri",
+          "askChanges": "Zatraži izmjene",
+          "onlyCurrent": "Odluke se donose o trenutnoj verziji.",
+          "waitingEditor": "Čeka se sljedeća verzija od montažera.",
+          "notNow": "O ovom oglasu trenutno se ne može odlučiti.",
+          "dialogTitle": "Zatraži izmjene",
+          "noteLabel": "Napomena za montažera",
+          "noteOptional": "Napomena može ostati prazna: ova verzija ima {n} komentara za montažera.",
+          "noteNeeded": "Napišite napomenu: ova verzija nema komentara, pa montažer mora znati što promijeniti.",
+          "send": "Pošalji montažeru"
+        },
+        "tabs": {
+          "comments": "Komentari {n}",
+          "script": "Scenarij",
+          "details": "Pojedinosti"
+        },
+        "script": {
+          "language": "Jezik",
+          "both": "Oba",
+          "none": "Scenarij nije dostupan.",
+          "hook": "Udica {code}",
+          "line": "Redak {n}",
+          "cta": "Redak {n} · poziv na akciju",
+          "missing": "Nema teksta na ovom jeziku."
+        },
+        "details": {
+          "ad": "Oglas",
+          "version": "Verzija",
+          "uploaded": "Učitano",
+          "file": "Datoteka",
+          "format": "Format",
+          "length": "Trajanje",
+          "size": "Veličina",
+          "creative": "Kreativa",
+          "creator": "Kreator",
+          "market": "Tržište",
+          "hook": "Udica",
+          "versions": "Verzije",
+          "comments": "Komentari: {n}",
+          "decisions": "Odluke",
+          "decision": {
+            "approved": "V{v} odobrio/la {name}",
+            "changes_requested": "Izmjene za V{v} zatražio/la {name}"
+          }
+        }
       }
     }
   },

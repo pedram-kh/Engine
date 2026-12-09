@@ -3471,7 +3471,18 @@
         "uploadNotOpen": "To przesyłanie zostało zakończone. Rozpocznij je ponownie.",
         "tooManyUploads": "Zbyt wiele przesyłań jest otwartych jednocześnie. Najpierw zakończ lub anuluj jedno z nich.",
         "adsMissing": "Każda reklama musi mieć wersję, zanim zlecenie będzie można wysłać do recenzji.",
-        "alreadySubmitted": "To zlecenie zostało już wysłane do recenzji."
+        "alreadySubmitted": "To zlecenie zostało już wysłane do recenzji.",
+        "versionChanged": "W międzyczasie pojawiła się nowsza wersja. Obejrzyj ją przed decyzją.",
+        "versionNotCurrent": "To nie jest bieżąca wersja, więc nie przyjmuje nowych komentarzy ani decyzji.",
+        "roundClosed": "Ta runda poprawek jest zamknięta.",
+        "alreadyDecided": "W sprawie tej reklamy już zdecydowano.",
+        "changesNeedComment": "Napisz notatkę albo najpierw zostaw co najmniej jeden komentarz do tej wersji.",
+        "drawingInvalid": "Nie można zapisać tego rysunku. Uprość go i spróbuj ponownie.",
+        "timeOutside": "Ta chwila jest poza filmem.",
+        "adsNotFixed": "Każda odesłana reklama potrzebuje nowej wersji, zanim wyślesz ponownie.",
+        "noOpenRound": "To zlecenie nie ma otwartej rundy poprawek.",
+        "notInReview": "To zlecenie nie jest w recenzji.",
+        "invalid": "Coś w tym żądaniu nie zostało przyjęte. Sprawdź i spróbuj ponownie."
       },
       "agency": {
         "title": "Montaż",
@@ -3601,7 +3612,144 @@
         "close": "Zamknij",
         "link": "Materiały do oddania",
         "pageTitle": "{wave} — materiały do oddania",
-        "back": "Wróć do montażu fali"
+        "back": "Wróć do montażu fali",
+        "reviewCounts": "{approved} zatwierdzone · {changes} odesłane"
+      },
+      "review": {
+        "title": "Recenzuj reklamy",
+        "back": "Wróć do montażu fali",
+        "approvedOf": "Zatwierdzono {approved} z {total} reklam",
+        "allApproved": "Wszystkie reklamy tego zlecenia są zatwierdzone. Wysyłka do klienta pojawi się w późniejszej aktualizacji.",
+        "ads": "Reklamy tego zlecenia",
+        "adLabel": "Reklama {n} · Hook {code}",
+        "noAds": "To zlecenie nie ma jeszcze reklam.",
+        "open": "Recenzuj reklamy",
+        "openScript": "Recenzuj reklamy · Skrypt {n}",
+        "versions": {
+          "label": "Wersje",
+          "current": "Bieżąca",
+          "notCurrent": "Oglądasz V{v}, która nie jest bieżącą wersją. Bieżąca jest V{current}: nowe komentarze i decyzje trafiają tam.",
+          "toCurrent": "Pokaż V{v}"
+        },
+        "player": {
+          "download": "Pobierz",
+          "noVersion": "Dla tej reklamy nie przesłano jeszcze żadnej wersji.",
+          "marker": "Komentarz w {time}",
+          "scrub": "Pozycja w filmie",
+          "play": "Odtwórz",
+          "pause": "Pauza",
+          "back": "Trochę wstecz",
+          "forward": "Trochę do przodu",
+          "speed": "Prędkość {speed}×",
+          "fullscreen": "Pełny ekran"
+        },
+        "draw": {
+          "tools": "Narzędzia rysowania",
+          "tool": {
+            "pen": "Pióro",
+            "arrow": "Strzałka",
+            "rect": "Prostokąt",
+            "ellipse": "Elipsa"
+          },
+          "color": {
+            "red": "Czerwony",
+            "yellow": "Żółty",
+            "green": "Zielony",
+            "blue": "Niebieski",
+            "white": "Biały"
+          },
+          "width": "Grubość linii {n}",
+          "undo": "Cofnij",
+          "clear": "Wyczyść",
+          "count": "{n} z {max} kształtów",
+          "full": "Rysunek jest pełny.",
+          "phone": "Rysowanie na obrazie działa na komputerze. Tutaj możesz oglądać, komentować i decydować."
+        },
+        "composer": {
+          "pinned": "Twój komentarz jest przypięty do tej chwili.",
+          "pauseFirst": "Zatrzymaj film, aby skomentować konkretną chwilę.",
+          "label": "Twój komentarz",
+          "draw": "Rysuj",
+          "drawingCount": "Rysunek: {n} kształtów",
+          "send": "Skomentuj"
+        },
+        "comments": {
+          "all": "Komentarze",
+          "filter": "Pokaż komentarze",
+          "filters": {
+            "all": "Wszystkie {n}",
+            "open": "Otwarte {n}",
+            "done": "Zrobione {n}"
+          },
+          "none": "Brak komentarzy do tej wersji.",
+          "noneHere": "Żaden komentarz nie pasuje do tego filtra.",
+          "tick": "Oznacz komentarz w {time} jako zrobiony",
+          "doneByEditor": "Oznaczony przez montażystę jako zrobiony",
+          "jump": "Przejdź do {time}",
+          "editorTag": "Montażysta",
+          "drawing": "Rysunek",
+          "removed": "Komentarz usunięty",
+          "editLabel": "Edytuj swój komentarz",
+          "save": "Zapisz",
+          "cancel": "Anuluj",
+          "edited": "(edytowano)",
+          "edit": "Edytuj",
+          "remove": "Usuń",
+          "removeAsk": "Usunąć ten komentarz?",
+          "removeYes": "Usuń"
+        },
+        "decision": {
+          "title": "Twoja decyzja w sprawie tej reklamy",
+          "versionChanged": "Gdy oglądałeś, pojawiła się nowsza wersja. Jest teraz pokazana: zdecyduj w jej sprawie.",
+          "approvedBy": "V{v} zatwierdzona przez {name} dnia {day}. Reklama jest zablokowana.",
+          "approved": "Zatwierdzona. Reklama jest zablokowana.",
+          "hookChanged": "Ponownie w recenzji: tekst hooka zmienił się po zatwierdzeniu. Sprawdź, czy montaż nadal pasuje.",
+          "changesBy": "Zmiany do V{v} zlecone przez {name} dnia {day}.",
+          "approve": "Zatwierdź",
+          "askChanges": "Poproś o zmiany",
+          "onlyCurrent": "Decyzje dotyczą bieżącej wersji.",
+          "waitingEditor": "Czeka na kolejną wersję od montażysty.",
+          "notNow": "W tej chwili nie można zdecydować w sprawie tej reklamy.",
+          "dialogTitle": "Poproś o zmiany",
+          "noteLabel": "Notatka dla montażysty",
+          "noteOptional": "Notatka może zostać pusta: ta wersja ma {n} komentarzy dla montażysty.",
+          "noteNeeded": "Napisz notatkę: ta wersja nie ma komentarzy, więc montażysta musi wiedzieć, co zmienić.",
+          "send": "Wyślij do montażysty"
+        },
+        "tabs": {
+          "comments": "Komentarze {n}",
+          "script": "Skrypt",
+          "details": "Szczegóły"
+        },
+        "script": {
+          "language": "Język",
+          "both": "Oba",
+          "none": "Skrypt jest niedostępny.",
+          "hook": "Hook {code}",
+          "line": "Linia {n}",
+          "cta": "Linia {n} · wezwanie do działania",
+          "missing": "Brak tekstu w tym języku."
+        },
+        "details": {
+          "ad": "Reklama",
+          "version": "Wersja",
+          "uploaded": "Przesłano",
+          "file": "Plik",
+          "format": "Format",
+          "length": "Długość",
+          "size": "Rozmiar",
+          "creative": "Kreacja",
+          "creator": "Twórca",
+          "market": "Rynek",
+          "hook": "Hook",
+          "versions": "Wersje",
+          "comments": "Komentarze: {n}",
+          "decisions": "Decyzje",
+          "decision": {
+            "approved": "V{v} zatwierdzona przez {name}",
+            "changes_requested": "Zmiany do V{v} zlecone przez {name}"
+          }
+        }
       }
     }
   },

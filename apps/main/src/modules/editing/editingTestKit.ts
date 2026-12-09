@@ -18,8 +18,14 @@ import {
   type EditingAdsPage,
   type EditingAdVersion,
   type EditingDeliverables,
+  type EditingComment,
   type EditingJob,
   type EditingJobRow,
+  type EditingReview,
+  type EditingReviewAd,
+  type EditingReviewVersion,
+  type EditingRevisionAd,
+  type EditingRevisions,
 } from '@catalyst/api-client'
 
 import enApp from '@/core/i18n/locales/en/app.json'
@@ -46,6 +52,9 @@ export const EDITING_TEST_ROUTES = [
   'waves.detail:/brands/:ulid/waves/:waveUlid',
   'waves.editing:/brands/:ulid/waves/:waveUlid/editing',
   'waves.deliverables:/brands/:ulid/waves/:waveUlid/deliverables',
+  'waves.editing.review:/brands/:ulid/waves/:waveUlid/editing/jobs/:jobUlid/review',
+  'editor.revisions:/editor/revisions',
+  'editor.job.revisions:/editor/jobs/:jobUlid/revisions',
   'brands.detail:/brands/:ulid',
   'auth.sign-in:/sign-in',
   'auth.2fa.enable:/auth/2fa/enable',
@@ -367,6 +376,170 @@ export function deliverables(overrides: Partial<EditingDeliverables> = {}): Edit
     ready_for_client: false,
     not_ready_reason: 'not_all_approved',
     approved_of_total: { approved: 0, total: 4 },
+    ...overrides,
+  }
+}
+
+/* PL-7.3 — the review player and the revision round. */
+
+export function reviewVersion(overrides: Partial<EditingReviewVersion> = {}): EditingReviewVersion {
+  return {
+    id: 'V1',
+    number: 1,
+    current: true,
+    uploaded_at: '2026-10-15T09:00:00Z',
+    uploaded_by: { id: 'ED', name: 'Marco Silva' },
+    duration_ms: 19_000,
+    width: 1080,
+    height: 1920,
+    container: 'mp4',
+    comment_count: 0,
+    thumbnail_url: null,
+    ...overrides,
+  }
+}
+
+export function reviewComment(overrides: Partial<EditingComment> = {}): EditingComment {
+  return {
+    id: 'C1',
+    at_ms: 4_200,
+    body: 'Cut the pause here.',
+    drawing: null,
+    removed: false,
+    author_kind: 'agency',
+    author: { id: 'U1', name: 'Jess Brown', is_editor: false },
+    mine: false,
+    done: false,
+    round: 0,
+    edited_at: null,
+    created_at: '2026-10-16T09:00:00Z',
+    can: { edit: false, remove: false, tick: false },
+    ...overrides,
+  }
+}
+
+export function reviewAd(overrides: Partial<EditingReviewAd> = {}): EditingReviewAd {
+  const versions = overrides.versions ?? [reviewVersion()]
+  return {
+    id: 'AD1',
+    position: 1,
+    code: 'A',
+    state: 'in_review',
+    changed_since_upload: false,
+    current_version: versions[0]?.id ?? null,
+    decisions: [],
+    shown_version: versions[0]?.id ?? null,
+    comments: [],
+    can: { decide: true, comment: true },
+    ...overrides,
+    versions,
+  }
+}
+
+/** A job in review: ad 1 (V1, two comments), ad 2 (V1, none). */
+export function review(overrides: Partial<EditingReview> = {}): EditingReview {
+  const ads = overrides.ads ?? [
+    reviewAd({
+      versions: [reviewVersion({ comment_count: 2 })],
+      comments: [
+        reviewComment({ id: 'C2', at_ms: 9_100, body: 'Logo too small.' }),
+        reviewComment({
+          id: 'C1',
+          drawing: {
+            v: 1,
+            shapes: [
+              {
+                type: 'rect',
+                color: 'red',
+                width: 2,
+                points: [
+                  [0.1, 0.1],
+                  [0.5, 0.4],
+                ],
+              },
+            ],
+          },
+        }),
+      ],
+    }),
+    reviewAd({ id: 'AD2', position: 2, code: 'B', versions: [reviewVersion({ id: 'V2B' })] }),
+  ]
+  return {
+    job: {
+      id: '01JOB00000000000000000000A',
+      state: 'in_review',
+      round: 0,
+      revision: 3,
+      script_number: 1,
+      creator: { name: 'Lucia Horváthová' },
+      editor: { id: 'ED', name: 'Marco Silva' },
+      script_changed_at: null,
+    },
+    round: null,
+    counts: { ...COUNTS0, total: ads.length, in_review: ads.length },
+    ready_for_client: false,
+    can: { decide: true },
+    ...overrides,
+    ads,
+  }
+}
+
+export function revisionAd(overrides: Partial<EditingRevisionAd> = {}): EditingRevisionAd {
+  return {
+    id: 'AD1',
+    position: 1,
+    code: 'A',
+    state: 'changes_requested',
+    in_round: true,
+    fixed: false,
+    current_version: { id: 'V1', number: 1 },
+    sent_back_version: { id: 'V1', number: 1 },
+    note: 'Faster start, please.',
+    decided_by: { id: 'U1', name: 'Jess Brown' },
+    decided_at: '2026-10-16T10:00:00Z',
+    comments: [],
+    ...overrides,
+  }
+}
+
+/** A round open on a job: ad 1 sent back with two comments (one ticked), ad 2 approved. */
+export function revisions(overrides: Partial<EditingRevisions> = {}): EditingRevisions {
+  return {
+    job: { ...review().job, state: 'changes_requested', round: 1 },
+    round: {
+      number: 1,
+      state: 'open',
+      reason: 'changes_requested',
+      opened_at: '2026-10-16T10:00:00Z',
+      opened_by: { id: 'U1', name: 'Jess Brown' },
+      resubmitted_at: null,
+    },
+    ads: [
+      revisionAd({
+        comments: [
+          reviewComment({ id: 'C1', can: { edit: false, remove: false, tick: true } }),
+          reviewComment({
+            id: 'C2',
+            at_ms: 9_100,
+            body: 'Logo too small.',
+            done: true,
+            can: { edit: false, remove: false, tick: true },
+          }),
+        ],
+      }),
+      revisionAd({
+        id: 'AD2',
+        position: 2,
+        code: 'B',
+        state: 'approved',
+        in_round: false,
+        note: null,
+        sent_back_version: null,
+        current_version: { id: 'V2B', number: 1 },
+      }),
+    ],
+    fixed: { fixed: 0, of: 1 },
+    can: { upload: true, resubmit: false },
     ...overrides,
   }
 }

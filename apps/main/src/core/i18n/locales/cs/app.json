@@ -3471,7 +3471,18 @@
         "uploadNotOpen": "Toto nahrávání skončilo. Spusťte ho znovu.",
         "tooManyUploads": "Je otevřeno příliš mnoho nahrávání najednou. Nejprve jedno dokončete nebo zrušte.",
         "adsMissing": "Každá reklama musí mít verzi, než lze zakázku odeslat ke kontrole.",
-        "alreadySubmitted": "Tato zakázka už byla odeslána ke kontrole."
+        "alreadySubmitted": "Tato zakázka už byla odeslána ke kontrole.",
+        "versionChanged": "Mezitím přišla novější verze. Prohlédněte si ji před rozhodnutím.",
+        "versionNotCurrent": "Toto není aktuální verze, proto nepřijímá nové komentáře ani rozhodnutí.",
+        "roundClosed": "Toto kolo úprav je uzavřené.",
+        "alreadyDecided": "O této reklamě už bylo rozhodnuto.",
+        "changesNeedComment": "Napište poznámku, nebo nejdřív zanechte aspoň jeden komentář k této verzi.",
+        "drawingInvalid": "Tuto kresbu nelze uložit. Zjednodušte ji a zkuste to znovu.",
+        "timeOutside": "Tento okamžik je mimo video.",
+        "adsNotFixed": "Každá vrácená reklama potřebuje novou verzi, než ji znovu odešlete.",
+        "noOpenRound": "Tato zakázka nemá otevřené kolo úprav.",
+        "notInReview": "Tato zakázka není v kontrole.",
+        "invalid": "Něco v tomto požadavku nebylo přijato. Zkontrolujte to a zkuste znovu."
       },
       "agency": {
         "title": "Střih",
@@ -3601,7 +3612,144 @@
         "close": "Zavřít",
         "link": "Výstupy",
         "pageTitle": "{wave} — výstupy",
-        "back": "Zpět na střih vlny"
+        "back": "Zpět na střih vlny",
+        "reviewCounts": "{approved} schváleno · {changes} vráceno"
+      },
+      "review": {
+        "title": "Zkontrolovat reklamy",
+        "back": "Zpět na střih vlny",
+        "approvedOf": "Schváleno {approved} z {total} reklam",
+        "allApproved": "Všechny reklamy této zakázky jsou schválené. Odeslání klientovi přijde v pozdější aktualizaci.",
+        "ads": "Reklamy této zakázky",
+        "adLabel": "Reklama {n} · Hook {code}",
+        "noAds": "Tato zakázka zatím nemá reklamy.",
+        "open": "Zkontrolovat reklamy",
+        "openScript": "Zkontrolovat reklamy · Scénář {n}",
+        "versions": {
+          "label": "Verze",
+          "current": "Aktuální",
+          "notCurrent": "Díváte se na V{v}, která není aktuální verzí. Aktuální je V{current}: nové komentáře a rozhodnutí patří tam.",
+          "toCurrent": "Zobrazit V{v}"
+        },
+        "player": {
+          "download": "Stáhnout",
+          "noVersion": "K této reklamě zatím nebyla nahrána žádná verze.",
+          "marker": "Komentář v {time}",
+          "scrub": "Pozice ve videu",
+          "play": "Přehrát",
+          "pause": "Pozastavit",
+          "back": "Kousek zpět",
+          "forward": "Kousek vpřed",
+          "speed": "Rychlost {speed}×",
+          "fullscreen": "Celá obrazovka"
+        },
+        "draw": {
+          "tools": "Nástroje kreslení",
+          "tool": {
+            "pen": "Pero",
+            "arrow": "Šipka",
+            "rect": "Obdélník",
+            "ellipse": "Elipsa"
+          },
+          "color": {
+            "red": "Červená",
+            "yellow": "Žlutá",
+            "green": "Zelená",
+            "blue": "Modrá",
+            "white": "Bílá"
+          },
+          "width": "Tloušťka čáry {n}",
+          "undo": "Zpět",
+          "clear": "Vymazat",
+          "count": "{n} z {max} tvarů",
+          "full": "Kresba je plná.",
+          "phone": "Kreslení do obrazu funguje na počítači. Tady můžete sledovat, komentovat a rozhodovat."
+        },
+        "composer": {
+          "pinned": "Váš komentář je připnutý k tomuto okamžiku.",
+          "pauseFirst": "Pozastavte video, abyste mohli okomentovat okamžik.",
+          "label": "Váš komentář",
+          "draw": "Kreslit",
+          "drawingCount": "Kresba: {n} tvarů",
+          "send": "Komentovat"
+        },
+        "comments": {
+          "all": "Komentáře",
+          "filter": "Zobrazit komentáře",
+          "filters": {
+            "all": "Všechny {n}",
+            "open": "Otevřené {n}",
+            "done": "Hotové {n}"
+          },
+          "none": "K této verzi zatím nejsou komentáře.",
+          "noneHere": "Tomuto filtru neodpovídá žádný komentář.",
+          "tick": "Označit komentář v {time} jako hotový",
+          "doneByEditor": "Střihač označil jako hotové",
+          "jump": "Přejít na {time}",
+          "editorTag": "Střihač",
+          "drawing": "Kresba",
+          "removed": "Komentář odstraněn",
+          "editLabel": "Upravit komentář",
+          "save": "Uložit",
+          "cancel": "Zrušit",
+          "edited": "(upraveno)",
+          "edit": "Upravit",
+          "remove": "Odstranit",
+          "removeAsk": "Odstranit tento komentář?",
+          "removeYes": "Odstranit"
+        },
+        "decision": {
+          "title": "Vaše rozhodnutí o této reklamě",
+          "versionChanged": "Zatímco jste se dívali, přišla novější verze. Teď je zobrazená: rozhodněte o ní.",
+          "approvedBy": "V{v} schválil(a) {name} dne {day}. Reklama je zamčená.",
+          "approved": "Schváleno. Reklama je zamčená.",
+          "hookChanged": "Znovu v kontrole: text hooku se po schválení změnil. Zkontrolujte, že střih stále sedí.",
+          "changesBy": "Změny k V{v} vyžádal(a) {name} dne {day}.",
+          "approve": "Schválit",
+          "askChanges": "Vyžádat změny",
+          "onlyCurrent": "Rozhoduje se o aktuální verzi.",
+          "waitingEditor": "Čeká se na další verzi od střihače.",
+          "notNow": "O této reklamě teď nelze rozhodnout.",
+          "dialogTitle": "Vyžádat změny",
+          "noteLabel": "Poznámka pro střihače",
+          "noteOptional": "Poznámka může zůstat prázdná: tato verze má {n} komentářů pro střihače.",
+          "noteNeeded": "Napište poznámku: tato verze nemá komentáře, takže střihač potřebuje vědět, co změnit.",
+          "send": "Poslat střihači"
+        },
+        "tabs": {
+          "comments": "Komentáře {n}",
+          "script": "Scénář",
+          "details": "Podrobnosti"
+        },
+        "script": {
+          "language": "Jazyk",
+          "both": "Oba",
+          "none": "Scénář není dostupný.",
+          "hook": "Hook {code}",
+          "line": "Řádek {n}",
+          "cta": "Řádek {n} · výzva k akci",
+          "missing": "V tomto jazyce není text."
+        },
+        "details": {
+          "ad": "Reklama",
+          "version": "Verze",
+          "uploaded": "Nahráno",
+          "file": "Soubor",
+          "format": "Formát",
+          "length": "Délka",
+          "size": "Velikost",
+          "creative": "Kreativa",
+          "creator": "Tvůrce",
+          "market": "Trh",
+          "hook": "Hook",
+          "versions": "Verze",
+          "comments": "Komentáře: {n}",
+          "decisions": "Rozhodnutí",
+          "decision": {
+            "approved": "V{v} schválil(a) {name}",
+            "changes_requested": "Změny k V{v} vyžádal(a) {name}"
+          }
+        }
       }
     }
   },

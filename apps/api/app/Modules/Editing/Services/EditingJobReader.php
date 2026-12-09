@@ -213,7 +213,7 @@ final class EditingJobReader
         $brands = Brand::withTrashed()->withoutGlobalScopes()->whereIn('id', $waves->pluck('brand_id')->unique()->all())->get(['id', 'ulid', 'name'])->keyBy('id');
         $creators = Creator::query()->withoutGlobalScopes()->whereIn('id', $jobs->pluck('creator_id')->unique()->all())->get(['id', 'display_name', 'user_id'])->keyBy('id');
         $briefs = HandoffBrief::query()->withoutGlobalScopes()->whereIn('id', $jobs->pluck('brief_id')->unique()->all())->get(['id', 'wave_creator_id'])->keyBy('id');
-        $slots = WaveCreator::query()->withoutGlobalScopes()->whereIn('id', $briefs->pluck('wave_creator_id')->all())->get(['id', 'market_id'])->keyBy('id');
+        $slots = WaveCreator::query()->withoutGlobalScopes()->whereIn('id', $briefs->pluck('wave_creator_id')->all())->get(['id', 'ulid', 'market_id'])->keyBy('id');
         $markets = WaveMarket::query()->withoutGlobalScopes()->whereIn('id', $slots->pluck('market_id')->unique()->all())->get(['id', 'ulid', 'name', 'code'])->keyBy('id');
         $numbers = WaveScript::query()->withoutGlobalScopes()->whereIn('id', $jobs->pluck('script_id')->unique()->all())->pluck('number', 'id');
         $editors = User::query()->whereIn('id', $jobs->pluck('editor_user_id')->filter()->unique()->all())->get(['id', 'ulid', 'name'])->keyBy('id');
@@ -251,6 +251,9 @@ final class EditingJobReader
                 'script_removed' => $job->script_removed_at !== null,
                 'script_changed_at' => $job->script_changed_at?->toIso8601String(),
                 'script_number' => (int) ($numbers[$job->script_id] ?? 0),
+                // PL-7.3 Stage 2: the wave creator (the board card's slot, as the drawer's `wave_handoff.review.slot`), so the board
+                // card drawer finds this creator's job. An id only.
+                'slot' => $slot?->ulid,
                 'creator' => ['name' => $creator?->display_name, 'market' => $market === null ? null : ['id' => $market->ulid, 'name' => $market->name, 'code' => $market->code]],
                 'wave' => $wave === null ? null : ['id' => $wave->ulid, 'name' => $wave->name],
                 'brand' => $brand === null ? null : ['id' => $brand->ulid, 'name' => $brand->name],

@@ -1,0 +1,383 @@
+<script setup lang="ts">
+/**
+ * PL-7.3 Stage 2 — the comments of one version, in time order (frame 15's list and frame 06's checklist): the author with their
+ * initials, the time code (a button: jump there), a "Drawing" mark, the text, and the editor's "done" tick. The tick is a checkbox
+ * only where the server allows it (`can.tick`: the job's editor); for everyone else a done comment shows a read-only check and its
+ * text struck through, as frame 06. The author may edit or remove their own comment while the server allows it (`can.edit`,
+ * `can.remove`). A removed comment keeps its place ("Comment removed"); a person whose account is gone is "a former team member".
+ */
+import { computed, ref } from 'vue'
+import { useI18n } from 'vue-i18n'
+import { EDITING_COMMENT_LIMITS, type EditingComment } from '@catalyst/api-client'
+
+import {
+  commentsShown,
+  formatTimecode,
+  initials,
+  type CommentFilter,
+} from '@/modules/editing/review/reviewMath'
+
+const props = defineProps<{
+  comments: readonly EditingComment[]
+  activeId: string | null
+  busyId: string | null
+}>()
+const filter = defineModel<CommentFilter>('filter', { default: 'all' })
+const emit = defineEmits<{
+  jump: [comment: EditingComment]
+  tick: [comment: EditingComment, done: boolean]
+  edit: [comment: EditingComment, body: string]
+  remove: [comment: EditingComment]
+}>()
+
+const { t } = useI18n()
+
+const shown = computed(() => commentsShown(props.comments, filter.value ?? 'all'))
+const counts = computed(() => ({
+  all: props.comments.filter((c) => !c.removed).length,
+  open: props.comments.filter((c) => !c.removed && !c.done).length,
+  done: props.comments.filter((c) => !c.removed && c.done).length,
+}))
+
+const editing = ref<string | null>(null)
+const draft = ref('')
+const confirmRemove = ref<string | null>(null)
+
+function startEdit(c: EditingComment): void {
+  editing.value = c.id
+  draft.value = c.body ?? ''
+}
+
+function saveEdit(c: EditingComment): void {
+  const body = draft.value.trim()
+  if (body === '' || body.length > EDITING_COMMENT_LIMITS.length) return
+  emit('edit', c, body)
+  editing.value = null
+}
+
+function author(c: EditingComment): string {
+  return c.author?.name ?? t('app.editing.thread.former')
+}
+</script>
+
+<template>
+  <div class="comment-list" data-test="review-comments">
+    <div class="comment-list__head">
+      <span class="comment-list__title">{{ t('app.editing.review.comments.all') }}</span>
+      <div
+        class="comment-list__filter"
+        role="group"
+        :aria-label="t('app.editing.review.comments.filter')"
+      >
+        <button
+          v-for="f in ['all', 'open', 'done'] as const"
+          :key="f"
+          type="button"
+          class="comment-list__filter-btn"
+          :class="{ 'comment-list__filter-btn--on': filter === f }"
+          :aria-pressed="filter === f"
+          :data-test="`review-filter-${f}`"
+          @click="filter = f"
+        >
+          {{ t(`app.editing.review.comments.filters.${f}`, { n: counts[f] }) }}
+        </button>
+      </div>
+    </div>
+
+    <p v-if="shown.length === 0" class="comment-list__empty" data-test="review-comments-empty">
+      {{
+        comments.length === 0
+          ? t('app.editing.review.comments.none')
+          : t('app.editing.review.comments.noneHere')
+      }}
+    </p>
+
+    <article
+      v-for="c in shown"
+      :key="c.id"
+      class="comment-list__item"
+      :class="{
+        'comment-list__item--active': activeId === c.id,
+        'comment-list__item--done': c.done,
+      }"
+      :data-test="`review-comment-${c.id}`"
+      :data-done="c.done ? 'yes' : 'no'"
+    >
+      <div class="comment-list__row">
+        <v-checkbox-btn
+          v-if="c.can.tick"
+          :model-value="c.done"
+          density="compact"
+          color="primary"
+          :disabled="busyId === c.id"
+          :aria-label="t('app.editing.review.comments.tick', { time: formatTimecode(c.at_ms) })"
+          :data-test="`review-tick-${c.id}`"
+          @update:model-value="(v: boolean | null) => emit('tick', c, v === true)"
+        />
+        <span
+          v-else-if="c.done"
+          class="comment-list__done"
+          :title="t('app.editing.review.comments.doneByEditor')"
+          :data-test="`review-done-${c.id}`"
+        >
+          <v-icon icon="mdi-check" size="14" />
+        </span>
+        <button
+          type="button"
+          class="comment-list__time"
+          :aria-label="t('app.editing.review.comments.jump', { time: formatTimecode(c.at_ms) })"
+          :data-test="`review-comment-time-${c.id}`"
+          @click="emit('jump', c)"
+        >
+          {{ formatTimecode(c.at_ms) }}
+        </button>
+        <span class="comment-list__avatar" aria-hidden="true">{{ initials(c.author?.name) }}</span>
+        <span class="comment-list__author" :data-test="`review-comment-author-${c.id}`">{{
+          author(c)
+        }}</span>
+        <span v-if="c.author?.is_editor" class="comment-list__tag">{{
+          t('app.editing.review.comments.editorTag')
+        }}</span>
+        <span
+          v-if="c.drawing !== null && !c.removed"
+          class="comment-list__drawing"
+          :data-test="`review-comment-drawing-${c.id}`"
+        >
+          <v-icon icon="mdi-draw" size="12" /> {{ t('app.editing.review.comments.drawing') }}
+        </span>
+      </div>
+
+      <p v-if="c.removed" class="comment-list__body comment-list__body--removed">
+        {{ t('app.editing.review.comments.removed') }}
+      </p>
+      <template v-else-if="editing === c.id">
+        <v-textarea
+          v-model="draft"
+          rows="2"
+          auto-grow
+          density="compact"
+          variant="outlined"
+          hide-details="auto"
+          :counter="EDITING_COMMENT_LIMITS.length"
+          :maxlength="EDITING_COMMENT_LIMITS.length"
+          :label="t('app.editing.review.comments.editLabel')"
+          :data-test="`review-comment-edit-input-${c.id}`"
+        />
+        <div class="comment-list__actions">
+          <v-btn
+            size="small"
+            variant="tonal"
+            color="primary"
+            class="text-none"
+            :disabled="draft.trim() === ''"
+            :data-test="`review-comment-save-${c.id}`"
+            @click="saveEdit(c)"
+          >
+            {{ t('app.editing.review.comments.save') }}
+          </v-btn>
+          <v-btn size="small" variant="text" class="text-none" @click="editing = null">
+            {{ t('app.editing.review.comments.cancel') }}
+          </v-btn>
+        </div>
+      </template>
+      <p v-else class="comment-list__body" :data-test="`review-comment-body-${c.id}`">
+        {{ c.body }}
+        <span v-if="c.edited_at" class="comment-list__edited">{{
+          t('app.editing.review.comments.edited')
+        }}</span>
+      </p>
+
+      <div
+        v-if="!c.removed && editing !== c.id && (c.can.edit || c.can.remove)"
+        class="comment-list__actions"
+      >
+        <button
+          v-if="c.can.edit"
+          type="button"
+          class="comment-list__link"
+          :data-test="`review-comment-edit-${c.id}`"
+          @click="startEdit(c)"
+        >
+          {{ t('app.editing.review.comments.edit') }}
+        </button>
+        <template v-if="c.can.remove">
+          <button
+            v-if="confirmRemove !== c.id"
+            type="button"
+            class="comment-list__link"
+            :data-test="`review-comment-remove-${c.id}`"
+            @click="confirmRemove = c.id"
+          >
+            {{ t('app.editing.review.comments.remove') }}
+          </button>
+          <span v-else class="comment-list__confirm">
+            {{ t('app.editing.review.comments.removeAsk') }}
+            <button
+              type="button"
+              class="comment-list__link comment-list__link--danger"
+              :data-test="`review-comment-remove-yes-${c.id}`"
+              @click="((confirmRemove = null), emit('remove', c))"
+            >
+              {{ t('app.editing.review.comments.removeYes') }}
+            </button>
+            <button type="button" class="comment-list__link" @click="confirmRemove = null">
+              {{ t('app.editing.review.comments.cancel') }}
+            </button>
+          </span>
+        </template>
+      </div>
+    </article>
+  </div>
+</template>
+
+<style scoped>
+.comment-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.comment-list__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.comment-list__title {
+  font-size: 13px;
+  font-weight: 500;
+}
+.comment-list__filter {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 8px;
+  border: 1px solid rgb(var(--v-theme-border-color));
+  background: rgb(var(--v-theme-background));
+}
+.comment-list__filter-btn {
+  font-size: 12px;
+  padding: 3px 10px;
+  border-radius: 6px;
+  border: 0;
+  background: none;
+  color: rgb(var(--v-theme-on-surface-variant));
+  cursor: pointer;
+}
+.comment-list__filter-btn--on {
+  background: rgb(var(--v-theme-border-color));
+  color: rgb(var(--v-theme-on-surface));
+  font-weight: 500;
+}
+.comment-list__empty {
+  font-size: 13px;
+  color: rgb(var(--v-theme-text-tertiary));
+  margin: 8px 0;
+}
+.comment-list__item {
+  background: rgb(var(--v-theme-surface));
+  border: 1px solid rgb(var(--v-theme-border-color));
+  border-radius: 10px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.comment-list__item--active {
+  border-color: rgb(var(--v-theme-primary));
+}
+.comment-list__row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.comment-list__time {
+  font-family: 'Roboto Mono', ui-monospace, monospace;
+  font-size: 12px;
+  font-weight: 500;
+  color: rgb(var(--v-theme-warning));
+  background: rgba(var(--v-theme-warning), 0.14);
+  border: 0;
+  border-radius: 5px;
+  padding: 2px 7px;
+  cursor: pointer;
+}
+.comment-list__avatar {
+  width: 22px;
+  height: 22px;
+  border-radius: 11px;
+  background: rgb(var(--v-theme-info));
+  color: rgb(var(--v-theme-on-info));
+  font-size: 10px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.comment-list__author {
+  font-size: 12px;
+}
+.comment-list__tag {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: rgb(var(--v-theme-primary));
+  background: rgba(var(--v-theme-primary), 0.14);
+  border-radius: 999px;
+  padding: 1px 6px;
+}
+.comment-list__drawing {
+  font-size: 12px;
+  color: rgb(var(--v-theme-error));
+}
+.comment-list__done {
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+  background: rgb(var(--v-theme-primary));
+  color: rgb(var(--v-theme-on-primary));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.comment-list__body {
+  font-size: 13px;
+  line-height: 19px;
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.comment-list__item--done .comment-list__body {
+  text-decoration: line-through;
+  color: rgb(var(--v-theme-text-tertiary));
+}
+.comment-list__body--removed {
+  font-style: italic;
+  color: rgb(var(--v-theme-text-tertiary));
+}
+.comment-list__edited {
+  font-size: 11px;
+  color: rgb(var(--v-theme-text-tertiary));
+  margin-left: 4px;
+}
+.comment-list__actions {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+.comment-list__link {
+  font-size: 12px;
+  color: rgb(var(--v-theme-text-tertiary));
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+.comment-list__link--danger {
+  color: rgb(var(--v-theme-error));
+}
+.comment-list__confirm {
+  font-size: 12px;
+  display: inline-flex;
+  gap: 10px;
+}
+</style>

@@ -3471,7 +3471,18 @@
         "uploadNotOpen": "Deze upload is beëindigd. Start hem opnieuw.",
         "tooManyUploads": "Er staan te veel uploads tegelijk open. Rond er eerst een af of annuleer er een.",
         "adsMissing": "Elke ad heeft een versie nodig voordat de opdracht ter review kan worden verstuurd.",
-        "alreadySubmitted": "Deze opdracht is al ter review verstuurd."
+        "alreadySubmitted": "Deze opdracht is al ter review verstuurd.",
+        "versionChanged": "Intussen kwam er een nieuwere versie. Bekijk die voordat je beslist.",
+        "versionNotCurrent": "Dit is niet de huidige versie, dus er kunnen geen nieuwe opmerkingen of beslissingen bij.",
+        "roundClosed": "Deze revisieronde is gesloten.",
+        "alreadyDecided": "Over deze ad is al beslist.",
+        "changesNeedComment": "Schrijf een notitie, of plaats eerst minstens één opmerking bij deze versie.",
+        "drawingInvalid": "Deze tekening kan niet worden opgeslagen. Maak hem eenvoudiger en probeer het opnieuw.",
+        "timeOutside": "Dat moment valt buiten de video.",
+        "adsNotFixed": "Elke teruggestuurde ad heeft een nieuwe versie nodig voordat je opnieuw indient.",
+        "noOpenRound": "Deze opdracht heeft geen open revisieronde.",
+        "notInReview": "Deze opdracht is niet in review.",
+        "invalid": "Iets in dit verzoek werd niet geaccepteerd. Controleer het en probeer het opnieuw."
       },
       "agency": {
         "title": "Bewerking",
@@ -3601,7 +3612,144 @@
         "close": "Sluiten",
         "link": "Oplevering",
         "pageTitle": "{wave} — oplevering",
-        "back": "Terug naar de montage van de wave"
+        "back": "Terug naar de montage van de wave",
+        "reviewCounts": "{approved} goedgekeurd · {changes} teruggestuurd"
+      },
+      "review": {
+        "title": "Ads beoordelen",
+        "back": "Terug naar de bewerking van de wave",
+        "approvedOf": "{approved} van {total} ads goedgekeurd",
+        "allApproved": "Alle ads van deze opdracht zijn goedgekeurd. Versturen naar de klant komt in een latere update.",
+        "ads": "Ads van deze opdracht",
+        "adLabel": "Ad {n} · Hook {code}",
+        "noAds": "Deze opdracht heeft nog geen ads.",
+        "open": "Ads beoordelen",
+        "openScript": "Ads beoordelen · Script {n}",
+        "versions": {
+          "label": "Versies",
+          "current": "Huidig",
+          "notCurrent": "Je kijkt naar V{v}, dat is niet de huidige versie. V{current} is de huidige: nieuwe opmerkingen en beslissingen horen daar.",
+          "toCurrent": "V{v} tonen"
+        },
+        "player": {
+          "download": "Downloaden",
+          "noVersion": "Voor deze ad is nog geen versie geüpload.",
+          "marker": "Opmerking op {time}",
+          "scrub": "Positie in de video",
+          "play": "Afspelen",
+          "pause": "Pauze",
+          "back": "Een stukje terug",
+          "forward": "Een stukje vooruit",
+          "speed": "Snelheid {speed}×",
+          "fullscreen": "Volledig scherm"
+        },
+        "draw": {
+          "tools": "Tekengereedschap",
+          "tool": {
+            "pen": "Pen",
+            "arrow": "Pijl",
+            "rect": "Rechthoek",
+            "ellipse": "Ellips"
+          },
+          "color": {
+            "red": "Rood",
+            "yellow": "Geel",
+            "green": "Groen",
+            "blue": "Blauw",
+            "white": "Wit"
+          },
+          "width": "Lijndikte {n}",
+          "undo": "Ongedaan maken",
+          "clear": "Wissen",
+          "count": "{n} van {max} vormen",
+          "full": "De tekening is vol.",
+          "phone": "Tekenen op het beeld werkt op een computer. Hier kun je kijken, reageren en beslissen."
+        },
+        "composer": {
+          "pinned": "Je opmerking is vastgezet op dit moment.",
+          "pauseFirst": "Pauzeer de video om op een moment te reageren.",
+          "label": "Je opmerking",
+          "draw": "Tekenen",
+          "drawingCount": "Tekening: {n} vormen",
+          "send": "Plaatsen"
+        },
+        "comments": {
+          "all": "Opmerkingen",
+          "filter": "Opmerkingen tonen",
+          "filters": {
+            "all": "Alle {n}",
+            "open": "Open {n}",
+            "done": "Klaar {n}"
+          },
+          "none": "Nog geen opmerkingen bij deze versie.",
+          "noneHere": "Geen opmerkingen voor dit filter.",
+          "tick": "Opmerking op {time} als klaar markeren",
+          "doneByEditor": "Door de editor als klaar gemarkeerd",
+          "jump": "Naar {time}",
+          "editorTag": "Editor",
+          "drawing": "Tekening",
+          "removed": "Opmerking verwijderd",
+          "editLabel": "Je opmerking bewerken",
+          "save": "Opslaan",
+          "cancel": "Annuleren",
+          "edited": "(bewerkt)",
+          "edit": "Bewerken",
+          "remove": "Verwijderen",
+          "removeAsk": "Deze opmerking verwijderen?",
+          "removeYes": "Verwijderen"
+        },
+        "decision": {
+          "title": "Jouw beslissing over deze ad",
+          "versionChanged": "Terwijl je keek kwam er een nieuwere versie. Die wordt nu getoond: beslis daarover.",
+          "approvedBy": "V{v} goedgekeurd door {name} op {day}. De ad is vergrendeld.",
+          "approved": "Goedgekeurd. De ad is vergrendeld.",
+          "hookChanged": "Terug in review: de tekst van de hook is na de goedkeuring gewijzigd. Controleer of de montage nog klopt.",
+          "changesBy": "Wijzigingen gevraagd op V{v} door {name} op {day}.",
+          "approve": "Goedkeuren",
+          "askChanges": "Wijzigingen vragen",
+          "onlyCurrent": "Er wordt beslist over de huidige versie.",
+          "waitingEditor": "Wacht op de volgende versie van de editor.",
+          "notNow": "Over deze ad kan nu niet worden beslist.",
+          "dialogTitle": "Wijzigingen vragen",
+          "noteLabel": "Notitie voor de editor",
+          "noteOptional": "De notitie mag leeg blijven: deze versie heeft {n} opmerkingen voor de editor.",
+          "noteNeeded": "Schrijf een notitie: deze versie heeft geen opmerkingen, dus de editor moet weten wat er moet veranderen.",
+          "send": "Naar de editor sturen"
+        },
+        "tabs": {
+          "comments": "Opmerkingen {n}",
+          "script": "Script",
+          "details": "Details"
+        },
+        "script": {
+          "language": "Taal",
+          "both": "Beide",
+          "none": "Het script is niet beschikbaar.",
+          "hook": "Hook {code}",
+          "line": "Regel {n}",
+          "cta": "Regel {n} · call-to-action",
+          "missing": "Geen tekst in deze taal."
+        },
+        "details": {
+          "ad": "Ad",
+          "version": "Versie",
+          "uploaded": "Geüpload",
+          "file": "Bestand",
+          "format": "Formaat",
+          "length": "Lengte",
+          "size": "Grootte",
+          "creative": "Creatie",
+          "creator": "Creator",
+          "market": "Markt",
+          "hook": "Hook",
+          "versions": "Versies",
+          "comments": "{n} opmerkingen",
+          "decisions": "Beslissingen",
+          "decision": {
+            "approved": "V{v} goedgekeurd door {name}",
+            "changes_requested": "Wijzigingen gevraagd op V{v} door {name}"
+          }
+        }
       }
     }
   },

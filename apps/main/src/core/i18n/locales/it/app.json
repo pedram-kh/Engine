@@ -3471,7 +3471,18 @@
         "uploadNotOpen": "Questo caricamento è terminato. Avvialo di nuovo.",
         "tooManyUploads": "Ci sono troppi caricamenti aperti contemporaneamente. Termina o annulla prima uno di essi.",
         "adsMissing": "Ogni annuncio ha bisogno di una versione prima che il lavoro possa essere inviato in revisione.",
-        "alreadySubmitted": "Questo lavoro è già stato inviato in revisione."
+        "alreadySubmitted": "Questo lavoro è già stato inviato in revisione.",
+        "versionChanged": "Nel frattempo è arrivata una versione più recente. Guardala prima di decidere.",
+        "versionNotCurrent": "Questa non è la versione attuale, quindi non accetta nuovi commenti né decisioni.",
+        "roundClosed": "Questo giro di revisione è chiuso.",
+        "alreadyDecided": "Su questo annuncio è già stato deciso.",
+        "changesNeedComment": "Scrivi una nota, o lascia prima almeno un commento su questa versione.",
+        "drawingInvalid": "Questo disegno non può essere salvato. Semplificalo e riprova.",
+        "timeOutside": "Quel momento è fuori dal video.",
+        "adsNotFixed": "Ogni annuncio rimandato ha bisogno di una nuova versione prima di inviare di nuovo.",
+        "noOpenRound": "Questo lavoro non ha un giro di revisione aperto.",
+        "notInReview": "Questo lavoro non è in revisione.",
+        "invalid": "Qualcosa in questa richiesta non è stato accettato. Controlla e riprova."
       },
       "agency": {
         "title": "Montaggio",
@@ -3601,7 +3612,144 @@
         "close": "Chiudi",
         "link": "Consegne",
         "pageTitle": "{wave} — consegne",
-        "back": "Torna all'editing della wave"
+        "back": "Torna all'editing della wave",
+        "reviewCounts": "{approved} approvati · {changes} rimandati"
+      },
+      "review": {
+        "title": "Rivedi gli annunci",
+        "back": "Torna al montaggio dell'ondata",
+        "approvedOf": "{approved} annunci approvati su {total}",
+        "allApproved": "Tutti gli annunci di questo lavoro sono approvati. L'invio al cliente arriverà in un prossimo aggiornamento.",
+        "ads": "Annunci di questo lavoro",
+        "adLabel": "Annuncio {n} · Hook {code}",
+        "noAds": "Questo lavoro non ha ancora annunci.",
+        "open": "Rivedi gli annunci",
+        "openScript": "Rivedi gli annunci · Script {n}",
+        "versions": {
+          "label": "Versioni",
+          "current": "Attuale",
+          "notCurrent": "Stai guardando V{v}, che non è la versione attuale. Quella attuale è V{current}: nuovi commenti e decisioni vanno lì.",
+          "toCurrent": "Mostra V{v}"
+        },
+        "player": {
+          "download": "Scarica",
+          "noVersion": "Per questo annuncio non è ancora stata caricata nessuna versione.",
+          "marker": "Commento a {time}",
+          "scrub": "Posizione nel video",
+          "play": "Riproduci",
+          "pause": "Pausa",
+          "back": "Un po' indietro",
+          "forward": "Un po' avanti",
+          "speed": "Velocità {speed}×",
+          "fullscreen": "Schermo intero"
+        },
+        "draw": {
+          "tools": "Strumenti di disegno",
+          "tool": {
+            "pen": "Penna",
+            "arrow": "Freccia",
+            "rect": "Rettangolo",
+            "ellipse": "Ellisse"
+          },
+          "color": {
+            "red": "Rosso",
+            "yellow": "Giallo",
+            "green": "Verde",
+            "blue": "Blu",
+            "white": "Bianco"
+          },
+          "width": "Spessore {n}",
+          "undo": "Annulla",
+          "clear": "Cancella",
+          "count": "{n} forme su {max}",
+          "full": "Il disegno è pieno.",
+          "phone": "Disegnare sull'immagine funziona su un computer. Qui puoi guardare, commentare e decidere."
+        },
+        "composer": {
+          "pinned": "Il tuo commento è fissato a questo momento.",
+          "pauseFirst": "Metti in pausa il video per commentare un momento.",
+          "label": "Il tuo commento",
+          "draw": "Disegna",
+          "drawingCount": "Disegno: {n} forme",
+          "send": "Commenta"
+        },
+        "comments": {
+          "all": "Commenti",
+          "filter": "Mostra i commenti",
+          "filters": {
+            "all": "Tutti {n}",
+            "open": "Aperti {n}",
+            "done": "Fatti {n}"
+          },
+          "none": "Ancora nessun commento su questa versione.",
+          "noneHere": "Nessun commento corrisponde a questo filtro.",
+          "tick": "Segna il commento a {time} come fatto",
+          "doneByEditor": "Segnato come fatto dal montatore",
+          "jump": "Vai a {time}",
+          "editorTag": "Montatore",
+          "drawing": "Disegno",
+          "removed": "Commento rimosso",
+          "editLabel": "Modifica il tuo commento",
+          "save": "Salva",
+          "cancel": "Annulla",
+          "edited": "(modificato)",
+          "edit": "Modifica",
+          "remove": "Rimuovi",
+          "removeAsk": "Rimuovere questo commento?",
+          "removeYes": "Rimuovi"
+        },
+        "decision": {
+          "title": "La tua decisione su questo annuncio",
+          "versionChanged": "Mentre guardavi è arrivata una versione più recente. Ora è mostrata: decidi su quella.",
+          "approvedBy": "V{v} approvata da {name} il {day}. L'annuncio è bloccato.",
+          "approved": "Approvato. L'annuncio è bloccato.",
+          "hookChanged": "Di nuovo in revisione: il testo dell'hook è cambiato dopo l'approvazione. Controlla che il montaggio corrisponda ancora.",
+          "changesBy": "Modifiche chieste su V{v} da {name} il {day}.",
+          "approve": "Approva",
+          "askChanges": "Chiedi modifiche",
+          "onlyCurrent": "Si decide sulla versione attuale.",
+          "waitingEditor": "In attesa della prossima versione del montatore.",
+          "notNow": "Al momento non si può decidere su questo annuncio.",
+          "dialogTitle": "Chiedi modifiche",
+          "noteLabel": "Nota per il montatore",
+          "noteOptional": "La nota può restare vuota: questa versione ha {n} commenti per il montatore.",
+          "noteNeeded": "Scrivi una nota: questa versione non ha commenti, quindi il montatore deve sapere cosa cambiare.",
+          "send": "Invia al montatore"
+        },
+        "tabs": {
+          "comments": "Commenti {n}",
+          "script": "Script",
+          "details": "Dettagli"
+        },
+        "script": {
+          "language": "Lingua",
+          "both": "Entrambe",
+          "none": "Lo script non è disponibile.",
+          "hook": "Hook {code}",
+          "line": "Riga {n}",
+          "cta": "Riga {n} · invito all'azione",
+          "missing": "Nessun testo in questa lingua."
+        },
+        "details": {
+          "ad": "Annuncio",
+          "version": "Versione",
+          "uploaded": "Caricato",
+          "file": "File",
+          "format": "Formato",
+          "length": "Durata",
+          "size": "Dimensione",
+          "creative": "Creatività",
+          "creator": "Creator",
+          "market": "Mercato",
+          "hook": "Hook",
+          "versions": "Versioni",
+          "comments": "{n} commenti",
+          "decisions": "Decisioni",
+          "decision": {
+            "approved": "V{v} approvata da {name}",
+            "changes_requested": "Modifiche chieste su V{v} da {name}"
+          }
+        }
       }
     }
   },

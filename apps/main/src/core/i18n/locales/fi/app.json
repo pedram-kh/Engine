@@ -3471,7 +3471,18 @@
         "uploadNotOpen": "Tämä lataus on päättynyt. Aloita se alusta.",
         "tooManyUploads": "Liian monta latausta on auki yhtä aikaa. Viimeistele tai peruuta ensin jokin niistä.",
         "adsMissing": "Jokaisella mainoksella on oltava versio, ennen kuin työn voi lähettää tarkistettavaksi.",
-        "alreadySubmitted": "Tämä työ on jo lähetetty tarkistettavaksi."
+        "alreadySubmitted": "Tämä työ on jo lähetetty tarkistettavaksi.",
+        "versionChanged": "Sillä välin saapui uudempi versio. Katso se ennen päätöstä.",
+        "versionNotCurrent": "Tämä ei ole nykyinen versio, joten se ei ota vastaan uusia kommentteja tai päätöksiä.",
+        "roundClosed": "Tämä korjauskierros on suljettu.",
+        "alreadyDecided": "Tästä mainoksesta on jo päätetty.",
+        "changesNeedComment": "Kirjoita viesti tai jätä ensin vähintään yksi kommentti tähän versioon.",
+        "drawingInvalid": "Tätä piirrosta ei voi tallentaa. Yksinkertaista sitä ja yritä uudelleen.",
+        "timeOutside": "Tuo hetki on videon ulkopuolella.",
+        "adsNotFixed": "Jokainen palautettu mainos tarvitsee uuden version ennen uutta lähetystä.",
+        "noOpenRound": "Tällä työllä ei ole avointa korjauskierrosta.",
+        "notInReview": "Tämä työ ei ole tarkistettavana.",
+        "invalid": "Jotain tässä pyynnössä ei hyväksytty. Tarkista ja yritä uudelleen."
       },
       "agency": {
         "title": "Editointi",
@@ -3601,7 +3612,144 @@
         "close": "Sulje",
         "link": "Toimitukset",
         "pageTitle": "{wave} — toimitukset",
-        "back": "Takaisin aallon editointiin"
+        "back": "Takaisin aallon editointiin",
+        "reviewCounts": "{approved} hyväksytty · {changes} palautettu"
+      },
+      "review": {
+        "title": "Tarkista mainokset",
+        "back": "Takaisin aallon editointiin",
+        "approvedOf": "{approved}/{total} mainosta hyväksytty",
+        "allApproved": "Kaikki tämän työn mainokset on hyväksytty. Lähetys asiakkaalle tulee myöhemmässä päivityksessä.",
+        "ads": "Tämän työn mainokset",
+        "adLabel": "Mainos {n} · Koukku {code}",
+        "noAds": "Tällä työllä ei ole vielä mainoksia.",
+        "open": "Tarkista mainokset",
+        "openScript": "Tarkista mainokset · Käsikirjoitus {n}",
+        "versions": {
+          "label": "Versiot",
+          "current": "Nykyinen",
+          "notCurrent": "Katsot versiota V{v}, joka ei ole nykyinen versio. Nykyinen on V{current}: uudet kommentit ja päätökset kuuluvat sinne.",
+          "toCurrent": "Näytä V{v}"
+        },
+        "player": {
+          "download": "Lataa",
+          "noVersion": "Tälle mainokselle ei ole vielä ladattu versiota.",
+          "marker": "Kommentti kohdassa {time}",
+          "scrub": "Kohta videossa",
+          "play": "Toista",
+          "pause": "Tauko",
+          "back": "Vähän taaksepäin",
+          "forward": "Vähän eteenpäin",
+          "speed": "Nopeus {speed}×",
+          "fullscreen": "Koko näyttö"
+        },
+        "draw": {
+          "tools": "Piirtotyökalut",
+          "tool": {
+            "pen": "Kynä",
+            "arrow": "Nuoli",
+            "rect": "Suorakulmio",
+            "ellipse": "Ellipsi"
+          },
+          "color": {
+            "red": "Punainen",
+            "yellow": "Keltainen",
+            "green": "Vihreä",
+            "blue": "Sininen",
+            "white": "Valkoinen"
+          },
+          "width": "Viivan paksuus {n}",
+          "undo": "Kumoa",
+          "clear": "Tyhjennä",
+          "count": "{n}/{max} muotoa",
+          "full": "Piirros on täynnä.",
+          "phone": "Kuvaan piirtäminen toimii tietokoneella. Täällä voit katsoa, kommentoida ja päättää."
+        },
+        "composer": {
+          "pinned": "Kommenttisi on kiinnitetty tähän hetkeen.",
+          "pauseFirst": "Pysäytä video kommentoidaksesi hetkeä.",
+          "label": "Kommenttisi",
+          "draw": "Piirrä",
+          "drawingCount": "Piirros: {n} muotoa",
+          "send": "Kommentoi"
+        },
+        "comments": {
+          "all": "Kommentit",
+          "filter": "Näytä kommentit",
+          "filters": {
+            "all": "Kaikki {n}",
+            "open": "Avoimet {n}",
+            "done": "Valmiit {n}"
+          },
+          "none": "Tähän versioon ei ole vielä kommentteja.",
+          "noneHere": "Mikään kommentti ei vastaa suodatinta.",
+          "tick": "Merkitse kohdan {time} kommentti valmiiksi",
+          "doneByEditor": "Editoija merkitsi valmiiksi",
+          "jump": "Siirry kohtaan {time}",
+          "editorTag": "Editoija",
+          "drawing": "Piirros",
+          "removed": "Kommentti poistettu",
+          "editLabel": "Muokkaa kommenttiasi",
+          "save": "Tallenna",
+          "cancel": "Peruuta",
+          "edited": "(muokattu)",
+          "edit": "Muokkaa",
+          "remove": "Poista",
+          "removeAsk": "Poistetaanko tämä kommentti?",
+          "removeYes": "Poista"
+        },
+        "decision": {
+          "title": "Päätöksesi tästä mainoksesta",
+          "versionChanged": "Katsoessasi saapui uudempi versio. Se näytetään nyt: päätä siitä.",
+          "approvedBy": "V{v} hyväksytty, hyväksyjä {name}, {day}. Mainos on lukittu.",
+          "approved": "Hyväksytty. Mainos on lukittu.",
+          "hookChanged": "Takaisin tarkistuksessa: koukun teksti muuttui hyväksynnän jälkeen. Tarkista, että leikkaus vastaa yhä.",
+          "changesBy": "Muutoksia pyydetty versioon V{v}, pyytäjä {name}, {day}.",
+          "approve": "Hyväksy",
+          "askChanges": "Pyydä muutoksia",
+          "onlyCurrent": "Päätökset tehdään nykyisestä versiosta.",
+          "waitingEditor": "Odottaa editoijan seuraavaa versiota.",
+          "notNow": "Tästä mainoksesta ei voi päättää juuri nyt.",
+          "dialogTitle": "Pyydä muutoksia",
+          "noteLabel": "Viesti editoijalle",
+          "noteOptional": "Viestin voi jättää tyhjäksi: tässä versiossa on {n} kommenttia editoijalle.",
+          "noteNeeded": "Kirjoita viesti: tässä versiossa ei ole kommentteja, joten editoijan täytyy tietää, mitä muuttaa.",
+          "send": "Lähetä editoijalle"
+        },
+        "tabs": {
+          "comments": "Kommentit {n}",
+          "script": "Käsikirjoitus",
+          "details": "Tiedot"
+        },
+        "script": {
+          "language": "Kieli",
+          "both": "Molemmat",
+          "none": "Käsikirjoitus ei ole saatavilla.",
+          "hook": "Koukku {code}",
+          "line": "Rivi {n}",
+          "cta": "Rivi {n} · toimintakehotus",
+          "missing": "Tällä kielellä ei ole tekstiä."
+        },
+        "details": {
+          "ad": "Mainos",
+          "version": "Versio",
+          "uploaded": "Ladattu",
+          "file": "Tiedosto",
+          "format": "Muoto",
+          "length": "Pituus",
+          "size": "Koko",
+          "creative": "Luova sisältö",
+          "creator": "Sisällöntuottaja",
+          "market": "Markkina",
+          "hook": "Koukku",
+          "versions": "Versiot",
+          "comments": "{n} kommenttia",
+          "decisions": "Päätökset",
+          "decision": {
+            "approved": "V{v} hyväksytty, hyväksyjä {name}",
+            "changes_requested": "Muutoksia pyydetty versioon V{v}, pyytäjä {name}"
+          }
+        }
       }
     }
   },

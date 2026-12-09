@@ -10,6 +10,7 @@
  */
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
+import type { RouteLocationRaw } from 'vue-router'
 import type {
   EditingDeliverableAd,
   EditingDeliverableJob,
@@ -28,6 +29,11 @@ import '@/modules/editing/editing.css'
 const props = defineProps<{
   agencyId: string
   data: EditingDeliverables
+  /**
+   * PL-7.3: where a job's "Review ads" (the agency) or "Revision round" (the editor) leads; null for no link. The page decides, so
+   * this view keeps no route of its own.
+   */
+  jobLink?: (job: EditingDeliverableJob) => { to: RouteLocationRaw; label: string } | null
 }>()
 
 const { t } = useI18n()
@@ -54,6 +60,12 @@ const failure = ref<string | null>(null)
 
 function adLabel(ad: EditingDeliverableAd): string {
   return t('app.editing.ads.hookCode', { code: ad.code ?? ad.position })
+}
+
+/** Zero or one link for a job (a list, so no link adds no node). */
+function linksFor(job: EditingDeliverableJob): Array<{ to: RouteLocationRaw; label: string }> {
+  const l = props.jobLink?.(job) ?? null
+  return l === null ? [] : [l]
 }
 
 function canOpen(job: EditingDeliverableJob, ad: EditingDeliverableAd): boolean {
@@ -180,6 +192,29 @@ function closePlayer(): void {
                     t('app.editing.deliverables.ofUploaded', { total: job.counts.total })
                   }}</span>
                 </span>
+                <span
+                  v-if="job.counts.approved > 0 || job.counts.changes_requested > 0"
+                  class="text-caption editing-text-secondary"
+                  :data-test="`deliverables-job-review-${job.id}`"
+                >
+                  {{
+                    t('app.editing.deliverables.reviewCounts', {
+                      approved: job.counts.approved,
+                      changes: job.counts.changes_requested,
+                    })
+                  }}
+                </span>
+                <v-btn
+                  v-for="l in linksFor(job)"
+                  :key="`link-${job.id}-${l.label}`"
+                  :to="l.to"
+                  size="small"
+                  variant="outlined"
+                  class="text-none"
+                  :data-test="`deliverables-job-link-${job.id}`"
+                >
+                  {{ l.label }}
+                </v-btn>
               </div>
             </header>
             <div class="dlv__ads">

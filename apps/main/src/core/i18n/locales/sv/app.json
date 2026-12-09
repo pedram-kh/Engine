@@ -3471,7 +3471,18 @@
         "uploadNotOpen": "Den här uppladdningen har avslutats. Starta den igen.",
         "tooManyUploads": "För många uppladdningar är öppna samtidigt. Slutför eller avbryt en först.",
         "adsMissing": "Varje annons behöver en version innan uppdraget kan skickas för granskning.",
-        "alreadySubmitted": "Det här uppdraget har redan skickats för granskning."
+        "alreadySubmitted": "Det här uppdraget har redan skickats för granskning.",
+        "versionChanged": "En nyare version kom under tiden. Titta på den innan du beslutar.",
+        "versionNotCurrent": "Det här är inte den aktuella versionen, så den tar inte emot nya kommentarer eller beslut.",
+        "roundClosed": "Den här revideringsomgången är stängd.",
+        "alreadyDecided": "Den här annonsen har redan beslutats.",
+        "changesNeedComment": "Skriv en anteckning, eller lämna först minst en kommentar på den här versionen.",
+        "drawingInvalid": "Den här ritningen kan inte sparas. Gör den enklare och försök igen.",
+        "timeOutside": "Det ögonblicket ligger utanför videon.",
+        "adsNotFixed": "Varje återskickad annons behöver en ny version innan du skickar in igen.",
+        "noOpenRound": "Det här jobbet har ingen öppen revideringsomgång.",
+        "notInReview": "Det här jobbet är inte under granskning.",
+        "invalid": "Något i begäran godtogs inte. Kontrollera och försök igen."
       },
       "agency": {
         "title": "Redigering",
@@ -3601,7 +3612,144 @@
         "close": "Stäng",
         "link": "Leveranser",
         "pageTitle": "{wave} — leveranser",
-        "back": "Tillbaka till vågens redigering"
+        "back": "Tillbaka till vågens redigering",
+        "reviewCounts": "{approved} godkända · {changes} återskickade"
+      },
+      "review": {
+        "title": "Granska annonser",
+        "back": "Tillbaka till vågens redigering",
+        "approvedOf": "{approved} av {total} annonser godkända",
+        "allApproved": "Alla annonser i det här jobbet är godkända. Att skicka till kunden kommer i en senare uppdatering.",
+        "ads": "Annonser i det här jobbet",
+        "adLabel": "Annons {n} · Hook {code}",
+        "noAds": "Det här jobbet har inga annonser än.",
+        "open": "Granska annonser",
+        "openScript": "Granska annonser · Manus {n}",
+        "versions": {
+          "label": "Versioner",
+          "current": "Aktuell",
+          "notCurrent": "Du tittar på V{v}, som inte är den aktuella versionen. V{current} är aktuell: nya kommentarer och beslut hör hemma där.",
+          "toCurrent": "Visa V{v}"
+        },
+        "player": {
+          "download": "Ladda ner",
+          "noVersion": "Ingen version har laddats upp för den här annonsen än.",
+          "marker": "Kommentar vid {time}",
+          "scrub": "Position i videon",
+          "play": "Spela",
+          "pause": "Pausa",
+          "back": "Lite bakåt",
+          "forward": "Lite framåt",
+          "speed": "Hastighet {speed}×",
+          "fullscreen": "Helskärm"
+        },
+        "draw": {
+          "tools": "Ritverktyg",
+          "tool": {
+            "pen": "Penna",
+            "arrow": "Pil",
+            "rect": "Rektangel",
+            "ellipse": "Ellips"
+          },
+          "color": {
+            "red": "Röd",
+            "yellow": "Gul",
+            "green": "Grön",
+            "blue": "Blå",
+            "white": "Vit"
+          },
+          "width": "Linjebredd {n}",
+          "undo": "Ångra",
+          "clear": "Rensa",
+          "count": "{n} av {max} former",
+          "full": "Ritningen är full.",
+          "phone": "Att rita på bilden fungerar på en dator. Här kan du titta, kommentera och besluta."
+        },
+        "composer": {
+          "pinned": "Din kommentar är fäst vid det här ögonblicket.",
+          "pauseFirst": "Pausa videon för att kommentera ett ögonblick.",
+          "label": "Din kommentar",
+          "draw": "Rita",
+          "drawingCount": "Ritning: {n} former",
+          "send": "Kommentera"
+        },
+        "comments": {
+          "all": "Kommentarer",
+          "filter": "Visa kommentarer",
+          "filters": {
+            "all": "Alla {n}",
+            "open": "Öppna {n}",
+            "done": "Klara {n}"
+          },
+          "none": "Inga kommentarer på den här versionen än.",
+          "noneHere": "Inga kommentarer matchar filtret.",
+          "tick": "Markera kommentaren vid {time} som klar",
+          "doneByEditor": "Markerad som klar av redigeraren",
+          "jump": "Gå till {time}",
+          "editorTag": "Redigerare",
+          "drawing": "Ritning",
+          "removed": "Kommentar borttagen",
+          "editLabel": "Redigera din kommentar",
+          "save": "Spara",
+          "cancel": "Avbryt",
+          "edited": "(redigerad)",
+          "edit": "Redigera",
+          "remove": "Ta bort",
+          "removeAsk": "Ta bort den här kommentaren?",
+          "removeYes": "Ta bort"
+        },
+        "decision": {
+          "title": "Ditt beslut om den här annonsen",
+          "versionChanged": "En nyare version kom medan du tittade. Den visas nu: besluta om den.",
+          "approvedBy": "V{v} godkänd av {name} den {day}. Annonsen är låst.",
+          "approved": "Godkänd. Annonsen är låst.",
+          "hookChanged": "Tillbaka i granskning: hookens text ändrades efter godkännandet. Kontrollera att klippet fortfarande stämmer.",
+          "changesBy": "Ändringar begärda på V{v} av {name} den {day}.",
+          "approve": "Godkänn",
+          "askChanges": "Begär ändringar",
+          "onlyCurrent": "Beslut fattas om den aktuella versionen.",
+          "waitingEditor": "Väntar på redigerarens nästa version.",
+          "notNow": "Det går inte att besluta om den här annonsen just nu.",
+          "dialogTitle": "Begär ändringar",
+          "noteLabel": "Anteckning till redigeraren",
+          "noteOptional": "Anteckningen får vara tom: den här versionen har {n} kommentarer till redigeraren.",
+          "noteNeeded": "Skriv en anteckning: den här versionen har inga kommentarer, så redigeraren behöver veta vad som ska ändras.",
+          "send": "Skicka till redigeraren"
+        },
+        "tabs": {
+          "comments": "Kommentarer {n}",
+          "script": "Manus",
+          "details": "Detaljer"
+        },
+        "script": {
+          "language": "Språk",
+          "both": "Båda",
+          "none": "Manuset är inte tillgängligt.",
+          "hook": "Hook {code}",
+          "line": "Rad {n}",
+          "cta": "Rad {n} · uppmaning",
+          "missing": "Ingen text på det här språket."
+        },
+        "details": {
+          "ad": "Annons",
+          "version": "Version",
+          "uploaded": "Uppladdad",
+          "file": "Fil",
+          "format": "Format",
+          "length": "Längd",
+          "size": "Storlek",
+          "creative": "Kreativ",
+          "creator": "Kreatör",
+          "market": "Marknad",
+          "hook": "Hook",
+          "versions": "Versioner",
+          "comments": "{n} kommentarer",
+          "decisions": "Beslut",
+          "decision": {
+            "approved": "V{v} godkänd av {name}",
+            "changes_requested": "Ändringar begärda på V{v} av {name}"
+          }
+        }
       }
     }
   },

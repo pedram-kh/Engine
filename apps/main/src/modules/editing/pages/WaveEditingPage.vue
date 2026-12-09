@@ -21,7 +21,7 @@ import { useAuthStore } from '@/modules/auth/stores/useAuthStore'
 import { membersApi } from '@/modules/agency-users/api/members.api'
 import { wavesApi } from '@/modules/waves/api/waves.api'
 import { editingApi } from '@/modules/editing/api/editing.api'
-import { formatDay } from '@/modules/editing/jobView'
+import { formatDay, reviewable } from '@/modules/editing/jobView'
 import EditingJobPill from '@/modules/editing/components/EditingJobPill.vue'
 import EditingJobPanel from '@/modules/editing/components/EditingJobPanel.vue'
 import WaveEditingSpecCard from '@/modules/editing/components/WaveEditingSpecCard.vue'
@@ -209,7 +209,21 @@ onMounted(async () => {
                 }}
               </td>
               <td>{{ formatDay(j.due_on, locale) ?? '—' }}</td>
-              <td class="text-right">
+              <td class="text-right wave-editing__actions">
+                <v-btn
+                  v-if="reviewable(j.state)"
+                  size="small"
+                  variant="flat"
+                  color="primary"
+                  class="text-none mr-2"
+                  :to="{
+                    name: 'waves.editing.review',
+                    params: { ulid: brandUlid, waveUlid, jobUlid: j.id },
+                  }"
+                  :data-test="`wave-editing-review-${j.id}`"
+                >
+                  {{ t('app.editing.review.open') }}
+                </v-btn>
                 <v-btn
                   size="small"
                   variant="outlined"
@@ -258,6 +272,9 @@ onMounted(async () => {
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  white-space: nowrap;
+}
+.wave-editing__actions {
   white-space: nowrap;
 }
 .wave-editing__tablewrap {

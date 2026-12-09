@@ -37,6 +37,10 @@ vi.mock('@/modules/campaigns/api/campaigns.api', () => ({
 // The Messages tab (campaign-messages chunk) builds an agency chat transport;
 // stub the factory so the ChatPanel stub receives a truthy transport without
 // touching the network.
+// PL-7.3: the board card's "Review ads" reads the wave's editing jobs (only with features.editing).
+vi.mock('@/modules/editing/api/editing.api', () => ({
+  editingApi: { jobs: vi.fn() },
+}))
 vi.mock('@/modules/messaging/api/messaging.api', () => ({
   agencyChatTransport: vi.fn(() => ({ __transport: true })),
 }))
@@ -60,6 +64,8 @@ const CreatorProfileContentStub = {
 }
 
 import { campaignsApi } from '@/modules/campaigns/api/campaigns.api'
+import { editingApi } from '@/modules/editing/api/editing.api'
+import { useAuthStore } from '@/modules/auth/stores/useAuthStore'
 import { boardApi } from '../api/board.api'
 import { useBoardStore } from '../stores/useBoardStore'
 import BoardCardDrawer from './BoardCardDrawer.vue'
@@ -209,6 +215,8 @@ async function mountDrawer(
     postedContent?: ReturnType<typeof postedRow>[]
     /** PL-6.2 F3: the server's `wave_handoff` node (wave campaign, hand-off on). */
     waveHandoff?: Record<string, unknown>
+    /** PL-7.3: the reader's /me features.editing (default: not set, as before). */
+    editing?: boolean
     /** Newest-first, as the endpoint returns them. Drives the latest-draft row. */
     drafts?: Array<{
       version: number
@@ -220,6 +228,9 @@ async function mountDrawer(
   } = {},
 ) {
   setActivePinia(createPinia())
+  if (opts.editing !== undefined) {
+    useAuthStore().user = { attributes: { features: { editing: opts.editing } } } as never
+  }
   await seedStore()
   mockBoard.movements.mockResolvedValue({ data: movements })
   if (opts.files === 'error') {
@@ -285,6 +296,11 @@ async function mountDrawer(
     routes: [
       { path: '/campaigns/:ulid', name: 'campaigns.detail', component: { template: '<div />' } },
       { path: '/brands/:ulid', name: 'brands.detail', component: { template: '<div />' } },
+      {
+        path: '/brands/:ulid/waves/:waveUlid/editing/jobs/:jobUlid/review',
+        name: 'waves.editing.review',
+        component: { template: '<div />' },
+      },
     ],
   })
   await router.push('/campaigns/campaign-ulid')
@@ -871,6 +887,47 @@ describe('BoardCardDrawer', () => {
     const normal = await mountDrawer(card('a1'), [])
     expect(normal.find('[data-test="board-card-drawer-tab-drafts"]').exists()).toBe(true)
     normal.unmount()
+  })
+
+  describe('PL-7.3: "Review ads" for the creator\'s editing jobs', () => {
+    const WAVE = {
+      wave_status: 'confirmed',
+      handoff: { ready: true, reasons: [], state: 'sent', dates: null },
+      review: { wave: 'wave-ulid', brand: 'brand-ulid', slot: 'SLOT1' },
+    }
+    const row = (id: string, slot: string, state: string, n = 1) =>
+      ({ id, slot, state, script_number: n }) as never
+
+    it('flag off: no request and no node', async () => {
+      const wrapper = await mountDrawer(card('a1'), [], { waveHandoff: WAVE, editing: false })
+      expect(editingApi.jobs).not.toHaveBeenCalled()
+      expect(wrapper.find('[data-test="board-card-review-ads"]').exists()).toBe(false)
+      wrapper.unmount()
+    })
+
+    it("flag on: one link for this creator's job in review; other creators' and unsent jobs are left out", async () => {
+      vi.mocked(editingApi.jobs).mockResolvedValue([
+        row('JOB1', 'SLOT1', 'in_review'),
+        row('JOB2', 'SLOT1', 'editing', 2),
+        row('JOB3', 'SLOT2', 'in_review'),
+      ])
+      const wrapper = await mountDrawer(card('a1'), [], { waveHandoff: WAVE, editing: true })
+      expect(editingApi.jobs).toHaveBeenCalledWith('agency-ulid', 'all', 'wave-ulid')
+      const links = wrapper.findAll('[data-test^="board-card-review-ads-"]')
+      expect(links.map((l) => l.attributes('data-test'))).toEqual(['board-card-review-ads-JOB1'])
+      expect(links[0]!.text()).toBe('Review ads')
+      expect(links[0]!.attributes('href')).toBe(
+        '/brands/brand-ulid/waves/wave-ulid/editing/jobs/JOB1/review',
+      )
+      wrapper.unmount()
+    })
+
+    it('flag on but nothing sent for review yet: no node', async () => {
+      vi.mocked(editingApi.jobs).mockResolvedValue([row('JOB2', 'SLOT1', 'editing')])
+      const wrapper = await mountDrawer(card('a1'), [], { waveHandoff: WAVE, editing: true })
+      expect(wrapper.find('[data-test="board-card-review-ads"]').exists()).toBe(false)
+      wrapper.unmount()
+    })
   })
 
   it('PL-6.2 F3: with no `wave_handoff` the Detail tab is exactly what it was', async () => {

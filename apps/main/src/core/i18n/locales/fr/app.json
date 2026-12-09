@@ -3471,7 +3471,18 @@
         "uploadNotOpen": "Cet import est terminé. Relancez-le.",
         "tooManyUploads": "Trop d'imports sont ouverts en même temps. Terminez-en ou annulez-en un d'abord.",
         "adsMissing": "Chaque publicité doit avoir une version avant que la mission puisse être envoyée pour relecture.",
-        "alreadySubmitted": "Cette mission a déjà été envoyée pour relecture."
+        "alreadySubmitted": "Cette mission a déjà été envoyée pour relecture.",
+        "versionChanged": "Une version plus récente est arrivée entre-temps. Regardez-la avant de décider.",
+        "versionNotCurrent": "Ce n'est pas la version actuelle : elle ne prend ni nouveau commentaire ni décision.",
+        "roundClosed": "Cette série de révisions est close.",
+        "alreadyDecided": "Une décision a déjà été prise sur cette publicité.",
+        "changesNeedComment": "Écrivez une note, ou laissez d'abord au moins un commentaire sur cette version.",
+        "drawingInvalid": "Ce dessin ne peut pas être enregistré. Simplifiez-le et réessayez.",
+        "timeOutside": "Ce moment est en dehors de la vidéo.",
+        "adsNotFixed": "Chaque publicité renvoyée doit avoir une nouvelle version avant de soumettre à nouveau.",
+        "noOpenRound": "Cette mission n'a pas de série de révisions ouverte.",
+        "notInReview": "Cette mission n'est pas en revue.",
+        "invalid": "Un élément de cette demande n'a pas été accepté. Vérifiez et réessayez."
       },
       "agency": {
         "title": "Montage",
@@ -3601,7 +3612,144 @@
         "close": "Fermer",
         "link": "Livrables",
         "pageTitle": "{wave} — livrables",
-        "back": "Retour au montage de la vague"
+        "back": "Retour au montage de la vague",
+        "reviewCounts": "{approved} approuvées · {changes} renvoyées"
+      },
+      "review": {
+        "title": "Revoir les publicités",
+        "back": "Retour au montage de la vague",
+        "approvedOf": "{approved} publicités approuvées sur {total}",
+        "allApproved": "Toutes les publicités de cette mission sont approuvées. L'envoi au client arrive dans une prochaine mise à jour.",
+        "ads": "Publicités de cette mission",
+        "adLabel": "Publicité {n} · Accroche {code}",
+        "noAds": "Cette mission n'a pas encore de publicités.",
+        "open": "Revoir les publicités",
+        "openScript": "Revoir les publicités · Script {n}",
+        "versions": {
+          "label": "Versions",
+          "current": "Actuelle",
+          "notCurrent": "Vous regardez V{v}, qui n'est pas la version actuelle. La version actuelle est V{current} : les nouveaux commentaires et décisions s'y font.",
+          "toCurrent": "Afficher V{v}"
+        },
+        "player": {
+          "download": "Télécharger",
+          "noVersion": "Aucune version n'a encore été envoyée pour cette publicité.",
+          "marker": "Commentaire à {time}",
+          "scrub": "Position dans la vidéo",
+          "play": "Lire",
+          "pause": "Pause",
+          "back": "Un peu en arrière",
+          "forward": "Un peu en avant",
+          "speed": "Vitesse {speed}×",
+          "fullscreen": "Plein écran"
+        },
+        "draw": {
+          "tools": "Outils de dessin",
+          "tool": {
+            "pen": "Crayon",
+            "arrow": "Flèche",
+            "rect": "Rectangle",
+            "ellipse": "Ellipse"
+          },
+          "color": {
+            "red": "Rouge",
+            "yellow": "Jaune",
+            "green": "Vert",
+            "blue": "Bleu",
+            "white": "Blanc"
+          },
+          "width": "Épaisseur {n}",
+          "undo": "Annuler",
+          "clear": "Effacer",
+          "count": "{n} formes sur {max}",
+          "full": "Le dessin est plein.",
+          "phone": "Dessiner sur l'image fonctionne sur un ordinateur. Ici, vous pouvez regarder, commenter et décider."
+        },
+        "composer": {
+          "pinned": "Votre commentaire est épinglé à ce moment.",
+          "pauseFirst": "Mettez la vidéo en pause pour commenter un moment.",
+          "label": "Votre commentaire",
+          "draw": "Dessiner",
+          "drawingCount": "Dessin : {n} formes",
+          "send": "Commenter"
+        },
+        "comments": {
+          "all": "Commentaires",
+          "filter": "Afficher les commentaires",
+          "filters": {
+            "all": "Tous {n}",
+            "open": "Ouverts {n}",
+            "done": "Faits {n}"
+          },
+          "none": "Aucun commentaire sur cette version pour l'instant.",
+          "noneHere": "Aucun commentaire pour ce filtre.",
+          "tick": "Marquer le commentaire à {time} comme fait",
+          "doneByEditor": "Marqué comme fait par le monteur",
+          "jump": "Aller à {time}",
+          "editorTag": "Monteur",
+          "drawing": "Dessin",
+          "removed": "Commentaire supprimé",
+          "editLabel": "Modifier votre commentaire",
+          "save": "Enregistrer",
+          "cancel": "Annuler",
+          "edited": "(modifié)",
+          "edit": "Modifier",
+          "remove": "Supprimer",
+          "removeAsk": "Supprimer ce commentaire ?",
+          "removeYes": "Supprimer"
+        },
+        "decision": {
+          "title": "Votre décision sur cette publicité",
+          "versionChanged": "Une version plus récente est arrivée pendant que vous regardiez. Elle est affichée maintenant : décidez sur celle-ci.",
+          "approvedBy": "V{v} approuvée par {name} le {day}. La publicité est verrouillée.",
+          "approved": "Approuvée. La publicité est verrouillée.",
+          "hookChanged": "De retour en revue : le texte de l'accroche a changé après l'approbation. Vérifiez que le montage correspond toujours.",
+          "changesBy": "Modifications demandées sur V{v} par {name} le {day}.",
+          "approve": "Approuver",
+          "askChanges": "Demander des modifications",
+          "onlyCurrent": "Les décisions se prennent sur la version actuelle.",
+          "waitingEditor": "En attente de la prochaine version du monteur.",
+          "notNow": "Aucune décision n'est possible sur cette publicité pour le moment.",
+          "dialogTitle": "Demander des modifications",
+          "noteLabel": "Note pour le monteur",
+          "noteOptional": "La note peut rester vide : cette version a {n} commentaires pour le monteur.",
+          "noteNeeded": "Écrivez une note : cette version n'a aucun commentaire, le monteur doit savoir quoi changer.",
+          "send": "Envoyer au monteur"
+        },
+        "tabs": {
+          "comments": "Commentaires {n}",
+          "script": "Script",
+          "details": "Détails"
+        },
+        "script": {
+          "language": "Langue",
+          "both": "Les deux",
+          "none": "Le script n'est pas disponible.",
+          "hook": "Accroche {code}",
+          "line": "Ligne {n}",
+          "cta": "Ligne {n} · appel à l'action",
+          "missing": "Pas de texte dans cette langue."
+        },
+        "details": {
+          "ad": "Publicité",
+          "version": "Version",
+          "uploaded": "Envoyée",
+          "file": "Fichier",
+          "format": "Format",
+          "length": "Durée",
+          "size": "Taille",
+          "creative": "Création",
+          "creator": "Créateur",
+          "market": "Marché",
+          "hook": "Accroche",
+          "versions": "Versions",
+          "comments": "{n} commentaires",
+          "decisions": "Décisions",
+          "decision": {
+            "approved": "V{v} approuvée par {name}",
+            "changes_requested": "Modifications demandées sur V{v} par {name}"
+          }
+        }
       }
     }
   },

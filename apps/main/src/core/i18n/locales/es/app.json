@@ -3471,7 +3471,18 @@
         "uploadNotOpen": "Esta subida ha terminado. Empieza de nuevo.",
         "tooManyUploads": "Hay demasiadas subidas abiertas a la vez. Termina o cancela una primero.",
         "adsMissing": "Cada anuncio necesita una versión antes de enviar el trabajo a revisión.",
-        "alreadySubmitted": "Este trabajo ya se ha enviado a revisión."
+        "alreadySubmitted": "Este trabajo ya se ha enviado a revisión.",
+        "versionChanged": "Mientras tanto llegó una versión más nueva. Mírala antes de decidir.",
+        "versionNotCurrent": "Esta no es la versión actual, así que no admite nuevos comentarios ni decisiones.",
+        "roundClosed": "Esta ronda de revisión está cerrada.",
+        "alreadyDecided": "Ya se decidió sobre este anuncio.",
+        "changesNeedComment": "Escribe una nota o deja primero al menos un comentario en esta versión.",
+        "drawingInvalid": "Este dibujo no se puede guardar. Simplifícalo e inténtalo de nuevo.",
+        "timeOutside": "Ese momento está fuera del vídeo.",
+        "adsNotFixed": "Cada anuncio devuelto necesita una nueva versión antes de volver a enviar.",
+        "noOpenRound": "Este trabajo no tiene una ronda de revisión abierta.",
+        "notInReview": "Este trabajo no está en revisión.",
+        "invalid": "Algo de esta solicitud no se aceptó. Revísalo e inténtalo de nuevo."
       },
       "agency": {
         "title": "Edición",
@@ -3601,7 +3612,144 @@
         "close": "Cerrar",
         "link": "Entregables",
         "pageTitle": "{wave} — entregables",
-        "back": "Volver a la edición de la oleada"
+        "back": "Volver a la edición de la oleada",
+        "reviewCounts": "{approved} aprobados · {changes} devueltos"
+      },
+      "review": {
+        "title": "Revisar anuncios",
+        "back": "Volver a la edición de la oleada",
+        "approvedOf": "{approved} de {total} anuncios aprobados",
+        "allApproved": "Todos los anuncios de este trabajo están aprobados. El envío al cliente llega en una próxima actualización.",
+        "ads": "Anuncios de este trabajo",
+        "adLabel": "Anuncio {n} · Hook {code}",
+        "noAds": "Este trabajo aún no tiene anuncios.",
+        "open": "Revisar anuncios",
+        "openScript": "Revisar anuncios · Guion {n}",
+        "versions": {
+          "label": "Versiones",
+          "current": "Actual",
+          "notCurrent": "Estás viendo V{v}, que no es la versión actual. La actual es V{current}: los nuevos comentarios y decisiones van allí.",
+          "toCurrent": "Mostrar V{v}"
+        },
+        "player": {
+          "download": "Descargar",
+          "noVersion": "Aún no se ha subido ninguna versión de este anuncio.",
+          "marker": "Comentario en {time}",
+          "scrub": "Posición en el vídeo",
+          "play": "Reproducir",
+          "pause": "Pausa",
+          "back": "Un poco atrás",
+          "forward": "Un poco adelante",
+          "speed": "Velocidad {speed}×",
+          "fullscreen": "Pantalla completa"
+        },
+        "draw": {
+          "tools": "Herramientas de dibujo",
+          "tool": {
+            "pen": "Lápiz",
+            "arrow": "Flecha",
+            "rect": "Rectángulo",
+            "ellipse": "Elipse"
+          },
+          "color": {
+            "red": "Rojo",
+            "yellow": "Amarillo",
+            "green": "Verde",
+            "blue": "Azul",
+            "white": "Blanco"
+          },
+          "width": "Grosor {n}",
+          "undo": "Deshacer",
+          "clear": "Borrar",
+          "count": "{n} de {max} formas",
+          "full": "El dibujo está lleno.",
+          "phone": "Dibujar sobre la imagen funciona en un ordenador. Aquí puedes ver, comentar y decidir."
+        },
+        "composer": {
+          "pinned": "Tu comentario queda fijado a este momento.",
+          "pauseFirst": "Pausa el vídeo para comentar un momento.",
+          "label": "Tu comentario",
+          "draw": "Dibujar",
+          "drawingCount": "Dibujo: {n} formas",
+          "send": "Comentar"
+        },
+        "comments": {
+          "all": "Comentarios",
+          "filter": "Mostrar comentarios",
+          "filters": {
+            "all": "Todos {n}",
+            "open": "Abiertos {n}",
+            "done": "Hechos {n}"
+          },
+          "none": "Aún no hay comentarios en esta versión.",
+          "noneHere": "Ningún comentario coincide con este filtro.",
+          "tick": "Marcar el comentario en {time} como hecho",
+          "doneByEditor": "Marcado como hecho por el editor",
+          "jump": "Ir a {time}",
+          "editorTag": "Editor",
+          "drawing": "Dibujo",
+          "removed": "Comentario eliminado",
+          "editLabel": "Editar tu comentario",
+          "save": "Guardar",
+          "cancel": "Cancelar",
+          "edited": "(editado)",
+          "edit": "Editar",
+          "remove": "Eliminar",
+          "removeAsk": "¿Eliminar este comentario?",
+          "removeYes": "Eliminar"
+        },
+        "decision": {
+          "title": "Tu decisión sobre este anuncio",
+          "versionChanged": "Llegó una versión más nueva mientras mirabas. Ahora se muestra: decide sobre esa.",
+          "approvedBy": "V{v} aprobada por {name} el {day}. El anuncio está bloqueado.",
+          "approved": "Aprobado. El anuncio está bloqueado.",
+          "hookChanged": "De nuevo en revisión: el texto del hook cambió después de aprobarlo. Comprueba que el montaje sigue encajando.",
+          "changesBy": "Cambios pedidos en V{v} por {name} el {day}.",
+          "approve": "Aprobar",
+          "askChanges": "Pedir cambios",
+          "onlyCurrent": "Las decisiones se toman sobre la versión actual.",
+          "waitingEditor": "Esperando la siguiente versión del editor.",
+          "notNow": "Ahora mismo no se puede decidir sobre este anuncio.",
+          "dialogTitle": "Pedir cambios",
+          "noteLabel": "Nota para el editor",
+          "noteOptional": "La nota puede quedar vacía: esta versión tiene {n} comentarios para el editor.",
+          "noteNeeded": "Escribe una nota: esta versión no tiene comentarios, así que el editor necesita saber qué cambiar.",
+          "send": "Enviar al editor"
+        },
+        "tabs": {
+          "comments": "Comentarios {n}",
+          "script": "Guion",
+          "details": "Detalles"
+        },
+        "script": {
+          "language": "Idioma",
+          "both": "Ambos",
+          "none": "El guion no está disponible.",
+          "hook": "Hook {code}",
+          "line": "Línea {n}",
+          "cta": "Línea {n} · llamada a la acción",
+          "missing": "No hay texto en este idioma."
+        },
+        "details": {
+          "ad": "Anuncio",
+          "version": "Versión",
+          "uploaded": "Subido",
+          "file": "Archivo",
+          "format": "Formato",
+          "length": "Duración",
+          "size": "Tamaño",
+          "creative": "Creatividad",
+          "creator": "Creador",
+          "market": "Mercado",
+          "hook": "Hook",
+          "versions": "Versiones",
+          "comments": "{n} comentarios",
+          "decisions": "Decisiones",
+          "decision": {
+            "approved": "V{v} aprobada por {name}",
+            "changes_requested": "Cambios pedidos en V{v} por {name}"
+          }
+        }
       }
     }
   },

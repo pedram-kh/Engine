@@ -3471,7 +3471,18 @@
         "uploadNotOpen": "Dan it-tlugħ intemm. Ibdih mill-ġdid.",
         "tooManyUploads": "Hemm wisq tlugħ miftuħ f'daqqa. Spiċċa jew ikkanċella wieħed minnhom l-ewwel.",
         "adsMissing": "Kull reklam jeħtieġ verżjoni qabel ma x-xogħol jintbagħat għal reviżjoni.",
-        "alreadySubmitted": "Dan ix-xogħol diġà intbagħat għal reviżjoni."
+        "alreadySubmitted": "Dan ix-xogħol diġà intbagħat għal reviżjoni.",
+        "versionChanged": "Sadanittant waslet verżjoni aktar ġdida. Ħares lejha qabel tiddeċiedi.",
+        "versionNotCurrent": "Din mhix il-verżjoni kurrenti, għalhekk ma tieħux kummenti jew deċiżjonijiet ġodda.",
+        "roundClosed": "Din ir-rawnd ta' reviżjoni hija magħluqa.",
+        "alreadyDecided": "Dan ir-reklam diġà ġie deċiż.",
+        "changesNeedComment": "Ikteb nota, jew l-ewwel ħalli mill-inqas kumment wieħed fuq din il-verżjoni.",
+        "drawingInvalid": "Din it-tpinġija ma tistax tiġi ssejvjata. Agħmilha aktar sempliċi u erġa' pprova.",
+        "timeOutside": "Dak il-mument huwa barra l-vidjo.",
+        "adsNotFixed": "Kull reklam mibgħut lura jeħtieġ verżjoni ġdida qabel terġa' tissottometti.",
+        "noOpenRound": "Dan ix-xogħol m'għandux rawnd ta' reviżjoni miftuħ.",
+        "notInReview": "Dan ix-xogħol mhuwiex taħt reviżjoni.",
+        "invalid": "Xi ħaġa f'din it-talba ma ġietx aċċettata. Iċċekkja u erġa' pprova."
       },
       "agency": {
         "title": "Editjar",
@@ -3601,7 +3612,144 @@
         "close": "Agħlaq",
         "link": "Konsenji",
         "pageTitle": "{wave} — konsenji",
-        "back": "Lura għall-editjar tal-mewġ"
+        "back": "Lura għall-editjar tal-mewġ",
+        "reviewCounts": "{approved} approvati · {changes} mibgħuta lura"
+      },
+      "review": {
+        "title": "Irrevedi r-reklami",
+        "back": "Lura għall-editjar tal-mewġ",
+        "approvedOf": "{approved} minn {total} reklami approvati",
+        "allApproved": "Ir-reklami kollha ta' dan ix-xogħol huma approvati. Il-bgħit lill-klijent jiġi f'aġġornament aktar tard.",
+        "ads": "Ir-reklami ta' dan ix-xogħol",
+        "adLabel": "Reklam {n} · Hook {code}",
+        "noAds": "Dan ix-xogħol għad m'għandux reklami.",
+        "open": "Irrevedi r-reklami",
+        "openScript": "Irrevedi r-reklami · Skript {n}",
+        "versions": {
+          "label": "Verżjonijiet",
+          "current": "Kurrenti",
+          "notCurrent": "Qed tara V{v}, li mhix il-verżjoni kurrenti. Il-kurrenti hija V{current}: kummenti u deċiżjonijiet ġodda jmorru hemm.",
+          "toCurrent": "Uri V{v}"
+        },
+        "player": {
+          "download": "Niżżel",
+          "noVersion": "Għadha ma ttellgħet l-ebda verżjoni għal dan ir-reklam.",
+          "marker": "Kumment f'{time}",
+          "scrub": "Pożizzjoni fil-vidjo",
+          "play": "Ħaddem",
+          "pause": "Pawża",
+          "back": "Ftit lura",
+          "forward": "Ftit 'il quddiem",
+          "speed": "Veloċità {speed}×",
+          "fullscreen": "Skrin sħiħ"
+        },
+        "draw": {
+          "tools": "Għodod tat-tpinġija",
+          "tool": {
+            "pen": "Pinna",
+            "arrow": "Vleġġa",
+            "rect": "Rettangolu",
+            "ellipse": "Ellissi"
+          },
+          "color": {
+            "red": "Aħmar",
+            "yellow": "Isfar",
+            "green": "Aħdar",
+            "blue": "Blu",
+            "white": "Abjad"
+          },
+          "width": "Ħxuna tal-linja {n}",
+          "undo": "Erġa' lura",
+          "clear": "Neħħi kollox",
+          "count": "{n} minn {max} forom",
+          "full": "It-tpinġija hija mimlija.",
+          "phone": "It-tpinġija fuq l-istampa taħdem fuq kompjuter. Hawn tista' tara, tikkummenta u tiddeċiedi."
+        },
+        "composer": {
+          "pinned": "Il-kumment tiegħek huwa mwaħħal ma' dan il-mument.",
+          "pauseFirst": "Waqqaf il-vidjo biex tikkummenta fuq mument.",
+          "label": "Il-kumment tiegħek",
+          "draw": "Pinġi",
+          "drawingCount": "Tpinġija: {n} forom",
+          "send": "Ikkummenta"
+        },
+        "comments": {
+          "all": "Kummenti",
+          "filter": "Uri l-kummenti",
+          "filters": {
+            "all": "Kollha {n}",
+            "open": "Miftuħa {n}",
+            "done": "Lesti {n}"
+          },
+          "none": "Għad m'hemm l-ebda kumment fuq din il-verżjoni.",
+          "noneHere": "L-ebda kumment ma jaqbel ma' dan il-filtru.",
+          "tick": "Immarka l-kumment f'{time} bħala lest",
+          "doneByEditor": "Immarkat bħala lest mill-editur",
+          "jump": "Mur għal {time}",
+          "editorTag": "Editur",
+          "drawing": "Tpinġija",
+          "removed": "Kumment imneħħi",
+          "editLabel": "Editja l-kumment tiegħek",
+          "save": "Issejvja",
+          "cancel": "Ikkanċella",
+          "edited": "(editjat)",
+          "edit": "Editja",
+          "remove": "Neħħi",
+          "removeAsk": "Tneħħi dan il-kumment?",
+          "removeYes": "Neħħi"
+        },
+        "decision": {
+          "title": "Id-deċiżjoni tiegħek dwar dan ir-reklam",
+          "versionChanged": "Waqt li kont qed tħares waslet verżjoni aktar ġdida. Issa qed tidher: iddeċiedi fuqha.",
+          "approvedBy": "V{v} approvata minn {name} fis-{day}. Ir-reklam huwa msakkar.",
+          "approved": "Approvat. Ir-reklam huwa msakkar.",
+          "hookChanged": "Lura għar-reviżjoni: il-kliem tal-hook inbidel wara l-approvazzjoni. Iċċekkja li l-editjar għadu jaqbel.",
+          "changesBy": "Bidliet mitluba fuq V{v} minn {name} fis-{day}.",
+          "approve": "Approva",
+          "askChanges": "Itlob bidliet",
+          "onlyCurrent": "Id-deċiżjonijiet isiru fuq il-verżjoni kurrenti.",
+          "waitingEditor": "Qed jistenna l-verżjoni li jmiss tal-editur.",
+          "notNow": "Bħalissa ma tistax issir deċiżjoni fuq dan ir-reklam.",
+          "dialogTitle": "Itlob bidliet",
+          "noteLabel": "Nota għall-editur",
+          "noteOptional": "In-nota tista' tibqa' vojta: din il-verżjoni għandha {n} kummenti għall-editur.",
+          "noteNeeded": "Ikteb nota: din il-verżjoni m'għandhiex kummenti, għalhekk l-editur jeħtieġ ikun jaf x'għandu jbiddel.",
+          "send": "Ibgħat lill-editur"
+        },
+        "tabs": {
+          "comments": "Kummenti {n}",
+          "script": "Skript",
+          "details": "Dettalji"
+        },
+        "script": {
+          "language": "Lingwa",
+          "both": "It-tnejn",
+          "none": "L-iskript mhuwiex disponibbli.",
+          "hook": "Hook {code}",
+          "line": "Linja {n}",
+          "cta": "Linja {n} · sejħa għall-azzjoni",
+          "missing": "M'hemmx test b'din il-lingwa."
+        },
+        "details": {
+          "ad": "Reklam",
+          "version": "Verżjoni",
+          "uploaded": "Imtella'",
+          "file": "Fajl",
+          "format": "Format",
+          "length": "Tul",
+          "size": "Daqs",
+          "creative": "Kreattiv",
+          "creator": "Kreatur",
+          "market": "Suq",
+          "hook": "Hook",
+          "versions": "Verżjonijiet",
+          "comments": "Kummenti: {n}",
+          "decisions": "Deċiżjonijiet",
+          "decision": {
+            "approved": "V{v} approvata minn {name}",
+            "changes_requested": "Bidliet mitluba fuq V{v} minn {name}"
+          }
+        }
       }
     }
   },

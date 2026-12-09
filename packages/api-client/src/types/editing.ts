@@ -24,6 +24,8 @@ export interface EditingJobRow {
   script_removed: boolean
   script_changed_at: string | null
   script_number: number
+  /** PL-7.3 Stage 2: the wave creator's id (the board card drawer's `wave_handoff.review.slot`); an id only. */
+  slot?: string | null
   creator: {
     name: string | null
     market: { id: string; name: string; code: string } | null
