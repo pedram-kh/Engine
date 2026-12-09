@@ -7,6 +7,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Tests\Support\Pl73Fixtures as R;
+use Tests\Support\PortalFixtures;
 use Tests\TestCase;
 
 uses(TestCase::class, RefreshDatabase::class);
@@ -65,7 +66,11 @@ it('editing_ad_decisions: the decision word, the note length, a note only with c
     expect(pl73Insert('editing_ad_decisions', ['decision' => 'maybe'] + $ok))->toBe('chk_ead_decision')
         ->and(pl73Insert('editing_ad_decisions', ['note' => str_repeat('n', 2001)] + $ok))->toBe('chk_ead_note')
         ->and(pl73Insert('editing_ad_decisions', ['decision' => 'approved'] + $ok))->toBe('chk_ead_note_kind')
-        ->and(pl73Insert('editing_ad_decisions', ['decided_by_kind' => 'client'] + $ok))->toBe('chk_ead_decided_by');
+        // PL-8: a client decision row with no client person and no submission breaks two CHECKs; PostgreSQL names the PL-8 one
+        // (`chk_ead_client_submission`, a client decision only with its Submit). The decider CHECK is still pinned by an agency row that
+        // names a client person.
+        ->and(pl73Insert('editing_ad_decisions', ['decided_by_kind' => 'client'] + $ok))->toBe('chk_ead_client_submission')
+        ->and(pl73Insert('editing_ad_decisions', ['decided_by_client_person_id' => PortalFixtures::person($w['brand'])->id] + $ok))->toBe('chk_ead_decided_by');
 });
 
 it('editing_rounds: one open round per job, numbers from 1 and unique, the state and reason words, resubmitted with its time', function (): void {

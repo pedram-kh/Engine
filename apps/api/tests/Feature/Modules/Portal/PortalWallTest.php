@@ -260,6 +260,18 @@ it('pins the portal route table: every route under api/v1/portal is known, and e
         'POST api/v1/portal/files/uploads/{upload}/abort' => true,
         'POST api/v1/portal/files/{file}/remove' => true,
         'GET api/v1/portal/files/{file}/download' => true,
+        // PL-8 Stage 1 Part 1: the ads the agency sent. Every one needs a person; each is the fixed 404 while client_ad_review_enabled is off.
+        'GET api/v1/portal/ads/batches' => true,
+        'GET api/v1/portal/ads/batches/{batch}' => true,
+        'GET api/v1/portal/ads/batches/{batch}/creators/{creator}' => true,
+        'GET api/v1/portal/ads/items/{item}' => true,
+        'GET api/v1/portal/ads/items/{item}/comments' => true,
+        'POST api/v1/portal/ads/items/{item}/play' => true,
+        'POST api/v1/portal/ads/items/{item}/comments' => true,
+        'POST api/v1/portal/ads/items/{item}/decision' => true,
+        'POST api/v1/portal/client-comments/{comment}/replies' => true,
+        'POST api/v1/portal/client-comments/{comment}/edit' => true,
+        'POST api/v1/portal/client-comments/{comment}/delete' => true,
     ];
     $actual = [];
     foreach (wallRoutes(true) as $r) {
@@ -411,7 +423,8 @@ it('B: agency, platform-admin and creator sessions get 401 on every portal route
 
 it('B: a client session of one brand cannot reach another brand or another agency: no route names an agency, brand or person, and every id resolves through the signed-in person\'s brand with ONE 404 for unshared, foreign and missing', function (): void {
     // The only parameters a portal route may take are things the agency shared. Never a way to name an agency, a brand or a person.
-    $allowed = ['wave', 'market', 'creator', 'script', 'concept', 'image', 'comment', 'question', 'upload', 'file'];
+    // PL-8 Stage 1 Part 1 adds `batch` and `item` (resolved through ClientAdWall: the person's own brand, the batch with the client).
+    $allowed = ['wave', 'market', 'creator', 'script', 'concept', 'image', 'comment', 'question', 'upload', 'file', 'batch', 'item'];
     foreach (wallRoutes(true) as $r) {
         preg_match_all('/\{([^}?]+)\??\}/', $r['uri'], $names);
         expect(array_diff($names[1], $allowed))->toBe([], $r['key']);

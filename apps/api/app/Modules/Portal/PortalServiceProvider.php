@@ -81,6 +81,12 @@ final class PortalServiceProvider extends ServiceProvider
 
             return Limit::perMinute(60)->by('portal-files:'.($person instanceof ClientPerson ? $person->id : $request->ip()));
         });
+        // PL-8 (plan §4.4): one person's ad play links (a link per video opened; thumbnails come inside the read answers).
+        RateLimiter::for('portal-ads-media', static function (Request $request): Limit {
+            $person = $request->attributes->get('client_person');
+
+            return Limit::perMinute(120)->by('portal-ads-media:'.($person instanceof ClientPerson ? $person->id : $request->ip()));
+        });
         $this->registerRoutes();
     }
 

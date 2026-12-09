@@ -397,6 +397,10 @@ it('AuditAction catalogue lists every Sprint 1-6 auth + user + mfa + brand + inv
         'editing.round_opened',
         'editing.job_resubmitted',
         'editing.job_approved',
+        // PL-8 Stage 1 Part 1 — client ad review: a batch sent, its downloads switch, its withdrawal (ids, counts, a flag).
+        'client_ad_batch.sent',
+        'client_ad_batch.downloads_changed',
+        'client_ad_batch.withdrawn',
         // PL-7.1 Part R — a platform admin removed a member (reason required); a removed member came back by a new invitation.
         'agency.member_removed',
         'agency.member_returned',

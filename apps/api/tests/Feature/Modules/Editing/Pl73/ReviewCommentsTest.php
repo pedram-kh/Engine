@@ -214,7 +214,9 @@ it('the audit row of a comment holds ids, the time, a length and a shape count; 
     R::comment($w, $w['versions'][0], 1234, 'Secret words here', null, ['drawing' => pl73Drawing()])->assertCreated();
     $row = AuditLog::query()->where('action', AuditAction::EditingCommentAdded->value)->sole();
     $meta = F::meta($row);
-    expect(array_keys($meta))->toEqualCanonicalizing(['job_id', 'ad_id', 'ad_version_id', 'comment_id', 'round', 'at_ms', 'body_length', 'shape_count'])
+    // PL-8: + `audience` (`internal` for every comment of this page).
+    expect(array_keys($meta))->toEqualCanonicalizing(['job_id', 'ad_id', 'ad_version_id', 'comment_id', 'round', 'at_ms', 'body_length', 'shape_count', 'audience'])
+        ->and($meta['audience'])->toBe('internal')
         ->and($meta['at_ms'])->toBe(1234)->and($meta['body_length'])->toBe(17)->and($meta['shape_count'])->toBe(1)
         ->and(json_encode($row->toArray()))->not->toContain('Secret');
 });

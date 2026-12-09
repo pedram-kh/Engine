@@ -30,6 +30,7 @@ use Illuminate\Support\Carbon;
  * @property string $decided_by_kind
  * @property int|null $decided_by_user_id
  * @property int|null $decided_by_client_person_id
+ * @property int|null $client_submission_id the brand's Submit that wrote this client decision (PL-8; NULL for an agency decision)
  * @property Carbon $created_at
  * @property Carbon $updated_at
  */
@@ -49,5 +50,6 @@ final class EditingAdDecision extends Model
     /** @var list<string> */
     protected $fillable = [
         'agency_id', 'job_id', 'ad_id', 'ad_version_id', 'round_id', 'decision', 'note', 'decided_by_kind', 'decided_by_user_id', 'decided_by_client_person_id',
+        'client_submission_id',
     ];
 }

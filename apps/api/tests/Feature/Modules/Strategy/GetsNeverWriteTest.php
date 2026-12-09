@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Modules\Editing\Features\ClientAdReviewEnabled;
 use App\Modules\Strategy\Features\StrategyEnabled;
 use App\Modules\Waves\Models\Wave;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -50,8 +51,10 @@ it('R7: no GET under the waves routes writes, on an unprovisioned wave and on an
     ConceptFixtures::usp($w, 'B');
     Feature::activate(StrategyEnabled::NAME);
 
-    // PL-7.1: every later flag on too (handoff, footage, editing), so the editing GET is answered, not refused.
+    // PL-7.1: every later flag on too (handoff, footage, editing), so the editing GET is answered, not refused. PL-8: and client ad review
+    // (the wave's client-batch list, `GET .../editing/waves/{wave}/client-batches`).
     Pl71Fixtures::allFlags();
+    Feature::activate(ClientAdReviewEnabled::NAME);
 
     $bare = Wave::factory()->forBrand($w['agency']->id, $w['brand']->id)->unprovisioned()->create();
 
@@ -91,6 +94,7 @@ it('R7: no GET under the waves routes writes, on an unprovisioned wave and on an
             expect($writes)->toBe([], "GET {$route->uri()} wrote on wave {$wave->ulid}");
         }
     }
-    // Control: the editing GETs (PL-7.1 settings, PL-7.2 deliverables) were really answered (200) on both waves, not refused by a flag.
-    expect($answered)->toBe([200, 200, 200, 200]);
+    // Control: the editing GETs (PL-7.1 settings, PL-7.2 deliverables, PL-8 client batches) were really answered (200) on both waves, not
+    // refused by a flag.
+    expect($answered)->toBe([200, 200, 200, 200, 200, 200]);
 });

@@ -8,6 +8,8 @@ use App\Modules\Agencies\Models\Agency;
 use App\Modules\Audit\Enums\AuditAction;
 use App\Modules\Audit\Facades\Audit;
 use App\Modules\Brands\Models\Brand;
+use App\Modules\Editing\Models\ClientAdDraft;
+use App\Modules\Editing\Services\EditingCommentScope;
 use App\Modules\Erasure\ClientPeople\ClientPersonAuditScrub;
 use App\Modules\Identity\Models\User;
 use App\Modules\Portal\Events\ClientPersonInvited;
@@ -194,6 +196,9 @@ final class ClientPeopleService
             $this->endEverything($fresh, 'person_deleted');
             ClientPersonAuditScrub::run($fresh->id);
             QuestionnairePersonScrub::run($fresh);   // PL-6X.1: the person's own contact row inside a questionnaire answer
+            // PL-8, RQ14: the person's UNSUBMITTED drafts (decisions and comments) go; submitted ones stay with the person column NULL.
+            ClientAdDraft::query()->withoutGlobalScopes()->where('client_person_id', $fresh->id)->delete();
+            EditingCommentScope::forgetClientDrafts($fresh->id);
 
             Audit::log(
                 action: AuditAction::ClientPersonErased,

@@ -23,6 +23,7 @@ use App\Modules\Creators\Features\PlatformAutomationsEnabled;
 use App\Modules\Creators\Features\PostVerifiedMailEnabled;
 use App\Modules\Creators\Features\PushNotificationsEnabled;
 use App\Modules\Creators\Features\SocialVerificationEnabled;
+use App\Modules\Editing\Features\ClientAdReviewEnabled;
 use App\Modules\Editing\Features\EditingEnabled;
 use App\Modules\Erasure\Features\AccountErasureExecuteEnabled;
 use App\Modules\Identity\Enums\UserType;
@@ -176,6 +177,10 @@ final class AdminFeatureFlagController
         EditingEnabled::NAME => [
             'label' => 'Video editing',
             'description' => 'PL-7: the Editor role (an agency member who sees only editing work), editing jobs made when a creator\'s footage is approved, assignment and the open pool, the editing spec and brand kit, and later final ads and the review player. Needs the Hand-off and footage flag (and so the flags it needs). Off: no editor can be invited or accept, every editing endpoint answers 404 and the agency pages are exactly as PL-6 left them. An editor who already exists stays walled off either way. Arm after the web deploy.',
+        ],
+        ClientAdReviewEnabled::NAME => [
+            'label' => 'Client ad review',
+            'description' => 'PL-8: the agency sends approved ads to the brand in named batches; the brand\'s people watch the version that was sent, comment and decide in the portal. Needs the Video editing and Client portal flags (and so the flags they need). Off: every batch and portal ad endpoint answers 404 (the portal its one fixed 404), and the agency pages and the portal are exactly as PL-7 left them. Arm only after the portal sign-in across two addresses is proven on the environment, and the bucket CORS allows the portal for media.',
         ],
         MemberRemovalEnabled::NAME => [
             'label' => 'Member removal',

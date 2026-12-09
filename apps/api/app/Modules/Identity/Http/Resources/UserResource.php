@@ -8,6 +8,7 @@ use App\Modules\Agencies\Models\AgencyMembership;
 use App\Modules\Creators\Features\AssignmentOfferEditEnabled;
 use App\Modules\Creators\Features\CampaignBrandExclusivityEnabled;
 use App\Modules\Creators\Features\CampaignRegionRestrictionEnabled;
+use App\Modules\Editing\Features\ClientAdReviewEnabled;
 use App\Modules\Editing\Features\EditingEnabled;
 use App\Modules\Identity\Features\AccountDeletionEnabled;
 use App\Modules\Identity\Models\User;
@@ -105,6 +106,9 @@ final class UserResource extends JsonResource
                     // PL-7.1 — video editing. Agency side only (an editor is an agency user); `false` without reading the flags for a
                     // creator or a platform admin. UI gate only: the API enforces the flag on every editing route (404).
                     'editing' => $this->isAgencySide($user) && EditingEnabled::active(),
+                    // PL-8 — client ad review (batches sent to the brand). Agency side only; `false` without reading the flags for a
+                    // creator or a platform admin. UI gate only: the API enforces the flag on every batch and portal ad route (404).
+                    'client_ad_review' => $this->isAgencySide($user) && ClientAdReviewEnabled::active(),
                 ],
             ],
             'relationships' => [

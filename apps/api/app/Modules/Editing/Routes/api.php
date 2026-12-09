@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Modules\Editing\Http\Controllers\ClientAdBatchController;
 use App\Modules\Editing\Http\Controllers\EditingAdsController;
 use App\Modules\Editing\Http\Controllers\EditingController;
 use App\Modules\Editing\Http\Controllers\EditingReviewController;
@@ -12,7 +13,7 @@ use Illuminate\Support\Facades\Route;
 | Editing module routes (PL-7.1, pl-7-plan.md §2)
 |--------------------------------------------------------------------------
 |
-| Standard tenant stack (auth:web + tenancy.agency + tenancy). Every route NAME here is on the editor wall's allow-list
+| Standard tenant stack (auth:web + tenancy.agency + tenancy). Every route NAME of the first group (PL-7) is on the editor wall's allow-list
 | (App\Core\Tenancy\EditorWall::ALLOWED, one by one), so an editor reaches these and nothing else of the agency. Every action starts
 | with the flag check (`editing_enabled` and everything it needs: 404 `not_found`, nothing read or written), then the role and the
 | job, file or wave, looked up by ulid INSIDE the agency (anything else is the same 404). Parameters are plain ulids (no model binding).
@@ -76,4 +77,19 @@ Route::middleware(['auth:web', 'tenancy.agency', 'tenancy'])
         Route::delete('comments/{comment}/done', [EditingReviewController::class, 'undone'])->middleware('throttle:editing-write')->name('editing.comments.undone');
         Route::post('ads/{ad}/approve', [EditingReviewController::class, 'approve'])->middleware('throttle:editing-write')->name('editing.ads.approve');
         Route::post('ads/{ad}/changes', [EditingReviewController::class, 'changes'])->middleware('throttle:editing-write')->name('editing.ads.changes');
+    });
+
+/*
+| PL-8 (plan §4.1): client batches, AGENCY side. The same tenant stack and prefix, but NOT on the editor wall's allow-list: an editor
+| gets 404 before the controller (route class `agency_editor_refused`). Names start `client-batches.`, never `editing.`. Each action
+| checks `client_ad_review_enabled` (and everything it needs) first: 404 `not_found` when off.
+*/
+Route::middleware(['auth:web', 'tenancy.agency', 'tenancy'])
+    ->prefix('agencies/{agency}/editing')
+    ->group(function (): void {
+        Route::get('waves/{wave}/client-batches', [ClientAdBatchController::class, 'index'])->name('client-batches.index');
+        Route::post('waves/{wave}/client-batches', [ClientAdBatchController::class, 'store'])->middleware('throttle:editing-write')->name('client-batches.store');
+        Route::get('client-batches/{batch}', [ClientAdBatchController::class, 'show'])->name('client-batches.show');
+        Route::put('client-batches/{batch}/downloads', [ClientAdBatchController::class, 'downloads'])->middleware('throttle:editing-write')->name('client-batches.downloads');
+        Route::post('client-batches/{batch}/withdraw', [ClientAdBatchController::class, 'withdraw'])->middleware('throttle:editing-write')->name('client-batches.withdraw');
     });

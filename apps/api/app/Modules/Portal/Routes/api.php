@@ -6,6 +6,7 @@ use App\Modules\Portal\Http\Controllers\AgencyFileRequestController;
 use App\Modules\Portal\Http\Controllers\ClientAccessController;
 use App\Modules\Portal\Http\Controllers\ClientPreviewController;
 use App\Modules\Portal\Http\Controllers\ClientSharingController;
+use App\Modules\Portal\Http\Controllers\PortalAdsController;
 use App\Modules\Portal\Http\Controllers\PortalAnswerController;
 use App\Modules\Portal\Http\Controllers\PortalAuthController;
 use App\Modules\Portal\Http\Controllers\PortalCommentController;
@@ -112,6 +113,23 @@ Route::prefix('portal')->group(function (): void {
             Route::post('files/{file}/remove', [PortalFilesController::class, 'remove'])->name('portal.files.remove');
             Route::get('files/{file}/download', [PortalFilesController::class, 'download'])->name('portal.files.download');
         });
+
+        // PL-8 Stage 1 Part 1: the ads the agency sent to the person's brand. Behind `client_ad_review_enabled` (the fixed 404 when off). Every id
+        // is resolved through the person's own brand and the batch being with the client (ClientAdWall); play answers a short signed link of the
+        // SENT version only (RQ12). Submit, download and the library are Part 2.
+        Route::get('ads/batches', [PortalAdsController::class, 'batches'])->name('portal.ads.batches');
+        Route::get('ads/batches/{batch}', [PortalAdsController::class, 'batch'])->name('portal.ads.batch');
+        Route::get('ads/batches/{batch}/creators/{creator}', [PortalAdsController::class, 'creator'])->name('portal.ads.creator');
+        Route::get('ads/items/{item}', [PortalAdsController::class, 'item'])->name('portal.ads.item');
+        Route::get('ads/items/{item}/comments', [PortalAdsController::class, 'comments'])->name('portal.ads.comments');
+        Route::post('ads/items/{item}/play', [PortalAdsController::class, 'play'])->middleware('throttle:portal-ads-media')->name('portal.ads.play');
+        Route::middleware('throttle:portal-comments')->group(function (): void {
+            Route::post('ads/items/{item}/comments', [PortalAdsController::class, 'addComment'])->name('portal.ads.comments.store');
+            Route::post('client-comments/{comment}/replies', [PortalAdsController::class, 'reply'])->name('portal.ads.comments.reply');
+            Route::post('client-comments/{comment}/edit', [PortalAdsController::class, 'editComment'])->name('portal.ads.comments.edit');
+            Route::post('client-comments/{comment}/delete', [PortalAdsController::class, 'deleteComment'])->name('portal.ads.comments.delete');
+        });
+        Route::post('ads/items/{item}/decision', [PortalAdsController::class, 'decide'])->middleware('throttle:portal-answers')->name('portal.ads.decision');
 
         // Images: streamed on every request, the whole chain re-checked each time (ruling 13).
         $img = 'waves/{wave}/markets/{market}';

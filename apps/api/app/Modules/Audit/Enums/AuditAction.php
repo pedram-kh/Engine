@@ -790,6 +790,11 @@ enum AuditAction: string
     case EditingRoundOpened = 'editing.round_opened';
     case EditingJobResubmitted = 'editing.job_resubmitted';
     case EditingJobApproved = 'editing.job_approved';
+    // PL-8 Stage 1 Part 1: client ad review. A batch sent to the brand, its downloads switch, its withdrawal. Ids, counts and a flag only:
+    // never a batch name, a note, a comment or a link. Client comments reuse `editing.comment_*` with the `audience` word.
+    case ClientAdBatchSent = 'client_ad_batch.sent';
+    case ClientAdBatchDownloadsChanged = 'client_ad_batch.downloads_changed';
+    case ClientAdBatchWithdrawn = 'client_ad_batch.withdrawn';
 
     // PL-7.1 Part R (rulings R-6 and 1, 2026-12-08): a platform admin removed a member from an agency (reason required, kept in this
     // entry only); a removed member came back by accepting a new invitation (the same `agency_users` row, re-activated). Ids and codes.

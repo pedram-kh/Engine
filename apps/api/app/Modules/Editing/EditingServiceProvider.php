@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Modules\Editing;
 
 use App\Modules\Editing\Console\SweepEditingUploads;
+use App\Modules\Editing\Features\ClientAdReviewEnabled;
 use App\Modules\Editing\Features\EditingEnabled;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Contracts\Foundation\CachesRoutes;
@@ -22,6 +23,7 @@ final class EditingServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Feature::define(EditingEnabled::NAME, EditingEnabled::default());
+        Feature::define(ClientAdReviewEnabled::NAME, ClientAdReviewEnabled::default());   // PL-8
 
         // PL-7.1 (plan §2): messages are where a person creates rows freely (30 a minute and 500 a day each); claim, assign, notes, due
         // dates and the spec are deliberate writes (60 a minute); starting a kit upload, 20 an hour. Parts and links reuse `footage-*`.

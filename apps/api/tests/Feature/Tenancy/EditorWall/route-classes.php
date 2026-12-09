@@ -630,4 +630,22 @@ return [
     'POST api/v1/agencies/{agency}/editing/comments/{comment}/replies' => 'agency_editor_allowed',
     'POST api/v1/agencies/{agency}/editing/ads/{ad}/approve' => 'agency_editor_allowed',
     'POST api/v1/agencies/{agency}/editing/ads/{ad}/changes' => 'agency_editor_allowed',
+    // PL-8 Stage 1 Part 1: client batches (agency side). Under the editing prefix but NOT on EditorWall::ALLOWED: an editor gets 404.
+    'GET|HEAD api/v1/agencies/{agency}/editing/waves/{wave}/client-batches' => 'agency_editor_refused',
+    'POST api/v1/agencies/{agency}/editing/waves/{wave}/client-batches' => 'agency_editor_refused',
+    'GET|HEAD api/v1/agencies/{agency}/editing/client-batches/{batch}' => 'agency_editor_refused',
+    'PUT api/v1/agencies/{agency}/editing/client-batches/{batch}/downloads' => 'agency_editor_refused',
+    'POST api/v1/agencies/{agency}/editing/client-batches/{batch}/withdraw' => 'agency_editor_refused',
+    // PL-8 Stage 1 Part 1: the ads sent to the brand (portal side), the brand's people only.
+    'GET|HEAD api/v1/portal/ads/batches' => 'client_portal',
+    'GET|HEAD api/v1/portal/ads/batches/{batch}' => 'client_portal',
+    'GET|HEAD api/v1/portal/ads/batches/{batch}/creators/{creator}' => 'client_portal',
+    'GET|HEAD api/v1/portal/ads/items/{item}' => 'client_portal',
+    'GET|HEAD api/v1/portal/ads/items/{item}/comments' => 'client_portal',
+    'POST api/v1/portal/ads/items/{item}/play' => 'client_portal',
+    'POST api/v1/portal/ads/items/{item}/comments' => 'client_portal',
+    'POST api/v1/portal/client-comments/{comment}/replies' => 'client_portal',
+    'POST api/v1/portal/client-comments/{comment}/edit' => 'client_portal',
+    'POST api/v1/portal/client-comments/{comment}/delete' => 'client_portal',
+    'POST api/v1/portal/ads/items/{item}/decision' => 'client_portal',
 ];

@@ -108,6 +108,45 @@ final class EditingRefused extends RuntimeException
     /** PL-7.3 walk C1: one level of replies only: a reply cannot be answered, ticked or given a drawing (422). */
     public const string REPLY_NOT_ALLOWED = 'editing.reply_not_allowed';
 
+    /** PL-8: a job of the batch is not agency-approved (job `approved`, every live ad approved with a version). */
+    public const string BATCH_JOB_NOT_APPROVED = 'batch.job_not_approved';
+
+    /** PL-8: a job of the batch already has an ad in another batch that is with the client (an ad sits in one live batch at most). */
+    public const string BATCH_JOB_IN_LIVE_BATCH = 'batch.job_in_live_batch';
+
+    /** PL-8: another batch of this wave that is with the client has this name. */
+    public const string BATCH_NAME_TAKEN = 'batch.name_taken';
+
+    /** PL-8: a batch needs at least one job. */
+    public const string BATCH_EMPTY = 'batch.empty';
+
+    /** PL-8: the brand has no person with portal access, so nobody could review the batch. */
+    public const string BATCH_NO_PEOPLE = 'batch.no_people';
+
+    /** PL-8: the brand submitted its feedback on the current sending: the agency answers through rounds, not by withdrawing. */
+    public const string BATCH_SUBMITTED = 'batch.submitted';
+
+    /** PL-8: the batch was withdrawn. */
+    public const string BATCH_WITHDRAWN = 'batch.withdrawn';
+
+    /** PL-8: the batch (or its draft) changed since it was read (a `revision` that is not the row's). */
+    public const string CLIENT_STALE = 'stale';
+
+    /** PL-8 portal: the current sending was submitted; a new comment waits for the next sending. */
+    public const string COMMENT_BATCH_SUBMITTED = 'comment.batch_submitted';
+
+    /** PL-8 portal: a comment that was submitted can no longer be edited or deleted. */
+    public const string COMMENT_SUBMITTED = 'comment.submitted';
+
+    /** PL-8 portal: the item was sent again; comments and decisions go on the newest sending of the ad. */
+    public const string ITEM_SUPERSEDED = 'item.superseded';
+
+    /** PL-8 portal: asking for changes needs a note, or a comment of the brand on that ad (422). */
+    public const string DECISION_NEEDS_NOTE_OR_COMMENT = 'decision.needs_note_or_comment';
+
+    /** PL-8 portal: the current sending was submitted; its decisions are final. */
+    public const string DECISION_SUBMITTED = 'decision.submitted';
+
     /** @param  array<string, mixed>  $meta */
     public function __construct(public readonly string $errorCode, string $message, public readonly int $status = 409, public readonly array $meta = [])
     {

@@ -12,6 +12,7 @@ use App\Modules\Editing\Models\EditingAdVersion;
 use App\Modules\Editing\Models\EditingComment;
 use App\Modules\Editing\Models\EditingJob;
 use App\Modules\Identity\Models\User;
+use App\Modules\Portal\Models\ClientPerson;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
@@ -62,7 +63,7 @@ final class EditingComments
 
         return [
             'version' => ['id' => $v->ulid, 'number' => $v->number, 'current' => $ad->current_version_id === $v->id, 'duration_ms' => $v->reported_duration_ms],
-            'comments' => self::present(EditingComment::query()->withoutGlobalScopes()->where('ad_version_id', $v->id)->orderBy('at_ms')->orderBy('id')->get(), $user, $job, $ad),
+            'comments' => self::present(EditingCommentScope::internal(Viewer::forUser($user, $agency->id))->where('ad_version_id', $v->id)->orderBy('at_ms')->orderBy('id')->get(), $user, $job, $ad),
         ];
     }
 
@@ -81,18 +82,22 @@ final class EditingComments
             throw new EditingRefused(EditingRefused::TIME_OUTSIDE, 'Pick a time inside the video.', 422, ['field' => 'at_ms']);
         }
 
-        $out = DB::transaction(function () use ($found, $job, $user, $atMs, $text, $shapes, $requestId): array {
+        $viewer = Viewer::forUser($user, $agency->id);
+        $out = DB::transaction(function () use ($found, $job, $user, $atMs, $text, $shapes, $requestId, $viewer): array {
             $locked = EditingJob::query()->withoutGlobalScopes()->whereKey($job->id)->lockForUpdate()->firstOrFail();
             EditingRounds::lockOpen($locked);
             $ad = EditingAd::query()->withoutGlobalScopes()->whereKey($found->ad_id)->lockForUpdate()->firstOrFail();
             $v = EditingAdVersion::query()->withoutGlobalScopes()->whereKey($found->id)->lockForUpdate()->firstOrFail();
-            $same = EditingComment::query()->withoutGlobalScopes()->where('ad_version_id', $v->id)->where('request_id', $requestId)->first();
+            $same = EditingCommentScope::internal($viewer)->where('ad_version_id', $v->id)->where('request_id', $requestId)->first();
             if ($same !== null) {
                 if ($same->author_user_id !== $user->id) {
                     throw new EditingRefused(EditingRefused::INVALID, 'Send the comment again.', 422);
                 }
 
                 return ['comment' => $same, 'ad' => $ad, 'job' => $locked, 'new' => false];
+            }
+            if (EditingCommentScope::requestTaken($v->id, $requestId)) {
+                throw new EditingRefused(EditingRefused::INVALID, 'Send the comment again.', 422);   // used in the other conversation
             }
             if (! EditingAccess::worksOn($user, $locked)) {
                 throw EditingRefused::notFound();   // the job changed hands since the first read
@@ -102,19 +107,19 @@ final class EditingComments
             if ($atMs > $limit) {
                 throw new EditingRefused(EditingRefused::TIME_OUTSIDE, 'Pick a time inside the video.', 422, ['field' => 'at_ms', 'max_ms' => $limit]);
             }
-            if (EditingComment::query()->withoutGlobalScopes()->where('ad_version_id', $v->id)->count() >= self::MAX_PER_VERSION) {
+            if (EditingCommentScope::countOnVersion($v->id) >= self::MAX_PER_VERSION) {
                 throw new EditingRefused(EditingRefused::LIMIT_REACHED, 'This version has as many comments as it can hold.', 422);
             }
-            $c = EditingComment::query()->create([
+            $c = EditingCommentScope::insert([
                 'agency_id' => $locked->agency_id, 'job_id' => $locked->id, 'ad_id' => $ad->id, 'ad_version_id' => $v->id,
                 'round_id' => EditingRounds::latest($locked)?->id, 'author_kind' => EditingComment::BY_AGENCY, 'author_user_id' => $user->id,
-                'at_ms' => $atMs, 'body' => $text, 'drawing' => $shapes, 'request_id' => $requestId,
+                'at_ms' => $atMs, 'body' => $text, 'drawing' => $shapes, 'request_id' => $requestId, 'audience' => EditingComment::INTERNAL,
             ]);
             Audit::log(
                 action: AuditAction::EditingCommentAdded,
                 actor: $user,
                 subject: $c,
-                metadata: ['job_id' => $locked->id, 'ad_id' => $ad->id, 'ad_version_id' => $v->id, 'comment_id' => $c->id, 'round' => $locked->round, 'at_ms' => $atMs, 'body_length' => mb_strlen($text), 'shape_count' => EditingDrawing::shapeCount($shapes)],
+                metadata: ['job_id' => $locked->id, 'ad_id' => $ad->id, 'ad_version_id' => $v->id, 'comment_id' => $c->id, 'round' => $locked->round, 'at_ms' => $atMs, 'body_length' => mb_strlen($text), 'shape_count' => EditingDrawing::shapeCount($shapes), 'audience' => EditingComment::INTERNAL],
                 agencyId: $locked->agency_id,
             );
 
@@ -137,7 +142,8 @@ final class EditingComments
      */
     public function reply(Agency $agency, User $user, string $commentUlid, string $body, string $requestId): array
     {
-        $found = EditingComment::query()->withoutGlobalScopes()->where('agency_id', $agency->id)->where('ulid', $commentUlid)->first() ?? throw EditingRefused::notFound();
+        $viewer = Viewer::forUser($user, $agency->id);
+        $found = EditingCommentScope::internal($viewer)->where('ulid', $commentUlid)->first() ?? throw EditingRefused::notFound();
         $job = EditingJob::query()->withoutGlobalScopes()->whereKey($found->job_id)->firstOrFail();
         if (! EditingAccess::worksOn($user, $job) || $found->deleted_at !== null) {
             throw EditingRefused::notFound();
@@ -147,13 +153,13 @@ final class EditingComments
         }
         $text = self::clean($body);
 
-        $out = DB::transaction(function () use ($found, $user, $text, $requestId): array {
+        $out = DB::transaction(function () use ($found, $user, $text, $requestId, $viewer): array {
             $locked = EditingJob::query()->withoutGlobalScopes()->whereKey($found->job_id)->lockForUpdate()->firstOrFail();
             EditingRounds::lockOpen($locked);
             $ad = EditingAd::query()->withoutGlobalScopes()->whereKey($found->ad_id)->lockForUpdate()->firstOrFail();
             $v = EditingAdVersion::query()->withoutGlobalScopes()->whereKey($found->ad_version_id)->lockForUpdate()->firstOrFail();
-            $parent = EditingComment::query()->withoutGlobalScopes()->whereKey($found->id)->lockForUpdate()->firstOrFail();
-            $same = EditingComment::query()->withoutGlobalScopes()->where('ad_version_id', $v->id)->where('request_id', $requestId)->first();
+            $parent = EditingCommentScope::internal($viewer)->whereKey($found->id)->lockForUpdate()->firstOrFail();
+            $same = EditingCommentScope::internal($viewer)->where('ad_version_id', $v->id)->where('request_id', $requestId)->first();
             if ($same !== null) {
                 if ($same->author_user_id !== $user->id || $same->parent_id !== $parent->id) {
                     throw new EditingRefused(EditingRefused::INVALID, 'Send the reply again.', 422);
@@ -161,23 +167,26 @@ final class EditingComments
 
                 return ['reply' => $same, 'ad' => $ad, 'job' => $locked, 'new' => false];
             }
+            if (EditingCommentScope::requestTaken($v->id, $requestId)) {
+                throw new EditingRefused(EditingRefused::INVALID, 'Send the reply again.', 422);   // used in the other conversation
+            }
             if (! EditingAccess::worksOn($user, $locked) || $parent->deleted_at !== null) {
                 throw EditingRefused::notFound();
             }
             self::assertRepliesOpen($locked, $ad, $v);
-            if (EditingComment::query()->withoutGlobalScopes()->where('ad_version_id', $v->id)->count() >= self::MAX_PER_VERSION) {
+            if (EditingCommentScope::countOnVersion($v->id) >= self::MAX_PER_VERSION) {
                 throw new EditingRefused(EditingRefused::LIMIT_REACHED, 'This version has as many comments as it can hold.', 422);
             }
-            $r = EditingComment::query()->create([
+            $r = EditingCommentScope::insert([
                 'agency_id' => $locked->agency_id, 'job_id' => $locked->id, 'ad_id' => $ad->id, 'ad_version_id' => $v->id,
                 'round_id' => $parent->round_id, 'parent_id' => $parent->id, 'author_kind' => EditingComment::BY_AGENCY, 'author_user_id' => $user->id,
-                'at_ms' => $parent->at_ms, 'body' => $text, 'drawing' => null, 'request_id' => $requestId,
+                'at_ms' => $parent->at_ms, 'body' => $text, 'drawing' => null, 'request_id' => $requestId, 'audience' => EditingComment::INTERNAL,
             ]);
             Audit::log(
                 action: AuditAction::EditingCommentReplied,
                 actor: $user,
                 subject: $r,
-                metadata: ['job_id' => $locked->id, 'ad_id' => $ad->id, 'ad_version_id' => $v->id, 'comment_id' => $r->id, 'parent_comment_id' => $parent->id, 'round' => $locked->round, 'body_length' => mb_strlen($text)],
+                metadata: ['job_id' => $locked->id, 'ad_id' => $ad->id, 'ad_version_id' => $v->id, 'comment_id' => $r->id, 'parent_comment_id' => $parent->id, 'round' => $locked->round, 'body_length' => mb_strlen($text), 'audience' => EditingComment::INTERNAL],
                 agencyId: $locked->agency_id,
             );
             $jobId = $locked->id;
@@ -240,13 +249,14 @@ final class EditingComments
      */
     public function tick(Agency $agency, User $user, string $commentUlid, bool $done): array
     {
-        $found = EditingComment::query()->withoutGlobalScopes()->where('agency_id', $agency->id)->where('ulid', $commentUlid)->first() ?? throw EditingRefused::notFound();
+        $viewer = Viewer::forUser($user, $agency->id);
+        $found = EditingCommentScope::internal($viewer)->where('ulid', $commentUlid)->first() ?? throw EditingRefused::notFound();
         $job = EditingJob::query()->withoutGlobalScopes()->whereKey($found->job_id)->firstOrFail();
         if (! EditingAccess::isEditor($user) || $job->editor_user_id !== $user->id) {
             throw EditingRefused::notFound();
         }
 
-        return DB::transaction(function () use ($found, $user, $done): array {
+        return DB::transaction(function () use ($found, $user, $done, $viewer): array {
             $job = EditingJob::query()->withoutGlobalScopes()->whereKey($found->job_id)->lockForUpdate()->firstOrFail();
             if ($job->editor_user_id !== $user->id) {
                 throw new EditingRefused(EditingRefused::NOT_YOUR_JOB, 'This job is no longer yours.', 409);
@@ -254,7 +264,7 @@ final class EditingComments
             if (! in_array($job->state, [EditingJob::IN_REVIEW, EditingJob::CHANGES_REQUESTED], true)) {
                 throw new EditingRefused(EditingRefused::ROUND_CLOSED, 'This job is not in review.', 409);
             }
-            $c = EditingComment::query()->withoutGlobalScopes()->whereKey($found->id)->lockForUpdate()->firstOrFail();
+            $c = EditingCommentScope::internal($viewer)->whereKey($found->id)->lockForUpdate()->firstOrFail();
             if ($c->deleted_at !== null) {
                 throw EditingRefused::notFound();
             }
@@ -288,6 +298,7 @@ final class EditingComments
         /** @var Collection<int, Collection<int, EditingComment>> $replies */
         $replies = $rows->filter(static fn (EditingComment $c): bool => $c->parent_id !== null)->sortBy('id')->groupBy('parent_id');
         $out = [];
+        $clients = self::clientNames($rows, $viewer);
         foreach ($rows->filter(static fn (EditingComment $c): bool => $c->parent_id === null) as $c) {
             $author = $c->author_user_id === null ? null : $authors->get($c->author_user_id);
             $mine = $c->author_user_id !== null && $c->author_user_id === $viewer->id && $c->deleted_at === null;
@@ -299,8 +310,10 @@ final class EditingComments
                 'drawing' => $c->drawing,
                 'removed' => $c->deleted_at !== null,
                 'author_kind' => $c->author_kind,
-                // NULL: the author's account is gone; the screen says "a former team member" (ruling R2).
-                'author' => $author === null ? null : ['id' => $author->ulid, 'name' => $author->name, 'is_editor' => $c->author_user_id === $job->editor_user_id],
+                // NULL: the author's account is gone; the screen says "a former team member" (ruling R2). A client author: see clientAuthor().
+                'author' => $c->author_kind === EditingComment::BY_CLIENT
+                    ? self::clientAuthor($c, $viewer, $clients)
+                    : ($author === null ? null : ['id' => $author->ulid, 'name' => $author->name, 'is_editor' => $c->author_user_id === $job->editor_user_id]),
                 'mine' => $mine,
                 'done' => $c->done_at !== null,
                 'round' => $c->round_id === null ? 0 : (int) ($rounds[$c->round_id] ?? 0),
@@ -338,7 +351,9 @@ final class EditingComments
             'body' => $r->body,
             'removed' => $r->deleted_at !== null,
             'author_kind' => $r->author_kind,
-            'author' => $author === null ? null : ['id' => $author->ulid, 'name' => $author->name, 'is_editor' => $r->author_user_id === $job->editor_user_id],
+            'author' => $r->author_kind === EditingComment::BY_CLIENT
+                ? self::clientAuthor($r, $viewer, self::clientNames(collect([$r]), $viewer))
+                : ($author === null ? null : ['id' => $author->ulid, 'name' => $author->name, 'is_editor' => $r->author_user_id === $job->editor_user_id]),
             'mine' => $mine,
             'edited_at' => $r->edited_at?->toIso8601String(),
             'created_at' => $r->created_at->toIso8601String(),
@@ -346,11 +361,44 @@ final class EditingComments
         ];
     }
 
+    /**
+     * PL-8 (plan §3.4): a CLIENT author as an agency user or an editor sees them. An editor sees `{label: 'Client'}` only: no name, no
+     * id. The agency team sees the person's name (NULL once the person is deleted: "a former client contact", RQ14), never an id.
+     *
+     * @param  array<int, string>  $names  client person id => name (empty for an editor: their names are never read)
+     * @return array{label: string, name?: string|null}
+     */
+    public static function clientAuthor(EditingComment $c, User $viewer, array $names): array
+    {
+        if (EditingAccess::isEditor($viewer)) {
+            return ['label' => 'Client'];
+        }
+
+        return ['label' => 'Client', 'name' => $c->author_client_person_id === null ? null : ($names[$c->author_client_person_id] ?? null)];
+    }
+
     /** Replies may be written on the ad's current version while the round is open and the ad is neither approved nor retired. */
     public static function repliesOpenFor(EditingJob $job, EditingAd $ad): bool
     {
         return in_array($job->state, [EditingJob::IN_REVIEW, EditingJob::CHANGES_REQUESTED], true)
             && ! in_array($ad->state, [EditingAd::APPROVED, EditingAd::RETIRED], true);
+    }
+
+    /**
+     * The names of the client authors among the rows, for an agency team viewer only (an editor's answer never reads them).
+     *
+     * @param  Collection<int, EditingComment>  $rows
+     * @return array<int, string>
+     */
+    private static function clientNames(Collection $rows, User $viewer): array
+    {
+        $ids = $rows->where('author_kind', EditingComment::BY_CLIENT)->pluck('author_client_person_id')->filter()->unique()->values()->all();
+        if ($ids === [] || EditingAccess::isEditor($viewer)) {
+            return [];
+        }
+
+        /** @var array<int, string> */
+        return ClientPerson::query()->withoutGlobalScopes()->whereIn('id', $ids)->pluck('name', 'id')->all();
     }
 
     /**
@@ -363,7 +411,8 @@ final class EditingComments
      */
     private function own(Agency $agency, User $user, string $commentUlid, callable $act): array
     {
-        $found = EditingComment::query()->withoutGlobalScopes()->where('agency_id', $agency->id)->where('ulid', $commentUlid)->first() ?? throw EditingRefused::notFound();
+        $viewer = Viewer::forUser($user, $agency->id);
+        $found = EditingCommentScope::internal($viewer)->where('ulid', $commentUlid)->first() ?? throw EditingRefused::notFound();
         if ($found->author_user_id !== $user->id || $found->deleted_at !== null) {
             throw EditingRefused::notFound();
         }
@@ -372,12 +421,12 @@ final class EditingComments
             throw EditingRefused::notFound();
         }
 
-        return DB::transaction(function () use ($found, $user, $act): array {
+        return DB::transaction(function () use ($found, $user, $act, $viewer): array {
             $job = EditingJob::query()->withoutGlobalScopes()->whereKey($found->job_id)->lockForUpdate()->firstOrFail();
             EditingRounds::lockOpen($job);
             $ad = EditingAd::query()->withoutGlobalScopes()->whereKey($found->ad_id)->lockForUpdate()->firstOrFail();
             $v = EditingAdVersion::query()->withoutGlobalScopes()->whereKey($found->ad_version_id)->firstOrFail();
-            $c = EditingComment::query()->withoutGlobalScopes()->whereKey($found->id)->lockForUpdate()->firstOrFail();
+            $c = EditingCommentScope::internal($viewer)->whereKey($found->id)->lockForUpdate()->firstOrFail();
             if ($c->author_user_id !== $user->id || $c->deleted_at !== null || ! EditingAccess::worksOn($user, $job)) {
                 throw EditingRefused::notFound();
             }

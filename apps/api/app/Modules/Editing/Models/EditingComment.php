@@ -38,6 +38,9 @@ use Illuminate\Support\Carbon;
  * @property string $request_id
  * @property Carbon|null $edited_at
  * @property Carbon|null $deleted_at
+ * @property string $audience `internal` or `client` (PL-8, plan §3.3)
+ * @property int|null $client_submission_id the brand's Submit that took this client comment (NULL: a client draft, or internal)
+ * @property int|null $batch_item_id the sent item a client-audience comment is on (NULL for internal)
  * @property Carbon $created_at
  * @property Carbon $updated_at
  */
@@ -50,10 +53,16 @@ final class EditingComment extends Model
 
     public const string BY_CLIENT = 'client';
 
+    /** PL-8 (plan §3.3): the conversation of the agency and the editor (every PL-7 comment). */
+    public const string INTERNAL = 'internal';
+
+    /** PL-8 (plan §3.3): the conversation with the brand, on one sent item. Who reads it: {@see EditingCommentScope}. */
+    public const string CLIENT = 'client';
+
     /** @var list<string> */
     protected $fillable = [
         'agency_id', 'job_id', 'ad_id', 'ad_version_id', 'round_id', 'parent_id', 'author_kind', 'author_user_id', 'author_client_person_id', 'at_ms', 'body',
-        'drawing', 'done_at', 'done_by_user_id', 'request_id', 'edited_at', 'deleted_at',
+        'drawing', 'done_at', 'done_by_user_id', 'request_id', 'edited_at', 'deleted_at', 'audience', 'client_submission_id', 'batch_item_id',
     ];
 
     protected function casts(): array

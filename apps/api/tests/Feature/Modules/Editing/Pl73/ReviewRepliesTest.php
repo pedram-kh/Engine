@@ -190,7 +190,9 @@ it('the audit row holds ids and a length, never the text', function (): void {
     pl73Reply($w, $c, 'A secret reply text')->assertCreated();
     $row = AuditLog::query()->where('action', AuditAction::EditingCommentReplied->value)->sole();
     $meta = F::meta($row);
-    expect(array_keys($meta))->toEqualCanonicalizing(['job_id', 'ad_id', 'ad_version_id', 'comment_id', 'parent_comment_id', 'round', 'body_length'])
+    // PL-8: + `audience` (`internal` for every reply of this page).
+    expect(array_keys($meta))->toEqualCanonicalizing(['job_id', 'ad_id', 'ad_version_id', 'comment_id', 'parent_comment_id', 'round', 'body_length', 'audience'])
+        ->and($meta['audience'])->toBe('internal')
         ->and($meta['body_length'])->toBe(19)
         ->and($meta['parent_comment_id'])->toBe(EditingComment::query()->withoutGlobalScopes()->where('ulid', $c)->value('id'));
     expect(json_encode($row->toArray()))->not->toContain('A secret reply text');

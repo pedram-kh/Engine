@@ -10,7 +10,6 @@ use App\Modules\Audit\Facades\Audit;
 use App\Modules\Editing\Models\EditingAd;
 use App\Modules\Editing\Models\EditingAdDecision;
 use App\Modules\Editing\Models\EditingAdVersion;
-use App\Modules\Editing\Models\EditingComment;
 use App\Modules\Editing\Models\EditingJob;
 use App\Modules\Editing\Models\EditingRound;
 use App\Modules\Identity\Models\User;
@@ -148,7 +147,7 @@ final class EditingReview
                 throw new EditingRefused(EditingRefused::NOT_IN_REVIEW, 'This ad is waiting for the editor to resubmit it.', 409);
             }
             if ($decision === EditingAdDecision::CHANGES_REQUESTED && $note === null
-                && ! EditingComment::query()->withoutGlobalScopes()->where('ad_version_id', $current->id)->whereNull('parent_id')->whereNull('deleted_at')->exists()) {   // a reply is not a comment here (C1)
+                && ! EditingCommentScope::internal(Viewer::forUser($user, $found->agency_id))->where('ad_version_id', $current->id)->whereNull('parent_id')->whereNull('deleted_at')->exists()) {   // a reply is not a comment here (C1); a client comment is not either (PL-8)
                 throw new EditingRefused(EditingRefused::CHANGES_NEED_COMMENT, 'Add a comment on this version or a note to say what to change.', 422);
             }
 

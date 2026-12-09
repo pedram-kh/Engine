@@ -9,7 +9,6 @@ use App\Modules\Creators\Models\Creator;
 use App\Modules\Editing\Models\EditingAd;
 use App\Modules\Editing\Models\EditingAdDecision;
 use App\Modules\Editing\Models\EditingAdVersion;
-use App\Modules\Editing\Models\EditingComment;
 use App\Modules\Editing\Models\EditingJob;
 use App\Modules\Editing\Models\EditingRound;
 use App\Modules\Identity\Models\User;
@@ -48,9 +47,12 @@ final class EditingReviewReader
         if ($chosenVersion !== null && $chosen === null) {
             throw EditingRefused::notFound();
         }
-        $decisions = EditingAdDecision::query()->withoutGlobalScopes()->where('job_id', $job->id)->orderByDesc('id')->get()->groupBy('ad_id');
-        // Counts are of time-pinned comments: replies are not counted (PL-7.3 walk C1).
-        $counts = EditingComment::query()->withoutGlobalScopes()->where('job_id', $job->id)->whereNull('parent_id')->whereNull('deleted_at')
+        $viewer = Viewer::forUser($user, $agency->id);
+        // PL-8 (plan §3.4): the brand's decisions are not on this page (the agency reads them in the feedback view; the editor never).
+        $decisions = EditingAdDecision::query()->withoutGlobalScopes()->where('job_id', $job->id)->where('decided_by_kind', EditingAdDecision::BY_AGENCY)
+            ->orderByDesc('id')->get()->groupBy('ad_id');
+        // Counts are of time-pinned comments: replies are not counted (PL-7.3 walk C1); the internal conversation only (PL-8).
+        $counts = EditingCommentScope::internal($viewer)->where('job_id', $job->id)->whereNull('parent_id')->whereNull('deleted_at')
             ->selectRaw('ad_version_id, count(*) as n')->groupBy('ad_version_id')->pluck('n', 'ad_version_id');
         $people = $this->people($versions->flatten()->pluck('uploaded_by_user_id')->merge($decisions->flatten()->pluck('decided_by_user_id')));
         $rounds = EditingRound::query()->withoutGlobalScopes()->where('job_id', $job->id)->pluck('number', 'id');
@@ -64,7 +66,7 @@ final class EditingReviewReader
             $mine = $versions->get($ad->id) ?? collect();
             $show = $chosen !== null && $chosen->ad_id === $ad->id ? $chosen : $mine->firstWhere('id', $ad->current_version_id);
             $comments = $show === null ? [] : EditingComments::present(
-                EditingComment::query()->withoutGlobalScopes()->where('ad_version_id', $show->id)->orderBy('at_ms')->orderBy('id')->get(), $user, $job, $ad,
+                EditingCommentScope::internal($viewer)->where('ad_version_id', $show->id)->orderBy('at_ms')->orderBy('id')->get(), $user, $job, $ad,
             );
             $out[] = [
                 'id' => $ad->ulid,
@@ -109,8 +111,9 @@ final class EditingReviewReader
         $job = $this->job($agency, $user, $jobUlid);
         $round = EditingRounds::latest($job);
         $ads = EditingAd::query()->withoutGlobalScopes()->where('job_id', $job->id)->where('state', '!=', EditingAd::RETIRED)->orderBy('position')->orderBy('id')->get();
+        $viewer = Viewer::forUser($user, $agency->id);
         $sentBack = $round === null ? collect() : EditingAdDecision::query()->withoutGlobalScopes()->where('round_id', $round->id)
-            ->where('decision', EditingAdDecision::CHANGES_REQUESTED)->orderByDesc('id')->get()->groupBy('ad_id');
+            ->where('decided_by_kind', EditingAdDecision::BY_AGENCY)->where('decision', EditingAdDecision::CHANGES_REQUESTED)->orderByDesc('id')->get()->groupBy('ad_id');
         $versions = EditingAdVersion::query()->withoutGlobalScopes()->whereIn('ad_id', $ads->pluck('id')->all())->where('status', EditingAdVersion::UPLOADED)->get()->keyBy('id');
         $people = $this->people($sentBack->flatten()->pluck('decided_by_user_id'));
         $open = $round !== null && $round->state === EditingRound::OPEN;
@@ -145,7 +148,7 @@ final class EditingReviewReader
                 'decided_by' => $decision === null ? null : self::person($people, $decision->decided_by_user_id),
                 'decided_at' => $decision?->created_at->toIso8601String(),
                 'comments' => $decided === null ? [] : EditingComments::present(
-                    EditingComment::query()->withoutGlobalScopes()->where('ad_version_id', $decided->id)->orderBy('at_ms')->orderBy('id')->get(), $user, $job, $ad,
+                    EditingCommentScope::internal($viewer)->where('ad_version_id', $decided->id)->orderBy('at_ms')->orderBy('id')->get(), $user, $job, $ad,
                 ),
             ];
         }

@@ -30,6 +30,7 @@ use Illuminate\Support\Carbon;
  * @property Carbon $opened_at
  * @property int|null $resubmitted_by_user_id
  * @property Carbon|null $resubmitted_at
+ * @property int|null $client_submission_id the brand's Submit a `client_feedback` round carries (PL-8)
  * @property Carbon $created_at
  * @property Carbon $updated_at
  */
@@ -46,6 +47,9 @@ final class EditingRound extends Model
 
     public const string REASON_SCRIPT = 'script_changed';
 
+    /** PL-8 (plan §3.5): opened by the agency's "Send to editor" for the brand's feedback; names the submission. */
+    public const string REASON_CLIENT = 'client_feedback';
+
     public const string BY_AGENCY = 'agency';
 
     public const string BY_CLIENT = 'client';
@@ -53,7 +57,7 @@ final class EditingRound extends Model
     /** @var list<string> */
     protected $fillable = [
         'agency_id', 'job_id', 'number', 'state', 'reason', 'opened_by_kind', 'opened_by_user_id', 'opened_by_client_person_id', 'opened_at',
-        'resubmitted_by_user_id', 'resubmitted_at',
+        'resubmitted_by_user_id', 'resubmitted_at', 'client_submission_id',
     ];
 
     protected function casts(): array

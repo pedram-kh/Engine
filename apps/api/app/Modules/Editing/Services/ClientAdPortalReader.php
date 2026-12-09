@@ -1,0 +1,226 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Modules\Editing\Services;
+
+use App\Modules\Agencies\Models\Agency;
+use App\Modules\Creators\Models\Creator;
+use App\Modules\Editing\Models\ClientAdBatch;
+use App\Modules\Editing\Models\ClientAdBatchItem;
+use App\Modules\Editing\Models\ClientAdDraft;
+use App\Modules\Editing\Models\EditingAd;
+use App\Modules\Editing\Models\EditingAdVersion;
+use App\Modules\Editing\Models\EditingComment;
+use App\Modules\Editing\Models\EditingJob;
+use App\Modules\Portal\Models\ClientPerson;
+use App\Modules\Strategy\Models\HandoffBrief;
+use App\Modules\Strategy\Models\WaveCreator;
+use App\Modules\Strategy\Models\WaveScriptVersion;
+use App\Modules\Waves\Models\Wave;
+use Illuminate\Support\Collection;
+
+/**
+ * PL-8 (plan §4.2): what a brand's person READS of the ads sent to them. Every answer is built from items that passed {@see ClientAdWall}
+ * (the caller resolved them) and from the item's SENT version only. An allow-list of fields: a label, the version NUMBER and its
+ * reported facts, the creator's display name ("a former creator" as NULL once erased), the agency's name, the brand's drafts and
+ * client-conversation counts. Never an ulid of a version, an ad, a job, an editor or a user; never an object key, a file name, an
+ * internal comment, the job's notes or messages, or the editor's name.
+ */
+final class ClientAdPortalReader
+{
+    /** @return array{batches: list<array<string, mixed>>} */
+    public function batches(ClientPerson $person): array
+    {
+        $batches = ClientAdWall::batches($person);
+        $counts = ClientAdBatchItem::query()->withoutGlobalScopes()->whereIn('batch_id', $batches->pluck('id')->all())->whereNull('superseded_at')
+            ->selectRaw('batch_id, count(*) as n, count(distinct job_id) as j')->groupBy('batch_id')->get()->keyBy('batch_id');
+        $waves = Wave::query()->withoutGlobalScopes()->whereIn('id', $batches->pluck('wave_id')->unique()->all())->pluck('name', 'id');
+
+        return ['batches' => array_values($batches->map(static fn (ClientAdBatch $b): array => [
+            'id' => $b->ulid,
+            'name' => $b->name,
+            'wave' => ['name' => $waves[$b->wave_id] ?? null],
+            'sent_at' => $b->sent_at->toIso8601String(),
+            'send_number' => $b->send_count,
+            'item_count' => (int) ($counts->get($b->id)->n ?? 0),
+            'creator_count' => (int) ($counts->get($b->id)->j ?? 0),
+        ])->all())];
+    }
+
+    /** @return array<string, mixed> */
+    public function overview(ClientPerson $person, ClientAdBatch $batch): array
+    {
+        $items = $this->liveItems($batch);
+        $facts = $this->facts($person, $items);
+        $submitted = ClientAdWall::submitted($batch);
+        $creators = [];
+        foreach ($items as $i) {
+            $key = $facts['folder'][$i->id];
+            $creators[$key] ??= ['id' => $key, 'name' => $facts['creator'][$i->id], 'item_count' => 0, 'decided_count' => 0];
+            $creators[$key]['item_count']++;
+            $creators[$key]['decided_count'] += isset($facts['drafts'][$i->id]) ? 1 : 0;
+        }
+        $approved = count(array_filter($facts['drafts'], static fn (ClientAdDraft $d): bool => $d->decision === ClientAdDraft::APPROVED));
+        $changes = count($facts['drafts']) - $approved;
+
+        return [
+            'batch' => $this->batchBlock($batch),
+            'creators' => array_values($creators),
+            'counts' => ['items' => $items->count(), 'approved' => $approved, 'changes_requested' => $changes, 'not_reviewed' => $items->count() - $approved - $changes],
+            'submitted' => $submitted,
+            'can_submit' => ! $submitted && $items->isNotEmpty() && $approved + $changes === $items->count(),
+        ];
+    }
+
+    /** @return array<string, mixed>|null null: no folder of that key in this batch (the fixed 404) */
+    public function folder(ClientPerson $person, ClientAdBatch $batch, string $creatorKey): ?array
+    {
+        $items = $this->liveItems($batch);
+        $facts = $this->facts($person, $items);
+        $mine = $items->filter(static fn (ClientAdBatchItem $i): bool => $facts['folder'][$i->id] === $creatorKey)->values();
+        $first = $mine->first();
+        if ($first === null || $creatorKey === '') {
+            return null;
+        }
+
+        return [
+            'batch' => $this->batchBlock($batch),
+            'creator' => ['id' => $creatorKey, 'name' => $facts['creator'][$first->id]],
+            'items' => array_values($mine->map(fn (ClientAdBatchItem $i): array => $this->card($i, $facts, $batch))->all()),
+        ];
+    }
+
+    /** @return array<string, mixed> */
+    public function item(ClientPerson $person, ClientAdBatch $batch, ClientAdBatchItem $item): array
+    {
+        $facts = $this->facts($person, collect([$item]));
+        $history = ClientAdBatchItem::query()->withoutGlobalScopes()->where('batch_id', $batch->id)->where('ad_id', $item->ad_id)->orderBy('send_number')->get();
+        $numbers = EditingAdVersion::query()->withoutGlobalScopes()->whereIn('id', $history->pluck('ad_version_id')->all())->pluck('number', 'id');
+        $live = $history->first(static fn (ClientAdBatchItem $h): bool => $h->superseded_at === null);
+        $v = EditingAdVersion::query()->withoutGlobalScopes()->whereKey($item->ad_version_id)->first(['id', 'number', 'reported_duration_ms', 'reported_width', 'reported_height', 'container']);
+
+        return $this->card($item, $facts, $batch) + [
+            'batch' => $this->batchBlock($batch),
+            'creator' => ['id' => $facts['folder'][$item->id], 'name' => $facts['creator'][$item->id]],
+            'details' => ['duration_ms' => $v?->reported_duration_ms, 'width' => $v?->reported_width, 'height' => $v?->reported_height, 'container' => $v?->container],
+            'script' => $this->script($item),
+            'history' => array_values($history->map(static fn (ClientAdBatchItem $h): array => [
+                'id' => $h->ulid, 'send_number' => $h->send_number, 'version_number' => $numbers[$h->ad_version_id] ?? null, 'live' => $h->superseded_at === null,
+            ])->all()),
+            'live_item' => $item->superseded_at === null || $live === null ? null : $live->ulid,
+        ];
+    }
+
+    /** @return Collection<int, ClientAdBatchItem> */
+    private function liveItems(ClientAdBatch $batch): Collection
+    {
+        return ClientAdBatchItem::query()->withoutGlobalScopes()->where('batch_id', $batch->id)->whereNull('superseded_at')->orderBy('job_id')->orderBy('id')->get();
+    }
+
+    /** @return array<string, mixed> */
+    private function batchBlock(ClientAdBatch $batch): array
+    {
+        return [
+            'id' => $batch->ulid, 'name' => $batch->name, 'note' => $batch->note, 'send_number' => $batch->send_count,
+            'sent_at' => $batch->sent_at->toIso8601String(), 'downloads_enabled' => $batch->downloads_enabled,
+            'wave' => ['name' => Wave::query()->withoutGlobalScopes()->whereKey($batch->wave_id)->value('name')],
+            'from' => ['name' => Agency::query()->withoutGlobalScopes()->whereKey($batch->agency_id)->value('name')],
+        ];
+    }
+
+    /**
+     * Everything the cards need, read once for a set of items.
+     *
+     * @param  Collection<int, ClientAdBatchItem>  $items
+     * @return array{folder: array<int, string>, creator: array<int, string|null>, drafts: array<int, ClientAdDraft>, people: array<int, string>, comments: array<int, int>, versions: Collection<int, EditingAdVersion>, thumbs: array<int, string>}
+     */
+    private function facts(ClientPerson $person, Collection $items): array
+    {
+        $jobs = EditingJob::query()->withoutGlobalScopes()->whereIn('id', $items->pluck('job_id')->unique()->all())->get(['id', 'brief_id', 'creator_id'])->keyBy('id');
+        $briefs = HandoffBrief::query()->withoutGlobalScopes()->whereIn('id', $jobs->pluck('brief_id')->unique()->all())->pluck('wave_creator_id', 'id');
+        $slots = WaveCreator::query()->withoutGlobalScopes()->whereIn('id', $briefs->values()->unique()->all())->pluck('ulid', 'id');
+        $creators = Creator::query()->withoutGlobalScopes()->whereIn('id', $jobs->pluck('creator_id')->unique()->all())->get()->keyBy('id');
+        $drafts = ClientAdDraft::query()->withoutGlobalScopes()->whereIn('item_id', $items->pluck('id')->all())->get()->keyBy('item_id');
+        $people = ClientPerson::query()->withoutGlobalScopes()->whereIn('id', $drafts->pluck('client_person_id')->filter()->unique()->all())->pluck('name', 'id');
+        $comments = EditingCommentScope::visibleTo(Viewer::client($person))->where('audience', EditingComment::CLIENT)
+            ->whereIn('batch_item_id', $items->pluck('id')->all())->whereNull('parent_id')->whereNull('deleted_at')
+            ->selectRaw('batch_item_id, count(*) as n')->groupBy('batch_item_id')->pluck('n', 'batch_item_id');
+        $versions = EditingAdVersion::query()->withoutGlobalScopes()->whereIn('id', $items->pluck('ad_version_id')->unique()->all())
+            ->get(['id', 'number', 'reported_duration_ms'])->keyBy('id');
+
+        $folder = [];
+        $creator = [];
+        foreach ($items as $i) {
+            $job = $jobs->get($i->job_id);
+            $slotId = $job === null ? null : ($briefs[$job->brief_id] ?? null);
+            $folder[$i->id] = (string) ($slotId === null ? '' : ($slots[$slotId] ?? ''));
+            $c = $job === null ? null : $creators->get($job->creator_id);
+            $creator[$i->id] = $c === null || $c->isErased() ? null : $c->display_name;
+        }
+
+        return [
+            'folder' => $folder, 'creator' => $creator, 'drafts' => $drafts->all(), 'people' => $people->all(),
+            'comments' => array_map('intval', $comments->all()), 'versions' => $versions, 'thumbs' => ClientAdMedia::thumbnails($items),
+        ];
+    }
+
+    /**
+     * @param  array{folder: array<int, string>, creator: array<int, string|null>, drafts: array<int, ClientAdDraft>, people: array<int, string>, comments: array<int, int>, versions: Collection<int, EditingAdVersion>, thumbs: array<int, string>}  $facts
+     * @return array<string, mixed>
+     */
+    private function card(ClientAdBatchItem $i, array $facts, ClientAdBatch $batch): array
+    {
+        $v = $facts['versions']->get($i->ad_version_id);
+        $d = $facts['drafts'][$i->id] ?? null;
+
+        return [
+            'id' => $i->ulid,
+            'label' => $i->client_label,
+            'send_number' => $i->send_number,
+            'live' => $i->superseded_at === null,
+            'version' => ['number' => $v?->number, 'duration_ms' => $v?->reported_duration_ms],
+            'thumbnail_url' => $facts['thumbs'][$i->id] ?? null,
+            'sent_at' => $i->created_at->toIso8601String(),
+            'comment_count' => $facts['comments'][$i->id] ?? 0,
+            'draft' => $d === null ? null : [
+                'decision' => $d->decision, 'note' => $d->note, 'revision' => $d->revision, 'decided_at' => $d->decided_at->toIso8601String(),
+                // NULL: the person was deleted ("a former client contact").
+                'by' => ['name' => $d->client_person_id === null ? null : ($facts['people'][$d->client_person_id] ?? null)],
+            ],
+            'downloads_enabled' => $batch->downloads_enabled,
+        ];
+    }
+
+    /**
+     * The hook of this ad and the lines of the job's FROZEN script version (texts only; nothing internal).
+     *
+     * @return array<string, mixed>|null
+     */
+    private function script(ClientAdBatchItem $item): ?array
+    {
+        $job = EditingJob::query()->withoutGlobalScopes()->whereKey($item->job_id)->first(['id', 'script_version_id']);
+        $ad = EditingAd::query()->withoutGlobalScopes()->whereKey($item->ad_id)->first(['id', 'hook_key', 'code']);
+        $content = $job === null ? [] : (array) (WaveScriptVersion::query()->withoutGlobalScopes()->whereKey($job->script_version_id)->value('content') ?? []);
+        if (is_string($content[0] ?? null)) {
+            $content = (array) json_decode((string) $content[0], true);
+        }
+        if ($content === [] || $ad === null) {
+            return null;
+        }
+        $hook = null;
+        foreach ((array) ($content['hooks'] ?? []) as $h) {
+            if (is_array($h) && (string) ($h['ref'] ?? '') === $ad->hook_key) {
+                $hook = ['letter' => $h['letter'] ?? $ad->code, 'texts' => is_array($h['texts'] ?? null) ? $h['texts'] : []];
+            }
+        }
+        $lines = [];
+        foreach ((array) ($content['lines'] ?? []) as $l) {
+            if (is_array($l)) {
+                $lines[] = ['texts' => is_array($l['texts'] ?? null) ? $l['texts'] : []];
+            }
+        }
+
+        return ['languages' => array_values((array) ($content['languages'] ?? [])), 'hook' => $hook, 'lines' => $lines];
+    }
+}

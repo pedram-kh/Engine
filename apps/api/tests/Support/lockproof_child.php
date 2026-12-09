@@ -26,8 +26,13 @@ use App\Modules\Agencies\Services\MemberRemoval;
 use App\Modules\Agencies\Services\MemberRemovalRefused;
 use App\Modules\Brands\Models\Brand;
 use App\Modules\Creators\Models\Creator;
+use App\Modules\Editing\Features\ClientAdReviewEnabled;
 use App\Modules\Editing\Features\EditingEnabled;
+use App\Modules\Editing\Models\ClientAdBatchItem;
 use App\Modules\Editing\Services\BrandKit;
+use App\Modules\Editing\Services\ClientAdBatches;
+use App\Modules\Editing\Services\ClientAdConversation;
+use App\Modules\Editing\Services\ClientAdDrafts;
 use App\Modules\Editing\Services\EditingAdReader;
 use App\Modules\Editing\Services\EditingAdUploads;
 use App\Modules\Editing\Services\EditingAssignments;
@@ -234,6 +239,25 @@ try {
         case 'comment_reply':   // PL-7.3 walk C1: a reply under a comment (`comment`, `request_id`)
             $r = app(EditingComments::class)->reply($agency, $actor, (string) $args['comment'], 'A reply in a lock proof.', (string) $args['request_id']);
             $out['created'] = $r['created'];
+            break;
+            // PL-8 Stage 1 Part 1. The client side acts as a brand person (`person_id`, `item_id`), the agency side as `user_id`.
+        case 'client_decide':
+            $person = ClientPerson::query()->withoutGlobalScopes()->whereKey($args['person_id'])->firstOrFail();
+            $item = ClientAdBatchItem::query()->withoutGlobalScopes()->whereKey($args['item_id'])->firstOrFail();
+            app(ClientAdDrafts::class)->decide($person, $item, (string) $args['decision'], isset($args['note']) ? (string) $args['note'] : null, (int) $args['revision']);
+            break;
+        case 'client_comment':
+            $person = ClientPerson::query()->withoutGlobalScopes()->whereKey($args['person_id'])->firstOrFail();
+            $item = ClientAdBatchItem::query()->withoutGlobalScopes()->whereKey($args['item_id'])->firstOrFail();
+            app(ClientAdConversation::class)->post($person, $item, 100, 'A client comment in a lock proof.', null, (string) $args['request_id']);
+            break;
+        case 'batch_send':
+            Feature::activate(ClientAdReviewEnabled::NAME);
+            $r = app(ClientAdBatches::class)->send($agency, $actor, (string) $args['wave'], (string) $args['name'], [(string) $args['job']], true, null);
+            $out['batch'] = $r['id'];
+            break;
+        case 'batch_withdraw':
+            app(ClientAdBatches::class)->withdraw($agency, $actor, (string) $args['batch']);
             break;
         default:
             throw new RuntimeException('unknown op');
