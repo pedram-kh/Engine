@@ -126,6 +126,10 @@ it('P1: the strategy migrations run down and up again, PL-3.2b ones included (an
         // PL-7.2: the ads and their versions point at the editing jobs: down first, up last.
         '2026_12_08_100300_create_editing_ads_table',
         '2026_12_08_100301_create_editing_ad_versions_table',
+        // PL-7.3: rounds point at the jobs; decisions and comments at the ads, the versions and the rounds: down first, up last.
+        '2026_12_09_100400_create_editing_rounds_table',
+        '2026_12_09_100401_create_editing_ad_decisions_table',
+        '2026_12_09_100402_create_editing_comments_table',
     ];
     $new = ['wave_market_script_languages', 'wave_script_lines', 'wave_script_line_texts', 'wave_script_broll', 'wave_script_images', 'wave_script_versions', 'wave_script_version_images', 'wave_script_decisions', 'wave_copies', 'wave_copy_images'];
     foreach ($new as $table) {
