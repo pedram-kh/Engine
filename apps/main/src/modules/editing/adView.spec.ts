@@ -10,6 +10,7 @@ import {
   formatLength,
   hasCut,
   hookText,
+  reviewLineParts,
   submitBlock,
   uploadLock,
   uploadedOfTotal,
@@ -25,6 +26,21 @@ const full = (): ReturnType<typeof adsPage> =>
   })
 
 describe('adView', () => {
+  it('walk C8: reviewLineParts has a "Round n" part only once a round exists (open or resubmitted); round 0 has none', () => {
+    const counts = {
+      total: 3,
+      empty: 0,
+      uploaded: 0,
+      in_review: 2,
+      changes_requested: 0,
+      approved: 1,
+    }
+    const keys = (round: number) => reviewLineParts(counts, round).map((p) => p.key)
+    expect(keys(0)).not.toContain('app.editing.revisions.round')
+    expect(keys(1)).toContain('app.editing.revisions.round')
+    expect(reviewLineParts(counts, 1).at(-1)?.values).toEqual({ n: 1 })
+  })
+
   it('formatLength: m:ss, and null when the length is not known', () => {
     expect(formatLength(19_000)).toBe('0:19')
     expect(formatLength(65_400)).toBe('1:05')
