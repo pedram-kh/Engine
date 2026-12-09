@@ -158,7 +158,8 @@ jobs:
     name: Backend (Pest on PostgreSQL, whole suite)
     runs-on: ubuntu-24.04
     # The PostgreSQL leg runs in parallel with the SQLite leg (it was the last step of one long job).
-    timeout-minutes: 70
+    # 100 minutes since 2026-12-09: run 48385801318 was cancelled at 70 and passed on re-run.
+    timeout-minutes: 100
     defaults:
       run:
         working-directory: apps/api
