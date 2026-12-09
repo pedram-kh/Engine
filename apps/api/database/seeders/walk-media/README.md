@@ -33,3 +33,19 @@ Made on 2026-12-08 with the same image (`jrottenberg/ffmpeg:6.1-alpine`, run wit
       -c:v libx264 -preset veryfast -crf 38 -pix_fmt yuv420p -c:a aac -b:a 24k -shortest -movflags +faststart pl72-ad-portrait-18s.mp4
 
 Checked with that image's ffprobe: 180x320 and 18.0 s; 320x180 and 8.0 s.
+
+## Second versions (PL-7.3)
+
+One more, for the PL-7.3 walk (`Pl73WalkSeeder`): every V2 uses it, so a reviewer sees at once that the new version is a different
+file (other picture, other tone).
+
+| file                          | container         | what it is                                                            |
+| ----------------------------- | ----------------- | --------------------------------------------------------------------- |
+| `pl73-ad-portrait-v2-20s.mp4` | MP4 (H.264 + AAC) | 20 s, 180x320 (9:16), ffmpeg `smptehdbars` at 8 fps and a 660 Hz tone |
+
+Made on 2026-12-09 with the same image (`jrottenberg/ffmpeg:6.1-alpine`, run with no network):
+
+    ffmpeg -f lavfi -i "smptehdbars=size=180x320:rate=8:duration=20" -f lavfi -i "sine=frequency=660:duration=20" \
+      -c:v libx264 -preset veryfast -crf 38 -pix_fmt yuv420p -c:a aac -b:a 24k -shortest -movflags +faststart pl73-ad-portrait-v2-20s.mp4
+
+Checked with that image's ffprobe: H.264 180x320 and AAC, 20.0 s.
