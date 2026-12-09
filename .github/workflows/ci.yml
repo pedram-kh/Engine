@@ -547,6 +547,29 @@ jobs:
           AWS_USE_PATH_STYLE_ENDPOINT: 'true'
         run: pnpm exec playwright test --config playwright.pl72.config.ts playwright/pl72/pl72-ads.spec.ts
 
+      # PL-7.3: the review player and revision rounds (comments, a drawing that comes back after a reload, the note rule, approve
+      # and the lock, the hook change, ready for the client; the editor's round: tick, reply, new versions, resubmit; another editor
+      # refused). Its own throwaway database `pl73_e2e` (migrated, then migrated fresh and seeded by the config's global setup), the
+      # MinIO service and bucket above, alone.
+      - name: Create the throwaway database for the PL-7.3 suite
+        env:
+          PGPASSWORD: catalyst
+        run: psql -h 127.0.0.1 -U catalyst -d catalyst -c "CREATE DATABASE pl73_e2e"
+
+      - name: Migrate the PL-7.3 throwaway database
+        working-directory: apps/api
+        env:
+          DB_DATABASE: pl73_e2e
+        run: php artisan migrate --force
+
+      - name: Run Playwright tests (PL-7.3 review)
+        working-directory: apps/main
+        env:
+          DB_DATABASE: pl73_e2e
+          AWS_ENDPOINT_URL: http://127.0.0.1:9000
+          AWS_USE_PATH_STYLE_ENDPOINT: 'true'
+        run: pnpm exec playwright test --config playwright.pl73.config.ts playwright/pl73/pl73-review.spec.ts
+
       - name: Upload Playwright report
         # `always()` (instead of `failure()`) so traces from
         # flaky-but-retry-passed attempts are still uploaded — the

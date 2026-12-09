@@ -224,7 +224,12 @@ async function decide(kind: 'approve' | 'changes'): Promise<void> {
         </v-card-text>
         <v-card-actions>
           <v-spacer />
-          <v-btn class="text-none" variant="text" @click="dialog = false">
+          <v-btn
+            class="text-none"
+            variant="text"
+            data-test="review-changes-cancel"
+            @click="dialog = false"
+          >
             {{ t('app.editing.review.comments.cancel') }}
           </v-btn>
           <v-btn
