@@ -16,8 +16,8 @@ use RuntimeException;
  */
 final class NotificationRouteKeys
 {
-    /** The only route keys that exist anywhere in the contract. */
-    public const array ROUTE_KEYS = ['assignment_ulid', 'campaign_ulid', 'thread_ulid', 'brand_ulid', 'wave_ulid'];
+    /** The only route keys that exist anywhere in the contract (the SPA's ROUTE_ID_KEYS; job_ulid since PL-7.3 walk C10). */
+    public const array ROUTE_KEYS = ['assignment_ulid', 'campaign_ulid', 'thread_ulid', 'brand_ulid', 'wave_ulid', 'job_ulid'];
 
     public static function path(): string
     {

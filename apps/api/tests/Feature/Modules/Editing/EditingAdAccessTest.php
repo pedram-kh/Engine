@@ -215,5 +215,16 @@ it('flag on and off: the footage review, the board and the wave\'s creators answ
         $sql[] = (string) $q->sql;
     });
     $off = $read();
-    expect($off)->toBe($on)->and(array_values(array_filter($sql, static fn (string $s): bool => str_contains($s, 'editing_ad'))))->toBe([]);
+    // PL-7.3 walk C5: with the flag on, the board card of a job in review carries the `ads` line (and only then); with it off the
+    // board is the flag-on board without that key, byte for byte otherwise. The other two pages are identical as they were.
+    $board = $urls[1];
+    $onBoard = json_decode($on[$board], true, 512, JSON_THROW_ON_ERROR);
+    $ads = array_map(static fn (array $c): mixed => $c['attributes']['ads'] ?? null, $onBoard['data']['cards']);
+    expect($ads)->toBe($world === 'no_job' ? [null] : [['state' => 'in_review', 'approved' => 0, 'total' => 3]]);
+    foreach ($onBoard['data']['cards'] as $i => $card) {
+        unset($onBoard['data']['cards'][$i]['attributes']['ads']);
+    }
+    expect(json_decode($off[$board], true, 512, JSON_THROW_ON_ERROR))->toBe($onBoard)
+        ->and(array_diff_key($off, [$board => true]))->toBe(array_diff_key($on, [$board => true]))
+        ->and(array_values(array_filter($sql, static fn (string $s): bool => str_contains($s, 'editing_'))))->toBe([]);
 })->with(['no_job', 'with_ads']);
