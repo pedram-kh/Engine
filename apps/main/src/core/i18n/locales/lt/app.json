@@ -3304,7 +3304,9 @@
         "claimed": "Paimta iš telkinio",
         "empty": "Darbų dar nėra. Darbai atsiranda čia, kai patvirtinama kūrėjo filmuota medžiaga.",
         "noMatch": "Pagal šią paiešką darbų nerasta.",
-        "thumbLabel": "Pirmoji šios užduoties reklama"
+        "thumbLabel": "Pirmoji šios užduoties reklama",
+        "showFinished": "Rodyti baigtus ({n})",
+        "noneActive": "Aktyvių darbų nėra. Įjunkite „Rodyti baigtus“, kad pamatytumėte baigtus."
       },
       "state": {
         "ready": "Paruošta montuoti",

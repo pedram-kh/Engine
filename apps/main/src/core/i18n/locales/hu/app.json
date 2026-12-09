@@ -3304,7 +3304,9 @@
         "claimed": "A nyitott munkák közül vállalva",
         "empty": "Még nincsenek munkák. A munkák itt jelennek meg, amikor egy alkotó felvételeit jóváhagyják.",
         "noMatch": "Egyetlen munka sem felel meg a keresésnek.",
-        "thumbLabel": "A munka első hirdetése"
+        "thumbLabel": "A munka első hirdetése",
+        "showFinished": "Befejezettek mutatása ({n})",
+        "noneActive": "Nincs aktív munka. Kapcsolja be a „Befejezettek mutatása” lehetőséget a befejezettek megtekintéséhez."
       },
       "state": {
         "ready": "Vágásra kész",

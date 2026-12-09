@@ -3304,7 +3304,9 @@
         "claimed": "Taget från poolen",
         "empty": "Inga jobb ännu. Jobb visas här när en kreatörs material godkänns.",
         "noMatch": "Inget jobb matchar sökningen.",
-        "thumbLabel": "Första annonsen i det här uppdraget"
+        "thumbLabel": "Första annonsen i det här uppdraget",
+        "showFinished": "Visa avslutade ({n})",
+        "noneActive": "Inga aktiva jobb. Slå på ”Visa avslutade” för att se de avslutade."
       },
       "state": {
         "ready": "Redo att redigera",

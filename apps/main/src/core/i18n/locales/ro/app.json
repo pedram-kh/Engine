@@ -3304,7 +3304,9 @@
         "claimed": "Preluată din lucrările disponibile",
         "empty": "Nicio lucrare încă. Lucrările apar aici când filmările unui creator sunt aprobate.",
         "noMatch": "Nicio lucrare nu corespunde căutării.",
-        "thumbLabel": "Prima reclamă din această lucrare"
+        "thumbLabel": "Prima reclamă din această lucrare",
+        "showFinished": "Arată finalizate ({n})",
+        "noneActive": "Nicio lucrare activă. Activați „Arată finalizate” pentru a le vedea pe cele finalizate."
       },
       "state": {
         "ready": "Gata de editat",

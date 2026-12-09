@@ -3304,7 +3304,9 @@
         "claimed": "Otettu avoimista töistä",
         "empty": "Ei vielä töitä. Työt näkyvät täällä, kun sisällöntuottajan materiaali hyväksytään.",
         "noMatch": "Mikään työ ei vastaa hakua.",
-        "thumbLabel": "Tämän työn ensimmäinen mainos"
+        "thumbLabel": "Tämän työn ensimmäinen mainos",
+        "showFinished": "Näytä valmiit ({n})",
+        "noneActive": "Ei aktiivisia töitä. Ota ”Näytä valmiit” käyttöön nähdäksesi valmiit."
       },
       "state": {
         "ready": "Valmiina editoitavaksi",

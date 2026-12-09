@@ -3304,7 +3304,9 @@
         "claimed": "Prevzaté z otvorených úloh",
         "empty": "Zatiaľ žiadne úlohy. Objavia sa tu, keď sa schváli záznam tvorcu.",
         "noMatch": "Tomuto hľadaniu nezodpovedá žiadna úloha.",
-        "thumbLabel": "Prvá reklama tejto úlohy"
+        "thumbLabel": "Prvá reklama tejto úlohy",
+        "showFinished": "Zobraziť dokončené ({n})",
+        "noneActive": "Žiadne aktívne zákazky. Zapnite „Zobraziť dokončené“ a uvidíte dokončené."
       },
       "state": {
         "ready": "Pripravené na strih",

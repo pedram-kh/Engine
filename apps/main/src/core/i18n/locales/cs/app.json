@@ -3304,7 +3304,9 @@
         "claimed": "Převzato z poolu",
         "empty": "Zatím žádné zakázky. Objeví se tu, jakmile budou schváleny záběry tvůrce.",
         "noMatch": "Tomuto hledání neodpovídá žádná zakázka.",
-        "thumbLabel": "První reklama této zakázky"
+        "thumbLabel": "První reklama této zakázky",
+        "showFinished": "Zobrazit dokončené ({n})",
+        "noneActive": "Žádné aktivní zakázky. Zapněte „Zobrazit dokončené“ a uvidíte dokončené."
       },
       "state": {
         "ready": "Připraveno ke střihu",

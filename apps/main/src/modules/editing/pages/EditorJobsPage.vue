@@ -6,7 +6,7 @@
  * column and the Monthly deliverables card. PL-7.2: each row shows the job's first ad thumbnail (or the placeholder) and "n of m ads
  * uploaded".
  */
-import { computed, onMounted, ref } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import type { RouteLocationRaw } from 'vue-router'
 import { storeToRefs } from 'pinia'
@@ -36,19 +36,40 @@ const state = ref<'loading' | 'ready' | 'error'>('loading')
 const search = ref('')
 const stage = ref<string | null>(null)
 
-const stageItems = computed(() =>
-  JOB_STATES.map((s) => ({ value: s, title: t(`app.editing.state.${s}`) })),
+/**
+ * PL-7.3 walk C6: the list shows the active jobs by default; "Show finished" adds the finished ones (approved, or the script was
+ * removed). A finished job is exactly what the server's "Assigned to me" and "Due this week" leave out, so those tiles count the
+ * default list; the finished count sits on the switch. "Ready to edit" counts the open pool, which it links to.
+ */
+const showFinished = ref(false)
+
+function finished(j: EditingJobRow): boolean {
+  return j.state === 'approved' || j.script_removed
+}
+
+const finishedCount = computed(() => jobs.value.filter(finished).length)
+const shown = computed(() =>
+  showFinished.value ? jobs.value : jobs.value.filter((j) => !finished(j)),
 )
 
+const stageItems = computed(() =>
+  JOB_STATES.filter((s) => showFinished.value || s !== 'approved').map((s) => ({
+    value: s,
+    title: t(`app.editing.state.${s}`),
+  })),
+)
+
+watch(showFinished, (on) => {
+  if (!on && stage.value === 'approved') stage.value = null
+})
+
 const visible = computed(() =>
-  jobs.value.filter(
+  shown.value.filter(
     (j) => matchesSearch(j, search.value) && (stage.value === null || j.state === stage.value),
   ),
 )
 
-const inProgress = computed(
-  () => jobs.value.filter((j) => j.state !== 'approved' && !j.script_removed).length,
-)
+const inProgress = computed(() => jobs.value.filter((j) => !finished(j)).length)
 
 const greetingKey = computed(() => {
   const h = new Date().getHours()
@@ -175,6 +196,16 @@ function reviewLines(j: EditingJobRow): string[] {
               :items="stageItems"
               data-test="editor-jobs-stage"
             />
+            <v-switch
+              v-model="showFinished"
+              :label="t('app.editing.jobs.showFinished', { n: finishedCount })"
+              color="primary"
+              density="compact"
+              inset
+              hide-details
+              class="editor-jobs__finished"
+              data-test="editor-jobs-show-finished"
+            />
           </div>
         </div>
 
@@ -198,6 +229,13 @@ function reviewLines(j: EditingJobRow): string[] {
           data-test="editor-jobs-empty"
         >
           {{ t('app.editing.jobs.empty') }}
+        </p>
+        <p
+          v-else-if="shown.length === 0"
+          class="pa-6 text-body-2 text-medium-emphasis mb-0"
+          data-test="editor-jobs-none-active"
+        >
+          {{ t('app.editing.jobs.noneActive') }}
         </p>
         <p
           v-else-if="visible.length === 0"
@@ -356,6 +394,12 @@ function reviewLines(j: EditingJobRow): string[] {
 }
 .editor-jobs__search {
   width: 220px;
+}
+.editor-jobs__tools {
+  flex-wrap: wrap;
+}
+.editor-jobs__finished {
+  flex: 0 0 auto;
 }
 /* Frame 01 (209:6824) columns: Market 70, Stage 160, Due 144 and the 18px chevron; the Job column takes the rest (the frame gives
    it 300 of 870, the name on one line). Walk fix B4: never less than that room: see the container rule below. */

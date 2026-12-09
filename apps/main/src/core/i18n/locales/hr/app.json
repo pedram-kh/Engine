@@ -3304,7 +3304,9 @@
         "claimed": "Preuzeto iz otvorenih poslova",
         "empty": "Još nema poslova. Poslovi se pojavljuju ovdje kad se odobri materijal kreatora.",
         "noMatch": "Nijedan posao ne odgovara ovoj pretrazi.",
-        "thumbLabel": "Prvi oglas ovog posla"
+        "thumbLabel": "Prvi oglas ovog posla",
+        "showFinished": "Prikaži završene ({n})",
+        "noneActive": "Nema aktivnih poslova. Uključite „Prikaži završene” da vidite završene."
       },
       "state": {
         "ready": "Spremno za montažu",

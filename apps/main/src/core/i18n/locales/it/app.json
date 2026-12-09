@@ -3304,7 +3304,9 @@
         "claimed": "Preso dal pool",
         "empty": "Ancora nessun lavoro. I lavori compaiono qui quando il girato di un creator viene approvato.",
         "noMatch": "Nessun lavoro corrisponde a questa ricerca.",
-        "thumbLabel": "Primo annuncio di questo lavoro"
+        "thumbLabel": "Primo annuncio di questo lavoro",
+        "showFinished": "Mostra completati ({n})",
+        "noneActive": "Nessun lavoro attivo. Attiva «Mostra completati» per vedere quelli completati."
       },
       "state": {
         "ready": "Pronto da montare",

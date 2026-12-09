@@ -3304,7 +3304,9 @@
         "claimed": "Claimed from the pool",
         "empty": "No jobs yet. Jobs appear here when a creator's footage is approved.",
         "noMatch": "No job matches this search.",
-        "thumbLabel": "First ad of this job"
+        "thumbLabel": "First ad of this job",
+        "showFinished": "Show finished ({n})",
+        "noneActive": "No active jobs. Turn on \"Show finished\" to see the finished ones."
       },
       "state": {
         "ready": "Ready to edit",

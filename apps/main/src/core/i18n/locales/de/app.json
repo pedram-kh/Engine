@@ -3304,7 +3304,9 @@
         "claimed": "Aus dem Pool übernommen",
         "empty": "Noch keine Aufträge. Aufträge erscheinen hier, sobald das Material eines Creators freigegeben ist.",
         "noMatch": "Kein Auftrag passt zu dieser Suche.",
-        "thumbLabel": "Erste Anzeige dieses Auftrags"
+        "thumbLabel": "Erste Anzeige dieses Auftrags",
+        "showFinished": "Abgeschlossene zeigen ({n})",
+        "noneActive": "Keine aktiven Jobs. Schalten Sie „Abgeschlossene zeigen“ ein, um die abgeschlossenen zu sehen."
       },
       "state": {
         "ready": "Bereit zur Bearbeitung",

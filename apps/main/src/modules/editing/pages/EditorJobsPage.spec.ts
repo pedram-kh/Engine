@@ -79,6 +79,71 @@ describe('EditorJobsPage', () => {
     expect(wrapper.find('[data-test="editor-jobs-nomatch"]').exists()).toBe(true)
   })
 
+  describe('walk C6: active jobs by default, "Show finished" adds the finished ones', () => {
+    const APPROVED = jobRow({ id: '01JOB0000000000000000000C3', state: 'approved' })
+    const REMOVED = jobRow({
+      id: '01JOB0000000000000000000D4',
+      state: 'editing',
+      script_removed: true,
+    })
+
+    beforeEach(() => {
+      vi.mocked(editingApi.jobs).mockResolvedValue([...MINE, APPROVED, REMOVED])
+    })
+
+    it('hides an approved job and a removed-script job; the active ones show (control); the count sits on the switch', async () => {
+      const { wrapper } = await mountEditing(EditorJobsPage)
+      expect(wrapper.find('[data-test="editor-job-row-01JOB0000000000000000000C3"]').exists()).toBe(
+        false,
+      )
+      expect(wrapper.find('[data-test="editor-job-row-01JOB0000000000000000000D4"]').exists()).toBe(
+        false,
+      )
+      expect(wrapper.find('[data-test="editor-job-row-01JOB00000000000000000000A"]').exists()).toBe(
+        true,
+      )
+      expect(wrapper.find('[data-test="editor-jobs-show-finished"]').text()).toContain(
+        'Show finished (2)',
+      )
+    })
+
+    it('the switch shows the finished jobs too', async () => {
+      const { wrapper } = await mountEditing(EditorJobsPage)
+      await wrapper.find('[data-test="editor-jobs-show-finished"] input').setValue(true)
+      expect(wrapper.find('[data-test="editor-job-row-01JOB0000000000000000000C3"]').exists()).toBe(
+        true,
+      )
+      expect(wrapper.find('[data-test="editor-job-row-01JOB0000000000000000000D4"]').exists()).toBe(
+        true,
+      )
+    })
+
+    it('the "Assigned to me" tile and the list it heads count the same jobs', async () => {
+      vi.mocked(editingApi.counts).mockResolvedValue({
+        assigned_to_me: 2,
+        due_this_week: 0,
+        ready_to_edit: 0,
+        changes_requested: 0,
+      })
+      const { wrapper } = await mountEditing(EditorJobsPage)
+      const rows = wrapper.findAll('[data-test^="editor-job-row-"]')
+      expect(wrapper.find('[data-test="editor-count-assigned"]').text()).toContain(
+        String(rows.length),
+      )
+      expect(rows).toHaveLength(2)
+    })
+
+    it('only finished jobs: says so, and the switch still shows them', async () => {
+      vi.mocked(editingApi.jobs).mockResolvedValue([APPROVED])
+      const { wrapper } = await mountEditing(EditorJobsPage)
+      expect(wrapper.find('[data-test="editor-jobs-none-active"]').exists()).toBe(true)
+      await wrapper.find('[data-test="editor-jobs-show-finished"] input').setValue(true)
+      expect(wrapper.find('[data-test="editor-job-row-01JOB0000000000000000000C3"]').exists()).toBe(
+        true,
+      )
+    })
+  })
+
   it('says how jobs appear when there are none', async () => {
     vi.mocked(editingApi.jobs).mockResolvedValue([])
     const { wrapper } = await mountEditing(EditorJobsPage)

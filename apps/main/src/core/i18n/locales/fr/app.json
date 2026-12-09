@@ -3304,7 +3304,9 @@
         "claimed": "Prise dans les missions ouvertes",
         "empty": "Aucune mission pour l'instant. Elles apparaissent ici quand les rushs d'un créateur sont validés.",
         "noMatch": "Aucune mission ne correspond à cette recherche.",
-        "thumbLabel": "Première publicité de cette mission"
+        "thumbLabel": "Première publicité de cette mission",
+        "showFinished": "Afficher les terminés ({n})",
+        "noneActive": "Aucun travail actif. Activez « Afficher les terminés » pour voir les travaux terminés."
       },
       "state": {
         "ready": "Prête à monter",

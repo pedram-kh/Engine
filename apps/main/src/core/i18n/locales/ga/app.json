@@ -3304,7 +3304,9 @@
         "claimed": "Tógtha ó na jabanna oscailte",
         "empty": "Níl aon jab ann fós. Taispeántar jabanna anseo nuair a cheadaítear píosaí scannáin cruthaitheora.",
         "noMatch": "Níl aon jab a mheaitseálann an cuardach seo.",
-        "thumbLabel": "An chéad fhógra den tasc seo"
+        "thumbLabel": "An chéad fhógra den tasc seo",
+        "showFinished": "Taispeáin na cinn chríochnaithe ({n})",
+        "noneActive": "Níl aon jab gníomhach ann. Cas air \"Taispeáin na cinn chríochnaithe\" chun na cinn chríochnaithe a fheiceáil."
       },
       "state": {
         "ready": "Réidh le heagarthóireacht",

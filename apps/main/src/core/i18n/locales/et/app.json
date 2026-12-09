@@ -3304,7 +3304,9 @@
         "claimed": "Võetud avatud töödest",
         "empty": "Töid veel pole. Tööd ilmuvad siia, kui looja materjal on kinnitatud.",
         "noMatch": "Ükski töö ei vasta otsingule.",
-        "thumbLabel": "Selle töö esimene reklaam"
+        "thumbLabel": "Selle töö esimene reklaam",
+        "showFinished": "Näita lõpetatuid ({n})",
+        "noneActive": "Aktiivseid töid pole. Lülita sisse „Näita lõpetatuid“, et näha lõpetatuid."
       },
       "state": {
         "ready": "Valmis monteerimiseks",

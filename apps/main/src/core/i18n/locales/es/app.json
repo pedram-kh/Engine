@@ -3304,7 +3304,9 @@
         "claimed": "Tomado de la bolsa",
         "empty": "Aún no hay trabajos. Aparecen aquí cuando se aprueba el material de un creador.",
         "noMatch": "Ningún trabajo coincide con esta búsqueda.",
-        "thumbLabel": "Primer anuncio de este trabajo"
+        "thumbLabel": "Primer anuncio de este trabajo",
+        "showFinished": "Mostrar terminados ({n})",
+        "noneActive": "No hay trabajos activos. Activa «Mostrar terminados» para ver los terminados."
       },
       "state": {
         "ready": "Listo para editar",

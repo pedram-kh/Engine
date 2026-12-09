@@ -3304,7 +3304,9 @@
         "claimed": "Prevzeto iz odprtih opravil",
         "empty": "Še ni opravil. Opravila se pojavijo tukaj, ko je posnetek ustvarjalca odobren.",
         "noMatch": "Nobeno opravilo se ne ujema z iskanjem.",
-        "thumbLabel": "Prvi oglas te naloge"
+        "thumbLabel": "Prvi oglas te naloge",
+        "showFinished": "Prikaži zaključene ({n})",
+        "noneActive": "Ni aktivnih del. Vklopite »Prikaži zaključene«, da vidite zaključene."
       },
       "state": {
         "ready": "Pripravljeno za urejanje",

@@ -3304,7 +3304,9 @@
         "claimed": "Wzięte z puli",
         "empty": "Nie ma jeszcze zleceń. Zlecenia pojawiają się tutaj, gdy materiał twórcy zostanie zatwierdzony.",
         "noMatch": "Żadne zlecenie nie pasuje do tego wyszukiwania.",
-        "thumbLabel": "Pierwsza reklama w tym zleceniu"
+        "thumbLabel": "Pierwsza reklama w tym zleceniu",
+        "showFinished": "Pokaż zakończone ({n})",
+        "noneActive": "Brak aktywnych zleceń. Włącz „Pokaż zakończone”, aby zobaczyć zakończone."
       },
       "state": {
         "ready": "Gotowe do montażu",

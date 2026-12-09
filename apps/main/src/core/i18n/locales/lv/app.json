@@ -3304,7 +3304,9 @@
         "claimed": "Paņemts no kopuma",
         "empty": "Vēl nav darbu. Darbi parādās šeit, kad satura veidotāja materiāls ir apstiprināts.",
         "noMatch": "Neviens darbs neatbilst šim meklējumam.",
-        "thumbLabel": "Šī darba pirmā reklāma"
+        "thumbLabel": "Šī darba pirmā reklāma",
+        "showFinished": "Rādīt pabeigtos ({n})",
+        "noneActive": "Nav aktīvu darbu. Ieslēdziet “Rādīt pabeigtos”, lai redzētu pabeigtos."
       },
       "state": {
         "ready": "Gatavs montāžai",

@@ -3304,7 +3304,9 @@
         "claimed": "Retirado da bolsa",
         "empty": "Ainda não há trabalhos. Aparecem aqui quando as filmagens de um criador são aprovadas.",
         "noMatch": "Nenhum trabalho corresponde a esta pesquisa.",
-        "thumbLabel": "Primeiro anúncio deste trabalho"
+        "thumbLabel": "Primeiro anúncio deste trabalho",
+        "showFinished": "Mostrar concluídos ({n})",
+        "noneActive": "Sem trabalhos ativos. Ative «Mostrar concluídos» para ver os concluídos."
       },
       "state": {
         "ready": "Pronto para editar",

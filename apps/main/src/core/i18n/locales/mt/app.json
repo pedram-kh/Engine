@@ -3304,7 +3304,9 @@
         "claimed": "Meħud mill-pool",
         "empty": "Għad m'hemm l-ebda xogħol. Ix-xogħlijiet jidhru hawn meta l-footage ta' kreatur jiġi approvat.",
         "noMatch": "L-ebda xogħol ma jaqbel ma' din it-tfittxija.",
-        "thumbLabel": "L-ewwel reklam ta' dan ix-xogħol"
+        "thumbLabel": "L-ewwel reklam ta' dan ix-xogħol",
+        "showFinished": "Uri dawk lesti ({n})",
+        "noneActive": "L-ebda xogħol attiv. Ixgħel \"Uri dawk lesti\" biex tara dawk lesti."
       },
       "state": {
         "ready": "Lest għall-editjar",

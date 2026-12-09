@@ -3304,7 +3304,9 @@
         "claimed": "Uit de pool gehaald",
         "empty": "Nog geen opdrachten. Opdrachten verschijnen hier zodra het beeldmateriaal van een creator is goedgekeurd.",
         "noMatch": "Geen opdracht past bij deze zoekopdracht.",
-        "thumbLabel": "Eerste ad van deze opdracht"
+        "thumbLabel": "Eerste ad van deze opdracht",
+        "showFinished": "Afgeronde tonen ({n})",
+        "noneActive": "Geen actieve jobs. Zet \"Afgeronde tonen\" aan om de afgeronde te zien."
       },
       "state": {
         "ready": "Klaar om te bewerken",

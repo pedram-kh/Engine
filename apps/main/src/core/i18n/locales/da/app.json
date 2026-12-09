@@ -3304,7 +3304,9 @@
         "claimed": "Taget fra puljen",
         "empty": "Ingen opgaver endnu. Opgaver vises her, når en creators optagelser er godkendt.",
         "noMatch": "Ingen opgave matcher denne søgning.",
-        "thumbLabel": "Første annonce i dette job"
+        "thumbLabel": "Første annonce i dette job",
+        "showFinished": "Vis afsluttede ({n})",
+        "noneActive": "Ingen aktive opgaver. Slå \"Vis afsluttede\" til for at se de afsluttede."
       },
       "state": {
         "ready": "Klar til redigering",
