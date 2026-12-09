@@ -53,7 +53,7 @@ function pl73wJobs(): array
         ->get(['editing_jobs.id', 'editing_jobs.state', 'users.email']);
     foreach ($jobs as $job) {
         $ads = DB::table('editing_ads')->where('job_id', $job->id)->whereNull('retired_at')->orderBy('position')->get(['state', 'changed_since_upload']);
-        $out[strstr((string) $job->email, '@', true)] = [
+        $out[explode('@', (string) $job->email)[0]] = [
             'state' => (string) $job->state,
             'ads' => implode(',', array_map(static fn (object $a): string => $a->state.($a->changed_since_upload ? '*' : ''), $ads->all())),
             'comments' => DB::table('editing_comments')->where('job_id', $job->id)->count(),
