@@ -3484,7 +3484,9 @@
         "adsNotFixed": "Elke teruggestuurde ad heeft een nieuwe versie nodig voordat je opnieuw indient.",
         "noOpenRound": "Deze opdracht heeft geen open revisieronde.",
         "notInReview": "Deze opdracht is niet in review.",
-        "invalid": "Iets in dit verzoek werd niet geaccepteerd. Controleer het en probeer het opnieuw."
+        "invalid": "Iets in dit verzoek werd niet geaccepteerd. Controleer het en probeer het opnieuw.",
+        "repliesClosed": "Antwoorden zijn hier gesloten: er is een nieuwere versie van deze ad geüpload.",
+        "replyNotAllowed": "Antwoord op de opmerking zelf."
       },
       "agency": {
         "title": "Bewerking",
@@ -3754,6 +3756,17 @@
             "approved": "V{v} goedgekeurd door {name}",
             "changes_requested": "Wijzigingen gevraagd op V{v} door {name}"
           }
+        },
+        "replies": {
+          "reply": "Beantwoorden",
+          "label": "Je antwoord",
+          "placeholder": "Schrijf een antwoord",
+          "send": "Antwoord versturen",
+          "showEarlier": "Eerdere antwoorden tonen ({n})",
+          "removed": "Antwoord verwijderd",
+          "removeAsk": "Dit antwoord verwijderen?",
+          "editLabel": "Je antwoord bewerken",
+          "closed": "Antwoorden zijn gesloten: er is een nieuwere versie van deze ad geüpload."
         }
       },
       "revisions": {

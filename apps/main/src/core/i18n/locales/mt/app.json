@@ -3484,7 +3484,9 @@
         "adsNotFixed": "Kull reklam mibgħut lura jeħtieġ verżjoni ġdida qabel terġa' tissottometti.",
         "noOpenRound": "Dan ix-xogħol m'għandux rawnd ta' reviżjoni miftuħ.",
         "notInReview": "Dan ix-xogħol mhuwiex taħt reviżjoni.",
-        "invalid": "Xi ħaġa f'din it-talba ma ġietx aċċettata. Iċċekkja u erġa' pprova."
+        "invalid": "Xi ħaġa f'din it-talba ma ġietx aċċettata. Iċċekkja u erġa' pprova.",
+        "repliesClosed": "It-tweġibiet huma magħluqa hawn: ittellgħet verżjoni aktar ġdida ta’ dan ir-reklam.",
+        "replyNotAllowed": "Wieġeb lill-kumment innifsu."
       },
       "agency": {
         "title": "Editjar",
@@ -3754,6 +3756,17 @@
             "approved": "V{v} approvata minn {name}",
             "changes_requested": "Bidliet mitluba fuq V{v} minn {name}"
           }
+        },
+        "replies": {
+          "reply": "Wieġeb",
+          "label": "It-tweġiba tiegħek",
+          "placeholder": "Ikteb tweġiba",
+          "send": "Ibgħat it-tweġiba",
+          "showEarlier": "Uri t-tweġibiet ta’ qabel ({n})",
+          "removed": "Tweġiba mneħħija",
+          "removeAsk": "Tneħħi din it-tweġiba?",
+          "editLabel": "Editja t-tweġiba tiegħek",
+          "closed": "It-tweġibiet huma magħluqa: ittellgħet verżjoni aktar ġdida ta’ dan ir-reklam."
         }
       },
       "revisions": {

@@ -179,6 +179,6 @@ it('refuses an editor AT THE WALL on every agency route not on the allow-list, l
 
     fwrite(STDERR, "\n[pl71-sweep] flag ".($flagOn ? 'on' : 'off')." routes={$count} allowed={$allowed} wrong=".count($wrong)."\n");
     expect($wrong)->toBe([]);
-    expect($count)->toBe(321);   // PL-7.3: 310 + the 11 review and round routes
-    expect($allowed)->toBe(47);   // PL-7.3: 23 + 13 + 11, every one on EditorWall::ALLOWED
+    expect($count)->toBe(322);   // PL-7.3: 310 + the 11 review and round routes + the walk's reply route (C1)
+    expect($allowed)->toBe(48);   // PL-7.3: 23 + 13 + 12, every one on EditorWall::ALLOWED
 })->with('pl71 flag');

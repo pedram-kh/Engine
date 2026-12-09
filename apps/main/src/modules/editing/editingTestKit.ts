@@ -21,6 +21,7 @@ import {
   type EditingComment,
   type EditingJob,
   type EditingJobRow,
+  type EditingReply,
   type EditingReview,
   type EditingReviewAd,
   type EditingReviewVersion,
@@ -413,7 +414,24 @@ export function reviewComment(overrides: Partial<EditingComment> = {}): EditingC
     round: 0,
     edited_at: null,
     created_at: '2026-10-16T09:00:00Z',
-    can: { edit: false, remove: false, tick: false },
+    can: { edit: false, remove: false, tick: false, reply: false },
+    replies: [],
+    ...overrides,
+  }
+}
+
+/** PL-7.3 walk C1: a reply under a comment. */
+export function reviewReply(overrides: Partial<EditingReply> = {}): EditingReply {
+  return {
+    id: 'R1',
+    body: 'Done, see V2.',
+    removed: false,
+    author_kind: 'agency',
+    author: { id: 'U9', name: 'Edna Editor', is_editor: true },
+    mine: false,
+    edited_at: null,
+    created_at: '2026-10-16T10:00:00Z',
+    can: { edit: false, remove: false },
     ...overrides,
   }
 }
@@ -517,13 +535,16 @@ export function revisions(overrides: Partial<EditingRevisions> = {}): EditingRev
     ads: [
       revisionAd({
         comments: [
-          reviewComment({ id: 'C1', can: { edit: false, remove: false, tick: true } }),
+          reviewComment({
+            id: 'C1',
+            can: { edit: false, remove: false, tick: true, reply: false },
+          }),
           reviewComment({
             id: 'C2',
             at_ms: 9_100,
             body: 'Logo too small.',
             done: true,
-            can: { edit: false, remove: false, tick: true },
+            can: { edit: false, remove: false, tick: true, reply: false },
           }),
         ],
       }),

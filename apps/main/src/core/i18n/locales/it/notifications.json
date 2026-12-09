@@ -70,7 +70,8 @@
       "editing_job_submitted": "Un montatore ha inviato un lavoro per la revisione.",
       "editing_ad_changes_requested": "Sono state richieste modifiche a uno dei tuoi lavori.",
       "editing_job_resubmitted": "Un montatore ha rinviato un lavoro in revisione.",
-      "editing_job_approved": "Tutti gli annunci di un lavoro sono approvati."
+      "editing_job_approved": "Tutti gli annunci di un lavoro sono approvati.",
+      "editing_comment_replied": "Un commento su un annuncio ha una nuova risposta."
     },
     "preferences": {
       "title": "Impostazioni notifiche",

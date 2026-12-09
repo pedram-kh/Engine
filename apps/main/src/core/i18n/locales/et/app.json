@@ -3484,7 +3484,9 @@
         "adsNotFixed": "Iga tagasi saadetud reklaam vajab enne uuesti esitamist uut versiooni.",
         "noOpenRound": "Sellel tööl pole avatud parandusvooru.",
         "notInReview": "See töö pole ülevaatusel.",
-        "invalid": "Midagi selles päringus ei aktsepteeritud. Kontrolli ja proovi uuesti."
+        "invalid": "Midagi selles päringus ei aktsepteeritud. Kontrolli ja proovi uuesti.",
+        "repliesClosed": "Vastused on siin suletud: sellest reklaamist laaditi üles uuem versioon.",
+        "replyNotAllowed": "Vasta kommentaarile endale."
       },
       "agency": {
         "title": "Monteerimine",
@@ -3754,6 +3756,17 @@
             "approved": "V{v} kinnitas {name}",
             "changes_requested": "Muudatusi küsis V{v} kohta {name}"
           }
+        },
+        "replies": {
+          "reply": "Vasta",
+          "label": "Sinu vastus",
+          "placeholder": "Kirjuta vastus",
+          "send": "Saada vastus",
+          "showEarlier": "Näita varasemaid vastuseid ({n})",
+          "removed": "Vastus eemaldatud",
+          "removeAsk": "Kas eemaldada see vastus?",
+          "editLabel": "Muuda oma vastust",
+          "closed": "Vastused on suletud: sellest reklaamist laaditi üles uuem versioon."
         }
       },
       "revisions": {

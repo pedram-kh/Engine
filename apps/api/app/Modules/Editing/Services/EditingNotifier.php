@@ -176,6 +176,42 @@ final class EditingNotifier
         }
     }
 
+    /**
+     * PL-7.3 walk C1: a reply under a comment. The other side: from the job's editor, the agency people of a question (admins, managers,
+     * the staff member who assigned the job) and the comment's author when that is a live reviewer of the agency; from a reviewer, the
+     * job's editor. Bell only, no mail. BATCHED: a recipient who still has an UNREAD reply bell for this job gets no second one.
+     */
+    public function replyPosted(int $jobId, int $authorId, bool $byEditor, ?int $commentAuthorId): void
+    {
+        $job = $this->job($jobId);
+        if ($job === null) {
+            return;
+        }
+        if (! $byEditor) {
+            $editor = $job->editor_user_id === null ? null : $this->liveEditor($jobId, (int) $job->editor_user_id);
+            if ($editor !== null && $editor->id !== $authorId) {
+                $this->bellOnce($editor, $job, $authorId);
+            }
+
+            return;
+        }
+        $recipients = $this->agencySide($job);
+        if ($commentAuthorId !== null && ! $recipients->contains('id', $commentAuthorId)) {
+            $team = AgencyMembership::query()->withoutGlobalScope(BelongsToAgencyScope::class)->where('agency_id', $job->agency_id)->where('user_id', $commentAuthorId)
+                ->whereIn('role', [AgencyRole::AgencyAdmin->value, AgencyRole::AgencyManager->value, AgencyRole::AgencyStaff->value])
+                ->whereNotNull('accepted_at')->whereNull('deleted_at')->exists();
+            $author = $team ? User::query()->find($commentAuthorId) : null;
+            if ($author !== null) {
+                $recipients->push($author);
+            }
+        }
+        foreach ($recipients as $user) {
+            if ($user->id !== $authorId) {
+                $this->bellOnce($user, $job, $authorId);
+            }
+        }
+    }
+
     /** The script changed under a job that has an editor (Send update, plan §1.4). Bell only. */
     public function scriptChanged(int $jobId): void
     {
@@ -183,6 +219,16 @@ final class EditingNotifier
         $editor = $job?->editor_user_id === null ? null : $this->liveEditor($jobId, (int) $job->editor_user_id);
         if ($job !== null && $editor !== null) {
             $this->bell($editor, NotificationType::EditingScriptChanged, $job, null);
+        }
+    }
+
+    /** The reply bell, unless the recipient has an unread one for the same job (the batch). */
+    private function bellOnce(User $recipient, EditingJob $job, int $actorId): void
+    {
+        $unread = Notification::query()->where('recipient_user_id', $recipient->id)->where('type', NotificationType::EditingCommentReplied->value)
+            ->whereNull('read_at')->where('subject_type', $job->getMorphClass())->where('subject_id', $job->id)->exists();
+        if (! $unread) {
+            $this->bell($recipient, NotificationType::EditingCommentReplied, $job, $actorId);
         }
     }
 
@@ -215,7 +261,9 @@ final class EditingNotifier
             type: $type,
             subject: $job,
             actor: $actorId === null ? null : User::query()->find($actorId),
-            data: ['job' => $job->ulid, 'wave' => $wave?->ulid, 'brand' => $brandUlid],
+            // `job`, `wave`, `brand`: as written since PL-7.1. The `*_ulid` keys are the route keys of the contract (PL-7.3 walk C10):
+            // the bell opens the job's review (agency) or the job's round or page (editor) from them.
+            data: ['job' => $job->ulid, 'wave' => $wave?->ulid, 'brand' => $brandUlid, 'job_ulid' => $job->ulid, 'wave_ulid' => $wave?->ulid, 'brand_ulid' => $brandUlid],
         );
     }
 

@@ -391,6 +391,7 @@ it('AuditAction catalogue lists every Sprint 1-6 auth + user + mfa + brand + inv
         'editing.comment_added',
         'editing.comment_edited',
         'editing.comment_removed',
+        'editing.comment_replied',
         'editing.ad_approved',
         'editing.ad_changes_requested',
         'editing.round_opened',

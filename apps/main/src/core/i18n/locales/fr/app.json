@@ -3484,7 +3484,9 @@
         "adsNotFixed": "Chaque publicité renvoyée doit avoir une nouvelle version avant de soumettre à nouveau.",
         "noOpenRound": "Cette mission n'a pas de série de révisions ouverte.",
         "notInReview": "Cette mission n'est pas en revue.",
-        "invalid": "Un élément de cette demande n'a pas été accepté. Vérifiez et réessayez."
+        "invalid": "Un élément de cette demande n'a pas été accepté. Vérifiez et réessayez.",
+        "repliesClosed": "Les réponses sont fermées ici : une version plus récente de cette pub a été envoyée.",
+        "replyNotAllowed": "Répondez au commentaire lui-même."
       },
       "agency": {
         "title": "Montage",
@@ -3754,6 +3756,17 @@
             "approved": "V{v} approuvée par {name}",
             "changes_requested": "Modifications demandées sur V{v} par {name}"
           }
+        },
+        "replies": {
+          "reply": "Répondre",
+          "label": "Votre réponse",
+          "placeholder": "Écrire une réponse",
+          "send": "Envoyer la réponse",
+          "showEarlier": "Afficher les réponses précédentes ({n})",
+          "removed": "Réponse supprimée",
+          "removeAsk": "Supprimer cette réponse ?",
+          "editLabel": "Modifier votre réponse",
+          "closed": "Les réponses sont fermées : une version plus récente de cette pub a été envoyée."
         }
       },
       "revisions": {

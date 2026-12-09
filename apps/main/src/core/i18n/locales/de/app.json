@@ -3484,7 +3484,9 @@
         "adsNotFixed": "Jede zurückgeschickte Ad braucht eine neue Version, bevor du erneut einreichst.",
         "noOpenRound": "Dieser Auftrag hat keine offene Überarbeitungsrunde.",
         "notInReview": "Dieser Auftrag ist nicht in Prüfung.",
-        "invalid": "Etwas in dieser Anfrage wurde nicht angenommen. Prüfe es und versuch es erneut."
+        "invalid": "Etwas in dieser Anfrage wurde nicht angenommen. Prüfe es und versuch es erneut.",
+        "repliesClosed": "Antworten sind hier geschlossen: Eine neuere Version dieser Ad wurde hochgeladen.",
+        "replyNotAllowed": "Antworte auf den Kommentar selbst."
       },
       "agency": {
         "title": "Bearbeitung",
@@ -3754,6 +3756,17 @@
             "approved": "V{v} freigegeben von {name}",
             "changes_requested": "Änderungen zu V{v} angefragt von {name}"
           }
+        },
+        "replies": {
+          "reply": "Antworten",
+          "label": "Deine Antwort",
+          "placeholder": "Antwort schreiben",
+          "send": "Antwort senden",
+          "showEarlier": "Frühere Antworten anzeigen ({n})",
+          "removed": "Antwort entfernt",
+          "removeAsk": "Diese Antwort entfernen?",
+          "editLabel": "Deine Antwort bearbeiten",
+          "closed": "Antworten sind geschlossen: Eine neuere Version dieser Ad wurde hochgeladen."
         }
       },
       "revisions": {

@@ -245,7 +245,9 @@ it('(b) Send update under an editor: the job keeps its editor, follows the versi
         ->and($job->script_version_id)->not->toBe($v1)
         ->and($job->script_changed_at)->not->toBeNull();
     $bell = Notification::query()->where('recipient_user_id', $w['editor']->id)->where('type', NotificationType::EditingScriptChanged->value)->sole();
-    expect($bell->data)->toBe(['job' => $job->ulid, 'wave' => $w['wave']->ulid, 'brand' => $w['brand']->ulid]);
+    // PL-7.3 walk C10: the same ulids again under the route keys the bell's destination reads.
+    expect($bell->data)->toBe(['job' => $job->ulid, 'wave' => $w['wave']->ulid, 'brand' => $w['brand']->ulid,
+        'job_ulid' => $job->ulid, 'wave_ulid' => $w['wave']->ulid, 'brand_ulid' => $w['brand']->ulid]);
 });
 
 it('(b) a script that left the brief puts its job on hold for good, editor or not; it never wakes', function (): void {

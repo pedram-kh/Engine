@@ -43,6 +43,8 @@ uses(PostgresCommittedTestCase::class)->group('pg');
  *   B7 HOLD the resubmit holds the job: an ask for changes waits, then opens round 2
  *   B8 HOLD an approval holds the job: Send update (the hook's words changed) waits; then the approved ad is back in review, marked changed
  *   B9 HOLD Send update holds the job: an approval waits, then goes through on the version it named
+ *   B10 HOLD (PL-7.3 walk C1) the finish of a new version holds the job: a reply under a comment of the old version waits, then is
+ *      refused (replies closed); no reply row. Control: with nothing held, a reply goes in at once.
  */
 
 /** @return array<string, mixed> a job in review: three ads with a first version each (30 s), real files, the agency's tenancy set */
@@ -213,4 +215,21 @@ it('B9 HOLD: Send update holds the job; an approval waits, then goes through on 
     );
     expect($run['waited'])->toBeTrue('the approval did not wait')->and($run['out']['result'] ?? null)->toBe('ok')
         ->and(p73Ad($w['ads'][0])->state)->toBe(EditingAd::APPROVED)->and(p73Ad($w['ads'][0])->changed_since_upload)->toBeTrue();
+});
+
+it('B10 HOLD (C1): the finish of a new version holds the job; a reply on the old version waits, then is refused (replies closed)', function (): void {
+    $w = p73World();
+    $comment = (string) app(EditingComments::class)->create($w['agency'], $w['manager'], $w['versions'][0], 1500, 'Shorter here.', null, 'req-lock-b10-c001')['id'];
+    // control: with nothing held, the editor's reply goes in at once
+    $control = L::finish(L::spawn(p73Job($w, 'comment_reply', ['comment' => $comment, 'request_id' => 'req-lock-b10-r001', 'user_id' => $w['editor']->id])));
+    expect($control['result'] ?? null)->toBe('ok');
+    app(EditingReview::class)->changes($w['agency'], $w['manager'], $w['ads'][0], $w['versions'][0], 'Shorter.');
+    $v = app(EditingAdUploads::class)->begin(p73Version(p73Sent($w, $w['ads'][0])), $w['editor'], ['duration_ms' => 30_000]) ?? throw new RuntimeException('not begun');
+    $run = L::holdAndRun(
+        fn () => app(EditingAdUploads::class)->finish($v, $w['editor']),
+        p73Job($w, 'comment_reply', ['comment' => $comment, 'request_id' => 'req-lock-b10-r002', 'user_id' => $w['editor']->id]),
+    );
+    expect($run['waited'])->toBeTrue('the reply did not wait')->and($run['out']['result'] ?? null)->toBe('editing.replies_closed')
+        ->and(EditingComment::query()->withoutGlobalScopes()->whereNotNull('parent_id')->count())->toBe(1)
+        ->and(p73Ad($w['ads'][0])->current_version_id)->toBe($v->id);
 });

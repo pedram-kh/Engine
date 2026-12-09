@@ -70,7 +70,8 @@
       "editing_job_submitted": "Монтажист изпрати задача за преглед.",
       "editing_ad_changes_requested": "Поискани са промени по една от вашите задачи.",
       "editing_job_resubmitted": "Монтажист изпрати задача отново за преглед.",
-      "editing_job_approved": "Всички реклами на една задача са одобрени."
+      "editing_job_approved": "Всички реклами на една задача са одобрени.",
+      "editing_comment_replied": "Коментар към реклама има нов отговор."
     },
     "preferences": {
       "title": "Неtification settings",

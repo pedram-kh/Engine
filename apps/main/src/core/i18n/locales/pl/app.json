@@ -3484,7 +3484,9 @@
         "adsNotFixed": "Każda odesłana reklama potrzebuje nowej wersji, zanim wyślesz ponownie.",
         "noOpenRound": "To zlecenie nie ma otwartej rundy poprawek.",
         "notInReview": "To zlecenie nie jest w recenzji.",
-        "invalid": "Coś w tym żądaniu nie zostało przyjęte. Sprawdź i spróbuj ponownie."
+        "invalid": "Coś w tym żądaniu nie zostało przyjęte. Sprawdź i spróbuj ponownie.",
+        "repliesClosed": "Odpowiedzi są tu zamknięte: przesłano nowszą wersję tej reklamy.",
+        "replyNotAllowed": "Odpowiedz na sam komentarz."
       },
       "agency": {
         "title": "Montaż",
@@ -3754,6 +3756,17 @@
             "approved": "V{v} zatwierdzona przez {name}",
             "changes_requested": "Zmiany do V{v} zlecone przez {name}"
           }
+        },
+        "replies": {
+          "reply": "Odpowiedz",
+          "label": "Twoja odpowiedź",
+          "placeholder": "Napisz odpowiedź",
+          "send": "Wyślij odpowiedź",
+          "showEarlier": "Pokaż wcześniejsze odpowiedzi ({n})",
+          "removed": "Odpowiedź usunięta",
+          "removeAsk": "Usunąć tę odpowiedź?",
+          "editLabel": "Edytuj swoją odpowiedź",
+          "closed": "Odpowiedzi są zamknięte: przesłano nowszą wersję tej reklamy."
         }
       },
       "revisions": {

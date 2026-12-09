@@ -3484,7 +3484,9 @@
         "adsNotFixed": "Varje återskickad annons behöver en ny version innan du skickar in igen.",
         "noOpenRound": "Det här jobbet har ingen öppen revideringsomgång.",
         "notInReview": "Det här jobbet är inte under granskning.",
-        "invalid": "Något i begäran godtogs inte. Kontrollera och försök igen."
+        "invalid": "Något i begäran godtogs inte. Kontrollera och försök igen.",
+        "repliesClosed": "Svar är stängda här: en nyare version av den här annonsen har laddats upp.",
+        "replyNotAllowed": "Svara på själva kommentaren."
       },
       "agency": {
         "title": "Redigering",
@@ -3754,6 +3756,17 @@
             "approved": "V{v} godkänd av {name}",
             "changes_requested": "Ändringar begärda på V{v} av {name}"
           }
+        },
+        "replies": {
+          "reply": "Svara",
+          "label": "Ditt svar",
+          "placeholder": "Skriv ett svar",
+          "send": "Skicka svar",
+          "showEarlier": "Visa tidigare svar ({n})",
+          "removed": "Svar borttaget",
+          "removeAsk": "Ta bort det här svaret?",
+          "editLabel": "Redigera ditt svar",
+          "closed": "Svar är stängda: en nyare version av den här annonsen har laddats upp."
         }
       },
       "revisions": {

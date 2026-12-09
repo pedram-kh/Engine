@@ -26,6 +26,7 @@ use Illuminate\Support\Carbon;
  * @property int $ad_id
  * @property int $ad_version_id
  * @property int|null $round_id
+ * @property int|null $parent_id the comment this row replies to (PL-7.3 walk C1, one level); NULL for a time-pinned comment
  * @property string $author_kind
  * @property int|null $author_user_id
  * @property int|null $author_client_person_id
@@ -51,7 +52,7 @@ final class EditingComment extends Model
 
     /** @var list<string> */
     protected $fillable = [
-        'agency_id', 'job_id', 'ad_id', 'ad_version_id', 'round_id', 'author_kind', 'author_user_id', 'author_client_person_id', 'at_ms', 'body',
+        'agency_id', 'job_id', 'ad_id', 'ad_version_id', 'round_id', 'parent_id', 'author_kind', 'author_user_id', 'author_client_person_id', 'at_ms', 'body',
         'drawing', 'done_at', 'done_by_user_id', 'request_id', 'edited_at', 'deleted_at',
     ];
 

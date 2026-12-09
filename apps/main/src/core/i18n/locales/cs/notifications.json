@@ -70,7 +70,8 @@
       "editing_job_submitted": "Střihač odeslal zakázku ke kontrole.",
       "editing_ad_changes_requested": "U jedné z vašich úloh byly vyžádány změny.",
       "editing_job_resubmitted": "Střihač znovu odeslal úlohu ke kontrole.",
-      "editing_job_approved": "Všechny reklamy jedné úlohy jsou schváleny."
+      "editing_job_approved": "Všechny reklamy jedné úlohy jsou schváleny.",
+      "editing_comment_replied": "Komentář k reklamě má novou odpověď."
     },
     "preferences": {
       "title": "Nastavení oznámení",

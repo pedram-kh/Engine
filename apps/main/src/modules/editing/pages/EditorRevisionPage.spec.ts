@@ -15,6 +15,8 @@ vi.mock('@/modules/editing/api/editing.api', () => ({
     download: vi.fn(),
     tick: vi.fn(),
     addComment: vi.fn(),
+    addReply: vi.fn(),
+    editReply: vi.fn(),
     editComment: vi.fn(),
     removeComment: vi.fn(),
     resubmit: vi.fn(),
@@ -30,6 +32,7 @@ import {
   jobPage,
   mountEditing,
   reviewComment,
+  reviewReply,
   revisionAd,
   revisions,
 } from '@/modules/editing/editingTestKit'
@@ -69,7 +72,12 @@ function fixedRound() {
       revisionAd({
         fixed: true,
         current_version: { id: 'V2', number: 2 },
-        comments: [reviewComment({ id: 'C1', can: { edit: false, remove: false, tick: true } })],
+        comments: [
+          reviewComment({
+            id: 'C1',
+            can: { edit: false, remove: false, tick: true, reply: false },
+          }),
+        ],
       }),
     ],
   })
@@ -110,7 +118,11 @@ describe('EditorRevisionPage', () => {
 
   it('the editor ticks a comment done: the tick is sent and the comment shows done', async () => {
     vi.mocked(editingApi.tick).mockResolvedValue(
-      reviewComment({ id: 'C1', done: true, can: { edit: false, remove: false, tick: true } }),
+      reviewComment({
+        id: 'C1',
+        done: true,
+        can: { edit: false, remove: false, tick: true, reply: false },
+      }),
     )
     const { wrapper } = await mountEditing(EditorRevisionPage, { path: PATH })
     expect(wrapper.find('[data-test="review-comment-C1"]').attributes('data-done')).toBe('no')
@@ -146,23 +158,65 @@ describe('EditorRevisionPage', () => {
     )
   })
 
-  it('a reply is the editor’s own comment on the version sent back', async () => {
-    vi.mocked(editingApi.addComment).mockResolvedValue({
-      ...reviewComment({ id: 'C9', body: 'Done, shortened the intro.', mine: true }),
+  it('C1: the editor replies under a comment (a real reply, not a comment of their own); no composer for a comment', async () => {
+    vi.mocked(editingApi.revisions).mockResolvedValue(
+      revisions({
+        ads: [
+          revisionAd({
+            comments: [
+              reviewComment({
+                id: 'C1',
+                can: { edit: false, remove: false, tick: true, reply: true },
+              }),
+            ],
+          }),
+        ],
+      }),
+    )
+    vi.mocked(editingApi.addReply).mockResolvedValue({
+      ...reviewReply({ id: 'R9', body: 'Done, shortened the intro.', mine: true }),
       created: true,
     })
     const { wrapper } = await mountEditing(EditorRevisionPage, { path: PATH })
+    expect(wrapper.find('[data-test="review-composer"]').exists()).toBe(false)
+    await wrapper.find('[data-test="review-reply-open-C1"]').trigger('click')
     await wrapper
-      .find('[data-test="review-composer-input"] textarea')
+      .find('[data-test="review-reply-input-C1"] textarea')
       .setValue('Done, shortened the intro.')
-    await wrapper.find('[data-test="review-composer-send"]').trigger('click')
+    await wrapper.find('[data-test="review-reply-send-C1"]').trigger('click')
     await flushPromises()
-    expect(editingApi.addComment).toHaveBeenCalledWith(
+    expect(editingApi.addReply).toHaveBeenCalledWith(
       'AGENCY',
-      'V1',
-      expect.objectContaining({ body: 'Done, shortened the intro.', drawing: null }),
+      'C1',
+      expect.objectContaining({ body: 'Done, shortened the intro.' }),
     )
-    expect(wrapper.find('[data-test="review-comment-C9"]').exists()).toBe(true)
+    expect(editingApi.addComment).not.toHaveBeenCalled()
+    expect(wrapper.find('[data-test="review-reply-R9"]').text()).toContain(
+      'Done, shortened the intro.',
+    )
+    // the counts are of comments: still one
+    expect(wrapper.find('[data-test="review-filter-all"]').text()).toContain('1')
+  })
+
+  it('C1: no Reply where the server closed replies (control of the test above)', async () => {
+    const { wrapper } = await mountEditing(EditorRevisionPage, { path: PATH })
+    expect(wrapper.find('[data-test="review-reply-open-C1"]').exists()).toBe(false)
+  })
+
+  it('C1: past three replies the earlier ones fold; they open on request', async () => {
+    const replies = ['R1', 'R2', 'R3', 'R4', 'R5'].map((id) =>
+      reviewReply({ id, body: `Reply ${id}` }),
+    )
+    vi.mocked(editingApi.revisions).mockResolvedValue(
+      revisions({ ads: [revisionAd({ comments: [reviewComment({ id: 'C1', replies })] })] }),
+    )
+    const { wrapper } = await mountEditing(EditorRevisionPage, { path: PATH })
+    expect(wrapper.find('[data-test="review-reply-R1"]').exists()).toBe(false)
+    expect(wrapper.find('[data-test="review-reply-R2"]').exists()).toBe(false)
+    expect(wrapper.find('[data-test="review-reply-R3"]').exists()).toBe(true)
+    expect(wrapper.find('[data-test="review-replies-more-C1"]').text()).toContain('(2)')
+    await wrapper.find('[data-test="review-replies-more-C1"]').trigger('click')
+    expect(wrapper.find('[data-test="review-reply-R1"]').exists()).toBe(true)
   })
 
   it('Resubmit is disabled with the reason until every ad sent back has a new version', async () => {

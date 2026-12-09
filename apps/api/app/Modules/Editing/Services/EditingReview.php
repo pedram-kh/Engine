@@ -148,7 +148,7 @@ final class EditingReview
                 throw new EditingRefused(EditingRefused::NOT_IN_REVIEW, 'This ad is waiting for the editor to resubmit it.', 409);
             }
             if ($decision === EditingAdDecision::CHANGES_REQUESTED && $note === null
-                && ! EditingComment::query()->withoutGlobalScopes()->where('ad_version_id', $current->id)->whereNull('deleted_at')->exists()) {
+                && ! EditingComment::query()->withoutGlobalScopes()->where('ad_version_id', $current->id)->whereNull('parent_id')->whereNull('deleted_at')->exists()) {   // a reply is not a comment here (C1)
                 throw new EditingRefused(EditingRefused::CHANGES_NEED_COMMENT, 'Add a comment on this version or a note to say what to change.', 422);
             }
 

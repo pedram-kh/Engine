@@ -63,6 +63,16 @@ final class EditingReviewController
         }, Response::HTTP_CREATED);
     }
 
+    /** PL-7.3 walk C1: a reply under a comment (text only). */
+    public function reply(Request $request, Agency $agency, string $comment): JsonResponse
+    {
+        return $this->run($request, function (User $u) use ($request, $agency, $comment): array {
+            $in = $this->validate($request, ['request_id' => ['required', 'string', 'min:8', 'max:64'], 'body' => ['required', 'string', 'max:20000']]);
+
+            return $this->comments->reply($agency, $u, $comment, (string) $in['body'], (string) $in['request_id']);
+        }, Response::HTTP_CREATED);
+    }
+
     public function editComment(Request $request, Agency $agency, string $comment): JsonResponse
     {
         return $this->run($request, function (User $u) use ($request, $agency, $comment): array {

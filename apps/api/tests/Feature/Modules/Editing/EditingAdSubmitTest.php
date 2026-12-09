@@ -155,7 +155,9 @@ it('(e)(g)(h) submit: the job and its ads go in review, the revision moves, audi
     expect(pl72Bells($w['admin']))->toBe(1)->and(pl72Bells($w['manager']))->toBe(1)
         ->and(pl72Bells($w['staff']))->toBe(0)->and(pl72Bells($w['editor']))->toBe(0);
     $bell = Notification::query()->where('recipient_user_id', $w['admin']->id)->where('type', 'editing.job_submitted')->sole();
-    expect($bell->data)->toBe(['job' => $w['job']->ulid, 'wave' => $w['wave']->ulid, 'brand' => $w['brand']->ulid]);
+    // PL-7.3 walk C10: the same ulids again under the route keys the bell's destination reads.
+    expect($bell->data)->toBe(['job' => $w['job']->ulid, 'wave' => $w['wave']->ulid, 'brand' => $w['brand']->ulid,
+        'job_ulid' => $w['job']->ulid, 'wave_ulid' => $w['wave']->ulid, 'brand_ulid' => $w['brand']->ulid]);
     Mail::assertNothingQueued();
     Mail::assertNothingSent();
 });

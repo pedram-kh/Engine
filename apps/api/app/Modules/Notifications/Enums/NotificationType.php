@@ -220,6 +220,8 @@ enum NotificationType: string
     case EditingAdChangesRequested = 'editing.ad_changes_requested';
     case EditingJobResubmitted = 'editing.job_resubmitted';
     case EditingJobApproved = 'editing.job_approved';
+    // PL-7.3 walk C1: a reply under a comment (the other side; one unread bell per job and person, no mail).
+    case EditingCommentReplied = 'editing.comment_replied';
 
     /**
      * The AuditAction this notification type mirrors. Proves the one-vocabulary

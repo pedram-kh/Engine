@@ -3484,7 +3484,9 @@
         "adsNotFixed": "Hver annonce, der er sendt tilbage, skal have en ny version, før du indsender igen.",
         "noOpenRound": "Denne opgave har ingen åben revisionsrunde.",
         "notInReview": "Denne opgave er ikke til gennemgang.",
-        "invalid": "Noget i anmodningen blev ikke accepteret. Tjek det og prøv igen."
+        "invalid": "Noget i anmodningen blev ikke accepteret. Tjek det og prøv igen.",
+        "repliesClosed": "Svar er lukket her: en nyere version af denne annonce er uploadet.",
+        "replyNotAllowed": "Svar på selve kommentaren."
       },
       "agency": {
         "title": "Redigering",
@@ -3754,6 +3756,17 @@
             "approved": "V{v} godkendt af {name}",
             "changes_requested": "Ændringer bedt om på V{v} af {name}"
           }
+        },
+        "replies": {
+          "reply": "Svar",
+          "label": "Dit svar",
+          "placeholder": "Skriv et svar",
+          "send": "Send svar",
+          "showEarlier": "Vis tidligere svar ({n})",
+          "removed": "Svar fjernet",
+          "removeAsk": "Fjern dette svar?",
+          "editLabel": "Rediger dit svar",
+          "closed": "Svar er lukket: en nyere version af denne annonce er uploadet."
         }
       },
       "revisions": {

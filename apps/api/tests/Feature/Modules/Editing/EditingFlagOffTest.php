@@ -49,13 +49,13 @@ function pl71AllRoutes(array $w, string $message, string $upload, string $file):
     return $out;
 }
 
-it('with the flag off every one of the 47 editing routes (23 of PL-7.1, 13 of PL-7.2, 11 of PL-7.3) is 404 not_found for every role, writes nothing and reads no editing table', function (): void {
+it('with the flag off every one of the 48 editing routes (23 of PL-7.1, 13 of PL-7.2, 12 of PL-7.3 with the walk\'s replies) is 404 not_found for every role, writes nothing and reads no editing table', function (): void {
     $w = F::approved();
     F::claim($w, $w['job'])->assertOk();
     $message = (string) F::as($w['editor'])->postJson(F::jobUrl($w, $w['job'], '/messages'), ['body' => 'q', 'request_id' => 'req-off-0000'])->assertOk()->json('data.id');
     $upload = (string) F::as($w['manager'])->postJson(F::url($w, "/brands/{$w['brand']->ulid}/kit/uploads"), ['filename' => 'a.mp3', 'size' => 10, 'mime' => null, 'kind' => 'music'])->assertCreated()->json('data.upload');
     $routes = pl71AllRoutes($w, $message, $upload, $upload);
-    expect($routes)->toHaveCount(47);
+    expect($routes)->toHaveCount(48);
     $before = [DB::table('editing_jobs')->get()->toJson(), EditingJobMessage::query()->withoutGlobalScopes()->get()->toJson(), BrandEditingKitFile::query()->withoutGlobalScopes()->get()->toJson()];
 
     Feature::deactivate(EditingEnabled::NAME);

@@ -783,6 +783,8 @@ enum AuditAction: string
     case EditingCommentAdded = 'editing.comment_added';
     case EditingCommentEdited = 'editing.comment_edited';
     case EditingCommentRemoved = 'editing.comment_removed';
+    // PL-7.3 walk C1: a reply under a comment (its edit and removal use the two cases above).
+    case EditingCommentReplied = 'editing.comment_replied';
     case EditingAdApproved = 'editing.ad_approved';
     case EditingAdChangesRequested = 'editing.ad_changes_requested';
     case EditingRoundOpened = 'editing.round_opened';

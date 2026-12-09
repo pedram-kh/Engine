@@ -211,6 +211,13 @@ function jump(c: EditingComment): void {
   player.value?.seek(c.at_ms)
 }
 
+/** C1: a reply was added, edited or removed under a comment (the thread made the call). */
+function replaceComment(next: EditingComment): void {
+  opError.value = null
+  comments.value = comments.value.map((x) => (x.id === next.id ? next : x))
+  syncAd()
+}
+
 async function edit(c: EditingComment, body: string): Promise<void> {
   busyId.value = c.id
   opError.value = null
@@ -491,10 +498,13 @@ onMounted(async () => {
                   :comments="comments"
                   :active-id="activeId"
                   :busy-id="busyId"
+                  :agency-id="agencyId"
                   @jump="jump"
                   @edit="edit"
                   @remove="remove"
                   @tick="tick"
+                  @update="replaceComment"
+                  @error="(key: string) => (opError = t(key))"
                 />
               </template>
               <ReviewScriptTab

@@ -3484,7 +3484,9 @@
         "adsNotFixed": "Každá vrátená reklama potrebuje novú verziu, kým ju znova odošleš.",
         "noOpenRound": "Táto úloha nemá otvorené kolo úprav.",
         "notInReview": "Táto úloha nie je v kontrole.",
-        "invalid": "Niečo v tejto požiadavke nebolo prijaté. Skontroluj to a skús znova."
+        "invalid": "Niečo v tejto požiadavke nebolo prijaté. Skontroluj to a skús znova.",
+        "repliesClosed": "Odpovede sú tu uzavreté: bola nahraná novšia verzia tejto reklamy.",
+        "replyNotAllowed": "Odpovedzte priamo na komentár."
       },
       "agency": {
         "title": "Strih",
@@ -3754,6 +3756,17 @@
             "approved": "V{v} schválil(a) {name}",
             "changes_requested": "Zmeny k V{v} vyžiadal(a) {name}"
           }
+        },
+        "replies": {
+          "reply": "Odpovedať",
+          "label": "Vaša odpoveď",
+          "placeholder": "Napíšte odpoveď",
+          "send": "Odoslať odpoveď",
+          "showEarlier": "Zobraziť staršie odpovede ({n})",
+          "removed": "Odpoveď odstránená",
+          "removeAsk": "Odstrániť túto odpoveď?",
+          "editLabel": "Upraviť odpoveď",
+          "closed": "Odpovede sú uzavreté: bola nahraná novšia verzia tejto reklamy."
         }
       },
       "revisions": {

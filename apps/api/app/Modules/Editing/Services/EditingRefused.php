@@ -102,6 +102,12 @@ final class EditingRefused extends RuntimeException
     /** PL-7.3: resubmit needs an open round (the job is still being edited for the first time: use submit). */
     public const string NO_OPEN_ROUND = 'editing.no_open_round';
 
+    /** PL-7.3 walk C1: a newer version of the ad was uploaded, so the replies under this version's comments are closed (409). */
+    public const string REPLIES_CLOSED = 'editing.replies_closed';
+
+    /** PL-7.3 walk C1: one level of replies only: a reply cannot be answered, ticked or given a drawing (422). */
+    public const string REPLY_NOT_ALLOWED = 'editing.reply_not_allowed';
+
     /** @param  array<string, mixed>  $meta */
     public function __construct(public readonly string $errorCode, string $message, public readonly int $status = 409, public readonly array $meta = [])
     {

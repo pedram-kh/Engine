@@ -199,6 +199,7 @@ describe('i18n notifications.* — en/pt/it parity + only-8-templated invariant'
       // PL-7.1: the seven video-editing bells (agency side); PL-7.2: job submitted; PL-7.3: changes requested, resubmitted, approved.
       'editing_ad_changes_requested',
       'editing_answer_posted',
+      'editing_comment_replied', // PL-7.3 walk C1
       'editing_job_approved',
       'editing_job_assigned',
       'editing_job_claimed',

@@ -70,7 +70,8 @@
       "editing_job_submitted": "Strihač odoslal zákazku na kontrolu.",
       "editing_ad_changes_requested": "V jednej z vašich úloh boli vyžiadané zmeny.",
       "editing_job_resubmitted": "Strihač znova odoslal úlohu na kontrolu.",
-      "editing_job_approved": "Všetky reklamy jednej úlohy sú schválené."
+      "editing_job_approved": "Všetky reklamy jednej úlohy sú schválené.",
+      "editing_comment_replied": "Komentár k reklame má novú odpoveď."
     },
     "preferences": {
       "title": "Nastavenia oznámenia",

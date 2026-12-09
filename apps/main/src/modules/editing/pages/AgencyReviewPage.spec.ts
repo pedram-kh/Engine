@@ -17,6 +17,8 @@ vi.mock('@/modules/editing/api/editing.api', () => ({
     download: vi.fn(),
     versionComments: vi.fn(),
     addComment: vi.fn(),
+    addReply: vi.fn(),
+    editReply: vi.fn(),
     editComment: vi.fn(),
     removeComment: vi.fn(),
     tick: vi.fn(),
@@ -34,6 +36,7 @@ import {
   review,
   reviewAd,
   reviewComment,
+  reviewReply,
   reviewVersion,
 } from '@/modules/editing/editingTestKit'
 import AgencyReviewPage from './AgencyReviewPage.vue'
@@ -169,7 +172,10 @@ describe('AgencyReviewPage', () => {
   })
 
   it('the author edits and removes their own comment; a removed comment keeps its place', async () => {
-    const mine = reviewComment({ mine: true, can: { edit: true, remove: true, tick: false } })
+    const mine = reviewComment({
+      mine: true,
+      can: { edit: true, remove: true, tick: false, reply: true },
+    })
     vi.mocked(editingApi.review).mockResolvedValue(
       review({ ads: [reviewAd({ comments: [mine] })] }),
     )
@@ -198,6 +204,78 @@ describe('AgencyReviewPage', () => {
     expect(wrapper.find('[data-test="review-comment-C1"]').text()).toContain('Comment removed')
   })
 
+  it('C1: a reviewer replies under a comment; the reply shows under it and the comment count stays', async () => {
+    const c = reviewComment({ can: { edit: false, remove: false, tick: false, reply: true } })
+    vi.mocked(editingApi.review).mockResolvedValue(review({ ads: [reviewAd({ comments: [c] })] }))
+    vi.mocked(editingApi.addReply).mockResolvedValue({
+      ...reviewReply({
+        id: 'R7',
+        body: 'Yes, shorter.',
+        mine: true,
+        can: { edit: true, remove: true },
+      }),
+      created: true,
+    })
+    const { wrapper } = await open('agency_staff')
+    await wrapper.find('[data-test="review-reply-open-C1"]').trigger('click')
+    await wrapper.find('[data-test="review-reply-input-C1"] textarea').setValue('Yes, shorter.')
+    await wrapper.find('[data-test="review-reply-send-C1"]').trigger('click')
+    await flushPromises()
+    expect(editingApi.addReply).toHaveBeenCalledWith(
+      'AGENCY',
+      'C1',
+      expect.objectContaining({ body: 'Yes, shorter.' }),
+    )
+    expect(wrapper.find('[data-test="review-reply-R7"]').text()).toContain('Yes, shorter.')
+    expect(wrapper.findAll('[data-test^="review-comment-time-"]')).toHaveLength(1)
+  })
+
+  it('C1: the author edits and removes their own reply', async () => {
+    const mine = reviewReply({
+      id: 'R7',
+      body: 'Old',
+      mine: true,
+      can: { edit: true, remove: true },
+    })
+    const c = reviewComment({
+      replies: [mine],
+      can: { edit: false, remove: false, tick: false, reply: true },
+    })
+    vi.mocked(editingApi.review).mockResolvedValue(review({ ads: [reviewAd({ comments: [c] })] }))
+    vi.mocked(editingApi.editReply).mockResolvedValue({
+      ...mine,
+      body: 'New',
+      edited_at: '2026-10-16T11:00:00Z',
+    })
+    vi.mocked(editingApi.removeComment).mockResolvedValue({ removed: true })
+    const { wrapper } = await open()
+    await wrapper.find('[data-test="review-reply-edit-R7"]').trigger('click')
+    await wrapper.find('[data-test="review-reply-edit-input-R7"] textarea').setValue('New')
+    await wrapper.find('[data-test="review-reply-save-R7"]').trigger('click')
+    await flushPromises()
+    expect(editingApi.editReply).toHaveBeenCalledWith('AGENCY', 'R7', 'New')
+    expect(wrapper.find('[data-test="review-reply-R7"]').text()).toContain('New')
+    await wrapper.find('[data-test="review-reply-remove-R7"]').trigger('click')
+    await wrapper.find('[data-test="review-reply-remove-yes-R7"]').trigger('click')
+    await flushPromises()
+    expect(editingApi.removeComment).toHaveBeenCalledWith('AGENCY', 'R7')
+    expect(wrapper.find('[data-test="review-reply-R7"]').text()).toContain('Reply removed')
+  })
+
+  it('C1: a refused reply (replies closed) is said in plain words', async () => {
+    const c = reviewComment({ can: { edit: false, remove: false, tick: false, reply: true } })
+    vi.mocked(editingApi.review).mockResolvedValue(review({ ads: [reviewAd({ comments: [c] })] }))
+    vi.mocked(editingApi.addReply).mockRejectedValue(apiError('editing.replies_closed'))
+    const { wrapper } = await open()
+    await wrapper.find('[data-test="review-reply-open-C1"]').trigger('click')
+    await wrapper.find('[data-test="review-reply-input-C1"] textarea').setValue('x')
+    await wrapper.find('[data-test="review-reply-send-C1"]').trigger('click')
+    await flushPromises()
+    expect(wrapper.find('[data-test="review-op-error"]').text()).toBe(
+      'Replies are closed here: a newer version of this ad was uploaded.',
+    )
+  })
+
   it("someone else's comment offers no edit or remove (control: the server's can is false)", async () => {
     const { wrapper } = await open()
     expect(wrapper.find('[data-test="review-comment-edit-C1"]').exists()).toBe(false)
@@ -205,7 +283,10 @@ describe('AgencyReviewPage', () => {
   })
 
   it('a refusal while editing is shown in plain words', async () => {
-    const mine = reviewComment({ mine: true, can: { edit: true, remove: true, tick: false } })
+    const mine = reviewComment({
+      mine: true,
+      can: { edit: true, remove: true, tick: false, reply: true },
+    })
     vi.mocked(editingApi.review).mockResolvedValue(
       review({ ads: [reviewAd({ comments: [mine] })] }),
     )

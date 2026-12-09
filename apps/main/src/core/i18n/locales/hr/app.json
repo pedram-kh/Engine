@@ -3484,7 +3484,9 @@
         "adsNotFixed": "Svaki vraćeni oglas treba novu verziju prije ponovnog slanja.",
         "noOpenRound": "Ovaj posao nema otvoren krug izmjena.",
         "notInReview": "Ovaj posao nije na pregledu.",
-        "invalid": "Nešto u ovom zahtjevu nije prihvaćeno. Provjerite i pokušajte ponovno."
+        "invalid": "Nešto u ovom zahtjevu nije prihvaćeno. Provjerite i pokušajte ponovno.",
+        "repliesClosed": "Odgovori su ovdje zatvoreni: učitana je novija verzija ovog oglasa.",
+        "replyNotAllowed": "Odgovori na sam komentar."
       },
       "agency": {
         "title": "Montaža",
@@ -3754,6 +3756,17 @@
             "approved": "V{v} odobrio/la {name}",
             "changes_requested": "Izmjene za V{v} zatražio/la {name}"
           }
+        },
+        "replies": {
+          "reply": "Odgovori",
+          "label": "Tvoj odgovor",
+          "placeholder": "Napiši odgovor",
+          "send": "Pošalji odgovor",
+          "showEarlier": "Prikaži ranije odgovore ({n})",
+          "removed": "Odgovor uklonjen",
+          "removeAsk": "Ukloniti ovaj odgovor?",
+          "editLabel": "Uredi odgovor",
+          "closed": "Odgovori su zatvoreni: učitana je novija verzija ovog oglasa."
         }
       },
       "revisions": {

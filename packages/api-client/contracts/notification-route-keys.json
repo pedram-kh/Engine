@@ -58,6 +58,7 @@
     "editing.job_submitted": { "bag": [], "push": [] },
     "editing.ad_changes_requested": { "bag": [], "push": [] },
     "editing.job_resubmitted": { "bag": [], "push": [] },
-    "editing.job_approved": { "bag": [], "push": [] }
+    "editing.job_approved": { "bag": [], "push": [] },
+    "editing.comment_replied": { "bag": [], "push": [] }
   }
 }

@@ -626,6 +626,8 @@ return [
     'DELETE api/v1/agencies/{agency}/editing/comments/{comment}' => 'agency_editor_allowed',
     'POST api/v1/agencies/{agency}/editing/comments/{comment}/done' => 'agency_editor_allowed',
     'DELETE api/v1/agencies/{agency}/editing/comments/{comment}/done' => 'agency_editor_allowed',
+    // PL-7.3 walk C1: a reply under a comment (the editor of the job and the reviewers).
+    'POST api/v1/agencies/{agency}/editing/comments/{comment}/replies' => 'agency_editor_allowed',
     'POST api/v1/agencies/{agency}/editing/ads/{ad}/approve' => 'agency_editor_allowed',
     'POST api/v1/agencies/{agency}/editing/ads/{ad}/changes' => 'agency_editor_allowed',
 ];

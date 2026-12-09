@@ -3484,7 +3484,9 @@
         "adsNotFixed": "Fiecare reclamă trimisă înapoi are nevoie de o versiune nouă înainte să retrimiți.",
         "noOpenRound": "Această lucrare nu are o rundă de revizii deschisă.",
         "notInReview": "Această lucrare nu este în revizuire.",
-        "invalid": "Ceva din această cerere nu a fost acceptat. Verifică și încearcă din nou."
+        "invalid": "Ceva din această cerere nu a fost acceptat. Verifică și încearcă din nou.",
+        "repliesClosed": "Răspunsurile sunt închise aici: a fost încărcată o versiune mai nouă a acestei reclame.",
+        "replyNotAllowed": "Răspunde la comentariul în sine."
       },
       "agency": {
         "title": "Editare",
@@ -3754,6 +3756,17 @@
             "approved": "V{v} aprobată de {name}",
             "changes_requested": "Modificări cerute la V{v} de {name}"
           }
+        },
+        "replies": {
+          "reply": "Răspunde",
+          "label": "Răspunsul tău",
+          "placeholder": "Scrie un răspuns",
+          "send": "Trimite răspunsul",
+          "showEarlier": "Arată răspunsurile anterioare ({n})",
+          "removed": "Răspuns eliminat",
+          "removeAsk": "Elimini acest răspuns?",
+          "editLabel": "Editează răspunsul",
+          "closed": "Răspunsurile sunt închise: a fost încărcată o versiune mai nouă a acestei reclame."
         }
       },
       "revisions": {

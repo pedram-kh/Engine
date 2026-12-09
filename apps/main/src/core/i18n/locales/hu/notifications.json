@@ -70,7 +70,8 @@
       "editing_job_submitted": "Egy vágó ellenőrzésre küldött egy munkát.",
       "editing_ad_changes_requested": "Módosításokat kértek az egyik feladatodon.",
       "editing_job_resubmitted": "Egy vágó újra beküldte a feladatot ellenőrzésre.",
-      "editing_job_approved": "Egy feladat minden hirdetése jóvá van hagyva."
+      "editing_job_approved": "Egy feladat minden hirdetése jóvá van hagyva.",
+      "editing_comment_replied": "Egy hirdetéshez írt megjegyzésre új válasz érkezett."
     },
     "preferences": {
       "title": "Nemtification settings",

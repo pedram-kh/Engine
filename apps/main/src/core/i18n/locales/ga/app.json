@@ -3484,7 +3484,9 @@
         "adsNotFixed": "Teastaíonn leagan nua ó gach fógra a seoladh ar ais sula gcuireann tú isteach arís.",
         "noOpenRound": "Níl aon bhabhta athbhreithnithe oscailte ar an jab seo.",
         "notInReview": "Níl an jab seo á athbhreithniú.",
-        "invalid": "Níor glacadh le rud éigin san iarratas seo. Seiceáil é agus bain triail eile as."
+        "invalid": "Níor glacadh le rud éigin san iarratas seo. Seiceáil é agus bain triail eile as.",
+        "repliesClosed": "Tá freagraí dúnta anseo: uaslódáladh leagan níos nuaí den fhógra seo.",
+        "replyNotAllowed": "Freagair an trácht féin."
       },
       "agency": {
         "title": "Eagarthóireacht",
@@ -3754,6 +3756,17 @@
             "approved": "V{v} ceadaithe ag {name}",
             "changes_requested": "Athruithe iarrtha ar V{v} ag {name}"
           }
+        },
+        "replies": {
+          "reply": "Freagair",
+          "label": "Do fhreagra",
+          "placeholder": "Scríobh freagra",
+          "send": "Seol freagra",
+          "showEarlier": "Taispeáin freagraí níos luaithe ({n})",
+          "removed": "Baineadh an freagra",
+          "removeAsk": "An bhfuil tú chun an freagra seo a bhaint?",
+          "editLabel": "Cuir do fhreagra in eagar",
+          "closed": "Tá freagraí dúnta: uaslódáladh leagan níos nuaí den fhógra seo."
         }
       },
       "revisions": {

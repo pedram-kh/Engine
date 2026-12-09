@@ -137,6 +137,8 @@ describe('recipient parity — a notification never opens the other app', () => 
     'editing.ad_changes_requested',
     'editing.job_resubmitted',
     'editing.job_approved',
+    // PL-7.3 walk C1: a reply under a comment.
+    'editing.comment_replied',
   ])
 
   it.each(CONTRACT_TYPES)('%s: the destination belongs to the recipient', (type) => {

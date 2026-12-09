@@ -89,6 +89,7 @@ export type NotificationType =
   | 'editing.ad_changes_requested'
   | 'editing.job_resubmitted'
   | 'editing.job_approved'
+  | 'editing.comment_replied'
 
 /** The acting user who drove the event, when one exists (null for system-driven). */
 export interface NotificationActor {

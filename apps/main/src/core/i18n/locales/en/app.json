@@ -3484,7 +3484,9 @@
         "adsNotFixed": "Every ad sent back needs a new version before you resubmit.",
         "noOpenRound": "There is no open revision round on this job.",
         "notInReview": "This job is not in review.",
-        "invalid": "Something in this request was not accepted. Check it and try again."
+        "invalid": "Something in this request was not accepted. Check it and try again.",
+        "repliesClosed": "Replies are closed here: a newer version of this ad was uploaded.",
+        "replyNotAllowed": "Reply to the comment itself."
       },
       "agency": {
         "title": "Editing",
@@ -3754,7 +3756,18 @@
             "changes_requested": "Changes asked on V{v} by {name}"
           }
         },
-        "openScript": "Review ads · Script {n}"
+        "openScript": "Review ads · Script {n}",
+        "replies": {
+          "reply": "Reply",
+          "label": "Your reply",
+          "placeholder": "Write a reply",
+          "send": "Send reply",
+          "showEarlier": "Show earlier replies ({n})",
+          "removed": "Reply removed",
+          "removeAsk": "Remove this reply?",
+          "editLabel": "Edit your reply",
+          "closed": "Replies are closed: a newer version of this ad was uploaded."
+        }
       },
       "revisions": {
         "listSub": "Your jobs the agency sent back, and the ones you resubmitted.",

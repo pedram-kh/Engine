@@ -70,7 +70,8 @@
       "editing_job_submitted": "Montuotojas pateikė darbą peržiūrai.",
       "editing_ad_changes_requested": "Viename iš jūsų darbų paprašyta pakeitimų.",
       "editing_job_resubmitted": "Montuotojas vėl pateikė darbą peržiūrai.",
-      "editing_job_approved": "Visos darbo reklamos patvirtintos."
+      "editing_job_approved": "Visos darbo reklamos patvirtintos.",
+      "editing_comment_replied": "Komentaras apie reklamą turi naują atsakymą."
     },
     "preferences": {
       "title": "Netification settings",

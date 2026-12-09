@@ -95,6 +95,8 @@ it('NotificationType catalogue lists exactly the curated membership', function (
         'editing.ad_changes_requested',
         'editing.job_resubmitted',
         'editing.job_approved',
+        // PL-7.3 walk C1: a reply under a comment.
+        'editing.comment_replied',
     ];
 
     $actual = array_map(fn (NotificationType $case): string => $case->value, NotificationType::cases());

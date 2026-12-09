@@ -182,5 +182,5 @@ it('a removed admin, manager, staff and editor are each refused on every agency 
     }
 
     fwrite(STDERR, "\n[pr-sweep] routes={$count} wrong=".count($wrong)."\n");
-    expect($wrong)->toBe([])->and($count)->toBe(321);   // PL-7.3: 310 + the 11 review and round routes
+    expect($wrong)->toBe([])->and($count)->toBe(322);   // PL-7.3: 310 + the 11 review and round routes + the walk's reply route (C1)
 });

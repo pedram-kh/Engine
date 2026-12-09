@@ -2,8 +2,8 @@
 /**
  * PL-7.3 Stage 2 — the editor's revision round of one job (frame 06, `209:8644`). Three columns as the frame: the job's ads (the ones
  * sent back marked "Changes", the approved ones "Approved" and locked), the player of the ad shown with its comment markers and
- * drawings, and the feedback: the reviewer's note and the comments in time order, each with the editor's own "done" tick, plus a reply
- * as a comment of the editor's own. Under the player, the upload of the next version for an ad sent back (the PL-7.2 uploader,
+ * drawings, and the feedback: the reviewer's note and the comments in time order, each with the editor's own "done" tick and its
+ * replies (walk ruling C1: the editor answers under a comment, no longer as a separate comment of their own). Under the player, the upload of the next version for an ad sent back (the PL-7.2 uploader,
  * `AdCard`). "Resubmit · n/m fixed" at the top, enabled once every ad sent back has a new version, with the reason beside it until then.
  *
  * Left out of frame 06: "Download comments (.xml for Premiere)" (not in PL-7.3) and the client's tag (PL-8). Time is `m:ss.t`.
@@ -12,7 +12,6 @@
 import { computed, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute } from 'vue-router'
-import { useDisplay } from 'vuetify'
 import type {
   EditingAdVersion,
   EditingAdsPage,
@@ -31,7 +30,6 @@ import { editingApi } from '@/modules/editing/api/editing.api'
 import { editingErrorCode, editingErrorKey } from '@/modules/editing/editingErrors'
 import { AD_STATE_TONES, hookText } from '@/modules/editing/adView'
 import { formatDay, scriptLanguages } from '@/modules/editing/jobView'
-import CommentComposer from '@/modules/editing/review/CommentComposer.vue'
 import CommentList from '@/modules/editing/review/CommentList.vue'
 import ReviewPlayer from '@/modules/editing/review/ReviewPlayer.vue'
 import type { CommentFilter } from '@/modules/editing/review/reviewMath'
@@ -40,7 +38,6 @@ import '@/modules/editing/editing.css'
 const { t, locale } = useI18n()
 const route = useRoute()
 const agencyStore = useAgencyStore()
-const display = useDisplay()
 
 const jobId = computed(() => String(route.params.jobUlid ?? ''))
 const agencyId = computed(() => agencyStore.currentAgencyId)
@@ -106,6 +103,15 @@ const canReply = computed(
     ad.value.in_round &&
     showingSentBack.value &&
     ad.value.sent_back_version?.id === ad.value.current_version?.id,
+)
+/** C1: the sent-back version has a newer one, so its replies are closed. */
+const repliesClosed = computed(
+  () =>
+    ad.value !== null &&
+    ad.value.in_round &&
+    ad.value.sent_back_version !== null &&
+    ad.value.current_version !== null &&
+    ad.value.sent_back_version.id !== ad.value.current_version.id,
 )
 const canUploadHere = computed(
   () => rev.value !== null && rev.value.can.upload && ad.value !== null && ad.value.in_round,
@@ -238,13 +244,6 @@ async function remove(c: EditingComment): Promise<void> {
   } finally {
     busyId.value = null
   }
-}
-
-function onSent(c: EditingComment): void {
-  if (!comments.value.some((x) => x.id === c.id)) comments.value = [...comments.value, c]
-  const a = ad.value
-  if (a !== null) a.comments = [...comments.value]
-  activeId.value = c.id
 }
 
 async function resubmit(): Promise<void> {
@@ -497,32 +496,33 @@ onMounted(() => void load())
             }}</span>
             <p class="rv__notebody">{{ ad.note }}</p>
           </div>
-          <CommentComposer
-            v-if="canReply && sentBackId"
-            :agency-id="agencyId"
-            :version-id="sentBackId"
-            :at-ms="nowMs"
-            :paused="paused"
-            :shapes="[]"
-            :can-draw="false"
-            @sent="onSent"
-          />
+          <!-- C1: the editor answers under each comment (Reply); no separate comment of their own here. -->
           <p
-            v-else-if="ad.in_round && !display.smAndDown.value"
+            v-if="canReply"
             class="rv__hint editing-text-tertiary"
             data-test="editor-revision-reply-closed"
           >
             {{ t('app.editing.revisions.replyClosed') }}
+          </p>
+          <p
+            v-else-if="repliesClosed"
+            class="rv__hint editing-text-tertiary"
+            data-test="editor-revision-replies-closed"
+          >
+            {{ t('app.editing.review.replies.closed') }}
           </p>
           <CommentList
             v-model:filter="filter"
             :comments="comments"
             :active-id="activeId"
             :busy-id="busyId"
+            :agency-id="agencyId"
             @jump="jump"
             @tick="tick"
             @edit="edit"
             @remove="remove"
+            @update="replace"
+            @error="(key: string) => (opError = t(key))"
           />
         </aside>
       </div>

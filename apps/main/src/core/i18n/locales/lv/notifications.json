@@ -70,7 +70,8 @@
       "editing_job_submitted": "Montētājs nosūtīja darbu pārskatīšanai.",
       "editing_ad_changes_requested": "Vienā no jūsu darbiem lūgtas izmaiņas.",
       "editing_job_resubmitted": "Montētājs atkārtoti iesniedza darbu pārskatīšanai.",
-      "editing_job_approved": "Visas darba reklāmas ir apstiprinātas."
+      "editing_job_approved": "Visas darba reklāmas ir apstiprinātas.",
+      "editing_comment_replied": "Komentāram par reklāmu ir jauna atbilde."
     },
     "preferences": {
       "title": "Nētification settings",

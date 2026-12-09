@@ -39,6 +39,9 @@ export const EDITING_ERROR_KEYS: Readonly<Record<string, string>> = {
   'editing.ads_not_fixed': 'app.editing.errors.adsNotFixed',
   'editing.no_open_round': 'app.editing.errors.noOpenRound',
   'editing.not_in_review': 'app.editing.errors.notInReview',
+  // PL-7.3 walk C1 — replies under a comment.
+  'editing.replies_closed': 'app.editing.errors.repliesClosed',
+  'editing.reply_not_allowed': 'app.editing.errors.replyNotAllowed',
   'editing.invalid': 'app.editing.errors.invalid',
   not_found: 'app.editing.errors.notFound',
 }

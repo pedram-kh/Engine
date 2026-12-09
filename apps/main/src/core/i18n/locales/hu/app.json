@@ -3484,7 +3484,9 @@
         "adsNotFixed": "Minden visszaküldött hirdetéshez új verzió kell, mielőtt újra beküldöd.",
         "noOpenRound": "Ennek a munkának nincs nyitott javítási köre.",
         "notInReview": "Ez a munka nincs ellenőrzés alatt.",
-        "invalid": "A kérés valamelyik része nem lett elfogadva. Ellenőrizd, és próbáld újra."
+        "invalid": "A kérés valamelyik része nem lett elfogadva. Ellenőrizd, és próbáld újra.",
+        "repliesClosed": "A válaszok itt lezárultak: a hirdetés újabb verzióját töltötték fel.",
+        "replyNotAllowed": "Magára a megjegyzésre válaszolj."
       },
       "agency": {
         "title": "Vágás",
@@ -3754,6 +3756,17 @@
             "approved": "V{v} jóváhagyva, jóváhagyó: {name}",
             "changes_requested": "Módosítást kért a V{v} verzióhoz: {name}"
           }
+        },
+        "replies": {
+          "reply": "Válasz",
+          "label": "A válaszod",
+          "placeholder": "Írj választ",
+          "send": "Válasz küldése",
+          "showEarlier": "Korábbi válaszok mutatása ({n})",
+          "removed": "Válasz eltávolítva",
+          "removeAsk": "Eltávolítod ezt a választ?",
+          "editLabel": "Válasz szerkesztése",
+          "closed": "A válaszok lezárultak: a hirdetés újabb verzióját töltötték fel."
         }
       },
       "revisions": {

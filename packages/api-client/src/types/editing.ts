@@ -434,8 +434,28 @@ export interface EditingComment {
   round: number
   edited_at: string | null
   created_at: string
-  can: { edit: boolean; remove: boolean; tick: boolean }
+  /** `reply`: replies are open (the ad's current version, the round open, the ad neither approved nor retired). */
+  can: { edit: boolean; remove: boolean; tick: boolean; reply: boolean }
+  /** PL-7.3 walk C1: one level of replies, oldest first. Absent on an answer older than the walk fixes. */
+  replies?: EditingReply[]
 }
+
+/** PL-7.3 walk C1: a reply under a comment: text only (no time of its own, no drawing, no tick). */
+export interface EditingReply {
+  id: string
+  /** NULL once removed (the reply keeps its place). */
+  body: string | null
+  removed: boolean
+  author_kind: 'agency' | 'client'
+  author: { id: string; name: string; is_editor: boolean } | null
+  mine: boolean
+  edited_at: string | null
+  created_at: string
+  can: { edit: boolean; remove: boolean }
+}
+
+/** POST comments/{c}/replies: the reply, and whether this request made it. */
+export type EditingReplyCreated = EditingReply & { created: boolean }
 
 /** POST versions/{v}/comments: the comment, and whether this request made it (false: the same request id was seen before). */
 export type EditingCommentCreated = EditingComment & { created: boolean }

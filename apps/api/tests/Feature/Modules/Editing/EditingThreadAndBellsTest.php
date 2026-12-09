@@ -122,7 +122,9 @@ it('(h) assign: the editor gets the bell AND the mail (in their language); a rea
     expect(pl71Bells($w['editor'], NotificationType::EditingJobAssigned))->toBe(1);
     Mail::assertQueued(EditingJobAssignedMail::class, static fn (EditingJobAssignedMail $m): bool => $m->hasTo($w['editor']->email) && $m->jobUlid === $w['job']->ulid);
     $bag = Notification::query()->where('type', NotificationType::EditingJobAssigned->value)->sole()->data;
-    expect($bag)->toBe(['job' => $w['job']->ulid, 'wave' => $w['wave']->ulid, 'brand' => $w['brand']->ulid]);
+    // PL-7.3 walk C10: the same ulids again under the route keys the bell's destination reads.
+    expect($bag)->toBe(['job' => $w['job']->ulid, 'wave' => $w['wave']->ulid, 'brand' => $w['brand']->ulid,
+        'job_ulid' => $w['job']->ulid, 'wave_ulid' => $w['wave']->ulid, 'brand_ulid' => $w['brand']->ulid]);
 
     F::as($w['manager'])->postJson(F::jobUrl($w, $w['job'], '/assign'), ['editor' => $w['editor2']->ulid, 'revision' => 1])->assertOk();
     expect(pl71Bells($w['editor'], NotificationType::EditingJobUnassigned))->toBe(1)

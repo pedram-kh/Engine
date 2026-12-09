@@ -3484,7 +3484,9 @@
         "adsNotFixed": "Kiekvienai grąžintai reklamai reikia naujos versijos, prieš pateikiant iš naujo.",
         "noOpenRound": "Šis darbas neturi atviro taisymų rato.",
         "notInReview": "Šis darbas nėra peržiūrimas.",
-        "invalid": "Kažkas šioje užklausoje nebuvo priimta. Patikrinkite ir bandykite dar kartą."
+        "invalid": "Kažkas šioje užklausoje nebuvo priimta. Patikrinkite ir bandykite dar kartą.",
+        "repliesClosed": "Atsakymai čia uždaryti: įkelta naujesnė šios reklamos versija.",
+        "replyNotAllowed": "Atsakyk į patį komentarą."
       },
       "agency": {
         "title": "Montavimas",
@@ -3754,6 +3756,17 @@
             "approved": "V{v} patvirtino {name}",
             "changes_requested": "Pakeitimų V{v} paprašė {name}"
           }
+        },
+        "replies": {
+          "reply": "Atsakyti",
+          "label": "Tavo atsakymas",
+          "placeholder": "Parašyk atsakymą",
+          "send": "Siųsti atsakymą",
+          "showEarlier": "Rodyti ankstesnius atsakymus ({n})",
+          "removed": "Atsakymas pašalintas",
+          "removeAsk": "Pašalinti šį atsakymą?",
+          "editLabel": "Redaguoti atsakymą",
+          "closed": "Atsakymai uždaryti: įkelta naujesnė šios reklamos versija."
         }
       },
       "revisions": {

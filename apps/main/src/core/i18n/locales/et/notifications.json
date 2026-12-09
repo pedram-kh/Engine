@@ -70,7 +70,8 @@
       "editing_job_submitted": "Monteerija saatis töö ülevaatamiseks.",
       "editing_ad_changes_requested": "Ühes sinu töös paluti muudatusi.",
       "editing_job_resubmitted": "Monteerija saatis töö uuesti ülevaatamiseks.",
-      "editing_job_approved": "Kõik ühe töö reklaamid on kinnitatud."
+      "editing_job_approved": "Kõik ühe töö reklaamid on kinnitatud.",
+      "editing_comment_replied": "Reklaami kommentaaril on uus vastus."
     },
     "preferences": {
       "title": "Eitification settings",

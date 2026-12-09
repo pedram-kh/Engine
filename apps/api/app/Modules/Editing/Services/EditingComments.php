@@ -125,7 +125,77 @@ final class EditingComments
     }
 
     /**
-     * The author changes the text and the drawing (the time stays).
+     * PL-7.3 walk C1: a reply under a time-pinned comment. One level only (`editing.reply_not_allowed` under a reply). Text only, with the
+     * comment's limits and rate limit; it takes the parent's version, round and time. The job's editor and the reviewers reply (anyone
+     * else: the same 404 as a comment that does not exist, as is a removed comment). Replies close for a version once a newer version
+     * of the ad is uploaded (`editing.replies_closed`); the round and the ad's lock apply as to a comment. The same `request_id` again
+     * returns the first reply. Locks as {@see create()}: job, open round, ad, version, then the comment.
+     *
+     * @return array<string, mixed> the reply, plus `created`
+     *
+     * @throws EditingRefused
+     */
+    public function reply(Agency $agency, User $user, string $commentUlid, string $body, string $requestId): array
+    {
+        $found = EditingComment::query()->withoutGlobalScopes()->where('agency_id', $agency->id)->where('ulid', $commentUlid)->first() ?? throw EditingRefused::notFound();
+        $job = EditingJob::query()->withoutGlobalScopes()->whereKey($found->job_id)->firstOrFail();
+        if (! EditingAccess::worksOn($user, $job) || $found->deleted_at !== null) {
+            throw EditingRefused::notFound();
+        }
+        if ($found->parent_id !== null) {
+            throw new EditingRefused(EditingRefused::REPLY_NOT_ALLOWED, 'Reply to the comment itself.', 422);
+        }
+        $text = self::clean($body);
+
+        $out = DB::transaction(function () use ($found, $user, $text, $requestId): array {
+            $locked = EditingJob::query()->withoutGlobalScopes()->whereKey($found->job_id)->lockForUpdate()->firstOrFail();
+            EditingRounds::lockOpen($locked);
+            $ad = EditingAd::query()->withoutGlobalScopes()->whereKey($found->ad_id)->lockForUpdate()->firstOrFail();
+            $v = EditingAdVersion::query()->withoutGlobalScopes()->whereKey($found->ad_version_id)->lockForUpdate()->firstOrFail();
+            $parent = EditingComment::query()->withoutGlobalScopes()->whereKey($found->id)->lockForUpdate()->firstOrFail();
+            $same = EditingComment::query()->withoutGlobalScopes()->where('ad_version_id', $v->id)->where('request_id', $requestId)->first();
+            if ($same !== null) {
+                if ($same->author_user_id !== $user->id || $same->parent_id !== $parent->id) {
+                    throw new EditingRefused(EditingRefused::INVALID, 'Send the reply again.', 422);
+                }
+
+                return ['reply' => $same, 'ad' => $ad, 'job' => $locked, 'new' => false];
+            }
+            if (! EditingAccess::worksOn($user, $locked) || $parent->deleted_at !== null) {
+                throw EditingRefused::notFound();
+            }
+            self::assertRepliesOpen($locked, $ad, $v);
+            if (EditingComment::query()->withoutGlobalScopes()->where('ad_version_id', $v->id)->count() >= self::MAX_PER_VERSION) {
+                throw new EditingRefused(EditingRefused::LIMIT_REACHED, 'This version has as many comments as it can hold.', 422);
+            }
+            $r = EditingComment::query()->create([
+                'agency_id' => $locked->agency_id, 'job_id' => $locked->id, 'ad_id' => $ad->id, 'ad_version_id' => $v->id,
+                'round_id' => $parent->round_id, 'parent_id' => $parent->id, 'author_kind' => EditingComment::BY_AGENCY, 'author_user_id' => $user->id,
+                'at_ms' => $parent->at_ms, 'body' => $text, 'drawing' => null, 'request_id' => $requestId,
+            ]);
+            Audit::log(
+                action: AuditAction::EditingCommentReplied,
+                actor: $user,
+                subject: $r,
+                metadata: ['job_id' => $locked->id, 'ad_id' => $ad->id, 'ad_version_id' => $v->id, 'comment_id' => $r->id, 'parent_comment_id' => $parent->id, 'round' => $locked->round, 'body_length' => mb_strlen($text)],
+                agencyId: $locked->agency_id,
+            );
+            $jobId = $locked->id;
+            $authorId = $user->id;
+            $byEditor = $locked->editor_user_id === $user->id && EditingAccess::isEditor($user);
+            $parentAuthorId = $parent->author_user_id;
+            DB::afterCommit(static fn () => app(EditingNotifier::class)->replyPosted($jobId, $authorId, $byEditor, $parentAuthorId));
+
+            return ['reply' => $r, 'ad' => $ad, 'job' => $locked, 'new' => true];
+        });
+
+        $live = $out['ad']->current_version_id === $out['reply']->ad_version_id;
+
+        return self::presentReply($out['reply'], $user, $live && self::repliesOpenFor($out['job'], $out['ad'])) + ['created' => $out['new']];
+    }
+
+    /**
+     * The author changes the text and the drawing (the time stays). A reply's text only: a drawing on a reply is refused.
      *
      * @return array<string, mixed>
      *
@@ -137,10 +207,15 @@ final class EditingComments
         $shapes = EditingDrawing::normalise($drawing);
 
         return $this->own($agency, $user, $commentUlid, function (EditingComment $c, EditingJob $job, EditingAd $ad) use ($user, $text, $shapes): array {
+            if ($c->parent_id !== null && $shapes !== null) {
+                throw new EditingRefused(EditingRefused::REPLY_NOT_ALLOWED, 'A reply has no drawing.', 422);
+            }
             $c->forceFill(['body' => $text, 'drawing' => $shapes, 'edited_at' => Carbon::now()])->save();
             Audit::log(action: AuditAction::EditingCommentEdited, actor: $user, subject: $c, metadata: ['job_id' => $job->id, 'comment_id' => $c->id, 'body_length' => mb_strlen($text), 'shape_count' => EditingDrawing::shapeCount($shapes)], agencyId: $job->agency_id);
 
-            return self::present(collect([$c]), $user, $job, $ad)[0];
+            return $c->parent_id !== null
+                ? self::presentReply($c, $user, self::repliesOpenFor($job, $ad))
+                : self::present(collect([$c]), $user, $job, $ad)[0];
         });
     }
 
@@ -183,6 +258,9 @@ final class EditingComments
             if ($c->deleted_at !== null) {
                 throw EditingRefused::notFound();
             }
+            if ($c->parent_id !== null) {
+                throw new EditingRefused(EditingRefused::REPLY_NOT_ALLOWED, 'Tick the comment, not a reply.', 422);
+            }
             if ($done !== ($c->done_at !== null)) {
                 $c->forceFill($done ? ['done_at' => Carbon::now(), 'done_by_user_id' => $user->id] : ['done_at' => null, 'done_by_user_id' => null])->save();
             }
@@ -193,7 +271,8 @@ final class EditingComments
     }
 
     /**
-     * The view of comments for one reader.
+     * The view of comments for one reader: the time-pinned comments, each with its `replies` (oldest first). Rows that are replies are
+     * nested under their comment, never listed on their own; a reply whose comment is not among the rows is left out.
      *
      * @param  Collection<int, EditingComment>  $rows
      * @return list<array<string, mixed>>
@@ -205,8 +284,11 @@ final class EditingComments
         $open = in_array($job->state, [EditingJob::IN_REVIEW, EditingJob::CHANGES_REQUESTED], true);
         $writable = $open && ! in_array($ad->state, [EditingAd::APPROVED, EditingAd::RETIRED], true);
         $isJobEditor = EditingAccess::isEditor($viewer) && $job->editor_user_id === $viewer->id;
+        $replyOpen = self::repliesOpenFor($job, $ad);
+        /** @var Collection<int, Collection<int, EditingComment>> $replies */
+        $replies = $rows->filter(static fn (EditingComment $c): bool => $c->parent_id !== null)->sortBy('id')->groupBy('parent_id');
         $out = [];
-        foreach ($rows as $c) {
+        foreach ($rows->filter(static fn (EditingComment $c): bool => $c->parent_id === null) as $c) {
             $author = $c->author_user_id === null ? null : $authors->get($c->author_user_id);
             $mine = $c->author_user_id !== null && $c->author_user_id === $viewer->id && $c->deleted_at === null;
             $live = $c->ad_version_id === $ad->current_version_id;
@@ -224,11 +306,51 @@ final class EditingComments
                 'round' => $c->round_id === null ? 0 : (int) ($rounds[$c->round_id] ?? 0),
                 'edited_at' => $c->edited_at?->toIso8601String(),
                 'created_at' => $c->created_at->toIso8601String(),
-                'can' => ['edit' => $mine && $writable && $live, 'remove' => $mine && $writable && $live, 'tick' => $isJobEditor && $open && $c->deleted_at === null],
+                'can' => [
+                    'edit' => $mine && $writable && $live, 'remove' => $mine && $writable && $live, 'tick' => $isJobEditor && $open && $c->deleted_at === null,
+                    'reply' => $replyOpen && $live && $c->deleted_at === null,
+                ],
+                'replies' => array_values(array_map(
+                    static fn (EditingComment $r): array => self::presentReply($r, $viewer, $replyOpen && $live, $authors->get((int) $r->author_user_id), $job),
+                    ($replies->get($c->id) ?? collect())->all(),
+                )),
             ];
         }
 
         return $out;
+    }
+
+    /**
+     * One reply for one reader. `$open`: replies are open on the reply's version (the caller knows; see {@see repliesOpenFor()}).
+     *
+     * @return array<string, mixed>
+     */
+    public static function presentReply(EditingComment $r, User $viewer, bool $open, ?User $author = null, ?EditingJob $job = null): array
+    {
+        $job ??= EditingJob::query()->withoutGlobalScopes()->whereKey($r->job_id)->firstOrFail();
+        if ($author === null && $r->author_user_id !== null) {
+            $author = User::query()->find($r->author_user_id, ['id', 'ulid', 'name']);
+        }
+        $mine = $r->author_user_id !== null && $r->author_user_id === $viewer->id && $r->deleted_at === null;
+
+        return [
+            'id' => $r->ulid,
+            'body' => $r->body,
+            'removed' => $r->deleted_at !== null,
+            'author_kind' => $r->author_kind,
+            'author' => $author === null ? null : ['id' => $author->ulid, 'name' => $author->name, 'is_editor' => $r->author_user_id === $job->editor_user_id],
+            'mine' => $mine,
+            'edited_at' => $r->edited_at?->toIso8601String(),
+            'created_at' => $r->created_at->toIso8601String(),
+            'can' => ['edit' => $mine && $open, 'remove' => $mine && $open],
+        ];
+    }
+
+    /** Replies may be written on the ad's current version while the round is open and the ad is neither approved nor retired. */
+    public static function repliesOpenFor(EditingJob $job, EditingAd $ad): bool
+    {
+        return in_array($job->state, [EditingJob::IN_REVIEW, EditingJob::CHANGES_REQUESTED], true)
+            && ! in_array($ad->state, [EditingAd::APPROVED, EditingAd::RETIRED], true);
     }
 
     /**
@@ -259,10 +381,27 @@ final class EditingComments
             if ($c->author_user_id !== $user->id || $c->deleted_at !== null || ! EditingAccess::worksOn($user, $job)) {
                 throw EditingRefused::notFound();
             }
-            self::assertOpenFor($job, $ad, $v);
+            if ($c->parent_id !== null) {
+                self::assertRepliesOpen($job, $ad, $v);
+            } else {
+                self::assertOpenFor($job, $ad, $v);
+            }
 
             return $act($c, $job, $ad);
         });
+    }
+
+    /**
+     * Replies (and a reply's edit and removal): closed first by a newer version of the ad, then as a comment (round, retired, approved).
+     *
+     * @throws EditingRefused
+     */
+    private static function assertRepliesOpen(EditingJob $job, EditingAd $ad, EditingAdVersion $v): void
+    {
+        if ($ad->current_version_id !== $v->id) {
+            throw new EditingRefused(EditingRefused::REPLIES_CLOSED, 'A newer version of this ad was uploaded, so replies here are closed.', 409);
+        }
+        self::assertOpenFor($job, $ad, $v);
     }
 
     /** @throws EditingRefused */

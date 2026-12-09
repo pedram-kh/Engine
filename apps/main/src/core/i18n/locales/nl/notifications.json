@@ -70,7 +70,8 @@
       "editing_job_submitted": "Een editor heeft een opdracht ter beoordeling ingediend.",
       "editing_ad_changes_requested": "Er zijn wijzigingen gevraagd voor een van je opdrachten.",
       "editing_job_resubmitted": "Een editor heeft een opdracht opnieuw ter beoordeling ingediend.",
-      "editing_job_approved": "Alle advertenties van een opdracht zijn goedgekeurd."
+      "editing_job_approved": "Alle advertenties van een opdracht zijn goedgekeurd.",
+      "editing_comment_replied": "Een opmerking bij een ad heeft een nieuw antwoord."
     },
     "preferences": {
       "title": "Meldingsinstellingen",

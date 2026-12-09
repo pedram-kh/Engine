@@ -70,7 +70,8 @@
       "editing_job_submitted": "Ein Editor hat einen Auftrag zur Prüfung eingereicht.",
       "editing_ad_changes_requested": "Für einen deiner Aufträge wurden Änderungen angefordert.",
       "editing_job_resubmitted": "Ein Editor hat einen Auftrag erneut zur Prüfung eingereicht.",
-      "editing_job_approved": "Alle Anzeigen eines Auftrags sind freigegeben."
+      "editing_job_approved": "Alle Anzeigen eines Auftrags sind freigegeben.",
+      "editing_comment_replied": "Ein Kommentar zu einer Ad hat eine neue Antwort."
     },
     "preferences": {
       "title": "Benachrichtigungseinstellungen",

@@ -69,6 +69,7 @@ Route::middleware(['auth:web', 'tenancy.agency', 'tenancy'])
         Route::post('jobs/{job}/resubmit', [EditingReviewController::class, 'resubmit'])->middleware('throttle:editing-write')->name('editing.jobs.resubmit');
         Route::get('versions/{version}/comments', [EditingReviewController::class, 'comments'])->name('editing.versions.comments.index');
         Route::post('versions/{version}/comments', [EditingReviewController::class, 'addComment'])->middleware('throttle:editing-comments')->name('editing.versions.comments.store');
+        Route::post('comments/{comment}/replies', [EditingReviewController::class, 'reply'])->middleware('throttle:editing-comments')->name('editing.comments.replies.store');
         Route::patch('comments/{comment}', [EditingReviewController::class, 'editComment'])->middleware('throttle:editing-comments')->name('editing.comments.update');
         Route::delete('comments/{comment}', [EditingReviewController::class, 'removeComment'])->middleware('throttle:editing-write')->name('editing.comments.destroy');
         Route::post('comments/{comment}/done', [EditingReviewController::class, 'done'])->middleware('throttle:editing-write')->name('editing.comments.done');

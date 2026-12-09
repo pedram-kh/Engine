@@ -70,7 +70,8 @@
       "editing_job_submitted": "Montażysta wysłał zlecenie do przeglądu.",
       "editing_ad_changes_requested": "Poproszono o zmiany w jednym z Twoich zleceń.",
       "editing_job_resubmitted": "Montażysta ponownie przesłał zlecenie do sprawdzenia.",
-      "editing_job_approved": "Wszystkie reklamy zlecenia są zatwierdzone."
+      "editing_job_approved": "Wszystkie reklamy zlecenia są zatwierdzone.",
+      "editing_comment_replied": "Komentarz do reklamy ma nową odpowiedź."
     },
     "preferences": {
       "title": "Ustawienia powiadomień",

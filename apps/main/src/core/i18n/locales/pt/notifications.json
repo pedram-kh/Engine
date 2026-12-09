@@ -70,7 +70,8 @@
       "editing_job_submitted": "Um editor enviou um trabalho para revisão.",
       "editing_ad_changes_requested": "Foram pedidas alterações a um dos seus trabalhos.",
       "editing_job_resubmitted": "Um editor voltou a enviar um trabalho para revisão.",
-      "editing_job_approved": "Todos os anúncios de um trabalho estão aprovados."
+      "editing_job_approved": "Todos os anúncios de um trabalho estão aprovados.",
+      "editing_comment_replied": "Um comentário num anúncio tem uma nova resposta."
     },
     "preferences": {
       "title": "Definições de notificações",

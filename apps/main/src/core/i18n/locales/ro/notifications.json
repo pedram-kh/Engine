@@ -70,7 +70,8 @@
       "editing_job_submitted": "Un editor a trimis o lucrare spre revizuire.",
       "editing_ad_changes_requested": "S-au cerut modificări la una dintre lucrările tale.",
       "editing_job_resubmitted": "Un editor a retrimis o lucrare spre revizuire.",
-      "editing_job_approved": "Toate reclamele unei lucrări sunt aprobate."
+      "editing_job_approved": "Toate reclamele unei lucrări sunt aprobate.",
+      "editing_comment_replied": "Un comentariu la o reclamă are un răspuns nou."
     },
     "preferences": {
       "title": "Setări notificări",

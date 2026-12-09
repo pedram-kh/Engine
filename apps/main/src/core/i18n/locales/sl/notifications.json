@@ -70,7 +70,8 @@
       "editing_job_submitted": "Montažer je poslal nalogo v pregled.",
       "editing_ad_changes_requested": "Pri enem od vaših del so bile zahtevane spremembe.",
       "editing_job_resubmitted": "Montažer je delo znova oddal v pregled.",
-      "editing_job_approved": "Vsi oglasi enega dela so odobreni."
+      "editing_job_approved": "Vsi oglasi enega dela so odobreni.",
+      "editing_comment_replied": "Komentar k oglasu ima nov odgovor."
     },
     "preferences": {
       "title": "Nastanjeitve oznámení",

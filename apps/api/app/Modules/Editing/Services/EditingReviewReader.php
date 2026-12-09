@@ -49,7 +49,8 @@ final class EditingReviewReader
             throw EditingRefused::notFound();
         }
         $decisions = EditingAdDecision::query()->withoutGlobalScopes()->where('job_id', $job->id)->orderByDesc('id')->get()->groupBy('ad_id');
-        $counts = EditingComment::query()->withoutGlobalScopes()->where('job_id', $job->id)->whereNull('deleted_at')
+        // Counts are of time-pinned comments: replies are not counted (PL-7.3 walk C1).
+        $counts = EditingComment::query()->withoutGlobalScopes()->where('job_id', $job->id)->whereNull('parent_id')->whereNull('deleted_at')
             ->selectRaw('ad_version_id, count(*) as n')->groupBy('ad_version_id')->pluck('n', 'ad_version_id');
         $people = $this->people($versions->flatten()->pluck('uploaded_by_user_id')->merge($decisions->flatten()->pluck('decided_by_user_id')));
         $rounds = EditingRound::query()->withoutGlobalScopes()->where('job_id', $job->id)->pluck('number', 'id');

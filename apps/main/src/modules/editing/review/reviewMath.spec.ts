@@ -33,7 +33,7 @@ function comment(over: Partial<EditingComment>): EditingComment {
     round: 0,
     edited_at: null,
     created_at: '2026-12-09T10:00:00Z',
-    can: { edit: false, remove: false, tick: false },
+    can: { edit: false, remove: false, tick: false, reply: false },
     ...over,
   }
 }

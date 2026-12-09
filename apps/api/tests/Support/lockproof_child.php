@@ -231,6 +231,10 @@ try {
             $r = app(EditingComments::class)->create($agency, $actor, (string) $args['version'], (int) ($args['at_ms'] ?? 100), 'A comment in a lock proof.', null, (string) $args['request_id']);
             $out['created'] = $r['created'];
             break;
+        case 'comment_reply':   // PL-7.3 walk C1: a reply under a comment (`comment`, `request_id`)
+            $r = app(EditingComments::class)->reply($agency, $actor, (string) $args['comment'], 'A reply in a lock proof.', (string) $args['request_id']);
+            $out['created'] = $r['created'];
+            break;
         default:
             throw new RuntimeException('unknown op');
     }

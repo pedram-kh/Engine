@@ -3484,7 +3484,9 @@
         "adsNotFixed": "Cada anuncio devuelto necesita una nueva versión antes de volver a enviar.",
         "noOpenRound": "Este trabajo no tiene una ronda de revisión abierta.",
         "notInReview": "Este trabajo no está en revisión.",
-        "invalid": "Algo de esta solicitud no se aceptó. Revísalo e inténtalo de nuevo."
+        "invalid": "Algo de esta solicitud no se aceptó. Revísalo e inténtalo de nuevo.",
+        "repliesClosed": "Aquí las respuestas están cerradas: se subió una versión más reciente de este anuncio.",
+        "replyNotAllowed": "Responde al comentario en sí."
       },
       "agency": {
         "title": "Edición",
@@ -3754,6 +3756,17 @@
             "approved": "V{v} aprobada por {name}",
             "changes_requested": "Cambios pedidos en V{v} por {name}"
           }
+        },
+        "replies": {
+          "reply": "Responder",
+          "label": "Tu respuesta",
+          "placeholder": "Escribe una respuesta",
+          "send": "Enviar respuesta",
+          "showEarlier": "Mostrar respuestas anteriores ({n})",
+          "removed": "Respuesta eliminada",
+          "removeAsk": "¿Eliminar esta respuesta?",
+          "editLabel": "Editar tu respuesta",
+          "closed": "Las respuestas están cerradas: se subió una versión más reciente de este anuncio."
         }
       },
       "revisions": {

@@ -3484,7 +3484,9 @@
         "adsNotFixed": "Katrai atgrieztajai reklāmai vajag jaunu versiju, pirms iesniedzat vēlreiz.",
         "noOpenRound": "Šim darbam nav atvērtas labojumu kārtas.",
         "notInReview": "Šis darbs nav pārskatīšanā.",
-        "invalid": "Kaut kas šajā pieprasījumā netika pieņemts. Pārbaudiet un mēģiniet vēlreiz."
+        "invalid": "Kaut kas šajā pieprasījumā netika pieņemts. Pārbaudiet un mēģiniet vēlreiz.",
+        "repliesClosed": "Atbildes šeit ir slēgtas: augšupielādēta jaunāka šīs reklāmas versija.",
+        "replyNotAllowed": "Atbildi uz pašu komentāru."
       },
       "agency": {
         "title": "Montāža",
@@ -3754,6 +3756,17 @@
             "approved": "V{v} apstiprināja {name}",
             "changes_requested": "Izmaiņas V{v} pieprasīja {name}"
           }
+        },
+        "replies": {
+          "reply": "Atbildēt",
+          "label": "Tava atbilde",
+          "placeholder": "Uzraksti atbildi",
+          "send": "Sūtīt atbildi",
+          "showEarlier": "Rādīt agrākās atbildes ({n})",
+          "removed": "Atbilde noņemta",
+          "removeAsk": "Noņemt šo atbildi?",
+          "editLabel": "Rediģēt atbildi",
+          "closed": "Atbildes ir slēgtas: augšupielādēta jaunāka šīs reklāmas versija."
         }
       },
       "revisions": {

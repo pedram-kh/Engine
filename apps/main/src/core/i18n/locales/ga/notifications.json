@@ -70,7 +70,8 @@
       "editing_job_submitted": "Sheol eagarthóir post le hathbhreithniú.",
       "editing_ad_changes_requested": "Iarradh athruithe ar cheann de do jabanna.",
       "editing_job_resubmitted": "Sheol eagarthóir jab ar ais lena athbhreithniú.",
-      "editing_job_approved": "Tá gach fógra de jab ceadaithe."
+      "editing_job_approved": "Tá gach fógra de jab ceadaithe.",
+      "editing_comment_replied": "Tá freagra nua ar thrácht ar fhógra."
     },
     "preferences": {
       "title": "Níltification settings",

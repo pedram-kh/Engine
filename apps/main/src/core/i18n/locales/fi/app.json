@@ -3484,7 +3484,9 @@
         "adsNotFixed": "Jokainen palautettu mainos tarvitsee uuden version ennen uutta lähetystä.",
         "noOpenRound": "Tällä työllä ei ole avointa korjauskierrosta.",
         "notInReview": "Tämä työ ei ole tarkistettavana.",
-        "invalid": "Jotain tässä pyynnössä ei hyväksytty. Tarkista ja yritä uudelleen."
+        "invalid": "Jotain tässä pyynnössä ei hyväksytty. Tarkista ja yritä uudelleen.",
+        "repliesClosed": "Vastaukset on suljettu tässä: tästä mainoksesta on ladattu uudempi versio.",
+        "replyNotAllowed": "Vastaa itse kommenttiin."
       },
       "agency": {
         "title": "Editointi",
@@ -3754,6 +3756,17 @@
             "approved": "V{v} hyväksytty, hyväksyjä {name}",
             "changes_requested": "Muutoksia pyydetty versioon V{v}, pyytäjä {name}"
           }
+        },
+        "replies": {
+          "reply": "Vastaa",
+          "label": "Vastauksesi",
+          "placeholder": "Kirjoita vastaus",
+          "send": "Lähetä vastaus",
+          "showEarlier": "Näytä aiemmat vastaukset ({n})",
+          "removed": "Vastaus poistettu",
+          "removeAsk": "Poistetaanko tämä vastaus?",
+          "editLabel": "Muokkaa vastaustasi",
+          "closed": "Vastaukset on suljettu: tästä mainoksesta on ladattu uudempi versio."
         }
       },
       "revisions": {

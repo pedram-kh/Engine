@@ -70,7 +70,8 @@
       "editing_job_submitted": "En redigerare skickade ett jobb för granskning.",
       "editing_ad_changes_requested": "Ändringar har begärts i ett av dina jobb.",
       "editing_job_resubmitted": "En redigerare skickade in ett jobb för granskning igen.",
-      "editing_job_approved": "Alla annonser i ett jobb är godkända."
+      "editing_job_approved": "Alla annonser i ett jobb är godkända.",
+      "editing_comment_replied": "En kommentar på en annons har ett nytt svar."
     },
     "preferences": {
       "title": "Aviseringsinställningar",

@@ -71,6 +71,7 @@ final class EditorWall
         'editing.jobs.resubmit',
         'editing.versions.comments.index',
         'editing.versions.comments.store',
+        'editing.comments.replies.store',
         'editing.comments.update',
         'editing.comments.destroy',
         'editing.comments.done',

@@ -3484,7 +3484,9 @@
         "adsNotFixed": "Vsak vrnjen oglas potrebuje novo različico, preden znova oddate.",
         "noOpenRound": "To opravilo nima odprtega kroga popravkov.",
         "notInReview": "To opravilo ni v pregledu.",
-        "invalid": "Nekaj v tej zahtevi ni bilo sprejeto. Preverite in poskusite znova."
+        "invalid": "Nekaj v tej zahtevi ni bilo sprejeto. Preverite in poskusite znova.",
+        "repliesClosed": "Odgovori so tu zaprti: naložena je novejša različica tega oglasa.",
+        "replyNotAllowed": "Odgovori na sam komentar."
       },
       "agency": {
         "title": "Urejanje",
@@ -3754,6 +3756,17 @@
             "approved": "V{v} je odobril/a {name}",
             "changes_requested": "Spremembe za V{v} je zahteval/a {name}"
           }
+        },
+        "replies": {
+          "reply": "Odgovori",
+          "label": "Tvoj odgovor",
+          "placeholder": "Napiši odgovor",
+          "send": "Pošlji odgovor",
+          "showEarlier": "Pokaži starejše odgovore ({n})",
+          "removed": "Odgovor odstranjen",
+          "removeAsk": "Odstranim ta odgovor?",
+          "editLabel": "Uredi odgovor",
+          "closed": "Odgovori so zaprti: naložena je novejša različica tega oglasa."
         }
       },
       "revisions": {

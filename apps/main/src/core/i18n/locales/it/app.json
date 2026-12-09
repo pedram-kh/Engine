@@ -3484,7 +3484,9 @@
         "adsNotFixed": "Ogni annuncio rimandato ha bisogno di una nuova versione prima di inviare di nuovo.",
         "noOpenRound": "Questo lavoro non ha un giro di revisione aperto.",
         "notInReview": "Questo lavoro non è in revisione.",
-        "invalid": "Qualcosa in questa richiesta non è stato accettato. Controlla e riprova."
+        "invalid": "Qualcosa in questa richiesta non è stato accettato. Controlla e riprova.",
+        "repliesClosed": "Qui le risposte sono chiuse: è stata caricata una versione più recente di questo annuncio.",
+        "replyNotAllowed": "Rispondi al commento stesso."
       },
       "agency": {
         "title": "Montaggio",
@@ -3754,6 +3756,17 @@
             "approved": "V{v} approvata da {name}",
             "changes_requested": "Modifiche chieste su V{v} da {name}"
           }
+        },
+        "replies": {
+          "reply": "Rispondi",
+          "label": "La tua risposta",
+          "placeholder": "Scrivi una risposta",
+          "send": "Invia risposta",
+          "showEarlier": "Mostra risposte precedenti ({n})",
+          "removed": "Risposta rimossa",
+          "removeAsk": "Rimuovere questa risposta?",
+          "editLabel": "Modifica la tua risposta",
+          "closed": "Le risposte sono chiuse: è stata caricata una versione più recente di questo annuncio."
         }
       },
       "revisions": {

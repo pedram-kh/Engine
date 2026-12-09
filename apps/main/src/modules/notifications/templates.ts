@@ -647,6 +647,13 @@ const LIVE_TYPES: Partial<Record<NotificationType, LiveNotificationType>> = {
     destination: { kind: 'list' },
     preference: null,
   },
+  // PL-7.3 walk C1: a reply under a comment (the other side; one unread per job and person).
+  'editing.comment_replied': {
+    templateKey: 'notifications.types.editing_comment_replied',
+    recipient: 'agency',
+    destination: { kind: 'list' },
+    preference: null,
+  },
 }
 
 /**

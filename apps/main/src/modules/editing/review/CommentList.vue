@@ -5,11 +5,15 @@
  * only where the server allows it (`can.tick`: the job's editor); for everyone else a done comment shows a read-only check and its
  * text struck through, as frame 06. The author may edit or remove their own comment while the server allows it (`can.edit`,
  * `can.remove`). A removed comment keeps its place ("Comment removed"); a person whose account is gone is "a former team member".
+ *
+ * PL-7.3 walk C1: each comment carries its replies (`ReplyThread`); the counts and the All / Open / Done filter count comments, never
+ * replies. `readonly` (C2, an earlier version's comments): no tick box, no Edit or Remove, no reply; the editor's tick shows as a check.
  */
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { EDITING_COMMENT_LIMITS, type EditingComment } from '@catalyst/api-client'
 
+import ReplyThread from '@/modules/editing/review/ReplyThread.vue'
 import {
   commentsShown,
   formatTimecode,
@@ -21,6 +25,13 @@ const props = defineProps<{
   comments: readonly EditingComment[]
   activeId: string | null
   busyId: string | null
+  /** For the replies' own calls. Absent: the replies are shown read only. */
+  agencyId?: string | null
+  readonly?: boolean
+  /** The prefix of every `data-test` (two lists can be on one page). */
+  testPrefix?: string
+  /** Hide the header (title and filter): the earlier version's fold draws its own. */
+  bare?: boolean
 }>()
 const filter = defineModel<CommentFilter>('filter', { default: 'all' })
 const emit = defineEmits<{
@@ -28,7 +39,12 @@ const emit = defineEmits<{
   tick: [comment: EditingComment, done: boolean]
   edit: [comment: EditingComment, body: string]
   remove: [comment: EditingComment]
+  update: [comment: EditingComment]
+  error: [key: string]
 }>()
+
+const p = computed(() => props.testPrefix ?? 'review')
+const locked = computed(() => props.readonly === true)
 
 const { t } = useI18n()
 
@@ -72,8 +88,8 @@ function onItemClick(e: MouseEvent, c: EditingComment): void {
 </script>
 
 <template>
-  <div class="comment-list" data-test="review-comments">
-    <div class="comment-list__head">
+  <div class="comment-list" :data-test="`${p}-comments`">
+    <div v-if="bare !== true" class="comment-list__head">
       <span class="comment-list__title">{{ t('app.editing.review.comments.all') }}</span>
       <div
         class="comment-list__filter"
@@ -111,13 +127,13 @@ function onItemClick(e: MouseEvent, c: EditingComment): void {
         'comment-list__item--active': activeId === c.id,
         'comment-list__item--done': c.done,
       }"
-      :data-test="`review-comment-${c.id}`"
+      :data-test="`${p}-comment-${c.id}`"
       :data-done="c.done ? 'yes' : 'no'"
       @click="(e: MouseEvent) => onItemClick(e, c)"
     >
       <div class="comment-list__row">
         <v-checkbox-btn
-          v-if="c.can.tick"
+          v-if="c.can.tick && !locked"
           :model-value="c.done"
           density="compact"
           color="primary"
@@ -200,7 +216,7 @@ function onItemClick(e: MouseEvent, c: EditingComment): void {
       </p>
 
       <div
-        v-if="!c.removed && editing !== c.id && (c.can.edit || c.can.remove)"
+        v-if="!locked && !c.removed && editing !== c.id && (c.can.edit || c.can.remove)"
         class="comment-list__actions"
       >
         <button
@@ -238,6 +254,14 @@ function onItemClick(e: MouseEvent, c: EditingComment): void {
           </span>
         </template>
       </div>
+
+      <ReplyThread
+        :agency-id="agencyId ?? null"
+        :comment="c"
+        :readonly="locked || agencyId == null"
+        @update="(next: EditingComment) => emit('update', next)"
+        @error="(key: string) => emit('error', key)"
+      />
     </article>
   </div>
 </template>

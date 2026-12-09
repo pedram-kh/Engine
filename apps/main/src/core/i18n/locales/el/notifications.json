@@ -70,7 +70,8 @@
       "editing_job_submitted": "Ένας μοντέρ έστειλε μια εργασία για έλεγχο.",
       "editing_ad_changes_requested": "Ζητήθηκαν αλλαγές σε μία από τις εργασίες σας.",
       "editing_job_resubmitted": "Ένας μοντέρ υπέβαλε ξανά μια εργασία για έλεγχο.",
-      "editing_job_approved": "Όλες οι διαφημίσεις μιας εργασίας εγκρίθηκαν."
+      "editing_job_approved": "Όλες οι διαφημίσεις μιας εργασίας εγκρίθηκαν.",
+      "editing_comment_replied": "Ένα σχόλιο σε διαφήμιση έχει νέα απάντηση."
     },
     "preferences": {
       "title": "Όχιtification settings",

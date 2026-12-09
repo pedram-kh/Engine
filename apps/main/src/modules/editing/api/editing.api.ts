@@ -12,6 +12,8 @@ import type {
   EditingAdVersionDone,
   EditingComment,
   EditingCommentCreated,
+  EditingReply,
+  EditingReplyCreated,
   EditingDeliverables,
   EditingDrawing,
   EditingJob,
@@ -336,6 +338,29 @@ export const editingApi = {
   ): Promise<EditingComment> {
     return data(
       http.patch<Data<EditingComment>>(`${base(agencyId)}/comments/${commentId}`, payload),
+    )
+  },
+
+  /** PL-7.3 walk C1: a reply under a comment (text only; edit and remove use editComment and removeComment with no drawing). */
+  addReply(
+    agencyId: string,
+    commentId: string,
+    payload: { body: string; request_id: string },
+  ): Promise<EditingReplyCreated> {
+    return data(
+      http.post<Data<EditingReplyCreated>>(
+        `${base(agencyId)}/comments/${commentId}/replies`,
+        payload,
+      ),
+    )
+  },
+
+  editReply(agencyId: string, replyId: string, body: string): Promise<EditingReply> {
+    return data(
+      http.patch<Data<EditingReply>>(`${base(agencyId)}/comments/${replyId}`, {
+        body,
+        drawing: null,
+      }),
     )
   },
 
