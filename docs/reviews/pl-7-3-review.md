@@ -208,3 +208,118 @@ session of this prompt left commits or uncommitted work. Ruling of 2026-12-09 re
 | `Pl73/ReviewSchemaChecksTest`       | `pl73_test` on `pl73-pg18`                  | 3 passed (89 assertions)   |
 
 Each file run alone, `php -d memory_limit=1G vendor/bin/pest <file>`, `DB_*` set for that one command; `env | grep ^DB_` empty after.
+
+**PROD-DATA RISK (Stage 2): NONE.** No migration, no data command. One read field is added to an answer (`slot`, the job's wave
+creator ulid, in `EditingJobReader`); every other change is screens, a walk seeder, a walk command, tests and records.
+
+## Commits (Stage 2, not pushed)
+
+| Commit     | What                                                                                                                     |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `48d0e7af` | Part 0 runs and the hook-change ruling recorded                                                                          |
+| `682a2631` | Part 1: the agency review player (comments, drawings, Approve / Ask for changes, the lock, the hook-change line); `slot` |
+| `988be2b6` | Part 2: the editor's revision round, the Revisions menu and list, the round links from My jobs and the job page          |
+| `b6523cc3` | Part 3: review states, rounds and the ready-for-client line on wave Editing, My jobs, deliverables and the board drawer  |
+| `65b02ea0` | Part 4: the PL-7.3 walk world (`Pl73WalkSeeder`, clean-up, `walk:seed-pl73`, a 20 s V2 video)                            |
+| `c4cff28b` | Browser-pass fixes: ads numbered from 1, an early seek kept, the whole comment card jumps                                |
+| `27ff1c7a` | Browser-pass fixes: the tick box, deliverables rows at 390, the phone Revisions row (styles only)                        |
+| `3097ce02` | Playwright `pl73-review.spec.ts` in CI's main E2E job; `pl-7-3-design-differences.md`                                    |
+| `3b06e30f` | `Pl73WalkSeederTest`                                                                                                     |
+| `5357a23e` | Larastan type fix in that test                                                                                           |
+
+## What was built (Stage 2)
+
+- **Agency review page** (`/brands/{b}/waves/{w}/editing/jobs/{job}/review`, route `waves.editing.review`): ad strip with states,
+  version chips (an older version is view only), the player (play, step back and forward a tenth, speed, time `m:ss.t`, fullscreen,
+  one marker per comment over the scrub bar), drawing tools on a computer (pen, arrow, rectangle, ellipse; five colours; three
+  widths; undo, clear, a 20-shape cap) and one line instead of them at phone width, the comment box pinned to the moment, the
+  comments in time order with All / Open / Done, Edit and Remove on one's own, a click anywhere on a comment jumps there and draws
+  its shapes; Script and Details tabs; the decision panel (Approve; Ask for changes with a note, refused empty when the version has
+  no comment; the locked line after approval; the amber line when a hook change reopened an approved ad; the version-changed line).
+- **Editor revision round** (`/editor/jobs/{job}/revisions`) and **Revisions list** (`/editor/revisions`, open and waiting groups),
+  a Revisions menu item with its count, the round links from My jobs (changes-requested rows and the KPI) and from the job page.
+- **States everywhere**: the review line ("1 approved · 2 sent back · Round 1") on wave Editing, My jobs, the deliverables groups
+  and the board drawer's "Review ads"; the deliverables rail counts jobs with changes and jobs fully approved, and "Ready for the
+  client: Yes / Not yet" with the "comes in a later update" line.
+- **Strings**: every new key in all 24 locales; the 23 non-English ones are **machine-written** and not checked by a speaker.
+- **Flag off**: every new route and the menu item are behind `features.editing` (the PL-7.1 flag): no node and no request, pinned
+  in `EditorLayout.spec.ts` and the route pins.
+
+## Runs (Stage 2)
+
+| Check                                                                                  | Where                                                                   | Result                                            |
+| -------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- | ------------------------------------------------- |
+| Vitest `src/modules/editing`                                                           | apps/main                                                               | 214 passed                                        |
+| Vitest `src/modules/boards`                                                            | apps/main                                                               | 189 passed                                        |
+| Vitest `src/modules/agency`                                                            | apps/main                                                               | 72 passed                                         |
+| Vitest `tests/unit/architecture`                                                       | apps/main                                                               | 1069 passed                                       |
+| Vitest `src/core/i18n`                                                                 | apps/main                                                               | 402 passed                                        |
+| Vitest `src/composables`                                                               | apps/main                                                               | 54 passed                                         |
+| Vitest `packages/api-client`                                                           | —                                                                       | 256 passed                                        |
+| Vitest `packages/design-tokens`                                                        | —                                                                       | 42 passed, 1 todo                                 |
+| Pest `tests/Feature/Modules/Editing` (folder)                                          | SQLite `:memory:`                                                       | 198 passed, 6 skipped (PostgreSQL-only)           |
+| Pest `tests/Feature/Modules/Editing` (folder)                                          | `pl73_test` on `pl73-pg16` (16, port 55536)                             | 202 passed, 2 skipped                             |
+| Pest `Pl73WalkSeederTest` (after the Larastan fix)                                     | SQLite `:memory:`                                                       | 4 passed                                          |
+| Pint `--test`                                                                          | apps/api                                                                | passed                                            |
+| Larastan, whole project                                                                | apps/api                                                                | no errors (one error in the new test, fixed)      |
+| vue-tsc (`pnpm run typecheck`)                                                         | main, admin, portal                                                     | 0 errors each                                     |
+| ESLint, whole project (`pnpm run lint`)                                                | root                                                                    | exit 0; 14 warnings, none in a file of this stage |
+| Prettier `--check .`                                                                   | root                                                                    | all files pass                                    |
+| Playwright `pl73-review.spec.ts`, alone                                                | `pl73_e2e` on `pl73-walk-pg17`, MinIO `pl73-minio`                      | 4 passed                                          |
+| Playwright `pl72-ads.spec.ts`, alone                                                   | `pl72_e2e` on `pl72-pg17`, MinIO `pl72-minio`                           | 6 passed                                          |
+| Playwright `pl71-editor`, `-admin`, `-noworkspace`, `-walkfixes`, `-mails`, each alone | `pl71_e2e` on `pl73-walk-pg17`, MinIO `pl73-minio`, catcher `pl71-mail` | 3, 2, 4, 3, 1 passed                              |
+| Real-browser pass (`/Users/pedram/pl73-walk/shoot.mjs`)                                | walk stack on `pl73_walk`, 1600 and 390                                 | see below                                         |
+
+The first `pl72-ads.spec.ts` run (on `pl73-walk-pg17` with the PL-7.3 MinIO on port 9213) failed its Resume test: the spec refuses
+uploads only to ports 9000 and 9212, so on 9213 no upload was refused. Rerun on the PL-7.2 walk's own database container and MinIO
+(9212): 6 passed. Tech-debt row 162.
+
+## Real-browser pass (Part 4)
+
+Playwright Chromium against the walk stack (`pl73_walk`), as Ada (agency admin), Edna and Eli (editors), at 1600 and 390 px. The
+script and its pictures are outside the repository (`/Users/pedram/pl73-walk/shoot.mjs`, `shots/`). Checks: the wave Editing page,
+deliverables of both waves (ready No and Yes), Emil's comments and a drawn comment, Hana's locked ad, Dana's hook-changed ad 3,
+Filip (draw a rectangle, send, reload, the one shape again; the empty-note rule; with a note it may be sent), the board drawer, My
+jobs, the Revisions count and list, Hana's round (note, reason, approved ad locked, tick, reply, upload V2, replies closed, Resubmit
+"1/2 fixed"), Eli's waiting list and deliverables; no page wider than the screen (all pages measured, after the fixes).
+
+Found and fixed: the six items in `pl-7-3-design-differences.md` ("Found and fixed"). Each Vitest-testable one has a test that was
+break-reverted (BR-S2-7 to 9); the three style fixes were checked in the browser only.
+
+**Pictures read**: all 35 in `shots/` with names `agency-*`, `editor-*` and `eli-*` were opened and read, and the four Figma frame
+pictures. Some show the screen before a later fix or before a later run: `editor-revisions-390` is from before the phone-row fix
+(`eli-revisions-eli-390` is after it); `editor-my-jobs-*` and `editor-round-hana-*` are from before the comment-tick fix except
+`editor-round-hana-tickrow-1600`; the `agency-*-1600` pictures were taken after Edna's V2 upload in the same world. Pictures **not read**: the Playwright failure pictures under `apps/main/test-results/` (the errors were read from
+`error-context.md` instead), and the PL-7.2 shots in the same folder from earlier sessions.
+
+## Not run, not read, not proven (Stage 2)
+
+- **Audit, Erasure and Tenancy folders** on SQLite and PostgreSQL: not run in Stage 2 (required before a push; there is no push).
+- **Strategy folder**: not run (no new flag in this stage).
+- Pest on PostgreSQL 17 and 18 for Stage 2: not run (PG16 only, as the prompt asks).
+- **CI**: nothing pushed, so the new CI step and the whole suite have not run there.
+- The full Pest and Vitest suites: not run locally (by rule).
+- Agency and creator walk baselines: not re-shot.
+- The machine-written strings in 23 languages: not checked by a speaker.
+- Real phones: not used; 390 px is Chromium's width only. Drawing with a finger: not built, not proven.
+- The board drawer: checked for Emil only.
+- A comment written while the agency changes a decision in another tab: not proven in a browser (the server's rule has its tests).
+- Frame 15 was read as a picture, frames 15b and 15c as pictures; only frame 06 with `get_design_context`.
+
+## House rules not followed (Stage 2)
+
+1. Two empty no-op `python3` here-documents and one python here-document that edited `reviewMath.ts` (before the first summary).
+2. Many edits made with `node -e` and `sed -i` one-liners instead of the file tools (spec edits, locale merges, small style edits,
+   the walk script).
+3. Here-documents used for commit messages and for two scratch files (`probe*.mjs`, `ids.sh` in the walk folder, outside the repo).
+4. One empty `cat >> docs/reviews/pl-7-3-review.md <<…` here-document on 2026-12-09, by mistake: it added nothing and the file was
+   restored with `git checkout --` at once (checked: `git status` clean for the file).
+
+## Throwaway resources (Stage 2)
+
+Made in this stage and kept for the walk: container `pl73-walk-pg17` (database `pl73_walk`), container `pl73-minio` (bucket
+`pl73-media`), the folder `/Users/pedram/pl73-walk` (scripts, logs, pictures, `ids.json`; `.minio.env` and `.secrets.env` mode 600),
+the agent's walk password file in the session scratchpad (mode 600). Made and **dropped**: `pl73_e2e`, `pl71_e2e` (on
+`pl73-walk-pg17`), `pl72_e2e` (on `pl72-pg17`, and an earlier copy on `pl73-walk-pg17`). Kept from Stage 1: `pl73-pg16`,
+`pl73-pg17`, `pl73-pg18` with `pl73_test` and `pl73_boot`. Used, not made: `pl72-pg17`, `pl72-minio`, `pl71-mail`. Stopped: the
+PL-7.2 walk stack (by its pids). Scratch files in the session scratchpad (locale merge scripts, notes, frame pictures).

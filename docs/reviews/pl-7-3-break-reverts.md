@@ -78,3 +78,31 @@ Two earlier attempts at P2 are in the run log and do not count: the first anchor
 - The PostgreSQL CHECKs other than G29 and G30 (each has a refusal with a valid row as control in `ReviewSchemaChecksTest`; not broken
   one by one).
 - Lock proofs on PostgreSQL 17: not run.
+
+# PL-7.3 — break-reverts (Stage 2, screens)
+
+Branch `pl`, 2026-12-09. Each break was made on the working code, one at a time; the named test was run and went red; the file was
+restored (by `git checkout --` or from a copy taken just before the break) and the test run again green; `git status` checked.
+Vitest in `apps/main`; Pest on SQLite `:memory:`; Playwright on `pl73_e2e` (`pl73-walk-pg17`).
+
+| #        | Broken                                                                   | Test                                                                                              | Result while broken                        |
+| -------- | ------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------- | ------------------------------------------ |
+| BR-S2-1  | `reviewMath.changesBlocked`: `commentsOnVersion === 0` → `>= 0`          | `reviewMath.spec` (empty note allowed with a comment), `AgencyReviewPage.spec` (positive control) | 2 failed of 51                             |
+| BR-S2-2  | `DecisionPanel`: the `editing.version_changed` code renamed              | `AgencyReviewPage.spec` "a newer version arrived meanwhile"                                       | 1 failed of 22                             |
+| BR-S2-3  | `reviewMath.toPicture` measured against the box, not the picture         | `reviewMath.spec` (1600-wide round trip; click in the black bar)                                  | 2 failed of 31                             |
+| —        | `EditingJobReader` without `slot`                                        | `ReviewStage2ReadsTest`                                                                           | red (SQLite and PG16)                      |
+| BR-S2-4  | `EditorRevisionPage` Resubmit `:disabled` without `!rev.can.resubmit`    | `EditorRevisionPage.spec` "Resubmit is disabled with the reason…"                                 | 1 failed                                   |
+| BR-S2-5  | `EditorJobsPage.rowLink` state compared to a state that never occurs     | `EditorJobsPage.spec` "PL-7.3 row link"                                                           | 1 failed                                   |
+| BR-S2-6  | `DeliverablesView` ready-later line `v-if` forced true                   | `WaveDeliverablesPage.spec` (ready line control)                                                  | 1 failed                                   |
+| BR-S2-7  | `AgencyReviewPage.adLabel` back to the API's `position` (counted from 0) | `AgencyReviewPage.spec` "walk fix: ads are numbered … from 1"                                     | 1 failed of 24                             |
+| BR-S2-8  | `ReviewPlayer.onMeta` no longer applies the kept seek                    | `AgencyReviewPage.spec` "walk fix: a comment clicked before the video has loaded…"                | 1 failed of 24                             |
+| BR-S2-9  | `CommentList.onItemClick` without the `jump` emit                        | `EditorRevisionPage.spec` "walk fix: clicking a comment anywhere…"                                | 1 failed of 10                             |
+| BR-S2-10 | `Pl73WalkSeeder`: Edna's tick (`/done`) skipped                          | `Pl73WalkSeederTest` "seeds the review states…"                                                   | failed: "0 is identical to 1" (done count) |
+| BR-S2-11 | `CommentList.onItemClick` without the `jump` emit                        | Playwright `pl73-review.spec.ts` test 1 (`-g "drawn comment"`)                                    | 1 failed (`review-time` not `0:02.0`)      |
+
+A first try at BR-S2-10 (Dana's hook change skipped) went red by an exception in the next seeder step (`HandoffRefused`), not by the
+assertion; it does not count, and the tick break above was made instead.
+
+Not broken (Stage 2): the three style-only fixes of `27ff1c7a` (no Vitest can see them; checked in the browser); the flag-off pins
+(existing `it.each` over the routes, extended, not broken one by one); the drawing tools' 20-shape cap; the Playwright spec's other
+three tests.
