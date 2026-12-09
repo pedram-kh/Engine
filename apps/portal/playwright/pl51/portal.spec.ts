@@ -366,7 +366,8 @@ test('another brand, an unshared item and a foreign comment id all answer the sa
   const origin = 'http://portal.localhost:5175'
   const post = async (path: string, data: object): Promise<[number, string]> => {
     const jar = await ctxA.storageState()
-    const xsrf = jar.cookies.find((c) => c.name === 'XSRF-TOKEN')?.value ?? ''
+    // PL-8 Part P: the portal's own anti-forgery cookie name.
+    const xsrf = jar.cookies.find((c) => c.name === 'PORTAL-XSRF-TOKEN')?.value ?? ''
     const res = await anna.request.post(`/api/v1/portal/${path}`, {
       data,
       headers: {

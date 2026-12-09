@@ -23,8 +23,9 @@ import {
 import { setOnboarding } from '@/stores/session'
 
 /**
- * The portal's whole API surface (PL-4.1 sign-in, PL-4.2 reading): calls under `/api/v1/portal`. Same origin as the page, so the session cookie is a
- * host-only cookie of the portal's own host. Plain `fetch`: no third-party script, no shared HTTP client with the agency apps.
+ * The portal's whole API surface (PL-4.1 sign-in, PL-4.2 reading): calls under `/api/v1/portal`. Plain `fetch`: no third-party script, no shared HTTP
+ * client with the agency apps. PL-8 Part P: `VITE_API_BASE_URL` unset → the relative `/api/v1` on the page's own origin (local, CI); set to the API's
+ * full address → the calls go there with the portal's cookies (their domain is the API's `PORTAL_COOKIE_DOMAIN`).
  */
 
 const BASE = (import.meta.env.VITE_API_BASE_URL ?? '/api/v1').replace(/\/$/, '')
@@ -52,42 +53,50 @@ export interface PortalWaveCard {
   markets: { id: string; code: string; name: string }[]
 }
 
-let csrfReady = false
+/**
+ * PL-8 Part P: the portal's own anti-forgery cookie. The API writes it (never `XSRF-TOKEN`, which belongs to the agency and admin apps)
+ * on the portal's cookie domain, so this page can read it even when the API lives on another host.
+ */
+export const XSRF_COOKIE = 'PORTAL-XSRF-TOKEN'
 
 function xsrfToken(): string {
-  const match = document.cookie.split('; ').find((c) => c.startsWith('XSRF-TOKEN='))
-  return match === undefined ? '' : decodeURIComponent(match.slice('XSRF-TOKEN='.length))
+  const match = document.cookie.split('; ').find((c) => c.startsWith(`${XSRF_COOKIE}=`))
+  return match === undefined ? '' : decodeURIComponent(match.slice(XSRF_COOKIE.length + 1))
 }
 
-async function ensureCsrf(): Promise<void> {
-  if (csrfReady && xsrfToken() !== '') return
+/** A fresh token before every write (as the agency and admin apps do): never a remembered one. The address is a portal path. */
+async function freshCsrf(): Promise<void> {
   const res = await fetch(`${BASE}/portal/csrf-cookie`, {
     credentials: 'include',
     headers: { Accept: 'application/json' },
   })
   if (!res.ok) throw new PortalHttpError(res.status)
-  csrfReady = true
 }
 
-export async function send(
-  method: 'GET' | 'POST',
-  path: string,
-  body?: unknown,
-): Promise<Response> {
-  if (method === 'POST') await ensureCsrf()
+async function once(method: 'GET' | 'POST', path: string, body?: unknown): Promise<Response> {
+  if (method === 'POST') await freshCsrf()
   const headers: Record<string, string> = {
     Accept: 'application/json',
     'X-Requested-With': 'XMLHttpRequest',
   }
   if (body !== undefined) headers['Content-Type'] = 'application/json'
   if (method === 'POST') headers['X-XSRF-TOKEN'] = xsrfToken()
-  const res = await fetch(`${BASE}/portal/${path}`, {
+  return fetch(`${BASE}/portal/${path}`, {
     method,
     credentials: 'include',
     headers,
     body: body === undefined ? undefined : JSON.stringify(body),
   })
-  if (res.status === 419) csrfReady = false
+}
+
+/** One request; a write refused with 419 (the token went stale) is sent once more with a fresh token, and never a third time. */
+export async function send(
+  method: 'GET' | 'POST',
+  path: string,
+  body?: unknown,
+): Promise<Response> {
+  const res = await once(method, path, body)
+  if (method === 'POST' && res.status === 419) return once(method, path, body)
   return res
 }
 

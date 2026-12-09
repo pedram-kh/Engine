@@ -103,6 +103,11 @@ return Application::configure(basePath: dirname(__DIR__))
         // CSRF middleware so the api routes can issue/consume session cookies.
         $middleware->statefulApi();
 
+        // PL-8 Part P (plan §2.12, ruling 2b): which forwarded headers a trusted proxy is believed about. WHICH proxies are trusted
+        // comes from TRUSTED_PROXIES (config/trustedproxy.php; unset = none, the behaviour before PL-8). The forwarded host is
+        // deliberately not in this list.
+        $middleware->trustProxies(headers: Request::HEADER_X_FORWARDED_FOR | Request::HEADER_X_FORWARDED_PROTO | Request::HEADER_X_FORWARDED_PORT);
+
         // Two-SPA cookie isolation. Runs as a global middleware so it lands
         // BEFORE Sanctum's stateful injection (and therefore before
         // StartSession reads config('session.cookie')). The middleware is

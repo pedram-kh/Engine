@@ -37,13 +37,52 @@ export function storageOrigin(raw: string | undefined): string {
   return url.origin
 }
 
-export function portalHeaders(rawOrigin: string | undefined): string {
+/**
+ * PL-8 Part P (plan §2.4): where the portal calls the API. The build variable is the one the app itself reads, `VITE_API_BASE_URL`:
+ *   - unset, empty, or a path starting with `/` (e.g. `/api/v1`) → '' (same origin, as before PL-8);
+ *   - a full address such as https://api.example/api/v1 → exactly its origin (https; plain http only for localhost / 127.0.0.1);
+ *   - anything else (no scheme, a wildcard, a user or password, a relative path without `/`, not a URL) fails the build.
+ */
+export const API_BASE_VARIABLE = 'VITE_API_BASE_URL'
+
+export function apiOrigin(raw: string | undefined): string {
+  const value = (raw ?? '').trim()
+  if (value === '') return ''
+  if (value.startsWith('/') && !value.startsWith('//') && !value.includes('*')) return ''
+  let url: URL
+  try {
+    url = new URL(value)
+  } catch {
+    throw new Error(`${API_BASE_VARIABLE} is neither a path starting with / nor a full address.`)
+  }
+  const local = url.hostname === 'localhost' || url.hostname === '127.0.0.1'
+  const protocolOk = url.protocol === 'https:' || (url.protocol === 'http:' && local)
+  if (!protocolOk || url.username !== '' || url.password !== '' || value.includes('*')) {
+    throw new Error(
+      `${API_BASE_VARIABLE} must be a path starting with / or a full https address such as https://api.example/api/v1 (http only for localhost), with no wildcard or credentials.`,
+    )
+  }
+  return url.origin
+}
+
+/** The two variables, as the build reads them. Exported so a test config can serve exactly the policy a build would write. */
+export function portalHeaders(rawOrigin: string | undefined, rawApiBase?: string): string {
   const origin = storageOrigin(rawOrigin)
-  const connect = origin === '' ? "'self'" : `'self' ${origin}`
-  return `# PL-4.1 / PL-6X.1: GENERATED at build time by tooling/portalHeaders.ts (do not edit, not committed). Security headers for the portal host (Netlify format).
-# The app loads only its own files and calls only its own origin (\`/api/v1/portal/...\`)${origin === '' ? '' : ', plus the one object-store origin that takes the upload parts'}.
+  const api = apiOrigin(rawApiBase)
+  const extra = (...values: string[]): string =>
+    values
+      .filter((v) => v !== '')
+      .map((v) => ` ${v}`)
+      .join('')
+  const connect = `'self'${extra(api, origin)}`
+  // PL-8 (RQ12): ad thumbnails come from the bucket by short signed links; concept, script and creator pictures are read through the
+  // API (PL-4.2 ruling 13). Ad videos come from the bucket too.
+  const img = `'self' data: blob:${extra(api, origin)}`
+  const media = `'self' blob:${extra(origin)}`
+  return `# PL-4.1 / PL-6X.1 / PL-8: GENERATED at build time by tooling/portalHeaders.ts (do not edit, not committed). Security headers for the portal host (Netlify format).
+# The app loads only its own files; it calls ${api === '' ? 'its own origin (`/api/v1/portal/...`)' : 'the API at its own address'}${origin === '' ? '' : ', plus the one object-store origin (upload parts, ad videos and thumbnails)'}.
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src ${connect}; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src ${img}; media-src ${media}; font-src 'self' data:; connect-src ${connect}; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'
   X-Content-Type-Options: nosniff
   Referrer-Policy: same-origin
   X-Frame-Options: DENY
@@ -63,7 +102,10 @@ export function portalHeadersPlugin(root: string): Plugin {
     buildStart() {
       const dir = path.join(root, 'public')
       mkdirSync(dir, { recursive: true })
-      writeFileSync(path.join(dir, '_headers'), portalHeaders(process.env[STORAGE_ORIGIN_VARIABLE]))
+      writeFileSync(
+        path.join(dir, '_headers'),
+        portalHeaders(process.env[STORAGE_ORIGIN_VARIABLE], process.env[API_BASE_VARIABLE]),
+      )
     },
   }
 }

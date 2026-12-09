@@ -10,6 +10,7 @@ use Illuminate\Contracts\Config\Repository;
 use Illuminate\Http\Request;
 use Illuminate\Session\SessionManager;
 use Illuminate\Support\Facades\Auth;
+use Symfony\Component\HttpFoundation\Cookie;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
@@ -20,6 +21,9 @@ use Symfony\Component\HttpFoundation\Response;
  *   - its own table (`portal_sessions`) on the database driver, in every environment;
  *   - a 30-day lifetime (the absolute 30 days is enforced by the device row, see `portal.access`);
  *   - a HOST-ONLY cookie (`session.domain` null): the portal's own address, whatever SESSION_DOMAIN says for the main app.
+ *     PL-8 Part P (2026-12-09) replaces this when `PORTAL_COOKIE_DOMAIN` is set: the domain comes from that setting (never from
+ *     SESSION_DOMAIN) and the cookies are `Secure`; unset, it stays host-only;
+ *   - its own anti-forgery cookie name `PORTAL-XSRF-TOKEN` (PL-8 Part P): `XSRF-TOKEN` is never written by a portal response.
  *
  * On every other path it does nothing at all (no config read other than the path), so the agency, creator and admin sessions
  * behave exactly as before. It is prepended globally, like {@see UseAdminSessionCookie},
@@ -53,18 +57,25 @@ final class UsePortalSession
             return $next($request);
         }
 
-        $keys = ['session.cookie', 'session.table', 'session.lifetime', 'session.driver', 'session.domain', 'session.connection', 'session.expire_on_close', 'sanctum.stateful'];
+        $keys = ['session.cookie', 'session.table', 'session.lifetime', 'session.driver', 'session.domain', 'session.secure', 'session.same_site', 'session.connection', 'session.expire_on_close', 'sanctum.stateful'];
         $saved = [];
         foreach ($keys as $key) {
             $saved[$key] = $this->config->get($key);
         }
+
+        // PL-8 Part P: the portal's own domain setting, never SESSION_DOMAIN. Unset: host-only (null), as in PL-4.1.
+        $domain = self::cookieDomain($this->config);
 
         $this->config->set('session.cookie', (string) $this->config->get('portal.session.cookie', 'catalyst_portal_session'));
         $this->config->set('session.table', 'portal_sessions');
         $this->config->set('session.lifetime', self::LIFETIME_MINUTES);
         $this->config->set('session.driver', 'database');
         $this->config->set('session.connection', null);
-        $this->config->set('session.domain', null);
+        $this->config->set('session.domain', $domain);
+        if ($domain !== null) {
+            $this->config->set('session.secure', true);
+        }
+        $this->config->set('session.same_site', 'lax');
         $this->config->set('session.expire_on_close', false);
         $this->config->set('sanctum.stateful', array_values(array_unique(array_merge(
             (array) ($saved['sanctum.stateful'] ?? []),
@@ -73,7 +84,10 @@ final class UsePortalSession
         $this->swapSessionStore('database');
 
         try {
-            return $next($request);
+            $response = $next($request);
+            $this->renameXsrfCookie($response, $domain);
+
+            return $response;
         } finally {
             foreach ($saved as $key => $value) {
                 $this->config->set($key, $value);
@@ -82,7 +96,42 @@ final class UsePortalSession
         }
     }
 
-    /** @return list<string> host and host:port of the portal address, as Sanctum's list writes them */
+    /** PL-8 Part P: `PORTAL_COOKIE_DOMAIN`, or null (host-only) when it is unset or empty. */
+    public static function cookieDomain(Repository $config): ?string
+    {
+        $domain = trim((string) $config->get('portal.cookie_domain', ''));
+
+        return $domain === '' ? null : $domain;
+    }
+
+    /**
+     * PL-8 Part P (plan §2.2): Laravel's CSRF step writes `XSRF-TOKEN`; on a portal response that cookie is taken off and the same
+     * (encrypted) value is written as the portal's own name with the portal's domain. So a portal response never writes
+     * `XSRF-TOKEN` and can never overwrite main's or admin's token on a shared parent domain. The request side needs no change:
+     * Laravel checks the `X-XSRF-TOKEN` header, whatever the cookie was called.
+     */
+    private function renameXsrfCookie(Response $response, ?string $domain): void
+    {
+        $portalName = (string) $this->config->get('portal.xsrf_cookie', 'PORTAL-XSRF-TOKEN');
+        foreach ($response->headers->getCookies() as $cookie) {
+            if ($cookie->getName() !== 'XSRF-TOKEN') {
+                continue;
+            }
+            $response->headers->removeCookie($cookie->getName(), $cookie->getPath(), $cookie->getDomain());
+            $response->headers->setCookie(Cookie::create(
+                $portalName,
+                $cookie->getValue(),
+                $cookie->getExpiresTime(),
+                $cookie->getPath(),
+                $domain,
+                $domain !== null ? true : $cookie->isSecure(),
+                false,
+                $cookie->isRaw(),
+                Cookie::SAMESITE_LAX,
+            ));
+        }
+    }
+
     /**
      * Forget the cached drivers AND the things that captured one (the `session.store` singleton and every resolved guard),
      * so a guard built after the swap reads the portal session and one built before never leaks into it.
@@ -95,6 +144,7 @@ final class UsePortalSession
         Auth::forgetGuards();
     }
 
+    /** @return list<string> host and host:port of the portal address, as Sanctum's list writes them */
     private function portalStatefulEntries(): array
     {
         $url = (string) $this->config->get('portal.url', '');

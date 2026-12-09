@@ -65,12 +65,15 @@ it('a portal request gets its own cookie, table, 30 days and a host-only cookie'
 
     $r->assertNoContent();
     $session = cookieOrFail($r->baseResponse, 'catalyst_portal_session');
+    // PL-8 Part P: PORTAL_COOKIE_DOMAIN unset -> host-only (null), as in PL-4.1; the anti-forgery cookie has the portal's own name.
     expect($session)->not->toBeNull()
         ->and(cookieOf($r->baseResponse, 'catalyst_main_session'))->toBeNull()
         ->and($session->getDomain())->toBeNull()
         ->and($session->isHttpOnly())->toBeTrue()
         ->and(strtolower($session->getSameSite() ?? ''))->toBe('lax')
-        ->and(cookieOf($r->baseResponse, 'XSRF-TOKEN'))->not->toBeNull()
+        ->and(cookieOf($r->baseResponse, 'PORTAL-XSRF-TOKEN'))->not->toBeNull()
+        ->and(cookieOrFail($r->baseResponse, 'PORTAL-XSRF-TOKEN')->getDomain())->toBeNull()
+        ->and(cookieOf($r->baseResponse, 'XSRF-TOKEN'))->toBeNull()
         // 30 days, give or take the seconds the request took
         ->and(abs($session->getExpiresTime() - (time() + 43200 * 60)))->toBeLessThan(120)
         ->and(DB::table('portal_sessions')->count())->toBe(1)
@@ -121,8 +124,8 @@ it('starts the session exactly once on a portal request (one read, no second sto
 it('CSRF holds on a portal POST: 419 without the token, 204 with it', function (): void {
     $first = $this->withHeaders(['Origin' => PORTAL_ORIGIN])->get('/api/v1/portal/csrf-cookie');
     $session = rawCookie($first->baseResponse, 'catalyst_portal_session');
-    // The browser copies the (encrypted) XSRF-TOKEN cookie value into the header.
-    $xsrf = rawCookie($first->baseResponse, 'XSRF-TOKEN');
+    // The browser copies the (encrypted) PORTAL-XSRF-TOKEN cookie value into the header (PL-8 Part P: the portal's own name).
+    $xsrf = rawCookie($first->baseResponse, 'PORTAL-XSRF-TOKEN');
     expect($xsrf)->not->toBe('');
 
     // Laravel skips the CSRF check while APP_ENV is `testing`; run this one as a real environment.
@@ -132,6 +135,24 @@ it('CSRF holds on a portal POST: 419 without the token, 204 with it', function (
     $with()->post('/api/v1/portal/_spike', [], ['Accept' => 'application/json'])->assertStatus(419);
     $res = $with()->withHeaders(['X-XSRF-TOKEN' => $xsrf])->post('/api/v1/portal/_spike', [], ['Accept' => 'application/json']);
     $res->assertNoContent();
+});
+
+it('PL-8 Part P: with PORTAL_COOKIE_DOMAIN set, both portal cookies carry that domain and are Secure; SESSION_DOMAIN is not used', function (): void {
+    config(['portal.cookie_domain' => '.portal-parent.example.test']);
+    $r = $this->withHeaders(['Origin' => PORTAL_ORIGIN])->get('/api/v1/portal/csrf-cookie');
+
+    $session = cookieOrFail($r->baseResponse, 'catalyst_portal_session');
+    $xsrf = cookieOrFail($r->baseResponse, 'PORTAL-XSRF-TOKEN');
+    expect($session->getDomain())->toBe('.portal-parent.example.test')
+        ->and($session->isSecure())->toBeTrue()
+        ->and($session->isHttpOnly())->toBeTrue()
+        ->and($xsrf->getDomain())->toBe('.portal-parent.example.test')
+        ->and($xsrf->isSecure())->toBeTrue()
+        ->and($xsrf->isHttpOnly())->toBeFalse()
+        ->and(strtolower($xsrf->getSameSite() ?? ''))->toBe('lax')
+        ->and(cookieOf($r->baseResponse, 'XSRF-TOKEN'))->toBeNull()
+        // and the main app's setting is back for the next request
+        ->and(config('session.domain'))->toBe('.example.test');
 });
 
 it('a portal cookie sent to a non-portal path is just an unknown cookie, and a main cookie sent to the portal is not read', function (): void {

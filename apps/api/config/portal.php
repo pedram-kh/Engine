@@ -11,7 +11,9 @@ declare(strict_types=1);
  *   PORTAL_MAIL_FROM_NAME           sender name (falls back to MAIL_FROM_NAME)
  *   PORTAL_MAIL_REPLY_TO_ADDRESS    optional reply-to
  *   PORTAL_SESSION_COOKIE           the portal session cookie name
- *   (browser side) the portal host in SANCTUM_STATEFUL_DOMAINS and in the CORS origins
+ *   PORTAL_COOKIE_DOMAIN            PL-8 Part P: the domain of the portal's cookies (unset = host-only)
+ *   (browser side) FRONTEND_PORTAL_URL's origin is added to the CORS origins (config/cors.php) and, on portal paths only, to
+ *   Sanctum's stateful list (UsePortalSession); it need not be in SANCTUM_STATEFUL_DOMAINS
  *
  * PL-6X.2 (every value below can be overridden by one variable; the default is the number Pedram ruled on 2026-12-06):
  *   PORTAL_TEAM_MAX_PEOPLE                25 invited or active client people per brand, for invitations sent by a client person
@@ -31,6 +33,17 @@ return [
     'session' => [
         'cookie' => env('PORTAL_SESSION_COOKIE', 'catalyst_portal_session'),
     ],
+
+    /*
+     * PL-8 Part P (2026-12-09). The domain of the portal's two cookies (its session and its own anti-forgery cookie), e.g.
+     * `.engine-c.com` on staging, so the portal page can read the anti-forgery cookie the API host sets. Unset or empty: host-only,
+     * exactly as before PL-8. A separate setting from SESSION_DOMAIN (main and admin): either side can stay host-only. When it is a
+     * domain the two cookies are always `Secure`.
+     */
+    'cookie_domain' => (string) env('PORTAL_COOKIE_DOMAIN', '') === '' ? null : (string) env('PORTAL_COOKIE_DOMAIN'),
+
+    // PL-8 Part P: the portal's own anti-forgery cookie name. A portal response never writes `XSRF-TOKEN` (main's and admin's name).
+    'xsrf_cookie' => 'PORTAL-XSRF-TOKEN',
 
     'mail' => [
         'from_address' => env('PORTAL_MAIL_FROM_ADDRESS'),

@@ -4,7 +4,12 @@ import path from 'node:path'
 
 import { describe, expect, it } from 'vitest'
 
-import { portalHeaders, STORAGE_ORIGIN_VARIABLE } from '../../../tooling/portalHeaders'
+import {
+  API_BASE_VARIABLE,
+  apiOrigin,
+  portalHeaders,
+  STORAGE_ORIGIN_VARIABLE,
+} from '../../../tooling/portalHeaders'
 
 const ROOT = path.resolve(__dirname, '../../../../..')
 const PORTAL = path.join(ROOT, 'apps/portal')
@@ -67,10 +72,18 @@ describe('isolation', () => {
         (m) => `${path.relative(ROOT, f)}: ${m[0]}`,
       ),
     )
-    // The headers file is generated (PL-6X.1 Part 0.5): with no storage origin set it names no address at all.
-    const generated = [...portalHeaders('').matchAll(/https?:\/\/[^\s'"`)]+/g)].map((m) => m[0])
+    // The headers file is generated (PL-6X.1 Part 0.5): with no storage origin and no API address set it names no address at all.
+    const addresses = (h: string): string[] =>
+      [...h.matchAll(/https?:\/\/[^\s'"`;)]+/g)].map((m) => m[0])
     expect(offenders).toEqual([])
-    expect(generated).toEqual([])
+    expect(addresses(portalHeaders(''))).toEqual([])
+    expect(addresses(portalHeaders('', '/api/v1'))).toEqual([])
+    // PL-8 Part P: with both set it names exactly the API origin and the storage origin, nothing else.
+    expect(
+      new Set(
+        addresses(portalHeaders('https://bucket.example.test', 'https://api.example.test/api/v1')),
+      ),
+    ).toEqual(new Set(['https://api.example.test', 'https://bucket.example.test']))
   })
 
   it('the headers file sets a CSP with only self, no framing, referrer only to its own site, no sniffing', () => {
@@ -98,11 +111,18 @@ describe('isolation', () => {
       expect(connect(portalHeaders('   '))).toBe("'self'")
     })
 
-    it("an origin: connect-src is 'self' plus that one origin, and nothing else in the policy changes", () => {
+    it('an origin: connect-src, img-src and media-src gain that one origin, and nothing else in the policy changes', () => {
       const withOrigin = portalHeaders('https://bucket.example.test/')
       expect(connect(withOrigin)).toBe("'self' https://bucket.example.test")
+      // PL-8 (RQ12): ad thumbnails and ad videos come from the bucket by short signed links.
+      expect(withOrigin).toMatch(/img-src 'self' data: blob: https:\/\/bucket\.example\.test;/)
+      expect(withOrigin).toMatch(/media-src 'self' blob: https:\/\/bucket\.example\.test;/)
       const strip = (h: string): string =>
-        h.replace(/connect-src [^;]*;/, '').replace(/^#.*$/gm, '')
+        h
+          .replace(/connect-src [^;]*;/, '')
+          .replace(/img-src [^;]*;/, '')
+          .replace(/media-src [^;]*;/, '')
+          .replace(/^#.*$/gm, '')
       expect(strip(withOrigin)).toBe(strip(portalHeaders('')))
       // the script, style and frame sources stay 'self' / none
       expect(withOrigin).toMatch(/script-src 'self';/)
@@ -123,6 +143,47 @@ describe('isolation', () => {
       '*',
     ])('refuses %s rather than loosening the policy', (bad) => {
       expect(() => portalHeaders(bad)).toThrow(STORAGE_ORIGIN_VARIABLE)
+    })
+  })
+
+  // PL-8 Part P (plan §2.4): the API's address, from the same variable the app reads.
+  describe(`the API address (${API_BASE_VARIABLE})`, () => {
+    const directive = (h: string, name: string): string =>
+      new RegExp(`${name} ([^;]*);`).exec(h)?.[1] ?? ''
+
+    it('unset, empty or a path: same origin, exactly as before PL-8', () => {
+      for (const v of [undefined, '', '/api/v1', '/api/v1/']) {
+        expect(directive(portalHeaders('', v), 'connect-src')).toBe("'self'")
+        expect(directive(portalHeaders('', v), 'img-src')).toBe("'self' data: blob:")
+        expect(directive(portalHeaders('', v), 'media-src')).toBe("'self' blob:")
+      }
+    })
+
+    it('a full address adds exactly its origin to connect-src and img-src, not to media-src', () => {
+      const h = portalHeaders('https://bucket.example.test', 'https://api.example.test/api/v1')
+      expect(directive(h, 'connect-src')).toBe(
+        "'self' https://api.example.test https://bucket.example.test",
+      )
+      expect(directive(h, 'img-src')).toBe(
+        "'self' data: blob: https://api.example.test https://bucket.example.test",
+      )
+      expect(directive(h, 'media-src')).toBe("'self' blob: https://bucket.example.test")
+      expect(apiOrigin('http://localhost:8000/api/v1')).toBe('http://localhost:8000')
+      expect(apiOrigin('http://127.0.0.1:8000/api/v1')).toBe('http://127.0.0.1:8000')
+    })
+
+    it.each([
+      'api.example.test/api/v1',
+      'api/v1',
+      'http://api.example.test/api/v1',
+      'https://*.example.test/api/v1',
+      'https://user:pw@api.example.test/api/v1',
+      '//api.example.test/api/v1',
+      '/api/*',
+      'https://',
+      '*',
+    ])('refuses %s: the build fails naming the variable', (bad) => {
+      expect(() => portalHeaders('', bad)).toThrow(API_BASE_VARIABLE)
     })
   })
 
