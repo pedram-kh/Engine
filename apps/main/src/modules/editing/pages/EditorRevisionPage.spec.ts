@@ -4,7 +4,7 @@
  * the next version, the version switch once a new version is there, and Resubmit with its reason until every ad sent back is fixed.
  */
 import { flushPromises } from '@vue/test-utils'
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 vi.mock('@/modules/editing/api/editing.api', () => ({
   editingApi: {
@@ -268,6 +268,25 @@ describe('EditorRevisionPage', () => {
     expect(wrapper.find('[data-test="editor-revision-approved-locked"]').exists()).toBe(true)
     expect(wrapper.find('[data-test="ad-card-AD2"]').exists()).toBe(false)
     expect(wrapper.find('[data-test="review-composer"]').exists()).toBe(false)
+  })
+
+  describe('walk C7: at 1280 px and up the upload card is compact', () => {
+    const before = window.innerWidth
+    afterEach(() => {
+      Object.defineProperty(window, 'innerWidth', { value: before, configurable: true })
+    })
+
+    it.each([
+      [1440, true],
+      [1280, true],
+      [1024, false],
+    ])('window %i px wide: compact %s', async (width, compact) => {
+      Object.defineProperty(window, 'innerWidth', { value: width, configurable: true })
+      const { wrapper } = await mountEditing(EditorRevisionPage, { path: PATH })
+      const card = wrapper.find('[data-test="ad-card-AD1"]')
+      expect(card.exists()).toBe(true)
+      expect(card.classes('ad--compact')).toBe(compact)
+    })
   })
 
   function newVersionAds() {

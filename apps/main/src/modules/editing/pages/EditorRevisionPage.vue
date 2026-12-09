@@ -11,6 +11,7 @@
  */
 import { computed, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { useDisplay } from 'vuetify'
 import { useRoute, useRouter, type LocationQueryRaw } from 'vue-router'
 import type {
   EditingAdVersion,
@@ -38,6 +39,8 @@ import type { CommentFilter } from '@/modules/editing/review/reviewMath'
 import '@/modules/editing/editing.css'
 
 const { t, locale } = useI18n()
+// PL-7.3 walk C7: at 1280 px and up the player leads; the upload card goes compact (small thumbnail).
+const { lgAndUp } = useDisplay()
 const route = useRoute()
 const router = useRouter()
 const agencyStore = useAgencyStore()
@@ -559,6 +562,7 @@ onMounted(() => void load())
             :spec="page.spec"
             :max-bytes="page.limits.max_bytes"
             :can-upload="true"
+            :compact="lgAndUp"
             @busy="(on: boolean) => (uploading = on)"
             @changed="load(true)"
           />
@@ -678,11 +682,20 @@ onMounted(() => void load())
   background: rgba(var(--v-theme-error), 0.12);
   color: rgb(var(--v-theme-error));
 }
+/* PL-7.3 walk C7: at 1280 px and up the player is the main element: a narrower ad list and comment column. */
 .rv__grid {
   display: grid;
-  grid-template-columns: 300px minmax(0, 1fr) 380px;
+  grid-template-columns: 220px minmax(0, 1fr) 340px;
   gap: 20px;
   align-items: start;
+}
+@media (min-width: 1280px) {
+  .rv__resubmit {
+    max-width: none;
+  }
+  .rv__why {
+    white-space: nowrap;
+  }
 }
 .rv__ads {
   display: flex;

@@ -39,7 +39,11 @@ const props = defineProps<{
   spec: EditingSpec
   maxBytes: number
   canUpload: boolean
+  /** PL-7.3 walk C7: on the round page at 1280 px and up the player shows the ad; the card keeps a small thumbnail. */
+  compact?: boolean
 }>()
+const thumbW = computed(() => (props.compact ? 72 : 200))
+const thumbH = computed(() => (props.compact ? 128 : 340))
 const emit = defineEmits<{ changed: []; busy: [on: boolean] }>()
 
 const { t, locale } = useI18n()
@@ -238,7 +242,10 @@ function uploader(v: EditingAdVersion): string {
 </script>
 
 <template>
-  <article class="ad editing-surface" :data-test="`ad-card-${ad.id}`">
+  <article
+    :class="['ad', 'editing-surface', { 'ad--compact': compact }]"
+    :data-test="`ad-card-${ad.id}`"
+  >
     <header class="ad__head">
       <div class="ad__titles">
         <h2 class="ad__title">{{ t('app.editing.ads.adNumber', { n: number }) }}</h2>
@@ -292,8 +299,8 @@ function uploader(v: EditingAdVersion): string {
         <AdThumb
           :url="current.thumbnail_url"
           :label="t('app.editing.ads.thumbLabel', { n: number })"
-          :width="200"
-          :height="340"
+          :width="thumbW"
+          :height="thumbH"
         />
         <span class="ad__disc">
           <v-progress-circular
@@ -332,8 +339,8 @@ function uploader(v: EditingAdVersion): string {
         <AdThumb
           :url="null"
           :label="t('app.editing.ads.thumbLabel', { n: number })"
-          :width="200"
-          :height="340"
+          :width="thumbW"
+          :height="thumbH"
         />
       </div>
     </div>
@@ -630,6 +637,23 @@ function uploader(v: EditingAdVersion): string {
   color: rgb(var(--v-theme-on-surface));
 }
 /* Frame 03's drop zone: bg/sidebar, dashed border/strong, radius 10, 356 tall. */
+/* PL-7.3 walk C7: the compact card (round page, 1280 px and up): small picture at the start, a low drop zone. */
+.ad--compact {
+  padding: 14px;
+  gap: 10px;
+}
+.ad--compact .ad__stage {
+  justify-content: flex-start;
+  padding: 6px;
+}
+.ad--compact .ad__video,
+.ad--compact .ad__poster {
+  width: 72px;
+  height: 128px;
+}
+.ad--compact .ad__drop {
+  height: 128px;
+}
 .ad__drop {
   width: 100%;
   height: 340px;
