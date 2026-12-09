@@ -304,6 +304,10 @@ function onItemClick(e: MouseEvent, c: EditingComment): void {
   gap: 8px;
   flex-wrap: wrap;
 }
+/* PL-7.3 browser pass: Vuetify's checkbox grows to fill the row, which pushed the time and author to the far right. */
+.comment-list__row :deep(.v-selection-control) {
+  flex: 0 0 auto;
+}
 .comment-list__time {
   font-family: 'Roboto Mono', ui-monospace, monospace;
   font-size: 12px;

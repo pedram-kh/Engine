@@ -155,8 +155,18 @@ onMounted(load)
   .rvl {
     padding: 16px;
   }
+  /* PL-7.3 browser pass at 390: the name on its own line, then round, state, due and the arrow on one line. */
   .rvl__row {
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-columns: auto auto minmax(0, 1fr) 18px;
+  }
+  .rvl__name {
+    grid-column: 1 / -1;
+  }
+  .rvl__row > :nth-child(3) {
+    justify-self: start;
+  }
+  .rvl__row > :nth-child(4) {
+    justify-self: end;
   }
 }
 </style>

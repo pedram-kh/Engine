@@ -470,8 +470,10 @@ function closePlayer(): void {
 }
 .dlv__jobside {
   display: flex;
+  flex-wrap: wrap; /* PL-7.3 browser pass at 390: the review line and the Review ads link go to a second line, not off the page */
   align-items: center;
-  gap: 12px;
+  gap: 8px 12px;
+  min-width: 0;
 }
 .dlv__count {
   font-size: 13px;
