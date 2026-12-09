@@ -3767,6 +3767,11 @@
           "removeAsk": "Odstranit tuto odpověď?",
           "editLabel": "Upravit odpověď",
           "closed": "Odpovědi jsou uzavřené: byla nahrána novější verze této reklamy."
+        },
+        "earlier": {
+          "title": "Komentáře k V{v}: {count}, hotovo: {done}",
+          "hint": "Jen ke čtení. Klikněte na komentář a uvidíte jeho okamžik a vybledlou kresbu na zobrazené verzi.",
+          "ghost": "Kresba z V{v}"
         }
       },
       "revisions": {

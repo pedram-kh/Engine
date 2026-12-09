@@ -3767,6 +3767,11 @@
           "removeAsk": "Ta bort det här svaret?",
           "editLabel": "Redigera ditt svar",
           "closed": "Svar är stängda: en nyare version av den här annonsen har laddats upp."
+        },
+        "earlier": {
+          "title": "Kommentarer till V{v}: {count}, {done} klara",
+          "hint": "Endast läsning. Klicka på en för att se dess ögonblick, och teckningen blekt, på den visade versionen.",
+          "ghost": "Teckning från V{v}"
         }
       },
       "revisions": {

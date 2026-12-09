@@ -3767,6 +3767,11 @@
           "removeAsk": "Eltávolítod ezt a választ?",
           "editLabel": "Válasz szerkesztése",
           "closed": "A válaszok lezárultak: a hirdetés újabb verzióját töltötték fel."
+        },
+        "earlier": {
+          "title": "A V{v} megjegyzései: {count}, kész: {done}",
+          "hint": "Csak olvasható. Kattints egyre, és a mutatott verzión látod a pillanatát és halványan a rajzát.",
+          "ghost": "Rajz a V{v}-ből"
         }
       },
       "revisions": {

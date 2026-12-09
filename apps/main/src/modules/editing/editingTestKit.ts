@@ -27,6 +27,7 @@ import {
   type EditingReviewVersion,
   type EditingRevisionAd,
   type EditingRevisions,
+  type EditingVersionComments,
 } from '@catalyst/api-client'
 
 import enApp from '@/core/i18n/locales/en/app.json'
@@ -417,6 +418,17 @@ export function reviewComment(overrides: Partial<EditingComment> = {}): EditingC
     can: { edit: false, remove: false, tick: false, reply: false },
     replies: [],
     ...overrides,
+  }
+}
+
+/** PL-7.3 walk C2: one version's comments, as `versions/{v}/comments` answers. */
+export function versionComments(
+  comments: EditingComment[] = [],
+  version: Partial<EditingVersionComments['version']> = {},
+): EditingVersionComments {
+  return {
+    version: { id: 'V1', number: 1, current: false, duration_ms: 19_000, ...version },
+    comments,
   }
 }
 

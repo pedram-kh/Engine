@@ -3767,6 +3767,11 @@
           "removeAsk": "Noņemt šo atbildi?",
           "editLabel": "Rediģēt atbildi",
           "closed": "Atbildes ir slēgtas: augšupielādēta jaunāka šīs reklāmas versija."
+        },
+        "earlier": {
+          "title": "V{v} komentāri: {count}, izdarīti {done}",
+          "hint": "Tikai lasīšanai. Noklikšķini uz komentāra, lai redzētu tā brīdi un izbalējušo zīmējumu rādītajā versijā.",
+          "ghost": "Zīmējums no V{v}"
         }
       },
       "revisions": {

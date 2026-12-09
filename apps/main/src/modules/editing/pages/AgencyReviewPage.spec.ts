@@ -38,6 +38,7 @@ import {
   reviewComment,
   reviewReply,
   reviewVersion,
+  versionComments,
 } from '@/modules/editing/editingTestKit'
 import AgencyReviewPage from './AgencyReviewPage.vue'
 
@@ -274,6 +275,122 @@ describe('AgencyReviewPage', () => {
     expect(wrapper.find('[data-test="review-op-error"]').text()).toBe(
       'Replies are closed here: a newer version of this ad was uploaded.',
     )
+  })
+
+  function atV2(shown: 'V1' | 'V2' = 'V2') {
+    return review({
+      ads: [
+        reviewAd({
+          versions: [
+            reviewVersion({ id: 'V1', number: 1, current: false, comment_count: 1 }),
+            reviewVersion({ id: 'V2', number: 2, current: true }),
+          ],
+          current_version: 'V2',
+          shown_version: shown,
+          comments: [],
+        }),
+      ],
+    })
+  }
+
+  it('C3: the review opens on the current version and names no version in the address', async () => {
+    vi.mocked(editingApi.review).mockResolvedValue(atV2())
+    vi.mocked(editingApi.versionComments).mockResolvedValue(versionComments())
+    const { wrapper, router } = await open()
+    expect(editingApi.review).toHaveBeenCalledWith('AGENCY', '01JOB00000000000000000000A')
+    expect(wrapper.find('[data-test="review-version-2"]').attributes('aria-pressed')).toBe('true')
+    expect(wrapper.find('[data-test="review-old-version"]').exists()).toBe(false)
+    expect(router.currentRoute.value.query.version).toBeUndefined()
+    await wrapper.find('[data-test="review-version-1"]').trigger('click')
+    await flushPromises()
+    expect(router.currentRoute.value.query.version).toBe('V1')
+  })
+
+  it('C3: an address that names V1 opens on V1 (control of the default above)', async () => {
+    vi.mocked(editingApi.review).mockResolvedValue(atV2('V1'))
+    vi.mocked(editingApi.versionComments).mockResolvedValue(versionComments())
+    const { wrapper } = await mountEditing(AgencyReviewPage, {
+      role: 'agency_admin',
+      path: `${PATH}?version=V1`,
+    })
+    expect(editingApi.review).toHaveBeenCalledWith('AGENCY', '01JOB00000000000000000000A', 'V1')
+    expect(wrapper.find('[data-test="review-version-1"]').attributes('aria-pressed')).toBe('true')
+    expect(wrapper.find('[data-test="review-old-version"]').exists()).toBe(true)
+  })
+
+  it('C2: on V2 the comments of V1 are folded and read only; one moves the V2 player to its moment with its drawing as a ghost', async () => {
+    vi.mocked(editingApi.review).mockResolvedValue(atV2())
+    const earlier = reviewComment({
+      id: 'C7',
+      at_ms: 9_100,
+      done: true,
+      drawing: {
+        v: 1,
+        shapes: [
+          {
+            type: 'pen',
+            color: 'red',
+            width: 2,
+            points: [
+              [0.1, 0.1],
+              [0.3, 0.3],
+            ],
+          },
+        ],
+      },
+      can: { edit: true, remove: true, tick: true, reply: true },
+      replies: [reviewReply({ id: 'R1', body: 'Fixed in V2.' })],
+    })
+    vi.mocked(editingApi.versionComments).mockResolvedValue(versionComments([earlier]))
+    const { wrapper } = await open()
+    expect(editingApi.versionComments).toHaveBeenCalledWith('AGENCY', 'V1')
+    expect(wrapper.find('[data-test="earlier-comments-toggle"]').text()).toBe(
+      'Comments from V1: 1, 1 done',
+    )
+    await wrapper.find('[data-test="earlier-comments-toggle"]').trigger('click')
+    const item = wrapper.find('[data-test="earlier-comment-C7"]')
+    expect(item.find('[data-test="review-done-C7"]').exists()).toBe(true)
+    expect(item.find('[data-test="review-reply-R1"]').text()).toContain('Fixed in V2.')
+    // read only, whatever the server's can says
+    expect(item.find('[data-test="review-tick-C7"]').exists()).toBe(false)
+    expect(item.find('[data-test="review-comment-edit-C7"]').exists()).toBe(false)
+    expect(item.find('[data-test="review-reply-open-C7"]').exists()).toBe(false)
+    await item.find('[data-test="review-comment-time-C7"]').trigger('click')
+    await flushPromises()
+    const player = wrapper.findComponent({ name: 'ReviewPlayer' })
+    expect(player.props('version')).toMatchObject({ id: 'V2' })
+    expect(player.props('ghost')).toMatchObject({ atMs: 9_100, label: 'Drawing from V1' })
+  })
+
+  it('C2: only the immediately earlier version: on V3 the fold is V2’s, and V1’s comments are never read', async () => {
+    vi.mocked(editingApi.review).mockResolvedValue(
+      review({
+        ads: [
+          reviewAd({
+            versions: [
+              reviewVersion({ id: 'V1', number: 1, current: false }),
+              reviewVersion({ id: 'V2', number: 2, current: false }),
+              reviewVersion({ id: 'V3', number: 3, current: true }),
+            ],
+            current_version: 'V3',
+            shown_version: 'V3',
+          }),
+        ],
+      }),
+    )
+    vi.mocked(editingApi.versionComments).mockResolvedValue(
+      versionComments([reviewComment({ id: 'C5' })], { id: 'V2', number: 2 }),
+    )
+    const { wrapper } = await open()
+    expect(editingApi.versionComments).toHaveBeenCalledWith('AGENCY', 'V2')
+    expect(editingApi.versionComments).not.toHaveBeenCalledWith('AGENCY', 'V1')
+    expect(wrapper.find('[data-test="earlier-comments-toggle"]').text()).toContain('V2')
+  })
+
+  it('C2: a job whose ads have only V1 shows no earlier fold (control)', async () => {
+    vi.mocked(editingApi.versionComments).mockResolvedValue(versionComments([reviewComment()]))
+    const { wrapper } = await open()
+    expect(wrapper.find('[data-test="earlier-comments"]').exists()).toBe(false)
   })
 
   it("someone else's comment offers no edit or remove (control: the server's can is false)", async () => {

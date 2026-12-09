@@ -3767,6 +3767,11 @@
           "removeAsk": "Fjern dette svar?",
           "editLabel": "Rediger dit svar",
           "closed": "Svar er lukket: en nyere version af denne annonce er uploadet."
+        },
+        "earlier": {
+          "title": "Kommentarer til V{v}: {count}, {done} klaret",
+          "hint": "Kun læsning. Klik på en for at se dens øjeblik og den falmede tegning på den viste version.",
+          "ghost": "Tegning fra V{v}"
         }
       },
       "revisions": {

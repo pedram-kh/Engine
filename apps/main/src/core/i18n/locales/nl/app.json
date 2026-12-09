@@ -3767,6 +3767,11 @@
           "removeAsk": "Dit antwoord verwijderen?",
           "editLabel": "Je antwoord bewerken",
           "closed": "Antwoorden zijn gesloten: er is een nieuwere versie van deze ad geüpload."
+        },
+        "earlier": {
+          "title": "Opmerkingen bij V{v}: {count}, {done} gedaan",
+          "hint": "Alleen lezen. Klik op een opmerking om het moment, en de tekening vervaagd, op de getoonde versie te zien.",
+          "ghost": "Tekening van V{v}"
         }
       },
       "revisions": {

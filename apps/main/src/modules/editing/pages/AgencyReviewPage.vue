@@ -14,7 +14,7 @@
  */
 import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { useRoute, useRouter } from 'vue-router'
+import { useRoute, useRouter, type LocationQueryRaw } from 'vue-router'
 import { useDisplay } from 'vuetify'
 import type {
   EditingAdsPage,
@@ -40,6 +40,7 @@ import CommentComposer from '@/modules/editing/review/CommentComposer.vue'
 import CommentList from '@/modules/editing/review/CommentList.vue'
 import DecisionPanel from '@/modules/editing/review/DecisionPanel.vue'
 import DrawingTools from '@/modules/editing/review/DrawingTools.vue'
+import EarlierComments from '@/modules/editing/review/EarlierComments.vue'
 import ReviewDetailsTab from '@/modules/editing/review/ReviewDetailsTab.vue'
 import ReviewPlayer from '@/modules/editing/review/ReviewPlayer.vue'
 import ReviewScriptTab from '@/modules/editing/review/ReviewScriptTab.vue'
@@ -94,6 +95,14 @@ const currentVersion = computed(
   () => ad.value?.versions.find((v) => v.id === ad.value?.current_version) ?? null,
 )
 const onCurrent = computed(() => version.value !== null && version.value.current)
+/** C2: the version just before the current one, shown folded under the current version's comments. */
+const earlierVersion = computed(() => {
+  const cur = currentVersion.value
+  if (!onCurrent.value || cur === null) return null
+  return ad.value?.versions.find((v) => v.number === cur.number - 1) ?? null
+})
+/** C2: the earlier version's drawing shown as a ghost on the current version. */
+const ghost = ref<{ shapes: EditingDrawingShape[]; atMs: number; label: string } | null>(null)
 const canComment = computed(() => ad.value !== null && ad.value.can.comment && onCurrent.value)
 const file = computed(
   () =>
@@ -116,14 +125,28 @@ function adLabel(a: EditingReviewAd): string {
   return t('app.editing.review.adLabel', { n, code: a.code ?? n })
 }
 
+/**
+ * C3: the address names the version shown (`?version=`) only when it is not the current one; without it the review opens on the
+ * current version (the server's default).
+ */
+function syncAddress(): void {
+  const a = ad.value
+  const query: LocationQueryRaw = { ...route.query, ad: a?.id }
+  delete query.version
+  if (a !== null && versionId.value !== null && versionId.value !== a.current_version)
+    query.version = versionId.value
+  void router.replace({ query })
+}
+
 function showAd(a: EditingReviewAd): void {
   adId.value = a.id
   versionId.value = a.shown_version ?? a.current_version
   comments.value = [...a.comments]
   resetDrawing()
   activeId.value = null
+  ghost.value = null
   opError.value = null
-  void router.replace({ query: { ...route.query, ad: a.id } })
+  syncAddress()
 }
 
 async function showVersion(id: string): Promise<void> {
@@ -132,6 +155,8 @@ async function showVersion(id: string): Promise<void> {
   versionId.value = id
   resetDrawing()
   activeId.value = null
+  ghost.value = null
+  syncAddress()
   if (id === a.shown_version) {
     comments.value = [...a.comments]
     return
@@ -153,15 +178,34 @@ function resetDrawing(): void {
 
 async function load(keepAd = true): Promise<void> {
   if (agencyId.value === '') return
+  // C3: only the first load reads `?version=` from the address; a reload after a decision shows the current version.
+  const named = adId.value === null ? (route.query.version as string | undefined) : undefined
   try {
-    review.value = await editingApi.review(agencyId.value, jobUlid)
+    review.value =
+      named === undefined
+        ? await editingApi.review(agencyId.value, jobUlid)
+        : await editingApi.review(agencyId.value, jobUlid, named)
     state.value = 'ready'
   } catch {
-    state.value = 'error'
-    return
+    if (named === undefined) {
+      state.value = 'error'
+      return
+    }
+    // A version the address names that is not this job's: open on the current version instead.
+    try {
+      review.value = await editingApi.review(agencyId.value, jobUlid)
+      state.value = 'ready'
+    } catch {
+      state.value = 'error'
+      return
+    }
   }
+  const byVersion =
+    named === undefined
+      ? undefined
+      : review.value.ads.find((a) => a.versions.some((v) => v.id === named))
   const wanted = keepAd ? (adId.value ?? (route.query.ad as string | undefined)) : undefined
-  const next = review.value.ads.find((a) => a.id === wanted) ?? review.value.ads[0]
+  const next = byVersion ?? review.value.ads.find((a) => a.id === wanted) ?? review.value.ads[0]
   if (next !== undefined) showAd(next)
 }
 
@@ -207,7 +251,23 @@ function syncAd(): void {
 
 function jump(c: EditingComment): void {
   activeId.value = c.id
+  ghost.value = null
   drawMode.value = false
+  player.value?.seek(c.at_ms)
+}
+
+/** C2: an earlier version's comment: the CURRENT version goes to that moment, its drawing shown as a ghost labelled with its version. */
+function jumpEarlier(c: EditingComment, number: number): void {
+  activeId.value = c.id
+  drawMode.value = false
+  ghost.value =
+    c.drawing === null
+      ? null
+      : {
+          shapes: [...c.drawing.shapes],
+          atMs: c.at_ms,
+          label: t('app.editing.review.earlier.ghost', { v: number }),
+        }
   player.value?.seek(c.at_ms)
 }
 
@@ -419,6 +479,7 @@ onMounted(async () => {
             :tool="tool"
             :color="color"
             :width="width"
+            :ghost="ghost"
             @time="(ms: number) => (nowMs = ms)"
             @paused="(p: boolean) => (paused = p)"
             @add-shape="addShape"
@@ -505,6 +566,12 @@ onMounted(async () => {
                   @tick="tick"
                   @update="replaceComment"
                   @error="(key: string) => (opError = t(key))"
+                />
+                <EarlierComments
+                  :agency-id="agencyId"
+                  :version="earlierVersion"
+                  :active-id="activeId"
+                  @jump="jumpEarlier"
                 />
               </template>
               <ReviewScriptTab

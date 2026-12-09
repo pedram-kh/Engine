@@ -3767,6 +3767,11 @@
           "removeAsk": "Supprimer cette réponse ?",
           "editLabel": "Modifier votre réponse",
           "closed": "Les réponses sont fermées : une version plus récente de cette pub a été envoyée."
+        },
+        "earlier": {
+          "title": "Commentaires de la V{v} : {count}, {done} traités",
+          "hint": "Lecture seule. Cliquez sur l’un d’eux pour voir son moment, et son dessin estompé, sur la version affichée.",
+          "ghost": "Dessin de la V{v}"
         }
       },
       "revisions": {

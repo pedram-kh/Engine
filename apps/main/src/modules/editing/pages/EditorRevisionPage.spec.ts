@@ -15,6 +15,7 @@ vi.mock('@/modules/editing/api/editing.api', () => ({
     download: vi.fn(),
     tick: vi.fn(),
     addComment: vi.fn(),
+    versionComments: vi.fn(),
     addReply: vi.fn(),
     editReply: vi.fn(),
     editComment: vi.fn(),
@@ -35,6 +36,7 @@ import {
   reviewReply,
   revisionAd,
   revisions,
+  versionComments,
 } from '@/modules/editing/editingTestKit'
 import EditorRevisionPage from './EditorRevisionPage.vue'
 
@@ -268,29 +270,101 @@ describe('EditorRevisionPage', () => {
     expect(wrapper.find('[data-test="review-composer"]').exists()).toBe(false)
   })
 
-  it('a new version uploaded: the switch shows V1 sent back and V2 current; replies close; V2 says where the comments are', async () => {
+  function newVersionAds() {
+    return adsPage({
+      job: { id: JOB, state: 'changes_requested', revision: 3, script_changed_at: null },
+      ads: [
+        adRow({
+          id: 'AD1',
+          state: 'uploaded',
+          versions: [adVersion(), adVersion({ id: 'V2', number: 2 })],
+        }),
+      ],
+    })
+  }
+
+  it('C3: a new version uploaded: the round opens on the CURRENT version (V2), which says where the comments are; the address stays plain', async () => {
     vi.mocked(editingApi.revisions).mockResolvedValue(fixedRound())
-    vi.mocked(editingApi.ads).mockResolvedValue(
-      adsPage({
-        job: { id: JOB, state: 'changes_requested', revision: 3, script_changed_at: null },
-        ads: [
-          adRow({
-            id: 'AD1',
-            state: 'uploaded',
-            versions: [adVersion(), adVersion({ id: 'V2', number: 2 })],
-          }),
-        ],
-      }),
-    )
-    const { wrapper } = await mountEditing(EditorRevisionPage, { path: PATH })
+    vi.mocked(editingApi.ads).mockResolvedValue(newVersionAds())
+    vi.mocked(editingApi.versionComments).mockResolvedValue(versionComments())
+    const { wrapper, router } = await mountEditing(EditorRevisionPage, { path: PATH })
     expect(wrapper.find('[data-test="editor-revision-version-1"]').text()).toContain('Sent back')
     expect(wrapper.find('[data-test="editor-revision-version-2"]').text()).toContain('Current')
-    expect(wrapper.find('[data-test="review-composer"]').exists()).toBe(false)
-    expect(wrapper.find('[data-test="editor-revision-new-version-note"]').exists()).toBe(false)
-    await wrapper.find('[data-test="editor-revision-version-2"]').trigger('click')
-    await flushPromises()
-    expect(wrapper.find('[data-test="editor-revision-new-version-note"]').text()).toContain('V1')
+    expect(wrapper.find('[data-test="editor-revision-version-2"]').attributes('aria-pressed')).toBe(
+      'true',
+    )
     expect(editingApi.play).toHaveBeenLastCalledWith('AGENCY', 'V2')
+    expect(wrapper.find('[data-test="review-composer"]').exists()).toBe(false)
+    expect(wrapper.find('[data-test="editor-revision-new-version-note"]').text()).toContain('V1')
+    expect(router.currentRoute.value.query.version).toBeUndefined()
+    // switching to V1 names it in the address; the note goes
+    await wrapper.find('[data-test="editor-revision-version-1"]').trigger('click')
+    await flushPromises()
+    expect(editingApi.play).toHaveBeenLastCalledWith('AGENCY', 'V1')
+    expect(wrapper.find('[data-test="editor-revision-new-version-note"]').exists()).toBe(false)
+    expect(router.currentRoute.value.query.version).toBe('V1')
+  })
+
+  it('C3: the address names the version sent back: the round opens on it (control of the default above)', async () => {
+    vi.mocked(editingApi.revisions).mockResolvedValue(fixedRound())
+    vi.mocked(editingApi.ads).mockResolvedValue(newVersionAds())
+    const { wrapper } = await mountEditing(EditorRevisionPage, { path: `${PATH}?version=V1` })
+    expect(wrapper.find('[data-test="editor-revision-version-1"]').attributes('aria-pressed')).toBe(
+      'true',
+    )
+    expect(editingApi.play).toHaveBeenLastCalledWith('AGENCY', 'V1')
+  })
+
+  it('C2: on V2 the comments of V1 are folded and read only ("Comments from V1: 1, 0 done"); one opens V2 at its moment with its drawing as a ghost', async () => {
+    vi.mocked(editingApi.revisions).mockResolvedValue(fixedRound())
+    vi.mocked(editingApi.ads).mockResolvedValue(newVersionAds())
+    const drawn = reviewComment({
+      id: 'C1',
+      at_ms: 4_200,
+      drawing: {
+        v: 1,
+        shapes: [
+          {
+            type: 'pen',
+            color: 'red',
+            width: 2,
+            points: [
+              [0.1, 0.1],
+              [0.2, 0.2],
+            ],
+          },
+        ],
+      },
+      can: { edit: false, remove: false, tick: true, reply: false },
+    })
+    vi.mocked(editingApi.versionComments).mockImplementation(async (_a, v) => ({
+      ...versionComments(),
+      comments: v === 'V1' ? [drawn] : [],
+    }))
+    const { wrapper } = await mountEditing(EditorRevisionPage, { path: PATH })
+    expect(editingApi.versionComments).toHaveBeenCalledWith('AGENCY', 'V1')
+    expect(wrapper.find('[data-test="earlier-comments-toggle"]').text()).toBe(
+      'Comments from V1: 1, 0 done',
+    )
+    expect(wrapper.find('[data-test="earlier-comment-C1"]').exists()).toBe(false)
+    await wrapper.find('[data-test="earlier-comments-toggle"]').trigger('click')
+    // read only: no tick box, no reply
+    expect(wrapper.find('[data-test="earlier-comment-C1"]').exists()).toBe(true)
+    expect(wrapper.find('[data-test="review-tick-C1"]').exists()).toBe(false)
+    expect(wrapper.find('[data-test="review-reply-open-C1"]').exists()).toBe(false)
+    await wrapper
+      .find('[data-test="earlier-comment-C1"] [data-test="review-comment-time-C1"]')
+      .trigger('click')
+    await flushPromises()
+    const player = wrapper.findComponent({ name: 'ReviewPlayer' })
+    expect(player.props('version')).toMatchObject({ id: 'V2' })
+    expect(player.props('ghost')).toMatchObject({ atMs: 4_200, label: 'Drawing from V1' })
+  })
+
+  it('C2: on the version sent back there is no earlier fold (control)', async () => {
+    vi.mocked(editingApi.versionComments).mockResolvedValue(versionComments([reviewComment()]))
+    const { wrapper } = await mountEditing(EditorRevisionPage, { path: PATH })
+    expect(wrapper.find('[data-test="earlier-comments"]').exists()).toBe(false)
   })
 
   it('a job that is not the editor’s: the plain "not available" page', async () => {

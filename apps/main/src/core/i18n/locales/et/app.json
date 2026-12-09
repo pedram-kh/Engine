@@ -3767,6 +3767,11 @@
           "removeAsk": "Kas eemaldada see vastus?",
           "editLabel": "Muuda oma vastust",
           "closed": "Vastused on suletud: sellest reklaamist laaditi üles uuem versioon."
+        },
+        "earlier": {
+          "title": "V{v} kommentaarid: {count}, tehtud {done}",
+          "hint": "Ainult lugemiseks. Klõpsa ühel, et näha selle hetke ja tuhmi joonistust näidatud versioonil.",
+          "ghost": "Joonistus versioonist V{v}"
         }
       },
       "revisions": {

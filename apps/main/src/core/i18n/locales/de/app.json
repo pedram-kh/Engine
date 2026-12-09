@@ -3767,6 +3767,11 @@
           "removeAsk": "Diese Antwort entfernen?",
           "editLabel": "Deine Antwort bearbeiten",
           "closed": "Antworten sind geschlossen: Eine neuere Version dieser Ad wurde hochgeladen."
+        },
+        "earlier": {
+          "title": "Kommentare zu V{v}: {count}, {done} erledigt",
+          "hint": "Nur lesen. Klicke auf einen, um seinen Moment und die Zeichnung blass auf der gezeigten Version zu sehen.",
+          "ghost": "Zeichnung von V{v}"
         }
       },
       "revisions": {

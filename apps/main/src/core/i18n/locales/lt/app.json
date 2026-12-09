@@ -3767,6 +3767,11 @@
           "removeAsk": "Pašalinti šį atsakymą?",
           "editLabel": "Redaguoti atsakymą",
           "closed": "Atsakymai uždaryti: įkelta naujesnė šios reklamos versija."
+        },
+        "earlier": {
+          "title": "V{v} komentarai: {count}, atlikta {done}",
+          "hint": "Tik skaityti. Spustelėk komentarą ir pamatysi jo akimirką bei išblukusį piešinį rodomoje versijoje.",
+          "ghost": "Piešinys iš V{v}"
         }
       },
       "revisions": {

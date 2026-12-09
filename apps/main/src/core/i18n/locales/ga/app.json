@@ -3767,6 +3767,11 @@
           "removeAsk": "An bhfuil tú chun an freagra seo a bhaint?",
           "editLabel": "Cuir do fhreagra in eagar",
           "closed": "Tá freagraí dúnta: uaslódáladh leagan níos nuaí den fhógra seo."
+        },
+        "earlier": {
+          "title": "Tráchtanna ó V{v}: {count}, {done} déanta",
+          "hint": "Léamh amháin. Cliceáil ar cheann chun a nóiméad, agus a líníocht go lag, a fheiceáil ar an leagan atá ar taispeáint.",
+          "ghost": "Líníocht ó V{v}"
         }
       },
       "revisions": {

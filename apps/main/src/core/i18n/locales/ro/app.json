@@ -3767,6 +3767,11 @@
           "removeAsk": "Elimini acest răspuns?",
           "editLabel": "Editează răspunsul",
           "closed": "Răspunsurile sunt închise: a fost încărcată o versiune mai nouă a acestei reclame."
+        },
+        "earlier": {
+          "title": "Comentarii la V{v}: {count}, rezolvate {done}",
+          "hint": "Doar citire. Apasă pe unul ca să vezi momentul și desenul estompat pe versiunea afișată.",
+          "ghost": "Desen din V{v}"
         }
       },
       "revisions": {

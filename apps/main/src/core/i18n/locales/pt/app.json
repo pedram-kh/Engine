@@ -3767,6 +3767,11 @@
           "removeAsk": "Remover esta resposta?",
           "editLabel": "Editar a tua resposta",
           "closed": "As respostas estão fechadas: foi carregada uma versão mais recente deste anúncio."
+        },
+        "earlier": {
+          "title": "Comentários da V{v}: {count}, {done} feitos",
+          "hint": "Só leitura. Clica num para ver o seu momento, e o desenho esbatido, na versão mostrada.",
+          "ghost": "Desenho da V{v}"
         }
       },
       "revisions": {

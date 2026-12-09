@@ -3767,6 +3767,11 @@
           "removeAsk": "Remove this reply?",
           "editLabel": "Edit your reply",
           "closed": "Replies are closed: a newer version of this ad was uploaded."
+        },
+        "earlier": {
+          "title": "Comments from V{v}: {count}, {done} done",
+          "hint": "Read only. Click one to see its moment, and its drawing faded, on the version shown.",
+          "ghost": "Drawing from V{v}"
         }
       },
       "revisions": {

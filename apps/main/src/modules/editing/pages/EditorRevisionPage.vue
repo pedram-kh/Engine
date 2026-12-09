@@ -11,11 +11,12 @@
  */
 import { computed, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { useRoute } from 'vue-router'
+import { useRoute, useRouter, type LocationQueryRaw } from 'vue-router'
 import type {
   EditingAdVersion,
   EditingAdsPage,
   EditingComment,
+  EditingDrawingShape,
   EditingJob,
   EditingReviewVersion,
   EditingRevisionAd,
@@ -31,12 +32,14 @@ import { editingErrorCode, editingErrorKey } from '@/modules/editing/editingErro
 import { AD_STATE_TONES, hookText } from '@/modules/editing/adView'
 import { formatDay, scriptLanguages } from '@/modules/editing/jobView'
 import CommentList from '@/modules/editing/review/CommentList.vue'
+import EarlierComments from '@/modules/editing/review/EarlierComments.vue'
 import ReviewPlayer from '@/modules/editing/review/ReviewPlayer.vue'
 import type { CommentFilter } from '@/modules/editing/review/reviewMath'
 import '@/modules/editing/editing.css'
 
 const { t, locale } = useI18n()
 const route = useRoute()
+const router = useRouter()
 const agencyStore = useAgencyStore()
 
 const jobId = computed(() => String(route.params.jobUlid ?? ''))
@@ -94,8 +97,22 @@ const playerVersion = computed<EditingReviewVersion | null>(() => {
   const v = pageAd.value?.versions.find((x) => x.id === versionId.value) ?? null
   return v === null ? null : toReviewVersion(v, v.id === pageAd.value?.current_version)
 })
-/** The comments are the sent-back version's: on another version the markers would point at the wrong moments. */
-const playerComments = computed(() => (showingSentBack.value ? comments.value : []))
+/** C2: the comments of the newer current version, read when it is shown (usually none during a round). */
+const currentComments = ref<EditingComment[]>([])
+/** The list shown: the sent-back version's comments, or the newer version's own (markers never point at another version's moments). */
+const shownComments = computed(() =>
+  showingSentBack.value ? comments.value : currentComments.value,
+)
+const playerComments = shownComments
+/** C2: on the newer version, the version just before it, folded under its comments. */
+const earlierVersion = computed(() => {
+  const versions = pageAd.value?.versions ?? []
+  const shown = versions.find((v) => v.id === versionId.value)
+  if (showingSentBack.value || shown === undefined) return null
+  const before = versions.find((v) => v.number === shown.number - 1)
+  return before === undefined ? null : { id: before.id, number: before.number }
+})
+const ghost = ref<{ shapes: EditingDrawingShape[]; atMs: number; label: string } | null>(null)
 const canReply = computed(
   () =>
     rev.value?.job.state === 'changes_requested' &&
@@ -162,11 +179,55 @@ function showAd(a: EditingRevisionAd, quiet = false): void {
     quiet &&
     same &&
     [a.sent_back_version?.id, a.current_version?.id].includes(versionId.value ?? '')
-  if (!keepVersion) versionId.value = a.sent_back_version?.id ?? a.current_version?.id ?? null
+  // C3: the round opens on the CURRENT version unless the address names the other one (`?version=`). It used to open on the
+  // version sent back (a default in this code), so after an upload the editor saw the old version first.
+  const named = route.query.version as string | undefined
+  const offered = [a.sent_back_version?.id, a.current_version?.id]
+  if (!keepVersion)
+    versionId.value =
+      named !== undefined && offered.includes(named)
+        ? named
+        : (a.current_version?.id ?? a.sent_back_version?.id ?? null)
   comments.value = [...a.comments]
+  void loadCurrentComments()
   if (quiet) return
   activeId.value = null
+  ghost.value = null
   opError.value = null
+  syncAddress()
+}
+
+/** C3: the address names the version only when it is not the current one. */
+function syncAddress(): void {
+  const a = ad.value
+  const query: LocationQueryRaw = { ...route.query }
+  delete query.version
+  if (a !== null && versionId.value !== null && versionId.value !== a.current_version?.id)
+    query.version = versionId.value
+  void router.replace({ query })
+}
+
+function showVersion(id: string): void {
+  if (id === versionId.value) return
+  versionId.value = id
+  activeId.value = null
+  ghost.value = null
+  syncAddress()
+  void loadCurrentComments()
+}
+
+/** C2: the newer current version's own comments (read only when that version is shown). */
+async function loadCurrentComments(): Promise<void> {
+  const id = agencyId.value
+  const v = versionId.value
+  currentComments.value = []
+  if (id === null || v === null || showingSentBack.value) return
+  try {
+    const got = (await editingApi.versionComments(id, v)).comments
+    if (versionId.value === v) currentComments.value = got
+  } catch {
+    currentComments.value = []
+  }
 }
 
 async function load(quiet = false): Promise<void> {
@@ -193,12 +254,27 @@ async function load(quiet = false): Promise<void> {
 
 function jump(c: EditingComment): void {
   activeId.value = c.id
-  if (!showingSentBack.value && sentBackId.value !== null) versionId.value = sentBackId.value
+  ghost.value = null
+  player.value?.seek(c.at_ms)
+}
+
+/** C2: an earlier version's comment: the version shown goes to that moment; its drawing shows as a ghost labelled with its version. */
+function jumpEarlier(c: EditingComment, number: number): void {
+  activeId.value = c.id
+  ghost.value =
+    c.drawing === null
+      ? null
+      : {
+          shapes: [...c.drawing.shapes],
+          atMs: c.at_ms,
+          label: t('app.editing.review.earlier.ghost', { v: number }),
+        }
   player.value?.seek(c.at_ms)
 }
 
 function replace(next: EditingComment): void {
   comments.value = comments.value.map((x) => (x.id === next.id ? next : x))
+  currentComments.value = currentComments.value.map((x) => (x.id === next.id ? next : x))
   const a = ad.value
   if (a !== null) a.comments = [...comments.value]
 }
@@ -430,7 +506,7 @@ onMounted(() => void load())
               :class="{ 'rv__version--on': v.id === versionId }"
               :aria-pressed="v.id === versionId"
               :data-test="`editor-revision-version-${v.number}`"
-              @click="versionId = v.id"
+              @click="showVersion(v.id)"
             >
               {{ t('app.editing.ads.versionName', { v: v.number }) }}
               <span class="rv__vtag">{{
@@ -458,6 +534,7 @@ onMounted(() => void load())
             tool="pen"
             color="red"
             :width="2"
+            :ghost="ghost"
             @time="(ms: number) => (nowMs = ms)"
             @paused="(p: boolean) => (paused = p)"
             @jump="jump"
@@ -513,7 +590,7 @@ onMounted(() => void load())
           </p>
           <CommentList
             v-model:filter="filter"
-            :comments="comments"
+            :comments="shownComments"
             :active-id="activeId"
             :busy-id="busyId"
             :agency-id="agencyId"
@@ -523,6 +600,12 @@ onMounted(() => void load())
             @remove="remove"
             @update="replace"
             @error="(key: string) => (opError = t(key))"
+          />
+          <EarlierComments
+            :agency-id="agencyId"
+            :version="earlierVersion"
+            :active-id="activeId"
+            @jump="jumpEarlier"
           />
         </aside>
       </div>

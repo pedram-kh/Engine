@@ -3767,6 +3767,11 @@
           "removeAsk": "Tneħħi din it-tweġiba?",
           "editLabel": "Editja t-tweġiba tiegħek",
           "closed": "It-tweġibiet huma magħluqa: ittellgħet verżjoni aktar ġdida ta’ dan ir-reklam."
+        },
+        "earlier": {
+          "title": "Kummenti minn V{v}: {count}, {done} lesti",
+          "hint": "Qari biss. Ikklikkja fuq wieħed biex tara l-mument tiegħu, u t-tpinġija mċajpra, fuq il-verżjoni murija.",
+          "ghost": "Tpinġija minn V{v}"
         }
       },
       "revisions": {

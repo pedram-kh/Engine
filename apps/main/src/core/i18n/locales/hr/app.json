@@ -3767,6 +3767,11 @@
           "removeAsk": "Ukloniti ovaj odgovor?",
           "editLabel": "Uredi odgovor",
           "closed": "Odgovori su zatvoreni: učitana je novija verzija ovog oglasa."
+        },
+        "earlier": {
+          "title": "Komentari na V{v}: {count}, riješeno {done}",
+          "hint": "Samo za čitanje. Klikni na komentar da vidiš njegov trenutak i izblijedjeli crtež na prikazanoj verziji.",
+          "ghost": "Crtež iz V{v}"
         }
       },
       "revisions": {

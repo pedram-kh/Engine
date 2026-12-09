@@ -42,6 +42,8 @@ const props = defineProps<{
   tool: EditingDrawingType
   color: EditingDrawingColor
   width: number
+  /** C2: an earlier version's drawing, shown faded at its moment with a label naming that version. */
+  ghost?: { shapes: readonly EditingDrawingShape[]; atMs: number; label: string } | null
 }>()
 const emit = defineEmits<{
   time: [ms: number]
@@ -88,6 +90,13 @@ const shownShapes = computed<EditingDrawingShape[]>(() => {
   }
   return out
 })
+
+const ghostShown = computed(
+  () =>
+    !props.drawMode &&
+    props.ghost != null &&
+    drawingShown(props.ghost.atMs, nowMs.value, paused.value),
+)
 
 async function load(): Promise<void> {
   url.value = null
@@ -312,6 +321,21 @@ defineExpose({ seek, pause, nowMs, paused })
         :width="width"
         @add="(s) => emit('add-shape', s)"
       />
+      <template v-if="ghostShown && ghost && url !== null && picture.width > 0">
+        <DrawingLayer
+          class="review-player__ghost"
+          :picture="picture"
+          :shapes="ghost.shapes"
+          :editable="false"
+          :tool="tool"
+          :color="color"
+          :width="width"
+          data-test="review-ghost"
+        />
+        <span class="review-player__ghost-label" data-test="review-ghost-label">{{
+          ghost.label
+        }}</span>
+      </template>
     </div>
 
     <div class="review-player__bar">
@@ -436,6 +460,23 @@ defineExpose({ seek, pause, nowMs, paused })
   height: 100%;
   object-fit: contain;
   display: block;
+}
+/* C2: an earlier version's drawing, faded, with its label at the picture's top left. */
+.review-player__ghost {
+  opacity: 0.5;
+  pointer-events: none;
+}
+.review-player__ghost-label {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: white; /* on the black letterbox and the picture */
+  background: rgba(0, 0, 0, 0.6);
+  border-radius: 999px;
+  padding: 2px 10px;
+  pointer-events: none;
 }
 .review-player__notice {
   color: white; /* on the black letterbox */

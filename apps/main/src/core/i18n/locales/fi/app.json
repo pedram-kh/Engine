@@ -3767,6 +3767,11 @@
           "removeAsk": "Poistetaanko tämä vastaus?",
           "editLabel": "Muokkaa vastaustasi",
           "closed": "Vastaukset on suljettu: tästä mainoksesta on ladattu uudempi versio."
+        },
+        "earlier": {
+          "title": "V{v}:n kommentit: {count}, valmiina {done}",
+          "hint": "Vain luku. Napsauta kommenttia nähdäksesi sen hetken ja haalistetun piirroksen näytetyssä versiossa.",
+          "ghost": "Piirros versiosta V{v}"
         }
       },
       "revisions": {

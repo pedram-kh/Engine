@@ -3767,6 +3767,11 @@
           "removeAsk": "Usunąć tę odpowiedź?",
           "editLabel": "Edytuj swoją odpowiedź",
           "closed": "Odpowiedzi są zamknięte: przesłano nowszą wersję tej reklamy."
+        },
+        "earlier": {
+          "title": "Komentarze do V{v}: {count}, zrobione: {done}",
+          "hint": "Tylko do odczytu. Kliknij komentarz, aby zobaczyć jego moment i bladą wersję rysunku na pokazanej wersji.",
+          "ghost": "Rysunek z V{v}"
         }
       },
       "revisions": {
