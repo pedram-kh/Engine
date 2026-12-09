@@ -67,6 +67,30 @@ describe('AgencyReviewPage', () => {
     Object.defineProperty(window, 'innerWidth', { configurable: true, value: 1024 })
   })
 
+  it('walk fix: ads are numbered by their place in the list from 1, whatever the hook position the API sends (from 0)', async () => {
+    const base = review()
+    vi.mocked(editingApi.review).mockResolvedValue({
+      ...base,
+      ads: base.ads.map((a, i) => ({ ...a, position: i })),
+    })
+    const { wrapper } = await open()
+    expect(wrapper.find('[data-test="review-ad-AD1"]').text()).toContain('Ad 1 · Hook A')
+    expect(wrapper.find('[data-test="review-ad-AD2"]').text()).toContain('Ad 2 · Hook B')
+    expect(wrapper.text()).not.toContain('Ad 0')
+  })
+
+  it('walk fix: a comment clicked before the video has loaded still moves the player there once it has', async () => {
+    const { wrapper } = await open()
+    const video = wrapper.find('[data-test="review-video"]').element as HTMLVideoElement
+    expect(video.readyState).toBe(0)
+    await wrapper.find('[data-test="review-comment-time-C2"]').trigger('click')
+    await flushPromises()
+    video.currentTime = 0
+    await wrapper.find('[data-test="review-video"]').trigger('loadedmetadata')
+    expect(video.currentTime).toBeCloseTo(9.1)
+    expect(wrapper.find('[data-test="review-time"]').text()).toContain('0:09.1')
+  })
+
   it('the ads side by side with their states; the first is shown with its player and its comments in time order', async () => {
     const { wrapper } = await open()
     expect(editingApi.review).toHaveBeenCalledWith('AGENCY', '01JOB00000000000000000000A')

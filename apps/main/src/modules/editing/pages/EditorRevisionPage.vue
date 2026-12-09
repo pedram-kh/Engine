@@ -138,8 +138,14 @@ function toReviewVersion(v: EditingAdVersion, current: boolean): EditingReviewVe
   }
 }
 
-function adLabel(a: { position: number; code: string | null }): string {
-  return t('app.editing.review.adLabel', { n: a.position, code: a.code ?? a.position })
+/** "Ad 2 · Hook B": the ad's place in the job's list, counted from 1 (the API's `position` is the hook's place in the script, from 0), as the upload page counts. */
+function adLabel(a: { id: string; code: string | null }): string {
+  const n = adNumber(a.id)
+  return t('app.editing.review.adLabel', { n, code: a.code ?? n })
+}
+
+function adNumber(id: string): number {
+  return (rev.value?.ads.findIndex((x) => x.id === id) ?? -1) + 1
 }
 
 /** Show an ad. A reload (`quiet`) keeps the version shown and the error line, so a refusal stays readable after the refresh. */
@@ -472,7 +478,7 @@ onMounted(() => void load())
             :key="`card-${pageAd.id}`"
             :agency-id="agencyId"
             :ad="pageAd"
-            :number="ad.position"
+            :number="adNumber(ad.id)"
             :hook="hookText(job?.script.content ?? null, pageAd, lang)"
             :spec="page.spec"
             :max-bytes="page.limits.max_bytes"

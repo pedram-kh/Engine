@@ -221,14 +221,14 @@ function closePlayer(): void {
             </header>
             <div class="dlv__ads">
               <div
-                v-for="ad in job.ads"
+                v-for="(ad, i) in job.ads"
                 :key="`${job.id}-${ad.position}`"
                 class="dlv__ad editing-surface--sunken"
                 :data-test="`deliverables-ad-${job.id}-${ad.position}`"
               >
                 <AdThumb
                   :url="ad.current_version?.thumbnail_url ?? null"
-                  :label="t('app.editing.ads.thumbLabel', { n: ad.position })"
+                  :label="t('app.editing.ads.thumbLabel', { n: i + 1 })"
                   :width="54"
                   :height="96"
                 />
@@ -251,7 +251,7 @@ function closePlayer(): void {
                       variant="text"
                       icon="mdi-play"
                       :aria-label="
-                        t('app.editing.ads.play', { n: ad.position, v: ad.current_version?.number })
+                        t('app.editing.ads.play', { n: i + 1, v: ad.current_version?.number })
                       "
                       :loading="busy === `play-${ad.current_version?.id}`"
                       :data-test="`deliverables-play-${ad.current_version?.id}`"
@@ -263,7 +263,7 @@ function closePlayer(): void {
                       icon="mdi-download"
                       :aria-label="
                         t('app.editing.ads.download', {
-                          n: ad.position,
+                          n: i + 1,
                           v: ad.current_version?.number,
                         })
                       "

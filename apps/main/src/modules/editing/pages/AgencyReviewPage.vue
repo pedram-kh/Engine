@@ -110,8 +110,10 @@ const hook = computed(() =>
 )
 const STATE_TONES: Record<string, AgencyStatusTone> = AD_STATE_TONES
 
+/** "Ad 2 · Hook B": the ad's place in the job's list, counted from 1 (the API's `position` is the hook's place in the script, from 0), as the upload page counts. */
 function adLabel(a: EditingReviewAd): string {
-  return t('app.editing.review.adLabel', { n: a.position, code: a.code ?? a.position })
+  const n = (review.value?.ads.findIndex((x) => x.id === a.id) ?? -1) + 1
+  return t('app.editing.review.adLabel', { n, code: a.code ?? n })
 }
 
 function showAd(a: EditingReviewAd): void {

@@ -93,6 +93,7 @@ async function load(): Promise<void> {
   url.value = null
   intrinsic.value = { w: 0, h: 0 }
   durationFromFile.value = null
+  pendingMs = null
   nowMs.value = 0
   paused.value = true
   emit('time', 0)
@@ -121,6 +122,12 @@ function onMeta(): void {
     durationFromFile.value = Math.round(el.duration * 1000)
   }
   el.playbackRate = speed.value
+  if (pendingMs !== null) {
+    el.currentTime = pendingMs / 1000
+    nowMs.value = pendingMs
+    emit('time', pendingMs)
+    pendingMs = null
+  }
 }
 
 function onLoadedData(): void {
@@ -153,12 +160,16 @@ function toggle(): void {
 }
 
 /** Pause and go to `ms` (a comment's moment, a step, the scrub bar). */
+/** A seek asked for before the file's metadata is in (a comment clicked while the video is still loading): applied in `onMeta`. */
+let pendingMs: number | null = null
+
 function seek(ms: number): void {
   const el = video.value
   const end = durationMs.value ?? Number.POSITIVE_INFINITY
   const target = Math.min(Math.max(0, ms), end)
   nowMs.value = target
   emit('time', target)
+  if (el === null || el.readyState < 1) pendingMs = target
   if (el === null) return
   el.pause()
   el.currentTime = target / 1000

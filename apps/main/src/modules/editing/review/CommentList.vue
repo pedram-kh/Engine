@@ -58,6 +58,17 @@ function saveEdit(c: EditingComment): void {
 function author(c: EditingComment): string {
   return c.author?.name ?? t('app.editing.thread.former')
 }
+
+/**
+ * Walk fix: a click anywhere on a comment (its text, its author, its "Drawing" label) jumps to its moment and shows its drawing, as
+ * the brief says; its own controls (the tick, Edit, Remove, the edit box) keep their job. The time chip stays the keyboard control.
+ */
+function onItemClick(e: MouseEvent, c: EditingComment): void {
+  if (editing.value === c.id) return
+  const target = e.target as HTMLElement | null
+  if (target?.closest('button, a, input, textarea, label, .v-selection-control') != null) return
+  emit('jump', c)
+}
 </script>
 
 <template>
@@ -102,6 +113,7 @@ function author(c: EditingComment): string {
       }"
       :data-test="`review-comment-${c.id}`"
       :data-done="c.done ? 'yes' : 'no'"
+      @click="(e: MouseEvent) => onItemClick(e, c)"
     >
       <div class="comment-list__row">
         <v-checkbox-btn
@@ -274,6 +286,7 @@ function author(c: EditingComment): string {
   margin: 8px 0;
 }
 .comment-list__item {
+  cursor: pointer;
   background: rgb(var(--v-theme-surface));
   border: 1px solid rgb(var(--v-theme-border-color));
   border-radius: 10px;

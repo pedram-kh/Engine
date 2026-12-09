@@ -120,6 +120,32 @@ describe('EditorRevisionPage', () => {
     expect(wrapper.find('[data-test="review-comment-C1"]').attributes('data-done')).toBe('yes')
   })
 
+  it('walk fix: clicking a comment anywhere (its text, its author) jumps there; the tick does not (control)', async () => {
+    const { wrapper } = await mountEditing(EditorRevisionPage, { path: PATH })
+    await wrapper.find('[data-test="review-comment-body-C2"]').trigger('click')
+    await flushPromises()
+    expect(wrapper.find('[data-test="review-comment-C2"]').classes()).toContain(
+      'comment-list__item--active',
+    )
+    expect(wrapper.find('[data-test="review-time"]').text()).toContain('0:09.1')
+    await wrapper.find('[data-test="review-comment-author-C1"]').trigger('click')
+    await flushPromises()
+    expect(wrapper.find('[data-test="review-comment-C1"]').classes()).toContain(
+      'comment-list__item--active',
+    )
+    vi.mocked(editingApi.tick).mockResolvedValue(
+      reviewComment({ id: 'C2', at_ms: 9_100, done: false }),
+    )
+    await wrapper.find('[data-test="review-tick-C2"] input').trigger('click')
+    await flushPromises()
+    expect(wrapper.find('[data-test="review-comment-C1"]').classes()).toContain(
+      'comment-list__item--active',
+    )
+    expect(wrapper.find('[data-test="review-comment-C2"]').classes()).not.toContain(
+      'comment-list__item--active',
+    )
+  })
+
   it('a reply is the editor’s own comment on the version sent back', async () => {
     vi.mocked(editingApi.addComment).mockResolvedValue({
       ...reviewComment({ id: 'C9', body: 'Done, shortened the intro.', mine: true }),
