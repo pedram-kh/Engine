@@ -54,7 +54,9 @@ final class Pl72WalkCleanupSeeder extends Seeder
         }
 
         DB::transaction(function (): void {
-            // PL-7.3: comments and decisions point at the versions and the rounds; they go first.
+            // PL-7.3: comments and decisions point at the versions and the rounds; they go first (replies before the comments they
+            // answer: `parent_id` restricts).
+            DB::table('editing_comments')->whereNotNull('parent_id')->delete();
             DB::table('editing_comments')->delete();
             DB::table('editing_ad_decisions')->delete();
             DB::table('editing_rounds')->delete();

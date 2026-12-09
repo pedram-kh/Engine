@@ -113,7 +113,12 @@ final class Pl73WalkSeeder extends Seeder
 
         // EMIL (Eli; submitted in the PL-7.2 walk): comments at several moments by two reviewers, two with a drawing.
         $emil = $this->current($eli, $base, $this->job($this->who($wave, 'emil')));
-        $this->comment($admin, $base, $emil[0], 2_000, 'The first second is dark: lift the exposure a little.', $this->rect('yellow', [0.08, 0.06], [0.92, 0.32]));
+        $dark = $this->comment($admin, $base, $emil[0], 2_000, 'The first second is dark: lift the exposure a little.', $this->rect('yellow', [0.08, 0.06], [0.92, 0.32]));
+        // PL-7.3 walk C1: replies from both sides under the first comment, four of them, so the thread folds past three.
+        $this->reply($eli, $base, $dark, 'The source clip is dark too. Is a lift of half a stop enough?');
+        $this->reply($admin, $base, $dark, 'Half a stop is fine. Keep the skin tones natural.');
+        $this->reply($eli, $base, $dark, 'Done in my next cut.');
+        $this->reply($max, $base, $dark, 'Thanks, Eli.');
         $this->comment($admin, $base, $emil[0], 7_500, 'Hold on the bag a moment longer here.', null);
         $this->comment($max, $base, $emil[0], 12_300, 'The logo should sit here, clear of the subtitles.', $this->arrow('red', [0.2, 0.8], [0.62, 0.55]));
         $this->comment($max, $base, $emil[1], 4_200, 'Subtitles run over the edge on this line.', null);
@@ -132,6 +137,9 @@ final class Pl73WalkSeeder extends Seeder
         $this->decide($admin, $base, $hana[1], 'changes', 'Make the logo bigger and keep it on screen to the end.');
         $this->decide($max, $base, $hana[2], 'changes', null);
         $this->request($edna, 'POST', "{$base}/comments/{$tick}/done");
+        // PL-7.3 walk C1: Edna asks under the logo comment while the round is open; Max answers.
+        $this->reply($edna, $base, $tick, 'Bigger as in the end card, or a little bigger than now?');
+        $this->reply($max, $base, $tick, 'As big as on the end card.');
 
         // DANA (Eli; V1 on ad 1 with hook A changed, from the PL-7.2 walk): V1 on ads 2 and 3, submitted; ads 2 and 3 approved, ad 1
         // sent back; V2 on ad 1 and resubmitted. Then hook C's words change: the approved ad 3 goes back to review with the reason.
@@ -264,6 +272,12 @@ final class Pl73WalkSeeder extends Seeder
         ]);
 
         return (string) $r['data']['id'];
+    }
+
+    /** PL-7.3 walk C1: a reply under a time-pinned comment, through the real route. */
+    private function reply(User $author, string $base, string $commentUlid, string $body): void
+    {
+        $this->request($author, 'POST', "{$base}/comments/{$commentUlid}/replies", ['body' => $body, 'request_id' => (string) Str::uuid()]);
     }
 
     /** @param  array{ad: string, version: string}  $ad */

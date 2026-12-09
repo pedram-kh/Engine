@@ -56,7 +56,8 @@ function pl73wJobs(): array
         $out[explode('@', (string) $job->email)[0]] = [
             'state' => (string) $job->state,
             'ads' => implode(',', array_map(static fn (object $a): string => $a->state.($a->changed_since_upload ? '*' : ''), $ads->all())),
-            'comments' => DB::table('editing_comments')->where('job_id', $job->id)->count(),
+            'comments' => DB::table('editing_comments')->where('job_id', $job->id)->whereNull('parent_id')->count(),
+            'replies' => DB::table('editing_comments')->where('job_id', $job->id)->whereNotNull('parent_id')->count(),
         ];
     }
     ksort($out);
@@ -88,15 +89,22 @@ it('seeds the review states: no comment, comments with drawings, changes request
     $this->seed(Pl73WalkSeeder::class);
 
     expect(pl73wJobs())->toBe([
-        'dana' => ['state' => 'in_review', 'ads' => 'in_review,approved,in_review*', 'comments' => 1],
-        'emil' => ['state' => 'in_review', 'ads' => 'in_review,in_review,in_review', 'comments' => 4],
-        'filip' => ['state' => 'in_review', 'ads' => 'in_review,in_review,in_review', 'comments' => 0],
-        'hana' => ['state' => 'changes_requested', 'ads' => 'approved,changes_requested,changes_requested', 'comments' => 2],
-        Pl73WalkSeeder::WANDA => ['state' => 'approved', 'ads' => 'approved,approved,approved', 'comments' => 0],
+        'dana' => ['state' => 'in_review', 'ads' => 'in_review,approved,in_review*', 'comments' => 1, 'replies' => 0],
+        'emil' => ['state' => 'in_review', 'ads' => 'in_review,in_review,in_review', 'comments' => 4, 'replies' => 4],
+        'filip' => ['state' => 'in_review', 'ads' => 'in_review,in_review,in_review', 'comments' => 0, 'replies' => 0],
+        'hana' => ['state' => 'changes_requested', 'ads' => 'approved,changes_requested,changes_requested', 'comments' => 2, 'replies' => 2],
+        Pl73WalkSeeder::WANDA => ['state' => 'approved', 'ads' => 'approved,approved,approved', 'comments' => 0, 'replies' => 0],
     ]);
     expect(DB::table('editing_comments')->whereNotNull('drawing')->count())->toBe(3)
         ->and(DB::table('editing_comments')->whereNotNull('done_at')->count())->toBe(1)
-        ->and(DB::table('editing_comments')->distinct()->count('author_user_id'))->toBe(2)
+        ->and(DB::table('editing_comments')->whereNull('parent_id')->distinct()->count('author_user_id'))->toBe(2)
+        // replies from both sides: the editors (Eli, Edna) and the reviewers (the admin, Max)
+        ->and(DB::table('editing_comments')->whereNotNull('parent_id')->distinct()->count('author_user_id'))->toBe(4)
+        // walk C2: Dana's ad 1 is at V2 and its V1 holds the comment (the folded "Comments from V1")
+        ->and(DB::table('editing_comments')->join('editing_ad_versions', 'editing_ad_versions.id', '=', 'editing_comments.ad_version_id')
+            ->whereNull('editing_comments.parent_id')->where('editing_ad_versions.number', 1)
+            ->whereIn('editing_ad_versions.ad_id', DB::table('editing_ads')->whereNotNull('current_version_id')
+                ->whereIn('current_version_id', DB::table('editing_ad_versions')->where('number', 2)->pluck('id'))->pluck('id'))->count())->toBeGreaterThan(0)
         ->and(DB::table('editing_rounds')->orderBy('state')->pluck('state')->all())->toBe(['open', 'resubmitted'])
         ->and(DB::table('waves')->where('name', Pl73WalkSeeder::WAVE_2)->count())->toBe(1);
 

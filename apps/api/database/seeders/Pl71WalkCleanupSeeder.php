@@ -56,7 +56,9 @@ final class Pl71WalkCleanupSeeder extends Seeder
             // The editors and Ava (the second admin): every account the PL-7.1 seeder made.
             $editors = DB::table('users')->whereIn('email', Pl71WalkSeeder::PEOPLE)->pluck('id')->all();
             DB::table('brand_editing_kit_files')->delete();
-            // PL-7.3: comments, decisions and rounds point at the versions, ads and jobs: they go first.
+            // PL-7.3: comments, decisions and rounds point at the versions, ads and jobs: they go first (replies before the comments
+            // they answer: `parent_id` restricts).
+            DB::table('editing_comments')->whereNotNull('parent_id')->delete();
             DB::table('editing_comments')->delete();
             DB::table('editing_ad_decisions')->delete();
             DB::table('editing_rounds')->delete();
