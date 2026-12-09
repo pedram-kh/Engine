@@ -1,5 +1,12 @@
 # PL-7 plan: video editing
 
+## RULING OF PEDRAM, 2026-12-09 (PL-7.3 Stage 2 prompt). It wins over every text below where they differ.
+
+- **Approved ad, hook words changed.** When the hook words of an **approved** ad change (the agency's "Send update" with a new approved
+  script version), the ad goes **back to review for the agency** (`in_review`, not to the editor). This replaces "approved ads stay
+  locked" for that one case only; against uploads and comments an approved ad stays locked. Confirms "changed from the plan" 2 of
+  `pl-7-3-review.md` (Stage 1).
+
 ## RULINGS OF PEDRAM, 2026-12-07 (PL-7.1 Stage 1 prompt). These close §11; where they differ from the text below, they win.
 
 - **R1.** All 28 recommendations of §11 are accepted as written, with the changes R2 to R7.

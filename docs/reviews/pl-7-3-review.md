@@ -1,5 +1,11 @@
 # PL-7.3 — review (Stage 1: backend for the review player and revision rounds)
 
+## RULING OF PEDRAM, 2026-12-09 (recorded at the start of Stage 2)
+
+When the hook words of an **approved** ad change, the ad goes back to review for the agency. It replaces "approved ads stay locked"
+for that one case. This confirms "Changed from the plan" item 2 below, which was left for Pedram to confirm or overrule. Also written
+at the top of `pl-7-plan.md`.
+
 Branch `pl`. Implementing agent: Claude Code. Prompt: "PL-7.3 STAGE 1: BACKEND FOR THE REVIEW PLAYER AND REVISION ROUNDS. ONE PUSH AT
 THE END." Start tip `62f7faae606a72544a73b39da216b92b9bae296d` (= `origin/pl`, `0 0`, clean). No earlier session of this prompt left
 commits or uncommitted work.
@@ -182,3 +188,23 @@ Break-reverts: `pl-7-3-break-reverts.md` (30 gates, 16 proof breaks; two proofs 
 
 Containers `pl73-pg16`, `pl73-pg17`, `pl73-pg18` (created this session); databases `pl73_boot` (all three) and `pl73_test` (PG16 and
 PG18). `pl73_mig_test` dropped. Their state at the end of the session is in the session report.
+
+---
+
+# PL-7.3 — Stage 2 (screens for the review player and revision rounds)
+
+Prompt: "PL-7.3 STAGE 2: SCREENS FOR THE REVIEW PLAYER AND REVISION ROUNDS. NO PUSH." Start tip
+`907850a612e755ef9dda8dc6474841b7c47d8d9b` (= `origin/pl`, `0 0`, clean); CI at that tip: run `48202332234`, success. No earlier
+session of this prompt left commits or uncommitted work. Ruling of 2026-12-09 recorded at the top of this file and of `pl-7-plan.md`.
+
+## Part 0: the runs Stage 1 left open (2026-12-09)
+
+| File                                | Database                                    | Result                     |
+| ----------------------------------- | ------------------------------------------- | -------------------------- |
+| `Pl73ReviewLockProofsTest`          | `pl73_test` on `pl73-pg17` (17.12, created) | 9 passed (166 assertions)  |
+| `Pl73/ReviewCommentsTest`           | `pl73_test` on `pl73-pg18` (18.7)           | 33 passed (958 assertions) |
+| `Pl73/ReviewDecisionsAndRoundsTest` | `pl73_test` on `pl73-pg18`                  | 17 passed (691 assertions) |
+| `Pl73/ReviewErasureAndAccessTest`   | `pl73_test` on `pl73-pg18`                  | 9 passed (324 assertions)  |
+| `Pl73/ReviewSchemaChecksTest`       | `pl73_test` on `pl73-pg18`                  | 3 passed (89 assertions)   |
+
+Each file run alone, `php -d memory_limit=1G vendor/bin/pest <file>`, `DB_*` set for that one command; `env | grep ^DB_` empty after.
