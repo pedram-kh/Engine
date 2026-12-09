@@ -78,6 +78,13 @@ const navItems = computed(() => {
       routeName: 'editor.pool',
       badge: counts.counts.value?.ready_to_edit ?? null,
     })
+    // PL-7.3: the editor's jobs sent back, with how many are open (`counts.changes_requested`).
+    items.push({
+      key: 'revisions',
+      icon: 'mdi-movie-edit-outline',
+      routeName: 'editor.revisions',
+      badge: counts.counts.value?.changes_requested ?? null,
+    })
     // PL-7.2 (Q21): the deliverables of the editor's own waves, read only (frame 05's "Monthly deliverables").
     items.push({
       key: 'deliverables',

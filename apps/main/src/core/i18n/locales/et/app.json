@@ -3267,7 +3267,8 @@
         "jobs": "Minu tööd",
         "pool": "Avatud tööd",
         "settings": "Seaded",
-        "deliverables": "Üleantavad tööd"
+        "deliverables": "Üleantavad tööd",
+        "revisions": "Parandused"
       },
       "notAvailable": {
         "title": "See leht pole saadaval",
@@ -3371,7 +3372,8 @@
         "missingBody": "See võidi anda teisele monteerijale või pole see enam avatud tööde hulgas.",
         "uploadAds": "Laadi üles valmis reklaamid",
         "adsUploaded": "{uploaded} reklaami {total}-st üles laaditud",
-        "giveBackGone": "Valmis reklaam on üles laaditud, seega seda tööd ei saa enam tagastada. Küsi juhilt, kas see tuleks anda kellelegi teisele."
+        "giveBackGone": "Valmis reklaam on üles laaditud, seega seda tööd ei saa enam tagastada. Küsi juhilt, kas see tuleks anda kellelegi teisele.",
+        "openRound": "Ava parandusvoor"
       },
       "spec": {
         "title": "Mida tarnida",
@@ -3750,6 +3752,28 @@
             "changes_requested": "Muudatusi küsis V{v} kohta {name}"
           }
         }
+      },
+      "revisions": {
+        "listSub": "Sinu tööd, mille agentuur tagasi saatis, ja need, mille saatsid uuesti.",
+        "listOpen": "Muudatusi palutud",
+        "listWaiting": "Uuesti saadetud, ootab ülevaatust",
+        "listEmpty": "Ühtegi sinu tööd pole tagasi saadetud.",
+        "backToList": "Tagasi parandustesse",
+        "round": "Voor {n}",
+        "title": "Parandusvoor {n} · {job}",
+        "openedBy": "Tagasi saatis {name}, {day}",
+        "openedScript": "Jälle ülevaatusel: stsenaarium muutus {day}",
+        "due": "Tähtaeg {day}",
+        "resubmit": "Saada uuesti · {fixed}/{of} parandatud",
+        "resubmitted": "Uuesti saadetud. Agentuur vaatab uued versioonid üle.",
+        "needFixes": "Laadi enne üles iga tagasi saadetud reklaami uus versioon ({fixed}/{of} tehtud).",
+        "notOpen": "See voor on suletud.",
+        "fixed": "Uus versioon üles laaditud",
+        "sentBack": "Tagasi saadetud",
+        "commentsOn": "Kommentaarid kuuluvad versioonile V{v}, mis saadeti tagasi. Lülitu sellele, et neid pildil näha.",
+        "approvedLocked": "Kinnitatud. See reklaam on lukus: uut versiooni ei saa.",
+        "noteFrom": "Märkus: {name}",
+        "replyClosed": "Vastused suletakse, kui uus versioon on üles laaditud."
       }
     }
   },

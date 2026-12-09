@@ -1,0 +1,707 @@
+<script setup lang="ts">
+/**
+ * PL-7.3 Stage 2 — the editor's revision round of one job (frame 06, `209:8644`). Three columns as the frame: the job's ads (the ones
+ * sent back marked "Changes", the approved ones "Approved" and locked), the player of the ad shown with its comment markers and
+ * drawings, and the feedback: the reviewer's note and the comments in time order, each with the editor's own "done" tick, plus a reply
+ * as a comment of the editor's own. Under the player, the upload of the next version for an ad sent back (the PL-7.2 uploader,
+ * `AdCard`). "Resubmit · n/m fixed" at the top, enabled once every ad sent back has a new version, with the reason beside it until then.
+ *
+ * Left out of frame 06: "Download comments (.xml for Premiere)" (not in PL-7.3) and the client's tag (PL-8). Time is `m:ss.t`.
+ * With `editing_enabled` off the editor shell draws one sentence instead of this page, so it makes no request (EditorLayout).
+ */
+import { computed, onMounted, ref, watch } from 'vue'
+import { useI18n } from 'vue-i18n'
+import { useRoute } from 'vue-router'
+import { useDisplay } from 'vuetify'
+import type {
+  EditingAdVersion,
+  EditingAdsPage,
+  EditingComment,
+  EditingJob,
+  EditingReviewVersion,
+  EditingRevisionAd,
+  EditingRevisions,
+} from '@catalyst/api-client'
+
+import { useAgencyStore } from '@/core/stores/useAgencyStore'
+import AgencyStatusPill from '@/modules/agency/components/AgencyStatusPill.vue'
+import type { AgencyStatusTone } from '@/modules/agency/status/agencyStatusTones'
+import AdCard from '@/modules/editing/components/AdCard.vue'
+import { editingApi } from '@/modules/editing/api/editing.api'
+import { editingErrorCode, editingErrorKey } from '@/modules/editing/editingErrors'
+import { AD_STATE_TONES, hookText } from '@/modules/editing/adView'
+import { formatDay, scriptLanguages } from '@/modules/editing/jobView'
+import CommentComposer from '@/modules/editing/review/CommentComposer.vue'
+import CommentList from '@/modules/editing/review/CommentList.vue'
+import ReviewPlayer from '@/modules/editing/review/ReviewPlayer.vue'
+import type { CommentFilter } from '@/modules/editing/review/reviewMath'
+import '@/modules/editing/editing.css'
+
+const { t, locale } = useI18n()
+const route = useRoute()
+const agencyStore = useAgencyStore()
+const display = useDisplay()
+
+const jobId = computed(() => String(route.params.jobUlid ?? ''))
+const agencyId = computed(() => agencyStore.currentAgencyId)
+
+const rev = ref<EditingRevisions | null>(null)
+const page = ref<EditingAdsPage | null>(null)
+const job = ref<EditingJob | null>(null)
+const state = ref<'loading' | 'ready' | 'error' | 'missing'>('loading')
+
+const adId = ref<string | null>(null)
+const versionId = ref<string | null>(null)
+const comments = ref<EditingComment[]>([])
+const filter = ref<CommentFilter>('all')
+const activeId = ref<string | null>(null)
+const busyId = ref<string | null>(null)
+const opError = ref<string | null>(null)
+const nowMs = ref(0)
+const paused = ref(true)
+const resubmitting = ref(false)
+const resubmitted = ref(false)
+const uploading = ref(false)
+
+const player = ref<InstanceType<typeof ReviewPlayer> | null>(null)
+const STATE_TONES: Record<string, AgencyStatusTone> = AD_STATE_TONES
+
+const ad = computed<EditingRevisionAd | null>(
+  () =>
+    rev.value?.ads.find((a) => a.id === adId.value) ??
+    rev.value?.ads.find((a) => a.in_round) ??
+    rev.value?.ads[0] ??
+    null,
+)
+const pageAd = computed(() => page.value?.ads.find((a) => a.id === ad.value?.id) ?? null)
+const sentBackId = computed(() => ad.value?.sent_back_version?.id ?? null)
+/** The versions the switch offers: the one sent back and, once uploaded, the newer current one. */
+const switchVersions = computed(() => {
+  const a = ad.value
+  if (a === null) return []
+  const out: Array<{ id: string; number: number; sentBack: boolean; current: boolean }> = []
+  if (a.sent_back_version !== null)
+    out.push({
+      ...a.sent_back_version,
+      sentBack: true,
+      current: a.sent_back_version.id === a.current_version?.id,
+    })
+  if (a.current_version !== null && a.current_version.id !== a.sent_back_version?.id)
+    out.push({ ...a.current_version, sentBack: false, current: true })
+  return out
+})
+const showingSentBack = computed(
+  () => versionId.value !== null && versionId.value === sentBackId.value,
+)
+const playerVersion = computed<EditingReviewVersion | null>(() => {
+  const v = pageAd.value?.versions.find((x) => x.id === versionId.value) ?? null
+  return v === null ? null : toReviewVersion(v, v.id === pageAd.value?.current_version)
+})
+/** The comments are the sent-back version's: on another version the markers would point at the wrong moments. */
+const playerComments = computed(() => (showingSentBack.value ? comments.value : []))
+const canReply = computed(
+  () =>
+    rev.value?.job.state === 'changes_requested' &&
+    ad.value !== null &&
+    ad.value.in_round &&
+    showingSentBack.value &&
+    ad.value.sent_back_version?.id === ad.value.current_version?.id,
+)
+const canUploadHere = computed(
+  () => rev.value !== null && rev.value.can.upload && ad.value !== null && ad.value.in_round,
+)
+const lang = computed(() => {
+  const c = job.value?.script.content
+  return c === undefined ? 'en' : (scriptLanguages(c).find((l) => l !== 'en') ?? 'en')
+})
+const resubmitWhy = computed(() => {
+  const r = rev.value
+  if (r === null || r.can.resubmit || resubmitted.value) return null
+  if (r.job.state !== 'changes_requested') return t('app.editing.revisions.notOpen')
+  if (uploading.value) return t('app.editing.ads.submitUploading')
+  return t('app.editing.revisions.needFixes', { fixed: r.fixed.fixed, of: r.fixed.of })
+})
+
+function toReviewVersion(v: EditingAdVersion, current: boolean): EditingReviewVersion {
+  return {
+    id: v.id,
+    number: v.number,
+    current,
+    uploaded_at: v.uploaded_at,
+    uploaded_by: v.uploaded_by,
+    duration_ms: v.reported.duration_ms,
+    width: v.reported.width,
+    height: v.reported.height,
+    container: v.container,
+    comment_count: 0,
+    thumbnail_url: v.thumbnail_url ?? null,
+  }
+}
+
+function adLabel(a: { position: number; code: string | null }): string {
+  return t('app.editing.review.adLabel', { n: a.position, code: a.code ?? a.position })
+}
+
+/** Show an ad. A reload (`quiet`) keeps the version shown and the error line, so a refusal stays readable after the refresh. */
+function showAd(a: EditingRevisionAd, quiet = false): void {
+  const same = adId.value === a.id
+  adId.value = a.id
+  const keepVersion =
+    quiet &&
+    same &&
+    [a.sent_back_version?.id, a.current_version?.id].includes(versionId.value ?? '')
+  if (!keepVersion) versionId.value = a.sent_back_version?.id ?? a.current_version?.id ?? null
+  comments.value = [...a.comments]
+  if (quiet) return
+  activeId.value = null
+  opError.value = null
+}
+
+async function load(quiet = false): Promise<void> {
+  const id = agencyId.value
+  if (id === null || jobId.value === '') return
+  if (!quiet) state.value = 'loading'
+  try {
+    const [r, p, j] = await Promise.all([
+      editingApi.revisions(id, jobId.value),
+      editingApi.ads(id, jobId.value),
+      job.value?.id === jobId.value ? Promise.resolve(job.value) : editingApi.job(id, jobId.value),
+    ])
+    rev.value = r
+    page.value = p
+    job.value = j
+    state.value = 'ready'
+    const keep = r.ads.find((a) => a.id === adId.value)
+    const next = keep ?? r.ads.find((a) => a.in_round) ?? r.ads[0]
+    if (next !== undefined) showAd(next, quiet)
+  } catch (e) {
+    if (!quiet) state.value = editingErrorCode(e) === 'not_found' ? 'missing' : 'error'
+  }
+}
+
+function jump(c: EditingComment): void {
+  activeId.value = c.id
+  if (!showingSentBack.value && sentBackId.value !== null) versionId.value = sentBackId.value
+  player.value?.seek(c.at_ms)
+}
+
+function replace(next: EditingComment): void {
+  comments.value = comments.value.map((x) => (x.id === next.id ? next : x))
+  const a = ad.value
+  if (a !== null) a.comments = [...comments.value]
+}
+
+async function tick(c: EditingComment, done: boolean): Promise<void> {
+  const id = agencyId.value
+  if (id === null) return
+  busyId.value = c.id
+  opError.value = null
+  try {
+    replace(await editingApi.tick(id, c.id, done))
+  } catch (e) {
+    opError.value = t(editingErrorKey(e))
+  } finally {
+    busyId.value = null
+  }
+}
+
+async function edit(c: EditingComment, body: string): Promise<void> {
+  const id = agencyId.value
+  if (id === null) return
+  busyId.value = c.id
+  opError.value = null
+  try {
+    replace(await editingApi.editComment(id, c.id, { body, drawing: c.drawing }))
+  } catch (e) {
+    opError.value = t(editingErrorKey(e))
+  } finally {
+    busyId.value = null
+  }
+}
+
+async function remove(c: EditingComment): Promise<void> {
+  const id = agencyId.value
+  if (id === null) return
+  busyId.value = c.id
+  opError.value = null
+  try {
+    await editingApi.removeComment(id, c.id)
+    replace({ ...c, removed: true, body: null, drawing: null })
+  } catch (e) {
+    opError.value = t(editingErrorKey(e))
+  } finally {
+    busyId.value = null
+  }
+}
+
+function onSent(c: EditingComment): void {
+  if (!comments.value.some((x) => x.id === c.id)) comments.value = [...comments.value, c]
+  const a = ad.value
+  if (a !== null) a.comments = [...comments.value]
+  activeId.value = c.id
+}
+
+async function resubmit(): Promise<void> {
+  const id = agencyId.value
+  if (id === null || rev.value === null) return
+  resubmitting.value = true
+  opError.value = null
+  try {
+    rev.value = await editingApi.resubmit(id, rev.value.job.id)
+    resubmitted.value = true
+    void load(true)
+  } catch (e) {
+    opError.value = t(editingErrorKey(e))
+    void load(true)
+  } finally {
+    resubmitting.value = false
+  }
+}
+
+watch(jobId, () => void load())
+onMounted(() => void load())
+</script>
+
+<template>
+  <div class="rv" data-test="editor-revision-page">
+    <v-skeleton-loader v-if="state === 'loading'" type="heading, image, paragraph" />
+    <div
+      v-else-if="state === 'missing'"
+      class="rv__missing"
+      role="status"
+      data-test="editor-revision-missing"
+    >
+      <p class="text-h6 mb-1">{{ t('app.editing.job.missingTitle') }}</p>
+      <p class="text-body-2 text-medium-emphasis">{{ t('app.editing.job.missingBody') }}</p>
+      <v-btn :to="{ name: 'editor.revisions' }" variant="outlined" class="text-none">{{
+        t('app.editing.revisions.backToList')
+      }}</v-btn>
+    </div>
+    <div
+      v-else-if="state === 'error'"
+      class="rv__missing"
+      role="alert"
+      data-test="editor-revision-error"
+    >
+      <p class="text-body-2">{{ t('app.editing.errors.load') }}</p>
+      <v-btn variant="outlined" class="text-none" @click="load()">{{
+        t('app.editing.tryAgain')
+      }}</v-btn>
+    </div>
+
+    <template v-else-if="rev && page && agencyId">
+      <nav class="rv__crumbs" :aria-label="t('app.editing.job.breadcrumb')">
+        <router-link :to="{ name: 'editor.revisions' }">{{
+          t('app.editing.nav.revisions')
+        }}</router-link>
+        <v-icon icon="mdi-chevron-right" size="12" />
+        <span>{{ job?.wave?.name }}</span>
+        <v-icon icon="mdi-chevron-right" size="12" />
+        <span aria-current="page">{{
+          t('app.editing.revisions.round', { n: rev.job.round })
+        }}</span>
+      </nav>
+
+      <header class="rv__head">
+        <div class="rv__titles">
+          <h1 class="rv__h1" data-test="editor-revision-title">
+            {{
+              t('app.editing.revisions.title', {
+                n: rev.job.round,
+                job: t('app.editing.jobs.jobName', {
+                  creator: rev.job.creator.name ?? t('app.editing.creatorGone'),
+                  number: rev.job.script_number,
+                }),
+              })
+            }}
+          </h1>
+          <p class="rv__sub editing-text-secondary">
+            <template v-if="rev.round">
+              {{
+                t(
+                  rev.round.reason === 'script_changed'
+                    ? 'app.editing.revisions.openedScript'
+                    : 'app.editing.revisions.openedBy',
+                  {
+                    name: rev.round.opened_by?.name ?? t('app.editing.thread.former'),
+                    day: formatDay(rev.round.opened_at.slice(0, 10), locale) ?? '',
+                  },
+                )
+              }}
+            </template>
+            <span v-if="job?.due_on">
+              · {{ t('app.editing.revisions.due', { day: formatDay(job.due_on, locale) }) }}</span
+            >
+          </p>
+        </div>
+        <div class="rv__resubmit">
+          <v-btn
+            color="primary"
+            class="text-none"
+            prepend-icon="mdi-send-outline"
+            :disabled="!rev.can.resubmit || resubmitting || uploading"
+            :loading="resubmitting"
+            data-test="editor-revision-resubmit"
+            @click="resubmit"
+          >
+            {{ t('app.editing.revisions.resubmit', { fixed: rev.fixed.fixed, of: rev.fixed.of }) }}
+          </v-btn>
+          <p
+            v-if="resubmitWhy"
+            class="rv__why editing-text-tertiary"
+            data-test="editor-revision-resubmit-why"
+          >
+            {{ resubmitWhy }}
+          </p>
+        </div>
+      </header>
+
+      <p
+        v-if="resubmitted"
+        class="rv__alert rv__alert--ok"
+        role="status"
+        data-test="editor-revision-resubmitted"
+      >
+        <v-icon icon="mdi-check-circle-outline" size="18" class="mr-1" />{{
+          t('app.editing.revisions.resubmitted')
+        }}
+      </p>
+      <p
+        v-if="opError"
+        class="rv__alert rv__alert--error"
+        role="alert"
+        data-test="editor-revision-op-error"
+      >
+        {{ opError }}
+      </p>
+
+      <div class="rv__grid">
+        <nav
+          class="rv__ads editing-surface"
+          :aria-label="t('app.editing.review.ads')"
+          data-test="editor-revision-ads"
+        >
+          <button
+            v-for="a in rev.ads"
+            :key="a.id"
+            type="button"
+            class="rv__ad"
+            :class="{ 'rv__ad--on': ad?.id === a.id }"
+            :aria-current="ad?.id === a.id ? 'true' : undefined"
+            :data-test="`editor-revision-ad-${a.id}`"
+            :data-state="a.state"
+            @click="showAd(a)"
+          >
+            <span class="rv__adname">{{ adLabel(a) }}</span>
+            <span class="rv__admeta editing-text-tertiary">
+              {{
+                a.current_version
+                  ? t('app.editing.deliverables.current', { v: a.current_version.number })
+                  : t('app.editing.ads.noFile')
+              }}
+              <template v-if="a.in_round && a.fixed">
+                · {{ t('app.editing.revisions.fixed') }}</template
+              >
+            </span>
+            <AgencyStatusPill
+              :tone="STATE_TONES[a.state] ?? 'neutral'"
+              :label="t(`app.editing.ads.state.${a.state}`)"
+            />
+            <v-icon v-if="a.state === 'approved'" icon="mdi-lock-outline" size="14" />
+          </button>
+        </nav>
+
+        <section v-if="ad" class="rv__player">
+          <div
+            class="rv__versions"
+            role="group"
+            :aria-label="t('app.editing.review.versions.label')"
+          >
+            <button
+              v-for="v in switchVersions"
+              :key="v.id"
+              type="button"
+              class="rv__version"
+              :class="{ 'rv__version--on': v.id === versionId }"
+              :aria-pressed="v.id === versionId"
+              :data-test="`editor-revision-version-${v.number}`"
+              @click="versionId = v.id"
+            >
+              {{ t('app.editing.ads.versionName', { v: v.number }) }}
+              <span class="rv__vtag">{{
+                v.sentBack
+                  ? t('app.editing.revisions.sentBack')
+                  : t('app.editing.review.versions.current')
+              }}</span>
+            </button>
+          </div>
+          <p
+            v-if="!showingSentBack && ad.sent_back_version"
+            class="rv__alert"
+            role="status"
+            data-test="editor-revision-new-version-note"
+          >
+            {{ t('app.editing.revisions.commentsOn', { v: ad.sent_back_version.number }) }}
+          </p>
+          <ReviewPlayer
+            ref="player"
+            :agency-id="agencyId"
+            :version="playerVersion"
+            :comments="playerComments"
+            :draw-mode="false"
+            :draft="[]"
+            tool="pen"
+            color="red"
+            :width="2"
+            @time="(ms: number) => (nowMs = ms)"
+            @paused="(p: boolean) => (paused = p)"
+            @jump="jump"
+          />
+
+          <p
+            v-if="ad.state === 'approved'"
+            class="rv__alert rv__alert--ok"
+            data-test="editor-revision-approved-locked"
+          >
+            <v-icon icon="mdi-lock-outline" size="16" class="mr-1" />{{
+              t('app.editing.revisions.approvedLocked')
+            }}
+          </p>
+          <AdCard
+            v-else-if="canUploadHere && pageAd && page"
+            :key="`card-${pageAd.id}`"
+            :agency-id="agencyId"
+            :ad="pageAd"
+            :number="ad.position"
+            :hook="hookText(job?.script.content ?? null, pageAd, lang)"
+            :spec="page.spec"
+            :max-bytes="page.limits.max_bytes"
+            :can-upload="true"
+            @busy="(on: boolean) => (uploading = on)"
+            @changed="load(true)"
+          />
+        </section>
+
+        <aside v-if="ad" class="rv__feedback">
+          <div v-if="ad.note" class="rv__note" data-test="editor-revision-note">
+            <span class="rv__notewho">{{
+              t('app.editing.revisions.noteFrom', {
+                name: ad.decided_by?.name ?? t('app.editing.thread.former'),
+              })
+            }}</span>
+            <p class="rv__notebody">{{ ad.note }}</p>
+          </div>
+          <CommentComposer
+            v-if="canReply && sentBackId"
+            :agency-id="agencyId"
+            :version-id="sentBackId"
+            :at-ms="nowMs"
+            :paused="paused"
+            :shapes="[]"
+            :can-draw="false"
+            @sent="onSent"
+          />
+          <p
+            v-else-if="ad.in_round && !display.smAndDown.value"
+            class="rv__hint editing-text-tertiary"
+            data-test="editor-revision-reply-closed"
+          >
+            {{ t('app.editing.revisions.replyClosed') }}
+          </p>
+          <CommentList
+            v-model:filter="filter"
+            :comments="comments"
+            :active-id="activeId"
+            :busy-id="busyId"
+            @jump="jump"
+            @tick="tick"
+            @edit="edit"
+            @remove="remove"
+          />
+        </aside>
+      </div>
+    </template>
+  </div>
+</template>
+
+<style scoped>
+.rv {
+  padding: 24px 32px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.rv__missing {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-start;
+}
+.rv__crumbs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: rgb(var(--v-theme-text-tertiary));
+}
+.rv__crumbs a {
+  color: inherit;
+}
+.rv__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.rv__h1 {
+  font-size: 22px;
+  font-weight: 600;
+  margin: 0;
+}
+.rv__sub {
+  font-size: 13px;
+  margin: 4px 0 0;
+}
+.rv__resubmit {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  max-width: 340px;
+}
+.rv__why {
+  font-size: 12px;
+  margin: 0;
+  text-align: right;
+}
+.rv__alert {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  background: rgba(var(--v-theme-warning), 0.12);
+}
+.rv__alert--ok {
+  background: rgba(var(--v-theme-success), 0.12);
+}
+.rv__alert--error {
+  background: rgba(var(--v-theme-error), 0.12);
+  color: rgb(var(--v-theme-error));
+}
+.rv__grid {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr) 380px;
+  gap: 20px;
+  align-items: start;
+}
+.rv__ads {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px;
+}
+.rv__ad {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: none;
+  cursor: pointer;
+}
+.rv__ad--on {
+  border-color: rgb(var(--v-theme-primary));
+  background: rgba(var(--v-theme-primary), 0.06);
+}
+.rv__adname {
+  font-size: 13px;
+  font-weight: 500;
+  width: 100%;
+}
+.rv__admeta {
+  font-size: 12px;
+}
+.rv__player {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.rv__versions {
+  display: inline-flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.rv__version {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgb(var(--v-theme-border-color));
+  background: rgb(var(--v-theme-surface));
+  cursor: pointer;
+}
+.rv__version--on {
+  background: rgb(var(--v-theme-primary));
+  border-color: rgb(var(--v-theme-primary));
+  color: rgb(var(--v-theme-on-primary));
+}
+.rv__vtag {
+  font-weight: 400;
+  opacity: 0.8;
+}
+.rv__feedback {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+.rv__note {
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: rgba(var(--v-theme-warning), 0.12);
+  border: 1px solid rgba(var(--v-theme-warning), 0.4);
+}
+.rv__notewho {
+  font-size: 12px;
+  font-weight: 600;
+}
+.rv__notebody {
+  margin: 4px 0 0;
+  font-size: 13px;
+  white-space: pre-wrap;
+}
+.rv__hint {
+  font-size: 12px;
+  margin: 0;
+}
+@media (max-width: 1279px) {
+  .rv__grid {
+    grid-template-columns: 260px minmax(0, 1fr);
+  }
+  .rv__feedback {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 767px) {
+  .rv {
+    padding: 16px;
+  }
+  .rv__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .rv__resubmit {
+    align-items: flex-start;
+  }
+  .rv__why {
+    text-align: left;
+  }
+}
+</style>

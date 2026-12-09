@@ -371,4 +371,17 @@ describe('EditorJobPage', () => {
       "This browser can't play this clip. Download it to watch.",
     )
   })
+
+  it('PL-7.3: a job sent back links to its revision round; a job in editing has no such link (control)', async () => {
+    vi.mocked(editingApi.job).mockResolvedValue(jobPage({ state: 'changes_requested' }))
+    const { wrapper } = await mountEditing(EditorJobPage, { path: PATH })
+    expect(wrapper.find('[data-test="editor-job-revisions"]').attributes('href')).toBe(
+      `/editor/jobs/${jobPage().id}/revisions`,
+    )
+    wrapper.unmount()
+    vi.mocked(editingApi.job).mockResolvedValue(jobPage({ state: 'editing' }))
+    const again = await mountEditing(EditorJobPage, { path: PATH })
+    expect(again.wrapper.find('[data-test="editor-job-revisions"]').exists()).toBe(false)
+    expect(again.wrapper.find('[data-test="editor-job-upload"]').exists()).toBe(true)
+  })
 })

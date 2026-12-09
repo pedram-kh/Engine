@@ -3267,7 +3267,8 @@
         "jobs": "I miei lavori",
         "pool": "Pool aperto",
         "settings": "Impostazioni",
-        "deliverables": "Consegne"
+        "deliverables": "Consegne",
+        "revisions": "Revisioni"
       },
       "notAvailable": {
         "title": "Questa pagina non è disponibile",
@@ -3371,7 +3372,8 @@
         "missingBody": "Potrebbe essere stato dato a un altro editor, oppure non è più nel pool.",
         "uploadAds": "Carica gli annunci finali",
         "adsUploaded": "{uploaded} annunci su {total} caricati",
-        "giveBackGone": "È stato caricato un annuncio finale, quindi questo lavoro non può più essere restituito. Chiedi a un manager se deve passare a qualcun altro."
+        "giveBackGone": "È stato caricato un annuncio finale, quindi questo lavoro non può più essere restituito. Chiedi a un manager se deve passare a qualcun altro.",
+        "openRound": "Apri il giro di revisione"
       },
       "spec": {
         "title": "Cosa consegnare",
@@ -3750,6 +3752,28 @@
             "changes_requested": "Modifiche chieste su V{v} da {name}"
           }
         }
+      },
+      "revisions": {
+        "listSub": "I tuoi lavori rimandati dall’agenzia e quelli che hai inviato di nuovo.",
+        "listOpen": "Modifiche richieste",
+        "listWaiting": "Inviato di nuovo, in attesa di revisione",
+        "listEmpty": "Nessun tuo lavoro è stato rimandato.",
+        "backToList": "Torna alle revisioni",
+        "round": "Giro {n}",
+        "title": "Giro di revisione {n} · {job}",
+        "openedBy": "Rimandato da {name} il {day}",
+        "openedScript": "Di nuovo in revisione: lo script è cambiato il {day}",
+        "due": "Scadenza {day}",
+        "resubmit": "Invia di nuovo · {fixed}/{of} corretti",
+        "resubmitted": "Inviato di nuovo. L’agenzia rivede le nuove versioni.",
+        "needFixes": "Carica prima una nuova versione di ogni annuncio rimandato ({fixed} di {of} fatti).",
+        "notOpen": "Questo giro è chiuso.",
+        "fixed": "Nuova versione caricata",
+        "sentBack": "Rimandato",
+        "commentsOn": "I commenti sono sulla V{v}, la versione rimandata. Passa a quella per vederli sull’immagine.",
+        "approvedLocked": "Approvato. Questo annuncio è bloccato: nessuna nuova versione.",
+        "noteFrom": "Nota di {name}",
+        "replyClosed": "Le risposte si chiudono quando viene caricata una nuova versione."
       }
     }
   },

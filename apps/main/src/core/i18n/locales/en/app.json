@@ -3267,7 +3267,8 @@
         "jobs": "My jobs",
         "pool": "Open pool",
         "settings": "Settings",
-        "deliverables": "Deliverables"
+        "deliverables": "Deliverables",
+        "revisions": "Revisions"
       },
       "notAvailable": {
         "title": "This page is not available",
@@ -3371,7 +3372,8 @@
         "missingBody": "It may have been given to another editor, or it is no longer in the pool.",
         "uploadAds": "Upload final ads",
         "adsUploaded": "{uploaded} of {total} ads uploaded",
-        "giveBackGone": "A final ad is uploaded, so this job can no longer be given back. Ask a manager if it should move to someone else."
+        "giveBackGone": "A final ad is uploaded, so this job can no longer be given back. Ask a manager if it should move to someone else.",
+        "openRound": "Open the revision round"
       },
       "spec": {
         "title": "What to deliver",
@@ -3750,6 +3752,28 @@
           }
         },
         "openScript": "Review ads · Script {n}"
+      },
+      "revisions": {
+        "listSub": "Your jobs the agency sent back, and the ones you resubmitted.",
+        "listOpen": "Changes requested",
+        "listWaiting": "Resubmitted, waiting for review",
+        "listEmpty": "No job of yours has been sent back.",
+        "backToList": "Back to revisions",
+        "round": "Round {n}",
+        "title": "Revision round {n} · {job}",
+        "openedBy": "Sent back by {name} on {day}",
+        "openedScript": "Back in review: the script changed on {day}",
+        "due": "Due {day}",
+        "resubmit": "Resubmit · {fixed}/{of} fixed",
+        "resubmitted": "Resubmitted. The agency reviews the new versions.",
+        "needFixes": "Upload a new version of every ad sent back first ({fixed} of {of} done).",
+        "notOpen": "This round is closed.",
+        "fixed": "New version uploaded",
+        "sentBack": "Sent back",
+        "commentsOn": "The comments are on V{v}, the version that was sent back. Switch to it to see them on the picture.",
+        "approvedLocked": "Approved. This ad is locked: no new version.",
+        "noteFrom": "Note from {name}",
+        "replyClosed": "Replies close once a new version is uploaded."
       }
     }
   },

@@ -3267,7 +3267,8 @@
         "jobs": "Moje zlecenia",
         "pool": "Otwarta pula",
         "settings": "Ustawienia",
-        "deliverables": "Materiały do oddania"
+        "deliverables": "Materiały do oddania",
+        "revisions": "Poprawki"
       },
       "notAvailable": {
         "title": "Ta strona jest niedostępna",
@@ -3371,7 +3372,8 @@
         "missingBody": "Mogło zostać przekazane innemu montażyście albo nie ma go już w puli.",
         "uploadAds": "Prześlij gotowe reklamy",
         "adsUploaded": "Przesłano {uploaded} z {total} reklam",
-        "giveBackGone": "Gotowa reklama została przesłana, więc nie można już oddać tego zlecenia. Zapytaj menedżera, czy ma trafić do kogoś innego."
+        "giveBackGone": "Gotowa reklama została przesłana, więc nie można już oddać tego zlecenia. Zapytaj menedżera, czy ma trafić do kogoś innego.",
+        "openRound": "Otwórz rundę poprawek"
       },
       "spec": {
         "title": "Co dostarczyć",
@@ -3750,6 +3752,28 @@
             "changes_requested": "Zmiany do V{v} zlecone przez {name}"
           }
         }
+      },
+      "revisions": {
+        "listSub": "Twoje zlecenia odesłane przez agencję i te, które wysłałeś ponownie.",
+        "listOpen": "Poproszono o zmiany",
+        "listWaiting": "Wysłane ponownie, czeka na ocenę",
+        "listEmpty": "Żadne Twoje zlecenie nie zostało odesłane.",
+        "backToList": "Wróć do poprawek",
+        "round": "Runda {n}",
+        "title": "Runda poprawek {n} · {job}",
+        "openedBy": "Odesłane przez {name} dnia {day}",
+        "openedScript": "Znów w ocenie: scenariusz zmienił się {day}",
+        "due": "Termin {day}",
+        "resubmit": "Wyślij ponownie · {fixed}/{of} poprawione",
+        "resubmitted": "Wysłano ponownie. Agencja ocenia nowe wersje.",
+        "needFixes": "Najpierw prześlij nową wersję każdej odesłanej reklamy ({fixed} z {of} gotowe).",
+        "notOpen": "Ta runda jest zamknięta.",
+        "fixed": "Przesłano nową wersję",
+        "sentBack": "Odesłana",
+        "commentsOn": "Komentarze dotyczą V{v}, wersji odesłanej. Przełącz się na nią, aby zobaczyć je na obrazie.",
+        "approvedLocked": "Zatwierdzona. Ta reklama jest zablokowana: bez nowej wersji.",
+        "noteFrom": "Notatka od {name}",
+        "replyClosed": "Odpowiedzi zamykają się po przesłaniu nowej wersji."
       }
     }
   },

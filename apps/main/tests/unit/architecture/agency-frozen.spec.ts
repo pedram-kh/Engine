@@ -116,8 +116,9 @@ const FROZEN_AGENCY_FILES: ReadonlyArray<readonly [string, string]> = [
     // imported from here alone; it is a new file, so AgencyLayout and the agency baseline walk are untouched.
     'apps/main/src/modules/agency/layouts/EditorLayout.vue',
     // Re-pinned the same day: the menu starts closed on a phone (browser pass at 390). Re-pinned in PL-7.2 Stage 2: the menu gains
-    // Deliverables (flag on only); the editor shell only, AgencyLayout untouched.
-    '455ebd9aadad52ac76891b56adac7bee72cdef1a13cb26c4df69e5213708f7c2',
+    // Deliverables (flag on only); the editor shell only, AgencyLayout untouched. Re-pinned in PL-7.3 Stage 2: the menu gains
+    // Revisions with its open count (flag on only); again the editor shell only.
+    '71a0f48a8b1628a788cba3348e13be8052f255629f78ddec48a0ed5a95585473',
   ],
   [
     'apps/main/src/modules/agency/status/agencyBrandTone.ts',

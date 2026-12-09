@@ -85,7 +85,8 @@ describe('no workspace: every signed-in address (walk fix A1)', () => {
     // PL-7.2: 37 agency routes (waves.deliverables) and 9 editor routes (editor.job.upload, editor.deliverables).
     // PL-7.3: 38 agency routes (waves.editing.review).
     expect(SHELLS.filter((r) => r.meta?.layout === 'agency').length).toBe(38)
-    expect(SHELLS.filter((r) => r.meta?.layout === 'editor').length).toBe(9)
+    // PL-7.3: 11 editor routes (editor.revisions, editor.job.revisions).
+    expect(SHELLS.filter((r) => r.meta?.layout === 'editor').length).toBe(11)
     expect(SIGNED_IN.length).toBeGreaterThan(SHELLS.length)
   })
 

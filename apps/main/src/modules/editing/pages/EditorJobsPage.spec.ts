@@ -143,4 +143,19 @@ describe('EditorJobsPage', () => {
     const { wrapper } = await mountEditing(EditorJobsPage)
     expect(wrapper.find('[data-test="editor-jobs-loading"]').exists()).toBe(true)
   })
+
+  it('PL-7.3: a job sent back links to its revision round; another job to its job page (control); the counter to Revisions', async () => {
+    vi.mocked(editingApi.jobs).mockResolvedValue([
+      jobRow({ state: 'changes_requested', round: 1 }),
+      jobRow({ id: '01JOB0000000000000000000B2', state: 'editing' }),
+    ])
+    const { wrapper } = await mountEditing(EditorJobsPage)
+    const sent = wrapper.find('[data-test="editor-job-row-01JOB00000000000000000000A"]')
+    expect(sent.attributes('href')).toBe('/editor/jobs/01JOB00000000000000000000A/revisions')
+    expect(sent.text()).toContain('Changes requested')
+    expect(
+      wrapper.find('[data-test="editor-job-row-01JOB0000000000000000000B2"]').attributes('href'),
+    ).toBe('/editor/jobs/01JOB0000000000000000000B2')
+    expect(wrapper.find('[data-test="editor-count-changes"]').html()).toContain('/editor/revisions')
+  })
 })

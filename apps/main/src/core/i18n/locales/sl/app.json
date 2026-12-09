@@ -3267,7 +3267,8 @@
         "jobs": "Moja opravila",
         "pool": "Odprta opravila",
         "settings": "Nastavitve",
-        "deliverables": "Izdelki"
+        "deliverables": "Izdelki",
+        "revisions": "Popravki"
       },
       "notAvailable": {
         "title": "Ta stran ni na voljo",
@@ -3371,7 +3372,8 @@
         "missingBody": "Morda je bilo dodeljeno drugemu urejevalcu ali pa ni več med odprtimi opravili.",
         "uploadAds": "Naloži končne oglase",
         "adsUploaded": "Naloženih oglasov: {uploaded} od {total}",
-        "giveBackGone": "Končni oglas je naložen, zato naloge ni več mogoče vrniti. Prosite vodjo, če jo je treba predati drugi osebi."
+        "giveBackGone": "Končni oglas je naložen, zato naloge ni več mogoče vrniti. Prosite vodjo, če jo je treba predati drugi osebi.",
+        "openRound": "Odpri krog popravkov"
       },
       "spec": {
         "title": "Kaj oddati",
@@ -3750,6 +3752,28 @@
             "changes_requested": "Spremembe za V{v} je zahteval/a {name}"
           }
         }
+      },
+      "revisions": {
+        "listSub": "Tvoja dela, ki jih je agencija vrnila, in tista, ki si jih znova oddal.",
+        "listOpen": "Zahtevane spremembe",
+        "listWaiting": "Znova oddano, čaka na pregled",
+        "listEmpty": "Nobeno tvoje delo ni bilo vrnjeno.",
+        "backToList": "Nazaj na popravke",
+        "round": "Krog {n}",
+        "title": "Krog popravkov {n} · {job}",
+        "openedBy": "Vrnil(a) {name} dne {day}",
+        "openedScript": "Znova v pregledu: scenarij se je spremenil {day}",
+        "due": "Rok {day}",
+        "resubmit": "Oddaj znova · {fixed}/{of} popravljeno",
+        "resubmitted": "Znova oddano. Agencija pregleduje nove različice.",
+        "needFixes": "Najprej naloži novo različico vsakega vrnjenega oglasa ({fixed} od {of} narejeno).",
+        "notOpen": "Ta krog je zaprt.",
+        "fixed": "Nova različica naložena",
+        "sentBack": "Vrnjeno",
+        "commentsOn": "Komentarji se nanašajo na V{v}, vrnjeno različico. Preklopi nanjo, da jih vidiš na sliki.",
+        "approvedLocked": "Odobreno. Ta oglas je zaklenjen: brez nove različice.",
+        "noteFrom": "Opomba od {name}",
+        "replyClosed": "Odgovori se zaprejo, ko je naložena nova različica."
       }
     }
   },

@@ -3267,7 +3267,8 @@
         "jobs": "Omat työt",
         "pool": "Avoimet työt",
         "settings": "Asetukset",
-        "deliverables": "Toimitukset"
+        "deliverables": "Toimitukset",
+        "revisions": "Korjaukset"
       },
       "notAvailable": {
         "title": "Tämä sivu ei ole saatavilla",
@@ -3371,7 +3372,8 @@
         "missingBody": "Se on ehkä annettu toiselle editoijalle, tai se ei ole enää avoimissa töissä.",
         "uploadAds": "Lataa valmiit mainokset",
         "adsUploaded": "{uploaded}/{total} mainosta ladattu",
-        "giveBackGone": "Valmis mainos on ladattu, joten tätä työtä ei voi enää palauttaa. Kysy esihenkilöltä, pitäisikö se siirtää jollekulle toiselle."
+        "giveBackGone": "Valmis mainos on ladattu, joten tätä työtä ei voi enää palauttaa. Kysy esihenkilöltä, pitäisikö se siirtää jollekulle toiselle.",
+        "openRound": "Avaa korjauskierros"
       },
       "spec": {
         "title": "Mitä toimitetaan",
@@ -3750,6 +3752,28 @@
             "changes_requested": "Muutoksia pyydetty versioon V{v}, pyytäjä {name}"
           }
         }
+      },
+      "revisions": {
+        "listSub": "Toimiston palauttamat työsi ja ne, jotka olet lähettänyt uudelleen.",
+        "listOpen": "Muutoksia pyydetty",
+        "listWaiting": "Lähetetty uudelleen, odottaa tarkastusta",
+        "listEmpty": "Yhtään työtäsi ei ole palautettu.",
+        "backToList": "Takaisin korjauksiin",
+        "round": "Kierros {n}",
+        "title": "Korjauskierros {n} · {job}",
+        "openedBy": "Palauttanut {name} {day}",
+        "openedScript": "Taas tarkastuksessa: käsikirjoitus muuttui {day}",
+        "due": "Määräpäivä {day}",
+        "resubmit": "Lähetä uudelleen · {fixed}/{of} korjattu",
+        "resubmitted": "Lähetetty uudelleen. Toimisto tarkastaa uudet versiot.",
+        "needFixes": "Lataa ensin uusi versio jokaisesta palautetusta mainoksesta ({fixed}/{of} valmiina).",
+        "notOpen": "Tämä kierros on suljettu.",
+        "fixed": "Uusi versio ladattu",
+        "sentBack": "Palautettu",
+        "commentsOn": "Kommentit koskevat versiota V{v}, joka palautettiin. Vaihda siihen nähdäksesi ne kuvassa.",
+        "approvedLocked": "Hyväksytty. Tämä mainos on lukittu: ei uutta versiota.",
+        "noteFrom": "Huomautus: {name}",
+        "replyClosed": "Vastaukset sulkeutuvat, kun uusi versio on ladattu."
       }
     }
   },

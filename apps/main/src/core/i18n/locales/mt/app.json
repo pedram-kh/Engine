@@ -3267,7 +3267,8 @@
         "jobs": "Ix-xogħlijiet tiegħi",
         "pool": "Pool miftuħ",
         "settings": "Settings",
-        "deliverables": "Konsenji"
+        "deliverables": "Konsenji",
+        "revisions": "Reviżjonijiet"
       },
       "notAvailable": {
         "title": "Din il-paġna mhix disponibbli",
@@ -3371,7 +3372,8 @@
         "missingBody": "Seta' ngħata lil editur ieħor, jew m'għadux fil-pool.",
         "uploadAds": "Ittella' r-reklami finali",
         "adsUploaded": "{uploaded} minn {total} reklami mtellgħa",
-        "giveBackGone": "Reklam finali ġie mtella', allura din ix-xogħol ma jistax jerġa' jingħata lura. Staqsi lil manager jekk għandux imur għand xi ħadd ieħor."
+        "giveBackGone": "Reklam finali ġie mtella', allura din ix-xogħol ma jistax jerġa' jingħata lura. Staqsi lil manager jekk għandux imur għand xi ħadd ieħor.",
+        "openRound": "Iftaħ ir-rawnd tar-reviżjoni"
       },
       "spec": {
         "title": "X'għandek twassal",
@@ -3750,6 +3752,28 @@
             "changes_requested": "Bidliet mitluba fuq V{v} minn {name}"
           }
         }
+      },
+      "revisions": {
+        "listSub": "Ix-xogħlijiet tiegħek li l-aġenzija bagħtet lura, u dawk li bgħatt mill-ġdid.",
+        "listOpen": "Bidliet mitluba",
+        "listWaiting": "Mibgħut mill-ġdid, qed jistenna reviżjoni",
+        "listEmpty": "L-ebda xogħol tiegħek ma ntbagħat lura.",
+        "backToList": "Lura għar-reviżjonijiet",
+        "round": "Rawnd {n}",
+        "title": "Rawnd tar-reviżjoni {n} · {job}",
+        "openedBy": "Mibgħut lura minn {name} fis-{day}",
+        "openedScript": "Lura fir-reviżjoni: l-iskript inbidel fis-{day}",
+        "due": "Skadenza {day}",
+        "resubmit": "Ibgħat mill-ġdid · {fixed}/{of} irranġati",
+        "resubmitted": "Mibgħut mill-ġdid. L-aġenzija tirrevedi l-verżjonijiet il-ġodda.",
+        "needFixes": "L-ewwel tella’ verżjoni ġdida ta’ kull reklam mibgħut lura ({fixed} minn {of} lesti).",
+        "notOpen": "Dan ir-rawnd huwa magħluq.",
+        "fixed": "Verżjoni ġdida mtellgħa",
+        "sentBack": "Mibgħut lura",
+        "commentsOn": "Il-kummenti huma fuq V{v}, il-verżjoni mibgħuta lura. Aqleb għaliha biex tarahom fuq l-istampa.",
+        "approvedLocked": "Approvat. Dan ir-reklam huwa msakkar: l-ebda verżjoni ġdida.",
+        "noteFrom": "Nota minn {name}",
+        "replyClosed": "It-tweġibiet jingħalqu ladarba titella’ verżjoni ġdida."
       }
     }
   },

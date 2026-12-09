@@ -3267,7 +3267,8 @@
         "jobs": "Mo jabanna",
         "pool": "Jabanna oscailte",
         "settings": "Socruithe",
-        "deliverables": "Seachadtaí"
+        "deliverables": "Seachadtaí",
+        "revisions": "Athbhreithnithe"
       },
       "notAvailable": {
         "title": "Níl an leathanach seo ar fáil",
@@ -3371,7 +3372,8 @@
         "missingBody": "B'fhéidir gur tugadh d'eagarthóir eile é, nó níl sé sna jabanna oscailte a thuilleadh.",
         "uploadAds": "Uaslódáil na fógraí deiridh",
         "adsUploaded": "{uploaded} as {total} fógra uaslódáilte",
-        "giveBackGone": "Tá fógra deiridh uaslódáilte, mar sin ní féidir an tasc seo a thabhairt ar ais a thuilleadh. Fiafraigh de bhainisteoir ar chóir é a aistriú chuig duine eile."
+        "giveBackGone": "Tá fógra deiridh uaslódáilte, mar sin ní féidir an tasc seo a thabhairt ar ais a thuilleadh. Fiafraigh de bhainisteoir ar chóir é a aistriú chuig duine eile.",
+        "openRound": "Oscail an babhta athbhreithnithe"
       },
       "spec": {
         "title": "Cad le seachadadh",
@@ -3750,6 +3752,28 @@
             "changes_requested": "Athruithe iarrtha ar V{v} ag {name}"
           }
         }
+      },
+      "revisions": {
+        "listSub": "Do jabanna a sheol an ghníomhaireacht ar ais, agus na cinn a d’athsheol tú.",
+        "listOpen": "Athruithe iarrtha",
+        "listWaiting": "Athsheolta, ag fanacht le hathbhreithniú",
+        "listEmpty": "Níor seoladh aon jab de do chuid ar ais.",
+        "backToList": "Ar ais chuig athbhreithnithe",
+        "round": "Babhta {n}",
+        "title": "Babhta athbhreithnithe {n} · {job}",
+        "openedBy": "Seolta ar ais ag {name} ar {day}",
+        "openedScript": "Faoi athbhreithniú arís: d’athraigh an script ar {day}",
+        "due": "Dlite {day}",
+        "resubmit": "Athsheol · {fixed}/{of} ceartaithe",
+        "resubmitted": "Athsheolta. Athbhreithníonn an ghníomhaireacht na leaganacha nua.",
+        "needFixes": "Uaslódáil leagan nua de gach fógra a seoladh ar ais ar dtús ({fixed} as {of} déanta).",
+        "notOpen": "Tá an babhta seo dúnta.",
+        "fixed": "Leagan nua uaslódáilte",
+        "sentBack": "Seolta ar ais",
+        "commentsOn": "Baineann na tráchtanna le V{v}, an leagan a seoladh ar ais. Athraigh chuige chun iad a fheiceáil ar an bpictiúr.",
+        "approvedLocked": "Ceadaithe. Tá an fógra seo faoi ghlas: gan leagan nua.",
+        "noteFrom": "Nóta ó {name}",
+        "replyClosed": "Dúntar freagraí nuair a uaslódáiltear leagan nua."
       }
     }
   },

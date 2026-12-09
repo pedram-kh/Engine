@@ -3267,7 +3267,8 @@
         "jobs": "Munkáim",
         "pool": "Nyitott munkák",
         "settings": "Beállítások",
-        "deliverables": "Leadandók"
+        "deliverables": "Leadandók",
+        "revisions": "Javítások"
       },
       "notAvailable": {
         "title": "Ez az oldal nem érhető el",
@@ -3371,7 +3372,8 @@
         "missingBody": "Lehet, hogy egy másik vágó kapta meg, vagy már nincs a nyitott munkák között.",
         "uploadAds": "Végleges hirdetések feltöltése",
         "adsUploaded": "{uploaded} / {total} hirdetés feltöltve",
-        "giveBackGone": "Már van feltöltött végleges hirdetés, ezért ez a munka nem adható vissza. Kérdezd meg egy vezetőt, hogy átkerüljön-e valaki máshoz."
+        "giveBackGone": "Már van feltöltött végleges hirdetés, ezért ez a munka nem adható vissza. Kérdezd meg egy vezetőt, hogy átkerüljön-e valaki máshoz.",
+        "openRound": "Javítási kör megnyitása"
       },
       "spec": {
         "title": "Mit kell leszállítani",
@@ -3750,6 +3752,28 @@
             "changes_requested": "Módosítást kért a V{v} verzióhoz: {name}"
           }
         }
+      },
+      "revisions": {
+        "listSub": "Az ügynökség által visszaküldött munkáid, és azok, amelyeket újra beküldtél.",
+        "listOpen": "Módosítás kérve",
+        "listWaiting": "Újra beküldve, ellenőrzésre vár",
+        "listEmpty": "Egyetlen munkádat sem küldték vissza.",
+        "backToList": "Vissza a javításokhoz",
+        "round": "{n}. kör",
+        "title": "{n}. javítási kör · {job}",
+        "openedBy": "Visszaküldte: {name}, {day}",
+        "openedScript": "Újra ellenőrzés alatt: a forgatókönyv {day} napon változott",
+        "due": "Határidő: {day}",
+        "resubmit": "Újra beküldés · {fixed}/{of} javítva",
+        "resubmitted": "Újra beküldve. Az ügynökség ellenőrzi az új verziókat.",
+        "needFixes": "Előbb tölts fel új verziót minden visszaküldött hirdetésből ({fixed}/{of} kész).",
+        "notOpen": "Ez a kör lezárult.",
+        "fixed": "Új verzió feltöltve",
+        "sentBack": "Visszaküldve",
+        "commentsOn": "A megjegyzések a V{v} verzióhoz tartoznak, amelyet visszaküldtek. Válts rá, hogy a képen lásd őket.",
+        "approvedLocked": "Jóváhagyva. Ez a hirdetés zárolva: nincs új verzió.",
+        "noteFrom": "Megjegyzés tőle: {name}",
+        "replyClosed": "A válaszok lezárulnak, amint új verzió kerül feltöltésre."
       }
     }
   },

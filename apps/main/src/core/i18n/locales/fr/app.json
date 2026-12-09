@@ -3267,7 +3267,8 @@
         "jobs": "Mes missions",
         "pool": "Missions ouvertes",
         "settings": "Paramètres",
-        "deliverables": "Livrables"
+        "deliverables": "Livrables",
+        "revisions": "Révisions"
       },
       "notAvailable": {
         "title": "Cette page n'est pas disponible",
@@ -3371,7 +3372,8 @@
         "missingBody": "Elle a peut-être été confiée à un autre monteur, ou elle n'est plus dans les missions ouvertes.",
         "uploadAds": "Importer les publicités finales",
         "adsUploaded": "{uploaded} publicités importées sur {total}",
-        "giveBackGone": "Une publicité finale a été importée, cette mission ne peut donc plus être rendue. Demandez à un responsable si elle doit être confiée à quelqu'un d'autre."
+        "giveBackGone": "Une publicité finale a été importée, cette mission ne peut donc plus être rendue. Demandez à un responsable si elle doit être confiée à quelqu'un d'autre.",
+        "openRound": "Ouvrir le tour de révision"
       },
       "spec": {
         "title": "À livrer",
@@ -3750,6 +3752,28 @@
             "changes_requested": "Modifications demandées sur V{v} par {name}"
           }
         }
+      },
+      "revisions": {
+        "listSub": "Vos missions renvoyées par l’agence, et celles que vous avez soumises à nouveau.",
+        "listOpen": "Modifications demandées",
+        "listWaiting": "Soumis à nouveau, en attente de revue",
+        "listEmpty": "Aucune de vos missions n’a été renvoyée.",
+        "backToList": "Retour aux révisions",
+        "round": "Tour {n}",
+        "title": "Tour de révision {n} · {job}",
+        "openedBy": "Renvoyé par {name} le {day}",
+        "openedScript": "De nouveau en revue : le script a changé le {day}",
+        "due": "Échéance {day}",
+        "resubmit": "Soumettre à nouveau · {fixed}/{of} corrigées",
+        "resubmitted": "Soumis à nouveau. L’agence examine les nouvelles versions.",
+        "needFixes": "Envoyez d’abord une nouvelle version de chaque pub renvoyée ({fixed} sur {of} faites).",
+        "notOpen": "Ce tour est clos.",
+        "fixed": "Nouvelle version envoyée",
+        "sentBack": "Renvoyée",
+        "commentsOn": "Les commentaires portent sur V{v}, la version renvoyée. Passez-y pour les voir sur l’image.",
+        "approvedLocked": "Approuvée. Cette pub est verrouillée : pas de nouvelle version.",
+        "noteFrom": "Note de {name}",
+        "replyClosed": "Les réponses se ferment dès qu’une nouvelle version est envoyée."
       }
     }
   },

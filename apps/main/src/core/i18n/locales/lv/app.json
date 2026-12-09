@@ -3267,7 +3267,8 @@
         "jobs": "Mani darbi",
         "pool": "Atvērtais kopums",
         "settings": "Iestatījumi",
-        "deliverables": "Nododamie materiāli"
+        "deliverables": "Nododamie materiāli",
+        "revisions": "Labojumi"
       },
       "notAvailable": {
         "title": "Šī lapa nav pieejama",
@@ -3371,7 +3372,8 @@
         "missingBody": "Iespējams, tas ir nodots citam montētājam vai vairs nav kopumā.",
         "uploadAds": "Augšupielādēt gala reklāmas",
         "adsUploaded": "Augšupielādētas {uploaded} no {total} reklāmām",
-        "giveBackGone": "Gala reklāma ir augšupielādēta, tāpēc šo darbu vairs nevar atdot atpakaļ. Pajautājiet vadītājam, vai tas jānodod kādam citam."
+        "giveBackGone": "Gala reklāma ir augšupielādēta, tāpēc šo darbu vairs nevar atdot atpakaļ. Pajautājiet vadītājam, vai tas jānodod kādam citam.",
+        "openRound": "Atvērt labojumu kārtu"
       },
       "spec": {
         "title": "Ko piegādāt",
@@ -3750,6 +3752,28 @@
             "changes_requested": "Izmaiņas V{v} pieprasīja {name}"
           }
         }
+      },
+      "revisions": {
+        "listSub": "Tavi darbi, ko aģentūra atsūtīja atpakaļ, un tie, ko iesniedzi atkārtoti.",
+        "listOpen": "Pieprasītas izmaiņas",
+        "listWaiting": "Iesniegts atkārtoti, gaida pārskatīšanu",
+        "listEmpty": "Neviens tavs darbs nav atsūtīts atpakaļ.",
+        "backToList": "Atpakaļ uz labojumiem",
+        "round": "Kārta {n}",
+        "title": "Labojumu kārta {n} · {job}",
+        "openedBy": "Atpakaļ atsūtīja {name} {day}",
+        "openedScript": "Atkal pārskatīšanā: scenārijs mainījās {day}",
+        "due": "Termiņš {day}",
+        "resubmit": "Iesniegt atkārtoti · {fixed}/{of} izlaboti",
+        "resubmitted": "Iesniegts atkārtoti. Aģentūra pārskata jaunās versijas.",
+        "needFixes": "Vispirms augšupielādē jaunu versiju katrai atpakaļ atsūtītajai reklāmai ({fixed} no {of} gatavas).",
+        "notOpen": "Šī kārta ir slēgta.",
+        "fixed": "Jauna versija augšupielādēta",
+        "sentBack": "Atsūtīta atpakaļ",
+        "commentsOn": "Komentāri attiecas uz V{v}, atpakaļ atsūtīto versiju. Pārslēdzies uz to, lai tos redzētu attēlā.",
+        "approvedLocked": "Apstiprināta. Šī reklāma ir bloķēta: jaunas versijas nav.",
+        "noteFrom": "Piezīme no {name}",
+        "replyClosed": "Atbildes tiek slēgtas, kad augšupielādēta jauna versija."
       }
     }
   },

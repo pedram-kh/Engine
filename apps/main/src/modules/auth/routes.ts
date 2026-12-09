@@ -637,6 +637,20 @@ export const editorRoutes: RouteRecordRaw[] = [
     component: () => import('@/modules/editing/pages/EditorUploadPage.vue'),
     meta: { layout: 'editor', guards: ['requireAuth', 'requireEditor'] },
   },
+  // PL-7.3 — the editor's revision rounds: the list of jobs sent back, and one job's round (frame 06). The "changes requested" mail
+  // links to `/editor/jobs/:jobUlid/revisions`.
+  {
+    path: '/editor/revisions',
+    name: 'editor.revisions',
+    component: () => import('@/modules/editing/pages/EditorRevisionsPage.vue'),
+    meta: { layout: 'editor', guards: ['requireAuth', 'requireEditor'] },
+  },
+  {
+    path: '/editor/jobs/:jobUlid/revisions',
+    name: 'editor.job.revisions',
+    component: () => import('@/modules/editing/pages/EditorRevisionPage.vue'),
+    meta: { layout: 'editor', guards: ['requireAuth', 'requireEditor'] },
+  },
   {
     path: '/editor/deliverables',
     name: 'editor.deliverables',

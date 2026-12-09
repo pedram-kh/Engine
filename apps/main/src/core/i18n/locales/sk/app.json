@@ -3267,7 +3267,8 @@
         "jobs": "Moje úlohy",
         "pool": "Otvorené úlohy",
         "settings": "Nastavenia",
-        "deliverables": "Výstupy"
+        "deliverables": "Výstupy",
+        "revisions": "Revízie"
       },
       "notAvailable": {
         "title": "Táto stránka nie je dostupná",
@@ -3371,7 +3372,8 @@
         "missingBody": "Možno ju dostal iný editor alebo už nie je medzi otvorenými úlohami.",
         "uploadAds": "Nahrať finálne reklamy",
         "adsUploaded": "Nahraných reklám: {uploaded} z {total}",
-        "giveBackGone": "Finálna reklama je nahraná, preto sa táto úloha už nedá vrátiť. Požiadajte manažéra, ak ju treba presunúť na niekoho iného."
+        "giveBackGone": "Finálna reklama je nahraná, preto sa táto úloha už nedá vrátiť. Požiadajte manažéra, ak ju treba presunúť na niekoho iného.",
+        "openRound": "Otvoriť kolo revízií"
       },
       "spec": {
         "title": "Čo dodať",
@@ -3750,6 +3752,28 @@
             "changes_requested": "Zmeny k V{v} vyžiadal(a) {name}"
           }
         }
+      },
+      "revisions": {
+        "listSub": "Vaše zákazky vrátené agentúrou a tie, ktoré ste odoslali znova.",
+        "listOpen": "Požadované zmeny",
+        "listWaiting": "Odoslané znova, čaká na kontrolu",
+        "listEmpty": "Žiadna vaša zákazka nebola vrátená.",
+        "backToList": "Späť na revízie",
+        "round": "Kolo {n}",
+        "title": "Kolo revízií {n} · {job}",
+        "openedBy": "Vrátil(a) {name} dňa {day}",
+        "openedScript": "Opäť v kontrole: scenár sa zmenil {day}",
+        "due": "Termín {day}",
+        "resubmit": "Odoslať znova · {fixed}/{of} opravené",
+        "resubmitted": "Odoslané znova. Agentúra kontroluje nové verzie.",
+        "needFixes": "Najprv nahrajte novú verziu každej vrátenej reklamy ({fixed} z {of} hotové).",
+        "notOpen": "Toto kolo je uzavreté.",
+        "fixed": "Nová verzia nahraná",
+        "sentBack": "Vrátené",
+        "commentsOn": "Komentáre patria k V{v}, vrátenej verzii. Prepnite na ňu, aby ste ich videli v obraze.",
+        "approvedLocked": "Schválené. Táto reklama je uzamknutá: žiadna nová verzia.",
+        "noteFrom": "Poznámka od {name}",
+        "replyClosed": "Odpovede sa uzavrú po nahraní novej verzie."
       }
     }
   },

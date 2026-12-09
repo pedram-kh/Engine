@@ -3267,7 +3267,8 @@
         "jobs": "Mijn opdrachten",
         "pool": "Open pool",
         "settings": "Instellingen",
-        "deliverables": "Oplevering"
+        "deliverables": "Oplevering",
+        "revisions": "Revisies"
       },
       "notAvailable": {
         "title": "Deze pagina is niet beschikbaar",
@@ -3371,7 +3372,8 @@
         "missingBody": "Hij is misschien aan een andere editor gegeven, of staat niet meer in de pool.",
         "uploadAds": "Definitieve ads uploaden",
         "adsUploaded": "{uploaded} van {total} ads geüpload",
-        "giveBackGone": "Er is een definitieve ad geüpload, dus deze opdracht kan niet meer worden teruggegeven. Vraag een manager of hij naar iemand anders moet."
+        "giveBackGone": "Er is een definitieve ad geüpload, dus deze opdracht kan niet meer worden teruggegeven. Vraag een manager of hij naar iemand anders moet.",
+        "openRound": "Revisieronde openen"
       },
       "spec": {
         "title": "Wat je levert",
@@ -3750,6 +3752,28 @@
             "changes_requested": "Wijzigingen gevraagd op V{v} door {name}"
           }
         }
+      },
+      "revisions": {
+        "listSub": "Je opdrachten die het bureau terugstuurde, en die je opnieuw indiende.",
+        "listOpen": "Wijzigingen gevraagd",
+        "listWaiting": "Opnieuw ingediend, wacht op review",
+        "listEmpty": "Geen van je opdrachten is teruggestuurd.",
+        "backToList": "Terug naar revisies",
+        "round": "Ronde {n}",
+        "title": "Revisieronde {n} · {job}",
+        "openedBy": "Teruggestuurd door {name} op {day}",
+        "openedScript": "Weer in review: het script veranderde op {day}",
+        "due": "Deadline {day}",
+        "resubmit": "Opnieuw indienen · {fixed}/{of} opgelost",
+        "resubmitted": "Opnieuw ingediend. Het bureau bekijkt de nieuwe versies.",
+        "needFixes": "Upload eerst een nieuwe versie van elke teruggestuurde ad ({fixed} van {of} klaar).",
+        "notOpen": "Deze ronde is gesloten.",
+        "fixed": "Nieuwe versie geüpload",
+        "sentBack": "Teruggestuurd",
+        "commentsOn": "De opmerkingen staan bij V{v}, de teruggestuurde versie. Schakel ernaar om ze in beeld te zien.",
+        "approvedLocked": "Goedgekeurd. Deze ad is vergrendeld: geen nieuwe versie.",
+        "noteFrom": "Notitie van {name}",
+        "replyClosed": "Antwoorden sluiten zodra een nieuwe versie is geüpload."
       }
     }
   },

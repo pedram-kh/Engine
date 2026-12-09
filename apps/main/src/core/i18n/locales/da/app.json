@@ -3267,7 +3267,8 @@
         "jobs": "Mine opgaver",
         "pool": "Åben pulje",
         "settings": "Indstillinger",
-        "deliverables": "Leverancer"
+        "deliverables": "Leverancer",
+        "revisions": "Rettelser"
       },
       "notAvailable": {
         "title": "Denne side er ikke tilgængelig",
@@ -3371,7 +3372,8 @@
         "missingBody": "Den er måske givet til en anden redigerer, eller den er ikke længere i puljen.",
         "uploadAds": "Upload de endelige annoncer",
         "adsUploaded": "{uploaded} af {total} annoncer uploadet",
-        "giveBackGone": "En endelig annonce er uploadet, så dette job kan ikke længere gives tilbage. Spørg en leder, om det skal flyttes til en anden."
+        "giveBackGone": "En endelig annonce er uploadet, så dette job kan ikke længere gives tilbage. Spørg en leder, om det skal flyttes til en anden.",
+        "openRound": "Åbn rettelsesrunden"
       },
       "spec": {
         "title": "Hvad der skal leveres",
@@ -3750,6 +3752,28 @@
             "changes_requested": "Ændringer bedt om på V{v} af {name}"
           }
         }
+      },
+      "revisions": {
+        "listSub": "Dine opgaver, som bureauet sendte tilbage, og dem du har indsendt igen.",
+        "listOpen": "Ændringer ønsket",
+        "listWaiting": "Indsendt igen, venter på gennemsyn",
+        "listEmpty": "Ingen af dine opgaver er sendt tilbage.",
+        "backToList": "Tilbage til rettelser",
+        "round": "Runde {n}",
+        "title": "Rettelsesrunde {n} · {job}",
+        "openedBy": "Sendt tilbage af {name} den {day}",
+        "openedScript": "Til gennemsyn igen: manuskriptet ændrede sig den {day}",
+        "due": "Frist {day}",
+        "resubmit": "Indsend igen · {fixed}/{of} rettet",
+        "resubmitted": "Indsendt igen. Bureauet gennemser de nye versioner.",
+        "needFixes": "Upload først en ny version af hver annonce, der blev sendt tilbage ({fixed} af {of} klar).",
+        "notOpen": "Denne runde er lukket.",
+        "fixed": "Ny version uploadet",
+        "sentBack": "Sendt tilbage",
+        "commentsOn": "Kommentarerne hører til V{v}, versionen der blev sendt tilbage. Skift til den for at se dem på billedet.",
+        "approvedLocked": "Godkendt. Denne annonce er låst: ingen ny version.",
+        "noteFrom": "Note fra {name}",
+        "replyClosed": "Svar lukkes, når en ny version er uploadet."
       }
     }
   },

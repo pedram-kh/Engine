@@ -73,6 +73,8 @@ async function mountEditor(editing: boolean, at = '/editor/jobs', phone = false)
       ['editor.pool', '/editor/pool'],
       ['editor.job.upload', '/editor/jobs/:jobUlid/upload'],
       ['editor.deliverables', '/editor/deliverables'],
+      ['editor.revisions', '/editor/revisions'],
+      ['editor.job.revisions', '/editor/jobs/:jobUlid/revisions'],
       ['editor.settings', '/editor/settings'],
       ['editor.notifications', '/editor/notifications'],
       ['editor.notifications.preferences', '/editor/notifications/preferences'],
@@ -169,6 +171,7 @@ describe('EditorLayout', () => {
     expect(q('[data-test="editor-nav-jobs"]')).toBeNull()
     expect(q('[data-test="editor-nav-pool"]')).toBeNull()
     expect(q('[data-test="editor-nav-deliverables"]')).toBeNull()
+    expect(q('[data-test="editor-nav-revisions"]')).toBeNull()
     expect(q('[data-test="editor-nav-settings"]')).not.toBeNull()
     expect(editingApi.counts).not.toHaveBeenCalled()
   })
@@ -183,12 +186,41 @@ describe('EditorLayout', () => {
     expect(keys).toEqual([
       'editor-nav-jobs',
       'editor-nav-pool',
+      'editor-nav-revisions',
       'editor-nav-deliverables',
       'editor-nav-settings',
     ])
   })
 
-  it.each(['/editor/deliverables', '/editor/jobs/01JOB/upload'])(
+  it('PL-7.3: flag on, the menu has Revisions with the count of jobs sent back; no badge at 0', async () => {
+    vi.mocked(editingApi.counts).mockResolvedValue({
+      assigned_to_me: 2,
+      due_this_week: 1,
+      ready_to_edit: 3,
+      changes_requested: 2,
+    })
+    await mountEditor(true)
+    expect(q('[data-test="editor-nav-revisions"]')?.textContent).toContain('Revisions')
+    expect(q('[data-test="editor-nav-revisions-count"]')?.textContent?.trim()).toBe('2')
+    wrapper?.unmount()
+    document.body.innerHTML = ''
+    vi.mocked(editingApi.counts).mockResolvedValue({
+      assigned_to_me: 2,
+      due_this_week: 1,
+      ready_to_edit: 3,
+      changes_requested: 0,
+    })
+    await mountEditor(true)
+    expect(q('[data-test="editor-nav-revisions"]')).not.toBeNull()
+    expect(q('[data-test="editor-nav-revisions-count"]')).toBeNull()
+  })
+
+  it.each([
+    '/editor/deliverables',
+    '/editor/jobs/01JOB/upload',
+    '/editor/revisions',
+    '/editor/jobs/01JOB/revisions',
+  ])(
     'PL-7.2: flag off at %s: one sentence instead of the page, no editing request; flag on: the page (control)',
     async (at) => {
       await mountEditor(false, at)

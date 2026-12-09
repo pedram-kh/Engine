@@ -3267,7 +3267,8 @@
         "jobs": "Mano darbai",
         "pool": "Atviras telkinys",
         "settings": "Nustatymai",
-        "deliverables": "Pateikiami darbai"
+        "deliverables": "Pateikiami darbai",
+        "revisions": "Taisymai"
       },
       "notAvailable": {
         "title": "Šis puslapis nepasiekiamas",
@@ -3371,7 +3372,8 @@
         "missingBody": "Galbūt jis atiduotas kitam montuotojui arba jo nebėra telkinyje.",
         "uploadAds": "Įkelti galutines reklamas",
         "adsUploaded": "Įkelta reklamų: {uploaded} iš {total}",
-        "giveBackGone": "Galutinė reklama įkelta, todėl šios užduoties nebegalima grąžinti. Paklauskite vadovo, ar ją reikia perduoti kitam žmogui."
+        "giveBackGone": "Galutinė reklama įkelta, todėl šios užduoties nebegalima grąžinti. Paklauskite vadovo, ar ją reikia perduoti kitam žmogui.",
+        "openRound": "Atidaryti taisymų ratą"
       },
       "spec": {
         "title": "Ką pateikti",
@@ -3750,6 +3752,28 @@
             "changes_requested": "Pakeitimų V{v} paprašė {name}"
           }
         }
+      },
+      "revisions": {
+        "listSub": "Tavo darbai, kuriuos agentūra grąžino, ir tie, kuriuos pateikei iš naujo.",
+        "listOpen": "Paprašyta pakeitimų",
+        "listWaiting": "Pateikta iš naujo, laukia peržiūros",
+        "listEmpty": "Nė vienas tavo darbas nebuvo grąžintas.",
+        "backToList": "Atgal į taisymus",
+        "round": "{n} ratas",
+        "title": "{n} taisymų ratas · {job}",
+        "openedBy": "Grąžino {name} {day}",
+        "openedScript": "Vėl peržiūroje: scenarijus pasikeitė {day}",
+        "due": "Terminas {day}",
+        "resubmit": "Pateikti iš naujo · {fixed}/{of} pataisyta",
+        "resubmitted": "Pateikta iš naujo. Agentūra peržiūri naujas versijas.",
+        "needFixes": "Pirmiausia įkelk naują kiekvienos grąžintos reklamos versiją ({fixed} iš {of} atlikta).",
+        "notOpen": "Šis ratas uždarytas.",
+        "fixed": "Įkelta nauja versija",
+        "sentBack": "Grąžinta",
+        "commentsOn": "Komentarai priklauso V{v}, grąžintai versijai. Persijunk į ją, kad matytum juos vaizde.",
+        "approvedLocked": "Patvirtinta. Ši reklama užrakinta: naujos versijos nebus.",
+        "noteFrom": "Pastaba nuo {name}",
+        "replyClosed": "Atsakymai uždaromi įkėlus naują versiją."
       }
     }
   },

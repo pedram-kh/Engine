@@ -24,18 +24,24 @@ export const NEW_ROUTES = {
   // flag off. The personal pages stay open for an editor who already exists (by design, EditorLayout `PERSONAL`); with the flag off
   // nobody can be made an editor, which is their proof.
   ...Object.fromEntries(
-    ['editor.jobs', 'editor.pool', 'editor.job', 'editor.job.upload', 'editor.deliverables'].map(
-      (name) => [
-        name,
-        {
-          reason:
-            'PL-7.1: an editor job page, new since the baselines (ruling of 2026-12-08, option b). With the flag off the editor shell shows one sentence instead of the page and makes no editing request.',
-          closedWithFlagOff: 'tests/unit/modules/agency/EditorLayout.spec.ts',
-          flagOffTest:
-            'flag off: one sentence instead of the page, no job menu, no editing request',
-        },
-      ],
-    ),
+    [
+      'editor.jobs',
+      'editor.pool',
+      'editor.job',
+      'editor.job.upload',
+      'editor.deliverables',
+      // PL-7.3: the editor's revision rounds (list and one job's round).
+      'editor.revisions',
+      'editor.job.revisions',
+    ].map((name) => [
+      name,
+      {
+        reason:
+          'PL-7.1: an editor job page, new since the baselines (ruling of 2026-12-08, option b). With the flag off the editor shell shows one sentence instead of the page and makes no editing request.',
+        closedWithFlagOff: 'tests/unit/modules/agency/EditorLayout.spec.ts',
+        flagOffTest: 'flag off: one sentence instead of the page, no job menu, no editing request',
+      },
+    ]),
   ),
   ...Object.fromEntries(
     [

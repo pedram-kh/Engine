@@ -160,12 +160,15 @@ describe('agency-shell routes — requireAgencyUser guard registration (Sprint 6
     expect(editor.map((r) => r.name).sort()).toEqual([
       'editor.deliverables',
       'editor.job',
+      // PL-7.3: one job's revision round, and the list of rounds.
+      'editor.job.revisions',
       'editor.job.upload',
       'editor.jobs',
       'editor.not-available',
       'editor.notifications',
       'editor.notifications.preferences',
       'editor.pool',
+      'editor.revisions',
       'editor.settings',
     ])
 

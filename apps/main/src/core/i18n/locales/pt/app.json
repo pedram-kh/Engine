@@ -3267,7 +3267,8 @@
         "jobs": "Os meus trabalhos",
         "pool": "Bolsa aberta",
         "settings": "Definições",
-        "deliverables": "Entregáveis"
+        "deliverables": "Entregáveis",
+        "revisions": "Revisões"
       },
       "notAvailable": {
         "title": "Esta página não está disponível",
@@ -3371,7 +3372,8 @@
         "missingBody": "Pode ter sido entregue a outro editor ou já não está na bolsa.",
         "uploadAds": "Carregar anúncios finais",
         "adsUploaded": "{uploaded} de {total} anúncios carregados",
-        "giveBackGone": "Um anúncio final foi carregado, por isso este trabalho já não pode ser devolvido. Peça a um gestor para o passar a outra pessoa."
+        "giveBackGone": "Um anúncio final foi carregado, por isso este trabalho já não pode ser devolvido. Peça a um gestor para o passar a outra pessoa.",
+        "openRound": "Abrir a ronda de revisão"
       },
       "spec": {
         "title": "O que entregar",
@@ -3750,6 +3752,28 @@
             "changes_requested": "Alterações pedidas na V{v} por {name}"
           }
         }
+      },
+      "revisions": {
+        "listSub": "Os teus trabalhos devolvidos pela agência e os que voltaste a enviar.",
+        "listOpen": "Alterações pedidas",
+        "listWaiting": "Reenviado, à espera de revisão",
+        "listEmpty": "Nenhum trabalho teu foi devolvido.",
+        "backToList": "Voltar às revisões",
+        "round": "Ronda {n}",
+        "title": "Ronda de revisão {n} · {job}",
+        "openedBy": "Devolvido por {name} a {day}",
+        "openedScript": "De novo em revisão: o guião mudou a {day}",
+        "due": "Prazo {day}",
+        "resubmit": "Reenviar · {fixed}/{of} corrigidos",
+        "resubmitted": "Reenviado. A agência revê as novas versões.",
+        "needFixes": "Carrega primeiro uma nova versão de cada anúncio devolvido ({fixed} de {of} feitos).",
+        "notOpen": "Esta ronda está fechada.",
+        "fixed": "Nova versão carregada",
+        "sentBack": "Devolvido",
+        "commentsOn": "Os comentários são da V{v}, a versão devolvida. Muda para ela para os ver na imagem.",
+        "approvedLocked": "Aprovado. Este anúncio está bloqueado: sem nova versão.",
+        "noteFrom": "Nota de {name}",
+        "replyClosed": "As respostas fecham quando é carregada uma nova versão."
       }
     }
   },

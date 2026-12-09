@@ -350,9 +350,22 @@ onMounted(load)
           >
             {{ t('app.editing.job.giveBackGone') }}
           </p>
+          <!-- PL-7.3: a job sent back links to its revision round. -->
+          <v-btn
+            v-if="job.state === 'changes_requested' && !isPoolPreview"
+            color="primary"
+            prepend-icon="mdi-movie-edit-outline"
+            class="text-none"
+            :to="{ name: 'editor.job.revisions', params: { jobUlid: job.id } }"
+            data-test="editor-job-revisions"
+          >
+            {{ t('app.editing.job.openRound') }}
+          </v-btn>
           <v-btn
             v-if="canGoUpload"
-            color="primary"
+            :color="job.state === 'changes_requested' ? undefined : 'primary'"
+            :variant="job.state === 'changes_requested' ? 'flat' : undefined"
+            :class="{ 'editing-btn-quiet': job.state === 'changes_requested' }"
             prepend-icon="mdi-upload"
             class="text-none"
             :to="{ name: 'editor.job.upload', params: { jobUlid: job.id } }"

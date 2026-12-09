@@ -3267,7 +3267,8 @@
         "jobs": "Meine Aufträge",
         "pool": "Offener Pool",
         "settings": "Einstellungen",
-        "deliverables": "Lieferungen"
+        "deliverables": "Lieferungen",
+        "revisions": "Überarbeitungen"
       },
       "notAvailable": {
         "title": "Diese Seite ist nicht verfügbar",
@@ -3371,7 +3372,8 @@
         "missingBody": "Er wurde vielleicht einem anderen Editor gegeben oder ist nicht mehr im Pool.",
         "uploadAds": "Finale Anzeigen hochladen",
         "adsUploaded": "{uploaded} von {total} Anzeigen hochgeladen",
-        "giveBackGone": "Eine finale Anzeige wurde hochgeladen, daher kann dieser Auftrag nicht mehr zurückgegeben werden. Frag eine Führungskraft, ob er an jemand anderen gehen soll."
+        "giveBackGone": "Eine finale Anzeige wurde hochgeladen, daher kann dieser Auftrag nicht mehr zurückgegeben werden. Frag eine Führungskraft, ob er an jemand anderen gehen soll.",
+        "openRound": "Überarbeitungsrunde öffnen"
       },
       "spec": {
         "title": "Was zu liefern ist",
@@ -3750,6 +3752,28 @@
             "changes_requested": "Änderungen zu V{v} angefragt von {name}"
           }
         }
+      },
+      "revisions": {
+        "listSub": "Deine von der Agentur zurückgeschickten Aufträge und die, die du erneut eingereicht hast.",
+        "listOpen": "Änderungen angefragt",
+        "listWaiting": "Erneut eingereicht, wartet auf Prüfung",
+        "listEmpty": "Keiner deiner Aufträge wurde zurückgeschickt.",
+        "backToList": "Zurück zu den Überarbeitungen",
+        "round": "Runde {n}",
+        "title": "Überarbeitungsrunde {n} · {job}",
+        "openedBy": "Zurückgeschickt von {name} am {day}",
+        "openedScript": "Wieder in Prüfung: Das Skript wurde am {day} geändert",
+        "due": "Fällig {day}",
+        "resubmit": "Erneut einreichen · {fixed}/{of} behoben",
+        "resubmitted": "Erneut eingereicht. Die Agentur prüft die neuen Versionen.",
+        "needFixes": "Lade zuerst eine neue Version jeder zurückgeschickten Ad hoch ({fixed} von {of} erledigt).",
+        "notOpen": "Diese Runde ist abgeschlossen.",
+        "fixed": "Neue Version hochgeladen",
+        "sentBack": "Zurückgeschickt",
+        "commentsOn": "Die Kommentare gehören zu V{v}, der zurückgeschickten Version. Wechsle zu ihr, um sie im Bild zu sehen.",
+        "approvedLocked": "Freigegeben. Diese Ad ist gesperrt: keine neue Version.",
+        "noteFrom": "Notiz von {name}",
+        "replyClosed": "Antworten schließen, sobald eine neue Version hochgeladen ist."
       }
     }
   },

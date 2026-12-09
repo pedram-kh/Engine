@@ -3267,7 +3267,8 @@
         "jobs": "Lucrările mele",
         "pool": "Lucrări disponibile",
         "settings": "Setări",
-        "deliverables": "Livrabile"
+        "deliverables": "Livrabile",
+        "revisions": "Revizii"
       },
       "notAvailable": {
         "title": "Această pagină nu este disponibilă",
@@ -3371,7 +3372,8 @@
         "missingBody": "Poate a fost dată altui editor sau nu mai este printre lucrările disponibile.",
         "uploadAds": "Încarcă reclamele finale",
         "adsUploaded": "{uploaded} din {total} reclame încărcate",
-        "giveBackGone": "O reclamă finală a fost încărcată, deci această lucrare nu mai poate fi returnată. Cere unui manager să o mute la altcineva."
+        "giveBackGone": "O reclamă finală a fost încărcată, deci această lucrare nu mai poate fi returnată. Cere unui manager să o mute la altcineva.",
+        "openRound": "Deschide runda de revizii"
       },
       "spec": {
         "title": "Ce trebuie livrat",
@@ -3750,6 +3752,28 @@
             "changes_requested": "Modificări cerute la V{v} de {name}"
           }
         }
+      },
+      "revisions": {
+        "listSub": "Lucrările tale trimise înapoi de agenție și cele pe care le-ai retrimis.",
+        "listOpen": "Modificări cerute",
+        "listWaiting": "Retrimis, așteaptă revizuirea",
+        "listEmpty": "Nicio lucrare de-a ta nu a fost trimisă înapoi.",
+        "backToList": "Înapoi la revizii",
+        "round": "Runda {n}",
+        "title": "Runda de revizii {n} · {job}",
+        "openedBy": "Trimis înapoi de {name} pe {day}",
+        "openedScript": "Din nou în revizuire: scenariul s-a schimbat pe {day}",
+        "due": "Termen {day}",
+        "resubmit": "Retrimite · {fixed}/{of} corectate",
+        "resubmitted": "Retrimis. Agenția revizuiește noile versiuni.",
+        "needFixes": "Încarcă mai întâi o versiune nouă a fiecărei reclame trimise înapoi ({fixed} din {of} gata).",
+        "notOpen": "Această rundă este închisă.",
+        "fixed": "Versiune nouă încărcată",
+        "sentBack": "Trimisă înapoi",
+        "commentsOn": "Comentariile sunt pe V{v}, versiunea trimisă înapoi. Comută pe ea ca să le vezi pe imagine.",
+        "approvedLocked": "Aprobată. Această reclamă este blocată: fără versiune nouă.",
+        "noteFrom": "Notă de la {name}",
+        "replyClosed": "Răspunsurile se închid după ce se încarcă o versiune nouă."
       }
     }
   },

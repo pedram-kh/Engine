@@ -3267,7 +3267,8 @@
         "jobs": "Moji poslovi",
         "pool": "Otvoreni poslovi",
         "settings": "Postavke",
-        "deliverables": "Isporuke"
+        "deliverables": "Isporuke",
+        "revisions": "Ispravci"
       },
       "notAvailable": {
         "title": "Ova stranica nije dostupna",
@@ -3371,7 +3372,8 @@
         "missingBody": "Možda je dodijeljen drugom montažeru ili više nije među otvorenim poslovima.",
         "uploadAds": "Učitaj konačne oglase",
         "adsUploaded": "Učitano oglasa: {uploaded} od {total}",
-        "giveBackGone": "Konačni oglas je učitan pa se ovaj posao više ne može vratiti. Pitaj voditelja treba li ga prebaciti na nekoga drugog."
+        "giveBackGone": "Konačni oglas je učitan pa se ovaj posao više ne može vratiti. Pitaj voditelja treba li ga prebaciti na nekoga drugog.",
+        "openRound": "Otvori krug ispravaka"
       },
       "spec": {
         "title": "Što isporučiti",
@@ -3750,6 +3752,28 @@
             "changes_requested": "Izmjene za V{v} zatražio/la {name}"
           }
         }
+      },
+      "revisions": {
+        "listSub": "Tvoji poslovi koje je agencija vratila i oni koje si ponovno poslao.",
+        "listOpen": "Zatražene izmjene",
+        "listWaiting": "Ponovno poslano, čeka pregled",
+        "listEmpty": "Nijedan tvoj posao nije vraćen.",
+        "backToList": "Natrag na ispravke",
+        "round": "Krug {n}",
+        "title": "Krug ispravaka {n} · {job}",
+        "openedBy": "Vratio/la {name} dana {day}",
+        "openedScript": "Ponovno u pregledu: scenarij se promijenio {day}",
+        "due": "Rok {day}",
+        "resubmit": "Pošalji ponovno · {fixed}/{of} ispravljeno",
+        "resubmitted": "Ponovno poslano. Agencija pregledava nove verzije.",
+        "needFixes": "Najprije učitaj novu verziju svakog vraćenog oglasa ({fixed} od {of} gotovo).",
+        "notOpen": "Ovaj krug je zatvoren.",
+        "fixed": "Nova verzija učitana",
+        "sentBack": "Vraćeno",
+        "commentsOn": "Komentari se odnose na V{v}, vraćenu verziju. Prebaci se na nju da ih vidiš na slici.",
+        "approvedLocked": "Odobreno. Ovaj oglas je zaključan: nema nove verzije.",
+        "noteFrom": "Bilješka od {name}",
+        "replyClosed": "Odgovori se zatvaraju kad se učita nova verzija."
       }
     }
   },

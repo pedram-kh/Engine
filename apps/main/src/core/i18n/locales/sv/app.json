@@ -3267,7 +3267,8 @@
         "jobs": "Mina jobb",
         "pool": "Öppen pool",
         "settings": "Inställningar",
-        "deliverables": "Leveranser"
+        "deliverables": "Leveranser",
+        "revisions": "Revideringar"
       },
       "notAvailable": {
         "title": "Den här sidan är inte tillgänglig",
@@ -3371,7 +3372,8 @@
         "missingBody": "Det kan ha getts till en annan redigerare, eller så finns det inte längre i poolen.",
         "uploadAds": "Ladda upp slutliga annonser",
         "adsUploaded": "{uploaded} av {total} annonser uppladdade",
-        "giveBackGone": "En slutlig annons är uppladdad, så det här uppdraget kan inte längre lämnas tillbaka. Be en chef flytta det till någon annan om det behövs."
+        "giveBackGone": "En slutlig annons är uppladdad, så det här uppdraget kan inte längre lämnas tillbaka. Be en chef flytta det till någon annan om det behövs.",
+        "openRound": "Öppna revideringsrundan"
       },
       "spec": {
         "title": "Vad som ska levereras",
@@ -3750,6 +3752,28 @@
             "changes_requested": "Ändringar begärda på V{v} av {name}"
           }
         }
+      },
+      "revisions": {
+        "listSub": "Dina uppdrag som byrån skickade tillbaka, och de du har skickat in igen.",
+        "listOpen": "Ändringar begärda",
+        "listWaiting": "Inskickat igen, väntar på granskning",
+        "listEmpty": "Inget av dina uppdrag har skickats tillbaka.",
+        "backToList": "Tillbaka till revideringar",
+        "round": "Runda {n}",
+        "title": "Revideringsrunda {n} · {job}",
+        "openedBy": "Skickat tillbaka av {name} den {day}",
+        "openedScript": "Under granskning igen: manuset ändrades den {day}",
+        "due": "Senast {day}",
+        "resubmit": "Skicka in igen · {fixed}/{of} åtgärdade",
+        "resubmitted": "Inskickat igen. Byrån granskar de nya versionerna.",
+        "needFixes": "Ladda först upp en ny version av varje annons som skickades tillbaka ({fixed} av {of} klara).",
+        "notOpen": "Den här rundan är stängd.",
+        "fixed": "Ny version uppladdad",
+        "sentBack": "Skickad tillbaka",
+        "commentsOn": "Kommentarerna gäller V{v}, versionen som skickades tillbaka. Byt till den för att se dem i bilden.",
+        "approvedLocked": "Godkänd. Den här annonsen är låst: ingen ny version.",
+        "noteFrom": "Anteckning från {name}",
+        "replyClosed": "Svar stängs när en ny version har laddats upp."
       }
     }
   },

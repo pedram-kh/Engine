@@ -8,6 +8,7 @@
  */
 import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
+import type { RouteLocationRaw } from 'vue-router'
 import { storeToRefs } from 'pinia'
 import type { EditingJobRow } from '@catalyst/api-client'
 
@@ -69,6 +70,13 @@ async function load(): Promise<void> {
   }
 }
 
+/** PL-7.3: a job sent back opens its revision round; every other job its job page. */
+function rowLink(j: EditingJobRow): RouteLocationRaw {
+  return j.state === 'changes_requested'
+    ? { name: 'editor.job.revisions', params: { jobUlid: j.id } }
+    : { name: 'editor.job', params: { jobUlid: j.id } }
+}
+
 function sourceKey(j: EditingJobRow): string {
   return j.assignment_source === 'claimed'
     ? 'app.editing.jobs.claimed'
@@ -118,6 +126,7 @@ onMounted(load)
         :label="t('app.editing.counts.changes')"
         :value="counts?.changes_requested ?? null"
         :loading="counts === null && state === 'loading'"
+        :to="{ name: 'editor.revisions' }"
         data-test="editor-count-changes"
       />
       <AgencyKpiCard
@@ -209,7 +218,7 @@ onMounted(load)
           <router-link
             v-for="j in visible"
             :key="j.id"
-            :to="{ name: 'editor.job', params: { jobUlid: j.id } }"
+            :to="rowLink(j)"
             class="editor-jobs__row"
             role="row"
             :data-test="`editor-job-row-${j.id}`"
