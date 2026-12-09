@@ -644,7 +644,8 @@ function uploader(v: EditingAdVersion): string {
 }
 .ad--compact .ad__stage {
   justify-content: flex-start;
-  padding: 6px;
+  padding: 0;
+  background: none;
 }
 .ad--compact .ad__video,
 .ad--compact .ad__poster {

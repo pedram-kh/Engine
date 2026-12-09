@@ -697,6 +697,15 @@ onMounted(() => void load())
     white-space: nowrap;
   }
 }
+/* Walk C7, measured at 1280: three columns left the player 272 px. From 1280 to 1599 the comments go under the player. */
+@media (min-width: 1280px) and (max-width: 1599px) {
+  .rv__grid {
+    grid-template-columns: 200px minmax(0, 1fr);
+  }
+  .rv__feedback {
+    grid-column: 2;
+  }
+}
 .rv__ads {
   display: flex;
   flex-direction: column;

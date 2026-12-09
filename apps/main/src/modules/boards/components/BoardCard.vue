@@ -78,7 +78,8 @@ const footageItems = computed<number[]>(() =>
   props.card.attributes.footage === undefined ? [] : [1],
 )
 const footageView = computed(() => footageChip(props.card.attributes.footage))
-// PL-7.3 walk C5: the "Ads: …" chip, only when the server sent the `ads` line (wave board, editing flag on, a job in review).
+// PL-7.3 walk C5: the "Ads: …" chip, only when the server sent the `ads` line (wave board, editing flag on, a job in review). It sits
+// on its own line under the status row: that row does not wrap, and a fourth chip cut the texts (seen in the browser at 1600 px).
 const adsLines = computed(() =>
   props.card.attributes.ads === undefined ? [] : [props.card.attributes.ads],
 )
@@ -257,17 +258,6 @@ const dueInfo = computed<DueInfo | null>(() => {
             {{ t(`app.strategy.footage.chip.${footageView.key}`, footageView.params) }}
           </v-chip>
           <v-chip
-            v-for="a in adsLines"
-            :key="`ads-${a.state}`"
-            size="x-small"
-            variant="tonal"
-            :color="a.state === 'approved' ? 'success' : 'primary'"
-            :data-test="`board-card-ads-${card.id}`"
-            :data-ads="a.state"
-          >
-            {{ t(`app.editing.board.chip.${a.state}`, { approved: a.approved, total: a.total }) }}
-          </v-chip>
-          <v-chip
             v-for="n in inWaveItems"
             :key="n"
             size="x-small"
@@ -285,6 +275,18 @@ const dueInfo = computed<DueInfo | null>(() => {
           >
             {{ feeLabel }}
           </span>
+        </div>
+
+        <div v-for="a in adsLines" :key="`ads-${a.state}`" class="mt-2">
+          <v-chip
+            size="x-small"
+            variant="tonal"
+            :color="a.state === 'approved' ? 'success' : 'primary'"
+            :data-test="`board-card-ads-${card.id}`"
+            :data-ads="a.state"
+          >
+            {{ t(`app.editing.board.chip.${a.state}`, { approved: a.approved, total: a.total }) }}
+          </v-chip>
         </div>
 
         <div
