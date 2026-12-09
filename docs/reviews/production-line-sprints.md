@@ -1921,3 +1921,7 @@ No migration alters a table that exists on staging or production. The full lock 
 mailbox (mails read in a mail catcher only); a real bucket (MinIO only: CORS, presigned uploads, 2 GB uploads); a native reading of
 the 24 locales (23 machine-written); drawing by touch (not built: the phone shows a line instead of the tools). Also: the walk
 baselines are not re-recorded; the board card at 390 has a 3 px older overflow (tech-debt 163).
+
+**Addendum 2026-12-09 (CI of the close-out push).** CI run `48385801318` (tip `d1c93670`) needed a re-run of the PostgreSQL
+whole-suite job: the first attempt was cancelled at its 70-minute limit; the re-run passed, and every job of the run is green. The
+limit was raised to 100 minutes in the PL-8 rulings commit (`.github/workflows/ci.yml`, job `backend-pg`, nothing else changed).
