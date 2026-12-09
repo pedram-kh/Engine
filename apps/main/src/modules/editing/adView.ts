@@ -115,3 +115,22 @@ export function uploadedOfTotal(counts: EditingAdCounts): { uploaded: number; to
 export function hasCut(counts: EditingAdCounts | undefined): boolean {
   return counts !== undefined && counts.total - counts.empty > 0
 }
+
+/**
+ * PL-7.3 Stage 2 — the review line under a job ("2 approved · 1 sent back · Round 2"), as message keys and values so each screen
+ * translates it the same way; empty when nothing was decided yet and no round was opened (the screen then draws no node).
+ */
+export function reviewLineParts(
+  counts: EditingAdCounts | undefined,
+  round: number | undefined,
+): Array<{ key: string; values: Record<string, number> }> {
+  const out: Array<{ key: string; values: Record<string, number> }> = []
+  if (counts !== undefined && (counts.approved > 0 || counts.changes_requested > 0))
+    out.push({
+      key: 'app.editing.deliverables.reviewCounts',
+      values: { approved: counts.approved, changes: counts.changes_requested },
+    })
+  if (round !== undefined && round > 0)
+    out.push({ key: 'app.editing.revisions.round', values: { n: round } })
+  return out
+}

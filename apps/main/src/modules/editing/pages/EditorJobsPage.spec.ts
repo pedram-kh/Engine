@@ -144,6 +144,24 @@ describe('EditorJobsPage', () => {
     expect(wrapper.find('[data-test="editor-jobs-loading"]').exists()).toBe(true)
   })
 
+  it('PL-7.3: a job with decisions shows its review line and round; a job without has none (control)', async () => {
+    vi.mocked(editingApi.jobs).mockResolvedValue([
+      jobRow({
+        state: 'changes_requested',
+        round: 1,
+        ads: { total: 2, empty: 0, uploaded: 0, in_review: 0, changes_requested: 1, approved: 1 },
+      }),
+      jobRow({ id: '01JOB0000000000000000000B2', state: 'editing' }),
+    ])
+    const { wrapper } = await mountEditing(EditorJobsPage)
+    expect(wrapper.find('[data-test="editor-job-review-01JOB00000000000000000000A"]').text()).toBe(
+      '1 approved · 1 sent back · Round 1',
+    )
+    expect(
+      wrapper.find('[data-test="editor-job-review-01JOB0000000000000000000B2"]').exists(),
+    ).toBe(false)
+  })
+
   it('PL-7.3: a job sent back links to its revision round; another job to its job page (control); the counter to Revisions', async () => {
     vi.mocked(editingApi.jobs).mockResolvedValue([
       jobRow({ state: 'changes_requested', round: 1 }),

@@ -3615,7 +3615,10 @@
         "link": "Materiały do oddania",
         "pageTitle": "{wave} — materiały do oddania",
         "back": "Wróć do montażu fali",
-        "reviewCounts": "{approved} zatwierdzone · {changes} odesłane"
+        "reviewCounts": "{approved} zatwierdzone · {changes} odesłane",
+        "jobsChanges": "Zlecenia z prośbą o zmiany",
+        "jobsApproved": "Zlecenia w pełni zatwierdzone",
+        "readyLater": "Wszystkie reklamy tej fali są zatwierdzone i gotowe dla klienta. Wysyłka do klienta pojawi się w późniejszej aktualizacji."
       },
       "review": {
         "title": "Recenzuj reklamy",

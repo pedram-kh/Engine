@@ -3615,7 +3615,10 @@
         "link": "Consegne",
         "pageTitle": "{wave} — consegne",
         "back": "Torna all'editing della wave",
-        "reviewCounts": "{approved} approvati · {changes} rimandati"
+        "reviewCounts": "{approved} approvati · {changes} rimandati",
+        "jobsChanges": "Lavori con modifiche richieste",
+        "jobsApproved": "Lavori approvati del tutto",
+        "readyLater": "Tutti gli annunci di questa ondata sono approvati e pronti per il cliente. L’invio al cliente arriverà in un aggiornamento successivo."
       },
       "review": {
         "title": "Rivedi gli annunci",

@@ -3615,7 +3615,10 @@
         "link": "Livrabile",
         "pageTitle": "{wave} — livrabile",
         "back": "Înapoi la editarea valului",
-        "reviewCounts": "{approved} aprobate · {changes} trimise înapoi"
+        "reviewCounts": "{approved} aprobate · {changes} trimise înapoi",
+        "jobsChanges": "Lucrări cu modificări cerute",
+        "jobsApproved": "Lucrări aprobate integral",
+        "readyLater": "Toate reclamele acestui val sunt aprobate și gata pentru client. Trimiterea către client vine într-o actualizare ulterioară."
       },
       "review": {
         "title": "Revizuiește reclamele",

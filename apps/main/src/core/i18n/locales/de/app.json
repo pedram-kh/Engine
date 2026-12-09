@@ -3615,7 +3615,10 @@
         "link": "Lieferungen",
         "pageTitle": "{wave} — Lieferungen",
         "back": "Zurück zum Schnitt der Welle",
-        "reviewCounts": "{approved} freigegeben · {changes} zurückgeschickt"
+        "reviewCounts": "{approved} freigegeben · {changes} zurückgeschickt",
+        "jobsChanges": "Aufträge mit Änderungswunsch",
+        "jobsApproved": "Vollständig freigegebene Aufträge",
+        "readyLater": "Alle Ads dieser Welle sind freigegeben und bereit für den Kunden. Das Senden an den Kunden kommt in einem späteren Update."
       },
       "review": {
         "title": "Ads prüfen",

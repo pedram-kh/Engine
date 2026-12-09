@@ -3615,7 +3615,10 @@
         "link": "Deliverables",
         "pageTitle": "{wave} — deliverables",
         "back": "Back to the wave's editing",
-        "reviewCounts": "{approved} approved · {changes} sent back"
+        "reviewCounts": "{approved} approved · {changes} sent back",
+        "jobsChanges": "Jobs with changes requested",
+        "jobsApproved": "Jobs fully approved",
+        "readyLater": "Every ad of this wave is approved and ready for the client. Sending to the client comes in a later update."
       },
       "review": {
         "title": "Review ads",

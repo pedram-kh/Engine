@@ -3615,7 +3615,10 @@
         "link": "Toimitukset",
         "pageTitle": "{wave} — toimitukset",
         "back": "Takaisin aallon editointiin",
-        "reviewCounts": "{approved} hyväksytty · {changes} palautettu"
+        "reviewCounts": "{approved} hyväksytty · {changes} palautettu",
+        "jobsChanges": "Työt, joihin pyydetty muutoksia",
+        "jobsApproved": "Kokonaan hyväksytyt työt",
+        "readyLater": "Tämän aallon kaikki mainokset on hyväksytty ja valmiita asiakkaalle. Lähetys asiakkaalle tulee myöhemmässä päivityksessä."
       },
       "review": {
         "title": "Tarkista mainokset",

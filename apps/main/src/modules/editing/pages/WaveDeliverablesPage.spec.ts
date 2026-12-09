@@ -124,6 +124,50 @@ describe('WaveDeliverablesPage', () => {
     expect(wrapper.find('[data-test="deliverables-ready"]').text()).toContain('Yes')
   })
 
+  it('PL-7.3: ready for the client says sending to the client comes later; not ready draws no such line (control)', async () => {
+    vi.mocked(editingApi.deliverables).mockResolvedValue(
+      deliverables({ ready_for_client: true, not_ready_reason: null }),
+    )
+    const { wrapper } = await mountEditing(WaveDeliverablesPage, {
+      role: 'agency_admin',
+      path: PATH,
+    })
+    expect(wrapper.find('[data-test="deliverables-ready"]').attributes('data-ready')).toBe('yes')
+    expect(wrapper.find('[data-test="deliverables-ready-later"]').text()).toContain(
+      'Sending to the client comes in a later update.',
+    )
+    wrapper.unmount()
+    vi.mocked(editingApi.deliverables).mockResolvedValue(deliverables())
+    const again = await mountEditing(WaveDeliverablesPage, { role: 'agency_admin', path: PATH })
+    expect(again.wrapper.find('[data-test="deliverables-ready"]').attributes('data-ready')).toBe(
+      'no',
+    )
+    expect(again.wrapper.find('[data-test="deliverables-ready-later"]').exists()).toBe(false)
+  })
+
+  it('PL-7.3: a job with decisions shows its review line and round; the wave counts its jobs sent back and approved', async () => {
+    const d = deliverables()
+    const job = d.creators[0]!.jobs[0]!
+    d.creators[0]!.jobs[0] = {
+      ...job,
+      state: 'changes_requested',
+      round: 2,
+      counts: { ...job.counts, uploaded: 0, approved: 1, changes_requested: 1 },
+    }
+    d.counts = { ...d.counts, jobs_changes_requested: 1, jobs_approved: 0 }
+    vi.mocked(editingApi.deliverables).mockResolvedValue(d)
+    const { wrapper } = await mountEditing(WaveDeliverablesPage, {
+      role: 'agency_admin',
+      path: PATH,
+    })
+    expect(wrapper.find('[data-test="deliverables-job-review-JOBA"]').text()).toBe(
+      '1 approved · 1 sent back · Round 2',
+    )
+    expect(wrapper.find('[data-test="deliverables-count-jobs-changes"]').text()).toContain('1 /')
+    expect(wrapper.find('[data-test="deliverables-count-jobs-approved"]').text()).toContain('0 /')
+    expect(wrapper.findAll('[data-test^="deliverables-job-review-"]')).toHaveLength(1)
+  })
+
   it('Play opens the player; Download follows the link (where the job may be opened)', async () => {
     vi.mocked(editingApi.play).mockResolvedValue({
       url: 'https://media.example.test/v.mp4',

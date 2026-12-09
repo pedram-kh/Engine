@@ -12,6 +12,8 @@ import type { EditingJobRow } from '@catalyst/api-client'
 
 import { editingApi } from '@/modules/editing/api/editing.api'
 import { reviewable } from '@/modules/editing/jobView'
+import { reviewLineParts } from '@/modules/editing/adView'
+import EditingJobPill from '@/modules/editing/components/EditingJobPill.vue'
 
 const props = defineProps<{
   agencyId: string
@@ -32,29 +34,51 @@ onMounted(async () => {
     jobs.value = []
   }
 })
+
+/** PL-7.3: the job's review line ("2 approved · 1 sent back · Round 2") as a zero-or-one list: nothing decided, no node. */
+function reviewLines(j: EditingJobRow): string[] {
+  const parts = reviewLineParts(j.ads, j.round)
+  return parts.length === 0 ? [] : [parts.map((p) => t(p.key, p.values)).join(' · ')]
+}
 </script>
 
 <template>
-  <div v-if="jobs.length > 0" class="d-flex flex-wrap ga-2 mt-3" data-test="board-card-review-ads">
-    <v-btn
+  <div
+    v-if="jobs.length > 0"
+    class="d-flex flex-column ga-2 mt-3"
+    data-test="board-card-review-ads"
+  >
+    <div
       v-for="j in jobs"
       :key="j.id"
-      size="small"
-      variant="tonal"
-      color="primary"
-      class="text-none"
-      prepend-icon="mdi-movie-check-outline"
-      :to="{
-        name: 'waves.editing.review',
-        params: { ulid: brandId, waveUlid: waveId, jobUlid: j.id },
-      }"
-      :data-test="`board-card-review-ads-${j.id}`"
+      class="d-flex flex-wrap align-center ga-2"
+      :data-test="`board-card-review-state-${j.id}`"
     >
-      {{
-        jobs.length > 1
-          ? t('app.editing.review.openScript', { n: j.script_number })
-          : t('app.editing.review.open')
-      }}
-    </v-btn>
+      <v-btn
+        size="small"
+        variant="tonal"
+        color="primary"
+        class="text-none"
+        prepend-icon="mdi-movie-check-outline"
+        :to="{
+          name: 'waves.editing.review',
+          params: { ulid: brandId, waveUlid: waveId, jobUlid: j.id },
+        }"
+        :data-test="`board-card-review-ads-${j.id}`"
+      >
+        {{
+          jobs.length > 1
+            ? t('app.editing.review.openScript', { n: j.script_number })
+            : t('app.editing.review.open')
+        }}
+      </v-btn>
+      <EditingJobPill :job="j" />
+      <span
+        v-for="line in reviewLines(j)"
+        :key="`review-${j.id}-${line}`"
+        class="text-caption text-medium-emphasis"
+        >{{ line }}</span
+      >
+    </div>
   </div>
 </template>

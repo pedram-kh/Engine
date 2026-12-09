@@ -26,7 +26,7 @@ import EditingJobPill from '@/modules/editing/components/EditingJobPill.vue'
 import EditingJobPanel from '@/modules/editing/components/EditingJobPanel.vue'
 import WaveEditingSpecCard from '@/modules/editing/components/WaveEditingSpecCard.vue'
 import AdThumb from '@/modules/editing/components/AdThumb.vue'
-import { uploadedOfTotal } from '@/modules/editing/adView'
+import { reviewLineParts, uploadedOfTotal } from '@/modules/editing/adView'
 
 const { t, locale } = useI18n()
 const route = useRoute()
@@ -105,6 +105,12 @@ onMounted(async () => {
   }
   await Promise.all([load(), loadEditors(), loadWave()])
 })
+
+/** PL-7.3: the job's review line ("2 approved · 1 sent back · Round 2") as a zero-or-one list: nothing decided, no node. */
+function reviewLines(j: EditingJobRow): string[] {
+  const parts = reviewLineParts(j.ads, j.round)
+  return parts.length === 0 ? [] : [parts.map((p) => t(p.key, p.values)).join(' · ')]
+}
 </script>
 
 <template>
@@ -199,6 +205,13 @@ onMounted(async () => {
                   />
                   <span class="text-caption">
                     {{ j.ads ? t('app.editing.job.adsUploaded', uploadedOfTotal(j.ads)) : '—' }}
+                    <span
+                      v-for="line in reviewLines(j)"
+                      :key="`review-${j.id}-${line}`"
+                      class="d-block editing-text-secondary"
+                      :data-test="`wave-editing-job-review-${j.id}`"
+                      >{{ line }}</span
+                    >
                   </span>
                 </span>
               </td>

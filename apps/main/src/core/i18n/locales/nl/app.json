@@ -3615,7 +3615,10 @@
         "link": "Oplevering",
         "pageTitle": "{wave} — oplevering",
         "back": "Terug naar de montage van de wave",
-        "reviewCounts": "{approved} goedgekeurd · {changes} teruggestuurd"
+        "reviewCounts": "{approved} goedgekeurd · {changes} teruggestuurd",
+        "jobsChanges": "Opdrachten met gevraagde wijzigingen",
+        "jobsApproved": "Volledig goedgekeurde opdrachten",
+        "readyLater": "Alle ads van deze golf zijn goedgekeurd en klaar voor de klant. Versturen naar de klant komt in een latere update."
       },
       "review": {
         "title": "Ads beoordelen",

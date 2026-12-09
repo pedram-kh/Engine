@@ -3615,7 +3615,10 @@
         "link": "Üleantavad tööd",
         "pageTitle": "{wave} — üleantavad tööd",
         "back": "Tagasi laine montaaži juurde",
-        "reviewCounts": "{approved} kinnitatud · {changes} tagasi saadetud"
+        "reviewCounts": "{approved} kinnitatud · {changes} tagasi saadetud",
+        "jobsChanges": "Tööd, kus paluti muudatusi",
+        "jobsApproved": "Täielikult kinnitatud tööd",
+        "readyLater": "Selle laine kõik reklaamid on kinnitatud ja kliendi jaoks valmis. Kliendile saatmine tuleb hilisemas uuenduses."
       },
       "review": {
         "title": "Vaata reklaamid üle",

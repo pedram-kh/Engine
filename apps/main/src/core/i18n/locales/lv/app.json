@@ -3615,7 +3615,10 @@
         "link": "Nododamie materiāli",
         "pageTitle": "{wave} — nododamie materiāli",
         "back": "Atpakaļ uz viļņa montāžu",
-        "reviewCounts": "{approved} apstiprinātas · {changes} atgrieztas"
+        "reviewCounts": "{approved} apstiprinātas · {changes} atgrieztas",
+        "jobsChanges": "Darbi ar pieprasītām izmaiņām",
+        "jobsApproved": "Pilnībā apstiprināti darbi",
+        "readyLater": "Visas šī viļņa reklāmas ir apstiprinātas un gatavas klientam. Nosūtīšana klientam būs vēlākā atjauninājumā."
       },
       "review": {
         "title": "Pārskatīt reklāmas",

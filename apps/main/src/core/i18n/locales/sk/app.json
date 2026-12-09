@@ -3615,7 +3615,10 @@
         "link": "Výstupy",
         "pageTitle": "{wave} — výstupy",
         "back": "Späť na strih vlny",
-        "reviewCounts": "{approved} schválené · {changes} vrátené"
+        "reviewCounts": "{approved} schválené · {changes} vrátené",
+        "jobsChanges": "Zákazky s požadovanými zmenami",
+        "jobsApproved": "Úplne schválené zákazky",
+        "readyLater": "Všetky reklamy tejto vlny sú schválené a pripravené pre klienta. Odoslanie klientovi príde v neskoršej aktualizácii."
       },
       "review": {
         "title": "Skontrolovať reklamy",

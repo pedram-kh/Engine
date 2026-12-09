@@ -3615,7 +3615,10 @@
         "link": "Leadandók",
         "pageTitle": "{wave} — leadandók",
         "back": "Vissza a hullám vágásához",
-        "reviewCounts": "{approved} jóváhagyva · {changes} visszaküldve"
+        "reviewCounts": "{approved} jóváhagyva · {changes} visszaküldve",
+        "jobsChanges": "Módosítást kérő munkák",
+        "jobsApproved": "Teljesen jóváhagyott munkák",
+        "readyLater": "A hullám minden hirdetése jóváhagyva és kész az ügyfélnek. Az ügyfélnek küldés egy későbbi frissítésben érkezik."
       },
       "review": {
         "title": "Hirdetések ellenőrzése",

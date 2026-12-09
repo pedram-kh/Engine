@@ -151,6 +151,22 @@ describe('WaveEditingPage', () => {
     expect(wrapper.find('[data-test="wave-editing-review-EDITING"]').exists()).toBe(false)
   })
 
+  it('PL-7.3: a job with decisions shows its review line and round; a job without has none (control)', async () => {
+    vi.mocked(editingApi.jobs).mockResolvedValue([
+      jobRow({
+        state: 'changes_requested',
+        round: 1,
+        ads: { total: 3, empty: 0, uploaded: 0, in_review: 1, changes_requested: 1, approved: 1 },
+      }),
+      jobRow({ id: 'EDITING', state: 'editing' }),
+    ])
+    const { wrapper } = await mountEditing(WaveEditingPage, { role: 'agency_staff', path: PATH })
+    expect(
+      wrapper.find('[data-test="wave-editing-job-review-01JOB00000000000000000000A"]').text(),
+    ).toBe('1 approved · 1 sent back · Round 1')
+    expect(wrapper.find('[data-test="wave-editing-job-review-EDITING"]').exists()).toBe(false)
+  })
+
   it('lists the wave jobs with stage, editor (or the pool) and due day', async () => {
     const { wrapper } = await mountEditing(WaveEditingPage, { role: 'agency_manager', path: PATH })
     expect(editingApi.jobs).toHaveBeenCalledWith('AGENCY', 'all', '01WAVE0000000000000000000A')

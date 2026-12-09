@@ -3615,7 +3615,10 @@
         "link": "Entregables",
         "pageTitle": "{wave} — entregables",
         "back": "Volver a la edición de la oleada",
-        "reviewCounts": "{approved} aprobados · {changes} devueltos"
+        "reviewCounts": "{approved} aprobados · {changes} devueltos",
+        "jobsChanges": "Trabajos con cambios solicitados",
+        "jobsApproved": "Trabajos aprobados por completo",
+        "readyLater": "Todos los anuncios de esta oleada están aprobados y listos para el cliente. El envío al cliente llegará en una actualización posterior."
       },
       "review": {
         "title": "Revisar anuncios",

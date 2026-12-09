@@ -3615,7 +3615,10 @@
         "link": "Konsenji",
         "pageTitle": "{wave} — konsenji",
         "back": "Lura għall-editjar tal-mewġ",
-        "reviewCounts": "{approved} approvati · {changes} mibgħuta lura"
+        "reviewCounts": "{approved} approvati · {changes} mibgħuta lura",
+        "jobsChanges": "Xogħlijiet b’bidliet mitluba",
+        "jobsApproved": "Xogħlijiet approvati għal kollox",
+        "readyLater": "Ir-reklami kollha ta’ din il-mewġa huma approvati u lesti għall-klijent. Il-bgħit lill-klijent jiġi f’aġġornament aktar tard."
       },
       "review": {
         "title": "Irrevedi r-reklami",

@@ -922,6 +922,25 @@ describe('BoardCardDrawer', () => {
       wrapper.unmount()
     })
 
+    it('flag on: each link shows its job state and review line', async () => {
+      vi.mocked(editingApi.jobs).mockResolvedValue([
+        {
+          id: 'JOB1',
+          slot: 'SLOT1',
+          state: 'changes_requested',
+          script_number: 1,
+          script_removed: false,
+          round: 1,
+          ads: { total: 2, empty: 0, uploaded: 0, in_review: 0, changes_requested: 1, approved: 1 },
+        } as never,
+      ])
+      const wrapper = await mountDrawer(card('a1'), [], { waveHandoff: WAVE, editing: true })
+      const state = wrapper.find('[data-test="board-card-review-state-JOB1"]')
+      expect(state.text()).toContain('Changes requested')
+      expect(state.text()).toContain('1 approved · 1 sent back · Round 1')
+      wrapper.unmount()
+    })
+
     it('flag on but nothing sent for review yet: no node', async () => {
       vi.mocked(editingApi.jobs).mockResolvedValue([row('JOB2', 'SLOT1', 'editing')])
       const wrapper = await mountDrawer(card('a1'), [], { waveHandoff: WAVE, editing: true })

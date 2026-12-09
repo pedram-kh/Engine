@@ -3615,7 +3615,10 @@
         "link": "Izdelki",
         "pageTitle": "{wave} — izdelki",
         "back": "Nazaj na montažo vala",
-        "reviewCounts": "{approved} odobrenih · {changes} vrnjenih"
+        "reviewCounts": "{approved} odobrenih · {changes} vrnjenih",
+        "jobsChanges": "Dela z zahtevanimi spremembami",
+        "jobsApproved": "Povsem odobrena dela",
+        "readyLater": "Vsi oglasi tega vala so odobreni in pripravljeni za stranko. Pošiljanje stranki pride v poznejši posodobitvi."
       },
       "review": {
         "title": "Preglej oglase",

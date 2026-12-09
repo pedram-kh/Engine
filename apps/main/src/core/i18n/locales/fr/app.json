@@ -3615,7 +3615,10 @@
         "link": "Livrables",
         "pageTitle": "{wave} — livrables",
         "back": "Retour au montage de la vague",
-        "reviewCounts": "{approved} approuvées · {changes} renvoyées"
+        "reviewCounts": "{approved} approuvées · {changes} renvoyées",
+        "jobsChanges": "Missions avec modifications demandées",
+        "jobsApproved": "Missions entièrement approuvées",
+        "readyLater": "Toutes les pubs de cette vague sont approuvées et prêtes pour le client. L’envoi au client arrive dans une mise à jour ultérieure."
       },
       "review": {
         "title": "Revoir les publicités",

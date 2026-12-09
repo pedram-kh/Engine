@@ -3615,7 +3615,10 @@
         "link": "Leverancer",
         "pageTitle": "{wave} — leverancer",
         "back": "Tilbage til bølgens redigering",
-        "reviewCounts": "{approved} godkendt · {changes} sendt tilbage"
+        "reviewCounts": "{approved} godkendt · {changes} sendt tilbage",
+        "jobsChanges": "Opgaver med ønskede ændringer",
+        "jobsApproved": "Helt godkendte opgaver",
+        "readyLater": "Alle annoncer i denne bølge er godkendt og klar til kunden. Afsendelse til kunden kommer i en senere opdatering."
       },
       "review": {
         "title": "Gennemgå annoncer",

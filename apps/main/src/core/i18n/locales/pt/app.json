@@ -3615,7 +3615,10 @@
         "link": "Entregáveis",
         "pageTitle": "{wave} — entregáveis",
         "back": "Voltar à edição da vaga",
-        "reviewCounts": "{approved} aprovados · {changes} devolvidos"
+        "reviewCounts": "{approved} aprovados · {changes} devolvidos",
+        "jobsChanges": "Trabalhos com alterações pedidas",
+        "jobsApproved": "Trabalhos totalmente aprovados",
+        "readyLater": "Todos os anúncios desta vaga estão aprovados e prontos para o cliente. O envio ao cliente chega numa atualização posterior."
       },
       "review": {
         "title": "Rever anúncios",

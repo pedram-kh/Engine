@@ -3615,7 +3615,10 @@
         "link": "Pateikiami darbai",
         "pageTitle": "{wave} — pateikiami darbai",
         "back": "Atgal į bangos montavimą",
-        "reviewCounts": "{approved} patvirtinta · {changes} grąžinta"
+        "reviewCounts": "{approved} patvirtinta · {changes} grąžinta",
+        "jobsChanges": "Darbai, kuriems paprašyta pakeitimų",
+        "jobsApproved": "Visiškai patvirtinti darbai",
+        "readyLater": "Visos šios bangos reklamos patvirtintos ir paruoštos klientui. Siuntimas klientui bus vėlesniame atnaujinime."
       },
       "review": {
         "title": "Peržiūrėti reklamas",

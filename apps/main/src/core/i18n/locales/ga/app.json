@@ -3615,7 +3615,10 @@
         "link": "Seachadtaí",
         "pageTitle": "{wave} — seachadtaí",
         "back": "Ar ais chuig eagarthóireacht an toinn",
-        "reviewCounts": "{approved} ceadaithe · {changes} seolta ar ais"
+        "reviewCounts": "{approved} ceadaithe · {changes} seolta ar ais",
+        "jobsChanges": "Jabanna le hathruithe iarrtha",
+        "jobsApproved": "Jabanna ceadaithe go hiomlán",
+        "readyLater": "Tá gach fógra den tonn seo ceadaithe agus réidh don chliant. Tiocfaidh seoladh chuig an gcliant i nuashonrú níos déanaí."
       },
       "review": {
         "title": "Athbhreithnigh na fógraí",

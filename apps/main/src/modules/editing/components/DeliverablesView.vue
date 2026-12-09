@@ -22,7 +22,7 @@ import AdThumb from '@/modules/editing/components/AdThumb.vue'
 import EditingJobPill from '@/modules/editing/components/EditingJobPill.vue'
 import { editingApi } from '@/modules/editing/api/editing.api'
 import { editingErrorKey } from '@/modules/editing/editingErrors'
-import { AD_STATE_TONES, uploadedOfTotal } from '@/modules/editing/adView'
+import { AD_STATE_TONES, reviewLineParts, uploadedOfTotal } from '@/modules/editing/adView'
 import { followLink } from '@/modules/editing/jobView'
 import '@/modules/editing/editing.css'
 
@@ -41,6 +41,12 @@ const { t } = useI18n()
 const STATES = ['empty', 'uploaded', 'in_review', 'changes_requested', 'approved'] as const
 
 const tally = computed(() => uploadedOfTotal(props.data.counts))
+
+/** PL-7.3: the job's review line ("2 approved · 1 sent back · Round 2") as a zero-or-one list: nothing decided, no node. */
+function reviewLines(job: EditingDeliverableJob): string[] {
+  const parts = reviewLineParts(job.counts, job.round)
+  return parts.length === 0 ? [] : [parts.map((p) => t(p.key, p.values)).join(' · ')]
+}
 /** The wave's creators (the server's total: an editor's list holds only their own jobs, walk fix B3). */
 const creatorCount = computed(() => props.data.counts.creators)
 /**
@@ -193,16 +199,12 @@ function closePlayer(): void {
                   }}</span>
                 </span>
                 <span
-                  v-if="job.counts.approved > 0 || job.counts.changes_requested > 0"
+                  v-for="line in reviewLines(job)"
+                  :key="`review-${job.id}-${line}`"
                   class="text-caption editing-text-secondary"
                   :data-test="`deliverables-job-review-${job.id}`"
                 >
-                  {{
-                    t('app.editing.deliverables.reviewCounts', {
-                      approved: job.counts.approved,
-                      changes: job.counts.changes_requested,
-                    })
-                  }}
+                  {{ line }}
                 </span>
                 <v-btn
                   v-for="l in linksFor(job)"
@@ -308,10 +310,29 @@ function closePlayer(): void {
               }}</span>
               <span>{{ data.counts.jobs_in_review }} / {{ data.counts.jobs }}</span>
             </li>
+            <li data-test="deliverables-count-jobs-changes">
+              <span class="editing-text-secondary">{{
+                t('app.editing.deliverables.jobsChanges')
+              }}</span>
+              <span>{{ data.counts.jobs_changes_requested ?? 0 }} / {{ data.counts.jobs }}</span>
+            </li>
+            <li data-test="deliverables-count-jobs-approved">
+              <span class="editing-text-secondary">{{
+                t('app.editing.deliverables.jobsApproved')
+              }}</span>
+              <span>{{ data.counts.jobs_approved ?? 0 }} / {{ data.counts.jobs }}</span>
+            </li>
           </ul>
           <v-divider class="my-2" />
-          <div class="dlv__ready" data-test="deliverables-ready">
-            <v-icon icon="mdi-lock-outline" size="16" />
+          <div
+            class="dlv__ready"
+            data-test="deliverables-ready"
+            :data-ready="data.ready_for_client ? 'yes' : 'no'"
+          >
+            <v-icon
+              :icon="data.ready_for_client ? 'mdi-check-circle-outline' : 'mdi-lock-outline'"
+              size="16"
+            />
             <span>{{ t('app.editing.deliverables.readyLabel') }}</span>
             <strong>{{
               data.ready_for_client
@@ -319,6 +340,13 @@ function closePlayer(): void {
                 : t('app.editing.deliverables.readyNo')
             }}</strong>
           </div>
+          <p
+            v-if="data.ready_for_client"
+            class="text-caption editing-text-secondary mt-2 mb-0"
+            data-test="deliverables-ready-later"
+          >
+            {{ t('app.editing.deliverables.readyLater') }}
+          </p>
         </div>
       </aside>
     </div>

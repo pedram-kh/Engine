@@ -3615,7 +3615,10 @@
         "link": "Leveranser",
         "pageTitle": "{wave} — leveranser",
         "back": "Tillbaka till vågens redigering",
-        "reviewCounts": "{approved} godkända · {changes} återskickade"
+        "reviewCounts": "{approved} godkända · {changes} återskickade",
+        "jobsChanges": "Uppdrag med begärda ändringar",
+        "jobsApproved": "Helt godkända uppdrag",
+        "readyLater": "Alla annonser i den här vågen är godkända och klara för kunden. Att skicka till kunden kommer i en senare uppdatering."
       },
       "review": {
         "title": "Granska annonser",

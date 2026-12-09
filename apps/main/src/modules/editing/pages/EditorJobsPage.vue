@@ -22,7 +22,7 @@ import EditingPoolCard from '@/modules/editing/components/EditingPoolCard.vue'
 import { editingApi } from '@/modules/editing/api/editing.api'
 import { useEditorCounts } from '@/modules/editing/composables/useEditorCounts'
 import { JOB_STATES, formatDay, matchesSearch } from '@/modules/editing/jobView'
-import { uploadedOfTotal } from '@/modules/editing/adView'
+import { reviewLineParts, uploadedOfTotal } from '@/modules/editing/adView'
 import AdThumb from '@/modules/editing/components/AdThumb.vue'
 import '@/modules/editing/editing.css'
 
@@ -84,6 +84,12 @@ function sourceKey(j: EditingJobRow): string {
 }
 
 onMounted(load)
+
+/** PL-7.3: the job's review line ("2 approved · 1 sent back · Round 2") as a zero-or-one list: nothing decided, no node. */
+function reviewLines(j: EditingJobRow): string[] {
+  const parts = reviewLineParts(j.ads, j.round)
+  return parts.length === 0 ? [] : [parts.map((p) => t(p.key, p.values)).join(' · ')]
+}
 </script>
 
 <template>
@@ -249,6 +255,14 @@ onMounted(load)
                   :data-test="`editor-job-ads-${j.id}`"
                 >
                   {{ t('app.editing.job.adsUploaded', uploadedOfTotal(j.ads)) }}
+                </span>
+                <span
+                  v-for="line in reviewLines(j)"
+                  :key="`review-${j.id}-${line}`"
+                  class="d-block text-caption editing-text-secondary"
+                  :data-test="`editor-job-review-${j.id}`"
+                >
+                  {{ line }}
                 </span>
               </span>
             </span>

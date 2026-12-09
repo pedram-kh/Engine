@@ -3615,7 +3615,10 @@
         "link": "Isporuke",
         "pageTitle": "{wave} — isporuke",
         "back": "Natrag na montažu vala",
-        "reviewCounts": "{approved} odobreno · {changes} vraćeno"
+        "reviewCounts": "{approved} odobreno · {changes} vraćeno",
+        "jobsChanges": "Poslovi sa zatraženim izmjenama",
+        "jobsApproved": "Potpuno odobreni poslovi",
+        "readyLater": "Svi oglasi ovog vala su odobreni i spremni za klijenta. Slanje klijentu dolazi u kasnijem ažuriranju."
       },
       "review": {
         "title": "Pregledaj oglase",
