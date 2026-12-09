@@ -11,7 +11,7 @@ use Illuminate\Support\Facades\Schema;
  * @migration-risk low
  *
  * PROD-DATA RISK: NONE. `editing_comments` was created in PL-7.3 Stage 1 and has run on no environment other than local and CI (staging
- * runs `d710c0cf`, before PL-7.3); it holds no live row anywhere. Schema only, no row read or written: one nullable column with no default
+ * runs `eb58f889` by the deploy log, before PL-7.3); it holds no live row anywhere. Schema only, no row read or written: one nullable column with no default
  * (catalog-only on PostgreSQL), its self-referencing foreign key, one index and, on PostgreSQL, one CHECK. The foreign key and the CHECK
  * take a SHARE ROW EXCLUSIVE / ACCESS EXCLUSIVE lock on `editing_comments` only, for the migration transaction.
  * `SET LOCAL lock_timeout = '5s'` is the first statement on PostgreSQL.
