@@ -1949,3 +1949,17 @@ The earlier text above is kept as it was written; these addenda say what replace
 origin>`, `img-src 'self' data: blob: <API origin> <storage origin>`, `media-src 'self' blob: <storage origin>`; the API origin comes
   from `VITE_API_BASE_URL` (unset or a path: nothing added), the storage origin from `CATALYST_PORTAL_STORAGE_ORIGIN`; anything else
   fails the build.
+
+### Addenda to earlier rulings and checklist rows: PL-8 RQ12 (2026-12-10, built in Stage 1 Part 1)
+
+- **PL-4.2 ruling 13** (line 889 above, "Images are streamed by the API … `no-store`, no signed links"): **For ad videos and
+  thumbnails replaced by PL-8 RQ12 (2026-12-09).** The brand's people play an ad by a short signed link of the bucket, issued only
+  after the client wall has passed for that exact SENT version (the person's brand, the batch with the client, the item in the batch,
+  the item's own `ad_version_id`); never an unsent version or raw footage (no parameter names a version or a key); 15 minutes for play
+  and thumbnails, 5 minutes for downloads (`ClientAdMedia` constants, pinned by `ClientAdWallTest`); never logged, stored, mailed or put
+  in a notification (the PL-6.3 canary copied in `ClientAdWallTest`); the answer is `no-store`. Concept images, script images and
+  creator photos keep being streamed exactly as ruling 13 says.
+- **PL-4.2 merge row 36** (line 907 above, storage access for portal people, streamed): **addendum:** ad videos and their thumbnails
+  come to the portal by short signed links straight from the bucket. The bucket's CORS must allow the portal origin for media (GET,
+  range requests), and the portal's CSP `media-src` and `img-src` carry the storage origin (`CATALYST_PORTAL_STORAGE_ORIGIN`, Part P).
+  Not read on any environment; to be confirmed before PL-8's screens go to staging.

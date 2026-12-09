@@ -101,6 +101,9 @@ on its own (`docs/reviews/pl-4-2-break-reverts.md`):
 
 Client payloads are an allow-list: `SharedWaveView` names every field it sends and imports no agency presenter. Images are streamed by the
 API on every request with the person, the share, the tick and the frozen version re-checked each time (`no-store`, no signed links).
+PL-8 (RQ12, 2026-12-09): ad videos and their thumbnails are the one exception: a short signed link of the SENT version only, issued
+after the client wall has passed for that exact item and version, 15 minutes for play and thumbnails and 5 for downloads, never logged,
+stored, mailed or put in a notification, the answer `no-store` (`ClientAdWall`, `ClientAdMedia`).
 Preview as client uses the same builder on the agency stack (`client-preview` routes: an agency session, any agency role, no client
 session, never a "seen" row).
 
