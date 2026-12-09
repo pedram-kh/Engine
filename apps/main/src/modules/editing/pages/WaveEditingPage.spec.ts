@@ -120,7 +120,7 @@ describe('WaveEditingPage', () => {
     ])
     const { wrapper } = await mountEditing(WaveEditingPage, { role: 'agency_staff', path: PATH })
     const ads = wrapper.find('[data-test="wave-editing-job-ads-01JOB00000000000000000000A"]')
-    expect(ads.text()).toBe('3 of 3 ads uploaded')
+    expect(ads.text()).toBe('Ads uploaded: 3 of 3') // walk C4
     expect(ads.find('[data-test="ad-thumb-image"]').exists()).toBe(true)
     expect(
       wrapper.find('[data-test="wave-editing-job-01JOB00000000000000000000A"]').text(),

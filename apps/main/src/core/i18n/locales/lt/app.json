@@ -3371,7 +3371,7 @@
         "missingTitle": "Šis darbas nepasiekiamas",
         "missingBody": "Galbūt jis atiduotas kitam montuotojui arba jo nebėra telkinyje.",
         "uploadAds": "Įkelti galutines reklamas",
-        "adsUploaded": "Įkelta reklamų: {uploaded} iš {total}",
+        "adsUploaded": "Įkeltos reklamos: {uploaded} iš {total}",
         "giveBackGone": "Galutinė reklama įkelta, todėl šios užduoties nebegalima grąžinti. Paklauskite vadovo, ar ją reikia perduoti kitam žmogui.",
         "openRound": "Atidaryti taisymų ratą"
       },
@@ -3526,7 +3526,7 @@
       "formerMember": "Buvęs narys",
       "ads": {
         "title": "Įkelti galutines reklamas",
-        "tally": "Laukiama reklamų šiai užduočiai: {total} · įkelta {uploaded} iš {total}",
+        "tally": "Šiam darbui laukiamos reklamos: {total} · įkelta: {uploaded} iš {total}",
         "adNumber": "Reklama {n}",
         "hookCode": "Hook {code}",
         "state": {
@@ -3593,22 +3593,22 @@
       "deliverables": {
         "title": "Pateikiami darbai",
         "editorSub": "Jūsų pačių užduočių reklamos su kiekvienos bangos bendrais skaičiais. Tik skaitoma.",
-        "agencySub": "Visos šios bangos reklamos, sugrupuotos pagal kūrėjus. Tik skaitoma.",
+        "agencySub": "Visos šios bangos reklamos, sugrupuotos pagal kūrėjus.",
         "wave": "Banga",
         "noWaves": "Dar neturite užduočių jokioje bangoje.",
         "empty": "Šioje bangoje dar nėra montavimo užduočių.",
         "readOnly": "Šį puslapį galite peržiūrėti; čia nieko keisti negalima.",
         "notReadyTitle": "Klientui dar nepasiruošta",
         "reasonNoAds": "Šiai bangai dar nepadaryta jokių reklamų.",
-        "reasonNotApproved": "Patvirtinta reklamų: {approved} iš {total}.",
-        "reasonLater": "Reklamų tvirtinimas ir siuntimas klientui atsiras vėlesniame atnaujinime.",
+        "reasonNotApproved": "Patvirtintos reklamos: {approved} iš {total}.",
+        "reasonLater": "Siuntimas klientui atsiras viename iš vėlesnių atnaujinimų.",
         "script": "Scenarijus {n}",
         "editedBy": "Montavo {name}",
         "noEditor": "Montuotojo dar nėra",
         "ofUploaded": "/{total} įkelta",
         "current": "Dabartinė: V{v}",
         "batch": "Ši banga",
-        "ofAds": "iš {total} reklamų įkelta · kūrėjų: {creators}",
+        "ofAds": "iš {total} įkelta",
         "jobsInReview": "Užduotys peržiūroje",
         "readyLabel": "Paruošta klientui",
         "readyYes": "Taip",
@@ -3620,12 +3620,13 @@
         "reviewCounts": "{approved} patvirtinta · {changes} grąžinta",
         "jobsChanges": "Darbai, kuriems paprašyta pakeitimų",
         "jobsApproved": "Visiškai patvirtinti darbai",
-        "readyLater": "Visos šios bangos reklamos patvirtintos ir paruoštos klientui. Siuntimas klientui bus vėlesniame atnaujinime."
+        "readyLater": "Visos šios bangos reklamos patvirtintos ir paruoštos klientui. Siuntimas klientui bus vėlesniame atnaujinime.",
+        "creatorCount": "{count} kūrėjas | kūrėjai: {count}"
       },
       "review": {
         "title": "Peržiūrėti reklamas",
         "back": "Atgal į bangos montavimą",
-        "approvedOf": "Patvirtinta {approved} iš {total} reklamų",
+        "approvedOf": "Patvirtintos reklamos: {approved} iš {total}",
         "allApproved": "Visos šio darbo reklamos patvirtintos. Siuntimas klientui bus vėlesniame atnaujinime.",
         "ads": "Šio darbo reklamos",
         "adLabel": "Reklama {n} · Hook {code}",
@@ -3677,7 +3678,7 @@
           "pauseFirst": "Pristabdykite vaizdo įrašą, kad pakomentuotumėte akimirką.",
           "label": "Jūsų komentaras",
           "draw": "Piešti",
-          "drawingCount": "Piešinys: {n} figūros",
+          "drawingCount": "Formos piešinyje: {n}",
           "send": "Komentuoti"
         },
         "comments": {
@@ -3719,7 +3720,7 @@
           "notNow": "Dėl šios reklamos dabar negalima priimti sprendimo.",
           "dialogTitle": "Prašyti pakeitimų",
           "noteLabel": "Pastaba montuotojui",
-          "noteOptional": "Pastaba gali likti tuščia: ši versija turi {n} komentarų montuotojui.",
+          "noteOptional": "Pastaba gali likti tuščia: ši versija turi komentarų montuotojui ({n}).",
           "noteNeeded": "Parašykite pastabą: ši versija neturi komentarų, todėl montuotojas turi žinoti, ką keisti.",
           "send": "Siųsti montuotojui"
         },
@@ -3750,7 +3751,7 @@
           "market": "Rinka",
           "hook": "Hook",
           "versions": "Versijos",
-          "comments": "Komentarų: {n}",
+          "comments": "Komentarai: {n}",
           "decisions": "Sprendimai",
           "decision": {
             "approved": "V{v} patvirtino {name}",

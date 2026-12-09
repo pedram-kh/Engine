@@ -3371,7 +3371,7 @@
         "missingTitle": "Dan ix-xogħol mhuwiex disponibbli",
         "missingBody": "Seta' ngħata lil editur ieħor, jew m'għadux fil-pool.",
         "uploadAds": "Ittella' r-reklami finali",
-        "adsUploaded": "{uploaded} minn {total} reklami mtellgħa",
+        "adsUploaded": "Reklami imtella’: {uploaded} minn {total}",
         "giveBackGone": "Reklam finali ġie mtella', allura din ix-xogħol ma jistax jerġa' jingħata lura. Staqsi lil manager jekk għandux imur għand xi ħadd ieħor.",
         "openRound": "Iftaħ ir-rawnd tar-reviżjoni"
       },
@@ -3526,7 +3526,7 @@
       "formerMember": "Membru preċedenti",
       "ads": {
         "title": "Ittella' r-reklami finali",
-        "tally": "{total} reklami mistennija għal dan ix-xogħol · {uploaded} minn {total} mtellgħa",
+        "tally": "Reklami mistennija għal dan ix-xogħol: {total} · imtella’: {uploaded} minn {total}",
         "adNumber": "Reklam {n}",
         "hookCode": "Hook {code}",
         "state": {
@@ -3593,22 +3593,22 @@
       "deliverables": {
         "title": "Konsenji",
         "editorSub": "Ir-reklami tax-xogħlijiet tiegħek stess, bit-totali ta’ kull mewġa. Għall-qari biss.",
-        "agencySub": "Kull reklam ta' dan il-mewġ, miġbur skont il-kreatur. Għall-qari biss.",
+        "agencySub": "Ir-reklami kollha ta’ din il-mewġa, miġbura skont il-kreatur.",
         "wave": "Mewġ",
         "noWaves": "Għad m'għandekx xogħol f'ebda mewġ.",
         "empty": "Dan il-mewġ għad m'għandux xogħol ta' editjar.",
         "readOnly": "Tista' tħares lejn din il-paġna; xejn hawn ma jista' jinbidel.",
         "notReadyTitle": "Għad mhux lest għall-klijent",
         "reasonNoAds": "Għad ma saru l-ebda reklami għal dan il-mewġ.",
-        "reasonNotApproved": "{approved} minn {total} reklami approvati.",
-        "reasonLater": "L-approvazzjoni tar-reklami u t-tibgħat tagħhom lill-klijent jiġu f'aġġornament aktar tard.",
+        "reasonNotApproved": "Reklami approvati: {approved} minn {total}.",
+        "reasonLater": "Il-bgħit lill-klijent jasal f’aġġornament aktar tard.",
         "script": "Skript {n}",
         "editedBy": "Editjat minn {name}",
         "noEditor": "Għad m'hemm l-ebda editur",
         "ofUploaded": "/{total} mtellgħa",
         "current": "Kurrenti: V{v}",
         "batch": "Dan il-mewġ",
-        "ofAds": "minn {total} reklami mtellgħa · {creators} kreaturi",
+        "ofAds": "minn {total} imtella’",
         "jobsInReview": "Xogħlijiet taħt reviżjoni",
         "readyLabel": "Lest għall-klijent",
         "readyYes": "Iva",
@@ -3620,12 +3620,13 @@
         "reviewCounts": "{approved} approvati · {changes} mibgħuta lura",
         "jobsChanges": "Xogħlijiet b’bidliet mitluba",
         "jobsApproved": "Xogħlijiet approvati għal kollox",
-        "readyLater": "Ir-reklami kollha ta’ din il-mewġa huma approvati u lesti għall-klijent. Il-bgħit lill-klijent jiġi f’aġġornament aktar tard."
+        "readyLater": "Ir-reklami kollha ta’ din il-mewġa huma approvati u lesti għall-klijent. Il-bgħit lill-klijent jiġi f’aġġornament aktar tard.",
+        "creatorCount": "{count} kreatur | kreaturi: {count}"
       },
       "review": {
         "title": "Irrevedi r-reklami",
         "back": "Lura għall-editjar tal-mewġ",
-        "approvedOf": "{approved} minn {total} reklami approvati",
+        "approvedOf": "Reklami approvati: {approved} minn {total}",
         "allApproved": "Ir-reklami kollha ta' dan ix-xogħol huma approvati. Il-bgħit lill-klijent jiġi f'aġġornament aktar tard.",
         "ads": "Ir-reklami ta' dan ix-xogħol",
         "adLabel": "Reklam {n} · Hook {code}",
@@ -3677,7 +3678,7 @@
           "pauseFirst": "Waqqaf il-vidjo biex tikkummenta fuq mument.",
           "label": "Il-kumment tiegħek",
           "draw": "Pinġi",
-          "drawingCount": "Tpinġija: {n} forom",
+          "drawingCount": "Forom fit-tpinġija: {n}",
           "send": "Ikkummenta"
         },
         "comments": {
@@ -3719,7 +3720,7 @@
           "notNow": "Bħalissa ma tistax issir deċiżjoni fuq dan ir-reklam.",
           "dialogTitle": "Itlob bidliet",
           "noteLabel": "Nota għall-editur",
-          "noteOptional": "In-nota tista' tibqa' vojta: din il-verżjoni għandha {n} kummenti għall-editur.",
+          "noteOptional": "In-nota tista’ tibqa’ vojta: din il-verżjoni għandha kummenti għall-editur ({n}).",
           "noteNeeded": "Ikteb nota: din il-verżjoni m'għandhiex kummenti, għalhekk l-editur jeħtieġ ikun jaf x'għandu jbiddel.",
           "send": "Ibgħat lill-editur"
         },

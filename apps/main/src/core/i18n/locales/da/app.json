@@ -3371,7 +3371,7 @@
         "missingTitle": "Denne opgave er ikke tilgængelig",
         "missingBody": "Den er måske givet til en anden redigerer, eller den er ikke længere i puljen.",
         "uploadAds": "Upload de endelige annoncer",
-        "adsUploaded": "{uploaded} af {total} annoncer uploadet",
+        "adsUploaded": "Uploadede annoncer: {uploaded} af {total}",
         "giveBackGone": "En endelig annonce er uploadet, så dette job kan ikke længere gives tilbage. Spørg en leder, om det skal flyttes til en anden.",
         "openRound": "Åbn rettelsesrunden"
       },
@@ -3526,7 +3526,7 @@
       "formerMember": "Et tidligere medlem",
       "ads": {
         "title": "Upload de endelige annoncer",
-        "tally": "{total} annoncer forventes til dette job · {uploaded} af {total} uploadet",
+        "tally": "Forventede annoncer i denne opgave: {total} · uploadet: {uploaded} af {total}",
         "adNumber": "Annonce {n}",
         "hookCode": "Hook {code}",
         "state": {
@@ -3593,22 +3593,22 @@
       "deliverables": {
         "title": "Leverancer",
         "editorSub": "Annoncerne fra dine egne opgaver, med hver bølges samlede tal. Skrivebeskyttet.",
-        "agencySub": "Alle annoncer i denne bølge, grupperet efter creator. Skrivebeskyttet.",
+        "agencySub": "Alle annoncer i denne bølge, grupperet efter creator.",
         "wave": "Bølge",
         "noWaves": "Du har endnu ingen jobs i nogen bølge.",
         "empty": "Denne bølge har endnu ingen redigeringsjobs.",
         "readOnly": "Du kan se denne side; intet her kan ændres.",
         "notReadyTitle": "Ikke klar til kunden endnu",
         "reasonNoAds": "Der er endnu ikke lavet nogen annoncer til denne bølge.",
-        "reasonNotApproved": "{approved} af {total} annoncer er godkendt.",
-        "reasonLater": "Godkendelse af annoncer og afsendelse til kunden kommer i en senere opdatering.",
+        "reasonNotApproved": "Godkendte annoncer: {approved} af {total}.",
+        "reasonLater": "Afsendelse til kunden kommer i en senere opdatering.",
         "script": "Manuskript {n}",
         "editedBy": "Redigeret af {name}",
         "noEditor": "Ingen editor endnu",
         "ofUploaded": "/{total} uploadet",
         "current": "Nuværende: V{v}",
         "batch": "Denne bølge",
-        "ofAds": "af {total} annoncer uploadet · {creators} creators",
+        "ofAds": "af {total} uploadet",
         "jobsInReview": "Jobs til gennemgang",
         "readyLabel": "Klar til kunden",
         "readyYes": "Ja",
@@ -3620,12 +3620,13 @@
         "reviewCounts": "{approved} godkendt · {changes} sendt tilbage",
         "jobsChanges": "Opgaver med ønskede ændringer",
         "jobsApproved": "Helt godkendte opgaver",
-        "readyLater": "Alle annoncer i denne bølge er godkendt og klar til kunden. Afsendelse til kunden kommer i en senere opdatering."
+        "readyLater": "Alle annoncer i denne bølge er godkendt og klar til kunden. Afsendelse til kunden kommer i en senere opdatering.",
+        "creatorCount": "{count} creator | {count} creatorer"
       },
       "review": {
         "title": "Gennemgå annoncer",
         "back": "Tilbage til bølgens redigering",
-        "approvedOf": "{approved} af {total} annoncer godkendt",
+        "approvedOf": "Godkendte annoncer: {approved} af {total}",
         "allApproved": "Alle annoncer i denne opgave er godkendt. Afsendelse til kunden kommer i en senere opdatering.",
         "ads": "Annoncer i denne opgave",
         "adLabel": "Annonce {n} · Hook {code}",
@@ -3677,7 +3678,7 @@
           "pauseFirst": "Sæt videoen på pause for at kommentere et øjeblik.",
           "label": "Din kommentar",
           "draw": "Tegn",
-          "drawingCount": "Tegning: {n} former",
+          "drawingCount": "Former i tegningen: {n}",
           "send": "Kommentér"
         },
         "comments": {
@@ -3719,7 +3720,7 @@
           "notNow": "Der kan ikke besluttes om denne annonce lige nu.",
           "dialogTitle": "Bed om ændringer",
           "noteLabel": "Note til redigereren",
-          "noteOptional": "Noten må være tom: denne version har {n} kommentarer til redigereren.",
+          "noteOptional": "Noten må gerne være tom: denne version har kommentarer til editoren ({n}).",
           "noteNeeded": "Skriv en note: denne version har ingen kommentarer, så redigereren skal vide, hvad der skal ændres.",
           "send": "Send til redigereren"
         },
@@ -3750,7 +3751,7 @@
           "market": "Marked",
           "hook": "Hook",
           "versions": "Versioner",
-          "comments": "{n} kommentarer",
+          "comments": "Kommentarer: {n}",
           "decisions": "Beslutninger",
           "decision": {
             "approved": "V{v} godkendt af {name}",

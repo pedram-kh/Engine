@@ -472,8 +472,9 @@ defineExpose({ seek, pause, nowMs, paused })
   left: 10px;
   font-size: 12px;
   font-weight: 600;
-  color: white; /* on the black letterbox and the picture */
-  background: rgba(0, 0, 0, 0.6);
+  color: rgb(var(--v-theme-on-surface));
+  background: rgb(var(--v-theme-surface));
+  opacity: 0.9;
   border-radius: 999px;
   padding: 2px 10px;
   pointer-events: none;

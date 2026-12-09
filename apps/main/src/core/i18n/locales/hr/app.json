@@ -3371,7 +3371,7 @@
         "missingTitle": "Ovaj posao nije dostupan",
         "missingBody": "Možda je dodijeljen drugom montažeru ili više nije među otvorenim poslovima.",
         "uploadAds": "Učitaj konačne oglase",
-        "adsUploaded": "Učitano oglasa: {uploaded} od {total}",
+        "adsUploaded": "Učitani oglasi: {uploaded} od {total}",
         "giveBackGone": "Konačni oglas je učitan pa se ovaj posao više ne može vratiti. Pitaj voditelja treba li ga prebaciti na nekoga drugog.",
         "openRound": "Otvori krug ispravaka"
       },
@@ -3526,7 +3526,7 @@
       "formerMember": "Bivši član",
       "ads": {
         "title": "Učitaj konačne oglase",
-        "tally": "Za ovaj posao očekuje se oglasa: {total} · učitano: {uploaded} od {total}",
+        "tally": "Očekivani oglasi za ovaj posao: {total} · učitano: {uploaded} od {total}",
         "adNumber": "Oglas {n}",
         "hookCode": "Udica {code}",
         "state": {
@@ -3593,22 +3593,22 @@
       "deliverables": {
         "title": "Isporuke",
         "editorSub": "Oglasi tvojih vlastitih poslova, s ukupnim brojevima svakog vala. Samo za čitanje.",
-        "agencySub": "Svi oglasi ovog vala, grupirani po kreatoru. Samo za čitanje.",
+        "agencySub": "Svi oglasi ovog vala, grupirani po kreatorima.",
         "wave": "Val",
         "noWaves": "Još nemaš poslova ni u jednom valu.",
         "empty": "Ovaj val još nema poslova montaže.",
         "readOnly": "Ovu stranicu možeš pregledavati; ovdje se ništa ne može mijenjati.",
         "notReadyTitle": "Još nije spremno za klijenta",
         "reasonNoAds": "Za ovaj val još nije izrađen nijedan oglas.",
-        "reasonNotApproved": "Odobreno oglasa: {approved} od {total}.",
-        "reasonLater": "Odobravanje oglasa i slanje klijentu stižu u kasnijem ažuriranju.",
+        "reasonNotApproved": "Odobreni oglasi: {approved} od {total}.",
+        "reasonLater": "Slanje klijentu stiže u kasnijem ažuriranju.",
         "script": "Scenarij {n}",
         "editedBy": "Montirao: {name}",
         "noEditor": "Još nema montažera",
         "ofUploaded": "/{total} učitano",
         "current": "Trenutna: V{v}",
         "batch": "Ovaj val",
-        "ofAds": "od {total} oglasa učitano · kreatora: {creators}",
+        "ofAds": "od {total} učitano",
         "jobsInReview": "Poslovi na pregledu",
         "readyLabel": "Spremno za klijenta",
         "readyYes": "Da",
@@ -3620,12 +3620,13 @@
         "reviewCounts": "{approved} odobreno · {changes} vraćeno",
         "jobsChanges": "Poslovi sa zatraženim izmjenama",
         "jobsApproved": "Potpuno odobreni poslovi",
-        "readyLater": "Svi oglasi ovog vala su odobreni i spremni za klijenta. Slanje klijentu dolazi u kasnijem ažuriranju."
+        "readyLater": "Svi oglasi ovog vala su odobreni i spremni za klijenta. Slanje klijentu dolazi u kasnijem ažuriranju.",
+        "creatorCount": "{count} kreator | kreatori: {count}"
       },
       "review": {
         "title": "Pregledaj oglase",
         "back": "Natrag na montažu vala",
-        "approvedOf": "Odobreno {approved} od {total} oglasa",
+        "approvedOf": "Odobreni oglasi: {approved} od {total}",
         "allApproved": "Svi oglasi ovog posla su odobreni. Slanje klijentu dolazi u kasnijem ažuriranju.",
         "ads": "Oglasi ovog posla",
         "adLabel": "Oglas {n} · Udica {code}",
@@ -3677,7 +3678,7 @@
           "pauseFirst": "Pauzirajte video da biste komentirali trenutak.",
           "label": "Vaš komentar",
           "draw": "Crtaj",
-          "drawingCount": "Crtež: {n} oblika",
+          "drawingCount": "Oblici na crtežu: {n}",
           "send": "Komentiraj"
         },
         "comments": {
@@ -3719,7 +3720,7 @@
           "notNow": "O ovom oglasu trenutno se ne može odlučiti.",
           "dialogTitle": "Zatraži izmjene",
           "noteLabel": "Napomena za montažera",
-          "noteOptional": "Napomena može ostati prazna: ova verzija ima {n} komentara za montažera.",
+          "noteOptional": "Napomena može ostati prazna: ova verzija ima komentare za montažera ({n}).",
           "noteNeeded": "Napišite napomenu: ova verzija nema komentara, pa montažer mora znati što promijeniti.",
           "send": "Pošalji montažeru"
         },

@@ -3371,7 +3371,7 @@
         "missingTitle": "To zlecenie jest niedostępne",
         "missingBody": "Mogło zostać przekazane innemu montażyście albo nie ma go już w puli.",
         "uploadAds": "Prześlij gotowe reklamy",
-        "adsUploaded": "Przesłano {uploaded} z {total} reklam",
+        "adsUploaded": "Przesłane reklamy: {uploaded} z {total}",
         "giveBackGone": "Gotowa reklama została przesłana, więc nie można już oddać tego zlecenia. Zapytaj menedżera, czy ma trafić do kogoś innego.",
         "openRound": "Otwórz rundę poprawek"
       },
@@ -3526,7 +3526,7 @@
       "formerMember": "Były członek",
       "ads": {
         "title": "Prześlij gotowe reklamy",
-        "tally": "Oczekiwane reklamy w tym zleceniu: {total} · przesłano {uploaded} z {total}",
+        "tally": "Oczekiwane reklamy w tym zleceniu: {total} · przesłane: {uploaded} z {total}",
         "adNumber": "Reklama {n}",
         "hookCode": "Hook {code}",
         "state": {
@@ -3593,22 +3593,22 @@
       "deliverables": {
         "title": "Materiały do oddania",
         "editorSub": "Reklamy z twoich własnych zleceń, z łącznymi liczbami każdej fali. Tylko do odczytu.",
-        "agencySub": "Wszystkie reklamy tej fali, pogrupowane według twórców. Tylko do odczytu.",
+        "agencySub": "Wszystkie reklamy tej fali, pogrupowane według twórców.",
         "wave": "Fala",
         "noWaves": "Nie masz jeszcze zleceń w żadnej fali.",
         "empty": "Ta fala nie ma jeszcze zleceń montażowych.",
         "readOnly": "Możesz oglądać tę stronę; nic tu nie można zmienić.",
         "notReadyTitle": "Jeszcze nie gotowe dla klienta",
         "reasonNoAds": "Dla tej fali nie powstała jeszcze żadna reklama.",
-        "reasonNotApproved": "Zatwierdzono {approved} z {total} reklam.",
-        "reasonLater": "Zatwierdzanie reklam i wysyłanie ich klientowi pojawi się w późniejszej aktualizacji.",
+        "reasonNotApproved": "Zatwierdzone reklamy: {approved} z {total}.",
+        "reasonLater": "Wysyłanie do klienta pojawi się w jednej z kolejnych aktualizacji.",
         "script": "Scenariusz {n}",
         "editedBy": "Montaż: {name}",
         "noEditor": "Brak montażysty",
         "ofUploaded": "/{total} przesłano",
         "current": "Aktualna: V{v}",
         "batch": "Ta fala",
-        "ofAds": "z {total} reklam przesłano · twórców: {creators}",
+        "ofAds": "z {total} przesłano",
         "jobsInReview": "Zlecenia w recenzji",
         "readyLabel": "Gotowe dla klienta",
         "readyYes": "Tak",
@@ -3620,12 +3620,13 @@
         "reviewCounts": "{approved} zatwierdzone · {changes} odesłane",
         "jobsChanges": "Zlecenia z prośbą o zmiany",
         "jobsApproved": "Zlecenia w pełni zatwierdzone",
-        "readyLater": "Wszystkie reklamy tej fali są zatwierdzone i gotowe dla klienta. Wysyłka do klienta pojawi się w późniejszej aktualizacji."
+        "readyLater": "Wszystkie reklamy tej fali są zatwierdzone i gotowe dla klienta. Wysyłka do klienta pojawi się w późniejszej aktualizacji.",
+        "creatorCount": "{count} twórca | twórcy: {count}"
       },
       "review": {
         "title": "Recenzuj reklamy",
         "back": "Wróć do montażu fali",
-        "approvedOf": "Zatwierdzono {approved} z {total} reklam",
+        "approvedOf": "Zatwierdzone reklamy: {approved} z {total}",
         "allApproved": "Wszystkie reklamy tego zlecenia są zatwierdzone. Wysyłka do klienta pojawi się w późniejszej aktualizacji.",
         "ads": "Reklamy tego zlecenia",
         "adLabel": "Reklama {n} · Hook {code}",
@@ -3677,7 +3678,7 @@
           "pauseFirst": "Zatrzymaj film, aby skomentować konkretną chwilę.",
           "label": "Twój komentarz",
           "draw": "Rysuj",
-          "drawingCount": "Rysunek: {n} kształtów",
+          "drawingCount": "Kształty na rysunku: {n}",
           "send": "Skomentuj"
         },
         "comments": {
@@ -3719,7 +3720,7 @@
           "notNow": "W tej chwili nie można zdecydować w sprawie tej reklamy.",
           "dialogTitle": "Poproś o zmiany",
           "noteLabel": "Notatka dla montażysty",
-          "noteOptional": "Notatka może zostać pusta: ta wersja ma {n} komentarzy dla montażysty.",
+          "noteOptional": "Notatka może zostać pusta: ta wersja ma komentarze dla montażysty ({n}).",
           "noteNeeded": "Napisz notatkę: ta wersja nie ma komentarzy, więc montażysta musi wiedzieć, co zmienić.",
           "send": "Wyślij do montażysty"
         },

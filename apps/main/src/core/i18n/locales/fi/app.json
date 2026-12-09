@@ -3371,7 +3371,7 @@
         "missingTitle": "Tämä työ ei ole saatavilla",
         "missingBody": "Se on ehkä annettu toiselle editoijalle, tai se ei ole enää avoimissa töissä.",
         "uploadAds": "Lataa valmiit mainokset",
-        "adsUploaded": "{uploaded}/{total} mainosta ladattu",
+        "adsUploaded": "Ladatut mainokset: {uploaded}/{total}",
         "giveBackGone": "Valmis mainos on ladattu, joten tätä työtä ei voi enää palauttaa. Kysy esihenkilöltä, pitäisikö se siirtää jollekulle toiselle.",
         "openRound": "Avaa korjauskierros"
       },
@@ -3526,7 +3526,7 @@
       "formerMember": "Entinen jäsen",
       "ads": {
         "title": "Lataa valmiit mainokset",
-        "tally": "Tähän työhön odotetaan {total} mainosta · {uploaded}/{total} ladattu",
+        "tally": "Tähän työhön odotetut mainokset: {total} · ladattu: {uploaded}/{total}",
         "adNumber": "Mainos {n}",
         "hookCode": "Koukku {code}",
         "state": {
@@ -3593,22 +3593,22 @@
       "deliverables": {
         "title": "Toimitukset",
         "editorSub": "Omien töidesi mainokset ja kunkin aallon kokonaismäärät. Vain luku.",
-        "agencySub": "Tämän aallon kaikki mainokset tekijöittäin ryhmiteltyinä. Vain luku.",
+        "agencySub": "Kaikki tämän aallon mainokset tekijöittäin ryhmiteltyinä.",
         "wave": "Aalto",
         "noWaves": "Sinulla ei ole vielä töitä missään aallossa.",
         "empty": "Tässä aallossa ei ole vielä editointitöitä.",
         "readOnly": "Voit katsoa tätä sivua; mitään ei voi muuttaa.",
         "notReadyTitle": "Ei vielä valmis asiakkaalle",
         "reasonNoAds": "Tähän aaltoon ei ole vielä tehty mainoksia.",
-        "reasonNotApproved": "{approved}/{total} mainosta hyväksytty.",
-        "reasonLater": "Mainosten hyväksyminen ja lähettäminen asiakkaalle tulevat myöhemmässä päivityksessä.",
+        "reasonNotApproved": "Hyväksytyt mainokset: {approved}/{total}.",
+        "reasonLater": "Lähettäminen asiakkaalle tulee myöhemmässä päivityksessä.",
         "script": "Käsikirjoitus {n}",
         "editedBy": "Editoinut {name}",
         "noEditor": "Ei vielä editoijaa",
         "ofUploaded": "/{total} ladattu",
         "current": "Nykyinen: V{v}",
         "batch": "Tämä aalto",
-        "ofAds": "/{total} mainosta ladattu · {creators} tekijää",
+        "ofAds": "/{total} ladattu",
         "jobsInReview": "Tarkistettavana olevat työt",
         "readyLabel": "Valmis asiakkaalle",
         "readyYes": "Kyllä",
@@ -3620,12 +3620,13 @@
         "reviewCounts": "{approved} hyväksytty · {changes} palautettu",
         "jobsChanges": "Työt, joihin pyydetty muutoksia",
         "jobsApproved": "Kokonaan hyväksytyt työt",
-        "readyLater": "Tämän aallon kaikki mainokset on hyväksytty ja valmiita asiakkaalle. Lähetys asiakkaalle tulee myöhemmässä päivityksessä."
+        "readyLater": "Tämän aallon kaikki mainokset on hyväksytty ja valmiita asiakkaalle. Lähetys asiakkaalle tulee myöhemmässä päivityksessä.",
+        "creatorCount": "{count} tekijä | {count} tekijää"
       },
       "review": {
         "title": "Tarkista mainokset",
         "back": "Takaisin aallon editointiin",
-        "approvedOf": "{approved}/{total} mainosta hyväksytty",
+        "approvedOf": "Hyväksytyt mainokset: {approved}/{total}",
         "allApproved": "Kaikki tämän työn mainokset on hyväksytty. Lähetys asiakkaalle tulee myöhemmässä päivityksessä.",
         "ads": "Tämän työn mainokset",
         "adLabel": "Mainos {n} · Koukku {code}",
@@ -3677,7 +3678,7 @@
           "pauseFirst": "Pysäytä video kommentoidaksesi hetkeä.",
           "label": "Kommenttisi",
           "draw": "Piirrä",
-          "drawingCount": "Piirros: {n} muotoa",
+          "drawingCount": "Muotoja piirroksessa: {n}",
           "send": "Kommentoi"
         },
         "comments": {
@@ -3719,7 +3720,7 @@
           "notNow": "Tästä mainoksesta ei voi päättää juuri nyt.",
           "dialogTitle": "Pyydä muutoksia",
           "noteLabel": "Viesti editoijalle",
-          "noteOptional": "Viestin voi jättää tyhjäksi: tässä versiossa on {n} kommenttia editoijalle.",
+          "noteOptional": "Huomautus voi jäädä tyhjäksi: tässä versiossa on kommentteja editoijalle ({n}).",
           "noteNeeded": "Kirjoita viesti: tässä versiossa ei ole kommentteja, joten editoijan täytyy tietää, mitä muuttaa.",
           "send": "Lähetä editoijalle"
         },
@@ -3750,7 +3751,7 @@
           "market": "Markkina",
           "hook": "Koukku",
           "versions": "Versiot",
-          "comments": "{n} kommenttia",
+          "comments": "Kommentit: {n}",
           "decisions": "Päätökset",
           "decision": {
             "approved": "V{v} hyväksytty, hyväksyjä {name}",

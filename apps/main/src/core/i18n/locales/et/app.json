@@ -3371,7 +3371,7 @@
         "missingTitle": "See töö pole saadaval",
         "missingBody": "See võidi anda teisele monteerijale või pole see enam avatud tööde hulgas.",
         "uploadAds": "Laadi üles valmis reklaamid",
-        "adsUploaded": "{uploaded} reklaami {total}-st üles laaditud",
+        "adsUploaded": "Üles laaditud reklaamid: {uploaded}/{total}",
         "giveBackGone": "Valmis reklaam on üles laaditud, seega seda tööd ei saa enam tagastada. Küsi juhilt, kas see tuleks anda kellelegi teisele.",
         "openRound": "Ava parandusvoor"
       },
@@ -3526,7 +3526,7 @@
       "formerMember": "Endine liige",
       "ads": {
         "title": "Laadi üles valmis reklaamid",
-        "tally": "Selle töö jaoks oodatakse {total} reklaami · {uploaded} / {total} üles laaditud",
+        "tally": "Selle töö oodatud reklaamid: {total} · üles laaditud: {uploaded}/{total}",
         "adNumber": "Reklaam {n}",
         "hookCode": "Haakelause {code}",
         "state": {
@@ -3593,22 +3593,22 @@
       "deliverables": {
         "title": "Üleantavad tööd",
         "editorSub": "Sinu enda tööde reklaamid koos iga laine koondnumbritega. Ainult lugemiseks.",
-        "agencySub": "Selle laine kõik reklaamid, rühmitatud loojate kaupa. Ainult lugemiseks.",
+        "agencySub": "Selle laine kõik reklaamid, rühmitatud sisuloojate kaupa.",
         "wave": "Laine",
         "noWaves": "Sul pole veel ühtegi tööd üheski lainas.",
         "empty": "Selles lainas pole veel montaažitöid.",
         "readOnly": "Sa saad seda lehte vaadata; siin ei saa midagi muuta.",
         "notReadyTitle": "Kliendile veel valmis ei ole",
         "reasonNoAds": "Selle laine jaoks pole veel reklaame tehtud.",
-        "reasonNotApproved": "{approved} reklaami {total}-st kinnitatud.",
-        "reasonLater": "Reklaamide kinnitamine ja kliendile saatmine lisandub hilisemas uuenduses.",
+        "reasonNotApproved": "Kinnitatud reklaamid: {approved}/{total}.",
+        "reasonLater": "Kliendile saatmine tuleb hilisemas uuenduses.",
         "script": "Stsenaarium {n}",
         "editedBy": "Montaaž: {name}",
         "noEditor": "Monteerijat veel pole",
         "ofUploaded": "/{total} üles laaditud",
         "current": "Praegune: V{v}",
         "batch": "See laine",
-        "ofAds": "{total} reklaamist üles laaditud · {creators} loojat",
+        "ofAds": "/{total} üles laaditud",
         "jobsInReview": "Ülevaatusel olevad tööd",
         "readyLabel": "Kliendile valmis",
         "readyYes": "Jah",
@@ -3620,12 +3620,13 @@
         "reviewCounts": "{approved} kinnitatud · {changes} tagasi saadetud",
         "jobsChanges": "Tööd, kus paluti muudatusi",
         "jobsApproved": "Täielikult kinnitatud tööd",
-        "readyLater": "Selle laine kõik reklaamid on kinnitatud ja kliendi jaoks valmis. Kliendile saatmine tuleb hilisemas uuenduses."
+        "readyLater": "Selle laine kõik reklaamid on kinnitatud ja kliendi jaoks valmis. Kliendile saatmine tuleb hilisemas uuenduses.",
+        "creatorCount": "{count} sisulooja | {count} sisuloojat"
       },
       "review": {
         "title": "Vaata reklaamid üle",
         "back": "Tagasi laine monteerimisse",
-        "approvedOf": "Kinnitatud {approved} reklaami {total}-st",
+        "approvedOf": "Kinnitatud reklaamid: {approved}/{total}",
         "allApproved": "Kõik selle töö reklaamid on kinnitatud. Kliendile saatmine tuleb hilisemas uuenduses.",
         "ads": "Selle töö reklaamid",
         "adLabel": "Reklaam {n} · Haakelause {code}",
@@ -3677,7 +3678,7 @@
           "pauseFirst": "Peata video, et hetke kommenteerida.",
           "label": "Sinu kommentaar",
           "draw": "Joonista",
-          "drawingCount": "Joonistus: {n} kujundit",
+          "drawingCount": "Kujundeid joonistusel: {n}",
           "send": "Kommenteeri"
         },
         "comments": {
@@ -3719,7 +3720,7 @@
           "notNow": "Selle reklaami kohta ei saa praegu otsust teha.",
           "dialogTitle": "Küsi muudatusi",
           "noteLabel": "Märkus monteerijale",
-          "noteOptional": "Märkus võib jääda tühjaks: selles versioonis on monteerijale {n} kommentaari.",
+          "noteOptional": "Märkus võib jääda tühjaks: sellel versioonil on monteerijale kommentaare ({n}).",
           "noteNeeded": "Kirjuta märkus: selles versioonis pole kommentaare, nii et monteerija peab teadma, mida muuta.",
           "send": "Saada monteerijale"
         },
@@ -3750,7 +3751,7 @@
           "market": "Turg",
           "hook": "Haakelause",
           "versions": "Versioonid",
-          "comments": "Kommentaare: {n}",
+          "comments": "Kommentaarid: {n}",
           "decisions": "Otsused",
           "decision": {
             "approved": "V{v} kinnitas {name}",

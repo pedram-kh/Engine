@@ -86,7 +86,7 @@ describe('EditorUploadPage', () => {
     expect(card.text()).toContain('Hook A')
     expect(wrapper.find('[data-test="ad-hook-AD1"]').text()).toContain('Stretnutie o dvanástej')
     expect(wrapper.find('[data-test="editor-upload-tally"]').text()).toBe(
-      '3 ads expected for this job · 1 of 3 uploaded',
+      'Ads expected for this job: 3 · uploaded: 1 of 3', // walk C4
     )
   })
 

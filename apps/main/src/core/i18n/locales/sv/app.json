@@ -3371,7 +3371,7 @@
         "missingTitle": "Det här jobbet är inte tillgängligt",
         "missingBody": "Det kan ha getts till en annan redigerare, eller så finns det inte längre i poolen.",
         "uploadAds": "Ladda upp slutliga annonser",
-        "adsUploaded": "{uploaded} av {total} annonser uppladdade",
+        "adsUploaded": "Uppladdade annonser: {uploaded} av {total}",
         "giveBackGone": "En slutlig annons är uppladdad, så det här uppdraget kan inte längre lämnas tillbaka. Be en chef flytta det till någon annan om det behövs.",
         "openRound": "Öppna revideringsrundan"
       },
@@ -3526,7 +3526,7 @@
       "formerMember": "En tidigare medlem",
       "ads": {
         "title": "Ladda upp slutliga annonser",
-        "tally": "{total} annonser väntas för det här uppdraget · {uploaded} av {total} uppladdade",
+        "tally": "Förväntade annonser i det här uppdraget: {total} · uppladdade: {uploaded} av {total}",
         "adNumber": "Annons {n}",
         "hookCode": "Hook {code}",
         "state": {
@@ -3593,22 +3593,22 @@
       "deliverables": {
         "title": "Leveranser",
         "editorSub": "Annonserna i dina egna uppdrag, med varje vågs totalsiffror. Skrivskyddat.",
-        "agencySub": "Varje annons i den här vågen, grupperad per kreatör. Skrivskyddat.",
+        "agencySub": "Alla annonser i den här vågen, grupperade efter creator.",
         "wave": "Våg",
         "noWaves": "Du har inga uppdrag i någon våg än.",
         "empty": "Den här vågen har inga redigeringsuppdrag än.",
         "readOnly": "Du kan titta på den här sidan; inget här går att ändra.",
         "notReadyTitle": "Inte redo för kunden än",
         "reasonNoAds": "Inga annonser har gjorts för den här vågen än.",
-        "reasonNotApproved": "{approved} av {total} annonser godkända.",
-        "reasonLater": "Att godkänna annonser och skicka dem till kunden kommer i en senare uppdatering.",
+        "reasonNotApproved": "Godkända annonser: {approved} av {total}.",
+        "reasonLater": "Att skicka till kunden kommer i en senare uppdatering.",
         "script": "Manus {n}",
         "editedBy": "Redigerad av {name}",
         "noEditor": "Ingen redigerare än",
         "ofUploaded": "/{total} uppladdade",
         "current": "Aktuell: V{v}",
         "batch": "Den här vågen",
-        "ofAds": "av {total} annonser uppladdade · {creators} kreatörer",
+        "ofAds": "av {total} uppladdade",
         "jobsInReview": "Uppdrag under granskning",
         "readyLabel": "Redo för kunden",
         "readyYes": "Ja",
@@ -3620,12 +3620,13 @@
         "reviewCounts": "{approved} godkända · {changes} återskickade",
         "jobsChanges": "Uppdrag med begärda ändringar",
         "jobsApproved": "Helt godkända uppdrag",
-        "readyLater": "Alla annonser i den här vågen är godkända och klara för kunden. Att skicka till kunden kommer i en senare uppdatering."
+        "readyLater": "Alla annonser i den här vågen är godkända och klara för kunden. Att skicka till kunden kommer i en senare uppdatering.",
+        "creatorCount": "{count} creator | {count} creators"
       },
       "review": {
         "title": "Granska annonser",
         "back": "Tillbaka till vågens redigering",
-        "approvedOf": "{approved} av {total} annonser godkända",
+        "approvedOf": "Godkända annonser: {approved} av {total}",
         "allApproved": "Alla annonser i det här jobbet är godkända. Att skicka till kunden kommer i en senare uppdatering.",
         "ads": "Annonser i det här jobbet",
         "adLabel": "Annons {n} · Hook {code}",
@@ -3677,7 +3678,7 @@
           "pauseFirst": "Pausa videon för att kommentera ett ögonblick.",
           "label": "Din kommentar",
           "draw": "Rita",
-          "drawingCount": "Ritning: {n} former",
+          "drawingCount": "Former i teckningen: {n}",
           "send": "Kommentera"
         },
         "comments": {
@@ -3719,7 +3720,7 @@
           "notNow": "Det går inte att besluta om den här annonsen just nu.",
           "dialogTitle": "Begär ändringar",
           "noteLabel": "Anteckning till redigeraren",
-          "noteOptional": "Anteckningen får vara tom: den här versionen har {n} kommentarer till redigeraren.",
+          "noteOptional": "Anteckningen får vara tom: den här versionen har kommentarer till redigeraren ({n}).",
           "noteNeeded": "Skriv en anteckning: den här versionen har inga kommentarer, så redigeraren behöver veta vad som ska ändras.",
           "send": "Skicka till redigeraren"
         },
@@ -3750,7 +3751,7 @@
           "market": "Marknad",
           "hook": "Hook",
           "versions": "Versioner",
-          "comments": "{n} kommentarer",
+          "comments": "Kommentarer: {n}",
           "decisions": "Beslut",
           "decision": {
             "approved": "V{v} godkänd av {name}",

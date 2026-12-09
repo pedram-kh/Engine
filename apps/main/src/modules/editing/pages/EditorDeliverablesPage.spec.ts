@@ -51,7 +51,7 @@ describe('EditorDeliverablesPage', () => {
     expect(wrapper.find('[data-test="deliverables-play-VA1"]').exists()).toBe(true)
     expect(wrapper.find('[data-test="deliverables-ad-JOBB-1"]').exists()).toBe(false)
     const card = wrapper.find('[data-test="deliverables-counts"]')
-    expect(card.text()).toContain('of 18 ads uploaded · 5 creators')
+    expect(card.text()).toContain('of 18 uploaded · 5 creators') // walk C4: plural form, 5 → "creators"
     expect(card.findAll('.dlv__seg')).toHaveLength(18)
     expect(wrapper.find('[data-test="deliverables-count-jobs-in-review"]').text()).toContain(
       '1 / 6',

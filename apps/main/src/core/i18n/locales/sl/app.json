@@ -3371,7 +3371,7 @@
         "missingTitle": "To opravilo ni na voljo",
         "missingBody": "Morda je bilo dodeljeno drugemu urejevalcu ali pa ni več med odprtimi opravili.",
         "uploadAds": "Naloži končne oglase",
-        "adsUploaded": "Naloženih oglasov: {uploaded} od {total}",
+        "adsUploaded": "Naloženi oglasi: {uploaded} od {total}",
         "giveBackGone": "Končni oglas je naložen, zato naloge ni več mogoče vrniti. Prosite vodjo, če jo je treba predati drugi osebi.",
         "openRound": "Odpri krog popravkov"
       },
@@ -3526,7 +3526,7 @@
       "formerMember": "Nekdanji član",
       "ads": {
         "title": "Naloži končne oglase",
-        "tally": "Pričakovanih oglasov za to nalogo: {total} · naloženih {uploaded} od {total}",
+        "tally": "Pričakovani oglasi za to delo: {total} · naloženo: {uploaded} od {total}",
         "adNumber": "Oglas {n}",
         "hookCode": "Hook {code}",
         "state": {
@@ -3593,22 +3593,22 @@
       "deliverables": {
         "title": "Izdelki",
         "editorSub": "Oglasi vaših lastnih nalog s skupnimi številkami vsakega vala. Samo za branje.",
-        "agencySub": "Vsi oglasi tega vala, združeni po ustvarjalcih. Samo za branje.",
+        "agencySub": "Vsi oglasi tega vala, razvrščeni po ustvarjalcih.",
         "wave": "Val",
         "noWaves": "Nimate še nalog v nobenem valu.",
         "empty": "Ta val še nima montažnih nalog.",
         "readOnly": "To stran lahko pogledate; tukaj ni mogoče ničesar spremeniti.",
         "notReadyTitle": "Za naročnika še ni pripravljeno",
         "reasonNoAds": "Za ta val še niso bili narejeni oglasi.",
-        "reasonNotApproved": "Odobrenih oglasov: {approved} od {total}.",
-        "reasonLater": "Odobravanje oglasov in pošiljanje naročniku bosta na voljo v kasnejši posodobitvi.",
+        "reasonNotApproved": "Odobreni oglasi: {approved} od {total}.",
+        "reasonLater": "Pošiljanje stranki pride v poznejši posodobitvi.",
         "script": "Scenarij {n}",
         "editedBy": "Montaža: {name}",
         "noEditor": "Še brez montažerja",
         "ofUploaded": "/{total} naloženih",
         "current": "Trenutna: V{v}",
         "batch": "Ta val",
-        "ofAds": "od {total} oglasov naloženih · ustvarjalcev: {creators}",
+        "ofAds": "od {total} naloženih",
         "jobsInReview": "Naloge v pregledu",
         "readyLabel": "Pripravljeno za naročnika",
         "readyYes": "Da",
@@ -3620,12 +3620,13 @@
         "reviewCounts": "{approved} odobrenih · {changes} vrnjenih",
         "jobsChanges": "Dela z zahtevanimi spremembami",
         "jobsApproved": "Povsem odobrena dela",
-        "readyLater": "Vsi oglasi tega vala so odobreni in pripravljeni za stranko. Pošiljanje stranki pride v poznejši posodobitvi."
+        "readyLater": "Vsi oglasi tega vala so odobreni in pripravljeni za stranko. Pošiljanje stranki pride v poznejši posodobitvi.",
+        "creatorCount": "{count} ustvarjalec | ustvarjalci: {count}"
       },
       "review": {
         "title": "Preglej oglase",
         "back": "Nazaj na urejanje vala",
-        "approvedOf": "Odobrenih {approved} od {total} oglasov",
+        "approvedOf": "Odobreni oglasi: {approved} od {total}",
         "allApproved": "Vsi oglasi tega opravila so odobreni. Pošiljanje stranki pride v poznejši posodobitvi.",
         "ads": "Oglasi tega opravila",
         "adLabel": "Oglas {n} · Hook {code}",
@@ -3677,7 +3678,7 @@
           "pauseFirst": "Ustavite video, da komentirate trenutek.",
           "label": "Vaš komentar",
           "draw": "Riši",
-          "drawingCount": "Risba: {n} oblik",
+          "drawingCount": "Oblike na risbi: {n}",
           "send": "Komentiraj"
         },
         "comments": {
@@ -3719,7 +3720,7 @@
           "notNow": "O tem oglasu trenutno ni mogoče odločiti.",
           "dialogTitle": "Zahtevaj spremembe",
           "noteLabel": "Opomba za urejevalca",
-          "noteOptional": "Opomba lahko ostane prazna: ta različica ima {n} komentarjev za urejevalca.",
+          "noteOptional": "Opomba lahko ostane prazna: ta različica ima komentarje za montažerja ({n}).",
           "noteNeeded": "Napišite opombo: ta različica nima komentarjev, zato mora urejevalec vedeti, kaj spremeniti.",
           "send": "Pošlji urejevalcu"
         },

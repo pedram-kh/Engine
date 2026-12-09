@@ -3371,7 +3371,7 @@
         "missingTitle": "This job is not available",
         "missingBody": "It may have been given to another editor, or it is no longer in the pool.",
         "uploadAds": "Upload final ads",
-        "adsUploaded": "{uploaded} of {total} ads uploaded",
+        "adsUploaded": "Ads uploaded: {uploaded} of {total}",
         "giveBackGone": "A final ad is uploaded, so this job can no longer be given back. Ask a manager if it should move to someone else.",
         "openRound": "Open the revision round"
       },
@@ -3526,7 +3526,7 @@
       "formerMember": "A former member",
       "ads": {
         "title": "Upload final ads",
-        "tally": "{total} ads expected for this job · {uploaded} of {total} uploaded",
+        "tally": "Ads expected for this job: {total} · uploaded: {uploaded} of {total}",
         "adNumber": "Ad {n}",
         "hookCode": "Hook {code}",
         "state": {
@@ -3593,22 +3593,22 @@
       "deliverables": {
         "title": "Deliverables",
         "editorSub": "The ads of your own jobs, with each wave's totals. Read only.",
-        "agencySub": "Every ad of this wave, grouped by creator. Read only.",
+        "agencySub": "Every ad of this wave, grouped by creator.",
         "wave": "Wave",
         "noWaves": "You have no jobs in any wave yet.",
         "empty": "This wave has no editing jobs yet.",
         "readOnly": "You can look at this page; nothing here can be changed.",
         "notReadyTitle": "Not ready for the client yet",
         "reasonNoAds": "No ads have been made for this wave yet.",
-        "reasonNotApproved": "{approved} of {total} ads approved.",
-        "reasonLater": "Approving ads and sending them to the client come in a later update.",
+        "reasonNotApproved": "Ads approved: {approved} of {total}.",
+        "reasonLater": "Sending to the client comes in a later update.",
         "script": "Script {n}",
         "editedBy": "Edited by {name}",
         "noEditor": "No editor yet",
         "ofUploaded": "/{total} uploaded",
         "current": "Current: V{v}",
         "batch": "This wave",
-        "ofAds": "of {total} ads uploaded · {creators} creators",
+        "ofAds": "of {total} uploaded",
         "jobsInReview": "Jobs in review",
         "readyLabel": "Ready for the client",
         "readyYes": "Yes",
@@ -3620,12 +3620,13 @@
         "reviewCounts": "{approved} approved · {changes} sent back",
         "jobsChanges": "Jobs with changes requested",
         "jobsApproved": "Jobs fully approved",
-        "readyLater": "Every ad of this wave is approved and ready for the client. Sending to the client comes in a later update."
+        "readyLater": "Every ad of this wave is approved and ready for the client. Sending to the client comes in a later update.",
+        "creatorCount": "{count} creator | {count} creators"
       },
       "review": {
         "title": "Review ads",
         "back": "Back to the wave's editing",
-        "approvedOf": "{approved} of {total} ads approved",
+        "approvedOf": "Ads approved: {approved} of {total}",
         "allApproved": "Every ad of this job is approved. Sending ads to the client comes in a later update.",
         "ads": "Ads of this job",
         "adLabel": "Ad {n} · Hook {code}",
@@ -3676,7 +3677,7 @@
           "pauseFirst": "Pause the video to comment on a moment.",
           "label": "Your comment",
           "draw": "Draw",
-          "drawingCount": "Drawing: {n} shapes",
+          "drawingCount": "Shapes in the drawing: {n}",
           "send": "Comment"
         },
         "comments": {
@@ -3718,7 +3719,7 @@
           "notNow": "No decision can be made on this ad right now.",
           "dialogTitle": "Ask for changes",
           "noteLabel": "Note for the editor",
-          "noteOptional": "The note may stay empty: this version has {n} comments for the editor.",
+          "noteOptional": "The note may stay empty: this version has comments for the editor ({n}).",
           "noteNeeded": "Write a note: this version has no comments, so the editor needs to know what to change.",
           "send": "Send to the editor"
         },
@@ -3749,7 +3750,7 @@
           "market": "Market",
           "hook": "Hook",
           "versions": "Versions",
-          "comments": "{n} comments",
+          "comments": "Comments: {n}",
           "decisions": "Decisions",
           "decision": {
             "approved": "V{v} approved by {name}",

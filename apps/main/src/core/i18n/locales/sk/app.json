@@ -3371,7 +3371,7 @@
         "missingTitle": "Táto úloha nie je dostupná",
         "missingBody": "Možno ju dostal iný editor alebo už nie je medzi otvorenými úlohami.",
         "uploadAds": "Nahrať finálne reklamy",
-        "adsUploaded": "Nahraných reklám: {uploaded} z {total}",
+        "adsUploaded": "Nahrané reklamy: {uploaded} z {total}",
         "giveBackGone": "Finálna reklama je nahraná, preto sa táto úloha už nedá vrátiť. Požiadajte manažéra, ak ju treba presunúť na niekoho iného.",
         "openRound": "Otvoriť kolo revízií"
       },
@@ -3526,7 +3526,7 @@
       "formerMember": "Bývalý člen",
       "ads": {
         "title": "Nahrať finálne reklamy",
-        "tally": "Očakávané reklamy pre túto úlohu: {total} · nahraných {uploaded} z {total}",
+        "tally": "Očakávané reklamy v tejto zákazke: {total} · nahrané: {uploaded} z {total}",
         "adNumber": "Reklama {n}",
         "hookCode": "Hook {code}",
         "state": {
@@ -3593,22 +3593,22 @@
       "deliverables": {
         "title": "Výstupy",
         "editorSub": "Reklamy vašich vlastných zákaziek s celkovými číslami každej vlny. Len na čítanie.",
-        "agencySub": "Každá reklama tejto vlny, zoskupená podľa tvorcov. Len na čítanie.",
+        "agencySub": "Všetky reklamy tejto vlny, zoskupené podľa tvorcov.",
         "wave": "Vlna",
         "noWaves": "Zatiaľ nemáte úlohy v žiadnej vlne.",
         "empty": "Táto vlna zatiaľ nemá žiadne strihové úlohy.",
         "readOnly": "Túto stránku si môžete pozrieť; nič tu nemožno zmeniť.",
         "notReadyTitle": "Pre klienta zatiaľ nie je pripravené",
         "reasonNoAds": "Pre túto vlnu zatiaľ nevznikli žiadne reklamy.",
-        "reasonNotApproved": "Schválených reklám: {approved} z {total}.",
-        "reasonLater": "Schvaľovanie reklám a ich odosielanie klientovi pribudne v neskoršej aktualizácii.",
+        "reasonNotApproved": "Schválené reklamy: {approved} z {total}.",
+        "reasonLater": "Odoslanie klientovi príde v neskoršej aktualizácii.",
         "script": "Scenár {n}",
         "editedBy": "Strih: {name}",
         "noEditor": "Zatiaľ bez strihača",
         "ofUploaded": "/{total} nahraných",
         "current": "Aktuálna: V{v}",
         "batch": "Táto vlna",
-        "ofAds": "z {total} reklám nahraných · tvorcov: {creators}",
+        "ofAds": "z {total} nahraných",
         "jobsInReview": "Úlohy v kontrole",
         "readyLabel": "Pripravené pre klienta",
         "readyYes": "Áno",
@@ -3620,12 +3620,13 @@
         "reviewCounts": "{approved} schválené · {changes} vrátené",
         "jobsChanges": "Zákazky s požadovanými zmenami",
         "jobsApproved": "Úplne schválené zákazky",
-        "readyLater": "Všetky reklamy tejto vlny sú schválené a pripravené pre klienta. Odoslanie klientovi príde v neskoršej aktualizácii."
+        "readyLater": "Všetky reklamy tejto vlny sú schválené a pripravené pre klienta. Odoslanie klientovi príde v neskoršej aktualizácii.",
+        "creatorCount": "{count} tvorca | tvorcovia: {count}"
       },
       "review": {
         "title": "Skontrolovať reklamy",
         "back": "Späť na strih vlny",
-        "approvedOf": "Schválené {approved} z {total} reklám",
+        "approvedOf": "Schválené reklamy: {approved} z {total}",
         "allApproved": "Všetky reklamy tejto úlohy sú schválené. Odoslanie klientovi príde v neskoršej aktualizácii.",
         "ads": "Reklamy tejto úlohy",
         "adLabel": "Reklama {n} · Hook {code}",
@@ -3677,7 +3678,7 @@
           "pauseFirst": "Pozastav video, aby si mohol komentovať okamih.",
           "label": "Tvoj komentár",
           "draw": "Kresliť",
-          "drawingCount": "Kresba: {n} tvarov",
+          "drawingCount": "Tvary v kresbe: {n}",
           "send": "Komentovať"
         },
         "comments": {
@@ -3719,7 +3720,7 @@
           "notNow": "O tejto reklame sa teraz nedá rozhodnúť.",
           "dialogTitle": "Vyžiadať zmeny",
           "noteLabel": "Poznámka pre strihača",
-          "noteOptional": "Poznámka môže zostať prázdna: táto verzia má {n} komentárov pre strihača.",
+          "noteOptional": "Poznámka môže zostať prázdna: táto verzia má komentáre pre strihača ({n}).",
           "noteNeeded": "Napíš poznámku: táto verzia nemá komentáre, takže strihač musí vedieť, čo zmeniť.",
           "send": "Poslať strihačovi"
         },

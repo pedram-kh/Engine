@@ -3371,7 +3371,7 @@
         "missingTitle": "Šis darbs nav pieejams",
         "missingBody": "Iespējams, tas ir nodots citam montētājam vai vairs nav kopumā.",
         "uploadAds": "Augšupielādēt gala reklāmas",
-        "adsUploaded": "Augšupielādētas {uploaded} no {total} reklāmām",
+        "adsUploaded": "Augšupielādētās reklāmas: {uploaded} no {total}",
         "giveBackGone": "Gala reklāma ir augšupielādēta, tāpēc šo darbu vairs nevar atdot atpakaļ. Pajautājiet vadītājam, vai tas jānodod kādam citam.",
         "openRound": "Atvērt labojumu kārtu"
       },
@@ -3526,7 +3526,7 @@
       "formerMember": "Bijušais dalībnieks",
       "ads": {
         "title": "Augšupielādēt gala reklāmas",
-        "tally": "Šim darbam gaidāmas reklāmas: {total} · augšupielādētas {uploaded} no {total}",
+        "tally": "Šim darbam gaidītās reklāmas: {total} · augšupielādētas: {uploaded} no {total}",
         "adNumber": "Reklāma {n}",
         "hookCode": "Hook {code}",
         "state": {
@@ -3593,22 +3593,22 @@
       "deliverables": {
         "title": "Nododamie materiāli",
         "editorSub": "Jūsu pašu darbu reklāmas ar katra viļņa kopējiem skaitļiem. Tikai lasāms.",
-        "agencySub": "Visas šīs vilnis reklāmas, sagrupētas pa satura veidotājiem. Tikai lasāms.",
+        "agencySub": "Visas šī viļņa reklāmas, sagrupētas pēc veidotājiem.",
         "wave": "Vilnis",
         "noWaves": "Jums vēl nav darbu nevienā vilnī.",
         "empty": "Šajā vilnī vēl nav montāžas darbu.",
         "readOnly": "Šo lapu varat skatīt; šeit neko nevar mainīt.",
         "notReadyTitle": "Klientam vēl nav gatavs",
         "reasonNoAds": "Šim vilnim vēl nav izveidota neviena reklāma.",
-        "reasonNotApproved": "Apstiprinātas {approved} no {total} reklāmām.",
-        "reasonLater": "Reklāmu apstiprināšana un nosūtīšana klientam parādīsies vēlākā atjauninājumā.",
+        "reasonNotApproved": "Apstiprinātās reklāmas: {approved} no {total}.",
+        "reasonLater": "Nosūtīšana klientam būs pieejama kādā nākamajā atjauninājumā.",
         "script": "Scenārijs {n}",
         "editedBy": "Montēja {name}",
         "noEditor": "Montētāja vēl nav",
         "ofUploaded": "/{total} augšupielādētas",
         "current": "Pašreizējā: V{v}",
         "batch": "Šis vilnis",
-        "ofAds": "no {total} reklāmām augšupielādētas · satura veidotāji: {creators}",
+        "ofAds": "no {total} augšupielādētas",
         "jobsInReview": "Darbi pārskatīšanā",
         "readyLabel": "Gatavs klientam",
         "readyYes": "Jā",
@@ -3620,12 +3620,13 @@
         "reviewCounts": "{approved} apstiprinātas · {changes} atgrieztas",
         "jobsChanges": "Darbi ar pieprasītām izmaiņām",
         "jobsApproved": "Pilnībā apstiprināti darbi",
-        "readyLater": "Visas šī viļņa reklāmas ir apstiprinātas un gatavas klientam. Nosūtīšana klientam būs vēlākā atjauninājumā."
+        "readyLater": "Visas šī viļņa reklāmas ir apstiprinātas un gatavas klientam. Nosūtīšana klientam būs vēlākā atjauninājumā.",
+        "creatorCount": "veidotāji: {count} | veidotāji: {count}"
       },
       "review": {
         "title": "Pārskatīt reklāmas",
         "back": "Atpakaļ uz viļņa montāžu",
-        "approvedOf": "Apstiprinātas {approved} no {total} reklāmām",
+        "approvedOf": "Apstiprinātās reklāmas: {approved} no {total}",
         "allApproved": "Visas šī darba reklāmas ir apstiprinātas. Nosūtīšana klientam būs vēlākā atjauninājumā.",
         "ads": "Šī darba reklāmas",
         "adLabel": "Reklāma {n} · Hook {code}",
@@ -3677,7 +3678,7 @@
           "pauseFirst": "Apturiet video, lai komentētu brīdi.",
           "label": "Jūsu komentārs",
           "draw": "Zīmēt",
-          "drawingCount": "Zīmējums: {n} formas",
+          "drawingCount": "Formas zīmējumā: {n}",
           "send": "Komentēt"
         },
         "comments": {
@@ -3719,7 +3720,7 @@
           "notNow": "Par šo reklāmu pašlaik nevar pieņemt lēmumu.",
           "dialogTitle": "Pieprasīt izmaiņas",
           "noteLabel": "Piezīme montētājam",
-          "noteOptional": "Piezīme var palikt tukša: šai versijai ir {n} komentāri montētājam.",
+          "noteOptional": "Piezīme var palikt tukša: šai versijai ir komentāri montētājam ({n}).",
           "noteNeeded": "Uzrakstiet piezīmi: šai versijai nav komentāru, tāpēc montētājam jāzina, ko mainīt.",
           "send": "Nosūtīt montētājam"
         },

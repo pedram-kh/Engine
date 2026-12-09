@@ -3371,7 +3371,7 @@
         "missingTitle": "Cette mission n'est pas disponible",
         "missingBody": "Elle a peut-être été confiée à un autre monteur, ou elle n'est plus dans les missions ouvertes.",
         "uploadAds": "Importer les publicités finales",
-        "adsUploaded": "{uploaded} publicités importées sur {total}",
+        "adsUploaded": "Pubs envoyées : {uploaded} sur {total}",
         "giveBackGone": "Une publicité finale a été importée, cette mission ne peut donc plus être rendue. Demandez à un responsable si elle doit être confiée à quelqu'un d'autre.",
         "openRound": "Ouvrir le tour de révision"
       },
@@ -3526,7 +3526,7 @@
       "formerMember": "Un ancien membre",
       "ads": {
         "title": "Importer les publicités finales",
-        "tally": "{total} publicités attendues pour cette mission · {uploaded} sur {total} importées",
+        "tally": "Pubs attendues pour cette mission : {total} · envoyées : {uploaded} sur {total}",
         "adNumber": "Publicité {n}",
         "hookCode": "Accroche {code}",
         "state": {
@@ -3593,22 +3593,22 @@
       "deliverables": {
         "title": "Livrables",
         "editorSub": "Les publicités de vos propres missions, avec les totaux de chaque vague. Lecture seule.",
-        "agencySub": "Toutes les publicités de cette vague, groupées par créateur. Lecture seule.",
+        "agencySub": "Toutes les pubs de cette vague, regroupées par créateur.",
         "wave": "Vague",
         "noWaves": "Vous n'avez encore aucune mission dans aucune vague.",
         "empty": "Cette vague n'a pas encore de missions de montage.",
         "readOnly": "Vous pouvez consulter cette page ; rien ici ne peut être modifié.",
         "notReadyTitle": "Pas encore prêt pour le client",
         "reasonNoAds": "Aucune publicité n'a encore été réalisée pour cette vague.",
-        "reasonNotApproved": "{approved} publicités approuvées sur {total}.",
-        "reasonLater": "L'approbation des publicités et leur envoi au client arriveront dans une prochaine mise à jour.",
+        "reasonNotApproved": "Pubs approuvées : {approved} sur {total}.",
+        "reasonLater": "L’envoi au client arrive dans une prochaine mise à jour.",
         "script": "Script {n}",
         "editedBy": "Monté par {name}",
         "noEditor": "Pas encore de monteur",
         "ofUploaded": "/{total} importées",
         "current": "Actuelle : V{v}",
         "batch": "Cette vague",
-        "ofAds": "publicités importées sur {total} · {creators} créateurs",
+        "ofAds": "sur {total} envoyées",
         "jobsInReview": "Missions en relecture",
         "readyLabel": "Prêt pour le client",
         "readyYes": "Oui",
@@ -3620,12 +3620,13 @@
         "reviewCounts": "{approved} approuvées · {changes} renvoyées",
         "jobsChanges": "Missions avec modifications demandées",
         "jobsApproved": "Missions entièrement approuvées",
-        "readyLater": "Toutes les pubs de cette vague sont approuvées et prêtes pour le client. L’envoi au client arrive dans une mise à jour ultérieure."
+        "readyLater": "Toutes les pubs de cette vague sont approuvées et prêtes pour le client. L’envoi au client arrive dans une mise à jour ultérieure.",
+        "creatorCount": "{count} créateur | {count} créateurs"
       },
       "review": {
         "title": "Revoir les publicités",
         "back": "Retour au montage de la vague",
-        "approvedOf": "{approved} publicités approuvées sur {total}",
+        "approvedOf": "Pubs approuvées : {approved} sur {total}",
         "allApproved": "Toutes les publicités de cette mission sont approuvées. L'envoi au client arrive dans une prochaine mise à jour.",
         "ads": "Publicités de cette mission",
         "adLabel": "Publicité {n} · Accroche {code}",
@@ -3677,7 +3678,7 @@
           "pauseFirst": "Mettez la vidéo en pause pour commenter un moment.",
           "label": "Votre commentaire",
           "draw": "Dessiner",
-          "drawingCount": "Dessin : {n} formes",
+          "drawingCount": "Formes dans le dessin : {n}",
           "send": "Commenter"
         },
         "comments": {
@@ -3719,7 +3720,7 @@
           "notNow": "Aucune décision n'est possible sur cette publicité pour le moment.",
           "dialogTitle": "Demander des modifications",
           "noteLabel": "Note pour le monteur",
-          "noteOptional": "La note peut rester vide : cette version a {n} commentaires pour le monteur.",
+          "noteOptional": "La note peut rester vide : cette version a des commentaires pour le monteur ({n}).",
           "noteNeeded": "Écrivez une note : cette version n'a aucun commentaire, le monteur doit savoir quoi changer.",
           "send": "Envoyer au monteur"
         },
@@ -3750,7 +3751,7 @@
           "market": "Marché",
           "hook": "Accroche",
           "versions": "Versions",
-          "comments": "{n} commentaires",
+          "comments": "Commentaires : {n}",
           "decisions": "Décisions",
           "decision": {
             "approved": "V{v} approuvée par {name}",

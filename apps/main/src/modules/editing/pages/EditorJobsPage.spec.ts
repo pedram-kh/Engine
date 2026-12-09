@@ -131,7 +131,7 @@ describe('EditorJobsPage', () => {
       'https://media.example.test/t.jpg',
     )
     expect(wrapper.find('[data-test="editor-job-ads-01JOB00000000000000000000A"]').text()).toBe(
-      '1 of 3 ads uploaded',
+      'Ads uploaded: 1 of 3', // walk C4: no noun after a number
     )
     const second = wrapper.find('[data-test="editor-job-row-01JOB0000000000000000000B2"]')
     expect(second.find('[data-test="ad-thumb-placeholder"]').exists()).toBe(true)

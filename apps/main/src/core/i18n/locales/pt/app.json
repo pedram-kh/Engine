@@ -3371,7 +3371,7 @@
         "missingTitle": "Este trabalho não está disponível",
         "missingBody": "Pode ter sido entregue a outro editor ou já não está na bolsa.",
         "uploadAds": "Carregar anúncios finais",
-        "adsUploaded": "{uploaded} de {total} anúncios carregados",
+        "adsUploaded": "Anúncios carregados: {uploaded} de {total}",
         "giveBackGone": "Um anúncio final foi carregado, por isso este trabalho já não pode ser devolvido. Peça a um gestor para o passar a outra pessoa.",
         "openRound": "Abrir a ronda de revisão"
       },
@@ -3526,7 +3526,7 @@
       "formerMember": "Um antigo membro",
       "ads": {
         "title": "Carregar anúncios finais",
-        "tally": "{total} anúncios previstos para este trabalho · {uploaded} de {total} carregados",
+        "tally": "Anúncios previstos para este trabalho: {total} · carregados: {uploaded} de {total}",
         "adNumber": "Anúncio {n}",
         "hookCode": "Hook {code}",
         "state": {
@@ -3593,22 +3593,22 @@
       "deliverables": {
         "title": "Entregáveis",
         "editorSub": "Os anúncios dos seus próprios trabalhos, com os totais de cada vaga. Só de leitura.",
-        "agencySub": "Todos os anúncios desta vaga, agrupados por criador. Só de leitura.",
+        "agencySub": "Todos os anúncios desta vaga, agrupados por criador.",
         "wave": "Vaga",
         "noWaves": "Ainda não tem trabalhos em nenhuma vaga.",
         "empty": "Esta vaga ainda não tem trabalhos de edição.",
         "readOnly": "Pode ver esta página; nada aqui pode ser alterado.",
         "notReadyTitle": "Ainda não está pronto para o cliente",
         "reasonNoAds": "Ainda não foram feitos anúncios para esta vaga.",
-        "reasonNotApproved": "{approved} de {total} anúncios aprovados.",
-        "reasonLater": "Aprovar anúncios e enviá-los ao cliente chegará numa atualização futura.",
+        "reasonNotApproved": "Anúncios aprovados: {approved} de {total}.",
+        "reasonLater": "O envio ao cliente chega numa próxima atualização.",
         "script": "Guião {n}",
         "editedBy": "Editado por {name}",
         "noEditor": "Ainda sem editor",
         "ofUploaded": "/{total} carregados",
         "current": "Atual: V{v}",
         "batch": "Esta vaga",
-        "ofAds": "de {total} anúncios carregados · {creators} criadores",
+        "ofAds": "de {total} carregados",
         "jobsInReview": "Trabalhos em revisão",
         "readyLabel": "Pronto para o cliente",
         "readyYes": "Sim",
@@ -3620,12 +3620,13 @@
         "reviewCounts": "{approved} aprovados · {changes} devolvidos",
         "jobsChanges": "Trabalhos com alterações pedidas",
         "jobsApproved": "Trabalhos totalmente aprovados",
-        "readyLater": "Todos os anúncios desta vaga estão aprovados e prontos para o cliente. O envio ao cliente chega numa atualização posterior."
+        "readyLater": "Todos os anúncios desta vaga estão aprovados e prontos para o cliente. O envio ao cliente chega numa atualização posterior.",
+        "creatorCount": "{count} criador | {count} criadores"
       },
       "review": {
         "title": "Rever anúncios",
         "back": "Voltar à edição da vaga",
-        "approvedOf": "{approved} de {total} anúncios aprovados",
+        "approvedOf": "Anúncios aprovados: {approved} de {total}",
         "allApproved": "Todos os anúncios deste trabalho estão aprovados. O envio ao cliente chega numa próxima atualização.",
         "ads": "Anúncios deste trabalho",
         "adLabel": "Anúncio {n} · Hook {code}",
@@ -3677,7 +3678,7 @@
           "pauseFirst": "Pause o vídeo para comentar um momento.",
           "label": "O seu comentário",
           "draw": "Desenhar",
-          "drawingCount": "Desenho: {n} formas",
+          "drawingCount": "Formas no desenho: {n}",
           "send": "Comentar"
         },
         "comments": {
@@ -3719,7 +3720,7 @@
           "notNow": "Neste momento não é possível decidir sobre este anúncio.",
           "dialogTitle": "Pedir alterações",
           "noteLabel": "Nota para o editor",
-          "noteOptional": "A nota pode ficar vazia: esta versão tem {n} comentários para o editor.",
+          "noteOptional": "A nota pode ficar vazia: esta versão tem comentários para o editor ({n}).",
           "noteNeeded": "Escreva uma nota: esta versão não tem comentários, por isso o editor precisa de saber o que mudar.",
           "send": "Enviar ao editor"
         },
@@ -3750,7 +3751,7 @@
           "market": "Mercado",
           "hook": "Hook",
           "versions": "Versões",
-          "comments": "{n} comentários",
+          "comments": "Comentários: {n}",
           "decisions": "Decisões",
           "decision": {
             "approved": "V{v} aprovada por {name}",

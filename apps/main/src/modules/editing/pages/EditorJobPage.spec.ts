@@ -313,7 +313,7 @@ describe('EditorJobPage', () => {
       expect(wrapper.find('[data-test="editor-job-step-upload"]').attributes('href')).toBe(
         `${PATH}/upload`,
       )
-      expect(wrapper.text()).toContain('0 of 3 ads uploaded')
+      expect(wrapper.text()).toContain('Ads uploaded: 0 of 3') // walk C4
       expect(wrapper.find('[data-test="editor-job-release"]').exists()).toBe(true)
       expect(wrapper.find('[data-test="editor-job-release-gone"]').exists()).toBe(false)
     })

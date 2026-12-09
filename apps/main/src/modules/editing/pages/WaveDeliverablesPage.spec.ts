@@ -90,8 +90,33 @@ describe('WaveDeliverablesPage', () => {
     )
     expect(wrapper.find('[data-test="deliverables-ready"]').text()).toContain('Not yet')
     const notice = wrapper.find('[data-test="deliverables-not-ready"]').text()
-    expect(notice).toContain('0 of 4 ads approved.')
-    expect(notice).toContain('come in a later update')
+    expect(notice).toContain('Ads approved: 0 of 4.')
+    // walk C4: approving is here now; only sending to the client is later
+    expect(notice).toContain('Sending to the client comes in a later update.')
+    expect(notice).not.toContain('Approving')
+  })
+
+  it('walk C4: the subtitle no longer says "Read only"; the creators count takes the plural form (1 creator, 2 creators)', async () => {
+    const { wrapper } = await mountEditing(WaveDeliverablesPage, {
+      role: 'agency_manager',
+      path: PATH,
+    })
+    expect(wrapper.text()).toContain('Every ad of this wave, grouped by creator.')
+    expect(wrapper.text()).not.toContain('Read only')
+    expect(wrapper.find('[data-test="deliverables-tally"]').text()).toMatch(/· 2 creators$/)
+  })
+
+  it('walk C4: one creator reads "1 creator" (the singular form)', async () => {
+    const d = deliverables()
+    vi.mocked(editingApi.deliverables).mockResolvedValue({
+      ...d,
+      counts: { ...d.counts, creators: 1 },
+    })
+    const { wrapper } = await mountEditing(WaveDeliverablesPage, {
+      role: 'agency_manager',
+      path: PATH,
+    })
+    expect(wrapper.find('[data-test="deliverables-tally"]').text()).toMatch(/· 1 creator$/)
   })
 
   it('no ads at all: the other reason', async () => {

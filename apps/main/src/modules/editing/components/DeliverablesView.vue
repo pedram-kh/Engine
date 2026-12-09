@@ -284,9 +284,13 @@ function closePlayer(): void {
           <h2 class="dlv__h2">{{ t('app.editing.deliverables.batch') }}</h2>
           <p class="dlv__big">
             <span class="dlv__bignum">{{ tally.uploaded }}</span>
-            <span class="editing-text-secondary">{{
-              t('app.editing.deliverables.ofAds', { total: tally.total, creators: creatorCount })
-            }}</span>
+            <!-- C4: "1 creators" was one string with the count inside; the creators now take the language's plural form. -->
+            <span class="editing-text-secondary" data-test="deliverables-tally"
+              >{{ t('app.editing.deliverables.ofAds', { total: tally.total }) }} ·
+              {{
+                t('app.editing.deliverables.creatorCount', { count: creatorCount }, creatorCount)
+              }}</span
+            >
           </p>
           <div v-if="segments.length > 0" class="dlv__bar" aria-hidden="true">
             <span

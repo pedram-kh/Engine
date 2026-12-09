@@ -3371,7 +3371,7 @@
         "missingTitle": "Questo lavoro non è disponibile",
         "missingBody": "Potrebbe essere stato dato a un altro editor, oppure non è più nel pool.",
         "uploadAds": "Carica gli annunci finali",
-        "adsUploaded": "{uploaded} annunci su {total} caricati",
+        "adsUploaded": "Annunci caricati: {uploaded} su {total}",
         "giveBackGone": "È stato caricato un annuncio finale, quindi questo lavoro non può più essere restituito. Chiedi a un manager se deve passare a qualcun altro.",
         "openRound": "Apri il giro di revisione"
       },
@@ -3526,7 +3526,7 @@
       "formerMember": "Un ex membro",
       "ads": {
         "title": "Carica gli annunci finali",
-        "tally": "{total} annunci previsti per questo lavoro · {uploaded} su {total} caricati",
+        "tally": "Annunci previsti per questo lavoro: {total} · caricati: {uploaded} su {total}",
         "adNumber": "Annuncio {n}",
         "hookCode": "Hook {code}",
         "state": {
@@ -3593,22 +3593,22 @@
       "deliverables": {
         "title": "Consegne",
         "editorSub": "Gli annunci dei tuoi lavori, con i totali di ogni wave. Sola lettura.",
-        "agencySub": "Tutti gli annunci di questa wave, raggruppati per creator. Sola lettura.",
+        "agencySub": "Tutti gli annunci di questa ondata, raggruppati per creator.",
         "wave": "Wave",
         "noWaves": "Non hai ancora lavori in nessuna wave.",
         "empty": "Questa wave non ha ancora lavori di editing.",
         "readOnly": "Puoi guardare questa pagina; nulla qui può essere modificato.",
         "notReadyTitle": "Non ancora pronto per il cliente",
         "reasonNoAds": "Per questa wave non è stato ancora realizzato nessun annuncio.",
-        "reasonNotApproved": "{approved} annunci su {total} approvati.",
-        "reasonLater": "L'approvazione degli annunci e l'invio al cliente arriveranno in un aggiornamento successivo.",
+        "reasonNotApproved": "Annunci approvati: {approved} su {total}.",
+        "reasonLater": "L’invio al cliente arriverà in un prossimo aggiornamento.",
         "script": "Script {n}",
         "editedBy": "Montato da {name}",
         "noEditor": "Ancora nessun editor",
         "ofUploaded": "/{total} caricati",
         "current": "Attuale: V{v}",
         "batch": "Questa wave",
-        "ofAds": "di {total} annunci caricati · {creators} creator",
+        "ofAds": "su {total} caricati",
         "jobsInReview": "Lavori in revisione",
         "readyLabel": "Pronto per il cliente",
         "readyYes": "Sì",
@@ -3620,12 +3620,13 @@
         "reviewCounts": "{approved} approvati · {changes} rimandati",
         "jobsChanges": "Lavori con modifiche richieste",
         "jobsApproved": "Lavori approvati del tutto",
-        "readyLater": "Tutti gli annunci di questa ondata sono approvati e pronti per il cliente. L’invio al cliente arriverà in un aggiornamento successivo."
+        "readyLater": "Tutti gli annunci di questa ondata sono approvati e pronti per il cliente. L’invio al cliente arriverà in un aggiornamento successivo.",
+        "creatorCount": "{count} creator | {count} creator"
       },
       "review": {
         "title": "Rivedi gli annunci",
         "back": "Torna al montaggio dell'ondata",
-        "approvedOf": "{approved} annunci approvati su {total}",
+        "approvedOf": "Annunci approvati: {approved} su {total}",
         "allApproved": "Tutti gli annunci di questo lavoro sono approvati. L'invio al cliente arriverà in un prossimo aggiornamento.",
         "ads": "Annunci di questo lavoro",
         "adLabel": "Annuncio {n} · Hook {code}",
@@ -3677,7 +3678,7 @@
           "pauseFirst": "Metti in pausa il video per commentare un momento.",
           "label": "Il tuo commento",
           "draw": "Disegna",
-          "drawingCount": "Disegno: {n} forme",
+          "drawingCount": "Forme nel disegno: {n}",
           "send": "Commenta"
         },
         "comments": {
@@ -3719,7 +3720,7 @@
           "notNow": "Al momento non si può decidere su questo annuncio.",
           "dialogTitle": "Chiedi modifiche",
           "noteLabel": "Nota per il montatore",
-          "noteOptional": "La nota può restare vuota: questa versione ha {n} commenti per il montatore.",
+          "noteOptional": "La nota può restare vuota: questa versione ha commenti per l’editor ({n}).",
           "noteNeeded": "Scrivi una nota: questa versione non ha commenti, quindi il montatore deve sapere cosa cambiare.",
           "send": "Invia al montatore"
         },
@@ -3750,7 +3751,7 @@
           "market": "Mercato",
           "hook": "Hook",
           "versions": "Versioni",
-          "comments": "{n} commenti",
+          "comments": "Commenti: {n}",
           "decisions": "Decisioni",
           "decision": {
             "approved": "V{v} approvata da {name}",

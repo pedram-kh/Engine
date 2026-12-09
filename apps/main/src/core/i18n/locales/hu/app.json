@@ -3371,7 +3371,7 @@
         "missingTitle": "Ez a munka nem érhető el",
         "missingBody": "Lehet, hogy egy másik vágó kapta meg, vagy már nincs a nyitott munkák között.",
         "uploadAds": "Végleges hirdetések feltöltése",
-        "adsUploaded": "{uploaded} / {total} hirdetés feltöltve",
+        "adsUploaded": "Feltöltött hirdetések: {uploaded}/{total}",
         "giveBackGone": "Már van feltöltött végleges hirdetés, ezért ez a munka nem adható vissza. Kérdezd meg egy vezetőt, hogy átkerüljön-e valaki máshoz.",
         "openRound": "Javítási kör megnyitása"
       },
@@ -3526,7 +3526,7 @@
       "formerMember": "Egykori tag",
       "ads": {
         "title": "Végleges hirdetések feltöltése",
-        "tally": "Ehhez a munkához {total} hirdetés várható · {uploaded} / {total} feltöltve",
+        "tally": "A munkához várt hirdetések: {total} · feltöltve: {uploaded}/{total}",
         "adNumber": "{n}. hirdetés",
         "hookCode": "Kezdő hívószöveg: {code}",
         "state": {
@@ -3593,22 +3593,22 @@
       "deliverables": {
         "title": "Leadandók",
         "editorSub": "A saját munkáid hirdetései, minden hullám összesített számaival. Csak olvasható.",
-        "agencySub": "A hullám minden hirdetése alkotók szerint csoportosítva. Csak olvasható.",
+        "agencySub": "A hullám összes hirdetése, alkotók szerint csoportosítva.",
         "wave": "Hullám",
         "noWaves": "Még nincs munkád egyetlen hullámban sem.",
         "empty": "Ebben a hullámban még nincs vágási munka.",
         "readOnly": "Ezt az oldalt megnézheted; itt semmi sem módosítható.",
         "notReadyTitle": "Még nem kész az ügyfél számára",
         "reasonNoAds": "Ehhez a hullámhoz még nem készült hirdetés.",
-        "reasonNotApproved": "{approved} / {total} hirdetés jóváhagyva.",
-        "reasonLater": "A hirdetések jóváhagyása és az ügyfélnek küldése egy későbbi frissítésben érkezik.",
+        "reasonNotApproved": "Jóváhagyott hirdetések: {approved}/{total}.",
+        "reasonLater": "Az ügyfélnek küldés egy későbbi frissítésben érkezik.",
         "script": "{n}. forgatókönyv",
         "editedBy": "Vágta: {name}",
         "noEditor": "Még nincs vágó",
         "ofUploaded": "/{total} feltöltve",
         "current": "Aktuális: V{v}",
         "batch": "Ez a hullám",
-        "ofAds": "/ {total} hirdetés feltöltve · {creators} alkotó",
+        "ofAds": "/{total} feltöltve",
         "jobsInReview": "Ellenőrzés alatt lévő munkák",
         "readyLabel": "Kész az ügyfél számára",
         "readyYes": "Igen",
@@ -3620,12 +3620,13 @@
         "reviewCounts": "{approved} jóváhagyva · {changes} visszaküldve",
         "jobsChanges": "Módosítást kérő munkák",
         "jobsApproved": "Teljesen jóváhagyott munkák",
-        "readyLater": "A hullám minden hirdetése jóváhagyva és kész az ügyfélnek. Az ügyfélnek küldés egy későbbi frissítésben érkezik."
+        "readyLater": "A hullám minden hirdetése jóváhagyva és kész az ügyfélnek. Az ügyfélnek küldés egy későbbi frissítésben érkezik.",
+        "creatorCount": "{count} alkotó | {count} alkotó"
       },
       "review": {
         "title": "Hirdetések ellenőrzése",
         "back": "Vissza a hullám vágásához",
-        "approvedOf": "{approved} / {total} hirdetés jóváhagyva",
+        "approvedOf": "Jóváhagyott hirdetések: {approved}/{total}",
         "allApproved": "A munka minden hirdetése jóvá van hagyva. Az ügyfélnek küldés egy későbbi frissítésben érkezik.",
         "ads": "A munka hirdetései",
         "adLabel": "{n}. hirdetés · Kezdő hívószöveg: {code}",
@@ -3677,7 +3678,7 @@
           "pauseFirst": "Állítsd meg a videót, hogy egy pillanathoz megjegyzést írj.",
           "label": "A megjegyzésed",
           "draw": "Rajzolás",
-          "drawingCount": "Rajz: {n} alakzat",
+          "drawingCount": "Alakzatok a rajzon: {n}",
           "send": "Megjegyzés"
         },
         "comments": {
@@ -3719,7 +3720,7 @@
           "notNow": "Erről a hirdetésről most nem lehet dönteni.",
           "dialogTitle": "Módosítás kérése",
           "noteLabel": "Megjegyzés a vágónak",
-          "noteOptional": "A megjegyzés üresen maradhat: ennek a verziónak {n} megjegyzése van a vágónak.",
+          "noteOptional": "A megjegyzés üres maradhat: ennek a verziónak vannak megjegyzései a vágó számára ({n}).",
           "noteNeeded": "Írj megjegyzést: ennek a verziónak nincs megjegyzése, így a vágónak tudnia kell, mit módosítson.",
           "send": "Küldés a vágónak"
         },
@@ -3750,7 +3751,7 @@
           "market": "Piac",
           "hook": "Kezdő hívószöveg",
           "versions": "Verziók",
-          "comments": "{n} megjegyzés",
+          "comments": "Megjegyzések: {n}",
           "decisions": "Döntések",
           "decision": {
             "approved": "V{v} jóváhagyva, jóváhagyó: {name}",

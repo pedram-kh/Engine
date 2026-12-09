@@ -3371,7 +3371,7 @@
         "missingTitle": "Deze opdracht is niet beschikbaar",
         "missingBody": "Hij is misschien aan een andere editor gegeven, of staat niet meer in de pool.",
         "uploadAds": "Definitieve ads uploaden",
-        "adsUploaded": "{uploaded} van {total} ads geüpload",
+        "adsUploaded": "Geüploade ads: {uploaded} van {total}",
         "giveBackGone": "Er is een definitieve ad geüpload, dus deze opdracht kan niet meer worden teruggegeven. Vraag een manager of hij naar iemand anders moet.",
         "openRound": "Revisieronde openen"
       },
@@ -3526,7 +3526,7 @@
       "formerMember": "Een voormalig lid",
       "ads": {
         "title": "Definitieve ads uploaden",
-        "tally": "{total} ads verwacht voor deze opdracht · {uploaded} van {total} geüpload",
+        "tally": "Verwachte ads voor deze opdracht: {total} · geüpload: {uploaded} van {total}",
         "adNumber": "Ad {n}",
         "hookCode": "Hook {code}",
         "state": {
@@ -3593,22 +3593,22 @@
       "deliverables": {
         "title": "Oplevering",
         "editorSub": "De ads van je eigen jobs, met de totalen van elke wave. Alleen-lezen.",
-        "agencySub": "Elke ad van deze wave, gegroepeerd per creator. Alleen-lezen.",
+        "agencySub": "Alle ads van deze golf, gegroepeerd per creator.",
         "wave": "Wave",
         "noWaves": "Je hebt nog geen opdrachten in een wave.",
         "empty": "Deze wave heeft nog geen montageopdrachten.",
         "readOnly": "Je kunt deze pagina bekijken; hier kan niets worden gewijzigd.",
         "notReadyTitle": "Nog niet klaar voor de klant",
         "reasonNoAds": "Voor deze wave zijn nog geen ads gemaakt.",
-        "reasonNotApproved": "{approved} van {total} ads goedgekeurd.",
-        "reasonLater": "Ads goedkeuren en naar de klant sturen komt in een latere update.",
+        "reasonNotApproved": "Goedgekeurde ads: {approved} van {total}.",
+        "reasonLater": "Versturen naar de klant komt in een latere update.",
         "script": "Script {n}",
         "editedBy": "Gemonteerd door {name}",
         "noEditor": "Nog geen editor",
         "ofUploaded": "/{total} geüpload",
         "current": "Huidig: V{v}",
         "batch": "Deze wave",
-        "ofAds": "van {total} ads geüpload · {creators} creators",
+        "ofAds": "van {total} geüpload",
         "jobsInReview": "Opdrachten in review",
         "readyLabel": "Klaar voor de klant",
         "readyYes": "Ja",
@@ -3620,12 +3620,13 @@
         "reviewCounts": "{approved} goedgekeurd · {changes} teruggestuurd",
         "jobsChanges": "Opdrachten met gevraagde wijzigingen",
         "jobsApproved": "Volledig goedgekeurde opdrachten",
-        "readyLater": "Alle ads van deze golf zijn goedgekeurd en klaar voor de klant. Versturen naar de klant komt in een latere update."
+        "readyLater": "Alle ads van deze golf zijn goedgekeurd en klaar voor de klant. Versturen naar de klant komt in een latere update.",
+        "creatorCount": "{count} creator | {count} creators"
       },
       "review": {
         "title": "Ads beoordelen",
         "back": "Terug naar de bewerking van de wave",
-        "approvedOf": "{approved} van {total} ads goedgekeurd",
+        "approvedOf": "Goedgekeurde ads: {approved} van {total}",
         "allApproved": "Alle ads van deze opdracht zijn goedgekeurd. Versturen naar de klant komt in een latere update.",
         "ads": "Ads van deze opdracht",
         "adLabel": "Ad {n} · Hook {code}",
@@ -3677,7 +3678,7 @@
           "pauseFirst": "Pauzeer de video om op een moment te reageren.",
           "label": "Je opmerking",
           "draw": "Tekenen",
-          "drawingCount": "Tekening: {n} vormen",
+          "drawingCount": "Vormen in de tekening: {n}",
           "send": "Plaatsen"
         },
         "comments": {
@@ -3719,7 +3720,7 @@
           "notNow": "Over deze ad kan nu niet worden beslist.",
           "dialogTitle": "Wijzigingen vragen",
           "noteLabel": "Notitie voor de editor",
-          "noteOptional": "De notitie mag leeg blijven: deze versie heeft {n} opmerkingen voor de editor.",
+          "noteOptional": "De notitie mag leeg blijven: deze versie heeft opmerkingen voor de editor ({n}).",
           "noteNeeded": "Schrijf een notitie: deze versie heeft geen opmerkingen, dus de editor moet weten wat er moet veranderen.",
           "send": "Naar de editor sturen"
         },
@@ -3750,7 +3751,7 @@
           "market": "Markt",
           "hook": "Hook",
           "versions": "Versies",
-          "comments": "{n} opmerkingen",
+          "comments": "Opmerkingen: {n}",
           "decisions": "Beslissingen",
           "decision": {
             "approved": "V{v} goedgekeurd door {name}",

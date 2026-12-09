@@ -3371,7 +3371,7 @@
         "missingTitle": "Dieser Auftrag ist nicht verfügbar",
         "missingBody": "Er wurde vielleicht einem anderen Editor gegeben oder ist nicht mehr im Pool.",
         "uploadAds": "Finale Anzeigen hochladen",
-        "adsUploaded": "{uploaded} von {total} Anzeigen hochgeladen",
+        "adsUploaded": "Hochgeladene Ads: {uploaded} von {total}",
         "giveBackGone": "Eine finale Anzeige wurde hochgeladen, daher kann dieser Auftrag nicht mehr zurückgegeben werden. Frag eine Führungskraft, ob er an jemand anderen gehen soll.",
         "openRound": "Überarbeitungsrunde öffnen"
       },
@@ -3526,7 +3526,7 @@
       "formerMember": "Ein ehemaliges Mitglied",
       "ads": {
         "title": "Finale Anzeigen hochladen",
-        "tally": "{total} Anzeigen für diesen Auftrag erwartet · {uploaded} von {total} hochgeladen",
+        "tally": "Erwartete Ads für diesen Auftrag: {total} · hochgeladen: {uploaded} von {total}",
         "adNumber": "Anzeige {n}",
         "hookCode": "Hook {code}",
         "state": {
@@ -3593,22 +3593,22 @@
       "deliverables": {
         "title": "Lieferungen",
         "editorSub": "Die Anzeigen deiner eigenen Aufträge, mit den Gesamtzahlen jeder Welle. Nur Lesezugriff.",
-        "agencySub": "Jede Anzeige dieser Welle, nach Creator gruppiert. Nur Lesezugriff.",
+        "agencySub": "Alle Ads dieser Welle, nach Creator gruppiert.",
         "wave": "Welle",
         "noWaves": "Du hast noch keine Aufträge in einer Welle.",
         "empty": "Diese Welle hat noch keine Schnittaufträge.",
         "readOnly": "Du kannst diese Seite ansehen; hier kann nichts geändert werden.",
         "notReadyTitle": "Noch nicht bereit für den Kunden",
         "reasonNoAds": "Für diese Welle wurden noch keine Anzeigen erstellt.",
-        "reasonNotApproved": "{approved} von {total} Anzeigen freigegeben.",
-        "reasonLater": "Das Freigeben von Anzeigen und das Senden an den Kunden kommen in einem späteren Update.",
+        "reasonNotApproved": "Freigegebene Ads: {approved} von {total}.",
+        "reasonLater": "Das Senden an den Kunden kommt in einem späteren Update.",
         "script": "Skript {n}",
         "editedBy": "Geschnitten von {name}",
         "noEditor": "Noch kein Editor",
         "ofUploaded": "/{total} hochgeladen",
         "current": "Aktuell: V{v}",
         "batch": "Diese Welle",
-        "ofAds": "von {total} Anzeigen hochgeladen · {creators} Creator",
+        "ofAds": "von {total} hochgeladen",
         "jobsInReview": "Aufträge in Prüfung",
         "readyLabel": "Bereit für den Kunden",
         "readyYes": "Ja",
@@ -3620,12 +3620,13 @@
         "reviewCounts": "{approved} freigegeben · {changes} zurückgeschickt",
         "jobsChanges": "Aufträge mit Änderungswunsch",
         "jobsApproved": "Vollständig freigegebene Aufträge",
-        "readyLater": "Alle Ads dieser Welle sind freigegeben und bereit für den Kunden. Das Senden an den Kunden kommt in einem späteren Update."
+        "readyLater": "Alle Ads dieser Welle sind freigegeben und bereit für den Kunden. Das Senden an den Kunden kommt in einem späteren Update.",
+        "creatorCount": "{count} Creator | {count} Creator"
       },
       "review": {
         "title": "Ads prüfen",
         "back": "Zurück zum Schnitt der Welle",
-        "approvedOf": "{approved} von {total} Ads freigegeben",
+        "approvedOf": "Freigegebene Ads: {approved} von {total}",
         "allApproved": "Alle Ads dieses Auftrags sind freigegeben. Das Senden an den Kunden kommt in einem späteren Update.",
         "ads": "Ads dieses Auftrags",
         "adLabel": "Ad {n} · Hook {code}",
@@ -3677,7 +3678,7 @@
           "pauseFirst": "Halte das Video an, um einen Moment zu kommentieren.",
           "label": "Dein Kommentar",
           "draw": "Zeichnen",
-          "drawingCount": "Zeichnung: {n} Formen",
+          "drawingCount": "Formen in der Zeichnung: {n}",
           "send": "Kommentieren"
         },
         "comments": {
@@ -3719,7 +3720,7 @@
           "notNow": "Zu dieser Ad kann gerade nicht entschieden werden.",
           "dialogTitle": "Änderungen anfragen",
           "noteLabel": "Notiz für den Editor",
-          "noteOptional": "Die Notiz darf leer bleiben: Diese Version hat {n} Kommentare für den Editor.",
+          "noteOptional": "Die Notiz darf leer bleiben: Diese Version hat Kommentare für den Editor ({n}).",
           "noteNeeded": "Schreib eine Notiz: Diese Version hat keine Kommentare, der Editor muss wissen, was er ändern soll.",
           "send": "An den Editor senden"
         },
@@ -3750,7 +3751,7 @@
           "market": "Markt",
           "hook": "Hook",
           "versions": "Versionen",
-          "comments": "{n} Kommentare",
+          "comments": "Kommentare: {n}",
           "decisions": "Entscheidungen",
           "decision": {
             "approved": "V{v} freigegeben von {name}",

@@ -3371,7 +3371,7 @@
         "missingTitle": "Níl an jab seo ar fáil",
         "missingBody": "B'fhéidir gur tugadh d'eagarthóir eile é, nó níl sé sna jabanna oscailte a thuilleadh.",
         "uploadAds": "Uaslódáil na fógraí deiridh",
-        "adsUploaded": "{uploaded} as {total} fógra uaslódáilte",
+        "adsUploaded": "Fógraí uaslódáilte: {uploaded} as {total}",
         "giveBackGone": "Tá fógra deiridh uaslódáilte, mar sin ní féidir an tasc seo a thabhairt ar ais a thuilleadh. Fiafraigh de bhainisteoir ar chóir é a aistriú chuig duine eile.",
         "openRound": "Oscail an babhta athbhreithnithe"
       },
@@ -3526,7 +3526,7 @@
       "formerMember": "Iarbhall",
       "ads": {
         "title": "Uaslódáil na fógraí deiridh",
-        "tally": "{total} fógra ag teastáil don tasc seo · {uploaded} as {total} uaslódáilte",
+        "tally": "Fógraí a bhfuiltear ag súil leo don jab seo: {total} · uaslódáilte: {uploaded} as {total}",
         "adNumber": "Fógra {n}",
         "hookCode": "Duán {code}",
         "state": {
@@ -3593,22 +3593,22 @@
       "deliverables": {
         "title": "Seachadtaí",
         "editorSub": "Fógraí do phoist féin, le hiomláin gach toinne. Inléite amháin.",
-        "agencySub": "Gach fógra den tonn seo, grúpáilte de réir cruthaitheora. Inléite amháin.",
+        "agencySub": "Gach fógra den tonn seo, grúpáilte de réir cruthaitheora.",
         "wave": "Tonn",
         "noWaves": "Níl aon tasc agat in aon tonn fós.",
         "empty": "Níl aon tasc eagarthóireachta sa tonn seo fós.",
         "readOnly": "Is féidir leat breathnú ar an leathanach seo; ní féidir aon rud anseo a athrú.",
         "notReadyTitle": "Níl sé réidh don chliant fós",
         "reasonNoAds": "Níor déanadh aon fhógra don tonn seo fós.",
-        "reasonNotApproved": "{approved} as {total} fógra ceadaithe.",
-        "reasonLater": "Beidh ceadú fógraí agus a seoladh chuig an gcliant le fáil in nuashonrú níos déanaí.",
+        "reasonNotApproved": "Fógraí ceadaithe: {approved} as {total}.",
+        "reasonLater": "Tiocfaidh seoladh chuig an gcliant i nuashonrú níos déanaí.",
         "script": "Script {n}",
         "editedBy": "Curtha in eagar ag {name}",
         "noEditor": "Níl eagarthóir ann fós",
         "ofUploaded": "/{total} uaslódáilte",
         "current": "Reatha: V{v}",
         "batch": "An tonn seo",
-        "ofAds": "as {total} fógra uaslódáilte · {creators} cruthaitheoir",
+        "ofAds": "as {total} uaslódáilte",
         "jobsInReview": "Tascanna á n-athbhreithniú",
         "readyLabel": "Réidh don chliant",
         "readyYes": "Tá",
@@ -3620,12 +3620,13 @@
         "reviewCounts": "{approved} ceadaithe · {changes} seolta ar ais",
         "jobsChanges": "Jabanna le hathruithe iarrtha",
         "jobsApproved": "Jabanna ceadaithe go hiomlán",
-        "readyLater": "Tá gach fógra den tonn seo ceadaithe agus réidh don chliant. Tiocfaidh seoladh chuig an gcliant i nuashonrú níos déanaí."
+        "readyLater": "Tá gach fógra den tonn seo ceadaithe agus réidh don chliant. Tiocfaidh seoladh chuig an gcliant i nuashonrú níos déanaí.",
+        "creatorCount": "{count} chruthaitheoir | cruthaitheoirí: {count}"
       },
       "review": {
         "title": "Athbhreithnigh na fógraí",
         "back": "Ar ais chuig eagarthóireacht na toinne",
-        "approvedOf": "{approved} as {total} fógra ceadaithe",
+        "approvedOf": "Fógraí ceadaithe: {approved} as {total}",
         "allApproved": "Tá gach fógra den jab seo ceadaithe. Tiocfaidh seoladh chuig an gcliant i nuashonrú níos déanaí.",
         "ads": "Fógraí an jab seo",
         "adLabel": "Fógra {n} · Duán {code}",
@@ -3677,7 +3678,7 @@
           "pauseFirst": "Cuir an físeán ar sos chun tuairim a thabhairt ar nóiméad.",
           "label": "Do thuairim",
           "draw": "Líníocht",
-          "drawingCount": "Líníocht: {n} cruth",
+          "drawingCount": "Cruthanna sa líníocht: {n}",
           "send": "Tabhair tuairim"
         },
         "comments": {
@@ -3719,7 +3720,7 @@
           "notNow": "Ní féidir cinneadh a dhéanamh ar an bhfógra seo faoi láthair.",
           "dialogTitle": "Iarr athruithe",
           "noteLabel": "Nóta don eagarthóir",
-          "noteOptional": "Féadfaidh an nóta fanacht folamh: tá {n} tuairim ag an leagan seo don eagarthóir.",
+          "noteOptional": "Is féidir leis an nóta fanacht folamh: tá tráchtanna don eagarthóir ar an leagan seo ({n}).",
           "noteNeeded": "Scríobh nóta: níl aon tuairimí ag an leagan seo, mar sin caithfidh a fhios a bheith ag an eagarthóir cad atá le hathrú.",
           "send": "Seol chuig an eagarthóir"
         },
@@ -3750,7 +3751,7 @@
           "market": "Margadh",
           "hook": "Duán",
           "versions": "Leaganacha",
-          "comments": "Tuairimí: {n}",
+          "comments": "Tráchtanna: {n}",
           "decisions": "Cinntí",
           "decision": {
             "approved": "V{v} ceadaithe ag {name}",

@@ -3371,7 +3371,7 @@
         "missingTitle": "Această lucrare nu este disponibilă",
         "missingBody": "Poate a fost dată altui editor sau nu mai este printre lucrările disponibile.",
         "uploadAds": "Încarcă reclamele finale",
-        "adsUploaded": "{uploaded} din {total} reclame încărcate",
+        "adsUploaded": "Reclame încărcate: {uploaded} din {total}",
         "giveBackGone": "O reclamă finală a fost încărcată, deci această lucrare nu mai poate fi returnată. Cere unui manager să o mute la altcineva.",
         "openRound": "Deschide runda de revizii"
       },
@@ -3526,7 +3526,7 @@
       "formerMember": "Un fost membru",
       "ads": {
         "title": "Încarcă reclamele finale",
-        "tally": "{total} reclame așteptate pentru această lucrare · {uploaded} din {total} încărcate",
+        "tally": "Reclame așteptate pentru această lucrare: {total} · încărcate: {uploaded} din {total}",
         "adNumber": "Reclama {n}",
         "hookCode": "Hook {code}",
         "state": {
@@ -3593,22 +3593,22 @@
       "deliverables": {
         "title": "Livrabile",
         "editorSub": "Reclamele propriilor tale lucrări, cu totalurile fiecărui val. Doar pentru citire.",
-        "agencySub": "Fiecare reclamă din acest val, grupată pe creatori. Doar pentru citire.",
+        "agencySub": "Toate reclamele acestui val, grupate după creator.",
         "wave": "Val",
         "noWaves": "Nu ai încă lucrări în niciun val.",
         "empty": "Acest val nu are încă lucrări de editare.",
         "readOnly": "Poți privi această pagină; nimic de aici nu poate fi modificat.",
         "notReadyTitle": "Încă nu este gata pentru client",
         "reasonNoAds": "Nu au fost create încă reclame pentru acest val.",
-        "reasonNotApproved": "{approved} din {total} reclame aprobate.",
-        "reasonLater": "Aprobarea reclamelor și trimiterea lor către client vor veni într-o actualizare ulterioară.",
+        "reasonNotApproved": "Reclame aprobate: {approved} din {total}.",
+        "reasonLater": "Trimiterea către client vine într-o actualizare ulterioară.",
         "script": "Scriptul {n}",
         "editedBy": "Editat de {name}",
         "noEditor": "Niciun editor încă",
         "ofUploaded": "/{total} încărcate",
         "current": "Curentă: V{v}",
         "batch": "Acest val",
-        "ofAds": "din {total} reclame încărcate · {creators} creatori",
+        "ofAds": "din {total} încărcate",
         "jobsInReview": "Lucrări în revizuire",
         "readyLabel": "Gata pentru client",
         "readyYes": "Da",
@@ -3620,12 +3620,13 @@
         "reviewCounts": "{approved} aprobate · {changes} trimise înapoi",
         "jobsChanges": "Lucrări cu modificări cerute",
         "jobsApproved": "Lucrări aprobate integral",
-        "readyLater": "Toate reclamele acestui val sunt aprobate și gata pentru client. Trimiterea către client vine într-o actualizare ulterioară."
+        "readyLater": "Toate reclamele acestui val sunt aprobate și gata pentru client. Trimiterea către client vine într-o actualizare ulterioară.",
+        "creatorCount": "{count} creator | creatori: {count}"
       },
       "review": {
         "title": "Revizuiește reclamele",
         "back": "Înapoi la editarea valului",
-        "approvedOf": "{approved} din {total} reclame aprobate",
+        "approvedOf": "Reclame aprobate: {approved} din {total}",
         "allApproved": "Toate reclamele acestei lucrări sunt aprobate. Trimiterea către client vine într-o actualizare ulterioară.",
         "ads": "Reclamele acestei lucrări",
         "adLabel": "Reclama {n} · Hook {code}",
@@ -3677,7 +3678,7 @@
           "pauseFirst": "Pune video pe pauză ca să comentezi un moment.",
           "label": "Comentariul tău",
           "draw": "Desenează",
-          "drawingCount": "Desen: {n} forme",
+          "drawingCount": "Forme în desen: {n}",
           "send": "Comentează"
         },
         "comments": {
@@ -3719,7 +3720,7 @@
           "notNow": "Momentan nu se poate decide asupra acestei reclame.",
           "dialogTitle": "Cere modificări",
           "noteLabel": "Notă pentru editor",
-          "noteOptional": "Nota poate rămâne goală: această versiune are {n} comentarii pentru editor.",
+          "noteOptional": "Nota poate rămâne goală: această versiune are comentarii pentru editor ({n}).",
           "noteNeeded": "Scrie o notă: această versiune nu are comentarii, deci editorul trebuie să știe ce să schimbe.",
           "send": "Trimite editorului"
         },
@@ -3750,7 +3751,7 @@
           "market": "Piață",
           "hook": "Hook",
           "versions": "Versiuni",
-          "comments": "{n} comentarii",
+          "comments": "Comentarii: {n}",
           "decisions": "Decizii",
           "decision": {
             "approved": "V{v} aprobată de {name}",
