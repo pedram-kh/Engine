@@ -100,6 +100,74 @@ test('agency: comments, a click on a drawn comment, and a drawing that comes bac
   await expect(page.locator(`${T('review-drawing-layer')} ${T('review-shape')}`)).toHaveCount(1)
 })
 
+test('walk C1, C2, C3: replies past three fold; Dana opens on V2; a V1 comment shows its drawing as a ghost', async ({
+  page,
+}) => {
+  await signInAgency(page, ADA)
+  // C1: Emil's first comment carries four replies from both sides; three show, the fourth behind "more".
+  await openReview(page, ids().emilJob)
+  await expect(page.locator(T0('review-reply-body-'))).toHaveCount(3)
+  await expect(page.locator(T0('review-replies-more-'))).toHaveCount(1)
+  await page.locator(T0('review-replies-more-')).first().click()
+  await expect(page.locator(T0('review-reply-body-'))).toHaveCount(4)
+  await expect(page.locator(T0('review-replies-more-'))).toHaveCount(0)
+  // C3: the review opens on the current version, with no ?version in the address.
+  await openReview(page, ids().danaJob)
+  expect(new URL(page.url()).searchParams.has('version')).toBe(false)
+  // C2: the V1 comments are folded under the current version; a click shows the V1 drawing, labelled, on V2.
+  await expect(page.locator(T('earlier-comments-toggle'))).toContainText('V1')
+  await expect(page.locator(T('review-ghost-label'))).toHaveCount(0)
+  await page.locator(T('earlier-comments-toggle')).click()
+  await page
+    .locator(`${T0('earlier-comment-')}:not(${T0('earlier-comments')})`)
+    .first()
+    .click()
+  await expect(page.locator(T('review-ghost-label'))).toContainText('V1')
+  expect(new URL(page.url()).searchParams.has('version')).toBe(false)
+})
+
+test('walk C5: the wave board shows each in-review job as an "Ads" chip', async ({ page }) => {
+  await signInAgency(page, ADA)
+  await page.goto(`/campaigns/${ids().campaign}?tab=board`)
+  const chips = page.locator(T0('board-card-ads-'))
+  await expect(chips).toHaveCount(4, { timeout: 30_000 })
+  const states = (
+    await chips.evaluateAll((els) => els.map((e) => e.getAttribute('data-ads')))
+  ).sort()
+  expect(states).toEqual(['changes_requested', 'in_review', 'in_review', 'partly'])
+  await expect(page.locator('[data-ads="partly"]')).toHaveText('Ads: 1 of 3 approved')
+  await expect(page.locator('[data-ads="changes_requested"]')).toHaveText('Ads: changes requested')
+})
+
+test('walk C10: the team bell opens the job review; the editor bell opens the round', async ({
+  page,
+  browser,
+}) => {
+  await signInAgency(page, ADA)
+  await page.goto('/notifications')
+  const team = page.locator(T0('notification-row'), { hasText: 'An editor sent a job for review.' })
+  await expect(team.first()).toBeVisible({ timeout: 30_000 })
+  await team.first().click()
+  await expect(page).toHaveURL(
+    /\/brands\/[0-9A-Z]{26}\/waves\/[0-9A-Z]{26}\/editing\/jobs\/[0-9A-Z]{26}\/review/,
+    {
+      timeout: 30_000,
+    },
+  )
+  await expect(page.locator(T('review-player'))).toBeVisible({ timeout: 30_000 })
+
+  const edna = await (await browser.newContext()).newPage()
+  await signInMain(edna, EDNA)
+  await edna.goto('/editor/notifications')
+  const editor = edna.locator(T0('notification-row'), { hasText: 'Changes were asked for' })
+  await expect(editor.first()).toBeVisible({ timeout: 30_000 })
+  await editor.first().click()
+  await expect(edna).toHaveURL(new RegExp(`/editor/jobs/${ids().hanaJob}/revisions`), {
+    timeout: 30_000,
+  })
+  await expect(edna.locator(T('editor-revision-ads'))).toBeVisible({ timeout: 30_000 })
+})
+
 test('agency: an empty note is refused only when the version has no comment; Approve locks the ad', async ({
   page,
 }) => {
@@ -176,14 +244,18 @@ test('editor: the round — tick, reply, new versions, resubmit; Eli waits on Da
     .first()
     .check()
   await expect(page.locator('[data-done="yes"]')).toHaveCount(1, { timeout: 15_000 })
+  // Walk C1: the editor answers under the comment (the round has no new-comment box).
+  await expect(page.locator(T('review-composer'))).toHaveCount(0)
+  await page.locator(T0('review-reply-open-')).first().click()
   await page
-    .locator(`${T('review-composer-input')} textarea:not([readonly])`)
+    .locator(`${T0('review-reply-input-')} textarea:not([readonly])`)
     .fill('Cut, straight to the price.')
-  await page.locator(T('review-composer-send')).click()
-  await expect(page.locator(T0('review-comment-time-'))).toHaveCount(2, { timeout: 15_000 })
+  await page.locator(T0('review-reply-send-')).first().click()
+  await expect(page.locator(T0('review-reply-body-'))).toHaveCount(1, { timeout: 15_000 })
+  await expect(page.locator(T0('review-reply-open-'))).toHaveCount(1)
   await page.locator(T0('ad-input-')).first().setInputFiles(V2)
   await expect(page.locator(T('editor-revision-version-2'))).toBeVisible({ timeout: 90_000 })
-  await expect(page.locator(T('review-composer'))).toHaveCount(0)
+  await expect(page.locator(T0('review-reply-open-'))).toHaveCount(0)
   await expect(page.locator(T('editor-revision-resubmit'))).toBeDisabled()
   // Ad 2: a new version too; then Resubmit is enabled and sends the job back to review.
   await page.locator(T0('editor-revision-ad-')).nth(1).click()
