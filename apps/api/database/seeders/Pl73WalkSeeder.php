@@ -150,7 +150,8 @@ final class Pl73WalkSeeder extends Seeder
         $this->upload($eli, $base, $danaAds[2], self::V1, 18_000);
         $this->request($eli, 'POST', "{$base}/jobs/{$danaJob->ulid}/submit");
         $dana = $this->current($eli, $base, $danaJob);
-        $this->comment($admin, $base, $dana[0], 1_500, 'Open on the new line of the hook, not the old one.', null);
+        // Walk C2: a drawing on V1, so the folded "Comments from V1" on V2 shows it as a ghost.
+        $this->comment($admin, $base, $dana[0], 1_500, 'Open on the new line of the hook, not the old one.', $this->rect('red', [0.1, 0.62], [0.9, 0.82]));
         $this->decide($admin, $base, $dana[1], 'approve');
         $this->decide($admin, $base, $dana[2], 'approve');
         $this->decide($admin, $base, $dana[0], 'changes', 'Re-cut the opening to the new words of hook A.');

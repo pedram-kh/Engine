@@ -95,7 +95,7 @@ it('seeds the review states: no comment, comments with drawings, changes request
         'hana' => ['state' => 'changes_requested', 'ads' => 'approved,changes_requested,changes_requested', 'comments' => 2, 'replies' => 2],
         Pl73WalkSeeder::WANDA => ['state' => 'approved', 'ads' => 'approved,approved,approved', 'comments' => 0, 'replies' => 0],
     ]);
-    expect(DB::table('editing_comments')->whereNotNull('drawing')->count())->toBe(3)
+    expect(DB::table('editing_comments')->whereNotNull('drawing')->count())->toBe(4)
         ->and(DB::table('editing_comments')->whereNotNull('done_at')->count())->toBe(1)
         ->and(DB::table('editing_comments')->whereNull('parent_id')->distinct()->count('author_user_id'))->toBe(2)
         // replies from both sides: the editors (Eli, Edna) and the reviewers (the admin, Max)
