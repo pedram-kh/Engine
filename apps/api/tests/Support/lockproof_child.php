@@ -31,7 +31,9 @@ use App\Modules\Editing\Services\BrandKit;
 use App\Modules\Editing\Services\EditingAdReader;
 use App\Modules\Editing\Services\EditingAdUploads;
 use App\Modules\Editing\Services\EditingAssignments;
+use App\Modules\Editing\Services\EditingComments;
 use App\Modules\Editing\Services\EditingRefused;
+use App\Modules\Editing\Services\EditingReview;
 use App\Modules\Identity\Models\User;
 use App\Modules\Portal\Features\ClientOnboardingEnabled;
 use App\Modules\Portal\Features\PortalEnabled;
@@ -214,6 +216,20 @@ try {
         case 'ads_read':
             $r = app(EditingAdReader::class)->page($agency, $actor, (string) $args['job']);
             $out['ads'] = array_map(static fn (array $a): string => (string) $a['id'], $r['ads']);
+            break;
+            // PL-7.3: the review and the revision round.
+        case 'ad_approve':
+            app(EditingReview::class)->approve($agency, $actor, (string) $args['ad'], (string) $args['version']);
+            break;
+        case 'ad_changes':
+            app(EditingReview::class)->changes($agency, $actor, (string) $args['ad'], (string) $args['version'], (string) ($args['note'] ?? 'Again please.'));
+            break;
+        case 'job_resubmit':
+            app(EditingReview::class)->resubmit($agency, $actor, (string) $args['job']);
+            break;
+        case 'comment_add':
+            $r = app(EditingComments::class)->create($agency, $actor, (string) $args['version'], (int) ($args['at_ms'] ?? 100), 'A comment in a lock proof.', null, (string) $args['request_id']);
+            $out['created'] = $r['created'];
             break;
         default:
             throw new RuntimeException('unknown op');

@@ -65,6 +65,18 @@ final class EditorWall
         'editing.versions.play',
         'editing.versions.download',
         'editing.waves.deliverables',
+        // PL-7.3: the review player and the revision round.
+        'editing.jobs.review',
+        'editing.jobs.revisions',
+        'editing.jobs.resubmit',
+        'editing.versions.comments.index',
+        'editing.versions.comments.store',
+        'editing.comments.update',
+        'editing.comments.destroy',
+        'editing.comments.done',
+        'editing.comments.undone',
+        'editing.ads.approve',
+        'editing.ads.changes',
     ];
 
     /** @var list<string> */

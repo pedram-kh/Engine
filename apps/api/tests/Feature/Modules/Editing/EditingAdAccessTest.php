@@ -160,9 +160,10 @@ it('flag off: the 13 PL-7.2 routes are 404 for every role with real ids, write n
     $ids = ['agency' => $w['agency']->ulid, 'job' => $w['job']->ulid, 'ad' => $ad, 'upload' => $upload, 'version' => $version, 'waveUlid' => $w['wave']->ulid];
     $routes = [];
     /** @var RoutingRoute $route */
+    // PL-7.2's own routes by name (PL-7.3 adds ads.approve, ads.changes and versions.comments: EditingFlagOffTest covers all 47).
     foreach (Route::getRoutes()->getRoutes() as $route) {
         $name = (string) $route->getName();
-        if (! preg_match('/^editing\.(jobs\.ads|jobs\.submit|ads\.|versions\.|waves\.deliverables)/', $name)) {
+        if (! preg_match('/^editing\.(jobs\.ads|jobs\.submit|ads\.uploads\.|versions\.(thumbnail|play|download)|waves\.deliverables)/', $name)) {
             continue;
         }
         $uri = '/'.preg_replace_callback('/\{(\w+)\}/', static fn (array $m): string => $ids[$m[1]], $route->uri());

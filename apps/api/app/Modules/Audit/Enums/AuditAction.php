@@ -778,6 +778,16 @@ enum AuditAction: string
     case EditingAdVersionUploaded = 'editing.ad_version_uploaded';
     case EditingAdDownloaded = 'editing.ad_downloaded';
     case EditingJobSubmitted = 'editing.job_submitted';
+    // PL-7.3: review and revision rounds. Ids, numbers and words only: never a comment, a note, a drawing or a file name.
+    // `ad_changes_requested`, `job_resubmitted` and `job_approved` are also the bell's words.
+    case EditingCommentAdded = 'editing.comment_added';
+    case EditingCommentEdited = 'editing.comment_edited';
+    case EditingCommentRemoved = 'editing.comment_removed';
+    case EditingAdApproved = 'editing.ad_approved';
+    case EditingAdChangesRequested = 'editing.ad_changes_requested';
+    case EditingRoundOpened = 'editing.round_opened';
+    case EditingJobResubmitted = 'editing.job_resubmitted';
+    case EditingJobApproved = 'editing.job_approved';
 
     // PL-7.1 Part R (rulings R-6 and 1, 2026-12-08): a platform admin removed a member from an agency (reason required, kept in this
     // entry only); a removed member came back by accepting a new invitation (the same `agency_users` row, re-activated). Ids and codes.

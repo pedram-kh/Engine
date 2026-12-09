@@ -616,4 +616,16 @@ return [
     'POST api/v1/agencies/{agency}/editing/versions/{version}/play' => 'agency_editor_allowed',
     'POST api/v1/agencies/{agency}/editing/versions/{version}/download' => 'agency_editor_allowed',
     'GET|HEAD api/v1/agencies/{agency}/editing/waves/{waveUlid}/deliverables' => 'agency_editor_allowed',
+    // PL-7.3: the review player and the revision round, every one on EditorWall::ALLOWED.
+    'GET|HEAD api/v1/agencies/{agency}/editing/jobs/{job}/review' => 'agency_editor_allowed',
+    'GET|HEAD api/v1/agencies/{agency}/editing/jobs/{job}/revisions' => 'agency_editor_allowed',
+    'POST api/v1/agencies/{agency}/editing/jobs/{job}/resubmit' => 'agency_editor_allowed',
+    'GET|HEAD api/v1/agencies/{agency}/editing/versions/{version}/comments' => 'agency_editor_allowed',
+    'POST api/v1/agencies/{agency}/editing/versions/{version}/comments' => 'agency_editor_allowed',
+    'PATCH api/v1/agencies/{agency}/editing/comments/{comment}' => 'agency_editor_allowed',
+    'DELETE api/v1/agencies/{agency}/editing/comments/{comment}' => 'agency_editor_allowed',
+    'POST api/v1/agencies/{agency}/editing/comments/{comment}/done' => 'agency_editor_allowed',
+    'DELETE api/v1/agencies/{agency}/editing/comments/{comment}/done' => 'agency_editor_allowed',
+    'POST api/v1/agencies/{agency}/editing/ads/{ad}/approve' => 'agency_editor_allowed',
+    'POST api/v1/agencies/{agency}/editing/ads/{ad}/changes' => 'agency_editor_allowed',
 ];

@@ -9,6 +9,7 @@ use App\Modules\Agencies\Enums\AgencyRole;
 use App\Modules\Agencies\Models\Agency;
 use App\Modules\Agencies\Models\AgencyMembership;
 use App\Modules\Brands\Models\Brand;
+use App\Modules\Editing\Mail\EditingChangesRequestedMail;
 use App\Modules\Editing\Mail\EditingJobAssignedMail;
 use App\Modules\Editing\Models\EditingJob;
 use App\Modules\Identity\Models\User;
@@ -21,8 +22,8 @@ use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Mail;
 
 /**
- * PL-7.1 (plan §7): every message of video editing, in one place. The bell for everyone; MAIL only for "job assigned" to the editor (Q25;
- * there is no other mail call in this file, by rule). The agency side is bell only (PL-6X.2 ruling 8). Every data bag holds ulids only
+ * PL-7.1 (plan §7): every message of video editing, in one place. The bell for everyone; MAIL only to the editor, and only for "job
+ * assigned" (Q25) and, from PL-7.3, "changes requested" (there is no other mail call in this file, by rule). The agency side is bell only (PL-6X.2 ruling 8). Every data bag holds ulids only
  * (job, wave, brand): never a name, a note, a message, a file name or a link. Called after commit.
  */
 final class EditingNotifier
@@ -122,6 +123,55 @@ final class EditingNotifier
         foreach ($this->agencySide($job) as $user) {
             if ($user->id !== $editorId) {
                 $this->bell($user, NotificationType::EditingJobSubmitted, $job, $editorId);
+            }
+        }
+    }
+
+    /**
+     * PL-7.3: a reviewer sent an ad back. The job's editor gets the bell every time, and the MAIL only when this opened the round (one mail
+     * per round, not one per ad; it honours the editor's e-mail preference). Nobody else is told.
+     */
+    public function changesRequested(int $jobId, int $reviewerId, bool $openedRound): void
+    {
+        $job = $this->job($jobId);
+        $editor = $job?->editor_user_id === null ? null : $this->liveEditor($jobId, (int) $job->editor_user_id);
+        if ($job === null || $editor === null) {
+            return;
+        }
+        if ($openedRound && $editor->email !== '' && $this->notifications->isEmailEnabled($editor, NotificationType::EditingAdChangesRequested)) {
+            Mail::to($editor->email)->locale($editor->mailLocale())->queue(new EditingChangesRequestedMail($editor->name, $job->ulid));
+        }
+        $this->bell($editor, NotificationType::EditingAdChangesRequested, $job, $reviewerId);
+    }
+
+    /** PL-7.3: the editor resubmitted the job: the same agency people as a submit. Bell only. */
+    public function resubmitted(int $jobId, int $editorId): void
+    {
+        $job = $this->job($jobId);
+        if ($job === null) {
+            return;
+        }
+        foreach ($this->agencySide($job) as $user) {
+            if ($user->id !== $editorId) {
+                $this->bell($user, NotificationType::EditingJobResubmitted, $job, $editorId);
+            }
+        }
+    }
+
+    /** PL-7.3: every ad of the job is approved: the job's editor, and the agency's admins and managers (not the one who approved). Bell only. */
+    public function jobApproved(int $jobId, ?int $actorId): void
+    {
+        $job = $this->job($jobId);
+        if ($job === null) {
+            return;
+        }
+        $editor = $job->editor_user_id === null ? null : $this->liveEditor($jobId, (int) $job->editor_user_id);
+        if ($editor !== null) {
+            $this->bell($editor, NotificationType::EditingJobApproved, $job, $actorId);
+        }
+        foreach ($this->managers($job->agency_id) as $user) {
+            if ($user->id !== $actorId) {
+                $this->bell($user, NotificationType::EditingJobApproved, $job, $actorId);
             }
         }
     }

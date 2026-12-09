@@ -72,6 +72,36 @@ final class EditingRefused extends RuntimeException
 
     public const string THUMBNAIL_EXISTS = 'editing.thumbnail_exists';
 
+    /** PL-7.3: the drawing of a comment breaks a rule of {@see EditingDrawing} (422; `meta.reason` says which). */
+    public const string DRAWING_INVALID = 'editing.drawing_invalid';
+
+    /** PL-7.3: a comment's time is past the version's reported length (plus one second), or past 24 hours when the length is unknown. */
+    public const string TIME_OUTSIDE = 'editing.time_outside';
+
+    /** PL-7.3: the job is not in review and has no open round: comments, ticks and decisions are closed. */
+    public const string ROUND_CLOSED = 'editing.round_closed';
+
+    /** PL-7.3: a comment can be made only on the ad's current version (an older one is read only). */
+    public const string VERSION_NOT_CURRENT = 'editing.version_not_current';
+
+    /** PL-7.3: the version the reviewer saw is no longer the ad's current version (a newer one arrived meanwhile). */
+    public const string VERSION_CHANGED = 'editing.version_changed';
+
+    /** PL-7.3: the ad was already approved or sent back on this version. */
+    public const string ALREADY_DECIDED = 'editing.already_decided';
+
+    /** PL-7.3: the ad is not waiting for a decision (it holds a fixed version the editor has not resubmitted yet). */
+    public const string NOT_IN_REVIEW = 'editing.not_in_review';
+
+    /** PL-7.3: asking for changes needs at least one comment on that version, or a note (422). */
+    public const string CHANGES_NEED_COMMENT = 'editing.changes_need_comment';
+
+    /** PL-7.3: resubmit needs a new version of every ad that was sent back (and of every ad the script added). */
+    public const string ADS_NOT_FIXED = 'editing.ads_not_fixed';
+
+    /** PL-7.3: resubmit needs an open round (the job is still being edited for the first time: use submit). */
+    public const string NO_OPEN_ROUND = 'editing.no_open_round';
+
     /** @param  array<string, mixed>  $meta */
     public function __construct(public readonly string $errorCode, string $message, public readonly int $status = 409, public readonly array $meta = [])
     {

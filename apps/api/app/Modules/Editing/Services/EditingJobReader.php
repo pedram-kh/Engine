@@ -260,6 +260,7 @@ final class EditingJobReader
                 'started_at' => $job->started_at?->toIso8601String(),
                 'due_on' => $job->due_on?->toDateString(),
                 'revision' => $job->revision,
+                'round' => $job->round,   // PL-7.3: the revision round (0 before any)
                 'ads' => EditingAds::counts($ads[$job->id] ?? []),
                 'thumbnail_url' => self::firstThumb($firstVersion[$job->id] ?? [], $thumbs),
             ];

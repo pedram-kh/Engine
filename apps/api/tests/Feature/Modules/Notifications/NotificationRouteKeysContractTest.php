@@ -97,6 +97,9 @@ function rkNoKeyTypes(): array
         'editing.pool_grew',
         'editing.script_changed',
         'editing.job_submitted',
+        'editing.ad_changes_requested',
+        'editing.job_resubmitted',
+        'editing.job_approved',
     ];
 }
 

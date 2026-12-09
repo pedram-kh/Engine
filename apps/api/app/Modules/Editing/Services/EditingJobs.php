@@ -115,6 +115,11 @@ final class EditingJobs
                     metadata: ['job_id' => $job->id, 'wave_id' => $job->wave_id, 'state' => $job->state, 'cause' => $cause, 'script_changed' => $job->script_changed_at !== null, 'script_removed' => $job->script_removed_at !== null],
                     agencyId: $job->agency_id,
                 );
+                // PL-7.3 (tech-debt 150): a job past editing follows its new version AT ONCE, under this lock, and its review state is
+                // worked out again: a new hook's empty ad opens a round for the editor; a changed approved ad waits for the agency again.
+                if ($before[1] !== $job->script_version_id && in_array($job->state, self::CUT_STATES, true)) {
+                    EditingAds::sync($job, $actor);
+                }
             }
         }
 

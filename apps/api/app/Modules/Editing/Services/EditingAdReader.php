@@ -273,6 +273,7 @@ final class EditingAdReader
             $groups[$key]['jobs'][] = [
                 'id' => $job->ulid,
                 'state' => $job->state,
+                'round' => $job->round,   // PL-7.3: the revision round (0 before any)
                 'script_number' => (int) ($numbers[$job->script_id] ?? 0),
                 'script_removed' => $job->script_removed_at !== null,
                 'editor' => $editor === null ? null : ['id' => $editor->ulid, 'name' => $editor->name],
@@ -295,7 +296,7 @@ final class EditingAdReader
             'wave' => ['id' => $wave->ulid, 'name' => $wave->name],
             'read_only' => ! $isTeam,
             'creators' => array_values($groups),
-            'counts' => $totals + ['jobs' => $all->count(), 'jobs_in_review' => $all->where('state', EditingJob::IN_REVIEW)->count(), 'creators' => $all->pluck('creator_id')->unique()->count()],
+            'counts' => $totals + ['jobs' => $all->count(), 'jobs_in_review' => $all->where('state', EditingJob::IN_REVIEW)->count(), 'jobs_changes_requested' => $all->where('state', EditingJob::CHANGES_REQUESTED)->count(), 'jobs_approved' => $all->where('state', EditingJob::APPROVED)->count(), 'creators' => $all->pluck('creator_id')->unique()->count()],
             'ready_for_client' => $ready,
             // The honest reason, as a code and the two numbers it is made of: "0 of 12 ads approved".
             'not_ready_reason' => $ready ? null : ($totals['total'] === 0 ? 'no_ads' : 'not_all_approved'),

@@ -31,8 +31,8 @@ uses(TestCase::class, RefreshDatabase::class);
  */
 function pl71AllRoutes(array $w, string $message, string $upload, string $file): array
 {
-    // PL-7.2 adds `ad` and `version` (any ulid: with the flag off nothing is looked up; its own test uses real ad and version ids).
-    $ids = ['agency' => $w['agency']->ulid, 'job' => $w['job']->ulid, 'message' => $message, 'waveUlid' => $w['wave']->ulid, 'brandUlid' => $w['brand']->ulid, 'upload' => $upload, 'file' => $file, 'ad' => $w['job']->ulid, 'version' => $w['job']->ulid];
+    // PL-7.2 adds `ad` and `version`, PL-7.3 `comment` (any ulid: with the flag off nothing is looked up; its own test uses real ad and version ids).
+    $ids = ['agency' => $w['agency']->ulid, 'job' => $w['job']->ulid, 'message' => $message, 'waveUlid' => $w['wave']->ulid, 'brandUlid' => $w['brand']->ulid, 'upload' => $upload, 'file' => $file, 'ad' => $w['job']->ulid, 'version' => $w['job']->ulid, 'comment' => $w['job']->ulid];
     $out = [];
     /** @var RoutingRoute $route */
     foreach (Route::getRoutes()->getRoutes() as $route) {
@@ -42,19 +42,20 @@ function pl71AllRoutes(array $w, string $message, string $upload, string $file):
         $uri = '/'.preg_replace_callback('/\{(\w+)\}/', static fn (array $m): string => $ids[$m[1]], $route->uri());
         $method = collect($route->methods())->reject(static fn (string $m): bool => $m === 'HEAD')->first();
         $out[] = [(string) $method, $uri, ['revision' => 0, 'body' => 'x', 'request_id' => 'req-off-0001', 'editor' => $w['editor2']->ulid, 'files' => [$w['job']->ulid], 'parts' => [1], 'notes' => 'x', 'due_on' => null,
-            'filename' => 'a.mp3', 'size' => 10, 'mime' => null, 'kind' => 'music', 'aspect_ratios' => ['9:16'], 'min_seconds' => null, 'max_seconds' => null, 'subtitles' => null, 'placement' => null, 'end_card' => null, 'edits_due_days_before_go_live' => 10]];
+            'filename' => 'a.mp3', 'size' => 10, 'mime' => null, 'kind' => 'music', 'aspect_ratios' => ['9:16'], 'min_seconds' => null, 'max_seconds' => null, 'subtitles' => null, 'placement' => null, 'end_card' => null, 'edits_due_days_before_go_live' => 10,
+            'at_ms' => 0, 'version' => $w['job']->ulid, 'note' => null]];
     }
 
     return $out;
 }
 
-it('with the flag off every one of the 36 editing routes (23 of PL-7.1, 13 of PL-7.2) is 404 not_found for every role, writes nothing and reads no editing table', function (): void {
+it('with the flag off every one of the 47 editing routes (23 of PL-7.1, 13 of PL-7.2, 11 of PL-7.3) is 404 not_found for every role, writes nothing and reads no editing table', function (): void {
     $w = F::approved();
     F::claim($w, $w['job'])->assertOk();
     $message = (string) F::as($w['editor'])->postJson(F::jobUrl($w, $w['job'], '/messages'), ['body' => 'q', 'request_id' => 'req-off-0000'])->assertOk()->json('data.id');
     $upload = (string) F::as($w['manager'])->postJson(F::url($w, "/brands/{$w['brand']->ulid}/kit/uploads"), ['filename' => 'a.mp3', 'size' => 10, 'mime' => null, 'kind' => 'music'])->assertCreated()->json('data.upload');
     $routes = pl71AllRoutes($w, $message, $upload, $upload);
-    expect($routes)->toHaveCount(36);
+    expect($routes)->toHaveCount(47);
     $before = [DB::table('editing_jobs')->get()->toJson(), EditingJobMessage::query()->withoutGlobalScopes()->get()->toJson(), BrandEditingKitFile::query()->withoutGlobalScopes()->get()->toJson()];
 
     Feature::deactivate(EditingEnabled::NAME);
@@ -67,7 +68,7 @@ it('with the flag off every one of the 36 editing routes (23 of PL-7.1, 13 of PL
             Pl61Current::test()->actingAs($w[$who])->json($method, $uri, $body)->assertNotFound()->assertJsonPath('errors.0.code', 'not_found');
         }
     }
-    expect(array_values(array_filter($sql, static fn (string $s): bool => (bool) preg_match('/editing_job|editing_ad|wave_editing|brand_editing/', $s))))->toBe([])
+    expect(array_values(array_filter($sql, static fn (string $s): bool => (bool) preg_match('/editing_job|editing_ad|editing_round|editing_comment|wave_editing|brand_editing/', $s))))->toBe([])
         ->and([DB::table('editing_jobs')->get()->toJson(), EditingJobMessage::query()->withoutGlobalScopes()->get()->toJson(), BrandEditingKitFile::query()->withoutGlobalScopes()->get()->toJson()])->toBe($before);
 
     // Control: flag on, the reads go through for the right roles.

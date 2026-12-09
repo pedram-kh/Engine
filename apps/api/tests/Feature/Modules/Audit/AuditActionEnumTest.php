@@ -387,6 +387,15 @@ it('AuditAction catalogue lists every Sprint 1-6 auth + user + mfa + brand + inv
         'editing.ad_version_uploaded',
         'editing.ad_downloaded',
         'editing.job_submitted',
+        // PL-7.3 — the review player and the revision round (ids, times, lengths and counts; never a comment or note text).
+        'editing.comment_added',
+        'editing.comment_edited',
+        'editing.comment_removed',
+        'editing.ad_approved',
+        'editing.ad_changes_requested',
+        'editing.round_opened',
+        'editing.job_resubmitted',
+        'editing.job_approved',
         // PL-7.1 Part R — a platform admin removed a member (reason required); a removed member came back by a new invitation.
         'agency.member_removed',
         'agency.member_returned',

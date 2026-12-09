@@ -1,0 +1,247 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Modules\Editing\Services;
+
+use App\Modules\Agencies\Models\Agency;
+use App\Modules\Creators\Models\Creator;
+use App\Modules\Editing\Models\EditingAd;
+use App\Modules\Editing\Models\EditingAdDecision;
+use App\Modules\Editing\Models\EditingAdVersion;
+use App\Modules\Editing\Models\EditingComment;
+use App\Modules\Editing\Models\EditingJob;
+use App\Modules\Editing\Models\EditingRound;
+use App\Modules\Identity\Models\User;
+use App\Modules\Strategy\Models\WaveScript;
+use Illuminate\Support\Collection;
+
+/**
+ * PL-7.3: what the review player and the editor's revision page read. READ ONLY except the first read of a job's ads (made lazily, as on
+ * the upload page, {@see EditingAds::ensure()}).
+ *
+ *  - The REVIEW payload (`GET jobs/{job}/review`, the job's editor and the agency's admin, manager and staff): each live ad with its
+ *    versions (newest first; each with its own comment count), its decisions (newest first, with the version each named and the note), and
+ *    the comments of the CHOSEN version (the current one, or `?version=` for one ad). Links to play and download are NOT in the payload:
+ *    the player fetches them at that moment from the PL-7.2 routes (`versions/{v}/play`, `versions/{v}/download`), so nothing signed is
+ *    stored or kept in a page. Thumbnails are embedded as in PL-7.2 (15-minute links).
+ *  - Switching versions reads `GET versions/{v}/comments` ({@see EditingComments::list()}): each version keeps its own comments.
+ *  - The REVISION payload (`GET jobs/{job}/revisions`, the same people): the latest round, every ad sent back in it (or added by the script)
+ *    with the reviewer's note, the comments of the version that was sent back (with the editor's ticks), and whether a newer version is
+ *    there ("fixed"); "n of m fixed" counts ads with a new version, never ticks (ruling).
+ * A decider or an author whose account is gone is NULL: the screens say "a former team member" (ruling R2).
+ */
+final class EditingReviewReader
+{
+    /**
+     * @return array<string, mixed>
+     *
+     * @throws EditingRefused
+     */
+    public function review(Agency $agency, User $user, string $jobUlid, ?string $chosenVersion = null): array
+    {
+        $job = $this->job($agency, $user, $jobUlid);
+        $ads = EditingAd::query()->withoutGlobalScopes()->where('job_id', $job->id)->where('state', '!=', EditingAd::RETIRED)->orderBy('position')->orderBy('id')->get();
+        $versions = EditingAdVersion::query()->withoutGlobalScopes()->whereIn('ad_id', $ads->pluck('id')->all())->where('status', EditingAdVersion::UPLOADED)
+            ->orderByDesc('number')->get()->groupBy('ad_id');
+        $chosen = $chosenVersion === null ? null : $versions->flatten()->first(static fn (EditingAdVersion $v): bool => $v->ulid === $chosenVersion);
+        if ($chosenVersion !== null && $chosen === null) {
+            throw EditingRefused::notFound();
+        }
+        $decisions = EditingAdDecision::query()->withoutGlobalScopes()->where('job_id', $job->id)->orderByDesc('id')->get()->groupBy('ad_id');
+        $counts = EditingComment::query()->withoutGlobalScopes()->where('job_id', $job->id)->whereNull('deleted_at')
+            ->selectRaw('ad_version_id, count(*) as n')->groupBy('ad_version_id')->pluck('n', 'ad_version_id');
+        $people = $this->people($versions->flatten()->pluck('uploaded_by_user_id')->merge($decisions->flatten()->pluck('decided_by_user_id')));
+        $rounds = EditingRound::query()->withoutGlobalScopes()->where('job_id', $job->id)->pluck('number', 'id');
+        $thumbs = AdThumbnailLinks::forVersions(array_values(array_map('intval', $versions->flatten()->pluck('id')->all())));
+        $isTeam = EditingAccess::isTeam($user);
+        $reviewing = in_array($job->state, [EditingJob::IN_REVIEW, EditingJob::CHANGES_REQUESTED], true);
+
+        $out = [];
+        foreach ($ads as $ad) {
+            /** @var Collection<int, EditingAdVersion> $mine */
+            $mine = $versions->get($ad->id) ?? collect();
+            $show = $chosen !== null && $chosen->ad_id === $ad->id ? $chosen : $mine->firstWhere('id', $ad->current_version_id);
+            $comments = $show === null ? [] : EditingComments::present(
+                EditingComment::query()->withoutGlobalScopes()->where('ad_version_id', $show->id)->orderBy('at_ms')->orderBy('id')->get(), $user, $job, $ad,
+            );
+            $out[] = [
+                'id' => $ad->ulid,
+                'position' => $ad->position,
+                'code' => $ad->code,
+                'state' => $ad->state,
+                'changed_since_upload' => $ad->changed_since_upload,
+                'current_version' => $mine->firstWhere('id', $ad->current_version_id)?->ulid,
+                'versions' => array_values($mine->map(static fn (EditingAdVersion $v): array => [
+                    'id' => $v->ulid, 'number' => $v->number, 'current' => $v->id === $ad->current_version_id, 'uploaded_at' => $v->completed_at?->toIso8601String(),
+                    'uploaded_by' => self::person($people, $v->uploaded_by_user_id), 'duration_ms' => $v->reported_duration_ms, 'width' => $v->reported_width,
+                    'height' => $v->reported_height, 'container' => $v->container, 'comment_count' => (int) ($counts[$v->id] ?? 0), 'thumbnail_url' => $thumbs[$v->id] ?? null,
+                ])->all()),
+                'decisions' => self::decisions($decisions->get($ad->id) ?? collect(), $mine, $people, $rounds),
+                'shown_version' => $show?->ulid,
+                'comments' => $comments,
+                'can' => [
+                    'decide' => $isTeam && $reviewing && $ad->state === EditingAd::IN_REVIEW && $ad->current_version_id !== null,
+                    'comment' => $reviewing && ! in_array($ad->state, [EditingAd::APPROVED, EditingAd::EMPTY], true) && $show !== null && $show->id === $ad->current_version_id,
+                ],
+            ];
+        }
+        $states = $ads->pluck('state')->all();
+
+        return [
+            'job' => $this->jobBlock($job),
+            'round' => $this->roundBlock($job),
+            'ads' => $out,
+            'counts' => EditingAds::counts(array_values(array_map(static fn (string $s): array => ['state' => $s], $states))),
+            'ready_for_client' => $job->state === EditingJob::APPROVED,
+            'can' => ['decide' => $isTeam && $reviewing],
+        ];
+    }
+
+    /**
+     * @return array<string, mixed>
+     *
+     * @throws EditingRefused
+     */
+    public function revisions(Agency $agency, User $user, string $jobUlid): array
+    {
+        $job = $this->job($agency, $user, $jobUlid);
+        $round = EditingRounds::latest($job);
+        $ads = EditingAd::query()->withoutGlobalScopes()->where('job_id', $job->id)->where('state', '!=', EditingAd::RETIRED)->orderBy('position')->orderBy('id')->get();
+        $sentBack = $round === null ? collect() : EditingAdDecision::query()->withoutGlobalScopes()->where('round_id', $round->id)
+            ->where('decision', EditingAdDecision::CHANGES_REQUESTED)->orderByDesc('id')->get()->groupBy('ad_id');
+        $versions = EditingAdVersion::query()->withoutGlobalScopes()->whereIn('ad_id', $ads->pluck('id')->all())->where('status', EditingAdVersion::UPLOADED)->get()->keyBy('id');
+        $people = $this->people($sentBack->flatten()->pluck('decided_by_user_id'));
+        $open = $round !== null && $round->state === EditingRound::OPEN;
+        $mayEdit = EditingAccess::isEditor($user) && $job->editor_user_id === $user->id;
+
+        $rows = [];
+        $toFix = 0;
+        $fixed = 0;
+        foreach ($ads as $ad) {
+            /** @var EditingAdDecision|null $decision */
+            $decision = ($sentBack->get($ad->id) ?? collect())->first();
+            // An ad of this round: sent back by a reviewer in it, or, while it is open, an ad the editor makes or has made in it (a new
+            // hook's ad, tech-debt 150: `empty`, then `uploaded`). Once resubmitted, only the sent-back ads are named.
+            $inRound = $decision !== null || ($open && in_array($ad->state, [EditingAd::EMPTY, EditingAd::UPLOADED], true));
+            $decided = $decision === null ? null : $versions->get($decision->ad_version_id);
+            $current = $ad->current_version_id === null ? null : $versions->get($ad->current_version_id);
+            $isFixed = $inRound && $current !== null && ($decided === null || (int) $current->number > (int) $decided->number);
+            if ($inRound) {
+                $toFix++;
+                $fixed += $isFixed ? 1 : 0;
+            }
+            $rows[] = [
+                'id' => $ad->ulid,
+                'position' => $ad->position,
+                'code' => $ad->code,
+                'state' => $ad->state,
+                'in_round' => $inRound,
+                'fixed' => $isFixed,
+                'current_version' => $current === null ? null : ['id' => $current->ulid, 'number' => $current->number],
+                'sent_back_version' => $decided === null ? null : ['id' => $decided->ulid, 'number' => $decided->number],
+                'note' => $decision?->note,
+                'decided_by' => $decision === null ? null : self::person($people, $decision->decided_by_user_id),
+                'decided_at' => $decision?->created_at->toIso8601String(),
+                'comments' => $decided === null ? [] : EditingComments::present(
+                    EditingComment::query()->withoutGlobalScopes()->where('ad_version_id', $decided->id)->orderBy('at_ms')->orderBy('id')->get(), $user, $job, $ad,
+                ),
+            ];
+        }
+        $openUpload = EditingAdVersion::query()->withoutGlobalScopes()->where('job_id', $job->id)->whereIn('status', EditingAdVersion::OPEN)->exists();
+
+        return [
+            'job' => $this->jobBlock($job),
+            'round' => $this->roundBlock($job),
+            'ads' => $rows,
+            'fixed' => ['fixed' => $fixed, 'of' => $toFix],
+            'can' => [
+                'upload' => $mayEdit && $job->state === EditingJob::CHANGES_REQUESTED && $job->script_removed_at === null,
+                'resubmit' => $mayEdit && $open && $job->state === EditingJob::CHANGES_REQUESTED && $toFix > 0 && $fixed === $toFix && ! $openUpload,
+            ],
+        ];
+    }
+
+    /** @throws EditingRefused */
+    private function job(Agency $agency, User $user, string $jobUlid): EditingJob
+    {
+        $job = (new EditingAssignments)->find($agency, $jobUlid);
+        if (! EditingAccess::worksOn($user, $job)) {
+            throw EditingRefused::notFound();
+        }
+
+        return EditingAds::ensure($job);
+    }
+
+    /** @return array<string, mixed> */
+    private function jobBlock(EditingJob $job): array
+    {
+        $editor = $job->editor_user_id === null ? null : User::query()->find($job->editor_user_id, ['id', 'ulid', 'name']);
+
+        return [
+            'id' => $job->ulid,
+            'state' => $job->state,
+            'round' => $job->round,
+            'revision' => $job->revision,
+            'script_number' => (int) WaveScript::query()->withoutGlobalScopes()->whereKey($job->script_id)->value('number'),
+            'creator' => ['name' => Creator::query()->withoutGlobalScopes()->whereKey($job->creator_id)->value('display_name')],
+            'editor' => $editor === null ? null : ['id' => $editor->ulid, 'name' => $editor->name],
+            'script_changed_at' => $job->script_changed_at?->toIso8601String(),
+        ];
+    }
+
+    /** @return array<string, mixed>|null */
+    private function roundBlock(EditingJob $job): ?array
+    {
+        $round = EditingRounds::latest($job);
+        if ($round === null) {
+            return null;
+        }
+        $by = $round->opened_by_user_id === null ? null : User::query()->find($round->opened_by_user_id, ['id', 'ulid', 'name']);
+
+        return [
+            'number' => $round->number, 'state' => $round->state, 'reason' => $round->reason, 'opened_at' => $round->opened_at->toIso8601String(),
+            'opened_by' => $by === null ? null : ['id' => $by->ulid, 'name' => $by->name], 'resubmitted_at' => $round->resubmitted_at?->toIso8601String(),
+        ];
+    }
+
+    /**
+     * @param  Collection<int, mixed>  $ids
+     * @return Collection<int, User>
+     */
+    private function people(Collection $ids): Collection
+    {
+        return User::query()->whereIn('id', $ids->filter()->unique()->values()->all())->get(['id', 'ulid', 'name'])->keyBy('id');
+    }
+
+    /**
+     * @param  Collection<int, User>  $people
+     * @return array{id: string, name: string}|null
+     */
+    private static function person(Collection $people, ?int $id): ?array
+    {
+        $u = $id === null ? null : $people->get($id);
+
+        return $u === null ? null : ['id' => $u->ulid, 'name' => $u->name];
+    }
+
+    /**
+     * @param  Collection<int, EditingAdDecision>  $rows
+     * @param  Collection<int, EditingAdVersion>  $versions
+     * @param  Collection<int, User>  $people
+     * @param  Collection<int, mixed>  $rounds
+     * @return list<array<string, mixed>>
+     */
+    private static function decisions(Collection $rows, Collection $versions, Collection $people, Collection $rounds): array
+    {
+        return array_values($rows->map(static function (EditingAdDecision $d) use ($versions, $people, $rounds): array {
+            $v = $versions->firstWhere('id', $d->ad_version_id);
+
+            return [
+                'id' => $d->ulid, 'decision' => $d->decision, 'version' => $v?->ulid, 'version_number' => $v?->number, 'note' => $d->note,
+                'decided_by_kind' => $d->decided_by_kind, 'decided_by' => self::person($people, $d->decided_by_user_id),
+                'round' => $d->round_id === null ? 0 : (int) ($rounds[$d->round_id] ?? 0), 'created_at' => $d->created_at->toIso8601String(),
+            ];
+        })->all());
+    }
+}

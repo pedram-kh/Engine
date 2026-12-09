@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Modules\Editing\Http\Controllers\EditingAdsController;
 use App\Modules\Editing\Http\Controllers\EditingController;
+use App\Modules\Editing\Http\Controllers\EditingReviewController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -61,4 +62,17 @@ Route::middleware(['auth:web', 'tenancy.agency', 'tenancy'])
         Route::post('versions/{version}/play', [EditingAdsController::class, 'play'])->middleware('throttle:footage-link')->name('editing.versions.play');
         Route::post('versions/{version}/download', [EditingAdsController::class, 'download'])->middleware('throttle:footage-link')->name('editing.versions.download');
         Route::get('waves/{waveUlid}/deliverables', [EditingAdsController::class, 'deliverables'])->name('editing.waves.deliverables');
+
+        // PL-7.3: the review player (time-coded comments with drawings, a decision per ad) and the revision round.
+        Route::get('jobs/{job}/review', [EditingReviewController::class, 'show'])->name('editing.jobs.review');
+        Route::get('jobs/{job}/revisions', [EditingReviewController::class, 'revisions'])->name('editing.jobs.revisions');
+        Route::post('jobs/{job}/resubmit', [EditingReviewController::class, 'resubmit'])->middleware('throttle:editing-write')->name('editing.jobs.resubmit');
+        Route::get('versions/{version}/comments', [EditingReviewController::class, 'comments'])->name('editing.versions.comments.index');
+        Route::post('versions/{version}/comments', [EditingReviewController::class, 'addComment'])->middleware('throttle:editing-comments')->name('editing.versions.comments.store');
+        Route::patch('comments/{comment}', [EditingReviewController::class, 'editComment'])->middleware('throttle:editing-comments')->name('editing.comments.update');
+        Route::delete('comments/{comment}', [EditingReviewController::class, 'removeComment'])->middleware('throttle:editing-write')->name('editing.comments.destroy');
+        Route::post('comments/{comment}/done', [EditingReviewController::class, 'done'])->middleware('throttle:editing-write')->name('editing.comments.done');
+        Route::delete('comments/{comment}/done', [EditingReviewController::class, 'undone'])->middleware('throttle:editing-write')->name('editing.comments.undone');
+        Route::post('ads/{ad}/approve', [EditingReviewController::class, 'approve'])->middleware('throttle:editing-write')->name('editing.ads.approve');
+        Route::post('ads/{ad}/changes', [EditingReviewController::class, 'changes'])->middleware('throttle:editing-write')->name('editing.ads.changes');
     });

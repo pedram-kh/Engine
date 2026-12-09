@@ -7,6 +7,7 @@ namespace App\Modules\Editing\Services;
 use App\Modules\Editing\Models\EditingAd;
 use App\Modules\Editing\Models\EditingAdVersion;
 use App\Modules\Editing\Models\EditingJob;
+use App\Modules\Identity\Models\User;
 use App\Modules\Strategy\Models\WaveScriptVersion;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Support\Carbon;
@@ -99,7 +100,7 @@ final class EditingAds
      *
      * @return array{added: int, retired: int, changed: int, revived: int}
      */
-    public static function sync(EditingJob $lockedJob): array
+    public static function sync(EditingJob $lockedJob, ?User $actor = null): array
     {
         if (DB::transactionLevel() < 1) {
             throw new \LogicException('The ads of a job are synced with the job locked.');
@@ -109,6 +110,11 @@ final class EditingAds
         $ads = EditingAd::query()->withoutGlobalScopes()->where('job_id', $lockedJob->id)->orderBy('id')->lockForUpdate()->get()->keyBy('hook_key');
         $keep = [];
         $now = Carbon::now();
+        // PL-7.3: a job past editing (in review, changes requested, approved). An ad that holds a version and must be looked at again
+        // (its hook changed, or it came back) waits for the AGENCY (`in_review`), not for the editor; a new hook's ad is `empty`, and
+        // EditingRounds::settle() below then opens a round so the editor makes it (tech-debt 150).
+        $pastEditing = in_array($lockedJob->state, EditingJobs::CUT_STATES, true);
+        $again = $pastEditing ? EditingAd::IN_REVIEW : EditingAd::UPLOADED;
 
         foreach ($wanted as $w) {
             $keep[$w['key']] = true;
@@ -127,7 +133,7 @@ final class EditingAds
                 continue;
             }
             if ($ad->state === EditingAd::RETIRED) {
-                $ad->state = self::stateFromVersion($ad);
+                $ad->state = $ad->current_version_id === null ? EditingAd::EMPTY : $again;
                 $ad->retired_at = null;
                 $out['revived']++;
             }
@@ -135,7 +141,7 @@ final class EditingAds
                 if ($ad->current_version_id !== null) {
                     $ad->changed_since_upload = true;
                     if ($ad->state === EditingAd::APPROVED) {
-                        $ad->state = EditingAd::UPLOADED;   // "an approved ad on a changed hook needs the agency's eye again"
+                        $ad->state = $again;   // "an approved ad on a changed hook needs the agency's eye again" (plan §1.4)
                     }
                     $out['changed']++;
                 }
@@ -174,6 +180,9 @@ final class EditingAds
                     }
                 }
             });
+        }
+        if ($pastEditing && array_sum($out) > 0) {
+            EditingRounds::settle($lockedJob, $actor);
         }
 
         return $out;
