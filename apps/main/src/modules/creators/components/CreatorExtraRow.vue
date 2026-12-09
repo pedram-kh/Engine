@@ -64,7 +64,16 @@ onBeforeUnmount(flush)
     <p v-if="removeError" class="cxr__err" role="alert" data-testid="extra-remove-error">
       {{ t(`creator.ui.footage.errors.${removeError}`) }}
     </p>
-    <template v-if="open || (item.note ?? '').trim() !== ''">
+    <!-- PL-7.3 walk C9: once extra files are closed the note is plain text, not a box that looks editable. -->
+    <div
+      v-if="!open && (item.note ?? '').trim() !== ''"
+      class="cxr__note"
+      data-testid="extra-note-text"
+    >
+      <span class="cxr__notelabel">{{ t('creator.ui.footage.extras.note') }}</span>
+      <p class="cxr__notebody">{{ item.note }}</p>
+    </div>
+    <template v-if="open">
       <v-textarea
         v-model="text"
         :label="t('creator.ui.footage.extras.note')"
@@ -73,7 +82,6 @@ onBeforeUnmount(flush)
         rows="1"
         auto-grow
         hide-details="auto"
-        :readonly="!open"
         :maxlength="noteMax"
         :counter="noteMax"
         data-testid="extra-note"
@@ -131,6 +139,21 @@ onBeforeUnmount(flush)
   margin: 0;
   font-size: 13px;
   color: rgb(var(--v-theme-error));
+}
+.cxr__note {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.cxr__notelabel {
+  font-size: 12px;
+  color: rgb(var(--v-theme-on-surface-variant));
+}
+.cxr__notebody {
+  margin: 0;
+  font-size: 13px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 .cxr__status {
   display: block;

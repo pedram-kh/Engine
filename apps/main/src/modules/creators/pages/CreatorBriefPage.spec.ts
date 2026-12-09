@@ -1099,7 +1099,31 @@ describe('PL-6X.1 audio on a slot and extra files', () => {
     expect(q('extras-add')).toBeNull()
     expect(q('extra-e1')?.querySelector('[data-testid="extra-remove"]')).toBeNull()
     expect(q('extras-locked')?.textContent).toContain('Editing has started')
-    expect(q('extra-e1')?.querySelector('textarea')?.hasAttribute('readonly')).toBe(true)
+    // PL-7.3 walk C9: the note is plain text, not a box that looks editable
+    expect(q('extra-e1')?.querySelector('textarea')).toBeNull()
+    expect(q('extra-e1')?.querySelector('[data-testid="extra-note-text"]')?.textContent).toContain(
+      'Keep',
+    )
+  })
+
+  it('walk C9 control: while extras are open the note is the box and there is no plain-text copy', async () => {
+    vi.mocked(creatorFootageApi.show).mockResolvedValue(
+      withExtras(extras([item('e1', { note: 'Keep' })], true)),
+    )
+    await mountPage(true)
+    expect((q('extra-e1')?.querySelector('textarea') as HTMLTextAreaElement | null)?.value).toBe(
+      'Keep',
+    )
+    expect(q('extra-e1')?.querySelector('[data-testid="extra-note-text"]')).toBeNull()
+  })
+
+  it('walk C9: closed with no note: neither a box nor an empty note line', async () => {
+    vi.mocked(creatorFootageApi.show).mockResolvedValue(
+      withExtras(extras([item('e1')], false), undefined, { state: 'submitted' }),
+    )
+    await mountPage(true)
+    expect(q('extra-e1')?.querySelector('textarea')).toBeNull()
+    expect(q('extra-e1')?.querySelector('[data-testid="extra-note-text"]')).toBeNull()
   })
 
   it('an older server with no extras block draws no extras section at all', async () => {
