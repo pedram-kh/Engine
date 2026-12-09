@@ -104,6 +104,11 @@ API on every request with the person, the share, the tick and the frozen version
 Preview as client uses the same builder on the agency stack (`client-preview` routes: an agency session, any agency role, no client
 session, never a "seen" row).
 
+**PL-8 Part P (2026-12-09).** The portal's two cookies (its session `catalyst_portal_session` and its own anti-forgery cookie
+`PORTAL-XSRF-TOKEN`) take their domain from `PORTAL_COOKIE_DOMAIN`, never from `SESSION_DOMAIN`; unset, they stay host-only. A portal
+response never writes `XSRF-TOKEN` (main's and admin's name). The portal origin is stateful for Sanctum on portal paths only.
+`tests/Feature/Modules/Portal/PortalCrossSiteCookiesTest.php` proves two sessions in one browser on a shared parent domain.
+
 ## 4. Cross-tenant routes — the explicit allowlist
 
 A small number of routes legitimately span all tenants:

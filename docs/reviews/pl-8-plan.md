@@ -72,13 +72,32 @@ Tests and document lines that change because of RQ12:
 3. The bucket's CORS allows the portal origin for `GET` of media (videos, thumbnails).
 4. **Who hosts the marketing site `www.catalyst-growth.com`** (tech-debt 170): for the record; no change asked.
 
+### R.4 Rulings added after reading the plan (reviewer, 2026-12-09)
+
+Given in the Stage 1 Part 1 prompt; recorded here with that date.
+
+- **2a. Download route.** If its positive test needs a submitted client approval, it is built in Part 2 and the review says so. No
+  approval is faked in Part 1 beyond a clearly named test factory.
+- **2b. Proxy trust.** Trust the forwarded scheme, port and visitor address. Do **not** trust the forwarded host unless a test shows
+  something breaks without it (then stop and report). The documents tell the colleague to list the proxy's own addresses and say what
+  `*` would mean. Tests: the visitor address used for per-address limits and audit rows comes from the forwarded header only when the
+  sender is a trusted proxy (one positive, one negation).
+- **2c. The token address.** The review names the exact address the portal fetches its anti-forgery token from; a test proves it is a
+  portal path, and that a call to the shared sanctum address with the portal's Origin signs no one in and writes no portal cookie.
+- **2d. The other direction of the sign-in wall.** A test for a request to a portal path that carries a valid portal session cookie and
+  the **main** app's Origin; record what the API does today. If it is accepted, do not change it; report it as a question for Pedram
+  with a recommendation.
+- **2e. Corrections.** §1 said staging runs `eb58f889`; it is `d710c0cf` (corrected in §1 below). The deploy log's WHERE WE ARE row for
+  branch `pl` is updated to the real tip at push time.
+- **2f. The two PL-7 text tidy-ups** (tech-debt 164 and the "0 sent back" line) are **not** in Part 1; they go into the screens stage.
+
 ---
 
 ## 1. PROD-DATA RISK
 
 **⚠️ PROD-DATA RISK: rows in existing tables, only with the new flag on; existing PL-7 tables change shape; no table that exists on staging or production changes shape.**
 
-- **Existing tables that change shape:** `editing_comments` (two columns, a CHECK), `editing_rounds` (one column, the `reason` CHECK widened), `editing_ad_decisions` (one nullable column). These are PL-7 tables. **They have run only locally and in CI** (deploy-log WHERE WE ARE: PL-7 "pushed, not deployed"; staging runs `eb58f889`, the PL-6X close-out). They hold no staging or production row. They are changed by **new** migrations (not in place), additive, `SET LOCAL lock_timeout = '5s'`, schema only.
+- **Existing tables that change shape:** `editing_comments` (two columns, a CHECK), `editing_rounds` (one column, the `reason` CHECK widened), `editing_ad_decisions` (one nullable column). These are PL-7 tables. **They have run only locally and in CI** (deploy-log WHERE WE ARE: PL-7 "pushed, not deployed"; staging runs `d710c0cf` (the redeploy of 2026-12-07 over the PL-6X close-out `eb58f889`; corrected 2026-12-09, ruling 2e; no PL-7 migration between the two)). They hold no staging or production row. They are changed by **new** migrations (not in place), additive, `SET LOCAL lock_timeout = '5s'`, schema only.
 - **New tables (empty at deploy):** `client_ad_batches`, `client_ad_batch_items`, `client_ad_drafts`, `client_ad_submissions` (§3.1).
 - **Existing tables that gain rows, only with `client_ad_review_enabled` on:** `editing_comments`, `editing_ad_decisions`, `editing_rounds` (PL-7 tables, as above); `board_cards` (column changes by rule) and `board_card_movements`; `notifications` (agency bells); `audit_logs` (ids and codes only); `jobs` (the mail queue, no address in the payload, §6).
 - **Part P writes no row anywhere.** It changes cookie names and attributes. **Effect on live people when it ships:** a portal person signed in on staging before the deploy loses the session once (the cookie name and domain change) and signs in again with a code. No portal person exists in production. Main and admin sessions are not touched.

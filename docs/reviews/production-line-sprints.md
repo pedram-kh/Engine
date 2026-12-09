@@ -1925,3 +1925,27 @@ baselines are not re-recorded; the board card at 390 has a 3 px older overflow (
 **Addendum 2026-12-09 (CI of the close-out push).** CI run `48385801318` (tip `d1c93670`) needed a re-run of the PostgreSQL
 whole-suite job: the first attempt was cancelled at its 70-minute limit; the re-run passed, and every job of the run is green. The
 limit was raised to 100 minutes in the PL-8 rulings commit (`.github/workflows/ci.yml`, job `backend-pg`, nothing else changed).
+
+## PL-8 Client ad review, ad library, portal sign-in fix (branch `pl`; plan `pl-8-plan.md`, ruled 2026-12-09, §R)
+
+### Addenda to earlier rulings and checklist rows: PL-8 Part P (2026-12-09)
+
+The earlier text above is kept as it was written; these addenda say what replaces it from PL-8 on.
+
+- **PL-4.1 ruling 1** ("The portal session cookie is host-only", in "Rulings 1 to 11" of PL-4.1): **Replaced by PART P (2026-12-09).**
+  The portal's cookies (session `catalyst_portal_session`, anti-forgery `PORTAL-XSRF-TOKEN`) take their domain from
+  `PORTAL_COOKIE_DOMAIN` (e.g. `.engine-c.com` on staging), `Secure` when set; unset, host-only as before. A portal response never
+  writes `XSRF-TOKEN`. Main's cookies are still never read on portal paths, and the portal's never on main's (pinned by
+  `PortalCrossSiteCookiesTest` (5) and `PortalSessionSpikeTest`).
+- **PL-4.1 merge row 26** ("the portal host must also forward `/api` and `/sanctum`"): **No longer needed; the portal calls the API's
+  address** (`VITE_API_BASE_URL`, the API's full address). The SPA fallback to `index.html` stays.
+- **PL-4.1 merge row 27** (and row 20 before it): "the portal host in `SANCTUM_STATEFUL_DOMAINS`": **not needed; harmless.** The API adds
+  the origin of `FRONTEND_PORTAL_URL` to Sanctum's stateful list on portal paths only (`UsePortalSession`). New names:
+  `PORTAL_COOKIE_DOMAIN`, `TRUSTED_PROXIES` (API); `VITE_API_BASE_URL` (portal build). CORS allows the origin of `FRONTEND_PORTAL_URL`.
+- **PL-4.1 merge row 29** (trusted proxy / real client IP): **built in PL-8 Part P** as `TRUSTED_PROXIES` (the proxy's own addresses;
+  forwarded scheme, port and visitor address; never the forwarded host). Still to be set per environment; proof on staging
+  (`pl-8-plan.md` §2.12 step 1).
+- **PL-4.1 merge row 31** (the CSP allows only `self`): **the generated policy now holds** `connect-src 'self' <API origin> <storage
+origin>`, `img-src 'self' data: blob: <API origin> <storage origin>`, `media-src 'self' blob: <storage origin>`; the API origin comes
+  from `VITE_API_BASE_URL` (unset or a path: nothing added), the storage origin from `CATALYST_PORTAL_STORAGE_ORIGIN`; anything else
+  fails the build.

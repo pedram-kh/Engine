@@ -102,3 +102,9 @@ Pest sqlite (Portal, TestHelpers, Brands, Identity, Audit, Erasure, Tenancy, Dat
 ### CI
 
 Tip `66b2b62f`, run `46312297143`: all six jobs green on the first attempt (Portal 42 s, Frontend 6 min 51 s, Backend 22 min 13 s, E2E main 23 min 43 s, E2E admin 1 min 23 s, E2E portal 2 min 11 s). The run before it, `46309897352` (tip `5d46e15e`), failed in Frontend: `agencyNoStatusChips.spec.ts` found a tonal `v-chip` in `BrandClientAccessPanel.vue`. I had not run that spec locally (my local subset missed it); the card now uses `AgencyStatusPill`. After this change the pill-alignment Playwright test and the screenshots were **not re-run locally**; the pill-alignment test ran in CI (E2E main green), the screenshots of the card were **not re-read** with the new pill. A local run of `tests/unit/native/appIconAssets.spec.ts` fails 2 tests on this machine (it passed in CI; not investigated, files untouched by this work).
+
+## Post-close addendum (2026-12-09, PL-8 Part P)
+
+Ruling 1's host-only portal cookie, the forwarding of `/api` and `/sanctum` by the portal host, and the `connect-src 'self'` policy are
+replaced by PL-8 Part P: see `production-line-sprints.md`, "PL-8 … Addenda to earlier rulings and checklist rows", and `pl-8-1-review.md`.
+The text above is kept as it was written.
