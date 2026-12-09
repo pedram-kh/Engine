@@ -33,6 +33,7 @@ const ROUTE_ID_KEYS: readonly RouteIdKey[] = [
   'thread_ulid',
   'brand_ulid',
   'wave_ulid',
+  'job_ulid',
 ]
 
 export function isUlid(value: unknown): value is string {
@@ -116,7 +117,14 @@ export interface DestinationDeps {
    * ULID. `null` when the thread is not there (gone / not theirs).
    */
   lookupThread: (side: 'creator' | 'agency', threadUlid: string) => Promise<string | null>
+  /**
+   * PL-7.3 walk C10 — the reader's role in the current agency, for a `bySide` destination (`agency_editor` → the editor's route;
+   * admin, manager or staff → the team's). Absent or unknown → the list.
+   */
+  agencyRole?: () => string | null
 }
+
+const TEAM_ROLES = new Set(['agency_admin', 'agency_manager', 'agency_staff'])
 
 const FALLBACK: Resolution = { kind: 'fallback' }
 
@@ -168,6 +176,15 @@ async function resolveDestination(
           : { name: 'messages.thread', params: { creatorUlid: counterparty } },
         deps,
       )
+    }
+
+    case 'bySide': {
+      const role = deps.agencyRole?.() ?? null
+      if (role === 'agency_editor') return resolveDestination(destination.editor, input, deps)
+      if (role !== null && TEAM_ROLES.has(role))
+        return resolveDestination(destination.team, input, deps)
+
+      return FALLBACK
     }
 
     case 'route': {

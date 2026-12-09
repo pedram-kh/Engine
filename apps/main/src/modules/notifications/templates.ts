@@ -94,6 +94,17 @@ export type RouteIdKey =
   | 'thread_ulid'
   | 'brand_ulid'
   | 'wave_ulid'
+  /** PL-7.3 walk C10 (tech-debt 158): an editing job. */
+  | 'job_ulid'
+
+/** A named route with its params from the id keys (the `route` destination's shape, reused by `bySide`). */
+export interface RouteDestination {
+  kind: 'route'
+  name: string
+  params?: Record<string, RouteIdKey>
+  query?: Record<string, string>
+  subjectFallback?: { type: string; param: string }
+}
 
 /**
  * Where a tap on a notification lands (AH-103). A REQUIRED field on every live
@@ -111,14 +122,13 @@ export type RouteIdKey =
  *               `preference: null`): the user stays on / is sent to the list.
  */
 export type NotificationDestination =
-  | {
-      kind: 'route'
-      name: string
-      params?: Record<string, RouteIdKey>
-      query?: Record<string, string>
-      subjectFallback?: { type: string; param: string }
-    }
+  | RouteDestination
   | { kind: 'thread'; side: 'creator' | 'agency' }
+  /**
+   * PL-7.3 walk C10 — one type that reaches both the job's editor and the agency's team (job approved, a reply): the reader's role
+   * in the current agency picks the route (an editor cannot open the team's pages, nor the team the editor's).
+   */
+  | { kind: 'bySide'; editor: RouteDestination; team: RouteDestination }
   | { kind: 'list' }
 
 interface LiveNotificationType {
@@ -233,6 +243,28 @@ const TO_BRAND: NotificationDestination = {
   kind: 'route',
   name: 'brands.detail',
   params: { ulid: 'brand_ulid' },
+}
+// PL-7.3 walk C10 (tech-debt 158) — the editing bells open the thing: the editor's job, round or pool; the team's wave Editing tab
+// or the job's review. Every editing row carries `job_ulid`, `wave_ulid` and `brand_ulid` (EditingNotifier::bell).
+const TO_EDITOR_JOB: RouteDestination = {
+  kind: 'route',
+  name: 'editor.job',
+  params: { jobUlid: 'job_ulid' },
+}
+const TO_EDITOR_ROUND: RouteDestination = {
+  kind: 'route',
+  name: 'editor.job.revisions',
+  params: { jobUlid: 'job_ulid' },
+}
+const TO_WAVE_EDITING: RouteDestination = {
+  kind: 'route',
+  name: 'waves.editing',
+  params: { ulid: 'brand_ulid', waveUlid: 'wave_ulid' },
+}
+const TO_JOB_REVIEW: RouteDestination = {
+  kind: 'route',
+  name: 'waves.editing.review',
+  params: { ulid: 'brand_ulid', waveUlid: 'wave_ulid', jobUlid: 'job_ulid' },
 }
 const campaignTab = (tab: string): NotificationDestination => ({
   kind: 'route',
@@ -575,83 +607,87 @@ const LIVE_TYPES: Partial<Record<NotificationType, LiveNotificationType>> = {
     destination: { kind: 'route', name: 'creator.jobs' },
     preference: { group: 'jobs_board', channels: IN_APP_AND_EMAIL },
   },
-  // PL-7.1 — video editing (agency side: the editors and the team), in the bell. No tap target and no preferences row yet: the
-  // editing screens arrive with the screens stage, which gives each its destination and row. Behind `editing_enabled`, so with the
-  // flag off none is ever written.
+  // PL-7.1 to PL-7.3 — video editing (agency side: the editors and the team), in the bell. Behind `editing_enabled`, so with the flag
+  // off none is ever written. PL-7.3 walk C10 (tech-debt 158): each opens the thing it is about (the editor's job, round or pool;
+  // the team's wave Editing tab or the job's review); "job approved" and a reply reach both sides, so the reader's role picks.
   'editing.job_assigned': {
     templateKey: 'notifications.types.editing_job_assigned',
     recipient: 'agency',
-    destination: { kind: 'list' },
+    destination: TO_EDITOR_JOB,
     preference: null,
   },
+  // The job is no longer hers: My jobs.
   'editing.job_unassigned': {
     templateKey: 'notifications.types.editing_job_unassigned',
     recipient: 'agency',
-    destination: { kind: 'list' },
+    destination: { kind: 'route', name: 'editor.jobs' },
     preference: null,
   },
   'editing.job_claimed': {
     templateKey: 'notifications.types.editing_job_claimed',
     recipient: 'agency',
-    destination: { kind: 'list' },
+    destination: TO_WAVE_EDITING,
     preference: null,
   },
+  // An editor's question: the wave's Editing tab, where the job's questions are answered.
   'editing.question_posted': {
     templateKey: 'notifications.types.editing_question_posted',
     recipient: 'agency',
-    destination: { kind: 'list' },
+    destination: TO_WAVE_EDITING,
     preference: null,
   },
+  // The team's answer: the job page, where the editor's thread is.
   'editing.answer_posted': {
     templateKey: 'notifications.types.editing_answer_posted',
     recipient: 'agency',
-    destination: { kind: 'list' },
+    destination: TO_EDITOR_JOB,
     preference: null,
   },
   'editing.pool_grew': {
     templateKey: 'notifications.types.editing_pool_grew',
     recipient: 'agency',
-    destination: { kind: 'list' },
+    destination: { kind: 'route', name: 'editor.pool' },
     preference: null,
   },
   'editing.script_changed': {
     templateKey: 'notifications.types.editing_script_changed',
     recipient: 'agency',
-    destination: { kind: 'list' },
+    destination: TO_EDITOR_JOB,
     preference: null,
   },
-  // PL-7.2: an editor sent a job's final ads for review (the agency's admins and managers). Bell only; destination with the screens stage.
+  // PL-7.2: an editor sent a job's final ads for review (the team): the job's review.
   'editing.job_submitted': {
     templateKey: 'notifications.types.editing_job_submitted',
     recipient: 'agency',
-    destination: { kind: 'list' },
+    destination: TO_JOB_REVIEW,
     preference: null,
   },
-  // PL-7.3: the review round. Changes requested (the job's editor), resubmitted (the team), every ad approved (the editor and the
-  // managers). Bell only (the one mail, changes requested, is sent by the API); destinations with the PL-7.3 screens stage.
+  // PL-7.3: the review round. Changes requested (the job's editor): the round; resubmitted (the team): the review; every ad approved
+  // (the editor and the managers): the editor's job page or the review. Bell only (the one mail, changes requested, is sent by the API).
   'editing.ad_changes_requested': {
     templateKey: 'notifications.types.editing_ad_changes_requested',
     recipient: 'agency',
-    destination: { kind: 'list' },
+    destination: TO_EDITOR_ROUND,
     preference: null,
   },
   'editing.job_resubmitted': {
     templateKey: 'notifications.types.editing_job_resubmitted',
     recipient: 'agency',
-    destination: { kind: 'list' },
+    destination: TO_JOB_REVIEW,
     preference: null,
   },
   'editing.job_approved': {
     templateKey: 'notifications.types.editing_job_approved',
     recipient: 'agency',
-    destination: { kind: 'list' },
+    destination: { kind: 'bySide', editor: TO_EDITOR_JOB, team: TO_JOB_REVIEW },
     preference: null,
   },
-  // PL-7.3 walk C1: a reply under a comment (the other side; one unread per job and person).
+  // PL-7.3 walk C1: a reply under a comment (the other side; one unread per job and person): the round (editor) or the review (team),
+  // where the comments and their replies are.
   'editing.comment_replied': {
     templateKey: 'notifications.types.editing_comment_replied',
     recipient: 'agency',
-    destination: { kind: 'list' },
+    destination: { kind: 'bySide', editor: TO_EDITOR_ROUND, team: TO_JOB_REVIEW },
     preference: null,
   },
 }

@@ -20,6 +20,8 @@ use App\Modules\Creators\Features\JobPostedNotificationsEnabled;
 use App\Modules\Creators\Features\MissingCreatorMailsEnabled;
 use App\Modules\Creators\Features\PostVerifiedMailEnabled;
 use App\Modules\Creators\Models\Contract;
+use App\Modules\Editing\Models\EditingJob;
+use App\Modules\Editing\Services\EditingNotifier;
 use App\Modules\Identity\Models\User;
 use App\Modules\Messaging\Models\RelationshipThread;
 use App\Modules\Notifications\Enums\NotificationType;
@@ -43,6 +45,7 @@ use Tests\Support\NotificationRouteKeys;
 use Tests\Support\Pl61Fixtures;
 use Tests\Support\Pl62Fixtures;
 use Tests\Support\Pl6x2World;
+use Tests\Support\Pl73Fixtures;
 use Tests\Support\PortalWorld;
 use Tests\Support\QuestionnaireWorld;
 use Tests\Support\StrategyFixtures;
@@ -88,19 +91,9 @@ function rkNoKeyTypes(): array
         'creator.rejected',
         'agency_creator_relation.admin_connected',
         'agency_creator_relation.disconnected',
-        // PL-7.1: the editing bells carry {job, wave, brand} ulids and no route key yet; the screens stage gives them destinations.
-        'editing.job_assigned',
+        // PL-7.3 walk C10: these two editing bells open a list screen (My jobs, the pool) and read no id.
         'editing.job_unassigned',
-        'editing.job_claimed',
-        'editing.question_posted',
-        'editing.answer_posted',
         'editing.pool_grew',
-        'editing.script_changed',
-        'editing.job_submitted',
-        'editing.ad_changes_requested',
-        'editing.job_resubmitted',
-        'editing.job_approved',
-        'editing.comment_replied',
     ];
 }
 
@@ -142,7 +135,34 @@ function rkDriverTypes(): array
         'handoff.footage_creator',
         'handoff.ack_overdue',
         'handoff.agency_alert',
+        // PL-7.3 walk C10 (tech-debt 158): the editing bells open the job, its round, its review or the wave's Editing tab.
+        'editing.job_assigned',
+        'editing.job_claimed',
+        'editing.question_posted',
+        'editing.answer_posted',
+        'editing.script_changed',
+        'editing.job_submitted',
+        'editing.ad_changes_requested',
+        'editing.job_resubmitted',
+        'editing.job_approved',
+        'editing.comment_replied',
     ];
+}
+
+/**
+ * PL-7.3 walk C10: a real job in review (claimed by its editor, every ad uploaded and submitted through the HTTP routes), then the
+ * real notifier for the bell under test. Returns the ids every editing row carries.
+ *
+ * @return array<string, string>
+ */
+function rk73Editing(Closure $ring): array
+{
+    Mail::fake();
+    $w = Pl73Fixtures::inReview();
+    $job = Pl73Fixtures::job($w);
+    $ring(app(EditingNotifier::class), $job, $w);
+
+    return ['job_ulid' => $job->ulid, 'wave_ulid' => $w['wave']->ulid, 'brand_ulid' => $w['brand']->ulid];
 }
 
 // ── Worlds ───────────────────────────────────────────────────────────────────
@@ -499,6 +519,17 @@ function rkDrivers(): array
 
             return ['brand_ulid' => $w['brand']->ulid, 'wave_ulid' => $w['wave']->ulid];
         },
+
+        'editing.job_assigned' => fn (mixed $t): array => rk73Editing(static fn (EditingNotifier $n, EditingJob $j, array $w) => $n->assigned($j->id, (int) $j->editor_user_id, $w['admin']->id)),
+        'editing.job_claimed' => fn (mixed $t): array => rk73Editing(static fn (EditingNotifier $n, EditingJob $j, array $w) => $n->claimed($j->id, (int) $j->editor_user_id)),
+        'editing.question_posted' => fn (mixed $t): array => rk73Editing(static fn (EditingNotifier $n, EditingJob $j, array $w) => $n->messagePosted($j->id, (int) $j->editor_user_id, true)),
+        'editing.answer_posted' => fn (mixed $t): array => rk73Editing(static fn (EditingNotifier $n, EditingJob $j, array $w) => $n->messagePosted($j->id, $w['admin']->id, false)),
+        'editing.script_changed' => fn (mixed $t): array => rk73Editing(static fn (EditingNotifier $n, EditingJob $j, array $w) => $n->scriptChanged($j->id)),
+        'editing.job_submitted' => fn (mixed $t): array => rk73Editing(static fn () => null),   // the world's own submit rang it
+        'editing.ad_changes_requested' => fn (mixed $t): array => rk73Editing(static fn (EditingNotifier $n, EditingJob $j, array $w) => Pl73Fixtures::changes($w, $w['ads'][0], $w['versions'][0])->assertOk()),
+        'editing.job_resubmitted' => fn (mixed $t): array => rk73Editing(static fn (EditingNotifier $n, EditingJob $j, array $w) => $n->resubmitted($j->id, (int) $j->editor_user_id)),
+        'editing.job_approved' => fn (mixed $t): array => rk73Editing(static fn (EditingNotifier $n, EditingJob $j, array $w) => Pl73Fixtures::approveAll($w)),
+        'editing.comment_replied' => fn (mixed $t): array => rk73Editing(static fn (EditingNotifier $n, EditingJob $j, array $w) => $n->replyPosted($j->id, $w['admin']->id, false, null)),
 
         'campaign.job_posted' => function (mixed $t): array {
             Mail::fake();

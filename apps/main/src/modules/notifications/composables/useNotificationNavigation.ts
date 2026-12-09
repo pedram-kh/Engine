@@ -44,6 +44,7 @@ export function useNotificationNavigation(): {
           hasSession: () => useAuthStore().user !== null,
           lookupThread: (side, threadUlid) =>
             lookupThreadCounterparty(side, threadUlid, useAgencyStore().currentAgencyId),
+          agencyRole: () => useAgencyStore().currentRole,
         },
       )
 

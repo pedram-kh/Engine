@@ -46,6 +46,8 @@ function idKeysRead(destination: NotificationDestination): string[] {
       return Object.values(destination.params ?? {})
     case 'thread':
       return ['thread_ulid']
+    case 'bySide':
+      return [...new Set([...idKeysRead(destination.editor), ...idKeysRead(destination.team)])]
     case 'list':
       return []
   }
@@ -123,41 +125,74 @@ describe('recipient parity — a notification never opens the other app', () => 
     'brands.questionnaire',
   ])
 
-  const PL71_EDITING_NO_SCREEN_YET = new Set([
-    'editing.job_assigned',
-    'editing.job_unassigned',
-    'editing.job_claimed',
-    'editing.question_posted',
-    'editing.answer_posted',
-    'editing.pool_grew',
-    'editing.script_changed',
-    // PL-7.2: the agency's deliverables screen arrives with the PL-7.2 screens stage.
-    'editing.job_submitted',
-    // PL-7.3: the review player and the revision page arrive with the PL-7.3 screens stage.
-    'editing.ad_changes_requested',
-    'editing.job_resubmitted',
-    'editing.job_approved',
-    // PL-7.3 walk C1: a reply under a comment.
-    'editing.comment_replied',
+  /**
+   * PL-7.3 walk C10 (tech-debt 158) — the editing bells, by who the API rings (EditingNotifier): the job's editor, the agency's team
+   * (admins, managers, the assigning staff member), or both. The editor's screens are `editor.*` (the editor layout, `requireEditor`);
+   * the team's are the wave's Editing tab and the job's review.
+   */
+  const EDITOR_ROUTES = new Set([
+    'editor.jobs',
+    'editor.job',
+    'editor.job.revisions',
+    'editor.pool',
   ])
+  const TEAM_EDITING_ROUTES = new Set(['waves.editing', 'waves.editing.review'])
+  const EDITING_READER: Record<string, 'editor' | 'team' | 'both'> = {
+    'editing.job_assigned': 'editor',
+    'editing.job_unassigned': 'editor',
+    'editing.answer_posted': 'editor',
+    'editing.pool_grew': 'editor',
+    'editing.script_changed': 'editor',
+    'editing.ad_changes_requested': 'editor',
+    'editing.job_claimed': 'team',
+    'editing.question_posted': 'team',
+    'editing.job_submitted': 'team',
+    'editing.job_resubmitted': 'team',
+    'editing.job_approved': 'both',
+    'editing.comment_replied': 'both',
+  }
+
+  it('every editing type is named above (a new one must say who reads it)', () => {
+    expect(CONTRACT_TYPES.filter((t) => t.startsWith('editing.')).sort()).toEqual(
+      Object.keys(EDITING_READER).sort(),
+    )
+  })
 
   it.each(CONTRACT_TYPES)('%s: the destination belongs to the recipient', (type) => {
     const recipient = notificationRecipient(type)
     const destination = notificationDestination(type)!
+    const reader = EDITING_READER[type]
+
+    if (reader !== undefined) {
+      expect(recipient).toBe('agency')
+      const editorSide = (d: NotificationDestination) =>
+        d.kind === 'route' && EDITOR_ROUTES.has(d.name)
+      const teamSide = (d: NotificationDestination) =>
+        d.kind === 'route' && TEAM_EDITING_ROUTES.has(d.name)
+      if (reader === 'both') {
+        expect(destination.kind, `${type} reaches both sides`).toBe('bySide')
+        if (destination.kind === 'bySide') {
+          expect(editorSide(destination.editor), `${type}: editor side`).toBe(true)
+          expect(teamSide(destination.team), `${type}: team side`).toBe(true)
+        }
+      } else {
+        expect((reader === 'editor' ? editorSide : teamSide)(destination), type).toBe(true)
+      }
+      return
+    }
 
     if (destination.kind === 'list') {
-      if (PL71_EDITING_NO_SCREEN_YET.has(type)) {
-        // PL-7.1: agency-side editing bells with no screen to open until the screens stage; they stay on the list, named here one by one.
-        expect(recipient).toBe('agency')
-        return
-      }
-      expect(recipient).toBe('both') // the only other deliberately destination-less type reaches both sides
+      expect(recipient).toBe('both') // the only deliberately destination-less type reaches both sides
       return
     }
 
     if (destination.kind === 'thread') {
       expect(destination.side).toBe(recipient)
       return
+    }
+
+    if (destination.kind === 'bySide') {
+      throw new Error(`${type}: a side-split destination outside editing`)
     }
 
     if (recipient === 'creator') {
@@ -184,6 +219,8 @@ describe('route-table parity — every destination resolves against the REAL rou
         return destination.side === 'creator'
           ? [{ name: 'creator.messages.thread', params: { agencyUlid: ULID } }]
           : [{ name: 'messages.thread', params: { creatorUlid: ULID } }]
+      case 'bySide':
+        return [...concrete(destination.editor), ...concrete(destination.team)]
       case 'route':
         return [
           {

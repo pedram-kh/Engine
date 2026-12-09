@@ -48,17 +48,17 @@
     "client_team.person_added": { "bag": ["brand_ulid"], "push": [] },
     "client_file.uploaded": { "bag": ["brand_ulid"], "push": [] },
     "file_request.fulfilled": { "bag": ["brand_ulid"], "push": [] },
-    "editing.job_assigned": { "bag": [], "push": [] },
+    "editing.job_assigned": { "bag": ["job_ulid"], "push": [] },
     "editing.job_unassigned": { "bag": [], "push": [] },
-    "editing.job_claimed": { "bag": [], "push": [] },
-    "editing.question_posted": { "bag": [], "push": [] },
-    "editing.answer_posted": { "bag": [], "push": [] },
+    "editing.job_claimed": { "bag": ["brand_ulid", "wave_ulid"], "push": [] },
+    "editing.question_posted": { "bag": ["brand_ulid", "wave_ulid"], "push": [] },
+    "editing.answer_posted": { "bag": ["job_ulid"], "push": [] },
     "editing.pool_grew": { "bag": [], "push": [] },
-    "editing.script_changed": { "bag": [], "push": [] },
-    "editing.job_submitted": { "bag": [], "push": [] },
-    "editing.ad_changes_requested": { "bag": [], "push": [] },
-    "editing.job_resubmitted": { "bag": [], "push": [] },
-    "editing.job_approved": { "bag": [], "push": [] },
-    "editing.comment_replied": { "bag": [], "push": [] }
+    "editing.script_changed": { "bag": ["job_ulid"], "push": [] },
+    "editing.job_submitted": { "bag": ["job_ulid", "wave_ulid", "brand_ulid"], "push": [] },
+    "editing.ad_changes_requested": { "bag": ["job_ulid"], "push": [] },
+    "editing.job_resubmitted": { "bag": ["job_ulid", "wave_ulid", "brand_ulid"], "push": [] },
+    "editing.job_approved": { "bag": ["job_ulid", "wave_ulid", "brand_ulid"], "push": [] },
+    "editing.comment_replied": { "bag": ["job_ulid", "wave_ulid", "brand_ulid"], "push": [] }
   }
 }

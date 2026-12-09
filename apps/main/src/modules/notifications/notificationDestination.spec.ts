@@ -231,6 +231,76 @@ describe('resolveNotificationDestination', () => {
     })
   })
 
+  describe('PL-7.3 walk C10 (tech-debt 158): the editing bells open the thing', () => {
+    const JOB = '01J9ZK3Q8M5T7WXYJ0BAAAAAAA'
+    const WAVE = '01J9ZK3Q8M5T7WXYWAVEAAAAAA'
+    const BRAND = '01J9ZK3Q8M5T7WXYBRANDAAAAA'
+    const ids = { job_ulid: JOB, wave_ulid: WAVE, brand_ulid: BRAND }
+    const editorJob = { name: 'editor.job', params: { jobUlid: JOB } }
+    const editorRound = { name: 'editor.job.revisions', params: { jobUlid: JOB } }
+    const review = {
+      name: 'waves.editing.review',
+      params: { ulid: BRAND, waveUlid: WAVE, jobUlid: JOB },
+    }
+
+    it.each([
+      ['editing.job_assigned', 'agency_editor', editorJob],
+      ['editing.job_unassigned', 'agency_editor', { name: 'editor.jobs' }],
+      ['editing.answer_posted', 'agency_editor', editorJob],
+      ['editing.pool_grew', 'agency_editor', { name: 'editor.pool' }],
+      ['editing.script_changed', 'agency_editor', editorJob],
+      ['editing.ad_changes_requested', 'agency_editor', editorRound],
+      [
+        'editing.job_claimed',
+        'agency_admin',
+        { name: 'waves.editing', params: { ulid: BRAND, waveUlid: WAVE } },
+      ],
+      [
+        'editing.question_posted',
+        'agency_manager',
+        { name: 'waves.editing', params: { ulid: BRAND, waveUlid: WAVE } },
+      ],
+      ['editing.job_submitted', 'agency_admin', review],
+      ['editing.job_resubmitted', 'agency_staff', review],
+      ['editing.job_approved', 'agency_editor', editorJob],
+      ['editing.job_approved', 'agency_manager', review],
+      ['editing.comment_replied', 'agency_editor', editorRound],
+      ['editing.comment_replied', 'agency_staff', review],
+    ])('%s read by %s → %o', async (type, role, to) => {
+      expect(
+        await resolveNotificationDestination({ type, ids }, deps({ agencyRole: () => role })),
+      ).toEqual({ kind: 'route', to })
+    })
+
+    it('a side-split bell with no role known (a push tap, a reader outside the agency): the list', async () => {
+      for (const role of [undefined, () => null, () => 'creator']) {
+        expect(
+          await resolveNotificationDestination(
+            { type: 'editing.job_approved', ids },
+            deps(role === undefined ? {} : { agencyRole: role }),
+          ),
+        ).toEqual({ kind: 'fallback' })
+      }
+    })
+
+    it('a row without the job id (written before PL-7.3 walk C10): the list, never a broken link', async () => {
+      expect(
+        await resolveNotificationDestination(
+          { type: 'editing.ad_changes_requested', ids: { wave_ulid: WAVE, brand_ulid: BRAND } },
+          deps({ agencyRole: () => 'agency_editor' }),
+        ),
+      ).toEqual({ kind: 'fallback' })
+    })
+
+    it('idsFromRow reads the job id like the others (ULID-shaped only)', () => {
+      expect(idsFromRow({ job: JOB, job_ulid: JOB, wave_ulid: WAVE })).toEqual({
+        job_ulid: JOB,
+        wave_ulid: WAVE,
+      })
+      expect(idsFromRow({ job_ulid: 'not-a-ulid' })).toEqual({})
+    })
+  })
+
   it('message.received_by_creator → the assignment with the chat in view (?focus=messages)', async () => {
     expect(
       await resolveNotificationDestination(
