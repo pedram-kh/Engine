@@ -82,3 +82,19 @@ sideways inside itself; the page width measured 390.
 Seen and left as they are (not PL-7.3): "1 creators" on the deliverables rail (PL-7.2 string, c5a2486e); at 390 px the wave Editing
 table scrolls sideways inside its card, so "Review ads" is off to the right (PL-7.2 table); full-page pictures at 390 show the top bar
 drawn half way down the page, which is how a fixed bar comes out in a full-page capture, not a page fault.
+
+## Walk fixes, 2026-12-09 (what changed against the frames)
+
+Checked in a real browser at 1280, 1600 and 390 (`pl-7-3-review.md`, "Walk fixes"). Frames read as before; no new frame was read.
+
+| #   | Frame                   | Before the walk                                    | Now                                                                                                          | Why                     |
+| --- | ----------------------- | -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ | ----------------------- |
+| 1   | 15, item 6              | No threads                                         | One level of replies under each comment, three shown, the rest behind "Show more"; as the frame threads      | Ruling C1               |
+| 2   | 06, item 10             | A separate reply box for the editor                | No separate box: the editor replies under a comment; replies close once a new version is uploaded            | Ruling C1               |
+| 3   | 15 (no frame part)      | Older version's comments only by switching version | A folded "Comments from V1: n, n done" under the current version; a click shows the old drawing faded        | Ruling C2; not in frame |
+| 4   | 06, layout              | From 1280: 300 \| player \| 380                    | From 1600: 220 \| player \| 340; 1280 to 1599: 200 \| player, comments under the player; compact upload card | Ruling C7, measured     |
+| 5   | Board (no frame)        | No editing state on the card                       | One chip on its own line: "Ads: in review / changes requested / n of m approved / approved"                  | Ruling C5; no frame     |
+| 6   | Deliverables (frame 05) | "Read only"; "1 creators"; "Approving ads … later" | No "Read only" on the agency's page; plural creator count; "Sending to the client comes in a later update."  | Ruling C4               |
+
+Seen and left: the campaign page at 390 is 393 px wide (header pill; tech-debt 163); a closed extra's note keeps the label
+"(optional)" (tech-debt 164).

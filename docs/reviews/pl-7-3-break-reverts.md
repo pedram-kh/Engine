@@ -106,3 +106,42 @@ assertion; it does not count, and the tick break above was made instead.
 Not broken (Stage 2): the three style-only fixes of `27ff1c7a` (no Vitest can see them; checked in the browser); the flag-off pins
 (existing `it.each` over the routes, extended, not broken one by one); the drawing tools' 20-shape cap; the Playwright spec's other
 three tests.
+
+# Walk fixes (C1 to C10), 2026-12-09
+
+Each break made by hand on the committed code, the named test run, the file restored exactly and `git diff` of the file checked empty.
+Databases as in `pl-7-3-review.md` ("Walk fixes", Runs). B = server, F = screen, PW = Playwright, W = a test fixed on the way.
+
+| #      | Broken                                                         | Test                                                                                 | Result while broken                         |
+| ------ | -------------------------------------------------------------- | ------------------------------------------------------------------------------------ | ------------------------------------------- |
+| C1-F1  | `ReplyThread` shows 30 replies before folding instead of 3     | `EditorRevisionPage.spec` "C1: past three replies the earlier ones fold"             | red                                         |
+| C1-F2  | `ReplyThread` ignores the server's `can.reply`                 | "C1: no Reply where the server closed replies"                                       | red                                         |
+| C1-B1  | replies-open check without the current-version rule            | lock proof B10 (PG16) and "replies close once a newer version…" (SQLite)             | both red                                    |
+| C1-B2  | the reply-to-reply refusal off                                 | the reply-to-reply refusal test                                                      | red                                         |
+| C1-B3  | comment counts without `whereNull(parent_id)`                  | the counts test                                                                      | red                                         |
+| C1-B4  | bell batching off                                              | the reply bell test                                                                  | red                                         |
+| C2-F1  | `EarlierComments` without `readonly`                           | both C2 fold tests (agency, editor)                                                  | red                                         |
+| C2-F2  | earlier version = any lower number, not n-1                    | at first **not caught** (no three-version test); added "on V3 the fold is V2's"      | red with the new test                       |
+| C3-F1  | the round's default back to the sent-back version              | "C3: a new version uploaded: the round opens on the CURRENT version" (and C2 editor) | red                                         |
+| C4-F1  | the creator count hard-coded as `${n} creators`                | `DeliverablesView` "one creator reads 1 creator"                                     | red                                         |
+| C5-B1  | `EditingBoardMarker` without the flag check                    | `BoardAdsChipTest` "flag off"                                                        | red                                         |
+| C5-B2  | "changes requested" no longer wins over the other states       | `BoardAdsChipTest` "changes requested"                                               | red                                         |
+| C5-F1  | the chip always drawn                                          | `BoardCard.spec` "no chip node" (and three neighbours)                               | red                                         |
+| C6-F1  | the default list unfiltered                                    | `EditorJobsPage.spec` C6 tests                                                       | 3 red                                       |
+| C6-B1  | the "Assigned to me" tile counts approved jobs                 | `MyJobsCountsTest`                                                                   | red                                         |
+| C7-F1  | `compact` forced false                                         | `EditorRevisionPage.spec` 1440 and 1280 compact tests                                | 2 red                                       |
+| C8-B1  | settling opens a round when an approved ad goes back to review | `RoundLabelTest` (both)                                                              | 2 red                                       |
+| C8-F1  | the round label drawn at round 0                               | `adView.spec` C8 test                                                                | red                                         |
+| C9-F1  | the note box back when extras are closed                       | `CreatorBriefPage.spec` closed-note test                                             | red                                         |
+| C10-B1 | `job_ulid` dropped from the bell data                          | Pest contract test, editing drivers                                                  | 8 red (claimed and question do not read it) |
+| C10-F1 | the two sides of `bySide` swapped                              | `notificationDestination.spec` C10 tests                                             | 2 red                                       |
+| PW-B1  | the board chip's `v-for` emptied                               | Playwright "walk C5"                                                                 | red: expected 4 chips, received 0           |
+| PW-B2  | `job_submitted` sent to the wave's Editing page                | Playwright "walk C10" (run alone: serial mode skips after the first red)             | red: the address ended in `/editing`        |
+| BR-W-1 | `EditingBoardMarker` without the flag check                    | `EditingAdAccessTest` "flag on and off…" (both worlds)                               | 2 red                                       |
+
+C1-B2 to B4 were broken together; three different tests went red; each was restored alone and its test turned green on its own
+restore. A first C4 break (the plural argument changed) was not a break: vue-i18n takes the form from the named `count`; recorded, not
+counted. The route-key fixture in `tests/Unit` went red by itself (the PHP mirror lacked `job_ulid`): a natural red, then fixed.
+
+Not broken: the style-only browser-pass fixes of `8fbe58e8` (grid from 1280 to 1599, the compact card's picture box, the chip's own
+line); checked in the browser and by the existing comment-count pins of the board card.

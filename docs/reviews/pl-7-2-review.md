@@ -825,3 +825,18 @@ report; the next session checks the result first.
 
 **Not pushed.** The prompt allows one push; a further push waits for Pedram's word. The deploy log's `pl` row still describes
 `origin/pl` correctly (`4ddee2c6`).
+
+## Addendum, 2026-12-09 (PL-7.3 walk-fix session): the PL-7.2 re-check is closed
+
+- **The fix push's CI.** `c7995c68` was pushed with Pedram's word together with `62f7faae` (a process document). CI run
+  `48189088878` at `62f7faae`: **all 10 jobs success**. In "E2E — main SPA" the main suite read 156 passed and 1 flaky
+  (`pl33-review.spec.ts` "staff cannot record a decision": a `seedAgencyAdmin` 500 on the first try, passed on retry; a PL-3.3 test,
+  not PL-7); the PL-7.1 walk-fixes step (with A4) 3 passed, the PL-7.1 mails step 1 passed, the PL-7.2 final-ads step 6 passed (the two
+  steps the red run had skipped). Peak memory: 1040.0, 1026.0 and 1080.0 MB, each of `memory_limit` 2G. The next run on `pl`,
+  `48202332234` at `907850a6` (PL-7.3 Stage 1), was also all green.
+- **Pedram's re-check.** On 2026-12-09 Pedram walked the PL-7.3 stack, 26 steps, all passed, with the PL-7.2 re-check included; its
+  board step was covered by the automated test (`pl-7-3-review.md`, "Walk fixes").
+- **Run again locally in this session**, each alone after the PL-7.3 walk fixes: `pl72-ads.spec.ts` 6 passed (`pl72_e2e` on
+  `pl72-pg17`, dropped); the five PL-7.1 specs 3, 2, 4, 3, 1 passed (`pl71_e2e` on `pl73-walk-pg17`, dropped).
+
+Nothing of PL-7.2 stays open from its walk. Its open tech-debt rows (151 to 156) are unchanged.

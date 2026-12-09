@@ -118,6 +118,25 @@ discipline in §7.
 
 ## Part 2 — CURRENT STATE ⟵ refresh this block at each session close
 
+### CURRENT STATE, refreshed 2026-12-09 (PL-7.3 walk fixes and PL-7 close-out)
+
+This block supersedes the block of 2026-12-07 below (kept as history). Every fact names its source.
+
+- **Branches.** `main` = `09169b5a`; `pl` = the tip of the PL-7 close-out push, named with its CI run in the session report;
+  the tip before its records commit is in `docs/runbooks/deploy-log.md`, "WHERE WE ARE".
+- **Production** runs `main` only; nothing from `pl` (PL-1 to PL-6X and PL-7) is on it (deploy-log).
+- **Staging** runs `pl` at `eb58f889` per the colleague's statement of 2026-12-07, not verified; PostgreSQL 18 (deploy-log). PL-7
+  is pushed, not deployed; its ten migrations are not frozen.
+- **Sprints PL-1 to PL-7 are closed on branch `pl`**, not merged, not deployed (`production-line-sprints.md`, close-outs, last
+  "PL-7 SPRINT CLOSE-OUT (2026-12-09)", with the PL-7 merge checklist and what is not proven).
+- **Flags** (off by default, only Pedram flips them): the six above plus `editing_enabled` (needs `handoff_enabled`) and
+  `member_removal_enabled` (`docs/feature-flags.md`).
+- **Walk stack** for PL-7.3: `/Users/pedram/pl73-walk` (`start.sh`, `stop.sh`, `reseed.sh`), database `pl73_walk` on the throwaway
+  container `pl73-walk-pg17`; reseeded by the agent, so Pedram runs `./reseed.sh` with his own password before walking.
+- **Next:** Pedram's re-check of the walk fixes, then PL-8 Ad review and library (production-line-sprints §1).
+- **For the reviewer** (`pl-7-3-review.md`, "Walk fixes"): the reply-bell batching reading (C1), the board chip before review (C5),
+  the pool tile (C6), "0 sent back · Round 1" (C8), the closed note's label (C9, tech-debt 164).
+
 ### CURRENT STATE, refreshed 2026-12-07 (first Claude Code session)
 
 Every fact below names its source file. "Not found" means the documents do not say. This block
