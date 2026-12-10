@@ -1,0 +1,84 @@
+{
+  "player": {
+    "cannotPlay": "See brauser ei saa seda klippi esitada. Laadi see vaatamiseks alla.",
+    "back": "Natuke tagasi",
+    "download": "Laadi alla",
+    "forward": "Natuke edasi",
+    "fullscreen": "Täisekraan",
+    "marker": "Kommentaar kohal {time}",
+    "noVersion": "Selle reklaami jaoks pole veel ühtegi versiooni üles laaditud.",
+    "pause": "Paus",
+    "play": "Esita",
+    "scrub": "Asukoht videos",
+    "speed": "Kiirus {speed}×"
+  },
+  "comments": {
+    "all": "Kommentaarid",
+    "cancel": "Tühista",
+    "doneByEditor": "Monteerija märkis tehtuks",
+    "drawing": "Joonistus",
+    "edit": "Muuda",
+    "editLabel": "Muuda oma kommentaari",
+    "edited": "(muudetud)",
+    "editorTag": "Monteerija",
+    "filter": "Näita kommentaare",
+    "filters": {
+      "all": "Kõik {n}",
+      "done": "Tehtud {n}",
+      "open": "Avatud {n}"
+    },
+    "jump": "Mine kohale {time}",
+    "none": "Selle versiooni kohta pole veel kommentaare.",
+    "noneHere": "Ükski kommentaar ei vasta filtrile.",
+    "remove": "Eemalda",
+    "removeAsk": "Kas eemaldada see kommentaar?",
+    "removeYes": "Eemalda",
+    "removed": "Kommentaar eemaldatud",
+    "save": "Salvesta",
+    "tick": "Märgi kommentaar kohal {time} tehtuks"
+  },
+  "composer": {
+    "draw": "Joonista",
+    "drawingCount": "Kujundeid joonistusel: {n}",
+    "label": "Sinu kommentaar",
+    "pauseFirst": "Peata video, et hetke kommenteerida.",
+    "pinned": "Sinu kommentaar on kinnitatud sellele hetkele.",
+    "send": "Kommenteeri"
+  },
+  "draw": {
+    "clear": "Tühjenda",
+    "color": {
+      "blue": "Sinine",
+      "green": "Roheline",
+      "red": "Punane",
+      "white": "Valge",
+      "yellow": "Kollane"
+    },
+    "count": "{n} kujundit {max}-st",
+    "full": "Joonistus on täis.",
+    "tool": {
+      "arrow": "Nool",
+      "ellipse": "Ellips",
+      "pen": "Pliiats",
+      "rect": "Ristkülik"
+    },
+    "tools": "Joonistustööriistad",
+    "undo": "Võta tagasi",
+    "width": "Joone laius {n}"
+  },
+  "earlier": {
+    "hint": "Ainult lugemiseks. Klõpsa ühel, et näha selle hetke ja tuhmi joonistust näidatud versioonil.",
+    "title": "V{v} kommentaarid: {count}, tehtud {done}"
+  },
+  "replies": {
+    "editLabel": "Muuda oma vastust",
+    "label": "Sinu vastus",
+    "placeholder": "Kirjuta vastus",
+    "removeAsk": "Kas eemaldada see vastus?",
+    "removed": "Vastus eemaldatud",
+    "reply": "Vasta",
+    "send": "Saada vastus",
+    "showEarlier": "Näita varasemaid vastuseid ({n})"
+  },
+  "former": "Endine meeskonnaliige"
+}

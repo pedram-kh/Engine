@@ -3641,71 +3641,13 @@
           "toCurrent": "Show V{v}"
         },
         "player": {
-          "download": "Download",
-          "noVersion": "No version has been uploaded for this ad yet.",
-          "marker": "Comment at {time}",
-          "scrub": "Position in the video",
-          "play": "Play",
-          "pause": "Pause",
-          "back": "Back a little",
-          "forward": "Forward a little",
-          "speed": "Speed {speed}×",
-          "fullscreen": "Full screen"
+          "noVersion": "No version has been uploaded for this ad yet."
         },
         "draw": {
-          "tools": "Drawing tools",
-          "tool": {
-            "pen": "Pen",
-            "arrow": "Arrow",
-            "rect": "Rectangle",
-            "ellipse": "Ellipse"
-          },
-          "color": {
-            "red": "Red",
-            "yellow": "Yellow",
-            "green": "Green",
-            "blue": "Blue",
-            "white": "White"
-          },
-          "width": "Line width {n}",
-          "undo": "Undo",
-          "clear": "Clear",
-          "count": "{n} of {max} shapes",
-          "full": "The drawing is full.",
           "phone": "Drawing on the picture works on a computer. Here you can watch, comment and decide."
         },
-        "composer": {
-          "pinned": "Your comment is pinned to this moment.",
-          "pauseFirst": "Pause the video to comment on a moment.",
-          "label": "Your comment",
-          "draw": "Draw",
-          "drawingCount": "Shapes in the drawing: {n}",
-          "send": "Comment"
-        },
         "comments": {
-          "all": "Comments",
-          "filter": "Show comments",
-          "filters": {
-            "all": "All {n}",
-            "open": "Open {n}",
-            "done": "Done {n}"
-          },
-          "none": "No comments on this version yet.",
-          "noneHere": "No comments match this filter.",
-          "tick": "Mark the comment at {time} as done",
-          "doneByEditor": "Marked done by the editor",
-          "jump": "Go to {time}",
-          "editorTag": "Editor",
-          "drawing": "Drawing",
-          "removed": "Comment removed",
-          "editLabel": "Edit your comment",
-          "save": "Save",
-          "cancel": "Cancel",
-          "edited": "(edited)",
-          "edit": "Edit",
-          "remove": "Remove",
-          "removeAsk": "Remove this comment?",
-          "removeYes": "Remove"
+          "cancel": "Cancel"
         },
         "decision": {
           "title": "Your decision on this ad",
@@ -3761,19 +3703,9 @@
         },
         "openScript": "Review ads · Script {n}",
         "replies": {
-          "reply": "Reply",
-          "label": "Your reply",
-          "placeholder": "Write a reply",
-          "send": "Send reply",
-          "showEarlier": "Show earlier replies ({n})",
-          "removed": "Reply removed",
-          "removeAsk": "Remove this reply?",
-          "editLabel": "Edit your reply",
           "closed": "Replies are closed: a newer version of this ad was uploaded."
         },
         "earlier": {
-          "title": "Comments from V{v}: {count}, {done} done",
-          "hint": "Read only. Click one to see its moment, and its drawing faded, on the version shown.",
           "ghost": "Drawing from V{v}"
         }
       },

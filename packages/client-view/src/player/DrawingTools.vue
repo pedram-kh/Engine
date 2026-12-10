@@ -12,7 +12,7 @@ import {
   type EditingDrawingType,
 } from '@catalyst/api-client'
 
-import { DRAWING_COLORS } from '@/modules/editing/review/reviewMath'
+import { DRAWING_COLORS } from './reviewMath'
 
 defineProps<{ count: number; full: boolean }>()
 const tool = defineModel<EditingDrawingType>('tool', { required: true })
@@ -34,7 +34,7 @@ const ICONS: Record<EditingDrawingType, string> = {
   <div
     class="drawing-tools"
     role="toolbar"
-    :aria-label="t('app.editing.review.draw.tools')"
+    :aria-label="t('cv.player.draw.tools')"
     data-test="review-draw-tools"
   >
     <div class="drawing-tools__group">
@@ -45,7 +45,7 @@ const ICONS: Record<EditingDrawingType, string> = {
         size="small"
         :variant="tool === k ? 'tonal' : 'text'"
         :color="tool === k ? 'primary' : undefined"
-        :aria-label="t(`app.editing.review.draw.tool.${k}`)"
+        :aria-label="t(`cv.player.draw.tool.${k}`)"
         :aria-pressed="tool === k"
         :data-test="`review-draw-tool-${k}`"
         @click="tool = k"
@@ -59,7 +59,7 @@ const ICONS: Record<EditingDrawingType, string> = {
         class="drawing-tools__swatch"
         :class="{ 'drawing-tools__swatch--on': color === c }"
         :style="{ '--swatch': DRAWING_COLORS[c] }"
-        :aria-label="t(`app.editing.review.draw.color.${c}`)"
+        :aria-label="t(`cv.player.draw.color.${c}`)"
         :aria-pressed="color === c"
         :data-test="`review-draw-color-${c}`"
         @click="color = c"
@@ -72,7 +72,7 @@ const ICONS: Record<EditingDrawingType, string> = {
         type="button"
         class="drawing-tools__width"
         :class="{ 'drawing-tools__width--on': width === w }"
-        :aria-label="t('app.editing.review.draw.width', { n: w })"
+        :aria-label="t('cv.player.draw.width', { n: w })"
         :aria-pressed="width === w"
         :data-test="`review-draw-width-${w}`"
         @click="width = w"
@@ -86,7 +86,7 @@ const ICONS: Record<EditingDrawingType, string> = {
         size="small"
         variant="text"
         :disabled="count === 0"
-        :aria-label="t('app.editing.review.draw.undo')"
+        :aria-label="t('cv.player.draw.undo')"
         data-test="review-draw-undo"
         @click="emit('undo')"
       />
@@ -95,16 +95,16 @@ const ICONS: Record<EditingDrawingType, string> = {
         size="small"
         variant="text"
         :disabled="count === 0"
-        :aria-label="t('app.editing.review.draw.clear')"
+        :aria-label="t('cv.player.draw.clear')"
         data-test="review-draw-clear"
         @click="emit('clear')"
       />
       <span class="drawing-tools__count" data-test="review-draw-count">
-        {{ t('app.editing.review.draw.count', { n: count, max: EDITING_DRAWING_LIMITS.shapes }) }}
+        {{ t('cv.player.draw.count', { n: count, max: EDITING_DRAWING_LIMITS.shapes }) }}
       </span>
     </div>
     <p v-if="full" class="drawing-tools__full" role="status" data-test="review-draw-full">
-      {{ t('app.editing.review.draw.full') }}
+      {{ t('cv.player.draw.full') }}
     </p>
   </div>
 </template>

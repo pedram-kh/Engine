@@ -36,15 +36,21 @@ import { editingApi } from '@/modules/editing/api/editing.api'
 import { editingErrorKey } from '@/modules/editing/editingErrors'
 import { AD_STATE_TONES, hookText } from '@/modules/editing/adView'
 import { scriptLanguages } from '@/modules/editing/jobView'
-import CommentComposer from '@/modules/editing/review/CommentComposer.vue'
-import CommentList from '@/modules/editing/review/CommentList.vue'
+import {
+  CommentComposer,
+  CommentList,
+  DrawingTools,
+  EarlierComments,
+  ReviewPlayer,
+  canAdd,
+  liveCount,
+  type CommentFilter,
+} from '@catalyst/client-view/player'
+import { agencyReviewPlayerApi } from '@/modules/editing/review/agencyReviewPlayerApi'
 import DecisionPanel from '@/modules/editing/review/DecisionPanel.vue'
-import DrawingTools from '@/modules/editing/review/DrawingTools.vue'
-import EarlierComments from '@/modules/editing/review/EarlierComments.vue'
 import ReviewDetailsTab from '@/modules/editing/review/ReviewDetailsTab.vue'
-import ReviewPlayer from '@/modules/editing/review/ReviewPlayer.vue'
 import ReviewScriptTab from '@/modules/editing/review/ReviewScriptTab.vue'
-import { canAdd, liveCount, type CommentFilter } from '@/modules/editing/review/reviewMath'
+import { useReviewPlayerStrings } from '@/modules/editing/review/useReviewPlayerStrings'
 
 const { t } = useI18n()
 const route = useRoute()
@@ -59,6 +65,9 @@ const jobUlid = route.params.jobUlid as string
 
 const editingOn = computed(() => authStore.user?.attributes.features?.editing === true)
 const agencyId = computed(() => agencyStore.currentAgencyId ?? '')
+/** The player's calls, the same `editingApi` calls as before the move (PL-8 Session A). */
+const playerApi = computed(() => agencyReviewPlayerApi(agencyId.value))
+const playerStrings = useReviewPlayerStrings()
 /** Drawing on a computer only (plan Q17). */
 const desktop = computed(() => display.mdAndUp.value)
 
@@ -328,6 +337,7 @@ onMounted(async () => {
     await router.replace({ name: 'waves.detail', params: { ulid: brandUlid, waveUlid } })
     return
   }
+  await playerStrings
   await Promise.all([load(), loadSide()])
 })
 </script>
@@ -471,7 +481,7 @@ onMounted(async () => {
           <ReviewPlayer
             v-else
             ref="player"
-            :agency-id="agencyId"
+            :api="playerApi"
             :version="version"
             :comments="comments"
             :draw-mode="drawMode && desktop"
@@ -532,7 +542,7 @@ onMounted(async () => {
                 <CommentComposer
                   v-if="canComment && version !== null"
                   v-model:draw-mode="drawMode"
-                  :agency-id="agencyId"
+                  :api="playerApi"
                   :version-id="version.id"
                   :at-ms="nowMs"
                   :paused="paused"
@@ -559,7 +569,7 @@ onMounted(async () => {
                   :comments="comments"
                   :active-id="activeId"
                   :busy-id="busyId"
-                  :agency-id="agencyId"
+                  :api="playerApi"
                   @jump="jump"
                   @edit="edit"
                   @remove="remove"
@@ -568,7 +578,7 @@ onMounted(async () => {
                   @error="(key: string) => (opError = t(key))"
                 />
                 <EarlierComments
-                  :agency-id="agencyId"
+                  :api="playerApi"
                   :version="earlierVersion"
                   :active-id="activeId"
                   @jump="jumpEarlier"

@@ -3642,71 +3642,13 @@
           "toCurrent": "Mostrar V{v}"
         },
         "player": {
-          "download": "Transferir",
-          "noVersion": "Ainda não foi carregada nenhuma versão deste anúncio.",
-          "marker": "Comentário em {time}",
-          "scrub": "Posição no vídeo",
-          "play": "Reproduzir",
-          "pause": "Pausa",
-          "back": "Um pouco atrás",
-          "forward": "Um pouco à frente",
-          "speed": "Velocidade {speed}×",
-          "fullscreen": "Ecrã inteiro"
+          "noVersion": "Ainda não foi carregada nenhuma versão deste anúncio."
         },
         "draw": {
-          "tools": "Ferramentas de desenho",
-          "tool": {
-            "pen": "Caneta",
-            "arrow": "Seta",
-            "rect": "Retângulo",
-            "ellipse": "Elipse"
-          },
-          "color": {
-            "red": "Vermelho",
-            "yellow": "Amarelo",
-            "green": "Verde",
-            "blue": "Azul",
-            "white": "Branco"
-          },
-          "width": "Espessura {n}",
-          "undo": "Desfazer",
-          "clear": "Limpar",
-          "count": "{n} de {max} formas",
-          "full": "O desenho está cheio.",
           "phone": "Desenhar na imagem funciona num computador. Aqui pode ver, comentar e decidir."
         },
-        "composer": {
-          "pinned": "O seu comentário fica preso a este momento.",
-          "pauseFirst": "Pause o vídeo para comentar um momento.",
-          "label": "O seu comentário",
-          "draw": "Desenhar",
-          "drawingCount": "Formas no desenho: {n}",
-          "send": "Comentar"
-        },
         "comments": {
-          "all": "Comentários",
-          "filter": "Mostrar comentários",
-          "filters": {
-            "all": "Todos {n}",
-            "open": "Abertos {n}",
-            "done": "Feitos {n}"
-          },
-          "none": "Ainda não há comentários nesta versão.",
-          "noneHere": "Nenhum comentário corresponde a este filtro.",
-          "tick": "Marcar o comentário em {time} como feito",
-          "doneByEditor": "Marcado como feito pelo editor",
-          "jump": "Ir para {time}",
-          "editorTag": "Editor",
-          "drawing": "Desenho",
-          "removed": "Comentário removido",
-          "editLabel": "Editar o seu comentário",
-          "save": "Guardar",
-          "cancel": "Cancelar",
-          "edited": "(editado)",
-          "edit": "Editar",
-          "remove": "Remover",
-          "removeAsk": "Remover este comentário?",
-          "removeYes": "Remover"
+          "cancel": "Cancelar"
         },
         "decision": {
           "title": "A sua decisão sobre este anúncio",
@@ -3761,19 +3703,9 @@
           }
         },
         "replies": {
-          "reply": "Responder",
-          "label": "A tua resposta",
-          "placeholder": "Escreve uma resposta",
-          "send": "Enviar resposta",
-          "showEarlier": "Mostrar respostas anteriores ({n})",
-          "removed": "Resposta removida",
-          "removeAsk": "Remover esta resposta?",
-          "editLabel": "Editar a tua resposta",
           "closed": "As respostas estão fechadas: foi carregada uma versão mais recente deste anúncio."
         },
         "earlier": {
-          "title": "Comentários da V{v}: {count}, {done} feitos",
-          "hint": "Só leitura. Clica num para ver o seu momento, e o desenho esbatido, na versão mostrada.",
           "ghost": "Desenho da V{v}"
         }
       },

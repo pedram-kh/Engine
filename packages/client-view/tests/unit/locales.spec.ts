@@ -6,9 +6,15 @@ import { describe, expect, it } from 'vitest'
 
 import { UI_LOCALES } from '@catalyst/api-client'
 
-const DIR = path.resolve(__dirname, '../../src/locales')
-const load = (l: string): Record<string, unknown> =>
-  JSON.parse(readFileSync(path.join(DIR, `${l}.json`), 'utf8'))
+/** The package's own strings, and (PL-8 Session A) the review player's, kept in their own files under `player.*`. */
+const SETS = [
+  { name: 'client view strings', dir: path.resolve(__dirname, '../../src/locales'), prefix: '' },
+  {
+    name: 'review player strings',
+    dir: path.resolve(__dirname, '../../src/player/locales'),
+    prefix: 'player.',
+  },
+]
 const flat = (n: unknown, p = ''): Record<string, string> =>
   Object.entries(n as Record<string, unknown>).reduce<Record<string, string>>((a, [k, v]) => {
     if (typeof v === 'string') a[`${p}${k}`] = v
@@ -22,8 +28,10 @@ const SAME_BY_DESIGN = new Set<string>(
   JSON.parse(readFileSync(path.join(__dirname, 'same-by-design.json'), 'utf8')),
 )
 
-describe('client view strings', () => {
-  const en = flat(load('en'))
+describe.each(SETS)('$name', ({ dir: DIR, prefix }) => {
+  const load = (l: string): Record<string, string> =>
+    flat(JSON.parse(readFileSync(path.join(DIR, `${l}.json`), 'utf8')), prefix)
+  const en = load('en')
   it('exist for exactly the 24 UI locales', () => {
     expect(
       readdirSync(DIR)
@@ -34,7 +42,7 @@ describe('client view strings', () => {
   it.each(UI_LOCALES.filter((l) => l !== 'en'))(
     '%s: same keys and placeholders, no plural pipes, not English',
     (l) => {
-      const t = flat(load(l))
+      const t = load(l)
       expect(Object.keys(t).sort()).toEqual(Object.keys(en).sort())
       const bad: string[] = []
       for (const [k, v] of Object.entries(t)) {

@@ -15,14 +15,7 @@ import type {
   EditingDrawingType,
 } from '@catalyst/api-client'
 
-import {
-  DRAWING_COLORS,
-  arrowHead,
-  makeShape,
-  strokePx,
-  toPicture,
-  type Box,
-} from '@/modules/editing/review/reviewMath'
+import { DRAWING_COLORS, arrowHead, makeShape, strokePx, toPicture, type Box } from './reviewMath'
 
 const props = defineProps<{
   picture: Box

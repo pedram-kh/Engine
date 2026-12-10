@@ -3642,71 +3642,13 @@
           "toCurrent": "Näytä V{v}"
         },
         "player": {
-          "download": "Lataa",
-          "noVersion": "Tälle mainokselle ei ole vielä ladattu versiota.",
-          "marker": "Kommentti kohdassa {time}",
-          "scrub": "Kohta videossa",
-          "play": "Toista",
-          "pause": "Tauko",
-          "back": "Vähän taaksepäin",
-          "forward": "Vähän eteenpäin",
-          "speed": "Nopeus {speed}×",
-          "fullscreen": "Koko näyttö"
+          "noVersion": "Tälle mainokselle ei ole vielä ladattu versiota."
         },
         "draw": {
-          "tools": "Piirtotyökalut",
-          "tool": {
-            "pen": "Kynä",
-            "arrow": "Nuoli",
-            "rect": "Suorakulmio",
-            "ellipse": "Ellipsi"
-          },
-          "color": {
-            "red": "Punainen",
-            "yellow": "Keltainen",
-            "green": "Vihreä",
-            "blue": "Sininen",
-            "white": "Valkoinen"
-          },
-          "width": "Viivan paksuus {n}",
-          "undo": "Kumoa",
-          "clear": "Tyhjennä",
-          "count": "{n}/{max} muotoa",
-          "full": "Piirros on täynnä.",
           "phone": "Kuvaan piirtäminen toimii tietokoneella. Täällä voit katsoa, kommentoida ja päättää."
         },
-        "composer": {
-          "pinned": "Kommenttisi on kiinnitetty tähän hetkeen.",
-          "pauseFirst": "Pysäytä video kommentoidaksesi hetkeä.",
-          "label": "Kommenttisi",
-          "draw": "Piirrä",
-          "drawingCount": "Muotoja piirroksessa: {n}",
-          "send": "Kommentoi"
-        },
         "comments": {
-          "all": "Kommentit",
-          "filter": "Näytä kommentit",
-          "filters": {
-            "all": "Kaikki {n}",
-            "open": "Avoimet {n}",
-            "done": "Valmiit {n}"
-          },
-          "none": "Tähän versioon ei ole vielä kommentteja.",
-          "noneHere": "Mikään kommentti ei vastaa suodatinta.",
-          "tick": "Merkitse kohdan {time} kommentti valmiiksi",
-          "doneByEditor": "Editoija merkitsi valmiiksi",
-          "jump": "Siirry kohtaan {time}",
-          "editorTag": "Editoija",
-          "drawing": "Piirros",
-          "removed": "Kommentti poistettu",
-          "editLabel": "Muokkaa kommenttiasi",
-          "save": "Tallenna",
-          "cancel": "Peruuta",
-          "edited": "(muokattu)",
-          "edit": "Muokkaa",
-          "remove": "Poista",
-          "removeAsk": "Poistetaanko tämä kommentti?",
-          "removeYes": "Poista"
+          "cancel": "Peruuta"
         },
         "decision": {
           "title": "Päätöksesi tästä mainoksesta",
@@ -3761,19 +3703,9 @@
           }
         },
         "replies": {
-          "reply": "Vastaa",
-          "label": "Vastauksesi",
-          "placeholder": "Kirjoita vastaus",
-          "send": "Lähetä vastaus",
-          "showEarlier": "Näytä aiemmat vastaukset ({n})",
-          "removed": "Vastaus poistettu",
-          "removeAsk": "Poistetaanko tämä vastaus?",
-          "editLabel": "Muokkaa vastaustasi",
           "closed": "Vastaukset on suljettu: tästä mainoksesta on ladattu uudempi versio."
         },
         "earlier": {
-          "title": "V{v}:n kommentit: {count}, valmiina {done}",
-          "hint": "Vain luku. Napsauta kommenttia nähdäksesi sen hetken ja haalistetun piirroksen näytetyssä versiossa.",
           "ghost": "Piirros versiosta V{v}"
         }
       },

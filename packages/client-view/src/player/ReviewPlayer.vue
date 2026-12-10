@@ -19,10 +19,8 @@ import type {
   EditingReviewVersion,
 } from '@catalyst/api-client'
 
-import { editingApi } from '@/modules/editing/api/editing.api'
-import { editingErrorKey } from '@/modules/editing/editingErrors'
-import { followLink } from '@/modules/editing/jobView'
-import DrawingLayer from '@/modules/editing/review/DrawingLayer.vue'
+import type { ReviewPlayerApi } from './api'
+import DrawingLayer from './DrawingLayer.vue'
 import {
   SPEEDS,
   STEP_MS,
@@ -31,10 +29,12 @@ import {
   initials,
   markerPercent,
   pictureBox,
-} from '@/modules/editing/review/reviewMath'
+} from './reviewMath'
+import { followLink } from './util'
 
 const props = defineProps<{
-  agencyId: string
+  /** Every call the player makes (PL-8 Session A): the agency adapter in the agency app, the portal's in Session B. */
+  api: ReviewPlayerApi
   version: EditingReviewVersion | null
   comments: readonly EditingComment[]
   drawMode: boolean
@@ -115,11 +115,11 @@ async function load(): Promise<void> {
   loadState.value = 'loading'
   loadError.value = null
   try {
-    url.value = (await editingApi.play(props.agencyId, v.id)).url
+    url.value = (await props.api.play(v.id)).url
     loadState.value = 'ready'
   } catch (e) {
     loadState.value = 'error'
-    loadError.value = t(editingErrorKey(e))
+    loadError.value = t(props.api.errorKey(e))
   }
 }
 
@@ -217,9 +217,9 @@ async function download(): Promise<void> {
   if (props.version === null) return
   downloading.value = true
   try {
-    followLink((await editingApi.download(props.agencyId, props.version.id)).url)
+    followLink((await props.api.download(props.version.id)).url)
   } catch (e) {
-    loadError.value = t(editingErrorKey(e))
+    loadError.value = t(props.api.errorKey(e))
   } finally {
     downloading.value = false
   }
@@ -295,7 +295,7 @@ defineExpose({ seek, pause, nowMs, paused })
         data-test="review-player-cannot"
       >
         <v-icon icon="mdi-movie-open-off-outline" size="32" class="mb-2" />
-        <p class="mb-3">{{ loadError ?? t('app.editing.job.cannotPlay') }}</p>
+        <p class="mb-3">{{ loadError ?? t('cv.player.player.cannotPlay') }}</p>
         <v-btn
           variant="outlined"
           class="text-none"
@@ -304,11 +304,11 @@ defineExpose({ seek, pause, nowMs, paused })
           data-test="review-player-download"
           @click="download"
         >
-          {{ t('app.editing.review.player.download') }}
+          {{ t('cv.player.player.download') }}
         </v-btn>
       </div>
       <div v-else class="review-player__notice" data-test="review-player-empty">
-        {{ t('app.editing.review.player.noVersion') }}
+        {{ t('cv.player.player.noVersion') }}
       </div>
 
       <DrawingLayer
@@ -347,7 +347,7 @@ defineExpose({ seek, pause, nowMs, paused })
           class="review-player__marker"
           :class="{ 'review-player__marker--done': c.done }"
           :style="{ left: `${markerPercent(c.at_ms, durationMs)}%` }"
-          :aria-label="t('app.editing.review.player.marker', { time: formatTimecode(c.at_ms) })"
+          :aria-label="t('cv.player.player.marker', { time: formatTimecode(c.at_ms) })"
           :data-test="`review-marker-${c.id}`"
           @click="emit('jump', c)"
         >
@@ -362,7 +362,7 @@ defineExpose({ seek, pause, nowMs, paused })
           step="1"
           :value="nowMs"
           :disabled="url === null"
-          :aria-label="t('app.editing.review.player.scrub')"
+          :aria-label="t('cv.player.player.scrub')"
           :aria-valuetext="formatTimecode(nowMs)"
           data-test="review-scrub"
           @input="scrub"
@@ -376,9 +376,7 @@ defineExpose({ seek, pause, nowMs, paused })
             variant="text"
             size="small"
             :disabled="url === null || drawMode"
-            :aria-label="
-              paused ? t('app.editing.review.player.play') : t('app.editing.review.player.pause')
-            "
+            :aria-label="paused ? t('cv.player.player.play') : t('cv.player.player.pause')"
             data-test="review-play"
             @click="toggle"
           />
@@ -387,7 +385,7 @@ defineExpose({ seek, pause, nowMs, paused })
             variant="text"
             size="small"
             :disabled="url === null"
-            :aria-label="t('app.editing.review.player.back')"
+            :aria-label="t('cv.player.player.back')"
             data-test="review-step-back"
             @click="step(-1)"
           />
@@ -396,14 +394,14 @@ defineExpose({ seek, pause, nowMs, paused })
             variant="text"
             size="small"
             :disabled="url === null"
-            :aria-label="t('app.editing.review.player.forward')"
+            :aria-label="t('cv.player.player.forward')"
             data-test="review-step-forward"
             @click="step(1)"
           />
           <button
             type="button"
             class="review-player__speed"
-            :aria-label="t('app.editing.review.player.speed', { speed: speed.toFixed(1) })"
+            :aria-label="t('cv.player.player.speed', { speed: speed.toFixed(1) })"
             data-test="review-speed"
             @click="nextSpeed"
           >
@@ -420,7 +418,7 @@ defineExpose({ seek, pause, nowMs, paused })
             :icon="fullscreen ? 'mdi-fullscreen-exit' : 'mdi-fullscreen'"
             variant="text"
             size="small"
-            :aria-label="t('app.editing.review.player.fullscreen')"
+            :aria-label="t('cv.player.player.fullscreen')"
             data-test="review-fullscreen"
             @click="toggleFullscreen"
           />

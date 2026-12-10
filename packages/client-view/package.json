@@ -8,6 +8,10 @@
     ".": {
       "types": "./src/index.ts",
       "import": "./src/index.ts"
+    },
+    "./player": {
+      "types": "./src/player/index.ts",
+      "import": "./src/player/index.ts"
     }
   },
   "main": "./src/index.ts",
@@ -23,7 +27,8 @@
   },
   "peerDependencies": {
     "vue": "^3.5.0",
-    "vue-i18n": "^10.0.5"
+    "vue-i18n": "^10.0.5",
+    "vuetify": "^3.7.6"
   },
   "devDependencies": {
     "@catalyst/api-client": "workspace:*",
@@ -41,6 +46,7 @@
     "vitest": "^2.1.8",
     "vue": "^3.5.13",
     "vue-i18n": "^10.0.5",
-    "vue-tsc": "^2.2.0"
+    "vue-tsc": "^2.2.0",
+    "vuetify": "^3.7.6"
   }
 }

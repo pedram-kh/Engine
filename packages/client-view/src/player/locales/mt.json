@@ -1,0 +1,84 @@
+{
+  "player": {
+    "cannotPlay": "Dan il-browser ma jistax iħaddem din il-clip. Niżżilha biex tarha.",
+    "back": "Ftit lura",
+    "download": "Niżżel",
+    "forward": "Ftit 'il quddiem",
+    "fullscreen": "Skrin sħiħ",
+    "marker": "Kumment f'{time}",
+    "noVersion": "Għadha ma ttellgħet l-ebda verżjoni għal dan ir-reklam.",
+    "pause": "Pawża",
+    "play": "Ħaddem",
+    "scrub": "Pożizzjoni fil-vidjo",
+    "speed": "Veloċità {speed}×"
+  },
+  "comments": {
+    "all": "Kummenti",
+    "cancel": "Ikkanċella",
+    "doneByEditor": "Immarkat bħala lest mill-editur",
+    "drawing": "Tpinġija",
+    "edit": "Editja",
+    "editLabel": "Editja l-kumment tiegħek",
+    "edited": "(editjat)",
+    "editorTag": "Editur",
+    "filter": "Uri l-kummenti",
+    "filters": {
+      "all": "Kollha {n}",
+      "done": "Lesti {n}",
+      "open": "Miftuħa {n}"
+    },
+    "jump": "Mur għal {time}",
+    "none": "Għad m'hemm l-ebda kumment fuq din il-verżjoni.",
+    "noneHere": "L-ebda kumment ma jaqbel ma' dan il-filtru.",
+    "remove": "Neħħi",
+    "removeAsk": "Tneħħi dan il-kumment?",
+    "removeYes": "Neħħi",
+    "removed": "Kumment imneħħi",
+    "save": "Issejvja",
+    "tick": "Immarka l-kumment f'{time} bħala lest"
+  },
+  "composer": {
+    "draw": "Pinġi",
+    "drawingCount": "Forom fit-tpinġija: {n}",
+    "label": "Il-kumment tiegħek",
+    "pauseFirst": "Waqqaf il-vidjo biex tikkummenta fuq mument.",
+    "pinned": "Il-kumment tiegħek huwa mwaħħal ma' dan il-mument.",
+    "send": "Ikkummenta"
+  },
+  "draw": {
+    "clear": "Neħħi kollox",
+    "color": {
+      "blue": "Blu",
+      "green": "Aħdar",
+      "red": "Aħmar",
+      "white": "Abjad",
+      "yellow": "Isfar"
+    },
+    "count": "{n} minn {max} forom",
+    "full": "It-tpinġija hija mimlija.",
+    "tool": {
+      "arrow": "Vleġġa",
+      "ellipse": "Ellissi",
+      "pen": "Pinna",
+      "rect": "Rettangolu"
+    },
+    "tools": "Għodod tat-tpinġija",
+    "undo": "Erġa' lura",
+    "width": "Ħxuna tal-linja {n}"
+  },
+  "earlier": {
+    "hint": "Qari biss. Ikklikkja fuq wieħed biex tara l-mument tiegħu, u t-tpinġija mċajpra, fuq il-verżjoni murija.",
+    "title": "Kummenti minn V{v}: {count}, {done} lesti"
+  },
+  "replies": {
+    "editLabel": "Editja t-tweġiba tiegħek",
+    "label": "It-tweġiba tiegħek",
+    "placeholder": "Ikteb tweġiba",
+    "removeAsk": "Tneħħi din it-tweġiba?",
+    "removed": "Tweġiba mneħħija",
+    "reply": "Wieġeb",
+    "send": "Ibgħat it-tweġiba",
+    "showEarlier": "Uri t-tweġibiet ta’ qabel ({n})"
+  },
+  "former": "Membru preċedenti tat-tim"
+}

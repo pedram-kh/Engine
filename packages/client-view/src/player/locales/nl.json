@@ -1,0 +1,84 @@
+{
+  "player": {
+    "cannotPlay": "Deze browser kan deze clip niet afspelen. Download hem om te bekijken.",
+    "back": "Een stukje terug",
+    "download": "Downloaden",
+    "forward": "Een stukje vooruit",
+    "fullscreen": "Volledig scherm",
+    "marker": "Opmerking op {time}",
+    "noVersion": "Voor deze ad is nog geen versie geüpload.",
+    "pause": "Pauze",
+    "play": "Afspelen",
+    "scrub": "Positie in de video",
+    "speed": "Snelheid {speed}×"
+  },
+  "comments": {
+    "all": "Opmerkingen",
+    "cancel": "Annuleren",
+    "doneByEditor": "Door de editor als klaar gemarkeerd",
+    "drawing": "Tekening",
+    "edit": "Bewerken",
+    "editLabel": "Je opmerking bewerken",
+    "edited": "(bewerkt)",
+    "editorTag": "Editor",
+    "filter": "Opmerkingen tonen",
+    "filters": {
+      "all": "Alle {n}",
+      "done": "Klaar {n}",
+      "open": "Open {n}"
+    },
+    "jump": "Naar {time}",
+    "none": "Nog geen opmerkingen bij deze versie.",
+    "noneHere": "Geen opmerkingen voor dit filter.",
+    "remove": "Verwijderen",
+    "removeAsk": "Deze opmerking verwijderen?",
+    "removeYes": "Verwijderen",
+    "removed": "Opmerking verwijderd",
+    "save": "Opslaan",
+    "tick": "Opmerking op {time} als klaar markeren"
+  },
+  "composer": {
+    "draw": "Tekenen",
+    "drawingCount": "Vormen in de tekening: {n}",
+    "label": "Je opmerking",
+    "pauseFirst": "Pauzeer de video om op een moment te reageren.",
+    "pinned": "Je opmerking is vastgezet op dit moment.",
+    "send": "Plaatsen"
+  },
+  "draw": {
+    "clear": "Wissen",
+    "color": {
+      "blue": "Blauw",
+      "green": "Groen",
+      "red": "Rood",
+      "white": "Wit",
+      "yellow": "Geel"
+    },
+    "count": "{n} van {max} vormen",
+    "full": "De tekening is vol.",
+    "tool": {
+      "arrow": "Pijl",
+      "ellipse": "Ellips",
+      "pen": "Pen",
+      "rect": "Rechthoek"
+    },
+    "tools": "Tekengereedschap",
+    "undo": "Ongedaan maken",
+    "width": "Lijndikte {n}"
+  },
+  "earlier": {
+    "hint": "Alleen lezen. Klik op een opmerking om het moment, en de tekening vervaagd, op de getoonde versie te zien.",
+    "title": "Opmerkingen bij V{v}: {count}, {done} gedaan"
+  },
+  "replies": {
+    "editLabel": "Je antwoord bewerken",
+    "label": "Je antwoord",
+    "placeholder": "Schrijf een antwoord",
+    "removeAsk": "Dit antwoord verwijderen?",
+    "removed": "Antwoord verwijderd",
+    "reply": "Beantwoorden",
+    "send": "Antwoord versturen",
+    "showEarlier": "Eerdere antwoorden tonen ({n})"
+  },
+  "former": "Een voormalig teamlid"
+}

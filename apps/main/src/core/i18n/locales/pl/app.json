@@ -3642,71 +3642,13 @@
           "toCurrent": "Pokaż V{v}"
         },
         "player": {
-          "download": "Pobierz",
-          "noVersion": "Dla tej reklamy nie przesłano jeszcze żadnej wersji.",
-          "marker": "Komentarz w {time}",
-          "scrub": "Pozycja w filmie",
-          "play": "Odtwórz",
-          "pause": "Pauza",
-          "back": "Trochę wstecz",
-          "forward": "Trochę do przodu",
-          "speed": "Prędkość {speed}×",
-          "fullscreen": "Pełny ekran"
+          "noVersion": "Dla tej reklamy nie przesłano jeszcze żadnej wersji."
         },
         "draw": {
-          "tools": "Narzędzia rysowania",
-          "tool": {
-            "pen": "Pióro",
-            "arrow": "Strzałka",
-            "rect": "Prostokąt",
-            "ellipse": "Elipsa"
-          },
-          "color": {
-            "red": "Czerwony",
-            "yellow": "Żółty",
-            "green": "Zielony",
-            "blue": "Niebieski",
-            "white": "Biały"
-          },
-          "width": "Grubość linii {n}",
-          "undo": "Cofnij",
-          "clear": "Wyczyść",
-          "count": "{n} z {max} kształtów",
-          "full": "Rysunek jest pełny.",
           "phone": "Rysowanie na obrazie działa na komputerze. Tutaj możesz oglądać, komentować i decydować."
         },
-        "composer": {
-          "pinned": "Twój komentarz jest przypięty do tej chwili.",
-          "pauseFirst": "Zatrzymaj film, aby skomentować konkretną chwilę.",
-          "label": "Twój komentarz",
-          "draw": "Rysuj",
-          "drawingCount": "Kształty na rysunku: {n}",
-          "send": "Skomentuj"
-        },
         "comments": {
-          "all": "Komentarze",
-          "filter": "Pokaż komentarze",
-          "filters": {
-            "all": "Wszystkie {n}",
-            "open": "Otwarte {n}",
-            "done": "Zrobione {n}"
-          },
-          "none": "Brak komentarzy do tej wersji.",
-          "noneHere": "Żaden komentarz nie pasuje do tego filtra.",
-          "tick": "Oznacz komentarz w {time} jako zrobiony",
-          "doneByEditor": "Oznaczony przez montażystę jako zrobiony",
-          "jump": "Przejdź do {time}",
-          "editorTag": "Montażysta",
-          "drawing": "Rysunek",
-          "removed": "Komentarz usunięty",
-          "editLabel": "Edytuj swój komentarz",
-          "save": "Zapisz",
-          "cancel": "Anuluj",
-          "edited": "(edytowano)",
-          "edit": "Edytuj",
-          "remove": "Usuń",
-          "removeAsk": "Usunąć ten komentarz?",
-          "removeYes": "Usuń"
+          "cancel": "Anuluj"
         },
         "decision": {
           "title": "Twoja decyzja w sprawie tej reklamy",
@@ -3761,19 +3703,9 @@
           }
         },
         "replies": {
-          "reply": "Odpowiedz",
-          "label": "Twoja odpowiedź",
-          "placeholder": "Napisz odpowiedź",
-          "send": "Wyślij odpowiedź",
-          "showEarlier": "Pokaż wcześniejsze odpowiedzi ({n})",
-          "removed": "Odpowiedź usunięta",
-          "removeAsk": "Usunąć tę odpowiedź?",
-          "editLabel": "Edytuj swoją odpowiedź",
           "closed": "Odpowiedzi są zamknięte: przesłano nowszą wersję tej reklamy."
         },
         "earlier": {
-          "title": "Komentarze do V{v}: {count}, zrobione: {done}",
-          "hint": "Tylko do odczytu. Kliknij komentarz, aby zobaczyć jego moment i bladą wersję rysunku na pokazanej wersji.",
           "ghost": "Rysunek z V{v}"
         }
       },

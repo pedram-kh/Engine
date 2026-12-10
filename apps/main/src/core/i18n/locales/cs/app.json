@@ -3642,71 +3642,13 @@
           "toCurrent": "Zobrazit V{v}"
         },
         "player": {
-          "download": "Stáhnout",
-          "noVersion": "K této reklamě zatím nebyla nahrána žádná verze.",
-          "marker": "Komentář v {time}",
-          "scrub": "Pozice ve videu",
-          "play": "Přehrát",
-          "pause": "Pozastavit",
-          "back": "Kousek zpět",
-          "forward": "Kousek vpřed",
-          "speed": "Rychlost {speed}×",
-          "fullscreen": "Celá obrazovka"
+          "noVersion": "K této reklamě zatím nebyla nahrána žádná verze."
         },
         "draw": {
-          "tools": "Nástroje kreslení",
-          "tool": {
-            "pen": "Pero",
-            "arrow": "Šipka",
-            "rect": "Obdélník",
-            "ellipse": "Elipsa"
-          },
-          "color": {
-            "red": "Červená",
-            "yellow": "Žlutá",
-            "green": "Zelená",
-            "blue": "Modrá",
-            "white": "Bílá"
-          },
-          "width": "Tloušťka čáry {n}",
-          "undo": "Zpět",
-          "clear": "Vymazat",
-          "count": "{n} z {max} tvarů",
-          "full": "Kresba je plná.",
           "phone": "Kreslení do obrazu funguje na počítači. Tady můžete sledovat, komentovat a rozhodovat."
         },
-        "composer": {
-          "pinned": "Váš komentář je připnutý k tomuto okamžiku.",
-          "pauseFirst": "Pozastavte video, abyste mohli okomentovat okamžik.",
-          "label": "Váš komentář",
-          "draw": "Kreslit",
-          "drawingCount": "Tvary v kresbě: {n}",
-          "send": "Komentovat"
-        },
         "comments": {
-          "all": "Komentáře",
-          "filter": "Zobrazit komentáře",
-          "filters": {
-            "all": "Všechny {n}",
-            "open": "Otevřené {n}",
-            "done": "Hotové {n}"
-          },
-          "none": "K této verzi zatím nejsou komentáře.",
-          "noneHere": "Tomuto filtru neodpovídá žádný komentář.",
-          "tick": "Označit komentář v {time} jako hotový",
-          "doneByEditor": "Střihač označil jako hotové",
-          "jump": "Přejít na {time}",
-          "editorTag": "Střihač",
-          "drawing": "Kresba",
-          "removed": "Komentář odstraněn",
-          "editLabel": "Upravit komentář",
-          "save": "Uložit",
-          "cancel": "Zrušit",
-          "edited": "(upraveno)",
-          "edit": "Upravit",
-          "remove": "Odstranit",
-          "removeAsk": "Odstranit tento komentář?",
-          "removeYes": "Odstranit"
+          "cancel": "Zrušit"
         },
         "decision": {
           "title": "Vaše rozhodnutí o této reklamě",
@@ -3761,19 +3703,9 @@
           }
         },
         "replies": {
-          "reply": "Odpovědět",
-          "label": "Vaše odpověď",
-          "placeholder": "Napište odpověď",
-          "send": "Odeslat odpověď",
-          "showEarlier": "Zobrazit starší odpovědi ({n})",
-          "removed": "Odpověď odstraněna",
-          "removeAsk": "Odstranit tuto odpověď?",
-          "editLabel": "Upravit odpověď",
           "closed": "Odpovědi jsou uzavřené: byla nahrána novější verze této reklamy."
         },
         "earlier": {
-          "title": "Komentáře k V{v}: {count}, hotovo: {done}",
-          "hint": "Jen ke čtení. Klikněte na komentář a uvidíte jeho okamžik a vybledlou kresbu na zobrazené verzi.",
           "ghost": "Kresba z V{v}"
         }
       },

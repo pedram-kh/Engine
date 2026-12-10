@@ -1,0 +1,84 @@
+{
+  "player": {
+    "cannotPlay": "Den här webbläsaren kan inte spela upp klippet. Ladda ner det för att titta.",
+    "back": "Lite bakåt",
+    "download": "Ladda ner",
+    "forward": "Lite framåt",
+    "fullscreen": "Helskärm",
+    "marker": "Kommentar vid {time}",
+    "noVersion": "Ingen version har laddats upp för den här annonsen än.",
+    "pause": "Pausa",
+    "play": "Spela",
+    "scrub": "Position i videon",
+    "speed": "Hastighet {speed}×"
+  },
+  "comments": {
+    "all": "Kommentarer",
+    "cancel": "Avbryt",
+    "doneByEditor": "Markerad som klar av redigeraren",
+    "drawing": "Ritning",
+    "edit": "Redigera",
+    "editLabel": "Redigera din kommentar",
+    "edited": "(redigerad)",
+    "editorTag": "Redigerare",
+    "filter": "Visa kommentarer",
+    "filters": {
+      "all": "Alla {n}",
+      "done": "Klara {n}",
+      "open": "Öppna {n}"
+    },
+    "jump": "Gå till {time}",
+    "none": "Inga kommentarer på den här versionen än.",
+    "noneHere": "Inga kommentarer matchar filtret.",
+    "remove": "Ta bort",
+    "removeAsk": "Ta bort den här kommentaren?",
+    "removeYes": "Ta bort",
+    "removed": "Kommentar borttagen",
+    "save": "Spara",
+    "tick": "Markera kommentaren vid {time} som klar"
+  },
+  "composer": {
+    "draw": "Rita",
+    "drawingCount": "Former i teckningen: {n}",
+    "label": "Din kommentar",
+    "pauseFirst": "Pausa videon för att kommentera ett ögonblick.",
+    "pinned": "Din kommentar är fäst vid det här ögonblicket.",
+    "send": "Kommentera"
+  },
+  "draw": {
+    "clear": "Rensa",
+    "color": {
+      "blue": "Blå",
+      "green": "Grön",
+      "red": "Röd",
+      "white": "Vit",
+      "yellow": "Gul"
+    },
+    "count": "{n} av {max} former",
+    "full": "Ritningen är full.",
+    "tool": {
+      "arrow": "Pil",
+      "ellipse": "Ellips",
+      "pen": "Penna",
+      "rect": "Rektangel"
+    },
+    "tools": "Ritverktyg",
+    "undo": "Ångra",
+    "width": "Linjebredd {n}"
+  },
+  "earlier": {
+    "hint": "Endast läsning. Klicka på en för att se dess ögonblick, och teckningen blekt, på den visade versionen.",
+    "title": "Kommentarer till V{v}: {count}, {done} klara"
+  },
+  "replies": {
+    "editLabel": "Redigera ditt svar",
+    "label": "Ditt svar",
+    "placeholder": "Skriv ett svar",
+    "removeAsk": "Ta bort det här svaret?",
+    "removed": "Svar borttaget",
+    "reply": "Svara",
+    "send": "Skicka svar",
+    "showEarlier": "Visa tidigare svar ({n})"
+  },
+  "former": "En tidigare teammedlem"
+}

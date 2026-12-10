@@ -3642,71 +3642,13 @@
           "toCurrent": "Rodyti V{v}"
         },
         "player": {
-          "download": "Atsisiųsti",
-          "noVersion": "Šiai reklamai dar neįkelta jokia versija.",
-          "marker": "Komentaras ties {time}",
-          "scrub": "Vieta vaizdo įraše",
-          "play": "Leisti",
-          "pause": "Pristabdyti",
-          "back": "Šiek tiek atgal",
-          "forward": "Šiek tiek pirmyn",
-          "speed": "Greitis {speed}×",
-          "fullscreen": "Visas ekranas"
+          "noVersion": "Šiai reklamai dar neįkelta jokia versija."
         },
         "draw": {
-          "tools": "Piešimo įrankiai",
-          "tool": {
-            "pen": "Rašiklis",
-            "arrow": "Rodyklė",
-            "rect": "Stačiakampis",
-            "ellipse": "Elipsė"
-          },
-          "color": {
-            "red": "Raudona",
-            "yellow": "Geltona",
-            "green": "Žalia",
-            "blue": "Mėlyna",
-            "white": "Balta"
-          },
-          "width": "Linijos storis {n}",
-          "undo": "Anuliuoti",
-          "clear": "Išvalyti",
-          "count": "{n} iš {max} figūrų",
-          "full": "Piešinys pilnas.",
           "phone": "Piešti ant vaizdo galima kompiuteryje. Čia galite žiūrėti, komentuoti ir spręsti."
         },
-        "composer": {
-          "pinned": "Jūsų komentaras prisegtas prie šios akimirkos.",
-          "pauseFirst": "Pristabdykite vaizdo įrašą, kad pakomentuotumėte akimirką.",
-          "label": "Jūsų komentaras",
-          "draw": "Piešti",
-          "drawingCount": "Formos piešinyje: {n}",
-          "send": "Komentuoti"
-        },
         "comments": {
-          "all": "Komentarai",
-          "filter": "Rodyti komentarus",
-          "filters": {
-            "all": "Visi {n}",
-            "open": "Atviri {n}",
-            "done": "Atlikti {n}"
-          },
-          "none": "Šiai versijai dar nėra komentarų.",
-          "noneHere": "Šiam filtrui neatitinka joks komentaras.",
-          "tick": "Pažymėti komentarą ties {time} kaip atliktą",
-          "doneByEditor": "Montuotojas pažymėjo kaip atliktą",
-          "jump": "Eiti į {time}",
-          "editorTag": "Montuotojas",
-          "drawing": "Piešinys",
-          "removed": "Komentaras pašalintas",
-          "editLabel": "Redaguoti savo komentarą",
-          "save": "Išsaugoti",
-          "cancel": "Atšaukti",
-          "edited": "(redaguota)",
-          "edit": "Redaguoti",
-          "remove": "Pašalinti",
-          "removeAsk": "Pašalinti šį komentarą?",
-          "removeYes": "Pašalinti"
+          "cancel": "Atšaukti"
         },
         "decision": {
           "title": "Jūsų sprendimas dėl šios reklamos",
@@ -3761,19 +3703,9 @@
           }
         },
         "replies": {
-          "reply": "Atsakyti",
-          "label": "Tavo atsakymas",
-          "placeholder": "Parašyk atsakymą",
-          "send": "Siųsti atsakymą",
-          "showEarlier": "Rodyti ankstesnius atsakymus ({n})",
-          "removed": "Atsakymas pašalintas",
-          "removeAsk": "Pašalinti šį atsakymą?",
-          "editLabel": "Redaguoti atsakymą",
           "closed": "Atsakymai uždaryti: įkelta naujesnė šios reklamos versija."
         },
         "earlier": {
-          "title": "V{v} komentarai: {count}, atlikta {done}",
-          "hint": "Tik skaityti. Spustelėk komentarą ir pamatysi jo akimirką bei išblukusį piešinį rodomoje versijoje.",
           "ghost": "Piešinys iš V{v}"
         }
       },

@@ -1,0 +1,84 @@
+{
+  "player": {
+    "cannotPlay": "Tento prehliadač nevie prehrať tento klip. Stiahnite si ho a pozrite.",
+    "back": "Kúsok späť",
+    "download": "Stiahnuť",
+    "forward": "Kúsok dopredu",
+    "fullscreen": "Celá obrazovka",
+    "marker": "Komentár v {time}",
+    "noVersion": "Pre túto reklamu ešte nebola nahratá žiadna verzia.",
+    "pause": "Pozastaviť",
+    "play": "Prehrať",
+    "scrub": "Pozícia vo videu",
+    "speed": "Rýchlosť {speed}×"
+  },
+  "comments": {
+    "all": "Komentáre",
+    "cancel": "Zrušiť",
+    "doneByEditor": "Strihač označil ako hotové",
+    "drawing": "Kresba",
+    "edit": "Upraviť",
+    "editLabel": "Upraviť komentár",
+    "edited": "(upravené)",
+    "editorTag": "Strihač",
+    "filter": "Zobraziť komentáre",
+    "filters": {
+      "all": "Všetky {n}",
+      "done": "Hotové {n}",
+      "open": "Otvorené {n}"
+    },
+    "jump": "Prejsť na {time}",
+    "none": "K tejto verzii zatiaľ nie sú komentáre.",
+    "noneHere": "Tomuto filtru nezodpovedá žiadny komentár.",
+    "remove": "Odstrániť",
+    "removeAsk": "Odstrániť tento komentár?",
+    "removeYes": "Odstrániť",
+    "removed": "Komentár odstránený",
+    "save": "Uložiť",
+    "tick": "Označiť komentár v {time} ako hotový"
+  },
+  "composer": {
+    "draw": "Kresliť",
+    "drawingCount": "Tvary v kresbe: {n}",
+    "label": "Tvoj komentár",
+    "pauseFirst": "Pozastav video, aby si mohol komentovať okamih.",
+    "pinned": "Tvoj komentár je pripnutý k tomuto okamihu.",
+    "send": "Komentovať"
+  },
+  "draw": {
+    "clear": "Vymazať",
+    "color": {
+      "blue": "Modrá",
+      "green": "Zelená",
+      "red": "Červená",
+      "white": "Biela",
+      "yellow": "Žltá"
+    },
+    "count": "{n} z {max} tvarov",
+    "full": "Kresba je plná.",
+    "tool": {
+      "arrow": "Šípka",
+      "ellipse": "Elipsa",
+      "pen": "Pero",
+      "rect": "Obdĺžnik"
+    },
+    "tools": "Nástroje na kreslenie",
+    "undo": "Späť",
+    "width": "Hrúbka čiary {n}"
+  },
+  "earlier": {
+    "hint": "Len na čítanie. Kliknite na komentár a uvidíte jeho moment a vyblednutú kresbu na zobrazenej verzii.",
+    "title": "Komentáre k V{v}: {count}, hotovo: {done}"
+  },
+  "replies": {
+    "editLabel": "Upraviť odpoveď",
+    "label": "Vaša odpoveď",
+    "placeholder": "Napíšte odpoveď",
+    "removeAsk": "Odstrániť túto odpoveď?",
+    "removed": "Odpoveď odstránená",
+    "reply": "Odpovedať",
+    "send": "Odoslať odpoveď",
+    "showEarlier": "Zobraziť staršie odpovede ({n})"
+  },
+  "former": "Bývalý člen tímu"
+}

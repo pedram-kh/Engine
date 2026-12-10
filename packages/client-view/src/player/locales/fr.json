@@ -1,0 +1,84 @@
+{
+  "player": {
+    "cannotPlay": "Ce navigateur ne peut pas lire ce clip. Télécharge-le pour le regarder.",
+    "back": "Un peu en arrière",
+    "download": "Télécharger",
+    "forward": "Un peu en avant",
+    "fullscreen": "Plein écran",
+    "marker": "Commentaire à {time}",
+    "noVersion": "Aucune version n'a encore été envoyée pour cette publicité.",
+    "pause": "Pause",
+    "play": "Lire",
+    "scrub": "Position dans la vidéo",
+    "speed": "Vitesse {speed}×"
+  },
+  "comments": {
+    "all": "Commentaires",
+    "cancel": "Annuler",
+    "doneByEditor": "Marqué comme fait par le monteur",
+    "drawing": "Dessin",
+    "edit": "Modifier",
+    "editLabel": "Modifier votre commentaire",
+    "edited": "(modifié)",
+    "editorTag": "Monteur",
+    "filter": "Afficher les commentaires",
+    "filters": {
+      "all": "Tous {n}",
+      "done": "Faits {n}",
+      "open": "Ouverts {n}"
+    },
+    "jump": "Aller à {time}",
+    "none": "Aucun commentaire sur cette version pour l'instant.",
+    "noneHere": "Aucun commentaire pour ce filtre.",
+    "remove": "Supprimer",
+    "removeAsk": "Supprimer ce commentaire ?",
+    "removeYes": "Supprimer",
+    "removed": "Commentaire supprimé",
+    "save": "Enregistrer",
+    "tick": "Marquer le commentaire à {time} comme fait"
+  },
+  "composer": {
+    "draw": "Dessiner",
+    "drawingCount": "Formes dans le dessin : {n}",
+    "label": "Votre commentaire",
+    "pauseFirst": "Mettez la vidéo en pause pour commenter un moment.",
+    "pinned": "Votre commentaire est épinglé à ce moment.",
+    "send": "Commenter"
+  },
+  "draw": {
+    "clear": "Effacer",
+    "color": {
+      "blue": "Bleu",
+      "green": "Vert",
+      "red": "Rouge",
+      "white": "Blanc",
+      "yellow": "Jaune"
+    },
+    "count": "{n} formes sur {max}",
+    "full": "Le dessin est plein.",
+    "tool": {
+      "arrow": "Flèche",
+      "ellipse": "Ellipse",
+      "pen": "Crayon",
+      "rect": "Rectangle"
+    },
+    "tools": "Outils de dessin",
+    "undo": "Annuler",
+    "width": "Épaisseur {n}"
+  },
+  "earlier": {
+    "hint": "Lecture seule. Cliquez sur l’un d’eux pour voir son moment, et son dessin estompé, sur la version affichée.",
+    "title": "Commentaires de la V{v} : {count}, {done} traités"
+  },
+  "replies": {
+    "editLabel": "Modifier votre réponse",
+    "label": "Votre réponse",
+    "placeholder": "Écrire une réponse",
+    "removeAsk": "Supprimer cette réponse ?",
+    "removed": "Réponse supprimée",
+    "reply": "Répondre",
+    "send": "Envoyer la réponse",
+    "showEarlier": "Afficher les réponses précédentes ({n})"
+  },
+  "former": "Un ancien membre de l'équipe"
+}

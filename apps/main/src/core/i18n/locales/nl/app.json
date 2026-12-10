@@ -3642,71 +3642,13 @@
           "toCurrent": "V{v} tonen"
         },
         "player": {
-          "download": "Downloaden",
-          "noVersion": "Voor deze ad is nog geen versie geüpload.",
-          "marker": "Opmerking op {time}",
-          "scrub": "Positie in de video",
-          "play": "Afspelen",
-          "pause": "Pauze",
-          "back": "Een stukje terug",
-          "forward": "Een stukje vooruit",
-          "speed": "Snelheid {speed}×",
-          "fullscreen": "Volledig scherm"
+          "noVersion": "Voor deze ad is nog geen versie geüpload."
         },
         "draw": {
-          "tools": "Tekengereedschap",
-          "tool": {
-            "pen": "Pen",
-            "arrow": "Pijl",
-            "rect": "Rechthoek",
-            "ellipse": "Ellips"
-          },
-          "color": {
-            "red": "Rood",
-            "yellow": "Geel",
-            "green": "Groen",
-            "blue": "Blauw",
-            "white": "Wit"
-          },
-          "width": "Lijndikte {n}",
-          "undo": "Ongedaan maken",
-          "clear": "Wissen",
-          "count": "{n} van {max} vormen",
-          "full": "De tekening is vol.",
           "phone": "Tekenen op het beeld werkt op een computer. Hier kun je kijken, reageren en beslissen."
         },
-        "composer": {
-          "pinned": "Je opmerking is vastgezet op dit moment.",
-          "pauseFirst": "Pauzeer de video om op een moment te reageren.",
-          "label": "Je opmerking",
-          "draw": "Tekenen",
-          "drawingCount": "Vormen in de tekening: {n}",
-          "send": "Plaatsen"
-        },
         "comments": {
-          "all": "Opmerkingen",
-          "filter": "Opmerkingen tonen",
-          "filters": {
-            "all": "Alle {n}",
-            "open": "Open {n}",
-            "done": "Klaar {n}"
-          },
-          "none": "Nog geen opmerkingen bij deze versie.",
-          "noneHere": "Geen opmerkingen voor dit filter.",
-          "tick": "Opmerking op {time} als klaar markeren",
-          "doneByEditor": "Door de editor als klaar gemarkeerd",
-          "jump": "Naar {time}",
-          "editorTag": "Editor",
-          "drawing": "Tekening",
-          "removed": "Opmerking verwijderd",
-          "editLabel": "Je opmerking bewerken",
-          "save": "Opslaan",
-          "cancel": "Annuleren",
-          "edited": "(bewerkt)",
-          "edit": "Bewerken",
-          "remove": "Verwijderen",
-          "removeAsk": "Deze opmerking verwijderen?",
-          "removeYes": "Verwijderen"
+          "cancel": "Annuleren"
         },
         "decision": {
           "title": "Jouw beslissing over deze ad",
@@ -3761,19 +3703,9 @@
           }
         },
         "replies": {
-          "reply": "Beantwoorden",
-          "label": "Je antwoord",
-          "placeholder": "Schrijf een antwoord",
-          "send": "Antwoord versturen",
-          "showEarlier": "Eerdere antwoorden tonen ({n})",
-          "removed": "Antwoord verwijderd",
-          "removeAsk": "Dit antwoord verwijderen?",
-          "editLabel": "Je antwoord bewerken",
           "closed": "Antwoorden zijn gesloten: er is een nieuwere versie van deze ad geüpload."
         },
         "earlier": {
-          "title": "Opmerkingen bij V{v}: {count}, {done} gedaan",
-          "hint": "Alleen lezen. Klik op een opmerking om het moment, en de tekening vervaagd, op de getoonde versie te zien.",
           "ghost": "Tekening van V{v}"
         }
       },

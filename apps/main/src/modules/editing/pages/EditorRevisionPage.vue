@@ -32,10 +32,14 @@ import { editingApi } from '@/modules/editing/api/editing.api'
 import { editingErrorCode, editingErrorKey } from '@/modules/editing/editingErrors'
 import { AD_STATE_TONES, hookText } from '@/modules/editing/adView'
 import { formatDay, scriptLanguages } from '@/modules/editing/jobView'
-import CommentList from '@/modules/editing/review/CommentList.vue'
-import EarlierComments from '@/modules/editing/review/EarlierComments.vue'
-import ReviewPlayer from '@/modules/editing/review/ReviewPlayer.vue'
-import type { CommentFilter } from '@/modules/editing/review/reviewMath'
+import {
+  CommentList,
+  EarlierComments,
+  ReviewPlayer,
+  type CommentFilter,
+} from '@catalyst/client-view/player'
+import { agencyReviewPlayerApi } from '@/modules/editing/review/agencyReviewPlayerApi'
+import { useReviewPlayerStrings } from '@/modules/editing/review/useReviewPlayerStrings'
 import '@/modules/editing/editing.css'
 
 const { t, locale } = useI18n()
@@ -47,6 +51,11 @@ const agencyStore = useAgencyStore()
 
 const jobId = computed(() => String(route.params.jobUlid ?? ''))
 const agencyId = computed(() => agencyStore.currentAgencyId)
+/** The player's calls, the same `editingApi` calls as before the move (PL-8 Session A); the page shows the player only with an agency. */
+const playerApi = computed(() =>
+  agencyId.value === null ? null : agencyReviewPlayerApi(agencyId.value),
+)
+const playerStrings = useReviewPlayerStrings()
 
 const rev = ref<EditingRevisions | null>(null)
 const page = ref<EditingAdsPage | null>(null)
@@ -343,7 +352,7 @@ async function resubmit(): Promise<void> {
 }
 
 watch(jobId, () => void load())
-onMounted(() => void load())
+onMounted(() => void playerStrings.then(() => load()))
 </script>
 
 <template>
@@ -373,7 +382,7 @@ onMounted(() => void load())
       }}</v-btn>
     </div>
 
-    <template v-else-if="rev && page && agencyId">
+    <template v-else-if="rev && page && agencyId && playerApi">
       <nav class="rv__crumbs" :aria-label="t('app.editing.job.breadcrumb')">
         <router-link :to="{ name: 'editor.revisions' }">{{
           t('app.editing.nav.revisions')
@@ -529,7 +538,7 @@ onMounted(() => void load())
           </p>
           <ReviewPlayer
             ref="player"
-            :agency-id="agencyId"
+            :api="playerApi"
             :version="playerVersion"
             :comments="playerComments"
             :draw-mode="false"
@@ -597,7 +606,7 @@ onMounted(() => void load())
             :comments="shownComments"
             :active-id="activeId"
             :busy-id="busyId"
-            :agency-id="agencyId"
+            :api="playerApi"
             @jump="jump"
             @tick="tick"
             @edit="edit"
@@ -606,7 +615,7 @@ onMounted(() => void load())
             @error="(key: string) => (opError = t(key))"
           />
           <EarlierComments
-            :agency-id="agencyId"
+            :api="playerApi"
             :version="earlierVersion"
             :active-id="activeId"
             @jump="jumpEarlier"

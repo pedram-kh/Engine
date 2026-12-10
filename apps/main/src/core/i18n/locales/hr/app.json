@@ -3642,71 +3642,13 @@
           "toCurrent": "Prikaži V{v}"
         },
         "player": {
-          "download": "Preuzmi",
-          "noVersion": "Za ovaj oglas još nije učitana nijedna verzija.",
-          "marker": "Komentar na {time}",
-          "scrub": "Položaj u videu",
-          "play": "Reproduciraj",
-          "pause": "Pauza",
-          "back": "Malo natrag",
-          "forward": "Malo naprijed",
-          "speed": "Brzina {speed}×",
-          "fullscreen": "Cijeli zaslon"
+          "noVersion": "Za ovaj oglas još nije učitana nijedna verzija."
         },
         "draw": {
-          "tools": "Alati za crtanje",
-          "tool": {
-            "pen": "Olovka",
-            "arrow": "Strelica",
-            "rect": "Pravokutnik",
-            "ellipse": "Elipsa"
-          },
-          "color": {
-            "red": "Crvena",
-            "yellow": "Žuta",
-            "green": "Zelena",
-            "blue": "Plava",
-            "white": "Bijela"
-          },
-          "width": "Debljina linije {n}",
-          "undo": "Poništi",
-          "clear": "Očisti",
-          "count": "{n} od {max} oblika",
-          "full": "Crtež je pun.",
           "phone": "Crtanje po slici radi na računalu. Ovdje možete gledati, komentirati i odlučivati."
         },
-        "composer": {
-          "pinned": "Vaš komentar je prikvačen uz ovaj trenutak.",
-          "pauseFirst": "Pauzirajte video da biste komentirali trenutak.",
-          "label": "Vaš komentar",
-          "draw": "Crtaj",
-          "drawingCount": "Oblici na crtežu: {n}",
-          "send": "Komentiraj"
-        },
         "comments": {
-          "all": "Komentari",
-          "filter": "Prikaži komentare",
-          "filters": {
-            "all": "Svi {n}",
-            "open": "Otvoreni {n}",
-            "done": "Gotovi {n}"
-          },
-          "none": "Još nema komentara na ovoj verziji.",
-          "noneHere": "Nijedan komentar ne odgovara ovom filtru.",
-          "tick": "Označi komentar na {time} kao gotov",
-          "doneByEditor": "Montažer je označio kao gotovo",
-          "jump": "Idi na {time}",
-          "editorTag": "Montažer",
-          "drawing": "Crtež",
-          "removed": "Komentar uklonjen",
-          "editLabel": "Uredi svoj komentar",
-          "save": "Spremi",
-          "cancel": "Odustani",
-          "edited": "(uređeno)",
-          "edit": "Uredi",
-          "remove": "Ukloni",
-          "removeAsk": "Ukloniti ovaj komentar?",
-          "removeYes": "Ukloni"
+          "cancel": "Odustani"
         },
         "decision": {
           "title": "Vaša odluka o ovom oglasu",
@@ -3761,19 +3703,9 @@
           }
         },
         "replies": {
-          "reply": "Odgovori",
-          "label": "Tvoj odgovor",
-          "placeholder": "Napiši odgovor",
-          "send": "Pošalji odgovor",
-          "showEarlier": "Prikaži ranije odgovore ({n})",
-          "removed": "Odgovor uklonjen",
-          "removeAsk": "Ukloniti ovaj odgovor?",
-          "editLabel": "Uredi odgovor",
           "closed": "Odgovori su zatvoreni: učitana je novija verzija ovog oglasa."
         },
         "earlier": {
-          "title": "Komentari na V{v}: {count}, riješeno {done}",
-          "hint": "Samo za čitanje. Klikni na komentar da vidiš njegov trenutak i izblijedjeli crtež na prikazanoj verziji.",
           "ghost": "Crtež iz V{v}"
         }
       },

@@ -1,0 +1,84 @@
+{
+  "player": {
+    "cannotPlay": "Ta przeglądarka nie może odtworzyć tego klipu. Pobierz go, aby obejrzeć.",
+    "back": "Trochę wstecz",
+    "download": "Pobierz",
+    "forward": "Trochę do przodu",
+    "fullscreen": "Pełny ekran",
+    "marker": "Komentarz w {time}",
+    "noVersion": "Dla tej reklamy nie przesłano jeszcze żadnej wersji.",
+    "pause": "Pauza",
+    "play": "Odtwórz",
+    "scrub": "Pozycja w filmie",
+    "speed": "Prędkość {speed}×"
+  },
+  "comments": {
+    "all": "Komentarze",
+    "cancel": "Anuluj",
+    "doneByEditor": "Oznaczony przez montażystę jako zrobiony",
+    "drawing": "Rysunek",
+    "edit": "Edytuj",
+    "editLabel": "Edytuj swój komentarz",
+    "edited": "(edytowano)",
+    "editorTag": "Montażysta",
+    "filter": "Pokaż komentarze",
+    "filters": {
+      "all": "Wszystkie {n}",
+      "done": "Zrobione {n}",
+      "open": "Otwarte {n}"
+    },
+    "jump": "Przejdź do {time}",
+    "none": "Brak komentarzy do tej wersji.",
+    "noneHere": "Żaden komentarz nie pasuje do tego filtra.",
+    "remove": "Usuń",
+    "removeAsk": "Usunąć ten komentarz?",
+    "removeYes": "Usuń",
+    "removed": "Komentarz usunięty",
+    "save": "Zapisz",
+    "tick": "Oznacz komentarz w {time} jako zrobiony"
+  },
+  "composer": {
+    "draw": "Rysuj",
+    "drawingCount": "Kształty na rysunku: {n}",
+    "label": "Twój komentarz",
+    "pauseFirst": "Zatrzymaj film, aby skomentować konkretną chwilę.",
+    "pinned": "Twój komentarz jest przypięty do tej chwili.",
+    "send": "Skomentuj"
+  },
+  "draw": {
+    "clear": "Wyczyść",
+    "color": {
+      "blue": "Niebieski",
+      "green": "Zielony",
+      "red": "Czerwony",
+      "white": "Biały",
+      "yellow": "Żółty"
+    },
+    "count": "{n} z {max} kształtów",
+    "full": "Rysunek jest pełny.",
+    "tool": {
+      "arrow": "Strzałka",
+      "ellipse": "Elipsa",
+      "pen": "Pióro",
+      "rect": "Prostokąt"
+    },
+    "tools": "Narzędzia rysowania",
+    "undo": "Cofnij",
+    "width": "Grubość linii {n}"
+  },
+  "earlier": {
+    "hint": "Tylko do odczytu. Kliknij komentarz, aby zobaczyć jego moment i bladą wersję rysunku na pokazanej wersji.",
+    "title": "Komentarze do V{v}: {count}, zrobione: {done}"
+  },
+  "replies": {
+    "editLabel": "Edytuj swoją odpowiedź",
+    "label": "Twoja odpowiedź",
+    "placeholder": "Napisz odpowiedź",
+    "removeAsk": "Usunąć tę odpowiedź?",
+    "removed": "Odpowiedź usunięta",
+    "reply": "Odpowiedz",
+    "send": "Wyślij odpowiedź",
+    "showEarlier": "Pokaż wcześniejsze odpowiedzi ({n})"
+  },
+  "former": "Były członek zespołu"
+}

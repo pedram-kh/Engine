@@ -14,12 +14,11 @@ import {
   type EditingReply,
 } from '@catalyst/api-client'
 
-import { editingApi } from '@/modules/editing/api/editing.api'
-import { editingErrorKey } from '@/modules/editing/editingErrors'
-import { initials } from '@/modules/editing/review/reviewMath'
+import type { ReviewPlayerApi } from './api'
+import { initials } from './reviewMath'
 
 const props = defineProps<{
-  agencyId: string | null
+  api: ReviewPlayerApi | null
   comment: EditingComment
   readonly?: boolean
 }>()
@@ -57,10 +56,11 @@ function withReplies(next: EditingReply[]): void {
 
 async function send(): Promise<void> {
   const body = draft.value.trim()
-  if (props.agencyId === null || body === '' || body.length > EDITING_COMMENT_LIMITS.length) return
+  const api = props.api
+  if (api === null || body === '' || body.length > EDITING_COMMENT_LIMITS.length) return
   busy.value = true
   try {
-    const made = await editingApi.addReply(props.agencyId, props.comment.id, {
+    const made = await api.addReply(props.comment.id, {
       body,
       request_id: newRequestId(),
     })
@@ -70,7 +70,7 @@ async function send(): Promise<void> {
     draft.value = ''
     writing.value = false
   } catch (e) {
-    emit('error', editingErrorKey(e))
+    emit('error', api.errorKey(e))
   } finally {
     busy.value = false
   }
@@ -83,25 +83,27 @@ function startEdit(r: EditingReply): void {
 
 async function saveEdit(r: EditingReply): Promise<void> {
   const body = editDraft.value.trim()
-  if (props.agencyId === null || body === '' || body.length > EDITING_COMMENT_LIMITS.length) return
+  const api = props.api
+  if (api === null || body === '' || body.length > EDITING_COMMENT_LIMITS.length) return
   busy.value = true
   try {
-    const next = await editingApi.editReply(props.agencyId, r.id, body)
+    const next = await api.editReply(r.id, body)
     withReplies(replies.value.map((x) => (x.id === r.id ? next : x)))
     editing.value = null
   } catch (e) {
-    emit('error', editingErrorKey(e))
+    emit('error', api.errorKey(e))
   } finally {
     busy.value = false
   }
 }
 
 async function remove(r: EditingReply): Promise<void> {
-  if (props.agencyId === null) return
+  const api = props.api
+  if (api === null) return
   confirmRemove.value = null
   busy.value = true
   try {
-    await editingApi.removeComment(props.agencyId, r.id)
+    await api.removeComment(r.id)
     withReplies(
       replies.value.map((x) =>
         x.id === r.id
@@ -110,14 +112,14 @@ async function remove(r: EditingReply): Promise<void> {
       ),
     )
   } catch (e) {
-    emit('error', editingErrorKey(e))
+    emit('error', api.errorKey(e))
   } finally {
     busy.value = false
   }
 }
 
 function author(r: EditingReply): string {
-  return r.author?.name ?? t('app.editing.thread.former')
+  return r.author?.name ?? t('cv.player.former')
 }
 </script>
 
@@ -135,7 +137,7 @@ function author(r: EditingReply): string {
           :data-test="`review-replies-more-${comment.id}`"
           @click="expanded = true"
         >
-          {{ t('app.editing.review.replies.showEarlier', { n: hidden }) }}
+          {{ t('cv.player.replies.showEarlier', { n: hidden }) }}
         </button>
       </li>
       <li
@@ -150,11 +152,11 @@ function author(r: EditingReply): string {
           }}</span>
           <span class="reply-thread__author">{{ author(r) }}</span>
           <span v-if="r.author?.is_editor" class="reply-thread__tag">{{
-            t('app.editing.review.comments.editorTag')
+            t('cv.player.comments.editorTag')
           }}</span>
         </div>
         <p v-if="r.removed" class="reply-thread__body reply-thread__body--removed">
-          {{ t('app.editing.review.replies.removed') }}
+          {{ t('cv.player.replies.removed') }}
         </p>
         <template v-else-if="editing === r.id">
           <v-textarea
@@ -166,7 +168,7 @@ function author(r: EditingReply): string {
             hide-details="auto"
             :counter="EDITING_COMMENT_LIMITS.length"
             :maxlength="EDITING_COMMENT_LIMITS.length"
-            :label="t('app.editing.review.replies.editLabel')"
+            :label="t('cv.player.replies.editLabel')"
             :data-test="`review-reply-edit-input-${r.id}`"
           />
           <div class="reply-thread__actions">
@@ -179,17 +181,17 @@ function author(r: EditingReply): string {
               :data-test="`review-reply-save-${r.id}`"
               @click="saveEdit(r)"
             >
-              {{ t('app.editing.review.comments.save') }}
+              {{ t('cv.player.comments.save') }}
             </v-btn>
             <v-btn size="small" variant="text" class="text-none" @click="editing = null">
-              {{ t('app.editing.review.comments.cancel') }}
+              {{ t('cv.player.comments.cancel') }}
             </v-btn>
           </div>
         </template>
         <p v-else class="reply-thread__body" :data-test="`review-reply-body-${r.id}`">
           {{ r.body }}
           <span v-if="r.edited_at" class="reply-thread__edited">{{
-            t('app.editing.review.comments.edited')
+            t('cv.player.comments.edited')
           }}</span>
         </p>
         <div
@@ -203,7 +205,7 @@ function author(r: EditingReply): string {
             :data-test="`review-reply-edit-${r.id}`"
             @click="startEdit(r)"
           >
-            {{ t('app.editing.review.comments.edit') }}
+            {{ t('cv.player.comments.edit') }}
           </button>
           <template v-if="r.can.remove">
             <button
@@ -213,20 +215,20 @@ function author(r: EditingReply): string {
               :data-test="`review-reply-remove-${r.id}`"
               @click="confirmRemove = r.id"
             >
-              {{ t('app.editing.review.comments.remove') }}
+              {{ t('cv.player.comments.remove') }}
             </button>
             <span v-else class="reply-thread__confirm">
-              {{ t('app.editing.review.replies.removeAsk') }}
+              {{ t('cv.player.replies.removeAsk') }}
               <button
                 type="button"
                 class="reply-thread__link reply-thread__link--danger"
                 :data-test="`review-reply-remove-yes-${r.id}`"
                 @click="remove(r)"
               >
-                {{ t('app.editing.review.comments.removeYes') }}
+                {{ t('cv.player.comments.removeYes') }}
               </button>
               <button type="button" class="reply-thread__link" @click="confirmRemove = null">
-                {{ t('app.editing.review.comments.cancel') }}
+                {{ t('cv.player.comments.cancel') }}
               </button>
             </span>
           </template>
@@ -246,8 +248,8 @@ function author(r: EditingReply): string {
           autofocus
           :counter="EDITING_COMMENT_LIMITS.length"
           :maxlength="EDITING_COMMENT_LIMITS.length"
-          :label="t('app.editing.review.replies.label')"
-          :placeholder="t('app.editing.review.replies.placeholder')"
+          :label="t('cv.player.replies.label')"
+          :placeholder="t('cv.player.replies.placeholder')"
           :data-test="`review-reply-input-${comment.id}`"
         />
         <div class="reply-thread__actions">
@@ -261,7 +263,7 @@ function author(r: EditingReply): string {
             :data-test="`review-reply-send-${comment.id}`"
             @click="send"
           >
-            {{ t('app.editing.review.replies.send') }}
+            {{ t('cv.player.replies.send') }}
           </v-btn>
           <v-btn
             size="small"
@@ -269,7 +271,7 @@ function author(r: EditingReply): string {
             class="text-none"
             @click="((writing = false), (draft = ''))"
           >
-            {{ t('app.editing.review.comments.cancel') }}
+            {{ t('cv.player.comments.cancel') }}
           </v-btn>
         </div>
       </div>
@@ -280,7 +282,7 @@ function author(r: EditingReply): string {
         :data-test="`review-reply-open-${comment.id}`"
         @click="writing = true"
       >
-        <v-icon icon="mdi-reply-outline" size="14" /> {{ t('app.editing.review.replies.reply') }}
+        <v-icon icon="mdi-reply-outline" size="14" /> {{ t('cv.player.replies.reply') }}
       </button>
     </template>
   </div>

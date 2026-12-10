@@ -17,7 +17,7 @@ import {
   thinPen,
   toDrawing,
   toPicture,
-} from './reviewMath'
+} from '../../src/player/reviewMath'
 
 function comment(over: Partial<EditingComment>): EditingComment {
   return {

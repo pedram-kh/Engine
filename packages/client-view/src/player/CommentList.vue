@@ -13,20 +13,16 @@ import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { EDITING_COMMENT_LIMITS, type EditingComment } from '@catalyst/api-client'
 
-import ReplyThread from '@/modules/editing/review/ReplyThread.vue'
-import {
-  commentsShown,
-  formatTimecode,
-  initials,
-  type CommentFilter,
-} from '@/modules/editing/review/reviewMath'
+import type { ReviewPlayerApi } from './api'
+import ReplyThread from './ReplyThread.vue'
+import { commentsShown, formatTimecode, initials, type CommentFilter } from './reviewMath'
 
 const props = defineProps<{
   comments: readonly EditingComment[]
   activeId: string | null
   busyId: string | null
   /** For the replies' own calls. Absent: the replies are shown read only. */
-  agencyId?: string | null
+  api?: ReviewPlayerApi | null
   readonly?: boolean
   /** The prefix of every `data-test` (two lists can be on one page). */
   testPrefix?: string
@@ -72,7 +68,7 @@ function saveEdit(c: EditingComment): void {
 }
 
 function author(c: EditingComment): string {
-  return c.author?.name ?? t('app.editing.thread.former')
+  return c.author?.name ?? t('cv.player.former')
 }
 
 /**
@@ -90,12 +86,8 @@ function onItemClick(e: MouseEvent, c: EditingComment): void {
 <template>
   <div class="comment-list" :data-test="`${p}-comments`">
     <div v-if="bare !== true" class="comment-list__head">
-      <span class="comment-list__title">{{ t('app.editing.review.comments.all') }}</span>
-      <div
-        class="comment-list__filter"
-        role="group"
-        :aria-label="t('app.editing.review.comments.filter')"
-      >
+      <span class="comment-list__title">{{ t('cv.player.comments.all') }}</span>
+      <div class="comment-list__filter" role="group" :aria-label="t('cv.player.comments.filter')">
         <button
           v-for="f in ['all', 'open', 'done'] as const"
           :key="f"
@@ -106,17 +98,13 @@ function onItemClick(e: MouseEvent, c: EditingComment): void {
           :data-test="`review-filter-${f}`"
           @click="filter = f"
         >
-          {{ t(`app.editing.review.comments.filters.${f}`, { n: counts[f] }) }}
+          {{ t(`cv.player.comments.filters.${f}`, { n: counts[f] }) }}
         </button>
       </div>
     </div>
 
     <p v-if="shown.length === 0" class="comment-list__empty" data-test="review-comments-empty">
-      {{
-        comments.length === 0
-          ? t('app.editing.review.comments.none')
-          : t('app.editing.review.comments.noneHere')
-      }}
+      {{ comments.length === 0 ? t('cv.player.comments.none') : t('cv.player.comments.noneHere') }}
     </p>
 
     <article
@@ -138,14 +126,14 @@ function onItemClick(e: MouseEvent, c: EditingComment): void {
           density="compact"
           color="primary"
           :disabled="busyId === c.id"
-          :aria-label="t('app.editing.review.comments.tick', { time: formatTimecode(c.at_ms) })"
+          :aria-label="t('cv.player.comments.tick', { time: formatTimecode(c.at_ms) })"
           :data-test="`review-tick-${c.id}`"
           @update:model-value="(v: boolean | null) => emit('tick', c, v === true)"
         />
         <span
           v-else-if="c.done"
           class="comment-list__done"
-          :title="t('app.editing.review.comments.doneByEditor')"
+          :title="t('cv.player.comments.doneByEditor')"
           :data-test="`review-done-${c.id}`"
         >
           <v-icon icon="mdi-check" size="14" />
@@ -153,7 +141,7 @@ function onItemClick(e: MouseEvent, c: EditingComment): void {
         <button
           type="button"
           class="comment-list__time"
-          :aria-label="t('app.editing.review.comments.jump', { time: formatTimecode(c.at_ms) })"
+          :aria-label="t('cv.player.comments.jump', { time: formatTimecode(c.at_ms) })"
           :data-test="`review-comment-time-${c.id}`"
           @click="emit('jump', c)"
         >
@@ -164,19 +152,19 @@ function onItemClick(e: MouseEvent, c: EditingComment): void {
           author(c)
         }}</span>
         <span v-if="c.author?.is_editor" class="comment-list__tag">{{
-          t('app.editing.review.comments.editorTag')
+          t('cv.player.comments.editorTag')
         }}</span>
         <span
           v-if="c.drawing !== null && !c.removed"
           class="comment-list__drawing"
           :data-test="`review-comment-drawing-${c.id}`"
         >
-          <v-icon icon="mdi-draw" size="12" /> {{ t('app.editing.review.comments.drawing') }}
+          <v-icon icon="mdi-draw" size="12" /> {{ t('cv.player.comments.drawing') }}
         </span>
       </div>
 
       <p v-if="c.removed" class="comment-list__body comment-list__body--removed">
-        {{ t('app.editing.review.comments.removed') }}
+        {{ t('cv.player.comments.removed') }}
       </p>
       <template v-else-if="editing === c.id">
         <v-textarea
@@ -188,7 +176,7 @@ function onItemClick(e: MouseEvent, c: EditingComment): void {
           hide-details="auto"
           :counter="EDITING_COMMENT_LIMITS.length"
           :maxlength="EDITING_COMMENT_LIMITS.length"
-          :label="t('app.editing.review.comments.editLabel')"
+          :label="t('cv.player.comments.editLabel')"
           :data-test="`review-comment-edit-input-${c.id}`"
         />
         <div class="comment-list__actions">
@@ -201,17 +189,17 @@ function onItemClick(e: MouseEvent, c: EditingComment): void {
             :data-test="`review-comment-save-${c.id}`"
             @click="saveEdit(c)"
           >
-            {{ t('app.editing.review.comments.save') }}
+            {{ t('cv.player.comments.save') }}
           </v-btn>
           <v-btn size="small" variant="text" class="text-none" @click="editing = null">
-            {{ t('app.editing.review.comments.cancel') }}
+            {{ t('cv.player.comments.cancel') }}
           </v-btn>
         </div>
       </template>
       <p v-else class="comment-list__body" :data-test="`review-comment-body-${c.id}`">
         {{ c.body }}
         <span v-if="c.edited_at" class="comment-list__edited">{{
-          t('app.editing.review.comments.edited')
+          t('cv.player.comments.edited')
         }}</span>
       </p>
 
@@ -226,7 +214,7 @@ function onItemClick(e: MouseEvent, c: EditingComment): void {
           :data-test="`review-comment-edit-${c.id}`"
           @click="startEdit(c)"
         >
-          {{ t('app.editing.review.comments.edit') }}
+          {{ t('cv.player.comments.edit') }}
         </button>
         <template v-if="c.can.remove">
           <button
@@ -236,29 +224,29 @@ function onItemClick(e: MouseEvent, c: EditingComment): void {
             :data-test="`review-comment-remove-${c.id}`"
             @click="confirmRemove = c.id"
           >
-            {{ t('app.editing.review.comments.remove') }}
+            {{ t('cv.player.comments.remove') }}
           </button>
           <span v-else class="comment-list__confirm">
-            {{ t('app.editing.review.comments.removeAsk') }}
+            {{ t('cv.player.comments.removeAsk') }}
             <button
               type="button"
               class="comment-list__link comment-list__link--danger"
               :data-test="`review-comment-remove-yes-${c.id}`"
               @click="((confirmRemove = null), emit('remove', c))"
             >
-              {{ t('app.editing.review.comments.removeYes') }}
+              {{ t('cv.player.comments.removeYes') }}
             </button>
             <button type="button" class="comment-list__link" @click="confirmRemove = null">
-              {{ t('app.editing.review.comments.cancel') }}
+              {{ t('cv.player.comments.cancel') }}
             </button>
           </span>
         </template>
       </div>
 
       <ReplyThread
-        :agency-id="agencyId ?? null"
+        :api="api ?? null"
         :comment="c"
-        :readonly="locked || agencyId == null"
+        :readonly="locked || api == null"
         @update="(next: EditingComment) => emit('update', next)"
         @error="(key: string) => emit('error', key)"
       />

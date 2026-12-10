@@ -23,12 +23,21 @@ describe('the client-view package', () => {
       expect(readFileSync(f, 'utf8'), f).not.toMatch(/v-html|innerHTML|insertAdjacentHTML/)
   })
 
-  it('imports only vue, vue-i18n and its own files', () => {
+  // PL-8 Session A (RQ10): the review player (src/player) reads the shared editing types and limits from @catalyst/api-client, the
+  // package every app already shares; still nothing from an app.
+  it('imports only vue, vue-i18n, @catalyst/api-client and its own files', () => {
     const bad: string[] = []
     for (const f of files)
       for (const m of readFileSync(f, 'utf8').matchAll(/from\s+'([^']+)'/g)) {
         const from = m[1] ?? ''
-        if (!(from.startsWith('.') || from === 'vue' || from === 'vue-i18n'))
+        if (
+          !(
+            from.startsWith('.') ||
+            from === 'vue' ||
+            from === 'vue-i18n' ||
+            from === '@catalyst/api-client'
+          )
+        )
           bad.push(`${path.relative(SRC, f)}: ${from}`)
       }
     expect(bad).toEqual([])

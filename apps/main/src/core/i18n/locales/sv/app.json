@@ -3642,71 +3642,13 @@
           "toCurrent": "Visa V{v}"
         },
         "player": {
-          "download": "Ladda ner",
-          "noVersion": "Ingen version har laddats upp för den här annonsen än.",
-          "marker": "Kommentar vid {time}",
-          "scrub": "Position i videon",
-          "play": "Spela",
-          "pause": "Pausa",
-          "back": "Lite bakåt",
-          "forward": "Lite framåt",
-          "speed": "Hastighet {speed}×",
-          "fullscreen": "Helskärm"
+          "noVersion": "Ingen version har laddats upp för den här annonsen än."
         },
         "draw": {
-          "tools": "Ritverktyg",
-          "tool": {
-            "pen": "Penna",
-            "arrow": "Pil",
-            "rect": "Rektangel",
-            "ellipse": "Ellips"
-          },
-          "color": {
-            "red": "Röd",
-            "yellow": "Gul",
-            "green": "Grön",
-            "blue": "Blå",
-            "white": "Vit"
-          },
-          "width": "Linjebredd {n}",
-          "undo": "Ångra",
-          "clear": "Rensa",
-          "count": "{n} av {max} former",
-          "full": "Ritningen är full.",
           "phone": "Att rita på bilden fungerar på en dator. Här kan du titta, kommentera och besluta."
         },
-        "composer": {
-          "pinned": "Din kommentar är fäst vid det här ögonblicket.",
-          "pauseFirst": "Pausa videon för att kommentera ett ögonblick.",
-          "label": "Din kommentar",
-          "draw": "Rita",
-          "drawingCount": "Former i teckningen: {n}",
-          "send": "Kommentera"
-        },
         "comments": {
-          "all": "Kommentarer",
-          "filter": "Visa kommentarer",
-          "filters": {
-            "all": "Alla {n}",
-            "open": "Öppna {n}",
-            "done": "Klara {n}"
-          },
-          "none": "Inga kommentarer på den här versionen än.",
-          "noneHere": "Inga kommentarer matchar filtret.",
-          "tick": "Markera kommentaren vid {time} som klar",
-          "doneByEditor": "Markerad som klar av redigeraren",
-          "jump": "Gå till {time}",
-          "editorTag": "Redigerare",
-          "drawing": "Ritning",
-          "removed": "Kommentar borttagen",
-          "editLabel": "Redigera din kommentar",
-          "save": "Spara",
-          "cancel": "Avbryt",
-          "edited": "(redigerad)",
-          "edit": "Redigera",
-          "remove": "Ta bort",
-          "removeAsk": "Ta bort den här kommentaren?",
-          "removeYes": "Ta bort"
+          "cancel": "Avbryt"
         },
         "decision": {
           "title": "Ditt beslut om den här annonsen",
@@ -3761,19 +3703,9 @@
           }
         },
         "replies": {
-          "reply": "Svara",
-          "label": "Ditt svar",
-          "placeholder": "Skriv ett svar",
-          "send": "Skicka svar",
-          "showEarlier": "Visa tidigare svar ({n})",
-          "removed": "Svar borttaget",
-          "removeAsk": "Ta bort det här svaret?",
-          "editLabel": "Redigera ditt svar",
           "closed": "Svar är stängda: en nyare version av den här annonsen har laddats upp."
         },
         "earlier": {
-          "title": "Kommentarer till V{v}: {count}, {done} klara",
-          "hint": "Endast läsning. Klicka på en för att se dess ögonblick, och teckningen blekt, på den visade versionen.",
           "ghost": "Teckning från V{v}"
         }
       },

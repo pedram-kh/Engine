@@ -1,0 +1,84 @@
+{
+  "player": {
+    "cannotPlay": "Dieser Browser kann diesen Clip nicht abspielen. Lade ihn herunter, um ihn anzusehen.",
+    "back": "Ein Stück zurück",
+    "download": "Herunterladen",
+    "forward": "Ein Stück vor",
+    "fullscreen": "Vollbild",
+    "marker": "Kommentar bei {time}",
+    "noVersion": "Für diese Ad wurde noch keine Version hochgeladen.",
+    "pause": "Pause",
+    "play": "Abspielen",
+    "scrub": "Position im Video",
+    "speed": "Tempo {speed}×"
+  },
+  "comments": {
+    "all": "Kommentare",
+    "cancel": "Abbrechen",
+    "doneByEditor": "Vom Editor als erledigt markiert",
+    "drawing": "Zeichnung",
+    "edit": "Bearbeiten",
+    "editLabel": "Deinen Kommentar bearbeiten",
+    "edited": "(bearbeitet)",
+    "editorTag": "Editor",
+    "filter": "Kommentare zeigen",
+    "filters": {
+      "all": "Alle {n}",
+      "done": "Erledigt {n}",
+      "open": "Offen {n}"
+    },
+    "jump": "Zu {time} springen",
+    "none": "Noch keine Kommentare zu dieser Version.",
+    "noneHere": "Keine Kommentare für diesen Filter.",
+    "remove": "Entfernen",
+    "removeAsk": "Diesen Kommentar entfernen?",
+    "removeYes": "Entfernen",
+    "removed": "Kommentar entfernt",
+    "save": "Speichern",
+    "tick": "Kommentar bei {time} als erledigt markieren"
+  },
+  "composer": {
+    "draw": "Zeichnen",
+    "drawingCount": "Formen in der Zeichnung: {n}",
+    "label": "Dein Kommentar",
+    "pauseFirst": "Halte das Video an, um einen Moment zu kommentieren.",
+    "pinned": "Dein Kommentar ist an diesen Moment geheftet.",
+    "send": "Kommentieren"
+  },
+  "draw": {
+    "clear": "Leeren",
+    "color": {
+      "blue": "Blau",
+      "green": "Grün",
+      "red": "Rot",
+      "white": "Weiß",
+      "yellow": "Gelb"
+    },
+    "count": "{n} von {max} Formen",
+    "full": "Die Zeichnung ist voll.",
+    "tool": {
+      "arrow": "Pfeil",
+      "ellipse": "Ellipse",
+      "pen": "Stift",
+      "rect": "Rechteck"
+    },
+    "tools": "Zeichenwerkzeuge",
+    "undo": "Rückgängig",
+    "width": "Linienstärke {n}"
+  },
+  "earlier": {
+    "hint": "Nur lesen. Klicke auf einen, um seinen Moment und die Zeichnung blass auf der gezeigten Version zu sehen.",
+    "title": "Kommentare zu V{v}: {count}, {done} erledigt"
+  },
+  "replies": {
+    "editLabel": "Deine Antwort bearbeiten",
+    "label": "Deine Antwort",
+    "placeholder": "Antwort schreiben",
+    "removeAsk": "Diese Antwort entfernen?",
+    "removed": "Antwort entfernt",
+    "reply": "Antworten",
+    "send": "Antwort senden",
+    "showEarlier": "Frühere Antworten anzeigen ({n})"
+  },
+  "former": "Ein ehemaliges Teammitglied"
+}

@@ -1,0 +1,84 @@
+{
+  "player": {
+    "cannotPlay": "Ta brskalnik ne more predvajati tega posnetka. Prenesite ga za ogled.",
+    "back": "Malo nazaj",
+    "download": "Prenesi",
+    "forward": "Malo naprej",
+    "fullscreen": "Celozaslonski način",
+    "marker": "Komentar pri {time}",
+    "noVersion": "Za ta oglas še ni naložena nobena različica.",
+    "pause": "Premor",
+    "play": "Predvajaj",
+    "scrub": "Položaj v videu",
+    "speed": "Hitrost {speed}×"
+  },
+  "comments": {
+    "all": "Komentarji",
+    "cancel": "Prekliči",
+    "doneByEditor": "Urejevalec je označil kot opravljeno",
+    "drawing": "Risba",
+    "edit": "Uredi",
+    "editLabel": "Uredi svoj komentar",
+    "edited": "(urejeno)",
+    "editorTag": "Urejevalec",
+    "filter": "Prikaži komentarje",
+    "filters": {
+      "all": "Vsi {n}",
+      "done": "Opravljeni {n}",
+      "open": "Odprti {n}"
+    },
+    "jump": "Pojdi na {time}",
+    "none": "Pri tej različici še ni komentarjev.",
+    "noneHere": "Noben komentar ne ustreza temu filtru.",
+    "remove": "Odstrani",
+    "removeAsk": "Odstranim ta komentar?",
+    "removeYes": "Odstrani",
+    "removed": "Komentar odstranjen",
+    "save": "Shrani",
+    "tick": "Označi komentar pri {time} kot opravljen"
+  },
+  "composer": {
+    "draw": "Riši",
+    "drawingCount": "Oblike na risbi: {n}",
+    "label": "Vaš komentar",
+    "pauseFirst": "Ustavite video, da komentirate trenutek.",
+    "pinned": "Vaš komentar je pripet na ta trenutek.",
+    "send": "Komentiraj"
+  },
+  "draw": {
+    "clear": "Počisti",
+    "color": {
+      "blue": "Modra",
+      "green": "Zelena",
+      "red": "Rdeča",
+      "white": "Bela",
+      "yellow": "Rumena"
+    },
+    "count": "{n} od {max} oblik",
+    "full": "Risba je polna.",
+    "tool": {
+      "arrow": "Puščica",
+      "ellipse": "Elipsa",
+      "pen": "Pero",
+      "rect": "Pravokotnik"
+    },
+    "tools": "Orodja za risanje",
+    "undo": "Razveljavi",
+    "width": "Debelina črte {n}"
+  },
+  "earlier": {
+    "hint": "Samo za branje. Klikni komentar, da vidiš njegov trenutek in zbledelo risbo na prikazani različici.",
+    "title": "Komentarji k V{v}: {count}, opravljeno {done}"
+  },
+  "replies": {
+    "editLabel": "Uredi odgovor",
+    "label": "Tvoj odgovor",
+    "placeholder": "Napiši odgovor",
+    "removeAsk": "Odstranim ta odgovor?",
+    "removed": "Odgovor odstranjen",
+    "reply": "Odgovori",
+    "send": "Pošlji odgovor",
+    "showEarlier": "Pokaži starejše odgovore ({n})"
+  },
+  "former": "Nekdanji član ekipe"
+}

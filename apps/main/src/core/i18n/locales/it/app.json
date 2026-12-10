@@ -3642,71 +3642,13 @@
           "toCurrent": "Mostra V{v}"
         },
         "player": {
-          "download": "Scarica",
-          "noVersion": "Per questo annuncio non è ancora stata caricata nessuna versione.",
-          "marker": "Commento a {time}",
-          "scrub": "Posizione nel video",
-          "play": "Riproduci",
-          "pause": "Pausa",
-          "back": "Un po' indietro",
-          "forward": "Un po' avanti",
-          "speed": "Velocità {speed}×",
-          "fullscreen": "Schermo intero"
+          "noVersion": "Per questo annuncio non è ancora stata caricata nessuna versione."
         },
         "draw": {
-          "tools": "Strumenti di disegno",
-          "tool": {
-            "pen": "Penna",
-            "arrow": "Freccia",
-            "rect": "Rettangolo",
-            "ellipse": "Ellisse"
-          },
-          "color": {
-            "red": "Rosso",
-            "yellow": "Giallo",
-            "green": "Verde",
-            "blue": "Blu",
-            "white": "Bianco"
-          },
-          "width": "Spessore {n}",
-          "undo": "Annulla",
-          "clear": "Cancella",
-          "count": "{n} forme su {max}",
-          "full": "Il disegno è pieno.",
           "phone": "Disegnare sull'immagine funziona su un computer. Qui puoi guardare, commentare e decidere."
         },
-        "composer": {
-          "pinned": "Il tuo commento è fissato a questo momento.",
-          "pauseFirst": "Metti in pausa il video per commentare un momento.",
-          "label": "Il tuo commento",
-          "draw": "Disegna",
-          "drawingCount": "Forme nel disegno: {n}",
-          "send": "Commenta"
-        },
         "comments": {
-          "all": "Commenti",
-          "filter": "Mostra i commenti",
-          "filters": {
-            "all": "Tutti {n}",
-            "open": "Aperti {n}",
-            "done": "Fatti {n}"
-          },
-          "none": "Ancora nessun commento su questa versione.",
-          "noneHere": "Nessun commento corrisponde a questo filtro.",
-          "tick": "Segna il commento a {time} come fatto",
-          "doneByEditor": "Segnato come fatto dal montatore",
-          "jump": "Vai a {time}",
-          "editorTag": "Montatore",
-          "drawing": "Disegno",
-          "removed": "Commento rimosso",
-          "editLabel": "Modifica il tuo commento",
-          "save": "Salva",
-          "cancel": "Annulla",
-          "edited": "(modificato)",
-          "edit": "Modifica",
-          "remove": "Rimuovi",
-          "removeAsk": "Rimuovere questo commento?",
-          "removeYes": "Rimuovi"
+          "cancel": "Annulla"
         },
         "decision": {
           "title": "La tua decisione su questo annuncio",
@@ -3761,19 +3703,9 @@
           }
         },
         "replies": {
-          "reply": "Rispondi",
-          "label": "La tua risposta",
-          "placeholder": "Scrivi una risposta",
-          "send": "Invia risposta",
-          "showEarlier": "Mostra risposte precedenti ({n})",
-          "removed": "Risposta rimossa",
-          "removeAsk": "Rimuovere questa risposta?",
-          "editLabel": "Modifica la tua risposta",
           "closed": "Le risposte sono chiuse: è stata caricata una versione più recente di questo annuncio."
         },
         "earlier": {
-          "title": "Commenti della V{v}: {count}, {done} fatti",
-          "hint": "Sola lettura. Fai clic su uno per vederne il momento, e il disegno sbiadito, sulla versione mostrata.",
           "ghost": "Disegno della V{v}"
         }
       },

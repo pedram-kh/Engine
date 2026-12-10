@@ -3642,71 +3642,13 @@
           "toCurrent": "Rādīt V{v}"
         },
         "player": {
-          "download": "Lejupielādēt",
-          "noVersion": "Šai reklāmai vēl nav augšupielādēta neviena versija.",
-          "marker": "Komentārs pie {time}",
-          "scrub": "Pozīcija video",
-          "play": "Atskaņot",
-          "pause": "Pauze",
-          "back": "Nedaudz atpakaļ",
-          "forward": "Nedaudz uz priekšu",
-          "speed": "Ātrums {speed}×",
-          "fullscreen": "Pilnekrāns"
+          "noVersion": "Šai reklāmai vēl nav augšupielādēta neviena versija."
         },
         "draw": {
-          "tools": "Zīmēšanas rīki",
-          "tool": {
-            "pen": "Pildspalva",
-            "arrow": "Bulta",
-            "rect": "Taisnstūris",
-            "ellipse": "Elipse"
-          },
-          "color": {
-            "red": "Sarkana",
-            "yellow": "Dzeltena",
-            "green": "Zaļa",
-            "blue": "Zila",
-            "white": "Balta"
-          },
-          "width": "Līnijas biezums {n}",
-          "undo": "Atsaukt",
-          "clear": "Notīrīt",
-          "count": "{n} no {max} formām",
-          "full": "Zīmējums ir pilns.",
           "phone": "Zīmēšana uz attēla darbojas datorā. Šeit varat skatīties, komentēt un lemt."
         },
-        "composer": {
-          "pinned": "Jūsu komentārs ir piesaistīts šim brīdim.",
-          "pauseFirst": "Apturiet video, lai komentētu brīdi.",
-          "label": "Jūsu komentārs",
-          "draw": "Zīmēt",
-          "drawingCount": "Formas zīmējumā: {n}",
-          "send": "Komentēt"
-        },
         "comments": {
-          "all": "Komentāri",
-          "filter": "Rādīt komentārus",
-          "filters": {
-            "all": "Visi {n}",
-            "open": "Atvērti {n}",
-            "done": "Paveikti {n}"
-          },
-          "none": "Šai versijai vēl nav komentāru.",
-          "noneHere": "Šim filtram neatbilst neviens komentārs.",
-          "tick": "Atzīmēt komentāru pie {time} kā paveiktu",
-          "doneByEditor": "Montētājs atzīmēja kā paveiktu",
-          "jump": "Pāriet uz {time}",
-          "editorTag": "Montētājs",
-          "drawing": "Zīmējums",
-          "removed": "Komentārs noņemts",
-          "editLabel": "Rediģēt savu komentāru",
-          "save": "Saglabāt",
-          "cancel": "Atcelt",
-          "edited": "(rediģēts)",
-          "edit": "Rediģēt",
-          "remove": "Noņemt",
-          "removeAsk": "Noņemt šo komentāru?",
-          "removeYes": "Noņemt"
+          "cancel": "Atcelt"
         },
         "decision": {
           "title": "Jūsu lēmums par šo reklāmu",
@@ -3761,19 +3703,9 @@
           }
         },
         "replies": {
-          "reply": "Atbildēt",
-          "label": "Tava atbilde",
-          "placeholder": "Uzraksti atbildi",
-          "send": "Sūtīt atbildi",
-          "showEarlier": "Rādīt agrākās atbildes ({n})",
-          "removed": "Atbilde noņemta",
-          "removeAsk": "Noņemt šo atbildi?",
-          "editLabel": "Rediģēt atbildi",
           "closed": "Atbildes ir slēgtas: augšupielādēta jaunāka šīs reklāmas versija."
         },
         "earlier": {
-          "title": "V{v} komentāri: {count}, izdarīti {done}",
-          "hint": "Tikai lasīšanai. Noklikšķini uz komentāra, lai redzētu tā brīdi un izbalējušo zīmējumu rādītajā versijā.",
           "ghost": "Zīmējums no V{v}"
         }
       },

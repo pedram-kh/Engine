@@ -1,0 +1,84 @@
+{
+  "player": {
+    "cannotPlay": "Ši naršyklė negali paleisti šio klipo. Atsisiųskite jį, kad peržiūrėtumėte.",
+    "back": "Šiek tiek atgal",
+    "download": "Atsisiųsti",
+    "forward": "Šiek tiek pirmyn",
+    "fullscreen": "Visas ekranas",
+    "marker": "Komentaras ties {time}",
+    "noVersion": "Šiai reklamai dar neįkelta jokia versija.",
+    "pause": "Pristabdyti",
+    "play": "Leisti",
+    "scrub": "Vieta vaizdo įraše",
+    "speed": "Greitis {speed}×"
+  },
+  "comments": {
+    "all": "Komentarai",
+    "cancel": "Atšaukti",
+    "doneByEditor": "Montuotojas pažymėjo kaip atliktą",
+    "drawing": "Piešinys",
+    "edit": "Redaguoti",
+    "editLabel": "Redaguoti savo komentarą",
+    "edited": "(redaguota)",
+    "editorTag": "Montuotojas",
+    "filter": "Rodyti komentarus",
+    "filters": {
+      "all": "Visi {n}",
+      "done": "Atlikti {n}",
+      "open": "Atviri {n}"
+    },
+    "jump": "Eiti į {time}",
+    "none": "Šiai versijai dar nėra komentarų.",
+    "noneHere": "Šiam filtrui neatitinka joks komentaras.",
+    "remove": "Pašalinti",
+    "removeAsk": "Pašalinti šį komentarą?",
+    "removeYes": "Pašalinti",
+    "removed": "Komentaras pašalintas",
+    "save": "Išsaugoti",
+    "tick": "Pažymėti komentarą ties {time} kaip atliktą"
+  },
+  "composer": {
+    "draw": "Piešti",
+    "drawingCount": "Formos piešinyje: {n}",
+    "label": "Jūsų komentaras",
+    "pauseFirst": "Pristabdykite vaizdo įrašą, kad pakomentuotumėte akimirką.",
+    "pinned": "Jūsų komentaras prisegtas prie šios akimirkos.",
+    "send": "Komentuoti"
+  },
+  "draw": {
+    "clear": "Išvalyti",
+    "color": {
+      "blue": "Mėlyna",
+      "green": "Žalia",
+      "red": "Raudona",
+      "white": "Balta",
+      "yellow": "Geltona"
+    },
+    "count": "{n} iš {max} figūrų",
+    "full": "Piešinys pilnas.",
+    "tool": {
+      "arrow": "Rodyklė",
+      "ellipse": "Elipsė",
+      "pen": "Rašiklis",
+      "rect": "Stačiakampis"
+    },
+    "tools": "Piešimo įrankiai",
+    "undo": "Anuliuoti",
+    "width": "Linijos storis {n}"
+  },
+  "earlier": {
+    "hint": "Tik skaityti. Spustelėk komentarą ir pamatysi jo akimirką bei išblukusį piešinį rodomoje versijoje.",
+    "title": "V{v} komentarai: {count}, atlikta {done}"
+  },
+  "replies": {
+    "editLabel": "Redaguoti atsakymą",
+    "label": "Tavo atsakymas",
+    "placeholder": "Parašyk atsakymą",
+    "removeAsk": "Pašalinti šį atsakymą?",
+    "removed": "Atsakymas pašalintas",
+    "reply": "Atsakyti",
+    "send": "Siųsti atsakymą",
+    "showEarlier": "Rodyti ankstesnius atsakymus ({n})"
+  },
+  "former": "Buvęs komandos narys"
+}

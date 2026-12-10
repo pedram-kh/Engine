@@ -1,0 +1,84 @@
+{
+  "player": {
+    "cannotPlay": "Acest browser nu poate reda clipul. Descarcă-l ca să-l vezi.",
+    "back": "Puțin înapoi",
+    "download": "Descarcă",
+    "forward": "Puțin înainte",
+    "fullscreen": "Ecran complet",
+    "marker": "Comentariu la {time}",
+    "noVersion": "Pentru această reclamă nu a fost încărcată încă nicio versiune.",
+    "pause": "Pauză",
+    "play": "Redă",
+    "scrub": "Poziția în video",
+    "speed": "Viteză {speed}×"
+  },
+  "comments": {
+    "all": "Comentarii",
+    "cancel": "Renunță",
+    "doneByEditor": "Marcat ca rezolvat de editor",
+    "drawing": "Desen",
+    "edit": "Editează",
+    "editLabel": "Editează comentariul",
+    "edited": "(editat)",
+    "editorTag": "Editor",
+    "filter": "Arată comentariile",
+    "filters": {
+      "all": "Toate {n}",
+      "done": "Rezolvate {n}",
+      "open": "Deschise {n}"
+    },
+    "jump": "Mergi la {time}",
+    "none": "Nu există încă niciun comentariu la această versiune.",
+    "noneHere": "Niciun comentariu nu corespunde filtrului.",
+    "remove": "Elimină",
+    "removeAsk": "Elimini acest comentariu?",
+    "removeYes": "Elimină",
+    "removed": "Comentariu eliminat",
+    "save": "Salvează",
+    "tick": "Marchează comentariul de la {time} ca rezolvat"
+  },
+  "composer": {
+    "draw": "Desenează",
+    "drawingCount": "Forme în desen: {n}",
+    "label": "Comentariul tău",
+    "pauseFirst": "Pune video pe pauză ca să comentezi un moment.",
+    "pinned": "Comentariul tău este fixat la acest moment.",
+    "send": "Comentează"
+  },
+  "draw": {
+    "clear": "Șterge",
+    "color": {
+      "blue": "Albastru",
+      "green": "Verde",
+      "red": "Roșu",
+      "white": "Alb",
+      "yellow": "Galben"
+    },
+    "count": "{n} din {max} forme",
+    "full": "Desenul este plin.",
+    "tool": {
+      "arrow": "Săgeată",
+      "ellipse": "Elipsă",
+      "pen": "Creion",
+      "rect": "Dreptunghi"
+    },
+    "tools": "Instrumente de desen",
+    "undo": "Anulează",
+    "width": "Grosimea liniei {n}"
+  },
+  "earlier": {
+    "hint": "Doar citire. Apasă pe unul ca să vezi momentul și desenul estompat pe versiunea afișată.",
+    "title": "Comentarii la V{v}: {count}, rezolvate {done}"
+  },
+  "replies": {
+    "editLabel": "Editează răspunsul",
+    "label": "Răspunsul tău",
+    "placeholder": "Scrie un răspuns",
+    "removeAsk": "Elimini acest răspuns?",
+    "removed": "Răspuns eliminat",
+    "reply": "Răspunde",
+    "send": "Trimite răspunsul",
+    "showEarlier": "Arată răspunsurile anterioare ({n})"
+  },
+  "former": "Un fost membru al echipei"
+}

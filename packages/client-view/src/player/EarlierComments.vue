@@ -10,11 +10,11 @@ import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import type { EditingComment } from '@catalyst/api-client'
 
-import { editingApi } from '@/modules/editing/api/editing.api'
-import CommentList from '@/modules/editing/review/CommentList.vue'
+import type { ReviewPlayerApi } from './api'
+import CommentList from './CommentList.vue'
 
 const props = defineProps<{
-  agencyId: string | null
+  api: ReviewPlayerApi | null
   /** The immediately earlier version, or null (then nothing is shown). */
   version: { id: string; number: number } | null
   activeId: string | null
@@ -35,9 +35,9 @@ async function load(): Promise<void> {
   comments.value = []
   open.value = false
   loadedFor.value = null
-  if (v === null || props.agencyId === null) return
+  if (v === null || props.api === null) return
   try {
-    const got = (await editingApi.versionComments(props.agencyId, v.id)).comments
+    const got = (await props.api.versionComments(v.id)).comments
     if (props.version?.id === v.id) {
       comments.value = got
       loadedFor.value = v.id
@@ -47,7 +47,7 @@ async function load(): Promise<void> {
   }
 }
 
-watch(() => [props.version?.id, props.agencyId], load, { immediate: true })
+watch(() => [props.version?.id, props.api], load, { immediate: true })
 </script>
 
 <template>
@@ -65,12 +65,12 @@ watch(() => [props.version?.id, props.agencyId], load, { immediate: true })
     >
       <v-icon :icon="open ? 'mdi-chevron-down' : 'mdi-chevron-right'" size="18" />
       <span>{{
-        t('app.editing.review.earlier.title', { v: version.number, count: live.length, done })
+        t('cv.player.earlier.title', { v: version.number, count: live.length, done })
       }}</span>
     </button>
     <div v-if="open" class="earlier__body">
       <p class="earlier__hint">
-        {{ t('app.editing.review.earlier.hint', { v: version.number }) }}
+        {{ t('cv.player.earlier.hint', { v: version.number }) }}
       </p>
       <CommentList
         :comments="comments"

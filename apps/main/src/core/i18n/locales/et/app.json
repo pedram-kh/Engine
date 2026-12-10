@@ -3642,71 +3642,13 @@
           "toCurrent": "Näita V{v}"
         },
         "player": {
-          "download": "Laadi alla",
-          "noVersion": "Selle reklaami jaoks pole veel ühtegi versiooni üles laaditud.",
-          "marker": "Kommentaar kohal {time}",
-          "scrub": "Asukoht videos",
-          "play": "Esita",
-          "pause": "Paus",
-          "back": "Natuke tagasi",
-          "forward": "Natuke edasi",
-          "speed": "Kiirus {speed}×",
-          "fullscreen": "Täisekraan"
+          "noVersion": "Selle reklaami jaoks pole veel ühtegi versiooni üles laaditud."
         },
         "draw": {
-          "tools": "Joonistustööriistad",
-          "tool": {
-            "pen": "Pliiats",
-            "arrow": "Nool",
-            "rect": "Ristkülik",
-            "ellipse": "Ellips"
-          },
-          "color": {
-            "red": "Punane",
-            "yellow": "Kollane",
-            "green": "Roheline",
-            "blue": "Sinine",
-            "white": "Valge"
-          },
-          "width": "Joone laius {n}",
-          "undo": "Võta tagasi",
-          "clear": "Tühjenda",
-          "count": "{n} kujundit {max}-st",
-          "full": "Joonistus on täis.",
           "phone": "Pildile joonistamine töötab arvutis. Siin saad vaadata, kommenteerida ja otsustada."
         },
-        "composer": {
-          "pinned": "Sinu kommentaar on kinnitatud sellele hetkele.",
-          "pauseFirst": "Peata video, et hetke kommenteerida.",
-          "label": "Sinu kommentaar",
-          "draw": "Joonista",
-          "drawingCount": "Kujundeid joonistusel: {n}",
-          "send": "Kommenteeri"
-        },
         "comments": {
-          "all": "Kommentaarid",
-          "filter": "Näita kommentaare",
-          "filters": {
-            "all": "Kõik {n}",
-            "open": "Avatud {n}",
-            "done": "Tehtud {n}"
-          },
-          "none": "Selle versiooni kohta pole veel kommentaare.",
-          "noneHere": "Ükski kommentaar ei vasta filtrile.",
-          "tick": "Märgi kommentaar kohal {time} tehtuks",
-          "doneByEditor": "Monteerija märkis tehtuks",
-          "jump": "Mine kohale {time}",
-          "editorTag": "Monteerija",
-          "drawing": "Joonistus",
-          "removed": "Kommentaar eemaldatud",
-          "editLabel": "Muuda oma kommentaari",
-          "save": "Salvesta",
-          "cancel": "Tühista",
-          "edited": "(muudetud)",
-          "edit": "Muuda",
-          "remove": "Eemalda",
-          "removeAsk": "Kas eemaldada see kommentaar?",
-          "removeYes": "Eemalda"
+          "cancel": "Tühista"
         },
         "decision": {
           "title": "Sinu otsus selle reklaami kohta",
@@ -3761,19 +3703,9 @@
           }
         },
         "replies": {
-          "reply": "Vasta",
-          "label": "Sinu vastus",
-          "placeholder": "Kirjuta vastus",
-          "send": "Saada vastus",
-          "showEarlier": "Näita varasemaid vastuseid ({n})",
-          "removed": "Vastus eemaldatud",
-          "removeAsk": "Kas eemaldada see vastus?",
-          "editLabel": "Muuda oma vastust",
           "closed": "Vastused on suletud: sellest reklaamist laaditi üles uuem versioon."
         },
         "earlier": {
-          "title": "V{v} kommentaarid: {count}, tehtud {done}",
-          "hint": "Ainult lugemiseks. Klõpsa ühel, et näha selle hetke ja tuhmi joonistust näidatud versioonil.",
           "ghost": "Joonistus versioonist V{v}"
         }
       },

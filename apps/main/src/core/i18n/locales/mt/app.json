@@ -3642,71 +3642,13 @@
           "toCurrent": "Uri V{v}"
         },
         "player": {
-          "download": "Niżżel",
-          "noVersion": "Għadha ma ttellgħet l-ebda verżjoni għal dan ir-reklam.",
-          "marker": "Kumment f'{time}",
-          "scrub": "Pożizzjoni fil-vidjo",
-          "play": "Ħaddem",
-          "pause": "Pawża",
-          "back": "Ftit lura",
-          "forward": "Ftit 'il quddiem",
-          "speed": "Veloċità {speed}×",
-          "fullscreen": "Skrin sħiħ"
+          "noVersion": "Għadha ma ttellgħet l-ebda verżjoni għal dan ir-reklam."
         },
         "draw": {
-          "tools": "Għodod tat-tpinġija",
-          "tool": {
-            "pen": "Pinna",
-            "arrow": "Vleġġa",
-            "rect": "Rettangolu",
-            "ellipse": "Ellissi"
-          },
-          "color": {
-            "red": "Aħmar",
-            "yellow": "Isfar",
-            "green": "Aħdar",
-            "blue": "Blu",
-            "white": "Abjad"
-          },
-          "width": "Ħxuna tal-linja {n}",
-          "undo": "Erġa' lura",
-          "clear": "Neħħi kollox",
-          "count": "{n} minn {max} forom",
-          "full": "It-tpinġija hija mimlija.",
           "phone": "It-tpinġija fuq l-istampa taħdem fuq kompjuter. Hawn tista' tara, tikkummenta u tiddeċiedi."
         },
-        "composer": {
-          "pinned": "Il-kumment tiegħek huwa mwaħħal ma' dan il-mument.",
-          "pauseFirst": "Waqqaf il-vidjo biex tikkummenta fuq mument.",
-          "label": "Il-kumment tiegħek",
-          "draw": "Pinġi",
-          "drawingCount": "Forom fit-tpinġija: {n}",
-          "send": "Ikkummenta"
-        },
         "comments": {
-          "all": "Kummenti",
-          "filter": "Uri l-kummenti",
-          "filters": {
-            "all": "Kollha {n}",
-            "open": "Miftuħa {n}",
-            "done": "Lesti {n}"
-          },
-          "none": "Għad m'hemm l-ebda kumment fuq din il-verżjoni.",
-          "noneHere": "L-ebda kumment ma jaqbel ma' dan il-filtru.",
-          "tick": "Immarka l-kumment f'{time} bħala lest",
-          "doneByEditor": "Immarkat bħala lest mill-editur",
-          "jump": "Mur għal {time}",
-          "editorTag": "Editur",
-          "drawing": "Tpinġija",
-          "removed": "Kumment imneħħi",
-          "editLabel": "Editja l-kumment tiegħek",
-          "save": "Issejvja",
-          "cancel": "Ikkanċella",
-          "edited": "(editjat)",
-          "edit": "Editja",
-          "remove": "Neħħi",
-          "removeAsk": "Tneħħi dan il-kumment?",
-          "removeYes": "Neħħi"
+          "cancel": "Ikkanċella"
         },
         "decision": {
           "title": "Id-deċiżjoni tiegħek dwar dan ir-reklam",
@@ -3761,19 +3703,9 @@
           }
         },
         "replies": {
-          "reply": "Wieġeb",
-          "label": "It-tweġiba tiegħek",
-          "placeholder": "Ikteb tweġiba",
-          "send": "Ibgħat it-tweġiba",
-          "showEarlier": "Uri t-tweġibiet ta’ qabel ({n})",
-          "removed": "Tweġiba mneħħija",
-          "removeAsk": "Tneħħi din it-tweġiba?",
-          "editLabel": "Editja t-tweġiba tiegħek",
           "closed": "It-tweġibiet huma magħluqa: ittellgħet verżjoni aktar ġdida ta’ dan ir-reklam."
         },
         "earlier": {
-          "title": "Kummenti minn V{v}: {count}, {done} lesti",
-          "hint": "Qari biss. Ikklikkja fuq wieħed biex tara l-mument tiegħu, u t-tpinġija mċajpra, fuq il-verżjoni murija.",
           "ghost": "Tpinġija minn V{v}"
         }
       },

@@ -3642,71 +3642,13 @@
           "toCurrent": "V{v} zeigen"
         },
         "player": {
-          "download": "Herunterladen",
-          "noVersion": "Für diese Ad wurde noch keine Version hochgeladen.",
-          "marker": "Kommentar bei {time}",
-          "scrub": "Position im Video",
-          "play": "Abspielen",
-          "pause": "Pause",
-          "back": "Ein Stück zurück",
-          "forward": "Ein Stück vor",
-          "speed": "Tempo {speed}×",
-          "fullscreen": "Vollbild"
+          "noVersion": "Für diese Ad wurde noch keine Version hochgeladen."
         },
         "draw": {
-          "tools": "Zeichenwerkzeuge",
-          "tool": {
-            "pen": "Stift",
-            "arrow": "Pfeil",
-            "rect": "Rechteck",
-            "ellipse": "Ellipse"
-          },
-          "color": {
-            "red": "Rot",
-            "yellow": "Gelb",
-            "green": "Grün",
-            "blue": "Blau",
-            "white": "Weiß"
-          },
-          "width": "Linienstärke {n}",
-          "undo": "Rückgängig",
-          "clear": "Leeren",
-          "count": "{n} von {max} Formen",
-          "full": "Die Zeichnung ist voll.",
           "phone": "Auf dem Bild zeichnen geht am Computer. Hier kannst du ansehen, kommentieren und entscheiden."
         },
-        "composer": {
-          "pinned": "Dein Kommentar ist an diesen Moment geheftet.",
-          "pauseFirst": "Halte das Video an, um einen Moment zu kommentieren.",
-          "label": "Dein Kommentar",
-          "draw": "Zeichnen",
-          "drawingCount": "Formen in der Zeichnung: {n}",
-          "send": "Kommentieren"
-        },
         "comments": {
-          "all": "Kommentare",
-          "filter": "Kommentare zeigen",
-          "filters": {
-            "all": "Alle {n}",
-            "open": "Offen {n}",
-            "done": "Erledigt {n}"
-          },
-          "none": "Noch keine Kommentare zu dieser Version.",
-          "noneHere": "Keine Kommentare für diesen Filter.",
-          "tick": "Kommentar bei {time} als erledigt markieren",
-          "doneByEditor": "Vom Editor als erledigt markiert",
-          "jump": "Zu {time} springen",
-          "editorTag": "Editor",
-          "drawing": "Zeichnung",
-          "removed": "Kommentar entfernt",
-          "editLabel": "Deinen Kommentar bearbeiten",
-          "save": "Speichern",
-          "cancel": "Abbrechen",
-          "edited": "(bearbeitet)",
-          "edit": "Bearbeiten",
-          "remove": "Entfernen",
-          "removeAsk": "Diesen Kommentar entfernen?",
-          "removeYes": "Entfernen"
+          "cancel": "Abbrechen"
         },
         "decision": {
           "title": "Deine Entscheidung zu dieser Ad",
@@ -3761,19 +3703,9 @@
           }
         },
         "replies": {
-          "reply": "Antworten",
-          "label": "Deine Antwort",
-          "placeholder": "Antwort schreiben",
-          "send": "Antwort senden",
-          "showEarlier": "Frühere Antworten anzeigen ({n})",
-          "removed": "Antwort entfernt",
-          "removeAsk": "Diese Antwort entfernen?",
-          "editLabel": "Deine Antwort bearbeiten",
           "closed": "Antworten sind geschlossen: Eine neuere Version dieser Ad wurde hochgeladen."
         },
         "earlier": {
-          "title": "Kommentare zu V{v}: {count}, {done} erledigt",
-          "hint": "Nur lesen. Klicke auf einen, um seinen Moment und die Zeichnung blass auf der gezeigten Version zu sehen.",
           "ghost": "Zeichnung von V{v}"
         }
       },

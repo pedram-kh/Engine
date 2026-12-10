@@ -1,0 +1,84 @@
+{
+  "player": {
+    "cannotPlay": "Este navegador não consegue reproduzir este clipe. Descarregue-o para o ver.",
+    "back": "Um pouco atrás",
+    "download": "Transferir",
+    "forward": "Um pouco à frente",
+    "fullscreen": "Ecrã inteiro",
+    "marker": "Comentário em {time}",
+    "noVersion": "Ainda não foi carregada nenhuma versão deste anúncio.",
+    "pause": "Pausa",
+    "play": "Reproduzir",
+    "scrub": "Posição no vídeo",
+    "speed": "Velocidade {speed}×"
+  },
+  "comments": {
+    "all": "Comentários",
+    "cancel": "Cancelar",
+    "doneByEditor": "Marcado como feito pelo editor",
+    "drawing": "Desenho",
+    "edit": "Editar",
+    "editLabel": "Editar o seu comentário",
+    "edited": "(editado)",
+    "editorTag": "Editor",
+    "filter": "Mostrar comentários",
+    "filters": {
+      "all": "Todos {n}",
+      "done": "Feitos {n}",
+      "open": "Abertos {n}"
+    },
+    "jump": "Ir para {time}",
+    "none": "Ainda não há comentários nesta versão.",
+    "noneHere": "Nenhum comentário corresponde a este filtro.",
+    "remove": "Remover",
+    "removeAsk": "Remover este comentário?",
+    "removeYes": "Remover",
+    "removed": "Comentário removido",
+    "save": "Guardar",
+    "tick": "Marcar o comentário em {time} como feito"
+  },
+  "composer": {
+    "draw": "Desenhar",
+    "drawingCount": "Formas no desenho: {n}",
+    "label": "O seu comentário",
+    "pauseFirst": "Pause o vídeo para comentar um momento.",
+    "pinned": "O seu comentário fica preso a este momento.",
+    "send": "Comentar"
+  },
+  "draw": {
+    "clear": "Limpar",
+    "color": {
+      "blue": "Azul",
+      "green": "Verde",
+      "red": "Vermelho",
+      "white": "Branco",
+      "yellow": "Amarelo"
+    },
+    "count": "{n} de {max} formas",
+    "full": "O desenho está cheio.",
+    "tool": {
+      "arrow": "Seta",
+      "ellipse": "Elipse",
+      "pen": "Caneta",
+      "rect": "Retângulo"
+    },
+    "tools": "Ferramentas de desenho",
+    "undo": "Desfazer",
+    "width": "Espessura {n}"
+  },
+  "earlier": {
+    "hint": "Só leitura. Clica num para ver o seu momento, e o desenho esbatido, na versão mostrada.",
+    "title": "Comentários da V{v}: {count}, {done} feitos"
+  },
+  "replies": {
+    "editLabel": "Editar a tua resposta",
+    "label": "A tua resposta",
+    "placeholder": "Escreve uma resposta",
+    "removeAsk": "Remover esta resposta?",
+    "removed": "Resposta removida",
+    "reply": "Responder",
+    "send": "Enviar resposta",
+    "showEarlier": "Mostrar respostas anteriores ({n})"
+  },
+  "former": "Um antigo membro da equipa"
+}

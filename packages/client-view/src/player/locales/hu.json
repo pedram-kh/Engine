@@ -1,0 +1,84 @@
+{
+  "player": {
+    "cannotPlay": "Ez a böngésző nem tudja lejátszani ezt a klipet. Töltsd le, hogy megnézd.",
+    "back": "Kicsit vissza",
+    "download": "Letöltés",
+    "forward": "Kicsit előre",
+    "fullscreen": "Teljes képernyő",
+    "marker": "Megjegyzés itt: {time}",
+    "noVersion": "Ehhez a hirdetéshez még nem töltöttek fel verziót.",
+    "pause": "Szünet",
+    "play": "Lejátszás",
+    "scrub": "Pozíció a videóban",
+    "speed": "Sebesség {speed}×"
+  },
+  "comments": {
+    "all": "Megjegyzések",
+    "cancel": "Mégse",
+    "doneByEditor": "A vágó késznek jelölte",
+    "drawing": "Rajz",
+    "edit": "Szerkesztés",
+    "editLabel": "Megjegyzés szerkesztése",
+    "edited": "(szerkesztve)",
+    "editorTag": "Vágó",
+    "filter": "Megjegyzések megjelenítése",
+    "filters": {
+      "all": "Mind {n}",
+      "done": "Kész {n}",
+      "open": "Nyitott {n}"
+    },
+    "jump": "Ugrás ide: {time}",
+    "none": "Ehhez a verzióhoz még nincs megjegyzés.",
+    "noneHere": "Egy megjegyzés sem felel meg a szűrőnek.",
+    "remove": "Eltávolítás",
+    "removeAsk": "Eltávolítod ezt a megjegyzést?",
+    "removeYes": "Eltávolítás",
+    "removed": "Megjegyzés eltávolítva",
+    "save": "Mentés",
+    "tick": "A(z) {time} megjegyzés megjelölése késznek"
+  },
+  "composer": {
+    "draw": "Rajzolás",
+    "drawingCount": "Alakzatok a rajzon: {n}",
+    "label": "A megjegyzésed",
+    "pauseFirst": "Állítsd meg a videót, hogy egy pillanathoz megjegyzést írj.",
+    "pinned": "A megjegyzésed ehhez a pillanathoz van rögzítve.",
+    "send": "Megjegyzés"
+  },
+  "draw": {
+    "clear": "Törlés",
+    "color": {
+      "blue": "Kék",
+      "green": "Zöld",
+      "red": "Piros",
+      "white": "Fehér",
+      "yellow": "Sárga"
+    },
+    "count": "{n} / {max} alakzat",
+    "full": "A rajz megtelt.",
+    "tool": {
+      "arrow": "Nyíl",
+      "ellipse": "Ellipszis",
+      "pen": "Toll",
+      "rect": "Téglalap"
+    },
+    "tools": "Rajzeszközök",
+    "undo": "Visszavonás",
+    "width": "Vonalvastagság {n}"
+  },
+  "earlier": {
+    "hint": "Csak olvasható. Kattints egyre, és a mutatott verzión látod a pillanatát és halványan a rajzát.",
+    "title": "A V{v} megjegyzései: {count}, kész: {done}"
+  },
+  "replies": {
+    "editLabel": "Válasz szerkesztése",
+    "label": "A válaszod",
+    "placeholder": "Írj választ",
+    "removeAsk": "Eltávolítod ezt a választ?",
+    "removed": "Válasz eltávolítva",
+    "reply": "Válasz",
+    "send": "Válasz küldése",
+    "showEarlier": "Korábbi válaszok mutatása ({n})"
+  },
+  "former": "Egy korábbi csapattag"
+}

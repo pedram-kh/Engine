@@ -1,0 +1,84 @@
+{
+  "player": {
+    "cannotPlay": "Tämä selain ei voi toistaa tätä klippiä. Lataa se katsoaksesi.",
+    "back": "Vähän taaksepäin",
+    "download": "Lataa",
+    "forward": "Vähän eteenpäin",
+    "fullscreen": "Koko näyttö",
+    "marker": "Kommentti kohdassa {time}",
+    "noVersion": "Tälle mainokselle ei ole vielä ladattu versiota.",
+    "pause": "Tauko",
+    "play": "Toista",
+    "scrub": "Kohta videossa",
+    "speed": "Nopeus {speed}×"
+  },
+  "comments": {
+    "all": "Kommentit",
+    "cancel": "Peruuta",
+    "doneByEditor": "Editoija merkitsi valmiiksi",
+    "drawing": "Piirros",
+    "edit": "Muokkaa",
+    "editLabel": "Muokkaa kommenttiasi",
+    "edited": "(muokattu)",
+    "editorTag": "Editoija",
+    "filter": "Näytä kommentit",
+    "filters": {
+      "all": "Kaikki {n}",
+      "done": "Valmiit {n}",
+      "open": "Avoimet {n}"
+    },
+    "jump": "Siirry kohtaan {time}",
+    "none": "Tähän versioon ei ole vielä kommentteja.",
+    "noneHere": "Mikään kommentti ei vastaa suodatinta.",
+    "remove": "Poista",
+    "removeAsk": "Poistetaanko tämä kommentti?",
+    "removeYes": "Poista",
+    "removed": "Kommentti poistettu",
+    "save": "Tallenna",
+    "tick": "Merkitse kohdan {time} kommentti valmiiksi"
+  },
+  "composer": {
+    "draw": "Piirrä",
+    "drawingCount": "Muotoja piirroksessa: {n}",
+    "label": "Kommenttisi",
+    "pauseFirst": "Pysäytä video kommentoidaksesi hetkeä.",
+    "pinned": "Kommenttisi on kiinnitetty tähän hetkeen.",
+    "send": "Kommentoi"
+  },
+  "draw": {
+    "clear": "Tyhjennä",
+    "color": {
+      "blue": "Sininen",
+      "green": "Vihreä",
+      "red": "Punainen",
+      "white": "Valkoinen",
+      "yellow": "Keltainen"
+    },
+    "count": "{n}/{max} muotoa",
+    "full": "Piirros on täynnä.",
+    "tool": {
+      "arrow": "Nuoli",
+      "ellipse": "Ellipsi",
+      "pen": "Kynä",
+      "rect": "Suorakulmio"
+    },
+    "tools": "Piirtotyökalut",
+    "undo": "Kumoa",
+    "width": "Viivan paksuus {n}"
+  },
+  "earlier": {
+    "hint": "Vain luku. Napsauta kommenttia nähdäksesi sen hetken ja haalistetun piirroksen näytetyssä versiossa.",
+    "title": "V{v}:n kommentit: {count}, valmiina {done}"
+  },
+  "replies": {
+    "editLabel": "Muokkaa vastaustasi",
+    "label": "Vastauksesi",
+    "placeholder": "Kirjoita vastaus",
+    "removeAsk": "Poistetaanko tämä vastaus?",
+    "removed": "Vastaus poistettu",
+    "reply": "Vastaa",
+    "send": "Lähetä vastaus",
+    "showEarlier": "Näytä aiemmat vastaukset ({n})"
+  },
+  "former": "Entinen tiimin jäsen"
+}

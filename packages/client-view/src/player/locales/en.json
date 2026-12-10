@@ -1,0 +1,84 @@
+{
+  "player": {
+    "cannotPlay": "This browser can't play this clip. Download it to watch.",
+    "back": "Back a little",
+    "download": "Download",
+    "forward": "Forward a little",
+    "fullscreen": "Full screen",
+    "marker": "Comment at {time}",
+    "noVersion": "No version has been uploaded for this ad yet.",
+    "pause": "Pause",
+    "play": "Play",
+    "scrub": "Position in the video",
+    "speed": "Speed {speed}×"
+  },
+  "comments": {
+    "all": "Comments",
+    "cancel": "Cancel",
+    "doneByEditor": "Marked done by the editor",
+    "drawing": "Drawing",
+    "edit": "Edit",
+    "editLabel": "Edit your comment",
+    "edited": "(edited)",
+    "editorTag": "Editor",
+    "filter": "Show comments",
+    "filters": {
+      "all": "All {n}",
+      "done": "Done {n}",
+      "open": "Open {n}"
+    },
+    "jump": "Go to {time}",
+    "none": "No comments on this version yet.",
+    "noneHere": "No comments match this filter.",
+    "remove": "Remove",
+    "removeAsk": "Remove this comment?",
+    "removeYes": "Remove",
+    "removed": "Comment removed",
+    "save": "Save",
+    "tick": "Mark the comment at {time} as done"
+  },
+  "composer": {
+    "draw": "Draw",
+    "drawingCount": "Shapes in the drawing: {n}",
+    "label": "Your comment",
+    "pauseFirst": "Pause the video to comment on a moment.",
+    "pinned": "Your comment is pinned to this moment.",
+    "send": "Comment"
+  },
+  "draw": {
+    "clear": "Clear",
+    "color": {
+      "blue": "Blue",
+      "green": "Green",
+      "red": "Red",
+      "white": "White",
+      "yellow": "Yellow"
+    },
+    "count": "{n} of {max} shapes",
+    "full": "The drawing is full.",
+    "tool": {
+      "arrow": "Arrow",
+      "ellipse": "Ellipse",
+      "pen": "Pen",
+      "rect": "Rectangle"
+    },
+    "tools": "Drawing tools",
+    "undo": "Undo",
+    "width": "Line width {n}"
+  },
+  "earlier": {
+    "hint": "Read only. Click one to see its moment, and its drawing faded, on the version shown.",
+    "title": "Comments from V{v}: {count}, {done} done"
+  },
+  "replies": {
+    "editLabel": "Edit your reply",
+    "label": "Your reply",
+    "placeholder": "Write a reply",
+    "removeAsk": "Remove this reply?",
+    "removed": "Reply removed",
+    "reply": "Reply",
+    "send": "Send reply",
+    "showEarlier": "Show earlier replies ({n})"
+  },
+  "former": "A former team member"
+}

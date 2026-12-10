@@ -3642,71 +3642,13 @@
           "toCurrent": "Arată V{v}"
         },
         "player": {
-          "download": "Descarcă",
-          "noVersion": "Pentru această reclamă nu a fost încărcată încă nicio versiune.",
-          "marker": "Comentariu la {time}",
-          "scrub": "Poziția în video",
-          "play": "Redă",
-          "pause": "Pauză",
-          "back": "Puțin înapoi",
-          "forward": "Puțin înainte",
-          "speed": "Viteză {speed}×",
-          "fullscreen": "Ecran complet"
+          "noVersion": "Pentru această reclamă nu a fost încărcată încă nicio versiune."
         },
         "draw": {
-          "tools": "Instrumente de desen",
-          "tool": {
-            "pen": "Creion",
-            "arrow": "Săgeată",
-            "rect": "Dreptunghi",
-            "ellipse": "Elipsă"
-          },
-          "color": {
-            "red": "Roșu",
-            "yellow": "Galben",
-            "green": "Verde",
-            "blue": "Albastru",
-            "white": "Alb"
-          },
-          "width": "Grosimea liniei {n}",
-          "undo": "Anulează",
-          "clear": "Șterge",
-          "count": "{n} din {max} forme",
-          "full": "Desenul este plin.",
           "phone": "Desenul pe imagine funcționează pe un computer. Aici poți urmări, comenta și decide."
         },
-        "composer": {
-          "pinned": "Comentariul tău este fixat la acest moment.",
-          "pauseFirst": "Pune video pe pauză ca să comentezi un moment.",
-          "label": "Comentariul tău",
-          "draw": "Desenează",
-          "drawingCount": "Forme în desen: {n}",
-          "send": "Comentează"
-        },
         "comments": {
-          "all": "Comentarii",
-          "filter": "Arată comentariile",
-          "filters": {
-            "all": "Toate {n}",
-            "open": "Deschise {n}",
-            "done": "Rezolvate {n}"
-          },
-          "none": "Nu există încă niciun comentariu la această versiune.",
-          "noneHere": "Niciun comentariu nu corespunde filtrului.",
-          "tick": "Marchează comentariul de la {time} ca rezolvat",
-          "doneByEditor": "Marcat ca rezolvat de editor",
-          "jump": "Mergi la {time}",
-          "editorTag": "Editor",
-          "drawing": "Desen",
-          "removed": "Comentariu eliminat",
-          "editLabel": "Editează comentariul",
-          "save": "Salvează",
-          "cancel": "Renunță",
-          "edited": "(editat)",
-          "edit": "Editează",
-          "remove": "Elimină",
-          "removeAsk": "Elimini acest comentariu?",
-          "removeYes": "Elimină"
+          "cancel": "Renunță"
         },
         "decision": {
           "title": "Decizia ta despre această reclamă",
@@ -3761,19 +3703,9 @@
           }
         },
         "replies": {
-          "reply": "Răspunde",
-          "label": "Răspunsul tău",
-          "placeholder": "Scrie un răspuns",
-          "send": "Trimite răspunsul",
-          "showEarlier": "Arată răspunsurile anterioare ({n})",
-          "removed": "Răspuns eliminat",
-          "removeAsk": "Elimini acest răspuns?",
-          "editLabel": "Editează răspunsul",
           "closed": "Răspunsurile sunt închise: a fost încărcată o versiune mai nouă a acestei reclame."
         },
         "earlier": {
-          "title": "Comentarii la V{v}: {count}, rezolvate {done}",
-          "hint": "Doar citire. Apasă pe unul ca să vezi momentul și desenul estompat pe versiunea afișată.",
           "ghost": "Desen din V{v}"
         }
       },

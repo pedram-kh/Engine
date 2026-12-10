@@ -3642,71 +3642,13 @@
           "toCurrent": "Prikaži V{v}"
         },
         "player": {
-          "download": "Prenesi",
-          "noVersion": "Za ta oglas še ni naložena nobena različica.",
-          "marker": "Komentar pri {time}",
-          "scrub": "Položaj v videu",
-          "play": "Predvajaj",
-          "pause": "Premor",
-          "back": "Malo nazaj",
-          "forward": "Malo naprej",
-          "speed": "Hitrost {speed}×",
-          "fullscreen": "Celozaslonski način"
+          "noVersion": "Za ta oglas še ni naložena nobena različica."
         },
         "draw": {
-          "tools": "Orodja za risanje",
-          "tool": {
-            "pen": "Pero",
-            "arrow": "Puščica",
-            "rect": "Pravokotnik",
-            "ellipse": "Elipsa"
-          },
-          "color": {
-            "red": "Rdeča",
-            "yellow": "Rumena",
-            "green": "Zelena",
-            "blue": "Modra",
-            "white": "Bela"
-          },
-          "width": "Debelina črte {n}",
-          "undo": "Razveljavi",
-          "clear": "Počisti",
-          "count": "{n} od {max} oblik",
-          "full": "Risba je polna.",
           "phone": "Risanje po sliki deluje na računalniku. Tukaj lahko gledate, komentirate in odločate."
         },
-        "composer": {
-          "pinned": "Vaš komentar je pripet na ta trenutek.",
-          "pauseFirst": "Ustavite video, da komentirate trenutek.",
-          "label": "Vaš komentar",
-          "draw": "Riši",
-          "drawingCount": "Oblike na risbi: {n}",
-          "send": "Komentiraj"
-        },
         "comments": {
-          "all": "Komentarji",
-          "filter": "Prikaži komentarje",
-          "filters": {
-            "all": "Vsi {n}",
-            "open": "Odprti {n}",
-            "done": "Opravljeni {n}"
-          },
-          "none": "Pri tej različici še ni komentarjev.",
-          "noneHere": "Noben komentar ne ustreza temu filtru.",
-          "tick": "Označi komentar pri {time} kot opravljen",
-          "doneByEditor": "Urejevalec je označil kot opravljeno",
-          "jump": "Pojdi na {time}",
-          "editorTag": "Urejevalec",
-          "drawing": "Risba",
-          "removed": "Komentar odstranjen",
-          "editLabel": "Uredi svoj komentar",
-          "save": "Shrani",
-          "cancel": "Prekliči",
-          "edited": "(urejeno)",
-          "edit": "Uredi",
-          "remove": "Odstrani",
-          "removeAsk": "Odstranim ta komentar?",
-          "removeYes": "Odstrani"
+          "cancel": "Prekliči"
         },
         "decision": {
           "title": "Vaša odločitev o tem oglasu",
@@ -3761,19 +3703,9 @@
           }
         },
         "replies": {
-          "reply": "Odgovori",
-          "label": "Tvoj odgovor",
-          "placeholder": "Napiši odgovor",
-          "send": "Pošlji odgovor",
-          "showEarlier": "Pokaži starejše odgovore ({n})",
-          "removed": "Odgovor odstranjen",
-          "removeAsk": "Odstranim ta odgovor?",
-          "editLabel": "Uredi odgovor",
           "closed": "Odgovori so zaprti: naložena je novejša različica tega oglasa."
         },
         "earlier": {
-          "title": "Komentarji k V{v}: {count}, opravljeno {done}",
-          "hint": "Samo za branje. Klikni komentar, da vidiš njegov trenutek in zbledelo risbo na prikazani različici.",
           "ghost": "Risba iz V{v}"
         }
       },

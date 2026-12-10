@@ -13,13 +13,12 @@ import {
   type EditingDrawingShape,
 } from '@catalyst/api-client'
 
-import { editingApi } from '@/modules/editing/api/editing.api'
-import { editingErrorKey } from '@/modules/editing/editingErrors'
-import { newRequestId } from '@/modules/editing/jobView'
-import { formatTimecode, toDrawing } from '@/modules/editing/review/reviewMath'
+import type { ReviewPlayerApi } from './api'
+import { formatTimecode, toDrawing } from './reviewMath'
+import { newRequestId } from './util'
 
 const props = defineProps<{
-  agencyId: string
+  api: ReviewPlayerApi
   versionId: string
   atMs: number
   paused: boolean
@@ -47,7 +46,7 @@ async function send(): Promise<void> {
   sending.value = true
   error.value = null
   try {
-    const comment = await editingApi.addComment(props.agencyId, props.versionId, {
+    const comment = await props.api.addComment(props.versionId, {
       at_ms: props.atMs,
       body: body.value.trim(),
       drawing: toDrawing(props.shapes),
@@ -58,7 +57,7 @@ async function send(): Promise<void> {
     drawMode.value = false
     emit('sent', comment)
   } catch (e) {
-    error.value = t(editingErrorKey(e))
+    error.value = t(props.api.errorKey(e))
   } finally {
     sending.value = false
   }
@@ -72,9 +71,7 @@ async function send(): Promise<void> {
         formatTimecode(atMs)
       }}</span>
       <span class="comment-composer__hint">{{
-        paused
-          ? t('app.editing.review.composer.pinned')
-          : t('app.editing.review.composer.pauseFirst')
+        paused ? t('cv.player.composer.pinned') : t('cv.player.composer.pauseFirst')
       }}</span>
     </div>
     <v-textarea
@@ -86,7 +83,7 @@ async function send(): Promise<void> {
       hide-details="auto"
       :counter="EDITING_COMMENT_LIMITS.length"
       :error="tooLong"
-      :label="t('app.editing.review.composer.label')"
+      :label="t('cv.player.composer.label')"
       data-test="review-composer-input"
       @keydown.meta.enter="send"
       @keydown.ctrl.enter="send"
@@ -105,8 +102,8 @@ async function send(): Promise<void> {
       >
         {{
           shapes.length > 0
-            ? t('app.editing.review.composer.drawingCount', { n: shapes.length })
-            : t('app.editing.review.composer.draw')
+            ? t('cv.player.composer.drawingCount', { n: shapes.length })
+            : t('cv.player.composer.draw')
         }}
       </v-btn>
       <v-spacer />
@@ -120,7 +117,7 @@ async function send(): Promise<void> {
         data-test="review-composer-send"
         @click="send"
       >
-        {{ t('app.editing.review.composer.send') }}
+        {{ t('cv.player.composer.send') }}
       </v-btn>
     </div>
     <p v-if="error" class="comment-composer__error" role="alert" data-test="review-composer-error">

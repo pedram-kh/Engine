@@ -1,0 +1,84 @@
+{
+  "player": {
+    "cannotPlay": "Ovaj preglednik ne može reproducirati ovaj isječak. Preuzmi ga da ga pogledaš.",
+    "back": "Malo natrag",
+    "download": "Preuzmi",
+    "forward": "Malo naprijed",
+    "fullscreen": "Cijeli zaslon",
+    "marker": "Komentar na {time}",
+    "noVersion": "Za ovaj oglas još nije učitana nijedna verzija.",
+    "pause": "Pauza",
+    "play": "Reproduciraj",
+    "scrub": "Položaj u videu",
+    "speed": "Brzina {speed}×"
+  },
+  "comments": {
+    "all": "Komentari",
+    "cancel": "Odustani",
+    "doneByEditor": "Montažer je označio kao gotovo",
+    "drawing": "Crtež",
+    "edit": "Uredi",
+    "editLabel": "Uredi svoj komentar",
+    "edited": "(uređeno)",
+    "editorTag": "Montažer",
+    "filter": "Prikaži komentare",
+    "filters": {
+      "all": "Svi {n}",
+      "done": "Gotovi {n}",
+      "open": "Otvoreni {n}"
+    },
+    "jump": "Idi na {time}",
+    "none": "Još nema komentara na ovoj verziji.",
+    "noneHere": "Nijedan komentar ne odgovara ovom filtru.",
+    "remove": "Ukloni",
+    "removeAsk": "Ukloniti ovaj komentar?",
+    "removeYes": "Ukloni",
+    "removed": "Komentar uklonjen",
+    "save": "Spremi",
+    "tick": "Označi komentar na {time} kao gotov"
+  },
+  "composer": {
+    "draw": "Crtaj",
+    "drawingCount": "Oblici na crtežu: {n}",
+    "label": "Vaš komentar",
+    "pauseFirst": "Pauzirajte video da biste komentirali trenutak.",
+    "pinned": "Vaš komentar je prikvačen uz ovaj trenutak.",
+    "send": "Komentiraj"
+  },
+  "draw": {
+    "clear": "Očisti",
+    "color": {
+      "blue": "Plava",
+      "green": "Zelena",
+      "red": "Crvena",
+      "white": "Bijela",
+      "yellow": "Žuta"
+    },
+    "count": "{n} od {max} oblika",
+    "full": "Crtež je pun.",
+    "tool": {
+      "arrow": "Strelica",
+      "ellipse": "Elipsa",
+      "pen": "Olovka",
+      "rect": "Pravokutnik"
+    },
+    "tools": "Alati za crtanje",
+    "undo": "Poništi",
+    "width": "Debljina linije {n}"
+  },
+  "earlier": {
+    "hint": "Samo za čitanje. Klikni na komentar da vidiš njegov trenutak i izblijedjeli crtež na prikazanoj verziji.",
+    "title": "Komentari na V{v}: {count}, riješeno {done}"
+  },
+  "replies": {
+    "editLabel": "Uredi odgovor",
+    "label": "Tvoj odgovor",
+    "placeholder": "Napiši odgovor",
+    "removeAsk": "Ukloniti ovaj odgovor?",
+    "removed": "Odgovor uklonjen",
+    "reply": "Odgovori",
+    "send": "Pošalji odgovor",
+    "showEarlier": "Prikaži ranije odgovore ({n})"
+  },
+  "former": "Bivši član tima"
+}

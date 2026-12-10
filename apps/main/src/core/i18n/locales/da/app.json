@@ -3642,71 +3642,13 @@
           "toCurrent": "Vis V{v}"
         },
         "player": {
-          "download": "Download",
-          "noVersion": "Der er endnu ikke uploadet en version af denne annonce.",
-          "marker": "Kommentar ved {time}",
-          "scrub": "Position i videoen",
-          "play": "Afspil",
-          "pause": "Pause",
-          "back": "Lidt tilbage",
-          "forward": "Lidt frem",
-          "speed": "Hastighed {speed}×",
-          "fullscreen": "Fuld skærm"
+          "noVersion": "Der er endnu ikke uploadet en version af denne annonce."
         },
         "draw": {
-          "tools": "Tegneværktøjer",
-          "tool": {
-            "pen": "Pen",
-            "arrow": "Pil",
-            "rect": "Rektangel",
-            "ellipse": "Ellipse"
-          },
-          "color": {
-            "red": "Rød",
-            "yellow": "Gul",
-            "green": "Grøn",
-            "blue": "Blå",
-            "white": "Hvid"
-          },
-          "width": "Stregbredde {n}",
-          "undo": "Fortryd",
-          "clear": "Ryd",
-          "count": "{n} af {max} former",
-          "full": "Tegningen er fuld.",
           "phone": "At tegne på billedet virker på en computer. Her kan du se, kommentere og beslutte."
         },
-        "composer": {
-          "pinned": "Din kommentar er fæstnet til dette øjeblik.",
-          "pauseFirst": "Sæt videoen på pause for at kommentere et øjeblik.",
-          "label": "Din kommentar",
-          "draw": "Tegn",
-          "drawingCount": "Former i tegningen: {n}",
-          "send": "Kommentér"
-        },
         "comments": {
-          "all": "Kommentarer",
-          "filter": "Vis kommentarer",
-          "filters": {
-            "all": "Alle {n}",
-            "open": "Åbne {n}",
-            "done": "Færdige {n}"
-          },
-          "none": "Ingen kommentarer til denne version endnu.",
-          "noneHere": "Ingen kommentarer passer til filteret.",
-          "tick": "Markér kommentaren ved {time} som færdig",
-          "doneByEditor": "Markeret som færdig af redigereren",
-          "jump": "Gå til {time}",
-          "editorTag": "Redigerer",
-          "drawing": "Tegning",
-          "removed": "Kommentar fjernet",
-          "editLabel": "Redigér din kommentar",
-          "save": "Gem",
-          "cancel": "Annullér",
-          "edited": "(redigeret)",
-          "edit": "Redigér",
-          "remove": "Fjern",
-          "removeAsk": "Fjern denne kommentar?",
-          "removeYes": "Fjern"
+          "cancel": "Annullér"
         },
         "decision": {
           "title": "Din beslutning om denne annonce",
@@ -3761,19 +3703,9 @@
           }
         },
         "replies": {
-          "reply": "Svar",
-          "label": "Dit svar",
-          "placeholder": "Skriv et svar",
-          "send": "Send svar",
-          "showEarlier": "Vis tidligere svar ({n})",
-          "removed": "Svar fjernet",
-          "removeAsk": "Fjern dette svar?",
-          "editLabel": "Rediger dit svar",
           "closed": "Svar er lukket: en nyere version af denne annonce er uploadet."
         },
         "earlier": {
-          "title": "Kommentarer til V{v}: {count}, {done} klaret",
-          "hint": "Kun læsning. Klik på en for at se dens øjeblik og den falmede tegning på den viste version.",
           "ghost": "Tegning fra V{v}"
         }
       },

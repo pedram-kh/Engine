@@ -1,0 +1,84 @@
+{
+  "player": {
+    "cannotPlay": "Questo browser non può riprodurre questa clip. Scaricala per guardarla.",
+    "back": "Un po' indietro",
+    "download": "Scarica",
+    "forward": "Un po' avanti",
+    "fullscreen": "Schermo intero",
+    "marker": "Commento a {time}",
+    "noVersion": "Per questo annuncio non è ancora stata caricata nessuna versione.",
+    "pause": "Pausa",
+    "play": "Riproduci",
+    "scrub": "Posizione nel video",
+    "speed": "Velocità {speed}×"
+  },
+  "comments": {
+    "all": "Commenti",
+    "cancel": "Annulla",
+    "doneByEditor": "Segnato come fatto dal montatore",
+    "drawing": "Disegno",
+    "edit": "Modifica",
+    "editLabel": "Modifica il tuo commento",
+    "edited": "(modificato)",
+    "editorTag": "Montatore",
+    "filter": "Mostra i commenti",
+    "filters": {
+      "all": "Tutti {n}",
+      "done": "Fatti {n}",
+      "open": "Aperti {n}"
+    },
+    "jump": "Vai a {time}",
+    "none": "Ancora nessun commento su questa versione.",
+    "noneHere": "Nessun commento corrisponde a questo filtro.",
+    "remove": "Rimuovi",
+    "removeAsk": "Rimuovere questo commento?",
+    "removeYes": "Rimuovi",
+    "removed": "Commento rimosso",
+    "save": "Salva",
+    "tick": "Segna il commento a {time} come fatto"
+  },
+  "composer": {
+    "draw": "Disegna",
+    "drawingCount": "Forme nel disegno: {n}",
+    "label": "Il tuo commento",
+    "pauseFirst": "Metti in pausa il video per commentare un momento.",
+    "pinned": "Il tuo commento è fissato a questo momento.",
+    "send": "Commenta"
+  },
+  "draw": {
+    "clear": "Cancella",
+    "color": {
+      "blue": "Blu",
+      "green": "Verde",
+      "red": "Rosso",
+      "white": "Bianco",
+      "yellow": "Giallo"
+    },
+    "count": "{n} forme su {max}",
+    "full": "Il disegno è pieno.",
+    "tool": {
+      "arrow": "Freccia",
+      "ellipse": "Ellisse",
+      "pen": "Penna",
+      "rect": "Rettangolo"
+    },
+    "tools": "Strumenti di disegno",
+    "undo": "Annulla",
+    "width": "Spessore {n}"
+  },
+  "earlier": {
+    "hint": "Sola lettura. Fai clic su uno per vederne il momento, e il disegno sbiadito, sulla versione mostrata.",
+    "title": "Commenti della V{v}: {count}, {done} fatti"
+  },
+  "replies": {
+    "editLabel": "Modifica la tua risposta",
+    "label": "La tua risposta",
+    "placeholder": "Scrivi una risposta",
+    "removeAsk": "Rimuovere questa risposta?",
+    "removed": "Risposta rimossa",
+    "reply": "Rispondi",
+    "send": "Invia risposta",
+    "showEarlier": "Mostra risposte precedenti ({n})"
+  },
+  "former": "Un ex membro del team"
+}

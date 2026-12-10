@@ -20,7 +20,7 @@ import {
 import { editingApi } from '@/modules/editing/api/editing.api'
 import { editingErrorCode, editingErrorKey } from '@/modules/editing/editingErrors'
 import { formatDay } from '@/modules/editing/jobView'
-import { changesBlocked } from '@/modules/editing/review/reviewMath'
+import { changesBlocked } from '@catalyst/client-view/player'
 
 const props = defineProps<{
   agencyId: string

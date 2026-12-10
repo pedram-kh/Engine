@@ -3642,71 +3642,13 @@
           "toCurrent": "Taispeáin V{v}"
         },
         "player": {
-          "download": "Íoslódáil",
-          "noVersion": "Níor uaslódáladh aon leagan den fhógra seo fós.",
-          "marker": "Tuairim ag {time}",
-          "scrub": "Áit san fhíseán",
-          "play": "Seinn",
-          "pause": "Sos",
-          "back": "Beagán siar",
-          "forward": "Beagán ar aghaidh",
-          "speed": "Luas {speed}×",
-          "fullscreen": "Lánscáileán"
+          "noVersion": "Níor uaslódáladh aon leagan den fhógra seo fós."
         },
         "draw": {
-          "tools": "Uirlisí líníochta",
-          "tool": {
-            "pen": "Peann",
-            "arrow": "Saighead",
-            "rect": "Dronuilleog",
-            "ellipse": "Éilips"
-          },
-          "color": {
-            "red": "Dearg",
-            "yellow": "Buí",
-            "green": "Glas",
-            "blue": "Gorm",
-            "white": "Bán"
-          },
-          "width": "Leithead na líne {n}",
-          "undo": "Cealaigh",
-          "clear": "Glan",
-          "count": "{n} as {max} cruth",
-          "full": "Tá an líníocht lán.",
           "phone": "Oibríonn líníocht ar an bpictiúr ar ríomhaire. Anseo is féidir leat féachaint, tuairim a thabhairt agus cinneadh a dhéanamh."
         },
-        "composer": {
-          "pinned": "Tá do thuairim ceangailte leis an nóiméad seo.",
-          "pauseFirst": "Cuir an físeán ar sos chun tuairim a thabhairt ar nóiméad.",
-          "label": "Do thuairim",
-          "draw": "Líníocht",
-          "drawingCount": "Cruthanna sa líníocht: {n}",
-          "send": "Tabhair tuairim"
-        },
         "comments": {
-          "all": "Tuairimí",
-          "filter": "Taispeáin tuairimí",
-          "filters": {
-            "all": "Gach ceann {n}",
-            "open": "Oscailte {n}",
-            "done": "Déanta {n}"
-          },
-          "none": "Níl aon tuairimí ar an leagan seo fós.",
-          "noneHere": "Níl aon tuairim ag teacht leis an scagaire seo.",
-          "tick": "Marcáil an tuairim ag {time} mar déanta",
-          "doneByEditor": "Marcáilte mar déanta ag an eagarthóir",
-          "jump": "Téigh go {time}",
-          "editorTag": "Eagarthóir",
-          "drawing": "Líníocht",
-          "removed": "Baineadh an tuairim",
-          "editLabel": "Cuir do thuairim in eagar",
-          "save": "Sábháil",
-          "cancel": "Cealaigh",
-          "edited": "(curtha in eagar)",
-          "edit": "Cuir in eagar",
-          "remove": "Bain",
-          "removeAsk": "An bhfuil tú chun an tuairim seo a bhaint?",
-          "removeYes": "Bain"
+          "cancel": "Cealaigh"
         },
         "decision": {
           "title": "Do chinneadh ar an bhfógra seo",
@@ -3761,19 +3703,9 @@
           }
         },
         "replies": {
-          "reply": "Freagair",
-          "label": "Do fhreagra",
-          "placeholder": "Scríobh freagra",
-          "send": "Seol freagra",
-          "showEarlier": "Taispeáin freagraí níos luaithe ({n})",
-          "removed": "Baineadh an freagra",
-          "removeAsk": "An bhfuil tú chun an freagra seo a bhaint?",
-          "editLabel": "Cuir do fhreagra in eagar",
           "closed": "Tá freagraí dúnta: uaslódáladh leagan níos nuaí den fhógra seo."
         },
         "earlier": {
-          "title": "Tráchtanna ó V{v}: {count}, {done} déanta",
-          "hint": "Léamh amháin. Cliceáil ar cheann chun a nóiméad, agus a líníocht go lag, a fheiceáil ar an leagan atá ar taispeáint.",
           "ghost": "Líníocht ó V{v}"
         }
       },

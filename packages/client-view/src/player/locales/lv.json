@@ -1,0 +1,84 @@
+{
+  "player": {
+    "cannotPlay": "Šis pārlūks nevar atskaņot šo klipu. Lejupielādējiet to, lai noskatītos.",
+    "back": "Nedaudz atpakaļ",
+    "download": "Lejupielādēt",
+    "forward": "Nedaudz uz priekšu",
+    "fullscreen": "Pilnekrāns",
+    "marker": "Komentārs pie {time}",
+    "noVersion": "Šai reklāmai vēl nav augšupielādēta neviena versija.",
+    "pause": "Pauze",
+    "play": "Atskaņot",
+    "scrub": "Pozīcija video",
+    "speed": "Ātrums {speed}×"
+  },
+  "comments": {
+    "all": "Komentāri",
+    "cancel": "Atcelt",
+    "doneByEditor": "Montētājs atzīmēja kā paveiktu",
+    "drawing": "Zīmējums",
+    "edit": "Rediģēt",
+    "editLabel": "Rediģēt savu komentāru",
+    "edited": "(rediģēts)",
+    "editorTag": "Montētājs",
+    "filter": "Rādīt komentārus",
+    "filters": {
+      "all": "Visi {n}",
+      "done": "Paveikti {n}",
+      "open": "Atvērti {n}"
+    },
+    "jump": "Pāriet uz {time}",
+    "none": "Šai versijai vēl nav komentāru.",
+    "noneHere": "Šim filtram neatbilst neviens komentārs.",
+    "remove": "Noņemt",
+    "removeAsk": "Noņemt šo komentāru?",
+    "removeYes": "Noņemt",
+    "removed": "Komentārs noņemts",
+    "save": "Saglabāt",
+    "tick": "Atzīmēt komentāru pie {time} kā paveiktu"
+  },
+  "composer": {
+    "draw": "Zīmēt",
+    "drawingCount": "Formas zīmējumā: {n}",
+    "label": "Jūsu komentārs",
+    "pauseFirst": "Apturiet video, lai komentētu brīdi.",
+    "pinned": "Jūsu komentārs ir piesaistīts šim brīdim.",
+    "send": "Komentēt"
+  },
+  "draw": {
+    "clear": "Notīrīt",
+    "color": {
+      "blue": "Zila",
+      "green": "Zaļa",
+      "red": "Sarkana",
+      "white": "Balta",
+      "yellow": "Dzeltena"
+    },
+    "count": "{n} no {max} formām",
+    "full": "Zīmējums ir pilns.",
+    "tool": {
+      "arrow": "Bulta",
+      "ellipse": "Elipse",
+      "pen": "Pildspalva",
+      "rect": "Taisnstūris"
+    },
+    "tools": "Zīmēšanas rīki",
+    "undo": "Atsaukt",
+    "width": "Līnijas biezums {n}"
+  },
+  "earlier": {
+    "hint": "Tikai lasīšanai. Noklikšķini uz komentāra, lai redzētu tā brīdi un izbalējušo zīmējumu rādītajā versijā.",
+    "title": "V{v} komentāri: {count}, izdarīti {done}"
+  },
+  "replies": {
+    "editLabel": "Rediģēt atbildi",
+    "label": "Tava atbilde",
+    "placeholder": "Uzraksti atbildi",
+    "removeAsk": "Noņemt šo atbildi?",
+    "removed": "Atbilde noņemta",
+    "reply": "Atbildēt",
+    "send": "Sūtīt atbildi",
+    "showEarlier": "Rādīt agrākās atbildes ({n})"
+  },
+  "former": "Bijušais komandas loceklis"
+}
