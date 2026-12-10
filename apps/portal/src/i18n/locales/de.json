@@ -273,5 +273,147 @@
       "tooMany": "Beenden oder brechen Sie einen Upload ab, bevor Sie einen neuen starten.",
       "closed": "Diese Anfrage ist nicht mehr offen."
     }
+  },
+  "ads": {
+    "tab": "Anzeigen",
+    "yourAgency": "deine Agentur",
+    "creatorGone": "Ein ehemaliger Creator",
+    "cancel": "Abbrechen",
+    "close": "Schließen",
+    "save": "Speichern",
+    "retry": "Erneut versuchen",
+    "allAds": "Alle Anzeigen und die Bibliothek",
+    "backToAds": "Zurück zu den Anzeigen",
+    "backToBatch": "Zurück zum Paket",
+    "play": "{ad} abspielen",
+    "download": "{ad} herunterladen",
+    "labelVersion": "{ad} · V{n}",
+    "commentCount": "{count} Kommentar | {count} Kommentare",
+    "count": {
+      "ads": "{count} Anzeige | {count} Anzeigen",
+      "approved": "{count} freigegeben | {count} freigegeben",
+      "changes": "{count} Änderung angefragt | {count} Änderungen angefragt",
+      "notReviewed": "{count} nicht geprüft | {count} nicht geprüft",
+      "comments": "{count} Kommentar | {count} Kommentare"
+    },
+    "decision": {
+      "label": "Deine Entscheidung",
+      "approved": "Freigegeben",
+      "changes": "Änderungen angefragt",
+      "none": "Nicht geprüft"
+    },
+    "list": {
+      "title": "Anzeigen",
+      "sub": "Die Anzeigen, die deine Agentur dir zur Prüfung geschickt hat.",
+      "empty": "Dir wurden noch keine Anzeigen geschickt.",
+      "meta": "{ads} Anzeigen von {creators} Creatorn",
+      "open": "Öffnen"
+    },
+    "batch": {
+      "sub": "{ads} Anzeigen von {creators} Creatorn · gesendet von {agency}",
+      "empty": "In diesem Paket sind keine Anzeigen mehr.",
+      "folderReviewed": "{n} von {total} geprüft",
+      "hint": "Öffne eine Anzeige, um Kommentare an einer genauen Stelle zu hinterlassen. Du kannst auch auf das Bild zeichnen. Nichts wird gesendet, bevor du auf Senden drückst."
+    },
+    "footer": {
+      "reviewed": "{n} von {total} Anzeigen geprüft",
+      "hint": "Dein Feedback geht in einem Schritt an das Team, wenn du es sendest.",
+      "submit": "Feedback an {agency} senden",
+      "sent": "Dein Feedback wurde gesendet."
+    },
+    "submit": {
+      "title": "Feedback senden?",
+      "body": "Jede Entscheidung und jeder Kommentar geht auf einmal an {agency}. Danach kannst du sie nicht mehr ändern.",
+      "send": "Feedback senden"
+    },
+    "decisionPanel": {
+      "title": "Deine Entscheidung zu dieser Anzeige",
+      "approve": "Freigeben",
+      "changes": "Änderungen anfragen",
+      "approvedLine": "Freigegeben. Das geht an das Team, wenn du das Paket sendest.",
+      "changesLine": "Änderungen angefragt. {count} Kommentar geht an das Team, wenn du das Paket sendest. | Änderungen angefragt. {count} Kommentare gehen an das Team, wenn du das Paket sendest.",
+      "noneLine": "Gib diese Anzeige frei oder frage Änderungen an und sag, was sich ändern soll.",
+      "closed": "Diese Entscheidung wurde gesendet.",
+      "note": "Notiz für das Team (optional, wenn du kommentiert hast)",
+      "saveNote": "Notiz speichern",
+      "clear": "Meine Entscheidung zurücksetzen"
+    },
+    "item": {
+      "comments": "Kommentare",
+      "script": "Skript",
+      "details": "Details",
+      "commentsClosed": "Kommentare zu dieser Anzeige sind geschlossen: dein Feedback wurde gesendet.",
+      "drawPhone": "Zum Zeichnen auf dem Bild brauchst du einen Computer. Kommentieren kannst du hier trotzdem.",
+      "noScript": "Zu dieser Anzeige gibt es kein Skript.",
+      "both": "Beide",
+      "hook": "Einstieg {letter}",
+      "line": "Zeile {n}",
+      "newer": "Eine neuere Version dieser Anzeige wurde gesendet.",
+      "openNewer": "Neuere Version öffnen"
+    },
+    "details": {
+      "ad": "Anzeige",
+      "creator": "Creator",
+      "market": "Markt",
+      "hook": "Einstieg",
+      "version": "Version",
+      "length": "Länge",
+      "sent": "Gesendet",
+      "sentBy": "{when} von {agency}"
+    },
+    "conversation": {
+      "empty": "Noch keine Kommentare. Halte das Video an und schreib unten einen.",
+      "agency": "Agentur",
+      "notSent": "Noch nicht gesendet",
+      "drawing": "Zeichnung",
+      "removed": "Dieser Kommentar wurde entfernt.",
+      "reply": "Antworten",
+      "replyLabel": "Deine Antwort",
+      "edit": "Bearbeiten",
+      "delete": "Löschen",
+      "formerClient": "Ein ehemaliger Kollege"
+    },
+    "sent": {
+      "title": "Danke {name} — Feedback gesendet",
+      "titleNoName": "Danke — Feedback gesendet",
+      "sub": "{agency} hat deine Entscheidungen und Kommentare.",
+      "nextTitle": "Wie es weitergeht",
+      "step1": "Feedback erhalten",
+      "step1Body": "{agency} hat jede Entscheidung und jeden Kommentar, den du gesendet hast.",
+      "step2": "{agency} prüft deine Notizen",
+      "step2Body": "Fragen kommen als Antworten auf deine Kommentare zurück.",
+      "step3": "Der Editor setzt die Änderungen um",
+      "step3Body": "Nur die Anzeigen, zu denen du Änderungen angefragt hast, werden bearbeitet.",
+      "step4": "Du prüfst die neuen Versionen hier",
+      "step4Body": "Sie erscheinen in diesem Paket, sobald deine Agentur sie schickt.",
+      "viewComments": "Meine Kommentare ansehen",
+      "download": "{count} freigegebene Anzeige herunterladen | {count} freigegebene Anzeigen herunterladen",
+      "downloading": "Lade {n} von {total} herunter …",
+      "downloaded": "{count} Anzeige heruntergeladen. | {count} Anzeigen heruntergeladen."
+    },
+    "library": {
+      "title": "Bibliothek",
+      "sub": "Jede Anzeige, die du freigegeben hast, bereit für dein Media-Team.",
+      "wave": "Welle",
+      "allWaves": "Alle Wellen",
+      "empty": "Anzeigen, die du freigibst, erscheinen hier."
+    },
+    "home": {
+      "review": "{count} Anzeige in {batch} prüfen | {count} Anzeigen in {batch} prüfen"
+    },
+    "errors": {
+      "generic": "Etwas ist schiefgelaufen. Versuch es erneut.",
+      "gone": "Das ist nicht mehr verfügbar.",
+      "tooMany": "Zu viele Versuche. Warte eine Minute und versuch es erneut.",
+      "timeOutside": "Wähle eine Stelle innerhalb des Videos.",
+      "invalid": "Das konnte nicht gespeichert werden. Prüfe deinen Text und versuch es erneut.",
+      "stale": "Jemand aus deinem Unternehmen hat das gerade geändert. Sieh es dir noch einmal an.",
+      "submitted": "Dein Feedback zu diesem Paket wurde bereits gesendet.",
+      "needsNote": "Füge eine Notiz oder einen Kommentar im Video hinzu, um zu sagen, was sich ändern soll.",
+      "incomplete": "Entscheide über jede Anzeige, bevor du dein Feedback sendest.",
+      "submitStale": "Deine Agentur hat neuere Versionen gesendet. Sieh sie dir an, bevor du dein Feedback sendest.",
+      "downloadOff": "Downloads sind für diese Anzeige nicht eingeschaltet.",
+      "closed": "Antworten sind hier geschlossen."
+    }
   }
 }

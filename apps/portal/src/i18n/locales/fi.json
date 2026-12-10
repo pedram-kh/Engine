@@ -273,5 +273,147 @@
       "tooMany": "Viimeistele tai peruuta lataus ennen kuin aloitat uuden.",
       "closed": "Tämä pyyntö ei ole enää avoinna."
     }
+  },
+  "ads": {
+    "tab": "Mainokset",
+    "yourAgency": "toimistosi",
+    "creatorGone": "Entinen sisällöntuottaja",
+    "cancel": "Peruuta",
+    "close": "Sulje",
+    "save": "Tallenna",
+    "retry": "Yritä uudelleen",
+    "allAds": "Kaikki mainokset ja kirjasto",
+    "backToAds": "Takaisin mainoksiin",
+    "backToBatch": "Takaisin erään",
+    "play": "Toista {ad}",
+    "download": "Lataa {ad}",
+    "labelVersion": "{ad} · V{n}",
+    "commentCount": "Kommentteja: {count} | Kommentteja: {count}",
+    "count": {
+      "ads": "Mainoksia: {count} | Mainoksia: {count}",
+      "approved": "Hyväksytty: {count} | Hyväksytty: {count}",
+      "changes": "Muutospyyntöjä: {count} | Muutospyyntöjä: {count}",
+      "notReviewed": "Tarkistamatta: {count} | Tarkistamatta: {count}",
+      "comments": "Kommentteja: {count} | Kommentteja: {count}"
+    },
+    "decision": {
+      "label": "Päätöksesi",
+      "approved": "Hyväksytty",
+      "changes": "Muutoksia pyydetty",
+      "none": "Tarkistamatta"
+    },
+    "list": {
+      "title": "Mainokset",
+      "sub": "Mainokset, jotka toimistosi lähetti sinulle tarkistettaviksi.",
+      "empty": "Sinulle ei ole vielä lähetetty mainoksia.",
+      "meta": "{ads} mainosta, {creators} tekijää",
+      "open": "Avaa"
+    },
+    "batch": {
+      "sub": "{ads} mainosta, {creators} tekijää · lähettäjä {agency}",
+      "empty": "Tässä erässä ei ole enää mainoksia.",
+      "folderReviewed": "{n}/{total} tarkistettu",
+      "hint": "Avaa mainos kommentoidaksesi tarkkaa kohtaa. Voit myös piirtää kuvaan. Mitään ei lähetetä ennen kuin painat Lähetä."
+    },
+    "footer": {
+      "reviewed": "{n}/{total} mainosta tarkistettu",
+      "hint": "Palautteesi lähtee tiimille kerralla, kun lähetät sen.",
+      "submit": "Lähetä palaute: {agency}",
+      "sent": "Palautteesi on lähetetty."
+    },
+    "submit": {
+      "title": "Lähetetäänkö palautteesi?",
+      "body": "Jokainen päätös ja kommentti lähtee kerralla: {agency}. Sen jälkeen et voi enää muuttaa niitä.",
+      "send": "Lähetä palaute"
+    },
+    "decisionPanel": {
+      "title": "Päätöksesi tästä mainoksesta",
+      "approve": "Hyväksy",
+      "changes": "Pyydä muutoksia",
+      "approvedLine": "Hyväksytty. Tämä lähtee tiimille, kun lähetät erän.",
+      "changesLine": "Muutoksia pyydetty. Kommentteja tiimille erän lähetyksessä: {count}. | Muutoksia pyydetty. Kommentteja tiimille erän lähetyksessä: {count}.",
+      "noneLine": "Hyväksy tämä mainos tai pyydä muutoksia ja kerro, mitä pitää muuttaa.",
+      "closed": "Tämä päätös on lähetetty.",
+      "note": "Huomautus tiimille (vapaaehtoinen, jos kommentoit)",
+      "saveNote": "Tallenna huomautus",
+      "clear": "Tyhjennä päätökseni"
+    },
+    "item": {
+      "comments": "Kommentit",
+      "script": "Käsikirjoitus",
+      "details": "Tiedot",
+      "commentsClosed": "Tämän mainoksen kommentointi on suljettu: palautteesi on lähetetty.",
+      "drawPhone": "Kuvaan piirtäminen vaatii tietokoneen. Voit silti kommentoida tässä.",
+      "noScript": "Tällä mainoksella ei ole käsikirjoitusta.",
+      "both": "Molemmat",
+      "hook": "Koukku {letter}",
+      "line": "Rivi {n}",
+      "newer": "Tästä mainoksesta on lähetetty uudempi versio.",
+      "openNewer": "Avaa uudempi versio"
+    },
+    "details": {
+      "ad": "Mainos",
+      "creator": "Tekijä",
+      "market": "Markkina",
+      "hook": "Koukku",
+      "version": "Versio",
+      "length": "Kesto",
+      "sent": "Lähetetty",
+      "sentBy": "{when}, lähettäjä {agency}"
+    },
+    "conversation": {
+      "empty": "Ei vielä kommentteja. Pysäytä video ja kirjoita kommentti alle.",
+      "agency": "Toimisto",
+      "notSent": "Ei vielä lähetetty",
+      "drawing": "Piirros",
+      "removed": "Tämä kommentti on poistettu.",
+      "reply": "Vastaa",
+      "replyLabel": "Vastauksesi",
+      "edit": "Muokkaa",
+      "delete": "Poista",
+      "formerClient": "Entinen kollega"
+    },
+    "sent": {
+      "title": "Kiitos {name} — palaute lähetetty",
+      "titleNoName": "Kiitos — palaute lähetetty",
+      "sub": "{agency} on saanut päätöksesi ja kommenttisi.",
+      "nextTitle": "Mitä seuraavaksi tapahtuu",
+      "step1": "Palaute vastaanotettu",
+      "step1Body": "{agency} on saanut jokaisen lähettämäsi päätöksen ja kommentin.",
+      "step2": "{agency} käy muistiinpanosi läpi",
+      "step2Body": "Kysymykset tulevat vastauksina kommentteihisi.",
+      "step3": "Leikkaaja tekee muutokset",
+      "step3Body": "Vain mainokset, joihin pyysit muutoksia, muokataan.",
+      "step4": "Tarkistat uudet versiot täällä",
+      "step4Body": "Ne näkyvät tässä erässä, kun toimistosi lähettää ne.",
+      "viewComments": "Näytä kommenttini",
+      "download": "Lataa hyväksytyt mainokset ({count}) | Lataa hyväksytyt mainokset ({count})",
+      "downloading": "Ladataan {n}/{total}…",
+      "downloaded": "Ladattu: {count}. | Ladattu: {count}."
+    },
+    "library": {
+      "title": "Kirjasto",
+      "sub": "Jokainen hyväksymäsi mainos valmiina mediatiimillesi.",
+      "wave": "Aalto",
+      "allWaves": "Kaikki aallot",
+      "empty": "Hyväksymäsi mainokset näkyvät täällä."
+    },
+    "home": {
+      "review": "Tarkista mainokset ({count}) erässä {batch} | Tarkista mainokset ({count}) erässä {batch}"
+    },
+    "errors": {
+      "generic": "Jokin meni vikaan. Yritä uudelleen.",
+      "gone": "Tämä ei ole enää saatavilla.",
+      "tooMany": "Liian monta yritystä. Odota minuutti ja yritä uudelleen.",
+      "timeOutside": "Valitse kohta videon sisältä.",
+      "invalid": "Tallennus epäonnistui. Tarkista tekstisi ja yritä uudelleen.",
+      "stale": "Joku yrityksestäsi muutti tätä juuri. Katso uudelleen.",
+      "submitted": "Palautteesi tästä erästä on jo lähetetty.",
+      "needsNote": "Lisää huomautus tai kommentti videoon kertoaksesi, mitä pitää muuttaa.",
+      "incomplete": "Tee päätös jokaisesta mainoksesta ennen kuin lähetät palautteesi.",
+      "submitStale": "Toimistosi lähetti uudempia versioita. Katso ne ennen kuin lähetät palautteesi.",
+      "downloadOff": "Lataukset eivät ole käytössä tälle mainokselle.",
+      "closed": "Vastaukset on suljettu tässä."
+    }
   }
 }

@@ -273,5 +273,147 @@
       "tooMany": "Termina o annulla un caricamento prima di iniziarne un altro.",
       "closed": "Quella richiesta non è più aperta."
     }
+  },
+  "ads": {
+    "tab": "Annunci",
+    "yourAgency": "la tua agenzia",
+    "creatorGone": "Un ex creator",
+    "cancel": "Annulla",
+    "close": "Chiudi",
+    "save": "Salva",
+    "retry": "Riprova",
+    "allAds": "Tutti gli annunci e la libreria",
+    "backToAds": "Torna agli annunci",
+    "backToBatch": "Torna al lotto",
+    "play": "Riproduci {ad}",
+    "download": "Scarica {ad}",
+    "labelVersion": "{ad} · V{n}",
+    "commentCount": "{count} commento | {count} commenti",
+    "count": {
+      "ads": "{count} annuncio | {count} annunci",
+      "approved": "{count} approvato | {count} approvati",
+      "changes": "{count} modifica richiesta | {count} modifiche richieste",
+      "notReviewed": "{count} da rivedere | {count} da rivedere",
+      "comments": "{count} commento | {count} commenti"
+    },
+    "decision": {
+      "label": "La tua decisione",
+      "approved": "Approvato",
+      "changes": "Modifiche richieste",
+      "none": "Da rivedere"
+    },
+    "list": {
+      "title": "Annunci",
+      "sub": "Gli annunci che la tua agenzia ti ha inviato da rivedere.",
+      "empty": "Non ti è ancora stato inviato nessun annuncio.",
+      "meta": "{ads} annunci di {creators} creator",
+      "open": "Apri"
+    },
+    "batch": {
+      "sub": "{ads} annunci di {creators} creator · inviato da {agency}",
+      "empty": "In questo lotto non ci sono più annunci.",
+      "folderReviewed": "{n} di {total} rivisti",
+      "hint": "Apri un annuncio per commentare un momento preciso. Puoi anche disegnare sull’immagine. Nulla viene inviato finché non premi Invia."
+    },
+    "footer": {
+      "reviewed": "{n} di {total} annunci rivisti",
+      "hint": "Il tuo feedback arriva al team tutto insieme quando lo invii.",
+      "submit": "Invia il feedback a {agency}",
+      "sent": "Il tuo feedback è stato inviato."
+    },
+    "submit": {
+      "title": "Inviare il feedback?",
+      "body": "Ogni decisione e commento arriva a {agency} tutto insieme. Dopo non potrai più cambiarli.",
+      "send": "Invia feedback"
+    },
+    "decisionPanel": {
+      "title": "La tua decisione su questo annuncio",
+      "approve": "Approva",
+      "changes": "Chiedi modifiche",
+      "approvedLine": "Approvato. Arriva al team quando invii il lotto.",
+      "changesLine": "Modifiche richieste. {count} commento arriva al team quando invii il lotto. | Modifiche richieste. {count} commenti arrivano al team quando invii il lotto.",
+      "noneLine": "Approva questo annuncio oppure chiedi modifiche e di’ cosa cambiare.",
+      "closed": "Questa decisione è stata inviata.",
+      "note": "Nota per il team (facoltativa se hai commentato)",
+      "saveNote": "Salva nota",
+      "clear": "Annulla la mia decisione"
+    },
+    "item": {
+      "comments": "Commenti",
+      "script": "Copione",
+      "details": "Dettagli",
+      "commentsClosed": "I commenti su questo annuncio sono chiusi: il tuo feedback è stato inviato.",
+      "drawPhone": "Per disegnare sull’immagine serve un computer. Puoi comunque commentare qui.",
+      "noScript": "Questo annuncio non ha un copione.",
+      "both": "Entrambe",
+      "hook": "Gancio {letter}",
+      "line": "Riga {n}",
+      "newer": "È stata inviata una versione più recente di questo annuncio.",
+      "openNewer": "Apri la versione più recente"
+    },
+    "details": {
+      "ad": "Annuncio",
+      "creator": "Creator",
+      "market": "Mercato",
+      "hook": "Gancio",
+      "version": "Versione",
+      "length": "Durata",
+      "sent": "Inviato",
+      "sentBy": "{when} da {agency}"
+    },
+    "conversation": {
+      "empty": "Ancora nessun commento. Metti in pausa il video e scrivine uno qui sotto.",
+      "agency": "Agenzia",
+      "notSent": "Non ancora inviato",
+      "drawing": "Disegno",
+      "removed": "Questo commento è stato rimosso.",
+      "reply": "Rispondi",
+      "replyLabel": "La tua risposta",
+      "edit": "Modifica",
+      "delete": "Elimina",
+      "formerClient": "Un ex collega"
+    },
+    "sent": {
+      "title": "Grazie {name} — feedback inviato",
+      "titleNoName": "Grazie — feedback inviato",
+      "sub": "{agency} ha le tue decisioni e i tuoi commenti.",
+      "nextTitle": "Cosa succede adesso",
+      "step1": "Feedback ricevuto",
+      "step1Body": "{agency} ha ogni decisione e commento che hai inviato.",
+      "step2": "{agency} rivede le tue note",
+      "step2Body": "Le domande tornano come risposte ai tuoi commenti.",
+      "step3": "Il montatore fa le modifiche",
+      "step3Body": "Vengono modificati solo gli annunci per cui hai chiesto modifiche.",
+      "step4": "Rivedi le nuove versioni qui",
+      "step4Body": "Compaiono in questo lotto quando la tua agenzia le invia.",
+      "viewComments": "Vedi i miei commenti",
+      "download": "Scarica {count} annuncio approvato | Scarica {count} annunci approvati",
+      "downloading": "Download {n} di {total}…",
+      "downloaded": "{count} annuncio scaricato. | {count} annunci scaricati."
+    },
+    "library": {
+      "title": "Libreria",
+      "sub": "Ogni annuncio che hai approvato, pronto per il tuo team media.",
+      "wave": "Ondata",
+      "allWaves": "Tutte le ondate",
+      "empty": "Gli annunci che approvi compaiono qui."
+    },
+    "home": {
+      "review": "Rivedi {count} annuncio in {batch} | Rivedi {count} annunci in {batch}"
+    },
+    "errors": {
+      "generic": "Qualcosa è andato storto. Riprova.",
+      "gone": "Non è più disponibile.",
+      "tooMany": "Troppi tentativi. Aspetta un minuto e riprova.",
+      "timeOutside": "Scegli un momento all’interno del video.",
+      "invalid": "Impossibile salvare. Controlla il testo e riprova.",
+      "stale": "Qualcuno della tua azienda ha appena cambiato questo. Guarda di nuovo.",
+      "submitted": "Il tuo feedback su questo lotto è già stato inviato.",
+      "needsNote": "Aggiungi una nota o un commento sul video per dire cosa cambiare.",
+      "incomplete": "Decidi su ogni annuncio prima di inviare il feedback.",
+      "submitStale": "La tua agenzia ha inviato versioni più recenti. Guardale prima di inviare il feedback.",
+      "downloadOff": "I download non sono attivi per questo annuncio.",
+      "closed": "Qui le risposte sono chiuse."
+    }
   }
 }

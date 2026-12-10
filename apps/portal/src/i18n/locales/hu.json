@@ -273,5 +273,147 @@
       "tooMany": "Fejezzen be vagy szakítson meg egy feltöltést, mielőtt újat kezd.",
       "closed": "Ez a kérés már nem nyitott."
     }
+  },
+  "ads": {
+    "tab": "Hirdetések",
+    "yourAgency": "az ügynökséged",
+    "creatorGone": "Egykori alkotó",
+    "cancel": "Mégse",
+    "close": "Bezárás",
+    "save": "Mentés",
+    "retry": "Újra",
+    "allAds": "Minden hirdetés és a tár",
+    "backToAds": "Vissza a hirdetésekhez",
+    "backToBatch": "Vissza a csomaghoz",
+    "play": "{ad} lejátszása",
+    "download": "{ad} letöltése",
+    "labelVersion": "{ad} · V{n}",
+    "commentCount": "{count} hozzászólás | {count} hozzászólás",
+    "count": {
+      "ads": "{count} hirdetés | {count} hirdetés",
+      "approved": "{count} jóváhagyva | {count} jóváhagyva",
+      "changes": "{count} módosítást kértek | {count} módosítást kértek",
+      "notReviewed": "{count} nincs átnézve | {count} nincs átnézve",
+      "comments": "{count} hozzászólás | {count} hozzászólás"
+    },
+    "decision": {
+      "label": "A döntésed",
+      "approved": "Jóváhagyva",
+      "changes": "Módosítást kértek",
+      "none": "Nincs átnézve"
+    },
+    "list": {
+      "title": "Hirdetések",
+      "sub": "A hirdetések, amelyeket az ügynökséged átnézésre küldött.",
+      "empty": "Még nem küldtek neked hirdetést.",
+      "meta": "{ads} hirdetés {creators} alkotótól",
+      "open": "Megnyitás"
+    },
+    "batch": {
+      "sub": "{ads} hirdetés {creators} alkotótól · küldte: {agency}",
+      "empty": "Ebben a csomagban már nincs hirdetés.",
+      "folderReviewed": "{n}/{total} átnézve",
+      "hint": "Nyiss meg egy hirdetést, hogy egy pontos pillanathoz szólj hozzá. A képre rajzolni is tudsz. Semmi nem megy el, amíg meg nem nyomod a Küldést."
+    },
+    "footer": {
+      "reviewed": "{n}/{total} hirdetés átnézve",
+      "hint": "A visszajelzésed egyszerre megy a csapathoz, amikor elküldöd.",
+      "submit": "Visszajelzés küldése: {agency}",
+      "sent": "A visszajelzésedet elküldtük."
+    },
+    "submit": {
+      "title": "Elküldöd a visszajelzést?",
+      "body": "Minden döntés és hozzászólás egyszerre megy: {agency}. Utána már nem módosíthatod őket.",
+      "send": "Visszajelzés küldése"
+    },
+    "decisionPanel": {
+      "title": "A döntésed erről a hirdetésről",
+      "approve": "Jóváhagyás",
+      "changes": "Módosítás kérése",
+      "approvedLine": "Jóváhagyva. Ez a csomag elküldésekor megy a csapathoz.",
+      "changesLine": "Módosítást kértek. A csomaggal a csapathoz menő hozzászólások: {count}. | Módosítást kértek. A csomaggal a csapathoz menő hozzászólások: {count}.",
+      "noneLine": "Hagyd jóvá a hirdetést, vagy kérj módosítást, és írd meg, mit kell változtatni.",
+      "closed": "Ezt a döntést elküldték.",
+      "note": "Megjegyzés a csapatnak (nem kötelező, ha hozzászóltál)",
+      "saveNote": "Megjegyzés mentése",
+      "clear": "Döntésem törlése"
+    },
+    "item": {
+      "comments": "Hozzászólások",
+      "script": "Forgatókönyv",
+      "details": "Részletek",
+      "commentsClosed": "A hirdetéshez már nem lehet hozzászólni: a visszajelzésedet elküldtük.",
+      "drawPhone": "A képre rajzoláshoz számítógép kell. Hozzászólni itt így is tudsz.",
+      "noScript": "Ehhez a hirdetéshez nincs forgatókönyv.",
+      "both": "Mindkettő",
+      "hook": "Horog {letter}",
+      "line": "{n}. sor",
+      "newer": "A hirdetés újabb verzióját küldték el.",
+      "openNewer": "Újabb verzió megnyitása"
+    },
+    "details": {
+      "ad": "Hirdetés",
+      "creator": "Alkotó",
+      "market": "Piac",
+      "hook": "Horog",
+      "version": "Verzió",
+      "length": "Hossz",
+      "sent": "Elküldve",
+      "sentBy": "{when}, küldte: {agency}"
+    },
+    "conversation": {
+      "empty": "Még nincs hozzászólás. Állítsd meg a videót, és írj egyet lent.",
+      "agency": "Ügynökség",
+      "notSent": "Még nincs elküldve",
+      "drawing": "Rajz",
+      "removed": "Ezt a hozzászólást eltávolították.",
+      "reply": "Válasz",
+      "replyLabel": "A válaszod",
+      "edit": "Szerkesztés",
+      "delete": "Törlés",
+      "formerClient": "Egykori kolléga"
+    },
+    "sent": {
+      "title": "Köszönjük, {name} — visszajelzés elküldve",
+      "titleNoName": "Köszönjük — visszajelzés elküldve",
+      "sub": "{agency} megkapta a döntéseidet és hozzászólásaidat.",
+      "nextTitle": "Mi történik ezután",
+      "step1": "Visszajelzés megérkezett",
+      "step1Body": "{agency} megkapta minden elküldött döntésedet és hozzászólásodat.",
+      "step2": "{agency} átnézi a megjegyzéseidet",
+      "step2Body": "A kérdések válaszként érkeznek a hozzászólásaidra.",
+      "step3": "A vágó elvégzi a módosításokat",
+      "step3Body": "Csak azokat a hirdetéseket szerkesztik, amelyeknél módosítást kértél.",
+      "step4": "Az új verziókat itt nézed át",
+      "step4Body": "Ebben a csomagban jelennek meg, amikor az ügynökséged elküldi őket.",
+      "viewComments": "Hozzászólásaim megtekintése",
+      "download": "{count} jóváhagyott hirdetés letöltése | {count} jóváhagyott hirdetés letöltése",
+      "downloading": "Letöltés: {n}/{total}…",
+      "downloaded": "{count} hirdetés letöltve. | {count} hirdetés letöltve."
+    },
+    "library": {
+      "title": "Tár",
+      "sub": "Minden hirdetés, amelyet jóváhagytál, átadásra készen a médiacsapatodnak.",
+      "wave": "Hullám",
+      "allWaves": "Minden hullám",
+      "empty": "Az általad jóváhagyott hirdetések itt jelennek meg."
+    },
+    "home": {
+      "review": "{count} hirdetés átnézése itt: {batch} | {count} hirdetés átnézése itt: {batch}"
+    },
+    "errors": {
+      "generic": "Hiba történt. Próbáld újra.",
+      "gone": "Ez már nem érhető el.",
+      "tooMany": "Túl sok próbálkozás. Várj egy percet, és próbáld újra.",
+      "timeOutside": "Válassz egy pillanatot a videón belül.",
+      "invalid": "Nem sikerült menteni. Ellenőrizd a szöveget, és próbáld újra.",
+      "stale": "Valaki a cégedtől épp most módosította ezt. Nézd meg újra.",
+      "submitted": "A csomagra adott visszajelzésedet már elküldték.",
+      "needsNote": "Adj hozzá megjegyzést vagy hozzászólást a videón, hogy megírd, mit kell változtatni.",
+      "incomplete": "Dönts minden hirdetésről, mielőtt elküldöd a visszajelzést.",
+      "submitStale": "Az ügynökséged újabb verziókat küldött. Nézd meg őket, mielőtt elküldöd a visszajelzést.",
+      "downloadOff": "Ennél a hirdetésnél a letöltés nincs bekapcsolva.",
+      "closed": "Itt már nem lehet válaszolni."
+    }
   }
 }

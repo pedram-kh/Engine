@@ -273,5 +273,147 @@
       "tooMany": "Terminați sau anulați o încărcare înainte să începeți alta.",
       "closed": "Cererea nu mai este deschisă."
     }
+  },
+  "ads": {
+    "tab": "Reclame",
+    "yourAgency": "agenția ta",
+    "creatorGone": "Un fost creator",
+    "cancel": "Anulează",
+    "close": "Închide",
+    "save": "Salvează",
+    "retry": "Încearcă din nou",
+    "allAds": "Toate reclamele și biblioteca",
+    "backToAds": "Înapoi la reclame",
+    "backToBatch": "Înapoi la lot",
+    "play": "Redă {ad}",
+    "download": "Descarcă {ad}",
+    "labelVersion": "{ad} · V{n}",
+    "commentCount": "Comentarii: {count} | Comentarii: {count}",
+    "count": {
+      "ads": "Reclame: {count} | Reclame: {count}",
+      "approved": "Aprobate: {count} | Aprobate: {count}",
+      "changes": "Modificări cerute: {count} | Modificări cerute: {count}",
+      "notReviewed": "Nevăzute: {count} | Nevăzute: {count}",
+      "comments": "Comentarii: {count} | Comentarii: {count}"
+    },
+    "decision": {
+      "label": "Decizia ta",
+      "approved": "Aprobată",
+      "changes": "Modificări cerute",
+      "none": "Nevăzută"
+    },
+    "list": {
+      "title": "Reclame",
+      "sub": "Reclamele pe care agenția ți le-a trimis spre verificare.",
+      "empty": "Încă nu ți s-au trimis reclame.",
+      "meta": "Reclame: {ads} · creatori: {creators}",
+      "open": "Deschide"
+    },
+    "batch": {
+      "sub": "Reclame: {ads} · creatori: {creators} · trimis de {agency}",
+      "empty": "În acest lot nu mai sunt reclame.",
+      "folderReviewed": "Văzute {n} din {total}",
+      "hint": "Deschide o reclamă ca să comentezi un moment exact. Poți și să desenezi pe imagine. Nimic nu se trimite până nu apeși Trimite."
+    },
+    "footer": {
+      "reviewed": "Văzute {n} din {total} reclame",
+      "hint": "Feedbackul tău ajunge la echipă dintr-odată, când îl trimiți.",
+      "submit": "Trimite feedbackul către {agency}",
+      "sent": "Feedbackul tău a fost trimis."
+    },
+    "submit": {
+      "title": "Trimiți feedbackul?",
+      "body": "Fiecare decizie și comentariu ajung dintr-odată la {agency}. După aceea nu le mai poți schimba.",
+      "send": "Trimite feedbackul"
+    },
+    "decisionPanel": {
+      "title": "Decizia ta despre această reclamă",
+      "approve": "Aprobă",
+      "changes": "Cere modificări",
+      "approvedLine": "Aprobată. Ajunge la echipă când trimiți lotul.",
+      "changesLine": "Modificări cerute. Comentarii care ajung la echipă odată cu lotul: {count}. | Modificări cerute. Comentarii care ajung la echipă odată cu lotul: {count}.",
+      "noneLine": "Aprobă această reclamă sau cere modificări și spune ce trebuie schimbat.",
+      "closed": "Această decizie a fost trimisă.",
+      "note": "Notă pentru echipă (opțională dacă ai comentat)",
+      "saveNote": "Salvează nota",
+      "clear": "Șterge decizia mea"
+    },
+    "item": {
+      "comments": "Comentarii",
+      "script": "Scenariu",
+      "details": "Detalii",
+      "commentsClosed": "Comentariile la această reclamă sunt închise: feedbackul tău a fost trimis.",
+      "drawPhone": "Pentru a desena pe imagine ai nevoie de un computer. Poți comenta aici în continuare.",
+      "noScript": "Această reclamă nu are scenariu.",
+      "both": "Ambele",
+      "hook": "Cârlig {letter}",
+      "line": "Rândul {n}",
+      "newer": "A fost trimisă o versiune mai nouă a acestei reclame.",
+      "openNewer": "Deschide versiunea mai nouă"
+    },
+    "details": {
+      "ad": "Reclamă",
+      "creator": "Creator",
+      "market": "Piață",
+      "hook": "Cârlig",
+      "version": "Versiune",
+      "length": "Durată",
+      "sent": "Trimisă",
+      "sentBy": "{when}, de {agency}"
+    },
+    "conversation": {
+      "empty": "Încă nu sunt comentarii. Pune videoclipul pe pauză și scrie unul mai jos.",
+      "agency": "Agenție",
+      "notSent": "Încă netrimis",
+      "drawing": "Desen",
+      "removed": "Acest comentariu a fost eliminat.",
+      "reply": "Răspunde",
+      "replyLabel": "Răspunsul tău",
+      "edit": "Editează",
+      "delete": "Șterge",
+      "formerClient": "Un fost coleg"
+    },
+    "sent": {
+      "title": "Mulțumim, {name} — feedback trimis",
+      "titleNoName": "Mulțumim — feedback trimis",
+      "sub": "{agency} are deciziile și comentariile tale.",
+      "nextTitle": "Ce urmează",
+      "step1": "Feedback primit",
+      "step1Body": "{agency} are fiecare decizie și comentariu trimis de tine.",
+      "step2": "{agency} îți analizează notițele",
+      "step2Body": "Întrebările vin ca răspunsuri la comentariile tale.",
+      "step3": "Editorul face modificările",
+      "step3Body": "Se editează doar reclamele la care ai cerut modificări.",
+      "step4": "Verifici versiunile noi aici",
+      "step4Body": "Apar în acest lot când agenția le trimite.",
+      "viewComments": "Vezi comentariile mele",
+      "download": "Descarcă reclamele aprobate ({count}) | Descarcă reclamele aprobate ({count})",
+      "downloading": "Se descarcă {n} din {total}…",
+      "downloaded": "Descărcate: {count}. | Descărcate: {count}."
+    },
+    "library": {
+      "title": "Bibliotecă",
+      "sub": "Fiecare reclamă aprobată de tine, gata pentru echipa ta media.",
+      "wave": "Val",
+      "allWaves": "Toate valurile",
+      "empty": "Reclamele pe care le aprobi apar aici."
+    },
+    "home": {
+      "review": "Verifică reclamele ({count}) din {batch} | Verifică reclamele ({count}) din {batch}"
+    },
+    "errors": {
+      "generic": "Ceva nu a mers. Încearcă din nou.",
+      "gone": "Nu mai este disponibil.",
+      "tooMany": "Prea multe încercări. Așteaptă un minut și încearcă din nou.",
+      "timeOutside": "Alege un moment din interiorul videoclipului.",
+      "invalid": "Nu s-a putut salva. Verifică textul și încearcă din nou.",
+      "stale": "Cineva din compania ta tocmai a schimbat asta. Uită-te din nou.",
+      "submitted": "Feedbackul tău pentru acest lot a fost deja trimis.",
+      "needsNote": "Adaugă o notă sau un comentariu pe videoclip ca să spui ce trebuie schimbat.",
+      "incomplete": "Decide pentru fiecare reclamă înainte de a trimite feedbackul.",
+      "submitStale": "Agenția a trimis versiuni mai noi. Uită-te la ele înainte de a trimite feedbackul.",
+      "downloadOff": "Descărcările nu sunt activate pentru această reclamă.",
+      "closed": "Răspunsurile sunt închise aici."
+    }
   }
 }

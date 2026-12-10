@@ -18,6 +18,7 @@ use App\Modules\Strategy\Models\HandoffBrief;
 use App\Modules\Strategy\Models\WaveCreator;
 use App\Modules\Strategy\Models\WaveScriptVersion;
 use App\Modules\Waves\Models\Wave;
+use App\Modules\Waves\Models\WaveMarket;
 use Illuminate\Support\Collection;
 
 /**
@@ -61,7 +62,7 @@ final class ClientAdPortalReader
         $creators = [];
         foreach ($items as $i) {
             $key = $facts['folder'][$i->id];
-            $creators[$key] ??= ['id' => $key, 'name' => $facts['creator'][$i->id], 'item_count' => 0, 'decided_count' => 0];
+            $creators[$key] ??= ['id' => $key, 'name' => $facts['creator'][$i->id], 'market' => $facts['market'][$i->id], 'item_count' => 0, 'decided_count' => 0];
             $creators[$key]['item_count']++;
             $creators[$key]['decided_count'] += isset($facts['drafts'][$i->id]) || isset($facts['decisions'][$i->id]) ? 1 : 0;
         }
@@ -91,7 +92,7 @@ final class ClientAdPortalReader
 
         return [
             'batch' => $this->batchBlock($batch),
-            'creator' => ['id' => $creatorKey, 'name' => $facts['creator'][$first->id]],
+            'creator' => ['id' => $creatorKey, 'name' => $facts['creator'][$first->id], 'market' => $facts['market'][$first->id]],
             'items' => array_values($mine->map(fn (ClientAdBatchItem $i): array => $this->card($i, $facts, $batch))->all()),
         ];
     }
@@ -107,7 +108,7 @@ final class ClientAdPortalReader
 
         return $this->card($item, $facts, $batch) + [
             'batch' => $this->batchBlock($batch),
-            'creator' => ['id' => $facts['folder'][$item->id], 'name' => $facts['creator'][$item->id]],
+            'creator' => ['id' => $facts['folder'][$item->id], 'name' => $facts['creator'][$item->id], 'market' => $facts['market'][$item->id]],
             'details' => ['duration_ms' => $v?->reported_duration_ms, 'width' => $v?->reported_width, 'height' => $v?->reported_height, 'container' => $v?->container],
             'script' => $this->script($item),
             'history' => array_values($history->map(static fn (ClientAdBatchItem $h): array => [
@@ -138,13 +139,16 @@ final class ClientAdPortalReader
      * Everything the cards need, read once for a set of items.
      *
      * @param  Collection<int, ClientAdBatchItem>  $items
-     * @return array{folder: array<int, string>, creator: array<int, string|null>, drafts: array<int, ClientAdDraft>, people: array<int, string>, comments: array<int, int>, versions: Collection<int, EditingAdVersion>, thumbs: array<int, string>, decisions: array<int, string>}
+     * @return array{folder: array<int, string>, creator: array<int, string|null>, market: array<int, array{code: string, name: string}|null>, drafts: array<int, ClientAdDraft>, people: array<int, string>, comments: array<int, int>, versions: Collection<int, EditingAdVersion>, thumbs: array<int, string>, decisions: array<int, string>}
      */
     private function facts(ClientPerson $person, Collection $items): array
     {
         $jobs = EditingJob::query()->withoutGlobalScopes()->whereIn('id', $items->pluck('job_id')->unique()->all())->get(['id', 'brief_id', 'creator_id'])->keyBy('id');
         $briefs = HandoffBrief::query()->withoutGlobalScopes()->whereIn('id', $jobs->pluck('brief_id')->unique()->all())->pluck('wave_creator_id', 'id');
-        $slots = WaveCreator::query()->withoutGlobalScopes()->whereIn('id', $briefs->values()->unique()->all())->pluck('ulid', 'id');
+        $slotRows = WaveCreator::query()->withoutGlobalScopes()->whereIn('id', $briefs->values()->unique()->all())->get(['id', 'ulid', 'market_id'])->keyBy('id');
+        $slots = $slotRows->map(static fn (WaveCreator $w): string => $w->ulid);
+        // PL-8 Session B (R.5.15 (2)): the folder's market for the Details tab and the folder badge (the wave's market, already shown to the brand).
+        $markets = WaveMarket::query()->withoutGlobalScopes()->whereIn('id', $slotRows->pluck('market_id')->unique()->all())->get(['id', 'code', 'name'])->keyBy('id');
         $creators = Creator::query()->withoutGlobalScopes()->whereIn('id', $jobs->pluck('creator_id')->unique()->all())->get()->keyBy('id');
         $drafts = ClientAdDraft::query()->withoutGlobalScopes()->whereIn('item_id', $items->pluck('id')->all())->get()->keyBy('item_id');
         $people = ClientPerson::query()->withoutGlobalScopes()->whereIn('id', $drafts->pluck('client_person_id')->filter()->unique()->all())->pluck('name', 'id');
@@ -156,23 +160,27 @@ final class ClientAdPortalReader
 
         $folder = [];
         $creator = [];
+        $market = [];
         foreach ($items as $i) {
             $job = $jobs->get($i->job_id);
             $slotId = $job === null ? null : ($briefs[$job->brief_id] ?? null);
             $folder[$i->id] = (string) ($slotId === null ? '' : ($slots[$slotId] ?? ''));
+            $slotRow = $slotId === null ? null : $slotRows->get($slotId);
+            $m = $slotRow === null ? null : $markets->get($slotRow->market_id);
+            $market[$i->id] = $m === null ? null : ['code' => $m->code, 'name' => $m->name];
             $c = $job === null ? null : $creators->get($job->creator_id);
             $creator[$i->id] = $c === null || $c->isErased() ? null : $c->display_name;
         }
 
         return [
-            'folder' => $folder, 'creator' => $creator, 'drafts' => $drafts->all(), 'people' => $people->all(),
+            'folder' => $folder, 'creator' => $creator, 'market' => $market, 'drafts' => $drafts->all(), 'people' => $people->all(),
             'comments' => array_map('intval', $comments->all()), 'versions' => $versions, 'thumbs' => ClientAdMedia::thumbnails($items),
             'decisions' => ClientAdApprovals::decisions($items),
         ];
     }
 
     /**
-     * @param  array{folder: array<int, string>, creator: array<int, string|null>, drafts: array<int, ClientAdDraft>, people: array<int, string>, comments: array<int, int>, versions: Collection<int, EditingAdVersion>, thumbs: array<int, string>, decisions: array<int, string>}  $facts
+     * @param  array{folder: array<int, string>, creator: array<int, string|null>, market: array<int, array{code: string, name: string}|null>, drafts: array<int, ClientAdDraft>, people: array<int, string>, comments: array<int, int>, versions: Collection<int, EditingAdVersion>, thumbs: array<int, string>, decisions: array<int, string>}  $facts
      * @return array<string, mixed>
      */
     private function card(ClientAdBatchItem $i, array $facts, ClientAdBatch $batch): array

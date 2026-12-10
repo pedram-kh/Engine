@@ -273,5 +273,147 @@
       "tooMany": "Lõpetage või katkestage üleslaadimine enne uue alustamist.",
       "closed": "See palve pole enam avatud."
     }
+  },
+  "ads": {
+    "tab": "Reklaamid",
+    "yourAgency": "sinu agentuur",
+    "creatorGone": "Endine looja",
+    "cancel": "Tühista",
+    "close": "Sulge",
+    "save": "Salvesta",
+    "retry": "Proovi uuesti",
+    "allAds": "Kõik reklaamid ja raamatukogu",
+    "backToAds": "Tagasi reklaamide juurde",
+    "backToBatch": "Tagasi paki juurde",
+    "play": "Esita {ad}",
+    "download": "Laadi alla {ad}",
+    "labelVersion": "{ad} · V{n}",
+    "commentCount": "Kommentaare: {count} | Kommentaare: {count}",
+    "count": {
+      "ads": "Reklaame: {count} | Reklaame: {count}",
+      "approved": "Kinnitatud: {count} | Kinnitatud: {count}",
+      "changes": "Muudatusi palutud: {count} | Muudatusi palutud: {count}",
+      "notReviewed": "Vaatamata: {count} | Vaatamata: {count}",
+      "comments": "Kommentaare: {count} | Kommentaare: {count}"
+    },
+    "decision": {
+      "label": "Sinu otsus",
+      "approved": "Kinnitatud",
+      "changes": "Muudatusi palutud",
+      "none": "Vaatamata"
+    },
+    "list": {
+      "title": "Reklaamid",
+      "sub": "Reklaamid, mille sinu agentuur sulle ülevaatamiseks saatis.",
+      "empty": "Sulle pole veel reklaame saadetud.",
+      "meta": "{ads} reklaami {creators} loojalt",
+      "open": "Ava"
+    },
+    "batch": {
+      "sub": "{ads} reklaami {creators} loojalt · saatis {agency}",
+      "empty": "Selles pakis pole enam reklaame.",
+      "folderReviewed": "{n}/{total} vaadatud",
+      "hint": "Ava reklaam, et kommenteerida täpset hetke. Saad ka pildile joonistada. Midagi ei saadeta enne, kui vajutad Saada."
+    },
+    "footer": {
+      "reviewed": "{n}/{total} reklaami vaadatud",
+      "hint": "Sinu tagasiside läheb tiimile korraga, kui selle saadad.",
+      "submit": "Saada tagasiside: {agency}",
+      "sent": "Sinu tagasiside on saadetud."
+    },
+    "submit": {
+      "title": "Kas saata tagasiside?",
+      "body": "Iga otsus ja kommentaar läheb korraga: {agency}. Pärast seda ei saa sa neid enam muuta.",
+      "send": "Saada tagasiside"
+    },
+    "decisionPanel": {
+      "title": "Sinu otsus selle reklaami kohta",
+      "approve": "Kinnita",
+      "changes": "Palu muudatusi",
+      "approvedLine": "Kinnitatud. See läheb tiimile, kui saadad paki.",
+      "changesLine": "Muudatusi palutud. Kommentaare, mis lähevad paki saatmisel tiimile: {count}. | Muudatusi palutud. Kommentaare, mis lähevad paki saatmisel tiimile: {count}.",
+      "noneLine": "Kinnita see reklaam või palu muudatusi ja ütle, mida muuta.",
+      "closed": "See otsus on saadetud.",
+      "note": "Märkus tiimile (valikuline, kui kommenteerisid)",
+      "saveNote": "Salvesta märkus",
+      "clear": "Tühjenda minu otsus"
+    },
+    "item": {
+      "comments": "Kommentaarid",
+      "script": "Stsenaarium",
+      "details": "Üksikasjad",
+      "commentsClosed": "Selle reklaami kommentaarid on suletud: sinu tagasiside on saadetud.",
+      "drawPhone": "Pildile joonistamiseks on vaja arvutit. Kommenteerida saad siin ikka.",
+      "noScript": "Sellel reklaamil pole stsenaariumi.",
+      "both": "Mõlemad",
+      "hook": "Konks {letter}",
+      "line": "Rida {n}",
+      "newer": "Sellest reklaamist saadeti uuem versioon.",
+      "openNewer": "Ava uuem versioon"
+    },
+    "details": {
+      "ad": "Reklaam",
+      "creator": "Looja",
+      "market": "Turg",
+      "hook": "Konks",
+      "version": "Versioon",
+      "length": "Kestus",
+      "sent": "Saadetud",
+      "sentBy": "{when}, saatis {agency}"
+    },
+    "conversation": {
+      "empty": "Kommentaare veel pole. Peata video ja kirjuta allpool üks.",
+      "agency": "Agentuur",
+      "notSent": "Veel saatmata",
+      "drawing": "Joonis",
+      "removed": "See kommentaar eemaldati.",
+      "reply": "Vasta",
+      "replyLabel": "Sinu vastus",
+      "edit": "Muuda",
+      "delete": "Kustuta",
+      "formerClient": "Endine kolleeg"
+    },
+    "sent": {
+      "title": "Aitäh, {name} — tagasiside saadetud",
+      "titleNoName": "Aitäh — tagasiside saadetud",
+      "sub": "{agency} on saanud sinu otsused ja kommentaarid.",
+      "nextTitle": "Mis edasi saab",
+      "step1": "Tagasiside saadud",
+      "step1Body": "{agency} on saanud iga sinu saadetud otsuse ja kommentaari.",
+      "step2": "{agency} vaatab sinu märkused üle",
+      "step2Body": "Küsimused tulevad tagasi vastustena sinu kommentaaridele.",
+      "step3": "Monteerija teeb muudatused",
+      "step3Body": "Muudetakse ainult reklaame, mille kohta palusid muudatusi.",
+      "step4": "Vaatad uued versioonid siin üle",
+      "step4Body": "Need ilmuvad sellesse pakki, kui sinu agentuur need saadab.",
+      "viewComments": "Vaata minu kommentaare",
+      "download": "Laadi alla kinnitatud reklaamid ({count}) | Laadi alla kinnitatud reklaamid ({count})",
+      "downloading": "Laadin alla {n}/{total}…",
+      "downloaded": "Alla laaditud: {count}. | Alla laaditud: {count}."
+    },
+    "library": {
+      "title": "Raamatukogu",
+      "sub": "Iga sinu kinnitatud reklaam, valmis sinu meediatiimile.",
+      "wave": "Laine",
+      "allWaves": "Kõik lained",
+      "empty": "Sinu kinnitatud reklaamid ilmuvad siia."
+    },
+    "home": {
+      "review": "Vaata üle reklaamid ({count}) pakis {batch} | Vaata üle reklaamid ({count}) pakis {batch}"
+    },
+    "errors": {
+      "generic": "Midagi läks valesti. Proovi uuesti.",
+      "gone": "See pole enam saadaval.",
+      "tooMany": "Liiga palju katseid. Oota minut ja proovi uuesti.",
+      "timeOutside": "Vali hetk video sees.",
+      "invalid": "Salvestamine ebaõnnestus. Kontrolli teksti ja proovi uuesti.",
+      "stale": "Keegi sinu ettevõttest muutis seda just. Vaata uuesti.",
+      "submitted": "Sinu tagasiside selle paki kohta on juba saadetud.",
+      "needsNote": "Lisa märkus või kommentaar videole, et öelda, mida muuta.",
+      "incomplete": "Tee otsus iga reklaami kohta enne tagasiside saatmist.",
+      "submitStale": "Sinu agentuur saatis uuemad versioonid. Vaata need enne tagasiside saatmist üle.",
+      "downloadOff": "Allalaadimised pole selle reklaami jaoks sisse lülitatud.",
+      "closed": "Vastused on siin suletud."
+    }
   }
 }

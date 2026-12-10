@@ -273,5 +273,147 @@
       "tooMany": "Spiċċa jew ikkanċella tlugħ qabel tibda ieħor.",
       "closed": "Dik it-talba m’għadhiex miftuħa."
     }
+  },
+  "ads": {
+    "tab": "Reklami",
+    "yourAgency": "l-aġenzija tiegħek",
+    "creatorGone": "Kreatur preċedenti",
+    "cancel": "Ikkanċella",
+    "close": "Agħlaq",
+    "save": "Issejvja",
+    "retry": "Erġa’ pprova",
+    "allAds": "Ir-reklami kollha u l-librerija",
+    "backToAds": "Lura għar-reklami",
+    "backToBatch": "Lura għall-lott",
+    "play": "Ħaddem {ad}",
+    "download": "Niżżel {ad}",
+    "labelVersion": "{ad} · V{n}",
+    "commentCount": "Kummenti: {count} | Kummenti: {count}",
+    "count": {
+      "ads": "Reklami: {count} | Reklami: {count}",
+      "approved": "Approvati: {count} | Approvati: {count}",
+      "changes": "Bidliet mitluba: {count} | Bidliet mitluba: {count}",
+      "notReviewed": "Mhux eżaminati: {count} | Mhux eżaminati: {count}",
+      "comments": "Kummenti: {count} | Kummenti: {count}"
+    },
+    "decision": {
+      "label": "Id-deċiżjoni tiegħek",
+      "approved": "Approvat",
+      "changes": "Bidliet mitluba",
+      "none": "Mhux eżaminat"
+    },
+    "list": {
+      "title": "Reklami",
+      "sub": "Ir-reklami li l-aġenzija tiegħek bagħtitlek biex teżaminahom.",
+      "empty": "Għadhom ma ntbagħtulek l-ebda reklami.",
+      "meta": "Reklami: {ads} · kreaturi: {creators}",
+      "open": "Iftaħ"
+    },
+    "batch": {
+      "sub": "Reklami: {ads} · kreaturi: {creators} · mibgħut minn {agency}",
+      "empty": "M’hemmx aktar reklami f’dan il-lott.",
+      "folderReviewed": "{n} minn {total} eżaminati",
+      "hint": "Iftaħ reklam biex tikkummenta fuq mument eżatt. Tista’ tpinġi wkoll fuq l-istampa. Xejn ma jintbagħat sakemm tagħfas Ibgħat."
+    },
+    "footer": {
+      "reviewed": "{n} minn {total} reklami eżaminati",
+      "hint": "Il-feedback tiegħek jasal għand it-tim f’daqqa meta tibagħtu.",
+      "submit": "Ibgħat il-feedback lil {agency}",
+      "sent": "Il-feedback tiegħek intbagħat."
+    },
+    "submit": {
+      "title": "Tibgħat il-feedback tiegħek?",
+      "body": "Kull deċiżjoni u kumment jaslu għand {agency} f’daqqa. Wara ma tkunx tista’ tibdilhom.",
+      "send": "Ibgħat il-feedback"
+    },
+    "decisionPanel": {
+      "title": "Id-deċiżjoni tiegħek fuq dan ir-reklam",
+      "approve": "Approva",
+      "changes": "Itlob bidliet",
+      "approvedLine": "Approvat. Dan jasal għand it-tim meta tibgħat il-lott.",
+      "changesLine": "Bidliet mitluba. Kummenti li jaslu għand it-tim mal-lott: {count}. | Bidliet mitluba. Kummenti li jaslu għand it-tim mal-lott: {count}.",
+      "noneLine": "Approva dan ir-reklam, jew itlob bidliet u għid x’għandu jinbidel.",
+      "closed": "Din id-deċiżjoni ntbagħtet.",
+      "note": "Nota għat-tim (mhux obbligatorja jekk ikkummentajt)",
+      "saveNote": "Issejvja n-nota",
+      "clear": "Neħħi d-deċiżjoni tiegħi"
+    },
+    "item": {
+      "comments": "Kummenti",
+      "script": "Skript",
+      "details": "Dettalji",
+      "commentsClosed": "Il-kummenti fuq dan ir-reklam huma magħluqa: il-feedback tiegħek intbagħat.",
+      "drawPhone": "Biex tpinġi fuq l-istampa għandek bżonn kompjuter. Xorta tista’ tikkummenta hawn.",
+      "noScript": "Dan ir-reklam m’għandux skript.",
+      "both": "It-tnejn",
+      "hook": "Lixka {letter}",
+      "line": "Linja {n}",
+      "newer": "Intbagħtet verżjoni aktar ġdida ta’ dan ir-reklam.",
+      "openNewer": "Iftaħ il-verżjoni l-aktar ġdida"
+    },
+    "details": {
+      "ad": "Reklam",
+      "creator": "Kreatur",
+      "market": "Suq",
+      "hook": "Lixka",
+      "version": "Verżjoni",
+      "length": "Tul",
+      "sent": "Mibgħut",
+      "sentBy": "{when}, minn {agency}"
+    },
+    "conversation": {
+      "empty": "Għad m’hemmx kummenti. Waqqaf il-vidjo u ikteb wieħed hawn taħt.",
+      "agency": "Aġenzija",
+      "notSent": "Għadu ma ntbagħatx",
+      "drawing": "Tpinġija",
+      "removed": "Dan il-kumment tneħħa.",
+      "reply": "Wieġeb",
+      "replyLabel": "It-tweġiba tiegħek",
+      "edit": "Editja",
+      "delete": "Ħassar",
+      "formerClient": "Kollega preċedenti"
+    },
+    "sent": {
+      "title": "Grazzi {name} — il-feedback intbagħat",
+      "titleNoName": "Grazzi — il-feedback intbagħat",
+      "sub": "{agency} għandha d-deċiżjonijiet u l-kummenti tiegħek.",
+      "nextTitle": "X’jiġri issa",
+      "step1": "Feedback riċevut",
+      "step1Body": "{agency} għandha kull deċiżjoni u kumment li bagħt.",
+      "step2": "{agency} teżamina n-noti tiegħek",
+      "step2Body": "Il-mistoqsijiet jiġu lura bħala tweġibiet għall-kummenti tiegħek.",
+      "step3": "L-editur jagħmel il-bidliet",
+      "step3Body": "Jiġu editjati biss ir-reklami li tlabt bidliet għalihom.",
+      "step4": "Teżamina l-verżjonijiet il-ġodda hawn",
+      "step4Body": "Jidhru f’dan il-lott meta l-aġenzija tiegħek tibagħthom.",
+      "viewComments": "Ara l-kummenti tiegħi",
+      "download": "Niżżel ir-reklami approvati ({count}) | Niżżel ir-reklami approvati ({count})",
+      "downloading": "Qed jitniżżel {n} minn {total}…",
+      "downloaded": "Imniżżla: {count}. | Imniżżla: {count}."
+    },
+    "library": {
+      "title": "Librerija",
+      "sub": "Kull reklam li approvajt, lest għat-tim tal-midja tiegħek.",
+      "wave": "Mewġa",
+      "allWaves": "Il-mewġiet kollha",
+      "empty": "Ir-reklami li tapprova jidhru hawn."
+    },
+    "home": {
+      "review": "Eżamina r-reklami ({count}) f’{batch} | Eżamina r-reklami ({count}) f’{batch}"
+    },
+    "errors": {
+      "generic": "Xi ħaġa marret ħażin. Erġa’ pprova.",
+      "gone": "Dan m’għadux disponibbli.",
+      "tooMany": "Wisq tentattivi. Stenna minuta u erġa’ pprova.",
+      "timeOutside": "Agħżel mument ġewwa l-vidjo.",
+      "invalid": "Ma setax jiġi ssejvjat. Iċċekkja t-test u erġa’ pprova.",
+      "stale": "Xi ħadd mill-kumpanija tiegħek għadu kif biddel dan. Erġa’ ħares.",
+      "submitted": "Il-feedback tiegħek fuq dan il-lott diġà ntbagħat.",
+      "needsNote": "Żid nota jew kumment fuq il-vidjo biex tgħid x’għandu jinbidel.",
+      "incomplete": "Iddeċiedi fuq kull reklam qabel tibgħat il-feedback.",
+      "submitStale": "L-aġenzija tiegħek bagħtet verżjonijiet aktar ġodda. Ħares lejhom qabel tibgħat il-feedback.",
+      "downloadOff": "It-tniżżil mhux mixgħul għal dan ir-reklam.",
+      "closed": "It-tweġibiet huma magħluqa hawn."
+    }
   }
 }

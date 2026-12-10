@@ -273,5 +273,147 @@
       "tooMany": "Críochnaigh nó cealaigh uaslódáil sula dtosaíonn tú ceann eile.",
       "closed": "Níl an t-iarratas sin oscailte a thuilleadh."
     }
+  },
+  "ads": {
+    "tab": "Fógraí",
+    "yourAgency": "do ghníomhaireacht",
+    "creatorGone": "Iarchruthaitheoir",
+    "cancel": "Cealaigh",
+    "close": "Dún",
+    "save": "Sábháil",
+    "retry": "Bain triail eile as",
+    "allAds": "Na fógraí go léir agus an leabharlann",
+    "backToAds": "Ar ais chuig na fógraí",
+    "backToBatch": "Ar ais chuig an mbaisc",
+    "play": "Seinn {ad}",
+    "download": "Íoslódáil {ad}",
+    "labelVersion": "{ad} · L{n}",
+    "commentCount": "Tráchtanna: {count} | Tráchtanna: {count}",
+    "count": {
+      "ads": "Fógraí: {count} | Fógraí: {count}",
+      "approved": "Ceadaithe: {count} | Ceadaithe: {count}",
+      "changes": "Athruithe iarrtha: {count} | Athruithe iarrtha: {count}",
+      "notReviewed": "Gan athbhreithniú: {count} | Gan athbhreithniú: {count}",
+      "comments": "Tráchtanna: {count} | Tráchtanna: {count}"
+    },
+    "decision": {
+      "label": "Do chinneadh",
+      "approved": "Ceadaithe",
+      "changes": "Athruithe iarrtha",
+      "none": "Gan athbhreithniú"
+    },
+    "list": {
+      "title": "Fógraí",
+      "sub": "Na fógraí a sheol do ghníomhaireacht chugat le hathbhreithniú.",
+      "empty": "Níor seoladh aon fhógraí chugat fós.",
+      "meta": "Fógraí: {ads} · cruthaitheoirí: {creators}",
+      "open": "Oscail"
+    },
+    "batch": {
+      "sub": "Fógraí: {ads} · cruthaitheoirí: {creators} · seolta ag {agency}",
+      "empty": "Níl aon fhógraí sa bhaisc seo a thuilleadh.",
+      "folderReviewed": "{n} as {total} athbhreithnithe",
+      "hint": "Oscail fógra chun trácht a fhágáil ag nóiméad cruinn. Is féidir leat tarraingt ar an bpictiúr freisin. Ní sheoltar aon rud go mbrúnn tú Seol."
+    },
+    "footer": {
+      "reviewed": "{n} as {total} fógra athbhreithnithe",
+      "hint": "Téann d’aiseolas chuig an bhfoireann d’aon iarraidh nuair a sheolann tú é.",
+      "submit": "Seol aiseolas chuig {agency}",
+      "sent": "Seoladh d’aiseolas."
+    },
+    "submit": {
+      "title": "An seolfar d’aiseolas?",
+      "body": "Téann gach cinneadh agus trácht chuig {agency} d’aon iarraidh. Ina dhiaidh sin ní féidir leat iad a athrú.",
+      "send": "Seol aiseolas"
+    },
+    "decisionPanel": {
+      "title": "Do chinneadh ar an bhfógra seo",
+      "approve": "Ceadaigh",
+      "changes": "Iarr athruithe",
+      "approvedLine": "Ceadaithe. Téann sé seo chuig an bhfoireann nuair a sheolann tú an bhaisc.",
+      "changesLine": "Athruithe iarrtha. Tráchtanna a théann chuig an bhfoireann leis an mbaisc: {count}. | Athruithe iarrtha. Tráchtanna a théann chuig an bhfoireann leis an mbaisc: {count}.",
+      "noneLine": "Ceadaigh an fógra seo, nó iarr athruithe agus abair cad ba cheart a athrú.",
+      "closed": "Seoladh an cinneadh seo.",
+      "note": "Nóta don fhoireann (roghnach má d’fhág tú trácht)",
+      "saveNote": "Sábháil nóta",
+      "clear": "Glan mo chinneadh"
+    },
+    "item": {
+      "comments": "Tráchtanna",
+      "script": "Script",
+      "details": "Sonraí",
+      "commentsClosed": "Tá na tráchtanna ar an bhfógra seo dúnta: seoladh d’aiseolas.",
+      "drawPhone": "Teastaíonn ríomhaire chun tarraingt ar an bpictiúr. Is féidir leat trácht a fhágáil anseo fós.",
+      "noScript": "Níl aon script ag an bhfógra seo.",
+      "both": "An dá cheann",
+      "hook": "Duán {letter}",
+      "line": "Líne {n}",
+      "newer": "Seoladh leagan níos nuaí den fhógra seo.",
+      "openNewer": "Oscail an leagan níos nuaí"
+    },
+    "details": {
+      "ad": "Fógra",
+      "creator": "Cruthaitheoir",
+      "market": "Margadh",
+      "hook": "Duán",
+      "version": "Leagan",
+      "length": "Fad",
+      "sent": "Seolta",
+      "sentBy": "{when}, ag {agency}"
+    },
+    "conversation": {
+      "empty": "Níl aon tráchtanna fós. Cuir an físeán ar sos agus scríobh ceann thíos.",
+      "agency": "Gníomhaireacht",
+      "notSent": "Gan seoladh fós",
+      "drawing": "Líníocht",
+      "removed": "Baineadh an trácht seo.",
+      "reply": "Freagair",
+      "replyLabel": "Do fhreagra",
+      "edit": "Cuir in eagar",
+      "delete": "Scrios",
+      "formerClient": "Iarchomhghleacaí"
+    },
+    "sent": {
+      "title": "Go raibh maith agat, {name} — aiseolas seolta",
+      "titleNoName": "Go raibh maith agat — aiseolas seolta",
+      "sub": "Tá do chinntí agus do thráchtanna ag {agency}.",
+      "nextTitle": "Cad a tharlóidh anois",
+      "step1": "Aiseolas faighte",
+      "step1Body": "Tá gach cinneadh agus trácht a sheol tú ag {agency}.",
+      "step2": "Déanann {agency} athbhreithniú ar do nótaí",
+      "step2Body": "Tagann ceisteanna ar ais mar fhreagraí ar do thráchtanna.",
+      "step3": "Déanann an t-eagarthóir na hathruithe",
+      "step3Body": "Ní chuirtear in eagar ach na fógraí ar iarr tú athruithe orthu.",
+      "step4": "Athbhreithníonn tú na leaganacha nua anseo",
+      "step4Body": "Tagann siad sa bhaisc seo nuair a sheolann do ghníomhaireacht iad.",
+      "viewComments": "Féach ar mo thráchtanna",
+      "download": "Íoslódáil na fógraí ceadaithe ({count}) | Íoslódáil na fógraí ceadaithe ({count})",
+      "downloading": "Ag íoslódáil {n} as {total}…",
+      "downloaded": "Íoslódáilte: {count}. | Íoslódáilte: {count}."
+    },
+    "library": {
+      "title": "Leabharlann",
+      "sub": "Gach fógra a cheadaigh tú, réidh d’fhoireann na meán.",
+      "wave": "Tonn",
+      "allWaves": "Gach tonn",
+      "empty": "Tagann na fógraí a cheadaíonn tú anseo."
+    },
+    "home": {
+      "review": "Athbhreithnigh na fógraí ({count}) in {batch} | Athbhreithnigh na fógraí ({count}) in {batch}"
+    },
+    "errors": {
+      "generic": "Chuaigh rud éigin mícheart. Bain triail eile as.",
+      "gone": "Níl sé seo ar fáil a thuilleadh.",
+      "tooMany": "An iomarca iarrachtaí. Fan nóiméad agus bain triail eile as.",
+      "timeOutside": "Roghnaigh nóiméad laistigh den fhíseán.",
+      "invalid": "Níorbh fhéidir é seo a shábháil. Seiceáil an téacs agus bain triail eile as.",
+      "stale": "D’athraigh duine éigin i do chomhlacht é seo díreach anois. Féach arís.",
+      "submitted": "Seoladh d’aiseolas ar an mbaisc seo cheana.",
+      "needsNote": "Cuir nóta nó trácht ar an bhfíseán leis chun a rá cad ba cheart a athrú.",
+      "incomplete": "Déan cinneadh ar gach fógra sula seolann tú d’aiseolas.",
+      "submitStale": "Sheol do ghníomhaireacht leaganacha níos nuaí. Féach orthu sula seolann tú d’aiseolas.",
+      "downloadOff": "Níl íoslódálacha casta air don fhógra seo.",
+      "closed": "Tá freagraí dúnta anseo."
+    }
   }
 }

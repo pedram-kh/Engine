@@ -273,5 +273,147 @@
       "tooMany": "Zakończ lub anuluj jedno przesyłanie, zanim zaczniesz kolejne.",
       "closed": "Ta prośba nie jest już otwarta."
     }
+  },
+  "ads": {
+    "tab": "Reklamy",
+    "yourAgency": "twoja agencja",
+    "creatorGone": "Były twórca",
+    "cancel": "Anuluj",
+    "close": "Zamknij",
+    "save": "Zapisz",
+    "retry": "Spróbuj ponownie",
+    "allAds": "Wszystkie reklamy i biblioteka",
+    "backToAds": "Wróć do reklam",
+    "backToBatch": "Wróć do paczki",
+    "play": "Odtwórz {ad}",
+    "download": "Pobierz {ad}",
+    "labelVersion": "{ad} · V{n}",
+    "commentCount": "Komentarze: {count} | Komentarze: {count}",
+    "count": {
+      "ads": "Reklamy: {count} | Reklamy: {count}",
+      "approved": "Zatwierdzone: {count} | Zatwierdzone: {count}",
+      "changes": "Prośby o zmiany: {count} | Prośby o zmiany: {count}",
+      "notReviewed": "Nieprzejrzane: {count} | Nieprzejrzane: {count}",
+      "comments": "Komentarze: {count} | Komentarze: {count}"
+    },
+    "decision": {
+      "label": "Twoja decyzja",
+      "approved": "Zatwierdzona",
+      "changes": "Prośba o zmiany",
+      "none": "Nieprzejrzana"
+    },
+    "list": {
+      "title": "Reklamy",
+      "sub": "Reklamy, które agencja wysłała ci do przejrzenia.",
+      "empty": "Nie wysłano ci jeszcze żadnych reklam.",
+      "meta": "Reklamy: {ads} · twórcy: {creators}",
+      "open": "Otwórz"
+    },
+    "batch": {
+      "sub": "Reklamy: {ads} · twórcy: {creators} · wysłała {agency}",
+      "empty": "W tej paczce nie ma już reklam.",
+      "folderReviewed": "Przejrzano {n} z {total}",
+      "hint": "Otwórz reklamę, aby skomentować dokładny moment. Możesz też rysować na obrazie. Nic nie zostanie wysłane, dopóki nie naciśniesz Wyślij."
+    },
+    "footer": {
+      "reviewed": "Przejrzano {n} z {total} reklam",
+      "hint": "Twoja opinia trafia do zespołu za jednym razem, gdy ją wyślesz.",
+      "submit": "Wyślij opinię do {agency}",
+      "sent": "Twoja opinia została wysłana."
+    },
+    "submit": {
+      "title": "Wysłać opinię?",
+      "body": "Każda decyzja i komentarz trafią do {agency} za jednym razem. Potem nie będzie można ich zmienić.",
+      "send": "Wyślij opinię"
+    },
+    "decisionPanel": {
+      "title": "Twoja decyzja w sprawie tej reklamy",
+      "approve": "Zatwierdź",
+      "changes": "Poproś o zmiany",
+      "approvedLine": "Zatwierdzona. Trafi do zespołu, gdy wyślesz paczkę.",
+      "changesLine": "Prośba o zmiany. Komentarze, które trafią do zespołu po wysłaniu paczki: {count}. | Prośba o zmiany. Komentarze, które trafią do zespołu po wysłaniu paczki: {count}.",
+      "noneLine": "Zatwierdź tę reklamę albo poproś o zmiany i napisz, co zmienić.",
+      "closed": "Ta decyzja została wysłana.",
+      "note": "Notatka dla zespołu (opcjonalna, jeśli dodano komentarz)",
+      "saveNote": "Zapisz notatkę",
+      "clear": "Wyczyść moją decyzję"
+    },
+    "item": {
+      "comments": "Komentarze",
+      "script": "Scenariusz",
+      "details": "Szczegóły",
+      "commentsClosed": "Komentarze do tej reklamy są zamknięte: twoja opinia została wysłana.",
+      "drawPhone": "Rysowanie na obrazie wymaga komputera. Komentować możesz tutaj nadal.",
+      "noScript": "Ta reklama nie ma scenariusza.",
+      "both": "Oba",
+      "hook": "Haczyk {letter}",
+      "line": "Linia {n}",
+      "newer": "Wysłano nowszą wersję tej reklamy.",
+      "openNewer": "Otwórz nowszą wersję"
+    },
+    "details": {
+      "ad": "Reklama",
+      "creator": "Twórca",
+      "market": "Rynek",
+      "hook": "Haczyk",
+      "version": "Wersja",
+      "length": "Długość",
+      "sent": "Wysłano",
+      "sentBy": "{when}, wysłała {agency}"
+    },
+    "conversation": {
+      "empty": "Nie ma jeszcze komentarzy. Zatrzymaj wideo i napisz komentarz poniżej.",
+      "agency": "Agencja",
+      "notSent": "Jeszcze niewysłany",
+      "drawing": "Rysunek",
+      "removed": "Ten komentarz został usunięty.",
+      "reply": "Odpowiedz",
+      "replyLabel": "Twoja odpowiedź",
+      "edit": "Edytuj",
+      "delete": "Usuń",
+      "formerClient": "Były współpracownik"
+    },
+    "sent": {
+      "title": "Dziękujemy, {name} — opinia wysłana",
+      "titleNoName": "Dziękujemy — opinia wysłana",
+      "sub": "{agency} ma twoje decyzje i komentarze.",
+      "nextTitle": "Co dalej",
+      "step1": "Opinia otrzymana",
+      "step1Body": "{agency} ma każdą wysłaną przez ciebie decyzję i komentarz.",
+      "step2": "{agency} przegląda twoje notatki",
+      "step2Body": "Pytania wracają jako odpowiedzi na twoje komentarze.",
+      "step3": "Montażysta wprowadza zmiany",
+      "step3Body": "Edytowane są tylko reklamy, w których poproszono o zmiany.",
+      "step4": "Nowe wersje przejrzysz tutaj",
+      "step4Body": "Pojawią się w tej paczce, gdy agencja je wyśle.",
+      "viewComments": "Zobacz moje komentarze",
+      "download": "Pobierz zatwierdzone reklamy ({count}) | Pobierz zatwierdzone reklamy ({count})",
+      "downloading": "Pobieranie {n} z {total}…",
+      "downloaded": "Pobrano: {count}. | Pobrano: {count}."
+    },
+    "library": {
+      "title": "Biblioteka",
+      "sub": "Każda zatwierdzona przez ciebie reklama, gotowa dla zespołu mediowego.",
+      "wave": "Fala",
+      "allWaves": "Wszystkie fale",
+      "empty": "Tutaj pojawią się reklamy, które zatwierdzisz."
+    },
+    "home": {
+      "review": "Przejrzyj reklamy ({count}) w paczce {batch} | Przejrzyj reklamy ({count}) w paczce {batch}"
+    },
+    "errors": {
+      "generic": "Coś poszło nie tak. Spróbuj ponownie.",
+      "gone": "To nie jest już dostępne.",
+      "tooMany": "Zbyt wiele prób. Poczekaj minutę i spróbuj ponownie.",
+      "timeOutside": "Wybierz moment w obrębie wideo.",
+      "invalid": "Nie udało się zapisać. Sprawdź tekst i spróbuj ponownie.",
+      "stale": "Ktoś z twojej firmy właśnie to zmienił. Spójrz jeszcze raz.",
+      "submitted": "Twoja opinia o tej paczce została już wysłana.",
+      "needsNote": "Dodaj notatkę lub komentarz na wideo, aby napisać, co zmienić.",
+      "incomplete": "Podejmij decyzję dla każdej reklamy, zanim wyślesz opinię.",
+      "submitStale": "Agencja wysłała nowsze wersje. Obejrzyj je, zanim wyślesz opinię.",
+      "downloadOff": "Pobieranie nie jest włączone dla tej reklamy.",
+      "closed": "Odpowiedzi są tu zamknięte."
+    }
   }
 }

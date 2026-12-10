@@ -273,5 +273,147 @@
       "tooMany": "Baikite arba atšaukite įkėlimą, prieš pradėdami kitą.",
       "closed": "Tas prašymas nebėra atviras."
     }
+  },
+  "ads": {
+    "tab": "Reklamos",
+    "yourAgency": "jūsų agentūra",
+    "creatorGone": "Buvęs kūrėjas",
+    "cancel": "Atšaukti",
+    "close": "Uždaryti",
+    "save": "Išsaugoti",
+    "retry": "Bandyti dar kartą",
+    "allAds": "Visos reklamos ir biblioteka",
+    "backToAds": "Atgal į reklamas",
+    "backToBatch": "Atgal į paketą",
+    "play": "Leisti {ad}",
+    "download": "Atsisiųsti {ad}",
+    "labelVersion": "{ad} · V{n}",
+    "commentCount": "Komentarų: {count} | Komentarų: {count}",
+    "count": {
+      "ads": "Reklamų: {count} | Reklamų: {count}",
+      "approved": "Patvirtinta: {count} | Patvirtinta: {count}",
+      "changes": "Paprašyta pakeitimų: {count} | Paprašyta pakeitimų: {count}",
+      "notReviewed": "Neperžiūrėta: {count} | Neperžiūrėta: {count}",
+      "comments": "Komentarų: {count} | Komentarų: {count}"
+    },
+    "decision": {
+      "label": "Jūsų sprendimas",
+      "approved": "Patvirtinta",
+      "changes": "Paprašyta pakeitimų",
+      "none": "Neperžiūrėta"
+    },
+    "list": {
+      "title": "Reklamos",
+      "sub": "Reklamos, kurias jūsų agentūra atsiuntė peržiūrėti.",
+      "empty": "Jums dar neatsiųsta jokių reklamų.",
+      "meta": "Reklamų: {ads} · kūrėjų: {creators}",
+      "open": "Atidaryti"
+    },
+    "batch": {
+      "sub": "Reklamų: {ads} · kūrėjų: {creators} · atsiuntė {agency}",
+      "empty": "Šiame pakete nebėra reklamų.",
+      "folderReviewed": "Peržiūrėta {n} iš {total}",
+      "hint": "Atidarykite reklamą, kad pakomentuotumėte tikslią akimirką. Galite ir piešti ant vaizdo. Niekas neišsiunčiama, kol nepaspausite Siųsti."
+    },
+    "footer": {
+      "reviewed": "Peržiūrėta {n} iš {total} reklamų",
+      "hint": "Jūsų atsiliepimai komandai išsiunčiami vienu kartu, kai juos išsiunčiate.",
+      "submit": "Siųsti atsiliepimus: {agency}",
+      "sent": "Jūsų atsiliepimai išsiųsti."
+    },
+    "submit": {
+      "title": "Siųsti atsiliepimus?",
+      "body": "Kiekvienas sprendimas ir komentaras vienu kartu pasiekia {agency}. Vėliau jų nebegalėsite keisti.",
+      "send": "Siųsti atsiliepimus"
+    },
+    "decisionPanel": {
+      "title": "Jūsų sprendimas dėl šios reklamos",
+      "approve": "Patvirtinti",
+      "changes": "Prašyti pakeitimų",
+      "approvedLine": "Patvirtinta. Tai pasieks komandą, kai išsiųsite paketą.",
+      "changesLine": "Paprašyta pakeitimų. Komentarų, kurie pasieks komandą išsiuntus paketą: {count}. | Paprašyta pakeitimų. Komentarų, kurie pasieks komandą išsiuntus paketą: {count}.",
+      "noneLine": "Patvirtinkite šią reklamą arba paprašykite pakeitimų ir nurodykite, ką keisti.",
+      "closed": "Šis sprendimas išsiųstas.",
+      "note": "Pastaba komandai (neprivaloma, jei komentavote)",
+      "saveNote": "Išsaugoti pastabą",
+      "clear": "Išvalyti mano sprendimą"
+    },
+    "item": {
+      "comments": "Komentarai",
+      "script": "Scenarijus",
+      "details": "Išsami informacija",
+      "commentsClosed": "Šios reklamos komentarai uždaryti: jūsų atsiliepimai išsiųsti.",
+      "drawPhone": "Norint piešti ant vaizdo, reikia kompiuterio. Komentuoti čia vis tiek galite.",
+      "noScript": "Ši reklama neturi scenarijaus.",
+      "both": "Abi",
+      "hook": "Kabliukas {letter}",
+      "line": "Eilutė {n}",
+      "newer": "Išsiųsta naujesnė šios reklamos versija.",
+      "openNewer": "Atidaryti naujesnę versiją"
+    },
+    "details": {
+      "ad": "Reklama",
+      "creator": "Kūrėjas",
+      "market": "Rinka",
+      "hook": "Kabliukas",
+      "version": "Versija",
+      "length": "Trukmė",
+      "sent": "Išsiųsta",
+      "sentBy": "{when}, atsiuntė {agency}"
+    },
+    "conversation": {
+      "empty": "Komentarų dar nėra. Sustabdykite vaizdo įrašą ir parašykite komentarą žemiau.",
+      "agency": "Agentūra",
+      "notSent": "Dar neišsiųsta",
+      "drawing": "Piešinys",
+      "removed": "Šis komentaras pašalintas.",
+      "reply": "Atsakyti",
+      "replyLabel": "Jūsų atsakymas",
+      "edit": "Redaguoti",
+      "delete": "Ištrinti",
+      "formerClient": "Buvęs kolega"
+    },
+    "sent": {
+      "title": "Ačiū, {name} — atsiliepimai išsiųsti",
+      "titleNoName": "Ačiū — atsiliepimai išsiųsti",
+      "sub": "{agency} gavo jūsų sprendimus ir komentarus.",
+      "nextTitle": "Kas bus toliau",
+      "step1": "Atsiliepimai gauti",
+      "step1Body": "{agency} gavo kiekvieną jūsų išsiųstą sprendimą ir komentarą.",
+      "step2": "{agency} peržiūri jūsų pastabas",
+      "step2Body": "Klausimai grįžta kaip atsakymai į jūsų komentarus.",
+      "step3": "Montuotojas atlieka pakeitimus",
+      "step3Body": "Redaguojamos tik reklamos, kurioms paprašėte pakeitimų.",
+      "step4": "Naujas versijas peržiūrėsite čia",
+      "step4Body": "Jos atsiras šiame pakete, kai jūsų agentūra jas atsiųs.",
+      "viewComments": "Peržiūrėti mano komentarus",
+      "download": "Atsisiųsti patvirtintas reklamas ({count}) | Atsisiųsti patvirtintas reklamas ({count})",
+      "downloading": "Atsisiunčiama {n} iš {total}…",
+      "downloaded": "Atsisiųsta: {count}. | Atsisiųsta: {count}."
+    },
+    "library": {
+      "title": "Biblioteka",
+      "sub": "Kiekviena jūsų patvirtinta reklama, paruošta jūsų medijos komandai.",
+      "wave": "Banga",
+      "allWaves": "Visos bangos",
+      "empty": "Jūsų patvirtintos reklamos atsiras čia."
+    },
+    "home": {
+      "review": "Peržiūrėti reklamas ({count}) pakete {batch} | Peržiūrėti reklamas ({count}) pakete {batch}"
+    },
+    "errors": {
+      "generic": "Kažkas nepavyko. Bandykite dar kartą.",
+      "gone": "Tai nebepasiekiama.",
+      "tooMany": "Per daug bandymų. Palaukite minutę ir bandykite dar kartą.",
+      "timeOutside": "Pasirinkite akimirką vaizdo įraše.",
+      "invalid": "Nepavyko išsaugoti. Patikrinkite tekstą ir bandykite dar kartą.",
+      "stale": "Kažkas iš jūsų įmonės ką tik tai pakeitė. Pažiūrėkite dar kartą.",
+      "submitted": "Jūsų atsiliepimai apie šį paketą jau išsiųsti.",
+      "needsNote": "Pridėkite pastabą arba komentarą vaizdo įraše, kad nurodytumėte, ką keisti.",
+      "incomplete": "Priimkite sprendimą dėl kiekvienos reklamos prieš siųsdami atsiliepimus.",
+      "submitStale": "Jūsų agentūra atsiuntė naujesnes versijas. Peržiūrėkite jas prieš siųsdami atsiliepimus.",
+      "downloadOff": "Šiai reklamai atsisiuntimai neįjungti.",
+      "closed": "Atsakymai čia uždaryti."
+    }
   }
 }

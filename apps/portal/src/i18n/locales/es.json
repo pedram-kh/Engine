@@ -273,5 +273,147 @@
       "tooMany": "Termine o cancele una subida antes de empezar otra.",
       "closed": "Esa solicitud ya no está abierta."
     }
+  },
+  "ads": {
+    "tab": "Anuncios",
+    "yourAgency": "tu agencia",
+    "creatorGone": "Un antiguo creador",
+    "cancel": "Cancelar",
+    "close": "Cerrar",
+    "save": "Guardar",
+    "retry": "Reintentar",
+    "allAds": "Todos los anuncios y la biblioteca",
+    "backToAds": "Volver a los anuncios",
+    "backToBatch": "Volver al lote",
+    "play": "Reproducir {ad}",
+    "download": "Descargar {ad}",
+    "labelVersion": "{ad} · V{n}",
+    "commentCount": "{count} comentario | {count} comentarios",
+    "count": {
+      "ads": "{count} anuncio | {count} anuncios",
+      "approved": "{count} aprobado | {count} aprobados",
+      "changes": "{count} cambio pedido | {count} cambios pedidos",
+      "notReviewed": "{count} sin revisar | {count} sin revisar",
+      "comments": "{count} comentario | {count} comentarios"
+    },
+    "decision": {
+      "label": "Tu decisión",
+      "approved": "Aprobado",
+      "changes": "Cambios pedidos",
+      "none": "Sin revisar"
+    },
+    "list": {
+      "title": "Anuncios",
+      "sub": "Los anuncios que tu agencia te ha enviado para revisar.",
+      "empty": "Todavía no te han enviado anuncios.",
+      "meta": "{ads} anuncios de {creators} creadores",
+      "open": "Abrir"
+    },
+    "batch": {
+      "sub": "{ads} anuncios de {creators} creadores · enviado por {agency}",
+      "empty": "Ya no hay anuncios en este lote.",
+      "folderReviewed": "{n} de {total} revisados",
+      "hint": "Abre cualquier anuncio para comentar en un momento exacto. También puedes dibujar sobre la imagen. No se envía nada hasta que pulses Enviar."
+    },
+    "footer": {
+      "reviewed": "{n} de {total} anuncios revisados",
+      "hint": "Tus comentarios llegan al equipo de una vez cuando los envías.",
+      "submit": "Enviar comentarios a {agency}",
+      "sent": "Tus comentarios se han enviado."
+    },
+    "submit": {
+      "title": "¿Enviar tus comentarios?",
+      "body": "Cada decisión y comentario llega a {agency} de una vez. Después ya no podrás cambiarlos.",
+      "send": "Enviar comentarios"
+    },
+    "decisionPanel": {
+      "title": "Tu decisión sobre este anuncio",
+      "approve": "Aprobar",
+      "changes": "Pedir cambios",
+      "approvedLine": "Aprobado. Llega al equipo cuando envíes el lote.",
+      "changesLine": "Cambios pedidos. {count} comentario llega al equipo cuando envíes el lote. | Cambios pedidos. {count} comentarios llegan al equipo cuando envíes el lote.",
+      "noneLine": "Aprueba este anuncio o pide cambios y di qué cambiar.",
+      "closed": "Esta decisión se ha enviado.",
+      "note": "Nota para el equipo (opcional si dejaste un comentario)",
+      "saveNote": "Guardar nota",
+      "clear": "Borrar mi decisión"
+    },
+    "item": {
+      "comments": "Comentarios",
+      "script": "Guion",
+      "details": "Detalles",
+      "commentsClosed": "Los comentarios de este anuncio están cerrados: tus comentarios ya se enviaron.",
+      "drawPhone": "Para dibujar sobre la imagen hace falta un ordenador. Aun así puedes comentar aquí.",
+      "noScript": "Este anuncio no tiene guion.",
+      "both": "Ambos",
+      "hook": "Gancho {letter}",
+      "line": "Línea {n}",
+      "newer": "Se ha enviado una versión más reciente de este anuncio.",
+      "openNewer": "Abrir la versión más reciente"
+    },
+    "details": {
+      "ad": "Anuncio",
+      "creator": "Creador",
+      "market": "Mercado",
+      "hook": "Gancho",
+      "version": "Versión",
+      "length": "Duración",
+      "sent": "Enviado",
+      "sentBy": "{when} por {agency}"
+    },
+    "conversation": {
+      "empty": "Aún no hay comentarios. Pausa el vídeo y escribe uno abajo.",
+      "agency": "Agencia",
+      "notSent": "Aún no enviado",
+      "drawing": "Dibujo",
+      "removed": "Este comentario se eliminó.",
+      "reply": "Responder",
+      "replyLabel": "Tu respuesta",
+      "edit": "Editar",
+      "delete": "Eliminar",
+      "formerClient": "Un antiguo compañero"
+    },
+    "sent": {
+      "title": "Gracias, {name}: comentarios enviados",
+      "titleNoName": "Gracias: comentarios enviados",
+      "sub": "{agency} tiene tus decisiones y comentarios.",
+      "nextTitle": "Qué pasa ahora",
+      "step1": "Comentarios recibidos",
+      "step1Body": "{agency} tiene cada decisión y comentario que enviaste.",
+      "step2": "{agency} revisa tus notas",
+      "step2Body": "Las preguntas llegan como respuestas a tus comentarios.",
+      "step3": "El editor hace los cambios",
+      "step3Body": "Solo se editan los anuncios en los que pediste cambios.",
+      "step4": "Revisas las nuevas versiones aquí",
+      "step4Body": "Aparecen en este lote cuando tu agencia las envía.",
+      "viewComments": "Ver mis comentarios",
+      "download": "Descargar {count} anuncio aprobado | Descargar {count} anuncios aprobados",
+      "downloading": "Descargando {n} de {total}…",
+      "downloaded": "{count} anuncio descargado. | {count} anuncios descargados."
+    },
+    "library": {
+      "title": "Biblioteca",
+      "sub": "Cada anuncio que aprobaste, listo para tu equipo de medios.",
+      "wave": "Oleada",
+      "allWaves": "Todas las oleadas",
+      "empty": "Los anuncios que apruebes aparecen aquí."
+    },
+    "home": {
+      "review": "Revisar {count} anuncio en {batch} | Revisar {count} anuncios en {batch}"
+    },
+    "errors": {
+      "generic": "Algo ha fallado. Inténtalo de nuevo.",
+      "gone": "Ya no está disponible.",
+      "tooMany": "Demasiados intentos. Espera un minuto y vuelve a intentarlo.",
+      "timeOutside": "Elige un momento dentro del vídeo.",
+      "invalid": "No se pudo guardar. Revisa lo que escribiste y vuelve a intentarlo.",
+      "stale": "Alguien de tu empresa acaba de cambiar esto. Vuelve a mirarlo.",
+      "submitted": "Tus comentarios sobre este lote ya se enviaron.",
+      "needsNote": "Añade una nota o un comentario en el vídeo para decir qué cambiar.",
+      "incomplete": "Decide sobre cada anuncio antes de enviar tus comentarios.",
+      "submitStale": "Tu agencia ha enviado versiones más recientes. Míralas antes de enviar tus comentarios.",
+      "downloadOff": "Las descargas no están activadas para este anuncio.",
+      "closed": "Las respuestas están cerradas aquí."
+    }
   }
 }

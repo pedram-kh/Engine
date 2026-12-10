@@ -273,5 +273,147 @@
       "tooMany": "Pabeidziet vai atceliet augšupielādi, pirms sākat citu.",
       "closed": "Šis pieprasījums vairs nav atvērts."
     }
+  },
+  "ads": {
+    "tab": "Reklāmas",
+    "yourAgency": "tava aģentūra",
+    "creatorGone": "Bijušais satura veidotājs",
+    "cancel": "Atcelt",
+    "close": "Aizvērt",
+    "save": "Saglabāt",
+    "retry": "Mēģināt vēlreiz",
+    "allAds": "Visas reklāmas un bibliotēka",
+    "backToAds": "Atpakaļ uz reklāmām",
+    "backToBatch": "Atpakaļ uz paku",
+    "play": "Atskaņot {ad}",
+    "download": "Lejupielādēt {ad}",
+    "labelVersion": "{ad} · V{n}",
+    "commentCount": "Komentāri: {count} | Komentāri: {count}",
+    "count": {
+      "ads": "Reklāmas: {count} | Reklāmas: {count}",
+      "approved": "Apstiprinātas: {count} | Apstiprinātas: {count}",
+      "changes": "Lūgtas izmaiņas: {count} | Lūgtas izmaiņas: {count}",
+      "notReviewed": "Nepārskatītas: {count} | Nepārskatītas: {count}",
+      "comments": "Komentāri: {count} | Komentāri: {count}"
+    },
+    "decision": {
+      "label": "Tavs lēmums",
+      "approved": "Apstiprināta",
+      "changes": "Lūgtas izmaiņas",
+      "none": "Nepārskatīta"
+    },
+    "list": {
+      "title": "Reklāmas",
+      "sub": "Reklāmas, ko tava aģentūra tev nosūtīja pārskatīšanai.",
+      "empty": "Tev vēl nav nosūtīta neviena reklāma.",
+      "meta": "Reklāmas: {ads} · veidotāji: {creators}",
+      "open": "Atvērt"
+    },
+    "batch": {
+      "sub": "Reklāmas: {ads} · veidotāji: {creators} · nosūtīja {agency}",
+      "empty": "Šajā pakā vairs nav reklāmu.",
+      "folderReviewed": "Pārskatītas {n} no {total}",
+      "hint": "Atver reklāmu, lai komentētu precīzu brīdi. Vari arī zīmēt uz attēla. Nekas netiek nosūtīts, kamēr nenospied Sūtīt."
+    },
+    "footer": {
+      "reviewed": "Pārskatītas {n} no {total} reklāmām",
+      "hint": "Tavas atsauksmes komandai tiek nosūtītas vienā reizē, kad tās nosūti.",
+      "submit": "Sūtīt atsauksmes: {agency}",
+      "sent": "Tavas atsauksmes ir nosūtītas."
+    },
+    "submit": {
+      "title": "Vai sūtīt atsauksmes?",
+      "body": "Katrs lēmums un komentārs vienā reizē nonāk pie {agency}. Pēc tam tos vairs nevarēsi mainīt.",
+      "send": "Sūtīt atsauksmes"
+    },
+    "decisionPanel": {
+      "title": "Tavs lēmums par šo reklāmu",
+      "approve": "Apstiprināt",
+      "changes": "Lūgt izmaiņas",
+      "approvedLine": "Apstiprināta. Tas nonāks pie komandas, kad nosūtīsi paku.",
+      "changesLine": "Lūgtas izmaiņas. Komentāri, kas nonāks pie komandas, kad nosūtīsi paku: {count}. | Lūgtas izmaiņas. Komentāri, kas nonāks pie komandas, kad nosūtīsi paku: {count}.",
+      "noneLine": "Apstiprini šo reklāmu vai lūdz izmaiņas un pasaki, ko mainīt.",
+      "closed": "Šis lēmums ir nosūtīts.",
+      "note": "Piezīme komandai (neobligāta, ja komentēji)",
+      "saveNote": "Saglabāt piezīmi",
+      "clear": "Notīrīt manu lēmumu"
+    },
+    "item": {
+      "comments": "Komentāri",
+      "script": "Scenārijs",
+      "details": "Informācija",
+      "commentsClosed": "Šīs reklāmas komentāri ir slēgti: tavas atsauksmes ir nosūtītas.",
+      "drawPhone": "Lai zīmētu uz attēla, vajag datoru. Komentēt šeit vari joprojām.",
+      "noScript": "Šai reklāmai nav scenārija.",
+      "both": "Abas",
+      "hook": "Āķis {letter}",
+      "line": "Rinda {n}",
+      "newer": "Ir nosūtīta jaunāka šīs reklāmas versija.",
+      "openNewer": "Atvērt jaunāko versiju"
+    },
+    "details": {
+      "ad": "Reklāma",
+      "creator": "Veidotājs",
+      "market": "Tirgus",
+      "hook": "Āķis",
+      "version": "Versija",
+      "length": "Ilgums",
+      "sent": "Nosūtīta",
+      "sentBy": "{when}, nosūtīja {agency}"
+    },
+    "conversation": {
+      "empty": "Vēl nav komentāru. Apturi video un uzraksti komentāru zemāk.",
+      "agency": "Aģentūra",
+      "notSent": "Vēl nav nosūtīts",
+      "drawing": "Zīmējums",
+      "removed": "Šis komentārs ir noņemts.",
+      "reply": "Atbildēt",
+      "replyLabel": "Tava atbilde",
+      "edit": "Rediģēt",
+      "delete": "Dzēst",
+      "formerClient": "Bijušais kolēģis"
+    },
+    "sent": {
+      "title": "Paldies, {name} — atsauksmes nosūtītas",
+      "titleNoName": "Paldies — atsauksmes nosūtītas",
+      "sub": "{agency} ir saņēmusi tavus lēmumus un komentārus.",
+      "nextTitle": "Kas notiks tālāk",
+      "step1": "Atsauksmes saņemtas",
+      "step1Body": "{agency} ir saņēmusi katru tavu nosūtīto lēmumu un komentāru.",
+      "step2": "{agency} pārskata tavas piezīmes",
+      "step2Body": "Jautājumi atnāk kā atbildes uz taviem komentāriem.",
+      "step3": "Montētājs veic izmaiņas",
+      "step3Body": "Tiek rediģētas tikai reklāmas, kurām lūdzi izmaiņas.",
+      "step4": "Jaunās versijas pārskati šeit",
+      "step4Body": "Tās parādās šajā pakā, kad tava aģentūra tās nosūta.",
+      "viewComments": "Skatīt manus komentārus",
+      "download": "Lejupielādēt apstiprinātās reklāmas ({count}) | Lejupielādēt apstiprinātās reklāmas ({count})",
+      "downloading": "Lejupielādē {n} no {total}…",
+      "downloaded": "Lejupielādētas: {count}. | Lejupielādētas: {count}."
+    },
+    "library": {
+      "title": "Bibliotēka",
+      "sub": "Katra tevis apstiprinātā reklāma, gatava tavai mediju komandai.",
+      "wave": "Vilnis",
+      "allWaves": "Visi viļņi",
+      "empty": "Tevis apstiprinātās reklāmas parādās šeit."
+    },
+    "home": {
+      "review": "Pārskatīt reklāmas ({count}) pakā {batch} | Pārskatīt reklāmas ({count}) pakā {batch}"
+    },
+    "errors": {
+      "generic": "Kaut kas nogāja greizi. Mēģini vēlreiz.",
+      "gone": "Tas vairs nav pieejams.",
+      "tooMany": "Pārāk daudz mēģinājumu. Pagaidi minūti un mēģini vēlreiz.",
+      "timeOutside": "Izvēlies brīdi video iekšpusē.",
+      "invalid": "Neizdevās saglabāt. Pārbaudi tekstu un mēģini vēlreiz.",
+      "stale": "Kāds no tava uzņēmuma tikko to mainīja. Paskaties vēlreiz.",
+      "submitted": "Tavas atsauksmes par šo paku jau ir nosūtītas.",
+      "needsNote": "Pievieno piezīmi vai komentāru video, lai pateiktu, ko mainīt.",
+      "incomplete": "Izlem par katru reklāmu, pirms sūti atsauksmes.",
+      "submitStale": "Tava aģentūra nosūtīja jaunākas versijas. Apskati tās, pirms sūti atsauksmes.",
+      "downloadOff": "Lejupielādes šai reklāmai nav ieslēgtas.",
+      "closed": "Atbildes šeit ir slēgtas."
+    }
   }
 }

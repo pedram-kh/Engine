@@ -273,5 +273,147 @@
       "tooMany": "Conclua ou cancele um carregamento antes de iniciar outro.",
       "closed": "Esse pedido já não está aberto."
     }
+  },
+  "ads": {
+    "tab": "Anúncios",
+    "yourAgency": "a sua agência",
+    "creatorGone": "Um antigo criador",
+    "cancel": "Cancelar",
+    "close": "Fechar",
+    "save": "Guardar",
+    "retry": "Tentar de novo",
+    "allAds": "Todos os anúncios e a biblioteca",
+    "backToAds": "Voltar aos anúncios",
+    "backToBatch": "Voltar ao lote",
+    "play": "Reproduzir {ad}",
+    "download": "Transferir {ad}",
+    "labelVersion": "{ad} · V{n}",
+    "commentCount": "{count} comentário | {count} comentários",
+    "count": {
+      "ads": "{count} anúncio | {count} anúncios",
+      "approved": "{count} aprovado | {count} aprovados",
+      "changes": "{count} alteração pedida | {count} alterações pedidas",
+      "notReviewed": "{count} por rever | {count} por rever",
+      "comments": "{count} comentário | {count} comentários"
+    },
+    "decision": {
+      "label": "A sua decisão",
+      "approved": "Aprovado",
+      "changes": "Alterações pedidas",
+      "none": "Por rever"
+    },
+    "list": {
+      "title": "Anúncios",
+      "sub": "Os anúncios que a sua agência lhe enviou para rever.",
+      "empty": "Ainda não lhe foram enviados anúncios.",
+      "meta": "{ads} anúncios de {creators} criadores",
+      "open": "Abrir"
+    },
+    "batch": {
+      "sub": "{ads} anúncios de {creators} criadores · enviado por {agency}",
+      "empty": "Este lote já não tem anúncios.",
+      "folderReviewed": "{n} de {total} revistos",
+      "hint": "Abra um anúncio para comentar num momento exato. Também pode desenhar sobre a imagem. Nada é enviado até carregar em Enviar."
+    },
+    "footer": {
+      "reviewed": "{n} de {total} anúncios revistos",
+      "hint": "O seu feedback chega à equipa de uma só vez quando o envia.",
+      "submit": "Enviar feedback à {agency}",
+      "sent": "O seu feedback foi enviado."
+    },
+    "submit": {
+      "title": "Enviar o seu feedback?",
+      "body": "Cada decisão e comentário chega à {agency} de uma só vez. Depois já não os pode alterar.",
+      "send": "Enviar feedback"
+    },
+    "decisionPanel": {
+      "title": "A sua decisão sobre este anúncio",
+      "approve": "Aprovar",
+      "changes": "Pedir alterações",
+      "approvedLine": "Aprovado. Chega à equipa quando enviar o lote.",
+      "changesLine": "Alterações pedidas. {count} comentário chega à equipa quando enviar o lote. | Alterações pedidas. {count} comentários chegam à equipa quando enviar o lote.",
+      "noneLine": "Aprove este anúncio ou peça alterações e diga o que mudar.",
+      "closed": "Esta decisão foi enviada.",
+      "note": "Nota para a equipa (opcional se deixou um comentário)",
+      "saveNote": "Guardar nota",
+      "clear": "Limpar a minha decisão"
+    },
+    "item": {
+      "comments": "Comentários",
+      "script": "Guião",
+      "details": "Detalhes",
+      "commentsClosed": "Os comentários deste anúncio estão fechados: o seu feedback foi enviado.",
+      "drawPhone": "Para desenhar sobre a imagem precisa de um computador. Mesmo assim pode comentar aqui.",
+      "noScript": "Este anúncio não tem guião.",
+      "both": "Ambos",
+      "hook": "Gancho {letter}",
+      "line": "Linha {n}",
+      "newer": "Foi enviada uma versão mais recente deste anúncio.",
+      "openNewer": "Abrir a versão mais recente"
+    },
+    "details": {
+      "ad": "Anúncio",
+      "creator": "Criador",
+      "market": "Mercado",
+      "hook": "Gancho",
+      "version": "Versão",
+      "length": "Duração",
+      "sent": "Enviado",
+      "sentBy": "{when} por {agency}"
+    },
+    "conversation": {
+      "empty": "Ainda sem comentários. Pause o vídeo e escreva um abaixo.",
+      "agency": "Agência",
+      "notSent": "Ainda não enviado",
+      "drawing": "Desenho",
+      "removed": "Este comentário foi removido.",
+      "reply": "Responder",
+      "replyLabel": "A sua resposta",
+      "edit": "Editar",
+      "delete": "Eliminar",
+      "formerClient": "Um antigo colega"
+    },
+    "sent": {
+      "title": "Obrigado, {name} — feedback enviado",
+      "titleNoName": "Obrigado — feedback enviado",
+      "sub": "A {agency} tem as suas decisões e comentários.",
+      "nextTitle": "O que acontece a seguir",
+      "step1": "Feedback recebido",
+      "step1Body": "A {agency} tem cada decisão e comentário que enviou.",
+      "step2": "A {agency} revê as suas notas",
+      "step2Body": "As perguntas chegam como respostas aos seus comentários.",
+      "step3": "O editor faz as alterações",
+      "step3Body": "Só são editados os anúncios em que pediu alterações.",
+      "step4": "Revê as novas versões aqui",
+      "step4Body": "Aparecem neste lote quando a sua agência as enviar.",
+      "viewComments": "Ver os meus comentários",
+      "download": "Transferir {count} anúncio aprovado | Transferir {count} anúncios aprovados",
+      "downloading": "A transferir {n} de {total}…",
+      "downloaded": "{count} anúncio transferido. | {count} anúncios transferidos."
+    },
+    "library": {
+      "title": "Biblioteca",
+      "sub": "Cada anúncio que aprovou, pronto para a sua equipa de meios.",
+      "wave": "Vaga",
+      "allWaves": "Todas as vagas",
+      "empty": "Os anúncios que aprovar aparecem aqui."
+    },
+    "home": {
+      "review": "Rever {count} anúncio em {batch} | Rever {count} anúncios em {batch}"
+    },
+    "errors": {
+      "generic": "Algo correu mal. Tente de novo.",
+      "gone": "Já não está disponível.",
+      "tooMany": "Demasiadas tentativas. Espere um minuto e tente de novo.",
+      "timeOutside": "Escolha um momento dentro do vídeo.",
+      "invalid": "Não foi possível guardar. Verifique o que escreveu e tente de novo.",
+      "stale": "Alguém da sua empresa acabou de alterar isto. Veja de novo.",
+      "submitted": "O seu feedback sobre este lote já foi enviado.",
+      "needsNote": "Adicione uma nota ou um comentário no vídeo para dizer o que mudar.",
+      "incomplete": "Decida sobre cada anúncio antes de enviar o seu feedback.",
+      "submitStale": "A sua agência enviou versões mais recentes. Veja-as antes de enviar o seu feedback.",
+      "downloadOff": "As transferências não estão ativas para este anúncio.",
+      "closed": "As respostas estão fechadas aqui."
+    }
   }
 }

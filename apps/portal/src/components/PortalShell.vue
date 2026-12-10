@@ -22,10 +22,14 @@ const person = computed(() => session.person)
 const onWave = computed(() => route.name === 'wave')
 // Home, Files and Team share one page width, so the page does not jump when the tabs are switched (the frames P05, P08 and P09 do the same).
 const onHome = computed(
-  () => route.name === 'home' || route.name === 'files' || route.name === 'team',
+  () => route.name === 'home' || route.name === 'files' || route.name === 'team' || onAds.value,
 )
 const onTeam = computed(() => route.name === 'team')
 const onFiles = computed(() => route.name === 'files')
+// PL-8 Session B (g): the Ads tab, only while the waves read said `X-Portal-Ads: review` (a zero-or-one list: no node when off).
+const AD_PAGES = ['ads', 'ads-batch', 'ads-folder', 'ads-item', 'ads-sent']
+const onAds = computed(() => AD_PAGES.includes(String(route.name)))
+const adsTab = computed(() => (session.adReview ? ['ads'] : []))
 // PL-6X.2: Files and Team are drawn only when the brand's onboarding features are known to be on (see the session store).
 const onboarding = computed(() => session.onboarding === true)
 const onQuestionnaire = computed(() => route.name === 'questionnaire')
@@ -66,6 +70,14 @@ async function goStrategy(): Promise<void> {
     return
   }
   await router.push({ name: 'wave', params: { key, wave: first.id } })
+}
+
+/** Ads asks the server again, like Home: one batch opens directly (the Ads page decides). */
+async function goAds(): Promise<void> {
+  const fresh = await portalApi.me().catch(() => null)
+  if (fresh === null) return endSession()
+  session.person = fresh
+  if (route.name !== 'ads') await router.push({ name: 'ads', params: { key } })
 }
 
 /** Files asks the server again, like Home and Team. */
@@ -112,8 +124,8 @@ async function signOut(): Promise<void> {
         <a
           href="#"
           class="portal-header__tab"
-          :class="{ 'portal-header__tab--active': !onWave && !onTeam && !onFiles }"
-          :aria-current="onWave || onTeam || onFiles ? undefined : 'page'"
+          :class="{ 'portal-header__tab--active': !onWave && !onTeam && !onFiles && !onAds }"
+          :aria-current="onWave || onTeam || onFiles || onAds ? undefined : 'page'"
           data-test="portal-nav-home"
           @click.prevent="goHome"
           >{{ t('shell.home') }}</a
@@ -126,6 +138,17 @@ async function signOut(): Promise<void> {
           data-test="portal-nav-strategy"
           @click.prevent="goStrategy"
           >{{ t('shell.strategy') }}</a
+        >
+        <a
+          v-for="tab in adsTab"
+          :key="tab"
+          href="#"
+          class="portal-header__tab"
+          :class="{ 'portal-header__tab--active': onAds }"
+          :aria-current="onAds ? 'page' : undefined"
+          data-test="portal-nav-ads"
+          @click.prevent="goAds"
+          >{{ t('ads.tab') }}</a
         >
         <template v-if="onboarding">
           <a
@@ -159,7 +182,10 @@ async function signOut(): Promise<void> {
     </header>
     <main
       class="portal-main"
-      :class="{ 'portal-main--wide': onWave || onQuestionnaire, 'portal-main--home': onHome }"
+      :class="{
+        'portal-main--wide': onWave || onQuestionnaire || route.name === 'ads-item',
+        'portal-main--home': onHome,
+      }"
     >
       <slot />
     </main>

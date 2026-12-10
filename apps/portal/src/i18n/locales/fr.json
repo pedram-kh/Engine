@@ -273,5 +273,147 @@
       "tooMany": "Terminez ou annulez un téléversement avant d’en commencer un autre.",
       "closed": "Cette demande n’est plus ouverte."
     }
+  },
+  "ads": {
+    "tab": "Publicités",
+    "yourAgency": "votre agence",
+    "creatorGone": "Un ancien créateur",
+    "cancel": "Annuler",
+    "close": "Fermer",
+    "save": "Enregistrer",
+    "retry": "Réessayer",
+    "allAds": "Toutes les publicités et la bibliothèque",
+    "backToAds": "Retour aux publicités",
+    "backToBatch": "Retour au lot",
+    "play": "Lire {ad}",
+    "download": "Télécharger {ad}",
+    "labelVersion": "{ad} · V{n}",
+    "commentCount": "{count} commentaire | {count} commentaires",
+    "count": {
+      "ads": "{count} publicité | {count} publicités",
+      "approved": "{count} approuvée | {count} approuvées",
+      "changes": "{count} modification demandée | {count} modifications demandées",
+      "notReviewed": "{count} non examinée | {count} non examinées",
+      "comments": "{count} commentaire | {count} commentaires"
+    },
+    "decision": {
+      "label": "Votre décision",
+      "approved": "Approuvée",
+      "changes": "Modifications demandées",
+      "none": "Non examinée"
+    },
+    "list": {
+      "title": "Publicités",
+      "sub": "Les publicités que votre agence vous a envoyées pour validation.",
+      "empty": "Aucune publicité ne vous a encore été envoyée.",
+      "meta": "{ads} publicités de {creators} créateurs",
+      "open": "Ouvrir"
+    },
+    "batch": {
+      "sub": "{ads} publicités de {creators} créateurs · envoyé par {agency}",
+      "empty": "Ce lot ne contient plus de publicités.",
+      "folderReviewed": "{n} sur {total} examinées",
+      "hint": "Ouvrez une publicité pour commenter un moment précis. Vous pouvez aussi dessiner sur l’image. Rien n’est envoyé avant que vous appuyiez sur Envoyer."
+    },
+    "footer": {
+      "reviewed": "{n} publicités sur {total} examinées",
+      "hint": "Votre avis est envoyé à l’équipe en une seule fois quand vous l’envoyez.",
+      "submit": "Envoyer l’avis à {agency}",
+      "sent": "Votre avis a été envoyé."
+    },
+    "submit": {
+      "title": "Envoyer votre avis ?",
+      "body": "Chaque décision et chaque commentaire partent en une fois chez {agency}. Ensuite, vous ne pourrez plus les modifier.",
+      "send": "Envoyer l’avis"
+    },
+    "decisionPanel": {
+      "title": "Votre décision sur cette publicité",
+      "approve": "Approuver",
+      "changes": "Demander des modifications",
+      "approvedLine": "Approuvée. Cela part à l’équipe quand vous envoyez le lot.",
+      "changesLine": "Modifications demandées. {count} commentaire part à l’équipe quand vous envoyez le lot. | Modifications demandées. {count} commentaires partent à l’équipe quand vous envoyez le lot.",
+      "noneLine": "Approuvez cette publicité, ou demandez des modifications en disant quoi changer.",
+      "closed": "Cette décision a été envoyée.",
+      "note": "Note pour l’équipe (facultative si vous avez commenté)",
+      "saveNote": "Enregistrer la note",
+      "clear": "Effacer ma décision"
+    },
+    "item": {
+      "comments": "Commentaires",
+      "script": "Script",
+      "details": "Détails",
+      "commentsClosed": "Les commentaires sont fermés pour cette publicité : votre avis a été envoyé.",
+      "drawPhone": "Pour dessiner sur l’image, il faut un ordinateur. Vous pouvez quand même commenter ici.",
+      "noScript": "Il n’y a pas de script pour cette publicité.",
+      "both": "Les deux",
+      "hook": "Accroche {letter}",
+      "line": "Ligne {n}",
+      "newer": "Une version plus récente de cette publicité a été envoyée.",
+      "openNewer": "Ouvrir la version plus récente"
+    },
+    "details": {
+      "ad": "Publicité",
+      "creator": "Créateur",
+      "market": "Marché",
+      "hook": "Accroche",
+      "version": "Version",
+      "length": "Durée",
+      "sent": "Envoyée",
+      "sentBy": "{when} par {agency}"
+    },
+    "conversation": {
+      "empty": "Pas encore de commentaire. Mettez la vidéo en pause et écrivez-en un ci-dessous.",
+      "agency": "Agence",
+      "notSent": "Pas encore envoyé",
+      "drawing": "Dessin",
+      "removed": "Ce commentaire a été supprimé.",
+      "reply": "Répondre",
+      "replyLabel": "Votre réponse",
+      "edit": "Modifier",
+      "delete": "Supprimer",
+      "formerClient": "Un ancien collègue"
+    },
+    "sent": {
+      "title": "Merci {name} — avis envoyé",
+      "titleNoName": "Merci — avis envoyé",
+      "sub": "{agency} a vos décisions et vos commentaires.",
+      "nextTitle": "Et ensuite",
+      "step1": "Avis reçu",
+      "step1Body": "{agency} a chaque décision et chaque commentaire que vous avez envoyés.",
+      "step2": "{agency} examine vos notes",
+      "step2Body": "Les questions reviennent en réponse à vos commentaires.",
+      "step3": "Le monteur fait les modifications",
+      "step3Body": "Seules les publicités que vous avez demandé de modifier sont retravaillées.",
+      "step4": "Vous examinez les nouvelles versions ici",
+      "step4Body": "Elles apparaissent dans ce lot quand votre agence les envoie.",
+      "viewComments": "Voir mes commentaires",
+      "download": "Télécharger {count} publicité approuvée | Télécharger {count} publicités approuvées",
+      "downloading": "Téléchargement {n} sur {total}…",
+      "downloaded": "{count} publicité téléchargée. | {count} publicités téléchargées."
+    },
+    "library": {
+      "title": "Bibliothèque",
+      "sub": "Chaque publicité que vous avez approuvée, prête pour votre équipe média.",
+      "wave": "Vague",
+      "allWaves": "Toutes les vagues",
+      "empty": "Les publicités que vous approuvez apparaissent ici."
+    },
+    "home": {
+      "review": "Examiner {count} publicité dans {batch} | Examiner {count} publicités dans {batch}"
+    },
+    "errors": {
+      "generic": "Un problème est survenu. Réessayez.",
+      "gone": "Ce n’est plus disponible.",
+      "tooMany": "Trop d’essais. Attendez une minute et réessayez.",
+      "timeOutside": "Choisissez un moment dans la vidéo.",
+      "invalid": "Impossible d’enregistrer. Vérifiez votre texte et réessayez.",
+      "stale": "Quelqu’un de votre entreprise vient de modifier ceci. Regardez à nouveau.",
+      "submitted": "Votre avis sur ce lot a déjà été envoyé.",
+      "needsNote": "Ajoutez une note ou un commentaire sur la vidéo pour dire quoi changer.",
+      "incomplete": "Décidez pour chaque publicité avant d’envoyer votre avis.",
+      "submitStale": "Votre agence a envoyé des versions plus récentes. Regardez-les avant d’envoyer votre avis.",
+      "downloadOff": "Les téléchargements ne sont pas activés pour cette publicité.",
+      "closed": "Les réponses sont fermées ici."
+    }
   }
 }

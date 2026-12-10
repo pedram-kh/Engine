@@ -273,5 +273,147 @@
       "tooMany": "Afslut eller annuller en upload, før du starter en ny.",
       "closed": "Anmodningen er ikke længere åben."
     }
+  },
+  "ads": {
+    "tab": "Annoncer",
+    "yourAgency": "dit bureau",
+    "creatorGone": "En tidligere creator",
+    "cancel": "Annuller",
+    "close": "Luk",
+    "save": "Gem",
+    "retry": "Prøv igen",
+    "allAds": "Alle annoncer og biblioteket",
+    "backToAds": "Tilbage til annoncer",
+    "backToBatch": "Tilbage til pakken",
+    "play": "Afspil {ad}",
+    "download": "Download {ad}",
+    "labelVersion": "{ad} · V{n}",
+    "commentCount": "{count} kommentar | {count} kommentarer",
+    "count": {
+      "ads": "{count} annonce | {count} annoncer",
+      "approved": "{count} godkendt | {count} godkendt",
+      "changes": "{count} ændring ønsket | {count} ændringer ønsket",
+      "notReviewed": "{count} ikke gennemset | {count} ikke gennemset",
+      "comments": "{count} kommentar | {count} kommentarer"
+    },
+    "decision": {
+      "label": "Din beslutning",
+      "approved": "Godkendt",
+      "changes": "Ændringer ønsket",
+      "none": "Ikke gennemset"
+    },
+    "list": {
+      "title": "Annoncer",
+      "sub": "De annoncer, dit bureau har sendt dig til gennemsyn.",
+      "empty": "Der er endnu ikke sendt annoncer til dig.",
+      "meta": "{ads} annoncer fra {creators} creators",
+      "open": "Åbn"
+    },
+    "batch": {
+      "sub": "{ads} annoncer fra {creators} creators · sendt af {agency}",
+      "empty": "Der er ikke længere annoncer i denne pakke.",
+      "folderReviewed": "{n} af {total} gennemset",
+      "hint": "Åbn en annonce for at kommentere et præcist øjeblik. Du kan også tegne på billedet. Intet sendes, før du trykker Send."
+    },
+    "footer": {
+      "reviewed": "{n} af {total} annoncer gennemset",
+      "hint": "Din feedback sendes til teamet på én gang, når du sender den.",
+      "submit": "Send feedback til {agency}",
+      "sent": "Din feedback er sendt."
+    },
+    "submit": {
+      "title": "Send din feedback?",
+      "body": "Hver beslutning og kommentar går til {agency} på én gang. Bagefter kan du ikke ændre dem.",
+      "send": "Send feedback"
+    },
+    "decisionPanel": {
+      "title": "Din beslutning om denne annonce",
+      "approve": "Godkend",
+      "changes": "Bed om ændringer",
+      "approvedLine": "Godkendt. Det går til teamet, når du sender pakken.",
+      "changesLine": "Ændringer ønsket. {count} kommentar går til teamet, når du sender pakken. | Ændringer ønsket. {count} kommentarer går til teamet, når du sender pakken.",
+      "noneLine": "Godkend annoncen, eller bed om ændringer og sig, hvad der skal ændres.",
+      "closed": "Denne beslutning er sendt.",
+      "note": "Note til teamet (valgfri, hvis du har kommenteret)",
+      "saveNote": "Gem note",
+      "clear": "Ryd min beslutning"
+    },
+    "item": {
+      "comments": "Kommentarer",
+      "script": "Manuskript",
+      "details": "Detaljer",
+      "commentsClosed": "Kommentarer til denne annonce er lukket: din feedback er sendt.",
+      "drawPhone": "Du skal bruge en computer for at tegne på billedet. Du kan stadig kommentere her.",
+      "noScript": "Der er intet manuskript til denne annonce.",
+      "both": "Begge",
+      "hook": "Åbning {letter}",
+      "line": "Linje {n}",
+      "newer": "En nyere version af denne annonce er sendt.",
+      "openNewer": "Åbn den nyere version"
+    },
+    "details": {
+      "ad": "Annonce",
+      "creator": "Skaber",
+      "market": "Marked",
+      "hook": "Åbning",
+      "version": "Udgave",
+      "length": "Længde",
+      "sent": "Sendt",
+      "sentBy": "{when} af {agency}"
+    },
+    "conversation": {
+      "empty": "Ingen kommentarer endnu. Sæt videoen på pause, og skriv en nedenfor.",
+      "agency": "Bureau",
+      "notSent": "Ikke sendt endnu",
+      "drawing": "Tegning",
+      "removed": "Denne kommentar er fjernet.",
+      "reply": "Svar",
+      "replyLabel": "Dit svar",
+      "edit": "Rediger",
+      "delete": "Slet",
+      "formerClient": "En tidligere kollega"
+    },
+    "sent": {
+      "title": "Tak {name} — feedback sendt",
+      "titleNoName": "Tak — feedback sendt",
+      "sub": "{agency} har dine beslutninger og kommentarer.",
+      "nextTitle": "Hvad sker der nu",
+      "step1": "Feedback modtaget",
+      "step1Body": "{agency} har hver beslutning og kommentar, du sendte.",
+      "step2": "{agency} gennemgår dine noter",
+      "step2Body": "Spørgsmål kommer tilbage som svar på dine kommentarer.",
+      "step3": "Klipperen laver ændringerne",
+      "step3Body": "Kun de annoncer, du bad om ændringer til, bliver redigeret.",
+      "step4": "Du gennemser de nye versioner her",
+      "step4Body": "De vises i denne pakke, når dit bureau sender dem.",
+      "viewComments": "Se mine kommentarer",
+      "download": "Download {count} godkendt annonce | Download {count} godkendte annoncer",
+      "downloading": "Downloader {n} af {total}…",
+      "downloaded": "{count} annonce downloadet. | {count} annoncer downloadet."
+    },
+    "library": {
+      "title": "Bibliotek",
+      "sub": "Hver annonce, du har godkendt, klar til dit medieteam.",
+      "wave": "Bølge",
+      "allWaves": "Alle bølger",
+      "empty": "Annoncer, du godkender, vises her."
+    },
+    "home": {
+      "review": "Gennemse {count} annonce i {batch} | Gennemse {count} annoncer i {batch}"
+    },
+    "errors": {
+      "generic": "Noget gik galt. Prøv igen.",
+      "gone": "Det er ikke længere tilgængeligt.",
+      "tooMany": "For mange forsøg. Vent et minut, og prøv igen.",
+      "timeOutside": "Vælg et øjeblik inde i videoen.",
+      "invalid": "Det kunne ikke gemmes. Tjek det, du skrev, og prøv igen.",
+      "stale": "Nogen i din virksomhed har lige ændret dette. Se igen.",
+      "submitted": "Din feedback på denne pakke er allerede sendt.",
+      "needsNote": "Tilføj en note eller en kommentar på videoen for at sige, hvad der skal ændres.",
+      "incomplete": "Tag stilling til hver annonce, før du sender din feedback.",
+      "submitStale": "Dit bureau har sendt nyere versioner. Se dem, før du sender din feedback.",
+      "downloadOff": "Downloads er ikke slået til for denne annonce.",
+      "closed": "Svar er lukket her."
+    }
   }
 }

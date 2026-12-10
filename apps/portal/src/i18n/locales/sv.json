@@ -273,5 +273,147 @@
       "tooMany": "Slutför eller avbryt en uppladdning innan du startar en ny.",
       "closed": "Begäran är inte längre öppen."
     }
+  },
+  "ads": {
+    "tab": "Annonser",
+    "yourAgency": "din byrå",
+    "creatorGone": "En tidigare kreatör",
+    "cancel": "Avbryt",
+    "close": "Stäng",
+    "save": "Spara",
+    "retry": "Försök igen",
+    "allAds": "Alla annonser och biblioteket",
+    "backToAds": "Tillbaka till annonser",
+    "backToBatch": "Tillbaka till paketet",
+    "play": "Spela {ad}",
+    "download": "Ladda ned {ad}",
+    "labelVersion": "{ad} · V{n}",
+    "commentCount": "{count} kommentar | {count} kommentarer",
+    "count": {
+      "ads": "{count} annons | {count} annonser",
+      "approved": "{count} godkänd | {count} godkända",
+      "changes": "{count} ändring begärd | {count} ändringar begärda",
+      "notReviewed": "{count} inte granskad | {count} inte granskade",
+      "comments": "{count} kommentar | {count} kommentarer"
+    },
+    "decision": {
+      "label": "Ditt beslut",
+      "approved": "Godkänd",
+      "changes": "Ändringar begärda",
+      "none": "Inte granskad"
+    },
+    "list": {
+      "title": "Annonser",
+      "sub": "Annonserna som din byrå har skickat till dig för granskning.",
+      "empty": "Inga annonser har skickats till dig än.",
+      "meta": "{ads} annonser från {creators} kreatörer",
+      "open": "Öppna"
+    },
+    "batch": {
+      "sub": "{ads} annonser från {creators} kreatörer · skickat av {agency}",
+      "empty": "Det finns inga annonser i det här paketet längre.",
+      "folderReviewed": "{n} av {total} granskade",
+      "hint": "Öppna en annons för att kommentera ett exakt ögonblick. Du kan också rita på bilden. Inget skickas förrän du trycker på Skicka."
+    },
+    "footer": {
+      "reviewed": "{n} av {total} annonser granskade",
+      "hint": "Din feedback skickas till teamet på en gång när du skickar den.",
+      "submit": "Skicka feedback till {agency}",
+      "sent": "Din feedback har skickats."
+    },
+    "submit": {
+      "title": "Skicka din feedback?",
+      "body": "Varje beslut och kommentar går till {agency} på en gång. Därefter kan du inte ändra dem.",
+      "send": "Skicka feedback"
+    },
+    "decisionPanel": {
+      "title": "Ditt beslut om den här annonsen",
+      "approve": "Godkänn",
+      "changes": "Begär ändringar",
+      "approvedLine": "Godkänd. Det går till teamet när du skickar paketet.",
+      "changesLine": "Ändringar begärda. {count} kommentar går till teamet när du skickar paketet. | Ändringar begärda. {count} kommentarer går till teamet när du skickar paketet.",
+      "noneLine": "Godkänn annonsen, eller begär ändringar och säg vad som ska ändras.",
+      "closed": "Det här beslutet har skickats.",
+      "note": "Anteckning till teamet (valfri om du har kommenterat)",
+      "saveNote": "Spara anteckning",
+      "clear": "Rensa mitt beslut"
+    },
+    "item": {
+      "comments": "Kommentarer",
+      "script": "Manus",
+      "details": "Detaljer",
+      "commentsClosed": "Kommentarer på den här annonsen är stängda: din feedback har skickats.",
+      "drawPhone": "För att rita på bilden behöver du en dator. Du kan ändå kommentera här.",
+      "noScript": "Det finns inget manus till den här annonsen.",
+      "both": "Båda",
+      "hook": "Krok {letter}",
+      "line": "Rad {n}",
+      "newer": "En nyare version av den här annonsen har skickats.",
+      "openNewer": "Öppna den nyare versionen"
+    },
+    "details": {
+      "ad": "Annons",
+      "creator": "Kreatör",
+      "market": "Marknad",
+      "hook": "Krok",
+      "version": "Utgåva",
+      "length": "Längd",
+      "sent": "Skickad",
+      "sentBy": "{when} av {agency}"
+    },
+    "conversation": {
+      "empty": "Inga kommentarer än. Pausa videon och skriv en nedan.",
+      "agency": "Byrå",
+      "notSent": "Inte skickad än",
+      "drawing": "Ritning",
+      "removed": "Den här kommentaren har tagits bort.",
+      "reply": "Svara",
+      "replyLabel": "Ditt svar",
+      "edit": "Redigera",
+      "delete": "Radera",
+      "formerClient": "En tidigare kollega"
+    },
+    "sent": {
+      "title": "Tack {name} — feedback skickad",
+      "titleNoName": "Tack — feedback skickad",
+      "sub": "{agency} har dina beslut och kommentarer.",
+      "nextTitle": "Vad händer nu",
+      "step1": "Feedback mottagen",
+      "step1Body": "{agency} har varje beslut och kommentar du skickade.",
+      "step2": "{agency} går igenom dina anteckningar",
+      "step2Body": "Frågor kommer tillbaka som svar på dina kommentarer.",
+      "step3": "Redigeraren gör ändringarna",
+      "step3Body": "Bara annonserna du begärde ändringar på redigeras.",
+      "step4": "Du granskar de nya versionerna här",
+      "step4Body": "De visas i det här paketet när din byrå skickar dem.",
+      "viewComments": "Visa mina kommentarer",
+      "download": "Ladda ned {count} godkänd annons | Ladda ned {count} godkända annonser",
+      "downloading": "Laddar ned {n} av {total}…",
+      "downloaded": "{count} annons nedladdad. | {count} annonser nedladdade."
+    },
+    "library": {
+      "title": "Bibliotek",
+      "sub": "Varje annons du har godkänt, redo för ditt medieteam.",
+      "wave": "Våg",
+      "allWaves": "Alla vågor",
+      "empty": "Annonser du godkänner visas här."
+    },
+    "home": {
+      "review": "Granska {count} annons i {batch} | Granska {count} annonser i {batch}"
+    },
+    "errors": {
+      "generic": "Något gick fel. Försök igen.",
+      "gone": "Det är inte längre tillgängligt.",
+      "tooMany": "För många försök. Vänta en minut och försök igen.",
+      "timeOutside": "Välj ett ögonblick inne i videon.",
+      "invalid": "Det gick inte att spara. Kontrollera det du skrev och försök igen.",
+      "stale": "Någon på ditt företag ändrade just detta. Titta igen.",
+      "submitted": "Din feedback på det här paketet har redan skickats.",
+      "needsNote": "Lägg till en anteckning eller en kommentar på videon för att säga vad som ska ändras.",
+      "incomplete": "Ta ställning till varje annons innan du skickar din feedback.",
+      "submitStale": "Din byrå har skickat nyare versioner. Titta på dem innan du skickar din feedback.",
+      "downloadOff": "Nedladdningar är inte påslagna för den här annonsen.",
+      "closed": "Svar är stängda här."
+    }
   }
 }

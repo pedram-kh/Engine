@@ -273,5 +273,147 @@
       "tooMany": "Dokončajte ali prekličite nalaganje, preden začnete novo.",
       "closed": "Ta zahteva ni več odprta."
     }
+  },
+  "ads": {
+    "tab": "Oglasi",
+    "yourAgency": "vaša agencija",
+    "creatorGone": "Nekdanji ustvarjalec",
+    "cancel": "Prekliči",
+    "close": "Zapri",
+    "save": "Shrani",
+    "retry": "Poskusi znova",
+    "allAds": "Vsi oglasi in knjižnica",
+    "backToAds": "Nazaj na oglase",
+    "backToBatch": "Nazaj na paket",
+    "play": "Predvajaj {ad}",
+    "download": "Prenesi {ad}",
+    "labelVersion": "{ad} · V{n}",
+    "commentCount": "Komentarji: {count} | Komentarji: {count}",
+    "count": {
+      "ads": "Oglasi: {count} | Oglasi: {count}",
+      "approved": "Odobreni: {count} | Odobreni: {count}",
+      "changes": "Zahtevane spremembe: {count} | Zahtevane spremembe: {count}",
+      "notReviewed": "Nepregledani: {count} | Nepregledani: {count}",
+      "comments": "Komentarji: {count} | Komentarji: {count}"
+    },
+    "decision": {
+      "label": "Vaša odločitev",
+      "approved": "Odobren",
+      "changes": "Zahtevane spremembe",
+      "none": "Nepregledan"
+    },
+    "list": {
+      "title": "Oglasi",
+      "sub": "Oglasi, ki vam jih je agencija poslala v pregled.",
+      "empty": "Poslan vam še ni bil noben oglas.",
+      "meta": "Oglasi: {ads} · ustvarjalci: {creators}",
+      "open": "Odpri"
+    },
+    "batch": {
+      "sub": "Oglasi: {ads} · ustvarjalci: {creators} · poslala {agency}",
+      "empty": "V tem paketu ni več oglasov.",
+      "folderReviewed": "Pregledano {n} od {total}",
+      "hint": "Odprite oglas in komentirajte točen trenutek. Na sliko lahko tudi rišete. Nič se ne pošlje, dokler ne pritisnete Pošlji."
+    },
+    "footer": {
+      "reviewed": "Pregledano {n} od {total} oglasov",
+      "hint": "Vaše povratne informacije gredo ekipi naenkrat, ko jih pošljete.",
+      "submit": "Pošlji povratne informacije: {agency}",
+      "sent": "Vaše povratne informacije so poslane."
+    },
+    "submit": {
+      "title": "Poslati povratne informacije?",
+      "body": "Vsaka odločitev in komentar gredo naenkrat k {agency}. Potem jih ne morete več spremeniti.",
+      "send": "Pošlji povratne informacije"
+    },
+    "decisionPanel": {
+      "title": "Vaša odločitev o tem oglasu",
+      "approve": "Odobri",
+      "changes": "Zahtevaj spremembe",
+      "approvedLine": "Odobren. To gre ekipi, ko pošljete paket.",
+      "changesLine": "Zahtevane spremembe. Komentarji, ki gredo ekipi s paketom: {count}. | Zahtevane spremembe. Komentarji, ki gredo ekipi s paketom: {count}.",
+      "noneLine": "Odobrite ta oglas ali zahtevajte spremembe in povejte, kaj spremeniti.",
+      "closed": "Ta odločitev je bila poslana.",
+      "note": "Opomba za ekipo (neobvezna, če ste komentirali)",
+      "saveNote": "Shrani opombo",
+      "clear": "Počisti mojo odločitev"
+    },
+    "item": {
+      "comments": "Komentarji",
+      "script": "Scenarij",
+      "details": "Podrobnosti",
+      "commentsClosed": "Komentarji pri tem oglasu so zaprti: vaše povratne informacije so poslane.",
+      "drawPhone": "Za risanje po sliki potrebujete računalnik. Komentirate lahko vseeno tukaj.",
+      "noScript": "Ta oglas nima scenarija.",
+      "both": "Oboje",
+      "hook": "Kavelj {letter}",
+      "line": "Vrstica {n}",
+      "newer": "Poslana je bila novejša različica tega oglasa.",
+      "openNewer": "Odpri novejšo različico"
+    },
+    "details": {
+      "ad": "Oglas",
+      "creator": "Ustvarjalec",
+      "market": "Trg",
+      "hook": "Kavelj",
+      "version": "Različica",
+      "length": "Dolžina",
+      "sent": "Poslano",
+      "sentBy": "{when}, poslala {agency}"
+    },
+    "conversation": {
+      "empty": "Komentarjev še ni. Ustavite video in spodaj napišite komentar.",
+      "agency": "Agencija",
+      "notSent": "Še ni poslano",
+      "drawing": "Risba",
+      "removed": "Ta komentar je bil odstranjen.",
+      "reply": "Odgovori",
+      "replyLabel": "Vaš odgovor",
+      "edit": "Uredi",
+      "delete": "Izbriši",
+      "formerClient": "Nekdanji sodelavec"
+    },
+    "sent": {
+      "title": "Hvala, {name} — povratne informacije poslane",
+      "titleNoName": "Hvala — povratne informacije poslane",
+      "sub": "{agency} ima vaše odločitve in komentarje.",
+      "nextTitle": "Kaj sledi",
+      "step1": "Povratne informacije prejete",
+      "step1Body": "{agency} ima vsako odločitev in komentar, ki ste ju poslali.",
+      "step2": "{agency} pregleda vaše opombe",
+      "step2Body": "Vprašanja pridejo kot odgovori na vaše komentarje.",
+      "step3": "Montažer naredi spremembe",
+      "step3Body": "Urejajo se le oglasi, pri katerih ste zahtevali spremembe.",
+      "step4": "Nove različice pregledate tukaj",
+      "step4Body": "Pojavijo se v tem paketu, ko jih agencija pošlje.",
+      "viewComments": "Ogled mojih komentarjev",
+      "download": "Prenesi odobrene oglase ({count}) | Prenesi odobrene oglase ({count})",
+      "downloading": "Prenašam {n} od {total}…",
+      "downloaded": "Preneseno: {count}. | Preneseno: {count}."
+    },
+    "library": {
+      "title": "Knjižnica",
+      "sub": "Vsak oglas, ki ste ga odobrili, pripravljen za vašo medijsko ekipo.",
+      "wave": "Val",
+      "allWaves": "Vsi valovi",
+      "empty": "Oglasi, ki jih odobrite, se pojavijo tukaj."
+    },
+    "home": {
+      "review": "Preglejte oglase ({count}) v paketu {batch} | Preglejte oglase ({count}) v paketu {batch}"
+    },
+    "errors": {
+      "generic": "Prišlo je do napake. Poskusite znova.",
+      "gone": "To ni več na voljo.",
+      "tooMany": "Preveč poskusov. Počakajte minuto in poskusite znova.",
+      "timeOutside": "Izberite trenutek znotraj videa.",
+      "invalid": "Ni bilo mogoče shraniti. Preverite besedilo in poskusite znova.",
+      "stale": "Nekdo iz vašega podjetja je to pravkar spremenil. Poglejte znova.",
+      "submitted": "Vaše povratne informacije o tem paketu so že poslane.",
+      "needsNote": "Dodajte opombo ali komentar na videu in povejte, kaj spremeniti.",
+      "incomplete": "Odločite se o vsakem oglasu, preden pošljete povratne informacije.",
+      "submitStale": "Agencija je poslala novejše različice. Oglejte si jih, preden pošljete povratne informacije.",
+      "downloadOff": "Prenosi za ta oglas niso vklopljeni.",
+      "closed": "Odgovori so tukaj zaprti."
+    }
   }
 }

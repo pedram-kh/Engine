@@ -273,5 +273,147 @@
       "tooMany": "Dokončite alebo zrušte nahrávanie skôr, než začnete ďalšie.",
       "closed": "Táto požiadavka už nie je otvorená."
     }
+  },
+  "ads": {
+    "tab": "Reklamy",
+    "yourAgency": "vaša agentúra",
+    "creatorGone": "Bývalý tvorca",
+    "cancel": "Zrušiť",
+    "close": "Zavrieť",
+    "save": "Uložiť",
+    "retry": "Skúsiť znova",
+    "allAds": "Všetky reklamy a knižnica",
+    "backToAds": "Späť na reklamy",
+    "backToBatch": "Späť na dávku",
+    "play": "Prehrať {ad}",
+    "download": "Stiahnuť {ad}",
+    "labelVersion": "{ad} · V{n}",
+    "commentCount": "Komentáre: {count} | Komentáre: {count}",
+    "count": {
+      "ads": "Reklamy: {count} | Reklamy: {count}",
+      "approved": "Schválené: {count} | Schválené: {count}",
+      "changes": "Požadované zmeny: {count} | Požadované zmeny: {count}",
+      "notReviewed": "Neskontrolované: {count} | Neskontrolované: {count}",
+      "comments": "Komentáre: {count} | Komentáre: {count}"
+    },
+    "decision": {
+      "label": "Vaše rozhodnutie",
+      "approved": "Schválená",
+      "changes": "Požadované zmeny",
+      "none": "Neskontrolovaná"
+    },
+    "list": {
+      "title": "Reklamy",
+      "sub": "Reklamy, ktoré vám agentúra poslala na kontrolu.",
+      "empty": "Zatiaľ vám neboli poslané žiadne reklamy.",
+      "meta": "Reklamy: {ads} · tvorcovia: {creators}",
+      "open": "Otvoriť"
+    },
+    "batch": {
+      "sub": "Reklamy: {ads} · tvorcovia: {creators} · poslala {agency}",
+      "empty": "V tejto dávke už nie sú žiadne reklamy.",
+      "folderReviewed": "Skontrolované {n} z {total}",
+      "hint": "Otvorte reklamu a okomentujte presný okamih. Môžete aj kresliť do obrazu. Nič sa neodošle, kým nestlačíte Odoslať."
+    },
+    "footer": {
+      "reviewed": "Skontrolované {n} z {total} reklám",
+      "hint": "Vaša spätná väzba odíde tímu naraz, keď ju odošlete.",
+      "submit": "Odoslať spätnú väzbu: {agency}",
+      "sent": "Vaša spätná väzba bola odoslaná."
+    },
+    "submit": {
+      "title": "Odoslať spätnú väzbu?",
+      "body": "Každé rozhodnutie a komentár odíde naraz: {agency}. Potom ich už nebude možné zmeniť.",
+      "send": "Odoslať spätnú väzbu"
+    },
+    "decisionPanel": {
+      "title": "Vaše rozhodnutie o tejto reklame",
+      "approve": "Schváliť",
+      "changes": "Požiadať o zmeny",
+      "approvedLine": "Schválená. Odíde tímu, keď odošlete dávku.",
+      "changesLine": "Požadované zmeny. Komentáre, ktoré odídu tímu s dávkou: {count}. | Požadované zmeny. Komentáre, ktoré odídu tímu s dávkou: {count}.",
+      "noneLine": "Schváľte túto reklamu, alebo požiadajte o zmeny a napíšte, čo zmeniť.",
+      "closed": "Toto rozhodnutie bolo odoslané.",
+      "note": "Poznámka pre tím (nepovinná, ak ste komentovali)",
+      "saveNote": "Uložiť poznámku",
+      "clear": "Zrušiť moje rozhodnutie"
+    },
+    "item": {
+      "comments": "Komentáre",
+      "script": "Scenár",
+      "details": "Podrobnosti",
+      "commentsClosed": "Komentáre k tejto reklame sú uzavreté: vaša spätná väzba bola odoslaná.",
+      "drawPhone": "Kreslenie do obrazu vyžaduje počítač. Komentovať tu môžete aj tak.",
+      "noScript": "Táto reklama nemá scenár.",
+      "both": "Oboje",
+      "hook": "Háčik {letter}",
+      "line": "Riadok {n}",
+      "newer": "Bola odoslaná novšia verzia tejto reklamy.",
+      "openNewer": "Otvoriť novšiu verziu"
+    },
+    "details": {
+      "ad": "Reklama",
+      "creator": "Tvorca",
+      "market": "Trh",
+      "hook": "Háčik",
+      "version": "Verzia",
+      "length": "Dĺžka",
+      "sent": "Odoslané",
+      "sentBy": "{when}, poslala {agency}"
+    },
+    "conversation": {
+      "empty": "Zatiaľ žiadne komentáre. Pozastavte video a napíšte komentár nižšie.",
+      "agency": "Agentúra",
+      "notSent": "Zatiaľ neodoslané",
+      "drawing": "Kresba",
+      "removed": "Tento komentár bol odstránený.",
+      "reply": "Odpovedať",
+      "replyLabel": "Vaša odpoveď",
+      "edit": "Upraviť",
+      "delete": "Zmazať",
+      "formerClient": "Bývalý kolega"
+    },
+    "sent": {
+      "title": "Ďakujeme, {name} — spätná väzba odoslaná",
+      "titleNoName": "Ďakujeme — spätná väzba odoslaná",
+      "sub": "{agency} má vaše rozhodnutia a komentáre.",
+      "nextTitle": "Čo bude ďalej",
+      "step1": "Spätná väzba prijatá",
+      "step1Body": "{agency} má každé vaše odoslané rozhodnutie a komentár.",
+      "step2": "{agency} prechádza vaše poznámky",
+      "step2Body": "Otázky prídu ako odpovede na vaše komentáre.",
+      "step3": "Strihač urobí zmeny",
+      "step3Body": "Upravujú sa len reklamy, pri ktorých ste požiadali o zmeny.",
+      "step4": "Nové verzie skontrolujete tu",
+      "step4Body": "Objavia sa v tejto dávke, keď ich agentúra pošle.",
+      "viewComments": "Zobraziť moje komentáre",
+      "download": "Stiahnuť schválené reklamy ({count}) | Stiahnuť schválené reklamy ({count})",
+      "downloading": "Sťahujem {n} z {total}…",
+      "downloaded": "Stiahnuté: {count}. | Stiahnuté: {count}."
+    },
+    "library": {
+      "title": "Knižnica",
+      "sub": "Každá reklama, ktorú ste schválili, pripravená pre váš mediálny tím.",
+      "wave": "Vlna",
+      "allWaves": "Všetky vlny",
+      "empty": "Reklamy, ktoré schválite, sa objavia tu."
+    },
+    "home": {
+      "review": "Skontrolovať reklamy ({count}) v dávke {batch} | Skontrolovať reklamy ({count}) v dávke {batch}"
+    },
+    "errors": {
+      "generic": "Niečo sa pokazilo. Skúste to znova.",
+      "gone": "Toto už nie je k dispozícii.",
+      "tooMany": "Príliš veľa pokusov. Počkajte minútu a skúste to znova.",
+      "timeOutside": "Vyberte okamih vnútri videa.",
+      "invalid": "Nepodarilo sa uložiť. Skontrolujte text a skúste to znova.",
+      "stale": "Niekto z vašej firmy to práve zmenil. Pozrite sa znova.",
+      "submitted": "Vaša spätná väzba k tejto dávke už bola odoslaná.",
+      "needsNote": "Pridajte poznámku alebo komentár vo videu a napíšte, čo zmeniť.",
+      "incomplete": "Rozhodnite o každej reklame, než odošlete spätnú väzbu.",
+      "submitStale": "Agentúra poslala novšie verzie. Pozrite si ich, než odošlete spätnú väzbu.",
+      "downloadOff": "Sťahovanie nie je pri tejto reklame zapnuté.",
+      "closed": "Odpovede sú tu uzavreté."
+    }
   }
 }

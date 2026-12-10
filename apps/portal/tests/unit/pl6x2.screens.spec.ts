@@ -117,9 +117,11 @@ describe('PL-6X.2 top bar', () => {
       vi.mocked(homeApi.load).mockResolvedValue(home())
       const { w } = await mountAt(HomePage, 'home')
       const tabs = w.findAll('.portal-header__tab').map((t) => t.attributes('data-test'))
+      // PL-8 Session B (g): with ad review on, the Ads tab follows "Strategy & scripts"; off, the bar is unchanged.
       expect(tabs).toEqual([
         'portal-nav-home',
         'portal-nav-strategy',
+        ...(adReview ? ['portal-nav-ads'] : []),
         'portal-nav-files',
         'portal-nav-team',
       ])
@@ -129,12 +131,12 @@ describe('PL-6X.2 top bar', () => {
     },
   )
 
-  it("PL-8 R.5.2: ad review on with onboarding off: today's bar (ad review alone draws nothing in this part)", async () => {
+  it("PL-8 R.5.2 and Session B (g): ad review on with onboarding off: today's bar plus the Ads tab, and no onboarding tab", async () => {
     session.onboarding = false
     session.adReview = true
     const { w } = await mountAt(HomePage, 'home')
     const tabs = w.findAll('.portal-header__tab').map((t) => t.attributes('data-test'))
-    expect(tabs).toEqual(['portal-nav-home', 'portal-nav-strategy'])
+    expect(tabs).toEqual(['portal-nav-home', 'portal-nav-strategy', 'portal-nav-ads'])
     session.adReview = false
     w.unmount()
   })

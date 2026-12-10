@@ -273,5 +273,147 @@
       "tooMany": "Završite ili otkažite jedan prijenos prije nego počnete drugi.",
       "closed": "Taj zahtjev više nije otvoren."
     }
+  },
+  "ads": {
+    "tab": "Oglasi",
+    "yourAgency": "vaša agencija",
+    "creatorGone": "Bivši kreator",
+    "cancel": "Odustani",
+    "close": "Zatvori",
+    "save": "Spremi",
+    "retry": "Pokušaj ponovno",
+    "allAds": "Svi oglasi i knjižnica",
+    "backToAds": "Natrag na oglase",
+    "backToBatch": "Natrag na paket",
+    "play": "Reproduciraj {ad}",
+    "download": "Preuzmi {ad}",
+    "labelVersion": "{ad} · V{n}",
+    "commentCount": "Komentari: {count} | Komentari: {count}",
+    "count": {
+      "ads": "Oglasi: {count} | Oglasi: {count}",
+      "approved": "Odobreno: {count} | Odobreno: {count}",
+      "changes": "Zatražene izmjene: {count} | Zatražene izmjene: {count}",
+      "notReviewed": "Nepregledano: {count} | Nepregledano: {count}",
+      "comments": "Komentari: {count} | Komentari: {count}"
+    },
+    "decision": {
+      "label": "Vaša odluka",
+      "approved": "Odobreno",
+      "changes": "Zatražene izmjene",
+      "none": "Nepregledano"
+    },
+    "list": {
+      "title": "Oglasi",
+      "sub": "Oglasi koje vam je agencija poslala na pregled.",
+      "empty": "Još vam nije poslan nijedan oglas.",
+      "meta": "Oglasi: {ads} · kreatori: {creators}",
+      "open": "Otvori"
+    },
+    "batch": {
+      "sub": "Oglasi: {ads} · kreatori: {creators} · poslala {agency}",
+      "empty": "U ovom paketu više nema oglasa.",
+      "folderReviewed": "Pregledano {n} od {total}",
+      "hint": "Otvorite oglas i komentirajte točan trenutak. Možete i crtati po slici. Ništa se ne šalje dok ne pritisnete Pošalji."
+    },
+    "footer": {
+      "reviewed": "Pregledano {n} od {total} oglasa",
+      "hint": "Vaše povratne informacije idu timu odjednom kada ih pošaljete.",
+      "submit": "Pošalji povratne informacije: {agency}",
+      "sent": "Vaše povratne informacije su poslane."
+    },
+    "submit": {
+      "title": "Poslati povratne informacije?",
+      "body": "Svaka odluka i komentar idu odjednom: {agency}. Nakon toga ih više ne možete mijenjati.",
+      "send": "Pošalji povratne informacije"
+    },
+    "decisionPanel": {
+      "title": "Vaša odluka o ovom oglasu",
+      "approve": "Odobri",
+      "changes": "Zatraži izmjene",
+      "approvedLine": "Odobreno. To ide timu kada pošaljete paket.",
+      "changesLine": "Zatražene izmjene. Komentari koji idu timu s paketom: {count}. | Zatražene izmjene. Komentari koji idu timu s paketom: {count}.",
+      "noneLine": "Odobrite ovaj oglas ili zatražite izmjene i recite što promijeniti.",
+      "closed": "Ova odluka je poslana.",
+      "note": "Bilješka za tim (neobavezna ako ste komentirali)",
+      "saveNote": "Spremi bilješku",
+      "clear": "Poništi moju odluku"
+    },
+    "item": {
+      "comments": "Komentari",
+      "script": "Scenarij",
+      "details": "Pojedinosti",
+      "commentsClosed": "Komentari na ovaj oglas su zatvoreni: vaše povratne informacije su poslane.",
+      "drawPhone": "Za crtanje po slici treba vam računalo. Ovdje i dalje možete komentirati.",
+      "noScript": "Ovaj oglas nema scenarij.",
+      "both": "Oboje",
+      "hook": "Udica {letter}",
+      "line": "Redak {n}",
+      "newer": "Poslana je novija verzija ovog oglasa.",
+      "openNewer": "Otvori noviju verziju"
+    },
+    "details": {
+      "ad": "Oglas",
+      "creator": "Kreator",
+      "market": "Tržište",
+      "hook": "Udica",
+      "version": "Verzija",
+      "length": "Trajanje",
+      "sent": "Poslano",
+      "sentBy": "{when}, poslala {agency}"
+    },
+    "conversation": {
+      "empty": "Još nema komentara. Pauzirajte video i napišite komentar ispod.",
+      "agency": "Agencija",
+      "notSent": "Još nije poslano",
+      "drawing": "Crtež",
+      "removed": "Ovaj komentar je uklonjen.",
+      "reply": "Odgovori",
+      "replyLabel": "Vaš odgovor",
+      "edit": "Uredi",
+      "delete": "Izbriši",
+      "formerClient": "Bivši kolega"
+    },
+    "sent": {
+      "title": "Hvala, {name} — povratne informacije poslane",
+      "titleNoName": "Hvala — povratne informacije poslane",
+      "sub": "{agency} ima vaše odluke i komentare.",
+      "nextTitle": "Što slijedi",
+      "step1": "Povratne informacije primljene",
+      "step1Body": "{agency} ima svaku odluku i komentar koje ste poslali.",
+      "step2": "{agency} pregledava vaše bilješke",
+      "step2Body": "Pitanja stižu kao odgovori na vaše komentare.",
+      "step3": "Montažer radi izmjene",
+      "step3Body": "Uređuju se samo oglasi za koje ste zatražili izmjene.",
+      "step4": "Nove verzije pregledavate ovdje",
+      "step4Body": "Pojavljuju se u ovom paketu kada ih agencija pošalje.",
+      "viewComments": "Pogledaj moje komentare",
+      "download": "Preuzmi odobrene oglase ({count}) | Preuzmi odobrene oglase ({count})",
+      "downloading": "Preuzimanje {n} od {total}…",
+      "downloaded": "Preuzeto: {count}. | Preuzeto: {count}."
+    },
+    "library": {
+      "title": "Knjižnica",
+      "sub": "Svaki oglas koji ste odobrili, spreman za vaš medijski tim.",
+      "wave": "Val",
+      "allWaves": "Svi valovi",
+      "empty": "Ovdje se pojavljuju oglasi koje odobrite."
+    },
+    "home": {
+      "review": "Pregledajte oglase ({count}) u paketu {batch} | Pregledajte oglase ({count}) u paketu {batch}"
+    },
+    "errors": {
+      "generic": "Nešto je pošlo po zlu. Pokušajte ponovno.",
+      "gone": "Ovo više nije dostupno.",
+      "tooMany": "Previše pokušaja. Pričekajte minutu i pokušajte ponovno.",
+      "timeOutside": "Odaberite trenutak unutar videa.",
+      "invalid": "Spremanje nije uspjelo. Provjerite tekst i pokušajte ponovno.",
+      "stale": "Netko iz vaše tvrtke upravo je to promijenio. Pogledajte ponovno.",
+      "submitted": "Vaše povratne informacije o ovom paketu već su poslane.",
+      "needsNote": "Dodajte bilješku ili komentar na videu i recite što promijeniti.",
+      "incomplete": "Odlučite o svakom oglasu prije slanja povratnih informacija.",
+      "submitStale": "Agencija je poslala novije verzije. Pogledajte ih prije slanja povratnih informacija.",
+      "downloadOff": "Preuzimanja nisu uključena za ovaj oglas.",
+      "closed": "Odgovori su ovdje zatvoreni."
+    }
   }
 }

@@ -273,5 +273,147 @@
       "tooMany": "Rond een upload af of annuleer hem voordat je een nieuwe start.",
       "closed": "Dat verzoek staat niet meer open."
     }
+  },
+  "ads": {
+    "tab": "Advertenties",
+    "yourAgency": "je bureau",
+    "creatorGone": "Een voormalige creator",
+    "cancel": "Annuleren",
+    "close": "Sluiten",
+    "save": "Opslaan",
+    "retry": "Opnieuw proberen",
+    "allAds": "Alle advertenties en de bibliotheek",
+    "backToAds": "Terug naar advertenties",
+    "backToBatch": "Terug naar de batch",
+    "play": "{ad} afspelen",
+    "download": "{ad} downloaden",
+    "labelVersion": "{ad} · V{n}",
+    "commentCount": "{count} opmerking | {count} opmerkingen",
+    "count": {
+      "ads": "{count} advertentie | {count} advertenties",
+      "approved": "{count} goedgekeurd | {count} goedgekeurd",
+      "changes": "{count} wijziging gevraagd | {count} wijzigingen gevraagd",
+      "notReviewed": "{count} niet bekeken | {count} niet bekeken",
+      "comments": "{count} opmerking | {count} opmerkingen"
+    },
+    "decision": {
+      "label": "Jouw besluit",
+      "approved": "Goedgekeurd",
+      "changes": "Wijzigingen gevraagd",
+      "none": "Niet bekeken"
+    },
+    "list": {
+      "title": "Advertenties",
+      "sub": "De advertenties die je bureau je ter beoordeling stuurde.",
+      "empty": "Er zijn je nog geen advertenties gestuurd.",
+      "meta": "{ads} advertenties van {creators} creators",
+      "open": "Openen"
+    },
+    "batch": {
+      "sub": "{ads} advertenties van {creators} creators · gestuurd door {agency}",
+      "empty": "Deze batch heeft geen advertenties meer.",
+      "folderReviewed": "{n} van {total} bekeken",
+      "hint": "Open een advertentie om op een exact moment een opmerking te plaatsen. Je kunt ook op het beeld tekenen. Er wordt niets verstuurd tot je op Versturen drukt."
+    },
+    "footer": {
+      "reviewed": "{n} van {total} advertenties bekeken",
+      "hint": "Je feedback gaat in één keer naar het team als je hem verstuurt.",
+      "submit": "Feedback naar {agency} sturen",
+      "sent": "Je feedback is verstuurd."
+    },
+    "submit": {
+      "title": "Je feedback versturen?",
+      "body": "Elk besluit en elke opmerking gaat in één keer naar {agency}. Daarna kun je ze niet meer wijzigen.",
+      "send": "Feedback versturen"
+    },
+    "decisionPanel": {
+      "title": "Jouw besluit over deze advertentie",
+      "approve": "Goedkeuren",
+      "changes": "Wijzigingen vragen",
+      "approvedLine": "Goedgekeurd. Dit gaat naar het team als je de batch verstuurt.",
+      "changesLine": "Wijzigingen gevraagd. {count} opmerking gaat naar het team als je de batch verstuurt. | Wijzigingen gevraagd. {count} opmerkingen gaan naar het team als je de batch verstuurt.",
+      "noneLine": "Keur deze advertentie goed of vraag wijzigingen en zeg wat er moet veranderen.",
+      "closed": "Dit besluit is verstuurd.",
+      "note": "Notitie voor het team (optioneel als je een opmerking plaatste)",
+      "saveNote": "Notitie opslaan",
+      "clear": "Mijn besluit wissen"
+    },
+    "item": {
+      "comments": "Opmerkingen",
+      "script": "Script",
+      "details": "Gegevens",
+      "commentsClosed": "Opmerkingen bij deze advertentie zijn gesloten: je feedback is verstuurd.",
+      "drawPhone": "Tekenen op het beeld kan alleen op een computer. Je kunt hier wel opmerkingen plaatsen.",
+      "noScript": "Deze advertentie heeft geen script.",
+      "both": "Beide",
+      "hook": "Openingszin {letter}",
+      "line": "Regel {n}",
+      "newer": "Er is een nieuwere versie van deze advertentie gestuurd.",
+      "openNewer": "Nieuwere versie openen"
+    },
+    "details": {
+      "ad": "Advertentie",
+      "creator": "Maker",
+      "market": "Markt",
+      "hook": "Openingszin",
+      "version": "Versie",
+      "length": "Lengte",
+      "sent": "Verstuurd",
+      "sentBy": "{when} door {agency}"
+    },
+    "conversation": {
+      "empty": "Nog geen opmerkingen. Pauzeer de video en schrijf er hieronder een.",
+      "agency": "Bureau",
+      "notSent": "Nog niet verstuurd",
+      "drawing": "Tekening",
+      "removed": "Deze opmerking is verwijderd.",
+      "reply": "Antwoorden",
+      "replyLabel": "Jouw antwoord",
+      "edit": "Bewerken",
+      "delete": "Verwijderen",
+      "formerClient": "Een voormalige collega"
+    },
+    "sent": {
+      "title": "Bedankt {name} — feedback verstuurd",
+      "titleNoName": "Bedankt — feedback verstuurd",
+      "sub": "{agency} heeft je besluiten en opmerkingen.",
+      "nextTitle": "Wat er nu gebeurt",
+      "step1": "Feedback ontvangen",
+      "step1Body": "{agency} heeft elk besluit en elke opmerking die je stuurde.",
+      "step2": "{agency} bekijkt je notities",
+      "step2Body": "Vragen komen terug als antwoorden op je opmerkingen.",
+      "step3": "De editor voert de wijzigingen door",
+      "step3Body": "Alleen de advertenties waarvoor je wijzigingen vroeg, worden bewerkt.",
+      "step4": "Je bekijkt de nieuwe versies hier",
+      "step4Body": "Ze verschijnen in deze batch zodra je bureau ze stuurt.",
+      "viewComments": "Mijn opmerkingen bekijken",
+      "download": "{count} goedgekeurde advertentie downloaden | {count} goedgekeurde advertenties downloaden",
+      "downloading": "{n} van {total} downloaden…",
+      "downloaded": "{count} advertentie gedownload. | {count} advertenties gedownload."
+    },
+    "library": {
+      "title": "Bibliotheek",
+      "sub": "Elke advertentie die je goedkeurde, klaar voor je mediateam.",
+      "wave": "Golf",
+      "allWaves": "Alle golven",
+      "empty": "Advertenties die je goedkeurt, verschijnen hier."
+    },
+    "home": {
+      "review": "{count} advertentie bekijken in {batch} | {count} advertenties bekijken in {batch}"
+    },
+    "errors": {
+      "generic": "Er ging iets mis. Probeer het opnieuw.",
+      "gone": "Dit is niet meer beschikbaar.",
+      "tooMany": "Te veel pogingen. Wacht een minuut en probeer het opnieuw.",
+      "timeOutside": "Kies een moment binnen de video.",
+      "invalid": "Dit kon niet worden opgeslagen. Controleer je tekst en probeer het opnieuw.",
+      "stale": "Iemand van je bedrijf heeft dit net gewijzigd. Kijk opnieuw.",
+      "submitted": "Je feedback op deze batch is al verstuurd.",
+      "needsNote": "Voeg een notitie of een opmerking op de video toe om te zeggen wat er moet veranderen.",
+      "incomplete": "Neem over elke advertentie een besluit voordat je je feedback verstuurt.",
+      "submitStale": "Je bureau heeft nieuwere versies gestuurd. Bekijk ze voordat je je feedback verstuurt.",
+      "downloadOff": "Downloads staan niet aan voor deze advertentie.",
+      "closed": "Antwoorden zijn hier gesloten."
+    }
   }
 }

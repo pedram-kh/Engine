@@ -1,0 +1,91 @@
+/* PL-8 Session B — shared pieces of the portal's ad pages (loaded with those pages only). */
+.ads-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  line-height: 18px;
+  background: rgba(var(--v-theme-on-surface), 0.08);
+  color: rgb(var(--v-theme-on-surface-variant));
+  white-space: nowrap;
+}
+.ads-pill::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.ads-pill--ok {
+  background: rgba(var(--v-theme-success), 0.14);
+  color: rgb(var(--v-theme-success));
+}
+.ads-pill--warn {
+  background: rgba(var(--v-theme-warning), 0.16);
+  color: rgb(var(--v-theme-warning));
+}
+.ads-pill--plain::before {
+  display: none;
+}
+.ads-head {
+  margin-bottom: 20px;
+}
+.ads-head h1 {
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 36px;
+  margin: 0 0 4px;
+}
+.ads-head p {
+  margin: 0;
+  font-size: 13px;
+  color: rgb(var(--v-theme-on-surface-variant));
+}
+.ads-note {
+  display: flex;
+  gap: 10px;
+  margin: 0 0 20px;
+  padding: 12px 16px;
+  border: 1px solid rgb(var(--v-theme-border-color));
+  border-radius: 10px;
+  background: rgb(var(--v-theme-surface));
+  font-size: 14px;
+  white-space: pre-line;
+}
+.ads-hint {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-top: 20px;
+  padding: 12px 16px;
+  border: 1px dashed rgb(var(--v-theme-border-color));
+  border-radius: 10px;
+  font-size: 13px;
+  color: rgb(var(--v-theme-on-surface-variant));
+}
+.ads-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+}
+.ads-card {
+  border: 1px solid rgb(var(--v-theme-border-color));
+  border-radius: 12px;
+  background: rgb(var(--v-theme-surface));
+  overflow: hidden;
+}
+.ads-empty {
+  padding: 32px 0;
+  text-align: center;
+}
+@media (max-width: 760px) {
+  .ads-grid {
+    grid-template-columns: 1fr;
+  }
+  .ads-head h1 {
+    font-size: 22px;
+    line-height: 30px;
+  }
+}

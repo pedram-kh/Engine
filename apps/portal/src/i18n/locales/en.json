@@ -273,5 +273,147 @@
       "tooMany": "Finish or cancel an upload before you start another.",
       "closed": "That request is no longer open."
     }
+  },
+  "ads": {
+    "tab": "Ads",
+    "yourAgency": "your agency",
+    "creatorGone": "A former creator",
+    "cancel": "Cancel",
+    "close": "Close",
+    "save": "Save",
+    "retry": "Try again",
+    "allAds": "All ads and the library",
+    "backToAds": "Back to ads",
+    "backToBatch": "Back to the batch",
+    "play": "Play {ad}",
+    "download": "Download {ad}",
+    "labelVersion": "{ad} · V{n}",
+    "commentCount": "{count} comment | {count} comments",
+    "count": {
+      "ads": "{count} ad | {count} ads",
+      "approved": "{count} approved | {count} approved",
+      "changes": "{count} change requested | {count} changes requested",
+      "notReviewed": "{count} not reviewed | {count} not reviewed",
+      "comments": "{count} comment | {count} comments"
+    },
+    "decision": {
+      "label": "Your decision",
+      "approved": "Approved",
+      "changes": "Changes requested",
+      "none": "Not reviewed"
+    },
+    "list": {
+      "title": "Ads",
+      "sub": "The ads your agency sent for your review.",
+      "empty": "No ads have been sent to you yet.",
+      "meta": "{ads} ads from {creators} creators",
+      "open": "Open"
+    },
+    "batch": {
+      "sub": "{ads} ads from {creators} creators · sent by {agency}",
+      "empty": "There are no ads in this batch any more.",
+      "folderReviewed": "{n} of {total} reviewed",
+      "hint": "Open any ad to leave comments at an exact moment. You can draw on the picture too. Nothing is sent until you press Submit."
+    },
+    "footer": {
+      "reviewed": "{n} of {total} ads reviewed",
+      "hint": "Your feedback is sent to the team in one go when you submit.",
+      "submit": "Submit feedback to {agency}",
+      "sent": "Your feedback has been sent."
+    },
+    "submit": {
+      "title": "Send your feedback?",
+      "body": "Every decision and comment goes to {agency} at once. After that you can no longer change them.",
+      "send": "Send feedback"
+    },
+    "decisionPanel": {
+      "title": "Your decision on this ad",
+      "approve": "Approve",
+      "changes": "Request changes",
+      "approvedLine": "Approved. This goes to the team when you submit the batch.",
+      "changesLine": "Changes requested. {count} comment goes to the team when you submit the batch. | Changes requested. {count} comments go to the team when you submit the batch.",
+      "noneLine": "Approve this ad, or ask for changes and say what to change.",
+      "closed": "This decision has been sent.",
+      "note": "Note for the team (optional if you left a comment)",
+      "saveNote": "Save note",
+      "clear": "Clear my decision"
+    },
+    "item": {
+      "comments": "Comments",
+      "script": "Script",
+      "details": "Details",
+      "commentsClosed": "Comments are closed for this ad: your feedback has been sent.",
+      "drawPhone": "Drawing on the picture needs a computer. You can still leave comments here.",
+      "noScript": "There is no script for this ad.",
+      "both": "Both",
+      "hook": "Hook {letter}",
+      "line": "Line {n}",
+      "newer": "A newer version of this ad was sent.",
+      "openNewer": "Open the newer version"
+    },
+    "details": {
+      "ad": "Ad",
+      "creator": "Creator",
+      "market": "Market",
+      "hook": "Hook",
+      "version": "Version",
+      "length": "Length",
+      "sent": "Sent",
+      "sentBy": "{when} by {agency}"
+    },
+    "conversation": {
+      "empty": "No comments yet. Pause the video and write one below.",
+      "agency": "Agency",
+      "notSent": "Not sent yet",
+      "drawing": "Drawing",
+      "removed": "This comment was removed.",
+      "reply": "Reply",
+      "replyLabel": "Your reply",
+      "edit": "Edit",
+      "delete": "Delete",
+      "formerClient": "A former colleague"
+    },
+    "sent": {
+      "title": "Thanks {name} — feedback sent",
+      "titleNoName": "Thanks — feedback sent",
+      "sub": "{agency} has your decisions and comments.",
+      "nextTitle": "What happens next",
+      "step1": "Feedback received",
+      "step1Body": "{agency} has every decision and comment you sent.",
+      "step2": "{agency} reviews your notes",
+      "step2Body": "Questions come back as replies on your comments.",
+      "step3": "The editor makes the changes",
+      "step3Body": "Only the ads you asked to change are edited.",
+      "step4": "You review the new versions here",
+      "step4Body": "They appear in this batch when your agency sends them.",
+      "viewComments": "View my comments",
+      "download": "Download {count} approved ad | Download {count} approved ads",
+      "downloading": "Downloading {n} of {total}…",
+      "downloaded": "{count} ad downloaded. | {count} ads downloaded."
+    },
+    "library": {
+      "title": "Library",
+      "sub": "Every ad you approved, ready to hand to your media team.",
+      "wave": "Wave",
+      "allWaves": "All waves",
+      "empty": "Ads you approve appear here."
+    },
+    "home": {
+      "review": "Review {count} ad in {batch} | Review {count} ads in {batch}"
+    },
+    "errors": {
+      "generic": "Something went wrong. Try again.",
+      "gone": "This is no longer available.",
+      "tooMany": "Too many tries. Wait a minute and try again.",
+      "timeOutside": "Pick a moment inside the video.",
+      "invalid": "This could not be saved. Check what you wrote and try again.",
+      "stale": "Someone at your company changed this a moment ago. Look again.",
+      "submitted": "Your feedback on this batch has already been sent.",
+      "needsNote": "Add a note or a comment on the video to say what to change.",
+      "incomplete": "Decide on every ad before you send your feedback.",
+      "submitStale": "Your agency sent newer versions. Look at them before you send your feedback.",
+      "downloadOff": "Downloads are not switched on for this ad.",
+      "closed": "Replies are closed here."
+    }
   }
 }

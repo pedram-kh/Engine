@@ -2,6 +2,16 @@ import { createRouter, createWebHistory } from 'vue-router'
 
 import { portalApi } from '@/api/portalApi'
 import { session } from '@/stores/session'
+import { refreshWaves, waves } from '@/stores/waves'
+
+/** PL-8 Session B: the ad review pages, drawn only when the waves read says `X-Portal-Ads: review`. */
+export const AD_ROUTES: readonly string[] = [
+  'ads',
+  'ads-batch',
+  'ads-folder',
+  'ads-item',
+  'ads-sent',
+]
 
 export const KEY_PATTERN = /^[a-hjkmnp-z2-9]{16}$/
 
@@ -19,6 +29,27 @@ export const router = createRouter({
       component: () => import('@/pages/QuestionnairePage.vue'),
     },
     { path: '/b/:key/w/:wave', name: 'wave', component: () => import('@/pages/WavePage.vue') },
+    { path: '/b/:key/ads', name: 'ads', component: () => import('@/pages/AdsPage.vue') },
+    {
+      path: '/b/:key/ads/:batch',
+      name: 'ads-batch',
+      component: () => import('@/pages/AdBatchPage.vue'),
+    },
+    {
+      path: '/b/:key/ads/:batch/c/:creator',
+      name: 'ads-folder',
+      component: () => import('@/pages/AdFolderPage.vue'),
+    },
+    {
+      path: '/b/:key/ads/:batch/i/:item',
+      name: 'ads-item',
+      component: () => import('@/pages/AdItemPage.vue'),
+    },
+    {
+      path: '/b/:key/ads/:batch/sent',
+      name: 'ads-sent',
+      component: () => import('@/pages/AdSentPage.vue'),
+    },
     {
       path: '/:pathMatch(.*)*',
       name: 'unavailable',
@@ -39,7 +70,8 @@ router.beforeEach(async (to) => {
     to.name === 'wave' ||
     to.name === 'questionnaire' ||
     to.name === 'team' ||
-    to.name === 'files'
+    to.name === 'files' ||
+    AD_ROUTES.includes(String(to.name))
   ) {
     const person = await portalApi.me().catch(() => null)
     if (person === null) {
@@ -50,6 +82,16 @@ router.beforeEach(async (to) => {
     // Signed in on another brand's address: show the person's own brand, never another brand under this link.
     if (person.portalKey !== '' && person.portalKey !== key)
       return { name: 'home', params: { key: person.portalKey }, replace: true }
+    // An ad page asks the waves read whether ad review is on (its own header); off, the page is the neutral "not available" one.
+    if (AD_ROUTES.includes(String(to.name)) && !session.adReview) {
+      await refreshWaves()
+      if (waves.state === 'signedOut') {
+        session.person = null
+        return { name: 'sign-in', params: { key }, query: { ended: '1' }, replace: true }
+      }
+      if (!session.adReview)
+        return { name: 'unavailable', params: { pathMatch: [''] }, replace: true }
+    }
     return true
   }
 

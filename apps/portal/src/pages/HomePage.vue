@@ -16,6 +16,7 @@ import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
 
+import { adsApi } from '@/api/adsApi'
 import { homeApi, portalViewApi, type PortalHome } from '@/api/portalApi'
 import { questionnaireApi, type QState } from '@/api/questionnaireApi'
 import PortalShell from '@/components/PortalShell.vue'
@@ -33,6 +34,8 @@ const headers = ref<Record<string, CvHeader | null>>({})
 const questionnaire = ref<QState | null>(null)
 /** PL-6X.2: "what needs you", read only when the questionnaire read above showed the brand's onboarding features are on. Null: today's page. */
 const home = ref<PortalHome | null>(null)
+/** PL-8 Session B (l): batches waiting for this brand's review, read only when the waves read said `X-Portal-Ads: review`. */
+const adNeeds = ref<{ id: string; name: string; count: number }[]>([])
 let generation = 0
 
 async function load(): Promise<void> {
@@ -43,6 +46,9 @@ async function load(): Promise<void> {
   // PL-6X.2: the waves read has just said whether the onboarding features are on (a header; see the session store). Only then is Home asked
   // for what needs this person: with the flag off nothing more is requested and today's page is drawn.
   home.value = session.onboarding === true ? await homeApi.load().catch(() => null) : null
+  if (mine !== generation) return
+  // PL-8 Session B (l): with ad review off nothing more is requested and nothing is drawn.
+  adNeeds.value = session.adReview ? await loadAdNeeds() : []
   if (mine !== generation) return
   if (waves.state === 'signedOut') {
     session.person = null
@@ -62,6 +68,20 @@ async function load(): Promise<void> {
     ),
   )
   if (mine === generation) headers.value = Object.fromEntries(entries)
+}
+
+/** A batch needs the person while its current sending has ads and no Submit; after a Submit, nothing until a new sending. */
+async function loadAdNeeds(): Promise<{ id: string; name: string; count: number }[]> {
+  const rows = await adsApi
+    .batches()
+    .then((b) => b.batches)
+    .catch(() => [])
+  const overviews = await Promise.all(rows.map((b) => adsApi.overview(b.id).catch(() => null)))
+  return overviews.flatMap((o) =>
+    o !== null && !o.submitted && o.counts.items > 0
+      ? [{ id: o.batch.id, name: o.batch.name, count: o.counts.items }]
+      : [],
+  )
 }
 
 /** The strip of a wave's first market, keyed by section, as the wave page draws it. */
@@ -87,8 +107,14 @@ interface Need {
 }
 const needs = computed<Need[]>(() => {
   const h = home.value
-  if (h === null) return []
-  const out: Need[] = []
+  const out: Need[] = adNeeds.value.map((b) => ({
+    key: `ads-${b.id}`,
+    title: t('ads.home.review', { count: b.count, batch: b.name }, b.count),
+    body: null,
+    action: t('home.needs.review'),
+    go: () => void router.push({ name: 'ads-batch', params: { key, batch: b.id } }),
+  }))
+  if (h === null) return out
   const q = h.questionnaire
   if (q.state === 'open') {
     const ready = q.total > 0 && q.answered >= q.total
@@ -159,7 +185,7 @@ watch(locale, (l) => void registerClientViewMessages(target, l))
         {{ t('home.heading', { name: person.name }) }}
       </h1>
 
-      <section v-if="home" class="home-needs" data-test="home-needs">
+      <section v-if="home || adNeeds.length > 0" class="home-needs" data-test="home-needs">
         <h2 class="text-subtitle-1 font-weight-medium mb-3">{{ t('home.needs.title') }}</h2>
         <article
           v-for="n in needs"

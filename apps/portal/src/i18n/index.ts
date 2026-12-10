@@ -39,8 +39,20 @@ export function bootLocale(): string {
   return resolveLocale(stored, navigator.languages ?? [navigator.language])
 }
 
+/**
+ * PL-8 Session B (R.5.16 for the portal): pages that show strings kept outside these files (the review player's `cv.player.*`) register
+ * a loader here; `setLocale` waits for every loader before it switches, so no line is shown in English for a moment.
+ */
+const extraLoaders = new Set<(locale: string) => Promise<unknown>>()
+
+export function addLocaleLoader(load: (locale: string) => Promise<unknown>): () => void {
+  extraLoaders.add(load)
+  return () => extraLoaders.delete(load)
+}
+
 export async function setLocale(next: string, remember = false): Promise<void> {
   if (!SUPPORTED.includes(next)) return
+  await Promise.all([...extraLoaders].map((load) => load(next).catch(() => undefined)))
   if (next !== 'en' && Object.keys(i18n.global.getLocaleMessage(next)).length === 0) {
     const loader = loaders[`./locales/${next}.json`]
     if (loader !== undefined) i18n.global.setLocaleMessage(next, (await loader()).default)
