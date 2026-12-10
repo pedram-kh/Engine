@@ -71,7 +71,9 @@
       "editing_ad_changes_requested": "Iarradh athruithe ar cheann de do jabanna.",
       "editing_job_resubmitted": "Sheol eagarthóir jab ar ais lena athbhreithniú.",
       "editing_job_approved": "Tá gach fógra de jab ceadaithe.",
-      "editing_comment_replied": "Tá freagra nua ar thrácht ar fhógra."
+      "editing_comment_replied": "Tá freagra nua ar thrácht ar fhógra.",
+      "client_ad_batch_submitted": "Sheol an cliant aiseolas ar fhógraí.",
+      "client_ad_batch_card_not_moved": "Níor bhog fógraí a seoladh chuig an gcliant cárta cruthaitheora, mar níl sé in Eagarthóireacht."
     },
     "preferences": {
       "title": "Níltification settings",

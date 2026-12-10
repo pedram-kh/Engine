@@ -71,7 +71,9 @@
       "editing_ad_changes_requested": "S-au cerut modificări la una dintre lucrările tale.",
       "editing_job_resubmitted": "Un editor a retrimis o lucrare spre revizuire.",
       "editing_job_approved": "Toate reclamele unei lucrări sunt aprobate.",
-      "editing_comment_replied": "Un comentariu la o reclamă are un răspuns nou."
+      "editing_comment_replied": "Un comentariu la o reclamă are un răspuns nou.",
+      "client_ad_batch_submitted": "Clientul a trimis feedback despre reclame.",
+      "client_ad_batch_card_not_moved": "Reclamele trimise clientului nu au mutat un card de creator, deoarece nu este în Montaj."
     },
     "preferences": {
       "title": "Setări notificări",

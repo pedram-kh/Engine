@@ -71,7 +71,9 @@
       "editing_ad_changes_requested": "Intalbu bidliet f’wieħed mix-xogħlijiet tiegħek.",
       "editing_job_resubmitted": "Editur reġa’ bagħat xogħol għar-reviżjoni.",
       "editing_job_approved": "Ir-reklami kollha ta’ xogħol huma approvati.",
-      "editing_comment_replied": "Kumment fuq reklam għandu tweġiba ġdida."
+      "editing_comment_replied": "Kumment fuq reklam għandu tweġiba ġdida.",
+      "client_ad_batch_submitted": "Il-klijent bagħat feedback dwar ir-reklami.",
+      "client_ad_batch_card_not_moved": "Ir-reklami mibgħuta lill-klijent ma ċċaqilqux karta ta' kreatur, għax mhix f'Editjar."
     },
     "preferences": {
       "title": "Letification settings",

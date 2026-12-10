@@ -71,7 +71,9 @@
       "editing_ad_changes_requested": "Viename iš jūsų darbų paprašyta pakeitimų.",
       "editing_job_resubmitted": "Montuotojas vėl pateikė darbą peržiūrai.",
       "editing_job_approved": "Visos darbo reklamos patvirtintos.",
-      "editing_comment_replied": "Komentaras apie reklamą turi naują atsakymą."
+      "editing_comment_replied": "Komentaras apie reklamą turi naują atsakymą.",
+      "client_ad_batch_submitted": "Klientas atsiuntė atsiliepimą apie reklamas.",
+      "client_ad_batch_card_not_moved": "Klientui išsiųstos reklamos nepajudino kūrėjo kortelės, nes ji nėra Montaže."
     },
     "preferences": {
       "title": "Netification settings",

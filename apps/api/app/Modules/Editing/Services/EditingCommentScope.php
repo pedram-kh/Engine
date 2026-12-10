@@ -122,6 +122,39 @@ final class EditingCommentScope
         return $emptied + (int) $deleted;
     }
 
+    /**
+     * PL-8 Part 2, Submit (plan §3.5 step 1): every client DRAFT of these items (the brand's comments and replies, removed ones too, so
+     * a thread keeps its shape) becomes part of the submission. Called under the batch lock. Returns the number of LIVE comments and
+     * replies submitted (the submission's `comment_count`).
+     *
+     * @param  list<int>  $itemIds
+     */
+    public static function submitDrafts(int $submissionId, array $itemIds): int
+    {
+        if ($itemIds === []) {
+            return 0;
+        }
+        $drafts = EditingComment::query()->withoutGlobalScopes()->where('audience', EditingComment::CLIENT)->where('author_kind', EditingComment::BY_CLIENT)
+            ->whereIn('batch_item_id', $itemIds)->whereNull('client_submission_id');
+        $live = (clone $drafts)->whereNull('deleted_at')->count();
+        $drafts->update(['client_submission_id' => $submissionId]);
+
+        return $live;
+    }
+
+    /**
+     * PL-8 Part 2, "Send to editor" (plan §3.5 step 3): the brand's submitted TOP-LEVEL comments on these ads in this submission get the
+     * round, which is what lets the editor read them (labelled "Client"). Replies of the client conversation stay with the agency.
+     *
+     * @param  list<int>  $adIds
+     */
+    public static function forwardToRound(int $submissionId, array $adIds, int $roundId): int
+    {
+        return EditingComment::query()->withoutGlobalScopes()->where('audience', EditingComment::CLIENT)->where('author_kind', EditingComment::BY_CLIENT)
+            ->where('client_submission_id', $submissionId)->whereIn('ad_id', $adIds)->whereNull('parent_id')->whereNull('round_id')->whereNull('deleted_at')
+            ->update(['round_id' => $roundId]);
+    }
+
     /** @param  array<string, mixed>  $attributes */
     public static function insert(array $attributes): EditingComment
     {

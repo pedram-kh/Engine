@@ -54,22 +54,26 @@ final class ClientAdPortalReader
         $items = $this->liveItems($batch);
         $facts = $this->facts($person, $items);
         $submitted = ClientAdWall::submitted($batch);
+        // PL-8 Part 2 (plan §R.6 choice 2): the counts and RQ7 read the CURRENT sending only; an ad carried over unchanged by "send again"
+        // keeps the decision the brand already sent and counts as decided in its folder.
+        $current = $items->filter(static fn (ClientAdBatchItem $i): bool => ClientAdWall::inSending($batch, $i));
         $creators = [];
         foreach ($items as $i) {
             $key = $facts['folder'][$i->id];
             $creators[$key] ??= ['id' => $key, 'name' => $facts['creator'][$i->id], 'item_count' => 0, 'decided_count' => 0];
             $creators[$key]['item_count']++;
-            $creators[$key]['decided_count'] += isset($facts['drafts'][$i->id]) ? 1 : 0;
+            $creators[$key]['decided_count'] += isset($facts['drafts'][$i->id]) || isset($facts['decisions'][$i->id]) ? 1 : 0;
         }
-        $approved = count(array_filter($facts['drafts'], static fn (ClientAdDraft $d): bool => $d->decision === ClientAdDraft::APPROVED));
-        $changes = count($facts['drafts']) - $approved;
+        $drafts = array_intersect_key($facts['drafts'], $current->keyBy('id')->all());
+        $approved = count(array_filter($drafts, static fn (ClientAdDraft $d): bool => $d->decision === ClientAdDraft::APPROVED));
+        $changes = count($drafts) - $approved;
 
         return [
             'batch' => $this->batchBlock($batch),
             'creators' => array_values($creators),
-            'counts' => ['items' => $items->count(), 'approved' => $approved, 'changes_requested' => $changes, 'not_reviewed' => $items->count() - $approved - $changes],
+            'counts' => ['items' => $current->count(), 'approved' => $approved, 'changes_requested' => $changes, 'not_reviewed' => $current->count() - $approved - $changes, 'earlier' => $items->count() - $current->count()],
             'submitted' => $submitted,
-            'can_submit' => ! $submitted && $items->isNotEmpty() && $approved + $changes === $items->count(),
+            'can_submit' => ! $submitted && $current->isNotEmpty() && $approved + $changes === $current->count(),
         ];
     }
 
@@ -133,7 +137,7 @@ final class ClientAdPortalReader
      * Everything the cards need, read once for a set of items.
      *
      * @param  Collection<int, ClientAdBatchItem>  $items
-     * @return array{folder: array<int, string>, creator: array<int, string|null>, drafts: array<int, ClientAdDraft>, people: array<int, string>, comments: array<int, int>, versions: Collection<int, EditingAdVersion>, thumbs: array<int, string>}
+     * @return array{folder: array<int, string>, creator: array<int, string|null>, drafts: array<int, ClientAdDraft>, people: array<int, string>, comments: array<int, int>, versions: Collection<int, EditingAdVersion>, thumbs: array<int, string>, decisions: array<int, string>}
      */
     private function facts(ClientPerson $person, Collection $items): array
     {
@@ -162,11 +166,12 @@ final class ClientAdPortalReader
         return [
             'folder' => $folder, 'creator' => $creator, 'drafts' => $drafts->all(), 'people' => $people->all(),
             'comments' => array_map('intval', $comments->all()), 'versions' => $versions, 'thumbs' => ClientAdMedia::thumbnails($items),
+            'decisions' => ClientAdApprovals::decisions($items),
         ];
     }
 
     /**
-     * @param  array{folder: array<int, string>, creator: array<int, string|null>, drafts: array<int, ClientAdDraft>, people: array<int, string>, comments: array<int, int>, versions: Collection<int, EditingAdVersion>, thumbs: array<int, string>}  $facts
+     * @param  array{folder: array<int, string>, creator: array<int, string|null>, drafts: array<int, ClientAdDraft>, people: array<int, string>, comments: array<int, int>, versions: Collection<int, EditingAdVersion>, thumbs: array<int, string>, decisions: array<int, string>}  $facts
      * @return array<string, mixed>
      */
     private function card(ClientAdBatchItem $i, array $facts, ClientAdBatch $batch): array
@@ -189,6 +194,11 @@ final class ClientAdPortalReader
                 'by' => ['name' => $d->client_person_id === null ? null : ($facts['people'][$d->client_person_id] ?? null)],
             ],
             'downloads_enabled' => $batch->downloads_enabled,
+            // PL-8 Part 2: whether this item is part of the current sending, the decision the brand SENT on it (null before a Submit),
+            // and whether it can be downloaded (sent as approved, and the batch's switch on).
+            'in_sending' => ClientAdWall::inSending($batch, $i),
+            'decision' => $facts['decisions'][$i->id] ?? null,
+            'downloadable' => ($facts['decisions'][$i->id] ?? null) === 'approved' && $batch->downloads_enabled,
         ];
     }
 

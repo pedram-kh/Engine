@@ -272,6 +272,12 @@ it('pins the portal route table: every route under api/v1/portal is known, and e
         'POST api/v1/portal/client-comments/{comment}/replies' => true,
         'POST api/v1/portal/client-comments/{comment}/edit' => true,
         'POST api/v1/portal/client-comments/{comment}/delete' => true,
+        // PL-8 Stage 1 Part 2: Submit, the download of an approved item, the brand's ad library. Each needs a person; the fixed 404 while off.
+        'POST api/v1/portal/ads/batches/{batch}/submit' => true,
+        'POST api/v1/portal/ads/items/{item}/download' => true,
+        'GET api/v1/portal/ads/library' => true,
+        'POST api/v1/portal/ads/library/{item}/play' => true,
+        'POST api/v1/portal/ads/library/{item}/download' => true,
     ];
     $actual = [];
     foreach (wallRoutes(true) as $r) {

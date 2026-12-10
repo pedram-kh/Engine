@@ -71,7 +71,9 @@
       "editing_ad_changes_requested": "Des modifications ont été demandées sur l’un de vos travaux.",
       "editing_job_resubmitted": "Un monteur a renvoyé un travail en révision.",
       "editing_job_approved": "Toutes les publicités d’un travail sont approuvées.",
-      "editing_comment_replied": "Un commentaire sur une pub a une nouvelle réponse."
+      "editing_comment_replied": "Un commentaire sur une pub a une nouvelle réponse.",
+      "client_ad_batch_submitted": "Le client a envoyé un retour sur des publicités.",
+      "client_ad_batch_card_not_moved": "Des publicités envoyées au client n'ont pas déplacé une carte de créateur, car elle n'est pas en Montage."
     },
     "preferences": {
       "title": "Paramètres de notification",

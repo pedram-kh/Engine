@@ -193,7 +193,7 @@ final class ClientAdConversation
     public static function present(Collection $rows, ClientPerson $person, ClientAdBatch $batch, ClientAdBatchItem $item): array
     {
         $names = self::names($rows, $batch);
-        $open = $item->superseded_at === null && ! ClientAdWall::submitted($batch);
+        $open = ClientAdWall::inSending($batch, $item) && ! ClientAdWall::submitted($batch);
         $replies = $rows->filter(static fn (EditingComment $c): bool => $c->parent_id !== null)->sortBy('id')->groupBy('parent_id');
         $out = [];
         foreach ($rows->filter(static fn (EditingComment $c): bool => $c->parent_id === null) as $c) {
@@ -210,7 +210,7 @@ final class ClientAdConversation
     /** @return array<string, mixed> one comment or reply for the person */
     private static function one(EditingComment $c, ClientPerson $person, ClientAdBatch $batch, ClientAdBatchItem $item): array
     {
-        $open = $item->superseded_at === null && ! ClientAdWall::submitted($batch);
+        $open = ClientAdWall::inSending($batch, $item) && ! ClientAdWall::submitted($batch);
         $row = self::row($c, $person, self::names(collect([$c]), $batch), $open);
 
         return $c->parent_id === null ? $row + ['at_ms' => $c->at_ms, 'drawing' => $c->drawing, 'replies' => []] : $row;
@@ -286,6 +286,10 @@ final class ClientAdConversation
         }
         if (ClientAdWall::submitted($batch)) {
             throw new EditingRefused(EditingRefused::COMMENT_BATCH_SUBMITTED, 'Your feedback on this batch was sent. You can comment again when the agency sends the next version.', 409);
+        }
+        if (! ClientAdWall::inSending($batch, $item)) {
+            // PL-8 Part 2: an unchanged ad carried over by "send again": its conversation was sent with the earlier decision.
+            throw new EditingRefused(EditingRefused::ITEM_NOT_IN_SENDING, 'You already sent your feedback on this ad.', 409);
         }
 
         return [$batch, $item];

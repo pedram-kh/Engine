@@ -71,7 +71,9 @@
       "editing_ad_changes_requested": "Der er bedt om ændringer i en af dine opgaver.",
       "editing_job_resubmitted": "En klipper har sendt en opgave til gennemsyn igen.",
       "editing_job_approved": "Alle annoncer i en opgave er godkendt.",
-      "editing_comment_replied": "En kommentar til en annonce har et nyt svar."
+      "editing_comment_replied": "En kommentar til en annonce har et nyt svar.",
+      "client_ad_batch_submitted": "Kunden har sendt feedback på annoncer.",
+      "client_ad_batch_card_not_moved": "Annoncer sendt til kunden flyttede ikke et creator-kort, fordi det ikke er i Redigering."
     },
     "preferences": {
       "title": "Notifikationsindstillinger",

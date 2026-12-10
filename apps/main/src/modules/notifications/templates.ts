@@ -690,6 +690,20 @@ const LIVE_TYPES: Partial<Record<NotificationType, LiveNotificationType>> = {
     destination: { kind: 'bySide', editor: TO_EDITOR_ROUND, team: TO_JOB_REVIEW },
     preference: null,
   },
+  // PL-8 Stage 1 Part 2: the brand submitted its feedback on a batch of ads; a batch sent to the client could not move a creator card
+  // (it was not in Edits). Agency team only (never an editor). Both open the wave's strategy page, where the batch and the board are.
+  'client_ad_batch.submitted': {
+    templateKey: 'notifications.types.client_ad_batch_submitted',
+    recipient: 'agency',
+    destination: TO_WAVE_STRATEGY,
+    preference: null,
+  },
+  'client_ad_batch.card_not_moved': {
+    templateKey: 'notifications.types.client_ad_batch_card_not_moved',
+    recipient: 'agency',
+    destination: TO_WAVE_STRATEGY,
+    preference: null,
+  },
 }
 
 /**

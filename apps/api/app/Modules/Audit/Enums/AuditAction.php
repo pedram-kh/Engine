@@ -795,6 +795,13 @@ enum AuditAction: string
     case ClientAdBatchSent = 'client_ad_batch.sent';
     case ClientAdBatchDownloadsChanged = 'client_ad_batch.downloads_changed';
     case ClientAdBatchWithdrawn = 'client_ad_batch.withdrawn';
+    // PL-8 Stage 1 Part 2: the brand's Submit (actor: the client person), a sending again, the agency forwarding a submission to the
+    // editor, a client download, and a card that a batch could not move. Ids, counts and words only.
+    case ClientAdBatchSubmitted = 'client_ad_batch.submitted';
+    case ClientAdBatchSentAgain = 'client_ad_batch.sent_again';
+    case ClientAdSubmissionForwarded = 'client_ad_submission.forwarded';
+    case ClientAdDownloaded = 'client_ad.downloaded';
+    case ClientAdBatchCardNotMoved = 'client_ad_batch.card_not_moved';
 
     // PL-7.1 Part R (rulings R-6 and 1, 2026-12-08): a platform admin removed a member from an agency (reason required, kept in this
     // entry only); a removed member came back by accepting a new invitation (the same `agency_users` row, re-activated). Ids and codes.

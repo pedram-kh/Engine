@@ -71,7 +71,9 @@
       "editing_ad_changes_requested": "Er zijn wijzigingen gevraagd voor een van je opdrachten.",
       "editing_job_resubmitted": "Een editor heeft een opdracht opnieuw ter beoordeling ingediend.",
       "editing_job_approved": "Alle advertenties van een opdracht zijn goedgekeurd.",
-      "editing_comment_replied": "Een opmerking bij een ad heeft een nieuw antwoord."
+      "editing_comment_replied": "Een opmerking bij een ad heeft een nieuw antwoord.",
+      "client_ad_batch_submitted": "De klant heeft feedback op advertenties gestuurd.",
+      "client_ad_batch_card_not_moved": "Naar de klant gestuurde advertenties hebben een creatorkaart niet verplaatst, omdat die niet in Montage staat."
     },
     "preferences": {
       "title": "Meldingsinstellingen",

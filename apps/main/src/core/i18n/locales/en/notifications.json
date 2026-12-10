@@ -71,7 +71,9 @@
       "editing_ad_changes_requested": "Changes were asked for on one of your jobs.",
       "editing_job_resubmitted": "An editor sent a job back for review.",
       "editing_job_approved": "Every ad of a job is approved.",
-      "editing_comment_replied": "A comment on an ad has a new reply."
+      "editing_comment_replied": "A comment on an ad has a new reply.",
+      "client_ad_batch_submitted": "The client sent feedback on ads.",
+      "client_ad_batch_card_not_moved": "Ads sent to the client did not move a creator card, because it is not in Edits."
     },
     "preferences": {
       "title": "Notification settings",

@@ -71,7 +71,9 @@
       "editing_ad_changes_requested": "Sono state richieste modifiche a uno dei tuoi lavori.",
       "editing_job_resubmitted": "Un montatore ha rinviato un lavoro in revisione.",
       "editing_job_approved": "Tutti gli annunci di un lavoro sono approvati.",
-      "editing_comment_replied": "Un commento su un annuncio ha una nuova risposta."
+      "editing_comment_replied": "Un commento su un annuncio ha una nuova risposta.",
+      "client_ad_batch_submitted": "Il cliente ha inviato un riscontro sugli annunci.",
+      "client_ad_batch_card_not_moved": "Gli annunci inviati al cliente non hanno spostato una scheda creator, perché non è in Montaggio."
     },
     "preferences": {
       "title": "Impostazioni notifiche",

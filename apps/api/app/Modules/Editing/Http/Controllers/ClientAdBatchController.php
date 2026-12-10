@@ -8,6 +8,8 @@ use App\Core\Errors\ErrorResponse;
 use App\Modules\Agencies\Models\Agency;
 use App\Modules\Editing\Features\ClientAdReviewEnabled;
 use App\Modules\Editing\Services\ClientAdBatches;
+use App\Modules\Editing\Services\ClientAdFeedback;
+use App\Modules\Editing\Services\ClientAdLibrary;
 use App\Modules\Editing\Services\EditingRefused;
 use App\Modules\Identity\Models\User;
 use Illuminate\Http\JsonResponse;
@@ -22,7 +24,11 @@ use Illuminate\Support\Facades\Validator;
  */
 final class ClientAdBatchController
 {
-    public function __construct(private readonly ClientAdBatches $batches) {}
+    public function __construct(
+        private readonly ClientAdBatches $batches,
+        private readonly ClientAdFeedback $feedback,
+        private readonly ClientAdLibrary $library,
+    ) {}
 
     public function index(Request $request, Agency $agency, string $wave): JsonResponse
     {
@@ -65,6 +71,64 @@ final class ClientAdBatchController
         return $this->run($request, fn (User $u): array => $this->batches->withdraw($agency, $u, $batch));
     }
 
+    public function feedback(Request $request, Agency $agency, string $batch): JsonResponse
+    {
+        return $this->run($request, fn (User $u): array => $this->feedback->feedback($agency, $u, $batch));
+    }
+
+    public function clientComments(Request $request, Agency $agency, string $batch, string $item): JsonResponse
+    {
+        return $this->run($request, fn (User $u): array => $this->feedback->clientComments($agency, $u, $batch, $item));
+    }
+
+    public function reply(Request $request, Agency $agency, string $comment): JsonResponse
+    {
+        return $this->run($request, function (User $u) use ($request, $agency, $comment): array {
+            $in = $this->validate($request, ['request_id' => ['required', 'string', 'min:8', 'max:64'], 'body' => ['required', 'string', 'max:20000']]);
+
+            return $this->feedback->reply($agency, $u, $comment, (string) $in['body'], (string) $in['request_id']);
+        }, Response::HTTP_CREATED);
+    }
+
+    public function sendToEditor(Request $request, Agency $agency, string $submission): JsonResponse
+    {
+        return $this->run($request, function (User $u) use ($request, $agency, $submission): array {
+            $in = $this->validate($request, ['notes' => ['nullable', 'array', 'max:500'], 'notes.*' => ['nullable', 'string', 'max:10000']]);
+            $notes = [];
+            foreach ((array) ($in['notes'] ?? []) as $item => $note) {
+                if (is_string($item) && is_string($note)) {
+                    $notes[$item] = $note;
+                }
+            }
+
+            return $this->feedback->sendToEditor($agency, $u, $submission, $notes);
+        });
+    }
+
+    public function sendAgain(Request $request, Agency $agency, string $batch): JsonResponse
+    {
+        return $this->run($request, fn (User $u): array => $this->batches->sendAgain($agency, $u, $batch));
+    }
+
+    public function library(Request $request, Agency $agency, string $brand): JsonResponse
+    {
+        return $this->run($request, function (User $u) use ($request, $agency, $brand): array {
+            $in = $this->validate($request, ['wave' => ['nullable', 'string', 'max:26']]);
+
+            return $this->library->forAgency($agency, $u, $brand, isset($in['wave']) ? (string) $in['wave'] : null);
+        });
+    }
+
+    public function libraryPlay(Request $request, Agency $agency, string $item): JsonResponse
+    {
+        return $this->run($request, fn (User $u): array => $this->library->playForAgency($agency, $u, $item), noStore: true);
+    }
+
+    public function libraryDownload(Request $request, Agency $agency, string $item): JsonResponse
+    {
+        return $this->run($request, fn (User $u): array => $this->library->downloadForAgency($agency, $u, $item), noStore: true);
+    }
+
     /**
      * @param  array<string, mixed>  $rules
      * @return array<string, mixed>
@@ -75,7 +139,7 @@ final class ClientAdBatchController
     }
 
     /** @param  callable(User): array<mixed>  $act */
-    private function run(Request $request, callable $act, int $status = Response::HTTP_OK): JsonResponse
+    private function run(Request $request, callable $act, int $status = Response::HTTP_OK, bool $noStore = false): JsonResponse
     {
         if (! ClientAdReviewEnabled::active()) {
             return ErrorResponse::single($request, Response::HTTP_NOT_FOUND, 'not_found', 'Not found.');
@@ -83,7 +147,8 @@ final class ClientAdBatchController
         /** @var User $user */
         $user = $request->user();
         try {
-            return response()->json(['data' => $act($user)], $status);
+            // A signed link lives only in this answer: never cached (RQ12).
+            return response()->json(['data' => $act($user)], $status, $noStore ? ['Cache-Control' => 'no-store'] : []);
         } catch (EditingRefused $e) {
             return ErrorResponse::single($request, $e->status, $e->errorCode, $e->getMessage(), meta: $e->meta);
         }

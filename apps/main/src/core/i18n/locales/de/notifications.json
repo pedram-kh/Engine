@@ -71,7 +71,9 @@
       "editing_ad_changes_requested": "Für einen deiner Aufträge wurden Änderungen angefordert.",
       "editing_job_resubmitted": "Ein Editor hat einen Auftrag erneut zur Prüfung eingereicht.",
       "editing_job_approved": "Alle Anzeigen eines Auftrags sind freigegeben.",
-      "editing_comment_replied": "Ein Kommentar zu einer Ad hat eine neue Antwort."
+      "editing_comment_replied": "Ein Kommentar zu einer Ad hat eine neue Antwort.",
+      "client_ad_batch_submitted": "Der Kunde hat Feedback zu Anzeigen gesendet.",
+      "client_ad_batch_card_not_moved": "An den Kunden gesendete Anzeigen haben eine Creator-Karte nicht verschoben, weil sie nicht in Schnitt liegt."
     },
     "preferences": {
       "title": "Benachrichtigungseinstellungen",

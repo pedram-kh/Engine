@@ -18,6 +18,7 @@ use App\Modules\Editing\Services\EditingCommentScope;
 use App\Modules\Identity\Models\User;
 use App\Modules\Portal\Models\ClientPerson;
 use App\Modules\Portal\Services\BrandPortalAddress;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
 use Illuminate\Testing\TestResponse;
 use Laravel\Pennant\Feature;
@@ -122,6 +123,87 @@ final class Pl8Fixtures
     public static function items(string $batchUlid): array
     {
         return array_values(ClientAdBatchItem::query()->withoutGlobalScopes()->where('batch_id', self::batch($batchUlid)->id)->whereNull('superseded_at')->orderBy('id')->get()->all());
+    }
+
+    /**
+     * A JSON list from a response, as a typed collection of rows.
+     *
+     * @return Collection<int, array<string, mixed>>
+     */
+    public static function rows(mixed $list): Collection
+    {
+        /** @var array<int, array<string, mixed>> $rows */
+        $rows = is_array($list) ? array_values(array_filter($list, 'is_array')) : [];
+
+        return new Collection($rows);
+    }
+
+    /**
+     * The one row of a JSON list whose `$key` is `$value`; fails the test when there is none.
+     *
+     * @return array<string, mixed>
+     */
+    public static function row(mixed $list, string $key, mixed $value): array
+    {
+        $row = self::rows($list)->firstWhere($key, $value);
+        if (! is_array($row)) {
+            throw new \RuntimeException("No row with {$key} = ".json_encode($value));
+        }
+
+        return $row;
+    }
+
+    /** @return list<ClientAdBatchItem> the items of the batch's CURRENT sending (live, send number = the batch's send count), in order */
+    public static function current(string $batchUlid): array
+    {
+        $b = self::batch($batchUlid);
+
+        return array_values(ClientAdBatchItem::query()->withoutGlobalScopes()->where('batch_id', $b->id)->whereNull('superseded_at')
+            ->where('send_number', $b->send_count)->orderBy('id')->get()->all());
+    }
+
+    /**
+     * PL-8 Part 2: the portal sets a draft on every item of the current sending (the real route). `$changes` lists item positions
+     * (0-based) that ask for changes, with a note; the rest approve.
+     *
+     * @param  list<int>  $changes
+     */
+    public static function decideAll(PortalClient $c, string $batchUlid, array $changes = [], string $note = 'Shorter intro.'): void
+    {
+        foreach (self::current($batchUlid) as $i => $item) {
+            $rev = (int) ($c->get("ads/items/{$item->ulid}")->assertOk()->json('data.draft.revision') ?? 0);
+            $body = in_array($i, $changes, true) ? ['decision' => 'changes_requested', 'note' => $note] : ['decision' => 'approved'];
+            $c->post("ads/items/{$item->ulid}/decision", $body + ['revision' => $rev])->assertOk();
+        }
+    }
+
+    /** @return TestResponse<Response> the portal's Submit of the batch's current sending (the real route) */
+    public static function submit(PortalClient $c, string $batchUlid, ?int $sendNumber = null, ?string $requestId = null): TestResponse
+    {
+        return $c->post("ads/batches/{$batchUlid}/submit", [
+            'send_number' => $sendNumber ?? self::batch($batchUlid)->send_count, 'request_id' => $requestId ?? (string) Str::uuid(),
+        ]);
+    }
+
+    /**
+     * PL-8 Part 2: the agency's Send to editor of a submission (the real route).
+     *
+     * @param  array<string, mixed>  $w
+     * @param  array<string, string>  $notes
+     * @return TestResponse<Response>
+     */
+    public static function sendToEditor(array $w, string $submission, array $notes = [], ?User $as = null): TestResponse
+    {
+        return F::as($as ?? $w['manager'])->postJson(F::url($w, "/client-submissions/{$submission}/send-to-editor"), ['notes' => $notes]);
+    }
+
+    /**
+     * @param  array<string, mixed>  $w
+     * @return TestResponse<Response>
+     */
+    public static function sendAgain(array $w, string $batch, ?User $as = null): TestResponse
+    {
+        return F::as($as ?? $w['manager'])->postJson(self::batchUrl($w, $batch, '/send-again'));
     }
 
     /** TEST FACTORY ONLY (Submit is PL-8 Part 2): a submission row for the batch's current sending. Writes no decision. */

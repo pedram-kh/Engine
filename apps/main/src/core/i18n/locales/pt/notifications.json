@@ -71,7 +71,9 @@
       "editing_ad_changes_requested": "Foram pedidas alterações a um dos seus trabalhos.",
       "editing_job_resubmitted": "Um editor voltou a enviar um trabalho para revisão.",
       "editing_job_approved": "Todos os anúncios de um trabalho estão aprovados.",
-      "editing_comment_replied": "Um comentário num anúncio tem uma nova resposta."
+      "editing_comment_replied": "Um comentário num anúncio tem uma nova resposta.",
+      "client_ad_batch_submitted": "O cliente enviou feedback sobre anúncios.",
+      "client_ad_batch_card_not_moved": "Os anúncios enviados ao cliente não moveram um cartão de criador, porque não está em Edição."
     },
     "preferences": {
       "title": "Definições de notificações",

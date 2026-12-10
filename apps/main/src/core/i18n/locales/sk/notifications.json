@@ -71,7 +71,9 @@
       "editing_ad_changes_requested": "V jednej z vašich úloh boli vyžiadané zmeny.",
       "editing_job_resubmitted": "Strihač znova odoslal úlohu na kontrolu.",
       "editing_job_approved": "Všetky reklamy jednej úlohy sú schválené.",
-      "editing_comment_replied": "Komentár k reklame má novú odpoveď."
+      "editing_comment_replied": "Komentár k reklame má novú odpoveď.",
+      "client_ad_batch_submitted": "Klient poslal spätnú väzbu k reklamám.",
+      "client_ad_batch_card_not_moved": "Reklamy odoslané klientovi nepresunuli kartu tvorcu, pretože nie je v Strihu."
     },
     "preferences": {
       "title": "Nastavenia oznámenia",

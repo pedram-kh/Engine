@@ -147,6 +147,45 @@ final class EditingRefused extends RuntimeException
     /** PL-8 portal: the current sending was submitted; its decisions are final. */
     public const string DECISION_SUBMITTED = 'decision.submitted';
 
+    /** PL-8 Part 2 portal: Submit needs a decision on every ad of the current sending (RQ7). */
+    public const string SUBMIT_INCOMPLETE = 'submit.incomplete';
+
+    /** PL-8 Part 2 portal: the current sending was already submitted (by another request). */
+    public const string SUBMIT_ALREADY = 'submit.already';
+
+    /** PL-8 Part 2 portal: the agency sent a newer sending; the brand submits on that one. */
+    public const string SUBMIT_STALE = 'submit.stale';
+
+    /** PL-8 Part 2 portal: the item belongs to an earlier sending that was already decided; it is not part of the current one. */
+    public const string ITEM_NOT_IN_SENDING = 'item.not_in_sending';
+
+    /** PL-8 Part 2: an agency reply goes under a comment of the client conversation only. */
+    public const string COMMENT_NOT_CLIENT = 'comment.not_client';
+
+    /** PL-8 Part 2: this submission was already sent to the editor. */
+    public const string SUBMISSION_FORWARDED = 'submission.forwarded';
+
+    /** PL-8 Part 2: the client asked for no change in this submission. */
+    public const string SUBMISSION_NOTHING_TO_SEND = 'submission.nothing_to_send';
+
+    /** PL-8 Part 2: the batch was sent again since this submission; it can no longer be sent to the editor. */
+    public const string SUBMISSION_STALE = 'submission.stale';
+
+    /** PL-8 Part 2: a job of the submission already has an open revision round. */
+    public const string JOB_ROUND_OPEN = 'job.round_open';
+
+    /** PL-8 Part 2: no ad of the batch has a newer agency-approved version than the one the client has. */
+    public const string BATCH_NOTHING_NEW = 'batch.nothing_new';
+
+    /** PL-8 Part 2: the client has not submitted the current sending yet. */
+    public const string BATCH_AWAITING_CLIENT = 'batch.awaiting_client';
+
+    /** PL-8 Part 2: a download needs the brand's submitted approval of that ad. */
+    public const string DOWNLOAD_NOT_APPROVED = 'download.not_approved';
+
+    /** PL-8 Part 2: downloads are switched off for this ad (the batch's switch; RQ8 in the library). */
+    public const string DOWNLOAD_OFF = 'download.off';
+
     /** @param  array<string, mixed>  $meta */
     public function __construct(public readonly string $errorCode, string $message, public readonly int $status = 409, public readonly array $meta = [])
     {

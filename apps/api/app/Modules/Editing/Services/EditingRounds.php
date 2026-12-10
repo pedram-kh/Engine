@@ -42,15 +42,16 @@ final class EditingRounds
 
     /**
      * Opens the job's next round. The job goes `changes_requested` (saved by this call, with its revision grown). Audited with ids and
-     * words only.
+     * words only. PL-8 Part 2: a `client_feedback` round carries the brand's submission it answers (the CHECK pairs the two).
      */
-    public static function open(EditingJob $lockedJob, string $reason, ?User $by): EditingRound
+    public static function open(EditingJob $lockedJob, string $reason, ?User $by, ?int $clientSubmissionId = null): EditingRound
     {
         self::assertLocked();
         $number = $lockedJob->round + 1;
         $round = EditingRound::query()->create([
             'agency_id' => $lockedJob->agency_id, 'job_id' => $lockedJob->id, 'number' => $number, 'state' => EditingRound::OPEN, 'reason' => $reason,
             'opened_by_kind' => EditingRound::BY_AGENCY, 'opened_by_user_id' => $by?->id, 'opened_at' => Carbon::now(),
+            'client_submission_id' => $clientSubmissionId,
         ]);
         $lockedJob->round = $number;
         $lockedJob->state = EditingJob::CHANGES_REQUESTED;

@@ -648,4 +648,19 @@ return [
     'POST api/v1/portal/client-comments/{comment}/edit' => 'client_portal',
     'POST api/v1/portal/client-comments/{comment}/delete' => 'client_portal',
     'POST api/v1/portal/ads/items/{item}/decision' => 'client_portal',
+    // PL-8 Stage 1 Part 2: the agency's feedback, replies, Send to editor, send again and the ad library. Not on EditorWall::ALLOWED.
+    'GET|HEAD api/v1/agencies/{agency}/editing/client-batches/{batch}/feedback' => 'agency_editor_refused',
+    'GET|HEAD api/v1/agencies/{agency}/editing/client-batches/{batch}/items/{item}/client-comments' => 'agency_editor_refused',
+    'POST api/v1/agencies/{agency}/editing/client-comments/{comment}/replies' => 'agency_editor_refused',
+    'POST api/v1/agencies/{agency}/editing/client-submissions/{submission}/send-to-editor' => 'agency_editor_refused',
+    'POST api/v1/agencies/{agency}/editing/client-batches/{batch}/send-again' => 'agency_editor_refused',
+    'GET|HEAD api/v1/agencies/{agency}/editing/brands/{brand}/ad-library' => 'agency_editor_refused',
+    'POST api/v1/agencies/{agency}/editing/ad-library/{item}/play' => 'agency_editor_refused',
+    'POST api/v1/agencies/{agency}/editing/ad-library/{item}/download' => 'agency_editor_refused',
+    // PL-8 Stage 1 Part 2: Submit, the download of an approved item, and the brand's ad library (portal side).
+    'POST api/v1/portal/ads/batches/{batch}/submit' => 'client_portal',
+    'POST api/v1/portal/ads/items/{item}/download' => 'client_portal',
+    'GET|HEAD api/v1/portal/ads/library' => 'client_portal',
+    'POST api/v1/portal/ads/library/{item}/play' => 'client_portal',
+    'POST api/v1/portal/ads/library/{item}/download' => 'client_portal',
 ];

@@ -223,6 +223,12 @@ enum NotificationType: string
     // PL-7.3 walk C1: a reply under a comment (the other side; one unread bell per job and person, no mail).
     case EditingCommentReplied = 'editing.comment_replied';
 
+    // PL-8 Stage 1 Part 2 (plan §9, §10): the brand submitted its feedback on a batch (the sender, the wave's creator, the admins and
+    // managers: bell, and a mail at most once per 30 minutes per recipient and batch); a batch could not move a creator's card (bell
+    // only). The data bag holds ulids and counts ONLY (batch, wave, brand): never a batch name, a note or a comment.
+    case ClientAdBatchSubmitted = 'client_ad_batch.submitted';
+    case ClientAdBatchCardNotMoved = 'client_ad_batch.card_not_moved';
+
     /**
      * The AuditAction this notification type mirrors. Proves the one-vocabulary
      * tie — every NotificationType value MUST be a live AuditAction value.

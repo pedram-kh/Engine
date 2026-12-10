@@ -167,6 +167,9 @@ it('the guarded sites are exactly the files the AH-101 guard test drives', funct
         'app/Modules/Campaigns/Services/AssignmentOfferEditedNotifier.php',
         'app/Modules/Campaigns/Services/CampaignApplicationNotifier.php',
         'app/Modules/Campaigns/Services/JobPostedFanOutService.php',
+        // PL-8 Part 2: its preference proof is ClientAdMailsTest (email=false stops the agency's feedback mail, the bell stays). Its mails
+        // to client people go through PortalMailer (a client person has no preferences).
+        'app/Modules/Editing/Services/ClientAdNotifier.php',
         // PL-7.1: its preference proof is EditingNotificationsTest (email=false stops the "job assigned" mail, the bell stays).
         'app/Modules/Editing/Services/EditingNotifier.php',
         'app/Modules/Messaging/Services/DebouncedMessageMailer.php',

@@ -71,7 +71,9 @@
       "editing_ad_changes_requested": "Poproszono o zmiany w jednym z Twoich zleceń.",
       "editing_job_resubmitted": "Montażysta ponownie przesłał zlecenie do sprawdzenia.",
       "editing_job_approved": "Wszystkie reklamy zlecenia są zatwierdzone.",
-      "editing_comment_replied": "Komentarz do reklamy ma nową odpowiedź."
+      "editing_comment_replied": "Komentarz do reklamy ma nową odpowiedź.",
+      "client_ad_batch_submitted": "Klient przesłał opinię o reklamach.",
+      "client_ad_batch_card_not_moved": "Reklamy wysłane do klienta nie przeniosły karty twórcy, ponieważ nie jest w Montażu."
     },
     "preferences": {
       "title": "Ustawienia powiadomień",

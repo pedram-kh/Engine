@@ -71,7 +71,9 @@
       "editing_ad_changes_requested": "Vienā no jūsu darbiem lūgtas izmaiņas.",
       "editing_job_resubmitted": "Montētājs atkārtoti iesniedza darbu pārskatīšanai.",
       "editing_job_approved": "Visas darba reklāmas ir apstiprinātas.",
-      "editing_comment_replied": "Komentāram par reklāmu ir jauna atbilde."
+      "editing_comment_replied": "Komentāram par reklāmu ir jauna atbilde.",
+      "client_ad_batch_submitted": "Klients nosūtīja atsauksmes par reklāmām.",
+      "client_ad_batch_card_not_moved": "Klientam nosūtītās reklāmas nepārvietoja satura veidotāja karti, jo tā nav Montāžā."
     },
     "preferences": {
       "title": "Nētification settings",

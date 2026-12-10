@@ -71,7 +71,9 @@
       "editing_ad_changes_requested": "Zatražene su izmjene jednog od vaših poslova.",
       "editing_job_resubmitted": "Montažer je ponovno poslao posao na pregled.",
       "editing_job_approved": "Svi oglasi jednog posla su odobreni.",
-      "editing_comment_replied": "Komentar na oglas ima novi odgovor."
+      "editing_comment_replied": "Komentar na oglas ima novi odgovor.",
+      "client_ad_batch_submitted": "Klijent je poslao povratne informacije o oglasima.",
+      "client_ad_batch_card_not_moved": "Oglasi poslani klijentu nisu pomaknuli karticu kreatora jer nije u Montaži."
     },
     "preferences": {
       "title": "Nastanjeitve oznámení",

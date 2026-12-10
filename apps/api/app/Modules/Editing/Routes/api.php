@@ -92,4 +92,13 @@ Route::middleware(['auth:web', 'tenancy.agency', 'tenancy'])
         Route::get('client-batches/{batch}', [ClientAdBatchController::class, 'show'])->name('client-batches.show');
         Route::put('client-batches/{batch}/downloads', [ClientAdBatchController::class, 'downloads'])->middleware('throttle:editing-write')->name('client-batches.downloads');
         Route::post('client-batches/{batch}/withdraw', [ClientAdBatchController::class, 'withdraw'])->middleware('throttle:editing-write')->name('client-batches.withdraw');
+        // PL-8 Stage 1 Part 2: the brand's feedback, the agency's replies in the client conversation, Send to editor, Send again, the ad library.
+        Route::get('client-batches/{batch}/feedback', [ClientAdBatchController::class, 'feedback'])->name('client-batches.feedback');
+        Route::get('client-batches/{batch}/items/{item}/client-comments', [ClientAdBatchController::class, 'clientComments'])->name('client-batches.client-comments');
+        Route::post('client-comments/{comment}/replies', [ClientAdBatchController::class, 'reply'])->middleware('throttle:editing-comments')->name('client-batches.reply');
+        Route::post('client-submissions/{submission}/send-to-editor', [ClientAdBatchController::class, 'sendToEditor'])->middleware('throttle:editing-write')->name('client-batches.send-to-editor');
+        Route::post('client-batches/{batch}/send-again', [ClientAdBatchController::class, 'sendAgain'])->middleware('throttle:editing-write')->name('client-batches.send-again');
+        Route::get('brands/{brand}/ad-library', [ClientAdBatchController::class, 'library'])->name('client-batches.library');
+        Route::post('ad-library/{item}/play', [ClientAdBatchController::class, 'libraryPlay'])->middleware('throttle:footage-link')->name('client-batches.library.play');
+        Route::post('ad-library/{item}/download', [ClientAdBatchController::class, 'libraryDownload'])->middleware('throttle:footage-link')->name('client-batches.library.download');
     });

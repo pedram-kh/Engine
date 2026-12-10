@@ -71,7 +71,9 @@
       "editing_ad_changes_requested": "Ühes sinu töös paluti muudatusi.",
       "editing_job_resubmitted": "Monteerija saatis töö uuesti ülevaatamiseks.",
       "editing_job_approved": "Kõik ühe töö reklaamid on kinnitatud.",
-      "editing_comment_replied": "Reklaami kommentaaril on uus vastus."
+      "editing_comment_replied": "Reklaami kommentaaril on uus vastus.",
+      "client_ad_batch_submitted": "Klient saatis reklaamide kohta tagasiside.",
+      "client_ad_batch_card_not_moved": "Kliendile saadetud reklaamid ei liigutanud looja kaarti, sest see ei ole Montaažis."
     },
     "preferences": {
       "title": "Eitification settings",

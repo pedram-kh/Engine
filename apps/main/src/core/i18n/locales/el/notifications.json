@@ -71,7 +71,9 @@
       "editing_ad_changes_requested": "Ζητήθηκαν αλλαγές σε μία από τις εργασίες σας.",
       "editing_job_resubmitted": "Ένας μοντέρ υπέβαλε ξανά μια εργασία για έλεγχο.",
       "editing_job_approved": "Όλες οι διαφημίσεις μιας εργασίας εγκρίθηκαν.",
-      "editing_comment_replied": "Ένα σχόλιο σε διαφήμιση έχει νέα απάντηση."
+      "editing_comment_replied": "Ένα σχόλιο σε διαφήμιση έχει νέα απάντηση.",
+      "client_ad_batch_submitted": "Ο πελάτης έστειλε σχόλια για διαφημίσεις.",
+      "client_ad_batch_card_not_moved": "Οι διαφημίσεις που στάλθηκαν στον πελάτη δεν μετακίνησαν μια κάρτα δημιουργού, επειδή δεν είναι στο Μοντάζ."
     },
     "preferences": {
       "title": "Όχιtification settings",

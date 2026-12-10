@@ -40,10 +40,29 @@ final class ClientAdWall
         return $item === null || $batch === null ? null : ['batch' => $batch, 'item' => $item];
     }
 
-    /** Was the batch's CURRENT sending submitted by the brand? (Submit is PL-8 Part 2; until then, never.) */
+    /** Was the batch's CURRENT sending submitted by the brand? */
     public static function submitted(ClientAdBatch $batch): bool
     {
         return ClientAdSubmission::query()->withoutGlobalScopes()->where('batch_id', $batch->id)->where('send_number', $batch->send_count)->exists();
+    }
+
+    /**
+     * PL-8 Part 2 (plan §R.6 choice 2): the items of the batch's CURRENT sending: live (not superseded) and sent with the batch's
+     * `send_count`. An unchanged ad carried over by "send again" stays live with its earlier sending number and its earlier client
+     * decision; it is not part of the current sending, and the brand neither decides nor comments on it again.
+     *
+     * @return Collection<int, ClientAdBatchItem>
+     */
+    public static function currentItems(ClientAdBatch $batch): Collection
+    {
+        return ClientAdBatchItem::query()->withoutGlobalScopes()->where('batch_id', $batch->id)->whereNull('superseded_at')
+            ->where('send_number', $batch->send_count)->orderBy('job_id')->orderBy('id')->get();
+    }
+
+    /** Is this (live) item part of the batch's current sending? */
+    public static function inSending(ClientAdBatch $batch, ClientAdBatchItem $item): bool
+    {
+        return $item->superseded_at === null && $item->send_number === $batch->send_count;
     }
 
     /** @return Builder<ClientAdBatch> */

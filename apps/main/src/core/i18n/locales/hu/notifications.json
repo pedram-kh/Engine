@@ -71,7 +71,9 @@
       "editing_ad_changes_requested": "Módosításokat kértek az egyik feladatodon.",
       "editing_job_resubmitted": "Egy vágó újra beküldte a feladatot ellenőrzésre.",
       "editing_job_approved": "Egy feladat minden hirdetése jóvá van hagyva.",
-      "editing_comment_replied": "Egy hirdetéshez írt megjegyzésre új válasz érkezett."
+      "editing_comment_replied": "Egy hirdetéshez írt megjegyzésre új válasz érkezett.",
+      "client_ad_batch_submitted": "Az ügyfél visszajelzést küldött a hirdetésekről.",
+      "client_ad_batch_card_not_moved": "Az ügyfélnek küldött hirdetések nem mozgattak el egy alkotói kártyát, mert az nem a Vágás oszlopban van."
     },
     "preferences": {
       "title": "Nemtification settings",

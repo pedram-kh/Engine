@@ -71,7 +71,9 @@
       "editing_ad_changes_requested": "Поискани са промени по една от вашите задачи.",
       "editing_job_resubmitted": "Монтажист изпрати задача отново за преглед.",
       "editing_job_approved": "Всички реклами на една задача са одобрени.",
-      "editing_comment_replied": "Коментар към реклама има нов отговор."
+      "editing_comment_replied": "Коментар към реклама има нов отговор.",
+      "client_ad_batch_submitted": "Клиентът изпрати отзив за реклами.",
+      "client_ad_batch_card_not_moved": "Изпратените на клиента реклами не преместиха карта на създател, защото тя не е в Монтаж."
     },
     "preferences": {
       "title": "Неtification settings",

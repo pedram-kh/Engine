@@ -50,6 +50,21 @@ final class WaveCreatorBoardRules
     /** PL-7.1 walk fix A7 (ruling 2): no editor is on any of the creator's jobs any more: the card goes back from In edits. */
     public const TRIGGER_EDITING_RETURNED = 'editing_returned';
 
+    /** PL-8 Part 2 (plan §10): a client batch with the creator's ads was sent (or sent again). */
+    public const TRIGGER_CLIENT_SENT = 'client_sent';
+
+    /** PL-8 Part 2: the agency sent the client's feedback on the creator's job to the editor. */
+    public const TRIGGER_CLIENT_FEEDBACK = 'client_feedback';
+
+    /** PL-8 Part 2: every ad of every job of the creator in this wave is client-approved. */
+    public const TRIGGER_CLIENT_APPROVED = 'client_approved';
+
+    /** PL-8 Part 2: the batch that moved the card to Client review was withdrawn. */
+    public const TRIGGER_CLIENT_WITHDRAWN = 'client_withdrawn';
+
+    /** PL-8 Part 2: a batch was sent but the card is not in In edits (moved by hand elsewhere): it stays, the agency is told. */
+    public const CARD_NOT_MOVED_NOT_IN_EDITS = 'not_in_edits';
+
     public const CARD_NOT_MOVED_BEYOND_SELECTED = 'beyond_selected';
 
     /** PL-7.1: the stages a card leaves for In edits; from In edits on (or a manual move past it, or Dropped) the rule never moves it back. */
@@ -206,6 +221,78 @@ final class WaveCreatorBoardRules
         }
 
         return self::move($locked, $slot, $assignment, $card, (string) $target->stage_key, 'wave_creator.editing_returned', self::TRIGGER_EDITING_RETURNED, $actor)['moved'];
+    }
+
+    /**
+     * PL-8 Part 2 (plan §10): a client batch holding the creator's ads was sent or sent again: In edits → Client review. A card already
+     * in Client review stays without a word; a card anywhere else (moved by hand) stays and the caller tells the agency
+     * (`card_not_moved` = `not_in_edits`). No card: nothing.
+     *
+     * @return array{moved: bool, card_not_moved: string|null}
+     */
+    public static function toClientReview(Wave $locked, WaveCreator $slot, ?User $actor): array
+    {
+        $found = self::cardOf($locked, $slot);
+        if ($found === null) {
+            return ['moved' => false, 'card_not_moved' => null];
+        }
+        [$assignment, $card] = $found;
+        $stage = $card->column?->stage_key;
+        if ($stage === 'client_review') {
+            return ['moved' => false, 'card_not_moved' => null];
+        }
+        if ($stage !== 'in_edits') {
+            return ['moved' => false, 'card_not_moved' => self::CARD_NOT_MOVED_NOT_IN_EDITS];
+        }
+
+        return self::move($locked, $slot, $assignment, $card, 'client_review', 'client_ad_batch.sent', self::TRIGGER_CLIENT_SENT, $actor);
+    }
+
+    /** PL-8 Part 2: the agency sent the client's feedback to the editor: Client review → In edits. Any other column: left alone. */
+    public static function clientFeedbackToEdits(Wave $locked, WaveCreator $slot, ?User $actor): bool
+    {
+        $found = self::cardOf($locked, $slot);
+        if ($found === null || $found[1]->column?->stage_key !== 'client_review') {
+            return false;
+        }
+
+        return self::move($locked, $slot, $found[0], $found[1], 'in_edits', 'client_ad_submission.forwarded', self::TRIGGER_CLIENT_FEEDBACK, $actor)['moved'];
+    }
+
+    /** PL-8 Part 2: every ad of the creator's jobs is client-approved (the caller decides that): Client review → Approved. */
+    public static function clientApproved(Wave $locked, WaveCreator $slot, ?User $actor): bool
+    {
+        $found = self::cardOf($locked, $slot);
+        if ($found === null || $found[1]->column?->stage_key !== 'client_review') {
+            return false;
+        }
+
+        return self::move($locked, $slot, $found[0], $found[1], 'approved', 'client_ad_batch.client_approved', self::TRIGGER_CLIENT_APPROVED, $actor)['moved'];
+    }
+
+    /**
+     * PL-8 Part 2 (plan §10): the batch was withdrawn: a card still in Client review that a batch moved there (its movement row says
+     * so, as {@see backFromEdits()} reads it) goes back to the column it came from, when that is In edits. The caller decides that no
+     * other batch with the creator's ads is still with the client.
+     */
+    public static function backFromClientReview(Wave $locked, WaveCreator $slot, ?User $actor): bool
+    {
+        $found = self::cardOf($locked, $slot);
+        if ($found === null) {
+            return false;
+        }
+        [$assignment, $card] = $found;
+        if ($card->column?->stage_key !== 'client_review') {
+            return false;
+        }
+        $from = BoardCardMovement::query()->where('card_id', $card->id)->where('to_column_id', $card->column_id)
+            ->where('triggered_event_key', 'client_ad_batch.sent')->orderByDesc('id')->value('from_column_id');
+        $target = $from === null ? null : BoardColumn::query()->withoutGlobalScope(BelongsToAgencyScope::class)->where('board_id', $card->board_id)->whereKey($from)->first();
+        if ($target === null || $target->stage_key !== 'in_edits') {
+            return false;
+        }
+
+        return self::move($locked, $slot, $assignment, $card, 'in_edits', 'client_ad_batch.withdrawn', self::TRIGGER_CLIENT_WITHDRAWN, $actor)['moved'];
     }
 
     /** PL-6.2 Q4: a Confirmed creator declined: the card goes to Dropped (not a working stage), so Replace can be used. */

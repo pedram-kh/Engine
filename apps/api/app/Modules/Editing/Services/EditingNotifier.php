@@ -144,6 +144,24 @@ final class EditingNotifier
         $this->bell($editor, NotificationType::EditingAdChangesRequested, $job, $reviewerId);
     }
 
+    /**
+     * PL-8 Part 2 (plan §3.5 step 3, §9): the agency sent the brand's feedback on this job to its editor, which opened a `client_feedback`
+     * round: the editor's existing bell, and the existing one "changes requested" mail of the round with one more fixed line ("includes
+     * client feedback"). The mail is SENT now (this runs after commit), not queued, so the editor's address is not written to `jobs`.
+     */
+    public function clientFeedbackForwarded(int $jobId, int $actorId): void
+    {
+        $job = $this->job($jobId);
+        $editor = $job?->editor_user_id === null ? null : $this->liveEditor($jobId, (int) $job->editor_user_id);
+        if ($job === null || $editor === null) {
+            return;
+        }
+        if ($editor->email !== '' && $this->notifications->isEmailEnabled($editor, NotificationType::EditingAdChangesRequested)) {
+            Mail::to($editor->email)->locale($editor->mailLocale())->sendNow(new EditingChangesRequestedMail($editor->name, $job->ulid, true));
+        }
+        $this->bell($editor, NotificationType::EditingAdChangesRequested, $job, $actorId);
+    }
+
     /** PL-7.3: the editor resubmitted the job: the same agency people as a submit. Bell only. */
     public function resubmitted(int $jobId, int $editorId): void
     {

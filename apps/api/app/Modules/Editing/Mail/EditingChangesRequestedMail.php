@@ -21,6 +21,9 @@ final class EditingChangesRequestedMail extends Mailable implements ShouldQueue
     public function __construct(
         public readonly string $editorName,
         public readonly string $jobUlid,
+        // PL-8 Part 2 (plan §9): the round carries the brand's feedback: one fixed line more ("This round includes feedback from the
+        // client"). Never the client's comment, note or name.
+        public readonly bool $withClient = false,
     ) {}
 
     public function envelope(): Envelope
@@ -34,6 +37,7 @@ final class EditingChangesRequestedMail extends Mailable implements ShouldQueue
             markdown: 'mail.editing.changes_requested',
             with: [
                 'editorName' => $this->editorName,
+                'withClient' => $this->withClient,
                 'jobUrl' => rtrim((string) config('app.frontend_main_url', 'http://127.0.0.1:5173'), '/').'/editor/jobs/'.$this->jobUlid.'/revisions',
             ],
         );

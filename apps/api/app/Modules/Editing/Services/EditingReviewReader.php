@@ -6,9 +6,11 @@ namespace App\Modules\Editing\Services;
 
 use App\Modules\Agencies\Models\Agency;
 use App\Modules\Creators\Models\Creator;
+use App\Modules\Editing\Features\ClientAdReviewEnabled;
 use App\Modules\Editing\Models\EditingAd;
 use App\Modules\Editing\Models\EditingAdDecision;
 use App\Modules\Editing\Models\EditingAdVersion;
+use App\Modules\Editing\Models\EditingComment;
 use App\Modules\Editing\Models\EditingJob;
 use App\Modules\Editing\Models\EditingRound;
 use App\Modules\Identity\Models\User;
@@ -118,6 +120,7 @@ final class EditingReviewReader
         $people = $this->people($sentBack->flatten()->pluck('decided_by_user_id'));
         $open = $round !== null && $round->state === EditingRound::OPEN;
         $mayEdit = EditingAccess::isEditor($user) && $job->editor_user_id === $user->id;
+        $clientReview = ClientAdReviewEnabled::active();
 
         $rows = [];
         $toFix = 0;
@@ -151,6 +154,17 @@ final class EditingReviewReader
                     EditingCommentScope::internal($viewer)->where('ad_version_id', $decided->id)->orderBy('at_ms')->orderBy('id')->get(), $user, $job, $ad,
                 ),
             ];
+            if ($clientReview) {
+                // PL-8 Part 2 (plan §3.5 step 4): the brand's comments the agency sent with this round: "Client", no name, no id of a
+                // person or a submission, no replies of the client conversation. Only with client ad review on (else the shape is PL-7's).
+                $rows[array_key_last($rows)]['client_comments'] = $round === null ? [] : array_values(EditingCommentScope::visibleTo($viewer)
+                    ->where('audience', EditingComment::CLIENT)->where('author_kind', EditingComment::BY_CLIENT)->where('round_id', $round->id)
+                    ->where('ad_id', $ad->id)->whereNull('parent_id')->whereNull('deleted_at')->orderBy('at_ms')->orderBy('id')->get()
+                    ->map(static fn (EditingComment $c): array => [
+                        'id' => $c->ulid, 'at_ms' => $c->at_ms, 'body' => $c->body, 'drawing' => $c->drawing, 'author' => ['label' => 'Client'],
+                        'version' => ['id' => $versions->get($c->ad_version_id)?->ulid, 'number' => $versions->get($c->ad_version_id)?->number],
+                    ])->all());
+            }
         }
         $openUpload = EditingAdVersion::query()->withoutGlobalScopes()->where('job_id', $job->id)->whereIn('status', EditingAdVersion::OPEN)->exists();
 

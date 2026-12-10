@@ -97,6 +97,9 @@ it('NotificationType catalogue lists exactly the curated membership', function (
         'editing.job_approved',
         // PL-7.3 walk C1: a reply under a comment.
         'editing.comment_replied',
+        // PL-8 Stage 1 Part 2: the brand submitted feedback on a batch; a batch could not move a card.
+        'client_ad_batch.submitted',
+        'client_ad_batch.card_not_moved',
     ];
 
     $actual = array_map(fn (NotificationType $case): string => $case->value, NotificationType::cases());

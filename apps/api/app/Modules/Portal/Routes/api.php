@@ -130,6 +130,13 @@ Route::prefix('portal')->group(function (): void {
             Route::post('client-comments/{comment}/delete', [PortalAdsController::class, 'deleteComment'])->name('portal.ads.comments.delete');
         });
         Route::post('ads/items/{item}/decision', [PortalAdsController::class, 'decide'])->middleware('throttle:portal-answers')->name('portal.ads.decision');
+        // PL-8 Stage 1 Part 2: Submit (one per sending, retry-safe by request id), the download of an approved item (5 minutes, a neutral
+        // file name, the batch's switch), and the brand's ad library (play; download only where the batch's switch allows it, RQ8).
+        Route::post('ads/batches/{batch}/submit', [PortalAdsController::class, 'submit'])->middleware('throttle:portal-ads-submit')->name('portal.ads.submit');
+        Route::post('ads/items/{item}/download', [PortalAdsController::class, 'download'])->middleware('throttle:portal-ads-media')->name('portal.ads.download');
+        Route::get('ads/library', [PortalAdsController::class, 'library'])->name('portal.ads.library');
+        Route::post('ads/library/{item}/play', [PortalAdsController::class, 'libraryPlay'])->middleware('throttle:portal-ads-media')->name('portal.ads.library.play');
+        Route::post('ads/library/{item}/download', [PortalAdsController::class, 'libraryDownload'])->middleware('throttle:portal-ads-media')->name('portal.ads.library.download');
 
         // Images: streamed on every request, the whole chain re-checked each time (ruling 13).
         $img = 'waves/{wave}/markets/{market}';

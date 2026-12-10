@@ -5,6 +5,8 @@ declare(strict_types=1);
 use App\Modules\Agencies\Models\Agency;
 use App\Modules\Agencies\Models\AgencyCreatorRelation;
 use App\Modules\Audit\Enums\AuditAction;
+use App\Modules\Boards\Models\BoardCard;
+use App\Modules\Boards\Models\BoardColumn;
 use App\Modules\Brands\Models\Brand;
 use App\Modules\Campaigns\Enums\AssignmentStatus;
 use App\Modules\Campaigns\Events\AssignmentTransitioned;
@@ -46,6 +48,7 @@ use Tests\Support\Pl61Fixtures;
 use Tests\Support\Pl62Fixtures;
 use Tests\Support\Pl6x2World;
 use Tests\Support\Pl73Fixtures;
+use Tests\Support\Pl8Fixtures;
 use Tests\Support\PortalWorld;
 use Tests\Support\QuestionnaireWorld;
 use Tests\Support\StrategyFixtures;
@@ -146,7 +149,37 @@ function rkDriverTypes(): array
         'editing.job_resubmitted',
         'editing.job_approved',
         'editing.comment_replied',
+        // PL-8 Stage 1 Part 2: client ad review (agency side).
+        'client_ad_batch.submitted',
+        'client_ad_batch.card_not_moved',
     ];
+}
+
+/**
+ * PL-8 Stage 1 Part 2: a batch sent to the brand through the real routes. With `$submit`, the brand decides every ad and submits (the
+ * real portal routes), which rings `client_ad_batch.submitted`; without, the card is first moved out of In edits so the send rings
+ * `client_ad_batch.card_not_moved`.
+ *
+ * @return array<string, string>
+ */
+function rk8ClientAds(bool $submit): array
+{
+    Mail::fake();
+    $w = Pl8Fixtures::approved();
+    if (! $submit) {
+        $card = BoardCard::query()->withoutGlobalScopes()->where('assignment_id', $w['assignment']->id)->firstOrFail();
+        $board = BoardColumn::query()->withoutGlobalScopes()->whereKey($card->column_id)->firstOrFail()->board_id;
+        $other = BoardColumn::query()->withoutGlobalScopes()->where('board_id', $board)->where('stage_key', 'approved')->firstOrFail();
+        $card->forceFill(['column_id' => $other->id])->save();
+    }
+    $batch = (string) Pl8Fixtures::send($w)->assertCreated()->json('data.id');
+    if ($submit) {
+        $z = Pl8Fixtures::client($w);
+        Pl8Fixtures::decideAll($z, $batch);
+        Pl8Fixtures::submit($z, $batch)->assertOk();
+    }
+
+    return ['brand_ulid' => $w['brand']->ulid, 'wave_ulid' => $w['wave']->ulid];
 }
 
 /**
@@ -530,6 +563,8 @@ function rkDrivers(): array
         'editing.job_resubmitted' => fn (mixed $t): array => rk73Editing(static fn (EditingNotifier $n, EditingJob $j, array $w) => $n->resubmitted($j->id, (int) $j->editor_user_id)),
         'editing.job_approved' => fn (mixed $t): array => rk73Editing(static fn (EditingNotifier $n, EditingJob $j, array $w) => Pl73Fixtures::approveAll($w)),
         'editing.comment_replied' => fn (mixed $t): array => rk73Editing(static fn (EditingNotifier $n, EditingJob $j, array $w) => $n->replyPosted($j->id, $w['admin']->id, false, null)),
+        'client_ad_batch.submitted' => fn (mixed $t): array => rk8ClientAds(true),
+        'client_ad_batch.card_not_moved' => fn (mixed $t): array => rk8ClientAds(false),
 
         'campaign.job_posted' => function (mixed $t): array {
             Mail::fake();

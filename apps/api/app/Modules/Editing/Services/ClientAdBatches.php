@@ -84,6 +84,8 @@ final class ClientAdBatches
 
         try {
             $batch = DB::transaction(function () use ($agency, $user, $wave, $brand, $jobs, $cleanName, $cleanNote, $downloads): ClientAdBatch {
+                // PL-8 Part 2: the wave first (lock order wave, batch, card, job): the board rule below moves the creators' cards.
+                $lockedWave = Wave::query()->withoutGlobalScopes()->whereKey($wave->id)->lockForUpdate()->firstOrFail();
                 $locked = EditingJob::query()->withoutGlobalScopes()->whereIn('id', $jobs)->orderBy('id')->lockForUpdate()->get();
                 $ads = [];
                 foreach ($locked as $job) {
@@ -119,6 +121,10 @@ final class ClientAdBatches
                     metadata: ['batch_id' => $batch->id, 'wave_id' => $wave->id, 'item_count' => $count, 'job_count' => count($locked)],
                     agencyId: $agency->id,
                 );
+                // PL-8 Part 2 (plan §9, §10): the creators' cards In edits → Client review; the brand's people get the mail after commit.
+                ClientAdBoard::sent($lockedWave, $locked, $batch, $user);
+                $batchId = $batch->id;
+                DB::afterCommit(static fn () => app(ClientAdNotifier::class)->batchSent($batchId, false));
 
                 return $batch;
             });
@@ -182,6 +188,7 @@ final class ClientAdBatches
         $found = $this->batch($agency, $batchUlid);
 
         $batch = DB::transaction(function () use ($found, $user): ClientAdBatch {
+            $wave = Wave::query()->withoutGlobalScopes()->whereKey($found->wave_id)->lockForUpdate()->firstOrFail();   // PL-8 Part 2: the board rule
             $b = ClientAdBatch::query()->withoutGlobalScopes()->whereKey($found->id)->lockForUpdate()->firstOrFail();
             if ($b->state === ClientAdBatch::WITHDRAWN) {
                 throw new EditingRefused(EditingRefused::BATCH_WITHDRAWN, 'This batch was already withdrawn.', 409);
@@ -191,6 +198,68 @@ final class ClientAdBatches
             }
             $b->forceFill(['state' => ClientAdBatch::WITHDRAWN, 'withdrawn_by_user_id' => $user->id, 'withdrawn_at' => Carbon::now(), 'revision' => $b->revision + 1])->save();
             Audit::log(action: AuditAction::ClientAdBatchWithdrawn, actor: $user, subject: $b, metadata: ['batch_id' => $b->id, 'send_number' => $b->send_count], agencyId: $b->agency_id);
+            ClientAdBoard::withdrawn($wave, $b, $user);
+
+            return $b;
+        });
+
+        return $this->read($batch);
+    }
+
+    /**
+     * PL-8 Part 2 (plan §3.5 step 5, §6): "Send again" (admin, manager). Locks: the wave, the batch FOR UPDATE (Submit takes the same
+     * row, so either Submit wins and this proceeds, or this moved the sending and Submit hears `submit.stale`), then the jobs by id.
+     * Refused while the brand has not submitted the current sending (`batch.awaiting_client`), when a job is not agency-approved
+     * (`batch.job_not_approved`) and when no ad has a newer version than the one the client has (`batch.nothing_new`). A new item with
+     * the next sending number for each ad with a newer version (or with no live item yet); the old item gets `superseded_at`; unchanged
+     * items stay live as they are. The batch's `send_count` grows; cards back to Client review; one mail to the brand's people.
+     *
+     * @return array<string, mixed> the batch as {@see show()} reads it
+     *
+     * @throws EditingRefused
+     */
+    public function sendAgain(Agency $agency, User $user, string $batchUlid): array
+    {
+        EditingAccess::assertManager($user);
+        $found = $this->batch($agency, $batchUlid);
+
+        $batch = DB::transaction(function () use ($found, $user): ClientAdBatch {
+            $wave = Wave::query()->withoutGlobalScopes()->whereKey($found->wave_id)->lockForUpdate()->firstOrFail();
+            $b = ClientAdBatch::query()->withoutGlobalScopes()->whereKey($found->id)->lockForUpdate()->firstOrFail();
+            if ($b->state === ClientAdBatch::WITHDRAWN) {
+                throw new EditingRefused(EditingRefused::BATCH_WITHDRAWN, 'This batch was withdrawn.', 409);
+            }
+            if (! ClientAdWall::submitted($b)) {
+                throw new EditingRefused(EditingRefused::BATCH_AWAITING_CLIENT, 'The client has not sent feedback on the current sending yet.', 409);
+            }
+            $live = ClientAdBatchItem::query()->withoutGlobalScopes()->where('batch_id', $b->id)->whereNull('superseded_at')->get()->keyBy('ad_id');
+            $jobIds = $live->pluck('job_id')->unique()->all();
+            $locked = EditingJob::query()->withoutGlobalScopes()->whereIn('id', $jobIds)->orderBy('id')->lockForUpdate()->get();
+            $next = $b->send_count + 1;
+            $now = Carbon::now();
+            $made = 0;
+            foreach ($locked as $job) {
+                foreach ($this->approvedAds($job) as $ad) {
+                    $old = $live->get($ad->id);
+                    if ($old !== null && $old->ad_version_id === (int) $ad->current_version_id) {
+                        continue;   // unchanged: stays live with its earlier sending and decision
+                    }
+                    $old?->forceFill(['superseded_at' => $now])->save();
+                    ClientAdBatchItem::query()->create([
+                        'agency_id' => $b->agency_id, 'batch_id' => $b->id, 'job_id' => $job->id, 'ad_id' => $ad->id,
+                        'ad_version_id' => (int) $ad->current_version_id, 'send_number' => $next, 'client_label' => self::label($ad),
+                    ]);
+                    $made++;
+                }
+            }
+            if ($made === 0) {
+                throw new EditingRefused(EditingRefused::BATCH_NOTHING_NEW, 'No ad has a newer approved version than the one the client has.', 409);
+            }
+            $b->forceFill(['send_count' => $next, 'revision' => $b->revision + 1])->save();
+            Audit::log(action: AuditAction::ClientAdBatchSentAgain, actor: $user, subject: $b, metadata: ['batch_id' => $b->id, 'send_number' => $next, 'item_count' => $made], agencyId: $b->agency_id);
+            ClientAdBoard::sent($wave, $locked, $b, $user);
+            $batchId = $b->id;
+            DB::afterCommit(static fn () => app(ClientAdNotifier::class)->batchSent($batchId, true));
 
             return $b;
         });
@@ -306,6 +375,7 @@ final class ClientAdBatches
         $jobs = EditingJob::query()->withoutGlobalScopes()->whereIn('id', $items->pluck('job_id')->unique()->all())->get(['id', 'ulid', 'creator_id'])->keyBy('id');
         $creators = Creator::query()->withoutGlobalScopes()->whereIn('id', $jobs->pluck('creator_id')->unique()->all())->pluck('display_name', 'id');
         $thumbs = AdThumbnailLinks::forVersions(array_values(array_map('intval', $items->pluck('ad_version_id')->all())));
+        $words = ClientAdApprovals::decisions($items);
         $version = static function (?int $id) use ($versions): ?array {
             $v = $id === null ? null : $versions->get($id);
 
@@ -313,7 +383,9 @@ final class ClientAdBatches
         };
 
         return $this->present(collect([$batch]))[0] + [
-            'items' => array_values($items->map(static function (ClientAdBatchItem $i) use ($ads, $jobs, $creators, $thumbs, $version): array {
+            // PL-8 Part 2: a batch is closed when the brand approved every live item (plan §3.5 step 6).
+            'client_approved' => $items->isNotEmpty() && $items->every(static fn (ClientAdBatchItem $i): bool => ($words[$i->id] ?? null) === 'approved'),
+            'items' => array_values($items->map(static function (ClientAdBatchItem $i) use ($ads, $jobs, $creators, $thumbs, $version, $words, $batch): array {
                 $ad = $ads->get($i->ad_id);
                 $job = $jobs->get($i->job_id);
 
@@ -328,9 +400,11 @@ final class ClientAdBatches
                     'current_version' => $version($ad?->current_version_id),
                     'newer_version' => $ad !== null && $ad->current_version_id !== null && $ad->current_version_id !== $i->ad_version_id,
                     'thumbnail_url' => $thumbs[$i->ad_version_id] ?? null,
+                    'in_sending' => ClientAdWall::inSending($batch, $i),
+                    'client_decision' => $words[$i->id] ?? null,
                 ];
             })->all()),
-            'submissions' => [],   // PL-8 Part 2 (Submit)
+            'submissions' => ClientAdFeedback::submissions($batch, false),
         ];
     }
 }

@@ -10,8 +10,10 @@ use App\Modules\Editing\Models\ClientAdBatch;
 use App\Modules\Editing\Models\ClientAdBatchItem;
 use App\Modules\Editing\Services\ClientAdConversation;
 use App\Modules\Editing\Services\ClientAdDrafts;
+use App\Modules\Editing\Services\ClientAdLibrary;
 use App\Modules\Editing\Services\ClientAdMedia;
 use App\Modules\Editing\Services\ClientAdPortalReader;
+use App\Modules\Editing\Services\ClientAdSubmit;
 use App\Modules\Editing\Services\ClientAdWall;
 use App\Modules\Editing\Services\EditingRefused;
 use App\Modules\Portal\Http\PortalResponse;
@@ -26,7 +28,7 @@ use Illuminate\Support\Facades\Validator;
  * missing and malformed are the same fixed 404, byte for byte); then the body. Nothing here is cached (`no-store`). Play answers a
  * short signed link of the item's SENT version (RQ12): it lives only in this answer and is never logged or stored.
  *
- * Stage 1 Part 1: reads, play, the client conversation and draft decisions. Submit, download and the library are Part 2.
+ * Stage 1 Part 1: reads, play, the client conversation and draft decisions. Stage 1 Part 2: Submit, download and the library.
  */
 final class PortalAdsController
 {
@@ -34,6 +36,8 @@ final class PortalAdsController
         private readonly ClientAdPortalReader $reader,
         private readonly ClientAdConversation $conversation,
         private readonly ClientAdDrafts $drafts,
+        private readonly ClientAdSubmit $submitter,
+        private readonly ClientAdLibrary $library,
     ) {}
 
     public function batches(Request $request): JsonResponse
@@ -127,10 +131,39 @@ final class PortalAdsController
         });
     }
 
-    /** @param  callable(ClientPerson, ClientAdBatch): (array<string, mixed>|null)  $act */
+    public function submit(Request $request, string $batch): JsonResponse
+    {
+        return $this->onBatch($request, $batch, function (ClientPerson $p, ClientAdBatch $b) use ($request): array|JsonResponse {
+            $in = $this->validate($request, ['request_id' => ['required', 'string', 'min:8', 'max:64'], 'send_number' => ['required', 'integer', 'min:1']]);
+
+            return $in instanceof JsonResponse ? $in : $this->submitter->submit($p, $b, (int) $in['send_number'], (string) $in['request_id']);
+        });
+    }
+
+    public function download(Request $request, string $item): JsonResponse
+    {
+        return $this->onItem($request, $item, fn (ClientPerson $p, ClientAdBatch $b, ClientAdBatchItem $i): array => $this->library->downloadItem($p, $b, $i));
+    }
+
+    public function library(Request $request): JsonResponse
+    {
+        return $this->run($request, fn (ClientPerson $p): array => $this->library->forPerson($p));
+    }
+
+    public function libraryPlay(Request $request, string $item): JsonResponse
+    {
+        return $this->run($request, fn (ClientPerson $p): array => $this->library->playForPerson($p, $item));
+    }
+
+    public function libraryDownload(Request $request, string $item): JsonResponse
+    {
+        return $this->run($request, fn (ClientPerson $p): array => $this->library->downloadForPerson($p, $item));
+    }
+
+    /** @param  callable(ClientPerson, ClientAdBatch): (array<string, mixed>|JsonResponse|null)  $act */
     private function onBatch(Request $request, string $batch, callable $act): JsonResponse
     {
-        return $this->run($request, function (ClientPerson $p) use ($batch, $act): ?array {
+        return $this->run($request, function (ClientPerson $p) use ($batch, $act): array|JsonResponse|null {
             $b = ClientAdWall::batch($p, $batch);
 
             return $b === null ? null : $act($p, $b);

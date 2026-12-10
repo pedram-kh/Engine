@@ -71,7 +71,9 @@
       "editing_ad_changes_requested": "Yhteen töistäsi pyydettiin muutoksia.",
       "editing_job_resubmitted": "Editoija lähetti työn uudelleen tarkastettavaksi.",
       "editing_job_approved": "Kaikki työn mainokset on hyväksytty.",
-      "editing_comment_replied": "Mainoksen kommenttiin on uusi vastaus."
+      "editing_comment_replied": "Mainoksen kommenttiin on uusi vastaus.",
+      "client_ad_batch_submitted": "Asiakas lähetti palautetta mainoksista.",
+      "client_ad_batch_card_not_moved": "Asiakkaalle lähetetyt mainokset eivät siirtäneet tekijäkorttia, koska se ei ole Editoinnissa."
     },
     "preferences": {
       "title": "Eitification settings",

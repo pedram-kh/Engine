@@ -49,6 +49,26 @@ final class ClientAdMedia
     }
 
     /**
+     * PL-8 Part 2: the attachment link of the item's SENT version, 5 minutes, under the neutral name the caller built (RQ13).
+     *
+     * @return array{url: string, expires_in: int, file_name: string}
+     *
+     * @throws EditingRefused
+     */
+    public static function download(ClientAdBatchItem $item, string $fileName): array
+    {
+        $v = self::sentVersion($item) ?? throw EditingRefused::notFound();
+        $name = $fileName.'.'.($v->container === 'mov' ? 'mov' : 'mp4');
+        try {
+            $url = app(FootageStorage::class)->presignGet($v->object_key, intdiv(self::DOWNLOAD_SECONDS, 60), 'attachment; filename="'.$name.'"', 'application/octet-stream');
+        } catch (FootageStorageFailed) {
+            throw new EditingRefused(EditingRefused::STORAGE_UNAVAILABLE, 'The link could not be made right now. Try again in a moment.', 502);
+        }
+
+        return ['url' => $url, 'expires_in' => self::DOWNLOAD_SECONDS, 'file_name' => $name];
+    }
+
+    /**
      * The thumbnails of the SENT versions of these items, for the read answers (no link when there is no ready thumbnail or the store
      * cannot sign; the screen draws the placeholder).
      *

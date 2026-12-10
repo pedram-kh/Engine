@@ -99,6 +99,9 @@ it('every NOT-eligible type is out — agency-only, live_verified, application.r
         NotificationType::EditingJobResubmitted,
         NotificationType::EditingJobApproved,
         NotificationType::EditingCommentReplied,
+        // PL-8 Stage 1 Part 2: client ad review, agency side: the bell (and the feedback mail); never push
+        NotificationType::ClientAdBatchSubmitted,
+        NotificationType::ClientAdBatchCardNotMoved,
         // not live
         NotificationType::AssignmentDeclined,
         NotificationType::AssignmentCountered,

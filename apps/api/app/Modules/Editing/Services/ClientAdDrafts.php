@@ -56,6 +56,10 @@ final class ClientAdDrafts
             if (ClientAdWall::submitted($batch)) {
                 throw new EditingRefused(EditingRefused::DECISION_SUBMITTED, 'Your feedback on this batch was already sent.', 409);
             }
+            if (! ClientAdWall::inSending($batch, $item)) {
+                // PL-8 Part 2: an unchanged ad carried over by "send again" keeps the decision the brand already sent.
+                throw new EditingRefused(EditingRefused::ITEM_NOT_IN_SENDING, 'You already sent your decision on this ad.', 409);
+            }
             $draft = ClientAdDraft::query()->withoutGlobalScopes()->where('item_id', $item->id)->lockForUpdate()->first();
             $current = $draft === null ? 0 : $draft->revision;
             if ($current !== $revision) {
