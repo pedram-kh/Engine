@@ -17,7 +17,7 @@ use Illuminate\Support\Facades\Hash;
  */
 final class SeedWalkPl8 extends Command
 {
-    protected $signature = 'walk:seed-pl8 {password : The password for every walk agency, editor and creator account (at least 12 characters)} {--addresses= : Write the table of sign-ins (no password) to this file} {--without-batch : Build everything but the sent batch (the agency browser spec sends it)}';
+    protected $signature = 'walk:seed-pl8 {password : The password for every walk agency, editor and creator account (at least 12 characters)} {--addresses= : Write the table of sign-ins (no password) to this file} {--without-batch : Build everything but the sent batch (the agency browser spec sends it)} {--walk-states : Also build the walk states a to h of Pedram\'s walk (never used by the browser specs)}';
 
     protected $description = 'Build the PL-8 walk data on a throwaway local database and print who signs in how.';
 
@@ -43,11 +43,13 @@ final class SeedWalkPl8 extends Command
         $this->line("Database: {$db}");
         Pl8WalkSeeder::$password = $password;
         Pl8WalkSeeder::$withoutBatch = (bool) $this->option('without-batch');
+        Pl8WalkSeeder::$walkStates = (bool) $this->option('walk-states');
         try {
             $this->call('db:seed', ['--class' => Pl8WalkSeeder::class, '--force' => true]);
         } finally {
             Pl8WalkSeeder::$password = null;
             Pl8WalkSeeder::$withoutBatch = false;
+            Pl8WalkSeeder::$walkStates = false;
         }
         // As in the PL-7.3 walk: the typed password goes on every account of this throwaway database. Only the count is printed.
         $all = DB::table('users')->update(['password' => Hash::make($password)]);
@@ -65,7 +67,10 @@ final class SeedWalkPl8 extends Command
         $this->table(['Who', 'Role', 'Signs in at', 'How'], array_map(static fn (array $r): array => [$r['who'], $r['role'], $r['app'], $r['how']], $rows));
         $path = (string) $this->option('addresses');
         if ($path !== '') {
-            file_put_contents($path, SeedWalkPl6x2::addressesText($db, $rows));
+            $apps = "MAIN APP (agency, editors, creators): http://127.0.0.1:5173\nADMIN APP (platform admin): http://localhost:5174\n"
+                ."PORTAL (brands): http://127.0.0.1:5175 (each brand's own address is at the end of its people's lines)\n"
+                .'MAIL CATCHER (portal codes and every mail): '.(string) (getenv('PL8_WALK_MAIL_UI') ?: 'the mail catcher of this stack')."\n";
+            file_put_contents($path, $apps.SeedWalkPl6x2::addressesText($db, $rows));
             $this->line('Written: '.$path.' (no password in it).');
         }
 

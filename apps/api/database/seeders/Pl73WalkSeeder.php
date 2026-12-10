@@ -168,14 +168,20 @@ final class Pl73WalkSeeder extends Seeder
         $this->say('PL-7.3 walk data: Filip in review, no comment; Emil in review with four comments (two reviewers, two drawings); Hana changes requested (ad 1 approved, ads 2 and 3 sent back, one comment ticked); Dana resubmitted with V2, approved ad 3 back in review after its hook changed; "Review Wave 2" fully approved (Wanda).');
     }
 
-    private function fullyApprovedWave(Agency $agency, Brand $brand, User $admin, User $edna, string $base): void
+    /**
+     * A wave of the brand with one creator whose job (Edna) is fully approved by the agency. PL-8 walk: the PL-8 seeder calls this once
+     * per walk state, each with its own wave, creator and campaign name; the defaults are "Review Wave 2" and Wanda.
+     *
+     * @return array{wave: Wave, job: EditingJob, slot: WaveCreator, script: WaveScript, creator: Creator}
+     */
+    public function fullyApprovedWave(Agency $agency, Brand $brand, User $admin, User $edna, string $base, string $waveName = self::WAVE_2, string $local = self::WANDA, string $name = 'Wanda Approved', string $campaignName = 'Bolt Food review walk'): array
     {
         $campaign = Campaign::factory()->active()->create([
-            'agency_id' => $agency->id, 'brand_id' => $brand->id, 'created_by_user_id' => $admin->id, 'name' => 'Bolt Food review walk',
+            'agency_id' => $agency->id, 'brand_id' => $brand->id, 'created_by_user_id' => $admin->id, 'name' => $campaignName,
         ]);
         $wave = Wave::factory()->forBrand($agency->id, $brand->id)->linkedTo($campaign->id)
             ->withMarkets([['name' => 'Slovakia', 'code' => 'SK', 'countries' => ['SK']]])
-            ->create(['name' => self::WAVE_2, 'go_live_on' => CarbonImmutable::today()->addDays(70)->toDateString(), 'created_by_user_id' => $admin->id]);
+            ->create(['name' => $waveName, 'go_live_on' => CarbonImmutable::today()->addDays(70)->toDateString(), 'created_by_user_id' => $admin->id]);
         $this->flagsOn();
         $spec = $this->request($admin, 'GET', "{$base}/waves/{$wave->ulid}/settings");
         $this->request($admin, 'PUT', "{$base}/waves/{$wave->ulid}/settings", [
@@ -186,7 +192,7 @@ final class Pl73WalkSeeder extends Seeder
         $sk = (string) WaveMarket::withoutGlobalScopes()->where('wave_id', $wave->id)->where('code', 'SK')->value('ulid');
         // The market writes Slovak and Hungarian, as Scripts Wave 1's does (the admin's own call).
         $this->request($admin, 'PUT', "/api/v1/agencies/{$agency->ulid}/brands/{$brand->ulid}/waves/{$wave->ulid}/strategy/markets/{$sk}/script-languages", ['languages' => ['sk', 'hu']]);
-        $creator = (new Pl32WalkSeeder)->creator($agency, $admin, self::WANDA, 'Wanda Approved', 'SK', ['lifestyle']);
+        $creator = (new Pl32WalkSeeder)->creator($agency, $admin, $local, $name, 'SK', ['lifestyle']);
         $this->flagsOn();
         $this->request($admin, 'POST', "/api/v1/agencies/{$agency->ulid}/campaigns/{$campaign->ulid}/assignments", ['creator_id' => $creator->ulid, 'agreed_fee_minor_units' => 90_000, 'agreed_fee_currency' => 'EUR']);
         app(WaveCreatorService::class)->add($brand, $wave, $admin, $sk, [$creator->ulid], null);
@@ -233,6 +239,8 @@ final class Pl73WalkSeeder extends Seeder
         foreach ($this->current($edna, $base, $job) as $ad) {
             $this->decide($admin, $base, $ad, 'approve');
         }
+
+        return ['wave' => $wave, 'job' => $job, 'slot' => $slot, 'script' => $script, 'creator' => $creator];
     }
 
     /**
@@ -240,7 +248,7 @@ final class Pl73WalkSeeder extends Seeder
      *
      * @return list<array{ad: string, version: string}>
      */
-    private function current(User $editor, string $base, EditingJob $job): array
+    public function current(User $editor, string $base, EditingJob $job): array
     {
         $page = $this->request($editor, 'GET', "{$base}/jobs/{$job->ulid}/ads");
         $out = [];
@@ -255,7 +263,7 @@ final class Pl73WalkSeeder extends Seeder
     }
 
     /** @return list<string> */
-    private function adIds(User $editor, string $base, EditingJob $job): array
+    public function adIds(User $editor, string $base, EditingJob $job): array
     {
         $page = $this->request($editor, 'GET', "{$base}/jobs/{$job->ulid}/ads");
         $ads = array_values(array_map(static fn (array $a): string => (string) $a['id'], (array) ($page['data']['ads'] ?? [])));
@@ -271,7 +279,7 @@ final class Pl73WalkSeeder extends Seeder
      * @param  array<string, mixed>|null  $drawing
      * @return string the comment's id
      */
-    private function comment(User $reviewer, string $base, array $ad, int $atMs, string $body, ?array $drawing): string
+    public function comment(User $reviewer, string $base, array $ad, int $atMs, string $body, ?array $drawing): string
     {
         $r = $this->request($reviewer, 'POST', "{$base}/versions/{$ad['version']}/comments", [
             'at_ms' => $atMs, 'body' => $body, 'drawing' => $drawing, 'request_id' => (string) Str::uuid(),
@@ -281,13 +289,13 @@ final class Pl73WalkSeeder extends Seeder
     }
 
     /** PL-7.3 walk C1: a reply under a time-pinned comment, through the real route. */
-    private function reply(User $author, string $base, string $commentUlid, string $body): void
+    public function reply(User $author, string $base, string $commentUlid, string $body): void
     {
         $this->request($author, 'POST', "{$base}/comments/{$commentUlid}/replies", ['body' => $body, 'request_id' => (string) Str::uuid()]);
     }
 
     /** @param  array{ad: string, version: string}  $ad */
-    private function decide(User $reviewer, string $base, array $ad, string $what, ?string $note = null): void
+    public function decide(User $reviewer, string $base, array $ad, string $what, ?string $note = null): void
     {
         $payload = ['version' => $ad['version']] + ($what === 'changes' ? ['note' => $note] : []);
         $this->request($reviewer, 'POST', "{$base}/ads/{$ad['ad']}/{$what}", $payload);
@@ -298,26 +306,13 @@ final class Pl73WalkSeeder extends Seeder
      * @param  array{0: float, 1: float}  $to
      * @return array<string, mixed>
      */
-    private function rect(string $color, array $from, array $to): array
+    public function rect(string $color, array $from, array $to): array
     {
         return ['v' => 1, 'shapes' => [['type' => 'rect', 'color' => $color, 'width' => 2, 'points' => [$from, $to]]]];
     }
 
-    /**
-     * @param  array{0: float, 1: float}  $from
-     * @param  array{0: float, 1: float}  $to
-     * @return array<string, mixed>
-     */
-    private function arrow(string $color, array $from, array $to): array
-    {
-        return ['v' => 1, 'shapes' => [
-            ['type' => 'arrow', 'color' => $color, 'width' => 3, 'points' => [$from, $to]],
-            ['type' => 'ellipse', 'color' => $color, 'width' => 2, 'points' => [[0.55, 0.48], [0.75, 0.62]]],
-        ]];
-    }
-
     /** One version of an ad, the way the browser sends it: start, the parts straight to the store, complete; then its thumbnail. */
-    private function upload(User $editor, string $base, string $adId, string $file, int $ms): void
+    public function upload(User $editor, string $base, string $adId, string $file, int $ms): void
     {
         $bytes = (string) file_get_contents(__DIR__.'/walk-media/'.$file);
         $start = $this->request($editor, 'POST', "{$base}/ads/{$adId}/uploads", ['size' => strlen($bytes), 'filename' => $file, 'mime' => 'video/mp4', 'last_modified' => null]);
@@ -341,6 +336,80 @@ final class Pl73WalkSeeder extends Seeder
         $this->request($editor, 'POST', "{$base}/versions/{$version}/thumbnail/complete");
     }
 
+    /** The words of one hook change and the client approves the new version (the step before "Send update"). */
+    public function changeHook(Brand $brand, Wave $wave, User $admin, WaveCreator $slot, int $position): void
+    {
+        $script = WaveScript::withoutGlobalScopes()->where('wave_creator_id', $slot->id)->whereNull('archived_at')->orderBy('number')->firstOrFail();
+        $hook = WaveScriptHook::withoutGlobalScopes()->where('script_id', $script->id)->where('position', $position)->firstOrFail();
+        app(ScriptHookService::class)->update($brand, $wave, $admin, $script->ulid, $hook->ulid, ['texts' => ['audio' => [
+            'en' => 'Hot lunch at your desk in eight minutes (walk 7.3)', 'sk' => 'Teplý obed na stole za osem minút', 'hu' => 'Meleg ebéd nyolc perc alatt (walk 7.3)',
+        ]]], (int) $hook->revision);
+        $version = app(ScriptVersionService::class)->send($brand, $wave, $admin, $script->ulid);
+        app(ClientAnswerService::class)->script($brand, $wave, $script->ulid, $version->number, 'approved', ClientActor::agency($admin, 'The client said yes by phone (walk data).'));
+        $this->flagsOn();
+    }
+
+    /** @return array{user: User, creator: Creator, slot: WaveCreator, assignment: string} */
+    public function who(Wave $wave, string $local): array
+    {
+        $user = User::query()->where('email', $local.Pl32WalkSeeder::DOMAIN)->firstOrFail();
+        $creator = Creator::query()->withoutGlobalScopes()->where('user_id', $user->id)->firstOrFail();
+        $slot = WaveCreator::query()->withoutGlobalScopes()->where('wave_id', $wave->id)->where('creator_id', $creator->id)->firstOrFail();
+        $assignment = CampaignAssignment::query()->withoutGlobalScopes()->where('campaign_id', $wave->campaign_id)->where('creator_id', $creator->id)->firstOrFail();
+
+        return ['user' => $user, 'creator' => $creator, 'slot' => $slot, 'assignment' => (string) $assignment->ulid];
+    }
+
+    /** @param  array{user: User, creator: Creator, slot: WaveCreator, assignment: string}  $c */
+    public function job(array $c): EditingJob
+    {
+        $brief = HandoffBrief::query()->withoutGlobalScopes()->where('wave_creator_id', $c['slot']->id)->firstOrFail();
+
+        return EditingJob::query()->withoutGlobalScopes()->where('brief_id', $brief->id)->orderBy('id')->firstOrFail();
+    }
+
+    /**
+     * One real request through the application kernel, as the given user.
+     *
+     * @param  array<string, mixed>  $payload
+     * @return array<string, mixed>
+     */
+    public function request(User $user, string $method, string $uri, array $payload = []): array
+    {
+        $this->flagsOn();
+        Auth::guard('web')->setUser($user);
+        $request = Request::create($uri, $method, [], [], [], ['HTTP_ACCEPT' => 'application/json', 'CONTENT_TYPE' => 'application/json'], $payload === [] ? null : (string) json_encode($payload));
+        $response = app(Kernel::class)->handle($request);
+        if ($response->getStatusCode() >= 400) {
+            throw new RuntimeException("Pl73WalkSeeder: {$method} {$uri} answered {$response->getStatusCode()}: ".mb_substr((string) $response->getContent(), 0, 300));
+        }
+        $this->flagsOn();
+        $body = json_decode((string) $response->getContent(), true);
+
+        return is_array($body) ? $body : [];
+    }
+
+    public function flagsOn(): void
+    {
+        Feature::flushCache();
+        foreach ([...Pl6x2WalkSeeder::FLAGS, EditingEnabled::NAME, MemberRemovalEnabled::NAME] as $flag) {
+            Feature::activate($flag);
+        }
+    }
+
+    /**
+     * @param  array{0: float, 1: float}  $from
+     * @param  array{0: float, 1: float}  $to
+     * @return array<string, mixed>
+     */
+    private function arrow(string $color, array $from, array $to): array
+    {
+        return ['v' => 1, 'shapes' => [
+            ['type' => 'arrow', 'color' => $color, 'width' => 3, 'points' => [$from, $to]],
+            ['type' => 'ellipse', 'color' => $color, 'width' => 2, 'points' => [[0.55, 0.48], [0.75, 0.62]]],
+        ]];
+    }
+
     /** A real 180x320 JPEG (a coloured card with a band), as the browser would capture it; V2 in other colours. */
     private function jpeg(bool $second): string
     {
@@ -354,19 +423,6 @@ final class Pl73WalkSeeder extends Seeder
         imagejpeg($img, null, 80);
 
         return (string) ob_get_clean();
-    }
-
-    /** The words of one hook change and the client approves the new version (the step before "Send update"). */
-    private function changeHook(Brand $brand, Wave $wave, User $admin, WaveCreator $slot, int $position): void
-    {
-        $script = WaveScript::withoutGlobalScopes()->where('wave_creator_id', $slot->id)->whereNull('archived_at')->orderBy('number')->firstOrFail();
-        $hook = WaveScriptHook::withoutGlobalScopes()->where('script_id', $script->id)->where('position', $position)->firstOrFail();
-        app(ScriptHookService::class)->update($brand, $wave, $admin, $script->ulid, $hook->ulid, ['texts' => ['audio' => [
-            'en' => 'Hot lunch at your desk in eight minutes (walk 7.3)', 'sk' => 'Teplý obed na stole za osem minút', 'hu' => 'Meleg ebéd nyolc perc alatt (walk 7.3)',
-        ]]], (int) $hook->revision);
-        $version = app(ScriptVersionService::class)->send($brand, $wave, $admin, $script->ulid);
-        app(ClientAnswerService::class)->script($brand, $wave, $script->ulid, $version->number, 'approved', ClientActor::agency($admin, 'The client said yes by phone (walk data).'));
-        $this->flagsOn();
     }
 
     /**
@@ -398,25 +454,6 @@ final class Pl73WalkSeeder extends Seeder
         }
     }
 
-    /** @return array{user: User, creator: Creator, slot: WaveCreator, assignment: string} */
-    private function who(Wave $wave, string $local): array
-    {
-        $user = User::query()->where('email', $local.Pl32WalkSeeder::DOMAIN)->firstOrFail();
-        $creator = Creator::query()->withoutGlobalScopes()->where('user_id', $user->id)->firstOrFail();
-        $slot = WaveCreator::query()->withoutGlobalScopes()->where('wave_id', $wave->id)->where('creator_id', $creator->id)->firstOrFail();
-        $assignment = CampaignAssignment::query()->withoutGlobalScopes()->where('campaign_id', $wave->campaign_id)->where('creator_id', $creator->id)->firstOrFail();
-
-        return ['user' => $user, 'creator' => $creator, 'slot' => $slot, 'assignment' => (string) $assignment->ulid];
-    }
-
-    /** @param  array{user: User, creator: Creator, slot: WaveCreator, assignment: string}  $c */
-    private function job(array $c): EditingJob
-    {
-        $brief = HandoffBrief::query()->withoutGlobalScopes()->where('wave_creator_id', $c['slot']->id)->firstOrFail();
-
-        return EditingJob::query()->withoutGlobalScopes()->where('brief_id', $brief->id)->orderBy('id')->firstOrFail();
-    }
-
     /**
      * @param  array{user: User, creator: Creator, slot: WaveCreator, assignment: string}  $c
      * @return list<array<string, mixed>>
@@ -433,35 +470,6 @@ final class Pl73WalkSeeder extends Seeder
         }
 
         return $files;
-    }
-
-    /**
-     * One real request through the application kernel, as the given user.
-     *
-     * @param  array<string, mixed>  $payload
-     * @return array<string, mixed>
-     */
-    private function request(User $user, string $method, string $uri, array $payload = []): array
-    {
-        $this->flagsOn();
-        Auth::guard('web')->setUser($user);
-        $request = Request::create($uri, $method, [], [], [], ['HTTP_ACCEPT' => 'application/json', 'CONTENT_TYPE' => 'application/json'], $payload === [] ? null : (string) json_encode($payload));
-        $response = app(Kernel::class)->handle($request);
-        if ($response->getStatusCode() >= 400) {
-            throw new RuntimeException("Pl73WalkSeeder: {$method} {$uri} answered {$response->getStatusCode()}: ".mb_substr((string) $response->getContent(), 0, 300));
-        }
-        $this->flagsOn();
-        $body = json_decode((string) $response->getContent(), true);
-
-        return is_array($body) ? $body : [];
-    }
-
-    private function flagsOn(): void
-    {
-        Feature::flushCache();
-        foreach ([...Pl6x2WalkSeeder::FLAGS, EditingEnabled::NAME, MemberRemovalEnabled::NAME] as $flag) {
-            Feature::activate($flag);
-        }
     }
 
     private function say(string $message): void
