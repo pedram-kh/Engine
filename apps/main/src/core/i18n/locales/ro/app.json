@@ -3766,7 +3766,7 @@
         "rail": {
           "title": "Loturi client",
           "empty": "Nimic nu a fost trimis încă clientului.",
-          "counts": "Reclame: {total} · aprobate: {approved} · modificări cerute: {changes}",
+          "counts": "{nAds} · {nApproved} · {nChanges}",
           "newer": "{count} reclamă are o versiune mai nouă | Reclame cu versiune mai nouă: {count}"
         },
         "status": {
@@ -3805,7 +3805,7 @@
           "empty": "Brandul nu a trimis încă feedback.",
           "sending": "Trimiterea {n}",
           "by": "Trimis de {who} · {when}",
-          "counts": "Aprobate: {approved} · modificări cerute: {changes} · comentarii: {comments}",
+          "counts": "{nApproved} · {nChanges} · {nComments}",
           "forwarded": "Trimis editorului {when} de {who}",
           "decidedBy": "{who} · {when}",
           "conversation": "Conversație cu clientul ({count})",

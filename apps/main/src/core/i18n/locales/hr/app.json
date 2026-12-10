@@ -3766,7 +3766,7 @@
         "rail": {
           "title": "Paketi klijenta",
           "empty": "Klijentu još ništa nije poslano.",
-          "counts": "Oglasi: {total} · odobreno: {approved} · zatražene izmjene: {changes}",
+          "counts": "{nAds} · {nApproved} · {nChanges}",
           "newer": "{count} oglas ima noviju verziju | Oglasi s novijom verzijom: {count}"
         },
         "status": {
@@ -3805,7 +3805,7 @@
           "empty": "Brend još nije poslao povratne informacije.",
           "sending": "Slanje {n}",
           "by": "Poslao/la {who} · {when}",
-          "counts": "Odobreno: {approved} · zatražene izmjene: {changes} · komentari: {comments}",
+          "counts": "{nApproved} · {nChanges} · {nComments}",
           "forwarded": "Poslano montažeru {when}, poslao/la {who}",
           "decidedBy": "{who} · {when}",
           "conversation": "Razgovor s klijentom ({count})",

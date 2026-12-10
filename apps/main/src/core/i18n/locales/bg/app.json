@@ -3766,7 +3766,7 @@
         "rail": {
           "title": "Клиентски пакети",
           "empty": "Още нищо не е изпратено на клиента.",
-          "counts": "Реклами: {total} · одобрени: {approved} · поискани промени: {changes}",
+          "counts": "{nAds} · {nApproved} · {nChanges}",
           "newer": "{count} реклама има по-нова версия | Реклами с по-нова версия: {count}"
         },
         "status": {
@@ -3805,7 +3805,7 @@
           "empty": "Марката още не е изпратила обратна връзка.",
           "sending": "Изпращане {n}",
           "by": "Изпратено от {who} · {when}",
-          "counts": "Одобрени: {approved} · поискани промени: {changes} · коментари: {comments}",
+          "counts": "{nApproved} · {nChanges} · {nComments}",
           "forwarded": "Изпратено на монтажиста {when} от {who}",
           "decidedBy": "{who} · {when}",
           "conversation": "Разговор с клиента ({count})",

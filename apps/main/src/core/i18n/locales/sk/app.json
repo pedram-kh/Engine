@@ -3766,7 +3766,7 @@
         "rail": {
           "title": "Dávky klienta",
           "empty": "Klientovi zatiaľ nič nebolo odoslané.",
-          "counts": "Reklamy: {total} · schválené: {approved} · požadované zmeny: {changes}",
+          "counts": "{nAds} · {nApproved} · {nChanges}",
           "newer": "{count} reklama má novšiu verziu | Reklamy s novšou verziou: {count}"
         },
         "status": {
@@ -3805,7 +3805,7 @@
           "empty": "Značka zatiaľ neposlala spätnú väzbu.",
           "sending": "Odoslanie {n}",
           "by": "Odoslal(a) {who} · {when}",
-          "counts": "Schválené: {approved} · požadované zmeny: {changes} · komentáre: {comments}",
+          "counts": "{nApproved} · {nChanges} · {nComments}",
           "forwarded": "Odoslané strihačovi {when}, odoslal(a) {who}",
           "decidedBy": "{who} · {when}",
           "conversation": "Konverzácia s klientom ({count})",

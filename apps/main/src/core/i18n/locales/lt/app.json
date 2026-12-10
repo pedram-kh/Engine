@@ -3766,7 +3766,7 @@
         "rail": {
           "title": "Kliento rinkiniai",
           "empty": "Klientui dar nieko neišsiųsta.",
-          "counts": "Reklamos: {total} · patvirtinta: {approved} · prašoma pakeitimų: {changes}",
+          "counts": "{nAds} · {nApproved} · {nChanges}",
           "newer": "{count} reklama turi naujesnę versiją | Reklamų su naujesne versija: {count}"
         },
         "status": {
@@ -3805,7 +3805,7 @@
           "empty": "Prekės ženklas dar neatsiuntė atsiliepimų.",
           "sending": "Siuntimas {n}",
           "by": "Atsiuntė {who} · {when}",
-          "counts": "Patvirtinta: {approved} · prašoma pakeitimų: {changes} · komentarai: {comments}",
+          "counts": "{nApproved} · {nChanges} · {nComments}",
           "forwarded": "Išsiųsta montuotojui {when}, siuntė {who}",
           "decidedBy": "{who} · {when}",
           "conversation": "Pokalbis su klientu ({count})",

@@ -119,6 +119,8 @@ describe('agency-shell routes — requireAgencyUser guard registration (Sprint 6
       'strategy.preview',
       'strategy.scripts',
       'strategy.usps',
+      // PL-8 Session B: one client batch of a wave.
+      'waves.client-batch',
       // PL-7.2 — the wave's deliverables.
       'waves.deliverables',
       // PL-1.1 — a wave of a brand.
@@ -134,8 +136,8 @@ describe('agency-shell routes — requireAgencyUser guard registration (Sprint 6
     const routes = await parseRoutes()
     const agencyShell = routes.filter((r) => r.layout === 'agency')
     // 35 at Part 1; 36 with the wave's Editing tab (`waves.editing`, Part 2); 37 with its deliverables (PL-7.2);
-    // 38 with the review of one job (PL-7.3, `waves.editing.review`).
-    expect(agencyShell.length).toBe(38)
+    // 38 with the review of one job (PL-7.3, `waves.editing.review`); 39 with one client batch (PL-8, `waves.client-batch`).
+    expect(agencyShell.length).toBe(39)
 
     for (const r of agencyShell) {
       const agencyUserIdx = r.guards.indexOf('requireAgencyUser')

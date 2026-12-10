@@ -3766,7 +3766,7 @@
         "rail": {
           "title": "Paketi stranke",
           "empty": "Stranki še ni bilo nič poslano.",
-          "counts": "Oglasi: {total} · odobreni: {approved} · zahtevane spremembe: {changes}",
+          "counts": "{nAds} · {nApproved} · {nChanges}",
           "newer": "{count} oglas ima novejšo različico | Oglasi z novejšo različico: {count}"
         },
         "status": {
@@ -3805,7 +3805,7 @@
           "empty": "Znamka še ni poslala povratnih informacij.",
           "sending": "Pošiljka {n}",
           "by": "Poslal(a) {who} · {when}",
-          "counts": "Odobreni: {approved} · zahtevane spremembe: {changes} · komentarji: {comments}",
+          "counts": "{nApproved} · {nChanges} · {nComments}",
           "forwarded": "Poslano montažerju {when}, poslal(a) {who}",
           "decidedBy": "{who} · {when}",
           "conversation": "Pogovor s stranko ({count})",

@@ -58,7 +58,7 @@ const props = withDefaults(
     canDownload?: boolean
   }>(),
   // An absent boolean prop is `false` in Vue: say "true" here so the agency app (which never passes it) keeps its Download.
-  { canDownload: true },
+  { canDownload: true, ghost: null },
 )
 const emit = defineEmits<{
   time: [ms: number]

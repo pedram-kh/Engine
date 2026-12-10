@@ -3766,7 +3766,7 @@
         "rail": {
           "title": "Lottijiet tal-klijent",
           "empty": "Għadu ma ntbagħat xejn lill-klijent.",
-          "counts": "Reklami: {total} · approvati: {approved} · bidliet mitluba: {changes}",
+          "counts": "{nAds} · {nApproved} · {nChanges}",
           "newer": "{count} reklam għandu verżjoni aktar ġdida | Reklami b’verżjoni aktar ġdida: {count}"
         },
         "status": {
@@ -3805,7 +3805,7 @@
           "empty": "Il-marka għadha ma bagħtitx feedback.",
           "sending": "Bgħit {n}",
           "by": "Mibgħut minn {who} · {when}",
-          "counts": "Approvati: {approved} · bidliet mitluba: {changes} · kummenti: {comments}",
+          "counts": "{nApproved} · {nChanges} · {nComments}",
           "forwarded": "Mibgħut lill-editur {when} minn {who}",
           "decidedBy": "{who} · {when}",
           "conversation": "Konversazzjoni mal-klijent ({count})",

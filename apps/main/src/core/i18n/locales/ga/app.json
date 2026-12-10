@@ -3766,7 +3766,7 @@
         "rail": {
           "title": "Baisceanna cliaint",
           "empty": "Níor seoladh aon rud chuig an gcliant fós.",
-          "counts": "Fógraí: {total} · faofa: {approved} · athruithe iarrtha: {changes}",
+          "counts": "{nAds} · {nApproved} · {nChanges}",
           "newer": "Tá leagan níos nuaí ag {count} fógra | Fógraí le leagan níos nuaí: {count}"
         },
         "status": {
@@ -3805,7 +3805,7 @@
           "empty": "Níor sheol an branda aiseolas fós.",
           "sending": "Seoladh {n}",
           "by": "Seolta ag {who} · {when}",
-          "counts": "Faofa: {approved} · athruithe iarrtha: {changes} · tráchtanna: {comments}",
+          "counts": "{nApproved} · {nChanges} · {nComments}",
           "forwarded": "Seolta chuig an eagarthóir {when} ag {who}",
           "decidedBy": "{who} · {when}",
           "conversation": "Comhrá leis an gcliant ({count})",

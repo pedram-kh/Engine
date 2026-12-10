@@ -314,8 +314,8 @@ onMounted(load)
   border-radius: 50%;
   display: grid;
   place-items: center;
-  background: rgba(0, 0, 0, 0.55);
-  color: #fff;
+  background: rgba(var(--v-theme-background), 0.55);
+  color: rgb(var(--v-theme-on-surface));
 }
 .adlib__dur {
   position: absolute;
@@ -324,8 +324,8 @@ onMounted(load)
   font-size: 11px;
   padding: 0 4px;
   border-radius: 4px;
-  background: rgba(0, 0, 0, 0.6);
-  color: #fff;
+  background: rgba(var(--v-theme-background), 0.75);
+  color: rgb(var(--v-theme-on-surface));
 }
 .adlib__label {
   font-size: 13px;
@@ -343,6 +343,6 @@ onMounted(load)
   width: 100%;
   max-height: 70vh;
   border-radius: 8px;
-  background: #000;
+  background: rgb(var(--v-theme-background));
 }
 </style>

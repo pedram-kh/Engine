@@ -3766,7 +3766,7 @@
         "rail": {
           "title": "Klienta partijas",
           "empty": "Klientam vēl nekas nav nosūtīts.",
-          "counts": "Reklāmas: {total} · apstiprinātas: {approved} · lūgtas izmaiņas: {changes}",
+          "counts": "{nAds} · {nApproved} · {nChanges}",
           "newer": "{count} reklāmai ir jaunāka versija | Reklāmas ar jaunāku versiju: {count}"
         },
         "status": {
@@ -3805,7 +3805,7 @@
           "empty": "Zīmols vēl nav nosūtījis atsauksmes.",
           "sending": "Sūtījums {n}",
           "by": "Nosūtīja {who} · {when}",
-          "counts": "Apstiprinātas: {approved} · lūgtas izmaiņas: {changes} · komentāri: {comments}",
+          "counts": "{nApproved} · {nChanges} · {nComments}",
           "forwarded": "Nosūtīts montētājam {when}, sūtītājs {who}",
           "decidedBy": "{who} · {when}",
           "conversation": "Saruna ar klientu ({count})",

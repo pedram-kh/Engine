@@ -3766,7 +3766,7 @@
         "rail": {
           "title": "Paczki klienta",
           "empty": "Nic jeszcze nie wysłano do klienta.",
-          "counts": "Reklamy: {total} · zatwierdzone: {approved} · prośby o zmiany: {changes}",
+          "counts": "{nAds} · {nApproved} · {nChanges}",
           "newer": "{count} reklama ma nowszą wersję | Reklamy z nowszą wersją: {count}"
         },
         "status": {
@@ -3805,7 +3805,7 @@
           "empty": "Marka nie wysłała jeszcze opinii.",
           "sending": "Wysyłka {n}",
           "by": "Wysłał(a) {who} · {when}",
-          "counts": "Zatwierdzone: {approved} · prośby o zmiany: {changes} · komentarze: {comments}",
+          "counts": "{nApproved} · {nChanges} · {nComments}",
           "forwarded": "Wysłano do montażysty {when}, wysłał(a) {who}",
           "decidedBy": "{who} · {when}",
           "conversation": "Rozmowa z klientem ({count})",

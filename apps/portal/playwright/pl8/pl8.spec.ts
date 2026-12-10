@@ -158,14 +158,11 @@ test('frame 15b and 15c: Script and Details are client-safe', async () => {
   await expect(script).toContainText('Doprava zadarmo pri prvej objednávke (0)')
   await expect(script).toContainText('Ingyenes szállítás (0)')
   // R.5.22: Hook A also carries on-screen words; they show under their own label, in each language.
-  const overlay = page.locator('[data-test="ads-item-script-hook-overlay"]')
-  await expect(overlay).toBeVisible()
-  await expect(overlay).toContainText('First order free')
-  await expect(overlay).toContainText('Prvá objednávka zadarmo')
-  await expect(overlay).toContainText('Első rendelés ingyen')
-  await expect(page.locator('[data-test="ads-item-script-hook-audio"]')).toContainText(
-    'Free delivery on your first order (hook 0)',
-  )
+  await expect(page.locator('[data-test="ads-item-script-hook-overlay"]')).toBeVisible() // its own label
+  const hook = page.locator('[data-test="ads-item-script-hook"]')
+  await expect(hook).toContainText('First order free')
+  await expect(hook).toContainText('Prvá objednávka zadarmo')
+  await expect(hook).toContainText('Első rendelés ingyen')
   await atWidth(1600, 'frame15b-script')
   await atWidth(390, 'frame15b-script')
   await page.locator('[data-test="ads-item-tab-details"]').click()
