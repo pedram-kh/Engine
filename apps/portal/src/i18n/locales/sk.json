@@ -294,7 +294,8 @@
       "approved": "Schválené: {count} | Schválené: {count}",
       "changes": "Požadované zmeny: {count} | Požadované zmeny: {count}",
       "notReviewed": "Neskontrolované: {count} | Neskontrolované: {count}",
-      "comments": "Komentáre: {count} | Komentáre: {count}"
+      "comments": "Komentáre: {count} | Komentáre: {count}",
+      "creators": "Tvorcovia: {count} | Tvorcovia: {count}"
     },
     "decision": {
       "label": "Vaše rozhodnutie",
@@ -306,11 +307,11 @@
       "title": "Reklamy",
       "sub": "Reklamy, ktoré vám agentúra poslala na kontrolu.",
       "empty": "Zatiaľ vám neboli poslané žiadne reklamy.",
-      "meta": "Reklamy: {ads} · tvorcovia: {creators}",
+      "meta": "{ads} · {creators}",
       "open": "Otvoriť"
     },
     "batch": {
-      "sub": "Reklamy: {ads} · tvorcovia: {creators} · poslala {agency}",
+      "sub": "{ads} · {creators} · poslala {agency}",
       "empty": "V tejto dávke už nie sú žiadne reklamy.",
       "folderReviewed": "Skontrolované {n} z {total}",
       "hint": "Otvorte reklamu a okomentujte presný okamih. Môžete aj kresliť do obrazu. Nič sa neodošle, kým nestlačíte Odoslať."

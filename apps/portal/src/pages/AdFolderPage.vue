@@ -162,7 +162,9 @@ onMounted(load)
           <div class="ad-card__body">
             <p class="ad-card__label" :data-test="`ads-card-label-${c.id}`">{{ c.label }}</p>
             <p class="ad-card__meta">
-              <span>{{ agency }} · {{ formatDate(c.sent_at, locale) }}</span>
+              <span class="ad-card__from" :title="`${agency} · ${formatDate(c.sent_at, locale)}`"
+                >{{ agency }} · {{ formatDate(c.sent_at, locale) }}</span
+              >
               <span class="ad-card__icons">
                 <span
                   :aria-label="t('ads.commentCount', { count: c.comment_count }, c.comment_count)"
@@ -288,10 +290,26 @@ onMounted(load)
   font-size: 12px;
   color: rgb(var(--v-theme-on-surface-variant));
 }
+/* One line: a long agency name ends in "…" (full text on hover); the comment count and Download never shrink (walk-stack shot,
+   1600 px: the count collided with a wrapped date). */
+.ad-card__meta {
+  gap: 8px;
+}
+.ad-card__from {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 .ad-card__icons {
   display: inline-flex;
+  flex-shrink: 0;
   align-items: center;
   gap: 6px;
+  white-space: nowrap;
+}
+.ad-card__body .v-select {
+  margin-top: 6px;
 }
 .ad-card .ads-pill {
   align-self: flex-start;

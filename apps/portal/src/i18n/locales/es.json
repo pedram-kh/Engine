@@ -294,7 +294,8 @@
       "approved": "{count} aprobado | {count} aprobados",
       "changes": "{count} cambio pedido | {count} cambios pedidos",
       "notReviewed": "{count} sin revisar | {count} sin revisar",
-      "comments": "{count} comentario | {count} comentarios"
+      "comments": "{count} comentario | {count} comentarios",
+      "creators": "{count} creador | {count} creadores"
     },
     "decision": {
       "label": "Tu decisión",
@@ -306,11 +307,11 @@
       "title": "Anuncios",
       "sub": "Los anuncios que tu agencia te ha enviado para revisar.",
       "empty": "Todavía no te han enviado anuncios.",
-      "meta": "{ads} anuncios de {creators} creadores",
+      "meta": "{ads} · {creators}",
       "open": "Abrir"
     },
     "batch": {
-      "sub": "{ads} anuncios de {creators} creadores · enviado por {agency}",
+      "sub": "{ads} · {creators} · enviado por {agency}",
       "empty": "Ya no hay anuncios en este lote.",
       "folderReviewed": "{n} de {total} revisados",
       "hint": "Abre cualquier anuncio para comentar en un momento exacto. También puedes dibujar sobre la imagen. No se envía nada hasta que pulses Enviar."

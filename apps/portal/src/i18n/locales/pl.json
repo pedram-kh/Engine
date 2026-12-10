@@ -294,7 +294,8 @@
       "approved": "Zatwierdzone: {count} | Zatwierdzone: {count}",
       "changes": "Prośby o zmiany: {count} | Prośby o zmiany: {count}",
       "notReviewed": "Nieprzejrzane: {count} | Nieprzejrzane: {count}",
-      "comments": "Komentarze: {count} | Komentarze: {count}"
+      "comments": "Komentarze: {count} | Komentarze: {count}",
+      "creators": "Twórcy: {count} | Twórcy: {count}"
     },
     "decision": {
       "label": "Twoja decyzja",
@@ -306,11 +307,11 @@
       "title": "Reklamy",
       "sub": "Reklamy, które agencja wysłała ci do przejrzenia.",
       "empty": "Nie wysłano ci jeszcze żadnych reklam.",
-      "meta": "Reklamy: {ads} · twórcy: {creators}",
+      "meta": "{ads} · {creators}",
       "open": "Otwórz"
     },
     "batch": {
-      "sub": "Reklamy: {ads} · twórcy: {creators} · wysłała {agency}",
+      "sub": "{ads} · {creators} · wysłała {agency}",
       "empty": "W tej paczce nie ma już reklam.",
       "folderReviewed": "Przejrzano {n} z {total}",
       "hint": "Otwórz reklamę, aby skomentować dokładny moment. Możesz też rysować na obrazie. Nic nie zostanie wysłane, dopóki nie naciśniesz Wyślij."

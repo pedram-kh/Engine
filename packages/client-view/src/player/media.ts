@@ -1,9 +1,12 @@
 /**
  * PL-8 Session B — a signed link never stays in the page's markup (brief §3: "The link is set on the video element by script").
  *
- * `setMediaSrc` gives a video its link through the `src` property, then removes the `src` attribute. The HTML standard runs a media
- * element's load algorithm when `src` is set or changed, and says removing the attribute does not run it: the media that was chosen
- * keeps playing, while the serialised page no longer holds the link. Proven in a real browser by the Playwright specs, not here.
+ * `setMediaSrc` gives a video its link through the `src` property and removes the `src` attribute as soon as the browser has CHOSEN
+ * that link: at `loadstart` (the fetch has begun) or at `error`. The HTML standard's resource selection reads the attribute only after
+ * a short wait ("await a stable state"); removing it at once (the first build of this file) left nothing to choose, so the video never
+ * loaded — caught by the portal's Playwright spec on its first real-browser run. Removing it after `loadstart` does not run the load
+ * algorithm again: the chosen media keeps loading and seeking, while the serialised page no longer holds the link. Proven in a real
+ * browser by the Playwright specs, not here.
  *
  * `drawSignedImage` is the same rule for a thumbnail: an `<img>` with its `src` removed stops showing its picture, so the picture is
  * loaded into an image that is never in the page and drawn onto a canvas. Drawing a picture from another origin needs no CORS (it only
@@ -11,8 +14,14 @@
  */
 
 export function setMediaSrc(el: HTMLMediaElement, url: string): void {
+  const drop = (): void => {
+    el.removeEventListener('loadstart', drop)
+    el.removeEventListener('error', drop)
+    if (el.getAttribute('src') === url) el.removeAttribute('src')
+  }
+  el.addEventListener('loadstart', drop)
+  el.addEventListener('error', drop)
   el.src = url
-  el.removeAttribute('src')
 }
 
 /** Clears a media element (pauses it and lets go of its link). */

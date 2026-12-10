@@ -294,7 +294,8 @@
       "approved": "{count} godkänd | {count} godkända",
       "changes": "{count} ändring begärd | {count} ändringar begärda",
       "notReviewed": "{count} inte granskad | {count} inte granskade",
-      "comments": "{count} kommentar | {count} kommentarer"
+      "comments": "{count} kommentar | {count} kommentarer",
+      "creators": "{count} kreatör | {count} kreatörer"
     },
     "decision": {
       "label": "Ditt beslut",
@@ -306,11 +307,11 @@
       "title": "Annonser",
       "sub": "Annonserna som din byrå har skickat till dig för granskning.",
       "empty": "Inga annonser har skickats till dig än.",
-      "meta": "{ads} annonser från {creators} kreatörer",
+      "meta": "{ads} · {creators}",
       "open": "Öppna"
     },
     "batch": {
-      "sub": "{ads} annonser från {creators} kreatörer · skickat av {agency}",
+      "sub": "{ads} · {creators} · skickat av {agency}",
       "empty": "Det finns inga annonser i det här paketet längre.",
       "folderReviewed": "{n} av {total} granskade",
       "hint": "Öppna en annons för att kommentera ett exakt ögonblick. Du kan också rita på bilden. Inget skickas förrän du trycker på Skicka."

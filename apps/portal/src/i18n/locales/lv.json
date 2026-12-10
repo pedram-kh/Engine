@@ -294,7 +294,8 @@
       "approved": "Apstiprinātas: {count} | Apstiprinātas: {count}",
       "changes": "Lūgtas izmaiņas: {count} | Lūgtas izmaiņas: {count}",
       "notReviewed": "Nepārskatītas: {count} | Nepārskatītas: {count}",
-      "comments": "Komentāri: {count} | Komentāri: {count}"
+      "comments": "Komentāri: {count} | Komentāri: {count}",
+      "creators": "Autori: {count} | Autori: {count}"
     },
     "decision": {
       "label": "Tavs lēmums",
@@ -306,11 +307,11 @@
       "title": "Reklāmas",
       "sub": "Reklāmas, ko tava aģentūra tev nosūtīja pārskatīšanai.",
       "empty": "Tev vēl nav nosūtīta neviena reklāma.",
-      "meta": "Reklāmas: {ads} · veidotāji: {creators}",
+      "meta": "{ads} · {creators}",
       "open": "Atvērt"
     },
     "batch": {
-      "sub": "Reklāmas: {ads} · veidotāji: {creators} · nosūtīja {agency}",
+      "sub": "{ads} · {creators} · nosūtīja {agency}",
       "empty": "Šajā pakā vairs nav reklāmu.",
       "folderReviewed": "Pārskatītas {n} no {total}",
       "hint": "Atver reklāmu, lai komentētu precīzu brīdi. Vari arī zīmēt uz attēla. Nekas netiek nosūtīts, kamēr nenospied Sūtīt."

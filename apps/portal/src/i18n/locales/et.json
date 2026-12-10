@@ -294,7 +294,8 @@
       "approved": "Kinnitatud: {count} | Kinnitatud: {count}",
       "changes": "Muudatusi palutud: {count} | Muudatusi palutud: {count}",
       "notReviewed": "Vaatamata: {count} | Vaatamata: {count}",
-      "comments": "Kommentaare: {count} | Kommentaare: {count}"
+      "comments": "Kommentaare: {count} | Kommentaare: {count}",
+      "creators": "Loojad: {count} | Loojad: {count}"
     },
     "decision": {
       "label": "Sinu otsus",
@@ -306,11 +307,11 @@
       "title": "Reklaamid",
       "sub": "Reklaamid, mille sinu agentuur sulle ülevaatamiseks saatis.",
       "empty": "Sulle pole veel reklaame saadetud.",
-      "meta": "{ads} reklaami {creators} loojalt",
+      "meta": "{ads} · {creators}",
       "open": "Ava"
     },
     "batch": {
-      "sub": "{ads} reklaami {creators} loojalt · saatis {agency}",
+      "sub": "{ads} · {creators} · saatis {agency}",
       "empty": "Selles pakis pole enam reklaame.",
       "folderReviewed": "{n}/{total} vaadatud",
       "hint": "Ava reklaam, et kommenteerida täpset hetke. Saad ka pildile joonistada. Midagi ei saadeta enne, kui vajutad Saada."

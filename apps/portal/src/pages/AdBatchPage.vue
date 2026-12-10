@@ -65,8 +65,8 @@ onMounted(load)
           <template v-if="overview.batch.wave.name">{{ overview.batch.wave.name }} · </template
           >{{
             t('ads.batch.sub', {
-              ads: overview.counts.items,
-              creators: overview.creators.length,
+              ads: t('ads.count.ads', overview.counts.items),
+              creators: t('ads.count.creators', overview.creators.length),
               agency,
             })
           }}

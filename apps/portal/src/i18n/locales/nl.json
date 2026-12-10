@@ -294,7 +294,8 @@
       "approved": "{count} goedgekeurd | {count} goedgekeurd",
       "changes": "{count} wijziging gevraagd | {count} wijzigingen gevraagd",
       "notReviewed": "{count} niet bekeken | {count} niet bekeken",
-      "comments": "{count} opmerking | {count} opmerkingen"
+      "comments": "{count} opmerking | {count} opmerkingen",
+      "creators": "{count} creator | {count} creators"
     },
     "decision": {
       "label": "Jouw besluit",
@@ -306,11 +307,11 @@
       "title": "Advertenties",
       "sub": "De advertenties die je bureau je ter beoordeling stuurde.",
       "empty": "Er zijn je nog geen advertenties gestuurd.",
-      "meta": "{ads} advertenties van {creators} creators",
+      "meta": "{ads} · {creators}",
       "open": "Openen"
     },
     "batch": {
-      "sub": "{ads} advertenties van {creators} creators · gestuurd door {agency}",
+      "sub": "{ads} · {creators} · gestuurd door {agency}",
       "empty": "Deze batch heeft geen advertenties meer.",
       "folderReviewed": "{n} van {total} bekeken",
       "hint": "Open een advertentie om op een exact moment een opmerking te plaatsen. Je kunt ook op het beeld tekenen. Er wordt niets verstuurd tot je op Versturen drukt."

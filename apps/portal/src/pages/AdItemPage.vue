@@ -84,16 +84,24 @@ const version = computed<EditingReviewVersion | null>(() => {
 })
 const agency = computed(() => item.value?.batch.from.name ?? t('ads.yourAgency'))
 const languages = computed(() => item.value?.script?.languages ?? [])
-function textOf(texts: Record<string, string>, lang: string): string {
-  return texts[lang] ?? ''
+function textOf(texts: Record<string, string | null> | [] | undefined, lang: string): string {
+  return Array.isArray(texts) || texts === undefined ? '' : (texts[lang] ?? '')
 }
+/** The hook's parts that have words in at least one shown language: spoken first, then on screen (the package's labels). */
+const hookParts = computed(() => {
+  const h = item.value?.script?.hook
+  if (h === null || h === undefined) return []
+  return (['audio', 'overlay'] as const)
+    .map((part) => ({ part, texts: h.texts[part] }))
+    .filter((p) => shownLangs.value.some((l) => textOf(p.texts, l).trim() !== ''))
+})
 const shownLangs = computed(() =>
   scriptLang.value === 'both' ? languages.value : [scriptLang.value],
 )
 const hookText = computed(() => {
   const h = item.value?.script?.hook
   const first = languages.value[0]
-  return h === null || h === undefined || first === undefined ? '' : textOf(h.texts, first)
+  return h === null || h === undefined || first === undefined ? '' : textOf(h.texts.audio, first)
 })
 
 async function loadComments(): Promise<void> {
@@ -280,10 +288,17 @@ onBeforeUnmount(() => media?.removeEventListener('change', onMedia))
                 <p class="item__linehead">
                   {{ t('ads.item.hook', { letter: item.script.hook.letter ?? '' }) }}
                 </p>
-                <p v-for="l in shownLangs" :key="l" class="item__linetext">
-                  <span v-if="shownLangs.length > 1" class="item__lang">{{ l.toUpperCase() }}</span
-                  >{{ textOf(item.script.hook.texts, l) }}
-                </p>
+                <template v-for="p in hookParts" :key="p.part">
+                  <p class="item__lang" :data-test="`ads-item-script-hook-${p.part}`">
+                    {{ t(`cv.script.${p.part}`) }}
+                  </p>
+                  <p v-for="l in shownLangs" :key="l" class="item__linetext">
+                    <span v-if="shownLangs.length > 1" class="item__lang">{{
+                      l.toUpperCase()
+                    }}</span
+                    >{{ textOf(p.texts, l) }}
+                  </p>
+                </template>
               </article>
               <article
                 v-for="(line, n) in item.script.lines"

@@ -294,7 +294,8 @@
       "approved": "{count} approved | {count} approved",
       "changes": "{count} change requested | {count} changes requested",
       "notReviewed": "{count} not reviewed | {count} not reviewed",
-      "comments": "{count} comment | {count} comments"
+      "comments": "{count} comment | {count} comments",
+      "creators": "{count} creator | {count} creators"
     },
     "decision": {
       "label": "Your decision",
@@ -306,11 +307,11 @@
       "title": "Ads",
       "sub": "The ads your agency sent for your review.",
       "empty": "No ads have been sent to you yet.",
-      "meta": "{ads} ads from {creators} creators",
+      "meta": "{ads} from {creators}",
       "open": "Open"
     },
     "batch": {
-      "sub": "{ads} ads from {creators} creators · sent by {agency}",
+      "sub": "{ads} from {creators} · sent by {agency}",
       "empty": "There are no ads in this batch any more.",
       "folderReviewed": "{n} of {total} reviewed",
       "hint": "Open any ad to leave comments at an exact moment. You can draw on the picture too. Nothing is sent until you press Submit."

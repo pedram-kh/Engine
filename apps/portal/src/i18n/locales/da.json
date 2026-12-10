@@ -294,7 +294,8 @@
       "approved": "{count} godkendt | {count} godkendt",
       "changes": "{count} ændring ønsket | {count} ændringer ønsket",
       "notReviewed": "{count} ikke gennemset | {count} ikke gennemset",
-      "comments": "{count} kommentar | {count} kommentarer"
+      "comments": "{count} kommentar | {count} kommentarer",
+      "creators": "{count} creator | {count} creators"
     },
     "decision": {
       "label": "Din beslutning",
@@ -306,11 +307,11 @@
       "title": "Annoncer",
       "sub": "De annoncer, dit bureau har sendt dig til gennemsyn.",
       "empty": "Der er endnu ikke sendt annoncer til dig.",
-      "meta": "{ads} annoncer fra {creators} creators",
+      "meta": "{ads} · {creators}",
       "open": "Åbn"
     },
     "batch": {
-      "sub": "{ads} annoncer fra {creators} creators · sendt af {agency}",
+      "sub": "{ads} · {creators} · sendt af {agency}",
       "empty": "Der er ikke længere annoncer i denne pakke.",
       "folderReviewed": "{n} af {total} gennemset",
       "hint": "Åbn en annonce for at kommentere et præcist øjeblik. Du kan også tegne på billedet. Intet sendes, før du trykker Send."

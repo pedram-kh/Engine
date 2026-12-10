@@ -88,8 +88,13 @@ export interface AdFolder {
 
 export interface AdScript {
   languages: string[]
-  hook: { letter: string | null; texts: Record<string, string> } | null
-  lines: { texts: Record<string, string> }[]
+  /** The frozen script's hook: the spoken words (`audio`) and the on-screen words (`overlay`), each by language. An empty part
+   * arrives as `[]` (PHP's empty array), so both are optional maps. */
+  hook: {
+    letter: string | null
+    texts: Partial<Record<'audio' | 'overlay', Record<string, string | null> | []>>
+  } | null
+  lines: { texts: Record<string, string | null> }[]
 }
 
 export interface AdItem extends AdCard {

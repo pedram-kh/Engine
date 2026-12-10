@@ -294,7 +294,8 @@
       "approved": "{count} approvato | {count} approvati",
       "changes": "{count} modifica richiesta | {count} modifiche richieste",
       "notReviewed": "{count} da rivedere | {count} da rivedere",
-      "comments": "{count} commento | {count} commenti"
+      "comments": "{count} commento | {count} commenti",
+      "creators": "{count} creator | {count} creator"
     },
     "decision": {
       "label": "La tua decisione",
@@ -306,11 +307,11 @@
       "title": "Annunci",
       "sub": "Gli annunci che la tua agenzia ti ha inviato da rivedere.",
       "empty": "Non ti è ancora stato inviato nessun annuncio.",
-      "meta": "{ads} annunci di {creators} creator",
+      "meta": "{ads} · {creators}",
       "open": "Apri"
     },
     "batch": {
-      "sub": "{ads} annunci di {creators} creator · inviato da {agency}",
+      "sub": "{ads} · {creators} · inviato da {agency}",
       "empty": "In questo lotto non ci sono più annunci.",
       "folderReviewed": "{n} di {total} rivisti",
       "hint": "Apri un annuncio per commentare un momento preciso. Puoi anche disegnare sull’immagine. Nulla viene inviato finché non premi Invia."

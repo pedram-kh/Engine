@@ -294,7 +294,8 @@
       "approved": "Approvati: {count} | Approvati: {count}",
       "changes": "Bidliet mitluba: {count} | Bidliet mitluba: {count}",
       "notReviewed": "Mhux eżaminati: {count} | Mhux eżaminati: {count}",
-      "comments": "Kummenti: {count} | Kummenti: {count}"
+      "comments": "Kummenti: {count} | Kummenti: {count}",
+      "creators": "Kreaturi: {count} | Kreaturi: {count}"
     },
     "decision": {
       "label": "Id-deċiżjoni tiegħek",
@@ -306,11 +307,11 @@
       "title": "Reklami",
       "sub": "Ir-reklami li l-aġenzija tiegħek bagħtitlek biex teżaminahom.",
       "empty": "Għadhom ma ntbagħtulek l-ebda reklami.",
-      "meta": "Reklami: {ads} · kreaturi: {creators}",
+      "meta": "{ads} · {creators}",
       "open": "Iftaħ"
     },
     "batch": {
-      "sub": "Reklami: {ads} · kreaturi: {creators} · mibgħut minn {agency}",
+      "sub": "{ads} · {creators} · mibgħut minn {agency}",
       "empty": "M’hemmx aktar reklami f’dan il-lott.",
       "folderReviewed": "{n} minn {total} eżaminati",
       "hint": "Iftaħ reklam biex tikkummenta fuq mument eżatt. Tista’ tpinġi wkoll fuq l-istampa. Xejn ma jintbagħat sakemm tagħfas Ibgħat."

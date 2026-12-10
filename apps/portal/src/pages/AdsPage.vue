@@ -72,7 +72,13 @@ onMounted(load)
             <h2 class="ads-list__name">{{ b.name }}</h2>
             <p class="ads-list__meta">
               <template v-if="b.wave.name">{{ b.wave.name }} · </template
-              >{{ t('ads.list.meta', { ads: b.item_count, creators: b.creator_count }) }} ·
+              >{{
+                t('ads.list.meta', {
+                  ads: t('ads.count.ads', b.item_count),
+                  creators: t('ads.count.creators', b.creator_count),
+                })
+              }}
+              ·
               {{ formatDate(b.sent_at, locale) }}
             </p>
           </div>

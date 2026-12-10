@@ -294,7 +294,8 @@
       "approved": "Odobreno: {count} | Odobreno: {count}",
       "changes": "Zatražene izmjene: {count} | Zatražene izmjene: {count}",
       "notReviewed": "Nepregledano: {count} | Nepregledano: {count}",
-      "comments": "Komentari: {count} | Komentari: {count}"
+      "comments": "Komentari: {count} | Komentari: {count}",
+      "creators": "Autori: {count} | Autori: {count}"
     },
     "decision": {
       "label": "Vaša odluka",
@@ -306,11 +307,11 @@
       "title": "Oglasi",
       "sub": "Oglasi koje vam je agencija poslala na pregled.",
       "empty": "Još vam nije poslan nijedan oglas.",
-      "meta": "Oglasi: {ads} · kreatori: {creators}",
+      "meta": "{ads} · {creators}",
       "open": "Otvori"
     },
     "batch": {
-      "sub": "Oglasi: {ads} · kreatori: {creators} · poslala {agency}",
+      "sub": "{ads} · {creators} · poslala {agency}",
       "empty": "U ovom paketu više nema oglasa.",
       "folderReviewed": "Pregledano {n} od {total}",
       "hint": "Otvorite oglas i komentirajte točan trenutak. Možete i crtati po slici. Ništa se ne šalje dok ne pritisnete Pošalji."

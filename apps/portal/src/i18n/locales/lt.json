@@ -294,7 +294,8 @@
       "approved": "Patvirtinta: {count} | Patvirtinta: {count}",
       "changes": "Paprašyta pakeitimų: {count} | Paprašyta pakeitimų: {count}",
       "notReviewed": "Neperžiūrėta: {count} | Neperžiūrėta: {count}",
-      "comments": "Komentarų: {count} | Komentarų: {count}"
+      "comments": "Komentarų: {count} | Komentarų: {count}",
+      "creators": "Kūrėjai: {count} | Kūrėjai: {count}"
     },
     "decision": {
       "label": "Jūsų sprendimas",
@@ -306,11 +307,11 @@
       "title": "Reklamos",
       "sub": "Reklamos, kurias jūsų agentūra atsiuntė peržiūrėti.",
       "empty": "Jums dar neatsiųsta jokių reklamų.",
-      "meta": "Reklamų: {ads} · kūrėjų: {creators}",
+      "meta": "{ads} · {creators}",
       "open": "Atidaryti"
     },
     "batch": {
-      "sub": "Reklamų: {ads} · kūrėjų: {creators} · atsiuntė {agency}",
+      "sub": "{ads} · {creators} · atsiuntė {agency}",
       "empty": "Šiame pakete nebėra reklamų.",
       "folderReviewed": "Peržiūrėta {n} iš {total}",
       "hint": "Atidarykite reklamą, kad pakomentuotumėte tikslią akimirką. Galite ir piešti ant vaizdo. Niekas neišsiunčiama, kol nepaspausite Siųsti."

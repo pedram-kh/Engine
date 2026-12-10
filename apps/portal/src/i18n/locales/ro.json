@@ -294,7 +294,8 @@
       "approved": "Aprobate: {count} | Aprobate: {count}",
       "changes": "Modificări cerute: {count} | Modificări cerute: {count}",
       "notReviewed": "Nevăzute: {count} | Nevăzute: {count}",
-      "comments": "Comentarii: {count} | Comentarii: {count}"
+      "comments": "Comentarii: {count} | Comentarii: {count}",
+      "creators": "Creatori: {count} | Creatori: {count}"
     },
     "decision": {
       "label": "Decizia ta",
@@ -306,11 +307,11 @@
       "title": "Reclame",
       "sub": "Reclamele pe care agenția ți le-a trimis spre verificare.",
       "empty": "Încă nu ți s-au trimis reclame.",
-      "meta": "Reclame: {ads} · creatori: {creators}",
+      "meta": "{ads} · {creators}",
       "open": "Deschide"
     },
     "batch": {
-      "sub": "Reclame: {ads} · creatori: {creators} · trimis de {agency}",
+      "sub": "{ads} · {creators} · trimis de {agency}",
       "empty": "În acest lot nu mai sunt reclame.",
       "folderReviewed": "Văzute {n} din {total}",
       "hint": "Deschide o reclamă ca să comentezi un moment exact. Poți și să desenezi pe imagine. Nimic nu se trimite până nu apeși Trimite."

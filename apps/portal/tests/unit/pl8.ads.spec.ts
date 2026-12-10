@@ -129,7 +129,12 @@ const item = (over: Partial<AdItem> = {}): AdItem => ({
   details: { duration_ms: 15000, width: 1080, height: 1920, container: 'mp4' },
   script: {
     languages: ['en', 'de'],
-    hook: { letter: 'A', texts: { en: 'Stop scrolling', de: 'Hör auf zu scrollen' } },
+    // The API's shape (ClientAdHookChangeTest reads data.script.hook.texts.audio.en): spoken and on-screen words by language;
+    // an empty part arrives as [] from PHP.
+    hook: {
+      letter: 'A',
+      texts: { audio: { en: 'Stop scrolling', de: 'Hör auf zu scrollen' }, overlay: [] },
+    },
     lines: [{ texts: { en: 'Line one', de: 'Zeile eins' } }],
   },
   history: [],
@@ -298,6 +303,10 @@ describe('h. the batch overview and k. Submit', () => {
   it('the folders carry the creator, the market code and how many were reviewed; the note is shown', async () => {
     const { w } = await mountAt(AdBatchPage, 'ads-batch', { batch: 'b1' })
     expect(text('[data-test="ads-batch-title"]')).toBe('October hooks')
+    // Each count takes its own plural form (the first browser run read "3 ads from 1 creators").
+    expect(text('[data-test="ads-batch-sub"]')).toContain(
+      '2 ads from 1 creator · sent by Studio North',
+    )
     expect(text('[data-test="ads-batch-note"]')).toContain('Please look at the hooks first.')
     expect(text('[data-test="ads-folder-c1"]')).toContain('Mia Creator')
     expect(text('[data-test="ads-folder-c1"]')).toContain('DE')
@@ -465,6 +474,31 @@ describe('j. the player page', () => {
     expect(text('[data-test="ads-item-panel-script"]')).toContain('Stop scrolling')
     expect(text('[data-test="ads-item-panel-script"]')).toContain('Hör auf zu scrollen')
     expect(text('[data-test="ads-item-panel-script"]')).toContain('Line one')
+    // The spoken part is labelled; an empty on-screen part draws no label.
+    expect(q('[data-test="ads-item-script-hook-audio"]')).not.toBeNull()
+    expect(q('[data-test="ads-item-script-hook-overlay"]')).toBeNull()
+    // Details quotes the spoken hook.
+    q('[data-test="ads-item-tab-details"]')?.click()
+    await settle()
+    expect(text('[data-test="ads-item-detail-hook"]')).toContain('“Stop scrolling”')
+    w.unmount()
+  })
+
+  it('Script shows the on-screen words with their own label when the hook has them', async () => {
+    vi.mocked(adsApi.item).mockResolvedValueOnce({
+      ...item(),
+      script: {
+        languages: ['en'],
+        hook: { letter: 'A', texts: { audio: [], overlay: { en: 'FREE DELIVERY' } } },
+        lines: [],
+      },
+    })
+    const { w } = await mountAt(AdItemPage, 'ads-item', { batch: 'b1', item: 'i1' })
+    q('[data-test="ads-item-tab-script"]')?.click()
+    await settle()
+    expect(q('[data-test="ads-item-script-hook-overlay"]')).not.toBeNull()
+    expect(q('[data-test="ads-item-script-hook-audio"]')).toBeNull()
+    expect(text('[data-test="ads-item-panel-script"]')).toContain('FREE DELIVERY')
     w.unmount()
   })
 
@@ -558,9 +592,11 @@ describe('j. the player page', () => {
     w.unmount()
   })
 
-  it('the signed play link is never in the page markup', async () => {
+  it('the signed play link leaves the page markup once the browser has started loading it', async () => {
     const { w } = await mountAt(AdItemPage, 'ads-item', { batch: 'b1', item: 'i1' })
     expect(adsApi.play).toHaveBeenCalledWith('i1')
+    // jsdom loads no media: fire what a browser fires once it has chosen the link (the real browser: the Playwright spec).
+    document.body.querySelector('video')?.dispatchEvent(new Event('loadstart'))
     expect(document.body.innerHTML).not.toContain('X-Amz-Signature')
     w.unmount()
   })

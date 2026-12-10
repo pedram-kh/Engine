@@ -294,7 +294,8 @@
       "approved": "Ceadaithe: {count} | Ceadaithe: {count}",
       "changes": "Athruithe iarrtha: {count} | Athruithe iarrtha: {count}",
       "notReviewed": "Gan athbhreithniú: {count} | Gan athbhreithniú: {count}",
-      "comments": "Tráchtanna: {count} | Tráchtanna: {count}"
+      "comments": "Tráchtanna: {count} | Tráchtanna: {count}",
+      "creators": "Cruthaitheoirí: {count} | Cruthaitheoirí: {count}"
     },
     "decision": {
       "label": "Do chinneadh",
@@ -306,11 +307,11 @@
       "title": "Fógraí",
       "sub": "Na fógraí a sheol do ghníomhaireacht chugat le hathbhreithniú.",
       "empty": "Níor seoladh aon fhógraí chugat fós.",
-      "meta": "Fógraí: {ads} · cruthaitheoirí: {creators}",
+      "meta": "{ads} · {creators}",
       "open": "Oscail"
     },
     "batch": {
-      "sub": "Fógraí: {ads} · cruthaitheoirí: {creators} · seolta ag {agency}",
+      "sub": "{ads} · {creators} · seolta ag {agency}",
       "empty": "Níl aon fhógraí sa bhaisc seo a thuilleadh.",
       "folderReviewed": "{n} as {total} athbhreithnithe",
       "hint": "Oscail fógra chun trácht a fhágáil ag nóiméad cruinn. Is féidir leat tarraingt ar an bpictiúr freisin. Ní sheoltar aon rud go mbrúnn tú Seol."

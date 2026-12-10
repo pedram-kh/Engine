@@ -294,7 +294,8 @@
       "approved": "Hyväksytty: {count} | Hyväksytty: {count}",
       "changes": "Muutospyyntöjä: {count} | Muutospyyntöjä: {count}",
       "notReviewed": "Tarkistamatta: {count} | Tarkistamatta: {count}",
-      "comments": "Kommentteja: {count} | Kommentteja: {count}"
+      "comments": "Kommentteja: {count} | Kommentteja: {count}",
+      "creators": "Tekijät: {count} | Tekijät: {count}"
     },
     "decision": {
       "label": "Päätöksesi",
@@ -306,11 +307,11 @@
       "title": "Mainokset",
       "sub": "Mainokset, jotka toimistosi lähetti sinulle tarkistettaviksi.",
       "empty": "Sinulle ei ole vielä lähetetty mainoksia.",
-      "meta": "{ads} mainosta, {creators} tekijää",
+      "meta": "{ads} · {creators}",
       "open": "Avaa"
     },
     "batch": {
-      "sub": "{ads} mainosta, {creators} tekijää · lähettäjä {agency}",
+      "sub": "{ads} · {creators} · lähettäjä {agency}",
       "empty": "Tässä erässä ei ole enää mainoksia.",
       "folderReviewed": "{n}/{total} tarkistettu",
       "hint": "Avaa mainos kommentoidaksesi tarkkaa kohtaa. Voit myös piirtää kuvaan. Mitään ei lähetetä ennen kuin painat Lähetä."

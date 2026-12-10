@@ -294,7 +294,8 @@
       "approved": "{count} freigegeben | {count} freigegeben",
       "changes": "{count} Änderung angefragt | {count} Änderungen angefragt",
       "notReviewed": "{count} nicht geprüft | {count} nicht geprüft",
-      "comments": "{count} Kommentar | {count} Kommentare"
+      "comments": "{count} Kommentar | {count} Kommentare",
+      "creators": "{count} Creator | {count} Creator"
     },
     "decision": {
       "label": "Deine Entscheidung",
@@ -306,11 +307,11 @@
       "title": "Anzeigen",
       "sub": "Die Anzeigen, die deine Agentur dir zur Prüfung geschickt hat.",
       "empty": "Dir wurden noch keine Anzeigen geschickt.",
-      "meta": "{ads} Anzeigen von {creators} Creatorn",
+      "meta": "{ads} · {creators}",
       "open": "Öffnen"
     },
     "batch": {
-      "sub": "{ads} Anzeigen von {creators} Creatorn · gesendet von {agency}",
+      "sub": "{ads} · {creators} · gesendet von {agency}",
       "empty": "In diesem Paket sind keine Anzeigen mehr.",
       "folderReviewed": "{n} von {total} geprüft",
       "hint": "Öffne eine Anzeige, um Kommentare an einer genauen Stelle zu hinterlassen. Du kannst auch auf das Bild zeichnen. Nichts wird gesendet, bevor du auf Senden drückst."

@@ -294,7 +294,8 @@
       "approved": "{count} approuvée | {count} approuvées",
       "changes": "{count} modification demandée | {count} modifications demandées",
       "notReviewed": "{count} non examinée | {count} non examinées",
-      "comments": "{count} commentaire | {count} commentaires"
+      "comments": "{count} commentaire | {count} commentaires",
+      "creators": "{count} créateur | {count} créateurs"
     },
     "decision": {
       "label": "Votre décision",
@@ -306,11 +307,11 @@
       "title": "Publicités",
       "sub": "Les publicités que votre agence vous a envoyées pour validation.",
       "empty": "Aucune publicité ne vous a encore été envoyée.",
-      "meta": "{ads} publicités de {creators} créateurs",
+      "meta": "{ads} · {creators}",
       "open": "Ouvrir"
     },
     "batch": {
-      "sub": "{ads} publicités de {creators} créateurs · envoyé par {agency}",
+      "sub": "{ads} · {creators} · envoyé par {agency}",
       "empty": "Ce lot ne contient plus de publicités.",
       "folderReviewed": "{n} sur {total} examinées",
       "hint": "Ouvrez une publicité pour commenter un moment précis. Vous pouvez aussi dessiner sur l’image. Rien n’est envoyé avant que vous appuyiez sur Envoyer."

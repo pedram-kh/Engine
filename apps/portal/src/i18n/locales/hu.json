@@ -294,7 +294,8 @@
       "approved": "{count} jóváhagyva | {count} jóváhagyva",
       "changes": "{count} módosítást kértek | {count} módosítást kértek",
       "notReviewed": "{count} nincs átnézve | {count} nincs átnézve",
-      "comments": "{count} hozzászólás | {count} hozzászólás"
+      "comments": "{count} hozzászólás | {count} hozzászólás",
+      "creators": "{count} alkotó | {count} alkotó"
     },
     "decision": {
       "label": "A döntésed",
@@ -306,11 +307,11 @@
       "title": "Hirdetések",
       "sub": "A hirdetések, amelyeket az ügynökséged átnézésre küldött.",
       "empty": "Még nem küldtek neked hirdetést.",
-      "meta": "{ads} hirdetés {creators} alkotótól",
+      "meta": "{ads} · {creators}",
       "open": "Megnyitás"
     },
     "batch": {
-      "sub": "{ads} hirdetés {creators} alkotótól · küldte: {agency}",
+      "sub": "{ads} · {creators} · küldte: {agency}",
       "empty": "Ebben a csomagban már nincs hirdetés.",
       "folderReviewed": "{n}/{total} átnézve",
       "hint": "Nyiss meg egy hirdetést, hogy egy pontos pillanathoz szólj hozzá. A képre rajzolni is tudsz. Semmi nem megy el, amíg meg nem nyomod a Küldést."

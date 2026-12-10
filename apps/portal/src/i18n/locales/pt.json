@@ -294,7 +294,8 @@
       "approved": "{count} aprovado | {count} aprovados",
       "changes": "{count} alteração pedida | {count} alterações pedidas",
       "notReviewed": "{count} por rever | {count} por rever",
-      "comments": "{count} comentário | {count} comentários"
+      "comments": "{count} comentário | {count} comentários",
+      "creators": "{count} criador | {count} criadores"
     },
     "decision": {
       "label": "A sua decisão",
@@ -306,11 +307,11 @@
       "title": "Anúncios",
       "sub": "Os anúncios que a sua agência lhe enviou para rever.",
       "empty": "Ainda não lhe foram enviados anúncios.",
-      "meta": "{ads} anúncios de {creators} criadores",
+      "meta": "{ads} · {creators}",
       "open": "Abrir"
     },
     "batch": {
-      "sub": "{ads} anúncios de {creators} criadores · enviado por {agency}",
+      "sub": "{ads} · {creators} · enviado por {agency}",
       "empty": "Este lote já não tem anúncios.",
       "folderReviewed": "{n} de {total} revistos",
       "hint": "Abra um anúncio para comentar num momento exato. Também pode desenhar sobre a imagem. Nada é enviado até carregar em Enviar."
