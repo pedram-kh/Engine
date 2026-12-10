@@ -107,7 +107,10 @@ it('R.5.14 (approved before): the retired ad leaves the client\'s batch (folders
     expect($view['ids'])->not->toContain($c->ulid)
         ->and($view['ids'])->toContain($b->ulid)
         ->and($view['total'])->toBe(2)
-        ->and($view['counts']['items'])->toBe(1)
+        // R.5.21: the shown counts are of the whole live batch; B, approved in sending 1, counts as approved.
+        ->and($view['counts']['items'])->toBe(2)
+        ->and($view['counts']['approved'])->toBe(1)
+        ->and($view['counts']['not_reviewed'])->toBe(1)
         ->and($view['counts']['earlier'])->toBe(1);
     $z->get("ads/items/{$c->ulid}")->assertNotFound();
     $z->post("ads/items/{$c->ulid}/play")->assertNotFound();
@@ -137,7 +140,8 @@ it('R.5.14 (changes asked before, the case that never finished): the retired ad 
 
     expect(EditingAdVersion::query()->withoutGlobalScopes()->where('ad_id', $c->ad_id)->where('status', 'uploaded')->count())->toBe(1);
     $view = pl8ClientView($z, $batch);
-    expect($view['ids'])->not->toContain($c->ulid)->and($view['total'])->toBe(2)->and($view['counts']['items'])->toBe(1);
+    expect($view['ids'])->not->toContain($c->ulid)->and($view['total'])->toBe(2)
+        ->and($view['counts']['items'])->toBe(2)->and($view['counts']['approved'])->toBe(1)->and($view['counts']['earlier'])->toBe(1);   // R.5.21
     $z->get("ads/items/{$c->ulid}")->assertNotFound();
     $z->post("ads/items/{$c->ulid}/decision", ['decision' => 'approved', 'revision' => 0])->assertNotFound();
 

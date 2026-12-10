@@ -198,9 +198,14 @@ final class Pl73WalkSeeder extends Seeder
         app(ClientAnswerService::class)->creator($brand, $wave, $slot->ulid, 'approved', $yes);
         $script = app(ScriptService::class)->create($brand, $wave, $admin, $slot->ulid);
         foreach (WaveScriptHook::withoutGlobalScopes()->where('script_id', $script->id)->orderBy('position')->get() as $hook) {
-            app(ScriptHookService::class)->update($brand, $wave, $admin, $script->ulid, $hook->ulid, ['texts' => ['audio' => [
+            $texts = ['audio' => [
                 'en' => 'Free delivery on your first order (hook '.$hook->position.')', 'sk' => 'Doprava zadarmo pri prvej objednávke ('.$hook->position.')', 'hu' => 'Ingyenes szállítás ('.$hook->position.')',
-            ]]], (int) $hook->revision);
+            ]];
+            if ((int) $hook->position === 0) {
+                // PL-8 R.5.22: one walk script carries on-screen hook words, so the client's Script tab shows them in a browser.
+                $texts['overlay'] = ['en' => 'First order free', 'sk' => 'Prvá objednávka zadarmo', 'hu' => 'Első rendelés ingyen'];
+            }
+            app(ScriptHookService::class)->update($brand, $wave, $admin, $script->ulid, $hook->ulid, ['texts' => $texts], (int) $hook->revision);
         }
         app(ScriptService::class)->updateBrief($brand, $wave, $admin, $script->ulid, ['setting' => 'A flat at dinner time, warm light'], WaveScript::withoutGlobalScopes()->whereKey($script->id)->firstOrFail()->brief_revision);
         $version = app(ScriptVersionService::class)->send($brand, $wave, $admin, $script->ulid);

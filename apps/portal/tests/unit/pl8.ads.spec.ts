@@ -722,6 +722,30 @@ describe('l. Home: what needs you', () => {
     w.unmount()
   })
 
+  it('after Send again Home asks for the ads of the current sending only, not the whole batch (R.5.21: a to-do, not a total)', async () => {
+    vi.mocked(adsApi.overview).mockResolvedValue(
+      overview({
+        counts: { items: 3, approved: 2, changes_requested: 0, not_reviewed: 1, earlier: 2 },
+      }),
+    )
+    vi.mocked(adsApi.batches).mockResolvedValue({
+      batches: [
+        {
+          id: 'b1',
+          name: 'October hooks',
+          wave: { name: null },
+          sent_at: '',
+          send_number: 2,
+          item_count: 3,
+          creator_count: 1,
+        },
+      ],
+    })
+    const { w } = await mountAt(HomePage, 'home')
+    expect(text('[data-test="home-need-ads-b1"]')).toContain('Review 1 ad in October hooks')
+    w.unmount()
+  })
+
   it('a submitted batch is not an item', async () => {
     vi.mocked(adsApi.overview).mockResolvedValue(overview({ submitted: true }))
     vi.mocked(adsApi.batches).mockResolvedValue({

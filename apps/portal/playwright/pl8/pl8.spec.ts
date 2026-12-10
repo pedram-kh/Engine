@@ -157,7 +157,17 @@ test('frame 15b and 15c: Script and Details are client-safe', async () => {
   await expect(script).toContainText('Free delivery on your first order (hook 0)')
   await expect(script).toContainText('Doprava zadarmo pri prvej objednávke (0)')
   await expect(script).toContainText('Ingyenes szállítás (0)')
+  // R.5.22: Hook A also carries on-screen words; they show under their own label, in each language.
+  const overlay = page.locator('[data-test="ads-item-script-hook-overlay"]')
+  await expect(overlay).toBeVisible()
+  await expect(overlay).toContainText('First order free')
+  await expect(overlay).toContainText('Prvá objednávka zadarmo')
+  await expect(overlay).toContainText('Első rendelés ingyen')
+  await expect(page.locator('[data-test="ads-item-script-hook-audio"]')).toContainText(
+    'Free delivery on your first order (hook 0)',
+  )
   await atWidth(1600, 'frame15b-script')
+  await atWidth(390, 'frame15b-script')
   await page.locator('[data-test="ads-item-tab-details"]').click()
   const rows = page.locator('[data-test^="ads-item-detail-"]')
   await expect(rows).toHaveCount(7)
@@ -242,6 +252,13 @@ test('P10: the Library holds the two approved ads; Home no longer asks for a rev
   await expect(page.locator('[data-test="ads-library"]')).toBeVisible()
   await expect(page.locator('[data-test^="ads-library-item-"]')).toHaveCount(2)
   await expect(page.locator('[data-test^="ads-library-download-"]')).toHaveCount(2)
+  // The Library's own player plays (link set by script, media.ts).
+  await page.locator('[data-test^="ads-library-item-"] .adlib__pic').first().click()
+  const libVideo = page.locator('[data-test="ads-library-player"] video')
+  await expect(libVideo).toBeVisible()
+  await expect
+    .poll(async () => libVideo.evaluate((v: HTMLVideoElement) => v.readyState), { timeout: 30_000 })
+    .toBeGreaterThanOrEqual(2)
   await clean()
   await atWidth(1600, 'p10-library')
   await atWidth(390, 'p10-library')

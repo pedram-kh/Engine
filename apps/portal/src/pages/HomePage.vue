@@ -78,8 +78,9 @@ async function loadAdNeeds(): Promise<{ id: string; name: string; count: number 
     .catch(() => [])
   const overviews = await Promise.all(rows.map((b) => adsApi.overview(b.id).catch(() => null)))
   return overviews.flatMap((o) =>
-    o !== null && !o.submitted && o.counts.items > 0
-      ? [{ id: o.batch.id, name: o.batch.name, count: o.counts.items }]
+    // A to-do, not a total (R.5.21): the ads of the current sending, which wait for a decision.
+    o !== null && !o.submitted && o.counts.items - o.counts.earlier > 0
+      ? [{ id: o.batch.id, name: o.batch.name, count: o.counts.items - o.counts.earlier }]
       : [],
   )
 }

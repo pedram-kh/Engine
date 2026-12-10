@@ -500,25 +500,21 @@ describe('the batch rules (clientBatchView)', () => {
   })
 })
 
-describe('the counts are of the current sending, the total too', () => {
-  it('after Send again: 1 ad in the sending, undecided; the two kept from sending 1 are not counted', () => {
+describe('R.5.21: the counts are of the whole batch', () => {
+  it('after Send again: B and C approved in sending 1 count as approved; A’s new version is open', () => {
     const kept = (id: string) => item({ id, in_sending: false, client_decision: 'approved' })
     const fresh = item({ id: 'i9', in_sending: true, client_decision: null })
     expect(decisionCounts(batch({ items: [kept('i1'), kept('i2'), fresh] }))).toEqual({
-      total: 1,
-      approved: 0,
+      total: 3,
+      approved: 2,
       changes: 0,
       open: 1,
     })
-    // Control: all three in the sending, two approved.
-    const all = [
-      item({ id: 'i1', client_decision: 'approved' }),
-      item({ id: 'i2', client_decision: 'approved' }),
-      fresh,
-    ]
-    expect(decisionCounts(batch({ items: all }))).toEqual({
-      total: 3,
-      approved: 2,
+    // A retired ad does not count (R.5.14), whatever its decision.
+    const retired = item({ id: 'i8', retired: true, client_decision: 'approved' })
+    expect(decisionCounts(batch({ items: [kept('i1'), retired, fresh] }))).toEqual({
+      total: 2,
+      approved: 1,
       changes: 0,
       open: 1,
     })

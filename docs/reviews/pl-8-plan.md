@@ -158,6 +158,14 @@ Rulings given in the Stage 2 Session B prompt (the reviewer, **2026-12-10**), as
 - **R.5.17 (tech-debt 173):** `client_ad_review_enabled` is on the browser-test flag switch.
 - **R.5.18:** "Your note" (tech-debt 164); "Round 1 · resubmitted"; 24 locales.
 - **R.5.19:** locale files may be written by a script if a test proves the result.
+- **R.5.20 (Pedram, 2026-12-10):** the agency app stays desktop-only. Its shell keeps the 280 px side menu open, so at 390 px about
+  110 px are left on PL-7 and PL-8 pages alike; a phone layout needs its own sprint and a re-record of the agency baselines (tech-debt
+  row). The agency browser spec enforces 1600 px and only shoots 390 px. The PORTAL screens stay held to 390 px, each one checked there.
+- **R.5.21 (reviewer, 2026-12-10):** Submit needs a decision on every ad of the CURRENT sending only (RQ7). Every total shown to a
+  person, on both sides, counts the whole batch: ads approved in an earlier sending count as approved. After "Send again" with two
+  ads already approved the line reads "3 ads · 2 approved", for the agency and for the client.
+- **R.5.22 (reviewer, 2026-12-10):** one walk script carries on-screen hook words, so the Script tab's on-screen part is seen in a
+  browser at least once, in a spec and in the walk.
 
 ### R.6 Part 2: PROD-DATA RISK and the choices made while building (2026-12-10)
 

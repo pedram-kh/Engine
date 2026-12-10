@@ -51,8 +51,8 @@ export function countingItems(batch: ClientBatch): ClientBatch['items'] {
 }
 
 /**
- * The counts of the CURRENT sending (what the client is being asked about now). `total` has the same scope: after Send again the line
- * read "3 ads · 0 approved", counting every ad but only this sending's decisions (the walk stack's browser run).
+ * R.5.21 (reviewer, 2026-12-10): every total shown counts the WHOLE batch; an ad approved in an earlier sending counts as approved
+ * (after Send again with two approved: "3 ads · 2 approved"). Only the client's Submit is limited to the current sending (RQ7).
  */
 export function decisionCounts(batch: ClientBatch): {
   total: number
@@ -60,7 +60,7 @@ export function decisionCounts(batch: ClientBatch): {
   changes: number
   open: number
 } {
-  const items = countingItems(batch).filter((i) => i.in_sending)
+  const items = countingItems(batch)
   const approved = items.filter((i) => i.client_decision === 'approved').length
   const changes = items.filter((i) => i.client_decision === 'changes_requested').length
   return { total: items.length, approved, changes, open: items.length - approved - changes }

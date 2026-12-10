@@ -216,9 +216,10 @@ test('send again: the batch marks the newer version; Send again gives it to the 
   await ada.locator(T('client-batch-send-again')).click()
   await expect(ada.locator(T('client-batch-send-again'))).toHaveCount(0, { timeout: 15_000 })
   await expect(ada.locator(T0('client-batch-newer-'))).toHaveCount(0)
-  // The counts are of the new sending: one ad, not yet decided (the first run read "3 ads · 0 approved").
+  // R.5.21: the totals are of the whole batch; B and C, approved in sending 1, count as approved (the first run read
+  // "3 ads · 0 approved"). Anna's Home asks only for the one ad of the new sending (below).
   await expect(ada.locator(T('client-batch-counts'))).toHaveText(
-    '1 ad · 0 approved · 0 changes asked',
+    '3 ads · 2 approved · 0 changes asked',
   )
   await noSignedLink(ada)
   await atWidth(ada, 1600, 'agency-e-sent-again')
@@ -234,6 +235,13 @@ test('library: the brand’s Ad library holds the two ads the client approved', 
   await ada.locator(T('brand-detail-tab-library')).click()
   await expect(ada.locator(T('brand-ad-library'))).toBeVisible({ timeout: 30_000 })
   await expect(ada.locator(T0('brand-ad-library-item-'))).toHaveCount(2)
+  // The library's own player plays (its link is set by script: media.ts, fixed in b29462a5), and the link is not in the markup.
+  await ada.locator(T0('brand-ad-library-play-')).first().click()
+  const video = ada.locator(T('brand-ad-library-video'))
+  await expect(video).toBeVisible()
+  await expect
+    .poll(async () => video.evaluate((v: HTMLVideoElement) => v.readyState), { timeout: 30_000 })
+    .toBeGreaterThanOrEqual(2)
   await noSignedLink(ada)
   await atWidth(ada, 1600, 'agency-f-library')
   await atWidth(ada, 390, 'agency-f-library')

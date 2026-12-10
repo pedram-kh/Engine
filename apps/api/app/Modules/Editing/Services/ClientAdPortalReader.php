@@ -56,8 +56,7 @@ final class ClientAdPortalReader
         $items = $this->liveItems($batch);
         $facts = $this->facts($person, $items);
         $submitted = ClientAdWall::submitted($batch);
-        // PL-8 Part 2 (plan §R.6 choice 2): the counts and RQ7 read the CURRENT sending only; an ad carried over unchanged by "send again"
-        // keeps the decision the brand already sent and counts as decided in its folder.
+        // The current sending (RQ7, Submit). The shown counts read the whole batch (R.5.21, below; replaces plan §R.6 choice 2 for them).
         $current = $items->filter(static fn (ClientAdBatchItem $i): bool => ClientAdWall::inSending($batch, $i));
         $creators = [];
         foreach ($items as $i) {
@@ -66,16 +65,27 @@ final class ClientAdPortalReader
             $creators[$key]['item_count']++;
             $creators[$key]['decided_count'] += isset($facts['drafts'][$i->id]) || isset($facts['decisions'][$i->id]) ? 1 : 0;
         }
+        // RQ7: Submit needs a decision on every ad of the CURRENT sending only.
         $drafts = array_intersect_key($facts['drafts'], $current->keyBy('id')->all());
-        $approved = count(array_filter($drafts, static fn (ClientAdDraft $d): bool => $d->decision === ClientAdDraft::APPROVED));
-        $changes = count($drafts) - $approved;
+        $decidedNow = count($drafts);
+        // R.5.21 (2026-12-10): every total shown to a person counts the WHOLE batch. An ad carried over by "send again" keeps the
+        // decision the brand sent and counts as approved (or changes requested); an ad of the current sending counts by its draft.
+        $all = ['approved' => 0, 'changes' => 0];
+        foreach ($items as $i) {
+            $d = isset($facts['drafts'][$i->id]) ? $facts['drafts'][$i->id]->decision : ($facts['decisions'][$i->id] ?? null);
+            if ($d === ClientAdDraft::APPROVED) {
+                $all['approved']++;
+            } elseif ($d === ClientAdDraft::CHANGES_REQUESTED) {
+                $all['changes']++;
+            }
+        }
 
         return [
             'batch' => $this->batchBlock($batch),
             'creators' => array_values($creators),
-            'counts' => ['items' => $current->count(), 'approved' => $approved, 'changes_requested' => $changes, 'not_reviewed' => $current->count() - $approved - $changes, 'earlier' => $items->count() - $current->count()],
+            'counts' => ['items' => $items->count(), 'approved' => $all['approved'], 'changes_requested' => $all['changes'], 'not_reviewed' => $items->count() - $all['approved'] - $all['changes'], 'earlier' => $items->count() - $current->count()],
             'submitted' => $submitted,
-            'can_submit' => ! $submitted && $current->isNotEmpty() && $approved + $changes === $current->count(),
+            'can_submit' => ! $submitted && $current->isNotEmpty() && $decidedNow === $current->count(),
         ];
     }
 
