@@ -171,6 +171,7 @@ test('frame 15b and 15c: Script and Details are client-safe', async () => {
   await expect(page.locator('[data-test="ads-item-detail-market"]')).toContainText('Slovakia')
   await clean()
   await atWidth(1600, 'frame15c-details')
+  await atWidth(390, 'frame15c-details')
   await page.locator('[data-test="ads-item-tab-comments"]').click()
 })
 
@@ -249,7 +250,10 @@ test('P10: the Library holds the two approved ads; Home no longer asks for a rev
   await expect(page.locator('[data-test="ads-library"]')).toBeVisible()
   await expect(page.locator('[data-test^="ads-library-item-"]')).toHaveCount(2)
   await expect(page.locator('[data-test^="ads-library-download-"]')).toHaveCount(2)
-  // The Library's own player plays (link set by script, media.ts).
+  await clean()
+  await atWidth(1600, 'p10-library')
+  await atWidth(390, 'p10-library')
+  // Then the Library's own player plays (link set by script, media.ts).
   await page.locator('[data-test^="ads-library-item-"] .adlib__pic').first().click()
   const libVideo = page.locator('[data-test="ads-library-player"] video')
   await expect(libVideo).toBeVisible()
@@ -257,8 +261,6 @@ test('P10: the Library holds the two approved ads; Home no longer asks for a rev
     .poll(async () => libVideo.evaluate((v: HTMLVideoElement) => v.readyState), { timeout: 30_000 })
     .toBeGreaterThanOrEqual(2)
   await clean()
-  await atWidth(1600, 'p10-library')
-  await atWidth(390, 'p10-library')
   await page.goto(`/b/${ids().key}/home`)
   await expect(page.locator('[data-test="home-heading"]')).toBeVisible()
   await expect(page.locator('[data-test^="home-need-ads-"]')).toHaveCount(0)
