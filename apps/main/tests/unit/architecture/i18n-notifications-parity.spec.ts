@@ -169,7 +169,7 @@ describe('i18n notifications.* — en/pt/it parity + only-8-templated invariant'
     }
   })
 
-  it('notifications.types holds EXACTLY the 43 live templates + fallback', async () => {
+  it('notifications.types holds EXACTLY the 45 live templates + fallback', async () => {
     const en = await loadBundle('en')
     const typeKeys = Object.keys(en.notifications.types).sort()
 
@@ -192,6 +192,9 @@ describe('i18n notifications.* — en/pt/it parity + only-8-templated invariant'
       'campaign_application_rejected',
       'campaign_application_submitted',
       'campaign_job_posted',
+      // PL-8 Stage 1 Part 2: client ad review (agency team only).
+      'client_ad_batch_card_not_moved',
+      'client_ad_batch_submitted',
       'client_file_uploaded',
       'client_team_person_added',
       'creator_approved',

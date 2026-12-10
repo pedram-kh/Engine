@@ -90,6 +90,9 @@ export type NotificationType =
   | 'editing.job_resubmitted'
   | 'editing.job_approved'
   | 'editing.comment_replied'
+  // PL-8 Stage 1 Part 2: client ad review (agency team only).
+  | 'client_ad_batch.submitted'
+  | 'client_ad_batch.card_not_moved'
 
 /** The acting user who drove the event, when one exists (null for system-driven). */
 export interface NotificationActor {
