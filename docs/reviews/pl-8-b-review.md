@@ -1,0 +1,101 @@
+# PL-8 Stage 2 Session B — review (SHORT FIRST FORM, 2026-12-10)
+
+**PROD-DATA RISK: NONE.** No migration, no data command, no change to a row anywhere. The new code reads and writes only the PL-8
+client-review tables, behind `client_ad_review_enabled`, which is OFF everywhere but throwaway and walk databases. Production runs
+`main`; nothing here reaches it. The walk seeders refuse any environment but local and testing, and the databases `catalyst` and
+`catalyst_demo`.
+
+This is the short form written for the early push (Pedram's decision of 2026-12-10: push now so staging can be deployed and the team
+can test; the rest follows in a second push). The full review, with the difference tables, the breaches and the break-reverts file,
+comes with the second push.
+
+**Screens pushed before Pedram's walk, by his decision.** Session B's brief said "not pushed, Pedram walks first"; he changed the order
+on 2026-12-10.
+
+## Commits (base `1738c78c`, CI run 48495075165 green there)
+
+| Commit     | What                                                                                                 |
+| ---------- | ---------------------------------------------------------------------------------------------------- |
+| `9087c92e` | R.5.13 the sent video's script ("hook words changed"); R.5.14 a retired ad leaves the client's view  |
+| `dea520c2` | Agency screens a to f (send to client, batch page, feedback, send to editor, send again, Ad library) |
+| `107d5f1e` | Portal screens g to n (Ads tab, batch, folder, player, Submit and confirmation, Home item, Library)  |
+| `b29462a5` | Fixes from the first portal browser run                                                              |
+| `330c7410` | The PL-8 walk seed (`walk:seed-pl8`) and the portal browser spec                                     |
+| `69419c03` | Agency fixes and the agency browser spec                                                             |
+| `6c760759` | R.5.21 whole-batch counts, R.5.22 on-screen hook words in the walk, library playback checked         |
+| `cf553e53` | Fixes from the whole `apps/main` unit run and lint                                                   |
+| (this one) | This review and the deploy log                                                                       |
+
+## What is built
+
+- **Agency (apps/main), desktop only (R.5.20):** "Send to client" from the wave's deliverables; the client batch page with its state,
+  counts, message, Withdraw and Send again, and the "newer version" mark; the brand's feedback (decisions, the client conversation,
+  forward to the editor with a note); "Retired" on a retired ad; the brand's Ad library with a wave filter, playback and downloads.
+- **Portal (apps/portal), held to 1600 and 390 px:** the Ads tab; the batch overview; a creator's folder; the review player with
+  comments and drawing (drawing needs a computer, said at 390 px); the portal's own decision panel; the tabs Comments, Script, Details
+  (client-safe: no file name, no editor); Submit and its confirmation; the Home item "Review N ads"; the Library with Download only
+  when downloadable. The signed play link is set on the video by script and never stays in the page's markup.
+- **Shared (`packages/client-view`):** the review player gains the scripted link (`media.ts`); `@catalyst/api-client` is a peer
+  dependency (R.5.15).
+- **24 locales** for every new string: English written, 23 machine-written (by script, R.5.19; the locale tests prove the result).
+- **Rulings recorded in `pl-8-plan.md`:** R.5.13 to R.5.22. R.5.21 (reviewer): every total shown counts the whole batch, while Submit
+  needs a decision on every ad of the current sending only. Built that way on both sides: after Send again with two approved the
+  agency line reads "3 ads · 2 approved · 0 changes asked"; Home asks "Review 1 ad" (a to-do, not a total).
+
+## The seven bugs the browser runs found, fixed
+
+Each fix has a unit test that was broken and restored (red, then green).
+
+1. **The review video never loaded in the portal.** The signed link was removed from the video before the browser had picked it up.
+   Now it is removed only once the browser has started loading (or failed).
+   **Was the agency's player broken?** No, not the PL-7 one. The agency and editor review players (PL-7) never used the scripted
+   link: they leave `scriptedSrc` unset and bind the link in the markup exactly as before. The bug was only in the new Session B code:
+   the portal's review page and the two new Ad library players (agency `BrandAdLibrary`, portal `AdLibrarySection`). It came in with
+   `dea520c2` and `107d5f1e`, was never pushed, and was fixed in `b29462a5`. So the PL-7 specs, Session A's before-and-after pass and
+   Pedram's PL-7.3 walk could not show it. My earlier line that the fix "also fixes the agency player" was wrong for the PL-7 player;
+   it was true only of the new agency library player. Proof that the PL-7 player still plays: the pl73 spec, run alone at `cf553e53`,
+   7 passed. Both library players are now played in a browser (readyState 2 or more) in the PL-8 specs.
+2. **The client's Script tab showed no hook words** (the frozen script's hook is nested by part). The portal now reads it and labels
+   "Audio hook" and "On-screen text".
+3. **"3 ads from 1 creators"** in the portal: plural keys.
+4. **"1 changes asked · 1 comments"** on the agency batch page: plural count words.
+5. **After Send again the agency line read "3 ads · 0 approved"** while two ads were approved: now the whole batch (R.5.21).
+6. **The folder card's date ran into the comment count:** one line with an ellipsis.
+7. **The "Client batches" panel had no padding:** its own card rules.
+
+## Checks run before this push (foreground, each alone, on my own containers and throwaway databases)
+
+| Check                                                                                     | Result                                                                                 |
+| ----------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| Playwright `apps/main` `playwright.pl73.config.ts` (PL-7.3 review), database `pl73b_e2e`  | 7 passed, at `cf553e53`                                                                |
+| Playwright `apps/portal` `playwright.pl8.config.ts` (portal PL-8), database `pl8_e2e`     | 11 passed, at `cf553e53`                                                               |
+| Playwright `apps/main` `playwright.pl8.config.ts` (agency PL-8), database `pl8a_e2e`      | 6 passed, at `cf553e53`                                                                |
+| `apps/main` vue-tsc; Vitest whole app; eslint (its own script)                            | 0 errors; 7137 passed, 2 failed (below); 0 errors, 14 warnings, none in a changed file |
+| `apps/portal` vue-tsc; Vitest; eslint                                                     | 0 errors; 307 passed; clean                                                            |
+| `packages/client-view` vue-tsc; Vitest; eslint                                            | 0 errors; 162 passed; clean                                                            |
+| Pest by file, SQLite: `ClientAdCountsTest`, `ClientAdRetiredAdTest`, `Pl73WalkSeederTest` | 1, 4, 4 passed                                                                         |
+| Pint, PHPStan on the changed PHP of `6c760759`                                            | clean                                                                                  |
+
+The 2 Vitest failures are `tests/unit/native/appIconAssets.spec.ts` (splash pixels): the known local-only failure of tech-debt rows 27,
+43, 91 and 106 (fails on this Mac, passes in CI). Nothing it reads changed since `1738c78c`, where CI was green.
+
+The whole `apps/main` run also found four real failures from this session's earlier by-file runs, fixed in `cf553e53` before the
+specs above were run: the pinned agency route list (now 39, `waves.client-batch`, guarded like the others), placeholder parity in the
+11 label-style locales, colour literals in `BrandAdLibrary`, and a lint warning in the player.
+
+## NOT RUN BEFORE THIS PUSH
+
+- The PL-7.1 and PL-7.2 browser specs (`playwright.pl71.config.ts`, `playwright.pl72.config.ts`), and every other PL-8 and portal
+  browser spec of the sprint, each alone.
+- The Audit, Erasure and Tenancy folders on SQLite and PostgreSQL by file (a binding pre-push step; skipped by Pedram's decision of
+  2026-12-10, left to CI and the second push). The Strategy folder (no flag was added in Session B).
+- The Editing and Portal backend folders by file on PostgreSQL 16 after `6c760759`; R.5.21 and R.5.14 were run on SQLite only since
+  that change.
+- Break-reverts of the `cf553e53` fixes (the route list, the locale parity, the colours): only the tests' own red before the fix
+  was seen.
+- The names check (no person's name or e-mail in test names, screenshots or logs) on both sides.
+- The difference table per design frame; the 390 px statement per portal screen (each was shot at 390 px; not yet written up).
+- The full review, the break-reverts file, the breaches list, closing tech-debt rows 164, 173, 177, 178, 182 and 183.
+- Pedram's walk, and the walk stack for it.
+- Playback in Safari and Firefox (Chromium only).
+- CI for this push: not waited for (Pedram's instruction).
