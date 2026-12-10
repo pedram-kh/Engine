@@ -51,8 +51,10 @@ return new class extends Migration
             DB::statement('ALTER TABLE editing_rounds DROP CONSTRAINT chk_er_reason');
             DB::statement("ALTER TABLE editing_rounds ADD CONSTRAINT chk_er_reason CHECK (reason IN ('changes_requested', 'script_changed'))");
         }
-        Schema::table('editing_rounds', function (Blueprint $table): void {
-            $table->dropForeign('fk_editing_rounds_submission');
+        // PostgreSQL drops the foreign key by its name; SQLite by column (ruling R.5.8, 2026-12-10: down() only; up() unchanged).
+        $sqlite = DB::getDriverName() === 'sqlite';
+        Schema::table('editing_rounds', function (Blueprint $table) use ($sqlite): void {
+            $table->dropForeign($sqlite ? ['client_submission_id'] : 'fk_editing_rounds_submission');
             $table->dropIndex('idx_editing_rounds_submission');
             $table->dropColumn('client_submission_id');
         });

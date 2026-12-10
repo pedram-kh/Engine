@@ -119,6 +119,22 @@ Further rulings for Part 2, given in the Stage 1 Part 2 prompt (Pedram, through 
   client-approved and in the library; a test pins today's behaviour for each; the behaviour is not changed; a recommendation goes to
   Pedram.
 
+Rulings given in the Stage 1 Part 2 continuation prompt (the reviewer, **2026-12-10**; Pedram may overturn them at the walk):
+
+- **R.5.8:** the rollback of the Part 1 migration that drops a foreign key by name: its `down()` is fixed so it also works on SQLite,
+  the way the PL-7 migrations do. Allowed because no server has run it (staging at `d710c0cf`, production on `main`); only `down()`
+  changes, `up()` not by one character. Then the PL-8 migrations are in the round-trip list for SQLite and PostgreSQL, and the
+  rehearsal fingerprints on 16, 17 and 18 are unchanged from the Part 1 review (`8db0cfe5…` on 16 and 17, `a41ef5f6…` on 18) unless
+  Part 2 added migrations.
+- **R.5.9:** withdraw: a batch that has ever had a Submit, in any sending, cannot be withdrawn (`batch.submitted`). Ads the client
+  approved never leave the library through a withdraw. Tests: before any Submit works; after a Submit refused; after a Submit and a
+  send again refused, and the library still shows the approved ads. Break-revert.
+- **R.5.10:** retired ads in a batch: no behaviour change. The review says exactly what the client sees and can do with a retired ad's
+  item after a send again (visible, decidable, blocks Submit or the batch closing, stays in the library), pins it with tests, and
+  recommends.
+- **R.5.11:** every sprint's migrations must be in the round-trip list: a test fails when a PL migration file exists that the list
+  lacks. The point is added to WORKING-PROCESS §4.1.
+
 ### R.6 Part 2: PROD-DATA RISK and the choices made while building (2026-12-10)
 
 **⚠️ PROD-DATA RISK (Part 2): rows only, only with `client_ad_review_enabled` on; no migration; no existing row changes shape.**

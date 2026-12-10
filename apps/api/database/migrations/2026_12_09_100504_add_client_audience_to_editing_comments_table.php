@@ -60,9 +60,12 @@ return new class extends Migration
             DB::statement('ALTER TABLE editing_comments DROP CONSTRAINT IF EXISTS chk_ec_client_author');
             DB::statement('ALTER TABLE editing_comments DROP CONSTRAINT IF EXISTS chk_ec_audience');
         }
-        Schema::table('editing_comments', function (Blueprint $table): void {
-            $table->dropForeign('fk_editing_comments_submission');
-            $table->dropForeign('fk_editing_comments_batch_item');
+        // PostgreSQL drops the foreign keys by their names; SQLite has no names for them and drops them by column (the table is rebuilt),
+        // the way PL-7.2's `editing_ad_versions` down() does (ruling R.5.8, 2026-12-10: down() only; up() unchanged).
+        $sqlite = DB::getDriverName() === 'sqlite';
+        Schema::table('editing_comments', function (Blueprint $table) use ($sqlite): void {
+            $table->dropForeign($sqlite ? ['client_submission_id'] : 'fk_editing_comments_submission');
+            $table->dropForeign($sqlite ? ['batch_item_id'] : 'fk_editing_comments_batch_item');
             $table->dropIndex('idx_editing_comments_batch_item');
             $table->dropIndex('idx_editing_comments_submission');
             $table->dropColumn(['audience', 'client_submission_id', 'batch_item_id']);

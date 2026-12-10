@@ -210,6 +210,12 @@ locally" instruction in chunk prompts):
     every spec under `playwright/pl71/` and `playwright/pl72/`), each spec alone on its own fresh throwaway database, not
     only the current chunk's. PL-7.2's walk-fix push (`4ddee2c6`, CI run 48178800206) went red because B1 changed the
     questions panel that a PL-7.1 spec (`pl71-walkfixes.spec.ts`, A4) reads, and the PL-7.1 specs were not re-run.
+12. **A new migration goes into the one PL migration list (added 2026-12-10, ruling R.5.11).** Every migration file of a
+    sprint is added, in run order, to `apps/api/tests/Support/pl_migrations.txt`. That list is read by the migration
+    rehearsal and by the schema round trip (`StrategySchemaTest` P1, down and up of every PL migration, SQLite and
+    PostgreSQL), and `tests/Feature/Core/Architecture/PlMigrationListTest.php` fails when a migration file is missing from
+    it. A chunk that adds a migration runs both tests (the round trip on SQLite and on PostgreSQL by file) before the push.
+    PL-8 Part 1 missed the round trip's former hand-written list and CI run 48444402653 went red on PostgreSQL.
 
 **Feature flags and throwaway databases (standing rule, Pedram, 2026-11-19, after the PL-2.1 tinker incident).** A `tinker` call meant for a throwaway database wrote to the walk database and switched `strategy_enabled` on (corrected within a minute, disclosed). From now on:
 
