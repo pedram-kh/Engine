@@ -131,6 +131,22 @@ it('P1: the strategy migrations run down and up again, PL-3.2b ones included (an
         '2026_12_09_100401_create_editing_ad_decisions_table',
         '2026_12_09_100402_create_editing_comments_table',
     ];
+    // PL-8 Stage 1 Part 1: the client batches, their items (point at the ads and the versions), drafts, submissions, and the client columns
+    // on comments, decisions and rounds: down first, up last. PostgreSQL only: their down() drops a foreign key by name, which SQLite cannot
+    // do, and SQLite does not refuse dropping a table others point at (the round trip passed there without them).
+    if (DB::connection()->getDriverName() === 'pgsql') {
+        array_push(
+            $names,
+            '2026_12_09_100403_add_parent_id_to_editing_comments_table',
+            '2026_12_09_100500_create_client_ad_batches_table',
+            '2026_12_09_100501_create_client_ad_batch_items_table',
+            '2026_12_09_100502_create_client_ad_drafts_table',
+            '2026_12_09_100503_create_client_ad_submissions_table',
+            '2026_12_09_100504_add_client_audience_to_editing_comments_table',
+            '2026_12_09_100505_add_client_submission_to_editing_ad_decisions_table',
+            '2026_12_09_100506_add_client_feedback_to_editing_rounds_table',
+        );
+    }
     $new = ['wave_market_script_languages', 'wave_script_lines', 'wave_script_line_texts', 'wave_script_broll', 'wave_script_images', 'wave_script_versions', 'wave_script_version_images', 'wave_script_decisions', 'wave_copies', 'wave_copy_images'];
     foreach ($new as $table) {
         expect(Schema::hasTable($table))->toBeTrue("{$table} exists before the rollback");
