@@ -91,6 +91,17 @@ Given in the Stage 1 Part 1 prompt; recorded here with that date.
   branch `pl` is updated to the real tip at push time.
 - **2f. The two PL-7 text tidy-ups** (tech-debt 164 and the "0 sent back" line) are **not** in Part 1; they go into the screens stage.
 
+### R.5 Rulings for Part 2 (Pedram, through the reviewer, 2026-12-10)
+
+Given after the Stage 1 Part 1 report; recorded here with that date. Both are built in Part 2.
+
+- **R.5.1 (answers 2d): tighten it.** A request to a portal path that carries an `Origin` other than the portal's own address is
+  refused, even with a valid portal cookie. Same-address local and CI setups and requests with no `Origin` must keep working. Tests
+  (the refusal, the portal's own origin, the same-address setup, no `Origin`) and a break-revert. Built in Part 2.
+- **R.5.2 (tech-debt 172): the portal is told about client ad review in Part 2,** not left as debt: the screens stage needs it for
+  the Ads tab. The Part 2 review says how it is done, and a test proves the onboarding pages are not hidden by it (the portal today
+  compares `X-Portal-Features` with `'onboarding'` exactly).
+
 ---
 
 ## 1. PROD-DATA RISK

@@ -117,9 +117,8 @@ Static checks: Pint (changed files) clean; Larastan on every changed PHP file: n
 
 ## Not run, not read, not proven
 
-- **Every portal browser spec, alone, and the cross-address Playwright attempt: not run.** Pedram's own dev stack holds ports 8000 and
-  5173 to 5175; I did not stop it (it is not mine). Part 1 changes no screen; the rule's "every browser spec" applies before a push that
-  changes a screen, and Part P changed the portal's web code. **These must run before the push or Pedram rules they wait.**
+- **Portal browser specs (2026-12-10, at `99409e28`, each spec file alone, in the foreground):** see "Portal browser specs" below.
+  **One failed (pl62 "Change dates"), not caused by this part; so not pushed.**
 - Part P, re-run on 2026-12-10 at `bc1d2167`: its Portal Pest files inside the Portal folder above (SQLite and PostgreSQL 16);
   `Core/Http/TrustedProxiesTest.php` 6 passed (SQLite; not run on PostgreSQL); the portal app's unit tests 215 passed (18 files),
   `vue-tsc` and ESLint clean. The main and admin apps' unit tests and type checks: not run (Part P and group 2 do not touch them).
@@ -131,11 +130,55 @@ Static checks: Pint (changed files) clean; Larastan on every changed PHP file: n
 - **The Portal folder on PostgreSQL ran longer than ten minutes and the tool moved it to the background** (the rules say no background
   runs). It was the only run on that database; nothing else ran until it ended.
 
+## Portal browser specs (2026-12-10)
+
+**Setup.** With Pedram's leave for this once, I stopped the processes of his walk stack `/Users/pedram/pl73-walk`, by the pids in
+its own `logs/pids.txt`, each listed before: 3963 (the worker's restart loop) and 3969 (`queue:work`), 3962 (`artisan serve`, port 8000,
+with its workers 4017 and 4022 to 4025), 3964 and 3972 (main Vite, 5173), 3965 and 3971 (admin Vite, 5174), 3966 and 3970 (portal Vite,
+5175). Not restarted. **The walk's mail catcher on 1025 and 8025 is the container `catalyst-mailhog`, a `catalyst-*` container: not
+touched.** Not touched either: the `pl73-walk-pg17` container and its database `pl73_walk`, `catalyst`, `catalyst_demo`.
+Instead, my own throwaway services: database `pl81_e2e` on my `pl81-pg17`, mail catcher `pl81-mail` (Mailpit, SMTP 1181, API 8181),
+object store `pl81-minio` (port 9281, bucket `catalyst-engine-media`, the placeholder keys CI commits in `ci.yml`). Every run printed
+`database: pl81_e2e` from its global setup. (Some specs print a fixed line naming their usual database, e.g. `pl42_e2e`; it is text in
+the spec, not the database used.)
+
+| Config                       | Spec file                                                                    | Result                                                                                                                            |
+| ---------------------------- | ---------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| `playwright.config.ts`       | `specs/portal.spec.ts`                                                       | 11 passed                                                                                                                         |
+| `playwright.pl42.config.ts`  | `pl42/portal.spec.ts`, `agency.spec.ts`, `design.spec.ts`, `measure.spec.ts` | 7, 5, 7, 1 passed                                                                                                                 |
+| `playwright.pl51.config.ts`  | `pl51/portal.spec.ts`, `agency.spec.ts`, `sectionswitch.spec.ts`             | 19, 35, 1 passed (the agency run includes the 19 of the project it depends on)                                                    |
+| `playwright.pl61.config.ts`  | `pl61/pl61.spec.ts`                                                          | 16 passed                                                                                                                         |
+| `playwright.pl62.config.ts`  | `pl62/pl62.spec.ts`                                                          | **1 failed, 8 did not run, 9 passed** (twice the same); then once with `--grep-invert "Change dates"`, for counts only: 17 passed |
+| `playwright.pl63.config.ts`  | `pl63/pl63.spec.ts`                                                          | first run without an object store: 1 failed ("Upload failed"), 18 did not run; with `pl81-minio`: **19 passed**                   |
+| `playwright.pl6x1.config.ts` | `pl6x1/pl6x1.spec.ts`                                                        | 10 passed                                                                                                                         |
+| `playwright.pl6x2.config.ts` | `pl6x2/pl6x2.spec.ts`                                                        | 13 passed                                                                                                                         |
+
+**The pl62 failure: the calendar, not this part.** "Change dates: only the dates that changed are sent…" (`pl62.spec.ts:441`) opens
+Oskar's dates (seeded relative to the day of the run: Acknowledge by 14 Dec 2026, Film by 6 Jan 2027), picks the **5th of the month
+shown** for "Upload by" (5 Jan 2027, before filming), and expects the dialog to close. The app refuses, correctly: "The dates must be
+in this order: acknowledge, film, upload." (page snapshot of the failure). The pick only works while the seeded film date falls before
+the 5th of the upload date's month; on 2026-12-10 it does not. CI passed this spec at `099c6991`. My commits touch no handoff, brief or
+date code (`git diff --name-only 099c6991..HEAD`: the only "handoff" path is the Pest file `Pl61AgencySignalsTest.php`). Not fixed here
+(Pedram's instruction: fix only what this part caused). It will fail CI's portal job too until the spec picks a day after the film date.
+
+**The cross-address config of plan §2.6 (`playwright.pl8p.config.ts`) was never built in Part P**, so it was not run. Its first step,
+"does Chromium keep a `Domain=.localhost` cookie", was probed (scratch script, not in the repository): the real API on
+`api.localhost:8002` with `PORTAL_COOKIE_DOMAIN=.localhost`, a page served from loopback on `portal.localhost:5175`, a credentialed
+call to `/api/v1/portal/csrf-cookie`. The API answered 204 with CORS for the portal origin and both cookies `domain=.localhost; secure`.
+**Chromium kept neither.** Control: with `PORTAL_COOKIE_DOMAIN` unset (host-only, no `secure`), Chromium kept neither either: it treats
+`portal.localhost` and `api.localhost` as different sites, so a cookie set by the API on that cross-address call is dropped whatever
+its domain. So the browser proof of two addresses cannot be made locally with `*.localhost` names; not worked around. As §2.6 says,
+the proof is `PortalCrossSiteCookiesTest` plus the staging check of §2.12. (Two probe steps were needed to get there: Chromium looks
+`*.localhost` up as IPv6 while the API listened on 127.0.0.1, so the probe mapped `*.localhost` to 127.0.0.1 for name lookup only; and
+a page faked by Playwright has no address, so Chromium refused its call to loopback; the page was then served by a real local server.)
+
 ## Open questions for the reviewer
 
 1. Accept `editing.stale` for the agency's downloads switch (item 1)?
-2. Ruling 2d: make the main origin non-stateful on portal paths now, or leave it?
+2. ~~Ruling 2d~~: **ruled 2026-12-10 (plan R.5.1): tighten it in Part 2.**
 3. Tech-debt 174 (clear resets the revision): fix in Part 2, or leave until the walk shows it?
+4. The pl62 "Change dates" spec fails from 2026-12-10 on the calendar alone: fix it in this part (one test line: pick a day after the
+   film date), or push without it and fix it separately? CI's portal job will be red until it is fixed.
 
 ## Heredoc and shell-edit breaches (from the Part P work in this session)
 
