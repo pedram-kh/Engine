@@ -10,7 +10,8 @@
     "pause": "Pozastavit",
     "play": "Přehrát",
     "scrub": "Pozice ve videu",
-    "speed": "Rychlost {speed}×"
+    "speed": "Rychlost {speed}×",
+    "cannotPlayNoDownload": "Tento prohlížeč klip nepřehraje. Zkuste Chrome, Edge nebo Safari, nebo požádejte agenturu o kopii."
   },
   "comments": {
     "all": "Komentáře",

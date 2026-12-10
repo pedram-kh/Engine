@@ -813,7 +813,8 @@
           },
           "errors": {
             "type": "Seda tüüpi faili ei võeta vastu. Kasuta JPG, PNG, HEIC, M4A, MP3, WAV, MP4 või MOV."
-          }
+          },
+          "noteClosed": "Sinu märkus"
         },
         "laneVideo": "Video",
         "laneVoice": "Hääl",

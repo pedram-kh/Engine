@@ -10,7 +10,8 @@
     "pause": "Premor",
     "play": "Predvajaj",
     "scrub": "Položaj v videu",
-    "speed": "Hitrost {speed}×"
+    "speed": "Hitrost {speed}×",
+    "cannotPlayNoDownload": "Ta brskalnik ne more predvajati posnetka. Poskusite Chrome, Edge ali Safari ali prosite agencijo za kopijo."
   },
   "comments": {
     "all": "Komentarji",

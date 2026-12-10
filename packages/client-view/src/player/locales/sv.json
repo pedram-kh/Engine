@@ -10,7 +10,8 @@
     "pause": "Pausa",
     "play": "Spela",
     "scrub": "Position i videon",
-    "speed": "Hastighet {speed}×"
+    "speed": "Hastighet {speed}×",
+    "cannotPlayNoDownload": "Den här webbläsaren kan inte spela klippet. Prova Chrome, Edge eller Safari, eller be din byrå om en kopia."
   },
   "comments": {
     "all": "Kommentarer",

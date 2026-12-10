@@ -179,7 +179,8 @@ function rk8ClientAds(bool $submit): array
         Pl8Fixtures::submit($z, $batch)->assertOk();
     }
 
-    return ['brand_ulid' => $w['brand']->ulid, 'wave_ulid' => $w['wave']->ulid];
+    // PL-8 Session B (2f): the bell now opens the batch's own page, so the batch id is part of the contract.
+    return ['batch' => $batch, 'brand_ulid' => $w['brand']->ulid, 'wave_ulid' => $w['wave']->ulid];
 }
 
 /**

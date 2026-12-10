@@ -3729,7 +3729,8 @@
         "commentsOn": "Kommentit koskevat versiota V{v}, joka palautettiin. Vaihda siihen nähdäksesi ne kuvassa.",
         "approvedLocked": "Hyväksytty. Tämä mainos on lukittu: ei uutta versiota.",
         "noteFrom": "Huomautus: {name}",
-        "replyClosed": "Vastaukset sulkeutuvat, kun uusi versio on ladattu."
+        "replyClosed": "Vastaukset sulkeutuvat, kun uusi versio on ladattu.",
+        "roundResubmitted": "Kierros {n} · lähetetty uudelleen"
       },
       "board": {
         "chip": {
@@ -3737,6 +3738,120 @@
           "changes_requested": "Mainokset: muutoksia pyydetty",
           "partly": "Mainokset: hyväksytty {approved}/{total}",
           "approved": "Mainokset: hyväksytty"
+        }
+      },
+      "client": {
+        "cancel": "Peruuta",
+        "close": "Sulje",
+        "formerClient": "entinen asiakasyhteyshenkilö",
+        "send": {
+          "open": "Lähetä asiakkaalle",
+          "staffLine": "Vain admin tai manager voi lähettää mainoksia asiakkaalle.",
+          "title": "Lähetä asiakkaalle",
+          "sub": "Brändin portaalin käyttäjät näkevät mainokset yhtenä eränä tekijöittäin ryhmiteltyinä ja lähettävät kaiken palautteensa kerralla.",
+          "name": "Erän nimi",
+          "namePlaceholder": "Lokakuun erä",
+          "creators": "Tekijät",
+          "noCreators": "Tämän aallon tekijöillä ei ole vielä mainoksia.",
+          "adCount": "{count} mainos | {count} mainosta",
+          "inBatch": "Jo asiakkaalla erässä ”{batch}”.",
+          "notApproved": "Kaikkia tämän tekijän mainoksia ei ole vielä hyväksytty.",
+          "downloads": "Salli hyväksyttyjen mainosten lataus",
+          "downloadsHint": "Brändi voi ladata mainoksen, kun se on hyväksynyt sen.",
+          "note": "Viesti (valinnainen)",
+          "noteHint": "Näytetään erän yläosassa portaalissa. Ei koskaan sähköpostilla.",
+          "summary": "{count} mainos lähetetään | {count} mainosta lähetetään",
+          "send": "Lähetä"
+        },
+        "rail": {
+          "title": "Asiakaserät",
+          "empty": "Asiakkaalle ei ole vielä lähetetty mitään.",
+          "counts": "{total} mainosta · {approved} hyväksytty · {changes} muutospyyntöä",
+          "newer": "{count} mainoksesta on uudempi versio | {count} mainoksesta on uudempi versio"
+        },
+        "status": {
+          "with_client": "Asiakkaalla · lähetys {n}",
+          "feedback": "Palaute saatu",
+          "sent_to_editor": "Lähetetty editoijalle",
+          "approved": "Asiakkaan hyväksymä",
+          "withdrawn": "Peruttu"
+        },
+        "decision": {
+          "approved": "Hyväksytty",
+          "changes_requested": "Muutoksia pyydetty",
+          "none": "Ei päätetty"
+        },
+        "batch": {
+          "title": "Asiakaserä",
+          "sub": "Mitä brändillä on ja mitä se sanoi.",
+          "back": "Takaisin toimituksiin",
+          "sentLine": "Lähetetty {when}, lähettäjä {who}",
+          "withdrawnLine": "Peruttu {when}, perujana {who}",
+          "note": "Viesti brändille",
+          "empty": "Tässä erässä ei ole mainoksia.",
+          "version": "V{n}",
+          "retired": "Poistettu käytöstä",
+          "retiredLine": "Tämä mainos poistettiin käytöstä: asiakas ei enää näe sitä, eikä se lasketa.",
+          "hookChanged": "Koukun sanat muuttuivat lähettämisen jälkeen.",
+          "newer": "Asiakkaan versiota uudempi versio on olemassa (V{n}).",
+          "sendAgain": "Lähetä uudelleen",
+          "withdraw": "Peru",
+          "withdrawTitle": "Perutaanko tämä erä?",
+          "withdrawBody": "Brändi ei enää näe näitä mainoksia. Voit lähettää ne uudelleen uudessa erässä.",
+          "staffLine": "Vain admin tai manager voi muuttaa tätä erää."
+        },
+        "feedback": {
+          "title": "Brändin palaute",
+          "empty": "Brändi ei ole vielä lähettänyt palautetta.",
+          "sending": "Lähetys {n}",
+          "by": "Lähettäjä {who} · {when}",
+          "counts": "{approved} hyväksytty · {changes} muutospyyntöä · {comments} kommenttia",
+          "forwarded": "Lähetetty editoijalle {when}, lähettäjä {who}",
+          "decidedBy": "{who} · {when}",
+          "conversation": "Keskustelu asiakkaan kanssa ({count})",
+          "internal": "Sisäinen keskustelu",
+          "noComments": "Tässä mainoksessa ei ole kommentteja.",
+          "client": "Asiakas",
+          "agency": "Toimisto",
+          "removed": "Kommentti poistettiin.",
+          "reply": "Vastaa brändille",
+          "replySend": "Vastaa",
+          "editorNote": "Huomio editoijalle (valinnainen)",
+          "forward": "Lähetä editoijalle",
+          "forwardHint": "Editoija saa mainokset, joihin brändi pyysi muutoksia, kommentteineen. Lisää halutessasi huomio.",
+          "forwardSend": "Lähetä editoijalle"
+        },
+        "library": {
+          "title": "Mainoskirjasto",
+          "sub": "Jokainen brändin hyväksymä mainos, valmiina sen mediatiimille.",
+          "wave": "Aalto",
+          "allWaves": "Kaikki aallot",
+          "empty": "Brändi ei ole vielä hyväksynyt yhtään mainosta.",
+          "count": "{count} hyväksytty mainos | {count} hyväksyttyä mainosta",
+          "play": "Toista {ad}",
+          "download": "Lataa {ad}",
+          "label": "{ad} · V{n}",
+          "tab": "Mainoskirjasto",
+          "tabBrand": "Brändi"
+        },
+        "editor": {
+          "title": "Asiakkaalta"
+        },
+        "errors": {
+          "empty": "Valitse vähintään yksi tekijä.",
+          "noPeople": "Kenelläkään brändissä ei ole vielä pääsyä portaaliin. Kutsu ensin joku.",
+          "jobInLiveBatch": "Tekijän mainokset ovat jo asiakkaalla toisessa erässä.",
+          "nameTaken": "Toisella tämän aallon erällä on tämä nimi.",
+          "jobNotApproved": "Kaikki tekijän mainokset on ensin hyväksyttävä.",
+          "submitted": "Brändi on jo lähettänyt palautetta tästä erästä, joten sitä ei voi enää perua.",
+          "withdrawn": "Tämä erä peruttiin.",
+          "nothingNew": "Millään mainoksella ei ole asiakkaan versiota uudempaa hyväksyttyä versiota.",
+          "awaitingClient": "Brändi ei ole vielä lähettänyt palautetta nykyisestä lähetyksestä.",
+          "forwarded": "Tämä palaute on jo lähetetty editoijalle.",
+          "submissionStale": "Erä lähetettiin uudelleen tämän palautteen jälkeen. Käytä uusinta palautetta.",
+          "nothingToSend": "Editoijalle ei ole mitään lähetettävää.",
+          "roundOpen": "Tämän tekijän mainokset ovat jo korjauskierroksella.",
+          "notClient": "Voit vastata vain brändin omiin kommentteihin."
         }
       }
     }

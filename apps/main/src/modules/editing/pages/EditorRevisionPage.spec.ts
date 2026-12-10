@@ -391,4 +391,39 @@ describe('EditorRevisionPage', () => {
     const { wrapper } = await mountEditing(EditorRevisionPage, { path: PATH })
     expect(wrapper.find('[data-test="editor-revision-missing"]').exists()).toBe(true)
   })
+
+  // PL-8 Session B (2e): the brand's comments sent with the round, labelled "Client", never a client person's name.
+  it('the client comments sent with the round: labelled "Client" with the time, no name; absent when there are none', async () => {
+    vi.mocked(editingApi.revisions).mockResolvedValue(
+      revisions({
+        ads: [
+          revisionAd({
+            client_comments: [
+              {
+                id: 'CC1',
+                at_ms: 3200,
+                body: 'The logo is too small',
+                drawing: null,
+                author: { label: 'Client' },
+                version: { id: 'V1', number: 1 },
+              },
+            ],
+          }),
+        ],
+      }),
+    )
+    const { wrapper } = await mountEditing(EditorRevisionPage, { path: PATH })
+    const block = wrapper.find('[data-test="editor-revision-client"]')
+    expect(block.text()).toContain('From the client')
+    const row = wrapper.find('[data-test="editor-revision-client-CC1"]')
+    expect(row.text()).toContain('Client')
+    expect(row.text()).toContain('0:03')
+    expect(row.text()).toContain('The logo is too small')
+    wrapper.unmount()
+    // Control: an ad with no client comment (every PL-7 round) gains no node.
+    vi.mocked(editingApi.revisions).mockResolvedValue(revisions())
+    const plain = await mountEditing(EditorRevisionPage, { path: PATH })
+    expect(plain.wrapper.find('[data-test="editor-revision-client"]').exists()).toBe(false)
+    expect(plain.wrapper.html()).not.toContain('rv__client')
+  })
 })

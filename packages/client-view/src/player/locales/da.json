@@ -10,7 +10,8 @@
     "pause": "Pause",
     "play": "Afspil",
     "scrub": "Position i videoen",
-    "speed": "Hastighed {speed}×"
+    "speed": "Hastighed {speed}×",
+    "cannotPlayNoDownload": "Denne browser kan ikke afspille klippet. Prøv Chrome, Edge eller Safari, eller bed dit bureau om en kopi."
   },
   "comments": {
     "all": "Kommentarer",

@@ -138,5 +138,20 @@ export async function setLocale(locale: string): Promise<void> {
   if (!isLoaded(locale)) {
     i18n.global.setLocaleMessage(locale, (await loadLocaleMessages(locale)) as MessageSchema)
   }
+  // R.5.16 (tech-debt 183): messages a page keeps outside these files (the review player's) are merged BEFORE the switch, so they are
+  // never English for a moment. A loader that fails leaves its lines on the English fallback; the switch still happens.
+  await Promise.all([...extraLoaders].map((load) => load(locale).catch(() => undefined)))
   i18n.global.locale.value = locale as 'en' | 'pt' | 'it'
+}
+
+type ExtraLoader = (locale: string) => Promise<void>
+const extraLoaders = new Set<ExtraLoader>()
+
+/**
+ * R.5.16: a page that merges messages of its own (the review player's `cv.player.*`) registers how; `setLocale` awaits every registered
+ * loader before it changes the language. Returns the function that unregisters it (call it when the page goes).
+ */
+export function addLocaleLoader(load: ExtraLoader): () => void {
+  extraLoaders.add(load)
+  return () => extraLoaders.delete(load)
 }

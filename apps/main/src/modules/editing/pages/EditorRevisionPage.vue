@@ -35,6 +35,7 @@ import { formatDay, scriptLanguages } from '@/modules/editing/jobView'
 import {
   CommentList,
   EarlierComments,
+  formatTimecode,
   ReviewPlayer,
   type CommentFilter,
 } from '@catalyst/client-view/player'
@@ -586,6 +587,31 @@ onMounted(() => void playerStrings.then(() => load()))
             }}</span>
             <p class="rv__notebody">{{ ad.note }}</p>
           </div>
+          <!-- PL-8 Session B (2e): the brand's comments sent with this round, labelled "Client" (no name: the editor never sees one). -->
+          <div
+            v-for="list in ad.client_comments && ad.client_comments.length > 0
+              ? [ad.client_comments]
+              : []"
+            :key="list.length"
+            class="rv__client"
+            data-test="editor-revision-client"
+          >
+            <p class="rv__notewho">{{ t('app.editing.client.editor.title') }}</p>
+            <button
+              v-for="c in list"
+              :key="c.id"
+              type="button"
+              class="rv__client-row"
+              :data-test="`editor-revision-client-${c.id}`"
+              @click="c.at_ms !== null && player?.seek(c.at_ms)"
+            >
+              <span class="rv__client-badge">{{ t('app.editing.client.feedback.client') }}</span>
+              <span v-if="c.at_ms !== null" class="rv__client-time">{{
+                formatTimecode(c.at_ms)
+              }}</span>
+              <span class="rv__client-body">{{ c.body }}</span>
+            </button>
+          </div>
           <!-- C1: the editor answers under each comment (Reply); no separate comment of their own here. -->
           <p
             v-if="canReply"
@@ -788,6 +814,43 @@ onMounted(() => void playerStrings.then(() => load()))
   border-radius: 10px;
   background: rgba(var(--v-theme-warning), 0.12);
   border: 1px solid rgba(var(--v-theme-warning), 0.4);
+}
+.rv__client {
+  display: grid;
+  gap: 6px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(var(--v-theme-info), 0.4);
+  background: rgba(var(--v-theme-info), 0.08);
+}
+.rv__client-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: baseline;
+  text-align: left;
+  border: 0;
+  background: none;
+  padding: 0;
+  color: inherit;
+  cursor: pointer;
+}
+.rv__client-badge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 0 6px;
+  border-radius: 4px;
+  background: rgba(var(--v-theme-info), 0.2);
+}
+.rv__client-time {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.8;
+}
+.rv__client-body {
+  flex: 1 1 100%;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 .rv__notewho {
   font-size: 12px;

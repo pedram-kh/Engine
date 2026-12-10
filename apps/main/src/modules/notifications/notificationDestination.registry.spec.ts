@@ -123,6 +123,8 @@ describe('recipient parity — a notification never opens the other app', () => 
     'strategy.index',
     'brands.detail',
     'brands.questionnaire',
+    // PL-8 Session B (2f): the Part 2 bells open the client batch's page (an agency page).
+    'waves.client-batch',
   ])
 
   /**

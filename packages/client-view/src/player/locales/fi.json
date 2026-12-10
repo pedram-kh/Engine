@@ -10,7 +10,8 @@
     "pause": "Tauko",
     "play": "Toista",
     "scrub": "Kohta videossa",
-    "speed": "Nopeus {speed}×"
+    "speed": "Nopeus {speed}×",
+    "cannotPlayNoDownload": "Tämä selain ei voi toistaa leikettä. Kokeile Chromea, Edgeä tai Safaria, tai pyydä kopio toimistoltasi."
   },
   "comments": {
     "all": "Kommentit",

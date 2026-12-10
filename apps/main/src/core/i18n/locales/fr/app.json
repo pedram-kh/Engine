@@ -3729,7 +3729,8 @@
         "commentsOn": "Les commentaires portent sur V{v}, la version renvoyée. Passez-y pour les voir sur l’image.",
         "approvedLocked": "Approuvée. Cette pub est verrouillée : pas de nouvelle version.",
         "noteFrom": "Note de {name}",
-        "replyClosed": "Les réponses se ferment dès qu’une nouvelle version est envoyée."
+        "replyClosed": "Les réponses se ferment dès qu’une nouvelle version est envoyée.",
+        "roundResubmitted": "Cycle {n} · renvoyé"
       },
       "board": {
         "chip": {
@@ -3737,6 +3738,120 @@
           "changes_requested": "Pubs : modifications demandées",
           "partly": "Pubs : {approved} sur {total} approuvées",
           "approved": "Pubs : approuvées"
+        }
+      },
+      "client": {
+        "cancel": "Annuler",
+        "close": "Fermer",
+        "formerClient": "un ancien contact client",
+        "send": {
+          "open": "Envoyer au client",
+          "staffLine": "Seul un admin ou un manager peut envoyer des pubs au client.",
+          "title": "Envoyer au client",
+          "sub": "Les personnes de la marque sur le portail voient ces pubs dans un lot, regroupées par créateur, et envoient tout leur retour en une fois.",
+          "name": "Nom du lot",
+          "namePlaceholder": "Lot d’octobre",
+          "creators": "Créateurs",
+          "noCreators": "Aucun créateur de cette vague n’a encore de pubs.",
+          "adCount": "{count} pub | {count} pubs",
+          "inBatch": "Déjà chez le client dans « {batch} ».",
+          "notApproved": "Toutes les pubs de ce créateur ne sont pas encore approuvées.",
+          "downloads": "Autoriser le téléchargement des pubs approuvées",
+          "downloadsHint": "La marque peut télécharger une pub dès qu’elle l’a approuvée.",
+          "note": "Message (facultatif)",
+          "noteHint": "Affiché en haut du lot dans le portail. Jamais envoyé par e-mail.",
+          "summary": "{count} pub sera envoyée | {count} pubs seront envoyées",
+          "send": "Envoyer"
+        },
+        "rail": {
+          "title": "Lots client",
+          "empty": "Rien n’a encore été envoyé au client.",
+          "counts": "{total} pubs · {approved} approuvées · {changes} modifications demandées",
+          "newer": "{count} pub a une version plus récente | {count} pubs ont une version plus récente"
+        },
+        "status": {
+          "with_client": "Chez le client · envoi {n}",
+          "feedback": "Retour reçu",
+          "sent_to_editor": "Envoyé au monteur",
+          "approved": "Approuvé par le client",
+          "withdrawn": "Retiré"
+        },
+        "decision": {
+          "approved": "Approuvée",
+          "changes_requested": "Modifications demandées",
+          "none": "Pas décidé"
+        },
+        "batch": {
+          "title": "Lot client",
+          "sub": "Ce que la marque a reçu, et ce qu’elle en a dit.",
+          "back": "Retour aux livrables",
+          "sentLine": "Envoyé {when} par {who}",
+          "withdrawnLine": "Retiré {when} par {who}",
+          "note": "Message à la marque",
+          "empty": "Ce lot ne contient aucune pub.",
+          "version": "V{n}",
+          "retired": "Retirée",
+          "retiredLine": "Cette pub a été retirée : le client ne la voit plus et elle ne compte pas.",
+          "hookChanged": "Les textes du hook ont changé après l’envoi.",
+          "newer": "Il existe une version plus récente que celle du client (V{n}).",
+          "sendAgain": "Envoyer à nouveau",
+          "withdraw": "Retirer",
+          "withdrawTitle": "Retirer ce lot ?",
+          "withdrawBody": "La marque ne verra plus ces pubs. Vous pourrez les renvoyer dans un nouveau lot.",
+          "staffLine": "Seul un admin ou un manager peut modifier ce lot."
+        },
+        "feedback": {
+          "title": "Retour de la marque",
+          "empty": "La marque n’a pas encore envoyé de retour.",
+          "sending": "Envoi {n}",
+          "by": "Envoyé par {who} · {when}",
+          "counts": "{approved} approuvées · {changes} modifications demandées · {comments} commentaires",
+          "forwarded": "Envoyé au monteur {when} par {who}",
+          "decidedBy": "{who} · {when}",
+          "conversation": "Conversation client ({count})",
+          "internal": "Conversation interne",
+          "noComments": "Aucun commentaire sur cette pub.",
+          "client": "Client",
+          "agency": "Agence",
+          "removed": "Ce commentaire a été supprimé.",
+          "reply": "Répondre à la marque",
+          "replySend": "Répondre",
+          "editorNote": "Note pour le monteur (facultatif)",
+          "forward": "Envoyer au monteur",
+          "forwardHint": "Le monteur reçoit les pubs sur lesquelles la marque demande des modifications, avec ses commentaires. Ajoutez une note si vous le souhaitez.",
+          "forwardSend": "Envoyer au monteur"
+        },
+        "library": {
+          "title": "Bibliothèque de pubs",
+          "sub": "Chaque pub approuvée par la marque, prête pour son équipe média.",
+          "wave": "Vague",
+          "allWaves": "Toutes les vagues",
+          "empty": "La marque n’a encore approuvé aucune pub.",
+          "count": "{count} pub approuvée | {count} pubs approuvées",
+          "play": "Lire {ad}",
+          "download": "Télécharger {ad}",
+          "label": "{ad} · V{n}",
+          "tab": "Bibliothèque de pubs",
+          "tabBrand": "Marque"
+        },
+        "editor": {
+          "title": "Du client"
+        },
+        "errors": {
+          "empty": "Choisissez au moins un créateur.",
+          "noPeople": "Personne chez la marque n’a encore accès au portail. Invitez d’abord quelqu’un.",
+          "jobInLiveBatch": "Les pubs d’un créateur sont déjà chez le client dans un autre lot.",
+          "nameTaken": "Un autre lot de cette vague porte ce nom.",
+          "jobNotApproved": "Toutes les pubs d’un créateur doivent d’abord être approuvées.",
+          "submitted": "La marque a déjà envoyé un retour sur ce lot, il ne peut donc plus être retiré.",
+          "withdrawn": "Ce lot a été retiré.",
+          "nothingNew": "Aucune pub n’a de version approuvée plus récente que celle du client.",
+          "awaitingClient": "La marque n’a pas encore envoyé de retour sur l’envoi en cours.",
+          "forwarded": "Ce retour a déjà été envoyé au monteur.",
+          "submissionStale": "Le lot a été renvoyé après ce retour. Utilisez le retour le plus récent.",
+          "nothingToSend": "Il n’y a rien à envoyer au monteur.",
+          "roundOpen": "Les pubs de ce créateur sont déjà dans un cycle de révision.",
+          "notClient": "Vous ne pouvez répondre qu’aux commentaires de la marque."
         }
       }
     }

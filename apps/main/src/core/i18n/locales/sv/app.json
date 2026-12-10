@@ -3729,7 +3729,8 @@
         "commentsOn": "Kommentarerna gäller V{v}, versionen som skickades tillbaka. Byt till den för att se dem i bilden.",
         "approvedLocked": "Godkänd. Den här annonsen är låst: ingen ny version.",
         "noteFrom": "Anteckning från {name}",
-        "replyClosed": "Svar stängs när en ny version har laddats upp."
+        "replyClosed": "Svar stängs när en ny version har laddats upp.",
+        "roundResubmitted": "Runda {n} · inskickad igen"
       },
       "board": {
         "chip": {
@@ -3737,6 +3738,120 @@
           "changes_requested": "Annonser: ändringar begärda",
           "partly": "Annonser: {approved} av {total} godkända",
           "approved": "Annonser: godkända"
+        }
+      },
+      "client": {
+        "cancel": "Avbryt",
+        "close": "Stäng",
+        "formerClient": "en tidigare kundkontakt",
+        "send": {
+          "open": "Skicka till kunden",
+          "staffLine": "Bara en admin eller manager kan skicka annonser till kunden.",
+          "title": "Skicka till kunden",
+          "sub": "Varumärkets portalpersoner ser annonserna i ett paket, grupperade per kreatör, och skickar all feedback på en gång.",
+          "name": "Paketets namn",
+          "namePlaceholder": "Oktoberpaket",
+          "creators": "Kreatörer",
+          "noCreators": "Ingen kreatör i den här vågen har annonser än.",
+          "adCount": "{count} annons | {count} annonser",
+          "inBatch": "Redan hos kunden i ”{batch}”.",
+          "notApproved": "Alla annonser från den här kreatören är inte godkända än.",
+          "downloads": "Tillåt nedladdning av godkända annonser",
+          "downloadsHint": "Varumärket kan ladda ned en annons när de har godkänt den.",
+          "note": "Meddelande (valfritt)",
+          "noteHint": "Visas överst i paketet i portalen. Skickas aldrig via e-post.",
+          "summary": "{count} annons skickas | {count} annonser skickas",
+          "send": "Skicka"
+        },
+        "rail": {
+          "title": "Kundpaket",
+          "empty": "Inget har skickats till kunden än.",
+          "counts": "{total} annonser · {approved} godkända · {changes} ändringar begärda",
+          "newer": "{count} annons har en nyare version | {count} annonser har en nyare version"
+        },
+        "status": {
+          "with_client": "Hos kunden · utskick {n}",
+          "feedback": "Feedback mottagen",
+          "sent_to_editor": "Skickad till redigeraren",
+          "approved": "Godkänd av kunden",
+          "withdrawn": "Återkallad"
+        },
+        "decision": {
+          "approved": "Godkänd",
+          "changes_requested": "Ändringar begärda",
+          "none": "Inte beslutat"
+        },
+        "batch": {
+          "title": "Kundpaket",
+          "sub": "Vad varumärket har och vad de sa.",
+          "back": "Tillbaka till leveranserna",
+          "sentLine": "Skickad {when} av {who}",
+          "withdrawnLine": "Återkallad {when} av {who}",
+          "note": "Meddelande till varumärket",
+          "empty": "Det här paketet innehåller inga annonser.",
+          "version": "V{n}",
+          "retired": "Utgången",
+          "retiredLine": "Den här annonsen har utgått: kunden ser den inte längre och den räknas inte.",
+          "hookChanged": "Hook-texten ändrades efter att detta skickades.",
+          "newer": "Det finns en nyare version än kundens (V{n}).",
+          "sendAgain": "Skicka igen",
+          "withdraw": "Återkalla",
+          "withdrawTitle": "Återkalla det här paketet?",
+          "withdrawBody": "Varumärket ser inte längre annonserna. Du kan skicka dem igen i ett nytt paket.",
+          "staffLine": "Bara en admin eller manager kan ändra det här paketet."
+        },
+        "feedback": {
+          "title": "Varumärkets feedback",
+          "empty": "Varumärket har inte skickat feedback än.",
+          "sending": "Utskick {n}",
+          "by": "Skickad av {who} · {when}",
+          "counts": "{approved} godkända · {changes} ändringar begärda · {comments} kommentarer",
+          "forwarded": "Skickad till redigeraren {when} av {who}",
+          "decidedBy": "{who} · {when}",
+          "conversation": "Kundsamtal ({count})",
+          "internal": "Internt samtal",
+          "noComments": "Inga kommentarer på den här annonsen.",
+          "client": "Kund",
+          "agency": "Byrå",
+          "removed": "Kommentaren har tagits bort.",
+          "reply": "Svara varumärket",
+          "replySend": "Svara",
+          "editorNote": "Anteckning till redigeraren (valfri)",
+          "forward": "Skicka till redigeraren",
+          "forwardHint": "Redigeraren får annonserna som varumärket begärde ändringar på, med deras kommentarer. Lägg till en anteckning om du vill.",
+          "forwardSend": "Skicka till redigeraren"
+        },
+        "library": {
+          "title": "Annonsbibliotek",
+          "sub": "Varje annons som varumärket godkänt, redo för deras mediateam.",
+          "wave": "Våg",
+          "allWaves": "Alla vågor",
+          "empty": "Varumärket har inte godkänt någon annons än.",
+          "count": "{count} godkänd annons | {count} godkända annonser",
+          "play": "Spela {ad}",
+          "download": "Ladda ned {ad}",
+          "label": "{ad} · V{n}",
+          "tab": "Annonsbibliotek",
+          "tabBrand": "Varumärke"
+        },
+        "editor": {
+          "title": "Från kunden"
+        },
+        "errors": {
+          "empty": "Välj minst en kreatör.",
+          "noPeople": "Ingen hos varumärket har tillgång till portalen än. Bjud in någon först.",
+          "jobInLiveBatch": "En kreatörs annonser är redan hos kunden i ett annat paket.",
+          "nameTaken": "Ett annat paket i den här vågen har det här namnet.",
+          "jobNotApproved": "Alla en kreatörs annonser måste först vara godkända.",
+          "submitted": "Varumärket har redan skickat feedback på paketet, så det kan inte längre återkallas.",
+          "withdrawn": "Paketet har återkallats.",
+          "nothingNew": "Ingen annons har en nyare godkänd version än kundens.",
+          "awaitingClient": "Varumärket har inte skickat feedback på det aktuella utskicket än.",
+          "forwarded": "Den här feedbacken har redan skickats till redigeraren.",
+          "submissionStale": "Paketet skickades igen efter den här feedbacken. Använd den senaste.",
+          "nothingToSend": "Det finns inget att skicka till redigeraren.",
+          "roundOpen": "Den här kreatörens annonser är redan i en revisionsrunda.",
+          "notClient": "Du kan bara svara på varumärkets egna kommentarer."
         }
       }
     }

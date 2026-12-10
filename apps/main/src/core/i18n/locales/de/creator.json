@@ -813,7 +813,8 @@
           },
           "errors": {
             "type": "Diese Dateiart wird nicht akzeptiert. Nutze JPG, PNG, HEIC, M4A, MP3, WAV, MP4 oder MOV."
-          }
+          },
+          "noteClosed": "Deine Notiz"
         },
         "laneVideo": "Video",
         "laneVoice": "Stimme",

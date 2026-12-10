@@ -10,7 +10,8 @@
     "pause": "Pauza",
     "play": "Reproduciraj",
     "scrub": "Položaj u videu",
-    "speed": "Brzina {speed}×"
+    "speed": "Brzina {speed}×",
+    "cannotPlayNoDownload": "Ovaj preglednik ne može reproducirati isječak. Pokušajte Chrome, Edge ili Safari ili zatražite kopiju od agencije."
   },
   "comments": {
     "all": "Komentari",

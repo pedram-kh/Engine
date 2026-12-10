@@ -3729,7 +3729,8 @@
         "commentsOn": "Komentari se odnose na V{v}, vraćenu verziju. Prebaci se na nju da ih vidiš na slici.",
         "approvedLocked": "Odobreno. Ovaj oglas je zaključan: nema nove verzije.",
         "noteFrom": "Bilješka od {name}",
-        "replyClosed": "Odgovori se zatvaraju kad se učita nova verzija."
+        "replyClosed": "Odgovori se zatvaraju kad se učita nova verzija.",
+        "roundResubmitted": "Krug {n} · ponovno predano"
       },
       "board": {
         "chip": {
@@ -3737,6 +3738,120 @@
           "changes_requested": "Oglasi: zatražene izmjene",
           "partly": "Oglasi: odobreno {approved} od {total}",
           "approved": "Oglasi: odobreni"
+        }
+      },
+      "client": {
+        "cancel": "Odustani",
+        "close": "Zatvori",
+        "formerClient": "bivši kontakt klijenta",
+        "send": {
+          "open": "Pošalji klijentu",
+          "staffLine": "Oglase klijentu može poslati samo administrator ili menadžer.",
+          "title": "Pošalji klijentu",
+          "sub": "Osobe brenda u portalu vide ove oglase u jednom paketu, grupirane po kreatoru, i šalju sve povratne informacije odjednom.",
+          "name": "Naziv paketa",
+          "namePlaceholder": "Listopadski paket",
+          "creators": "Kreatori",
+          "noCreators": "Nijedan kreator ovog vala još nema oglase.",
+          "adCount": "{count} oglas | oglasi: {count}",
+          "inBatch": "Već kod klijenta u paketu „{batch}”.",
+          "notApproved": "Nisu svi oglasi ovog kreatora odobreni.",
+          "downloads": "Dopusti preuzimanje odobrenih oglasa",
+          "downloadsHint": "Brend može preuzeti oglas kad ga odobri.",
+          "note": "Poruka (neobavezno)",
+          "noteHint": "Prikazuje se na vrhu paketa u portalu. Nikad se ne šalje e-poštom.",
+          "summary": "Bit će poslan {count} oglas | Oglasi za slanje: {count}",
+          "send": "Pošalji"
+        },
+        "rail": {
+          "title": "Paketi klijenta",
+          "empty": "Klijentu još ništa nije poslano.",
+          "counts": "Oglasi: {total} · odobreno: {approved} · zatražene izmjene: {changes}",
+          "newer": "{count} oglas ima noviju verziju | Oglasi s novijom verzijom: {count}"
+        },
+        "status": {
+          "with_client": "Kod klijenta · slanje {n}",
+          "feedback": "Povratne informacije primljene",
+          "sent_to_editor": "Poslano montažeru",
+          "approved": "Klijent odobrio",
+          "withdrawn": "Povučeno"
+        },
+        "decision": {
+          "approved": "Odobreno",
+          "changes_requested": "Zatražene izmjene",
+          "none": "Nije odlučeno"
+        },
+        "batch": {
+          "title": "Paket klijenta",
+          "sub": "Što brend ima i što je rekao.",
+          "back": "Natrag na isporuke",
+          "sentLine": "Poslano {when}, poslao/la {who}",
+          "withdrawnLine": "Povučeno {when}, povukao/la {who}",
+          "note": "Poruka brendu",
+          "empty": "Ovaj paket nema oglasa.",
+          "version": "V{n}",
+          "retired": "Povučen iz upotrebe",
+          "retiredLine": "Ovaj oglas je povučen iz upotrebe: klijent ga više ne vidi i ne broji se.",
+          "hookChanged": "Tekst hooka promijenio se nakon slanja.",
+          "newer": "Postoji novija verzija od one koju ima klijent (V{n}).",
+          "sendAgain": "Pošalji ponovno",
+          "withdraw": "Povuci",
+          "withdrawTitle": "Povući ovaj paket?",
+          "withdrawBody": "Brend više neće vidjeti ove oglase. Možete ih ponovno poslati u novom paketu.",
+          "staffLine": "Ovaj paket može promijeniti samo administrator ili menadžer."
+        },
+        "feedback": {
+          "title": "Povratne informacije brenda",
+          "empty": "Brend još nije poslao povratne informacije.",
+          "sending": "Slanje {n}",
+          "by": "Poslao/la {who} · {when}",
+          "counts": "Odobreno: {approved} · zatražene izmjene: {changes} · komentari: {comments}",
+          "forwarded": "Poslano montažeru {when}, poslao/la {who}",
+          "decidedBy": "{who} · {when}",
+          "conversation": "Razgovor s klijentom ({count})",
+          "internal": "Interni razgovor",
+          "noComments": "Nema komentara na ovaj oglas.",
+          "client": "Klijent",
+          "agency": "Agencija",
+          "removed": "Ovaj komentar je uklonjen.",
+          "reply": "Odgovori brendu",
+          "replySend": "Odgovori",
+          "editorNote": "Bilješka za montažera (neobavezno)",
+          "forward": "Pošalji montažeru",
+          "forwardHint": "Montažer dobiva oglase na kojima je brend zatražio izmjene, s komentarima. Ako želite, dodajte bilješku.",
+          "forwardSend": "Pošalji montažeru"
+        },
+        "library": {
+          "title": "Knjižnica oglasa",
+          "sub": "Svaki oglas koji je brend odobrio, spreman za njegov medijski tim.",
+          "wave": "Val",
+          "allWaves": "Svi valovi",
+          "empty": "Brend još nije odobrio nijedan oglas.",
+          "count": "{count} odobreni oglas | Odobreni oglasi: {count}",
+          "play": "Reproduciraj {ad}",
+          "download": "Preuzmi {ad}",
+          "label": "{ad} · V{n}",
+          "tab": "Knjižnica oglasa",
+          "tabBrand": "Brend"
+        },
+        "editor": {
+          "title": "Od klijenta"
+        },
+        "errors": {
+          "empty": "Odaberite barem jednog kreatora.",
+          "noPeople": "Nitko iz brenda još nema pristup portalu. Najprije nekoga pozovite.",
+          "jobInLiveBatch": "Oglasi kreatora već su kod klijenta u drugom paketu.",
+          "nameTaken": "Drugi paket ovog vala ima ovaj naziv.",
+          "jobNotApproved": "Svi oglasi kreatora moraju najprije biti odobreni.",
+          "submitted": "Brend je već poslao povratne informacije o ovom paketu pa ga više nije moguće povući.",
+          "withdrawn": "Ovaj paket je povučen.",
+          "nothingNew": "Nijedan oglas nema noviju odobrenu verziju od one koju ima klijent.",
+          "awaitingClient": "Brend još nije poslao povratne informacije o trenutačnom slanju.",
+          "forwarded": "Ove povratne informacije već su poslane montažeru.",
+          "submissionStale": "Paket je ponovno poslan nakon ovih povratnih informacija. Koristite najnovije.",
+          "nothingToSend": "Montažeru nema ništa za poslati.",
+          "roundOpen": "Oglasi ovog kreatora već su u krugu ispravaka.",
+          "notClient": "Možete odgovarati samo na komentare samog brenda."
         }
       }
     }

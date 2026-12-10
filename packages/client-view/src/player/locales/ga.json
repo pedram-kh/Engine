@@ -10,7 +10,8 @@
     "pause": "Sos",
     "play": "Seinn",
     "scrub": "Áit san fhíseán",
-    "speed": "Luas {speed}×"
+    "speed": "Luas {speed}×",
+    "cannotPlayNoDownload": "Ní féidir leis an mbrabhsálaí seo an gearrthóg a sheinm. Bain triail as Chrome, Edge nó Safari, nó iarr cóip ar do ghníomhaireacht."
   },
   "comments": {
     "all": "Tuairimí",

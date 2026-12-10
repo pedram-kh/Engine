@@ -3729,7 +3729,8 @@
         "commentsOn": "Il-kummenti huma fuq V{v}, il-verżjoni mibgħuta lura. Aqleb għaliha biex tarahom fuq l-istampa.",
         "approvedLocked": "Approvat. Dan ir-reklam huwa msakkar: l-ebda verżjoni ġdida.",
         "noteFrom": "Nota minn {name}",
-        "replyClosed": "It-tweġibiet jingħalqu ladarba titella’ verżjoni ġdida."
+        "replyClosed": "It-tweġibiet jingħalqu ladarba titella’ verżjoni ġdida.",
+        "roundResubmitted": "Rawnd {n} · issottomettut mill-ġdid"
       },
       "board": {
         "chip": {
@@ -3737,6 +3738,120 @@
           "changes_requested": "Reklami: mitluba bidliet",
           "partly": "Reklami: {approved} minn {total} approvati",
           "approved": "Reklami: approvati"
+        }
+      },
+      "client": {
+        "cancel": "Ikkanċella",
+        "close": "Agħlaq",
+        "formerClient": "kuntatt preċedenti tal-klijent",
+        "send": {
+          "open": "Ibgħat lill-klijent",
+          "staffLine": "Admin jew manager biss jista’ jibgħat reklami lill-klijent.",
+          "title": "Ibgħat lill-klijent",
+          "sub": "In-nies tal-marka fil-portal jaraw dawn ir-reklami f’lott wieħed, miġbura skont il-kreatur, u jibagħtu l-feedback kollu f’daqqa.",
+          "name": "Isem il-lott",
+          "namePlaceholder": "Lott ta’ Ottubru",
+          "creators": "Kreaturi",
+          "noCreators": "L-ebda kreatur f’din il-mewġa m’għandu reklami s’issa.",
+          "adCount": "{count} reklam | reklami: {count}",
+          "inBatch": "Diġà għand il-klijent fil-lott “{batch}”.",
+          "notApproved": "Mhux ir-reklami kollha ta’ dan il-kreatur huma approvati.",
+          "downloads": "Ippermetti t-tniżżil tar-reklami approvati",
+          "downloadsHint": "Il-marka tista’ tniżżel reklam ladarba tapprovah.",
+          "note": "Messaġġ (mhux obbligatorju)",
+          "noteHint": "Jidher fuq nett tal-lott fil-portal. Qatt ma jintbagħat bl-email.",
+          "summary": "Se jintbagħat {count} reklam | Reklami li se jintbagħtu: {count}",
+          "send": "Ibgħat"
+        },
+        "rail": {
+          "title": "Lottijiet tal-klijent",
+          "empty": "Għadu ma ntbagħat xejn lill-klijent.",
+          "counts": "Reklami: {total} · approvati: {approved} · bidliet mitluba: {changes}",
+          "newer": "{count} reklam għandu verżjoni aktar ġdida | Reklami b’verżjoni aktar ġdida: {count}"
+        },
+        "status": {
+          "with_client": "Għand il-klijent · bgħit {n}",
+          "feedback": "Feedback riċevut",
+          "sent_to_editor": "Mibgħut lill-editur",
+          "approved": "Approvat mill-klijent",
+          "withdrawn": "Irtirat"
+        },
+        "decision": {
+          "approved": "Approvat",
+          "changes_requested": "Bidliet mitluba",
+          "none": "Mhux deċiż"
+        },
+        "batch": {
+          "title": "Lott tal-klijent",
+          "sub": "X’għandha l-marka, u x’qalet.",
+          "back": "Lura għall-konsenji",
+          "sentLine": "Mibgħut {when} minn {who}",
+          "withdrawnLine": "Irtirat {when} minn {who}",
+          "note": "Messaġġ lill-marka",
+          "empty": "Dan il-lott m’għandux reklami.",
+          "version": "V{n}",
+          "retired": "Irtirat mill-użu",
+          "retiredLine": "Dan ir-reklam ġie rtirat mill-użu: il-klijent ma jarahx aktar, u ma jgħoddx.",
+          "hookChanged": "Il-kliem tal-hook inbidel wara li ntbagħat.",
+          "newer": "Hemm verżjoni aktar ġdida minn dik li għandu l-klijent (V{n}).",
+          "sendAgain": "Erġa’ ibgħat",
+          "withdraw": "Irtira",
+          "withdrawTitle": "Tirtira dan il-lott?",
+          "withdrawBody": "Il-marka ma tibqax tara dawn ir-reklami. Tista’ terġa’ tibgħathom f’lott ġdid.",
+          "staffLine": "Admin jew manager biss jista’ jibdel dan il-lott."
+        },
+        "feedback": {
+          "title": "Il-feedback tal-marka",
+          "empty": "Il-marka għadha ma bagħtitx feedback.",
+          "sending": "Bgħit {n}",
+          "by": "Mibgħut minn {who} · {when}",
+          "counts": "Approvati: {approved} · bidliet mitluba: {changes} · kummenti: {comments}",
+          "forwarded": "Mibgħut lill-editur {when} minn {who}",
+          "decidedBy": "{who} · {when}",
+          "conversation": "Konversazzjoni mal-klijent ({count})",
+          "internal": "Konversazzjoni interna",
+          "noComments": "M’hemmx kummenti fuq dan ir-reklam.",
+          "client": "Klijent",
+          "agency": "Aġenzija",
+          "removed": "Dan il-kumment tneħħa.",
+          "reply": "Wieġeb lill-marka",
+          "replySend": "Wieġeb",
+          "editorNote": "Nota għall-editur (mhux obbligatorja)",
+          "forward": "Ibgħat lill-editur",
+          "forwardHint": "L-editur jirċievi r-reklami li fuqhom il-marka talbet bidliet, flimkien mal-kummenti. Żid nota jekk trid.",
+          "forwardSend": "Ibgħat lill-editur"
+        },
+        "library": {
+          "title": "Librerija tar-reklami",
+          "sub": "Kull reklam li approvat il-marka, lest għat-tim tal-midja tagħha.",
+          "wave": "Mewġa",
+          "allWaves": "Il-mewġiet kollha",
+          "empty": "Il-marka għadha ma approvat l-ebda reklam.",
+          "count": "{count} reklam approvat | Reklami approvati: {count}",
+          "play": "Ħaddem {ad}",
+          "download": "Niżżel {ad}",
+          "label": "{ad} · V{n}",
+          "tab": "Librerija tar-reklami",
+          "tabBrand": "Marka"
+        },
+        "editor": {
+          "title": "Mill-klijent"
+        },
+        "errors": {
+          "empty": "Agħżel mill-inqas kreatur wieħed.",
+          "noPeople": "Ħadd mill-marka m’għandu aċċess għall-portal s’issa. L-ewwel stieden lil xi ħadd.",
+          "jobInLiveBatch": "Ir-reklami ta’ kreatur diġà għand il-klijent f’lott ieħor.",
+          "nameTaken": "Lott ieħor ta’ din il-mewġa għandu dan l-isem.",
+          "jobNotApproved": "Ir-reklami kollha ta’ kreatur iridu jiġu approvati l-ewwel.",
+          "submitted": "Il-marka diġà bagħtet feedback fuq dan il-lott, għalhekk ma jistax jiġi rtirat aktar.",
+          "withdrawn": "Dan il-lott ġie rtirat.",
+          "nothingNew": "L-ebda reklam m’għandu verżjoni approvata aktar ġdida minn dik tal-klijent.",
+          "awaitingClient": "Il-marka għadha ma bagħtitx feedback fuq il-bgħit attwali.",
+          "forwarded": "Dan il-feedback diġà ntbagħat lill-editur.",
+          "submissionStale": "Il-lott reġa’ ntbagħat wara dan il-feedback. Uża l-aktar feedback ġdid.",
+          "nothingToSend": "M’hemm xejn x’jintbagħat lill-editur.",
+          "roundOpen": "Ir-reklami ta’ dan il-kreatur diġà qegħdin f’rawnd ta’ reviżjoni.",
+          "notClient": "Tista’ twieġeb biss għall-kummenti tal-marka nnifisha."
         }
       }
     }

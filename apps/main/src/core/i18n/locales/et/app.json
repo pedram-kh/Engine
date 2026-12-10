@@ -3729,7 +3729,8 @@
         "commentsOn": "Kommentaarid kuuluvad versioonile V{v}, mis saadeti tagasi. Lülitu sellele, et neid pildil näha.",
         "approvedLocked": "Kinnitatud. See reklaam on lukus: uut versiooni ei saa.",
         "noteFrom": "Märkus: {name}",
-        "replyClosed": "Vastused suletakse, kui uus versioon on üles laaditud."
+        "replyClosed": "Vastused suletakse, kui uus versioon on üles laaditud.",
+        "roundResubmitted": "Ring {n} · uuesti esitatud"
       },
       "board": {
         "chip": {
@@ -3737,6 +3738,120 @@
           "changes_requested": "Reklaamid: muudatusi palutud",
           "partly": "Reklaamid: kinnitatud {approved}/{total}",
           "approved": "Reklaamid: kinnitatud"
+        }
+      },
+      "client": {
+        "cancel": "Tühista",
+        "close": "Sulge",
+        "formerClient": "endine kliendi kontaktisik",
+        "send": {
+          "open": "Saada kliendile",
+          "staffLine": "Ainult admin või manager saab kliendile reklaame saata.",
+          "title": "Saada kliendile",
+          "sub": "Brändi portaalikasutajad näevad neid reklaame ühes partiis, loojate kaupa rühmitatuna, ja saadavad kogu tagasiside korraga.",
+          "name": "Partii nimi",
+          "namePlaceholder": "Oktoobri partii",
+          "creators": "Loojad",
+          "noCreators": "Selle laine ühelgi loojal pole veel reklaame.",
+          "adCount": "{count} reklaam | {count} reklaami",
+          "inBatch": "Juba kliendi juures partiis „{batch}”.",
+          "notApproved": "Kõik selle looja reklaamid pole veel heaks kiidetud.",
+          "downloads": "Luba heakskiidetud reklaamide allalaadimine",
+          "downloadsHint": "Bränd saab reklaami alla laadida, kui on selle heaks kiitnud.",
+          "note": "Sõnum (valikuline)",
+          "noteHint": "Kuvatakse portaalis partii ülaosas. Kunagi ei saadeta e-postiga.",
+          "summary": "Saadetakse {count} reklaam | Saadetakse {count} reklaami",
+          "send": "Saada"
+        },
+        "rail": {
+          "title": "Kliendi partiid",
+          "empty": "Kliendile pole veel midagi saadetud.",
+          "counts": "{total} reklaami · {approved} heaks kiidetud · {changes} muudatust palutud",
+          "newer": "{count} reklaamil on uuem versioon | {count} reklaamil on uuem versioon"
+        },
+        "status": {
+          "with_client": "Kliendi juures · saatmine {n}",
+          "feedback": "Tagasiside saadud",
+          "sent_to_editor": "Saadetud monteerijale",
+          "approved": "Kliendi poolt heaks kiidetud",
+          "withdrawn": "Tagasi võetud"
+        },
+        "decision": {
+          "approved": "Heaks kiidetud",
+          "changes_requested": "Muudatused palutud",
+          "none": "Otsustamata"
+        },
+        "batch": {
+          "title": "Kliendi partii",
+          "sub": "Mis brändil on ja mida nad ütlesid.",
+          "back": "Tagasi tulemuste juurde",
+          "sentLine": "Saadetud {when}, saatja {who}",
+          "withdrawnLine": "Tagasi võetud {when}, võttis {who}",
+          "note": "Sõnum brändile",
+          "empty": "Selles partiis pole reklaame.",
+          "version": "V{n}",
+          "retired": "Kasutusest kõrvaldatud",
+          "retiredLine": "See reklaam kõrvaldati: klient seda enam ei näe ja see ei loe.",
+          "hookChanged": "Konksu tekst muutus pärast saatmist.",
+          "newer": "Olemas on kliendi omast uuem versioon (V{n}).",
+          "sendAgain": "Saada uuesti",
+          "withdraw": "Võta tagasi",
+          "withdrawTitle": "Kas võtta see partii tagasi?",
+          "withdrawBody": "Bränd ei näe neid reklaame enam. Saad need uues partiis uuesti saata.",
+          "staffLine": "Ainult admin või manager saab seda partiid muuta."
+        },
+        "feedback": {
+          "title": "Brändi tagasiside",
+          "empty": "Bränd pole veel tagasisidet saatnud.",
+          "sending": "Saatmine {n}",
+          "by": "Saatja {who} · {when}",
+          "counts": "{approved} heaks kiidetud · {changes} muudatust palutud · {comments} kommentaari",
+          "forwarded": "Saadetud monteerijale {when}, saatja {who}",
+          "decidedBy": "{who} · {when}",
+          "conversation": "Vestlus kliendiga ({count})",
+          "internal": "Sisemine vestlus",
+          "noComments": "Sellel reklaamil pole kommentaare.",
+          "client": "Klient",
+          "agency": "Agentuur",
+          "removed": "See kommentaar eemaldati.",
+          "reply": "Vasta brändile",
+          "replySend": "Vasta",
+          "editorNote": "Märkus monteerijale (valikuline)",
+          "forward": "Saada monteerijale",
+          "forwardHint": "Monteerija saab reklaamid, millele bränd muudatusi palus, koos kommentaaridega. Soovi korral lisa märkus.",
+          "forwardSend": "Saada monteerijale"
+        },
+        "library": {
+          "title": "Reklaamikogu",
+          "sub": "Iga brändi heaks kiidetud reklaam, valmis nende meediatiimile.",
+          "wave": "Laine",
+          "allWaves": "Kõik lained",
+          "empty": "Bränd pole veel ühtegi reklaami heaks kiitnud.",
+          "count": "{count} heakskiidetud reklaam | {count} heakskiidetud reklaami",
+          "play": "Esita {ad}",
+          "download": "Laadi alla {ad}",
+          "label": "{ad} · V{n}",
+          "tab": "Reklaamikogu",
+          "tabBrand": "Bränd"
+        },
+        "editor": {
+          "title": "Kliendilt"
+        },
+        "errors": {
+          "empty": "Vali vähemalt üks looja.",
+          "noPeople": "Kellelgi brändis pole veel portaali ligipääsu. Kutsu kõigepealt keegi.",
+          "jobInLiveBatch": "Looja reklaamid on juba kliendi juures teises partiis.",
+          "nameTaken": "Selle laine teisel partiil on see nimi.",
+          "jobNotApproved": "Kõik looja reklaamid peavad esmalt olema heaks kiidetud.",
+          "submitted": "Bränd on selle partii kohta juba tagasisidet saatnud, seega ei saa seda enam tagasi võtta.",
+          "withdrawn": "See partii võeti tagasi.",
+          "nothingNew": "Ühelgi reklaamil pole kliendi omast uuemat heakskiidetud versiooni.",
+          "awaitingClient": "Bränd pole praeguse saatmise kohta veel tagasisidet saatnud.",
+          "forwarded": "See tagasiside on juba monteerijale saadetud.",
+          "submissionStale": "Partii saadeti pärast seda tagasisidet uuesti. Kasuta uusimat tagasisidet.",
+          "nothingToSend": "Monteerijale pole midagi saata.",
+          "roundOpen": "Selle looja reklaamid on juba parandusringis.",
+          "notClient": "Saad vastata ainult brändi enda kommentaaridele."
         }
       }
     }

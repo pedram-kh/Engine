@@ -34,6 +34,11 @@ const props = defineProps<{
    * this view keeps no route of its own.
    */
   jobLink?: (job: EditingDeliverableJob) => { to: RouteLocationRaw; label: string } | null
+  /**
+   * PL-8 Session B: true only while `features.client_ad_review` is on (the agency's page). Then the two "comes in a later update"
+   * lines go (sending is here) and the page's `rail` slot holds the Client batches card. Unset, the view renders as before.
+   */
+  clientReview?: boolean
 }>()
 
 const { t } = useI18n()
@@ -140,7 +145,7 @@ function closePlayer(): void {
               ? t('app.editing.deliverables.reasonNoAds')
               : t('app.editing.deliverables.reasonNotApproved', data.approved_of_total)
           }}
-          {{ t('app.editing.deliverables.reasonLater') }}
+          <template v-if="!clientReview">{{ t('app.editing.deliverables.reasonLater') }}</template>
         </p>
       </div>
     </div>
@@ -345,13 +350,14 @@ function closePlayer(): void {
             }}</strong>
           </div>
           <p
-            v-if="data.ready_for_client"
+            v-if="data.ready_for_client && !clientReview"
             class="text-caption editing-text-secondary mt-2 mb-0"
             data-test="deliverables-ready-later"
           >
             {{ t('app.editing.deliverables.readyLater') }}
           </p>
         </div>
+        <slot name="rail" />
       </aside>
     </div>
 

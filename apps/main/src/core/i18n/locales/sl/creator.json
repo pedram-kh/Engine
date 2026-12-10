@@ -813,7 +813,8 @@
           },
           "errors": {
             "type": "Ta vrsta datoteke ni sprejeta. Uporabi JPG, PNG, HEIC, M4A, MP3, WAV, MP4 ali MOV."
-          }
+          },
+          "noteClosed": "Vaša opomba"
         },
         "laneVideo": "Video",
         "laneVoice": "Glas",

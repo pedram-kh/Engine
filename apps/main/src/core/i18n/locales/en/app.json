@@ -3729,7 +3729,8 @@
         "commentsOn": "The comments are on V{v}, the version that was sent back. Switch to it to see them on the picture.",
         "approvedLocked": "Approved. This ad is locked: no new version.",
         "noteFrom": "Note from {name}",
-        "replyClosed": "Replies close once a new version is uploaded."
+        "replyClosed": "Replies close once a new version is uploaded.",
+        "roundResubmitted": "Round {n} · resubmitted"
       },
       "board": {
         "chip": {
@@ -3737,6 +3738,120 @@
           "changes_requested": "Ads: changes requested",
           "partly": "Ads: {approved} of {total} approved",
           "approved": "Ads: approved"
+        }
+      },
+      "client": {
+        "cancel": "Cancel",
+        "close": "Close",
+        "formerClient": "a former client contact",
+        "send": {
+          "open": "Send to client",
+          "staffLine": "Only an admin or a manager can send ads to the client.",
+          "title": "Send to client",
+          "sub": "The brand's portal people see these ads in one batch, grouped by creator, and send all their feedback in one go.",
+          "name": "Batch name",
+          "namePlaceholder": "October batch",
+          "creators": "Creators",
+          "noCreators": "No creator in this wave has ads yet.",
+          "adCount": "{count} ad | {count} ads",
+          "inBatch": "Already with the client in \"{batch}\".",
+          "notApproved": "Not every ad of this creator is approved yet.",
+          "downloads": "Allow downloads of approved ads",
+          "downloadsHint": "The brand can download an ad once they have approved it.",
+          "note": "Message (optional)",
+          "noteHint": "Shown at the top of the batch in the portal. Never sent by e-mail.",
+          "summary": "{count} ad will be sent | {count} ads will be sent",
+          "send": "Send"
+        },
+        "rail": {
+          "title": "Client batches",
+          "empty": "Nothing sent to the client yet.",
+          "counts": "{total} ads · {approved} approved · {changes} changes asked",
+          "newer": "{count} ad has a newer version | {count} ads have a newer version"
+        },
+        "status": {
+          "with_client": "With the client · sending {n}",
+          "feedback": "Feedback received",
+          "sent_to_editor": "Sent to editor",
+          "approved": "Approved by the client",
+          "withdrawn": "Withdrawn"
+        },
+        "decision": {
+          "approved": "Approved",
+          "changes_requested": "Changes asked",
+          "none": "Not decided"
+        },
+        "batch": {
+          "title": "Client batch",
+          "sub": "What the brand has, and what they said.",
+          "back": "Back to the deliverables",
+          "sentLine": "Sent {when} by {who}",
+          "withdrawnLine": "Withdrawn {when} by {who}",
+          "note": "Message to the brand",
+          "empty": "This batch holds no ads.",
+          "version": "V{n}",
+          "retired": "Retired",
+          "retiredLine": "This ad was retired: the client no longer sees it, and it does not count.",
+          "hookChanged": "The hook words changed after this was sent.",
+          "newer": "A newer version exists than the one the client has (V{n}).",
+          "sendAgain": "Send again",
+          "withdraw": "Withdraw",
+          "withdrawTitle": "Withdraw this batch?",
+          "withdrawBody": "The brand will no longer see these ads. You can send them again in a new batch.",
+          "staffLine": "Only an admin or a manager can change this batch."
+        },
+        "feedback": {
+          "title": "The brand's feedback",
+          "empty": "The brand has not sent feedback yet.",
+          "sending": "Sending {n}",
+          "by": "Sent by {who} · {when}",
+          "counts": "{approved} approved · {changes} changes asked · {comments} comments",
+          "forwarded": "Sent to the editor {when} by {who}",
+          "decidedBy": "{who} · {when}",
+          "conversation": "Client conversation ({count})",
+          "internal": "Internal conversation",
+          "noComments": "No comments on this ad.",
+          "client": "Client",
+          "agency": "Agency",
+          "removed": "This comment was removed.",
+          "reply": "Reply to the brand",
+          "replySend": "Reply",
+          "editorNote": "Note for the editor (optional)",
+          "forward": "Send to editor",
+          "forwardHint": "The editor gets the ads the brand asked changes on, with their comments. Add a note to any of them if you like.",
+          "forwardSend": "Send to editor"
+        },
+        "library": {
+          "title": "Ad library",
+          "sub": "Every ad the brand approved, ready to hand to their media team.",
+          "wave": "Wave",
+          "allWaves": "All waves",
+          "empty": "The brand has not approved any ad yet.",
+          "count": "{count} approved ad | {count} approved ads",
+          "play": "Play {ad}",
+          "download": "Download {ad}",
+          "label": "{ad} · V{n}",
+          "tab": "Ad library",
+          "tabBrand": "Brand"
+        },
+        "editor": {
+          "title": "From the client"
+        },
+        "errors": {
+          "empty": "Pick at least one creator.",
+          "noPeople": "Nobody at the brand has access to the portal yet. Invite someone first.",
+          "jobInLiveBatch": "A creator's ads are already with the client in another batch.",
+          "nameTaken": "Another batch of this wave has this name.",
+          "jobNotApproved": "Every ad of a creator must be approved first.",
+          "submitted": "The brand already sent feedback on this batch, so it can no longer be withdrawn.",
+          "withdrawn": "This batch was withdrawn.",
+          "nothingNew": "No ad has a newer approved version than the one the client has.",
+          "awaitingClient": "The brand has not sent feedback on the current sending yet.",
+          "forwarded": "This feedback was already sent to the editor.",
+          "submissionStale": "The batch was sent again after this feedback. Use the newest feedback.",
+          "nothingToSend": "There is nothing to send to the editor.",
+          "roundOpen": "This creator's ads are already in a revision round.",
+          "notClient": "You can only reply to the brand's own comments."
         }
       }
     }

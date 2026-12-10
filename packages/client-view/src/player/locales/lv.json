@@ -10,7 +10,8 @@
     "pause": "Pauze",
     "play": "Atskaņot",
     "scrub": "Pozīcija video",
-    "speed": "Ātrums {speed}×"
+    "speed": "Ātrums {speed}×",
+    "cannotPlayNoDownload": "Šis pārlūks nevar atskaņot klipu. Izmēģini Chrome, Edge vai Safari vai palūdz aģentūrai kopiju."
   },
   "comments": {
     "all": "Komentāri",

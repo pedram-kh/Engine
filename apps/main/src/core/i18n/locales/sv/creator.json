@@ -813,7 +813,8 @@
           },
           "errors": {
             "type": "Den filtypen accepteras inte. Använd JPG, PNG, HEIC, M4A, MP3, WAV, MP4 eller MOV."
-          }
+          },
+          "noteClosed": "Din anteckning"
         },
         "laneVideo": "Video",
         "laneVoice": "Röst",

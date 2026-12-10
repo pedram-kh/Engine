@@ -155,6 +155,8 @@ export interface UserAttributes {
     handoff?: boolean
     /** PL-7.1: agency side only (admin, manager, staff, editor); true while editing_enabled AND handoff (and its flags) are on. */
     editing?: boolean
+    /** PL-8: agency side only; true while client_ad_review_enabled (and everything it needs) is on. UI gate only. */
+    client_ad_review?: boolean
   }
 }
 

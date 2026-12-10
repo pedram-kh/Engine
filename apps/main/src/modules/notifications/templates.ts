@@ -96,6 +96,8 @@ export type RouteIdKey =
   | 'wave_ulid'
   /** PL-7.3 walk C10 (tech-debt 158): an editing job. */
   | 'job_ulid'
+  /** PL-8 Session B (2f): a client batch (the Part 2 bells carry it as `batch`). */
+  | 'batch'
 
 /** A named route with its params from the id keys (the `route` destination's shape, reused by `bySide`). */
 export interface RouteDestination {
@@ -260,6 +262,12 @@ const TO_WAVE_EDITING: RouteDestination = {
   kind: 'route',
   name: 'waves.editing',
   params: { ulid: 'brand_ulid', waveUlid: 'wave_ulid' },
+}
+// PL-8 Session B (2f): one client batch (its state and the brand's feedback).
+const TO_CLIENT_BATCH: RouteDestination = {
+  kind: 'route',
+  name: 'waves.client-batch',
+  params: { ulid: 'brand_ulid', waveUlid: 'wave_ulid', batchUlid: 'batch' },
 }
 const TO_JOB_REVIEW: RouteDestination = {
   kind: 'route',
@@ -691,17 +699,18 @@ const LIVE_TYPES: Partial<Record<NotificationType, LiveNotificationType>> = {
     preference: null,
   },
   // PL-8 Stage 1 Part 2: the brand submitted its feedback on a batch of ads; a batch sent to the client could not move a creator card
-  // (it was not in Edits). Agency team only (never an editor). Both open the wave's strategy page, where the batch and the board are.
+  // (it was not in Edits). Agency team only (never an editor). Session B (2f): both open the batch's page (the feedback, and the batch whose
+  // card could not move); the strategy page showed neither.
   'client_ad_batch.submitted': {
     templateKey: 'notifications.types.client_ad_batch_submitted',
     recipient: 'agency',
-    destination: TO_WAVE_STRATEGY,
+    destination: TO_CLIENT_BATCH,
     preference: null,
   },
   'client_ad_batch.card_not_moved': {
     templateKey: 'notifications.types.client_ad_batch_card_not_moved',
     recipient: 'agency',
-    destination: TO_WAVE_STRATEGY,
+    destination: TO_CLIENT_BATCH,
     preference: null,
   },
 }

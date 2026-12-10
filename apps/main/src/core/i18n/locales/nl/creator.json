@@ -813,7 +813,8 @@
           },
           "errors": {
             "type": "Dat soort bestand wordt niet geaccepteerd. Gebruik JPG, PNG, HEIC, M4A, MP3, WAV, MP4 of MOV."
-          }
+          },
+          "noteClosed": "Jouw notitie"
         },
         "laneVideo": "Video",
         "laneVoice": "Stem",

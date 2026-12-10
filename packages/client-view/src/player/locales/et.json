@@ -10,7 +10,8 @@
     "pause": "Paus",
     "play": "Esita",
     "scrub": "Asukoht videos",
-    "speed": "Kiirus {speed}×"
+    "speed": "Kiirus {speed}×",
+    "cannotPlayNoDownload": "See brauser ei saa klippi esitada. Proovi Chrome’i, Edge’i või Safarit või küsi agentuurilt koopiat."
   },
   "comments": {
     "all": "Kommentaarid",

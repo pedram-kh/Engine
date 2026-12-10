@@ -15,6 +15,7 @@ import BrandClientFilesPanel from '../components/BrandClientFilesPanel.vue'
 import BrandQuestionnairePanel from '../components/BrandQuestionnairePanel.vue'
 import BrandWavesPanel from '../components/BrandWavesPanel.vue'
 import BrandEditingKit from '@/modules/editing/components/BrandEditingKit.vue'
+import BrandAdLibrary from '@/modules/editing/components/BrandAdLibrary.vue'
 
 const { t, locale } = useI18n()
 const route = useRoute()
@@ -64,6 +65,21 @@ const editingKitPanels = computed(() =>
   authStore.user?.attributes.features?.editing === true ? ['editing-kit'] : [],
 )
 const canDeletePeople = computed(() => agencyStore.currentRole === 'agency_admin')
+// PL-8 Session B (2d): the "Brand" and "Ad library" tabs, only while `features.client_ad_review` is on. Zero-or-one lists again: with the
+// flag off there is no tab bar, the brand's details are drawn exactly as before, and no `ad-library` request is made.
+const libraryOn = computed(() => authStore.user?.attributes.features?.client_ad_review === true)
+const libraryTabs = computed(() => (libraryOn.value ? ['tabs'] : []))
+const tab = ref<'brand' | 'library'>(
+  libraryOn.value && route.query.tab === 'library' ? 'library' : 'brand',
+)
+const libraryPanels = computed(() =>
+  libraryOn.value && tab.value === 'library' && brand.value !== null && agencyStore.currentAgencyId
+    ? ['library']
+    : [],
+)
+const canDownloadAds = computed(
+  () => agencyStore.currentRole === 'agency_admin' || agencyStore.currentRole === 'agency_manager',
+)
 
 const brand = ref<BrandResource | null>(null)
 const loading = ref(true)
@@ -160,6 +176,22 @@ onMounted(loadBrand)
       </template>
     </AgencyPageHeader>
 
+    <v-tabs
+      v-for="b in libraryTabs"
+      :key="b"
+      v-model="tab"
+      density="compact"
+      class="mb-4"
+      data-test="brand-detail-tabs"
+    >
+      <v-tab value="brand" class="text-none" data-test="brand-detail-tab-brand">{{
+        t('app.editing.client.library.tabBrand')
+      }}</v-tab>
+      <v-tab value="library" class="text-none" data-test="brand-detail-tab-library">{{
+        t('app.editing.client.library.tab')
+      }}</v-tab>
+    </v-tabs>
+
     <!-- Loading skeleton -->
     <v-skeleton-loader v-if="loading" type="article" data-test="brand-detail-skeleton" />
 
@@ -169,7 +201,11 @@ onMounted(loadBrand)
     </v-alert>
 
     <!-- Brand details -->
-    <div v-else-if="brand" class="agency-detail" :class="{ 'agency-detail--with-side': wavesOn }">
+    <div
+      v-else-if="brand && tab === 'brand'"
+      class="agency-detail"
+      :class="{ 'agency-detail--with-side': wavesOn }"
+    >
       <div class="agency-detail__main">
         <!--
           The create flow uploads the logo AFTER the brand row exists (D7), so a
@@ -283,6 +319,14 @@ onMounted(loadBrand)
         />
       </div>
     </div>
+
+    <BrandAdLibrary
+      v-for="p in libraryPanels"
+      :key="p"
+      :agency-id="agencyStore.currentAgencyId ?? ''"
+      :brand-id="ulid"
+      :can-download="canDownloadAds"
+    />
 
     <!-- Archive dialog -->
     <v-dialog v-model="archiveDialog" max-width="440" data-test="brand-detail-archive-dialog">

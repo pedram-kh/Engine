@@ -125,6 +125,9 @@ export function reviewLineParts(
   round: number | undefined,
 ): Array<{ key: string; values: Record<string, number> }> {
   const out: Array<{ key: string; values: Record<string, number> }> = []
+  // R.5.18: a job with a round and nothing sent back any more was resubmitted: "Round 1 · resubmitted", never "0 sent back · Round 1".
+  if (round !== undefined && round > 0 && counts !== undefined && counts.changes_requested === 0)
+    return [{ key: 'app.editing.revisions.roundResubmitted', values: { n: round } }]
   if (counts !== undefined && (counts.approved > 0 || counts.changes_requested > 0))
     out.push({
       key: 'app.editing.deliverables.reviewCounts',

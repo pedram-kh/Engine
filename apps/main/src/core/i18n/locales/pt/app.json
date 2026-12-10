@@ -3729,7 +3729,8 @@
         "commentsOn": "Os comentários são da V{v}, a versão devolvida. Muda para ela para os ver na imagem.",
         "approvedLocked": "Aprovado. Este anúncio está bloqueado: sem nova versão.",
         "noteFrom": "Nota de {name}",
-        "replyClosed": "As respostas fecham quando é carregada uma nova versão."
+        "replyClosed": "As respostas fecham quando é carregada uma nova versão.",
+        "roundResubmitted": "Ronda {n} · reenviado"
       },
       "board": {
         "chip": {
@@ -3737,6 +3738,120 @@
           "changes_requested": "Anúncios: alterações pedidas",
           "partly": "Anúncios: {approved} de {total} aprovados",
           "approved": "Anúncios: aprovados"
+        }
+      },
+      "client": {
+        "cancel": "Cancelar",
+        "close": "Fechar",
+        "formerClient": "um antigo contacto do cliente",
+        "send": {
+          "open": "Enviar ao cliente",
+          "staffLine": "Só um admin ou um manager pode enviar anúncios ao cliente.",
+          "title": "Enviar ao cliente",
+          "sub": "As pessoas da marca no portal veem estes anúncios num lote, agrupados por criador, e enviam todo o feedback de uma vez.",
+          "name": "Nome do lote",
+          "namePlaceholder": "Lote de outubro",
+          "creators": "Criadores",
+          "noCreators": "Nenhum criador desta vaga tem anúncios ainda.",
+          "adCount": "{count} anúncio | {count} anúncios",
+          "inBatch": "Já está com o cliente em «{batch}».",
+          "notApproved": "Nem todos os anúncios deste criador estão aprovados.",
+          "downloads": "Permitir transferir anúncios aprovados",
+          "downloadsHint": "A marca pode transferir um anúncio depois de o aprovar.",
+          "note": "Mensagem (opcional)",
+          "noteHint": "Mostrada no topo do lote no portal. Nunca enviada por e-mail.",
+          "summary": "Será enviado {count} anúncio | Serão enviados {count} anúncios",
+          "send": "Enviar"
+        },
+        "rail": {
+          "title": "Lotes do cliente",
+          "empty": "Ainda nada foi enviado ao cliente.",
+          "counts": "{total} anúncios · {approved} aprovados · {changes} com alterações pedidas",
+          "newer": "{count} anúncio tem uma versão mais recente | {count} anúncios têm uma versão mais recente"
+        },
+        "status": {
+          "with_client": "Com o cliente · envio {n}",
+          "feedback": "Feedback recebido",
+          "sent_to_editor": "Enviado ao editor",
+          "approved": "Aprovado pelo cliente",
+          "withdrawn": "Retirado"
+        },
+        "decision": {
+          "approved": "Aprovado",
+          "changes_requested": "Alterações pedidas",
+          "none": "Por decidir"
+        },
+        "batch": {
+          "title": "Lote do cliente",
+          "sub": "O que a marca tem e o que disse.",
+          "back": "Voltar aos entregáveis",
+          "sentLine": "Enviado {when} por {who}",
+          "withdrawnLine": "Retirado {when} por {who}",
+          "note": "Mensagem para a marca",
+          "empty": "Este lote não tem anúncios.",
+          "version": "V{n}",
+          "retired": "Descartado",
+          "retiredLine": "Este anúncio foi descartado: o cliente já não o vê e não conta.",
+          "hookChanged": "O texto do gancho mudou depois do envio.",
+          "newer": "Existe uma versão mais recente do que a do cliente (V{n}).",
+          "sendAgain": "Enviar de novo",
+          "withdraw": "Retirar",
+          "withdrawTitle": "Retirar este lote?",
+          "withdrawBody": "A marca deixará de ver estes anúncios. Pode enviá-los de novo num novo lote.",
+          "staffLine": "Só um admin ou um manager pode alterar este lote."
+        },
+        "feedback": {
+          "title": "Feedback da marca",
+          "empty": "A marca ainda não enviou feedback.",
+          "sending": "Envio {n}",
+          "by": "Enviado por {who} · {when}",
+          "counts": "{approved} aprovados · {changes} com alterações pedidas · {comments} comentários",
+          "forwarded": "Enviado ao editor {when} por {who}",
+          "decidedBy": "{who} · {when}",
+          "conversation": "Conversa com o cliente ({count})",
+          "internal": "Conversa interna",
+          "noComments": "Sem comentários neste anúncio.",
+          "client": "Cliente",
+          "agency": "Agência",
+          "removed": "Este comentário foi removido.",
+          "reply": "Responder à marca",
+          "replySend": "Responder",
+          "editorNote": "Nota para o editor (opcional)",
+          "forward": "Enviar ao editor",
+          "forwardHint": "O editor recebe os anúncios em que a marca pediu alterações, com os comentários. Adicione uma nota se quiser.",
+          "forwardSend": "Enviar ao editor"
+        },
+        "library": {
+          "title": "Biblioteca de anúncios",
+          "sub": "Cada anúncio aprovado pela marca, pronto para a sua equipa de media.",
+          "wave": "Vaga",
+          "allWaves": "Todas as vagas",
+          "empty": "A marca ainda não aprovou nenhum anúncio.",
+          "count": "{count} anúncio aprovado | {count} anúncios aprovados",
+          "play": "Reproduzir {ad}",
+          "download": "Transferir {ad}",
+          "label": "{ad} · V{n}",
+          "tab": "Biblioteca de anúncios",
+          "tabBrand": "Marca"
+        },
+        "editor": {
+          "title": "Do cliente"
+        },
+        "errors": {
+          "empty": "Escolha pelo menos um criador.",
+          "noPeople": "Ninguém da marca tem ainda acesso ao portal. Convide alguém primeiro.",
+          "jobInLiveBatch": "Os anúncios de um criador já estão com o cliente noutro lote.",
+          "nameTaken": "Outro lote desta vaga tem este nome.",
+          "jobNotApproved": "Todos os anúncios de um criador têm de ser aprovados primeiro.",
+          "submitted": "A marca já enviou feedback sobre este lote, por isso já não pode ser retirado.",
+          "withdrawn": "Este lote foi retirado.",
+          "nothingNew": "Nenhum anúncio tem uma versão aprovada mais recente do que a do cliente.",
+          "awaitingClient": "A marca ainda não enviou feedback sobre o envio atual.",
+          "forwarded": "Este feedback já foi enviado ao editor.",
+          "submissionStale": "O lote foi enviado de novo depois deste feedback. Use o feedback mais recente.",
+          "nothingToSend": "Não há nada para enviar ao editor.",
+          "roundOpen": "Os anúncios deste criador já estão numa ronda de revisão.",
+          "notClient": "Só pode responder aos comentários da própria marca."
         }
       }
     }

@@ -813,7 +813,8 @@
           },
           "errors": {
             "type": "Šio tipo failas nepriimamas. Naudok JPG, PNG, HEIC, M4A, MP3, WAV, MP4 arba MOV."
-          }
+          },
+          "noteClosed": "Jūsų pastaba"
         },
         "laneVideo": "Vaizdo įrašas",
         "laneVoice": "Balsas",

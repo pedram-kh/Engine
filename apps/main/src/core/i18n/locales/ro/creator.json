@@ -813,7 +813,8 @@
           },
           "errors": {
             "type": "Acest tip de fișier nu este acceptat. Folosește JPG, PNG, HEIC, M4A, MP3, WAV, MP4 sau MOV."
-          }
+          },
+          "noteClosed": "Nota ta"
         },
         "laneVideo": "Video",
         "laneVoice": "Voce",

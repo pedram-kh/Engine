@@ -34,6 +34,7 @@ const ROUTE_ID_KEYS: readonly RouteIdKey[] = [
   'brand_ulid',
   'wave_ulid',
   'job_ulid',
+  'batch',
 ]
 
 export function isUlid(value: unknown): value is string {

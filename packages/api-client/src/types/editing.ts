@@ -556,6 +556,20 @@ export interface EditingRevisionAd {
   decided_at: string | null
   /** The comments of the version that was sent back, with the editor's ticks. */
   comments: EditingComment[]
+  /**
+   * PL-8 Part 2: the brand's comments the agency sent with this round, only while client ad review is on (absent otherwise). Labelled
+   * "Client": no name, no id of a person or a submission, no replies of the client conversation.
+   */
+  client_comments?: EditingRevisionClientComment[]
+}
+
+export interface EditingRevisionClientComment {
+  id: string
+  at_ms: number | null
+  body: string | null
+  drawing: EditingDrawing | null
+  author: { label: 'Client' }
+  version: { id: string | null; number: number | null }
 }
 
 export interface EditingRevisions {

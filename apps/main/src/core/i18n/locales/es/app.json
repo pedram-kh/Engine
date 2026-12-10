@@ -3729,7 +3729,8 @@
         "commentsOn": "Los comentarios son de la V{v}, la versión devuelta. Cambia a ella para verlos en la imagen.",
         "approvedLocked": "Aprobado. Este anuncio está bloqueado: sin nueva versión.",
         "noteFrom": "Nota de {name}",
-        "replyClosed": "Las respuestas se cierran cuando se sube una nueva versión."
+        "replyClosed": "Las respuestas se cierran cuando se sube una nueva versión.",
+        "roundResubmitted": "Ronda {n} · reenviado"
       },
       "board": {
         "chip": {
@@ -3737,6 +3738,120 @@
           "changes_requested": "Anuncios: cambios pedidos",
           "partly": "Anuncios: {approved} de {total} aprobados",
           "approved": "Anuncios: aprobados"
+        }
+      },
+      "client": {
+        "cancel": "Cancelar",
+        "close": "Cerrar",
+        "formerClient": "un antiguo contacto del cliente",
+        "send": {
+          "open": "Enviar al cliente",
+          "staffLine": "Solo un admin o un manager puede enviar anuncios al cliente.",
+          "title": "Enviar al cliente",
+          "sub": "Las personas de la marca en el portal ven estos anuncios en un lote, agrupados por creador, y envían todos sus comentarios de una vez.",
+          "name": "Nombre del lote",
+          "namePlaceholder": "Lote de octubre",
+          "creators": "Creadores",
+          "noCreators": "Ningún creador de esta ola tiene anuncios todavía.",
+          "adCount": "{count} anuncio | {count} anuncios",
+          "inBatch": "Ya está con el cliente en «{batch}».",
+          "notApproved": "No todos los anuncios de este creador están aprobados.",
+          "downloads": "Permitir descargar los anuncios aprobados",
+          "downloadsHint": "La marca puede descargar un anuncio cuando lo haya aprobado.",
+          "note": "Mensaje (opcional)",
+          "noteHint": "Se muestra arriba del lote en el portal. Nunca se envía por correo.",
+          "summary": "Se enviará {count} anuncio | Se enviarán {count} anuncios",
+          "send": "Enviar"
+        },
+        "rail": {
+          "title": "Lotes del cliente",
+          "empty": "Aún no se ha enviado nada al cliente.",
+          "counts": "{total} anuncios · {approved} aprobados · {changes} con cambios pedidos",
+          "newer": "{count} anuncio tiene una versión más nueva | {count} anuncios tienen una versión más nueva"
+        },
+        "status": {
+          "with_client": "Con el cliente · envío {n}",
+          "feedback": "Comentarios recibidos",
+          "sent_to_editor": "Enviado al editor",
+          "approved": "Aprobado por el cliente",
+          "withdrawn": "Retirado"
+        },
+        "decision": {
+          "approved": "Aprobado",
+          "changes_requested": "Cambios pedidos",
+          "none": "Sin decidir"
+        },
+        "batch": {
+          "title": "Lote del cliente",
+          "sub": "Lo que tiene la marca y lo que ha dicho.",
+          "back": "Volver a los entregables",
+          "sentLine": "Enviado {when} por {who}",
+          "withdrawnLine": "Retirado {when} por {who}",
+          "note": "Mensaje a la marca",
+          "empty": "Este lote no tiene anuncios.",
+          "version": "V{n}",
+          "retired": "Descartado",
+          "retiredLine": "Este anuncio se descartó: el cliente ya no lo ve y no cuenta.",
+          "hookChanged": "El texto del gancho cambió después del envío.",
+          "newer": "Hay una versión más nueva que la que tiene el cliente (V{n}).",
+          "sendAgain": "Enviar de nuevo",
+          "withdraw": "Retirar",
+          "withdrawTitle": "¿Retirar este lote?",
+          "withdrawBody": "La marca dejará de ver estos anuncios. Puedes volver a enviarlos en un lote nuevo.",
+          "staffLine": "Solo un admin o un manager puede cambiar este lote."
+        },
+        "feedback": {
+          "title": "Comentarios de la marca",
+          "empty": "La marca aún no ha enviado comentarios.",
+          "sending": "Envío {n}",
+          "by": "Enviado por {who} · {when}",
+          "counts": "{approved} aprobados · {changes} con cambios pedidos · {comments} comentarios",
+          "forwarded": "Enviado al editor {when} por {who}",
+          "decidedBy": "{who} · {when}",
+          "conversation": "Conversación con el cliente ({count})",
+          "internal": "Conversación interna",
+          "noComments": "No hay comentarios en este anuncio.",
+          "client": "Cliente",
+          "agency": "Agencia",
+          "removed": "Este comentario se eliminó.",
+          "reply": "Responder a la marca",
+          "replySend": "Responder",
+          "editorNote": "Nota para el editor (opcional)",
+          "forward": "Enviar al editor",
+          "forwardHint": "El editor recibe los anuncios en los que la marca pidió cambios, con sus comentarios. Añade una nota a cualquiera si quieres.",
+          "forwardSend": "Enviar al editor"
+        },
+        "library": {
+          "title": "Biblioteca de anuncios",
+          "sub": "Cada anuncio aprobado por la marca, listo para su equipo de medios.",
+          "wave": "Ola",
+          "allWaves": "Todas las olas",
+          "empty": "La marca aún no ha aprobado ningún anuncio.",
+          "count": "{count} anuncio aprobado | {count} anuncios aprobados",
+          "play": "Reproducir {ad}",
+          "download": "Descargar {ad}",
+          "label": "{ad} · V{n}",
+          "tab": "Biblioteca de anuncios",
+          "tabBrand": "Marca"
+        },
+        "editor": {
+          "title": "Del cliente"
+        },
+        "errors": {
+          "empty": "Elige al menos un creador.",
+          "noPeople": "Nadie de la marca tiene acceso al portal todavía. Invita a alguien primero.",
+          "jobInLiveBatch": "Los anuncios de un creador ya están con el cliente en otro lote.",
+          "nameTaken": "Otro lote de esta ola tiene este nombre.",
+          "jobNotApproved": "Todos los anuncios de un creador deben estar aprobados primero.",
+          "submitted": "La marca ya envió comentarios sobre este lote, así que ya no se puede retirar.",
+          "withdrawn": "Este lote se retiró.",
+          "nothingNew": "Ningún anuncio tiene una versión aprobada más nueva que la del cliente.",
+          "awaitingClient": "La marca aún no ha enviado comentarios sobre el envío actual.",
+          "forwarded": "Estos comentarios ya se enviaron al editor.",
+          "submissionStale": "El lote se volvió a enviar después de estos comentarios. Usa los más recientes.",
+          "nothingToSend": "No hay nada que enviar al editor.",
+          "roundOpen": "Los anuncios de este creador ya están en una ronda de revisión.",
+          "notClient": "Solo puedes responder a los comentarios de la propia marca."
         }
       }
     }

@@ -43,6 +43,21 @@ export const EDITING_ERROR_KEYS: Readonly<Record<string, string>> = {
   'editing.replies_closed': 'app.editing.errors.repliesClosed',
   'editing.reply_not_allowed': 'app.editing.errors.replyNotAllowed',
   'editing.invalid': 'app.editing.errors.invalid',
+  // PL-8 Session B — client batches, the brand's feedback, Send to editor, Send again.
+  'batch.empty': 'app.editing.client.errors.empty',
+  'batch.no_people': 'app.editing.client.errors.noPeople',
+  'batch.job_in_live_batch': 'app.editing.client.errors.jobInLiveBatch',
+  'batch.name_taken': 'app.editing.client.errors.nameTaken',
+  'batch.job_not_approved': 'app.editing.client.errors.jobNotApproved',
+  'batch.submitted': 'app.editing.client.errors.submitted',
+  'batch.withdrawn': 'app.editing.client.errors.withdrawn',
+  'batch.nothing_new': 'app.editing.client.errors.nothingNew',
+  'batch.awaiting_client': 'app.editing.client.errors.awaitingClient',
+  'submission.forwarded': 'app.editing.client.errors.forwarded',
+  'submission.stale': 'app.editing.client.errors.submissionStale',
+  'submission.nothing_to_send': 'app.editing.client.errors.nothingToSend',
+  'job.round_open': 'app.editing.client.errors.roundOpen',
+  'comment.not_client': 'app.editing.client.errors.notClient',
   not_found: 'app.editing.errors.notFound',
 }
 

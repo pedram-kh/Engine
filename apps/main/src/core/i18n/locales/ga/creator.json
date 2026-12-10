@@ -813,7 +813,8 @@
           },
           "errors": {
             "type": "Ní ghlactar leis an gcineál comhaid sin. Úsáid JPG, PNG, HEIC, M4A, MP3, WAV, MP4 nó MOV."
-          }
+          },
+          "noteClosed": "Do nóta"
         },
         "laneVideo": "Físeán",
         "laneVoice": "Guth",

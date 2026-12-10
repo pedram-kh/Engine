@@ -3729,7 +3729,8 @@
         "commentsOn": "Baineann na tráchtanna le V{v}, an leagan a seoladh ar ais. Athraigh chuige chun iad a fheiceáil ar an bpictiúr.",
         "approvedLocked": "Ceadaithe. Tá an fógra seo faoi ghlas: gan leagan nua.",
         "noteFrom": "Nóta ó {name}",
-        "replyClosed": "Dúntar freagraí nuair a uaslódáiltear leagan nua."
+        "replyClosed": "Dúntar freagraí nuair a uaslódáiltear leagan nua.",
+        "roundResubmitted": "Babhta {n} · athsheolta"
       },
       "board": {
         "chip": {
@@ -3737,6 +3738,120 @@
           "changes_requested": "Fógraí: athruithe iarrtha",
           "partly": "Fógraí: {approved} as {total} ceadaithe",
           "approved": "Fógraí: ceadaithe"
+        }
+      },
+      "client": {
+        "cancel": "Cealaigh",
+        "close": "Dún",
+        "formerClient": "iar-theagmhálaí cliaint",
+        "send": {
+          "open": "Seol chuig an gcliant",
+          "staffLine": "Ní féidir ach le riarthóir nó bainisteoir fógraí a sheoladh chuig an gcliant.",
+          "title": "Seol chuig an gcliant",
+          "sub": "Feiceann daoine an bhranda sa tairseach na fógraí seo i mbaisc amháin, grúpáilte de réir cruthaitheora, agus seolann siad a n-aiseolas ar fad le chéile.",
+          "name": "Ainm na baisce",
+          "namePlaceholder": "Baisc Dheireadh Fómhair",
+          "creators": "Cruthaitheoirí",
+          "noCreators": "Níl fógraí ag aon chruthaitheoir sa tonn seo fós.",
+          "adCount": "{count} fógra | fógraí: {count}",
+          "inBatch": "Leis an gcliant cheana sa bhaisc “{batch}”.",
+          "notApproved": "Níl gach fógra ón gcruthaitheoir seo faofa fós.",
+          "downloads": "Ceadaigh fógraí faofa a íoslódáil",
+          "downloadsHint": "Is féidir leis an mbranda fógra a íoslódáil nuair a cheadaíonn sé é.",
+          "note": "Teachtaireacht (roghnach)",
+          "noteHint": "Taispeántar í ag barr na baisce sa tairseach. Ní sheoltar riamh í trí ríomhphost.",
+          "summary": "Seolfar {count} fógra | Fógraí le seoladh: {count}",
+          "send": "Seol"
+        },
+        "rail": {
+          "title": "Baisceanna cliaint",
+          "empty": "Níor seoladh aon rud chuig an gcliant fós.",
+          "counts": "Fógraí: {total} · faofa: {approved} · athruithe iarrtha: {changes}",
+          "newer": "Tá leagan níos nuaí ag {count} fógra | Fógraí le leagan níos nuaí: {count}"
+        },
+        "status": {
+          "with_client": "Leis an gcliant · seoladh {n}",
+          "feedback": "Aiseolas faighte",
+          "sent_to_editor": "Seolta chuig an eagarthóir",
+          "approved": "Faofa ag an gcliant",
+          "withdrawn": "Tarraingthe siar"
+        },
+        "decision": {
+          "approved": "Faofa",
+          "changes_requested": "Athruithe iarrtha",
+          "none": "Gan chinneadh"
+        },
+        "batch": {
+          "title": "Baisc cliaint",
+          "sub": "Cad atá ag an mbranda, agus cad a dúirt siad.",
+          "back": "Ar ais chuig na seachadáin",
+          "sentLine": "Seolta {when} ag {who}",
+          "withdrawnLine": "Tarraingthe siar {when} ag {who}",
+          "note": "Teachtaireacht chuig an mbranda",
+          "empty": "Níl aon fhógra sa bhaisc seo.",
+          "version": "V{n}",
+          "retired": "Scortha",
+          "retiredLine": "Scoreadh an fógra seo: ní fheiceann an cliant é a thuilleadh, agus ní áirítear é.",
+          "hookChanged": "D’athraigh focail an duáin tar éis é seo a sheoladh.",
+          "newer": "Tá leagan níos nuaí ann ná an ceann atá ag an gcliant (V{n}).",
+          "sendAgain": "Seol arís",
+          "withdraw": "Tarraing siar",
+          "withdrawTitle": "An bhfuil tú chun an bhaisc seo a tharraingt siar?",
+          "withdrawBody": "Ní fheicfidh an branda na fógraí seo a thuilleadh. Is féidir iad a sheoladh arís i mbaisc nua.",
+          "staffLine": "Ní féidir ach le riarthóir nó bainisteoir an bhaisc seo a athrú."
+        },
+        "feedback": {
+          "title": "Aiseolas an bhranda",
+          "empty": "Níor sheol an branda aiseolas fós.",
+          "sending": "Seoladh {n}",
+          "by": "Seolta ag {who} · {when}",
+          "counts": "Faofa: {approved} · athruithe iarrtha: {changes} · tráchtanna: {comments}",
+          "forwarded": "Seolta chuig an eagarthóir {when} ag {who}",
+          "decidedBy": "{who} · {when}",
+          "conversation": "Comhrá leis an gcliant ({count})",
+          "internal": "Comhrá inmheánach",
+          "noComments": "Níl aon trácht ar an bhfógra seo.",
+          "client": "Cliant",
+          "agency": "Gníomhaireacht",
+          "removed": "Baineadh an trácht seo.",
+          "reply": "Freagair an branda",
+          "replySend": "Freagair",
+          "editorNote": "Nóta don eagarthóir (roghnach)",
+          "forward": "Seol chuig an eagarthóir",
+          "forwardHint": "Faigheann an t-eagarthóir na fógraí ar iarr an branda athruithe orthu, lena dtráchtanna. Cuir nóta leo más mian leat.",
+          "forwardSend": "Seol chuig an eagarthóir"
+        },
+        "library": {
+          "title": "Leabharlann fógraí",
+          "sub": "Gach fógra a cheadaigh an branda, réidh dá bhfoireann meán.",
+          "wave": "Tonn",
+          "allWaves": "Gach tonn",
+          "empty": "Níor cheadaigh an branda aon fhógra fós.",
+          "count": "{count} fógra faofa | Fógraí faofa: {count}",
+          "play": "Seinn {ad}",
+          "download": "Íoslódáil {ad}",
+          "label": "{ad} · V{n}",
+          "tab": "Leabharlann fógraí",
+          "tabBrand": "Branda"
+        },
+        "editor": {
+          "title": "Ón gcliant"
+        },
+        "errors": {
+          "empty": "Roghnaigh cruthaitheoir amháin ar a laghad.",
+          "noPeople": "Níl rochtain ar an tairseach ag aon duine ag an mbranda fós. Tabhair cuireadh do dhuine ar dtús.",
+          "jobInLiveBatch": "Tá fógraí cruthaitheora leis an gcliant cheana i mbaisc eile.",
+          "nameTaken": "Tá an t-ainm seo ar bhaisc eile sa tonn seo.",
+          "jobNotApproved": "Caithfear gach fógra de chuid cruthaitheora a cheadú ar dtús.",
+          "submitted": "Sheol an branda aiseolas ar an mbaisc seo cheana, mar sin ní féidir í a tharraingt siar.",
+          "withdrawn": "Tarraingíodh an bhaisc seo siar.",
+          "nothingNew": "Níl leagan faofa níos nuaí ag aon fhógra ná an ceann atá ag an gcliant.",
+          "awaitingClient": "Níor sheol an branda aiseolas ar an seoladh reatha fós.",
+          "forwarded": "Seoladh an t-aiseolas seo chuig an eagarthóir cheana.",
+          "submissionStale": "Seoladh an bhaisc arís tar éis an aiseolais seo. Úsáid an t-aiseolas is nuaí.",
+          "nothingToSend": "Níl aon rud le seoladh chuig an eagarthóir.",
+          "roundOpen": "Tá fógraí an chruthaitheora seo i mbabhta athbhreithnithe cheana.",
+          "notClient": "Ní féidir leat freagra a thabhairt ach ar thráchtanna an bhranda féin."
         }
       }
     }

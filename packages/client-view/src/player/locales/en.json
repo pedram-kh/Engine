@@ -10,7 +10,8 @@
     "pause": "Pause",
     "play": "Play",
     "scrub": "Position in the video",
-    "speed": "Speed {speed}×"
+    "speed": "Speed {speed}×",
+    "cannotPlayNoDownload": "This browser can't play this clip. Try Chrome, Edge or Safari, or ask your agency for a copy."
   },
   "comments": {
     "all": "Comments",

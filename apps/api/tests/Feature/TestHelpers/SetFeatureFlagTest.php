@@ -6,6 +6,7 @@ use App\Modules\Agencies\Features\MemberRemovalEnabled;
 use App\Modules\Creators\Features\AssignmentOfferEditEnabled;
 use App\Modules\Creators\Features\CampaignBrandExclusivityEnabled;
 use App\Modules\Creators\Features\CampaignRegionRestrictionEnabled;
+use App\Modules\Editing\Features\ClientAdReviewEnabled;
 use App\Modules\Editing\Features\EditingEnabled;
 use App\Modules\Identity\Features\AccountDeletionEnabled;
 use App\Modules\Messaging\Features\MessagesV2CreatorInboxEnabled;
@@ -104,6 +105,7 @@ it('allows exactly the flags the E2E legs need (a new entry is a reviewed change
         HandoffEnabled::NAME, // PL-6.1: the hand-off E2E legs arm it (a reviewed entry).
         EditingEnabled::NAME, // PL-7.1: the pl71 E2E legs arm it (a reviewed entry).
         MemberRemovalEnabled::NAME, // PL-7.1 Part R: the admin removal E2E leg arms it (a reviewed entry).
+        ClientAdReviewEnabled::NAME, // PL-8 Session B (R.5.17): the pl8 E2E legs arm it (a reviewed entry).
     ]);
 });
 

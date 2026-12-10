@@ -10,7 +10,8 @@
     "pause": "Pauză",
     "play": "Redă",
     "scrub": "Poziția în video",
-    "speed": "Viteză {speed}×"
+    "speed": "Viteză {speed}×",
+    "cannotPlayNoDownload": "Acest browser nu poate reda clipul. Încearcă Chrome, Edge sau Safari sau cere agenției o copie."
   },
   "comments": {
     "all": "Comentarii",

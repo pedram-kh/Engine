@@ -10,7 +10,8 @@
     "pause": "Pausa",
     "play": "Reproduzir",
     "scrub": "Posição no vídeo",
-    "speed": "Velocidade {speed}×"
+    "speed": "Velocidade {speed}×",
+    "cannotPlayNoDownload": "Este navegador não consegue reproduzir este clip. Experimente o Chrome, o Edge ou o Safari, ou peça uma cópia à sua agência."
   },
   "comments": {
     "all": "Comentários",

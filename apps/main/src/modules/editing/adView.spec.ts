@@ -35,10 +35,32 @@ describe('adView', () => {
       changes_requested: 0,
       approved: 1,
     }
-    const keys = (round: number) => reviewLineParts(counts, round).map((p) => p.key)
+    const open = { ...counts, in_review: 1, changes_requested: 1 }
+    const keys = (round: number) => reviewLineParts(open, round).map((p) => p.key)
     expect(keys(0)).not.toContain('app.editing.revisions.round')
-    expect(keys(1)).toContain('app.editing.revisions.round')
-    expect(reviewLineParts(counts, 1).at(-1)?.values).toEqual({ n: 1 })
+    expect(keys(1)).toEqual([
+      'app.editing.deliverables.reviewCounts',
+      'app.editing.revisions.round',
+    ])
+    expect(reviewLineParts(open, 1).at(-1)?.values).toEqual({ n: 1 })
+  })
+
+  it('R.5.18: a round with nothing sent back any more reads "Round n · resubmitted", with no "0 sent back"', () => {
+    const counts = {
+      total: 3,
+      empty: 0,
+      uploaded: 0,
+      in_review: 2,
+      changes_requested: 0,
+      approved: 1,
+    }
+    expect(reviewLineParts(counts, 1)).toEqual([
+      { key: 'app.editing.revisions.roundResubmitted', values: { n: 1 } },
+    ])
+    // Control: before any round the counts line stays as it was.
+    expect(reviewLineParts(counts, 0).map((p) => p.key)).toEqual([
+      'app.editing.deliverables.reviewCounts',
+    ])
   })
 
   it('formatLength: m:ss, and null when the length is not known', () => {

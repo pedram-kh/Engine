@@ -10,7 +10,8 @@
     "pause": "Pawża",
     "play": "Ħaddem",
     "scrub": "Pożizzjoni fil-vidjo",
-    "speed": "Veloċità {speed}×"
+    "speed": "Veloċità {speed}×",
+    "cannotPlayNoDownload": "Dan il-browser ma jistax iħaddem il-klip. Ipprova Chrome, Edge jew Safari, jew itlob kopja lill-aġenzija tiegħek."
   },
   "comments": {
     "all": "Kummenti",

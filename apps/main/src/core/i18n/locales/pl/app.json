@@ -3729,7 +3729,8 @@
         "commentsOn": "Komentarze dotyczą V{v}, wersji odesłanej. Przełącz się na nią, aby zobaczyć je na obrazie.",
         "approvedLocked": "Zatwierdzona. Ta reklama jest zablokowana: bez nowej wersji.",
         "noteFrom": "Notatka od {name}",
-        "replyClosed": "Odpowiedzi zamykają się po przesłaniu nowej wersji."
+        "replyClosed": "Odpowiedzi zamykają się po przesłaniu nowej wersji.",
+        "roundResubmitted": "Runda {n} · przesłano ponownie"
       },
       "board": {
         "chip": {
@@ -3737,6 +3738,120 @@
           "changes_requested": "Reklamy: poproszono o zmiany",
           "partly": "Reklamy: zatwierdzone {approved} z {total}",
           "approved": "Reklamy: zatwierdzone"
+        }
+      },
+      "client": {
+        "cancel": "Anuluj",
+        "close": "Zamknij",
+        "formerClient": "były kontakt klienta",
+        "send": {
+          "open": "Wyślij do klienta",
+          "staffLine": "Tylko admin lub manager może wysyłać reklamy do klienta.",
+          "title": "Wyślij do klienta",
+          "sub": "Osoby marki w portalu widzą te reklamy w jednej paczce, pogrupowane według twórcy, i wysyłają całą opinię za jednym razem.",
+          "name": "Nazwa paczki",
+          "namePlaceholder": "Paczka październikowa",
+          "creators": "Twórcy",
+          "noCreators": "Żaden twórca z tej fali nie ma jeszcze reklam.",
+          "adCount": "{count} reklama | reklamy: {count}",
+          "inBatch": "Już u klienta w paczce „{batch}”.",
+          "notApproved": "Nie wszystkie reklamy tego twórcy są zatwierdzone.",
+          "downloads": "Zezwól na pobieranie zatwierdzonych reklam",
+          "downloadsHint": "Marka może pobrać reklamę, gdy ją zatwierdzi.",
+          "note": "Wiadomość (opcjonalna)",
+          "noteHint": "Widoczna na górze paczki w portalu. Nigdy nie jest wysyłana e-mailem.",
+          "summary": "Zostanie wysłana {count} reklama | Reklamy do wysłania: {count}",
+          "send": "Wyślij"
+        },
+        "rail": {
+          "title": "Paczki klienta",
+          "empty": "Nic jeszcze nie wysłano do klienta.",
+          "counts": "Reklamy: {total} · zatwierdzone: {approved} · prośby o zmiany: {changes}",
+          "newer": "{count} reklama ma nowszą wersję | Reklamy z nowszą wersją: {count}"
+        },
+        "status": {
+          "with_client": "U klienta · wysyłka {n}",
+          "feedback": "Opinia otrzymana",
+          "sent_to_editor": "Wysłano do montażysty",
+          "approved": "Zatwierdzone przez klienta",
+          "withdrawn": "Wycofane"
+        },
+        "decision": {
+          "approved": "Zatwierdzona",
+          "changes_requested": "Prośba o zmiany",
+          "none": "Bez decyzji"
+        },
+        "batch": {
+          "title": "Paczka klienta",
+          "sub": "Co ma marka i co powiedziała.",
+          "back": "Wróć do materiałów",
+          "sentLine": "Wysłano {when}, wysłał(a) {who}",
+          "withdrawnLine": "Wycofano {when}, wycofał(a) {who}",
+          "note": "Wiadomość do marki",
+          "empty": "Ta paczka nie zawiera reklam.",
+          "version": "V{n}",
+          "retired": "Wycofana z użycia",
+          "retiredLine": "Ta reklama została wycofana z użycia: klient jej już nie widzi i nie jest liczona.",
+          "hookChanged": "Tekst hooka zmienił się po wysłaniu.",
+          "newer": "Istnieje nowsza wersja niż ta u klienta (V{n}).",
+          "sendAgain": "Wyślij ponownie",
+          "withdraw": "Wycofaj",
+          "withdrawTitle": "Wycofać tę paczkę?",
+          "withdrawBody": "Marka nie będzie już widzieć tych reklam. Możesz wysłać je ponownie w nowej paczce.",
+          "staffLine": "Tylko admin lub manager może zmienić tę paczkę."
+        },
+        "feedback": {
+          "title": "Opinia marki",
+          "empty": "Marka nie wysłała jeszcze opinii.",
+          "sending": "Wysyłka {n}",
+          "by": "Wysłał(a) {who} · {when}",
+          "counts": "Zatwierdzone: {approved} · prośby o zmiany: {changes} · komentarze: {comments}",
+          "forwarded": "Wysłano do montażysty {when}, wysłał(a) {who}",
+          "decidedBy": "{who} · {when}",
+          "conversation": "Rozmowa z klientem ({count})",
+          "internal": "Rozmowa wewnętrzna",
+          "noComments": "Brak komentarzy do tej reklamy.",
+          "client": "Klient",
+          "agency": "Agencja",
+          "removed": "Ten komentarz został usunięty.",
+          "reply": "Odpowiedz marce",
+          "replySend": "Odpowiedz",
+          "editorNote": "Notatka dla montażysty (opcjonalna)",
+          "forward": "Wyślij do montażysty",
+          "forwardHint": "Montażysta otrzyma reklamy, do których marka poprosiła o zmiany, wraz z komentarzami. Jeśli chcesz, dodaj notatkę.",
+          "forwardSend": "Wyślij do montażysty"
+        },
+        "library": {
+          "title": "Biblioteka reklam",
+          "sub": "Każda reklama zatwierdzona przez markę, gotowa dla jej zespołu mediowego.",
+          "wave": "Fala",
+          "allWaves": "Wszystkie fale",
+          "empty": "Marka nie zatwierdziła jeszcze żadnej reklamy.",
+          "count": "{count} zatwierdzona reklama | Zatwierdzone reklamy: {count}",
+          "play": "Odtwórz {ad}",
+          "download": "Pobierz {ad}",
+          "label": "{ad} · V{n}",
+          "tab": "Biblioteka reklam",
+          "tabBrand": "Marka"
+        },
+        "editor": {
+          "title": "Od klienta"
+        },
+        "errors": {
+          "empty": "Wybierz co najmniej jednego twórcę.",
+          "noPeople": "Nikt z marki nie ma jeszcze dostępu do portalu. Najpierw kogoś zaproś.",
+          "jobInLiveBatch": "Reklamy twórcy są już u klienta w innej paczce.",
+          "nameTaken": "Inna paczka tej fali ma tę nazwę.",
+          "jobNotApproved": "Wszystkie reklamy twórcy muszą najpierw być zatwierdzone.",
+          "submitted": "Marka wysłała już opinię o tej paczce, więc nie można jej wycofać.",
+          "withdrawn": "Ta paczka została wycofana.",
+          "nothingNew": "Żadna reklama nie ma nowszej zatwierdzonej wersji niż ta u klienta.",
+          "awaitingClient": "Marka nie wysłała jeszcze opinii o bieżącej wysyłce.",
+          "forwarded": "Ta opinia została już wysłana do montażysty.",
+          "submissionStale": "Paczkę wysłano ponownie po tej opinii. Użyj najnowszej opinii.",
+          "nothingToSend": "Nie ma nic do wysłania montażyście.",
+          "roundOpen": "Reklamy tego twórcy są już w rundzie poprawek.",
+          "notClient": "Możesz odpowiadać tylko na komentarze samej marki."
         }
       }
     }

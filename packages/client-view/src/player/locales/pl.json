@@ -10,7 +10,8 @@
     "pause": "Pauza",
     "play": "Odtwórz",
     "scrub": "Pozycja w filmie",
-    "speed": "Prędkość {speed}×"
+    "speed": "Prędkość {speed}×",
+    "cannotPlayNoDownload": "Ta przeglądarka nie może odtworzyć klipu. Spróbuj Chrome, Edge lub Safari albo poproś agencję o kopię."
   },
   "comments": {
     "all": "Komentarze",

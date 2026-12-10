@@ -30,21 +30,36 @@ import {
   markerPercent,
   pictureBox,
 } from './reviewMath'
+import { setMediaSrc } from './media'
 import { followLink } from './util'
 
-const props = defineProps<{
-  /** Every call the player makes (PL-8 Session A): the agency adapter in the agency app, the portal's in Session B. */
-  api: ReviewPlayerApi
-  version: EditingReviewVersion | null
-  comments: readonly EditingComment[]
-  drawMode: boolean
-  draft: readonly EditingDrawingShape[]
-  tool: EditingDrawingType
-  color: EditingDrawingColor
-  width: number
-  /** C2: an earlier version's drawing, shown faded at its moment with a label naming that version. */
-  ghost?: { shapes: readonly EditingDrawingShape[]; atMs: number; label: string } | null
-}>()
+const props = withDefaults(
+  defineProps<{
+    /** Every call the player makes (PL-8 Session A): the agency adapter in the agency app, the portal's in Session B. */
+    api: ReviewPlayerApi
+    version: EditingReviewVersion | null
+    comments: readonly EditingComment[]
+    drawMode: boolean
+    draft: readonly EditingDrawingShape[]
+    tool: EditingDrawingType
+    color: EditingDrawingColor
+    width: number
+    /** C2: an earlier version's drawing, shown faded at its moment with a label naming that version. */
+    ghost?: { shapes: readonly EditingDrawingShape[]; atMs: number; label: string } | null
+    /**
+     * PL-8 Session B (the portal): the play link is set on the video by script and its attribute removed, so the signed link is never in
+     * the page's markup (`media.ts`). Unset (the agency app), the link is bound as before.
+     */
+    scriptedSrc?: boolean
+    /**
+     * PL-8 Session B, plan §8 "cannot play this file" (R.5.15 (1)): false when this reader may not download this version. The player then
+     * offers no Download where the file cannot play, and says to try another browser or ask the agency. Unset means true (as before).
+     */
+    canDownload?: boolean
+  }>(),
+  // An absent boolean prop is `false` in Vue: say "true" here so the agency app (which never passes it) keeps its Download.
+  { canDownload: true },
+)
 const emit = defineEmits<{
   time: [ms: number]
   paused: [paused: boolean]
@@ -53,6 +68,12 @@ const emit = defineEmits<{
 }>()
 
 const { t } = useI18n()
+/** Plan §8: where this reader may not download, the cannot-play line names other browsers and the agency instead of Download. */
+const cannotLine = computed(() =>
+  props.canDownload === false
+    ? t('cv.player.player.cannotPlayNoDownload')
+    : t('cv.player.player.cannotPlay'),
+)
 
 const stage = ref<HTMLElement | null>(null)
 const frame = ref<HTMLElement | null>(null)
@@ -246,6 +267,14 @@ watch(
   () => void load(),
   { immediate: true },
 )
+// PL-8 Session B: with `scriptedSrc`, the link goes onto the element by script once both exist (see `media.ts`).
+watch(
+  [video, url],
+  ([el, u]) => {
+    if (props.scriptedSrc === true && el !== null && u !== null) setMediaSrc(el, u)
+  },
+  { flush: 'post' },
+)
 watch(
   () => props.drawMode,
   (on) => {
@@ -268,7 +297,7 @@ defineExpose({ seek, pause, nowMs, paused })
         v-if="url !== null"
         ref="video"
         class="review-player__video"
-        :src="url"
+        :src="scriptedSrc ? undefined : url"
         playsinline
         preload="metadata"
         data-test="review-video"
@@ -295,8 +324,9 @@ defineExpose({ seek, pause, nowMs, paused })
         data-test="review-player-cannot"
       >
         <v-icon icon="mdi-movie-open-off-outline" size="32" class="mb-2" />
-        <p class="mb-3">{{ loadError ?? t('cv.player.player.cannotPlay') }}</p>
+        <p class="mb-3">{{ loadError ?? cannotLine }}</p>
         <v-btn
+          v-if="canDownload !== false"
           variant="outlined"
           class="text-none"
           prepend-icon="mdi-download"

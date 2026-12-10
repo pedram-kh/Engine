@@ -13,6 +13,8 @@ export { default as CommentComposer } from './CommentComposer.vue'
 export { default as CommentList } from './CommentList.vue'
 export { default as ReplyThread } from './ReplyThread.vue'
 export { default as EarlierComments } from './EarlierComments.vue'
+export { default as SignedThumb } from './SignedThumb.vue'
+export { clearMediaSrc, drawSignedImage, setMediaSrc } from './media'
 export * from './reviewMath'
 export {
   loadReviewPlayerMessages,

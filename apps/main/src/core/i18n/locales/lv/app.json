@@ -3729,7 +3729,8 @@
         "commentsOn": "Komentāri attiecas uz V{v}, atpakaļ atsūtīto versiju. Pārslēdzies uz to, lai tos redzētu attēlā.",
         "approvedLocked": "Apstiprināta. Šī reklāma ir bloķēta: jaunas versijas nav.",
         "noteFrom": "Piezīme no {name}",
-        "replyClosed": "Atbildes tiek slēgtas, kad augšupielādēta jauna versija."
+        "replyClosed": "Atbildes tiek slēgtas, kad augšupielādēta jauna versija.",
+        "roundResubmitted": "Kārta {n} · iesniegts atkārtoti"
       },
       "board": {
         "chip": {
@@ -3737,6 +3738,120 @@
           "changes_requested": "Reklāmas: lūgtas izmaiņas",
           "partly": "Reklāmas: apstiprinātas {approved} no {total}",
           "approved": "Reklāmas: apstiprinātas"
+        }
+      },
+      "client": {
+        "cancel": "Atcelt",
+        "close": "Aizvērt",
+        "formerClient": "bijusī klienta kontaktpersona",
+        "send": {
+          "open": "Sūtīt klientam",
+          "staffLine": "Tikai administrators vai menedžeris var sūtīt reklāmas klientam.",
+          "title": "Sūtīt klientam",
+          "sub": "Zīmola portāla lietotāji redz šīs reklāmas vienā partijā, grupētas pēc veidotāja, un sūta visas atsauksmes vienā reizē.",
+          "name": "Partijas nosaukums",
+          "namePlaceholder": "Oktobra partija",
+          "creators": "Veidotāji",
+          "noCreators": "Nevienam šī viļņa veidotājam vēl nav reklāmu.",
+          "adCount": "{count} reklāma | reklāmas: {count}",
+          "inBatch": "Jau pie klienta partijā “{batch}”.",
+          "notApproved": "Ne visas šī veidotāja reklāmas vēl ir apstiprinātas.",
+          "downloads": "Atļaut lejupielādēt apstiprinātās reklāmas",
+          "downloadsHint": "Zīmols var lejupielādēt reklāmu, kad to ir apstiprinājis.",
+          "note": "Ziņa (neobligāta)",
+          "noteHint": "Rāda partijas augšā portālā. Nekad nesūta pa e-pastu.",
+          "summary": "Tiks nosūtīta {count} reklāma | Tiks nosūtītas reklāmas: {count}",
+          "send": "Sūtīt"
+        },
+        "rail": {
+          "title": "Klienta partijas",
+          "empty": "Klientam vēl nekas nav nosūtīts.",
+          "counts": "Reklāmas: {total} · apstiprinātas: {approved} · lūgtas izmaiņas: {changes}",
+          "newer": "{count} reklāmai ir jaunāka versija | Reklāmas ar jaunāku versiju: {count}"
+        },
+        "status": {
+          "with_client": "Pie klienta · sūtījums {n}",
+          "feedback": "Atsauksmes saņemtas",
+          "sent_to_editor": "Nosūtīts montētājam",
+          "approved": "Klients apstiprināja",
+          "withdrawn": "Atsaukts"
+        },
+        "decision": {
+          "approved": "Apstiprināts",
+          "changes_requested": "Lūgtas izmaiņas",
+          "none": "Nav izlemts"
+        },
+        "batch": {
+          "title": "Klienta partija",
+          "sub": "Kas zīmolam ir un ko tas teica.",
+          "back": "Atpakaļ uz rezultātiem",
+          "sentLine": "Nosūtīts {when}, sūtītājs {who}",
+          "withdrawnLine": "Atsaukts {when}, atsauca {who}",
+          "note": "Ziņa zīmolam",
+          "empty": "Šajā partijā nav reklāmu.",
+          "version": "V{n}",
+          "retired": "Izņemta",
+          "retiredLine": "Šī reklāma tika izņemta: klients to vairs neredz, un tā netiek skaitīta.",
+          "hookChanged": "Āķa teksts mainījās pēc nosūtīšanas.",
+          "newer": "Ir jaunāka versija nekā klientam (V{n}).",
+          "sendAgain": "Sūtīt vēlreiz",
+          "withdraw": "Atsaukt",
+          "withdrawTitle": "Atsaukt šo partiju?",
+          "withdrawBody": "Zīmols šīs reklāmas vairs neredzēs. Tās var nosūtīt vēlreiz jaunā partijā.",
+          "staffLine": "Tikai administrators vai menedžeris var mainīt šo partiju."
+        },
+        "feedback": {
+          "title": "Zīmola atsauksmes",
+          "empty": "Zīmols vēl nav nosūtījis atsauksmes.",
+          "sending": "Sūtījums {n}",
+          "by": "Nosūtīja {who} · {when}",
+          "counts": "Apstiprinātas: {approved} · lūgtas izmaiņas: {changes} · komentāri: {comments}",
+          "forwarded": "Nosūtīts montētājam {when}, sūtītājs {who}",
+          "decidedBy": "{who} · {when}",
+          "conversation": "Saruna ar klientu ({count})",
+          "internal": "Iekšējā saruna",
+          "noComments": "Šai reklāmai nav komentāru.",
+          "client": "Klients",
+          "agency": "Aģentūra",
+          "removed": "Šis komentārs tika noņemts.",
+          "reply": "Atbildēt zīmolam",
+          "replySend": "Atbildēt",
+          "editorNote": "Piezīme montētājam (neobligāta)",
+          "forward": "Sūtīt montētājam",
+          "forwardHint": "Montētājs saņem reklāmas, kurām zīmols lūdza izmaiņas, kopā ar komentāriem. Ja vēlies, pievieno piezīmi.",
+          "forwardSend": "Sūtīt montētājam"
+        },
+        "library": {
+          "title": "Reklāmu bibliotēka",
+          "sub": "Katra zīmola apstiprinātā reklāma, gatava tā mediju komandai.",
+          "wave": "Vilnis",
+          "allWaves": "Visi viļņi",
+          "empty": "Zīmols vēl nav apstiprinājis nevienu reklāmu.",
+          "count": "{count} apstiprināta reklāma | Apstiprinātas reklāmas: {count}",
+          "play": "Atskaņot {ad}",
+          "download": "Lejupielādēt {ad}",
+          "label": "{ad} · V{n}",
+          "tab": "Reklāmu bibliotēka",
+          "tabBrand": "Zīmols"
+        },
+        "editor": {
+          "title": "No klienta"
+        },
+        "errors": {
+          "empty": "Izvēlies vismaz vienu veidotāju.",
+          "noPeople": "Nevienam zīmolā vēl nav piekļuves portālam. Vispirms uzaicini kādu.",
+          "jobInLiveBatch": "Veidotāja reklāmas jau ir pie klienta citā partijā.",
+          "nameTaken": "Citai šī viļņa partijai ir šāds nosaukums.",
+          "jobNotApproved": "Visām veidotāja reklāmām vispirms jābūt apstiprinātām.",
+          "submitted": "Zīmols jau ir nosūtījis atsauksmes par šo partiju, tāpēc to vairs nevar atsaukt.",
+          "withdrawn": "Šī partija tika atsaukta.",
+          "nothingNew": "Nevienai reklāmai nav jaunākas apstiprinātas versijas par klienta versiju.",
+          "awaitingClient": "Zīmols vēl nav nosūtījis atsauksmes par pašreizējo sūtījumu.",
+          "forwarded": "Šīs atsauksmes jau ir nosūtītas montētājam.",
+          "submissionStale": "Partija tika nosūtīta vēlreiz pēc šīm atsauksmēm. Izmanto jaunākās atsauksmes.",
+          "nothingToSend": "Montētājam nav ko sūtīt.",
+          "roundOpen": "Šī veidotāja reklāmas jau ir labošanas kārtā.",
+          "notClient": "Vari atbildēt tikai uz paša zīmola komentāriem."
         }
       }
     }

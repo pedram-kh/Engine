@@ -813,7 +813,8 @@
           },
           "errors": {
             "type": "Tätä tiedostotyyppiä ei hyväksytä. Käytä JPG-, PNG-, HEIC-, M4A-, MP3-, WAV-, MP4- tai MOV-tiedostoa."
-          }
+          },
+          "noteClosed": "Oma huomiosi"
         },
         "laneVideo": "Video",
         "laneVoice": "Ääni",

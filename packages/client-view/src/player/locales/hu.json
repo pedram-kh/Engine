@@ -10,7 +10,8 @@
     "pause": "Szünet",
     "play": "Lejátszás",
     "scrub": "Pozíció a videóban",
-    "speed": "Sebesség {speed}×"
+    "speed": "Sebesség {speed}×",
+    "cannotPlayNoDownload": "Ez a böngésző nem tudja lejátszani a klipet. Próbáld a Chrome-ot, az Edge-et vagy a Safarit, vagy kérj másolatot az ügynökségtől."
   },
   "comments": {
     "all": "Megjegyzések",

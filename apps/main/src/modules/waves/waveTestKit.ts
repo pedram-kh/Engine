@@ -115,6 +115,8 @@ export interface MountKitOptions {
   clientOnboarding?: boolean
   /** PL-7.1: `features.editing`. Left out the key is absent. */
   editing?: boolean
+  /** PL-8 Session B: `features.client_ad_review`. Left out the key is absent. */
+  clientAdReview?: boolean
   route?: string
 }
 
@@ -149,6 +151,9 @@ export async function mountWithApp(
                 ? {}
                 : { client_onboarding: options.clientOnboarding }),
               ...(options.editing === undefined ? {} : { editing: options.editing }),
+              ...(options.clientAdReview === undefined
+                ? {}
+                : { client_ad_review: options.clientAdReview }),
             },
     },
   } as never

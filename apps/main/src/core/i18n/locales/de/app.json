@@ -3729,7 +3729,8 @@
         "commentsOn": "Die Kommentare gehören zu V{v}, der zurückgeschickten Version. Wechsle zu ihr, um sie im Bild zu sehen.",
         "approvedLocked": "Freigegeben. Diese Ad ist gesperrt: keine neue Version.",
         "noteFrom": "Notiz von {name}",
-        "replyClosed": "Antworten schließen, sobald eine neue Version hochgeladen ist."
+        "replyClosed": "Antworten schließen, sobald eine neue Version hochgeladen ist.",
+        "roundResubmitted": "Runde {n} · erneut eingereicht"
       },
       "board": {
         "chip": {
@@ -3737,6 +3738,120 @@
           "changes_requested": "Ads: Änderungen angefordert",
           "partly": "Ads: {approved} von {total} freigegeben",
           "approved": "Ads: freigegeben"
+        }
+      },
+      "client": {
+        "cancel": "Abbrechen",
+        "close": "Schließen",
+        "formerClient": "ein ehemaliger Kundenkontakt",
+        "send": {
+          "open": "An den Kunden senden",
+          "staffLine": "Nur ein Admin oder Manager kann Ads an den Kunden senden.",
+          "title": "An den Kunden senden",
+          "sub": "Die Portal-Personen der Marke sehen diese Ads in einem Paket, nach Creator gruppiert, und senden ihr gesamtes Feedback auf einmal.",
+          "name": "Name des Pakets",
+          "namePlaceholder": "Oktober-Paket",
+          "creators": "Creator",
+          "noCreators": "Noch kein Creator dieser Welle hat Ads.",
+          "adCount": "{count} Ad | {count} Ads",
+          "inBatch": "Bereits beim Kunden in „{batch}“.",
+          "notApproved": "Noch nicht alle Ads dieses Creators sind freigegeben.",
+          "downloads": "Downloads freigegebener Ads erlauben",
+          "downloadsHint": "Die Marke kann eine Ad herunterladen, sobald sie sie freigegeben hat.",
+          "note": "Nachricht (optional)",
+          "noteHint": "Wird oben im Paket im Portal angezeigt. Nie per E-Mail gesendet.",
+          "summary": "{count} Ad wird gesendet | {count} Ads werden gesendet",
+          "send": "Senden"
+        },
+        "rail": {
+          "title": "Kundenpakete",
+          "empty": "Noch nichts an den Kunden gesendet.",
+          "counts": "{total} Ads · {approved} freigegeben · {changes} Änderungen gewünscht",
+          "newer": "{count} Ad hat eine neuere Version | {count} Ads haben eine neuere Version"
+        },
+        "status": {
+          "with_client": "Beim Kunden · Sendung {n}",
+          "feedback": "Feedback erhalten",
+          "sent_to_editor": "An Cutter gesendet",
+          "approved": "Vom Kunden freigegeben",
+          "withdrawn": "Zurückgezogen"
+        },
+        "decision": {
+          "approved": "Freigegeben",
+          "changes_requested": "Änderungen gewünscht",
+          "none": "Nicht entschieden"
+        },
+        "batch": {
+          "title": "Kundenpaket",
+          "sub": "Was die Marke hat und was sie gesagt hat.",
+          "back": "Zurück zu den Deliverables",
+          "sentLine": "Gesendet {when} von {who}",
+          "withdrawnLine": "Zurückgezogen {when} von {who}",
+          "note": "Nachricht an die Marke",
+          "empty": "Dieses Paket enthält keine Ads.",
+          "version": "V{n}",
+          "retired": "Ausgemustert",
+          "retiredLine": "Diese Ad wurde ausgemustert: Der Kunde sieht sie nicht mehr, und sie zählt nicht.",
+          "hookChanged": "Die Hook-Texte haben sich nach dem Senden geändert.",
+          "newer": "Es gibt eine neuere Version als die des Kunden (V{n}).",
+          "sendAgain": "Erneut senden",
+          "withdraw": "Zurückziehen",
+          "withdrawTitle": "Dieses Paket zurückziehen?",
+          "withdrawBody": "Die Marke sieht diese Ads dann nicht mehr. Du kannst sie in einem neuen Paket erneut senden.",
+          "staffLine": "Nur ein Admin oder Manager kann dieses Paket ändern."
+        },
+        "feedback": {
+          "title": "Feedback der Marke",
+          "empty": "Die Marke hat noch kein Feedback gesendet.",
+          "sending": "Sendung {n}",
+          "by": "Gesendet von {who} · {when}",
+          "counts": "{approved} freigegeben · {changes} Änderungen gewünscht · {comments} Kommentare",
+          "forwarded": "An den Cutter gesendet {when} von {who}",
+          "decidedBy": "{who} · {when}",
+          "conversation": "Kundengespräch ({count})",
+          "internal": "Internes Gespräch",
+          "noComments": "Keine Kommentare zu dieser Ad.",
+          "client": "Kunde",
+          "agency": "Agentur",
+          "removed": "Dieser Kommentar wurde entfernt.",
+          "reply": "Der Marke antworten",
+          "replySend": "Antworten",
+          "editorNote": "Notiz für den Cutter (optional)",
+          "forward": "An Cutter senden",
+          "forwardHint": "Der Cutter erhält die Ads, zu denen die Marke Änderungen wünscht, mit ihren Kommentaren. Füge bei Bedarf eine Notiz hinzu.",
+          "forwardSend": "An Cutter senden"
+        },
+        "library": {
+          "title": "Ad-Bibliothek",
+          "sub": "Jede von der Marke freigegebene Ad, bereit für ihr Media-Team.",
+          "wave": "Welle",
+          "allWaves": "Alle Wellen",
+          "empty": "Die Marke hat noch keine Ad freigegeben.",
+          "count": "{count} freigegebene Ad | {count} freigegebene Ads",
+          "play": "{ad} abspielen",
+          "download": "{ad} herunterladen",
+          "label": "{ad} · V{n}",
+          "tab": "Ad-Bibliothek",
+          "tabBrand": "Marke"
+        },
+        "editor": {
+          "title": "Vom Kunden"
+        },
+        "errors": {
+          "empty": "Wähle mindestens einen Creator.",
+          "noPeople": "Noch niemand bei der Marke hat Zugang zum Portal. Lade zuerst jemanden ein.",
+          "jobInLiveBatch": "Die Ads eines Creators sind bereits in einem anderen Paket beim Kunden.",
+          "nameTaken": "Ein anderes Paket dieser Welle hat diesen Namen.",
+          "jobNotApproved": "Alle Ads eines Creators müssen zuerst freigegeben sein.",
+          "submitted": "Die Marke hat zu diesem Paket bereits Feedback gesendet, daher kann es nicht mehr zurückgezogen werden.",
+          "withdrawn": "Dieses Paket wurde zurückgezogen.",
+          "nothingNew": "Keine Ad hat eine neuere freigegebene Version als die des Kunden.",
+          "awaitingClient": "Die Marke hat zur aktuellen Sendung noch kein Feedback gesendet.",
+          "forwarded": "Dieses Feedback wurde bereits an den Cutter gesendet.",
+          "submissionStale": "Das Paket wurde nach diesem Feedback erneut gesendet. Nutze das neueste Feedback.",
+          "nothingToSend": "Es gibt nichts an den Cutter zu senden.",
+          "roundOpen": "Die Ads dieses Creators sind bereits in einer Überarbeitungsrunde.",
+          "notClient": "Du kannst nur auf die eigenen Kommentare der Marke antworten."
         }
       }
     }

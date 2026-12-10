@@ -10,7 +10,8 @@
     "pause": "Pristabdyti",
     "play": "Leisti",
     "scrub": "Vieta vaizdo įraše",
-    "speed": "Greitis {speed}×"
+    "speed": "Greitis {speed}×",
+    "cannotPlayNoDownload": "Ši naršyklė negali paleisti klipo. Išbandykite Chrome, Edge ar Safari arba paprašykite agentūros kopijos."
   },
   "comments": {
     "all": "Komentarai",

@@ -3729,7 +3729,8 @@
         "commentsOn": "Komentáře patří k V{v}, vrácené verzi. Přepněte na ni, abyste je viděli v obraze.",
         "approvedLocked": "Schváleno. Tato reklama je uzamčena: žádná nová verze.",
         "noteFrom": "Poznámka od {name}",
-        "replyClosed": "Odpovědi se uzavřou po nahrání nové verze."
+        "replyClosed": "Odpovědi se uzavřou po nahrání nové verze.",
+        "roundResubmitted": "Kolo {n} · znovu odesláno"
       },
       "board": {
         "chip": {
@@ -3737,6 +3738,120 @@
           "changes_requested": "Reklamy: požadovány změny",
           "partly": "Reklamy: schváleno {approved} z {total}",
           "approved": "Reklamy: schváleno"
+        }
+      },
+      "client": {
+        "cancel": "Zrušit",
+        "close": "Zavřít",
+        "formerClient": "bývalý kontakt klienta",
+        "send": {
+          "open": "Odeslat klientovi",
+          "staffLine": "Reklamy klientovi může odeslat jen admin nebo manažer.",
+          "title": "Odeslat klientovi",
+          "sub": "Lidé značky v portálu uvidí tyto reklamy v jedné dávce, seskupené podle tvůrce, a pošlou veškerou zpětnou vazbu najednou.",
+          "name": "Název dávky",
+          "namePlaceholder": "Říjnová dávka",
+          "creators": "Tvůrci",
+          "noCreators": "Žádný tvůrce této vlny zatím nemá reklamy.",
+          "adCount": "{count} reklama | reklamy: {count}",
+          "inBatch": "Už je u klienta v dávce „{batch}“.",
+          "notApproved": "Ne všechny reklamy tohoto tvůrce jsou schválené.",
+          "downloads": "Povolit stahování schválených reklam",
+          "downloadsHint": "Značka může reklamu stáhnout, jakmile ji schválí.",
+          "note": "Zpráva (nepovinná)",
+          "noteHint": "Zobrazí se nahoře v dávce v portálu. Nikdy se neposílá e-mailem.",
+          "summary": "Bude odeslána {count} reklama | Reklamy k odeslání: {count}",
+          "send": "Odeslat"
+        },
+        "rail": {
+          "title": "Dávky klienta",
+          "empty": "Klientovi zatím nic nebylo odesláno.",
+          "counts": "Reklamy: {total} · schváleno: {approved} · požadované změny: {changes}",
+          "newer": "{count} reklama má novější verzi | Reklamy s novější verzí: {count}"
+        },
+        "status": {
+          "with_client": "U klienta · odeslání {n}",
+          "feedback": "Zpětná vazba přijata",
+          "sent_to_editor": "Odesláno střihači",
+          "approved": "Schváleno klientem",
+          "withdrawn": "Staženo"
+        },
+        "decision": {
+          "approved": "Schváleno",
+          "changes_requested": "Požadovány změny",
+          "none": "Nerozhodnuto"
+        },
+        "batch": {
+          "title": "Dávka klienta",
+          "sub": "Co značka má a co řekla.",
+          "back": "Zpět na výstupy",
+          "sentLine": "Odesláno {when}, odeslal(a) {who}",
+          "withdrawnLine": "Staženo {when}, stáhl(a) {who}",
+          "note": "Zpráva značce",
+          "empty": "Tato dávka neobsahuje žádné reklamy.",
+          "version": "V{n}",
+          "retired": "Vyřazeno",
+          "retiredLine": "Tato reklama byla vyřazena: klient ji už nevidí a nepočítá se.",
+          "hookChanged": "Text hooku se po odeslání změnil.",
+          "newer": "Existuje novější verze, než má klient (V{n}).",
+          "sendAgain": "Odeslat znovu",
+          "withdraw": "Stáhnout",
+          "withdrawTitle": "Stáhnout tuto dávku?",
+          "withdrawBody": "Značka tyto reklamy už neuvidí. Můžete je znovu odeslat v nové dávce.",
+          "staffLine": "Tuto dávku může změnit jen admin nebo manažer."
+        },
+        "feedback": {
+          "title": "Zpětná vazba značky",
+          "empty": "Značka zatím neposlala zpětnou vazbu.",
+          "sending": "Odeslání {n}",
+          "by": "Odeslal(a) {who} · {when}",
+          "counts": "Schváleno: {approved} · požadované změny: {changes} · komentáře: {comments}",
+          "forwarded": "Odesláno střihači {when}, odeslal(a) {who}",
+          "decidedBy": "{who} · {when}",
+          "conversation": "Konverzace s klientem ({count})",
+          "internal": "Interní konverzace",
+          "noComments": "K této reklamě nejsou žádné komentáře.",
+          "client": "Klient",
+          "agency": "Agentura",
+          "removed": "Tento komentář byl odstraněn.",
+          "reply": "Odpovědět značce",
+          "replySend": "Odpovědět",
+          "editorNote": "Poznámka pro střihače (nepovinná)",
+          "forward": "Odeslat střihači",
+          "forwardHint": "Střihač dostane reklamy, u kterých značka požádala o změny, i s komentáři. Pokud chcete, přidejte poznámku.",
+          "forwardSend": "Odeslat střihači"
+        },
+        "library": {
+          "title": "Knihovna reklam",
+          "sub": "Každá reklama schválená značkou, připravená pro její mediální tým.",
+          "wave": "Vlna",
+          "allWaves": "Všechny vlny",
+          "empty": "Značka zatím neschválila žádnou reklamu.",
+          "count": "{count} schválená reklama | Schválené reklamy: {count}",
+          "play": "Přehrát {ad}",
+          "download": "Stáhnout {ad}",
+          "label": "{ad} · V{n}",
+          "tab": "Knihovna reklam",
+          "tabBrand": "Značka"
+        },
+        "editor": {
+          "title": "Od klienta"
+        },
+        "errors": {
+          "empty": "Vyberte aspoň jednoho tvůrce.",
+          "noPeople": "Nikdo ze značky zatím nemá přístup do portálu. Nejprve někoho pozvěte.",
+          "jobInLiveBatch": "Reklamy tvůrce už jsou u klienta v jiné dávce.",
+          "nameTaken": "Jiná dávka této vlny má tento název.",
+          "jobNotApproved": "Všechny reklamy tvůrce musí být nejprve schválené.",
+          "submitted": "Značka už k této dávce poslala zpětnou vazbu, takže ji nelze stáhnout.",
+          "withdrawn": "Tato dávka byla stažena.",
+          "nothingNew": "Žádná reklama nemá novější schválenou verzi, než má klient.",
+          "awaitingClient": "Značka zatím neposlala zpětnou vazbu k aktuálnímu odeslání.",
+          "forwarded": "Tato zpětná vazba už byla odeslána střihači.",
+          "submissionStale": "Dávka byla po této zpětné vazbě odeslána znovu. Použijte nejnovější zpětnou vazbu.",
+          "nothingToSend": "Střihači není co odeslat.",
+          "roundOpen": "Reklamy tohoto tvůrce už jsou v kole oprav.",
+          "notClient": "Odpovídat můžete jen na komentáře samotné značky."
         }
       }
     }

@@ -3729,7 +3729,8 @@
         "commentsOn": "A megjegyzések a V{v} verzióhoz tartoznak, amelyet visszaküldtek. Válts rá, hogy a képen lásd őket.",
         "approvedLocked": "Jóváhagyva. Ez a hirdetés zárolva: nincs új verzió.",
         "noteFrom": "Megjegyzés tőle: {name}",
-        "replyClosed": "A válaszok lezárulnak, amint új verzió kerül feltöltésre."
+        "replyClosed": "A válaszok lezárulnak, amint új verzió kerül feltöltésre.",
+        "roundResubmitted": "{n}. kör · újra beküldve"
       },
       "board": {
         "chip": {
@@ -3737,6 +3738,120 @@
           "changes_requested": "Hirdetések: módosítást kértek",
           "partly": "Hirdetések: jóváhagyva {approved}/{total}",
           "approved": "Hirdetések: jóváhagyva"
+        }
+      },
+      "client": {
+        "cancel": "Mégse",
+        "close": "Bezárás",
+        "formerClient": "egykori ügyfélkapcsolat",
+        "send": {
+          "open": "Küldés az ügyfélnek",
+          "staffLine": "Csak admin vagy menedzser küldhet hirdetéseket az ügyfélnek.",
+          "title": "Küldés az ügyfélnek",
+          "sub": "A márka portálfelhasználói egy csomagban, alkotónként csoportosítva látják ezeket a hirdetéseket, és egyszerre küldik el az összes visszajelzést.",
+          "name": "A csomag neve",
+          "namePlaceholder": "Októberi csomag",
+          "creators": "Alkotók",
+          "noCreators": "Ennek a hullámnak egyik alkotójának sincs még hirdetése.",
+          "adCount": "{count} hirdetés | {count} hirdetés",
+          "inBatch": "Már az ügyfélnél van a(z) „{batch}” csomagban.",
+          "notApproved": "Ennek az alkotónak még nem minden hirdetése jóváhagyott.",
+          "downloads": "Jóváhagyott hirdetések letöltésének engedélyezése",
+          "downloadsHint": "A márka letölthet egy hirdetést, miután jóváhagyta.",
+          "note": "Üzenet (nem kötelező)",
+          "noteHint": "A portálon a csomag tetején jelenik meg. Soha nem megy e-mailben.",
+          "summary": "{count} hirdetés lesz elküldve | {count} hirdetés lesz elküldve",
+          "send": "Küldés"
+        },
+        "rail": {
+          "title": "Ügyfélcsomagok",
+          "empty": "Az ügyfélnek még semmi nem lett elküldve.",
+          "counts": "{total} hirdetés · {approved} jóváhagyva · {changes} módosítást kértek",
+          "newer": "{count} hirdetésnek van újabb verziója | {count} hirdetésnek van újabb verziója"
+        },
+        "status": {
+          "with_client": "Az ügyfélnél · {n}. küldés",
+          "feedback": "Visszajelzés megérkezett",
+          "sent_to_editor": "Elküldve a vágónak",
+          "approved": "Az ügyfél jóváhagyta",
+          "withdrawn": "Visszavonva"
+        },
+        "decision": {
+          "approved": "Jóváhagyva",
+          "changes_requested": "Módosítást kértek",
+          "none": "Nincs döntés"
+        },
+        "batch": {
+          "title": "Ügyfélcsomag",
+          "sub": "Mi van a márkánál, és mit mondott.",
+          "back": "Vissza az anyagokhoz",
+          "sentLine": "Elküldve: {when}, küldte: {who}",
+          "withdrawnLine": "Visszavonva: {when}, visszavonta: {who}",
+          "note": "Üzenet a márkának",
+          "empty": "Ebben a csomagban nincs hirdetés.",
+          "version": "V{n}",
+          "retired": "Kivezetve",
+          "retiredLine": "Ezt a hirdetést kivezették: az ügyfél már nem látja, és nem számít bele.",
+          "hookChanged": "A hook szövege megváltozott a küldés után.",
+          "newer": "Van újabb verzió, mint ami az ügyfélnél van (V{n}).",
+          "sendAgain": "Újraküldés",
+          "withdraw": "Visszavonás",
+          "withdrawTitle": "Visszavonod ezt a csomagot?",
+          "withdrawBody": "A márka többé nem látja ezeket a hirdetéseket. Új csomagban újra elküldheted őket.",
+          "staffLine": "Ezt a csomagot csak admin vagy menedzser módosíthatja."
+        },
+        "feedback": {
+          "title": "A márka visszajelzése",
+          "empty": "A márka még nem küldött visszajelzést.",
+          "sending": "{n}. küldés",
+          "by": "Küldte: {who} · {when}",
+          "counts": "{approved} jóváhagyva · {changes} módosítást kértek · {comments} hozzászólás",
+          "forwarded": "Elküldve a vágónak: {when}, küldte: {who}",
+          "decidedBy": "{who} · {when}",
+          "conversation": "Beszélgetés az ügyféllel ({count})",
+          "internal": "Belső beszélgetés",
+          "noComments": "Ehhez a hirdetéshez nincs hozzászólás.",
+          "client": "Ügyfél",
+          "agency": "Ügynökség",
+          "removed": "Ezt a hozzászólást eltávolították.",
+          "reply": "Válasz a márkának",
+          "replySend": "Válasz",
+          "editorNote": "Megjegyzés a vágónak (nem kötelező)",
+          "forward": "Küldés a vágónak",
+          "forwardHint": "A vágó megkapja azokat a hirdetéseket, amelyeken a márka módosítást kért, a hozzászólásokkal együtt. Ha szeretnéd, adj hozzá megjegyzést.",
+          "forwardSend": "Küldés a vágónak"
+        },
+        "library": {
+          "title": "Hirdetéstár",
+          "sub": "Minden hirdetés, amelyet a márka jóváhagyott, átadásra készen a médiacsapatának.",
+          "wave": "Hullám",
+          "allWaves": "Minden hullám",
+          "empty": "A márka még egy hirdetést sem hagyott jóvá.",
+          "count": "{count} jóváhagyott hirdetés | {count} jóváhagyott hirdetés",
+          "play": "{ad} lejátszása",
+          "download": "{ad} letöltése",
+          "label": "{ad} · V{n}",
+          "tab": "Hirdetéstár",
+          "tabBrand": "Márka"
+        },
+        "editor": {
+          "title": "Az ügyféltől"
+        },
+        "errors": {
+          "empty": "Válassz legalább egy alkotót.",
+          "noPeople": "A márkánál még senki nem fér hozzá a portálhoz. Előbb hívj meg valakit.",
+          "jobInLiveBatch": "Egy alkotó hirdetései már egy másik csomagban az ügyfélnél vannak.",
+          "nameTaken": "Ennek a hullámnak egy másik csomagja már ezt a nevet viseli.",
+          "jobNotApproved": "Egy alkotó összes hirdetését előbb jóvá kell hagyni.",
+          "submitted": "A márka már küldött visszajelzést erre a csomagra, ezért már nem vonható vissza.",
+          "withdrawn": "Ezt a csomagot visszavonták.",
+          "nothingNew": "Egyik hirdetésnek sincs újabb jóváhagyott verziója, mint ami az ügyfélnél van.",
+          "awaitingClient": "A márka még nem küldött visszajelzést a jelenlegi küldésre.",
+          "forwarded": "Ezt a visszajelzést már elküldték a vágónak.",
+          "submissionStale": "A csomagot e visszajelzés után újraküldték. Használd a legújabbat.",
+          "nothingToSend": "Nincs mit elküldeni a vágónak.",
+          "roundOpen": "Ennek az alkotónak a hirdetései már javítási körben vannak.",
+          "notClient": "Csak a márka saját hozzászólásaira válaszolhatsz."
         }
       }
     }

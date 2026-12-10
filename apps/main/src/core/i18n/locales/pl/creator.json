@@ -813,7 +813,8 @@
           },
           "errors": {
             "type": "Ten rodzaj pliku nie jest akceptowany. Użyj JPG, PNG, HEIC, M4A, MP3, WAV, MP4 lub MOV."
-          }
+          },
+          "noteClosed": "Twoja notatka"
         },
         "laneVideo": "Wideo",
         "laneVoice": "Głos",

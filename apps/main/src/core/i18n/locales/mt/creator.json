@@ -813,7 +813,8 @@
           },
           "errors": {
             "type": "Dan it-tip ta' fajl mhuwiex aċċettat. Uża JPG, PNG, HEIC, M4A, MP3, WAV, MP4 jew MOV."
-          }
+          },
+          "noteClosed": "In-nota tiegħek"
         },
         "laneVideo": "Vidjo",
         "laneVoice": "Vuċi",

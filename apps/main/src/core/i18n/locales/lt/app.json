@@ -3729,7 +3729,8 @@
         "commentsOn": "Komentarai priklauso V{v}, grąžintai versijai. Persijunk į ją, kad matytum juos vaizde.",
         "approvedLocked": "Patvirtinta. Ši reklama užrakinta: naujos versijos nebus.",
         "noteFrom": "Pastaba nuo {name}",
-        "replyClosed": "Atsakymai uždaromi įkėlus naują versiją."
+        "replyClosed": "Atsakymai uždaromi įkėlus naują versiją.",
+        "roundResubmitted": "Etapas {n} · pateikta iš naujo"
       },
       "board": {
         "chip": {
@@ -3737,6 +3738,120 @@
           "changes_requested": "Reklamos: paprašyta pakeitimų",
           "partly": "Reklamos: patvirtinta {approved} iš {total}",
           "approved": "Reklamos: patvirtintos"
+        }
+      },
+      "client": {
+        "cancel": "Atšaukti",
+        "close": "Uždaryti",
+        "formerClient": "buvęs kliento kontaktinis asmuo",
+        "send": {
+          "open": "Siųsti klientui",
+          "staffLine": "Tik administratorius arba vadovas gali siųsti reklamas klientui.",
+          "title": "Siųsti klientui",
+          "sub": "Prekės ženklo portalo žmonės mato šias reklamas viename rinkinyje, sugrupuotas pagal kūrėją, ir siunčia visus atsiliepimus vienu kartu.",
+          "name": "Rinkinio pavadinimas",
+          "namePlaceholder": "Spalio rinkinys",
+          "creators": "Kūrėjai",
+          "noCreators": "Nė vienas šios bangos kūrėjas dar neturi reklamų.",
+          "adCount": "{count} reklama | reklamos: {count}",
+          "inBatch": "Jau pas klientą rinkinyje „{batch}“.",
+          "notApproved": "Ne visos šio kūrėjo reklamos dar patvirtintos.",
+          "downloads": "Leisti atsisiųsti patvirtintas reklamas",
+          "downloadsHint": "Prekės ženklas gali atsisiųsti reklamą, kai ją patvirtina.",
+          "note": "Žinutė (neprivaloma)",
+          "noteHint": "Rodoma rinkinio viršuje portale. Niekada nesiunčiama el. paštu.",
+          "summary": "Bus išsiųsta {count} reklama | Bus išsiųsta reklamų: {count}",
+          "send": "Siųsti"
+        },
+        "rail": {
+          "title": "Kliento rinkiniai",
+          "empty": "Klientui dar nieko neišsiųsta.",
+          "counts": "Reklamos: {total} · patvirtinta: {approved} · prašoma pakeitimų: {changes}",
+          "newer": "{count} reklama turi naujesnę versiją | Reklamų su naujesne versija: {count}"
+        },
+        "status": {
+          "with_client": "Pas klientą · siuntimas {n}",
+          "feedback": "Atsiliepimai gauti",
+          "sent_to_editor": "Išsiųsta montuotojui",
+          "approved": "Klientas patvirtino",
+          "withdrawn": "Atšaukta"
+        },
+        "decision": {
+          "approved": "Patvirtinta",
+          "changes_requested": "Prašoma pakeitimų",
+          "none": "Nenuspręsta"
+        },
+        "batch": {
+          "title": "Kliento rinkinys",
+          "sub": "Ką turi prekės ženklas ir ką jis pasakė.",
+          "back": "Atgal į rezultatus",
+          "sentLine": "Išsiųsta {when}, siuntė {who}",
+          "withdrawnLine": "Atšaukta {when}, atšaukė {who}",
+          "note": "Žinutė prekės ženklui",
+          "empty": "Šiame rinkinyje nėra reklamų.",
+          "version": "V{n}",
+          "retired": "Pašalinta",
+          "retiredLine": "Ši reklama pašalinta: klientas jos nebemato ir ji neskaičiuojama.",
+          "hookChanged": "Kabliuko tekstas pasikeitė po išsiuntimo.",
+          "newer": "Yra naujesnė versija nei kliento (V{n}).",
+          "sendAgain": "Siųsti dar kartą",
+          "withdraw": "Atšaukti",
+          "withdrawTitle": "Atšaukti šį rinkinį?",
+          "withdrawBody": "Prekės ženklas nebematys šių reklamų. Galite jas vėl išsiųsti naujame rinkinyje.",
+          "staffLine": "Tik administratorius arba vadovas gali keisti šį rinkinį."
+        },
+        "feedback": {
+          "title": "Prekės ženklo atsiliepimai",
+          "empty": "Prekės ženklas dar neatsiuntė atsiliepimų.",
+          "sending": "Siuntimas {n}",
+          "by": "Atsiuntė {who} · {when}",
+          "counts": "Patvirtinta: {approved} · prašoma pakeitimų: {changes} · komentarai: {comments}",
+          "forwarded": "Išsiųsta montuotojui {when}, siuntė {who}",
+          "decidedBy": "{who} · {when}",
+          "conversation": "Pokalbis su klientu ({count})",
+          "internal": "Vidinis pokalbis",
+          "noComments": "Šioje reklamoje komentarų nėra.",
+          "client": "Klientas",
+          "agency": "Agentūra",
+          "removed": "Šis komentaras pašalintas.",
+          "reply": "Atsakyti prekės ženklui",
+          "replySend": "Atsakyti",
+          "editorNote": "Pastaba montuotojui (neprivaloma)",
+          "forward": "Siųsti montuotojui",
+          "forwardHint": "Montuotojas gauna reklamas, kurioms prekės ženklas prašė pakeitimų, su komentarais. Jei norite, pridėkite pastabą.",
+          "forwardSend": "Siųsti montuotojui"
+        },
+        "library": {
+          "title": "Reklamų biblioteka",
+          "sub": "Kiekviena prekės ženklo patvirtinta reklama, paruošta jo medijos komandai.",
+          "wave": "Banga",
+          "allWaves": "Visos bangos",
+          "empty": "Prekės ženklas dar nepatvirtino nė vienos reklamos.",
+          "count": "{count} patvirtinta reklama | Patvirtintos reklamos: {count}",
+          "play": "Leisti {ad}",
+          "download": "Atsisiųsti {ad}",
+          "label": "{ad} · V{n}",
+          "tab": "Reklamų biblioteka",
+          "tabBrand": "Prekės ženklas"
+        },
+        "editor": {
+          "title": "Iš kliento"
+        },
+        "errors": {
+          "empty": "Pasirinkite bent vieną kūrėją.",
+          "noPeople": "Niekas prekės ženkle dar neturi prieigos prie portalo. Pirmiausia ką nors pakvieskite.",
+          "jobInLiveBatch": "Kūrėjo reklamos jau yra pas klientą kitame rinkinyje.",
+          "nameTaken": "Kitas šios bangos rinkinys turi šį pavadinimą.",
+          "jobNotApproved": "Visos kūrėjo reklamos pirmiausia turi būti patvirtintos.",
+          "submitted": "Prekės ženklas jau atsiuntė atsiliepimus apie šį rinkinį, todėl jo nebegalima atšaukti.",
+          "withdrawn": "Šis rinkinys atšauktas.",
+          "nothingNew": "Jokia reklama neturi naujesnės patvirtintos versijos nei kliento.",
+          "awaitingClient": "Prekės ženklas dar neatsiuntė atsiliepimų apie dabartinį siuntimą.",
+          "forwarded": "Šie atsiliepimai jau išsiųsti montuotojui.",
+          "submissionStale": "Rinkinys po šių atsiliepimų išsiųstas dar kartą. Naudokite naujausius atsiliepimus.",
+          "nothingToSend": "Montuotojui nėra ko siųsti.",
+          "roundOpen": "Šio kūrėjo reklamos jau yra taisymo etape.",
+          "notClient": "Galite atsakyti tik į paties prekės ženklo komentarus."
         }
       }
     }

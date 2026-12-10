@@ -60,7 +60,7 @@
     "editing.job_resubmitted": { "bag": ["job_ulid", "wave_ulid", "brand_ulid"], "push": [] },
     "editing.job_approved": { "bag": ["job_ulid", "wave_ulid", "brand_ulid"], "push": [] },
     "editing.comment_replied": { "bag": ["job_ulid", "wave_ulid", "brand_ulid"], "push": [] },
-    "client_ad_batch.submitted": { "bag": ["brand_ulid", "wave_ulid"], "push": [] },
-    "client_ad_batch.card_not_moved": { "bag": ["brand_ulid", "wave_ulid"], "push": [] }
+    "client_ad_batch.submitted": { "bag": ["batch", "brand_ulid", "wave_ulid"], "push": [] },
+    "client_ad_batch.card_not_moved": { "bag": ["batch", "brand_ulid", "wave_ulid"], "push": [] }
   }
 }

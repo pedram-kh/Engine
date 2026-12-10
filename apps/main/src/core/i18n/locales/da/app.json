@@ -3729,7 +3729,8 @@
         "commentsOn": "Kommentarerne hører til V{v}, versionen der blev sendt tilbage. Skift til den for at se dem på billedet.",
         "approvedLocked": "Godkendt. Denne annonce er låst: ingen ny version.",
         "noteFrom": "Note fra {name}",
-        "replyClosed": "Svar lukkes, når en ny version er uploadet."
+        "replyClosed": "Svar lukkes, når en ny version er uploadet.",
+        "roundResubmitted": "Runde {n} · indsendt igen"
       },
       "board": {
         "chip": {
@@ -3737,6 +3738,120 @@
           "changes_requested": "Annoncer: ændringer ønsket",
           "partly": "Annoncer: {approved} af {total} godkendt",
           "approved": "Annoncer: godkendt"
+        }
+      },
+      "client": {
+        "cancel": "Annuller",
+        "close": "Luk",
+        "formerClient": "en tidligere kundekontakt",
+        "send": {
+          "open": "Send til kunden",
+          "staffLine": "Kun en admin eller manager kan sende annoncer til kunden.",
+          "title": "Send til kunden",
+          "sub": "Brandets portalfolk ser disse annoncer i én pakke, grupperet efter creator, og sender al deres feedback på én gang.",
+          "name": "Pakkens navn",
+          "namePlaceholder": "Oktoberpakke",
+          "creators": "Creators",
+          "noCreators": "Ingen creator i denne bølge har annoncer endnu.",
+          "adCount": "{count} annonce | {count} annoncer",
+          "inBatch": "Allerede hos kunden i \"{batch}\".",
+          "notApproved": "Ikke alle denne creators annoncer er godkendt endnu.",
+          "downloads": "Tillad download af godkendte annoncer",
+          "downloadsHint": "Brandet kan downloade en annonce, når de har godkendt den.",
+          "note": "Besked (valgfri)",
+          "noteHint": "Vises øverst i pakken i portalen. Sendes aldrig på e-mail.",
+          "summary": "{count} annonce bliver sendt | {count} annoncer bliver sendt",
+          "send": "Send"
+        },
+        "rail": {
+          "title": "Kundepakker",
+          "empty": "Intet sendt til kunden endnu.",
+          "counts": "{total} annoncer · {approved} godkendt · {changes} ændringer ønsket",
+          "newer": "{count} annonce har en nyere version | {count} annoncer har en nyere version"
+        },
+        "status": {
+          "with_client": "Hos kunden · forsendelse {n}",
+          "feedback": "Feedback modtaget",
+          "sent_to_editor": "Sendt til klipper",
+          "approved": "Godkendt af kunden",
+          "withdrawn": "Trukket tilbage"
+        },
+        "decision": {
+          "approved": "Godkendt",
+          "changes_requested": "Ændringer ønsket",
+          "none": "Ikke besluttet"
+        },
+        "batch": {
+          "title": "Kundepakke",
+          "sub": "Hvad brandet har, og hvad de sagde.",
+          "back": "Tilbage til leverancerne",
+          "sentLine": "Sendt {when} af {who}",
+          "withdrawnLine": "Trukket tilbage {when} af {who}",
+          "note": "Besked til brandet",
+          "empty": "Denne pakke har ingen annoncer.",
+          "version": "V{n}",
+          "retired": "Udgået",
+          "retiredLine": "Denne annonce er udgået: kunden ser den ikke længere, og den tæller ikke.",
+          "hookChanged": "Hook-teksten ændrede sig, efter dette blev sendt.",
+          "newer": "Der findes en nyere version end kundens (V{n}).",
+          "sendAgain": "Send igen",
+          "withdraw": "Træk tilbage",
+          "withdrawTitle": "Træk denne pakke tilbage?",
+          "withdrawBody": "Brandet ser ikke længere disse annoncer. Du kan sende dem igen i en ny pakke.",
+          "staffLine": "Kun en admin eller manager kan ændre denne pakke."
+        },
+        "feedback": {
+          "title": "Brandets feedback",
+          "empty": "Brandet har ikke sendt feedback endnu.",
+          "sending": "Forsendelse {n}",
+          "by": "Sendt af {who} · {when}",
+          "counts": "{approved} godkendt · {changes} ændringer ønsket · {comments} kommentarer",
+          "forwarded": "Sendt til klipperen {when} af {who}",
+          "decidedBy": "{who} · {when}",
+          "conversation": "Kundesamtale ({count})",
+          "internal": "Intern samtale",
+          "noComments": "Ingen kommentarer til denne annonce.",
+          "client": "Kunde",
+          "agency": "Bureau",
+          "removed": "Denne kommentar blev fjernet.",
+          "reply": "Svar brandet",
+          "replySend": "Svar",
+          "editorNote": "Note til klipperen (valgfri)",
+          "forward": "Send til klipper",
+          "forwardHint": "Klipperen får de annoncer, brandet ønskede ændringer til, med deres kommentarer. Tilføj en note, hvis du vil.",
+          "forwardSend": "Send til klipper"
+        },
+        "library": {
+          "title": "Annoncebibliotek",
+          "sub": "Alle annoncer brandet har godkendt, klar til deres medieteam.",
+          "wave": "Bølge",
+          "allWaves": "Alle bølger",
+          "empty": "Brandet har ikke godkendt nogen annonce endnu.",
+          "count": "{count} godkendt annonce | {count} godkendte annoncer",
+          "play": "Afspil {ad}",
+          "download": "Download {ad}",
+          "label": "{ad} · V{n}",
+          "tab": "Annoncebibliotek",
+          "tabBrand": "Brand"
+        },
+        "editor": {
+          "title": "Fra kunden"
+        },
+        "errors": {
+          "empty": "Vælg mindst én creator.",
+          "noPeople": "Ingen hos brandet har adgang til portalen endnu. Inviter nogen først.",
+          "jobInLiveBatch": "En creators annoncer er allerede hos kunden i en anden pakke.",
+          "nameTaken": "En anden pakke i denne bølge har dette navn.",
+          "jobNotApproved": "Alle en creators annoncer skal først være godkendt.",
+          "submitted": "Brandet har allerede sendt feedback på denne pakke, så den kan ikke længere trækkes tilbage.",
+          "withdrawn": "Denne pakke blev trukket tilbage.",
+          "nothingNew": "Ingen annonce har en nyere godkendt version end kundens.",
+          "awaitingClient": "Brandet har ikke sendt feedback på den aktuelle forsendelse endnu.",
+          "forwarded": "Denne feedback er allerede sendt til klipperen.",
+          "submissionStale": "Pakken blev sendt igen efter denne feedback. Brug den nyeste feedback.",
+          "nothingToSend": "Der er intet at sende til klipperen.",
+          "roundOpen": "Denne creators annoncer er allerede i en revisionsrunde.",
+          "notClient": "Du kan kun svare på brandets egne kommentarer."
         }
       }
     }

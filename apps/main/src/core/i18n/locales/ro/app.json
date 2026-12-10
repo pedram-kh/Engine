@@ -3729,7 +3729,8 @@
         "commentsOn": "Comentariile sunt pe V{v}, versiunea trimisă înapoi. Comută pe ea ca să le vezi pe imagine.",
         "approvedLocked": "Aprobată. Această reclamă este blocată: fără versiune nouă.",
         "noteFrom": "Notă de la {name}",
-        "replyClosed": "Răspunsurile se închid după ce se încarcă o versiune nouă."
+        "replyClosed": "Răspunsurile se închid după ce se încarcă o versiune nouă.",
+        "roundResubmitted": "Runda {n} · retrimisă"
       },
       "board": {
         "chip": {
@@ -3737,6 +3738,120 @@
           "changes_requested": "Reclame: modificări cerute",
           "partly": "Reclame: aprobate {approved} din {total}",
           "approved": "Reclame: aprobate"
+        }
+      },
+      "client": {
+        "cancel": "Anulează",
+        "close": "Închide",
+        "formerClient": "un fost contact al clientului",
+        "send": {
+          "open": "Trimite clientului",
+          "staffLine": "Doar un admin sau un manager poate trimite reclame clientului.",
+          "title": "Trimite clientului",
+          "sub": "Persoanele brandului din portal văd aceste reclame într-un lot, grupate pe creator, și trimit tot feedbackul odată.",
+          "name": "Numele lotului",
+          "namePlaceholder": "Lotul din octombrie",
+          "creators": "Creatori",
+          "noCreators": "Niciun creator din acest val nu are încă reclame.",
+          "adCount": "{count} reclamă | reclame: {count}",
+          "inBatch": "Deja la client în lotul „{batch}”.",
+          "notApproved": "Nu toate reclamele acestui creator sunt aprobate.",
+          "downloads": "Permite descărcarea reclamelor aprobate",
+          "downloadsHint": "Brandul poate descărca o reclamă după ce a aprobat-o.",
+          "note": "Mesaj (opțional)",
+          "noteHint": "Afișat în partea de sus a lotului în portal. Nu se trimite niciodată prin e-mail.",
+          "summary": "Va fi trimisă {count} reclamă | Reclame de trimis: {count}",
+          "send": "Trimite"
+        },
+        "rail": {
+          "title": "Loturi client",
+          "empty": "Nimic nu a fost trimis încă clientului.",
+          "counts": "Reclame: {total} · aprobate: {approved} · modificări cerute: {changes}",
+          "newer": "{count} reclamă are o versiune mai nouă | Reclame cu versiune mai nouă: {count}"
+        },
+        "status": {
+          "with_client": "La client · trimiterea {n}",
+          "feedback": "Feedback primit",
+          "sent_to_editor": "Trimis editorului",
+          "approved": "Aprobat de client",
+          "withdrawn": "Retras"
+        },
+        "decision": {
+          "approved": "Aprobată",
+          "changes_requested": "Modificări cerute",
+          "none": "Nedecis"
+        },
+        "batch": {
+          "title": "Lot client",
+          "sub": "Ce are brandul și ce a spus.",
+          "back": "Înapoi la livrabile",
+          "sentLine": "Trimis {when} de {who}",
+          "withdrawnLine": "Retras {when} de {who}",
+          "note": "Mesaj pentru brand",
+          "empty": "Acest lot nu conține reclame.",
+          "version": "V{n}",
+          "retired": "Scoasă din uz",
+          "retiredLine": "Această reclamă a fost scoasă din uz: clientul nu o mai vede și nu se mai numără.",
+          "hookChanged": "Textul hookului s-a schimbat după trimitere.",
+          "newer": "Există o versiune mai nouă decât cea a clientului (V{n}).",
+          "sendAgain": "Trimite din nou",
+          "withdraw": "Retrage",
+          "withdrawTitle": "Retragi acest lot?",
+          "withdrawBody": "Brandul nu va mai vedea aceste reclame. Le poți trimite din nou într-un lot nou.",
+          "staffLine": "Doar un admin sau un manager poate modifica acest lot."
+        },
+        "feedback": {
+          "title": "Feedbackul brandului",
+          "empty": "Brandul nu a trimis încă feedback.",
+          "sending": "Trimiterea {n}",
+          "by": "Trimis de {who} · {when}",
+          "counts": "Aprobate: {approved} · modificări cerute: {changes} · comentarii: {comments}",
+          "forwarded": "Trimis editorului {when} de {who}",
+          "decidedBy": "{who} · {when}",
+          "conversation": "Conversație cu clientul ({count})",
+          "internal": "Conversație internă",
+          "noComments": "Nu există comentarii la această reclamă.",
+          "client": "Client",
+          "agency": "Agenție",
+          "removed": "Acest comentariu a fost eliminat.",
+          "reply": "Răspunde brandului",
+          "replySend": "Răspunde",
+          "editorNote": "Notă pentru editor (opțional)",
+          "forward": "Trimite editorului",
+          "forwardHint": "Editorul primește reclamele la care brandul a cerut modificări, cu comentariile lor. Adaugă o notă dacă vrei.",
+          "forwardSend": "Trimite editorului"
+        },
+        "library": {
+          "title": "Biblioteca de reclame",
+          "sub": "Fiecare reclamă aprobată de brand, gata pentru echipa lui media.",
+          "wave": "Val",
+          "allWaves": "Toate valurile",
+          "empty": "Brandul nu a aprobat încă nicio reclamă.",
+          "count": "{count} reclamă aprobată | Reclame aprobate: {count}",
+          "play": "Redă {ad}",
+          "download": "Descarcă {ad}",
+          "label": "{ad} · V{n}",
+          "tab": "Biblioteca de reclame",
+          "tabBrand": "Brand"
+        },
+        "editor": {
+          "title": "De la client"
+        },
+        "errors": {
+          "empty": "Alege cel puțin un creator.",
+          "noPeople": "Nimeni de la brand nu are încă acces la portal. Invită mai întâi pe cineva.",
+          "jobInLiveBatch": "Reclamele unui creator sunt deja la client în alt lot.",
+          "nameTaken": "Alt lot din acest val are acest nume.",
+          "jobNotApproved": "Toate reclamele unui creator trebuie să fie mai întâi aprobate.",
+          "submitted": "Brandul a trimis deja feedback pentru acest lot, deci nu mai poate fi retras.",
+          "withdrawn": "Acest lot a fost retras.",
+          "nothingNew": "Nicio reclamă nu are o versiune aprobată mai nouă decât cea a clientului.",
+          "awaitingClient": "Brandul nu a trimis încă feedback pentru trimiterea curentă.",
+          "forwarded": "Acest feedback a fost deja trimis editorului.",
+          "submissionStale": "Lotul a fost trimis din nou după acest feedback. Folosește feedbackul cel mai nou.",
+          "nothingToSend": "Nu există nimic de trimis editorului.",
+          "roundOpen": "Reclamele acestui creator sunt deja într-o rundă de revizie.",
+          "notClient": "Poți răspunde doar la comentariile brandului."
         }
       }
     }

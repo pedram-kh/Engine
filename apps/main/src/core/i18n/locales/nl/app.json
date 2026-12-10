@@ -3729,7 +3729,8 @@
         "commentsOn": "De opmerkingen staan bij V{v}, de teruggestuurde versie. Schakel ernaar om ze in beeld te zien.",
         "approvedLocked": "Goedgekeurd. Deze ad is vergrendeld: geen nieuwe versie.",
         "noteFrom": "Notitie van {name}",
-        "replyClosed": "Antwoorden sluiten zodra een nieuwe versie is geüpload."
+        "replyClosed": "Antwoorden sluiten zodra een nieuwe versie is geüpload.",
+        "roundResubmitted": "Ronde {n} · opnieuw ingediend"
       },
       "board": {
         "chip": {
@@ -3737,6 +3738,120 @@
           "changes_requested": "Ads: wijzigingen gevraagd",
           "partly": "Ads: {approved} van {total} goedgekeurd",
           "approved": "Ads: goedgekeurd"
+        }
+      },
+      "client": {
+        "cancel": "Annuleren",
+        "close": "Sluiten",
+        "formerClient": "een voormalig klantcontact",
+        "send": {
+          "open": "Naar klant sturen",
+          "staffLine": "Alleen een admin of manager kan ads naar de klant sturen.",
+          "title": "Naar klant sturen",
+          "sub": "De portalgebruikers van het merk zien deze ads in één batch, gegroepeerd per creator, en sturen al hun feedback in één keer.",
+          "name": "Naam van de batch",
+          "namePlaceholder": "Oktoberbatch",
+          "creators": "Creators",
+          "noCreators": "Nog geen creator in deze wave heeft ads.",
+          "adCount": "{count} ad | {count} ads",
+          "inBatch": "Al bij de klant in ‘{batch}’.",
+          "notApproved": "Nog niet alle ads van deze creator zijn goedgekeurd.",
+          "downloads": "Downloads van goedgekeurde ads toestaan",
+          "downloadsHint": "Het merk kan een ad downloaden zodra het die heeft goedgekeurd.",
+          "note": "Bericht (optioneel)",
+          "noteHint": "Bovenaan de batch in het portaal getoond. Nooit per e-mail verstuurd.",
+          "summary": "{count} ad wordt verstuurd | {count} ads worden verstuurd",
+          "send": "Versturen"
+        },
+        "rail": {
+          "title": "Klantbatches",
+          "empty": "Nog niets naar de klant gestuurd.",
+          "counts": "{total} ads · {approved} goedgekeurd · {changes} wijzigingen gevraagd",
+          "newer": "{count} ad heeft een nieuwere versie | {count} ads hebben een nieuwere versie"
+        },
+        "status": {
+          "with_client": "Bij de klant · zending {n}",
+          "feedback": "Feedback ontvangen",
+          "sent_to_editor": "Naar editor gestuurd",
+          "approved": "Goedgekeurd door de klant",
+          "withdrawn": "Ingetrokken"
+        },
+        "decision": {
+          "approved": "Goedgekeurd",
+          "changes_requested": "Wijzigingen gevraagd",
+          "none": "Niet beslist"
+        },
+        "batch": {
+          "title": "Klantbatch",
+          "sub": "Wat het merk heeft, en wat het zei.",
+          "back": "Terug naar de deliverables",
+          "sentLine": "Verstuurd {when} door {who}",
+          "withdrawnLine": "Ingetrokken {when} door {who}",
+          "note": "Bericht aan het merk",
+          "empty": "Deze batch bevat geen ads.",
+          "version": "V{n}",
+          "retired": "Vervallen",
+          "retiredLine": "Deze ad is vervallen: de klant ziet hem niet meer en hij telt niet mee.",
+          "hookChanged": "De hooktekst is gewijzigd nadat dit was verstuurd.",
+          "newer": "Er is een nieuwere versie dan die van de klant (V{n}).",
+          "sendAgain": "Opnieuw versturen",
+          "withdraw": "Intrekken",
+          "withdrawTitle": "Deze batch intrekken?",
+          "withdrawBody": "Het merk ziet deze ads dan niet meer. Je kunt ze opnieuw versturen in een nieuwe batch.",
+          "staffLine": "Alleen een admin of manager kan deze batch wijzigen."
+        },
+        "feedback": {
+          "title": "Feedback van het merk",
+          "empty": "Het merk heeft nog geen feedback gestuurd.",
+          "sending": "Zending {n}",
+          "by": "Verstuurd door {who} · {when}",
+          "counts": "{approved} goedgekeurd · {changes} wijzigingen gevraagd · {comments} opmerkingen",
+          "forwarded": "Naar de editor gestuurd {when} door {who}",
+          "decidedBy": "{who} · {when}",
+          "conversation": "Klantgesprek ({count})",
+          "internal": "Intern gesprek",
+          "noComments": "Geen opmerkingen bij deze ad.",
+          "client": "Klant",
+          "agency": "Bureau",
+          "removed": "Deze opmerking is verwijderd.",
+          "reply": "Antwoord aan het merk",
+          "replySend": "Antwoorden",
+          "editorNote": "Notitie voor de editor (optioneel)",
+          "forward": "Naar editor sturen",
+          "forwardHint": "De editor krijgt de ads waarop het merk wijzigingen vroeg, met hun opmerkingen. Voeg desgewenst een notitie toe.",
+          "forwardSend": "Naar editor sturen"
+        },
+        "library": {
+          "title": "Adbibliotheek",
+          "sub": "Elke door het merk goedgekeurde ad, klaar voor hun mediateam.",
+          "wave": "Wave",
+          "allWaves": "Alle waves",
+          "empty": "Het merk heeft nog geen ad goedgekeurd.",
+          "count": "{count} goedgekeurde ad | {count} goedgekeurde ads",
+          "play": "{ad} afspelen",
+          "download": "{ad} downloaden",
+          "label": "{ad} · V{n}",
+          "tab": "Adbibliotheek",
+          "tabBrand": "Merk"
+        },
+        "editor": {
+          "title": "Van de klant"
+        },
+        "errors": {
+          "empty": "Kies minstens één creator.",
+          "noPeople": "Nog niemand bij het merk heeft toegang tot het portaal. Nodig eerst iemand uit.",
+          "jobInLiveBatch": "De ads van een creator zijn al bij de klant in een andere batch.",
+          "nameTaken": "Een andere batch van deze wave heeft deze naam.",
+          "jobNotApproved": "Alle ads van een creator moeten eerst zijn goedgekeurd.",
+          "submitted": "Het merk heeft al feedback op deze batch gestuurd, dus intrekken kan niet meer.",
+          "withdrawn": "Deze batch is ingetrokken.",
+          "nothingNew": "Geen ad heeft een nieuwere goedgekeurde versie dan die van de klant.",
+          "awaitingClient": "Het merk heeft nog geen feedback op de huidige zending gestuurd.",
+          "forwarded": "Deze feedback is al naar de editor gestuurd.",
+          "submissionStale": "De batch is na deze feedback opnieuw verstuurd. Gebruik de nieuwste feedback.",
+          "nothingToSend": "Er is niets om naar de editor te sturen.",
+          "roundOpen": "De ads van deze creator zitten al in een revisieronde.",
+          "notClient": "Je kunt alleen reageren op opmerkingen van het merk zelf."
         }
       }
     }

@@ -813,7 +813,8 @@
           },
           "errors": {
             "type": "Ez a fájltípus nem fogadható el. Használj JPG, PNG, HEIC, M4A, MP3, WAV, MP4 vagy MOV fájlt."
-          }
+          },
+          "noteClosed": "A megjegyzésed"
         },
         "laneVideo": "Videó",
         "laneVoice": "Hang",

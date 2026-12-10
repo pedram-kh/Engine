@@ -55,6 +55,7 @@ export const EDITING_TEST_ROUTES = [
   'waves.editing:/brands/:ulid/waves/:waveUlid/editing',
   'waves.deliverables:/brands/:ulid/waves/:waveUlid/deliverables',
   'waves.editing.review:/brands/:ulid/waves/:waveUlid/editing/jobs/:jobUlid/review',
+  'waves.client-batch:/brands/:ulid/waves/:waveUlid/client-batches/:batchUlid',
   'editor.revisions:/editor/revisions',
   'editor.job.revisions:/editor/jobs/:jobUlid/revisions',
   'brands.detail:/brands/:ulid',

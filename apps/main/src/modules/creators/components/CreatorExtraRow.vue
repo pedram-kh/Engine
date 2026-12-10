@@ -70,7 +70,8 @@ onBeforeUnmount(flush)
       class="cxr__note"
       data-testid="extra-note-text"
     >
-      <span class="cxr__notelabel">{{ t('creator.ui.footage.extras.note') }}</span>
+      <!-- R.5.18 (tech-debt 164): a closed note is not optional any more; it reads "Your note". -->
+      <span class="cxr__notelabel">{{ t('creator.ui.footage.extras.noteClosed') }}</span>
       <p class="cxr__notebody">{{ item.note }}</p>
     </div>
     <template v-if="open">

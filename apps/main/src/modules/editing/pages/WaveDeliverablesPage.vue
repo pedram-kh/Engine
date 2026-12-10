@@ -12,6 +12,7 @@ import type { EditingDeliverableJob, EditingDeliverables } from '@catalyst/api-c
 import { useAgencyStore } from '@/core/stores/useAgencyStore'
 import AgencyPageHeader from '@/modules/agency/components/AgencyPageHeader.vue'
 import { useAuthStore } from '@/modules/auth/stores/useAuthStore'
+import ClientBatchesRail from '@/modules/editing/components/ClientBatchesRail.vue'
 import DeliverablesView from '@/modules/editing/components/DeliverablesView.vue'
 import { editingApi } from '@/modules/editing/api/editing.api'
 import { reviewable } from '@/modules/editing/jobView'
@@ -26,6 +27,13 @@ const brandUlid = route.params.ulid as string
 const waveUlid = route.params.waveUlid as string
 
 const editingOn = computed(() => authStore.user?.attributes.features?.editing === true)
+/** PL-8 Session B: the Client batches card, only while `features.client_ad_review` is on (a conditional slot: off passes no slot, so no node and no request). */
+const clientReviewOn = computed(
+  () => authStore.user?.attributes.features?.client_ad_review === true,
+)
+const canSend = computed(
+  () => agencyStore.currentRole === 'agency_admin' || agencyStore.currentRole === 'agency_manager',
+)
 const data = ref<EditingDeliverables | null>(null)
 const state = ref<'loading' | 'ready' | 'error'>('loading')
 
@@ -103,7 +111,18 @@ onMounted(async () => {
         :agency-id="agencyStore.currentAgencyId"
         :data="data"
         :job-link="reviewLink"
-      />
+        :client-review="clientReviewOn || undefined"
+      >
+        <template v-if="clientReviewOn" #rail>
+          <ClientBatchesRail
+            :agency-id="agencyStore.currentAgencyId"
+            :brand-id="brandUlid"
+            :wave-id="waveUlid"
+            :data="data"
+            :can-send="canSend"
+          />
+        </template>
+      </DeliverablesView>
     </div>
   </div>
 </template>

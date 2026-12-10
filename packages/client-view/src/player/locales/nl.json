@@ -10,7 +10,8 @@
     "pause": "Pauze",
     "play": "Afspelen",
     "scrub": "Positie in de video",
-    "speed": "Snelheid {speed}×"
+    "speed": "Snelheid {speed}×",
+    "cannotPlayNoDownload": "Deze browser kan deze clip niet afspelen. Probeer Chrome, Edge of Safari, of vraag je bureau om een kopie."
   },
   "comments": {
     "all": "Opmerkingen",
