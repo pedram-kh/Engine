@@ -6,6 +6,7 @@ use Illuminate\Database\QueryException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
+use PHPUnit\Framework\Assert;
 use Tests\Support\Pl8Fixtures as P;
 use Tests\TestCase;
 
@@ -33,7 +34,7 @@ function p8Insert(string $table, array $row): ?string
 function p8SchemaWorld(): array
 {
     if (DB::getDriverName() !== 'pgsql') {
-        test()->markTestSkipped('The CHECK constraints are PostgreSQL only.');
+        Assert::markTestSkipped('The CHECK constraints are PostgreSQL only.');
     }
     $w = P::approved();
     $w['batch'] = P::batch((string) P::send($w)->assertCreated()->json('data.id'));
