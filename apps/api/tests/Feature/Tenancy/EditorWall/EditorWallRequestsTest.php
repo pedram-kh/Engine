@@ -141,7 +141,10 @@ it('gives admin, manager and staff byte-identical answers with editing_enabled o
             Feature::activate(EditingEnabled::NAME);
             $on = pl71Get($w[$who], $url);
             expect($on->status())->toBe($off->status(), "{$who} {$module}");
-            expect((string) $on->getContent())->toBe((string) $off->getContent(), "{$who} {$module}");
+            // A signed link (the brand logo) is made per request: across a second boundary its expiry reads 3599 against 3600 and
+            // its signature differs (CI run 48524484726). The signed query is left out; every other byte is compared.
+            $unsigned = static fn (string $body): string => (string) preg_replace('/\?X-Amz-[^"]*/', '', $body);
+            expect($unsigned((string) $on->getContent()))->toBe($unsigned((string) $off->getContent()), "{$who} {$module}");
         }
     }
 });

@@ -21,7 +21,7 @@ it('the overview, the folder and the item carry the market of the creator\'s slo
     $batch = (string) P::send($w)->assertCreated()->json('data.id');
     $item = P::items($batch)[0];
     $job = EditingJob::query()->withoutGlobalScopes()->findOrFail($item->job_id);
-    $slot = WaveCreator::query()->withoutGlobalScopes()->findOrFail(HandoffBrief::query()->withoutGlobalScopes()->whereKey($job->brief_id)->value('wave_creator_id'));
+    $slot = WaveCreator::query()->withoutGlobalScopes()->whereKey(HandoffBrief::query()->withoutGlobalScopes()->whereKey($job->brief_id)->value('wave_creator_id'))->firstOrFail();
     $market = WaveMarket::query()->withoutGlobalScopes()->findOrFail($slot->market_id);
     $expected = ['code' => $market->code, 'name' => $market->name];
     expect($market->code)->not->toBe('');

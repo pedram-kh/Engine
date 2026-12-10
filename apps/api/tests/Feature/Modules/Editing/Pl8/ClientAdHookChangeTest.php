@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Modules\Boards\Models\BoardCard;
+use App\Modules\Editing\Models\ClientAdBatchItem;
 use App\Modules\Editing\Models\ClientAdSubmission;
 use App\Modules\Editing\Models\EditingAd;
 use App\Modules\Editing\Models\EditingRound;
@@ -150,6 +151,7 @@ it('R.5.13: after a new cut against the new words is sent again, its item shows 
 
     $newA = collect(P::current($batch))->firstWhere('ad_id', $a->ad_id);
     expect($newA)->not->toBeNull();
+    assert($newA instanceof ClientAdBatchItem);
     expect($z->get("ads/items/{$newA->ulid}")->assertOk()->json('data.script.hook.texts.audio.en'))->toBe('A better hook');
     expect($z->get("ads/items/{$b->ulid}")->assertOk()->json('data.script.hook.texts.audio.en'))->toBe('Hello there');
     $rows = F::as($w['manager'])->getJson(P::batchUrl($w, $batch))->assertOk()->json('data.items');
