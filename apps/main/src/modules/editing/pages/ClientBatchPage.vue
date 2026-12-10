@@ -33,9 +33,9 @@ import {
 import {
   batchStatus,
   canSendAgain,
+  countWords,
   canWithdraw,
   CLIENT_BATCH_TONES,
-  countingItems,
   decisionCounts,
   decisionTone,
 } from '@/modules/editing/clientBatchView'
@@ -284,11 +284,14 @@ onMounted(async () => {
               data-test="client-batch-status"
             />
             <span class="text-body-2 editing-text-secondary" data-test="client-batch-counts">{{
-              t('app.editing.client.rail.counts', {
-                total: countingItems(batch).length,
-                approved: counts.approved,
-                changes: counts.changes,
-              })
+              t(
+                'app.editing.client.rail.counts',
+                countWords(t, {
+                  total: counts.total,
+                  approved: counts.approved,
+                  changes: counts.changes,
+                }),
+              )
             }}</span>
           </div>
           <p class="text-caption editing-text-secondary mb-0 mt-2" data-test="client-batch-sent">
@@ -414,11 +417,14 @@ onMounted(async () => {
           </div>
           <p class="text-caption editing-text-secondary mb-2">
             {{
-              t('app.editing.client.feedback.counts', {
-                approved: s.counts.approved,
-                changes: s.counts.changes_requested,
-                comments: s.counts.comments,
-              })
+              t(
+                'app.editing.client.feedback.counts',
+                countWords(t, {
+                  approved: s.counts.approved,
+                  changes: s.counts.changes_requested,
+                  comments: s.counts.comments,
+                }),
+              )
             }}
           </p>
           <p

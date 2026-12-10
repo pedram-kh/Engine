@@ -50,7 +50,12 @@ export function countingItems(batch: ClientBatch): ClientBatch['items'] {
   return batch.items.filter((i) => !i.retired)
 }
 
+/**
+ * The counts of the CURRENT sending (what the client is being asked about now). `total` has the same scope: after Send again the line
+ * read "3 ads · 0 approved", counting every ad but only this sending's decisions (the walk stack's browser run).
+ */
 export function decisionCounts(batch: ClientBatch): {
+  total: number
   approved: number
   changes: number
   open: number
@@ -58,7 +63,7 @@ export function decisionCounts(batch: ClientBatch): {
   const items = countingItems(batch).filter((i) => i.in_sending)
   const approved = items.filter((i) => i.client_decision === 'approved').length
   const changes = items.filter((i) => i.client_decision === 'changes_requested').length
-  return { approved, changes, open: items.length - approved - changes }
+  return { total: items.length, approved, changes, open: items.length - approved - changes }
 }
 
 /** Withdraw is offered only while no Submit exists (R.5.9) and the batch is still out. */
@@ -77,4 +82,28 @@ export function canSendAgain(batch: ClientBatch): boolean {
     currentSubmission(batch) !== null &&
     countingItems(batch).some((i) => i.newer_version)
   )
+}
+
+type Translate = (key: string, named: Record<string, unknown>, plural?: number) => string
+
+/**
+ * The named values of the batch count lines (`app.editing.client.rail.counts`, `…feedback.counts`): the raw numbers, which the
+ * label-style locales use ("Reklamy: 3"), and each count as its own plural phrase, which English and the number-first locales use
+ * ("1 change asked", not "1 changes asked"; the walk stack's browser run).
+ */
+export function countWords(
+  t: Translate,
+  c: { total?: number; approved: number; changes: number; comments?: number },
+): Record<string, number | string> {
+  const word = (k: string, n: number): string => t(`app.editing.client.count.${k}`, { count: n }, n)
+  return {
+    total: c.total ?? 0,
+    approved: c.approved,
+    changes: c.changes,
+    comments: c.comments ?? 0,
+    nAds: word('ads', c.total ?? 0),
+    nApproved: word('approved', c.approved),
+    nChanges: word('changes', c.changes),
+    nComments: word('comments', c.comments ?? 0),
+  }
 }

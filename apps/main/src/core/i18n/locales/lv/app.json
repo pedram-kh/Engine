@@ -3852,6 +3852,12 @@
           "nothingToSend": "Montētājam nav ko sūtīt.",
           "roundOpen": "Šī veidotāja reklāmas jau ir labošanas kārtā.",
           "notClient": "Vari atbildēt tikai uz paša zīmola komentāriem."
+        },
+        "count": {
+          "ads": "Reklāmas: {count} | Reklāmas: {count}",
+          "approved": "apstiprinātas: {count} | apstiprinātas: {count}",
+          "changes": "lūgtas izmaiņas: {count} | lūgtas izmaiņas: {count}",
+          "comments": "komentāri: {count} | komentāri: {count}"
         }
       }
     }

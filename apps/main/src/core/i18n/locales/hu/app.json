@@ -3766,7 +3766,7 @@
         "rail": {
           "title": "Ügyfélcsomagok",
           "empty": "Az ügyfélnek még semmi nem lett elküldve.",
-          "counts": "{total} hirdetés · {approved} jóváhagyva · {changes} módosítást kértek",
+          "counts": "{nAds} · {nApproved} · {nChanges}",
           "newer": "{count} hirdetésnek van újabb verziója | {count} hirdetésnek van újabb verziója"
         },
         "status": {
@@ -3805,7 +3805,7 @@
           "empty": "A márka még nem küldött visszajelzést.",
           "sending": "{n}. küldés",
           "by": "Küldte: {who} · {when}",
-          "counts": "{approved} jóváhagyva · {changes} módosítást kértek · {comments} hozzászólás",
+          "counts": "{nApproved} · {nChanges} · {nComments}",
           "forwarded": "Elküldve a vágónak: {when}, küldte: {who}",
           "decidedBy": "{who} · {when}",
           "conversation": "Beszélgetés az ügyféllel ({count})",
@@ -3852,6 +3852,12 @@
           "nothingToSend": "Nincs mit elküldeni a vágónak.",
           "roundOpen": "Ennek az alkotónak a hirdetései már javítási körben vannak.",
           "notClient": "Csak a márka saját hozzászólásaira válaszolhatsz."
+        },
+        "count": {
+          "ads": "{count} hirdetés | {count} hirdetés",
+          "approved": "{count} jóváhagyva | {count} jóváhagyva",
+          "changes": "{count} módosítást kértek | {count} módosítást kértek",
+          "comments": "{count} hozzászólás | {count} hozzászólás"
         }
       }
     }

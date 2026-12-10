@@ -3852,6 +3852,12 @@
           "nothingToSend": "Nie ma nic do wysłania montażyście.",
           "roundOpen": "Reklamy tego twórcy są już w rundzie poprawek.",
           "notClient": "Możesz odpowiadać tylko na komentarze samej marki."
+        },
+        "count": {
+          "ads": "Reklamy: {count} | Reklamy: {count}",
+          "approved": "zatwierdzone: {count} | zatwierdzone: {count}",
+          "changes": "prośby o zmiany: {count} | prośby o zmiany: {count}",
+          "comments": "komentarze: {count} | komentarze: {count}"
         }
       }
     }

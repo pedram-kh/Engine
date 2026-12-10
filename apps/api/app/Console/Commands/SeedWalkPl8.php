@@ -17,7 +17,7 @@ use Illuminate\Support\Facades\Hash;
  */
 final class SeedWalkPl8 extends Command
 {
-    protected $signature = 'walk:seed-pl8 {password : The password for every walk agency, editor and creator account (at least 12 characters)} {--addresses= : Write the table of sign-ins (no password) to this file}';
+    protected $signature = 'walk:seed-pl8 {password : The password for every walk agency, editor and creator account (at least 12 characters)} {--addresses= : Write the table of sign-ins (no password) to this file} {--without-batch : Build everything but the sent batch (the agency browser spec sends it)}';
 
     protected $description = 'Build the PL-8 walk data on a throwaway local database and print who signs in how.';
 
@@ -42,10 +42,12 @@ final class SeedWalkPl8 extends Command
         }
         $this->line("Database: {$db}");
         Pl8WalkSeeder::$password = $password;
+        Pl8WalkSeeder::$withoutBatch = (bool) $this->option('without-batch');
         try {
             $this->call('db:seed', ['--class' => Pl8WalkSeeder::class, '--force' => true]);
         } finally {
             Pl8WalkSeeder::$password = null;
+            Pl8WalkSeeder::$withoutBatch = false;
         }
         // As in the PL-7.3 walk: the typed password goes on every account of this throwaway database. Only the count is printed.
         $all = DB::table('users')->update(['password' => Hash::make($password)]);

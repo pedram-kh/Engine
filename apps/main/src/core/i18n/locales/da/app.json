@@ -3766,7 +3766,7 @@
         "rail": {
           "title": "Kundepakker",
           "empty": "Intet sendt til kunden endnu.",
-          "counts": "{total} annoncer · {approved} godkendt · {changes} ændringer ønsket",
+          "counts": "{nAds} · {nApproved} · {nChanges}",
           "newer": "{count} annonce har en nyere version | {count} annoncer har en nyere version"
         },
         "status": {
@@ -3805,7 +3805,7 @@
           "empty": "Brandet har ikke sendt feedback endnu.",
           "sending": "Forsendelse {n}",
           "by": "Sendt af {who} · {when}",
-          "counts": "{approved} godkendt · {changes} ændringer ønsket · {comments} kommentarer",
+          "counts": "{nApproved} · {nChanges} · {nComments}",
           "forwarded": "Sendt til klipperen {when} af {who}",
           "decidedBy": "{who} · {when}",
           "conversation": "Kundesamtale ({count})",
@@ -3852,6 +3852,12 @@
           "nothingToSend": "Der er intet at sende til klipperen.",
           "roundOpen": "Denne creators annoncer er allerede i en revisionsrunde.",
           "notClient": "Du kan kun svare på brandets egne kommentarer."
+        },
+        "count": {
+          "ads": "{count} annonce | {count} annoncer",
+          "approved": "{count} godkendt | {count} godkendt",
+          "changes": "{count} ændring ønsket | {count} ændringer ønsket",
+          "comments": "{count} kommentar | {count} kommentarer"
         }
       }
     }

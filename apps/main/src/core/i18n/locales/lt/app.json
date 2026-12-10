@@ -3852,6 +3852,12 @@
           "nothingToSend": "Montuotojui nėra ko siųsti.",
           "roundOpen": "Šio kūrėjo reklamos jau yra taisymo etape.",
           "notClient": "Galite atsakyti tik į paties prekės ženklo komentarus."
+        },
+        "count": {
+          "ads": "Reklamos: {count} | Reklamos: {count}",
+          "approved": "patvirtinta: {count} | patvirtinta: {count}",
+          "changes": "prašoma pakeitimų: {count} | prašoma pakeitimų: {count}",
+          "comments": "komentarai: {count} | komentarai: {count}"
         }
       }
     }

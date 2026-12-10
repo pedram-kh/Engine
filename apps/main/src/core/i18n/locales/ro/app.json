@@ -3852,6 +3852,12 @@
           "nothingToSend": "Nu există nimic de trimis editorului.",
           "roundOpen": "Reclamele acestui creator sunt deja într-o rundă de revizie.",
           "notClient": "Poți răspunde doar la comentariile brandului."
+        },
+        "count": {
+          "ads": "Reclame: {count} | Reclame: {count}",
+          "approved": "aprobate: {count} | aprobate: {count}",
+          "changes": "modificări cerute: {count} | modificări cerute: {count}",
+          "comments": "comentarii: {count} | comentarii: {count}"
         }
       }
     }

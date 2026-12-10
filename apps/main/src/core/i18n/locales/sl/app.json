@@ -3852,6 +3852,12 @@
           "nothingToSend": "Montažerju ni ničesar za poslati.",
           "roundOpen": "Oglasi tega ustvarjalca so že v krogu popravkov.",
           "notClient": "Odgovorite lahko le na komentarje same znamke."
+        },
+        "count": {
+          "ads": "Oglasi: {count} | Oglasi: {count}",
+          "approved": "odobreni: {count} | odobreni: {count}",
+          "changes": "zahtevane spremembe: {count} | zahtevane spremembe: {count}",
+          "comments": "komentarji: {count} | komentarji: {count}"
         }
       }
     }

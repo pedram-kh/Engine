@@ -3766,7 +3766,7 @@
         "rail": {
           "title": "Kliendi partiid",
           "empty": "Kliendile pole veel midagi saadetud.",
-          "counts": "{total} reklaami · {approved} heaks kiidetud · {changes} muudatust palutud",
+          "counts": "{nAds} · {nApproved} · {nChanges}",
           "newer": "{count} reklaamil on uuem versioon | {count} reklaamil on uuem versioon"
         },
         "status": {
@@ -3805,7 +3805,7 @@
           "empty": "Bränd pole veel tagasisidet saatnud.",
           "sending": "Saatmine {n}",
           "by": "Saatja {who} · {when}",
-          "counts": "{approved} heaks kiidetud · {changes} muudatust palutud · {comments} kommentaari",
+          "counts": "{nApproved} · {nChanges} · {nComments}",
           "forwarded": "Saadetud monteerijale {when}, saatja {who}",
           "decidedBy": "{who} · {when}",
           "conversation": "Vestlus kliendiga ({count})",
@@ -3852,6 +3852,12 @@
           "nothingToSend": "Monteerijale pole midagi saata.",
           "roundOpen": "Selle looja reklaamid on juba parandusringis.",
           "notClient": "Saad vastata ainult brändi enda kommentaaridele."
+        },
+        "count": {
+          "ads": "{count} reklaam | {count} reklaami",
+          "approved": "{count} heaks kiidetud | {count} heaks kiidetud",
+          "changes": "{count} muudatus palutud | {count} muudatust palutud",
+          "comments": "{count} kommentaar | {count} kommentaari"
         }
       }
     }

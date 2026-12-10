@@ -3766,7 +3766,7 @@
         "rail": {
           "title": "Kundenpakete",
           "empty": "Noch nichts an den Kunden gesendet.",
-          "counts": "{total} Ads · {approved} freigegeben · {changes} Änderungen gewünscht",
+          "counts": "{nAds} · {nApproved} · {nChanges}",
           "newer": "{count} Ad hat eine neuere Version | {count} Ads haben eine neuere Version"
         },
         "status": {
@@ -3805,7 +3805,7 @@
           "empty": "Die Marke hat noch kein Feedback gesendet.",
           "sending": "Sendung {n}",
           "by": "Gesendet von {who} · {when}",
-          "counts": "{approved} freigegeben · {changes} Änderungen gewünscht · {comments} Kommentare",
+          "counts": "{nApproved} · {nChanges} · {nComments}",
           "forwarded": "An den Cutter gesendet {when} von {who}",
           "decidedBy": "{who} · {when}",
           "conversation": "Kundengespräch ({count})",
@@ -3852,6 +3852,12 @@
           "nothingToSend": "Es gibt nichts an den Cutter zu senden.",
           "roundOpen": "Die Ads dieses Creators sind bereits in einer Überarbeitungsrunde.",
           "notClient": "Du kannst nur auf die eigenen Kommentare der Marke antworten."
+        },
+        "count": {
+          "ads": "{count} Ad | {count} Ads",
+          "approved": "{count} freigegeben | {count} freigegeben",
+          "changes": "{count} Änderung gewünscht | {count} Änderungen gewünscht",
+          "comments": "{count} Kommentar | {count} Kommentare"
         }
       }
     }

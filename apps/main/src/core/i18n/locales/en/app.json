@@ -3766,7 +3766,7 @@
         "rail": {
           "title": "Client batches",
           "empty": "Nothing sent to the client yet.",
-          "counts": "{total} ads · {approved} approved · {changes} changes asked",
+          "counts": "{nAds} · {nApproved} · {nChanges}",
           "newer": "{count} ad has a newer version | {count} ads have a newer version"
         },
         "status": {
@@ -3805,7 +3805,7 @@
           "empty": "The brand has not sent feedback yet.",
           "sending": "Sending {n}",
           "by": "Sent by {who} · {when}",
-          "counts": "{approved} approved · {changes} changes asked · {comments} comments",
+          "counts": "{nApproved} · {nChanges} · {nComments}",
           "forwarded": "Sent to the editor {when} by {who}",
           "decidedBy": "{who} · {when}",
           "conversation": "Client conversation ({count})",
@@ -3852,6 +3852,12 @@
           "nothingToSend": "There is nothing to send to the editor.",
           "roundOpen": "This creator's ads are already in a revision round.",
           "notClient": "You can only reply to the brand's own comments."
+        },
+        "count": {
+          "ads": "{count} ad | {count} ads",
+          "approved": "{count} approved | {count} approved",
+          "changes": "{count} change asked | {count} changes asked",
+          "comments": "{count} comment | {count} comments"
         }
       }
     }

@@ -3766,7 +3766,7 @@
         "rail": {
           "title": "Lots client",
           "empty": "Rien n’a encore été envoyé au client.",
-          "counts": "{total} pubs · {approved} approuvées · {changes} modifications demandées",
+          "counts": "{nAds} · {nApproved} · {nChanges}",
           "newer": "{count} pub a une version plus récente | {count} pubs ont une version plus récente"
         },
         "status": {
@@ -3805,7 +3805,7 @@
           "empty": "La marque n’a pas encore envoyé de retour.",
           "sending": "Envoi {n}",
           "by": "Envoyé par {who} · {when}",
-          "counts": "{approved} approuvées · {changes} modifications demandées · {comments} commentaires",
+          "counts": "{nApproved} · {nChanges} · {nComments}",
           "forwarded": "Envoyé au monteur {when} par {who}",
           "decidedBy": "{who} · {when}",
           "conversation": "Conversation client ({count})",
@@ -3852,6 +3852,12 @@
           "nothingToSend": "Il n’y a rien à envoyer au monteur.",
           "roundOpen": "Les pubs de ce créateur sont déjà dans un cycle de révision.",
           "notClient": "Vous ne pouvez répondre qu’aux commentaires de la marque."
+        },
+        "count": {
+          "ads": "{count} pub | {count} pubs",
+          "approved": "{count} approuvée | {count} approuvées",
+          "changes": "{count} modification demandée | {count} modifications demandées",
+          "comments": "{count} commentaire | {count} commentaires"
         }
       }
     }

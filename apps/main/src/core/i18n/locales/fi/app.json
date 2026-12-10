@@ -3766,7 +3766,7 @@
         "rail": {
           "title": "Asiakaserät",
           "empty": "Asiakkaalle ei ole vielä lähetetty mitään.",
-          "counts": "{total} mainosta · {approved} hyväksytty · {changes} muutospyyntöä",
+          "counts": "{nAds} · {nApproved} · {nChanges}",
           "newer": "{count} mainoksesta on uudempi versio | {count} mainoksesta on uudempi versio"
         },
         "status": {
@@ -3805,7 +3805,7 @@
           "empty": "Brändi ei ole vielä lähettänyt palautetta.",
           "sending": "Lähetys {n}",
           "by": "Lähettäjä {who} · {when}",
-          "counts": "{approved} hyväksytty · {changes} muutospyyntöä · {comments} kommenttia",
+          "counts": "{nApproved} · {nChanges} · {nComments}",
           "forwarded": "Lähetetty editoijalle {when}, lähettäjä {who}",
           "decidedBy": "{who} · {when}",
           "conversation": "Keskustelu asiakkaan kanssa ({count})",
@@ -3852,6 +3852,12 @@
           "nothingToSend": "Editoijalle ei ole mitään lähetettävää.",
           "roundOpen": "Tämän tekijän mainokset ovat jo korjauskierroksella.",
           "notClient": "Voit vastata vain brändin omiin kommentteihin."
+        },
+        "count": {
+          "ads": "{count} mainos | {count} mainosta",
+          "approved": "{count} hyväksytty | {count} hyväksytty",
+          "changes": "{count} muutospyyntö | {count} muutospyyntöä",
+          "comments": "{count} kommentti | {count} kommenttia"
         }
       }
     }

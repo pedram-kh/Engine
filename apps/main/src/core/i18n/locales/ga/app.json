@@ -3852,6 +3852,12 @@
           "nothingToSend": "Níl aon rud le seoladh chuig an eagarthóir.",
           "roundOpen": "Tá fógraí an chruthaitheora seo i mbabhta athbhreithnithe cheana.",
           "notClient": "Ní féidir leat freagra a thabhairt ach ar thráchtanna an bhranda féin."
+        },
+        "count": {
+          "ads": "Fógraí: {count} | Fógraí: {count}",
+          "approved": "faofa: {count} | faofa: {count}",
+          "changes": "athruithe iarrtha: {count} | athruithe iarrtha: {count}",
+          "comments": "tráchtanna: {count} | tráchtanna: {count}"
         }
       }
     }

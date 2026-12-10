@@ -3852,6 +3852,12 @@
           "nothingToSend": "Strihačovi nie je čo odoslať.",
           "roundOpen": "Reklamy tohto tvorcu sú už v kole opráv.",
           "notClient": "Odpovedať môžete len na komentáre samotnej značky."
+        },
+        "count": {
+          "ads": "Reklamy: {count} | Reklamy: {count}",
+          "approved": "schválené: {count} | schválené: {count}",
+          "changes": "požadované zmeny: {count} | požadované zmeny: {count}",
+          "comments": "komentáre: {count} | komentáre: {count}"
         }
       }
     }

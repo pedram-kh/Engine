@@ -3766,7 +3766,7 @@
         "rail": {
           "title": "Klantbatches",
           "empty": "Nog niets naar de klant gestuurd.",
-          "counts": "{total} ads · {approved} goedgekeurd · {changes} wijzigingen gevraagd",
+          "counts": "{nAds} · {nApproved} · {nChanges}",
           "newer": "{count} ad heeft een nieuwere versie | {count} ads hebben een nieuwere versie"
         },
         "status": {
@@ -3805,7 +3805,7 @@
           "empty": "Het merk heeft nog geen feedback gestuurd.",
           "sending": "Zending {n}",
           "by": "Verstuurd door {who} · {when}",
-          "counts": "{approved} goedgekeurd · {changes} wijzigingen gevraagd · {comments} opmerkingen",
+          "counts": "{nApproved} · {nChanges} · {nComments}",
           "forwarded": "Naar de editor gestuurd {when} door {who}",
           "decidedBy": "{who} · {when}",
           "conversation": "Klantgesprek ({count})",
@@ -3852,6 +3852,12 @@
           "nothingToSend": "Er is niets om naar de editor te sturen.",
           "roundOpen": "De ads van deze creator zitten al in een revisieronde.",
           "notClient": "Je kunt alleen reageren op opmerkingen van het merk zelf."
+        },
+        "count": {
+          "ads": "{count} ad | {count} ads",
+          "approved": "{count} goedgekeurd | {count} goedgekeurd",
+          "changes": "{count} wijziging gevraagd | {count} wijzigingen gevraagd",
+          "comments": "{count} opmerking | {count} opmerkingen"
         }
       }
     }

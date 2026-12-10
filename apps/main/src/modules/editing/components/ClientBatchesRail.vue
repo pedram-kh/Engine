@@ -20,6 +20,7 @@ import {
   batchStatus,
   CLIENT_BATCH_TONES,
   countingItems,
+  countWords,
   decisionCounts,
 } from '@/modules/editing/clientBatchView'
 
@@ -68,8 +69,8 @@ onMounted(load)
 </script>
 
 <template>
-  <div class="dlv__card editing-surface cbr" data-test="client-batches">
-    <h2 class="dlv__h2">{{ t('app.editing.client.rail.title') }}</h2>
+  <div class="editing-surface cbr" data-test="client-batches">
+    <h2 class="cbr__h2">{{ t('app.editing.client.rail.title') }}</h2>
     <SendToClientDialog
       :agency-id="agencyId"
       :wave-id="waveId"
@@ -117,11 +118,14 @@ onMounted(load)
               class="text-caption editing-text-secondary cbr__counts"
               :data-test="`client-batch-counts-${b.id}`"
               >{{
-                t('app.editing.client.rail.counts', {
-                  total: countingItems(d).length,
-                  approved: decisionCounts(d).approved,
-                  changes: decisionCounts(d).changes,
-                })
+                t(
+                  'app.editing.client.rail.counts',
+                  countWords(t, {
+                    total: decisionCounts(d).total,
+                    approved: decisionCounts(d).approved,
+                    changes: decisionCounts(d).changes,
+                  }),
+                )
               }}</span
             >
             <span
@@ -139,6 +143,20 @@ onMounted(load)
 </template>
 
 <style scoped>
+/* The card and heading of the "This wave" card, as the rail's own rules: it is slotted in from the page, so DeliverablesView's scoped
+   rules never reach it (the walk stack's 1600 px shot showed it without padding). */
+.cbr {
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.cbr__h2 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 20px;
+}
 .cbr__list {
   list-style: none;
   padding: 0;

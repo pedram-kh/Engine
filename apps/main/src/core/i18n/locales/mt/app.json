@@ -3852,6 +3852,12 @@
           "nothingToSend": "M’hemm xejn x’jintbagħat lill-editur.",
           "roundOpen": "Ir-reklami ta’ dan il-kreatur diġà qegħdin f’rawnd ta’ reviżjoni.",
           "notClient": "Tista’ twieġeb biss għall-kummenti tal-marka nnifisha."
+        },
+        "count": {
+          "ads": "Reklami: {count} | Reklami: {count}",
+          "approved": "approvati: {count} | approvati: {count}",
+          "changes": "bidliet mitluba: {count} | bidliet mitluba: {count}",
+          "comments": "kummenti: {count} | kummenti: {count}"
         }
       }
     }

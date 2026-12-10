@@ -40,7 +40,16 @@ import {
   type ClientFeedback,
   type ClientLibrary,
 } from '@/modules/editing/api/clientReview.api'
-import { batchStatus, canSendAgain, canWithdraw } from '@/modules/editing/clientBatchView'
+import { createI18n } from 'vue-i18n'
+
+import { loadLocaleMessages } from '@/core/i18n'
+import {
+  batchStatus,
+  canSendAgain,
+  canWithdraw,
+  countWords,
+  decisionCounts,
+} from '@/modules/editing/clientBatchView'
 import { deliverables, mountEditing } from '@/modules/editing/editingTestKit'
 import { followLink } from '@/modules/editing/jobView'
 import BrandAdLibrary from './components/BrandAdLibrary.vue'
@@ -488,6 +497,60 @@ describe('the batch rules (clientBatchView)', () => {
         batch({ items: [item({ newer_version: true, retired: true })], submissions: [SUBMISSION] }),
       ),
     ).toBe(false)
+  })
+})
+
+describe('the counts are of the current sending, the total too', () => {
+  it('after Send again: 1 ad in the sending, undecided; the two kept from sending 1 are not counted', () => {
+    const kept = (id: string) => item({ id, in_sending: false, client_decision: 'approved' })
+    const fresh = item({ id: 'i9', in_sending: true, client_decision: null })
+    expect(decisionCounts(batch({ items: [kept('i1'), kept('i2'), fresh] }))).toEqual({
+      total: 1,
+      approved: 0,
+      changes: 0,
+      open: 1,
+    })
+    // Control: all three in the sending, two approved.
+    const all = [
+      item({ id: 'i1', client_decision: 'approved' }),
+      item({ id: 'i2', client_decision: 'approved' }),
+      fresh,
+    ]
+    expect(decisionCounts(batch({ items: all }))).toEqual({
+      total: 3,
+      approved: 2,
+      changes: 0,
+      open: 1,
+    })
+  })
+})
+
+describe('the count lines take each count’s own plural (the walk stack read "1 changes asked")', () => {
+  it('English: one of each is singular, two are plural; Slovak keeps its label line with the raw numbers', async () => {
+    // A composition-mode instance with the real English and Slovak messages (typed by hand: the overloads expect the app's schema).
+    const i = createI18n({
+      legacy: false,
+      locale: 'en',
+      messages: { en: await loadLocaleMessages('en'), sk: await loadLocaleMessages('sk') },
+    } as never) as unknown as {
+      global: { t: Parameters<typeof countWords>[0]; locale: { value: string } }
+    }
+    const t = i.global.t
+    const line = (key: string, c: Parameters<typeof countWords>[1]): string =>
+      i.global.t(`app.editing.client.${key}.counts`, countWords(t, c))
+    expect(line('feedback', { approved: 2, changes: 1, comments: 1 })).toBe(
+      '2 approved · 1 change asked · 1 comment',
+    )
+    expect(line('feedback', { approved: 1, changes: 2, comments: 2 })).toBe(
+      '1 approved · 2 changes asked · 2 comments',
+    )
+    expect(line('rail', { total: 1, approved: 0, changes: 1 })).toBe(
+      '1 ad · 0 approved · 1 change asked',
+    )
+    i.global.locale.value = 'sk'
+    expect(line('rail', { total: 3, approved: 2, changes: 1 })).toBe(
+      'Reklamy: 3 · schválené: 2 · požadované zmeny: 1',
+    )
   })
 })
 

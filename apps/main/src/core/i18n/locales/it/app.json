@@ -3766,7 +3766,7 @@
         "rail": {
           "title": "Lotti del cliente",
           "empty": "Ancora nulla inviato al cliente.",
-          "counts": "{total} annunci · {approved} approvati · {changes} con modifiche richieste",
+          "counts": "{nAds} · {nApproved} · {nChanges}",
           "newer": "{count} annuncio ha una versione più recente | {count} annunci hanno una versione più recente"
         },
         "status": {
@@ -3805,7 +3805,7 @@
           "empty": "Il brand non ha ancora inviato feedback.",
           "sending": "Invio {n}",
           "by": "Inviato da {who} · {when}",
-          "counts": "{approved} approvati · {changes} con modifiche richieste · {comments} commenti",
+          "counts": "{nApproved} · {nChanges} · {nComments}",
           "forwarded": "Inviato all’editor {when} da {who}",
           "decidedBy": "{who} · {when}",
           "conversation": "Conversazione con il cliente ({count})",
@@ -3852,6 +3852,12 @@
           "nothingToSend": "Non c’è nulla da inviare all’editor.",
           "roundOpen": "Gli annunci di questo creator sono già in un round di revisione.",
           "notClient": "Puoi rispondere solo ai commenti del brand."
+        },
+        "count": {
+          "ads": "{count} annuncio | {count} annunci",
+          "approved": "{count} approvato | {count} approvati",
+          "changes": "{count} con modifiche richieste | {count} con modifiche richieste",
+          "comments": "{count} commento | {count} commenti"
         }
       }
     }

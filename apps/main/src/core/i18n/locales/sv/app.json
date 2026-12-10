@@ -3766,7 +3766,7 @@
         "rail": {
           "title": "Kundpaket",
           "empty": "Inget har skickats till kunden än.",
-          "counts": "{total} annonser · {approved} godkända · {changes} ändringar begärda",
+          "counts": "{nAds} · {nApproved} · {nChanges}",
           "newer": "{count} annons har en nyare version | {count} annonser har en nyare version"
         },
         "status": {
@@ -3805,7 +3805,7 @@
           "empty": "Varumärket har inte skickat feedback än.",
           "sending": "Utskick {n}",
           "by": "Skickad av {who} · {when}",
-          "counts": "{approved} godkända · {changes} ändringar begärda · {comments} kommentarer",
+          "counts": "{nApproved} · {nChanges} · {nComments}",
           "forwarded": "Skickad till redigeraren {when} av {who}",
           "decidedBy": "{who} · {when}",
           "conversation": "Kundsamtal ({count})",
@@ -3852,6 +3852,12 @@
           "nothingToSend": "Det finns inget att skicka till redigeraren.",
           "roundOpen": "Den här kreatörens annonser är redan i en revisionsrunda.",
           "notClient": "Du kan bara svara på varumärkets egna kommentarer."
+        },
+        "count": {
+          "ads": "{count} annons | {count} annonser",
+          "approved": "{count} godkänd | {count} godkända",
+          "changes": "{count} ändring begärd | {count} ändringar begärda",
+          "comments": "{count} kommentar | {count} kommentarer"
         }
       }
     }

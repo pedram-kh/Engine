@@ -3766,7 +3766,7 @@
         "rail": {
           "title": "Lotes del cliente",
           "empty": "Aún no se ha enviado nada al cliente.",
-          "counts": "{total} anuncios · {approved} aprobados · {changes} con cambios pedidos",
+          "counts": "{nAds} · {nApproved} · {nChanges}",
           "newer": "{count} anuncio tiene una versión más nueva | {count} anuncios tienen una versión más nueva"
         },
         "status": {
@@ -3805,7 +3805,7 @@
           "empty": "La marca aún no ha enviado comentarios.",
           "sending": "Envío {n}",
           "by": "Enviado por {who} · {when}",
-          "counts": "{approved} aprobados · {changes} con cambios pedidos · {comments} comentarios",
+          "counts": "{nApproved} · {nChanges} · {nComments}",
           "forwarded": "Enviado al editor {when} por {who}",
           "decidedBy": "{who} · {when}",
           "conversation": "Conversación con el cliente ({count})",
@@ -3852,6 +3852,12 @@
           "nothingToSend": "No hay nada que enviar al editor.",
           "roundOpen": "Los anuncios de este creador ya están en una ronda de revisión.",
           "notClient": "Solo puedes responder a los comentarios de la propia marca."
+        },
+        "count": {
+          "ads": "{count} anuncio | {count} anuncios",
+          "approved": "{count} aprobado | {count} aprobados",
+          "changes": "{count} con cambios pedidos | {count} con cambios pedidos",
+          "comments": "{count} comentario | {count} comentarios"
         }
       }
     }

@@ -29,6 +29,9 @@ final class Pl8WalkSeeder extends Seeder
 
     public static ?string $password = null;
 
+    /** The agency browser spec sends the batch itself: the world is built without it (`walk:seed-pl8 --without-batch`). */
+    public static bool $withoutBatch = false;
+
     public function run(): void
     {
         if (! app()->environment(['local', 'testing'])) {
@@ -45,6 +48,11 @@ final class Pl8WalkSeeder extends Seeder
             Pl73WalkSeeder::$password = null;
         }
         $this->flagOn();
+        if (self::$withoutBatch) {
+            $this->say('PL-8 walk data without a batch: the agency sends it.');
+
+            return;
+        }
         if (DB::table('client_ad_batches')->exists()) {
             $this->say('PL-8 walk data is already there.');
 
