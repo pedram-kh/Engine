@@ -55,9 +55,21 @@ The E2E jobs were **skipped** in that run (they wait for the backend), so the po
 
 1. **R.5.1 broke one existing browser test.** `specs/portal.spec.ts` "an agency session is refused by the portal…" called
    `/portal/me` with the agency's own address as `Origin` and expected 401; R.5.1 now answers 403 first. CI's `e2e-portal` job runs it,
-   so the push would have gone red. Fixed in the TEST only (`aaf959c8`): it now checks both, 403 with the agency's address and 401 with
-   the portal's own address (the session check the test is about). Break-revert O5. Pedram's word was not asked before this test change
-   (Part 1 asked for its pl62 test fix); please confirm.
+   so the push would have gone red. Fixed in the TEST only (`aaf959c8`); Pedram confirmed the push on 2026-12-10 with the ruling
+   below. Break-revert O5. Re-run alone after the ruling: 11 passed (`pl82_e2e`).
+
+   **Which answer is correct, and why (reviewer's question, 2026-12-10).** The spec runs in ONE setup only (local and CI alike: the
+   portal at `http://portal.localhost:5175`, the API at `127.0.0.1:8002`, `FRONTEND_PORTAL_URL` = the portal address). In it, the
+   agency's call is made the way the agency's helper always makes it: `Origin: http://127.0.0.1:5175` (`fixtures/stack.ts:62`). That is
+   neither the portal's address (`portal.localhost:5175`) nor the API's own (`127.0.0.1:8002`), so **"refused" (403) is the one correct
+   answer** for that call, and the test asserts exactly 403. The test does not accept either answer anywhere: its second line is a
+   SEPARATE request, the same agency cookies sent with the portal's own `Origin`, and asserts exactly 401 ("not signed in"). That second
+   request is what this test proved before R.5.1 (the agency's session does not sign anyone in at the portal); without it, the 403 alone
+   would hide whether the portal's session check still holds. So: agency address → 403 only; portal address → 401 only. (My first
+   report's words "it checks both" were unclear: two requests, one exact answer each.) The older line further down,
+   `statuses.every(s => 401 || 403 || 404)`, is unchanged from PL-4.1 and is about a client session on the AGENCY API; the line after it
+   pins `/me` to exactly 401.
+
 2. **Part 2 broke the main app's type check and one unit test.** The bell types were added to the API, the route-key contract, the
    templates and the 24 locales, but not to the shared `NotificationType` union nor the parity test's exact list. `vue-tsc` failed
    (TS2353) and `i18n-notifications-parity.spec.ts` failed. These would have turned CI's frontend job red. Fixed (`ff4e1f77`). They were
@@ -89,6 +101,14 @@ new header and keeps reading `onboarding` exactly; the new build reads the featu
 own. Proven with onboarding on and off and ad review on and off, both on: `PortalFeatureHeadersTest` (5), `portalApi.spec.ts`,
 `pl6x2.screens.spec.ts` (ad review alone draws no onboarding tab). The "old build's exact test" case in `portalApi.spec.ts` checks its
 own fixture only; the real answer is pinned by the API test. Tech-debt 172 closed.
+
+**`config/cors.php` (reviewer's question, 2026-12-10).** The only change (`761704f1`) adds `X-Portal-Ads` to `exposed_headers`, next to
+`X-Portal-Features`. Allowed origins, paths, methods, request headers and credentials are unchanged. What it means: the portal calls
+the API across sites on staging and production, and a browser hides every response header that CORS does not expose; without this line
+the new portal build could never read `X-Portal-Ads` there and would always think ad review is off (locally and in CI the portal calls
+the API through Vite on its own address, so CORS is not involved and the line changes nothing). It widens nothing: it lets the portal
+read one more header, on answers the portal could already read, and the header holds one fixed word. A draft of this review (never
+committed) said "CORS unchanged in meaning"; that was wrong.
 
 ### R.5.7: an approved ad whose hook words change (PL-7 "Send update") — today's behaviour, pinned, not changed
 
@@ -291,4 +311,5 @@ The browser-test flag switch still lacks `client_ad_review_enabled` (tech-debt 1
 1. R.5.7: rule on the recommendation (tech-debt 177).
 2. R.5.10: rule on the recommendation (tech-debt 178).
 3. Tech-debt 179: the R.5.8 allowance for the PL-7.3 migration `100403` (`down()` only)?
-4. Confirm the test-only change to `specs/portal.spec.ts` for R.5.1 (`aaf959c8`).
+4. The test-only change to `specs/portal.spec.ts` for R.5.1 (`aaf959c8`): answered on 2026-12-10 ("Found while testing" 1). It keeps
+   two requests with one exact answer each; if the reviewer wants only the 403 line, say so and the 401 line goes.
