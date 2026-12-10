@@ -12,7 +12,6 @@ use App\Modules\Brands\Models\Brand;
 use App\Modules\Editing\Features\ClientAdReviewEnabled;
 use App\Modules\Editing\Mail\ClientAdFeedbackMail;
 use App\Modules\Editing\Models\ClientAdBatch;
-use App\Modules\Editing\Models\ClientAdBatchItem;
 use App\Modules\Editing\Models\ClientAdSubmission;
 use App\Modules\Identity\Models\User;
 use App\Modules\Notifications\Enums\NotificationType;
@@ -72,7 +71,7 @@ final class ClientAdNotifier
             $agency = (string) Agency::query()->withoutGlobalScopes()->whereKey($batch->agency_id)->value('name');
             $count = $again
                 ? ClientAdWall::currentItems($batch)->count()
-                : ClientAdBatchItem::query()->withoutGlobalScopes()->where('batch_id', $batch->id)->whereNull('superseded_at')->count();
+                : ClientAdWall::liveItems($batch)->count();
             $people = ClientPerson::query()->withoutGlobalScopes()->where('brand_id', $brand->id)
                 ->whereIn('status', [ClientPerson::STATUS_INVITED, ClientPerson::STATUS_ACTIVE])->whereNull('erased_at')->orderBy('id')->get();
         } catch (Throwable $e) {

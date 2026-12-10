@@ -6,6 +6,7 @@ use App\Modules\Boards\Models\BoardCard;
 use App\Modules\Editing\Models\ClientAdBatchItem;
 use App\Modules\Editing\Models\ClientAdSubmission;
 use App\Modules\Editing\Models\EditingAd;
+use App\Modules\Editing\Models\EditingAdDecision;
 use App\Modules\Editing\Models\EditingAdVersion;
 use App\Modules\Strategy\Models\WaveScriptHook;
 use App\Modules\Strategy\Models\WaveScriptHookText;
@@ -22,11 +23,21 @@ use Tests\TestCase;
 uses(TestCase::class, RefreshDatabase::class);
 
 /*
-| PL-8 Stage 1 Part 2, ruling R.5.10 (2026-12-10): retired ads in a batch. NO behaviour change: these tests PIN what the client sees and
-| can do with the item of an ad that was RETIRED (its hook left the script) while the batch was out, after a "send again". The
-| retired ad gets no new item (send again carries only live, agency-approved ads), so its item stays live with sending 1 and the
-| decision the brand sent then. Two cases: that decision was "approved", or "changes requested".
+| PL-8 ruling R.5.14 (2026-12-10, tech-debt 178; replaces the R.5.10 pins of Part 2): an item whose ad was RETIRED (its hook left the
+| script) leaves the client's view of the batch and no longer counts for Submit, for the counts or for the batch being finished. The one
+| exception: an ad the client already approved stays in both libraries. The agency's batch view shows the item, marked "Retired".
 */
+
+/** @param  array<string, mixed>  $w  Hook C (the last) leaves the script; A's and B's words stay "Hello there"; "Send update". */
+function pl8RetireHookC(array $w): void
+{
+    $hooks = ScriptFixtures::hooksOf($w['script']);
+    $last = $hooks[count($hooks) - 1];
+    WaveScriptHookText::query()->where('hook_id', $last->id)->delete();
+    WaveScriptHook::query()->whereKey($last->id)->delete();
+    Pl62Fixtures::newApprovedVersion($w, $w['script'], 'Hello there');
+    F::as($w['admin'])->postJson(Pl62Fixtures::url($w, $w['slot'], '/update'))->assertOk();
+}
 
 /**
  * Sending 1 (ads A, B, C), the brand Submits with changes on `$changes`, Send to editor; then hook C leaves the script (ad C retired);
@@ -46,13 +57,7 @@ function pl8Retired(array $changes): array
     P::submit($z, $batch)->assertOk();
     P::sendToEditor($w, (string) ClientAdSubmission::query()->withoutGlobalScopes()->sole()->ulid)->assertOk();
 
-    // Hook C leaves the script; the words of A and B stay the same ("Hello there"), so only C changes.
-    $hooks = ScriptFixtures::hooksOf($w['script']);
-    $last = $hooks[count($hooks) - 1];
-    WaveScriptHookText::query()->where('hook_id', $last->id)->delete();
-    WaveScriptHook::query()->whereKey($last->id)->delete();
-    Pl62Fixtures::newApprovedVersion($w, $w['script'], 'Hello there');
-    F::as($w['admin'])->postJson(Pl62Fixtures::url($w, $w['slot'], '/update'))->assertOk();
+    pl8RetireHookC($w);
     expect(EditingAd::query()->withoutGlobalScopes()->whereKey($items[2]->ad_id)->value('state'))->toBe('retired');
 
     $adA = (string) EditingAd::query()->withoutGlobalScopes()->whereKey($items[0]->ad_id)->value('ulid');
@@ -71,69 +76,127 @@ function pl8RetiredStage(array $w): ?string
     return BoardCard::query()->withoutGlobalScopes()->with('column')->where('assignment_id', $w['assignment']->id)->firstOrFail()->column?->stage_key;
 }
 
-it('R.5.10 (approved before): the retired ad\'s item stays visible as decided and approved; not decidable, no comment; does not block Submit; the batch closes; it stays in the library', function (): void {
+/**
+ * The client's ids in the overview's folders and its counts.
+ *
+ * @return array{ids: list<string>, counts: array<string, int>, total: int}
+ */
+function pl8ClientView(PortalClient $z, string $batch): array
+{
+    $ov = $z->get("ads/batches/{$batch}")->assertOk();
+    $ids = [];
+    $total = 0;
+    foreach ((array) $ov->json('data.creators') as $c) {
+        $total += (int) $c['item_count'];
+        foreach ((array) $z->get("ads/batches/{$batch}/creators/{$c['id']}")->assertOk()->json('data.items') as $card) {
+            $ids[] = (string) $card['id'];
+        }
+    }
+    sort($ids);
+
+    return ['ids' => $ids, 'counts' => (array) $ov->json('data.counts'), 'total' => $total];
+}
+
+it('R.5.14 (approved before): the retired ad leaves the client\'s batch (folders, counts, its own page 404, no play); the batch closes; it stays in both libraries', function (): void {
     $s = pl8Retired([0]);
     [$w, $batch, $z] = [$s['w'], $s['batch'], $s['z']];
     $c = $s['items'][2];   // ad C: retired, client-approved in sending 1
+    $b = $s['items'][1];   // ad B: live, unchanged, client-approved in sending 1 (the positive control)
 
-    // Its item is still live, from sending 1, on the version the client approved.
-    $fresh = ClientAdBatchItem::query()->withoutGlobalScopes()->whereKey($c->id)->firstOrFail();
-    expect($fresh->superseded_at)->toBeNull()->and($fresh->send_number)->toBe(1)->and($fresh->ad_version_id)->toBe($c->ad_version_id);
-    expect(P::current($batch))->toHaveCount(1);
+    $view = pl8ClientView($z, $batch);
+    expect($view['ids'])->not->toContain($c->ulid)
+        ->and($view['ids'])->toContain($b->ulid)
+        ->and($view['total'])->toBe(2)
+        ->and($view['counts']['items'])->toBe(1)
+        ->and($view['counts']['earlier'])->toBe(1);
+    $z->get("ads/items/{$c->ulid}")->assertNotFound();
+    $z->post("ads/items/{$c->ulid}/play")->assertNotFound();
+    $z->get("ads/items/{$b->ulid}")->assertOk();   // control: the unchanged live item opens
+    expect(collect((array) $z->get('ads/batches')->assertOk()->json('data.batches'))->firstWhere('id', $batch)['item_count'])->toBe(2);
 
-    // VISIBLE: in the overview's counts as an earlier item, in its folder, and on its own page with the decision sent; it plays.
-    $ov = $z->get("ads/batches/{$batch}")->assertOk();
-    expect($ov->json('data.counts.items'))->toBe(1)->and($ov->json('data.counts.earlier'))->toBe(2)
-        ->and($ov->json('data.creators.0.item_count'))->toBe(3);
-    $card = P::row($z->get("ads/batches/{$batch}/creators/".$ov->json('data.creators.0.id'))->assertOk()->json('data.items'), 'id', $c->ulid);
-    expect($card['in_sending'])->toBeFalse()->and($card['decision'])->toBe('approved')->and($card['downloadable'])->toBeTrue();
-    expect($z->get("ads/items/{$c->ulid}")->assertOk()->json('data.decision'))->toBe('approved');
-    $z->post("ads/items/{$c->ulid}/play")->assertOk();
-
-    // NOT DECIDABLE, no new comment (it is not part of the current sending).
-    $z->post("ads/items/{$c->ulid}/decision", ['decision' => 'changes_requested', 'note' => 'Again', 'revision' => 0])
-        ->assertStatus(409)->assertJsonPath('errors.0.code', 'item.not_in_sending');
-    $z->post("ads/items/{$c->ulid}/comments", ['at_ms' => 1000, 'body' => 'One more thing', 'request_id' => 'r-retired-1'])
-        ->assertStatus(409)->assertJsonPath('errors.0.code', 'item.not_in_sending');
-
-    // DOES NOT BLOCK SUBMIT: deciding the one current item is enough.
     P::decideAll($z, $batch);
     P::submit($z, $batch)->assertOk();
 
-    // THE BATCH CLOSES (every live item client-approved, C included); the card goes to Approved; C stays in both libraries.
-    expect(F::as($w['manager'])->getJson(P::batchUrl($w, $batch))->assertOk()->json('data.client_approved'))->toBeTrue();
+    // The agency's view keeps C, marked "Retired"; the batch is finished; the card goes to Approved.
+    $agency = F::as($w['manager'])->getJson(P::batchUrl($w, $batch))->assertOk();
+    expect($agency->json('data.client_approved'))->toBeTrue()
+        ->and(P::row($agency->json('data.items'), 'id', $c->ulid)['retired'])->toBeTrue()
+        ->and(P::row($agency->json('data.items'), 'id', $b->ulid)['retired'])->toBeFalse()
+        ->and($agency->json('data.item_count'))->toBe(2);
     expect(pl8RetiredStage($w))->toBe('approved');
+    // The exception: C, approved by the client, stays in both libraries and plays there.
     expect(P::rows($z->get('ads/library')->assertOk()->json('data.items'))->pluck('id')->all())->toContain($c->ulid);
     expect(P::rows(F::as($w['staff'])->getJson(F::url($w, "/brands/{$w['brand']->ulid}/ad-library"))->assertOk()->json('data.items'))->pluck('id')->all())->toContain($c->ulid);
+    $z->post("ads/library/{$c->ulid}/play")->assertOk();
 });
 
-it('R.5.10 (changes asked before): the retired ad\'s item stays visible as "changes requested" for good; not decidable; does not block Submit; the batch never reads as closed; the card still reaches Approved; not in the library', function (): void {
+it('R.5.14 (changes asked before, the case that never finished): the retired ad leaves the client\'s view; the batch now closes; not in the library', function (): void {
     $s = pl8Retired([0, 2]);
     [$w, $batch, $z] = [$s['w'], $s['batch'], $s['z']];
     $c = $s['items'][2];   // ad C: retired after the brand asked for changes on it
 
-    $fresh = ClientAdBatchItem::query()->withoutGlobalScopes()->whereKey($c->id)->firstOrFail();
-    expect($fresh->superseded_at)->toBeNull()->and($fresh->send_number)->toBe(1);
-    // The editor never got a new version of C to make: the ad is retired with the version the client asked to change.
     expect(EditingAdVersion::query()->withoutGlobalScopes()->where('ad_id', $c->ad_id)->where('status', 'uploaded')->count())->toBe(1);
-
-    $ov = $z->get("ads/batches/{$batch}")->assertOk();
-    expect($ov->json('data.counts.items'))->toBe(1)->and($ov->json('data.counts.earlier'))->toBe(2);
-    $card = P::row($z->get("ads/batches/{$batch}/creators/".$ov->json('data.creators.0.id'))->assertOk()->json('data.items'), 'id', $c->ulid);
-    expect($card['in_sending'])->toBeFalse()->and($card['decision'])->toBe('changes_requested')->and($card['downloadable'])->toBeFalse();
-    $z->post("ads/items/{$c->ulid}/decision", ['decision' => 'approved', 'revision' => 0])
-        ->assertStatus(409)->assertJsonPath('errors.0.code', 'item.not_in_sending');
+    $view = pl8ClientView($z, $batch);
+    expect($view['ids'])->not->toContain($c->ulid)->and($view['total'])->toBe(2)->and($view['counts']['items'])->toBe(1);
+    $z->get("ads/items/{$c->ulid}")->assertNotFound();
+    $z->post("ads/items/{$c->ulid}/decision", ['decision' => 'approved', 'revision' => 0])->assertNotFound();
 
     P::decideAll($z, $batch);
     P::submit($z, $batch)->assertOk();
 
-    // The agency's batch never reads as client-approved (C stays "changes requested"); the board rule leaves retired ads out, so the
-    // card still moves to Approved; C is not in the library.
-    expect(F::as($w['manager'])->getJson(P::batchUrl($w, $batch))->assertOk()->json('data.client_approved'))->toBeFalse();
+    // Before R.5.14 this batch never read as finished (C stayed "changes requested" for good). Now it does; C is marked "Retired".
+    $agency = F::as($w['manager'])->getJson(P::batchUrl($w, $batch))->assertOk();
+    expect($agency->json('data.client_approved'))->toBeTrue()
+        ->and(P::row($agency->json('data.items'), 'id', $c->ulid)['retired'])->toBeTrue()
+        ->and(P::row($agency->json('data.items'), 'id', $c->ulid)['client_decision'])->toBe('changes_requested');
     expect(pl8RetiredStage($w))->toBe('approved');
+    // The board chip counts it no more: "approved" with the two ads that count, not "changes" for good.
+    $board = F::as($w['admin'])->getJson('/api/v1/agencies/'.$w['agency']->ulid.'/campaigns/'.$w['campaign']->ulid.'/board')->assertOk()->json();
+    $card = Pl62Fixtures::rowWhere($board['data']['relationships']['cards']['data'] ?? $board['data']['cards'] ?? [], 'relationships.assignment.data.id', $w['assignment']->ulid);
+    expect($card['attributes']['ads']['client'] ?? null)->toBe(['state' => 'approved', 'count' => 2]);
     $lib = P::rows($z->get('ads/library')->assertOk()->json('data.items'))->pluck('id')->all();
     expect($lib)->not->toContain($c->ulid);
     expect($lib)->toContain(P::current($batch)[0]->ulid);   // positive control: A, approved in sending 2, is there
-    // Send again has nothing new to carry for C (it is retired): with no other change it is refused.
-    P::sendAgain($w, $batch)->assertStatus(409)->assertJsonPath('errors.0.code', 'batch.nothing_new');
+});
+
+it('R.5.14 (retired before the brand decided): the item leaves the current sending; Submit needs only the others', function (): void {
+    Mail::fake();
+    $w = P::approved();
+    $batch = (string) P::send($w)->assertCreated()->json('data.id');
+    $items = P::items($batch);
+    $z = P::client($w);
+    expect(pl8ClientView($z, $batch)['counts']['items'])->toBe(3);   // control: all three before the change
+
+    pl8RetireHookC($w);
+    expect(EditingAd::query()->withoutGlobalScopes()->whereKey($items[2]->ad_id)->value('state'))->toBe('retired');
+
+    $view = pl8ClientView($z, $batch);
+    expect($view['ids'])->not->toContain($items[2]->ulid)->and($view['counts']['items'])->toBe(2)->and($view['counts']['not_reviewed'])->toBe(2);
+    foreach ([0, 1] as $n) {
+        $z->post("ads/items/{$items[$n]->ulid}/decision", ['decision' => 'approved', 'revision' => 0])->assertOk();
+    }
+    $ov = $z->get("ads/batches/{$batch}")->assertOk();
+    expect($ov->json('data.can_submit'))->toBeTrue();
+    $r = P::submit($z, $batch)->assertOk();
+    expect($r->json('data.submission.counts.approved'))->toBe(2);
+    expect(EditingAdDecision::query()->withoutGlobalScopes()->where('ad_id', $items[2]->ad_id)->where('decided_by_kind', 'client')->count())->toBe(0);
+});
+
+it('R.5.14 (retired after a Submit asked changes on it): Send to editor forwards the other changes and leaves the retired ad out', function (): void {
+    Mail::fake();
+    $w = P::approved();
+    $batch = (string) P::send($w)->assertCreated()->json('data.id');
+    $items = P::items($batch);
+    $z = P::client($w);
+    P::decideAll($z, $batch, [0, 2]);
+    P::submit($z, $batch)->assertOk();
+    pl8RetireHookC($w);
+    expect(EditingAd::query()->withoutGlobalScopes()->whereKey($items[2]->ad_id)->value('state'))->toBe('retired');
+    $sub = (string) ClientAdSubmission::query()->withoutGlobalScopes()->sole()->ulid;
+
+    P::sendToEditor($w, $sub)->assertOk();
+    $agencyRows = EditingAdDecision::query()->withoutGlobalScopes()->where('decided_by_kind', 'agency')->whereNotNull('round_id')->pluck('ad_id')->all();
+    expect($agencyRows)->toBe([$items[0]->ad_id])   // A forwarded (the positive control); C left out
+        ->and(EditingAd::query()->withoutGlobalScopes()->whereKey($items[0]->ad_id)->value('state'))->toBe('changes_requested')
+        ->and(EditingAd::query()->withoutGlobalScopes()->whereKey($items[2]->ad_id)->value('state'))->toBe('retired');
 });

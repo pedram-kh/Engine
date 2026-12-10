@@ -206,7 +206,10 @@ final class ClientAdFeedback
                 throw new EditingRefused(EditingRefused::SUBMISSION_STALE, 'The batch was sent again since this feedback.', 409);
             }
             $changed = EditingAdDecision::query()->withoutGlobalScopes()->where('client_submission_id', $s->id)
-                ->where('decision', EditingAdDecision::CHANGES_REQUESTED)->orderBy('id')->get();
+                ->where('decision', EditingAdDecision::CHANGES_REQUESTED)
+                // R.5.14: a retired ad (its hook left the script) has nothing for the editor to make; it no longer counts.
+                ->whereNotIn('ad_id', ClientAdWall::retiredAds())
+                ->orderBy('id')->get();
             if ($changed->isEmpty()) {
                 throw new EditingRefused(EditingRefused::SUBMISSION_NOTHING_TO_SEND, 'The client asked for no change.', 409);
             }

@@ -34,6 +34,7 @@ final class ClientAdPortalReader
     {
         $batches = ClientAdWall::batches($person);
         $counts = ClientAdBatchItem::query()->withoutGlobalScopes()->whereIn('batch_id', $batches->pluck('id')->all())->whereNull('superseded_at')
+            ->whereNotIn('ad_id', ClientAdWall::retiredAds())   // R.5.14: a retired ad's item does not count
             ->selectRaw('batch_id, count(*) as n, count(distinct job_id) as j')->groupBy('batch_id')->get()->keyBy('batch_id');
         $waves = Wave::query()->withoutGlobalScopes()->whereIn('id', $batches->pluck('wave_id')->unique()->all())->pluck('name', 'id');
 
@@ -116,10 +117,10 @@ final class ClientAdPortalReader
         ];
     }
 
-    /** @return Collection<int, ClientAdBatchItem> */
+    /** @return Collection<int, ClientAdBatchItem> the items the client sees (R.5.14: never a retired ad's) */
     private function liveItems(ClientAdBatch $batch): Collection
     {
-        return ClientAdBatchItem::query()->withoutGlobalScopes()->where('batch_id', $batch->id)->whereNull('superseded_at')->orderBy('job_id')->orderBy('id')->get();
+        return ClientAdWall::liveItems($batch);
     }
 
     /** @return array<string, mixed> */
@@ -203,7 +204,11 @@ final class ClientAdPortalReader
     }
 
     /**
-     * The hook of this ad and the lines of the job's FROZEN script version (texts only; nothing internal).
+     * The hook of this ad and the lines of the script version the SENT video was made from (texts only; nothing internal).
+     *
+     * Ruling R.5.13 (2026-12-10, tech-debt 177): not the job's current script version. A sent version keeps the hash of its hook as it
+     * was when its upload started (`editing_ad_versions.spec_hash`, PL-7.2). The script shown is the newest version of the job's script,
+     * no newer than the job's own, whose hook for this ad has that hash; with no hash or no match, the job's version (as before).
      *
      * @return array<string, mixed>|null
      */
@@ -211,10 +216,8 @@ final class ClientAdPortalReader
     {
         $job = EditingJob::query()->withoutGlobalScopes()->whereKey($item->job_id)->first(['id', 'script_version_id']);
         $ad = EditingAd::query()->withoutGlobalScopes()->whereKey($item->ad_id)->first(['id', 'hook_key', 'code']);
-        $content = $job === null ? [] : (array) (WaveScriptVersion::query()->withoutGlobalScopes()->whereKey($job->script_version_id)->value('content') ?? []);
-        if (is_string($content[0] ?? null)) {
-            $content = (array) json_decode((string) $content[0], true);
-        }
+        $sentHash = EditingAdVersion::query()->withoutGlobalScopes()->whereKey($item->ad_version_id)->value('spec_hash');
+        $content = $job === null || $ad === null ? [] : self::sentScript((int) $job->script_version_id, (string) $ad->hook_key, is_string($sentHash) ? $sentHash : null);
         if ($content === [] || $ad === null) {
             return null;
         }
@@ -232,5 +235,55 @@ final class ClientAdPortalReader
         }
 
         return ['languages' => array_values((array) ($content['languages'] ?? [])), 'hook' => $hook, 'lines' => $lines];
+    }
+
+    /**
+     * R.5.13: the content of the script version the sent video was made from (see {@see script()}).
+     *
+     * @return array<mixed>
+     */
+    private static function sentScript(int $jobVersionId, string $hookKey, ?string $sentHash): array
+    {
+        $jobVersion = WaveScriptVersion::query()->withoutGlobalScopes()->whereKey($jobVersionId)->first(['id', 'script_id', 'number', 'content']);
+        if ($jobVersion === null) {
+            return [];
+        }
+        $candidates = $sentHash === null ? collect([$jobVersion]) : WaveScriptVersion::query()->withoutGlobalScopes()
+            ->where('script_id', $jobVersion->script_id)->where('number', '<=', $jobVersion->number)->orderByDesc('number')->get(['id', 'number', 'content']);
+        foreach ($candidates as $v) {
+            $content = self::content($v->content);
+            if ($sentHash === null || self::hookHash($content, $hookKey) === $sentHash) {
+                return $content;
+            }
+        }
+
+        return self::content($jobVersion->content);   // no version matches the sent hash: the job's version, as before R.5.13
+    }
+
+    /** @return array<mixed> */
+    private static function content(mixed $raw): array
+    {
+        $content = (array) ($raw ?? []);
+        if (is_string($content[0] ?? null)) {
+            $content = (array) json_decode((string) $content[0], true);
+        }
+
+        return $content;
+    }
+
+    /**
+     * The hash PL-7.2 keeps for the hook `$hookKey` in this content ({@see EditingAds::hookHash()}), or null when it is not there.
+     *
+     * @param  array<mixed>  $content
+     */
+    private static function hookHash(array $content, string $hookKey): ?string
+    {
+        foreach ((array) ($content['hooks'] ?? []) as $h) {
+            if (is_array($h) && mb_substr((string) ($h['ref'] ?? ''), 0, 40) === $hookKey) {
+                return EditingAds::hookHash($h);
+            }
+        }
+
+        return null;
     }
 }

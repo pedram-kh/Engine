@@ -340,6 +340,7 @@ final class ClientAdBatches
     {
         $ids = $batches->pluck('id')->all();
         $live = ClientAdBatchItem::query()->withoutGlobalScopes()->whereIn('batch_id', $ids)->whereNull('superseded_at')
+            ->whereNotIn('ad_id', ClientAdWall::retiredAds())   // R.5.14: a retired ad's item does not count
             ->selectRaw('batch_id, count(*) as n, count(distinct job_id) as j')->groupBy('batch_id')->get()->keyBy('batch_id');
         $people = User::query()->whereIn('id', $batches->pluck('sent_by_user_id')->merge($batches->pluck('withdrawn_by_user_id'))->filter()->unique()->all())
             ->get(['id', 'ulid', 'name'])->keyBy('id');
@@ -373,7 +374,7 @@ final class ClientAdBatches
         $items = ClientAdBatchItem::query()->withoutGlobalScopes()->where('batch_id', $batch->id)->whereNull('superseded_at')->orderBy('job_id')->orderBy('id')->get();
         $ads = EditingAd::query()->withoutGlobalScopes()->whereIn('id', $items->pluck('ad_id')->all())->get()->keyBy('id');
         $versionIds = $items->pluck('ad_version_id')->merge($ads->pluck('current_version_id'))->filter()->unique()->all();
-        $versions = EditingAdVersion::query()->withoutGlobalScopes()->whereIn('id', $versionIds)->get(['id', 'ulid', 'number'])->keyBy('id');
+        $versions = EditingAdVersion::query()->withoutGlobalScopes()->whereIn('id', $versionIds)->get(['id', 'ulid', 'number', 'spec_hash'])->keyBy('id');
         $jobs = EditingJob::query()->withoutGlobalScopes()->whereIn('id', $items->pluck('job_id')->unique()->all())->get(['id', 'ulid', 'creator_id'])->keyBy('id');
         $creators = Creator::query()->withoutGlobalScopes()->whereIn('id', $jobs->pluck('creator_id')->unique()->all())->pluck('display_name', 'id');
         $thumbs = AdThumbnailLinks::forVersions(array_values(array_map('intval', $items->pluck('ad_version_id')->all())));
@@ -384,12 +385,16 @@ final class ClientAdBatches
             return $v === null ? null : ['id' => $v->ulid, 'number' => $v->number];
         };
 
+        // R.5.14: a retired ad's item stays in the agency's view (marked "Retired") but does not count for the batch being finished.
+        $counting = $items->filter(static fn (ClientAdBatchItem $i): bool => $ads->get($i->ad_id)?->state !== EditingAd::RETIRED);
+
         return $this->present(collect([$batch]))[0] + [
-            // PL-8 Part 2: a batch is closed when the brand approved every live item (plan §3.5 step 6).
-            'client_approved' => $items->isNotEmpty() && $items->every(static fn (ClientAdBatchItem $i): bool => ($words[$i->id] ?? null) === 'approved'),
-            'items' => array_values($items->map(static function (ClientAdBatchItem $i) use ($ads, $jobs, $creators, $thumbs, $version, $words, $batch): array {
+            // PL-8 Part 2: a batch is closed when the brand approved every live item (plan §3.5 step 6); R.5.14: retired ones left out.
+            'client_approved' => $counting->isNotEmpty() && $counting->every(static fn (ClientAdBatchItem $i): bool => ($words[$i->id] ?? null) === 'approved'),
+            'items' => array_values($items->map(static function (ClientAdBatchItem $i) use ($ads, $jobs, $creators, $thumbs, $version, $versions, $words, $batch): array {
                 $ad = $ads->get($i->ad_id);
                 $job = $jobs->get($i->job_id);
+                $sentHash = $versions->get($i->ad_version_id)?->spec_hash;
 
                 return [
                     'id' => $i->ulid,
@@ -404,6 +409,10 @@ final class ClientAdBatches
                     'thumbnail_url' => $thumbs[$i->ad_version_id] ?? null,
                     'in_sending' => ClientAdWall::inSending($batch, $i),
                     'client_decision' => $words[$i->id] ?? null,
+                    // R.5.14: the ad was retired (its hook left the script); the client no longer sees this item.
+                    'retired' => $ad?->state === EditingAd::RETIRED,
+                    // R.5.13: the hook's words changed after this version was sent (its hook hash differs from the ad's now).
+                    'hook_changed' => $ad !== null && $sentHash !== null && $ad->state !== EditingAd::RETIRED && $ad->spec_hash !== $sentHash,
                 ];
             })->all()),
             'submissions' => ClientAdFeedback::submissions($batch, false),

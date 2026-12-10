@@ -50,12 +50,23 @@ final class EditingAds
                 'key' => mb_substr((string) $h['ref'], 0, 40),
                 'position' => (int) ($h['position'] ?? ($i + 1)),
                 'code' => isset($h['letter']) ? mb_substr((string) $h['letter'], 0, 8) : null,
-                'hash' => sha1((string) json_encode([$h['shot_type'] ?? null, $h['visual_description'] ?? null, $h['texts'] ?? []], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)),
+                'hash' => self::hookHash($h),
             ];
         }
         usort($out, static fn (array $a, array $b): int => $a['position'] <=> $b['position']);
 
         return $out;
+    }
+
+    /**
+     * The hash of one hook of a script version's content (its shot, its visual and its texts): an ad's and a version's `spec_hash`.
+     * PL-8 R.5.13 reads it too, to find the script version a sent video was made from.
+     *
+     * @param  array<mixed>  $hook
+     */
+    public static function hookHash(array $hook): string
+    {
+        return sha1((string) json_encode([$hook['shot_type'] ?? null, $hook['visual_description'] ?? null, $hook['texts'] ?? []], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
     }
 
     /** Is a write needed to bring the job's ads in line with its version? Read only, no lock. */

@@ -7,6 +7,7 @@ namespace App\Modules\Editing\Services;
 use App\Modules\Editing\Models\ClientAdBatch;
 use App\Modules\Editing\Models\ClientAdBatchItem;
 use App\Modules\Editing\Models\ClientAdSubmission;
+use App\Modules\Editing\Models\EditingAd;
 use App\Modules\Portal\Models\ClientPerson;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
@@ -34,10 +35,35 @@ final class ClientAdWall
     /** @return array{batch: ClientAdBatch, item: ClientAdBatchItem}|null */
     public static function item(ClientPerson $person, string $ulid): ?array
     {
-        $item = ClientAdBatchItem::query()->withoutGlobalScopes()->where('agency_id', $person->agency_id)->where('ulid', $ulid)->first();
+        $item = ClientAdBatchItem::query()->withoutGlobalScopes()->where('agency_id', $person->agency_id)->where('ulid', $ulid)
+            ->whereNotIn('ad_id', self::retiredAds())->first();
         $batch = $item === null ? null : self::query($person)->whereKey($item->batch_id)->first();
 
         return $item === null || $batch === null ? null : ['batch' => $batch, 'item' => $item];
+    }
+
+    /**
+     * Ruling R.5.14 (2026-12-10, tech-debt 178): an item whose ad was RETIRED (its hook left the script) leaves the client's view of the
+     * batch, and no longer counts for Submit, for the counts or for the batch being finished. Its item routes answer the fixed 404. The
+     * one exception is the library: an ad the client already approved stays there (the library reads {@see ClientAdApprovals::library}, which
+     * does not use this).
+     *
+     * @return Builder<EditingAd> the ids of retired ads, as a sub-query
+     */
+    public static function retiredAds(): Builder
+    {
+        return EditingAd::query()->withoutGlobalScopes()->select('id')->where('state', EditingAd::RETIRED);
+    }
+
+    /**
+     * The live items of a batch that the client sees: not superseded, not retired (R.5.14).
+     *
+     * @return Collection<int, ClientAdBatchItem>
+     */
+    public static function liveItems(ClientAdBatch $batch): Collection
+    {
+        return ClientAdBatchItem::query()->withoutGlobalScopes()->where('batch_id', $batch->id)->whereNull('superseded_at')
+            ->whereNotIn('ad_id', self::retiredAds())->orderBy('job_id')->orderBy('id')->get();
     }
 
     /** Was the batch's CURRENT sending submitted by the brand? */
@@ -56,7 +82,7 @@ final class ClientAdWall
     public static function currentItems(ClientAdBatch $batch): Collection
     {
         return ClientAdBatchItem::query()->withoutGlobalScopes()->where('batch_id', $batch->id)->whereNull('superseded_at')
-            ->where('send_number', $batch->send_count)->orderBy('job_id')->orderBy('id')->get();
+            ->where('send_number', $batch->send_count)->whereNotIn('ad_id', self::retiredAds())->orderBy('job_id')->orderBy('id')->get();
     }
 
     /** Is this (live) item part of the batch's current sending? */

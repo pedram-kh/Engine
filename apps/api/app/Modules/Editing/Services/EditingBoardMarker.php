@@ -115,6 +115,7 @@ final class EditingBoardMarker
             ->join('handoff_briefs', 'handoff_briefs.id', '=', 'editing_jobs.brief_id')
             ->join('waves', 'waves.id', '=', 'editing_jobs.wave_id')
             ->where('waves.campaign_id', $campaignId)->where('client_ad_batches.state', ClientAdBatch::SENT)->whereNull('client_ad_batch_items.superseded_at')
+            ->whereNotIn('client_ad_batch_items.ad_id', ClientAdWall::retiredAds())   // R.5.14: a retired ad's item does not count
             ->get(['client_ad_batch_items.*', 'handoff_briefs.assignment_id as card_assignment_id']);
         $words = ClientAdApprovals::decisions($items);
         $by = [];

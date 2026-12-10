@@ -112,6 +112,9 @@ function pl8cStory(): array
     $editor[] = R::revisions($w)->assertOk();
 
     $editorId = $w['editor']->id;
+    // PostgreSQL stores an item's created_at as timestamp(0), which ROUNDS to the second, while bells keep microseconds:
+    // a bell rung in the same second could read as earlier than the item. One second back makes the window wider, never narrower.
+    $since = $items[0]->created_at->copy()->subSecond();
 
     return [
         'portal' => pl8cText($portal),
@@ -120,8 +123,8 @@ function pl8cStory(): array
         'portal_mail' => pl8cMails(ClientAdsReadyMail::class),
         'agency_mail' => pl8cMails(ClientAdFeedbackMail::class),
         'editor_mail' => pl8cMails(EditingChangesRequestedMail::class),
-        'agency_bells' => (string) json_encode(DB::table('notifications')->where('recipient_user_id', '<>', $editorId)->where('created_at', '>=', $items[0]->created_at)->get(['type', 'data'])->all()),
-        'editor_bells' => (string) json_encode(DB::table('notifications')->where('recipient_user_id', $editorId)->where('created_at', '>=', $items[0]->created_at)->get(['type', 'data'])->all()),
+        'agency_bells' => (string) json_encode(DB::table('notifications')->where('recipient_user_id', '<>', $editorId)->where('created_at', '>=', $since)->get(['type', 'data'])->all()),
+        'editor_bells' => (string) json_encode(DB::table('notifications')->where('recipient_user_id', $editorId)->where('created_at', '>=', $since)->get(['type', 'data'])->all()),
         'audit' => (string) json_encode(DB::table('audit_logs')->where('action', 'like', 'client_ad%')->get(['action', 'metadata', 'before', 'after'])->all()),
         'batch' => 'Spring ads',
     ];

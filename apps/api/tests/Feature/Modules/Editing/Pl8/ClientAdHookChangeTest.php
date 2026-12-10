@@ -52,6 +52,8 @@ it('R.5.7 (i): in a live batch not yet submitted: the agency side goes back to r
     $before = array_map(static fn ($i): array => [$i->id, $i->ad_version_id], P::items($batch));
     $z = P::client($w);
     expect($z->get('ads/items/'.P::items($batch)[0]->ulid)->assertOk()->json('data.script.hook.texts.audio.en'))->toBe('Hello there');   // control
+    $agency0 = F::as($w['manager'])->getJson(P::batchUrl($w, $batch))->assertOk();
+    expect(P::rows($agency0->json('data.items'))->pluck('hook_changed')->unique()->values()->all())->toBe([false]);   // control: no mark yet
 
     pl8ChangeHooks($w);
 
@@ -63,11 +65,13 @@ it('R.5.7 (i): in a live batch not yet submitted: the agency side goes back to r
     expect(array_map(static fn ($i): array => [$i->id, $i->ad_version_id], P::items($batch)))->toBe($before);
     $agency = F::as($w['manager'])->getJson(P::batchUrl($w, $batch))->assertOk();
     expect(P::rows($agency->json('data.items'))->pluck('newer_version')->unique()->values()->all())->toBe([false]);
-    // The client: the item opens, plays the sent version, and its Script tab shows the job's CURRENT script version: the NEW words.
+    // R.5.13 (2026-12-10): the agency's batch view marks every ad whose hook words changed after it was sent.
+    expect(P::rows($agency->json('data.items'))->pluck('hook_changed')->unique()->values()->all())->toBe([true]);
+    // R.5.13: the client's Script tab shows the script the SENT video was made from: the OLD words, not the job's current version.
     $item = P::items($batch)[0];
-    expect($z->get("ads/items/{$item->ulid}")->assertOk()->json('data.script.hook.texts.audio.en'))->toBe('A better hook');
+    expect($z->get("ads/items/{$item->ulid}")->assertOk()->json('data.script.hook.texts.audio.en'))->toBe('Hello there');
     $z->post("ads/items/{$item->ulid}/play")->assertOk();
-    // The client can still decide every ad and Submit; nothing tells them the words changed.
+    // The client can still decide every ad and Submit (nothing else about this flow changes).
     P::decideAll($z, $batch, [0]);
     P::submit($z, $batch)->assertOk()->assertJsonPath('data.created', true);
     expect(ClientAdSubmission::query()->withoutGlobalScopes()->sole()->changes_count)->toBe(1);
@@ -125,4 +129,30 @@ it('R.5.7 (iii): client-approved and in the library: it stays in the library (cl
     P::sendAgain($w, $batch)->assertStatus(409)->assertJsonPath('errors.0.code', 'batch.job_not_approved');
     R::approveAll($w);
     P::sendAgain($w, $batch)->assertStatus(409)->assertJsonPath('errors.0.code', 'batch.nothing_new');
+});
+
+it('R.5.13: after a new cut against the new words is sent again, its item shows the new words and no mark; an unchanged item keeps the old words and the mark', function (): void {
+    Mail::fake();
+    $w = P::approved();
+    $batch = (string) P::send($w)->assertCreated()->json('data.id');
+    $z = P::client($w);
+    P::decideAll($z, $batch, [0]);
+    P::submit($z, $batch)->assertOk();
+    P::sendToEditor($w, (string) ClientAdSubmission::query()->withoutGlobalScopes()->sole()->ulid)->assertOk();
+    [$a, $b] = [P::items($batch)[0], P::items($batch)[1]];
+
+    pl8ChangeHooks($w);
+    $adA = (string) EditingAd::query()->withoutGlobalScopes()->whereKey($a->ad_id)->value('ulid');
+    R::reupload($w, $adA);   // cut against the NEW words
+    R::resubmit($w)->assertOk();
+    R::approveAll($w);
+    P::sendAgain($w, $batch)->assertOk();
+
+    $newA = collect(P::current($batch))->firstWhere('ad_id', $a->ad_id);
+    expect($newA)->not->toBeNull();
+    expect($z->get("ads/items/{$newA->ulid}")->assertOk()->json('data.script.hook.texts.audio.en'))->toBe('A better hook');
+    expect($z->get("ads/items/{$b->ulid}")->assertOk()->json('data.script.hook.texts.audio.en'))->toBe('Hello there');
+    $rows = F::as($w['manager'])->getJson(P::batchUrl($w, $batch))->assertOk()->json('data.items');
+    expect(P::row($rows, 'id', $newA->ulid)['hook_changed'])->toBeFalse()
+        ->and(P::row($rows, 'id', $b->ulid)['hook_changed'])->toBeTrue();
 });
