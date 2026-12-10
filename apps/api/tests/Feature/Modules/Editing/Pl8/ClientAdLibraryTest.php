@@ -115,7 +115,7 @@ it('the agency library: the team reads and plays; a manager downloads; staff and
     expect(AuditLog::query()->where('action', 'client_ad.downloaded')->sole()->actor_id)->toBe($w['manager']->id);
 });
 
-it('a withdrawn batch leaves the library (withdrawn after a send again, with an approved ad of send 1 in it)', function (): void {
+it('R.5.9: a batch with a Submit in an EARLIER sending cannot be withdrawn after a send again; the approved ad stays in the library', function (): void {
     $s = pl8Lib();
     $w = $s['w'];
     $sub = (string) ClientAdSubmission::query()->withoutGlobalScopes()->sole()->ulid;
@@ -124,10 +124,27 @@ it('a withdrawn batch leaves the library (withdrawn after a send again, with an 
     R::resubmit($w)->assertOk();
     R::approveAll($w);
     P::sendAgain($w, $s['batch'])->assertOk();
+    // The current sending (2) has no Submit; sending 1 has one.
+    expect(P::batch($s['batch'])->send_count)->toBe(2)
+        ->and(ClientAdSubmission::query()->withoutGlobalScopes()->where('send_number', 2)->exists())->toBeFalse();
     $z = P::client($w);
-    expect(P::rows($z->get('ads/library')->assertOk()->json('data.items'))->pluck('id')->all())->toContain($s['items'][0]->ulid);   // control
-    F::as($w['manager'])->postJson(P::batchUrl($w, $s['batch'], '/withdraw'))->assertOk();
+    expect(P::rows($z->get('ads/library')->assertOk()->json('data.items'))->pluck('id')->all())->toContain($s['items'][0]->ulid);   // before
+    F::as($w['manager'])->postJson(P::batchUrl($w, $s['batch'], '/withdraw'))->assertStatus(409)->assertJsonPath('errors.0.code', 'batch.submitted');
+    expect(P::batch($s['batch'])->state)->toBe('sent')
+        ->and(AuditLog::query()->where('action', 'client_ad_batch.withdrawn')->count())->toBe(0);
     $z = P::client($w);
-    expect($z->get('ads/library')->assertOk()->json('data.items'))->toBe([]);
-    $z->post("ads/library/{$s['items'][0]->ulid}/play")->assertNotFound();
+    expect(P::rows($z->get('ads/library')->assertOk()->json('data.items'))->pluck('id')->all())->toContain($s['items'][0]->ulid);   // after
+    $z->post("ads/library/{$s['items'][0]->ulid}/play")->assertOk();
+    $agency = F::as($w['staff'])->getJson(F::url($w, "/brands/{$w['brand']->ulid}/ad-library"))->assertOk();
+    expect(P::rows($agency->json('data.items'))->pluck('id')->all())->toContain($s['items'][0]->ulid);
+});
+
+it('R.5.9: withdraw before any Submit works (positive control); right after a Submit it is refused (batch.submitted)', function (): void {
+    $s = pl8Lib(true, false);
+    F::as($s['w']['manager'])->postJson(P::batchUrl($s['w'], $s['batch'], '/withdraw'))->assertOk()->assertJsonPath('data.state', 'withdrawn');
+
+    $t = pl8Lib();
+    F::as($t['w']['manager'])->postJson(P::batchUrl($t['w'], $t['batch'], '/withdraw'))->assertStatus(409)->assertJsonPath('errors.0.code', 'batch.submitted');
+    expect(P::batch($t['batch'])->state)->toBe('sent');
+    expect(P::rows(P::client($t['w'])->get('ads/library')->assertOk()->json('data.items'))->pluck('id')->all())->toContain($t['items'][0]->ulid);
 });

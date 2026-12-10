@@ -193,7 +193,9 @@ final class ClientAdBatches
             if ($b->state === ClientAdBatch::WITHDRAWN) {
                 throw new EditingRefused(EditingRefused::BATCH_WITHDRAWN, 'This batch was already withdrawn.', 409);
             }
-            if (ClientAdSubmission::query()->withoutGlobalScopes()->where('batch_id', $b->id)->where('send_number', $b->send_count)->exists()) {
+            // Ruling R.5.9 (2026-12-10): a batch that has EVER had a Submit, in any sending, cannot be withdrawn, so ads the client
+            // approved never leave the library through a withdraw. (Until then only the current sending's Submit was checked.)
+            if (ClientAdSubmission::query()->withoutGlobalScopes()->where('batch_id', $b->id)->exists()) {
                 throw new EditingRefused(EditingRefused::BATCH_SUBMITTED, 'The client already sent feedback on this batch. Answer it through a revision round.', 409);
             }
             $b->forceFill(['state' => ClientAdBatch::WITHDRAWN, 'withdrawn_by_user_id' => $user->id, 'withdrawn_at' => Carbon::now(), 'revision' => $b->revision + 1])->save();
