@@ -219,12 +219,18 @@ it('ruling 2c: the portal\'s token address is a portal path; the shared sanctum 
     xs(XS_MAIN, 'GET', '/api/v1/me')->assertStatus(401);
 });
 
-it('ruling 2d (records today\'s behaviour, NOT a wall the plan asked for): a valid portal session cookie on a portal path with the MAIN app\'s Origin', function (): void {
+it('ruling 2d, tightened by R.5.1 (2026-12-10): a valid portal session cookie on a portal path with the MAIN app\'s Origin is refused', function (): void {
     xsSignInBoth();
 
-    // What the API does today: main's origin is in the stateful list on every path, so the portal session cookie is read on a
-    // portal path whatever the Origin. Recorded as a question for Pedram (pl-8-1-review.md); not changed in Part P.
-    xs(XS_MAIN, 'GET', '/api/v1/portal/me', only: ['catalyst_portal_session'])->assertOk();
-    // control: an origin that is neither (not stateful at all) gets no session
-    xs('https://elsewhere.example.test', 'GET', '/api/v1/portal/me', only: ['catalyst_portal_session'])->assertStatus(401);
+    // PIN CHANGED ON PURPOSE (Part 1 recorded 200 here; R.5.1 rules it refused): 403 `portal.origin_refused`, before any cookie is read.
+    xs(XS_MAIN, 'GET', '/api/v1/portal/me', only: ['catalyst_portal_session'])->assertStatus(403)->assertJsonPath('errors.0.code', 'portal.origin_refused');
+    expect(xsSet('catalyst_portal_session'))->toBeNull()->and(xsSet('PORTAL-XSRF-TOKEN'))->toBeNull();
+    // ... and a write with the portal's own token from the main origin is refused the same way.
+    xs(XS_MAIN, 'POST', '/api/v1/portal/_xs_write', [], ['X-XSRF-TOKEN' => xsToken('PORTAL-XSRF-TOKEN')], ['catalyst_portal_session', 'PORTAL-XSRF-TOKEN'])->assertStatus(403);
+    // positive control: the same cookie from the portal's own Origin is signed in
+    xs(XS_PORTAL, 'GET', '/api/v1/portal/me', only: ['catalyst_portal_session'])->assertOk();
+    // an origin that is neither: refused by the same rule
+    xs('https://elsewhere.example.test', 'GET', '/api/v1/portal/me', only: ['catalyst_portal_session'])->assertStatus(403);
+    // main's own paths are not touched by the rule: main's session from main's origin still answers
+    xs(XS_MAIN, 'GET', '/api/v1/me', only: ['catalyst_main_session'])->assertOk();
 });

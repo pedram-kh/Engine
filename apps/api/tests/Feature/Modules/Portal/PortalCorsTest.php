@@ -45,7 +45,8 @@ it('unset, or not a plain http(s) address, adds nothing', function (): void {
 });
 
 it('a cross-site preflight from the portal origin is answered with that origin and credentials; another origin is not', function (): void {
-    config(['cors' => corsWith('https://portal.example.test')]);
+    // R.5.1 (2026-12-10): FRONTEND_PORTAL_URL feeds both CORS and `portal.url`; the Origin rule reads the second, so it is set too.
+    config(['cors' => corsWith('https://portal.example.test'), 'portal.url' => 'https://portal.example.test']);
     $preflight = static fn (string $origin) => PortalFixtures::current()->call('OPTIONS', '/api/v1/portal/code/request', [], [], [], [
         'HTTP_ORIGIN' => $origin,
         'HTTP_ACCESS_CONTROL_REQUEST_METHOD' => 'POST',
@@ -61,4 +62,8 @@ it('a cross-site preflight from the portal origin is answered with that origin a
 
 it('a portal response exposes X-Portal-Features to the portal page across sites', function (): void {
     expect(corsWith(null)['exposed_headers'])->toContain('X-Portal-Features');
+});
+
+it('PL-8 R.5.2: a portal response exposes X-Portal-Ads too', function (): void {
+    expect(corsWith(null)['exposed_headers'])->toContain('X-Portal-Ads');
 });

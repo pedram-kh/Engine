@@ -20,7 +20,7 @@ import {
   type CvUsps,
 } from '@catalyst/client-view'
 
-import { setOnboarding } from '@/stores/session'
+import { setAdReview, setOnboarding } from '@/stores/session'
 
 /**
  * The portal's whole API surface (PL-4.1 sign-in, PL-4.2 reading): calls under `/api/v1/portal`. Plain `fetch`: no third-party script, no shared HTTP
@@ -289,13 +289,25 @@ function portalActions(wave: string): ClientViewActions {
   }
 }
 
+/** PL-8 R.5.2: the words of a features header, trimmed and lower-case; none for a missing header. */
+export function featureWords(header: string | null): string[] {
+  if (header === null) return []
+  return header
+    .split(',')
+    .map((w) => w.trim().toLowerCase())
+    .filter((w) => w !== '')
+}
+
 /** The waves shared with the signed-in person, newest first. */
 export async function loadWaves(): Promise<PortalWaveCard[]> {
   const res = await send('GET', 'waves')
   if (res.status === 401) throw new PortalHttpError(401)
   if (!res.ok) throw new PortalHttpError(res.status)
   // PL-6X.2: the server names the onboarding features in a header of this read, only when they are on (no extra request is made to find out).
-  setOnboarding(res.headers.get('X-Portal-Features') === 'onboarding')
+  // PL-8 R.5.2: read as a comma list (the server still sends exactly 'onboarding', so an older build keeps working); ad review has its own
+  // header, so it can never hide onboarding in an older build.
+  setOnboarding(featureWords(res.headers.get('X-Portal-Features')).includes('onboarding'))
+  setAdReview(res.headers.get('X-Portal-Ads') === 'review')
   const rows = ((await res.json()) as { data: Record<string, unknown>[] }).data
   return rows.map((r) => ({
     id: String(r['id']),

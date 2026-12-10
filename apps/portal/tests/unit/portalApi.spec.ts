@@ -184,3 +184,49 @@ describe('PL-6X.2 the waves read tells whether the onboarding features are on', 
     vi.unstubAllGlobals()
   })
 })
+
+describe('PL-8 R.5.2: ad review has its own header and never hides onboarding', () => {
+  const reply = (features: string | null, ads: string | null): Response => {
+    const headers: Record<string, string> = {}
+    if (features !== null) headers['X-Portal-Features'] = features
+    if (ads !== null) headers['X-Portal-Ads'] = ads
+    return new Response(JSON.stringify({ data: [] }), { status: 200, headers })
+  }
+  // [onboarding header, ads header, onboarding seen, ad review seen]: ad review off, on alone, both on, both off.
+  const cases: [string | null, string | null, boolean, boolean][] = [
+    ['onboarding', null, true, false],
+    [null, 'review', false, true],
+    ['onboarding', 'review', true, true],
+    [null, null, false, false],
+  ]
+
+  it.each(cases)(
+    'X-Portal-Features %s, X-Portal-Ads %s: onboarding %s, ad review %s',
+    async (features, ads, onboarding, adReview) => {
+      const { loadWaves } = await import('@/api/portalApi')
+      const { session } = await import('@/stores/session')
+      const fetchMock = vi.fn().mockResolvedValueOnce(reply(features, ads))
+      vi.stubGlobal('fetch', fetchMock)
+      await loadWaves()
+      expect(session.onboarding).toBe(onboarding)
+      expect(session.adReview).toBe(adReview)
+      expect(fetchMock).toHaveBeenCalledTimes(1) // no extra request to find out
+      vi.unstubAllGlobals()
+    },
+  )
+
+  it('the OLD build\'s exact test (=== "onboarding") still holds on every answer the server gives with onboarding on', () => {
+    // The server sends X-Portal-Features exactly "onboarding" whether ad review is on or off (pinned by PortalFeatureHeadersTest).
+    for (const ads of [null, 'review']) {
+      expect(reply('onboarding', ads).headers.get('X-Portal-Features') === 'onboarding').toBe(true)
+    }
+  })
+
+  it('a features list is read word by word; an unknown word does not hide onboarding', async () => {
+    const { featureWords } = await import('@/api/portalApi')
+    expect(featureWords('onboarding')).toEqual(['onboarding'])
+    expect(featureWords(' Onboarding , ads ')).toEqual(['onboarding', 'ads'])
+    expect(featureWords(null)).toEqual([])
+    expect(featureWords('')).toEqual([])
+  })
+})

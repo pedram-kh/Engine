@@ -22,11 +22,23 @@ export const session = reactive<{
   person: PortalPerson | null
   pendingEmail: string
   onboarding: boolean | null
+  /**
+   * PL-8 R.5.2: whether the client's ad review is on for this brand, told by its own header on the waves read (`X-Portal-Ads: review`),
+   * separate from the onboarding header so an older portal build, which compares `X-Portal-Features` with 'onboarding' exactly, keeps
+   * showing onboarding. Nothing draws from it yet (the Ads screens come in the screens stage); false until told.
+   */
+  adReview: boolean
 }>({
   person: null,
   pendingEmail: '',
   onboarding: hint(),
+  adReview: false,
 })
+
+/** PL-8 R.5.2: remember what the waves read said about ad review (memory only). */
+export function setAdReview(on: boolean): void {
+  session.adReview = on
+}
 
 /** Remember what a read of an onboarding feature told us (200 = on, 404 = off). */
 export function setOnboarding(on: boolean): void {

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Modules\Portal\Http\Middleware;
 
+use App\Core\Errors\ErrorResponse;
 use App\Modules\Identity\Http\Middleware\UseAdminSessionCookie;
 use Closure;
 use Illuminate\Contracts\Config\Repository;
@@ -42,6 +43,9 @@ final class UsePortalSession
 
     public const LIFETIME_MINUTES = 43200; // 30 days
 
+    /** PL-8 R.5.1: the error code of a portal request from a page at another address (403). */
+    public const ORIGIN_REFUSED = 'portal.origin_refused';
+
     public function __construct(private readonly Repository $config, private readonly SessionManager $sessions) {}
 
     public static function shouldApply(Request $request): bool
@@ -55,6 +59,10 @@ final class UsePortalSession
     {
         if (! self::shouldApply($request)) {
             return $next($request);
+        }
+        // PL-8 R.5.1 (2026-12-10): before any cookie is read, a page at any other address is refused, even with a valid portal cookie.
+        if (! self::originAllowed($request, $this->config)) {
+            return ErrorResponse::single($request, Response::HTTP_FORBIDDEN, self::ORIGIN_REFUSED, 'This page may not call the portal.');
         }
 
         $keys = ['session.cookie', 'session.table', 'session.lifetime', 'session.driver', 'session.domain', 'session.secure', 'session.same_site', 'session.connection', 'session.expire_on_close', 'sanctum.stateful'];
@@ -96,12 +104,51 @@ final class UsePortalSession
         }
     }
 
+    /**
+     * PL-8 R.5.1 (2026-12-10): which `Origin` may call a portal path. Accepted: no `Origin` header at all (a server-to-server call, a
+     * same-origin GET in some browsers), the portal's own address (`portal.url`, i.e. `FRONTEND_PORTAL_URL`, its scheme, host and port),
+     * and the API's own address as this request reached it (the same-address setups: the portal served by, or proxied through, the API's
+     * host). Everything else is refused, the main and admin apps' addresses included, and the literal `null` origin. Compared as
+     * scheme://host[:port] in lower case, with the default port of the scheme dropped.
+     */
+    public static function originAllowed(Request $request, Repository $config): bool
+    {
+        $origin = $request->headers->get('Origin');
+        if ($origin === null || $origin === '') {
+            return true;
+        }
+        $given = self::normalOrigin($origin);
+        if ($given === null) {
+            return false;
+        }
+        $portal = self::normalOrigin((string) $config->get('portal.url', ''));
+
+        return $given === $portal || $given === self::normalOrigin($request->getSchemeAndHttpHost());
+    }
+
     /** PL-8 Part P: `PORTAL_COOKIE_DOMAIN`, or null (host-only) when it is unset or empty. */
     public static function cookieDomain(Repository $config): ?string
     {
         $domain = trim((string) $config->get('portal.cookie_domain', ''));
 
         return $domain === '' ? null : $domain;
+    }
+
+    /** scheme://host[:port] in lower case, the default port dropped; null when it is not an http(s) address. */
+    private static function normalOrigin(string $value): ?string
+    {
+        $parts = parse_url(trim($value));
+        $scheme = is_array($parts) ? strtolower((string) ($parts['scheme'] ?? '')) : '';
+        $host = is_array($parts) ? strtolower((string) ($parts['host'] ?? '')) : '';
+        if (! in_array($scheme, ['http', 'https'], true) || $host === '') {
+            return null;
+        }
+        $port = isset($parts['port']) ? (int) $parts['port'] : null;
+        if ($port === ($scheme === 'https' ? 443 : 80)) {
+            $port = null;
+        }
+
+        return $scheme.'://'.$host.($port === null ? '' : ':'.$port);
     }
 
     /**

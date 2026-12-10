@@ -105,6 +105,39 @@ describe('PL-6X.2 top bar', () => {
     expect(w.html()).not.toMatch(/mdi-bell|mdi-message|Ads/)
     w.unmount()
   })
+
+  it.each([
+    ['ad review off', false],
+    ['ad review on', true],
+  ])(
+    'PL-8 R.5.2: onboarding on and %s: Files and Team are drawn and Home asks for what needs you',
+    async (_label, adReview) => {
+      session.onboarding = true
+      session.adReview = adReview
+      vi.mocked(homeApi.load).mockResolvedValue(home())
+      const { w } = await mountAt(HomePage, 'home')
+      const tabs = w.findAll('.portal-header__tab').map((t) => t.attributes('data-test'))
+      expect(tabs).toEqual([
+        'portal-nav-home',
+        'portal-nav-strategy',
+        'portal-nav-files',
+        'portal-nav-team',
+      ])
+      expect(homeApi.load).toHaveBeenCalledTimes(1)
+      session.adReview = false
+      w.unmount()
+    },
+  )
+
+  it("PL-8 R.5.2: ad review on with onboarding off: today's bar (ad review alone draws nothing in this part)", async () => {
+    session.onboarding = false
+    session.adReview = true
+    const { w } = await mountAt(HomePage, 'home')
+    const tabs = w.findAll('.portal-header__tab').map((t) => t.attributes('data-test'))
+    expect(tabs).toEqual(['portal-nav-home', 'portal-nav-strategy'])
+    session.adReview = false
+    w.unmount()
+  })
 })
 
 describe('PL-6X.2 Home: what needs you', () => {

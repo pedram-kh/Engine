@@ -63,6 +63,8 @@ return [
         // PL-8 Part P: the portal learns whether its onboarding features are on from this header (PL-6X.2); across sites the
         // browser hides any response header not listed here.
         'X-Portal-Features',
+        // PL-8 R.5.2: the client's ad review has its own header, so an older portal build (exact 'onboarding') keeps onboarding.
+        'X-Portal-Ads',
     ],
 
     'max_age' => 0,

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Modules\Portal\Http\Controllers;
 
+use App\Modules\Editing\Features\ClientAdReviewEnabled;
 use App\Modules\Portal\Enums\ShareSection;
 use App\Modules\Portal\Features\ClientOnboardingEnabled;
 use App\Modules\Portal\Http\PortalResponse;
@@ -23,6 +24,9 @@ final class PortalWaveController
 {
     public const FEATURES_HEADER = 'X-Portal-Features';
 
+    /** PL-8 R.5.2: the header that tells the portal the client's ad review is on (value `review`). */
+    public const ADS_HEADER = 'X-Portal-Ads';
+
     public function __construct(private readonly SharedWaveView $view, private readonly SeenRecorder $seen) {}
 
     public function waves(Request $request): JsonResponse
@@ -34,6 +38,11 @@ final class PortalWaveController
         // on a read it makes anyway. With the flag off the response is exactly what it was (no header, same body).
         if (ClientOnboardingEnabled::active()) {
             $response->headers->set(self::FEATURES_HEADER, 'onboarding');
+        }
+        // PL-8 R.5.2 (2026-12-10): ad review is told by its OWN header, never as a second word of the one above: an older portal build
+        // compares that header with 'onboarding' exactly and would hide onboarding. Off: no header (the response is as before).
+        if (ClientAdReviewEnabled::active()) {
+            $response->headers->set(self::ADS_HEADER, 'review');
         }
 
         return $response;
