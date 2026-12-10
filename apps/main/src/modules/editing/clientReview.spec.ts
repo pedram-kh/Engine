@@ -597,6 +597,27 @@ describe('the Ad library (2d)', () => {
     expect(staff.wrapper.find('[data-test="brand-ad-library-play-L1"]').exists()).toBe(true)
   })
 
+  it('RQ8: an ad from a batch with downloads off still downloads for the manager; staff still get no download', async () => {
+    const off: ClientLibrary = { ...LIB, items: [{ ...LIB.items[0]!, downloadable: false }] }
+    vi.mocked(clientReviewApi.library).mockResolvedValue(off)
+    const manager = await mountEditing(BrandAdLibrary, {
+      role: 'agency_manager',
+      path: `/brands/${BRAND}`,
+      features: ON,
+      props: { agencyId: 'AGENCY', brandId: BRAND, canDownload: true },
+    })
+    expect(manager.wrapper.find('[data-test="brand-ad-library-download-L1"]').exists()).toBe(true)
+    manager.wrapper.unmount()
+    const staff = await mountEditing(BrandAdLibrary, {
+      role: 'agency_staff',
+      path: `/brands/${BRAND}`,
+      features: ON,
+      props: { agencyId: 'AGENCY', brandId: BRAND, canDownload: false },
+    })
+    expect(staff.wrapper.find('[data-test="brand-ad-library-download-L1"]').exists()).toBe(false)
+    expect(staff.wrapper.find('[data-test="brand-ad-library-play-L1"]').exists()).toBe(true)
+  })
+
   it('empty and error states', async () => {
     vi.mocked(clientReviewApi.library).mockResolvedValue({ ...LIB, items: [] })
     const empty = await mountEditing(BrandAdLibrary, {

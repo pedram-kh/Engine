@@ -2,7 +2,8 @@
 /**
  * PL-8 Stage 2 Session B (2d) — the brand's "Ad library" tab, agency side: every ad the brand approved (a submitted client decision
  * that approved it; R.5.14: an approved ad stays here even if it was retired later), by wave and creator, newest first. Play for the
- * team; Download for admin and manager (the API refuses staff: 404). Filter by wave. Links are asked for when needed, never stored,
+ * team; Download for admin and manager ALWAYS (RQ8: the batch's switch limits client people only, so `downloadable` is not read
+ * here; the API refuses staff: 404). Filter by wave. Links are asked for when needed, never stored,
  * and never put in the page's markup (`setMediaSrc`, `SignedThumb`).
  */
 import { computed, nextTick, onMounted, ref, watch } from 'vue'
@@ -207,7 +208,7 @@ onMounted(load)
                   i.approved_in.batch.name
                 }}</span>
                 <v-btn
-                  v-if="canDownload && i.downloadable"
+                  v-if="canDownload"
                   size="x-small"
                   variant="text"
                   icon="mdi-download"
