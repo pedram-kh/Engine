@@ -102,6 +102,48 @@ Given after the Stage 1 Part 1 report; recorded here with that date. Both are bu
   the Ads tab. The Part 2 review says how it is done, and a test proves the onboarding pages are not hidden by it (the portal today
   compares `X-Portal-Features` with `'onboarding'` exactly).
 
+Further rulings for Part 2, given in the Stage 1 Part 2 prompt (Pedram, through the reviewer), recorded here dated **2026-12-10**:
+
+- **R.5.1 (sharpened):** the review states exactly which `Origin` values are accepted in each setup. An old and a new portal build
+  both keep working.
+- **R.5.2 (sharpened):** an old portal build and a new one both keep showing onboarding. Prove that the onboarding pages are not
+  hidden with ad review on, off, and both on. Tech-debt row 172 closes.
+- **R.5.3:** the agency's stale code `editing.stale` is accepted (Part 1 review, item 1).
+- **R.5.4:** tech-debt 174 stays as debt; tech-debt 175 stays as debt.
+- **R.5.5:** a new tech-debt row: the fixed go-live dates of March to May 2027 in the main app's browser specs must become relative to
+  the run day before 2027-02-01. Not in Part 2.
+- **R.5.6:** the staging checklist. `pl-8-1-review.md` carries five steps and §2.12 seven; the Part 2 review carries all seven, word for
+  word in meaning, plus the visitor-address step and "main and admin still sign in". The colleague's message is built from it.
+- **R.5.7 (a question, not a decision):** PL-7 sends an approved ad back to review when its hook words change. The Part 2 review says
+  what the code does today when that ad (i) sits in a live batch not yet submitted, (ii) has a submitted client decision, (iii) is
+  client-approved and in the library; a test pins today's behaviour for each; the behaviour is not changed; a recommendation goes to
+  Pedram.
+
+### R.6 Part 2: PROD-DATA RISK and the choices made while building (2026-12-10)
+
+**⚠️ PROD-DATA RISK (Part 2): rows only, only with `client_ad_review_enabled` on; no migration; no existing row changes shape.**
+Part 2 adds no migration: every column it writes was made by Part 1 (`client_ad_submissions.request_id`, `forwarded_at`,
+`forwarded_by_user_id`; `editing_comments.client_submission_id` and `round_id`; `editing_ad_decisions.client_submission_id`;
+`editing_rounds.client_submission_id`). With the flag on it writes rows in `client_ad_submissions`, `client_ad_batch_items` (send
+again), `editing_ad_decisions`, `editing_rounds`, `editing_comments` (the agency's replies; the submission and round ids of client
+comments), `editing_ads` (state words), `editing_jobs` (state, round, revision), `board_cards` and `board_card_movements`, `notifications`,
+`audit_logs` (ids and codes only), and deletes `client_ad_drafts` rows at Submit. The two R.5 rulings for the portal (the Origin
+check, the second features header) write no row. With every flag off nothing is written by Part 2 code.
+
+Choices made while building, each for the reviewer (the review names where each is tested):
+
+1. **Send to editor writes one AGENCY decision per changed ad** (`changes_requested`, on the version the client saw, in the new
+   `client_feedback` round, by the manager who forwards, with the agency's optional note for that ad). This is what makes PL-7's
+   revision page name the ad as "sent back" with the agency's note, unchanged; the client's own decision rows stay out of every editor
+   read (§3.4). The forwarded client comments get the round id, which is what lets the editor see them (labelled "Client").
+2. **The current sending's items** are the live items whose `send_number` is the batch's `send_count`. "Send again" makes new items
+   only for ads with a newer agency-approved version; an unchanged item stays live with its earlier sending number and its earlier
+   client decision, and the brand cannot decide on it again. RQ7 (Submit only when every ad has a decision) counts the current
+   sending's items only.
+3. **Mail sending:** every new mail (to the brand's people and to agency users) is SENT after the commit, never queued, so no address
+   is ever written to the `jobs` table. The 30-minute window for the agency's feedback mail is an atomic cache key per recipient and
+   batch (`Cache::add`); a lost cache key can only cause one extra mail.
+
 ---
 
 ## 1. PROD-DATA RISK
