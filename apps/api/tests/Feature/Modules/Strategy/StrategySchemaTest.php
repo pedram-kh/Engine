@@ -62,11 +62,9 @@ it('P1: every PL migration (the strategy ones and every later sprint\'s) runs do
     // (`PlMigrations::names()`, held equal to the migration files from the first PL migration on by `PlMigrationListTest`): down in
     // reverse run order, up in run order, on SQLite and on PostgreSQL. Until then this was a hand-written list (the strategy migrations
     // and what points at them); PL-8 Part 1 did not add its own, and CI run 48444402653 went red on PostgreSQL (dropping
-    // `editing_ad_versions`, which `client_ad_batch_items` points at). `PlMigrations::SQLITE_NO_DOWN` names the one down() that cannot
-    // run on SQLite; its up() still runs there.
+    // `editing_ad_versions`, which `client_ad_batch_items` points at). Every down() runs on SQLite too (ruling R.5.12, 2026-12-10).
     $names = PlMigrations::names();
     expect(count($names))->toBeGreaterThan(100);
-    $sqlite = DB::connection()->getDriverName() === 'sqlite';
     $new = ['wave_market_script_languages', 'wave_script_lines', 'wave_script_line_texts', 'wave_script_broll', 'wave_script_images', 'wave_script_versions', 'wave_script_version_images', 'wave_script_decisions', 'wave_copies', 'wave_copy_images'];
     foreach ($new as $table) {
         expect(Schema::hasTable($table))->toBeTrue("{$table} exists before the rollback");
@@ -74,9 +72,6 @@ it('P1: every PL migration (the strategy ones and every later sprint\'s) runs do
     // Ruling 9: no unused column. The script has no language; the language lives on the market, the line text and the hook text.
     expect(Schema::hasColumn('wave_scripts', 'language'))->toBeFalse();
     foreach (array_reverse($names) as $name) {
-        if ($sqlite && array_key_exists($name, PlMigrations::SQLITE_NO_DOWN)) {
-            continue;
-        }
         (require database_path("migrations/{$name}.php"))->down();
     }
     expect(Schema::hasTable('wave_usps'))->toBeFalse()

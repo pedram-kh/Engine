@@ -29,12 +29,12 @@ it('R.5.11: every migration file from the first PL migration on is in the one PL
     expect(count($list))->toBe(count(array_unique($list)));
 });
 
-it('R.5.11: the schema round trip reads the one PL list, and only a listed migration may skip its down() on SQLite', function (): void {
+it('R.5.11 and R.5.12: the schema round trip reads the one PL list and runs every down(), on SQLite too (no skip)', function (): void {
     $source = (string) file_get_contents(base_path('tests/Feature/Modules/Strategy/StrategySchemaTest.php'));
 
     expect($source)->toContain('$names = PlMigrations::names();');
-    foreach (array_keys(PlMigrations::SQLITE_NO_DOWN) as $name) {
-        expect(PlMigrations::names())->toContain($name);
-    }
-    expect(count(PlMigrations::SQLITE_NO_DOWN))->toBe(1);
+    expect($source)->toContain('foreach (array_reverse($names) as $name) {');
+    // R.5.12 (2026-12-10): the round trip skips no migration's down() any more, on any database.
+    expect($source)->not->toMatch('/foreach \(array_reverse\(\$names\) as \$name\) \{\s*if/');
+    expect($source)->not->toContain('continue;');
 });

@@ -47,8 +47,11 @@ return new class extends Migration
             DB::statement("SET LOCAL lock_timeout = '5s'");
             DB::statement('ALTER TABLE editing_comments DROP CONSTRAINT IF EXISTS chk_ec_reply');
         }
-        Schema::table('editing_comments', function (Blueprint $table): void {
-            $table->dropForeign('fk_editing_comments_parent');
+        // PostgreSQL drops the foreign key by its name; SQLite has no name for it and drops it by column (the table is rebuilt), the
+        // way the PL-8 Part 1 migrations do (ruling R.5.12, 2026-12-10: down() only; up() unchanged).
+        $sqlite = DB::getDriverName() === 'sqlite';
+        Schema::table('editing_comments', function (Blueprint $table) use ($sqlite): void {
+            $table->dropForeign($sqlite ? ['parent_id'] : 'fk_editing_comments_parent');
             $table->dropIndex('idx_editing_comments_parent');
             $table->dropColumn('parent_id');
         });

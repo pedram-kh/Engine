@@ -135,6 +135,13 @@ Rulings given in the Stage 1 Part 2 continuation prompt (the reviewer, **2026-12
 - **R.5.11:** every sprint's migrations must be in the round-trip list: a test fails when a PL migration file exists that the list
   lacks. The point is added to WORKING-PROCESS §4.1.
 
+Ruling given in the Stage 2 Session A prompt (the reviewer, **2026-12-10**):
+
+- **R.5.12 (tech-debt 179):** the PL-7.3 migration `2026_12_09_100403_add_parent_id_to_editing_comments_table` gets the same allowance
+  as R.5.8: its `down()` only is made to work on SQLite, `up()` not by one character; then the SQLite skip in
+  `tests/Support/PlMigrations.php` is removed. Allowed because no server has run it (staging `d710c0cf`). The round trip runs on SQLite
+  and PostgreSQL 16 and 18. Row 179 closes. Built as its own commit in Session A.
+
 ### R.6 Part 2: PROD-DATA RISK and the choices made while building (2026-12-10)
 
 **⚠️ PROD-DATA RISK (Part 2): rows only, only with `client_ad_review_enabled` on; no migration; no existing row changes shape.**

@@ -13,18 +13,9 @@ namespace Tests\Support;
  */
 final class PlMigrations
 {
-    /**
-     * A migration whose down() cannot run on SQLite, with the reason. Its up() still runs in the round trip on SQLite, and its down()
-     * runs on PostgreSQL. Only a migration that may not be edited belongs here.
-     *
-     * @var array<string, string>
-     */
-    public const SQLITE_NO_DOWN = [
-        // PL-7.3 (pushed, not deployed): drops its foreign key by name, which SQLite cannot do. Editing a pushed migration needs a ruling;
-        // R.5.8 (2026-12-10) allowed it for the PL-8 Part 1 migrations only. Rolling back `create_editing_comments_table` drops the
-        // column with the table, and this migration's up() puts it back, so the schema after the round trip is complete on SQLite too.
-        '2026_12_09_100403_add_parent_id_to_editing_comments_table' => 'drops a foreign key by name (PL-7.3; not edited without a ruling)',
-    ];
+    // Ruling R.5.12 (2026-12-10): no PL migration skips its down() on SQLite any more. The one that did
+    // (`2026_12_09_100403_add_parent_id_to_editing_comments_table`) now drops its foreign key by column there (down() only, as R.5.8);
+    // `PlMigrationListTest` fails if the round trip skips a migration again.
 
     public static function listFile(): string
     {
