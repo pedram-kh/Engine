@@ -361,6 +361,9 @@ All: `id`, unique `ulid`, `agency_id` → `agencies` **RESTRICT** (and the `Belo
 
 Admin or manager may withdraw a batch that has no submission for the current sending; withdrawn batches disappear from the portal at once (the next read is the fixed 404), drafts and draft comments stay in the database (not shown), the jobs become sendable in another batch. After a Submit, withdraw is refused (`batch.submitted`); the agency answers through rounds.
 
+**Changed by ruling R.5.9 (2026-12-10), built in Part 2 (`46427bc5`):** withdraw is refused once the batch has had a Submit in ANY
+sending, not only the current one, so ads the client approved never leave the library through a withdraw.
+
 ---
 
 ## 4. API
