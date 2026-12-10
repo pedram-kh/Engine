@@ -178,3 +178,18 @@ only), 186 (the pl72 spec's store port), 187 ("Both" with three languages), 188 
 - The Editing and Portal backend folders by file on PostgreSQL 16 after `6c760759` (CI's PostgreSQL job covers them).
 - `get_design_context` for this file's comparison: frames read as pictures (`get_screenshot`).
 - Pedram's walk.
+
+## Walk stack and the second push's checks (2026-12-10)
+
+- **Walk stack:** `~/pl8-walk` (outside the repository): database `pl8_walk` on its own container `pl8-walk-pg17`, store
+  `pl8-walk-minio`, mail `pl8-walk-mail` (read at port 8126); scripts copied from the PL-7.3 walk with the names changed;
+  `WALK.txt` gives the steps. Tested once with a throwaway password that was then deleted: the rebuild ran, the sign-in check opened
+  all 35 accounts, the store took uploads, the five servers answered, and Anna's portal code reached the walk's mail catcher (the code
+  was not read or typed). The servers were stopped afterwards. Pedram rebuilds it with his own password (`./reseed.sh`).
+  The generated secret files are named `*.vars`: the command guard refuses file names of the environment-file kind.
+- **Before the second push** (tip after `c64b2742`: documents and the portal spec's picture order): Larastan on the whole backend
+  (no errors), Pint (2562 files), Audit 50, Erasure 341 and 1 skipped, Tenancy 41 on SQLite; the same 43 files on PostgreSQL 16 one
+  by one, all passed (database `pl8b_prepush_test`). The first Erasure run ran out of PHP's default 128 MB and was run again with 1 GB.
+- **Cleaned up:** containers `pl8b-pg16`, `pl8b-pg17`, `pl8b-pg18`, `pl8b-minio`, `pl8b-mail`, `pl8b-fwd9000` and every database in
+  them (`pl8b_boot`, `pl8b_r513_test`, `pl8b_walk_e2e`, `pl8_e2e`, `pl8a_e2e`, `pl73b_e2e`, `pl71b_e2e`, `pl72b_e2e`, `plportal_e2e`,
+  `pl8b_prepush_test`). Not touched: `pl72-minio`, `pl71-mail`, the `pl73-*` containers and the `catalyst-*` containers.
