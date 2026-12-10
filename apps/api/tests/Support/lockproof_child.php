@@ -28,11 +28,16 @@ use App\Modules\Brands\Models\Brand;
 use App\Modules\Creators\Models\Creator;
 use App\Modules\Editing\Features\ClientAdReviewEnabled;
 use App\Modules\Editing\Features\EditingEnabled;
+use App\Modules\Editing\Models\ClientAdBatch;
 use App\Modules\Editing\Models\ClientAdBatchItem;
+use App\Modules\Editing\Models\EditingAdVersion;
 use App\Modules\Editing\Services\BrandKit;
 use App\Modules\Editing\Services\ClientAdBatches;
 use App\Modules\Editing\Services\ClientAdConversation;
 use App\Modules\Editing\Services\ClientAdDrafts;
+use App\Modules\Editing\Services\ClientAdFeedback;
+use App\Modules\Editing\Services\ClientAdMedia;
+use App\Modules\Editing\Services\ClientAdSubmit;
 use App\Modules\Editing\Services\EditingAdReader;
 use App\Modules\Editing\Services\EditingAdUploads;
 use App\Modules\Editing\Services\EditingAssignments;
@@ -258,6 +263,32 @@ try {
             break;
         case 'batch_withdraw':
             app(ClientAdBatches::class)->withdraw($agency, $actor, (string) $args['batch']);
+            break;
+            // PL-8 Stage 1 Part 2: Submit (`person_id`, `batch_id`, `send_number`, `request_id`), send again (`batch`), Send to editor
+            // (`submission`), and the brand's play of an item (`item_id`): it prints only whether the link names the SENT version's key
+            // (`sent_key`) or the newer one's (`new_key`, the version `new_version_id`); never the link.
+        case 'client_submit':
+            Feature::activate(ClientAdReviewEnabled::NAME);
+            $person = ClientPerson::query()->withoutGlobalScopes()->whereKey($args['person_id'])->firstOrFail();
+            $batch = ClientAdBatch::query()->withoutGlobalScopes()->whereKey($args['batch_id'])->firstOrFail();
+            $r = app(ClientAdSubmit::class)->submit($person, $batch, (int) $args['send_number'], (string) $args['request_id']);
+            $out['created'] = $r['created'];
+            break;
+        case 'batch_send_again':
+            Feature::activate(ClientAdReviewEnabled::NAME);
+            app(ClientAdBatches::class)->sendAgain($agency, $actor, (string) $args['batch']);
+            break;
+        case 'send_to_editor':
+            Feature::activate(ClientAdReviewEnabled::NAME);
+            app(ClientAdFeedback::class)->sendToEditor($agency, $actor, (string) $args['submission'], []);
+            break;
+        case 'client_play':
+            $item = ClientAdBatchItem::query()->withoutGlobalScopes()->whereKey($args['item_id'])->firstOrFail();
+            $url = (string) ClientAdMedia::play($item)['url'];
+            $sent = (string) EditingAdVersion::query()->withoutGlobalScopes()->whereKey($item->ad_version_id)->value('object_key');
+            $new = (string) EditingAdVersion::query()->withoutGlobalScopes()->whereKey($args['new_version_id'])->value('object_key');
+            $out['sent_key'] = $sent !== '' && str_contains(rawurldecode($url), $sent);
+            $out['new_key'] = $new !== '' && str_contains(rawurldecode($url), $new);
             break;
         default:
             throw new RuntimeException('unknown op');
