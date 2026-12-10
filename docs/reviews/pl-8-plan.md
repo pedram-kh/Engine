@@ -171,6 +171,14 @@ The storage origin comes from the existing `CATALYST_PORTAL_STORAGE_ORIGIN`; PL-
 - **Pest (`PortalCrossSiteCookiesTest`):** with `SESSION_DOMAIN=.example.test`, `PORTAL_COOKIE_DOMAIN=.example.test`, API `api.example.test`, main `app.example.test`, portal `portal.example.test`: (1) sign in to main, sign in to the portal; the jar holds `catalyst_main_session`, `catalyst_portal_session`, `XSRF-TOKEN` and `PORTAL-XSRF-TOKEN`, each with domain `.example.test`; (2) a portal write with the portal token succeeds and does not change `XSRF-TOKEN`; (3) a main write with main's token succeeds and does not change `PORTAL-XSRF-TOKEN` or the portal session; (4) a portal write sent with main's token is refused 419, and the reverse; (5) main's session cookie sent to a portal path signs no one in, and the reverse (as `PortalSessionSpikeTest.php:137-157`); (6) a portal response sets no `XSRF-TOKEN` (one negation per cookie name); (7) with the setting unset, both portal cookies are host-only (today's assertion, kept as the positive control).
 - **Playwright, cross-host (new config `playwright.pl8p.config.ts`):** the portal built with a full `VITE_API_BASE_URL` on `portal.localhost:5175`, the API on `api.localhost:8000`, main on `app.localhost:5173`, cookie domain `.localhost` if Chromium accepts it. **Not proven that Chromium sets a `Domain=.localhost` cookie;** the first step of Part P tries it. If it does not, the browser proof uses the Pest test above plus a check on staging after deploy, and the review says so.
 - **CSP in the browser:** the same Playwright run loads a page, signs in, plays an ad and shows a concept picture with the generated policy applied (the preview server serves `_headers` rules; today the dev and preview servers set no CSP, `vite.config.ts:13-17` → a small preview-server middleware for the test config only).
+- **Addendum, 2026-12-10 (Stage 1 Part 1): the cross-address browser config `playwright.pl8p.config.ts` was NOT built**, and the CSP
+  run that was to share it was not built either. Reason: Chromium keeps no cookie across `*.localhost` names. A probe (a scratch
+  script, kept out of the repository) ran the real API on `api.localhost:8002` with `PORTAL_COOKIE_DOMAIN=.localhost` and a page served
+  from loopback on `portal.localhost:5175`; the API answered the credentialed call to `/api/v1/portal/csrf-cookie` with both portal
+  cookies (`domain=.localhost; secure`) and CORS for the portal origin, and Chromium stored neither. With the cookie domain unset
+  (host-only) Chromium stored neither either: it treats `portal.localhost` and `api.localhost` as different sites. Nothing was worked
+  around. **The proof of the two addresses is the Pest cookie test (`PortalCrossSiteCookiesTest`) plus the staging steps of §2.12.**
+  Details: `pl-8-1-review.md`, "Portal browser specs".
 
 ### 2.7 Every PL-4.1 test and document line that pins exact-address cookies, and what each becomes
 

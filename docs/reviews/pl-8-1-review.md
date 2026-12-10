@@ -118,7 +118,8 @@ Static checks: Pint (changed files) clean; Larastan on every changed PHP file: n
 ## Not run, not read, not proven
 
 - **Portal browser specs (2026-12-10, at `99409e28`, each spec file alone, in the foreground):** see "Portal browser specs" below.
-  **One failed (pl62 "Change dates"), not caused by this part; so not pushed.**
+  One failed first (pl62 "Change dates", the calendar, not this part); fixed in this part by Pedram's word; then all 18 of pl62
+  passed alone. Every portal browser spec has now passed.
 - Part P, re-run on 2026-12-10 at `bc1d2167`: its Portal Pest files inside the Portal folder above (SQLite and PostgreSQL 16);
   `Core/Http/TrustedProxiesTest.php` 6 passed (SQLite; not run on PostgreSQL); the portal app's unit tests 215 passed (18 files),
   `vue-tsc` and ESLint clean. The main and admin apps' unit tests and type checks: not run (Part P and group 2 do not touch them).
@@ -142,24 +143,46 @@ object store `pl81-minio` (port 9281, bucket `catalyst-engine-media`, the placeh
 `database: pl81_e2e` from its global setup. (Some specs print a fixed line naming their usual database, e.g. `pl42_e2e`; it is text in
 the spec, not the database used.)
 
-| Config                       | Spec file                                                                    | Result                                                                                                                            |
-| ---------------------------- | ---------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| `playwright.config.ts`       | `specs/portal.spec.ts`                                                       | 11 passed                                                                                                                         |
-| `playwright.pl42.config.ts`  | `pl42/portal.spec.ts`, `agency.spec.ts`, `design.spec.ts`, `measure.spec.ts` | 7, 5, 7, 1 passed                                                                                                                 |
-| `playwright.pl51.config.ts`  | `pl51/portal.spec.ts`, `agency.spec.ts`, `sectionswitch.spec.ts`             | 19, 35, 1 passed (the agency run includes the 19 of the project it depends on)                                                    |
-| `playwright.pl61.config.ts`  | `pl61/pl61.spec.ts`                                                          | 16 passed                                                                                                                         |
-| `playwright.pl62.config.ts`  | `pl62/pl62.spec.ts`                                                          | **1 failed, 8 did not run, 9 passed** (twice the same); then once with `--grep-invert "Change dates"`, for counts only: 17 passed |
-| `playwright.pl63.config.ts`  | `pl63/pl63.spec.ts`                                                          | first run without an object store: 1 failed ("Upload failed"), 18 did not run; with `pl81-minio`: **19 passed**                   |
-| `playwright.pl6x1.config.ts` | `pl6x1/pl6x1.spec.ts`                                                        | 10 passed                                                                                                                         |
-| `playwright.pl6x2.config.ts` | `pl6x2/pl6x2.spec.ts`                                                        | 13 passed                                                                                                                         |
+| Config                       | Spec file                                                                    | Result                                                                                                                                                                |
+| ---------------------------- | ---------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `playwright.config.ts`       | `specs/portal.spec.ts`                                                       | 11 passed                                                                                                                                                             |
+| `playwright.pl42.config.ts`  | `pl42/portal.spec.ts`, `agency.spec.ts`, `design.spec.ts`, `measure.spec.ts` | 7, 5, 7, 1 passed                                                                                                                                                     |
+| `playwright.pl51.config.ts`  | `pl51/portal.spec.ts`, `agency.spec.ts`, `sectionswitch.spec.ts`             | 19, 35, 1 passed (the agency run includes the 19 of the project it depends on)                                                                                        |
+| `playwright.pl61.config.ts`  | `pl61/pl61.spec.ts`                                                          | 16 passed                                                                                                                                                             |
+| `playwright.pl62.config.ts`  | `pl62/pl62.spec.ts`                                                          | **1 failed, 8 did not run, 9 passed** (twice the same); then once with `--grep-invert "Change dates"`, for counts only: 17 passed; **after the fix below: 18 passed** |
+| `playwright.pl63.config.ts`  | `pl63/pl63.spec.ts`                                                          | first run without an object store: 1 failed ("Upload failed"), 18 did not run; with `pl81-minio`: **19 passed**                                                       |
+| `playwright.pl6x1.config.ts` | `pl6x1/pl6x1.spec.ts`                                                        | 10 passed                                                                                                                                                             |
+| `playwright.pl6x2.config.ts` | `pl6x2/pl6x2.spec.ts`                                                        | 13 passed                                                                                                                                                             |
 
 **The pl62 failure: the calendar, not this part.** "Change dates: only the dates that changed are sent…" (`pl62.spec.ts:441`) opens
 Oskar's dates (seeded relative to the day of the run: Acknowledge by 14 Dec 2026, Film by 6 Jan 2027), picks the **5th of the month
 shown** for "Upload by" (5 Jan 2027, before filming), and expects the dialog to close. The app refuses, correctly: "The dates must be
 in this order: acknowledge, film, upload." (page snapshot of the failure). The pick only works while the seeded film date falls before
 the 5th of the upload date's month; on 2026-12-10 it does not. CI passed this spec at `099c6991`. My commits touch no handoff, brief or
-date code (`git diff --name-only 099c6991..HEAD`: the only "handoff" path is the Pest file `Pl61AgencySignalsTest.php`). Not fixed here
-(Pedram's instruction: fix only what this part caused). It will fail CI's portal job too until the spec picks a day after the film date.
+date code (`git diff --name-only 099c6991..HEAD`: the only "handoff" path is the Pest file `Pl61AgencySignalsTest.php`).
+
+**Why it passed until 9 December and failed on the 10th.** The seeder dates everything from the day of the run, and Oskar's "Film by"
+falls 27 days after it (run on the 10th: 6 Jan 2027; on the 9th: 5 Jan). The dialog's calendar opens on the month of "Upload by"
+(January), and the old test clicked the day "5" there. The order rule refuses only film AFTER upload (`HandoffSettings::assertOrder`,
+`$film > $upload`), so on the 9th the pick (5 Jan) was the film day itself and was accepted; on the 10th, 5 Jan is before 6 Jan and
+is refused. The same test fails on every run day whose film date lies after the 5th of the upload's month (roughly the 10th to the
+end of each month, in turns), so CI's green at `099c6991` was luck of the day.
+
+**Fix (Pedram's word, 2026-12-10), `pl62.spec.ts`, the test only:** it reads the seeded "Film by" and sets "Upload by" to **one day after
+it** (checked: before the seeded upload day, so a real change, and inside the go-live limit); if that day is in another month than the
+one the calendar opens on, it steps with the calendar's own month buttons; then it checks the field shows exactly that day. No day
+number of the visible month is used. Re-run alone: **18 passed**. Not proven: the month-button step (on 2026-12-10 the target, 7 Jan,
+is in the same month as the old "Upload by", 13 Jan, so the step did not run). The file was then formatted by Prettier (whitespace
+only) after that run.
+
+**The same pattern elsewhere (searched `apps/portal/playwright` and `apps/main/playwright`):** no other spec picks a day number in a
+calendar. Different, not fixed, reported: fixed full dates typed or sent by specs, none compared with a seeded relative date:
+go-live dates `2027-03-01` (`pl23-concepts`, `pl31-creators`, `pl32-scripts`, `pl32b-scripts`, `pl33-review`, `strategy-completion`,
+`strategy-matrix`, `strategy-matrix-manual`, `strategy-workspace`, `wave-tracker`), `2027-04-01` (`pl33-review`), `2027-05-01`
+(`pl24-markets`), `2026-12-01` (`wave-dialog-menus`, already in the past and accepted today); a search range `2026-06-08` to
+`2026-06-12` (`roster-search-and-affordances`); an exclusivity end `2020-01-01` (`creator-brand-exclusivity`, past on purpose). These
+will not move with the run day; the go-live dates of March 2027 will be in the past from 1 March 2027 and would break only if the API
+then refuses or treats a past go-live differently. Not investigated further.
 
 **The cross-address config of plan §2.6 (`playwright.pl8p.config.ts`) was never built in Part P**, so it was not run. Its first step,
 "does Chromium keep a `Domain=.localhost` cookie", was probed (scratch script, not in the repository): the real API on
@@ -177,8 +200,8 @@ a page faked by Playwright has no address, so Chromium refused its call to loopb
 1. Accept `editing.stale` for the agency's downloads switch (item 1)?
 2. ~~Ruling 2d~~: **ruled 2026-12-10 (plan R.5.1): tighten it in Part 2.**
 3. Tech-debt 174 (clear resets the revision): fix in Part 2, or leave until the walk shows it?
-4. The pl62 "Change dates" spec fails from 2026-12-10 on the calendar alone: fix it in this part (one test line: pick a day after the
-   film date), or push without it and fix it separately? CI's portal job will be red until it is fixed.
+4. ~~The pl62 "Change dates" spec~~: **ruled 2026-12-10: fixed in this part** (above).
+5. The fixed go-live dates of March 2027 in ten main specs (above): replace with dates relative to the run before March 2027?
 
 ## Heredoc and shell-edit breaches (from the Part P work in this session)
 

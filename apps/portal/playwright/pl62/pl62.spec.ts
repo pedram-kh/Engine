@@ -446,17 +446,36 @@ test('Change dates: only the dates that changed are sent, and the creator sees "
   const [ctx, page] = await ctxFor(browser, admin, 1600)
   await openStep(page, oskar.market)
   await page.locator(`[data-test="creator-handoff-change-dates-${oskar.id}"]`).click()
-  // The date fields are read-only text with a calendar in a menu (PL-6.3, row 112): open it and pick another day: the 5th of the month shown, or the 6th when the seeded date already falls on the 5th (the seeded date moves with the day the run starts, so a fixed pick can equal it).
+  // The date fields are read-only text with a calendar in a menu (PL-6.3, row 112). The seeded dates move with the day the run starts,
+  // so the new "Upload by" is taken from the seeded "Film by": ONE day after it (the order rule allows film <= upload, and the seeded
+  // upload is a week after film, so the new day is a real change and stays before the go-live date). Never a day number of the month
+  // shown: until 2026-12-10 this test picked "the 5th", which fell before "Film by" once the seeded film date passed the 5th.
+  const film = page.locator('[data-test="handoff-date-film"] input')
   const upload = page.locator('[data-test="handoff-date-upload"] input')
+  await expect(film).not.toHaveValue('')
   await expect(upload).not.toHaveValue('')
   const before = await upload.inputValue()
-  const pick = /\b5,/.test(before) ? '6' : '5'
+  const filmDay = new Date(await film.inputValue()) // "Jan 6, 2027": local midnight
+  const uploadDay = new Date(before)
+  expect(Number.isNaN(filmDay.getTime()) || Number.isNaN(uploadDay.getTime())).toBe(false)
+  const target = new Date(filmDay.getFullYear(), filmDay.getMonth(), filmDay.getDate() + 1)
+  expect(target.getTime()).toBeLessThan(uploadDay.getTime()) // a real change, still before the seeded upload day
   await upload.click()
+  // The calendar opens on the month of the current "Upload by"; step to the target's month with the calendar's own buttons.
+  const steps =
+    target.getFullYear() * 12 +
+    target.getMonth() -
+    (uploadDay.getFullYear() * 12 + uploadDay.getMonth())
+  const monthButtons = page.locator('.v-date-picker-controls__month button')
+  for (let i = 0; i < Math.abs(steps); i++)
+    await (steps < 0 ? monthButtons.first() : monthButtons.last()).click()
   await page
     .locator('.v-date-picker-month__day:not(.v-date-picker-month__day--adjacent) button')
-    .filter({ hasText: new RegExp(`^${pick}$`) })
+    .filter({ hasText: new RegExp(`^${target.getDate()}$`) })
     .click()
   await expect(upload).not.toHaveValue(before)
+  const after = new Date(await upload.inputValue())
+  expect(after.getTime()).toBe(target.getTime())
   await snap(page, 'a6-change-dates-1600.png')
   await page.locator('[data-test="handoff-submit"]').click()
   await expect(page.locator('[data-test="handoff-dialog"] .v-overlay__content')).toBeHidden()
