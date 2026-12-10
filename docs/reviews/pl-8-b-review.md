@@ -119,7 +119,8 @@ The list above, "NOT RUN BEFORE THIS PUSH", is kept as it was at `57dae42f`. Wha
   by a probe (a different host, path, key, credential, signed headers or byte after the link is caught; break-revert file).
 - Before that push: Pint and Larastan on the whole backend including tests (clean), the Audit, Erasure and Tenancy folders on SQLite
   (50; 341 and 1 skipped; 41 and 7 passed) and on PostgreSQL 16 by file (43 files, all passed). **Pushed `c64b2742`, CI run
-  48533003335**, by Pedram's word; its result is not in this file (it was running when this was written).
+  48533003335**, by Pedram's word; its result is not in this file (it was running when this was written). Result added below,
+  "CI run 48533003335".
 - From now on, before any push: Larastan on the whole backend and the Audit, Erasure and Tenancy folders (Pedram, 2026-12-10).
 
 ## Run since the early push (each alone, foreground, on my containers and throwaway databases)
@@ -193,3 +194,30 @@ only), 186 (the pl72 spec's store port), 187 ("Both" with three languages), 188 
 - **Cleaned up:** containers `pl8b-pg16`, `pl8b-pg17`, `pl8b-pg18`, `pl8b-minio`, `pl8b-mail`, `pl8b-fwd9000` and every database in
   them (`pl8b_boot`, `pl8b_r513_test`, `pl8b_walk_e2e`, `pl8_e2e`, `pl8a_e2e`, `pl73b_e2e`, `pl71b_e2e`, `pl72b_e2e`, `plportal_e2e`,
   `pl8b_prepush_test`). Not touched: `pl72-minio`, `pl71-mail`, the `pl73-*` containers and the `catalyst-*` containers.
+
+## CI run 48533003335 (tip `c64b2742`) and the second push (2026-12-10)
+
+- **Attempt 1: nine of ten jobs green, E2E main red.** One old test failed on its first try and its retry:
+  `pl32-scripts.spec.ts:262` "two tabs on different hooks: both are kept", `Test timeout of 15000ms exceeded`; after `page.reload()`
+  the hook field was not found yet. 149 passed, 7 did not run, and the job skipped its PL-7.1, PL-7.2 and PL-7.3 steps behind it
+  (job `149110031426`). No PL-8 commit touches the script page, that spec or its settings. The trace was not read.
+- **Attempt 2: the failed job alone, re-run by Pedram's word: green** (job `149213212409`): 157 passed, none failed or flaky, and
+  every PL-7.1, PL-7.2 and PL-7.3 step ran and passed. All ten jobs of the run are green. Same pattern as tech-debt row 77 (its
+  sibling `:221`, closed 2026-11-30); row 77 is reopened with this failure.
+- **Before the push** (local tree holding the pushed commits plus the two local ones below): Larastan on the whole backend
+  including tests (no errors); on SQLite Audit 50, Erasure 341 and 1 skipped, Tenancy 41 and 7; on PostgreSQL 17 the same 44 files
+  one by one, all passed (database `pl8_push_test` on my container `pl8-push-pg`, removed afterwards).
+- **Pushed `7a89dedb` and this records commit** (documents and the portal spec's picture order). Not pushed, kept on top of it
+  locally: "test(client-review): pl-8 walk states a to h for pedram's walk" (the walk states a to j) and "fix(client-review): agency
+  ad library offers download whatever the switch" (RQ8, below); they go up with the walk fixes.
+
+## RQ8 fix found before the walk (2026-12-10, local commit, not pushed)
+
+- The agency's Ad library hid the download button when the brand's batch had downloads off, although RQ8 says agency admins and
+  managers can always download from the library (the switch limits client people only). The API already allowed it
+  (`ClientAdLibrary::downloadForAgency` checks the role only); the screen read the client's `downloadable`. Now the screen shows
+  download to admin and manager for every library ad; staff still get none.
+- Test: `clientReview.spec.ts` "RQ8: an ad from a batch with downloads off still downloads for the manager; staff still get no
+  download". Break-revert: the old condition put back, that test red (1 failed, 2 passed); restored, the file 15 of 15.
+  ESLint and vue-tsc clean. The browser spec `pl8-agency.spec.ts` library test does not depend on it (its ads have downloads on);
+  not run. Breach: the break and the restore were made with `sed`, not the file tools.
