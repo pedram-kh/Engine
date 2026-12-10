@@ -4,6 +4,7 @@ import {
   Agency,
   API,
   mailsTo,
+  PORTAL_ORIGIN,
   readCode,
   setFlags,
   signInThroughPage,
@@ -160,7 +161,10 @@ test('an agency session is refused by the portal, and a client session by the ag
   request,
 }) => {
   const { agency, brand, email } = await world(request)
-  expect(await agency.portalMe()).toBe(401)
+  // PL-8 R.5.1: the agency's own address is refused on portal paths before any session is read...
+  expect(await agency.portalMe()).toBe(403)
+  // ...and with the portal's own address, the agency's cookies sign no one in.
+  expect(await agency.portalMe(PORTAL_ORIGIN)).toBe(401)
   await signInThroughPage(page, request, brand.key, email)
   const statuses = await page.evaluate(async (ulid) => {
     const get = async (p: string) =>

@@ -12,6 +12,8 @@ import { request as pwRequest } from '@playwright/test'
 export const API = `http://127.0.0.1:${process.env.CATALYST_PORTAL_API_PORT ?? '8002'}/api/v1`
 const MAIL_API = `http://127.0.0.1:${process.env.CATALYST_MAIL_API_PORT ?? '8025'}`
 const PORTAL_PORT = process.env.CATALYST_PORTAL_PORT ?? '5175'
+/** The portal's own address (the browser's Origin on portal pages). */
+export const PORTAL_ORIGIN = `http://portal.localhost:${PORTAL_PORT}`
 const HEADERS = { Accept: 'application/json', 'X-Requested-With': 'XMLHttpRequest' }
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -122,8 +124,14 @@ export class Agency {
     )
   }
 
-  async portalMe(): Promise<number> {
-    const res = await this.ctx.get(`${API}/portal/me`, { headers: HEADERS })
+  /**
+   * GET /portal/me with the agency's cookies. Without `origin` the call carries the agency's own address, which the portal's
+   * Origin rule refuses before any session is read (PL-8 R.5.1); with the portal's address it reaches the session check.
+   */
+  async portalMe(origin?: string): Promise<number> {
+    const headers =
+      origin === undefined ? HEADERS : { ...HEADERS, Origin: origin, Referer: `${origin}/` }
+    const res = await this.ctx.get(`${API}/portal/me`, { headers })
     return res.status()
   }
 
