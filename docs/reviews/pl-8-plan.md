@@ -142,6 +142,23 @@ Ruling given in the Stage 2 Session A prompt (the reviewer, **2026-12-10**):
   `tests/Support/PlMigrations.php` is removed. Allowed because no server has run it (staging `d710c0cf`). The round trip runs on SQLite
   and PostgreSQL 16 and 18. Row 179 closes. Built as its own commit in Session A.
 
+Rulings given in the Stage 2 Session B prompt (the reviewer, **2026-12-10**), as recorded by the implementing agent; built in
+`9087c92e` (R.5.13, R.5.14), `dea520c2` (agency screens, R.5.15 to R.5.18) and `107d5f1e` (portal screens):
+
+- **R.5.13 (tech-debt 177):** the client's Script tab shows the script of the video that was SENT, not the newest hook words. The
+  agency's batch view marks the ad "hook words changed".
+- **R.5.14 (tech-debt 178):** a retired ad's item leaves the client's view, the counts, Submit and the finished state. Ads the client
+  approved stay in both libraries. The agency view shows "Retired".
+- **R.5.15:** (1) Download only when the item is downloadable. (2) The tabs are Comments, Script and Details; Details is client-safe:
+  label, creator, market, hook, version, length, when sent; never a file name or an editor, and no staff name beyond "first name ·
+  agency". (3) `@catalyst/api-client` becomes a peer dependency of `packages/client-view`; tech-debt 182 closes. (4) The portal gets
+  its own decision panel. (5) One list holds the brand's comments and the agency's replies; brand people by name, agency people as
+  "first name · agency"; drafts are marked "Not sent yet".
+- **R.5.16 (tech-debt 183):** no English moment when the language is switched.
+- **R.5.17 (tech-debt 173):** `client_ad_review_enabled` is on the browser-test flag switch.
+- **R.5.18:** "Your note" (tech-debt 164); "Round 1 · resubmitted"; 24 locales.
+- **R.5.19:** locale files may be written by a script if a test proves the result.
+
 ### R.6 Part 2: PROD-DATA RISK and the choices made while building (2026-12-10)
 
 **⚠️ PROD-DATA RISK (Part 2): rows only, only with `client_ad_review_enabled` on; no migration; no existing row changes shape.**
