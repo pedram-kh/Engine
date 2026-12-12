@@ -505,7 +505,11 @@ defineExpose({ seek, pause, play, nowMs, paused })
 }
 .review-player__frame {
   position: relative;
-  height: clamp(320px, 62vh, 720px);
+  height: clamp(
+    320px,
+    var(--review-player-height, 62vh),
+    720px
+  ); /* a page with more above or below it sets its own height */
   display: flex;
   align-items: center;
   justify-content: center;

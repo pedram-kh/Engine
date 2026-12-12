@@ -459,6 +459,8 @@ onBeforeUnmount(() => media?.removeEventListener('change', onMedia))
   box-shadow: 0 0 0 1px rgb(var(--v-theme-primary));
 }
 .item {
+  /* R.6.11: the row of ads sits above the player and the Submit bar below it: the timeline and the buttons stay in sight. */
+  --review-player-height: calc(100vh - 425px);
   display: grid;
   grid-template-columns: minmax(0, 1fr) 384px;
   gap: 24px;
@@ -533,6 +535,7 @@ onBeforeUnmount(() => media?.removeEventListener('change', onMedia))
 }
 @media (max-width: 760px) {
   .item {
+    --review-player-height: 62vh;
     grid-template-columns: 1fr;
   }
 }
