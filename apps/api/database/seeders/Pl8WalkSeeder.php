@@ -7,6 +7,7 @@ namespace Database\Seeders;
 use App\Core\Tenancy\TenancyContext;
 use App\Modules\Agencies\Models\Agency;
 use App\Modules\Brands\Models\Brand;
+use App\Modules\Campaigns\Models\Campaign;
 use App\Modules\Editing\Features\ClientAdReviewEnabled;
 use App\Modules\Editing\Models\ClientAdBatch;
 use App\Modules\Editing\Models\ClientAdBatchItem;
@@ -44,7 +45,8 @@ use RuntimeException;
  * product's own request, with downloads on and a note (walk state j).
  *
  * With `walk:seed-pl8 --walk-states` (Pedram's walk; never the browser specs, whose worlds stay as they are) it also builds the walk
- * states a to h, each on its own wave of Bolt Food with its own creator and its own batch, so one walk step cannot spoil the next. Every
+ * states a to h, each on its own wave of Bolt Food with its own creator and its own batch, so one walk step cannot spoil the next, and
+ * k, a wave with two approved creators that are in no batch. Every
  * step is the product's own: the agency's requests through the application kernel as the walk admin or Edna; the brand's steps through
  * the services the portal's controller calls (ClientAdWall, ClientAdDrafts, ClientAdConversation, ClientAdSubmit) as Anna or Ben, the
  * same calls the portal makes once its sign-in has found the person. No row is written directly.
@@ -188,12 +190,20 @@ final class Pl8WalkSeeder extends Seeder
         $this->send($h['wave'], $h['job']->ulid, 'h · one ad retired', true, null);
         $this->dropLastHook($h['wave'], $h['slot']);
 
+        // k. Two creators with approved ads in no batch (walk ruling R.6.8): the Send dialog has something to send, and a batch of both
+        // shows the portal's page with one folder per creator.
+        $k = $this->world('Walk k · free to send', 'klara', 'Klara Free');
+        $this->breathe();
+        $campaignK = Campaign::query()->withoutGlobalScopes()->where('agency_id', $this->agency->id)->where('name', 'Bolt Food Walk k · free to send')->firstOrFail();
+        $this->p73->approvedCreator($this->agency, $this->brand, $this->admin, $this->edna, $this->base, $campaignK, $k['wave'], 'leo', 'Leo Free');
+        $this->flagOn();
+
         // i. The PL-7.3 re-check: Dana's ad 1 has V1 (a comment with a drawing) and V2; V2 gets a comment too, so both versions carry one.
         $dana = $this->p73->job($this->p73->who(Wave::query()->where('agency_id', $this->agency->id)->where('name', 'Scripts Wave 1')->firstOrFail(), 'dana'));
         $eli = User::query()->where('email', Pl71WalkSeeder::ELI)->firstOrFail();
         $this->p73->comment($this->admin, $this->base, $this->p73->current($eli, $this->base, $dana)[0], 4_000, 'Better. Keep this cut, just lift the music a little.', null);
 
-        $this->say('PL-8 walk states: a (Ben\'s draft), b (submitted), c (with the editor), d (ready to send again), e (approved, downloads on), f (approved, downloads off), g (hook words changed), h (retired ad); i: a comment on Dana\'s V2.');
+        $this->say('PL-8 walk states: a (Ben\'s draft), b (submitted), c (with the editor), d (ready to send again), e (approved, downloads on), f (approved, downloads off), g (hook words changed), h (retired ad), k (two creators free to send); i: a comment on Dana\'s V2.');
     }
 
     /**

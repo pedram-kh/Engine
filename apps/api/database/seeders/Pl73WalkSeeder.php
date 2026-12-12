@@ -192,6 +192,18 @@ final class Pl73WalkSeeder extends Seeder
         $sk = (string) WaveMarket::withoutGlobalScopes()->where('wave_id', $wave->id)->where('code', 'SK')->value('ulid');
         // The market writes Slovak and Hungarian, as Scripts Wave 1's does (the admin's own call).
         $this->request($admin, 'PUT', "/api/v1/agencies/{$agency->ulid}/brands/{$brand->ulid}/waves/{$wave->ulid}/strategy/markets/{$sk}/script-languages", ['languages' => ['sk', 'hu']]);
+
+        return $this->approvedCreator($agency, $brand, $admin, $edna, $base, $campaign, $wave, $local, $name);
+    }
+
+    /**
+     * One more creator of that wave (market SK), brief to approved ads. The PL-8 walk calls it for a wave with two approved jobs.
+     *
+     * @return array{wave: Wave, job: EditingJob, slot: WaveCreator, script: WaveScript, creator: Creator}
+     */
+    public function approvedCreator(Agency $agency, Brand $brand, User $admin, User $edna, string $base, Campaign $campaign, Wave $wave, string $local, string $name): array
+    {
+        $sk = (string) WaveMarket::withoutGlobalScopes()->where('wave_id', $wave->id)->where('code', 'SK')->value('ulid');
         $creator = (new Pl32WalkSeeder)->creator($agency, $admin, $local, $name, 'SK', ['lifestyle']);
         $this->flagsOn();
         $this->request($admin, 'POST', "/api/v1/agencies/{$agency->ulid}/campaigns/{$campaign->ulid}/assignments", ['creator_id' => $creator->ulid, 'agreed_fee_minor_units' => 90_000, 'agreed_fee_currency' => 'EUR']);
