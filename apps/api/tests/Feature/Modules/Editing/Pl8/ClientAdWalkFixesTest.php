@@ -181,6 +181,21 @@ it('F4: the review names the batch that holds the job for the team; the editor i
     expect(R::review($t)->assertOk()->json('data.client_batch'))->toBeNull();   // approved, in no batch
 });
 
+it('F17, F2: the review marks the changes the client asked for; a round the agency opened itself is not marked; the feedback names the cut the brand judged', function (): void {
+    $s = p8wWaiting();
+    $w = $s['w'];
+    $sent = P::row(F::as($w['manager'])->getJson(P::batchUrl($w, $s['batch'], '/feedback'))->json('data.submissions.0.items'), 'item', $s['items'][0]->ulid);
+    expect($sent['sent_version']['id'])->toBe($s['v'])->and($sent['sent_version']['number'])->toBe(1);
+    P::sendToEditor($w, $s['sub'])->assertOk();
+    $d = P::row(R::review($w)->assertOk()->json('data.ads'), 'id', $w['ads'][0])['decisions'][0];
+    expect($d['decision'])->toBe('changes_requested')->and($d['from_client'])->toBeTrue()->and($d['decided_by']['name'])->toBe($w['manager']->name);
+    $v2 = R::reupload($w, $w['ads'][0]);
+    R::resubmit($w)->assertOk();
+    R::changes($w, $w['ads'][0], $v2)->assertOk();   // now the agency itself asks
+    $d = P::row(R::review($w)->assertOk()->json('data.ads'), 'id', $w['ads'][0])['decisions'][0];
+    expect($d['version_number'])->toBe(2)->and($d)->not->toHaveKey('from_client');
+});
+
 it('F5, F10: the status word names the next action through the whole loop, for the agency and for the brand', function (): void {
     Mail::fake();
     $w = P::approved();

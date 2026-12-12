@@ -59,7 +59,7 @@ final class EditingReviewReader
         $counts = EditingCommentScope::internal($viewer)->where('job_id', $job->id)->whereNull('parent_id')->whereNull('deleted_at')
             ->selectRaw('ad_version_id, count(*) as n')->groupBy('ad_version_id')->pluck('n', 'ad_version_id');
         $people = $this->people($versions->flatten()->pluck('uploaded_by_user_id')->merge($decisions->flatten()->pluck('decided_by_user_id')));
-        $rounds = EditingRound::query()->withoutGlobalScopes()->where('job_id', $job->id)->pluck('number', 'id');
+        $rounds = EditingRound::query()->withoutGlobalScopes()->where('job_id', $job->id)->get(['id', 'number', 'reason'])->keyBy('id');
         $thumbs = AdThumbnailLinks::forVersions(array_values(array_map('intval', $versions->flatten()->pluck('id')->all())));
         $isTeam = EditingAccess::isTeam($user);
         $reviewing = in_array($job->state, [EditingJob::IN_REVIEW, EditingJob::CHANGES_REQUESTED], true);
@@ -263,19 +263,24 @@ final class EditingReviewReader
      * @param  Collection<int, EditingAdDecision>  $rows
      * @param  Collection<int, EditingAdVersion>  $versions
      * @param  Collection<int, User>  $people
-     * @param  Collection<int, mixed>  $rounds
+     * @param  Collection<int, EditingRound>  $rounds
      * @return list<array<string, mixed>>
      */
     private static function decisions(Collection $rows, Collection $versions, Collection $people, Collection $rounds): array
     {
-        return array_values($rows->map(static function (EditingAdDecision $d) use ($versions, $people, $rounds): array {
+        $clientReview = ClientAdReviewEnabled::active();
+
+        return array_values($rows->map(static function (EditingAdDecision $d) use ($versions, $people, $rounds, $clientReview): array {
             $v = $versions->firstWhere('id', $d->ad_version_id);
+            $round = $d->round_id === null ? null : $rounds->get($d->round_id);
+            // R.6.17 (F17): the changes the client asked, which this person sent to the editor (the round they opened says so).
+            $fromClient = $clientReview && $d->decision === EditingAdDecision::CHANGES_REQUESTED && $round?->reason === EditingRound::REASON_CLIENT;
 
             return [
                 'id' => $d->ulid, 'decision' => $d->decision, 'version' => $v?->ulid, 'version_number' => $v?->number, 'note' => $d->note,
                 'decided_by_kind' => $d->decided_by_kind, 'decided_by' => self::person($people, $d->decided_by_user_id),
-                'round' => $d->round_id === null ? 0 : (int) ($rounds[$d->round_id] ?? 0), 'created_at' => $d->created_at->toIso8601String(),
-            ];
+                'round' => $round === null ? 0 : $round->number, 'created_at' => $d->created_at->toIso8601String(),
+            ] + ($fromClient ? ['from_client' => true] : []);
         })->all());
     }
 }

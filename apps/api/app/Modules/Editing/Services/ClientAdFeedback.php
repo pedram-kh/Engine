@@ -277,19 +277,26 @@ final class ClientAdFeedback
         $ads = $adRows->map(static fn (EditingAd $a): string => $a->ulid);
         // R.6.7: creators in their order, each creator's ads Hook A, B, C.
         $decisions = $decisions->sortBy(static fn (EditingAdDecision $d): array => [$d->job_id, $adRows->get($d->ad_id)->position ?? 0, $d->id])->values();
-        $numbers = EditingAdVersion::query()->withoutGlobalScopes()->whereIn('id', $decisions->pluck('ad_version_id')->all())->pluck('number', 'id');
+        $versions = EditingAdVersion::query()->withoutGlobalScopes()->whereIn('id', $decisions->pluck('ad_version_id')->all())
+            ->get(['id', 'ulid', 'number', 'reported_duration_ms', 'reported_width', 'reported_height', 'container'])->keyBy('id');
         $agencyViewer = Viewer::agency($batch->agency_id, 0);
         $out = [];
         foreach ($decisions as $d) {
             $item = $byKey->get($d->ad_id.':'.$d->ad_version_id);
             $job = $jobs->get($d->job_id);
+            $v = $versions->get($d->ad_version_id);
             $out[] = [
                 'item' => $item?->ulid,
                 'label' => $item?->client_label,
                 'job' => $job?->ulid,
                 'ad' => $ads[$d->ad_id] ?? null,
                 'creator' => ['name' => $job === null ? null : ($creators[$job->creator_id] ?? null)],
-                'version_number' => $numbers[$d->ad_version_id] ?? null,
+                'version_number' => $v?->number,
+                // R.6.2: the cut the brand judged, which the agency's review of this ad plays (an earlier sending's too).
+                'sent_version' => $v === null ? null : [
+                    'id' => $v->ulid, 'number' => $v->number, 'duration_ms' => $v->reported_duration_ms, 'width' => $v->reported_width,
+                    'height' => $v->reported_height, 'container' => $v->container,
+                ],
                 'decision' => $d->decision,
                 'note' => $d->note,
                 'by' => ['name' => $d->decided_by_client_person_id === null ? null : ($people[$d->decided_by_client_person_id] ?? null)],
