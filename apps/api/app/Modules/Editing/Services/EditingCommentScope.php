@@ -17,7 +17,7 @@ use Illuminate\Database\Query\Builder as QueryBuilder;
  * Who reads what (the audience is held in `editing_comments.audience`):
  *  - agency team: the internal conversation, and client-audience comments that are SUBMITTED or written by the agency (a reply in the
  *    client conversation); a client DRAFT never;
- *  - editor: the internal conversation, and client-audience comments that were FORWARDED to them: submitted, written by the client, top
+ *  - editor: the internal conversation except comments HELD for a client submission that is not yet sent to them (R.6.2), and client-audience comments that were FORWARDED to them: submitted, written by the client, top
  *    level, and given a round by the agency's "Send to editor" (PL-8 Part 2). Never a reply of the client conversation, never a draft;
  *  - client person: client-audience comments only, and only on items of their OWN brand's batches that are `sent` (not withdrawn):
  *    submitted ones, every colleague's drafts (RQ3) and the agency's replies. Never an internal comment.
@@ -43,7 +43,7 @@ final class EditingCommentScope
                     });
             }),
             Viewer::EDITOR => $q->where(static function (Builder $w): void {
-                $w->where('audience', EditingComment::INTERNAL)
+                $w->where(static fn (Builder $i) => $i->where('audience', EditingComment::INTERNAL)->whereNull('held_submission_id'))
                     ->orWhere(static function (Builder $c): void {
                         $c->where('audience', EditingComment::CLIENT)->whereNotNull('client_submission_id')->whereNotNull('round_id')
                             ->where('author_kind', EditingComment::BY_CLIENT)->whereNull('parent_id');
@@ -145,11 +145,15 @@ final class EditingCommentScope
     /**
      * PL-8 Part 2, "Send to editor" (plan §3.5 step 3): the brand's submitted TOP-LEVEL comments on these ads in this submission get the
      * round, which is what lets the editor read them (labelled "Client"). Replies of the client conversation stay with the agency.
+     * R.6.2: the agency's internal comments held for this submission are released into the same round. Returns the brand's comments sent.
      *
      * @param  list<int>  $adIds
      */
     public static function forwardToRound(int $submissionId, array $adIds, int $roundId): int
     {
+        EditingComment::query()->withoutGlobalScopes()->where('audience', EditingComment::INTERNAL)->where('held_submission_id', $submissionId)->whereIn('ad_id', $adIds)
+            ->update(['round_id' => $roundId, 'held_submission_id' => null]);
+
         return EditingComment::query()->withoutGlobalScopes()->where('audience', EditingComment::CLIENT)->where('author_kind', EditingComment::BY_CLIENT)
             ->where('client_submission_id', $submissionId)->whereIn('ad_id', $adIds)->whereNull('parent_id')->whereNull('round_id')->whereNull('deleted_at')
             ->update(['round_id' => $roundId]);

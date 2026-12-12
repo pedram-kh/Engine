@@ -26,7 +26,10 @@ use Illuminate\Support\Facades\DB;
  *
  * WHEN: while the round allows it: the job is `in_review` or `changes_requested` (`editing.round_closed` otherwise), the version is the
  * ad's CURRENT one (`editing.version_not_current`; an older version is read only), and the ad is neither approved (`editing.ad_locked`) nor
- * retired. The same holds for editing and removing (by the author only).
+ * retired. The same holds for editing and removing (by the author only). ONE EXCEPTION (PL-8 walk ruling R.6.2): while client feedback on
+ * the ad waits for "Send to editor" ({@see ClientFeedbackWaiting}), the agency TEAM (never the editor) writes on the approved, sent
+ * version. Such a comment or reply is HELD: the editor neither reads it nor hears of it until the round opens. Its author may change
+ * and remove it while it is held; older comments stay locked.
  *
  * LIMITS: text 1 to 2000 characters (control characters out); time from 0 to the version's reported length + 1 second, or 24 hours when
  * the browser reported no length (`editing.time_outside`); the drawing as {@see EditingDrawing}; at most 1000 comments per version,
@@ -102,7 +105,10 @@ final class EditingComments
             if (! EditingAccess::worksOn($user, $locked)) {
                 throw EditingRefused::notFound();   // the job changed hands since the first read
             }
-            self::assertOpenFor($locked, $ad, $v);
+            $held = self::waiting($user, $locked, $ad, $v->id);
+            if ($held === null) {
+                self::assertOpenFor($locked, $ad, $v);
+            }
             $limit = $v->reported_duration_ms === null ? self::MAX_AT_MS : $v->reported_duration_ms + self::END_SLACK_MS;
             if ($atMs > $limit) {
                 throw new EditingRefused(EditingRefused::TIME_OUTSIDE, 'Pick a time inside the video.', 422, ['field' => 'at_ms', 'max_ms' => $limit]);
@@ -114,6 +120,7 @@ final class EditingComments
                 'agency_id' => $locked->agency_id, 'job_id' => $locked->id, 'ad_id' => $ad->id, 'ad_version_id' => $v->id,
                 'round_id' => EditingRounds::latest($locked)?->id, 'author_kind' => EditingComment::BY_AGENCY, 'author_user_id' => $user->id,
                 'at_ms' => $atMs, 'body' => $text, 'drawing' => $shapes, 'request_id' => $requestId, 'audience' => EditingComment::INTERNAL,
+                'held_submission_id' => $held,
             ]);
             Audit::log(
                 action: AuditAction::EditingCommentAdded,
@@ -173,7 +180,10 @@ final class EditingComments
             if (! EditingAccess::worksOn($user, $locked) || $parent->deleted_at !== null) {
                 throw EditingRefused::notFound();
             }
-            self::assertRepliesOpen($locked, $ad, $v);
+            $held = self::waiting($user, $locked, $ad, $v->id);
+            if ($held === null) {
+                self::assertRepliesOpen($locked, $ad, $v);
+            }
             if (EditingCommentScope::countOnVersion($v->id) >= self::MAX_PER_VERSION) {
                 throw new EditingRefused(EditingRefused::LIMIT_REACHED, 'This version has as many comments as it can hold.', 422);
             }
@@ -181,6 +191,7 @@ final class EditingComments
                 'agency_id' => $locked->agency_id, 'job_id' => $locked->id, 'ad_id' => $ad->id, 'ad_version_id' => $v->id,
                 'round_id' => $parent->round_id, 'parent_id' => $parent->id, 'author_kind' => EditingComment::BY_AGENCY, 'author_user_id' => $user->id,
                 'at_ms' => $parent->at_ms, 'body' => $text, 'drawing' => null, 'request_id' => $requestId, 'audience' => EditingComment::INTERNAL,
+                'held_submission_id' => $held,
             ]);
             Audit::log(
                 action: AuditAction::EditingCommentReplied,
@@ -193,14 +204,17 @@ final class EditingComments
             $authorId = $user->id;
             $byEditor = $locked->editor_user_id === $user->id && EditingAccess::isEditor($user);
             $parentAuthorId = $parent->author_user_id;
-            DB::afterCommit(static fn () => app(EditingNotifier::class)->replyPosted($jobId, $authorId, $byEditor, $parentAuthorId));
+            if ($held === null) {   // a held reply rings nobody: the editor hears of it with the round
+                DB::afterCommit(static fn () => app(EditingNotifier::class)->replyPosted($jobId, $authorId, $byEditor, $parentAuthorId));
+            }
 
             return ['reply' => $r, 'ad' => $ad, 'job' => $locked, 'new' => true];
         });
 
         $live = $out['ad']->current_version_id === $out['reply']->ad_version_id;
+        $mayChange = ($live && self::repliesOpenFor($out['job'], $out['ad'])) || self::heldNow($out['reply'], self::waiting($user, $out['job'], $out['ad'], $out['reply']->ad_version_id));
 
-        return self::presentReply($out['reply'], $user, $live && self::repliesOpenFor($out['job'], $out['ad'])) + ['created' => $out['new']];
+        return self::presentReply($out['reply'], $user, $mayChange) + ['created' => $out['new']];
     }
 
     /**
@@ -223,7 +237,7 @@ final class EditingComments
             Audit::log(action: AuditAction::EditingCommentEdited, actor: $user, subject: $c, metadata: ['job_id' => $job->id, 'comment_id' => $c->id, 'body_length' => mb_strlen($text), 'shape_count' => EditingDrawing::shapeCount($shapes)], agencyId: $job->agency_id);
 
             return $c->parent_id !== null
-                ? self::presentReply($c, $user, self::repliesOpenFor($job, $ad))
+                ? self::presentReply($c, $user, true)   // it was just changed, so it may be changed again
                 : self::present(collect([$c]), $user, $job, $ad)[0];
         });
     }
@@ -295,6 +309,7 @@ final class EditingComments
         $writable = $open && ! in_array($ad->state, [EditingAd::APPROVED, EditingAd::RETIRED], true);
         $isJobEditor = EditingAccess::isEditor($viewer) && $job->editor_user_id === $viewer->id;
         $replyOpen = self::repliesOpenFor($job, $ad);
+        $waiting = $ad->current_version_id === null ? null : self::waiting($viewer, $job, $ad, $ad->current_version_id);   // R.6.2
         /** @var Collection<int, Collection<int, EditingComment>> $replies */
         $replies = $rows->filter(static fn (EditingComment $c): bool => $c->parent_id !== null)->sortBy('id')->groupBy('parent_id');
         $out = [];
@@ -303,6 +318,7 @@ final class EditingComments
             $author = $c->author_user_id === null ? null : $authors->get($c->author_user_id);
             $mine = $c->author_user_id !== null && $c->author_user_id === $viewer->id && $c->deleted_at === null;
             $live = $c->ad_version_id === $ad->current_version_id;
+            $mayChange = $mine && (($writable && $live) || self::heldNow($c, $waiting));
             $out[] = [
                 'id' => $c->ulid,
                 'at_ms' => $c->at_ms,
@@ -320,11 +336,11 @@ final class EditingComments
                 'edited_at' => $c->edited_at?->toIso8601String(),
                 'created_at' => $c->created_at->toIso8601String(),
                 'can' => [
-                    'edit' => $mine && $writable && $live, 'remove' => $mine && $writable && $live, 'tick' => $isJobEditor && $open && $c->deleted_at === null,
-                    'reply' => $replyOpen && $live && $c->deleted_at === null,
+                    'edit' => $mayChange, 'remove' => $mayChange, 'tick' => $isJobEditor && $open && $c->deleted_at === null,
+                    'reply' => ($replyOpen || $waiting !== null) && $live && $c->deleted_at === null,
                 ],
                 'replies' => array_values(array_map(
-                    static fn (EditingComment $r): array => self::presentReply($r, $viewer, $replyOpen && $live, $authors->get((int) $r->author_user_id), $job),
+                    static fn (EditingComment $r): array => self::presentReply($r, $viewer, ($replyOpen && $live) || self::heldNow($r, $waiting), $authors->get((int) $r->author_user_id), $job),
                     ($replies->get($c->id) ?? collect())->all(),
                 )),
             ];
@@ -430,7 +446,9 @@ final class EditingComments
             if ($c->author_user_id !== $user->id || $c->deleted_at !== null || ! EditingAccess::worksOn($user, $job)) {
                 throw EditingRefused::notFound();
             }
-            if ($c->parent_id !== null) {
+            if (self::heldNow($c, self::waiting($user, $job, $ad, $v->id))) {
+                // R.6.2: held for the waiting submission; the editor has not read it, so its author may still change it.
+            } elseif ($c->parent_id !== null) {
                 self::assertRepliesOpen($job, $ad, $v);
             } else {
                 self::assertOpenFor($job, $ad, $v);
@@ -438,6 +456,20 @@ final class EditingComments
 
             return $act($c, $job, $ad);
         });
+    }
+
+    /**
+     * R.6.2: the client submission that waits for "Send to editor" on this version of the ad, for the agency team only; else null.
+     */
+    private static function waiting(User $user, EditingJob $job, EditingAd $ad, int $versionId): ?int
+    {
+        return EditingAccess::isTeam($user) ? ClientFeedbackWaiting::submissionId($job, $ad, $versionId) : null;
+    }
+
+    /** Is this row held for the submission that waits now? */
+    private static function heldNow(EditingComment $c, ?int $waiting): bool
+    {
+        return $waiting !== null && $c->held_submission_id === $waiting;
     }
 
     /**

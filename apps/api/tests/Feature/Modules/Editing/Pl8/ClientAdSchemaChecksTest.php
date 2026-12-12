@@ -94,6 +94,11 @@ it('editing_comments (PL-8 columns): the audience word, a client author only in 
         ->and(p8Insert('editing_comments', ['audience' => 'internal', 'batch_item_id' => null, 'request_id' => 'req-p8-schema-04'] + $client))->toBe('chk_ec_client_author')
         ->and(p8Insert('editing_comments', ['batch_item_id' => null, 'request_id' => 'req-p8-schema-05'] + $client))->toBe('chk_ec_audience_refs')
         ->and(p8Insert('editing_comments', ['batch_item_id' => $i->id, 'request_id' => 'req-p8-schema-06'] + $internal))->toBe('chk_ec_audience_refs');
+    // R.6.2: only an internal comment can be held for a submission.
+    $sub = DB::table('client_ad_submissions')->insertGetId(['ulid' => (string) Str::ulid(), 'agency_id' => $i->agency_id, 'batch_id' => $i->batch_id, 'send_number' => 1, 'client_person_id' => $w['zelda']->id, 'submitted_at' => now(), 'created_at' => now(), 'updated_at' => now()]);
+    expect(p8Insert('editing_comments', ['held_submission_id' => $sub, 'request_id' => 'req-p8-schema-07'] + $internal))->toBeNull()   // control
+        ->and(p8Insert('editing_comments', ['held_submission_id' => $sub, 'request_id' => 'req-p8-schema-08'] + $client))->toBe('chk_ec_held')
+        ->and(p8Insert('editing_comments', ['held_submission_id' => $sub + 999, 'request_id' => 'req-p8-schema-09'] + $internal))->toContain('fk_editing_comments_held');
 });
 
 it('editing_rounds and client_ad_submissions: a client round only with its Submit; one Submit per sending; the send number from 1', function (): void {
