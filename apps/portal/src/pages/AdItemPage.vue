@@ -5,6 +5,9 @@
  * Details. Comments are pinned to the paused moment; drawing is offered on a computer only (hidden at phone width, as in PL-7: drawing
  * by touch is not built). Where the browser cannot play the file, Download is offered only when the ad is downloadable (plan §8).
  * Details is client-safe (R.5.15 (2)): label, creator, market, hook, version, length, when sent; never a file name or an editor.
+ *
+ * Walk ruling R.6.11: the creator's ads across the top, each with its decision (the folder's own read); picking one changes the address
+ * and this page reads the new ad.
  */
 import type {
   EditingComment,
@@ -15,13 +18,13 @@ import type {
 } from '@catalyst/api-client'
 import { formatDate } from '@catalyst/client-view'
 import { CommentComposer, DrawingTools, ReviewPlayer, canAdd } from '@catalyst/client-view/player'
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
 
 import '@/styles/ads.css'
-import { adsApi, type AdComment, type AdItem } from '@/api/adsApi'
-import { clipLength, decidable } from '@/ads/adFormat'
+import { adsApi, type AdCard, type AdComment, type AdItem } from '@/api/adsApi'
+import { clipLength, decidable, shownDecision } from '@/ads/adFormat'
 import AdConversation from '@/ads/AdConversation.vue'
 import AdsFooter from '@/ads/AdsFooter.vue'
 import DecisionPanel from '@/ads/DecisionPanel.vue'
@@ -104,25 +107,57 @@ const hookText = computed(() => {
   return h === null || h === undefined || first === undefined ? '' : textOf(h.texts.audio, first)
 })
 
-async function loadComments(): Promise<void> {
-  comments.value = (await adsApi.comments(itemId.value)).comments
+/** R.6.11: the creator's ads in this batch, Hook A, B, C. A failed read leaves the strip out; the ad itself stays usable. */
+const ads = ref<AdCard[]>([])
+async function loadAds(creator: string): Promise<void> {
+  const f = await adsApi.folder(batch, creator).catch(() => null)
+  if (f !== null) ads.value = f.items
+}
+function openAd(id: string): void {
+  if (id !== itemId.value)
+    void router.replace({ name: 'ads-item', params: { key, batch, item: id } })
+}
+function adPill(c: AdCard): string {
+  const d = shownDecision(c)
+  return d === 'approved' ? 'ads-pill--ok' : d === 'changes_requested' ? 'ads-pill--warn' : ''
+}
+function adDecision(c: AdCard): string {
+  const d = shownDecision(c)
+  return d === 'approved'
+    ? t('ads.decision.approved')
+    : d === 'changes_requested'
+      ? t('ads.decision.changes')
+      : t('ads.decision.none')
 }
 
 async function load(): Promise<void> {
+  const id = itemId.value
   try {
-    const [i] = await Promise.all([adsApi.item(itemId.value), loadOverview(), strings])
+    const [i, c] = await Promise.all([
+      adsApi.item(id),
+      adsApi.comments(id),
+      loadOverview(),
+      strings,
+    ])
+    if (id !== itemId.value) return
     item.value = i
-    await loadComments()
+    comments.value = c.comments
     state.value = 'ready'
+    void loadAds(i.creator.id)
   } catch (e) {
+    if (id !== itemId.value) return
     state.value = adsErrorKey(e) === 'ads.errors.gone' ? 'gone' : 'error'
   }
 }
 
 async function refresh(): Promise<void> {
+  const id = itemId.value
   try {
-    const [i] = await Promise.all([adsApi.item(itemId.value), loadOverview(), loadComments()])
+    const [i, c] = await Promise.all([adsApi.item(id), adsApi.comments(id), loadOverview()])
+    if (id !== itemId.value) return
     item.value = i
+    comments.value = c.comments
+    void loadAds(i.creator.id)
   } catch {
     // the page keeps what it has; the next action reads again
   }
@@ -142,6 +177,14 @@ function goLive(): void {
   const live = item.value?.live_item
   if (live) void router.replace({ name: 'ads-item', params: { key, batch, item: live } })
 }
+
+/** Another ad (the strip, "Open the newer version"): nothing of the ad before it stays, least of all an unsent drawing. */
+watch(itemId, () => {
+  drawMode.value = false
+  draft.value = []
+  nowMs.value = 0
+  void load()
+})
 
 onMounted(() => {
   media = window.matchMedia('(min-width: 761px)')
@@ -189,6 +232,26 @@ onBeforeUnmount(() => media?.removeEventListener('change', onMedia))
           t('ads.item.openNewer')
         }}</v-btn>
       </p>
+      <nav
+        v-if="ads.length > 1"
+        class="item__ads"
+        :aria-label="item.creator.name ?? t('ads.creatorGone')"
+        data-test="ads-item-strip"
+      >
+        <button
+          v-for="a in ads"
+          :key="a.id"
+          type="button"
+          class="item__ad"
+          :class="{ 'item__ad--on': a.id === item.id }"
+          :aria-current="a.id === item.id ? 'true' : undefined"
+          :data-test="`ads-item-strip-${a.id}`"
+          @click="openAd(a.id)"
+        >
+          <span>{{ a.label }}</span>
+          <span class="ads-pill" :class="adPill(a)">{{ adDecision(a) }}</span>
+        </button>
+      </nav>
       <div class="item">
         <div class="item__stage">
           <h1 class="item__title" data-test="ads-item-title">{{ item.label }}</h1>
@@ -250,6 +313,7 @@ onBeforeUnmount(() => media?.removeEventListener('change', onMedia))
             <AdConversation :comments="comments" @seek="seek" @changed="refresh" />
             <CommentComposer
               v-if="open"
+              :key="item.id"
               v-model:draw-mode="drawMode"
               :api="portalPlayerApi"
               :version-id="item.id"
@@ -368,6 +432,31 @@ onBeforeUnmount(() => media?.removeEventListener('change', onMedia))
   font-size: 13px;
   color: rgb(var(--v-theme-primary));
   text-decoration: none;
+}
+.item__ads {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+  padding: 1px 1px 4px;
+  overflow-x: auto;
+}
+.item__ad {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid rgb(var(--v-theme-border-color));
+  border-radius: 10px;
+  background: rgb(var(--v-theme-surface));
+  color: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.item__ad--on {
+  border-color: rgb(var(--v-theme-primary));
+  box-shadow: 0 0 0 1px rgb(var(--v-theme-primary));
 }
 .item {
   display: grid;

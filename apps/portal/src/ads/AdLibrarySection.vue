@@ -1,9 +1,12 @@
 <script setup lang="ts">
 /**
- * PL-8 Session B (m, frame P10, RQ11) — "Library" under the Ads tab, below the batches: every ad the brand approved, ready for its media
- * team, with a wave filter (P10's market, creator and hook filters and "Download October" are left out: the read carries the wave
- * only; see the review's difference table). Play opens the ad in a dialog; Download shows only where a batch the ad was approved in
- * allows downloads (RQ8). The signed links are set by script and never written into the page.
+ * PL-8 Session B (m, frame P10, RQ11) — the Library tab of Ads: every ad the brand approved, ready for its media team (P10's market and
+ * hook filters and "Download October" are left out; see the review's difference table). Play opens the ad in a dialog; Download shows
+ * only where a batch the ad was approved in allows downloads (RQ8). The signed links are set by script and never written into the page.
+ *
+ * Walk ruling R.6.16 (F16, 2026-12-12): grouped wave, then creator, then hooks A, B, C (the server's order); small tiles, so one
+ * creator's ads fit in a row; a card says "Hook A · V1" only; a count and two filters on top; "Download all" per creator and per wave
+ * for the ads that may be downloaded, and a plain sentence where downloads are off.
  */
 import { SignedThumb, clearMediaSrc, setMediaSrc } from '@catalyst/client-view/player'
 import { computed, nextTick, onMounted, ref } from 'vue'
@@ -12,24 +15,76 @@ import { useI18n } from 'vue-i18n'
 import { adsApi, type AdLibraryItem } from '@/api/adsApi'
 import { clipLength } from '@/ads/adFormat'
 import { adsErrorKey, openDownload } from '@/ads/portalPlayerApi'
+import { useDownloadQueue } from '@/ads/useDownloadQueue'
 
 const { t } = useI18n()
 const items = ref<AdLibraryItem[]>([])
 const state = ref<'loading' | 'ready' | 'error'>('loading')
 const wave = ref<string>('')
+const creator = ref<string>('')
 const playing = ref<AdLibraryItem | null>(null)
 const video = ref<HTMLVideoElement | null>(null)
 const failure = ref<string | null>(null)
+const {
+  progress,
+  running,
+  failure: queueFailure,
+  finished,
+  run,
+} = useDownloadQueue((id) => adsApi.libraryDownload(id))
+
+interface Group {
+  id: string
+  name: string
+  items: AdLibraryItem[]
+}
+function nameOf(i: AdLibraryItem): string {
+  return i.creator.name ?? t('ads.creatorGone')
+}
+function groupBy(
+  list: readonly AdLibraryItem[],
+  of: (i: AdLibraryItem) => { id: string; name: string },
+): Group[] {
+  const out = new Map<string, Group>()
+  for (const i of list) {
+    const g = of(i)
+    const found = out.get(g.id)
+    if (found === undefined) out.set(g.id, { ...g, items: [i] })
+    else found.items.push(i)
+  }
+  return [...out.values()]
+}
 
 const waves = computed(() =>
-  [...new Set(items.value.map((i) => i.wave.name ?? ''))].filter((w) => w !== ''),
+  groupBy(items.value, (i) => ({ id: i.wave.id, name: i.wave.name ?? '' })),
+)
+const creators = computed(() =>
+  [...new Set(items.value.map(nameOf))].sort((a, b) => a.localeCompare(b)),
 )
 const shown = computed(() =>
-  wave.value === '' ? items.value : items.value.filter((i) => i.wave.name === wave.value),
+  items.value.filter(
+    (i) =>
+      (wave.value === '' || i.wave.id === wave.value) &&
+      (creator.value === '' || nameOf(i) === creator.value),
+  ),
+)
+const tree = computed(() =>
+  groupBy(shown.value, (i) => ({ id: i.wave.id, name: i.wave.name ?? '' })).map((w) => ({
+    ...w,
+    ready: w.items.filter((i) => i.downloadable),
+    creators: groupBy(w.items, (i) => ({ id: i.creator.id, name: nameOf(i) })).map((c) => ({
+      ...c,
+      ready: c.items.filter((i) => i.downloadable),
+    })),
+  })),
 )
 const waveItems = computed(() => [
   { title: t('ads.library.allWaves'), value: '' },
-  ...waves.value.map((w) => ({ title: w, value: w })),
+  ...waves.value.map((w) => ({ title: w.name, value: w.id })),
+])
+const creatorItems = computed(() => [
+  { title: t('ads.library.allCreators'), value: '' },
+  ...creators.value.map((c) => ({ title: c, value: c })),
 ])
 
 async function load(): Promise<void> {
@@ -65,6 +120,21 @@ async function download(i: AdLibraryItem): Promise<void> {
     failure.value = adsErrorKey(e)
   }
 }
+function downloadAll(key: string, list: readonly AdLibraryItem[]): void {
+  failure.value = null
+  void run(
+    list.map((i) => i.id),
+    key,
+  )
+}
+/** The progress line of the group whose button was pressed. */
+function lineOf(key: string): string | null {
+  const p = progress.value
+  if (p === null || p.key !== key) return null
+  return finished.value
+    ? t('ads.sent.downloaded', { count: p.total }, p.total)
+    : t('ads.sent.downloading', { n: p.done + 1, total: p.total })
+}
 
 onMounted(load)
 </script>
@@ -72,22 +142,43 @@ onMounted(load)
 <template>
   <section class="adlib" data-test="ads-library">
     <div class="adlib__head">
-      <div>
-        <h2 class="adlib__title">{{ t('ads.library.title') }}</h2>
-        <p class="adlib__sub">{{ t('ads.library.sub') }}</p>
+      <p class="adlib__sub">
+        {{ t('ads.library.sub') }}
+        <span v-if="state === 'ready' && items.length > 0" data-test="ads-library-count"
+          >· {{ t('ads.library.count', { count: shown.length }, shown.length) }}</span
+        >
+      </p>
+      <div v-if="state === 'ready' && items.length > 0" class="adlib__filters">
+        <v-select
+          v-model="wave"
+          :items="waveItems"
+          :label="t('ads.library.wave')"
+          density="compact"
+          variant="outlined"
+          hide-details
+          class="adlib__filter"
+          data-test="ads-library-wave"
+        />
+        <v-select
+          v-model="creator"
+          :items="creatorItems"
+          :label="t('ads.details.creator')"
+          density="compact"
+          variant="outlined"
+          hide-details
+          class="adlib__filter"
+          data-test="ads-library-creator"
+        />
       </div>
-      <v-select
-        v-if="waves.length > 1"
-        v-model="wave"
-        :items="waveItems"
-        :label="t('ads.library.wave')"
-        density="compact"
-        variant="outlined"
-        hide-details
-        class="adlib__filter"
-        data-test="ads-library-wave"
-      />
     </div>
+    <p
+      v-if="failure ?? queueFailure"
+      class="text-error text-body-2"
+      role="alert"
+      data-test="ads-library-failure"
+    >
+      {{ t(failure ?? queueFailure ?? '') }}
+    </p>
     <v-skeleton-loader v-if="state === 'loading'" type="card@2" data-test="ads-library-loading" />
     <p v-else-if="state === 'error'" class="text-body-2" role="alert" data-test="ads-library-error">
       {{ t('ads.errors.generic') }}
@@ -98,57 +189,108 @@ onMounted(load)
     <p v-else-if="items.length === 0" class="ads-empty text-body-2" data-test="ads-library-empty">
       {{ t('ads.library.empty') }}
     </p>
-    <div v-else class="adlib__grid">
-      <article
-        v-for="i in shown"
-        :key="i.id"
-        class="ads-card adlib__card"
-        :data-test="`ads-library-item-${i.id}`"
-      >
-        <button
-          type="button"
-          class="adlib__pic"
-          :aria-label="t('ads.play', { ad: i.label })"
-          @click="play(i)"
-        >
-          <SignedThumb :url="i.thumbnail_url" :label="i.label" />
-          <span class="adlib__play" aria-hidden="true"><v-icon icon="mdi-play" size="20" /></span>
-          <span v-if="clipLength(i.version.duration_ms)" class="adlib__len">{{
-            clipLength(i.version.duration_ms)
-          }}</span>
-        </button>
-        <div class="adlib__body">
-          <p class="adlib__label">
-            {{ t('ads.labelVersion', { ad: i.label, n: i.version.number ?? 1 }) }}
-          </p>
-          <p class="adlib__meta">
-            <span
-              >{{ i.creator.name ?? t('ads.creatorGone')
-              }}<template v-if="i.wave.name"> · {{ i.wave.name }}</template></span
-            >
-            <v-btn
-              v-for="d in i.downloadable ? [i] : []"
-              :key="d.id"
-              icon="mdi-download"
-              size="x-small"
-              variant="text"
-              :aria-label="t('ads.download', { ad: i.label })"
-              :data-test="`ads-library-download-${i.id}`"
-              @click="download(i)"
-            />
-          </p>
-          <span class="ads-pill ads-pill--ok">{{ t('ads.decision.approved') }}</span>
-        </div>
-      </article>
-    </div>
-    <p
-      v-if="failure"
-      class="text-error text-body-2 mt-2"
-      role="alert"
-      data-test="ads-library-failure"
-    >
-      {{ t(failure) }}
+    <p v-else-if="tree.length === 0" class="ads-empty text-body-2" data-test="ads-library-none">
+      {{ t('ads.library.noMatch') }}
     </p>
+    <template v-else>
+      <section
+        v-for="w in tree"
+        :key="w.id"
+        class="adlib__wave"
+        :data-test="`ads-library-wave-${w.id}`"
+      >
+        <div class="adlib__grouphead">
+          <h2 class="adlib__h2">{{ w.name }}</h2>
+          <v-btn
+            v-if="w.ready.length > 0"
+            size="small"
+            variant="outlined"
+            class="text-none"
+            prepend-icon="mdi-download"
+            :disabled="running"
+            :aria-label="`${t('ads.library.downloadAll', { n: w.ready.length })}: ${w.name}`"
+            :data-test="`ads-library-all-wave-${w.id}`"
+            @click="downloadAll(`wave-${w.id}`, w.ready)"
+            >{{ t('ads.library.downloadAll', { n: w.ready.length }) }}</v-btn
+          >
+        </div>
+        <p
+          v-if="w.ready.length === 0"
+          class="adlib__line"
+          :data-test="`ads-library-off-wave-${w.id}`"
+        >
+          {{ t('ads.library.downloadsOff') }}
+        </p>
+        <p v-if="lineOf(`wave-${w.id}`)" class="adlib__line" role="status">
+          {{ lineOf(`wave-${w.id}`) }}
+        </p>
+        <div v-for="c in w.creators" :key="c.id" class="adlib__creator">
+          <div class="adlib__grouphead">
+            <h3 class="adlib__h3">{{ c.name }}</h3>
+            <v-btn
+              v-if="c.ready.length > 0"
+              size="small"
+              variant="text"
+              class="text-none"
+              prepend-icon="mdi-download"
+              :disabled="running"
+              :aria-label="`${t('ads.library.downloadAll', { n: c.ready.length })}: ${c.name}`"
+              :data-test="`ads-library-all-creator-${c.id}`"
+              @click="downloadAll(`creator-${c.id}`, c.ready)"
+              >{{ t('ads.library.downloadAll', { n: c.ready.length }) }}</v-btn
+            >
+          </div>
+          <p
+            v-if="w.ready.length > 0 && c.ready.length === 0"
+            class="adlib__line"
+            :data-test="`ads-library-off-creator-${c.id}`"
+          >
+            {{ t('ads.library.downloadsOff') }}
+          </p>
+          <p v-if="lineOf(`creator-${c.id}`)" class="adlib__line" role="status">
+            {{ lineOf(`creator-${c.id}`) }}
+          </p>
+          <div class="adlib__grid">
+            <article
+              v-for="i in c.items"
+              :key="i.id"
+              class="ads-card"
+              :data-test="`ads-library-item-${i.id}`"
+            >
+              <button
+                type="button"
+                class="adlib__pic"
+                :aria-label="t('ads.play', { ad: i.label })"
+                @click="play(i)"
+              >
+                <SignedThumb :url="i.thumbnail_url" :label="i.label" />
+                <span class="adlib__play" aria-hidden="true"
+                  ><v-icon icon="mdi-play" size="16"
+                /></span>
+                <span v-if="clipLength(i.version.duration_ms)" class="adlib__len">{{
+                  clipLength(i.version.duration_ms)
+                }}</span>
+              </button>
+              <div class="adlib__body">
+                <p class="adlib__label">
+                  {{ t('ads.labelVersion', { ad: i.label, n: i.version.number ?? 1 }) }}
+                </p>
+                <v-btn
+                  v-for="d in i.downloadable ? [i] : []"
+                  :key="d.id"
+                  icon="mdi-download"
+                  size="x-small"
+                  variant="text"
+                  :aria-label="t('ads.download', { ad: i.label })"
+                  :data-test="`ads-library-download-${i.id}`"
+                  @click="download(i)"
+                />
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </template>
 
     <v-dialog
       :model-value="playing !== null"
@@ -168,33 +310,59 @@ onMounted(load)
 </template>
 
 <style scoped>
-.adlib {
-  margin-top: 40px;
-}
 .adlib__head {
   display: flex;
-  align-items: flex-end;
+  flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 12px 16px;
   margin-bottom: 16px;
 }
-.adlib__title {
-  font-size: 22px;
-  font-weight: 500;
-  margin: 0;
-}
 .adlib__sub {
-  margin: 2px 0 0;
+  margin: 0;
   font-size: 13px;
   color: rgb(var(--v-theme-on-surface-variant));
 }
+.adlib__filters {
+  display: flex;
+  gap: 12px;
+}
 .adlib__filter {
-  max-width: 220px;
+  width: 200px;
+}
+.adlib__wave + .adlib__wave {
+  margin-top: 28px;
+}
+.adlib__creator {
+  margin-top: 10px;
+}
+.adlib__grouphead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  min-height: 32px;
+}
+.adlib__h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 500;
+}
+.adlib__h3 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+}
+.adlib__line {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: rgb(var(--v-theme-on-surface-variant));
 }
 .adlib__grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-  gap: 14px;
+  grid-template-columns: repeat(auto-fill, minmax(112px, 124px));
+  gap: 10px;
+  margin-top: 6px;
 }
 .adlib__pic {
   position: relative;
@@ -211,8 +379,8 @@ onMounted(load)
   transform: translate(-50%, -50%);
   display: grid;
   place-items: center;
-  width: 32px;
-  height: 32px;
+  width: 26px;
+  height: 26px;
   border-radius: 50%;
   background: rgba(0, 0, 0, 0.55);
   color: #fff;
@@ -228,20 +396,17 @@ onMounted(load)
   font-size: 11px;
 }
 .adlib__body {
-  padding: 8px 10px 10px;
-}
-.adlib__label {
-  margin: 0;
-  font-size: 13px;
-  font-weight: 500;
-}
-.adlib__meta {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin: 2px 0 6px;
+  gap: 2px;
+  min-height: 32px;
+  padding: 2px 2px 2px 8px;
+}
+.adlib__label {
+  margin: 0;
   font-size: 12px;
-  color: rgb(var(--v-theme-on-surface-variant));
+  font-weight: 500;
 }
 .adlib__video {
   display: block;
@@ -250,12 +415,17 @@ onMounted(load)
   background: #000;
 }
 @media (max-width: 760px) {
-  .adlib__head {
-    flex-direction: column;
-    align-items: stretch;
+  .adlib__filters {
+    width: 100%;
+  }
+  .adlib__filter {
+    width: auto;
+    flex: 1 1 0;
+    min-width: 0;
   }
   .adlib__grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
   }
 }
 </style>

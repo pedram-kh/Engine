@@ -337,7 +337,9 @@
       "closed": "Questa decisione è stata inviata.",
       "note": "Nota per il team (facoltativa se hai commentato)",
       "saveNote": "Salva nota",
-      "clear": "Annulla la mia decisione"
+      "clear": "Annulla la mia decisione",
+      "setBy": "Deciso da {name} · {when}",
+      "editNote": "Cambia la nota"
     },
     "item": {
       "comments": "Commenti",
@@ -397,7 +399,12 @@
       "sub": "Ogni annuncio che hai approvato, pronto per il tuo team media.",
       "wave": "Ondata",
       "allWaves": "Tutte le ondate",
-      "empty": "Gli annunci che approvi compaiono qui."
+      "empty": "Gli annunci che approvi compaiono qui.",
+      "allCreators": "Tutti i creator",
+      "count": "{count} annuncio approvato | {count} annunci approvati",
+      "downloadAll": "Scarica tutto ({n})",
+      "downloadsOff": "I download sono disattivati per questi annunci. Chiedi i file alla tua agenzia.",
+      "noMatch": "Nessun annuncio corrisponde a questi filtri."
     },
     "home": {
       "review": "Rivedi {count} annuncio in {batch} | Rivedi {count} annunci in {batch}"
@@ -415,6 +422,15 @@
       "submitStale": "La tua agenzia ha inviato versioni più recenti. Guardale prima di inviare il feedback.",
       "downloadOff": "I download non sono attivi per questo annuncio.",
       "closed": "Qui le risposte sono chiuse."
+    },
+    "tabs": {
+      "batches": "Lotti"
+    },
+    "status": {
+      "to_review": "Da rivedere",
+      "new_version": "Nuova versione da rivedere",
+      "feedback_sent": "Feedback inviato",
+      "approved": "Approvato"
     }
   }
 }

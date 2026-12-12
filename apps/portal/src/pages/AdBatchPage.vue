@@ -3,13 +3,17 @@
  * PL-8 Session B (h, frames 12 and 16) — one batch: its name, wave and counts, the agency's note at the top (RQ4), a folder card per
  * creator (name, market, ads, how many are reviewed), the hint, and the footer with progress and Submit. Retired ads are not here and
  * not counted (R.5.14: the server leaves them out).
+ *
+ * Walk rulings of 2026-12-12: a batch with ONE creator opens that creator's ads directly (R.6.13; the folder page then carries the
+ * note and the downloads); "Download N approved ads" once the feedback is sent and downloads are on (R.6.15).
  */
-import { computed, onMounted } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
 
 import '@/styles/ads.css'
 import AdsFooter from '@/ads/AdsFooter.vue'
+import ApprovedDownloads from '@/ads/ApprovedDownloads.vue'
 import { useAdBatch } from '@/ads/useAdBatch'
 import PortalShell from '@/components/PortalShell.vue'
 
@@ -25,13 +29,25 @@ const agency = computed(() => overview.value?.batch.from.name ?? t('ads.yourAgen
 function folder(id: string): void {
   void router.push({ name: 'ads-folder', params: { key, batch, creator: id } })
 }
-onMounted(load)
+/** Kept on the loading state until the one creator's page is open, so the folder grid never flashes. */
+const opening = ref(true)
+async function start(): Promise<void> {
+  opening.value = true
+  await load()
+  const only = overview.value?.creators
+  if (state.value === 'ready' && only?.length === 1 && only[0] !== undefined) {
+    await router.replace({ name: 'ads-folder', params: { key, batch, creator: only[0].id } })
+    return
+  }
+  opening.value = false
+}
+onMounted(start)
 </script>
 
 <template>
   <PortalShell>
     <v-skeleton-loader
-      v-if="state === 'loading'"
+      v-if="state === 'loading' || opening"
       type="heading, card@3"
       data-test="ads-batch-loading"
     />
@@ -50,7 +66,7 @@ onMounted(load)
       data-test="ads-batch-error"
     >
       <p class="text-subtitle-1 mb-2">{{ t('ads.errors.generic') }}</p>
-      <v-btn variant="outlined" class="text-none" @click="load">{{ t('ads.retry') }}</v-btn>
+      <v-btn variant="outlined" class="text-none" @click="start">{{ t('ads.retry') }}</v-btn>
     </section>
     <template v-else>
       <router-link
@@ -76,6 +92,7 @@ onMounted(load)
         <v-icon icon="mdi-message-text-outline" size="18" aria-hidden="true" />
         <span>{{ overview.batch.note }}</span>
       </div>
+      <ApprovedDownloads :ads="overview.downloads" />
       <p
         v-if="overview.creators.length === 0"
         class="ads-empty text-body-2"

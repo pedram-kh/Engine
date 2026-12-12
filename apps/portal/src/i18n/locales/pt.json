@@ -337,7 +337,9 @@
       "closed": "Esta decisão foi enviada.",
       "note": "Nota para a equipa (opcional se deixou um comentário)",
       "saveNote": "Guardar nota",
-      "clear": "Limpar a minha decisão"
+      "clear": "Limpar a minha decisão",
+      "setBy": "Definido por {name} · {when}",
+      "editNote": "Alterar a nota"
     },
     "item": {
       "comments": "Comentários",
@@ -397,7 +399,12 @@
       "sub": "Cada anúncio que aprovou, pronto para a sua equipa de meios.",
       "wave": "Vaga",
       "allWaves": "Todas as vagas",
-      "empty": "Os anúncios que aprovar aparecem aqui."
+      "empty": "Os anúncios que aprovar aparecem aqui.",
+      "allCreators": "Todos os criadores",
+      "count": "{count} anúncio aprovado | {count} anúncios aprovados",
+      "downloadAll": "Transferir tudo ({n})",
+      "downloadsOff": "As transferências estão desligadas para estes anúncios. Peça os ficheiros à sua agência.",
+      "noMatch": "Nenhum anúncio corresponde a estes filtros."
     },
     "home": {
       "review": "Rever {count} anúncio em {batch} | Rever {count} anúncios em {batch}"
@@ -415,6 +422,15 @@
       "submitStale": "A sua agência enviou versões mais recentes. Veja-as antes de enviar o seu feedback.",
       "downloadOff": "As transferências não estão ativas para este anúncio.",
       "closed": "As respostas estão fechadas aqui."
+    },
+    "tabs": {
+      "batches": "Lotes"
+    },
+    "status": {
+      "to_review": "Para rever",
+      "new_version": "Nova versão para rever",
+      "feedback_sent": "Feedback enviado",
+      "approved": "Aprovado"
     }
   }
 }

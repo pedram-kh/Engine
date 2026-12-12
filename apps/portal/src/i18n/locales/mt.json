@@ -337,7 +337,9 @@
       "closed": "Din id-deċiżjoni ntbagħtet.",
       "note": "Nota għat-tim (mhux obbligatorja jekk ikkummentajt)",
       "saveNote": "Issejvja n-nota",
-      "clear": "Neħħi d-deċiżjoni tiegħi"
+      "clear": "Neħħi d-deċiżjoni tiegħi",
+      "setBy": "Deċiż minn {name} · {when}",
+      "editNote": "Ibdel in-nota"
     },
     "item": {
       "comments": "Kummenti",
@@ -397,7 +399,12 @@
       "sub": "Kull reklam li approvajt, lest għat-tim tal-midja tiegħek.",
       "wave": "Mewġa",
       "allWaves": "Il-mewġiet kollha",
-      "empty": "Ir-reklami li tapprova jidhru hawn."
+      "empty": "Ir-reklami li tapprova jidhru hawn.",
+      "allCreators": "Il-kreaturi kollha",
+      "count": "{count} reklam approvat | Reklami approvati: {count}",
+      "downloadAll": "Niżżel kollox ({n})",
+      "downloadsOff": "It-tniżżil huwa mitfi għal dawn ir-reklami. Itlob il-fajls lill-aġenzija tiegħek.",
+      "noMatch": "L-ebda reklama ma taqbel ma' dawn il-filtri."
     },
     "home": {
       "review": "Eżamina r-reklami ({count}) f’{batch} | Eżamina r-reklami ({count}) f’{batch}"
@@ -415,6 +422,15 @@
       "submitStale": "L-aġenzija tiegħek bagħtet verżjonijiet aktar ġodda. Ħares lejhom qabel tibgħat il-feedback.",
       "downloadOff": "It-tniżżil mhux mixgħul għal dan ir-reklam.",
       "closed": "It-tweġibiet huma magħluqa hawn."
+    },
+    "tabs": {
+      "batches": "Lottijiet"
+    },
+    "status": {
+      "to_review": "Għar-reviżjoni",
+      "new_version": "Verżjoni ġdida biex tiġi riveduta",
+      "feedback_sent": "Il-feedback intbagħat",
+      "approved": "Approvat"
     }
   }
 }

@@ -337,7 +337,9 @@
       "closed": "Seoladh an cinneadh seo.",
       "note": "Nóta don fhoireann (roghnach má d’fhág tú trácht)",
       "saveNote": "Sábháil nóta",
-      "clear": "Glan mo chinneadh"
+      "clear": "Glan mo chinneadh",
+      "setBy": "Socraithe ag {name} · {when}",
+      "editNote": "Athraigh an nóta"
     },
     "item": {
       "comments": "Tráchtanna",
@@ -397,7 +399,12 @@
       "sub": "Gach fógra a cheadaigh tú, réidh d’fhoireann na meán.",
       "wave": "Tonn",
       "allWaves": "Gach tonn",
-      "empty": "Tagann na fógraí a cheadaíonn tú anseo."
+      "empty": "Tagann na fógraí a cheadaíonn tú anseo.",
+      "allCreators": "Gach cruthaitheoir",
+      "count": "{count} fógra faofa | Fógraí faofa: {count}",
+      "downloadAll": "Íoslódáil gach ceann ({n})",
+      "downloadsOff": "Tá íoslódálacha múchta do na fógraí seo. Iarr na comhaid ar do ghníomhaireacht.",
+      "noMatch": "Ní mheaitseálann aon fhógra na scagairí seo."
     },
     "home": {
       "review": "Athbhreithnigh na fógraí ({count}) in {batch} | Athbhreithnigh na fógraí ({count}) in {batch}"
@@ -415,6 +422,15 @@
       "submitStale": "Sheol do ghníomhaireacht leaganacha níos nuaí. Féach orthu sula seolann tú d’aiseolas.",
       "downloadOff": "Níl íoslódálacha casta air don fhógra seo.",
       "closed": "Tá freagraí dúnta anseo."
+    },
+    "tabs": {
+      "batches": "Baisceanna"
+    },
+    "status": {
+      "to_review": "Le hathbhreithniú",
+      "new_version": "Leagan nua le hathbhreithniú",
+      "feedback_sent": "Aiseolas seolta",
+      "approved": "Ceadaithe"
     }
   }
 }

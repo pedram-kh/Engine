@@ -337,7 +337,9 @@
       "closed": "Cette décision a été envoyée.",
       "note": "Note pour l’équipe (facultative si vous avez commenté)",
       "saveNote": "Enregistrer la note",
-      "clear": "Effacer ma décision"
+      "clear": "Effacer ma décision",
+      "setBy": "Décidé par {name} · {when}",
+      "editNote": "Modifier la note"
     },
     "item": {
       "comments": "Commentaires",
@@ -397,7 +399,12 @@
       "sub": "Chaque publicité que vous avez approuvée, prête pour votre équipe média.",
       "wave": "Vague",
       "allWaves": "Toutes les vagues",
-      "empty": "Les publicités que vous approuvez apparaissent ici."
+      "empty": "Les publicités que vous approuvez apparaissent ici.",
+      "allCreators": "Tous les créateurs",
+      "count": "{count} pub approuvée | {count} pubs approuvées",
+      "downloadAll": "Tout télécharger ({n})",
+      "downloadsOff": "Les téléchargements sont désactivés pour ces pubs. Demandez les fichiers à votre agence.",
+      "noMatch": "Aucune pub ne correspond à ces filtres."
     },
     "home": {
       "review": "Examiner {count} publicité dans {batch} | Examiner {count} publicités dans {batch}"
@@ -415,6 +422,15 @@
       "submitStale": "Votre agence a envoyé des versions plus récentes. Regardez-les avant d’envoyer votre avis.",
       "downloadOff": "Les téléchargements ne sont pas activés pour cette publicité.",
       "closed": "Les réponses sont fermées ici."
+    },
+    "tabs": {
+      "batches": "Lots"
+    },
+    "status": {
+      "to_review": "À vérifier",
+      "new_version": "Nouvelle version à vérifier",
+      "feedback_sent": "Retours envoyés",
+      "approved": "Approuvée"
     }
   }
 }

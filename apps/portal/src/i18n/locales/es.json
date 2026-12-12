@@ -337,7 +337,9 @@
       "closed": "Esta decisión se ha enviado.",
       "note": "Nota para el equipo (opcional si dejaste un comentario)",
       "saveNote": "Guardar nota",
-      "clear": "Borrar mi decisión"
+      "clear": "Borrar mi decisión",
+      "setBy": "Decidido por {name} · {when}",
+      "editNote": "Cambiar la nota"
     },
     "item": {
       "comments": "Comentarios",
@@ -397,7 +399,12 @@
       "sub": "Cada anuncio que aprobaste, listo para tu equipo de medios.",
       "wave": "Oleada",
       "allWaves": "Todas las oleadas",
-      "empty": "Los anuncios que apruebes aparecen aquí."
+      "empty": "Los anuncios que apruebes aparecen aquí.",
+      "allCreators": "Todos los creadores",
+      "count": "{count} anuncio aprobado | {count} anuncios aprobados",
+      "downloadAll": "Descargar todo ({n})",
+      "downloadsOff": "Las descargas están desactivadas para estos anuncios. Pide los archivos a tu agencia.",
+      "noMatch": "Ningún anuncio coincide con estos filtros."
     },
     "home": {
       "review": "Revisar {count} anuncio en {batch} | Revisar {count} anuncios en {batch}"
@@ -415,6 +422,15 @@
       "submitStale": "Tu agencia ha enviado versiones más recientes. Míralas antes de enviar tus comentarios.",
       "downloadOff": "Las descargas no están activadas para este anuncio.",
       "closed": "Las respuestas están cerradas aquí."
+    },
+    "tabs": {
+      "batches": "Lotes"
+    },
+    "status": {
+      "to_review": "Por revisar",
+      "new_version": "Nueva versión por revisar",
+      "feedback_sent": "Comentarios enviados",
+      "approved": "Aprobado"
     }
   }
 }

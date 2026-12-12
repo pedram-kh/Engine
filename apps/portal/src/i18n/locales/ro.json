@@ -337,7 +337,9 @@
       "closed": "Această decizie a fost trimisă.",
       "note": "Notă pentru echipă (opțională dacă ai comentat)",
       "saveNote": "Salvează nota",
-      "clear": "Șterge decizia mea"
+      "clear": "Șterge decizia mea",
+      "setBy": "Stabilit de {name} · {when}",
+      "editNote": "Schimbă nota"
     },
     "item": {
       "comments": "Comentarii",
@@ -397,7 +399,12 @@
       "sub": "Fiecare reclamă aprobată de tine, gata pentru echipa ta media.",
       "wave": "Val",
       "allWaves": "Toate valurile",
-      "empty": "Reclamele pe care le aprobi apar aici."
+      "empty": "Reclamele pe care le aprobi apar aici.",
+      "allCreators": "Toți creatorii",
+      "count": "{count} reclamă aprobată | Reclame aprobate: {count}",
+      "downloadAll": "Descarcă tot ({n})",
+      "downloadsOff": "Descărcările sunt dezactivate pentru aceste reclame. Cereți fișierele agenției.",
+      "noMatch": "Nicio reclamă nu se potrivește cu aceste filtre."
     },
     "home": {
       "review": "Verifică reclamele ({count}) din {batch} | Verifică reclamele ({count}) din {batch}"
@@ -415,6 +422,15 @@
       "submitStale": "Agenția a trimis versiuni mai noi. Uită-te la ele înainte de a trimite feedbackul.",
       "downloadOff": "Descărcările nu sunt activate pentru această reclamă.",
       "closed": "Răspunsurile sunt închise aici."
+    },
+    "tabs": {
+      "batches": "Loturi"
+    },
+    "status": {
+      "to_review": "De verificat",
+      "new_version": "Versiune nouă de verificat",
+      "feedback_sent": "Feedback trimis",
+      "approved": "Aprobată"
     }
   }
 }

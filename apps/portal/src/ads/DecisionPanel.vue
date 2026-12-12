@@ -3,12 +3,16 @@
  * PL-8 Session B (j, R.5.15 (4)) — the portal's own decision panel (frame 15 "Your decision on this ad"): Approve, Request changes with
  * an optional note (a note or a comment on the video says what to change; the server checks it at Submit), and "Clear my decision".
  * Nothing is sent to the agency until Submit. Once the sending is closed (submitted, or an earlier sending) it reads the decision sent.
+ *
+ * Walk ruling R.6.14: a draft is shared by the brand's people, so it says who set it, when, and their note; a saved note is read there
+ * and changed behind "Change the note".
  */
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import { adsApi, type AdDecision, type AdItem } from '@/api/adsApi'
 import { decidable, shownDecision } from '@/ads/adFormat'
+import DraftBy from '@/ads/DraftBy.vue'
 import { adsErrorKey } from '@/ads/portalPlayerApi'
 
 const props = defineProps<{ item: AdItem; submitted: boolean; commentCount: number }>()
@@ -18,10 +22,16 @@ const { t } = useI18n()
 const note = ref(props.item.draft?.note ?? '')
 const busy = ref(false)
 const failure = ref<string | null>(null)
+const editNote = ref(false)
 watch(
-  () => props.item.draft?.note,
-  (n) => (note.value = n ?? ''),
+  () => [props.item.id, props.item.draft?.note] as const,
+  ([, n]) => {
+    note.value = n ?? ''
+    editNote.value = false
+  },
 )
+/** The note's box: open while there is no note yet, or when the person asked to change the one that is there. */
+const noteOpen = computed(() => editNote.value || (props.item.draft?.note ?? '') === '')
 
 const open = computed(() => decidable(props.item, props.submitted))
 const current = computed(() => shownDecision(props.item))
@@ -94,7 +104,18 @@ async function decide(decision: AdDecision | null): Promise<void> {
       >
     </div>
     <p class="decision__line" data-test="ads-decision-line">{{ line }}</p>
-    <template v-if="open && current === 'changes_requested'">
+    <DraftBy v-if="open && item.draft" :draft="item.draft" />
+    <div v-if="open && current === 'changes_requested' && !noteOpen">
+      <v-btn
+        size="small"
+        variant="text"
+        class="text-none px-0"
+        data-test="ads-decision-note-edit"
+        @click="editNote = true"
+        >{{ t('ads.decisionPanel.editNote') }}</v-btn
+      >
+    </div>
+    <template v-if="open && current === 'changes_requested' && noteOpen">
       <v-textarea
         v-model="note"
         :label="t('ads.decisionPanel.note')"

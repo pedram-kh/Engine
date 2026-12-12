@@ -337,7 +337,9 @@
       "closed": "Šis lēmums ir nosūtīts.",
       "note": "Piezīme komandai (neobligāta, ja komentēji)",
       "saveNote": "Saglabāt piezīmi",
-      "clear": "Notīrīt manu lēmumu"
+      "clear": "Notīrīt manu lēmumu",
+      "setBy": "Iestatīja {name} · {when}",
+      "editNote": "Mainīt piezīmi"
     },
     "item": {
       "comments": "Komentāri",
@@ -397,7 +399,12 @@
       "sub": "Katra tevis apstiprinātā reklāma, gatava tavai mediju komandai.",
       "wave": "Vilnis",
       "allWaves": "Visi viļņi",
-      "empty": "Tevis apstiprinātās reklāmas parādās šeit."
+      "empty": "Tevis apstiprinātās reklāmas parādās šeit.",
+      "allCreators": "Visi veidotāji",
+      "count": "{count} apstiprināta reklāma | Apstiprinātas reklāmas: {count}",
+      "downloadAll": "Lejupielādēt visu ({n})",
+      "downloadsOff": "Šīm reklāmām lejupielāde ir izslēgta. Palūdziet failus savai aģentūrai.",
+      "noMatch": "Neviena reklāma neatbilst šiem filtriem."
     },
     "home": {
       "review": "Pārskatīt reklāmas ({count}) pakā {batch} | Pārskatīt reklāmas ({count}) pakā {batch}"
@@ -415,6 +422,15 @@
       "submitStale": "Tava aģentūra nosūtīja jaunākas versijas. Apskati tās, pirms sūti atsauksmes.",
       "downloadOff": "Lejupielādes šai reklāmai nav ieslēgtas.",
       "closed": "Atbildes šeit ir slēgtas."
+    },
+    "tabs": {
+      "batches": "Partijas"
+    },
+    "status": {
+      "to_review": "Jāpārskata",
+      "new_version": "Jauna versija pārskatīšanai",
+      "feedback_sent": "Atsauksmes nosūtītas",
+      "approved": "Apstiprināta"
     }
   }
 }

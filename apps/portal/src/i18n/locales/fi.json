@@ -337,7 +337,9 @@
       "closed": "Tämä päätös on lähetetty.",
       "note": "Huomautus tiimille (vapaaehtoinen, jos kommentoit)",
       "saveNote": "Tallenna huomautus",
-      "clear": "Tyhjennä päätökseni"
+      "clear": "Tyhjennä päätökseni",
+      "setBy": "Päättäjä {name} · {when}",
+      "editNote": "Muuta muistiinpanoa"
     },
     "item": {
       "comments": "Kommentit",
@@ -397,7 +399,12 @@
       "sub": "Jokainen hyväksymäsi mainos valmiina mediatiimillesi.",
       "wave": "Aalto",
       "allWaves": "Kaikki aallot",
-      "empty": "Hyväksymäsi mainokset näkyvät täällä."
+      "empty": "Hyväksymäsi mainokset näkyvät täällä.",
+      "allCreators": "Kaikki tekijät",
+      "count": "{count} hyväksytty mainos | {count} hyväksyttyä mainosta",
+      "downloadAll": "Lataa kaikki ({n})",
+      "downloadsOff": "Näiden mainosten lataaminen on pois käytöstä. Pyydä tiedostot toimistoltasi.",
+      "noMatch": "Mikään mainos ei vastaa näitä suodattimia."
     },
     "home": {
       "review": "Tarkista mainokset ({count}) erässä {batch} | Tarkista mainokset ({count}) erässä {batch}"
@@ -415,6 +422,15 @@
       "submitStale": "Toimistosi lähetti uudempia versioita. Katso ne ennen kuin lähetät palautteesi.",
       "downloadOff": "Lataukset eivät ole käytössä tälle mainokselle.",
       "closed": "Vastaukset on suljettu tässä."
+    },
+    "tabs": {
+      "batches": "Erät"
+    },
+    "status": {
+      "to_review": "Tarkistettavana",
+      "new_version": "Uusi versio tarkistettavana",
+      "feedback_sent": "Palaute lähetetty",
+      "approved": "Hyväksytty"
     }
   }
 }

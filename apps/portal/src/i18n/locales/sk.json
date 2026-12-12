@@ -337,7 +337,9 @@
       "closed": "Toto rozhodnutie bolo odoslané.",
       "note": "Poznámka pre tím (nepovinná, ak ste komentovali)",
       "saveNote": "Uložiť poznámku",
-      "clear": "Zrušiť moje rozhodnutie"
+      "clear": "Zrušiť moje rozhodnutie",
+      "setBy": "Nastavil(a) {name} · {when}",
+      "editNote": "Zmeniť poznámku"
     },
     "item": {
       "comments": "Komentáre",
@@ -397,7 +399,12 @@
       "sub": "Každá reklama, ktorú ste schválili, pripravená pre váš mediálny tím.",
       "wave": "Vlna",
       "allWaves": "Všetky vlny",
-      "empty": "Reklamy, ktoré schválite, sa objavia tu."
+      "empty": "Reklamy, ktoré schválite, sa objavia tu.",
+      "allCreators": "Všetci tvorcovia",
+      "count": "{count} schválená reklama | Schválené reklamy: {count}",
+      "downloadAll": "Stiahnuť všetko ({n})",
+      "downloadsOff": "Sťahovanie týchto reklám je vypnuté. O súbory požiadajte svoju agentúru.",
+      "noMatch": "Týmto filtrom nezodpovedá žiadna reklama."
     },
     "home": {
       "review": "Skontrolovať reklamy ({count}) v dávke {batch} | Skontrolovať reklamy ({count}) v dávke {batch}"
@@ -415,6 +422,15 @@
       "submitStale": "Agentúra poslala novšie verzie. Pozrite si ich, než odošlete spätnú väzbu.",
       "downloadOff": "Sťahovanie nie je pri tejto reklame zapnuté.",
       "closed": "Odpovede sú tu uzavreté."
+    },
+    "tabs": {
+      "batches": "Dávky"
+    },
+    "status": {
+      "to_review": "Na kontrolu",
+      "new_version": "Nová verzia na kontrolu",
+      "feedback_sent": "Spätná väzba odoslaná",
+      "approved": "Schválená"
     }
   }
 }

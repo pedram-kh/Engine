@@ -12,9 +12,9 @@ import { useRoute, useRouter } from 'vue-router'
 import '@/styles/ads.css'
 import { adsApi, type AdCard } from '@/api/adsApi'
 import { firstName } from '@/ads/adFormat'
-import { adsErrorKey, openDownload } from '@/ads/portalPlayerApi'
 import { lastSubmission } from '@/ads/submitted'
 import { useAdBatch } from '@/ads/useAdBatch'
+import { useDownloadQueue } from '@/ads/useDownloadQueue'
 import PortalShell from '@/components/PortalShell.vue'
 import { session } from '@/stores/session'
 
@@ -26,8 +26,7 @@ const batch = String(route.params['batch'])
 const { overview, state, load } = useAdBatch(key, batch)
 
 const cards = ref<AdCard[]>([])
-const progress = ref<{ done: number; total: number } | null>(null)
-const failure = ref<string | null>(null)
+const { progress, running, failure, finished, run } = useDownloadQueue((id) => adsApi.download(id))
 
 const submission = computed(() =>
   lastSubmission.batch === batch ? lastSubmission.submission : null,
@@ -60,24 +59,6 @@ async function loadAll(): Promise<void> {
     o.creators.map((c) => adsApi.folder(batch, c.id).catch(() => null)),
   )
   cards.value = folders.flatMap((f) => f?.items ?? [])
-}
-
-const wait = (ms: number): Promise<void> => new Promise((r) => window.setTimeout(r, ms))
-
-async function downloadAll(): Promise<void> {
-  const list = downloadable.value
-  failure.value = null
-  progress.value = { done: 0, total: list.length }
-  for (const c of list) {
-    try {
-      openDownload((await adsApi.download(c.id)).url)
-    } catch (e) {
-      failure.value = adsErrorKey(e)
-      break
-    }
-    progress.value = { done: progress.value.done + 1, total: list.length }
-    await wait(1200)
-  }
 }
 
 onMounted(loadAll)
@@ -151,17 +132,17 @@ onMounted(loadAll)
           variant="outlined"
           class="text-none"
           prepend-icon="mdi-download"
-          :disabled="progress !== null && progress.done < progress.total"
+          :disabled="running"
           data-test="ads-sent-download"
-          @click="downloadAll"
+          @click="run(downloadable.map((c) => c.id))"
           >{{ t('ads.sent.download', { count: n }, n) }}</v-btn
         >
       </div>
       <p v-if="progress" class="sent__progress" role="status" data-test="ads-sent-progress">
         {{
-          progress.done < progress.total
-            ? t('ads.sent.downloading', { n: progress.done + 1, total: progress.total })
-            : t('ads.sent.downloaded', { count: progress.total }, progress.total)
+          finished
+            ? t('ads.sent.downloaded', { count: progress.total }, progress.total)
+            : t('ads.sent.downloading', { n: progress.done + 1, total: progress.total })
         }}
       </p>
       <p v-if="failure" class="text-error text-body-2" role="alert" data-test="ads-sent-failure">

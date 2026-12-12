@@ -337,7 +337,9 @@
       "closed": "Šis sprendimas išsiųstas.",
       "note": "Pastaba komandai (neprivaloma, jei komentavote)",
       "saveNote": "Išsaugoti pastabą",
-      "clear": "Išvalyti mano sprendimą"
+      "clear": "Išvalyti mano sprendimą",
+      "setBy": "Nustatė {name} · {when}",
+      "editNote": "Keisti pastabą"
     },
     "item": {
       "comments": "Komentarai",
@@ -397,7 +399,12 @@
       "sub": "Kiekviena jūsų patvirtinta reklama, paruošta jūsų medijos komandai.",
       "wave": "Banga",
       "allWaves": "Visos bangos",
-      "empty": "Jūsų patvirtintos reklamos atsiras čia."
+      "empty": "Jūsų patvirtintos reklamos atsiras čia.",
+      "allCreators": "Visi kūrėjai",
+      "count": "{count} patvirtinta reklama | Patvirtintos reklamos: {count}",
+      "downloadAll": "Atsisiųsti viską ({n})",
+      "downloadsOff": "Šių reklamų atsisiuntimas išjungtas. Failų paprašykite savo agentūros.",
+      "noMatch": "Nė viena reklama neatitinka šių filtrų."
     },
     "home": {
       "review": "Peržiūrėti reklamas ({count}) pakete {batch} | Peržiūrėti reklamas ({count}) pakete {batch}"
@@ -415,6 +422,15 @@
       "submitStale": "Jūsų agentūra atsiuntė naujesnes versijas. Peržiūrėkite jas prieš siųsdami atsiliepimus.",
       "downloadOff": "Šiai reklamai atsisiuntimai neįjungti.",
       "closed": "Atsakymai čia uždaryti."
+    },
+    "tabs": {
+      "batches": "Paketai"
+    },
+    "status": {
+      "to_review": "Peržiūrėti",
+      "new_version": "Nauja versija peržiūrai",
+      "feedback_sent": "Atsiliepimas išsiųstas",
+      "approved": "Patvirtinta"
     }
   }
 }

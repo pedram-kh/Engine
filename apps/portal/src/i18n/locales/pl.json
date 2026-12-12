@@ -337,7 +337,9 @@
       "closed": "Ta decyzja została wysłana.",
       "note": "Notatka dla zespołu (opcjonalna, jeśli dodano komentarz)",
       "saveNote": "Zapisz notatkę",
-      "clear": "Wyczyść moją decyzję"
+      "clear": "Wyczyść moją decyzję",
+      "setBy": "Ustawione przez {name} · {when}",
+      "editNote": "Zmień notatkę"
     },
     "item": {
       "comments": "Komentarze",
@@ -397,7 +399,12 @@
       "sub": "Każda zatwierdzona przez ciebie reklama, gotowa dla zespołu mediowego.",
       "wave": "Fala",
       "allWaves": "Wszystkie fale",
-      "empty": "Tutaj pojawią się reklamy, które zatwierdzisz."
+      "empty": "Tutaj pojawią się reklamy, które zatwierdzisz.",
+      "allCreators": "Wszyscy twórcy",
+      "count": "{count} zatwierdzona reklama | Zatwierdzone reklamy: {count}",
+      "downloadAll": "Pobierz wszystko ({n})",
+      "downloadsOff": "Pobieranie tych reklam jest wyłączone. Poproś swoją agencję o pliki.",
+      "noMatch": "Żadna reklama nie pasuje do tych filtrów."
     },
     "home": {
       "review": "Przejrzyj reklamy ({count}) w paczce {batch} | Przejrzyj reklamy ({count}) w paczce {batch}"
@@ -415,6 +422,15 @@
       "submitStale": "Agencja wysłała nowsze wersje. Obejrzyj je, zanim wyślesz opinię.",
       "downloadOff": "Pobieranie nie jest włączone dla tej reklamy.",
       "closed": "Odpowiedzi są tu zamknięte."
+    },
+    "tabs": {
+      "batches": "Paczki"
+    },
+    "status": {
+      "to_review": "Do sprawdzenia",
+      "new_version": "Nowa wersja do sprawdzenia",
+      "feedback_sent": "Uwagi wysłane",
+      "approved": "Zatwierdzona"
     }
   }
 }

@@ -337,7 +337,9 @@
       "closed": "Det här beslutet har skickats.",
       "note": "Anteckning till teamet (valfri om du har kommenterat)",
       "saveNote": "Spara anteckning",
-      "clear": "Rensa mitt beslut"
+      "clear": "Rensa mitt beslut",
+      "setBy": "Valt av {name} · {when}",
+      "editNote": "Ändra anteckningen"
     },
     "item": {
       "comments": "Kommentarer",
@@ -397,7 +399,12 @@
       "sub": "Varje annons du har godkänt, redo för ditt medieteam.",
       "wave": "Våg",
       "allWaves": "Alla vågor",
-      "empty": "Annonser du godkänner visas här."
+      "empty": "Annonser du godkänner visas här.",
+      "allCreators": "Alla kreatörer",
+      "count": "{count} godkänd annons | {count} godkända annonser",
+      "downloadAll": "Ladda ner alla ({n})",
+      "downloadsOff": "Nedladdning är avstängd för de här annonserna. Be din byrå om filerna.",
+      "noMatch": "Ingen annons matchar de här filtren."
     },
     "home": {
       "review": "Granska {count} annons i {batch} | Granska {count} annonser i {batch}"
@@ -415,6 +422,15 @@
       "submitStale": "Din byrå har skickat nyare versioner. Titta på dem innan du skickar din feedback.",
       "downloadOff": "Nedladdningar är inte påslagna för den här annonsen.",
       "closed": "Svar är stängda här."
+    },
+    "tabs": {
+      "batches": "Paket"
+    },
+    "status": {
+      "to_review": "Att granska",
+      "new_version": "Ny version att granska",
+      "feedback_sent": "Feedback skickad",
+      "approved": "Godkänd"
     }
   }
 }

@@ -60,6 +60,7 @@ import {
   AdsHttpError,
   adsApi,
   type AdBatchBlock,
+  type AdBatchStatus,
   type AdCard,
   type AdComment,
   type AdItem,
@@ -104,8 +105,19 @@ const overview = (over: Partial<AdOverview> = {}): AdOverview => ({
   counts: { items: 2, approved: 1, changes_requested: 0, not_reviewed: 1, earlier: 0 },
   submitted: false,
   can_submit: false,
+  downloads: [],
   ...over,
 })
+/** Two creators: the batch page shows its folders (one creator opens that creator's ads, R.6.13). */
+const twoCreators = (over: Partial<AdOverview> = {}): AdOverview =>
+  overview({
+    creators: [
+      ...overview().creators,
+      { id: 'c2', name: 'Noa Creator', market: null, item_count: 1, decided_count: 0 },
+    ],
+    counts: { items: 3, approved: 1, changes_requested: 0, not_reviewed: 2, earlier: 0 },
+    ...over,
+  })
 const card = (over: Partial<AdCard> = {}): AdCard => ({
   id: 'i1',
   label: 'Hook A · 15s',
@@ -245,8 +257,9 @@ afterEach(() => {
 })
 
 describe('g. the Ads tab', () => {
-  const batchRow = (id: string) => ({
+  const batchRow = (id: string, status: AdBatchStatus = 'to_review') => ({
     id,
+    status,
     name: `Batch ${id}`,
     wave: { name: 'October' },
     sent_at: '2026-12-01T10:00:00Z',
@@ -263,13 +276,34 @@ describe('g. the Ads tab', () => {
     w.unmount()
   })
 
-  it('one batch with ?all=1 (back from the batch on purpose): the list and the Library', async () => {
+  it('one batch with ?all=1 (back from the batch on purpose): the list; the Library is its own tab, read when opened (R.6.16)', async () => {
     vi.mocked(adsApi.batches).mockResolvedValue({ batches: [batchRow('b1')] })
     const { router, w } = await mountAt(AdsPage, 'ads', {}, { all: '1' })
     await vi.waitFor(() => expect(router.currentRoute.value.name).toBe('ads'))
     expect(q('[data-test="ads-batch-b1"]')).not.toBeNull()
-    expect(q('[data-test="ads-library"]')).not.toBeNull()
+    expect(q('[data-test="ads-library"]')).toBeNull()
+    expect(adsApi.library).not.toHaveBeenCalled()
+    q('[data-test="ads-tab-library"]')?.click()
+    await vi.waitFor(() => expect(q('[data-test="ads-library"]')).not.toBeNull())
     expect(adsApi.library).toHaveBeenCalledTimes(1)
+    expect(router.currentRoute.value.query['tab']).toBe('library')
+    w.unmount()
+  })
+
+  it('R.6.10: each batch says where it stands, in the server’s order', async () => {
+    vi.mocked(adsApi.batches).mockResolvedValue({
+      batches: [
+        batchRow('b1', 'to_review'),
+        batchRow('b2', 'new_version'),
+        batchRow('b3', 'feedback_sent'),
+        batchRow('b4', 'approved'),
+      ],
+    })
+    const { w } = await mountAt(AdsPage, 'ads')
+    const words = [...document.body.querySelectorAll('[data-test^="ads-batch-status-"]')].map((e) =>
+      e.textContent?.trim(),
+    )
+    expect(words).toEqual(['To review', 'New version to review', 'Feedback sent', 'Approved'])
     w.unmount()
   })
 
@@ -300,12 +334,45 @@ describe('g. the Ads tab', () => {
 })
 
 describe('h. the batch overview and k. Submit', () => {
+  beforeEach(() => {
+    vi.mocked(adsApi.overview).mockResolvedValue(twoCreators())
+  })
+
+  it('R.6.13: a batch with one creator opens that creator’s ads, with no folder grid in between', async () => {
+    vi.mocked(adsApi.overview).mockResolvedValue(overview())
+    const { router, w } = await mountAt(AdBatchPage, 'ads-batch', { batch: 'b1' })
+    await vi.waitFor(() => expect(router.currentRoute.value.name).toBe('ads-folder'))
+    expect(router.currentRoute.value.params['creator']).toBe('c1')
+    expect(q('[data-test="ads-folders"]')).toBeNull()
+    w.unmount()
+  })
+
+  it('R.6.15: "Download N approved ads" on the batch page once the server lists them; none before', async () => {
+    let m = await mountAt(AdBatchPage, 'ads-batch', { batch: 'b1' })
+    expect(q('[data-test="ads-folders"]')).not.toBeNull()
+    expect(q('[data-test="ads-approved-download"]')).toBeNull()
+    m.w.unmount()
+    vi.mocked(adsApi.download).mockResolvedValue({ url: SIGNED, expires_in: 60 })
+    vi.mocked(adsApi.overview).mockResolvedValue(
+      twoCreators({ submitted: true, downloads: [{ id: 'i1', label: 'Hook A' }] }),
+    )
+    m = await mountAt(AdBatchPage, 'ads-batch', { batch: 'b1' })
+    expect(text('[data-test="ads-approved-download"]')).toContain('Download 1 approved ad')
+    q('[data-test="ads-approved-download"]')?.click()
+    await settle()
+    expect(adsApi.download).toHaveBeenCalledWith('i1')
+    expect(openDownload).toHaveBeenCalledTimes(1)
+    expect(text('[data-test="ads-approved-progress"]')).toContain('1 ad downloaded')
+    expect(document.body.innerHTML).not.toContain('X-Amz-Signature')
+    m.w.unmount()
+  })
+
   it('the folders carry the creator, the market code and how many were reviewed; the note is shown', async () => {
     const { w } = await mountAt(AdBatchPage, 'ads-batch', { batch: 'b1' })
     expect(text('[data-test="ads-batch-title"]')).toBe('October hooks')
     // Each count takes its own plural form (the first browser run read "3 ads from 1 creators").
     expect(text('[data-test="ads-batch-sub"]')).toContain(
-      '2 ads from 1 creator · sent by Studio North',
+      '3 ads from 2 creators · sent by Studio North',
     )
     expect(text('[data-test="ads-batch-note"]')).toContain('Please look at the hooks first.')
     expect(text('[data-test="ads-folder-c1"]')).toContain('Mia Creator')
@@ -318,7 +385,7 @@ describe('h. the batch overview and k. Submit', () => {
     let m = await mountAt(AdBatchPage, 'ads-batch', { batch: 'b1' })
     expect(q('[data-test="ads-submit-open"]')?.hasAttribute('disabled')).toBe(true)
     m.w.unmount()
-    vi.mocked(adsApi.overview).mockResolvedValue(overview({ can_submit: true }))
+    vi.mocked(adsApi.overview).mockResolvedValue(twoCreators({ can_submit: true }))
     m = await mountAt(AdBatchPage, 'ads-batch', { batch: 'b1' })
     expect(q('[data-test="ads-submit-open"]')?.hasAttribute('disabled')).toBe(false)
     expect(text('[data-test="ads-submit-open"]')).toContain('Submit feedback to Studio North')
@@ -326,7 +393,7 @@ describe('h. the batch overview and k. Submit', () => {
   })
 
   it('Submit sends the sending number with one request id, then opens the confirmation', async () => {
-    vi.mocked(adsApi.overview).mockResolvedValue(overview({ can_submit: true }))
+    vi.mocked(adsApi.overview).mockResolvedValue(twoCreators({ can_submit: true }))
     vi.mocked(adsApi.submit).mockResolvedValue({
       submission: {
         id: 's1',
@@ -352,7 +419,7 @@ describe('h. the batch overview and k. Submit', () => {
   })
 
   it('a refused Submit (newer versions sent) says so and keeps the same request id for the retry', async () => {
-    vi.mocked(adsApi.overview).mockResolvedValue(overview({ can_submit: true }))
+    vi.mocked(adsApi.overview).mockResolvedValue(twoCreators({ can_submit: true }))
     vi.mocked(adsApi.submit).mockRejectedValue(new AdsHttpError(409, 'submit.stale'))
     const { router, w } = await mountAt(AdBatchPage, 'ads-batch', { batch: 'b1' })
     q('[data-test="ads-submit-open"]')?.click()
@@ -370,7 +437,7 @@ describe('h. the batch overview and k. Submit', () => {
   })
 
   it('submitted: the footer says sent and Submit is gone', async () => {
-    vi.mocked(adsApi.overview).mockResolvedValue(overview({ submitted: true }))
+    vi.mocked(adsApi.overview).mockResolvedValue(twoCreators({ submitted: true }))
     const { w } = await mountAt(AdBatchPage, 'ads-batch', { batch: 'b1' })
     expect(q('[data-test="ads-footer-sent"]')).not.toBeNull()
     expect(q('[data-test="ads-submit-open"]')).toBeNull()
@@ -402,6 +469,31 @@ describe('i. the creator folder', () => {
     expect(q('[data-test="ads-card-download-i2"]')).not.toBeNull()
     expect(document.body.innerHTML).not.toMatch(/\.mp4|\.mov/)
     w.unmount()
+  })
+
+  it('R.6.12: the date is whole and stands apart from the (shortened) agency name', async () => {
+    const { w } = await mountAt(AdFolderPage, 'ads-folder', { batch: 'b1', creator: 'c1' })
+    expect(text('[data-test="ads-card-date-i1"]')).toBe('· Dec 1')
+    expect(text('[data-test="ads-card-date-i1"]')).not.toContain('Studio')
+    expect(text('[data-test="ads-card-i1"]')).toContain('Studio North')
+    w.unmount()
+  })
+
+  it('R.6.13 and R.6.15: alone in its batch, the folder carries the note and the downloads; with another creator it does not', async () => {
+    const downloads = [{ id: 'i2', label: 'Hook B' }]
+    vi.mocked(adsApi.overview).mockResolvedValue(overview({ submitted: true, downloads }))
+    let m = await mountAt(AdFolderPage, 'ads-folder', { batch: 'b1', creator: 'c1' })
+    expect(text('[data-test="ads-folder-note"]')).toContain('Please look at the hooks first.')
+    expect(q('[data-test="ads-approved-download"]')).not.toBeNull()
+    expect(q('[data-test="ads-folder-back"]')?.getAttribute('href')).toContain('/ads?all=1')
+    m.w.unmount()
+    vi.mocked(adsApi.overview).mockResolvedValue(twoCreators({ submitted: true, downloads }))
+    m = await mountAt(AdFolderPage, 'ads-folder', { batch: 'b1', creator: 'c1' })
+    expect(q('[data-test="ads-card-i1"]')).not.toBeNull()
+    expect(q('[data-test="ads-folder-note"]')).toBeNull()
+    expect(q('[data-test="ads-approved-download"]')).toBeNull()
+    expect(q('[data-test="ads-folder-back"]')?.getAttribute('href')).toContain('/ads/b1')
+    m.w.unmount()
   })
 
   it('the signed thumbnail link is never in the page markup', async () => {
@@ -529,6 +621,8 @@ describe('j. the player page', () => {
     expect(text('[data-test="ads-decision-line"]')).toContain(
       'Changes requested. 1 comment goes to the team',
     )
+    // R.6.14: who set the shared draft, and when.
+    expect(text('[data-test="ads-draft-by"]')).toMatch(/^Set by Ana Client · Dec 2, \d/)
     const note = q('[data-test="ads-decision-note"] textarea') as HTMLTextAreaElement | null
     expect(note).not.toBeNull()
     if (note) {
@@ -547,6 +641,67 @@ describe('j. the player page', () => {
     q('[data-test="ads-decision-clear"]')?.click()
     await settle()
     expect(adsApi.decide).toHaveBeenLastCalledWith('i1', null, null, 3)
+    w.unmount()
+  })
+
+  it('R.6.14: a colleague’s draft shows their name and their note before it is changed; no draft shows neither', async () => {
+    let m = await mountAt(AdItemPage, 'ads-item', { batch: 'b1', item: 'i1' })
+    expect(q('[data-test="ads-decision"]')).not.toBeNull()
+    expect(q('[data-test="ads-draft-by"]')).toBeNull()
+    m.w.unmount()
+    vi.mocked(adsApi.item).mockResolvedValue(
+      item({
+        draft: {
+          decision: 'changes_requested',
+          note: 'Make the logo bigger',
+          revision: 1,
+          decided_at: '2026-12-02T09:00:00Z',
+          by: { name: 'Ben Client' },
+        },
+      }),
+    )
+    m = await mountAt(AdItemPage, 'ads-item', { batch: 'b1', item: 'i1' })
+    expect(text('[data-test="ads-draft-by"]')).toContain('Set by Ben Client · ')
+    expect(text('[data-test="ads-draft-note"]')).toContain('Make the logo bigger')
+    expect(q('[data-test="ads-decision-note"]')).toBeNull()
+    q('[data-test="ads-decision-note-edit"]')?.click()
+    await settle()
+    const note = q('[data-test="ads-decision-note"] textarea') as HTMLTextAreaElement | null
+    expect(note?.value).toBe('Make the logo bigger')
+    m.w.unmount()
+  })
+
+  it('R.6.11: the creator’s ads across the top with each one’s decision; pressing one opens it', async () => {
+    const by = { name: 'Ana Client' }
+    vi.mocked(adsApi.folder).mockResolvedValue({
+      batch: BATCH,
+      creator: { id: 'c1', name: 'Mia Creator', market: null },
+      items: [
+        card({ label: 'Hook A' }),
+        card({
+          id: 'i2',
+          label: 'Hook B',
+          draft: {
+            decision: 'approved',
+            note: null,
+            revision: 1,
+            decided_at: '2026-12-02T09:00:00Z',
+            by,
+          },
+        }),
+      ],
+    })
+    const { router, w } = await mountAt(AdItemPage, 'ads-item', { batch: 'b1', item: 'i1' })
+    expect(text('[data-test="ads-item-strip-i1"]')).toContain('Hook A')
+    expect(q('[data-test="ads-item-strip-i1"]')?.getAttribute('aria-current')).toBe('true')
+    expect(text('[data-test="ads-item-strip-i2"]')).toContain('Hook B')
+    expect(text('[data-test="ads-item-strip-i2"]')).toContain('Approved')
+    vi.mocked(adsApi.item).mockResolvedValue(item({ id: 'i2', label: 'Hook B' }))
+    q('[data-test="ads-item-strip-i2"]')?.click()
+    await settle()
+    await vi.waitFor(() => expect(router.currentRoute.value.params['item']).toBe('i2'))
+    await vi.waitFor(() => expect(adsApi.item).toHaveBeenLastCalledWith('i2'))
+    expect(adsApi.play).toHaveBeenLastCalledWith('i2')
     w.unmount()
   })
 
@@ -704,6 +859,7 @@ describe('l. Home: what needs you', () => {
     vi.mocked(adsApi.batches).mockResolvedValue({
       batches: [
         {
+          status: 'to_review',
           id: 'b1',
           name: 'October hooks',
           wave: { name: null },
@@ -735,6 +891,7 @@ describe('l. Home: what needs you', () => {
           name: 'October hooks',
           wave: { name: null },
           sent_at: '',
+          status: 'new_version',
           send_number: 2,
           item_count: 3,
           creator_count: 1,
@@ -751,6 +908,7 @@ describe('l. Home: what needs you', () => {
     vi.mocked(adsApi.batches).mockResolvedValue({
       batches: [
         {
+          status: 'feedback_sent',
           id: 'b1',
           name: 'October hooks',
           wave: { name: null },
@@ -787,8 +945,8 @@ describe('m. the Library', () => {
         {
           id: 'l1',
           label: 'Hook A · 15s',
-          wave: { name: 'October' },
-          creator: { name: 'Mia Creator' },
+          wave: { id: 'w1', name: 'October' },
+          creator: { id: 's1', name: 'Mia Creator' },
           version: { number: 2, duration_ms: 15000 },
           thumbnail_url: SIGNED,
           approved_in: { batch: { id: 'b1', name: 'October hooks' } },
@@ -797,8 +955,8 @@ describe('m. the Library', () => {
         {
           id: 'l2',
           label: 'Hook B · 15s',
-          wave: { name: 'November' },
-          creator: { name: 'Mia Creator' },
+          wave: { id: 'w2', name: 'November' },
+          creator: { id: 's2', name: 'Mia Creator' },
           version: { number: 1, duration_ms: 15000 },
           thumbnail_url: null,
           approved_in: { batch: { id: 'b2', name: 'November hooks' } },
@@ -806,7 +964,21 @@ describe('m. the Library', () => {
         },
       ],
     })
-    const { w } = await mountAt(AdsPage, 'ads')
+    const { w } = await mountAt(AdsPage, 'ads', {}, { tab: 'library' })
+    expect(adsApi.batches).not.toHaveBeenCalled()
+    // R.6.16: the headings name wave and creator, the card only the hook and version; "Download all" where downloads are on,
+    // the plain sentence where they are off; the count.
+    expect(text('[data-test="ads-library-count"]')).toContain('2')
+    expect(text('[data-test="ads-library-wave-w1"]')).toContain('October')
+    expect(text('[data-test="ads-library-item-l1"]')).not.toContain('Mia Creator')
+    expect(text('[data-test="ads-library-all-wave-w1"]')).toContain('Download all (1)')
+    expect(q('[data-test="ads-library-all-creator-s1"]')).not.toBeNull()
+    expect(q('[data-test="ads-library-off-wave-w1"]')).toBeNull()
+    expect(q('[data-test="ads-library-all-wave-w2"]')).toBeNull()
+    expect(q('[data-test="ads-library-all-creator-s2"]')).toBeNull()
+    expect(text('[data-test="ads-library-off-wave-w2"]')).toBe(
+      'Downloads are off for these ads. Ask your agency for the files.',
+    )
     expect(q('[data-test="ads-library-item-l1"]')).not.toBeNull()
     expect(q('[data-test="ads-library-item-l2"]')).not.toBeNull()
     expect(q('[data-test="ads-library-download-l1"]')).not.toBeNull()
@@ -818,7 +990,7 @@ describe('m. the Library', () => {
 
   it('nothing approved yet: the empty line', async () => {
     vi.mocked(adsApi.batches).mockResolvedValue({ batches: [] })
-    const { w } = await mountAt(AdsPage, 'ads')
+    const { w } = await mountAt(AdsPage, 'ads', {}, { tab: 'library' })
     expect(q('[data-test="ads-library-empty"]')).not.toBeNull()
     w.unmount()
   })

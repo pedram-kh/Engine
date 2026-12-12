@@ -337,7 +337,9 @@
       "closed": "Dit besluit is verstuurd.",
       "note": "Notitie voor het team (optioneel als je een opmerking plaatste)",
       "saveNote": "Notitie opslaan",
-      "clear": "Mijn besluit wissen"
+      "clear": "Mijn besluit wissen",
+      "setBy": "Ingesteld door {name} · {when}",
+      "editNote": "Notitie wijzigen"
     },
     "item": {
       "comments": "Opmerkingen",
@@ -397,7 +399,12 @@
       "sub": "Elke advertentie die je goedkeurde, klaar voor je mediateam.",
       "wave": "Golf",
       "allWaves": "Alle golven",
-      "empty": "Advertenties die je goedkeurt, verschijnen hier."
+      "empty": "Advertenties die je goedkeurt, verschijnen hier.",
+      "allCreators": "Alle creators",
+      "count": "{count} goedgekeurde ad | {count} goedgekeurde ads",
+      "downloadAll": "Alles downloaden ({n})",
+      "downloadsOff": "Downloads staan uit voor deze ads. Vraag je bureau om de bestanden.",
+      "noMatch": "Geen ad past bij deze filters."
     },
     "home": {
       "review": "{count} advertentie bekijken in {batch} | {count} advertenties bekijken in {batch}"
@@ -415,6 +422,15 @@
       "submitStale": "Je bureau heeft nieuwere versies gestuurd. Bekijk ze voordat je je feedback verstuurt.",
       "downloadOff": "Downloads staan niet aan voor deze advertentie.",
       "closed": "Antwoorden zijn hier gesloten."
+    },
+    "tabs": {
+      "batches": "Batches"
+    },
+    "status": {
+      "to_review": "Te beoordelen",
+      "new_version": "Nieuwe versie om te beoordelen",
+      "feedback_sent": "Feedback verstuurd",
+      "approved": "Goedgekeurd"
     }
   }
 }

@@ -3,6 +3,10 @@
  * PL-8 Session B (i, frame 14) — one creator's ads in the batch: the picture with play, the length and the version, the neutral label
  * (never a file name), "<agency> · date", the comment count, the decision menu (Approved / Changes requested / Not reviewed) while the
  * sending is open, and Download when the ad is downloadable (sent as approved and the batch's switch on). The footer as on the overview.
+ *
+ * Walk rulings of 2026-12-12: the date stays whole, only the agency's name is shortened (R.6.12); where the batch has this one creator
+ * there is no page in between (R.6.13), so this page carries the agency's note, the downloads, and the way back to the list; a draft
+ * decision says who set it, and their note (R.6.14).
  */
 import { SignedThumb } from '@catalyst/client-view/player'
 import { formatDate } from '@catalyst/client-view'
@@ -14,6 +18,8 @@ import '@/styles/ads.css'
 import { adsApi, type AdCard, type AdDecision, type AdFolder } from '@/api/adsApi'
 import { clipLength, decidable, shownDecision } from '@/ads/adFormat'
 import AdsFooter from '@/ads/AdsFooter.vue'
+import ApprovedDownloads from '@/ads/ApprovedDownloads.vue'
+import DraftBy from '@/ads/DraftBy.vue'
 import { adsErrorKey, openDownload } from '@/ads/portalPlayerApi'
 import { useAdBatch } from '@/ads/useAdBatch'
 import PortalShell from '@/components/PortalShell.vue'
@@ -33,6 +39,8 @@ const busy = ref<string | null>(null)
 
 const agency = computed(() => folder.value?.batch.from.name ?? t('ads.yourAgency'))
 const submitted = computed(() => overview.value?.submitted ?? false)
+/** R.6.13: this creator is the whole batch. */
+const alone = computed(() => overview.value?.creators.length === 1)
 const choices = computed(() => [
   { title: t('ads.decision.approved'), value: 'approved' },
   { title: t('ads.decision.changes'), value: 'changes_requested' },
@@ -124,17 +132,27 @@ onMounted(load)
     <template v-else>
       <router-link
         class="ads-back"
-        :to="{ name: 'ads-batch', params: { key, batch } }"
+        :to="
+          alone
+            ? { name: 'ads', params: { key }, query: { all: '1' } }
+            : { name: 'ads-batch', params: { key, batch } }
+        "
         data-test="ads-folder-back"
-        >{{ folder.batch.name }}</router-link
+        >{{ alone ? t('ads.allAds') : folder.batch.name }}</router-link
       >
       <div class="ads-head">
         <h1 data-test="ads-folder-title">{{ folder.creator.name ?? t('ads.creatorGone') }}</h1>
         <p>
+          <template v-if="alone">{{ folder.batch.name }} · </template>
           <template v-if="folder.creator.market">{{ folder.creator.market.name }} · </template
           >{{ t('ads.count.ads', { count: folder.items.length }, folder.items.length) }}
         </p>
       </div>
+      <div v-if="alone && folder.batch.note" class="ads-note" data-test="ads-folder-note">
+        <v-icon icon="mdi-message-text-outline" size="18" aria-hidden="true" />
+        <span>{{ folder.batch.note }}</span>
+      </div>
+      <ApprovedDownloads v-if="alone && overview" :ads="overview.downloads" />
       <div class="ads-grid" data-test="ads-cards">
         <article
           v-for="c in folder.items"
@@ -162,8 +180,9 @@ onMounted(load)
           <div class="ad-card__body">
             <p class="ad-card__label" :data-test="`ads-card-label-${c.id}`">{{ c.label }}</p>
             <p class="ad-card__meta">
-              <span class="ad-card__from" :title="`${agency} · ${formatDate(c.sent_at, locale)}`"
-                >{{ agency }} · {{ formatDate(c.sent_at, locale) }}</span
+              <span class="ad-card__from" :title="agency">{{ agency }}</span>
+              <span class="ad-card__date" :data-test="`ads-card-date-${c.id}`"
+                >· {{ formatDate(c.sent_at, locale) }}</span
               >
               <span class="ad-card__icons">
                 <span
@@ -197,6 +216,7 @@ onMounted(load)
             <span v-else class="ads-pill" :class="pill(c)" :data-test="`ads-card-sent-${c.id}`">{{
               decisionText(c)
             }}</span>
+            <DraftBy v-if="decidable(c, submitted) && c.draft" :draft="c.draft" />
           </div>
         </article>
       </div>
@@ -285,15 +305,18 @@ onMounted(load)
 .ad-card__meta {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   margin: 0;
   font-size: 12px;
   color: rgb(var(--v-theme-on-surface-variant));
 }
-/* One line: a long agency name ends in "…" (full text on hover); the comment count and Download never shrink (walk-stack shot,
-   1600 px: the count collided with a wrapped date). */
+/* One line: a long agency name ends in "…" (full text on hover); the date, the comment count and Download never shrink (R.6.12: the
+   date was cut off with the name). */
 .ad-card__meta {
-  gap: 8px;
+  gap: 4px;
+}
+.ad-card__date {
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 .ad-card__from {
   min-width: 0;
@@ -305,6 +328,7 @@ onMounted(load)
   display: inline-flex;
   flex-shrink: 0;
   align-items: center;
+  margin-left: auto;
   gap: 6px;
   white-space: nowrap;
 }

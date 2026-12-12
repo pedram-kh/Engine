@@ -337,7 +337,9 @@
       "closed": "Ezt a döntést elküldték.",
       "note": "Megjegyzés a csapatnak (nem kötelező, ha hozzászóltál)",
       "saveNote": "Megjegyzés mentése",
-      "clear": "Döntésem törlése"
+      "clear": "Döntésem törlése",
+      "setBy": "Beállította: {name} · {when}",
+      "editNote": "Megjegyzés módosítása"
     },
     "item": {
       "comments": "Hozzászólások",
@@ -397,7 +399,12 @@
       "sub": "Minden hirdetés, amelyet jóváhagytál, átadásra készen a médiacsapatodnak.",
       "wave": "Hullám",
       "allWaves": "Minden hullám",
-      "empty": "Az általad jóváhagyott hirdetések itt jelennek meg."
+      "empty": "Az általad jóváhagyott hirdetések itt jelennek meg.",
+      "allCreators": "Minden alkotó",
+      "count": "{count} jóváhagyott hirdetés | {count} jóváhagyott hirdetés",
+      "downloadAll": "Összes letöltése ({n})",
+      "downloadsOff": "Ezeknél a hirdetéseknél a letöltés ki van kapcsolva. Kérje a fájlokat az ügynökségétől.",
+      "noMatch": "Egy hirdetés sem felel meg ezeknek a szűrőknek."
     },
     "home": {
       "review": "{count} hirdetés átnézése itt: {batch} | {count} hirdetés átnézése itt: {batch}"
@@ -415,6 +422,15 @@
       "submitStale": "Az ügynökséged újabb verziókat küldött. Nézd meg őket, mielőtt elküldöd a visszajelzést.",
       "downloadOff": "Ennél a hirdetésnél a letöltés nincs bekapcsolva.",
       "closed": "Itt már nem lehet válaszolni."
+    },
+    "tabs": {
+      "batches": "Csomagok"
+    },
+    "status": {
+      "to_review": "Ellenőrzésre vár",
+      "new_version": "Új verzió ellenőrzésre",
+      "feedback_sent": "Visszajelzés elküldve",
+      "approved": "Jóváhagyva"
     }
   }
 }

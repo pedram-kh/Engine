@@ -337,7 +337,9 @@
       "closed": "Ova odluka je poslana.",
       "note": "Bilješka za tim (neobavezna ako ste komentirali)",
       "saveNote": "Spremi bilješku",
-      "clear": "Poništi moju odluku"
+      "clear": "Poništi moju odluku",
+      "setBy": "Postavio/la {name} · {when}",
+      "editNote": "Promijeni bilješku"
     },
     "item": {
       "comments": "Komentari",
@@ -397,7 +399,12 @@
       "sub": "Svaki oglas koji ste odobrili, spreman za vaš medijski tim.",
       "wave": "Val",
       "allWaves": "Svi valovi",
-      "empty": "Ovdje se pojavljuju oglasi koje odobrite."
+      "empty": "Ovdje se pojavljuju oglasi koje odobrite.",
+      "allCreators": "Svi kreatori",
+      "count": "{count} odobreni oglas | Odobreni oglasi: {count}",
+      "downloadAll": "Preuzmi sve ({n})",
+      "downloadsOff": "Preuzimanje je isključeno za ove oglase. Zatražite datoteke od svoje agencije.",
+      "noMatch": "Nijedan oglas ne odgovara ovim filtrima."
     },
     "home": {
       "review": "Pregledajte oglase ({count}) u paketu {batch} | Pregledajte oglase ({count}) u paketu {batch}"
@@ -415,6 +422,15 @@
       "submitStale": "Agencija je poslala novije verzije. Pogledajte ih prije slanja povratnih informacija.",
       "downloadOff": "Preuzimanja nisu uključena za ovaj oglas.",
       "closed": "Odgovori su ovdje zatvoreni."
+    },
+    "tabs": {
+      "batches": "Paketi"
+    },
+    "status": {
+      "to_review": "Za pregled",
+      "new_version": "Nova verzija za pregled",
+      "feedback_sent": "Povratne informacije poslane",
+      "approved": "Odobreno"
     }
   }
 }

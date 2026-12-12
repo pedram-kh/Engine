@@ -1,15 +1,18 @@
 <script setup lang="ts">
 /**
  * PL-8 Session B (g) — the Ads tab: the batches the agency sent to this brand (one batch opens directly, unless the person came back
- * here on purpose with `?all=1`), then the Library (m). Only reachable while the waves read says `X-Portal-Ads: review` (the router).
+ * here on purpose with `?all=1`), and the Library (m). Only reachable while the waves read says `X-Portal-Ads: review` (the router).
+ *
+ * Walk rulings of 2026-12-12: each batch says where it stands, the ones to review first (R.6.10, the server's order); two tabs, Batches
+ * and Library (`?tab=library`), each read only when it is opened (R.6.16).
  */
 import { formatDate } from '@catalyst/client-view'
-import { onMounted, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
 
 import '@/styles/ads.css'
-import { adsApi, type AdBatchRow } from '@/api/adsApi'
+import { adsApi, type AdBatchRow, type AdBatchStatus } from '@/api/adsApi'
 import AdLibrarySection from '@/ads/AdLibrarySection.vue'
 import PortalShell from '@/components/PortalShell.vue'
 
@@ -19,6 +22,29 @@ const router = useRouter()
 const key = String(route.params['key'])
 const rows = ref<AdBatchRow[]>([])
 const state = ref<'loading' | 'ready' | 'error'>('loading')
+const tab = computed(() => (route.query['tab'] === 'library' ? 'library' : 'batches'))
+const PILLS: Readonly<Record<AdBatchStatus, string>> = {
+  to_review: 'ads-pill--warn',
+  new_version: 'ads-pill--warn',
+  feedback_sent: '',
+  approved: 'ads-pill--ok',
+}
+const WORDS: Readonly<Record<AdBatchStatus, string>> = {
+  to_review: 'ads.status.to_review',
+  new_version: 'ads.status.new_version',
+  feedback_sent: 'ads.status.feedback_sent',
+  approved: 'ads.status.approved',
+}
+
+async function pick(next: unknown): Promise<void> {
+  if (next === tab.value) return
+  await router.replace({
+    name: 'ads',
+    params: { key },
+    query: next === 'library' ? { tab: 'library' } : { all: '1' },
+  })
+  if (next !== 'library' && rows.value.length === 0) await load()
+}
 
 async function load(): Promise<void> {
   state.value = 'loading'
@@ -37,7 +63,9 @@ async function load(): Promise<void> {
 function open(id: string): void {
   void router.push({ name: 'ads-batch', params: { key, batch: id } })
 }
-onMounted(load)
+onMounted(() => {
+  if (tab.value === 'batches') void load()
+})
 </script>
 
 <template>
@@ -46,8 +74,23 @@ onMounted(load)
       <h1 data-test="ads-heading">{{ t('ads.list.title') }}</h1>
       <p>{{ t('ads.list.sub') }}</p>
     </div>
+    <v-tabs
+      :model-value="tab"
+      density="compact"
+      class="ads-tabs"
+      data-test="ads-tabs"
+      @update:model-value="pick"
+    >
+      <v-tab value="batches" class="text-none" data-test="ads-tab-batches">{{
+        t('ads.tabs.batches')
+      }}</v-tab>
+      <v-tab value="library" class="text-none" data-test="ads-tab-library">{{
+        t('ads.library.title')
+      }}</v-tab>
+    </v-tabs>
+    <AdLibrarySection v-if="tab === 'library'" />
     <v-skeleton-loader
-      v-if="state === 'loading'"
+      v-else-if="state === 'loading'"
       type="list-item-two-line@2"
       data-test="ads-loading"
     />
@@ -81,6 +124,12 @@ onMounted(load)
               ·
               {{ formatDate(b.sent_at, locale) }}
             </p>
+            <span
+              class="ads-pill ads-list__status"
+              :class="PILLS[b.status]"
+              :data-test="`ads-batch-status-${b.id}`"
+              >{{ t(WORDS[b.status]) }}</span
+            >
           </div>
           <v-btn
             color="primary"
@@ -92,12 +141,17 @@ onMounted(load)
           >
         </article>
       </div>
-      <AdLibrarySection />
     </template>
   </PortalShell>
 </template>
 
 <style scoped>
+.ads-tabs {
+  margin-bottom: 20px;
+}
+.ads-list__status {
+  margin-top: 8px;
+}
 .ads-list {
   display: flex;
   flex-direction: column;

@@ -337,7 +337,9 @@
       "closed": "This decision has been sent.",
       "note": "Note for the team (optional if you left a comment)",
       "saveNote": "Save note",
-      "clear": "Clear my decision"
+      "clear": "Clear my decision",
+      "setBy": "Set by {name} · {when}",
+      "editNote": "Change the note"
     },
     "item": {
       "comments": "Comments",
@@ -397,7 +399,12 @@
       "sub": "Every ad you approved, ready to hand to your media team.",
       "wave": "Wave",
       "allWaves": "All waves",
-      "empty": "Ads you approve appear here."
+      "empty": "Ads you approve appear here.",
+      "allCreators": "All creators",
+      "count": "{count} approved ad | {count} approved ads",
+      "downloadAll": "Download all ({n})",
+      "downloadsOff": "Downloads are off for these ads. Ask your agency for the files.",
+      "noMatch": "No ad matches these filters."
     },
     "home": {
       "review": "Review {count} ad in {batch} | Review {count} ads in {batch}"
@@ -415,6 +422,15 @@
       "submitStale": "Your agency sent newer versions. Look at them before you send your feedback.",
       "downloadOff": "Downloads are not switched on for this ad.",
       "closed": "Replies are closed here."
+    },
+    "tabs": {
+      "batches": "Batches"
+    },
+    "status": {
+      "to_review": "To review",
+      "new_version": "New version to review",
+      "feedback_sent": "Feedback sent",
+      "approved": "Approved"
     }
   }
 }

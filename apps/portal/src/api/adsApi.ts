@@ -12,9 +12,13 @@ export interface AdMarket {
   name: string
 }
 
+/** R.6.10 (F10): where a batch stands for the brand; the server lists the ones to review first. */
+export type AdBatchStatus = 'to_review' | 'new_version' | 'feedback_sent' | 'approved'
+
 export interface AdBatchRow {
   id: string
   name: string
+  status: AdBatchStatus
   wave: { name: string | null }
   sent_at: string
   send_number: number
@@ -53,6 +57,8 @@ export interface AdOverview {
   counts: AdCounts
   submitted: boolean
   can_submit: boolean
+  /** R.6.15 (F15): the approved ads that can be downloaded now; empty before a Submit and while downloads are off. */
+  downloads: { id: string; label: string }[]
 }
 
 export interface AdDraft {
@@ -140,8 +146,8 @@ export interface AdSubmission {
 export interface AdLibraryItem {
   id: string
   label: string
-  wave: { name: string | null }
-  creator: { name: string | null }
+  wave: { id: string; name: string | null }
+  creator: { id: string; name: string | null }
   version: { number: number | null; duration_ms: number | null }
   thumbnail_url: string | null
   approved_in: { batch: { id: string; name: string } }
