@@ -255,6 +255,9 @@ it('F7: after a send again the folder, the overview\'s downloads, the agency\'s 
     $z = P::client($w);
     $folder = (string) $z->get("ads/batches/{$s['batch']}")->json('data.creators.0.id');
     expect(P::rows($z->get("ads/batches/{$s['batch']}/creators/{$folder}")->assertOk()->json('data.items'))->pluck('label')->all())->toBe($want);
+    // F15: sent again and not submitted: nothing to download here, although the carried-over ads are approved.
+    expect($z->get("ads/batches/{$s['batch']}")->json('data.counts.approved'))->toBeGreaterThan(0)
+        ->and($z->get("ads/batches/{$s['batch']}")->json('data.downloads'))->toBe([]);
     P::decideAll($z, $s['batch']);
     P::submit($z, $s['batch'])->assertOk();
     $o = $z->get("ads/batches/{$s['batch']}")->assertOk();
