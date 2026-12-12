@@ -3629,7 +3629,7 @@
         "title": "Revizuiește reclamele",
         "back": "Înapoi la editarea valului",
         "approvedOf": "Reclame aprobate: {approved} din {total}",
-        "allApproved": "Toate reclamele acestei lucrări sunt aprobate. Trimiterea către client vine într-o actualizare ulterioară.",
+        "allApproved": "Toate reclamele acestei lucrări sunt aprobate.",
         "ads": "Reclamele acestei lucrări",
         "adLabel": "Reclama {n} · Hook {code}",
         "noAds": "Această lucrare nu are încă reclame.",
@@ -3761,7 +3761,8 @@
           "note": "Mesaj (opțional)",
           "noteHint": "Afișat în partea de sus a lotului în portal. Nu se trimite niciodată prin e-mail.",
           "summary": "Va fi trimisă {count} reclamă | Reclame de trimis: {count}",
-          "send": "Trimite"
+          "send": "Trimite",
+          "allHeld": "Fiecare lucrare aprobată este deja într-un lot"
         },
         "rail": {
           "title": "Loturi client",
@@ -3770,9 +3771,11 @@
           "newer": "{count} reclamă are o versiune mai nouă | Reclame cu versiune mai nouă: {count}"
         },
         "status": {
-          "with_client": "La client · trimiterea {n}",
-          "feedback": "Feedback primit",
-          "sent_to_editor": "Trimis editorului",
+          "with_client": "Se așteaptă clientul",
+          "feedback": "Feedback primit: trimiteți-l editorului",
+          "with_editor": "La editor",
+          "new_version": "Versiune nouă de verificat",
+          "send_again": "Gata de retrimis",
           "approved": "Aprobat de client",
           "withdrawn": "Retras"
         },
@@ -3798,7 +3801,8 @@
           "withdraw": "Retrage",
           "withdrawTitle": "Retragi acest lot?",
           "withdrawBody": "Brandul nu va mai vedea aceste reclame. Le poți trimite din nou într-un lot nou.",
-          "staffLine": "Doar un admin sau un manager poate modifica acest lot."
+          "staffLine": "Doar un admin sau un manager poate modifica acest lot.",
+          "openAd": "Deschide în player"
         },
         "feedback": {
           "title": "Feedbackul brandului",
@@ -3812,13 +3816,9 @@
           "internal": "Conversație internă",
           "noComments": "Nu există comentarii la această reclamă.",
           "client": "Client",
-          "agency": "Agenție",
-          "removed": "Acest comentariu a fost eliminat.",
-          "reply": "Răspunde brandului",
-          "replySend": "Răspunde",
           "editorNote": "Notă pentru editor (opțional)",
           "forward": "Trimite editorului",
-          "forwardHint": "Editorul primește reclamele la care brandul a cerut modificări, cu comentariile lor. Adaugă o notă dacă vrei.",
+          "forwardHint": "Editorul primește reclamele la care brandul a cerut modificări, cu comentariile lor. Adaugă o notă dacă vrei. Comentariile voastre interne la aceste reclame pleacă împreună cu ele.",
           "forwardSend": "Trimite editorului"
         },
         "library": {
@@ -3832,7 +3832,10 @@
           "download": "Descarcă {ad}",
           "label": "{ad} · V{n}",
           "tab": "Biblioteca de reclame",
-          "tabBrand": "Brand"
+          "tabBrand": "Brand",
+          "creator": "Creator",
+          "allCreators": "Toți creatorii",
+          "downloadAll": "Descarcă tot ({n})"
         },
         "editor": {
           "title": "De la client"
@@ -3858,6 +3861,33 @@
           "approved": "aprobate: {count} | aprobate: {count}",
           "changes": "modificări cerute: {count} | modificări cerute: {count}",
           "comments": "comentarii: {count} | comentarii: {count}"
+        },
+        "steps": {
+          "label": "În ce stadiu este acest lot",
+          "sent": "Trimis",
+          "feedback": "Feedbackul clientului",
+          "editor": "Editor",
+          "review": "Verificarea agenției",
+          "again": "Trimite din nou",
+          "approved": "Aprobată"
+        },
+        "inBatch": "Trimis clientului în {batch}",
+        "fromClient": "Modificări cerute de client la V{v}, trimise editorului de {name}",
+        "preview": {
+          "banner": "Ce vede clientul înainte să decidă. Aici nu se trimite și nu se salvează nimic.",
+          "decision": "Decizia ta despre această reclamă",
+          "approve": "Aprobă",
+          "changes": "Cere modificări",
+          "downloadsOff": "Descărcările sunt dezactivate pentru aceste reclame. Cereți fișierele agenției."
+        },
+        "ad": {
+          "back": "Înapoi la lot",
+          "missing": "Această reclamă nu mai este în acest lot.",
+          "clientSub": "Ce a scris brandul și răspunsurile voastre. Brandul vede asta.",
+          "internalTitle": "Intern (clientul nu vede niciodată asta)",
+          "internalOpen": "Scrieți editorului aici. Primește mesajul când cineva apasă „Trimite editorului”.",
+          "internalClosed": "Puteți scrie editorului aici cât timp modificările clientului așteaptă să fie trimise.",
+          "openReview": "Deschide verificarea agenției"
         }
       }
     }

@@ -3629,7 +3629,7 @@
         "title": "Preglej oglase",
         "back": "Nazaj na urejanje vala",
         "approvedOf": "Odobreni oglasi: {approved} od {total}",
-        "allApproved": "Vsi oglasi tega opravila so odobreni. Pošiljanje stranki pride v poznejši posodobitvi.",
+        "allApproved": "Vsi oglasi tega opravila so odobreni.",
         "ads": "Oglasi tega opravila",
         "adLabel": "Oglas {n} · Hook {code}",
         "noAds": "To opravilo še nima oglasov.",
@@ -3761,7 +3761,8 @@
           "note": "Sporočilo (neobvezno)",
           "noteHint": "Prikazano na vrhu paketa v portalu. Nikoli poslano po e-pošti.",
           "summary": "Poslan bo {count} oglas | Oglasi za pošiljanje: {count}",
-          "send": "Pošlji"
+          "send": "Pošlji",
+          "allHeld": "Vsako odobreno opravilo je že v paketu"
         },
         "rail": {
           "title": "Paketi stranke",
@@ -3770,9 +3771,11 @@
           "newer": "{count} oglas ima novejšo različico | Oglasi z novejšo različico: {count}"
         },
         "status": {
-          "with_client": "Pri stranki · pošiljka {n}",
-          "feedback": "Povratne informacije prejete",
-          "sent_to_editor": "Poslano montažerju",
+          "with_client": "Čaka na stranko",
+          "feedback": "Povratne informacije prejete: pošljite montažerju",
+          "with_editor": "Pri montažerju",
+          "new_version": "Nova različica za pregled",
+          "send_again": "Pripravljeno za ponovno pošiljanje",
           "approved": "Odobrila stranka",
           "withdrawn": "Umaknjeno"
         },
@@ -3798,7 +3801,8 @@
           "withdraw": "Umakni",
           "withdrawTitle": "Umakniti ta paket?",
           "withdrawBody": "Znamka teh oglasov ne bo več videla. Lahko jih znova pošljete v novem paketu.",
-          "staffLine": "Ta paket lahko spremeni le skrbnik ali vodja."
+          "staffLine": "Ta paket lahko spremeni le skrbnik ali vodja.",
+          "openAd": "Odpri v predvajalniku"
         },
         "feedback": {
           "title": "Povratne informacije znamke",
@@ -3812,13 +3816,9 @@
           "internal": "Notranji pogovor",
           "noComments": "Ta oglas nima komentarjev.",
           "client": "Stranka",
-          "agency": "Agencija",
-          "removed": "Ta komentar je bil odstranjen.",
-          "reply": "Odgovori znamki",
-          "replySend": "Odgovori",
           "editorNote": "Opomba za montažerja (neobvezna)",
           "forward": "Pošlji montažerju",
-          "forwardHint": "Montažer prejme oglase, pri katerih je znamka zahtevala spremembe, s komentarji. Če želite, dodajte opombo.",
+          "forwardHint": "Montažer prejme oglase, pri katerih je znamka zahtevala spremembe, s komentarji. Če želite, dodajte opombo. Vaši interni komentarji k tem oglasom se pošljejo z njimi.",
           "forwardSend": "Pošlji montažerju"
         },
         "library": {
@@ -3832,7 +3832,10 @@
           "download": "Prenesi {ad}",
           "label": "{ad} · V{n}",
           "tab": "Knjižnica oglasov",
-          "tabBrand": "Znamka"
+          "tabBrand": "Znamka",
+          "creator": "Ustvarjalec",
+          "allCreators": "Vsi ustvarjalci",
+          "downloadAll": "Prenesi vse ({n})"
         },
         "editor": {
           "title": "Od stranke"
@@ -3858,6 +3861,33 @@
           "approved": "odobreni: {count} | odobreni: {count}",
           "changes": "zahtevane spremembe: {count} | zahtevane spremembe: {count}",
           "comments": "komentarji: {count} | komentarji: {count}"
+        },
+        "steps": {
+          "label": "Kje je ta paket",
+          "sent": "Poslano",
+          "feedback": "Povratne informacije stranke",
+          "editor": "Urejevalec",
+          "review": "Pregled agencije",
+          "again": "Pošlji znova",
+          "approved": "Odobren"
+        },
+        "inBatch": "Poslano stranki v paketu {batch}",
+        "fromClient": "Spremembe za V{v} je zahtevala stranka, montažerju poslal/a {name}",
+        "preview": {
+          "banner": "To vidi stranka, preden se odloči. Tu se nič ne pošlje in ne shrani.",
+          "decision": "Vaša odločitev o tem oglasu",
+          "approve": "Odobri",
+          "changes": "Zahtevaj spremembe",
+          "downloadsOff": "Prenosi za te oglase so izklopljeni. Za datoteke prosite svojo agencijo."
+        },
+        "ad": {
+          "back": "Nazaj na paket",
+          "missing": "Tega oglasa ni več v tem paketu.",
+          "clientSub": "Kaj je napisala znamka in vaši odgovori. Znamka to vidi.",
+          "internalTitle": "Interno (stranka tega nikoli ne vidi)",
+          "internalOpen": "Tukaj pišite montažerju. Prejel bo, ko nekdo pritisne »Pošlji montažerju«.",
+          "internalClosed": "Tukaj lahko pišete montažerju, dokler spremembe stranke čakajo na pošiljanje.",
+          "openReview": "Odpri pregled agencije"
         }
       }
     }

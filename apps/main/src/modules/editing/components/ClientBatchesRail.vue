@@ -3,8 +3,11 @@
  * PL-8 Stage 2 Session B (2a, 2b) — the "Client batches" card on the wave's Deliverables page: "Send to client" and each batch
  * the agency sent for this wave, with its state, its counts and the newer-version line. A batch opens its own page (the batch view
  * with the brand's feedback). Drawn only while `features.client_ad_review` is on: the page puts it in a zero-or-one list.
+ *
+ * Walk ruling R.6.5 (F5, 2026-12-12): the status names the next action; a batch ready to go again carries "Send again" here too (admin
+ * and manager); and the jobs already in a live batch are handed to the Send button, which is disabled when no approved job is free.
  */
-import { onMounted, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 import type { EditingDeliverables } from '@catalyst/api-client'
@@ -17,12 +20,13 @@ import {
   type ClientBatchRow,
 } from '@/modules/editing/api/clientReview.api'
 import {
-  batchStatus,
+  canSendAgain,
   CLIENT_BATCH_TONES,
   countingItems,
   countWords,
   decisionCounts,
 } from '@/modules/editing/clientBatchView'
+import { editingErrorKey } from '@/modules/editing/editingErrors'
 
 const props = defineProps<{
   agencyId: string
@@ -38,6 +42,30 @@ const router = useRouter()
 const rows = ref<ClientBatchRow[]>([])
 const details = ref<Record<string, ClientBatch>>({})
 const state = ref<'loading' | 'ready' | 'error'>('loading')
+const sendingAgain = ref<string | null>(null)
+const failure = ref<{ batch: string; text: string } | null>(null)
+
+/** job id → the name of the live batch that holds it; null until the batches were read (the server checks again on Send). */
+const heldBy = computed<Record<string, string> | null>(() => {
+  if (state.value !== 'ready') return null
+  const out: Record<string, string> = {}
+  for (const b of Object.values(details.value))
+    if (b.state === 'sent') for (const i of b.items) if (i.job !== null) out[i.job] = b.name
+  return out
+})
+
+async function sendAgain(b: ClientBatch): Promise<void> {
+  sendingAgain.value = b.id
+  failure.value = null
+  try {
+    const next = await clientReviewApi.sendAgain(props.agencyId, b.id)
+    details.value = { ...details.value, [b.id]: next }
+  } catch (e) {
+    failure.value = { batch: b.id, text: t(editingErrorKey(e)) }
+  } finally {
+    sendingAgain.value = null
+  }
+}
 
 async function load(): Promise<void> {
   state.value = 'loading'
@@ -75,7 +103,7 @@ onMounted(load)
       :agency-id="agencyId"
       :wave-id="waveId"
       :data="data"
-      :batches="rows"
+      :held-by="heldBy"
       :can-send="canSend"
       @sent="sent"
     />
@@ -99,7 +127,7 @@ onMounted(load)
       {{ t('app.editing.client.rail.empty') }}
     </p>
     <ul v-else class="cbr__list">
-      <li v-for="b in rows" :key="b.id">
+      <li v-for="b in rows" :key="b.id" class="cbr__card">
         <router-link
           class="cbr__row"
           :to="{
@@ -111,8 +139,9 @@ onMounted(load)
           <span class="cbr__name">{{ b.name }}</span>
           <template v-for="d in details[b.id] ? [details[b.id]!] : []" :key="d.id">
             <AgencyStatusPill
-              :tone="CLIENT_BATCH_TONES[batchStatus(d)]"
-              :label="t(`app.editing.client.status.${batchStatus(d)}`, { n: d.send_count })"
+              :tone="CLIENT_BATCH_TONES[d.status]"
+              :label="t(`app.editing.client.status.${d.status}`)"
+              :data-test="`client-batch-status-${b.id}`"
             />
             <span
               class="text-caption editing-text-secondary cbr__counts"
@@ -137,6 +166,30 @@ onMounted(load)
             >
           </template>
         </router-link>
+        <template v-for="d in details[b.id] ? [details[b.id]!] : []" :key="`again-${d.id}`">
+          <v-btn
+            v-if="canSend && canSendAgain(d)"
+            color="primary"
+            variant="flat"
+            size="small"
+            block
+            class="text-none mt-2"
+            prepend-icon="mdi-send-outline"
+            :loading="sendingAgain === d.id"
+            :disabled="sendingAgain !== null"
+            :data-test="`client-batch-again-${b.id}`"
+            @click="sendAgain(d)"
+            >{{ t('app.editing.client.batch.sendAgain') }}</v-btn
+          >
+        </template>
+        <p
+          v-if="failure?.batch === b.id"
+          class="text-error text-caption mt-1 mb-0"
+          role="alert"
+          :data-test="`client-batch-again-error-${b.id}`"
+        >
+          {{ failure.text }}
+        </p>
       </li>
     </ul>
   </div>

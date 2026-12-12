@@ -3629,7 +3629,7 @@
         "title": "Tarkista mainokset",
         "back": "Takaisin aallon editointiin",
         "approvedOf": "Hyväksytyt mainokset: {approved}/{total}",
-        "allApproved": "Kaikki tämän työn mainokset on hyväksytty. Lähetys asiakkaalle tulee myöhemmässä päivityksessä.",
+        "allApproved": "Kaikki tämän työn mainokset on hyväksytty.",
         "ads": "Tämän työn mainokset",
         "adLabel": "Mainos {n} · Koukku {code}",
         "noAds": "Tällä työllä ei ole vielä mainoksia.",
@@ -3761,7 +3761,8 @@
           "note": "Viesti (valinnainen)",
           "noteHint": "Näytetään erän yläosassa portaalissa. Ei koskaan sähköpostilla.",
           "summary": "{count} mainos lähetetään | {count} mainosta lähetetään",
-          "send": "Lähetä"
+          "send": "Lähetä",
+          "allHeld": "Kaikki hyväksytyt työt ovat jo erässä"
         },
         "rail": {
           "title": "Asiakaserät",
@@ -3770,9 +3771,11 @@
           "newer": "{count} mainoksesta on uudempi versio | {count} mainoksesta on uudempi versio"
         },
         "status": {
-          "with_client": "Asiakkaalla · lähetys {n}",
-          "feedback": "Palaute saatu",
-          "sent_to_editor": "Lähetetty editoijalle",
+          "with_client": "Odottaa asiakasta",
+          "feedback": "Palaute saatu: lähetä editoijalle",
+          "with_editor": "Editoijalla",
+          "new_version": "Uusi versio tarkistettavana",
+          "send_again": "Valmis lähetettäväksi uudelleen",
           "approved": "Asiakkaan hyväksymä",
           "withdrawn": "Peruttu"
         },
@@ -3798,7 +3801,8 @@
           "withdraw": "Peru",
           "withdrawTitle": "Perutaanko tämä erä?",
           "withdrawBody": "Brändi ei enää näe näitä mainoksia. Voit lähettää ne uudelleen uudessa erässä.",
-          "staffLine": "Vain admin tai manager voi muuttaa tätä erää."
+          "staffLine": "Vain admin tai manager voi muuttaa tätä erää.",
+          "openAd": "Avaa soittimessa"
         },
         "feedback": {
           "title": "Brändin palaute",
@@ -3812,13 +3816,9 @@
           "internal": "Sisäinen keskustelu",
           "noComments": "Tässä mainoksessa ei ole kommentteja.",
           "client": "Asiakas",
-          "agency": "Toimisto",
-          "removed": "Kommentti poistettiin.",
-          "reply": "Vastaa brändille",
-          "replySend": "Vastaa",
           "editorNote": "Huomio editoijalle (valinnainen)",
           "forward": "Lähetä editoijalle",
-          "forwardHint": "Editoija saa mainokset, joihin brändi pyysi muutoksia, kommentteineen. Lisää halutessasi huomio.",
+          "forwardHint": "Editoija saa mainokset, joihin brändi pyysi muutoksia, kommentteineen. Lisää halutessasi huomio. Sisäiset kommenttinne näistä mainoksista lähtevät mukana.",
           "forwardSend": "Lähetä editoijalle"
         },
         "library": {
@@ -3832,7 +3832,10 @@
           "download": "Lataa {ad}",
           "label": "{ad} · V{n}",
           "tab": "Mainoskirjasto",
-          "tabBrand": "Brändi"
+          "tabBrand": "Brändi",
+          "creator": "Sisällöntuottaja",
+          "allCreators": "Kaikki tekijät",
+          "downloadAll": "Lataa kaikki ({n})"
         },
         "editor": {
           "title": "Asiakkaalta"
@@ -3858,6 +3861,33 @@
           "approved": "{count} hyväksytty | {count} hyväksytty",
           "changes": "{count} muutospyyntö | {count} muutospyyntöä",
           "comments": "{count} kommentti | {count} kommenttia"
+        },
+        "steps": {
+          "label": "Missä vaiheessa tämä erä on",
+          "sent": "Lähetetty",
+          "feedback": "Asiakkaan palaute",
+          "editor": "Editoija",
+          "review": "Toimiston tarkistus",
+          "again": "Lähetä uudelleen",
+          "approved": "Hyväksytty"
+        },
+        "inBatch": "Lähetetty asiakkaalle erässä {batch}",
+        "fromClient": "Asiakas pyysi muutoksia versioon V{v}, editoijalle lähetti {name}",
+        "preview": {
+          "banner": "Tämän asiakas näkee ennen päätöstään. Täällä mitään ei lähetetä eikä tallenneta.",
+          "decision": "Päätöksesi tästä mainoksesta",
+          "approve": "Hyväksy",
+          "changes": "Pyydä muutoksia",
+          "downloadsOff": "Näiden mainosten lataaminen on pois käytöstä. Pyydä tiedostot toimistoltasi."
+        },
+        "ad": {
+          "back": "Takaisin erään",
+          "missing": "Tämä mainos ei ole enää tässä erässä.",
+          "clientSub": "Mitä brändi kirjoitti ja teidän vastauksenne. Brändi näkee tämän.",
+          "internalTitle": "Sisäinen (asiakas ei näe tätä koskaan)",
+          "internalOpen": "Kirjoita editoijalle tähän. Hän saa sen, kun joku painaa ”Lähetä editoijalle”.",
+          "internalClosed": "Voit kirjoittaa editoijalle tähän, kun asiakkaan muutokset odottavat lähettämistä.",
+          "openReview": "Avaa toimiston tarkistus"
         }
       }
     }

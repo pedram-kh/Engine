@@ -12,7 +12,7 @@
  *
  * With `features.editing` off the page leaves for the wave before any `editing/*` request.
  */
-import { computed, onMounted, ref } from 'vue'
+import { computed, nextTick, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter, type LocationQueryRaw } from 'vue-router'
 import { useDisplay } from 'vuetify'
@@ -178,6 +178,13 @@ async function showVersion(id: string): Promise<void> {
     comments.value = []
     commentsState.value = 'error'
   }
+}
+
+/** PL-8 walk R.6.6 (F6): the Versions list plays in the big player. */
+async function playVersion(id: string): Promise<void> {
+  void showVersion(id)
+  await nextTick()
+  player.value?.play()
 }
 
 function resetDrawing(): void {
@@ -395,6 +402,16 @@ onMounted(async () => {
       <p v-if="review.ready_for_client" class="review-page__ready" data-test="review-ready">
         <v-icon icon="mdi-check-circle-outline" size="16" />
         {{ t('app.editing.review.allApproved') }}
+        <router-link
+          v-for="b in review.client_batch ? [review.client_batch] : []"
+          :key="b.id"
+          :to="{
+            name: 'waves.client-batch',
+            params: { ulid: brandUlid, waveUlid, batchUlid: b.id },
+          }"
+          data-test="review-client-batch"
+          >{{ t('app.editing.client.inBatch', { batch: b.name }) }}</router-link
+        >
       </p>
 
       <nav
@@ -599,6 +616,7 @@ onMounted(async () => {
                 :market="job?.creator.market?.name ?? null"
                 :hook="hook"
                 @show="showVersion"
+                @play="playVersion"
               />
             </div>
           </section>

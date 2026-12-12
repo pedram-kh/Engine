@@ -3,8 +3,12 @@
  * PL-8 Stage 2 Session B (2d) — the brand's "Ad library" tab, agency side: every ad the brand approved (a submitted client decision
  * that approved it; R.5.14: an approved ad stays here even if it was retired later), by wave and creator, newest first. Play for the
  * team; Download for admin and manager ALWAYS (RQ8: the batch's switch limits client people only, so `downloadable` is not read
- * here; the API refuses staff: 404). Filter by wave. Links are asked for when needed, never stored,
+ * here; the API refuses staff: 404). Links are asked for when needed, never stored,
  * and never put in the page's markup (`setMediaSrc`, `SignedThumb`).
+ *
+ * Walk ruling R.6.16 (F16, 2026-12-12): grouped wave, then creator, then hooks A, B, C (the server's order); one creator's ads fit in a
+ * row at 1600; a card says "Hook A · V1" only; the count and the two filters on top; "Download all" per creator and per wave, one file
+ * after another with a progress line.
  */
 import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
@@ -16,7 +20,7 @@ import {
   type ClientLibraryItem,
 } from '@/modules/editing/api/clientReview.api'
 import { editingErrorKey } from '@/modules/editing/editingErrors'
-import { followLink } from '@/modules/editing/jobView'
+import { downloadOneByOne, followLink } from '@/modules/editing/jobView'
 import '@/modules/editing/editing.css'
 
 const props = defineProps<{ agencyId: string; brandId: string; canDownload: boolean }>()
@@ -26,8 +30,11 @@ const { t } = useI18n()
 const lib = ref<ClientLibrary | null>(null)
 const state = ref<'loading' | 'ready' | 'error'>('loading')
 const wave = ref<string | null>(null)
+const creator = ref<string | null>(null)
 /** The waves seen in the unfiltered list, so the filter keeps every choice while one is picked. */
 const waves = ref<Array<{ id: string; name: string }>>([])
+/** "Download all": which group, how far, and whether it stopped early. */
+const queue = ref<{ key: string; done: number; total: number; stopped: boolean } | null>(null)
 const busy = ref<string | null>(null)
 const failure = ref<string | null>(null)
 const playing = ref<ClientLibraryItem | null>(null)
@@ -43,7 +50,7 @@ async function load(): Promise<void> {
     )
     if (wave.value === null) {
       const seen = new Map<string, string>()
-      for (const i of lib.value.items) if (i.wave.id !== undefined) seen.set(i.wave.id, i.wave.name)
+      for (const i of lib.value.items) seen.set(i.wave.id, i.wave.name)
       waves.value = [...seen].map(([id, name]) => ({ id, name }))
     }
     state.value = 'ready'
@@ -53,21 +60,57 @@ async function load(): Promise<void> {
 }
 
 interface WaveGroup {
+  id: string
   name: string
-  creators: Array<{ name: string; items: ClientLibraryItem[] }>
+  items: ClientLibraryItem[]
+  creators: Array<{ id: string; name: string; items: ClientLibraryItem[] }>
 }
+function nameOf(i: ClientLibraryItem): string {
+  return i.creator.name ?? t('app.editing.creatorGone')
+}
+/** The creators of the waves shown, by name (one person can be in several waves). */
+const creators = computed(() =>
+  [...new Set((lib.value?.items ?? []).map(nameOf))].sort((a, b) => a.localeCompare(b)),
+)
+const shown = computed(() =>
+  (lib.value?.items ?? []).filter((i) => creator.value === null || nameOf(i) === creator.value),
+)
 const grouped = computed<WaveGroup[]>(() => {
   const out: WaveGroup[] = []
-  for (const i of lib.value?.items ?? []) {
-    let w = out.find((x) => x.name === i.wave.name)
-    if (w === undefined) out.push((w = { name: i.wave.name, creators: [] }))
-    const who = i.creator.name ?? t('app.editing.creatorGone')
-    const c = w.creators.find((x) => x.name === who)
-    if (c === undefined) w.creators.push({ name: who, items: [i] })
+  for (const i of shown.value) {
+    let w = out.find((x) => x.id === i.wave.id)
+    if (w === undefined)
+      out.push((w = { id: i.wave.id, name: i.wave.name, items: [], creators: [] }))
+    w.items.push(i)
+    const c = w.creators.find((x) => x.id === i.creator.id)
+    if (c === undefined) w.creators.push({ id: i.creator.id, name: nameOf(i), items: [i] })
     else c.items.push(i)
   }
   return out
 })
+
+/** One file after another; each link is asked for just before its own download. */
+async function downloadAll(key: string, items: ClientLibraryItem[]): Promise<void> {
+  if (busy.value !== null) return
+  busy.value = key
+  failure.value = null
+  queue.value = { key, done: 0, total: items.length, stopped: false }
+  const r = await downloadOneByOne(
+    items,
+    async (i) => (await clientReviewApi.libraryDownload(props.agencyId, i.id)).url,
+    (done) => {
+      if (queue.value !== null) queue.value = { ...queue.value, done }
+    },
+  )
+  if (queue.value !== null) queue.value = { ...queue.value, done: r.done, stopped: r.failed }
+  busy.value = null
+}
+function queueLine(q: { done: number; total: number; stopped: boolean }): string {
+  return t(q.stopped ? 'app.editing.job.queueStopped' : 'app.editing.job.queueProgress', {
+    done: q.done,
+    total: q.total,
+  })
+}
 
 function duration(ms: number | null): string {
   if (ms === null || ms <= 0) return ''
@@ -107,7 +150,11 @@ async function download(i: ClientLibraryItem): Promise<void> {
   }
 }
 
-watch(wave, load)
+watch(wave, () => {
+  creator.value = null
+  queue.value = null
+  void load()
+})
 onMounted(load)
 </script>
 
@@ -120,18 +167,35 @@ onMounted(load)
           {{ t('app.editing.client.library.sub') }}
         </p>
       </div>
-      <v-select
-        v-model="wave"
-        :items="[{ id: null, name: t('app.editing.client.library.allWaves') }, ...waves]"
-        item-title="name"
-        item-value="id"
-        :label="t('app.editing.client.library.wave')"
-        density="compact"
-        variant="outlined"
-        hide-details
-        class="adlib__filter"
-        data-test="brand-ad-library-wave"
-      />
+      <div class="adlib__filters">
+        <v-select
+          v-model="wave"
+          :items="[{ id: null, name: t('app.editing.client.library.allWaves') }, ...waves]"
+          item-title="name"
+          item-value="id"
+          :label="t('app.editing.client.library.wave')"
+          density="compact"
+          variant="outlined"
+          hide-details
+          class="adlib__filter"
+          data-test="brand-ad-library-wave"
+        />
+        <v-select
+          v-model="creator"
+          :items="[
+            { id: null, name: t('app.editing.client.library.allCreators') },
+            ...creators.map((name) => ({ id: name, name })),
+          ]"
+          item-title="name"
+          item-value="id"
+          :label="t('app.editing.client.library.creator')"
+          density="compact"
+          variant="outlined"
+          hide-details
+          class="adlib__filter"
+          data-test="brand-ad-library-creator"
+        />
+      </div>
     </div>
     <p
       v-if="failure"
@@ -167,18 +231,63 @@ onMounted(load)
     </p>
     <template v-else>
       <p class="text-caption editing-text-secondary" data-test="brand-ad-library-count">
-        {{
-          t(
-            'app.editing.client.library.count',
-            { count: lib?.items.length ?? 0 },
-            lib?.items.length ?? 0,
-          )
-        }}
+        {{ t('app.editing.client.library.count', { count: shown.length }, shown.length) }}
       </p>
-      <section v-for="w in grouped" :key="w.name" class="adlib__wave">
-        <h3 class="adlib__h3">{{ w.name }}</h3>
-        <div v-for="c in w.creators" :key="c.name" class="adlib__creator">
-          <p class="adlib__who">{{ c.name }}</p>
+      <section
+        v-for="w in grouped"
+        :key="w.id"
+        class="adlib__wave"
+        :data-test="`brand-ad-library-wave-${w.id}`"
+      >
+        <div class="adlib__grouphead">
+          <h3 class="adlib__h3">{{ w.name }}</h3>
+          <v-btn
+            v-if="canDownload"
+            size="small"
+            variant="outlined"
+            class="text-none"
+            prepend-icon="mdi-download"
+            :loading="busy === `wave-${w.id}`"
+            :disabled="busy !== null"
+            :aria-label="`${t('app.editing.client.library.downloadAll', { n: w.items.length })}: ${w.name}`"
+            :data-test="`brand-ad-library-all-wave-${w.id}`"
+            @click="downloadAll(`wave-${w.id}`, w.items)"
+            >{{ t('app.editing.client.library.downloadAll', { n: w.items.length }) }}</v-btn
+          >
+        </div>
+        <p
+          v-if="queue?.key === `wave-${w.id}`"
+          class="adlib__queue"
+          role="status"
+          data-test="brand-ad-library-queue"
+        >
+          {{ queueLine(queue) }}
+        </p>
+        <div v-for="c in w.creators" :key="c.id" class="adlib__creator">
+          <div class="adlib__grouphead">
+            <p class="adlib__who">{{ c.name }}</p>
+            <v-btn
+              v-if="canDownload"
+              size="small"
+              variant="text"
+              class="text-none"
+              prepend-icon="mdi-download"
+              :loading="busy === `creator-${c.id}`"
+              :disabled="busy !== null"
+              :aria-label="`${t('app.editing.client.library.downloadAll', { n: c.items.length })}: ${c.name}`"
+              :data-test="`brand-ad-library-all-creator-${c.id}`"
+              @click="downloadAll(`creator-${c.id}`, c.items)"
+              >{{ t('app.editing.client.library.downloadAll', { n: c.items.length }) }}</v-btn
+            >
+          </div>
+          <p
+            v-if="queue?.key === `creator-${c.id}`"
+            class="adlib__queue"
+            role="status"
+            data-test="brand-ad-library-queue"
+          >
+            {{ queueLine(queue) }}
+          </p>
           <div class="adlib__grid">
             <article
               v-for="i in c.items"
@@ -200,13 +309,10 @@ onMounted(load)
                   duration(i.version.duration_ms)
                 }}</span>
               </button>
-              <p class="adlib__label">
-                {{ t('app.editing.client.library.label', { ad: i.label, n: i.version.number }) }}
-              </p>
               <div class="adlib__foot">
-                <span class="text-caption editing-text-secondary">{{
-                  i.approved_in.batch.name
-                }}</span>
+                <p class="adlib__label">
+                  {{ t('app.editing.client.library.label', { ad: i.label, n: i.version.number }) }}
+                </p>
                 <v-btn
                   v-if="canDownload"
                   size="x-small"
@@ -214,6 +320,7 @@ onMounted(load)
                   icon="mdi-download"
                   :aria-label="t('app.editing.client.library.download', { ad: i.label })"
                   :loading="busy === `dl-${i.id}`"
+                  :disabled="busy !== null"
                   :data-test="`brand-ad-library-download-${i.id}`"
                   @click="download(i)"
                 />
@@ -276,17 +383,38 @@ onMounted(load)
 .adlib__h3 {
   font-size: 15px;
   font-weight: 600;
-  margin: 0 0 8px;
+  margin: 0;
+}
+.adlib__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.adlib__grouphead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  min-height: 32px;
+}
+.adlib__queue {
+  margin: 4px 0;
+  font-size: 12px;
+  color: rgb(var(--v-theme-text-tertiary));
+}
+.adlib__creator {
+  margin-top: 8px;
 }
 .adlib__who {
   font-size: 13px;
   font-weight: 600;
-  margin: 12px 0 8px;
+  margin: 0;
 }
 .adlib__grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 170px));
-  gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(112px, 124px));
+  gap: 10px;
+  margin-top: 6px;
 }
 @media (max-width: 600px) {
   .adlib__grid {
@@ -329,9 +457,9 @@ onMounted(load)
   color: rgb(var(--v-theme-on-surface));
 }
 .adlib__label {
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 600;
-  margin: 8px 0 2px;
+  margin: 0;
 }
 .adlib__foot {
   display: flex;

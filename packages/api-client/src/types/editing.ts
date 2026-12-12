@@ -477,12 +477,15 @@ export interface EditingAdDecision {
   decided_by: { id: string; name: string } | null
   round: number
   created_at: string
+  /** PL-8 walk R.6.17: the client asked for these changes; `decided_by` sent them to the editor. Absent otherwise. */
+  from_client?: true
 }
 
 export interface EditingRound {
   number: number
   state: 'open' | 'resubmitted'
-  reason: 'changes_requested' | 'script_changed'
+  /** `client_feedback` (PL-8): the client asked for the changes; `opened_by` sent them to the editor. */
+  reason: 'changes_requested' | 'script_changed' | 'client_feedback'
   opened_at: string
   opened_by: { id: string; name: string } | null
   resubmitted_at: string | null
@@ -538,6 +541,8 @@ export interface EditingReview {
   /** Every ad of the job approved (PL-8 starts there; nothing is sent to the client in PL-7). */
   ready_for_client: boolean
   can: { decide: boolean }
+  /** PL-8 walk R.6.4: the batch with the client that holds this job. The agency team only, and only while client ad review is on. */
+  client_batch?: { id: string; name: string } | null
 }
 
 export interface EditingRevisionAd {

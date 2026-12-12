@@ -3629,7 +3629,7 @@
         "title": "Gennemgå annoncer",
         "back": "Tilbage til bølgens redigering",
         "approvedOf": "Godkendte annoncer: {approved} af {total}",
-        "allApproved": "Alle annoncer i denne opgave er godkendt. Afsendelse til kunden kommer i en senere opdatering.",
+        "allApproved": "Alle annoncer i denne opgave er godkendt.",
         "ads": "Annoncer i denne opgave",
         "adLabel": "Annonce {n} · Hook {code}",
         "noAds": "Denne opgave har ingen annoncer endnu.",
@@ -3761,7 +3761,8 @@
           "note": "Besked (valgfri)",
           "noteHint": "Vises øverst i pakken i portalen. Sendes aldrig på e-mail.",
           "summary": "{count} annonce bliver sendt | {count} annoncer bliver sendt",
-          "send": "Send"
+          "send": "Send",
+          "allHeld": "Alle godkendte opgaver er allerede i en pakke"
         },
         "rail": {
           "title": "Kundepakker",
@@ -3770,9 +3771,11 @@
           "newer": "{count} annonce har en nyere version | {count} annoncer har en nyere version"
         },
         "status": {
-          "with_client": "Hos kunden · forsendelse {n}",
-          "feedback": "Feedback modtaget",
-          "sent_to_editor": "Sendt til klipper",
+          "with_client": "Venter på kunden",
+          "feedback": "Feedback modtaget: send til klipperen",
+          "with_editor": "Hos klipperen",
+          "new_version": "Ny version til gennemgang",
+          "send_again": "Klar til at sende igen",
           "approved": "Godkendt af kunden",
           "withdrawn": "Trukket tilbage"
         },
@@ -3798,7 +3801,8 @@
           "withdraw": "Træk tilbage",
           "withdrawTitle": "Træk denne pakke tilbage?",
           "withdrawBody": "Brandet ser ikke længere disse annoncer. Du kan sende dem igen i en ny pakke.",
-          "staffLine": "Kun en admin eller manager kan ændre denne pakke."
+          "staffLine": "Kun en admin eller manager kan ændre denne pakke.",
+          "openAd": "Åbn i afspilleren"
         },
         "feedback": {
           "title": "Brandets feedback",
@@ -3812,13 +3816,9 @@
           "internal": "Intern samtale",
           "noComments": "Ingen kommentarer til denne annonce.",
           "client": "Kunde",
-          "agency": "Bureau",
-          "removed": "Denne kommentar blev fjernet.",
-          "reply": "Svar brandet",
-          "replySend": "Svar",
           "editorNote": "Note til klipperen (valgfri)",
           "forward": "Send til klipper",
-          "forwardHint": "Klipperen får de annoncer, brandet ønskede ændringer til, med deres kommentarer. Tilføj en note, hvis du vil.",
+          "forwardHint": "Klipperen får de annoncer, brandet ønskede ændringer til, med deres kommentarer. Tilføj en note, hvis du vil. Jeres interne kommentarer til disse annoncer sendes med.",
           "forwardSend": "Send til klipper"
         },
         "library": {
@@ -3832,7 +3832,10 @@
           "download": "Download {ad}",
           "label": "{ad} · V{n}",
           "tab": "Annoncebibliotek",
-          "tabBrand": "Brand"
+          "tabBrand": "Brand",
+          "creator": "Creator",
+          "allCreators": "Alle creators",
+          "downloadAll": "Download alle ({n})"
         },
         "editor": {
           "title": "Fra kunden"
@@ -3858,6 +3861,33 @@
           "approved": "{count} godkendt | {count} godkendt",
           "changes": "{count} ændring ønsket | {count} ændringer ønsket",
           "comments": "{count} kommentar | {count} kommentarer"
+        },
+        "steps": {
+          "label": "Hvor denne pakke er nået til",
+          "sent": "Sendt",
+          "feedback": "Kundens feedback",
+          "editor": "Redigerer",
+          "review": "Bureauets gennemgang",
+          "again": "Send igen",
+          "approved": "Godkendt"
+        },
+        "inBatch": "Sendt til kunden i {batch}",
+        "fromClient": "Ændringer på V{v} ønsket af kunden, sendt til klipperen af {name}",
+        "preview": {
+          "banner": "Det ser kunden, før de beslutter sig. Intet sendes eller gemmes her.",
+          "decision": "Din beslutning om denne annonce",
+          "approve": "Godkend",
+          "changes": "Bed om ændringer",
+          "downloadsOff": "Download er slået fra for disse annoncer. Bed jeres bureau om filerne."
+        },
+        "ad": {
+          "back": "Tilbage til pakken",
+          "missing": "Denne annonce er ikke længere i pakken.",
+          "clientSub": "Hvad brandet skrev, og jeres svar. Brandet kan se dette.",
+          "internalTitle": "Internt (kunden ser det aldrig)",
+          "internalOpen": "Skriv til klipperen her. Det sendes, når nogen trykker på \"Send til klipper\".",
+          "internalClosed": "I kan skrive til klipperen her, mens kundens ændringer venter på at blive sendt.",
+          "openReview": "Åbn bureauets gennemgang"
         }
       }
     }

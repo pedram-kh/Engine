@@ -3629,7 +3629,7 @@
         "title": "Vaata reklaamid üle",
         "back": "Tagasi laine monteerimisse",
         "approvedOf": "Kinnitatud reklaamid: {approved}/{total}",
-        "allApproved": "Kõik selle töö reklaamid on kinnitatud. Kliendile saatmine tuleb hilisemas uuenduses.",
+        "allApproved": "Kõik selle töö reklaamid on kinnitatud.",
         "ads": "Selle töö reklaamid",
         "adLabel": "Reklaam {n} · Haakelause {code}",
         "noAds": "Sellel tööl pole veel reklaame.",
@@ -3761,7 +3761,8 @@
           "note": "Sõnum (valikuline)",
           "noteHint": "Kuvatakse portaalis partii ülaosas. Kunagi ei saadeta e-postiga.",
           "summary": "Saadetakse {count} reklaam | Saadetakse {count} reklaami",
-          "send": "Saada"
+          "send": "Saada",
+          "allHeld": "Kõik kinnitatud tööd on juba partiis"
         },
         "rail": {
           "title": "Kliendi partiid",
@@ -3770,9 +3771,11 @@
           "newer": "{count} reklaamil on uuem versioon | {count} reklaamil on uuem versioon"
         },
         "status": {
-          "with_client": "Kliendi juures · saatmine {n}",
-          "feedback": "Tagasiside saadud",
-          "sent_to_editor": "Saadetud monteerijale",
+          "with_client": "Ootab klienti",
+          "feedback": "Tagasiside saadud: saada monteerijale",
+          "with_editor": "Monteerija käes",
+          "new_version": "Uus versioon ülevaatamiseks",
+          "send_again": "Valmis uuesti saatmiseks",
           "approved": "Kliendi poolt heaks kiidetud",
           "withdrawn": "Tagasi võetud"
         },
@@ -3798,7 +3801,8 @@
           "withdraw": "Võta tagasi",
           "withdrawTitle": "Kas võtta see partii tagasi?",
           "withdrawBody": "Bränd ei näe neid reklaame enam. Saad need uues partiis uuesti saata.",
-          "staffLine": "Ainult admin või manager saab seda partiid muuta."
+          "staffLine": "Ainult admin või manager saab seda partiid muuta.",
+          "openAd": "Ava mängijas"
         },
         "feedback": {
           "title": "Brändi tagasiside",
@@ -3812,13 +3816,9 @@
           "internal": "Sisemine vestlus",
           "noComments": "Sellel reklaamil pole kommentaare.",
           "client": "Klient",
-          "agency": "Agentuur",
-          "removed": "See kommentaar eemaldati.",
-          "reply": "Vasta brändile",
-          "replySend": "Vasta",
           "editorNote": "Märkus monteerijale (valikuline)",
           "forward": "Saada monteerijale",
-          "forwardHint": "Monteerija saab reklaamid, millele bränd muudatusi palus, koos kommentaaridega. Soovi korral lisa märkus.",
+          "forwardHint": "Monteerija saab reklaamid, millele bränd muudatusi palus, koos kommentaaridega. Soovi korral lisa märkus. Teie sisemised kommentaarid nende reklaamide kohta lähevad kaasa.",
           "forwardSend": "Saada monteerijale"
         },
         "library": {
@@ -3832,7 +3832,10 @@
           "download": "Laadi alla {ad}",
           "label": "{ad} · V{n}",
           "tab": "Reklaamikogu",
-          "tabBrand": "Bränd"
+          "tabBrand": "Bränd",
+          "creator": "Looja",
+          "allCreators": "Kõik loojad",
+          "downloadAll": "Laadi kõik alla ({n})"
         },
         "editor": {
           "title": "Kliendilt"
@@ -3858,6 +3861,33 @@
           "approved": "{count} heaks kiidetud | {count} heaks kiidetud",
           "changes": "{count} muudatus palutud | {count} muudatust palutud",
           "comments": "{count} kommentaar | {count} kommentaari"
+        },
+        "steps": {
+          "label": "Kus see partii praegu on",
+          "sent": "Saadetud",
+          "feedback": "Kliendi tagasiside",
+          "editor": "Monteerija",
+          "review": "Agentuuri ülevaatus",
+          "again": "Saada uuesti",
+          "approved": "Heaks kiidetud"
+        },
+        "inBatch": "Saadetud kliendile partiis {batch}",
+        "fromClient": "Klient küsis muudatusi V{v} kohta, monteerijale saatis {name}",
+        "preview": {
+          "banner": "Seda näeb klient enne otsustamist. Siin ei saadeta ega salvestata midagi.",
+          "decision": "Sinu otsus selle reklaami kohta",
+          "approve": "Kinnita",
+          "changes": "Palu muudatusi",
+          "downloadsOff": "Nende reklaamide allalaadimine on välja lülitatud. Küsige faile oma agentuurilt."
+        },
+        "ad": {
+          "back": "Tagasi paki juurde",
+          "missing": "See reklaam ei ole enam selles partiis.",
+          "clientSub": "Mida bränd kirjutas ja teie vastused. Bränd näeb seda.",
+          "internalTitle": "Sisemine (klient ei näe seda kunagi)",
+          "internalOpen": "Kirjutage siia monteerijale. Ta saab selle, kui keegi vajutab „Saada monteerijale“.",
+          "internalClosed": "Siia saate monteerijale kirjutada, kuni kliendi muudatused ootavad saatmist.",
+          "openReview": "Ava agentuuri ülevaatus"
         }
       }
     }

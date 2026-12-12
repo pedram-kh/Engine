@@ -24,6 +24,8 @@ vi.mock('@/modules/editing/api/editing.api', () => ({
   },
 }))
 
+import { ReviewPlayer } from '@catalyst/client-view/player'
+
 import { editingApi } from '@/modules/editing/api/editing.api'
 import {
   adRow,
@@ -425,5 +427,83 @@ describe('EditorRevisionPage', () => {
     const plain = await mountEditing(EditorRevisionPage, { path: PATH })
     expect(plain.wrapper.find('[data-test="editor-revision-client"]').exists()).toBe(false)
     expect(plain.wrapper.html()).not.toContain('rv__client')
+  })
+
+  it('R.6.3: a client comment has its marker on the timeline, labelled "Client", and its drawing goes to the player', async () => {
+    vi.mocked(editingApi.revisions).mockResolvedValue(
+      revisions({
+        ads: [
+          revisionAd({
+            comments: [reviewComment({ id: 'C1' })],
+            client_comments: [
+              {
+                id: 'CC1',
+                at_ms: 3200,
+                body: 'The logo is too small',
+                drawing: {
+                  v: 1,
+                  shapes: [
+                    {
+                      type: 'rect',
+                      color: 'red',
+                      width: 2,
+                      points: [
+                        [0.1, 0.1],
+                        [0.5, 0.4],
+                      ],
+                    },
+                  ],
+                },
+                author: { label: 'Client' },
+                version: { id: 'V1', number: 1 },
+              },
+            ],
+          }),
+        ],
+      }),
+    )
+    const { wrapper } = await mountEditing(EditorRevisionPage, { path: PATH })
+    const marker = wrapper.find('[data-test="review-marker-CC1"]')
+    expect(marker.classes()).toContain('review-player__marker--client')
+    expect(marker.attributes('aria-label')).toContain('Client')
+    // Control: the agency's own marker is drawn too, not in the client's colour.
+    expect(wrapper.find('[data-test="review-marker-C1"]').classes()).not.toContain(
+      'review-player__marker--client',
+    )
+    // The player draws what it is given (jsdom has no picture size; the browser spec looks at the drawing on the picture).
+    const given = wrapper
+      .findComponent(ReviewPlayer)
+      .props('comments')
+      .find((c: { id: string }) => c.id === 'CC1')
+    expect(given?.drawing?.shapes).toHaveLength(1)
+    expect(given?.author?.name).toBe('Client')
+  })
+
+  it('R.6.17: a round from client feedback says so; a plain round keeps its own line (control)', async () => {
+    const base = revisions()
+    vi.mocked(editingApi.revisions).mockResolvedValue(
+      revisions({ round: { ...base.round!, reason: 'client_feedback' } }),
+    )
+    const client = await mountEditing(EditorRevisionPage, { path: PATH })
+    expect(client.wrapper.text()).toContain(
+      'Changes asked by the client on V1, sent to the editor by Jess Brown',
+    )
+    client.wrapper.unmount()
+    vi.mocked(editingApi.revisions).mockResolvedValue(base)
+    const plain = await mountEditing(EditorRevisionPage, { path: PATH })
+    expect(plain.wrapper.text()).not.toContain('Changes asked by the client')
+    expect(plain.wrapper.text()).toContain('Jess Brown')
+  })
+
+  it('R.6.6: the play button under the ad loads into the big player, not the small tile', async () => {
+    HTMLMediaElement.prototype.play = vi.fn(async () => undefined)
+    const { wrapper } = await mountEditing(EditorRevisionPage, { path: PATH })
+    const before = vi.mocked(editingApi.play).mock.calls.length
+    await wrapper.find('[data-test="ad-play-AD1"]').trigger('click')
+    await flushPromises()
+    expect(wrapper.find('[data-test="ad-video-AD1"]').exists()).toBe(false)
+    expect(wrapper.find('[data-test="review-video"]').exists()).toBe(true)
+    // V1 is already in the big player: no second link is asked for.
+    expect(vi.mocked(editingApi.play).mock.calls.length).toBe(before)
   })
 })

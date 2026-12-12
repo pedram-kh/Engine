@@ -7,10 +7,12 @@
  * the marks: "A newer version exists than the one the client has", R.5.13 "The hook words changed after this was sent", R.5.14
  * "Retired".
  *
- * The feedback: every Submit, newest first, with per ad the brand's decision, the person's name, the time and the note; the client
- * conversation with a reply box; a link to the internal conversation (the PL-7 review, where the editor reads it); and "Send to editor"
- * with an optional note per ad. Admin and manager act; staff read. With `features.client_ad_review` off the page leaves for the wave
- * before any request.
+ * The feedback: every Submit, newest first, with per ad the brand's decision, the person's name, the time and the note; and "Send to
+ * editor" with an optional note per ad. Admin and manager act; staff read. With `features.client_ad_review` off the page leaves for the
+ * wave before any request.
+ *
+ * Walk rulings of 2026-12-12: the steps row on top with the next action lit (R.6.5); both conversations of an ad open on the ad's own
+ * page, in the player on the version the brand judged (R.6.2, `ClientBatchAdPage`); "Preview as client" (R.6.9).
  */
 import { computed, onMounted, reactive, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
@@ -25,13 +27,13 @@ import {
   clientReviewApi,
   type ClientBatch,
   type ClientBatchItem,
-  type ClientComment,
   type ClientFeedback,
   type ClientFeedbackItem,
   type ClientFeedbackSubmission,
+  type ClientPreview,
 } from '@/modules/editing/api/clientReview.api'
 import {
-  batchStatus,
+  batchSteps,
   canSendAgain,
   countWords,
   canWithdraw,
@@ -39,6 +41,7 @@ import {
   decisionCounts,
   decisionTone,
 } from '@/modules/editing/clientBatchView'
+import ClientAdPreview from '@/modules/editing/components/ClientAdPreview.vue'
 import { editingErrorKey } from '@/modules/editing/editingErrors'
 import '@/modules/editing/editing.css'
 
@@ -63,14 +66,7 @@ const state = ref<'loading' | 'ready' | 'error'>('loading')
 const busy = ref<string | null>(null)
 const failure = ref<string | null>(null)
 const confirmWithdraw = ref(false)
-
-/** item id → the client conversation, read when the person opens it. */
-const threads = reactive<
-  Record<string, { state: 'loading' | 'ready' | 'error'; comments: ClientComment[] }>
->({})
-const replyText = reactive<Record<string, string>>({})
-const replyBusy = ref<string | null>(null)
-const replyFailure = reactive<Record<string, string>>({})
+const previewOpen = ref(false)
 
 /** Send to editor: one optional note per ad, keyed by the batch item id. */
 const forwardOpen = ref<string | null>(null)
@@ -112,7 +108,8 @@ const groups = computed<Group[]>(() => {
   return out
 })
 
-const status = computed(() => (batch.value === null ? null : batchStatus(batch.value)))
+const status = computed(() => batch.value?.status ?? null)
+const steps = computed(() => (status.value === null ? [] : batchSteps(status.value)))
 const counts = computed(() => (batch.value === null ? null : decisionCounts(batch.value)))
 
 function decisionLabel(decision: ClientBatchItem['client_decision']): string {
@@ -170,41 +167,17 @@ function feedbackGroups(
   return out
 }
 
-async function openThread(itemId: string): Promise<void> {
-  const a = agencyId()
-  if (a === null) return
-  threads[itemId] = { state: 'loading', comments: [] }
-  try {
-    const r = await clientReviewApi.clientComments(a, batchUlid, itemId)
-    threads[itemId] = { state: 'ready', comments: r.comments }
-  } catch {
-    threads[itemId] = { state: 'error', comments: [] }
-  }
-}
-function toggleThread(itemId: string): void {
-  if (threads[itemId] !== undefined) delete threads[itemId]
-  else void openThread(itemId)
-}
-
-async function reply(itemId: string, c: ClientComment): Promise<void> {
-  const a = agencyId()
-  const body = (replyText[c.id] ?? '').trim()
-  if (a === null || body === '') return
-  replyBusy.value = c.id
-  delete replyFailure[c.id]
-  try {
-    await clientReviewApi.reply(a, c.id, body, crypto.randomUUID())
-    replyText[c.id] = ''
-    await openThread(itemId)
-  } catch (e) {
-    replyFailure[c.id] = t(editingErrorKey(e))
-  } finally {
-    replyBusy.value = null
+/** An ad of the batch on its own page: the sent version in the player, with the conversation asked for in view. */
+function adPage(itemId: string, talk?: 'client' | 'internal') {
+  return {
+    name: 'waves.client-batch.ad',
+    params: { ulid: brandUlid, waveUlid, batchUlid, itemUlid: itemId },
+    query: talk === undefined ? {} : { talk },
   }
 }
 
-function authorName(c: { author: ClientComment['author'] }): string {
-  return c.author.name
+function readPreview(): Promise<ClientPreview> {
+  return clientReviewApi.preview(agencyId() ?? '', batchUlid)
 }
 
 async function sendToEditor(s: ClientFeedbackSubmission): Promise<void> {
@@ -274,13 +247,35 @@ onMounted(async () => {
       }}</v-btn>
     </div>
 
-    <div v-else-if="batch && status && counts" class="cb mt-6">
+    <ol
+      v-if="state === 'ready' && steps.length > 0"
+      class="cb__steps mt-4"
+      :aria-label="t('app.editing.client.steps.label')"
+      data-test="client-batch-steps"
+    >
+      <li
+        v-for="(s, n) in steps"
+        :key="s.key"
+        class="cb__step"
+        :class="{ 'cb__step--done': s.done, 'cb__step--now': s.current }"
+        :aria-current="s.current ? 'step' : undefined"
+        :data-test="`client-batch-step-${s.key}`"
+      >
+        <span class="cb__step-dot">
+          <v-icon v-if="s.done" icon="mdi-check" size="14" />
+          <template v-else>{{ n + 1 }}</template>
+        </span>
+        {{ t(`app.editing.client.steps.${s.key}`) }}
+      </li>
+    </ol>
+
+    <div v-if="state === 'ready' && batch && status && counts" class="cb mt-4">
       <section class="cb__main">
         <div class="editing-surface cb__card" data-test="client-batch-summary">
           <div class="cb__row">
             <AgencyStatusPill
               :tone="CLIENT_BATCH_TONES[status]"
-              :label="t(`app.editing.client.status.${status}`, { n: batch.send_count })"
+              :label="t(`app.editing.client.status.${status}`)"
               data-test="client-batch-status"
             />
             <span class="text-body-2 editing-text-secondary" data-test="client-batch-counts">{{
@@ -365,6 +360,17 @@ onMounted(async () => {
                   :tone="decisionTone(i.client_decision)"
                   :label="decisionLabel(i.client_decision)"
                 />
+                <v-spacer />
+                <v-btn
+                  variant="text"
+                  size="small"
+                  class="text-none px-1"
+                  prepend-icon="mdi-play-circle-outline"
+                  :to="adPage(i.id)"
+                  :aria-label="`${t('app.editing.client.batch.openAd')}: ${g.creator}, ${i.label}`"
+                  :data-test="`client-batch-open-${i.id}`"
+                  >{{ t('app.editing.client.batch.openAd') }}</v-btn
+                >
               </div>
               <p v-if="i.retired" class="cb__mark editing-text-secondary">
                 {{ t('app.editing.client.batch.retiredLine') }}
@@ -478,9 +484,9 @@ onMounted(async () => {
                   variant="text"
                   size="small"
                   class="text-none px-1"
-                  :prepend-icon="threads[i.item] ? 'mdi-chevron-up' : 'mdi-message-outline'"
+                  prepend-icon="mdi-message-outline"
+                  :to="adPage(i.item, 'client')"
                   :data-test="`client-feedback-thread-${i.item}`"
-                  @click="toggleThread(i.item)"
                 >
                   {{
                     t(
@@ -491,102 +497,15 @@ onMounted(async () => {
                   }}
                 </v-btn>
                 <v-btn
-                  v-if="i.job"
                   variant="text"
                   size="small"
                   class="text-none px-1"
-                  prepend-icon="mdi-forum-outline"
-                  :to="{
-                    name: 'waves.editing.review',
-                    params: { ulid: brandUlid, waveUlid, jobUlid: i.job },
-                  }"
+                  prepend-icon="mdi-lock-outline"
+                  :to="adPage(i.item, 'internal')"
                   :data-test="`client-feedback-internal-${i.item}`"
                 >
                   {{ t('app.editing.client.feedback.internal') }}
                 </v-btn>
-              </div>
-
-              <div v-if="threads[i.item]" class="cb__thread" :data-test="`client-thread-${i.item}`">
-                <v-skeleton-loader
-                  v-if="threads[i.item]!.state === 'loading'"
-                  type="list-item-two-line"
-                />
-                <p v-else-if="threads[i.item]!.state === 'error'" class="text-body-2" role="alert">
-                  {{ t('app.editing.errors.load') }}
-                </p>
-                <p
-                  v-else-if="threads[i.item]!.comments.length === 0"
-                  class="text-body-2 editing-text-secondary mb-0"
-                >
-                  {{ t('app.editing.client.feedback.noComments') }}
-                </p>
-                <div v-for="c in threads[i.item]!.comments" :key="c.id" class="cb__comment">
-                  <p class="cb__who">
-                    <span>{{ authorName(c) }}</span>
-                    <span
-                      class="cb__badge"
-                      :class="c.author.kind === 'client' ? 'cb__badge--client' : ''"
-                      >{{
-                        c.author.kind === 'client'
-                          ? t('app.editing.client.feedback.client')
-                          : t('app.editing.client.feedback.agency')
-                      }}</span
-                    >
-                    <span class="text-caption editing-text-secondary">{{
-                      when(c.created_at)
-                    }}</span>
-                  </p>
-                  <p class="cb__pre mb-1">
-                    {{ c.removed ? t('app.editing.client.feedback.removed') : c.body }}
-                  </p>
-                  <div v-for="r in c.replies" :key="r.id" class="cb__reply">
-                    <p class="cb__who">
-                      <span>{{ authorName(r) }}</span>
-                      <span
-                        class="cb__badge"
-                        :class="r.author.kind === 'client' ? 'cb__badge--client' : ''"
-                        >{{
-                          r.author.kind === 'client'
-                            ? t('app.editing.client.feedback.client')
-                            : t('app.editing.client.feedback.agency')
-                        }}</span
-                      >
-                      <span class="text-caption editing-text-secondary">{{
-                        when(r.created_at)
-                      }}</span>
-                    </p>
-                    <p class="cb__pre mb-1">
-                      {{ r.removed ? t('app.editing.client.feedback.removed') : r.body }}
-                    </p>
-                  </div>
-                  <div v-if="!c.removed" class="cb__replybox">
-                    <v-textarea
-                      v-model="replyText[c.id]"
-                      :label="t('app.editing.client.feedback.reply')"
-                      rows="1"
-                      auto-grow
-                      density="compact"
-                      variant="outlined"
-                      hide-details
-                      maxlength="2000"
-                      :data-test="`client-reply-${c.id}`"
-                    />
-                    <v-btn
-                      size="small"
-                      variant="tonal"
-                      class="text-none"
-                      :disabled="(replyText[c.id] ?? '').trim() === ''"
-                      :loading="replyBusy === c.id"
-                      :data-test="`client-reply-send-${c.id}`"
-                      @click="reply(i.item, c)"
-                    >
-                      {{ t('app.editing.client.feedback.replySend') }}
-                    </v-btn>
-                    <p v-if="replyFailure[c.id]" class="text-error text-caption mb-0" role="alert">
-                      {{ replyFailure[c.id] }}
-                    </p>
-                  </div>
-                </div>
               </div>
 
               <v-textarea
@@ -653,6 +572,17 @@ onMounted(async () => {
             @update:model-value="setDownloads"
           />
           <v-btn
+            v-if="batch.state === 'sent'"
+            variant="outlined"
+            block
+            class="text-none mt-3"
+            prepend-icon="mdi-eye-outline"
+            data-test="client-batch-preview"
+            @click="previewOpen = true"
+          >
+            {{ t('app.clientShare.preview.button') }}
+          </v-btn>
+          <v-btn
             v-if="canAct && canSendAgain(batch)"
             color="primary"
             variant="flat"
@@ -686,6 +616,13 @@ onMounted(async () => {
         </div>
       </aside>
     </div>
+
+    <ClientAdPreview
+      v-if="previewOpen"
+      v-model="previewOpen"
+      :agency-id="agencyId() ?? ''"
+      :read="readPreview"
+    />
 
     <v-dialog v-model="confirmWithdraw" max-width="440">
       <v-card data-test="client-batch-withdraw-dialog">
@@ -807,49 +744,51 @@ onMounted(async () => {
   flex-wrap: wrap;
   gap: 4px;
 }
-.cb__thread {
-  margin-top: 8px;
-  padding: 10px;
-  border-radius: 8px;
-  background: rgba(var(--v-theme-on-surface), 0.04);
-}
-.cb__comment + .cb__comment {
-  margin-top: 12px;
-  padding-top: 12px;
-  border-top: 1px solid rgba(var(--v-theme-on-surface), 0.08);
-}
-.cb__reply {
-  margin-left: 16px;
-  padding-left: 10px;
-  border-left: 2px solid rgba(var(--v-theme-on-surface), 0.12);
-}
-.cb__who {
+.cb__steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  align-items: baseline;
-  font-weight: 600;
-  font-size: 13px;
-  margin: 0 0 2px;
+  gap: 8px;
 }
-.cb__badge {
-  font-size: 11px;
+.cb__step {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px 6px 6px;
+  border-radius: 999px;
+  border: 1px solid rgba(var(--v-theme-on-surface), 0.12);
+  font-size: 13px;
+  color: rgb(var(--v-theme-text-tertiary));
+}
+.cb__step-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  font-size: 12px;
   font-weight: 600;
-  padding: 0 6px;
-  border-radius: 4px;
   background: rgba(var(--v-theme-on-surface), 0.08);
 }
-.cb__badge--client {
-  background: rgba(var(--v-theme-info), 0.16);
+.cb__step--done {
+  color: inherit;
 }
-.cb__replybox {
-  display: grid;
-  gap: 6px;
-  margin: 6px 0 0 16px;
-  justify-items: start;
+.cb__step--done .cb__step-dot {
+  color: rgb(var(--v-theme-success));
+  background: rgba(var(--v-theme-success), 0.16);
 }
-.cb__replybox :deep(.v-textarea) {
-  width: 100%;
+.cb__step--now {
+  color: inherit;
+  font-weight: 600;
+  border-color: rgb(var(--v-theme-primary));
+  background: rgba(var(--v-theme-primary), 0.1);
+}
+.cb__step--now:not(.cb__step--done) .cb__step-dot {
+  color: rgb(var(--v-theme-on-primary));
+  background: rgb(var(--v-theme-primary));
 }
 .cb__forward {
   margin-top: 12px;

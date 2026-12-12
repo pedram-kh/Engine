@@ -3629,7 +3629,7 @@
         "title": "Irrevedi r-reklami",
         "back": "Lura għall-editjar tal-mewġ",
         "approvedOf": "Reklami approvati: {approved} minn {total}",
-        "allApproved": "Ir-reklami kollha ta' dan ix-xogħol huma approvati. Il-bgħit lill-klijent jiġi f'aġġornament aktar tard.",
+        "allApproved": "Ir-reklami kollha ta' dan ix-xogħol huma approvati.",
         "ads": "Ir-reklami ta' dan ix-xogħol",
         "adLabel": "Reklam {n} · Hook {code}",
         "noAds": "Dan ix-xogħol għad m'għandux reklami.",
@@ -3761,7 +3761,8 @@
           "note": "Messaġġ (mhux obbligatorju)",
           "noteHint": "Jidher fuq nett tal-lott fil-portal. Qatt ma jintbagħat bl-email.",
           "summary": "Se jintbagħat {count} reklam | Reklami li se jintbagħtu: {count}",
-          "send": "Ibgħat"
+          "send": "Ibgħat",
+          "allHeld": "Kull xogħol approvat diġà jinsab f'lott"
         },
         "rail": {
           "title": "Lottijiet tal-klijent",
@@ -3770,9 +3771,11 @@
           "newer": "{count} reklam għandu verżjoni aktar ġdida | Reklami b’verżjoni aktar ġdida: {count}"
         },
         "status": {
-          "with_client": "Għand il-klijent · bgħit {n}",
-          "feedback": "Feedback riċevut",
-          "sent_to_editor": "Mibgħut lill-editur",
+          "with_client": "Nistennew lill-klijent",
+          "feedback": "Wasal il-feedback: ibagħtu lill-editur",
+          "with_editor": "Għand l-editur",
+          "new_version": "Verżjoni ġdida biex tiġi riveduta",
+          "send_again": "Lest biex jerġa' jintbagħat",
           "approved": "Approvat mill-klijent",
           "withdrawn": "Irtirat"
         },
@@ -3798,7 +3801,8 @@
           "withdraw": "Irtira",
           "withdrawTitle": "Tirtira dan il-lott?",
           "withdrawBody": "Il-marka ma tibqax tara dawn ir-reklami. Tista’ terġa’ tibgħathom f’lott ġdid.",
-          "staffLine": "Admin jew manager biss jista’ jibdel dan il-lott."
+          "staffLine": "Admin jew manager biss jista’ jibdel dan il-lott.",
+          "openAd": "Iftaħ fil-plejer"
         },
         "feedback": {
           "title": "Il-feedback tal-marka",
@@ -3812,13 +3816,9 @@
           "internal": "Konversazzjoni interna",
           "noComments": "M’hemmx kummenti fuq dan ir-reklam.",
           "client": "Klijent",
-          "agency": "Aġenzija",
-          "removed": "Dan il-kumment tneħħa.",
-          "reply": "Wieġeb lill-marka",
-          "replySend": "Wieġeb",
           "editorNote": "Nota għall-editur (mhux obbligatorja)",
           "forward": "Ibgħat lill-editur",
-          "forwardHint": "L-editur jirċievi r-reklami li fuqhom il-marka talbet bidliet, flimkien mal-kummenti. Żid nota jekk trid.",
+          "forwardHint": "L-editur jirċievi r-reklami li fuqhom il-marka talbet bidliet, flimkien mal-kummenti. Żid nota jekk trid. Il-kummenti interni tagħkom fuq dawn ir-reklami jmorru magħhom.",
           "forwardSend": "Ibgħat lill-editur"
         },
         "library": {
@@ -3832,7 +3832,10 @@
           "download": "Niżżel {ad}",
           "label": "{ad} · V{n}",
           "tab": "Librerija tar-reklami",
-          "tabBrand": "Marka"
+          "tabBrand": "Marka",
+          "creator": "Kreatur",
+          "allCreators": "Il-kreaturi kollha",
+          "downloadAll": "Niżżel kollox ({n})"
         },
         "editor": {
           "title": "Mill-klijent"
@@ -3858,6 +3861,33 @@
           "approved": "approvati: {count} | approvati: {count}",
           "changes": "bidliet mitluba: {count} | bidliet mitluba: {count}",
           "comments": "kummenti: {count} | kummenti: {count}"
+        },
+        "steps": {
+          "label": "Fejn wasal dan il-lott",
+          "sent": "Mibgħut",
+          "feedback": "Feedback tal-klijent",
+          "editor": "Editur",
+          "review": "Reviżjoni tal-aġenzija",
+          "again": "Erġa’ ibgħat",
+          "approved": "Approvat"
+        },
+        "inBatch": "Mibgħut lill-klijent f'{batch}",
+        "fromClient": "Bidliet mitluba mill-klijent fuq V{v}, mibgħuta lill-editur minn {name}",
+        "preview": {
+          "banner": "Dak li jara l-klijent qabel jiddeċiedi. Hawn ma jintbagħat u ma jiġi ssejvjat xejn.",
+          "decision": "Id-deċiżjoni tiegħek fuq dan ir-reklam",
+          "approve": "Approva",
+          "changes": "Itlob bidliet",
+          "downloadsOff": "It-tniżżil huwa mitfi għal dawn ir-reklami. Itlob il-fajls lill-aġenzija tiegħek."
+        },
+        "ad": {
+          "back": "Lura għall-lott",
+          "missing": "Din ir-reklama m'għadhiex f'dan il-lott.",
+          "clientSub": "X'kitbet il-marka, u r-risposti tagħkom. Il-marka tara dan.",
+          "internalTitle": "Intern (il-klijent qatt ma jara dan)",
+          "internalOpen": "Ikteb lill-editur hawn. Jirċevih meta xi ħadd jagħfas \"Ibgħat lill-editur\".",
+          "internalClosed": "Tista' tikteb lill-editur hawn sakemm il-bidliet tal-klijent ikunu qed jistennew li jintbagħtu.",
+          "openReview": "Iftaħ ir-reviżjoni tal-aġenzija"
         }
       }
     }

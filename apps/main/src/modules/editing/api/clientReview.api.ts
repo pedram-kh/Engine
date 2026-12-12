@@ -32,10 +32,21 @@ export interface ClientBatchSubmission {
   can_send_to_editor: boolean
 }
 
+/** R.6.5 (F5): what happens next with a batch, decided by the server (`ClientAdBatchProgress::forAgency`). */
+export type ClientBatchStatus =
+  | 'with_client'
+  | 'feedback'
+  | 'with_editor'
+  | 'new_version'
+  | 'send_again'
+  | 'approved'
+  | 'withdrawn'
+
 export interface ClientBatchRow {
   id: string
   name: string
   state: 'sent' | 'withdrawn'
+  status: ClientBatchStatus
   downloads_enabled: boolean
   note: string | null
   send_count: number
@@ -48,6 +59,16 @@ export interface ClientBatchRow {
   job_count: number
 }
 
+/** A version as the player needs it (R.6.2). */
+export interface ClientAdVersion {
+  id: string
+  number: number
+  duration_ms: number | null
+  width: number | null
+  height: number | null
+  container: string | null
+}
+
 export interface ClientBatchItem {
   id: string
   label: string
@@ -55,8 +76,10 @@ export interface ClientBatchItem {
   job: string | null
   ad: string | null
   creator: { name: string | null }
-  sent_version: { id: string; number: number } | null
-  current_version: { id: string; number: number } | null
+  sent_version: ClientAdVersion | null
+  current_version: ClientAdVersion | null
+  /** R.6.2: the client's changes on this ad wait for "Send to editor", so the team may write to the editor on the sent version now. */
+  internal_open: boolean
   newer_version: boolean
   thumbnail_url: string | null
   in_sending: boolean
@@ -85,6 +108,8 @@ export interface ClientFeedbackItem {
   ad: string | null
   creator: { name: string | null }
   version_number: number | null
+  /** The cut the client judged in this sending. */
+  sent_version: ClientAdVersion | null
   decision: ClientDecision | null
   note: string | null
   by: { name: string } | null
@@ -100,9 +125,10 @@ export interface ClientFeedback {
   submissions: ClientFeedbackSubmission[]
 }
 
+/** `name` is null once the person is gone (a deleted client contact, a former team member). */
 export type ClientCommentAuthor =
-  | { kind: 'client'; name: string }
-  | { kind: 'agency'; id: string; name: string }
+  | { kind: 'client'; name: string | null }
+  | { kind: 'agency'; id: string | null; name: string | null }
 
 export interface ClientCommentReply {
   id: string
@@ -122,8 +148,9 @@ export interface ClientComment extends ClientCommentReply {
 export interface ClientLibraryItem {
   id: string
   label: string
-  wave: { id?: string; name: string }
-  creator: { name: string | null }
+  wave: { id: string; name: string }
+  /** `id`: the creator's place in the wave (the folder), so two creators of one name stay apart. */
+  creator: { id: string; name: string | null }
   version: { number: number; duration_ms: number | null }
   thumbnail_url: string | null
   approved_in: { batch: { id: string; name: string } }
@@ -133,6 +160,57 @@ export interface ClientLibraryItem {
 export interface ClientLibrary {
   brand: { id: string; name: string }
   items: ClientLibraryItem[]
+}
+
+/**
+ * R.6.9 (F9) "Preview as client": the portal's own payload (the same builders on the server), without the brand's unsent decisions.
+ * `play` names, per card, the version the agency's own play route is asked for.
+ */
+export interface ClientPreviewCard {
+  id: string
+  label: string
+  version: { number: number | null; duration_ms: number | null }
+  thumbnail_url: string | null
+  details: {
+    duration_ms: number | null
+    width: number | null
+    height: number | null
+    container: string | null
+  }
+  script: {
+    languages: string[]
+    hook: {
+      letter: string | null
+      texts: Partial<Record<'audio' | 'overlay', Record<string, string | null> | []>>
+    } | null
+    lines: Array<{ texts: Record<string, string | null> | [] }>
+  } | null
+}
+
+export interface ClientPreview {
+  preview: {
+    batch: {
+      name: string
+      note: string | null
+      downloads_enabled: boolean
+      wave: { name: string | null }
+      from: { name: string | null }
+    }
+    creators: Array<{
+      id: string
+      name: string | null
+      market: { code: string; name: string } | null
+      items: ClientPreviewCard[]
+    }>
+  }
+  play: Record<string, string>
+}
+
+export interface ClientBatchDraft {
+  name: string
+  jobs: string[]
+  downloads_enabled: boolean
+  note: string | null
 }
 
 export interface SignedLink {
@@ -154,11 +232,23 @@ export const clientReviewApi = {
     return data(http.get<Data<ClientBatchList>>(`${base(agencyId)}/waves/${waveId}/client-batches`))
   },
 
-  send(
-    agencyId: string,
-    waveId: string,
-    body: { name: string; jobs: string[]; downloads_enabled: boolean; note: string | null },
-  ): Promise<ClientBatch> {
+  preview(agencyId: string, batchId: string): Promise<ClientPreview> {
+    return data(
+      http.get<Data<ClientPreview>>(`${base(agencyId)}/client-batches/${batchId}/preview`),
+    )
+  },
+
+  /** Before sending: the creators ticked in the Send dialog, as the brand would get them. Writes nothing. */
+  previewNew(agencyId: string, waveId: string, body: ClientBatchDraft): Promise<ClientPreview> {
+    return data(
+      http.post<Data<ClientPreview>>(
+        `${base(agencyId)}/waves/${waveId}/client-batches/preview`,
+        body,
+      ),
+    )
+  },
+
+  send(agencyId: string, waveId: string, body: ClientBatchDraft): Promise<ClientBatch> {
     return data(
       http.post<Data<ClientBatch>>(`${base(agencyId)}/waves/${waveId}/client-batches`, body),
     )

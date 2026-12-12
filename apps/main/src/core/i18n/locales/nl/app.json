@@ -3629,7 +3629,7 @@
         "title": "Ads beoordelen",
         "back": "Terug naar de bewerking van de wave",
         "approvedOf": "Goedgekeurde ads: {approved} van {total}",
-        "allApproved": "Alle ads van deze opdracht zijn goedgekeurd. Versturen naar de klant komt in een latere update.",
+        "allApproved": "Alle ads van deze opdracht zijn goedgekeurd.",
         "ads": "Ads van deze opdracht",
         "adLabel": "Ad {n} · Hook {code}",
         "noAds": "Deze opdracht heeft nog geen ads.",
@@ -3761,7 +3761,8 @@
           "note": "Bericht (optioneel)",
           "noteHint": "Bovenaan de batch in het portaal getoond. Nooit per e-mail verstuurd.",
           "summary": "{count} ad wordt verstuurd | {count} ads worden verstuurd",
-          "send": "Versturen"
+          "send": "Versturen",
+          "allHeld": "Elke goedgekeurde opdracht zit al in een batch"
         },
         "rail": {
           "title": "Klantbatches",
@@ -3770,9 +3771,11 @@
           "newer": "{count} ad heeft een nieuwere versie | {count} ads hebben een nieuwere versie"
         },
         "status": {
-          "with_client": "Bij de klant · zending {n}",
-          "feedback": "Feedback ontvangen",
-          "sent_to_editor": "Naar editor gestuurd",
+          "with_client": "Wacht op de klant",
+          "feedback": "Feedback ontvangen: stuur naar de editor",
+          "with_editor": "Bij de editor",
+          "new_version": "Nieuwe versie om te beoordelen",
+          "send_again": "Klaar om opnieuw te versturen",
           "approved": "Goedgekeurd door de klant",
           "withdrawn": "Ingetrokken"
         },
@@ -3798,7 +3801,8 @@
           "withdraw": "Intrekken",
           "withdrawTitle": "Deze batch intrekken?",
           "withdrawBody": "Het merk ziet deze ads dan niet meer. Je kunt ze opnieuw versturen in een nieuwe batch.",
-          "staffLine": "Alleen een admin of manager kan deze batch wijzigen."
+          "staffLine": "Alleen een admin of manager kan deze batch wijzigen.",
+          "openAd": "Openen in de speler"
         },
         "feedback": {
           "title": "Feedback van het merk",
@@ -3812,13 +3816,9 @@
           "internal": "Intern gesprek",
           "noComments": "Geen opmerkingen bij deze ad.",
           "client": "Klant",
-          "agency": "Bureau",
-          "removed": "Deze opmerking is verwijderd.",
-          "reply": "Antwoord aan het merk",
-          "replySend": "Antwoorden",
           "editorNote": "Notitie voor de editor (optioneel)",
           "forward": "Naar editor sturen",
-          "forwardHint": "De editor krijgt de ads waarop het merk wijzigingen vroeg, met hun opmerkingen. Voeg desgewenst een notitie toe.",
+          "forwardHint": "De editor krijgt de ads waarop het merk wijzigingen vroeg, met hun opmerkingen. Voeg desgewenst een notitie toe. Jullie interne opmerkingen bij deze ads gaan mee.",
           "forwardSend": "Naar editor sturen"
         },
         "library": {
@@ -3832,7 +3832,10 @@
           "download": "{ad} downloaden",
           "label": "{ad} · V{n}",
           "tab": "Adbibliotheek",
-          "tabBrand": "Merk"
+          "tabBrand": "Merk",
+          "creator": "Creator",
+          "allCreators": "Alle creators",
+          "downloadAll": "Alles downloaden ({n})"
         },
         "editor": {
           "title": "Van de klant"
@@ -3858,6 +3861,33 @@
           "approved": "{count} goedgekeurd | {count} goedgekeurd",
           "changes": "{count} wijziging gevraagd | {count} wijzigingen gevraagd",
           "comments": "{count} opmerking | {count} opmerkingen"
+        },
+        "steps": {
+          "label": "Waar deze batch staat",
+          "sent": "Verstuurd",
+          "feedback": "Feedback van de klant",
+          "editor": "Editor",
+          "review": "Beoordeling door het bureau",
+          "again": "Opnieuw versturen",
+          "approved": "Goedgekeurd"
+        },
+        "inBatch": "Naar de klant gestuurd in {batch}",
+        "fromClient": "Wijzigingen op V{v} gevraagd door de klant, naar de editor gestuurd door {name}",
+        "preview": {
+          "banner": "Dit ziet de klant voordat die beslist. Hier wordt niets verstuurd of opgeslagen.",
+          "decision": "Jouw besluit over deze advertentie",
+          "approve": "Goedkeuren",
+          "changes": "Wijzigingen vragen",
+          "downloadsOff": "Downloads staan uit voor deze ads. Vraag je bureau om de bestanden."
+        },
+        "ad": {
+          "back": "Terug naar de batch",
+          "missing": "Deze ad zit niet meer in deze batch.",
+          "clientSub": "Wat het merk schreef, en jullie antwoorden. Het merk ziet dit.",
+          "internalTitle": "Intern (de klant ziet dit nooit)",
+          "internalOpen": "Schrijf hier aan de editor. Die krijgt het zodra iemand op \"Naar editor sturen\" klikt.",
+          "internalClosed": "Je kunt hier aan de editor schrijven zolang de wijzigingen van de klant wachten op versturen.",
+          "openReview": "Open de beoordeling van het bureau"
         }
       }
     }

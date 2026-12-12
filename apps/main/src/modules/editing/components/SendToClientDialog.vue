@@ -2,11 +2,14 @@
 /**
  * PL-8 Stage 2 Session B (2a) — "Send to client" on the wave's Deliverables page (frame 07, `209:9858`, without the parts the plan
  * leaves out: the reviewers list and its e-mails (R1: the brand's portal people are the reviewers), the link settings other than
- * downloads, the expiry, the copy link and "Preview as client"). A batch name, the creators whose ads are all approved (a creator
+ * downloads, the expiry and the copy link). A batch name, the creators whose ads are all approved (a creator
  * already with the client in another live batch is shown disabled with that batch's name), "Allow downloads of approved ads" (on)
  * and the optional message (RQ4: shown at the top of the batch in the portal, never in a mail).
  *
  * Admin and manager send; staff see the button disabled with a line (the API refuses them anyway: 404).
+ *
+ * Walk rulings of 2026-12-12: "Preview as client" once a creator is ticked (R.6.9; nothing is sent or saved by it); and when every
+ * approved job is already in a batch the button is disabled with that line, instead of a dialog that cannot send (R.6.5 d).
  */
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
@@ -15,15 +18,18 @@ import type { EditingDeliverables } from '@catalyst/api-client'
 import {
   clientReviewApi,
   type ClientBatch,
-  type ClientBatchRow,
+  type ClientBatchDraft,
+  type ClientPreview,
 } from '@/modules/editing/api/clientReview.api'
+import ClientAdPreview from '@/modules/editing/components/ClientAdPreview.vue'
 import { editingErrorKey } from '@/modules/editing/editingErrors'
 
 const props = defineProps<{
   agencyId: string
   waveId: string
   data: EditingDeliverables
-  batches: ClientBatchRow[]
+  /** job id → the name of the live batch that already holds it; null while that is not known yet. */
+  heldBy: Record<string, string> | null
   canSend: boolean
 }>()
 const emit = defineEmits<{ sent: [batch: ClientBatch] }>()
@@ -37,9 +43,8 @@ const downloads = ref(true)
 const note = ref('')
 const sending = ref(false)
 const failure = ref<string | null>(null)
-/** job id → the name of the live batch that already holds it (read when the dialog opens). */
-const heldBy = ref<Record<string, string>>({})
-const loadingHeld = ref(false)
+const previewOpen = ref(false)
+const held = computed<Record<string, string>>(() => props.heldBy ?? {})
 
 interface Choice {
   id: string
@@ -64,8 +69,10 @@ const choices = computed<Choice[]>(() =>
     }),
   ),
 )
-const ready = computed(() =>
-  choices.value.filter((c) => c.ready && heldBy.value[c.id] === undefined),
+const ready = computed(() => choices.value.filter((c) => c.ready && held.value[c.id] === undefined))
+/** R.6.5 d: there are approved jobs, and every one of them is in a batch. */
+const allHeld = computed(
+  () => props.heldBy !== null && ready.value.length === 0 && choices.value.some((c) => c.ready),
 )
 const adCount = computed(() =>
   choices.value.filter((c) => picked.value.includes(c.id)).reduce((n, c) => n + c.ads, 0),
@@ -74,48 +81,39 @@ const canSubmit = computed(
   () => name.value.trim() !== '' && picked.value.length > 0 && !sending.value,
 )
 
-async function readHeld(): Promise<void> {
-  const live = props.batches.filter((b) => b.state === 'sent')
-  if (live.length === 0) {
-    heldBy.value = {}
-    return
-  }
-  loadingHeld.value = true
-  try {
-    const out: Record<string, string> = {}
-    for (const b of live) {
-      const full = await clientReviewApi.batch(props.agencyId, b.id)
-      for (const i of full.items) if (i.job !== null) out[i.job] = b.name
-    }
-    heldBy.value = out
-  } catch {
-    heldBy.value = {}
-  } finally {
-    loadingHeld.value = false
-  }
-}
-
-watch(open, async (v) => {
+watch(open, (v) => {
   if (!v) return
   failure.value = null
   name.value = ''
   note.value = ''
   downloads.value = true
-  await readHeld()
   picked.value = ready.value.map((c) => c.id)
 })
+
+// Opened before the batches were read: what turns out to be in a batch is unticked.
+watch(held, (h) => {
+  picked.value = picked.value.filter((id) => h[id] === undefined)
+})
+
+function draft(): ClientBatchDraft {
+  return {
+    name: name.value.trim(),
+    jobs: picked.value,
+    downloads_enabled: downloads.value,
+    note: note.value.trim() === '' ? null : note.value,
+  }
+}
+
+function readPreview(): Promise<ClientPreview> {
+  return clientReviewApi.previewNew(props.agencyId, props.waveId, draft())
+}
 
 async function send(): Promise<void> {
   if (!canSubmit.value) return
   sending.value = true
   failure.value = null
   try {
-    const batch = await clientReviewApi.send(props.agencyId, props.waveId, {
-      name: name.value.trim(),
-      jobs: picked.value,
-      downloads_enabled: downloads.value,
-      note: note.value.trim() === '' ? null : note.value,
-    })
+    const batch = await clientReviewApi.send(props.agencyId, props.waveId, draft())
     open.value = false
     emit('sent', batch)
   } catch (e) {
@@ -134,7 +132,7 @@ async function send(): Promise<void> {
       class="text-none"
       block
       prepend-icon="mdi-send-outline"
-      :disabled="!canSend"
+      :disabled="!canSend || allHeld"
       data-test="send-to-client-open"
       @click="open = true"
     >
@@ -146,6 +144,13 @@ async function send(): Promise<void> {
       data-test="send-to-client-staff"
     >
       {{ t('app.editing.client.send.staffLine') }}
+    </p>
+    <p
+      v-else-if="allHeld"
+      class="text-caption editing-text-secondary mt-1 mb-0"
+      data-test="send-to-client-all-held"
+    >
+      {{ t('app.editing.client.send.allHeld') }}
     </p>
 
     <v-dialog v-model="open" max-width="560" scrollable>
@@ -168,9 +173,8 @@ async function send(): Promise<void> {
           />
 
           <p class="stc__label">{{ t('app.editing.client.send.creators') }}</p>
-          <v-skeleton-loader v-if="loadingHeld" type="list-item@2" />
           <p
-            v-else-if="choices.length === 0"
+            v-if="choices.length === 0"
             class="text-body-2 editing-text-secondary"
             data-test="send-to-client-none"
           >
@@ -181,7 +185,7 @@ async function send(): Promise<void> {
               <v-checkbox
                 v-model="picked"
                 :value="c.id"
-                :disabled="!c.ready || heldBy[c.id] !== undefined"
+                :disabled="!c.ready || held[c.id] !== undefined"
                 density="compact"
                 hide-details
               >
@@ -196,11 +200,11 @@ async function send(): Promise<void> {
                 </template>
               </v-checkbox>
               <p
-                v-if="heldBy[c.id] !== undefined"
+                v-if="held[c.id] !== undefined"
                 class="stc__why text-caption editing-text-secondary"
                 :data-test="`send-to-client-held-${c.id}`"
               >
-                {{ t('app.editing.client.send.inBatch', { batch: heldBy[c.id] }) }}
+                {{ t('app.editing.client.send.inBatch', { batch: held[c.id] }) }}
               </p>
               <p v-else-if="!c.ready" class="stc__why text-caption editing-text-secondary">
                 {{ t('app.editing.client.send.notApproved') }}
@@ -246,6 +250,15 @@ async function send(): Promise<void> {
             t('app.editing.client.send.summary', { count: adCount }, adCount)
           }}</span>
           <v-spacer />
+          <v-btn
+            variant="text"
+            class="text-none"
+            prepend-icon="mdi-eye-outline"
+            :disabled="picked.length === 0"
+            data-test="send-to-client-preview"
+            @click="previewOpen = true"
+            >{{ t('app.clientShare.preview.button') }}</v-btn
+          >
           <v-btn variant="text" class="text-none" @click="open = false">{{
             t('app.editing.client.cancel')
           }}</v-btn>
@@ -263,6 +276,12 @@ async function send(): Promise<void> {
         </v-card-actions>
       </v-card>
     </v-dialog>
+    <ClientAdPreview
+      v-if="previewOpen"
+      v-model="previewOpen"
+      :agency-id="agencyId"
+      :read="readPreview"
+    />
   </div>
 </template>
 

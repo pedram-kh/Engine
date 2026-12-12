@@ -3629,7 +3629,7 @@
         "title": "Revoir les publicités",
         "back": "Retour au montage de la vague",
         "approvedOf": "Pubs approuvées : {approved} sur {total}",
-        "allApproved": "Toutes les publicités de cette mission sont approuvées. L'envoi au client arrive dans une prochaine mise à jour.",
+        "allApproved": "Toutes les publicités de cette mission sont approuvées.",
         "ads": "Publicités de cette mission",
         "adLabel": "Publicité {n} · Accroche {code}",
         "noAds": "Cette mission n'a pas encore de publicités.",
@@ -3761,7 +3761,8 @@
           "note": "Message (facultatif)",
           "noteHint": "Affiché en haut du lot dans le portail. Jamais envoyé par e-mail.",
           "summary": "{count} pub sera envoyée | {count} pubs seront envoyées",
-          "send": "Envoyer"
+          "send": "Envoyer",
+          "allHeld": "Chaque mission approuvée est déjà dans un lot"
         },
         "rail": {
           "title": "Lots client",
@@ -3770,9 +3771,11 @@
           "newer": "{count} pub a une version plus récente | {count} pubs ont une version plus récente"
         },
         "status": {
-          "with_client": "Chez le client · envoi {n}",
-          "feedback": "Retour reçu",
-          "sent_to_editor": "Envoyé au monteur",
+          "with_client": "En attente du client",
+          "feedback": "Retours reçus : à envoyer au monteur",
+          "with_editor": "Chez le monteur",
+          "new_version": "Nouvelle version à vérifier",
+          "send_again": "Prêt à renvoyer",
           "approved": "Approuvé par le client",
           "withdrawn": "Retiré"
         },
@@ -3798,7 +3801,8 @@
           "withdraw": "Retirer",
           "withdrawTitle": "Retirer ce lot ?",
           "withdrawBody": "La marque ne verra plus ces pubs. Vous pourrez les renvoyer dans un nouveau lot.",
-          "staffLine": "Seul un admin ou un manager peut modifier ce lot."
+          "staffLine": "Seul un admin ou un manager peut modifier ce lot.",
+          "openAd": "Ouvrir dans le lecteur"
         },
         "feedback": {
           "title": "Retour de la marque",
@@ -3812,13 +3816,9 @@
           "internal": "Conversation interne",
           "noComments": "Aucun commentaire sur cette pub.",
           "client": "Client",
-          "agency": "Agence",
-          "removed": "Ce commentaire a été supprimé.",
-          "reply": "Répondre à la marque",
-          "replySend": "Répondre",
           "editorNote": "Note pour le monteur (facultatif)",
           "forward": "Envoyer au monteur",
-          "forwardHint": "Le monteur reçoit les pubs sur lesquelles la marque demande des modifications, avec ses commentaires. Ajoutez une note si vous le souhaitez.",
+          "forwardHint": "Le monteur reçoit les pubs sur lesquelles la marque demande des modifications, avec ses commentaires. Ajoutez une note si vous le souhaitez. Vos commentaires internes sur ces pubs partent avec elles.",
           "forwardSend": "Envoyer au monteur"
         },
         "library": {
@@ -3832,7 +3832,10 @@
           "download": "Télécharger {ad}",
           "label": "{ad} · V{n}",
           "tab": "Bibliothèque de pubs",
-          "tabBrand": "Marque"
+          "tabBrand": "Marque",
+          "creator": "Créateur",
+          "allCreators": "Tous les créateurs",
+          "downloadAll": "Tout télécharger ({n})"
         },
         "editor": {
           "title": "Du client"
@@ -3858,6 +3861,33 @@
           "approved": "{count} approuvée | {count} approuvées",
           "changes": "{count} modification demandée | {count} modifications demandées",
           "comments": "{count} commentaire | {count} commentaires"
+        },
+        "steps": {
+          "label": "Où en est ce lot",
+          "sent": "Envoyé",
+          "feedback": "Retours du client",
+          "editor": "Monteur",
+          "review": "Vérification de l’agence",
+          "again": "Envoyer à nouveau",
+          "approved": "Approuvée"
+        },
+        "inBatch": "Envoyé au client dans {batch}",
+        "fromClient": "Modifications demandées par le client sur V{v}, envoyées au monteur par {name}",
+        "preview": {
+          "banner": "Ce que le client voit avant de décider. Rien n’est envoyé ni enregistré ici.",
+          "decision": "Votre décision sur cette publicité",
+          "approve": "Approuver",
+          "changes": "Demander des modifications",
+          "downloadsOff": "Les téléchargements sont désactivés pour ces pubs. Demandez les fichiers à votre agence."
+        },
+        "ad": {
+          "back": "Retour au lot",
+          "missing": "Cette pub n’est plus dans ce lot.",
+          "clientSub": "Ce que la marque a écrit, et vos réponses. La marque le voit.",
+          "internalTitle": "Interne (le client ne voit jamais ceci)",
+          "internalOpen": "Écrivez au monteur ici. Il le reçoit quand quelqu’un clique sur « Envoyer au monteur ».",
+          "internalClosed": "Vous pouvez écrire au monteur ici tant que les modifications du client attendent d’être envoyées.",
+          "openReview": "Ouvrir la vérification de l’agence"
         }
       }
     }

@@ -3629,7 +3629,7 @@
         "title": "Granska annonser",
         "back": "Tillbaka till vågens redigering",
         "approvedOf": "Godkända annonser: {approved} av {total}",
-        "allApproved": "Alla annonser i det här jobbet är godkända. Att skicka till kunden kommer i en senare uppdatering.",
+        "allApproved": "Alla annonser i det här jobbet är godkända.",
         "ads": "Annonser i det här jobbet",
         "adLabel": "Annons {n} · Hook {code}",
         "noAds": "Det här jobbet har inga annonser än.",
@@ -3761,7 +3761,8 @@
           "note": "Meddelande (valfritt)",
           "noteHint": "Visas överst i paketet i portalen. Skickas aldrig via e-post.",
           "summary": "{count} annons skickas | {count} annonser skickas",
-          "send": "Skicka"
+          "send": "Skicka",
+          "allHeld": "Alla godkända jobb finns redan i ett paket"
         },
         "rail": {
           "title": "Kundpaket",
@@ -3770,9 +3771,11 @@
           "newer": "{count} annons har en nyare version | {count} annonser har en nyare version"
         },
         "status": {
-          "with_client": "Hos kunden · utskick {n}",
-          "feedback": "Feedback mottagen",
-          "sent_to_editor": "Skickad till redigeraren",
+          "with_client": "Väntar på kunden",
+          "feedback": "Feedback mottagen: skicka till klipparen",
+          "with_editor": "Hos klipparen",
+          "new_version": "Ny version att granska",
+          "send_again": "Redo att skickas igen",
           "approved": "Godkänd av kunden",
           "withdrawn": "Återkallad"
         },
@@ -3798,7 +3801,8 @@
           "withdraw": "Återkalla",
           "withdrawTitle": "Återkalla det här paketet?",
           "withdrawBody": "Varumärket ser inte längre annonserna. Du kan skicka dem igen i ett nytt paket.",
-          "staffLine": "Bara en admin eller manager kan ändra det här paketet."
+          "staffLine": "Bara en admin eller manager kan ändra det här paketet.",
+          "openAd": "Öppna i spelaren"
         },
         "feedback": {
           "title": "Varumärkets feedback",
@@ -3812,13 +3816,9 @@
           "internal": "Internt samtal",
           "noComments": "Inga kommentarer på den här annonsen.",
           "client": "Kund",
-          "agency": "Byrå",
-          "removed": "Kommentaren har tagits bort.",
-          "reply": "Svara varumärket",
-          "replySend": "Svara",
           "editorNote": "Anteckning till redigeraren (valfri)",
           "forward": "Skicka till redigeraren",
-          "forwardHint": "Redigeraren får annonserna som varumärket begärde ändringar på, med deras kommentarer. Lägg till en anteckning om du vill.",
+          "forwardHint": "Redigeraren får annonserna som varumärket begärde ändringar på, med deras kommentarer. Lägg till en anteckning om du vill. Era interna kommentarer om annonserna följer med.",
           "forwardSend": "Skicka till redigeraren"
         },
         "library": {
@@ -3832,7 +3832,10 @@
           "download": "Ladda ned {ad}",
           "label": "{ad} · V{n}",
           "tab": "Annonsbibliotek",
-          "tabBrand": "Varumärke"
+          "tabBrand": "Varumärke",
+          "creator": "Kreatör",
+          "allCreators": "Alla kreatörer",
+          "downloadAll": "Ladda ner alla ({n})"
         },
         "editor": {
           "title": "Från kunden"
@@ -3858,6 +3861,33 @@
           "approved": "{count} godkänd | {count} godkända",
           "changes": "{count} ändring begärd | {count} ändringar begärda",
           "comments": "{count} kommentar | {count} kommentarer"
+        },
+        "steps": {
+          "label": "Var det här paketet är",
+          "sent": "Skickat",
+          "feedback": "Kundens feedback",
+          "editor": "Redigerare",
+          "review": "Byråns granskning",
+          "again": "Skicka igen",
+          "approved": "Godkänd"
+        },
+        "inBatch": "Skickat till kunden i {batch}",
+        "fromClient": "Ändringar på V{v} begärda av kunden, skickade till klipparen av {name}",
+        "preview": {
+          "banner": "Det här ser kunden innan de bestämmer sig. Inget skickas eller sparas här.",
+          "decision": "Ditt beslut om den här annonsen",
+          "approve": "Godkänn",
+          "changes": "Begär ändringar",
+          "downloadsOff": "Nedladdning är avstängd för de här annonserna. Be din byrå om filerna."
+        },
+        "ad": {
+          "back": "Tillbaka till paketet",
+          "missing": "Den här annonsen finns inte längre i paketet.",
+          "clientSub": "Vad varumärket skrev, och era svar. Varumärket ser detta.",
+          "internalTitle": "Internt (kunden ser aldrig detta)",
+          "internalOpen": "Skriv till klipparen här. Det skickas när någon trycker på ”Skicka till redigeraren”.",
+          "internalClosed": "Ni kan skriva till klipparen här medan kundens ändringar väntar på att skickas.",
+          "openReview": "Öppna byråns granskning"
         }
       }
     }

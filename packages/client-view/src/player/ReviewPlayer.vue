@@ -56,6 +56,11 @@ const props = withDefaults(
      * offers no Download where the file cannot play, and says to try another browser or ask the agency. Unset means true (as before).
      */
     canDownload?: boolean
+    /**
+     * PL-8 walk ruling R.6.2 (F2, F3): true where the client's comments stand beside the agency's own (the agency's and the editor's
+     * pages): the markers of a comment whose `author_kind` is `client` get their own colour. Unset (the portal), no marker changes.
+     */
+    markClient?: boolean
   }>(),
   // An absent boolean prop is `false` in Vue: say "true" here so the agency app (which never passes it) keeps its Download.
   { canDownload: true, ghost: null },
@@ -101,6 +106,14 @@ const picture = computed(() => {
 
 const liveComments = computed(() => props.comments.filter((c) => !c.removed))
 
+/** With `markClient`, a client marker also says whose it is ("Client" for the editor), so the colour is never the only sign. */
+function markerLabel(c: EditingComment): string {
+  const at = t('cv.player.player.marker', { time: formatTimecode(c.at_ms) })
+  return props.markClient && c.author_kind === 'client' && c.author?.name
+    ? `${c.author.name} · ${at}`
+    : at
+}
+
 const shownShapes = computed<EditingDrawingShape[]>(() => {
   if (props.drawMode) return [...props.draft]
   const out: EditingDrawingShape[] = []
@@ -124,6 +137,7 @@ async function load(): Promise<void> {
   intrinsic.value = { w: 0, h: 0 }
   durationFromFile.value = null
   pendingMs = null
+  pendingPlay = false
   nowMs.value = 0
   paused.value = true
   emit('time', 0)
@@ -157,6 +171,10 @@ function onMeta(): void {
     nowMs.value = pendingMs
     emit('time', pendingMs)
     pendingMs = null
+  }
+  if (pendingPlay) {
+    pendingPlay = false
+    void el.play().catch(() => undefined)
   }
 }
 
@@ -192,6 +210,15 @@ function toggle(): void {
 /** Pause and go to `ms` (a comment's moment, a step, the scrub bar). */
 /** A seek asked for before the file's metadata is in (a comment clicked while the video is still loading): applied in `onMeta`. */
 let pendingMs: number | null = null
+/** R.6.6 (F6): a play asked for while the version's link or metadata is still on its way: started in `onMeta`. */
+let pendingPlay = false
+
+/** Play the version shown (a play button elsewhere on the page), as soon as it can. */
+function play(): void {
+  const el = video.value
+  if (el === null || el.readyState < 1) pendingPlay = true
+  else void el.play().catch(() => undefined)
+}
 
 function seek(ms: number): void {
   const el = video.value
@@ -282,7 +309,7 @@ watch(
   },
 )
 
-defineExpose({ seek, pause, nowMs, paused })
+defineExpose({ seek, pause, play, nowMs, paused })
 </script>
 
 <template>
@@ -375,9 +402,13 @@ defineExpose({ seek, pause, nowMs, paused })
           :key="c.id"
           type="button"
           class="review-player__marker"
-          :class="{ 'review-player__marker--done': c.done }"
+          :class="{
+            'review-player__marker--done': c.done,
+            'review-player__marker--client': markClient && c.author_kind === 'client',
+          }"
           :style="{ left: `${markerPercent(c.at_ms, durationMs)}%` }"
-          :aria-label="t('cv.player.player.marker', { time: formatTimecode(c.at_ms) })"
+          :aria-label="markerLabel(c)"
+          :title="markClient && c.author_kind === 'client' ? markerLabel(c) : undefined"
           :data-test="`review-marker-${c.id}`"
           @click="emit('jump', c)"
         >
@@ -554,6 +585,10 @@ defineExpose({ seek, pause, nowMs, paused })
   height: 14px;
   border-radius: 2px;
   background: rgb(var(--v-theme-info));
+}
+.review-player__marker--client .review-player__marker-chip,
+.review-player__marker--client .review-player__marker-tick {
+  background: rgb(var(--v-theme-warning));
 }
 .review-player__marker--done .review-player__marker-chip,
 .review-player__marker--done .review-player__marker-tick {

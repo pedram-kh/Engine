@@ -3629,7 +3629,7 @@
         "title": "Ads prüfen",
         "back": "Zurück zum Schnitt der Welle",
         "approvedOf": "Freigegebene Ads: {approved} von {total}",
-        "allApproved": "Alle Ads dieses Auftrags sind freigegeben. Das Senden an den Kunden kommt in einem späteren Update.",
+        "allApproved": "Alle Ads dieses Auftrags sind freigegeben.",
         "ads": "Ads dieses Auftrags",
         "adLabel": "Ad {n} · Hook {code}",
         "noAds": "Dieser Auftrag hat noch keine Ads.",
@@ -3761,7 +3761,8 @@
           "note": "Nachricht (optional)",
           "noteHint": "Wird oben im Paket im Portal angezeigt. Nie per E-Mail gesendet.",
           "summary": "{count} Ad wird gesendet | {count} Ads werden gesendet",
-          "send": "Senden"
+          "send": "Senden",
+          "allHeld": "Jeder freigegebene Auftrag ist bereits in einem Paket"
         },
         "rail": {
           "title": "Kundenpakete",
@@ -3770,9 +3771,11 @@
           "newer": "{count} Ad hat eine neuere Version | {count} Ads haben eine neuere Version"
         },
         "status": {
-          "with_client": "Beim Kunden · Sendung {n}",
-          "feedback": "Feedback erhalten",
-          "sent_to_editor": "An Cutter gesendet",
+          "with_client": "Wartet auf den Kunden",
+          "feedback": "Feedback erhalten: an den Cutter senden",
+          "with_editor": "Beim Cutter",
+          "new_version": "Neue Version zu prüfen",
+          "send_again": "Bereit zum erneuten Senden",
           "approved": "Vom Kunden freigegeben",
           "withdrawn": "Zurückgezogen"
         },
@@ -3798,7 +3801,8 @@
           "withdraw": "Zurückziehen",
           "withdrawTitle": "Dieses Paket zurückziehen?",
           "withdrawBody": "Die Marke sieht diese Ads dann nicht mehr. Du kannst sie in einem neuen Paket erneut senden.",
-          "staffLine": "Nur ein Admin oder Manager kann dieses Paket ändern."
+          "staffLine": "Nur ein Admin oder Manager kann dieses Paket ändern.",
+          "openAd": "Im Player öffnen"
         },
         "feedback": {
           "title": "Feedback der Marke",
@@ -3812,13 +3816,9 @@
           "internal": "Internes Gespräch",
           "noComments": "Keine Kommentare zu dieser Ad.",
           "client": "Kunde",
-          "agency": "Agentur",
-          "removed": "Dieser Kommentar wurde entfernt.",
-          "reply": "Der Marke antworten",
-          "replySend": "Antworten",
           "editorNote": "Notiz für den Cutter (optional)",
           "forward": "An Cutter senden",
-          "forwardHint": "Der Cutter erhält die Ads, zu denen die Marke Änderungen wünscht, mit ihren Kommentaren. Füge bei Bedarf eine Notiz hinzu.",
+          "forwardHint": "Der Cutter erhält die Ads, zu denen die Marke Änderungen wünscht, mit ihren Kommentaren. Füge bei Bedarf eine Notiz hinzu. Eure internen Kommentare zu diesen Ads gehen mit.",
           "forwardSend": "An Cutter senden"
         },
         "library": {
@@ -3832,7 +3832,10 @@
           "download": "{ad} herunterladen",
           "label": "{ad} · V{n}",
           "tab": "Ad-Bibliothek",
-          "tabBrand": "Marke"
+          "tabBrand": "Marke",
+          "creator": "Creator",
+          "allCreators": "Alle Creators",
+          "downloadAll": "Alle herunterladen ({n})"
         },
         "editor": {
           "title": "Vom Kunden"
@@ -3858,6 +3861,33 @@
           "approved": "{count} freigegeben | {count} freigegeben",
           "changes": "{count} Änderung gewünscht | {count} Änderungen gewünscht",
           "comments": "{count} Kommentar | {count} Kommentare"
+        },
+        "steps": {
+          "label": "Wo dieses Paket steht",
+          "sent": "Gesendet",
+          "feedback": "Kundenfeedback",
+          "editor": "Editor",
+          "review": "Prüfung der Agentur",
+          "again": "Erneut senden",
+          "approved": "Freigegeben"
+        },
+        "inBatch": "An den Kunden gesendet in {batch}",
+        "fromClient": "Änderungen zu V{v} vom Kunden gewünscht, an den Cutter gesendet von {name}",
+        "preview": {
+          "banner": "Das sieht der Kunde vor seiner Entscheidung. Hier wird nichts gesendet oder gespeichert.",
+          "decision": "Deine Entscheidung zu dieser Anzeige",
+          "approve": "Freigeben",
+          "changes": "Änderungen anfragen",
+          "downloadsOff": "Downloads sind für diese Anzeigen ausgeschaltet. Bitte deine Agentur um die Dateien."
+        },
+        "ad": {
+          "back": "Zurück zum Paket",
+          "missing": "Diese Anzeige ist nicht mehr in diesem Paket.",
+          "clientSub": "Was die Marke geschrieben hat und eure Antworten. Die Marke sieht das.",
+          "internalTitle": "Intern (der Kunde sieht das nie)",
+          "internalOpen": "Schreib hier an den Cutter. Er bekommt es, sobald jemand auf „An Cutter senden“ klickt.",
+          "internalClosed": "Hier kannst du dem Cutter schreiben, solange die Änderungen des Kunden auf das Senden warten.",
+          "openReview": "Prüfung der Agentur öffnen"
         }
       }
     }

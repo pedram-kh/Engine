@@ -3629,7 +3629,7 @@
         "title": "Recenzuj reklamy",
         "back": "Wróć do montażu fali",
         "approvedOf": "Zatwierdzone reklamy: {approved} z {total}",
-        "allApproved": "Wszystkie reklamy tego zlecenia są zatwierdzone. Wysyłka do klienta pojawi się w późniejszej aktualizacji.",
+        "allApproved": "Wszystkie reklamy tego zlecenia są zatwierdzone.",
         "ads": "Reklamy tego zlecenia",
         "adLabel": "Reklama {n} · Hook {code}",
         "noAds": "To zlecenie nie ma jeszcze reklam.",
@@ -3761,7 +3761,8 @@
           "note": "Wiadomość (opcjonalna)",
           "noteHint": "Widoczna na górze paczki w portalu. Nigdy nie jest wysyłana e-mailem.",
           "summary": "Zostanie wysłana {count} reklama | Reklamy do wysłania: {count}",
-          "send": "Wyślij"
+          "send": "Wyślij",
+          "allHeld": "Każde zatwierdzone zlecenie jest już w paczce"
         },
         "rail": {
           "title": "Paczki klienta",
@@ -3770,9 +3771,11 @@
           "newer": "{count} reklama ma nowszą wersję | Reklamy z nowszą wersją: {count}"
         },
         "status": {
-          "with_client": "U klienta · wysyłka {n}",
-          "feedback": "Opinia otrzymana",
-          "sent_to_editor": "Wysłano do montażysty",
+          "with_client": "Czeka na klienta",
+          "feedback": "Otrzymano uwagi: wyślij do montażysty",
+          "with_editor": "U montażysty",
+          "new_version": "Nowa wersja do sprawdzenia",
+          "send_again": "Gotowe do ponownego wysłania",
           "approved": "Zatwierdzone przez klienta",
           "withdrawn": "Wycofane"
         },
@@ -3798,7 +3801,8 @@
           "withdraw": "Wycofaj",
           "withdrawTitle": "Wycofać tę paczkę?",
           "withdrawBody": "Marka nie będzie już widzieć tych reklam. Możesz wysłać je ponownie w nowej paczce.",
-          "staffLine": "Tylko admin lub manager może zmienić tę paczkę."
+          "staffLine": "Tylko admin lub manager może zmienić tę paczkę.",
+          "openAd": "Otwórz w odtwarzaczu"
         },
         "feedback": {
           "title": "Opinia marki",
@@ -3812,13 +3816,9 @@
           "internal": "Rozmowa wewnętrzna",
           "noComments": "Brak komentarzy do tej reklamy.",
           "client": "Klient",
-          "agency": "Agencja",
-          "removed": "Ten komentarz został usunięty.",
-          "reply": "Odpowiedz marce",
-          "replySend": "Odpowiedz",
           "editorNote": "Notatka dla montażysty (opcjonalna)",
           "forward": "Wyślij do montażysty",
-          "forwardHint": "Montażysta otrzyma reklamy, do których marka poprosiła o zmiany, wraz z komentarzami. Jeśli chcesz, dodaj notatkę.",
+          "forwardHint": "Montażysta otrzyma reklamy, do których marka poprosiła o zmiany, wraz z komentarzami. Jeśli chcesz, dodaj notatkę. Wasze wewnętrzne komentarze do tych reklam zostaną wysłane razem z nimi.",
           "forwardSend": "Wyślij do montażysty"
         },
         "library": {
@@ -3832,7 +3832,10 @@
           "download": "Pobierz {ad}",
           "label": "{ad} · V{n}",
           "tab": "Biblioteka reklam",
-          "tabBrand": "Marka"
+          "tabBrand": "Marka",
+          "creator": "Twórca",
+          "allCreators": "Wszyscy twórcy",
+          "downloadAll": "Pobierz wszystko ({n})"
         },
         "editor": {
           "title": "Od klienta"
@@ -3858,6 +3861,33 @@
           "approved": "zatwierdzone: {count} | zatwierdzone: {count}",
           "changes": "prośby o zmiany: {count} | prośby o zmiany: {count}",
           "comments": "komentarze: {count} | komentarze: {count}"
+        },
+        "steps": {
+          "label": "Na jakim etapie jest ta paczka",
+          "sent": "Wysłane",
+          "feedback": "Uwagi klienta",
+          "editor": "Montażysta",
+          "review": "Sprawdzenie przez agencję",
+          "again": "Wyślij ponownie",
+          "approved": "Zatwierdzona"
+        },
+        "inBatch": "Wysłane do klienta w paczce {batch}",
+        "fromClient": "Zmiany do V{v} zlecone przez klienta, wysłane do montażysty przez {name}",
+        "preview": {
+          "banner": "To widzi klient przed podjęciem decyzji. Nic nie jest tu wysyłane ani zapisywane.",
+          "decision": "Twoja decyzja w sprawie tej reklamy",
+          "approve": "Zatwierdź",
+          "changes": "Poproś o zmiany",
+          "downloadsOff": "Pobieranie tych reklam jest wyłączone. Poproś swoją agencję o pliki."
+        },
+        "ad": {
+          "back": "Wróć do paczki",
+          "missing": "Tej reklamy nie ma już w tej paczce.",
+          "clientSub": "Co napisała marka i Wasze odpowiedzi. Marka to widzi.",
+          "internalTitle": "Wewnętrzne (klient nigdy tego nie widzi)",
+          "internalOpen": "Napisz tu do montażysty. Otrzyma to, gdy ktoś naciśnie „Wyślij do montażysty”.",
+          "internalClosed": "Możesz tu pisać do montażysty, dopóki zmiany klienta czekają na wysłanie.",
+          "openReview": "Otwórz sprawdzenie agencji"
         }
       }
     }

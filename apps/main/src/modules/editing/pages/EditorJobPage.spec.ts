@@ -140,8 +140,20 @@ describe('EditorJobPage', () => {
     const { wrapper } = await mountEditing(EditorJobPage, { path: PATH })
     expect(wrapper.findAll('[data-test="editor-job-download-all"]')).toHaveLength(1)
     expect(wrapper.find('.job__head [data-test="editor-job-download-all"]').exists()).toBe(true)
-    expect(wrapper.find('.job__head [data-test="editor-job-download-hint"]').text()).toBe(
+    // PL-8 walk R.6.1: the hint is the button's own (hover, focus, tap), no longer a loose line; a screen reader still gets it.
+    const all = wrapper.find('.job__head [data-test="editor-job-download-all"]')
+    const hint = wrapper.find(`#${all.attributes('aria-describedby')}`)
+    expect(hint.classes()).toContain('d-sr-only')
+    expect(hint.text()).toBe(
       'Files download one after another. Your browser may ask once to allow several downloads.',
+    )
+    expect(wrapper.find('.job__head [data-test="editor-job-download-hint"]').exists()).toBe(false)
+    await all.trigger('focusin')
+    await all.trigger('mouseenter')
+    await vi.waitFor(() =>
+      expect(
+        document.querySelector('[data-test="editor-job-download-hint"]')?.textContent,
+      ).toContain('Files download one after another'),
     )
     const files = wrapper.find('[data-test="editor-job-files"]')
     // Positive control: the files card is drawn, with its own per-file downloads.

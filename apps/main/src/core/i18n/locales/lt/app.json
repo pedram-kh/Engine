@@ -3629,7 +3629,7 @@
         "title": "Peržiūrėti reklamas",
         "back": "Atgal į bangos montavimą",
         "approvedOf": "Patvirtintos reklamos: {approved} iš {total}",
-        "allApproved": "Visos šio darbo reklamos patvirtintos. Siuntimas klientui bus vėlesniame atnaujinime.",
+        "allApproved": "Visos šio darbo reklamos patvirtintos.",
         "ads": "Šio darbo reklamos",
         "adLabel": "Reklama {n} · Hook {code}",
         "noAds": "Šis darbas dar neturi reklamų.",
@@ -3761,7 +3761,8 @@
           "note": "Žinutė (neprivaloma)",
           "noteHint": "Rodoma rinkinio viršuje portale. Niekada nesiunčiama el. paštu.",
           "summary": "Bus išsiųsta {count} reklama | Bus išsiųsta reklamų: {count}",
-          "send": "Siųsti"
+          "send": "Siųsti",
+          "allHeld": "Kiekvienas patvirtintas darbas jau yra pakete"
         },
         "rail": {
           "title": "Kliento rinkiniai",
@@ -3770,9 +3771,11 @@
           "newer": "{count} reklama turi naujesnę versiją | Reklamų su naujesne versija: {count}"
         },
         "status": {
-          "with_client": "Pas klientą · siuntimas {n}",
-          "feedback": "Atsiliepimai gauti",
-          "sent_to_editor": "Išsiųsta montuotojui",
+          "with_client": "Laukiama kliento",
+          "feedback": "Gautas atsiliepimas: siųskite montuotojui",
+          "with_editor": "Pas montuotoją",
+          "new_version": "Nauja versija peržiūrai",
+          "send_again": "Paruošta siųsti dar kartą",
           "approved": "Klientas patvirtino",
           "withdrawn": "Atšaukta"
         },
@@ -3798,7 +3801,8 @@
           "withdraw": "Atšaukti",
           "withdrawTitle": "Atšaukti šį rinkinį?",
           "withdrawBody": "Prekės ženklas nebematys šių reklamų. Galite jas vėl išsiųsti naujame rinkinyje.",
-          "staffLine": "Tik administratorius arba vadovas gali keisti šį rinkinį."
+          "staffLine": "Tik administratorius arba vadovas gali keisti šį rinkinį.",
+          "openAd": "Atidaryti leistuvėje"
         },
         "feedback": {
           "title": "Prekės ženklo atsiliepimai",
@@ -3812,13 +3816,9 @@
           "internal": "Vidinis pokalbis",
           "noComments": "Šioje reklamoje komentarų nėra.",
           "client": "Klientas",
-          "agency": "Agentūra",
-          "removed": "Šis komentaras pašalintas.",
-          "reply": "Atsakyti prekės ženklui",
-          "replySend": "Atsakyti",
           "editorNote": "Pastaba montuotojui (neprivaloma)",
           "forward": "Siųsti montuotojui",
-          "forwardHint": "Montuotojas gauna reklamas, kurioms prekės ženklas prašė pakeitimų, su komentarais. Jei norite, pridėkite pastabą.",
+          "forwardHint": "Montuotojas gauna reklamas, kurioms prekės ženklas prašė pakeitimų, su komentarais. Jei norite, pridėkite pastabą. Jūsų vidiniai komentarai apie šias reklamas siunčiami kartu.",
           "forwardSend": "Siųsti montuotojui"
         },
         "library": {
@@ -3832,7 +3832,10 @@
           "download": "Atsisiųsti {ad}",
           "label": "{ad} · V{n}",
           "tab": "Reklamų biblioteka",
-          "tabBrand": "Prekės ženklas"
+          "tabBrand": "Prekės ženklas",
+          "creator": "Kūrėjas",
+          "allCreators": "Visi kūrėjai",
+          "downloadAll": "Atsisiųsti viską ({n})"
         },
         "editor": {
           "title": "Iš kliento"
@@ -3858,6 +3861,33 @@
           "approved": "patvirtinta: {count} | patvirtinta: {count}",
           "changes": "prašoma pakeitimų: {count} | prašoma pakeitimų: {count}",
           "comments": "komentarai: {count} | komentarai: {count}"
+        },
+        "steps": {
+          "label": "Kur dabar yra šis paketas",
+          "sent": "Išsiųsta",
+          "feedback": "Kliento atsiliepimas",
+          "editor": "Montuotojas",
+          "review": "Agentūros peržiūra",
+          "again": "Siųsti dar kartą",
+          "approved": "Patvirtinta"
+        },
+        "inBatch": "Išsiųsta klientui pakete {batch}",
+        "fromClient": "Pakeitimų V{v} paprašė klientas, montuotojui išsiuntė {name}",
+        "preview": {
+          "banner": "Tai klientas mato prieš nuspręsdamas. Čia niekas nesiunčiama ir neišsaugoma.",
+          "decision": "Jūsų sprendimas dėl šios reklamos",
+          "approve": "Patvirtinti",
+          "changes": "Prašyti pakeitimų",
+          "downloadsOff": "Šių reklamų atsisiuntimas išjungtas. Failų paprašykite savo agentūros."
+        },
+        "ad": {
+          "back": "Atgal į paketą",
+          "missing": "Šios reklamos šiame pakete nebėra.",
+          "clientSub": "Ką parašė prekės ženklas ir jūsų atsakymai. Prekės ženklas tai mato.",
+          "internalTitle": "Vidinis (klientas to niekada nemato)",
+          "internalOpen": "Rašykite montuotojui čia. Jis gaus, kai kas nors paspaus „Siųsti montuotojui“.",
+          "internalClosed": "Čia galite rašyti montuotojui, kol kliento pakeitimai laukia išsiuntimo.",
+          "openReview": "Atidaryti agentūros peržiūrą"
         }
       }
     }

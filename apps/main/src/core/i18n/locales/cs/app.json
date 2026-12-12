@@ -3629,7 +3629,7 @@
         "title": "Zkontrolovat reklamy",
         "back": "Zpět na střih vlny",
         "approvedOf": "Schválené reklamy: {approved} z {total}",
-        "allApproved": "Všechny reklamy této zakázky jsou schválené. Odeslání klientovi přijde v pozdější aktualizaci.",
+        "allApproved": "Všechny reklamy této zakázky jsou schválené.",
         "ads": "Reklamy této zakázky",
         "adLabel": "Reklama {n} · Hook {code}",
         "noAds": "Tato zakázka zatím nemá reklamy.",
@@ -3761,7 +3761,8 @@
           "note": "Zpráva (nepovinná)",
           "noteHint": "Zobrazí se nahoře v dávce v portálu. Nikdy se neposílá e-mailem.",
           "summary": "Bude odeslána {count} reklama | Reklamy k odeslání: {count}",
-          "send": "Odeslat"
+          "send": "Odeslat",
+          "allHeld": "Každá schválená zakázka už je v dávce"
         },
         "rail": {
           "title": "Dávky klienta",
@@ -3770,9 +3771,11 @@
           "newer": "{count} reklama má novější verzi | Reklamy s novější verzí: {count}"
         },
         "status": {
-          "with_client": "U klienta · odeslání {n}",
-          "feedback": "Zpětná vazba přijata",
-          "sent_to_editor": "Odesláno střihači",
+          "with_client": "Čeká se na klienta",
+          "feedback": "Zpětná vazba přijata: odešlete ji střihači",
+          "with_editor": "U střihače",
+          "new_version": "Nová verze ke kontrole",
+          "send_again": "Připraveno k opětovnému odeslání",
           "approved": "Schváleno klientem",
           "withdrawn": "Staženo"
         },
@@ -3798,7 +3801,8 @@
           "withdraw": "Stáhnout",
           "withdrawTitle": "Stáhnout tuto dávku?",
           "withdrawBody": "Značka tyto reklamy už neuvidí. Můžete je znovu odeslat v nové dávce.",
-          "staffLine": "Tuto dávku může změnit jen admin nebo manažer."
+          "staffLine": "Tuto dávku může změnit jen admin nebo manažer.",
+          "openAd": "Otevřít v přehrávači"
         },
         "feedback": {
           "title": "Zpětná vazba značky",
@@ -3812,13 +3816,9 @@
           "internal": "Interní konverzace",
           "noComments": "K této reklamě nejsou žádné komentáře.",
           "client": "Klient",
-          "agency": "Agentura",
-          "removed": "Tento komentář byl odstraněn.",
-          "reply": "Odpovědět značce",
-          "replySend": "Odpovědět",
           "editorNote": "Poznámka pro střihače (nepovinná)",
           "forward": "Odeslat střihači",
-          "forwardHint": "Střihač dostane reklamy, u kterých značka požádala o změny, i s komentáři. Pokud chcete, přidejte poznámku.",
+          "forwardHint": "Střihač dostane reklamy, u kterých značka požádala o změny, i s komentáři. Pokud chcete, přidejte poznámku. Vaše interní komentáře k těmto reklamám se odešlou s nimi.",
           "forwardSend": "Odeslat střihači"
         },
         "library": {
@@ -3832,7 +3832,10 @@
           "download": "Stáhnout {ad}",
           "label": "{ad} · V{n}",
           "tab": "Knihovna reklam",
-          "tabBrand": "Značka"
+          "tabBrand": "Značka",
+          "creator": "Tvůrce",
+          "allCreators": "Všichni tvůrci",
+          "downloadAll": "Stáhnout vše ({n})"
         },
         "editor": {
           "title": "Od klienta"
@@ -3858,6 +3861,33 @@
           "approved": "schváleno: {count} | schváleno: {count}",
           "changes": "požadované změny: {count} | požadované změny: {count}",
           "comments": "komentáře: {count} | komentáře: {count}"
+        },
+        "steps": {
+          "label": "Kde se tato dávka nachází",
+          "sent": "Odesláno",
+          "feedback": "Zpětná vazba klienta",
+          "editor": "Střihač",
+          "review": "Kontrola agenturou",
+          "again": "Odeslat znovu",
+          "approved": "Schváleno"
+        },
+        "inBatch": "Odesláno klientovi v dávce {batch}",
+        "fromClient": "Změny k V{v} vyžádal klient, střihači odeslal(a) {name}",
+        "preview": {
+          "banner": "Toto vidí klient, než se rozhodne. Nic se zde neodesílá ani neukládá.",
+          "decision": "Vaše rozhodnutí o této reklamě",
+          "approve": "Schválit",
+          "changes": "Požádat o změny",
+          "downloadsOff": "Stahování těchto reklam je vypnuté. O soubory požádejte svou agenturu."
+        },
+        "ad": {
+          "back": "Zpět na dávku",
+          "missing": "Tato reklama už v této dávce není.",
+          "clientSub": "Co napsala značka a vaše odpovědi. Značka to vidí.",
+          "internalTitle": "Interní (klient to nikdy neuvidí)",
+          "internalOpen": "Napište sem střihači. Dostane to, až někdo stiskne „Odeslat střihači“.",
+          "internalClosed": "Střihači sem můžete psát, dokud změny klienta čekají na odeslání.",
+          "openReview": "Otevřít kontrolu agentury"
         }
       }
     }

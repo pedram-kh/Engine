@@ -41,10 +41,12 @@ const props = defineProps<{
   canUpload: boolean
   /** PL-7.3 walk C7: on the round page at 1280 px and up the player shows the ad; the card keeps a small thumbnail. */
   compact?: boolean
+  /** PL-8 walk R.6.6 (F6): a big player stands on the same page, so every play button loads into it (`play-version`), not in the tile. */
+  bigPlayer?: boolean
 }>()
 const thumbW = computed(() => (props.compact ? 72 : 200))
 const thumbH = computed(() => (props.compact ? 128 : 340))
-const emit = defineEmits<{ changed: []; busy: [on: boolean] }>()
+const emit = defineEmits<{ changed: []; busy: [on: boolean]; 'play-version': [id: string] }>()
 
 const { t, locale } = useI18n()
 
@@ -203,6 +205,10 @@ function cancel(): void {
 }
 
 async function play(v: EditingAdVersion): Promise<void> {
+  if (props.bigPlayer) {
+    emit('play-version', v.id)
+    return
+  }
   cannotPlay.value = null
   linkBusy.value = `play-${v.id}`
   try {

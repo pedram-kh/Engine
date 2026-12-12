@@ -330,6 +330,14 @@ onMounted(load)
             }}
           </h1>
           <EditingJobPill :job="job" />
+          <!-- R.6.1 (F1): why the job cannot be given back, one quiet line under the title. -->
+          <p
+            v-if="giveBackGone && !(job.can.release && !isPoolPreview)"
+            class="job__gone editing-text-tertiary"
+            data-test="editor-job-release-gone"
+          >
+            {{ t('app.editing.job.giveBackGone') }}
+          </p>
         </div>
         <div class="job__actions">
           <v-btn
@@ -343,13 +351,6 @@ onMounted(load)
           >
             {{ t('app.editing.job.giveBack') }}
           </v-btn>
-          <p
-            v-else-if="giveBackGone"
-            class="job__downloadhint editing-text-tertiary"
-            data-test="editor-job-release-gone"
-          >
-            {{ t('app.editing.job.giveBackGone') }}
-          </p>
           <!-- PL-7.3: a job sent back links to its revision round. -->
           <v-btn
             v-if="job.state === 'changes_requested' && !isPoolPreview"
@@ -373,23 +374,38 @@ onMounted(load)
           >
             {{ t('app.editing.job.uploadAds') }}
           </v-btn>
-          <!-- Walk fix A5: the page's one "Download everything", with the queue's hint under it. -->
-          <div v-if="job.can.download && fileCount > 0" class="job__downloadall">
-            <v-btn
-              variant="flat"
-              prepend-icon="mdi-download"
-              class="text-none editing-btn-quiet"
-              :loading="busy === 'all'"
-              :disabled="busy !== null"
-              data-test="editor-job-download-all"
-              @click="downloadAll"
-            >
-              {{ t('app.editing.job.downloadAll', { size: formatFileSize(allBytes) }) }}
-            </v-btn>
-            <p class="job__downloadhint editing-text-tertiary" data-test="editor-job-download-hint">
-              {{ t('app.editing.job.queueHint') }}
-            </p>
-          </div>
+          <!-- Walk fix A5: the page's one "Download everything". PL-8 walk R.6.1 (F1): the queue's hint shows on the button, on hover,
+               focus and tap; a screen reader always has it (aria-describedby). -->
+          <v-tooltip
+            v-if="job.can.download && fileCount > 0"
+            location="bottom"
+            max-width="320"
+            open-on-click
+            open-on-focus
+          >
+            <template #activator="{ props: tip }">
+              <v-btn
+                v-bind="tip"
+                variant="flat"
+                prepend-icon="mdi-download"
+                class="text-none editing-btn-quiet"
+                :loading="busy === 'all'"
+                :disabled="busy !== null"
+                aria-describedby="editor-job-download-hint"
+                data-test="editor-job-download-all"
+                @click="downloadAll"
+              >
+                {{ t('app.editing.job.downloadAll', { size: formatFileSize(allBytes) }) }}
+              </v-btn>
+            </template>
+            <span data-test="editor-job-download-hint">{{ t('app.editing.job.queueHint') }}</span>
+          </v-tooltip>
+          <span
+            v-if="job.can.download && fileCount > 0"
+            id="editor-job-download-hint"
+            class="d-sr-only"
+            >{{ t('app.editing.job.queueHint') }}</span
+          >
           <v-btn
             v-if="job.can.claim"
             color="primary"
@@ -830,27 +846,11 @@ onMounted(load)
   gap: 8px;
   flex-wrap: wrap;
 }
-.job__downloadall {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 6px;
-  max-width: 300px;
-}
-.job__downloadhint {
-  margin: 0;
+.job__gone {
+  flex: 1 0 100%;
+  margin: -4px 0 0 46px;
   font-size: 12px;
   line-height: 16px;
-  text-align: right;
-}
-@media (max-width: 599px) {
-  .job__downloadall {
-    align-items: flex-start;
-    max-width: none;
-  }
-  .job__downloadhint {
-    text-align: left;
-  }
 }
 .job__alert {
   margin: 0;

@@ -3629,7 +3629,7 @@
         "title": "Hirdetések ellenőrzése",
         "back": "Vissza a hullám vágásához",
         "approvedOf": "Jóváhagyott hirdetések: {approved}/{total}",
-        "allApproved": "A munka minden hirdetése jóvá van hagyva. Az ügyfélnek küldés egy későbbi frissítésben érkezik.",
+        "allApproved": "A munka minden hirdetése jóvá van hagyva.",
         "ads": "A munka hirdetései",
         "adLabel": "{n}. hirdetés · Kezdő hívószöveg: {code}",
         "noAds": "Ennek a munkának még nincsenek hirdetései.",
@@ -3761,7 +3761,8 @@
           "note": "Üzenet (nem kötelező)",
           "noteHint": "A portálon a csomag tetején jelenik meg. Soha nem megy e-mailben.",
           "summary": "{count} hirdetés lesz elküldve | {count} hirdetés lesz elküldve",
-          "send": "Küldés"
+          "send": "Küldés",
+          "allHeld": "Minden jóváhagyott munka már csomagban van"
         },
         "rail": {
           "title": "Ügyfélcsomagok",
@@ -3770,9 +3771,11 @@
           "newer": "{count} hirdetésnek van újabb verziója | {count} hirdetésnek van újabb verziója"
         },
         "status": {
-          "with_client": "Az ügyfélnél · {n}. küldés",
-          "feedback": "Visszajelzés megérkezett",
-          "sent_to_editor": "Elküldve a vágónak",
+          "with_client": "Várakozás az ügyfélre",
+          "feedback": "Visszajelzés érkezett: küldje el a vágónak",
+          "with_editor": "A vágónál",
+          "new_version": "Új verzió ellenőrzésre",
+          "send_again": "Újraküldésre kész",
           "approved": "Az ügyfél jóváhagyta",
           "withdrawn": "Visszavonva"
         },
@@ -3798,7 +3801,8 @@
           "withdraw": "Visszavonás",
           "withdrawTitle": "Visszavonod ezt a csomagot?",
           "withdrawBody": "A márka többé nem látja ezeket a hirdetéseket. Új csomagban újra elküldheted őket.",
-          "staffLine": "Ezt a csomagot csak admin vagy menedzser módosíthatja."
+          "staffLine": "Ezt a csomagot csak admin vagy menedzser módosíthatja.",
+          "openAd": "Megnyitás a lejátszóban"
         },
         "feedback": {
           "title": "A márka visszajelzése",
@@ -3812,13 +3816,9 @@
           "internal": "Belső beszélgetés",
           "noComments": "Ehhez a hirdetéshez nincs hozzászólás.",
           "client": "Ügyfél",
-          "agency": "Ügynökség",
-          "removed": "Ezt a hozzászólást eltávolították.",
-          "reply": "Válasz a márkának",
-          "replySend": "Válasz",
           "editorNote": "Megjegyzés a vágónak (nem kötelező)",
           "forward": "Küldés a vágónak",
-          "forwardHint": "A vágó megkapja azokat a hirdetéseket, amelyeken a márka módosítást kért, a hozzászólásokkal együtt. Ha szeretnéd, adj hozzá megjegyzést.",
+          "forwardHint": "A vágó megkapja azokat a hirdetéseket, amelyeken a márka módosítást kért, a hozzászólásokkal együtt. Ha szeretnéd, adj hozzá megjegyzést. A hirdetésekhez írt belső megjegyzéseik is velük mennek.",
           "forwardSend": "Küldés a vágónak"
         },
         "library": {
@@ -3832,7 +3832,10 @@
           "download": "{ad} letöltése",
           "label": "{ad} · V{n}",
           "tab": "Hirdetéstár",
-          "tabBrand": "Márka"
+          "tabBrand": "Márka",
+          "creator": "Alkotó",
+          "allCreators": "Minden alkotó",
+          "downloadAll": "Összes letöltése ({n})"
         },
         "editor": {
           "title": "Az ügyféltől"
@@ -3858,6 +3861,33 @@
           "approved": "{count} jóváhagyva | {count} jóváhagyva",
           "changes": "{count} módosítást kértek | {count} módosítást kértek",
           "comments": "{count} hozzászólás | {count} hozzászólás"
+        },
+        "steps": {
+          "label": "Hol tart ez a csomag",
+          "sent": "Elküldve",
+          "feedback": "Ügyfél-visszajelzés",
+          "editor": "Vágó",
+          "review": "Ügynökségi ellenőrzés",
+          "again": "Újraküldés",
+          "approved": "Jóváhagyva"
+        },
+        "inBatch": "Elküldve az ügyfélnek ebben: {batch}",
+        "fromClient": "Az ügyfél módosítást kért a V{v} verzióhoz, a vágónak elküldte: {name}",
+        "preview": {
+          "banner": "Ezt látja az ügyfél a döntés előtt. Itt semmi nem kerül elküldésre vagy mentésre.",
+          "decision": "A döntésed erről a hirdetésről",
+          "approve": "Jóváhagyás",
+          "changes": "Módosítás kérése",
+          "downloadsOff": "Ezeknél a hirdetéseknél a letöltés ki van kapcsolva. Kérje a fájlokat az ügynökségétől."
+        },
+        "ad": {
+          "back": "Vissza a csomaghoz",
+          "missing": "Ez a hirdetés már nincs ebben a csomagban.",
+          "clientSub": "Amit a márka írt, és az önök válaszai. A márka ezt látja.",
+          "internalTitle": "Belső (az ügyfél ezt soha nem látja)",
+          "internalOpen": "Itt írhat a vágónak. Akkor kapja meg, amikor valaki megnyomja: „Küldés a vágónak”.",
+          "internalClosed": "Itt írhat a vágónak, amíg az ügyfél módosításai küldésre várnak.",
+          "openReview": "Ügynökségi ellenőrzés megnyitása"
         }
       }
     }

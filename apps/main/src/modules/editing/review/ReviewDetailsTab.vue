@@ -29,7 +29,8 @@ const props = defineProps<{
   market: string | null
   hook: string | null
 }>()
-const emit = defineEmits<{ show: [versionId: string] }>()
+/** `play` (PL-8 walk R.6.6): the version loads into the page's big player and starts. */
+const emit = defineEmits<{ show: [versionId: string]; play: [versionId: string] }>()
 
 const { t, locale } = useI18n()
 
@@ -132,6 +133,14 @@ function who(p: { name: string } | null): string {
       <h4 class="details-tab__h">{{ t('app.editing.review.details.versions') }}</h4>
       <ul class="details-tab__list">
         <li v-for="v in ad.versions" :key="v.id" :data-test="`review-details-v-${v.number}`">
+          <v-btn
+            icon="mdi-play"
+            size="x-small"
+            variant="tonal"
+            :aria-label="t('app.editing.client.library.play', { ad: `V${v.number}` })"
+            :data-test="`review-details-play-${v.number}`"
+            @click="emit('play', v.id)"
+          />
           <button type="button" class="details-tab__link" @click="emit('show', v.id)">
             {{ t('app.editing.ads.versionName', { v: v.number }) }}
           </button>
@@ -151,10 +160,12 @@ function who(p: { name: string } | null): string {
       <ul class="details-tab__list">
         <li v-for="d in ad.decisions" :key="d.id" :data-test="`review-details-decision-${d.id}`">
           <span>{{
-            t(`app.editing.review.details.decision.${d.decision}`, {
-              v: d.version_number ?? '?',
-              name: who(d.decided_by),
-            })
+            t(
+              d.from_client === true
+                ? 'app.editing.client.fromClient'
+                : `app.editing.review.details.decision.${d.decision}`,
+              { v: d.version_number ?? '?', name: who(d.decided_by) },
+            )
           }}</span>
           <span class="details-tab__muted">{{ when(d.created_at) }}</span>
           <span v-if="d.note" class="details-tab__quote">“{{ d.note }}”</span>

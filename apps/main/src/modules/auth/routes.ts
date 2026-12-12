@@ -376,6 +376,14 @@ export const appRoutes: RouteRecordRaw[] = [
     component: () => import('@/modules/editing/pages/ClientBatchPage.vue'),
     meta: { layout: 'agency', guards: ['requireAuth', 'requireAgencyUser', 'requireAgencyMember'] },
   },
+  // PL-8 walk ruling R.6.2 — one ad of a client batch: the sent version in the review player, with the client conversation and the
+  // internal one side by side. The page leaves for the wave unless `features.client_ad_review` is true.
+  {
+    path: '/brands/:ulid/waves/:waveUlid/client-batches/:batchUlid/ads/:itemUlid',
+    name: 'waves.client-batch.ad',
+    component: () => import('@/modules/editing/pages/ClientBatchAdPage.vue'),
+    meta: { layout: 'agency', guards: ['requireAuth', 'requireAgencyUser', 'requireAgencyMember'] },
+  },
   // PL-2.1 — the Strategy & Scripts workspace of a wave. The page leaves for the wave (or the brand) unless
   // `features.strategy` is true, which needs `waves_enabled` AND `strategy_enabled`.
   {

@@ -3629,7 +3629,7 @@
         "title": "Athbhreithnigh na fógraí",
         "back": "Ar ais chuig eagarthóireacht na toinne",
         "approvedOf": "Fógraí ceadaithe: {approved} as {total}",
-        "allApproved": "Tá gach fógra den jab seo ceadaithe. Tiocfaidh seoladh chuig an gcliant i nuashonrú níos déanaí.",
+        "allApproved": "Tá gach fógra den jab seo ceadaithe.",
         "ads": "Fógraí an jab seo",
         "adLabel": "Fógra {n} · Duán {code}",
         "noAds": "Níl aon fhógraí ag an jab seo fós.",
@@ -3761,7 +3761,8 @@
           "note": "Teachtaireacht (roghnach)",
           "noteHint": "Taispeántar í ag barr na baisce sa tairseach. Ní sheoltar riamh í trí ríomhphost.",
           "summary": "Seolfar {count} fógra | Fógraí le seoladh: {count}",
-          "send": "Seol"
+          "send": "Seol",
+          "allHeld": "Tá gach jab ceadaithe i mbaisc cheana féin"
         },
         "rail": {
           "title": "Baisceanna cliaint",
@@ -3770,9 +3771,11 @@
           "newer": "Tá leagan níos nuaí ag {count} fógra | Fógraí le leagan níos nuaí: {count}"
         },
         "status": {
-          "with_client": "Leis an gcliant · seoladh {n}",
-          "feedback": "Aiseolas faighte",
-          "sent_to_editor": "Seolta chuig an eagarthóir",
+          "with_client": "Ag fanacht leis an gcliant",
+          "feedback": "Aiseolas faighte: seol chuig an eagarthóir é",
+          "with_editor": "Ag an eagarthóir",
+          "new_version": "Leagan nua le hathbhreithniú",
+          "send_again": "Réidh le seoladh arís",
           "approved": "Faofa ag an gcliant",
           "withdrawn": "Tarraingthe siar"
         },
@@ -3798,7 +3801,8 @@
           "withdraw": "Tarraing siar",
           "withdrawTitle": "An bhfuil tú chun an bhaisc seo a tharraingt siar?",
           "withdrawBody": "Ní fheicfidh an branda na fógraí seo a thuilleadh. Is féidir iad a sheoladh arís i mbaisc nua.",
-          "staffLine": "Ní féidir ach le riarthóir nó bainisteoir an bhaisc seo a athrú."
+          "staffLine": "Ní féidir ach le riarthóir nó bainisteoir an bhaisc seo a athrú.",
+          "openAd": "Oscail sa seinnteoir"
         },
         "feedback": {
           "title": "Aiseolas an bhranda",
@@ -3812,13 +3816,9 @@
           "internal": "Comhrá inmheánach",
           "noComments": "Níl aon trácht ar an bhfógra seo.",
           "client": "Cliant",
-          "agency": "Gníomhaireacht",
-          "removed": "Baineadh an trácht seo.",
-          "reply": "Freagair an branda",
-          "replySend": "Freagair",
           "editorNote": "Nóta don eagarthóir (roghnach)",
           "forward": "Seol chuig an eagarthóir",
-          "forwardHint": "Faigheann an t-eagarthóir na fógraí ar iarr an branda athruithe orthu, lena dtráchtanna. Cuir nóta leo más mian leat.",
+          "forwardHint": "Faigheann an t-eagarthóir na fógraí ar iarr an branda athruithe orthu, lena dtráchtanna. Cuir nóta leo más mian leat. Téann bhur dtráchtanna inmheánacha ar na fógraí seo leo.",
           "forwardSend": "Seol chuig an eagarthóir"
         },
         "library": {
@@ -3832,7 +3832,10 @@
           "download": "Íoslódáil {ad}",
           "label": "{ad} · V{n}",
           "tab": "Leabharlann fógraí",
-          "tabBrand": "Branda"
+          "tabBrand": "Branda",
+          "creator": "Cruthaitheoir",
+          "allCreators": "Gach cruthaitheoir",
+          "downloadAll": "Íoslódáil gach ceann ({n})"
         },
         "editor": {
           "title": "Ón gcliant"
@@ -3858,6 +3861,33 @@
           "approved": "faofa: {count} | faofa: {count}",
           "changes": "athruithe iarrtha: {count} | athruithe iarrtha: {count}",
           "comments": "tráchtanna: {count} | tráchtanna: {count}"
+        },
+        "steps": {
+          "label": "Cá bhfuil an bhaisc seo",
+          "sent": "Seolta",
+          "feedback": "Aiseolas an chliaint",
+          "editor": "Eagarthóir",
+          "review": "Athbhreithniú na gníomhaireachta",
+          "again": "Seol arís",
+          "approved": "Faofa"
+        },
+        "inBatch": "Seolta chuig an gcliant in {batch}",
+        "fromClient": "Athruithe iarrtha ag an gcliant ar V{v}, seolta chuig an eagarthóir ag {name}",
+        "preview": {
+          "banner": "An méid a fheiceann an cliant sula gcinneann siad. Ní sheoltar ná ní shábháiltear aon rud anseo.",
+          "decision": "Do chinneadh ar an bhfógra seo",
+          "approve": "Ceadaigh",
+          "changes": "Iarr athruithe",
+          "downloadsOff": "Tá íoslódálacha múchta do na fógraí seo. Iarr na comhaid ar do ghníomhaireacht."
+        },
+        "ad": {
+          "back": "Ar ais chuig an mbaisc",
+          "missing": "Níl an fógra seo sa bhaisc seo a thuilleadh.",
+          "clientSub": "An méid a scríobh an branda, agus bhur bhfreagraí. Feiceann an branda é seo.",
+          "internalTitle": "Inmheánach (ní fheiceann an cliant é seo riamh)",
+          "internalOpen": "Scríobh chuig an eagarthóir anseo. Gheobhaidh siad é nuair a bhrúfaidh duine \"Seol chuig an eagarthóir\".",
+          "internalClosed": "Is féidir leat scríobh chuig an eagarthóir anseo fad is atá athruithe an chliaint ag fanacht le seoladh.",
+          "openReview": "Oscail athbhreithniú na gníomhaireachta"
         }
       }
     }

@@ -1,24 +1,54 @@
 /**
  * PL-8 Stage 2 Session B (2b) — what the agency is told about a client batch, from the batch as `GET client-batches/{batch}` reads it.
- * Plan §8 "Batch states": "With the client · sending 2", "Feedback received", "Sent to editor", "Approved by the client", "Withdrawn".
+ * Walk ruling R.6.5 (F5): the status names the NEXT ACTION and comes from the server (`status`), which follows the jobs after "Send to
+ * editor" (with the editor, a new version to review, ready to send again); this file only gives each word its tone and its step.
  */
 
 import type { AgencyStatusTone } from '@/modules/agency/status/agencyStatusTones'
-import type { ClientBatch } from '@/modules/editing/api/clientReview.api'
-
-export type ClientBatchStatus =
-  | 'withdrawn'
-  | 'approved'
-  | 'sent_to_editor'
-  | 'feedback'
-  | 'with_client'
+import type { ClientBatch, ClientBatchStatus } from '@/modules/editing/api/clientReview.api'
 
 export const CLIENT_BATCH_TONES: Readonly<Record<ClientBatchStatus, AgencyStatusTone>> = {
-  withdrawn: 'neutral',
-  approved: 'success',
-  sent_to_editor: 'info',
-  feedback: 'warning',
   with_client: 'info',
+  feedback: 'warning',
+  with_editor: 'info',
+  new_version: 'warning',
+  send_again: 'warning',
+  approved: 'success',
+  withdrawn: 'neutral',
+}
+
+/** R.6.5 (F5b): the loop's steps, in order; `done` before the current one. A withdrawn batch is on no step. */
+export const CLIENT_BATCH_STEPS = [
+  'sent',
+  'feedback',
+  'editor',
+  'review',
+  'again',
+  'approved',
+] as const
+export type ClientBatchStep = (typeof CLIENT_BATCH_STEPS)[number]
+
+const STEP_OF: Readonly<Record<ClientBatchStatus, ClientBatchStep | null>> = {
+  with_client: 'sent',
+  feedback: 'feedback',
+  with_editor: 'editor',
+  new_version: 'review',
+  send_again: 'again',
+  approved: 'approved',
+  withdrawn: null,
+}
+
+export function batchSteps(
+  status: ClientBatchStatus,
+): Array<{ key: ClientBatchStep; done: boolean; current: boolean }> {
+  const now = STEP_OF[status]
+  if (now === null) return []
+  const at = CLIENT_BATCH_STEPS.indexOf(now)
+  return CLIENT_BATCH_STEPS.map((key, i) => ({
+    key,
+    done: i < at || status === 'approved',
+    current: i === at,
+  }))
 }
 
 /** The tone of the brand's decision on an item. */
@@ -30,19 +60,6 @@ export function decisionTone(
     : decision === 'changes_requested'
       ? 'warning'
       : 'neutral'
-}
-
-/** The submission that answers the current sending, if the brand has sent one. */
-export function currentSubmission(batch: ClientBatch): ClientBatch['submissions'][number] | null {
-  return batch.submissions.find((s) => s.send_number === batch.send_count) ?? null
-}
-
-export function batchStatus(batch: ClientBatch): ClientBatchStatus {
-  if (batch.state === 'withdrawn') return 'withdrawn'
-  if (batch.client_approved) return 'approved'
-  const s = currentSubmission(batch)
-  if (s === null) return 'with_client'
-  return s.forwarded_at !== null ? 'sent_to_editor' : 'feedback'
 }
 
 /** Items that count (R.5.14: a retired ad's item does not). */
@@ -72,16 +89,10 @@ export function canWithdraw(batch: ClientBatch): boolean {
 }
 
 /**
- * Send again is offered once the brand answered the current sending and some live ad has a newer version than the one the client
- * has (the server checks the rest: every job approved again, 409 `batch.job_not_approved`).
+ * Send again is offered once every changed ad has its new version approved by the agency (the server's word; it checks again).
  */
 export function canSendAgain(batch: ClientBatch): boolean {
-  return (
-    batch.state === 'sent' &&
-    !batch.client_approved &&
-    currentSubmission(batch) !== null &&
-    countingItems(batch).some((i) => i.newer_version)
-  )
+  return batch.status === 'send_again'
 }
 
 type Translate = (key: string, named: Record<string, unknown>, plural?: number) => string

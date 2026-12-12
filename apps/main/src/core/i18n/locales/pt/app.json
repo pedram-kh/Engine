@@ -3629,7 +3629,7 @@
         "title": "Rever anúncios",
         "back": "Voltar à edição da vaga",
         "approvedOf": "Anúncios aprovados: {approved} de {total}",
-        "allApproved": "Todos os anúncios deste trabalho estão aprovados. O envio ao cliente chega numa próxima atualização.",
+        "allApproved": "Todos os anúncios deste trabalho estão aprovados.",
         "ads": "Anúncios deste trabalho",
         "adLabel": "Anúncio {n} · Hook {code}",
         "noAds": "Este trabalho ainda não tem anúncios.",
@@ -3761,7 +3761,8 @@
           "note": "Mensagem (opcional)",
           "noteHint": "Mostrada no topo do lote no portal. Nunca enviada por e-mail.",
           "summary": "Será enviado {count} anúncio | Serão enviados {count} anúncios",
-          "send": "Enviar"
+          "send": "Enviar",
+          "allHeld": "Todos os trabalhos aprovados já estão num lote"
         },
         "rail": {
           "title": "Lotes do cliente",
@@ -3770,9 +3771,11 @@
           "newer": "{count} anúncio tem uma versão mais recente | {count} anúncios têm uma versão mais recente"
         },
         "status": {
-          "with_client": "Com o cliente · envio {n}",
-          "feedback": "Feedback recebido",
-          "sent_to_editor": "Enviado ao editor",
+          "with_client": "À espera do cliente",
+          "feedback": "Feedback recebido: envie ao editor",
+          "with_editor": "Com o editor",
+          "new_version": "Nova versão para rever",
+          "send_again": "Pronto para enviar de novo",
           "approved": "Aprovado pelo cliente",
           "withdrawn": "Retirado"
         },
@@ -3798,7 +3801,8 @@
           "withdraw": "Retirar",
           "withdrawTitle": "Retirar este lote?",
           "withdrawBody": "A marca deixará de ver estes anúncios. Pode enviá-los de novo num novo lote.",
-          "staffLine": "Só um admin ou um manager pode alterar este lote."
+          "staffLine": "Só um admin ou um manager pode alterar este lote.",
+          "openAd": "Abrir no leitor"
         },
         "feedback": {
           "title": "Feedback da marca",
@@ -3812,13 +3816,9 @@
           "internal": "Conversa interna",
           "noComments": "Sem comentários neste anúncio.",
           "client": "Cliente",
-          "agency": "Agência",
-          "removed": "Este comentário foi removido.",
-          "reply": "Responder à marca",
-          "replySend": "Responder",
           "editorNote": "Nota para o editor (opcional)",
           "forward": "Enviar ao editor",
-          "forwardHint": "O editor recebe os anúncios em que a marca pediu alterações, com os comentários. Adicione uma nota se quiser.",
+          "forwardHint": "O editor recebe os anúncios em que a marca pediu alterações, com os comentários. Adicione uma nota se quiser. Os vossos comentários internos sobre estes anúncios seguem com eles.",
           "forwardSend": "Enviar ao editor"
         },
         "library": {
@@ -3832,7 +3832,10 @@
           "download": "Transferir {ad}",
           "label": "{ad} · V{n}",
           "tab": "Biblioteca de anúncios",
-          "tabBrand": "Marca"
+          "tabBrand": "Marca",
+          "creator": "Criador",
+          "allCreators": "Todos os criadores",
+          "downloadAll": "Transferir tudo ({n})"
         },
         "editor": {
           "title": "Do cliente"
@@ -3858,6 +3861,33 @@
           "approved": "{count} aprovado | {count} aprovados",
           "changes": "{count} com alterações pedidas | {count} com alterações pedidas",
           "comments": "{count} comentário | {count} comentários"
+        },
+        "steps": {
+          "label": "Em que ponto está este lote",
+          "sent": "Enviado",
+          "feedback": "Feedback do cliente",
+          "editor": "Editor",
+          "review": "Revisão da agência",
+          "again": "Enviar de novo",
+          "approved": "Aprovado"
+        },
+        "inBatch": "Enviado ao cliente em {batch}",
+        "fromClient": "Alterações pedidas pelo cliente na V{v}, enviadas ao editor por {name}",
+        "preview": {
+          "banner": "O que o cliente vê antes de decidir. Nada é enviado nem guardado aqui.",
+          "decision": "A sua decisão sobre este anúncio",
+          "approve": "Aprovar",
+          "changes": "Pedir alterações",
+          "downloadsOff": "As transferências estão desligadas para estes anúncios. Peça os ficheiros à sua agência."
+        },
+        "ad": {
+          "back": "Voltar ao lote",
+          "missing": "Este anúncio já não está neste lote.",
+          "clientSub": "O que a marca escreveu e as vossas respostas. A marca vê isto.",
+          "internalTitle": "Interno (o cliente nunca vê isto)",
+          "internalOpen": "Escreva ao editor aqui. Ele recebe quando alguém carregar em \"Enviar ao editor\".",
+          "internalClosed": "Pode escrever ao editor aqui enquanto as alterações do cliente esperam para ser enviadas.",
+          "openReview": "Abrir a revisão da agência"
         }
       }
     }

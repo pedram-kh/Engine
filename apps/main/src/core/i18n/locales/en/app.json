@@ -3629,7 +3629,7 @@
         "title": "Review ads",
         "back": "Back to the wave's editing",
         "approvedOf": "Ads approved: {approved} of {total}",
-        "allApproved": "Every ad of this job is approved. Sending ads to the client comes in a later update.",
+        "allApproved": "Every ad of this job is approved.",
         "ads": "Ads of this job",
         "adLabel": "Ad {n} · Hook {code}",
         "noAds": "This job has no ads yet.",
@@ -3761,7 +3761,8 @@
           "note": "Message (optional)",
           "noteHint": "Shown at the top of the batch in the portal. Never sent by e-mail.",
           "summary": "{count} ad will be sent | {count} ads will be sent",
-          "send": "Send"
+          "send": "Send",
+          "allHeld": "Every approved job is already in a batch"
         },
         "rail": {
           "title": "Client batches",
@@ -3770,9 +3771,11 @@
           "newer": "{count} ad has a newer version | {count} ads have a newer version"
         },
         "status": {
-          "with_client": "With the client · sending {n}",
-          "feedback": "Feedback received",
-          "sent_to_editor": "Sent to editor",
+          "with_client": "Waiting for the client",
+          "feedback": "Feedback received: send to the editor",
+          "with_editor": "With the editor",
+          "new_version": "New version to review",
+          "send_again": "Ready to send again",
           "approved": "Approved by the client",
           "withdrawn": "Withdrawn"
         },
@@ -3798,7 +3801,8 @@
           "withdraw": "Withdraw",
           "withdrawTitle": "Withdraw this batch?",
           "withdrawBody": "The brand will no longer see these ads. You can send them again in a new batch.",
-          "staffLine": "Only an admin or a manager can change this batch."
+          "staffLine": "Only an admin or a manager can change this batch.",
+          "openAd": "Open in the player"
         },
         "feedback": {
           "title": "The brand's feedback",
@@ -3812,13 +3816,9 @@
           "internal": "Internal conversation",
           "noComments": "No comments on this ad.",
           "client": "Client",
-          "agency": "Agency",
-          "removed": "This comment was removed.",
-          "reply": "Reply to the brand",
-          "replySend": "Reply",
           "editorNote": "Note for the editor (optional)",
           "forward": "Send to editor",
-          "forwardHint": "The editor gets the ads the brand asked changes on, with their comments. Add a note to any of them if you like.",
+          "forwardHint": "The editor gets the ads the brand asked changes on, with their comments. Add a note to any of them if you like. Your internal comments on these ads go with them.",
           "forwardSend": "Send to editor"
         },
         "library": {
@@ -3832,7 +3832,10 @@
           "download": "Download {ad}",
           "label": "{ad} · V{n}",
           "tab": "Ad library",
-          "tabBrand": "Brand"
+          "tabBrand": "Brand",
+          "creator": "Creator",
+          "allCreators": "All creators",
+          "downloadAll": "Download all ({n})"
         },
         "editor": {
           "title": "From the client"
@@ -3858,6 +3861,33 @@
           "approved": "{count} approved | {count} approved",
           "changes": "{count} change asked | {count} changes asked",
           "comments": "{count} comment | {count} comments"
+        },
+        "steps": {
+          "label": "Where this batch stands",
+          "sent": "Sent",
+          "feedback": "Client feedback",
+          "editor": "Editor",
+          "review": "Agency review",
+          "again": "Send again",
+          "approved": "Approved"
+        },
+        "inBatch": "Sent to the client in {batch}",
+        "fromClient": "Changes asked by the client on V{v}, sent to the editor by {name}",
+        "preview": {
+          "banner": "What the client sees before they decide. Nothing is sent or saved here.",
+          "decision": "Your decision on this ad",
+          "approve": "Approve",
+          "changes": "Request changes",
+          "downloadsOff": "Downloads are off for these ads. Ask your agency for the files."
+        },
+        "ad": {
+          "back": "Back to the batch",
+          "missing": "This ad is not in this batch any more.",
+          "clientSub": "What the brand wrote, and your replies. The brand sees this.",
+          "internalTitle": "Internal (the client never sees this)",
+          "internalOpen": "Write to the editor here. It goes to them when someone presses \"Send to editor\".",
+          "internalClosed": "You can write to the editor here while the client's changes wait to be sent.",
+          "openReview": "Open the agency review"
         }
       }
     }

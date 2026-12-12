@@ -138,11 +138,17 @@ async function decide(kind: 'approve' | 'changes'): Promise<void> {
         data-test="review-decision-last-changes"
       >
         {{
-          t('app.editing.review.decision.changesBy', {
-            v: latest.version_number ?? '?',
-            name: who(latest),
-            day: day(latest.created_at),
-          })
+          t(
+            // PL-8 walk R.6.17 (F17): the client asked; the agency person sent it to the editor.
+            latest.from_client === true
+              ? 'app.editing.client.fromClient'
+              : 'app.editing.review.decision.changesBy',
+            {
+              v: latest.version_number ?? '?',
+              name: who(latest),
+              day: day(latest.created_at),
+            },
+          )
         }}
         <span v-if="latest.note" class="decision__quote">“{{ latest.note }}”</span>
       </p>

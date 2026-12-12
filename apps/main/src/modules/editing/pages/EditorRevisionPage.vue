@@ -9,7 +9,7 @@
  * Left out of frame 06: "Download comments (.xml for Premiere)" (not in PL-7.3) and the client's tag (PL-8). Time is `m:ss.t`.
  * With `editing_enabled` off the editor shell draws one sentence instead of this page, so it makes no request (EditorLayout).
  */
-import { computed, onMounted, ref, watch } from 'vue'
+import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useDisplay } from 'vuetify'
 import { useRoute, useRouter, type LocationQueryRaw } from 'vue-router'
@@ -21,6 +21,7 @@ import type {
   EditingJob,
   EditingReviewVersion,
   EditingRevisionAd,
+  EditingRevisionClientComment,
   EditingRevisions,
 } from '@catalyst/api-client'
 
@@ -77,6 +78,7 @@ const resubmitted = ref(false)
 const uploading = ref(false)
 
 const player = ref<InstanceType<typeof ReviewPlayer> | null>(null)
+const playerBox = ref<HTMLElement | null>(null)
 const STATE_TONES: Record<string, AgencyStatusTone> = AD_STATE_TONES
 
 const ad = computed<EditingRevisionAd | null>(
@@ -87,6 +89,10 @@ const ad = computed<EditingRevisionAd | null>(
     null,
 )
 const pageAd = computed(() => page.value?.ads.find((a) => a.id === ad.value?.id) ?? null)
+/** R.6.17: the version the client judged, when the ad shown is not one of the round (an approved one). */
+const roundVersion = computed(
+  () => rev.value?.ads.find((a) => a.sent_back_version !== null)?.sent_back_version?.number ?? '—',
+)
 const sentBackId = computed(() => ad.value?.sent_back_version?.id ?? null)
 /** The versions the switch offers: the one sent back and, once uploaded, the newer current one. */
 const switchVersions = computed(() => {
@@ -101,6 +107,10 @@ const switchVersions = computed(() => {
     })
   if (a.current_version !== null && a.current_version.id !== a.sent_back_version?.id)
     out.push({ ...a.current_version, sentBack: false, current: true })
+  // R.6.6: an older version played from the upload card is shown in the switch too, so the page says what is playing.
+  const older = pageAd.value?.versions.find((v) => v.id === versionId.value)
+  if (older !== undefined && !out.some((v) => v.id === older.id))
+    out.unshift({ id: older.id, number: older.number, sentBack: false, current: false })
   return out
 })
 const showingSentBack = computed(
@@ -116,7 +126,33 @@ const currentComments = ref<EditingComment[]>([])
 const shownComments = computed(() =>
   showingSentBack.value ? comments.value : currentComments.value,
 )
-const playerComments = shownComments
+/**
+ * PL-8 walk R.6.3 (F3): the brand's comments on the version shown, as the player reads a comment, so they get a marker on the timeline
+ * and their drawing on the picture. The author is the word "Client", never a name (the server sends none).
+ */
+const clientComments = computed<EditingComment[]>(() =>
+  (ad.value?.client_comments ?? [])
+    .filter((c) => c.at_ms !== null && c.version.id !== null && c.version.id === versionId.value)
+    .map((c) => ({
+      id: c.id,
+      at_ms: c.at_ms ?? 0,
+      body: c.body,
+      drawing: c.drawing,
+      removed: false,
+      author_kind: 'client',
+      author: { id: '', name: t('app.editing.client.feedback.client'), is_editor: false },
+      mine: false,
+      done: false,
+      round: 0,
+      edited_at: null,
+      created_at: '',
+      can: { edit: false, remove: false, tick: false, reply: false },
+      replies: [],
+    })),
+)
+const playerComments = computed(() =>
+  [...shownComments.value, ...clientComments.value].sort((a, b) => a.at_ms - b.at_ms),
+)
 /** C2: on the newer version, the version just before it, folded under its comments. */
 const earlierVersion = computed(() => {
   const versions = pageAd.value?.versions ?? []
@@ -229,6 +265,14 @@ function showVersion(id: string): void {
   void loadCurrentComments()
 }
 
+/** PL-8 walk R.6.6 (F6): a play button of the upload card plays that version in the big player. */
+async function playVersion(id: string): Promise<void> {
+  showVersion(id)
+  await nextTick()
+  player.value?.play()
+  playerBox.value?.scrollIntoView?.({ behavior: 'smooth', block: 'start' })
+}
+
 /** C2: the newer current version's own comments (read only when that version is shown). */
 async function loadCurrentComments(): Promise<void> {
   const id = agencyId.value
@@ -266,6 +310,16 @@ async function load(quiet = false): Promise<void> {
 }
 
 function jump(c: EditingComment): void {
+  activeId.value = c.id
+  ghost.value = null
+  player.value?.seek(c.at_ms)
+}
+
+/** R.6.3: a brand comment in the list: the player goes to the version it was made on, to its moment, and shows its drawing. */
+async function jumpClient(c: EditingRevisionClientComment): Promise<void> {
+  if (c.at_ms === null) return
+  if (c.version.id !== null) showVersion(c.version.id)
+  await nextTick()
   activeId.value = c.id
   ghost.value = null
   player.value?.seek(c.at_ms)
@@ -415,8 +469,11 @@ onMounted(() => void playerStrings.then(() => load()))
                 t(
                   rev.round.reason === 'script_changed'
                     ? 'app.editing.revisions.openedScript'
-                    : 'app.editing.revisions.openedBy',
+                    : rev.round.reason === 'client_feedback'
+                      ? 'app.editing.client.fromClient'
+                      : 'app.editing.revisions.openedBy',
                   {
+                    v: ad?.sent_back_version?.number ?? roundVersion,
                     name: rev.round.opened_by?.name ?? t('app.editing.thread.former'),
                     day: formatDay(rev.round.opened_at.slice(0, 10), locale) ?? '',
                   },
@@ -505,7 +562,7 @@ onMounted(() => void playerStrings.then(() => load()))
           </button>
         </nav>
 
-        <section v-if="ad" class="rv__player">
+        <section v-if="ad" ref="playerBox" class="rv__player">
           <div
             class="rv__versions"
             role="group"
@@ -522,7 +579,7 @@ onMounted(() => void playerStrings.then(() => load()))
               @click="showVersion(v.id)"
             >
               {{ t('app.editing.ads.versionName', { v: v.number }) }}
-              <span class="rv__vtag">{{
+              <span v-if="v.sentBack || v.current" class="rv__vtag">{{
                 v.sentBack
                   ? t('app.editing.revisions.sentBack')
                   : t('app.editing.review.versions.current')
@@ -548,6 +605,7 @@ onMounted(() => void playerStrings.then(() => load()))
             color="red"
             :width="2"
             :ghost="ghost"
+            :mark-client="true"
             @time="(ms: number) => (nowMs = ms)"
             @paused="(p: boolean) => (paused = p)"
             @jump="jump"
@@ -573,6 +631,8 @@ onMounted(() => void playerStrings.then(() => load()))
             :max-bytes="page.limits.max_bytes"
             :can-upload="true"
             :compact="lgAndUp"
+            :big-player="true"
+            @play-version="playVersion"
             @busy="(on: boolean) => (uploading = on)"
             @changed="load(true)"
           />
@@ -602,13 +662,20 @@ onMounted(() => void playerStrings.then(() => load()))
               :key="c.id"
               type="button"
               class="rv__client-row"
+              :class="{ 'rv__client-row--on': activeId === c.id }"
               :data-test="`editor-revision-client-${c.id}`"
-              @click="c.at_ms !== null && player?.seek(c.at_ms)"
+              @click="jumpClient(c)"
             >
               <span class="rv__client-badge">{{ t('app.editing.client.feedback.client') }}</span>
               <span v-if="c.at_ms !== null" class="rv__client-time">{{
                 formatTimecode(c.at_ms)
               }}</span>
+              <span
+                v-if="c.drawing !== null"
+                class="rv__client-time"
+                :data-test="`editor-revision-client-drawing-${c.id}`"
+                ><v-icon icon="mdi-draw" size="13" /> {{ t('cv.player.comments.drawing') }}</span
+              >
               <span class="rv__client-body">{{ c.body }}</span>
             </button>
           </div>
@@ -834,6 +901,11 @@ onMounted(() => void playerStrings.then(() => load()))
   padding: 0;
   color: inherit;
   cursor: pointer;
+}
+.rv__client-row--on {
+  outline: 2px solid rgba(var(--v-theme-primary), 0.5);
+  outline-offset: 4px;
+  border-radius: 4px;
 }
 .rv__client-badge {
   font-size: 11px;

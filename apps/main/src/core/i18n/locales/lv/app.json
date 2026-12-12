@@ -3629,7 +3629,7 @@
         "title": "Pārskatīt reklāmas",
         "back": "Atpakaļ uz viļņa montāžu",
         "approvedOf": "Apstiprinātās reklāmas: {approved} no {total}",
-        "allApproved": "Visas šī darba reklāmas ir apstiprinātas. Nosūtīšana klientam būs vēlākā atjauninājumā.",
+        "allApproved": "Visas šī darba reklāmas ir apstiprinātas.",
         "ads": "Šī darba reklāmas",
         "adLabel": "Reklāma {n} · Hook {code}",
         "noAds": "Šim darbam vēl nav reklāmu.",
@@ -3761,7 +3761,8 @@
           "note": "Ziņa (neobligāta)",
           "noteHint": "Rāda partijas augšā portālā. Nekad nesūta pa e-pastu.",
           "summary": "Tiks nosūtīta {count} reklāma | Tiks nosūtītas reklāmas: {count}",
-          "send": "Sūtīt"
+          "send": "Sūtīt",
+          "allHeld": "Katrs apstiprinātais darbs jau ir partijā"
         },
         "rail": {
           "title": "Klienta partijas",
@@ -3770,9 +3771,11 @@
           "newer": "{count} reklāmai ir jaunāka versija | Reklāmas ar jaunāku versiju: {count}"
         },
         "status": {
-          "with_client": "Pie klienta · sūtījums {n}",
-          "feedback": "Atsauksmes saņemtas",
-          "sent_to_editor": "Nosūtīts montētājam",
+          "with_client": "Gaida klientu",
+          "feedback": "Atsauksmes saņemtas: nosūtiet montētājam",
+          "with_editor": "Pie montētāja",
+          "new_version": "Jauna versija pārskatīšanai",
+          "send_again": "Gatavs sūtīt vēlreiz",
           "approved": "Klients apstiprināja",
           "withdrawn": "Atsaukts"
         },
@@ -3798,7 +3801,8 @@
           "withdraw": "Atsaukt",
           "withdrawTitle": "Atsaukt šo partiju?",
           "withdrawBody": "Zīmols šīs reklāmas vairs neredzēs. Tās var nosūtīt vēlreiz jaunā partijā.",
-          "staffLine": "Tikai administrators vai menedžeris var mainīt šo partiju."
+          "staffLine": "Tikai administrators vai menedžeris var mainīt šo partiju.",
+          "openAd": "Atvērt atskaņotājā"
         },
         "feedback": {
           "title": "Zīmola atsauksmes",
@@ -3812,13 +3816,9 @@
           "internal": "Iekšējā saruna",
           "noComments": "Šai reklāmai nav komentāru.",
           "client": "Klients",
-          "agency": "Aģentūra",
-          "removed": "Šis komentārs tika noņemts.",
-          "reply": "Atbildēt zīmolam",
-          "replySend": "Atbildēt",
           "editorNote": "Piezīme montētājam (neobligāta)",
           "forward": "Sūtīt montētājam",
-          "forwardHint": "Montētājs saņem reklāmas, kurām zīmols lūdza izmaiņas, kopā ar komentāriem. Ja vēlies, pievieno piezīmi.",
+          "forwardHint": "Montētājs saņem reklāmas, kurām zīmols lūdza izmaiņas, kopā ar komentāriem. Ja vēlies, pievieno piezīmi. Jūsu iekšējie komentāri par šīm reklāmām tiek nosūtīti kopā.",
           "forwardSend": "Sūtīt montētājam"
         },
         "library": {
@@ -3832,7 +3832,10 @@
           "download": "Lejupielādēt {ad}",
           "label": "{ad} · V{n}",
           "tab": "Reklāmu bibliotēka",
-          "tabBrand": "Zīmols"
+          "tabBrand": "Zīmols",
+          "creator": "Satura veidotājs",
+          "allCreators": "Visi veidotāji",
+          "downloadAll": "Lejupielādēt visu ({n})"
         },
         "editor": {
           "title": "No klienta"
@@ -3858,6 +3861,33 @@
           "approved": "apstiprinātas: {count} | apstiprinātas: {count}",
           "changes": "lūgtas izmaiņas: {count} | lūgtas izmaiņas: {count}",
           "comments": "komentāri: {count} | komentāri: {count}"
+        },
+        "steps": {
+          "label": "Kur šī partija pašlaik ir",
+          "sent": "Nosūtīts",
+          "feedback": "Klienta atsauksmes",
+          "editor": "Montētājs",
+          "review": "Aģentūras pārskatīšana",
+          "again": "Sūtīt vēlreiz",
+          "approved": "Apstiprināts"
+        },
+        "inBatch": "Nosūtīts klientam partijā {batch}",
+        "fromClient": "Izmaiņas V{v} pieprasīja klients, montētājam nosūtīja {name}",
+        "preview": {
+          "banner": "To klients redz pirms lēmuma. Šeit nekas netiek nosūtīts vai saglabāts.",
+          "decision": "Tavs lēmums par šo reklāmu",
+          "approve": "Apstiprināt",
+          "changes": "Lūgt izmaiņas",
+          "downloadsOff": "Šīm reklāmām lejupielāde ir izslēgta. Palūdziet failus savai aģentūrai."
+        },
+        "ad": {
+          "back": "Atpakaļ uz paku",
+          "missing": "Šīs reklāmas šajā partijā vairs nav.",
+          "clientSub": "Ko zīmols rakstīja, un jūsu atbildes. Zīmols to redz.",
+          "internalTitle": "Iekšēji (klients to nekad neredz)",
+          "internalOpen": "Rakstiet montētājam šeit. Viņš to saņems, kad kāds nospiedīs “Sūtīt montētājam”.",
+          "internalClosed": "Šeit varat rakstīt montētājam, kamēr klienta izmaiņas gaida nosūtīšanu.",
+          "openReview": "Atvērt aģentūras pārskatīšanu"
         }
       }
     }

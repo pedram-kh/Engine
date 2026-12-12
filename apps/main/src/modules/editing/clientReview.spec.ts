@@ -44,7 +44,7 @@ import { createI18n } from 'vue-i18n'
 
 import { loadLocaleMessages } from '@/core/i18n'
 import {
-  batchStatus,
+  batchSteps,
   canSendAgain,
   canWithdraw,
   countWords,
@@ -84,6 +84,15 @@ function approvedDeliverables(): EditingDeliverables {
   return d
 }
 
+const cut = (id: string, number: number) => ({
+  id,
+  number,
+  duration_ms: 15_000,
+  width: 1080,
+  height: 1920,
+  container: 'mp4',
+})
+
 function item(over: Partial<ClientBatchItem> = {}): ClientBatchItem {
   return {
     id: '01ITEM0000000000000000000A',
@@ -92,8 +101,9 @@ function item(over: Partial<ClientBatchItem> = {}): ClientBatchItem {
     job: 'JOBA',
     ad: 'ADA1',
     creator: { name: 'Lucia Horváthová' },
-    sent_version: { id: 'VA1', number: 1 },
-    current_version: { id: 'VA1', number: 1 },
+    sent_version: cut('VA1', 1),
+    current_version: cut('VA1', 1),
+    internal_open: false,
     newer_version: false,
     thumbnail_url: null,
     in_sending: true,
@@ -109,6 +119,7 @@ function batch(over: Partial<ClientBatch> = {}): ClientBatch {
     id: '01BATCH000000000000000000A',
     name: 'October batch',
     state: 'sent',
+    status: 'with_client',
     downloads_enabled: true,
     note: 'Hooks B and C are new.',
     send_count: 1,
@@ -283,7 +294,7 @@ describe('the batch page (2b, 2c)', () => {
             id: 'I2',
             label: 'Lucia H. · Hook B',
             newer_version: true,
-            current_version: { id: 'VB2', number: 2 },
+            current_version: cut('VB2', 2),
           }),
           item({
             id: 'I3',
@@ -299,9 +310,7 @@ describe('the batch page (2b, 2c)', () => {
       path: BATCH_PATH,
       features: ON,
     })
-    expect(wrapper.find('[data-test="client-batch-status"]').text()).toBe(
-      'With the client · sending 1',
-    )
+    expect(wrapper.find('[data-test="client-batch-status"]').text()).toBe('Waiting for the client')
     // R.5.14: the retired item does not count (2 of 3), and reads "Retired" instead of its old decision.
     expect(wrapper.find('[data-test="client-batch-counts"]').text()).toBe(
       '2 ads · 1 approved · 0 changes asked',
@@ -363,6 +372,7 @@ describe('the batch page (2b, 2c)', () => {
               ad: 'ADA1',
               creator: { name: 'Lucia Horváthová' },
               version_number: 1,
+              sent_version: cut('VA1', 1),
               decision: 'changes_requested',
               note: 'Make the logo bigger',
               by: { name: 'Anna Kowalski' },
@@ -393,7 +403,7 @@ describe('the batch page (2b, 2c)', () => {
     })
   })
 
-  it('the client conversation: the brand by name with "Client", a reply goes to the comment', async () => {
+  it('R.6.2: both conversations of an ad open on the ad’s own page, in the player', async () => {
     vi.mocked(clientReviewApi.batch).mockResolvedValue(batch({ submissions: [SUBMISSION] }))
     vi.mocked(clientReviewApi.feedback).mockResolvedValue({
       ...NO_FEEDBACK,
@@ -408,6 +418,7 @@ describe('the batch page (2b, 2c)', () => {
               ad: 'ADA1',
               creator: { name: 'Lucia Horváthová' },
               version_number: 1,
+              sent_version: cut('VA1', 1),
               decision: 'changes_requested',
               note: null,
               by: { name: 'Anna Kowalski' },
@@ -417,42 +428,20 @@ describe('the batch page (2b, 2c)', () => {
         },
       ],
     })
-    vi.mocked(clientReviewApi.clientComments).mockResolvedValue({
-      comments: [
-        {
-          id: 'C1',
-          body: 'Too fast here',
-          removed: false,
-          created_at: '2026-10-21T08:00:00Z',
-          author: { kind: 'client', name: 'Anna Kowalski' },
-          at_ms: 1200,
-          drawing: null,
-          forwarded: false,
-          replies: [],
-        },
-      ],
-    })
-    vi.mocked(clientReviewApi.reply).mockResolvedValue({} as never)
     const { wrapper } = await mountEditing(ClientBatchPage, {
       role: 'agency_staff',
       path: BATCH_PATH,
       features: ON,
     })
-    await wrapper.find('[data-test="client-feedback-thread-I1"]').trigger('click')
-    await flushPromises()
-    const thread = wrapper.find('[data-test="client-thread-I1"]')
-    expect(thread.text()).toContain('Anna Kowalski')
-    expect(thread.text()).toContain('Client')
-    expect(thread.text()).toContain('Too fast here')
-    await wrapper.find('[data-test="client-reply-C1"] textarea').setValue('We will slow it down')
-    await wrapper.find('[data-test="client-reply-send-C1"]').trigger('click')
-    await flushPromises()
-    expect(clientReviewApi.reply).toHaveBeenCalledWith(
-      'AGENCY',
-      'C1',
-      'We will slow it down',
-      expect.any(String),
+    expect(wrapper.find('[data-test="client-feedback-thread-I1"]').attributes('href')).toBe(
+      `${BATCH_PATH}/ads/I1?talk=client`,
     )
+    expect(wrapper.find('[data-test="client-feedback-internal-I1"]').attributes('href')).toBe(
+      `${BATCH_PATH}/ads/I1?talk=internal`,
+    )
+    expect(
+      wrapper.find('[data-test="client-batch-open-01ITEM0000000000000000000A"]').attributes('href'),
+    ).toBe(`${BATCH_PATH}/ads/01ITEM0000000000000000000A`)
   })
 
   it('the empty, loading and error states', async () => {
@@ -476,27 +465,36 @@ describe('the batch page (2b, 2c)', () => {
 })
 
 describe('the batch rules (clientBatchView)', () => {
-  it('status, Withdraw and Send again, each with its positive control', () => {
-    expect(batchStatus(batch())).toBe('with_client')
-    expect(batchStatus(batch({ state: 'withdrawn' }))).toBe('withdrawn')
-    expect(batchStatus(batch({ client_approved: true }))).toBe('approved')
-    expect(batchStatus(batch({ submissions: [SUBMISSION] }))).toBe('feedback')
-    expect(
-      batchStatus(
-        batch({ submissions: [{ ...SUBMISSION, forwarded_at: '2026-10-22T09:00:00Z' }] }),
-      ),
-    ).toBe('sent_to_editor')
+  it('Withdraw and Send again, each with its positive control', () => {
     expect(canWithdraw(batch())).toBe(true)
     expect(canWithdraw(batch({ submissions: [SUBMISSION] }))).toBe(false)
-    const newer = [item({ newer_version: true })]
-    expect(canSendAgain(batch({ items: newer, submissions: [SUBMISSION] }))).toBe(true)
-    expect(canSendAgain(batch({ items: newer }))).toBe(false)
-    // R.5.14: a retired ad's newer version does not make the batch sendable again.
-    expect(
-      canSendAgain(
-        batch({ items: [item({ newer_version: true, retired: true })], submissions: [SUBMISSION] }),
-      ),
-    ).toBe(false)
+    // R.6.5: the server's word decides (it leaves retired ads out, R.5.14, and waits for the agency's approval).
+    expect(canSendAgain(batch({ status: 'send_again' }))).toBe(true)
+    for (const status of ['with_client', 'feedback', 'with_editor', 'new_version'] as const)
+      expect(canSendAgain(batch({ status })), status).toBe(false)
+  })
+
+  it('R.6.5 b: the steps: one current, the ones before it done; approved is all done; withdrawn has none', () => {
+    const now = (s: Parameters<typeof batchSteps>[0]): string[] =>
+      batchSteps(s)
+        .filter((x) => x.current)
+        .map((x) => x.key)
+    expect(now('with_client')).toEqual(['sent'])
+    expect(now('feedback')).toEqual(['feedback'])
+    expect(now('with_editor')).toEqual(['editor'])
+    expect(now('new_version')).toEqual(['review'])
+    expect(now('send_again')).toEqual(['again'])
+    expect(now('approved')).toEqual(['approved'])
+    expect(batchSteps('withdrawn')).toEqual([])
+    expect(batchSteps('with_editor').map((s) => s.done)).toEqual([
+      true,
+      true,
+      false,
+      false,
+      false,
+      false,
+    ])
+    expect(batchSteps('approved').every((s) => s.done)).toBe(true)
   })
 })
 
@@ -558,7 +556,7 @@ describe('the Ad library (2d)', () => {
         id: 'L1',
         label: 'Lucia H. · Hook A',
         wave: { id: WAVE, name: 'Wave 7' },
-        creator: { name: 'Lucia Horváthová' },
+        creator: { id: 'SLOT1', name: 'Lucia Horváthová' },
         version: { number: 1, duration_ms: 19_000 },
         thumbnail_url: 'https://media.example.test/t.jpg?X-Amz-Signature=abc',
         approved_in: { batch: { id: 'B', name: 'October batch' } },
