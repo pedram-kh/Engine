@@ -96,7 +96,11 @@ test('A5: one "Download everything" with its hint; a block button only for 2 or 
   await expect(page.locator('[data-test="editor-job-title"]')).toBeVisible()
 
   await expect(page.locator('[data-test="editor-job-download-all"]')).toHaveCount(1)
+  // PL-8 walk R.6.1: the hint is the button's own now: not there until the button is hovered.
+  await expect(page.locator('[data-test="editor-job-download-hint"]:visible')).toHaveCount(0)
+  await page.locator('[data-test="editor-job-download-all"]').hover()
   await expect(page.locator('[data-test="editor-job-download-hint"]')).toBeVisible()
+  await page.mouse.move(0, 0)
   const files = page.locator('[data-test="editor-job-files"]')
   await expect(files).toBeVisible()
   await expect(files.locator('[data-test="editor-job-download-all"]')).toHaveCount(0)

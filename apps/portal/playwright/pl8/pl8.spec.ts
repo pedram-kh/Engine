@@ -71,39 +71,60 @@ test('sign in: Home names the batch waiting for review, and Review opens it', as
   await atWidth(1600, 'home')
   await atWidth(390, 'home')
   await need.locator('[data-test="home-need-open"]').click()
-  await expect(page).toHaveURL(new RegExp(`/ads/${ids().batch}$`))
+  // R.6.13: the batch has one creator, so her ads open directly.
+  await expect(page).toHaveURL(new RegExp(`/ads/${ids().batch}/c/`))
   await clean()
 })
 
-test('frame 12: the Ads tab opens the one batch directly; the overview names the agency, the creator and the market', async () => {
+test('R.6.10: the Ads list says where the batch stands; the Library is its own tab', async () => {
+  await page.goto(`/b/${ids().key}/ads?all=1`)
+  await expect(page.locator(`[data-test="ads-batch-status-${ids().batch}"]`)).toHaveText(
+    'To review',
+  )
+  await expect(page.locator('[data-test="ads-library"]')).toHaveCount(0)
+  await atWidth(1600, 'ads-list')
+  await atWidth(390, 'ads-list')
+  await page.locator('[data-test="ads-tab-library"]').click()
+  await expect(page.locator('[data-test="ads-library-empty"]')).toBeVisible()
+  await expect(page.locator('[data-test="ads-batches"]')).toHaveCount(0)
+})
+
+test('R.6.13: the Ads tab opens the one creator’s ads, with the agency’s note and no folder page in between', async () => {
   await page.goto(`/b/${ids().key}/home`)
   await page.locator('[data-test="portal-nav-ads"]').click()
-  await expect(page).toHaveURL(new RegExp(`/ads/${ids().batch}$`))
-  await expect(page.locator('[data-test="ads-batch-title"]')).toHaveText(
-    'Review Wave 2 · first look',
-  )
-  await expect(page.locator('[data-test="ads-batch-note"]')).toContainText(
+  await expect(page).toHaveURL(new RegExp(`/ads/${ids().batch}/c/`))
+  await expect(page.locator('[data-test="ads-folder-title"]')).toContainText('Wanda')
+  await expect(page.locator('[data-test="ads-folder-note"]')).toContainText(
     'Tell us what you think of the hooks',
   )
-  const folder = page
-    .locator('[data-test^="ads-folder-"]:not([data-test^="ads-folder-state"])')
-    .first()
-  await expect(folder).toContainText('Wanda')
-  await expect(folder).toContainText('SK')
   await expect(page.locator('[data-test="ads-submit-open"]')).toBeDisabled()
+  await expect(page.locator('[data-test="ads-approved-download"]')).toHaveCount(0)
   await clean()
-  await atWidth(1600, 'frame12-overview')
-  await atWidth(390, 'frame12-overview')
 })
 
-test('frame 14: the folder shows three ads by label, no Download before a Submit', async () => {
-  await page
-    .locator('[data-test^="ads-folder-"]:not([data-test^="ads-folder-state"])')
-    .first()
-    .click()
+test('frame 14: the folder shows Hook A, B, C in order, each date whole, no Download before a Submit', async () => {
   await expect(page.locator('[data-test="ads-cards"]')).toBeVisible()
-  await expect(page.locator('[data-test^="ads-card-label-"]')).toHaveCount(3)
+  const labels = page.locator('[data-test^="ads-card-label-"]')
+  await expect(labels).toHaveText([/Hook A/, /Hook B/, /Hook C/])
   await expect(page.locator('[data-test^="ads-card-download-"]')).toHaveCount(0)
+  // R.6.12: nothing of the date is cut off, at both widths.
+  for (const width of [1600, 390]) {
+    await page.setViewportSize({ width, height: 900 })
+    const dates = page.locator('[data-test^="ads-card-date-"]')
+    await expect(dates).toHaveCount(3)
+    for (const d of await dates.all()) {
+      await expect(d).toHaveText(/\d/)
+      expect(
+        await d.evaluate((e) => e.scrollWidth <= e.clientWidth + 1 || e.clientWidth === 0),
+      ).toBe(true)
+      const inside = await d.evaluate((e) => {
+        const card = e.closest('article')?.getBoundingClientRect()
+        return card !== undefined && e.getBoundingClientRect().right <= card.right + 1
+      })
+      expect(inside).toBe(true)
+    }
+  }
+  await page.setViewportSize({ width: 1600, height: 900 })
   await clean()
   await atWidth(1600, 'frame14-folder')
   await atWidth(390, 'frame14-folder')
@@ -123,6 +144,37 @@ test('frame 15: the player plays the sent video from the object store; the link 
   await expect(page.locator('[data-test="ads-item-tab-details"]')).toBeVisible()
   await clean()
   await atWidth(1600, 'frame15-player')
+  // At 1600 x 900 the player's buttons are in sight above the Submit bar, with the row of ads on top (R.6.11).
+  await page.evaluate(() => window.scrollTo(0, 0))
+  const buttons = await page.locator('[data-test="review-play"]').boundingBox()
+  const bar = await page.locator('[data-test="ads-footer"]').boundingBox()
+  expect((buttons?.y ?? 9999) + (buttons?.height ?? 0)).toBeLessThanOrEqual(bar?.y ?? 0)
+})
+
+test('R.6.11: the creator’s ads across the top; Hook B opens and plays, then back to Hook A', async () => {
+  const strip = page.locator('[data-test^="ads-item-strip-"]')
+  await expect(strip).toHaveText([/Hook A/, /Hook B/, /Hook C/])
+  await expect(strip.nth(0)).toHaveAttribute('aria-current', 'true')
+  const first = page.url()
+  await strip.nth(1).click()
+  await expect(page).not.toHaveURL(first)
+  await expect(page.locator('[data-test="ads-item-title"]')).toContainText('Hook B')
+  await expect(strip.nth(1)).toHaveAttribute('aria-current', 'true')
+  await expect
+    .poll(
+      async () =>
+        page
+          .locator('[data-test="review-video"]')
+          .evaluate((v: HTMLVideoElement) => v.readyState)
+          .catch(() => 0),
+      { timeout: 30_000 },
+    )
+    .toBeGreaterThanOrEqual(1)
+  await clean()
+  await strip.nth(0).click()
+  await expect(page).toHaveURL(first)
+  await expect(page.locator('[data-test="ads-item-title"]')).toContainText('Hook A')
+  await expect(page.locator('[data-test="review-video"]')).toBeVisible()
 })
 
 test('comment at the paused moment with a drawing: it shows "Not sent yet" and the marker', async () => {
@@ -193,6 +245,17 @@ test('390 px: the player fits and drawing is not offered; the phone line says wh
 test('decide: request changes on this ad (the comment says what), approve the other two; Submit opens', async () => {
   await page.locator('[data-test="ads-decision-changes"]').click()
   await expect(page.locator('[data-test="ads-decision-line"]')).toContainText('Changes requested')
+  // R.6.14: who set the shared draft, and their note.
+  await expect(page.locator('[data-test="ads-draft-by"]')).toContainText('Set by Anna Client · ')
+  await page
+    .locator('[data-test="ads-decision-note"] textarea:not(.v-textarea__sizer)')
+    .fill('The opening is too slow')
+  await page.locator('[data-test="ads-decision-note-save"]').click()
+  await expect(page.locator('[data-test="ads-draft-note"]')).toContainText(
+    'The opening is too slow',
+  )
+  await atWidth(1600, 'frame15-decided')
+  await atWidth(390, 'frame15-decided')
   await page.locator('[data-test="ads-item-back"]').click()
   const selects = page.locator('[data-test^="ads-card-decision-"]')
   await expect(selects).toHaveCount(3)
@@ -245,11 +308,44 @@ test('download: the two approved ads, one after another, with a progress line an
   await clean()
 })
 
-test('P10: the Library holds the two approved ads; Home no longer asks for a review', async () => {
+test('R.6.15: the batch page itself offers the approved ads after the Submit; the list says "Feedback sent"', async () => {
+  await page.goto(`/b/${ids().key}/ads/${ids().batch}`)
+  const button = page.locator('[data-test="ads-approved-download"]')
+  await expect(button).toContainText('Download 2 approved ads')
+  let n = 0
+  page.on('download', () => n++)
+  await button.click()
+  await expect(page.locator('[data-test="ads-approved-progress"]')).toContainText(
+    '2 ads downloaded.',
+    { timeout: 30_000 },
+  )
+  await expect.poll(() => n, { timeout: 15_000 }).toBe(2)
+  await clean()
+  await atWidth(1600, 'folder-submitted')
+  await atWidth(390, 'folder-submitted')
   await page.goto(`/b/${ids().key}/ads?all=1`)
+  await expect(page.locator(`[data-test="ads-batch-status-${ids().batch}"]`)).toHaveText(
+    'Feedback sent',
+  )
+})
+
+test('P10, R.6.16: the Library by wave and creator, B then C, "Hook B · V1" only, "Download all"; Home no longer asks', async () => {
+  await page.goto(`/b/${ids().key}/ads?tab=library`)
   await expect(page.locator('[data-test="ads-library"]')).toBeVisible()
-  await expect(page.locator('[data-test^="ads-library-item-"]')).toHaveCount(2)
+  const tiles = page.locator('[data-test^="ads-library-item-"]')
+  await expect(tiles).toHaveText([/Hook B · V1/, /Hook C · V1/])
+  await expect(tiles.first()).not.toContainText('Wanda')
   await expect(page.locator('[data-test^="ads-library-download-"]')).toHaveCount(2)
+  await expect(page.locator('[data-test^="ads-library-off-"]')).toHaveCount(0)
+  // Small tiles: a creator's ads stand in one row at 1600.
+  const tops = await tiles.evaluateAll((e) => e.map((x) => Math.round(x.getBoundingClientRect().y)))
+  expect(new Set(tops).size).toBe(1)
+  let got = 0
+  page.on('download', () => got++)
+  const all = page.locator('[data-test^="ads-library-all-creator-"]')
+  await expect(all).toContainText('Download all (2)')
+  await all.click()
+  await expect.poll(() => got, { timeout: 30_000 }).toBe(2)
   await clean()
   await atWidth(1600, 'p10-library')
   await atWidth(390, 'p10-library')
