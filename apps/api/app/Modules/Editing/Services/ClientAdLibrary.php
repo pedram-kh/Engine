@@ -42,7 +42,7 @@ final class ClientAdLibrary
     /** @return array{items: list<array<string, mixed>>} */
     public function forPerson(ClientPerson $person): array
     {
-        return ['items' => self::present(ClientAdApprovals::library((int) $person->agency_id, (int) $person->brand_id), false)];
+        return ['items' => self::present(ClientAdApprovals::library((int) $person->agency_id, (int) $person->brand_id))];
     }
 
     /**
@@ -106,7 +106,7 @@ final class ClientAdLibrary
 
         return [
             'brand' => ['id' => $brand->ulid, 'name' => $brand->name],
-            'items' => self::present(ClientAdApprovals::library($agency->id, $brand->id, $waveId === null ? null : (int) $waveId), true),
+            'items' => self::present(ClientAdApprovals::library($agency->id, $brand->id, $waveId === null ? null : (int) $waveId)),
         ];
     }
 
@@ -217,14 +217,31 @@ final class ClientAdLibrary
     }
 
     /**
+     * R.6.7 and R.6.16 (F7, F16): the rows come grouped: the wave with the newest approval first, then the creators by name, then each
+     * creator's ads Hook A, B, C. `creator.id` is the creator's folder in the wave (the id the brand's batch pages already use), so two
+     * creators of one name stay two groups.
+     *
      * @param  Collection<int, array{item: ClientAdBatchItem, batch: ClientAdBatch, downloadable: bool}>  $library
      * @return list<array<string, mixed>>
      */
-    private static function present(Collection $library, bool $agency): array
+    private static function present(Collection $library): array
     {
         $items = $library->pluck('item');
-        $jobs = EditingJob::query()->withoutGlobalScopes()->whereIn('id', $items->pluck('job_id')->unique()->all())->get(['id', 'creator_id'])->keyBy('id');
+        $jobs = EditingJob::query()->withoutGlobalScopes()->whereIn('id', $items->pluck('job_id')->unique()->all())->get(['id', 'brief_id', 'creator_id'])->keyBy('id');
         $creators = Creator::query()->withoutGlobalScopes()->whereIn('id', $jobs->pluck('creator_id')->unique()->all())->get()->keyBy('id');
+        $briefs = HandoffBrief::query()->withoutGlobalScopes()->whereIn('id', $jobs->pluck('brief_id')->unique()->all())->pluck('wave_creator_id', 'id');
+        $slots = WaveCreator::query()->withoutGlobalScopes()->whereIn('id', $briefs->values()->unique()->all())->pluck('ulid', 'id');
+        $places = EditingAd::query()->withoutGlobalScopes()->whereIn('id', $items->pluck('ad_id')->all())->pluck('position', 'id');
+        $newest = [];
+        foreach ($library as $e) {
+            $newest[$e['batch']->wave_id] = max($newest[$e['batch']->wave_id] ?? 0, $e['item']->id);
+        }
+        $library = $library->sortBy(static function (array $e) use ($newest, $jobs, $creators, $places): array {
+            $c = $creators->get((int) $jobs->get($e['item']->job_id)?->creator_id);
+            $name = $c === null || $c->isErased() ? null : mb_strtolower((string) $c->display_name);
+
+            return [-$newest[$e['batch']->wave_id], $name === null ? 1 : 0, (string) $name, $e['item']->job_id, (int) ($places[$e['item']->ad_id] ?? 0), $e['item']->id];
+        });
         $waves = Wave::query()->withoutGlobalScopes()->whereIn('id', $library->pluck('batch.wave_id')->unique()->all())->get(['id', 'ulid', 'name'])->keyBy('id');
         $versions = EditingAdVersion::query()->withoutGlobalScopes()->whereIn('id', $items->pluck('ad_version_id')->all())->get(['id', 'number', 'reported_duration_ms'])->keyBy('id');
         $thumbs = ClientAdMedia::thumbnails($items);
@@ -238,8 +255,8 @@ final class ClientAdLibrary
             $row = [
                 'id' => $i->ulid,
                 'label' => $i->client_label,
-                'wave' => $agency ? ['id' => $w?->ulid, 'name' => $w?->name] : ['name' => $w?->name],
-                'creator' => ['name' => $c === null || $c->isErased() ? null : $c->display_name],
+                'wave' => ['id' => $w?->ulid, 'name' => $w?->name],
+                'creator' => ['id' => $slots[(int) ($briefs[(int) $job?->brief_id] ?? 0)] ?? null, 'name' => $c === null || $c->isErased() ? null : $c->display_name],
                 'version' => ['number' => $v?->number, 'duration_ms' => $v?->reported_duration_ms],
                 'thumbnail_url' => $thumbs[$i->id] ?? null,
                 'approved_in' => ['batch' => ['id' => $e['batch']->ulid, 'name' => $e['batch']->name]],

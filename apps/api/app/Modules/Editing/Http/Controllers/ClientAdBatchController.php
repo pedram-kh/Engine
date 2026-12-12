@@ -10,6 +10,7 @@ use App\Modules\Editing\Features\ClientAdReviewEnabled;
 use App\Modules\Editing\Services\ClientAdBatches;
 use App\Modules\Editing\Services\ClientAdFeedback;
 use App\Modules\Editing\Services\ClientAdLibrary;
+use App\Modules\Editing\Services\ClientAdPreview;
 use App\Modules\Editing\Services\EditingRefused;
 use App\Modules\Identity\Models\User;
 use Illuminate\Http\JsonResponse;
@@ -28,6 +29,7 @@ final class ClientAdBatchController
         private readonly ClientAdBatches $batches,
         private readonly ClientAdFeedback $feedback,
         private readonly ClientAdLibrary $library,
+        private readonly ClientAdPreview $previews,
     ) {}
 
     public function index(Request $request, Agency $agency, string $wave): JsonResponse
@@ -55,6 +57,30 @@ final class ClientAdBatchController
     public function show(Request $request, Agency $agency, string $batch): JsonResponse
     {
         return $this->run($request, fn (User $u): array => $this->batches->show($agency, $u, $batch));
+    }
+
+    /** R.6.9: "Preview as client" of a sent batch. */
+    public function preview(Request $request, Agency $agency, string $batch): JsonResponse
+    {
+        return $this->run($request, fn (User $u): array => $this->previews->ofBatch($agency, $u, $batch), noStore: true);
+    }
+
+    /** R.6.9: "Preview as client" of the creators ticked in the Send dialog. A POST because it carries the message; it writes nothing. */
+    public function previewNew(Request $request, Agency $agency, string $wave): JsonResponse
+    {
+        return $this->run($request, function (User $u) use ($request, $agency, $wave): array {
+            $in = $this->validate($request, [
+                'name' => ['nullable', 'string', 'max:400'],
+                'jobs' => ['present', 'array', 'max:200'],
+                'jobs.*' => ['string', 'max:26'],
+                'downloads_enabled' => ['required', 'boolean'],
+                'note' => ['nullable', 'string', 'max:10000'],
+            ]);
+            /** @var list<string> $jobs */
+            $jobs = array_values((array) $in['jobs']);
+
+            return $this->previews->ofJobs($agency, $u, $wave, $jobs, (string) ($in['name'] ?? ''), isset($in['note']) ? (string) $in['note'] : null, (bool) $in['downloads_enabled']);
+        }, noStore: true);
     }
 
     public function downloads(Request $request, Agency $agency, string $batch): JsonResponse

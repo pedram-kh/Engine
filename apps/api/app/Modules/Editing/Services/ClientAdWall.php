@@ -63,7 +63,18 @@ final class ClientAdWall
     public static function liveItems(ClientAdBatch $batch): Collection
     {
         return ClientAdBatchItem::query()->withoutGlobalScopes()->where('batch_id', $batch->id)->whereNull('superseded_at')
-            ->whereNotIn('ad_id', self::retiredAds())->orderBy('job_id')->orderBy('id')->get();
+            ->whereNotIn('ad_id', self::retiredAds())->orderBy('job_id')->orderBy(self::place())->orderBy('id')->get();
+    }
+
+    /**
+     * R.6.7 (F7): the ad's place in its script (Hook A, B, C), to order items by. An item made by "Send again" has a newer id than its
+     * neighbours, so the id alone listed B, C, A.
+     *
+     * @return Builder<EditingAd>
+     */
+    public static function place(): Builder
+    {
+        return EditingAd::query()->withoutGlobalScopes()->select('position')->whereColumn('editing_ads.id', 'client_ad_batch_items.ad_id');
     }
 
     /** Was the batch's CURRENT sending submitted by the brand? */
@@ -82,7 +93,7 @@ final class ClientAdWall
     public static function currentItems(ClientAdBatch $batch): Collection
     {
         return ClientAdBatchItem::query()->withoutGlobalScopes()->where('batch_id', $batch->id)->whereNull('superseded_at')
-            ->where('send_number', $batch->send_count)->whereNotIn('ad_id', self::retiredAds())->orderBy('job_id')->orderBy('id')->get();
+            ->where('send_number', $batch->send_count)->whereNotIn('ad_id', self::retiredAds())->orderBy('job_id')->orderBy(self::place())->orderBy('id')->get();
     }
 
     /** Is this (live) item part of the batch's current sending? */

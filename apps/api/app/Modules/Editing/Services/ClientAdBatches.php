@@ -285,13 +285,14 @@ final class ClientAdBatches
     }
 
     /**
-     * The live ads of a locked job, each agency-approved with a version; otherwise `batch.job_not_approved`.
+     * The live ads of a job, each agency-approved with a version; otherwise `batch.job_not_approved`. Send and Send again call it with the
+     * job locked; the preview (R.6.9) only reads.
      *
      * @return Collection<int, EditingAd>
      *
      * @throws EditingRefused
      */
-    private function approvedAds(EditingJob $job): Collection
+    public function approvedAds(EditingJob $job): Collection
     {
         $ads = EditingAd::query()->withoutGlobalScopes()->where('job_id', $job->id)->where('state', '!=', EditingAd::RETIRED)->orderBy('position')->orderBy('id')->get();
         $ready = $job->state === EditingJob::APPROVED && $ads->isNotEmpty()
@@ -350,10 +351,13 @@ final class ClientAdBatches
             return $u === null ? null : ['id' => $u->ulid, 'name' => $u->name];
         };
 
+        $status = ClientAdBatchProgress::forAgency($batches);
+
         return array_values($batches->map(static fn (ClientAdBatch $b): array => [
             'id' => $b->ulid,
             'name' => $b->name,
             'state' => $b->state,
+            'status' => $status[$b->id],   // R.6.5: the word that names the next action
             'downloads_enabled' => $b->downloads_enabled,
             'note' => $b->note,
             'send_count' => $b->send_count,
@@ -371,18 +375,23 @@ final class ClientAdBatches
     private function read(ClientAdBatch $batch): array
     {
         $batch = ClientAdBatch::query()->withoutGlobalScopes()->whereKey($batch->id)->firstOrFail();
-        $items = ClientAdBatchItem::query()->withoutGlobalScopes()->where('batch_id', $batch->id)->whereNull('superseded_at')->orderBy('job_id')->orderBy('id')->get();
+        $items = ClientAdBatchItem::query()->withoutGlobalScopes()->where('batch_id', $batch->id)->whereNull('superseded_at')
+            ->orderBy('job_id')->orderBy(ClientAdWall::place())->orderBy('id')->get();
         $ads = EditingAd::query()->withoutGlobalScopes()->whereIn('id', $items->pluck('ad_id')->all())->get()->keyBy('id');
         $versionIds = $items->pluck('ad_version_id')->merge($ads->pluck('current_version_id'))->filter()->unique()->all();
-        $versions = EditingAdVersion::query()->withoutGlobalScopes()->whereIn('id', $versionIds)->get(['id', 'ulid', 'number', 'spec_hash'])->keyBy('id');
-        $jobs = EditingJob::query()->withoutGlobalScopes()->whereIn('id', $items->pluck('job_id')->unique()->all())->get(['id', 'ulid', 'creator_id'])->keyBy('id');
+        $versions = EditingAdVersion::query()->withoutGlobalScopes()->whereIn('id', $versionIds)
+            ->get(['id', 'ulid', 'number', 'spec_hash', 'reported_duration_ms', 'reported_width', 'reported_height', 'container'])->keyBy('id');
+        $jobs = EditingJob::query()->withoutGlobalScopes()->whereIn('id', $items->pluck('job_id')->unique()->all())->get(['id', 'ulid', 'creator_id', 'state'])->keyBy('id');
         $creators = Creator::query()->withoutGlobalScopes()->whereIn('id', $jobs->pluck('creator_id')->unique()->all())->pluck('display_name', 'id');
         $thumbs = AdThumbnailLinks::forVersions(array_values(array_map('intval', $items->pluck('ad_version_id')->all())));
         $words = ClientAdApprovals::decisions($items);
         $version = static function (?int $id) use ($versions): ?array {
             $v = $id === null ? null : $versions->get($id);
 
-            return $v === null ? null : ['id' => $v->ulid, 'number' => $v->number];
+            return $v === null ? null : [
+                'id' => $v->ulid, 'number' => $v->number, 'duration_ms' => $v->reported_duration_ms, 'width' => $v->reported_width,
+                'height' => $v->reported_height, 'container' => $v->container,
+            ];
         };
 
         // R.5.14: a retired ad's item stays in the agency's view (marked "Retired") but does not count for the batch being finished.
@@ -411,6 +420,9 @@ final class ClientAdBatches
                     'client_decision' => $words[$i->id] ?? null,
                     // R.5.14: the ad was retired (its hook left the script); the client no longer sees this item.
                     'retired' => $ad?->state === EditingAd::RETIRED,
+                    // R.6.2: the agency may write internal comments for the editor on this version now (held until "Send to editor").
+                    'internal_open' => ($words[$i->id] ?? null) === 'changes_requested' && $job !== null && $ad !== null
+                        && ClientFeedbackWaiting::submissionId($job, $ad, $i->ad_version_id) !== null,
                     // R.5.13: the hook's words changed after this version was sent (its hook hash differs from the ad's now).
                     'hook_changed' => $ad !== null && $sentHash !== null && $ad->state !== EditingAd::RETIRED && $ad->spec_hash !== $sentHash,
                 ];

@@ -38,11 +38,16 @@ final class ClientAdPortalReader
             ->whereNotIn('ad_id', ClientAdWall::retiredAds())   // R.5.14: a retired ad's item does not count
             ->selectRaw('batch_id, count(*) as n, count(distinct job_id) as j')->groupBy('batch_id')->get()->keyBy('batch_id');
         $waves = Wave::query()->withoutGlobalScopes()->whereIn('id', $batches->pluck('wave_id')->unique()->all())->pluck('name', 'id');
+        // R.6.10 (F10): a word per batch; the ones that wait for the brand come first, each group newest first as before.
+        $status = ClientAdBatchProgress::forClient($batches);
+        $waiting = static fn (ClientAdBatch $b): bool => in_array($status[$b->id], [ClientAdBatchProgress::TO_REVIEW, ClientAdBatchProgress::NEW_VERSION], true);
+        $batches = $batches->filter($waiting)->concat($batches->reject($waiting))->values();
 
         return ['batches' => array_values($batches->map(static fn (ClientAdBatch $b): array => [
             'id' => $b->ulid,
             'name' => $b->name,
             'wave' => ['name' => $waves[$b->wave_id] ?? null],
+            'status' => $status[$b->id],
             'sent_at' => $b->sent_at->toIso8601String(),
             'send_number' => $b->send_count,
             'item_count' => (int) ($counts->get($b->id)->n ?? 0),
@@ -86,7 +91,39 @@ final class ClientAdPortalReader
             'counts' => ['items' => $items->count(), 'approved' => $all['approved'], 'changes_requested' => $all['changes'], 'not_reviewed' => $items->count() - $all['approved'] - $all['changes'], 'earlier' => $items->count() - $current->count()],
             'submitted' => $submitted,
             'can_submit' => ! $submitted && $current->isNotEmpty() && $decidedNow === $current->count(),
+            // R.6.15 (F15): the approved ads this person may download now: only once the sending is submitted and while downloads are on.
+            'downloads' => ! $submitted || ! $batch->downloads_enabled ? [] : array_values($items
+                ->filter(static fn (ClientAdBatchItem $i): bool => ($facts['decisions'][$i->id] ?? null) === ClientAdDraft::APPROVED)
+                ->map(static fn (ClientAdBatchItem $i): array => ['id' => $i->ulid, 'label' => $i->client_label])->all()),
         ];
+    }
+
+    /**
+     * R.6.9 (F9), PREVIEW AS CLIENT: what the brand sees of a batch, for the agency, built by the SAME card, script and block builders as
+     * the portal's answers (PL-4.2 ruling 14). No client person and no client session: the brand's unsent draft decisions and comments
+     * are neither read nor shown (an agency user never sees a client draft), so a card has `draft` null and `comment_count` 0. The items
+     * may be unsaved ones (a batch that is not sent yet).
+     *
+     * @param  Collection<int, ClientAdBatchItem>  $items
+     * @return array<string, mixed>
+     */
+    public function preview(ClientAdBatch $batch, Collection $items): array
+    {
+        $facts = $this->facts(null, $items);
+        $versions = EditingAdVersion::query()->withoutGlobalScopes()->whereIn('id', $items->pluck('ad_version_id')->all())
+            ->get(['id', 'number', 'reported_duration_ms', 'reported_width', 'reported_height', 'container'])->keyBy('id');
+        $creators = [];
+        foreach ($items as $i) {
+            $key = $facts['folder'][$i->id];
+            $v = $versions->get($i->ad_version_id);
+            $creators[$key] ??= ['id' => $key, 'name' => $facts['creator'][$i->id], 'market' => $facts['market'][$i->id], 'items' => []];
+            $creators[$key]['items'][] = $this->card($i, $facts, $batch) + [
+                'details' => ['duration_ms' => $v?->reported_duration_ms, 'width' => $v?->reported_width, 'height' => $v?->reported_height, 'container' => $v?->container],
+                'script' => $this->script($i),
+            ];
+        }
+
+        return ['batch' => $this->batchBlock($batch), 'creators' => array_values($creators)];
     }
 
     /** @return array<string, mixed>|null null: no folder of that key in this batch (the fixed 404) */
@@ -146,12 +183,12 @@ final class ClientAdPortalReader
     }
 
     /**
-     * Everything the cards need, read once for a set of items.
+     * Everything the cards need, read once for a set of items. `$person` null: the agency's preview, which reads no draft and no comment.
      *
      * @param  Collection<int, ClientAdBatchItem>  $items
      * @return array{folder: array<int, string>, creator: array<int, string|null>, market: array<int, array{code: string, name: string}|null>, drafts: array<int, ClientAdDraft>, people: array<int, string>, comments: array<int, int>, versions: Collection<int, EditingAdVersion>, thumbs: array<int, string>, decisions: array<int, string>}
      */
-    private function facts(ClientPerson $person, Collection $items): array
+    private function facts(?ClientPerson $person, Collection $items): array
     {
         $jobs = EditingJob::query()->withoutGlobalScopes()->whereIn('id', $items->pluck('job_id')->unique()->all())->get(['id', 'brief_id', 'creator_id'])->keyBy('id');
         $briefs = HandoffBrief::query()->withoutGlobalScopes()->whereIn('id', $jobs->pluck('brief_id')->unique()->all())->pluck('wave_creator_id', 'id');
@@ -160,9 +197,9 @@ final class ClientAdPortalReader
         // PL-8 Session B (R.5.15 (2)): the folder's market for the Details tab and the folder badge (the wave's market, already shown to the brand).
         $markets = WaveMarket::query()->withoutGlobalScopes()->whereIn('id', $slotRows->pluck('market_id')->unique()->all())->get(['id', 'code', 'name'])->keyBy('id');
         $creators = Creator::query()->withoutGlobalScopes()->whereIn('id', $jobs->pluck('creator_id')->unique()->all())->get()->keyBy('id');
-        $drafts = ClientAdDraft::query()->withoutGlobalScopes()->whereIn('item_id', $items->pluck('id')->all())->get()->keyBy('item_id');
+        $drafts = ClientAdDraft::query()->withoutGlobalScopes()->whereIn('item_id', $person === null ? [] : $items->pluck('id')->all())->get()->keyBy('item_id');
         $people = ClientPerson::query()->withoutGlobalScopes()->whereIn('id', $drafts->pluck('client_person_id')->filter()->unique()->all())->pluck('name', 'id');
-        $comments = EditingCommentScope::visibleTo(Viewer::client($person))->where('audience', EditingComment::CLIENT)
+        $comments = $person === null ? collect() : EditingCommentScope::visibleTo(Viewer::client($person))->where('audience', EditingComment::CLIENT)
             ->whereIn('batch_item_id', $items->pluck('id')->all())->whereNull('parent_id')->whereNull('deleted_at')
             ->selectRaw('batch_item_id, count(*) as n')->groupBy('batch_item_id')->pluck('n', 'batch_item_id');
         $versions = EditingAdVersion::query()->withoutGlobalScopes()->whereIn('id', $items->pluck('ad_version_id')->unique()->all())

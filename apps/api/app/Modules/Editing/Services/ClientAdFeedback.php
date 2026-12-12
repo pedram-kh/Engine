@@ -273,7 +273,10 @@ final class ClientAdFeedback
         $people = ClientPerson::query()->withoutGlobalScopes()->whereIn('id', $decisions->pluck('decided_by_client_person_id')->filter()->unique()->all())->pluck('name', 'id');
         $jobs = EditingJob::query()->withoutGlobalScopes()->whereIn('id', $decisions->pluck('job_id')->unique()->all())->get(['id', 'ulid', 'creator_id'])->keyBy('id');
         $creators = Creator::query()->withoutGlobalScopes()->whereIn('id', $jobs->pluck('creator_id')->unique()->all())->pluck('display_name', 'id');
-        $ads = EditingAd::query()->withoutGlobalScopes()->whereIn('id', $decisions->pluck('ad_id')->all())->pluck('ulid', 'id');
+        $adRows = EditingAd::query()->withoutGlobalScopes()->whereIn('id', $decisions->pluck('ad_id')->all())->get(['id', 'ulid', 'position'])->keyBy('id');
+        $ads = $adRows->map(static fn (EditingAd $a): string => $a->ulid);
+        // R.6.7: creators in their order, each creator's ads Hook A, B, C.
+        $decisions = $decisions->sortBy(static fn (EditingAdDecision $d): array => [$d->job_id, $adRows->get($d->ad_id)->position ?? 0, $d->id])->values();
         $numbers = EditingAdVersion::query()->withoutGlobalScopes()->whereIn('id', $decisions->pluck('ad_version_id')->all())->pluck('number', 'id');
         $agencyViewer = Viewer::agency($batch->agency_id, 0);
         $out = [];

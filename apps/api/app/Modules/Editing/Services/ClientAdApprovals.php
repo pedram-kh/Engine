@@ -86,6 +86,8 @@ final class ClientAdApprovals
      * The library of a brand: per ad, the newest client-approved item of a batch that is with the client. Each entry carries whether a
      * client person may download it (RQ8: an approved item of that ad in a batch with downloads on).
      *
+     * The order shown to people (wave, creator, hook) is {@see ClientAdLibrary}'s.
+     *
      * @return Collection<int, array{item: ClientAdBatchItem, batch: ClientAdBatch, downloadable: bool}> keyed by ad id, newest first
      */
     public static function library(int $agencyId, int $brandId, ?int $waveId = null): Collection

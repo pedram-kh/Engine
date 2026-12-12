@@ -92,6 +92,9 @@ Route::middleware(['auth:web', 'tenancy.agency', 'tenancy'])
         Route::get('client-batches/{batch}', [ClientAdBatchController::class, 'show'])->name('client-batches.show');
         Route::put('client-batches/{batch}/downloads', [ClientAdBatchController::class, 'downloads'])->middleware('throttle:editing-write')->name('client-batches.downloads');
         Route::post('client-batches/{batch}/withdraw', [ClientAdBatchController::class, 'withdraw'])->middleware('throttle:editing-write')->name('client-batches.withdraw');
+        // PL-8 walk ruling R.6.9: "Preview as client" (read only; the second is a POST because it carries the message to the brand).
+        Route::get('client-batches/{batch}/preview', [ClientAdBatchController::class, 'preview'])->name('client-batches.preview');
+        Route::post('waves/{wave}/client-batches/preview', [ClientAdBatchController::class, 'previewNew'])->name('client-batches.preview-new');
         // PL-8 Stage 1 Part 2: the brand's feedback, the agency's replies in the client conversation, Send to editor, Send again, the ad library.
         Route::get('client-batches/{batch}/feedback', [ClientAdBatchController::class, 'feedback'])->name('client-batches.feedback');
         Route::get('client-batches/{batch}/items/{item}/client-comments', [ClientAdBatchController::class, 'clientComments'])->name('client-batches.client-comments');

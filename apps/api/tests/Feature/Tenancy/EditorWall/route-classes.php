@@ -636,6 +636,9 @@ return [
     'GET|HEAD api/v1/agencies/{agency}/editing/client-batches/{batch}' => 'agency_editor_refused',
     'PUT api/v1/agencies/{agency}/editing/client-batches/{batch}/downloads' => 'agency_editor_refused',
     'POST api/v1/agencies/{agency}/editing/client-batches/{batch}/withdraw' => 'agency_editor_refused',
+    // PL-8 walk ruling R.6.9: "Preview as client" of a batch, and of the creators ticked in the Send dialog.
+    'GET|HEAD api/v1/agencies/{agency}/editing/client-batches/{batch}/preview' => 'agency_editor_refused',
+    'POST api/v1/agencies/{agency}/editing/waves/{wave}/client-batches/preview' => 'agency_editor_refused',
     // PL-8 Stage 1 Part 1: the ads sent to the brand (portal side), the brand's people only.
     'GET|HEAD api/v1/portal/ads/batches' => 'client_portal',
     'GET|HEAD api/v1/portal/ads/batches/{batch}' => 'client_portal',

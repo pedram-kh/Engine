@@ -7,6 +7,8 @@ namespace App\Modules\Editing\Services;
 use App\Modules\Agencies\Models\Agency;
 use App\Modules\Creators\Models\Creator;
 use App\Modules\Editing\Features\ClientAdReviewEnabled;
+use App\Modules\Editing\Models\ClientAdBatch;
+use App\Modules\Editing\Models\ClientAdBatchItem;
 use App\Modules\Editing\Models\EditingAd;
 use App\Modules\Editing\Models\EditingAdDecision;
 use App\Modules\Editing\Models\EditingAdVersion;
@@ -100,7 +102,7 @@ final class EditingReviewReader
             'counts' => EditingAds::counts(array_values(array_map(static fn (string $s): array => ['state' => $s], $states))),
             'ready_for_client' => $job->state === EditingJob::APPROVED,
             'can' => ['decide' => $isTeam && $reviewing],
-        ];
+        ] + ($isTeam && ClientAdReviewEnabled::active() ? ['client_batch' => self::clientBatch($job)] : []);
     }
 
     /**
@@ -178,6 +180,20 @@ final class EditingReviewReader
                 'resubmit' => $mayEdit && $open && $job->state === EditingJob::CHANGES_REQUESTED && $toFix > 0 && $fixed === $toFix && ! $openUpload,
             ],
         ];
+    }
+
+    /**
+     * R.6.4 (F4): the batch that is with the client and holds this job's ads, for the agency team (an editor is never told of a batch).
+     *
+     * @return array{id: string, name: string}|null
+     */
+    private static function clientBatch(EditingJob $job): ?array
+    {
+        $b = ClientAdBatch::query()->withoutGlobalScopes()->where('state', ClientAdBatch::SENT)
+            ->whereIn('id', ClientAdBatchItem::query()->withoutGlobalScopes()->select('batch_id')->where('job_id', $job->id)->whereNull('superseded_at'))
+            ->orderByDesc('id')->first(['id', 'ulid', 'name']);
+
+        return $b === null ? null : ['id' => $b->ulid, 'name' => $b->name];
     }
 
     /** @throws EditingRefused */
