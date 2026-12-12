@@ -192,6 +192,51 @@ Choices made while building, each for the reviewer (the review names where each 
    is ever written to the `jobs` table. The 30-minute window for the agency's feedback mail is an atomic cache key per recipient and
    batch (`Cache::add`); a lost cache key can only cause one extra mail.
 
+### R.6.1 to R.6.17 Rulings from Pedram's walk (2026-12-12)
+
+Ruled by Pedram on 2026-12-12 after walking the whole flow (it works). `R.6.n` below is fix `Fn` of the walk-fixes prompt. These are
+NOT the "choices 1 to 3" of §R.6 above; code comments that say "plan §R.6 choice n" mean those. Built by `pl-8-fixes-review.md`.
+
+Agency and editor:
+
+- **R.6.1 (F1)** Editor's job page: "A final ad is uploaded, so this job can no longer be given back…" is one quiet line under the job
+  title; "Files download one after another…" is a hint on the Download button, on hover, focus and tap.
+- **R.6.2 (F2)** From an ad on the batch page the agency opens the review player on the SENT version with two clearly separated
+  conversations: "Client" (the brand's comments at their moments, with markers and drawings, each person's name, and the reply box) and
+  "Internal (the client never sees this)" (the agency's comments for the editor, with moments and drawings). Internal comments can be
+  written while a client submission with changes is waiting, though the ad is approved and locked, and go to the editor with the round
+  when "Send to editor" is pressed. One comment scope class stays the only reader; the client never receives an internal comment.
+- **R.6.3 (F3)** The editor's round page shows the client's comments as markers on the timeline and drawings on the picture, labelled
+  "Client", never a name.
+- **R.6.4 (F4)** "Every ad of this job is approved." and, when the job is in a batch, "Sent to the client in <batch name>" as a link.
+- **R.6.5 (F5)** The loop is visible: (a) a batch status that names the next action: "Waiting for the client", "Feedback received: send
+  to the editor", "With the editor", "New version to review", "Ready to send again", "Approved by the client", "Withdrawn"; (b) a row
+  of steps on the batch page (Sent, Client feedback, Editor, Agency review, Send again, Approved), the current one highlighted; (c)
+  "Send again" on the batch card of the Deliverables page too; (d) with no approved job free, "Send to client" is disabled with "Every
+  approved job is already in a batch".
+- **R.6.6 (F6)** Where a big player is on the page, the play buttons under an ad and in "Versions" load into it.
+- **R.6.7 (F7)** Ads are always listed Hook A, B, C, on both sides.
+- **R.6.8 (F8, walk tooling)** The walk seed gets a wave with two approved creators that are in no batch. RQ8 stands: agency admins and
+  managers CAN download from the library when the batch's downloads are off; the product was right.
+- **R.6.9 (F9)** "Preview as client" in the Send dialog (once a job is ticked) and on the batch page.
+
+Portal:
+
+- **R.6.10 (F10)** A status on each batch ("To review", "Feedback sent", "New version to review", "Approved"); the ones to review first.
+- **R.6.11 (F11)** The creator's ads across the top of the review page, each with its decision.
+- **R.6.12 (F12)** The date on a folder's ad card is whole; the agency name is shortened if needed.
+- **R.6.13 (F13)** A batch with one creator opens that creator's ads directly.
+- **R.6.14 (F14)** The shared draft decision shows "Set by <name> · <time>" and the note.
+- **R.6.15 (F15)** "Download N approved ads" on the batch page too, when submitted and downloads are allowed.
+
+Both sides:
+
+- **R.6.16 (F16)** The library: portal tabs "Batches" and "Library" inside Ads; grouped wave, creator, hooks A, B, C; smaller tiles (one
+  creator's ads in a row at 1600); card text "Hook A · V1"; "Download all" per creator and per wave (client: only where downloads are
+  allowed; agency admins and managers: always), one file after another with a progress line; where downloads are off the client reads
+  "Downloads are off for these ads. Ask your agency for the files."; a count at the top; a creator filter beside the wave filter.
+- **R.6.17 (F17)** A round opened from client feedback reads "Changes asked by the client on V1, sent to the editor by Ada Admin".
+
 ---
 
 ## 1. PROD-DATA RISK
