@@ -674,7 +674,8 @@ onMounted(() => void playerStrings.then(() => load()))
                 v-if="c.drawing !== null"
                 class="rv__client-time"
                 :data-test="`editor-revision-client-drawing-${c.id}`"
-                ><v-icon icon="mdi-draw" size="13" /> {{ t('cv.player.comments.drawing') }}</span
+                ><v-icon icon="mdi-draw" size="13" />
+                {{ t('app.editing.review.earlier.ghost', { v: c.version.number ?? '—' }) }}</span
               >
               <span class="rv__client-body">{{ c.body }}</span>
             </button>
