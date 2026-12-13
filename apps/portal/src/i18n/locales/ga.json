@@ -53,7 +53,8 @@
       "request": "D’iarr do ghníomhaireacht: {title}",
       "requestBody": "Seol an comhad nuair a bheidh sé agat.",
       "upload": "Uaslódáil comhad",
-      "wave": "Ceadaigh {count} mír i {wave} | Ceadaigh {count} míreanna i {wave}"
+      "wave": "Ceadaigh {count} mír i {wave} | Ceadaigh {count} míreanna i {wave}",
+      "showAll": "Taispeáin gach ceann ({n})"
     }
   },
   "unavailable": {
@@ -308,7 +309,13 @@
       "sub": "Na fógraí a sheol do ghníomhaireacht chugat le hathbhreithniú.",
       "empty": "Níor seoladh aon fhógraí chugat fós.",
       "meta": "{ads} · {creators}",
-      "open": "Oscail"
+      "open": "Oscail",
+      "group": {
+        "review": "Le hathbhreithniú",
+        "agency": "Ag do ghníomhaireacht",
+        "approved": "Faofa"
+      },
+      "noneToReview": "Níl aon rud le seiceáil faoi láthair."
     },
     "batch": {
       "sub": "{ads} · {creators} · seolta ag {agency}",

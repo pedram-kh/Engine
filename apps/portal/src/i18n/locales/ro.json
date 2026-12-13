@@ -53,7 +53,8 @@
       "request": "Agenția dumneavoastră a cerut: {title}",
       "requestBody": "Trimiteți fișierul când îl aveți.",
       "upload": "Încarcă un fișier",
-      "wave": "Aprobați {count} element în {wave} | Aprobați {count} elemente în {wave}"
+      "wave": "Aprobați {count} element în {wave} | Aprobați {count} elemente în {wave}",
+      "showAll": "Arată toate ({n})"
     }
   },
   "unavailable": {
@@ -308,7 +309,13 @@
       "sub": "Reclamele pe care agenția ți le-a trimis spre verificare.",
       "empty": "Încă nu ți s-au trimis reclame.",
       "meta": "{ads} · {creators}",
-      "open": "Deschide"
+      "open": "Deschide",
+      "group": {
+        "review": "De verificat",
+        "agency": "La agenția ta",
+        "approved": "Aprobate"
+      },
+      "noneToReview": "Acum nu este nimic de verificat."
     },
     "batch": {
       "sub": "{ads} · {creators} · trimis de {agency}",

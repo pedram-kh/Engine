@@ -106,9 +106,13 @@ interface Need {
   action: string
   go: () => void
 }
+/** PL-8X walk ruling R.X.11 (D): the first three "Review N ads" cards, and a line that shows the rest. */
+const ADS_FIRST = 3
+const allAds = ref(false)
+const adsShown = computed(() => (allAds.value ? adNeeds.value : adNeeds.value.slice(0, ADS_FIRST)))
 const needs = computed<Need[]>(() => {
   const h = home.value
-  const out: Need[] = adNeeds.value.map((b) => ({
+  const out: Need[] = adsShown.value.map((b) => ({
     key: `ads-${b.id}`,
     title: t('ads.home.review', { count: b.count, batch: b.name }, b.count),
     body: null,
@@ -188,22 +192,28 @@ watch(locale, (l) => void registerClientViewMessages(target, l))
 
       <section v-if="home || adNeeds.length > 0" class="home-needs" data-test="home-needs">
         <h2 class="text-subtitle-1 font-weight-medium mb-3">{{ t('home.needs.title') }}</h2>
-        <article
-          v-for="n in needs"
-          :key="n.key"
-          class="portal-wave"
-          :data-test="`home-need-${n.key}`"
-        >
-          <header class="portal-wave__head portal-wave__head--flat">
-            <div>
-              <h3 class="portal-wave__name">{{ n.title }}</h3>
-              <p v-if="n.body !== null" class="portal-wave__meta">{{ n.body }}</p>
-            </div>
-            <v-btn variant="flat" color="primary" data-test="home-need-open" @click="n.go">{{
-              n.action
-            }}</v-btn>
-          </header>
-        </article>
+        <template v-for="(n, i) in needs" :key="n.key">
+          <article class="portal-wave" :data-test="`home-need-${n.key}`">
+            <header class="portal-wave__head portal-wave__head--flat">
+              <div>
+                <h3 class="portal-wave__name">{{ n.title }}</h3>
+                <p v-if="n.body !== null" class="portal-wave__meta">{{ n.body }}</p>
+              </div>
+              <v-btn variant="flat" color="primary" data-test="home-need-open" @click="n.go">{{
+                n.action
+              }}</v-btn>
+            </header>
+          </article>
+          <button
+            v-if="i === adsShown.length - 1 && adNeeds.length > adsShown.length"
+            type="button"
+            class="home-needs__all"
+            data-test="home-needs-all"
+            @click="allAds = true"
+          >
+            {{ t('home.needs.showAll', { n: adNeeds.length }) }}
+          </button>
+        </template>
         <article v-if="kickoff" class="portal-wave" data-test="home-kickoff">
           <header class="portal-wave__head portal-wave__head--flat">
             <div>
@@ -320,6 +330,17 @@ watch(locale, (l) => void registerClientViewMessages(target, l))
   padding: 32px 24px;
   border: 1px dashed rgb(var(--v-theme-outline));
   border-radius: var(--radius-xl, 10px);
+}
+.home-needs__all {
+  display: block;
+  margin: -4px 0 16px;
+  padding: 8px 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 14px;
+  color: rgb(var(--v-theme-primary));
+  cursor: pointer;
 }
 .portal-wave {
   margin-bottom: 16px;

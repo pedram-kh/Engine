@@ -53,7 +53,8 @@
       "request": "Jūsų agentūra prašo: {title}",
       "requestBody": "Atsiųskite failą, kai jį turėsite.",
       "upload": "Įkelti failą",
-      "wave": "Patvirtinkite {count} elementą: {wave} | Patvirtinkite {count} elementus: {wave}"
+      "wave": "Patvirtinkite {count} elementą: {wave} | Patvirtinkite {count} elementus: {wave}",
+      "showAll": "Rodyti visus ({n})"
     }
   },
   "unavailable": {
@@ -308,7 +309,13 @@
       "sub": "Reklamos, kurias jūsų agentūra atsiuntė peržiūrėti.",
       "empty": "Jums dar neatsiųsta jokių reklamų.",
       "meta": "{ads} · {creators}",
-      "open": "Atidaryti"
+      "open": "Atidaryti",
+      "group": {
+        "review": "Peržiūrėti",
+        "agency": "Jūsų agentūroje",
+        "approved": "Patvirtinta"
+      },
+      "noneToReview": "Šiuo metu nėra ką peržiūrėti."
     },
     "batch": {
       "sub": "{ads} · {creators} · atsiuntė {agency}",

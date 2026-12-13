@@ -53,7 +53,8 @@
       "request": "Vaše agentura žádá: {title}",
       "requestBody": "Pošlete soubor, až ho budete mít.",
       "upload": "Nahrát soubor",
-      "wave": "Schválit {count} položku v {wave} | Schválit {count} položek v {wave}"
+      "wave": "Schválit {count} položku v {wave} | Schválit {count} položek v {wave}",
+      "showAll": "Zobrazit všechny ({n})"
     }
   },
   "unavailable": {
@@ -308,7 +309,13 @@
       "sub": "Reklamy, které vám agentura poslala ke kontrole.",
       "empty": "Zatím vám nebyly poslány žádné reklamy.",
       "meta": "{ads} · {creators}",
-      "open": "Otevřít"
+      "open": "Otevřít",
+      "group": {
+        "review": "Ke kontrole",
+        "agency": "U vaší agentury",
+        "approved": "Schválené"
+      },
+      "noneToReview": "Teď není nic ke kontrole."
     },
     "batch": {
       "sub": "{ads} · {creators} · poslala {agency}",

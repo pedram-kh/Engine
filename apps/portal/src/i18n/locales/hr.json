@@ -53,7 +53,8 @@
       "request": "Vaša agencija traži: {title}",
       "requestBody": "Pošaljite datoteku kad je budete imali.",
       "upload": "Prenesi datoteku",
-      "wave": "Odobrite {count} stavku u {wave} | Odobrite {count} stavki u {wave}"
+      "wave": "Odobrite {count} stavku u {wave} | Odobrite {count} stavki u {wave}",
+      "showAll": "Prikaži sve ({n})"
     }
   },
   "unavailable": {
@@ -308,7 +309,13 @@
       "sub": "Oglasi koje vam je agencija poslala na pregled.",
       "empty": "Još vam nije poslan nijedan oglas.",
       "meta": "{ads} · {creators}",
-      "open": "Otvori"
+      "open": "Otvori",
+      "group": {
+        "review": "Za pregled",
+        "agency": "Kod vaše agencije",
+        "approved": "Odobreno"
+      },
+      "noneToReview": "Trenutačno nema ništa za pregled."
     },
     "batch": {
       "sub": "{ads} · {creators} · poslala {agency}",

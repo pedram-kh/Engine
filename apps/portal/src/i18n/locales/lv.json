@@ -53,7 +53,8 @@
       "request": "Jūsu aģentūra lūdz: {title}",
       "requestBody": "Nosūtiet failu, kad tas būs gatavs.",
       "upload": "Augšupielādēt failu",
-      "wave": "Apstipriniet {count} vienumu: {wave} | Apstipriniet {count} vienumus: {wave}"
+      "wave": "Apstipriniet {count} vienumu: {wave} | Apstipriniet {count} vienumus: {wave}",
+      "showAll": "Rādīt visus ({n})"
     }
   },
   "unavailable": {
@@ -308,7 +309,13 @@
       "sub": "Reklāmas, ko tava aģentūra tev nosūtīja pārskatīšanai.",
       "empty": "Tev vēl nav nosūtīta neviena reklāma.",
       "meta": "{ads} · {creators}",
-      "open": "Atvērt"
+      "open": "Atvērt",
+      "group": {
+        "review": "Jāpārskata",
+        "agency": "Pie tavas aģentūras",
+        "approved": "Apstiprināts"
+      },
+      "noneToReview": "Šobrīd nav nekā, ko pārskatīt."
     },
     "batch": {
       "sub": "{ads} · {creators} · nosūtīja {agency}",

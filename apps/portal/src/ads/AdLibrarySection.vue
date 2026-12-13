@@ -7,6 +7,9 @@
  * Walk ruling R.6.16 (F16, 2026-12-12): grouped wave, then creator, then hooks A, B, C (the server's order); small tiles, so one
  * creator's ads fit in a row; a card says "Hook A · V1" only; a count and two filters on top; "Download all" per creator and per wave
  * for the ads that may be downloaded, and a plain sentence where downloads are off.
+ *
+ * PL-8X walk ruling R.X.8 (B), the same folding as the agency's library: a wave folds (the newest open, the others closed with their
+ * count), its creators stand side by side, and a wave with one creator has one "Download all".
  */
 import { SignedThumb, clearMediaSrc, setMediaSrc } from '@catalyst/client-view/player'
 import { computed, nextTick, onMounted, ref } from 'vue'
@@ -78,6 +81,14 @@ const tree = computed(() =>
     })),
   })),
 )
+/** R.X.8: the newest wave (the server's first) starts open, the others closed; a press changes one and only that one. */
+const folded = ref<Record<string, boolean>>({})
+function isOpen(id: string): boolean {
+  return folded.value[id] === undefined ? tree.value[0]?.id === id : !folded.value[id]
+}
+function toggle(id: string): void {
+  folded.value = { ...folded.value, [id]: isOpen(id) }
+}
 const waveItems = computed(() => [
   { title: t('ads.library.allWaves'), value: '' },
   ...waves.value.map((w) => ({ title: w.name, value: w.id })),
@@ -200,7 +211,22 @@ onMounted(load)
         :data-test="`ads-library-wave-${w.id}`"
       >
         <div class="adlib__grouphead">
-          <h2 class="adlib__h2">{{ w.name }}</h2>
+          <h2 class="adlib__h2">
+            <button
+              type="button"
+              class="adlib__fold"
+              :aria-expanded="isOpen(w.id)"
+              :aria-controls="`adlib-wave-${w.id}`"
+              :data-test="`ads-library-fold-${w.id}`"
+              @click="toggle(w.id)"
+            >
+              <v-icon :icon="isOpen(w.id) ? 'mdi-chevron-down' : 'mdi-chevron-right'" size="20" />
+              <span>{{ w.name }}</span>
+              <span class="adlib__n">{{
+                t('ads.library.count', { count: w.items.length }, w.items.length)
+              }}</span>
+            </button>
+          </h2>
           <v-btn
             v-if="w.ready.length > 0"
             size="small"
@@ -224,69 +250,71 @@ onMounted(load)
         <p v-if="lineOf(`wave-${w.id}`)" class="adlib__line" role="status">
           {{ lineOf(`wave-${w.id}`) }}
         </p>
-        <div v-for="c in w.creators" :key="c.id" class="adlib__creator">
-          <div class="adlib__grouphead">
-            <h3 class="adlib__h3">{{ c.name }}</h3>
-            <v-btn
-              v-if="c.ready.length > 0"
-              size="small"
-              variant="text"
-              class="text-none"
-              prepend-icon="mdi-download"
-              :disabled="running"
-              :aria-label="`${t('ads.library.downloadAll', { n: c.ready.length })}: ${c.name}`"
-              :data-test="`ads-library-all-creator-${c.id}`"
-              @click="downloadAll(`creator-${c.id}`, c.ready)"
-              >{{ t('ads.library.downloadAll', { n: c.ready.length }) }}</v-btn
-            >
-          </div>
-          <p
-            v-if="w.ready.length > 0 && c.ready.length === 0"
-            class="adlib__line"
-            :data-test="`ads-library-off-creator-${c.id}`"
-          >
-            {{ t('ads.library.downloadsOff') }}
-          </p>
-          <p v-if="lineOf(`creator-${c.id}`)" class="adlib__line" role="status">
-            {{ lineOf(`creator-${c.id}`) }}
-          </p>
-          <div class="adlib__grid">
-            <article
-              v-for="i in c.items"
-              :key="i.id"
-              class="ads-card"
-              :data-test="`ads-library-item-${i.id}`"
-            >
-              <button
-                type="button"
-                class="adlib__pic"
-                :aria-label="t('ads.play', { ad: i.label })"
-                @click="play(i)"
+        <div v-if="isOpen(w.id)" :id="`adlib-wave-${w.id}`" class="adlib__creators">
+          <div v-for="c in w.creators" :key="c.id" class="adlib__creator">
+            <div class="adlib__grouphead">
+              <h3 class="adlib__h3">{{ c.name }}</h3>
+              <v-btn
+                v-if="c.ready.length > 0 && w.creators.length > 1"
+                size="small"
+                variant="text"
+                class="text-none"
+                prepend-icon="mdi-download"
+                :disabled="running"
+                :aria-label="`${t('ads.library.downloadAll', { n: c.ready.length })}: ${c.name}`"
+                :data-test="`ads-library-all-creator-${c.id}`"
+                @click="downloadAll(`creator-${c.id}`, c.ready)"
+                >{{ t('ads.library.downloadAll', { n: c.ready.length }) }}</v-btn
               >
-                <SignedThumb :url="i.thumbnail_url" :label="i.label" />
-                <span class="adlib__play" aria-hidden="true"
-                  ><v-icon icon="mdi-play" size="16"
-                /></span>
-                <span v-if="clipLength(i.version.duration_ms)" class="adlib__len">{{
-                  clipLength(i.version.duration_ms)
-                }}</span>
-              </button>
-              <div class="adlib__body">
-                <p class="adlib__label">
-                  {{ t('ads.labelVersion', { ad: i.label, n: i.version.number ?? 1 }) }}
-                </p>
-                <v-btn
-                  v-for="d in i.downloadable ? [i] : []"
-                  :key="d.id"
-                  icon="mdi-download"
-                  size="x-small"
-                  variant="text"
-                  :aria-label="t('ads.download', { ad: i.label })"
-                  :data-test="`ads-library-download-${i.id}`"
-                  @click="download(i)"
-                />
-              </div>
-            </article>
+            </div>
+            <p
+              v-if="w.ready.length > 0 && c.ready.length === 0"
+              class="adlib__line"
+              :data-test="`ads-library-off-creator-${c.id}`"
+            >
+              {{ t('ads.library.downloadsOff') }}
+            </p>
+            <p v-if="lineOf(`creator-${c.id}`)" class="adlib__line" role="status">
+              {{ lineOf(`creator-${c.id}`) }}
+            </p>
+            <div class="adlib__grid">
+              <article
+                v-for="i in c.items"
+                :key="i.id"
+                class="ads-card"
+                :data-test="`ads-library-item-${i.id}`"
+              >
+                <button
+                  type="button"
+                  class="adlib__pic"
+                  :aria-label="t('ads.play', { ad: i.label })"
+                  @click="play(i)"
+                >
+                  <SignedThumb :url="i.thumbnail_url" :label="i.label" />
+                  <span class="adlib__play" aria-hidden="true"
+                    ><v-icon icon="mdi-play" size="16"
+                  /></span>
+                  <span v-if="clipLength(i.version.duration_ms)" class="adlib__len">{{
+                    clipLength(i.version.duration_ms)
+                  }}</span>
+                </button>
+                <div class="adlib__body">
+                  <p class="adlib__label">
+                    {{ t('ads.labelVersion', { ad: i.label, n: i.version.number ?? 1 }) }}
+                  </p>
+                  <v-btn
+                    v-for="d in i.downloadable ? [i] : []"
+                    :key="d.id"
+                    icon="mdi-download"
+                    size="x-small"
+                    variant="text"
+                    :aria-label="t('ads.download', { ad: i.label })"
+                    :data-test="`ads-library-download-${i.id}`"
+                    @click="download(i)"
+                  />
+                </div>
+              </article>
+            </div>
           </div>
         </div>
       </section>
@@ -333,8 +361,33 @@ onMounted(load)
 .adlib__wave + .adlib__wave {
   margin-top: 28px;
 }
-.adlib__creator {
+.adlib__fold {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 8px;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.adlib__n {
+  font-size: 12px;
+  font-weight: 400;
+  color: rgb(var(--v-theme-on-surface-variant));
+}
+/* R.X.8: the creators of a wave side by side, each as wide as its own ads. */
+.adlib__creators {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 32px;
   margin-top: 10px;
+}
+.adlib__creator {
+  max-width: 100%;
 }
 .adlib__grouphead {
   display: flex;
@@ -359,10 +412,14 @@ onMounted(load)
   color: rgb(var(--v-theme-on-surface-variant));
 }
 .adlib__grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(112px, 124px));
+  display: flex;
+  flex-wrap: wrap;
   gap: 10px;
   margin-top: 6px;
+}
+.adlib__grid > .ads-card {
+  flex: none;
+  width: 124px;
 }
 .adlib__pic {
   position: relative;
@@ -423,9 +480,16 @@ onMounted(load)
     flex: 1 1 0;
     min-width: 0;
   }
+  .adlib__creator {
+    width: 100%;
+  }
   .adlib__grid {
+    display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 8px;
+  }
+  .adlib__grid > .ads-card {
+    width: auto;
   }
 }
 </style>

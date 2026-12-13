@@ -53,7 +53,8 @@
       "request": "Toimistosi pyytää: {title}",
       "requestBody": "Lähetä tiedosto, kun se on valmis.",
       "upload": "Lataa tiedosto",
-      "wave": "Hyväksy {count} kohde: {wave} | Hyväksy {count} kohdetta: {wave}"
+      "wave": "Hyväksy {count} kohde: {wave} | Hyväksy {count} kohdetta: {wave}",
+      "showAll": "Näytä kaikki ({n})"
     }
   },
   "unavailable": {
@@ -308,7 +309,13 @@
       "sub": "Mainokset, jotka toimistosi lähetti sinulle tarkistettaviksi.",
       "empty": "Sinulle ei ole vielä lähetetty mainoksia.",
       "meta": "{ads} · {creators}",
-      "open": "Avaa"
+      "open": "Avaa",
+      "group": {
+        "review": "Tarkistettavana",
+        "agency": "Toimistollasi",
+        "approved": "Hyväksytyt"
+      },
+      "noneToReview": "Juuri nyt ei ole mitään tarkistettavaa."
     },
     "batch": {
       "sub": "{ads} · {creators} · lähettäjä {agency}",

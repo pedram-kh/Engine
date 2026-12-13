@@ -53,7 +53,8 @@
       "request": "Ihre Agentur bittet um: {title}",
       "requestBody": "Schicken Sie die Datei, sobald Sie sie haben.",
       "upload": "Datei hochladen",
-      "wave": "{count} Element in {wave} freigeben | {count} Elemente in {wave} freigeben"
+      "wave": "{count} Element in {wave} freigeben | {count} Elemente in {wave} freigeben",
+      "showAll": "Alle {n} anzeigen"
     }
   },
   "unavailable": {
@@ -308,7 +309,13 @@
       "sub": "Die Anzeigen, die deine Agentur dir zur Prüfung geschickt hat.",
       "empty": "Dir wurden noch keine Anzeigen geschickt.",
       "meta": "{ads} · {creators}",
-      "open": "Öffnen"
+      "open": "Öffnen",
+      "group": {
+        "review": "Zu prüfen",
+        "agency": "Bei deiner Agentur",
+        "approved": "Freigegeben"
+      },
+      "noneToReview": "Im Moment gibt es nichts zu prüfen."
     },
     "batch": {
       "sub": "{ads} · {creators} · gesendet von {agency}",

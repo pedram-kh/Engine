@@ -5,6 +5,9 @@
  *
  * Walk rulings of 2026-12-12: each batch says where it stands, the ones to review first (R.6.10, the server's order); two tabs, Batches
  * and Library (`?tab=library`), each read only when it is opened (R.6.16).
+ *
+ * PL-8X walk ruling R.X.12 (K): the batches under three headings with their counts, "To review", "With your agency" and "Approved"; the
+ * last two start folded.
  */
 import { formatDate } from '@catalyst/client-view'
 import { computed, onMounted, ref } from 'vue'
@@ -36,6 +39,26 @@ const WORDS: Readonly<Record<AdBatchStatus, string>> = {
   approved: 'ads.status.approved',
 }
 
+type GroupKey = 'review' | 'agency' | 'approved'
+const GROUP_OF: Readonly<Record<AdBatchStatus, GroupKey>> = {
+  to_review: 'review',
+  new_version: 'review',
+  feedback_sent: 'agency',
+  approved: 'approved',
+}
+const GROUP_WORDS: Readonly<Record<GroupKey, string>> = {
+  review: 'ads.list.group.review',
+  agency: 'ads.list.group.agency',
+  approved: 'ads.list.group.approved',
+}
+const open = ref<Record<GroupKey, boolean>>({ review: true, agency: false, approved: false })
+const groups = computed(() =>
+  (['review', 'agency', 'approved'] as const).map((g) => ({
+    key: g,
+    rows: rows.value.filter((b) => GROUP_OF[b.status] === g),
+  })),
+)
+
 async function pick(next: unknown): Promise<void> {
   if (next === tab.value) return
   await router.replace({
@@ -60,7 +83,7 @@ async function load(): Promise<void> {
     state.value = 'error'
   }
 }
-function open(id: string): void {
+function openBatch(id: string): void {
   void router.push({ name: 'ads-batch', params: { key, batch: id } })
 }
 onMounted(() => {
@@ -104,42 +127,75 @@ onMounted(() => {
       <p v-if="rows.length === 0" class="ads-empty text-body-2" data-test="ads-empty">
         {{ t('ads.list.empty') }}
       </p>
-      <div v-else class="ads-list" data-test="ads-batches">
-        <article
-          v-for="b in rows"
-          :key="b.id"
-          class="ads-card ads-list__row"
-          :data-test="`ads-batch-${b.id}`"
+      <div v-else data-test="ads-batches">
+        <section
+          v-for="g in groups"
+          :key="g.key"
+          class="ads-group"
+          :data-test="`ads-group-${g.key}`"
         >
-          <div>
-            <h2 class="ads-list__name">{{ b.name }}</h2>
-            <p class="ads-list__meta">
-              <template v-if="b.wave.name">{{ b.wave.name }} · </template
-              >{{
-                t('ads.list.meta', {
-                  ads: t('ads.count.ads', b.item_count),
-                  creators: t('ads.count.creators', b.creator_count),
-                })
-              }}
-              ·
-              {{ formatDate(b.sent_at, locale) }}
-            </p>
-            <span
-              class="ads-pill ads-list__status"
-              :class="PILLS[b.status]"
-              :data-test="`ads-batch-status-${b.id}`"
-              >{{ t(WORDS[b.status]) }}</span
+          <h2 class="ads-group__head">
+            <button
+              type="button"
+              class="ads-group__fold"
+              :aria-expanded="open[g.key]"
+              :aria-controls="`ads-group-${g.key}`"
+              :disabled="g.rows.length === 0"
+              :data-test="`ads-group-fold-${g.key}`"
+              @click="open[g.key] = !open[g.key]"
             >
-          </div>
-          <v-btn
-            color="primary"
-            variant="flat"
-            class="text-none"
-            :data-test="`ads-batch-open-${b.id}`"
-            @click="open(b.id)"
-            >{{ t('ads.list.open') }}</v-btn
+              <v-icon :icon="open[g.key] ? 'mdi-chevron-down' : 'mdi-chevron-right'" size="20" />
+              {{ t(GROUP_WORDS[g.key]) }}
+              <span class="ads-group__n" :data-test="`ads-group-count-${g.key}`">{{
+                g.rows.length
+              }}</span>
+            </button>
+          </h2>
+          <p
+            v-if="g.key === 'review' && g.rows.length === 0"
+            class="ads-group__none"
+            data-test="ads-group-none"
           >
-        </article>
+            {{ t('ads.list.noneToReview') }}
+          </p>
+          <div v-if="open[g.key] && g.rows.length > 0" :id="`ads-group-${g.key}`" class="ads-list">
+            <article
+              v-for="b in g.rows"
+              :key="b.id"
+              class="ads-card ads-list__row"
+              :data-test="`ads-batch-${b.id}`"
+            >
+              <div>
+                <h3 class="ads-list__name">{{ b.name }}</h3>
+                <p class="ads-list__meta">
+                  <template v-if="b.wave.name">{{ b.wave.name }} · </template
+                  >{{
+                    t('ads.list.meta', {
+                      ads: t('ads.count.ads', b.item_count),
+                      creators: t('ads.count.creators', b.creator_count),
+                    })
+                  }}
+                  ·
+                  {{ formatDate(b.sent_at, locale) }}
+                </p>
+                <span
+                  class="ads-pill ads-list__status"
+                  :class="PILLS[b.status]"
+                  :data-test="`ads-batch-status-${b.id}`"
+                  >{{ t(WORDS[b.status]) }}</span
+                >
+              </div>
+              <v-btn
+                color="primary"
+                variant="flat"
+                class="text-none"
+                :data-test="`ads-batch-open-${b.id}`"
+                @click="openBatch(b.id)"
+                >{{ t('ads.list.open') }}</v-btn
+              >
+            </article>
+          </div>
+        </section>
       </div>
     </template>
   </PortalShell>
@@ -148,6 +204,44 @@ onMounted(() => {
 <style scoped>
 .ads-tabs {
   margin-bottom: 20px;
+}
+.ads-group + .ads-group {
+  margin-top: 20px;
+}
+.ads-group__head {
+  margin: 0 0 8px;
+  font-size: 16px;
+  font-weight: 500;
+}
+.ads-group__fold {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.ads-group__fold:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+.ads-group__n {
+  min-width: 22px;
+  padding: 0 7px;
+  border-radius: 999px;
+  font-size: 12px;
+  line-height: 20px;
+  text-align: center;
+  background: rgba(var(--v-theme-on-surface), 0.08);
+  color: rgb(var(--v-theme-on-surface-variant));
+}
+.ads-group__none {
+  margin: 0;
+  font-size: 13px;
+  color: rgb(var(--v-theme-on-surface-variant));
 }
 .ads-list__status {
   margin-top: 8px;

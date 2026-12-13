@@ -53,7 +53,8 @@
       "request": "Your agency asked for: {title}",
       "requestBody": "Send the file when you have it.",
       "upload": "Upload a file",
-      "wave": "Approve {count} item in {wave} | Approve {count} items in {wave}"
+      "wave": "Approve {count} item in {wave} | Approve {count} items in {wave}",
+      "showAll": "Show all {n}"
     }
   },
   "unavailable": {
@@ -308,7 +309,13 @@
       "sub": "The ads your agency sent for your review.",
       "empty": "No ads have been sent to you yet.",
       "meta": "{ads} from {creators}",
-      "open": "Open"
+      "open": "Open",
+      "group": {
+        "review": "To review",
+        "agency": "With your agency",
+        "approved": "Approved"
+      },
+      "noneToReview": "Nothing to review right now."
     },
     "batch": {
       "sub": "{ads} from {creators} · sent by {agency}",

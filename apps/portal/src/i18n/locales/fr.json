@@ -53,7 +53,8 @@
       "request": "Votre agence demande : {title}",
       "requestBody": "Envoyez le fichier quand vous l’aurez.",
       "upload": "Téléverser un fichier",
-      "wave": "Approuver {count} élément dans {wave} | Approuver {count} éléments dans {wave}"
+      "wave": "Approuver {count} élément dans {wave} | Approuver {count} éléments dans {wave}",
+      "showAll": "Tout afficher ({n})"
     }
   },
   "unavailable": {
@@ -308,7 +309,13 @@
       "sub": "Les publicités que votre agence vous a envoyées pour validation.",
       "empty": "Aucune publicité ne vous a encore été envoyée.",
       "meta": "{ads} · {creators}",
-      "open": "Ouvrir"
+      "open": "Ouvrir",
+      "group": {
+        "review": "À vérifier",
+        "agency": "Chez votre agence",
+        "approved": "Approuvées"
+      },
+      "noneToReview": "Rien à vérifier pour le moment."
     },
     "batch": {
       "sub": "{ads} · {creators} · envoyé par {agency}",

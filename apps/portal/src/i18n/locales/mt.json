@@ -53,7 +53,8 @@
       "request": "L-aġenzija tiegħek talbet: {title}",
       "requestBody": "Ibgħat il-fajl meta jkollok.",
       "upload": "Tella’ fajl",
-      "wave": "Approva {count} oġġett f’{wave} | Approva {count} oġġetti f’{wave}"
+      "wave": "Approva {count} oġġett f’{wave} | Approva {count} oġġetti f’{wave}",
+      "showAll": "Uri kollha ({n})"
     }
   },
   "unavailable": {
@@ -308,7 +309,13 @@
       "sub": "Ir-reklami li l-aġenzija tiegħek bagħtitlek biex teżaminahom.",
       "empty": "Għadhom ma ntbagħtulek l-ebda reklami.",
       "meta": "{ads} · {creators}",
-      "open": "Iftaħ"
+      "open": "Iftaħ",
+      "group": {
+        "review": "Għar-reviżjoni",
+        "agency": "Għand l-aġenzija tiegħek",
+        "approved": "Approvati"
+      },
+      "noneToReview": "Bħalissa m’hemm xejn x’tirrevedi."
     },
     "batch": {
       "sub": "{ads} · {creators} · mibgħut minn {agency}",

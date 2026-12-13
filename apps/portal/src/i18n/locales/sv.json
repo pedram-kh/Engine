@@ -53,7 +53,8 @@
       "request": "Din byrå har bett om: {title}",
       "requestBody": "Skicka filen när du har den.",
       "upload": "Ladda upp en fil",
-      "wave": "Godkänn {count} post i {wave} | Godkänn {count} poster i {wave}"
+      "wave": "Godkänn {count} post i {wave} | Godkänn {count} poster i {wave}",
+      "showAll": "Visa alla {n}"
     }
   },
   "unavailable": {
@@ -308,7 +309,13 @@
       "sub": "Annonserna som din byrå har skickat till dig för granskning.",
       "empty": "Inga annonser har skickats till dig än.",
       "meta": "{ads} · {creators}",
-      "open": "Öppna"
+      "open": "Öppna",
+      "group": {
+        "review": "Att granska",
+        "agency": "Hos din byrå",
+        "approved": "Godkända"
+      },
+      "noneToReview": "Det finns inget att granska just nu."
     },
     "batch": {
       "sub": "{ads} · {creators} · skickat av {agency}",

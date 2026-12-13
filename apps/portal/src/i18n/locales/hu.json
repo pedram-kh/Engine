@@ -53,7 +53,8 @@
       "request": "Az ügynökség ezt kéri: {title}",
       "requestBody": "Küldje el a fájlt, ha megvan.",
       "upload": "Fájl feltöltése",
-      "wave": "Hagyjon jóvá {count} elemet itt: {wave} | Hagyjon jóvá {count} elemet itt: {wave}"
+      "wave": "Hagyjon jóvá {count} elemet itt: {wave} | Hagyjon jóvá {count} elemet itt: {wave}",
+      "showAll": "Mind megjelenítése ({n})"
     }
   },
   "unavailable": {
@@ -308,7 +309,13 @@
       "sub": "A hirdetések, amelyeket az ügynökséged átnézésre küldött.",
       "empty": "Még nem küldtek neked hirdetést.",
       "meta": "{ads} · {creators}",
-      "open": "Megnyitás"
+      "open": "Megnyitás",
+      "group": {
+        "review": "Ellenőrzésre vár",
+        "agency": "Az ügynökségednél",
+        "approved": "Jóváhagyva"
+      },
+      "noneToReview": "Jelenleg nincs mit átnézni."
     },
     "batch": {
       "sub": "{ads} · {creators} · küldte: {agency}",

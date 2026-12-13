@@ -53,7 +53,8 @@
       "request": "Je bureau vraagt om: {title}",
       "requestBody": "Stuur het bestand als je het hebt.",
       "upload": "Een bestand uploaden",
-      "wave": "Keur {count} item goed in {wave} | Keur {count} items goed in {wave}"
+      "wave": "Keur {count} item goed in {wave} | Keur {count} items goed in {wave}",
+      "showAll": "Alle {n} tonen"
     }
   },
   "unavailable": {
@@ -308,7 +309,13 @@
       "sub": "De advertenties die je bureau je ter beoordeling stuurde.",
       "empty": "Er zijn je nog geen advertenties gestuurd.",
       "meta": "{ads} · {creators}",
-      "open": "Openen"
+      "open": "Openen",
+      "group": {
+        "review": "Te beoordelen",
+        "agency": "Bij je bureau",
+        "approved": "Goedgekeurd"
+      },
+      "noneToReview": "Er is nu niets te beoordelen."
     },
     "batch": {
       "sub": "{ads} · {creators} · gestuurd door {agency}",

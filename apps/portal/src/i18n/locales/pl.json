@@ -53,7 +53,8 @@
       "request": "Twoja agencja prosi o: {title}",
       "requestBody": "Wyślij plik, gdy go będziesz mieć.",
       "upload": "Prześlij plik",
-      "wave": "Zatwierdź {count} element w {wave} | Zatwierdź {count} elementów w {wave}"
+      "wave": "Zatwierdź {count} element w {wave} | Zatwierdź {count} elementów w {wave}",
+      "showAll": "Pokaż wszystkie ({n})"
     }
   },
   "unavailable": {
@@ -308,7 +309,13 @@
       "sub": "Reklamy, które agencja wysłała ci do przejrzenia.",
       "empty": "Nie wysłano ci jeszcze żadnych reklam.",
       "meta": "{ads} · {creators}",
-      "open": "Otwórz"
+      "open": "Otwórz",
+      "group": {
+        "review": "Do sprawdzenia",
+        "agency": "U twojej agencji",
+        "approved": "Zatwierdzone"
+      },
+      "noneToReview": "Teraz nie ma nic do sprawdzenia."
     },
     "batch": {
       "sub": "{ads} · {creators} · wysłała {agency}",

@@ -53,7 +53,8 @@
       "request": "La tua agenzia ha chiesto: {title}",
       "requestBody": "Invia il file quando ce l’hai.",
       "upload": "Carica un file",
-      "wave": "Approva {count} elemento in {wave} | Approva {count} elementi in {wave}"
+      "wave": "Approva {count} elemento in {wave} | Approva {count} elementi in {wave}",
+      "showAll": "Mostra tutti ({n})"
     }
   },
   "unavailable": {
@@ -308,7 +309,13 @@
       "sub": "Gli annunci che la tua agenzia ti ha inviato da rivedere.",
       "empty": "Non ti è ancora stato inviato nessun annuncio.",
       "meta": "{ads} · {creators}",
-      "open": "Apri"
+      "open": "Apri",
+      "group": {
+        "review": "Da rivedere",
+        "agency": "Dalla tua agenzia",
+        "approved": "Approvati"
+      },
+      "noneToReview": "Al momento non c’è nulla da rivedere."
     },
     "batch": {
       "sub": "{ads} · {creators} · inviato da {agency}",

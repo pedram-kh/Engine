@@ -53,7 +53,8 @@
       "request": "Su agencia ha pedido: {title}",
       "requestBody": "Envíe el archivo cuando lo tenga.",
       "upload": "Subir un archivo",
-      "wave": "Aprobar {count} elemento en {wave} | Aprobar {count} elementos en {wave}"
+      "wave": "Aprobar {count} elemento en {wave} | Aprobar {count} elementos en {wave}",
+      "showAll": "Mostrar los {n}"
     }
   },
   "unavailable": {
@@ -308,7 +309,13 @@
       "sub": "Los anuncios que tu agencia te ha enviado para revisar.",
       "empty": "Todavía no te han enviado anuncios.",
       "meta": "{ads} · {creators}",
-      "open": "Abrir"
+      "open": "Abrir",
+      "group": {
+        "review": "Por revisar",
+        "agency": "Con tu agencia",
+        "approved": "Aprobados"
+      },
+      "noneToReview": "No hay nada por revisar ahora mismo."
     },
     "batch": {
       "sub": "{ads} · {creators} · enviado por {agency}",

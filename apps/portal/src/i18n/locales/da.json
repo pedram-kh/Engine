@@ -53,7 +53,8 @@
       "request": "Dit bureau har bedt om: {title}",
       "requestBody": "Send filen, når du har den.",
       "upload": "Upload en fil",
-      "wave": "Godkend {count} element i {wave} | Godkend {count} elementer i {wave}"
+      "wave": "Godkend {count} element i {wave} | Godkend {count} elementer i {wave}",
+      "showAll": "Vis alle {n}"
     }
   },
   "unavailable": {
@@ -308,7 +309,13 @@
       "sub": "De annoncer, dit bureau har sendt dig til gennemsyn.",
       "empty": "Der er endnu ikke sendt annoncer til dig.",
       "meta": "{ads} · {creators}",
-      "open": "Åbn"
+      "open": "Åbn",
+      "group": {
+        "review": "Til gennemgang",
+        "agency": "Hos dit bureau",
+        "approved": "Godkendt"
+      },
+      "noneToReview": "Der er intet at gennemgå lige nu."
     },
     "batch": {
       "sub": "{ads} · {creators} · sendt af {agency}",

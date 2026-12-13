@@ -53,7 +53,8 @@
       "request": "A sua agência pediu: {title}",
       "requestBody": "Envie o ficheiro quando o tiver.",
       "upload": "Carregar um ficheiro",
-      "wave": "Aprovar {count} item em {wave} | Aprovar {count} itens em {wave}"
+      "wave": "Aprovar {count} item em {wave} | Aprovar {count} itens em {wave}",
+      "showAll": "Mostrar todos ({n})"
     }
   },
   "unavailable": {
@@ -308,7 +309,13 @@
       "sub": "Os anúncios que a sua agência lhe enviou para rever.",
       "empty": "Ainda não lhe foram enviados anúncios.",
       "meta": "{ads} · {creators}",
-      "open": "Abrir"
+      "open": "Abrir",
+      "group": {
+        "review": "Para rever",
+        "agency": "Com a sua agência",
+        "approved": "Aprovados"
+      },
+      "noneToReview": "De momento não há nada para rever."
     },
     "batch": {
       "sub": "{ads} · {creators} · enviado por {agency}",

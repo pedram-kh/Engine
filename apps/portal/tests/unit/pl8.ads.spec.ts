@@ -291,7 +291,7 @@ describe('g. the Ads tab', () => {
     w.unmount()
   })
 
-  it('R.6.10: each batch says where it stands, in the server’s order', async () => {
+  it('PL-8X R.X.12: three headings with their counts, the last two folded; opened, each batch says where it stands (R.6.10)', async () => {
     vi.mocked(adsApi.batches).mockResolvedValue({
       batches: [
         batchRow('b1', 'to_review'),
@@ -301,10 +301,40 @@ describe('g. the Ads tab', () => {
       ],
     })
     const { w } = await mountAt(AdsPage, 'ads')
-    const words = [...document.body.querySelectorAll('[data-test^="ads-batch-status-"]')].map((e) =>
-      e.textContent?.trim(),
-    )
-    expect(words).toEqual(['To review', 'New version to review', 'Feedback sent', 'Approved'])
+    const words = () =>
+      [...document.body.querySelectorAll('[data-test^="ads-batch-status-"]')].map((e) =>
+        e.textContent?.trim(),
+      )
+    const fold = (g: string) => q(`[data-test="ads-group-fold-${g}"]`)
+    expect(
+      ['review', 'agency', 'approved'].map((g) => [
+        text(`[data-test="ads-group-fold-${g}"]`)
+          .replace(/\s*\d+$/, '')
+          .trim(),
+        text(`[data-test="ads-group-count-${g}"]`).trim(),
+        fold(g)?.getAttribute('aria-expanded'),
+      ]),
+    ).toEqual([
+      ['To review', '2', 'true'],
+      ['With your agency', '1', 'false'],
+      ['Approved', '1', 'false'],
+    ])
+    expect(words()).toEqual(['To review', 'New version to review'])
+    fold('agency')?.click()
+    fold('approved')?.click()
+    await settle()
+    expect(words()).toEqual(['To review', 'New version to review', 'Feedback sent', 'Approved'])
+    expect(q('[data-test="ads-group-none"]')).toBeNull()
+    w.unmount()
+  })
+
+  it('PL-8X R.X.12: nothing to review: the line says so and the other headings keep their counts', async () => {
+    vi.mocked(adsApi.batches).mockResolvedValue({
+      batches: [batchRow('b1', 'approved'), batchRow('b2', 'approved')],
+    })
+    const { w } = await mountAt(AdsPage, 'ads')
+    expect(text('[data-test="ads-group-none"]')).toBe('Nothing to review right now.')
+    expect(text('[data-test="ads-group-count-approved"]').trim()).toBe('2')
     w.unmount()
   })
 
@@ -919,6 +949,40 @@ describe('l. Home: what needs you', () => {
     w.unmount()
   })
 
+  it.each([
+    [3, 3, false],
+    [5, 3, true],
+  ])(
+    'PL-8X R.X.11: %i batches to review: %i cards, "Show all" %s; a press shows every one',
+    async (n, shown, more) => {
+      vi.mocked(adsApi.batches).mockResolvedValue({
+        batches: Array.from({ length: n }, (_, i) => ({
+          status: 'to_review' as const,
+          id: `b${i + 1}`,
+          name: `Batch ${i + 1}`,
+          wave: { name: null },
+          sent_at: '',
+          send_number: 1,
+          item_count: 2,
+          creator_count: 1,
+        })),
+      })
+      const { w } = await mountAt(HomePage, 'home')
+      const cards = () => document.body.querySelectorAll('[data-test^="home-need-ads-"]').length
+      expect(cards()).toBe(shown)
+      const all = q('[data-test="home-needs-all"]')
+      expect(all !== null).toBe(more)
+      if (more) {
+        expect(all?.textContent?.trim()).toBe(`Show all ${n}`)
+        all?.click()
+        await settle()
+        expect(cards()).toBe(n)
+        expect(q('[data-test="home-needs-all"]')).toBeNull()
+      }
+      w.unmount()
+    },
+  )
+
   it('a submitted batch is not an item', async () => {
     vi.mocked(adsApi.overview).mockResolvedValue(overview({ submitted: true }))
     vi.mocked(adsApi.batches).mockResolvedValue({
@@ -988,7 +1052,14 @@ describe('m. the Library', () => {
     expect(text('[data-test="ads-library-wave-w1"]')).toContain('October')
     expect(text('[data-test="ads-library-item-l1"]')).not.toContain('Mia Creator')
     expect(text('[data-test="ads-library-all-wave-w1"]')).toContain('Download all (1)')
-    expect(q('[data-test="ads-library-all-creator-s1"]')).not.toBeNull()
+    // PL-8X R.X.8: one creator in the wave: the wave's button only. The newest wave is open, the other folded with its count.
+    expect(q('[data-test="ads-library-all-creator-s1"]')).toBeNull()
+    expect(q('[data-test="ads-library-fold-w1"]')?.getAttribute('aria-expanded')).toBe('true')
+    expect(q('[data-test="ads-library-fold-w2"]')?.getAttribute('aria-expanded')).toBe('false')
+    expect(text('[data-test="ads-library-fold-w2"]')).toContain('1')
+    expect(q('[data-test="ads-library-item-l2"]')).toBeNull()
+    q('[data-test="ads-library-fold-w2"]')?.click()
+    await settle()
     expect(q('[data-test="ads-library-off-wave-w1"]')).toBeNull()
     expect(q('[data-test="ads-library-all-wave-w2"]')).toBeNull()
     expect(q('[data-test="ads-library-all-creator-s2"]')).toBeNull()

@@ -53,7 +53,8 @@
       "request": "Teie agentuur palub: {title}",
       "requestBody": "Saatke fail, kui see teil olemas on.",
       "upload": "Laadi fail üles",
-      "wave": "Kinnitage {count} üksus kohas {wave} | Kinnitage {count} üksust kohas {wave}"
+      "wave": "Kinnitage {count} üksus kohas {wave} | Kinnitage {count} üksust kohas {wave}",
+      "showAll": "Näita kõiki ({n})"
     }
   },
   "unavailable": {
@@ -308,7 +309,13 @@
       "sub": "Reklaamid, mille sinu agentuur sulle ülevaatamiseks saatis.",
       "empty": "Sulle pole veel reklaame saadetud.",
       "meta": "{ads} · {creators}",
-      "open": "Ava"
+      "open": "Ava",
+      "group": {
+        "review": "Ülevaatamiseks",
+        "agency": "Sinu agentuuri käes",
+        "approved": "Kinnitatud"
+      },
+      "noneToReview": "Praegu pole midagi üle vaadata."
     },
     "batch": {
       "sub": "{ads} · {creators} · saatis {agency}",
