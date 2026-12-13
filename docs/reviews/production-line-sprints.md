@@ -1966,7 +1966,11 @@ origin>`, `img-src 'self' data: blob: <API origin> <storage origin>`, `media-src
 
 ### PL-8 walk fixes F1 to F17 (2026-12-12 and 2026-12-13; rulings R.6.1 to R.6.17 in `pl-8-plan.md`)
 
-Pedram walked the whole flow on 2026-12-12; it works. The 17 fixes are built and wait for his short re-check; not pushed. Review:
+Pedram walked the whole flow on 2026-12-12; it works. The 17 fixes are built.
+
+**PL-8 walk fixes pushed 2026-12-13 before Pedram's re-check, by his decision. PL-8 is NOT closed: it closes when the re-check passes
+and CI is green. The re-check is the first part of the next chunk's walk.** Staging is not deployed (postponed by Pedram until after
+the next chunk). Review:
 `pl-8-fixes-review.md`; break-reverts: `pl-8-fixes-break-reverts.md`; changed screens: `pl-8-design-differences.md`, last part.
 
 **Merge checklist, added (names only; no values):**

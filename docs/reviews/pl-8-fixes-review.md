@@ -1,12 +1,16 @@
 # PL-8 walk fixes F1 to F17 — review (2026-12-13)
 
 **PROD-DATA RISK: NONE.** One migration, `2026_12_12_100600_add_held_submission_to_editing_comments_table.php`: a new file, additive,
-schema only. It adds one nullable column (`held_submission_id`) with its foreign key, index and CHECK (`chk_ec_held`) to
-`editing_comments`; no row is read or changed; `lock_timeout` first. No environment but local has any PL-7 or PL-8 migration (staging
-runs `d710c0cf`, production runs `main`; deploy log). No data command. `client_ad_review_enabled` stays OFF.
+schema only: one new empty column, additive, on a table that no server has yet. The column is `held_submission_id` (nullable), with its
+foreign key, index and CHECK (`chk_ec_held`), on `editing_comments`; no row is read or changed; `lock_timeout` first. No environment but
+local and CI has any PL-7 or PL-8 migration (staging runs `d710c0cf`, production runs `main`; deploy log). No data command.
+`client_ad_review_enabled` stays OFF.
 
 Rulings: `pl-8-plan.md` R.6.1 to R.6.17 (Pedram, 2026-12-12). Break-reverts: `pl-8-fixes-break-reverts.md`. Screens against the
-frames: `pl-8-design-differences.md`, last part. **Nothing is pushed.** A short re-check walk by Pedram follows.
+frames: `pl-8-design-differences.md`, last part.
+
+**PL-8 walk fixes pushed 2026-12-13 before Pedram's re-check, by his decision. PL-8 is NOT closed:** it closes when the re-check passes
+and CI is green. The re-check is the first part of the next chunk's walk. Staging is not deployed.
 
 ## Where it started
 
@@ -32,8 +36,10 @@ second is explained by RQ8 and by F8 ("the product was right"), so the work went
 | `18effc70` | Test gap found by a break: an unsent drawing stays with its ad                        |
 | `112649b0` | Browser specs: an intermittent failure in the tests themselves                        |
 | `83c5b442` | F8: the second free creator had an e-mail already in use; the walk seed stopped on it |
+| `24d85d3f` | This review, the break-reverts and the records                                        |
+| `4c38705b` | The review page's unit test answered too few calls (see "Tests", the correction)      |
 
-The commit with this file comes after them.
+The two commits found at the start (`b5c71954`, `febc5655`) go up with them, and so does the commit with this text.
 
 ## Each fix
 
@@ -74,32 +80,42 @@ The commit with this file comes after them.
 
 ## Tests
 
-| What                                          | SQLite                 | PostgreSQL 16         |
-| --------------------------------------------- | ---------------------- | --------------------- |
-| Editing folder                                | 333 passed, 11 skipped | 342 passed, 2 skipped |
-| Portal folder                                 | 399 passed, 2 skipped  | 401 passed            |
-| Audit folder                                  | 50 passed              | 50 passed             |
-| Erasure folder                                | 341 passed, 1 skipped  | 342 passed            |
-| Tenancy folder                                | 41 passed              | 41 passed             |
-| Core/Architecture                             | 4 passed               | 4 passed              |
-| `StrategySchemaTest`                          | 10 passed              | 10 passed             |
-| `ClientAdWalkFixesTest` after its last change | 13 passed              | 13 passed             |
+All run again before the push (2026-12-13), on the final application code (`83c5b442`), folder by folder on SQLite and **each of the 251
+files alone** on PostgreSQL 16:
 
-- Migration up, down, up on PostgreSQL 16, 17 and 18: clean, about 5 ms, the schema before and after equal.
+| What                            | SQLite                    | PostgreSQL 16 (files)       |
+| ------------------------------- | ------------------------- | --------------------------- |
+| Editing folder                  | 333 passed, 11 skipped    | 342 passed, 2 skipped (48)  |
+| Portal folder                   | 399 passed, 2 skipped     | 401 passed (51)             |
+| Audit folder                    | 50 passed                 | 50 passed                   |
+| Erasure folder                  | 341 passed, 1 skipped     | 342 passed                  |
+| Tenancy folder                  | 41 passed                 | 41 passed (6)               |
+| Strategy folder                 | 848 passed, 44 skipped    | 890 passed, 2 skipped (105) |
+| Core/Architecture               | 4 passed                  | 4 passed (2)                |
+| Lock proofs of PL-8 (two files) | not run (PostgreSQL only) | 14 passed (2)               |
+
+- The migration up, down, up on PostgreSQL 16, 17 and 18, run again: clean, 4.5 to 5.6 ms, the schema after the first and the second up
+  equal on each. `tests/Support/pl_migrations.txt` holds it (line 102); `PlMigrationListTest` 2 passed.
 - Larastan on the whole backend with tests: no errors. Pint: clean.
-- `apps/main` Vitest by folder: all passed, except `appIconAssets.spec.ts` (2, only on this machine: tech-debt 27, 43, 91, 106). Type
-  check clean; lint 0 errors, 14 warnings; build passes.
-- `apps/portal` Vitest: 314 passed; type check, lint and build pass. `packages/client-view`: 162 passed, type check clean.
-- Browser specs, each alone with its own database:
+- `apps/main` Vitest, every folder: all passed, except `appIconAssets.spec.ts`: **2 failed on this Mac**, the known pair (tech-debt 27,
+  43, 91, 106; green in CI run 48574029749; no commit here touches those files). Type check clean; lint 0 errors, 14 warnings.
+- `apps/portal` Vitest: 314 passed; type check and lint clean. `packages/client-view`: 162 passed; type check and lint clean.
+- Both builds passed after the last change to application code of the two apps (`0ea9bcb6`); not repeated.
+- Browser specs, each FILE alone with its own database, all run again, none skipped:
 
-| Config              | Passed                                                                   |
-| ------------------- | ------------------------------------------------------------------------ |
-| main pl8            | 7                                                                        |
-| main pl71           | editor 3, admin 2, noworkspace 4, walkfixes 3, mails 1                   |
-| main pl72, pl73     | 6, 7                                                                     |
-| portal pl8          | 14                                                                       |
-| portal earlier ones | base 11, pl42 20, pl51 36, pl61 16, pl62 18, pl63 19, pl6x1 10, pl6x2 13 |
+| Files       | Passed                                                                                                            |
+| ----------- | ----------------------------------------------------------------------------------------------------------------- |
+| main pl71   | admin 2, editor 3, mails 1, noworkspace 4, walkfixes 3                                                            |
+| main others | pl72 6, pl73 7, pl8 7                                                                                             |
+| portal pl42 | agency 5, design 7, measure 1, portal 7                                                                           |
+| portal pl51 | agency 35 (its own 16 plus the 19 of portal, which it depends on), portal 19, sectionswitch 1: 36 different tests |
+| portal rest | pl61 16, pl62 18, pl63 19, pl6x1 10, pl6x2 13, pl8 14, base 11                                                    |
 
+- **Correction: the first version of this review said every `apps/main` folder passed. That was wrong for `src/modules/editing`.** Its 267
+  tests passed, but the run ended with 2 unhandled errors and exit code 1; only the count had been read. Cause: in
+  `clientWalkFixes.spec.ts` the pretend server lacked two calls the review page makes (the job and its ads). A fault of the test, not of
+  the product. Fixed in `4c38705b`; the file (12) and the folder (267) now end with exit 0, and the break M14 is still seen (M14b). CI
+  would have been red.
 - **One intermittent failure, found and fixed.** The main pl8 spec failed once in 8 runs. Reproduced under load: the test pressed
   "Approved" while the menu of the ad before was still fading out, so two entries matched. A fault of the test, not of the product.
   Both pl8 specs now wait for the menu to close (`112649b0`); 6 of 6 under the same load after.
@@ -119,11 +135,13 @@ in no file of the walk folder. The database still holds accounts with that passw
    finished with exit 0. During the second one Vitest ran too (no shared database).
 4. Prettier was run with `--write` from the shell on two spec files; the commit hook formats as well.
 5. In the walk folder (not the repository) `ids.sh` was changed and `shoot-fixes.mjs` written by a script.
-6. 18 busy loops were run twice to load this machine for the intermittent failure; stopped by their pids.
+6. The final completion of this file (2026-12-13) was written by a Python script, not by the file tool.
+7. 18 busy loops were run twice to load this machine for the intermittent failure; stopped by their pids.
 
 ## Not run, not read, not proven
 
-- CI has not seen any of this.
+- CI had not seen any of this when it was written; its run was not waited for (Pedram's instruction).
+- Pedram's re-check of F1 to F17 has not happened.
 - Figma was not read in this round; the changed screens are compared with the notes of 2026-12-10.
 - The client's page with one folder per creator (two creators in a batch) was tested with Vitest but **not seen in a browser** in this
   round: every seeded batch has one creator. Sending Klara and Lars together in the re-check shows it.
@@ -131,7 +149,6 @@ in no file of the walk folder. The database still holds accounts with that passw
 - The 23 other languages: machine-written, not read by a native speaker (tech-debt 184).
 - The agency's 390 px pictures were not read (the agency app is desktop only).
 - "Download all" was pressed in the test browser, not against a slow connection or a browser that asks before several downloads.
-- After the two last test commits the whole Editing and Portal folders were not run again; only the changed files were.
 
 ## Open questions
 

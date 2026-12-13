@@ -36,23 +36,24 @@ repository). Backend runs on SQLite in memory unless said; screens with Vitest; 
 
 ## Agency and editor screens
 
-| #   | Gate (what was broken)                                                  | Test seen red                      | Result        |
-| --- | ----------------------------------------------------------------------- | ---------------------------------- | ------------- |
-| M1  | F2: the internal comment box stands on a closed ad                      | `clientWalkFixes` R.6.2            | red, restored |
-| M2  | Flag off: the ad page still asks the server                             | `clientWalkFixes` R.6.2 "flag off" | red, restored |
-| M3  | F2: internal comments listed in the "Client" card                       | `clientWalkFixes` R.6.2            | red, restored |
-| M4  | F5 b: "Ready to send again" still on the Editor step                    | `clientWalkFixes` R.6.5            | red, restored |
-| M5  | F9: the preview offered before a creator is ticked                      | `clientWalkFixes` R.6.9            | red, restored |
-| M6  | F5 d: "Send to client" opens although every job is in a batch           | `clientWalkFixes` R.6.5            | red, restored |
-| M7  | F5 c: staff see "Send again" on the card                                | `clientWalkFixes` R.6.5            | red, restored |
-| M8  | F16: staff see "Download all" of a wave                                 | `clientWalkFixes` R.6.16           | red, restored |
-| M9  | F16: a creator's "Download all" takes the whole wave                    | `clientWalkFixes` R.6.16           | red, restored |
-| M10 | F17: the round names the agency person only                             | `EditorRevisionPage.spec` R.6.17   | red, restored |
-| M11 | F3: no marker for the client's comments                                 | `EditorRevisionPage.spec` R.6.3    | red, restored |
-| M12 | F6: play stays in the small tile                                        | `EditorRevisionPage.spec` R.6.6    | red, restored |
-| M13 | F1: the hint a loose line again, and the quiet line gone (two at once)  | `EditorJobPage.spec` (2)           | red, restored |
-| M14 | F4: no batch link on the review page                                    | `clientWalkFixes` R.6.4            | red, restored |
-| M15 | F3: the client's marker without its "Client" label (`ReviewPlayer.vue`) | `EditorRevisionPage.spec` R.6.3    | red, restored |
+| #    | Gate (what was broken)                                                     | Test seen red                      | Result        |
+| ---- | -------------------------------------------------------------------------- | ---------------------------------- | ------------- |
+| M1   | F2: the internal comment box stands on a closed ad                         | `clientWalkFixes` R.6.2            | red, restored |
+| M2   | Flag off: the ad page still asks the server                                | `clientWalkFixes` R.6.2 "flag off" | red, restored |
+| M3   | F2: internal comments listed in the "Client" card                          | `clientWalkFixes` R.6.2            | red, restored |
+| M4   | F5 b: "Ready to send again" still on the Editor step                       | `clientWalkFixes` R.6.5            | red, restored |
+| M5   | F9: the preview offered before a creator is ticked                         | `clientWalkFixes` R.6.9            | red, restored |
+| M6   | F5 d: "Send to client" opens although every job is in a batch              | `clientWalkFixes` R.6.5            | red, restored |
+| M7   | F5 c: staff see "Send again" on the card                                   | `clientWalkFixes` R.6.5            | red, restored |
+| M8   | F16: staff see "Download all" of a wave                                    | `clientWalkFixes` R.6.16           | red, restored |
+| M9   | F16: a creator's "Download all" takes the whole wave                       | `clientWalkFixes` R.6.16           | red, restored |
+| M10  | F17: the round names the agency person only                                | `EditorRevisionPage.spec` R.6.17   | red, restored |
+| M11  | F3: no marker for the client's comments                                    | `EditorRevisionPage.spec` R.6.3    | red, restored |
+| M12  | F6: play stays in the small tile                                           | `EditorRevisionPage.spec` R.6.6    | red, restored |
+| M13  | F1: the hint a loose line again, and the quiet line gone (two at once)     | `EditorJobPage.spec` (2)           | red, restored |
+| M14  | F4: no batch link on the review page                                       | `clientWalkFixes` R.6.4            | red, restored |
+| M14b | The same break, after the test's pretend server was completed (`4c38705b`) | `clientWalkFixes` R.6.4 (1 of 12)  | red, restored |
+| M15  | F3: the client's marker without its "Client" label (`ReviewPlayer.vue`)    | `EditorRevisionPage.spec` R.6.3    | red, restored |
 
 ## Client portal
 
