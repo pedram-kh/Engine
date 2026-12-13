@@ -95,11 +95,13 @@ it('a job that was waiting when the flag was turned off sends nothing, costs not
         ->and(AI::fake()->requests)->toBe([])->and(AiDraft::query()->withoutGlobalScopes()->count())->toBe(0);
 });
 
-it('/me says `ai` to agency people only, and only with the flag on', function (): void {
+it('/me says `ai` to agency people and, on the admin side, to a platform admin; never to a creator, and only with the flag on', function (): void {
     $w = AI::world();
     $creator = User::factory()->creator()->createOne();
+    $platform = User::factory()->platformAdmin()->withTwoFactor()->createOne();
     $ai = static fn (User $u): mixed => S::call($u, 'GET', '/api/v1/me')->assertOk()->json('data.attributes.features.ai');
-    expect($ai($w['staff']))->toBeTrue()->and($ai($creator))->toBeFalse();
+    $admin = static fn (): mixed => Pl61Current::test()->actingAs($platform, 'web_admin')->getJson('/api/v1/admin/me')->assertOk()->json('data.attributes.features.ai');
+    expect($ai($w['staff']))->toBeTrue()->and($admin())->toBeTrue()->and($ai($creator))->toBeFalse();
     Feature::deactivate(AiEnabled::NAME);
-    expect($ai($w['staff']))->toBeFalse();
+    expect($ai($w['staff']))->toBeFalse()->and($admin())->toBeFalse();
 });

@@ -23,6 +23,7 @@ use App\Modules\Brands\Models\Brand;
 use App\Modules\Brands\Models\BrandFile;
 use App\Modules\Identity\Models\User;
 use App\Modules\Strategy\Http\Controllers\Concerns\ResolvesStrategyRoute;
+use App\Modules\Strategy\Models\WaveMatrixCell;
 use App\Modules\Strategy\Models\WaveUsp;
 use App\Modules\Strategy\Services\StrategyRuleViolation;
 use App\Modules\Waves\Models\Wave;
@@ -144,6 +145,12 @@ final class AiDraftController
         $last = $here(AiRun::query()->with('askedBy'))->orderByDesc('id')->first();
         $drafts = $here(AiDraft::query()->with(['run', 'usp', 'persona', 'becameUsp', 'becameCell']))
             ->where('state', AiDraftState::Proposed->value)->orderBy('position')->orderBy('id')->get();
+        if ($market !== null) {
+            // A cell somebody filled since is not offered a draft any more. Cleared again, its draft is there again.
+            $written = WaveMatrixCell::query()->where('wave_id', $wave->id)->where('market_id', $market->id)->get()
+                ->mapWithKeys(static fn (WaveMatrixCell $c): array => [$c->persona_id.':'.$c->usp_id => true]);
+            $drafts = $drafts->reject(static fn (AiDraft $d): bool => $written->has($d->persona_id.':'.$d->usp_id));
+        }
 
         return response()->json(['data' => [
             'run' => $last === null ? null : AiPresenter::run($last),

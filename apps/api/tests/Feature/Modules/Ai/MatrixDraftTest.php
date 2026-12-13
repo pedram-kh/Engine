@@ -69,6 +69,12 @@ it('a cell a person wrote while the draft waited is not overwritten: nothing of 
     matrixByHand($w, $w['u2']->ulid, 'Mine');
     AI::call($w, 'POST', 'drafts/accept', ['drafts' => $drafts])->assertStatus(409)->assertJsonPath('errors.0.code', 'ai.cell_written');
     expect(WaveMatrixCell::query()->withoutGlobalScopes()->sole()->message_line)->toBe('Mine')->and(AI::waiting())->toBe($drafts);
+    // The page does not offer the draft of the written cell any more; cleared again, it does.
+    expect(array_column(AI::call($w, 'GET', $w['sk'])->json('data.drafts'), 'id'))->toBe([$drafts[0]]);
+    $clear = ['market' => $w['mk']['SK'], 'cells' => [['persona' => $w['persona']->ulid, 'usp' => $w['u2']->ulid, 'clear' => true]]];
+    S::call($w['staff'], 'PUT', S::u($w, 'matrix/cells'), $clear)->assertOk();
+    expect(array_column(AI::call($w, 'GET', $w['sk'])->json('data.drafts'), 'id'))->toBe($drafts);
+    matrixByHand($w, $w['u2']->ulid, 'Mine');
     AI::call($w, 'POST', 'drafts/accept', ['drafts' => [$drafts[0]]])->assertOk();   // control: the empty one can be
     expect(WaveMatrixCell::query()->withoutGlobalScopes()->count())->toBe(2);
 });

@@ -110,9 +110,9 @@ final class UserResource extends JsonResource
                     // PL-8 — client ad review (batches sent to the brand). Agency side only; `false` without reading the flags for a
                     // creator or a platform admin. UI gate only: the API enforces the flag on every batch and portal ad route (404).
                     'client_ad_review' => $this->isAgencySide($user) && ClientAdReviewEnabled::active(),
-                    // PL-9 — AI drafts. Agency side only; `false` without reading the flags for a creator or a platform admin. UI gate only:
-                    // the API enforces the flag on every AI route (404).
-                    'ai' => $this->isAgencySide($user) && AiEnabled::active(),
+                    // PL-9 — AI drafts (agency side) and the page "AI limits" (platform admin); `false` without reading the flags for a
+                    // creator. UI gate only: the API enforces the flag on every AI route (404).
+                    'ai' => ! $user->isCreator() && AiEnabled::active(),
                 ],
             ],
             'relationships' => [
