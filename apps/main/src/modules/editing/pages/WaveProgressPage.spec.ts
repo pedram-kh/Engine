@@ -250,6 +250,23 @@ describe('WaveProgressPage', () => {
     )
   })
 
+  it('R.X.15 with R.X.16: an amber Strategy with the grey note still says who holds it (walk wave "Scripts Wave 1")', async () => {
+    const strategy = step('strategy', {
+      state: 'in_progress',
+      current: true,
+      done: 1,
+      total: 5,
+      held: [{ code: 'not_agreed', n: 7, names: [] }],
+      lines: [{ code: 'parts_unmarked', n: 4 }],
+    })
+    await open(sketch({ steps: [strategy], rounds: [] }))
+    expect(el('progress-count-strategy').text()).toBe('7 creators are not agreed yet')
+    expect(el('progress-step-strategy').find('[data-line="parts_unmarked"]').text()).toBe(
+      '4 parts not marked complete',
+    )
+    expect(el('progress-step-strategy').text()).not.toContain('of 5')
+  })
+
   it("R.X.15: one line: one creator by name, two by name, three as a number, a name that is gone; several reasons follow each other; the walk's own case word for word", async () => {
     await open(
       sketch({

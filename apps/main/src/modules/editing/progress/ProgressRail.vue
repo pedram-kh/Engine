@@ -181,16 +181,19 @@ watch([() => props.steps, () => props.rounds, rail], () => void nextTick(measure
             >
               {{ t('app.editing.progress.round.allClosed', roundsOf(s).length) }}
             </span>
-            <!-- R.X.15: one line: how many creators are through, and who is held here and why. -->
-            <span v-if="stepCount(t, s)" class="step__count" :data-test="`progress-count-${s.key}`"
+            <!-- R.X.15: one line: how many creators are through, and who is held here and why. A Strategy whose count went to its grey
+                 note (R.X.16) still says who holds it. -->
+            <span
+              v-if="stepCount(t, s) !== null || heldWords(t, locale, s).length > 0"
+              class="step__count"
+              :data-test="`progress-count-${s.key}`"
               >{{ stepCount(t, s)
               }}<span
-                v-for="h in heldWords(t, locale, s)"
+                v-for="(h, nth) in heldWords(t, locale, s)"
                 :key="h.code"
                 class="step__held"
                 :data-held="h.code"
-              >
-                · {{ h.text }}</span
+                >{{ nth > 0 || stepCount(t, s) !== null ? ' · ' : '' }}{{ h.text }}</span
               ></span
             >
           </div>
