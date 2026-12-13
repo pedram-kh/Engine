@@ -4,6 +4,7 @@
  * and the Library. The calls are faked at `adsApi`; the package's player components are the real ones, so the signed-link checks read
  * what a browser would really hold in its markup.
  */
+import { ReviewPlayer } from '@catalyst/client-view/player'
 import { flushPromises, mount } from '@vue/test-utils'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { createMemoryHistory, createRouter, type Router } from 'vue-router'
@@ -696,12 +697,27 @@ describe('j. the player page', () => {
     expect(q('[data-test="ads-item-strip-i1"]')?.getAttribute('aria-current')).toBe('true')
     expect(text('[data-test="ads-item-strip-i2"]')).toContain('Hook B')
     expect(text('[data-test="ads-item-strip-i2"]')).toContain('Approved')
+    // An unsent drawing belongs to the ad it was drawn on: it is there before the press, and gone on the next ad.
+    const player = w.findComponent(ReviewPlayer)
+    const shape = {
+      type: 'arrow',
+      color: 'red',
+      width: 3,
+      points: [
+        [0.1, 0.1],
+        [0.5, 0.5],
+      ],
+    }
+    player.vm.$emit('add-shape', shape)
+    await settle()
+    expect(player.props('draft')).toEqual([shape])
     vi.mocked(adsApi.item).mockResolvedValue(item({ id: 'i2', label: 'Hook B' }))
     q('[data-test="ads-item-strip-i2"]')?.click()
     await settle()
     await vi.waitFor(() => expect(router.currentRoute.value.params['item']).toBe('i2'))
     await vi.waitFor(() => expect(adsApi.item).toHaveBeenLastCalledWith('i2'))
     expect(adsApi.play).toHaveBeenLastCalledWith('i2')
+    expect(w.findComponent(ReviewPlayer).props('draft')).toEqual([])
     w.unmount()
   })
 
