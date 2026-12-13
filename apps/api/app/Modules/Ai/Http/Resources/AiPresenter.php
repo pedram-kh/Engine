@@ -38,6 +38,8 @@ final class AiPresenter
             'usp' => $draft->usp?->ulid,
             'content' => $draft->content,
             'edited' => $draft->edited_at !== null,
+            // The fields that are longer than the field they are for: it cannot be accepted until a person shortened them (ruling R2).
+            'too_long' => $draft->tooLong(),
             'became' => ($draft->becameUsp ?? $draft->becameCell)?->ulid,
         ];
     }

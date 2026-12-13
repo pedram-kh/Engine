@@ -16,7 +16,6 @@ use App\Modules\Strategy\Models\WavePersona;
 use App\Modules\Strategy\Models\WaveUsp;
 use App\Modules\Strategy\Services\MatrixService;
 use App\Modules\Strategy\Services\StrategyText;
-use App\Modules\Strategy\StrategyLimits;
 use App\Modules\Waves\Models\Wave;
 use App\Modules\Waves\Models\WaveMarket;
 use Illuminate\Support\Collection;
@@ -26,8 +25,8 @@ use LogicException;
 
 /**
  * Drafts of the messaging matrix of ONE market (PL-9.1). Written from the wave's USPs, the market's personas (never their invented names) and the
- * brand's red lines. A draft may only be written for a cell that is EMPTY, or that holds an accepted AI text no person touched since; the same
- * is checked again under the wave lock when it is accepted. Accepting goes through {@see MatrixService::save()}.
+ * brand's red lines. A draft may only be written for a cell that is EMPTY (ruled 2026-12-14); the same is checked again under the wave lock
+ * when it is accepted. Accepting goes through {@see MatrixService::save()}.
  */
 final class MatrixDrafts implements DraftKind
 {
@@ -50,7 +49,6 @@ final class MatrixDrafts implements DraftKind
         }
 
         $written = WaveMatrixCell::query()->where('wave_id', $wave->id)->where('market_id', $market->id)->get()
-            ->reject(static fn (WaveMatrixCell $c): bool => self::isUntouchedAiText($c))
             ->mapWithKeys(static fn (WaveMatrixCell $c): array => [$c->persona_id.':'.$c->usp_id => true]);
 
         // Short marks of our own in place of ids: the model sees P1 and U2, and can only answer with marks we gave it.
@@ -59,7 +57,7 @@ final class MatrixDrafts implements DraftKind
         $sizes = [];
         $data = ['usps' => [], 'personas' => []];
         foreach ($personas->values() as $pi => $persona) {
-            $data['personas'][] = ['persona' => 'P'.($pi + 1)] + self::blankedRow($persona, SentFields::PERSONAS, 'personas', $sizes);
+            $data['personas'][] = ['persona' => 'P'.($pi + 1)] + Fields::row($persona, SentFields::PERSONAS, 'personas', $sizes);
             foreach ($usps->values() as $ui => $usp) {
                 if (! $written->has($persona->id.':'.$usp->id)) {
                     $places['P'.($pi + 1).':U'.($ui + 1)] = [$persona->id, $usp->id];
@@ -68,7 +66,7 @@ final class MatrixDrafts implements DraftKind
             }
         }
         foreach ($usps->values() as $ui => $usp) {
-            $data['usps'][] = ['usp' => 'U'.($ui + 1)] + self::blankedRow($usp, SentFields::USPS, 'usps', $sizes);
+            $data['usps'][] = ['usp' => 'U'.($ui + 1)] + Fields::row($usp, SentFields::USPS, 'usps', $sizes);
         }
         if ($open === []) {
             throw AiRefused::nothingToDraft();
@@ -109,26 +107,27 @@ final class MatrixDrafts implements DraftKind
             }
             $seen[$place] = true;
             $level = MatrixLevel::tryFrom(strtolower($cell['level'])) ?? throw new BadAnswer('unknown_level');
-            $line = IncomingText::text($cell['message_line'], StrategyLimits::MATRIX_LINE, oneLine: true);
+            $line = IncomingText::text($cell['message_line'], oneLine: true);
             if ($level->feedsAngle() && $line === null) {
                 throw new BadAnswer('no_message_line');
             }
             [$personaId, $uspId] = $input->places[$place];
             $out[] = ['persona_id' => $personaId, 'usp_id' => $uspId, 'content' => [
-                'level' => $level->value, 'message_line' => $line, 'rationale' => IncomingText::text($cell['rationale'], StrategyLimits::MATRIX_LINE, oneLine: true),
+                'level' => $level->value, 'message_line' => $line, 'rationale' => IncomingText::text($cell['rationale'], oneLine: true),
             ]];
         }
 
         return $out;
     }
 
-    public function validated(array $content): array
+    public function validated(array $content, array $mayBeLong = []): array
     {
+        $max = $this->kind()->maxRules($mayBeLong);
         /** @var array{level: string, message_line?: string|null, rationale?: string|null} $data */
         $data = Validator::make(StrategyText::cleanInput($content, ['message_line', 'rationale']), [
             'level' => ['required', 'string', Rule::in(array_column(MatrixLevel::cases(), 'value'))],
-            'message_line' => ['required_if:level,priority,support', 'nullable', 'string', 'max:'.StrategyLimits::MATRIX_LINE],
-            'rationale' => ['sometimes', 'nullable', 'string', 'max:'.StrategyLimits::MATRIX_LINE],
+            'message_line' => ['required_if:level,priority,support', 'nullable', 'string', ...$max['message_line']],
+            'rationale' => ['sometimes', 'nullable', 'string', ...$max['rationale']],
         ])->validate();
 
         return ['level' => $data['level'], 'message_line' => $data['message_line'] ?? null, 'rationale' => $data['rationale'] ?? null];
@@ -143,7 +142,7 @@ final class MatrixDrafts implements DraftKind
 
         // Under the wave lock every writer of a cell takes: what a person wrote a second ago is seen here.
         foreach (WaveMatrixCell::query()->where('wave_id', $wave->id)->whereIn('persona_id', $personas->keys())->whereIn('usp_id', $usps->keys())->get() as $cell) {
-            if (! self::isUntouchedAiText($cell) && $drafts->contains(static fn (AiDraft $d): bool => $d->persona_id === $cell->persona_id && $d->usp_id === $cell->usp_id)) {
+            if ($drafts->contains(static fn (AiDraft $d): bool => $d->persona_id === $cell->persona_id && $d->usp_id === $cell->usp_id)) {
                 throw AiRefused::cellWritten();
             }
         }
@@ -160,32 +159,6 @@ final class MatrixDrafts implements DraftKind
         foreach ($drafts->values() as $i => $draft) {
             $draft->became_cell_id = $saved['results'][$i]['cell']?->id;
         }
-    }
-
-    /** The only text in a cell a draft may replace: it came from an accepted draft and no person changed it since. */
-    public static function isUntouchedAiText(WaveMatrixCell $cell): bool
-    {
-        return $cell->source === MatrixService::SOURCE_AI && $cell->edited_at === null;
-    }
-
-    /**
-     * @param  list<string>  $fields
-     * @param  array<string, int>  $sizes
-     * @return array<string, mixed>
-     */
-    private static function blankedRow(WavePersona|WaveUsp $row, array $fields, string $prefix, array &$sizes): array
-    {
-        $out = [];
-        foreach ($fields as $field) {
-            $chars = 0;
-            $value = Fields::blanked($row->getAttribute($field), $chars);
-            if ($chars > 0) {
-                $out[$field] = $value;
-                $sizes[$prefix.'.'.$field] = ($sizes[$prefix.'.'.$field] ?? 0) + $chars;
-            }
-        }
-
-        return $out;
     }
 
     /** @return array<string, mixed> */

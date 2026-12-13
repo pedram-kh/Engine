@@ -47,6 +47,28 @@ final class Fields
         return [$data, $sizes];
     }
 
+    /**
+     * The listed fields of one USP or persona, blanked; empty ones are left out. Their characters are added to `$sizes` under `$prefix`.
+     *
+     * @param  list<string>  $fields
+     * @param  array<string, int>  $sizes
+     * @return array<string, mixed>
+     */
+    public static function row(WavePersona|WaveUsp $row, array $fields, string $prefix, array &$sizes): array
+    {
+        $out = [];
+        foreach ($fields as $field) {
+            $chars = 0;
+            $value = self::blanked($row->getAttribute($field), $chars);
+            if ($chars > 0) {
+                $out[$field] = $value;
+                $sizes[$prefix.'.'.$field] = ($sizes[$prefix.'.'.$field] ?? 0) + $chars;
+            }
+        }
+
+        return $out;
+    }
+
     /** Blanks a text, or every text inside a list, and adds up the characters. */
     public static function blanked(mixed $value, int &$chars): mixed
     {

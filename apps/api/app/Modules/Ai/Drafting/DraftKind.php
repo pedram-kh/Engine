@@ -44,9 +44,10 @@ interface DraftKind
      * The same rules as typing by hand, for a person's edit of a draft and again when it is accepted.
      *
      * @param  array<string, mixed>  $content
+     * @param  list<string>  $mayBeLong  fields whose length is not judged: an edit leaves another field of the draft too long as it was
      * @return array<string, string|null>
      */
-    public function validated(array $content): array;
+    public function validated(array $content, array $mayBeLong = []): array;
 
     /**
      * Puts accepted drafts into the live tables through the SAME service as typing by hand. Called inside the transaction that holds the wave

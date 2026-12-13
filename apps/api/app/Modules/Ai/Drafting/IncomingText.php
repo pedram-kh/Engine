@@ -7,8 +7,8 @@ namespace App\Modules\Ai\Drafting;
 use App\Modules\Strategy\Services\StrategyText;
 
 /**
- * The checks on what comes back (PL-9.1, plan §6). The form is checked, never repaired by guessing: a wrong shape or a text that is too long is
- * a {@see BadAnswer} and the run saves nothing. Links, e-mail addresses, tags and code are taken out of a text; a draft is plain words.
+ * The checks on what comes back (PL-9.1, plan §6). The form is checked, never repaired by guessing: a wrong shape is a {@see BadAnswer} and the
+ * run saves nothing. A text that is only too long is kept as it is and marked (`AiDraft::tooLong()`, ruling R2 of 2026-12-14). Links, e-mail addresses, tags and code are taken out of a text; a draft is plain words.
  */
 final class IncomingText
 {
@@ -62,8 +62,8 @@ final class IncomingText
         return $decoded;
     }
 
-    /** Plain text of at most `$max` characters, or null when nothing is left of it. */
-    public static function text(mixed $value, int $max, bool $oneLine = false): ?string
+    /** Plain text, or null when nothing is left of it. Its length is not judged here. */
+    public static function text(mixed $value, bool $oneLine = false): ?string
     {
         if ($value === null) {
             return null;
@@ -88,11 +88,7 @@ final class IncomingText
             }
         }
         $text = (string) preg_replace($oneLine ? '~\s+~u' : '~[ \t]+~u', ' ', $text);
-        $text = StrategyText::clean($text);
-        if ($text !== null && mb_strlen($text) > $max) {
-            throw new BadAnswer('too_long');
-        }
 
-        return $text;
+        return StrategyText::clean($text);
     }
 }

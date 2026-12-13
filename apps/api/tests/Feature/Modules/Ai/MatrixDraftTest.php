@@ -73,19 +73,36 @@ it('a cell a person wrote while the draft waited is not overwritten: nothing of 
     expect(WaveMatrixCell::query()->withoutGlobalScopes()->count())->toBe(2);
 });
 
-it('an accepted AI text nobody touched may be drafted again; once a person changed it, it is theirs', function (): void {
+it('a draft is only for an empty cell: a text from an accepted draft gets no new one until a person clears the cell', function (): void {
     $w = matrixWorld();
     matrixByHand($w, $w['u1']->ulid, 'Mine');
     AI::call($w, 'POST', 'drafts/accept', ['drafts' => matrixDrafts($w, [['usp' => 'U2', 'message_line' => 'Draft one']])])->assertOk();
-    AI::call($w, 'POST', 'drafts/accept', ['drafts' => matrixDrafts($w, [['usp' => 'U2', 'message_line' => 'Draft two']])])->assertOk();
     $cell = WaveMatrixCell::query()->withoutGlobalScopes()->where('usp_id', $w['u2']->id)->sole();
-    expect($cell->message_line)->toBe('Draft two')->and($cell->source)->toBe('ai')->and($cell->edited_at)->toBeNull();
-
-    matrixByHand($w, $w['u2']->ulid, 'Now mine');
-    expect($cell->refresh()->edited_at)->not->toBeNull();
+    expect($cell->source)->toBe('ai')->and($cell->edited_at)->toBeNull();
     AI::call($w, 'POST', $w['sk'])->assertStatus(409)->assertJsonPath('errors.0.code', 'ai.nothing_to_draft');
-    expect($cell->refresh()->message_line)->toBe('Now mine');
+
+    S::call($w['staff'], 'PUT', S::u($w, 'matrix/cells'), ['market' => $w['mk']['SK'], 'cells' => [['persona' => $w['persona']->ulid, 'usp' => $w['u2']->ulid, 'clear' => true]]])->assertOk();
+    expect(matrixDrafts($w, [['usp' => 'U2', 'message_line' => 'Draft two']]))->toHaveCount(1);   // control
 });
+
+it('a change by hand of a text that came from a draft is marked as a change by a person', function (): void {
+    $w = matrixWorld();
+    AI::call($w, 'POST', 'drafts/accept', ['drafts' => matrixDrafts($w, [['usp' => 'U2', 'message_line' => 'Draft one']])])->assertOk();
+    matrixByHand($w, $w['u2']->ulid, 'Now mine');
+    $cell = WaveMatrixCell::query()->withoutGlobalScopes()->sole();
+    expect($cell->message_line)->toBe('Now mine')->and($cell->edited_at)->not->toBeNull();
+});
+
+it('a line or a reason that is too long is kept and marked, and refused until it fits (ruling R2)', function (string $field): void {
+    $w = matrixWorld();
+    [$fits, $over] = matrixDrafts($w, [['usp' => 'U1'], ['usp' => 'U2', $field => str_repeat('a', 141)]]);
+    expect(array_column(AI::call($w, 'GET', $w['sk'])->json('data.drafts'), 'too_long'))->toBe([[], [$field]]);
+    AI::call($w, 'POST', 'drafts/accept', ['drafts' => [$fits, $over]])->assertStatus(422)->assertJsonPath('errors.0.code', 'ai.draft_too_long');
+    expect(WaveMatrixCell::query()->withoutGlobalScopes()->count())->toBe(0);
+    AI::call($w, 'PATCH', "drafts/{$over}", [$field => str_repeat('a', 140)])->assertOk()->assertJsonPath('data.too_long', []);
+    AI::call($w, 'POST', 'drafts/accept', ['drafts' => [$fits, $over]])->assertOk();
+    expect(WaveMatrixCell::query()->withoutGlobalScopes()->count())->toBe(2);
+})->with(['message_line', 'rationale']);
 
 it('an approved matrix refuses the draft and the accepting, for its own market only', function (): void {
     $w = matrixWorld();
@@ -146,7 +163,6 @@ it('a bad answer saves nothing', function (array $cells): void {
     'a persona that does not exist' => [[['persona' => 'P2', 'usp' => 'U2']]],
     'a level that does not exist' => [[['usp' => 'U2', 'level' => 'approved']]],
     'priority without a line' => [[['usp' => 'U2', 'message_line' => null]]],
-    'a line too long' => [[['usp' => 'U2', 'message_line' => str_repeat('a', 141)]]],
     'more cells than asked' => [[['usp' => 'U2'], ['usp' => 'U2']]],
     'one field more' => [[['usp' => 'U2', 'locked' => true]]],
 ]);

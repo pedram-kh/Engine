@@ -95,6 +95,14 @@ final class AiDraft extends Model
         return $this->belongsTo(User::class, 'decided_by_user_id');
     }
 
+    /** @return list<string> the fields whose text does not fit (ruling R2 of 2026-12-14: kept, marked, and refused when accepted) */
+    public function tooLong(): array
+    {
+        $content = $this->content ?? [];
+
+        return array_keys(array_filter($this->kind->lengths(), static fn (int $max, string $field): bool => mb_strlen((string) ($content[$field] ?? '')) > $max, ARRAY_FILTER_USE_BOTH));
+    }
+
     /** @return array<string, string> */
     protected function casts(): array
     {

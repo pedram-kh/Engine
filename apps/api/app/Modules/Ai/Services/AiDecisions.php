@@ -34,7 +34,10 @@ final class AiDecisions
             $locked = StrategyGuard::lockWave($wave);
             $draft = $this->waiting($locked, [$draftUlid])->firstOrFail();
             $before = $draft->content ?? [];
-            $content = $this->sections->handler($draft->kind)->validated(array_intersect_key($changes, $before) + $before);
+            $after = array_intersect_key($changes, $before) + $before;
+            // One field at a time can be shortened: another that came too long stays as it is. What a person typed must fit.
+            $left = array_values(array_filter($draft->tooLong(), static fn (string $field): bool => $after[$field] === $before[$field]));
+            $content = $this->sections->handler($draft->kind)->validated($after, $left);
             if ($content !== $before) {
                 $draft->update(['content' => $content, 'edited_at' => now()]);
             }
@@ -61,6 +64,9 @@ final class AiDecisions
             }
             if (AiSections::approved($locked, $first->kind, $first->market_id)) {
                 throw AiRefused::sectionApproved();
+            }
+            if ($drafts->contains(static fn (AiDraft $d): bool => $d->tooLong() !== [])) {
+                throw AiRefused::draftTooLong();
             }
 
             $market = $first->market_id === null ? null : WaveMarket::query()->findOrFail($first->market_id);

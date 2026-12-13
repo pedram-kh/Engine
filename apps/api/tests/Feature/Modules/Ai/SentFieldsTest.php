@@ -12,6 +12,7 @@ use App\Modules\Ai\Models\AiDraft;
 use App\Modules\Portal\Questionnaire\QuestionnaireDefinition;
 use App\Modules\Strategy\Enums\MatrixLevel;
 use App\Modules\Strategy\Models\WaveUsp;
+use App\Modules\Waves\Models\Wave;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Sleep;
@@ -32,6 +33,7 @@ const USP_LIST = [
     'questionnaire.why_choose', 'questionnaire.brand_feel', 'questionnaire.provocative', 'questionnaire.red_lines', 'questionnaire.products',
     'questionnaire.core_benefit', 'questionnaire.usps', 'questionnaire.pricing', 'questionnaire.offers', 'questionnaire.objections',
     'questionnaire.proof_claims', 'questionnaire.legal_constraints',
+    'usps.title', 'usps.explainer', 'usps.creative_angle', 'usps.copy_seed',
     'file.pdf',
 ];
 
@@ -89,8 +91,8 @@ it('a USP draft: with EVERY question of the questionnaire answered, only the six
     $run = AI::ask($w);
 
     $data = sentData();
-    expect(array_keys($data))->toEqualCanonicalizing(array_values(array_diff(USP_LIST, ['file.pdf'])))
-        ->and(array_keys((array) $run->sent_fields))->toEqualCanonicalizing(array_keys($data));
+    $noUspYet = array_values(array_filter(USP_LIST, static fn (string $f): bool => $f !== 'file.pdf' && ! str_starts_with($f, 'usps.')));
+    expect(array_keys($data))->toEqualCanonicalizing($noUspYet)->and(array_keys((array) $run->sent_fields))->toEqualCanonicalizing($noUspYet);
     $listed = array_map(static fn (string $f): string => substr($f, 14), array_filter(USP_LIST, static fn (string $f): bool => str_starts_with($f, 'questionnaire.')));
     $whole = AI::fake()->requests[0]->instructions.AI::fake()->requests[0]->data;
     foreach (array_keys($answers) as $key) {
@@ -113,11 +115,36 @@ it('nothing else of the brand, the wave, the agency or a person goes out', funct
     $w['wave']->update(['name' => 'MARK-wave-name']);
     $w['agency']->update(['name' => 'MARK-agency-name']);
     $w['staff']->update(['name' => 'MARK-person-name']);
-    C::usp($w, 'MARK-existing-usp');
     AI::ask($w);
     $whole = AI::fake()->requests[0]->instructions.AI::fake()->requests[0]->data;
     expect($whole)->toContain('Example Soap');
-    AI::lacks($whole, 'marker-site', 'MARK-wave-name', 'MARK-agency-name', 'MARK-person-name', 'MARK-existing-usp', $w['brand']->ulid, $w['wave']->ulid);
+    AI::lacks($whole, 'marker-site', 'MARK-wave-name', 'MARK-agency-name', 'MARK-person-name', $w['brand']->ulid, $w['wave']->ulid);
+});
+
+it('the USPs the wave already has go out with a USP draft, their four texts and nothing else of them (ruling R1)', function (): void {
+    $w = AI::world();
+    $one = C::usp($w, 'MARK-title');
+    $one->update(['explainer' => 'MARK-explainer', 'creative_angle' => 'MARK-angle', 'copy_seed' => 'MARK-seed, ask anna@client.example.test']);
+    C::usp($w, 'MARK-second')->update(['explainer' => null, 'creative_angle' => null, 'copy_seed' => null]);
+    $run = AI::ask($w);
+
+    $data = sentData();
+    expect($data['existing_usps'])->toBe([
+        ['title' => 'MARK-title', 'explainer' => 'MARK-explainer', 'creative_angle' => 'MARK-angle', 'copy_seed' => 'MARK-seed, ask [email]'],
+        ['title' => 'MARK-second'],
+    ]);
+    expect((array) $run->sent_fields)->toMatchArray(['usps.title' => 21, 'usps.explainer' => 14, 'usps.creative_angle' => 10, 'usps.copy_seed' => 22])
+        ->and(AI::fake()->requests[0]->instructions)->toContain('Do not repeat one of them');
+    AI::lacks(AI::fake()->requests[0]->data, $one->ulid);
+});
+
+it('USPs of another wave of the same brand do not go out', function (): void {
+    $w = AI::world();
+    C::usp(['wave' => Wave::factory()->forBrand($w['agency']->id, $w['brand']->id)->create()] + $w, 'MARK-other-wave');
+    C::usp($w, 'MARK-this-wave');
+    AI::ask($w);
+    expect(AI::fake()->requests[0]->data)->toContain('MARK-this-wave');
+    AI::lacks(AI::fake()->requests[0]->data, 'MARK-other-wave');
 });
 
 it('a matrix draft: the USPs, the personas without their invented names, the red lines; no reason a person wrote in a cell', function (): void {
@@ -195,7 +222,7 @@ it('even a model that obeys the hostile text can only make a draft a person stil
 });
 
 it('what comes back is made plain, or refused', function (string $in, ?string $out): void {
-    expect(IncomingText::text($in, 100))->toBe($out);
+    expect(IncomingText::text($in))->toBe($out);
 })->with([
     ['Soft  on   hands', 'Soft on hands'], ['[Read more](https://x.example.test)', 'Read more'], ['`code`', 'code'], ['  ', null], ['<b>Bold</b> claim', 'Bold claim'],
     ['hthttps://a.example.test tps://b.example.test', 'ht tps://b.example.test'], ['3 < 5 and 7 > 6', '3 < 5 and 7 > 6'],
@@ -205,9 +232,9 @@ it('what comes back is made plain, or refused', function (string $in, ?string $o
 it('a wrong shape is refused, never repaired', function (): void {
     expect(fn () => IncomingText::json('{"a":1} thanks'))->toThrow(BadAnswer::class)->and(fn () => IncomingText::object(['a' => 1, 'b' => 2], ['a']))->toThrow(BadAnswer::class)
         ->and(fn () => IncomingText::object([], ['a']))->toThrow(BadAnswer::class)->and(fn () => IncomingText::items([1, 2], 1))->toThrow(BadAnswer::class)
-        ->and(fn () => IncomingText::text(['x'], 5))->toThrow(BadAnswer::class)->and(fn () => IncomingText::text('too long', 3))->toThrow(BadAnswer::class);
+        ->and(fn () => IncomingText::text(['x']))->toThrow(BadAnswer::class);
 });
 
 it('our instructions are fixed and numbered: change a word and raise the number', function (): void {
-    expect(Instructions::VERSION)->toBe(1)->and(hash('sha256', Instructions::usps(5, false).Instructions::usps(5, true).Instructions::matrix()))->toBe('244a109cfb098a10fc9dc648713a01e30ae5501df45b31ed6f5fad705bd3ba89');
+    expect(Instructions::VERSION)->toBe(2)->and(hash('sha256', Instructions::usps(5, false).Instructions::usps(5, true).Instructions::matrix()))->toBe('9ecbfa2aaf299582e131956fd70ef70b2fc94ca072b93b118f5b9a5f825137a2');
 });

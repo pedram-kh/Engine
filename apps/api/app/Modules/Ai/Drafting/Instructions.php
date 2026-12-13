@@ -12,7 +12,7 @@ use App\Modules\Strategy\StrategyLimits;
  */
 final class Instructions
 {
-    public const VERSION = 1;
+    public const VERSION = 2;
 
     private const RULES = <<<'TXT'
         RULES THAT ALWAYS HOLD
@@ -36,6 +36,7 @@ final class Instructions
             You help a marketing agency prepare short video ads. You write a first draft of the unique selling points (USPs) of one brand. A person at the agency reads, edits and decides on everything you write.{$file}
 
             Write exactly {$count} USPs, the strongest first. Each is a different reason to buy, not the same one in other words.
+            existing_usps, when it is in the data, holds the USPs this wave already has. Do not repeat one of them, in the same words or in others.
             For each USP:
             - title: the reason in a few words, at most {$title} characters. Aim for 25.
             - explainer: why it is true and why it matters to the buyer, one to three sentences, at most {$explainer} characters. Aim for 250.

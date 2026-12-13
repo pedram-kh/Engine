@@ -12,7 +12,6 @@ use App\Modules\Brands\Models\Brand;
 use App\Modules\Identity\Models\User;
 use App\Modules\Portal\Questionnaire\Models\BrandQuestionnaire;
 use App\Modules\Portal\Questionnaire\Models\BrandQuestionnaireAnswer;
-use App\Modules\Strategy\Models\WaveUsp;
 use App\Modules\Strategy\Services\StrategyText;
 use App\Modules\Strategy\Services\UspService;
 use App\Modules\Strategy\StrategyLimits;
@@ -22,8 +21,8 @@ use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Validator;
 
 /**
- * USP drafts (PL-9.1). Written from the brand's name, description and industry, sixteen answers of its questionnaire and, if a person picked
- * one, a PDF. Accepting only ADDS USPs, through {@see UspService::create()}: it never changes, reorders or removes one.
+ * USP drafts (PL-9.1). Written from the brand's name, description and industry, sixteen answers of its questionnaire, the USPs the wave already
+ * has (so that none is repeated) and, if a person picked one, a PDF. Accepting only ADDS USPs, through {@see UspService::create()}: it never changes, reorders or removes one.
  */
 final class UspDrafts implements DraftKind
 {
@@ -38,7 +37,8 @@ final class UspDrafts implements DraftKind
 
     public function compose(Brand $brand, Wave $wave, ?WaveMarket $market, ?string $pdf = null, bool $hasFile = false): DraftInput
     {
-        $room = StrategyLimits::USP_MAX - WaveUsp::query()->where('wave_id', $wave->id)->count();
+        $usps = Fields::usps($wave);
+        $room = StrategyLimits::USP_MAX - $usps->count();
         if ($room <= 0) {
             throw AiRefused::nothingToDraft();
         }
@@ -51,6 +51,14 @@ final class UspDrafts implements DraftKind
         if (array_diff_key($sizes, ['brand.name' => 1, 'brand.industry' => 1]) === [] && ! $hasFile) {
             throw AiRefused::nothingToGoOn();   // a name alone would only bring invented claims
         }
+        // After that check on purpose: USPs that are already there are a thing not to repeat, not a thing to write from.
+        $existing = [];
+        foreach ($usps as $usp) {
+            $existing[] = Fields::row($usp, SentFields::USPS, 'usps', $sizes);
+        }
+        if ($existing !== []) {
+            $data['existing_usps'] = $existing;
+        }
         if ($pdf !== null) {
             $sizes['file.pdf'] = strlen($pdf);
         }
@@ -58,7 +66,7 @@ final class UspDrafts implements DraftKind
         return new DraftInput(
             request: new AiRequest(Instructions::usps($room, $pdf !== null), OutgoingText::block($data), self::schema(), self::MAX_OUTPUT, $pdf),
             sentFields: SentFields::only($this->kind(), $sizes),
-            basisHash: $this->basisHash($wave, $market),
+            basisHash: Fields::hash($usps),
             maxItems: $room,
         );
     }
@@ -74,26 +82,27 @@ final class UspDrafts implements DraftKind
         $body = IncomingText::object(IncomingText::json($answer), ['usps']);
         foreach (IncomingText::items($body['usps'], $input->maxItems) as $item) {
             $usp = IncomingText::object($item, SentFields::USPS);
-            $title = IncomingText::text($usp['title'], StrategyLimits::USP_TITLE, oneLine: true) ?? throw new BadAnswer('no_title');
+            $title = IncomingText::text($usp['title'], oneLine: true) ?? throw new BadAnswer('no_title');
             $out[] = ['content' => [
                 'title' => $title,
-                'explainer' => IncomingText::text($usp['explainer'], StrategyLimits::USP_EXPLAINER),
-                'creative_angle' => IncomingText::text($usp['creative_angle'], StrategyLimits::USP_CREATIVE_ANGLE),
-                'copy_seed' => IncomingText::text($usp['copy_seed'], StrategyLimits::USP_COPY_SEED),
+                'explainer' => IncomingText::text($usp['explainer']),
+                'creative_angle' => IncomingText::text($usp['creative_angle']),
+                'copy_seed' => IncomingText::text($usp['copy_seed']),
             ]];
         }
 
         return $out;
     }
 
-    public function validated(array $content): array
+    public function validated(array $content, array $mayBeLong = []): array
     {
+        $max = $this->kind()->maxRules($mayBeLong);
         /** @var array{title: string, explainer?: string|null, creative_angle?: string|null, copy_seed?: string|null} $data */
         $data = Validator::make(StrategyText::cleanInput($content, SentFields::USPS), [
-            'title' => ['required', 'string', 'max:'.StrategyLimits::USP_TITLE],
-            'explainer' => ['sometimes', 'nullable', 'string', 'max:'.StrategyLimits::USP_EXPLAINER],
-            'creative_angle' => ['sometimes', 'nullable', 'string', 'max:'.StrategyLimits::USP_CREATIVE_ANGLE],
-            'copy_seed' => ['sometimes', 'nullable', 'string', 'max:'.StrategyLimits::USP_COPY_SEED],
+            'title' => ['required', 'string', ...$max['title']],
+            'explainer' => ['sometimes', 'nullable', 'string', ...$max['explainer']],
+            'creative_angle' => ['sometimes', 'nullable', 'string', ...$max['creative_angle']],
+            'copy_seed' => ['sometimes', 'nullable', 'string', ...$max['copy_seed']],
         ])->validate();
 
         return ['title' => $data['title'], 'explainer' => $data['explainer'] ?? null, 'creative_angle' => $data['creative_angle'] ?? null, 'copy_seed' => $data['copy_seed'] ?? null];

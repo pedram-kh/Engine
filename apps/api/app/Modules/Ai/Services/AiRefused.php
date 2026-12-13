@@ -88,6 +88,11 @@ final class AiRefused extends RuntimeException
         return new self('ai.draft_decided', 'Somebody already decided on this draft. Reload the page.', 409);
     }
 
+    public static function draftTooLong(): self
+    {
+        return new self('ai.draft_too_long', 'This draft is too long. Shorten it before accepting.', 422);
+    }
+
     public static function cellWritten(): self
     {
         return new self('ai.cell_written', 'A person wrote in this cell. A draft never replaces it.', 409);

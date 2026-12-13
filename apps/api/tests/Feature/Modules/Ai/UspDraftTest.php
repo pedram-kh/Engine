@@ -127,6 +127,7 @@ it('asks only for as many as there is room for, refuses when the list is full, a
 it('a brand with a name and nothing else is refused: there is nothing to go on', function (): void {
     $w = AI::world();
     $w['brand']->update(['description' => null]);
+    ConceptFixtures::usp($w, 'Already there, nothing to write from');
     AI::call($w, 'POST', 'usps')->assertStatus(422)->assertJsonPath('errors.0.code', 'ai.nothing_to_go_on');
     expect(AiRun::query()->withoutGlobalScopes()->whereIn('state', ['asked', 'running', 'done'])->count())->toBe(0);
     AI::answers($w, ['core_benefit' => ['text' => 'Soft hands.']]);
@@ -145,12 +146,45 @@ it('a bad answer saves nothing', function (string $answer): void {
     'another key beside' => [fn () => substr(AI::uspAnswer([[]]), 0, -1).',"note":"x"}'],
     'a field missing' => ['{"usps":[{"title":"a","explainer":"b","creative_angle":"c"}]}'],
     'a field too many' => [fn () => AI::uspAnswer([['approved' => 'yes']])],
-    'a title too long' => [fn () => AI::uspAnswer([['title' => str_repeat('a', StrategyLimits::USP_TITLE + 1)]])],
-    'an explainer too long' => [fn () => AI::uspAnswer([['explainer' => str_repeat('a', StrategyLimits::USP_EXPLAINER + 1)]])],
     'a title that is only a link' => [fn () => AI::uspAnswer([['title' => 'https://example.test/x']])],
     'a number in place of a text' => [fn () => AI::uspAnswer([['title' => 7]])],
     'more than there is room for' => [fn () => AI::uspAnswer(array_fill(0, StrategyLimits::USP_MAX + 1, []))],
 ]);
+
+it('one text that is too long does not spoil the answer: the draft is kept, marked, and refused until it fits (ruling R2)', function (string $field, int $max): void {
+    $w = AI::world();
+    $long = str_repeat('é', $max + 1);
+    AI::fake()->then(AI::uspAnswer([['title' => 'Fits'], [$field => $long]]));
+    $run = AI::ask($w);
+    expect($run->state->value)->toBe('done')->and($run->attempts)->toBe(1)->and($run->failure_code)->toBeNull();   // no second attempt is paid for it
+    [$fits, $over] = AI::waiting();
+
+    $page = AI::call($w, 'GET', 'usps')->assertOk();
+    expect(array_column($page->json('data.drafts'), 'too_long'))->toBe([[], [$field]])->and($page->json("data.drafts.1.content.{$field}"))->toBe($long);
+
+    AI::call($w, 'POST', 'drafts/accept', ['drafts' => [$over]])->assertStatus(422)->assertJsonPath('errors.0.code', 'ai.draft_too_long');
+    AI::call($w, 'POST', 'drafts/accept', ['drafts' => [$fits, $over]])->assertStatus(422)->assertJsonPath('errors.0.code', 'ai.draft_too_long');   // all or nothing
+    expect(WaveUsp::query()->withoutGlobalScopes()->count())->toBe(0)->and(AI::waiting())->toBe([$fits, $over]);
+
+    AI::call($w, 'PATCH', "drafts/{$over}", [$field => $long.'!'])->assertStatus(422);   // what a person types must fit
+    AI::call($w, 'PATCH', "drafts/{$over}", [$field => str_repeat('é', $max)])->assertOk()->assertJsonPath('data.too_long', [])->assertJsonPath('data.edited', true);
+    AI::call($w, 'POST', 'drafts/accept', ['drafts' => [$fits, $over]])->assertOk();
+    expect(WaveUsp::query()->withoutGlobalScopes()->count())->toBe(2);
+})->with([
+    'title' => ['title', StrategyLimits::USP_TITLE], 'explainer' => ['explainer', StrategyLimits::USP_EXPLAINER],
+    'creative angle' => ['creative_angle', StrategyLimits::USP_CREATIVE_ANGLE], 'copy line' => ['copy_seed', StrategyLimits::USP_COPY_SEED],
+]);
+
+it('two texts too long are shortened one after the other; a draft too long can be thrown away', function (): void {
+    $w = AI::world();
+    AI::fake()->then(AI::uspAnswer([['title' => str_repeat('a', StrategyLimits::USP_TITLE + 1), 'copy_seed' => str_repeat('b', StrategyLimits::USP_COPY_SEED + 1)]]));
+    AI::ask($w);
+    [$one] = AI::waiting();
+    AI::call($w, 'PATCH', "drafts/{$one}", ['title' => 'Short now'])->assertOk()->assertJsonPath('data.too_long', ['copy_seed']);
+    AI::call($w, 'POST', 'drafts/accept', ['drafts' => [$one]])->assertStatus(422)->assertJsonPath('errors.0.code', 'ai.draft_too_long');
+    AI::call($w, 'POST', 'drafts/throw-away', ['drafts' => [$one]])->assertOk();
+    expect(WaveUsp::query()->withoutGlobalScopes()->count())->toBe(0);
+});
 
 it('a text at its exact length is accepted as it is', function (): void {
     $w = AI::world();

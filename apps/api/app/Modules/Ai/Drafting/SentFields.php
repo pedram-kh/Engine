@@ -34,6 +34,8 @@ final class SentFields
             AiKind::Usps => [
                 'brand.name', 'brand.description', 'brand.industry',
                 ...array_map(static fn (string $q): string => 'questionnaire.'.$q, self::USP_QUESTIONS),
+                // What the wave already has, so that a draft does not repeat it (ruling R1 of 2026-12-14).
+                ...array_map(static fn (string $f): string => 'usps.'.$f, self::USPS),
                 'file.pdf',
             ],
             AiKind::Matrix => [
