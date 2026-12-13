@@ -11,6 +11,8 @@ vi.mock('@/modules/editing/api/editing.api', () => ({
   editingApi: {
     deliverables: vi.fn(),
     review: vi.fn(),
+    job: vi.fn(),
+    ads: vi.fn(),
     play: vi.fn(),
     download: vi.fn(),
     versionComments: vi.fn(),
@@ -47,7 +49,9 @@ import {
   type ClientPreview,
 } from '@/modules/editing/api/clientReview.api'
 import {
+  adsPage,
   deliverables,
+  jobPage,
   mountEditing,
   review,
   reviewComment,
@@ -374,6 +378,8 @@ describe('R.6.4: the review page names the batch', () => {
     done.counts = { ...done.counts, in_review: 0, approved: done.counts.total }
     for (const a of done.ads) a.state = 'approved'
     vi.mocked(editingApi.review).mockResolvedValue(done)
+    vi.mocked(editingApi.job).mockResolvedValue(jobPage({ state: 'approved' }))
+    vi.mocked(editingApi.ads).mockResolvedValue(adsPage())
     const { wrapper } = await mountEditing(AgencyReviewPage, {
       role: 'agency_manager',
       path: REVIEW_PATH,
