@@ -140,7 +140,7 @@ it('names: the client sees the agency person as "First · Agency" and never the 
     $agencyName = (string) $w['agency']->name;
     expect($list->json('data.comments.0.replies.0.author'))->toBe(['kind' => 'agency', 'name' => 'Jess · '.$agencyName]);
     $body = (string) $list->getContent();
-    expect([str_contains($body, 'Marlow'), str_contains($body, 'Yorick'), str_contains($body, 'Vane')])->toBe([false, false, false]);
+    expect([str_contains($body, 'Marlow'), str_contains($body, 'Yorick'), preg_match('/\bVane\b/', $body) === 1])->toBe([false, false, false]);
 
     // As inside a request of the agency (the role is read for the request's agency).
     $names = [$w['zelda']->id => 'Zelda Quill'];

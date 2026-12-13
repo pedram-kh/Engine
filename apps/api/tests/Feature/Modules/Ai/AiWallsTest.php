@@ -132,8 +132,13 @@ it('THE CANARY: no reading route of the portal returns a draft, a run or a limit
     expect(count($said))->toBeGreaterThan(20)->and($ok)->toContain('waves/{wave}/usps')->toContain('waves/{wave}/markets/{market}/matrix')->toContain('waves/{wave}/markets/{market}/personas')->toContain('me')->toContain('home');
     $all = implode("\n", $said);
     expect($all)->toContain('ACCEPTED-TITLE');   // control: the shared USPs were really read
-    foreach (['CANARY-USP-TITLE', 'CANARY-USP-EXPL', 'CANARY-USP-ANGLE', 'CANARY-USP-SEED', 'CANARY-CELL-LINE', 'CANARY-CELL-WHY', $usps->ulid, $run->ulid, $toAccept, '"ai"', 'ai_enabled', 'sample-texts', '12345', '6789', 'limit_cents', 'nearly_used'] as $marker) {
+    foreach (['CANARY-USP-TITLE', 'CANARY-USP-EXPL', 'CANARY-USP-ANGLE', 'CANARY-USP-SEED', 'CANARY-CELL-LINE', 'CANARY-CELL-WHY', $usps->ulid, $run->ulid, $toAccept, '"ai"', 'ai_enabled', 'sample-texts', 'limit_cents', 'nearly_used'] as $marker) {
         expect(str_contains($all, $marker))->toBeFalse("the portal said: {$marker}");
+    }
+    // The limits, in cents and in millionths, as whole numbers: a piece of a random id may hold the same digits.
+    expect(preg_match('/\b12345\b/', '"limit":12345,'))->toBe(1);   // control: the pattern finds one
+    foreach ([12345, 6789, 1122, 123450000, 67890000, 11220000] as $amount) {
+        expect(preg_match('/\b'.$amount.'\b/', $all))->toBe(0, "the portal said the amount {$amount}");
     }
 });
 

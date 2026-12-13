@@ -40,6 +40,9 @@ uses(TestCase::class, RefreshDatabase::class);
 | row). Each searched value has its own negation; each has a positive control where some side is meant to see it.
 */
 
+/** The editor's surname as a whole word: a random first name of the factories can be Vanessa (seen red by chance on 2026-12-13). */
+const PL8C_SURNAME = '/\bVane\b/';
+
 const PL8C_INTERNAL = 'PL8C-INTERNAL-MARK';
 const PL8C_EDNOTE = 'PL8C-EDNOTE-MARK';
 const PL8C_CLIENT = 'PL8C-CLIENT-MARK';
@@ -170,6 +173,7 @@ function pl8cStory(): array
 it('the brand side: every Part 2 portal answer and portal mail holds no internal word, no editor note and no editor name (controls: its own comment, the reply, its draft)', function (): void {
     $t = pl8cStory();
     $p = $t['portal'];
+    expect(preg_match(PL8C_SURNAME, '"name":"Yorick Vane"'))->toBe(1);   // control: the pattern finds the name
     expect(str_contains($p, PL8C_CLIENT))->toBeTrue();   // control: the brand reads its own comment
     expect(str_contains($p, PL8C_REPLY))->toBeTrue();    // control: and the agency's reply
     expect(str_contains($p, PL8C_DRAFT))->toBeTrue();    // control: and a colleague's draft
@@ -184,7 +188,7 @@ it('the brand side: every Part 2 portal answer and portal mail holds no internal
     expect(str_contains($p, 'internal_replies'))->toBeFalse();
     expect(str_contains($p, 'last_sent'))->toBeFalse();
     expect(str_contains($p, 'Yorick'))->toBeFalse();
-    expect(str_contains($p, 'Vane'))->toBeFalse();
+    expect(preg_match(PL8C_SURNAME, $p))->toBe(0);
 
     $m = $t['portal_mail'];
     expect(str_contains($m, $t['batch']))->toBeTrue();   // control: two mails (send and send again) were rendered
@@ -197,7 +201,7 @@ it('the brand side: every Part 2 portal answer and portal mail holds no internal
     expect(str_contains($m, PL8C_ANSWER))->toBeFalse();
     expect(str_contains($m, PL8C_CLIENT))->toBeFalse();
     expect(str_contains($m, 'Yorick'))->toBeFalse();
-    expect(str_contains($m, 'Vane'))->toBeFalse();
+    expect(preg_match(PL8C_SURNAME, $m))->toBe(0);
 });
 
 it('the editor side: every answer, mail and bell holds no brand person\'s name, no decision note, no reply, no draft (control: the forwarded comment, labelled "Client")', function (): void {
