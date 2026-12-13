@@ -265,6 +265,8 @@ test('decide: request changes on this ad (the comment says what), approve the ot
     await s.click()
     await page.locator('.v-overlay .v-list-item', { hasText: 'Approved' }).click()
     await expect(s).toContainText('Approved')
+    // The menu fades out: without this the next ad's menu opens beside it and "Approved" is there twice.
+    await expect(page.locator('.v-overlay .v-list-item')).toHaveCount(0)
   }
   await expect(page.locator('[data-test="ads-submit-open"]')).toBeEnabled()
   await atWidth(1600, 'frame14-folder-decided')

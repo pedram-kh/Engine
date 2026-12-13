@@ -195,6 +195,8 @@ test('client: Anna comments on Hook A, asks for changes on it, approves the othe
     await s.click()
     await anna.locator('.v-overlay .v-list-item', { hasText: 'Approved' }).click()
     await expect(s).toContainText('Approved')
+    // The menu fades out: without this the next ad's menu opens beside it and "Approved" is there twice.
+    await expect(anna.locator('.v-overlay .v-list-item')).toHaveCount(0)
   }
   await anna.locator(T('ads-submit-open')).click()
   await anna.locator(T('ads-submit-send')).click()
