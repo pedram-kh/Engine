@@ -125,52 +125,104 @@ it('client ad review off: six steps, the last one Agency review, and no word abo
     expect($p['next']['main']['code'])->toBe('all_passed');
 });
 
+// Rulings R.X.15: from Scripts on the count is of CREATORS, and who is at the step is told with it (`held`); `lines` are the other things.
 it('each step: not started, in progress, done, with its count', function (string $step, array $over, string $state, int $done, int $total, array $lines): void {
     $s = pl8xBuild(pl8xFacts($over))['steps'][$step];
-    expect([$s['state'], $s['done'], $s['total'], array_column($s['lines'], 'n', 'code')])->toBe([$state, $done, $total, $lines]);
+    expect([$s['state'], $s['done'], $s['total'], array_column([...$s['held'], ...$s['lines']], 'n', 'code')])->toBe([$state, $done, $total, $lines]);
 })->with([
     'strategy not started' => ['strategy', pl8xEarly(array_fill_keys(['usps', 'personas', 'matrix', 'concepts', 'creators'], 'not_started'), []), 'not_started', 0, 5, []],
     'strategy in progress' => ['strategy', pl8xEarly(['personas' => 'in_progress', 'matrix' => 'not_started', 'concepts' => 'not_started', 'creators' => 'not_started'], []), 'in_progress', 1, 5, []],
     'strategy: only the creators are left, all of them' => ['strategy', pl8xEarly(['creators' => 'in_progress'], [false]), 'in_progress', 4, 5, []],
-    'strategy: one creator of two is left' => ['strategy', pl8xEarly(['creators' => 'in_progress'], [true, false]), 'in_progress', 4, 5, ['still_here' => 1]],
+    'strategy: one creator of two is left' => ['strategy', pl8xEarly(['creators' => 'in_progress'], [true, false]), 'in_progress', 4, 5, ['not_agreed' => 1]],
     'strategy done' => ['strategy', [], 'done', 5, 5, []],
 
-    'scripts not started' => ['scripts', ['creators' => [pl8xCreator(['scripts' => 0, 'scripts_approved' => 0])]], 'not_started', 0, 0, []],
-    'scripts: one of two approved' => ['scripts', ['creators' => [pl8xCreator(['scripts' => 2])]], 'in_progress', 1, 2, []],
-    'scripts: one creator has none' => ['scripts', ['creators' => [pl8xCreator(), pl8xCreator(['slot' => 2, 'scripts' => 0, 'scripts_approved' => 0])]], 'in_progress', 1, 1, ['creators_without_script' => 1, 'still_here' => 1]],
+    'scripts not started' => ['scripts', ['creators' => [pl8xCreator(['scripts' => 0, 'scripts_approved' => 0])]], 'not_started', 0, 1, []],
+    'scripts: one creator, one of two approved' => ['scripts', ['creators' => [pl8xCreator(['scripts' => 2])]], 'in_progress', 0, 1, []],
+    'scripts: one creator has none' => ['scripts', ['creators' => [pl8xCreator(), pl8xCreator(['slot' => 2, 'scripts' => 0, 'scripts_approved' => 0])]], 'in_progress', 1, 2, ['no_script' => 1]],
+    'scripts: one has none, one is not approved' => ['scripts', ['creators' => [pl8xCreator(['scripts' => 0, 'scripts_approved' => 0]), pl8xCreator(['slot' => 2, 'scripts' => 2])]], 'in_progress', 0, 2, ['no_script' => 1, 'script_open' => 1]],
     'scripts done' => ['scripts', [], 'done', 1, 1, []],
 
     'filming not started' => ['filming', ['creators' => [pl8xCreator(['briefed' => false, 'footage' => null])]], 'not_started', 0, 1, []],
     'filming: brief sent, nothing submitted' => ['filming', ['creators' => [pl8xCreator(['footage' => 'in_progress'])]], 'in_progress', 0, 1, []],
-    'filming: one of two submitted' => ['filming', ['creators' => [pl8xCreator(), pl8xCreator(['slot' => 2, 'footage' => 'not_started'])]], 'in_progress', 1, 2, ['still_here' => 1]],
+    'filming: one of two submitted' => ['filming', ['creators' => [pl8xCreator(), pl8xCreator(['slot' => 2, 'footage' => 'not_started'])]], 'in_progress', 1, 2, ['filming' => 1]],
+    'filming: the brief is not sent to one of two' => ['filming', ['creators' => [pl8xCreator(), pl8xCreator(['slot' => 2, 'briefed' => false, 'footage' => null])]], 'in_progress', 1, 2, ['no_brief' => 1]],
     'filming done while a clip is filmed again' => ['filming', ['creators' => [pl8xCreator(['footage' => 'refilm_asked'])]], 'done', 1, 1, []],
 
     'footage not started' => ['footage', ['creators' => [pl8xCreator(['footage' => 'in_progress'])], 'jobs' => []], 'not_started', 0, 1, []],
     'footage submitted' => ['footage', ['creators' => [pl8xCreator(['footage' => 'submitted'])], 'jobs' => []], 'in_progress', 0, 1, []],
+    'footage: one of two waits for the review' => ['footage', ['creators' => [pl8xCreator(), pl8xCreator(['slot' => 2, 'footage' => 'submitted'])]], 'in_progress', 1, 2, ['footage_review' => 1]],
     'footage filmed again' => ['footage', ['creators' => [pl8xCreator(['footage' => 'refilm_asked'])], 'jobs' => []], 'in_progress', 0, 1, ['refilming' => 1]],
     'footage to check again after a script change' => ['footage', ['creators' => [pl8xCreator(['footage' => 'submitted'])]], 'in_progress', 0, 1, ['footage_again' => 1]],
     'footage done' => ['footage', [], 'done', 1, 1, []],
 
-    'editing not started' => ['editing', ['jobs' => [], 'decisions' => [], 'batches' => []], 'not_started', 0, 0, []],
-    'editing: ads to make' => ['editing', ['jobs' => [pl8xJob(['state' => 'editing'], 'empty')], 'decisions' => [], 'batches' => []], 'in_progress', 0, 2, []],
-    'editing: all made, not sent for review' => ['editing', ['jobs' => [pl8xJob(['state' => 'editing'], 'uploaded')], 'decisions' => [], 'batches' => []], 'in_progress', 2, 2, []],
-    'editing: a creator has no ads yet' => ['editing', ['creators' => [pl8xCreator(), pl8xCreator(['slot' => 2])]], 'in_progress', 2, 2, ['creators_without_ads' => 1, 'still_here' => 1]],
-    'editing: one of a creator\'s two jobs is not sent yet' => ['editing', ['jobs' => [pl8xJob(), pl8xJob(['id' => 11, 'state' => 'editing'], 'empty')]], 'in_progress', 2, 4, []],
-    'editing done' => ['editing', [], 'done', 2, 2, []],
+    'editing not started' => ['editing', ['jobs' => [], 'decisions' => [], 'batches' => []], 'not_started', 0, 1, []],
+    'editing: ads to make' => ['editing', ['jobs' => [pl8xJob(['state' => 'editing'], 'empty')], 'decisions' => [], 'batches' => []], 'in_progress', 0, 1, []],
+    'editing: all made, not sent for review' => ['editing', ['jobs' => [pl8xJob(['state' => 'editing'], 'uploaded')], 'decisions' => [], 'batches' => []], 'in_progress', 0, 1, []],
+    'editing: a creator has no ads yet' => ['editing', ['creators' => [pl8xCreator(), pl8xCreator(['slot' => 2])]], 'in_progress', 1, 2, ['no_ads' => 1]],
+    'editing: one of a creator\'s two jobs is not sent yet' => ['editing', ['jobs' => [pl8xJob(), pl8xJob(['id' => 11, 'state' => 'editing'], 'empty')]], 'in_progress', 0, 1, []],
+    'editing: one creator of two has ads in the making' => ['editing', ['creators' => [pl8xCreator(), pl8xCreator(['slot' => 2])], 'jobs' => [pl8xJob(), pl8xJob(['id' => 11, 'slot' => 2, 'state' => 'editing'], 'empty')]], 'in_progress', 1, 2, ['ads_open' => 1]],
+    'editing done' => ['editing', [], 'done', 1, 1, []],
 
-    'agency review not started' => ['agency_review', ['jobs' => [pl8xJob(['state' => 'editing'], 'uploaded')], 'decisions' => [], 'batches' => []], 'not_started', 0, 2, []],
-    'agency review: nothing decided' => ['agency_review', ['jobs' => [pl8xJob(['state' => 'in_review'], 'in_review')], 'decisions' => [], 'batches' => []], 'in_progress', 0, 2, []],
-    'agency review: all approved of the ads there are, a creator still to come' => ['agency_review', ['creators' => [pl8xCreator(), pl8xCreator(['slot' => 2])]], 'in_progress', 2, 2, []],
-    'agency review done' => ['agency_review', [], 'done', 2, 2, []],
+    'agency review not started' => ['agency_review', ['jobs' => [pl8xJob(['state' => 'editing'], 'uploaded')], 'decisions' => [], 'batches' => []], 'not_started', 0, 1, []],
+    'agency review: nothing decided' => ['agency_review', ['jobs' => [pl8xJob(['state' => 'in_review'], 'in_review')], 'decisions' => [], 'batches' => []], 'in_progress', 0, 1, []],
+    'agency review: all approved of the ads there are, a creator still to come' => ['agency_review', ['creators' => [pl8xCreator(), pl8xCreator(['slot' => 2])]], 'in_progress', 1, 2, []],
+    'agency review: one creator of two is not through' => ['agency_review', ['creators' => [pl8xCreator(), pl8xCreator(['slot' => 2])], 'jobs' => [pl8xJob(), pl8xJob(['id' => 11, 'slot' => 2, 'state' => 'in_review'], 'in_review')]], 'in_progress', 1, 2, ['ads_unpassed' => 1]],
+    'agency review done' => ['agency_review', [], 'done', 1, 1, []],
 
-    'client review not started' => ['client_review', ['batches' => []], 'not_started', 0, 2, []],
-    'client review: with the client' => ['client_review', ['batches' => [pl8xBatch(['word' => 'with_client'], null)]], 'in_progress', 0, 2, ['with_client' => 2]],
-    'client review: the ads of a second creator were never sent' => ['client_review', ['creators' => [pl8xCreator(), pl8xCreator(['slot' => 2])], 'jobs' => [pl8xJob(), pl8xJob(['id' => 11, 'slot' => 2])]], 'in_progress', 2, 4, []],
-    'client review done' => ['client_review', [], 'done', 2, 2, []],
+    'client review not started' => ['client_review', ['batches' => []], 'not_started', 0, 1, []],
+    'client review: with the client' => ['client_review', ['batches' => [pl8xBatch(['word' => 'with_client'], null)]], 'in_progress', 0, 1, ['with_client' => 2]],
+    'client review: the ads of a second creator were never sent' => ['client_review', ['creators' => [pl8xCreator(), pl8xCreator(['slot' => 2])], 'jobs' => [pl8xJob(), pl8xJob(['id' => 11, 'slot' => 2])]], 'in_progress', 1, 2, ['not_sent' => 1]],
+    'client review: one creator of two is with the client' => ['client_review', ['creators' => [pl8xCreator(), pl8xCreator(['slot' => 2])], 'jobs' => [pl8xJob(), pl8xJob(['id' => 11, 'slot' => 2])], 'batches' => [pl8xBatch(), pl8xBatch(['id' => 6, 'word' => 'with_client', 'items' => [['ad' => 111, 'job' => 11, 'send' => 1, 'word' => null], ['ad' => 112, 'job' => 11, 'send' => 1, 'word' => null]]])]], 'in_progress', 1, 2, ['client_open' => 1, 'with_client' => 2]],
+    'client review done' => ['client_review', [], 'done', 1, 1, []],
 
-    'approved not started' => ['approved', ['batches' => []], 'not_started', 0, 2, []],
-    'approved done' => ['approved', [], 'done', 2, 2, []],
+    'approved not started' => ['approved', ['batches' => []], 'not_started', 0, 1, []],
+    'approved done' => ['approved', [], 'done', 1, 1, []],
 ]);
+
+it('R.X.15: a creator is at ONE step, the first they have not passed; one or two are named, more are counted', function (): void {
+    $noScript = ['scripts' => 0, 'scripts_approved' => 0, 'briefed' => false, 'footage' => null];
+    $done = static fn (int $slot): array => pl8xCreator(['slot' => $slot, 'name' => "Done {$slot}"]);
+    $held = static function (array $creators): array {
+        $steps = pl8xBuild(pl8xFacts(['creators' => $creators, 'jobs' => array_map(static fn (int $i): array => pl8xJob(['id' => 10 + $i, 'slot' => $i + 1]), range(0, 4))]))['steps'];
+
+        return array_filter(array_map(static fn (array $s): array => $s['held'], $steps));
+    };
+    $lola = pl8xCreator(['slot' => 6, 'name' => 'Lola'] + $noScript);
+    $five = array_map($done, range(1, 5));
+    // Pedram's case: 5 of 6 have an approved script, and Lola has none. She is told once, at Scripts, not again at every later step.
+    $one = $held([...$five, $lola]);
+    expect($one['scripts'] ?? null)->toBe([['code' => 'no_script', 'n' => 1, 'names' => ['Lola']]]);
+    expect(array_keys($one))->toBe(['scripts', 'client_review']);   // at Client review stand the creators whose ads were never sent
+    $s = pl8xBuild(pl8xFacts(['creators' => [...$five, $lola]]))['steps']['scripts'];
+    expect([$s['done'], $s['total'], $s['state'], $s['current']])->toBe([5, 6, 'in_progress', true]);
+
+    // Two are named, also when each is there for another reason; a third makes it a number.
+    $max = pl8xCreator(['slot' => 7, 'name' => 'Max', 'scripts' => 2] + $noScript);
+    expect($held([...$five, $lola, $max])['scripts'])->toBe([['code' => 'no_script', 'n' => 1, 'names' => ['Lola']], ['code' => 'script_open', 'n' => 1, 'names' => ['Max']]]);
+    $kim = pl8xCreator(['slot' => 8, 'name' => 'Kim'] + $noScript);
+    expect($held([...$five, $lola, $max, $kim])['scripts'])->toBe([['code' => 'no_script', 'n' => 2, 'names' => []], ['code' => 'script_open', 'n' => 1, 'names' => []]]);
+    // A creator whose account is gone has no name: the screen says so in its own words.
+    expect($held([...$five, ['name' => null] + $lola])['scripts'][0]['names'])->toBe([null]);
+});
+
+it('R.X.15: at no step do the creators past it and the creators at it say more than the wave has', function (): void {
+    $creators = [
+        pl8xCreator(), pl8xCreator(['slot' => 2, 'name' => 'Bea', 'footage' => 'submitted']), pl8xCreator(['slot' => 3, 'name' => 'Cid', 'footage' => null]),
+        pl8xCreator(['slot' => 4, 'name' => 'Dov', 'footage' => null, 'briefed' => false, 'scripts_approved' => 0]),
+        pl8xCreator(['slot' => 5, 'name' => 'Eli', 'agreed' => false, 'scripts' => 0, 'scripts_approved' => 0, 'footage' => null, 'briefed' => false]),
+    ];
+    $steps = pl8xBuild(pl8xFacts(['strategy' => pl8xParts(['creators' => 'in_progress']), 'creators' => $creators]))['steps'];
+    $at = [];
+    foreach ($steps as $key => $s) {
+        $n = array_sum(array_column($s['held'], 'n'));
+        $at[$key] = array_merge(...array_column($s['held'], 'names'));
+        if ($key !== 'strategy') {
+            expect($s['total'])->toBe(5);
+            expect($s['done'] + $n)->toBeLessThanOrEqual(5, $key);
+        }
+    }
+    expect($at)->toBe(['strategy' => ['Eli'], 'scripts' => ['Dov'], 'filming' => ['Cid'], 'footage' => ['Bea'], 'editing' => [], 'agency_review' => [], 'client_review' => [], 'approved' => []]);
+});
 
 it('amber is the earliest step that is not done, one at a time, and never Approved', function (array $over, ?string $amber): void {
     $p = pl8xBuild(pl8xFacts($over));
@@ -196,11 +248,33 @@ it('an ad sent back inside a CLIENT round stays in the agency\'s count; sent bac
     expect($p['steps']['editing']['state'])->toBe('done');
     expect(array_column($p['steps']['editing']['lines'], 'n', 'code'))->toBe(['ads_back' => 1]);
 })->with([
-    'the client asked' => ['client_feedback', 9, 2, 'done'],
-    'the agency asked' => ['changes_requested', null, 1, 'in_progress'],
+    'the client asked' => ['client_feedback', 9, 1, 'done'],
+    'the agency asked' => ['changes_requested', null, 0, 'in_progress'],
 ]);
 
-it('the Next bar: what waits for the agency, the work closest to the end first', function (): void {
+it('R.X.17: the Next bar leads with the action at the amber step, wherever that step is, and everything else waits below in its order', function (array $over, string $amber, array $codes, array $steps): void {
+    $p = pl8xBuild(pl8xFacts($over));
+    expect(array_key_first(array_filter($p['steps'], static fn (array $s): bool => $s['current'])))->toBe($amber);
+    expect([$p['next']['main']['code'], ...array_column($p['next']['also'], 'code')])->toBe($codes);
+    expect([$p['next']['main']['step'], ...array_column($p['next']['also'], 'step')])->toBe($steps);
+})->with(static function (): array {
+    $late = ['scripts' => 0, 'scripts_approved' => 0, 'briefed' => false, 'footage' => null];
+    $review = pl8xJob(['id' => 11, 'state' => 'in_review'], 'in_review');
+
+    return [
+        // Before the ruling the first case led with "review ads" while the amber step was Scripts.
+        'a late creator with no script, ads to review' => [['creators' => [pl8xCreator(), pl8xCreator(['slot' => 2] + $late)], 'jobs' => [pl8xJob(), $review]], 'scripts', ['open_scripts', 'review_ads'], ['scripts', 'agency_review']],
+        'a creator films, ads to review: the creator leads although the agency could act elsewhere' => [['creators' => [pl8xCreator(), pl8xCreator(['slot' => 2, 'footage' => 'in_progress'])], 'jobs' => [pl8xJob(), $review]], 'filming', ['creators_film', 'review_ads'], ['filming', 'agency_review']],
+        'a creator films a clip again: that is work at Footage' => [['creators' => [pl8xCreator(), pl8xCreator(['slot' => 2, 'footage' => 'refilm_asked'])], 'jobs' => [pl8xJob(), $review]], 'footage', ['creators_film', 'review_ads'], ['footage', 'agency_review']],
+        'at one step the agency\'s own work comes before the editor\'s' => [['jobs' => [$review, pl8xJob(['id' => 12, 'state' => 'changes_requested'], 'changes_requested')], 'batches' => []], 'agency_review', ['review_ads', 'editor_fixes'], ['agency_review', 'agency_review']],
+        'more than two wait: all of them are there, the newest work last' => [[
+            'creators' => [pl8xCreator(), pl8xCreator(['slot' => 2, 'footage' => 'submitted']), pl8xCreator(['slot' => 3, 'footage' => null, 'briefed' => false, 'ready_for_brief' => true]), pl8xCreator(['slot' => 4] + $late)],
+            'jobs' => [pl8xJob(), $review, pl8xJob(['id' => 15, 'state' => 'ready', 'pool' => true], 'empty')], 'batches' => [],
+        ], 'scripts', ['open_scripts', 'send_to_client', 'review_ads', 'assign_editor', 'review_footage', 'send_brief'], ['scripts', 'client_review', 'agency_review', 'editing', 'footage', 'filming']],
+    ];
+});
+
+it('the Next bar: below the action of the amber step (Scripts here), what waits for the agency, the work closest to the end first', function (): void {
     $review = pl8xJob(['id' => 12, 'state' => 'in_review'], 'in_review');
     $facts = pl8xFacts([
         'creators' => [
@@ -215,8 +289,8 @@ it('the Next bar: what waits for the agency, the work closest to the end first',
             pl8xBatch(['id' => 3, 'name' => 'Again', 'word' => 'send_again', 'items' => [['ad' => 131, 'job' => 13, 'send' => 1, 'word' => 'changes_requested']]]),
         ],
     ]);
-    $order = ['send_to_editor', 'review_client_fixes', 'send_again', 'send_to_client', 'review_ads', 'assign_editor', 'review_footage', 'send_brief', 'open_scripts'];
-    // Take the first away each time: the next one leads, and never more than two stand below it.
+    $order = ['send_to_editor', 'review_client_fixes', 'send_again', 'send_to_client', 'review_ads', 'assign_editor', 'review_footage', 'send_brief'];
+    // Take the first away each time: the next one moves up.
     $without = [
         static fn (array $f): array => ['batches' => [$f['batches'][1], $f['batches'][2]], 'jobs' => array_values(array_filter($f['jobs'], static fn (array $j): bool => $j['id'] !== 10))] + $f,
         static fn (array $f): array => ['batches' => [$f['batches'][1]], 'jobs' => array_values(array_filter($f['jobs'], static fn (array $j): bool => $j['id'] !== 11))] + $f,
@@ -227,17 +301,18 @@ it('the Next bar: what waits for the agency, the work closest to the end first',
         static fn (array $f): array => ['creators' => [$f['creators'][0], $f['creators'][2], $f['creators'][3]]] + $f,
         static fn (array $f): array => ['creators' => [$f['creators'][0], $f['creators'][2]]] + $f,   // Cid's brief is gone, Dov's script stays
     ];
-    expect(pl8xNext($facts))->toBe(array_slice($order, 0, 3));
+    expect(pl8xNext($facts))->toBe(['open_scripts', ...$order]);
     foreach ($without as $i => $take) {
         $facts = $take($facts);
-        expect(pl8xNext($facts))->toBe(array_slice($order, $i + 1, 3));
+        expect(pl8xNext($facts))->toBe(['open_scripts', ...array_slice($order, $i + 1)]);
     }
 });
 
 it('R13: an unfinished strategy part holds Strategy only until a creator is past the scripts', function (array $over, string $state, ?string $amber, array $lines, string $next): void {
     $p = pl8xBuild(pl8xFacts($over));
     expect([$p['steps']['strategy']['state'], array_key_first(array_filter($p['steps'], static fn (array $s): bool => $s['current']))])->toBe([$state, $amber]);
-    expect(array_column($p['steps']['strategy']['lines'], 'n', 'code'))->toBe($lines);
+    $s = $p['steps']['strategy'];
+    expect(array_column([...$s['lines'], ...$s['held']], 'n', 'code'))->toBe($lines);
     expect($p['next']['main']['code'])->toBe($next);
     if ($amber !== 'strategy') {
         expect([$p['next']['main']['code'], ...array_column($p['next']['also'], 'code')])->not->toContain('open_strategy');
@@ -245,21 +320,21 @@ it('R13: an unfinished strategy part holds Strategy only until a creator is past
 })->with([
     // Controls: nothing later has started, or the scripts are there but not approved. The marks hold, and there is no quiet note.
     'nothing later started' => [pl8xEarly(['usps' => 'in_progress', 'matrix' => 'in_progress']), 'in_progress', 'strategy', [], 'open_strategy'],
-    'a script is written, not approved' => [['creators' => [pl8xCreator(['scripts_approved' => 0, 'briefed' => false, 'footage' => null])]] + pl8xEarly(['usps' => 'in_progress']), 'in_progress', 'strategy', [], 'open_scripts'],
+    'a script is written, not approved' => [['creators' => [pl8xCreator(['scripts_approved' => 0, 'briefed' => false, 'footage' => null])]] + pl8xEarly(['usps' => 'in_progress']), 'in_progress', 'strategy', [], 'open_strategy'],
     'the scripts are approved' => [['creators' => [pl8xCreator(['briefed' => false, 'footage' => null, 'ready_for_brief' => true])]] + pl8xEarly(['usps' => 'in_progress', 'matrix' => 'in_progress']), 'done', 'filming', ['parts_unmarked' => 2], 'send_brief'],
     'every ad is approved (walk wave e)' => [['strategy' => pl8xParts(['usps' => 'not_started', 'personas' => 'not_started', 'matrix' => 'in_progress', 'concepts' => 'in_progress'])], 'done', null, ['parts_unmarked' => 4], 'all_approved'],
     'no note when every part is complete' => [[], 'done', null, [], 'all_approved'],
     'a script changed after the brief is work at Scripts' => [['strategy' => pl8xParts(['usps' => 'in_progress']), 'creators' => [pl8xCreator(['scripts_approved' => 0])]], 'done', 'scripts', ['parts_unmarked' => 1], 'open_scripts'],
     // Ruling R2 stays.
     'a late creator, agreed, with no script' => [['strategy' => pl8xParts(['usps' => 'in_progress']), 'creators' => [pl8xCreator(), pl8xCreator(['slot' => 2, 'scripts' => 0, 'scripts_approved' => 0, 'briefed' => false, 'footage' => null])]], 'done', 'scripts', ['parts_unmarked' => 1], 'open_scripts'],
-    'a late creator who is not agreed' => [['strategy' => pl8xParts(['usps' => 'in_progress', 'creators' => 'in_progress']), 'creators' => [pl8xCreator(), pl8xCreator(['slot' => 2, 'agreed' => false, 'scripts' => 0, 'scripts_approved' => 0, 'briefed' => false, 'footage' => null])]], 'in_progress', 'strategy', ['parts_unmarked' => 1, 'still_here' => 1], 'open_scripts'],
+    'a late creator who is not agreed' => [['strategy' => pl8xParts(['usps' => 'in_progress', 'creators' => 'in_progress']), 'creators' => [pl8xCreator(), pl8xCreator(['slot' => 2, 'agreed' => false, 'scripts' => 0, 'scripts_approved' => 0, 'briefed' => false, 'footage' => null])]], 'in_progress', 'strategy', ['parts_unmarked' => 1, 'not_agreed' => 1], 'open_creators'],
     'a late creator with no footage' => [['strategy' => pl8xParts(['usps' => 'in_progress']), 'creators' => [pl8xCreator(), pl8xCreator(['slot' => 2, 'footage' => 'in_progress'])]], 'done', 'filming', ['parts_unmarked' => 1], 'creators_film'],
 ]);
 
 it('R13: when a creator is all that holds Strategy, the bar opens the creators, not the strategy', function (): void {
     $late = pl8xCreator(['slot' => 2, 'agreed' => false, 'scripts' => 0, 'scripts_approved' => 0, 'briefed' => false, 'footage' => null]);
     $past = pl8xFacts(['strategy' => pl8xParts(['usps' => 'in_progress', 'creators' => 'in_progress']), 'creators' => [pl8xCreator(), $late]]);
-    expect(pl8xNext($past))->toBe(['open_scripts', 'open_creators']);
+    expect(pl8xNext($past))->toBe(['open_creators', 'open_scripts']);
     expect(pl8xNext(pl8xFacts(pl8xEarly(['usps' => 'in_progress', 'creators' => 'in_progress'], [false]))))->toBe(['open_strategy']);   // control
 });
 
@@ -292,7 +367,7 @@ it('an agency round still open after its ad left the script keeps Agency review 
     $facts = pl8xFacts(['jobs' => [pl8xJob(['state' => 'changes_requested'])], 'batches' => [], 'rounds' => [pl8xRound()],
         'decisions' => [pl8xSays(1, 101, true), pl8xSays(2, 102, true), pl8xSays(3, 103, false, 7)]]);
     $p = pl8xBuild($facts);
-    expect($p['steps']['agency_review'])->toMatchArray(['state' => 'in_progress', 'current' => true, 'done' => 2, 'total' => 2]);
+    expect($p['steps']['agency_review'])->toMatchArray(['state' => 'in_progress', 'current' => true, 'done' => 0, 'total' => 1]);   // not "1 of 1" beside an open round
     expect($p['rounds'])->toHaveCount(1)->and($p['rounds'][0]['waiting'])->toBe('editor_works');
     // Control: the same round resubmitted is over (the ad that left waits for nobody), and the step is done.
     $over = pl8xBuild(['rounds' => [pl8xRound(['open' => false, 'resubmitted_at' => '2026-12-01T12:00:00+00:00'])]] + $facts);

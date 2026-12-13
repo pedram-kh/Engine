@@ -21,6 +21,8 @@ use App\Modules\Strategy\Services\StrategyStepState;
  *  - Eight steps; six while client ad review is off (the last is Agency review).
  *  - AMBER (`current`) is the earliest step that is not done; never "Approved".
  *  - Work a review sent back belongs to that review: Editing is done once every job was sent for review once.
+ *  - Every step after Strategy counts the CREATORS of the wave who are past it, and says who is at it: one or two by name (R.X.15).
+ *  - The Next bar leads with the action at the amber step; everything else waits under it (R.X.17).
  *  - An ad in a client round stays "approved" in the Agency review count until the agency itself sends it back.
  *  - A round of the wave is the nth round of every job (agency) or of every batch (client), put together; it is open while any part is.
  *  - Strategy is passed once the creators moved beyond it, whatever its marks say (ruling R13). Unfinished parts are a quiet note.
@@ -36,11 +38,12 @@ use App\Modules\Strategy\Services\StrategyStepState;
  * @phpstan-import-type SubmissionFact from WaveProgressFacts
  *
  * @phpstan-type Line array{code: string, n: int}
- * @phpstan-type Step array{key: string, state: string, current: bool, done: int, total: int, lines: list<Line>}
+ * @phpstan-type Held array{code: string, n: int, names: list<string|null>}
+ * @phpstan-type Step array{key: string, state: string, current: bool, done: int, total: int, held: list<Held>, lines: list<Line>}
  * @phpstan-type Event array{code: string, at: string|null, n: int|null, approved: int|null, sending: int|null}
  * @phpstan-type Part array{creators: list<string|null>, batch: string|null, state: string, waiting: string|null, events: list<Event>, todo: list<string>}
  * @phpstan-type Round array{loop: string, number: int, state: string, waiting: string|null, opened_at: string, parts: list<Part>}
- * @phpstan-type Item array{code: string, n: int, creator: string|null, batch: string|null, allowed: bool, target: array{page: string, id: string|null, market: string|null}|null}
+ * @phpstan-type Item array{code: string, step: string|null, n: int, creator: string|null, batch: string|null, allowed: bool, target: array{page: string, id: string|null, market: string|null}|null}
  * @phpstan-type Picture array{steps: list<Step>, rounds: list<Round>, next: array{main: Item, also: list<Item>}}
  */
 final class WaveProgressPicture
@@ -63,6 +66,24 @@ final class WaveProgressPicture
 
     /** When parts of one round wait for different people, the round names the first of these (the agency's own work first). */
     private const array WAITING_ORDER = [self::SEND_TO_EDITOR, self::AGENCY_REVIEWS, self::SEND_AGAIN, self::EDITOR_WORKS];
+
+    /** R.X.15: up to this many creators at a step are named; more are a number. */
+    private const int NAMED = 2;
+
+    /** Reasons that say more than the count does, so they are told even when every creator is at the step. */
+    private const array TELLING = ['refilming', 'footage_again'];
+
+    /** R.X.17: the step each line of the Next bar is about (a creator who films a clip again is at Footage: see {@see othersWork()}). */
+    private const array STEP_OF = [
+        'open_strategy' => 'strategy', 'open_creators' => 'strategy',
+        'open_scripts' => 'scripts', 'client_reads_scripts' => 'scripts',
+        'send_brief' => 'filming', 'creators_film' => 'filming',
+        'review_footage' => 'footage',
+        'assign_editor' => 'editing', 'editor_makes' => 'editing',
+        'review_ads' => 'agency_review', 'editor_fixes' => 'agency_review',
+        'send_to_client' => 'client_review', 'invite_client' => 'client_review', 'client_reviews' => 'client_review', 'send_to_editor' => 'client_review',
+        'editor_fixes_client' => 'client_review', 'review_client_fixes' => 'client_review', 'send_again' => 'client_review',
+    ];
 
     /** @var array<int, JobFact> by job id */
     private array $jobs = [];
@@ -128,56 +149,45 @@ final class WaveProgressPicture
         $parts = array_values($this->f['strategy']);
         $partsDone = count(array_filter($parts, static fn (string $s): bool => $s === StrategyStepState::DONE));
         $started = array_filter($parts, static fn (string $s): bool => $s !== StrategyStepState::NOT_STARTED) !== [];
-        $agreed = count(array_filter($creators, static fn (array $c): bool => $c['agreed']));
         $creatorsLeft = $this->f['strategy']['creators'] !== StrategyStepState::DONE;
         if ($this->pastScripts()) {
             // Ruling R13: a hand-set mark holds nothing any more, only a creator who is not agreed and has no approved script does.
-            $beyond = count(array_filter($creators, static fn (array $c): bool => $c['agreed'] || self::beyondScripts($c)));
-            $passed = $beyond === $all;
+            $passed = array_filter($creators, static fn (array $c): bool => ! $c['agreed'] && ! self::beyondScripts($c)) === [];
             $unmarked = count($parts) - $partsDone - ($creatorsLeft && ! $passed ? 1 : 0);
-            $behind = ['strategy' => [$beyond, $all]];
+            $peopleHold = true;
         } else {
             $passed = $partsDone === count($parts);
             $unmarked = 0;
-            // The creators are the one part of Strategy that counts people: "still here" only when they are all that is left.
-            $behind = ['strategy' => $creatorsLeft && $partsDone === count($parts) - 1 ? [$agreed, $all] : [0, 0]];
+            // The creators are the one part of Strategy that counts people: who is not agreed is said only when they are all that is left.
+            $peopleHold = $creatorsLeft && $partsDone === count($parts) - 1;
         }
         $steps = [self::step('strategy', $is($started, $passed), $partsDone, count($parts), ['parts_unmarked' => $unmarked])];
 
-        $scripted = count(array_filter($creators, static fn (array $c): bool => $c['scripts'] > 0 && $c['scripts_approved'] === $c['scripts']));
+        $scripted = count(array_filter($creators, self::scripted(...)));
         $live = array_sum(array_column($creators, 'scripts'));
-        $steps[] = self::step('scripts', $is($live > 0, $all > 0 && $scripted === $all), array_sum(array_column($creators, 'scripts_approved')), $live, [
-            'creators_without_script' => $live === 0 ? 0 : count(array_filter($creators, static fn (array $c): bool => $c['scripts'] === 0)),
-        ]);
-        $behind['scripts'] = [$scripted, $all];
+        $steps[] = self::step('scripts', $is($live > 0, $all > 0 && $scripted === $all), $scripted, $all);
 
         $sent = count(array_filter($creators, static fn (array $c): bool => $c['briefed']));
-        $filmed = count(array_filter($creators, static fn (array $c): bool => in_array($c['footage'], FootageSubmission::SUBMITTED_STATES, true)));
+        $filmed = count(array_filter($creators, self::filmed(...)));
         $steps[] = self::step('filming', $is($sent > 0, $all > 0 && $filmed === $all), $filmed, $all);
-        $behind['filming'] = [$filmed, $all];
 
         $footage = count(array_filter($creators, static fn (array $c): bool => $c['footage'] === FootageSubmission::APPROVED));
-        // A script change puts the clips it touches back to review ("Send update"), also when the ads are already cut: the footage was
-        // approved before (a job exists only then), so the step says it is a second look.
-        $hasJob = array_fill_keys(array_column($this->f['jobs'], 'slot'), true);
-        $steps[] = self::step('footage', $is($filmed > 0, $all > 0 && $footage === $all), $footage, $all, [
-            'footage_again' => count(array_filter($creators, static fn (array $c): bool => $c['footage'] === FootageSubmission::SUBMITTED && isset($hasJob[$c['slot']]))),
-            'refilming' => count(array_filter($creators, static fn (array $c): bool => $c['footage'] === FootageSubmission::REFILM_ASKED)),
-        ]);
-        $behind['footage'] = [$footage, $all];
+        $steps[] = self::step('footage', $is($filmed > 0, $all > 0 && $footage === $all), $footage, $all);
 
-        $withJobs = [];
-        $uncut = [];
-        $total = $made = $back = $toMake = $passed = $hooks = $cut = 0;
+        // By creator (slot): the jobs not sent for review once, the ads the agency still holds, the ads the client has not approved.
+        $withJobs = $uncut = $unpassed = $unsaid = $outWith = [];
+        $total = $back = $toMake = $passed = $hooks = $cut = 0;
         foreach ($this->jobs as $job) {
             $withJobs[$job['slot']] = true;
             $isCut = in_array($job['state'], EditingJobs::CUT_STATES, true);
             $isCut ? $cut++ : $uncut[$job['slot']] = true;
             $open = $this->openRound($job['id']);
+            if ($job['ads'] === [] || ($open !== null && $this->drawn($open))) {
+                $unpassed[$job['slot']] = true;
+            }
             foreach ($job['ads'] as $ad) {
                 $total++;
-                $made += $ad['made'] ? 1 : 0;
-                $passed += $this->passed($ad) ? 1 : 0;
+                $this->passed($ad) ? $passed++ : $unpassed[$job['slot']] = true;
                 $hooks += $this->backForItsWords($ad) ? 1 : 0;
                 if ($open === null || ! in_array($ad['state'], [EditingAd::CHANGES_REQUESTED, EditingAd::UPLOADED, EditingAd::EMPTY], true)) {
                     continue;
@@ -187,13 +197,10 @@ final class WaveProgressPicture
         }
         $edited = count($withJobs) - count($uncut);
         $editingDone = $all > 0 && $edited === $all;
-        $steps[] = self::step('editing', $is($this->jobs !== [], $editingDone), $made, $total, [
-            'ads_back' => $back, 'ads_to_make' => $toMake, 'creators_without_ads' => $this->jobs === [] ? 0 : $all - count($withJobs),
-        ]);
-        $behind['editing'] = [$edited, $all];
+        $steps[] = self::step('editing', $is($this->jobs !== [], $editingDone), $edited, $all, ['ads_back' => $back, 'ads_to_make' => $toMake]);
 
         $agencyOpen = array_filter($rounds, static fn (array $r): bool => $r['loop'] === self::AGENCY && $r['state'] === self::OPEN) !== [];
-        $steps[] = self::step('agency_review', $is($cut > 0, $editingDone && $total > 0 && $passed === $total && ! $agencyOpen), $passed, $total, ['hook_words' => $hooks]);
+        $steps[] = self::step('agency_review', $is($cut > 0, $editingDone && $total > 0 && $passed === $total && ! $agencyOpen), count(array_diff_key($withJobs, $unpassed)), $all, ['hook_words' => $hooks]);
 
         if ($this->f['client_review']) {
             $yes = [];
@@ -202,6 +209,7 @@ final class WaveProgressPicture
             foreach ($this->f['batches'] as $b) {
                 foreach ($this->liveItems($b) as $i) {
                     $out = true;
+                    $outWith[$i['job']] = true;
                     if ($i['word'] === EditingAdDecision::APPROVED) {
                         $yes[$i['ad']] = true;
                     } elseif ($b['word'] === ClientAdBatchProgress::WITH_CLIENT) {
@@ -209,26 +217,92 @@ final class WaveProgressPicture
                     }
                 }
             }
+            foreach ($this->jobs as $job) {
+                foreach ($job['ads'] as $ad) {
+                    if ($ad['id'] === null || ! isset($yes[$ad['id']])) {
+                        $unsaid[$job['slot']] = ($unsaid[$job['slot']] ?? false) || isset($outWith[$job['id']]);
+                    }
+                }
+            }
             $approved = count($yes);
             $done = $all > 0 && count($withJobs) === $all && $total > 0 && $approved === $total;
-            $steps[] = self::step('client_review', $is($out, $done), $approved, $total, ['with_client' => $waiting]);
-            $steps[] = self::step('approved', $is($approved > 0, $done), $approved, $total);
+            $finished = count(array_diff_key($withJobs, $unsaid));
+            $steps[] = self::step('client_review', $is($out, $done), $finished, $all, ['with_client' => $waiting]);
+            $steps[] = self::step('approved', $is($approved > 0, $done), $finished, $all);
         }
 
         foreach ($steps as $k => $s) {
-            if ($s['state'] === StrategyStepState::DONE || $s['key'] === 'approved') {
-                continue;
+            if ($s['state'] !== StrategyStepState::DONE && $s['key'] !== 'approved') {
+                $steps[$k]['current'] = true;
+                break;
             }
-            $steps[$k]['current'] = true;
-            // Ruling R2: a creator added late moves the amber step back, and the step says why.
-            [$ahead, $of] = $behind[$s['key']] ?? [0, 0];
-            if ($ahead > 0 && $ahead < $of) {
-                $steps[$k]['lines'][] = ['code' => 'still_here', 'n' => $of - $ahead];
+        }
+
+        // Rulings R2 and R.X.15: who is at a step, each creator at ONE step (the first they have not passed), so no two lines disagree.
+        $at = [];
+        foreach ($creators as $c) {
+            $slot = $c['slot'];
+            $where = match (true) {
+                ! $c['agreed'] && ! self::beyondScripts($c) => ['strategy', 'not_agreed'],
+                ! self::scripted($c) => ['scripts', $c['scripts'] === 0 ? 'no_script' : 'script_open'],
+                ! self::filmed($c) => ['filming', $c['briefed'] ? 'filming' : 'no_brief'],
+                $c['footage'] === FootageSubmission::REFILM_ASKED => ['footage', 'refilming'],
+                // A script change puts the clips it touches back to review ("Send update"), also when the ads are already cut: the footage
+                // was approved before (a job exists only then), so the step says it is a second look.
+                $c['footage'] !== FootageSubmission::APPROVED => ['footage', isset($withJobs[$slot]) ? 'footage_again' : 'footage_review'],
+                ! isset($withJobs[$slot]) => ['editing', 'no_ads'],
+                isset($uncut[$slot]) => ['editing', 'ads_open'],
+                isset($unpassed[$slot]) => ['agency_review', 'ads_unpassed'],
+                isset($unsaid[$slot]) => ['client_review', $unsaid[$slot] ? 'client_open' : 'not_sent'],
+                default => null,
+            };
+            if ($where !== null) {
+                $at[$where[0]][$where[1]][] = $c['name'];
             }
-            break;
+        }
+        if (! $peopleHold) {
+            unset($at['strategy']);
+        }
+        foreach ($steps as $k => $s) {
+            if ($s['state'] === StrategyStepState::IN_PROGRESS || $s['current']) {
+                $steps[$k]['held'] = self::held($at[$s['key']] ?? [], $all);
+            }
         }
 
         return $steps;
+    }
+
+    /**
+     * The creators who are at a step, in words of a code: one or two of them by name, more as a number (ruling R.X.15). Nothing when
+     * every creator is there for the plain reason: "0 of 6 creators" has said it.
+     *
+     * @param  array<string, list<string|null>>  $byCode
+     * @return list<Held>
+     */
+    private static function held(array $byCode, int $all): array
+    {
+        $n = array_sum(array_map(count(...), $byCode));
+        if ($n === $all && count($byCode) === 1 && ! in_array(array_key_first($byCode), self::TELLING, true)) {
+            return [];
+        }
+        $out = [];
+        foreach ($byCode as $code => $names) {
+            $out[] = ['code' => $code, 'n' => count($names), 'names' => $n <= self::NAMED ? $names : []];
+        }
+
+        return $out;
+    }
+
+    /** @param  CreatorFact  $c */
+    private static function scripted(array $c): bool
+    {
+        return $c['scripts'] > 0 && $c['scripts_approved'] === $c['scripts'];
+    }
+
+    /** @param  CreatorFact  $c */
+    private static function filmed(array $c): bool
+    {
+        return in_array($c['footage'], FootageSubmission::SUBMITTED_STATES, true);
     }
 
     /** Ruling R13: somebody's script work is over, so the wave has moved past the strategy in fact. */
@@ -244,7 +318,7 @@ final class WaveProgressPicture
      */
     private static function beyondScripts(array $c): bool
     {
-        return $c['briefed'] || ($c['scripts'] > 0 && $c['scripts_approved'] === $c['scripts']);
+        return $c['briefed'] || self::scripted($c);
     }
 
     /**
@@ -260,7 +334,7 @@ final class WaveProgressPicture
             }
         }
 
-        return ['key' => $key, 'state' => $state, 'current' => false, 'done' => $done, 'total' => $total, 'lines' => $out];
+        return ['key' => $key, 'state' => $state, 'current' => false, 'done' => $done, 'total' => $total, 'held' => [], 'lines' => $out];
     }
 
     // ---- the rounds ----
@@ -469,21 +543,32 @@ final class WaveProgressPicture
     // ---- what comes next ----
 
     /**
+     * Ruling R.X.17: the bar and the amber step point at the same thing. The first line about the amber step leads (the agency's own work
+     * before another's); everything else waits below it in the order of plan §2.5, the work closest to the end first, so what has only
+     * just begun comes last. With no line about the amber step, the first line there is leads.
+     *
      * @param  list<Step>  $steps
      * @return array{main: Item, also: list<Item>}
      */
     private function next(array $steps): array
     {
-        $list = $this->agencyWork($steps);
-        if ($list === []) {
-            $list = $this->othersWork();
-        }
+        $list = [...$this->agencyWork($steps), ...$this->othersWork()];
         if ($list === []) {
             $done = array_filter($steps, static fn (array $s): bool => $s['state'] !== StrategyStepState::DONE) === [];
             $list = [self::item($done ? ($this->f['client_review'] ? 'all_approved' : 'all_passed') : 'nothing', 0, null)];
         }
+        $amber = array_column(array_filter($steps, static fn (array $s): bool => $s['current']), 'key')[0] ?? null;
+        $lead = 0;
+        foreach ($list as $i => $item) {
+            if ($amber !== null && $item['step'] === $amber) {
+                $lead = $i;
+                break;
+            }
+        }
+        $main = $list[$lead];
+        unset($list[$lead]);
 
-        return ['main' => $list[0], 'also' => array_slice($list, 1, 2)];
+        return ['main' => $main, 'also' => array_values($list)];
     }
 
     /**
@@ -570,7 +655,7 @@ final class WaveProgressPicture
     }
 
     /**
-     * Nothing waits for the agency: whose turn it is.
+     * Work that waits for somebody else: the editor, the client, a creator.
      *
      * @return list<Item>
      */
@@ -608,9 +693,18 @@ final class WaveProgressPicture
         if ($making > 0) {
             $out[] = self::item('editor_makes', $making, self::target('editing'));
         }
-        $film = array_values(array_filter($this->f['creators'], static fn (array $c): bool => $c['briefed'] && ! in_array($c['footage'], [FootageSubmission::SUBMITTED, FootageSubmission::APPROVED], true)));
-        if ($film !== []) {
-            $out[] = self::item('creators_film', count($film), self::target('creators', null, $film[0]['market']), count($film) === 1 ? $film[0]['name'] : null);
+        $film = ['footage' => [], 'filming' => []];
+        foreach ($this->f['creators'] as $c) {
+            if ($c['briefed'] && ! in_array($c['footage'], [FootageSubmission::SUBMITTED, FootageSubmission::APPROVED], true)) {
+                $film[$c['footage'] === FootageSubmission::REFILM_ASKED ? 'footage' : 'filming'][] = $c;
+            }
+        }
+        foreach ($film as $step => $who) {
+            if ($who !== []) {
+                $item = self::item('creators_film', count($who), self::target('creators', null, $who[0]['market']), count($who) === 1 ? $who[0]['name'] : null);
+                $item['step'] = $step;
+                $out[] = $item;
+            }
         }
         $scripts = array_sum(array_column($this->f['creators'], 'scripts_with_client'));
         if ($scripts > 0) {
@@ -632,7 +726,7 @@ final class WaveProgressPicture
      */
     private static function item(string $code, int $n, ?array $target, ?string $creator = null, ?string $batch = null, bool $allowed = true): array
     {
-        return ['code' => $code, 'n' => $n, 'creator' => $creator, 'batch' => $batch, 'allowed' => $allowed, 'target' => $target];
+        return ['code' => $code, 'step' => self::STEP_OF[$code] ?? null, 'n' => $n, 'creator' => $creator, 'batch' => $batch, 'allowed' => $allowed, 'target' => $target];
     }
 
     // ---- one ad ----

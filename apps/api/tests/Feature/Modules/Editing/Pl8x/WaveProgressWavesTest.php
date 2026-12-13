@@ -59,9 +59,9 @@ it('a wave with no rounds: every ad approved by the agency, nothing with the cli
     expect(X::step($r, 'strategy'))->toMatchArray(['done' => 5, 'total' => 5]);
     expect(X::step($r, 'scripts'))->toMatchArray(['done' => 1, 'total' => 1]);
     expect(X::step($r, 'filming'))->toMatchArray(['done' => 1, 'total' => 1]);
-    expect(X::step($r, 'editing'))->toMatchArray(['done' => 3, 'total' => 3, 'lines' => []]);
-    expect(X::step($r, 'agency_review'))->toMatchArray(['done' => 3, 'total' => 3, 'lines' => []]);
-    expect(X::step($r, 'approved'))->toMatchArray(['done' => 0, 'total' => 3]);
+    expect(X::step($r, 'editing'))->toMatchArray(['done' => 1, 'total' => 1, 'lines' => []]);   // the creator, not the three ads (R.X.15)
+    expect(X::step($r, 'agency_review'))->toMatchArray(['done' => 1, 'total' => 1, 'lines' => []]);
+    expect(X::step($r, 'approved'))->toMatchArray(['done' => 0, 'total' => 1]);
     expect($r->json('data.rounds'))->toBe([]);
     expect($r->json('data.next.main'))->toMatchArray(['code' => 'send_to_client', 'n' => 3, 'allowed' => true, 'target' => ['page' => 'deliverables', 'id' => null, 'market' => null]]);
 });
@@ -80,7 +80,7 @@ it('an agency round: open with the editor, then with the agency, then closed; th
     expect($r->json('data.rounds.0.parts.0.todo'))->toBe(['agency_reviews']);
     expect($r->json('data.rounds.0.parts.0.creators'))->toBe([$w['creator']->display_name]);
     expect(X::step($r, 'editing')['lines'])->toBe([['code' => 'ads_back', 'n' => 2]]);
-    expect(X::step($r, 'agency_review'))->toMatchArray(['done' => 0, 'total' => 3]);
+    expect(X::step($r, 'agency_review'))->toMatchArray(['done' => 0, 'total' => 1]);
     // The third ad still waits for the agency's decision, so that is what comes next.
     expect($r->json('data.next.main'))->toMatchArray(['code' => 'review_ads', 'n' => 1, 'creator' => $w['creator']->display_name, 'target' => ['page' => 'review', 'id' => $w['job']->ulid, 'market' => null]]);
 
@@ -126,12 +126,12 @@ it('a client round: the feedback waits, the editor works, the new version waits,
     expect($r->json('data.rounds.0.parts.0.events.0'))->toMatchArray(['n' => 1, 'approved' => 2, 'sending' => 1]);
     expect($r->json('data.rounds.0.parts.0.todo'))->toBe(['editor_works', 'agency_reviews', 'send_again']);
     expect($r->json('data.next.main'))->toMatchArray(['code' => 'send_to_editor', 'n' => 1, 'batch' => 'Spring ads']);
-    expect(X::step($r, 'approved'))->toMatchArray(['done' => 2, 'total' => 3, 'current' => false]);
+    expect(X::step($r, 'approved'))->toMatchArray(['state' => 'in_progress', 'done' => 0, 'total' => 1, 'current' => false]);   // two of the creator's three ads
 
     P::sendToEditor($w, $sub)->assertOk();
     $r = X::progress($w)->assertOk();
     expect(X::line($r))->toBe('DDDDDD[P]P');   // the ad belongs to the client's round: Editing and Agency review stay done
-    expect(X::step($r, 'agency_review'))->toMatchArray(['done' => 3, 'total' => 3]);
+    expect(X::step($r, 'agency_review'))->toMatchArray(['done' => 1, 'total' => 1]);
     expect(X::step($r, 'editing')['lines'])->toBe([['code' => 'ads_back', 'n' => 1]]);
     expect(X::rounds($r))->toBe(['client 1 open:editor_works']);
     expect($r->json('data.next.main'))->toMatchArray(['code' => 'editor_fixes_client', 'n' => 1, 'batch' => 'Spring ads']);
@@ -159,7 +159,7 @@ it('a client round: the feedback waits, the editor works, the new version waits,
     X::clientAnswers($w, $batch);   // a sending approved whole makes no curve
     $r = X::progress($w)->assertOk();
     expect(X::line($r))->toBe('DDDDDDDD')->and(X::rounds($r))->toBe(['client 1 closed', 'client 2 closed']);
-    expect($r->json('data.next'))->toBe(['main' => ['code' => 'all_approved', 'n' => 0, 'creator' => null, 'batch' => null, 'allowed' => true, 'target' => null], 'also' => []]);
+    expect($r->json('data.next'))->toBe(['main' => ['code' => 'all_approved', 'step' => null, 'n' => 0, 'creator' => null, 'batch' => null, 'allowed' => true, 'target' => null], 'also' => []]);
 });
 
 it('an agency round inside a client round: both are open, the ad leaves the agency\'s count and Agency review turns amber', function (): void {
@@ -171,7 +171,7 @@ it('an agency round inside a client round: both are open, the ad leaves the agen
     X::sendBack($w, [0]);
     $r = X::progress($w)->assertOk();
     expect(X::rounds($r))->toBe(['agency 1 open:editor_works', 'client 1 open:editor_works']);
-    expect(X::step($r, 'agency_review'))->toMatchArray(['done' => 2, 'total' => 3]);
+    expect(X::step($r, 'agency_review'))->toMatchArray(['done' => 0, 'total' => 1]);
     expect(X::line($r))->toBe('DDDDD[P]PP');
 
     X::fix($w);
@@ -198,13 +198,13 @@ it('hook words changed after approval (R8): no curve; Agency review turns amber 
     pl8xNewScript($w);
     $r = X::progress($w)->assertOk();
     expect($r->json('data.rounds'))->toBe([]);
-    expect(X::step($r, 'agency_review'))->toMatchArray(['state' => 'in_progress', 'done' => 0, 'total' => 3, 'lines' => [['code' => 'hook_words', 'n' => 3]]]);
+    expect(X::step($r, 'agency_review'))->toMatchArray(['state' => 'in_progress', 'done' => 0, 'total' => 1, 'lines' => [['code' => 'hook_words', 'n' => 3]]]);
     // The same change put the clips back to review, so the earliest step with work is Footage, and it says why.
     expect(X::line($r))->toBe('DDD[P]DP--');
-    expect(X::step($r, 'footage'))->toMatchArray(['done' => 0, 'total' => 1, 'lines' => [['code' => 'footage_again', 'n' => 1]]]);
+    expect(X::step($r, 'footage'))->toMatchArray(['done' => 0, 'total' => 1, 'held' => [['code' => 'footage_again', 'n' => 1, 'names' => [$w['creator']->display_name]]], 'lines' => []]);
     F::approveAll($w);
     $r = X::progress($w)->assertOk();
-    expect(X::line($r))->toBe('DDDDD[P]--')->and(X::step($r, 'footage')['lines'])->toBe([]);
+    expect(X::line($r))->toBe('DDDDD[P]--')->and(X::step($r, 'footage')['held'])->toBe([]);
     expect($r->json('data.next.main'))->toMatchArray(['code' => 'review_ads', 'n' => 3]);
 
     R::approveAll($w);
@@ -222,10 +222,10 @@ it('a new hook after approval (R8): the editor has an ad to make, with no curve;
     expect(DB::table('editing_rounds')->where('reason', 'script_changed')->count())->toBe(1);   // control: the product did open a round
     $r = X::progress($w)->assertOk();
     expect($r->json('data.rounds'))->toBe([]);
-    expect(X::step($r, 'editing'))->toMatchArray(['state' => 'done', 'done' => 3, 'total' => 4, 'lines' => [['code' => 'ads_to_make', 'n' => 1]]]);
+    expect(X::step($r, 'editing'))->toMatchArray(['state' => 'done', 'done' => 1, 'total' => 1, 'lines' => [['code' => 'ads_to_make', 'n' => 1]]]);
     // The new hook has no clip yet, so the creator films again: Footage is the earliest step with work.
-    expect(X::line($r))->toBe('DDD[P]DP--')->and(X::step($r, 'footage')['lines'])->toBe([['code' => 'refilming', 'n' => 1]]);
-    expect(X::step($r, 'agency_review'))->toMatchArray(['state' => 'in_progress', 'done' => 3, 'total' => 4]);
+    expect(X::line($r))->toBe('DDD[P]DP--')->and(array_column(X::step($r, 'footage')['held'], 'n', 'code'))->toBe(['refilming' => 1]);
+    expect(X::step($r, 'agency_review'))->toMatchArray(['state' => 'in_progress', 'done' => 0, 'total' => 1]);
 
     X::fix($w);
     $new = EditingAd::query()->withoutGlobalScopes()->where('job_id', $w['job']->id)->where('state', 'in_review')->sole()->ulid;
@@ -248,7 +248,7 @@ it('a retired ad counts nowhere, and a client round whose only changed ad left t
     });
     expect(EditingAd::query()->withoutGlobalScopes()->where('job_id', $w['job']->id)->where('state', 'retired')->count())->toBe(1);
     $r = X::progress($w)->assertOk();
-    expect(X::step($r, 'editing')['total'])->toBe(2)->and(X::step($r, 'client_review'))->toMatchArray(['done' => 2, 'total' => 2, 'state' => 'done']);
+    expect(X::step($r, 'client_review'))->toMatchArray(['done' => 1, 'total' => 1, 'state' => 'done']);   // with the retired ad it would be 0 of 1
     expect(X::rounds($r))->toBe(['client 1 closed'])->and(X::line($r))->toBe('DDDDDDDD');
 });
 
@@ -265,7 +265,8 @@ it('several batches at different points, and a withdrawn one that counts for not
     F::as($w['manager'])->postJson(P::batchUrl($w, $three, '/withdraw'))->assertOk();
 
     $r = X::progress($w)->assertOk();
-    expect(X::step($r, 'client_review'))->toMatchArray(['done' => 2, 'total' => 9, 'lines' => [['code' => 'with_client', 'n' => 3]]]);
+    expect(X::step($r, 'client_review'))->toMatchArray(['done' => 0, 'total' => 3, 'lines' => [['code' => 'with_client', 'n' => 3]]]);
+    expect(array_column(X::step($r, 'client_review')['held'], 'n', 'code'))->toBe(['client_open' => 2, 'not_sent' => 1]);   // Otis's batch was withdrawn
     expect(X::rounds($r))->toBe(['client 1 open:send_to_editor']);
     expect($r->json('data.rounds.0.parts'))->toHaveCount(1)->and($r->json('data.rounds.0.parts.0.batch'))->toBe('One');
     // Closest to the end first: the feedback, then the ads of the withdrawn batch, free to send again.
@@ -273,7 +274,7 @@ it('several batches at different points, and a withdrawn one that counts for not
     expect($r->json('data.next.also.0'))->toMatchArray(['code' => 'send_to_client', 'n' => 3]);
 });
 
-it('creators at different steps: amber is the earliest, the later steps keep their counts; one added late moves it back and the line says why (R2)', function (): void {
+it('creators at different steps: amber is the earliest, the later steps keep their counts; one added late moves it back and the line names them (R2, R.X.15)', function (): void {
     $w = P::approved();
     X::finishStrategy($w);
     expect(X::line(X::progress($w)))->toBe('DDDDDD[-]-');   // control: before anyone was added
@@ -282,16 +283,20 @@ it('creators at different steps: amber is the earliest, the later steps keep the
     X::creator($w, 'Bo Briefed', 'briefed');
     $r = X::progress($w)->assertOk();
     expect(X::line($r))->toBe('DD[P]PPP--');
-    expect(X::step($r, 'filming'))->toMatchArray(['done' => 3, 'total' => 4, 'lines' => [['code' => 'still_here', 'n' => 1]]]);
-    expect(X::step($r, 'footage'))->toMatchArray(['done' => 2, 'total' => 4, 'lines' => []]);
-    expect(X::step($r, 'editing'))->toMatchArray(['done' => 3, 'total' => 6, 'lines' => [['code' => 'creators_without_ads', 'n' => 2]]]);
-    expect(X::step($r, 'agency_review'))->toMatchArray(['done' => 3, 'total' => 6]);
+    expect(X::step($r, 'filming'))->toMatchArray(['done' => 3, 'total' => 4, 'held' => [['code' => 'filming', 'n' => 1, 'names' => ['Bo Briefed']]]]);
+    expect(X::step($r, 'footage'))->toMatchArray(['done' => 2, 'total' => 4, 'held' => [['code' => 'footage_review', 'n' => 1, 'names' => ['Sue Submitted']]]]);
+    expect(X::step($r, 'editing'))->toMatchArray(['done' => 1, 'total' => 4, 'held' => [['code' => 'ads_open', 'n' => 1, 'names' => ['Fay Footage']]]]);
+    expect(X::step($r, 'agency_review'))->toMatchArray(['done' => 1, 'total' => 4, 'held' => []]);
+    // R.X.17: the amber step is Filming, so the bar leads with it; the rest waits below.
+    expect([$r->json('data.next.main.code'), $r->json('data.next.main.creator')])->toBe(['creators_film', 'Bo Briefed']);
+    expect(array_column($r->json('data.next.also'), 'code'))->toBe(['send_to_client', 'assign_editor', 'review_footage']);
 
     X::creator($w, 'Late Lou', 'added');
     $r = X::progress($w)->assertOk();
     expect(X::line($r))->toBe('[P]PPPPP--');
-    expect(X::step($r, 'strategy'))->toMatchArray(['done' => 4, 'total' => 5, 'lines' => [['code' => 'still_here', 'n' => 1]]]);
-    expect(X::step($r, 'scripts')['lines'])->toBe([['code' => 'creators_without_script', 'n' => 1]]);
+    expect(X::step($r, 'strategy'))->toMatchArray(['done' => 4, 'total' => 5, 'held' => [['code' => 'not_agreed', 'n' => 1, 'names' => ['Late Lou']]]]);
+    expect(X::step($r, 'scripts'))->toMatchArray(['done' => 4, 'total' => 5, 'held' => []]);   // told once, at the step Lou is at
+    expect($r->json('data.next.main.code'))->toBe('open_creators');
 });
 
 it('a creator who declined, was not selected or was taken off the wave is in no count, and Scripts can be done without them', function (): void {
@@ -314,7 +319,7 @@ it('a creator who declined, was not selected or was taken off the wave is in no 
 it('a job whose script left the brief is in no count', function (): void {
     $w = P::approved();
     $b = X::creator($w, 'Vera Second');
-    expect(X::step(X::progress($w), 'editing'))->toMatchArray(['done' => 6, 'total' => 6]);   // control: both jobs count
+    expect(X::step(X::progress($w), 'editing'))->toMatchArray(['done' => 2, 'total' => 2]);   // control: both jobs count
     $brief = HandoffBrief::query()->withoutGlobalScopes()->whereKey($b['brief']->id)->firstOrFail();
     $version = HandoffBriefVersion::query()->where('brief_id', $brief->id)->where('number', $brief->current_version)->firstOrFail();
     HandoffBriefVersionScript::query()->where('version_id', $version->id)->delete();
@@ -322,19 +327,20 @@ it('a job whose script left the brief is in no count', function (): void {
     DB::transaction(fn () => EditingJobs::follow($brief, $submission, EditingJobs::CAUSE_UPDATE, null));
     expect(F::fresh($b['job'])->script_removed_at)->not->toBeNull();   // control: the product took the job out
     $r = X::progress($w)->assertOk();
-    expect(X::step($r, 'editing'))->toMatchArray(['done' => 3, 'total' => 3, 'lines' => [['code' => 'creators_without_ads', 'n' => 1], ['code' => 'still_here', 'n' => 1]]]);
-    expect(X::step($r, 'agency_review'))->toMatchArray(['done' => 3, 'total' => 3]);
+    expect(X::step($r, 'editing'))->toMatchArray(['done' => 1, 'total' => 2, 'held' => [['code' => 'no_ads', 'n' => 1, 'names' => ['Vera Second']]]]);
+    expect(X::step($r, 'agency_review'))->toMatchArray(['done' => 1, 'total' => 2]);
 });
 
 it('a creator asked to film again: Filming stays done, Footage is amber and says so', function (): void {
     $w = P::approved();
     X::finishStrategy($w);
     $s = X::creator($w, 'Sue Submitted', 'submitted');
-    expect(X::progress($w)->json('data.next.also'))->toContain(['code' => 'review_footage', 'n' => 1, 'creator' => 'Sue Submitted', 'batch' => null, 'allowed' => true, 'target' => ['page' => 'creators', 'id' => null, 'market' => 'SK']]);
+    expect(X::progress($w)->json('data.next.main'))->toBe(['code' => 'review_footage', 'step' => 'footage', 'n' => 1, 'creator' => 'Sue Submitted', 'batch' => null, 'allowed' => true, 'target' => ['page' => 'creators', 'id' => null, 'market' => 'SK']]);
     DB::table('footage_submissions')->where('brief_id', $s['brief']->id)->update(['state' => 'refilm_asked']);
     $r = X::progress($w)->assertOk();
     expect(X::line($r))->toBe('DDD[P]PP--');
-    expect(X::step($r, 'footage'))->toMatchArray(['done' => 1, 'total' => 2, 'lines' => [['code' => 'refilming', 'n' => 1], ['code' => 'still_here', 'n' => 1]]]);
+    expect(X::step($r, 'footage'))->toMatchArray(['done' => 1, 'total' => 2, 'held' => [['code' => 'refilming', 'n' => 1, 'names' => ['Sue Submitted']]]]);
+    expect($r->json('data.next.main'))->toMatchArray(['code' => 'creators_film', 'step' => 'footage', 'creator' => 'Sue Submitted']);
 });
 
 it('more than five rounds are all answered, in order, with the moment each opened (the screen folds them)', function (): void {
