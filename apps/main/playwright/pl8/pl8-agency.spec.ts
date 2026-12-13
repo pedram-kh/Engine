@@ -6,7 +6,7 @@ import { expect, test } from '@playwright/test'
 
 import { signInThroughPage } from '../../../portal/playwright/fixtures/stack'
 import { neutralizeThrottle, restoreThrottle } from '../fixtures/test-helpers'
-import { ADA, EDNA, signInAgency, signInMain } from '../pl71/kit'
+import { ADA, EDNA, noSignedLink, signInAgency, signInMain, thumbnailsDrawn } from '../pl71/kit'
 
 /**
  * PL-8 — the agency side of the client's ad review in a real browser, against the real API, a real object store (MinIO), a real mail
@@ -44,9 +44,6 @@ let ada: Page
 let anna: Page
 let batchUrl = ''
 
-async function noSignedLink(p: Page): Promise<void> {
-  expect(await p.content()).not.toMatch(/X-Amz-|Signature=/)
-}
 async function atWidth(p: Page, width: number, name: string): Promise<void> {
   mkdirSync(SHOTS, { recursive: true })
   await p.setViewportSize({ width, height: width < 800 ? 844 : 900 })
@@ -142,8 +139,8 @@ test('send: Ada sends the approved ads of Review Wave 2 to the client; the batch
     )
     .toBeGreaterThanOrEqual(1)
   await expect(ada.locator(T('client-ad-preview-hook'))).toContainText('Free delivery')
-  // The preview only: the Deliverables page under it draws PL-7.2 thumbnails as plain images (recorded as tech debt, not from here).
-  expect(await ada.locator(T('client-ad-preview')).innerHTML()).not.toMatch(/X-Amz-|Signature=/)
+  // The whole page, the Deliverables page under the preview included (tech-debt 189, closed by PL-8X).
+  await thumbnailsDrawn(ada, T('wave-deliverables-page'))
   expect(await ada.locator(T('client-ad-preview')).innerText()).not.toMatch(/Edna|\.mp4/)
   await atWidth(ada, 1600, 'agency-a-preview-ad')
   await ada.locator(T('client-ad-preview-close')).click()
@@ -293,6 +290,7 @@ test('editor: Edna’s round has Hook A; a new version, resubmit; Ada approves V
       { timeout: 20_000 },
     )
     .toBeGreaterThan(0)
+  await thumbnailsDrawn(edna, 'body')
   await atWidth(edna, 1600, 'editor-round-client')
   await edna.locator(T0('ad-input-')).first().setInputFiles(V2)
   await expect(edna.locator(T('editor-revision-version-2'))).toBeVisible({ timeout: 90_000 })

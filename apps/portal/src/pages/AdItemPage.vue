@@ -1,7 +1,7 @@
 <script setup lang="ts">
 /**
  * PL-8 Session B (j, frames 15, 15b, 15c) — one ad for the brand: the shared review player through the portal adapter (the signed link
- * set on the video by script, never in the markup: `scriptedSrc`), the portal's own decision panel, and the tabs Comments / Script /
+ * set on the video by script, never in the markup), the portal's own decision panel, and the tabs Comments / Script /
  * Details. Comments are pinned to the paused moment; drawing is offered on a computer only (hidden at phone width, as in PL-7: drawing
  * by touch is not built). Where the browser cannot play the file, Download is offered only when the ad is downloadable (plan §8).
  * Details is client-safe (R.5.15 (2)): label, creator, market, hook, version, length, when sent; never a file name or an editor.
@@ -265,7 +265,6 @@ onBeforeUnmount(() => media?.removeEventListener('change', onMedia))
             :tool="tool"
             :color="color"
             :width="width"
-            :scripted-src="true"
             :can-download="item.downloadable"
             @time="(ms: number) => (nowMs = ms)"
             @paused="(p: boolean) => (paused = p)"

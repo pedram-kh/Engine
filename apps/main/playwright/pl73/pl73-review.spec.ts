@@ -5,7 +5,7 @@ import type { Page } from '@playwright/test'
 
 import { expect, test } from '../fixtures/test'
 import { neutralizeThrottle, restoreThrottle } from '../fixtures/test-helpers'
-import { ADA, EDNA, ELI, signInAgency, signInMain } from '../pl71/kit'
+import { ADA, EDNA, ELI, noSignedLink, playsUnlinked, signInAgency, signInMain } from '../pl71/kit'
 
 /**
  * PL-7.3 — the review player and the revision round in a real browser, against the real API, a real object store (MinIO) and the
@@ -61,6 +61,7 @@ async function openReview(page: Page, job: string): Promise<void> {
       },
     )
     .toBeGreaterThanOrEqual(1)
+  await noSignedLink(page)
 }
 
 test('agency: comments, a click on a drawn comment, and a drawing that comes back after a reload', async ({
@@ -68,6 +69,7 @@ test('agency: comments, a click on a drawn comment, and a drawing that comes bac
 }) => {
   await signInAgency(page, ADA)
   await openReview(page, ids().emilJob)
+  await playsUnlinked(page, T('review-video')) // PL-8X, tech-debt 189
   await expect(page.locator(T0('review-comment-time-'))).toHaveCount(3)
   await expect(page.locator(T0('review-marker-'))).toHaveCount(3)
   await expect(page.locator(T0('review-ad-')).first()).toContainText('Ad 1 · Hook A')

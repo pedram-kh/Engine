@@ -8,6 +8,7 @@
 import { ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { formatFileSize, type EditingFootageFile } from '@catalyst/api-client'
+import { vSignedSrc } from '@catalyst/client-view/player'
 
 const props = defineProps<{
   file: EditingFootageFile
@@ -50,8 +51,8 @@ function failed(): void {
     <div class="clip__frame">
       <video
         v-if="url"
+        v-signed-src="url"
         class="clip__video"
-        :src="url"
         controls
         autoplay
         playsinline

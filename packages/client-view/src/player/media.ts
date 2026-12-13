@@ -12,6 +12,7 @@
  * loaded into an image that is never in the page and drawn onto a canvas. Drawing a picture from another origin needs no CORS (it only
  * marks the canvas so its pixels cannot be read back, which nothing here does).
  */
+import type { ObjectDirective } from 'vue'
 
 export function setMediaSrc(el: HTMLMediaElement, url: string): void {
   const drop = (): void => {
@@ -22,6 +23,17 @@ export function setMediaSrc(el: HTMLMediaElement, url: string): void {
   el.addEventListener('loadstart', drop)
   el.addEventListener('error', drop)
   el.src = url
+}
+
+/**
+ * `v-signed-src="url"` on a `<video>` (PL-8X, tech-debt 189): `setMediaSrc` when the player appears and when its link changes, so a
+ * player never binds `:src` to a signed link.
+ */
+export const vSignedSrc: ObjectDirective<HTMLMediaElement, string> = {
+  mounted: (el, { value }) => setMediaSrc(el, value),
+  updated: (el, { value, oldValue }) => {
+    if (value !== oldValue) setMediaSrc(el, value)
+  },
 }
 
 /** Clears a media element (pauses it and lets go of its link). */

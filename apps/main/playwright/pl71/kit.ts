@@ -40,6 +40,34 @@ export function ids(): Ids {
   return JSON.parse(readFileSync('/tmp/pl71/ids.json', 'utf8')) as Ids
 }
 
+/** No signed link anywhere in the page's markup (PL-8X, tech-debt 189: thumbnails on a canvas, players' links set by script). */
+export async function noSignedLink(page: Page): Promise<void> {
+  expect(await page.content()).not.toMatch(/X-Amz-|Signature=/)
+}
+
+/** At least one of the matching thumbnails is drawn (a loaded picture, not the placeholder), and its link is not in the page. */
+export async function thumbnailsDrawn(page: Page, within: string): Promise<void> {
+  await expect(
+    page.locator(`${within} [data-test="ad-thumb-image"][data-drawn="yes"]`).first(),
+  ).toBeVisible({ timeout: 30_000 })
+  await noSignedLink(page)
+}
+
+/** The player has a picture to show and moves on from its start, and its link is not in the page. */
+export async function playsUnlinked(page: Page, video: string): Promise<void> {
+  const v = page.locator(video)
+  await expect(v).toBeVisible({ timeout: 30_000 })
+  await expect
+    .poll(() => v.evaluate((e) => (e as HTMLVideoElement).readyState), { timeout: 30_000 })
+    .toBeGreaterThanOrEqual(2)
+  await noSignedLink(page)
+  await v.evaluate((e) => (e as HTMLVideoElement).play())
+  await expect
+    .poll(() => v.evaluate((e) => (e as HTMLVideoElement).currentTime), { timeout: 20_000 })
+    .toBeGreaterThan(0)
+  await noSignedLink(page)
+}
+
 export async function signInMain(page: Page, email: string): Promise<void> {
   await page.goto('/sign-in')
   await page.locator('[data-test="sign-in-email"] input').fill(email)

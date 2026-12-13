@@ -5,7 +5,16 @@ import type { Locator, Page, Route } from '@playwright/test'
 
 import { expect, test } from '../fixtures/test'
 import { neutralizeThrottle, restoreThrottle } from '../fixtures/test-helpers'
-import { ADA, EDNA, ELI, MANAGER, signInAgency, signInMain } from '../pl71/kit'
+import {
+  ADA,
+  EDNA,
+  ELI,
+  MANAGER,
+  playsUnlinked,
+  signInAgency,
+  signInMain,
+  thumbnailsDrawn,
+} from '../pl71/kit'
 
 /**
  * PL-7.2 — final ads in a real browser, against the real API, a real object store (MinIO) and the seeded walk world (`pl72_e2e`):
@@ -142,12 +151,10 @@ test('an editor uploads with a dropped connection and Resume, gets a thumbnail, 
   await uploaded(page, ads[0], 1)
 
   // the thumbnail the browser made is shown (a loaded picture, not the placeholder)
-  const thumb = page.locator(`${T(`ad-card-${ads[0]}`)} img`).first()
-  await expect
-    .poll(() => thumb.evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth > 0), {
-      timeout: 30_000,
-    })
-    .toBe(true)
+  await thumbnailsDrawn(page, T(`ad-card-${ads[0]}`))
+  // PL-8X (tech-debt 189): the card's own player plays, and its link is not in the page.
+  await page.locator(T(`ad-play-${ads[0]}`)).click()
+  await playsUnlinked(page, T(`ad-video-${ads[0]}`))
 
   // a second version becomes V2 and current
   await page.locator(T(`ad-input-${ads[0]}`)).setInputFiles(LANDSCAPE)
@@ -186,6 +193,12 @@ test('the agency sees the deliverables with nothing to change; the editor sees t
   await expect(page.locator(T('deliverables-ready'))).toContainText('Not yet')
   await expect(page.locator(T0('deliverables-play-')).first()).toBeVisible()
   await expect(page.locator('input[type="file"]')).toHaveCount(0)
+  // PL-8X (tech-debt 189): the thumbnails are drawn and the player plays; no signed link in the page at any moment.
+  await thumbnailsDrawn(page, T('wave-deliverables-page'))
+  await page.locator(T0('deliverables-play-')).first().click()
+  await playsUnlinked(page, `${T('deliverables-player')} video`)
+  await page.goto(`/brands/${brand}/waves/${wave}/editing`)
+  await thumbnailsDrawn(page, T('wave-editing-page'))
 
   const ctx = await browser.newContext()
   const editor = await ctx.newPage()
@@ -194,6 +207,16 @@ test('the agency sees the deliverables with nothing to change; the editor sees t
   await expect(editor.locator(T('deliverables-counts'))).toBeVisible({ timeout: 30_000 })
   await expect(editor.locator(T('deliverables-read-only'))).toBeVisible()
   await expect(editor.locator(T(`deliverables-job-count-${hanaJob}`))).toContainText('3/3')
+  await thumbnailsDrawn(editor, 'body')
+  // The editor's list, and a clip on the job page.
+  await editor.goto('/editor/jobs')
+  await thumbnailsDrawn(editor, 'body')
+  await editor.goto(`/editor/jobs/${hanaJob}`)
+  const clip = editor.locator(T0('editing-clip-play-')).first()
+  await expect(clip).toBeVisible({ timeout: 30_000 })
+  const clipId = ((await clip.getAttribute('data-test')) ?? '').slice('editing-clip-play-'.length)
+  await clip.click()
+  await playsUnlinked(editor, T(`editing-clip-video-${clipId}`))
   await ctx.close()
 })
 

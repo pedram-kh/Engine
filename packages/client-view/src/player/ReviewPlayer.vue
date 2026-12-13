@@ -5,7 +5,8 @@
  * the playback speed, the time as `m:ss.t`, full screen. The comment drawings are drawn over the PICTURE (`DrawingLayer`), shown while
  * the player is paused within half a second of their moment; in drawing mode the reviewer's new shapes are drawn there instead.
  *
- * The link to play is asked for when a version is shown (`versions/{v}/play`, 15 minutes), never stored. Where this browser cannot
+ * The link to play is asked for when a version is shown (`versions/{v}/play`, 15 minutes), never stored, and set on the video by
+ * script so it is never in the page's markup (`media.ts`; every app since PL-8X, tech-debt 189). Where this browser cannot
  * play the file (an error, or sound without a picture: the footage rule, plan §5) the player says so and offers Download; the
  * comments beside it stay readable.
  */
@@ -30,7 +31,7 @@ import {
   markerPercent,
   pictureBox,
 } from './reviewMath'
-import { setMediaSrc } from './media'
+import { vSignedSrc } from './media'
 import { followLink } from './util'
 
 const props = withDefaults(
@@ -46,11 +47,6 @@ const props = withDefaults(
     width: number
     /** C2: an earlier version's drawing, shown faded at its moment with a label naming that version. */
     ghost?: { shapes: readonly EditingDrawingShape[]; atMs: number; label: string } | null
-    /**
-     * PL-8 Session B (the portal): the play link is set on the video by script and its attribute removed, so the signed link is never in
-     * the page's markup (`media.ts`). Unset (the agency app), the link is bound as before.
-     */
-    scriptedSrc?: boolean
     /**
      * PL-8 Session B, plan §8 "cannot play this file" (R.5.15 (1)): false when this reader may not download this version. The player then
      * offers no Download where the file cannot play, and says to try another browser or ask the agency. Unset means true (as before).
@@ -294,14 +290,6 @@ watch(
   () => void load(),
   { immediate: true },
 )
-// PL-8 Session B: with `scriptedSrc`, the link goes onto the element by script once both exist (see `media.ts`).
-watch(
-  [video, url],
-  ([el, u]) => {
-    if (props.scriptedSrc === true && el !== null && u !== null) setMediaSrc(el, u)
-  },
-  { flush: 'post' },
-)
 watch(
   () => props.drawMode,
   (on) => {
@@ -323,8 +311,8 @@ defineExpose({ seek, pause, play, nowMs, paused })
       <video
         v-if="url !== null"
         ref="video"
+        v-signed-src="url"
         class="review-player__video"
-        :src="scriptedSrc ? undefined : url"
         playsinline
         preload="metadata"
         data-test="review-video"

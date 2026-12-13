@@ -19,6 +19,7 @@ import {
   type EditingSpecMatch,
   type FootageProgressEvent,
 } from '@catalyst/api-client'
+import { vSignedSrc } from '@catalyst/client-view/player'
 
 import AgencyStatusPill from '@/modules/agency/components/AgencyStatusPill.vue'
 import type { AgencyStatusTone } from '@/modules/agency/status/agencyStatusTones'
@@ -283,8 +284,8 @@ function uploader(v: EditingAdVersion): string {
     <div class="ad__stage">
       <video
         v-if="playing"
+        v-signed-src="playing.url"
         class="ad__video"
-        :src="playing.url"
         controls
         autoplay
         playsinline

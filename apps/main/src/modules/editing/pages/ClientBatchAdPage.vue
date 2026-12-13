@@ -351,7 +351,6 @@ onMounted(async () => {
             :tool="tool"
             :color="color"
             :width="width"
-            :scripted-src="true"
             :mark-client="true"
             @time="(ms: number) => (nowMs = ms)"
             @paused="(p: boolean) => (paused = p)"

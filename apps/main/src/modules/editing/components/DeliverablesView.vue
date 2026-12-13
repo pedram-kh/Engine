@@ -16,6 +16,7 @@ import type {
   EditingDeliverableJob,
   EditingDeliverables,
 } from '@catalyst/api-client'
+import { vSignedSrc } from '@catalyst/client-view/player'
 
 import AgencyStatusPill from '@/modules/agency/components/AgencyStatusPill.vue'
 import AdThumb from '@/modules/editing/components/AdThumb.vue'
@@ -379,7 +380,7 @@ function closePlayer(): void {
         </p>
         <video
           v-else
-          :src="playing.url"
+          v-signed-src="playing.url"
           controls
           autoplay
           playsinline

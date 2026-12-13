@@ -14,7 +14,12 @@ vi.mock('@/modules/editing/jobView', async (orig) => ({
   ...(await orig<typeof import('@/modules/editing/jobView')>()),
   followLink: vi.fn(),
 }))
+vi.mock('@catalyst/client-view/player', async (orig) => ({
+  ...(await orig<typeof import('@catalyst/client-view/player')>()),
+  drawSignedImage: vi.fn(async () => true),
+}))
 
+import { drawSignedImage } from '@catalyst/client-view/player'
 import { editingApi } from '@/modules/editing/api/editing.api'
 import { followLink } from '@/modules/editing/jobView'
 import { deliverables, mountEditing } from '@/modules/editing/editingTestKit'
@@ -55,26 +60,30 @@ describe('WaveDeliverablesPage', () => {
       role: 'agency_admin',
       path: PATH,
     })
-    const img = wrapper.find(
-      '[data-test="deliverables-ad-JOBA-1"] [data-test="ad-thumb-image"] img',
+    const picture = wrapper.find(
+      '[data-test="deliverables-ad-JOBA-1"] [data-test="ad-thumb-image"] canvas',
     )
-    expect(img.attributes('src')).toBe('https://media.example.test/t1.jpg')
+    expect(drawSignedImage).toHaveBeenCalledTimes(1)
+    expect(drawSignedImage).toHaveBeenCalledWith(
+      picture.element,
+      'https://media.example.test/t1.jpg',
+    )
     for (const ad of ['JOBA-2', 'JOBA-3', 'JOBB-1']) {
       const cell = wrapper.find(`[data-test="deliverables-ad-${ad}"]`)
       expect(cell.find('[data-test="ad-thumb-placeholder"]').exists(), ad).toBe(true)
-      expect(cell.find('img').exists(), ad).toBe(false)
+      expect(cell.find('canvas').exists(), ad).toBe(false)
     }
   })
 
   it('a thumbnail that fails to load falls back to the placeholder', async () => {
+    vi.mocked(drawSignedImage).mockResolvedValueOnce(false)
     const { wrapper } = await mountEditing(WaveDeliverablesPage, {
       role: 'agency_admin',
       path: PATH,
     })
     const cell = wrapper.find('[data-test="deliverables-ad-JOBA-1"]')
-    await cell.find('img').trigger('error')
     expect(cell.find('[data-test="ad-thumb-placeholder"]').exists()).toBe(true)
-    expect(cell.find('img').exists()).toBe(false)
+    expect(cell.find('canvas').exists()).toBe(false)
   })
 
   it('the counts and "Ready for the client: Not yet" with the honest reason', async () => {

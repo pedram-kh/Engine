@@ -2,8 +2,12 @@
 /**
  * PL-7.2 — an ad's thumbnail (ruling R3): the frame the editor's browser captured at upload, shown from a short link the read answer
  * carries. A plain placeholder when there is none, when the link is missing (not this reader's job) or when the picture fails to load.
+ *
+ * PL-8X (tech-debt 189): drawn on a canvas, so the signed link is never in the page's markup (`media.ts` of the player package). A new
+ * link gets a new canvas, so a slow older picture never lands on it.
  */
 import { ref, watch } from 'vue'
+import { drawSignedImage } from '@catalyst/client-view/player'
 
 const props = withDefaults(
   defineProps<{
@@ -15,12 +19,28 @@ const props = withDefaults(
   { width: 72, height: 128 },
 )
 
+const canvas = ref<HTMLCanvasElement | null>(null)
 const broken = ref(false)
+const drawn = ref(false)
+
 watch(
   () => props.url,
   () => {
     broken.value = false
+    drawn.value = false
   },
+)
+watch(
+  canvas,
+  async (el) => {
+    const url = props.url
+    if (el === null || !url) return
+    const ok = await drawSignedImage(el, url)
+    if (canvas.value !== el) return
+    drawn.value = ok
+    broken.value = !ok
+  },
+  { flush: 'post' },
 )
 </script>
 
@@ -29,16 +49,17 @@ watch(
     class="adthumb"
     :style="{ width: `${width}px`, height: `${height}px` }"
     :data-test="url && !broken ? 'ad-thumb-image' : 'ad-thumb-placeholder'"
+    :data-drawn="drawn ? 'yes' : undefined"
   >
-    <img
+    <canvas
       v-if="url && !broken"
-      :src="url"
-      :alt="label"
+      ref="canvas"
+      :key="url"
+      :width="width * 2"
+      :height="height * 2"
+      role="img"
+      :aria-label="label"
       class="adthumb__img"
-      loading="lazy"
-      decoding="async"
-      referrerpolicy="no-referrer"
-      @error="broken = true"
     />
     <v-icon
       v-else
