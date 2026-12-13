@@ -10,7 +10,8 @@ Reads the hook input (JSON) on stdin and looks only at the TEXT of the command:
 - ASKS (permissionDecision "ask") for a real push only (narrowed 2026-12-08, Pedram): a simple command,
   or one part of a compound command (`;`, `&&`, `||`, `|`, `&`, a new line, `( )`, `$( )`, backticks), whose
   program is `git` (after any `VAR=value` prefixes) and one of whose arguments is the word `push`
-  (`git push`, `git -C <dir> push`, `git -c x=y push`). A shell started with `-c '<text>'` (sh, bash, zsh) or
+  (`git push`, `git -C <dir> push`, `git -c x=y push`). `git stash push` is not asked (2026-12-13): it stays on
+  this machine. A shell started with `-c '<text>'` (sh, bash, zsh) or
   `eval`, and a here-document fed to a shell, are read as commands too. The words `git` and `push` inside other
   text (code, a commit message, a document, a here-document fed to python) are NOT asked. If the command cannot
   be split into words (an unclosed quote), the old rule applies: it asks when the text holds both words.
@@ -156,6 +157,23 @@ def split_commands(text: str) -> list[list[str]]:
     return commands
 
 
+def git_subcommand(args: list[str]) -> str:
+    """The git subcommand: the first argument after git's global options. Empty when there is none, or when an option
+    is not one of the few known here (the caller then keeps asking)."""
+    k = 0
+    while k < len(args):
+        a = args[k]
+        if a in {"-C", "-c"}:
+            k += 2
+        elif a in {"--no-pager", "-P", "--no-optional-locks"}:
+            k += 1
+        elif a.startswith("-"):
+            return ""
+        else:
+            return a
+    return ""
+
+
 def is_push(words: list[str]) -> bool:
     """True when this simple command runs git with the word `push` as one of its arguments, or runs a shell or `eval`
     on text that does."""
@@ -167,7 +185,7 @@ def is_push(words: list[str]) -> bool:
     program = os.path.basename(words[k])
     args = words[k + 1 :]
     if program == "git":
-        return any(a.lower() == "push" for a in args)
+        return git_subcommand(args) != "stash" and any(a.lower() == "push" for a in args)
     if program in SHELLS:
         for idx, a in enumerate(args):
             if a.startswith("-") and "c" in a[1:] and idx + 1 < len(args):
