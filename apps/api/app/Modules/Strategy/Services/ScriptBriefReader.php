@@ -18,6 +18,9 @@ use App\Modules\Strategy\Models\WaveScript;
  * No persona (the slot has none, or it was deleted: a persona in use by creators cannot be deleted, so the first case): every
  * live part is empty and the angle is the script's own text or nothing. Three reads regardless of the script: the persona,
  * the cells with their USPs, the angle line.
+ *
+ * PL-9.1 (ruling Q11 of 2026-12-13): a cell's `rationale` is the agency's INTERNAL reason and is never read here. Before, it stood in for a
+ * missing angle line and could reach a creator with the script.
  */
 final class ScriptBriefReader
 {
@@ -38,7 +41,7 @@ final class ScriptBriefReader
                 ->join('wave_usps', 'wave_usps.id', '=', 'wave_matrix_cells.usp_id')
                 ->orderByRaw("case when wave_matrix_cells.level = 'priority' then 0 else 1 end")
                 ->orderBy('wave_usps.position')->orderBy('wave_usps.id')
-                ->get(['wave_usps.id as usp_id', 'wave_usps.ulid as usp_ulid', 'wave_usps.title', 'wave_usps.color_key', 'wave_matrix_cells.level', 'wave_matrix_cells.rationale']);
+                ->get(['wave_usps.id as usp_id', 'wave_usps.ulid as usp_ulid', 'wave_usps.title', 'wave_usps.color_key', 'wave_matrix_cells.level']);
 
             $firstPriority = null;
             foreach ($cells as $cell) {
@@ -53,9 +56,6 @@ final class ScriptBriefReader
                 if (is_string($angle) && trim($angle) !== '') {
                     $liveAngle = $angle;
                     $liveSource = 'persona';
-                } elseif (is_string($firstPriority->getAttribute('rationale')) && trim((string) $firstPriority->getAttribute('rationale')) !== '') {
-                    $liveAngle = (string) $firstPriority->getAttribute('rationale');
-                    $liveSource = 'matrix';
                 }
             }
         }
