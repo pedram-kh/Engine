@@ -3930,6 +3930,7 @@
           "creators_without_ads": "{count} creator heeft nog geen ads | {count} creators hebben nog geen ads",
           "hook_words": "{count} ad terug in beoordeling: de hooktekst is gewijzigd | {count} ads terug in beoordeling: de hooktekst is gewijzigd",
           "with_client": "{count} ad is bij de klant | {count} ads zijn bij de klant",
+          "parts_unmarked": "{count} onderdeel niet als klaar gemarkeerd | {count} onderdelen niet als klaar gemarkeerd",
           "still_here": "{count} creator nog hier | {count} creators nog hier"
         },
         "round": {

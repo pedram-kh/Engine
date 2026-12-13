@@ -3930,6 +3930,7 @@
           "creators_without_ads": "Creatori încă fără reclame: {count} | Creatori încă fără reclame: {count}",
           "hook_words": "Reclame din nou la verificare, pentru că s-a schimbat textul hookului: {count} | Reclame din nou la verificare, pentru că s-a schimbat textul hookului: {count}",
           "with_client": "Reclame la client: {count} | Reclame la client: {count}",
+          "parts_unmarked": "Părți nemarcate ca finalizate: {count} | Părți nemarcate ca finalizate: {count}",
           "still_here": "Creatori încă aici: {count} | Creatori încă aici: {count}"
         },
         "round": {

@@ -3930,6 +3930,7 @@
           "creators_without_ads": "Cruthaitheoirí gan fógraí fós: {count} | Cruthaitheoirí gan fógraí fós: {count}",
           "hook_words": "Fógraí ar ais le hathbhreithniú mar gur athraigh focail an duáin: {count} | Fógraí ar ais le hathbhreithniú mar gur athraigh focail an duáin: {count}",
           "with_client": "Fógraí ag an gcliant: {count} | Fógraí ag an gcliant: {count}",
+          "parts_unmarked": "Codanna nár marcáladh mar chríochnaithe: {count} | Codanna nár marcáladh mar chríochnaithe: {count}",
           "still_here": "Cruthaitheoirí atá fós anseo: {count} | Cruthaitheoirí atá fós anseo: {count}"
         },
         "round": {

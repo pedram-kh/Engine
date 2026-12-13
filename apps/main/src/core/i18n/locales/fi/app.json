@@ -3930,6 +3930,7 @@
           "creators_without_ads": "{count} tekijällä ei ole vielä mainoksia | {count} tekijällä ei ole vielä mainoksia",
           "hook_words": "{count} mainos takaisin tarkistuksessa: koukun teksti muuttui | {count} mainosta takaisin tarkistuksessa: koukun teksti muuttui",
           "with_client": "{count} mainos on asiakkaalla | {count} mainosta on asiakkaalla",
+          "parts_unmarked": "{count} osa merkitsemättä valmiiksi | {count} osaa merkitsemättä valmiiksi",
           "still_here": "{count} tekijä on vielä tässä | {count} tekijää on vielä tässä"
         },
         "round": {

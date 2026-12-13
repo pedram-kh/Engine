@@ -3930,6 +3930,7 @@
           "creators_without_ads": "Twórcy jeszcze bez reklam: {count} | Twórcy jeszcze bez reklam: {count}",
           "hook_words": "Reklamy znów do sprawdzenia, bo zmienił się tekst hooka: {count} | Reklamy znów do sprawdzenia, bo zmienił się tekst hooka: {count}",
           "with_client": "Reklamy u klienta: {count} | Reklamy u klienta: {count}",
+          "parts_unmarked": "Części nieoznaczone jako gotowe: {count} | Części nieoznaczone jako gotowe: {count}",
           "still_here": "Twórcy, którzy są jeszcze tutaj: {count} | Twórcy, którzy są jeszcze tutaj: {count}"
         },
         "round": {

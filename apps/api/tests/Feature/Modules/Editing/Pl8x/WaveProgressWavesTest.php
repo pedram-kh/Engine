@@ -322,7 +322,7 @@ it('a job whose script left the brief is in no count', function (): void {
     DB::transaction(fn () => EditingJobs::follow($brief, $submission, EditingJobs::CAUSE_UPDATE, null));
     expect(F::fresh($b['job'])->script_removed_at)->not->toBeNull();   // control: the product took the job out
     $r = X::progress($w)->assertOk();
-    expect(X::step($r, 'editing'))->toMatchArray(['done' => 3, 'total' => 3, 'lines' => [['code' => 'creators_without_ads', 'n' => 1]]]);
+    expect(X::step($r, 'editing'))->toMatchArray(['done' => 3, 'total' => 3, 'lines' => [['code' => 'creators_without_ads', 'n' => 1], ['code' => 'still_here', 'n' => 1]]]);
     expect(X::step($r, 'agency_review'))->toMatchArray(['done' => 3, 'total' => 3]);
 });
 
@@ -348,6 +348,20 @@ it('more than five rounds are all answered, in order, with the moment each opene
     $r = X::progress($w)->assertOk();
     expect(X::rounds($r))->toBe(['agency 1 closed', 'agency 2 closed', 'agency 3 closed', 'agency 4 closed', 'agency 5 closed', 'agency 6 open:editor_works']);
     expect(P::rows($r->json('data.rounds'))->pluck('opened_at')->filter()->count())->toBe(6);
+});
+
+it('R13: a wave whose strategy was never marked: Progress is where the ads are, and at the end every ad is approved', function (): void {
+    $w = P::approved();
+    $r = X::progress($w)->assertOk();
+    $strategy = X::step($r, 'strategy');
+    expect($strategy['state'])->toBe('done')->and($strategy['done'])->toBeLessThan(5);   // control: parts ARE unfinished
+    expect($strategy['lines'])->toBe([['code' => 'parts_unmarked', 'n' => 5 - $strategy['done']]]);
+    expect(X::line($r))->toBe('DDDDDD[-]-');
+    $batch = (string) P::send($w, 'All good')->assertCreated()->json('data.id');
+    X::clientAnswers($w, $batch, []);
+    $r = X::progress($w)->assertOk();
+    expect(X::line($r))->toBe('DDDDDDDD');
+    expect($r->json('data.next.main.code'))->toBe('all_approved')->and($r->json('data.next.also'))->toBe([]);
 });
 
 it('a wave just created, and one with no campaign: Strategy is amber, nothing else started, and the bar opens the strategy', function (): void {

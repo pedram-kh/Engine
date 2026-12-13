@@ -3930,6 +3930,7 @@
           "creators_without_ads": "{count} Creator hat noch keine Ads | {count} Creator haben noch keine Ads",
           "hook_words": "{count} Ad wieder in Prüfung: Die Hook-Texte wurden geändert | {count} Ads wieder in Prüfung: Die Hook-Texte wurden geändert",
           "with_client": "{count} Ad ist beim Kunden | {count} Ads sind beim Kunden",
+          "parts_unmarked": "{count} Teil nicht als fertig markiert | {count} Teile nicht als fertig markiert",
           "still_here": "{count} Creator noch hier | {count} Creator noch hier"
         },
         "round": {

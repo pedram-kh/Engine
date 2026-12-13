@@ -3930,6 +3930,7 @@
           "creators_without_ads": "{count} criador ainda não tem anúncios | {count} criadores ainda não têm anúncios",
           "hook_words": "{count} anúncio de volta à revisão: o texto do hook mudou | {count} anúncios de volta à revisão: o texto do hook mudou",
           "with_client": "{count} anúncio está com o cliente | {count} anúncios estão com o cliente",
+          "parts_unmarked": "{count} parte não marcada como completa | {count} partes não marcadas como completas",
           "still_here": "{count} criador ainda aqui | {count} criadores ainda aqui"
         },
         "round": {

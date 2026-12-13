@@ -3930,6 +3930,7 @@
           "creators_without_ads": "Kreaturi li għad m’għandhomx reklami: {count} | Kreaturi li għad m’għandhomx reklami: {count}",
           "hook_words": "Reklami lura għar-reviżjoni għax inbidel il-kliem tal-hook: {count} | Reklami lura għar-reviżjoni għax inbidel il-kliem tal-hook: {count}",
           "with_client": "Reklami għand il-klijent: {count} | Reklami għand il-klijent: {count}",
+          "parts_unmarked": "Partijiet mhux immarkati bħala lesti: {count} | Partijiet mhux immarkati bħala lesti: {count}",
           "still_here": "Kreaturi li għadhom hawn: {count} | Kreaturi li għadhom hawn: {count}"
         },
         "round": {

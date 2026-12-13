@@ -170,7 +170,12 @@ watch([() => props.steps, () => props.rounds, rail], () => void nextTick(measure
               })
             }}
           </div>
-          <div v-for="l in s.lines" :key="l.code" class="step__amber" :data-line="l.code">
+          <div
+            v-for="l in s.lines"
+            :key="l.code"
+            :class="l.code === 'parts_unmarked' ? 'step__note' : 'step__amber'"
+            :data-line="l.code"
+          >
             {{ t(`app.editing.progress.line.${l.code}`, { count: l.n }, l.n) }}
           </div>
         </li>
@@ -328,6 +333,11 @@ watch([() => props.steps, () => props.rounds, rail], () => void nextTick(measure
   color: rgb(var(--v-theme-warning));
   font-size: 13px;
   font-weight: 600;
+}
+/* Ruling R13: an unfinished strategy mark is told, not asked for. */
+.step__note {
+  font-size: 13px;
+  opacity: 0.72;
 }
 .chip {
   font-size: 12px;

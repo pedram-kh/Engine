@@ -3930,6 +3930,7 @@
           "creators_without_ads": "{count} créateur n’a pas encore de pubs | {count} créateurs n’ont pas encore de pubs",
           "hook_words": "{count} pub de retour en vérification : le texte du hook a changé | {count} pubs de retour en vérification : le texte du hook a changé",
           "with_client": "{count} pub est chez le client | {count} pubs sont chez le client",
+          "parts_unmarked": "{count} partie non marquée comme terminée | {count} parties non marquées comme terminées",
           "still_here": "{count} créateur encore ici | {count} créateurs encore ici"
         },
         "round": {

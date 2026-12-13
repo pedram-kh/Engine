@@ -23,6 +23,7 @@ use App\Modules\Strategy\Services\StrategyStepState;
  *  - Work a review sent back belongs to that review: Editing is done once every job was sent for review once.
  *  - An ad in a client round stays "approved" in the Agency review count until the agency itself sends it back.
  *  - A round of the wave is the nth round of every job (agency) or of every batch (client), put together; it is open while any part is.
+ *  - Strategy is passed once the creators moved beyond it, whatever its marks say (ruling R13). Unfinished parts are a quiet note.
  *  - A script change draws no round (ruling R8). A `script_changed` round of a job counts only once the agency sent an ad back in it.
  *
  * @phpstan-import-type Facts from WaveProgressFacts
@@ -128,10 +129,20 @@ final class WaveProgressPicture
         $partsDone = count(array_filter($parts, static fn (string $s): bool => $s === StrategyStepState::DONE));
         $started = array_filter($parts, static fn (string $s): bool => $s !== StrategyStepState::NOT_STARTED) !== [];
         $agreed = count(array_filter($creators, static fn (array $c): bool => $c['agreed']));
-        // The creators are the one part of Strategy that counts people: "still here" only when they are all that is left.
-        $onlyCreators = $partsDone === count($parts) - 1 && $this->f['strategy']['creators'] !== StrategyStepState::DONE;
-        $steps = [self::step('strategy', $is($started, $partsDone === count($parts)), $partsDone, count($parts))];
-        $behind = ['strategy' => $onlyCreators ? [$agreed, $all] : [0, 0]];
+        $creatorsLeft = $this->f['strategy']['creators'] !== StrategyStepState::DONE;
+        if ($this->pastScripts()) {
+            // Ruling R13: a hand-set mark holds nothing any more, only a creator who is not agreed and has no approved script does.
+            $beyond = count(array_filter($creators, static fn (array $c): bool => $c['agreed'] || self::beyondScripts($c)));
+            $passed = $beyond === $all;
+            $unmarked = count($parts) - $partsDone - ($creatorsLeft && ! $passed ? 1 : 0);
+            $behind = ['strategy' => [$beyond, $all]];
+        } else {
+            $passed = $partsDone === count($parts);
+            $unmarked = 0;
+            // The creators are the one part of Strategy that counts people: "still here" only when they are all that is left.
+            $behind = ['strategy' => $creatorsLeft && $partsDone === count($parts) - 1 ? [$agreed, $all] : [0, 0]];
+        }
+        $steps = [self::step('strategy', $is($started, $passed), $partsDone, count($parts), ['parts_unmarked' => $unmarked])];
 
         $scripted = count(array_filter($creators, static fn (array $c): bool => $c['scripts'] > 0 && $c['scripts_approved'] === $c['scripts']));
         $live = array_sum(array_column($creators, 'scripts'));
@@ -218,6 +229,22 @@ final class WaveProgressPicture
         }
 
         return $steps;
+    }
+
+    /** Ruling R13: somebody's script work is over, so the wave has moved past the strategy in fact. */
+    private function pastScripts(): bool
+    {
+        return array_filter($this->f['creators'], self::beyondScripts(...)) !== [];
+    }
+
+    /**
+     * Every script approved, or the brief sent (a brief needs approved scripts; a script changed afterwards is work at Scripts).
+     *
+     * @param  CreatorFact  $c
+     */
+    private static function beyondScripts(array $c): bool
+    {
+        return $c['briefed'] || ($c['scripts'] > 0 && $c['scripts_approved'] === $c['scripts']);
     }
 
     /**
@@ -534,7 +561,8 @@ final class WaveProgressPicture
         if (! $strategyDone) {
             $rest = $this->f['strategy'];
             unset($rest['creators']);
-            $onlyCreators = array_unique(array_values($rest)) === [StrategyStepState::DONE];
+            // Past the scripts, the marks are nobody's next work (ruling R13): what holds Strategy is a creator.
+            $onlyCreators = $this->pastScripts() || array_unique(array_values($rest)) === [StrategyStepState::DONE];
             $out[] = self::item($onlyCreators ? 'open_creators' : 'open_strategy', 0, self::target($onlyCreators ? 'creators' : 'strategy'));
         }
 

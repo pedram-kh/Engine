@@ -3930,6 +3930,7 @@
           "creators_without_ads": "Kreatori još bez oglasa: {count} | Kreatori još bez oglasa: {count}",
           "hook_words": "Oglasi ponovno na pregledu jer se promijenio tekst hooka: {count} | Oglasi ponovno na pregledu jer se promijenio tekst hooka: {count}",
           "with_client": "Oglasi kod klijenta: {count} | Oglasi kod klijenta: {count}",
+          "parts_unmarked": "Dijelovi koji nisu označeni kao gotovi: {count} | Dijelovi koji nisu označeni kao gotovi: {count}",
           "still_here": "Kreatori koji su još ovdje: {count} | Kreatori koji su još ovdje: {count}"
         },
         "round": {

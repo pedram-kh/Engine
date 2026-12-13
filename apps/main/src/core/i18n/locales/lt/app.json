@@ -3930,6 +3930,7 @@
           "creators_without_ads": "Kūrėjai dar be reklamų: {count} | Kūrėjai dar be reklamų: {count}",
           "hook_words": "Vėl peržiūrimos reklamos, nes pasikeitė hook tekstas: {count} | Vėl peržiūrimos reklamos, nes pasikeitė hook tekstas: {count}",
           "with_client": "Reklamos pas klientą: {count} | Reklamos pas klientą: {count}",
+          "parts_unmarked": "Dalys, nepažymėtos kaip baigtos: {count} | Dalys, nepažymėtos kaip baigtos: {count}",
           "still_here": "Dar čia esantys kūrėjai: {count} | Dar čia esantys kūrėjai: {count}"
         },
         "round": {

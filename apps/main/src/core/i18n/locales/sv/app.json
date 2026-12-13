@@ -3930,6 +3930,7 @@
           "creators_without_ads": "{count} creator har inga annonser än | {count} creators har inga annonser än",
           "hook_words": "{count} annons tillbaka i granskning: hookens text ändrades | {count} annonser tillbaka i granskning: hookens text ändrades",
           "with_client": "{count} annons är hos kunden | {count} annonser är hos kunden",
+          "parts_unmarked": "{count} del är inte markerad som klar | {count} delar är inte markerade som klara",
           "still_here": "{count} creator är kvar här | {count} creators är kvar här"
         },
         "round": {

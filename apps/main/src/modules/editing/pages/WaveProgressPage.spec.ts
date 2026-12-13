@@ -209,6 +209,29 @@ describe('WaveProgressPage', () => {
     expect(wrapper.findAll('[data-step]')).toHaveLength(8)
   })
 
+  it('R13: unfinished strategy parts are a grey note on a done step, never amber', async () => {
+    const unmarked = (n: number): ProgressStep =>
+      step('strategy', { done: 5 - n, total: 5, lines: [{ code: 'parts_unmarked', n }] })
+    const late = step('scripts', {
+      state: 'in_progress',
+      current: true,
+      lines: [{ code: 'still_here', n: 1 }],
+    })
+    await open(sketch({ steps: [unmarked(2), late], rounds: [] }))
+    const note = el('progress-step-strategy').find('[data-line="parts_unmarked"]')
+    expect(note.text()).toBe('2 parts not marked complete')
+    expect(note.classes()).toEqual(['step__note'])
+    expect(el('progress-step-strategy').attributes('data-state')).toBe('done')
+    expect(el('progress-count-strategy').text()).toBe('3 of 5 parts complete')
+    // Control: a line that asks for work is amber.
+    expect(el('progress-step-scripts').find('[data-line]').classes()).toEqual(['step__amber'])
+    wrapper.unmount()
+    await open(sketch({ steps: [unmarked(1), late], rounds: [] }))
+    expect(el('progress-step-strategy').find('[data-line]').text()).toBe(
+      '1 part not marked complete',
+    )
+  })
+
   it('a step that is not started shows no count of nothing; several lines stand under one step', async () => {
     await open(
       sketch({

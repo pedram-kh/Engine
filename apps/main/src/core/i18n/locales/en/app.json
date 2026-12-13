@@ -3930,6 +3930,7 @@
           "creators_without_ads": "{count} creator has no ads yet | {count} creators have no ads yet",
           "hook_words": "{count} ad back in review: the hook words changed | {count} ads back in review: the hook words changed",
           "with_client": "{count} ad is with the client | {count} ads are with the client",
+          "parts_unmarked": "{count} part not marked complete | {count} parts not marked complete",
           "still_here": "{count} creator still here | {count} creators still here"
         },
         "round": {

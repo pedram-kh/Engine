@@ -3930,6 +3930,7 @@
           "creators_without_ads": "{count} creator non ha ancora annunci | {count} creator non hanno ancora annunci",
           "hook_words": "{count} annuncio di nuovo in revisione: il testo dell’hook è cambiato | {count} annunci di nuovo in revisione: il testo dell’hook è cambiato",
           "with_client": "{count} annuncio è dal cliente | {count} annunci sono dal cliente",
+          "parts_unmarked": "{count} parte non segnata come completa | {count} parti non segnate come complete",
           "still_here": "{count} creator ancora qui | {count} creator ancora qui"
         },
         "round": {

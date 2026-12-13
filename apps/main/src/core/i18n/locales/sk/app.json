@@ -3930,6 +3930,7 @@
           "creators_without_ads": "Tvorcovia zatiaľ bez reklám: {count} | Tvorcovia zatiaľ bez reklám: {count}",
           "hook_words": "Reklamy znova v kontrole, lebo sa zmenil text hooku: {count} | Reklamy znova v kontrole, lebo sa zmenil text hooku: {count}",
           "with_client": "Reklamy u klienta: {count} | Reklamy u klienta: {count}",
+          "parts_unmarked": "Časti neoznačené ako hotové: {count} | Časti neoznačené ako hotové: {count}",
           "still_here": "Tvorcovia, ktorí sú ešte tu: {count} | Tvorcovia, ktorí sú ešte tu: {count}"
         },
         "round": {

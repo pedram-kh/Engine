@@ -3930,6 +3930,7 @@
           "creators_without_ads": "Veidotāji vēl bez reklāmām: {count} | Veidotāji vēl bez reklāmām: {count}",
           "hook_words": "Reklāmas atkal pārskatīšanā, jo mainījās hook teksts: {count} | Reklāmas atkal pārskatīšanā, jo mainījās hook teksts: {count}",
           "with_client": "Reklāmas pie klienta: {count} | Reklāmas pie klienta: {count}",
+          "parts_unmarked": "Daļas, kas nav atzīmētas kā pabeigtas: {count} | Daļas, kas nav atzīmētas kā pabeigtas: {count}",
           "still_here": "Veidotāji, kas vēl ir šeit: {count} | Veidotāji, kas vēl ir šeit: {count}"
         },
         "round": {

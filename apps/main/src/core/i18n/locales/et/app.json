@@ -3930,6 +3930,7 @@
           "creators_without_ads": "{count} sisuloojal pole veel reklaame | {count} sisuloojal pole veel reklaame",
           "hook_words": "{count} reklaam taas ülevaatusel: haakelause tekst muutus | {count} reklaami taas ülevaatusel: haakelause tekst muutus",
           "with_client": "{count} reklaam on kliendi käes | {count} reklaami on kliendi käes",
+          "parts_unmarked": "{count} osa pole valmiks märgitud | {count} osa pole valmiks märgitud",
           "still_here": "{count} sisulooja on veel siin | {count} sisuloojat on veel siin"
         },
         "round": {

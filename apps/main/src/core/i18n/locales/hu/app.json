@@ -3930,6 +3930,7 @@
           "creators_without_ads": "{count} alkotónak még nincs hirdetése | {count} alkotónak még nincs hirdetése",
           "hook_words": "{count} hirdetés ismét ellenőrzés alatt: a hook szövege megváltozott | {count} hirdetés ismét ellenőrzés alatt: a hook szövege megváltozott",
           "with_client": "{count} hirdetés az ügyfélnél van | {count} hirdetés az ügyfélnél van",
+          "parts_unmarked": "{count} rész nincs késznek jelölve | {count} rész nincs késznek jelölve",
           "still_here": "{count} alkotó még itt tart | {count} alkotó még itt tart"
         },
         "round": {
