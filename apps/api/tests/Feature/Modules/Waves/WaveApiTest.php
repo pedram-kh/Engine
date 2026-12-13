@@ -37,7 +37,7 @@ it('B1: every wave route answers 404 not_found while the flag is OFF, writes not
 
 it('B1: route table: every route in the waves route file is covered by the flag gate test above', function (): void {
     $routes = collect(app('router')->getRoutes()->getRoutes())
-        ->filter(static fn ($r): bool => str_contains($r->uri(), '/waves') && ! str_contains($r->uri(), '/waves/{wave}/strategy') && ! str_contains($r->uri(), '/client-') && ! str_contains($r->uri(), '/questionnaire') && ! str_starts_with($r->uri(), 'api/v1/portal/') && ! str_starts_with((string) $r->getName(), 'editing.'))
+        ->filter(static fn ($r): bool => str_contains($r->uri(), '/waves') && ! str_contains($r->uri(), '/waves/{wave}/strategy') && ! str_contains($r->uri(), '/client-') && ! str_contains($r->uri(), '/questionnaire') && ! str_starts_with($r->uri(), 'api/v1/portal/') && ! str_starts_with((string) $r->getName(), 'editing.') && $r->getName() !== 'wave-progress.show')
         ->map(static fn ($r): string => implode('|', $r->methods()).' '.$r->uri())
         ->values()->all();
 
@@ -53,6 +53,8 @@ it('B1: route table: every route in the waves route file is covered by the flag 
     // role tests (Portal/Questionnaire/QuestionnaireSettingsAndUspsTest, QuestionnaireGatesTest); it is not counted here.
     // PL-7.1: the wave editing spec (`GET|PUT .../waves/{wave}/settings`, route names `editing.*`) belongs to the Editing module; all 23 editing
     // routes have their own flag-off pin (Editing/EditingFlagOffTest) and wall list (EditorWall); they are not counted here.
+    // PL-8X: `GET .../waves/{wave}/progress` (`wave-progress.show`) belongs to the Editing module too, with its own flag, role and no-write
+    // tests (Editing/Pl8x/WaveProgressRouteTest); it is left out by its one exact name.
     expect($routes)->toHaveCount(13);
 });
 
