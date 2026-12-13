@@ -1,0 +1,511 @@
+/**
+ * PL-8X — the wave's Progress view: the Next bar, the steps with their state, count and lines, the rounds' curves with the open one
+ * written beside its step, the pop-ups (pointing, focus, click, pin, outside click, Escape, one at a time), "+ earlier rounds", and the
+ * flag (rulings R5, R6, R8, R9, R11).
+ */
+import { flushPromises, type VueWrapper } from '@vue/test-utils'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+
+vi.mock('@/modules/editing/api/progress.api', () => ({ progressApi: { show: vi.fn() } }))
+
+import {
+  progressApi,
+  type ProgressItem,
+  type ProgressPart,
+  type ProgressRound,
+  type ProgressStep,
+  type WaveProgressPicture,
+} from '@/modules/editing/api/progress.api'
+import { mountEditing, type Role } from '@/modules/editing/editingTestKit'
+import WaveProgressPage from './WaveProgressPage.vue'
+
+const BRAND = '01BRAND000000000000000000A'
+const WAVE = '01WAVE0000000000000000000A'
+const PATH = `/brands/${BRAND}/waves/${WAVE}/progress`
+
+const step = (key: ProgressStep['key'], over: Partial<ProgressStep> = {}): ProgressStep => ({
+  key,
+  state: 'done',
+  current: false,
+  done: 6,
+  total: 6,
+  lines: [],
+  ...over,
+})
+const part = (over: Partial<ProgressPart> = {}): ProgressPart => ({
+  creators: ['Ana'],
+  batch: null,
+  state: 'closed',
+  waiting: null,
+  events: [
+    {
+      code: 'agency_sent_back',
+      at: '2026-12-10T10:00:00+00:00',
+      n: 4,
+      approved: null,
+      sending: null,
+    },
+  ],
+  todo: [],
+  ...over,
+})
+const round = (
+  loop: ProgressRound['loop'],
+  number: number,
+  over: Partial<ProgressRound> = {},
+): ProgressRound => ({
+  loop,
+  number,
+  state: 'closed',
+  waiting: null,
+  opened_at: `2026-12-0${number}T10:00:00+00:00`,
+  parts: [part()],
+  ...over,
+})
+const item = (code: string, over: Partial<ProgressItem> = {}): ProgressItem => ({
+  code,
+  n: 1,
+  creator: null,
+  batch: null,
+  allowed: true,
+  target: { page: 'batch', id: 'BATCH1', market: null },
+  ...over,
+})
+
+/** The sketch's picture: two agency rounds closed, client round 1 closed, client round 2 open with the editor. */
+function sketch(over: Partial<WaveProgressPicture> = {}): WaveProgressPicture {
+  return {
+    wave: { id: WAVE, name: 'Wave 7' },
+    brand: { id: BRAND, name: 'Bolt Food' },
+    steps: [
+      step('strategy', { done: 5, total: 5 }),
+      step('scripts'),
+      step('filming'),
+      step('footage'),
+      step('editing', { done: 18, total: 18, lines: [{ code: 'ads_back', n: 1 }] }),
+      step('agency_review', { done: 18, total: 18 }),
+      step('client_review', { state: 'in_progress', current: true, done: 17, total: 18 }),
+      step('approved', { state: 'in_progress', done: 17, total: 18 }),
+    ],
+    rounds: [
+      round('agency', 1),
+      round('agency', 2),
+      round('client', 1),
+      round('client', 2, {
+        state: 'open',
+        waiting: 'editor_works',
+        parts: [
+          part({
+            batch: 'Spring ads',
+            creators: ['Ana', null],
+            state: 'open',
+            waiting: 'editor_works',
+            events: [
+              {
+                code: 'client_reviewed',
+                at: '2026-12-14T10:00:00+00:00',
+                n: 1,
+                approved: 2,
+                sending: 2,
+              },
+              {
+                code: 'sent_to_editor',
+                at: '2026-12-15T10:00:00+00:00',
+                n: 1,
+                approved: null,
+                sending: null,
+              },
+            ],
+            todo: ['agency_reviews', 'send_again'],
+          }),
+        ],
+      }),
+    ],
+    next: { main: item('editor_fixes_client', { batch: 'Spring ads' }), also: [] },
+    ...over,
+  }
+}
+
+let wrapper: VueWrapper
+async function open(
+  picture: WaveProgressPicture = sketch(),
+  role: Role = 'agency_admin',
+): Promise<VueWrapper> {
+  vi.mocked(progressApi.show).mockResolvedValue(picture)
+  wrapper = (await mountEditing(WaveProgressPage, { role, path: PATH })).wrapper as VueWrapper
+  document.body.appendChild(wrapper.element.parentElement!)
+  return wrapper
+}
+const el = (test: string) => wrapper.find(`[data-test="${test}"]`)
+const pops = (): string[] =>
+  wrapper.findAll('[data-test^="progress-pop-"]').map((p) => p.attributes('data-test')!)
+
+describe('WaveProgressPage', () => {
+  beforeEach(() => {
+    vi.clearAllMocks()
+  })
+  afterEach(() => {
+    vi.useRealTimers()
+    wrapper?.unmount()
+    document.body.innerHTML = ''
+  })
+
+  it("the sketch's picture: eight steps in order, their counts, the amber one, the open round beside its step", async () => {
+    await open()
+    expect(progressApi.show).toHaveBeenCalledWith('AGENCY', BRAND, WAVE)
+    expect(el('wave-progress-heading').text()).toBe('Wave 7 — progress')
+    const steps = wrapper.findAll('[data-step]')
+    expect(steps.map((s) => s.attributes('data-step'))).toEqual([
+      'strategy',
+      'scripts',
+      'filming',
+      'footage',
+      'editing',
+      'agency_review',
+      'client_review',
+      'approved',
+    ])
+    const count = (k: string): string => el(`progress-count-${k}`).text()
+    expect(count('strategy')).toBe('5 of 5 parts complete') // R11: never "approved by the client"
+    expect(el('progress-step-strategy').text()).not.toContain('client')
+    expect(count('scripts')).toBe('6 of 6 approved')
+    expect(count('filming')).toBe('6 of 6 creators uploaded')
+    expect(count('editing')).toBe('18 ads')
+    expect(count('approved')).toBe('17 of 18 ads in the library')
+    expect(steps.filter((s) => s.attributes('aria-current') === 'step')).toHaveLength(1)
+    expect(steps[6]!.attributes('aria-current')).toBe('step')
+    expect(steps[6]!.text()).toContain('(where you are now)')
+    expect(steps[0]!.text()).toContain('(done)')
+    expect(steps[7]!.text()).toContain('(in progress)')
+
+    expect(el('progress-step-editing').text()).toContain('1 ad is back here')
+    expect(el('progress-rounds-agency_review').text()).toBe('2 rounds')
+    expect(el('progress-step-agency_review').text()).toContain('all closed')
+    expect(el('progress-step-client_review').text()).toContain(
+      'Round 2 open · the editor is working on it',
+    )
+    expect(el('progress-step-client_review').text()).not.toContain('closed')
+  })
+
+  it('one curve per round, the open one dashed, hidden from screen readers; a wave with no rounds has none', async () => {
+    await open()
+    expect(
+      wrapper
+        .findAll('[data-curve]')
+        .map((c) => [c.attributes('data-curve'), c.classes('curve--open')]),
+    ).toEqual([
+      ['agency-1', false],
+      ['agency-2', false],
+      ['client-1', false],
+      ['client-2', true],
+    ])
+    expect(el('progress-curves').attributes('aria-hidden')).toBe('true')
+    wrapper.unmount()
+    await open(sketch({ rounds: [] }))
+    expect(el('progress-curves').exists()).toBe(false)
+    expect(wrapper.findAll('[data-test^="progress-info-"]')).toHaveLength(0)
+    expect(el('wave-progress-hint').exists()).toBe(false)
+    expect(el('progress-rounds-agency_review').exists()).toBe(false)
+    expect(wrapper.findAll('[data-step]')).toHaveLength(8)
+  })
+
+  it('a step that is not started shows no count of nothing; several lines stand under one step', async () => {
+    await open(
+      sketch({
+        steps: [
+          step('strategy', { state: 'in_progress', current: true, done: 1, total: 5 }),
+          step('scripts', { state: 'not_started', done: 0, total: 0 }),
+          step('footage', {
+            state: 'in_progress',
+            done: 1,
+            total: 3,
+            lines: [
+              { code: 'footage_again', n: 1 },
+              { code: 'still_here', n: 2 },
+            ],
+          }),
+          step('editing', { state: 'in_progress', done: 1, total: 4 }),
+          step('agency_review', {
+            state: 'in_progress',
+            done: 1,
+            total: 4,
+            lines: [{ code: 'hook_words', n: 1 }],
+          }),
+        ],
+        rounds: [],
+      }),
+    )
+    expect(el('progress-count-scripts').exists()).toBe(false)
+    expect(el('progress-step-scripts').text()).toContain('(not reached yet)')
+    expect(el('progress-count-editing').text()).toBe('1 of 4 ads made')
+    expect(
+      el('progress-step-footage')
+        .findAll('[data-line]')
+        .map((l) => l.text()),
+    ).toEqual(["1 creator's clips need a second look: the script changed", '2 creators still here'])
+    // R8, word for word.
+    expect(el('progress-step-agency_review').find('[data-line]').text()).toBe(
+      '1 ad back in review: the hook words changed',
+    )
+  })
+
+  it('the pop-up tells the round: creators and batch, what happened, what is waited for, what is left', async () => {
+    await open()
+    const i = el('progress-info-client-2')
+    expect(i.attributes('aria-label')).toBe('Client round 2, Open')
+    expect(i.attributes('aria-expanded')).toBe('false')
+    await i.trigger('click')
+    const pop = el('progress-pop-client-2')
+    expect(i.attributes('aria-expanded')).toBe('true')
+    expect(i.attributes('aria-describedby')).toBe(pop.attributes('id'))
+    expect(pop.text()).toContain('Client round 2')
+    expect(pop.text()).toContain('Spring ads · Ana, ')
+    const lines = pop.findAll('li').map((l) => l.text().replace(/\s+/g, ' '))
+    expect(lines).toEqual([
+      'Sending 2 reviewed · 2 approved · 1 change asked · Dec 14',
+      'Sent to the editor · 1 ad · Dec 15',
+      'the editor is working on it',
+      'Agency reviews the new version',
+      'Send again to the client',
+    ])
+    expect(pop.find('.story__now').attributes('data-waiting')).toBe('editor_works')
+    expect(pop.findAll('.story__todo')).toHaveLength(2)
+  })
+
+  it('pointing opens and leaving closes, but the pop-up itself may be pointed at', async () => {
+    vi.useFakeTimers()
+    await open()
+    const i = el('progress-info-agency-1')
+    await i.trigger('mouseenter')
+    expect(pops()).toEqual(['progress-pop-agency-1'])
+    await i.trigger('mouseleave')
+    await el('progress-pop-agency-1').element.parentElement!.dispatchEvent(new Event('mouseenter'))
+    vi.advanceTimersByTime(500)
+    await flushPromises()
+    expect(pops()).toEqual(['progress-pop-agency-1'])
+    el('progress-pop-agency-1').element.parentElement!.dispatchEvent(new Event('mouseleave'))
+    vi.advanceTimersByTime(500)
+    await flushPromises()
+    expect(pops()).toEqual([])
+  })
+
+  it('a click pins it: leaving or pointing at another does not close it; a second click does', async () => {
+    vi.useFakeTimers()
+    await open()
+    const a = el('progress-info-agency-1')
+    const b = el('progress-info-client-1')
+    await a.trigger('click')
+    await a.trigger('mouseleave')
+    vi.advanceTimersByTime(500)
+    await b.trigger('mouseenter')
+    expect(pops()).toEqual(['progress-pop-agency-1'])
+    await b.trigger('click') // one at a time
+    expect(pops()).toEqual(['progress-pop-client-1'])
+    await b.trigger('click')
+    expect(pops()).toEqual([])
+  })
+
+  it('a click elsewhere closes it; a click inside the pop-up does not', async () => {
+    await open()
+    await el('progress-info-agency-1').trigger('click')
+    await el('progress-pop-agency-1').trigger('click')
+    expect(pops()).toHaveLength(1)
+    document.body.click()
+    await flushPromises()
+    expect(pops()).toEqual([])
+  })
+
+  it('by keyboard: focus opens, Escape closes and the focus stays, leaving closes', async () => {
+    await open()
+    const i = el('progress-info-client-2')
+    ;(i.element as HTMLElement).focus()
+    await flushPromises()
+    expect(pops()).toEqual(['progress-pop-client-2'])
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))
+    await flushPromises()
+    expect(pops()).toEqual([])
+    expect(document.activeElement).toBe(i.element)
+    await i.trigger('click')
+    expect(pops()).toHaveLength(1) // and it opens again from there
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))
+    await flushPromises()
+    ;(el('progress-info-agency-1').element as HTMLElement).focus()
+    await flushPromises()
+    expect(pops()).toEqual(['progress-pop-agency-1'])
+    ;(el('progress-info-agency-1').element as HTMLElement).blur()
+    await flushPromises()
+    expect(pops()).toEqual([])
+  })
+
+  it('tab order: earlier rounds, then agency rounds, then client rounds', async () => {
+    await open()
+    expect(
+      wrapper.findAll('[data-test^="progress-info-"]').map((b) => b.attributes('data-test')),
+    ).toEqual([
+      'progress-info-agency-1',
+      'progress-info-agency-2',
+      'progress-info-client-1',
+      'progress-info-client-2',
+    ])
+  })
+
+  it.each([
+    [6, '+ 1 earlier round', ['Agency round 1']],
+    [7, '+ 2 earlier rounds', ['Agency round 1', 'Agency round 2']],
+  ])(
+    'R9: %i rounds draw five curves; the oldest are one list behind "%s"',
+    async (n, label, told) => {
+      await open(sketch({ rounds: Array.from({ length: n }, (_, i) => round('agency', i + 1)) }))
+      expect(wrapper.findAll('[data-curve]')).toHaveLength(5)
+      expect(el('progress-rounds-agency_review').text()).toBe(`${n} rounds`)
+      const b = el('progress-info-earlier')
+      expect(b.text()).toBe(label)
+      await b.trigger('click')
+      expect(
+        el('progress-pop-earlier')
+          .findAll('[data-test="progress-story"] strong')
+          .map((s) => s.text()),
+      ).toEqual(told)
+    },
+  )
+
+  it('five rounds: no "+ earlier rounds" (control for the folding)', async () => {
+    await open(sketch({ rounds: [1, 2, 3, 4, 5].map((n) => round('agency', n)) }))
+    expect(el('progress-info-earlier').exists()).toBe(false)
+    expect(wrapper.findAll('[data-curve]')).toHaveLength(5)
+  })
+
+  describe('the Next bar', () => {
+    it.each([
+      ['batch', 'BATCH1', 'Open the batch', `/brands/${BRAND}/waves/${WAVE}/client-batches/BATCH1`],
+      [
+        'review',
+        'JOB1',
+        'Open the review',
+        `/brands/${BRAND}/waves/${WAVE}/editing/jobs/JOB1/review`,
+      ],
+      [
+        'deliverables',
+        null,
+        'Open the deliverables',
+        `/brands/${BRAND}/waves/${WAVE}/deliverables`,
+      ],
+      ['brand', null, 'Open the brand', `/brands/${BRAND}`],
+      ['editing', null, 'Open editing', `/brands/${BRAND}/waves/${WAVE}/editing`],
+      [
+        'creators',
+        null,
+        'Open the creators',
+        `/brands/${BRAND}/waves/${WAVE}/strategy/creators?market=SK`,
+      ],
+      ['scripts', null, 'Open the scripts', `/brands/${BRAND}/waves/${WAVE}/strategy/scripts`],
+      ['strategy', null, 'Open the strategy', `/brands/${BRAND}/waves/${WAVE}/strategy`],
+    ] as const)('R6: %s opens its page, it does not act', async (page, id, label, href) => {
+      const market = page === 'creators' ? 'SK' : null
+      await open(
+        sketch({
+          next: { main: item('review_ads', { target: { page, id, market } }), also: [] },
+        }),
+      )
+      const b = el('progress-next-btn')
+      expect(b.text()).toBe(label)
+      expect(b.element.tagName).toBe('A')
+      expect(b.attributes('href')).toBe(href)
+    })
+
+    it('the sentence in singular and plural, with its names', async () => {
+      await open(
+        sketch({
+          next: { main: item('send_to_editor', { n: 2, batch: 'Spring ads' }), also: [] },
+        }),
+      )
+      expect(el('progress-next-text').text().replace(/\s+/g, ' ')).toBe(
+        'Next: the client asked for changes on 2 ads. Send them to the editor. Spring ads',
+      )
+      wrapper.unmount()
+      await open(sketch({ next: { main: item('review_ads', { n: 1, creator: 'Ana' }), also: [] } }))
+      expect(el('progress-next-text').text().replace(/\s+/g, ' ')).toBe(
+        "Next: 1 ad is waiting for the agency's review. Ana",
+      )
+    })
+
+    it("staff read that an admin or a manager does it; nobody reads that on one's own work", async () => {
+      await open(
+        sketch({ next: { main: item('send_again', { allowed: false }), also: [] } }),
+        'agency_staff',
+      )
+      expect(el('progress-next-staff').text()).toBe('An admin or a manager does this.')
+      wrapper.unmount()
+      await open()
+      expect(el('progress-next-staff').exists()).toBe(false)
+    })
+
+    it('up to two more lines stand below as links; none, no such row', async () => {
+      await open(
+        sketch({
+          next: {
+            main: item('send_to_editor'),
+            also: [
+              item('review_ads', {
+                n: 3,
+                creator: 'Ana',
+                target: { page: 'review', id: 'JOB1', market: null },
+              }),
+              item('open_strategy', { target: { page: 'strategy', id: null, market: null } }),
+            ],
+          },
+        }),
+      )
+      const links = el('progress-next-also').findAll('a')
+      expect(links.map((a) => a.attributes('href'))).toEqual([
+        `/brands/${BRAND}/waves/${WAVE}/editing/jobs/JOB1/review`,
+        `/brands/${BRAND}/waves/${WAVE}/strategy`,
+      ])
+      expect(links[0]!.text()).toBe("3 ads are waiting for the agency's review. (Ana)")
+      wrapper.unmount()
+      await open()
+      expect(el('progress-next-also').exists()).toBe(false)
+    })
+
+    it('everything approved: the line stands alone, with no "Next:" and no button', async () => {
+      await open(sketch({ next: { main: item('all_approved', { n: 0, target: null }), also: [] } }))
+      expect(el('progress-next-text').text()).toBe(
+        'Every ad of this wave is approved by the client.',
+      )
+      expect(el('progress-next-btn').exists()).toBe(false)
+    })
+  })
+
+  it('an answer that does not come: the sentence and "Try again", which asks once more', async () => {
+    vi.mocked(progressApi.show).mockRejectedValueOnce(new Error('down'))
+    vi.mocked(progressApi.show).mockResolvedValueOnce(sketch())
+    wrapper = (await mountEditing(WaveProgressPage, { role: 'agency_staff', path: PATH }))
+      .wrapper as VueWrapper
+    expect(el('wave-progress-error').exists()).toBe(true)
+    expect(el('progress-rail').exists()).toBe(false)
+    await el('wave-progress-error').find('button').trigger('click')
+    await flushPromises()
+    expect(el('progress-rail').exists()).toBe(true)
+    expect(progressApi.show).toHaveBeenCalledTimes(2)
+  })
+
+  it('flag off: leaves for the wave before any request and draws nothing', async () => {
+    const m = await mountEditing(WaveProgressPage, {
+      role: 'agency_admin',
+      path: PATH,
+      features: { editing: false },
+    })
+    wrapper = m.wrapper as VueWrapper
+    await flushPromises()
+    await new Promise((r) => setTimeout(r, 0))
+    expect(progressApi.show).not.toHaveBeenCalled()
+    expect(m.router.currentRoute.value.name).toBe('waves.detail')
+    expect(el('wave-progress-page').exists()).toBe(false)
+  })
+
+  it('flag on: the page and its one request (control for the flag-off test)', async () => {
+    await open()
+    expect(progressApi.show).toHaveBeenCalledTimes(1)
+    expect(el('wave-progress-page').exists()).toBe(true)
+  })
+})

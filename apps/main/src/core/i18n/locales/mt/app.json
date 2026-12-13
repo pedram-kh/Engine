@@ -3889,6 +3889,117 @@
           "internalClosed": "Tista' tikteb lill-editur hawn sakemm il-bidliet tal-klijent ikunu qed jistennew li jintbagħtu.",
           "openReview": "Iftaħ ir-reviżjoni tal-aġenzija"
         }
+      },
+      "progress": {
+        "title": "Progress",
+        "pageTitle": "{wave} — progress",
+        "sub": "Fejn waslet din il-mewġa u ta’ min hu d-dawr.",
+        "back": "Lura għall-mewġa",
+        "heading": "Fejn waslet din il-mewġa",
+        "hint": "Ipponta lejn “i”, jew tektek fuqha, biex tara x’ġara f’dak ir-rawnd.",
+        "step": {
+          "strategy": "Strateġija",
+          "scripts": "Skripts",
+          "filming": "Filmar",
+          "footage": "Materjal iffilmjat",
+          "editing": "Editjar",
+          "agency_review": "Reviżjoni tal-aġenzija",
+          "client_review": "Reviżjoni tal-klijent",
+          "approved": "Approvat"
+        },
+        "count": {
+          "parts": "Partijiet lesti: {done} minn {total}",
+          "approved": "Approvati: {done} minn {total}",
+          "uploaded": "Kreaturi li tellgħu: {done} minn {total}",
+          "made": "Reklami magħmula: {done} minn {total}",
+          "library": "Reklami fil-librerija: {done} minn {total}"
+        },
+        "state": {
+          "done": "lest",
+          "now": "fejn intom issa",
+          "going": "għaddej",
+          "todo": "għadu ma ntlaħaqx"
+        },
+        "curves": "kurvi ta’ ġewwa: l-aġenzija bagħtet reklami lura · kurvi ta’ barra: il-klijent talab bidliet",
+        "line": {
+          "creators_without_script": "Kreaturi li għad m’għandhomx skript: {count} | Kreaturi li għad m’għandhomx skript: {count}",
+          "refilming": "Kreaturi li qed jerġgħu jiffilmjaw: {count} | Kreaturi li qed jerġgħu jiffilmjaw: {count}",
+          "footage_again": "Klipps li jridu jerġgħu jiġu ċċekkjati għax inbidel l-iskript (kreaturi): {count} | Klipps li jridu jerġgħu jiġu ċċekkjati għax inbidel l-iskript (kreaturi): {count}",
+          "ads_back": "Reklami li reġgħu lura hawn: {count} | Reklami li reġgħu lura hawn: {count}",
+          "ads_to_make": "Reklami ġodda li jridu jsiru għax inbidel l-iskript: {count} | Reklami ġodda li jridu jsiru għax inbidel l-iskript: {count}",
+          "creators_without_ads": "Kreaturi li għad m’għandhomx reklami: {count} | Kreaturi li għad m’għandhomx reklami: {count}",
+          "hook_words": "Reklami lura għar-reviżjoni għax inbidel il-kliem tal-hook: {count} | Reklami lura għar-reviżjoni għax inbidel il-kliem tal-hook: {count}",
+          "with_client": "Reklami għand il-klijent: {count} | Reklami għand il-klijent: {count}",
+          "still_here": "Kreaturi li għadhom hawn: {count} | Kreaturi li għadhom hawn: {count}"
+        },
+        "round": {
+          "count": "Rawnds: {count} | Rawnds: {count}",
+          "agency": "Rawnd tal-aġenzija {n}",
+          "client": "Rawnd tal-klijent {n}",
+          "open": "Miftuħ",
+          "closed": "Magħluq",
+          "allClosed": "magħluq | kollha magħluqin",
+          "nowOpen": "Rawnd {n} miftuħ · {what}",
+          "earlier": "+ rawnds preċedenti: {count} | + rawnds preċedenti: {count}",
+          "earlierTitle": "Rawnds preċedenti"
+        },
+        "waiting": {
+          "send_to_editor": "il-bidliet tal-klijent qed jistennew li jmorru għand l-editur",
+          "agency_reviews": "il-verżjoni l-ġdida qed tistenna r-reviżjoni tal-aġenzija",
+          "send_again": "lest biex jerġa’ jintbagħat lill-klijent",
+          "editor_works": "l-editur qed jaħdem fuqu"
+        },
+        "event": {
+          "agency_sent_back": "L-aġenzija bagħtet lura reklami: {count} | L-aġenzija bagħtet lura reklami: {count}",
+          "editor_uploaded": "L-editur tella’ verżjonijiet ġodda",
+          "agency_approved": "L-aġenzija approvat reklami: {count} | L-aġenzija approvat reklami: {count}",
+          "agency_sent_again": "L-aġenzija reġgħet bagħtet lura reklami: {count} | L-aġenzija reġgħet bagħtet lura reklami: {count}",
+          "client_reviewed": "Bgħit {n} riveduta",
+          "sent_to_editor": "Mibgħut lill-editur",
+          "agency_approved_fixes": "L-aġenzija approvat it-tiswijiet",
+          "sent_again": "Reġa’ ntbagħat lill-klijent"
+        },
+        "todo": {
+          "editor_works": "L-editur jagħmel verżjoni ġdida",
+          "agency_reviews": "L-aġenzija tirrevedi l-verżjoni l-ġdida",
+          "send_again": "Erġa’ ibgħat lill-klijent"
+        },
+        "next": {
+          "label": "Li jmiss:",
+          "also": "Qed jistenna wkoll:",
+          "staff": "Dan jagħmlu admin jew manager.",
+          "send_to_editor": "il-klijent talab bidliet. Ibgħat ir-reklami lill-editur: {count}. | il-klijent talab bidliet. Ibgħat ir-reklami lill-editur: {count}.",
+          "review_client_fixes": "ir-reklami bil-bidliet tal-klijent għandhom verżjoni ġdida. Biex tirrevedi: {count}. | ir-reklami bil-bidliet tal-klijent għandhom verżjoni ġdida. Biex tirrevedi: {count}.",
+          "send_again": "it-tiswijiet huma approvati. Erġa’ ibgħat il-lott lill-klijent.",
+          "send_to_client": "ir-reklami approvati jistgħu jmorru għand il-klijent: {count}. | ir-reklami approvati jistgħu jmorru għand il-klijent: {count}.",
+          "invite_client": "ir-reklami approvati jistgħu jmorru għand il-klijent, iżda ħadd mill-marka għad m’għandu aċċess. Stieden lil xi ħadd.",
+          "review_ads": "reklami li qed jistennew ir-reviżjoni tal-aġenzija: {count}. | reklami li qed jistennew ir-reviżjoni tal-aġenzija: {count}.",
+          "assign_editor": "xogħlijiet tal-editjar li għad m’għandhomx editur: {count}. | xogħlijiet tal-editjar li għad m’għandhomx editur: {count}.",
+          "review_footage": "materjal iffilmjat ġdid qed jistenna r-reviżjoni tal-aġenzija.",
+          "send_brief": "kreaturi li jista’ jintbagħtilhom il-brief: {count}. | kreaturi li jista’ jintbagħtilhom il-brief: {count}.",
+          "open_scripts": "kreaturi bi skripts mhux lesti: {count}. | kreaturi bi skripts mhux lesti: {count}.",
+          "open_creators": "lesti l-għażla tal-kreaturi.",
+          "open_strategy": "lesti l-istrateġija.",
+          "editor_fixes_client": "l-editur qed jirranġa reklami għall-klijent: {count}. | l-editur qed jirranġa reklami għall-klijent: {count}.",
+          "client_reviews": "il-klijent qed jirrevedi reklami: {count}. | il-klijent qed jirrevedi reklami: {count}.",
+          "editor_fixes": "l-editur qed jirranġa reklami: {count}. | l-editur qed jirranġa reklami: {count}.",
+          "editor_makes": "l-editur qed jagħmel ir-reklami.",
+          "creators_film": "kreaturi li qed jiffilmjaw: {count}. | kreaturi li qed jiffilmjaw: {count}.",
+          "client_reads_scripts": "il-klijent qed jaqra skripts: {count}. | il-klijent qed jaqra skripts: {count}.",
+          "all_approved": "Il-klijent approva r-reklami kollha ta’ din il-mewġa.",
+          "all_passed": "Ir-reklami kollha ta’ din il-mewġa huma approvati.",
+          "nothing": "Bħalissa m’hemm xejn jistenna."
+        },
+        "open": {
+          "batch": "Iftaħ il-lott",
+          "review": "Iftaħ ir-reviżjoni",
+          "deliverables": "Iftaħ il-konsenji",
+          "brand": "Iftaħ il-marka",
+          "editing": "Iftaħ l-editjar",
+          "creators": "Iftaħ il-kreaturi",
+          "scripts": "Iftaħ l-iskripts",
+          "strategy": "Iftaħ l-istrateġija"
+        }
       }
     }
   },

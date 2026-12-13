@@ -3889,6 +3889,117 @@
           "internalClosed": "Vous pouvez écrire au monteur ici tant que les modifications du client attendent d’être envoyées.",
           "openReview": "Ouvrir la vérification de l’agence"
         }
+      },
+      "progress": {
+        "title": "Avancement",
+        "pageTitle": "{wave} — avancement",
+        "sub": "Où en est cette vague et à qui est le tour.",
+        "back": "Retour à la vague",
+        "heading": "Où en est cette vague",
+        "hint": "Pointez un « i », ou touchez-le, pour voir ce qui s’est passé dans ce tour.",
+        "step": {
+          "strategy": "Stratégie",
+          "scripts": "Scripts",
+          "filming": "Tournage",
+          "footage": "Rushes",
+          "editing": "Montage",
+          "agency_review": "Vérification de l’agence",
+          "client_review": "Vérification du client",
+          "approved": "Approuvé"
+        },
+        "count": {
+          "parts": "{done} parties terminées sur {total}",
+          "approved": "{done} approuvés sur {total}",
+          "uploaded": "{done} créateurs sur {total} ont envoyé leurs rushes",
+          "made": "{done} pubs faites sur {total}",
+          "library": "{done} pubs sur {total} dans la bibliothèque"
+        },
+        "state": {
+          "done": "fait",
+          "now": "où vous en êtes",
+          "going": "en cours",
+          "todo": "pas encore atteint"
+        },
+        "curves": "courbes intérieures : l’agence a renvoyé des pubs · courbes extérieures : le client a demandé des modifications",
+        "line": {
+          "creators_without_script": "{count} créateur n’a pas encore de script | {count} créateurs n’ont pas encore de script",
+          "refilming": "{count} créateur filme à nouveau | {count} créateurs filment à nouveau",
+          "footage_again": "Les clips de {count} créateur sont à revoir : le script a changé | Les clips de {count} créateurs sont à revoir : le script a changé",
+          "ads_back": "{count} pub est revenue ici | {count} pubs sont revenues ici",
+          "ads_to_make": "{count} nouvelle pub à faire : le script a changé | {count} nouvelles pubs à faire : le script a changé",
+          "creators_without_ads": "{count} créateur n’a pas encore de pubs | {count} créateurs n’ont pas encore de pubs",
+          "hook_words": "{count} pub de retour en vérification : le texte du hook a changé | {count} pubs de retour en vérification : le texte du hook a changé",
+          "with_client": "{count} pub est chez le client | {count} pubs sont chez le client",
+          "still_here": "{count} créateur encore ici | {count} créateurs encore ici"
+        },
+        "round": {
+          "count": "{count} tour | {count} tours",
+          "agency": "Tour agence {n}",
+          "client": "Tour client {n}",
+          "open": "Ouvert",
+          "closed": "Terminé",
+          "allClosed": "terminé | tous terminés",
+          "nowOpen": "Tour {n} ouvert · {what}",
+          "earlier": "+ {count} tour précédent | + {count} tours précédents",
+          "earlierTitle": "Tours précédents"
+        },
+        "waiting": {
+          "send_to_editor": "les modifications du client attendent d’aller au monteur",
+          "agency_reviews": "la nouvelle version attend la vérification de l’agence",
+          "send_again": "prêt à renvoyer au client",
+          "editor_works": "le monteur y travaille"
+        },
+        "event": {
+          "agency_sent_back": "L’agence a renvoyé {count} pub | L’agence a renvoyé {count} pubs",
+          "editor_uploaded": "Le monteur a envoyé de nouvelles versions",
+          "agency_approved": "L’agence a approuvé {count} pub | L’agence a approuvé {count} pubs",
+          "agency_sent_again": "L’agence a renvoyé {count} pub encore une fois | L’agence a renvoyé {count} pubs encore une fois",
+          "client_reviewed": "Envoi {n} vérifié",
+          "sent_to_editor": "Envoyé au monteur",
+          "agency_approved_fixes": "L’agence a approuvé les corrections",
+          "sent_again": "Renvoyé au client"
+        },
+        "todo": {
+          "editor_works": "Le monteur fait une nouvelle version",
+          "agency_reviews": "L’agence vérifie la nouvelle version",
+          "send_again": "Renvoyer au client"
+        },
+        "next": {
+          "label": "Ensuite :",
+          "also": "En attente aussi :",
+          "staff": "C’est à un admin ou un manager de le faire.",
+          "send_to_editor": "le client a demandé des modifications sur {count} pub. Envoyez-la au monteur. | le client a demandé des modifications sur {count} pubs. Envoyez-les au monteur.",
+          "review_client_fixes": "{count} pub à modifier pour le client a une nouvelle version. Vérifiez-la. | {count} pubs à modifier pour le client ont de nouvelles versions. Vérifiez-les.",
+          "send_again": "les corrections sont approuvées. Renvoyez le lot au client.",
+          "send_to_client": "{count} pub approuvée peut aller au client. | {count} pubs approuvées peuvent aller au client.",
+          "invite_client": "les pubs approuvées peuvent aller au client, mais personne chez la marque n’a encore accès. Invitez quelqu’un.",
+          "review_ads": "{count} pub attend la vérification de l’agence. | {count} pubs attendent la vérification de l’agence.",
+          "assign_editor": "{count} travail de montage n’a pas encore de monteur. | {count} travaux de montage n’ont pas encore de monteur.",
+          "review_footage": "de nouveaux rushes attendent la vérification de l’agence.",
+          "send_brief": "le brief peut aller à {count} créateur. | le brief peut aller à {count} créateurs.",
+          "open_scripts": "les scripts de {count} créateur ne sont pas terminés. | les scripts de {count} créateurs ne sont pas terminés.",
+          "open_creators": "terminez le choix des créateurs.",
+          "open_strategy": "terminez la stratégie.",
+          "editor_fixes_client": "le monteur corrige {count} pub pour le client. | le monteur corrige {count} pubs pour le client.",
+          "client_reviews": "le client vérifie {count} pub. | le client vérifie {count} pubs.",
+          "editor_fixes": "le monteur corrige {count} pub. | le monteur corrige {count} pubs.",
+          "editor_makes": "le monteur fait les pubs.",
+          "creators_film": "{count} créateur filme. | {count} créateurs filment.",
+          "client_reads_scripts": "le client lit {count} script. | le client lit {count} scripts.",
+          "all_approved": "Toutes les pubs de cette vague sont approuvées par le client.",
+          "all_passed": "Toutes les pubs de cette vague sont approuvées.",
+          "nothing": "Rien n’attend pour le moment."
+        },
+        "open": {
+          "batch": "Ouvrir le lot",
+          "review": "Ouvrir la vérification",
+          "deliverables": "Ouvrir les livrables",
+          "brand": "Ouvrir la marque",
+          "editing": "Ouvrir le montage",
+          "creators": "Ouvrir les créateurs",
+          "scripts": "Ouvrir les scripts",
+          "strategy": "Ouvrir la stratégie"
+        }
       }
     }
   },

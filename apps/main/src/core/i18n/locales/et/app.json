@@ -3889,6 +3889,117 @@
           "internalClosed": "Siia saate monteerijale kirjutada, kuni kliendi muudatused ootavad saatmist.",
           "openReview": "Ava agentuuri ülevaatus"
         }
+      },
+      "progress": {
+        "title": "Edenemine",
+        "pageTitle": "{wave} — edenemine",
+        "sub": "Kus see laine on ja kelle kord on.",
+        "back": "Tagasi laine juurde",
+        "heading": "Kus see laine on",
+        "hint": "Osuta „i“-le või puuduta seda, et näha, mis selles ringis juhtus.",
+        "step": {
+          "strategy": "Strateegia",
+          "scripts": "Skriptid",
+          "filming": "Filmimine",
+          "footage": "Filmitud materjal",
+          "editing": "Monteerimine",
+          "agency_review": "Agentuuri ülevaatus",
+          "client_review": "Kliendi ülevaatus",
+          "approved": "Kinnitatud"
+        },
+        "count": {
+          "parts": "{done} osa {total}-st valmis",
+          "approved": "{done} / {total} kinnitatud",
+          "uploaded": "{done} / {total} sisuloojat on üles laadinud",
+          "made": "{done} / {total} reklaami tehtud",
+          "library": "{done} / {total} reklaami kogus"
+        },
+        "state": {
+          "done": "tehtud",
+          "now": "siin te praegu olete",
+          "going": "pooleli",
+          "todo": "pole veel jõutud"
+        },
+        "curves": "sisemised kaared: agentuur saatis reklaame tagasi · välimised kaared: klient palus muudatusi",
+        "line": {
+          "creators_without_script": "{count} sisuloojal pole veel skripti | {count} sisuloojal pole veel skripti",
+          "refilming": "{count} sisulooja filmib uuesti | {count} sisuloojat filmivad uuesti",
+          "footage_again": "{count} sisulooja klipid vajavad uut ülevaatust: skript muutus | {count} sisulooja klipid vajavad uut ülevaatust: skript muutus",
+          "ads_back": "{count} reklaam on siin tagasi | {count} reklaami on siin tagasi",
+          "ads_to_make": "{count} uus reklaam teha: skript muutus | {count} uut reklaami teha: skript muutus",
+          "creators_without_ads": "{count} sisuloojal pole veel reklaame | {count} sisuloojal pole veel reklaame",
+          "hook_words": "{count} reklaam taas ülevaatusel: haakelause tekst muutus | {count} reklaami taas ülevaatusel: haakelause tekst muutus",
+          "with_client": "{count} reklaam on kliendi käes | {count} reklaami on kliendi käes",
+          "still_here": "{count} sisulooja on veel siin | {count} sisuloojat on veel siin"
+        },
+        "round": {
+          "count": "{count} ring | {count} ringi",
+          "agency": "Agentuuri ring {n}",
+          "client": "Kliendi ring {n}",
+          "open": "Avatud",
+          "closed": "Suletud",
+          "allClosed": "suletud | kõik suletud",
+          "nowOpen": "Ring {n} avatud · {what}",
+          "earlier": "+ {count} varasem ring | + {count} varasemat ringi",
+          "earlierTitle": "Varasemad ringid"
+        },
+        "waiting": {
+          "send_to_editor": "kliendi muudatused ootavad monteerijale saatmist",
+          "agency_reviews": "uus versioon ootab agentuuri ülevaatust",
+          "send_again": "valmis kliendile uuesti saatmiseks",
+          "editor_works": "monteerija töötab sellega"
+        },
+        "event": {
+          "agency_sent_back": "Agentuur saatis {count} reklaami tagasi | Agentuur saatis {count} reklaami tagasi",
+          "editor_uploaded": "Monteerija laadis üles uued versioonid",
+          "agency_approved": "Agentuur kinnitas {count} reklaami | Agentuur kinnitas {count} reklaami",
+          "agency_sent_again": "Agentuur saatis {count} reklaami veel kord tagasi | Agentuur saatis {count} reklaami veel kord tagasi",
+          "client_reviewed": "Saadetis {n} üle vaadatud",
+          "sent_to_editor": "Monteerijale saadetud",
+          "agency_approved_fixes": "Agentuur kinnitas parandused",
+          "sent_again": "Kliendile uuesti saadetud"
+        },
+        "todo": {
+          "editor_works": "Monteerija teeb uue versiooni",
+          "agency_reviews": "Agentuur vaatab uue versiooni üle",
+          "send_again": "Saada kliendile uuesti"
+        },
+        "next": {
+          "label": "Järgmiseks:",
+          "also": "Ootab ka:",
+          "staff": "Seda teeb administraator või juht.",
+          "send_to_editor": "klient palus muudatusi {count} reklaamis. Saada see monteerijale. | klient palus muudatusi {count} reklaamis. Saada need monteerijale.",
+          "review_client_fixes": "{count} reklaamil, mida klient soovis muuta, on uus versioon. Vaata see üle. | {count} reklaamil, mida klient soovis muuta, on uued versioonid. Vaata need üle.",
+          "send_again": "parandused on kinnitatud. Saada partii kliendile uuesti.",
+          "send_to_client": "{count} kinnitatud reklaam võib kliendile minna. | {count} kinnitatud reklaami võivad kliendile minna.",
+          "invite_client": "kinnitatud reklaamid võivad kliendile minna, kuid kellelgi brändis pole veel ligipääsu. Kutsu keegi.",
+          "review_ads": "{count} reklaam ootab agentuuri ülevaatust. | {count} reklaami ootavad agentuuri ülevaatust.",
+          "assign_editor": "{count} monteerimistööl pole veel monteerijat. | {count} monteerimistööl pole veel monteerijat.",
+          "review_footage": "uus materjal ootab agentuuri ülevaatust.",
+          "send_brief": "lähteülesande saab saata {count} sisuloojale. | lähteülesande saab saata {count} sisuloojale.",
+          "open_scripts": "{count} sisulooja skriptid pole valmis. | {count} sisulooja skriptid pole valmis.",
+          "open_creators": "vii sisuloojate valik lõpule.",
+          "open_strategy": "vii strateegia lõpule.",
+          "editor_fixes_client": "monteerija parandab kliendi jaoks {count} reklaami. | monteerija parandab kliendi jaoks {count} reklaami.",
+          "client_reviews": "klient vaatab üle {count} reklaami. | klient vaatab üle {count} reklaami.",
+          "editor_fixes": "monteerija parandab {count} reklaami. | monteerija parandab {count} reklaami.",
+          "editor_makes": "monteerija teeb reklaame.",
+          "creators_film": "{count} sisulooja filmib. | {count} sisuloojat filmivad.",
+          "client_reads_scripts": "klient loeb {count} skripti. | klient loeb {count} skripti.",
+          "all_approved": "Klient on kinnitanud kõik selle laine reklaamid.",
+          "all_passed": "Kõik selle laine reklaamid on kinnitatud.",
+          "nothing": "Praegu ei oota midagi."
+        },
+        "open": {
+          "batch": "Ava partii",
+          "review": "Ava ülevaatus",
+          "deliverables": "Ava üleantavad tööd",
+          "brand": "Ava bränd",
+          "editing": "Ava monteerimine",
+          "creators": "Ava sisuloojad",
+          "scripts": "Ava skriptid",
+          "strategy": "Ava strateegia"
+        }
       }
     }
   },

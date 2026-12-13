@@ -1,0 +1,142 @@
+/**
+ * PL-8X (plan §4.2, ruling R9) — the curves' geometry: every mix of 0 to 5 rounds at even and uneven row heights keeps its distances;
+ * five curves in all; the oldest closed rounds fold; an open round never does.
+ */
+import { describe, expect, it } from 'vitest'
+
+import {
+  CURVE_GAP,
+  INFO_SIZE,
+  MAX_CURVES,
+  curvePath,
+  curvePoints,
+  foldRounds,
+  isClear,
+  layCurves,
+  roundKey,
+  type Foldable,
+} from './progressCurves'
+
+const round = (loop: Foldable['loop'], number: number, open = false, day = number): Foldable => ({
+  loop,
+  number,
+  state: open ? 'open' : 'closed',
+  opened_at: `2026-12-${String(day).padStart(2, '0')}T10:00:00+00:00`,
+})
+const mix = (agency: number, client: number): Foldable[] => [
+  ...Array.from({ length: agency }, (_, i) => round('agency', i + 1)),
+  ...Array.from({ length: client }, (_, i) => round('client', i + 1)),
+]
+const keys = (r: Foldable[]): string[] => r.map(roundKey)
+
+const ROWS = {
+  'even rows (the sketch)': { editing: 352, agency: 430, client: 508 },
+  'a second line under Editing': { editing: 352, agency: 450, client: 528 },
+  'two lines under Agency review': { editing: 352, agency: 430, client: 545 },
+  'a long translation everywhere': { editing: 420, agency: 540, client: 680 },
+  'short rows': { editing: 260, agency: 310, client: 360 },
+}
+
+describe('layCurves', () => {
+  it.each(Object.entries(ROWS))(
+    '%s: no curve nearer than 14 px to another round\'s "i", no two "i" nearer than 24 px',
+    (_, rows) => {
+      let drawn = 0
+      for (let a = 0; a <= MAX_CURVES; a++) {
+        for (let c = 0; c <= MAX_CURVES - a; c++) {
+          const { curves, width } = layCurves(mix(a, c), rows)
+          expect(curves, `${a}+${c}`).toHaveLength(a + c)
+          drawn += curves.length
+          for (const x of curves) {
+            for (const y of curves) {
+              if (x === y) continue
+              const i = Math.hypot(x.reach - y.reach, x.y - y.y)
+              expect(i, `${a}+${c} i ${roundKey(x.round)}`).toBeGreaterThanOrEqual(INFO_SIZE)
+              const near = Math.min(
+                ...curvePoints(y).map(([px, py]) => Math.hypot(px - x.reach, py - x.y)),
+              )
+              expect(near, `${a}+${c} curve ${roundKey(y.round)}`).toBeGreaterThanOrEqual(CURVE_GAP)
+            }
+          }
+          expect(width).toBe(a + c === 0 ? 0 : Math.max(...curves.map((x) => x.reach)) + 12)
+          expect(width, 'fits beside the steps').toBeLessThan(260)
+        }
+      }
+      expect(drawn).toBeGreaterThan(60)
+    },
+  )
+
+  it("the sketch's own spacing would fail the check (control: the check can say no)", () => {
+    const at = (r: Foldable, from: number, reach: number) => ({
+      round: r,
+      reach,
+      from,
+      to: 352,
+      y: (from + 352) / 2,
+    })
+    const four = [1, 2, 3, 4].map((n) => at(round('agency', n), 430, 40 + (n - 1) * 30))
+    expect(isClear([...four, at(round('client', 1), 528, 170)])).toBe(false)
+    expect(isClear(four)).toBe(true)
+  })
+
+  it('agency curves are 40, 70, 100 wide; the client ones run outside them, 40 apart', () => {
+    const { curves } = layCurves(mix(2, 2), ROWS['even rows (the sketch)'])
+    const reach = Object.fromEntries(curves.map((c) => [roundKey(c.round), c.reach]))
+    expect([reach['agency-1'], reach['agency-2']]).toEqual([40, 70])
+    expect(reach['client-1']).toBeGreaterThanOrEqual(110)
+    expect(reach['client-2']! - reach['client-1']!).toBe(40)
+    expect(layCurves(mix(1, 0), ROWS['even rows (the sketch)']).curves[0]).toMatchObject({
+      from: 430,
+      to: 352,
+      y: 391,
+    })
+  })
+
+  it('with no Client review step (client ad review off) only agency curves are drawn', () => {
+    const { curves } = layCurves(mix(2, 1), { editing: 352, agency: 430, client: null })
+    expect(curves.map((c) => c.round.loop)).toEqual(['agency', 'agency'])
+  })
+
+  it('the path reaches exactly as far as its "i": three quarters of the way to the handles', () => {
+    const c = layCurves(mix(0, 1), ROWS['even rows (the sketch)']).curves[0]!
+    const [, startX, handle] = /^M([\d.]+),[\d.]+ C([\d.]+),/.exec(curvePath(c, 200))!.map(Number)
+    expect(startX! - 0.75 * (startX! - handle!)).toBeCloseTo(200 - c.reach, 5)
+    expect(Math.max(...curvePoints(c).map(([x]) => x))).toBeCloseTo(c.reach, 5)
+  })
+})
+
+describe('foldRounds (R9: five curves in all)', () => {
+  it('five rounds: nothing folds; six: the oldest closed one does', () => {
+    expect(foldRounds(mix(3, 2)).folded).toEqual([])
+    const six = [...mix(4, 1), round('client', 2, false, 20)]
+    expect(keys(foldRounds(six).folded)).toEqual(['agency-1'])
+    expect(foldRounds(six).shown).toHaveLength(5)
+  })
+
+  it('"oldest" is the moment a round began, whichever loop it belongs to', () => {
+    const r = [
+      round('agency', 1, false, 9),
+      round('agency', 2, false, 10),
+      round('agency', 3, false, 11),
+      round('client', 1, false, 1),
+      round('client', 2, false, 2),
+      round('client', 3, false, 12),
+      round('client', 4, false, 13),
+    ]
+    expect(keys(foldRounds(r).folded)).toEqual(['client-1', 'client-2'])
+  })
+
+  it('an open round never folds, even when it is the oldest', () => {
+    const r = [round('agency', 1, true, 1), ...[2, 3, 4, 5, 6, 7].map((n) => round('agency', n))]
+    const { shown, folded } = foldRounds(r)
+    expect(keys(folded)).toEqual(['agency-2', 'agency-3'])
+    expect(keys(shown)).toContain('agency-1')
+    expect(shown).toHaveLength(5)
+  })
+
+  it('six open rounds are all shown, and every closed one folds', () => {
+    const r = [round('client', 1), ...[1, 2, 3, 4, 5, 6].map((n) => round('agency', n, true))]
+    expect(foldRounds(r).shown).toHaveLength(6)
+    expect(keys(foldRounds(r).folded)).toEqual(['client-1'])
+  })
+})

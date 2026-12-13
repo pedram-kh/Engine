@@ -3889,6 +3889,117 @@
           "internalClosed": "Voit kirjoittaa editoijalle tähän, kun asiakkaan muutokset odottavat lähettämistä.",
           "openReview": "Avaa toimiston tarkistus"
         }
+      },
+      "progress": {
+        "title": "Edistyminen",
+        "pageTitle": "{wave} — edistyminen",
+        "sub": "Missä tämä aalto on ja kenen vuoro on.",
+        "back": "Takaisin aaltoon",
+        "heading": "Missä tämä aalto on",
+        "hint": "Osoita \"i\"-merkkiä tai napauta sitä nähdäksesi, mitä sillä kierroksella tapahtui.",
+        "step": {
+          "strategy": "Strategia",
+          "scripts": "Käsikirjoitukset",
+          "filming": "Kuvaus",
+          "footage": "Kuvattu materiaali",
+          "editing": "Editointi",
+          "agency_review": "Toimiston tarkistus",
+          "client_review": "Asiakkaan tarkistus",
+          "approved": "Hyväksytty"
+        },
+        "count": {
+          "parts": "{done}/{total} osaa valmiina",
+          "approved": "{done}/{total} hyväksytty",
+          "uploaded": "{done}/{total} tekijää on ladannut materiaalin",
+          "made": "{done}/{total} mainosta tehty",
+          "library": "{done}/{total} mainosta kirjastossa"
+        },
+        "state": {
+          "done": "valmis",
+          "now": "tässä olette nyt",
+          "going": "kesken",
+          "todo": "ei vielä saavutettu"
+        },
+        "curves": "sisemmät kaaret: toimisto palautti mainoksia · ulommat kaaret: asiakas pyysi muutoksia",
+        "line": {
+          "creators_without_script": "{count} tekijällä ei ole vielä käsikirjoitusta | {count} tekijällä ei ole vielä käsikirjoitusta",
+          "refilming": "{count} tekijä kuvaa uudelleen | {count} tekijää kuvaa uudelleen",
+          "footage_again": "{count} tekijän klipit on tarkistettava uudelleen: käsikirjoitus muuttui | {count} tekijän klipit on tarkistettava uudelleen: käsikirjoitus muuttui",
+          "ads_back": "{count} mainos on palannut tähän | {count} mainosta on palannut tähän",
+          "ads_to_make": "{count} uusi mainos tehtävänä: käsikirjoitus muuttui | {count} uutta mainosta tehtävänä: käsikirjoitus muuttui",
+          "creators_without_ads": "{count} tekijällä ei ole vielä mainoksia | {count} tekijällä ei ole vielä mainoksia",
+          "hook_words": "{count} mainos takaisin tarkistuksessa: koukun teksti muuttui | {count} mainosta takaisin tarkistuksessa: koukun teksti muuttui",
+          "with_client": "{count} mainos on asiakkaalla | {count} mainosta on asiakkaalla",
+          "still_here": "{count} tekijä on vielä tässä | {count} tekijää on vielä tässä"
+        },
+        "round": {
+          "count": "{count} kierros | {count} kierrosta",
+          "agency": "Toimiston kierros {n}",
+          "client": "Asiakkaan kierros {n}",
+          "open": "Avoin",
+          "closed": "Päättynyt",
+          "allClosed": "päättynyt | kaikki päättyneet",
+          "nowOpen": "Kierros {n} avoin · {what}",
+          "earlier": "+ {count} aiempi kierros | + {count} aiempaa kierrosta",
+          "earlierTitle": "Aiemmat kierrokset"
+        },
+        "waiting": {
+          "send_to_editor": "asiakkaan muutokset odottavat lähettämistä editoijalle",
+          "agency_reviews": "uusi versio odottaa toimiston tarkistusta",
+          "send_again": "valmis lähetettäväksi uudelleen asiakkaalle",
+          "editor_works": "editoija työstää sitä"
+        },
+        "event": {
+          "agency_sent_back": "Toimisto palautti {count} mainoksen | Toimisto palautti {count} mainosta",
+          "editor_uploaded": "Editoija latasi uudet versiot",
+          "agency_approved": "Toimisto hyväksyi {count} mainoksen | Toimisto hyväksyi {count} mainosta",
+          "agency_sent_again": "Toimisto palautti {count} mainoksen vielä kerran | Toimisto palautti {count} mainosta vielä kerran",
+          "client_reviewed": "Lähetys {n} tarkistettu",
+          "sent_to_editor": "Lähetetty editoijalle",
+          "agency_approved_fixes": "Toimisto hyväksyi korjaukset",
+          "sent_again": "Lähetetty uudelleen asiakkaalle"
+        },
+        "todo": {
+          "editor_works": "Editoija tekee uuden version",
+          "agency_reviews": "Toimisto tarkistaa uuden version",
+          "send_again": "Lähetä uudelleen asiakkaalle"
+        },
+        "next": {
+          "label": "Seuraavaksi:",
+          "also": "Odottaa myös:",
+          "staff": "Tämän tekee ylläpitäjä tai esihenkilö.",
+          "send_to_editor": "asiakas pyysi muutoksia {count} mainokseen. Lähetä se editoijalle. | asiakas pyysi muutoksia {count} mainokseen. Lähetä ne editoijalle.",
+          "review_client_fixes": "{count} mainoksesta, johon asiakas halusi muutoksia, on uusi versio. Tarkista se. | {count} mainoksesta, joihin asiakas halusi muutoksia, on uudet versiot. Tarkista ne.",
+          "send_again": "korjaukset on hyväksytty. Lähetä erä uudelleen asiakkaalle.",
+          "send_to_client": "{count} hyväksytty mainos voi mennä asiakkaalle. | {count} hyväksyttyä mainosta voi mennä asiakkaalle.",
+          "invite_client": "hyväksytyt mainokset voivat mennä asiakkaalle, mutta kenelläkään brändissä ei ole vielä pääsyä. Kutsu joku.",
+          "review_ads": "{count} mainos odottaa toimiston tarkistusta. | {count} mainosta odottaa toimiston tarkistusta.",
+          "assign_editor": "{count} editointityöllä ei ole vielä editoijaa. | {count} editointityöllä ei ole vielä editoijaa.",
+          "review_footage": "uusi materiaali odottaa toimiston tarkistusta.",
+          "send_brief": "briiffi voidaan lähettää {count} tekijälle. | briiffi voidaan lähettää {count} tekijälle.",
+          "open_scripts": "{count} tekijän käsikirjoitukset eivät ole valmiita. | {count} tekijän käsikirjoitukset eivät ole valmiita.",
+          "open_creators": "viimeistele tekijöiden valinta.",
+          "open_strategy": "viimeistele strategia.",
+          "editor_fixes_client": "editoija korjaa {count} mainosta asiakkaalle. | editoija korjaa {count} mainosta asiakkaalle.",
+          "client_reviews": "asiakas tarkistaa {count} mainosta. | asiakas tarkistaa {count} mainosta.",
+          "editor_fixes": "editoija korjaa {count} mainosta. | editoija korjaa {count} mainosta.",
+          "editor_makes": "editoija tekee mainoksia.",
+          "creators_film": "{count} tekijä kuvaa. | {count} tekijää kuvaa.",
+          "client_reads_scripts": "asiakas lukee {count} käsikirjoitusta. | asiakas lukee {count} käsikirjoitusta.",
+          "all_approved": "Asiakas on hyväksynyt kaikki tämän aallon mainokset.",
+          "all_passed": "Kaikki tämän aallon mainokset on hyväksytty.",
+          "nothing": "Mikään ei odota juuri nyt."
+        },
+        "open": {
+          "batch": "Avaa erä",
+          "review": "Avaa tarkistus",
+          "deliverables": "Avaa toimitukset",
+          "brand": "Avaa brändi",
+          "editing": "Avaa editointi",
+          "creators": "Avaa tekijät",
+          "scripts": "Avaa käsikirjoitukset",
+          "strategy": "Avaa strategia"
+        }
       }
     }
   },

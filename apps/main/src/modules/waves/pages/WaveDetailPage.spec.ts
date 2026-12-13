@@ -56,20 +56,36 @@ describe('WaveDetailPage (PL-1.1 W6)', () => {
     unlinked.unmount()
   })
 
-  it('PL-7.1: the Editing entry shows only with features.editing on; off or absent adds no node', async () => {
+  it('PL-7.1, PL-8X (R5, R7): Editing, Deliverables and Progress show only with features.editing on; off or absent adds no node', async () => {
     vi.mocked(wavesApi.show).mockResolvedValue({ data: makeWave() })
     const on = await mountWithApp(WaveDetailPage, {}, { strategy: true, editing: true })
     await flushPromises()
-    expect(on.get('[data-test="wave-editing-btn"]').attributes('href')).toBe(
-      `/brands/${BRAND_ULID}/waves/${WAVE_ULID}/editing`,
-    )
+    for (const page of ['editing', 'deliverables', 'progress']) {
+      expect(on.get(`[data-test="wave-${page}-btn"]`).attributes('href')).toBe(
+        `/brands/${BRAND_ULID}/waves/${WAVE_ULID}/${page}`,
+      )
+    }
+    // What the three buttons add, and nothing else, is what the page has more than with the flag off.
+    const buttons = (w: typeof on): string[] =>
+      [...w.get('[data-test="wave-strategy-btn"]').element.parentElement!.childNodes]
+        .filter((n) => n.nodeType !== Node.TEXT_NODE || n.textContent !== '')
+        .map((n) => (n instanceof Element ? (n.getAttribute('data-test') ?? n.tagName) : 'other'))
+    expect(buttons(on)).toEqual([
+      'wave-strategy-btn',
+      'wave-editing-btn',
+      'wave-deliverables-btn',
+      'wave-progress-btn',
+      'wave-edit-btn',
+    ])
     on.unmount()
 
     for (const editing of [false, undefined]) {
       const off = await mountWithApp(WaveDetailPage, {}, { strategy: true, editing })
       await flushPromises()
-      expect(off.find('[data-test="wave-editing-btn"]').exists()).toBe(false)
-      expect(off.html()).not.toContain('wave-editing')
+      expect(buttons(off)).toEqual(['wave-strategy-btn', 'wave-edit-btn'])
+      for (const page of ['editing', 'deliverables', 'progress']) {
+        expect(off.html(), page).not.toContain(`wave-${page}-btn`)
+      }
       off.unmount()
     }
   })

@@ -3889,6 +3889,117 @@
           "internalClosed": "Šeit varat rakstīt montētājam, kamēr klienta izmaiņas gaida nosūtīšanu.",
           "openReview": "Atvērt aģentūras pārskatīšanu"
         }
+      },
+      "progress": {
+        "title": "Gaita",
+        "pageTitle": "{wave} — gaita",
+        "sub": "Kur šis vilnis ir kura kārta ir tagad.",
+        "back": "Atpakaļ uz vilni",
+        "heading": "Kur šis vilnis ir",
+        "hint": "Norādiet uz „i” vai pieskarieties tam, lai redzētu, kas notika šajā kārtā.",
+        "step": {
+          "strategy": "Stratēģija",
+          "scripts": "Scenāriji",
+          "filming": "Filmēšana",
+          "footage": "Nofilmētais materiāls",
+          "editing": "Montāža",
+          "agency_review": "Aģentūras pārskatīšana",
+          "client_review": "Klienta pārskatīšana",
+          "approved": "Apstiprināts"
+        },
+        "count": {
+          "parts": "Pabeigtās daļas: {done} no {total}",
+          "approved": "Apstiprināts: {done} no {total}",
+          "uploaded": "Augšupielādējuši veidotāji: {done} no {total}",
+          "made": "Izveidotās reklāmas: {done} no {total}",
+          "library": "Reklāmas bibliotēkā: {done} no {total}"
+        },
+        "state": {
+          "done": "izdarīts",
+          "now": "šeit jūs esat tagad",
+          "going": "notiek",
+          "todo": "vēl nav sasniegts"
+        },
+        "curves": "iekšējie loki: aģentūra atsūtīja reklāmas atpakaļ · ārējie loki: klients lūdza izmaiņas",
+        "line": {
+          "creators_without_script": "Veidotāji vēl bez scenārija: {count} | Veidotāji vēl bez scenārija: {count}",
+          "refilming": "Veidotāji, kas filmē vēlreiz: {count} | Veidotāji, kas filmē vēlreiz: {count}",
+          "footage_again": "Klipi jāpārskata vēlreiz, jo mainījās scenārijs (veidotāji): {count} | Klipi jāpārskata vēlreiz, jo mainījās scenārijs (veidotāji): {count}",
+          "ads_back": "Reklāmas, kas atgriezušās šeit: {count} | Reklāmas, kas atgriezušās šeit: {count}",
+          "ads_to_make": "Jaunas reklāmas, kas jāizveido, jo mainījās scenārijs: {count} | Jaunas reklāmas, kas jāizveido, jo mainījās scenārijs: {count}",
+          "creators_without_ads": "Veidotāji vēl bez reklāmām: {count} | Veidotāji vēl bez reklāmām: {count}",
+          "hook_words": "Reklāmas atkal pārskatīšanā, jo mainījās hook teksts: {count} | Reklāmas atkal pārskatīšanā, jo mainījās hook teksts: {count}",
+          "with_client": "Reklāmas pie klienta: {count} | Reklāmas pie klienta: {count}",
+          "still_here": "Veidotāji, kas vēl ir šeit: {count} | Veidotāji, kas vēl ir šeit: {count}"
+        },
+        "round": {
+          "count": "Kārtas: {count} | Kārtas: {count}",
+          "agency": "Aģentūras kārta {n}",
+          "client": "Klienta kārta {n}",
+          "open": "Atvērta",
+          "closed": "Slēgta",
+          "allClosed": "slēgta | visas slēgtas",
+          "nowOpen": "Kārta {n} atvērta · {what}",
+          "earlier": "+ agrākas kārtas: {count} | + agrākas kārtas: {count}",
+          "earlierTitle": "Agrākas kārtas"
+        },
+        "waiting": {
+          "send_to_editor": "klienta izmaiņas gaida nosūtīšanu montētājam",
+          "agency_reviews": "jaunā versija gaida aģentūras pārskatīšanu",
+          "send_again": "gatavs vēlreiz sūtīt klientam",
+          "editor_works": "montētājs pie tā strādā"
+        },
+        "event": {
+          "agency_sent_back": "Aģentūra atsūtīja atpakaļ reklāmas: {count} | Aģentūra atsūtīja atpakaļ reklāmas: {count}",
+          "editor_uploaded": "Montētājs augšupielādēja jaunas versijas",
+          "agency_approved": "Aģentūra apstiprināja reklāmas: {count} | Aģentūra apstiprināja reklāmas: {count}",
+          "agency_sent_again": "Aģentūra vēlreiz atsūtīja atpakaļ reklāmas: {count} | Aģentūra vēlreiz atsūtīja atpakaļ reklāmas: {count}",
+          "client_reviewed": "Sūtījums {n} pārskatīts",
+          "sent_to_editor": "Nosūtīts montētājam",
+          "agency_approved_fixes": "Aģentūra apstiprināja labojumus",
+          "sent_again": "Vēlreiz nosūtīts klientam"
+        },
+        "todo": {
+          "editor_works": "Montētājs veido jaunu versiju",
+          "agency_reviews": "Aģentūra pārskata jauno versiju",
+          "send_again": "Sūtīt klientam vēlreiz"
+        },
+        "next": {
+          "label": "Tālāk:",
+          "also": "Gaida arī:",
+          "staff": "To dara administrators vai menedžeris.",
+          "send_to_editor": "klients lūdza izmaiņas. Nosūtiet reklāmas montētājam: {count}. | klients lūdza izmaiņas. Nosūtiet reklāmas montētājam: {count}.",
+          "review_client_fixes": "reklāmām ar klienta izmaiņām ir jauna versija. Jāpārskata: {count}. | reklāmām ar klienta izmaiņām ir jauna versija. Jāpārskata: {count}.",
+          "send_again": "labojumi ir apstiprināti. Nosūtiet partiju klientam vēlreiz.",
+          "send_to_client": "apstiprinātās reklāmas var sūtīt klientam: {count}. | apstiprinātās reklāmas var sūtīt klientam: {count}.",
+          "invite_client": "apstiprinātās reklāmas var sūtīt klientam, bet nevienam zīmolā vēl nav piekļuves. Uzaiciniet kādu.",
+          "review_ads": "reklāmas, kas gaida aģentūras pārskatīšanu: {count}. | reklāmas, kas gaida aģentūras pārskatīšanu: {count}.",
+          "assign_editor": "montāžas darbi vēl bez montētāja: {count}. | montāžas darbi vēl bez montētāja: {count}.",
+          "review_footage": "jauns nofilmētais materiāls gaida aģentūras pārskatīšanu.",
+          "send_brief": "veidotāji, kuriem var sūtīt uzdevumu: {count}. | veidotāji, kuriem var sūtīt uzdevumu: {count}.",
+          "open_scripts": "veidotāji ar nepabeigtiem scenārijiem: {count}. | veidotāji ar nepabeigtiem scenārijiem: {count}.",
+          "open_creators": "pabeidziet veidotāju izvēli.",
+          "open_strategy": "pabeidziet stratēģiju.",
+          "editor_fixes_client": "montētājs labo reklāmas klientam: {count}. | montētājs labo reklāmas klientam: {count}.",
+          "client_reviews": "klients pārskata reklāmas: {count}. | klients pārskata reklāmas: {count}.",
+          "editor_fixes": "montētājs labo reklāmas: {count}. | montētājs labo reklāmas: {count}.",
+          "editor_makes": "montētājs veido reklāmas.",
+          "creators_film": "veidotāji, kas filmē: {count}. | veidotāji, kas filmē: {count}.",
+          "client_reads_scripts": "klients lasa scenārijus: {count}. | klients lasa scenārijus: {count}.",
+          "all_approved": "Klients ir apstiprinājis visas šī viļņa reklāmas.",
+          "all_passed": "Visas šī viļņa reklāmas ir apstiprinātas.",
+          "nothing": "Pašlaik nekas negaida."
+        },
+        "open": {
+          "batch": "Atvērt partiju",
+          "review": "Atvērt pārskatīšanu",
+          "deliverables": "Atvērt nododamos materiālus",
+          "brand": "Atvērt zīmolu",
+          "editing": "Atvērt montāžu",
+          "creators": "Atvērt veidotājus",
+          "scripts": "Atvērt scenārijus",
+          "strategy": "Atvērt stratēģiju"
+        }
       }
     }
   },

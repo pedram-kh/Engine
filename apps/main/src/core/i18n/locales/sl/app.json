@@ -3889,6 +3889,117 @@
           "internalClosed": "Tukaj lahko pišete montažerju, dokler spremembe stranke čakajo na pošiljanje.",
           "openReview": "Odpri pregled agencije"
         }
+      },
+      "progress": {
+        "title": "Napredek",
+        "pageTitle": "{wave} — napredek",
+        "sub": "Kje je ta val in kdo je na vrsti.",
+        "back": "Nazaj na val",
+        "heading": "Kje je ta val",
+        "hint": "Pokažite na „i“ ali se ga dotaknite, da vidite, kaj se je zgodilo v tistem krogu.",
+        "step": {
+          "strategy": "Strategija",
+          "scripts": "Scenariji",
+          "filming": "Snemanje",
+          "footage": "Posneti material",
+          "editing": "Urejanje",
+          "agency_review": "Pregled agencije",
+          "client_review": "Pregled stranke",
+          "approved": "Odobreno"
+        },
+        "count": {
+          "parts": "Končani deli: {done} od {total}",
+          "approved": "Odobreno: {done} od {total}",
+          "uploaded": "Ustvarjalci, ki so naložili: {done} od {total}",
+          "made": "Narejeni oglasi: {done} od {total}",
+          "library": "Oglasi v knjižnici: {done} od {total}"
+        },
+        "state": {
+          "done": "končano",
+          "now": "tukaj ste zdaj",
+          "going": "v teku",
+          "todo": "še ni doseženo"
+        },
+        "curves": "notranji loki: agencija je vrnila oglase · zunanji loki: stranka je prosila za spremembe",
+        "line": {
+          "creators_without_script": "Ustvarjalci še brez scenarija: {count} | Ustvarjalci še brez scenarija: {count}",
+          "refilming": "Ustvarjalci, ki znova snemajo: {count} | Ustvarjalci, ki znova snemajo: {count}",
+          "footage_again": "Posnetki za ponovni pregled, ker se je scenarij spremenil (ustvarjalci): {count} | Posnetki za ponovni pregled, ker se je scenarij spremenil (ustvarjalci): {count}",
+          "ads_back": "Oglasi, ki so se vrnili sem: {count} | Oglasi, ki so se vrnili sem: {count}",
+          "ads_to_make": "Novi oglasi za izdelavo, ker se je scenarij spremenil: {count} | Novi oglasi za izdelavo, ker se je scenarij spremenil: {count}",
+          "creators_without_ads": "Ustvarjalci še brez oglasov: {count} | Ustvarjalci še brez oglasov: {count}",
+          "hook_words": "Oglasi spet v pregledu, ker se je spremenilo besedilo hooka: {count} | Oglasi spet v pregledu, ker se je spremenilo besedilo hooka: {count}",
+          "with_client": "Oglasi pri stranki: {count} | Oglasi pri stranki: {count}",
+          "still_here": "Ustvarjalci, ki so še tukaj: {count} | Ustvarjalci, ki so še tukaj: {count}"
+        },
+        "round": {
+          "count": "Krogi: {count} | Krogi: {count}",
+          "agency": "Krog agencije {n}",
+          "client": "Krog stranke {n}",
+          "open": "Odprt",
+          "closed": "Zaprt",
+          "allClosed": "zaprt | vsi zaprti",
+          "nowOpen": "Krog {n} odprt · {what}",
+          "earlier": "+ prejšnji krogi: {count} | + prejšnji krogi: {count}",
+          "earlierTitle": "Prejšnji krogi"
+        },
+        "waiting": {
+          "send_to_editor": "spremembe stranke čakajo na pošiljanje montažerju",
+          "agency_reviews": "nova različica čaka na pregled agencije",
+          "send_again": "pripravljeno za ponovno pošiljanje stranki",
+          "editor_works": "montažer dela na tem"
+        },
+        "event": {
+          "agency_sent_back": "Agencija je vrnila oglase: {count} | Agencija je vrnila oglase: {count}",
+          "editor_uploaded": "Montažer je naložil nove različice",
+          "agency_approved": "Agencija je odobrila oglase: {count} | Agencija je odobrila oglase: {count}",
+          "agency_sent_again": "Agencija je še enkrat vrnila oglase: {count} | Agencija je še enkrat vrnila oglase: {count}",
+          "client_reviewed": "Pošiljka {n} pregledana",
+          "sent_to_editor": "Poslano montažerju",
+          "agency_approved_fixes": "Agencija je odobrila popravke",
+          "sent_again": "Znova poslano stranki"
+        },
+        "todo": {
+          "editor_works": "Montažer naredi novo različico",
+          "agency_reviews": "Agencija pregleda novo različico",
+          "send_again": "Znova pošlji stranki"
+        },
+        "next": {
+          "label": "Naslednje:",
+          "also": "Čaka tudi:",
+          "staff": "To naredi skrbnik ali vodja.",
+          "send_to_editor": "stranka je prosila za spremembe. Pošljite oglase montažerju: {count}. | stranka je prosila za spremembe. Pošljite oglase montažerju: {count}.",
+          "review_client_fixes": "oglasi s spremembami za stranko imajo novo različico. Za pregled: {count}. | oglasi s spremembami za stranko imajo novo različico. Za pregled: {count}.",
+          "send_again": "popravki so odobreni. Znova pošljite paket stranki.",
+          "send_to_client": "odobreni oglasi lahko gredo stranki: {count}. | odobreni oglasi lahko gredo stranki: {count}.",
+          "invite_client": "odobreni oglasi lahko gredo stranki, vendar nihče pri znamki še nima dostopa. Nekoga povabite.",
+          "review_ads": "oglasi, ki čakajo na pregled agencije: {count}. | oglasi, ki čakajo na pregled agencije: {count}.",
+          "assign_editor": "naloge urejanja še brez montažerja: {count}. | naloge urejanja še brez montažerja: {count}.",
+          "review_footage": "nov posneti material čaka na pregled agencije.",
+          "send_brief": "ustvarjalci, ki jim lahko pošljete navodila: {count}. | ustvarjalci, ki jim lahko pošljete navodila: {count}.",
+          "open_scripts": "ustvarjalci z nedokončanimi scenariji: {count}. | ustvarjalci z nedokončanimi scenariji: {count}.",
+          "open_creators": "dokončajte izbiro ustvarjalcev.",
+          "open_strategy": "dokončajte strategijo.",
+          "editor_fixes_client": "montažer popravlja oglase za stranko: {count}. | montažer popravlja oglase za stranko: {count}.",
+          "client_reviews": "stranka pregleduje oglase: {count}. | stranka pregleduje oglase: {count}.",
+          "editor_fixes": "montažer popravlja oglase: {count}. | montažer popravlja oglase: {count}.",
+          "editor_makes": "montažer izdeluje oglase.",
+          "creators_film": "ustvarjalci, ki snemajo: {count}. | ustvarjalci, ki snemajo: {count}.",
+          "client_reads_scripts": "stranka bere scenarije: {count}. | stranka bere scenarije: {count}.",
+          "all_approved": "Stranka je odobrila vse oglase tega vala.",
+          "all_passed": "Vsi oglasi tega vala so odobreni.",
+          "nothing": "Trenutno nič ne čaka."
+        },
+        "open": {
+          "batch": "Odpri paket",
+          "review": "Odpri pregled",
+          "deliverables": "Odpri izdelke",
+          "brand": "Odpri znamko",
+          "editing": "Odpri urejanje",
+          "creators": "Odpri ustvarjalce",
+          "scripts": "Odpri scenarije",
+          "strategy": "Odpri strategijo"
+        }
       }
     }
   },

@@ -360,6 +360,14 @@ export const appRoutes: RouteRecordRaw[] = [
     component: () => import('@/modules/editing/pages/WaveDeliverablesPage.vue'),
     meta: { layout: 'agency', guards: ['requireAuth', 'requireAgencyUser', 'requireAgencyMember'] },
   },
+  // PL-8X — where the wave is: its steps, its rounds and what comes next, read only for every agency role. The page leaves for the wave
+  // unless `features.editing` is true.
+  {
+    path: '/brands/:ulid/waves/:waveUlid/progress',
+    name: 'waves.progress',
+    component: () => import('@/modules/editing/pages/WaveProgressPage.vue'),
+    meta: { layout: 'agency', guards: ['requireAuth', 'requireAgencyUser', 'requireAgencyMember'] },
+  },
   // PL-7.3 — the agency's review of one editing job (no frame: built from frames 06 and 15). Every agency role reviews; the page
   // leaves for the wave unless `features.editing` is true.
   {

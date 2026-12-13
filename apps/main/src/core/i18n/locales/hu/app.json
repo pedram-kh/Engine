@@ -3889,6 +3889,117 @@
           "internalClosed": "Itt írhat a vágónak, amíg az ügyfél módosításai küldésre várnak.",
           "openReview": "Ügynökségi ellenőrzés megnyitása"
         }
+      },
+      "progress": {
+        "title": "Haladás",
+        "pageTitle": "{wave} — haladás",
+        "sub": "Hol tart ez a hullám, és kin a sor.",
+        "back": "Vissza a hullámhoz",
+        "heading": "Hol tart ez a hullám",
+        "hint": "Mutass egy „i” jelre, vagy koppints rá, hogy lásd, mi történt abban a körben.",
+        "step": {
+          "strategy": "Stratégia",
+          "scripts": "Forgatókönyvek",
+          "filming": "Forgatás",
+          "footage": "Nyersanyag",
+          "editing": "Vágás",
+          "agency_review": "Ügynökségi ellenőrzés",
+          "client_review": "Ügyfél-ellenőrzés",
+          "approved": "Jóváhagyva"
+        },
+        "count": {
+          "parts": "{done}/{total} rész kész",
+          "approved": "{done}/{total} jóváhagyva",
+          "uploaded": "{done}/{total} alkotó feltöltött",
+          "made": "{done}/{total} hirdetés elkészült",
+          "library": "{done}/{total} hirdetés a tárban"
+        },
+        "state": {
+          "done": "kész",
+          "now": "itt tartotok most",
+          "going": "folyamatban",
+          "todo": "még nem értétek el"
+        },
+        "curves": "belső ívek: az ügynökség visszaküldött hirdetéseket · külső ívek: az ügyfél módosítást kért",
+        "line": {
+          "creators_without_script": "{count} alkotónak még nincs forgatókönyve | {count} alkotónak még nincs forgatókönyve",
+          "refilming": "{count} alkotó újra forgat | {count} alkotó újra forgat",
+          "footage_again": "{count} alkotó klipjeit újra meg kell nézni: a forgatókönyv megváltozott | {count} alkotó klipjeit újra meg kell nézni: a forgatókönyv megváltozott",
+          "ads_back": "{count} hirdetés visszakerült ide | {count} hirdetés visszakerült ide",
+          "ads_to_make": "{count} új hirdetést kell készíteni: a forgatókönyv megváltozott | {count} új hirdetést kell készíteni: a forgatókönyv megváltozott",
+          "creators_without_ads": "{count} alkotónak még nincs hirdetése | {count} alkotónak még nincs hirdetése",
+          "hook_words": "{count} hirdetés ismét ellenőrzés alatt: a hook szövege megváltozott | {count} hirdetés ismét ellenőrzés alatt: a hook szövege megváltozott",
+          "with_client": "{count} hirdetés az ügyfélnél van | {count} hirdetés az ügyfélnél van",
+          "still_here": "{count} alkotó még itt tart | {count} alkotó még itt tart"
+        },
+        "round": {
+          "count": "{count} kör | {count} kör",
+          "agency": "{n}. ügynökségi kör",
+          "client": "{n}. ügyfélkör",
+          "open": "Nyitott",
+          "closed": "Lezárt",
+          "allClosed": "lezárva | mind lezárva",
+          "nowOpen": "{n}. kör nyitva · {what}",
+          "earlier": "+ {count} korábbi kör | + {count} korábbi kör",
+          "earlierTitle": "Korábbi körök"
+        },
+        "waiting": {
+          "send_to_editor": "az ügyfél módosításai arra várnak, hogy a vágóhoz kerüljenek",
+          "agency_reviews": "az új verzió az ügynökség ellenőrzésére vár",
+          "send_again": "készen áll az ügyfélnek való újraküldésre",
+          "editor_works": "a vágó dolgozik rajta"
+        },
+        "event": {
+          "agency_sent_back": "Az ügynökség visszaküldött {count} hirdetést | Az ügynökség visszaküldött {count} hirdetést",
+          "editor_uploaded": "A vágó új verziókat töltött fel",
+          "agency_approved": "Az ügynökség jóváhagyott {count} hirdetést | Az ügynökség jóváhagyott {count} hirdetést",
+          "agency_sent_again": "Az ügynökség még egyszer visszaküldött {count} hirdetést | Az ügynökség még egyszer visszaküldött {count} hirdetést",
+          "client_reviewed": "{n}. küldés ellenőrizve",
+          "sent_to_editor": "Elküldve a vágónak",
+          "agency_approved_fixes": "Az ügynökség jóváhagyta a javításokat",
+          "sent_again": "Újra elküldve az ügyfélnek"
+        },
+        "todo": {
+          "editor_works": "A vágó új verziót készít",
+          "agency_reviews": "Az ügynökség ellenőrzi az új verziót",
+          "send_again": "Újraküldés az ügyfélnek"
+        },
+        "next": {
+          "label": "Következő:",
+          "also": "Ez is vár:",
+          "staff": "Ezt egy admin vagy menedzser végzi.",
+          "send_to_editor": "az ügyfél {count} hirdetésen kért módosítást. Küldje el a vágónak. | az ügyfél {count} hirdetésen kért módosítást. Küldje el a vágónak.",
+          "review_client_fixes": "{count} hirdetésnek, amelyen az ügyfél módosítást kért, új verziója van. Ellenőrizze. | {count} hirdetésnek, amelyen az ügyfél módosítást kért, új verziója van. Ellenőrizze.",
+          "send_again": "a javítások jóvá vannak hagyva. Küldje el újra a csomagot az ügyfélnek.",
+          "send_to_client": "{count} jóváhagyott hirdetés mehet az ügyfélhez. | {count} jóváhagyott hirdetés mehet az ügyfélhez.",
+          "invite_client": "a jóváhagyott hirdetések mehetnek az ügyfélhez, de a márkánál még senkinek nincs hozzáférése. Hívjon meg valakit.",
+          "review_ads": "{count} hirdetés az ügynökség ellenőrzésére vár. | {count} hirdetés az ügynökség ellenőrzésére vár.",
+          "assign_editor": "{count} vágási feladatnak még nincs vágója. | {count} vágási feladatnak még nincs vágója.",
+          "review_footage": "új nyersanyag vár az ügynökség ellenőrzésére.",
+          "send_brief": "az eligazítás mehet {count} alkotónak. | az eligazítás mehet {count} alkotónak.",
+          "open_scripts": "{count} alkotó forgatókönyvei nincsenek kész. | {count} alkotó forgatókönyvei nincsenek kész.",
+          "open_creators": "fejezze be az alkotók kiválasztását.",
+          "open_strategy": "fejezze be a stratégiát.",
+          "editor_fixes_client": "a vágó {count} hirdetést javít az ügyfélnek. | a vágó {count} hirdetést javít az ügyfélnek.",
+          "client_reviews": "az ügyfél {count} hirdetést ellenőriz. | az ügyfél {count} hirdetést ellenőriz.",
+          "editor_fixes": "a vágó {count} hirdetést javít. | a vágó {count} hirdetést javít.",
+          "editor_makes": "a vágó készíti a hirdetéseket.",
+          "creators_film": "{count} alkotó forgat. | {count} alkotó forgat.",
+          "client_reads_scripts": "az ügyfél {count} forgatókönyvet olvas. | az ügyfél {count} forgatókönyvet olvas.",
+          "all_approved": "A hullám minden hirdetését jóváhagyta az ügyfél.",
+          "all_passed": "A hullám minden hirdetése jóvá van hagyva.",
+          "nothing": "Most semmi sem vár."
+        },
+        "open": {
+          "batch": "Csomag megnyitása",
+          "review": "Ellenőrzés megnyitása",
+          "deliverables": "Leadandók megnyitása",
+          "brand": "Márka megnyitása",
+          "editing": "Vágás megnyitása",
+          "creators": "Alkotók megnyitása",
+          "scripts": "Forgatókönyvek megnyitása",
+          "strategy": "Stratégia megnyitása"
+        }
       }
     }
   },

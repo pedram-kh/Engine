@@ -3889,6 +3889,117 @@
           "internalClosed": "You can write to the editor here while the client's changes wait to be sent.",
           "openReview": "Open the agency review"
         }
+      },
+      "progress": {
+        "title": "Progress",
+        "pageTitle": "{wave} — progress",
+        "sub": "Where this wave is, and whose turn it is.",
+        "back": "Back to the wave",
+        "heading": "Where this wave is",
+        "hint": "Point at an \"i\", or tap it, to see what happened in that round.",
+        "step": {
+          "strategy": "Strategy",
+          "scripts": "Scripts",
+          "filming": "Filming",
+          "footage": "Footage",
+          "editing": "Editing",
+          "agency_review": "Agency review",
+          "client_review": "Client review",
+          "approved": "Approved"
+        },
+        "count": {
+          "parts": "{done} of {total} parts complete",
+          "approved": "{done} of {total} approved",
+          "uploaded": "{done} of {total} creators uploaded",
+          "made": "{done} of {total} ads made",
+          "library": "{done} of {total} ads in the library"
+        },
+        "state": {
+          "done": "done",
+          "now": "where you are now",
+          "going": "in progress",
+          "todo": "not reached yet"
+        },
+        "curves": "inner curves: the agency sent ads back · outer curves: the client asked for changes",
+        "line": {
+          "creators_without_script": "{count} creator has no script yet | {count} creators have no script yet",
+          "refilming": "{count} creator is filming again | {count} creators are filming again",
+          "footage_again": "{count} creator's clips need a second look: the script changed | {count} creators' clips need a second look: the script changed",
+          "ads_back": "{count} ad is back here | {count} ads are back here",
+          "ads_to_make": "{count} new ad to make: the script changed | {count} new ads to make: the script changed",
+          "creators_without_ads": "{count} creator has no ads yet | {count} creators have no ads yet",
+          "hook_words": "{count} ad back in review: the hook words changed | {count} ads back in review: the hook words changed",
+          "with_client": "{count} ad is with the client | {count} ads are with the client",
+          "still_here": "{count} creator still here | {count} creators still here"
+        },
+        "round": {
+          "count": "{count} round | {count} rounds",
+          "agency": "Agency round {n}",
+          "client": "Client round {n}",
+          "open": "Open",
+          "closed": "Closed",
+          "allClosed": "closed | all closed",
+          "nowOpen": "Round {n} open · {what}",
+          "earlier": "+ {count} earlier round | + {count} earlier rounds",
+          "earlierTitle": "Earlier rounds"
+        },
+        "waiting": {
+          "send_to_editor": "the client's changes wait to go to the editor",
+          "agency_reviews": "the new version waits for the agency's review",
+          "send_again": "ready to send to the client again",
+          "editor_works": "the editor is working on it"
+        },
+        "event": {
+          "agency_sent_back": "Agency sent back {count} ad | Agency sent back {count} ads",
+          "editor_uploaded": "Editor uploaded new versions",
+          "agency_approved": "Agency approved {count} ad | Agency approved {count} ads",
+          "agency_sent_again": "Agency sent {count} ad back once more | Agency sent {count} ads back once more",
+          "client_reviewed": "Sending {n} reviewed",
+          "sent_to_editor": "Sent to the editor",
+          "agency_approved_fixes": "Agency approved the fixes",
+          "sent_again": "Sent again to the client"
+        },
+        "todo": {
+          "editor_works": "Editor makes a new version",
+          "agency_reviews": "Agency reviews the new version",
+          "send_again": "Send again to the client"
+        },
+        "next": {
+          "label": "Next:",
+          "also": "Also waiting:",
+          "staff": "An admin or a manager does this.",
+          "send_to_editor": "the client asked for changes on {count} ad. Send it to the editor. | the client asked for changes on {count} ads. Send them to the editor.",
+          "review_client_fixes": "{count} ad the client wanted changed has a new version. Review it. | {count} ads the client wanted changed have new versions. Review them.",
+          "send_again": "the fixes are approved. Send the batch to the client again.",
+          "send_to_client": "{count} approved ad can go to the client. | {count} approved ads can go to the client.",
+          "invite_client": "the approved ads can go to the client, but nobody at the brand has access yet. Invite someone.",
+          "review_ads": "{count} ad is waiting for the agency's review. | {count} ads are waiting for the agency's review.",
+          "assign_editor": "{count} editing job has no editor yet. | {count} editing jobs have no editor yet.",
+          "review_footage": "new footage is waiting for the agency's review.",
+          "send_brief": "the brief can go to {count} creator. | the brief can go to {count} creators.",
+          "open_scripts": "the scripts of {count} creator are not finished. | the scripts of {count} creators are not finished.",
+          "open_creators": "finish choosing the creators.",
+          "open_strategy": "finish the strategy.",
+          "editor_fixes_client": "the editor is fixing {count} ad for the client. | the editor is fixing {count} ads for the client.",
+          "client_reviews": "the client is reviewing {count} ad. | the client is reviewing {count} ads.",
+          "editor_fixes": "the editor is fixing {count} ad. | the editor is fixing {count} ads.",
+          "editor_makes": "the editor is making the ads.",
+          "creators_film": "{count} creator is filming. | {count} creators are filming.",
+          "client_reads_scripts": "the client is reading {count} script. | the client is reading {count} scripts.",
+          "all_approved": "Every ad of this wave is approved by the client.",
+          "all_passed": "Every ad of this wave is approved.",
+          "nothing": "Nothing is waiting right now."
+        },
+        "open": {
+          "batch": "Open the batch",
+          "review": "Open the review",
+          "deliverables": "Open the deliverables",
+          "brand": "Open the brand",
+          "editing": "Open editing",
+          "creators": "Open the creators",
+          "scripts": "Open the scripts",
+          "strategy": "Open the strategy"
+        }
       }
     }
   },

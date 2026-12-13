@@ -3889,6 +3889,117 @@
           "internalClosed": "Ni kan skriva till klipparen här medan kundens ändringar väntar på att skickas.",
           "openReview": "Öppna byråns granskning"
         }
+      },
+      "progress": {
+        "title": "Förlopp",
+        "pageTitle": "{wave} — förlopp",
+        "sub": "Var den här vågen är och vems tur det är.",
+        "back": "Tillbaka till vågen",
+        "heading": "Var den här vågen är",
+        "hint": "Peka på ett \"i\", eller tryck på det, för att se vad som hände i den rundan.",
+        "step": {
+          "strategy": "Strategi",
+          "scripts": "Manus",
+          "filming": "Filmning",
+          "footage": "Råmaterial",
+          "editing": "Redigering",
+          "agency_review": "Byråns granskning",
+          "client_review": "Kundens granskning",
+          "approved": "Godkänt"
+        },
+        "count": {
+          "parts": "{done} av {total} delar klara",
+          "approved": "{done} av {total} godkända",
+          "uploaded": "{done} av {total} creators har laddat upp",
+          "made": "{done} av {total} annonser gjorda",
+          "library": "{done} av {total} annonser i biblioteket"
+        },
+        "state": {
+          "done": "klart",
+          "now": "här är ni nu",
+          "going": "pågår",
+          "todo": "inte nått än"
+        },
+        "curves": "inre bågar: byrån skickade tillbaka annonser · yttre bågar: kunden bad om ändringar",
+        "line": {
+          "creators_without_script": "{count} creator har inget manus än | {count} creators har inget manus än",
+          "refilming": "{count} creator filmar igen | {count} creators filmar igen",
+          "footage_again": "Klippen från {count} creator behöver ses igen: manuset ändrades | Klippen från {count} creators behöver ses igen: manuset ändrades",
+          "ads_back": "{count} annons är tillbaka här | {count} annonser är tillbaka här",
+          "ads_to_make": "{count} ny annons att göra: manuset ändrades | {count} nya annonser att göra: manuset ändrades",
+          "creators_without_ads": "{count} creator har inga annonser än | {count} creators har inga annonser än",
+          "hook_words": "{count} annons tillbaka i granskning: hookens text ändrades | {count} annonser tillbaka i granskning: hookens text ändrades",
+          "with_client": "{count} annons är hos kunden | {count} annonser är hos kunden",
+          "still_here": "{count} creator är kvar här | {count} creators är kvar här"
+        },
+        "round": {
+          "count": "{count} runda | {count} rundor",
+          "agency": "Byrårunda {n}",
+          "client": "Kundrunda {n}",
+          "open": "Öppen",
+          "closed": "Stängd",
+          "allClosed": "stängd | alla stängda",
+          "nowOpen": "Runda {n} öppen · {what}",
+          "earlier": "+ {count} tidigare runda | + {count} tidigare rundor",
+          "earlierTitle": "Tidigare rundor"
+        },
+        "waiting": {
+          "send_to_editor": "kundens ändringar väntar på att skickas till klipparen",
+          "agency_reviews": "den nya versionen väntar på byråns granskning",
+          "send_again": "redo att skickas till kunden igen",
+          "editor_works": "klipparen arbetar med det"
+        },
+        "event": {
+          "agency_sent_back": "Byrån skickade tillbaka {count} annons | Byrån skickade tillbaka {count} annonser",
+          "editor_uploaded": "Klipparen laddade upp nya versioner",
+          "agency_approved": "Byrån godkände {count} annons | Byrån godkände {count} annonser",
+          "agency_sent_again": "Byrån skickade tillbaka {count} annons en gång till | Byrån skickade tillbaka {count} annonser en gång till",
+          "client_reviewed": "Utskick {n} granskat",
+          "sent_to_editor": "Skickat till klipparen",
+          "agency_approved_fixes": "Byrån godkände ändringarna",
+          "sent_again": "Skickat till kunden igen"
+        },
+        "todo": {
+          "editor_works": "Klipparen gör en ny version",
+          "agency_reviews": "Byrån granskar den nya versionen",
+          "send_again": "Skicka till kunden igen"
+        },
+        "next": {
+          "label": "Nästa:",
+          "also": "Väntar också:",
+          "staff": "Det gör en admin eller manager.",
+          "send_to_editor": "kunden bad om ändringar i {count} annons. Skicka den till klipparen. | kunden bad om ändringar i {count} annonser. Skicka dem till klipparen.",
+          "review_client_fixes": "{count} annons som kunden ville ändra har en ny version. Granska den. | {count} annonser som kunden ville ändra har nya versioner. Granska dem.",
+          "send_again": "ändringarna är godkända. Skicka paketet till kunden igen.",
+          "send_to_client": "{count} godkänd annons kan skickas till kunden. | {count} godkända annonser kan skickas till kunden.",
+          "invite_client": "de godkända annonserna kan skickas till kunden, men ingen hos varumärket har tillgång än. Bjud in någon.",
+          "review_ads": "{count} annons väntar på byråns granskning. | {count} annonser väntar på byråns granskning.",
+          "assign_editor": "{count} redigeringsjobb har ingen klippare än. | {count} redigeringsjobb har ingen klippare än.",
+          "review_footage": "nytt råmaterial väntar på byråns granskning.",
+          "send_brief": "briefen kan skickas till {count} creator. | briefen kan skickas till {count} creators.",
+          "open_scripts": "manusen för {count} creator är inte klara. | manusen för {count} creators är inte klara.",
+          "open_creators": "gör klart valet av creators.",
+          "open_strategy": "gör klart strategin.",
+          "editor_fixes_client": "klipparen rättar {count} annons åt kunden. | klipparen rättar {count} annonser åt kunden.",
+          "client_reviews": "kunden granskar {count} annons. | kunden granskar {count} annonser.",
+          "editor_fixes": "klipparen rättar {count} annons. | klipparen rättar {count} annonser.",
+          "editor_makes": "klipparen gör annonserna.",
+          "creators_film": "{count} creator filmar. | {count} creators filmar.",
+          "client_reads_scripts": "kunden läser {count} manus. | kunden läser {count} manus.",
+          "all_approved": "Alla annonser i den här vågen är godkända av kunden.",
+          "all_passed": "Alla annonser i den här vågen är godkända.",
+          "nothing": "Inget väntar just nu."
+        },
+        "open": {
+          "batch": "Öppna paketet",
+          "review": "Öppna granskningen",
+          "deliverables": "Öppna leveranserna",
+          "brand": "Öppna varumärket",
+          "editing": "Öppna redigering",
+          "creators": "Öppna creators",
+          "scripts": "Öppna manusen",
+          "strategy": "Öppna strategin"
+        }
       }
     }
   },

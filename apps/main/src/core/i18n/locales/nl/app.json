@@ -3889,6 +3889,117 @@
           "internalClosed": "Je kunt hier aan de editor schrijven zolang de wijzigingen van de klant wachten op versturen.",
           "openReview": "Open de beoordeling van het bureau"
         }
+      },
+      "progress": {
+        "title": "Voortgang",
+        "pageTitle": "{wave} — voortgang",
+        "sub": "Waar deze golf staat en wie er aan zet is.",
+        "back": "Terug naar de golf",
+        "heading": "Waar deze golf staat",
+        "hint": "Wijs een \"i\" aan, of tik erop, om te zien wat er in die ronde is gebeurd.",
+        "step": {
+          "strategy": "Strategie",
+          "scripts": "Scripts",
+          "filming": "Filmen",
+          "footage": "Beeldmateriaal",
+          "editing": "Bewerking",
+          "agency_review": "Beoordeling door het bureau",
+          "client_review": "Beoordeling door de klant",
+          "approved": "Goedgekeurd"
+        },
+        "count": {
+          "parts": "{done} van {total} onderdelen klaar",
+          "approved": "{done} van {total} goedgekeurd",
+          "uploaded": "{done} van {total} creators hebben geüpload",
+          "made": "{done} van {total} ads gemaakt",
+          "library": "{done} van {total} ads in de bibliotheek"
+        },
+        "state": {
+          "done": "klaar",
+          "now": "hier ben je nu",
+          "going": "bezig",
+          "todo": "nog niet bereikt"
+        },
+        "curves": "binnenste bogen: het bureau stuurde ads terug · buitenste bogen: de klant vroeg om wijzigingen",
+        "line": {
+          "creators_without_script": "{count} creator heeft nog geen script | {count} creators hebben nog geen script",
+          "refilming": "{count} creator filmt opnieuw | {count} creators filmen opnieuw",
+          "footage_again": "De clips van {count} creator moeten opnieuw bekeken worden: het script is gewijzigd | De clips van {count} creators moeten opnieuw bekeken worden: het script is gewijzigd",
+          "ads_back": "{count} ad is hier terug | {count} ads zijn hier terug",
+          "ads_to_make": "{count} nieuwe ad te maken: het script is gewijzigd | {count} nieuwe ads te maken: het script is gewijzigd",
+          "creators_without_ads": "{count} creator heeft nog geen ads | {count} creators hebben nog geen ads",
+          "hook_words": "{count} ad terug in beoordeling: de hooktekst is gewijzigd | {count} ads terug in beoordeling: de hooktekst is gewijzigd",
+          "with_client": "{count} ad is bij de klant | {count} ads zijn bij de klant",
+          "still_here": "{count} creator nog hier | {count} creators nog hier"
+        },
+        "round": {
+          "count": "{count} ronde | {count} rondes",
+          "agency": "Bureauronde {n}",
+          "client": "Klantronde {n}",
+          "open": "Open",
+          "closed": "Gesloten",
+          "allClosed": "gesloten | allemaal gesloten",
+          "nowOpen": "Ronde {n} open · {what}",
+          "earlier": "+ {count} eerdere ronde | + {count} eerdere rondes",
+          "earlierTitle": "Eerdere rondes"
+        },
+        "waiting": {
+          "send_to_editor": "de wijzigingen van de klant moeten nog naar de editor",
+          "agency_reviews": "de nieuwe versie wacht op de beoordeling van het bureau",
+          "send_again": "klaar om opnieuw naar de klant te sturen",
+          "editor_works": "de editor is ermee bezig"
+        },
+        "event": {
+          "agency_sent_back": "Bureau stuurde {count} ad terug | Bureau stuurde {count} ads terug",
+          "editor_uploaded": "Editor uploadde nieuwe versies",
+          "agency_approved": "Bureau keurde {count} ad goed | Bureau keurde {count} ads goed",
+          "agency_sent_again": "Bureau stuurde {count} ad nog eens terug | Bureau stuurde {count} ads nog eens terug",
+          "client_reviewed": "Zending {n} beoordeeld",
+          "sent_to_editor": "Naar de editor gestuurd",
+          "agency_approved_fixes": "Bureau keurde de aanpassingen goed",
+          "sent_again": "Opnieuw naar de klant gestuurd"
+        },
+        "todo": {
+          "editor_works": "Editor maakt een nieuwe versie",
+          "agency_reviews": "Bureau beoordeelt de nieuwe versie",
+          "send_again": "Opnieuw naar de klant sturen"
+        },
+        "next": {
+          "label": "Volgende stap:",
+          "also": "Wacht ook:",
+          "staff": "Dit doet een admin of manager.",
+          "send_to_editor": "de klant vroeg om wijzigingen aan {count} ad. Stuur die naar de editor. | de klant vroeg om wijzigingen aan {count} ads. Stuur ze naar de editor.",
+          "review_client_fixes": "{count} ad met klantwijzigingen heeft een nieuwe versie. Beoordeel die. | {count} ads met klantwijzigingen hebben nieuwe versies. Beoordeel ze.",
+          "send_again": "de aanpassingen zijn goedgekeurd. Stuur de batch opnieuw naar de klant.",
+          "send_to_client": "{count} goedgekeurde ad kan naar de klant. | {count} goedgekeurde ads kunnen naar de klant.",
+          "invite_client": "de goedgekeurde ads kunnen naar de klant, maar niemand bij het merk heeft al toegang. Nodig iemand uit.",
+          "review_ads": "{count} ad wacht op de beoordeling van het bureau. | {count} ads wachten op de beoordeling van het bureau.",
+          "assign_editor": "{count} bewerkingsopdracht heeft nog geen editor. | {count} bewerkingsopdrachten hebben nog geen editor.",
+          "review_footage": "nieuw beeldmateriaal wacht op de beoordeling van het bureau.",
+          "send_brief": "de briefing kan naar {count} creator. | de briefing kan naar {count} creators.",
+          "open_scripts": "de scripts van {count} creator zijn niet klaar. | de scripts van {count} creators zijn niet klaar.",
+          "open_creators": "rond de keuze van de creators af.",
+          "open_strategy": "rond de strategie af.",
+          "editor_fixes_client": "de editor past {count} ad aan voor de klant. | de editor past {count} ads aan voor de klant.",
+          "client_reviews": "de klant beoordeelt {count} ad. | de klant beoordeelt {count} ads.",
+          "editor_fixes": "de editor past {count} ad aan. | de editor past {count} ads aan.",
+          "editor_makes": "de editor maakt de ads.",
+          "creators_film": "{count} creator is aan het filmen. | {count} creators zijn aan het filmen.",
+          "client_reads_scripts": "de klant leest {count} script. | de klant leest {count} scripts.",
+          "all_approved": "Elke ad van deze golf is goedgekeurd door de klant.",
+          "all_passed": "Elke ad van deze golf is goedgekeurd.",
+          "nothing": "Er wacht nu niets."
+        },
+        "open": {
+          "batch": "Batch openen",
+          "review": "Beoordeling openen",
+          "deliverables": "Oplevering openen",
+          "brand": "Merk openen",
+          "editing": "Bewerking openen",
+          "creators": "Creators openen",
+          "scripts": "Scripts openen",
+          "strategy": "Strategie openen"
+        }
       }
     }
   },

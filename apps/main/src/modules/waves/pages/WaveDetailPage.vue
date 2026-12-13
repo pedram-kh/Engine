@@ -43,9 +43,31 @@ const creatorsOn = computed(
   () => strategyOn.value && authStore.user?.attributes.features?.creators_scripts === true,
 )
 const strategyEntry = computed(() => (strategyOn.value ? ['strategy'] : []))
-// PL-7.1 (R4): the Editing tab's entry, a zero-or-one list for the same reason: with `features.editing` off nothing is added.
-const editingEntry = computed(() =>
-  authStore.user?.attributes.features?.editing === true ? ['editing'] : [],
+// PL-7.1 (R4): the Editing tab's entry; PL-8X (rulings R5, R7): Deliverables and Progress beside it, under the same flag. One list that
+// is empty while `features.editing` is off, for the same reason: nothing is added, not even an empty comment.
+const editingEntries = computed(() =>
+  authStore.user?.attributes.features?.editing === true
+    ? [
+        {
+          page: 'waves.editing',
+          icon: 'mdi-movie-open-edit-outline',
+          label: t('app.editing.agency.title'),
+          test: 'wave-editing-btn',
+        },
+        {
+          page: 'waves.deliverables',
+          icon: 'mdi-filmstrip-box-multiple',
+          label: t('app.editing.deliverables.title'),
+          test: 'wave-deliverables-btn',
+        },
+        {
+          page: 'waves.progress',
+          icon: 'mdi-timeline-check-outline',
+          label: t('app.editing.progress.title'),
+          test: 'wave-progress-btn',
+        },
+      ]
+    : [],
 )
 // PL-3.3: "Copied from <wave>", zero-or-one list (not a `v-if`) so a wave that was not copied, or strategy off, adds no node.
 const copiedFromItems = computed(() =>
@@ -140,14 +162,14 @@ onMounted(async () => {
           {{ t('app.strategy.entry') }}
         </v-btn>
         <v-btn
-          v-for="entry in editingEntry"
-          :key="entry"
+          v-for="entry in editingEntries"
+          :key="entry.page"
           variant="outlined"
-          prepend-icon="mdi-movie-open-edit-outline"
-          :to="{ name: 'waves.editing', params: { ulid: brandUlid, waveUlid: waveUlid } }"
-          data-test="wave-editing-btn"
+          :prepend-icon="entry.icon"
+          :to="{ name: entry.page, params: { ulid: brandUlid, waveUlid: waveUlid } }"
+          :data-test="entry.test"
         >
-          {{ t('app.editing.agency.title') }}
+          {{ entry.label }}
         </v-btn>
         <v-btn
           v-if="canManage"

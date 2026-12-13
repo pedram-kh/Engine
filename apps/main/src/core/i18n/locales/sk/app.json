@@ -3889,6 +3889,117 @@
           "internalClosed": "Strihačovi sem môžete písať, kým zmeny klienta čakajú na odoslanie.",
           "openReview": "Otvoriť kontrolu agentúry"
         }
+      },
+      "progress": {
+        "title": "Priebeh",
+        "pageTitle": "{wave} — priebeh",
+        "sub": "Kde táto vlna je a kto je na rade.",
+        "back": "Späť na vlnu",
+        "heading": "Kde táto vlna je",
+        "hint": "Ukážte na „i“ alebo naň ťuknite a uvidíte, čo sa v tom kole stalo.",
+        "step": {
+          "strategy": "Stratégia",
+          "scripts": "Skripty",
+          "filming": "Natáčanie",
+          "footage": "Natočený materiál",
+          "editing": "Strih",
+          "agency_review": "Kontrola agentúrou",
+          "client_review": "Kontrola klientom",
+          "approved": "Schválené"
+        },
+        "count": {
+          "parts": "Hotové časti: {done} z {total}",
+          "approved": "Schválené: {done} z {total}",
+          "uploaded": "Nahrali tvorcovia: {done} z {total}",
+          "made": "Vytvorené reklamy: {done} z {total}",
+          "library": "Reklamy v knižnici: {done} z {total}"
+        },
+        "state": {
+          "done": "hotovo",
+          "now": "kde ste teraz",
+          "going": "prebieha",
+          "todo": "ešte nedosiahnuté"
+        },
+        "curves": "vnútorné oblúky: agentúra vrátila reklamy · vonkajšie oblúky: klient požiadal o zmeny",
+        "line": {
+          "creators_without_script": "Tvorcovia zatiaľ bez skriptu: {count} | Tvorcovia zatiaľ bez skriptu: {count}",
+          "refilming": "Tvorcovia, ktorí natáčajú znova: {count} | Tvorcovia, ktorí natáčajú znova: {count}",
+          "footage_again": "Klipy na novú kontrolu, lebo sa zmenil skript (tvorcovia): {count} | Klipy na novú kontrolu, lebo sa zmenil skript (tvorcovia): {count}",
+          "ads_back": "Reklamy vrátené sem: {count} | Reklamy vrátené sem: {count}",
+          "ads_to_make": "Nové reklamy na vytvorenie, lebo sa zmenil skript: {count} | Nové reklamy na vytvorenie, lebo sa zmenil skript: {count}",
+          "creators_without_ads": "Tvorcovia zatiaľ bez reklám: {count} | Tvorcovia zatiaľ bez reklám: {count}",
+          "hook_words": "Reklamy znova v kontrole, lebo sa zmenil text hooku: {count} | Reklamy znova v kontrole, lebo sa zmenil text hooku: {count}",
+          "with_client": "Reklamy u klienta: {count} | Reklamy u klienta: {count}",
+          "still_here": "Tvorcovia, ktorí sú ešte tu: {count} | Tvorcovia, ktorí sú ešte tu: {count}"
+        },
+        "round": {
+          "count": "Kolá: {count} | Kolá: {count}",
+          "agency": "Kolo agentúry {n}",
+          "client": "Kolo klienta {n}",
+          "open": "Otvorené",
+          "closed": "Uzavreté",
+          "allClosed": "uzavreté | všetko uzavreté",
+          "nowOpen": "Kolo {n} otvorené · {what}",
+          "earlier": "+ skoršie kolá: {count} | + skoršie kolá: {count}",
+          "earlierTitle": "Skoršie kolá"
+        },
+        "waiting": {
+          "send_to_editor": "zmeny klienta čakajú na odoslanie strihačovi",
+          "agency_reviews": "nová verzia čaká na kontrolu agentúry",
+          "send_again": "pripravené na opätovné odoslanie klientovi",
+          "editor_works": "strihač na tom pracuje"
+        },
+        "event": {
+          "agency_sent_back": "Agentúra vrátila reklamy: {count} | Agentúra vrátila reklamy: {count}",
+          "editor_uploaded": "Strihač nahral nové verzie",
+          "agency_approved": "Agentúra schválila reklamy: {count} | Agentúra schválila reklamy: {count}",
+          "agency_sent_again": "Agentúra znova vrátila reklamy: {count} | Agentúra znova vrátila reklamy: {count}",
+          "client_reviewed": "Odoslanie {n} skontrolované",
+          "sent_to_editor": "Odoslané strihačovi",
+          "agency_approved_fixes": "Agentúra schválila opravy",
+          "sent_again": "Znova odoslané klientovi"
+        },
+        "todo": {
+          "editor_works": "Strihač vytvorí novú verziu",
+          "agency_reviews": "Agentúra skontroluje novú verziu",
+          "send_again": "Znova odoslať klientovi"
+        },
+        "next": {
+          "label": "Ďalší krok:",
+          "also": "Čaká aj:",
+          "staff": "Toto robí admin alebo manažér.",
+          "send_to_editor": "klient požiadal o zmeny. Odošlite reklamy strihačovi: {count}. | klient požiadal o zmeny. Odošlite reklamy strihačovi: {count}.",
+          "review_client_fixes": "reklamy so zmenami pre klienta majú novú verziu. Na kontrolu: {count}. | reklamy so zmenami pre klienta majú novú verziu. Na kontrolu: {count}.",
+          "send_again": "opravy sú schválené. Odošlite dávku znova klientovi.",
+          "send_to_client": "schválené reklamy môžu ísť klientovi: {count}. | schválené reklamy môžu ísť klientovi: {count}.",
+          "invite_client": "schválené reklamy môžu ísť klientovi, ale nikto zo značky zatiaľ nemá prístup. Niekoho pozvite.",
+          "review_ads": "reklamy čakajúce na kontrolu agentúry: {count}. | reklamy čakajúce na kontrolu agentúry: {count}.",
+          "assign_editor": "strihové úlohy zatiaľ bez strihača: {count}. | strihové úlohy zatiaľ bez strihača: {count}.",
+          "review_footage": "nový natočený materiál čaká na kontrolu agentúry.",
+          "send_brief": "tvorcovia, ktorým možno poslať brief: {count}. | tvorcovia, ktorým možno poslať brief: {count}.",
+          "open_scripts": "tvorcovia s nedokončenými skriptmi: {count}. | tvorcovia s nedokončenými skriptmi: {count}.",
+          "open_creators": "dokončite výber tvorcov.",
+          "open_strategy": "dokončite stratégiu.",
+          "editor_fixes_client": "strihač opravuje reklamy pre klienta: {count}. | strihač opravuje reklamy pre klienta: {count}.",
+          "client_reviews": "klient kontroluje reklamy: {count}. | klient kontroluje reklamy: {count}.",
+          "editor_fixes": "strihač opravuje reklamy: {count}. | strihač opravuje reklamy: {count}.",
+          "editor_makes": "strihač vytvára reklamy.",
+          "creators_film": "tvorcovia, ktorí natáčajú: {count}. | tvorcovia, ktorí natáčajú: {count}.",
+          "client_reads_scripts": "klient číta skripty: {count}. | klient číta skripty: {count}.",
+          "all_approved": "Klient schválil všetky reklamy tejto vlny.",
+          "all_passed": "Všetky reklamy tejto vlny sú schválené.",
+          "nothing": "Práve teraz nič nečaká."
+        },
+        "open": {
+          "batch": "Otvoriť dávku",
+          "review": "Otvoriť kontrolu",
+          "deliverables": "Otvoriť výstupy",
+          "brand": "Otvoriť značku",
+          "editing": "Otvoriť strih",
+          "creators": "Otvoriť tvorcov",
+          "scripts": "Otvoriť skripty",
+          "strategy": "Otvoriť stratégiu"
+        }
       }
     }
   },

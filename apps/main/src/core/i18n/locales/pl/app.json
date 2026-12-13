@@ -3889,6 +3889,117 @@
           "internalClosed": "Możesz tu pisać do montażysty, dopóki zmiany klienta czekają na wysłanie.",
           "openReview": "Otwórz sprawdzenie agencji"
         }
+      },
+      "progress": {
+        "title": "Postęp",
+        "pageTitle": "{wave} — postęp",
+        "sub": "Na jakim etapie jest ta fala i czyj jest ruch.",
+        "back": "Wróć do fali",
+        "heading": "Na jakim etapie jest ta fala",
+        "hint": "Wskaż „i” lub dotknij go, aby zobaczyć, co wydarzyło się w tej rundzie.",
+        "step": {
+          "strategy": "Strategia",
+          "scripts": "Skrypty",
+          "filming": "Nagrywanie",
+          "footage": "Materiał filmowy",
+          "editing": "Montaż",
+          "agency_review": "Sprawdzenie przez agencję",
+          "client_review": "Sprawdzenie przez klienta",
+          "approved": "Zatwierdzone"
+        },
+        "count": {
+          "parts": "Gotowe części: {done} z {total}",
+          "approved": "Zatwierdzone: {done} z {total}",
+          "uploaded": "Przesłali twórcy: {done} z {total}",
+          "made": "Gotowe reklamy: {done} z {total}",
+          "library": "Reklamy w bibliotece: {done} z {total}"
+        },
+        "state": {
+          "done": "gotowe",
+          "now": "tu jesteście teraz",
+          "going": "w toku",
+          "todo": "jeszcze nie osiągnięto"
+        },
+        "curves": "łuki wewnętrzne: agencja odesłała reklamy · łuki zewnętrzne: klient poprosił o zmiany",
+        "line": {
+          "creators_without_script": "Twórcy jeszcze bez skryptu: {count} | Twórcy jeszcze bez skryptu: {count}",
+          "refilming": "Twórcy nagrywający ponownie: {count} | Twórcy nagrywający ponownie: {count}",
+          "footage_again": "Klipy do ponownego sprawdzenia, bo skrypt się zmienił (twórcy): {count} | Klipy do ponownego sprawdzenia, bo skrypt się zmienił (twórcy): {count}",
+          "ads_back": "Reklamy, które tu wróciły: {count} | Reklamy, które tu wróciły: {count}",
+          "ads_to_make": "Nowe reklamy do zrobienia, bo skrypt się zmienił: {count} | Nowe reklamy do zrobienia, bo skrypt się zmienił: {count}",
+          "creators_without_ads": "Twórcy jeszcze bez reklam: {count} | Twórcy jeszcze bez reklam: {count}",
+          "hook_words": "Reklamy znów do sprawdzenia, bo zmienił się tekst hooka: {count} | Reklamy znów do sprawdzenia, bo zmienił się tekst hooka: {count}",
+          "with_client": "Reklamy u klienta: {count} | Reklamy u klienta: {count}",
+          "still_here": "Twórcy, którzy są jeszcze tutaj: {count} | Twórcy, którzy są jeszcze tutaj: {count}"
+        },
+        "round": {
+          "count": "Rundy: {count} | Rundy: {count}",
+          "agency": "Runda agencji {n}",
+          "client": "Runda klienta {n}",
+          "open": "Otwarta",
+          "closed": "Zamknięta",
+          "allClosed": "zamknięta | wszystkie zamknięte",
+          "nowOpen": "Runda {n} otwarta · {what}",
+          "earlier": "+ wcześniejsze rundy: {count} | + wcześniejsze rundy: {count}",
+          "earlierTitle": "Wcześniejsze rundy"
+        },
+        "waiting": {
+          "send_to_editor": "zmiany klienta czekają na wysłanie do montażysty",
+          "agency_reviews": "nowa wersja czeka na sprawdzenie przez agencję",
+          "send_again": "gotowe do ponownego wysłania do klienta",
+          "editor_works": "montażysta nad tym pracuje"
+        },
+        "event": {
+          "agency_sent_back": "Agencja odesłała reklamy: {count} | Agencja odesłała reklamy: {count}",
+          "editor_uploaded": "Montażysta przesłał nowe wersje",
+          "agency_approved": "Agencja zatwierdziła reklamy: {count} | Agencja zatwierdziła reklamy: {count}",
+          "agency_sent_again": "Agencja jeszcze raz odesłała reklamy: {count} | Agencja jeszcze raz odesłała reklamy: {count}",
+          "client_reviewed": "Wysyłka {n} sprawdzona",
+          "sent_to_editor": "Wysłano do montażysty",
+          "agency_approved_fixes": "Agencja zatwierdziła poprawki",
+          "sent_again": "Wysłano ponownie do klienta"
+        },
+        "todo": {
+          "editor_works": "Montażysta robi nową wersję",
+          "agency_reviews": "Agencja sprawdza nową wersję",
+          "send_again": "Wyślij ponownie do klienta"
+        },
+        "next": {
+          "label": "Następny krok:",
+          "also": "Czeka też:",
+          "staff": "To robi admin lub manager.",
+          "send_to_editor": "klient poprosił o zmiany. Wyślij reklamy do montażysty: {count}. | klient poprosił o zmiany. Wyślij reklamy do montażysty: {count}.",
+          "review_client_fixes": "reklamy ze zmianami dla klienta mają nową wersję. Do sprawdzenia: {count}. | reklamy ze zmianami dla klienta mają nową wersję. Do sprawdzenia: {count}.",
+          "send_again": "poprawki są zatwierdzone. Wyślij paczkę ponownie do klienta.",
+          "send_to_client": "zatwierdzone reklamy mogą trafić do klienta: {count}. | zatwierdzone reklamy mogą trafić do klienta: {count}.",
+          "invite_client": "zatwierdzone reklamy mogą trafić do klienta, ale nikt z marki nie ma jeszcze dostępu. Zaproś kogoś.",
+          "review_ads": "reklamy czekające na sprawdzenie przez agencję: {count}. | reklamy czekające na sprawdzenie przez agencję: {count}.",
+          "assign_editor": "zadania montażowe jeszcze bez montażysty: {count}. | zadania montażowe jeszcze bez montażysty: {count}.",
+          "review_footage": "nowy materiał filmowy czeka na sprawdzenie przez agencję.",
+          "send_brief": "twórcy, do których można wysłać brief: {count}. | twórcy, do których można wysłać brief: {count}.",
+          "open_scripts": "twórcy z niedokończonymi skryptami: {count}. | twórcy z niedokończonymi skryptami: {count}.",
+          "open_creators": "dokończ wybór twórców.",
+          "open_strategy": "dokończ strategię.",
+          "editor_fixes_client": "montażysta poprawia reklamy dla klienta: {count}. | montażysta poprawia reklamy dla klienta: {count}.",
+          "client_reviews": "klient sprawdza reklamy: {count}. | klient sprawdza reklamy: {count}.",
+          "editor_fixes": "montażysta poprawia reklamy: {count}. | montażysta poprawia reklamy: {count}.",
+          "editor_makes": "montażysta robi reklamy.",
+          "creators_film": "twórcy, którzy nagrywają: {count}. | twórcy, którzy nagrywają: {count}.",
+          "client_reads_scripts": "klient czyta skrypty: {count}. | klient czyta skrypty: {count}.",
+          "all_approved": "Klient zatwierdził wszystkie reklamy tej fali.",
+          "all_passed": "Wszystkie reklamy tej fali są zatwierdzone.",
+          "nothing": "W tej chwili nic nie czeka."
+        },
+        "open": {
+          "batch": "Otwórz paczkę",
+          "review": "Otwórz sprawdzanie",
+          "deliverables": "Otwórz materiały do oddania",
+          "brand": "Otwórz markę",
+          "editing": "Otwórz montaż",
+          "creators": "Otwórz twórców",
+          "scripts": "Otwórz skrypty",
+          "strategy": "Otwórz strategię"
+        }
       }
     }
   },

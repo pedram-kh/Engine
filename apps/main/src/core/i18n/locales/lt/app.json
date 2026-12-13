@@ -3889,6 +3889,117 @@
           "internalClosed": "Čia galite rašyti montuotojui, kol kliento pakeitimai laukia išsiuntimo.",
           "openReview": "Atidaryti agentūros peržiūrą"
         }
+      },
+      "progress": {
+        "title": "Eiga",
+        "pageTitle": "{wave} — eiga",
+        "sub": "Kur yra ši banga ir kieno eilė.",
+        "back": "Atgal į bangą",
+        "heading": "Kur yra ši banga",
+        "hint": "Užveskite ant „i“ arba bakstelėkite, kad pamatytumėte, kas įvyko tame rate.",
+        "step": {
+          "strategy": "Strategija",
+          "scripts": "Scenarijai",
+          "filming": "Filmavimas",
+          "footage": "Nufilmuota medžiaga",
+          "editing": "Montavimas",
+          "agency_review": "Agentūros peržiūra",
+          "client_review": "Kliento peržiūra",
+          "approved": "Patvirtinta"
+        },
+        "count": {
+          "parts": "Baigtos dalys: {done} iš {total}",
+          "approved": "Patvirtinta: {done} iš {total}",
+          "uploaded": "Įkėlę kūrėjai: {done} iš {total}",
+          "made": "Sukurtos reklamos: {done} iš {total}",
+          "library": "Reklamos bibliotekoje: {done} iš {total}"
+        },
+        "state": {
+          "done": "atlikta",
+          "now": "čia esate dabar",
+          "going": "vyksta",
+          "todo": "dar nepasiekta"
+        },
+        "curves": "vidiniai lankai: agentūra grąžino reklamas · išoriniai lankai: klientas paprašė pakeitimų",
+        "line": {
+          "creators_without_script": "Kūrėjai dar be scenarijaus: {count} | Kūrėjai dar be scenarijaus: {count}",
+          "refilming": "Iš naujo filmuojantys kūrėjai: {count} | Iš naujo filmuojantys kūrėjai: {count}",
+          "footage_again": "Klipus reikia peržiūrėti dar kartą, nes pasikeitė scenarijus (kūrėjai): {count} | Klipus reikia peržiūrėti dar kartą, nes pasikeitė scenarijus (kūrėjai): {count}",
+          "ads_back": "Čia grįžusios reklamos: {count} | Čia grįžusios reklamos: {count}",
+          "ads_to_make": "Naujos kurtinos reklamos, nes pasikeitė scenarijus: {count} | Naujos kurtinos reklamos, nes pasikeitė scenarijus: {count}",
+          "creators_without_ads": "Kūrėjai dar be reklamų: {count} | Kūrėjai dar be reklamų: {count}",
+          "hook_words": "Vėl peržiūrimos reklamos, nes pasikeitė hook tekstas: {count} | Vėl peržiūrimos reklamos, nes pasikeitė hook tekstas: {count}",
+          "with_client": "Reklamos pas klientą: {count} | Reklamos pas klientą: {count}",
+          "still_here": "Dar čia esantys kūrėjai: {count} | Dar čia esantys kūrėjai: {count}"
+        },
+        "round": {
+          "count": "Ratai: {count} | Ratai: {count}",
+          "agency": "Agentūros ratas {n}",
+          "client": "Kliento ratas {n}",
+          "open": "Atviras",
+          "closed": "Uždarytas",
+          "allClosed": "uždarytas | visi uždaryti",
+          "nowOpen": "Ratas {n} atviras · {what}",
+          "earlier": "+ ankstesni ratai: {count} | + ankstesni ratai: {count}",
+          "earlierTitle": "Ankstesni ratai"
+        },
+        "waiting": {
+          "send_to_editor": "kliento pakeitimai laukia, kol bus išsiųsti montuotojui",
+          "agency_reviews": "nauja versija laukia agentūros peržiūros",
+          "send_again": "paruošta dar kartą siųsti klientui",
+          "editor_works": "montuotojas su tuo dirba"
+        },
+        "event": {
+          "agency_sent_back": "Agentūra grąžino reklamas: {count} | Agentūra grąžino reklamas: {count}",
+          "editor_uploaded": "Montuotojas įkėlė naujas versijas",
+          "agency_approved": "Agentūra patvirtino reklamas: {count} | Agentūra patvirtino reklamas: {count}",
+          "agency_sent_again": "Agentūra dar kartą grąžino reklamas: {count} | Agentūra dar kartą grąžino reklamas: {count}",
+          "client_reviewed": "Siunta {n} peržiūrėta",
+          "sent_to_editor": "Išsiųsta montuotojui",
+          "agency_approved_fixes": "Agentūra patvirtino pataisymus",
+          "sent_again": "Dar kartą išsiųsta klientui"
+        },
+        "todo": {
+          "editor_works": "Montuotojas kuria naują versiją",
+          "agency_reviews": "Agentūra peržiūri naują versiją",
+          "send_again": "Dar kartą siųsti klientui"
+        },
+        "next": {
+          "label": "Toliau:",
+          "also": "Taip pat laukia:",
+          "staff": "Tai daro administratorius arba vadovas.",
+          "send_to_editor": "klientas paprašė pakeitimų. Išsiųskite reklamas montuotojui: {count}. | klientas paprašė pakeitimų. Išsiųskite reklamas montuotojui: {count}.",
+          "review_client_fixes": "reklamos su kliento pakeitimais turi naują versiją. Peržiūrėti: {count}. | reklamos su kliento pakeitimais turi naują versiją. Peržiūrėti: {count}.",
+          "send_again": "pataisymai patvirtinti. Dar kartą išsiųskite rinkinį klientui.",
+          "send_to_client": "patvirtintos reklamos gali keliauti klientui: {count}. | patvirtintos reklamos gali keliauti klientui: {count}.",
+          "invite_client": "patvirtintos reklamos gali keliauti klientui, bet niekas prekės ženkle dar neturi prieigos. Ką nors pakvieskite.",
+          "review_ads": "agentūros peržiūros laukiančios reklamos: {count}. | agentūros peržiūros laukiančios reklamos: {count}.",
+          "assign_editor": "montavimo darbai dar be montuotojo: {count}. | montavimo darbai dar be montuotojo: {count}.",
+          "review_footage": "nauja nufilmuota medžiaga laukia agentūros peržiūros.",
+          "send_brief": "kūrėjai, kuriems galima siųsti užduotį: {count}. | kūrėjai, kuriems galima siųsti užduotį: {count}.",
+          "open_scripts": "kūrėjai su nebaigtais scenarijais: {count}. | kūrėjai su nebaigtais scenarijais: {count}.",
+          "open_creators": "baikite rinktis kūrėjus.",
+          "open_strategy": "baikite strategiją.",
+          "editor_fixes_client": "montuotojas taiso reklamas klientui: {count}. | montuotojas taiso reklamas klientui: {count}.",
+          "client_reviews": "klientas peržiūri reklamas: {count}. | klientas peržiūri reklamas: {count}.",
+          "editor_fixes": "montuotojas taiso reklamas: {count}. | montuotojas taiso reklamas: {count}.",
+          "editor_makes": "montuotojas kuria reklamas.",
+          "creators_film": "filmuojantys kūrėjai: {count}. | filmuojantys kūrėjai: {count}.",
+          "client_reads_scripts": "klientas skaito scenarijus: {count}. | klientas skaito scenarijus: {count}.",
+          "all_approved": "Klientas patvirtino visas šios bangos reklamas.",
+          "all_passed": "Visos šios bangos reklamos patvirtintos.",
+          "nothing": "Šiuo metu niekas nelaukia."
+        },
+        "open": {
+          "batch": "Atidaryti rinkinį",
+          "review": "Atidaryti peržiūrą",
+          "deliverables": "Atidaryti pateikiamus darbus",
+          "brand": "Atidaryti prekės ženklą",
+          "editing": "Atidaryti montavimą",
+          "creators": "Atidaryti kūrėjus",
+          "scripts": "Atidaryti scenarijus",
+          "strategy": "Atidaryti strategiją"
+        }
       }
     }
   },

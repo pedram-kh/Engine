@@ -3889,6 +3889,117 @@
           "internalClosed": "Is féidir leat scríobh chuig an eagarthóir anseo fad is atá athruithe an chliaint ag fanacht le seoladh.",
           "openReview": "Oscail athbhreithniú na gníomhaireachta"
         }
+      },
+      "progress": {
+        "title": "Dul chun cinn",
+        "pageTitle": "{wave} — dul chun cinn",
+        "sub": "Cá bhfuil an tonn seo agus cé leis an seal.",
+        "back": "Ar ais chuig an tonn",
+        "heading": "Cá bhfuil an tonn seo",
+        "hint": "Pointeáil ar “i”, nó tapáil é, chun a fheiceáil cad a tharla sa bhabhta sin.",
+        "step": {
+          "strategy": "Straitéis",
+          "scripts": "Scripteanna",
+          "filming": "Scannánú",
+          "footage": "Ábhar scannáin",
+          "editing": "Eagarthóireacht",
+          "agency_review": "Athbhreithniú na gníomhaireachta",
+          "client_review": "Athbhreithniú an chliaint",
+          "approved": "Faofa"
+        },
+        "count": {
+          "parts": "Codanna críochnaithe: {done} as {total}",
+          "approved": "Faofa: {done} as {total}",
+          "uploaded": "Cruthaitheoirí a d’uaslódáil: {done} as {total}",
+          "made": "Fógraí déanta: {done} as {total}",
+          "library": "Fógraí sa leabharlann: {done} as {total}"
+        },
+        "state": {
+          "done": "déanta",
+          "now": "áit a bhfuil sibh anois",
+          "going": "ar siúl",
+          "todo": "gan sroicheadh fós"
+        },
+        "curves": "cuair istigh: chuir an ghníomhaireacht fógraí ar ais · cuair amuigh: d’iarr an cliant athruithe",
+        "line": {
+          "creators_without_script": "Cruthaitheoirí gan script fós: {count} | Cruthaitheoirí gan script fós: {count}",
+          "refilming": "Cruthaitheoirí atá ag scannánú arís: {count} | Cruthaitheoirí atá ag scannánú arís: {count}",
+          "footage_again": "Gearrthóga le seiceáil arís mar gur athraíodh an script (cruthaitheoirí): {count} | Gearrthóga le seiceáil arís mar gur athraíodh an script (cruthaitheoirí): {count}",
+          "ads_back": "Fógraí atá ar ais anseo: {count} | Fógraí atá ar ais anseo: {count}",
+          "ads_to_make": "Fógraí nua le déanamh mar gur athraíodh an script: {count} | Fógraí nua le déanamh mar gur athraíodh an script: {count}",
+          "creators_without_ads": "Cruthaitheoirí gan fógraí fós: {count} | Cruthaitheoirí gan fógraí fós: {count}",
+          "hook_words": "Fógraí ar ais le hathbhreithniú mar gur athraigh focail an duáin: {count} | Fógraí ar ais le hathbhreithniú mar gur athraigh focail an duáin: {count}",
+          "with_client": "Fógraí ag an gcliant: {count} | Fógraí ag an gcliant: {count}",
+          "still_here": "Cruthaitheoirí atá fós anseo: {count} | Cruthaitheoirí atá fós anseo: {count}"
+        },
+        "round": {
+          "count": "Babhtaí: {count} | Babhtaí: {count}",
+          "agency": "Babhta gníomhaireachta {n}",
+          "client": "Babhta cliaint {n}",
+          "open": "Oscailte",
+          "closed": "Dúnta",
+          "allClosed": "dúnta | iad uile dúnta",
+          "nowOpen": "Babhta {n} oscailte · {what}",
+          "earlier": "+ babhtaí roimhe seo: {count} | + babhtaí roimhe seo: {count}",
+          "earlierTitle": "Babhtaí roimhe seo"
+        },
+        "waiting": {
+          "send_to_editor": "tá athruithe an chliaint ag fanacht le dul chuig an eagarthóir",
+          "agency_reviews": "tá an leagan nua ag fanacht le hathbhreithniú na gníomhaireachta",
+          "send_again": "réidh le seoladh chuig an gcliant arís",
+          "editor_works": "tá an t-eagarthóir ag obair air"
+        },
+        "event": {
+          "agency_sent_back": "Chuir an ghníomhaireacht fógraí ar ais: {count} | Chuir an ghníomhaireacht fógraí ar ais: {count}",
+          "editor_uploaded": "D’uaslódáil an t-eagarthóir leaganacha nua",
+          "agency_approved": "D’fhaomh an ghníomhaireacht fógraí: {count} | D’fhaomh an ghníomhaireacht fógraí: {count}",
+          "agency_sent_again": "Chuir an ghníomhaireacht fógraí ar ais arís: {count} | Chuir an ghníomhaireacht fógraí ar ais arís: {count}",
+          "client_reviewed": "Seoladh {n} athbhreithnithe",
+          "sent_to_editor": "Seolta chuig an eagarthóir",
+          "agency_approved_fixes": "D’fhaomh an ghníomhaireacht na ceartúcháin",
+          "sent_again": "Seolta chuig an gcliant arís"
+        },
+        "todo": {
+          "editor_works": "Déanann an t-eagarthóir leagan nua",
+          "agency_reviews": "Déanann an ghníomhaireacht athbhreithniú ar an leagan nua",
+          "send_again": "Seol chuig an gcliant arís"
+        },
+        "next": {
+          "label": "Ar aghaidh:",
+          "also": "Ag fanacht freisin:",
+          "staff": "Déanann riarthóir nó bainisteoir é seo.",
+          "send_to_editor": "d’iarr an cliant athruithe. Seol na fógraí chuig an eagarthóir: {count}. | d’iarr an cliant athruithe. Seol na fógraí chuig an eagarthóir: {count}.",
+          "review_client_fixes": "tá leagan nua ag na fógraí a d’iarr an cliant a athrú. Le hathbhreithniú: {count}. | tá leagan nua ag na fógraí a d’iarr an cliant a athrú. Le hathbhreithniú: {count}.",
+          "send_again": "tá na ceartúcháin faofa. Seol an bhaisc chuig an gcliant arís.",
+          "send_to_client": "is féidir fógraí faofa a sheoladh chuig an gcliant: {count}. | is féidir fógraí faofa a sheoladh chuig an gcliant: {count}.",
+          "invite_client": "is féidir na fógraí faofa a sheoladh chuig an gcliant, ach níl rochtain ag aon duine ag an mbranda fós. Tabhair cuireadh do dhuine.",
+          "review_ads": "fógraí ag fanacht le hathbhreithniú na gníomhaireachta: {count}. | fógraí ag fanacht le hathbhreithniú na gníomhaireachta: {count}.",
+          "assign_editor": "jabanna eagarthóireachta gan eagarthóir fós: {count}. | jabanna eagarthóireachta gan eagarthóir fós: {count}.",
+          "review_footage": "tá ábhar scannáin nua ag fanacht le hathbhreithniú na gníomhaireachta.",
+          "send_brief": "cruthaitheoirí ar féidir an treoir a sheoladh chucu: {count}. | cruthaitheoirí ar féidir an treoir a sheoladh chucu: {count}.",
+          "open_scripts": "cruthaitheoirí nach bhfuil a scripteanna críochnaithe: {count}. | cruthaitheoirí nach bhfuil a scripteanna críochnaithe: {count}.",
+          "open_creators": "críochnaigh roghnú na gcruthaitheoirí.",
+          "open_strategy": "críochnaigh an straitéis.",
+          "editor_fixes_client": "tá an t-eagarthóir ag ceartú fógraí don chliant: {count}. | tá an t-eagarthóir ag ceartú fógraí don chliant: {count}.",
+          "client_reviews": "tá an cliant ag athbhreithniú fógraí: {count}. | tá an cliant ag athbhreithniú fógraí: {count}.",
+          "editor_fixes": "tá an t-eagarthóir ag ceartú fógraí: {count}. | tá an t-eagarthóir ag ceartú fógraí: {count}.",
+          "editor_makes": "tá an t-eagarthóir ag déanamh na bhfógraí.",
+          "creators_film": "cruthaitheoirí atá ag scannánú: {count}. | cruthaitheoirí atá ag scannánú: {count}.",
+          "client_reads_scripts": "tá an cliant ag léamh scripteanna: {count}. | tá an cliant ag léamh scripteanna: {count}.",
+          "all_approved": "Tá gach fógra den tonn seo faofa ag an gcliant.",
+          "all_passed": "Tá gach fógra den tonn seo faofa.",
+          "nothing": "Níl aon rud ag fanacht faoi láthair."
+        },
+        "open": {
+          "batch": "Oscail an bhaisc",
+          "review": "Oscail an t-athbhreithniú",
+          "deliverables": "Oscail na seachadtaí",
+          "brand": "Oscail an branda",
+          "editing": "Oscail an eagarthóireacht",
+          "creators": "Oscail na cruthaitheoirí",
+          "scripts": "Oscail na scripteanna",
+          "strategy": "Oscail an straitéis"
+        }
       }
     }
   },

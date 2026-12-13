@@ -3889,6 +3889,117 @@
           "internalClosed": "I kan skrive til klipperen her, mens kundens ændringer venter på at blive sendt.",
           "openReview": "Åbn bureauets gennemgang"
         }
+      },
+      "progress": {
+        "title": "Fremskridt",
+        "pageTitle": "{wave} — fremskridt",
+        "sub": "Hvor denne bølge er, og hvis tur det er.",
+        "back": "Tilbage til bølgen",
+        "heading": "Hvor denne bølge er",
+        "hint": "Peg på et \"i\", eller tryk på det, for at se, hvad der skete i den runde.",
+        "step": {
+          "strategy": "Strategi",
+          "scripts": "Scripts",
+          "filming": "Optagelse",
+          "footage": "Råmateriale",
+          "editing": "Redigering",
+          "agency_review": "Bureauets gennemgang",
+          "client_review": "Kundens gennemgang",
+          "approved": "Godkendt"
+        },
+        "count": {
+          "parts": "{done} af {total} dele færdige",
+          "approved": "{done} af {total} godkendt",
+          "uploaded": "{done} af {total} creatorer har uploadet",
+          "made": "{done} af {total} annoncer lavet",
+          "library": "{done} af {total} annoncer i biblioteket"
+        },
+        "state": {
+          "done": "færdig",
+          "now": "her er I nu",
+          "going": "i gang",
+          "todo": "ikke nået endnu"
+        },
+        "curves": "inderste buer: bureauet sendte annoncer tilbage · yderste buer: kunden bad om ændringer",
+        "line": {
+          "creators_without_script": "{count} creator har intet script endnu | {count} creatorer har intet script endnu",
+          "refilming": "{count} creator filmer igen | {count} creatorer filmer igen",
+          "footage_again": "Klip fra {count} creator skal ses igen: scriptet blev ændret | Klip fra {count} creatorer skal ses igen: scriptet blev ændret",
+          "ads_back": "{count} annonce er tilbage her | {count} annoncer er tilbage her",
+          "ads_to_make": "{count} ny annonce skal laves: scriptet blev ændret | {count} nye annoncer skal laves: scriptet blev ændret",
+          "creators_without_ads": "{count} creator har ingen annoncer endnu | {count} creatorer har ingen annoncer endnu",
+          "hook_words": "{count} annonce tilbage til gennemgang: hookets tekst blev ændret | {count} annoncer tilbage til gennemgang: hookets tekst blev ændret",
+          "with_client": "{count} annonce er hos kunden | {count} annoncer er hos kunden",
+          "still_here": "{count} creator er stadig her | {count} creatorer er stadig her"
+        },
+        "round": {
+          "count": "{count} runde | {count} runder",
+          "agency": "Bureaurunde {n}",
+          "client": "Kunderunde {n}",
+          "open": "Åben",
+          "closed": "Lukket",
+          "allClosed": "lukket | alle lukket",
+          "nowOpen": "Runde {n} åben · {what}",
+          "earlier": "+ {count} tidligere runde | + {count} tidligere runder",
+          "earlierTitle": "Tidligere runder"
+        },
+        "waiting": {
+          "send_to_editor": "kundens ændringer mangler at blive sendt til klipperen",
+          "agency_reviews": "den nye version venter på bureauets gennemgang",
+          "send_again": "klar til at sende til kunden igen",
+          "editor_works": "klipperen arbejder på det"
+        },
+        "event": {
+          "agency_sent_back": "Bureauet sendte {count} annonce tilbage | Bureauet sendte {count} annoncer tilbage",
+          "editor_uploaded": "Klipperen uploadede nye versioner",
+          "agency_approved": "Bureauet godkendte {count} annonce | Bureauet godkendte {count} annoncer",
+          "agency_sent_again": "Bureauet sendte {count} annonce tilbage igen | Bureauet sendte {count} annoncer tilbage igen",
+          "client_reviewed": "Afsendelse {n} gennemgået",
+          "sent_to_editor": "Sendt til klipperen",
+          "agency_approved_fixes": "Bureauet godkendte rettelserne",
+          "sent_again": "Sendt til kunden igen"
+        },
+        "todo": {
+          "editor_works": "Klipperen laver en ny version",
+          "agency_reviews": "Bureauet gennemgår den nye version",
+          "send_again": "Send til kunden igen"
+        },
+        "next": {
+          "label": "Næste:",
+          "also": "Venter også:",
+          "staff": "Det gør en admin eller manager.",
+          "send_to_editor": "kunden bad om ændringer i {count} annonce. Send den til klipperen. | kunden bad om ændringer i {count} annoncer. Send dem til klipperen.",
+          "review_client_fixes": "{count} annonce, som kunden ville have ændret, har en ny version. Gennemgå den. | {count} annoncer, som kunden ville have ændret, har nye versioner. Gennemgå dem.",
+          "send_again": "rettelserne er godkendt. Send pakken til kunden igen.",
+          "send_to_client": "{count} godkendt annonce kan sendes til kunden. | {count} godkendte annoncer kan sendes til kunden.",
+          "invite_client": "de godkendte annoncer kan sendes til kunden, men ingen hos brandet har adgang endnu. Inviter nogen.",
+          "review_ads": "{count} annonce venter på bureauets gennemgang. | {count} annoncer venter på bureauets gennemgang.",
+          "assign_editor": "{count} redigeringsopgave har ingen klipper endnu. | {count} redigeringsopgaver har ingen klipper endnu.",
+          "review_footage": "nyt råmateriale venter på bureauets gennemgang.",
+          "send_brief": "briefet kan sendes til {count} creator. | briefet kan sendes til {count} creatorer.",
+          "open_scripts": "scripts for {count} creator er ikke færdige. | scripts for {count} creatorer er ikke færdige.",
+          "open_creators": "gør valget af creatorer færdigt.",
+          "open_strategy": "gør strategien færdig.",
+          "editor_fixes_client": "klipperen retter {count} annonce for kunden. | klipperen retter {count} annoncer for kunden.",
+          "client_reviews": "kunden gennemgår {count} annonce. | kunden gennemgår {count} annoncer.",
+          "editor_fixes": "klipperen retter {count} annonce. | klipperen retter {count} annoncer.",
+          "editor_makes": "klipperen laver annoncerne.",
+          "creators_film": "{count} creator filmer. | {count} creatorer filmer.",
+          "client_reads_scripts": "kunden læser {count} script. | kunden læser {count} scripts.",
+          "all_approved": "Alle annoncer i denne bølge er godkendt af kunden.",
+          "all_passed": "Alle annoncer i denne bølge er godkendt.",
+          "nothing": "Intet venter lige nu."
+        },
+        "open": {
+          "batch": "Åbn pakken",
+          "review": "Åbn gennemgangen",
+          "deliverables": "Åbn leverancerne",
+          "brand": "Åbn brandet",
+          "editing": "Åbn redigering",
+          "creators": "Åbn creatorerne",
+          "scripts": "Åbn scripts",
+          "strategy": "Åbn strategien"
+        }
       }
     }
   },

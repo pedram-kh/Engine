@@ -3889,6 +3889,117 @@
           "internalClosed": "Puteți scrie editorului aici cât timp modificările clientului așteaptă să fie trimise.",
           "openReview": "Deschide verificarea agenției"
         }
+      },
+      "progress": {
+        "title": "Progres",
+        "pageTitle": "{wave} — progres",
+        "sub": "Unde se află acest val și al cui e rândul.",
+        "back": "Înapoi la val",
+        "heading": "Unde se află acest val",
+        "hint": "Indicați un „i” sau atingeți-l ca să vedeți ce s-a întâmplat în acea rundă.",
+        "step": {
+          "strategy": "Strategie",
+          "scripts": "Scripturi",
+          "filming": "Filmare",
+          "footage": "Material filmat",
+          "editing": "Editare",
+          "agency_review": "Verificarea agenției",
+          "client_review": "Verificarea clientului",
+          "approved": "Aprobat"
+        },
+        "count": {
+          "parts": "Părți finalizate: {done} din {total}",
+          "approved": "Aprobate: {done} din {total}",
+          "uploaded": "Creatori care au încărcat: {done} din {total}",
+          "made": "Reclame făcute: {done} din {total}",
+          "library": "Reclame în bibliotecă: {done} din {total}"
+        },
+        "state": {
+          "done": "gata",
+          "now": "aici sunteți acum",
+          "going": "în curs",
+          "todo": "încă neatins"
+        },
+        "curves": "curbe interioare: agenția a trimis reclame înapoi · curbe exterioare: clientul a cerut modificări",
+        "line": {
+          "creators_without_script": "Creatori încă fără script: {count} | Creatori încă fără script: {count}",
+          "refilming": "Creatori care filmează din nou: {count} | Creatori care filmează din nou: {count}",
+          "footage_again": "Clipuri de verificat din nou, pentru că s-a schimbat scriptul (creatori): {count} | Clipuri de verificat din nou, pentru că s-a schimbat scriptul (creatori): {count}",
+          "ads_back": "Reclame întoarse aici: {count} | Reclame întoarse aici: {count}",
+          "ads_to_make": "Reclame noi de făcut, pentru că s-a schimbat scriptul: {count} | Reclame noi de făcut, pentru că s-a schimbat scriptul: {count}",
+          "creators_without_ads": "Creatori încă fără reclame: {count} | Creatori încă fără reclame: {count}",
+          "hook_words": "Reclame din nou la verificare, pentru că s-a schimbat textul hookului: {count} | Reclame din nou la verificare, pentru că s-a schimbat textul hookului: {count}",
+          "with_client": "Reclame la client: {count} | Reclame la client: {count}",
+          "still_here": "Creatori încă aici: {count} | Creatori încă aici: {count}"
+        },
+        "round": {
+          "count": "Runde: {count} | Runde: {count}",
+          "agency": "Runda agenției {n}",
+          "client": "Runda clientului {n}",
+          "open": "Deschisă",
+          "closed": "Închisă",
+          "allClosed": "închisă | toate închise",
+          "nowOpen": "Runda {n} deschisă · {what}",
+          "earlier": "+ runde anterioare: {count} | + runde anterioare: {count}",
+          "earlierTitle": "Runde anterioare"
+        },
+        "waiting": {
+          "send_to_editor": "modificările clientului așteaptă să ajungă la editor",
+          "agency_reviews": "noua versiune așteaptă verificarea agenției",
+          "send_again": "gata de retrimis clientului",
+          "editor_works": "editorul lucrează la asta"
+        },
+        "event": {
+          "agency_sent_back": "Agenția a trimis înapoi reclame: {count} | Agenția a trimis înapoi reclame: {count}",
+          "editor_uploaded": "Editorul a încărcat versiuni noi",
+          "agency_approved": "Agenția a aprobat reclame: {count} | Agenția a aprobat reclame: {count}",
+          "agency_sent_again": "Agenția a trimis înapoi încă o dată reclame: {count} | Agenția a trimis înapoi încă o dată reclame: {count}",
+          "client_reviewed": "Trimiterea {n} verificată",
+          "sent_to_editor": "Trimis editorului",
+          "agency_approved_fixes": "Agenția a aprobat corecturile",
+          "sent_again": "Retrimis clientului"
+        },
+        "todo": {
+          "editor_works": "Editorul face o versiune nouă",
+          "agency_reviews": "Agenția verifică noua versiune",
+          "send_again": "Retrimite clientului"
+        },
+        "next": {
+          "label": "Urmează:",
+          "also": "Așteaptă și:",
+          "staff": "Asta o face un admin sau un manager.",
+          "send_to_editor": "clientul a cerut modificări. Trimiteți reclamele editorului: {count}. | clientul a cerut modificări. Trimiteți reclamele editorului: {count}.",
+          "review_client_fixes": "reclamele cu modificări de la client au o versiune nouă. De verificat: {count}. | reclamele cu modificări de la client au o versiune nouă. De verificat: {count}.",
+          "send_again": "corecturile sunt aprobate. Retrimiteți lotul clientului.",
+          "send_to_client": "reclame aprobate care pot merge la client: {count}. | reclame aprobate care pot merge la client: {count}.",
+          "invite_client": "reclamele aprobate pot merge la client, dar nimeni de la brand nu are încă acces. Invitați pe cineva.",
+          "review_ads": "reclame care așteaptă verificarea agenției: {count}. | reclame care așteaptă verificarea agenției: {count}.",
+          "assign_editor": "lucrări de editare încă fără editor: {count}. | lucrări de editare încă fără editor: {count}.",
+          "review_footage": "material filmat nou așteaptă verificarea agenției.",
+          "send_brief": "creatori cărora li se poate trimite brieful: {count}. | creatori cărora li se poate trimite brieful: {count}.",
+          "open_scripts": "creatori cu scripturi neterminate: {count}. | creatori cu scripturi neterminate: {count}.",
+          "open_creators": "finalizați alegerea creatorilor.",
+          "open_strategy": "finalizați strategia.",
+          "editor_fixes_client": "editorul corectează reclame pentru client: {count}. | editorul corectează reclame pentru client: {count}.",
+          "client_reviews": "clientul verifică reclame: {count}. | clientul verifică reclame: {count}.",
+          "editor_fixes": "editorul corectează reclame: {count}. | editorul corectează reclame: {count}.",
+          "editor_makes": "editorul face reclamele.",
+          "creators_film": "creatori care filmează: {count}. | creatori care filmează: {count}.",
+          "client_reads_scripts": "clientul citește scripturi: {count}. | clientul citește scripturi: {count}.",
+          "all_approved": "Clientul a aprobat toate reclamele acestui val.",
+          "all_passed": "Toate reclamele acestui val sunt aprobate.",
+          "nothing": "Nimic nu așteaptă acum."
+        },
+        "open": {
+          "batch": "Deschide lotul",
+          "review": "Deschide verificarea",
+          "deliverables": "Deschide livrabilele",
+          "brand": "Deschide brandul",
+          "editing": "Deschide editarea",
+          "creators": "Deschide creatorii",
+          "scripts": "Deschide scripturile",
+          "strategy": "Deschide strategia"
+        }
       }
     }
   },

@@ -168,6 +168,12 @@ export async function mountWithApp(
       { path: '/brands/:ulid/questionnaire', name: 'brands.questionnaire', component: page },
       { path: '/brands/:ulid/waves/:waveUlid', name: 'waves.detail', component: page },
       { path: '/brands/:ulid/waves/:waveUlid/editing', name: 'waves.editing', component: page },
+      {
+        path: '/brands/:ulid/waves/:waveUlid/deliverables',
+        name: 'waves.deliverables',
+        component: page,
+      },
+      { path: '/brands/:ulid/waves/:waveUlid/progress', name: 'waves.progress', component: page },
       { path: '/campaigns/:ulid', name: 'campaigns.detail', component: page },
       { path: '/brands/:ulid/waves/:waveUlid/strategy', name: 'strategy.index', component: page },
       {

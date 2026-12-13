@@ -3889,6 +3889,117 @@
           "internalClosed": "Pode escrever ao editor aqui enquanto as alterações do cliente esperam para ser enviadas.",
           "openReview": "Abrir a revisão da agência"
         }
+      },
+      "progress": {
+        "title": "Progresso",
+        "pageTitle": "{wave} — progresso",
+        "sub": "Onde está esta onda e de quem é a vez.",
+        "back": "Voltar à onda",
+        "heading": "Onde está esta onda",
+        "hint": "Aponte para um \"i\", ou toque nele, para ver o que aconteceu nessa ronda.",
+        "step": {
+          "strategy": "Estratégia",
+          "scripts": "Guiões",
+          "filming": "Filmagem",
+          "footage": "Material filmado",
+          "editing": "Edição",
+          "agency_review": "Revisão da agência",
+          "client_review": "Revisão do cliente",
+          "approved": "Aprovado"
+        },
+        "count": {
+          "parts": "{done} de {total} partes completas",
+          "approved": "{done} de {total} aprovados",
+          "uploaded": "{done} de {total} criadores enviaram",
+          "made": "{done} de {total} anúncios feitos",
+          "library": "{done} de {total} anúncios na biblioteca"
+        },
+        "state": {
+          "done": "feito",
+          "now": "onde estão agora",
+          "going": "em curso",
+          "todo": "ainda não alcançado"
+        },
+        "curves": "curvas interiores: a agência devolveu anúncios · curvas exteriores: o cliente pediu alterações",
+        "line": {
+          "creators_without_script": "{count} criador ainda não tem guião | {count} criadores ainda não têm guião",
+          "refilming": "{count} criador está a filmar de novo | {count} criadores estão a filmar de novo",
+          "footage_again": "Os clipes de {count} criador precisam de nova revisão: o guião mudou | Os clipes de {count} criadores precisam de nova revisão: o guião mudou",
+          "ads_back": "{count} anúncio voltou aqui | {count} anúncios voltaram aqui",
+          "ads_to_make": "{count} anúncio novo por fazer: o guião mudou | {count} anúncios novos por fazer: o guião mudou",
+          "creators_without_ads": "{count} criador ainda não tem anúncios | {count} criadores ainda não têm anúncios",
+          "hook_words": "{count} anúncio de volta à revisão: o texto do hook mudou | {count} anúncios de volta à revisão: o texto do hook mudou",
+          "with_client": "{count} anúncio está com o cliente | {count} anúncios estão com o cliente",
+          "still_here": "{count} criador ainda aqui | {count} criadores ainda aqui"
+        },
+        "round": {
+          "count": "{count} ronda | {count} rondas",
+          "agency": "Ronda da agência {n}",
+          "client": "Ronda do cliente {n}",
+          "open": "Aberta",
+          "closed": "Fechada",
+          "allClosed": "fechada | todas fechadas",
+          "nowOpen": "Ronda {n} aberta · {what}",
+          "earlier": "+ {count} ronda anterior | + {count} rondas anteriores",
+          "earlierTitle": "Rondas anteriores"
+        },
+        "waiting": {
+          "send_to_editor": "as alterações do cliente esperam ir para o editor",
+          "agency_reviews": "a nova versão espera a revisão da agência",
+          "send_again": "pronto para enviar de novo ao cliente",
+          "editor_works": "o editor está a trabalhar nisso"
+        },
+        "event": {
+          "agency_sent_back": "A agência devolveu {count} anúncio | A agência devolveu {count} anúncios",
+          "editor_uploaded": "O editor enviou novas versões",
+          "agency_approved": "A agência aprovou {count} anúncio | A agência aprovou {count} anúncios",
+          "agency_sent_again": "A agência devolveu {count} anúncio mais uma vez | A agência devolveu {count} anúncios mais uma vez",
+          "client_reviewed": "Envio {n} revisto",
+          "sent_to_editor": "Enviado ao editor",
+          "agency_approved_fixes": "A agência aprovou as correções",
+          "sent_again": "Enviado de novo ao cliente"
+        },
+        "todo": {
+          "editor_works": "O editor faz uma nova versão",
+          "agency_reviews": "A agência revê a nova versão",
+          "send_again": "Enviar de novo ao cliente"
+        },
+        "next": {
+          "label": "A seguir:",
+          "also": "Também à espera:",
+          "staff": "Isto é feito por um administrador ou gestor.",
+          "send_to_editor": "o cliente pediu alterações em {count} anúncio. Envie-o ao editor. | o cliente pediu alterações em {count} anúncios. Envie-os ao editor.",
+          "review_client_fixes": "{count} anúncio que o cliente quis alterar tem uma nova versão. Reveja-a. | {count} anúncios que o cliente quis alterar têm novas versões. Reveja-as.",
+          "send_again": "as correções estão aprovadas. Envie o lote de novo ao cliente.",
+          "send_to_client": "{count} anúncio aprovado pode ir para o cliente. | {count} anúncios aprovados podem ir para o cliente.",
+          "invite_client": "os anúncios aprovados podem ir para o cliente, mas ninguém da marca tem ainda acesso. Convide alguém.",
+          "review_ads": "{count} anúncio espera a revisão da agência. | {count} anúncios esperam a revisão da agência.",
+          "assign_editor": "{count} trabalho de edição ainda não tem editor. | {count} trabalhos de edição ainda não têm editor.",
+          "review_footage": "há material novo à espera da revisão da agência.",
+          "send_brief": "o briefing pode ir para {count} criador. | o briefing pode ir para {count} criadores.",
+          "open_scripts": "os guiões de {count} criador não estão terminados. | os guiões de {count} criadores não estão terminados.",
+          "open_creators": "termine a escolha dos criadores.",
+          "open_strategy": "termine a estratégia.",
+          "editor_fixes_client": "o editor está a corrigir {count} anúncio para o cliente. | o editor está a corrigir {count} anúncios para o cliente.",
+          "client_reviews": "o cliente está a rever {count} anúncio. | o cliente está a rever {count} anúncios.",
+          "editor_fixes": "o editor está a corrigir {count} anúncio. | o editor está a corrigir {count} anúncios.",
+          "editor_makes": "o editor está a fazer os anúncios.",
+          "creators_film": "{count} criador está a filmar. | {count} criadores estão a filmar.",
+          "client_reads_scripts": "o cliente está a ler {count} guião. | o cliente está a ler {count} guiões.",
+          "all_approved": "Todos os anúncios desta onda estão aprovados pelo cliente.",
+          "all_passed": "Todos os anúncios desta onda estão aprovados.",
+          "nothing": "Nada está à espera neste momento."
+        },
+        "open": {
+          "batch": "Abrir o lote",
+          "review": "Abrir a revisão",
+          "deliverables": "Abrir os entregáveis",
+          "brand": "Abrir a marca",
+          "editing": "Abrir a edição",
+          "creators": "Abrir os criadores",
+          "scripts": "Abrir os guiões",
+          "strategy": "Abrir a estratégia"
+        }
       }
     }
   },

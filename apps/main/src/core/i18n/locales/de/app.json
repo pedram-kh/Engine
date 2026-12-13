@@ -3889,6 +3889,117 @@
           "internalClosed": "Hier kannst du dem Cutter schreiben, solange die Änderungen des Kunden auf das Senden warten.",
           "openReview": "Prüfung der Agentur öffnen"
         }
+      },
+      "progress": {
+        "title": "Fortschritt",
+        "pageTitle": "{wave} — Fortschritt",
+        "sub": "Wo diese Welle steht und wer am Zug ist.",
+        "back": "Zurück zur Welle",
+        "heading": "Wo diese Welle steht",
+        "hint": "Zeige auf ein „i“ oder tippe es an, um zu sehen, was in dieser Runde passiert ist.",
+        "step": {
+          "strategy": "Strategie",
+          "scripts": "Skripte",
+          "filming": "Dreh",
+          "footage": "Footage",
+          "editing": "Bearbeitung",
+          "agency_review": "Prüfung der Agentur",
+          "client_review": "Prüfung des Kunden",
+          "approved": "Freigegeben"
+        },
+        "count": {
+          "parts": "{done} von {total} Teilen fertig",
+          "approved": "{done} von {total} freigegeben",
+          "uploaded": "{done} von {total} Creatorn haben hochgeladen",
+          "made": "{done} von {total} Ads erstellt",
+          "library": "{done} von {total} Ads in der Bibliothek"
+        },
+        "state": {
+          "done": "erledigt",
+          "now": "hier steht ihr gerade",
+          "going": "in Arbeit",
+          "todo": "noch nicht erreicht"
+        },
+        "curves": "innere Bögen: die Agentur hat Ads zurückgeschickt · äußere Bögen: der Kunde wollte Änderungen",
+        "line": {
+          "creators_without_script": "{count} Creator hat noch kein Skript | {count} Creator haben noch kein Skript",
+          "refilming": "{count} Creator dreht noch einmal | {count} Creator drehen noch einmal",
+          "footage_again": "Die Clips von {count} Creator müssen noch einmal geprüft werden: Das Skript wurde geändert | Die Clips von {count} Creatorn müssen noch einmal geprüft werden: Das Skript wurde geändert",
+          "ads_back": "{count} Ad ist wieder hier | {count} Ads sind wieder hier",
+          "ads_to_make": "{count} neue Ad zu erstellen: Das Skript wurde geändert | {count} neue Ads zu erstellen: Das Skript wurde geändert",
+          "creators_without_ads": "{count} Creator hat noch keine Ads | {count} Creator haben noch keine Ads",
+          "hook_words": "{count} Ad wieder in Prüfung: Die Hook-Texte wurden geändert | {count} Ads wieder in Prüfung: Die Hook-Texte wurden geändert",
+          "with_client": "{count} Ad ist beim Kunden | {count} Ads sind beim Kunden",
+          "still_here": "{count} Creator noch hier | {count} Creator noch hier"
+        },
+        "round": {
+          "count": "{count} Runde | {count} Runden",
+          "agency": "Agenturrunde {n}",
+          "client": "Kundenrunde {n}",
+          "open": "Offen",
+          "closed": "Abgeschlossen",
+          "allClosed": "abgeschlossen | alle abgeschlossen",
+          "nowOpen": "Runde {n} offen · {what}",
+          "earlier": "+ {count} frühere Runde | + {count} frühere Runden",
+          "earlierTitle": "Frühere Runden"
+        },
+        "waiting": {
+          "send_to_editor": "die Änderungen des Kunden müssen noch an den Cutter gehen",
+          "agency_reviews": "die neue Version wartet auf die Prüfung der Agentur",
+          "send_again": "bereit zum erneuten Senden an den Kunden",
+          "editor_works": "der Cutter arbeitet daran"
+        },
+        "event": {
+          "agency_sent_back": "Agentur hat {count} Ad zurückgeschickt | Agentur hat {count} Ads zurückgeschickt",
+          "editor_uploaded": "Cutter hat neue Versionen hochgeladen",
+          "agency_approved": "Agentur hat {count} Ad freigegeben | Agentur hat {count} Ads freigegeben",
+          "agency_sent_again": "Agentur hat {count} Ad noch einmal zurückgeschickt | Agentur hat {count} Ads noch einmal zurückgeschickt",
+          "client_reviewed": "Sendung {n} geprüft",
+          "sent_to_editor": "An den Cutter gesendet",
+          "agency_approved_fixes": "Agentur hat die Korrekturen freigegeben",
+          "sent_again": "Erneut an den Kunden gesendet"
+        },
+        "todo": {
+          "editor_works": "Cutter erstellt eine neue Version",
+          "agency_reviews": "Agentur prüft die neue Version",
+          "send_again": "Erneut an den Kunden senden"
+        },
+        "next": {
+          "label": "Als Nächstes:",
+          "also": "Wartet auch:",
+          "staff": "Das macht ein Admin oder Manager.",
+          "send_to_editor": "der Kunde möchte Änderungen an {count} Ad. Sende sie an den Cutter. | der Kunde möchte Änderungen an {count} Ads. Sende sie an den Cutter.",
+          "review_client_fixes": "{count} Ad mit Kundenänderungen hat eine neue Version. Prüfe sie. | {count} Ads mit Kundenänderungen haben neue Versionen. Prüfe sie.",
+          "send_again": "die Korrekturen sind freigegeben. Sende das Paket erneut an den Kunden.",
+          "send_to_client": "{count} freigegebene Ad kann an den Kunden gehen. | {count} freigegebene Ads können an den Kunden gehen.",
+          "invite_client": "die freigegebenen Ads können an den Kunden gehen, aber bei der Marke hat noch niemand Zugang. Lade jemanden ein.",
+          "review_ads": "{count} Ad wartet auf die Prüfung der Agentur. | {count} Ads warten auf die Prüfung der Agentur.",
+          "assign_editor": "{count} Bearbeitungsauftrag hat noch keinen Cutter. | {count} Bearbeitungsaufträge haben noch keinen Cutter.",
+          "review_footage": "neues Footage wartet auf die Prüfung der Agentur.",
+          "send_brief": "das Briefing kann an {count} Creator gehen. | das Briefing kann an {count} Creator gehen.",
+          "open_scripts": "die Skripte von {count} Creator sind nicht fertig. | die Skripte von {count} Creatorn sind nicht fertig.",
+          "open_creators": "wähle die Creator fertig aus.",
+          "open_strategy": "stelle die Strategie fertig.",
+          "editor_fixes_client": "der Cutter überarbeitet {count} Ad für den Kunden. | der Cutter überarbeitet {count} Ads für den Kunden.",
+          "client_reviews": "der Kunde prüft {count} Ad. | der Kunde prüft {count} Ads.",
+          "editor_fixes": "der Cutter überarbeitet {count} Ad. | der Cutter überarbeitet {count} Ads.",
+          "editor_makes": "der Cutter erstellt die Ads.",
+          "creators_film": "{count} Creator dreht gerade. | {count} Creator drehen gerade.",
+          "client_reads_scripts": "der Kunde liest {count} Skript. | der Kunde liest {count} Skripte.",
+          "all_approved": "Jede Ad dieser Welle ist vom Kunden freigegeben.",
+          "all_passed": "Jede Ad dieser Welle ist freigegeben.",
+          "nothing": "Gerade wartet nichts."
+        },
+        "open": {
+          "batch": "Paket öffnen",
+          "review": "Prüfung öffnen",
+          "deliverables": "Lieferungen öffnen",
+          "brand": "Marke öffnen",
+          "editing": "Bearbeitung öffnen",
+          "creators": "Creator öffnen",
+          "scripts": "Skripte öffnen",
+          "strategy": "Strategie öffnen"
+        }
       }
     }
   },

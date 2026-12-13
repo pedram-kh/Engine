@@ -67,6 +67,14 @@ export const NEW_ROUTES = {
     closedWithFlagOff: 'src/modules/editing/pages/WaveDeliverablesPage.spec.ts',
     flagOffTest: 'flag off: leaves for the wave before any editing request and draws nothing',
   },
+  // PL-8X: the wave's Progress view. It follows `editing_enabled`; with the flag off the page leaves for the wave before any request
+  // and draws nothing.
+  'waves.progress': {
+    reason:
+      "PL-8X: the wave's Progress view for the agency, new since the baselines. With the flag off it leaves for the wave, draws nothing and makes no request.",
+    closedWithFlagOff: 'src/modules/editing/pages/WaveProgressPage.spec.ts',
+    flagOffTest: 'flag off: leaves for the wave before any request and draws nothing',
+  },
   // PL-7.3: the agency's review of one job. Behind `editing_enabled`; with the flag off the page leaves for the wave before any
   // editing request and draws nothing.
   'waves.editing.review': {
