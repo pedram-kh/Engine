@@ -118,15 +118,18 @@ discipline in §7.
 
 ## Part 2 — CURRENT STATE ⟵ refresh this block at each session close
 
-### CURRENT STATE, refreshed 2026-12-13 (PL-8X, the wave Progress view)
+### CURRENT STATE, refreshed 2026-12-13 (PL-8 closed, PL-8X walk fixes)
 
 Where this block and the one of 2026-12-09 below differ, this one wins. What it does not name was not checked again.
 
-- **Branch `pl`:** `origin/pl` = `b6a936ec` (PL-8 walk fixes; CI run 49056891421 green). PL-8X stands on top as local commits, **not
-  pushed** (`git log origin/pl..HEAD`; `pl-8x-review.md`, "Commits").
-- **PL-8 is not closed:** it closes when Pedram's re-check F1 to F17 passes (`production-line-sprints.md`, "PL-8 walk fixes").
-- **Walk stack:** `~/pl8-walk`, database `pl8_walk`, `WALK.txt`; Pedram runs `./reseed.sh` with a password of his own, then `./start.sh`.
-- **Next:** Pedram's walk (the re-check, then P1 to P12), then fixes, then a push on his word. Open questions: `pl-8x-review.md`.
+- **Branch `pl`:** PL-8X with its walk fixes, on top of `b6a936ec` (`docs/runbooks/deploy-log.md`, "WHERE WE ARE"; the tip and its CI
+  run are in the session report, and CI was not waited for).
+- **PL-8 is closed** (2026-12-13, re-check passed, CI run 49056891421 green). **PL-8X is not:** it closes when the re-check passes and CI
+  is green; the re-check is the first part of the next sprint's walk (`production-line-sprints.md`, "PL-8X").
+- **Staging** still `d710c0cf`; nothing of PL-7, PL-8 or PL-8X is deployed.
+- **Walk stack:** `~/pl8-walk`, database `pl8_walk`, `WALK.txt` (the re-check lines X1 to XK); Pedram runs `./reseed.sh` with a password of
+  his own, then `./start.sh`.
+- **Next:** read the CI run of the push; then the next sprint. Open questions: `pl-8x-fixes-review.md`.
 
 ### CURRENT STATE, refreshed 2026-12-09 (PL-7.3 walk fixes and PL-7 close-out)
 
