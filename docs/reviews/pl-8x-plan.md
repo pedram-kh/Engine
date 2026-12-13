@@ -1,6 +1,6 @@
 # PL-8X plan: the wave Progress view
 
-**Date:** 2026-12-13. **Branch:** `pl`, tip `b6a936ec`. **Status:** plan, not ruled. No code.
+**Date:** 2026-12-13. **Branch:** `pl`, tip `b6a936ec`. **Status:** RULED 2026-12-13 (§R, at the end; where §R and the text above it differ, §R wins).
 **Inputs:** Pedram's agreement of 2026-12-12 ("sketch E"), `docs/design/wave-progress-sketch.html`, `pl-8x-inventory.md` (citations live there).
 **PROD-DATA RISK: NONE.** One new read route that writes nothing. No migration, no new table, no column, no data command, no scheduled job. Every fact the view shows is already stored (inventory §3, §5).
 **Flag:** none of its own; it rides on `editing_enabled` (§6, Q5).
@@ -253,3 +253,34 @@ They are built by the product's own calls, like a to k.
 | **Q10** | Tech-debt 189 names the thumbnails; the players write the play link too. Fix both?                                   | **Both.** Otherwise the promised test is true only until somebody presses play                                                                                     |
 
 Settled in this plan unless you say otherwise: pop-ups name creators and batches but no person (§2.6); Strategy reads "5 of 5 parts done", not "approved by the client" (§2.2).
+
+---
+
+## R. Rulings (Pedram, 2026-12-13)
+
+| No. | Question | Ruling                                                                                                                                                                                                                                                                                    |
+| --- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| R1  | Q1       | One curve per round number for the whole wave. The pop-up names the creators the round touched.                                                                                                                                                                                           |
+| R2  | Q2       | A creator added late may move the amber step back. The step's line says why ("1 creator still here").                                                                                                                                                                                     |
+| R3  | Q3       | Creators sits inside Strategy. Eight steps.                                                                                                                                                                                                                                               |
+| R4  | Q4       | The existing tracker stays as it is (a). The Progress view is a new page.                                                                                                                                                                                                                 |
+| R5  | Q5       | No flag of its own. It follows the editing flag. With that flag off: no Progress button, no node, no request.                                                                                                                                                                             |
+| R6  | Q6       | The Next button opens the page where the action is taken; it does not act at once.                                                                                                                                                                                                        |
+| R7  | Q7       | A Deliverables button is added to the wave page, under the same flag as the Deliverables page itself.                                                                                                                                                                                     |
+| R8  | Q8       | **CHANGED.** A script change draws NO curve. When hook words change and an approved ad returns to the agency's review, Agency review shows a line: "1 ad back in review: the hook words changed". A curve is drawn only when ads actually go back to the editor, which is a normal round. |
+| R9  | Q9       | Five curves in total. The open round is always among those shown; the oldest fold into "+ earlier rounds", which opens a list.                                                                                                                                                            |
+| R10 | Q10      | Tech-debt 189 is fixed for the video players as well as the thumbnails.                                                                                                                                                                                                                   |
+
+Added by the reviewer:
+
+| No. | Ruling                                                                                                                                                                                                                            |
+| --- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| R11 | Strategy never says "approved by the client". It says what is true ("5 of 5 parts complete", or the count).                                                                                                                       |
+| R12 | CI does not run the PL-8 browser specs. This chunk adds them (main and portal) and the new Progress spec to CI. If the E2E jobs' time limits do not allow it: say by how much and propose the split; no spec is dropped silently. |
+
+### R.1 How R8 is applied to what the database stores
+
+`editing_rounds` has a third kind of round, `script_changed`: the script got a NEW hook, so the editor has an ad to make that never
+existed. Under R8 it draws no curve, because no ad went back. The work is not hidden: Editing says how many ads are still to be made
+for the changed script. If the agency sends an ad back while such a round is open, ads did go back to the editor, and the round is drawn
+like any other agency round. The numbers of the curves count only the rounds that are drawn.
