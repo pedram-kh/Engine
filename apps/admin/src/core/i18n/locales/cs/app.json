@@ -34,7 +34,8 @@
       "featureFlags": "Přepínače funkcí",
       "automations": "Automations",
       "creatorApp": "Aplikace pro tvůrce",
-      "pushDeliveries": "Doručení push"
+      "pushDeliveries": "Doručení push",
+      "aiLimits": "Limity AI"
     },
     "userMenu": {
       "signOut": "Odhlásit se",

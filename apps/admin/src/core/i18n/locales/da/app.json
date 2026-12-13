@@ -34,7 +34,8 @@
       "featureFlags": "Funktionsflag",
       "automations": "Automations",
       "creatorApp": "Creator-app",
-      "pushDeliveries": "Push-leverancer"
+      "pushDeliveries": "Push-leverancer",
+      "aiLimits": "AI-grænser"
     },
     "userMenu": {
       "signOut": "Log ud",

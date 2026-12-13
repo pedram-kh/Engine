@@ -34,7 +34,8 @@
       "featureFlags": "Σημαίες λειτουργιών",
       "automations": "Automations",
       "creatorApp": "Εφαρμογή δημιουργών",
-      "pushDeliveries": "Παραδόσεις push"
+      "pushDeliveries": "Παραδόσεις push",
+      "aiLimits": "Όρια ΤΝ"
     },
     "userMenu": {
       "signOut": "Αποσύνδεση",

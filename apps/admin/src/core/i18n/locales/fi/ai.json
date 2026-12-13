@@ -1,0 +1,84 @@
+{
+  "admin": {
+    "aiLimits": {
+      "title": "Tekoälyrajat",
+      "subtitle": "Paljonko tekoälyluonnokset saavat maksaa Yhdysvaltain dollareina. Kuukausirajat lasketaan kuukauden ensimmäisestä päivästä (UTC).",
+      "off": "Tekoälyluonnokset on kytketty pois. Ota ensin käyttöön ominaisuuslippu; sen jälkeen rajat voi asettaa täällä.",
+      "load_failed": "Tekoälyrajoja ei voitu ladata. Päivitä sivu.",
+      "none_possible": "Tekoälyajo ei ole mahdollinen, ennen kuin raja on asetettu. Vielä asettamatta: {missing}.",
+      "default_missing": "Toimiston oletussummaa ei ole asetettu: vain toimistot, joilla on oma summa, voivat pyytää luonnoksen.",
+      "provider": {
+        "label": "Tekoälypalvelu",
+        "anthropic": "Anthropic, malli {model}",
+        "fake": "Esimerkkitekstit, ei tekoälypalvelua",
+        "off": "Ei mitään"
+      },
+      "not_ready": {
+        "off": "Tekoälyä ei ole otettu käyttöön tällä palvelimella, joten tekoälyajo ei ole mahdollinen.",
+        "no_key": "Tekoälypalvelun avain puuttuu tältä palvelimelta, joten tekoälyajo ei ole mahdollinen.",
+        "no_model": "Tälle palvelimelle ei ole valittu tekoälymallia, joten tekoälyajo ei ole mahdollinen.",
+        "model_price_unknown": "Valitun tekoälymallin hintaa ei tunneta, joten tekoälyajo ei ole mahdollinen.",
+        "production_route_open": "Tekoäly ei ole vielä sallittu tuotantosivustolla, joten tekoälyajo ei ole mahdollinen.",
+        "other": "Tekoäly ei ole käytettävissä tällä palvelimella, joten tekoälyajo ei ole mahdollinen."
+      },
+      "used": {
+        "title": "Käytetty tässä kuussa",
+        "of": "{used} / {limit}",
+        "month": "Kuukausi: {month}"
+      },
+      "limits": {
+        "title": "Rajat",
+        "platform": "Koko alusta, kuukaudessa",
+        "platform_help": "Kaikki toimistot yhteensä.",
+        "agency_default": "Toimiston oletussumma, kuukaudessa",
+        "agency_default_help": "Koskee jokaista toimistoa, jolla ei ole omaa summaa.",
+        "agency": "Yhden toimiston oma summa, kuukaudessa",
+        "run": "Luonnosta kohden",
+        "run_help": "Eniten, mitä yksi painikkeen painallus saa maksaa.",
+        "not_set": "Ei asetettu",
+        "set": "Asetettu",
+        "change": "Muuta"
+      },
+      "agencies": {
+        "title": "Toimistot",
+        "help": "Toimistot, joilla on oma summa tai jotka ovat käyttäneet tekoälyä tässä kuussa.",
+        "empty": "Millään toimistolla ei ole omaa summaa eikä käyttöä tässä kuussa.",
+        "add": "Aseta summa yhdelle toimistolle",
+        "agency": "Toimisto",
+        "own": "Oma summa",
+        "used": "Käytetty tässä kuussa",
+        "follows_default": "Oletus",
+        "remove": "Poista"
+      },
+      "changes": {
+        "title": "Viimeisimmät muutokset",
+        "help": "Viimeiset 50, uusin ensin.",
+        "empty": "Yhtään rajaa ei ole vielä muutettu.",
+        "when": "Milloin",
+        "who": "Kuka",
+        "what": "Raja",
+        "before": "Ennen",
+        "after": "Jälkeen",
+        "reason": "Syy",
+        "removed": "Poistettu"
+      },
+      "dialog": {
+        "amount": "Summa Yhdysvaltain dollareina",
+        "amount_error": "Anna summa, esimerkiksi 250 tai 0.50.",
+        "amount_hint": "0 tarkoittaa, että tekoälyajo ei ole mahdollinen.",
+        "agency": "Toimisto",
+        "agency_placeholder": "Kirjoita nimi",
+        "no_agencies": "Toimistoa ei löytynyt.",
+        "reason": "Syy",
+        "reason_hint": "Vähintään {count} merkkiä. Se tallennetaan auditointilokiin.",
+        "cancel": "Peruuta",
+        "save": "Tallenna",
+        "remove_title": "Poistetaanko toimiston {name} oma summa?",
+        "remove_text": "Tällöin toimiston oletussumma koskee tätä toimistoa taas.",
+        "remove": "Poista"
+      },
+      "saved": "Tallennettu.",
+      "save_failed": "Ei tallennettu. Yritä uudelleen."
+    }
+  }
+}

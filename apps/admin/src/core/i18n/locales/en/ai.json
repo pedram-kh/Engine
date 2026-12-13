@@ -1,0 +1,84 @@
+{
+  "admin": {
+    "aiLimits": {
+      "title": "AI limits",
+      "subtitle": "How much AI drafts may cost, in US dollars. The limits per month count from the first day of the month (UTC).",
+      "off": "AI drafts are switched off. Turn on the feature flag first; then the limits can be set here.",
+      "load_failed": "We couldn't load the AI limits. Please refresh.",
+      "none_possible": "No AI run is possible until a limit is set. Still to set: {missing}.",
+      "default_missing": "No default per agency is set: only agencies with an amount of their own can ask for a draft.",
+      "provider": {
+        "label": "AI service",
+        "anthropic": "Anthropic, model {model}",
+        "fake": "Sample texts, no AI service",
+        "off": "None"
+      },
+      "not_ready": {
+        "off": "AI is not set up on this server, so no AI run is possible.",
+        "no_key": "The key of the AI service is missing on this server, so no AI run is possible.",
+        "no_model": "No AI model is chosen on this server, so no AI run is possible.",
+        "model_price_unknown": "The price of the chosen AI model is not known, so no AI run is possible.",
+        "production_route_open": "AI is not allowed on the live site yet, so no AI run is possible.",
+        "other": "AI is not available on this server, so no AI run is possible."
+      },
+      "used": {
+        "title": "Used this month",
+        "of": "{used} of {limit}",
+        "month": "Month: {month}"
+      },
+      "limits": {
+        "title": "Limits",
+        "platform": "Whole platform, per month",
+        "platform_help": "All agencies together.",
+        "agency_default": "Default per agency, per month",
+        "agency_default_help": "Holds for every agency without an amount of its own.",
+        "agency": "One agency's own amount, per month",
+        "run": "Per draft",
+        "run_help": "The most that one press of the button may cost.",
+        "not_set": "Not set",
+        "set": "Set",
+        "change": "Change"
+      },
+      "agencies": {
+        "title": "Agencies",
+        "help": "Agencies with an amount of their own or with any use this month.",
+        "empty": "No agency has an amount of its own or any use this month.",
+        "add": "Set an amount for one agency",
+        "agency": "Agency",
+        "own": "Own amount",
+        "used": "Used this month",
+        "follows_default": "Default",
+        "remove": "Remove"
+      },
+      "changes": {
+        "title": "Last changes",
+        "help": "The last 50, newest first.",
+        "empty": "No limit has been changed yet.",
+        "when": "When",
+        "who": "Who",
+        "what": "Limit",
+        "before": "Before",
+        "after": "After",
+        "reason": "Reason",
+        "removed": "Removed"
+      },
+      "dialog": {
+        "amount": "Amount in US dollars",
+        "amount_error": "Enter an amount such as 250 or 0.50.",
+        "amount_hint": "0 means that no AI run is possible.",
+        "agency": "Agency",
+        "agency_placeholder": "Type a name",
+        "no_agencies": "No agency found.",
+        "reason": "Reason",
+        "reason_hint": "At least {count} characters. It is kept in the audit log.",
+        "cancel": "Cancel",
+        "save": "Save",
+        "remove_title": "Remove the own amount of {name}?",
+        "remove_text": "The default per agency then holds for this agency again.",
+        "remove": "Remove"
+      },
+      "saved": "Saved.",
+      "save_failed": "Not saved. Please try again."
+    }
+  }
+}

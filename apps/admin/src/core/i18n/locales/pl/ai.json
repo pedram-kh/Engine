@@ -1,0 +1,84 @@
+{
+  "admin": {
+    "aiLimits": {
+      "title": "Limity AI",
+      "subtitle": "Ile mogą kosztować szkice AI, w dolarach amerykańskich. Limity miesięczne liczą się od pierwszego dnia miesiąca (UTC).",
+      "off": "Szkice AI są wyłączone. Najpierw włącz flagę funkcji; wtedy limity można ustawić tutaj.",
+      "load_failed": "Nie udało się załadować limitów AI. Odśwież stronę.",
+      "none_possible": "Żadne uruchomienie AI nie jest możliwe, dopóki nie ustawiono limitu. Do ustawienia: {missing}.",
+      "default_missing": "Nie ustawiono wartości domyślnej na agencję: o szkic mogą prosić tylko agencje z własną kwotą.",
+      "provider": {
+        "label": "Usługa AI",
+        "anthropic": "Anthropic, model {model}",
+        "fake": "Przykładowe teksty, bez usługi AI",
+        "off": "Brak"
+      },
+      "not_ready": {
+        "off": "AI nie jest skonfigurowane na tym serwerze, więc żadne uruchomienie AI nie jest możliwe.",
+        "no_key": "Na tym serwerze brakuje klucza usługi AI, więc żadne uruchomienie AI nie jest możliwe.",
+        "no_model": "Na tym serwerze nie wybrano żadnego modelu AI, więc żadne uruchomienie AI nie jest możliwe.",
+        "model_price_unknown": "Cena wybranego modelu AI nie jest znana, więc żadne uruchomienie AI nie jest możliwe.",
+        "production_route_open": "AI nie jest jeszcze dozwolone na działającej stronie, więc żadne uruchomienie AI nie jest możliwe.",
+        "other": "AI nie jest dostępne na tym serwerze, więc żadne uruchomienie AI nie jest możliwe."
+      },
+      "used": {
+        "title": "Wykorzystano w tym miesiącu",
+        "of": "{used} z {limit}",
+        "month": "Miesiąc: {month}"
+      },
+      "limits": {
+        "title": "Limity",
+        "platform": "Cała platforma, miesięcznie",
+        "platform_help": "Wszystkie agencje razem.",
+        "agency_default": "Domyślnie na agencję, miesięcznie",
+        "agency_default_help": "Obowiązuje każdą agencję bez własnej kwoty.",
+        "agency": "Własna kwota jednej agencji, miesięcznie",
+        "run": "Na szkic",
+        "run_help": "Najwięcej, ile może kosztować jedno naciśnięcie przycisku.",
+        "not_set": "Nie ustawiono",
+        "set": "Ustaw",
+        "change": "Zmień"
+      },
+      "agencies": {
+        "title": "Agencje",
+        "help": "Agencje z własną kwotą lub z jakimkolwiek zużyciem w tym miesiącu.",
+        "empty": "Żadna agencja nie ma własnej kwoty ani zużycia w tym miesiącu.",
+        "add": "Ustaw kwotę dla jednej agencji",
+        "agency": "Agencja",
+        "own": "Własna kwota",
+        "used": "Wykorzystano w tym miesiącu",
+        "follows_default": "Domyślna",
+        "remove": "Usuń"
+      },
+      "changes": {
+        "title": "Ostatnie zmiany",
+        "help": "Ostatnie 50, najnowsze na górze.",
+        "empty": "Żaden limit nie został jeszcze zmieniony.",
+        "when": "Kiedy",
+        "who": "Kto",
+        "what": "Limit",
+        "before": "Przed",
+        "after": "Po",
+        "reason": "Powód",
+        "removed": "Usunięto"
+      },
+      "dialog": {
+        "amount": "Kwota w dolarach amerykańskich",
+        "amount_error": "Wpisz kwotę, na przykład 250 lub 0.50.",
+        "amount_hint": "0 oznacza, że żadne uruchomienie AI nie jest możliwe.",
+        "agency": "Agencja",
+        "agency_placeholder": "Wpisz nazwę",
+        "no_agencies": "Nie znaleziono agencji.",
+        "reason": "Powód",
+        "reason_hint": "Minimum znaków: {count}. Zostaje zapisany w dzienniku audytu.",
+        "cancel": "Anuluj",
+        "save": "Zapisz",
+        "remove_title": "Usunąć własną kwotę agencji {name}?",
+        "remove_text": "Dla tej agencji znów będzie obowiązywać wartość domyślna na agencję.",
+        "remove": "Usuń"
+      },
+      "saved": "Zapisano.",
+      "save_failed": "Nie zapisano. Spróbuj ponownie."
+    }
+  }
+}

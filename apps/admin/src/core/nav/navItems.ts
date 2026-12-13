@@ -33,6 +33,8 @@ export interface NavLeaf {
   comingSoon?: boolean
   external?: boolean
   href?: string
+  /** Drawn only while this key of `/me`'s `features` is true (PL-9.1). */
+  feature?: 'ai'
 }
 
 export interface NavGroup {
@@ -147,4 +149,6 @@ export const NAV_ENTRIES: ReadonlyArray<NavEntry> = [
   // under a group: it is the same class of surface (platform behaviour an
   // operator configures at runtime), and its own kill switch lives on that page.
   { key: 'automations', icon: 'mdi-robot-outline', routeName: 'app.automations.list' },
+  // PL-9.1 — the AI spending limits: the same class of surface again.
+  { key: 'aiLimits', icon: 'mdi-speedometer', routeName: 'app.ai-limits', feature: 'ai' },
 ]

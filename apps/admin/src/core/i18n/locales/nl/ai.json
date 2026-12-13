@@ -1,0 +1,84 @@
+{
+  "admin": {
+    "aiLimits": {
+      "title": "AI-limieten",
+      "subtitle": "Hoeveel AI-concepten mogen kosten, in Amerikaanse dollars. De limieten per maand tellen vanaf de eerste dag van de maand (UTC).",
+      "off": "AI-concepten staan uit. Schakel eerst de functievlag in; dan kunnen de limieten hier worden ingesteld.",
+      "load_failed": "De AI-limieten konden niet worden geladen. Ververs de pagina.",
+      "none_possible": "Geen enkele AI-run is mogelijk zolang er geen limiet is ingesteld. Nog in te stellen: {missing}.",
+      "default_missing": "Er is geen standaard per bureau ingesteld: alleen bureaus met een eigen bedrag kunnen een concept vragen.",
+      "provider": {
+        "label": "AI-dienst",
+        "anthropic": "Anthropic, model {model}",
+        "fake": "Voorbeeldteksten, geen AI-dienst",
+        "off": "Geen"
+      },
+      "not_ready": {
+        "off": "AI is niet ingesteld op deze server, dus geen enkele AI-run is mogelijk.",
+        "no_key": "De sleutel van de AI-dienst ontbreekt op deze server, dus geen enkele AI-run is mogelijk.",
+        "no_model": "Op deze server is geen AI-model gekozen, dus geen enkele AI-run is mogelijk.",
+        "model_price_unknown": "De prijs van het gekozen AI-model is niet bekend, dus geen enkele AI-run is mogelijk.",
+        "production_route_open": "AI is nog niet toegestaan op de live site, dus geen enkele AI-run is mogelijk.",
+        "other": "AI is niet beschikbaar op deze server, dus geen enkele AI-run is mogelijk."
+      },
+      "used": {
+        "title": "Gebruikt deze maand",
+        "of": "{used} van {limit}",
+        "month": "Maand: {month}"
+      },
+      "limits": {
+        "title": "Limieten",
+        "platform": "Hele platform, per maand",
+        "platform_help": "Alle bureaus samen.",
+        "agency_default": "Standaard per bureau, per maand",
+        "agency_default_help": "Geldt voor elk bureau zonder eigen bedrag.",
+        "agency": "Eigen bedrag van één bureau, per maand",
+        "run": "Per concept",
+        "run_help": "Het meeste dat één druk op de knop mag kosten.",
+        "not_set": "Niet ingesteld",
+        "set": "Instellen",
+        "change": "Wijzigen"
+      },
+      "agencies": {
+        "title": "Bureaus",
+        "help": "Bureaus met een eigen bedrag of met enig gebruik deze maand.",
+        "empty": "Geen enkel bureau heeft een eigen bedrag of enig gebruik deze maand.",
+        "add": "Een bedrag instellen voor één bureau",
+        "agency": "Bureau",
+        "own": "Eigen bedrag",
+        "used": "Gebruikt deze maand",
+        "follows_default": "Standaard",
+        "remove": "Verwijderen"
+      },
+      "changes": {
+        "title": "Laatste wijzigingen",
+        "help": "De laatste 50, nieuwste eerst.",
+        "empty": "Er is nog geen limiet gewijzigd.",
+        "when": "Wanneer",
+        "who": "Wie",
+        "what": "Limiet",
+        "before": "Voor",
+        "after": "Na",
+        "reason": "Reden",
+        "removed": "Verwijderd"
+      },
+      "dialog": {
+        "amount": "Bedrag in Amerikaanse dollars",
+        "amount_error": "Voer een bedrag in zoals 250 of 0.50.",
+        "amount_hint": "0 betekent dat geen enkele AI-run mogelijk is.",
+        "agency": "Bureau",
+        "agency_placeholder": "Typ een naam",
+        "no_agencies": "Geen bureau gevonden.",
+        "reason": "Reden",
+        "reason_hint": "Minimaal {count} tekens. Het wordt bewaard in het auditlogboek.",
+        "cancel": "Annuleren",
+        "save": "Opslaan",
+        "remove_title": "Het eigen bedrag van {name} verwijderen?",
+        "remove_text": "Voor dit bureau geldt dan weer de standaard per bureau.",
+        "remove": "Verwijderen"
+      },
+      "saved": "Opgeslagen.",
+      "save_failed": "Niet opgeslagen. Probeer het opnieuw."
+    }
+  }
+}

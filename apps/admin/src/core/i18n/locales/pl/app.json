@@ -34,7 +34,8 @@
       "featureFlags": "Flagi funkcji",
       "automations": "Automations",
       "creatorApp": "Aplikacja twórców",
-      "pushDeliveries": "Dostarczenia push"
+      "pushDeliveries": "Dostarczenia push",
+      "aiLimits": "Limity AI"
     },
     "userMenu": {
       "signOut": "Wyloguj się",

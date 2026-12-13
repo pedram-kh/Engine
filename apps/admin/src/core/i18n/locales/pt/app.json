@@ -34,7 +34,8 @@
       "featureFlags": "Feature flags",
       "automations": "Automações",
       "creatorApp": "App de criadores",
-      "pushDeliveries": "Entregas push"
+      "pushDeliveries": "Entregas push",
+      "aiLimits": "Limites de IA"
     },
     "userMenu": {
       "signOut": "Terminar sessão",

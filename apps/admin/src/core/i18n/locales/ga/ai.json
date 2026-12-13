@@ -1,0 +1,84 @@
+{
+  "admin": {
+    "aiLimits": {
+      "title": "Teorainneacha IS",
+      "subtitle": "Cé mhéad a fhéadfaidh dréachtaí IS a chostáil, i ndollair S.A.M. Comhaireamh teorainneacha na míosa ón gcéad lá den mhí (UTC).",
+      "off": "Tá dréachtaí IS curtha as. Cuir an bhratach gné ar siúl ar dtús; ansin is féidir na teorainneacha a shocrú anseo.",
+      "load_failed": "Níorbh fhéidir na teorainneacha IS a lódáil. Athnuaigh an leathanach.",
+      "none_possible": "Níl aon rith IS indéanta go socrófar teorainn. Le socrú fós: {missing}.",
+      "default_missing": "Níl aon mhéid réamhshocraithe in aghaidh na gníomhaireachta socraithe: ní féidir ach le gníomhaireachtaí a bhfuil méid dá gcuid féin acu dréacht a iarraidh.",
+      "provider": {
+        "label": "Seirbhís IS",
+        "anthropic": "Anthropic, múnla {model}",
+        "fake": "Téacsanna samplacha, gan seirbhís IS",
+        "off": "Ceann ar bith"
+      },
+      "not_ready": {
+        "off": "Níl an IS socraithe ar an bhfreastalaí seo, mar sin níl aon rith IS indéanta.",
+        "no_key": "Tá eochair sheirbhís an IS ar iarraidh ar an bhfreastalaí seo, mar sin níl aon rith IS indéanta.",
+        "no_model": "Níor roghnaíodh aon mhúnla IS ar an bhfreastalaí seo, mar sin níl aon rith IS indéanta.",
+        "model_price_unknown": "Ní fios praghas an mhúnla IS a roghnaíodh, mar sin níl aon rith IS indéanta.",
+        "production_route_open": "Níl cead ag an IS ar an suíomh beo fós, mar sin níl aon rith IS indéanta.",
+        "other": "Níl an IS ar fáil ar an bhfreastalaí seo, mar sin níl aon rith IS indéanta."
+      },
+      "used": {
+        "title": "Úsáidte an mhí seo",
+        "of": "{used} as {limit}",
+        "month": "Mí: {month}"
+      },
+      "limits": {
+        "title": "Teorainneacha",
+        "platform": "An t-ardán ar fad, in aghaidh na míosa",
+        "platform_help": "Gach gníomhaireacht le chéile.",
+        "agency_default": "Réamhshocrú in aghaidh na gníomhaireachta, in aghaidh na míosa",
+        "agency_default_help": "Bailí do gach gníomhaireacht gan méid dá cuid féin.",
+        "agency": "Méid gníomhaireachta amháin dá cuid féin, in aghaidh na míosa",
+        "run": "In aghaidh an dréachta",
+        "run_help": "An t-uasmhéid a fhéadfaidh brú amháin ar an gcnaipe a chostáil.",
+        "not_set": "Gan socrú",
+        "set": "Socraithe",
+        "change": "Athraigh"
+      },
+      "agencies": {
+        "title": "Gníomhaireachtaí",
+        "help": "Gníomhaireachtaí a bhfuil méid dá gcuid féin acu nó a d'úsáid an IS an mhí seo.",
+        "empty": "Níl méid dá cuid féin ná aon úsáid an mhí seo ag aon ghníomhaireacht.",
+        "add": "Socraigh méid do ghníomhaireacht amháin",
+        "agency": "Gníomhaireacht",
+        "own": "Méid dá cuid féin",
+        "used": "Úsáidte an mhí seo",
+        "follows_default": "Réamhshocrú",
+        "remove": "Bain"
+      },
+      "changes": {
+        "title": "Na hathruithe is déanaí",
+        "help": "An 50 is déanaí, an ceann is nuaí ar dtús.",
+        "empty": "Níor athraíodh aon teorainn fós.",
+        "when": "Cathain",
+        "who": "Cé",
+        "what": "Teorainn",
+        "before": "Roimh",
+        "after": "Ina dhiaidh",
+        "reason": "Cúis",
+        "removed": "Bainte"
+      },
+      "dialog": {
+        "amount": "Méid i ndollair S.A.M.",
+        "amount_error": "Cuir méid isteach, mar 250 nó 0.50.",
+        "amount_hint": "Ciallaíonn 0 nach bhfuil aon rith IS indéanta.",
+        "agency": "Gníomhaireacht",
+        "agency_placeholder": "Clóscríobh ainm",
+        "no_agencies": "Níor aimsíodh aon ghníomhaireacht.",
+        "reason": "Cúis",
+        "reason_hint": "{count} charachtar ar a laghad. Coinnítear sa loga iniúchta é.",
+        "cancel": "Cealaigh",
+        "save": "Sábháil",
+        "remove_title": "An mbainfear méid féin {name}?",
+        "remove_text": "Beidh an réamhshocrú in aghaidh na gníomhaireachta bailí don ghníomhaireacht seo arís.",
+        "remove": "Bain"
+      },
+      "saved": "Sábháilte.",
+      "save_failed": "Níor sábháladh. Bain triail eile as."
+    }
+  }
+}

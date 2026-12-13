@@ -34,7 +34,8 @@
       "featureFlags": "Funkciójelzők",
       "automations": "Automations",
       "creatorApp": "Alkotói alkalmazás",
-      "pushDeliveries": "Push-kézbesítések"
+      "pushDeliveries": "Push-kézbesítések",
+      "aiLimits": "MI-korlátok"
     },
     "userMenu": {
       "signOut": "Kijelentkezés",

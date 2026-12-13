@@ -34,7 +34,8 @@
       "featureFlags": "Bratacha gnéithe",
       "automations": "Automations",
       "creatorApp": "Aip na gcruthaitheoirí",
-      "pushDeliveries": "Seachadtaí push"
+      "pushDeliveries": "Seachadtaí push",
+      "aiLimits": "Teorainneacha IS"
     },
     "userMenu": {
       "signOut": "Sínigh amach",

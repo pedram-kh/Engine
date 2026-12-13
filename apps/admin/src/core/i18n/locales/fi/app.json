@@ -34,7 +34,8 @@
       "featureFlags": "Ominaisuusliput",
       "automations": "Automations",
       "creatorApp": "Sisällöntuottajien sovellus",
-      "pushDeliveries": "Push-toimitukset"
+      "pushDeliveries": "Push-toimitukset",
+      "aiLimits": "Tekoälyrajat"
     },
     "userMenu": {
       "signOut": "Kirjaudu ulos",

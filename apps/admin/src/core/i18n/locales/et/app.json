@@ -34,7 +34,8 @@
       "featureFlags": "Funktsioonilipud",
       "automations": "Automations",
       "creatorApp": "Loojate rakendus",
-      "pushDeliveries": "Push-kohaletoimetused"
+      "pushDeliveries": "Push-kohaletoimetused",
+      "aiLimits": "TI piirangud"
     },
     "userMenu": {
       "signOut": "Logi välja",

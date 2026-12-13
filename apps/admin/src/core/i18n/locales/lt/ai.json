@@ -1,0 +1,84 @@
+{
+  "admin": {
+    "aiLimits": {
+      "title": "DI ribos",
+      "subtitle": "Kiek gali kainuoti DI juodraščiai, JAV doleriais. Mėnesio ribos skaičiuojamos nuo pirmos mėnesio dienos (UTC).",
+      "off": "DI juodraščiai išjungti. Pirmiausia įjunkite funkcijos vėliavėlę; tada čia bus galima nustatyti ribas.",
+      "load_failed": "Nepavyko įkelti DI ribų. Atnaujinkite puslapį.",
+      "none_possible": "Joks DI paleidimas negalimas, kol nenustatyta riba. Dar reikia nustatyti: {missing}.",
+      "default_missing": "Numatytoji riba agentūrai nenustatyta: juodraščio gali paprašyti tik agentūros, turinčios savo sumą.",
+      "provider": {
+        "label": "DI paslauga",
+        "anthropic": "Anthropic, modelis {model}",
+        "fake": "Pavyzdiniai tekstai, be DI paslaugos",
+        "off": "Nėra"
+      },
+      "not_ready": {
+        "off": "DI šiame serveryje nesukonfigūruotas, todėl joks DI paleidimas negalimas.",
+        "no_key": "Šiame serveryje trūksta DI paslaugos rakto, todėl joks DI paleidimas negalimas.",
+        "no_model": "Šiame serveryje nepasirinktas joks DI modelis, todėl joks DI paleidimas negalimas.",
+        "model_price_unknown": "Pasirinkto DI modelio kaina nežinoma, todėl joks DI paleidimas negalimas.",
+        "production_route_open": "DI veikiančioje svetainėje dar neleidžiamas, todėl joks DI paleidimas negalimas.",
+        "other": "DI šiame serveryje nepasiekiamas, todėl joks DI paleidimas negalimas."
+      },
+      "used": {
+        "title": "Panaudota šį mėnesį",
+        "of": "{used} iš {limit}",
+        "month": "Mėnuo: {month}"
+      },
+      "limits": {
+        "title": "Ribos",
+        "platform": "Visa platforma, per mėnesį",
+        "platform_help": "Visos agentūros kartu.",
+        "agency_default": "Numatytoji riba agentūrai, per mėnesį",
+        "agency_default_help": "Galioja kiekvienai agentūrai, neturinčiai savo sumos.",
+        "agency": "Vienos agentūros sava suma, per mėnesį",
+        "run": "Vienam juodraščiui",
+        "run_help": "Daugiausia, kiek gali kainuoti vienas mygtuko paspaudimas.",
+        "not_set": "Nenustatyta",
+        "set": "Nustatyti",
+        "change": "Keisti"
+      },
+      "agencies": {
+        "title": "Agentūros",
+        "help": "Agentūros, turinčios savo sumą arba bet kokį naudojimą šį mėnesį.",
+        "empty": "Nė viena agentūra neturi savo sumos ar bet kokio naudojimo šį mėnesį.",
+        "add": "Nustatyti vienos agentūros sumą",
+        "agency": "Agentūra",
+        "own": "Sava suma",
+        "used": "Panaudota šį mėnesį",
+        "follows_default": "Numatytoji",
+        "remove": "Pašalinti"
+      },
+      "changes": {
+        "title": "Paskutiniai pakeitimai",
+        "help": "Paskutiniai 50, naujausi pirmiausia.",
+        "empty": "Jokia riba dar nepakeista.",
+        "when": "Kada",
+        "who": "Kas",
+        "what": "Riba",
+        "before": "Prieš",
+        "after": "Po",
+        "reason": "Priežastis",
+        "removed": "Pašalinta"
+      },
+      "dialog": {
+        "amount": "Suma JAV doleriais",
+        "amount_error": "Įveskite sumą, pavyzdžiui, 250 arba 0.50.",
+        "amount_hint": "0 reiškia, kad joks DI paleidimas negalimas.",
+        "agency": "Agentūra",
+        "agency_placeholder": "Įveskite pavadinimą",
+        "no_agencies": "Agentūrų nerasta.",
+        "reason": "Priežastis",
+        "reason_hint": "Mažiausiai simbolių: {count}. Išsaugoma audito žurnale.",
+        "cancel": "Atšaukti",
+        "save": "Išsaugoti",
+        "remove_title": "Pašalinti {name} savąją sumą?",
+        "remove_text": "Tada šiai agentūrai vėl galios numatytoji riba agentūrai.",
+        "remove": "Pašalinti"
+      },
+      "saved": "Išsaugota.",
+      "save_failed": "Neišsaugota. Bandykite dar kartą."
+    }
+  }
+}

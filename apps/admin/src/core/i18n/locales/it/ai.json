@@ -1,0 +1,84 @@
+{
+  "admin": {
+    "aiLimits": {
+      "title": "Limiti IA",
+      "subtitle": "Quanto possono costare le bozze IA, in dollari USA. I limiti mensili contano dal primo giorno del mese (UTC).",
+      "off": "Le bozze IA sono disattivate. Attiva prima la funzionalità; poi i limiti si possono impostare qui.",
+      "load_failed": "Impossibile caricare i limiti IA. Aggiorna la pagina.",
+      "none_possible": "Nessuna esecuzione IA è possibile finché non è impostato un limite. Ancora da impostare: {missing}.",
+      "default_missing": "Non è impostato un valore predefinito per agenzia: solo le agenzie con un importo proprio possono chiedere una bozza.",
+      "provider": {
+        "label": "Servizio di IA",
+        "anthropic": "Anthropic, modello {model}",
+        "fake": "Testi di esempio, nessun servizio di IA",
+        "off": "Nessuno"
+      },
+      "not_ready": {
+        "off": "L'IA non è configurata su questo server, quindi nessuna esecuzione IA è possibile.",
+        "no_key": "Su questo server manca la chiave del servizio di IA, quindi nessuna esecuzione IA è possibile.",
+        "no_model": "Su questo server non è scelto nessun modello di IA, quindi nessuna esecuzione IA è possibile.",
+        "model_price_unknown": "Il prezzo del modello di IA scelto non è noto, quindi nessuna esecuzione IA è possibile.",
+        "production_route_open": "L'IA non è ancora consentita sul sito attivo, quindi nessuna esecuzione IA è possibile.",
+        "other": "L'IA non è disponibile su questo server, quindi nessuna esecuzione IA è possibile."
+      },
+      "used": {
+        "title": "Usato questo mese",
+        "of": "{used} di {limit}",
+        "month": "Mese: {month}"
+      },
+      "limits": {
+        "title": "Limiti",
+        "platform": "Intera piattaforma, al mese",
+        "platform_help": "Tutte le agenzie insieme.",
+        "agency_default": "Predefinito per agenzia, al mese",
+        "agency_default_help": "Vale per ogni agenzia senza un importo proprio.",
+        "agency": "Importo proprio di un'agenzia, al mese",
+        "run": "Per bozza",
+        "run_help": "Il massimo che può costare una pressione del pulsante.",
+        "not_set": "Non impostato",
+        "set": "Imposta",
+        "change": "Modifica"
+      },
+      "agencies": {
+        "title": "Agenzie",
+        "help": "Agenzie con un importo proprio o con un qualsiasi uso questo mese.",
+        "empty": "Nessuna agenzia ha un importo proprio o un qualsiasi uso questo mese.",
+        "add": "Imposta un importo per un'agenzia",
+        "agency": "Agenzia",
+        "own": "Importo proprio",
+        "used": "Usato questo mese",
+        "follows_default": "Predefinito",
+        "remove": "Rimuovi"
+      },
+      "changes": {
+        "title": "Ultime modifiche",
+        "help": "Le ultime 50, dalla più recente.",
+        "empty": "Nessun limite è stato ancora modificato.",
+        "when": "Quando",
+        "who": "Chi",
+        "what": "Limite",
+        "before": "Prima",
+        "after": "Dopo",
+        "reason": "Motivo",
+        "removed": "Rimosso"
+      },
+      "dialog": {
+        "amount": "Importo in dollari USA",
+        "amount_error": "Inserisci un importo come 250 o 0.50.",
+        "amount_hint": "0 significa che nessuna esecuzione IA è possibile.",
+        "agency": "Agenzia",
+        "agency_placeholder": "Scrivi un nome",
+        "no_agencies": "Nessuna agenzia trovata.",
+        "reason": "Motivo",
+        "reason_hint": "Almeno {count} caratteri. Viene conservato nel registro di audit.",
+        "cancel": "Annulla",
+        "save": "Salva",
+        "remove_title": "Rimuovere l'importo proprio di {name}?",
+        "remove_text": "Per questa agenzia varrà di nuovo il valore predefinito per agenzia.",
+        "remove": "Rimuovi"
+      },
+      "saved": "Salvato.",
+      "save_failed": "Non salvato. Riprova."
+    }
+  }
+}

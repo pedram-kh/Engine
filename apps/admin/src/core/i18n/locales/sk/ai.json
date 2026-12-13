@@ -1,0 +1,84 @@
+{
+  "admin": {
+    "aiLimits": {
+      "title": "Limity AI",
+      "subtitle": "Koľko môžu stáť návrhy od AI, v amerických dolároch. Mesačné limity sa počítajú od prvého dňa mesiaca (UTC).",
+      "off": "Návrhy od AI sú vypnuté. Najprv zapnite príznak funkcie; potom sa tu dajú nastaviť limity.",
+      "load_failed": "Limity AI sa nepodarilo načítať. Obnovte stránku.",
+      "none_possible": "Kým nie je nastavený limit, nie je možný žiadny beh AI. Ešte treba nastaviť: {missing}.",
+      "default_missing": "Nie je nastavená predvolená suma na agentúru: o návrh môžu požiadať iba agentúry s vlastnou sumou.",
+      "provider": {
+        "label": "Služba AI",
+        "anthropic": "Anthropic, model {model}",
+        "fake": "Ukážkové texty, bez služby AI",
+        "off": "Žiadna"
+      },
+      "not_ready": {
+        "off": "AI nie je na tomto serveri nastavená, takže nie je možný žiadny beh AI.",
+        "no_key": "Na tomto serveri chýba kľúč služby AI, takže nie je možný žiadny beh AI.",
+        "no_model": "Na tomto serveri nie je vybraný žiadny model AI, takže nie je možný žiadny beh AI.",
+        "model_price_unknown": "Cena vybraného modelu AI nie je známa, takže nie je možný žiadny beh AI.",
+        "production_route_open": "AI zatiaľ nie je povolená na ostrej stránke, takže nie je možný žiadny beh AI.",
+        "other": "AI nie je na tomto serveri dostupná, takže nie je možný žiadny beh AI."
+      },
+      "used": {
+        "title": "Využité tento mesiac",
+        "of": "{used} z {limit}",
+        "month": "Mesiac: {month}"
+      },
+      "limits": {
+        "title": "Limity",
+        "platform": "Celá platforma, za mesiac",
+        "platform_help": "Všetky agentúry spolu.",
+        "agency_default": "Predvolená suma na agentúru, za mesiac",
+        "agency_default_help": "Platí pre každú agentúru bez vlastnej sumy.",
+        "agency": "Vlastná suma jednej agentúry, za mesiac",
+        "run": "Na návrh",
+        "run_help": "Najviac, koľko môže stáť jedno stlačenie tlačidla.",
+        "not_set": "Nenastavené",
+        "set": "Nastaviť",
+        "change": "Zmeniť"
+      },
+      "agencies": {
+        "title": "Agentúry",
+        "help": "Agentúry s vlastnou sumou alebo s akýmkoľvek využitím tento mesiac.",
+        "empty": "Žiadna agentúra nemá vlastnú sumu ani využitie tento mesiac.",
+        "add": "Nastaviť sumu pre jednu agentúru",
+        "agency": "Agentúra",
+        "own": "Vlastná suma",
+        "used": "Využité tento mesiac",
+        "follows_default": "Predvolená",
+        "remove": "Odstrániť"
+      },
+      "changes": {
+        "title": "Posledné zmeny",
+        "help": "Posledných 50, najnovšie hore.",
+        "empty": "Zatiaľ sa nezmenil žiadny limit.",
+        "when": "Kedy",
+        "who": "Kto",
+        "what": "Limit",
+        "before": "Predtým",
+        "after": "Potom",
+        "reason": "Dôvod",
+        "removed": "Odstránené"
+      },
+      "dialog": {
+        "amount": "Suma v amerických dolároch",
+        "amount_error": "Zadajte sumu, napríklad 250 alebo 0.50.",
+        "amount_hint": "0 znamená, že nie je možný žiadny beh AI.",
+        "agency": "Agentúra",
+        "agency_placeholder": "Napíšte názov",
+        "no_agencies": "Nenašla sa žiadna agentúra.",
+        "reason": "Dôvod",
+        "reason_hint": "Aspoň {count} znakov. Uloží sa do auditného záznamu.",
+        "cancel": "Zrušiť",
+        "save": "Uložiť",
+        "remove_title": "Odstrániť vlastnú sumu agentúry {name}?",
+        "remove_text": "Pre túto agentúru potom opäť platí predvolená suma na agentúru.",
+        "remove": "Odstrániť"
+      },
+      "saved": "Uložené.",
+      "save_failed": "Neuložilo sa. Skúste to znova."
+    }
+  }
+}

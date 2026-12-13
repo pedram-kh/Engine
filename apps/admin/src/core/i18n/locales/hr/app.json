@@ -34,7 +34,8 @@
       "featureFlags": "Stikaloe funkcí",
       "automations": "Automations",
       "creatorApp": "Aplikacija za kreatore",
-      "pushDeliveries": "Isporuke push obavijesti"
+      "pushDeliveries": "Isporuke push obavijesti",
+      "aiLimits": "AI ograničenja"
     },
     "userMenu": {
       "signOut": "Odjava",

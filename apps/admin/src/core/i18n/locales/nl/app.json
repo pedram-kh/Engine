@@ -34,7 +34,8 @@
       "featureFlags": "Functievlaggen",
       "automations": "Automations",
       "creatorApp": "Creator-app",
-      "pushDeliveries": "Pushleveringen"
+      "pushDeliveries": "Pushleveringen",
+      "aiLimits": "AI-limieten"
     },
     "userMenu": {
       "signOut": "Uitloggen",

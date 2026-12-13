@@ -1,0 +1,84 @@
+{
+  "admin": {
+    "aiLimits": {
+      "title": "AI ograničenja",
+      "subtitle": "Koliko AI skice smiju koštati, u američkim dolarima. Mjesečna ograničenja računaju se od prvog dana u mjesecu (UTC).",
+      "off": "AI skice su isključene. Najprije uključite zastavicu značajke; tada se ovdje mogu postaviti ograničenja.",
+      "load_failed": "Nismo mogli učitati AI ograničenja. Osvježite stranicu.",
+      "none_possible": "Nijedno AI pokretanje nije moguće dok se ne postavi ograničenje. Još treba postaviti: {missing}.",
+      "default_missing": "Zadani iznos po agenciji nije postavljen: skicu mogu zatražiti samo agencije s vlastitim iznosom.",
+      "provider": {
+        "label": "AI usluga",
+        "anthropic": "Anthropic, model {model}",
+        "fake": "Primjeri tekstova, bez AI usluge",
+        "off": "Nema"
+      },
+      "not_ready": {
+        "off": "AI nije postavljen na ovom poslužitelju pa nijedno AI pokretanje nije moguće.",
+        "no_key": "Ključ AI usluge nedostaje na ovom poslužitelju pa nijedno AI pokretanje nije moguće.",
+        "no_model": "Na ovom poslužitelju nije odabran nijedan AI model pa nijedno AI pokretanje nije moguće.",
+        "model_price_unknown": "Cijena odabranog AI modela nije poznata pa nijedno AI pokretanje nije moguće.",
+        "production_route_open": "AI još nije dopušten na stvarnom sjedištu pa nijedno AI pokretanje nije moguće.",
+        "other": "AI nije dostupan na ovom poslužitelju pa nijedno AI pokretanje nije moguće."
+      },
+      "used": {
+        "title": "Iskorišteno ovaj mjesec",
+        "of": "{used} od {limit}",
+        "month": "Mjesec: {month}"
+      },
+      "limits": {
+        "title": "Ograničenja",
+        "platform": "Cijela platforma, mjesečno",
+        "platform_help": "Sve agencije zajedno.",
+        "agency_default": "Zadano po agenciji, mjesečno",
+        "agency_default_help": "Vrijedi za svaku agenciju bez vlastitog iznosa.",
+        "agency": "Vlastiti iznos jedne agencije, mjesečno",
+        "run": "Po skici",
+        "run_help": "Najviše što jedan pritisak na gumb smije koštati.",
+        "not_set": "Nije postavljeno",
+        "set": "Postavljeno",
+        "change": "Promijeni"
+      },
+      "agencies": {
+        "title": "Agencije",
+        "help": "Agencije s vlastitim iznosom ili s ikakvom potrošnjom ovaj mjesec.",
+        "empty": "Nijedna agencija nema vlastiti iznos ni potrošnju ovaj mjesec.",
+        "add": "Postavi iznos za jednu agenciju",
+        "agency": "Agencija",
+        "own": "Vlastiti iznos",
+        "used": "Iskorišteno ovaj mjesec",
+        "follows_default": "Zadano",
+        "remove": "Ukloni"
+      },
+      "changes": {
+        "title": "Zadnje promjene",
+        "help": "Zadnjih 50, najnovije prvo.",
+        "empty": "Nijedno ograničenje još nije promijenjeno.",
+        "when": "Kada",
+        "who": "Tko",
+        "what": "Ograničenje",
+        "before": "Prije",
+        "after": "Poslije",
+        "reason": "Razlog",
+        "removed": "Uklonjeno"
+      },
+      "dialog": {
+        "amount": "Iznos u američkim dolarima",
+        "amount_error": "Unesite iznos poput 250 ili 0.50.",
+        "amount_hint": "0 znači da nijedno AI pokretanje nije moguće.",
+        "agency": "Agencija",
+        "agency_placeholder": "Upišite naziv",
+        "no_agencies": "Nijedna agencija nije pronađena.",
+        "reason": "Razlog",
+        "reason_hint": "Najmanje {count} znakova. Sprema se u zapisnik revizije.",
+        "cancel": "Odustani",
+        "save": "Spremi",
+        "remove_title": "Ukloniti vlastiti iznos agencije {name}?",
+        "remove_text": "Tada za ovu agenciju ponovno vrijedi zadani iznos po agenciji.",
+        "remove": "Ukloni"
+      },
+      "saved": "Spremljeno.",
+      "save_failed": "Nije spremljeno. Pokušajte ponovno."
+    }
+  }
+}

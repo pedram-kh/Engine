@@ -1,0 +1,84 @@
+{
+  "admin": {
+    "aiLimits": {
+      "title": "Limites d'IA",
+      "subtitle": "Combien les brouillons IA peuvent coûter, en dollars américains. Les limites mensuelles comptent à partir du premier jour du mois (UTC).",
+      "off": "Les brouillons IA sont désactivés. Activez d'abord l'indicateur de fonctionnalité ; les limites pourront ensuite être fixées ici.",
+      "load_failed": "Nous n'avons pas pu charger les limites d'IA. Veuillez actualiser.",
+      "none_possible": "Aucune exécution d'IA n'est possible tant qu'une limite n'est pas fixée. Reste à fixer : {missing}.",
+      "default_missing": "Aucun montant par défaut par agence n'est fixé : seules les agences ayant un montant propre peuvent demander un brouillon.",
+      "provider": {
+        "label": "Service d'IA",
+        "anthropic": "Anthropic, modèle {model}",
+        "fake": "Textes d'exemple, pas de service d'IA",
+        "off": "Aucun"
+      },
+      "not_ready": {
+        "off": "L'IA n'est pas configurée sur ce serveur, donc aucune exécution d'IA n'est possible.",
+        "no_key": "La clé du service d'IA manque sur ce serveur, donc aucune exécution d'IA n'est possible.",
+        "no_model": "Aucun modèle d'IA n'est choisi sur ce serveur, donc aucune exécution d'IA n'est possible.",
+        "model_price_unknown": "Le prix du modèle d'IA choisi n'est pas connu, donc aucune exécution d'IA n'est possible.",
+        "production_route_open": "L'IA n'est pas encore autorisée sur le site en production, donc aucune exécution d'IA n'est possible.",
+        "other": "L'IA n'est pas disponible sur ce serveur, donc aucune exécution d'IA n'est possible."
+      },
+      "used": {
+        "title": "Utilisé ce mois-ci",
+        "of": "{used} sur {limit}",
+        "month": "Mois : {month}"
+      },
+      "limits": {
+        "title": "Limites",
+        "platform": "Toute la plateforme, par mois",
+        "platform_help": "Toutes les agences ensemble.",
+        "agency_default": "Par défaut par agence, par mois",
+        "agency_default_help": "Valable pour chaque agence sans montant propre.",
+        "agency": "Montant propre d'une agence, par mois",
+        "run": "Par brouillon",
+        "run_help": "Le maximum qu'un seul clic sur le bouton peut coûter.",
+        "not_set": "Non fixée",
+        "set": "Fixée",
+        "change": "Modifier"
+      },
+      "agencies": {
+        "title": "Agences",
+        "help": "Agences ayant un montant propre ou une utilisation ce mois-ci.",
+        "empty": "Aucune agence n'a de montant propre ni d'utilisation ce mois-ci.",
+        "add": "Fixer un montant pour une agence",
+        "agency": "Agence",
+        "own": "Montant propre",
+        "used": "Utilisé ce mois-ci",
+        "follows_default": "Par défaut",
+        "remove": "Retirer"
+      },
+      "changes": {
+        "title": "Dernières modifications",
+        "help": "Les 50 dernières, les plus récentes d'abord.",
+        "empty": "Aucune limite n'a encore été modifiée.",
+        "when": "Quand",
+        "who": "Qui",
+        "what": "Limite",
+        "before": "Avant",
+        "after": "Après",
+        "reason": "Motif",
+        "removed": "Retiré"
+      },
+      "dialog": {
+        "amount": "Montant en dollars américains",
+        "amount_error": "Saisissez un montant tel que 250 ou 0.50.",
+        "amount_hint": "0 signifie qu'aucune exécution d'IA n'est possible.",
+        "agency": "Agence",
+        "agency_placeholder": "Saisissez un nom",
+        "no_agencies": "Aucune agence trouvée.",
+        "reason": "Motif",
+        "reason_hint": "Au moins {count} caractères. Il est conservé dans le journal d'audit.",
+        "cancel": "Annuler",
+        "save": "Enregistrer",
+        "remove_title": "Retirer le montant propre de {name} ?",
+        "remove_text": "Le montant par défaut par agence s'applique alors de nouveau à cette agence.",
+        "remove": "Retirer"
+      },
+      "saved": "Enregistré.",
+      "save_failed": "Non enregistré. Veuillez réessayer."
+    }
+  }
+}

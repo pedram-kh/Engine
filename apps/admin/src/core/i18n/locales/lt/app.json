@@ -34,7 +34,8 @@
       "featureFlags": "Funkcijų vėliavėlės",
       "automations": "Automations",
       "creatorApp": "Kūrėjų programėlė",
-      "pushDeliveries": "Push pristatymai"
+      "pushDeliveries": "Push pristatymai",
+      "aiLimits": "DI ribos"
     },
     "userMenu": {
       "signOut": "Atsijungti",

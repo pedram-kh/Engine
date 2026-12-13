@@ -34,7 +34,8 @@
       "featureFlags": "Indicatori de funcții",
       "automations": "Automations",
       "creatorApp": "Aplicația creatorilor",
-      "pushDeliveries": "Livrări push"
+      "pushDeliveries": "Livrări push",
+      "aiLimits": "Limite AI"
     },
     "userMenu": {
       "signOut": "Deconectați-vă",

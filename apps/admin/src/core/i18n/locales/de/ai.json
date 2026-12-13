@@ -1,0 +1,84 @@
+{
+  "admin": {
+    "aiLimits": {
+      "title": "KI-Limits",
+      "subtitle": "Wie viel KI-Entwürfe kosten dürfen, in US-Dollar. Die Limits pro Monat zählen ab dem ersten Tag des Monats (UTC).",
+      "off": "KI-Entwürfe sind ausgeschaltet. Schalte zuerst das Feature-Flag ein; dann können die Limits hier gesetzt werden.",
+      "load_failed": "Die KI-Limits konnten nicht geladen werden. Bitte aktualisiere die Seite.",
+      "none_possible": "Kein KI-Lauf ist möglich, bis ein Limit gesetzt ist. Noch zu setzen: {missing}.",
+      "default_missing": "Es ist kein Standard pro Agentur gesetzt: Nur Agenturen mit einem eigenen Betrag können einen Entwurf anfragen.",
+      "provider": {
+        "label": "KI-Dienst",
+        "anthropic": "Anthropic, Modell {model}",
+        "fake": "Beispieltexte, kein KI-Dienst",
+        "off": "Keiner"
+      },
+      "not_ready": {
+        "off": "KI ist auf diesem Server nicht eingerichtet, daher ist kein KI-Lauf möglich.",
+        "no_key": "Der Schlüssel des KI-Dienstes fehlt auf diesem Server, daher ist kein KI-Lauf möglich.",
+        "no_model": "Auf diesem Server ist kein KI-Modell gewählt, daher ist kein KI-Lauf möglich.",
+        "model_price_unknown": "Der Preis des gewählten KI-Modells ist nicht bekannt, daher ist kein KI-Lauf möglich.",
+        "production_route_open": "KI ist auf der Live-Seite noch nicht erlaubt, daher ist kein KI-Lauf möglich.",
+        "other": "KI ist auf diesem Server nicht verfügbar, daher ist kein KI-Lauf möglich."
+      },
+      "used": {
+        "title": "Diesen Monat verbraucht",
+        "of": "{used} von {limit}",
+        "month": "Monat: {month}"
+      },
+      "limits": {
+        "title": "Limits",
+        "platform": "Ganze Plattform, pro Monat",
+        "platform_help": "Alle Agenturen zusammen.",
+        "agency_default": "Standard pro Agentur, pro Monat",
+        "agency_default_help": "Gilt für jede Agentur ohne eigenen Betrag.",
+        "agency": "Eigener Betrag einer Agentur, pro Monat",
+        "run": "Pro Entwurf",
+        "run_help": "Das Meiste, was ein Druck auf den Button kosten darf.",
+        "not_set": "Nicht gesetzt",
+        "set": "Setzen",
+        "change": "Ändern"
+      },
+      "agencies": {
+        "title": "Agenturen",
+        "help": "Agenturen mit einem eigenen Betrag oder mit Verbrauch in diesem Monat.",
+        "empty": "Keine Agentur hat einen eigenen Betrag oder Verbrauch in diesem Monat.",
+        "add": "Einen Betrag für eine Agentur setzen",
+        "agency": "Agentur",
+        "own": "Eigener Betrag",
+        "used": "Diesen Monat verbraucht",
+        "follows_default": "Standard",
+        "remove": "Entfernen"
+      },
+      "changes": {
+        "title": "Letzte Änderungen",
+        "help": "Die letzten 50, die neueste zuerst.",
+        "empty": "Es wurde noch kein Limit geändert.",
+        "when": "Wann",
+        "who": "Wer",
+        "what": "Limit",
+        "before": "Vorher",
+        "after": "Nachher",
+        "reason": "Grund",
+        "removed": "Entfernt"
+      },
+      "dialog": {
+        "amount": "Betrag in US-Dollar",
+        "amount_error": "Gib einen Betrag wie 250 oder 0.50 ein.",
+        "amount_hint": "0 bedeutet, dass kein KI-Lauf möglich ist.",
+        "agency": "Agentur",
+        "agency_placeholder": "Name eingeben",
+        "no_agencies": "Keine Agentur gefunden.",
+        "reason": "Grund",
+        "reason_hint": "Mindestens {count} Zeichen. Er wird im Auditprotokoll gespeichert.",
+        "cancel": "Abbrechen",
+        "save": "Speichern",
+        "remove_title": "Den eigenen Betrag von {name} entfernen?",
+        "remove_text": "Dann gilt für diese Agentur wieder der Standard pro Agentur.",
+        "remove": "Entfernen"
+      },
+      "saved": "Gespeichert.",
+      "save_failed": "Nicht gespeichert. Bitte versuche es erneut."
+    }
+  }
+}

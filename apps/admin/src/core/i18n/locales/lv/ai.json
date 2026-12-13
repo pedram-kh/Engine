@@ -1,0 +1,84 @@
+{
+  "admin": {
+    "aiLimits": {
+      "title": "MI limiti",
+      "subtitle": "Cik drīkst izmaksāt MI melnraksti, ASV dolāros. Mēneša limiti tiek skaitīti no mēneša pirmās dienas (UTC).",
+      "off": "MI melnraksti ir izslēgti. Vispirms ieslēdziet funkcijas karodziņu; tad šeit varēs iestatīt limitus.",
+      "load_failed": "Neizdevās ielādēt MI limitus. Atsvaidziniet lapu.",
+      "none_possible": "Neviens MI darbs nav iespējams, kamēr nav iestatīts limits. Vēl jāiestata: {missing}.",
+      "default_missing": "Noklusējuma limits aģentūrai nav iestatīts: melnrakstu var pieprasīt tikai aģentūras ar savu summu.",
+      "provider": {
+        "label": "MI pakalpojums",
+        "anthropic": "Anthropic, modelis {model}",
+        "fake": "Paraugteksti, bez MI pakalpojuma",
+        "off": "Nav"
+      },
+      "not_ready": {
+        "off": "MI šajā serverī nav iestatīts, tāpēc neviens MI darbs nav iespējams.",
+        "no_key": "Šajā serverī trūkst MI pakalpojuma atslēgas, tāpēc neviens MI darbs nav iespējams.",
+        "no_model": "Šajā serverī nav izvēlēts neviens MI modelis, tāpēc neviens MI darbs nav iespējams.",
+        "model_price_unknown": "Izvēlētā MI modeļa cena nav zināma, tāpēc neviens MI darbs nav iespējams.",
+        "production_route_open": "MI darbojošajā vietnē vēl nav atļauts, tāpēc neviens MI darbs nav iespējams.",
+        "other": "MI šajā serverī nav pieejams, tāpēc neviens MI darbs nav iespējams."
+      },
+      "used": {
+        "title": "Izmantots šomēnes",
+        "of": "{used} no {limit}",
+        "month": "Mēnesis: {month}"
+      },
+      "limits": {
+        "title": "Limiti",
+        "platform": "Visa platforma, mēnesī",
+        "platform_help": "Visas aģentūras kopā.",
+        "agency_default": "Noklusējums katrai aģentūrai, mēnesī",
+        "agency_default_help": "Attiecas uz katru aģentūru bez savas summas.",
+        "agency": "Vienas aģentūras sava summa, mēnesī",
+        "run": "Vienam melnrakstam",
+        "run_help": "Lielākā summa, ko drīkst izmaksāt viens pogas nospiediens.",
+        "not_set": "Nav iestatīts",
+        "set": "Iestatīt",
+        "change": "Mainīt"
+      },
+      "agencies": {
+        "title": "Aģentūras",
+        "help": "Aģentūras ar savu summu vai ar jebkādu izmantojumu šomēnes.",
+        "empty": "Nevienai aģentūrai nav savas summas vai jebkāda izmantojuma šomēnes.",
+        "add": "Iestatīt summu vienai aģentūrai",
+        "agency": "Aģentūra",
+        "own": "Sava summa",
+        "used": "Izmantots šomēnes",
+        "follows_default": "Noklusējums",
+        "remove": "Noņemt"
+      },
+      "changes": {
+        "title": "Pēdējās izmaiņas",
+        "help": "Pēdējās 50, jaunākās pirmās.",
+        "empty": "Neviens limits vēl nav mainīts.",
+        "when": "Kad",
+        "who": "Kas",
+        "what": "Limits",
+        "before": "Pirms",
+        "after": "Pēc",
+        "reason": "Iemesls",
+        "removed": "Noņemts"
+      },
+      "dialog": {
+        "amount": "Summa ASV dolāros",
+        "amount_error": "Ievadiet summu, piemēram, 250 vai 0.50.",
+        "amount_hint": "0 nozīmē, ka neviens MI darbs nav iespējams.",
+        "agency": "Aģentūra",
+        "agency_placeholder": "Ierakstiet nosaukumu",
+        "no_agencies": "Aģentūru nav atrasts.",
+        "reason": "Iemesls",
+        "reason_hint": "Vismaz rakstzīmju: {count}. Tas tiek glabāts audita žurnālā.",
+        "cancel": "Atcelt",
+        "save": "Saglabāt",
+        "remove_title": "Vai noņemt {name} savu summu?",
+        "remove_text": "Tad šai aģentūrai atkal attieksies noklusējuma limits aģentūrai.",
+        "remove": "Noņemt"
+      },
+      "saved": "Saglabāts.",
+      "save_failed": "Nav saglabāts. Lūdzu, mēģiniet vēlreiz."
+    }
+  }
+}

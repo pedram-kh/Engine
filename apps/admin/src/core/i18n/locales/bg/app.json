@@ -34,7 +34,8 @@
       "featureFlags": "Флагове за функции",
       "automations": "Automations",
       "creatorApp": "Приложение за създатели",
-      "pushDeliveries": "Push доставки"
+      "pushDeliveries": "Push доставки",
+      "aiLimits": "Лимити за ИИ"
     },
     "userMenu": {
       "signOut": "Излезте",

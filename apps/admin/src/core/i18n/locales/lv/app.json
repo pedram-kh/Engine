@@ -34,7 +34,8 @@
       "featureFlags": "Funkciju karodziņi",
       "automations": "Automations",
       "creatorApp": "Satura veidotāju lietotne",
-      "pushDeliveries": "Push piegādes"
+      "pushDeliveries": "Push piegādes",
+      "aiLimits": "MI limiti"
     },
     "userMenu": {
       "signOut": "Izrakstīties",

@@ -1,0 +1,84 @@
+{
+  "admin": {
+    "aiLimits": {
+      "title": "Limity AI",
+      "subtitle": "Kolik smějí stát návrhy od AI, v amerických dolarech. Měsíční limity se počítají od prvního dne měsíce (UTC).",
+      "off": "Návrhy od AI jsou vypnuty. Nejprve zapněte přepínač funkce; poté lze zde nastavit limity.",
+      "load_failed": "Nepodařilo se načíst limity AI. Obnovte stránku.",
+      "none_possible": "Dokud není nastaven limit, není možné žádné spuštění AI. Zbývá nastavit: {missing}.",
+      "default_missing": "Není nastaven výchozí limit pro agenturu: o návrh mohou žádat jen agentury s vlastní částkou.",
+      "provider": {
+        "label": "Služba AI",
+        "anthropic": "Anthropic, model {model}",
+        "fake": "Ukázkové texty, žádná služba AI",
+        "off": "Žádná"
+      },
+      "not_ready": {
+        "off": "AI na tomto serveru není nastavena, proto není možné žádné spuštění AI.",
+        "no_key": "Na tomto serveru chybí klíč služby AI, proto není možné žádné spuštění AI.",
+        "no_model": "Na tomto serveru není vybrán žádný model AI, proto není možné žádné spuštění AI.",
+        "model_price_unknown": "Cena vybraného modelu AI není známa, proto není možné žádné spuštění AI.",
+        "production_route_open": "AI zatím není povolena na ostrém webu, proto není možné žádné spuštění AI.",
+        "other": "AI na tomto serveru není dostupná, proto není možné žádné spuštění AI."
+      },
+      "used": {
+        "title": "Využito tento měsíc",
+        "of": "{used} z {limit}",
+        "month": "Měsíc: {month}"
+      },
+      "limits": {
+        "title": "Limity",
+        "platform": "Celá platforma, za měsíc",
+        "platform_help": "Všechny agentury dohromady.",
+        "agency_default": "Výchozí pro agenturu, za měsíc",
+        "agency_default_help": "Platí pro každou agenturu bez vlastní částky.",
+        "agency": "Vlastní částka jedné agentury, za měsíc",
+        "run": "Na návrh",
+        "run_help": "Nejvíc, co smí stát jedno stisknutí tlačítka.",
+        "not_set": "Nenastaveno",
+        "set": "Nastavit",
+        "change": "Změnit"
+      },
+      "agencies": {
+        "title": "Agentury",
+        "help": "Agentury s vlastní částkou nebo s jakýmkoli využitím tento měsíc.",
+        "empty": "Žádná agentura nemá vlastní částku ani využití tento měsíc.",
+        "add": "Nastavit částku pro jednu agenturu",
+        "agency": "Agentura",
+        "own": "Vlastní částka",
+        "used": "Využito tento měsíc",
+        "follows_default": "Výchozí",
+        "remove": "Odebrat"
+      },
+      "changes": {
+        "title": "Poslední změny",
+        "help": "Posledních 50, nejnovější první.",
+        "empty": "Zatím nebyl změněn žádný limit.",
+        "when": "Kdy",
+        "who": "Kdo",
+        "what": "Limit",
+        "before": "Před",
+        "after": "Po",
+        "reason": "Důvod",
+        "removed": "Odebráno"
+      },
+      "dialog": {
+        "amount": "Částka v amerických dolarech",
+        "amount_error": "Zadejte částku, například 250 nebo 0.50.",
+        "amount_hint": "0 znamená, že není možné žádné spuštění AI.",
+        "agency": "Agentura",
+        "agency_placeholder": "Zadejte název",
+        "no_agencies": "Žádná agentura nenalezena.",
+        "reason": "Důvod",
+        "reason_hint": "Nejméně {count} znaků. Uloží se do protokolu auditu.",
+        "cancel": "Zrušit",
+        "save": "Uložit",
+        "remove_title": "Odebrat vlastní částku agentury {name}?",
+        "remove_text": "Pro tuto agenturu pak znovu platí výchozí částka.",
+        "remove": "Odebrat"
+      },
+      "saved": "Uloženo.",
+      "save_failed": "Neuloženo. Zkuste to znovu."
+    }
+  }
+}

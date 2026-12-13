@@ -1,0 +1,84 @@
+{
+  "admin": {
+    "aiLimits": {
+      "title": "AI-gränser",
+      "subtitle": "Hur mycket AI-utkast får kosta, i amerikanska dollar. Gränserna per månad räknas från månadens första dag (UTC).",
+      "off": "AI-utkast är avstängda. Aktivera funktionsflaggan först; sedan kan gränserna sättas här.",
+      "load_failed": "AI-gränserna kunde inte laddas. Uppdatera sidan.",
+      "none_possible": "Ingen AI-körning är möjlig förrän en gräns är satt. Återstår att sätta: {missing}.",
+      "default_missing": "Inget standardbelopp per byrå är satt: bara byråer med ett eget belopp kan begära ett utkast.",
+      "provider": {
+        "label": "AI-tjänst",
+        "anthropic": "Anthropic, modell {model}",
+        "fake": "Exempeltexter, ingen AI-tjänst",
+        "off": "Ingen"
+      },
+      "not_ready": {
+        "off": "AI är inte konfigurerat på den här servern, så ingen AI-körning är möjlig.",
+        "no_key": "AI-tjänstens nyckel saknas på den här servern, så ingen AI-körning är möjlig.",
+        "no_model": "Ingen AI-modell är vald på den här servern, så ingen AI-körning är möjlig.",
+        "model_price_unknown": "Priset på den valda AI-modellen är inte känt, så ingen AI-körning är möjlig.",
+        "production_route_open": "AI är inte tillåtet på den skarpa webbplatsen än, så ingen AI-körning är möjlig.",
+        "other": "AI är inte tillgängligt på den här servern, så ingen AI-körning är möjlig."
+      },
+      "used": {
+        "title": "Använt den här månaden",
+        "of": "{used} av {limit}",
+        "month": "Månad: {month}"
+      },
+      "limits": {
+        "title": "Gränser",
+        "platform": "Hela plattformen, per månad",
+        "platform_help": "Alla byråer tillsammans.",
+        "agency_default": "Standard per byrå, per månad",
+        "agency_default_help": "Gäller varje byrå utan eget belopp.",
+        "agency": "En byrås eget belopp, per månad",
+        "run": "Per utkast",
+        "run_help": "Det mesta som ett tryck på knappen får kosta.",
+        "not_set": "Inte satt",
+        "set": "Sätt",
+        "change": "Ändra"
+      },
+      "agencies": {
+        "title": "Byråer",
+        "help": "Byråer med ett eget belopp eller med någon användning den här månaden.",
+        "empty": "Ingen byrå har ett eget belopp eller någon användning den här månaden.",
+        "add": "Sätt ett belopp för en byrå",
+        "agency": "Byrå",
+        "own": "Eget belopp",
+        "used": "Använt den här månaden",
+        "follows_default": "Standard",
+        "remove": "Ta bort"
+      },
+      "changes": {
+        "title": "Senaste ändringar",
+        "help": "De senaste 50, nyaste först.",
+        "empty": "Ingen gräns har ändrats än.",
+        "when": "När",
+        "who": "Vem",
+        "what": "Gräns",
+        "before": "Före",
+        "after": "Efter",
+        "reason": "Anledning",
+        "removed": "Borttagen"
+      },
+      "dialog": {
+        "amount": "Belopp i amerikanska dollar",
+        "amount_error": "Ange ett belopp som 250 eller 0.50.",
+        "amount_hint": "0 betyder att ingen AI-körning är möjlig.",
+        "agency": "Byrå",
+        "agency_placeholder": "Skriv ett namn",
+        "no_agencies": "Ingen byrå hittades.",
+        "reason": "Anledning",
+        "reason_hint": "Minst {count} tecken. Den sparas i revisionsloggen.",
+        "cancel": "Avbryt",
+        "save": "Spara",
+        "remove_title": "Ta bort {name}s eget belopp?",
+        "remove_text": "Standardbeloppet per byrå gäller då för den här byrån igen.",
+        "remove": "Ta bort"
+      },
+      "saved": "Sparat.",
+      "save_failed": "Sparades inte. Försök igen."
+    }
+  }
+}

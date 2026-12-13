@@ -34,7 +34,8 @@
       "featureFlags": "Feature flags",
       "automations": "Automations",
       "creatorApp": "Creator app",
-      "pushDeliveries": "Push deliveries"
+      "pushDeliveries": "Push deliveries",
+      "aiLimits": "AI limits"
     },
     "userMenu": {
       "signOut": "Sign out",

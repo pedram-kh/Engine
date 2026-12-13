@@ -3,6 +3,7 @@ import { createI18n } from 'vue-i18n'
 
 import { deepMergeLocale } from './deepMerge'
 import enAgencies from './locales/en/agencies.json'
+import enAi from './locales/en/ai.json'
 import enAlerts from './locales/en/alerts.json'
 import enApp from './locales/en/app.json'
 import enAudit from './locales/en/audit.json'
@@ -47,7 +48,8 @@ type MessageSchema = typeof enApp &
   typeof enOperations &
   typeof enSupport &
   typeof enCompliance &
-  typeof enAlerts
+  typeof enAlerts &
+  typeof enAi
 
 // Deep-merge (NOT shallow spread): every admin module locale file
 // (`creators.json`, `agencies.json`, `audit.json`, `automations.json`,
@@ -70,6 +72,7 @@ const enMessages = deepMergeLocale(
   enSupport,
   enCompliance,
   enAlerts,
+  enAi,
 ) as unknown as MessageSchema
 
 /**

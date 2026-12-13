@@ -25,6 +25,7 @@ import { defineComponent, h } from 'vue'
 import enApp from '@/core/i18n/locales/en/app.json'
 import { routes } from '@/modules/auth/routes'
 import { useNavBadges } from '@/core/stores/useNavBadges'
+import { useAdminAuthStore } from '@/modules/auth/stores/useAdminAuthStore'
 import AdminLayout from './AdminLayout.vue'
 
 const SlotMarker = defineComponent({
@@ -120,6 +121,33 @@ describe('AdminLayout — shell (Sprint 13, D-1)', () => {
     await wrapper.vm.$nextTick()
 
     expect(wrapper.find('[data-testid="nav-badge-creatorApprovals"]').text()).toContain('7')
+
+    wrapper.unmount()
+  })
+
+  // PL-9.1 — "AI limits" belongs to a flag: off (or unknown) the menu is exactly what it was, node for node.
+  it('draws "AI limits" only while features.ai is on; off, the menu has the same nodes as before', async () => {
+    const wrapper = await mountLayout()
+    const store = useAdminAuthStore()
+    const tell = async (features: Record<string, boolean> | undefined): Promise<void> => {
+      store.$patch({
+        user: { id: '01ADMIN', type: 'user', attributes: { email: 'a@example.com', features } },
+      } as never)
+      await wrapper.vm.$nextTick()
+    }
+    const menu = (): string =>
+      wrapper.find('[data-testid="admin-sidebar"]').html().replace(/v-\d+/g, 'v')
+    await tell(undefined)
+    const before = menu()
+    expect(before).toContain('nav-automations')
+    await tell({ account_deletion: false, ai: false })
+    expect(menu()).toBe(before)
+    expect(before).not.toContain('nav-aiLimits')
+
+    await tell({ account_deletion: false, ai: true })
+    expect(wrapper.findAll('[data-testid="nav-aiLimits"]')).toHaveLength(1)
+    expect(wrapper.find('[data-testid="nav-aiLimits"]').text()).toBe('AI limits')
+    expect(wrapper.find('[data-testid="nav-aiLimits"]').attributes('href')).toBe('/ai-limits')
 
     wrapper.unmount()
   })

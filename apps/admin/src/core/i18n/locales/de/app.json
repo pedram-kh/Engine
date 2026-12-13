@@ -34,7 +34,8 @@
       "featureFlags": "Feature-Flags",
       "automations": "Automations",
       "creatorApp": "Creator-App",
-      "pushDeliveries": "Push-Zustellungen"
+      "pushDeliveries": "Push-Zustellungen",
+      "aiLimits": "KI-Limits"
     },
     "userMenu": {
       "signOut": "Abmelden",

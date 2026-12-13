@@ -1,0 +1,84 @@
+{
+  "admin": {
+    "aiLimits": {
+      "title": "Omejitve UI",
+      "subtitle": "Koliko lahko stanejo osnutki UI, v ameriških dolarjih. Mesečne omejitve se štejejo od prvega dne v mesecu (UTC).",
+      "off": "Osnutki UI so izklopljeni. Najprej vklopite stikalo funkcije; šele nato je tukaj mogoče nastaviti omejitve.",
+      "load_failed": "Omejitev UI ni bilo mogoče naložiti. Osvežite stran.",
+      "none_possible": "Noben zagon UI ni mogoč, dokler ni nastavljena omejitev. Še treba nastaviti: {missing}.",
+      "default_missing": "Privzeti znesek na agencijo ni nastavljen: osnutek lahko zahtevajo samo agencije z lastnim zneskom.",
+      "provider": {
+        "label": "Storitev UI",
+        "anthropic": "Anthropic, model {model}",
+        "fake": "Vzorčna besedila, brez storitve UI",
+        "off": "Nobena"
+      },
+      "not_ready": {
+        "off": "UI na tem strežniku ni nastavljen, zato noben zagon UI ni mogoč.",
+        "no_key": "Na tem strežniku manjka ključ storitve UI, zato noben zagon UI ni mogoč.",
+        "no_model": "Na tem strežniku ni izbran noben model UI, zato noben zagon UI ni mogoč.",
+        "model_price_unknown": "Cena izbranega modela UI ni znana, zato noben zagon UI ni mogoč.",
+        "production_route_open": "UI na živem spletnem mestu še ni dovoljen, zato noben zagon UI ni mogoč.",
+        "other": "UI na tem strežniku ni na voljo, zato noben zagon UI ni mogoč."
+      },
+      "used": {
+        "title": "Porabljeno ta mesec",
+        "of": "{used} od {limit}",
+        "month": "Mesec: {month}"
+      },
+      "limits": {
+        "title": "Omejitve",
+        "platform": "Celotna platforma, na mesec",
+        "platform_help": "Vse agencije skupaj.",
+        "agency_default": "Privzeto na agencijo, na mesec",
+        "agency_default_help": "Velja za vsako agencijo brez lastnega zneska.",
+        "agency": "Lasten znesek ene agencije, na mesec",
+        "run": "Na osnutek",
+        "run_help": "Največ, kolikor lahko stane en pritisk na gumb.",
+        "not_set": "Ni nastavljeno",
+        "set": "Nastavi",
+        "change": "Spremeni"
+      },
+      "agencies": {
+        "title": "Agencije",
+        "help": "Agencije z lastnim zneskom ali s kakršno koli porabo ta mesec.",
+        "empty": "Nobena agencija nima lastnega zneska ali porabe ta mesec.",
+        "add": "Nastavi znesek za eno agencijo",
+        "agency": "Agencija",
+        "own": "Lasten znesek",
+        "used": "Porabljeno ta mesec",
+        "follows_default": "Privzeto",
+        "remove": "Odstrani"
+      },
+      "changes": {
+        "title": "Zadnje spremembe",
+        "help": "Zadnjih 50, najnovejše na vrhu.",
+        "empty": "Nobena omejitev še ni bila spremenjena.",
+        "when": "Kdaj",
+        "who": "Kdo",
+        "what": "Omejitev",
+        "before": "Prej",
+        "after": "Potem",
+        "reason": "Razlog",
+        "removed": "Odstranjeno"
+      },
+      "dialog": {
+        "amount": "Znesek v ameriških dolarjih",
+        "amount_error": "Vnesite znesek, na primer 250 ali 0.50.",
+        "amount_hint": "0 pomeni, da noben zagon UI ni mogoč.",
+        "agency": "Agencija",
+        "agency_placeholder": "Vpišite ime",
+        "no_agencies": "Nobena agencija ni bila najdena.",
+        "reason": "Razlog",
+        "reason_hint": "Vsaj {count} znakov. Shrani se v revizijsko sled.",
+        "cancel": "Prekliči",
+        "save": "Shrani",
+        "remove_title": "Odstranim lasten znesek agencije {name}?",
+        "remove_text": "Za to agencijo potem spet velja privzeti znesek na agencijo.",
+        "remove": "Odstrani"
+      },
+      "saved": "Shranjeno.",
+      "save_failed": "Ni shranjeno. Poskusite znova."
+    }
+  }
+}

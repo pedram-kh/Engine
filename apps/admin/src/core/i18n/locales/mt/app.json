@@ -34,7 +34,8 @@
       "featureFlags": "Bnadar tal-karatteristiċi",
       "automations": "Automations",
       "creatorApp": "App tal-kreaturi",
-      "pushDeliveries": "Konsenji push"
+      "pushDeliveries": "Konsenji push",
+      "aiLimits": "Limiti tal-AI"
     },
     "userMenu": {
       "signOut": "Oħroġ",

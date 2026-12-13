@@ -146,6 +146,7 @@ export const errorRoutes: RouteRecordRaw[] = [
 ]
 
 import { agenciesRoutes } from '@/modules/agencies/routes'
+import { aiLimitsRoutes } from '@/modules/ai-limits/routes'
 import { alertsRoutes } from '@/modules/alerts/routes'
 import { auditRoutes } from '@/modules/audit/routes'
 import { automationsRoutes } from '@/modules/automations/routes'
@@ -184,5 +185,6 @@ export const routes: RouteRecordRaw[] = [
   ...complianceRoutes,
   ...featureFlagsRoutes,
   ...automationsRoutes,
+  ...aiLimitsRoutes,
   ...errorRoutes,
 ]

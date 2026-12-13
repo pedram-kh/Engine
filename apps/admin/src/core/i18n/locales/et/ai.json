@@ -1,0 +1,84 @@
+{
+  "admin": {
+    "aiLimits": {
+      "title": "TI piirangud",
+      "subtitle": "Kui palju TI mustandid võivad maksta, USA dollarites. Kuupiirangud loetakse kuu esimesest päevast (UTC).",
+      "off": "TI mustandid on välja lülitatud. Lülita kõigepealt sisse funktsioonilipp; siis saab siin piiranguid seada.",
+      "load_failed": "TI piiranguid ei õnnestunud laadida. Värskenda lehte.",
+      "none_possible": "Ükski TI käivitus pole võimalik, kuni piirang on seadmata. Seadmata: {missing}.",
+      "default_missing": "Agentuuri vaikesummat pole seatud: mustandit saavad küsida ainult agentuurid, kellel on oma summa.",
+      "provider": {
+        "label": "TI-teenus",
+        "anthropic": "Anthropic, mudel {model}",
+        "fake": "Näidistekstid, TI-teenust pole",
+        "off": "Puudub"
+      },
+      "not_ready": {
+        "off": "TI pole sellel serveril seadistatud, seega ükski TI käivitus pole võimalik.",
+        "no_key": "TI-teenuse võti puudub sellel serveril, seega ükski TI käivitus pole võimalik.",
+        "no_model": "Sellel serveril pole TI mudelit valitud, seega ükski TI käivitus pole võimalik.",
+        "model_price_unknown": "Valitud TI mudeli hind pole teada, seega ükski TI käivitus pole võimalik.",
+        "production_route_open": "TI pole töötaval saidil veel lubatud, seega ükski TI käivitus pole võimalik.",
+        "other": "TI pole sellel serveril saadaval, seega ükski TI käivitus pole võimalik."
+      },
+      "used": {
+        "title": "Kasutatud sel kuul",
+        "of": "{used} / {limit}",
+        "month": "Kuu: {month}"
+      },
+      "limits": {
+        "title": "Piirangud",
+        "platform": "Kogu platvorm, kuus",
+        "platform_help": "Kõik agentuurid kokku.",
+        "agency_default": "Agentuuri vaikesumma, kuus",
+        "agency_default_help": "Kehtib igale agentuurile, kellel pole oma summat.",
+        "agency": "Ühe agentuuri oma summa, kuus",
+        "run": "Mustandi kohta",
+        "run_help": "Kõige rohkem, mis üks nupuvajutus võib maksta.",
+        "not_set": "Seadmata",
+        "set": "Seatud",
+        "change": "Muuda"
+      },
+      "agencies": {
+        "title": "Agentuurid",
+        "help": "Agentuurid, kellel on oma summa või kes on sel kuul TI-d kasutanud.",
+        "empty": "Ühelgi agentuuril pole oma summat ega kasutust sel kuul.",
+        "add": "Sea ühele agentuurile summa",
+        "agency": "Agentuur",
+        "own": "Oma summa",
+        "used": "Kasutatud sel kuul",
+        "follows_default": "Vaikesumma",
+        "remove": "Eemalda"
+      },
+      "changes": {
+        "title": "Viimased muudatused",
+        "help": "Viimased 50, uuemad enne.",
+        "empty": "Ühtegi piirangut pole veel muudetud.",
+        "when": "Millal",
+        "who": "Kes",
+        "what": "Piirang",
+        "before": "Enne",
+        "after": "Pärast",
+        "reason": "Põhjus",
+        "removed": "Eemaldatud"
+      },
+      "dialog": {
+        "amount": "Summa USA dollarites",
+        "amount_error": "Sisesta summa, näiteks 250 või 0.50.",
+        "amount_hint": "0 tähendab, et ükski TI käivitus pole võimalik.",
+        "agency": "Agentuur",
+        "agency_placeholder": "Sisesta nimi",
+        "no_agencies": "Agentuuri ei leitud.",
+        "reason": "Põhjus",
+        "reason_hint": "Vähemalt {count} tähemärki. See salvestatakse auditilogisse.",
+        "cancel": "Tühista",
+        "save": "Salvesta",
+        "remove_title": "Kas eemaldada agentuuri {name} oma summa?",
+        "remove_text": "Siis kehtib sellele agentuurile uuesti agentuuri vaikesumma.",
+        "remove": "Eemalda"
+      },
+      "saved": "Salvestatud.",
+      "save_failed": "Ei salvestatud. Proovi uuesti."
+    }
+  }
+}

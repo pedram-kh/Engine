@@ -1,0 +1,84 @@
+{
+  "admin": {
+    "aiLimits": {
+      "title": "Limites de IA",
+      "subtitle": "Quanto os rascunhos de IA podem custar, em dólares americanos. Os limites por mês contam a partir do primeiro dia do mês (UTC).",
+      "off": "Os rascunhos de IA estão desligados. Ative primeiro a funcionalidade; só depois se podem definir aqui os limites.",
+      "load_failed": "Não foi possível carregar os limites de IA. Atualize a página.",
+      "none_possible": "Nenhuma execução de IA é possível até ser definido um limite. Falta definir: {missing}.",
+      "default_missing": "Não há um valor por defeito por agência: só as agências com um valor próprio podem pedir um rascunho.",
+      "provider": {
+        "label": "Serviço de IA",
+        "anthropic": "Anthropic, modelo {model}",
+        "fake": "Textos de exemplo, sem serviço de IA",
+        "off": "Nenhum"
+      },
+      "not_ready": {
+        "off": "A IA não está configurada neste servidor, por isso nenhuma execução de IA é possível.",
+        "no_key": "Falta neste servidor a chave do serviço de IA, por isso nenhuma execução de IA é possível.",
+        "no_model": "Não há nenhum modelo de IA escolhido neste servidor, por isso nenhuma execução de IA é possível.",
+        "model_price_unknown": "O preço do modelo de IA escolhido não é conhecido, por isso nenhuma execução de IA é possível.",
+        "production_route_open": "A IA ainda não é permitida no site em produção, por isso nenhuma execução de IA é possível.",
+        "other": "A IA não está disponível neste servidor, por isso nenhuma execução de IA é possível."
+      },
+      "used": {
+        "title": "Usado este mês",
+        "of": "{used} de {limit}",
+        "month": "Mês: {month}"
+      },
+      "limits": {
+        "title": "Limites",
+        "platform": "Toda a plataforma, por mês",
+        "platform_help": "Todas as agências em conjunto.",
+        "agency_default": "Valor por defeito por agência, por mês",
+        "agency_default_help": "Vale para todas as agências sem um valor próprio.",
+        "agency": "Valor próprio de uma agência, por mês",
+        "run": "Por rascunho",
+        "run_help": "O máximo que um clique no botão pode custar.",
+        "not_set": "Não definido",
+        "set": "Definir",
+        "change": "Alterar"
+      },
+      "agencies": {
+        "title": "Agências",
+        "help": "Agências com um valor próprio ou com algum uso este mês.",
+        "empty": "Nenhuma agência tem um valor próprio ou algum uso este mês.",
+        "add": "Definir um valor para uma agência",
+        "agency": "Agência",
+        "own": "Valor próprio",
+        "used": "Usado este mês",
+        "follows_default": "Por defeito",
+        "remove": "Remover"
+      },
+      "changes": {
+        "title": "Últimas alterações",
+        "help": "As últimas 50, das mais recentes para as mais antigas.",
+        "empty": "Ainda nenhum limite foi alterado.",
+        "when": "Quando",
+        "who": "Quem",
+        "what": "Limite",
+        "before": "Antes",
+        "after": "Depois",
+        "reason": "Motivo",
+        "removed": "Removido"
+      },
+      "dialog": {
+        "amount": "Valor em dólares americanos",
+        "amount_error": "Introduza um valor como 250 ou 0.50.",
+        "amount_hint": "0 significa que nenhuma execução de IA é possível.",
+        "agency": "Agência",
+        "agency_placeholder": "Escreva um nome",
+        "no_agencies": "Nenhuma agência encontrada.",
+        "reason": "Motivo",
+        "reason_hint": "Pelo menos {count} caracteres. Fica guardado no registo de auditoria.",
+        "cancel": "Cancelar",
+        "save": "Guardar",
+        "remove_title": "Remover o valor próprio de {name}?",
+        "remove_text": "O valor por defeito por agência volta então a valer para esta agência.",
+        "remove": "Remover"
+      },
+      "saved": "Guardado.",
+      "save_failed": "Não foi guardado. Tente novamente."
+    }
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "admin": {
+    "aiLimits": {
+      "title": "Límites de IA",
+      "subtitle": "Cuánto pueden costar los borradores de IA, en dólares estadounidenses. Los límites por mes cuentan desde el primer día del mes (UTC).",
+      "off": "Los borradores de IA están desactivados. Activa primero el indicador de la función; entonces se podrán fijar aquí los límites.",
+      "load_failed": "No hemos podido cargar los límites de IA. Actualiza la página.",
+      "none_possible": "No es posible ninguna ejecución de IA hasta que se fije un límite. Falta por fijar: {missing}.",
+      "default_missing": "No hay un valor por defecto por agencia: solo las agencias con un importe propio pueden pedir un borrador.",
+      "provider": {
+        "label": "Servicio de IA",
+        "anthropic": "Anthropic, modelo {model}",
+        "fake": "Textos de muestra, sin servicio de IA",
+        "off": "Ninguno"
+      },
+      "not_ready": {
+        "off": "La IA no está configurada en este servidor, así que no es posible ninguna ejecución de IA.",
+        "no_key": "Falta la clave del servicio de IA en este servidor, así que no es posible ninguna ejecución de IA.",
+        "no_model": "No se ha elegido ningún modelo de IA en este servidor, así que no es posible ninguna ejecución de IA.",
+        "model_price_unknown": "No se conoce el precio del modelo de IA elegido, así que no es posible ninguna ejecución de IA.",
+        "production_route_open": "La IA aún no está permitida en el sitio en producción, así que no es posible ninguna ejecución de IA.",
+        "other": "La IA no está disponible en este servidor, así que no es posible ninguna ejecución de IA."
+      },
+      "used": {
+        "title": "Usado este mes",
+        "of": "{used} de {limit}",
+        "month": "Mes: {month}"
+      },
+      "limits": {
+        "title": "Límites",
+        "platform": "Toda la plataforma, por mes",
+        "platform_help": "Todas las agencias juntas.",
+        "agency_default": "Valor por defecto por agencia, por mes",
+        "agency_default_help": "Vale para cada agencia sin un importe propio.",
+        "agency": "Importe propio de una agencia, por mes",
+        "run": "Por borrador",
+        "run_help": "Lo máximo que puede costar una pulsación del botón.",
+        "not_set": "Sin fijar",
+        "set": "Fijar",
+        "change": "Cambiar"
+      },
+      "agencies": {
+        "title": "Agencias",
+        "help": "Agencias con un importe propio o con algún uso este mes.",
+        "empty": "Ninguna agencia tiene un importe propio ni uso este mes.",
+        "add": "Fijar un importe para una agencia",
+        "agency": "Agencia",
+        "own": "Importe propio",
+        "used": "Usado este mes",
+        "follows_default": "Por defecto",
+        "remove": "Quitar"
+      },
+      "changes": {
+        "title": "Últimos cambios",
+        "help": "Los últimos 50, el más reciente primero.",
+        "empty": "Todavía no se ha cambiado ningún límite.",
+        "when": "Cuándo",
+        "who": "Quién",
+        "what": "Límite",
+        "before": "Antes",
+        "after": "Después",
+        "reason": "Motivo",
+        "removed": "Quitado"
+      },
+      "dialog": {
+        "amount": "Importe en dólares estadounidenses",
+        "amount_error": "Introduce un importe como 250 o 0.50.",
+        "amount_hint": "0 significa que no es posible ninguna ejecución de IA.",
+        "agency": "Agencia",
+        "agency_placeholder": "Escribe un nombre",
+        "no_agencies": "No se ha encontrado ninguna agencia.",
+        "reason": "Motivo",
+        "reason_hint": "Al menos {count} caracteres. Se guarda en el registro de auditoría.",
+        "cancel": "Cancelar",
+        "save": "Guardar",
+        "remove_title": "¿Quitar el importe propio de {name}?",
+        "remove_text": "Entonces vuelve a valer para esta agencia el valor por defecto por agencia.",
+        "remove": "Quitar"
+      },
+      "saved": "Guardado.",
+      "save_failed": "No se ha guardado. Inténtalo de nuevo."
+    }
+  }
+}

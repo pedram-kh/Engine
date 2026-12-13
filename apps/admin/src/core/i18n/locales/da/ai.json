@@ -1,0 +1,84 @@
+{
+  "admin": {
+    "aiLimits": {
+      "title": "AI-grænser",
+      "subtitle": "Hvor meget AI-udkast må koste, i amerikanske dollars. Grænserne pr. måned tæller fra månedens første dag (UTC).",
+      "off": "AI-udkast er slået fra. Slå først funktionsflaget til; så kan grænserne sættes her.",
+      "load_failed": "AI-grænserne kunne ikke indlæses. Opdater venligst siden.",
+      "none_possible": "Ingen AI-kørsel er mulig, før en grænse er sat. Mangler at blive sat: {missing}.",
+      "default_missing": "Der er ikke sat en standard pr. bureau: kun bureauer med et eget beløb kan bede om et udkast.",
+      "provider": {
+        "label": "AI-tjeneste",
+        "anthropic": "Anthropic, model {model}",
+        "fake": "Eksempeltekster, ingen AI-tjeneste",
+        "off": "Ingen"
+      },
+      "not_ready": {
+        "off": "AI er ikke sat op på denne server, så ingen AI-kørsel er mulig.",
+        "no_key": "AI-tjenestens nøgle mangler på denne server, så ingen AI-kørsel er mulig.",
+        "no_model": "Der er ikke valgt nogen AI-model på denne server, så ingen AI-kørsel er mulig.",
+        "model_price_unknown": "Prisen på den valgte AI-model er ikke kendt, så ingen AI-kørsel er mulig.",
+        "production_route_open": "AI er endnu ikke tilladt på det live site, så ingen AI-kørsel er mulig.",
+        "other": "AI er ikke tilgængelig på denne server, så ingen AI-kørsel er mulig."
+      },
+      "used": {
+        "title": "Brugt denne måned",
+        "of": "{used} af {limit}",
+        "month": "Måned: {month}"
+      },
+      "limits": {
+        "title": "Grænser",
+        "platform": "Hele platformen, pr. måned",
+        "platform_help": "Alle bureauer tilsammen.",
+        "agency_default": "Standard pr. bureau, pr. måned",
+        "agency_default_help": "Gælder for hvert bureau uden et eget beløb.",
+        "agency": "Ét bureaus eget beløb, pr. måned",
+        "run": "Pr. udkast",
+        "run_help": "Det meste, ét tryk på knappen må koste.",
+        "not_set": "Ikke sat",
+        "set": "Sæt",
+        "change": "Ændr"
+      },
+      "agencies": {
+        "title": "Bureauer",
+        "help": "Bureauer med et eget beløb eller med forbrug denne måned.",
+        "empty": "Intet bureau har et eget beløb eller forbrug denne måned.",
+        "add": "Sæt et beløb for ét bureau",
+        "agency": "Bureau",
+        "own": "Eget beløb",
+        "used": "Brugt denne måned",
+        "follows_default": "Standard",
+        "remove": "Fjern"
+      },
+      "changes": {
+        "title": "Seneste ændringer",
+        "help": "De seneste 50, nyeste først.",
+        "empty": "Ingen grænse er ændret endnu.",
+        "when": "Hvornår",
+        "who": "Hvem",
+        "what": "Grænse",
+        "before": "Før",
+        "after": "Efter",
+        "reason": "Årsag",
+        "removed": "Fjernet"
+      },
+      "dialog": {
+        "amount": "Beløb i amerikanske dollars",
+        "amount_error": "Skriv et beløb som 250 eller 0.50.",
+        "amount_hint": "0 betyder, at ingen AI-kørsel er mulig.",
+        "agency": "Bureau",
+        "agency_placeholder": "Skriv et navn",
+        "no_agencies": "Intet bureau fundet.",
+        "reason": "Årsag",
+        "reason_hint": "Mindst {count} tegn. Den gemmes i revisionsloggen.",
+        "cancel": "Annuller",
+        "save": "Gem",
+        "remove_title": "Vil du fjerne {name}s eget beløb?",
+        "remove_text": "Standarden pr. bureau gælder så igen for dette bureau.",
+        "remove": "Fjern"
+      },
+      "saved": "Gemt.",
+      "save_failed": "Ikke gemt. Prøv igen."
+    }
+  }
+}

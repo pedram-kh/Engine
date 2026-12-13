@@ -1,0 +1,84 @@
+{
+  "admin": {
+    "aiLimits": {
+      "title": "MI-korlátok",
+      "subtitle": "Mennyibe kerülhetnek az MI-vázlatok, amerikai dollárban. A havi korlátok a hónap első napjától számítanak (UTC).",
+      "off": "Az MI-vázlatok ki vannak kapcsolva. Először kapcsold be a funkciójelzőt; utána itt állíthatók be a korlátok.",
+      "load_failed": "Nem sikerült betölteni az MI-korlátokat. Frissítsd az oldalt.",
+      "none_possible": "Egyetlen MI-futtatás sem lehetséges, amíg nincs korlát beállítva. Még beállítandó: {missing}.",
+      "default_missing": "Nincs alapértelmezett összeg ügynökségenként: csak a saját összeggel rendelkező ügynökségek kérhetnek vázlatot.",
+      "provider": {
+        "label": "MI-szolgáltatás",
+        "anthropic": "Anthropic, modell: {model}",
+        "fake": "Mintaszövegek, nincs MI-szolgáltatás",
+        "off": "Nincs"
+      },
+      "not_ready": {
+        "off": "Az MI nincs beállítva ezen a szerveren, ezért egyetlen MI-futtatás sem lehetséges.",
+        "no_key": "Az MI-szolgáltatás kulcsa hiányzik ezen a szerveren, ezért egyetlen MI-futtatás sem lehetséges.",
+        "no_model": "Ezen a szerveren nincs MI-modell kiválasztva, ezért egyetlen MI-futtatás sem lehetséges.",
+        "model_price_unknown": "A kiválasztott MI-modell ára nem ismert, ezért egyetlen MI-futtatás sem lehetséges.",
+        "production_route_open": "Az MI még nem engedélyezett az éles oldalon, ezért egyetlen MI-futtatás sem lehetséges.",
+        "other": "Az MI nem érhető el ezen a szerveren, ezért egyetlen MI-futtatás sem lehetséges."
+      },
+      "used": {
+        "title": "Felhasználva ebben a hónapban",
+        "of": "{used} / {limit}",
+        "month": "Hónap: {month}"
+      },
+      "limits": {
+        "title": "Korlátok",
+        "platform": "Az egész platform, havonta",
+        "platform_help": "Az összes ügynökség együtt.",
+        "agency_default": "Alapértelmezett ügynökségenként, havonta",
+        "agency_default_help": "Minden olyan ügynökségre érvényes, amelynek nincs saját összege.",
+        "agency": "Egy ügynökség saját összege, havonta",
+        "run": "Vázlatonként",
+        "run_help": "A legtöbb, amibe egyetlen gombnyomás kerülhet.",
+        "not_set": "Nincs beállítva",
+        "set": "Beállítva",
+        "change": "Módosítás"
+      },
+      "agencies": {
+        "title": "Ügynökségek",
+        "help": "Saját összeggel rendelkező vagy ebben a hónapban bármennyit használó ügynökségek.",
+        "empty": "Egyetlen ügynökségnek sincs saját összege vagy használata ebben a hónapban.",
+        "add": "Összeg beállítása egy ügynökségnek",
+        "agency": "Ügynökség",
+        "own": "Saját összeg",
+        "used": "Felhasználva ebben a hónapban",
+        "follows_default": "Alapértelmezett",
+        "remove": "Eltávolítás"
+      },
+      "changes": {
+        "title": "Utolsó módosítások",
+        "help": "Az utolsó 50, a legújabb elöl.",
+        "empty": "Még egyetlen korlát sem változott.",
+        "when": "Mikor",
+        "who": "Ki",
+        "what": "Korlát",
+        "before": "Előtte",
+        "after": "Utána",
+        "reason": "Indok",
+        "removed": "Eltávolítva"
+      },
+      "dialog": {
+        "amount": "Összeg amerikai dollárban",
+        "amount_error": "Adj meg egy összeget, például 250 vagy 0.50.",
+        "amount_hint": "A 0 azt jelenti, hogy egyetlen MI-futtatás sem lehetséges.",
+        "agency": "Ügynökség",
+        "agency_placeholder": "Írj be egy nevet",
+        "no_agencies": "Nem található ügynökség.",
+        "reason": "Indok",
+        "reason_hint": "Legalább {count} karakter. Az auditnaplóban megmarad.",
+        "cancel": "Mégse",
+        "save": "Mentés",
+        "remove_title": "Eltávolítod {name} saját összegét?",
+        "remove_text": "Ekkor erre az ügynökségre újra az ügynökségenkénti alapértelmezett összeg érvényes.",
+        "remove": "Eltávolítás"
+      },
+      "saved": "Mentve.",
+      "save_failed": "Nem lett mentve. Próbáld újra."
+    }
+  }
+}

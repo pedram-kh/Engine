@@ -1,0 +1,84 @@
+{
+  "admin": {
+    "aiLimits": {
+      "title": "Limiti tal-AI",
+      "subtitle": "Kemm jistgħu jiswew l-abbozzi tal-AI, f'dollari Amerikani. Il-limiti ta' kull xahar jgħoddu mill-ewwel jum tax-xahar (UTC).",
+      "off": "L-abbozzi tal-AI huma mitfija. Ixgħel l-ewwel il-bandiera tal-karatteristika; imbagħad il-limiti jistgħu jiġu ssettjati hawn.",
+      "load_failed": "Il-limiti tal-AI ma setgħux jitgħabbew. Jekk jogħġbok erġa' ġedded il-paġna.",
+      "none_possible": "L-ebda ġirja tal-AI ma hija possibbli sakemm ma jiġix issettjat limitu. Għad irid jiġi ssettjat: {missing}.",
+      "default_missing": "Ma ġie ssettjat l-ebda valur awtomatiku għal kull aġenzija: aġenziji biss b'ammont tagħhom jistgħu jitolbu abbozz.",
+      "provider": {
+        "label": "Servizz tal-AI",
+        "anthropic": "Anthropic, mudell {model}",
+        "fake": "Testi ta' kampjun, l-ebda servizz tal-AI",
+        "off": "L-ebda wieħed"
+      },
+      "not_ready": {
+        "off": "L-AI mhix issettjata fuq dan is-server, allura l-ebda ġirja tal-AI mhi possibbli.",
+        "no_key": "Iċ-ċavetta tas-servizz tal-AI nieqsa fuq dan is-server, allura l-ebda ġirja tal-AI mhi possibbli.",
+        "no_model": "L-ebda mudell tal-AI ma ntgħażel fuq dan is-server, allura l-ebda ġirja tal-AI mhi possibbli.",
+        "model_price_unknown": "Il-prezz tal-mudell tal-AI magħżul mhuwiex magħruf, allura l-ebda ġirja tal-AI mhi possibbli.",
+        "production_route_open": "L-AI għadha ma tistax tintuża fuq is-sit ħaj, allura l-ebda ġirja tal-AI mhi possibbli.",
+        "other": "L-AI mhix disponibbli fuq dan is-server, allura l-ebda ġirja tal-AI mhi possibbli."
+      },
+      "used": {
+        "title": "Użat dan ix-xahar",
+        "of": "{used} minn {limit}",
+        "month": "Xahar: {month}"
+      },
+      "limits": {
+        "title": "Limiti",
+        "platform": "Il-pjattaforma kollha, fix-xahar",
+        "platform_help": "L-aġenziji kollha flimkien.",
+        "agency_default": "Valur awtomatiku għal kull aġenzija, fix-xahar",
+        "agency_default_help": "Japplika għal kull aġenzija mingħajr ammont tagħha.",
+        "agency": "L-ammont ta' aġenzija waħda, fix-xahar",
+        "run": "Għal kull abbozz",
+        "run_help": "L-ogħla ammont li tista' tiswa pressa waħda tal-buttuna.",
+        "not_set": "Mhux issettjat",
+        "set": "Issettja",
+        "change": "Biddel"
+      },
+      "agencies": {
+        "title": "Aġenziji",
+        "help": "Aġenziji b'ammont tagħhom jew b'xi użu dan ix-xahar.",
+        "empty": "L-ebda aġenzija m'għandha ammont tagħha jew xi użu dan ix-xahar.",
+        "add": "Issettja ammont għal aġenzija waħda",
+        "agency": "Aġenzija",
+        "own": "Ammont tagħha",
+        "used": "Użat dan ix-xahar",
+        "follows_default": "Awtomatiku",
+        "remove": "Neħħi"
+      },
+      "changes": {
+        "title": "L-aħħar bidliet",
+        "help": "L-aħħar 50, l-aktar ġodda l-ewwel.",
+        "empty": "Għadu ma nbidel l-ebda limitu.",
+        "when": "Meta",
+        "who": "Min",
+        "what": "Limitu",
+        "before": "Qabel",
+        "after": "Wara",
+        "reason": "Raġuni",
+        "removed": "Imneħħi"
+      },
+      "dialog": {
+        "amount": "Ammont f'dollari Amerikani",
+        "amount_error": "Daħħal ammont bħal 250 jew 0.50.",
+        "amount_hint": "0 ifisser li l-ebda ġirja tal-AI mhi possibbli.",
+        "agency": "Aġenzija",
+        "agency_placeholder": "Ikteb isem",
+        "no_agencies": "Ma nstabet l-ebda aġenzija.",
+        "reason": "Raġuni",
+        "reason_hint": "Mill-inqas karattri: {count}. Tinżamm fil-ġurnal tal-awditjar.",
+        "cancel": "Ikkanċella",
+        "save": "Issejvja",
+        "remove_title": "Tneħħi l-ammont ta' {name}?",
+        "remove_text": "Mbagħad il-valur awtomatiku għal kull aġenzija jerġa' japplika għal din l-aġenzija.",
+        "remove": "Neħħi"
+      },
+      "saved": "Sejvjat.",
+      "save_failed": "Ma ssejvjax. Jekk jogħġbok erġa' pprova."
+    }
+  }
+}

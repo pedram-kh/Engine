@@ -34,7 +34,8 @@
       "featureFlags": "Indicateurs de fonctionnalités",
       "automations": "Automations",
       "creatorApp": "App créateur",
-      "pushDeliveries": "Envois push"
+      "pushDeliveries": "Envois push",
+      "aiLimits": "Limites d'IA"
     },
     "userMenu": {
       "signOut": "Se déconnecter",

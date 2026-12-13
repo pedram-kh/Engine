@@ -22,7 +22,7 @@
  * tokens never resolve).
  */
 
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 import { storeToRefs } from 'pinia'
@@ -46,6 +46,15 @@ const router = useRouter()
 const authStore = useAdminAuthStore()
 
 const { user, isLoggingOut } = storeToRefs(authStore)
+/** PL-9.1: an entry that belongs to a feature is left out of the list while the feature is off, so it leaves no node. */
+const entries = computed(() =>
+  NAV_ENTRIES.filter(
+    (e) =>
+      isNavGroup(e) ||
+      e.feature === undefined ||
+      user.value?.attributes.features?.[e.feature] === true,
+  ),
+)
 const navBadges = useNavBadges()
 const { creatorApprovals, kycQueue } = storeToRefs(navBadges)
 
@@ -102,7 +111,7 @@ async function signOut(): Promise<void> {
       <v-divider />
 
       <v-list v-model:opened="openedGroups" nav density="compact" class="mt-1">
-        <template v-for="entry in NAV_ENTRIES" :key="entry.key">
+        <template v-for="entry in entries" :key="entry.key">
           <!-- Group with children -->
           <v-list-group v-if="isNavGroup(entry)" :value="entry.key">
             <template #activator="{ props: groupProps }">

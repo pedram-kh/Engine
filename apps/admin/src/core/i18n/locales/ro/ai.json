@@ -1,0 +1,84 @@
+{
+  "admin": {
+    "aiLimits": {
+      "title": "Limite AI",
+      "subtitle": "Cât pot costa propunerile AI, în dolari americani. Limitele lunare se numără de la prima zi a lunii (UTC).",
+      "off": "Propunerile AI sunt oprite. Activează mai întâi indicatorul de funcție; abia apoi se pot seta limitele aici.",
+      "load_failed": "Nu am putut încărca limitele AI. Reîncarcă pagina.",
+      "none_possible": "Nicio rulare AI nu este posibilă până nu este setată o limită. Mai trebuie setat: {missing}.",
+      "default_missing": "Nu este setată nicio valoare implicită per agenție: doar agențiile cu o sumă proprie pot cere o propunere.",
+      "provider": {
+        "label": "Serviciu AI",
+        "anthropic": "Anthropic, model {model}",
+        "fake": "Texte de probă, fără serviciu AI",
+        "off": "Niciunul"
+      },
+      "not_ready": {
+        "off": "AI nu este configurat pe acest server, deci nicio rulare AI nu este posibilă.",
+        "no_key": "Cheia serviciului AI lipsește de pe acest server, deci nicio rulare AI nu este posibilă.",
+        "no_model": "Pe acest server nu este ales niciun model AI, deci nicio rulare AI nu este posibilă.",
+        "model_price_unknown": "Prețul modelului AI ales nu este cunoscut, deci nicio rulare AI nu este posibilă.",
+        "production_route_open": "AI nu este încă permis pe site-ul live, deci nicio rulare AI nu este posibilă.",
+        "other": "AI nu este disponibil pe acest server, deci nicio rulare AI nu este posibilă."
+      },
+      "used": {
+        "title": "Folosit luna aceasta",
+        "of": "{used} din {limit}",
+        "month": "Luna: {month}"
+      },
+      "limits": {
+        "title": "Limite",
+        "platform": "Toată platforma, pe lună",
+        "platform_help": "Toate agențiile la un loc.",
+        "agency_default": "Valoare implicită per agenție, pe lună",
+        "agency_default_help": "Se aplică fiecărei agenții fără o sumă proprie.",
+        "agency": "Suma proprie a unei agenții, pe lună",
+        "run": "Per propunere",
+        "run_help": "Cel mai mult ce poate costa o apăsare a butonului.",
+        "not_set": "Nesetat",
+        "set": "Setează",
+        "change": "Schimbă"
+      },
+      "agencies": {
+        "title": "Agenții",
+        "help": "Agenții cu o sumă proprie sau cu orice consum luna aceasta.",
+        "empty": "Nicio agenție nu are o sumă proprie sau vreun consum luna aceasta.",
+        "add": "Setează o sumă pentru o agenție",
+        "agency": "Agenție",
+        "own": "Sumă proprie",
+        "used": "Folosit luna aceasta",
+        "follows_default": "Implicit",
+        "remove": "Elimină"
+      },
+      "changes": {
+        "title": "Ultimele modificări",
+        "help": "Ultimele 50, cele mai noi primele.",
+        "empty": "Nicio limită nu a fost modificată încă.",
+        "when": "Când",
+        "who": "Cine",
+        "what": "Limită",
+        "before": "Înainte",
+        "after": "După",
+        "reason": "Motiv",
+        "removed": "Eliminată"
+      },
+      "dialog": {
+        "amount": "Suma în dolari americani",
+        "amount_error": "Introdu o sumă precum 250 sau 0.50.",
+        "amount_hint": "0 înseamnă că nicio rulare AI nu este posibilă.",
+        "agency": "Agenție",
+        "agency_placeholder": "Scrie un nume",
+        "no_agencies": "Nu a fost găsită nicio agenție.",
+        "reason": "Motiv",
+        "reason_hint": "Cel puțin {count} caractere. Se păstrează în jurnalul de audit.",
+        "cancel": "Anulează",
+        "save": "Salvează",
+        "remove_title": "Elimini suma proprie a agenției {name}?",
+        "remove_text": "Valoarea implicită per agenție se aplică din nou acestei agenții.",
+        "remove": "Elimină"
+      },
+      "saved": "Salvat.",
+      "save_failed": "Nu s-a salvat. Încearcă din nou."
+    }
+  }
+}
