@@ -236,3 +236,21 @@ read again.
 - The breaks, and several small edits, were written by script instead of the file tool.
 - `git stash` was used once to see the waves pin red without its fix; the change was put back at once.
 - The Waves folder was not run before the earlier push (above).
+
+## Second addendum, the same day: the other red job of run 49140759131
+
+Read after the push of `f7546dba`. The run ended "cancelled": the new push cancels a run of the same branch that is still going, so its
+job "Backend (Pest on PostgreSQL, whole suite)" has no result. "E2E — main SPA" had failed before that, on `pl8-agency.spec.ts`, test 2:
+Anna pressed "Ads" and the page did not come. The PL-8X specs after it did not run there.
+
+**Cause:** the test environment, not the product. That run was the first in CI to hold this spec. CI starts the portal's dev server cold;
+it found new Vuetify modules at the first visit and reloaded the page, and the press was lost. The main and admin apps prevent this with
+a list of modules bundled at the start; the portal had none. Here the cache was warm, so it was never seen. **Reproduced:** with the
+portal's cache moved away it passed, only slower; with the process at background priority as well it failed on the same line with the
+same error.
+
+**Fix:** the same list in `apps/portal/vite.config.ts` (dev server only, the build does not use it), and the admin's guard test copied to
+the portal: seen red with an empty list, 19 modules named, green with them. In the failing conditions again: `pl8-agency` 8 passed. Portal
+spec with a cold cache: 17 passed. Portal: 321 unit tests, types, lint and build clean.
+
+Not proven: the fix in CI. `f7546dba` does not hold it, so its run 49145297939 may go red on the same test.

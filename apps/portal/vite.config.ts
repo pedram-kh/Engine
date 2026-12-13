@@ -16,6 +16,33 @@ const securityHeaders = {
   'X-Frame-Options': 'DENY',
 }
 
+/**
+ * The Vuetify modules the portal uses, bundled when the DEV server starts (as `apps/main` and `apps/admin` do, with the reason there):
+ * without it a cold server finds them page by page and reloads the page under the reader's hand. The build is not concerned.
+ * `tests/unit/architecture/vite-vuetify-prebundle.spec.ts` fails when one is missing.
+ */
+const vuetifyComponents = [
+  'VAlert',
+  'VApp',
+  'VBtn',
+  'VBtnToggle',
+  'VCard',
+  'VCheckbox',
+  'VChip',
+  'VDialog',
+  'VDivider',
+  'VGrid',
+  'VIcon',
+  'VMain',
+  'VProgressCircular',
+  'VProgressLinear',
+  'VSelect',
+  'VSkeletonLoader',
+  'VTabs',
+  'VTextField',
+  'VTextarea',
+].map((name) => `vuetify/components/${name}`)
+
 export default defineConfig({
   plugins: [
     vue(),
@@ -24,6 +51,7 @@ export default defineConfig({
   ],
   resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
   build: { sourcemap: false },
+  optimizeDeps: { include: ['vuetify', 'vuetify/directives', ...vuetifyComponents] },
   server: {
     host: true,
     port,
