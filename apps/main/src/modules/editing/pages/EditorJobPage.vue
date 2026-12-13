@@ -871,6 +871,11 @@ onMounted(load)
   background: rgba(var(--v-theme-on-surface), 0.06);
   font-size: 14px;
 }
+.job__alert a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 .job__alert--error {
   background: rgba(var(--v-theme-error), 0.14);
 }

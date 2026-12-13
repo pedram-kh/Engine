@@ -253,7 +253,10 @@ test('no rounds: the wave page has the button; Agency review is amber, no curve,
 
   expect(await picture()).toBe('DDDDD[P]--')
   await expect(step('strategy')).toContainText('5 of 5 parts complete')
-  await expect(step('agency_review')).toContainText('0 of 3 approved')
+  // R.X.15: one line, counted over the wave's creators. Every creator (the one there is) stands here, so nobody is named.
+  await expect(ada.locator(T('progress-count-agency_review'))).toHaveText(
+    '0 of 1 creator has every ad approved by the agency',
+  )
   await expect(curves()).toHaveCount(0)
   await expect(ada.locator(T('wave-progress-hint'))).toHaveCount(0)
   await next('review_ads', /Next:\s*3 ads are waiting for the agency's review\.\s*Xena Start$/)
@@ -292,7 +295,9 @@ test('one agency round: open with the editor, then waiting for the agency, then 
   await decide('approve', [0, 1])
   expect(await picture()).toBe('DDDDDD[-]-')
   await expect(curves()).toHaveCount(1)
-  await expect(step('agency_review')).toContainText('3 of 3 approved')
+  await expect(ada.locator(T('progress-count-agency_review'))).toHaveText(
+    '1 of 1 creator has every ad approved by the agency',
+  )
   await expect(step('agency_review').locator(T('progress-round-open'))).toHaveCount(0)
   await next('send_to_client', /3 approved ads can go to the client\./)
   await ada.locator(T('progress-info-agency-1')).click()
@@ -320,11 +325,22 @@ test('a client round open: each turn has its words, and the batch page says the 
   await annaAnswers(1, true)
   expect(await picture()).toBe('DDDDDD[P]P')
   await expect(curves()).toHaveCount(2)
-  await expect(step('client_review')).toContainText('2 of 3 approved')
+  await expect(ada.locator(T('progress-count-client_review'))).toHaveText(
+    '0 of 1 creator has every ad approved by the client',
+  )
+  // R.X.14: work has reached "Approved" although the wave has not: a green outline, not the grey of a step not reached.
+  const dot = (key: Step) =>
+    step(key)
+      .locator('.step__dot')
+      .evaluate((e) => getComputedStyle(e).borderTopColor)
+  const key = await ada.locator('.key--going').evaluate((e) => getComputedStyle(e).borderTopColor)
+  expect(await dot('approved')).toBe(key)
+  expect(await dot('client_review')).not.toBe(key)
+  await expect(ada.locator(T('wave-progress-legend-going'))).toHaveText('in progress')
   await expect(step('client_review')).toContainText(
     "Round 1 open · the client's changes wait to go to the editor",
   )
-  await expect(step('approved')).toContainText('2 of 3 ads in the library')
+  await expect(step('approved')).toContainText('0 of 1 creator has every ad in the library')
   await next('send_to_editor', /the client asked for changes on 1 ad\. Send it to the editor\./)
   await opensTheBatch('Feedback received: send to the editor')
 
@@ -364,30 +380,92 @@ test('a client round open: each turn has its words, and the batch page says the 
   await opensTheBatch('Ready to send again')
 })
 
-test('the pop-up: pointing, the keyboard, Escape; it never covers its own step', async () => {
+/**
+ * R.X.13: what the open pop-up and its line lie over. The steps' own words and dots, and every other "i", must come back empty; the same
+ * reading of a point inside a step (`control`) must not, so that an empty answer means something.
+ */
+async function covered(id: string): Promise<{ by: string[]; control: string[]; points: number }> {
+  return ada.evaluate((id) => {
+    const at = (s: string) => document.querySelector(`[data-test="${s}"]`)
+    const texts = [
+      ...document.querySelectorAll(
+        '[data-step] .step__dot, [data-step] .step__name, [data-step] .step__count, [data-step] [data-line], [data-test="progress-round-open"], [data-test^="progress-rounds-"], [data-test^="progress-info-"]',
+      ),
+    ]
+      .filter((e) => e.getAttribute('data-test') !== `progress-info-${id}`)
+      .map((e) => {
+        // The words themselves: an element can be a block as wide as its row.
+        const r = document.createRange()
+        r.selectNodeContents(e)
+        const t = r.getBoundingClientRect()
+        const b = t.width > 0 && t.height > 0 ? t : e.getBoundingClientRect()
+        return { name: e.textContent?.trim().slice(0, 40) || e.className, b }
+      })
+    const hits = (x: number, y: number) =>
+      texts
+        .filter(({ b }) => x > b.left && x < b.right && y > b.top && y < b.bottom)
+        .map((t) => t.name)
+    const card = at(`progress-pop-${id}`)!.getBoundingClientRect()
+    const over = texts
+      .filter(
+        ({ b }) =>
+          b.left < card.right && b.right > card.left && b.top < card.bottom && b.bottom > card.top,
+      )
+      .map((t) => `card: ${t.name}`)
+    const path = at('progress-join')!.querySelector('path')!
+    const m = path.getScreenCTM()!
+    const long = path.getTotalLength()
+    const along: string[] = []
+    let points = 0
+    for (let l = 0; l <= long; l += 2, points++) {
+      const p = path.getPointAtLength(l)
+      for (const h of hits(p.x * m.a + m.e, p.y * m.d + m.f)) along.push(`line: ${h}`)
+    }
+    const name = document.querySelector('[data-step] .step__name')!.getBoundingClientRect()
+    return {
+      by: [...new Set([...over, ...along])],
+      control: hits(name.left + 4, name.top + name.height / 2),
+      points,
+    }
+  }, id)
+}
+
+test('the pop-up: pointing, the keyboard, Escape; it and its line cover no step (R.X.13)', async () => {
   for (const width of [1600, 1280]) {
     await ada.setViewportSize({ width, height: width === 1600 ? 1000 : 800 })
     await picture()
-    for (const [id, own] of [
-      ['client-1', 'client_review'],
-      ['agency-1', 'agency_review'],
-    ] as const) {
+    for (const id of ['client-1', 'agency-1'] as const) {
       const info = ada.locator(T(`progress-info-${id}`))
       const pop = ada.locator(T(`progress-pop-${id}`))
       await expect(pop).toHaveCount(0)
       await info.hover()
       await expect(pop).toBeVisible()
-      // The whole "i" stays clickable under its pop-up, its upper edge too.
+      // The whole "i" stays clickable, its upper edge too.
       await info.hover({ position: { x: 12, y: 2 }, timeout: 5_000 })
       const card = await pop.boundingBox()
-      const row = await step(own).boundingBox()
-      if (card === null || row === null) throw new Error('no box')
-      expect(card.y + card.height, `${id} at ${width}`).toBeLessThanOrEqual(row.y)
-      expect(card.x).toBeGreaterThanOrEqual(0)
+      if (card === null) throw new Error('no box')
+      const seen = await covered(id)
+      expect(seen.by, `${id} at ${width}`).toEqual([])
+      expect(seen.control).toEqual(['Strategy'])
+      expect(seen.points).toBeGreaterThan(50)
+      for (const key of STEPS) {
+        const row = await step(key).boundingBox()
+        expect(card.x, `${id} at ${width}: right of ${key}`).toBeGreaterThanOrEqual(
+          (row?.x ?? 9999) + (row?.width ?? 0),
+        )
+      }
       expect(card.x + card.width).toBeLessThanOrEqual(width)
-      // The pointer may go up into the pop-up; leaving both closes it.
-      await pop.hover()
-      await ada.waitForTimeout(400)
+      // The pointer may travel to the pop-up, at a hand's speed and along the line; leaving both closes it.
+      const i = await info.boundingBox()
+      if (i === null) throw new Error('no box')
+      for (let n = 1; n <= 20; n++) {
+        await ada.mouse.move(
+          i.x + i.width / 2 + ((card.x + 20 - i.x - i.width / 2) * n) / 20,
+          i.y + i.height / 2 + ((card.y + card.height / 2 - i.y - i.height / 2) * n) / 20,
+        )
+        await ada.waitForTimeout(15)
+      }
+      await ada.waitForTimeout(900)
       await expect(pop).toBeVisible()
       await ada.locator(T('wave-progress-legend')).hover()
       await expect(pop).toHaveCount(0)

@@ -173,6 +173,14 @@ watch([() => props.steps, () => props.rounds, rail], () => void nextTick(measure
                 )
               }}
             </span>
+            <!-- Right after the rounds: the line that follows is about creators, and "closed" is not. -->
+            <span
+              v-if="roundsOf(s).length > 0 && opened(s).length === 0"
+              class="step__count"
+              data-test="progress-all-closed"
+            >
+              {{ t('app.editing.progress.round.allClosed', roundsOf(s).length) }}
+            </span>
             <!-- R.X.15: one line: how many creators are through, and who is held here and why. -->
             <span v-if="stepCount(t, s)" class="step__count" :data-test="`progress-count-${s.key}`"
               >{{ stepCount(t, s)
@@ -185,13 +193,6 @@ watch([() => props.steps, () => props.rounds, rail], () => void nextTick(measure
                 · {{ h.text }}</span
               ></span
             >
-            <span
-              v-if="roundsOf(s).length > 0 && opened(s).length === 0"
-              class="step__count"
-              data-test="progress-all-closed"
-            >
-              {{ t('app.editing.progress.round.allClosed', roundsOf(s).length) }}
-            </span>
           </div>
           <div
             v-for="r in opened(s)"

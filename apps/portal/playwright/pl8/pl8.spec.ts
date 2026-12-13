@@ -89,6 +89,83 @@ test('R.6.10: the Ads list says where the batch stands; the Library is its own t
   await expect(page.locator('[data-test="ads-batches"]')).toHaveCount(0)
 })
 
+/**
+ * PL-8X: the walk world has one batch. These checks give the real answer more rows on its way to the page (the same batch under other
+ * ids and standings); every other call reaches the real API.
+ */
+const STANDINGS = [
+  'to_review',
+  'to_review',
+  'new_version',
+  'to_review',
+  'to_review',
+  'feedback_sent',
+  'feedback_sent',
+  'approved',
+  'approved',
+  'approved',
+]
+async function manyBatches(): Promise<void> {
+  await page.route('**/api/v1/portal/ads/batches', async (route) => {
+    const res = await route.fetch()
+    const body = (await res.json()) as { data: { batches: Array<Record<string, unknown>> } }
+    const real = body.data.batches[0]!
+    body.data.batches = STANDINGS.map((status, i) => ({
+      ...real,
+      id: `copy${i + 1}`,
+      name: `Batch ${i + 1}`,
+      status,
+    }))
+    await route.fulfill({ response: res, json: body })
+  })
+  await page.route('**/api/v1/portal/ads/batches/copy*', async (route) => {
+    const n = Number(/copy(\d+)/.exec(route.request().url())![1])
+    const res = await route.fetch({
+      url: route
+        .request()
+        .url()
+        .replace(/copy\d+/, ids().batch),
+    })
+    const body = (await res.json()) as {
+      data: { batch: Record<string, unknown>; submitted: boolean }
+    }
+    body.data.batch = { ...body.data.batch, id: `copy${n}`, name: `Batch ${n}` }
+    body.data.submitted = n > 5
+    await route.fulfill({ response: res, json: body })
+  })
+}
+
+test('PL-8X R.X.11: Home shows three "Review" cards and "Show all 5"; pressed, all five', async () => {
+  await manyBatches()
+  await page.goto(`/b/${ids().key}/home`)
+  const cards = page.locator('[data-test^="home-need-ads-"]')
+  await expect(cards).toHaveCount(3)
+  const all = page.locator('[data-test="home-needs-all"]')
+  await expect(all).toHaveText('Show all 5')
+  await atWidth(1600, 'home-three')
+  await atWidth(390, 'home-three')
+  await all.click()
+  await expect(cards).toHaveCount(5)
+  await expect(all).toHaveCount(0)
+  await clean()
+})
+
+test('PL-8X R.X.12: the Ads list in three groups with counts; the last two folded', async () => {
+  await page.goto(`/b/${ids().key}/ads?all=1`)
+  const count = (g: string) => page.locator(`[data-test="ads-group-count-${g}"]`)
+  await expect(count('review')).toHaveText('5')
+  await expect(count('agency')).toHaveText('2')
+  await expect(count('approved')).toHaveText('3')
+  const rows = page.locator('[data-test^="ads-batch-status-"]')
+  await expect(rows).toHaveCount(5)
+  await atWidth(1600, 'ads-groups')
+  await atWidth(390, 'ads-groups')
+  await page.locator('[data-test="ads-group-fold-approved"]').click()
+  await expect(rows).toHaveCount(8)
+  await page.unrouteAll()
+  await clean()
+})
+
 test('R.6.13: the Ads tab opens the one creator’s ads, with the agency’s note and no folder page in between', async () => {
   await page.goto(`/b/${ids().key}/home`)
   await page.locator('[data-test="portal-nav-ads"]').click()
@@ -326,6 +403,12 @@ test('R.6.15: the batch page itself offers the approved ads after the Submit; th
   await atWidth(1600, 'folder-submitted')
   await atWidth(390, 'folder-submitted')
   await page.goto(`/b/${ids().key}/ads?all=1`)
+  // PL-8X R.X.12: it has moved under "With your agency", which starts folded; nothing is left to review.
+  await expect(page.locator('[data-test="ads-group-none"]')).toHaveText(
+    'Nothing to review right now.',
+  )
+  await expect(page.locator(`[data-test="ads-batch-${ids().batch}"]`)).toHaveCount(0)
+  await page.locator('[data-test="ads-group-fold-agency"]').click()
   await expect(page.locator(`[data-test="ads-batch-status-${ids().batch}"]`)).toHaveText(
     'Feedback sent',
   )
@@ -344,7 +427,9 @@ test('P10, R.6.16: the Library by wave and creator, B then C, "Hook B · V1" onl
   expect(new Set(tops).size).toBe(1)
   let got = 0
   page.on('download', () => got++)
-  const all = page.locator('[data-test^="ads-library-all-creator-"]')
+  // PL-8X R.X.8: one creator in the wave, so one "Download all", the wave's.
+  await expect(page.locator('[data-test^="ads-library-all-creator-"]')).toHaveCount(0)
+  const all = page.locator('[data-test^="ads-library-all-wave-"]')
   await expect(all).toContainText('Download all (2)')
   await all.click()
   await expect.poll(() => got, { timeout: 30_000 }).toBe(2)
@@ -362,4 +447,45 @@ test('P10, R.6.16: the Library by wave and creator, B then C, "Hook B · V1" onl
   await page.goto(`/b/${ids().key}/home`)
   await expect(page.locator('[data-test="home-heading"]')).toBeVisible()
   await expect(page.locator('[data-test^="home-need-ads-"]')).toHaveCount(0)
+})
+
+test('PL-8X R.X.8: the Library of two waves: the newest open, the other folded with its count; creators side by side at 1600, under each other at 390', async () => {
+  await page.route('**/api/v1/portal/ads/library', async (route) => {
+    const res = await route.fetch()
+    const body = (await res.json()) as {
+      data: { items: Array<{ id: string; wave: object; creator: object }> }
+    }
+    const as = (n: number, wave: string, creator: string) =>
+      body.data.items.map((i) => ({
+        ...i,
+        id: `${i.id}-${n}`,
+        wave: { id: wave, name: `Wave ${wave}` },
+        creator: { id: `${wave}-${creator}`, name: creator },
+      }))
+    body.data.items = [...as(1, '9', 'Ana'), ...as(2, '9', 'Lola'), ...as(3, '8', 'Mia')]
+    await route.fulfill({ response: res, json: body })
+  })
+  await page.goto(`/b/${ids().key}/ads?tab=library`)
+  const fold = (w: string) => page.locator(`[data-test="ads-library-fold-${w}"]`)
+  await expect(fold('9')).toHaveAttribute('aria-expanded', 'true')
+  await expect(fold('8')).toHaveAttribute('aria-expanded', 'false')
+  await expect(fold('8')).toContainText('2')
+  const at = () =>
+    page
+      .locator('.adlib__creator')
+      .evaluateAll((e) => e.map((x) => [x.getBoundingClientRect().x, x.getBoundingClientRect().y]))
+  const [a, b] = await at()
+  expect(b![1]).toBe(a![1])
+  expect(b![0]).toBeGreaterThan(a![0]!)
+  await page.setViewportSize({ width: 390, height: 844 })
+  const [c, d] = await at()
+  expect(d![0]).toBe(c![0])
+  expect(d![1]).toBeGreaterThan(c![1]!)
+  await page.setViewportSize({ width: 1600, height: 900 })
+  await atWidth(1600, 'library-waves')
+  await atWidth(390, 'library-waves')
+  await fold('8').click()
+  await expect(page.locator('[data-test^="ads-library-item-"]')).toHaveCount(6)
+  await page.unrouteAll()
+  await clean()
 })

@@ -51,6 +51,7 @@ import DecisionPanel from '@/modules/editing/review/DecisionPanel.vue'
 import ReviewDetailsTab from '@/modules/editing/review/ReviewDetailsTab.vue'
 import ReviewScriptTab from '@/modules/editing/review/ReviewScriptTab.vue'
 import { useReviewPlayerStrings } from '@/modules/editing/review/useReviewPlayerStrings'
+import '@/modules/editing/editing.css'
 
 const { t } = useI18n()
 const route = useRoute()

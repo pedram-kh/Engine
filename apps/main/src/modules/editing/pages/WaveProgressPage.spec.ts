@@ -193,7 +193,10 @@ describe('WaveProgressPage', () => {
 
     expect(el('progress-step-editing').text()).toContain('1 ad is back here')
     expect(el('progress-rounds-agency_review').text()).toBe('2 rounds')
-    expect(el('progress-step-agency_review').text()).toContain('all closed')
+    // "All closed" is about the rounds, so it stands by them, before the line about creators.
+    expect(el('progress-step-agency_review').text()).toMatch(
+      /2 rounds\s*all closed\s*6 of 6 creators/,
+    )
     expect(el('progress-step-client_review').text()).toContain(
       'Round 2 open · the editor is working on it',
     )
