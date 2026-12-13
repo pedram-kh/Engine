@@ -64,6 +64,19 @@ return [
             'after_commit' => false,
         ],
 
+        // PL-9.1: the same `jobs` table, a connection of its own for AI drafts, for the same reason: an answer can take minutes, and
+        // `retry_after` must stay above the job's own timeout or a run is delivered (and paid) twice. 700 stays above
+        // `WriteAiDrafts::TIMEOUT` (600); a spec pins the pair. Read only by its own worker
+        // (`queue:work database_ai --queue=ai`, docs/runbooks/production-queue-worker.md).
+        'database_ai' => [
+            'driver' => 'database',
+            'connection' => env('DB_QUEUE_CONNECTION'),
+            'table' => env('DB_QUEUE_TABLE', 'jobs'),
+            'queue' => 'ai',
+            'retry_after' => 700,
+            'after_commit' => false,
+        ],
+
         'beanstalkd' => [
             'driver' => 'beanstalkd',
             'host' => env('BEANSTALKD_QUEUE_HOST', 'localhost'),

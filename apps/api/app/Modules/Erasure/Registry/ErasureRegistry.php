@@ -464,6 +464,18 @@ final class ErasureRegistry
             'client_ad_submissions' => new TableRule(Disposition::NotApplicable, 'One Submit of the brand\'s feedback on one sending of a batch (PL-8): ids, counts, dates and who forwarded it to the editor (an agency member id). The client person becomes NULL with the person row ("a former client contact", RQ14).', ['forwarded_by_user_id'], [], null, [
                 'request_id' => 'A client-made idempotency key (a random id), not personal data.',
             ]),
+            // PL-9.1: AI drafts. Agency-side tables; the user ids are agency members and platform admins (nulled when an account is hard-deleted).
+            'ai_limits' => new TableRule(Disposition::NotApplicable, 'A spending limit for AI drafts (PL-9.1): a word, an amount, the platform admin who set it. No creator.', ['set_by_user_id']),
+            'ai_limit_changes' => new TableRule(Disposition::NotApplicable, 'The history of the AI spending limits (PL-9.1): amounts, dates and the platform admin who changed one. No creator.', ['changed_by_user_id'], [], null, [
+                'reason' => 'Why a platform admin changed the limit, typed by them; also in the audit log, where it is required. About money, not about a creator.',
+            ]),
+            'ai_usage_months' => new TableRule(Disposition::NotApplicable, 'What AI drafts cost per month and agency (PL-9.1): numbers only. No person.'),
+            'ai_runs' => new TableRule(Disposition::NotApplicable, 'The log of AI drafts asked for (PL-9.1, ruling Q8): which fields were sent and how long they were, the model, tokens, cost, dates, a result word and the agency member who asked. NEVER the text that was sent. No creator field is ever on the list of what may be sent.', ['asked_by_user_id'], [], null, [
+                'sent_fields' => 'Field names and their number of characters, never a value.',
+            ]),
+            'ai_drafts' => new TableRule(Disposition::NotApplicable, 'A text proposed by the AI for a USP or a cell of the messaging matrix, waiting for a person (PL-9.1), and who decided. The text is deleted 90 days after the decision (`ai:prune`).', ['decided_by_user_id'], [], null, [
+                'content' => 'A proposed marketing text written by a model from the brand\'s answers, possibly changed by an agency member. Not about a creator; could repeat a name a client typed in an answer. Deleted after 90 days. Tech-debt 48.',
+            ]),
             'wave_creators' => new TableRule(null, 'Agency-authored (§3.7); the structure of a wave\'s creator slots (PL-3.1): which creator sits in which slot of which market. The creator row is anonymised in place and never deleted, so `creator_id` stays and the slot shows "Deleted creator" (Q6). No free text here.', ['creator_id', 'added_by_user_id'], [
                 ...self::keep('id,ulid,agency_id,wave_id,market_id,creator_id,persona_id,slot,slot_code,added_by_user_id,created_at,updated_at', 'Structure: the slot, its code and the creator reference; the creator row itself is anonymised (Q6).'),
             ]),

@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Core\Observability\SentryScrubber;
+use App\Modules\Ai\Drafting\BadAnswer;
 use App\Modules\Portal\Services\ClientAccessViolation;
 use Illuminate\Database\QueryException;
 use Sentry\Breadcrumb;
@@ -265,6 +266,19 @@ it('keeps only the class for a portal-module exception even with no portal frame
     $json = scrubPayload($event);
     expect($json)->not->toContain('Zed Q. Client');
     expect($json)->not->toContain('654321')->toContain('ClientAccessViolation');
+});
+
+it('keeps the class and the frames but drops the message for an exception raised through the AI module (what was sent, or the answer, could be in it)', function (): void {
+    $frame = new Frame('App\\Modules\\Ai\\Services\\AiWriter::write', '/app/app/Modules/Ai/Services/AiWriter.php', 60, 'App\\Modules\\Ai\\Services\\AiWriter::write');
+    $json = scrubPayload(scrubEventWith(function (Event $e) use ($frame): void {
+        $e->setExceptions([scrubExceptionBag(new RuntimeException('answer was: A secret campaign idea'), new Stacktrace([$frame]))]);
+    }));
+    expect($json)->not->toContain('secret campaign idea')->toContain('RuntimeException')->toContain('AiWriter.php');
+
+    $bare = scrubPayload(scrubEventWith(function (Event $e): void {
+        $e->setExceptions([scrubExceptionBag(new BadAnswer('A secret campaign idea'))]);
+    }));
+    expect($bare)->not->toContain('secret campaign idea')->toContain('BadAnswer');
 });
 
 it('redacts a brand portal address in any text and in a request url', function (): void {

@@ -424,6 +424,12 @@ it('AuditAction catalogue lists every Sprint 1-6 auth + user + mfa + brand + inv
         // AH-104c C2 — an admin's legal hold and its release.
         'account.erasure_held',
         'account.erasure_hold_released',
+        // PL-9.1 — AI drafts: asked, accepted, thrown away (ids and words, never a text); the spending limits set and removed by a platform admin.
+        'ai_run.asked',
+        'ai_drafts.accepted',
+        'ai_drafts.thrown_away',
+        'ai_limit.set',
+        'ai_limit.removed',
     ];
 
     $actual = array_map(fn (AuditAction $case): string => $case->value, AuditAction::cases());
@@ -487,6 +493,9 @@ it('reason-mandatory actions match docs/05-SECURITY-COMPLIANCE.md §3.3', functi
         'automation_rule.toggled',
         // PL-7.1 R-6 — removing a member from an agency says why (the reason lives only in this entry). The return does not.
         'agency.member_removed',
+        // PL-9.1 (ruling Q2 of 2026-12-13) — a spending limit for AI drafts, set or taken away, says why, like a feature flag.
+        'ai_limit.set',
+        'ai_limit.removed',
     ]);
 });
 

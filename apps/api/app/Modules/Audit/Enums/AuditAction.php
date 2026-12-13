@@ -808,6 +808,14 @@ enum AuditAction: string
     case AgencyMemberRemoved = 'agency.member_removed';
     case AgencyMemberReturned = 'agency.member_returned';
 
+    // PL-9.1: AI drafts. Somebody asked for a draft, accepted some, threw some away; a platform admin set or took away a spending limit
+    // (reason required). Ulids, words, amounts and counts only: never a text that was sent or written, never the provider's answer.
+    case AiRunAsked = 'ai_run.asked';
+    case AiDraftsAccepted = 'ai_drafts.accepted';
+    case AiDraftsThrownAway = 'ai_drafts.thrown_away';
+    case AiLimitSet = 'ai_limit.set';
+    case AiLimitRemoved = 'ai_limit.removed';
+
     /**
      * True when the action requires a non-empty reason at the service layer.
      *
@@ -869,6 +877,9 @@ enum AuditAction: string
             self::UserMfaExempted,
             self::UserMfaExemptionRemoved,
             // PL-7.1 R-6: removing a member from an agency (platform admin) says why; the reason lives only here.
+            // PL-9.1 (ruling Q2): who changed how much AI may cost, and why.
+            self::AiLimitSet,
+            self::AiLimitRemoved,
             self::AgencyMemberRemoved => true,
             // AH-090 — all four automation-rule config verbs, both toggle
             // directions included. Same reasoning as feature_flag.toggled, which

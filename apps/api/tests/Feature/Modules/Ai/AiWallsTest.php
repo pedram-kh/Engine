@@ -1,0 +1,147 @@
+<?php
+
+declare(strict_types=1);
+
+use App\Modules\Ai\Enums\AiDraftState;
+use App\Modules\Ai\Features\AiEnabled;
+use App\Modules\Ai\Models\AiDraft;
+use App\Modules\Ai\Models\AiRun;
+use App\Modules\Editing\Features\ClientAdReviewEnabled;
+use App\Modules\Editing\Features\EditingEnabled;
+use App\Modules\Identity\Models\User;
+use App\Modules\Portal\Features\ClientOnboardingEnabled;
+use App\Modules\Strategy\Features\HandoffEnabled;
+use App\Modules\Strategy\Models\WaveMatrixCell;
+use App\Modules\Strategy\Models\WavePersona;
+use App\Modules\Strategy\Models\WaveUsp;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Queue;
+use Illuminate\Support\Facades\Route;
+use Laravel\Pennant\Feature;
+use Tests\Support\Pl91Fixtures as AI;
+use Tests\Support\PortalWorld;
+use Tests\TestCase;
+
+uses(TestCase::class, RefreshDatabase::class);
+
+/*
+ * PL-9.1: who never sees a draft, a run or a limit: the client (every reading route of the portal, with markers planted), an editor, a creator,
+ * another agency. (Ruling Q11, the internal reason of a matrix cell: Strategy/Scripts/ScriptBriefInternalReasonTest.)
+ */
+
+beforeEach(fn () => Queue::fake());
+
+/** @return array<string, string> "name" => status for every agency AI route, asked by one person */
+function aiWall(array $w, User $who, string $run, string $draft): array
+{
+    $out = [];
+    foreach (Route::getRoutes()->getRoutes() as $r) {
+        $name = (string) $r->getName();
+        if (! str_starts_with($name, 'ai.')) {
+            continue;
+        }
+        $suffix = explode('/ai', $r->uri(), 2)[1];
+        $suffix = ltrim(str_replace(['{market}', '{run}', '{draft}'], [$w['mk']['SK'], $run, $draft], $suffix), '/');
+        $out[$name] = (string) AI::call($w, $r->methods()[0], $suffix, $name === 'ai.drafts.edit' ? ['title' => 'x'] : ['drafts' => [$draft]], $who)->getStatusCode();
+    }
+
+    return $out;
+}
+
+it('an editor, a creator and the admin of another agency get 404 or 403 on every AI route, nothing is asked, written or sent; staff gets in (control)', function (): void {
+    $w = AI::world();
+    Feature::activate(EditingEnabled::NAME);
+    AI::fake()->then(AI::uspAnswer([['title' => 'Draft']]));
+    $run = AI::ask($w);
+    $draft = AI::waiting()[0];
+    $editor = User::factory()->agencyEditor($w['agency'])->createOne();
+    $creator = User::factory()->creator()->createOne();
+
+    $names = ['ai.status', 'ai.usps.show', 'ai.usps.ask', 'ai.matrix.show', 'ai.matrix.ask', 'ai.runs.show', 'ai.drafts.edit', 'ai.drafts.accept', 'ai.drafts.throw-away'];
+    foreach (['editor' => $editor, 'creator' => $creator, 'other agency' => $w['otherAdmin']] as $who => $user) {
+        $got = aiWall($w, $user, $run->ulid, $draft);
+        expect(array_keys($got))->toEqualCanonicalizing($names);
+        foreach ($got as $name => $status) {
+            expect($status)->toBeIn(['403', '404'], "{$who}: {$name}");
+        }
+    }
+    expect(AiRun::query()->withoutGlobalScopes()->count())->toBe(1)->and(AI::waiting())->toBe([$draft])->and(WaveUsp::query()->withoutGlobalScopes()->count())->toBe(0)
+        ->and(AiDraft::query()->withoutGlobalScopes()->sole()->content['title'] ?? null)->toBe('Draft');
+
+    AI::call($w, 'GET', 'runs/'.$run->ulid)->assertOk();
+    AI::call($w, 'POST', 'drafts/accept', ['drafts' => [$draft]])->assertOk();
+});
+
+it('another agency\'s run and draft are not found under one\'s own wave, with their real ids', function (): void {
+    $w = AI::world();
+    $other = ['agency' => $w['otherAgency'], 'brand' => $w['otherBrand'], 'wave' => $w['otherWave'], 'staff' => $w['otherAdmin']] + $w;
+    $w['otherBrand']->update(['description' => 'Another invented brand.']);
+    AI::fake()->then(AI::uspAnswer([['title' => 'Theirs']]));
+    $run = AI::ask($other);
+    $draft = AI::waiting()[0];
+    AI::call($w, 'GET', 'runs/'.$run->ulid)->assertNotFound();
+    AI::call($w, 'PATCH', "drafts/{$draft}", ['title' => 'x'])->assertNotFound();
+    AI::call($w, 'POST', 'drafts/accept', ['drafts' => [$draft]])->assertNotFound();
+    AI::call($w, 'POST', 'drafts/throw-away', ['drafts' => [$draft]])->assertNotFound();
+    expect(AI::waiting())->toBe([$draft]);
+    AI::call($other, 'GET', 'runs/'.$run->ulid)->assertOk();   // control
+});
+
+it('THE CANARY: no reading route of the portal returns a draft, a run or a limit; what a person accepted and shared does appear (control)', function (): void {
+    $w = PortalWorld::build();
+    // Every flag the portal's pages need, so that they answer and are really read.
+    foreach ([AiEnabled::NAME, ClientOnboardingEnabled::NAME, HandoffEnabled::NAME, EditingEnabled::NAME, ClientAdReviewEnabled::NAME] as $flag) {
+        Feature::activate($flag);
+    }
+    AI::limits(123_450_000, 67_890_000, 11_220_000);
+    $w['brand']->update(['description' => 'An invented brand.']);
+
+    AI::fake()->then(AI::uspAnswer([['title' => 'CANARY-USP-TITLE', 'explainer' => 'CANARY-USP-EXPL', 'creative_angle' => 'CANARY-USP-ANGLE', 'copy_seed' => 'CANARY-USP-SEED'], ['title' => 'ACCEPTED-TITLE']]));
+    $usps = AI::ask($w);
+    expect($usps->state->value)->toBe('done');
+    [, $toAccept] = AI::waiting();
+
+    // A draft in every cell of Slovakia that has a persona and a USP, planted by hand: the walk world's own cells are written by people.
+    $run = AI::going($w, ['kind' => 'matrix', 'market_id' => $w['skId'], 'state' => 'done']);
+    $usp = WaveUsp::query()->withoutGlobalScopes()->where('wave_id', $w['wave']->id)->orderBy('id')->firstOrFail();
+    foreach (WavePersona::query()->withoutGlobalScopes()->where('market_id', $w['skId'])->get() as $i => $p) {
+        AiDraft::query()->create(['agency_id' => $w['agency']->id, 'wave_id' => $w['wave']->id, 'run_id' => $run->id, 'kind' => 'matrix', 'market_id' => $w['skId'], 'persona_id' => $p->id,
+            'usp_id' => $usp->id, 'position' => $i, 'state' => AiDraftState::Proposed, 'content' => ['level' => 'priority', 'message_line' => 'CANARY-CELL-LINE', 'rationale' => 'CANARY-CELL-WHY']]);
+    }
+    expect(AiDraft::query()->withoutGlobalScopes()->where('kind', 'matrix')->count())->toBeGreaterThan(0);
+    AI::share($w, 'usps');
+    AI::share($w, 'matrix', $w['sk']);
+    AI::share($w, 'personas', $w['sk']);
+    AI::call($w, 'POST', 'drafts/accept', ['drafts' => [$toAccept]])->assertOk();
+
+    $ulid = '01HZZZZZZZZZZZZZZZZZZZZZZZ';
+    $params = ['wave' => $w['wave']->ulid, 'market' => $w['sk'], 'creator' => array_values($w['creator'])[0] ?? $ulid, 'script' => array_values($w['script'])[0] ?? $ulid, 'concept' => array_values($w['concept'])[0] ?? $ulid];
+    $said = [];
+    $ok = [];
+    foreach (Route::getRoutes()->getRoutes() as $r) {
+        if (! str_starts_with($r->uri(), 'api/v1/portal/') || ! in_array('GET', $r->methods(), true)) {
+            continue;
+        }
+        $path = (string) preg_replace_callback('/\{(\w+)\}/', static fn (array $m): string => $params[$m[1]] ?? $ulid, substr($r->uri(), strlen('api/v1/portal/')));
+        $answer = $w['anna']->get($path);
+        $said[$r->uri()] = (string) $answer->baseResponse->getContent();
+        if ($answer->getStatusCode() === 200) {
+            $ok[] = substr($r->uri(), strlen('api/v1/portal/'));
+        }
+    }
+    expect(count($said))->toBeGreaterThan(20)->and($ok)->toContain('waves/{wave}/usps')->toContain('waves/{wave}/markets/{market}/matrix')->toContain('waves/{wave}/markets/{market}/personas')->toContain('me')->toContain('home');
+    $all = implode("\n", $said);
+    expect($all)->toContain('ACCEPTED-TITLE');   // control: the shared USPs were really read
+    foreach (['CANARY-USP-TITLE', 'CANARY-USP-EXPL', 'CANARY-USP-ANGLE', 'CANARY-USP-SEED', 'CANARY-CELL-LINE', 'CANARY-CELL-WHY', $usps->ulid, $run->ulid, $toAccept, '"ai"', 'ai_enabled', 'sample-texts', '12345', '6789', 'limit_cents', 'nearly_used'] as $marker) {
+        expect(str_contains($all, $marker))->toBeFalse("the portal said: {$marker}");
+    }
+});
+
+it('the client is not told that a text came from the AI: an accepted cell looks like any other', function (): void {
+    $w = PortalWorld::build();
+    AI::share($w, 'matrix', $w['sk']);
+    $read = fn (): array => $w['anna']->get("waves/{$w['wave']->ulid}/markets/{$w['sk']}/matrix")->assertOk()->json('data');
+    $before = $read();
+    WaveMatrixCell::query()->withoutGlobalScopes()->where('market_id', $w['skId'])->update(['source' => 'ai']);
+    expect($read())->toBe($before)->and(json_encode($before))->not->toContain('"source"');
+});

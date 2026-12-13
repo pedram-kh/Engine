@@ -6,6 +6,7 @@ namespace App\Modules\Admin\Http\Controllers;
 
 use App\Modules\Admin\Http\Requests\ToggleFeatureFlagRequest;
 use App\Modules\Agencies\Features\MemberRemovalEnabled;
+use App\Modules\Ai\Features\AiEnabled;
 use App\Modules\Audit\Enums\AuditAction;
 use App\Modules\Audit\Facades\Audit;
 use App\Modules\Creators\Features\ApplicationNotificationsEnabled;
@@ -181,6 +182,10 @@ final class AdminFeatureFlagController
         ClientAdReviewEnabled::NAME => [
             'label' => 'Client ad review',
             'description' => 'PL-8: the agency sends approved ads to the brand in named batches; the brand\'s people watch the version that was sent, comment and decide in the portal. Needs the Video editing and Client portal flags (and so the flags they need). Off: every batch and portal ad endpoint answers 404 (the portal its one fixed 404), and the agency pages and the portal are exactly as PL-7 left them. Arm only after the portal sign-in across two addresses is proven on the environment, and the bucket CORS allows the portal for media.',
+        ],
+        AiEnabled::NAME => [
+            'label' => 'AI drafts',
+            'description' => 'PL-9: a person at the agency asks for a draft of the USPs or of the messaging matrix, changes it, and accepts it or throws it away; nothing is ever accepted without a person. Needs the Strategy flag (and so the waves flag). No draft can be asked until the spending limits are set on the AI limits page here. Off: every AI endpoint answers 404, nothing is sent and nothing is spent. Do NOT turn it on in production before the privacy text is live and the route for production is ruled.',
         ],
         MemberRemovalEnabled::NAME => [
             'label' => 'Member removal',

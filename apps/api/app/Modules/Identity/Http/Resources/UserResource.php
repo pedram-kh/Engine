@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Modules\Identity\Http\Resources;
 
 use App\Modules\Agencies\Models\AgencyMembership;
+use App\Modules\Ai\Features\AiEnabled;
 use App\Modules\Creators\Features\AssignmentOfferEditEnabled;
 use App\Modules\Creators\Features\CampaignBrandExclusivityEnabled;
 use App\Modules\Creators\Features\CampaignRegionRestrictionEnabled;
@@ -109,6 +110,9 @@ final class UserResource extends JsonResource
                     // PL-8 — client ad review (batches sent to the brand). Agency side only; `false` without reading the flags for a
                     // creator or a platform admin. UI gate only: the API enforces the flag on every batch and portal ad route (404).
                     'client_ad_review' => $this->isAgencySide($user) && ClientAdReviewEnabled::active(),
+                    // PL-9 — AI drafts. Agency side only; `false` without reading the flags for a creator or a platform admin. UI gate only:
+                    // the API enforces the flag on every AI route (404).
+                    'ai' => $this->isAgencySide($user) && AiEnabled::active(),
                 ],
             ],
             'relationships' => [

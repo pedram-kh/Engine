@@ -27,6 +27,8 @@ const FEATURE_KEYS_61 = [
     'messages_v2_creator_inbox', 'waves', 'strategy', 'creators_scripts', 'portal', 'client_onboarding', 'handoff', 'messages_v2_edit_search', 'editing',
     // PL-8 Stage 1 Part 1: the client ad review flag's key (agency side only).
     'client_ad_review',
+    // PL-9.1: the AI drafts flag's key (agency side only).
+    'ai',
 ];
 
 it('features.handoff for an agency user is true only with all five flags; the key set of /me is the pushed one for every user', function (): void {

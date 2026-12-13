@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Modules\Ai\Features\AiEnabled;
 use App\Modules\Editing\Features\ClientAdReviewEnabled;
 use App\Modules\Strategy\Features\StrategyEnabled;
 use App\Modules\Waves\Models\Wave;
@@ -11,6 +12,7 @@ use Illuminate\Support\Facades\Route;
 use Laravel\Pennant\Feature;
 use Tests\Support\ConceptFixtures;
 use Tests\Support\Pl71Fixtures;
+use Tests\Support\Pl91Fixtures;
 use Tests\Support\ScriptFixtures as SC;
 use Tests\Support\StrategyFixtures as S;
 use Tests\TestCase;
@@ -55,6 +57,8 @@ it('R7: no GET under the waves routes writes, on an unprovisioned wave and on an
     // (the wave's client-batch list, `GET .../editing/waves/{wave}/client-batches`).
     Pl71Fixtures::allFlags();
     Feature::activate(ClientAdReviewEnabled::NAME);
+    Feature::activate(AiEnabled::NAME);   // PL-9.1: the AI drafts' reading routes
+    $run = Pl91Fixtures::going($w, ['state' => 'done']);
 
     $bare = Wave::factory()->forBrand($w['agency']->id, $w['brand']->id)->unprovisioned()->create();
 
@@ -64,6 +68,7 @@ it('R7: no GET under the waves routes writes, on an unprovisioned wave and on an
         'image' => '01HZZZZZZZZZZZZZZZZZZZZZZZ', 'number' => 1, 'creator' => $slot->ulid,
         // PL-7.1: the wave editing spec (`GET .../editing/waves/{waveUlid}/settings`).
         'waveUlid' => $wave->ulid,
+        'run' => $run->ulid,
     ];
 
     $gets = collect(Route::getRoutes()->getRoutes())
@@ -74,6 +79,7 @@ it('R7: no GET under the waves routes writes, on an unprovisioned wave and on an
     expect($gets->count())->toBeGreaterThan(15);
 
     $answered = [];
+    $ai = [];
     foreach ([$w['wave'], $bare] as $wave) {
         $map = $params($wave);
         foreach ($gets as $route) {
@@ -91,10 +97,16 @@ it('R7: no GET under the waves routes writes, on an unprovisioned wave and on an
             if (str_contains($route->uri(), '/editing/')) {
                 $answered[] = $status;
             }
+            if (str_contains($route->uri(), '/ai')) {
+                $ai[$route->getName()][] = $status;
+            }
             expect($writes)->toBe([], "GET {$route->uri()} wrote on wave {$wave->ulid}");
         }
     }
     // Control: the editing GETs (PL-7.1 settings, PL-7.2 deliverables, PL-8 client batches) were really answered (200) on both waves, not
     // refused by a flag.
     expect($answered)->toBe([200, 200, 200, 200, 200, 200]);
+    // The same for the AI drafts. The bare wave has neither this market nor this run: 404 there.
+    ksort($ai);
+    expect($ai)->toBe(['ai.matrix.show' => [200, 404], 'ai.runs.show' => [200, 404], 'ai.status' => [200, 200], 'ai.usps.show' => [200, 200]]);
 });

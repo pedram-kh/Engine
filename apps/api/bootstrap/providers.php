@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Modules\Admin\AdminServiceProvider;
 use App\Modules\Agencies\AgenciesServiceProvider;
+use App\Modules\Ai\AiServiceProvider;
 use App\Modules\Audit\AuditServiceProvider;
 use App\Modules\Boards\BoardsServiceProvider;
 use App\Modules\Brands\BrandsServiceProvider;
@@ -33,6 +34,7 @@ return [
     // Order: alphabetical. Modules communicate via events, not service-provider order.
     AdminServiceProvider::class,
     AgenciesServiceProvider::class,
+    AiServiceProvider::class,
     AuditServiceProvider::class,
     BoardsServiceProvider::class,
     BrandsServiceProvider::class,

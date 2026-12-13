@@ -24,6 +24,12 @@ use App\Modules\Agencies\Models\AgencyUserInvitation;
 use App\Modules\Agencies\Services\AgencyInvitationService;
 use App\Modules\Agencies\Services\MemberRemoval;
 use App\Modules\Agencies\Services\MemberRemovalRefused;
+use App\Modules\Ai\Enums\AiKind;
+use App\Modules\Ai\Features\AiEnabled;
+use App\Modules\Ai\Services\AiDecisions;
+use App\Modules\Ai\Services\AiRefused;
+use App\Modules\Ai\Services\AiRuns;
+use App\Modules\Ai\Services\AiWriter;
 use App\Modules\Brands\Models\Brand;
 use App\Modules\Creators\Models\Creator;
 use App\Modules\Editing\Features\ClientAdReviewEnabled;
@@ -73,6 +79,7 @@ use App\Modules\Strategy\Services\ScriptHookService;
 use App\Modules\Strategy\Services\StrategyRuleViolation;
 use App\Modules\Waves\Features\WavesEnabled;
 use App\Modules\Waves\Models\Wave;
+use App\Modules\Waves\Models\WaveMarket;
 use App\Modules\Waves\Services\WaveRuleViolation;
 use App\Modules\Waves\Services\WaveService;
 use App\Modules\Waves\Services\WaveStepService;
@@ -290,6 +297,23 @@ try {
             $out['sent_key'] = $sent !== '' && str_contains(rawurldecode($url), $sent);
             $out['new_key'] = $new !== '' && str_contains(rawurldecode($url), $new);
             break;
+            // PL-9.1: one AI draft asked for (`kind`, for the matrix `market_id`), one limit set by a platform admin (`micros`), one answer of
+            // the pretend model saved by the worker (`run_id`), and drafts accepted (`drafts`).
+        case 'ai_ask':
+            Feature::activate(AiEnabled::NAME);
+            $market = isset($args['market_id']) ? WaveMarket::query()->withoutGlobalScopes()->whereKey($args['market_id'])->firstOrFail() : null;
+            $r = app(AiRuns::class)->ask(AiKind::from((string) $args['kind']), $brand, $wave ?? throw new RuntimeException('wave_id needed'), $market, $actor);
+            $out['run'] = $r['run']->id;
+            $out['started'] = $r['started'];
+            break;
+        case 'ai_write':
+            Feature::activate(AiEnabled::NAME);
+            app(AiWriter::class)->write((int) $args['run_id']);
+            break;
+        case 'ai_accept':
+            Feature::activate(AiEnabled::NAME);
+            app(AiDecisions::class)->accept($brand, $wave ?? throw new RuntimeException('wave_id needed'), $actor, $args['drafts']);
+            break;
         default:
             throw new RuntimeException('unknown op');
     }
@@ -307,7 +331,7 @@ try {
     $theirs = $e->meta['theirs'] ?? null;
     $out['theirs_value'] = $theirs?->value;
     $out['theirs_by'] = $theirs?->answered_by_client_person_id;
-} catch (ClientAccessViolation $e) {
+} catch (ClientAccessViolation|AiRefused $e) {
     $out['result'] = $e->errorCode;
 } catch (Throwable $e) {
     $out['result'] = 'exception:'.get_class($e);

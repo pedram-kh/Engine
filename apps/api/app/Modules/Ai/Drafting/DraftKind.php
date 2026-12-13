@@ -1,0 +1,58 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Modules\Ai\Drafting;
+
+use App\Modules\Ai\Enums\AiKind;
+use App\Modules\Ai\Models\AiDraft;
+use App\Modules\Ai\Services\AiRefused;
+use App\Modules\Brands\Models\Brand;
+use App\Modules\Identity\Models\User;
+use App\Modules\Waves\Models\Wave;
+use App\Modules\Waves\Models\WaveMarket;
+use Illuminate\Support\Collection;
+
+/** What differs between the kinds of drafts (PL-9.1): what is sent, how the answer is read, and what accepting does. */
+interface DraftKind
+{
+    public function kind(): AiKind;
+
+    /**
+     * Reads the fields of the list ({@see SentFields}) and builds the request. Writes and sends nothing.
+     *
+     * @param  string|null  $pdf  the bytes of the file a person picked
+     * @param  bool  $hasFile  true when a file was picked (its bytes are read only by the job)
+     *
+     * @throws AiRefused when there is nothing to write from, or no place for a draft
+     */
+    public function compose(Brand $brand, Wave $wave, ?WaveMarket $market, ?string $pdf = null, bool $hasFile = false): DraftInput;
+
+    /** The fingerprint of what the drafts are about, now: a different one means "changed after this was written". */
+    public function basisHash(Wave $wave, ?WaveMarket $market): string;
+
+    /**
+     * The model's answer as rows for `ai_drafts` (content, and for a cell its persona and USP).
+     *
+     * @return list<array{content: array<string, string|null>, persona_id?: int, usp_id?: int}>
+     *
+     * @throws BadAnswer
+     */
+    public function read(string $answer, DraftInput $input): array;
+
+    /**
+     * The same rules as typing by hand, for a person's edit of a draft and again when it is accepted.
+     *
+     * @param  array<string, mixed>  $content
+     * @return array<string, string|null>
+     */
+    public function validated(array $content): array;
+
+    /**
+     * Puts accepted drafts into the live tables through the SAME service as typing by hand. Called inside the transaction that holds the wave
+     * lock; throws to undo everything.
+     *
+     * @param  Collection<int, AiDraft>  $drafts
+     */
+    public function accept(Brand $brand, Wave $wave, ?WaveMarket $market, User $actor, Collection $drafts): void;
+}

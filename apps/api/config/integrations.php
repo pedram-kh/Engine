@@ -146,4 +146,33 @@ return [
         ],
     ],
 
+    'ai' => [
+        /*
+         * AI drafts (PL-9.1, ruling Q1 of 2026-12-13). 'fake' (default: sample texts, sends nothing, never in production),
+         * 'anthropic' (the real one, app/Modules/Ai/Providers/Anthropic), 'off'. Any other word is off.
+         */
+        'driver' => env('AI_PROVIDER', 'fake'),
+
+        /*
+         * The model's name. No default: with no name, or a name whose price the code does not know, the real version does not run.
+         */
+        'model' => env('AI_MODEL'),
+
+        /*
+         * Must stay unset until the route for production is RULED (a company account, or the Amazon EU route). Until it says
+         * true the real version refuses to run where APP_ENV is production.
+         */
+        'production_route_ruled' => filter_var(env('AI_PRODUCTION_ROUTE_RULED', false), FILTER_VALIDATE_BOOL),
+
+        /*
+         * SECRET. The key of the real version. Never committed, never printed; with none the real version does not run.
+         *
+         * THERE IS NO SPENDING LIMIT HERE ON PURPOSE (ruling Q2): a platform admin sets the limits in the admin app, with a
+         * reason. Until then no run is allowed.
+         */
+        'anthropic' => [
+            'api_key' => env('AI_ANTHROPIC_API_KEY'),
+        ],
+    ],
+
 ];

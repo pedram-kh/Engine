@@ -37,6 +37,11 @@ use Illuminate\Validation\ValidationException;
  */
 final class MatrixService
 {
+    /** Where a cell's text came from. PL-9.1: `ai` = a person accepted an AI draft; a later change by hand sets `edited_at` and the cell is a person's. */
+    public const SOURCE_MANUAL = 'manual';
+
+    public const SOURCE_AI = 'ai';
+
     /**
      * @return array{usps: Collection<int, WaveUsp>, personas: Collection<int, WavePersona>, cells: Collection<int, WaveMatrixCell>, manual: array<string, array{ulid: string, text: string}>}
      */
@@ -91,13 +96,14 @@ final class MatrixService
 
     /**
      * @param  list<array{persona: string, usp: string, level?: string|null, rationale?: string|null, message_line?: string|null, clear?: bool}>  $changes
+     * @param  self::SOURCE_*  $source  who wrote the text: a person, or an AI draft a person accepted (PL-9.1)
      * @return array{results: list<array{persona: string, usp: string, cell: WaveMatrixCell|null, manual: bool, manual_angle: array{ulid: string, text: string}|null}>, wave: Wave}
      */
-    public function save(Brand $brand, Wave $wave, User $actor, string $marketUlid, array $changes): array
+    public function save(Brand $brand, Wave $wave, User $actor, string $marketUlid, array $changes, string $source = self::SOURCE_MANUAL): array
     {
         StrategyGuard::assertBrandWritable($brand);
 
-        return StrategyGuard::retryOnClash(fn (): array => StrategyTrackerSync::transaction($wave, $actor, [StrategyStepState::MATRIX], function () use ($wave, $actor, $marketUlid, $changes): array {
+        return StrategyGuard::retryOnClash(fn (): array => StrategyTrackerSync::transaction($wave, $actor, [StrategyStepState::MATRIX], function () use ($wave, $actor, $marketUlid, $changes, $source): array {
             $locked = StrategyGuard::lockWave($wave);
             $market = PersonaService::assertMarketInWave($locked, $marketUlid);
 
@@ -159,7 +165,7 @@ final class MatrixService
                             'level' => MatrixLevel::from($level),
                             'rationale' => $change['rationale'] ?? null,
                             'message_line' => $change['message_line'] ?? null,
-                            'source' => 'manual',
+                            'source' => $source,
                         ]);
                         self::assertMessageLine($cell, $i);
                         $cell->save();
@@ -185,6 +191,11 @@ final class MatrixService
                         self::assertMessageLine($cell, $i);
                         $dirty = array_values(array_intersect(['level', 'rationale', 'message_line'], array_keys($cell->getDirty())));
                         if ($dirty !== []) {
+                            if ($source === self::SOURCE_AI) {
+                                $cell->fill(['source' => self::SOURCE_AI, 'edited_at' => null]);
+                            } elseif ($cell->source === self::SOURCE_AI) {
+                                $cell->edited_at = now();
+                            }
                             $cell->save();
                             $count['cells_updated']++;
                             $fields = array_merge($fields, $dirty);

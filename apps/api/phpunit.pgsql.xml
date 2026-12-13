@@ -70,6 +70,11 @@
              tests usable for binding assertions (Sprint 3 Chunk 2
              sub-step 8 IntegrationProviderBindingsTest). -->
         <env name="PENNANT_STORE" value="array"/>
+        <!-- PL-9.1: no automated test ever reaches a real AI provider, whatever a developer's own settings say. The real version refuses
+             to run in the testing environment too (AnthropicAiProvider::unavailable). -->
+        <env name="AI_PROVIDER" value="fake" force="true"/>
+        <env name="AI_ANTHROPIC_API_KEY" value="" force="true"/>
+        <env name="AI_MODEL" value="" force="true"/>
         <env name="PULSE_ENABLED" value="false"/>
         <env name="QUEUE_CONNECTION" value="sync"/>
         <env name="SESSION_DRIVER" value="array"/>

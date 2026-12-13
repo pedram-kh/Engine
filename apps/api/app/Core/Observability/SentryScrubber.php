@@ -33,6 +33,8 @@ use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
  * 10. client portal (PL-4.1): the brand's portal address `/b/<key>` is redacted in any text, and an exception raised in or
  *     through `App\Modules\Portal\` keeps its class only (a client person's name, email or one-time code could ride in a
  *     message). A client person is never a Sentry user (`SentryUserContext` only reads the three agency/creator guards).
+ * 11. AI drafts (PL-9.1): the same for an exception raised in or through `App\Modules\Ai\`: what was sent to the provider, what it
+ *     answered or its key could ride in a message.
  */
 final class SentryScrubber
 {
@@ -41,6 +43,8 @@ final class SentryScrubber
     private const ERASURE_NAMESPACE = 'App\\Modules\\Erasure\\';
 
     private const PORTAL_NAMESPACE = 'App\\Modules\\Portal\\';
+
+    private const AI_NAMESPACE = 'App\\Modules\\Ai\\';
 
     /** Header names (lower case) that never leave. */
     private const SENSITIVE_HEADERS = [
@@ -378,7 +382,7 @@ final class SentryScrubber
 
     private static function touchesErasure(ExceptionDataBag $bag): bool
     {
-        if (str_starts_with($bag->getType(), self::ERASURE_NAMESPACE) || str_starts_with($bag->getType(), self::PORTAL_NAMESPACE)) {
+        if (str_starts_with($bag->getType(), self::ERASURE_NAMESPACE) || str_starts_with($bag->getType(), self::PORTAL_NAMESPACE) || str_starts_with($bag->getType(), self::AI_NAMESPACE)) {
             return true;
         }
 
@@ -393,8 +397,10 @@ final class SentryScrubber
 
             if (str_starts_with($function, self::ERASURE_NAMESPACE)
                 || str_starts_with($function, self::PORTAL_NAMESPACE)
+                || str_starts_with($function, self::AI_NAMESPACE)
                 || str_contains($path, '/app/Modules/Erasure/')
-                || str_contains($path, '/app/Modules/Portal/')) {
+                || str_contains($path, '/app/Modules/Portal/')
+                || str_contains($path, '/app/Modules/Ai/')) {
                 return true;
             }
         }

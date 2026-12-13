@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\TestHelpers\Http\Controllers;
 
 use App\Modules\Agencies\Features\MemberRemovalEnabled;
+use App\Modules\Ai\Features\AiEnabled;
 use App\Modules\Creators\Features\AssignmentOfferEditEnabled;
 use App\Modules\Creators\Features\CampaignBrandExclusivityEnabled;
 use App\Modules\Creators\Features\CampaignRegionRestrictionEnabled;
@@ -81,6 +82,7 @@ final class SetFeatureFlagController
         EditingEnabled::NAME, // PL-7.1: the pl71 E2E legs arm it (a reviewed entry).
         MemberRemovalEnabled::NAME, // PL-7.1 Part R: the admin removal E2E leg arms it (a reviewed entry).
         ClientAdReviewEnabled::NAME, // PL-8 Session B (R.5.17, tech-debt 173): the pl8 E2E legs of both apps arm it (a reviewed entry).
+        AiEnabled::NAME, // PL-9.1: the pl9 E2E legs will arm it, with the pretend provider (a reviewed entry).
     ];
 
     public function store(Request $request, string $name): JsonResponse
