@@ -3897,7 +3897,13 @@
           "internalTitle": "Intern (clientul nu vede niciodată asta)",
           "internalOpen": "Scrieți editorului aici. Primește mesajul când cineva apasă „Trimite editorului”.",
           "internalClosed": "Puteți scrie editorului aici cât timp modificările clientului așteaptă să fie trimise.",
-          "openReview": "Deschide verificarea agenției"
+          "openReview": "Deschide verificarea agenției",
+          "replyBrand": "Răspundeți brandului",
+          "replyBrandLabel": "Răspunsul vostru (brandul îl va vedea)",
+          "answerEditor": "Răspundeți editorului · clientul nu vede niciodată asta",
+          "answerLabel": "Răspunsul vostru pentru editor",
+          "answerNote": "Doar {name} (montaj) și echipa voastră citesc asta. Clientul nu vede niciodată asta.",
+          "answerNoteNoName": "Doar editorul și echipa voastră citesc asta. Clientul nu vede niciodată asta."
         },
         "openBatch": "Deschide lotul {batch}"
       },

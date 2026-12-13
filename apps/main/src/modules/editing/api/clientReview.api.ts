@@ -8,6 +8,8 @@
  * docs/reviews/pl-8-2-review.md "What the screens stage needs from the API".
  */
 
+import type { EditingReply } from '@catalyst/api-client'
+
 import { http } from '@/core/api'
 
 interface Data<T> {
@@ -148,8 +150,16 @@ export interface ClientComment extends ClientCommentReply {
   replies: ClientCommentReply[]
   /** R.X.9: the editor marked it as done. The client never receives this. */
   done?: boolean
-  /** R.X.10: the editor's questions to the agency under this comment. Internal: the client never receives them. */
-  internal_replies?: ClientCommentReply[]
+  /** R.X.10, R.X.19: the editor's questions under this comment and the team's answers. Internal: the client never receives them. */
+  internal_replies?: EditingReply[]
+  /** R.X.19: may the team answer the editor here? (they asked, and the round still takes replies) */
+  can?: { answer_editor: boolean }
+}
+
+/** `editor`: who reads what the team writes to the editor; null while the job has no editor. */
+export interface ClientConversation {
+  comments: ClientComment[]
+  editor?: { name: string } | null
 }
 
 export interface ClientLibraryItem {
@@ -297,13 +307,9 @@ export const clientReviewApi = {
     )
   },
 
-  clientComments(
-    agencyId: string,
-    batchId: string,
-    itemId: string,
-  ): Promise<{ comments: ClientComment[] }> {
+  clientComments(agencyId: string, batchId: string, itemId: string): Promise<ClientConversation> {
     return data(
-      http.get<Data<{ comments: ClientComment[] }>>(
+      http.get<Data<ClientConversation>>(
         `${base(agencyId)}/client-batches/${batchId}/items/${itemId}/client-comments`,
       ),
     )

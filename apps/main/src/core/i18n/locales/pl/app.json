@@ -3897,7 +3897,13 @@
           "internalTitle": "Wewnętrzne (klient nigdy tego nie widzi)",
           "internalOpen": "Napisz tu do montażysty. Otrzyma to, gdy ktoś naciśnie „Wyślij do montażysty”.",
           "internalClosed": "Możesz tu pisać do montażysty, dopóki zmiany klienta czekają na wysłanie.",
-          "openReview": "Otwórz sprawdzenie agencji"
+          "openReview": "Otwórz sprawdzenie agencji",
+          "replyBrand": "Odpowiedz marce",
+          "replyBrandLabel": "Wasza odpowiedź (marka ją zobaczy)",
+          "answerEditor": "Odpowiedz montażyście · klient nigdy tego nie widzi",
+          "answerLabel": "Wasza odpowiedź dla montażysty",
+          "answerNote": "Czytają to tylko {name} (montaż) i Wasz zespół. Klient nigdy tego nie widzi.",
+          "answerNoteNoName": "Czytają to tylko montażysta i Wasz zespół. Klient nigdy tego nie widzi."
         },
         "openBatch": "Otwórz paczkę {batch}"
       },

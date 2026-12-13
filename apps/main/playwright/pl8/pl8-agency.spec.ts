@@ -14,6 +14,7 @@ import { ADA, EDNA, noSignedLink, signInAgency, signInMain, thumbnailsDrawn } fr
  *   - send: Ada sends "Review Wave 2" (Wanda's three approved ads) to Bolt Food; the batch page says it is with the client;
  *   - Anna (portal) comments on Hook A, asks for changes on it, approves B and C and submits;
  *   - feedback: Ada reads the decisions and Anna's comment under her name; send to the editor with a note;
+ *   - Edna asks the agency under Anna's comment; the bell opens it for Ada, who answers; Edna's bell opens the answer (R.X.19);
  *   - Edna's round: a new version of Hook A, resubmit; Ada approves V2; the batch marks the newer version; send again;
  *   - Anna's Home asks again for one ad; the brand's ad library holds the two the client approved.
  * Never in any page, log, test name or screenshot name: a signed link. Run ALONE:
@@ -45,6 +46,7 @@ let anna: Page
 let batchUrl = ''
 let adUrl = ''
 const QUESTION = 'Which of the two logos does it mean?'
+const ANSWER = 'The white one, from the brand kit.'
 
 async function atWidth(p: Page, width: number, name: string): Promise<void> {
   mkdirSync(SHOTS, { recursive: true })
@@ -78,6 +80,16 @@ async function stands(words: string, step: string): Promise<void> {
       `${T('client-batch-steps')} [aria-current="step"]${T(`client-batch-step-${step}`)}`,
     ),
   ).toBeVisible()
+}
+/** R.X.19: open the newest reply bell from the bell menu, as a person does. */
+async function bell(p: Page): Promise<void> {
+  await p.locator(T('notification-bell-btn')).click()
+  await p
+    .locator(`${T('notification-dropdown-card')} ${T0('notification-row')}`, {
+      hasText: 'A comment on an ad has a new reply.',
+    })
+    .first()
+    .click()
 }
 /** A drawing is on the picture (R.6.2, R.6.3). */
 async function drawn(p: Page): Promise<void> {
@@ -349,12 +361,68 @@ test('editor: Edna’s round has Hook A; a new version, resubmit; Ada approves V
   await expect(asked).toContainText('Edna')
   await expect(ada.locator(`${T('client-ad-client')} [data-done="yes"]`)).toHaveCount(1)
   await atWidth(ada, 1600, 'agency-c-ad-asked')
+
+  // R.X.19: Ada's bell of the question opens the ad of that batch with the question in view, and marks it.
+  await ada.goto(`/brands/${ids().bolt}`)
+  await bell(ada)
+  await expect(ada).toHaveURL(new RegExp(`${new URL(adUrl).pathname}\\?`), { timeout: 30_000 })
+  const marked = ada.locator('.reply-thread__item--focus')
+  await expect(marked).toContainText(QUESTION, { timeout: 30_000 })
+  await ada.waitForTimeout(1500) // the video and the thumbnails have their size: the question is still in view
+  await expect(marked).toBeInViewport({ ratio: 1 })
+  mkdirSync(SHOTS, { recursive: true })
+  await ada.screenshot({ path: `${SHOTS}/agency-c-bell-question.png` })
+  // Two actions that do not look alike; the internal box says who reads it, empty.
+  const toBrand = ada.locator(`${T('client-ad-client')} ${T0('review-reply-open-')}`)
+  const toEditor = ada.locator(T0('answer-reply-open-'))
+  await expect(toBrand).toHaveText('Reply to the brand')
+  await expect(toEditor).toHaveText('Answer the editor · the client never sees this')
+  const paint = (l: typeof toBrand) =>
+    l.evaluate((e) => {
+      const s = getComputedStyle(e)
+      return { fill: s.backgroundColor, border: s.borderTopWidth, color: s.color }
+    })
+  const [a, b] = [await paint(toBrand), await paint(toEditor)]
+  expect(a.fill).not.toBe(b.fill)
+  expect([a.border, b.border]).toEqual(['0px', '1px'])
+  expect(a.color).not.toBe(b.color)
+  await toEditor.click()
+  await expect(ada.locator(T0('answer-reply-note-'))).toHaveText(
+    'Only Edna Editor, the editor, and your team read this. The client never sees it.',
+  )
+  const box = ada.locator(`${T0('answer-reply-input-')} textarea:not(.v-textarea__sizer)`)
+  await expect(box).toHaveValue('')
+  await expect(ada.locator(`${T0('answer-reply-input-')} .text-info`).first()).toBeVisible() // the internal colour, not the brand's green
+  await atWidth(ada, 1600, 'agency-c-answer-box')
+  await atWidth(ada, 1280, 'agency-c-answer-box')
+  await box.fill(ANSWER)
+  await ada.locator(T0('answer-reply-send-')).click()
+  await expect(asked).toContainText(ANSWER)
+  await expect(
+    ada.locator(`${T('client-ad-client')} ${T0('review-replies-')}`).first(),
+  ).not.toContainText(ANSWER)
+  await atWidth(ada, 1600, 'agency-c-answered')
+
+  // Edna's bell opens the round on that comment; the answer stands under the question, with no client name.
+  await edna.goto('/editor/jobs')
+  await bell(edna)
+  await expect(edna).toHaveURL(new RegExp(`/editor/jobs/${ids().job}/revisions`), {
+    timeout: 30_000,
+  })
+  const thread = edna.locator(T0('editor-revision-client-item-'))
+  await expect(thread).toContainText(ANSWER, { timeout: 30_000 })
+  await expect(thread).toContainText('Ada')
+  await edna.waitForTimeout(1500)
+  await expect(thread).toBeInViewport({ ratio: 1 })
+  await edna.screenshot({ path: `${SHOTS}/editor-round-bell-answer.png` })
+  expect(await edna.content()).not.toContain('Anna')
   // The client reads neither (control: her own comment is there).
   await anna.reload()
   await expect(anna.locator(T0('ads-comment-'), { hasText: COMMENT }).first()).toBeVisible({
     timeout: 30_000,
   })
   expect(await anna.content()).not.toContain(QUESTION)
+  expect(await anna.content()).not.toContain(ANSWER)
   expect(await anna.content()).not.toContain('Edna')
   expect(await anna.content()).not.toContain('data-done="yes"')
   await edna.locator(T0('ad-input-')).first().setInputFiles(V2)

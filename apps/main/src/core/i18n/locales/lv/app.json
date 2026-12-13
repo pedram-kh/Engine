@@ -3897,7 +3897,13 @@
           "internalTitle": "Iekšēji (klients to nekad neredz)",
           "internalOpen": "Rakstiet montētājam šeit. Viņš to saņems, kad kāds nospiedīs “Sūtīt montētājam”.",
           "internalClosed": "Šeit varat rakstīt montētājam, kamēr klienta izmaiņas gaida nosūtīšanu.",
-          "openReview": "Atvērt aģentūras pārskatīšanu"
+          "openReview": "Atvērt aģentūras pārskatīšanu",
+          "replyBrand": "Atbildēt zīmolam",
+          "replyBrandLabel": "Jūsu atbilde (zīmols to redzēs)",
+          "answerEditor": "Atbildēt montētājam · klients to nekad neredz",
+          "answerLabel": "Jūsu atbilde montētājam",
+          "answerNote": "To lasa tikai {name} (montāža) un jūsu komanda. Klients to nekad neredz.",
+          "answerNoteNoName": "To lasa tikai montētājs un jūsu komanda. Klients to nekad neredz."
         },
         "openBatch": "Atvērt partiju {batch}"
       },

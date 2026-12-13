@@ -28,6 +28,9 @@ const props = defineProps<{
   testPrefix?: string
   /** Hide the header (title and filter): the earlier version's fold draws its own. */
   bare?: boolean
+  /** Other words on every comment's Reply button and its box (the agency's reply to the brand, R.X.19). Translated by the page. */
+  replyLabel?: string
+  replyFieldLabel?: string
 }>()
 const filter = defineModel<CommentFilter>('filter', { default: 'all' })
 const emit = defineEmits<{
@@ -247,6 +250,8 @@ function onItemClick(e: MouseEvent, c: EditingComment): void {
         :api="api ?? null"
         :comment="c"
         :readonly="locked || api == null"
+        :start-label="replyLabel"
+        :field-label="replyFieldLabel"
         @update="(next: EditingComment) => emit('update', next)"
         @error="(key: string) => emit('error', key)"
       />

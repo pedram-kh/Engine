@@ -3897,7 +3897,13 @@
           "internalTitle": "Intern (il-klijent qatt ma jara dan)",
           "internalOpen": "Ikteb lill-editur hawn. Jirċevih meta xi ħadd jagħfas \"Ibgħat lill-editur\".",
           "internalClosed": "Tista' tikteb lill-editur hawn sakemm il-bidliet tal-klijent ikunu qed jistennew li jintbagħtu.",
-          "openReview": "Iftaħ ir-reviżjoni tal-aġenzija"
+          "openReview": "Iftaħ ir-reviżjoni tal-aġenzija",
+          "replyBrand": "Irrispondi lill-marka",
+          "replyBrandLabel": "Ir-risposta tagħkom (il-marka se taraha)",
+          "answerEditor": "Irrispondi lill-editur · il-klijent qatt ma jara dan",
+          "answerLabel": "Ir-risposta tagħkom lill-editur",
+          "answerNote": "Dan jaqrawh biss {name}, l-editur, u t-tim tagħkom. Il-klijent qatt ma jarah.",
+          "answerNoteNoName": "Dan jaqrawh biss l-editur u t-tim tagħkom. Il-klijent qatt ma jarah."
         },
         "openBatch": "Iftaħ il-lott {batch}"
       },

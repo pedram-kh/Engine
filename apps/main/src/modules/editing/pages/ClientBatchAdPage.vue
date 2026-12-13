@@ -3,14 +3,16 @@
  * PL-8 walk ruling R.6.2 (F2) — one ad of a client batch, agency side (no frame: built from the agency's own review page and frame 15).
  * The big player shows the SENT version, the one the brand judged, with TWO conversations beside it, never mixed:
  *
- *  - "Client": the brand's comments with each person's name, at their moments, and the reply box;
+ *  - "Client": the brand's comments with each person's name, at their moments, and "Reply to the brand". Under a comment the editor
+ *    asked something about, a frame marked internal holds their question and "Answer the editor" (R.X.10, R.X.19): another route,
+ *    another look, and a line that says who reads it before anything is typed;
  *  - "Internal (the client never sees this)": the agency's own comments for the editor, with moments and drawings. They can be written
  *    while the brand's changes wait to be sent (`internal_open`, the server's word), although the ad is approved and locked; they go to
  *    the editor with the round when "Send to editor" is pressed.
  *
  * Both conversations' markers stand on the timeline (the client's in their own colour) and their drawings on the picture. The composer
- * stands inside the Internal card only, so nothing typed there can reach the client. With `features.client_ad_review` off the page
- * leaves for the wave before any request.
+ * stands inside the Internal card only, so nothing typed there can reach the client. `?ask=<reply>` (the bell of an editor's question)
+ * brings that question into view and marks it. With `features.client_ad_review` off the page leaves for the wave before any request.
  */
 import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
@@ -29,6 +31,7 @@ import {
   CommentList,
   DrawingTools,
   liveCount,
+  ReplyThread,
   ReviewPlayer,
 } from '@catalyst/client-view/player'
 
@@ -40,7 +43,6 @@ import {
   clientReviewApi,
   type ClientAdVersion,
   type ClientBatch,
-  type ClientCommentReply,
   type ClientDecision,
   type ClientFeedback,
 } from '@/modules/editing/api/clientReview.api'
@@ -48,7 +50,11 @@ import { editingApi } from '@/modules/editing/api/editing.api'
 import { decisionTone } from '@/modules/editing/clientBatchView'
 import { editingErrorKey } from '@/modules/editing/editingErrors'
 import { agencyReviewPlayerApi } from '@/modules/editing/review/agencyReviewPlayerApi'
-import { clientConversationApi, toClientComment } from '@/modules/editing/review/clientConversation'
+import {
+  clientConversationApi,
+  toClientComment,
+  toEditorThread,
+} from '@/modules/editing/review/clientConversation'
 import { useReviewPlayerStrings } from '@/modules/editing/review/useReviewPlayerStrings'
 import '@/modules/editing/editing.css'
 
@@ -60,9 +66,10 @@ const agencyStore = useAgencyStore()
 const authStore = useAuthStore()
 const strings = useReviewPlayerStrings()
 
-const brandUlid = route.params.ulid as string
-const waveUlid = route.params.waveUlid as string
-const batchUlid = route.params.batchUlid as string
+// Read from the address every time: a bell may open another batch's ad while this page stays mounted.
+const brandUlid = computed(() => String(route.params.ulid ?? ''))
+const waveUlid = computed(() => String(route.params.waveUlid ?? ''))
+const batchUlid = computed(() => String(route.params.batchUlid ?? ''))
 const itemUlid = computed(() => String(route.params.itemUlid ?? ''))
 
 const on = computed(() => authStore.user?.attributes.features?.client_ad_review === true)
@@ -79,8 +86,13 @@ const feedback = ref<ClientFeedback | null>(null)
 const state = ref<'loading' | 'ready' | 'error'>('loading')
 const clientComments = ref<EditingComment[]>([])
 const internalComments = ref<EditingComment[]>([])
-/** R.X.10: the editor's questions, by the client comment they stand under. Shown marked "Internal"; the client never receives them. */
-const questions = ref<Record<string, ClientCommentReply[]>>({})
+/** R.X.10, R.X.19: the side talk with the editor, by the client comment it stands under. Marked "Internal"; the client never receives it. */
+const asides = ref<Record<string, EditingComment>>({})
+/** Who reads an answer to the editor, for the line above the box. */
+const editorName = ref<string | null>(null)
+/** The question a bell opened this page for. */
+const focusId = ref<string | null>(null)
+const root = ref<HTMLElement | null>(null)
 const commentsState = ref<'loading' | 'ready' | 'error'>('loading')
 const opError = ref<string | null>(null)
 const busyId = ref<string | null>(null)
@@ -158,7 +170,8 @@ async function loadComments(): Promise<void> {
   const s = shown.value
   clientComments.value = []
   internalComments.value = []
-  questions.value = {}
+  asides.value = {}
+  focusId.value = null
   opError.value = null
   activeId.value = null
   drawMode.value = false
@@ -167,7 +180,7 @@ async function loadComments(): Promise<void> {
   commentsState.value = 'loading'
   try {
     const [c, i] = await Promise.all([
-      clientReviewApi.clientComments(agencyId.value, batchUlid, s.id),
+      clientReviewApi.clientComments(agencyId.value, batchUlid.value, s.id),
       s.version === null
         ? Promise.resolve({ comments: [] })
         : editingApi.versionComments(agencyId.value, s.version.id),
@@ -176,7 +189,8 @@ async function loadComments(): Promise<void> {
     const former = t('app.editing.client.formerClient')
     clientComments.value = c.comments.map((x) => toClientComment(x, former))
     internalComments.value = i.comments
-    questions.value = Object.fromEntries(c.comments.map((x) => [x.id, x.internal_replies ?? []]))
+    asides.value = Object.fromEntries(c.comments.map((x) => [x.id, toEditorThread(x, former)]))
+    editorName.value = c.editor?.name ?? null
     commentsState.value = 'ready'
   } catch {
     commentsState.value = 'error'
@@ -189,8 +203,8 @@ async function load(): Promise<void> {
   try {
     await strings
     const [b, f] = await Promise.all([
-      clientReviewApi.batch(agencyId.value, batchUlid),
-      clientReviewApi.feedback(agencyId.value, batchUlid),
+      clientReviewApi.batch(agencyId.value, batchUlid.value),
+      clientReviewApi.feedback(agencyId.value, batchUlid.value),
     ])
     batch.value = b
     feedback.value = f
@@ -204,6 +218,30 @@ async function load(): Promise<void> {
   const talk = route.query.talk
   if (talk === 'client' || talk === 'internal')
     document.querySelector(`#client-ad-${talk}`)?.scrollIntoView?.({ block: 'nearest' })
+  await showAsked()
+}
+
+/** R.X.19: the question named by the address (`?ask=`) is marked and brought into view; the address then lets go of it. */
+async function showAsked(): Promise<void> {
+  const ask = route.query.ask
+  if (typeof ask !== 'string' || commentsState.value !== 'ready') return
+  const under = Object.values(asides.value).find((c) => c.replies?.some((r) => r.id === ask))
+  if (under !== undefined) {
+    focusId.value = ask
+    activeId.value = under.id
+    await nextTick()
+    root.value
+      ?.querySelector(`[data-test="answer-reply-${ask}"]`)
+      ?.scrollIntoView?.({ block: 'center' })
+  }
+  const query = { ...route.query }
+  delete query.ask
+  await router.replace({ query })
+}
+
+function replaceAside(next: EditingComment): void {
+  opError.value = null
+  asides.value = { ...asides.value, [next.id]: next }
 }
 
 function jump(c: EditingComment): void {
@@ -252,12 +290,22 @@ function remove(c: EditingComment): void {
   })
 }
 
-watch(itemUlid, () => {
-  if (state.value === 'ready') void loadComments()
-})
+watch(
+  [batchUlid, itemUlid, () => route.query.ask],
+  async ([batchNow, itemNow, ask], [batchBefore, itemBefore]) => {
+    if (state.value !== 'ready' || !on.value || itemNow === '') return
+    if (batchNow !== batchBefore) return load()
+    if (itemNow === itemBefore && ask === undefined) return
+    await loadComments()
+    await showAsked()
+  },
+)
 onMounted(async () => {
   if (!on.value) {
-    await router.replace({ name: 'waves.detail', params: { ulid: brandUlid, waveUlid } })
+    await router.replace({
+      name: 'waves.detail',
+      params: { ulid: brandUlid.value, waveUlid: waveUlid.value },
+    })
     return
   }
   await load()
@@ -265,7 +313,7 @@ onMounted(async () => {
 </script>
 
 <template>
-  <div v-if="on" class="agency-page agency-page--snug" data-test="client-ad-page">
+  <div v-if="on" ref="root" class="agency-page agency-page--snug" data-test="client-ad-page">
     <AgencyPageHeader
       :title="
         shown
@@ -427,6 +475,8 @@ onMounted(async () => {
               :busy-id="busyId"
               :api="clientApi"
               test-prefix="client-talk"
+              :reply-label="t('app.editing.client.ad.replyBrand')"
+              :reply-field-label="t('app.editing.client.ad.replyBrandLabel')"
               bare
               @jump="jump"
               @update="replaceClient"
@@ -435,7 +485,7 @@ onMounted(async () => {
               <!-- R.X.10: below the client's thread and its reply box, in a frame of its own, so it is never taken for part of it. -->
               <template #after="{ comment }">
                 <div
-                  v-if="(questions[comment.id] ?? []).length > 0"
+                  v-if="(asides[comment.id]?.replies ?? []).length > 0"
                   class="cad__ask"
                   :data-test="`client-ad-internal-replies-${comment.id}`"
                 >
@@ -443,16 +493,22 @@ onMounted(async () => {
                     <v-icon icon="mdi-lock-outline" size="13" />
                     {{ t('app.editing.client.ad.internalTitle') }}
                   </p>
-                  <div
-                    v-for="q in questions[comment.id] ?? []"
-                    :key="q.id"
-                    :data-test="`client-ad-internal-reply-${q.id}`"
-                  >
-                    <p class="cad__askwho">{{ q.author.name ?? t('app.editing.thread.former') }}</p>
-                    <p class="cad__askbody" :class="{ 'cad__askbody--removed': q.removed }">
-                      {{ q.removed ? t('app.editing.thread.removed') : q.body }}
-                    </p>
-                  </div>
+                  <ReplyThread
+                    :api="playerApi"
+                    :comment="asides[comment.id]!"
+                    internal
+                    test-prefix="answer"
+                    :focus-id="focusId"
+                    :start-label="t('app.editing.client.ad.answerEditor')"
+                    :field-label="t('app.editing.client.ad.answerLabel')"
+                    :note="
+                      editorName === null
+                        ? t('app.editing.client.ad.answerNoteNoName')
+                        : t('app.editing.client.ad.answerNote', { name: editorName })
+                    "
+                    @update="replaceAside"
+                    @error="(key: string) => (opError = t(key))"
+                  />
                 </div>
               </template>
             </CommentList>
@@ -625,22 +681,6 @@ onMounted(async () => {
   gap: 4px;
   font-size: 11px;
   font-weight: 600;
-}
-.cad__askwho {
-  margin: 0;
-  font-size: 12px;
-  font-weight: 500;
-}
-.cad__askbody {
-  margin: 2px 0 0;
-  font-size: 13px;
-  line-height: 19px;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
-.cad__askbody--removed {
-  font-style: italic;
-  color: rgb(var(--v-theme-text-tertiary));
 }
 @media (max-width: 959px) {
   .cad {

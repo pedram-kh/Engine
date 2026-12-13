@@ -3897,7 +3897,13 @@
           "internalTitle": "Interno (il cliente non lo vede mai)",
           "internalOpen": "Scrivi qui al montatore. Lo riceverà quando qualcuno premerà \"Invia all’editor\".",
           "internalClosed": "Puoi scrivere qui al montatore mentre le modifiche del cliente aspettano di essere inviate.",
-          "openReview": "Apri la revisione dell'agenzia"
+          "openReview": "Apri la revisione dell'agenzia",
+          "replyBrand": "Rispondi al brand",
+          "replyBrandLabel": "La vostra risposta (il brand la vedrà)",
+          "answerEditor": "Rispondi al montatore · il cliente non lo vede mai",
+          "answerLabel": "La vostra risposta al montatore",
+          "answerNote": "Lo leggono solo {name} (montaggio) e il vostro team. Il cliente non lo vede mai.",
+          "answerNoteNoName": "Lo leggono solo il montatore e il vostro team. Il cliente non lo vede mai."
         },
         "openBatch": "Apri il lotto {batch}"
       },

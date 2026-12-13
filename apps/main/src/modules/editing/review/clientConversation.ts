@@ -60,6 +60,19 @@ export function toClientComment(c: ClientComment, formerClient: string): Editing
   }
 }
 
+/**
+ * R.X.19: the side talk with the editor under one client comment, as a thread of its own: the same comment, the INTERNAL replies only,
+ * and the reply button when the server allows an answer. It is written through the internal route, never through this file's API.
+ */
+export function toEditorThread(c: ClientComment, formerClient: string): EditingComment {
+  const comment = toClientComment(c, formerClient)
+  return {
+    ...comment,
+    can: { ...comment.can, reply: c.can?.answer_editor === true },
+    replies: c.internal_replies ?? [],
+  }
+}
+
 function never(): Promise<never> {
   return Promise.reject(new Error('not offered in the client conversation'))
 }

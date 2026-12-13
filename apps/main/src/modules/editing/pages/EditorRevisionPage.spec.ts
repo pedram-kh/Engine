@@ -545,6 +545,43 @@ describe('EditorRevisionPage', () => {
       expect(wrapper.find('[data-test="review-reply-Q1"]').text()).toContain('Which logo?')
     })
 
+    it('R.X.19: ?comment= opens the ad the agency’s answer is on, with the comment in view; pressed again, it reads again', async () => {
+      const seen: string[] = []
+      Element.prototype.scrollIntoView = function (this: Element) {
+        seen.push(this.getAttribute('data-test') ?? '')
+      }
+      const answer = reviewReply({
+        id: 'A1',
+        body: 'The white one.',
+        author: { id: 'U1', name: 'Jess Brown', is_editor: false },
+      })
+      vi.mocked(editingApi.revisions).mockResolvedValue(
+        revisions({
+          ads: [
+            revisionAd(),
+            revisionAd({ id: 'AD2', client_comments: [clientRow({ replies: [answer] })] }),
+          ],
+        }),
+      )
+      const plain = await mountEditing(EditorRevisionPage, { path: PATH })
+      expect(plain.wrapper.find('[data-test="editor-revision-client"]').exists()).toBe(false) // control: the first ad
+      plain.wrapper.unmount()
+      const { wrapper, router } = await mountEditing(EditorRevisionPage, {
+        path: `${PATH}?comment=CC1`,
+      })
+      expect(wrapper.find('[data-test="review-reply-A1"]').text()).toContain('The white one.')
+      expect(wrapper.find('[data-test="editor-revision-client-CC1"]').classes()).toContain(
+        'rv__client-row--on',
+      )
+      expect(seen).toEqual(['editor-revision-client-item-CC1'])
+      expect(router.currentRoute.value.query.comment).toBeUndefined()
+      const before = vi.mocked(editingApi.revisions).mock.calls.length
+      await router.replace({ query: { comment: 'CC1' } })
+      await flushPromises()
+      expect(vi.mocked(editingApi.revisions).mock.calls.length).toBe(before + 1)
+      expect(seen).toHaveLength(2)
+    })
+
     it('where the server closed both: no box and no "Ask the agency" (control)', async () => {
       withClient({ can: { tick: false, reply: false } })
       const { wrapper } = await mountEditing(EditorRevisionPage, { path: PATH })

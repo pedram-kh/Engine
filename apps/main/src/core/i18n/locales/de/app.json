@@ -3897,7 +3897,13 @@
           "internalTitle": "Intern (der Kunde sieht das nie)",
           "internalOpen": "Schreib hier an den Cutter. Er bekommt es, sobald jemand auf „An Cutter senden“ klickt.",
           "internalClosed": "Hier kannst du dem Cutter schreiben, solange die Änderungen des Kunden auf das Senden warten.",
-          "openReview": "Prüfung der Agentur öffnen"
+          "openReview": "Prüfung der Agentur öffnen",
+          "replyBrand": "Der Marke antworten",
+          "replyBrandLabel": "Eure Antwort (die Marke sieht sie)",
+          "answerEditor": "Dem Cutter antworten · der Kunde sieht das nie",
+          "answerLabel": "Eure Antwort an den Cutter",
+          "answerNote": "Das lesen nur {name} (Schnitt) und euer Team. Der Kunde sieht es nie.",
+          "answerNoteNoName": "Das lesen nur der Cutter und euer Team. Der Kunde sieht es nie."
         },
         "openBatch": "Paket {batch} öffnen"
       },

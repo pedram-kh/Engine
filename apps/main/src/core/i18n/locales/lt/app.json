@@ -3897,7 +3897,13 @@
           "internalTitle": "Vidinis (klientas to niekada nemato)",
           "internalOpen": "Rašykite montuotojui čia. Jis gaus, kai kas nors paspaus „Siųsti montuotojui“.",
           "internalClosed": "Čia galite rašyti montuotojui, kol kliento pakeitimai laukia išsiuntimo.",
-          "openReview": "Atidaryti agentūros peržiūrą"
+          "openReview": "Atidaryti agentūros peržiūrą",
+          "replyBrand": "Atsakyti prekės ženklui",
+          "replyBrandLabel": "Jūsų atsakymas (prekės ženklas jį matys)",
+          "answerEditor": "Atsakyti montuotojui · klientas to niekada nemato",
+          "answerLabel": "Jūsų atsakymas montuotojui",
+          "answerNote": "Tai skaito tik {name} (montažas) ir jūsų komanda. Klientas to niekada nemato.",
+          "answerNoteNoName": "Tai skaito tik montuotojas ir jūsų komanda. Klientas to niekada nemato."
         },
         "openBatch": "Atidaryti paketą {batch}"
       },

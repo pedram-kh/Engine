@@ -3897,7 +3897,13 @@
           "internalTitle": "Inmheánach (ní fheiceann an cliant é seo riamh)",
           "internalOpen": "Scríobh chuig an eagarthóir anseo. Gheobhaidh siad é nuair a bhrúfaidh duine \"Seol chuig an eagarthóir\".",
           "internalClosed": "Is féidir leat scríobh chuig an eagarthóir anseo fad is atá athruithe an chliaint ag fanacht le seoladh.",
-          "openReview": "Oscail athbhreithniú na gníomhaireachta"
+          "openReview": "Oscail athbhreithniú na gníomhaireachta",
+          "replyBrand": "Freagair an branda",
+          "replyBrandLabel": "Bhur bhfreagra (feicfidh an branda é)",
+          "answerEditor": "Freagair an t-eagarthóir · ní fheiceann an cliant é seo riamh",
+          "answerLabel": "Bhur bhfreagra don eagarthóir",
+          "answerNote": "Ní léann ach {name}, an t-eagarthóir, agus bhur bhfoireann é seo. Ní fheiceann an cliant riamh é.",
+          "answerNoteNoName": "Ní léann ach an t-eagarthóir agus bhur bhfoireann é seo. Ní fheiceann an cliant riamh é."
         },
         "openBatch": "Oscail an bhaisc {batch}"
       },

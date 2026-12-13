@@ -3897,7 +3897,13 @@
           "internalTitle": "Internal (the client never sees this)",
           "internalOpen": "Write to the editor here. It goes to them when someone presses \"Send to editor\".",
           "internalClosed": "You can write to the editor here while the client's changes wait to be sent.",
-          "openReview": "Open the agency review"
+          "openReview": "Open the agency review",
+          "replyBrand": "Reply to the brand",
+          "replyBrandLabel": "Your reply (the brand will see it)",
+          "answerEditor": "Answer the editor · the client never sees this",
+          "answerLabel": "Your answer to the editor",
+          "answerNote": "Only {name}, the editor, and your team read this. The client never sees it.",
+          "answerNoteNoName": "Only the editor and your team read this. The client never sees it."
         },
         "openBatch": "Open batch {batch}"
       },

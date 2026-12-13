@@ -3897,7 +3897,13 @@
           "internalTitle": "Belső (az ügyfél ezt soha nem látja)",
           "internalOpen": "Itt írhat a vágónak. Akkor kapja meg, amikor valaki megnyomja: „Küldés a vágónak”.",
           "internalClosed": "Itt írhat a vágónak, amíg az ügyfél módosításai küldésre várnak.",
-          "openReview": "Ügynökségi ellenőrzés megnyitása"
+          "openReview": "Ügynökségi ellenőrzés megnyitása",
+          "replyBrand": "Válasz a márkának",
+          "replyBrandLabel": "Az önök válasza (a márka látni fogja)",
+          "answerEditor": "Válasz a vágónak · az ügyfél ezt soha nem látja",
+          "answerLabel": "Az önök válasza a vágónak",
+          "answerNote": "Ezt csak {name} (vágó) és az önök csapata olvassa. Az ügyfél soha nem látja.",
+          "answerNoteNoName": "Ezt csak a vágó és az önök csapata olvassa. Az ügyfél soha nem látja."
         },
         "openBatch": "Csomag megnyitása: {batch}"
       },

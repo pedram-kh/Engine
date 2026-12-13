@@ -3897,7 +3897,13 @@
           "internalTitle": "Internt (kunden ser aldrig detta)",
           "internalOpen": "Skriv till klipparen här. Det skickas när någon trycker på ”Skicka till redigeraren”.",
           "internalClosed": "Ni kan skriva till klipparen här medan kundens ändringar väntar på att skickas.",
-          "openReview": "Öppna byråns granskning"
+          "openReview": "Öppna byråns granskning",
+          "replyBrand": "Svara varumärket",
+          "replyBrandLabel": "Ert svar (varumärket ser det)",
+          "answerEditor": "Svara klipparen · kunden ser aldrig detta",
+          "answerLabel": "Ert svar till klipparen",
+          "answerNote": "Bara {name}, klipparen, och ert team läser detta. Kunden ser det aldrig.",
+          "answerNoteNoName": "Bara klipparen och ert team läser detta. Kunden ser det aldrig."
         },
         "openBatch": "Öppna paketet {batch}"
       },

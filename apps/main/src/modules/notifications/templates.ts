@@ -691,7 +691,7 @@ const LIVE_TYPES: Partial<Record<NotificationType, LiveNotificationType>> = {
     preference: null,
   },
   // PL-7.3 walk C1: a reply under a comment (the other side; one unread per job and person): the round (editor) or the review (team),
-  // where the comments and their replies are.
+  // where the comments and their replies are. Under a CLIENT's comment the row names the place: `refineCommentReply` (PL-8X R.X.19).
   'editing.comment_replied': {
     templateKey: 'notifications.types.editing_comment_replied',
     recipient: 'agency',

@@ -22,6 +22,7 @@ import { useAuthStore } from '@/modules/auth/stores/useAuthStore'
 import {
   idsFromRow,
   refineClientActivity,
+  refineCommentReply,
   resolveNotificationDestination,
 } from '../notificationDestination'
 import { lookupThreadCounterparty } from '../threadLookup'
@@ -48,7 +49,7 @@ export function useNotificationNavigation(): {
         },
       )
 
-      const resolution = refineClientActivity(type, data, resolved)
+      const resolution = refineCommentReply(type, data, refineClientActivity(type, data, resolved))
       if (resolution.kind === 'route') {
         await router.push(resolution.to)
       }

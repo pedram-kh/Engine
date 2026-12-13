@@ -3897,7 +3897,13 @@
           "internalTitle": "Sisäinen (asiakas ei näe tätä koskaan)",
           "internalOpen": "Kirjoita editoijalle tähän. Hän saa sen, kun joku painaa ”Lähetä editoijalle”.",
           "internalClosed": "Voit kirjoittaa editoijalle tähän, kun asiakkaan muutokset odottavat lähettämistä.",
-          "openReview": "Avaa toimiston tarkistus"
+          "openReview": "Avaa toimiston tarkistus",
+          "replyBrand": "Vastaa brändille",
+          "replyBrandLabel": "Vastauksenne (brändi näkee sen)",
+          "answerEditor": "Vastaa editoijalle · asiakas ei näe tätä koskaan",
+          "answerLabel": "Vastauksenne editoijalle",
+          "answerNote": "Tämän lukevat vain {name} (editointi) ja tiiminne. Asiakas ei näe sitä koskaan.",
+          "answerNoteNoName": "Tämän lukevat vain editoija ja tiiminne. Asiakas ei näe sitä koskaan."
         },
         "openBatch": "Avaa erä {batch}"
       },

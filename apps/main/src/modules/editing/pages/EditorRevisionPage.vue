@@ -7,6 +7,7 @@
  * `AdCard`). "Resubmit · n/m fixed" at the top, enabled once every ad sent back has a new version, with the reason beside it until then.
  *
  * Left out of frame 06: "Download comments (.xml for Premiere)" (not in PL-7.3) and the client's tag (PL-8). Time is `m:ss.t`.
+ * `?comment=<client comment>` (the bell of the agency's answer, R.X.19) opens the ad that comment is on, with the comment in view.
  * With `editing_enabled` off the editor shell draws one sentence instead of this page, so it makes no request (EditorLayout).
  */
 import { computed, nextTick, onMounted, ref, watch } from 'vue'
@@ -80,6 +81,7 @@ const uploading = ref(false)
 
 const player = ref<InstanceType<typeof ReviewPlayer> | null>(null)
 const playerBox = ref<HTMLElement | null>(null)
+const root = ref<HTMLElement | null>(null)
 const STATE_TONES: Record<string, AgencyStatusTone> = AD_STATE_TONES
 
 const ad = computed<EditingRevisionAd | null>(
@@ -270,11 +272,12 @@ function showAd(a: EditingRevisionAd, quiet = false): void {
   syncAddress()
 }
 
-/** C3: the address names the version only when it is not the current one. */
+/** C3: the address names the version only when it is not the current one. A comment a bell named is shown once, then let go of. */
 function syncAddress(): void {
   const a = ad.value
   const query: LocationQueryRaw = { ...route.query }
   delete query.version
+  delete query.comment
   if (a !== null && versionId.value !== null && versionId.value !== a.current_version?.id)
     query.version = versionId.value
   void router.replace({ query })
@@ -325,12 +328,28 @@ async function load(quiet = false): Promise<void> {
     page.value = p
     job.value = j
     state.value = 'ready'
-    const keep = r.ads.find((a) => a.id === adId.value)
+    const asked = route.query.comment
+    const named = r.ads.find((a) => a.client_comments?.some((c) => c.id === asked))
+    const keep = named ?? r.ads.find((a) => a.id === adId.value)
     const next = keep ?? r.ads.find((a) => a.in_round) ?? r.ads[0]
     if (next !== undefined) showAd(next, quiet)
+    if (asked !== undefined) await showComment(named === undefined ? null : String(asked))
   } catch (e) {
     if (!quiet) state.value = editingErrorCode(e) === 'not_found' ? 'missing' : 'error'
   }
+}
+
+/** R.X.19: the client's comment a bell named is marked and brought into view; the address then lets go of it. */
+async function showComment(id: string | null): Promise<void> {
+  if (id !== null) {
+    activeId.value = id
+    ghost.value = null
+    await nextTick()
+    root.value
+      ?.querySelector(`[data-test="editor-revision-client-item-${id}"]`)
+      ?.scrollIntoView?.({ block: 'center' })
+  }
+  syncAddress()
 }
 
 function jump(c: EditingComment): void {
@@ -452,11 +471,18 @@ async function resubmit(): Promise<void> {
 }
 
 watch(jobId, () => void load())
+// The bell pressed while the round is already open: read it again, so the answer is there.
+watch(
+  () => route.query.comment,
+  (id) => {
+    if (id !== undefined && state.value === 'ready') void load(true)
+  },
+)
 onMounted(() => void playerStrings.then(() => load()))
 </script>
 
 <template>
-  <div class="rv" data-test="editor-revision-page">
+  <div ref="root" class="rv" data-test="editor-revision-page">
     <v-skeleton-loader v-if="state === 'loading'" type="heading, image, paragraph" />
     <div
       v-else-if="state === 'missing'"
@@ -728,6 +754,7 @@ onMounted(() => void playerStrings.then(() => load()))
               class="rv__client-item"
               :class="{ 'rv__client-item--done': c.done }"
               :data-done="c.done ? 'yes' : 'no'"
+              :data-test="`editor-revision-client-item-${c.id}`"
             >
               <div class="rv__client-line">
                 <v-checkbox-btn

@@ -3897,7 +3897,13 @@
           "internalTitle": "Internt (kunden ser det aldrig)",
           "internalOpen": "Skriv til klipperen her. Det sendes, når nogen trykker på \"Send til klipper\".",
           "internalClosed": "I kan skrive til klipperen her, mens kundens ændringer venter på at blive sendt.",
-          "openReview": "Åbn bureauets gennemgang"
+          "openReview": "Åbn bureauets gennemgang",
+          "replyBrand": "Svar brandet",
+          "replyBrandLabel": "Jeres svar (brandet kan se det)",
+          "answerEditor": "Svar klipperen · kunden ser det aldrig",
+          "answerLabel": "Jeres svar til klipperen",
+          "answerNote": "Kun {name}, klipperen, og jeres team læser dette. Kunden ser det aldrig.",
+          "answerNoteNoName": "Kun klipperen og jeres team læser dette. Kunden ser det aldrig."
         },
         "openBatch": "Åbn pakken {batch}"
       },

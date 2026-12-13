@@ -3897,7 +3897,13 @@
           "internalTitle": "Sisemine (klient ei näe seda kunagi)",
           "internalOpen": "Kirjutage siia monteerijale. Ta saab selle, kui keegi vajutab „Saada monteerijale“.",
           "internalClosed": "Siia saate monteerijale kirjutada, kuni kliendi muudatused ootavad saatmist.",
-          "openReview": "Ava agentuuri ülevaatus"
+          "openReview": "Ava agentuuri ülevaatus",
+          "replyBrand": "Vasta brändile",
+          "replyBrandLabel": "Teie vastus (bränd näeb seda)",
+          "answerEditor": "Vasta monteerijale · klient ei näe seda kunagi",
+          "answerLabel": "Teie vastus monteerijale",
+          "answerNote": "Seda loevad ainult {name} (montaaž) ja teie meeskond. Klient ei näe seda kunagi.",
+          "answerNoteNoName": "Seda loevad ainult monteerija ja teie meeskond. Klient ei näe seda kunagi."
         },
         "openBatch": "Ava partii {batch}"
       },

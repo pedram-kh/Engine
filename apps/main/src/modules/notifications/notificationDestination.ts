@@ -287,3 +287,36 @@ export function refineClientActivity(
 
   return { kind: 'route', to: { ...resolution.to, name, query } }
 }
+
+/**
+ * PL-8X ruling R.X.19 — a reply under a CLIENT's comment on an ad. The row then carries the ids of the place (`comment_ulid`; for the
+ * team also `batch`, `item_ulid` and `reply_ulid`), and the bell opens it: for the team the ad in its batch with the editor's question
+ * in view, for the editor their round on that ad and that comment. A reply under one of the agency's own comments carries none of them
+ * and keeps the review or the round.
+ */
+export function refineCommentReply(
+  type: string,
+  data: Record<string, unknown> | null | undefined,
+  resolution: Resolution,
+): Resolution {
+  if (resolution.kind !== 'route' || type !== 'editing.comment_replied' || !data) return resolution
+  const { comment_ulid: comment, reply_ulid: reply, item_ulid: item, batch } = data
+  const { to } = resolution
+  if (to.name === 'editor.job.revisions')
+    return isUlid(comment)
+      ? { kind: 'route', to: { ...to, query: { ...to.query, comment } } }
+      : resolution
+  if (to.name !== 'waves.editing.review' || !isUlid(batch) || !isUlid(item) || !isUlid(reply))
+    return resolution
+  const { ulid, waveUlid } = to.params ?? {}
+  if (ulid === undefined || waveUlid === undefined) return resolution
+
+  return {
+    kind: 'route',
+    to: {
+      name: 'waves.client-batch.ad',
+      params: { ulid, waveUlid, batchUlid: batch, itemUlid: item },
+      query: { talk: 'client', ask: reply },
+    },
+  }
+}

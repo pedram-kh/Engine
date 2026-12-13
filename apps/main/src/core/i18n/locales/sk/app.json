@@ -3897,7 +3897,13 @@
           "internalTitle": "Interné (klient to nikdy neuvidí)",
           "internalOpen": "Napíšte sem strihačovi. Dostane to, keď niekto stlačí „Odoslať strihačovi“.",
           "internalClosed": "Strihačovi sem môžete písať, kým zmeny klienta čakajú na odoslanie.",
-          "openReview": "Otvoriť kontrolu agentúry"
+          "openReview": "Otvoriť kontrolu agentúry",
+          "replyBrand": "Odpovedať značke",
+          "replyBrandLabel": "Vaša odpoveď (značka ju uvidí)",
+          "answerEditor": "Odpovedať strihačovi · klient to nikdy neuvidí",
+          "answerLabel": "Vaša odpoveď strihačovi",
+          "answerNote": "Toto číta len {name} (strih) a váš tím. Klient to nikdy neuvidí.",
+          "answerNoteNoName": "Toto číta len strihač a váš tím. Klient to nikdy neuvidí."
         },
         "openBatch": "Otvoriť dávku {batch}"
       },

@@ -3897,7 +3897,13 @@
           "internalTitle": "Interní (klient to nikdy neuvidí)",
           "internalOpen": "Napište sem střihači. Dostane to, až někdo stiskne „Odeslat střihači“.",
           "internalClosed": "Střihači sem můžete psát, dokud změny klienta čekají na odeslání.",
-          "openReview": "Otevřít kontrolu agentury"
+          "openReview": "Otevřít kontrolu agentury",
+          "replyBrand": "Odpovědět značce",
+          "replyBrandLabel": "Vaše odpověď (značka ji uvidí)",
+          "answerEditor": "Odpovědět střihači · klient to nikdy neuvidí",
+          "answerLabel": "Vaše odpověď střihači",
+          "answerNote": "Tohle čte jen {name} (střih) a váš tým. Klient to nikdy neuvidí.",
+          "answerNoteNoName": "Tohle čte jen střihač a váš tým. Klient to nikdy neuvidí."
         },
         "openBatch": "Otevřít dávku {batch}"
       },

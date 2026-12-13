@@ -3897,7 +3897,13 @@
           "internalTitle": "Interno (stranka tega nikoli ne vidi)",
           "internalOpen": "Tukaj pišite montažerju. Prejel bo, ko nekdo pritisne »Pošlji montažerju«.",
           "internalClosed": "Tukaj lahko pišete montažerju, dokler spremembe stranke čakajo na pošiljanje.",
-          "openReview": "Odpri pregled agencije"
+          "openReview": "Odpri pregled agencije",
+          "replyBrand": "Odgovori znamki",
+          "replyBrandLabel": "Vaš odgovor (znamka ga bo videla)",
+          "answerEditor": "Odgovori montažerju · stranka tega nikoli ne vidi",
+          "answerLabel": "Vaš odgovor montažerju",
+          "answerNote": "To berejo samo {name} (montaža) in vaša ekipa. Stranka tega nikoli ne vidi.",
+          "answerNoteNoName": "To berejo samo montažer in vaša ekipa. Stranka tega nikoli ne vidi."
         },
         "openBatch": "Odpri paket {batch}"
       },

@@ -3897,7 +3897,13 @@
           "internalTitle": "Intern (de klant ziet dit nooit)",
           "internalOpen": "Schrijf hier aan de editor. Die krijgt het zodra iemand op \"Naar editor sturen\" klikt.",
           "internalClosed": "Je kunt hier aan de editor schrijven zolang de wijzigingen van de klant wachten op versturen.",
-          "openReview": "Open de beoordeling van het bureau"
+          "openReview": "Open de beoordeling van het bureau",
+          "replyBrand": "Het merk antwoorden",
+          "replyBrandLabel": "Jullie antwoord (het merk ziet het)",
+          "answerEditor": "De editor antwoorden · de klant ziet dit nooit",
+          "answerLabel": "Jullie antwoord aan de editor",
+          "answerNote": "Alleen {name}, de editor, en jullie team lezen dit. De klant ziet het nooit.",
+          "answerNoteNoName": "Alleen de editor en jullie team lezen dit. De klant ziet het nooit."
         },
         "openBatch": "Batch {batch} openen"
       },

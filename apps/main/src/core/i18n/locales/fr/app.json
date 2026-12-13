@@ -3897,7 +3897,13 @@
           "internalTitle": "Interne (le client ne voit jamais ceci)",
           "internalOpen": "Écrivez au monteur ici. Il le reçoit quand quelqu’un clique sur « Envoyer au monteur ».",
           "internalClosed": "Vous pouvez écrire au monteur ici tant que les modifications du client attendent d’être envoyées.",
-          "openReview": "Ouvrir la vérification de l’agence"
+          "openReview": "Ouvrir la vérification de l’agence",
+          "replyBrand": "Répondre à la marque",
+          "replyBrandLabel": "Votre réponse (la marque la verra)",
+          "answerEditor": "Répondre au monteur · le client ne voit jamais ceci",
+          "answerLabel": "Votre réponse au monteur",
+          "answerNote": "Seuls {name} (montage) et votre équipe lisent ceci. Le client ne le voit jamais.",
+          "answerNoteNoName": "Seuls le monteur et votre équipe lisent ceci. Le client ne le voit jamais."
         },
         "openBatch": "Ouvrir le lot {batch}"
       },

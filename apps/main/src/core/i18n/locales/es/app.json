@@ -3897,7 +3897,13 @@
           "internalTitle": "Interno (el cliente nunca lo ve)",
           "internalOpen": "Escribe aquí al editor. Lo recibirá cuando alguien pulse «Enviar al editor».",
           "internalClosed": "Puedes escribir aquí al editor mientras los cambios del cliente esperan a ser enviados.",
-          "openReview": "Abrir la revisión de la agencia"
+          "openReview": "Abrir la revisión de la agencia",
+          "replyBrand": "Responder a la marca",
+          "replyBrandLabel": "Vuestra respuesta (la marca la verá)",
+          "answerEditor": "Responder al editor · el cliente nunca lo ve",
+          "answerLabel": "Vuestra respuesta al editor",
+          "answerNote": "Esto solo lo leen {name} (edición) y vuestro equipo. El cliente nunca lo ve.",
+          "answerNoteNoName": "Esto solo lo leen el editor y vuestro equipo. El cliente nunca lo ve."
         },
         "openBatch": "Abrir el lote {batch}"
       },

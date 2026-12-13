@@ -17,6 +17,8 @@ vi.mock('@/modules/editing/api/editing.api', () => ({
     download: vi.fn(),
     versionComments: vi.fn(),
     addComment: vi.fn(),
+    addReply: vi.fn(),
+    editReply: vi.fn(),
     editComment: vi.fn(),
     removeComment: vi.fn(),
   },
@@ -55,6 +57,7 @@ import {
   mountEditing,
   review,
   reviewComment,
+  reviewReply,
   versionComments,
 } from '@/modules/editing/editingTestKit'
 import BrandAdLibrary from './components/BrandAdLibrary.vue'
@@ -647,15 +650,7 @@ describe('PL-8X walk R.X.9 and R.X.10: the client’s comment, agency side', () 
       comments: [
         clientComment({
           done: true,
-          internal_replies: [
-            {
-              id: 'Q1',
-              body: 'Which logo do they mean?',
-              removed: false,
-              author: { kind: 'agency', id: 'E1', name: 'Edna Editor' },
-              created_at: '2026-10-22T08:00:00Z',
-            },
-          ],
+          internal_replies: [reviewReply({ id: 'Q1', body: 'Which logo do they mean?' })],
         }),
       ],
     })
@@ -679,5 +674,153 @@ describe('PL-8X walk R.X.9 and R.X.10: the client’s comment, agency side', () 
     const plain = await mount()
     expect(plain.wrapper.find('[data-test^="client-ad-internal-replies-"]').exists()).toBe(false)
     expect(plain.wrapper.find('[data-done="yes"]').exists()).toBe(false)
+  })
+})
+
+describe('PL-8X R.X.19: "Reply to the brand" and "Answer the editor"', () => {
+  const asked = (over: Partial<ClientComment> = {}) =>
+    clientComment({
+      forwarded: true,
+      internal_replies: [reviewReply({ id: 'Q1', body: 'Which logo do they mean?' })],
+      can: { answer_editor: true },
+      ...over,
+    })
+  const mount = (query = '', features = ON) =>
+    mountEditing(ClientBatchAdPage, {
+      role: 'agency_manager',
+      path: `${BATCH_PATH}/ads/IA${query}`,
+      features,
+    })
+  const given = (comments: ClientComment[], editor: { name: string } | null = { name: 'Edna' }) =>
+    vi.mocked(clientReviewApi.clientComments).mockResolvedValue({ comments, editor })
+
+  it('two actions that do not look alike: the internal one has the lock, its own class and stands in the internal frame', async () => {
+    given([asked()])
+    const { wrapper } = await mount()
+    const brand = wrapper.find('[data-test="review-reply-open-CC1"]')
+    const editor = wrapper.find('[data-test="answer-reply-open-CC1"]')
+    expect(brand.text()).toBe('Reply to the brand')
+    expect(editor.text()).toBe('Answer the editor · the client never sees this')
+    expect(editor.find('.mdi-lock-outline').exists()).toBe(true)
+    expect(brand.find('.mdi-lock-outline').exists()).toBe(false)
+    expect(editor.classes()).toContain('reply-thread__start--internal')
+    expect(brand.classes()).not.toContain('reply-thread__start--internal')
+    const frame = wrapper.find('[data-test="client-ad-internal-replies-CC1"]')
+    expect(frame.element.contains(editor.element)).toBe(true)
+    expect(frame.element.contains(brand.element)).toBe(false)
+  })
+
+  it('the box says who reads it before anything is typed; the answer goes by the internal route only', async () => {
+    given([asked()])
+    vi.mocked(editingApi.addReply).mockResolvedValue({
+      ...reviewReply({
+        id: 'A1',
+        body: 'The white one.',
+        mine: true,
+        author: { id: 'U1', name: 'Jess Taylor', is_editor: false },
+      }),
+      created: true,
+    })
+    const { wrapper } = await mount()
+    expect(wrapper.find('[data-test="answer-reply-note-CC1"]').exists()).toBe(false)
+    await wrapper.find('[data-test="answer-reply-open-CC1"]').trigger('click')
+    expect(
+      wrapper.find<HTMLTextAreaElement>('[data-test="answer-reply-input-CC1"] textarea').element
+        .value,
+    ).toBe('')
+    expect(wrapper.find('[data-test="answer-reply-note-CC1"]').text()).toBe(
+      'Only Edna, the editor, and your team read this. The client never sees it.',
+    )
+    await wrapper.find('[data-test="answer-reply-input-CC1"] textarea').setValue('The white one.')
+    await wrapper.find('[data-test="answer-reply-send-CC1"]').trigger('click')
+    await flushPromises()
+    expect(editingApi.addReply).toHaveBeenCalledWith(
+      'AGENCY',
+      'CC1',
+      expect.objectContaining({ body: 'The white one.' }),
+    )
+    expect(clientReviewApi.reply).not.toHaveBeenCalled()
+    expect(wrapper.find('[data-test="client-ad-internal-replies-CC1"]').text()).toContain(
+      'The white one.',
+    )
+    expect(wrapper.find('[data-test="review-replies-CC1"]').text()).not.toContain('The white one.')
+  })
+
+  it('"Reply to the brand" goes by the client route only, and its box says the brand will see it', async () => {
+    given([asked()])
+    vi.mocked(clientReviewApi.reply).mockResolvedValue({
+      id: 'B1',
+      body: 'We will fix it.',
+      removed: false,
+      author: { kind: 'agency', id: 'U1', name: 'Jess Taylor' },
+      created_at: '2026-10-22T09:00:00Z',
+      created: true,
+    } as never)
+    const { wrapper } = await mount()
+    await wrapper.find('[data-test="review-reply-open-CC1"]').trigger('click')
+    const box = wrapper.find('[data-test="review-reply-input-CC1"]')
+    expect(box.html()).toContain('the brand will see it')
+    await box.find('textarea').setValue('We will fix it.')
+    await wrapper.find('[data-test="review-reply-send-CC1"]').trigger('click')
+    await flushPromises()
+    expect(clientReviewApi.reply).toHaveBeenCalledTimes(1)
+    expect(editingApi.addReply).not.toHaveBeenCalled()
+  })
+
+  it('no editor on the job: the line names nobody; nothing asked or closed by the server: no "Answer the editor"', async () => {
+    given([asked()], null)
+    const nobody = await mount()
+    await nobody.wrapper.find('[data-test="answer-reply-open-CC1"]').trigger('click')
+    expect(nobody.wrapper.find('[data-test="answer-reply-note-CC1"]').text()).toBe(
+      'Only the editor and your team read this. The client never sees it.',
+    )
+    nobody.wrapper.unmount()
+    given([asked({ can: { answer_editor: false } })])
+    const closed = await mount()
+    expect(closed.wrapper.text()).toContain('Which logo do they mean?') // control: the question is there
+    expect(closed.wrapper.find('[data-test="answer-reply-open-CC1"]').exists()).toBe(false)
+    closed.wrapper.unmount()
+    given([clientComment({ internal_replies: [], can: { answer_editor: false } })])
+    const plain = await mount()
+    expect(plain.wrapper.find('[data-test="review-reply-open-CC1"]').exists()).toBe(true)
+    expect(plain.wrapper.find('[data-test^="answer-"]').exists()).toBe(false)
+  })
+
+  it('?ask= brings that question into view, marked and never folded; the address lets go of it', async () => {
+    const seen: string[] = []
+    Element.prototype.scrollIntoView = function (this: Element) {
+      seen.push(this.getAttribute('data-test') ?? '')
+    }
+    const many = ['Q1', 'Q2', 'Q3', 'Q4', 'Q5'].map((id) => reviewReply({ id, body: `Text ${id}` }))
+    given([clientComment({ id: 'CC0' }), asked({ internal_replies: many })])
+    const { wrapper, router } = await mount('?talk=client&ask=Q1')
+    const q1 = wrapper.find('[data-test="answer-reply-Q1"]')
+    expect(q1.exists()).toBe(true) // five replies: the first two are folded without `ask`
+    expect(q1.classes()).toContain('reply-thread__item--focus')
+    expect(wrapper.find('[data-test="answer-reply-Q2"]').classes()).not.toContain(
+      'reply-thread__item--focus',
+    )
+    expect(seen.at(-1)).toBe('answer-reply-Q1')
+    expect(router.currentRoute.value.query).toEqual({ talk: 'client' })
+    // The bell of another question, pressed while the page is open: it reads again and goes there.
+    const before = vi.mocked(clientReviewApi.clientComments).mock.calls.length
+    await router.replace({ query: { ask: 'Q5' } })
+    await flushPromises()
+    expect(vi.mocked(clientReviewApi.clientComments).mock.calls.length).toBe(before + 1)
+    expect(seen.at(-1)).toBe('answer-reply-Q5')
+    wrapper.unmount()
+    const plain = await mount()
+    expect(plain.wrapper.find('[data-test="answer-reply-Q1"]').exists()).toBe(false) // control: folded
+    expect(plain.wrapper.find('.reply-thread__item--focus').exists()).toBe(false)
+  })
+
+  it('a bell of another batch, pressed here: that batch is read', async () => {
+    given([asked()])
+    const { router } = await mount()
+    const other = '01BATCH000000000000000000B'
+    await router.push(`/brands/${BRAND}/waves/${WAVE}/client-batches/${other}/ads/IA?ask=Q1`)
+    await flushPromises()
+    expect(clientReviewApi.batch).toHaveBeenLastCalledWith('AGENCY', other)
+    expect(clientReviewApi.clientComments).toHaveBeenLastCalledWith('AGENCY', other, 'IA')
   })
 })
