@@ -93,7 +93,7 @@ function scroll(e: KeyboardEvent, by: number): void {
   <div
     v-if="shown"
     :class="['pop', { 'pop--amber': amber }]"
-    :style="{ left: `${left}px`, top: `${y}px`, width: `${POP}px` }"
+    :style="{ left: `${left}px`, top: `${y - 12}px`, width: `${POP}px` }"
     @mouseenter="stay"
     @mouseleave="leave"
     @click.stop
@@ -159,15 +159,24 @@ function scroll(e: KeyboardEvent, by: number): void {
   border-width: 1px;
   border-radius: 12px;
   padding: 4px 10px;
-  font: 600 12px/1.3 inherit;
   font-family: inherit;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 1.3;
   text-align: left;
 }
-/* The card ends 18 px above the middle of the "i"; the empty strip below it keeps the pointer inside on its way up. */
+/* It starts at the picture's edge, where an outer ring would be cut off. */
+.info--wide:focus-visible {
+  outline-offset: -3px;
+  outline-color: rgb(var(--v-theme-surface));
+}
+/* The card ends 6 px above the "i"; the empty strip below it keeps the pointer inside on its way up, and ends where the "i" (12 px from
+   its middle) begins: the whole "i" stays clickable. */
 .pop {
   position: absolute;
   transform: translateY(-100%);
-  padding-bottom: 18px;
+  padding-bottom: 6px;
   z-index: 5;
 }
 .pop__card {

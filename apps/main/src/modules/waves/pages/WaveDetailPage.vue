@@ -352,6 +352,18 @@ onMounted(async () => {
 }
 
 /*
+ * PL-8X: with five buttons the title keeps 480 px; on a laptop the buttons go under it instead of squeezing it into a column of single
+ * words. Only on the header that carries the Progress button: with the editing flag off the header is untouched.
+ */
+.wave-detail :deep(.agency-page-header:has([data-test='wave-progress-btn'])) {
+  flex-wrap: wrap;
+}
+.wave-detail
+  :deep(.agency-page-header:has([data-test='wave-progress-btn']) .agency-page-header__lead) {
+  flex: 1 1 480px;
+}
+
+/*
  * No design exists below 1280 px (plan 4.3), and the frozen agency theme has no narrow rule for these two blocks. On
  * a phone the title, its two pills and Edit cannot share one line, and three field columns leave the Progress column
  * running out of the card. Both are fixed here, in this page's own style, so the frozen theme is untouched.
