@@ -571,6 +571,50 @@ jobs:
           AWS_USE_PATH_STYLE_ENDPOINT: 'true'
         run: pnpm exec playwright test --config playwright.pl73.config.ts playwright/pl73/pl73-review.spec.ts
 
+      # PL-8: the agency side of the client's ad review, with the client answering in the real portal in between (send, feedback, send to
+      # the editor, the new version, send again, the brand's ad library). The config starts the portal app too. Its own throwaway database
+      # `pl8a_e2e` (migrated, then migrated fresh and seeded by the config's global setup), the MinIO service and bucket and the Mailpit
+      # service above (the client's sign-in code), alone.
+      - name: Create the throwaway database for the PL-8 agency suite
+        env:
+          PGPASSWORD: catalyst
+        run: psql -h 127.0.0.1 -U catalyst -d catalyst -c "CREATE DATABASE pl8a_e2e"
+
+      - name: Migrate the PL-8 agency throwaway database
+        working-directory: apps/api
+        env:
+          DB_DATABASE: pl8a_e2e
+        run: php artisan migrate --force
+
+      - name: Run Playwright tests (PL-8 client review, agency side)
+        working-directory: apps/main
+        env:
+          DB_DATABASE: pl8a_e2e
+          AWS_ENDPOINT_URL: http://127.0.0.1:9000
+          AWS_USE_PATH_STYLE_ENDPOINT: 'true'
+        run: pnpm exec playwright test --config playwright.pl8.config.ts playwright/pl8/pl8-agency.spec.ts
+
+      # PL-8X: the Progress view of a wave, from no rounds to two client rounds closed and everything approved. The same services; its own
+      # throwaway database `pl8x_e2e`, alone.
+      - name: Create the throwaway database for the PL-8X suite
+        env:
+          PGPASSWORD: catalyst
+        run: psql -h 127.0.0.1 -U catalyst -d catalyst -c "CREATE DATABASE pl8x_e2e"
+
+      - name: Migrate the PL-8X throwaway database
+        working-directory: apps/api
+        env:
+          DB_DATABASE: pl8x_e2e
+        run: php artisan migrate --force
+
+      - name: Run Playwright tests (PL-8X wave progress)
+        working-directory: apps/main
+        env:
+          DB_DATABASE: pl8x_e2e
+          AWS_ENDPOINT_URL: http://127.0.0.1:9000
+          AWS_USE_PATH_STYLE_ENDPOINT: 'true'
+        run: pnpm exec playwright test --config playwright.pl8x.config.ts playwright/pl8x/pl8x-progress.spec.ts
+
       - name: Upload Playwright report
         # `always()` (instead of `failure()`) so traces from
         # flaky-but-retry-passed attempts are still uploaded — the
@@ -1185,6 +1229,28 @@ jobs:
           AWS_ENDPOINT_URL: http://127.0.0.1:9000
           AWS_USE_PATH_STYLE_ENDPOINT: 'true'
         run: pnpm exec playwright test --config playwright.pl6x2.config.ts
+
+      # PL-8: the client's ad review in the portal (sign in, review, comment, draw, decide, submit, download, the library). Its own
+      # throwaway database `pl8_e2e` (migrated, then migrated fresh and seeded by the spec's global setup), the same MinIO bucket, alone.
+      - name: Create the throwaway database for the PL-8 portal suite
+        env:
+          PGPASSWORD: catalyst
+        run: psql -h 127.0.0.1 -U catalyst -d catalyst -c "CREATE DATABASE pl8_e2e"
+
+      - name: Migrate the PL-8 portal throwaway database
+        working-directory: apps/api
+        env:
+          DB_DATABASE: pl8_e2e
+        run: php artisan migrate --force
+
+      - name: Run Playwright tests (PL-8 client ad review)
+        working-directory: apps/portal
+        env:
+          DB_DATABASE: pl8_e2e
+          CATALYST_PORTAL_API_PORT: '8000'
+          AWS_ENDPOINT_URL: http://127.0.0.1:9000
+          AWS_USE_PATH_STYLE_ENDPOINT: 'true'
+        run: pnpm exec playwright test --config playwright.pl8.config.ts
 
       - name: Upload Playwright report
         if: always()
