@@ -615,6 +615,47 @@ jobs:
           AWS_USE_PATH_STYLE_ENDPOINT: 'true'
         run: pnpm exec playwright test --config playwright.pl8x.config.ts playwright/pl8x/pl8x-progress.spec.ts
 
+      # PL-9.1: the AI drafts of the USPs and the matrix, the client's portal showing nothing of them, and the admin's "AI limits" page. The
+      # PRETEND provider only: the config pins it and an empty key, so no run of CI can reach a real one. Two specs, each alone in its own
+      # throwaway database. The same services.
+      - name: Create the throwaway database for the PL-9.1 suite (AI drafts)
+        env:
+          PGPASSWORD: catalyst
+        run: psql -h 127.0.0.1 -U catalyst -d catalyst -c "CREATE DATABASE pl91_drafts_e2e"
+
+      - name: Migrate the PL-9.1 throwaway database (AI drafts)
+        working-directory: apps/api
+        env:
+          DB_DATABASE: pl91_drafts_e2e
+        run: php artisan migrate --force
+
+      - name: Run Playwright tests (PL-9.1 AI drafts)
+        working-directory: apps/main
+        env:
+          DB_DATABASE: pl91_drafts_e2e
+          AWS_ENDPOINT_URL: http://127.0.0.1:9000
+          AWS_USE_PATH_STYLE_ENDPOINT: 'true'
+        run: pnpm exec playwright test --config playwright.pl91.config.ts playwright/pl91/pl91-drafts.spec.ts
+
+      - name: Create the throwaway database for the PL-9.1 suite (AI limits)
+        env:
+          PGPASSWORD: catalyst
+        run: psql -h 127.0.0.1 -U catalyst -d catalyst -c "CREATE DATABASE pl91_limits_e2e"
+
+      - name: Migrate the PL-9.1 throwaway database (AI limits)
+        working-directory: apps/api
+        env:
+          DB_DATABASE: pl91_limits_e2e
+        run: php artisan migrate --force
+
+      - name: Run Playwright tests (PL-9.1 AI limits)
+        working-directory: apps/main
+        env:
+          DB_DATABASE: pl91_limits_e2e
+          AWS_ENDPOINT_URL: http://127.0.0.1:9000
+          AWS_USE_PATH_STYLE_ENDPOINT: 'true'
+        run: pnpm exec playwright test --config playwright.pl91.config.ts playwright/pl91/pl91-limits.spec.ts
+
       - name: Upload Playwright report
         # `always()` (instead of `failure()`) so traces from
         # flaky-but-retry-passed attempts are still uploaded — the

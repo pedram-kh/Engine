@@ -38,15 +38,16 @@ final class Pl91WalkSeeder extends Seeder
 
     public const string VERA = 'vera@client.example.test';
 
-    public const string EMPTY = 'AI 1 · no USPs';
+    // The client sees a wave's name in the portal, so no name says "AI": the portal must not have that word anywhere.
+    public const string EMPTY = 'Oat 1 · no USPs';
 
-    public const string TWO = 'AI 2 · two USPs by hand';
+    public const string TWO = 'Oat 2 · two USPs by hand';
 
-    public const string APPROVED = 'AI 3 · USPs approved';
+    public const string APPROVED = 'Oat 3 · USPs approved';
 
-    public const string HALF = 'AI 4 · matrix half filled';
+    public const string HALF = 'Oat 4 · matrix half filled';
 
-    public const string LIVE = 'AI 5 · the client sees the USPs';
+    public const string LIVE = 'Oat 5 · shared with the client';
 
     /** title, explainer, creative angle, copy seed */
     private const array USPS = [
@@ -144,6 +145,7 @@ final class Pl91WalkSeeder extends Seeder
 
         $two = $this->wave(self::TWO);
         $this->usps($two, 2);
+        $this->personas($two, 2);   // an empty matrix to begin from
 
         $approved = $this->wave(self::APPROVED);
         $this->usps($approved, 2);
@@ -157,7 +159,7 @@ final class Pl91WalkSeeder extends Seeder
         $this->shareUsps($live);
 
         $this->flagOn();
-        $this->say('PL-9.1 walk data: the brand "'.self::BRAND.'" (invented) with an answered questionnaire and five waves, AI 1 to AI 5. AI drafts are on in this database only; NO spending limit is set.');
+        $this->say('PL-9.1 walk data: the brand "'.self::BRAND.'" (invented) with an answered questionnaire and five waves, Oat 1 to Oat 5. AI drafts are on in this database only; NO spending limit is set.');
     }
 
     private function questionnaire(): void
@@ -190,14 +192,27 @@ final class Pl91WalkSeeder extends Seeder
         return $ids;
     }
 
+    /** @return list<string> ulids */
+    private function personas(Wave $wave, int $count): array
+    {
+        $ids = [];
+        foreach (array_slice(self::PERSONAS, 0, $count) as [$title, $name, $pronoun, $summary, $job]) {
+            $ids[] = (string) $this->strategy($wave, 'POST', 'personas', ['market' => $this->market($wave), 'title' => $title, 'name' => $name, 'pronoun' => $pronoun, 'summary' => $summary, 'core_job' => $job])['data']['id'];
+        }
+
+        return $ids;
+    }
+
+    private function market(Wave $wave): string
+    {
+        return (string) WaveMarket::withoutGlobalScopes()->where('wave_id', $wave->id)->where('code', 'SK')->value('ulid');
+    }
+
     private function half(Wave $wave): void
     {
-        $sk = (string) WaveMarket::withoutGlobalScopes()->where('wave_id', $wave->id)->where('code', 'SK')->value('ulid');
+        $sk = $this->market($wave);
         $usps = $this->usps($wave, 3);
-        $personas = [];
-        foreach (self::PERSONAS as [$title, $name, $pronoun, $summary, $job]) {
-            $personas[] = (string) $this->strategy($wave, 'POST', 'personas', ['market' => $sk, 'title' => $title, 'name' => $name, 'pronoun' => $pronoun, 'summary' => $summary, 'core_job' => $job])['data']['id'];
-        }
+        $personas = $this->personas($wave, 3);
         $this->strategy($wave, 'PUT', 'matrix/cells', ['market' => $sk, 'cells' => array_map(
             static fn (array $c): array => ['persona' => $personas[$c[0]], 'usp' => $usps[$c[1]], 'level' => $c[2], 'message_line' => $c[3], 'rationale' => $c[4]],
             self::CELLS,

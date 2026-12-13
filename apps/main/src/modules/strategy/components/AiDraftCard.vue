@@ -156,7 +156,10 @@ function problem(f: FieldDef): string | null {
     return t('app.strategy.validation.tooLong', { max: f.max })
   return null
 }
+/** A text that is too long says so, and how long it may be, from the moment the form opens. */
 function errorsOf(f: FieldDef): string[] {
+  if (length(texts.value[f.key]) > f.max)
+    return [t('app.strategy.validation.tooLong', { max: f.max })]
   const p = tried.value ? problem(f) : null
   return p === null ? [] : [p]
 }

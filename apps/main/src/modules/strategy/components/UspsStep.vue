@@ -141,7 +141,16 @@ const ai = useAiDrafts(
   computed(() => null),
 )
 const aiItems = computed(() => (ai.on.value ? [1] : []))
-const aiWaiting = computed(() => (ai.on.value && ai.drafts.value.length > 0 ? [1] : []))
+/** The box stands under the cards, so the line above them says that a draft is being written, or how many are waiting. */
+const aiWaiting = computed(() =>
+  ai.on.value && (ai.going.value || ai.drafts.value.length > 0) ? [1] : [],
+)
+const aiLine = computed(() => {
+  if (!ai.going.value) return t('app.strategy.ai.waitingBelow', { count: ai.drafts.value.length })
+  return ai.run.value?.state === 'asked'
+    ? t('app.strategy.ai.run.waiting')
+    : t('app.strategy.ai.run.writing')
+})
 const aiAsk = ref(false)
 watch(
   () => props.summary,
@@ -293,7 +302,7 @@ function move(usp: WaveUspResource, by: -1 | 1): void {
       @click="showAiBox"
     >
       <v-icon icon="mdi-creation-outline" size="14" aria-hidden="true" />
-      {{ t('app.strategy.ai.waitingBelow', { count: ai.drafts.value.length }) }}
+      {{ aiLine }}
     </button>
 
     <v-alert

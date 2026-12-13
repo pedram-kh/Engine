@@ -238,6 +238,7 @@ describe('asking', () => {
     await click('[data-test="ai-ask-submit"]')
     expect(aiApi.ask).toHaveBeenCalledWith(SCOPE, 'usps', null, null)
     expect(w.get('[data-test="ai-running-title"]').text()).toBe('Waiting to start…')
+    expect(w.get('[data-test="ai-waiting"]').text()).toBe('Waiting to start…')
     expect(w.get('[data-test="ai-ask"]').attributes('disabled')).toBeDefined()
 
     // Not before three seconds; then once; a lost answer does not end it.
@@ -249,6 +250,7 @@ describe('asking', () => {
     vi.mocked(aiApi.run).mockResolvedValueOnce({ data: run({ ...going, state: 'running' }) })
     await vi.advanceTimersByTimeAsync(3000)
     expect(w.get('[data-test="ai-running-title"]').text()).toBe('Writing a draft…')
+    expect(w.get('[data-test="ai-waiting"]').text()).toBe('Writing a draft…')
 
     // A long wait says how long, and stays calm: no error.
     vi.mocked(aiApi.run).mockResolvedValue({ data: run({ ...going, state: 'running' }) })
@@ -529,6 +531,11 @@ describe('deciding', () => {
     // One field is shortened; the other, untouched, may wait. A field that is typed must fit.
     await w.get('[data-test="ai-draft-edit"]').trigger('click')
     const box = (f: string) => w.get(`[data-test="ai-field-${f}"] textarea`)
+    // Which field is too long is said before anything is typed or saved.
+    const red = (f: string) =>
+      w.get(`[data-test="ai-field-${f}"]`).find('.v-input--error, .v-field--error').exists()
+    expect([red('title'), red('explainer'), red('copy_seed')]).toEqual([false, true, true])
+    expect(w.get('[data-test="ai-field-explainer"]').text()).toContain('1000')
     await box('title').setValue('t'.repeat(121))
     await w.get('[data-test="ai-draft-form"]').trigger('submit')
     expect(aiApi.edit).not.toHaveBeenCalled()
