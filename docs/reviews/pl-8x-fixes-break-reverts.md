@@ -58,3 +58,34 @@ The button "Open batch" without its style sheet was seen red by itself (no borde
 | B32 | The second sending's date is not stored                                | `ClientCommentTickAndAskTest`, R.X.5                                     | red, restored                                                                       |
 | B33 | The editor is given the client person's name                           | `ClientCommentTickAndAskTest`, R.X.9; the canary, editor side            | red, restored                                                                       |
 | B34 | The question is hidden from the agency                                 | `ClientCommentTickAndAskTest`, R.X.10; the canary, agency side           | red, restored                                                                       |
+
+## Addendum, the same day: the agency answers the editor (R.X.19)
+
+One break at a time, each in a clean shell, each put back, `git status` empty after each. Here the breaks were written into the files by a
+script, not with the file tool. B36 to B44 on PostgreSQL 16; B45 to B52 in Vitest; B53 in Playwright Chromium.
+
+| #   | What was broken                                                        | Test seen red                                             | Result        |
+| --- | ---------------------------------------------------------------------- | --------------------------------------------------------- | ------------- |
+| B36 | The agency's answer is stored for the client to read                   | `ClientAdPart2CanaryTest`, the comment canary, brand side | red, restored |
+| B37 | The editor's bell carries a client person's name                       | the names canary. First try **GREEN**, see below          | red, restored |
+| B38 | The replies the editor reads carry a client person's name              | the names canary                                          | red, restored |
+| B39 | The editor's bell names the batch                                      | the canary, "no batch id to the editor"                   | red, restored |
+| B40 | The agency may answer where nothing was asked                          | `ClientCommentTickAndAskTest` (201, not 422)              | red, restored |
+| B41 | The agency may answer a comment the editor was never sent              | `ClientCommentTickAndAskTest` (422, not 404)              | red, restored |
+| B42 | An unread bell about another reply swallows the question's bell        | `ClientCommentTickAndAskTest`                             | red, restored |
+| B43 | The client ad review flag is not checked                               | `ClientCommentTickAndAskTest` (2)                         | red, restored |
+| B44 | "Answer the editor" stays offered after a new version                  | `ClientCommentTickAndAskTest`                             | red, restored |
+| B45 | The answer is sent by the route that goes to the client                | `clientWalkFixes`, R.X.19                                 | red, restored |
+| B46 | The line "who reads this" comes only after typing                      | `clientWalkFixes`, R.X.19 (2)                             | red, restored |
+| B47 | "Answer the editor" looks like "Reply to the brand"                    | `clientWalkFixes`, R.X.19                                 | red, restored |
+| B48 | The page does not go to the question                                   | `clientWalkFixes`, R.X.19                                 | red, restored |
+| B49 | The bell does not say which question                                   | `commentReplyDestination.spec`                            | red, restored |
+| B50 | The editor's bell opens the round on the wrong ad                      | `EditorRevisionPage.spec`, R.X.19                         | red, restored |
+| B51 | The question stays folded among older replies                          | `clientWalkFixes`, R.X.19                                 | red, restored |
+| B52 | A bell of another batch, pressed on an open ad page, reads nothing new | `clientWalkFixes`, R.X.19                                 | red, restored |
+| B53 | Pressing the bell leads to the job's review page, as before            | `pl8-agency` test 4, in the browser                       | red, restored |
+
+B37: the break took "a client person" without an order and got Ben, whom the canary does not look for; it looks for Zelda and the word of
+her surname. With Zelda it was red. So **the names canary proves the wall for the person it names, not for every person in the test.**
+
+The waves route pin (`WaveApiTest`, B1) was seen red without its fix (14, not 13) and green with it.

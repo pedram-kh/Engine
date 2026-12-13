@@ -2001,6 +2001,10 @@ three groups. Progress: the pop-up beside the steps, "in progress", one line per
 amber step. The re-check lines are X1 to XK in `WALK.txt`. Tech-debt 190 and 191 closed; 197, 198 and 199 opened. Review:
 `pl-8x-fixes-review.md`; break-reverts: `pl-8x-fixes-break-reverts.md`.
 
+**Follow-up, 2026-12-13** (ruling R.X.19): under a client comment the agency has two actions, "Reply to the brand" and "Answer the editor ·
+the client never sees this"; the bells open the question and the answer. No migration. CI run 49140759131 of the push before was red on
+the waves route pin (the new Progress route was not told to it); fixed. Both: `pl-8x-fixes-review.md`, addendum.
+
 **Merge checklist, added:**
 
 - Migration `2026_12_13_100700_add_last_sending_to_client_ad_batches_table.php` (additive, schema only: two nullable columns on

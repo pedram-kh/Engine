@@ -170,3 +170,69 @@ The pictures moved batches c and d, so **Pedram runs `./reseed.sh` with a passwo
 - Three sign-in attempts as Anna failed while the picture script took an older code or hit the product's limit on codes; the script was
   corrected. Only the throwaway database was involved.
 - The throwaway PostgreSQL 16 ran without `fsync`, for speed. The migration rehearsal does not depend on it.
+
+## Addendum, the same day: the agency answers the editor (R.X.19), and the red CI run
+
+Pedram answered open question 1 with "Yes, build it" and gave conditions. Open questions 1 and 2 above are closed by this part.
+
+**PROD-DATA RISK: NONE. No migration was needed:** the answer is one more internal row under the client's comment, and the ids the bells
+need are in their JSON. No flag, no command, no new route, no new kind of notification.
+
+### The red CI run
+
+CI run 49140759131 (`c9c2340d`) is **red**: "Backend (hermetic Pest + Pest on SQLite)" failed on one test, `WaveApiTest`, "B1: route table".
+That test counts the routes under a wave and found 14, not 13: the Progress route of PL-8X (`wave-progress.show`). The route is guarded and
+has its own tests (`WaveProgressRouteTest`: flag, roles, wall, writes nothing); only the count was not told. **Why it was missed:** the
+Waves folder was not among the folders run before that push. Fixed in `bd7fcfb7`: the route is left out by its one exact name, so any
+other new route still fails the pin. It was the only failed test of that job (7,104 others did not fail). When this was written the jobs
+"Backend (Pest on PostgreSQL, whole suite)" and "E2E — main SPA" of that run had not finished; the first holds the same test.
+
+### What was built
+
+| Condition                       | What was done, and where                                                                                                                                                                                |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Two different actions           | "Reply to the brand" in the app's green; "Answer the editor · the client never sees this" as a framed blue button with the lock, inside the internal frame (`ClientBatchAdPage.vue`, `ReplyThread.vue`) |
+| The box says who reads it       | Above the empty box: "Only <editor>, the editor, and your team read this. The client never sees it."                                                                                                    |
+| Internal, to the editor only    | `EditingComments::reply()` stores it internal; the editor reads it under the question; no portal answer holds it                                                                                        |
+| No client name to the editor    | Neither in the reply nor in the bell; the editor is not told of a batch either                                                                                                                          |
+| The bell of a question          | Opens the batch's ad with the question in view and marked. Each client comment has its own bell                                                                                                         |
+| The editor's bell for an answer | Opens the round on that ad and that comment                                                                                                                                                             |
+
+Commits: `d8b4380a` backend and ruling, `0c47dadb` screens, texts and their tests, `bd7fcfb7` the waves pin; the commit with this text on top.
+
+**A reading to confirm:** "Answer the editor" is offered only where the editor has asked. Under other client comments the agency sees
+"Reply to the brand" alone; for a first word to the editor it has the Internal box and the note of "Send to editor".
+
+### Checked
+
+| What                                                                                             | Result                                                              |
+| ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------- |
+| Editing, Portal, Audit, Erasure, Tenancy, Notifications, by file (275 files)                     | SQLite 2491 passed, PostgreSQL 16 at least 2544 passed; no red file |
+| Waves, by file (22 files)                                                                        | SQLite 225, PostgreSQL 16 228 passed                                |
+| Pint, Larastan; types of main, client-view and portal; lint of main and client-view              | clean (main: 14 lint warnings, no error)                            |
+| Vitest: editing 346, notifications 570, architecture 1073, i18n 402, client-view 163, portal 317 | passed                                                              |
+| Browser, each alone: `pl8-agency` 8, `pl8x-progress` 6, portal `pl8` 17                          | passed                                                              |
+| Build of main                                                                                    | passed                                                              |
+| Break-reverts B36 to B53                                                                         | all seen red (B37 at the second try)                                |
+
+On PostgreSQL the script could not read the count of three green files, so 2544 is a lower bound. Tests that need an object store or
+PostgreSQL are skipped where there is none.
+
+Pictures read: the question after the bell, the empty box at 1600 and at 1280, the answered thread, the editor's round after the bell. The
+first picture showed the box itself in the brand's green; it is blue now, with a check in the browser spec, and the picture at 1600 was
+read again.
+
+### Not run, not read, not proven
+
+- CI at the new tip: not waited for, by instruction.
+- The walk baselines (126 and 146) were not run here; in run 49140759131 both walk jobs are green. Browser specs of other sprints: not run.
+- The 1280 picture after the blue box, and the other pictures the three specs took again: not read.
+- The 23 other languages are machine-written by script and checked for keys and placeholders only.
+- The line XL of `WALK.txt` was not walked on the walk stack; the browser spec does the same steps on its own data.
+- Safari, Firefox, the light theme, a screen reader: not looked at.
+
+### Breaches
+
+- The breaks, and several small edits, were written by script instead of the file tool.
+- `git stash` was used once to see the waves pin red without its fix; the change was put back at once.
+- The Waves folder was not run before the earlier push (above).

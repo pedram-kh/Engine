@@ -129,6 +129,8 @@ Where this block and the one of 2026-12-09 below differ, this one wins. What it 
 - **Staging** still `d710c0cf`; nothing of PL-7, PL-8 or PL-8X is deployed.
 - **Walk stack:** `~/pl8-walk`, database `pl8_walk`, `WALK.txt` (the re-check lines X1 to XK); Pedram runs `./reseed.sh` with a password of
   his own, then `./start.sh`.
+- **The same day, on top of `c9c2340d`:** the agency answers the editor's question (R.X.19), and the fix of the one red test of CI run
+  49140759131 (`pl-8x-fixes-review.md`, addendum). Re-check line XL in `WALK.txt`.
 - **Next:** read the CI run of the push; then the next sprint. Open questions: `pl-8x-fixes-review.md`.
 
 ### CURRENT STATE, refreshed 2026-12-09 (PL-7.3 walk fixes and PL-7 close-out)
